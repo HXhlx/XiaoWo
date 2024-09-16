@@ -1,25 +1,18 @@
-import 'dart:async';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_provider_utilities/flutter_provider_utilities.dart';
-import 'package:friend_private/backend/preferences.dart';
-import 'package:friend_private/backend/schema/geolocation.dart';
 import 'package:friend_private/backend/schema/bt_device.dart';
-import 'package:friend_private/pages/capture/location_service.dart';
+import 'package:friend_private/backend/schema/geolocation.dart';
 import 'package:friend_private/pages/capture/widgets/widgets.dart';
 import 'package:friend_private/providers/capture_provider.dart';
+import 'package:friend_private/providers/connectivity_provider.dart';
 import 'package:friend_private/providers/device_provider.dart';
 import 'package:friend_private/providers/onboarding_provider.dart';
-import 'package:friend_private/utils/analytics/mixpanel.dart';
 import 'package:friend_private/utils/audio/wav_bytes.dart';
 import 'package:friend_private/utils/ble/communication.dart';
-import 'package:friend_private/providers/connectivity_provider.dart';
 import 'package:friend_private/utils/enums.dart';
 import 'package:friend_private/widgets/dialog.dart';
-import 'package:location/location.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/websocket_provider.dart';
@@ -105,28 +98,28 @@ class CapturePageState extends State<CapturePage> with AutomaticKeepAliveClientM
     FlutterForegroundTask.addTaskDataCallback(_onReceiveTaskData);
     WidgetsBinding.instance.addObserver(this);
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await context.read<CaptureProvider>().processCachedTranscript();
+      // await context.read<CaptureProvider>().processCachedTranscript();
       if (context.read<DeviceProvider>().connectedDevice != null) {
         context.read<OnboardingProvider>().stopFindDeviceTimer();
       }
-      if (await LocationService().displayPermissionsDialog()) {
-        await showDialog(
-          context: context,
-          builder: (c) => getDialog(
-            context,
-            () => Navigator.of(context).pop(),
-            () async {
-              await requestLocationPermission();
-              await LocationService().requestBackgroundPermission();
-              if (mounted) Navigator.of(context).pop();
-            },
-            'Enable Location?  🌍',
-            'Allow location access to tag your memories. Set to "Always Allow" in Settings',
-            singleButton: false,
-            okButtonText: 'Continue',
-          ),
-        );
-      }
+      // if (await LocationService().displayPermissionsDialog()) {
+      //   await showDialog(
+      //     context: context,
+      //     builder: (c) => getDialog(
+      //       context,
+      //       () => Navigator.of(context).pop(),
+      //       () async {
+      //         await requestLocationPermission();
+      //         await LocationService().requestBackgroundPermission();
+      //         if (mounted) Navigator.of(context).pop();
+      //       },
+      //       'Enable Location?  🌍',
+      //       'Allow location access to tag your memories. Set to "Always Allow" in Settings',
+      //       singleButton: false,
+      //       okButtonText: 'Continue',
+      //     ),
+      //   );
+      // }
       final connectivityProvider = Provider.of<ConnectivityProvider>(context, listen: false);
       if (!connectivityProvider.isConnected) {
         context.read<CaptureProvider>().cancelMemoryCreationTimer();
@@ -143,42 +136,42 @@ class CapturePageState extends State<CapturePage> with AutomaticKeepAliveClientM
     super.dispose();
   }
 
-  Future requestLocationPermission() async {
-    LocationService locationService = LocationService();
-    bool serviceEnabled = await locationService.enableService();
-    if (!serviceEnabled) {
-      debugPrint('Location service not enabled');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Location services are disabled. Enable them for a better experience.',
-              style: TextStyle(color: Colors.white, fontSize: 14),
-            ),
-          ),
-        );
-      }
-    } else {
-      PermissionStatus permissionGranted = await locationService.requestPermission();
-      SharedPreferencesUtil().locationEnabled = permissionGranted == PermissionStatus.granted;
-      MixpanelManager().setUserProperty('Location Enabled', SharedPreferencesUtil().locationEnabled);
-      if (permissionGranted == PermissionStatus.denied) {
-        debugPrint('Location permission not granted');
-      } else if (permissionGranted == PermissionStatus.deniedForever) {
-        debugPrint('Location permission denied forever');
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'If you change your mind, you can enable location services in your device settings.',
-                style: TextStyle(color: Colors.white, fontSize: 14),
-              ),
-            ),
-          );
-        }
-      }
-    }
-  }
+  // Future requestLocationPermission() async {
+  //   LocationService locationService = LocationService();
+  //   bool serviceEnabled = await locationService.enableService();
+  //   if (!serviceEnabled) {
+  //     debugPrint('Location service not enabled');
+  //     if (mounted) {
+  //       ScaffoldMessenger.of(context).showSnackBar(
+  //         const SnackBar(
+  //           content: Text(
+  //             'Location services are disabled. Enable them for a better experience.',
+  //             style: TextStyle(color: Colors.white, fontSize: 14),
+  //           ),
+  //         ),
+  //       );
+  //     }
+  //   } else {
+  // PermissionStatus permissionGranted = await locationService.requestPermission();
+  // SharedPreferencesUtil().locationEnabled = permissionGranted == PermissionStatus.granted;
+  // MixpanelManager().setUserProperty('Location Enabled', SharedPreferencesUtil().locationEnabled);
+  // if (permissionGranted == PermissionStatus.denied) {
+  //   debugPrint('Location permission not granted');
+  // } else if (permissionGranted == PermissionStatus.deniedForever) {
+  //   debugPrint('Location permission denied forever');
+  //   if (mounted) {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       const SnackBar(
+  //         content: Text(
+  //           'If you change your mind, you can enable location services in your device settings.',
+  //           style: TextStyle(color: Colors.white, fontSize: 14),
+  //         ),
+  //       ),
+  //     );
+  //   }
+  // }
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +187,7 @@ class CapturePageState extends State<CapturePage> with AutomaticKeepAliveClientM
               builder: (c) => getDialog(
                 context,
                 () async {
-                  context.read<WebSocketProvider>().closeWebSocket();
+                  context.read<WebSocketProvider>().closeWebSocketWithoutReconnect('Firmware change detected');
                   var connectedDevice = deviceProvider.connectedDevice;
                   var codec = await getAudioCodec(connectedDevice!.id);
                   context.read<CaptureProvider>().resetState(restartBytesProcessing: true);
@@ -217,7 +210,7 @@ class CapturePageState extends State<CapturePage> with AutomaticKeepAliveClientM
             SnackBar(
               content: Text(
                 error,
-                style: TextStyle(color: Colors.white, fontSize: 14),
+                style: const TextStyle(color: Colors.white, fontSize: 14),
               ),
             ),
           );
@@ -226,12 +219,23 @@ class CapturePageState extends State<CapturePage> with AutomaticKeepAliveClientM
           children: [
             ListView(children: [
               speechProfileWidget(context),
-              ...getConnectionStateWidgets(context, provider.hasTranscripts, deviceProvider.connectedDevice,
-                  context.read<WebSocketProvider>().wsConnectionState),
+              ...getConnectionStateWidgets(
+                context,
+                provider.hasTranscripts,
+                deviceProvider.connectedDevice,
+                context.read<WebSocketProvider>().wsConnectionState,
+              ),
               getTranscriptWidget(
-                  provider.memoryCreating, provider.segments, provider.photos, deviceProvider.connectedDevice),
+                provider.memoryCreating,
+                provider.segments,
+                provider.photos,
+                deviceProvider.connectedDevice,
+              ),
               ...connectionStatusWidgets(
-                  context, provider.segments, context.read<WebSocketProvider>().wsConnectionState),
+                context,
+                provider.segments,
+                context.read<WebSocketProvider>().wsConnectionState,
+              ),
               const SizedBox(height: 16)
             ]),
             getPhoneMicRecordingButton(() => _recordingToggled(provider), provider.recordingState),
@@ -244,14 +248,10 @@ class CapturePageState extends State<CapturePage> with AutomaticKeepAliveClientM
   _recordingToggled(CaptureProvider provider) async {
     var recordingState = provider.recordingState;
     if (recordingState == RecordingState.record) {
-      if (Platform.isAndroid) {
-        provider.stopStreamRecordingOnAndroid();
-      } else {
-        provider.stopStreamRecording();
-      }
+      provider.stopStreamRecording();
       provider.updateRecordingState(RecordingState.stop);
       context.read<CaptureProvider>().cancelMemoryCreationTimer();
-      await context.read<CaptureProvider>().createMemory();
+      await context.read<CaptureProvider>().tryCreateMemoryManually();
     } else if (recordingState == RecordingState.initialising) {
       debugPrint('initialising, have to wait');
     } else {
@@ -262,13 +262,9 @@ class CapturePageState extends State<CapturePage> with AutomaticKeepAliveClientM
           () => Navigator.pop(context),
           () async {
             provider.updateRecordingState(RecordingState.initialising);
-            context.read<WebSocketProvider>().closeWebSocket();
+            context.read<WebSocketProvider>().closeWebSocketWithoutReconnect('Recording with phone mic');
             await provider.initiateWebsocket(BleAudioCodec.pcm16, 16000);
-            if (Platform.isAndroid) {
-              await provider.streamRecordingOnAndroid();
-            } else {
-              await provider.startStreamRecording();
-            }
+            await provider.streamRecording();
             Navigator.pop(context);
           },
           'Limited Capabilities',
