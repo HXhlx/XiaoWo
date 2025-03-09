@@ -661,6 +661,7 @@ async def _websocket_util(
             except Exception as e:
                 print(f"Error closing Pusher: {e}", uid)
 
+# @deprecated("moved to transcribe.py")
 @router.websocket("/v3/listen")
 async def websocket_endpoint(
         websocket: WebSocket, uid: str = Depends(auth.get_current_user_uid), language: str = 'en', sample_rate: int = 8000, codec: str = 'pcm8',
