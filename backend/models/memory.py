@@ -1,3 +1,8 @@
+# Memories are now conversations, and the models are now in the models/conversation.py file
+# This file is deprecated and will be removed in the future.
+# Please refer to the models/conversation.py file for the latest models.
+# This file is only used by the current /v1/memories and /v2/memories endpoints, which will be deprecated soon.
+
 from datetime import datetime, timezone
 from enum import Enum
 from typing import List, Optional, Dict
@@ -45,12 +50,12 @@ class CategoryEnum(str, Enum):
     other = 'other'
 
 
-class UpdateConversation(BaseModel):
+class UpdateMemory(BaseModel):
     title: Optional[str] = None
     overview: Optional[str] = None
 
 
-class ConversationPhoto(BaseModel):
+class MemoryPhoto(BaseModel):
     base64: str
     description: str
 
@@ -85,8 +90,8 @@ class Structured(BaseModel):
         description="A brief overview of the conversation, highlighting the key details from it",
         default='',
     )
-    emoji: str = Field(description="An emoji to represent the conversation", default='🧠')
-    category: CategoryEnum = Field(description="A category for this conversation", default=CategoryEnum.other)
+    emoji: str = Field(description="An emoji to represent the memory", default='🧠')
+    category: CategoryEnum = Field(description="A category for this memory", default=CategoryEnum.other)
     action_items: List[ActionItem] = Field(description="A list of action items from the conversation", default=[])
     events: List[Event] = Field(
         description="A list of events extracted from the conversation, that the user must have on his calendar.",
@@ -117,7 +122,7 @@ class Geolocation(BaseModel):
     location_type: Optional[str] = None
 
 
-class ConversationSource(str, Enum):
+class MemorySource(str, Enum):
     friend = 'friend'
     omi = 'omi'
     openglass = 'openglass'
@@ -127,7 +132,7 @@ class ConversationSource(str, Enum):
     external_integration = 'external_integration'
 
 
-class ConversationVisibility(str, Enum):
+class MemoryVisibility(str, Enum):
     private = 'private'
     shared = 'shared'
     public = 'public'
@@ -141,7 +146,7 @@ class PostProcessingStatus(str, Enum):
     failed = 'failed'
 
 
-class ConversationStatus(str, Enum):
+class MemoryStatus(str, Enum):
     in_progress = 'in_progress'
     processing = 'processing'
     completed = 'completed'
@@ -152,25 +157,25 @@ class PostProcessingModel(str, Enum):
     fal_whisperx = 'fal_whisperx'
 
 
-class ConversationPostProcessing(BaseModel):
+class MemoryPostProcessing(BaseModel):
     status: PostProcessingStatus
     model: PostProcessingModel
     fail_reason: Optional[str] = None
 
 
-class Conversation(BaseModel):
+class Memory(BaseModel):
     id: str
     created_at: datetime
     started_at: Optional[datetime]
     finished_at: Optional[datetime]
 
-    source: Optional[ConversationSource] = ConversationSource.omi  # TODO: once released migrate db to include this field
+    source: Optional[MemorySource] = MemorySource.omi  # TODO: once released migrate db to include this field
     language: Optional[str] = None  # applies only to Friend # TODO: once released migrate db to default 'en'
 
     structured: Structured
     transcript_segments: List[TranscriptSegment] = []
     geolocation: Optional[Geolocation] = None
-    photos: List[ConversationPhoto] = []
+    photos: List[MemoryPhoto] = []
 
     plugins_results: List[PluginResult] = []
 
@@ -179,37 +184,37 @@ class Conversation(BaseModel):
 
     discarded: bool = False
     deleted: bool = False
-    visibility: ConversationVisibility = ConversationVisibility.private
+    visibility: MemoryVisibility = MemoryVisibility.private
 
-    processing_conversation_id: Optional[str] = None
-    status: Optional[ConversationStatus] = ConversationStatus.completed
+    processing_memory_id: Optional[str] = None
+    status: Optional[MemoryStatus] = MemoryStatus.completed
 
     @staticmethod
-    def conversations_to_string(memories: List['Conversation'], use_transcript: bool = False) -> str:
+    def memories_to_string(memories: List['Memory'], use_transcript: bool = False) -> str:
         result = []
-        for i, conversation in enumerate(memories):
-            if isinstance(conversation, dict):
-                conversation = Conversation(**conversation)
-            formatted_date = conversation.created_at.astimezone(timezone.utc).strftime("%d %b %Y at %H:%M") + " UTC"
-            conversation_str = (f"Conversation #{i + 1}\n"
-                          f"{formatted_date} ({str(conversation.structured.category.value).capitalize()})\n"
-                          f"{str(conversation.structured.title).capitalize()}\n"
-                          f"{str(conversation.structured.overview).capitalize()}\n")
+        for i, memory in enumerate(memories):
+            if isinstance(memory, dict):
+                memory = Memory(**memory)
+            formatted_date = memory.created_at.astimezone(timezone.utc).strftime("%d %b %Y at %H:%M") + " UTC"
+            memory_str = (f"Memory #{i + 1}\n"
+                          f"{formatted_date} ({str(memory.structured.category.value).capitalize()})\n"
+                          f"{str(memory.structured.title).capitalize()}\n"
+                          f"{str(memory.structured.overview).capitalize()}\n")
 
-            if conversation.structured.action_items:
-                conversation_str += "Action Items:\n"
-                for item in conversation.structured.action_items:
-                    conversation_str += f"- {item.description}\n"
+            if memory.structured.action_items:
+                memory_str += "Action Items:\n"
+                for item in memory.structured.action_items:
+                    memory_str += f"- {item.description}\n"
 
-            if conversation.structured.events:
-                conversation_str += "Events:\n"
-                for event in conversation.structured.events:
-                    conversation_str += f"- {event.title} ({event.start} - {event.duration} minutes)\n"
+            if memory.structured.events:
+                memory_str += "Events:\n"
+                for event in memory.structured.events:
+                    memory_str += f"- {event.title} ({event.start} - {event.duration} minutes)\n"
 
             if use_transcript:
-                conversation_str += (f"\nTranscript:\n{conversation.get_transcript(include_timestamps=False)}\n")
+                memory_str += (f"\nTranscript:\n{memory.get_transcript(include_timestamps=False)}\n")
 
-            result.append(conversation_str.strip())
+            result.append(memory_str.strip())
 
         return "\n\n---------------------\n\n".join(result).strip()
 
@@ -218,48 +223,48 @@ class Conversation(BaseModel):
         return TranscriptSegment.segments_as_string(self.transcript_segments, include_timestamps=include_timestamps)
 
     def as_dict_cleaned_dates(self):
-        conversation_dict = self.dict()
-        conversation_dict['structured']['events'] = [
-            {**event, 'start': event['start'].isoformat()} for event in conversation_dict['structured']['events']
+        memory_dict = self.dict()
+        memory_dict['structured']['events'] = [
+            {**event, 'start': event['start'].isoformat()} for event in memory_dict['structured']['events']
         ]
-        conversation_dict['created_at'] = conversation_dict['created_at'].isoformat()
-        conversation_dict['started_at'] = conversation_dict['started_at'].isoformat() if conversation_dict['started_at'] else None
-        conversation_dict['finished_at'] = conversation_dict['finished_at'].isoformat() if conversation_dict['finished_at'] else None
-        return conversation_dict
+        memory_dict['created_at'] = memory_dict['created_at'].isoformat()
+        memory_dict['started_at'] = memory_dict['started_at'].isoformat() if memory_dict['started_at'] else None
+        memory_dict['finished_at'] = memory_dict['finished_at'].isoformat() if memory_dict['finished_at'] else None
+        return memory_dict
 
 
-class CreateConversation(BaseModel):
+class CreateMemory(BaseModel):
     started_at: datetime
     finished_at: datetime
     transcript_segments: List[TranscriptSegment]
     geolocation: Optional[Geolocation] = None
 
-    photos: List[ConversationPhoto] = []
+    photos: List[MemoryPhoto] = []
 
-    source: ConversationSource = ConversationSource.omi
+    source: MemorySource = MemorySource.omi
     language: Optional[str] = None
 
-    processing_conversation_id: Optional[str] = None
+    processing_memory_id: Optional[str] = None
 
     def get_transcript(self, include_timestamps: bool) -> str:
         return TranscriptSegment.segments_as_string(self.transcript_segments, include_timestamps=include_timestamps)
 
 
-class ExternalIntegrationConversationSource(str, Enum):
+class ExternalIntegrationMemorySource(str, Enum):
     audio = 'audio_transcript'
     message = 'message'
     other = 'other_text'
 
 
-class ExternalIntegrationCreateConversation(BaseModel):
+class ExternalIntegrationCreateMemory(BaseModel):
     started_at: Optional[datetime] = None
     finished_at: Optional[datetime] = None
     text: str
-    text_source: ExternalIntegrationConversationSource = ExternalIntegrationConversationSource.audio
+    text_source: ExternalIntegrationMemorySource = ExternalIntegrationMemorySource.audio
     text_source_spec: Optional[str] = None
     geolocation: Optional[Geolocation] = None
 
-    source: ConversationSource = ConversationSource.workflow
+    source: MemorySource = MemorySource.workflow
     language: Optional[str] = None
 
     app_id: Optional[str] = None
@@ -268,17 +273,17 @@ class ExternalIntegrationCreateConversation(BaseModel):
         return self.text
 
 
-class CreateConversationResponse(BaseModel):
-    memory: Conversation
+class CreateMemoryResponse(BaseModel):
+    memory: Memory
     messages: List[Message] = []
 
 
-class SetConversationEventsStateRequest(BaseModel):
+class SetMemoryEventsStateRequest(BaseModel):
     events_idx: List[int]
     values: List[bool]
 
 
-class SetConversationActionItemsStateRequest(BaseModel):
+class SetMemoryActionItemsStateRequest(BaseModel):
     items_idx: List[int]
     values: List[bool]
 
