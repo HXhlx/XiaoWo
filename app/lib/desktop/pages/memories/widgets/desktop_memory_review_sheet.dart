@@ -4,6 +4,8 @@ import 'package:omi/backend/schema/memory.dart';
 import 'package:omi/providers/memories_provider.dart';
 import 'package:omi/utils/responsive/responsive_helper.dart';
 import 'package:omi/widgets/extensions/string.dart';
+import 'package:omi/ui/atoms/omi_icon_button.dart';
+import 'package:omi/ui/atoms/omi_button.dart';
 
 class DesktopMemoryReviewSheet extends StatefulWidget {
   final List<Memory> memories;
@@ -464,53 +466,24 @@ class _DesktopMemoryReviewSheetState extends State<DesktopMemoryReviewSheet> wit
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _buildActionButton(
-                  responsive,
+                OmiIconButton(
                   icon: FontAwesomeIcons.trash,
+                  onPressed: () => _processSingleMemory(memory, false),
+                  style: OmiIconButtonStyle.outline,
                   color: ResponsiveHelper.errorColor,
-                  onTap: () => _processSingleMemory(memory, false),
+                  size: 32,
                 ),
                 SizedBox(width: responsive.spacing(baseSpacing: 8)),
-                _buildActionButton(
-                  responsive,
+                OmiIconButton(
                   icon: FontAwesomeIcons.check,
+                  onPressed: () => _processSingleMemory(memory, true),
+                  style: OmiIconButtonStyle.outline,
                   color: ResponsiveHelper.successColor,
-                  onTap: () => _processSingleMemory(memory, true),
+                  size: 32,
                 ),
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildActionButton(
-    ResponsiveHelper responsive, {
-    required IconData icon,
-    required Color color,
-    required VoidCallback onTap,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          padding: EdgeInsets.all(responsive.spacing(baseSpacing: 8)),
-          decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: color.withOpacity(0.3),
-              width: 1,
-            ),
-          ),
-          child: Icon(
-            icon,
-            size: 14,
-            color: color,
-          ),
         ),
       ),
     );
@@ -557,73 +530,25 @@ class _DesktopMemoryReviewSheetState extends State<DesktopMemoryReviewSheet> wit
           : Row(
               children: [
                 Expanded(
-                  child: _buildBatchButton(
-                    responsive,
+                  child: OmiButton(
                     label: 'Discard All',
                     icon: FontAwesomeIcons.trash,
-                    color: ResponsiveHelper.errorColor,
-                    onTap: () => _processBatchAction(false),
+                    onPressed: () => _processBatchAction(false),
+                    type: OmiButtonType.text,
                   ),
                 ),
                 SizedBox(width: responsive.spacing(baseSpacing: 12)),
                 Expanded(
-                  child: _buildBatchButton(
-                    responsive,
+                  child: OmiButton(
                     label: 'Save All',
                     icon: FontAwesomeIcons.check,
+                    onPressed: () => _processBatchAction(true),
+                    type: OmiButtonType.primary,
                     color: ResponsiveHelper.successColor,
-                    onTap: () => _processBatchAction(true),
-                    isPrimary: true,
                   ),
                 ),
               ],
             ),
-    );
-  }
-
-  Widget _buildBatchButton(
-    ResponsiveHelper responsive, {
-    required String label,
-    required IconData icon,
-    required Color color,
-    required VoidCallback onTap,
-    bool isPrimary = false,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: EdgeInsets.symmetric(vertical: responsive.spacing(baseSpacing: 12)),
-          decoration: BoxDecoration(
-            color: isPrimary ? color.withOpacity(0.15) : ResponsiveHelper.backgroundTertiary.withOpacity(0.6),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: isPrimary ? color.withOpacity(0.3) : ResponsiveHelper.backgroundTertiary.withOpacity(0.3),
-              width: 1,
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
-                size: 16,
-                color: isPrimary ? color : ResponsiveHelper.textSecondary,
-              ),
-              SizedBox(width: responsive.spacing(baseSpacing: 8)),
-              Text(
-                label,
-                style: responsive.labelLarge.copyWith(
-                  color: isPrimary ? color : ResponsiveHelper.textSecondary,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
