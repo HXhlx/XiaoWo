@@ -211,10 +211,8 @@ sdist = { url = "https://files.pythonhosted.org/packages/47/93/ac8f3d5ff04d54bc8
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4a/9a/1765afe9f572e239c3469f2cb429f3ba7b31878c893b246b4b2994ffe2fe/cryptography-46.0.7-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", upload-time = 2026-04-08T01:56:21Z, size = 4426670, hashes = { sha256 = "5ad9ef796328c5e3c4ceed237a183f5d41d21150f972455a9d926593a1dcb308" } },
     { url = "https://files.pythonhosted.org/packages/2d/cf/054b9d8220f81509939599c8bdbc0c408dbd2bdd41688616a20731371fe0/cryptography-46.0.7-cp311-abi3-manylinux_2_28_x86_64.whl", upload-time = 2026-04-08T01:56:27Z, size = 4459985, hashes = { sha256 = "420b1e4109cc95f0e5700eed79908cef9268265c773d3a66f7af1eef53d409ef" } },
-    { url = "https://files.pythonhosted.org/packages/c7/0b/333ddab4270c4f5b972f980adef4faa66951a4aaf646ca067af597f15563/cryptography-46.0.7-cp311-abi3-manylinux_2_34_x86_64.whl", upload-time = 2026-04-08T01:56:34Z, size = 4459756, hashes = { sha256 = "42a1e5f98abb6391717978baf9f90dc28a743b7d9be7f0751a6f56a75d14065b" } },
     { url = "https://files.pythonhosted.org/packages/8a/6c/1a42450f464dda6ffbe578a911f773e54dd48c10f9895a23a7e88b3e7db5/cryptography-46.0.7-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", upload-time = 2026-04-08T01:57:14Z, size = 4415405, hashes = { sha256 = "128c5edfe5e5938b86b03941e94fac9ee793a94452ad1365c9fc3f4f62216832" } },
     { url = "https://files.pythonhosted.org/packages/c7/08/ffd537b605568a148543ac3c2b239708ae0bd635064bab41359252ef88ed/cryptography-46.0.7-cp38-abi3-manylinux_2_28_x86_64.whl", upload-time = 2026-04-08T01:57:21Z, size = 4450634, hashes = { sha256 = "1d25aee46d0c6f1a501adcddb2d2fee4b979381346a78558ed13e50aa8a59067" } },
-    { url = "https://files.pythonhosted.org/packages/b8/c7/201d3d58f30c4c2bdbe9b03844c291feb77c20511cc3586daf7edc12a47b/cryptography-46.0.7-cp38-abi3-manylinux_2_34_x86_64.whl", upload-time = 2026-04-08T01:57:29Z, size = 4449961, hashes = { sha256 = "35719dc79d4730d30f1c2b6474bd6acda36ae2dfae1e3c16f2051f215df33ce0" } },
 ]
 
 [[packages]]
@@ -746,6 +744,7 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/83/60/d497a310bde3f01
 [[packages]]
 name = "lc3py"
 version = "1.1.3"
+marker = "platform_machine == 'x86_64' and sys_platform == 'linux'"
 wheels = [{ url = "https://files.pythonhosted.org/packages/59/c9/f77aa6f2ab9121e52f08683dccc04fe89b25465c7a23f0e5eea61faee23e/lc3py-1.1.3-py3-none-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl", upload-time = 2025-02-12T00:50:30Z, size = 144335, hashes = { sha256 = "601a9a2ea3135547f2d22a10475b5fec8f784f716f4b22a61acc3908c827694e" } }]
 
 [[packages]]
@@ -1153,6 +1152,7 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/d2/53/d23a97e0a2c690d
 [[packages]]
 name = "pyogg"
 version = "0.7"
+marker = "sys_platform == 'linux'"
 vcs = { type = "git", url = "https://github.com/TeamPyOgg/PyOgg", requested-revision = "6871a4f234e8a3a346c4874a12509bfa02c4c63a", commit-id = "6871a4f234e8a3a346c4874a12509bfa02c4c63a" }
 
 [[packages]]
@@ -1360,7 +1360,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/6f/96/5ff33900998bad58d
 wheels = [
     { url = "https://files.pythonhosted.org/packages/04/bc/cd845c2dbb4d257c744cd58a5bcdd9f6d235ca317e7e22e49564ec88dcd9/soundfile-0.12.1-py2.py3-none-any.whl", upload-time = 2023-02-15T15:37:16Z, size = 24030, hashes = { sha256 = "828a79c2e75abab5359f780c81dccd4953c45a2c4cd4f05ba3e233ddf984b882" } },
     { url = "https://files.pythonhosted.org/packages/ad/bd/0602167a213d9184fc688b1086dc6d374b7ae8c33eccf169f9b50ce6568c/soundfile-0.12.1-py2.py3-none-manylinux_2_17_x86_64.whl", upload-time = 2023-03-24T08:21:58Z, size = 1257765, hashes = { sha256 = "2dc3685bed7187c072a46ab4ffddd38cef7de9ae5eb05c03df2ad569cf4dacbc" } },
-    { url = "https://files.pythonhosted.org/packages/c1/07/7591f4efd29e65071c3a61b53725036ea8f73366a4920a481ebddaf8d0ca/soundfile-0.12.1-py2.py3-none-manylinux_2_31_x86_64.whl", upload-time = 2023-02-15T15:37:24Z, size = 1174746, hashes = { sha256 = "074247b771a181859d2bc1f98b5ebf6d5153d2c397b86ee9e29ba602a8dfe2a6" } },
 ]
 
 [[packages]]
