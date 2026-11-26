@@ -21,6 +21,7 @@ import 'package:omi/gen/assets.gen.dart';
 import 'package:omi/pages/home/page.dart';
 import 'package:omi/pages/onboarding/ai_consent_widget.dart';
 import 'package:omi/pages/onboarding/auth.dart';
+import 'package:omi/pages/onboarding/local_fork_connect.dart';
 import 'package:omi/pages/onboarding/signup_offers.dart';
 import 'package:omi/pages/onboarding/variants/pocket/pocket_onboarding_flow.dart';
 import 'package:omi/pages/paywall/trial_upsell_sheet.dart';
@@ -176,6 +177,27 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
     if (_entryPage != null) _stepTelemetry.exit();
     if (context.mounted) {
       routeToPage(context, const HomePageWrapper(), replace: true);
+    }
+  }
+
+  Future<void> _onSignedIn() async {
+    if (!mounted) return;
+    PlatformManager.instance.analytics.onboardingStepCompleted('Auth');
+    context.read<HomeProvider>().setupHasSpeakerProfile();
+    // Refresh subscription on sign-in: AppShell only fetches it on mount,
+    // so an in-session re-login would otherwise leave it null until the
+    // Plan & Usage page is opened (missing Pro badge).
+    context.read<UsageProvider>().fetchSubscription();
+    IntercomManager.instance.loginIdentifiedUser(SharedPreferencesUtil().uid);
+    // Consent is checked first regardless of server-side onboarding
+    // state so a returning user signing in on a fresh install still
+    // sees the consent screen before any AI processing begins.
+    if (!SharedPreferencesUtil().aiConsentGiven) {
+      _showConsent();
+    } else if (SharedPreferencesUtil().onboardingCompleted) {
+      await _routeHome(context);
+    } else {
+      _enterSteps();
     }
   }
 
@@ -465,42 +487,27 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
   Widget build(BuildContext context) {
     final page = _entryPage;
     final pages = <Widget>[
-      AuthComponent(
-        onSignIn: () async {
-          if (!mounted) return;
-          final deletion = await context
-              .read<AuthenticationProvider>()
-              .checkAccountDeletion();
-          if (!context.mounted) return;
-          if (deletion is! ApiSuccess<AccountDeletionStatus> ||
-              deletion.data.pendingDeletion) {
-            Navigator.of(context).pushAndRemoveUntil(
-              omiPageRoute(builder: (_) => const AppShell()),
-              (_) => false,
-            );
-            return;
-          }
-          PlatformManager.instance.analytics.onboardingStepCompleted('Auth');
-          context.read<HomeProvider>().setupHasSpeakerProfile();
-          // Refresh subscription on sign-in: AppShell only fetches it on mount,
-          // so an in-session re-login would otherwise leave it null until the
-          // Plan & Usage page is opened (missing Pro badge).
-          context.read<UsageProvider>().fetchSubscription();
-          IntercomManager.instance.loginIdentifiedUser(
-            SharedPreferencesUtil().uid,
-          );
-          // Consent is checked first regardless of server-side onboarding
-          // state so a returning user signing in on a fresh install still
-          // sees the consent screen before any AI processing begins.
-          if (!SharedPreferencesUtil().aiConsentGiven) {
-            _showConsent();
-          } else if (SharedPreferencesUtil().onboardingCompleted) {
-            await _routeHome(context);
-          } else {
-            _enterSteps();
-          }
-        },
-      ),
+      if (localFork)
+        LocalForkConnectView(onConnected: _onSignedIn)
+      else
+        AuthComponent(
+          onSignIn: () async {
+            if (!mounted) return;
+            final deletion = await context
+                .read<AuthenticationProvider>()
+                .checkAccountDeletion();
+            if (!context.mounted) return;
+            if (deletion is! ApiSuccess<AccountDeletionStatus> ||
+                deletion.data.pendingDeletion) {
+              Navigator.of(context).pushAndRemoveUntil(
+                omiPageRoute(builder: (_) => const AppShell()),
+                (_) => false,
+              );
+              return;
+            }
+            await _onSignedIn();
+          },
+        ),
       AiConsentWidget(
         onAgree: () async {
           if (!mounted) return;
@@ -518,6 +525,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
           }
         },
         onUseDifferentAccount: _useDifferentAccount,
+        showUseDifferentAccount: !localFork,
       ),
     ];
     return GestureDetector(
