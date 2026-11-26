@@ -1,11 +1,14 @@
 import 'package:omi/providers/auth_provider.dart';
 import 'package:omi/backend/http/api/account_deletion.dart';
 import 'package:omi/backend/http/api_result.dart';
+
 import 'dart:async';
 
 import 'package:omi/services/agent_connect/connect_ai_prompt.dart';
 import 'package:omi/services/onboarding_sync_runtime.dart';
+
 import 'onboarding_step_telemetry.dart';
+
 import 'package:omi/utils/platform/platform_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/gen/assets.gen.dart';
 import 'package:omi/pages/home/page.dart';
 import 'package:omi/pages/onboarding/ai_consent_widget.dart';
@@ -45,9 +49,15 @@ class OnboardingWrapper extends StatefulWidget {
   final bool forceAuthPage;
 
   @visibleForTesting
-  static bool? signupPaywallAnswerForTesting(
-          {required bool shown, required bool purchased, Map<String, dynamic>? plans}) =>
-      _OnboardingWrapperState.signupPaywallAnswer(shown: shown, purchased: purchased, plans: plans);
+  static bool? signupPaywallAnswerForTesting({
+    required bool shown,
+    required bool purchased,
+    Map<String, dynamic>? plans,
+  }) => _OnboardingWrapperState.signupPaywallAnswer(
+    shown: shown,
+    purchased: purchased,
+    plans: plans,
+  );
 
   /// Debug builds with `--dart-define=OMI_ONBOARDING_RERUN=1` walk onboarding again on a
   /// signed-in account; startup routing honours it so the reader lands in the wrapper.
@@ -57,7 +67,8 @@ class OnboardingWrapper extends StatefulWidget {
   State<OnboardingWrapper> createState() => _OnboardingWrapperState();
 }
 
-class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTickerProviderStateMixin {
+class _OnboardingWrapperState extends State<OnboardingWrapper>
+    with SingleTickerProviderStateMixin {
   static const int kAuthPage = 0;
   static const int kAiConsentPage = 1;
 
@@ -91,17 +102,24 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
       );
     }
     final signedIn = !widget.forceAuthPage && AuthService.instance.isSignedIn();
-    _entryPage = signedIn ? (SharedPreferencesUtil().aiConsentGiven ? null : kAiConsentPage) : kAuthPage;
+    _entryPage = signedIn
+        ? (SharedPreferencesUtil().aiConsentGiven ? null : kAiConsentPage)
+        : kAuthPage;
     if (_entryPage case final page?) _stepTelemetry.seed(page);
 
     // Initialize animation controllers
-    _backgroundAnimationController = AnimationController(duration: const Duration(milliseconds: 500), vsync: this);
+    _backgroundAnimationController = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
 
     // Initialize animations
-    _backgroundFadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _backgroundAnimationController, curve: Curves.easeInOut));
+    _backgroundFadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _backgroundAnimationController,
+        curve: Curves.easeInOut,
+      ),
+    );
 
     // Start initial animations
     _backgroundAnimationController.forward();
@@ -116,7 +134,8 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
           // once before any AI processing begins.
           if (!SharedPreferencesUtil().aiConsentGiven) {
             _showConsent();
-          } else if (SharedPreferencesUtil().onboardingCompleted && !_rerunForTesting) {
+          } else if (SharedPreferencesUtil().onboardingCompleted &&
+              !_rerunForTesting) {
             await _routeHome(context);
           } else {
             _enterSteps();
@@ -130,7 +149,10 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
   @override
   void dispose() {
     _closeEnrollment();
-    _onboardingAttempt?.complete(ProductOutcome.unobserved, failure: ProductFailure.incomplete);
+    _onboardingAttempt?.complete(
+      ProductOutcome.unobserved,
+      failure: ProductFailure.incomplete,
+    );
     _backgroundAnimationController.dispose();
     super.dispose();
   }
@@ -169,7 +191,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
       return false;
     }
     SharedPreferencesUtil().onboardingCompleted = true;
-    SharedPreferencesUtil().remove('onboarding/resumeStep/${SharedPreferencesUtil().uid}');
+    SharedPreferencesUtil().remove(
+      'onboarding/resumeStep/${SharedPreferencesUtil().uid}',
+    );
     SignupOffers.clear(SharedPreferencesUtil().uid);
     // Home offers connecting ChatGPT, Claude or an agent once the first day has some data in it.
     ConnectAiPrompt.instance.armAfterOnboarding();
@@ -190,10 +214,15 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
   /// control, and never when subscription UI is hidden (the router checks that). The `trial` arm
   /// has its placement right after sign-up instead ([_maybeShowSignupPaywall]).
   Future<void> _maybeShowOnboardingPaywall() async {
+    if (localFork) return;
     final config = PaywallExperiment.current;
     if (!mounted || config.isControl || !config.onboardingPaywall) return;
     if (config.variant == PaywallVariant.trial) return;
-    await PaywallRouter.openVariant(context, source: 'onboarding', config: config);
+    await PaywallRouter.openVariant(
+      context,
+      source: 'onboarding',
+      config: config,
+    );
   }
 
   /// The `trial` arm's placement: once per onboarding run, right after sign-up and consent, before
@@ -204,16 +233,21 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
   bool _signupPaywallPurchased = false;
 
   Future<void> _maybeShowSignupPaywall({String? placement}) async {
+    if (localFork) return;
     if (_signupPaywallShown) return;
     final config = PaywallExperiment.current;
-    if (!mounted || config.variant != PaywallVariant.trial || !config.onboardingPaywall) return;
+    if (!mounted ||
+        config.variant != PaywallVariant.trial ||
+        !config.onboardingPaywall)
+      return;
     _signupPaywallShown = true;
     final uid = SharedPreferencesUtil().uid;
     _signupPaywallPurchased = await SignupOffers.paywall(uid, () async {
       // The router needs the subscription (trial eligibility) that sign-in only started fetching.
       // After Connect it was just read again ([_showOffersAfterConnect]).
       final usage = context.read<UsageProvider>();
-      if (placement != SignupOffers.afterConnect && usage.subscription == null) await usage.fetchSubscription();
+      if (placement != SignupOffers.afterConnect && usage.subscription == null)
+        await usage.fetchSubscription();
       if (!mounted) return null;
       bool purchased = false;
       if (placement == null) {
@@ -223,24 +257,37 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
           config: config,
           onResult: (result) => purchased = result == true,
         );
-        return signupPaywallAnswer(shown: shown, purchased: purchased, plans: usage.availablePlans);
+        return signupPaywallAnswer(
+          shown: shown,
+          purchased: purchased,
+          plans: usage.availablePlans,
+        );
       }
       bool offered = false;
       final shown = await PaywallRouter.openVariant(
         context,
         source: 'onboarding',
         config: config,
-        firstPresentation: () => SignupOffers.claimPaywallPresentation(uid, placement),
+        firstPresentation: () =>
+            SignupOffers.claimPaywallPresentation(uid, placement),
         onOfferPresented: () => offered = true,
         onResult: (result) => purchased = result == true,
       );
-      return enrolledPaywallAnswer(shown: shown, purchased: purchased, offered: offered);
+      return enrolledPaywallAnswer(
+        shown: shown,
+        purchased: purchased,
+        offered: offered,
+      );
     });
   }
 
   /// What the sign-up paywall's return counts as: bought, closed, or null (not stored) when no page
   /// was shown or the page could not load the plans and so offered nothing.
-  static bool? signupPaywallAnswer({required bool shown, required bool purchased, Map<String, dynamic>? plans}) {
+  static bool? signupPaywallAnswer({
+    required bool shown,
+    required bool purchased,
+    Map<String, dynamic>? plans,
+  }) {
     if (!shown) return null;
     if (purchased) return true;
     return PaywallOffer.fromCatalog(plans) == null ? null : false;
@@ -249,7 +296,11 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
   /// The same for a run enrolled in the placement experiment, in either arm. [offered] comes from
   /// the page itself: it rendered an offer the reader could buy from the provider that sells on
   /// this build (Stripe's catalog or Google Play's offers), never the other one's.
-  static bool? enrolledPaywallAnswer({required bool shown, required bool purchased, required bool offered}) {
+  static bool? enrolledPaywallAnswer({
+    required bool shown,
+    required bool purchased,
+    required bool offered,
+  }) {
     if (!shown) return null;
     if (purchased) return true;
     return offered ? false : null;
@@ -263,7 +314,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
       () => TrialUpsellSheet.show(
         context,
         source: 'onboarding',
-        firstPresentation: placement == null ? null : () => SignupOffers.claimUpsellPresentation(uid),
+        firstPresentation: placement == null
+            ? null
+            : () => SignupOffers.claimUpsellPresentation(uid),
       ),
     );
   }
@@ -284,10 +337,12 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
     } on TimeoutException {
       return;
     }
-    if (!mounted || usage.subscriptionReadFailed || usage.subscription == null) return;
+    if (!mounted || usage.subscriptionReadFailed || usage.subscription == null)
+      return;
     await _maybeShowSignupPaywall(placement: SignupOffers.afterConnect);
     if (!mounted) return;
-    if (_signupPaywallShown && !_signupPaywallPurchased) await _showDownsell(placement: SignupOffers.afterConnect);
+    if (_signupPaywallShown && !_signupPaywallPurchased)
+      await _showDownsell(placement: SignupOffers.afterConnect);
   }
 
   Object? _enrollmentWindow;
@@ -296,12 +351,20 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
   /// the reader is on the consent screen and nothing waits for the answer. Never runs in a build
   /// without [OnboardingTrialPaywallPlacement.enrollmentEnabled].
   void _lookUpPlacement() {
-    if (!OnboardingTrialPaywallPlacement.enrollmentEnabled || _enrollmentWindow != null) return;
+    if (!OnboardingTrialPaywallPlacement.enrollmentEnabled ||
+        _enrollmentWindow != null)
+      return;
     final config = PaywallExperiment.current;
-    if (config.variant != PaywallVariant.trial || !config.onboardingPaywall) return;
+    if (config.variant != PaywallVariant.trial || !config.onboardingPaywall)
+      return;
     final uid = SharedPreferencesUtil().uid;
-    if (SharedPreferencesUtil().onboardingCompleted || !SignupOffers.undecided(uid)) return;
-    _enrollmentWindow = OnboardingTrialPaywallPlacement.lookUp(uid, assign: SignupOffers.assign);
+    if (SharedPreferencesUtil().onboardingCompleted ||
+        !SignupOffers.undecided(uid))
+      return;
+    _enrollmentWindow = OnboardingTrialPaywallPlacement.lookUp(
+      uid,
+      assign: SignupOffers.assign,
+    );
   }
 
   /// The reader agreed, or left the consent screen: an answer that arrives from here on assigns
@@ -317,10 +380,12 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
   String? _placement() {
     if (!OnboardingTrialPaywallPlacement.enrollmentEnabled) return null;
     final config = PaywallExperiment.current;
-    if (config.variant != PaywallVariant.trial || !config.onboardingPaywall) return null;
+    if (config.variant != PaywallVariant.trial || !config.onboardingPaywall)
+      return null;
     final uid = SharedPreferencesUtil().uid;
     final placement = SignupOffers.assignedPlacement(uid);
-    if (placement != null) OnboardingTrialPaywallPlacement.recordExposure(uid, placement);
+    if (placement != null)
+      OnboardingTrialPaywallPlacement.recordExposure(uid, placement);
     return placement;
   }
 
@@ -340,7 +405,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
           await _showDownsell(placement: placement);
           if (!mounted) return;
         }
-      } else if (PocketOnboardingFlow.resumesPastPairing(SharedPreferencesUtil().uid)) {
+      } else if (PocketOnboardingFlow.resumesPastPairing(
+        SharedPreferencesUtil().uid,
+      )) {
         // A relaunch past Connect: the offer the reader has not answered yet comes before the step.
         await _showOffersAfterConnect();
         if (!mounted) return;
@@ -348,8 +415,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
       await routeToPage(
         context,
         PocketOnboardingFlow(
-          onComplete: ({required bool paywallShown}) =>
-              _finishOnboarding(paywallShown: paywallShown || _signupPaywallShown),
+          onComplete: ({required bool paywallShown}) => _finishOnboarding(
+            paywallShown: paywallShown || _signupPaywallShown,
+          ),
           afterPairing: afterConnect ? _showOffersAfterConnect : null,
         ),
       );
@@ -363,10 +431,14 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
     _closeEnrollment();
     final navigator = Navigator.of(context, rootNavigator: true);
     final rootContext = globalNavigatorKey.currentContext;
-    if (rootContext != null && rootContext.mounted) clearAllUserState(rootContext);
+    if (rootContext != null && rootContext.mounted)
+      clearAllUserState(rootContext);
     await SharedPreferencesUtil().clear();
     await AuthService.instance.signOut();
-    navigator.pushAndRemoveUntil(omiPageRoute(builder: (_) => const AppShell()), (_) => false);
+    navigator.pushAndRemoveUntil(
+      omiPageRoute(builder: (_) => const AppShell()),
+      (_) => false,
+    );
   }
 
   Widget _background() {
@@ -396,10 +468,16 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
       AuthComponent(
         onSignIn: () async {
           if (!mounted) return;
-          final deletion = await context.read<AuthenticationProvider>().checkAccountDeletion();
+          final deletion = await context
+              .read<AuthenticationProvider>()
+              .checkAccountDeletion();
           if (!context.mounted) return;
-          if (deletion is! ApiSuccess<AccountDeletionStatus> || deletion.data.pendingDeletion) {
-            Navigator.of(context).pushAndRemoveUntil(omiPageRoute(builder: (_) => const AppShell()), (_) => false);
+          if (deletion is! ApiSuccess<AccountDeletionStatus> ||
+              deletion.data.pendingDeletion) {
+            Navigator.of(context).pushAndRemoveUntil(
+              omiPageRoute(builder: (_) => const AppShell()),
+              (_) => false,
+            );
             return;
           }
           PlatformManager.instance.analytics.onboardingStepCompleted('Auth');
@@ -408,7 +486,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
           // so an in-session re-login would otherwise leave it null until the
           // Plan & Usage page is opened (missing Pro badge).
           context.read<UsageProvider>().fetchSubscription();
-          IntercomManager.instance.loginIdentifiedUser(SharedPreferencesUtil().uid);
+          IntercomManager.instance.loginIdentifiedUser(
+            SharedPreferencesUtil().uid,
+          );
           // Consent is checked first regardless of server-side onboarding
           // state so a returning user signing in on a fresh install still
           // sees the consent screen before any AI processing begins.
@@ -425,7 +505,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
         onAgree: () async {
           if (!mounted) return;
           SharedPreferencesUtil().aiConsentGiven = true;
-          PlatformManager.instance.analytics.onboardingStepCompleted('AI Consent');
+          PlatformManager.instance.analytics.onboardingStepCompleted(
+            'AI Consent',
+          );
           // If the server says this user already completed onboarding, jump
           // straight to home — their first-time onboarding ran in a previous
           // session and we don't want to re-run it.
@@ -447,7 +529,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
             _background(),
             OnboardingStepLayout(
               reserveHeader: false,
-              child: _enteringSteps || page == null ? const SizedBox.shrink() : pages[page],
+              child: _enteringSteps || page == null
+                  ? const SizedBox.shrink()
+                  : pages[page],
             ),
           ],
         ),
