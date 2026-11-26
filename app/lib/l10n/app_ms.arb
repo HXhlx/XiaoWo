@@ -4991,5 +4991,22 @@
     "onDeviceModelSwitchTitle": "Tukar model pertuturan?",
     "onDeviceModelSwitchMessage": "Model semasa akan dipadamkan daripada telefon ini dan {model} ({size}) akan dimuat turun.",
     "onDeviceModelSwitch": "Tukar",
-    "firmwareBatteryNeedsCharger": "Letakkan Omi pada pengecasnya untuk mengemas kini. Bacaan bateri mungkin tidak terkini."
+    "firmwareBatteryNeedsCharger": "Letakkan Omi pada pengecasnya untuk mengemas kini. Bacaan bateri mungkin tidak terkini.",
+    "providerCards": "Provider cards",
+    "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
+    "providerUnifiedChannel": "Unified channel",
+    "providerUnifiedChannelSubtitle": "Pick the provider used for each service. Only activated providers are listed.",
+    "providerAddCard": "Add a provider card",
+    "providerCapabilityAsr": "Speech to text",
+    "providerCapabilityTts": "Text to speech",
+    "providerCapabilityLlm": "Language model",
+    "providerCapabilityRealtime": "Realtime voice",
+    "providerCapabilityVision": "Image understanding",
+    "providerCapabilityVideo": "Video understanding",
+    "providerApiKeyHint": "API key",
+    "providerKeySaved": "Activated",
+    "providerKeyMissing": "Not activated",
+    "providerNoActiveProviders": "No activated provider supports this service yet.",
+    "providerSaved": "Provider settings saved",
+    "providerSaveFailed": "Could not save provider settings."
 }
