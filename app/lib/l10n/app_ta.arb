@@ -12497,5 +12497,22 @@
     "onDeviceModelSwitchTitle": "பேச்சு மாதிரியை மாற்றவா?",
     "onDeviceModelSwitchMessage": "தற்போதைய மாதிரி இந்தத் தொலைபேசியிலிருந்து நீக்கப்படும்; {model} ({size}) பதிவிறக்கப்படும்.",
     "onDeviceModelSwitch": "மாற்று",
-    "firmwareBatteryNeedsCharger": "புதுப்பிப்பதற்கு Omi ஐ அதன் சார்ஜரில் வைக்கவும். பேட்டரி அளவீடு பழையதாக இருக்கலாம்."
+    "firmwareBatteryNeedsCharger": "புதுப்பிப்பதற்கு Omi ஐ அதன் சார்ஜரில் வைக்கவும். பேட்டரி அளவீடு பழையதாக இருக்கலாம்.",
+    "providerCards": "Provider cards",
+    "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
+    "providerUnifiedChannel": "Unified channel",
+    "providerUnifiedChannelSubtitle": "Pick the provider used for each service. Only activated providers are listed.",
+    "providerAddCard": "Add a provider card",
+    "providerCapabilityAsr": "Speech to text",
+    "providerCapabilityTts": "Text to speech",
+    "providerCapabilityLlm": "Language model",
+    "providerCapabilityRealtime": "Realtime voice",
+    "providerCapabilityVision": "Image understanding",
+    "providerCapabilityVideo": "Video understanding",
+    "providerApiKeyHint": "API key",
+    "providerKeySaved": "Activated",
+    "providerKeyMissing": "Not activated",
+    "providerNoActiveProviders": "No activated provider supports this service yet.",
+    "providerSaved": "Provider settings saved",
+    "providerSaveFailed": "Could not save provider settings."
 }
