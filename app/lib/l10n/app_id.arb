@@ -5026,5 +5026,22 @@
     "onDeviceModelSwitchTitle": "Ganti model suara?",
     "onDeviceModelSwitchMessage": "Model saat ini akan dihapus dari ponsel ini, lalu {model} ({size}) akan diunduh.",
     "onDeviceModelSwitch": "Ganti",
-    "firmwareBatteryNeedsCharger": "Letakkan Omi di pengisi dayanya untuk memperbarui. Pembacaan baterainya mungkin tidak terbaru."
+    "firmwareBatteryNeedsCharger": "Letakkan Omi di pengisi dayanya untuk memperbarui. Pembacaan baterainya mungkin tidak terbaru.",
+    "providerCards": "Provider cards",
+    "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
+    "providerUnifiedChannel": "Unified channel",
+    "providerUnifiedChannelSubtitle": "Pick the provider used for each service. Only activated providers are listed.",
+    "providerAddCard": "Add a provider card",
+    "providerCapabilityAsr": "Speech to text",
+    "providerCapabilityTts": "Text to speech",
+    "providerCapabilityLlm": "Language model",
+    "providerCapabilityRealtime": "Realtime voice",
+    "providerCapabilityVision": "Image understanding",
+    "providerCapabilityVideo": "Video understanding",
+    "providerApiKeyHint": "API key",
+    "providerKeySaved": "Activated",
+    "providerKeyMissing": "Not activated",
+    "providerNoActiveProviders": "No activated provider supports this service yet.",
+    "providerSaved": "Provider settings saved",
+    "providerSaveFailed": "Could not save provider settings."
 }
