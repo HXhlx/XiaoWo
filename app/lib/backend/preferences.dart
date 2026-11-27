@@ -818,6 +818,15 @@ class SharedPreferencesUtil {
   bool get chestCameraEnabled => getBool('chestCameraEnabled');
 
   set chestCameraEnabled(bool value) => saveBool('chestCameraEnabled', value);
+
+  // Chest-mount video mode: the chest camera records one clip per tick instead
+  // of a still; the clip's keyframe rides the photo pipeline (content type
+  // image/jpeg;chest-segment) so the backend can align it by capture time.
+  // Effective at the next capture start.
+  bool get chestCameraVideoMode => getBool('chestCameraVideoMode');
+
+  set chestCameraVideoMode(bool value) =>
+      saveBool('chestCameraVideoMode', value);
   // Transcribe Later: one-shot flag — when set, the native writer finalizes the
   // current file and starts a fresh one (manual "New recording" cut), then clears it.
   bool get batchCutRequested => getBool('batchCutRequested');
