@@ -37,22 +37,36 @@ class SettingsTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: OmiSpacing.xs, vertical: OmiSpacing.xxs),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.2), borderRadius: OmiRadius.smAll),
+      padding: const EdgeInsets.symmetric(
+        horizontal: OmiSpacing.xs,
+        vertical: OmiSpacing.xxs,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.2),
+        borderRadius: OmiRadius.smAll,
+      ),
       child: Text(
         label,
-        style: OmiType.caption.copyWith(color: color, fontWeight: FontWeight.w600),
+        style: OmiType.caption.copyWith(
+          color: color,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
 }
 
 /// The widget key of the row that opens [destination] on a group page (for UI harnesses).
-ValueKey<String> settingsRowKey(SettingsDestination destination) => ValueKey('settings_row_${destination.name}');
+ValueKey<String> settingsRowKey(SettingsDestination destination) =>
+    ValueKey('settings_row_${destination.name}');
 
 /// The shared page shell: back button, title, and grouped rows on the page colour.
 class _GroupPage extends StatelessWidget {
-  const _GroupPage({required this.pageKey, required this.title, required this.children});
+  const _GroupPage({
+    required this.pageKey,
+    required this.title,
+    required this.children,
+  });
 
   final String pageKey;
   final String title;
@@ -64,7 +78,12 @@ class _GroupPage extends StatelessWidget {
       key: ValueKey(pageKey),
       appBar: AppBar(leading: const OmiBackButton(), title: Text(title)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.xxl),
+        padding: const EdgeInsets.fromLTRB(
+          OmiSpacing.lg,
+          OmiSpacing.lg,
+          OmiSpacing.lg,
+          OmiSpacing.xxl,
+        ),
         children: children,
       ),
     );
@@ -112,12 +131,16 @@ class _DeviceGroupPageState extends State<DeviceGroupPage> with _GroupRows {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final deviceConnected = context.select<DeviceProvider, bool>((p) => p.isConnected);
+    final deviceConnected = context.select<DeviceProvider, bool>(
+      (p) => p.isConnected,
+    );
     // The Device Settings page also serves remembered-but-disconnected devices (its Diagnostics
     // row reads per-device native history that survives a drop, and the persisted pairing exists
     // before the provider hydrates it on the connect path), so keep the destination while the
     // app remembers any device instead of only while the link is up.
-    final rememberedDevice = context.select<DeviceProvider, bool>((p) => p.hasRememberedDevice);
+    final rememberedDevice = context.select<DeviceProvider, bool>(
+      (p) => p.hasRememberedDevice,
+    );
     return _GroupPage(
       pageKey: 'settings_page_device',
       title: l10n.device,
@@ -125,12 +148,28 @@ class _DeviceGroupPageState extends State<DeviceGroupPage> with _GroupRows {
         OmiSettingsGroup(
           children: [
             if (deviceConnected || rememberedDevice)
-              row(SettingsDestination.device, icon: FontAwesomeIcons.bluetooth, title: l10n.deviceSettings),
-            row(SettingsDestination.offlineSync, icon: FontAwesomeIcons.solidCloud, title: l10n.offlineSync),
+              row(
+                SettingsDestination.device,
+                icon: FontAwesomeIcons.bluetooth,
+                title: l10n.deviceSettings,
+              ),
+            row(
+              SettingsDestination.offlineSync,
+              icon: FontAwesomeIcons.solidCloud,
+              title: l10n.offlineSync,
+            ),
             if (PhoneCallsFeature.visible)
-              row(SettingsDestination.phoneCalls, icon: FontAwesomeIcons.phone, title: l10n.phoneCalls),
+              row(
+                SettingsDestination.phoneCalls,
+                icon: FontAwesomeIcons.phone,
+                title: l10n.phoneCalls,
+              ),
             // Most-opened Settings item: people come here to fix microphone, Bluetooth and notifications.
-            row(SettingsDestination.permissions, icon: FontAwesomeIcons.shieldHalved, title: l10n.permissions),
+            row(
+              SettingsDestination.permissions,
+              icon: FontAwesomeIcons.shieldHalved,
+              title: l10n.permissions,
+            ),
           ],
         ),
       ],
@@ -150,11 +189,14 @@ class RecordingGroupPage extends StatefulWidget {
   State<RecordingGroupPage> createState() => _RecordingGroupPageState();
 }
 
-class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows {
+class _RecordingGroupPageState extends State<RecordingGroupPage>
+    with _GroupRows {
   final _prefs = SharedPreferencesUtil();
 
   String _transcriptionValue() {
-    return _prefs.useCustomStt ? SttProviderConfig.get(_prefs.customSttConfig.provider).displayName : 'Omi';
+    return _prefs.useCustomStt
+        ? SttProviderConfig.get(_prefs.customSttConfig.provider).displayName
+        : 'Omi';
   }
 
   String _voiceResponseModeLabel(int mode) {
@@ -170,8 +212,21 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
   }
 
   Future<void> _setBackgroundMode(bool value) async {
-    final accepted = await context.read<CaptureProvider>().setBackgroundModeEnabled(value);
+    final accepted = await context
+        .read<CaptureProvider>()
+        .setBackgroundModeEnabled(value);
     if (accepted && mounted) setState(() {});
+  }
+
+  /// Chest-camera photos flow over the realtime socket, so the toggle
+  /// refuses to coexist with Transcribe Later's offline mode.
+  Future<void> _setChestCamera(bool value) async {
+    if (value && _prefs.batchModeEnabled) {
+      if (mounted) OmiFeedback.error(context, context.l10n.transcribeLaterNote);
+      return;
+    }
+    _prefs.chestCameraEnabled = value;
+    if (mounted) setState(() {});
   }
 
   @override
@@ -193,16 +248,36 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
               title: l10n.transcription,
               value: _transcriptionValue(),
             ),
-            row(SettingsDestination.providerCards, icon: FontAwesomeIcons.towerBroadcast, title: l10n.providerCards),
-            row(SettingsDestination.language, icon: FontAwesomeIcons.globe, title: l10n.language),
-            row(SettingsDestination.customVocabulary, icon: FontAwesomeIcons.book, title: l10n.customVocabulary),
+            row(
+              SettingsDestination.providerCards,
+              icon: FontAwesomeIcons.towerBroadcast,
+              title: l10n.providerCards,
+            ),
+            row(
+              SettingsDestination.language,
+              icon: FontAwesomeIcons.globe,
+              title: l10n.language,
+            ),
+            row(
+              SettingsDestination.customVocabulary,
+              icon: FontAwesomeIcons.book,
+              title: l10n.customVocabulary,
+            ),
           ],
         ),
         const SizedBox(height: OmiSpacing.xl),
         OmiSettingsGroup(
           children: [
-            row(SettingsDestination.voiceProfile, icon: FontAwesomeIcons.waveSquare, title: l10n.speechProfile),
-            row(SettingsDestination.people, icon: FontAwesomeIcons.users, title: l10n.identifyingOthers),
+            row(
+              SettingsDestination.voiceProfile,
+              icon: FontAwesomeIcons.waveSquare,
+              title: l10n.speechProfile,
+            ),
+            row(
+              SettingsDestination.people,
+              icon: FontAwesomeIcons.users,
+              title: l10n.identifyingOthers,
+            ),
             OmiSettingsRow(
               key: const ValueKey('settings_row_voiceResponseMode'),
               leading: const FaIcon(FontAwesomeIcons.volumeHigh),
@@ -223,12 +298,22 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
             ),
           ],
         ),
-        // Background Mode is Android only. Transcribe Later is retired (SCA-4440): audio always uploads.
-        if (PlatformService.isAndroid) ...[
-          const SizedBox(height: OmiSpacing.xl),
-          OmiSectionHeader(l10n.recording, trailing: SettingsTag(l10n.beta, OmiColors.warning)),
-          OmiSettingsGroup(
-            children: [
+        const SizedBox(height: OmiSpacing.xl),
+        OmiSectionHeader(
+          l10n.recording,
+          trailing: SettingsTag(l10n.beta, OmiColors.warning),
+        ),
+        OmiSettingsGroup(
+          children: [
+            OmiSettingsRow.toggle(
+              key: const ValueKey('settings_row_chestCamera'),
+              leading: const FaIcon(FontAwesomeIcons.camera),
+              title: l10n.chestCameraTitle,
+              subtitle: l10n.chestCameraDescription,
+              value: _prefs.chestCameraEnabled,
+              onChanged: _setChestCamera,
+            ),
+            if (PlatformService.isAndroid)
               OmiSettingsRow.toggle(
                 key: const ValueKey('settings_row_backgroundMode'),
                 leading: const FaIcon(FontAwesomeIcons.towerBroadcast),
@@ -237,11 +322,12 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
                     ? l10n.backgroundModeDescription
                     : l10n.backgroundModeUnavailable,
                 value: backgroundEnabled,
-                onChanged: (backgroundEnabled || canEnableBackground) ? _setBackgroundMode : null,
+                onChanged: (backgroundEnabled || canEnableBackground)
+                    ? _setBackgroundMode
+                    : null,
               ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ],
     );
   }
@@ -255,15 +341,18 @@ class NotificationsDisplayGroupPage extends StatefulWidget {
   const NotificationsDisplayGroupPage({super.key});
 
   @override
-  State<NotificationsDisplayGroupPage> createState() => _NotificationsDisplayGroupPageState();
+  State<NotificationsDisplayGroupPage> createState() =>
+      _NotificationsDisplayGroupPageState();
 }
 
-class _NotificationsDisplayGroupPageState extends State<NotificationsDisplayGroupPage> with _GroupRows {
+class _NotificationsDisplayGroupPageState
+    extends State<NotificationsDisplayGroupPage>
+    with _GroupRows {
   String _appearanceLabel(ThemeMode mode) => switch (mode) {
-        ThemeMode.system => context.l10n.appearanceSystem,
-        ThemeMode.light => context.l10n.appearanceLight,
-        ThemeMode.dark => context.l10n.appearanceDark,
-      };
+    ThemeMode.system => context.l10n.appearanceSystem,
+    ThemeMode.light => context.l10n.appearanceLight,
+    ThemeMode.dark => context.l10n.appearanceDark,
+  };
 
   Future<void> _showAppearancePicker() async {
     final provider = context.read<AppearanceProvider>();
@@ -275,7 +364,9 @@ class _NotificationsDisplayGroupPageState extends State<NotificationsDisplayGrou
           for (final mode in ThemeMode.values)
             OmiSettingsRow(
               title: _appearanceLabel(mode),
-              trailing: mode == provider.mode ? Icon(Icons.check, color: OmiColors.textPrimary, size: 20) : null,
+              trailing: mode == provider.mode
+                  ? Icon(Icons.check, color: OmiColors.textPrimary, size: 20)
+                  : null,
               showChevron: false,
               onTap: () => Navigator.of(sheetContext).pop(mode),
             ),
@@ -295,8 +386,16 @@ class _NotificationsDisplayGroupPageState extends State<NotificationsDisplayGrou
       children: [
         OmiSettingsGroup(
           children: [
-            row(SettingsDestination.notifications, icon: FontAwesomeIcons.solidBell, title: l10n.notifications),
-            row(SettingsDestination.conversationDisplay, icon: FontAwesomeIcons.list, title: l10n.conversationDisplay),
+            row(
+              SettingsDestination.notifications,
+              icon: FontAwesomeIcons.solidBell,
+              title: l10n.notifications,
+            ),
+            row(
+              SettingsDestination.conversationDisplay,
+              icon: FontAwesomeIcons.list,
+              title: l10n.conversationDisplay,
+            ),
             OmiSettingsRow(
               key: const ValueKey('settings_row_appearance'),
               leading: const FaIcon(FontAwesomeIcons.circleHalfStroke),
@@ -322,7 +421,8 @@ class PrivacyDataGroupPage extends StatefulWidget {
   State<PrivacyDataGroupPage> createState() => _PrivacyDataGroupPageState();
 }
 
-class _PrivacyDataGroupPageState extends State<PrivacyDataGroupPage> with _GroupRows {
+class _PrivacyDataGroupPageState extends State<PrivacyDataGroupPage>
+    with _GroupRows {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -332,7 +432,11 @@ class _PrivacyDataGroupPageState extends State<PrivacyDataGroupPage> with _Group
       children: [
         OmiSettingsGroup(
           children: [
-            row(SettingsDestination.dataPrivacy, icon: FontAwesomeIcons.shield, title: l10n.dataProtection),
+            row(
+              SettingsDestination.dataPrivacy,
+              icon: FontAwesomeIcons.shield,
+              title: l10n.dataProtection,
+            ),
             ValueListenableBuilder<bool>(
               valueListenable: DataExport.exportInProgress,
               builder: (context, exporting, _) => OmiSettingsRow(
@@ -340,9 +444,13 @@ class _PrivacyDataGroupPageState extends State<PrivacyDataGroupPage> with _Group
                 leading: const FaIcon(FontAwesomeIcons.fileExport),
                 title: l10n.exportAllData,
                 subtitle: l10n.exportConversationsToJson,
-                trailing: exporting ? const OmiSpinner(size: OmiSpinnerSize.small) : null,
+                trailing: exporting
+                    ? const OmiSpinner(size: OmiSpinnerSize.small)
+                    : null,
                 showChevron: !exporting,
-                onTap: exporting ? null : () => open(SettingsDestination.exportData),
+                onTap: exporting
+                    ? null
+                    : () => open(SettingsDestination.exportData),
               ),
             ),
             row(
@@ -370,7 +478,8 @@ class HelpAboutGroupPage extends StatefulWidget {
   State<HelpAboutGroupPage> createState() => _HelpAboutGroupPageState();
 }
 
-class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows {
+class _HelpAboutGroupPageState extends State<HelpAboutGroupPage>
+    with _GroupRows {
   String? _version;
   String? _buildNumber;
   String? _shortDeviceInfo;
@@ -409,19 +518,26 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
   }
 
   Future<void> _copyVersionInfo() async {
-    final versionPart = _buildNumber != null ? 'Omi AI ${_version ?? ""} ($_buildNumber)' : 'Omi AI ${_version ?? ""}';
+    final versionPart = _buildNumber != null
+        ? 'Omi AI ${_version ?? ""} ($_buildNumber)'
+        : 'Omi AI ${_version ?? ""}';
     final devicePart = _shortDeviceInfo ?? context.l10n.unknownDevice;
     await OmiClipboard.copy(context, '$versionPart — $devicePart');
   }
 
   Widget _buildVersionInfo() {
     if (!Platform.isIOS && !Platform.isAndroid) return const SizedBox.shrink();
-    final displayText = _buildNumber != null ? '${_version ?? ""} ($_buildNumber)' : (_version ?? '');
+    final displayText = _buildNumber != null
+        ? '${_version ?? ""} ($_buildNumber)'
+        : (_version ?? '');
     return Row(
       key: const ValueKey('settings_row_version'),
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(displayText, style: OmiType.footnote.copyWith(color: OmiColors.textTertiary)),
+        Text(
+          displayText,
+          style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+        ),
         OmiIconButton(
           icon: const Icon(Icons.copy, size: 14),
           label: context.l10n.copyToClipboard,
@@ -442,8 +558,16 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
         OmiSettingsGroup(
           children: [
             if (PlatformService.isIntercomSupported)
-              row(SettingsDestination.helpCenter, icon: FontAwesomeIcons.book, title: l10n.helpCenter),
-            row(SettingsDestination.whatsNew, icon: FontAwesomeIcons.solidStar, title: l10n.whatsNew),
+              row(
+                SettingsDestination.helpCenter,
+                icon: FontAwesomeIcons.book,
+                title: l10n.helpCenter,
+              ),
+            row(
+              SettingsDestination.whatsNew,
+              icon: FontAwesomeIcons.solidStar,
+              title: l10n.whatsNew,
+            ),
           ],
         ),
         const SizedBox(height: OmiSpacing.xl),
