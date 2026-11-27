@@ -32,10 +32,14 @@ import 'package:omi/env/physical_qualification.dart';
 
 part 'preferences_memory_deletes.dart';
 
-typedef CapturePolicyBridge = Future<Object?> Function(String method, Map<String, Object> arguments);
+typedef CapturePolicyBridge = Future<Object?> Function(
+  String method,
+  Map<String, Object> arguments,
+);
 
 class SharedPreferencesUtil {
-  static final SharedPreferencesUtil _instance = SharedPreferencesUtil._internal();
+  static final SharedPreferencesUtil _instance =
+      SharedPreferencesUtil._internal();
   static SharedPreferences? _preferences;
   static FlutterSecureStorage? _secureStorage;
   final _deviceChanges = StreamController<void>.broadcast(sync: true);
@@ -64,12 +68,17 @@ class SharedPreferencesUtil {
   static const String capturePolicyKey = 'capturePolicy';
   static const String _legacyDeviceMutedKey = 'deviceMuted';
   static const String _legacyBatchMutedKey = 'batchMuted';
-  static const MethodChannel _capturePolicyChannel = MethodChannel('com.omi/capture_policy');
+  static const MethodChannel _capturePolicyChannel = MethodChannel(
+    'com.omi/capture_policy',
+  );
   static CapturePolicyBridge? _capturePolicyBridgeForTesting;
 
   // Fail closed until initialization has loaded the persisted policy.  This
   // also makes an early read safe while the app is still bringing up prefs.
-  static CapturePolicy _capturePolicyCache = const CapturePolicy(revision: 0, muted: true);
+  static CapturePolicy _capturePolicyCache = const CapturePolicy(
+    revision: 0,
+    muted: true,
+  );
   static int _capturePolicyNextRevision = 0;
   static Future<void> _capturePolicyQueue = Future<void>.value();
 
@@ -77,8 +86,12 @@ class SharedPreferencesUtil {
 
   static const int _duplicateKeychainItem = -25299;
 
-  static const IOSOptions _anyAccessibilityIos = IOSOptions(accessibility: null);
-  static const MacOsOptions _anyAccessibilityMacOs = MacOsOptions(accessibility: null);
+  static const IOSOptions _anyAccessibilityIos = IOSOptions(
+    accessibility: null,
+  );
+  static const MacOsOptions _anyAccessibilityMacOs = MacOsOptions(
+    accessibility: null,
+  );
 
   static Future<void> _secureQueue = Future<void>.value();
   static final Set<String> _quarantinePending = <String>{};
@@ -90,24 +103,31 @@ class SharedPreferencesUtil {
   SharedPreferencesUtil._internal();
 
   String get deviceIdHash => getString('deviceIdHash');
-  set deviceIdHash(String value) => _preferences?.setString('deviceIdHash', value);
+  set deviceIdHash(String value) =>
+      _preferences?.setString('deviceIdHash', value);
 
   static const String appearanceModeKey = 'appearanceMode';
-  static const String appearanceDefaultMigrationKey = 'appearanceDefaultMigration';
+  static const String appearanceDefaultMigrationKey =
+      'appearanceDefaultMigration';
 
-  String get appearanceMode => getString(appearanceModeKey, defaultValue: 'light');
+  String get appearanceMode =>
+      getString(appearanceModeKey, defaultValue: 'light');
 
   Future<void> setAppearanceMode(String mode) async {
     final prefs = _preferences ?? await SharedPreferences.getInstance();
     await prefs.setString(appearanceModeKey, mode);
   }
 
-  static Future<void> init({FlutterSecureStorage? secureStorage, bool? mirrorNativeAuthToken}) async {
+  static Future<void> init({
+    FlutterSecureStorage? secureStorage,
+    bool? mirrorNativeAuthToken,
+  }) async {
     _conversationCacheReadSession++;
     _cachedConversationsGeneration++;
     _confirmedConversationDeletes.clear();
     _preferences = await SharedPreferences.getInstance();
-    if (!PhysicalQualification.enabled) await PreferenceQuarantine.restoreThenPrune(_preferences!);
+    if (!PhysicalQualification.enabled)
+      await PreferenceQuarantine.restoreThenPrune(_preferences!);
     _appsListRevision++;
     if (!PhysicalQualification.enabled) await _quarantineBootSettings();
     await _migrateAppearanceDefault();
@@ -147,12 +167,21 @@ class SharedPreferencesUtil {
     final prefs = _preferences!;
     final savedDefault = prefs.get(appearanceDefaultMigrationKey);
     if (prefs.containsKey(appearanceModeKey)) {
-      if (prefs.get(appearanceModeKey) == 'system' && savedDefault == 'system') {
-        await _persistAppearanceDecision(prefs, 'light', savedDefault: savedDefault);
+      if (prefs.get(appearanceModeKey) == 'system' &&
+          savedDefault == 'system') {
+        await _persistAppearanceDecision(
+          prefs,
+          'light',
+          savedDefault: savedDefault,
+        );
       }
       return;
     }
-    await _persistAppearanceDecision(prefs, 'light', savedDefault: savedDefault);
+    await _persistAppearanceDecision(
+      prefs,
+      'light',
+      savedDefault: savedDefault,
+    );
   }
 
   /// Save the decision before attempting the appearance write. Later startup
@@ -161,9 +190,15 @@ class SharedPreferencesUtil {
   /// Attempt each write independently: either durable value is sufficient.
   /// If both fail, the cached choice still works this boot, but no decision can
   /// survive a process restart without a successful storage write.
-  static Future<void> _persistAppearanceDecision(SharedPreferences prefs, String mode,
-      {required Object? savedDefault}) async {
-    for (final key in [if (savedDefault != mode) appearanceDefaultMigrationKey, appearanceModeKey]) {
+  static Future<void> _persistAppearanceDecision(
+    SharedPreferences prefs,
+    String mode, {
+    required Object? savedDefault,
+  }) async {
+    for (final key in [
+      if (savedDefault != mode) appearanceDefaultMigrationKey,
+      appearanceModeKey,
+    ]) {
       try {
         if (!await prefs.setString(key, mode)) {
           Logger.debug('Appearance default migration could not persist $key');
@@ -178,7 +213,8 @@ class SharedPreferencesUtil {
   /// Whether a raw stored value is a string list. Not `value is List<String>`: on iOS/macOS (and for
   /// Android lists in the legacy encoding) a list loaded from disk is `List<Object?>`, which
   /// `SharedPreferences.get` does not convert, so that test rejects every valid saved list.
-  static bool _isStoredStringList(Object value) => value is List && value.every((item) => item is String);
+  static bool _isStoredStringList(Object value) =>
+      value is List && value.every((item) => item is String);
 
   static Future<void> _quarantineBootSettings() async {
     final prefs = _preferences!;
@@ -202,7 +238,11 @@ class SharedPreferencesUtil {
     }
   }
 
-  static Future<void> _quarantine(String key, Object value, {required String reason}) async {
+  static Future<void> _quarantine(
+    String key,
+    Object value, {
+    required String reason,
+  }) async {
     final prefs = _preferences;
     if (prefs == null || !_quarantinePending.add(key)) return;
     try {
@@ -227,9 +267,14 @@ class SharedPreferencesUtil {
     final raw = prefs.get(capturePolicyKey);
     final parsed = raw is String ? CapturePolicy.tryParse(raw) : null;
     final hasCanonical = prefs.containsKey(capturePolicyKey);
-    final hasLegacy = prefs.containsKey(_legacyDeviceMutedKey) || prefs.containsKey(_legacyBatchMutedKey);
+    final hasLegacy =
+        prefs.containsKey(_legacyDeviceMutedKey) ||
+        prefs.containsKey(_legacyBatchMutedKey);
 
-    if (!PhysicalQualification.enabled && hasCanonical && parsed == null && raw != null) {
+    if (!PhysicalQualification.enabled &&
+        hasCanonical &&
+        parsed == null &&
+        raw != null) {
       await _quarantine(capturePolicyKey, raw, reason: 'invalid_schema');
     }
 
@@ -309,9 +354,15 @@ class SharedPreferencesUtil {
   /// catches it up. This is the recovery path for a failed write followed by
   /// Flutter engine reconstruction in the same process.
   static Future<void> _reconcileNativeCapturePolicy() async {
-    if (_capturePolicyBridgeForTesting == null && !Platform.isAndroid && !Platform.isIOS) return;
+    if (_capturePolicyBridgeForTesting == null &&
+        !Platform.isAndroid &&
+        !Platform.isIOS)
+      return;
 
-    final rawRevision = await _invokeCapturePolicyBridge('getRevision', const <String, Object>{});
+    final rawRevision = await _invokeCapturePolicyBridge(
+      'getRevision',
+      const <String, Object>{},
+    );
     if (rawRevision is! int || rawRevision < 0) {
       throw StateError('Native capture policy returned an invalid revision');
     }
@@ -327,10 +378,16 @@ class SharedPreferencesUtil {
   }
 
   static Future<void> _applyNativeCapturePolicy(CapturePolicy policy) async {
-    await _invokeCapturePolicyBridge('setMuted', <String, Object>{'muted': policy.muted, 'revision': policy.revision});
+    await _invokeCapturePolicyBridge('setMuted', <String, Object>{
+      'muted': policy.muted,
+      'revision': policy.revision,
+    });
   }
 
-  static Future<Object?> _invokeCapturePolicyBridge(String method, Map<String, Object> arguments) async {
+  static Future<Object?> _invokeCapturePolicyBridge(
+    String method,
+    Map<String, Object> arguments,
+  ) async {
     final bridge = _capturePolicyBridgeForTesting;
     if (bridge != null) return bridge(method, arguments);
     if (!Platform.isAndroid && !Platform.isIOS) return null;
@@ -338,7 +395,8 @@ class SharedPreferencesUtil {
   }
 
   @visibleForTesting
-  static set capturePolicyBridgeForTesting(CapturePolicyBridge? bridge) => _capturePolicyBridgeForTesting = bridge;
+  static set capturePolicyBridgeForTesting(CapturePolicyBridge? bridge) =>
+      _capturePolicyBridgeForTesting = bridge;
 
   /// The effective policy currently visible to Dart.  Mute is published before
   /// its async persistence completes; unmute is published only after the
@@ -357,7 +415,10 @@ class SharedPreferencesUtil {
   /// effective in-memory state muted.  If a newer request arrives while an
   /// older write is pending, the older completion cannot publish stale state.
   Future<CapturePolicy> setCaptureMuted(bool muted) {
-    final requested = CapturePolicy(revision: ++_capturePolicyNextRevision, muted: muted);
+    final requested = CapturePolicy(
+      revision: ++_capturePolicyNextRevision,
+      muted: muted,
+    );
 
     // A mute command takes effect immediately. Unmute waits for persistence so
     // a slow or failed write cannot expose an authorization that native code
@@ -366,9 +427,10 @@ class SharedPreferencesUtil {
     // Observe errors immediately even if an older durable write holds the queue.
     // Defer reporting until this intent has also attempted its durable deny.
     final nativeMute = muted
-        ? _applyNativeCapturePolicy(
-            requested,
-          ).then<(Object, StackTrace)?>((_) => null, onError: (Object error, StackTrace stack) => (error, stack))
+        ? _applyNativeCapturePolicy(requested).then<(Object, StackTrace)?>(
+            (_) => null,
+            onError: (Object error, StackTrace stack) => (error, stack),
+          )
         : Future<(Object, StackTrace)?>.value();
 
     final operation = _capturePolicyQueue.then((_) async {
@@ -376,7 +438,9 @@ class SharedPreferencesUtil {
         final nativeMuteFailure = await nativeMute;
         final persisted = await _persistCapturePolicy(requested);
         if (!persisted) {
-          throw StateError('Failed to persist capture policy revision ${requested.revision}');
+          throw StateError(
+            'Failed to persist capture policy revision ${requested.revision}',
+          );
         }
 
         if (nativeMuteFailure != null) {
@@ -390,7 +454,10 @@ class SharedPreferencesUtil {
             await _applyNativeCapturePolicy(requested);
           } catch (error) {
             if (_capturePolicyNextRevision == requested.revision) {
-              final rollback = CapturePolicy(revision: ++_capturePolicyNextRevision, muted: true);
+              final rollback = CapturePolicy(
+                revision: ++_capturePolicyNextRevision,
+                muted: true,
+              );
               _capturePolicyCache = rollback;
               try {
                 final persistedRollback = await _persistCapturePolicy(rollback);
@@ -414,7 +481,10 @@ class SharedPreferencesUtil {
         // Never let a failed unmute publish an unmuted policy. Preserve a
         // newer request if one has already superseded this operation.
         if (_capturePolicyNextRevision == requested.revision) {
-          _capturePolicyCache = CapturePolicy(revision: requested.revision, muted: true);
+          _capturePolicyCache = CapturePolicy(
+            revision: requested.revision,
+            muted: true,
+          );
         }
         rethrow;
       }
@@ -422,7 +492,10 @@ class SharedPreferencesUtil {
 
     // Keep the queue usable after a failed operation while preserving the
     // original error for this caller.
-    _capturePolicyQueue = operation.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    _capturePolicyQueue = operation.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace __) {},
+    );
     return operation;
   }
 
@@ -433,7 +506,9 @@ class SharedPreferencesUtil {
   /// prefs copy is discarded so we never overwrite a newer secure value.
   static Future<void> migrateAuthTokenFromPrefs() async {
     final prefs = _preferences;
-    if (prefs == null || (_secureStorage == null && _testSecureFallback == null)) return;
+    if (prefs == null ||
+        (_secureStorage == null && _testSecureFallback == null))
+      return;
     if (prefs.get(_authTokenMigratedPrefsKey) == true) {
       // Scrub any prefs residue written after migration (e.g. stale native/cache paths).
       if (prefs.containsKey('authToken')) {
@@ -446,7 +521,9 @@ class SharedPreferencesUtil {
     final legacyToken = rawToken is String ? rawToken : null;
     try {
       final existingSecure = await _readSecureAuthToken();
-      if ((existingSecure == null || existingSecure.isEmpty) && legacyToken != null && legacyToken.isNotEmpty) {
+      if ((existingSecure == null || existingSecure.isEmpty) &&
+          legacyToken != null &&
+          legacyToken.isNotEmpty) {
         final persisted = await _writeSecureAuthToken(legacyToken);
         if (!persisted) return;
       }
@@ -461,7 +538,10 @@ class SharedPreferencesUtil {
     }
   }
 
-  static Future<T?> _runSecure<T extends Object>(String op, Future<T?> Function() action) {
+  static Future<T?> _runSecure<T extends Object>(
+    String op,
+    Future<T?> Function() action,
+  ) {
     final result = Completer<T?>();
     _secureQueue = _secureQueue.then((_) async {
       try {
@@ -476,14 +556,18 @@ class SharedPreferencesUtil {
   }
 
   static bool _isDuplicateKeychainItem(PlatformException e) =>
-      e.details == _duplicateKeychainItem || (e.message?.contains('$_duplicateKeychainItem') ?? false);
+      e.details == _duplicateKeychainItem ||
+      (e.message?.contains('$_duplicateKeychainItem') ?? false);
 
   static Future<String?> _readSecureAuthToken() async {
     final fallback = _testSecureFallback;
     if (fallback != null) return fallback[_authTokenSecureKey];
     final storage = _secureStorage;
     if (storage == null) return null;
-    return _runSecure<String>('read', () => storage.read(key: _authTokenSecureKey));
+    return _runSecure<String>(
+      'read',
+      () => storage.read(key: _authTokenSecureKey),
+    );
   }
 
   static Future<bool> _writeSecureAuthToken(String value) async {
@@ -564,7 +648,10 @@ class SharedPreferencesUtil {
     saveString('btDevice', jsonEncode(value.toJson()));
     if (value.id.isNotEmpty) {
       final devices = _upsertBtDevice(value);
-      saveStringList('btDevices', devices.map((device) => jsonEncode(device.toJson())).toList());
+      saveStringList(
+        'btDevices',
+        devices.map((device) => jsonEncode(device.toJson())).toList(),
+      );
     }
   }
 
@@ -575,7 +662,8 @@ class SharedPreferencesUtil {
 
   BtDevice get btDevice {
     final String device = getString('btDevice');
-    if (device.isEmpty) return BtDevice(id: '', name: '', type: DeviceType.omi, rssi: 0);
+    if (device.isEmpty)
+      return BtDevice(id: '', name: '', type: DeviceType.omi, rssi: 0);
     try {
       final decoded = jsonDecode(device);
       if (decoded is Map<String, dynamic>) {
@@ -588,9 +676,14 @@ class SharedPreferencesUtil {
             : 'Stored device is not a JSON object',
       );
     } catch (e) {
-      Logger.debug(PhysicalQualification.enabled ? 'Error decoding stored device: $e' : 'Error decoding stored device');
+      Logger.debug(
+        PhysicalQualification.enabled
+            ? 'Error decoding stored device: $e'
+            : 'Error decoding stored device',
+      );
     }
-    if (!PhysicalQualification.enabled) unawaited(_quarantine('btDevice', device, reason: 'invalid_schema'));
+    if (!PhysicalQualification.enabled)
+      unawaited(_quarantine('btDevice', device, reason: 'invalid_schema'));
     return BtDevice(id: '', name: '', type: DeviceType.omi, rssi: 0);
   }
 
@@ -602,7 +695,8 @@ class SharedPreferencesUtil {
         final decoded = jsonDecode(encodedDevice);
         if (decoded is Map<String, dynamic>) {
           final device = BtDevice.fromJson(decoded);
-          if (device.id.isNotEmpty && !devices.any((savedDevice) => savedDevice.id == device.id)) {
+          if (device.id.isNotEmpty &&
+              !devices.any((savedDevice) => savedDevice.id == device.id)) {
             devices.add(device);
           } else if (device.id.isEmpty) {
             invalid = true;
@@ -611,12 +705,22 @@ class SharedPreferencesUtil {
           invalid = true;
         }
       } catch (e) {
-        Logger.debug(PhysicalQualification.enabled ? 'Error decoding saved device: $e' : 'Error decoding saved device');
+        Logger.debug(
+          PhysicalQualification.enabled
+              ? 'Error decoding saved device: $e'
+              : 'Error decoding saved device',
+        );
         invalid = true;
       }
     }
     if (invalid && !PhysicalQualification.enabled) {
-      unawaited(_quarantine('btDevices', getStringList('btDevices'), reason: 'invalid_schema'));
+      unawaited(
+        _quarantine(
+          'btDevices',
+          getStringList('btDevices'),
+          reason: 'invalid_schema',
+        ),
+      );
       devices.clear();
     }
 
@@ -639,7 +743,8 @@ class SharedPreferencesUtil {
   /// reject as corrupt and quarantine.
   Future<void> btDeviceForget(String id) async {
     if (id.isEmpty) return;
-    bool matches(BtDevice device) => device.id.toUpperCase() == id.toUpperCase();
+    bool matches(BtDevice device) =>
+        device.id.toUpperCase() == id.toUpperCase();
     // Read the list first: an install from before the list existed has only the active entry.
     final remaining = btDevices.where((device) => !matches(device)).toList();
     if (matches(btDevice)) {
@@ -650,8 +755,10 @@ class SharedPreferencesUtil {
     await _saveBtDevices(remaining);
   }
 
-  Future<void> _saveBtDevices(List<BtDevice> devices) =>
-      saveStringList('btDevices', devices.map((device) => jsonEncode(device.toJson())).toList());
+  Future<void> _saveBtDevices(List<BtDevice> devices) => saveStringList(
+    'btDevices',
+    devices.map((device) => jsonEncode(device.toJson())).toList(),
+  );
 
   List<BtDevice> _upsertBtDevice(BtDevice value) {
     final devices = btDevices;
@@ -682,23 +789,44 @@ class SharedPreferencesUtil {
   /// more on the first tap in Home, then this clears.
   bool get homeTrialSheetPending => getBool('homeTrialSheetPending');
 
-  set homeTrialSheetPending(bool value) => saveBool('homeTrialSheetPending', value);
+  set homeTrialSheetPending(bool value) =>
+      saveBool('homeTrialSheetPending', value);
 
-  set deviceOnboardingCompleted(bool value) => saveBool('deviceOnboardingCompleted', value);
+  set deviceOnboardingCompleted(bool value) =>
+      saveBool('deviceOnboardingCompleted', value);
 
-  bool get omiButtonActionsEnabled => getBool('omiButtonActionsEnabled', defaultValue: true);
+  bool get omiButtonActionsEnabled =>
+      getBool('omiButtonActionsEnabled', defaultValue: true);
 
-  set omiButtonActionsEnabled(bool value) => saveBool('omiButtonActionsEnabled', value);
+  set omiButtonActionsEnabled(bool value) =>
+      saveBool('omiButtonActionsEnabled', value);
 
   bool get backgroundModeEnabled => getBool('backgroundModeEnabled');
 
-  set backgroundModeEnabled(bool value) => saveBool('backgroundModeEnabled', value);
+  set backgroundModeEnabled(bool value) =>
+      saveBool('backgroundModeEnabled', value);
 
   // Retired Transcribe Later (batch) mode; read natively. Always off after [retireTranscribeLater].
   bool get batchModeEnabled => getBool('batchModeEnabled');
 
   set batchModeEnabled(bool value) => saveBool('batchModeEnabled', value);
 
+  // Chest-mount camera: the phone worn in a chest pocket takes one silent rear-
+  // camera photo every 30 seconds during a live session, feeding the same photo
+  // pipeline a camera-capable wearable would (base64 WS chunks -> backend
+  // describe_image). Effective at the next capture start.
+  bool get chestCameraEnabled => getBool('chestCameraEnabled');
+
+  set chestCameraEnabled(bool value) => saveBool('chestCameraEnabled', value);
+
+  // Chest-mount video mode: the chest camera records one clip per tick instead
+  // of a still; the clip's keyframe rides the photo pipeline (content type
+  // image/jpeg;chest-segment) so the backend can align it by capture time.
+  // Effective at the next capture start.
+  bool get chestCameraVideoMode => getBool('chestCameraVideoMode');
+
+  set chestCameraVideoMode(bool value) =>
+      saveBool('chestCameraVideoMode', value);
   // Transcribe Later: one-shot flag — when set, the native writer finalizes the
   // current file and starts a fresh one (manual "New recording" cut), then clears it.
   bool get batchCutRequested => getBool('batchCutRequested');
@@ -707,16 +835,19 @@ class SharedPreferencesUtil {
 
   // Set while interactive device onboarding has temporarily suspended Transcribe Later so the
   // realtime demo works. Persisted so an app-kill mid-onboarding is self-healed on next capture start.
-  bool get batchModeSuspendedForOnboarding => getBool('batchModeSuspendedForOnboarding');
+  bool get batchModeSuspendedForOnboarding =>
+      getBool('batchModeSuspendedForOnboarding');
 
-  set batchModeSuspendedForOnboarding(bool value) => saveBool('batchModeSuspendedForOnboarding', value);
+  set batchModeSuspendedForOnboarding(bool value) =>
+      saveBool('batchModeSuspendedForOnboarding', value);
 
   /// Transcribe Later is retired (SCA-4440): turns the opt-in off once, before capture starts. What it
   /// kept stays held by its file marker (`BatchRecordingInfo.holdForUser`). Returns whether it was on.
   bool retireTranscribeLater() {
     final wasOn = batchModeEnabled || batchModeSuspendedForOnboarding;
     if (batchModeEnabled) batchModeEnabled = false;
-    if (batchModeSuspendedForOnboarding) batchModeSuspendedForOnboarding = false;
+    if (batchModeSuspendedForOnboarding)
+      batchModeSuspendedForOnboarding = false;
     return wasOn;
   }
 
@@ -752,29 +883,36 @@ class SharedPreferencesUtil {
   /// The user chose on-device transcription (not another custom provider). Pendant audio
   /// stored while offline then drains to the phone as phone-only custody and is transcribed
   /// there; other custom providers keep today's behaviour (no automatic drain or upload).
-  bool get onDeviceSttSelected => useCustomStt && customSttConfig.provider == SttProvider.onDeviceWhisper;
+  bool get onDeviceSttSelected =>
+      useCustomStt && customSttConfig.provider == SttProvider.onDeviceWhisper;
 
   /// sttConfigId of the on-device config the paywall's "switch to free" saved, or ''.
   /// Lets a later paid plan release exactly that pin and never a user's own Custom STT.
-  String get paywallOnDeviceSttConfigId => getString('paywallOnDeviceSttConfigId');
+  String get paywallOnDeviceSttConfigId =>
+      getString('paywallOnDeviceSttConfigId');
 
-  set paywallOnDeviceSttConfigId(String value) => saveString('paywallOnDeviceSttConfigId', value);
+  set paywallOnDeviceSttConfigId(String value) =>
+      saveString('paywallOnDeviceSttConfigId', value);
 
   /// Android "On Wi-Fi later" for the phone's Whisper model: '' none, 'pin' a free plan's phone
   /// choice to persist pinned once the model lands, 'plain' a paid reader's own choice.
   String get phoneModelOnWifiPending => getString('phoneModelOnWifiPending');
 
-  set phoneModelOnWifiPending(String value) => saveString('phoneModelOnWifiPending', value);
+  set phoneModelOnWifiPending(String value) =>
+      saveString('phoneModelOnWifiPending', value);
 
   // Whether offline recordings auto-sync to Omi when the device connects.
   // Defaults to true (auto-sync on) — the feature is opt-out from introduction.
-  bool get autoSyncOfflineRecordings => getBool('autoSyncOfflineRecordings', defaultValue: true);
+  bool get autoSyncOfflineRecordings =>
+      getBool('autoSyncOfflineRecordings', defaultValue: true);
 
-  set autoSyncOfflineRecordings(bool value) => saveBool('autoSyncOfflineRecordings', value);
+  set autoSyncOfflineRecordings(bool value) =>
+      saveBool('autoSyncOfflineRecordings', value);
 
   // Whether the sync health watchdog may raise stall alerts (#15501).
   // Defaults to true (kill switch): silent multi-day loss is the failure it exists for.
-  bool get syncAlertsEnabled => getBool('syncAlertsEnabled', defaultValue: true);
+  bool get syncAlertsEnabled =>
+      getBool('syncAlertsEnabled', defaultValue: true);
 
   set syncAlertsEnabled(bool value) => saveBool('syncAlertsEnabled', value);
 
@@ -786,9 +924,11 @@ class SharedPreferencesUtil {
   set lastSyncTimestamp(int value) => saveInt('lastSyncTimestamp', value);
 
   // Milliseconds epoch of the last dispatched sync stall alert, for the daily cooldown.
-  int get lastSyncAlertTimestamp => getInt('lastSyncAlertTimestamp', defaultValue: 0);
+  int get lastSyncAlertTimestamp =>
+      getInt('lastSyncAlertTimestamp', defaultValue: 0);
 
-  set lastSyncAlertTimestamp(int value) => saveInt('lastSyncAlertTimestamp', value);
+  set lastSyncAlertTimestamp(int value) =>
+      saveInt('lastSyncAlertTimestamp', value);
 
   // Per-provider config storage
   CustomSttConfig? getConfigForProvider(SttProvider provider) {
@@ -802,13 +942,20 @@ class SharedPreferencesUtil {
     }
   }
 
-  Future<bool> saveConfigForProvider(SttProvider provider, CustomSttConfig config) {
-    return saveString('sttConfig_${provider.name}', jsonEncode(config.toJson()));
+  Future<bool> saveConfigForProvider(
+    SttProvider provider,
+    CustomSttConfig config,
+  ) {
+    return saveString(
+      'sttConfig_${provider.name}',
+      jsonEncode(config.toJson()),
+    );
   }
 
   //----------------------------- Permissions ---------------------------------//
 
-  set notificationsEnabled(bool value) => saveBool('notificationsEnabled', value);
+  set notificationsEnabled(bool value) =>
+      saveBool('notificationsEnabled', value);
 
   bool get notificationsEnabled => getBool('notificationsEnabled');
 
@@ -818,13 +965,17 @@ class SharedPreferencesUtil {
 
   //---------------------- Developer Settings ---------------------------------//
 
-  String get webhookOnConversationCreated => getString('webhookOnConversationCreated');
+  String get webhookOnConversationCreated =>
+      getString('webhookOnConversationCreated');
 
-  set webhookOnConversationCreated(String value) => saveString('webhookOnConversationCreated', value);
+  set webhookOnConversationCreated(String value) =>
+      saveString('webhookOnConversationCreated', value);
 
-  String get webhookOnTranscriptReceived => getString('webhookOnTranscriptReceived');
+  String get webhookOnTranscriptReceived =>
+      getString('webhookOnTranscriptReceived');
 
-  set webhookOnTranscriptReceived(String value) => saveString('webhookOnTranscriptReceived', value);
+  set webhookOnTranscriptReceived(String value) =>
+      saveString('webhookOnTranscriptReceived', value);
 
   String get webhookAudioBytes => getString('webhookAudioBytes');
 
@@ -836,11 +987,14 @@ class SharedPreferencesUtil {
 
   String get webhookDaySummary => getString('webhookDaySummary');
 
-  set webhookAudioBytesDelay(String value) => saveString('webhookAudioBytesDelay', value);
+  set webhookAudioBytesDelay(String value) =>
+      saveString('webhookAudioBytesDelay', value);
 
-  set transcriptionDiagnosticEnabled(bool value) => saveBool('transcriptionDiagnosticEnabled', value);
+  set transcriptionDiagnosticEnabled(bool value) =>
+      saveBool('transcriptionDiagnosticEnabled', value);
 
-  bool get transcriptionDiagnosticEnabled => getBool('transcriptionDiagnosticEnabled');
+  bool get transcriptionDiagnosticEnabled =>
+      getBool('transcriptionDiagnosticEnabled');
 
   // Voice response playback mode for hardware-button replies.
   //   0 = off (never speak)
@@ -870,12 +1024,16 @@ class SharedPreferencesUtil {
   bool get vadGateEnabled => getBool('vadGateEnabled');
 
   // Notification frequency (0-5): 0 = off, 5 = most frequent. Default is 0 (disabled)
-  set notificationFrequency(int value) => saveInt('notificationFrequency', value);
+  set notificationFrequency(int value) =>
+      saveInt('notificationFrequency', value);
 
-  int get notificationFrequency => getInt('notificationFrequency', defaultValue: 0);
+  int get notificationFrequency =>
+      getInt('notificationFrequency', defaultValue: 0);
 
-  bool get showCaptureLiveActivity => getBool('showCaptureLiveActivity', defaultValue: true);
-  Future<bool> setShowCaptureLiveActivity(bool value) => saveBool('showCaptureLiveActivity', value);
+  bool get showCaptureLiveActivity =>
+      getBool('showCaptureLiveActivity', defaultValue: true);
+  Future<bool> setShowCaptureLiveActivity(bool value) =>
+      saveBool('showCaptureLiveActivity', value);
 
   // Task category order for drag-and-drop sorting persistence
   // Format: { "today": ["id1", "id2"], "tomorrow": ["id3"] }
@@ -889,7 +1047,9 @@ class SharedPreferencesUtil {
     if (encoded.isEmpty) return {};
     try {
       final decoded = jsonDecode(encoded) as Map<String, dynamic>;
-      return decoded.map((key, value) => MapEntry(key, (value as List).cast<String>()));
+      return decoded.map(
+        (key, value) => MapEntry(key, (value as List).cast<String>()),
+      );
     } catch (e) {
       return {};
     }
@@ -914,11 +1074,14 @@ class SharedPreferencesUtil {
   }
 
   // Wrapped 2025 - track if user has viewed their wrapped
-  set hasViewedWrapped2025(bool value) => saveBool('hasViewedWrapped2025', value);
+  set hasViewedWrapped2025(bool value) =>
+      saveBool('hasViewedWrapped2025', value);
 
-  bool get hasViewedWrapped2025 => getBool('hasViewedWrapped2025', defaultValue: false);
+  bool get hasViewedWrapped2025 =>
+      getBool('hasViewedWrapped2025', defaultValue: false);
 
-  set conversationEventsToggled(bool value) => saveBool('conversationEventsToggled', value);
+  set conversationEventsToggled(bool value) =>
+      saveBool('conversationEventsToggled', value);
 
   bool get conversationEventsToggled => getBool('conversationEventsToggled');
 
@@ -934,17 +1097,23 @@ class SharedPreferencesUtil {
 
   bool get daySummaryToggled => getBool('daySummaryToggled');
 
-  bool get showSubmitAppConfirmation => getBool('showSubmitAppConfirmation', defaultValue: true);
+  bool get showSubmitAppConfirmation =>
+      getBool('showSubmitAppConfirmation', defaultValue: true);
 
-  set showSubmitAppConfirmation(bool value) => saveBool('showSubmitAppConfirmation', value);
+  set showSubmitAppConfirmation(bool value) =>
+      saveBool('showSubmitAppConfirmation', value);
 
-  bool get showInstallAppConfirmation => getBool('showInstallAppConfirmation', defaultValue: true);
+  bool get showInstallAppConfirmation =>
+      getBool('showInstallAppConfirmation', defaultValue: true);
 
-  set showInstallAppConfirmation(bool value) => saveBool('showInstallAppConfirmation', value);
+  set showInstallAppConfirmation(bool value) =>
+      saveBool('showInstallAppConfirmation', value);
 
-  bool get showFirmwareUpdateDialog => getBool('v2/showFirmwareUpdateDialog', defaultValue: true);
+  bool get showFirmwareUpdateDialog =>
+      getBool('v2/showFirmwareUpdateDialog', defaultValue: true);
 
-  set showFirmwareUpdateDialog(bool value) => saveBool('v2/showFirmwareUpdateDialog', value);
+  set showFirmwareUpdateDialog(bool value) =>
+      saveBool('v2/showFirmwareUpdateDialog', value);
 
   String get otaWifiSsid => getString('otaWifiSsid', defaultValue: '');
   set otaWifiSsid(String value) => saveString('otaWifiSsid', value);
@@ -952,15 +1121,22 @@ class SharedPreferencesUtil {
   String get otaWifiPassword => getString('otaWifiPassword', defaultValue: '');
   set otaWifiPassword(String value) => saveString('otaWifiPassword', value);
 
-  int get conversationSilenceDuration => getInt('conversationSilenceDuration', defaultValue: 120);
+  int get conversationSilenceDuration =>
+      getInt('conversationSilenceDuration', defaultValue: 120);
 
-  set conversationSilenceDuration(int value) => saveInt('conversationSilenceDuration', value);
+  set conversationSilenceDuration(int value) =>
+      saveInt('conversationSilenceDuration', value);
 
-  String get transcriptionModel => getString('transcriptionModel3', defaultValue: 'soniox');
-  set transcriptionModel(String value) => saveString('transcriptionModel3', value);
+  String get transcriptionModel =>
+      getString('transcriptionModel3', defaultValue: 'soniox');
+  set transcriptionModel(String value) =>
+      saveString('transcriptionModel3', value);
 
-  String get ratingAskAnswer => getString('ratingAskAnswer'); // '' until "Are you enjoying Omi?" is answered
-  set ratingAskAnswer(String value) => saveString('ratingAskAnswer', value); // 'yes' | 'no'
+  String get ratingAskAnswer => getString(
+    'ratingAskAnswer',
+  ); // '' until "Are you enjoying Omi?" is answered
+  set ratingAskAnswer(String value) =>
+      saveString('ratingAskAnswer', value); // 'yes' | 'no'
 
   bool get onboardingCompleted => getBool('onboardingCompleted');
   set onboardingCompleted(bool value) => saveBool('onboardingCompleted', value);
@@ -971,7 +1147,8 @@ class SharedPreferencesUtil {
 
   String gptCompletionCache(String key) => getString('gptCompletionCache:$key');
 
-  setGptCompletionCache(String key, String value) => saveString('gptCompletionCache:$key', value);
+  setGptCompletionCache(String key, String value) =>
+      saveString('gptCompletionCache:$key', value);
 
   bool get optInAnalytics => getBool('optInAnalytics');
 
@@ -979,36 +1156,45 @@ class SharedPreferencesUtil {
 
   bool get optInEmotionalFeedback => getBool('optInEmotionalFeedback');
 
-  set optInEmotionalFeedback(bool value) => saveBool('optInEmotionalFeedback', value);
+  set optInEmotionalFeedback(bool value) =>
+      saveBool('optInEmotionalFeedback', value);
 
   bool get devModeEnabled => getBool('devModeEnabled');
 
   set devModeEnabled(bool value) => saveBool('devModeEnabled', value);
 
   // Auto-recording feature (macOS only)
-  bool get autoRecordingEnabled => getBool('autoRecordingEnabled', defaultValue: true);
+  bool get autoRecordingEnabled =>
+      getBool('autoRecordingEnabled', defaultValue: true);
 
-  set autoRecordingEnabled(bool value) => saveBool('autoRecordingEnabled', value);
+  set autoRecordingEnabled(bool value) =>
+      saveBool('autoRecordingEnabled', value);
 
   // Developer Diagnostics
   bool get devLogsToFileEnabled => getBool('devLogsToFileEnabled');
 
-  set devLogsToFileEnabled(bool value) => saveBool('devLogsToFileEnabled', value);
+  set devLogsToFileEnabled(bool value) =>
+      saveBool('devLogsToFileEnabled', value);
 
-  bool get permissionStoreRecordingsEnabled => getBool('permissionStoreRecordingsEnabled');
+  bool get permissionStoreRecordingsEnabled =>
+      getBool('permissionStoreRecordingsEnabled');
 
-  set permissionStoreRecordingsEnabled(bool value) => saveBool('permissionStoreRecordingsEnabled', value);
+  set permissionStoreRecordingsEnabled(bool value) =>
+      saveBool('permissionStoreRecordingsEnabled', value);
 
-  bool get unlimitedLocalStorageEnabled => getBool('unlimitedLocalStorageEnabled');
+  bool get unlimitedLocalStorageEnabled =>
+      getBool('unlimitedLocalStorageEnabled');
 
   /// Auto-remove synced phone-local recording copies after [autoRemoveSyncedCopiesDays].
   /// Default ON for new users (no stored value): cloud storage keeps the data, the
   /// local file is only a safety copy. Existing installs are pinned OFF once by
   /// [migrateAutoRemoveSyncedCopiesDefault] so upgrading users keep today's
   /// keep-everything behaviour until they opt in.
-  bool get autoRemoveSyncedCopies => getBool('autoRemoveSyncedCopies', defaultValue: true);
+  bool get autoRemoveSyncedCopies =>
+      getBool('autoRemoveSyncedCopies', defaultValue: true);
 
-  set autoRemoveSyncedCopies(bool value) => saveBool('autoRemoveSyncedCopies', value);
+  set autoRemoveSyncedCopies(bool value) =>
+      saveBool('autoRemoveSyncedCopies', value);
 
   /// One-time split of the auto-remove default, decided on the FIRST launch
   /// that runs this build. `onboardingCompleted == true` can only mean "an
@@ -1048,10 +1234,12 @@ class SharedPreferencesUtil {
   /// [unlimitedLocalStorageEnabled], under either policy.
   static const localAudioRecent = 'recent';
   String get localAudioRetention => getString('localAudioRetention');
-  set localAudioRetention(String value) => saveString('localAudioRetention', value);
+  set localAudioRetention(String value) =>
+      saveString('localAudioRetention', value);
 
   /// The 7-day / 2 GB policy governs this install's confirmed audio ("Always" is off).
-  bool get localAudioRecentPolicy => localAudioRetention == localAudioRecent && !unlimitedLocalStorageEnabled;
+  bool get localAudioRecentPolicy =>
+      localAudioRetention == localAudioRecent && !unlimitedLocalStorageEnabled;
 
   /// New installs only: decided on the first launch that runs this build, like
   /// [migrateAutoRemoveSyncedCopiesDefault]. Not yet onboarded means a new install, which gets the
@@ -1063,78 +1251,99 @@ class SharedPreferencesUtil {
     if (prefs.getBool(markerKey) ?? false) return;
     if (!(prefs.getBool('onboardingCompleted') ?? false)) {
       // Policy first, marker second, so a crash re-runs instead of half-applying.
-      if (!await prefs.setString('localAudioRetention', localAudioRecent)) return;
+      if (!await prefs.setString('localAudioRetention', localAudioRecent))
+        return;
     }
     await prefs.setBool(markerKey, true);
   }
 
   /// Retention window, in days, for synced phone-local copies.
-  int get autoRemoveSyncedCopiesDays => getInt('autoRemoveSyncedCopiesDays', defaultValue: 30);
+  int get autoRemoveSyncedCopiesDays =>
+      getInt('autoRemoveSyncedCopiesDays', defaultValue: 30);
 
-  set autoRemoveSyncedCopiesDays(int value) => saveInt('autoRemoveSyncedCopiesDays', value);
+  set autoRemoveSyncedCopiesDays(int value) =>
+      saveInt('autoRemoveSyncedCopiesDays', value);
 
-  set unlimitedLocalStorageEnabled(bool value) => saveBool('unlimitedLocalStorageEnabled', value);
+  set unlimitedLocalStorageEnabled(bool value) =>
+      saveBool('unlimitedLocalStorageEnabled', value);
 
   // Whether connected device supports new multi-file storage sync (persisted so it works when disconnected)
-  bool get deviceSupportsMultiFileSync => getBool('deviceSupportsMultiFileSync');
+  bool get deviceSupportsMultiFileSync =>
+      getBool('deviceSupportsMultiFileSync');
 
-  set deviceSupportsMultiFileSync(bool value) => saveBool('deviceSupportsMultiFileSync', value);
+  set deviceSupportsMultiFileSync(bool value) =>
+      saveBool('deviceSupportsMultiFileSync', value);
 
   bool get hasSpeakerProfile => getBool('hasSpeakerProfile');
 
   set hasSpeakerProfile(bool value) => saveBool('hasSpeakerProfile', value);
 
-  bool get showDiscardedMemories => getBool('showDiscardedMemories', defaultValue: false);
+  bool get showDiscardedMemories =>
+      getBool('showDiscardedMemories', defaultValue: false);
 
-  set showDiscardedMemories(bool value) => saveBool('showDiscardedMemories', value);
+  set showDiscardedMemories(bool value) =>
+      saveBool('showDiscardedMemories', value);
 
   /// `tooShort` or `discardedOnly` while Home should explain a missing conversation.
   String get homeEmptyExplanation => getString('homeEmptyExplanation');
 
-  set homeEmptyExplanation(String value) => saveString('homeEmptyExplanation', value);
+  set homeEmptyExplanation(String value) =>
+      saveString('homeEmptyExplanation', value);
 
   bool get discardedOnlyExplained => getBool('discardedOnlyExplained');
 
-  set discardedOnlyExplained(bool value) => saveBool('discardedOnlyExplained', value);
+  set discardedOnlyExplained(bool value) =>
+      saveBool('discardedOnlyExplained', value);
 
   /// When Home last showed the switch-to-yearly row (ms since epoch); it shows at most every 30 days.
   int get yearlySwitchHomeShownAt => getInt('yearlySwitchHomeShownAt');
 
-  set yearlySwitchHomeShownAt(int value) => saveInt('yearlySwitchHomeShownAt', value);
+  set yearlySwitchHomeShownAt(int value) =>
+      saveInt('yearlySwitchHomeShownAt', value);
 
   // Show short conversations - default is false (hidden)
-  bool get showShortConversations => getBool('showShortConversations', defaultValue: false);
+  bool get showShortConversations =>
+      getBool('showShortConversations', defaultValue: false);
 
-  set showShortConversations(bool value) => saveBool('showShortConversations', value);
+  set showShortConversations(bool value) =>
+      saveBool('showShortConversations', value);
 
   // Short conversation threshold in seconds - default is 60 (1 minute)
   // Options: 60 (1 min), 120 (2 min), 180 (3 min), 240 (4 min), 300 (5 min)
-  int get shortConversationThreshold => getInt('v2/shortConversationThreshold', defaultValue: 0);
+  int get shortConversationThreshold =>
+      getInt('v2/shortConversationThreshold', defaultValue: 0);
 
-  set shortConversationThreshold(int value) => saveInt('v2/shortConversationThreshold', value);
+  set shortConversationThreshold(int value) =>
+      saveInt('v2/shortConversationThreshold', value);
 
   // Transcription settings (cached for fast preload)
   bool get cachedSingleLanguageMode => getBool('cachedSingleLanguageMode');
 
-  set cachedSingleLanguageMode(bool value) => saveBool('cachedSingleLanguageMode', value);
+  set cachedSingleLanguageMode(bool value) =>
+      saveBool('cachedSingleLanguageMode', value);
 
-  List<String> get cachedTranscriptionVocabulary => getStringList('cachedTranscriptionVocabulary');
+  List<String> get cachedTranscriptionVocabulary =>
+      getStringList('cachedTranscriptionVocabulary');
 
-  set cachedTranscriptionVocabulary(List<String> value) => saveStringList('cachedTranscriptionVocabulary', value);
+  set cachedTranscriptionVocabulary(List<String> value) =>
+      saveStringList('cachedTranscriptionVocabulary', value);
 
   // User primary language preferences
   String get userPrimaryLanguage => getString('userPrimaryLanguage');
 
-  set userPrimaryLanguage(String value) => saveString('userPrimaryLanguage', value);
+  set userPrimaryLanguage(String value) =>
+      saveString('userPrimaryLanguage', value);
 
   // Last served picker options, JSON name -> code.
   String get cachedAvailableLanguages => getString('cachedAvailableLanguages');
 
-  set cachedAvailableLanguages(String value) => saveString('cachedAvailableLanguages', value);
+  set cachedAvailableLanguages(String value) =>
+      saveString('cachedAvailableLanguages', value);
 
   bool get hasSetPrimaryLanguage => getBool('hasSetPrimaryLanguage');
 
-  set hasSetPrimaryLanguage(bool value) => saveBool('hasSetPrimaryLanguage', value);
+  set hasSetPrimaryLanguage(bool value) =>
+      saveBool('hasSetPrimaryLanguage', value);
 
   int get currentStorageBytes => getInt('currentStorageBytes');
 
@@ -1144,10 +1353,12 @@ class SharedPreferencesUtil {
 
   set previousStorageBytes(int value) => saveInt('previousStorageBytes', value);
 
-  int get enabledAppsCount => appsList.where((element) => element.enabled).length;
+  int get enabledAppsCount =>
+      appsList.where((element) => element.enabled).length;
 
-  int get enabledAppsIntegrationsCount =>
-      appsList.where((element) => element.enabled && element.worksExternally()).length;
+  int get enabledAppsIntegrationsCount => appsList
+      .where((element) => element.enabled && element.worksExternally())
+      .length;
 
   bool get showConversationDeleteConfirmation {
     if (!getBool('conversationDeleteCascadeMigrated')) {
@@ -1158,17 +1369,23 @@ class SharedPreferencesUtil {
     return getBool('showConversationDeleteConfirmation', defaultValue: true);
   }
 
-  set showConversationDeleteConfirmation(bool value) => saveBool("showConversationDeleteConfirmation", value);
+  set showConversationDeleteConfirmation(bool value) =>
+      saveBool("showConversationDeleteConfirmation", value);
 
-  bool get showActionItemDeleteConfirmation => getBool('showActionItemDeleteConfirmation', defaultValue: true);
+  bool get showActionItemDeleteConfirmation =>
+      getBool('showActionItemDeleteConfirmation', defaultValue: true);
 
-  set showActionItemDeleteConfirmation(bool value) => saveBool('showActionItemDeleteConfirmation', value);
+  set showActionItemDeleteConfirmation(bool value) =>
+      saveBool('showActionItemDeleteConfirmation', value);
 
   bool get showGetOmiCard => getBool('showGetOmiCard', defaultValue: true);
 
   set showGetOmiCard(bool value) => saveBool('showGetOmiCard', value);
 
-  List<T> _decodeCachedList<T>(String key, T Function(Map<String, dynamic> json) fromJson) {
+  List<T> _decodeCachedList<T>(
+    String key,
+    T Function(Map<String, dynamic> json) fromJson,
+  ) {
     final items = <T>[];
     for (final encoded in getStringList(key)) {
       try {
@@ -1176,16 +1393,21 @@ class SharedPreferencesUtil {
         if (decoded is Map<String, dynamic>) {
           items.add(fromJson(decoded));
         } else {
-          Logger.debug('Skipping unreadable ${key.split(':').first} entry: ${decoded.runtimeType}');
+          Logger.debug(
+            'Skipping unreadable ${key.split(':').first} entry: ${decoded.runtimeType}',
+          );
         }
       } catch (e) {
-        Logger.debug('Skipping unreadable ${key.split(':').first} entry: ${e.runtimeType}');
+        Logger.debug(
+          'Skipping unreadable ${key.split(':').first} entry: ${e.runtimeType}',
+        );
       }
     }
     return items;
   }
 
-  List<App> get appsList => _decodeCachedList('appsList', (json) => App.fromJson(json));
+  List<App> get appsList =>
+      _decodeCachedList('appsList', (json) => App.fromJson(json));
 
   set appsList(List<App> value) {
     final List<String> apps = value.map((e) => jsonEncode(e.toJson())).toList();
@@ -1210,38 +1432,52 @@ class SharedPreferencesUtil {
     }
   }
 
-  String get selectedChatAppId => getString('selectedChatAppId2', defaultValue: 'no_selected');
+  String get selectedChatAppId =>
+      getString('selectedChatAppId2', defaultValue: 'no_selected');
 
-  set selectedChatAppId(String value) => saveString('selectedChatAppId2', value);
+  set selectedChatAppId(String value) =>
+      saveString('selectedChatAppId2', value);
 
   /// Composer text kept across app close/kill. Cleared only after a send is
   /// accepted, so a failed or interrupted send still restores on reopen.
-  String get chatMessageDraft => getString('chatMessageDraft', defaultValue: '');
+  String get chatMessageDraft =>
+      getString('chatMessageDraft', defaultValue: '');
 
   set chatMessageDraft(String value) => saveString('chatMessageDraft', value);
 
-  String get lastUsedSummarizationAppId => getString('lastUsedSummarizationAppId');
+  String get lastUsedSummarizationAppId =>
+      getString('lastUsedSummarizationAppId');
 
-  set lastUsedSummarizationAppId(String value) => saveString('lastUsedSummarizationAppId', value);
+  set lastUsedSummarizationAppId(String value) =>
+      saveString('lastUsedSummarizationAppId', value);
 
-  String get preferredSummarizationAppId => getString('preferredSummarizationAppId');
+  String get preferredSummarizationAppId =>
+      getString('preferredSummarizationAppId');
 
-  set preferredSummarizationAppId(String value) => saveString('preferredSummarizationAppId', value);
+  set preferredSummarizationAppId(String value) =>
+      saveString('preferredSummarizationAppId', value);
 
   List<ServerConversation> get cachedConversations {
     if (getBool('migratedMemories')) {
       final cachedMemories = getStringList('cachedMemories');
       if (cachedMemories.isNotEmpty) {
-        cachedConversations = _decodeCachedList('cachedMemories', (json) => ServerConversation.fromJson(json));
+        cachedConversations = _decodeCachedList(
+          'cachedMemories',
+          (json) => ServerConversation.fromJson(json),
+        );
         saveBool('migratedMemories', true);
       }
     }
-    return _excludeConfirmedConversationDeletes(_decodeCachedList('cachedConversations', ServerConversation.fromJson));
+    return _excludeConfirmedConversationDeletes(
+      _decodeCachedList('cachedConversations', ServerConversation.fromJson),
+    );
   }
 
   set cachedConversations(List<ServerConversation> value) {
     _cachedConversationsGeneration++;
-    final conversations = _excludeConfirmedConversationDeletes(value).map((row) => jsonEncode(row.toJson())).toList();
+    final conversations = _excludeConfirmedConversationDeletes(value)
+        .map((row) => jsonEncode(row.toJson()))
+        .toList();
     saveStringList('cachedConversations', conversations);
   }
 
@@ -1272,7 +1508,8 @@ class SharedPreferencesUtil {
     );
   }
 
-  bool isConversationDeleteConfirmed(String id) => _confirmedConversationDeletes.contains(id);
+  bool isConversationDeleteConfirmed(String id) =>
+      _confirmedConversationDeletes.contains(id);
 
   /// Fence stale writers and persist the confirmed deletion before cache eviction.
   Future<void> recordConfirmedConversationDelete(String id) async {
@@ -1282,7 +1519,9 @@ class SharedPreferencesUtil {
     try {
       if (await _persistConversationCacheEviction(ownerUid, id)) return;
     } catch (error) {
-      Logger.debug('Conversation deletion marker write failed: ${error.runtimeType}');
+      Logger.debug(
+        'Conversation deletion marker write failed: ${error.runtimeType}',
+      );
       return;
     }
     Logger.debug('Conversation deletion marker write was rejected');
@@ -1300,16 +1539,22 @@ class SharedPreferencesUtil {
     final ownerUid = uid;
     for (var attempt = 0; attempt < 2; attempt++) {
       final generation = _cachedConversationsGeneration;
-      final legacy = getBool('migratedMemories') && getStringList('cachedMemories').isNotEmpty;
+      final legacy =
+          getBool('migratedMemories') &&
+          getStringList('cachedMemories').isNotEmpty;
       final key = legacy ? 'cachedMemories' : 'cachedConversations';
       final encoded = List<String>.of(getStringList(key));
-      var decoded = await offUiIsolate(() => decodeConversationCacheSnapshot(encoded),
-          size: encoded.fold<int>(0, (size, value) => size + value.length),
-          threshold: cachedConversationsBackgroundDecodeThreshold,
-          debugName: 'conversation_cache_decode');
-      if (session != _conversationCacheReadSession || uid != ownerUid) return [];
+      var decoded = await offUiIsolate(
+        () => decodeConversationCacheSnapshot(encoded),
+        size: encoded.fold<int>(0, (size, value) => size + value.length),
+        threshold: cachedConversationsBackgroundDecodeThreshold,
+        debugName: 'conversation_cache_decode',
+      );
+      if (session != _conversationCacheReadSession || uid != ownerUid)
+        return [];
       if (generation != _cachedConversationsGeneration) {
-        if (legacy) return []; // Never retry an old migration over a newer cache writer.
+        if (legacy)
+          return []; // Never retry an old migration over a newer cache writer.
         continue;
       }
       for (final type in decoded.unreadableTypes) {
@@ -1320,19 +1565,26 @@ class SharedPreferencesUtil {
         // write/clear after its await too.
         final migrationGeneration = generation + 1;
         await cacheConversations(decoded.conversations);
-        if (session != _conversationCacheReadSession || uid != ownerUid) return [];
+        if (session != _conversationCacheReadSession || uid != ownerUid)
+          return [];
         if (_cachedConversationsGeneration != migrationGeneration) return [];
         // The old getter reads the just-written modern wire form. Preserve
         // that normalization instead of returning pre-round-trip legacy rows.
-        final normalized = List<String>.of(getStringList('cachedConversations'));
-        decoded = await offUiIsolate(() => decodeConversationCacheSnapshot(normalized),
-            size: normalized.fold<int>(0, (size, value) => size + value.length),
-            threshold: cachedConversationsBackgroundDecodeThreshold,
-            debugName: 'conversation_cache_decode');
-        if (session != _conversationCacheReadSession || uid != ownerUid) return [];
+        final normalized = List<String>.of(
+          getStringList('cachedConversations'),
+        );
+        decoded = await offUiIsolate(
+          () => decodeConversationCacheSnapshot(normalized),
+          size: normalized.fold<int>(0, (size, value) => size + value.length),
+          threshold: cachedConversationsBackgroundDecodeThreshold,
+          debugName: 'conversation_cache_decode',
+        );
+        if (session != _conversationCacheReadSession || uid != ownerUid)
+          return [];
         if (_cachedConversationsGeneration != migrationGeneration) return [];
         await saveBool('migratedMemories', true);
-        if (session != _conversationCacheReadSession || uid != ownerUid) return [];
+        if (session != _conversationCacheReadSession || uid != ownerUid)
+          return [];
         if (_cachedConversationsGeneration != migrationGeneration) return [];
       }
       return _excludeConfirmedConversationDeletes(decoded.conversations);
@@ -1351,12 +1603,18 @@ class SharedPreferencesUtil {
     final generation = ++_cachedConversationsGeneration;
     final session = _conversationCacheReadSession;
     final ownerUid = uid;
-    final snapshot = List<ServerConversation>.of(_excludeConfirmedConversationDeletes(value));
-    final encoded = await offUiIsolate(() => [for (final c in snapshot) jsonEncode(c.toJson())],
-        size: snapshot.length,
-        threshold: cachedConversationsBackgroundEncodeThreshold,
-        debugName: 'conversation_cache_encode');
-    if (generation != _cachedConversationsGeneration || session != _conversationCacheReadSession || uid != ownerUid) {
+    final snapshot = List<ServerConversation>.of(
+      _excludeConfirmedConversationDeletes(value),
+    );
+    final encoded = await offUiIsolate(
+      () => [for (final c in snapshot) jsonEncode(c.toJson())],
+      size: snapshot.length,
+      threshold: cachedConversationsBackgroundEncodeThreshold,
+      debugName: 'conversation_cache_encode',
+    );
+    if (generation != _cachedConversationsGeneration ||
+        session != _conversationCacheReadSession ||
+        uid != ownerUid) {
       return;
     }
     await saveStringList('cachedConversations', encoded);
@@ -1368,18 +1626,23 @@ class SharedPreferencesUtil {
   Future<bool> evictCachedConversation(String id) async {
     final session = _conversationCacheReadSession;
     final ownerUid = uid;
-    bool current() => session == _conversationCacheReadSession && uid == ownerUid;
+    bool current() =>
+        session == _conversationCacheReadSession && uid == ownerUid;
     try {
       for (var attempt = 0; attempt < 2; attempt++) {
         final generation = ++_cachedConversationsGeneration;
         final snapshots = {
           'cachedConversations': getStringList('cachedConversations'),
-          if (getBool('migratedMemories')) 'cachedMemories': getStringList('cachedMemories'),
+          if (getBool('migratedMemories'))
+            'cachedMemories': getStringList('cachedMemories'),
         };
-        final size = snapshots.values.expand((rows) => rows).fold<int>(0, (total, row) => total + row.length);
+        final size = snapshots.values
+            .expand((rows) => rows)
+            .fold<int>(0, (total, row) => total + row.length);
         final retained = await offUiIsolate(
           () => {
-            for (final entry in snapshots.entries) entry.key: entry.value.where((row) => !_hasId(row, id)).toList(),
+            for (final entry in snapshots.entries)
+              entry.key: entry.value.where((row) => !_hasId(row, id)).toList(),
           },
           size: size,
           threshold: cachedConversationsBackgroundDecodeThreshold,
@@ -1389,8 +1652,10 @@ class SharedPreferencesUtil {
         if (generation != _cachedConversationsGeneration) continue;
         // SharedPreferences can reflect an earlier rejected write in memory.
         // Check both snapshots on disk before retiring the persisted marker.
-        final writes =
-            await Future.wait([for (final entry in retained.entries) saveStringList(entry.key, entry.value)]);
+        final writes = await Future.wait([
+          for (final entry in retained.entries)
+            saveStringList(entry.key, entry.value),
+        ]);
         if (!current()) return false;
         if (writes.any((saved) => !saved)) break;
         if (generation != _cachedConversationsGeneration) continue;
@@ -1398,7 +1663,10 @@ class SharedPreferencesUtil {
           final key = _conversationCacheEvictionKey(ownerUid);
           final pending = getStringList(key);
           if (pending.contains(id)) {
-            await saveStringList(key, pending.where((candidate) => candidate != id).toList());
+            await saveStringList(
+              key,
+              pending.where((candidate) => candidate != id).toList(),
+            );
           }
         }
         return true;
@@ -1408,8 +1676,12 @@ class SharedPreferencesUtil {
     }
     // Preferences can reflect an unsuccessful write in memory. Record the
     // confirmed ID separately so either stale snapshot stays hidden on restart.
-    if (current() && ownerUid.isNotEmpty && !await _persistConversationCacheEviction(ownerUid, id)) {
-      throw StateError('Could not persist confirmed conversation cache eviction');
+    if (current() &&
+        ownerUid.isNotEmpty &&
+        !await _persistConversationCacheEviction(ownerUid, id)) {
+      throw StateError(
+        'Could not persist confirmed conversation cache eviction',
+      );
     }
     return false;
   }
@@ -1422,24 +1694,34 @@ class SharedPreferencesUtil {
     return saveStringList(key, {...getStringList(key), id}.toList());
   }
 
-  List<ServerConversation> _excludeConfirmedConversationDeletes(List<ServerConversation> rows) {
+  List<ServerConversation> _excludeConfirmedConversationDeletes(
+    List<ServerConversation> rows,
+  ) {
     final ownerUid = uid;
     final ids = {
       ..._confirmedConversationDeletes,
-      if (ownerUid.isNotEmpty) ...getStringList(_conversationCacheEvictionKey(ownerUid)),
+      if (ownerUid.isNotEmpty)
+        ...getStringList(_conversationCacheEvictionKey(ownerUid)),
     };
-    return ids.isEmpty ? rows : rows.where((row) => !ids.contains(row.id)).toList();
+    return ids.isEmpty
+        ? rows
+        : rows.where((row) => !ids.contains(row.id)).toList();
   }
 
   List<ServerMessage> get cachedMessages {
     // Older caches discarded journal provenance, so automatic cards cannot be
     // distinguished from rich replies. Rehydrate those from canonical history.
     if (getInt('cachedMessagesSchema') != 1) return [];
-    return _decodeCachedList('cachedMessages', (json) => ServerMessage.fromJson(json));
+    return _decodeCachedList(
+      'cachedMessages',
+      (json) => ServerMessage.fromJson(json),
+    );
   }
 
   set cachedMessages(List<ServerMessage> value) {
-    final List<String> messages = value.map((e) => jsonEncode(e.toJson())).toList();
+    final List<String> messages = value
+        .map((e) => jsonEncode(e.toJson()))
+        .toList();
     saveStringList('cachedMessages', messages);
     saveInt('cachedMessagesSchema', 1);
   }
@@ -1451,17 +1733,23 @@ class SharedPreferencesUtil {
     _scopeLegacyUserData(ownerUid);
     final deleted = confirmedMemoryDeletionIds;
     return _decodeCachedList(
-      _userScopedKey('pendingMemories', ownerUid),
-      (json) => Memory.fromJson(json),
-    ).where((memory) => memory.uid == ownerUid && !deleted.contains(memory.id)).toList();
+          _userScopedKey('pendingMemories', ownerUid),
+          (json) => Memory.fromJson(json),
+        )
+        .where(
+          (memory) => memory.uid == ownerUid && !deleted.contains(memory.id),
+        )
+        .toList();
   }
 
   set pendingMemories(List<Memory> value) {
     final ownerUid = uid;
     if (ownerUid.isEmpty) return;
     final deleted = confirmedMemoryDeletionIds;
-    final List<String> memories =
-        value.where((row) => !deleted.contains(row.id)).map((row) => jsonEncode(row.toJson())).toList();
+    final List<String> memories = value
+        .where((row) => !deleted.contains(row.id))
+        .map((row) => jsonEncode(row.toJson()))
+        .toList();
     saveStringList(_userScopedKey('pendingMemories', ownerUid), memories);
   }
 
@@ -1477,7 +1765,12 @@ class SharedPreferencesUtil {
     final owner = ownerUid ?? uid;
     if (owner.isEmpty) return;
     final key = _userScopedKey('pendingMemories', owner);
-    saveStringList(key, getStringList(key).where((encoded) => !_hasId(encoded, memoryId)).toList());
+    saveStringList(
+      key,
+      getStringList(key)
+          .where((encoded) => !_hasId(encoded, memoryId))
+          .toList(),
+    );
   }
 
   static bool _hasId(String encoded, String id) {
@@ -1495,20 +1788,25 @@ class SharedPreferencesUtil {
     saveStringList(_userScopedKey('pendingMemories', ownerUid), []);
   }
 
-  List<Person> get cachedPeople => _decodeCachedList('cachedPeople', (json) => Person.fromJson(json));
+  List<Person> get cachedPeople =>
+      _decodeCachedList('cachedPeople', (json) => Person.fromJson(json));
 
   Person? getPersonById(String id) {
     return cachedPeople.firstWhereOrNull((element) => element.id == id);
   }
 
   set cachedPeople(List<Person> value) {
-    final List<String> people = value.map((e) => jsonEncode(e.toJson())).toList();
+    final List<String> people = value
+        .map((e) => jsonEncode(e.toJson()))
+        .toList();
     saveStringList('cachedPeople', people);
   }
 
-  bool get cachedPeopleStatsTruncated => _preferences?.get('cachedPeopleStatsTruncated') == true;
+  bool get cachedPeopleStatsTruncated =>
+      _preferences?.get('cachedPeopleStatsTruncated') == true;
 
-  set cachedPeopleStatsTruncated(bool value) => saveBool('cachedPeopleStatsTruncated', value);
+  set cachedPeopleStatsTruncated(bool value) =>
+      saveBool('cachedPeopleStatsTruncated', value);
 
   addCachedPerson(Person person) {
     final List<Person> people = cachedPeople;
@@ -1562,28 +1860,39 @@ class SharedPreferencesUtil {
   /// The one-time "label all speakers, then tap Done" tip has been shown on this install.
   bool get speakerLabelingTipShown => getBool('speakerLabelingTipShown');
 
-  set speakerLabelingTipShown(bool value) => saveBool('speakerLabelingTipShown', value);
+  set speakerLabelingTipShown(bool value) =>
+      saveBool('speakerLabelingTipShown', value);
 
   ServerConversation? get modifiedConversationDetails {
     final String conversation = getString('modifiedConversationDetails');
     if (conversation.isEmpty) return null;
     try {
       final decoded = jsonDecode(conversation);
-      if (decoded is Map<String, dynamic>) return ServerConversation.fromJson(decoded);
-      Logger.debug('Skipping unreadable modifiedConversationDetails: ${decoded.runtimeType}');
+      if (decoded is Map<String, dynamic>)
+        return ServerConversation.fromJson(decoded);
+      Logger.debug(
+        'Skipping unreadable modifiedConversationDetails: ${decoded.runtimeType}',
+      );
     } catch (e) {
-      Logger.debug('Skipping unreadable modifiedConversationDetails: ${e.runtimeType}');
+      Logger.debug(
+        'Skipping unreadable modifiedConversationDetails: ${e.runtimeType}',
+      );
     }
     return null;
   }
 
   set modifiedConversationDetails(ServerConversation? value) {
-    saveString('modifiedConversationDetails', value == null ? '' : jsonEncode(value.toJson()));
+    saveString(
+      'modifiedConversationDetails',
+      value == null ? '' : jsonEncode(value.toJson()),
+    );
   }
 
-  set calendarPermissionAlreadyRequested(bool value) => saveBool('calendarPermissionAlreadyRequested', value);
+  set calendarPermissionAlreadyRequested(bool value) =>
+      saveBool('calendarPermissionAlreadyRequested', value);
 
-  bool get calendarPermissionAlreadyRequested => getBool('calendarPermissionAlreadyRequested');
+  bool get calendarPermissionAlreadyRequested =>
+      getBool('calendarPermissionAlreadyRequested');
 
   set calendarEnabled(bool value) => saveBool('calendarEnabled', value);
 
@@ -1649,10 +1958,12 @@ class SharedPreferencesUtil {
     preferredSummarizationAppId = '';
     calendarEnabled = false;
     _preferences?.remove('cachedMemories');
-    if (ownerUid.isNotEmpty) _preferences?.remove(_userScopedKey('cachedMemories', ownerUid));
+    if (ownerUid.isNotEmpty)
+      _preferences?.remove(_userScopedKey('cachedMemories', ownerUid));
   }
 
-  String _userScopedKey(String baseKey, String ownerUid) => '$baseKey:$ownerUid';
+  String _userScopedKey(String baseKey, String ownerUid) =>
+      '$baseKey:$ownerUid';
 
   void scopeLegacyUserDataForCurrentUser() {
     final ownerUid = uid;
@@ -1666,16 +1977,24 @@ class SharedPreferencesUtil {
     final pendingKey = _userScopedKey('pendingMemories', ownerUid);
     final legacyPending = preferences.getStringList('pendingMemories');
     if (legacyPending != null) {
-      final scopedPending = preferences.getStringList(pendingKey) ?? const <String>[];
-      preferences.setStringList(pendingKey, {...scopedPending, ...legacyPending}.toList());
+      final scopedPending =
+          preferences.getStringList(pendingKey) ?? const <String>[];
+      preferences.setStringList(
+        pendingKey,
+        {...scopedPending, ...legacyPending}.toList(),
+      );
     }
     preferences.remove('pendingMemories');
 
     final memoriesKey = _userScopedKey('cachedMemories', ownerUid);
     final legacyMemories = preferences.getStringList('cachedMemories');
     if (legacyMemories != null) {
-      final scopedMemories = preferences.getStringList(memoriesKey) ?? const <String>[];
-      preferences.setStringList(memoriesKey, {...scopedMemories, ...legacyMemories}.toList());
+      final scopedMemories =
+          preferences.getStringList(memoriesKey) ?? const <String>[];
+      preferences.setStringList(
+        memoriesKey,
+        {...scopedMemories, ...legacyMemories}.toList(),
+      );
     }
     preferences.remove('cachedMemories');
 
@@ -1683,14 +2002,19 @@ class SharedPreferencesUtil {
     final legacyGoals = preferences.getString('goals_tracker_local_goals');
     if (legacyGoals != null) {
       final scopedGoals = preferences.getString(goalsKey);
-      preferences.setString(goalsKey, _mergeJsonLists(scopedGoals, legacyGoals));
+      preferences.setString(
+        goalsKey,
+        _mergeJsonLists(scopedGoals, legacyGoals),
+      );
     }
     preferences.remove('goals_tracker_local_goals');
   }
 
   String _mergeJsonLists(String? existing, String legacy) {
     try {
-      final existingItems = existing == null ? <dynamic>[] : jsonDecode(existing) as List<dynamic>;
+      final existingItems = existing == null
+          ? <dynamic>[]
+          : jsonDecode(existing) as List<dynamic>;
       final legacyItems = jsonDecode(legacy) as List<dynamic>;
       final merged = <String, dynamic>{};
       for (final item in [...existingItems, ...legacyItems]) {
@@ -1706,13 +2030,17 @@ class SharedPreferencesUtil {
 
   set foundOmiSource(String value) => saveString('foundOmiSource', value);
 
-  set locationPermissionRequested(bool value) => saveBool('locationPermissionRequested', value);
+  set locationPermissionRequested(bool value) =>
+      saveBool('locationPermissionRequested', value);
 
-  bool get locationPermissionRequested => getBool('locationPermissionRequested');
+  bool get locationPermissionRequested =>
+      getBool('locationPermissionRequested');
 
-  set companionAssociationPrompted(bool value) => saveBool('companionAssociationPrompted', value);
+  set companionAssociationPrompted(bool value) =>
+      saveBool('companionAssociationPrompted', value);
 
-  bool get companionAssociationPrompted => getBool('companionAssociationPrompted');
+  bool get companionAssociationPrompted =>
+      getBool('companionAssociationPrompted');
 
   //--------------------------- Announcements ---------------------------------//
 
@@ -1720,12 +2048,14 @@ class SharedPreferencesUtil {
   // Empty string means fresh install
   String get lastKnownAppVersion => getString('lastKnownAppVersion');
 
-  set lastKnownAppVersion(String value) => saveString('lastKnownAppVersion', value);
+  set lastKnownAppVersion(String value) =>
+      saveString('lastKnownAppVersion', value);
 
   // Last known firmware version - used to detect firmware upgrades
   String get lastKnownFirmwareVersion => getString('lastKnownFirmwareVersion');
 
-  set lastKnownFirmwareVersion(String value) => saveString('lastKnownFirmwareVersion', value);
+  set lastKnownFirmwareVersion(String value) =>
+      saveString('lastKnownFirmwareVersion', value);
 
   // Last time general announcements were checked
   DateTime? get lastAnnouncementCheckTime {
@@ -1748,27 +2078,41 @@ class SharedPreferencesUtil {
     final value = _preferences?.get(key);
     if (value == null) return fallback;
     if (value is T) return value as T;
-    if (!PhysicalQualification.enabled) unawaited(_quarantine(key, value, reason: 'type_mismatch'));
+    if (!PhysicalQualification.enabled)
+      unawaited(_quarantine(key, value, reason: 'type_mismatch'));
     return fallback;
   }
 
   String getString(String key, {String defaultValue = ''}) =>
-      PhysicalQualification.enabled ? _preferences?.getString(key) ?? defaultValue : _readOrDefault(key, defaultValue);
+      PhysicalQualification.enabled
+      ? _preferences?.getString(key) ?? defaultValue
+      : _readOrDefault(key, defaultValue);
 
   int getInt(String key, {int defaultValue = 0}) =>
-      PhysicalQualification.enabled ? _preferences?.getInt(key) ?? defaultValue : _readOrDefault(key, defaultValue);
+      PhysicalQualification.enabled
+      ? _preferences?.getInt(key) ?? defaultValue
+      : _readOrDefault(key, defaultValue);
 
   bool getBool(String key, {bool defaultValue = false}) =>
-      PhysicalQualification.enabled ? _preferences?.getBool(key) ?? defaultValue : _readOrDefault(key, defaultValue);
+      PhysicalQualification.enabled
+      ? _preferences?.getBool(key) ?? defaultValue
+      : _readOrDefault(key, defaultValue);
 
   double getDouble(String key, {double defaultValue = 0.0}) =>
-      PhysicalQualification.enabled ? _preferences?.getDouble(key) ?? defaultValue : _readOrDefault(key, defaultValue);
+      PhysicalQualification.enabled
+      ? _preferences?.getDouble(key) ?? defaultValue
+      : _readOrDefault(key, defaultValue);
 
-  List<String> getStringList(String key, {List<String> defaultValue = const []}) {
-    if (PhysicalQualification.enabled) return _preferences?.getStringList(key) ?? defaultValue;
+  List<String> getStringList(
+    String key, {
+    List<String> defaultValue = const [],
+  }) {
+    if (PhysicalQualification.enabled)
+      return _preferences?.getStringList(key) ?? defaultValue;
     final value = _preferences?.get(key);
     // A list loaded from disk is List<Object?>, not List<String>; see _isStoredStringList.
-    if (value is List && value is! List<String> && _isStoredStringList(value)) return List<String>.from(value);
+    if (value is List && value is! List<String> && _isStoredStringList(value))
+      return List<String>.from(value);
     return _readOrDefault(key, defaultValue);
   }
 
@@ -1786,11 +2130,14 @@ class SharedPreferencesUtil {
     return await write ?? false;
   }
 
-  Future<bool> saveInt(String key, int value) async => await _preferences?.setInt(key, value) ?? false;
+  Future<bool> saveInt(String key, int value) async =>
+      await _preferences?.setInt(key, value) ?? false;
 
-  Future<bool> saveBool(String key, bool value) async => await _preferences?.setBool(key, value) ?? false;
+  Future<bool> saveBool(String key, bool value) async =>
+      await _preferences?.setBool(key, value) ?? false;
 
-  Future<bool> saveDouble(String key, double value) async => await _preferences?.setDouble(key, value) ?? false;
+  Future<bool> saveDouble(String key, double value) async =>
+      await _preferences?.setDouble(key, value) ?? false;
 
   Future<bool> saveStringList(String key, List<String> value) async {
     if (key == 'appsList') _appsListRevision++;
