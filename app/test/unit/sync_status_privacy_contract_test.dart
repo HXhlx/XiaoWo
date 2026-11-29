@@ -66,7 +66,7 @@ void main() {
   // with reconciliation both on and off. Here the real consumer/poller proves
   // the resulting legacy statuses preserve retained audio.
   final privacyCases =
-      jsonDecode(File('../backend/tests/fixtures/sync_status_privacy_cases.json').readAsStringSync()) as List<dynamic>;
+      jsonDecode(File('test/fixtures/sync_status_privacy_cases.json').readAsStringSync()) as List<dynamic>;
   for (final privacyCase in privacyCases) {
     for (final state in ['expired', 'queued', 'processing', 'failed', 'partial_failure']) {
       test('privacy ${privacyCase['case']} with legacy $state retains audio', () async {

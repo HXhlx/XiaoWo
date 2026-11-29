@@ -6,7 +6,7 @@ import 'package:omi/backend/schema/gen/storefront_wire.g.dart';
 
 void main() {
   test('storefront v2 golden decodes through the generated client', () {
-    final raw = File('../backend/tests/fixtures/storefront_v2/free_settings.json').readAsStringSync();
+    final raw = File('test/fixtures/storefront_v2/free_settings.json').readAsStringSync();
     final decoded = GeneratedStorefrontResponse.fromJson(jsonDecode(raw) as Map<String, dynamic>);
 
     expect(decoded.schemaVersion, 2);
@@ -24,9 +24,9 @@ void main() {
     expect(roundTrip.toJson(), decoded.toJson());
   });
   test('flagged at-cap copy decodes through the generated contract', () {
-    final raw = jsonDecode(File('../backend/tests/fixtures/storefront_v2/free_settings.json').readAsStringSync())
+    final raw = jsonDecode(File('test/fixtures/storefront_v2/free_settings.json').readAsStringSync())
         as Map<String, dynamic>;
-    raw['at_cap'] = jsonDecode(File('../backend/tests/fixtures/ladder_v1_at_cap.json').readAsStringSync());
+    raw['at_cap'] = jsonDecode(File('test/fixtures/ladder_v1_at_cap.json').readAsStringSync());
     final decoded = GeneratedStorefrontResponse.fromJson(raw);
     expect(decoded.atCap!.onDeviceUpgradeLine, 'Upgrade to Pro for speaker separation and higher accuracy');
     expect(decoded.atCap!.onDeviceLabel, 'Keep going on this phone');

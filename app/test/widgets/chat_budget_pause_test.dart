@@ -9,7 +9,7 @@ import 'storefront_plans_content_test.dart' show pumpSheet, capture;
 void main() {
   testWidgets('chat pause renders backend copy and upgrade without a send action', (tester) async {
     for (final plan in ['basic', 'plus', 'operator', 'architect']) {
-      final raw = jsonDecode(File('../backend/tests/fixtures/chat_at_cap_$plan.json').readAsStringSync())
+      final raw = jsonDecode(File('test/fixtures/chat_at_cap_$plan.json').readAsStringSync())
           as Map<String, dynamic>;
       final state = ChatAtCap.fromJson(raw);
       var upgraded = false;
