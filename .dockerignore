@@ -3,9 +3,6 @@ desktop/
 **/.build
 **/node_modules
 .git
-backend/charts
 **/.venv
 **/__pycache__
-omi/
 .hermes/
-backend/edge/target
