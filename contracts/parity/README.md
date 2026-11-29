@@ -1,7 +1,7 @@
 # Cross-platform parity contracts
 
-小蜗 ships the same product on Flutter (iOS/Android), macOS, and Windows, backed by one
-Python backend. The recurring failure mode is a rule that gets fixed or changed on one
+小蜗 ships the same product on Flutter (iOS/Android), macOS, and Windows, backed by the
+configured remote service. The recurring failure mode is a rule that gets fixed or changed on one
 platform and silently diverges on another: local-day grouping was fixed for the app in
 #10198 and again for macOS in #10980 and #10984, the Windows task bucketing comment
 claims it mirrors the Flutter app while the app actually uses a different model (see
@@ -29,6 +29,12 @@ cross-platform decision instead of a single-platform drive-by.
 The [conversation summary contract](conversation-summary.md) and `conversation_summary.json`
 define one primary body across the remote service, Flutter, macOS, and Windows desktop, including edited overviews,
 section projections, and unattributed app results.
+
+The [device BLE protocol](device-ble-protocol.md) is the shared wire contract for
+Omi-family devices: GATT and settings UUIDs, codec IDs, the 3-byte audio packet header,
+and the PCM output contract. It binds the Flutter app's native BLE layer, the macOS
+desktop's CoreBluetooth implementation, and the device firmware; the Windows desktop has
+no BLE device layer. It is a prose contract without executable vectors.
 
 ## Conformance suites
 
