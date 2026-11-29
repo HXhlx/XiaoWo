@@ -2,7 +2,6 @@
 """Validate adopted released-client fixtures; no backend imports or network."""
 import argparse
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 import re
@@ -14,13 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = 'contracts/client-compat/catalog.json'
 POLICY = 'contracts/client-compat/support-policy.json'
 
-
-def load_comparator():
-    spec = importlib.util.spec_from_file_location('released_openapi_comparator', ROOT / 'backend/scripts/check_app_client_openapi_compatibility.py')
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module.CompatibilityChecker
 
 
 def safe_file(root, name):
@@ -36,37 +28,6 @@ def safe_file(root, name):
 def supported(release, policy):
     return any(policy['minimum_build'][p] is None or release['build'] >= policy['minimum_build'][p]
                for p in release['platforms'])
-
-
-def compare_projection(projection, head):
-    # Resolve only captured paths and their closure; unused endpoints stay unrestricted.
-    def refs(document, value, pointer, seen):
-        if isinstance(value, dict):
-            if '$ref' in value:
-                ref = value['$ref']
-                if not isinstance(ref, str) or not ref.startswith('#/'):
-                    raise ValueError(f'{pointer}: external/invalid $ref {ref!r}')
-                if ref not in seen:
-                    seen.add(ref)
-                    target = document
-                    try:
-                        for part in ref[2:].split('/'):
-                            target = target[part.replace('~1', '/').replace('~0', '~')]
-                    except (KeyError, TypeError):
-                        raise ValueError(f'{pointer}: unresolved $ref {ref}') from None
-                    refs(document, target, ref, seen)
-            for key, child in value.items():
-                refs(document, child, pointer + '/' + key, seen)
-        elif isinstance(value, list):
-            for index, child in enumerate(value):
-                refs(document, child, pointer + '/' + str(index), seen)
-    try:
-        for name in projection.get('paths', {}):
-            refs(projection, projection['paths'][name], name, set())
-            refs(head, head.get('paths', {}).get(name, {}), name, set())
-        return [str(issue) for issue in load_comparator()(projection, head).check()]
-    except ValueError as exc:
-        return [f'{exc}; include the transitive local reference closure when capturing the projection']
 
 
 def validate_distribution(row, root):
@@ -194,32 +155,6 @@ def validate_catalog(catalog, policy, root=ROOT, prior=None):
     return errors
 
 
-def read_repo_json(root, relative):
-    """Parsed JSON from disk, falling back to the HEAD blob.
-
-    Cone-mode sparse checkouts keep out-of-cone files in the index without
-    materialising them, and the OpenAPI doc lives in docs/, outside every
-    code surface's cone. Absent from both disk and HEAD, re-read the disk
-    path so the original failure surfaces.
-    """
-    path = root / relative
-    if path.is_file():
-        return json.loads(path.read_text())
-    blob = subprocess.run(['git', '-C', str(root), 'show', f'HEAD:{relative}'], capture_output=True, text=True)
-    if blob.returncode != 0:
-        return json.loads(path.read_text())
-    return json.loads(blob.stdout)
-
-
-def check_against_head(catalog, policy, root, head):
-    issues = []
-    for row in catalog['releases']:
-        if supported(row, policy):
-            projection = json.loads(safe_file(root, row['projection']).read_text())
-            issues += [f"{row['id']} {issue}; preserve the used shape or version the endpoint; replay C10, never edit the old fixture" for issue in compare_projection(projection, head)]
-    return issues
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', default='origin/main')
@@ -227,9 +162,10 @@ def main():
     catalog = json.loads((ROOT / CATALOG).read_text())
     policy = json.loads((ROOT / POLICY).read_text())
     old = subprocess.run(['git', 'show', f'{args.base}:{CATALOG}'], cwd=ROOT, capture_output=True, text=True)
+    # The server-side OpenAPI document this check used to diff against lived with
+    # the Python backend, which is gone from this fork. The catalog still records
+    # what each released client actually sends, so it stays validated on its own.
     errors = validate_catalog(catalog, policy, prior=json.loads(old.stdout) if old.returncode == 0 else None)
-    if not errors:
-        errors += check_against_head(catalog, policy, ROOT, read_repo_json(ROOT, 'docs/api-reference/app-client-openapi.json'))
     for error in errors:
         print(error)
     if not errors:

@@ -9,7 +9,6 @@ before check selection; unknown, red and unreachable all reach the full suite.
 
 from __future__ import annotations
 
-import base64
 import os
 import shutil
 import stat
@@ -22,18 +21,11 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from pre_push_ci_verified import (  # noqa: E402
-    DEPLOY_REGISTRY,
-    NotVerified,
-    decide,
-    deploy_workflow_files,
-    github_repo,
-)
+from pre_push_ci_verified import NotVerified, decide, github_repo  # noqa: E402
 
 SHA = "a" * 40
 TREE = "b" * 40
 REMOTE = "https://github.com/BasedHardware/omi.git"
-REGISTRY_SOURCE = 'LOCK_CONTRACTS = {"gcp_app.yml": LockContract("deploy-app")}\n'
 
 
 def run(name: str, conclusion: str | None, *, status: str = "completed", event: str = "push", path: str = "") -> dict:
@@ -53,7 +45,6 @@ def fake_github(
     tree: str = TREE,
     state: str = "success",
     statuses: int = 1,
-    registry: str | None = REGISTRY_SOURCE,
     commit_sha: str | None = None,
 ):
     def gh_api(endpoint: str):
@@ -61,11 +52,6 @@ def fake_github(
             return {"state": state, "total_count": statuses}
         if "actions/runs" in endpoint:
             return [{"workflow_runs": runs}]
-        if "/contents/" in endpoint:
-            if registry is None:
-                raise NotVerified("GitHub unreachable: contents read failed")
-            assert endpoint.endswith("?ref=main"), endpoint
-            return {"encoding": "base64", "content": base64.b64encode(registry.encode()).decode()}
         sha = endpoint.rsplit("/", 1)[-1]
         return {"sha": commit_sha or sha, "commit": {"tree": {"sha": tree}}}
 
@@ -126,25 +112,12 @@ class VerdictTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("not terminal", lines[-1])
 
-    def test_deploy_writers_neither_certify_nor_block(self):
+    def test_push_event_runs_are_all_ci(self):
+        # No deployment writers exist in this fork: a parked or red push run blocks.
         for status, conclusion in (("pending", None), ("completed", "cancelled"), ("completed", "failure")):
             with self.subTest(status=status, conclusion=conclusion):
-                deploy = run("Deploy App", conclusion, status=status, path=".github/workflows/gcp_app.yml")
-                self.assertTrue(verdict(fake_github([run("Backend Checks", "success"), deploy]))[0])
-        green_deploy_only = run("Deploy App", "success", path=".github/workflows/gcp_app.yml")
-        self.assertFalse(verdict(fake_github([green_deploy_only]))[0])
-
-    def test_unreadable_deploy_registry_judges_deploys_as_ci(self):
-        parked = run("Deploy App", None, status="pending", path=".github/workflows/gcp_app.yml")
-        for registry in (None, "LOCK_CONTRACTS = (", "OTHER = {}\n"):
-            with self.subTest(registry=registry):
-                gh_api = fake_github([run("Backend Checks", "success"), parked], registry=registry)
-                self.assertFalse(verdict(gh_api)[0])
-
-    def test_deploy_registry_comes_only_from_github_main(self):
-        source = (REPO_ROOT / "scripts/pre_push_ci_verified.py").read_text()
-        self.assertNotIn("git show", source)
-        self.assertNotIn("--registry-ref", (REPO_ROOT / "scripts/pre-push").read_text())
+                parked = run("Deploy App", conclusion, status=status, path=".github/workflows/gcp_app.yml")
+                self.assertFalse(verdict(fake_github([run("Backend Checks", "success"), parked]))[0])
 
     def test_non_ci_events_neither_certify_nor_block(self):
         scheduled = run("Nightly", "success", event="schedule")
@@ -209,11 +182,6 @@ class VerdictTests(unittest.TestCase):
             self.assertEqual(github_repo(url), "BasedHardware/omi", url)
         self.assertIsNone(github_repo("https://github.example.com/BasedHardware/omi.git"))
 
-    def test_deploy_registry_parses_from_the_real_policy(self):
-        files = deploy_workflow_files((REPO_ROOT / DEPLOY_REGISTRY).read_text(encoding="utf-8"))
-        self.assertIn("gcp_app.yml", files)
-        self.assertIn("gcp_backend.yml", files)
-
 
 FAKE_GH = """#!{python}
 import json, os, sys
@@ -261,9 +229,8 @@ class HookTests(unittest.TestCase):
             target = repo / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(REPO_ROOT / rel, target)
-        (repo / "scripts/dev-harness").mkdir()
-        (repo / "scripts/dev-harness/_resolve_python.sh").write_text(RESOLVER_STUB.format(python=sys.executable))
-        (repo / "scripts/pre_push_ci_prediction.py").write_text(FULL_SUITE_STUB)
+        (repo / "scripts/python_env.sh").write_text(RESOLVER_STUB.format(python=sys.executable), newline="\n")
+        (repo / "scripts/pre_push_ci_prediction.py").write_text(FULL_SUITE_STUB, newline="\n")
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "fixture")
         self.git("update-ref", "refs/remotes/origin/main", "HEAD")
@@ -272,7 +239,7 @@ class HookTests(unittest.TestCase):
         bin_dir = self.work / "bin"
         bin_dir.mkdir()
         gh = bin_dir / "gh"
-        gh.write_text(FAKE_GH.format(python=sys.executable))
+        gh.write_text(FAKE_GH.format(python=sys.executable), newline="\n")
         gh.chmod(gh.stat().st_mode | stat.S_IXUSR)
         self.path = f"{bin_dir}{os.pathsep}{os.environ['PATH']}"
 

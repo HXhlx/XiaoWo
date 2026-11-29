@@ -44,10 +44,6 @@ Consequences that must hold:
 - `.github/scripts/check-release-process-guards.py` — Codemagic still smokes
   both identities via `desktop/macos/scripts/smoke-signed-desktop-artifact.sh`; the retired
   qualification lane cannot be reintroduced
-- `backend/tests/unit/test_desktop_updates.py::TestBetaIdentityServing` —
-  identity-aware appcast/download serving
-- `backend/tests/unit/test_desktop_updates.py::TestAppcastEndpoint` —
-  stable-identity feed omits beta-channel items
 
 ## Path globs
 
@@ -56,5 +52,4 @@ Consequences that must hold:
 - `desktop/macos/Desktop/Sources/MainWindow/Pages/Settings/Components/SettingsContentView+Controls.swift`
 - `desktop/macos/Desktop/Sources/OmiSupport/DesktopLocalProfile.swift`
 - `desktop/macos/scripts/create-omi-beta-variant.sh`
-- `backend/routers/updates.py`
 - `codemagic.yaml`

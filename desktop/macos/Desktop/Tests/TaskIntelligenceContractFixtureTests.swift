@@ -40,7 +40,7 @@ final class TaskIntelligenceContractFixtureTests: XCTestCase {
   }
 
   func testV1ContractHasCrossLaneDomainsAndExamples() throws {
-    let url = repositoryRoot().appendingPathComponent("backend/config/task_intelligence_contract_v1.json")
+    let url = repositoryRoot().appendingPathComponent("contracts/task_intelligence_contract_v1.json")
     let data = try Data(contentsOf: url)
     let root = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
     let definitions = try XCTUnwrap(root["$defs"] as? [String: Any])
@@ -61,7 +61,7 @@ final class TaskIntelligenceContractFixtureTests: XCTestCase {
 
   func testCaptureFixturesHaveIdenticalRecordedAdapterOutputsAcrossModalities() throws {
     let url = repositoryRoot()
-      .appendingPathComponent("backend/tests/unit/fixtures/task_intelligence/capture_v2.json")
+      .appendingPathComponent("contracts/task_intelligence_capture_v2.json")
     let data = try Data(contentsOf: url)
     let root = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
     let cases = try XCTUnwrap(root["cases"] as? [[String: Any]])
@@ -77,7 +77,7 @@ final class TaskIntelligenceContractFixtureTests: XCTestCase {
 
   func testScreenCapturePolicyMatchesEverySharedFixture() throws {
     let url = repositoryRoot()
-      .appendingPathComponent("backend/tests/unit/fixtures/task_intelligence/capture_v2.json")
+      .appendingPathComponent("contracts/task_intelligence_capture_v2.json")
     let root = try XCTUnwrap(
       JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
     )
@@ -716,7 +716,7 @@ final class TaskIntelligenceContractFixtureTests: XCTestCase {
 
   func testCanonicalTaskFieldsSurviveSwiftWireAndCacheRoundTrip() throws {
     let fixtureURL = repositoryRoot()
-      .appendingPathComponent("backend/tests/unit/fixtures/task_intelligence/canonical_round_trip_v1.json")
+      .appendingPathComponent("contracts/task_intelligence_canonical_round_trip_v1.json")
     let fixture = try XCTUnwrap(
       JSONSerialization.jsonObject(with: Data(contentsOf: fixtureURL)) as? [String: Any]
     )
@@ -882,7 +882,7 @@ final class TaskIntelligenceSQLiteRoundTripTests: XCTestCase {
     for _ in 0..<4 { root.deleteLastPathComponent() }
     let fixtureURL =
       root
-      .appendingPathComponent("backend/tests/unit/fixtures/task_intelligence/canonical_round_trip_v1.json")
+      .appendingPathComponent("contracts/task_intelligence_canonical_round_trip_v1.json")
     let fixture = try XCTUnwrap(
       JSONSerialization.jsonObject(with: Data(contentsOf: fixtureURL)) as? [String: Any]
     )

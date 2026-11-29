@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dead-code ratchet: reject NEW unreachable/zero-importer files in four areas.
+"""Dead-code ratchet: reject NEW unreachable/zero-importer files in three areas.
 
 Areas and methods (ported from the validated 2026-09-03 prototype, see
 omi-knowledge-base projects/monorepo-cleanup evidence 2026-09-03-deadcode-detector-benchmark.md):
@@ -7,12 +7,6 @@ omi-knowledge-base projects/monorepo-cleanup evidence 2026-09-03-deadcode-detect
 - flutter: import-graph reachability from app/lib/main.dart (routing is
   widget-direct, so the import graph *is* reachability). gen/, l10n/,
   *.g.dart, *.gen.dart are intentional codegen surfaces and are excluded.
-- backend: inbound-import buckets over backend/{utils,models,database,services,jobs}
-  with four demotion passes before any dead claim: __init__-marker exemption
-  while siblings live, __main__-guard entrypoint exemption, script-only
-  bucketing (scripts/, migrations/ importers), and a name-mention verification
-  pass (a dotted-path or file-path mention anywhere in non-test code demotes
-  to manual review, never auto-dead).
 - agent: TS graph from desktop/macos/agent/src/index.ts.
 - windows: TS graph from the vite/electron entry set (main, kgWorker, preload,
   renderer html entries) with the @renderer alias resolved. Dynamic import(),
@@ -21,10 +15,6 @@ omi-knowledge-base projects/monorepo-cleanup evidence 2026-09-03-deadcode-detect
   allowlist, not an exclusion).
 
 Trap catalogue encoded (each produced a false result until encoded):
-  - `from pkg import mod` edges to pkg/mod.py, not just pkg/__init__.py.
-  - relative imports inside __init__.py resolve against the containing package.
-  - `from x import y as z` strips the alias or the edge is lost.
-  - dotted-attribute / string-mention usage demotes to manual review.
   - dynamic `import('./x')` is an edge.
   - string-spawned siblings (`join(__dirname, "x.js")`, worker entries) are
     edges without imports.
@@ -59,7 +49,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_ROOT = SCRIPT_DIR.parent.parent
 DATA_DIR_REL = ".github/scripts/dead_code"
-AREAS = ("flutter", "backend", "agent", "windows")
+AREAS = ("flutter", "agent", "windows")
 
 FIX_HINT = "delete it, or add it to {allowlist} with a reason"
 
@@ -222,125 +212,6 @@ def scan_flutter(root: Path) -> AreaScan:
 
 
 # ---------------------------------------------------------------------------
-# backend
-# ---------------------------------------------------------------------------
-
-BACKEND_REL = "backend"
-BACKEND_LIB_PREFIXES = ("utils/", "models/", "database/", "services/", "jobs/")
-BACKEND_SCRIPT_PREFIXES = ("scripts/", "migrations/")
-BACKEND_TEST_PREFIXES = ("tests/", "testing/")
-PY_STMT = re.compile(
-    r"^[ \t]*(?:from[ \t]+([\.\w]+)[ \t]+import[ \t]+\(?\s*([\w*, \t\r\n]+?)\s*\)?[ \t]*(?:#.*)?$"
-    r"|import[ \t]+([\w., \t]+?)[ \t]*(?:#.*)?$)",
-    re.M,
-)
-
-
-def scan_backend(root: Path) -> AreaScan:
-    backend = root / BACKEND_REL
-    if not backend.is_dir():
-        if _sparse_excluded(root, BACKEND_REL):
-            return AreaScan("backend", skipped="backend area is outside this checkout's sparse scope; the dense CI run enforces it")
-        return AreaScan("backend", error="backend/ is missing; nothing to scan")
-    is_ignored = _ignore_predicate(root)
-    files: dict[str, Path] = {}
-    for path in backend.rglob("*.py"):
-        rel = path.relative_to(backend).as_posix()
-        if "__pycache__" in rel or rel.startswith(BACKEND_TEST_PREFIXES):
-            continue
-        if is_ignored(path):
-            continue
-        files[rel] = path
-    modmap: dict[str, str] = {}
-    for rel in files:
-        parts = rel[:-3].split("/")
-        dotted = ".".join(parts[:-1]) if parts[-1] == "__init__" else ".".join(parts)
-        modmap[dotted] = rel
-    texts = {rel: path.read_text(encoding="utf-8", errors="replace") for rel, path in files.items()}
-    inbound: dict[str, set[str]] = defaultdict(set)
-    script_inbound: dict[str, set[str]] = defaultdict(set)
-
-    def resolve(base: str, names: list[str], rel: str) -> set[str]:
-        if base.startswith("."):
-            level = len(base) - len(base.lstrip("."))
-            leaf = base.lstrip(".")
-            pkg = rel[:-3].split("/")
-            # Containing package = dirname in both cases ('__init__.py' is the package itself).
-            ctx = pkg[:-1]
-            ctx = ctx[: len(ctx) - (level - 1)] if level > 1 else ctx
-            base_abs = ".".join([*ctx, *leaf.split(".")]) if leaf else ".".join(ctx)
-        else:
-            base_abs = base
-        out: set[str] = set()
-        for candidate in [base_abs] + [f"{base_abs}.{n.split(' as ')[0].strip()}" for n in names
-                                       if n.strip() and n.strip() != "*"]:
-            if candidate in modmap:
-                out.add(modmap[candidate])
-        return out
-
-    for rel, text in texts.items():
-        is_script = rel.startswith(BACKEND_SCRIPT_PREFIXES)
-        for match in PY_STMT.finditer(text):
-            if match.group(1):
-                mods = resolve(
-                    match.group(1),
-                    match.group(2).replace("(", "").replace(")", "").split(","),
-                    rel,
-                )
-            else:
-                mods = {candidate.strip().split(" as ")[0] for candidate in match.group(3).split(",")}
-                mods = {modmap[c] for c in mods if c in modmap}
-            for target in mods:
-                (script_inbound if is_script else inbound)[target].add(rel)
-
-    candidates = [
-        rel
-        for rel in files
-        if rel.startswith(BACKEND_LIB_PREFIXES) and not inbound.get(rel) and not script_inbound.get(rel)
-    ]
-    script_only = [
-        rel for rel in files
-        if rel.startswith(BACKEND_LIB_PREFIXES) and not inbound.get(rel) and script_inbound.get(rel)
-    ]
-
-    entrypoints = [
-        rel for rel in candidates
-        if "__name__ == '__main__'" in texts[rel] or '__name__ == "__main__"' in texts[rel]
-    ]
-    candidates = [rel for rel in candidates if rel not in entrypoints]
-
-    def sibling_alive(rel: str) -> bool:
-        parent = posixpath.dirname(rel)
-        return any(
-            inbound.get(sibling) or script_inbound.get(sibling)
-            for sibling in files
-            if posixpath.dirname(sibling) == parent and sibling != rel
-        )
-
-    init_markers = [rel for rel in candidates if rel.endswith("__init__.py") and sibling_alive(rel)]
-    candidates = [rel for rel in candidates if rel not in init_markers]
-
-    dead, mentioned = [], []
-    for rel in candidates:
-        dotted = rel[:-len("__init__.py")].replace("/", ".").rstrip(".") if rel.endswith("__init__.py") \
-            else rel[:-3].replace("/", ".")
-        pattern = re.compile(r"\b" + re.escape(dotted) + r"\b|" + re.escape(rel))
-        hit = any(
-            pattern.search(texts[other])
-            for other in texts
-            if other != rel and not other.startswith(BACKEND_TEST_PREFIXES)
-        )
-        (mentioned if hit else dead).append(rel)
-
-    dead_repo = sorted(f"{BACKEND_REL}/{rel}" for rel in dead)
-    notes = (
-        f"demoted to manual-review buckets, not auto-dead: mentioned-only={len(mentioned)} "
-        f"script-only={len(script_only)} entrypoint-class={len(entrypoints)} init-markers={len(init_markers)}",
-    )
-    return AreaScan("backend", dead=tuple(dead_repo), notes=notes)
-
-
-# ---------------------------------------------------------------------------
 # shared TS graph (agent + windows)
 # ---------------------------------------------------------------------------
 
@@ -480,7 +351,6 @@ def scan_windows(root: Path) -> AreaScan:
 
 SCANNERS = {
     "flutter": scan_flutter,
-    "backend": scan_backend,
     "agent": scan_agent,
     "windows": scan_windows,
 }
@@ -624,7 +494,7 @@ def update_baseline_area(root: Path, area: str) -> tuple[list[str], list[str], A
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--area", choices=AREAS, help="scan one area instead of all four")
+    parser.add_argument("--area", choices=AREAS, help="scan one area instead of all three")
     parser.add_argument("--update-baseline", action="store_true",
                         help="rewrite the baseline floor(s) from the current state; "
                              "allowlist files are validated but never modified")

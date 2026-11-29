@@ -16,8 +16,6 @@ UI_PATTERNS = (
     ("app/lib/", (".dart",)),
     ("desktop/macos/Desktop/Sources/", (".swift",)),
     ("desktop/windows/src/", (".ts", ".tsx")),
-    ("web/frontend/src/", None),
-    ("web/admin/app/", None),
 )
 PLATFORMS = "mobile-android|mobile-ios|desktop-macos|desktop-windows|web"
 IMAGE_RE = re.compile(

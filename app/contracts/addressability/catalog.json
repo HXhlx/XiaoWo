@@ -1,6 +1,6 @@
 {
   "version": "addressability/v1",
-  "identity_fixture": "scripts/dev-harness/fixtures/mobile/v1.json",
+  "identity_fixture": "app/contracts/addressability/fixtures/identity-v1.json",
   "fixture_backend": "app/integration_test/journeys/support/fixture_backend.dart",
   "fixtures": {
     "identity-empty": {

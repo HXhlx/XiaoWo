@@ -84,7 +84,7 @@ On-device speech deadlines and cleanup: [contract](../.github/agent-docs/on-devi
 ## Test Strategy
 
 ### Test Structure
-- `test/spine/` — [protected contracts](../scripts/dev-harness/PENDING_CONTRACTS.md); `test/unit/` — auth and utilities
+- `test/spine/` — protected contracts (see `contracts/spine/` and `scripts/check_spine_contracts.py`); `test/unit/` — auth and utilities
 - `test/widgets/` — UI components (shimmer, waveform, transcript)
 - `test/providers/` — State management (capture_provider, device_provider)
 - `test/utils/` — Utility functions (localization helpers)
@@ -93,14 +93,12 @@ On-device speech deadlines and cleanup: [contract](../.github/agent-docs/on-devi
 ```bash
 bash test.sh            # all unit/widget tests (hermetic)
 flutter test test/unit/ # specific directory
-make mobile-verify ARGS="fast --paths <changed-file>"  # focused product journeys
-make mobile-verify ARGS="fast --all"                   # full hermetic journey suite
 (cd android && ./gradlew :app:testDevDebugUnitTest)     # Android JVM: JDK 21, SDK 36
 ```
 
-`test.sh` bootstraps missing inputs with empty `API_BASE_URL`. Journey selection/receipts/CI: `scripts/dev-harness/MOBILE_VERIFY.md`.
+`test.sh` bootstraps missing inputs with empty `API_BASE_URL`. The suite is the CI journey lane (`journeys-hermetic` in `mobile-app-checks.yml`).
 
-Native: `ruby ios/test/batch_audio_energy_test.rb`; [phone/BLE replay](../scripts/dev-harness/IPHONE_HARNESS.md).
+Native: `ruby ios/test/batch_audio_energy_test.rb`.
 
 ### Performance
 UI: `bash app/tool/perf_gate.sh` ([guide](integration_test/perf/README.md)); red blocks shipping.

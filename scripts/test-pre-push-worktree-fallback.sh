@@ -75,7 +75,6 @@ for script in pre-push-singleflight pr-preflight; do
     cd "$ROOT" &&
       GIT_DIR="$BARE_ENV" \
         PYTHON="$STUB_PYTHON" \
-        BACKEND_PYTHON="$STUB_PYTHON" \
         OMI_PYTHON_EXECUTABLE="$STUB_PYTHON" \
         PATH="$STUB_BIN:$PATH" \
         bash "$ROOT/scripts/$script" 2>&1
@@ -101,16 +100,9 @@ case "$out" in
 esac
 
 # The Python entrypoints resolve the root directly. Prefer the interpreter already
-# selected by the launcher, then the repository venv, then the host command.
-PYTHON_EXECUTABLE="${OMI_PYTHON_EXECUTABLE:-${BACKEND_PYTHON:-}}"
-if [[ -z "$PYTHON_EXECUTABLE" || ! -x "$PYTHON_EXECUTABLE" ]]; then
-  for candidate in "$ROOT/backend/.venv/bin/python" "$ROOT/backend/.venv/Scripts/python.exe"; do
-    if [[ -x "$candidate" ]]; then
-      PYTHON_EXECUTABLE="$candidate"
-      break
-    fi
-  done
-fi
+# selected by the launcher (OMI_PYTHON_EXECUTABLE, then the PYTHON that
+# scripts/python_env.sh honours), then any host command that can import pathlib.
+PYTHON_EXECUTABLE="${OMI_PYTHON_EXECUTABLE:-${PYTHON:-}}"
 if [[ -z "$PYTHON_EXECUTABLE" || ! -x "$PYTHON_EXECUTABLE" ]]; then
   PYTHON_EXECUTABLE=""
   for command_name in python3 python py; do

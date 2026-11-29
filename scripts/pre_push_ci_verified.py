@@ -14,12 +14,8 @@ only that duplicated local suite when, for every pushed SHA:
   is terminal and concluded success or skipped;
 - if it carries any legacy commit statuses, their combined state is success.
 
-Deployment writers (the LOCK_CONTRACTS registry in
-.github/scripts/check-deployment-concurrency.py, fetched from the push remote's
-main on GitHub, never from a local file or ref) are not CI and neither certify nor block:
-on main they sit parked behind their concurrency lock or are cancelled by a
-newer push, which says nothing about the commit. If the registry cannot be
-read, deploys are judged like CI, which only fails closed.
+This fork ships no deployment workflows, so every push-event run is CI: a parked,
+cancelled or red run blocks like any other.
 
 This is not a skip hatch. Nothing here reads the environment; the only way to
 skip is for GitHub to report green CI on the exact SHA. Every error, timeout,
@@ -33,9 +29,6 @@ Exit 0: verified, skip the local suite. Exit 1: run the local suite.
 from __future__ import annotations
 
 import argparse
-import ast
-import base64
-import binascii
 import datetime as dt
 import json
 import os
@@ -51,9 +44,7 @@ CERTIFYING_EVENTS = frozenset({"push", "merge_group"})
 # These must also be terminal and green when present. "dynamic" is default CodeQL setup.
 BLOCKING_EVENTS = CERTIFYING_EVENTS | {"pull_request", "dynamic"}
 GREEN_CONCLUSIONS = frozenset({"success", "skipped"})
-REGISTRY_BRANCH = "main"
 GH_TIMEOUT_SECONDS = 30
-DEPLOY_REGISTRY = Path(".github/scripts/check-deployment-concurrency.py")
 
 _GITHUB_REMOTE = re.compile(
     r"^(?:https://(?:[^@/]+@)?github\.com/|ssh://git@github\.com/|git@github\.com:)"
@@ -73,28 +64,11 @@ def github_repo(remote_url: str) -> str | None:
     return match.group("repo") if match else None
 
 
-def deploy_workflow_files(registry_source: str) -> frozenset[str]:
-    """Workflow file names keyed in the deployment-concurrency LOCK_CONTRACTS."""
-    for node in ast.parse(registry_source).body:
-        if (
-            isinstance(node, ast.Assign)
-            and any(isinstance(t, ast.Name) and t.id == "LOCK_CONTRACTS" for t in node.targets)
-            and isinstance(node.value, ast.Dict)
-        ):
-            return frozenset(
-                key.value
-                for key in node.value.keys
-                if isinstance(key, ast.Constant) and isinstance(key.value, str)
-            )
-    return frozenset()
-
-
 def verify_commit(
     repo: str,
     sha: str,
     local_tree: str,
     gh_api: GhApi,
-    deploy_files: frozenset[str],
 ) -> str:
     """Return a one-line proof for a CI-green SHA, or raise NotVerified."""
     commit = gh_api(f"repos/{repo}/commits/{sha}")
@@ -112,8 +86,6 @@ def verify_commit(
     for run in runs:
         event = run.get("event")
         if run.get("head_sha") != sha or event not in BLOCKING_EVENTS:
-            continue
-        if Path(run.get("path") or "").name in deploy_files:
             continue
         name = run.get("name") or run.get("path") or "?"
         status = run.get("status")
@@ -185,30 +157,15 @@ def decide(
         return False, ["no pushed commits to verify"]
     proofs: list[str] = []
     try:
-        deploy_files = remote_deploy_files(repo, gh_api)
         for sha in shas:
             if not _SHA.match(sha):
                 raise NotVerified(f"{sha!r} is not a full commit SHA")
-            proofs.append(verify_commit(repo, sha, local_tree(sha), gh_api, deploy_files))
+            proofs.append(verify_commit(repo, sha, local_tree(sha), gh_api))
     except NotVerified as reason:
         return False, [*proofs, str(reason)]
     except Exception as error:  # fail closed on anything unexpected
         return False, [*proofs, f"verification error: {type(error).__name__}: {error}"]
     return True, proofs
-
-
-def remote_deploy_files(repo: str, gh_api: GhApi) -> frozenset[str]:
-    """The registry as GitHub's main has it: no local file, ref or env var can widen what is ignored.
-
-    Any failure returns the empty set, so deploy runs are judged like CI (fail closed).
-    """
-    try:
-        answer = gh_api(f"repos/{repo}/contents/{DEPLOY_REGISTRY.as_posix()}?ref={REGISTRY_BRANCH}")
-        if not isinstance(answer, dict) or answer.get("encoding") != "base64":
-            return frozenset()
-        return deploy_workflow_files(base64.b64decode(answer.get("content", "")).decode("utf-8"))
-    except (NotVerified, SyntaxError, ValueError, binascii.Error, UnicodeDecodeError):
-        return frozenset()
 
 
 def _append_log(log_file: Path, record: dict[str, Any]) -> None:

@@ -232,8 +232,6 @@ class PrePushCiPredictionTests(unittest.TestCase):
             "app/test/support/capture/capture_replay_world.dart",
             "app/lib/services/dev_controls/semantic_controls.dart",
             "contracts/session/session-evidence-v1.schema.json",
-            "scripts/dev-harness/mobile-verify.sh",
-            "scripts/dev-harness/dev_harness/mobile_verify.py",
         ):
             with self.subTest(path=path):
                 plan = self.plan([path])
@@ -242,8 +240,7 @@ class PrePushCiPredictionTests(unittest.TestCase):
 
     def test_non_journey_inputs_stay_off_the_journey_lane(self) -> None:
         for path in (
-            "backend/routers/auth.py",
-            "scripts/dev-harness/dev_harness/mobile_session.py",
+            "app/pubspec.yaml",
             "app/android/app/src/main/AndroidManifest.xml",
         ):
             with self.subTest(path=path):

@@ -100,7 +100,7 @@ final class PushToTalkSpeechGateTests: XCTestCase {
     var repositoryRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
     for _ in 0..<4 { repositoryRoot.deleteLastPathComponent() }
     let url = repositoryRoot.appendingPathComponent(
-      "backend/testing/release_fixtures/transcription-release-probe.wav")
+      "desktop/macos/Desktop/Tests/fixtures/transcription-release-probe.wav")
     let wav = try Data(contentsOf: url)
 
     guard wav.count >= 12 else {

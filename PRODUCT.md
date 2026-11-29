@@ -51,8 +51,7 @@ documents remain readable through one read-only compatibility adapter so users
 retain their existing data without a bulk backfill. They are not a second
 mutation authority: all new intake and every mutation use canonical apply,
 privacy, lineage, graph, and outbox rules. The complete convergence and removal
-ledger lives in
-[`backend/docs/epics/universal_memory_task_convergence.md`](backend/docs/epics/universal_memory_task_convergence.md).
+ledger lives with the memory-convergence work that produced it.
 
 ## Mobile own-voice enrollment direction
 
@@ -78,7 +77,7 @@ empty days, ongoing generation, cooldowns, and failures. The cross-client flow
 and verification checklist live in `app/docs/recap-recovery.md`.
 
 - Large or ambiguous features start as a GitHub issue
-  ([Contribution guide](docs/doc/developer/Contribution.mdx)).
+  (see the contribution guide).
 - Check the [invariant registry](product/invariants/) for locked rules that
   apply to your change.
 - A product rule without a guard surface is taste advice, not a locked
@@ -106,7 +105,7 @@ promotes the merged recording. Explicitly restored or curated recordings stay
 visible. Duration alone never establishes irrelevance: brief meaningful speech
 must remain available. Uncertain content stays kept. Long narration is not reliable
 evidence of irrelevance, so it remains one retained recording rather than being
-silently discarded. Implementation and limits: `backend/utils/sync/ARCHITECTURE.md`.
+silently discarded.
 
 Selecting Process Now for a saved phone Transcribe Later recording is an explicit
 keep choice. Once transcription produces speech, preserve that choice across
@@ -148,5 +147,4 @@ covering that recorded interval, including a closed episode. If none covers it,
 it forms a closed historical episode. Episodes use a four-hour recorded span
 cap and a thirty-minute recorded quiet close. Processing timestamps never own
 episode boundaries, activity or live elapsed time. Ownership is exposed by
-`backend/utils/episodes/timeline.py`; behavior and rollback are documented in
-`backend/utils/episodes/ARCHITECTURE.md`.
+the episode timeline; behavior and rollback are documented with it.

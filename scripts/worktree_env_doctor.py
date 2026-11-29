@@ -3,9 +3,8 @@
 
 The pre-push gate discovers a missing local prerequisite only when the phase that
 needs it runs, often minutes in. A fresh task worktree hit three in a row on one
-push: no ``app/.dart_tool/package_config.json``, no ``backend/.venv``, and a
-SwiftPM ``.build`` whose ``workspace-state.json`` recorded binary artifacts that
-were not on disk. Each cost a full preflight run to find.
+push: no ``app/.dart_tool/package_config.json``, and a SwiftPM ``.build`` whose
+``workspace-state.json`` recorded binary artifacts that were not on disk. Each cost a full preflight run to find.
 
 This doctor runs first. Given the push's changed files and the CI-prediction
 selection, it checks only the prerequisites the selected phases will need, and
@@ -36,90 +35,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 APP_PACKAGE_CONFIG = "app/.dart_tool/package_config.json"
 APP_PUB_INPUTS = ("app/pubspec.yaml", "app/pubspec.lock")
-BACKEND_VENV = "backend/.venv"
 SWIFT_PACKAGE = "desktop/macos/Desktop"
 WINDOWS_DIR = "desktop/windows"
 WINDOWS_REQUIRED_FILES = (
     "desktop/windows/node_modules/.bin/vitest",
     "desktop/windows/node_modules/better-sqlite3/package.json",
     "desktop/windows/node_modules/electron-builder/package.json",
-)
-
-# Path triggers copied from the scripts/pre-push phases that need the canonical
-# backend interpreter. test_worktree_env_doctor.py parses the hook and fails when
-# these drift from it. Bash `case` globs let `*` cross `/`, as fnmatch does.
-BACKEND_RUNTIME_ENV_TRIGGERS = (
-    "backend/deploy/runtime_env.yaml",
-    "backend/deploy/runtime_env/*.yaml",
-    "backend/charts/backend-listen/*_values.yaml",
-    "backend/charts/backend-listen/**/*_values.yaml",
-    "backend/charts/pusher/*_values.yaml",
-    "backend/charts/pusher/**/*_values.yaml",
-    "backend/scripts/render-backend-runtime-env.py",
-    "backend/scripts/validate-backend-runtime-env.py",
-    "backend/scripts/runtime_env_capability_contracts.py",
-    "backend/scripts/runtime_env_validation/*.py",
-    ".github/workflows/gcp_backend*.yml",
-    ".github/workflows/gcp_backend*.yaml",
-    ".github/workflows/repo-checks.yml",
-    ".github/workflows/backend-checks.yml",
-    ".github/actions/detect-changes/*",
-    ".github/actions/detect-changes/**/*",
-)
-
-# backend/scripts/needs-typecheck.sh
-BACKEND_TYPECHECK_TRIGGERS = (
-    "backend/*.py",
-    "backend/pyrightconfig.json",
-    "backend/scripts/typecheck.sh",
-    "backend/scripts/needs-typecheck.sh",
-    "backend/requirements.txt",
-    "backend/pylock*.toml",
-    ".github/workflows/backend-unit-tests.yml",
-    "scripts/pre-push",
-)
-
-BACKEND_UNIT_TEST_TRIGGERS = (
-    ".gitignore",
-    "backend/*.py",
-    "backend/**/*.py",
-    "backend/*.yaml",
-    "backend/**/*.yaml",
-    "backend/*.yml",
-    "backend/**/*.yml",
-    ".github/actions/detect-changes/*",
-    ".github/actions/detect-changes/**/*",
-    ".github/workflows/backend-checks.yml",
-    ".github/workflows/backend-unit-tests.yml",
-    ".github/workflows/desktop-checks.yml",
-    ".github/workflows/desktop-swift-ci.yml",
-    ".github/workflows/repo-checks.yml",
-    ".github/workflows/desktop_promote_beta.yml",
-    ".github/workflows/desktop_promote_prod.yml",
-    ".github/workflows/gcp_backend*.yml",
-    ".github/workflows/gcp_notifications_job.yml",
-    "scripts/changed-files",
-    "scripts/install-git-hooks.sh",
-    "scripts/pre-push",
-    "scripts/pre-push-singleflight",
-)
-
-OPENAPI_CONTRACT_TRIGGERS = (
-    "backend/models/*.py",
-    "backend/models/**/*.py",
-    "backend/routers/*.py",
-    "backend/routers/**/*.py",
-    "docs/api-reference/app-client-openapi.json",
-    "app/lib/backend/http/api/**",
-    "app/lib/backend/schema/**",
-    ".github/workflows/openapi-contract.yml",
-    "scripts/pre-push",
-)
-
-RELEASE_GUARD_TRIGGERS = (
-    ".github/scripts/check-release-process-guards.py",
-    "scripts/run-release-process-guards.sh",
-    "backend/tests/unit/test_desktop_release_scripts.py",
 )
 
 DESKTOP_SWIFT_TRIGGERS = (
@@ -129,22 +50,6 @@ DESKTOP_SWIFT_TRIGGERS = (
     "desktop/macos/Desktop/Package.resolved",
     "scripts/pre-push",
 )
-
-FIRMWARE_SOURCE_PATTERNS = tuple(
-    f"{root}/*.{ext}" for root in ("omi", "omiGlass") for ext in ("c", "cc", "cpp", "cxx", "h", "hpp")
-)
-
-# (phase, hatch env var, triggers, interpreter modules the phase imports)
-BACKEND_PHASES = (
-    ("backend runtime env validation", "PRE_PUSH_SKIP_BACKEND_RUNTIME_ENV", BACKEND_RUNTIME_ENV_TRIGGERS, ()),
-    ("backend type check", "PRE_PUSH_SKIP_BACKEND_TYPECHECK", BACKEND_TYPECHECK_TRIGGERS, ("pyright",)),
-    ("backend unit tests", "PRE_PUSH_SKIP_BACKEND_UNIT_TESTS", BACKEND_UNIT_TEST_TRIGGERS, ("pytest",)),
-    ("OpenAPI contract", "PRE_PUSH_SKIP_OPENAPI_CONTRACT", OPENAPI_CONTRACT_TRIGGERS, ()),
-    ("release process guards", None, RELEASE_GUARD_TRIGGERS, ("pytest",)),
-)
-
-# The canonical-interpreter probe in scripts/dev-harness/_resolve_python.sh.
-BACKEND_BASE_MODULES = ("yaml", "dotenv")
 
 SKIP_HATCH = "PRE_PUSH_SKIP_ENV_DOCTOR"
 
@@ -230,22 +135,6 @@ def check_app_dependencies(root: Path, needed_by: tuple[str, ...], which: Callab
     return []
 
 
-def read_python_version(root: Path) -> Optional[tuple[int, int]]:
-    try:
-        raw = (root / "backend/.python-version").read_text().strip()
-        major, minor = raw.split(".")[:2]
-        return int(major), int(minor)
-    except (OSError, ValueError):
-        return None
-
-
-def venv_python(root: Path) -> Optional[Path]:
-    for candidate in (root / BACKEND_VENV / "bin/python", root / BACKEND_VENV / "Scripts/python.exe"):
-        if candidate.is_file() and os.access(candidate, os.X_OK):
-            return candidate
-    return None
-
-
 def probe_interpreter(python: str, modules: Iterable[str]) -> Optional[dict]:
     code = (
         "import importlib.util, json, sys\n"
@@ -268,54 +157,6 @@ def probe_interpreter(python: str, modules: Iterable[str]) -> Optional[dict]:
         return json.loads(result.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError):
         return None
-
-
-def check_backend_venv(
-    root: Path,
-    needed_by: tuple[str, ...],
-    modules: Iterable[str],
-    which: Callable[[str], Optional[str]],
-    probe: Callable[[str, Iterable[str]], Optional[dict]] = probe_interpreter,
-) -> list[Finding]:
-    fix = "make setup-backend"
-    manual = None if which("uv") else "Install uv (https://docs.astral.sh/uv/getting-started/installation/); make setup-backend needs it."
-    venv = root / BACKEND_VENV
-    if venv.is_symlink():
-        return [
-            Finding(
-                "backend",
-                f"{BACKEND_VENV} is a symlink to {os.readlink(venv)}; each worktree owns its own environment.",
-                fix=f"rm {BACKEND_VENV} && {fix}",
-                manual=manual,
-                needed_by=needed_by,
-            )
-        ]
-    python = venv_python(root)
-    if python is None:
-        return [
-            Finding(
-                "backend",
-                f"{BACKEND_VENV} has no interpreter; the selected backend checks require the canonical backend/.venv.",
-                fix=fix,
-                manual=manual,
-                needed_by=needed_by,
-            )
-        ]
-    wanted = tuple(dict.fromkeys((*BACKEND_BASE_MODULES, *modules)))
-    result = probe(str(python), wanted)
-    if result is None:
-        return [Finding("backend", f"{python} does not run.", fix=fix, manual=manual, needed_by=needed_by)]
-    problems = []
-    pinned = read_python_version(root)
-    version = tuple(result.get("version") or ())
-    if pinned and version != pinned:
-        problems.append(f"runs Python {'.'.join(map(str, version))}, but backend/.python-version pins {pinned[0]}.{pinned[1]}")
-    missing = result.get("missing") or []
-    if missing:
-        problems.append(f"cannot import {', '.join(missing)}")
-    if problems:
-        return [Finding("backend", f"{BACKEND_VENV} is incomplete: {'; '.join(problems)}.", fix=fix, manual=manual, needed_by=needed_by)]
-    return []
 
 
 def _within(path: str, directory: str) -> bool:
@@ -437,28 +278,6 @@ def run_diff_checks(
     if generated and not hatch_set(env, "PRE_PUSH_SKIP_FLUTTER_GENERATED"):
         report.findings += check_tool("app", ("flutter",), ("Flutter generated output",), "Install Flutter and put 'flutter' on PATH.", which)
 
-    # Backend: every phase below calls require_backend_python.
-    backend_needs: list[str] = []
-    backend_modules: list[str] = []
-    for phase, hatch, triggers, modules in BACKEND_PHASES:
-        if hatch_set(env, hatch) or not changed_matches(changed, triggers):
-            continue
-        backend_needs.append(phase)
-        backend_modules += modules
-    if backend_needs:
-        report.checked.append("backend/.venv")
-        report.findings += check_backend_venv(root, tuple(backend_needs), backend_modules, which, probe)
-
-    # Formatter for changed backend Python (scripts/backend-python-format).
-    if any(p.startswith("backend/") and p.endswith(".py") for p in present):
-        report.findings += check_tool(
-            "backend",
-            ("uvx", "black"),
-            ("backend Python formatting",),
-            "Install uv (https://docs.astral.sh/uv/getting-started/installation/); the formatter runs through uvx.",
-            which,
-        )
-
     # macOS desktop Swift compile.
     if changed_matches(changed, DESKTOP_SWIFT_TRIGGERS) and not hatch_set(env, "PRE_PUSH_SKIP_DESKTOP_SWIFT"):
         report.checked.append("desktop SwiftPM state")
@@ -474,7 +293,7 @@ def run_diff_checks(
                 Finding(
                     "desktop-flow-lint",
                     f"the hook interpreter {python} cannot import yaml.",
-                    fix="make setup-backend",
+                    fix="python3 -m pip install pyyaml",
                     needed_by=("desktop E2E flow lint",),
                 )
             )
@@ -494,9 +313,6 @@ def run_diff_checks(
                     needed_by=needed,
                 )
             )
-
-    if any(matches_any(p, FIRMWARE_SOURCE_PATTERNS) for p in present) and not hatch_set(env, "PRE_PUSH_SKIP_FIRMWARE_FORMAT"):
-        report.findings += check_tool("firmware", ("clang-format",), ("firmware C/C++ formatting",), "Install clang-format (brew install clang-format).", which)
 
     workflows = [p for p in present if p.startswith(".github/workflows/") and p.endswith((".yml", ".yaml"))]
     if workflows and not hatch_set(env, "PRE_PUSH_SKIP_ACTIONLINT"):
@@ -522,8 +338,6 @@ def run_all_checks(
 
     report = Report()
     stamp = stamp or time.strftime("%Y%m%d-%H%M%S")
-    report.checked.append("backend/.venv")
-    report.findings += check_backend_venv(root, ("bootstrap",), ("pyright", "pytest"), which, probe)
     if which("flutter"):
         report.skipped.append("app dependencies (deferred: flutter run, test and build resolve them on first use, or run `(cd app && flutter pub get)`; the pre-push check still requires them for Dart formatting and Flutter generated output)")
     else:
