@@ -1,44 +1,32 @@
 # flutter_backend
 
-Local Dart reimplementation of the 小蜗 Python backend. It serves the same
-HTTP/WebSocket wire contract the 小蜗 desktop and mobile apps already speak, so
-both native clients run unchanged against `http://127.0.0.1:8100` (main API)
-and `http://127.0.0.1:8110` (desktop API, same process).
+In-process local backend for the 小蜗 app: a Dart reimplementation of the
+upstream omi Python backend's HTTP/WebSocket wire contract. The package is
+**embedded inside the Flutter app** — `app/` depends on it via a pubspec path
+dependency, and there is no standalone server anymore.
 
-## Run
+With `--dart-define=OMI_EMBEDDED_BACKEND=true`, the app's
+`app/lib/local_backend/embedded_backend.dart` calls `LocalBackendServer.start()`
+inside the app's own process (loopback, OS-chosen port) and overrides
+`Env.apiBaseUrl`, so the on-phone build needs no second process, no
+`adb reverse`, and no PC on the wire.
 
-```bash
-dart pub get
-dart run bin/server.dart
-```
+SQLite storage lives at a host-supplied path (`<application support>/omi_local.db`
+in the app). No Firebase, GCS, Typesense, Stripe, Redis or Cloud Tasks. Identity
+is a single local user (`local-dev-user`): any `Authorization: Bearer …` maps
+to it.
 
-Environment:
+## Inference surfaces
 
-| Var | Default | Meaning |
-|---|---|---|
-| `FLUTTER_BACKEND_PORT` | `8100` | Listen port (bind 127.0.0.1) |
-| `FLUTTER_BACKEND_DB` | `.flutter-backend/omi_local.db` | SQLite file |
-
-No Firebase, GCS, Typesense, Stripe, Redis or Cloud Tasks. Identity is a single
-local user (`local-dev-user`): any `Authorization: Bearer …` maps to it.
-
-## Upstream workers
-
-Inference and audio stay in purpose-built local processes; this server adapts
-their contracts:
-
-| Dependency | Default | Contract |
-|---|---|---|
-| LLM | `http://127.0.0.1:4000/v1` | OpenAI `/chat/completions` (LiteLLM → deepseek-flash) |
-| STT | `http://127.0.0.1:8200` | `POST /v1/transcribe` (multipart `file=`) → `{text, segments, detected_language}` |
-| TTS | `http://127.0.0.1:8300` | OpenAI `/v1/audio/speech` → MP3 (speaches/piper) |
-
-When a worker is absent the corresponding route degrades to a documented
+Embedded deployments run inference in-process through on-device surfaces —
+whisper.cpp (`local-stt`/`local-whisper`), sherpa-onnx SenseVoice
+(`local-sensevoice`), system speech TTS (`local-tts`), bge embeddings via
+onnxruntime_v2 (`local-embed`) — injected through `LocalBackendServer.start`.
+When a surface is absent the corresponding route degrades to a documented
 status (STT/TTS 503; embeddings stubbed at 1024 dims) instead of crashing.
 
-Those three URLs are defaults, not the only option: provider cards let the app
-pick a different channel and model per service, and every call resolves through
-that route. See [PROVIDER_CARDS.md](PROVIDER_CARDS.md).
+Provider cards let the app pick a different channel and model per service, and
+every call resolves through that route. See [PROVIDER_CARDS.md](PROVIDER_CARDS.md).
 
 ## Surface
 
@@ -74,15 +62,15 @@ Unknown paths still return FastAPI-shaped `{"detail": "Not Found"}` 404s.
 ## Layout
 
 ```
-bin/server.dart            entry point (shelf + websocket handlers)
+lib/embedded.dart          LocalBackendServer — the embedded entry the app hosts
 lib/src/db.dart            SQLite schema + LocalDb
 lib/src/router.dart        Api: primary routes, WS, dispatch, SSE
 lib/src/extra_routes.dart  ExtraRoutes: long-tail surface + fallbacks
 lib/src/{conversation,store}.dart      Conversation model + persistence
 lib/src/{knowledge,user_store,chat,pipeline}.dart  domain stores + v3 pipeline
-lib/src/{llm,stt,tts}_client.dart      upstream workers
-lib/src/tts.dart           voice catalog + preference shape
+lib/src/provider_*.dart    provider cards, routing, surfaces, catalog
 test/                      route + store tests (dart test)
+docs/PORT-PLAN.md          the original port plan (historical)
 ```
 
 ## Verify

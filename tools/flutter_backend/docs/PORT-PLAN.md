@@ -5,6 +5,11 @@
 > (commits d7a5cfe → da7b7c2). 59 tests pass, `dart analyze` clean, live smoke
 > green. See `tools/flutter_backend/README.md` for the run surface and the
 > unimplemented cloud-only list.
+>
+> **Update (2026-11-29):** the standalone server entry (`bin/server.dart`) was
+> removed together with the Python backend — the package now serves only as the
+> app-embedded backend through `lib/embedded.dart`. This plan is kept as the
+> historical design record.
 
 Goal. Replace the upstream omi Python backend (`backend/`, 188k LOC / 793 endpoints) with a
 Dart/Flutter local service that speaks the same HTTP/WebSocket wire contract, so the
