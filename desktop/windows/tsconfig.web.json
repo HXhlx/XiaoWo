@@ -15,7 +15,7 @@
         "src/renderer/src/*"
       ],
       "@omi/note-shared/*": [
-        "../../web/packages/note-shared/*"
+        "./note-shared/*"
       ]
     }
   }
