@@ -26,7 +26,7 @@ cd "$SCRIPT_DIR"
 # a real failure, but any genuinely failing script reproduced the same blackout
 # — an operator saw one error and no signal at all from the suites below. The
 # aggregate is reported and exits non-zero at the very end, mirroring
-# backend/test.sh's per-file collection.
+# the removed backend suite's per-file collection.
 failed_launcher_checks=()
 for t in tests/test-*.sh; do
   echo "== $t"

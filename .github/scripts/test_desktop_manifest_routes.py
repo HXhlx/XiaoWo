@@ -106,7 +106,12 @@ class DesktopManifestRoutesTests(unittest.TestCase):
         paths = ["desktop/macos/Desktop/Sources/Probe.swift"]
         self.assertTrue(resolve_macos_only(paths, self.manifest))
 
-    def test_generated_only_pr_retains_static_and_linux_schema_sync_checks(self) -> None:
+    def test_generated_only_pr_retains_portable_static_checks(self) -> None:
+        # The backend OpenAPI generator that used to re-derive Swift DTOs left
+        # with the removed Python backend; the generated sources are now the
+        # contract. A generated-only PR still gets every portable static check
+        # and the compile-only phase, and no manifest command may reach into a
+        # backend directory that no longer exists.
         paths = ["desktop/macos/Desktop/Sources/Generated/OmiApi.generated.swift"]
         self.assertTrue(resolve_macos_only(paths, self.manifest))
         plan = resolve_impact(paths, event="pull_request")
@@ -118,11 +123,11 @@ class DesktopManifestRoutesTests(unittest.TestCase):
             )
             checks = {selection.check.id: selection.check for selection in selections}
             with self.subTest(lane=lane):
-                self.assertIn("desktop-swift-generated-dtos", checks)
-                self.assertEqual(checks["desktop-swift-generated-dtos"].command, (
-                    "python3", "backend/scripts/generate_swift_openapi_types.py", "--check"
-                ))
-                self.assertNotIn("desktop-swift-generated-dtos", resolve_macos_only(paths, self.manifest))
+                for check_id in ("desktop-compiler-gates", "desktop-swiftlint-baseline", "desktop-test-quality"):
+                    self.assertIn(check_id, checks)
+                    self.assertNotIn(check_id, resolve_macos_only(paths, self.manifest))
+        for check in self.manifest.checks:
+            self.assertNotIn("backend/", " ".join(check.command), check.id)
 
 
 if __name__ == "__main__":

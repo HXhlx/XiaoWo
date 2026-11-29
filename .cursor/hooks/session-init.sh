@@ -41,7 +41,7 @@ for tool in "${TOOLS[@]}"; do
 done
 
 # Check for .env files
-if [ -f "backend/.env" ] || [ -f ".env" ]; then
+if [ -f ".env" ] || [ -f "app/.dev.env" ]; then
     echo "✓ Environment files found"
 else
     echo "⚠️  No .env file found - may need to configure environment variables"

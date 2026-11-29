@@ -6,7 +6,6 @@
   "canonical_prevention": "Windows cloud deletes share cloudConversationDeletePath, which sets cascade=true. Web deleteConversation sets the same flag. Both are covered by a regression test.",
   "evidence_prs": [],
   "scope_hints": [
-    "web/app/src/lib/api.ts",
     "desktop/windows/src/renderer/src/lib/conversations/cloudConversationDelete.ts",
     "desktop/windows/src/renderer/src/lib/conversations/mutations.ts",
     "desktop/windows/src/renderer/src/pages/Conversations.tsx",

@@ -358,10 +358,8 @@ function _version_at_least() {
   [ "$(printf '%s\n%s\n' "$want" "$have" | sort -V | head -n1)" = "$want" ]
 }
 
-# Named checks with remedies, matching the harness's own pattern
-# (scripts/dev-harness's `Cannot start; missing prerequisites:` block) instead
-# of letting a missing/outdated tool surface as a confusing downstream failure
-# several minutes into a build.
+# Named checks with remedies instead of letting a missing/outdated tool
+# surface as a confusing downstream failure several minutes into a build.
 function check_ios_prerequisites() {
   local missing=()
 
@@ -543,7 +541,7 @@ function run_build_ios() {
     echo "   will default to 127.0.0.1, which on the device is itself, not this Mac." >&2
     echo "   Set OMI_DEV_HOST to this Mac's LAN or Tailscale address before running" >&2
     echo "   both setup.sh and make dev-up, or the app will hang waiting for the" >&2
-    echo "   backend. See the physical-device tip in docs/doc/developer/AppSetup.mdx." >&2
+    echo "   remote service. See the physical-device tip in app/README.md." >&2
   fi
   if [[ "$flavor" == "dev" && -z "$mode_flag" && "$physical_device" == 1 ]]; then
     warn_ios_debug_build_untethered

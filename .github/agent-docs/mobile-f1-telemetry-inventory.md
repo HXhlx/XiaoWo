@@ -11,7 +11,7 @@ Code as of `origin/main`. C1 session-generation is read from branch
 yet. No PostHog project, warehouse, or production host was queried.
 Live-volume questions are listed as owner questions at the end.
 
-Load-bearing names already documented in `web/admin/docs/posthog-events.md`
+Load-bearing names already documented in the PostHog event inventory
 are reused here; this inventory adds join keys, double-fire sites, and the
 queries those events cannot answer.
 
@@ -90,7 +90,7 @@ retries the socket).
 | `Phone Mic Recording Started` / `Stopped` | UI tap, not capture proof | `processing_capture.dart:165, 172, 181`; `app/lib/pages/episodes/live_episode_page.dart` (`_toggleMute`); `battery_info_widget.dart:260, 264` | none |
 | `Transcribe Later Toggled` | setting | `capture_controller.dart:646` | `enabled` bool |
 | `Transcribe Later Recording Captured` / `Processed` | local .bin appearance / user process | `local_recordings_provider.dart:101, 258` | optional `duration_seconds` |
-| Backend `Transcript Started` / `Completed` / `Failed` / `Cancelled` | STT transport | `backend/utils/observability/transcription.py` (see posthog-events.md) | `recording_id`, `conversation_id` when allocated |
+| `Transcript Started` / `Completed` / `Failed` / `Cancelled` | STT transport | service-side emission | `recording_id`, `conversation_id` when allocated |
 
 Prepare (`:43-48`) mints `recording_id` and sends it on `/v4/listen` as
 `client_conversation_id` (`capture_controller.dart:903`,
@@ -115,8 +115,7 @@ custom-STT codec refuse (`:886-890`), `openConversationSocket` returning null
 (`:906-909`), stale generation after connect (`:911-914`).
 
 Backend `Transcript Started` is **not** socket-accept. `start_live_transcription`
-(`backend/routers/listen/runtime.py`) runs from `_mark_first_audio` after a
-frame is accepted (`backend/routers/listen/receiver.py`). Custom STT returns
+runs from `_mark_first_audio` after a frame is accepted. Custom STT returns
 before constructing `LiveSTTAttempt`, so those sessions have no Transcript *.
 
 Query you would run today:

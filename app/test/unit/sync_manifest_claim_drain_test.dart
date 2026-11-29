@@ -153,17 +153,16 @@ void main() {
 
     test('no batch that claims a manifest exceeds the published manifest limit', () {
       Directory root = Directory.current;
-      while (!File('${root.path}/docs/api-reference/app-client-openapi.json').existsSync()) {
+      while (!File('${root.path}/contracts/sync_capture_manifest_request.json').existsSync()) {
         final parent = root.parent;
         if (parent.path == root.path) {
-          fail('docs/api-reference/app-client-openapi.json not found above ${Directory.current.path}');
+          fail('contracts/sync_capture_manifest_request.json not found above ${Directory.current.path}');
         }
         root = parent;
       }
-      final spec = jsonDecode(File('${root.path}/docs/api-reference/app-client-openapi.json').readAsStringSync())
+      final spec = jsonDecode(File('${root.path}/contracts/sync_capture_manifest_request.json').readAsStringSync())
           as Map<String, dynamic>;
-      final files = (((spec['components'] as Map)['schemas'] as Map)['SyncCaptureManifestRequest'] as Map)['properties']
-          ['files'] as Map;
+      final files = (spec['properties'] as Map)['files'] as Map;
 
       expect(syncUploadBatchMaxFiles, lessThanOrEqualTo(files['maxItems'] as int));
     });

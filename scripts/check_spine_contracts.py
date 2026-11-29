@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "contracts/spine/files.json"
-ROOTS = ("scripts/dev-harness/tests/spine/", "app/test/spine/")
+ROOTS = ("app/test/spine/",)
 MARKER = re.compile(r'''^\s*(?:@pending\((?:"([A-Z][A-Z0-9-]*)"|'([A-Z][A-Z0-9-]*)')\)|pendingContract\((?:'([A-Z][A-Z0-9-]*)'|"([A-Z][A-Z0-9-]*)")\);)\s*$''')
 
 
@@ -247,7 +247,7 @@ def revision_scope(root: Path, base: str, registry: dict) -> list[str]:
 
 
 def outside_oracle_scope(paths, policy, shared_runners, read):
-    permitted = set(policy.get("oracle_paths", [])) | {"scripts/check_spine_contracts.py", "scripts/dev-harness/tests/test_spine_mechanism.py"}
+    permitted = set(policy.get("oracle_paths", [])) | {"scripts/check_spine_contracts.py"}
     rejected = []
     for path in sorted(paths):
         if path.startswith(ROOTS + ("contracts/spine/", "app/test/support/spine/")) or path in permitted or path in shared_runners:

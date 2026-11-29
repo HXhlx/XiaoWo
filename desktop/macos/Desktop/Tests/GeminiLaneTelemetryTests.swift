@@ -34,7 +34,7 @@ final class GeminiLaneTelemetryTests: XCTestCase {
   func testAllCasesMatchCanonicalJson() throws {
     let canonical = try String(
       contentsOf: repositoryRoot()
-        .appendingPathComponent("backend/config/desktop_gemini_attribution.json"),
+        .appendingPathComponent("contracts/analytics/desktop_gemini_attribution.json"),
       encoding: .utf8)
     let data = try XCTUnwrap(canonical.data(using: .utf8))
     let json = try XCTUnwrap(

@@ -1,6 +1,6 @@
 # INV-MEM-1: Exactly three product memory tiers
 
-**Status:** locked
+**Status:** proposed
 **Statement:** Product memory has exactly three tiers — `short_term`,
 `long_term`, and `archive` — with one canonical product-memory collection and a
 default access policy of Short-term + Long-term.
@@ -40,25 +40,11 @@ write, promotion or product tier changes.
 
 ## Guard tests
 
-- `backend/tests/unit/test_inv_mem_1_guard.py` — default access policy
-  (`short_term` + `long_term` only), canonical `memory_items` collection path,
-  source ratchet against new tier-store collections and non-canonical tier literals
-- Normative architecture and domain model remain the contract; see linked docs for
-  authoritative schema and policy
-
+- No guard runs in this fork: enforcement lived in the removed backend's unit suite, and the normative
+  architecture and domain model docs left with that tree.
+ The statement still binds client decoders and surfaces; re-lock with a client-side guard if one lands.
 ## Path globs
 
-- `backend/docs/epics/memory_normative_architecture.md`
-- `backend/docs/memory/**`
-- `backend/database/memories.py`
-- `backend/database/memory_*.py`
-- `backend/database/product_memory_items.py`
-- `backend/database/short_term_memories.py`
-- `backend/utils/memory/**`
-- `backend/utils/memory_ingestion/**`
-- `backend/utils/mcp_memories.py`
-- `backend/routers/memories.py`
-- `backend/routers/memory_*.py`
 - `app/lib/pages/memories/**`
 - `app/lib/backend/schema/memory.dart`
 - `desktop/macos/Desktop/Sources/MainWindow/Pages/MemoryGraph/**`
@@ -66,15 +52,7 @@ write, promotion or product tier changes.
 - `desktop/macos/Desktop/Sources/MemoryBankConnector.swift`
 - `desktop/macos/Desktop/Sources/Rewind/Core/MemoryStorage.swift`
 - `desktop/macos/Desktop/Sources/Rewind/Core/MemoryModels.swift`
-- `web/app/src/components/memories/**`
-- `web/app/src/lib/memoryExport.ts`
-- `web/frontend/src/components/memories/**`
 
 ## PR rule
 
 Name `INV-MEM-1` in the PR body if you touch the path globs above.
-
-## Canonical docs (do not duplicate)
-
-- [`backend/docs/epics/memory_normative_architecture.md`](../../backend/docs/epics/memory_normative_architecture.md)
-- [`backend/docs/memory/domain_model.md`](../../backend/docs/memory/domain_model.md)

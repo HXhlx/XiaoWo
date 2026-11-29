@@ -19,7 +19,7 @@
       "const": "addressability/v1"
     },
     "identity_fixture": {
-      "const": "scripts/dev-harness/fixtures/mobile/v1.json"
+      "const": "app/contracts/addressability/fixtures/identity-v1.json"
     },
     "fixture_backend": {
       "const": "app/integration_test/journeys/support/fixture_backend.dart"

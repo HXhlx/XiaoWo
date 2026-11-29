@@ -8,6 +8,8 @@ a defect that shipped on this path before the invariant existed.
 from __future__ import annotations
 
 import importlib.util
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -17,38 +19,52 @@ guard = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
 spec.loader.exec_module(guard)
 
+CLEAN_SWIFT = (
+    "protocol CanonicalScreenCandidateClient: Sendable {\n"
+    "  func create(_ c: X, idempotencyKey: String) async throws -> Y\n"
+    "}\n"
+    "struct ScreenCandidateAdapter { func policy() -> Policy { return .pendingCandidate } }\n"
+)
 
-class ForbiddenOutcomeTests(unittest.TestCase):
+
+class FrozenFixtureTests(unittest.TestCase):
+    def _guard(self, cases, swift: str = CLEAN_SWIFT) -> list[str]:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            fixture = Path(temp_dir) / "capture_v2.json"
+            adapter = Path(temp_dir) / "ScreenCandidateAdapter.swift"
+            fixture.write_text(json.dumps({"schema_version": 1, "cases": cases}), encoding="utf-8")
+            adapter.write_text(swift, encoding="utf-8")
+            return guard.check(fixture, adapter)
+
     def test_rejects_the_two_outcomes_that_created_tasks(self):
         for outcome in ("auto_accept_silent", "create_direct"):
             with self.subTest(outcome=outcome):
-                self.assertTrue(guard.FORBIDDEN_PY_OUTCOME.search(f"    return CapturePolicyResult('{outcome}', 'none')"))
-
-    def test_allows_naming_them_in_prose(self):
-        """The policy explains why they are gone; that must not trip the guard."""
-        prose = "# The auto_accept_silent and create_direct outcomes were removed (I1)."
-        self.assertIsNone(guard.FORBIDDEN_PY_OUTCOME.search(prose))
+                failures = self._guard([{"id": "case", "expected": {"outcome": outcome}}])
+                self.assertTrue(any(outcome in failure for failure in failures), failures)
 
     def test_allows_the_surviving_outcomes(self):
-        for outcome in ("pending_candidate", "ignore", "propose_completion"):
-            with self.subTest(outcome=outcome):
-                self.assertIsNone(
-                    guard.FORBIDDEN_PY_OUTCOME.search(f"return CapturePolicyResult('{outcome}', 'none')")
-                )
+        cases = [{"id": outcome, "expected": {"outcome": outcome}} for outcome in (
+            "pending_candidate", "ignore", "propose_enrichment", "propose_update", "propose_completion",
+        )]
+        self.assertEqual(self._guard(cases), [])
 
+    def test_reports_a_malformed_fixture(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            fixture = Path(temp_dir) / "capture_v2.json"
+            adapter = Path(temp_dir) / "ScreenCandidateAdapter.swift"
+            fixture.write_text("{not json", encoding="utf-8")
+            adapter.write_text(CLEAN_SWIFT, encoding="utf-8")
+            failures = guard.check(fixture, adapter)
+        self.assertTrue(any("not valid JSON" in failure for failure in failures), failures)
+
+
+class ScreenPolicyTests(unittest.TestCase):
     def test_rejects_the_swift_twins(self):
         for outcome in ("autoAcceptSilent", "createDirect"):
             with self.subTest(outcome=outcome):
                 self.assertTrue(guard.FORBIDDEN_SWIFT_OUTCOME.search(f"    return .{outcome}"))
         self.assertIsNone(guard.FORBIDDEN_SWIFT_OUTCOME.search("    return .pendingCandidate"))
 
-
-class AcceptTests(unittest.TestCase):
-    def test_rejects_extraction_accepting_a_candidate(self):
-        self.assertTrue(guard.ACCEPT_CALL.search("candidate_service.accept_candidate(uid, cid)"))
-
-
-class ClientProtocolTests(unittest.TestCase):
     def test_finds_an_accept_on_the_capture_client(self):
         swift = (
             "protocol CanonicalScreenCandidateClient: Sendable {\n"

@@ -108,9 +108,9 @@ broken repository-wide provider). `desktop_windows_release.yml` runs
 tagging so a missing deploy cannot mint another broken cohort. The probe covers
 both channels that real clients can request (`beta` and `stable`), because the
 backend deliberately does not fall stable through to beta. If the probe
-fails with "missing /v2/desktop/update-feed/windows", deploy backend `main` via
-`gcp_backend.yml` (`environment=prod`, `deploy_targets=cloud-run-only`, and a
-release-eligible main SHA) and re-run the release.
+fails with "missing /v2/desktop/update-feed/windows", have the remote service's
+production deployment updated (cloud-run-only, from a release-eligible main SHA) and
+re-run the release; this fork ships no backend workflow of its own.
 
 **Break-glass.** If the probe itself is broken or the GitHub runner cannot reach
 `api.omi.me`, supply a `bypass_update_feed_probe_reason` that contains a
@@ -210,7 +210,7 @@ name — the Windows analog of macOS's `omi.dmg`). The backend resolves it:
 - `…/v2/desktop/download/latest?platform=windows` — same, but strict (404s
   when the exact channel is empty; QA/tooling contract)
 
-Channel mapping is GitHub's own release state (`backend/routers/updates.py`):
+Channel mapping is GitHub's own release state (the remote service's `updates` router):
 the auto-cut **prerelease is the beta channel**; clearing the prerelease flag
 (`gh release edit v<version>-windows --prerelease=false`) **promotes it to
 stable** — no KEY_VALUE block needed. Releases marked draft are never served.

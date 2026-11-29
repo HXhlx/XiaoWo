@@ -12,7 +12,7 @@ Map<String, dynamic> _readJson(String relativePath) {
 
 void main() {
   test('task intelligence v1 contract exposes every cross-lane schema and example', () {
-    final contract = _readJson('backend/config/task_intelligence_contract_v1.json');
+    final contract = _readJson('contracts/task_intelligence_contract_v1.json');
     final definitions = contract[r'$defs'] as Map<String, dynamic>;
     final examples = contract['examples'] as Map<String, dynamic>;
     const domains = {
@@ -37,7 +37,7 @@ void main() {
   });
 
   test('capture fixture modalities carry identical recorded adapter outputs', () {
-    final fixture = _readJson('backend/tests/unit/fixtures/task_intelligence/capture_v2.json');
+    final fixture = _readJson('contracts/task_intelligence_capture_v2.json');
     final cases = fixture['cases'] as List<dynamic>;
 
     expect(cases, isNotEmpty);
@@ -51,7 +51,7 @@ void main() {
   });
 
   test('canonical task fields survive the generated Dart DTO round trip', () {
-    final fixture = _readJson('backend/tests/unit/fixtures/task_intelligence/canonical_round_trip_v1.json');
+    final fixture = _readJson('contracts/task_intelligence_canonical_round_trip_v1.json');
     final decoded = wire.GeneratedActionItemResponse.fromJson(
       fixture['create_response'] as Map<String, dynamic>,
     );

@@ -20,7 +20,7 @@ That volume is a property of screen capture, which samples continuously. Convers
 - Let one rejected extraction item drag its siblings onto a writer. Policy rejection is per item.
 - Propose to a client whose Suggested surface does not exist. A Candidate nothing renders is a dropped task that also costs storage.
 - Give a writing surface the loose extraction prompt. Without a review queue, the prompt is the filter.
-- Let the backend and desktop capture policies diverge. They share one frozen fixture.
+- Let the remote service and desktop capture policies diverge. They share one frozen fixture.
 
 ## Surfaces
 
@@ -32,30 +32,14 @@ That volume is a property of screen capture, which samples continuously. Convers
 
 ## Guard tests
 
-- `.github/scripts/check_task_capture_authority.py` — static: no creating outcome, no accept in extraction, no accept on the capture client, and no create anchor on a source governed by the shared capture policy
+- `.github/scripts/check_task_capture_authority.py` — static: the frozen capture fixture expects no creating outcome, the desktop screen policy returns no creating outcome, and the capture client declares no accept
 - `.github/scripts/test_check_task_capture_authority.py` — proves that guard fails on each shape that shipped
-- `backend/tests/unit/test_conversation_suggestion_visibility.py` — every admitted capture kind reaches the Suggested surface
-- `backend/tests/unit/test_backend_candidate_capture.py` — behavioural: a desktop conversation proposes and never accepts or writes, a rejected item is dropped alone, and every other client's conversation writes its tasks and proposes nothing
-- `backend/tests/unit/test_task_intelligence_contract_freeze.py` — the frozen fixture's outcomes stay disjoint from the creating ones
-- `backend/tests/unit/test_process_conversation_usage_context.py` — capture reporting itself unavailable still touches no writer
 - `desktop/macos/Desktop/Tests/TaskIntelligenceContractFixtureTests.swift` — no workflow mode permits a legacy effect; delivery leaves the proposal pending
-- `backend/tests/unit/test_summary_task_promotion.py` — summary preparation leaves the Candidate pending; separate acceptance atomically resolves it and saves the summary/task link
-- `backend/tests/integration/test_summary_task_promotion_emulator.py` — real Firestore retries and concurrent Suggested/summary acceptance preserve one task and its durable link
 - `desktop/macos/Desktop/Tests/ConversationSummaryTaskPromoterTests.swift` — explicit summary gesture uses separate prepare/accept calls, fences owner changes, and persists its receipt instead of falling back to manual creation
 
 ## Path globs
 
-- `backend/utils/task_intelligence/capture_policy.py`
-- `backend/utils/task_intelligence/conversation_capture.py`
-- `backend/utils/task_intelligence/backend_capture.py`
-- `backend/utils/conversations/process_conversation.py`
-- `backend/database/candidates.py`
-- `backend/database/summary_task_links.py`
-- `backend/utils/task_intelligence/summary_tasks.py`
-- `backend/routers/candidates.py`
-- `backend/routers/staged_tasks.py`
-- `backend/config/task_intelligence_sources_v1.json`
-- `backend/tests/unit/fixtures/task_intelligence/capture_v2.json`
+- `contracts/task_intelligence_capture_v2.json`
 - `desktop/macos/Desktop/Sources/ProactiveAssistants/Assistants/TaskExtraction/**`
 - `desktop/macos/Desktop/Sources/MainWindow/Tasks/SuggestedTasksStore.swift`
 - `desktop/macos/Desktop/Sources/MainWindow/Conversations/ConversationSummaryTaskPromoter.swift`

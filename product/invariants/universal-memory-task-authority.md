@@ -1,6 +1,6 @@
 # INV-MEM-5: Universal memory and task authority
 
-**Status:** locked
+**Status:** proposed
 
 **Proposed on:** 2026-08-11
 
@@ -30,52 +30,18 @@ This rule and its guards must remain unchanged for seven days before a separate 
 
 ## Guard tests
 
-- `backend/tests/unit/test_universal_memory_task_authority.py` - arbitrary authenticated UIDs share one memory/task decision; static production imports and legacy-writer ownership are constrained
-- `backend/tests/unit/test_memory_service_parity.py` - canonical and historical records share one released service contract
-- `backend/tests/unit/test_memory_mutation_contract.py` - historical mutations materialize or tombstone through canonical authority without resurrection
-- `backend/tests/unit/test_backend_candidate_capture.py` - universal Candidate capture has explicit no-drop/no-duplicate behavior
-- `backend/tests/unit/test_account_deletion_projection_fence.py` - delete fences close over both origins and derived providers
-- `backend/scripts/check_app_client_openapi_compatibility.py` - released clients remain directionally compatible
-
+- No guard runs in this fork: the authority tests and the OpenAPI compatibility check lived in the removed backend.
+ The statement still binds client decoders and surfaces; re-lock with a client-side guard if one lands.
 Guard names may be refined during implementation, but equivalent behavioral and static coverage must land in the same PR before this proposal can be locked.
 
 ## Path globs
 
 Also binding, though not expressible as a glob: the deleted UID-cohort selectors, and any attempted replacement of them.
 
-- `backend/config/memory_rollout.py`
-- `backend/utils/memory/**`
-- `backend/database/memories.py`
-- `backend/database/memory_*.py`
-- `backend/models/memory_*.py`
-- `backend/models/product_memory.py`
-- `backend/routers/memories.py`
-- `backend/routers/memory_*.py`
-- `backend/routers/knowledge_graph.py`
-- `backend/services/users/data_export.py`
-- `backend/services/users/account_deletion.py`
-- `backend/utils/task_intelligence/**`
-- `backend/database/candidates.py`
-- `backend/database/goals.py`
-- `backend/database/workstreams.py`
-- `backend/database/task_recommendations.py`
-- `backend/database/chat_first_intents.py`
-- `backend/database/recurrence_inbox.py`
-- `backend/routers/canonical_task_access.py`
-- `backend/routers/candidates.py`
-- `backend/routers/goals.py`
-- `backend/routers/workstreams.py`
-- `backend/routers/task_recommendations.py`
-- `backend/routers/chat_first.py`
 - `app/lib/backend/http/api/memories.dart`
 - `app/lib/backend/schema/memory.dart`
 - `desktop/macos/Desktop/Sources/**`
 - `desktop/windows/src/**`
-- `backend/docs/memory/**`
-- `backend/docs/epics/universal_memory_task_convergence.md`
-- `backend/docs/runbooks/*memory*`
-- `docs/rollout/*memory*`
-- `backend/deploy/runtime_env*`
 
 ## PR rule
 
@@ -96,4 +62,4 @@ paste unread. The guards listed above carry the floor instead — the INV-UI-1 p
 
 ## Implementation record
 
-[`backend/docs/epics/universal_memory_task_convergence.md`](../../backend/docs/epics/universal_memory_task_convergence.md) is the canonical scope ledger, phased deletion checklist, and verification plan.
+The convergence epic (`backend/docs/epics/universal_memory_task_convergence.md`) left with the backend tree; this doc is now the scope record.

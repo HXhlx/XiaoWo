@@ -11,8 +11,7 @@
     "app/test/backend/structured_sections_test.dart",
     "desktop/macos/Desktop/Tests/UnsyncedTaskCreateProjectionTests.swift",
     "desktop/macos/Desktop/Tests/UnsyncedTaskCreateHTTPTests.swift",
-    "desktop/macos/Desktop/Tests/TasksStoreUnsyncedSyncTests.swift",
-    "backend/tests/unit/test_batch_result_protocol.py"
+    "desktop/macos/Desktop/Tests/TasksStoreUnsyncedSyncTests.swift"
   ],
   "evidence_prs": [
     11372,

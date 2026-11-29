@@ -50,11 +50,11 @@ to handle a rule in flux — not delaying the lock.
 |----|-------|--------|-----|
 | INV-CHAT-1 | One shared transcript across surfaces | locked | [chat-continuity.md](./chat-continuity.md) |
 | INV-CHAT-2 | Chat launch placement and reading position | locked | [chat-scroll-placement.md](./chat-scroll-placement.md) |
-| INV-MEM-1 | Exactly three product memory tiers | locked | [memory-tiers.md](./memory-tiers.md) |
-| INV-MEM-2 | Vector hydration fail-closed | locked | [memory-vector-hydration.md](./memory-vector-hydration.md) |
-| INV-MEM-3 | No legacy fallback after canonical selection | locked | [memory-canonical-fail-closed.md](./memory-canonical-fail-closed.md) |
-| INV-MEM-4 | Canonical promotion is the sole Long-term authority | locked | [memory-promotion-authority.md](./memory-promotion-authority.md) |
-| INV-MEM-5 | Universal memory and task authority | locked | [universal-memory-task-authority.md](./universal-memory-task-authority.md) |
+| INV-MEM-1 | Exactly three product memory tiers | proposed | [memory-tiers.md](./memory-tiers.md) |
+| INV-MEM-2 | Vector hydration fail-closed | proposed | [memory-vector-hydration.md](./memory-vector-hydration.md) |
+| INV-MEM-3 | No legacy fallback after canonical selection | proposed | [memory-canonical-fail-closed.md](./memory-canonical-fail-closed.md) |
+| INV-MEM-4 | Canonical promotion is the sole Long-term authority | proposed | [memory-promotion-authority.md](./memory-promotion-authority.md) |
+| INV-MEM-5 | Universal memory and task authority | proposed | [universal-memory-task-authority.md](./universal-memory-task-authority.md) |
 | INV-MEM-6 | Intent-backed knowledge ledger | proposed | [intent-backed-knowledge-ledger.md](./intent-backed-knowledge-ledger.md) |
 | INV-AGENT-* | Agent control-plane contracts | locked | [agent-control-plane.md](./agent-control-plane.md) |
 | INV-INT-1 | Integrations harness over heuristics | locked | [integrations.md](./integrations.md) |
@@ -105,7 +105,7 @@ Name this invariant ID in the PR body if you touch the path globs above.
 
 ## Whole-tree globs
 
-A glob rooted at a whole application tree (`backend/**`, `desktop/macos/Desktop/Sources/**`,
+A glob rooted at a whole application tree (`app/**`, `desktop/macos/Desktop/Sources/**`,
 `.github/workflows/**`, …) makes every PR in that tree pay the citation. That is
 how a citation becomes ritual: paste the token, move on. Such an invariant must
 let its guard carry the floor and opt out of naming, by writing "Do **not**

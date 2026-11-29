@@ -1,6 +1,5 @@
 # Released client fixtures
 
-Design: [CLIENT_COMPAT.md](../../scripts/dev-harness/CLIENT_COMPAT.md).
 `catalog.json` currently has no captured release. Strict pending C10 tests expose
 that absence; candidate-source.json is provenance research, not coverage. The
 engine/synthetic PR may land first; owner-gated capture is a separate PR.

@@ -9,8 +9,5 @@
   "evidence_prs": [
     10941
   ],
-  "scope_hints": [
-    "web/app/src/lib/**"
-  ],
   "status": "open"
 }

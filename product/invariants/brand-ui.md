@@ -28,7 +28,6 @@ the inverse color for content on the accent. No purple hues, glows, or gradients
 
 - `desktop/macos/Desktop/Sources/**`
 - `app/lib/**`
-- `web/**`
 
 ## PR rule
 

@@ -1,6 +1,6 @@
 # Fallback / Resilience Telemetry
 
-Cross-component contract for instrumenting fallback and fail-open branches (Python, Swift, Rust). The one-line rule lives in the root `AGENTS.md`; this file is the full prescription.
+Cross-component contract for instrumenting fallback and fail-open branches (Flutter, Swift). The one-line rule lives in the root `AGENTS.md`; this file is the full prescription.
 
 Silent UX healing is allowed; **silent ops is not**. When a branch changes provider, mode, correctness, or takes a fail-open path, call the shared helper — do **not** invent a new `*_fallback_total` counter or one-off PostHog event.
 
@@ -22,10 +22,7 @@ ELSE (pure cache miss, expected soft path with no mode change):
 
 Emitters:
 
-- Python: `utils.observability.fallback.record_fallback` → `omi_fallback_total`
+- Flutter: `recordFallback` (`app/lib/backend/http/api_fallback.dart`) → client reliability telemetry
 - Swift: `DesktopDiagnosticsManager.recordFallback` → `desktop_health_event`/`fallback_triggered`
-- Rust: `fallback::record_fallback` → fixed-field `tracing` (`event=fallback`)
 
 Legacy metrics (`llm_gateway_*`, `pusher_sessions_degraded`) stay — do not copy their fat label sets onto new sites. Alert on rates with denominators or dwell gauges; never page on raw absolute counts or successful `recovered` heals.
-
-Optional ratchet (not CI): `python backend/scripts/check_fallback_instrumentation.py <touched files>` warns when a diff hunk adds fallback/fail-open/degraded branches without `record_fallback`/`recordFallback`.

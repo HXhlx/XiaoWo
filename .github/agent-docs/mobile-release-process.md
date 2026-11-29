@@ -147,7 +147,7 @@ in `.github/scripts/mobile_distribution.py`, drop
 update the tests that pin the mode (`test_check_release_process_guards.py`,
 `test_dispatch_mobile_internal_builds.py`,
 `app/scripts/mobile_store_promote_test.py`, `app/scripts/mobile_daily_train_test.py`,
-`backend/tests/unit/test_mobile_rollout_brake.py`).
+the rollout-brake guard).
 
 ## Release notes
 

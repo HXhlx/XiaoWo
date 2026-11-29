@@ -27,27 +27,24 @@ cross-platform decision instead of a single-platform drive-by.
 | `deterministic_title.json`         | The model-free title: first sentence of the joined transcript, 60 code points cut on a word boundary (the clients' last-resort title for an untitled legacy row) |
 
 The [conversation summary contract](conversation-summary.md) and `conversation_summary.json`
-define one primary body across backend, Flutter, macOS, and web, including edited overviews,
+define one primary body across the remote service, Flutter, macOS, and Windows desktop, including edited overviews,
 section projections, and unattributed app results.
 
 ## Conformance suites
 
 | Platform                       | Suite                                                                                                                                                                                    | Runs                                                      |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Backend/API and standalone MCP | `backend/tests/unit/test_parity_contracts.py`                                                                                                                                             | Backend unit suite and Desktop Backend Contracts CI       |
 | Flutter app                    | `app/test/parity/parity_contracts_test.dart`                                                                                                                                             | `app/test.sh`, CI Flutter tests                           |
-| pCloud backup plugin           | `plugins/omi-pcloud-app/test_app.py` (`conversation_summary.json` only; the plugin is a standalone service, so `presentation.py` ports the backend selector) | `scripts/run-plugin-pcloud-tests.sh` |
 | Windows desktop                | `desktop/windows/src/renderer/src/lib/parityContracts.test.ts`, `desktop/windows/src/shared/knowledgeLedger.test.ts`                                                                     | `npm test` in `desktop/windows`, CI Desktop Windows tests |
 | macOS desktop                  | JIT matrix: `desktop/macos/Desktop/Tests/ServerMemoryV17DecodingTests.swift`. Duration: `desktop/macos/Desktop/Tests/ConversationDurationTests.swift`. Task/day adapter and the capture-group collapse adapter (`CaptureGroupPresentationTests.swift` pins the same cases inline) remain pending. | Desktop Swift CI                                          |
-| Web app                        | `web/app/src/lib/__tests__/knowledgeLedger.test.ts`                                                                                                                                      | `web/app/test.sh`, CI Web App checks                      |
 
-The backend suite validates every fixture file structurally (parseable, complete
-expectations, self-consistent day-key arithmetic) so a malformed fixture cannot pass
-vacuously on all clients at once, and pins the backend serialization side: due_at is
-always emitted as an ISO-8601 instant with an explicit offset. Naive datetimes are the
-one wire form the clients do NOT agree on (Dart and JS interpret them as local time,
-Swift ISO8601 decoding rejects them), so the backend emitting them is the bug the
-serialization contract exists to catch.
+The fixture files were validated structurally by the backend suite that produced them
+(parseable, complete expectations, self-consistent day-key arithmetic); this fork consumes
+the frozen fixtures and does not regenerate them, so a malformed fixture can no longer be
+caught upstream. due_at is always an ISO-8601 instant with an explicit offset. Naive
+datetimes are the one wire form the clients do NOT agree on (Dart and JS interpret them as
+local time, Swift ISO8601 decoding rejects them), so the service emitting them is the bug
+the serialization contract exists to catch.
 
 ## Divergence register
 
@@ -84,7 +81,7 @@ in the same PR.
    export/deletion handling for stored data remain.
 
 6. Malformed duration inputs. `conversation_duration.json` pins only well-formed
-   vectors. The backend helper (`backend/utils/conversations/duration.py`) and macOS
+   vectors. The remote service and macOS
    (`ServerConversation.durationInSeconds`) validate each segment — empty text,
    non-finite `start`/`end`, and `end < start` are ignored, and a wall window that
    ends before it starts clamps to 0 — while the Flutter

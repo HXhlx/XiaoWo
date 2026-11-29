@@ -138,7 +138,7 @@ describe('geminiClientPlatform', () => {
 
 describe('canonical attribution contract', () => {
   const canonical = JSON.parse(
-    readFileSync(join(REPO_ROOT, 'backend/config/desktop_gemini_attribution.json'), 'utf8')
+    readFileSync(join(REPO_ROOT, 'contracts/analytics/desktop_gemini_attribution.json'), 'utf8')
   ) as { lanes: Record<string, string>; workloads: string[]; platforms: string[] }
 
   it('generated GeminiLane matches the canonical JSON exactly', () => {

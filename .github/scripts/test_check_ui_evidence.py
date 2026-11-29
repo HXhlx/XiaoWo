@@ -240,12 +240,12 @@ class UIEvidenceTests(unittest.TestCase):
         from run_checks import load_manifest, resolve_checks
 
         manifest = load_manifest(SCRIPT_DIR.parent / "checks-manifest.yaml")
-        paths = ("app/lib/main.dart", UI_FILE, "desktop/macos/Desktop/Sources/Main.swift", "desktop/windows/src/main.ts", "desktop/windows/src/views/Home.tsx", "web/frontend/src/Home.tsx", "web/admin/app/page.tsx")
+        paths = ("app/lib/main.dart", UI_FILE, "desktop/macos/Desktop/Sources/Main.swift", "desktop/windows/src/main.ts", "desktop/windows/src/views/Home.tsx")
         for path in paths:
             self.assertTrue(CHECK.is_ui_source(path), path)
             for lane in ("local", "ci"):
                 self.assertIn("ui-evidence", {check.id for check in resolve_checks(manifest, [path], lane)}, (path, lane))
-        for path in ("backend/main.py", "app/test/home.dart", "desktop/windows/src/main.js", "web/admin/lib/api.ts"):
+        for path in ("scripts/report.py", "app/test/home.dart", "desktop/windows/src/main.js"):
             self.assertFalse(CHECK.is_ui_source(path), path)
 
 

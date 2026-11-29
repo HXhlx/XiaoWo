@@ -1,0 +1,26 @@
+{
+  "x-provenance": "Frozen from the last published docs/api-reference/app-client-openapi.json (removed with the backend tree); the remote service owns the live spec.",
+  "properties": {
+    "conversation_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/components/schemas/SyncCaptureManifestFile"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Files",
+      "type": "array"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "files"
+  ],
+  "title": "SyncCaptureManifestRequest",
+  "type": "object"
+}

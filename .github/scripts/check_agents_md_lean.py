@@ -31,18 +31,12 @@ BUDGETS: dict[str, tuple[int, int]] = {
     "AGENTS.md": (60, 4_000),
     ".github/AGENTS.md": (45, 4_500),
     "app/AGENTS.md": (164, 11_411),
-    "backend/AGENTS.md": (350, 39_000),
     # main grew this with Codemagic release-pipeline detail after the budget was
     # first set from a stale base; recalibrated to current main + headroom.
     # 2026-11: INV-6/gauntlet, release-train, and analytics detail moved to
     # desktop/macos/docs/ owners; budget lowered to the trimmed size + headroom.
     "desktop/macos/AGENTS.md": (380, 32_000),
     "desktop/windows/AGENTS.md": (127, 6_950),
-    "omi/firmware/AGENTS.md": (30, 1_500),
-    "web/admin/AGENTS.md": (25, 1_500),
-    "web/app/AGENTS.md": (55, 2_400),
-    "docs/AGENTS.md": (42, 2_000),
-    "scripts/dev-harness/AGENTS.md": (15, 861),
 }
 
 SKIP_PARTS = {"node_modules", ".build", ".git"}
