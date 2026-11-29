@@ -127,7 +127,6 @@ backend  poll observes the result, tool returns it to the model,
 
 Ownership:
 
-- `backend/utils/device_tools.py` — specs, tool construction, the Redis handoff.
 - `AsyncStreamingCallback.put_device_tool_request` — the only writer of `tool:` frames.
 - `app/lib/services/device_tools/device_tool_dispatcher.dart` — parses the frame,
   executes it, returns the result.

@@ -49,10 +49,6 @@ The usage-quota endpoint and desktop send gate share
 that provider, using the customer Firestore client for both. Settings describe
 custom keys as covering supported features, not as an unlimited subscription.
 
-Coverage: `backend/tests/routers/test_users.py` compares the real display and
-enforcement paths below and at the free cap, and checks validated request headers
-through the HTTP middleware. No live customer account or provider call is needed.
-
 ## User Claude sign-in state
 
 `ChatProvider` owns the Settings Claude row (`claudeConnectionRow`, rendered by

@@ -4,7 +4,7 @@ Migration and PostHog retirement default off. Delete-class changes are active:
 routine `Mobile Render Observation` is not sent to PostHog, and
 `wal_transcript_coverage` is debug-log only.
 
-PostHog ingestion-side sampling is also active; see the [sampling table](../../../../web/admin/docs/posthog-events.md#ingestion-sampling-since-2026-10-17).
+PostHog ingestion-side sampling is also active.
 New events default to 2% unless added to the explicit keep-list or matched by
 its keep rules. Cloud Run server events stay dark.
 

@@ -204,5 +204,4 @@ coverage is required before consented dogfood; human labeling of positives,
 rejects and dedupe skips is needed before recall claims. Historical benchmark
 aggregates and modeled daily costs are not production acceptance evidence.
 No fleet-wide dollar ceiling is introduced by this PR. Windows remains outside
-this implementation. See [reservation transition](../../../backend/docs/vertex-pt-flash.md)
-for the sibling's routing/capacity authority and accepted thinking-config changes.
+this implementation.
