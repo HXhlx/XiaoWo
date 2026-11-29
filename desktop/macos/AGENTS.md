@@ -2,8 +2,7 @@
 
 ## Project Overview
 OMI Desktop App for macOS (Swift). This is the `desktop/macos/` subfolder of the
-**OMI monorepo** (`BasedHardware/omi`); the shared Python desktop backend lives
-under `../../backend`.
+**OMI monorepo** (`BasedHardware/omi`).
 
 ## Logs & Debugging
 
@@ -59,11 +58,6 @@ Beta candidates ship on the **hourly release train**: `desktop_auto_release.yml`
   is `workflow_dispatch`-only and protected by the `prod` environment. Stable
   promotion checks live desktop chat-contract compatibility but does not deploy
   the backend.
-- Merging desktop code does not deploy either production backend. The shared
-  Python backend (needed before the first beta promotion) deploys separately via
-  `gcp_backend.yml`; `desktop_backend_auto_dev.yml` owns dev delivery;
-  `desktop_backend_prod.yml` / `desktop_backend_recover_prod.yml` own protected
-  production delivery and retained-revision recovery.
 - Release builds are handled entirely by Codemagic CI (no local release script needed).
 
 ## Module Layout (SwiftPM)
@@ -190,7 +184,7 @@ formatting commands:
 
 ### Feature-flag authority
 
-Bundle vs PostHog vs `runtime_env` is catalogued in [`backend/docs/feature-flag-registry.md`](../../backend/docs/feature-flag-registry.md). Editing that file does not turn a feature on. Do not target Beta vs stable via PostHog person `update_channel`.
+Bundle vs PostHog vs `runtime_env` is catalogued in `config/feature-flags.yaml`. Editing that file does not turn a feature on. Do not target Beta vs stable via PostHog person `update_channel`.
 
 ### User MCP Servers & Skills (Apps page)
 User-managed MCP servers (~/.omi/mcp.json, incl. native OAuth) and skills
@@ -207,13 +201,12 @@ runtime wiring: [`.github/agent-docs/desktop-user-extensions.md`](../../.github/
 - **No Xcode project** — this is a Swift Package Manager project
 - **Build command**: `xcrun swift build -c debug --package-path Desktop` (the `xcrun` prefix is required to match the SDK version)
 - `run.sh` prepends the native Homebrew prefix (`/opt/homebrew/bin` on Apple Silicon or `/usr/local/bin` on Intel), because agent and launchd shells may not inherit Homebrew's PATH — this keeps `pkg-config` and other build tools discoverable without a machine-wide shell profile change.
-- **Full dev run**: `./run.sh` — builds Swift app, starts Python backend, starts Cloudflare tunnel, launches app
+- **Full dev run**: `./run.sh` — builds the Swift app and launches it against a remote backend (dev defaults, or explicit `OMI_DESKTOP_API_URL`/`OMI_PYTHON_API_URL`)
 - Fast-lane behavior (incremental patch/re-sign/relaunch, when it falls back to a
   full bundle, the focused `dev-feedback.py` loop, suite worker isolation, and
   the agent-runtime preparation caches) is documented in [`README.md`](README.md)
   — read it before assuming you need a full rebuild, and never launch the app
   only to obtain compile evidence.
-- **Local Python backend**: direct `./run.sh` reuses a healthy worktree-owned backend when Python source/config are unchanged. Sync deps with `cd ../../backend && ./scripts/sync-python-deps.sh` before first launch.
 - **DO NOT** use bare `swift build` — it will fail with SDK version mismatch
 - **DO NOT** use `xcodebuild` — there is no `.xcodeproj`
 - **DO NOT** launch from `build/` or hand-copy binaries into a bundle — always `./run.sh`. It installs to `/Applications/`, signs, and registers with LaunchServices; `build/` binaries go stale after a permission restart.
@@ -253,10 +246,9 @@ This creates `/Applications/omi-fix-rewind.app` with bundle ID `com.omi.omi-fix-
   component suites and the live continuity gauntlet for PR readiness.
 
 ### Run Variants & Parallel Worktrees
-- `./run.sh --yolo` — quick start against the dev backend, no local services. `OMI_SKIP_BACKEND=1` — app only, remote backend via `OMI_DESKTOP_API_URL`. `OMI_SKIP_TUNNEL=1` — no Cloudflare tunnel.
-- **Parallel worktrees auto-isolate.** `scripts/dev-instance.sh` derives a unique instance from each linked git worktree, so `run.sh` (and `backend/scripts/dev-serve.sh`) pick per-worktree ports (desktop 10201+, Python 8080+, automation 47777+) and bundle name (`omi-<worktree>`). Kills are pidfile-scoped, and a taken port fails loud instead of clobbering. Override any of `OMI_INSTANCE` / `PORT` / `PYTHON_PORT` / `OMI_AUTOMATION_PORT` / `OMI_APP_NAME` to opt out.
+- `./run.sh --yolo` — quick start against the dev backend (no local services). Explicit `OMI_DESKTOP_API_URL`/`OMI_PYTHON_API_URL` target any remote backend.
+- **Parallel worktrees auto-isolate.** `scripts/dev-instance.sh` derives a unique instance from each linked git worktree, so `run.sh` derives per-worktree ports and bundle name (automation 47777+). Kills are pidfile-scoped, and a taken port fails loud instead of clobbering. Override any of `OMI_INSTANCE` / `PORT` / `PYTHON_PORT` / `OMI_AUTOMATION_PORT` / `OMI_APP_NAME` to opt out.
 - `Omi Dev` is the canonical shared development profile (reusable permissions, default auth seed source). To rebuild the real Omi Dev (`com.omi.desktop-dev`) from a linked worktree, pass the explicit override `OMI_APP_NAME="Omi Dev" ./run.sh` — auto-isolation would otherwise derive an `omi-<worktree>` named bundle, and the explicit name resolves back to the shared dev bundle id.
-- Local Python backend (per-worktree port): `cd backend && ./scripts/dev-serve.sh`.
 
 ### Self-Testing the App (agents)
 
@@ -278,8 +270,7 @@ Fast path (skips web login and sidebar click-through):
    - `agent-swift` only for UI the bridge can't reach yet (`click` moves the cursor).
 3. **Read logs to confirm behavior:** app + chat bridge in the exact path from
    `./scripts/omi-ctl log-path` (named dev bundles) or `/private/tmp/omi.log`
-   (production); `./run.sh` prints the isolated local Python desktop-backend log path at
-   launch; PostHog for remote events.
+   (production); PostHog for remote events.
 4. **Verify the actual behavior**, not just that the app launched — exercise the feature and check the logs/UI reflect the change.
 
 ### Default agent development loop

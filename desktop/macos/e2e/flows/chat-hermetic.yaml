@@ -162,8 +162,7 @@ steps:
 
   - id: S6
     name: Ask for an answer that ends with a grounded follow-up tail
-    # The stub's one delimiter-carrying reply (FOLLOWUP_PROBE_* in
-    # backend/utils/llm/desktop_llm_stub.py). Its other steerable path,
+    # The stub's one delimiter-carrying reply. Its other steerable path,
     # `exact_reply_token`, strips trailing non-alphanumerics and so cannot
     # produce the `?` a chip question requires — this trigger is the only way a
     # tail exists on a hermetic bundle.

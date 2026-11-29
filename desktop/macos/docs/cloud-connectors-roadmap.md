@@ -86,8 +86,8 @@ The real fix is distribution, not automation:
   the directory listing directly and verifies the resulting OAuth grant after
   the user returns.
 
-The backend is already shaped for this (`backend/routers/mcp_sse.py` supports
-public PKCE clients and per-provider callback allowlisting). Once listed,
+The backend is already shaped for this (public PKCE clients and per-provider
+callback allowlisting). Once listed,
 Phases 1–2 become the fallback for users outside the directories.
 
 ## How to pick up this work

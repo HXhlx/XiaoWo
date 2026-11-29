@@ -8,11 +8,9 @@ PostHog is for product analytics only (David Zhang, 2026-11-23, SCA-3665).
 Debugging and health signals belong in the client telemetry collector (#21449)
 and Prometheus, not PostHog. PostHog ingestion sampling is configured in
 `contracts/analytics/posthog.json`: new events default to 2%, and readers
-weight rows by `100 / omi_sample_pct` (see
-[Ingestion sampling](../../../../web/admin/docs/posthog-events.md#ingestion-sampling)).
-Changing a rate means editing that file in a PR; CI prints the cost and
-`scripts/posthog/apply.py` applies it after merge. Cloud Run server events
-stay dark.
+weight rows by `100 / omi_sample_pct`. Changing a rate means editing that file
+in a PR; CI prints the cost and `scripts/posthog/apply.py` applies it after
+merge. Cloud Run server events stay dark.
 
 `Pendant Frames Dropped` and `WAL Reconcile Poll Summary` are typed, count-only
 WAL health observations with no client sampling. Drops aggregate by closed

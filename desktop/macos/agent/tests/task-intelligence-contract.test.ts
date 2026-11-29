@@ -9,9 +9,7 @@ function readJson(relativePath: string): Record<string, unknown> {
 
 describe("task intelligence v1 contract", () => {
   it("publishes the kernel bridge schema and an example", () => {
-    const contract = readJson(
-      "backend/config/task_intelligence_contract_v1.json",
-    );
+    const contract = readJson("contracts/task_intelligence_contract_v1.json");
     const definitions = contract.$defs as Record<string, unknown>;
     const examples = contract.examples as Record<string, unknown>;
 
@@ -21,9 +19,7 @@ describe("task intelligence v1 contract", () => {
   });
 
   it("keeps recorded capture adapter outputs identical across modalities", () => {
-    const fixture = readJson(
-      "backend/tests/unit/fixtures/task_intelligence/capture_v2.json",
-    );
+    const fixture = readJson("contracts/task_intelligence_capture_v2.json");
     const cases = fixture.cases as Array<Record<string, unknown>>;
 
     for (const testCase of cases) {

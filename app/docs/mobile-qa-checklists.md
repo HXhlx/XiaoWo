@@ -30,9 +30,8 @@ result (`GET /v3/speech-profile`) separately.
 ## Fleet telemetry for app contributors
 
 The backend accepts aggregated operational summaries at `POST /v1/telemetry/fleet`
-with the app's Firebase ID token. Client integrations should follow the checked-in
-[fleet schema](../../backend/telemetry/fleet_schema.json)
-and [transport contract](../../backend/telemetry/README.md).
+with the app's Firebase ID token. Client integrations should follow the fleet schema
+and transport contract.
 Aggregate locally, normally over 15 minutes, and coalesce background flushes within
 the per-account budget. Use only registered events, outcomes and histogram edges;
 do not include recording content, user/device identifiers, or free-text errors.
