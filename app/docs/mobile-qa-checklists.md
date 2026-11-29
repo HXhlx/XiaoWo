@@ -46,6 +46,5 @@ flutter test test/unit/connectivity_service_test.dart test/unit/stt_request_cred
 ```
 
 These exercise network handovers and settings saves without a live provider.
-Physical CV1 testing must separately verify Wi-Fi/cellular transcription and
-Offline Sync. Preserve local recordings while investigating; do not clear app
+Preserve local recordings while investigating; do not clear app
 data or reset a device to change transcription providers.

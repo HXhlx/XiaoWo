@@ -1,7 +1,7 @@
-# MCP Omi Examples
+# MCP 小蜗示例
 
 This directory contains example applications for interacting with the **hosted
-Omi MCP server** at `https://api.omi.me/v1/mcp` (Streamable HTTP) in different
+小蜗 MCP server** at `https://api.omi.me/v1/mcp` (Streamable HTTP) in different
 frameworks. None of them require a local MCP process — authentication is a
 Bearer MCP key in an `Authorization` header.
 
@@ -11,8 +11,8 @@ Before running the examples, make sure you have:
 
 1. Python 3.11 or later installed
 2. An OpenAI API key (`OPENAI_API_KEY`)
-3. An Omi MCP API key (`OMI_MCP_API_KEY`, starts with `omi_mcp_`) — create one in
-   the Omi app under **Settings → Developer Settings → MCP Server → API Keys**,
+3. An 小蜗 MCP API key (`OMI_MCP_API_KEY`, starts with `omi_mcp_`) — create one in
+   the 小蜗 app under **Settings → Developer Settings → MCP Server → API Keys**,
    or via **Use omi memory anywhere → Manual installation** in the macOS app
 
 ## Setup
@@ -38,7 +38,7 @@ Before running the examples, make sure you have:
 ### Main Streamlit App
 
 The primary application is a Streamlit chat interface that lets you interact
-with your Omi data through the hosted MCP server.
+with your 小蜗 data through the hosted MCP server.
 
 To run the Streamlit app:
 ```
@@ -51,7 +51,7 @@ settings before you start chatting (or export `OMI_MCP_API_KEY`).
 ### Example Scripts
 
 This repository includes three example scripts demonstrating how to connect to
-the hosted Omi MCP endpoint using different frameworks:
+the hosted 小蜗 MCP endpoint using different frameworks:
 
 1. **DSPy Example** (dspy_ex.py) — `mcp.client.streamable_http` + `ClientSession`:
    ```
@@ -81,7 +81,7 @@ See the package README for the hosted-first migration steps.
 
 ## Features
 
-- Access and query your Omi data through natural language
+- Access and query your 小蜗 data through natural language
 - View memories and conversation history
 - Interactive chat interface (Streamlit app)
 - Example integrations with popular frameworks (DSPy, OpenAI Agents SDK, LangChain)

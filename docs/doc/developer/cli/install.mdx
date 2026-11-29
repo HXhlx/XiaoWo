@@ -5,7 +5,7 @@ description: "Install omi-cli and confirm the binary is on your PATH."
 ---
 
 `omi-cli` is published on PyPI: [pypi.org/project/omi-cli](https://pypi.org/project/omi-cli/).
-Source lives in the [Omi monorepo](https://github.com/BasedHardware/omi/tree/main/sdks/python-cli).
+Source lives in the [upstream omi monorepo](https://github.com/BasedHardware/omi/tree/main/sdks/python-cli).
 
 ## Install
 
@@ -64,10 +64,10 @@ You should see the full command tree (`auth`, `config`, `memory`,
 ## Requirements
 
 - **Python 3.10+**: the package is tested on 3.10, 3.11, and 3.12.
-- **A network path to `https://api.omi.me`**. Override it with `--api-base` or
+- **A network path to `https://api.omi.me`**(上游 omi 服务地址,小蜗 API 域名待定). Override it with `--api-base` or
   `$OMI_API_BASE` for staging or local environments.
 - **A way to authenticate**: either a Google/Apple account (browser OAuth)
-  or a developer API key from the Omi web app. The
+  or a developer API key from the 小蜗 web app. The
   [Quickstart](/doc/developer/cli/quickstart) walks through both.
 
 ## Where state lives

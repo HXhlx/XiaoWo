@@ -1,20 +1,20 @@
 ---
-title: "Building apps for Omi"
+title: "Building apps for 小蜗"
 icon: "grid-2"
-description: "Create apps that extend Omi's capabilities, from custom AI personalities to real-time integrations. Publish them to the app store."
+description: "Create apps that extend 小蜗's capabilities, from custom AI personalities to real-time integrations. Publish them to the app store."
 ---
 
-## What are Omi apps?
+## What are 小蜗 apps?
 
-Omi apps are modular extensions for the Omi platform. They can change AI behavior, analyze conversations, and connect to external services.
+小蜗 apps are modular extensions for the 小蜗 platform. They can change AI behavior, analyze conversations, and connect to external services.
 
 ```mermaid
 flowchart LR
-    subgraph Device["📱 Omi Device"]
+    subgraph Device["📱 小蜗 App"]
         Audio[Audio Stream]
     end
 
-    subgraph Backend["🖥️ Omi Backend"]
+    subgraph Backend["🖥️ 小蜗 Backend"]
         Trans[Transcription]
         Mem[Memory Creation]
         Chat[Chat System]
@@ -43,19 +43,19 @@ flowchart LR
     Process live transcripts as conversations happen
   </Card>
   <Card title="External integrations" icon="plug">
-    Connect Omi to Slack, Notion, GitHub, and any external service
+    Connect 小蜗 to Slack, Notion, GitHub, and any external service
   </Card>
 </CardGroup>
 
 ## Prompt-Based Apps
 
-Customize how Omi thinks and responds. **No server required.**
+Customize how 小蜗 thinks and responds. **No server required.**
 
 <CardGroup cols={2}>
   <Card title="Chat prompts" icon="comment" href="/doc/developer/apps/PromptBased">
-    Alter Omi's conversational style and knowledge base. Create expert personas, custom assistants, or specialized advisors.
+    Alter 小蜗's conversational style and knowledge base. Create expert personas, custom assistants, or specialized advisors.
 
-    **Example:** Make Omi communicate like a fitness coach or financial advisor
+    **Example:** Make 小蜗 communicate like a fitness coach or financial advisor
   </Card>
   <Card title="Memory prompts" icon="brain" href="/doc/developer/apps/PromptBased">
     Customize how conversations are analyzed and summarized. Extract specific information based on your criteria.
@@ -70,7 +70,7 @@ Prompt-based apps are the simplest to create. Define your prompt and you're done
 
 ## Integration apps
 
-Connect Omi to external services with webhooks and APIs.
+Connect 小蜗 to external services with webhooks and APIs.
 
 <CardGroup cols={2}>
   <Card title="Memory triggers" icon="bell" href="/doc/developer/apps/Integrations">
@@ -84,19 +84,14 @@ Connect Omi to external services with webhooks and APIs.
     **Example:** Trigger smart home actions or live coaching feedback
   </Card>
   <Card title="Chat tools" icon="wrench" href="/doc/developer/apps/ChatTools">
-    Add custom tools that users can invoke in Omi chat.
+    Add custom tools that users can invoke in 小蜗 chat.
 
     **Example:** "Send a message to #general in Slack" or "Create a GitHub issue"
-  </Card>
-  <Card title="Audio streaming" icon="microphone" href="/doc/developer/apps/AudioStreaming">
-    Process raw audio bytes for custom STT, VAD, or audio analysis.
-
-    **Example:** Custom speech recognition or audio feature extraction
   </Card>
 </CardGroup>
 
 <Info>
-Integration apps require a server endpoint (webhook) to receive data from Omi.
+Integration apps require a server endpoint (webhook) to receive data from 小蜗.
 </Info>
 
 ## Quick start: build your first app in 5 minutes
@@ -111,11 +106,11 @@ Test the integration flow without writing any server code.
       <img src="https://github.com/user-attachments/assets/083a6ec4-4694-4c7a-843a-4a1a0c254453" alt="Copy webhook URL" />
     </Frame>
   </Step>
-  <Step title="Download the Omi app" icon="mobile">
-    Get the app from the [App Store](https://apps.apple.com/us/app/friend-ai-wearable/id6502156163) or [Google Play](https://play.google.com/store/apps/details?id=com.friend.ios).
+  <Step title="Download the 小蜗 app" icon="mobile">
+    小蜗 app 的应用商店下载渠道待定(小蜗渠道待定)。
   </Step>
   <Step title="Create your app" icon="plus">
-    In the Omi app: **Explore → Create an App**
+    In the 小蜗 app: **Explore → Create an App**
 
     <Note>
     If you don't see "Explore", go to Settings and select "Connect Device" first.
@@ -133,31 +128,36 @@ Test the integration flow without writing any server code.
 
 ## Example apps
 
-Learn from real apps built by the community.
+Learn from real apps built by the community. 以下示例应用来自上游 omi(源码链接为上游参考;小蜗应用商店渠道待定)。
 
 <CardGroup cols={2}>
-  <Card title="Hey Omi" icon="bell" href="https://h.omi.me/apps/hey-omi-01JCZJQWAZ1J6PYNDW4S15Y5JD">
+  <Card title="Hey Omi" icon="bell">
     Ask questions and get answers via notification in real-time.
 
     [View Source Code →](https://github.com/BasedHardware/omi/blob/main/plugins/notifications/hey_omi.py)
   </Card>
-  <Card title="Slack integration" icon="hashtag" href="https://h.omi.me/apps/01K7GFKJ2JJVYH7868HW81GY7X">
+  <Card title="Omi Mentor" icon="graduation-cap">
+    Proactive AI mentor that provides guidance during conversations.
+
+    [View Source Code →](https://github.com/BasedHardware/omi/blob/main/plugins/basic/mentor.py)
+  </Card>
+  <Card title="Slack integration" icon="hashtag">
     Post conversation summaries and memories to Slack channels.
 
     [View Source Code →](https://github.com/BasedHardware/omi/tree/main/plugins/omi-slack-app)
   </Card>
-  <Card title="Zapier" icon="zap" href="https://h.omi.me/apps/zapier">
-    Connect Omi to other apps through Zapier automations.
+  <Card title="Zapier" icon="zap">
+    Connect 小蜗 to other apps through Zapier automations.
 
     [View Source Code →](https://github.com/BasedHardware/omi/tree/main/plugins/zapier)
   </Card>
-  <Card title="GitHub" icon="github" href="https://h.omi.me/apps/01K7BHKJR79KQQW7ZZGZX7GCGD">
+  <Card title="GitHub" icon="github">
     Create issues and manage PRs from your conversations.
 
     [View Source Code →](https://github.com/aaravgarg/omi-github-app)
   </Card>
-  <Card title="RingCentral" icon="phone" href="https://h.omi.me/apps/01K7TCGJE6HQA7HS8S87R7585J">
-    Integrate Omi with RingCentral communications.
+  <Card title="RingCentral" icon="phone">
+    Integrate 小蜗 with RingCentral communications.
 
     [View Source Code →](https://github.com/BasedHardware/omi-ringcentral-app)
   </Card>
@@ -173,16 +173,13 @@ Learn from real apps built by the community.
     Build webhooks for memory triggers and real-time transcript processing
   </Card>
   <Card title="Chat tools guide" icon="wrench" href="/doc/developer/apps/ChatTools">
-    Add custom tools that users can invoke in Omi conversations
+    Add custom tools that users can invoke in 小蜗 conversations
   </Card>
 </CardGroup>
 
 <CardGroup cols={2}>
-  <Card title="Audio streaming" icon="microphone" href="/doc/developer/apps/AudioStreaming">
-    Process raw audio bytes for custom STT or audio analysis
-  </Card>
   <Card title="Submit your app" icon="rocket" href="/doc/developer/apps/Submitting">
-    Publish your app to the Omi app store
+    Publish your app to the 小蜗 app store
   </Card>
 </CardGroup>
 
@@ -190,7 +187,7 @@ Learn from real apps built by the community.
 
 <AccordionGroup>
   <Accordion title="Memory creation triggers" icon="bell">
-    Learn how to build apps that trigger when Omi creates a new memory.
+    Learn how to build apps that trigger when 小蜗 creates a new memory.
 
     <iframe
       width="560"
@@ -245,7 +242,7 @@ Learn from real apps built by the community.
   <Card title="Integration actions" icon="arrow-right-arrow-left" href="/doc/developer/apps/Integrations">
     Create memories and trigger actions from external sources
   </Card>
-  <Card title="Chat system architecture" icon="diagram-project" href="/doc/how-omi-works/chat">
+  <Card title="Chat system architecture" icon="diagram-project" href="/doc/how-xiaowo-works/chat">
     Understand how the chat system works under the hood
   </Card>
 </CardGroup>

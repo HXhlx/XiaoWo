@@ -32,7 +32,7 @@ jobs:
     if: >-
       github.repository == 'BasedHardware/omi' &&
       (github.event_name == 'workflow_dispatch' ||
-       (github.event.check_run.name == 'Release OMI Desktop (Swift)' &&
+       (github.event.check_run.name == 'Release 小蜗 Desktop (Swift)' &&
         github.event.check_run.status == 'completed' &&
         github.event.check_run.conclusion == 'failure' &&
         github.event.check_run.app.slug == 'codemagic-ci-cd' &&

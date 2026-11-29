@@ -1,4 +1,4 @@
-# Omi agent guide
+# 小蜗 agent guide
 
 Read the guide for the area you are changing. `CLAUDE.md` points here.
 
@@ -31,7 +31,7 @@ Read the guide for the area you are changing. `CLAUDE.md` points here.
 
 - Use a task worktree based on current `origin/main`. `make setup` installs the repository hooks, including staged-file formatting. Keep Git identity in the user's configuration; temporary test identities use `git -c`.
 - Upstream `main` changes land through PRs with merge commits, never squash or direct pushes.
-- macOS development uses dev or `omi-*` named bundles. Do not stop or replace the production Omi or Omi Beta apps; bundle details and commands live in the macOS guide.
+- macOS development uses dev or `omi-*` named bundles. Do not stop or replace the production 小蜗正式版 or 小蜗内测版 apps; bundle details and commands live in the macOS guide.
 - Migrate in-tree callers together rather than preserving retired APIs with compatibility wrappers. Released clients follow the compatibility contracts above.
 - Run the component's documented verification and `make preflight`. For PR metadata, start with `scripts/pr-preflight --suggest`, then validate the draft with `scripts/pr-preflight --pr-body-file <file>`. These tools identify required invariant citations and failure-class declarations.
 

@@ -1,10 +1,10 @@
-# Omi Plugins
+# 小蜗 Plugins
 
 This directory contains three distinct things:
 
 ## 1. `omi-plugin-sdk/` — shared SDK (models only)
 
-`omi-plugin-sdk` is a small Python package that owns the Omi webhook
+`omi-plugin-sdk` is a small Python package that owns the 小蜗 webhook
 payload models (`omi_plugin_sdk.models`: `Conversation`, `TranscriptSegment`,
 `ActionItem`, ...). It is intentionally models-only — auth/webhook/FastAPI
 helpers were removed in July 2026.

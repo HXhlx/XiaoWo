@@ -142,7 +142,7 @@ and call counts before step B.
 `posthog-capture-v1-internal` comes from PostHog's own Django internal capture
 client, whose `SDK_INFO` and `PostHog-Sdk-Info` header use that label:
 [PostHog capture source](https://github.com/PostHog/posthog/blob/master/posthog/api/capture.py).
-It publishes events on behalf of customer projects. No Omi backend emitter
+It publishes events on behalf of customer projects. No 小蜗 backend emitter
 constructs this library. The aggregate library label alone cannot identify
 which PostHog job/workflow submitted the observed events; inspect those event
 names and project-side jobs before assigning them to a product surface.

@@ -1,6 +1,6 @@
-# Notion Omi Integration
+# Notion 小蜗 Integration
 
-Manage your Notion workspace through Omi chat - search pages, create content, query databases, and more.
+Manage your Notion workspace through 小蜗 chat - search pages, create content, query databases, and more.
 
 ## Features
 
@@ -19,7 +19,7 @@ Manage your Notion workspace through Omi chat - search pages, create content, qu
 1. Go to [Notion Integrations](https://www.notion.so/my-integrations)
 2. Click "New integration"
 3. Fill in the basic information:
-   - Name: "Omi Integration"
+   - Name: "小蜗 Integration"
    - Associated workspace: Select your workspace
 4. Under "Capabilities", ensure these are enabled:
    - Read content
@@ -56,9 +56,9 @@ After deployment, update your Notion integration with the actual Railway URL:
 https://your-app.up.railway.app/auth/notion/callback
 ```
 
-## Omi App Configuration
+## 小蜗 App Configuration
 
-When creating/updating the Omi app, use these URLs:
+When creating/updating the 小蜗 app, use these URLs:
 
 | Field | Value |
 |-------|-------|

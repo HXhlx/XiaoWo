@@ -1,6 +1,6 @@
-# 🔗 OMI + Google Calendar Integration
+# 🔗 小蜗 + Google Calendar Integration
 
-Seamlessly connect your OMI conversations with Google Calendar! 🚀
+Seamlessly connect your 小蜗 conversations with Google Calendar! 🚀
 
 ## ⚠️ Important Notice
 
@@ -8,11 +8,11 @@ Seamlessly connect your OMI conversations with Google Calendar! 🚀
 
 ## 🌟 Features
 
-- 📅 Automatically create Google Calendar events from OMI memories
+- 📅 Automatically create Google Calendar events from 小蜗 memories
 - 🔄 Real-time synchronization: When a memory is created with an event, it instantly appears on your calendar
 - 🗂️ Events are organized in your chosen Google Calendar
 - 🔒 Secure OAuth2 authentication with Google
-- 🔍 Easily track and manage your OMI events in Google Calendar
+- 🔍 Easily track and manage your 小蜗 events in Google Calendar
 
 ## 🚀 Getting Started
 
@@ -22,23 +22,23 @@ Or follow these steps manually:
 
 ### 1. Create a Dedicated Calendar (Recommended)
 
-Before connecting, we recommend creating a separate calendar for OMI events:
+Before connecting, we recommend creating a separate calendar for 小蜗 events:
 
 1. Go to [Google Calendar](https://calendar.google.com)
 2. On the left side, find "Other calendars" and click the "+" button
 3. Select "Create new calendar"
-4. Name it something like "OMI Events" or "OMI Meetings"
+4. Name it something like "小蜗 Events" or "小蜗 Meetings"
 5. (Optional) Choose a color for easy identification
 6. Click "Create calendar"
 
-This helps keep your OMI events organized and separate from your personal or work calendar events.
+This helps keep your 小蜗 events organized and separate from your personal or work calendar events.
 
 ### 2. Enable and Authorize the Integration
 
 1. Visit Apps 
 2. Click on "Connect Google Calendar"
 3. Log in to your Google account (if not already logged in)
-4. Authorize OMI to access your Google Calendar
+4. Authorize 小蜗 to access your Google Calendar
    > Note: You may see a security warning during the verification process. This is expected and you can safely proceed.
 
 ### 3. Configure the Integration
@@ -46,13 +46,13 @@ This helps keep your OMI events organized and separate from your personal or wor
 After authorization, you'll be redirected to the configuration page. Here's what you need to set up:
 
 1. **Select Calendar**:
-   - Choose your newly created OMI calendar (if you created one)
+   - Choose your newly created 小蜗 calendar (if you created one)
    - Or select any other calendar you prefer
 2. Click "Save Configuration" to complete the setup.
 
 ## 📝 Important Notes
 
-- When you create a memory in OMI that includes an event, it will automatically create a corresponding event in your selected Google Calendar
+- When you create a memory in 小蜗 that includes an event, it will automatically create a corresponding event in your selected Google Calendar
 - Your Google account remains secure and is only accessed as per the permissions you grant
 - You can always change your calendar selection later by revisiting the configuration page
 - During the Google verification process, you'll see security warnings - this is normal and expected
@@ -62,15 +62,15 @@ After authorization, you'll be redirected to the configuration page. Here's what
 
 If you encounter any issues or have questions, please reach out to our support team or check our documentation for more detailed information.
 
-Enjoy seamless integration between OMI and Google Calendar! 🎉
+Enjoy seamless integration between 小蜗 and Google Calendar! 🎉
 
 ## About Google Calendar Integration
 
-This integration automatically creates calendar events from your OMI memories. Here's how it works:
+This integration automatically creates calendar events from your 小蜗 memories. Here's how it works:
 
-- 🎯 When you create a memory in OMI that includes an event
+- 🎯 When you create a memory in 小蜗 that includes an event
 - 🔄 The integration automatically creates a corresponding event in your selected Google Calendar
-- 📅 Events include relevant details from your OMI memory
+- 📅 Events include relevant details from your 小蜗 memory
 - 🎨 Events appear in your chosen calendar with proper formatting
 
-This automation helps you keep track of all your OMI-related events directly in your Google Calendar, making it easier to manage your schedule and never miss an important event!
+This automation helps you keep track of all your 小蜗-related events directly in your Google Calendar, making it easier to manage your schedule and never miss an important event!

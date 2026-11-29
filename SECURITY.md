@@ -1,19 +1,19 @@
 # Security Policy
 
-Omi handles personal conversations, screen context, integrations, and account data. Please report security issues privately so maintainers can investigate and ship fixes before details are public.
+小蜗 handles personal conversations, screen context, integrations, and account data. Please report security issues privately so maintainers can investigate and ship fixes before details are public.
 
 ## Supported Versions
 
 Security fixes are prioritized for:
 
 - The latest `main` branch
-- Current production releases of the Omi mobile, desktop, web, backend, firmware, and wearable software
+- Current production releases of the 小蜗 mobile, desktop, web, and backend software
 
 Older releases may not receive separate fixes unless maintainers decide the risk warrants a backport.
 
 ## Reporting a Vulnerability
 
-Please do not open a public GitHub issue, public pull request, or Discord thread for an unpatched vulnerability.
+Please do not open a public GitHub issue or public pull request for an unpatched vulnerability.
 
 Preferred reporting path:
 
@@ -49,7 +49,7 @@ Out of scope examples:
 - Denial-of-service testing that degrades production service availability
 - Spam, rate-limit bypass, or automation abuse without a demonstrated security impact
 - Reports that require access to another user's account or data without permission
-- Third-party service vulnerabilities that do not affect Omi's implementation
+- Third-party service vulnerabilities that do not affect 小蜗's implementation
 
 ## Safe Harbor
 
@@ -60,7 +60,7 @@ Please:
 - Use your own accounts, devices, workspaces, and data whenever possible
 - Stop testing and report immediately if you encounter another user's data
 - Do not persist, copy, disclose, or modify data that is not yours
-- Avoid disrupting Omi services, users, integrations, or infrastructure
+- Avoid disrupting 小蜗 services, users, integrations, or infrastructure
 - Give maintainers reasonable time to investigate and fix before public disclosure
 
 If you are unsure whether a test is safe, ask maintainers privately before continuing.

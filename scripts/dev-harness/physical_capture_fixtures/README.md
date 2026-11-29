@@ -5,7 +5,7 @@ real-app recovery/upload sequence has not passed on hardware. See
 [status and measured layers](../IPHONE_HARNESS.md).
 
 This explicit standalone API supports testing the real app's capture, local persistence,
-and HTTP acknowledgment lifecycle. It does **not** implement the Omi backend,
+and HTTP acknowledgment lifecycle. It does **not** implement the 小蜗 backend,
 transcription, or the live-session broker and does not produce session-evidence-v1.
 Firebase Authentication uses the genuine Firebase CLI Auth emulator with demo
 project `demo-omi-local`. Each API accepts only its explicitly configured fixture

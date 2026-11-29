@@ -1,8 +1,8 @@
-# arXiv x Omi
+# arXiv x 小蜗
 
-Search arXiv papers, inspect paper metadata, and find recent papers by author from Omi conversations.
+Search arXiv papers, inspect paper metadata, and find recent papers by author from 小蜗 conversations.
 
-This is a standalone no-auth Omi app backed by the public arXiv API. It does not require environment variables, OAuth, or API keys.
+This is a standalone no-auth 小蜗 app backed by the public arXiv API. It does not require environment variables, OAuth, or API keys.
 
 ## Tools
 

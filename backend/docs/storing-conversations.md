@@ -489,7 +489,7 @@ Vectors are created ONCE during initial processing. Reprocessed conversations do
   <Card title="Real-time Transcription" icon="microphone" href="./transcription.md">
     WebSocket-based real-time speech-to-text
   </Card>
-  <Card title="Backend Deep Dive" icon="server" href="/doc/how-omi-works/architecture">
+  <Card title="Backend Deep Dive" icon="server" href="/doc/how-xiaowo-works/architecture">
     General backend architecture overview
   </Card>
   <Card title="Backend Setup" icon="gear" href="/doc/developer/backend/Backend_Setup">

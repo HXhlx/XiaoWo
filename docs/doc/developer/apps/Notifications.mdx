@@ -1,12 +1,16 @@
 ---
 title: "Sending notifications"
 icon: "bell"
-description: "Send push notifications to Omi users from your apps, either as direct text notifications or as AI-generated proactive notifications."
+description: "Send push notifications to 小蜗 users from your apps, either as direct text notifications or as AI-generated proactive notifications."
 ---
+
+<Note>
+本文代码示例与端点中的主机 `api.omi.me` 为上游 omi 服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
 
 ## Overview
 
-Omi supports two types of notifications you can send to users:
+小蜗 supports two types of notifications you can send to users:
 
 <CardGroup cols={2}>
   <Card title="Direct notifications" icon="message">
@@ -21,7 +25,7 @@ Omi supports two types of notifications you can send to users:
 
 ```mermaid
 flowchart LR
-    A[Your Server] -->|POST /notification| O[Omi API]
+    A[Your Server] -->|POST /notification| O[小蜗 API]
     O -->|Push| U[User]
 ```
 
@@ -30,7 +34,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     T[Real-time Transcript] -->|Webhook| W[Your Server]
-    W -->|Prompt Template| O[Omi API]
+    W -->|Prompt Template| O[小蜗 API]
     O -->|AI Generated| U[User]
 ```
 
@@ -60,14 +64,14 @@ Send immediate messages to specific users. Use them for alerts, updates, and res
 
 | Parameter | Required | Description |
 |-----------|----------|-------------|
-| `uid` | Yes | Target user's Omi ID |
+| `uid` | Yes | Target user's 小蜗 ID |
 | `message` | Yes | Notification text |
 
 ### Implementation
 
 <Steps>
   <Step title="Get credentials" icon="key">
-    You'll need your App ID and App Secret from the Omi developer portal.
+    You'll need your App ID and App Secret from the 小蜗 developer portal.
 
     ```bash
     export OMI_APP_ID="your_app_id"
@@ -153,7 +157,7 @@ Send immediate messages to specific users. Use them for alerts, updates, and res
 
 ## Proactive notifications
 
-Context-aware, AI-generated notifications that use user data during real-time conversations. You provide a prompt template, and Omi generates the personalized message.
+Context-aware, AI-generated notifications that use user data during real-time conversations. You provide a prompt template, and 小蜗 generates the personalized message.
 
 <Info>
 Unlike direct notifications, proactive notifications require an app with specific capabilities and user-granted permissions.
@@ -169,9 +173,9 @@ Unlike direct notifications, proactive notifications require an app with specifi
   </Accordion>
   <Accordion title="How it works" icon="gear">
     1. User installs your app and grants permissions
-    2. During conversations, Omi sends transcripts to your webhook
+    2. During conversations, 小蜗 sends transcripts to your webhook
     3. Your webhook analyzes the transcript and returns a prompt template
-    4. Omi fills in user context (name, facts, etc.) and generates the notification
+    4. 小蜗 fills in user context (name, facts, etc.) and generates the notification
     5. User receives a personalized, contextual notification
   </Accordion>
 </AccordionGroup>
@@ -320,7 +324,7 @@ POST /your-webhook?session_id=abc123&uid=user123
 
 <Steps>
   <Step title="Enable developer mode" icon="code">
-    Open Omi app → Settings → Developer Mode
+    Open 小蜗 app → Settings → Developer Mode
   </Step>
   <Step title="Install your app" icon="download">
     Install your app in Developer Mode and grant requested scopes
@@ -374,7 +378,7 @@ POST /your-webhook?session_id=abc123&uid=user123
 | 401 | Unauthorized | Verify API credentials and Bearer token format |
 | 404 | User not found | Check that user ID exists and has your app installed |
 | 429 | Rate limited | Implement rate limiting with exponential backoff |
-| 500 | Server error | Retry with backoff, check Omi status page |
+| 500 | Server error | Retry with backoff, check the upstream omi status page |
 
 <AccordionGroup>
   <Accordion title="Direct notifications not sending" icon="circle-question">
@@ -410,7 +414,7 @@ POST /your-webhook?session_id=abc123&uid=user123
     Add authentication to your apps
   </Card>
   <Card title="Chat tools" icon="wrench" href="/doc/developer/apps/ChatTools">
-    Add custom tools to Omi chat
+    Add custom tools to 小蜗 chat
   </Card>
   <Card title="Submit your app" icon="rocket" href="/doc/developer/apps/Submitting">
     Publish your app to the store

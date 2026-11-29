@@ -7,14 +7,14 @@ with AI personalities built from public social profiles.
 
 The browser never selects a provider model or receives an LLM credential. It
 sends an optional Firebase ID token to the same-origin `/api/chat` route. The
-server verifies that token and chooses one of two fixed Omi gateway lanes:
+server verifies that token and chooses one of two fixed 小蜗 gateway lanes:
 
 - signed-out or anonymous Firebase session: `omi:auto:persona-chat`
   (`gpt-5.4-nano`);
 - verified, non-anonymous Firebase session: `omi:auto:persona-chat-premium`
   (`gpt-x-luna`).
 
-Both lanes are resolved inside the authenticated Omi LLM gateway. A caller
+Both lanes are resolved inside the authenticated 小蜗 LLM gateway. A caller
 supplied model value is ignored, and a gateway failure returns an unavailable
 response without a direct-provider fallback.
 

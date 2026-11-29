@@ -1,6 +1,6 @@
 # Smart Facts Collector
 
-A mobile-optimized web application that uses GPT-4o to intelligently extract facts from unstructured text and submit them to the OMI API.
+A mobile-optimized web application that uses GPT-4o to intelligently extract facts from unstructured text and submit them to the 小蜗 API.
 
 ## Features
 
@@ -8,7 +8,7 @@ A mobile-optimized web application that uses GPT-4o to intelligently extract fac
 - Mobile-optimized UI with AI toggle
 - Multi-line text input supporting various formats
 - Smart fact extraction from complex text
-- Submission of each fact to the OMI API
+- Submission of each fact to the 小蜗 API
 - Detailed status updates and error handling
 
 ## Setup
@@ -35,7 +35,7 @@ Alternatively, you can edit the `app.py` file and replace the placeholder with y
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "your_openai_api_key_here")
 ```
 
-3. go to Omi AI app in Appstore, create a new app with "external integration capability", and allow "facts"
+3. go to the 小蜗 app(小蜗发布渠道待定,上游为 App Store 的 Omi AI app), create a new app with "external integration capability", and allow "facts"
 
 <img src="https://github.com/user-attachments/assets/e3d3769a-d582-4356-b5f6-b480b99c5739" width='300'>
 
@@ -67,7 +67,7 @@ python app.py
    - Use GPT-4o to intelligently identify facts (if enabled)
    - Fall back to rule-based extraction if AI is disabled or unavailable
    - Display the extracted facts
-   - Submit each fact to the OMI API
+   - Submit each fact to the 小蜗 API
    - Show the results of the submission
 
 ## Technical Details
@@ -76,7 +76,7 @@ python app.py
 - The backend uses Flask to serve the application and handle API requests
 - GPT-4o is used for intelligent fact extraction
 - Rule-based extraction serves as a fallback
-- Facts are sent to the OMI API individually
+- Facts are sent to the 小蜗 API individually
 - Basic rate limiting is implemented to prevent API overload
 
 ## Troubleshooting

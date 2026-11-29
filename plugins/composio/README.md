@@ -1,25 +1,25 @@
-# OMI-Composio Integration
+# 小蜗-Composio Integration
 
-This plugin allows users to connect various services through Composio to extract memories and import them into their OMI account.
+This plugin allows users to connect various services through Composio to extract memories and import them into their 小蜗 account.
 
 ## Features
 
 - Connect Notion accounts via OAuth
 - Extract memories and facts from Notion pages and databases
-- Import extracted memories into OMI
+- Import extracted memories into 小蜗
 - Mobile-optimized UI for easy use on mobile devices
 
 ## Requirements
 
 - Python 3.8+
-- OMI App with API credentials
+- 小蜗 App with API credentials
 - Notion OAuth credentials
 
 ## Setup Instructions
 
-### 1. Set up OMI App
+### 1. Set up 小蜗 App
 
-1. Create a new OMI app in the OMI mobile app
+1. Create a new 小蜗 app in the 小蜗 mobile app
 2. Enable the "External Integration" capability
 3. Under "Integration Actions," enable "Create Memories"
 4. Generate an API key
@@ -34,7 +34,7 @@ This plugin allows users to connect various services through Composio to extract
 ### 3. Configuration
 
 1. Copy `.env.template` to `.env`
-2. Fill in your OMI and Notion credentials:
+2. Fill in your 小蜗 and Notion credentials:
    ```
    OMI_APP_ID=your_app_id_here
    OMI_API_KEY=your_api_key_here
@@ -69,7 +69,7 @@ docker run -p 8000:8000 --env-file .env omi-composio
 2. Connect your Notion account
 3. Search for pages in your Notion workspace
 4. Select a page to extract memories from
-5. Review and import memories into OMI
+5. Review and import memories into 小蜗
 
 ## How It Works
 
@@ -77,7 +77,7 @@ docker run -p 8000:8000 --env-file .env omi-composio
 2. Upon selection of a Notion page, the plugin extracts the text content
 3. The text is analyzed to identify potential memories/facts about the user
 4. Memories are formatted as "User likes...", "User enjoys...", etc.
-5. These memories are then imported into OMI using the Integration API
+5. These memories are then imported into 小蜗 using the Integration API
 
 ## Composio Integration
 

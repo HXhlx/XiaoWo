@@ -1,6 +1,6 @@
 # Omi flags (PostHog flag replacement)
 
-New client builds use Omi's store as their only flag authority. PostHog stays
+New client builds use 小蜗's store as their only flag authority. PostHog stays
 for event capture and mobile replay. Older released builds still read PostHog;
 keep their rows until those builds age out. Mobile paywall/onboarding arms are
 fixed in code by #24370 (Nik's release gate still applies).

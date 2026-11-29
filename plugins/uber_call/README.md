@@ -1,6 +1,6 @@
-# Omi Uber Call App
+# 小蜗 Uber Call App
 
-An Omi Chat Tools app that turns a natural-language request such as
+An 小蜗 Chat Tools app that turns a natural-language request such as
 “call Uber to the airport” into a ready-to-open Uber deep link.
 
 The app deliberately uses Uber's public mobile deep-link flow instead of the
@@ -10,12 +10,12 @@ pricing, and payment inside Uber before any ride is requested.
 
 ## What It Does
 
-- Exposes an Omi Chat Tools manifest at `/.well-known/omi-tools.json`
+- Exposes an 小蜗 Chat Tools manifest at `/.well-known/omi-tools.json`
 - Provides a `call_uber` tool endpoint at `/api/call_uber`
 - Accepts a destination, optional pickup/dropoff coordinates, and optional
   product ID
 - Returns both a mobile web link and an app scheme link for Uber
-- Fails fast when Omi does not provide a usable destination
+- Fails fast when 小蜗 does not provide a usable destination
 
 ## Running Locally
 
@@ -27,18 +27,18 @@ pip install -r requirements.txt
 uvicorn main:app --reload --port 8080
 ```
 
-## Omi App Store Setup
+## 小蜗 App Store Setup
 
-Create an External Integration app in Omi and set:
+Create an External Integration app in 小蜗 and set:
 
 - App Home URL: `https://<your-host>`
 - Chat Tools Manifest URL: `https://<your-host>/.well-known/omi-tools.json`
 
-After install, the user can ask Omi:
+After install, the user can ask 小蜗:
 
 > Call Uber to 1455 Market Street, San Francisco
 
-Omi calls `/api/call_uber` and receives a confirmation-safe link:
+小蜗 calls `/api/call_uber` and receives a confirmation-safe link:
 
 ```json
 {
@@ -53,7 +53,7 @@ Omi calls `/api/call_uber` and receives a confirmation-safe link:
 - The app does not book rides silently.
 - The user must review and confirm the trip in Uber.
 - No Uber OAuth token, API key, payment credential, or customer data is stored.
-- If Omi provides geolocation, it is only used to prefill pickup coordinates.
+- If 小蜗 provides geolocation, it is only used to prefill pickup coordinates.
 
 ## Tests
 

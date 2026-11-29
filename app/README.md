@@ -1,6 +1,8 @@
-# Omi App
+# 小蜗 App
 
-The Omi App is a Flutter-based mobile application that serves as the companion app for Omi devices. This app enables users to interact with their Omi device, manage apps, and customize their experience.
+> 本项目基于 [omi](https://github.com/BasedHardware/omi)(BasedHardware,MIT)二次开发。
+
+The 小蜗 App is a Flutter-based mobile application for real-time speech transcription and conversation memory. It enables users to manage apps and customize their experience.
 
 ## Home processing placement
 
@@ -161,7 +163,7 @@ Once installed, the app will run on your iPhone independently from your developm
 
 ## Need Help?
 
-- 💬 Join our [Discord Community](http://discord.omi.me)
+- 💬 (小蜗社区渠道待定)
 
 Processing placement compatibility: the backend must explicitly confirm `home_processing_today: true`; missing fields, failed reads, 404s and account changes keep prior Home placement. The recorded start day is authoritative, including captures crossing midnight. David relay 9e09f1: every failed conversation stays off Home and is listed with retry in Activity; switch off restores the previous failed Home row. Episode membership from `episode_id` is honored before the episode fetch arrives.
 

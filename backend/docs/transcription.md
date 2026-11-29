@@ -1,16 +1,16 @@
 ---
 title: "Real-time Transcription"
 icon: "microphone"
-description: "A comprehensive guide to Omi's real-time audio transcription system, covering WebSocket connections, STT providers, speaker diarization, message formats, and building external custom STT services."
+description: "A comprehensive guide to 小蜗's real-time audio transcription system, covering WebSocket connections, STT providers, speaker diarization, message formats, and building external custom STT services."
 ---
 
 ## Overview
 
-Omi's transcription system provides **real-time speech-to-text** conversion with speaker identification, multiple language support, and seamless integration with the conversation processing pipeline.
+小蜗's transcription system provides **real-time speech-to-text** conversion with speaker identification, multiple language support, and seamless integration with the conversation processing pipeline.
 
 ```mermaid
 flowchart LR
-    subgraph Client["📱 Omi App"]
+    subgraph Client["📱 小蜗 App"]
         Audio[Audio Capture]
     end
 
@@ -372,7 +372,7 @@ Build your own transcription/diarization WebSocket service that integrates with 
 
 ```mermaid
 flowchart LR
-    subgraph App["📱 Omi App"]
+    subgraph App["📱 小蜗 App"]
         Capture[Audio Capture]
     end
 
@@ -446,7 +446,7 @@ When a user has a speech profile, the system uses speaker embedding comparison t
 
 ```mermaid
 sequenceDiagram
-    participant App as 📱 Omi App
+    participant App as 📱 小蜗 App
     participant Backend as 🖥️ Backend
     participant STT as 🎧 Selected STT provider
     participant Embed as 🧠 Embedding API
@@ -814,7 +814,7 @@ close and must retain unconfirmed local audio until a later successful sync.
 ## Related Documentation
 
 <CardGroup cols={2}>
-  <Card title="Backend Deep Dive" icon="server" href="/doc/how-omi-works/architecture">
+  <Card title="Backend Deep Dive" icon="server" href="/doc/how-xiaowo-works/architecture">
     Complete backend architecture overview
   </Card>
   <Card title="Storing Conversations" icon="database" href="./storing-conversations.md">

@@ -19,14 +19,17 @@ description: "Manage your Developer API keys"
 </CardGroup>
 
 <Note>
-Developer API keys are self-service: while signed in to Omi, open the
-[Developers page](https://app.omi.me/developers) on the web to create, list, and revoke your keys. The lifecycle endpoints below use that signed-in Omi/Firebase session; an
+Developer API keys are self-service: while signed in to 小蜗, open the Developers page on the web(小蜗渠道待定) to create, list, and revoke your keys. The lifecycle endpoints below use that signed-in 小蜗/Firebase session; an
 `omi_dev_...` key cannot create, list, or revoke keys itself.
+</Note>
+
+<Note>
+本文代码示例中的主机 `api.omi.me` 为上游 omi 服务地址;小蜗 API 域名待定,自有部署后替换。
 </Note>
 
 ## Hand a key to an agent without pasting it
 
-After you create a key there, choose **Send to My Agent Securely**. Omi encrypts the key in your
+After you create a key there, choose **Send to My Agent Securely**. 小蜗 encrypts the key in your
 browser and stores only the ciphertext in [ZK Relay](https://zkr.scalingforever.com) as a one-time
 share that expires after one hour or its first reveal. The copy-paste prompt then contains only the
 share's **agent link** (`https://zkr.scalingforever.com/a/<id>#v1.<key>.<token>`), never the raw key.
@@ -68,7 +71,7 @@ curl -H "Authorization: Bearer $OMI_API_KEY" \
 </Card>
 
 <Note>
-This endpoint requires your signed-in Omi/Firebase session. The secret key values are not returned (only the prefix is shown).
+This endpoint requires your signed-in 小蜗/Firebase session. The secret key values are not returned (only the prefix is shown).
 </Note>
 
 <Tabs>
@@ -142,7 +145,7 @@ This endpoint requires your signed-in Omi/Firebase session. The secret key value
 </Card>
 
 <Note>
-Create keys from the signed-in Omi web app. The REST endpoint is the same self-service flow and requires a
+Create keys from the signed-in 小蜗 web app. The REST endpoint is the same self-service flow and requires a
 Firebase ID token, not an existing `omi_dev_...` key. The new secret is returned only once.
 </Note>
 
@@ -412,12 +415,12 @@ If a key is compromised, revoke it immediately and create a new one.
 
 ## Managing Keys in the App
 
-You can also manage API keys in the Omi mobile app (the web
-[Developers page](https://app.omi.me/developers) is the primary place):
+You can also manage API keys in the 小蜗 mobile app (the web
+Developers page(小蜗渠道待定) is the primary place):
 
 <Steps>
-  <Step title="Open Omi App" icon="mobile">
-    Launch the Omi app on your device
+  <Step title="Open 小蜗 App" icon="mobile">
+    Launch the 小蜗 app on your device
   </Step>
   <Step title="Navigate to Settings" icon="gear">
     Go to **Settings → Developer Settings**

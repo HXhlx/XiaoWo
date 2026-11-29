@@ -1,20 +1,20 @@
-# Hermes Agent for Omi
+# Hermes Agent for 小蜗
 
-Connect Omi Chat Tools to a self-hosted [Hermes Agent](https://github.com/NousResearch/hermes-agent). Asking Omi to use `ask_hermes` creates a Hermes run, waits for the final answer, and returns it to Omi chat.
+Connect 小蜗 Chat Tools to a self-hosted [Hermes Agent](https://github.com/NousResearch/hermes-agent). Asking 小蜗 to use `ask_hermes` creates a Hermes run, waits for the final answer, and returns it to 小蜗 chat.
 
 Hermes remains the agent and permission boundary: its selected profile controls the model, tools, memory, skills, and approval policy.
 
 ## Architecture
 
 ```text
-Omi chat -> Omi Chat Tool -> this bridge -> Hermes Agent API server
+小蜗 chat -> 小蜗 Chat Tool -> this bridge -> Hermes Agent API server
 ```
 
-The bridge does not store prompts or responses. It validates Omi `uid` and `app_id`, keeps the Hermes API key server-side, and never approves a pending Hermes tool action.
+The bridge does not store prompts or responses. It validates 小蜗 `uid` and `app_id`, keeps the Hermes API key server-side, and never approves a pending Hermes tool action.
 
 ## 1. Prepare a dedicated Hermes profile
 
-Install Hermes Agent and create a separate profile for Omi. Enable only the toolsets you want Omi chat to access. Use a restricted, proposal-only profile: prefer read-only tools, allow drafting or proposing changes instead of applying them, and require approval through Hermes for any consequential action.
+Install Hermes Agent and create a separate profile for 小蜗. Enable only the toolsets you want 小蜗 chat to access. Use a restricted, proposal-only profile: prefer read-only tools, allow drafting or proposing changes instead of applying them, and require approval through Hermes for any consequential action.
 
 Enable its API server in that profile's `.env`:
 
@@ -56,8 +56,8 @@ Required configuration:
 | Variable | Purpose |
 | --- | --- |
 | `HERMES_API_KEY` | Bearer key for the Hermes API server |
-| `OMI_ALLOWED_UIDS` | Comma-separated Omi user IDs accepted by the bridge |
-| `OMI_ALLOWED_APP_IDS` | Comma-separated Omi app IDs accepted by the bridge |
+| `OMI_ALLOWED_UIDS` | Comma-separated 小蜗 user IDs accepted by the bridge |
+| `OMI_ALLOWED_APP_IDS` | Comma-separated 小蜗 app IDs accepted by the bridge |
 
 Optional configuration:
 
@@ -65,17 +65,17 @@ Optional configuration:
 | --- | --- | --- |
 | `HERMES_API_URL` | `http://127.0.0.1:8642` | Hermes API server base URL |
 | `HERMES_TIMEOUT_SECONDS` | `60` | Deadline for creating and polling a Hermes run; after expiry, the bridge allows up to 5 additional seconds to stop it cleanly |
-| `HERMES_OMI_INSTRUCTIONS` | Safe concise Omi prompt | Instructions layered over the Hermes system prompt |
+| `HERMES_OMI_INSTRUCTIONS` | Safe concise 小蜗 prompt | Instructions layered over the Hermes system prompt |
 
 Both allowlists are mandatory. Missing allowlists fail closed with HTTP 503.
 
-## 3. Give Omi a public HTTPS URL
+## 3. Give 小蜗 a public HTTPS URL
 
-Omi's backend invokes Chat Tools, so the bridge must be reachable from the public internet over HTTPS. Terminate TLS at a tunnel or reverse proxy and expose only this bridge. Keep the Hermes API on loopback or a private network; its port must not be internet-reachable.
+小蜗的 backend invokes Chat Tools, so the bridge must be reachable from the public internet over HTTPS. Terminate TLS at a tunnel or reverse proxy and expose only this bridge. Keep the Hermes API on loopback or a private network; its port must not be internet-reachable.
 
 Examples include Tailscale Funnel, Cloudflare Tunnel, or an HTTPS reverse proxy on your own server.
 
-At the public edge, enforce a small request-body limit, rate-limit the tool endpoint, and ensure request bodies are never logged. This minimal Nginx example uses one global rate bucket, so it does not assume stable or unique Omi egress IPs:
+At the public edge, enforce a small request-body limit, rate-limit the tool endpoint, and ensure request bodies are never logged. This minimal Nginx example uses one global rate bucket, so it does not assume stable or unique 小蜗 egress IPs:
 
 ```nginx
 http {
@@ -111,9 +111,9 @@ Verify the manifest:
 curl https://your-bridge.example/.well-known/omi-tools.json
 ```
 
-## 4. Create the private Omi app
+## 4. Create the private 小蜗 app
 
-In Omi mobile:
+In 小蜗 mobile:
 
 1. Open **Explore -> Create an App**.
 2. Choose an integration app.
@@ -121,7 +121,7 @@ In Omi mobile:
 4. Set the Chat Tools manifest URL to `https://your-bridge.example/.well-known/omi-tools.json`.
 5. Keep the app private while testing.
 6. Put the generated app ID in `OMI_ALLOWED_APP_IDS` and restart the bridge.
-7. Install the private app and ask Omi: `Ask Hermes what it can help me with.`
+7. Install the private app and ask 小蜗: `Ask Hermes what it can help me with.`
 
 The manifest exposes one tool: `ask_hermes(request)`.
 
@@ -130,7 +130,7 @@ The manifest exposes one tool: `ask_hermes(request)`.
 - **Use a dedicated Hermes profile.** The Hermes API can use every tool enabled for that profile, including terminal and file tools.
 - **Do not expose the Hermes API server directly.** Only expose this narrow bridge.
 - **Approvals are never granted by the bridge.** If a run enters `waiting_for_approval`, the bridge stops it and tells the user to confirm in Hermes.
-- **Omi Chat Tool calls are not currently signed.** UID and app ID are caller-supplied routing identifiers and defense-in-depth filters, not cryptographic authentication. They do not prove that a request came from Omi. Until Omi provides signed requests, keep Hermes private, use the dedicated restricted/proposal-only profile, and enforce body and rate limits at the public edge.
+- **小蜗 Chat Tool calls are not currently signed.** UID and app ID are caller-supplied routing identifiers and defense-in-depth filters, not cryptographic authentication. They do not prove that a request came from 小蜗. Until 小蜗 provides signed requests, keep Hermes private, use the dedicated restricted/proposal-only profile, and enforce body and rate limits at the public edge.
 - **Terminate TLS at the public edge.** Do not serve the bridge over plaintext internet connections, log request bodies, or forward public traffic directly to Hermes.
 - Keep the app private until end-to-end behavior and permissions have been reviewed.
 

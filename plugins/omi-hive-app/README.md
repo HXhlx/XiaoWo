@@ -1,6 +1,6 @@
-# Hive Integration for Omi
+# Hive Integration for 小蜗
 
-Manage your Hive projects with voice commands through your Omi device. Create tasks, view projects, track actions, and search – all hands-free!
+Manage your Hive projects with voice commands through your 小蜗 device. Create tasks, view projects, track actions, and search – all hands-free!
 
 ---
 
@@ -16,7 +16,7 @@ Manage your Hive projects with voice commands through your Omi device. Create ta
 
 ## Quick Start
 
-1. Install the Hive app from the Omi App Store
+1. Install the Hive app from the 小蜗 App Store
 2. Click "Connect Hive" and enter your API key
 3. (Optional) Set a default project for quick task creation
 4. Start using voice commands!
@@ -48,7 +48,7 @@ Manage your Hive projects with voice commands through your Omi device. Create ta
 
 ---
 
-## Omi App Store Details
+## 小蜗 App Store Details
 
 ### App Information
 
@@ -56,8 +56,8 @@ Manage your Hive projects with voice commands through your Omi device. Create ta
 | ----- | ----- |
 | **App Name** | Hive |
 | **Category** | Productivity & Organization |
-| **Description** | Manage your Hive projects with voice commands. Create tasks, view projects, track actions, and search – all hands-free through your Omi device. |
-| **Author** | Omi Community |
+| **Description** | Manage your Hive projects with voice commands. Create tasks, view projects, track actions, and search – all hands-free through your 小蜗 device. |
+| **Author** | 小蜗 Community |
 | **Version** | 1.0.0 |
 
 ### Capabilities
@@ -73,13 +73,13 @@ Manage your Hive projects with voice commands through your Omi device. Create ta
 | **Setup Completed URL** | `https://YOUR-HIVE-APP.up.railway.app/setup/hive` |
 | **Chat Tools Manifest URL** | `https://YOUR-HIVE-APP.up.railway.app/.well-known/omi-tools.json` |
 
-> **Important:** Omi automatically appends `?uid=USER_ID` to these URLs. Do NOT include `{uid}` in the URL.
+> **Important:** 小蜗 automatically appends `?uid=USER_ID` to these URLs. Do NOT include `{uid}` in the URL.
 
 ---
 
 ## Chat Tools
 
-This app exposes a manifest endpoint at `/.well-known/omi-tools.json` that Omi automatically fetches when the app is created or updated.
+This app exposes a manifest endpoint at `/.well-known/omi-tools.json` that 小蜗 automatically fetches when the app is created or updated.
 
 ### Available Tools
 
@@ -157,9 +157,9 @@ If deploying from the main repo, set the **Root Directory** to `plugins/hive`:
 1. Go to **Settings** → **Build** → **Root Directory**
 2. Enter: `plugins/hive`
 
-### Step 4: Update Omi App Store
+### Step 4: Update 小蜗 App Store
 
-Update your app URLs in the Omi App Store:
+Update your app URLs in the 小蜗 App Store:
 
 | URL Type | Value |
 | -------- | ----- |
@@ -251,10 +251,10 @@ MIT License - feel free to modify and distribute.
 
 ## Support
 
-For issues or feature requests, please open an issue on GitHub or contact the Omi community.
+For issues or feature requests, please open an issue on GitHub or contact the 小蜗 community.
 
 ---
 
-Made with ❤️ for Omi
+Made with ❤️ for 小蜗
 
 

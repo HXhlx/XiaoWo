@@ -1,7 +1,7 @@
-# Launch Library 2 Omi App
+# Launch Library 2 小蜗 App
 
 Check upcoming rocket launches, search launch records, and inspect launch
-details from Omi conversations.
+details from 小蜗 conversations.
 
 This is a standalone no-auth app backed by the public Launch Library 2 API from
 The Space Devs. It requires no account, OAuth connection, API key, or
@@ -23,7 +23,7 @@ Launch data is provided by [The Space Devs Launch Library
 the API currently documents a free allowance of 15 requests per hour.
 
 The app performs one upstream request per tool call, treats upstream `429`
-responses as a safe user-facing rate-limit message, does not send Omi user
+responses as a safe user-facing rate-limit message, does not send 小蜗 user
 identifiers, caps responses at 5 MiB, and uses bounded request timeouts.
 
 ## Example requests

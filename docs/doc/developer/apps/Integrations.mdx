@@ -1,12 +1,12 @@
 ---
 title: "Integration apps"
 icon: "link"
-description: "Build webhook-based apps that connect Omi to external services. Process memories, real-time transcripts, raw audio, or daily summaries."
+description: "Build webhook-based apps that connect 小蜗 to external services. Process memories, real-time transcripts, raw audio, or daily summaries."
 ---
 
 ## What are integration apps?
 
-Integration apps allow Omi to interact with external services by sending data to your webhook endpoints. Unlike prompt-based apps, these require you to host a server.
+Integration apps allow 小蜗 to interact with external services by sending data to your webhook endpoints. Unlike prompt-based apps, these require you to host a server.
 
 <CardGroup cols={2}>
   <Card title="Memory triggers" icon="bell">
@@ -25,7 +25,7 @@ Integration apps allow Omi to interact with external services by sending data to
 
 ```mermaid
 flowchart LR
-    subgraph Omi["Omi Backend"]
+    subgraph Omi["小蜗 Backend"]
         M[Memory Created]
         T[Live Transcript]
         A[Audio Stream]
@@ -50,18 +50,18 @@ flowchart LR
 
 ### Conversation delivery
 
-These apps are activated when Omi creates a new memory, allowing you to process or store the data externally.
+These apps are activated when 小蜗 creates a new memory, allowing you to process or store the data externally.
 
 <Note>
   This trigger also covers conversations uploaded from a Limitless Pendant. If an
-  initial short fragment is discarded, Omi sends the event once later uploaded
+  initial short fragment is discarded, 小蜗 sends the event once later uploaded
   speech makes the conversation visible.
 </Note>
 
 <AccordionGroup>
   <Accordion title="How it works" icon="gear">
     1. User completes a conversation
-    2. Omi processes and creates a memory
+    2. 小蜗 processes and creates a memory
     3. Your webhook receives the complete memory object
     4. Your server processes and responds
 
@@ -151,7 +151,7 @@ Check out the [Notion CRM example](https://github.com/BasedHardware/Omi/blob/mai
 ### Authenticated backup integrations
 
 The pCloud backup service under development uses an opt-in authenticated plugin
-transport. Its setup links come from the authenticated Omi app-details response;
+transport. Its setup links come from the authenticated 小蜗 app-details response;
 a bare `uid` URL is not a login credential. Account-management forms require a
 verified session and CSRF token. Conversation deliveries are signed and admitted
 to durable jobs before acknowledgment; `202` means queued, not uploaded.
@@ -175,7 +175,7 @@ Process conversation transcripts as they occur, enabling real-time analysis and 
 <AccordionGroup>
   <Accordion title="How it works" icon="gear">
     1. User starts speaking
-    2. Omi transcribes in real-time
+    2. 小蜗 transcribes in real-time
     3. Your webhook receives transcript segments as they're created
     4. Your server processes and can trigger immediate actions
 
@@ -252,7 +252,7 @@ Real-time processors require careful design to avoid performance issues.
 
 ## Real-time audio bytes
 
-Stream raw audio bytes from Omi directly to your endpoint for custom audio processing.
+Stream raw audio bytes from 小蜗 directly to your endpoint for custom audio processing.
 
 <Note>
   Audio-byte delivery requires an active live-listen session. Historical or
@@ -261,7 +261,7 @@ Stream raw audio bytes from Omi directly to your endpoint for custom audio proce
 
 <AccordionGroup>
   <Accordion title="How it works" icon="gear">
-    1. User speaks into Omi device
+    1. User speaks into 小蜗
     2. Raw PCM audio is streamed to your endpoint
     3. Your server processes the audio bytes directly
     4. Handle as needed (custom STT, VAD, feature extraction, etc.)
@@ -299,17 +299,13 @@ To produce a playable WAV file, prepend a WAV header and concatenate the receive
 
 ### Configuring delivery frequency
 
-You can control how often audio is sent via the Omi app Developer Settings:
+You can control how often audio is sent via the 小蜗 app Developer Settings:
 
 ```
 url,seconds
 ```
 
 For example: `https://your-endpoint.com/audio,5` sends audio every 5 seconds.
-
-<Info>
-For a complete implementation, see the [Audio Streaming Guide](/doc/developer/apps/AudioStreaming).
-</Info>
 
 ## Day summary
 
@@ -318,7 +314,7 @@ Receive a structured daily recap of a user's conversations, delivered at most on
 <AccordionGroup>
   <Accordion title="How it works" icon="gear">
     1. An hourly cron job runs at minute 0 of every UTC hour
-    2. For each user whose local time matches their configured notification hour, Omi generates a comprehensive daily summary using an LLM
+    2. For each user whose local time matches their configured notification hour, 小蜗 generates a comprehensive daily summary using an LLM
     3. Your webhook receives the summary
     4. Your server can store, display, or forward it to external services
 
@@ -330,7 +326,7 @@ Receive a structured daily recap of a user's conversations, delivered at most on
     - The user has no conversations for the selected day
     - All conversations for the day are either locked or have no transcribed speech
     - The user has no FCM push token registered. The cron path filters out token-less users when picking recipients, and the manual "Generate Summary" endpoint returns HTTP 400 in that case — the daily summary pipeline currently treats push delivery as a hard prerequisite for firing the webhook
-    - A delivery for the same `(uid, date)` has already been started — Omi acquires an atomic Redis lock *before* the LLM call (TTL 2 hours), so any subsequent cron tick within that window is a no-op even if the earlier run hasn't finished or ended up skipping for one of the reasons above
+    - A delivery for the same `(uid, date)` has already been started — 小蜗 acquires an atomic Redis lock *before* the LLM call (TTL 2 hours), so any subsequent cron tick within that window is a no-op even if the earlier run hasn't finished or ended up skipping for one of the reasons above
 
     Treat days without a webhook delivery as "no recap available" rather than a failure — receivers should not assume the webhook fires every day.
   </Accordion>
@@ -492,7 +488,7 @@ The top-level `created_at` is the webhook send timestamp in UTC, with an explici
     Use developer mode to test without creating new memories (see testing section below)
   </Step>
   <Step title="Submit your app" icon="rocket">
-    Publish through the Omi mobile app
+    Publish through the 小蜗 mobile app
   </Step>
 </Steps>
 
@@ -500,7 +496,7 @@ The top-level `created_at` is the webhook send timestamp in UTC, with an explici
 
 ### Locally, with no device
 
-`omi-cli` ships the same requests Omi sends, so a receiver can be built and
+`omi-cli` ships the same requests 小蜗 sends, so a receiver can be built and
 debugged before any hardware is involved.
 
 ```bash
@@ -518,7 +514,7 @@ own endpoint, the day summary no longer waits for the delivery hour and the
 real-time transcript no longer waits for someone to speak.
 
 For `realtime_transcript` it also reports whether your reply would reach the
-user, since Omi only shows a `message` longer than 5 characters, and only when
+user, since 小蜗 only shows a `message` longer than 5 characters, and only when
 you answer 200.
 
 Before submitting the app, check the URL you are submitting:
@@ -527,7 +523,7 @@ Before submitting the app, check the URL you are submitting:
 omi app verify --to https://your-app.example.com/webhook
 ```
 
-`verify` posts every event and reports what Omi's delivery client would do with
+`verify` posts every event and reports what 小蜗's delivery client would do with
 your endpoint, including the parts that are invisible from the outside: a
 private or loopback host is refused before any request is sent, a redirect is
 never followed, and a response slower than 30 seconds is a failed delivery.
@@ -538,7 +534,7 @@ receipt.
 
 <Steps>
   <Step title="Enable developer mode" icon="code">
-    Open Omi app → Settings → Enable Developer Mode → Developer Settings
+    Open 小蜗 app → Settings → Enable Developer Mode → Developer Settings
   </Step>
   <Step title="Set webhook URL" icon="link">
     - **Memory Triggers**: Enter URL in "Memory Creation Webhook"
@@ -559,7 +555,7 @@ The Day Summary webhook only fires on the scheduled cron path. The in-app "Gener
 </Note>
 
 <Tip>
-Use [webhook.site](https://webhook.site) to see exactly what data Omi sends before writing any code.
+Use [webhook.site](https://webhook.site) to see exactly what data 小蜗 sends before writing any code.
 </Tip>
 
 ## App submission fields
@@ -591,20 +587,17 @@ When submitting your integration app:
 </CardGroup>
 
 <Info>
-When users open your setup links, Omi automatically appends a `uid` query parameter. Use this to associate credentials with specific users.
+When users open your setup links, 小蜗 automatically appends a `uid` query parameter. Use this to associate credentials with specific users.
 </Info>
 
 ## Related documentation
 
 <CardGroup cols={2}>
   <Card title="Developer API" icon="code" href="/doc/developer/api/overview">
-    Access your own personal Omi data programmatically
+    Access your own personal 小蜗 data programmatically
   </Card>
   <Card title="Data import APIs" icon="file-import" href="/doc/developer/apps/Import">
     Create conversations and memories via REST API
-  </Card>
-  <Card title="Audio streaming guide" icon="microphone" href="/doc/developer/apps/AudioStreaming">
-    Detailed guide for processing raw audio bytes
   </Card>
   <Card title="Chat tools" icon="wrench" href="/doc/developer/apps/ChatTools">
     Add custom tools users can invoke in chat

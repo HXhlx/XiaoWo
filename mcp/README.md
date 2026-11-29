@@ -1,4 +1,4 @@
-# mcp-server-omi: A OMI MCP server
+# mcp-server-omi: 小蜗 MCP server
 
 > **Deprecated — use the hosted server at `https://api.omi.me/v1/mcp`.**
 > The hosted endpoint (Streamable HTTP) exposes the full tool surface with OAuth
@@ -7,7 +7,7 @@
 > recommended setup.
 >
 > **Migrating from this package:**
-> 1. Create an MCP key in the Omi app: **Settings → Developer Settings → MCP
+> 1. Create an MCP key in the 小蜗 app: **Settings → Developer Settings → MCP
 >    Server → API Keys** (or **Use omi memory anywhere → Manual installation**
 >    in the macOS app). The `omi_mcp_...` value is shown once.
 > 2. Point your client at `https://api.omi.me/v1/mcp` with the header
@@ -15,11 +15,11 @@
 >    (see `claude mcp add --transport http`, Cursor `mcp.json`, Codex
 >    `[mcp_servers.omi]` in `~/.codex/config.toml`).
 > 3. For cloud clients that support OAuth connectors (claude.ai, ChatGPT),
->    add the URL and approve Omi's OAuth consent — no key needed.
+>    add the URL and approve 小蜗的 OAuth consent — no key needed.
 
 ## Overview
 
-A Model Context Protocol server for Omi interaction and automation. This server provides tools to read, search, and manipulate Memories and Conversations.
+A Model Context Protocol server for 小蜗 interaction and automation. This server provides tools to read, search, and manipulate Memories and Conversations.
 
 **0.2.0:** deprecated in favor of the hosted endpoint above; no functional
 changes beyond this notice and a startup warning.
@@ -63,14 +63,14 @@ changes beyond this notice and a startup warning.
 
 ### API Key
 
-This local stdio server uses an MCP API key. In the current Omi macOS app, choose a
+This local stdio server uses an MCP API key. In the current 小蜗 macOS app, choose a
 key-based destination under `Use omi memory anywhere` and expand `Manual installation` to
 copy the generated key. In the cross-platform app, open `Settings > Developer Settings`,
 scroll to `MCP Server`, and create a key in the `API Keys` list. Copy the complete
 `omi_mcp_...` value when it is created.
 
 The key can be provided with each tool call. If it is omitted, the server uses the
-`OMI_API_KEY` environment variable. The hosted Omi MCP endpoint also supports OAuth for
+`OMI_API_KEY` environment variable. The hosted 小蜗 MCP endpoint also supports OAuth for
 registered cloud clients; this local stdio package uses the manual-key path.
 
 ### Usage with Claude Desktop
@@ -101,7 +101,7 @@ package installation is needed; `uvx` downloads and runs the published server:
 
 Install docker, https://orbstack.dev/ is great.
 
-Replace `your_api_key_here` with the key you generated in the Omi app.
+Replace `your_api_key_here` with the key you generated in the 小蜗 app.
 
 ```json
 "mcpServers": {
@@ -165,7 +165,7 @@ Get-Content "$env:APPDATA\Claude\logs\mcp-server-omi.log" -Tail 20 -Wait
 
 ### Custom Backend URL
 
-If you are self-hosting the Omi backend, point `OMI_API_BASE_URL` at your
+If you are self-hosting the 小蜗 backend, point `OMI_API_BASE_URL` at your
 deployment's REST MCP base. The package appends REST segments (`memories`,
 `conversations/...`) directly, so the value **must end with `/v1/mcp/`**:
 

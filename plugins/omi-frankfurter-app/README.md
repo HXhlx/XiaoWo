@@ -1,8 +1,8 @@
-# Frankfurter Currency Omi App
+# Frankfurter Currency 小蜗 App
 
-Convert currencies and check reference exchange rates from Omi conversations.
+Convert currencies and check reference exchange rates from 小蜗 conversations.
 
-This is a standalone no-auth Omi app backed by the public Frankfurter API. It does not require environment variables, OAuth, or API keys.
+This is a standalone no-auth 小蜗 app backed by the public Frankfurter API. It does not require environment variables, OAuth, or API keys.
 
 ## Tools
 

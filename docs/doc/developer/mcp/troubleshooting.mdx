@@ -6,10 +6,14 @@ description: "Debug and fix common MCP connection issues"
 
 ## Common Issues
 
+<Note>
+示例主机 `api.omi.me` 为上游 omi 的服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
+
 <AccordionGroup>
   <Accordion title="OAuth sign-in or consent does not open" icon="lock">
     - Confirm the remote server URL is exactly `https://api.omi.me/v1/mcp`
-    - Use Omi's registered ChatGPT or Claude connection flow, or a client that identifies itself with an HTTPS **Client ID Metadata Document** URL (`client_id`) + PKCE. Dynamic client registration is not offered, and the client must send the user through Omi's consent flow on one of its registered redirect URIs
+    - Use 小蜗's registered ChatGPT or Claude connection flow, or a client that identifies itself with an HTTPS **Client ID Metadata Document** URL (`client_id`) + PKCE. Dynamic client registration is not offered, and the client must send the user through 小蜗's consent flow on one of its registered redirect URIs
     - For Claude, use client ID `omi-claude-prod` and leave the client secret blank
     - For ChatGPT's developer-mode fallback, use `omi-chatgpt-prod`, leave the secret blank, and set token auth method to `none`
     - If the client cannot complete OAuth, use the manual MCP-key fallback in the [Setup guide](/doc/developer/mcp/setup)
@@ -133,9 +137,6 @@ description: "Debug and fix common MCP connection issues"
 ## Need Help?
 
 <CardGroup cols={2}>
-  <Card title="Discord Community" icon="discord" href="http://discord.omi.me">
-    Get help from the community and team
-  </Card>
   <Card title="GitHub Issues" icon="github" href="https://github.com/BasedHardware/omi/issues">
     Report bugs or request features
   </Card>

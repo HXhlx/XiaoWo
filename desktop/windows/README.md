@@ -1,6 +1,6 @@
-# omi-windows
+# 小蜗 Windows 桌面端
 
-Omi for Windows — an Electron + React + TypeScript port of the Omi desktop app.
+小蜗 Windows 桌面端 — Electron + React + TypeScript 实现的小蜗桌面应用。
 
 ## Recommended IDE Setup
 
@@ -38,7 +38,7 @@ cp .env.example .env
 pnpm run dev
 ```
 
-`.env` is gitignored. `.env.example` ships with Omi's **public** Firebase + PostHog
+`.env` is gitignored. `.env.example` ships with 小蜗的 **public** Firebase + PostHog
 config, so after `cp .env.example .env` the app runs and sign-in works with no extra
 keys to obtain.
 
@@ -60,29 +60,29 @@ and the dev app crashes before opening.
 
 ## Authentication
 
-- **App sign-in:** each user signs in with **their own** Google or Apple/Omi account
+- **App sign-in:** each user signs in with **their own** Google or Apple/小蜗 account
   through the system browser. The Windows app uses the same backend-mediated OAuth
   flow as the macOS app, so provider credentials stay server-side. The Firebase project
-  is shared (Omi's `based-hardware`); accounts are individual. Nothing to configure —
+  is shared (小蜗的 `based-hardware`); accounts are individual. Nothing to configure —
   it works out of the box from `.env.example`.
-- **Gmail connector** (Settings → Integrations): sign into Google once inside an
-  Omi-owned window and Omi reads recent mail through that session — no OAuth
+- **Gmail connector** (Settings → Integrations): sign into Google once inside a
+  小蜗自有的窗口,小蜗通过该会话读取最近邮件 — no OAuth
   client credentials to configure.
 
 ## Optional keys
 
 Everything below is blank in `.env.example` and safe to leave unset:
 
-- `VITE_OMI_API_KEY` — cloud-sync recorded conversations (generate in Omi → Settings →
+- `VITE_OMI_API_KEY` — cloud-sync recorded conversations (generate in 小蜗 → Settings →
   Developer). Blank = recordings save locally only.
 
 ## Coding agents (Claude Code, OpenClaw, Hermes, Codex)
 
-Omi can delegate tasks to external coding agents over ACP (Agent Client
+小蜗 can delegate tasks to external coding agents over ACP (Agent Client
 Protocol). Name an agent in chat or push-to-talk — *"ask Codex to fix the
-failing test in my omi repo"*, *"use Claude Code to add a readme"* — and Omi
+failing test in my 小蜗 repo"*, *"use Claude Code to add a readme"* — and 小蜗
 hands the task over, streaming the agent's progress into the conversation. If
-the agent you named fails to start, Omi falls back to the next connected one;
+the agent you named fails to start, 小蜗 falls back to the next connected one;
 if it isn't connected at all, the reply tells you how to set it up.
 
 - **Claude Code** ships built in (the `@agentclientprotocol/claude-agent-acp`
@@ -136,7 +136,7 @@ animations — it also documents the fast verification loop (harness scripts,
 
 ## Conversation sync
 
-Screen-session (mic + system audio) recordings sync to the Omi cloud via
+Screen-session (mic + system audio) recordings sync to 小蜗云 via
 `POST /v1/conversations/from-segments` with a client-owned outbox (offline
 retry, duplicate-safe). Design, outbox semantics, and the live E2E harness
 (`pnpm test:e2e:conv-sync`) are documented in

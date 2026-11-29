@@ -1,6 +1,6 @@
-# 💬 Slack Voice Messenger for OMI
+# 💬 Slack Voice Messenger for 小蜗
 
-Voice-activated Slack messaging through your OMI device. Simply say "Send message to [channel]" followed by your message, and AI will automatically post it to the right Slack channel!
+Voice-activated Slack messaging through your 小蜗 device. Simply say "Send message to [channel]" followed by your message, and AI will automatically post it to the right Slack channel!
 
 ## ✨ Features
 
@@ -15,9 +15,9 @@ Voice-activated Slack messaging through your OMI device. Simply say "Send messag
 
 ## 🚀 Quick Start
 
-### For OMI Users
+### For 小蜗 Users
 
-1. **Install the app** in your OMI mobile app
+1. **Install the app** in your 小蜗 mobile app
 2. **Authenticate** your Slack workspace (one-time)
 3. **Select default channel** (optional - you can specify in voice)
 4. **Start messaging!**
@@ -59,7 +59,7 @@ Message: "Hello team, hope everyone is having a great day."
      → Message sent! 🔔
 ```
 
-## 🎯 OMI App Configuration
+## 🎯 小蜗 App Configuration
 
 | Field | Value |
 |-------|-------|
@@ -75,7 +75,7 @@ Message: "Hello team, hope everyone is having a great day."
 - Python 3.10+
 - Slack workspace with admin access
 - OpenAI API key
-- OMI device and app
+- 小蜗 device and app
 
 ### Installation
 
@@ -169,8 +169,8 @@ Visit `http://localhost:8000/test?dev=true` to test!
    - Railway Variables: `OAUTH_REDIRECT_URL=https://your-app.up.railway.app/auth/callback`
    - Slack App: Update redirect URL to same
 
-5. **Configure OMI**
-   - Use your Railway URLs in OMI app settings
+5. **Configure 小蜗**
+   - Use your Railway URLs in 小蜗 app settings
 
 ### Railway Environment Variables
 
@@ -198,9 +198,9 @@ Visit `https://your-app.up.railway.app/test?dev=true` to:
 - See real-time logs
 - Verify messages are posting
 
-### With OMI Device
+### With 小蜗 Device
 
-1. Configure webhook URLs in OMI Developer Settings
+1. Configure webhook URLs in 小蜗 Developer Settings
 2. Enable the integration
 3. Authenticate Slack and select default channel (optional)
 4. Say: "Send message to general saying hello team!"
@@ -228,7 +228,7 @@ Message: "Hello team, hope you're all doing great today"
 
 ## 📊 How Segments Work
 
-**OMI sends transcripts in segments** as you speak. The app:
+**小蜗 sends transcripts in segments** as you speak. The app:
 - ✅ Detects trigger phrase (Send Slack message / Post Slack message / Post in Slack)
 - ✅ Collects up to 5 segments MAX
 - ✅ Processes early if 5+ second gap detected (minimum 2 segments)
@@ -359,14 +359,14 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 
-- **OMI Docs**: [docs.omi.me](https://docs.omi.me)
+- **小蜗 Docs**: [docs.omi.me](https://docs.omi.me)
 - **Slack API**: [api.slack.com/docs](https://api.slack.com/docs)
 
 ## 🎉 Credits
 
-Built for the [OMI](https://omi.me) ecosystem.
+Built for the [小蜗](https://omi.me) ecosystem.
 
-- **OMI Team** - Amazing wearable AI platform
+- **小蜗 Team** - Amazing wearable AI platform
 - **Slack** - Team communication platform
 - **OpenAI** - Intelligent text processing
 

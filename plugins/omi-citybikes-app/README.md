@@ -1,4 +1,4 @@
-# 🚲 Omi CityBikes Global Micro-Mobility & Transit Integration App
+# 🚲 小蜗 CityBikes Global Micro-Mobility & Transit Integration App
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115.6-009688.svg?logo=fastapi)](https://fastapi.tiangolo.com)
 [![Pydantic v2](https://img.shields.io/badge/Pydantic-v2.10.4-E92063.svg?logo=pydantic)](https://docs.pydantic.dev)
@@ -6,9 +6,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![API](https://img.shields.io/badge/CityBikes-API%20v2-orange.svg)](https://api.citybik.es/v2/)
 
-Real-time global bike-share and micro-mobility intelligence integration app for the **Omi AI wearable device** ([BasedHardware/omi](https://github.com/BasedHardware/omi)).
+Real-time global bike-share and micro-mobility intelligence integration app for the **小蜗 AI wearable device** ([BasedHardware/omi](https://github.com/BasedHardware/omi)).
 
-Enables Omi users to query live bike availability, locate empty return docks, find nearby stations sorted by GPS distance, and retrieve citywide micro-mobility stats across **800+ bike-share networks in 400+ cities worldwide** (including Citi Bike NYC, Vélib' Métropole Paris, Santander Cycles London, Bicing Barcelona, BIXI Montreal, Divvy Chicago, and more).
+Enables 小蜗 users to query live bike availability, locate empty return docks, find nearby stations sorted by GPS distance, and retrieve citywide micro-mobility stats across **800+ bike-share networks in 400+ cities worldwide** (including Citi Bike NYC, Vélib' Métropole Paris, Santander Cycles London, Bicing Barcelona, BIXI Montreal, Divvy Chicago, and more).
 
 ---
 
@@ -23,7 +23,7 @@ Enables Omi users to query live bike availability, locate empty return docks, fi
 
 ---
 
-## 🛠️ Registered Omi Chat Tools
+## 🛠️ Registered 小蜗 Chat Tools
 
 Exposed via `/.well-known/omi-tools.json`:
 
@@ -50,8 +50,8 @@ Exposed via `/.well-known/omi-tools.json`:
 }
 ```
 
-### 3. Omi Manifest
-- **`GET /.well-known/omi-tools.json`**: Official Omi plugin discovery specification.
+### 3. 小蜗 Manifest
+- **`GET /.well-known/omi-tools.json`**: Official 小蜗 plugin discovery specification.
 
 ### 4. Search Networks
 - **`POST /tools/search_bike_networks`**

@@ -57,7 +57,7 @@ ingress:
   tls: []
 
 env:
-  # proactivity_v2 is served from the Omi flag store, so the gateway no longer reads PostHog.
+  # proactivity_v2 is served from the 小蜗 flag store, so the gateway no longer reads PostHog.
   - name: OMI_FLAGS_FIRESTORE_PROJECT
     value: "based-hardware"
   - name: OMI_FLAGS_FIRESTORE_DATABASE

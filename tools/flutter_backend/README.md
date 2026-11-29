@@ -1,7 +1,7 @@
 # flutter_backend
 
-Local Dart reimplementation of the Omi Python backend. It serves the same
-HTTP/WebSocket wire contract the Omi desktop and mobile apps already speak, so
+Local Dart reimplementation of the 小蜗 Python backend. It serves the same
+HTTP/WebSocket wire contract the 小蜗 desktop and mobile apps already speak, so
 both native clients run unchanged against `http://127.0.0.1:8100` (main API)
 and `http://127.0.0.1:8110` (desktop API, same process).
 
@@ -47,7 +47,7 @@ that route. See [PROVIDER_CARDS.md](PROVIDER_CARDS.md).
   pipeline on `finalize` (LLM notes + memory extraction + action-item
   derivation, replacing the Cloud Tasks sweeper).
 - **chat**: `v2/chat/completions` (desktop, non-stream + SSE),
-  `v2/messages` (Omi SSE grammar `data:`/`message:`/`done:`),
+  `v2/messages` (小蜗 SSE grammar `data:`/`message:`/`done:`),
   `v2/chat-sessions`, `v2/desktop/messages`, `v2/initial-message`, files.
 - **memory**: `v3/memories` CRUD/batch, `memory/search`, `memory/vector/search`,
   `v1/memories/extract`, review queue, ledger.
@@ -58,7 +58,7 @@ that route. See [PROVIDER_CARDS.md](PROVIDER_CARDS.md).
 - **speech**: `v1/stt/transcribe`, `v2/voice-message/transcribe`,
   `v1/tts/voices`, `v1/users/voice`, `v2|v1/tts/synthesize`.
 - **live**: WebSocket `v4/listen` + `v4/web/listen` (PCM batching → local STT,
-  Omi segment-array and finalization frames), `v2/voice-message/transcribe-stream`.
+  小蜗协议同款 segment-array and finalization frames), `v2/voice-message/transcribe-stream`.
 - **desktop glue**: `v2/realtime/session` (inert mint), `v1/proxy/gemini/*`
   (generateContent via LLM, embeddings stubbed), `v2/desktop/prompts`,
   `v1/users/me/{subscription,usage-quota,trial}`, `v1/auto/model-pick`.

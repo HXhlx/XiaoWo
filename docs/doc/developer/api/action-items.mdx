@@ -4,6 +4,10 @@ icon: "list-check"
 description: "Create and retrieve action items (tasks/to-dos) via the Developer API"
 ---
 
+<Note>
+本文代码示例中的主机 `api.omi.me` 为上游 omi 服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
+
 ## Endpoints
 
 <CardGroup cols={3}>
@@ -200,7 +204,7 @@ description: "Create and retrieve action items (tasks/to-dos) via the Developer 
 </Accordion>
 
 <Tip>
-Omi sends a push notification to the app if you set a `due_at` date.
+小蜗 sends a push notification to the app if you set a `due_at` date.
 </Tip>
 
 ## Create Action Items (Batch)
@@ -377,7 +381,7 @@ Omi sends a push notification to the app if you set a `due_at` date.
 </Accordion>
 
 <Tip>
-When updating `due_at`, a push notification is sent to the Omi app to remind the user.
+When updating `due_at`, a push notification is sent to the 小蜗 app to remind the user.
 </Tip>
 
 ## Delete Action Item
@@ -445,7 +449,7 @@ This action is permanent. Deleted action items cannot be recovered.
 
 ## Use Case: Import Tasks
 
-Import tasks from an external task management system into Omi:
+Import tasks from an external task management system into 小蜗:
 
 <Tabs>
   <Tab title="Python">
@@ -461,7 +465,7 @@ Import tasks from an external task management system into Omi:
         {"title": "Review team feedback", "due": None, "done": True}
     ]
 
-    # Convert to Omi action items format
+    # Convert to 小蜗 action items format
     action_items = [
         {
             "description": task["title"],
@@ -492,7 +496,7 @@ Import tasks from an external task management system into Omi:
       { title: "Review team feedback", due: null, done: true }
     ];
 
-    // Convert to Omi action items format
+    // Convert to 小蜗 action items format
     const actionItems = externalTasks.map(task => ({
       description: task.title,
       due_at: task.due,

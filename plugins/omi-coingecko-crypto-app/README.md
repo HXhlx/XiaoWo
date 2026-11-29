@@ -1,8 +1,8 @@
-# CoinGecko Crypto & Market Intelligence Omi App
+# CoinGecko Crypto & Market Intelligence 小蜗 App
 
-Live cryptocurrency prices, token search, market capitalization rankings, and trending coins for Omi AI wearable devices.
+Live cryptocurrency prices, token search, market capitalization rankings, and trending coins for 小蜗 AI wearable devices.
 
-This is a standalone, no-auth Omi chat tool integration powered by CoinGecko's public REST API. It requires no API keys, accounts, or complex setup.
+This is a standalone, no-auth 小蜗 chat tool integration powered by CoinGecko's public REST API. It requires no API keys, accounts, or complex setup.
 
 ---
 

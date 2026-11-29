@@ -119,7 +119,7 @@ class PublishDesktopCandidateTagTests(unittest.TestCase):
                     "tag",
                     "--annotate",
                     "--message",
-                    f"Omi Desktop candidate {RELEASE_TAG}",
+                    f"小蜗 Desktop candidate {RELEASE_TAG}",
                     RELEASE_TAG,
                     CANDIDATE_SHA,
                 ],

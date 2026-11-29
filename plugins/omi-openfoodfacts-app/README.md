@@ -1,6 +1,6 @@
-# Open Food Facts Omi Integration
+# Open Food Facts 小蜗 Integration
 
-Look up packaged food facts from Omi chat without connecting an account.
+Look up packaged food facts from 小蜗 chat without connecting an account.
 
 ## What it does
 
@@ -12,9 +12,9 @@ Look up packaged food facts from Omi chat without connecting an account.
 
 The app uses read-only Open Food Facts API calls. No OAuth or API key is required.
 
-## Omi App Configuration
+## 小蜗 App Configuration
 
-Use these values when creating the Omi app:
+Use these values when creating the 小蜗 app:
 
 | Field | Value |
 |-------|-------|
@@ -62,6 +62,6 @@ http://localhost:8080/.well-known/omi-tools.json
 
 ## Data Notes
 
-Open Food Facts is a community-contributed database. A missing allergen, nutrition field, or ingredient list does not prove the product is safe or complete. The app includes that caveat in tool responses so Omi does not present incomplete food data as a guarantee.
+Open Food Facts is a community-contributed database. A missing allergen, nutrition field, or ingredient list does not prove the product is safe or complete. The app includes that caveat in tool responses so 小蜗 does not present incomplete food data as a guarantee.
 
 The search tool caps `page_size` at 10 to avoid turning chat use into a high-volume search client.

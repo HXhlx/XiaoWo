@@ -846,7 +846,7 @@
       "display_name": "Agent recovery capsule",
       "expected_runs_class": "non-pr-or-unsampled",
       "expected_runs_per_day": 0,
-      "if": "github.repository == 'BasedHardware/omi' && (github.event_name == 'workflow_dispatch' ||\n (github.event.check_run.name == 'Release OMI Desktop (Swift)' &&\n  github.event.check_run.status == 'completed' &&\n  github.event.check_run.conclusion == 'failure' &&\n  github.event.check_run.app.slug == 'codemagic-ci-cd' &&\n  startsWith(github.event.check_run.details_url, 'https://codemagic.io/app/66c95e6ec76853c447b8bcbb/build/')))",
+      "if": "github.repository == 'BasedHardware/omi' && (github.event_name == 'workflow_dispatch' ||\n (github.event.check_run.name == 'Release 小蜗 Desktop (Swift)' &&\n  github.event.check_run.status == 'completed' &&\n  github.event.check_run.conclusion == 'failure' &&\n  github.event.check_run.app.slug == 'codemagic-ci-cd' &&\n  startsWith(github.event.check_run.details_url, 'https://codemagic.io/app/66c95e6ec76853c447b8bcbb/build/')))",
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
@@ -1322,7 +1322,7 @@
         "validate-production-boundary",
         "firestore_readiness"
       ],
-      "owner": "Omi backend maintainers",
+      "owner": "小蜗 backend maintainers",
       "rationale": "SCA-3549: manual production image publish for an admitted workerd SHA. Forecast five minutes for a single amd64 build, matching the development job. Zero PR executions. SCA-3883: +1 minute for the new workerd-install and workerd-rollback dispatch modes. SCA-4395: dispatch-input planning allowance for release_branch. SCA-5006 records the standard one-minute p50 planning allowance for the manual split-plan inputs. This allowance is inventory bookkeeping. The guarded comparison can take longer within the existing deploy deadline. SCA-4897 dispatch-input inventory planning allowance (+1 minute).",
       "reusable": null,
       "runner": "linux",

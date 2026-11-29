@@ -171,7 +171,7 @@ David sends another message. That is the ratio guard, not a retry bug.
 
 ## Linq sandbox activation and accepted-but-silent webhooks
 
-Linq's sandbox activation reply is provider-owned; it is not Omi's
+Linq's sandbox activation reply is provider-owned; it is not 小蜗's
 `Account linked. You can chat with Omi here.` acknowledgement. Check the active
 `users/{uid}/channel_links` mirror (the source for `GET /v1/messaging/links`)
 to establish Omi linking. Do not infer a link from the activation message.
@@ -550,7 +550,7 @@ mono, signed 16-bit PCM. The existing prerecorded provider router receives expli
 and Modulate adapters wrap PCM into WAV. Channel audio calls the app's `transcribe_pcm_bytes` helper, including normalized
 `text` postprocessing and user language preferences (default `multi`). Decode/STT
 runs on `sync_executor`, as app voice transcription does, behind the shared STT
-semaphore; it does not hold a GCS/storage thread. `/v2/voice-messages` first decodes Omi's length-prefixed device frames through
+semaphore; it does not hold a GCS/storage thread. `/v2/voice-messages` first decodes 小蜗's length-prefixed device frames through
 `decode_files_to_wav`; that decoder is not a standard-container decoder and cannot
 be used on OGG/CAF bytes. Channel container decoding supplies that missing boundary.
 

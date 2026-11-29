@@ -27,7 +27,7 @@ byok provider failure is user account state, not a server fault: byok=true failu
   callback), `background_task/<name>` (executor failure funnel).
 
 These are classified **only when the failing request ran on the user's own
-validated key**. The same provider error on Omi's server-paid key stays a loud
+validated key**. The same provider error on 小蜗's server-paid key stays a loud
 ERROR and a generic 500 — that is a real server fault.
 
 ## Cloud Logging filter

@@ -1,10 +1,14 @@
 ---
 title: "Data import APIs"
 icon: "file-import"
-description: "Programmatically create and read conversations and memories in users' Omi accounts using the Integration Import APIs."
+description: "Programmatically create and read conversations and memories in users' 小蜗 accounts using the Integration Import APIs."
 ---
 
-Omi's Data Import APIs allow your app to programmatically interact with user data in the Omi ecosystem. Unlike triggers (which respond to events), these APIs let your app proactively create or read data.
+<Note>
+本文代码示例与端点中的主机 `api.omi.me` 为上游 omi 服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
+
+小蜗's Data Import APIs allow your app to programmatically interact with user data in the 小蜗 ecosystem. Unlike triggers (which respond to events), these APIs let your app proactively create or read data.
 
 <CardGroup cols={2}>
   <Card title="Create conversation" icon="message-plus">
@@ -35,11 +39,11 @@ Omi's Data Import APIs allow your app to programmatically interact with user dat
 ## Prerequisites
 
 <Steps>
-  <Step title="Understand Omi app basics">
-    Familiarize yourself with [Omi app development](/doc/developer/apps/Introduction) and [integration apps](/doc/developer/apps/Integrations)
+  <Step title="Understand 小蜗 app basics">
+    Familiarize yourself with [小蜗 app development](/doc/developer/apps/Introduction) and [integration apps](/doc/developer/apps/Integrations)
   </Step>
   <Step title="Create your app">
-    In the Omi mobile app:
+    In the 小蜗 mobile app:
     1. Go to **Apps** → **Create App**
     2. Under **App Capabilities**, select **External Integration**
     3. Select **Imports** and choose the specific capabilities your app needs
@@ -50,7 +54,7 @@ Omi's Data Import APIs allow your app to programmatically interact with user dat
     <Warning>Copy and store your API key securely. You won't be able to see it again.</Warning>
   </Step>
   <Step title="User enables your app">
-    The user must explicitly enable your app in their Omi account before you can access their data
+    The user must explicitly enable your app in their 小蜗 account before you can access their data
   </Step>
 </Steps>
 
@@ -66,7 +70,7 @@ Authorization: Bearer sk_your_api_key_here
 
 ## Create conversation API
 
-Create new conversations in a user's Omi account from external sources like phone calls, emails, or messages.
+Create new conversations in a user's 小蜗 account from external sources like phone calls, emails, or messages.
 
 ### Endpoint
 
@@ -175,7 +179,7 @@ The conversation is created asynchronously in the user's account.
 
 ## Create memories API
 
-Add facts and knowledge to a user's memory bank. You can either provide raw text (Omi will extract memories automatically) or provide explicit memory objects.
+Add facts and knowledge to a user's memory bank. You can either provide raw text (小蜗 will extract memories automatically) or provide explicit memory objects.
 
 ### Endpoint
 
@@ -187,7 +191,7 @@ POST https://api.omi.me/v2/integrations/{app_id}/user/memories?uid={user_id}
 
 <Tabs>
   <Tab title="Extract from text">
-    Provide raw text and let Omi automatically extract relevant memories:
+    Provide raw text and let 小蜗 automatically extract relevant memories:
 
     ```json
     {
@@ -276,7 +280,7 @@ Memories are extracted/saved asynchronously in the user's account.
 
 ## Read conversations API
 
-Retrieve conversations from a user's Omi account.
+Retrieve conversations from a user's 小蜗 account.
 
 ### Endpoint
 
@@ -415,7 +419,7 @@ Implement exponential backoff when you receive a 429 error. Start with a 1-secon
 
 <AccordionGroup>
   <Accordion title="Journal creator" icon="book">
-    Automatically create conversation entries from a journaling app, syncing daily reflections to Omi
+    Automatically create conversation entries from a journaling app, syncing daily reflections to 小蜗
   </Accordion>
   <Accordion title="Meeting summarizer" icon="calendar">
     Create structured conversation summaries after calendar meetings end, including action items
@@ -443,8 +447,8 @@ Implement exponential backoff when you receive a 429 error. Start with a 1-secon
   <Step title="Mark test content">
     Clearly mark test conversations (e.g., prefix with "[TEST]") so they're easy to identify and clean up
   </Step>
-  <Step title="Verify in the Omi app">
-    After creating content, open the Omi app to verify it appears correctly
+  <Step title="Verify in the 小蜗 app">
+    After creating content, open the 小蜗 app to verify it appears correctly
   </Step>
   <Step title="Check structured data">
     For conversations, verify that title, overview, and action items are extracted correctly
@@ -468,15 +472,15 @@ The Import API supports creating and updating conversations, memories, and actio
 
 <CardGroup cols={2}>
   <Card title="Developer API" icon="code" href="/doc/developer/api/overview">
-    Access your own personal Omi data programmatically
+    Access your own personal 小蜗 data programmatically
   </Card>
   <Card title="Integration apps" icon="plug" href="/doc/developer/apps/Integrations">
     Learn about building integration apps with triggers
   </Card>
   <Card title="Submit your app" icon="paper-plane" href="/doc/developer/apps/Submitting">
-    Guidelines for submitting your app to the Omi store
+    Guidelines for submitting your app to the 小蜗 store
   </Card>
   <Card title="Chat tools" icon="wrench" href="/doc/developer/apps/ChatTools">
-    Add custom tools to Omi's AI chat
+    Add custom tools to 小蜗's AI chat
   </Card>
 </CardGroup>

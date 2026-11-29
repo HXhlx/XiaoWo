@@ -60,7 +60,7 @@ Dart recordings scanner requires a committed receipt before listing a Watch
 backup, so it cannot process a file in the publication-to-receipt interval or
 adopt it into another account. Account context is refreshed through the existing
 Watch host and carried on immediate start commands. An unbound Watch asks the
-user to open Omi on iPhone before capture; queued files owned by a different
+user to open 小蜗 on iPhone before capture; queued files owned by a different
 account stay on Watch until that account is available.
 Only files belonging to the current account enter the transfer queue. Retry
 backoff uses monotonic uptime, and least-recently attempted files go first so

@@ -587,7 +587,7 @@ class DesktopCandidateSourceCheckTests(unittest.TestCase):
         observations = [
             ("waiting", "", "no immutable candidate tag exists"),
             ("waiting", "", "no immutable candidate tag exists"),
-            ("active", LATEST_TAG, "Release OMI Desktop (Swift) is in_progress"),
+            ("active", LATEST_TAG, "Release 小蜗 Desktop (Swift) is in_progress"),
         ]
         output = io.StringIO()
         with (

@@ -1,6 +1,6 @@
-# Omi Plugin SDK
+# 小蜗 Plugin SDK
 
-Shared Python primitives for Omi plugins.
+Shared Python primitives for 小蜗 plugins.
 
 Install locally from the repository checkout:
 
@@ -22,5 +22,5 @@ from omi_plugin_sdk.models import (
 )
 ```
 
-The SDK owns Omi webhook payload models. App-specific OAuth state, persisted
+The SDK owns 小蜗 webhook payload models. App-specific OAuth state, persisted
 settings, provider clients, and business logic stay inside each app.

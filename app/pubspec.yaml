@@ -1,5 +1,5 @@
 name: omi
-description: A new Flutter project.
+description: 小蜗 App — 基于 omi 二次开发的实时语音转写与对话记忆 Flutter 应用。
 
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
