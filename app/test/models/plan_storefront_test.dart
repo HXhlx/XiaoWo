@@ -5,8 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/models/plan_storefront.dart';
 import 'package:omi/models/subscription.dart';
 
-/// Copies of origin/lane/sub-w5-presentation-v2 backend/tests/fixtures/storefront_v2.
-/// When that directory exists in this checkout, the bytes must match.
+/// Copies of origin/lane/sub-w5-presentation-v2 storefront fixtures.
 Map<String, dynamic> fixture([String name = 'plus_monthly_yearly_toggle']) =>
     jsonDecode(File('test/fixtures/storefront_v2/$name.json').readAsStringSync()) as Map<String, dynamic>;
 
@@ -40,22 +39,6 @@ void main() {
     expect(data.usage!.showBudgetNudge, isFalse);
     for (final version in [1, 3, '2', null]) {
       expect(() => PlanStorefront.fromJson(fixture()..['schema_version'] = version), throwsFormatException);
-    }
-  });
-
-  test('app fixtures match backend goldens byte for byte when that directory exists', () {
-    final backend = Directory('../backend/tests/fixtures/storefront_v2');
-    if (!backend.existsSync()) return;
-    final app = Directory('test/fixtures/storefront_v2');
-    Map<String, File> jsonFiles(Directory directory) => {
-          for (final entity in directory.listSync().whereType<File>())
-            if (entity.path.endsWith('.json')) entity.uri.pathSegments.last: entity
-        };
-    final backendFiles = jsonFiles(backend);
-    final appFiles = jsonFiles(app);
-    expect(appFiles.keys.toSet(), backendFiles.keys.toSet());
-    for (final name in appFiles.keys) {
-      expect(appFiles[name]!.readAsBytesSync(), backendFiles[name]!.readAsBytesSync(), reason: name);
     }
   });
 

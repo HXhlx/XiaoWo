@@ -53,7 +53,7 @@ void main() {
 
   test('real poller enforces the five-minute held hint without audio retries', () async {
     final status = SyncJobStatusResponse.fromJson(jsonDecode(
-      File('../backend/tests/fixtures/held_partial_status.json').readAsStringSync(),
+      File('test/fixtures/held_partial_status.json').readAsStringSync(),
     ));
     final poller = SyncJobPoller(clock: () => now);
     var requests = 0;
@@ -76,7 +76,7 @@ void main() {
   test('partial upload retains 14-day-old bytes and never acknowledges after 30 minutes', () async {
     // Shared golden is produced by the backend's real partial projection/status test.
     final status = SyncJobStatusResponse.fromJson(jsonDecode(
-      File('../backend/tests/fixtures/held_partial_status.json').readAsStringSync(),
+      File('test/fixtures/held_partial_status.json').readAsStringSync(),
     ));
     expect(status.isTerminal, isFalse);
     expect(syncJobTerminalPolicy(status: status.status, isTerminal: status.isTerminal), SyncJobTerminalPolicy.wait);

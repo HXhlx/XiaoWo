@@ -17,7 +17,7 @@ import 'package:omi/providers/conversation_provider.dart';
 void main() {
   ServerMessage messageFromBackendCapture() {
     final stream = jsonDecode(
-      File('../backend/tests/fixtures/chat_app_citations_pre_21240.sse.json').readAsStringSync(),
+      File('test/fixtures/chat_app_citations_pre_21240.sse.json').readAsStringSync(),
     ) as String;
     final done = stream.split('\n').firstWhere((line) => line.startsWith('done: '));
     return parseMessageChunk(done, 'fixture-client')!.message!;
