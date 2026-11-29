@@ -26,7 +26,7 @@ UI_PATH_RE = re.compile(
     r"|desktop/windows/src/renderer/.+\.(?:tsx|jsx|css|scss|html|svg|png|jpg|webp)"
     r"|desktop/windows/src/.+\.tsx"
 )
-UI_ASSET_ROOTS = ("web/frontend/src/", "web/admin/app/")
+UI_ASSET_ROOTS = ()
 # Output of backend/scripts/generate_swift_openapi_types.py, exempt in the approval gate too. Its TypeScript
 # siblings are plain .ts files, which no rule here covers.
 GENERATED_API_FILES = frozenset({

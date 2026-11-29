@@ -8,16 +8,12 @@
     "app/test/unit/device_mute_sync_test.dart",
     "app/test/unit/omi_capture_mute_ble_test.dart",
     "app/test/providers/capture_provider_test.dart",
-    "omi/firmware/omi/tests/test_capture_mute_settings.c",
     "app/test/services/capture/capture_device_pause_test.dart",
     "app/test/services/capture/capture_coordinator_test.dart",
     "app/test/services/capture/tiered_capture_test.dart"
   ],
   "evidence_prs": [],
   "scope_hints": [
-    "omi/firmware/omi/src/lib/core/capture_mute.*",
-    "omi/firmware/omi/src/lib/core/transport.c",
-    "omi/firmware/omi/src/settings.c",
     "app/lib/services/capture/device_mute_sync.dart",
     "app/lib/services/capture/capture_controller.dart",
     "app/lib/services/devices/connectors/omi_connection.dart",

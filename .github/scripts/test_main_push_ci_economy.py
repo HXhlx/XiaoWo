@@ -22,10 +22,11 @@ Two workflows keep deliberate exceptions and are asserted as such:
   check no rerun can re-mint. It must not gain push ``paths`` either.
 
 Workflows that also trigger on schedule, manual dispatch, or the merge queue
-(backend-hermetic-e2e, backend-unit-tests) guard the ref collapse with
-``github.event_name == 'push'`` so those events keep per-run groups: sharing
-the push group would let a cron or dispatch evict the newest pending push
-run, and a cancelled push check fails ``scripts/pre_push_ci_verified.py``.
+guard the ref collapse with ``github.event_name == 'push'`` so those events
+keep per-run groups: sharing the push group would let a cron or dispatch evict
+the newest pending push run, and a cancelled push check fails
+``scripts/pre_push_ci_verified.py``. None ship in this fork right now; the
+table below stays so the next one is held to the same rule.
 
 Every workflow in COLLAPSE_WORKFLOW_GROUPS also isolates its nightly
 ``workflow_call`` runs (unique ``nightly-{run_id}``) from the push group.
@@ -46,20 +47,14 @@ NIGHTLY_SUFFIX = "${{ inputs.nightly_main_sha != '' && format('nightly-{0}', git
 # on the PR number; the non-PR fallback keys on github.ref so main pushes
 # collapse to one running + one newest-pending run.
 COLLAPSE_WORKFLOW_GROUPS = {
-    "backend-checks.yml": "backend-checks-${{ github.event.pull_request.number || github.ref }}-" + NIGHTLY_SUFFIX,
     "desktop-checks.yml": "desktop-checks-${{ github.event.pull_request.number || github.ref }}-" + NIGHTLY_SUFFIX,
-    "python-cli-ci.yml": "python-cli-ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}-" + NIGHTLY_SUFFIX,
     "repo-checks.yml": "repo-checks-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name == 'pull_request' && contains(fromJSON('[\"edited\", \"labeled\", \"unlabeled\"]'), github.event.action) && 'metadata' || 'code' }}-" + NIGHTLY_SUFFIX,
-    "web-checks.yml": "web-checks-${{ github.event.pull_request.number || github.ref }}-" + NIGHTLY_SUFFIX,
 }
 
 # Same ref collapse, but these workflows also trigger on schedule, dispatch or
 # merge_group; the push key must be guarded so only push events share the
 # ref group and the other events keep per-run groups.
-COLLAPSE_PUSH_GUARDED_WORKFLOW_GROUPS = {
-    "backend-hermetic-e2e.yml": "backend-hermetic-e2e-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || (github.event_name == 'push' && github.ref) || format('run-{0}', github.run_id) }}-" + NIGHTLY_SUFFIX,
-    "backend-unit-tests.yml": "backend-unit-tests-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || (github.event_name == 'push' && github.ref) || format('run-{0}', github.run_id) }}-" + NIGHTLY_SUFFIX,
-}
+COLLAPSE_PUSH_GUARDED_WORKFLOW_GROUPS: dict[str, str] = {}
 
 # Workflows whose push-event runs are consumed as per-SHA release evidence;
 # a pending push run replaced by a newer event leaves a cancelled check that
@@ -88,16 +83,6 @@ PUSH_PATH_MIRRORS = {
         ".github/actions/detect-changes/**",
         ".github/workflows/desktop-checks.yml",
     },
-    "web-checks.yml": {
-        "web/frontend/**",
-        "web/app/**",
-        "web/admin/**",
-        "web/personas-open-source/**",
-        "web/packages/note-shared/**",
-        "firestore.indexes.json",
-        ".github/actions/detect-changes/**",
-        ".github/workflows/web-checks.yml",
-    },
 }
 
 # Workflows whose push-event runs are consumed as per-SHA release evidence;
@@ -108,11 +93,6 @@ NO_PUSH_PATHS_WORKFLOWS = ("desktop-swift-ci.yml", "mobile-app-checks.yml")
 # load-bearing and outside this contract. Exact expected values guard against
 # accidental edits while this contract evolves.
 UNTOUCHED_CONCURRENCY = {
-    "gcp_backend.yml": ("deploy-backend-stack-", "false"),
-    # Schema writer locks are job-scoped; local push/PR checks cannot queue
-    # ahead of a release-pinned dispatch. Dedicated schema tests cover writers.
-    "gcp_firestore_indexes.yml": (None, None),
-    "main_nightly_full.yml": ("main-nightly-full-${{ github.ref }}", "true"),
     "release-eligibility.yml": (None, None),
 }
 

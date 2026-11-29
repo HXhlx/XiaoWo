@@ -40,8 +40,7 @@ SOURCE_SUFFIXES = {
 
 # Top-level directories that make a backticked token unambiguously a repo path.
 REPO_ROOTS = (
-    ".github/", ".cursor/", "app/", "backend/", "desktop/", "docs/",
-    "infrastructure/", "omi/", "product/", "scripts/", "web/",
+    ".github/", ".cursor/", "app/", "contracts/", "desktop/", "product/", "scripts/",
 )
 
 MD_LINK = re.compile(r"\[[^\]]*\]\(\s*(?!https?:|mailto:|#)([^)\s#]+)")

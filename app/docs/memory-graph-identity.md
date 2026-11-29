@@ -17,10 +17,10 @@ depend on response order. Only these proven owner records may have their edges
 remapped onto the selected anchor; duplicate edges and resulting self-loops are
 not drawn.
 
-The backend contract is `backend/models/memory_promotion.py`:
+The remote service's contract (upstream `memory_promotion.py`) is:
 `canonical_graph_entity_id` reserves `user`, while named people and concepts
 receive separate `ent_*` identities. The legacy extractor
-`backend/utils/llm/knowledge_graph.py` emits labeled entities without proving
+The remote knowledge-graph extractor emits labeled entities without proving
 that a name denotes the account owner. Display labels, saved profile names,
 pronouns, aliases and speculative node types therefore cannot justify a merge.
 The profile name is used only to label the owner on screen.

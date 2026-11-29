@@ -42,20 +42,12 @@ class DevFeedbackTests(unittest.TestCase):
         (self.desktop_root / "Desktop" / "Sources").mkdir(parents=True)
         (self.desktop_root / "Desktop" / "Tests").mkdir()
         (self.desktop_root / "Desktop" / "Package.swift").write_text("// package\n")
-        backend_root = self.desktop_root.parent.parent / "backend"
-        (backend_root / "routers").mkdir(parents=True)
-        (backend_root / "database").mkdir()
-        (backend_root / "utils").mkdir()
-        (backend_root / "desktop_backend.py").write_text("app = None\n")
-        (backend_root / "requirements.txt").write_text("\n")
-        (backend_root / "pylock.toml").write_text("\n")
 
     def tearDown(self) -> None:
         self.temporary_directory.cleanup()
 
     def test_constructs_the_required_focused_commands(self) -> None:
         swift = dev_feedback.test_command_for(self.desktop_root, "swift", "ChatTests/testSendsMessage")
-        python = dev_feedback.test_command_for(self.desktop_root, "python", "tests/unit/test_desktop_chat.py")
 
         self.assertEqual(
             swift.command,
@@ -70,28 +62,22 @@ class DevFeedbackTests(unittest.TestCase):
             ),
         )
         self.assertEqual(swift.cwd, self.desktop_root.resolve())
-        self.assertEqual(python.command, (".venv/bin/python", "-m", "pytest", "tests/unit/test_desktop_chat.py"))
-        self.assertEqual(python.cwd, self.desktop_root.resolve().parent.parent / "backend")
+        with self.assertRaises(ValueError):
+            dev_feedback.test_command_for(self.desktop_root, "python", "tests/unit/test_desktop_chat.py")
 
     def test_watch_roots_are_limited_to_the_selected_component_inputs(self) -> None:
         resolved_root = self.desktop_root.resolve()
         swift_roots = {
             path.relative_to(resolved_root).as_posix() for path in dev_feedback.watch_paths(self.desktop_root, "swift")
         }
-        python_roots = {
-            path.relative_to(resolved_root).as_posix() for path in dev_feedback.watch_paths(self.desktop_root, "python")
-        }
-
         self.assertEqual(swift_roots, set(dev_feedback.SWIFT_WATCH_INPUTS))
-        self.assertEqual(python_roots, set(dev_feedback.PYTHON_WATCH_INPUTS))
         self.assertNotIn("Desktop/.build", swift_roots)
-        self.assertNotIn("../../backend/.venv", python_roots)
-        self.assertNotIn("run.sh", swift_roots | python_roots)
-        self.assertIn("../../backend/routers", python_roots)
-        self.assertIn("../../backend/database", python_roots)
+        self.assertNotIn("run.sh", swift_roots)
+        with self.assertRaises(ValueError):
+            dev_feedback.watch_paths(self.desktop_root, "python")
 
     def test_watch_continues_after_a_failed_test_and_coalesces_saves(self) -> None:
-        command = dev_feedback.test_command_for(self.desktop_root, "python", "tests/unit/test_desktop_chat.py")
+        command = dev_feedback.test_command_for(self.desktop_root, "swift", "ChatTests/testSendsMessage")
         calls: list[tuple[tuple[str, ...], Path]] = []
         output: list[str] = []
         exit_codes = iter((1, 0))
@@ -174,17 +160,6 @@ class DevFeedbackTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertTrue(any("no executed-test count reported" in line for line in output))
 
-    def test_a_pytest_run_passes_on_its_exit_code_without_a_swift_test_count(self) -> None:
-        command = dev_feedback.test_command_for(self.desktop_root, "python", "tests/unit/test_desktop_chat.py")
-        output: list[str] = []
-
-        def runner(_command_line: tuple[str, ...], *, cwd: Path) -> SimpleNamespace:
-            return SimpleNamespace(returncode=0, stdout="1 passed in 0.02s\n")
-
-        status = dev_feedback.emit_iteration_result(command, 1, runner=runner, clock=FakeClock(), emit=output.append)
-
-        self.assertEqual(status, 0)
-        self.assertTrue(any("PASS" in line for line in output))
 
     def test_streaming_runner_echoes_and_captures_the_test_output(self) -> None:
         stream = io.StringIO()

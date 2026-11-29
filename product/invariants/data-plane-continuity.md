@@ -79,16 +79,8 @@ reuse a production-family identity.
   and production auth despite contaminated values.
 - `desktop/macos/Desktop/Tests/ExternalPreviewBuildTests.swift` — preview
   identities require signed backend metadata and fail closed.
-- `.github/scripts/check-mobile-production-routing.py` — exact production
-  Codemagic assignments and no legacy beta/staging routing selector.
-- `.github/scripts/test_check_mobile_production_routing.py` — mutation contract
-  for missing, conflicting, staging, arbitrary, and legacy assignments.
 - Signed mobile and desktop artifact smoke remains release evidence; static CI
   guards are tripwires, not a substitute for artifact verification.
-- `backend/scripts/probe_beta_uid_continuity.py` — the non-human production
-  Firebase probe creates a bounded sentinel through production, reads that
-  exact record through Beta's fixed development Python endpoint, then deletes
-  it through production before qualification can promote Beta.
 
 ## Path globs
 
@@ -105,10 +97,6 @@ reuse a production-family identity.
 - `desktop/macos/Desktop/Sources/GoogleService-Info*.plist`
 - `backend/charts/desktop-backend/**` (retired: this chart may not return)
 - `.github/workflows/gcp_*.yml` (retired: no GKE desktop-backend deployment authority may return)
-- `.github/workflows/desktop_backend_*.yml`
-- `.github/scripts/check-mobile-production-routing.py`
-- `.github/scripts/test_check_mobile_production_routing.py`
-- `backend/docs/runbooks/desktop-backend-cloud-run-ownership.md`
 
 ## PR rule
 

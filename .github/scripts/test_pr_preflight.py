@@ -461,11 +461,12 @@ class SelectionTests(unittest.TestCase):
             self.assertEqual(changed_files(root, "HEAD", "HEAD~0", include_worktree=True), [])
 
     def test_metadata_selection_preserves_every_body_dependent_contract(self) -> None:
-        # #12935 reran code tests for a description edit; the body needs four checks.
+        # #12935 reran code tests for a description edit; an app code diff keeps
+        # every body-dependent contract (ui-evidence is body-dependent for UI paths).
         names = {
             check.name
             for check in select_checks(
-                ["backend/routers/example.py"],
+                ["app/lib/services/example.dart"],
                 platform="linux",
                 metadata_only=True,
             )
@@ -477,6 +478,7 @@ class SelectionTests(unittest.TestCase):
                 "product-invariants",
                 "failure-class-protocol",
                 "failure-class-guard-artifact-ratchet",
+                "ui-evidence",
             },
         )
 
@@ -675,7 +677,6 @@ class SelectionTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.assertEqual(result.returncode, 0, result.stdout)
-        self.assertIn("scripts/dev-harness/run-python.sh", result.stdout)
         self.assertIn(".github/scripts/pr_preflight.py --lane local --base origin/main", result.stdout)
         if os.name == "nt":
             self.assertIn("Git/mingw64/libexec/git-core/../../../bin/bash.exe", result.stdout.replace("\\", "/"))
@@ -694,7 +695,7 @@ class SelectionTests(unittest.TestCase):
         self.assertIn("desktop-e2e-flow-coverage", names)
 
     def test_docs_diff_keeps_contract_small(self) -> None:
-        names = {check.name for check in select_checks(["docs/doc/developer/Contribution.mdx"])}
+        names = {check.name for check in select_checks(["app/docs/sync-poll-storm.md"])}
         self.assertEqual(
             names,
             {
@@ -707,11 +708,10 @@ class SelectionTests(unittest.TestCase):
                 "failure-class-guard-artifact-ratchet",
                 "desktop-changelog-data",
                 "mobile-changelog-data",
+                "mobile-changelog-entry",
                 "deferred-work-markers",
                 "lifecycle-headers",
                 "version-prefixed-filenames",
-                "docs-site-gate",
-                "docs-volatile-facts",
             },
         )
 
@@ -925,15 +925,15 @@ class SelectionTests(unittest.TestCase):
         self.assertIn("github.event_name != 'pull_request'", changes_job)
         self.assertIn("github.event_name != 'pull_request'", hygiene_job)
         # #12935: metadata checks took 0.70s; code checks consumed the remaining
-        # 140s. Only Hygiene needs the code suites' dependency toolchains.
-        for tool in ("astral-sh/setup-uv@", "actions/setup-java@", "oven-sh/setup-bun@"):
+        # 140s. Only Hygiene needs the code suites' dependency toolchains. This
+        # fork ships no Python backend, docs site or plugins, so Java (Firestore
+        # checks) and bun (web) toolchains stay out of both jobs entirely.
+        for tool in ("astral-sh/setup-uv@",):
             self.assertNotIn(tool, metadata_job)
             self.assertIn(tool, hygiene_job)
-        self.assertIn("java-version: '21'", hygiene_job)
-        self.assertLess(
-            hygiene_job.index("Set up Java for manifest-selected Firestore checks"),
-            hygiene_job.index("Run shared PR contract preflight"),
-        )
+        for tool in ("actions/setup-java@", "oven-sh/setup-bun@"):
+            self.assertNotIn(tool, metadata_job)
+            self.assertNotIn(tool, hygiene_job)
 
     def test_issue_sync_action_is_pinned(self) -> None:
         workflow = (REPO_ROOT / ".github/workflows/main.yml").read_text(encoding="utf-8")

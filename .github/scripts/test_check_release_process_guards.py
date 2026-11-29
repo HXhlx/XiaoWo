@@ -613,8 +613,8 @@ def test_normal_release_gcp_authority_guard_ignores_harmless_source_comments(tmp
     codemagic = _copy_contract_tree(tmp_path, monkeypatch)
     _mutate(
         codemagic,
-        "  # OMI DESKTOP SWIFT RELEASE\n",
-        "  # OMI DESKTOP SWIFT RELEASE (historical prose may mention roles/run.admin)\n",
+        "  # 小蜗 DESKTOP SWIFT RELEASE\n",
+        "  # 小蜗 DESKTOP SWIFT RELEASE (historical prose may mention roles/run.admin)\n",
     )
     _approve_current_codemagic_document(tmp_path)
 
@@ -1020,109 +1020,6 @@ def test_global_document_lock_rejects_malformed_fixture_json(tmp_path, monkeypat
     errors = GUARDS.check_codemagic_release_publishers()
 
     assert any("invalid JSON" in error for error in errors), errors
-
-
-def test_firmware_release_metadata_uses_resolved_bash_and_converted_output(tmp_path, monkeypatch):
-    script = tmp_path / "omi/firmware/scripts/ci/make-release-body.sh"
-    script.parent.mkdir(parents=True)
-    script.write_text("# fixture\n", encoding="utf-8")
-    commands = []
-
-    def fake_run(command, **kwargs):
-        commands.append(command)
-        Path(kwargs["env"]["OUT"]).write_text(
-            "<!-- KEY_VALUE_START\n"
-            "release_firmware_version:9.8.7\n"
-            "minimum_firmware_required:3.0.6\n"
-            "minimum_app_version:1.0.74\n"
-            "minimum_app_version_code:438\n"
-            "is_legacy_secure_dfu:False\n"
-            "ota_update_steps:battery,internet\n"
-            "KEY_VALUE_END -->\n",
-            encoding="utf-8",
-        )
-        return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
-
-    monkeypatch.setattr(GUARDS, "ROOT", tmp_path)
-    monkeypatch.setattr(GUARDS, "bash_executable", lambda: "git-bash.exe")
-    monkeypatch.setattr(GUARDS, "bash_path", lambda value, _bash: str(value))
-    monkeypatch.setattr(GUARDS.subprocess, "run", fake_run)
-
-    assert GUARDS.check_firmware_release_metadata() == []
-    assert commands == [["git-bash.exe", str(script)]]
-
-
-def test_firmware_release_metadata_reports_status_when_shell_has_no_output(tmp_path, monkeypatch):
-    script = tmp_path / "omi/firmware/scripts/ci/make-release-body.sh"
-    script.parent.mkdir(parents=True)
-    script.write_text("# fixture\n", encoding="utf-8")
-
-    monkeypatch.setattr(GUARDS, "ROOT", tmp_path)
-    monkeypatch.setattr(GUARDS, "bash_executable", lambda: "git-bash.exe")
-    monkeypatch.setattr(GUARDS, "bash_path", lambda value, _bash: str(value))
-    monkeypatch.setattr(
-        GUARDS.subprocess,
-        "run",
-        lambda command, **_kwargs: subprocess.CompletedProcess(command, 9, stdout=None, stderr=None),
-    )
-
-    assert GUARDS.check_firmware_release_metadata() == ["firmware release body smoke failed: exit 9"]
-
-
-@pytest.mark.parametrize(
-    "mutation",
-    (
-        "none",
-        "no-stage",
-        "no-promote",
-        "no-publish",
-        "comment-only",
-        "unguarded-publish",
-        "no-helper",
-        "rename-zip",
-        "omit-zip",
-        "corrupt-zip",
-    ),
-)
-def test_firmware_ota_guard_follows_workflow_and_exercises_assets(tmp_path, monkeypatch, mutation):
-    workflow = tmp_path / ".github/workflows/firmware_release.yml"
-    helper = tmp_path / "omi/firmware/scripts/ci/cv1_release.py"
-    boot_helper = helper.with_name("cv1_bootloader.py")
-    policy = tmp_path / "omi/firmware/bootloader/cv1-bootloader-policy.json"
-    for target in (workflow, helper, boot_helper, policy):
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(REPO_ROOT / target.relative_to(tmp_path), target)
-    if mutation.startswith("no-") and mutation != "no-helper":
-        command = mutation.removeprefix("no-")
-        workflow.write_text(workflow.read_text().replace(f"cv1_release.py {command}", "cv1_release.py prepare"))
-    elif mutation == "comment-only":
-        workflow.write_text(
-            workflow.read_text().replace(
-                "run: python3 omi/firmware/scripts/ci/cv1_release.py publish",
-                "run: echo skipped # python3 omi/firmware/scripts/ci/cv1_release.py publish",
-            )
-        )
-    elif mutation == "unguarded-publish":
-        workflow.write_text(workflow.read_text().replace("${{ inputs.publish == 'publish' }}", "${{ always() }}"))
-    elif mutation == "no-helper":
-        helper.unlink()
-    elif mutation == "rename-zip":
-        helper.write_text(helper.read_text().replace("Omi_CV1_OTA_v{ver}.zip", "wrong_v{ver}.bin"))
-    elif mutation == "omit-zip":
-        helper.write_text(
-            helper.read_text().replace("for name in asset_names(ver)),", "for name in asset_names(ver)[1:]),")
-        )
-    elif mutation == "corrupt-zip":
-        helper.write_text(
-            helper.read_text().replace(
-                "out.writestr(item['file'], archive.read(item['file']))", "out.writestr(item['file'], b'corrupt')"
-            )
-        )
-    monkeypatch.setattr(GUARDS, "ROOT", tmp_path)
-
-    errors = GUARDS.check_firmware_ota_assets(workflow)
-
-    assert bool(errors) == (mutation != "none"), errors
 
 
 def test_desktop_promotion_guard_rejects_reintroduced_qualification_trigger(tmp_path, monkeypatch):

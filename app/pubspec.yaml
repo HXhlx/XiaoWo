@@ -61,9 +61,9 @@ dependencies:
   in_app_purchase_android: 0.5.5
   in_app_purchase_platform_interface: ^1.4.0
   intl: ^0.20.2
-  # In-process local backend (tools/flutter_backend): the same shelf handler the
-  # standalone `dart run` server binds, linked as a path dependency so there is
-  # exactly one copy of the source. Started only when the app is built with
+  # In-process local backend (tools/flutter_backend): a shelf handler linked
+  # as a path dependency so there is exactly one copy of the source and no
+  # separately deployed server. Started only when the app is built with
   # `--dart-define=OMI_EMBEDDED_BACKEND=true`.
   flutter_backend:
     path: ../tools/flutter_backend

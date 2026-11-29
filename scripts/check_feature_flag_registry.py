@@ -424,7 +424,7 @@ def check(root: Path, *, check_render: bool = True, as_of: date | None = None) -
             "or declare it in the manifest gke section that validates this chart"
         )
 
-    doc = root / "backend/docs/feature-flag-registry.md"
+    doc = root / "product/feature-flag-registry.md"
     if check_render:
         old = doc.read_text(encoding="utf-8") if doc.is_file() else ""
         match = AS_OF.search(old)

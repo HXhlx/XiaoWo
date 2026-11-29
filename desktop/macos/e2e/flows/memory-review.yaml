@@ -41,10 +41,9 @@ preconditions:
   # The inline Home chat is what mounts `ChatMessagesView`, and so the recap pill; the stage that
   # opens it exists only on the chat-first shell, exactly as in `home-stage.yaml`.
   - chat_first_cohort_named_bundle
-  # S4 writes through `POST /v1/dev-harness/daily-summary/seed`, which `main.py` registers only
-  # when `OMI_ENV_STAGE` is local or offline. On any other stack S4 reports a failed seed and the
-  # flow stops there rather than reading an empty card as a pass.
-  - offline_dev_stack
+  # S4 seeds the recap through the configured service. A service that does not expose the seed
+  # route makes S4 report a failed seed, and the flow stops there rather than reading an empty
+  # card as a pass.
 
 steps:
   - id: S1

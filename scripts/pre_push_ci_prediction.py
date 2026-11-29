@@ -362,8 +362,6 @@ def _is_app_journeys_pr_input(path: str) -> bool:
         )
     ) or path in {
         "contracts/session/session-evidence-v1.schema.json",
-        "scripts/dev-harness/mobile-verify.sh",
-        "scripts/dev-harness/dev_harness/mobile_verify.py",
         ".github/workflows/mobile-app-checks.yml",
     }
 
@@ -414,8 +412,6 @@ def _is_app_journey_input(path: str) -> bool:
         ("app/integration_test/journeys/", "app/test/support/capture/", "app/lib/services/dev_controls/")
     ) or path in {
         "contracts/session/session-evidence-v1.schema.json",
-        "scripts/dev-harness/mobile-verify.sh",
-        "scripts/dev-harness/dev_harness/mobile_verify.py",
     }
 
 

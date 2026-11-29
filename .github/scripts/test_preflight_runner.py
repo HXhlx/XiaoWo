@@ -401,20 +401,20 @@ class LaunchContractTests(unittest.TestCase):
         self.assertEqual(launch_command[2], runner.WINDOWS_CHILD_BOOTSTRAP_FLAG)
         self.assertEqual(launch_command[3:], command)
 
-    def test_wrapper_and_backend_python_paths_are_explicit(self) -> None:
+    def test_wrapper_python_paths_are_explicit(self) -> None:
         """Static tripwire for the interpreter boundaries exercised below."""
         wrapper = WRAPPER_PATH.read_text(encoding="utf-8")
         pre_push = PRE_PUSH_PATH.read_text(encoding="utf-8")
         pr_preflight = PR_PREFLIGHT_PATH.read_text(encoding="utf-8")
 
-        self.assertIn("source scripts/dev-harness/_resolve_python.sh", wrapper)
+        self.assertIn("source scripts/python_env.sh", wrapper)
         self.assertIn('PYTHON_BIN="$(dev_harness_python)"', wrapper)
         self.assertIn('PREFLIGHT_COMMAND=(scripts/pre-push "$@")', wrapper)
         self.assertIn(
             'exec "$PYTHON_BIN" .github/scripts/preflight_runner.py --name pre-push -- "${PREFLIGHT_COMMAND[@]}"',
             wrapper,
         )
-        self.assertIn("source scripts/dev-harness/_resolve_python.sh", pre_push)
+        self.assertIn("source scripts/python_env.sh", pre_push)
         self.assertIn('PYTHON_BIN="$(dev_harness_python)"', pre_push)
         self.assertIn(
             'CI_PREDICTION_SELECTION=$("$PYTHON_BIN" scripts/pre_push_ci_prediction.py',
@@ -424,8 +424,11 @@ class LaunchContractTests(unittest.TestCase):
             '"$PYTHON_BIN" .github/scripts/check_failure_class_guard_ratchet.py',
             pre_push,
         )
-        self.assertIn('PYRIGHT_PYTHON="$BACKEND_PYTHON" bash scripts/typecheck.sh', pre_push)
-        self.assertIn("source scripts/dev-harness/_resolve_python.sh", pr_preflight)
+        # This fork ships no Python backend, so the hook must never reach for a
+        # backend interpreter, a backend script or a Python type check again.
+        for stale in ("BACKEND_PYTHON", "backend/scripts/", "typecheck.sh"):
+            self.assertNotIn(stale, pre_push)
+        self.assertIn("source scripts/python_env.sh", pr_preflight)
         self.assertIn('exec "$PYTHON_BIN" .github/scripts/pr_preflight.py "$@"', pr_preflight)
 
     @unittest.skipUnless(os.name == "nt", "native Windows interpreter contract")
@@ -474,7 +477,6 @@ class LaunchContractTests(unittest.TestCase):
             github_scripts = root / ".github" / "scripts"
             scripts.mkdir(parents=True)
             github_scripts.mkdir(parents=True)
-            (scripts / "dev-harness").mkdir()
             subprocess.run(
                 [git, "init", "--quiet", str(root)],
                 env=env,
@@ -483,8 +485,8 @@ class LaunchContractTests(unittest.TestCase):
             )
             shutil.copy2(WRAPPER_PATH, scripts / "pre-push-singleflight")
             shutil.copy2(
-                REPO_ROOT / "scripts" / "dev-harness" / "_resolve_python.sh",
-                scripts / "dev-harness" / "_resolve_python.sh",
+                REPO_ROOT / "scripts" / "python_env.sh",
+                scripts / "python_env.sh",
             )
             shutil.copy2(MODULE_PATH, github_scripts / "preflight_runner.py")
             proof_path = root / "wrapper-proof.txt"

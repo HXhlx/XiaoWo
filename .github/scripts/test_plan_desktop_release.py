@@ -29,7 +29,7 @@ SOURCE_SHA = "a" * 40
 LATER_NON_DESKTOP_SHA = "b" * 40
 LATEST_TAG = "v0.0.1+1-macos"
 RELEASABLE_PATH = "desktop/macos/Desktop/Sources/AppDelegate.swift"
-UNRELATED_DEV_HARNESS_PATH = "scripts/dev-harness/dev_harness/config.py"
+UNRELATED_NON_DESKTOP_PATH = "app/lib/main.dart"
 
 
 def _parse_push_filter(workflow_text: str) -> tuple[list[str], set[str]]:
@@ -189,17 +189,17 @@ class DesktopCandidateSourceCheckTests(unittest.TestCase):
 
         git.assert_called_once_with(expected_args)
         self.assertEqual(changes, ["codemagic.yaml"])
-        self.assertNotIn("scripts/dev-harness/dev_harness/qualification.py", planner.DESKTOP_RELEASE_PATHS)
+        self.assertNotIn("app/lib/main.dart", planner.DESKTOP_RELEASE_PATHS)
         self.assertNotIn(".github/workflows/desktop_qualify_beta.yml", planner.DESKTOP_RELEASE_PATHS)
         self.assertNotIn(".github/scripts/verify-pre-tag-readiness.py", planner.DESKTOP_RELEASE_PATHS)
 
-    def test_unrelated_dev_harness_change_after_latest_tag_does_not_create_candidate(self) -> None:
+    def test_unrelated_change_after_latest_tag_does_not_create_candidate(self) -> None:
         git_calls: list[list[str]] = []
 
         def scoped_git(args: list[str], *, check: bool = True) -> str:
             git_calls.append(args)
             if args[0] == "diff":
-                return UNRELATED_DEV_HARNESS_PATH if UNRELATED_DEV_HARNESS_PATH in args else ""
+                return UNRELATED_NON_DESKTOP_PATH if UNRELATED_NON_DESKTOP_PATH in args else ""
             self.fail(f"unexpected git invocation: {args}")
 
         with tempfile.TemporaryDirectory() as directory:

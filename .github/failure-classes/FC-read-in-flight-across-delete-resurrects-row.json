@@ -6,8 +6,7 @@
   "canonical_prevention": "Fence adoption with a generation counter bumped when a read starts and again when a mutation commits; a read's response is applied only if its generation is still current. Prove it with controllable futures in both orderings (read issued before the delete starts, and after it starts), each resolving after the delete commits, asserting the deleted item stays gone.",
   "evidence_prs": [],
   "scope_hints": [
-    "app/lib/pages/conversation_detail/widgets/**",
-    "web/app/src/hooks/**"
+    "app/lib/pages/conversation_detail/widgets/**"
   ],
   "status": "open"
 }

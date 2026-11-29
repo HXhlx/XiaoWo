@@ -10,7 +10,7 @@ final class ChatBudgetPauseTests: XCTestCase {
   private func state(_ plan: String) throws -> APIClient.ChatAtCap {
     let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
       .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-    let data = try Data(contentsOf: root.appendingPathComponent("backend/tests/fixtures/chat_at_cap_\(plan).json"))
+    let data = try Data(contentsOf: root.appendingPathComponent("app/test/fixtures/chat_at_cap_\(plan).json"))
     return try JSONDecoder().decode(APIClient.ChatAtCap.self, from: data)
   }
   func testBackendPauseCopyAndReset() throws {

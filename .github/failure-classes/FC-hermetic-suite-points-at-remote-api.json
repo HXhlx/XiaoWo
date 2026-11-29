@@ -7,16 +7,13 @@
   "canonical_prevention_artifact": [
     "app/scripts/check_hermetic_test_env.sh",
     "app/scripts/check_hermetic_test_env_test.sh",
-    "app/test.sh",
-    "scripts/dev-harness/dev_harness/mobile_doctor.py",
-    "scripts/dev-harness/tests/test_mobile_doctor.py"
+    "app/test.sh"
   ],
   "evidence_prs": [],
   "scope_hints": [
     "app/test.sh",
     "app/scripts/**",
-    "app/.env.template",
-    "scripts/dev-harness/dev_harness/mobile_doctor.py"
+    "app/.env.template"
   ],
   "status": "open"
 }

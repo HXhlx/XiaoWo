@@ -9,13 +9,14 @@
     ".github/scripts/test_probe_windows_update_feed.py",
     ".github/workflows/desktop_windows_release.yml"
   ],
-  "evidence_prs": [10610],
+  "evidence_prs": [
+    10610
+  ],
   "scope_hints": [
     ".github/workflows/desktop_windows_release.yml",
     ".github/scripts/probe_windows_update_feed.py",
     "desktop/windows/src/main/updater.ts",
-    "desktop/windows/src/main/windowsUpdateFeed.ts",
-    "backend/routers/updates.py"
+    "desktop/windows/src/main/windowsUpdateFeed.ts"
   ],
   "status": "dormant",
   "dormant_since": "2026-09-14T09:26:47.107846Z"

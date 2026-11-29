@@ -1,6 +1,6 @@
 # INV-MEM-3: Universal memory authority fails closed
 
-**Status:** locked
+**Status:** proposed
 **Statement:** Every authenticated account uses the universal memory authority.
 Canonical state, historical suppression, generation, authorization, and global
 readiness failures must fail closed. The historical adapter is a read-only input
@@ -24,22 +24,10 @@ to that authority, never a recovery route around a failed canonical check.
 
 ## Guard tests
 
-- `backend/tests/unit/test_universal_memory_service.py` — mixed-origin reads,
-  suppression, canonical failure, global intake pause, and privacy deletion
-- `backend/tests/unit/test_universal_memory_task_authority.py` — static route
-  and retired-selector guards
-- `backend/tests/unit/test_ws_l_surface_routing.py` — all released surfaces use
-  universal authority
-- `backend/tests/unit/test_inv_mem_1_guard.py` — lifecycle and access fail-closed guards
-
+- No guard runs in this fork: the fail-closed tests lived in the removed backend's unit suite.
+ The statement still binds client decoders and surfaces; re-lock with a client-side guard if one lands.
 ## Path globs
 
-- `backend/utils/memory/memory_service.py`
-- `backend/utils/memory/default_read_rollout.py`
-- `backend/utils/memory/product_memory_read_service.py`
-- `backend/routers/memories.py`
-- `backend/services/users/data_export.py`
-- `backend/services/users/account_deletion.py`
 
 ## PR rule
 

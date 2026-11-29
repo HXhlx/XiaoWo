@@ -18,7 +18,7 @@ const _syncUploadBatchAudioSeconds = 5 * chunkSizeInSeconds;
 /// A batch that claims a live-capture manifest sends every file in it to
 /// `/v2/sync-capture-manifest`, whose request accepts at most 20 files
 /// (`SyncCaptureManifestRequest.files`, published as `maxItems` in
-/// docs/api-reference/app-client-openapi.json). A larger batch would pass the
+/// contracts/sync_capture_manifest_request.json). A larger batch would pass the
 /// whole-conversation claim check and then be refused by the server. With
 /// this ceiling, a conversation too large for one batch never claims at all.
 const syncUploadBatchMaxFiles = 20;

@@ -14,7 +14,7 @@ final class PlanStorefrontTests: XCTestCase {
     .deletingLastPathComponent()  // macos
     .deletingLastPathComponent()  // desktop
     .deletingLastPathComponent()  // repo root
-    .appendingPathComponent("backend/tests/fixtures/storefront_v2")
+    .appendingPathComponent("app/test/fixtures/storefront_v2")
 
   static func raw(_ name: String) throws -> [String: Any] {
     let data = try Data(contentsOf: goldenDir.appendingPathComponent("\(name).json"))

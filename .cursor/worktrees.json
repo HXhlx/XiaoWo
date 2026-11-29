@@ -3,12 +3,11 @@
   "_comment2": "See https://cursor.com/docs/configuration/worktrees for documentation.",
   "_comment3": "ROOT_WORKTREE_PATH points to the root worktree directory",
   "setup-worktree": [
-    "# Use the repository-owned, linked-worktree-safe setup for hooks and the locked backend environment",
+    "# Use the repository-owned, linked-worktree-safe setup for hooks and the repository toolchain",
     "make setup",
     "",
     "# Copy environment files from root worktree if they exist",
     "if [ -f \"$ROOT_WORKTREE_PATH/.env\" ]; then cp \"$ROOT_WORKTREE_PATH/.env\" .env; fi",
-    "if [ -f \"$ROOT_WORKTREE_PATH/backend/.env\" ]; then cp \"$ROOT_WORKTREE_PATH/backend/.env\" backend/.env; fi",
     "if [ -f \"$ROOT_WORKTREE_PATH/app/.dev.env\" ]; then cp \"$ROOT_WORKTREE_PATH/app/.dev.env\" app/.dev.env; fi"
   ],
   "setup-worktree-unix": [
@@ -17,7 +16,6 @@
     "",
     "# Copy environment files",
     "if [ -f \"$ROOT_WORKTREE_PATH/.env\" ]; then cp \"$ROOT_WORKTREE_PATH/.env\" .env; fi",
-    "if [ -f \"$ROOT_WORKTREE_PATH/backend/.env\" ]; then cp \"$ROOT_WORKTREE_PATH/backend/.env\" backend/.env; fi",
     "if [ -f \"$ROOT_WORKTREE_PATH/app/.dev.env\" ]; then cp \"$ROOT_WORKTREE_PATH/app/.dev.env\" app/.dev.env; fi"
   ],
   "setup-worktree-windows": [

@@ -394,7 +394,7 @@ import XCTest
         .deletingLastPathComponent()
         .deletingLastPathComponent()
         .deletingLastPathComponent()
-        .appendingPathComponent("docs/finops/lane3-parity-fixture.json")
+        .appendingPathComponent("desktop/macos/docs/finops/lane3-parity-fixture.json")
       let data = try Data(contentsOf: fixtureURL)
       let root = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
       let acceptance = try XCTUnwrap(root["acceptance"] as? [String: Any])

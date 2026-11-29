@@ -58,12 +58,12 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version-file: backend/.python-version
+          python-version: '3.12'
 
       # Metadata edits reuse the source verdict from Hygiene. These manifest
       # checks consume only Python stdlib + Git; do not install code-test tools.
@@ -89,9 +89,7 @@ jobs:
       diff_base: ${{ steps.changes.outputs.diff_base }}
       has_arb: ${{ inputs.nightly_main_sha != '' && 'true' || (steps.changes.outputs.has_arb) }}
       has_dart: ${{ inputs.nightly_main_sha != '' && 'true' || (steps.changes.outputs.has_dart) }}
-      has_firmware: ${{ inputs.nightly_main_sha != '' && 'false' || steps.changes.outputs.has_firmware }}
       has_format: ${{ inputs.nightly_main_sha != '' && 'true' || (steps.changes.outputs.has_format) }}
-      has_python: ${{ inputs.nightly_main_sha != '' && 'true' || (steps.changes.outputs.has_python) }}
       has_workflows: ${{ inputs.nightly_main_sha != '' && 'true' || (steps.changes.outputs.has_workflows) }}
     steps:
       - name: Checkout code
@@ -103,7 +101,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Detect changed paths
         id: changes
@@ -124,12 +122,12 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version-file: backend/.python-version
+          python-version: '3.12'
 
       - name: Set up uv
         uses: astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a
@@ -139,27 +137,9 @@ jobs:
           # that single request blips. Matches backend/Dockerfile UV_VERSION.
           version: "0.11.13"
           enable-cache: true
-          cache-dependency-glob: backend/openapi-requirements.txt
 
       - name: Install runtime environment validator dependency
         run: uv pip install --system pyyaml==6.0.1
-
-      - name: Set up Java for manifest-selected Firestore checks
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      - name: Set up Bun for manifest-selected web/app checks
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.14
-
-      - name: Set up Node for the manifest-selected checkout currency table check
-        uses: actions/setup-node@v7
-        with:
-          # Pinned with ICU 77.1: backend/scripts/generate_checkout_currency_format.py NODE_VERSION.
-          node-version: '22.22.0'
 
       - name: Save changed files
         run: |
@@ -205,17 +185,8 @@ jobs:
             --base "${{ needs.changes.outputs.diff_base }}" \
             --pr-body-file "$PR_BODY_FILE"
 
-      - name: Check typed error flow-control ratchet
-        run: python3 .github/scripts/check_isinstance_return_ratchet.py
-
       - name: Check desktop prod promotion policy
         run: python3 .github/scripts/check-desktop-prod-promotion-policy.py
-
-      - name: Test deployment concurrency policy
-        run: python3 .github/scripts/check-deployment-concurrency.py --self-test
-
-      - name: Check deployment concurrency policy
-        run: python3 .github/scripts/check-deployment-concurrency.py
 
       - name: Check release process guards
         run: bash scripts/run-release-process-guards.sh
@@ -244,7 +215,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Save changed files
         run: |
@@ -254,13 +225,6 @@ jobs:
             scripts/changed-files "${{ needs.changes.outputs.diff_base }}"...HEAD > /tmp/changed-files.txt
           fi
           cat /tmp/changed-files.txt
-
-      - name: Set up uv for Python formatting
-        if: needs.changes.outputs.has_python == 'true'
-        uses: astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a
-        with:
-          version: "0.11.13"
-          enable-cache: true
 
       - name: Setup Flutter
         if: needs.changes.outputs.has_dart == 'true'
@@ -282,16 +246,6 @@ jobs:
           FILES=$(grep '\.dart$' /tmp/changed-files.txt | grep -v -e '\.gen\.dart$' -e '\.g\.dart$' | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done || true)
           if [ -n "$FILES" ]; then
             echo "$FILES" | xargs "$FLUTTER_ROOT/bin/cache/dart-sdk/bin/dart" format --line-length 120 --set-exit-if-changed --output=none
-          fi
-
-      - name: Check Python formatting
-        # Nightly 39610825548: the dart step failed first and this step never
-        # ran, masking four unformatted files run 1 could not report.
-        if: ${{ !cancelled() && needs.changes.outputs.has_python == 'true' }}
-        run: |
-          FILES=$(grep 'backend/.*\.py$' /tmp/changed-files.txt | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done || true)
-          if [ -n "$FILES" ]; then
-            echo "$FILES" | xargs scripts/backend-python-format --check
           fi
 
       - name: Check ARB formatting
@@ -323,20 +277,4 @@ jobs:
           if [ "$failed" -eq 1 ]; then
             echo "Fix: jq --indent 4 '.' <file> > tmp && mv tmp <file>"
             exit 1
-          fi
-
-      - name: Check C/C++ formatting
-        if: needs.changes.outputs.has_firmware == 'true'
-        run: |
-          # Pin clang-format to the version pre-commit uses. ubuntu-latest moved to
-          # ubuntu-26.04, whose clang-format adds a space before compound-literal
-          # braces that clang-format 18 removes, so the runner image must not decide.
-          CLANG_FORMAT_VENV="$RUNNER_TEMP/clang-format-18"
-          python3 -m venv "$CLANG_FORMAT_VENV"
-          "$CLANG_FORMAT_VENV/bin/pip" install --quiet clang-format==18.1.8
-          CLANG_FORMAT="$CLANG_FORMAT_VENV/bin/clang-format"
-          "$CLANG_FORMAT" --version
-          FILES=$(grep -E '^(omi|omiGlass)/.*\.(c|cpp|cc|cxx|h|hpp)$' /tmp/changed-files.txt | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done || true)
-          if [ -n "$FILES" ]; then
-            echo "$FILES" | xargs "$CLANG_FORMAT" --dry-run --Werror
           fi

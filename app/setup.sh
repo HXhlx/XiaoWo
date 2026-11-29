@@ -358,10 +358,8 @@ function _version_at_least() {
   [ "$(printf '%s\n%s\n' "$want" "$have" | sort -V | head -n1)" = "$want" ]
 }
 
-# Named checks with remedies, matching the harness's own pattern
-# (scripts/dev-harness's `Cannot start; missing prerequisites:` block) instead
-# of letting a missing/outdated tool surface as a confusing downstream failure
-# several minutes into a build.
+# Named checks with remedies instead of letting a missing/outdated tool
+# surface as a confusing downstream failure several minutes into a build.
 function check_ios_prerequisites() {
   local missing=()
 
@@ -586,33 +584,12 @@ function run_build_ios() {
   if _ios_device_is_physical "$device_id"; then
     physical_device=1
   fi
-  if [[ "$flavor" == "dev" && "$physical_device" == 1 ]]; then
-    # 127.0.0.1 on the phone is the phone itself: use this Mac's LAN address when none is set.
-    local device_host="${OMI_DEV_HOST:-}"
-    if [[ -z "$device_host" ]] && device_host=$(detect_mac_lan_host); then
-      echo "ℹ️  Physical device and OMI_DEV_HOST unset: building against this Mac at ${device_host}." >&2
-    fi
-    case "$device_host" in
-      "" | 127.* | localhost | ::1)
-        echo "❌ A physical device cannot reach a local stack at '${device_host:-127.0.0.1}'." >&2
-        echo "   Set OMI_DEV_HOST to this Mac's LAN or Tailscale address for both setup.sh and make dev-up." >&2
-        return 1
-        ;;
-    esac
-    # Only the build's defines change; app/.dev.env stays loopback for hermetic tests
-    # (Env.apiBaseUrl prefers the define).
-    local api_base_url="${OMI_LOCAL_API_BASE_URL:-http://${device_host}:8000/}"
-    check_local_stack_reachable "$device_host" "$api_base_url" || return 1
-    local rewritten=()
-    for arg in "${flutter_args[@]}"; do
-      case "$arg" in
-        --dart-define=OMI_API_BASE_URL=* | --dart-define=OMI_FIREBASE_AUTH_EMULATOR_HOST=*) ;;
-        *) rewritten+=("$arg") ;;
-      esac
-    done
-    flutter_args=("${rewritten[@]}"
-      "--dart-define=OMI_API_BASE_URL=$api_base_url"
-      "--dart-define=OMI_FIREBASE_AUTH_EMULATOR_HOST=$device_host")
+  if [[ "$flavor" == "dev" && -z "${OMI_DEV_HOST:-}" && "$physical_device" == 1 ]]; then
+    echo "⚠️  Building for a physical device with OMI_DEV_HOST unset — the dev backend" >&2
+    echo "   will default to 127.0.0.1, which on the device is itself, not this Mac." >&2
+    echo "   Set OMI_DEV_HOST to this Mac's LAN or Tailscale address before running" >&2
+    echo "   both setup.sh and make dev-up, or the app will hang waiting for the" >&2
+    echo "   remote service. See the physical-device tip in app/README.md." >&2
   fi
   if [[ "$flavor" == "dev" && -z "$mode_flag" && "$physical_device" == 1 ]]; then
     warn_ios_debug_build_untethered

@@ -10,8 +10,7 @@
   "evidence_prs": [],
   "scope_hints": [
     "app/lib/services/notifications.dart",
-    "app/lib/services/notifications/",
-    "backend/utils/notifications.py"
+    "app/lib/services/notifications/"
   ],
   "status": "open"
 }

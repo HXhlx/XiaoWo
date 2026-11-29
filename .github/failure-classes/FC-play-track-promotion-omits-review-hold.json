@@ -11,7 +11,6 @@
     "app/scripts/mobile_daily_train.py",
     "app/scripts/mobile_rollout_brake.py",
     "app/scripts/mobile_daily_train_test.py",
-    "backend/tests/unit/test_mobile_rollout_brake.py",
     ".github/scripts/test_check_release_process_guards.py"
   ],
   "evidence_prs": [],
@@ -20,8 +19,7 @@
     "app/scripts/mobile_store_promote.py",
     "app/scripts/mobile_store_promote_test.py",
     "app/scripts/mobile_daily_train.py",
-    "app/scripts/mobile_rollout_brake.py",
-    "backend/tests/unit/test_mobile_rollout_brake.py"
+    "app/scripts/mobile_rollout_brake.py"
   ],
   "status": "open"
 }

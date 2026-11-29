@@ -24,24 +24,9 @@ DECISIONS = {"pending", "graduate", "ship", "kill", "kill_after_readout", "keep"
 TERMINALS = {"on", "off", "keep", "undecided"}
 REVIEW_GRACE_DAYS = 7
 RAMP_REQUIRED_FROM = date(2026, 10, 21)
-# Shadow rows (ruling: R-20261128-01, proposed; David 2026-11-28, anx card:prod-shadows-settled-retire-the-dead):
-# a shadow names its readout metric and a readout date at most 21 days after creation, and stops by itself
-# SHADOW_EXPIRY_GRACE_DAYS after that date through the generated backend/config/shadow_expiry.py table.
-SHADOW_REQUIRED_FROM = date(2026, 11, 28)
-SHADOW_READOUT_MAX_DAYS = 21
-SHADOW_EXPIRY_GRACE_DAYS = 7
-# Only refactor_modes families (*_MODE) expire through the table; other shadow readers are
-# covered by the kill-still-serving watchdog (omi-workspace infra/rollout/bin/killed_flags_serving.py).
-SHADOW_KEY = re.compile(r"_MODE$")
-SHADOW_METRIC = re.compile(r"^[A-Za-z_][A-Za-z0-9_:.]*$")
-SHADOW_EXPIRY_PATH = "backend/config/shadow_expiry.py"
-# DEC-BTR-001 keeps these two fail-closed allocation controls as permanent
-# ops_kill flags: production declares 100 explicitly and zero withdraws the leg.
-OPS_KILL_DEFAULT_OFF_ALLOWLIST = frozenset({
-    "PARAKEET_STREAM_ALLOCATION_PERCENT",
-    "PARAKEET_WINDOW_ALLOCATION_PERCENT",
-})
-
+# Temporary migration debt; relabel these opt-in controls in the registry sweep.
+OPS_KILL_DEFAULT_OFF_ALLOWLIST_EXPIRES = date(2026, 11, 29)
+OPS_KILL_DEFAULT_OFF_ALLOWLIST: set[str] = set()
 
 POSTHOG_ROLES = {"enable", "kill", "exposure", "payload"}
 FLAG_SUFFIX = re.compile(r"(?:_ENABLED|_MODE|_KILL_SWITCH|_COHORT|_PERCENT|_PAUSED|_STOP|_SHADOW(?:_[A-Z0-9]+)?)$")
