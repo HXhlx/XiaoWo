@@ -14,9 +14,9 @@
     "Tapping Finish on the live transcript and swiping back at the same moment no longer leaves a black screen.",
     "Device Diagnostics keeps seven-day connection counts accurate even after your device has been quiet or offline.",
     "Fixed translations in Danish, German, Finnish, Hindi, Indonesian, Slovak and Vietnamese that hid values such as app names, counts and error details",
-    "Updating Omi keeps saved appearance choices and restores System mode for existing users who never chose a theme.",
+    "Updating 小蜗 keeps saved appearance choices and restores System mode for existing users who never chose a theme.",
     {
-      "change": "Omi no longer crashes on Android when a long background sync reaches the system time limit",
+      "change": "小蜗 no longer crashes on Android when a long background sync reaches the system time limit",
       "platforms": ["android"]
     },
     "Keep newly recorded audio distinct from older recordings after signing out or clearing local recordings.",

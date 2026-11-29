@@ -1,12 +1,16 @@
 ---
 title: "Chat tools"
 icon: "wrench"
-description: "Add custom chat tools to your Omi app that extend Omi's capabilities in user conversations."
+description: "Add custom chat tools to your 小蜗 app that extend 小蜗's capabilities in user conversations."
 ---
+
+<Note>
+本文代码示例与端点中的主机 `api.omi.me` 为上游 omi 服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
 
 ## Overview
 
-**Chat tools** allow your app to provide custom functions that become available in Omi chat when users install your app. These tools enable the AI assistant to interact with your service directly through natural language conversations.
+**Chat tools** allow your app to provide custom functions that become available in 小蜗 chat when users install your app. These tools enable the AI assistant to interact with your service directly through natural language conversations.
 
 <CardGroup cols={3}>
   <Card title="Custom actions" icon="wand-magic-sparkles">
@@ -25,7 +29,7 @@ description: "Add custom chat tools to your Omi app that extend Omi's capabiliti
 - List available channels
 - Search messages in Slack
 
-When a user installs your app, these tools automatically become available in their Omi chat, allowing them to say things like "Send a message to #general saying hello" or "What Slack channels do I have?"
+When a user installs your app, these tools automatically become available in their 小蜗 chat, allowing them to say things like "Send a message to #general saying hello" or "What Slack channels do I have?"
 
 <Info>
 Chat tools require your app to have the `external_integration` capability enabled. Chat tools are not a separate capability. They work with external integration apps.
@@ -36,7 +40,7 @@ Chat tools require your app to have the `external_integration` capability enable
 ```mermaid
 sequenceDiagram
     participant U as User
-    participant O as Omi AI
+    participant O as 小蜗 AI
     participant Y as Your Server
 
     U->>O: "Send hello to #general"
@@ -49,20 +53,20 @@ sequenceDiagram
 ```
 
 <Steps>
-  <Step title="User chats with Omi">
+  <Step title="User chats with 小蜗">
     User makes a request in natural language
   </Step>
   <Step title="AI decides to use tool">
-    Omi's AI determines your tool is the best way to fulfill the request
+    小蜗's AI determines your tool is the best way to fulfill the request
   </Step>
-  <Step title="Omi calls your endpoint">
+  <Step title="小蜗 calls your endpoint">
     POST request with `uid`, `app_id`, `tool_name`, plus extracted parameters
   </Step>
   <Step title="Your server processes">
     Execute the action and return a result
   </Step>
   <Step title="User sees result">
-    Omi displays your response to the user
+    小蜗 displays your response to the user
   </Step>
 </Steps>
 
@@ -70,7 +74,7 @@ sequenceDiagram
 
 ### Step 1: Create tool endpoints
 
-Your backend server needs to expose endpoints that Omi will call when tools are invoked.
+Your backend server needs to expose endpoints that 小蜗 will call when tools are invoked.
 
 <AccordionGroup>
   <Accordion title="Endpoint requirements" icon="list-check">
@@ -108,7 +112,7 @@ def send_message():
         "app_id": "slack_app_id",
         "tool_name": "send_slack_message",
         "channel": "#general",
-        "message": "Hello from Omi!"
+        "message": "Hello from 小蜗!"
     }
     """
     data = request.json
@@ -274,9 +278,9 @@ return jsonify({'error': 'Channel not found. Please check the channel name.'}), 
 # ✅ Good: return jsonify({'error': 'Service temporarily unavailable. Please try again later.'}), 500
 ```
 
-## Part 2: Adding chat tools in Omi App Store
+## Part 2: Adding chat tools in 小蜗 App Store
 
-Chat tools are defined via a **manifest endpoint** hosted on your server. When you create or update your app in the Omi App Store, Omi fetches the tool definitions from your manifest URL.
+Chat tools are defined via a **manifest endpoint** hosted on your server. When you create or update your app in the 小蜗 App Store, 小蜗 fetches the tool definitions from your manifest URL.
 
 <CardGroup cols={2}>
   <Card title="Single source of truth" icon="database">
@@ -354,10 +358,10 @@ Make sure your manifest is accessible via HTTPS. Common locations:
 - `https://your-app.com/omi/manifest.json`
 - `https://your-app.com/api/tools-manifest`
 
-### Step 3: Add the manifest URL in the Omi App Store
+### Step 3: Add the manifest URL in the 小蜗 App Store
 
 <Steps>
-  <Step title="Open the Omi app">
+  <Step title="Open the 小蜗 app">
     Navigate to Apps → Create App (or edit an existing app)
   </Step>
   <Step title="Select a capability">
@@ -370,12 +374,12 @@ Make sure your manifest is accessible via HTTPS. Common locations:
     ```
   </Step>
   <Step title="Submit">
-    Omi will automatically fetch your tool definitions
+    小蜗 will automatically fetch your tool definitions
   </Step>
 </Steps>
 
 <Note>
-**Endpoint URLs in Manifest**: You can use relative paths (e.g., `/api/send_message`) in your manifest. Omi will automatically resolve them using your `App Home URL` as the base URL.
+**Endpoint URLs in Manifest**: You can use relative paths (e.g., `/api/send_message`) in your manifest. 小蜗 will automatically resolve them using your `App Home URL` as the base URL.
 </Note>
 
 ## Manifest schema reference
@@ -586,7 +590,7 @@ Abuse of chat messages (spam, excessive notifications) may result in your app be
     - "Sending message..."
     - "Creating calendar event..."
 
-    If not provided, Omi generates a default based on the tool name.
+    If not provided, 小蜗 generates a default based on the tool name.
   </Accordion>
 </AccordionGroup>
 
@@ -601,7 +605,7 @@ Abuse of chat messages (spam, excessive notifications) may result in your app be
   "app_id": "your_app_id",
   "tool_name": "send_slack_message",
   "channel": "#general",
-  "message": "Hello from Omi!",
+  "message": "Hello from 小蜗!",
   "geolocation": {
     "latitude": 30.2672,
     "longitude": -97.7431,
@@ -619,7 +623,7 @@ GET /api/search?uid=user_id&app_id=app_id&tool_name=search_slack_messages&query=
 
 ### Geolocation
 
-Tool call payloads include an optional `geolocation` field when the user has shared their location with Omi. Use it to make your tool location-aware (e.g., tag entries with where the user was, find nearby stores, localize search results).
+Tool call payloads include an optional `geolocation` field when the user has shared their location with 小蜗. Use it to make your tool location-aware (e.g., tag entries with where the user was, find nearby stores, localize search results).
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -755,7 +759,7 @@ def send_message():
     ```
   </Step>
   <Step title="Create the app">
-    Add your tool definitions in the Omi App Store
+    Add your tool definitions in the 小蜗 App Store
   </Step>
   <Step title="Install the app">
     Install it in your test account
@@ -795,17 +799,11 @@ def send_message():
   </Accordion>
 </AccordionGroup>
 
-## Complete example
-
-<Card title="Slack integration example" icon="slack" href="/doc/developer/apps/examples/Slack">
-  See a complete working example that demonstrates OAuth authentication, multiple chat tools, handling invocations, and error handling
-</Card>
-
 ## Related documentation
 
 <CardGroup cols={2}>
   <Card title="Developer API" icon="code" href="/doc/developer/api/overview">
-    Access your own personal Omi data programmatically
+    Access your own personal 小蜗 data programmatically
   </Card>
   <Card title="Data import APIs" icon="file-import" href="/doc/developer/apps/Import">
     Create conversations and memories via REST API

@@ -1,8 +1,8 @@
-# Open Library x Omi
+# Open Library x 小蜗
 
-Search books, fetch metadata, and browse subject recommendations from Omi conversations.
+Search books, fetch metadata, and browse subject recommendations from 小蜗 conversations.
 
-This is a standalone no-auth Omi app backed by the public Open Library APIs. It does not require environment variables, OAuth, or an Open Library API key.
+This is a standalone no-auth 小蜗 app backed by the public Open Library APIs. It does not require environment variables, OAuth, or an Open Library API key.
 
 ## Tools
 

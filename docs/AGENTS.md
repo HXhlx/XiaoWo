@@ -1,6 +1,6 @@
 # Public documentation site
 
-This folder is the **public Mintlify site "Omi Developers"** at
+This folder is the **public Mintlify site "小蜗 Developers"** at
 [docs.omi.me](https://docs.omi.me), for builders — not the repo's internal wiki.
 End-user how-tos belong in the help center (help.omi.me): link, never duplicate.
 Unlisted MDX/MD under `docs/` is still a public URL; absence from `docs.json` is
@@ -8,7 +8,7 @@ not a secrecy control.
 
 ## Allowed on the site
 
-Developer platform (apps, API, MCP, CLI, SDKs), hardware and DIY, how Omi works,
+Developer platform (apps, API, MCP, CLI, SDKs), 小蜗工作原理,
 contribution setup, and developer-platform reference. Nothing else. Do not dump
 a design note, runbook, invariant, flag table, or agent-only rule here — put it
 next to the owning code (`backend/docs/`, `desktop/macos/docs/`,
@@ -25,7 +25,7 @@ reviewer can check).
 
 ## Navigation, redirects, checks
 
-- Tabs: Get started / Build / Hardware / How Omi works / Contribute / Reference.
+- Tabs: Get started / Build / 小蜗工作原理 / Contribute / Reference.
   Every MDX page appears in `docs.json`; after moving or deleting a page, add a
   `redirects` entry and fix in-repo links in the same change.
 - `check_docs_site.py` gates nav→file, orphans, internal links, image refs, and

@@ -1,7 +1,7 @@
 ---
 title: "LLM Gateway"
 icon: "route"
-description: "Architecture for Omi's internal LLM routing gateway, auto lanes, route artifacts, and chat-structured workloads."
+description: "Architecture for 小蜗's internal LLM routing gateway, auto lanes, route artifacts, and chat-structured workloads."
 ---
 
 # LLM Gateway Architecture
@@ -321,7 +321,7 @@ We should learn from existing gateways, but not build on top of them for v1.
 
 Current public docs describe LiteLLM as a self-hosted OpenAI-compatible gateway for 100+ providers with virtual keys, spend tracking, guardrails, load balancing, and dashboard features. Portkey similarly focuses on broad model routing, guardrails, fallbacks, and hosted/enterprise gateway workflows. Envoy AI Gateway provides OpenAI-compatible and Anthropic-compatible routing with provider fallback and load balancing, but assumes an Envoy/Kubernetes operating model.
 
-Those are useful references, but they are broader than Omi's target. Omi needs a small internal service that preserves `model_config.py` as the feature route source and promotes route artifacts through Omi evals.
+Those are useful references, but they are broader than 小蜗's target. 小蜗 needs a small internal service that preserves `model_config.py` as the feature route source and promotes route artifacts through 小蜗 evals.
 
 Reference links checked while writing this spec:
 
@@ -347,7 +347,7 @@ Requests may use either an explicit model:
 }
 ```
 
-For v1, explicit-model execution through the gateway is not a generic arbitrary-model proxy. Explicit routes either stay on the existing backend clients or are sent to the gateway as an internal provider-qualified route resolved by `model_config.py`. A bare model string is not enough because Omi's source of truth is `(provider, model)`, not model name alone.
+For v1, explicit-model execution through the gateway is not a generic arbitrary-model proxy. Explicit routes either stay on the existing backend clients or are sent to the gateway as an internal provider-qualified route resolved by `model_config.py`. A bare model string is not enough because 小蜗's source of truth is `(provider, model)`, not model name alone.
 
 Or an Omi lane:
 

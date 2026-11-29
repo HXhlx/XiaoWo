@@ -30,7 +30,7 @@ provider or database IO. See `backend/docs/messaging-channels.md` for Stage A an
   preparation and generation sealing on the channel worker path.
   `database/messaging_albums.py` owns transactional batch append/seal on the existing inbox/lease.
 - `adapters/modalities.py`: lightweight acknowledgements and untrusted location evidence.
-- `adapters/media.py`: Omi's existing chat file store and prerecorded STT bridge.
+- `adapters/media.py`: 小蜗's existing chat file store and prerecorded STT bridge.
 - `adapters/delivery.py`: content-free provider receipts and atomic send/receive guard.
 - `metrics.py`, `pacing.py`, `maintenance.py`: content-free instrumentation, shared Redis Telegram scheduling and bounded hourly retention.
 - `adapters/runtime.py`: explicit opt-in registration and pending-only recovery.

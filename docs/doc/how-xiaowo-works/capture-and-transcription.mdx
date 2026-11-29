@@ -1,18 +1,18 @@
 ---
 title: "Capture & transcription"
 icon: "microphone"
-description: "How audio gets from a device to transcript segments, and how Omi tells speakers apart."
+description: "How audio gets from your phone to transcript segments, and how 小蜗 tells speakers apart."
 ---
 
 ## Where audio comes from
 
-Omi captures audio from a wearable, the phone's microphone, or the Mac app. A wearable streams audio to the phone over Bluetooth ([BLE protocol](/doc/developer/Protocol)). Devices with onboard storage can also record without a phone and sync the audio later.
+小蜗 captures audio from the phone's microphone or the Mac app. The phone records while you talk; recordings captured offline are stored and synced later.
 
 ## Live transcription
 
 While you talk, the app streams audio to the backend over a WebSocket. The backend decodes it, sends it to a speech-to-text provider, and streams transcript segments back to the app, so text appears as you speak.
 
-When nobody has spoken for a while, the backend closes the conversation and hands it to [processing](/doc/how-omi-works/conversations-and-memories). Audio recorded offline or saved with **Transcribe Later** goes through the same pipeline when it is uploaded.
+When nobody has spoken for a while, the backend closes the conversation and hands it to [processing](/doc/how-xiaowo-works/conversations-and-memories). Audio recorded offline or saved with **Transcribe Later** goes through the same pipeline when it is uploaded.
 
 ## Transcript segments
 
@@ -30,7 +30,7 @@ A transcript is a list of segments. Each segment carries:
 
 ## Who is speaking
 
-Speaker diarization splits audio into voices within one conversation. To recognize *you*, Omi compares each new voice against your enrolled speech profile. When you name another speaker in the app, Omi stores that voice under your people, so it can recognize them in later conversations.
+Speaker diarization splits audio into voices within one conversation. To recognize *you*, 小蜗 compares each new voice against your enrolled speech profile. When you name another speaker in the app, 小蜗 stores that voice under your people, so it can recognize them in later conversations.
 
 ## Bring your own transcription
 

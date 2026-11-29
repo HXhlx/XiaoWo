@@ -34,7 +34,7 @@ The `.backend.hcl.example` files are placeholders, not executable configuration.
 module. It defines one development-only bootstrap: a dedicated GitHub WIF pool,
 one plan service account, its WIF impersonation binding, and project-level
 `roles/browser`. Its immutable variables reject any project other than
-`based-hardware-dev`; its provider accepts only Omi's immutable GitHub
+`based-hardware-dev`; its provider accepts only 小蜗's immutable GitHub
 repository/owner IDs, dedicated workflow, `development` environment, and `main`.
 
 An approved development operator applies that bootstrap only after creating a

@@ -1,12 +1,12 @@
 ---
 title: "Backend setup"
 icon: "server"
-description: "Set up the Omi backend infrastructure for local development. This guide covers Google Cloud, Firebase, OAuth, and all required services."
+description: "Set up the 小蜗 backend infrastructure for local development. This guide covers Google Cloud, Firebase, OAuth, and all required services."
 ---
 
 ## Overview
 
-The Omi backend powers all AI capabilities including transcription, conversation processing, chat, and integrations. This page is **contributor setup**: running the backend to develop and test the platform. It is not a guide to running your own production Omi (see [Open Source & Omi Cloud](/doc/get_started/open-source-and-omi-cloud)).
+The 小蜗 backend powers all AI capabilities including transcription, conversation processing, chat, and integrations. This page is **contributor setup**: running the backend to develop and test the platform. It is not a guide to running your own production 小蜗 deployment (see [Open Source & 小蜗云](/doc/get_started/open-source-and-xiaowo-cloud)).
 
 The fastest local path is the repository dev harness: `make dev-init` once, then `make dev-up`, which starts the Firestore and Auth emulators, Redis, and Typesense, and runs the API. No external cloud accounts are needed. The manual steps below are for working against your own cloud services instead.
 
@@ -37,7 +37,7 @@ flowchart LR
         Push[Pusher Service]
     end
 
-    subgraph App["Omi App"]
+    subgraph App["小蜗 App"]
         Flutter[Flutter Client]
     end
 
@@ -52,20 +52,8 @@ flowchart LR
 ```
 
 <Info>
-If you just want to build apps or test features, you can use Omi's development backend instead. See the [App Setup Guide](/doc/developer/AppSetup) for the automatic setup option.
+If you just want to build apps or test features, you can use 小蜗's development backend instead. See the [App Setup Guide](/doc/developer/AppSetup) for the automatic setup option.
 </Info>
-
-## Video walkthrough
-
-<iframe
-  width="560"
-  height="315"
-  src="https://www.youtube.com/embed/JyXQM0B0Gnc?si=_2W2GU5Qr7dn7gC7"
-  title="Omi Backend Setup Video Guide"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowFullScreen
-></iframe>
 
 ## Prerequisites
 
@@ -167,7 +155,7 @@ OAuth is required for user authentication. You need to configure both Google and
         1. Go to [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials)
         2. Click **Create Credentials** → **OAuth 2.0 Client ID**
         3. Select **Web application** as the application type
-        4. Set a name (e.g., "Omi Backend Auth")
+        4. Set a name (e.g., "小蜗 Backend Auth")
       </Step>
       <Step title="Configure authorized origins">
         Under **Authorized JavaScript origins**, add:
@@ -242,6 +230,10 @@ OAuth is required for user authentication. You need to configure both Google and
     git clone https://github.com/BasedHardware/Omi.git
     cd Omi/backend
     ```
+
+    <Note>
+    以上为上游 omi 仓库的克隆路径;小蜗自有仓库地址待定。
+    </Note>
   </Step>
   <Step title="Install system dependencies" icon="box">
     The backend Docker images run Python 3.11, so use Python 3.11 locally as well. If your package manager installs a newer default Python, install or select Python 3.11 before creating the virtual environment.
@@ -369,7 +361,7 @@ OAuth is required for user authentication. You need to configure both Google and
 
 <Steps>
   <Step title="Set up Ngrok tunnel" icon="tunnel">
-    Ngrok exposes your local backend to the internet so the Omi app can connect.
+    Ngrok exposes your local backend to the internet so the 小蜗 app can connect.
 
     1. Sign up at [ngrok.com](https://ngrok.com/) and install Ngrok
     2. Authenticate with your account
@@ -393,8 +385,8 @@ OAuth is required for user authentication. You need to configure both Google and
     | `--host 0.0.0.0` | Listen on all interfaces (optional) |
     | `--port 8000` | Port to listen on |
   </Step>
-  <Step title="Connect the Omi app" icon="link">
-    In your Omi app's `.dev.env` file, set:
+  <Step title="Connect the 小蜗 app" icon="link">
+    In your 小蜗 app's `.dev.env` file, set:
 
     ```
     API_BASE_URL=https://your-domain.ngrok-free.app/
@@ -435,7 +427,7 @@ OAuth is required for user authentication. You need to configure both Google and
   </Accordion>
   <Accordion title="Ngrok connection issues" icon="globe">
     - Ensure your Ngrok tunnel is running
-    - Verify the URL is correctly set in the Omi app
+    - Verify the URL is correctly set in the 小蜗 app
     - Check that OAuth redirect URIs match your Ngrok URL
   </Accordion>
   <Accordion title="Module not found errors" icon="box-open">
@@ -532,13 +524,13 @@ ln -s -f ../../scripts/pre-commit .git/hooks/pre-commit
   <Card title="App setup" icon="mobile" href="/doc/developer/AppSetup">
     Set up the Flutter app for development
   </Card>
-  <Card title="Backend Deep Dive" icon="magnifying-glass" href="/doc/how-omi-works/architecture">
+  <Card title="Backend Deep Dive" icon="magnifying-glass" href="/doc/how-xiaowo-works/architecture">
     Understand the backend architecture
   </Card>
-  <Card title="Chat System" icon="comments" href="/doc/how-omi-works/chat">
+  <Card title="Chat System" icon="comments" href="/doc/how-xiaowo-works/chat">
     Learn how the chat feature works
   </Card>
-  <Card title="Storing Conversations" icon="database" href="/doc/how-omi-works/conversations-and-memories">
+  <Card title="Storing Conversations" icon="database" href="/doc/how-xiaowo-works/conversations-and-memories">
     How conversations and memories are stored
   </Card>
 </CardGroup>
@@ -548,8 +540,5 @@ ln -s -f ../../scripts/pre-commit .git/hooks/pre-commit
 <CardGroup cols={2}>
   <Card title="GitHub Issues" icon="github" href="https://github.com/BasedHardware/omi/issues">
     Report bugs or request features
-  </Card>
-  <Card title="Discord Community" icon="discord" href="http://discord.omi.me">
-    Get help from the community
   </Card>
 </CardGroup>

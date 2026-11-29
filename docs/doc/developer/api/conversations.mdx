@@ -4,6 +4,10 @@ icon: "message"
 description: "Create and retrieve conversations via the Developer API"
 ---
 
+<Note>
+本文代码示例中的主机 `api.omi.me` 为上游 omi 服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
+
 ## Endpoints
 
 <CardGroup cols={3}>
@@ -768,7 +772,7 @@ This action is permanent. Deleted conversations and their associated photos cann
         {"speaker": "SPEAKER_01", "text": "Just waiting on the design review", "start": 8.3, "end": 10.5},
     ]
 
-    # Convert to Omi format
+    # Convert to 小蜗 format
     segments = [
         {
             "text": seg["text"],
@@ -813,7 +817,7 @@ This action is permanent. Deleted conversations and their associated photos cann
       { speaker: "SPEAKER_01", text: "Just waiting on the design review", start: 8.3, end: 10.5 },
     ];
 
-    // Convert to Omi format
+    // Convert to 小蜗 format
     const segments = transcript.map(seg => ({
       text: seg.text,
       speaker: seg.speaker,

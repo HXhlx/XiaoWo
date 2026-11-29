@@ -6,12 +6,12 @@
 > green. See `tools/flutter_backend/README.md` for the run surface and the
 > unimplemented cloud-only list.
 
-Goal. Replace the Omi Python backend (`backend/`, 188k LOC / 793 endpoints) with a
+Goal. Replace the upstream omi Python backend (`backend/`, 188k LOC / 793 endpoints) with a
 Dart/Flutter local service that speaks the same HTTP/WebSocket wire contract, so the
 **desktop and mobile native apps run unchanged** against `http://127.0.0.1:8100`
 (+ `:8110` desktop API, `:8185` Firestore, `:9199` auth).
 
-Runtime constraint: the Omi Python backend cannot run inside a normal Flutter process.
+Runtime constraint: the upstream omi Python backend cannot run inside a normal Flutter process.
 Every capability it served must be reimplemented in Dart, calling local models
 (sherpa_onnx, sqlite3, flutter_edge_tts) and local LLM providers (deepseek-flash via
 LiteLLM / OpenAI-compatible gateway) instead of Firebase/GCS/Typesense/Stripe.
@@ -73,7 +73,7 @@ X/Twilio connectors, admin sweeps.
 ## 3. Storage
 
 Local SQLite via `package:sqlite3` (already a dep of the flutter app). Mirror the
-Omi relational + Firestore shape into tables:
+upstream omi relational + Firestore shape into tables:
 
 - `conversations` (id, started_at, finished_at, status, source, language,
   structured JSON, discarded, title, visibility, transcript_mode).

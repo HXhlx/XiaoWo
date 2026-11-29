@@ -1,6 +1,6 @@
-# Hacker News Omi Integration
+# Hacker News 小蜗 Integration
 
-Read Hacker News from Omi with chat tools. This app does not require user auth.
+Read Hacker News from 小蜗 with chat tools. This app does not require user auth.
 
 ## Tools
 
@@ -17,7 +17,7 @@ pip install -r requirements.txt
 uvicorn main:app --reload --port 8080
 ```
 
-Open `http://localhost:8080/.well-known/omi-tools.json` to inspect the Omi tools manifest.
+Open `http://localhost:8080/.well-known/omi-tools.json` to inspect the 小蜗 tools manifest.
 
 ## Tests
 

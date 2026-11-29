@@ -1,8 +1,8 @@
-# Public Holidays Omi App
+# Public Holidays 小蜗 App
 
-Look up public holidays, upcoming holidays, long weekends, and supported countries from Omi conversations.
+Look up public holidays, upcoming holidays, long weekends, and supported countries from 小蜗 conversations.
 
-This is a standalone no-auth Omi app backed by the public Nager.Date API. It does not require environment variables, OAuth, or API keys.
+This is a standalone no-auth 小蜗 app backed by the public Nager.Date API. It does not require environment variables, OAuth, or API keys.
 
 ## Tools
 

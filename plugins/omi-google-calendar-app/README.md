@@ -1,6 +1,6 @@
-# Google Calendar Omi Integration
+# Google Calendar 小蜗 Integration
 
-Manage your Google Calendar through Omi chat - create events, view your schedule, and more.
+Manage your Google Calendar through 小蜗 chat - create events, view your schedule, and more.
 
 ## Features
 
@@ -24,7 +24,7 @@ Manage your Google Calendar through Omi chat - create events, view your schedule
    - Go to "APIs & Services" > "Credentials"
    - Click "Create Credentials" > "OAuth client ID"
    - Application type: **Web application**
-   - Name: "Omi Google Calendar"
+   - Name: "小蜗 Google Calendar"
    - Authorized redirect URIs: Add your callback URL (see below)
 5. Copy the **Client ID** and **Client Secret**
 
@@ -54,9 +54,9 @@ After deployment, update your Google OAuth credentials with the actual Railway U
 https://your-app.up.railway.app/auth/google/callback
 ```
 
-## Omi App Configuration
+## 小蜗 App Configuration
 
-When creating/updating the Omi app, use these URLs:
+When creating/updating the 小蜗 app, use these URLs:
 
 | Field | Value |
 |-------|-------|

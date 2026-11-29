@@ -1,6 +1,6 @@
-# 🐙 GitHub Issues Voice Poster for OMI
+# 🐙 GitHub Issues Voice Poster for 小蜗
 
-Voice-activated GitHub issue creation through your OMI device. Simply say "Feedback Post" followed by your detailed problem description, and AI will automatically create a properly formatted GitHub issue!
+Voice-activated GitHub issue creation through your 小蜗 device. Simply say "Feedback Post" followed by your detailed problem description, and AI will automatically create a properly formatted GitHub issue!
 
 > **Test Change**: This is a test modification for merge testing purposes.
 
@@ -17,9 +17,9 @@ Voice-activated GitHub issue creation through your OMI device. Simply say "Feedb
 
 ## 🚀 Quick Start
 
-### For OMI Users
+### For 小蜗 Users
 
-1. **Install the app** in your OMI mobile app
+1. **Install the app** in your 小蜗 mobile app
 2. **Authenticate** your GitHub account (one-time)
 3. **Select repository** where issues should be created
 4. **Start reporting issues!**
@@ -70,7 +70,7 @@ non-functional across all browsers.
      → Issue created! 🔔
 ```
 
-## 🎯 OMI App Configuration
+## 🎯 小蜗 App Configuration
 
 | Field | Value |
 |-------|-------|
@@ -86,7 +86,7 @@ non-functional across all browsers.
 - Python 3.10+
 - GitHub account
 - OpenAI API key
-- OMI device and app
+- 小蜗 device and app
 
 ### Installation
 
@@ -139,7 +139,7 @@ APP_PORT=8000
 1. Go to [GitHub Developer Settings](https://github.com/settings/developers)
 2. Click "New OAuth App"
 3. Fill in:
-   - **Application name:** "OMI GitHub Issues"
+   - **Application name:** "小蜗 GitHub Issues"
    - **Homepage URL:** `http://localhost:8000` (or your deployment URL)
    - **Authorization callback URL:** `http://localhost:8000/auth/callback`
 4. Click "Register application"
@@ -181,8 +181,8 @@ Visit `http://localhost:8000/test` to test!
    - Railway Variables: `OAUTH_REDIRECT_URL=https://your-app.up.railway.app/auth/callback`
    - GitHub OAuth App: Update callback URL to same
 
-5. **Configure OMI**
-   - Use your Railway URLs in OMI app settings
+5. **Configure 小蜗**
+   - Use your Railway URLs in 小蜗 app settings
 
 ### Railway Environment Variables
 
@@ -217,9 +217,9 @@ Visit `https://your-app.up.railway.app/test` to:
 - See real-time logs
 - Verify issues are being created
 
-### With OMI Device
+### With 小蜗 Device
 
-1. Configure webhook URLs in OMI Developer Settings
+1. Configure webhook URLs in 小蜗 Developer Settings
 2. Enable the integration
 3. Authenticate GitHub and select repository
 4. Say: "Feedback Post, the app crashes when I upload images..."
@@ -258,7 +258,7 @@ update.
 
 ## 📊 How Segments Work
 
-**OMI sends transcripts in segments** as you speak. The app:
+**小蜗 sends transcripts in segments** as you speak. The app:
 - ✅ Detects "Feedback Post" trigger
 - ✅ Collects exactly 5 segments
 - ✅ Silent during collection (no spam)
@@ -360,7 +360,7 @@ github/
 ## Chat Tool Authentication
 
 All chat-tool endpoints (`/tools/*`) require a shared secret so only the trusted
-OMI backend can invoke them. The caller presents `GITHUB_TOOLS_SECRET` either as an
+小蜗 backend can invoke them. The caller presents `GITHUB_TOOLS_SECRET` either as an
 `Authorization: Bearer <secret>` header or a `github_tools_token` query parameter.
 Requests without a valid secret are rejected with `401` (or `503` when the secret is
 not configured). This is separate from the browser settings session below.
@@ -394,14 +394,14 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 
-- **OMI Docs**: [docs.omi.me](https://docs.omi.me)
+- **小蜗 Docs**: [docs.omi.me](https://docs.omi.me)
 - **GitHub API**: [docs.github.com/rest](https://docs.github.com/rest)
 
 ## 🎉 Credits
 
-Built for the [OMI](https://omi.me) ecosystem.
+Built for the [小蜗](https://omi.me) ecosystem.
 
-- **OMI Team** - Amazing wearable AI platform
+- **小蜗 Team** - Amazing wearable AI platform
 - **GitHub** - Issue tracking and collaboration
 - **OpenAI** - Intelligent text processing
 

@@ -51,7 +51,7 @@ decisions when appropriate.
 ## Scope
 
 This Code of Conduct applies within all community spaces, including the
-repository, issues, pull requests, and our Discord server, and also applies
+repository, issues, and pull requests, and also applies
 when an individual is officially representing the community in public spaces.
 Examples of representing our community include using an official e-mail
 address, posting via an official social media account, or acting as an appointed
@@ -61,7 +61,7 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-[team@basedhardware.com](mailto:team@basedhardware.com).
+(小蜗渠道待定).
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

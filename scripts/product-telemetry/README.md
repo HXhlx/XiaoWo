@@ -85,7 +85,7 @@ unscoped snapshot to a mobile journey export: the scorecard returns
 `mixed_cohort_scope` rather than inferring mobile affiliation from activity
 during the churn window. `Billing Subscription Started` and `Billing
 Subscription Churned` are emitted only after the signed Stripe webhook
-resolves an existing Omi owner; a scheduled cancellation lifecycle event is
+resolves an existing 小蜗 owner; a scheduled cancellation lifecycle event is
 not churn, while an ended subscription remains churn even if Stripe's ended
 reason is `cancellation_requested`. The lifecycle measurement is paid-plan **entitlement**, including trials under
 the existing product authority, rather than cash/revenue. A payment-status update

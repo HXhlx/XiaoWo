@@ -1,8 +1,8 @@
-# Stack Overflow x Omi
+# Stack Overflow x 小蜗
 
-Search Stack Overflow and read top answers from Omi conversations.
+Search Stack Overflow and read top answers from 小蜗 conversations.
 
-This is a standalone no-auth Omi app backed by the public Stack Exchange API. It does not require environment variables, OAuth, or a Stack Exchange API key.
+This is a standalone no-auth 小蜗 app backed by the public Stack Exchange API. It does not require environment variables, OAuth, or a Stack Exchange API key.
 
 ## Tools
 

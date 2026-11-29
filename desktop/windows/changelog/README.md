@@ -21,7 +21,7 @@ On launch, `src/main/whatsNew.ts` compares the running build to the last version
 whose notes were shown (`lastShownChangelogVersion` in `app-settings.json`) and,
 only when it increased (a real update — never a fresh install), surfaces the
 current fragment(s) in the shared toast window. AUMID is set before the toast, so
-packaged notifications attribute to Omi.
+packaged notifications attribute to 小蜗.
 
 ## Deferred (tracked follow-up)
 

@@ -1,6 +1,6 @@
-# Omi Nobel Prize Global Laureates & Human Discovery Integration App
+# 小蜗 Nobel Prize Global Laureates & Human Discovery Integration App
 
-A standalone, zero-authentication Omi integration app providing voice-optimized tools to query Nobel Prizes, explore groundbreaking discoveries, and discover laureate biographies directly from your Omi AI wearable.
+A standalone, zero-authentication 小蜗 integration app providing voice-optimized tools to query Nobel Prizes, explore groundbreaking discoveries, and discover laureate biographies directly from your 小蜗 AI wearable.
 
 Powered by the official [Nobel Prize API](https://api.nobelprize.org/2.1/).
 
@@ -12,7 +12,7 @@ Powered by the official [Nobel Prize API](https://api.nobelprize.org/2.1/).
 - **Voice-Optimized Markdown**: Output formatted specifically for speech synthesis and concise conversational display.
 - **Non-blocking Async I/O**: High-throughput FastAPI architecture using `httpx.AsyncClient` with resilient error handling and network timeouts.
 - **Defensive Validation**: Pydantic v2 schemas normalizing informal user aliases (e.g. `medicine` $\to$ `med`, `economics` $\to$ `eco`) and guarding against out-of-range years or empty queries.
-- **Omi Tool Contract**: Exposes `/.well-known/omi-tools.json` and returns standard `ChatToolResponse` objects with mutually exclusive `result`/`error`.
+- **小蜗 Tool Contract**: Exposes `/.well-known/omi-tools.json` and returns standard `ChatToolResponse` objects with mutually exclusive `result`/`error`.
 
 ---
 

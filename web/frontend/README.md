@@ -1,4 +1,4 @@
-# Omi Frontend
+# 小蜗 Frontend
 
 Next.js web app (App Router) deployed as Cloud Run service **`frontend`** at
 [https://h.omi.me](https://h.omi.me). It hosts the public shared-conversation

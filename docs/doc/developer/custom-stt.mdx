@@ -1,16 +1,16 @@
 ---
 title: "Custom STT service"
 icon: "waveform-lines"
-description: "The WebSocket protocol your own speech-to-text service must speak to work as a custom transcription provider in the Omi app."
+description: "The WebSocket protocol your own speech-to-text service must speak to work as a custom transcription provider in the 小蜗 app."
 ---
 
-You can point the Omi phone app at your own real-time transcription service (**Settings → Developer Settings → Transcription → Custom**). The app streams audio straight to your service, shows the segments you return, and forwards them to the Omi backend as suggested transcripts.
+You can point the 小蜗 phone app at your own real-time transcription service (**Settings → Developer Settings → Transcription → Custom**). The app streams audio straight to your service, shows the segments you return, and forwards them to the 小蜗 backend as suggested transcripts.
 
 ```mermaid
 flowchart LR
-    App["Omi app"] -->|binary audio| Svc["Your STT service"]
+    App["小蜗 app"] -->|binary audio| Svc["Your STT service"]
     Svc -->|JSON segments| App
-    App -->|suggested transcript| Backend["Omi backend"]
+    App -->|suggested transcript| Backend["小蜗 backend"]
 ```
 
 ## What your service receives
@@ -52,7 +52,7 @@ A JSON object with a `segments` array:
   <Card title="Your Own Keys & Custom Transcription" icon="key" href="/doc/get_started/byok_and_custom_transcription">
     Where to configure a custom provider in the app
   </Card>
-  <Card title="Capture & Transcription" icon="microphone" href="/doc/how-omi-works/capture-and-transcription">
-    How transcription fits into the rest of Omi
+  <Card title="Capture & Transcription" icon="microphone" href="/doc/how-xiaowo-works/capture-and-transcription">
+    How transcription fits into the rest of 小蜗
   </Card>
 </CardGroup>

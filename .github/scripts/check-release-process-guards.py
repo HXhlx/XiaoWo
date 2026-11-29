@@ -607,13 +607,13 @@ def check_desktop_codemagic_release() -> list[str]:
 
     smoke_index = desktop_workflow_body.find("Smoke signed desktop artifact")
     beta_smoke_index = desktop_workflow_body.find("Smoke signed desktop beta artifact")
-    prepare_beta_index = desktop_workflow_body.find("Prepare Omi Beta identity")
+    prepare_beta_index = desktop_workflow_body.find("Prepare 小蜗 Beta identity")
     notarize_apps_index = desktop_workflow_body.find("Notarize stable and Beta apps concurrently")
     create_dmgs_index = desktop_workflow_body.find("Create stable and Beta DMGs concurrently")
     notarize_dmgs_index = desktop_workflow_body.find("Notarize stable and Beta DMGs concurrently")
     sparkle_index = desktop_workflow_body.find("Create stable and Beta Sparkle archives")
     release_index = desktop_workflow_body.find("Create GitHub release")
-    promotion_index = desktop_workflow_body.find("Promote signed candidate to Omi Beta")
+    promotion_index = desktop_workflow_body.find("Promote signed candidate to 小蜗 Beta")
     if not (
         -1
         < prepare_beta_index

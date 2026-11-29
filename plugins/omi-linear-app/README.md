@@ -1,12 +1,12 @@
-# Linear Integration for Omi
+# Linear Integration for 小蜗
 
-Manage your Linear issues with voice commands through your Omi device. Create issues, track your work, update statuses, and add comments – all hands-free!
+Manage your Linear issues with voice commands through your 小蜗 device. Create issues, track your work, update statuses, and add comments – all hands-free!
 
-![Linear + Omi](https://linear.app/static/apple-touch-icon.png)
+![Linear + 小蜗](https://linear.app/static/apple-touch-icon.png)
 
 ---
 
-## 🚨 OMI APP STORE - COPY THESE URLs
+## 🚨 小蜗 APP STORE - COPY THESE URLs
 
 **Current ngrok URL:** `https://spacious-undiscouragingly-kelle.ngrok-free.dev`
 
@@ -16,9 +16,9 @@ Manage your Linear issues with voice commands through your Omi device. Create is
 |-------|-------|
 | **App Name** | Linear |
 | **Category** | Productivity |
-| **Description** | Manage your Linear issues with voice commands. Create issues, track work, update statuses, and add comments – all hands-free through your Omi device. |
+| **Description** | Manage your Linear issues with voice commands. Create issues, track work, update statuses, and add comments – all hands-free through your 小蜗 device. |
 
-### URLs to Enter in Omi App Store
+### URLs to Enter in 小蜗 App Store
 
 | Field | URL |
 |-------|-----|
@@ -52,7 +52,7 @@ https://spacious-undiscouragingly-kelle.ngrok-free.dev/auth/linear/callback
 
 ## 🚀 Quick Start
 
-1. Install the Linear app from the Omi App Store
+1. Install the Linear app from the 小蜗 App Store
 2. Click "Connect Linear" to authenticate with your workspace
 3. (Optional) Set a default team for issue creation
 4. Start using voice commands!
@@ -76,7 +76,7 @@ https://spacious-undiscouragingly-kelle.ngrok-free.dev/auth/linear/callback
 
 ---
 
-## 📋 Omi App Store Details
+## 📋 小蜗 App Store Details
 
 ### App Information
 
@@ -84,8 +84,8 @@ https://spacious-undiscouragingly-kelle.ngrok-free.dev/auth/linear/callback
 | --------------- | -------------------------------------------------------------------------------------------------- |
 | **App Name**    | Linear                                                                                             |
 | **Category**    | Productivity & Work                                                                                |
-| **Description** | Manage your Linear issues with voice commands. Create issues, track work, update statuses, and add comments – all hands-free through your Omi device. |
-| **Author**      | Omi Community                                                                                      |
+| **Description** | Manage your Linear issues with voice commands. Create issues, track work, update statuses, and add comments – all hands-free through your 小蜗 device. |
+| **Author**      | 小蜗 Community                                                                                      |
 | **Version**     | 1.0.0                                                                                              |
 
 ### Capabilities
@@ -101,13 +101,13 @@ https://spacious-undiscouragingly-kelle.ngrok-free.dev/auth/linear/callback
 | **Setup Completed URL**     | `https://YOUR-APP.up.railway.app/setup/linear`            |
 | **Chat Tools Manifest URL** | `https://YOUR-APP.up.railway.app/.well-known/omi-tools.json` |
 
-> **Important:** Omi automatically appends `?uid=USER_ID` to these URLs. Do NOT include `{uid}` in the URL.
+> **Important:** 小蜗 automatically appends `?uid=USER_ID` to these URLs. Do NOT include `{uid}` in the URL.
 
 ---
 
 ## 🔧 Chat Tools
 
-This app exposes a manifest endpoint at `/.well-known/omi-tools.json` that Omi automatically fetches when the app is created or updated.
+This app exposes a manifest endpoint at `/.well-known/omi-tools.json` that 小蜗 automatically fetches when the app is created or updated.
 
 ### Available Tools
 
@@ -129,7 +129,7 @@ This app exposes a manifest endpoint at `/.well-known/omi-tools.json` that Omi a
 1. Go to [Linear Settings > API](https://linear.app/settings/api)
 2. Click "Create OAuth application"
 3. Fill in the details:
-   - **Application name:** Omi Integration
+   - **Application name:** 小蜗 Integration
    - **Developer name:** Your name
    - **Developer URL:** https://omi.me
    - **Redirect URI:** `https://YOUR-APP.up.railway.app/auth/linear/callback`
@@ -253,9 +253,9 @@ Add your Railway URL as a redirect URI in your Linear OAuth application settings
 https://YOUR-APP.up.railway.app/auth/linear/callback
 ```
 
-### Step 6: Update Omi App Store
+### Step 6: Update 小蜗 App Store
 
-Update your app URLs in the Omi App Store:
+Update your app URLs in the 小蜗 App Store:
 
 | URL Type                    | Value                                                    |
 | --------------------------- | -------------------------------------------------------- |
@@ -349,9 +349,9 @@ MIT License - feel free to modify and distribute.
 
 ## 🤝 Support
 
-For issues or feature requests, please open an issue on GitHub or contact the Omi community.
+For issues or feature requests, please open an issue on GitHub or contact the 小蜗 community.
 
 ---
 
-Made with ❤️ for Omi
+Made with ❤️ for 小蜗
 

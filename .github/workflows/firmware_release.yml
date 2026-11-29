@@ -239,8 +239,8 @@ jobs:
           # CV1 uses MCUboot (not legacy Adafruit secure DFU).
           IS_LEGACY_SECURE_DFU: 'False'
           HOW_TO_FLASH: |
-            To update your device in the Omi app:
-            1. Open the Omi app.
+            To update your device in the 小蜗 app:
+            1. Open the 小蜗 app.
             2. Go to **Settings** > **Device Settings**.
             3. Select **Product Update**.
         run: |

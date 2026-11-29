@@ -1,4 +1,4 @@
-# Omi pCloud backup service
+# 小蜗 pCloud backup service
 
 Completion of the foundation in [#20498](https://github.com/BasedHardware/omi/pull/20498),
 tracking [#20213](https://github.com/BasedHardware/omi/issues/20213). This is not a
@@ -6,7 +6,7 @@ deployment or evidence that the issue is resolved for customers.
 
 ## User flow
 
-Open the integration from your signed-in Omi app, on mobile or desktop. Omi's
+Open the integration from your signed-in 小蜗 app, on mobile or desktop. 小蜗的
 authenticated app-details response supplies a short-lived setup capability.
 The service consumes it once, sets a Secure/HttpOnly session cookie and removes
 the capability from the URL. A bare `?uid=` never grants access.
@@ -31,15 +31,15 @@ every older failed or pending job, so retry stays reachable. Summary/transcript 
 it (`contracts/parity/conversation-summary.md`): an app result, else the overview
 or structured sections, so an empty overview never yields an empty backup.
 
-Audio comes from Omi's canonical saved-audio records by conversation ID, never
+Audio comes from 小蜗的 canonical saved-audio records by conversation ID, never
 from a shared per-user buffer. Original WAV or MP3 parts retain their real
-format. If Omi has not saved audio, has removed it, or playback is not ready,
+format. If 小蜗 has not saved audio, has removed it, or playback is not ready,
 the job reports that limitation; it never calls a truncated or missing file a
 successful audio backup. The maximum audio file is 512 MB; downloads are bounded
 and uploads use streaming multipart. Summary/transcript successes remain saved
 even if the audio portion fails.
 
-Before each provider write, the worker rechecks Omi account/app/conversation
+Before each provider write, the worker rechecks 小蜗 account/app/conversation
 access and the current local consent and connection generation. Uncertain
 authorization stops the operation. Discarded, deleted and locked conversations
 cannot be recovered through an old backup grant.
@@ -64,13 +64,13 @@ Configure these secrets/settings through your deployment's secret manager:
 
 | Variable | Meaning |
 | --- | --- |
-| `OMI_PLUGIN_APP_ID` | Registered Omi app ID |
+| `OMI_PLUGIN_APP_ID` | Registered 小蜗 app ID |
 | `OMI_PLUGIN_SIGNING_KEY` | Per-app random signing secret, at least 32 bytes; matches backend registration |
 | `PCLOUD_CLIENT_ID`, `PCLOUD_CLIENT_SECRET` | pCloud developer-app credentials |
 | `PCLOUD_REDIRECT_URI` | Exact HTTPS URL ending `/auth/pcloud/callback` |
 | `PCLOUD_DB_PATH` | Absolute persistent path, e.g. `/data/pcloud.sqlite3` |
 | `PCLOUD_ENCRYPTION_KEYS` | JSON array of Fernet keys, newest first; no public/default key |
-| `OMI_API_BASE_URL` | Trusted HTTPS Omi API base; defaults to `https://api.omi.me` |
+| `OMI_API_BASE_URL` | Trusted HTTPS 小蜗 API base; defaults to `https://api.omi.me` |
 
 Use a random secret generator and `Fernet.generate_key()` locally; never paste
 secret values into issues, PRs or logs. Configure the pCloud application for the
@@ -80,7 +80,7 @@ console before claiming app-folder-only access. pCloud OAuth tokens currently do
 not expire and have no refresh-token flow; reconnect/revoke rather than inventing
 one. US/EU selection comes from the allowlisted provider callback parameters.
 
-On the Omi backend, provision the server-only `OMI_PLUGIN_TRANSPORT_JSON` mapping
+On the 小蜗 backend, provision the server-only `OMI_PLUGIN_TRANSPORT_JSON` mapping
 from app ID to `{base_url, key}`. `base_url` is the service's exact HTTPS origin;
 `key` matches the plugin signing secret. Never put the key in marketplace metadata,
 query strings, or client configuration. The new registration is intentionally
@@ -99,7 +99,7 @@ logs at the app or proxy, because setup links carry short-lived capabilities.
 Pending payloads (including scoped access tokens) are encrypted with vetted
 Fernet, expire after seven days and are scrubbed by the worker. There are at most
 100 unfinished jobs per account. Five failed attempts stop automatic retries;
-the owner can retry within retention. After expiry use Omi's manual export: a
+the owner can retry within retention. After expiry use 小蜗的 manual export: a
 fresh delivery replaces an expired (or, after reconnecting, canceled) record,
 while active, failed and completed backups still deduplicate.
 Completed jobs clear their content and authorization tokens. Job metadata is
@@ -110,7 +110,7 @@ Nonce consumption and expiry are transactional, including local development.
 Disconnect first stops exports and cancels/scrubs queued payloads. Only a
 confirmed `result=0, auth_deleted=true` response erases the local provider token.
 Failed revocation retains an inactive encrypted token solely for retry and tells
-the user how to revoke access directly in pCloud. Omi does not delete remote
+the user how to revoke access directly in pCloud. 小蜗 does not delete remote
 files or promise retention beyond pCloud's own policies.
 
 Disconnect also rotates a durable per-account authorization epoch, even when no
@@ -128,7 +128,7 @@ Signing-key rotation invalidates outstanding launch/access grants; pause admissi
 and settle/cancel pending jobs before coordinating that separate change.
 
 The provider protocol remains local to this first implementation. The shared
-Omi SDK deliberately owns webhook models only; Dropbox/S3/WebDAV are not claimed
+小蜗 SDK deliberately owns webhook models only; Dropbox/S3/WebDAV are not claimed
 as implementations of this protocol.
 
 ## Verification and release checklist
@@ -142,7 +142,7 @@ runs it in both local and CI lanes. Backend transport/route tests live in
 - [x] Local HTTP/browser smoke and focused backend verification recorded in PR (synthetic provider only).
 - [x] Fresh grants for repeated home and setup-step clicks, signed-query preservation,
   failed-refresh refusal and account/page fences covered by client regressions.
-- [x] Mobile vendor completion probes omit Omi bearer credentials and never log
+- [x] Mobile vendor completion probes omit 小蜗 bearer credentials and never log
   capability-bearing URLs; legacy apps with no endpoint keep optional setup.
 - [ ] Verify setup/retry on the installed mobile and desktop clients with the
   operator-provisioned provider app; helper/unit/browser fixtures do not replace it.

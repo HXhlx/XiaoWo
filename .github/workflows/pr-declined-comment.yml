@@ -41,7 +41,7 @@ jobs:
               "",
               "Your contribution is still valuable to us, and we'd love to see you contribute again in the future! If you'd like feedback on how to improve this PR or want to discuss alternative approaches, please don't hesitate to reach out.",
               "",
-              "Thank you for being part of the Omi community!"
+              "Thank you for being part of the 小蜗 community!"
             ].join("\n");
 
             await github.rest.issues.createComment({

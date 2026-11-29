@@ -1,8 +1,8 @@
-# Open-Meteo Omi App
+# Open-Meteo 小蜗 App
 
-Check current weather, short forecasts, and basic air-quality readings from Omi conversations.
+Check current weather, short forecasts, and basic air-quality readings from 小蜗 conversations.
 
-This is a standalone no-auth Omi app backed by the public Open-Meteo APIs. It does not require environment variables, OAuth, or API keys.
+This is a standalone no-auth 小蜗 app backed by the public Open-Meteo APIs. It does not require environment variables, OAuth, or API keys.
 
 ## Tools
 

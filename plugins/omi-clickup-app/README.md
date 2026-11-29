@@ -1,6 +1,6 @@
-# ClickUp Voice Task Creator for OMI
+# ClickUp Voice Task Creator for 小蜗
 
-Voice-activated ClickUp task creation through OMI. Say trigger phrase + task details → AI creates task automatically.
+Voice-activated ClickUp task creation through 小蜗. Say trigger phrase + task details → AI creates task automatically.
 
 ## Capabilities
 
@@ -10,7 +10,7 @@ Voice-activated ClickUp task creation through OMI. Say trigger phrase + task det
 - **Smart collection**: collects 2-5 segments OR times out after 5s silence
 - **OAuth 2.0** authentication with persistent storage
 - **Mobile-first UI** for settings management
-- **OMI notifications**: instant confirmation when tasks are created
+- **小蜗 notifications**: instant confirmation when tasks are created
 
 ## Trigger & Timeout Mechanism
 
@@ -57,7 +57,7 @@ CLICKUP_SETTINGS_SECRET=your_random_secret
 # OpenAI for AI extraction
 OPENAI_API_KEY=your_openai_key
 
-# OMI API for notifications
+# 小蜗 API for notifications
 OMI_APP_ID=your_omi_app_id
 OMI_APP_SECRET=your_omi_app_secret
 
@@ -99,9 +99,9 @@ git push -u origin main
 # 4. Update OAUTH_REDIRECT_URL to Railway domain
 ```
 
-### 5. Configure OMI App
+### 5. Configure 小蜗 App
 
-In OMI Developer Settings:
+In 小蜗 Developer Settings:
 
 | Field | Value |
 |-------|-------|
@@ -112,7 +112,7 @@ In OMI Developer Settings:
 
 ### 6. Usage
 
-1. Install app in OMI mobile app
+1. Install app in 小蜗 mobile app
 2. Authenticate ClickUp workspace
 3. Set timezone in settings (optional: default list)
 4. Say: "Create ClickUp task fix bug by tomorrow high priority"

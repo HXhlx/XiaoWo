@@ -1,6 +1,6 @@
-# OMI Desktop
+# 小蜗 Desktop
 
-macOS app for OMI — always-on AI companion. Swift/SwiftUI frontend, Python backend.
+小蜗的 macOS 应用 — 常驻 AI 伴侣。Swift/SwiftUI 前端,Python 后端。
 
 ## Structure
 

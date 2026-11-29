@@ -1,6 +1,6 @@
-# Wikipedia Omi App
+# Wikipedia 小蜗 App
 
-Search and read Wikipedia from Omi chat tools. This app is useful for quick background research, definitions, people/place lookups, and random topic discovery without leaving a conversation.
+Search and read Wikipedia from 小蜗 chat tools. This app is useful for quick background research, definitions, people/place lookups, and random topic discovery without leaving a conversation.
 
 ## Features
 
@@ -65,4 +65,4 @@ web: uvicorn main:app --host 0.0.0.0 --port $PORT
 
 ## Notes
 
-Wikimedia asks API clients to send an identifying user agent. This app sets a static Omi integration user agent for all outbound requests.
+Wikimedia asks API clients to send an identifying user agent. This app sets a static 小蜗 integration user agent for all outbound requests.

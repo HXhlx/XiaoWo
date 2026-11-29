@@ -39,7 +39,7 @@ explicit destructive confirmation, then uses `DELETE /v1/users/delete-account`
 with `erase_now: true`; failure leaves the decision visible. Accepted deletion
 uses the same UID-scoped local purge and session cleanup as normal account deletion.
 
-Pause Omi calls the existing capture pause and device-off paths, waits for them,
+Pause 小蜗 calls the existing capture pause and device-off paths, waits for them,
 then exits the deletion flow with confirmation. Sign-in and billing remain intact;
 Continue Deleting proceeds to feedback and typed confirmation.
 

@@ -1,22 +1,23 @@
 <div align="center">
 
-# **omi**
+# **小蜗 (XiaoWo)**
 
-### A 2nd brain you trust more than your 1st
+本项目基于 [omi](https://github.com/BasedHardware/omi)(BasedHardware,MIT)二次开发。
 
-Omi captures your screen and conversations, transcribes in real-time, generates summaries and action items, and gives you an AI chat that remembers everything you've seen and heard. Works on desktop, phone and wearables.
+### 实时聆听与转写,让每一句话都被听见
 
-[![Discord](https://img.shields.io/discord/1192313062041067520?label=Discord&logo=discord&logoColor=white&style=for-the-badge)](http://discord.omi.me)&ensp;
+小蜗 captures your screen and conversations, transcribes in real-time, generates summaries and action items, and gives you an AI chat that remembers everything you've seen and heard. Works on desktop and phone.
+
 [![GitHub Repo stars](https://img.shields.io/github/stars/BasedHardware/Omi?style=for-the-badge)](https://github.com/BasedHardware/Omi)&ensp;
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-[Website](https://omi.me/) · [Developer Docs](https://docs.omi.me/) · [Help Center](https://help.omi.me) · [Discord](http://discord.omi.me)
+[Developer Docs](https://docs.omi.me/) · [Help Center](https://help.omi.me)
 
 </div>
 
-## What is Omi?
+## 小蜗是什么?
 
-Omi is an open-source AI wearable platform: a necklace that captures conversations, apps for phone and desktop, and a backend that turns what you say into memory you can search and chat with. The mobile apps, desktop apps, backend, firmware, and hardware designs are all open source in this repository (MIT); the hosted Omi Cloud service and paid plans are described at [omi.me](https://www.omi.me/).
+小蜗 is an open-source AI assistant platform: apps for phone and desktop that capture conversations and screen context, and a backend that turns what you say into memory you can search and chat with. The mobile apps, desktop apps, and backend are all open source in this repository (MIT); the hosted 小蜗云 service and paid plans (小蜗渠道待定).
 
 ## Quick Start
 
@@ -86,16 +87,6 @@ cd app && bash setup.sh ios    # or: bash setup.sh android
 
 </details>
 
-<p align="center">
-  <a href="https://macos.omi.me"><img src="docs/assets/readme/download-macos-badge.png" alt="Download for macOS" height="50"></a>
-  <a href="https://apps.apple.com/us/app/friend-ai-wearable/id6502156163"><img src="docs/assets/readme/download-appstore-badge.png" alt="Download on the App Store" height="50"></a>
-  <a href="https://play.google.com/store/apps/details?id=com.friend.ios"><img src="docs/assets/readme/download-gplay-badge.png" alt="Get it on Google Play" height="50"></a>
-</p>
-
-<p align="center">
-  <a href="https://app.omi.me">Try in Browser</a>
-</p>
-
 <details>
 <summary>How it works</summary>
 
@@ -104,16 +95,16 @@ cd app && bash setup.sh ios    # or: bash setup.sh android
 ┌─────────────────────────────────────────────────────────┐
 │                      Your Devices                       │
 │                                                         │
-│  ┌──────────┐  ┌──────────────┐  ┌───────────────────┐  │
-│  │ Omi      │  │ macOS App    │  │ Mobile App        │  │
-│  │ Wearable │  │ (Swift/Python) │  │ (Flutter)         │  │
-│  └────┬─────┘  └──────┬───────┘  └────────┬──────────┘  │
-│       │    BLE         │   HTTPS/WS        │             │
-└───────┼────────────────┼───────────────────┼─────────────┘
-        │                │                   │
-        ▼                ▼                   ▼
+│  ┌────────────────┐    ┌───────────────────┐            │
+│  │ macOS App      │    │ Mobile App        │            │
+│  │ (Swift/Python) │    │ (Flutter)         │            │
+│  └───────┬────────┘    └─────────┬─────────┘            │
+│          │   HTTPS/WS            │                      │
+└──────────┼───────────────────────┼──────────────────────┘
+           │                       │
+           ▼                       ▼
 ┌─────────────────────────────────────────────────────────┐
-│                    Omi Backend (Python)                  │
+│                  小蜗 Backend (Python)                  │
 │                                                         │
 │  ┌─────────┐  ┌──────────┐  ┌─────────┐  ┌──────────┐  │
 │  │ Listen  │  │ Pusher   │  │ VAD     │  │ Diarizer │  │
@@ -131,8 +122,6 @@ cd app && bash setup.sh ios    # or: bash setup.sh android
 | **macOS app** | [`desktop/macos/`](desktop/macos/) | Swift, SwiftUI, Python desktop backend |
 | Mobile app | [`app/`](app/) | Flutter (iOS & Android) |
 | Backend API | [`backend/`](backend/) | Python, FastAPI, Firebase |
-| Firmware | [`omi/`](omi/) | nRF, Zephyr, C |
-| Omi Glass | [`omiGlass/`](omiGlass/) | ESP32-S3, C |
 | SDKs | [`sdks/`](sdks/) | Device (Python/Swift/RN + multi-lang protocol) |
 | AI Personas | [`web/personas-open-source/`](web/personas-open-source/) | Next.js |
 
@@ -140,34 +129,18 @@ cd app && bash setup.sh ios    # or: bash setup.sh android
 
 ## Documentation
 
-Everything for builders lives at **[docs.omi.me](https://docs.omi.me)**: apps and webhooks, the Developer API, the MCP server, the CLI, SDKs, hardware, and how Omi works. End-user guides live in the [help center](https://help.omi.me).
+Everything for builders lives at **[docs.omi.me](https://docs.omi.me)**: apps and webhooks, the Developer API, the MCP server, the CLI, SDKs, and how 小蜗 works. End-user guides live in the [help center](https://help.omi.me).
 
-- [What is Omi](https://docs.omi.me/doc/get_started/what-is-omi) · [Choose your path](https://docs.omi.me/doc/get_started/choose-your-path)
+- [小蜗是什么](https://docs.omi.me/doc/get_started/what-is-omi) · [Choose your path](https://docs.omi.me/doc/get_started/choose-your-path)
 - [Developer API](https://docs.omi.me/doc/developer/api/overview) · [API reference](https://docs.omi.me/api-reference/introduction)
 - [Build apps](https://docs.omi.me/doc/developer/apps/Introduction) · [MCP server](https://docs.omi.me/doc/developer/mcp/introduction) · [CLI](https://docs.omi.me/doc/developer/cli/introduction) · [SDKs](https://docs.omi.me/doc/developer/sdk/sdk)
-- [Hardware & firmware](https://docs.omi.me/doc/hardware/OmiConsumer) · [Open hardware files](https://docs.omi.me/doc/hardware/consumer/index)
 - [Developer changelog](https://docs.omi.me/doc/reference/changelog)
-
-## Omi Hardware
-
-![Omi](https://github.com/user-attachments/assets/7a658366-9e02-4057-bde5-a510e1f0217a)
-
-Open-source AI wearables that pair with the mobile app for continuous capture.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/834d3fdb-31b5-4f22-ae35-da3d2b9a8f59" alt="Omi Wearable" width="49%" />
-  <img src="https://github.com/user-attachments/assets/fdad4226-e5ce-4c55-b547-9101edfa3203" alt="Omi Glass" width="49%" />
-</p>
-
-- [Buy Omi](https://www.omi.me/pages/product) · [Buy Omi Glass Dev Kit](https://www.omi.me/glass)
-- [Hardware docs](https://docs.omi.me/doc/hardware/OmiConsumer) · [Open hardware files](https://docs.omi.me/doc/hardware/consumer/index)
-- [Flash firmware](https://docs.omi.me/doc/get_started/Flash_device) · [Integrate your own wearable](https://docs.omi.me/doc/integrations)
 
 ## Contributing
 
 Contributions are welcome: bug reports with reproductions, apps and integrations built on the platform, community ports, and core PRs. Read the [contribution guide](https://docs.omi.me/doc/developer/Contribution) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first; [`PRODUCT.md`](PRODUCT.md) describes the product direction and invariants. Paid, team-posted [bounties](https://docs.omi.me/doc/contribute/bounties) appear on issues labeled "Paid Bounty 💰".
 
-Community: [Discord](http://discord.omi.me) · [Code of Conduct](CODE_OF_CONDUCT.md). User support: [help.omi.me](https://help.omi.me). Business and legal: [team@basedhardware.com](mailto:team@basedhardware.com).
+Community: [Code of Conduct](CODE_OF_CONDUCT.md). User support: [help.omi.me](https://help.omi.me). Business and legal: (小蜗渠道待定).
 
 ## License
 
