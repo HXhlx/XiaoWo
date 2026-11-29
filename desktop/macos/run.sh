@@ -64,12 +64,9 @@ if [ "$SHOW_HELP" = "1" ]; then
     cat <<'USAGE'
 Usage: ./run.sh [options]
 
-Build and run the Omi Desktop dev app with local backend services.
+Build and run the Omi Desktop dev app against a remote backend.
 
 Options (via environment variables):
-  OMI_SKIP_BACKEND=1      Skip starting Python backend (use remote backend via OMI_DESKTOP_API_URL)
-  OMI_SKIP_TUNNEL=1        Skip Cloudflare tunnel (use OMI_DESKTOP_API_URL from .env directly)
-  PORT=10201                Desktop backend port (default: 10201, never use 8080)
   OMI_APP_NAME="Omi Dev"   App name (default: "Omi Dev")
   OMI_SKIP_AUTH_SEED=1     Do not copy auth/onboarding from the auth seed source into named bundles
   OMI_AUTH_DUMP_SOURCE="..."  Auth seed source bundle id (default: com.omi.desktop-dev, with a
@@ -93,20 +90,11 @@ Options (via environment variables):
   OMI_FORCE_CANONICAL_MEMORY_ATLAS=1  Non-production-only local QA override for the canonical atlas rollout gate
   OMI_DESKTOP_LOCAL_PROFILE=1     Local harness profile; localhost endpoints/Auth emulator only
 
-Required files:
-  ../../backend/.env         Environment variables (copy from ../../backend/.env.template)
-  ../../backend/google-credentials.json  GCP service account key
-
 Required tools:
-  xcrun/swift, python3, uv, npm, node, codesign, cloudflared (unless skipped)
-
-Port allocation (avoid 8080 to prevent port conflicts):
-  Backend default: 10201
+  xcrun/swift, python3, npm, node, codesign
 
 Examples:
   ./run.sh                                  # Fast incremental launch after first run
-  OMI_SKIP_BACKEND=1 ./run.sh               # App only (backend running elsewhere)
-  OMI_SKIP_TUNNEL=1 ./run.sh                # No Cloudflare tunnel (use direct URL)
   ./run.sh --yolo                            # Quick start: use dev backend, no local services
   ./run.sh --full                            # Rebuild every packaged dependency
   ./run.sh --fast-only                       # Reuse an eligible installed bundle or fail without packaging
@@ -149,6 +137,13 @@ if [ "$YOLO_MODE" = "1" ]; then
     apply_yolo_env
 fi
 
+# No local Python backend in this repo: every launch targets a remote backend.
+# Default the service URLs (and the dev Firebase key) the same way --yolo does
+# whenever the caller has not pinned them explicitly.
+export OMI_DESKTOP_API_URL="${OMI_DESKTOP_API_URL:-https://desktop-backend-dt5lrfkkoa-uc.a.run.app}"
+export OMI_PYTHON_API_URL="${OMI_PYTHON_API_URL:-https://api.omiapi.com}"
+export FIREBASE_API_KEY="${FIREBASE_API_KEY:-AIzaSyD9dzBdglc7IO9pPDIOvqnCoTis_xKkkC8}"
+
 # Clear system OPENAI_API_KEY so .env takes precedence
 unset OPENAI_API_KEY
 
@@ -163,11 +158,6 @@ source "$SCRIPT_DIR/scripts/fast-dev-bundle.sh"
 source "$SCRIPT_DIR/scripts/desktop-build-identity.sh"
 # shellcheck source=local-profile-env.sh
 source "$SCRIPT_DIR/scripts/local-profile-env.sh"
-
-# Reject an invalid reserved-bundle request before dev-instance creates a
-# scratch directory or the launcher acquires a build lock.
-# shellcheck source=python-desktop-backend-dev.sh
-source "$SCRIPT_DIR/scripts/python-desktop-backend-dev.sh"
 
 # Timing utilities
 SCRIPT_START_TIME=$(date +%s.%N)
@@ -197,8 +187,6 @@ source "$SCRIPT_DIR/scripts/macos-copy-tree.sh"
 # collide. Sets OMI_INSTANCE / RUST_PORT / PYTHON_PORT / AUTOMATION_PORT / OMI_APP_NAME /
 # OMI_DEV_DIR (explicit overrides always win; the primary checkout keeps "Omi Dev" + 10201).
 source "$SCRIPT_DIR/../../scripts/dev-instance.sh"
-BACKEND_PORT="${PORT:-$RUST_PORT}"
-export PORT="$BACKEND_PORT"
 
 # Serialize same-worktree builds only (shared Desktop/.build + build/$APP_NAME.app).
 # Cross-worktree ./run.sh must not block each other. Hold through install/seed/open,
@@ -246,8 +234,8 @@ if should_default_named_bundle_to_dev_backend; then
 fi
 
 # Named QA bundles are remote-dev by default. Apply this before any launch
-# preparation so they do not start a local backend or tunnel, and reapply it
-# after sourcing backend/.env below so repository-local defaults cannot
+# preparation so they never pick up machine-local defaults, and reapply it
+# after the service-URL defaults are applied so repository-local values cannot
 # silently retarget a QA bundle. Explicit launch environment values above opt
 # out and remain authoritative.
 if [ "$NAMED_BUNDLE_DEFAULT_DEV_BACKEND" = true ]; then
@@ -255,14 +243,8 @@ if [ "$NAMED_BUNDLE_DEFAULT_DEV_BACKEND" = true ]; then
     apply_yolo_env
 fi
 
-# A detached launch is safe only when another service owns the backend. It is
-# intended for the remote-dev and local-harness fast lanes; a run.sh-owned
-# backend must remain attached so its lifecycle and logs stay scoped here.
-if [ "$NO_WAIT" = "1" ] \
-    && { [ "${OMI_SKIP_BACKEND:-0}" != "1" ] || [ "${OMI_SKIP_TUNNEL:-0}" != "1" ]; }; then
-    echo "ERROR: --no-wait requires OMI_SKIP_BACKEND=1 and OMI_SKIP_TUNNEL=1 (use --yolo or the local harness)." >&2
-    exit 2
-fi
+# A detached launch is always safe: this launcher owns no services (remote
+# backend, no tunnel), so --no-wait can never strand a run.sh-owned process.
 
 BUILD_DIR="build"
 APP_BUNDLE="$BUILD_DIR/$APP_NAME.app"
@@ -333,14 +315,8 @@ if [ "${OMI_ENABLE_LOCAL_AUTOMATION:-0}" = "1" ]; then
     AUTOMATION_ARGS=(--automation-bridge "${AUTOMATION_ARGS[@]}")
 fi
 
-# Backend configuration
-BACKEND_DIR="$(cd "$SCRIPT_DIR/../../backend" && pwd)"
-BACKEND_PID=""
-BACKEND_REUSED_PID=""
-BACKEND_PIDFILE="$OMI_DEV_DIR/python-desktop-backend.pid"
-BACKEND_METADATA="$OMI_DEV_DIR/python-desktop-backend.meta"
-TUNNEL_PID=""
-TUNNEL_URL="${TUNNEL_URL:-}"
+# Backend service URLs come from the caller environment or the dev defaults
+# applied right after argument parsing (remote-only repo: no local backend).
 AUTH_CACHE=""
 
 # Cleanup function to stop backend, auth, and tunnel on exit
@@ -351,14 +327,6 @@ cleanup() {
     omi_run_sh_release_build_lock
     if [ -n "$AUTH_CACHE" ]; then
         rm -f "$AUTH_CACHE"
-    fi
-    if [ -n "$TUNNEL_PID" ] && kill -0 "$TUNNEL_PID" 2>/dev/null; then
-        echo "Stopping tunnel (PID: $TUNNEL_PID)..."
-        kill "$TUNNEL_PID" 2>/dev/null || true
-    fi
-    if [ -n "$BACKEND_PID" ] && kill -0 "$BACKEND_PID" 2>/dev/null; then
-        echo "Stopping backend (PID: $BACKEND_PID)..."
-        kill "$BACKEND_PID" 2>/dev/null || true
     fi
 }
 trap cleanup EXIT
@@ -657,8 +625,7 @@ fast_bundle_fingerprint() {
         "desktop-api-url=$desktop_api_fingerprint" \
         "python-api-url=$python_api_fingerprint" \
         "auth-api-url=$auth_api_fingerprint" \
-        "env-stage=${OMI_ENV_STAGE:-}" \
-        "backend-port=$BACKEND_PORT"
+        "env-stage=${OMI_ENV_STAGE:-}"
 }
 
 fast_bundle_profile_root() {
@@ -706,12 +673,6 @@ fail_fast_only() {
 # clearing a build directory, starting a tunnel, or starting a backend. This
 # makes an ineligible fast launch safe to probe repeatedly.
 prepare_fast_only_configuration() {
-    if [ "$LOCAL_PROFILE" = false ] && [ -f "$BACKEND_DIR/.env" ]; then
-        set -a
-        # shellcheck disable=SC1090
-        source "$BACKEND_DIR/.env"
-        set +a
-    fi
     if [ "$YOLO_MODE" = "1" ] || [ "$NAMED_BUNDLE_DEFAULT_DEV_BACKEND" = true ]; then
         apply_yolo_env
     fi
@@ -878,15 +839,8 @@ sign_app_bundle() {
 
 update_app_desktop_api_url() {
     local env_file="$1"
-    # An explicit environment or .env endpoint is authoritative over a tunnel.
-    # Tunnels are a local-dev fallback only.
-    if [ -n "${OMI_DESKTOP_API_URL:-}" ]; then
-        EFFECTIVE_API_URL="$OMI_DESKTOP_API_URL"
-    elif [ -n "$TUNNEL_URL" ]; then
-        EFFECTIVE_API_URL="$TUNNEL_URL"
-    else
-        EFFECTIVE_API_URL="http://localhost:$BACKEND_PORT"
-    fi
+    # The caller-supplied (or dev-defaulted) endpoint is authoritative.
+    EFFECTIVE_API_URL="${OMI_DESKTOP_API_URL:?not set}"
 
     if grep -q "^OMI_DESKTOP_API_URL=" "$env_file"; then
         sed -i '' "s|^OMI_DESKTOP_API_URL=.*|OMI_DESKTOP_API_URL=$EFFECTIVE_API_URL|" "$env_file"
@@ -941,22 +895,6 @@ rewrite_bundled_dylib_load_path() {
 step "Killing existing instances..."
 # Only kill the dev app — never touch Omi Beta (production)
 pkill -f "$APP_NAME.app" 2>/dev/null || true
-# Note: don't pkill cloudflared here — other agents may have tunnels running on this machine
-# Keep an owned local Python backend alive until a replacement has started. The
-# backend startup path refreshes Firebase keys before it binds, so restarting it
-# for a Swift-only edit adds network-dependent delay and makes a compiler error
-# take down an otherwise healthy development server.
-if [ -n "${OMI_HARNESS_INSTANCE:-}" ]; then
-    substep "Keeping harness desktop-backend (OMI_HARNESS_INSTANCE=${OMI_HARNESS_INSTANCE})"
-elif omi_python_desktop_backend_pid_is_alive "$BACKEND_PIDFILE"; then
-    OLD_BACKEND_PID="$(omi_python_desktop_backend_read_pid "$BACKEND_PIDFILE")"
-    substep "Deferring recorded backend verification until a candidate is ready (PID: $OLD_BACKEND_PID, port $BACKEND_PORT)"
-else
-    if [ -f "$BACKEND_PIDFILE" ] || [ -f "$BACKEND_METADATA" ]; then
-        substep "Removing stale owned backend metadata"
-        rm -f "$BACKEND_PIDFILE" "$BACKEND_METADATA"
-    fi
-fi
 sleep 0.5  # Let cfprefsd flush after process death
 
 # Each non-production app writes to its own bundle-and-launch log path. Never clear a
@@ -998,204 +936,6 @@ else
     else
         substep "Skipping stale clone scan (set OMI_SCAN_STALE_BUNDLES=1 to enable)"
     fi
-fi
-
-if [ -n "${OMI_DESKTOP_API_URL:-}" ]; then
-    substep "Skipping tunnel (explicit OMI_DESKTOP_API_URL)"
-elif [ "${OMI_SKIP_TUNNEL:-0}" != "1" ]; then
-    step "Starting Cloudflare quick tunnel..."
-    if command -v cloudflared >/dev/null 2>&1; then
-        TUNNEL_LOG=$(mktemp /tmp/cloudflared-XXXXXX.log)
-        cloudflared tunnel --url http://localhost:${BACKEND_PORT:-8080} > "$TUNNEL_LOG" 2>&1 &
-        TUNNEL_PID=$!
-        for i in {1..20}; do
-            TUNNEL_URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' "$TUNNEL_LOG" 2>/dev/null | head -1)
-            if [ -n "$TUNNEL_URL" ]; then break; fi
-            sleep 0.5
-        done
-        if [ -n "$TUNNEL_URL" ]; then
-            rm -f "$TUNNEL_LOG"
-            substep "Tunnel URL: $TUNNEL_URL"
-        else
-            substep "Warning: Could not capture tunnel URL (see $TUNNEL_LOG for details)"
-        fi
-    else
-        substep "cloudflared not found — skipping tunnel (set OMI_DESKTOP_API_URL in .env instead)"
-    fi
-else
-    substep "Skipping tunnel (OMI_SKIP_TUNNEL=1)"
-fi
-
-# ─── Load .env and credentials ─────────────────────────────────────────
-cd "$BACKEND_DIR"
-
-if [ "$LOCAL_PROFILE" = true ]; then
-    substep "Omi Dev local harness: skipping backend/.env copy/source and google-credentials bootstrap"
-else
-if [ ! -f ".env" ] && [ "$YOLO_MODE" != "1" ] && [ "$NAMED_BUNDLE_DEFAULT_DEV_BACKEND" != true ] \
-    && { [ "${OMI_SKIP_BACKEND:-0}" != "1" ] || [ -z "${OMI_DESKTOP_API_URL:-}" ]; }; then
-    echo ""
-    echo "=== First-time setup ==="
-    echo "No .env file found at $BACKEND_DIR/.env"
-    echo ""
-    echo "Quick start:"
-    echo "  1. cp .env.template .env"
-    echo "  2. Fill in required values (see comments in .env.example)"
-    echo "  3. Place google-credentials.json in $BACKEND_DIR/"
-    echo "     (GCP service account key with Firestore + Firebase Auth access)"
-    echo ""
-    echo "Minimal .env for local dev:"
-    echo "  PORT=10201"
-    echo "  FIREBASE_PROJECT_ID=based-hardware-dev"
-    echo "  FIREBASE_API_KEY=<from GCP console>"
-    echo "  GOOGLE_APPLICATION_CREDENTIALS=./google-credentials.json"
-    echo ""
-    echo "Or skip the backend entirely:"
-    echo "  OMI_SKIP_BACKEND=1 ./run.sh"
-    echo "  (set OMI_DESKTOP_API_URL and OMI_PYTHON_API_URL in .env.app to point to remote backends)"
-    echo ""
-    echo "Or just use the development backend (no setup needed):"
-    echo "  ./run.sh --yolo"
-    echo "==========================="
-    exit 1
-fi
-
-# Read environment from .env (skip if missing — yolo mode doesn't need it)
-if [ -f "$BACKEND_DIR/.env" ]; then
-    set -a; source "$BACKEND_DIR/.env"; set +a
-fi
-if [ "$YOLO_MODE" = "1" ] || [ "$NAMED_BUNDLE_DEFAULT_DEV_BACKEND" = true ]; then
-    apply_yolo_env
-fi
-
-# A checked-in/local `.env` commonly contains PORT=10201. The worktree-derived
-# selection above remains authoritative so the child process, probes, and
-# ownership metadata all use the same isolated port.
-export PORT="$BACKEND_PORT"
-
-# Validate credentials (needed for both backend and auth)
-CREDS_PATH="$BACKEND_DIR/google-credentials.json"
-if [ "${OMI_SKIP_BACKEND:-0}" != "1" ] && [ ! -f "$CREDS_PATH" ]; then
-    echo "ERROR: Missing credentials file: $CREDS_PATH"
-    echo ""
-    echo "  Option A: Place your GCP service account key here:"
-    echo "    cp /path/to/google-credentials.json $CREDS_PATH"
-    echo ""
-    echo "  Option B: Skip the local backend and use a remote one:"
-    echo "    OMI_SKIP_BACKEND=1 ./run.sh"
-    exit 1
-fi
-if [ -f "$CREDS_PATH" ]; then
-    export GOOGLE_APPLICATION_CREDENTIALS="$CREDS_PATH"
-fi
-fi # end non-local profile .env/credential bootstrap
-
-# Validate FIREBASE_PROJECT_ID (required unless yolo mode — no local backend)
-if [ -z "$FIREBASE_PROJECT_ID" ] && [ "${OMI_SKIP_BACKEND:-0}" != "1" ]; then
-    echo "ERROR: FIREBASE_PROJECT_ID is not set."
-    echo ""
-    echo "  Add to $BACKEND_DIR/.env:"
-    echo "    FIREBASE_PROJECT_ID=based-hardware       # prod Firestore"
-    echo "    FIREBASE_PROJECT_ID=based-hardware-dev   # dev Firestore"
-    exit 1
-fi
-if [ -n "$FIREBASE_AUTH_PROJECT_ID" ]; then
-    substep "Auth project: tokens validated against $FIREBASE_AUTH_PROJECT_ID, Firestore on $FIREBASE_PROJECT_ID"
-fi
-substep "Firebase project: $FIREBASE_PROJECT_ID | Backend port: $BACKEND_PORT"
-cd - > /dev/null
-
-# ─── Start Python backend ─────────────────────────────────────────────
-if [ "${OMI_SKIP_BACKEND:-0}" != "1" ]; then
-    cd "$BACKEND_DIR"
-    PYTHON_BACKEND_BINARY="$(omi_python_desktop_backend_binary "$BACKEND_DIR")"
-    OLD_BACKEND_PID=""
-    if omi_python_desktop_backend_pid_is_alive "$BACKEND_PIDFILE"; then
-        OLD_BACKEND_PID="$(omi_python_desktop_backend_read_pid "$BACKEND_PIDFILE")"
-        # A pidfile alone is never authority to signal a process: PIDs can be
-        # reused after a crash. Require the recorded process-start identity
-        # before a later replacement may stop it. This intentionally does not
-        # require the requested profile/configuration to match: a known-owned
-        # debug process must be safely replaceable by an explicit release run.
-        if ! omi_python_desktop_backend_pid_matches_metadata "$BACKEND_METADATA" "$OLD_BACKEND_PID"; then
-            substep "Ignoring unverified Python backend pidfile (PID: $OLD_BACKEND_PID)"
-            rm -f "$BACKEND_PIDFILE" "$BACKEND_METADATA"
-            OLD_BACKEND_PID=""
-        fi
-    fi
-
-    # The local harness already owns an isolated debug backend. Do not compete
-    # for its port or replace its process from the app launcher.
-    if [ -n "${OMI_HARNESS_INSTANCE:-}" ]; then
-        substep "Reusing harness desktop-backend (instance $OMI_HARNESS_INSTANCE)"
-    elif [ -n "$OLD_BACKEND_PID" ] \
-        && omi_python_desktop_backend_metadata_matches "$BACKEND_METADATA" "$BACKEND_PORT" \
-        && ! omi_python_desktop_backend_sources_are_stale "$BACKEND_DIR" "$BACKEND_PIDFILE" \
-        && ! omi_python_desktop_backend_config_is_newer "$BACKEND_DIR" "$BACKEND_PIDFILE" \
-        && omi_python_desktop_backend_pid_listens_on_port "$OLD_BACKEND_PID" "$BACKEND_PORT" \
-        && omi_python_desktop_backend_health_check "$BACKEND_PORT"; then
-        BACKEND_REUSED_PID="$OLD_BACKEND_PID"
-        substep "Reusing healthy Python backend (PID: $BACKEND_REUSED_PID, port $BACKEND_PORT)"
-    else
-        if [ ! -x "$PYTHON_BACKEND_BINARY" ]; then
-            echo "ERROR: Python backend dependencies are not synced. Run: (cd backend && ./scripts/sync-python-deps.sh)" >&2
-            exit 1
-        fi
-
-        if [ -n "$OLD_BACKEND_PID" ]; then
-            substep "Replacing owned Python backend (PID: $OLD_BACKEND_PID)"
-            omi_python_desktop_backend_stop_owned "$BACKEND_PIDFILE" "$BACKEND_METADATA"
-        fi
-
-        # Fail loud (don't clobber) if our derived port is held by a different
-        # worktree. The pidfile only grants ownership over the process above.
-        PORT_HOLDER="$(lsof -ti tcp:"$BACKEND_PORT" -sTCP:LISTEN 2>/dev/null | head -1)"
-        if [ -n "$PORT_HOLDER" ]; then
-            echo "ERROR: backend port $BACKEND_PORT (instance '$OMI_INSTANCE') is already in use by pid $PORT_HOLDER:"
-            echo "  $(ps -o command= -p "$PORT_HOLDER" 2>/dev/null)"
-            echo "  Another worktree probably owns it. Stop that process, or run with PORT=<free> / OMI_INSTANCE=<name>."
-            exit 1
-        fi
-
-        # Backend stdout is part of launch diagnostics, but must never share a
-        # file with a Swift named bundle or another QA run.
-        SAFE_BUNDLE_ID="$(printf '%s' "$BUNDLE_ID" | tr -c 'A-Za-z0-9._-' '-')"
-        BACKEND_LOG_DIR="$(mktemp -d "${TMPDIR:-/tmp}/omi-${SAFE_BUNDLE_ID}-backend.XXXXXX")"
-        chmod 700 "$BACKEND_LOG_DIR"
-        BACKEND_LOG_FILE="$BACKEND_LOG_DIR/backend.log"
-
-        step "Starting Python backend..."
-        "$PYTHON_BACKEND_BINARY" desktop_backend:app --host 127.0.0.1 --port "$BACKEND_PORT" >>"$BACKEND_LOG_FILE" 2>&1 &
-        BACKEND_PID=$!
-        printf '%s\n' "$BACKEND_PID" > "$BACKEND_PIDFILE"
-        substep "Backend log: $BACKEND_LOG_FILE"
-
-        step "Waiting for backend to start..."
-        BACKEND_READY=0
-        for i in {1..30}; do
-            if omi_python_desktop_backend_health_check "$BACKEND_PORT"; then
-                BACKEND_READY=1
-                substep "Backend is ready!"
-                break
-            fi
-            if ! kill -0 "$BACKEND_PID" 2>/dev/null; then
-                echo "ERROR: Backend failed to start. Check $BACKEND_DIR/.env and credentials."
-                omi_python_desktop_backend_stop_owned "$BACKEND_PIDFILE" "$BACKEND_METADATA"
-                exit 1
-            fi
-            sleep 0.5
-        done
-        if [ "$BACKEND_READY" != "1" ]; then
-            echo "ERROR: Backend did not become healthy on port $BACKEND_PORT. Check $BACKEND_LOG_FILE" >&2
-            omi_python_desktop_backend_stop_owned "$BACKEND_PIDFILE" "$BACKEND_METADATA"
-            exit 1
-        fi
-        omi_python_desktop_backend_write_metadata \
-            "$BACKEND_METADATA" "$BACKEND_PORT" "$BACKEND_PID"
-    fi
-    cd - > /dev/null
-else
-    substep "Skipping backend (OMI_SKIP_BACKEND=1) — using OMI_DESKTOP_API_URL"
 fi
 
 # Wait only for SwiftPM instances building THIS checkout. Parallel worktrees
@@ -1449,12 +1189,9 @@ else
     touch "$APP_BUNDLE/Contents/Resources/.env"
 fi
 update_app_desktop_api_url "$APP_BUNDLE/Contents/Resources/.env"
-# Bootstrap FIREBASE_API_KEY — check env var first (yolo mode), then backend .env
+# Bootstrap FIREBASE_API_KEY from the caller environment (yolo sets it).
 if ! grep -q "^FIREBASE_API_KEY=" "$APP_BUNDLE/Contents/Resources/.env"; then
     FIREBASE_KEY="${FIREBASE_API_KEY:-}"
-    if [ -z "$FIREBASE_KEY" ] && [ -f "$BACKEND_DIR/.env" ]; then
-        FIREBASE_KEY=$(grep "^FIREBASE_API_KEY=" "$BACKEND_DIR/.env" | head -1 | cut -d= -f2-)
-    fi
     if [ -n "$FIREBASE_KEY" ]; then
         echo "FIREBASE_API_KEY=$FIREBASE_KEY" >> "$APP_BUNDLE/Contents/Resources/.env"
         substep "Bootstrapped FIREBASE_API_KEY"
@@ -1464,9 +1201,6 @@ fi
 # Do NOT fall back to OMI_DESKTOP_API_URL — that is the Python desktop backend, which does not serve these routes.
 # If the caller set OMI_PYTHON_API_URL (for example --yolo), it must override copied .env values.
 PYTHON_API_URL="${OMI_PYTHON_API_URL:-}"
-if [ -z "$PYTHON_API_URL" ] && [ -f "$BACKEND_DIR/.env" ]; then
-    PYTHON_API_URL=$(grep "^OMI_PYTHON_API_URL=" "$BACKEND_DIR/.env" | head -1 | cut -d= -f2-)
-fi
 if [ -z "$PYTHON_API_URL" ]; then
     PYTHON_API_URL="https://api.omi.me"
     substep "OMI_PYTHON_API_URL not set — defaulting to production: $PYTHON_API_URL"
@@ -1671,21 +1405,7 @@ NOW=$(date +%s.%N)
 TOTAL_TIME=$(echo "$NOW - $SCRIPT_START_TIME" | bc)
 printf "  └─ done (%.2fs)\n" "$(echo "$NOW - $STEP_START_TIME" | bc)"
 echo ""
-echo "=== Services Running (total: ${TOTAL_TIME%.*}s) ==="
-if [ -n "$BACKEND_PID" ]; then
-    echo "Backend:  http://localhost:$BACKEND_PORT (PID: $BACKEND_PID)"
-elif [ -n "$BACKEND_REUSED_PID" ]; then
-    echo "Backend:  http://localhost:$BACKEND_PORT (reused PID: $BACKEND_REUSED_PID)"
-elif [ -n "${OMI_HARNESS_INSTANCE:-}" ] && [ "${OMI_SKIP_BACKEND:-0}" != "1" ]; then
-    echo "Backend:  http://localhost:$BACKEND_PORT (reused harness instance: $OMI_HARNESS_INSTANCE)"
-else
-    echo "Backend:  skipped (OMI_SKIP_BACKEND=1)"
-fi
-if [ -n "$TUNNEL_PID" ]; then
-    echo "Tunnel:   $TUNNEL_URL (PID: $TUNNEL_PID)"
-else
-    echo "Tunnel:   skipped"
-fi
+echo "=== Launch Summary (total: ${TOTAL_TIME%.*}s) ==="
 echo "App:      $APP_PATH"
 echo "API URL:  $EFFECTIVE_API_URL"
 if [ "${#AUTOMATION_ARGS[@]}" -gt 0 ]; then
@@ -1775,10 +1495,5 @@ if [ "$NO_WAIT" = "1" ]; then
 fi
 
 # Keep script running until Ctrl+C
-echo "Press Ctrl+C to stop all services..."
-if [ -n "$BACKEND_PID" ]; then
-    wait "$BACKEND_PID"
-else
-    # No backend — just wait for user to Ctrl+C
-    while true; do sleep 60; done
-fi
+echo "Press Ctrl+C to stop..."
+while true; do sleep 60; done
