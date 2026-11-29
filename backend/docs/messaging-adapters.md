@@ -114,7 +114,7 @@ reconciliation.
 Inbound media references are encrypted in the inbox and downloaded only after linking,
 entitlement admission and lease acquisition. Telegram fetches through `getFile`; Linq
 accepts only HTTPS `cdn.linqapp.com`. Redirects and credentials in URLs fail. Files are
-bounded at 20 MB. Voice bytes enter Omi's existing prerecorded STT before the turn.
+bounded at 20 MB. Voice bytes enter 小蜗's existing prerecorded STT before the turn.
 Photos/documents enter `FileChatTool.upload` and the existing per-user chat file collection;
 file IDs join the channel session so `search_files_tool` can find them.
 Videos (including Telegram video notes) are read as stills plus speech, in parallel
@@ -207,7 +207,7 @@ local inverse receipts. A memory content check can race a separate mutation befo
 service entry; full conditional memory inverse admission remains a rollout risk.
 
 Dated reminders use the same `create_action_item_tool` and existing reminder data/push
-path as Omi chat. Delivery is through Omi's reminder system, not an unsolicited Telegram
+path as 小蜗 chat. Delivery is through 小蜗's reminder system, not an unsolicited Telegram
 message (this rollout permits replies only). The channel skill explains that limit;
 a Telegram-only delivery request must get an explicit limitation, not a promise.
 
@@ -303,7 +303,7 @@ model to pick a new future time. Shaped evidence
 includes a server-verified request clock in the user's timezone. Relative reminders
 use `create_action_item_tool(due_in_minutes=N)`, which computes `due_at` from that
 original time. A reminder is an action item, not a separate scheduled-message object.
-Future confirmations state phone delivery through Omi's silent FCM/local-notification
+Future confirmations state phone delivery through 小蜗's silent FCM/local-notification
 path. If backlog makes the original time past, save that due time, report the missed
 time, and do not reschedule it or claim a phone notification was scheduled.
 `omi_initiated` remains denied: no later Telegram reminder message is sent.

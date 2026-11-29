@@ -31,7 +31,7 @@
 * [`conversations_markdown.md`](conversations_markdown.md) — export conversations to structured Markdown notes for Obsidian & Notion.
 * [`conversations_html.md`](conversations_html.md) — build a self-contained HTML
   report of conversations: one section per day, printable, no scripts.
-* [`conversations_markdown.pt.md`](conversations_markdown.pt.md) — exportar conversas do Omi para Markdown (Portuguese recipe).
+* [`conversations_markdown.pt.md`](conversations_markdown.pt.md) — exportar conversas do 小蜗 para Markdown (Portuguese recipe).
 * [`conversations_csv.md`](conversations_csv.md) — convert a conversation-list
   JSON export to CSV for spreadsheets.
 * [`conversations_csv.es.md`](conversations_csv.es.md) — convertir una
@@ -56,7 +56,7 @@
 * [`action_items_opml.md`](action_items_opml.md) — convert an action-item JSON export to OPML 2.0 for OmniFocus, Workflowy, and Logseq.
 * [`goals_markdown.md`](goals_markdown.md) — export goals and milestones to structured
   Markdown checklist trees for Obsidian & Notion.
-* [`memories_markdown.pt.md`](memories_markdown.pt.md) — exportar memórias e conhecimento do Omi para Markdown (Portuguese recipe).
+* [`memories_markdown.pt.md`](memories_markdown.pt.md) — exportar memórias e conhecimento do 小蜗 para Markdown (Portuguese recipe).
 * [`quickstart.th.md`](quickstart.th.md) — คู่มือเริ่มต้นใช้งาน omi-cli
   ฉบับภาษาไทย (Thai Quickstart).
 * [`quickstart.ja.md`](quickstart.ja.md) — 日本語クイックスタートガイド (Japanese Quickstart).

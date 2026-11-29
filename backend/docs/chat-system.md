@@ -1,12 +1,12 @@
 ---
 title: "Chat System Architecture"
 icon: "comments"
-description: "A comprehensive technical deep dive into how Omi's intelligent chat system processes questions, routes them through LangGraph, calls tools, and generates contextual responses."
+description: "A comprehensive technical deep dive into how 小蜗's intelligent chat system processes questions, routes them through LangGraph, calls tools, and generates contextual responses."
 ---
 
 ## Overview
 
-Omi's chat system is a sophisticated **agentic AI pipeline** that enables users to have intelligent conversations about their recorded memories, calendar events, health data, and more. This document provides a complete technical understanding of how questions flow through the system.
+小蜗's chat system is a sophisticated **agentic AI pipeline** that enables users to have intelligent conversations about their recorded memories, calendar events, health data, and more. This document provides a complete technical understanding of how questions flow through the system.
 
 <CardGroup cols={3}>
   <Card title="Classifies" icon="filter">
@@ -558,7 +558,7 @@ Verification checklist:
   <Card title="Storing Conversations" icon="database" href="./storing-conversations.md">
     How conversations and memories are stored
   </Card>
-  <Card title="Backend Deep Dive" icon="server" href="/doc/how-omi-works/architecture">
+  <Card title="Backend Deep Dive" icon="server" href="/doc/how-xiaowo-works/architecture">
     General backend architecture overview
   </Card>
   <Card title="Real-time Transcription" icon="microphone" href="./transcription.md">

@@ -1,6 +1,6 @@
-# Twitter/X Omi Integration
+# Twitter/X 小蜗 Integration
 
-Post tweets and manage your Twitter/X account through Omi chat.
+Post tweets and manage your Twitter/X account through 小蜗 chat.
 
 ## Features
 
@@ -53,9 +53,9 @@ After deployment, update your Twitter app's callback URL:
 https://your-app.up.railway.app/auth/twitter/callback
 ```
 
-## Omi App Configuration
+## 小蜗 App Configuration
 
-When creating/updating the Omi app, use these URLs:
+When creating/updating the 小蜗 app, use these URLs:
 
 | Field | Value |
 |-------|-------|

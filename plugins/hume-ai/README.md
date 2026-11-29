@@ -1,23 +1,23 @@
-# 🎭 Omi Audio Emotion Analysis with Real-time Notifications
+# 🎭 小蜗 Audio Emotion Analysis with Real-time Notifications
 
-A Python FastAPI service that receives real-time audio from Omi devices, analyzes emotions using Hume AI, sends automatic notifications, and provides a beautiful dashboard with emotion statistics.
+A Python FastAPI service that receives real-time audio from the 小蜗 app, analyzes emotions using Hume AI, sends automatic notifications, and provides a beautiful dashboard with emotion statistics.
 
 ## 📸 Screenshots
 
 ### Dashboard
 ![Rizz Meter Dashboard](./image/rizzmeter.png)
 
-### Omi Mobile App Notification
-<img src="./image/omi phone ss.png" alt="Omi Phone Notification" width="300"/>
+### 小蜗 Mobile App Notification
+<img src="./image/omi phone ss.png" alt="小蜗 Phone Notification" width="300"/>
 
 ### App Setup Video
 [📹 Watch Setup Tutorial](./video/rizz-omi-setup.mov)
 
 ## ✨ Features
 
-- 🎤 **Real-time Audio Streaming** from Omi devices
+- 🎤 **Real-time Audio Streaming** from the 小蜗 app
 - 🧠 **Emotion Analysis** using [Hume AI's Speech Prosody Model](https://www.hume.ai/products/speech-prosody-model) & Language models
-- 📱 **Automatic Notifications** via Omi app when emotions are detected
+- 📱 **Automatic Notifications** via 小蜗 app when emotions are detected
 - 📊 **Live Dashboard** with emotion statistics and percentages
 - ⚙️ **Configurable Thresholds** for emotion detection
 - 📈 **Emotion Tracking** with cumulative counts and visualizations
@@ -38,8 +38,8 @@ Choose your deployment method:
    - Create an API key from your dashboard
    - Copy your key
 
-2. **Omi Integration** (Required for Notifications)
-   - Open **Omi mobile app**
+2. **小蜗 Integration** (Required for Notifications)
+   - Open **小蜗 mobile app**
    - Go to **Apps** → **Create App**
    - Select **External Integration** → **Notifications**
    - Name it "Emotion AI Notifier"
@@ -61,11 +61,11 @@ Choose your deployment method:
 4. Click "Create Web Service"
 5. Wait for deployment to complete (~5 minutes)
 
-**Step 3: Configure Omi App**
+**Step 3: Configure 小蜗 App**
 
 **Part A: Enable Audio Streaming**
 
-1. Open **Omi mobile app**
+1. Open **小蜗 mobile app**
 2. Go to **Settings** → **Developer Mode**
 3. Toggle **Developer Mode** ON
 4. Scroll down to **"Realtime Audio Bytes"**
@@ -77,9 +77,9 @@ Choose your deployment method:
 7. Set **"Every x seconds"** to `5`
 8. Click **Save**
 
-**Part B: Create Omi App for Notifications**
+**Part B: Create 小蜗 App for Notifications**
 
-1. In Omi app, go to **Apps** tab
+1. In 小蜗 app, go to **Apps** tab
 2. Click **Create App** (+ button)
 3. Select **External Integration**
 4. Configure the app:
@@ -117,9 +117,9 @@ Choose your deployment method:
 **Step 4: Verify It's Working**
 
 1. Open your dashboard: `https://your-app-name.onrender.com`
-2. Speak into your Omi device
+2. Speak into the 小蜗 app
 3. Check the dashboard for emotion statistics
-4. You should receive notifications in the Omi app!
+4. You should receive notifications in the 小蜗 app!
 
 ---
 
@@ -169,7 +169,7 @@ python main.py
 
 Server will start at `http://localhost:8080`
 
-**Step 4: Expose with ngrok (for Omi device to connect)**
+**Step 4: Expose with ngrok (for 小蜗 app to connect)**
 
 ```bash
 # In a new terminal
@@ -178,9 +178,9 @@ ngrok http 8080
 # Copy the ngrok URL (e.g., https://abc123.ngrok.io)
 ```
 
-**Step 5: Configure Omi App**
+**Step 5: Configure 小蜗 App**
 
-1. Open **Omi mobile app**
+1. Open **小蜗 mobile app**
 2. Go to **Settings** → **Developer Mode**
 3. Under **"Realtime audio bytes"**, enter:
    ```
@@ -191,7 +191,7 @@ ngrok http 8080
 **Step 6: Test It**
 
 1. Open `http://localhost:8080` in your browser
-2. Speak into your Omi device
+2. Speak into the 小蜗 app
 3. Watch the dashboard update in real-time!
 
 ---
@@ -214,14 +214,14 @@ docker run -d -p 8080:8080 \
 docker logs -f omi-emotion
 ```
 
-Then configure Omi app to point to your Docker host's URL.
+Then configure 小蜗 app to point to your Docker host's URL.
 
 ## 🎯 How It Works
 
 This plugin uses [Hume AI's Speech Prosody Model](https://www.hume.ai/products/speech-prosody-model) to analyze vocal tone and emotion from audio recordings.
 
 ```
-User speaks → Omi records → Sends to your server
+User speaks → 小蜗 records → Sends to your server
                                ↓
             Analyze with Hume AI Speech Prosody
                                ↓
@@ -351,7 +351,7 @@ Access at: `https://your-app.onrender.com/`
 
 ### What You'll See:
 
-- ✅ **Configuration Status** - Hume AI & Omi setup
+- ✅ **Configuration Status** - Hume AI & 小蜗 setup
 - 📈 **Request Statistics** - Total, successful, failed analyses
 - 🕒 **Last Activity** - Most recent request with emotions
 - 🎭 **Emotion Statistics** - Cumulative counts and percentages with visual bars
@@ -361,11 +361,11 @@ Access at: `https://your-app.onrender.com/`
 ### Example Dashboard View:
 
 ```
-🎤 Omi Audio Streaming Service ONLINE
+🎤 小蜗 Audio Streaming Service ONLINE
 
 ⚙️ Configuration Status
 ✓ Hume AI API Key: Configured
-✓ Omi Integration: Configured
+✓ 小蜗 Integration: Configured
 
 16 Total Requests | 12 Successful | 4 Failed
 
@@ -500,8 +500,8 @@ All available environment variables:
 
 ```bash
 HUME_API_KEY=your_hume_api_key_here          # From platform.hume.ai
-OMI_APP_ID=your_omi_app_id_here              # From Omi mobile app
-OMI_API_KEY=your_omi_api_key_here            # From Omi mobile app
+OMI_APP_ID=your_omi_app_id_here              # From 小蜗 mobile app
+OMI_API_KEY=your_omi_api_key_here            # From 小蜗 mobile app
 HUME_TOOLS_SECRET=change-me                  # Shared secret guarding the service routes (see below)
 EMOTION_NOTIFICATION_CONFIG={"notification_enabled":true,"emotion_thresholds":{}}  # Emotion notification settings (JSON)
 ```
@@ -509,8 +509,8 @@ EMOTION_NOTIFICATION_CONFIG={"notification_enabled":true,"emotion_thresholds":{}
 ### Service Authentication
 
 The `/audio`, `/save-emotion-memory` and `/force-send-notification` routes act
-on a caller-supplied `uid` and write memories into a user's Omi account or push
-notifications to a user. They require a shared secret so only the trusted Omi
+on a caller-supplied `uid` and write memories into a user's 小蜗 account or push
+notifications to a user. They require a shared secret so only the trusted 小蜗
 backend can invoke them. Present `HUME_TOOLS_SECRET` as either:
 - HTTP header: `Authorization: Bearer <secret>`
 - Query parameter: `hume_tools_token=<secret>`
@@ -520,7 +520,7 @@ secret is not configured).
 ### API Endpoints
 
 **Main Endpoints:**
-- `POST /audio` - Receive audio from Omi (main webhook)
+- `POST /audio` - Receive audio from 小蜗 (main webhook)
 - `GET /` - Dashboard with statistics
 - `GET /health` - Health check
 - `GET /status` - JSON status and stats
@@ -540,8 +540,8 @@ OMI_APP_ID=...
 OMI_API_KEY=...
 ```
 
-**Check 2: Omi App Enabled**
-- Open Omi mobile app
+**Check 2: 小蜗 App Enabled**
+- Open 小蜗 mobile app
 - Go to **Apps** → Find your app
 - Make sure it's **ENABLED**
 
@@ -551,7 +551,7 @@ Look for in Render logs:
 🔔 Notification check: should_notify=True, has_predictions=True
 Using config emotion filters: {}
 📊 Trigger check result: triggered=True, count=3
-✓ Sent Omi notification to user
+✓ Sent 小蜗 notification to user
 ```
 
 **Check 4: Verify URL**
@@ -564,9 +564,9 @@ Using config emotion filters: {}
 ### "No speech detected" Warnings
 
 - Speak clearly during recording
-- Check microphone permissions in Omi app
+- Check microphone permissions in 小蜗 app
 - Test in quiet environment
-- Ensure Omi device is working properly
+- Ensure 小蜗 app is working properly
 
 ### "Audio too long" Errors
 
@@ -582,7 +582,7 @@ Already fixed! The service automatically chunks audio >5 seconds into 4.5s segme
 
 **Hume API Limits:**
 - Audio files must be ≤5 seconds for WebSocket API
-- Set "Every x seconds" to 5 in Omi app settings
+- Set "Every x seconds" to 5 in 小蜗 app settings
 - The plugin auto-chunks longer audio files
 
 **Contributing:**
@@ -598,7 +598,7 @@ audio-sentiment-profiling/
 │   ├── Configuration & Setup
 │   ├── Audio Processing Functions
 │   ├── Hume AI Integration
-│   ├── Omi Notifications & Memories
+│   ├── 小蜗 Notifications & Memories
 │   ├── API Endpoints (/audio, /status, etc.)
 │   └── Dashboard HTML
 ├── emotion_config.json        # Emotion detection configuration
@@ -659,7 +659,7 @@ python tests/test_notification.py
 # Test audio chunking
 python tests/test_chunking.py path/to/audio.wav
 
-# Quick Omi notification test
+# Quick 小蜗 notification test
 python tests/test_omi_now.py
 ```
 
@@ -669,7 +669,7 @@ MIT License - see [LICENSE](LICENSE) file for details
 
 ## 🙏 Acknowledgments
 
-- [Omi](https://www.omi.me/) - Amazing wearable AI device
+- [Omi](https://www.omi.me/) — 上游 omi 硬件(小蜗不售硬件,仅保留上游归属参考)
 - [Hume AI](https://www.hume.ai/) - Powerful emotion analysis
 - [Render](https://render.com/) - Easy cloud deployment
 

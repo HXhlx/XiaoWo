@@ -1,12 +1,12 @@
 ---
 title: "Introduction"
 icon: "plug"
-description: "Connect AI assistants to your Omi data using the Model Context Protocol"
+description: "Connect AI assistants to your 小蜗 data using the Model Context Protocol"
 ---
 
 ## What is MCP?
 
-The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is an open standard that lets AI assistants like Claude, Cursor, and other tools interact with external data sources. Omi's MCP server gives these assistants direct access to your memories and conversations.
+The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is an open standard that lets AI assistants like Claude, Cursor, and other tools interact with external data sources. 小蜗's MCP server gives these assistants direct access to your memories and conversations.
 
 <CardGroup cols={3}>
   <Card title="Search & Retrieve" icon="magnifying-glass">
@@ -25,8 +25,8 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is an open 
 ```mermaid
 sequenceDiagram
     participant A as AI Assistant (Claude, Cursor, etc.)
-    participant M as Omi MCP Server
-    participant D as Your Omi Data
+    participant M as 小蜗 MCP Server
+    participant D as Your 小蜗 Data
 
     A->>M: tools/list (discover available tools)
     M-->>A: Tools allowed by the user's OAuth grant or MCP key
@@ -36,14 +36,14 @@ sequenceDiagram
     M-->>A: Memories with relevance scores
 ```
 
-Your AI assistant connects to the Omi MCP server, discovers the tools allowed by its
+Your AI assistant connects to the 小蜗 MCP server, discovers the tools allowed by its
 authorization, and calls them as needed during your conversations. The hosted server
 supports OAuth access tokens (the default for supported ChatGPT and Claude cloud flows)
 and manually provisioned `omi_mcp_...` keys for compatible clients and local servers.
 
-The same hosted MCP connection works across Claude, Claude Code, ChatGPT, Codex, and any compatible client. It exposes the user's Omi context as scoped tools: durable memories, conversations, people, action items, goals, chat history, daily summaries, and synced screen activity. The server's initialization instructions tell clients to retrieve task-specific evidence, confirm important claims against source records, and avoid writes unless the user clearly requested them.
+The same hosted MCP connection works across Claude, Claude Code, ChatGPT, Codex, and any compatible client. It exposes the user's 小蜗 context as scoped tools: durable memories, conversations, people, action items, goals, chat history, daily summaries, and synced screen activity. The server's initialization instructions tell clients to retrieve task-specific evidence, confirm important claims against source records, and avoid writes unless the user clearly requested them.
 
-When the Omi macOS app connects Claude Code or Codex, it also installs a small `omi` skill in that client's personal skills directory. The skill contains routing guidance only, never credentials or user data. Omi preserves an existing user-authored skill with the same name.
+When the 小蜗 macOS app connects Claude Code or Codex, it also installs a small `omi` skill in that client's personal skills directory. The skill contains routing guidance only, never credentials or user data. 小蜗 preserves an existing user-authored skill with the same name.
 
 ## Available Tools
 
@@ -59,17 +59,17 @@ When the Omi macOS app connects Claude Code or Codex, it also installs a small `
 | `search_conversations` | Search conversations by meaning (summaries) and by keyword (titles, overviews) |
 | `search_transcripts` | Find literal words in saved transcripts, located to the segment |
 | `get_conversation_by_id`, `get_conversations_by_ids` | Get full conversations with transcripts — one, or up to 20 in a bounded batch |
-| `get_user_profile` | Get Omi's cached high-level user summary |
+| `get_user_profile` | Get 小蜗's cached high-level user summary |
 | `get_x_posts`, `search_x_posts` | Browse or search imported X posts and bookmarks |
 | `get_action_items`, `search_action_items` | Browse or search tasks |
 | `create_action_item`, `update_action_item`, `complete_action_item`, `delete_action_item` | Manage tasks |
 | `get_goals` | Retrieve active or historical goals |
-| `get_chat_messages` | Retrieve recent Omi chat history |
+| `get_chat_messages` | Retrieve recent 小蜗 chat history |
 | `get_people` | Retrieve recognized people and speaker samples |
 | `rename_person` | Correct a recognized person's display name while retaining the old name as an alias |
 | `dismiss_person` | Soft-dismiss a false-positive person from normal People reads |
 | `get_screen_activity` | Retrieve or summarize synced screen activity |
-| `get_daily_summaries` | Retrieve Omi's daily summaries |
+| `get_daily_summaries` | Retrieve 小蜗's daily summaries |
 
 See the [Tools Reference](/doc/developer/mcp/tools) for full parameter documentation.
 

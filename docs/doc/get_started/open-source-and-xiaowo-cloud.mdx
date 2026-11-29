@@ -1,27 +1,25 @@
 ---
-title: "Open source and Omi Cloud"
+title: "Open source and 小蜗云"
 icon: "code-branch"
-description: "What is open in this repository, what the hosted Omi service adds, and how to control your own data."
+description: "What is open in this repository, what the hosted 小蜗 service adds, and how to control your own data."
 ---
 
 ## What is open
 
-Everything needed to run and build on Omi lives in [BasedHardware/omi](https://github.com/BasedHardware/omi), under the [MIT License](https://github.com/BasedHardware/omi/blob/main/LICENSE):
+Everything needed to run and build on 小蜗 lives in this repository, based on [BasedHardware/omi](https://github.com/BasedHardware/omi) (MIT), under the [MIT License](https://github.com/BasedHardware/omi/blob/main/LICENSE):
 
 | Component | In the repo |
 |-----------|-------------|
 | Mobile apps | `app/` — Flutter app for iOS and Android |
 | Backend | `backend/` — the API, processing, and MCP server |
 | Desktop apps | `desktop/` — the macOS app, plus community-maintained ports |
-| Firmware | `omi/firmware/` — DevKit and consumer (CV1) firmware |
-| Hardware files | schematics, Gerbers, KiCad sources, and mechanical files — see [Open Hardware Files](/doc/hardware/consumer/index) |
 | Apps platform | `plugins/` — open-source community apps |
 
-## What Omi Cloud adds
+## What 小蜗云 adds
 
-Omi Cloud is the hosted service the apps use: the backend at `api.omi.me`, the app store, firmware updates, and the processing that turns audio into conversations and memories. A free account covers the core loop, and paid plans add more usage and features. Current plans are on [omi.me](https://www.omi.me/#pricing).
+小蜗云 is the hosted service the apps use: the backend, the app store, and the processing that turns audio into conversations and memories. A free account covers the core loop, and paid plans add more usage and features. Current plans and hosted endpoint: (小蜗渠道待定).
 
-The Developer API, MCP server, CLI, and SDKs all run against Omi Cloud with your own account. You can read, fork, and modify everything in the repository.
+The Developer API, MCP server, CLI, and SDKs all run against 小蜗云 with your own account. You can read, fork, and modify everything in the repository.
 
 Omi Cloud scopes plans, recordings, conversations, and integration grants to
 the Omi account ID. When your Apple and Google sign-ins point to separate Omi
@@ -30,7 +28,7 @@ finding your original account, see [Omi app issues](https://help.omi.me/en/artic
 
 ## Can I run it myself? Can I control my data?
 
-The source is all here, and contributors run the backend locally for development ([Backend setup](/doc/developer/backend/Backend_Setup)). Running your own production copy of Omi is not supported or documented.
+The source is all here, and contributors run the backend locally for development ([Backend setup](/doc/developer/backend/Backend_Setup)). Running your own production copy of 小蜗 is not supported or documented.
 
 If what you want is control over where your data goes, use these instead:
 
@@ -50,6 +48,6 @@ If what you want is control over where your data goes, use these instead:
     MIT. Read the full text
   </Card>
   <Card title="Privacy" icon="shield" href="/doc/info/Privacy">
-    How Omi handles your data
+    How 小蜗 handles your data
   </Card>
 </CardGroup>

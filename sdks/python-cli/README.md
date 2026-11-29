@@ -2,10 +2,10 @@
 
 [Русский: быстрый старт](README.ru.md) · [日本語 README](README.ja.md)
 
-> Talk to Omi from your terminal. Designed for humans **and** agents.
+> 从终端直接与小蜗对话。Designed for humans **and** agents.
 
-`omi-cli` is the command-line interface to the [Omi](https://omi.me) developer
-API. It exposes scoped, agent-friendly verbs for the four primary nouns Omi
+`omi-cli` is the command-line interface to the 小蜗 developer
+API (上游 omi.me 渠道,小蜗渠道待定). It exposes scoped, agent-friendly verbs for the four primary nouns 小蜗
 maintains about you:
 
 * **memories** — facts and learnings the system knows about you
@@ -14,12 +14,12 @@ maintains about you:
 * **goals** — tracked progress metrics
 
 It's intentionally small, scriptable, and JSON-first — everything you need to
-plug Omi into shell pipelines, CI jobs, agent harnesses, or just your own
+plug 小蜗 into shell pipelines, CI jobs, agent harnesses, or just your own
 personal automation.
 
-* **PyPI:** [pypi.org/project/omi-cli](https://pypi.org/project/omi-cli/)
-* **Docs:** [docs.omi.me/doc/developer/cli/introduction](https://docs.omi.me/doc/developer/cli/introduction)
-* **Source:** [github.com/BasedHardware/omi/tree/main/sdks/python-cli](https://github.com/BasedHardware/omi/tree/main/sdks/python-cli)
+* **PyPI:** [pypi.org/project/omi-cli](https://pypi.org/project/omi-cli/)(上游包;小蜗发布渠道待定)
+* **Docs:** [docs.omi.me/doc/developer/cli/introduction](https://docs.omi.me/doc/developer/cli/introduction)(上游参考)
+* **Source:** [github.com/BasedHardware/omi/tree/main/sdks/python-cli](https://github.com/BasedHardware/omi/tree/main/sdks/python-cli)(上游参考)
 
 ## Install
 
@@ -56,7 +56,7 @@ omi goal list
 
 ## Terminal chat
 
-Sign in with your Omi account, then chat on your current default Omi cloud
+Sign in with your 小蜗账号, then chat on your current default 小蜗云
 chat thread:
 
 ```bash
@@ -201,9 +201,9 @@ omi config profile list
 omi config profile delete old-account --yes
 ```
 
-## Local Omi Desktop API
+## 小蜗桌面端本地 API
 
-`omi local` talks to a running Omi Desktop local API. Configure the active
+`omi local` talks to a running 小蜗桌面端 local API. Configure the active
 profile once, or use env vars for ephemeral agent sessions:
 
 ```bash
@@ -327,11 +327,11 @@ omi
     └── serve [--port N] [--host H] [--status N] [--reply JSON] [--requests N]
 ```
 
-`omi app` is the local test harness for an Omi app. `omi app serve` receives
+`omi app` is the local test harness for a 小蜗 app. `omi app serve` receives
 deliveries and prints them, `omi app send` posts a sample event the way the
 backend posts it: same query parameters, content type, and `Idempotency-Key`
 header. `send` exits non-zero unless the receiver answers 2xx, and says what
-Omi would do next, including whether a `realtime_transcript` reply was long
+小蜗 would do next, including whether a `realtime_transcript` reply was long
 enough to reach the user as a notification. `omi app verify` posts every event
 to one URL and reports whether that endpoint would work in production: a
 private or loopback host, a redirect, or a response slower than 30 seconds all

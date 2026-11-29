@@ -1,18 +1,22 @@
 ---
 title: "OAuth authentication"
 icon: "shield-halved"
-description: "Integrate your application with Omi using OAuth 2.0 to securely access user data with explicit consent."
+description: "Integrate your application with 小蜗 using OAuth 2.0 to securely access user data with explicit consent."
 ---
+
+<Note>
+本文代码示例与端点中的主机 `api.omi.me` 为上游 omi 服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
 
 ## Overview
 
-Omi uses an OAuth 2.0-like flow to let third-party applications access user data with explicit consent. Users stay in control of their data and of which applications can access it.
+小蜗 uses an OAuth 2.0-like flow to let third-party applications access user data with explicit consent. Users stay in control of their data and of which applications can access it.
 
 ```mermaid
 sequenceDiagram
     participant App as Your App
     participant User as User Browser
-    participant Omi as Omi Auth Server
+    participant Omi as 小蜗 Auth Server
     participant Firebase as Firebase Auth
 
     App->>User: Redirect to /v1/oauth/authorize
@@ -48,7 +52,7 @@ Before implementing OAuth, ensure you have:
 
 <Steps>
   <Step title="Register your app" icon="id-card">
-    Your app must be registered with Omi and have an **App ID**
+    Your app must be registered with 小蜗 and have an **App ID**
   </Step>
   <Step title="Configure App Home URL" icon="link">
     Set your **App Home URL** in your app's settings - this is where users are redirected after authorization
@@ -61,8 +65,8 @@ Before implementing OAuth, ensure you have:
 ## OAuth Flow
 
 <Steps>
-  <Step title="Redirect user to Omi" icon="arrow-right">
-    Your app redirects the user to Omi's authorization endpoint:
+  <Step title="Redirect user to 小蜗" icon="arrow-right">
+    Your app redirects the user to 小蜗's authorization endpoint:
 
     ```
     https://api.omi.me/v1/oauth/authorize?app_id=YOUR_APP_ID&state=YOUR_STATE
@@ -78,21 +82,21 @@ Before implementing OAuth, ensure you have:
     </Tip>
   </Step>
   <Step title="User authenticates and consents" icon="user-check">
-    On the Omi authorization page, the user:
+    On the 小蜗 authorization page, the user:
 
     1. Logs in with their Firebase credentials (Google or Apple)
     2. Reviews the permissions your app is requesting
     3. Grants or denies access
 
     **Example permissions shown to users:**
-    - "Engage in chat conversations with Omi"
+    - "Engage in chat conversations with 小蜗"
     - "Access and manage your conversations"
     - "Process audio data in real-time"
     - "Create new conversations on your behalf"
     - "Access and read your stored memories"
   </Step>
   <Step title="Token exchange" icon="arrows-rotate">
-    After user approval, Omi's authorization page handles the token exchange internally:
+    After user approval, 小蜗's authorization page handles the token exchange internally:
 
     ```http
     POST https://api.omi.me/v1/oauth/token
@@ -111,7 +115,7 @@ Before implementing OAuth, ensure you have:
     ```
 
     <Note>
-    This step is handled automatically by Omi's authorization page - you don't need to implement this yourself.
+    This step is handled automatically by 小蜗's authorization page - you don't need to implement this yourself.
     </Note>
   </Step>
   <Step title="User redirected to your app" icon="arrow-left">
@@ -149,7 +153,7 @@ Example implementation for handling the OAuth callback:
         state = secrets.token_urlsafe(32)
         pending_states[state] = True
 
-        # Redirect to Omi
+        # Redirect to 小蜗
         return RedirectResponse(
             f"https://api.omi.me/v1/oauth/authorize"
             f"?app_id=YOUR_APP_ID&state={state}"
@@ -181,7 +185,7 @@ Example implementation for handling the OAuth callback:
       const state = crypto.randomBytes(32).toString('hex');
       pendingStates.set(state, true);
 
-      // Redirect to Omi
+      // Redirect to 小蜗
       res.redirect(
         `https://api.omi.me/v1/oauth/authorize` +
         `?app_id=YOUR_APP_ID&state=${state}`
@@ -207,11 +211,11 @@ Example implementation for handling the OAuth callback:
 
 ## Automatic app enablement
 
-When a user completes the OAuth flow, Omi automatically attempts to enable your app for them.
+When a user completes the OAuth flow, 小蜗 automatically attempts to enable your app for them.
 
 <AccordionGroup>
   <Accordion title="Enablement checks" icon="list-check">
-    Omi performs several checks before enabling:
+    小蜗 performs several checks before enabling:
 
     | Check | Description |
     |-------|-------------|
@@ -224,7 +228,7 @@ When a user completes the OAuth flow, Omi automatically attempts to enable your 
   <Accordion title="Setup completion check" icon="gear">
     If your app requires setup (e.g., connecting to external services), configure a `setup_completed_url`:
 
-    **Request from Omi:**
+    **Request from 小蜗:**
     ```
     GET https://your-app.com/setup-status?uid=USER_ID
     ```
@@ -236,7 +240,7 @@ When a user completes the OAuth flow, Omi automatically attempts to enable your 
     }
     ```
 
-    Return `false` if the user hasn't completed setup yet. Omi will show an appropriate message.
+    Return `false` if the user hasn't completed setup yet. 小蜗 will show an appropriate message.
   </Accordion>
   <Accordion title="Install count" icon="chart-line">
     When a user successfully enables your public app through OAuth, the public install count is incremented (if applicable).
@@ -254,7 +258,7 @@ When a user completes the OAuth flow, Omi automatically attempts to enable your 
   </Card>
 </CardGroup>
 
-Configure these settings in the Omi developer portal or during app submission:
+Configure these settings in the 小蜗 developer portal or during app submission:
 
 | Field | Location | Description |
 |-------|----------|-------------|
@@ -305,7 +309,7 @@ Never expose your App ID in client-side code where it could be extracted. While 
   <Accordion title="Setup completion check failing" icon="circle-question">
     **Possible causes:**
     - `setup_completed_url` returning `false` or error
-    - Endpoint not accessible from Omi servers
+    - Endpoint not accessible from 小蜗 servers
     - JSON response malformed
 
     **Solution:** Test your endpoint directly and check server logs
@@ -319,7 +323,7 @@ Never expose your App ID in client-side code where it could be extracted. While 
     Build webhook-based integrations
   </Card>
   <Card title="Chat tools" icon="wrench" href="/doc/developer/apps/ChatTools">
-    Add custom tools to Omi chat
+    Add custom tools to 小蜗 chat
   </Card>
   <Card title="Notifications" icon="bell" href="/doc/developer/apps/Notifications">
     Send push notifications to users

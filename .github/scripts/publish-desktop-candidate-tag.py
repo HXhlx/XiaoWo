@@ -124,7 +124,7 @@ def validate_planner_evidence(*, evidence: str, release_tag: str, candidate_sha:
 
 def create_local_candidate_tag(*, release_tag: str, candidate_sha: str) -> None:
     """Create a timestamped immutable tag; it is not a candidate until pushed."""
-    run_git(["tag", "--annotate", "--message", f"Omi Desktop candidate {release_tag}", release_tag, candidate_sha])
+    run_git(["tag", "--annotate", "--message", f"小蜗 Desktop candidate {release_tag}", release_tag, candidate_sha])
 
 
 def require_candidate_merged_on_main(repository: str, candidate_sha: str) -> None:

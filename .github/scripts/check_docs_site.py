@@ -26,6 +26,7 @@ NON_PAGE_FILES = {
     "AGENTS",
     "docs.json",
     "favicon.ico",
+    "flutter-local-backend/PORT-PLAN",
 }
 NON_PAGE_DIRS = {"images", "assets", "logo"}
 

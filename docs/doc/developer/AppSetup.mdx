@@ -1,12 +1,12 @@
 ---
 title: "App setup"
 icon: "mobile"
-description: "Set up the Omi Flutter app for development. Build automatically against the local backend harness, or manually with your own."
+description: "Set up the 小蜗 Flutter app for development. Build automatically against the local backend harness, or manually with your own."
 ---
 
 ## Overview
 
-There are two ways to set up the Omi app for development:
+There are two ways to set up the 小蜗 app for development:
 
 <CardGroup cols={2}>
   <Card title="Automatic setup" icon="wand-magic-sparkles" href="#build-the-app-automatically">
@@ -22,7 +22,7 @@ There are two ways to set up the Omi app for development:
 </CardGroup>
 
 <Info>
-Don't want to build from source? Download Omi for [iPhone from the App Store](https://apps.apple.com/us/app/friend-ai-wearable/id6502156163), [Android from Google Play](https://play.google.com/store/apps/details?id=com.friend.ios), or [Mac from the desktop download page](https://macos.omi.me).
+Don't want to build from source? (小蜗渠道待定)
 </Info>
 
 ## Prerequisites
@@ -68,23 +68,11 @@ first (step 1 below), or the app builds and launches but every request fails to
 connect.
 
 Do not point this build at `https://api.omiapi.com/`. That API verifies Firebase
-ID tokens against Omi's production Firebase project, and Firebase tokens are
+ID tokens against its own production Firebase project, and Firebase tokens are
 project-scoped, so a `demo-omi-local` token is rejected with **401 Unauthorized**
 on every call. Sign-in appears to succeed and nothing else works. Production
 data requires the explicit `beta` profile (see [Mobile beta](https://github.com/BasedHardware/omi/blob/main/app/README.md#mobile-beta--dogfood)).
 </Warning>
-
-### Video walkthrough
-
-<iframe
-  width="560"
-  height="315"
-  src="https://www.youtube.com/embed/U6L8S1SaUls?si=etmPgly-7dhyXmG_"
-  title="Omi App Setup Video Guide"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowFullScreen
-></iframe>
 
 ### Setup steps
 
@@ -234,7 +222,7 @@ Manual setup gives you full control, allowing you to use your own backend.
     Whatever backend you point at must verify Firebase ID tokens against the
     **same Firebase project** the app signs into. Tokens are project-scoped, so a
     mismatch returns **401 Unauthorized** on every authenticated call while
-    sign-in still appears to succeed. Omi's shared `https://api.omiapi.com/`
+    sign-in still appears to succeed. The upstream shared `https://api.omiapi.com/`
     verifies against the production project and will reject tokens from the
     `demo-omi-local` emulator or from your own Firebase project.
     </Warning>
@@ -256,14 +244,14 @@ Manual setup gives you full control, allowing you to use your own backend.
     only work against the Firebase Auth emulator; they are not credentials for
     any hosted Firebase project.
 
-    **Never run `flutterfire configure`** against Omi's bundle IDs. It overwrites the prebuilt prod credentials in `app/ios/Config/Prod/`, `app/lib/firebase_options_prod.dart`, and `app/android/app/src/prod/`.
+    **Never run `flutterfire configure`** against 小蜗's bundle IDs. It overwrites the prebuilt prod credentials in `app/ios/Config/Prod/`, `app/lib/firebase_options_prod.dart`, and `app/android/app/src/prod/`.
     </Warning>
 
     If you need your **own** Firebase project (custom backend):
 
     1. Follow the official [Firebase Flutter Setup](https://firebase.google.com/docs/flutter/setup) through Step 1
     2. For Apple login, [create an identifier](https://developer.apple.com/account/resources/identifiers/list) first
-    3. Configure `flutterfire config` using **your own** bundle IDs and **your own** project, not Omi's
+    3. Configure `flutterfire config` using **your own** bundle IDs and **your own** project, not 小蜗's
     4. Generate SHA1/SHA256 keys for your keystore and add them to Firebase ([StackOverflow guide](https://stackoverflow.com/a/56091158) | [Official Docs](https://support.google.com/firebase/answer/9137403?hl=en))
 
     <Tip>
@@ -339,8 +327,8 @@ ln -s -f ../../scripts/pre-commit .git/hooks/pre-commit
     initialized for a different project. Point `API_BASE_URL` at a backend that
     verifies against *your* project.
 
-    Omi's shared `https://api.omiapi.com/` is never a valid target for a
-    self-configured build. It verifies against Omi's own Firebase project, and
+    The upstream shared `https://api.omiapi.com/` is never a valid target for a
+    self-configured build. It verifies against its own Firebase project, and
     the `demo-omi-local` configs `setup.sh` installs are emulator-only fakes that
     no hosted backend can verify. Production data requires the explicit `beta`
     profile.
@@ -382,9 +370,6 @@ ln -s -f ../../scripts/pre-commit .git/hooks/pre-commit
 ## Need help?
 
 <CardGroup cols={2}>
-  <Card title="Discord Community" icon="discord" href="http://discord.omi.me">
-    Search the help channel or ask questions
-  </Card>
   <Card title="GitHub Issues" icon="github" href="https://github.com/BasedHardware/omi/issues">
     Report bugs or browse existing issues
   </Card>
@@ -394,15 +379,12 @@ ln -s -f ../../scripts/pre-commit .git/hooks/pre-commit
 
 <CardGroup cols={2}>
   <Card title="Backend setup" icon="server" href="/doc/developer/backend/Backend_Setup">
-    Set up your own Omi backend
+    Set up your own 小蜗 backend
   </Card>
   <Card title="Build Apps" icon="puzzle-piece" href="/doc/developer/apps/Introduction">
-    Create Omi apps and integrations
-  </Card>
-  <Card title="Firmware setup" icon="microchip" href="/doc/get_started/Flash_device">
-    Flash and update device firmware
+    Create 小蜗 apps and integrations
   </Card>
   <Card title="Contribution Guide" icon="code-branch" href="/doc/developer/Contribution">
-    How to contribute to Omi
+    How to contribute to 小蜗
   </Card>
 </CardGroup>

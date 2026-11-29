@@ -1,7 +1,7 @@
 ---
 title: "Examples"
 icon: "code"
-description: "Example prompts and integrations with the Omi MCP server"
+description: "Example prompts and integrations with the 小蜗 MCP server"
 ---
 
 ## Example Prompts
@@ -39,10 +39,10 @@ Once connected, try these prompts with your AI assistant:
 
 <CardGroup cols={3}>
   <Card title="LangChain" icon="link" href="https://github.com/BasedHardware/omi/tree/main/mcp/examples">
-    Build chains with Omi data
+    Build chains with 小蜗 data
   </Card>
   <Card title="OpenAI Agents" icon="robot" href="https://github.com/BasedHardware/omi/tree/main/mcp/examples">
-    Create AI agents using Omi
+    Create AI agents using 小蜗
   </Card>
   <Card title="DSPy" icon="code" href="https://github.com/BasedHardware/omi/tree/main/mcp/examples">
     Programmatic LLM pipelines
@@ -54,6 +54,10 @@ Once connected, try these prompts with your AI assistant:
 This programmatic example uses the manual MCP-key fallback because the adapter receives
 static headers. Create an `omi_mcp_...` key as described in the [Setup guide](/doc/developer/mcp/setup)
 and load it from a secret store or environment variable in production.
+
+<Note>
+示例主机 `api.omi.me` 为上游 omi 的服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
 
 ```python
 import asyncio

@@ -1184,7 +1184,7 @@ workflows:
             # Get latest build number from GitHub releases for desktop tags and increment
             LATEST_BUILD=$(gh release list --repo BasedHardware/omi --limit 100 | grep -E 'desktop-cm|macos-cm|desktop-auto' | head -1 | grep -oE '\+[0-9]+' | tr -d '+' || echo "0")
             if [ -z "$LATEST_BUILD" ] || [ "$LATEST_BUILD" = "0" ]; then
-              # Fallback: try to get build number from release title format "Omi Desktop vX.X.X (BUILD_NUM)"
+              # Fallback: try to get build number from release title format "小蜗 Desktop vX.X.X (BUILD_NUM)"
               LATEST_BUILD=$(gh release list --repo BasedHardware/omi --limit 100 | grep -i 'desktop\|macos' | head -1 | grep -oE '\([0-9]+\)' | tr -d '()' || echo "0")
             fi
             if [ -z "$LATEST_BUILD" ]; then
@@ -1214,7 +1214,7 @@ workflows:
         script: |
           cd macos && pod install --repo-update
 
-      - name: Download Omi Computer app for bundling
+      - name: Download 小蜗 Computer app for bundling
         script: |
           # Get latest Omi Computer release (Swift app) to bundle into Flutter app
           echo "Looking for latest Omi Computer release..."
@@ -1531,9 +1531,9 @@ workflows:
           # without Finder/AppleScript (which hangs in CI with --skip-jenkins)
           dmgbuild -s ../desktop/macos/dmg-assets/dmgbuild_settings.py \
             -D app_path="$APP_PATH" \
-            -D app_name=Omi \
+            -D app_name=小蜗 \
             -D assets_dir="$(pwd)/../desktop/macos/dmg-assets" \
-            "Omi ${VERSION}" \
+            "小蜗 ${VERSION}" \
             "$DMG_PATH"
 
           # Sign DMG
@@ -1776,7 +1776,7 @@ workflows:
           failure: false
 
   # ============================================
-  # OMI DESKTOP SWIFT RELEASE
+  # 小蜗 DESKTOP SWIFT RELEASE
   # Builds, signs, notarizes, and publishes the Swift macOS app from desktop/macos/.
   # Source code lives directly in desktop/macos/ (monorepo).
   #
@@ -1815,7 +1815,7 @@ workflows:
   #                         MACOS_DEVELOPER_ID_P12_PASSWORD
   # ============================================
   omi-desktop-swift-release:
-    name: Release OMI Desktop (Swift)
+    name: Release 小蜗 Desktop (Swift)
     instance_type: mac_mini_m4
     max_build_duration: 120
     environment:
@@ -1825,6 +1825,8 @@ workflows:
         - appstore_credentials
         - desktop_secrets
       vars:
+        # TODO(小蜗品牌同步): BINARY_NAME/APP_NAME 与 SwiftPM target 名及下游脚本硬编码路径
+        # ("Omi Computer.app"、Omi.zip 等)联动,统一改名需与 desktop/macos 构建脚本同批处理。
         BINARY_NAME: "Omi Computer"
         APP_NAME: "Omi"
         BUNDLE_ID: "com.omi.computer-macos"
@@ -1950,7 +1952,7 @@ workflows:
           echo "BETA_BUNDLE_ID=${BETA_BUNDLE_ID:-}" >> $CM_ENV
           echo "BETA_SPARKLE_ZIP_PATH=${BETA_SPARKLE_ZIP_PATH:-}" >> $CM_ENV
           echo "BETA_DMG_PATH=${BETA_DMG_PATH:-}" >> $CM_ENV
-          echo "Building OMI Desktop v$VERSION (build $BUILD_NUMBER)"
+          echo "Building 小蜗 Desktop v$VERSION (build $BUILD_NUMBER)"
 
       - name: Set up keychain and import Developer ID certificate
         script: |
@@ -2507,10 +2509,10 @@ workflows:
         script: |
           scripts/audit-desktop-bundle-deps.sh "$APP_BUNDLE"
 
-      - name: Prepare Omi Beta identity
+      - name: Prepare 小蜗 Beta identity
         script: |
           if [[ "${PREVIEW_MODE:-false}" == "true" ]]; then
-            echo "External previews do not ship an Omi Beta variant."
+            echo "External previews do not ship an 小蜗 Beta variant."
             exit 0
           fi
           set -euo pipefail
@@ -2625,7 +2627,7 @@ workflows:
       - name: Smoke signed desktop beta artifact
         script: |
           if [[ "${PREVIEW_MODE:-false}" == "true" ]]; then
-            echo "External previews do not produce the Omi Beta identity."
+            echo "External previews do not produce the 小蜗 Beta identity."
             exit 0
           fi
           set -euo pipefail
@@ -2731,7 +2733,7 @@ workflows:
           # Build changelog as pipe-separated string for KEY_VALUE_START
           CHANGELOG_PIPE=$(echo "$CHANGELOG_MD" | sed 's/^- //' | tr '\n' '|' | sed 's/|$//')
 
-          RELEASE_NOTES="## OMI Desktop v${VERSION}
+          RELEASE_NOTES="## 小蜗 Desktop v${VERSION}
 
           ### What's New
           ${CHANGELOG_MD}
@@ -2768,7 +2770,7 @@ workflows:
               --data "{\"tag\":\"${CM_TAG}\"}"
             gh release create "$CM_TAG" \
               --repo "$GITHUB_REPO" \
-              --title "Omi Desktop v${VERSION} (candidate)" \
+              --title "小蜗 Desktop v${VERSION} (candidate)" \
               --notes "$RELEASE_NOTES" \
               "$SPARKLE_ZIP_PATH" \
               "$DMG_PATH" \
@@ -2780,7 +2782,7 @@ workflows:
             echo "GitHub release candidate created: $CM_TAG"
           fi
 
-      - name: Promote signed candidate to Omi Beta
+      - name: Promote signed candidate to 小蜗 Beta
         script: |
           if [[ "${PREVIEW_MODE:-false}" == "true" ]]; then
             echo "External previews do not enter the shared Beta channel."
@@ -2800,7 +2802,7 @@ workflows:
               --header "Authorization: Bearer ${BETA_PROMOTION_TOKEN}" \
               --header 'Content-Type: application/json' \
               --data "{\"tag\":\"${CM_TAG}\"}"; then
-              echo "Omi Beta now points to $CM_TAG."
+              echo "小蜗 Beta now points to $CM_TAG."
               exit 0
             fi
             if [[ "$attempt" -lt 3 ]]; then
@@ -2831,7 +2833,7 @@ workflows:
   # Keep this control definition on main: the source SHA is checked out only
   # after this trusted configuration has loaded.
   omi-desktop-swift-preview:
-    name: Publish OMI Desktop Preview (Swift)
+    name: Publish 小蜗 Desktop Preview (Swift)
     instance_type: mac_mini_m4
     max_build_duration: 120
     environment:
@@ -2871,7 +2873,7 @@ workflows:
   # CONTEXT FOR CLAUDE RELEASE
   # A separately-installable micro-app release. The package/release helpers own
   # product identity and artifact naming; only Apple signing/notarization inputs
-  # are shared with the Omi Desktop workflow.
+  # are shared with the 小蜗 Desktop workflow.
   #
   # Trigger: context-for-claude-v1.1.0
   # Required group: context_for_claude_release

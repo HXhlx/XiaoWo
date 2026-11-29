@@ -27,7 +27,7 @@ Choose 1 or 2 [1]: _
     ```
 
     The CLI starts a localhost callback server on an ephemeral port, opens
-    your default browser to Omi's auth page, and waits for the callback.
+    your default browser to 小蜗's auth page, and waits for the callback.
     Sign in with Google (or `--provider apple`). You return to the
     terminal without copying any tokens.
 
@@ -47,16 +47,16 @@ Choose 1 or 2 [1]: _
     omi auth login            # pick option 2
     ```
 
-    Generate a dev API key in the Omi web app under **Developer → API Keys**.
+    Generate a dev API key in the 小蜗 web app under **Developer → API Keys**.
     Choose the scopes you want, such as `memories:read`, `memories:write`,
     `conversations:read`, etc. The CLI validates the `omi_dev_` prefix
     client-side so you fail fast on a typo.
 
-    Memory scopes are necessary but not sufficient for the Memory API: Omi also
+    Memory scopes are necessary but not sufficient for the Memory API: 小蜗 also
     applies a server-side account readiness gate. A `403` with code
     `developer_memory_access_not_ready` means the key can still be valid and
     correctly scoped. Do not rotate it; retry after the account is enabled or
-    contact Omi support if the state persists.
+    contact 小蜗 support if the state persists.
   </Tab>
   <Tab title="Headless / CI">
     ```bash
@@ -125,7 +125,7 @@ omi goal progress g_xyz 7
 
 ## Profiles
 
-Got more than one Omi account (e.g. personal + work)? Use named profiles:
+Got more than one 小蜗 account (e.g. personal + work)? Use named profiles:
 
 ```bash
 omi config profile use work

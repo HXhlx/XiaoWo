@@ -1,6 +1,6 @@
 # Cross-platform parity contracts
 
-Omi ships the same product on Flutter (iOS/Android), macOS, and Windows, backed by one
+小蜗 ships the same product on Flutter (iOS/Android), macOS, and Windows, backed by one
 Python backend. The recurring failure mode is a rule that gets fixed or changed on one
 platform and silently diverges on another: local-day grouping was fixed for the app in
 #10198 and again for macOS in #10980 and #10984, the Windows task bucketing comment

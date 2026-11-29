@@ -45,7 +45,7 @@ There are exactly two ways out, and they mean different things.
 - **Chat is one sheet everywhere** (D1, revised 2026-09-29): `openChatSheet(context, ChatPage(...))`
   (`lib/pages/chat/chat_route.dart`) rises over a blurred, dimmed page, carries an
   `OmiCloseButton`, and closes on the X, a swipe down on its header, or system back — from every
-  entry point (home chat bar, mic, deep link, app detail, quick action, "Ask Omi").
+  entry point (home chat bar, mic, deep link, app detail, quick action, "问小蜗").
 - **Custom non-opaque routes** (chat sheet, global search) get the iOS back gesture through
   `OmiEdgeSwipeRoute` (`lib/ui/navigation/omi_edge_swipe.dart`): a 32 pt strip on the left edge
   tracks the finger horizontally and pops on platform-style distance/velocity thresholds; it never reacts to centre or
@@ -96,9 +96,9 @@ There are exactly two ways out, and they mean different things.
 | Filters over a list | a row of `OmiFilterChip(label:, selected:, onSelected:, count:)` — one selected, accent-filled; 44 pt target; an icon-only "+" chip is `icon:` with an empty `label` and a `semanticsLabel` | a local chip with its own colours per page |
 | A choice among people or answers (tag a speaker, a likely-speaker Yes / Not) | `OmiFilterChip` as above, with an optional leading `icon:` ("+ Add Person") | a Material `ChoiceChip` on a grey slab that reads as disabled |
 | A removable **date** filter | `OmiDateFilterChip(start:, end:, onClear:)` — calendar glyph, localized date or `start – end`, ×; remove semantics `removeFilter` + the date | a raw `InputChip`, a filter with no way off |
-| A level (how sure Omi is, how close a voice is) | `OmiLevelMeter(level: 0–3, semanticsLabel:)` — three neutral steps; a newly filled step animates in (`OmiMotion.standard`) | a percentage, a coloured or traffic-light bar |
+| A level (how sure 小蜗 is, how close a voice is) | `OmiLevelMeter(level: 0–3, semanticsLabel:)` — three neutral steps; a newly filled step animates in (`OmiMotion.standard`) | a percentage, a coloured or traffic-light bar |
 | Loading indicator | `OmiSpinner` (small / regular / large) | `CircularProgressIndicator(` with a local colour and stroke (`raw-spinner`) |
-| Something happening live (Omi listening, a device syncing quietly) | `OmiLiveDot(live:)` — a small success-green dot that pulses while live and holds still otherwise (reduced motion: still); `OmiActivityRing(active:, child:)` — a thin spinning ring around a glyph, no text, hidden when idle | a local `AnimationController` pulse per page, a "Syncing…" label in a header |
+| Something happening live (小蜗 listening, a device syncing quietly) | `OmiLiveDot(live:)` — a small success-green dot that pulses while live and holds still otherwise (reduced motion: still); `OmiActivityRing(active:, child:)` — a thin spinning ring around a glyph, no text, hidden when idle | a local `AnimationController` pulse per page, a "Syncing…" label in a header |
 | Locked card preview | `OmiLockedPreview(child:, label:, onPressed:)` — clips a child-only blur and a translucent surface beneath an `OmiButton.tertiary`; excludes the obscured content from touch and semantics | a dark strip with readable content overlapping its upgrade label |
 
 - Every tappable control is at least **44×44 pt** (48 dp on Android is fine), including the label
@@ -178,7 +178,7 @@ One policy, and never neither:
 - Neutral surface with a small coloured status icon; never a red or green slab (white on red fails
   contrast). Floating, above the root screen's bottom controls (Home's chat bar, the sign-in buttons;
   `OmiFeedback.claimBottomClearance`). A pushed page with a pinned bottom action (conversation
-  detail's Ask Omi bar) wraps its body in `OmiFeedbackClearance(bottom:)` so toasts float above it.
+  detail's 问小蜗 bar) wraps its body in `OmiFeedbackClearance(bottom:)` so toasts float above it.
 - Code without a `BuildContext` uses `AppSnackbar` (same toasts on the global navigator).
 - An informational toast has no "OK" action.
 
@@ -220,9 +220,9 @@ participant lists, the speaker filter and every copied, shared or exported trans
 - Server-projected Review excerpts use `SpeakerNames.excerptLabel` for stored names and localized owner/unnamed labels.
 - The owner is **You** in the app; exports use the owner's given name, else "You".
 - A speaker assigned to a person shows the person's name (live people list first).
-- Omi's own speaker is **Omi**, never "Speaker 100".
+- 小蜗的 own speaker is **小蜗**, never "Speaker 100".
 - Everyone else is **Speaker N**, N dense per conversation (1, 2, 3… in order of first
-  appearance, skipping the owner and Omi). Never a raw id, never a gap. Naming a person does not
+  appearance, skipping the owner and 小蜗). Never a raw id, never a gap. Naming a person does not
   renumber the others. `TranscriptSegment.getDisplaySpeakerId` returns the same N.
 - Live capture passes `deferShortVoices: true`: unnamed voices remain plain **Speaker** until five seconds of non-overlapping placed speech. Unplaced text cannot qualify. Number at qualification time so a short earlier voice cannot renumber an established voice; owner and known-person names still use their existing authority. This display floor does not identify or merge voices.
 - When the server could not resolve speakers across the conversation (`speaker_resolution.status`
@@ -273,7 +273,7 @@ for every locale (`hardcoded-text` counts `Text('…')` with letters in it).
 
 | Say | Not |
 |---|---|
-| **Omi** | omi, OMI |
+| **小蜗** | xiaowo, XiaoWo |
 | **Tasks** (D3) | Action Item(s), To-Do(s), except the meeting-note section of extracted items is **Action items** |
 | **Memories** | Facts |
 | **Try Again** | Retry, Try again |

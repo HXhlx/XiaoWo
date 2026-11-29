@@ -1,4 +1,4 @@
-# Omi — Agent Instructions
+# 小蜗 — Agent Instructions
 <!-- Official guidance for writing these files:
      CLAUDE.md: https://docs.anthropic.com/en/docs/claude-code/memory
      AGENTS.md: https://developers.openai.com/codex/guides/agents-md

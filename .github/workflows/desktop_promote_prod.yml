@@ -251,7 +251,7 @@ jobs:
           set -euo pipefail
           gh release view "$RELEASE_TAG" --repo "$REPO" --json body -q .body > /tmp/release-body.md
           python3 .github/scripts/mark-desktop-release-stable.py --input /tmp/release-body.md --output /tmp/release-body-stable.md
-          gh release edit "$RELEASE_TAG" --repo "$REPO" --title "Omi Desktop ${RELEASE_TAG#v}" --notes-file /tmp/release-body-stable.md
+          gh release edit "$RELEASE_TAG" --repo "$REPO" --title "小蜗 Desktop ${RELEASE_TAG#v}" --notes-file /tmp/release-body-stable.md
 
       - name: Verify exact pointer, hashes, and stable feed
         env:

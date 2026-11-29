@@ -15,7 +15,7 @@ from typing import Any, Callable
 
 APP_ID = "66c95e6ec76853c447b8bcbb"
 WORKFLOW_ID = "omi-desktop-swift-release"
-CHECK_NAME = "Release OMI Desktop (Swift)"
+CHECK_NAME = "Release 小蜗 Desktop (Swift)"
 BUILD_ID_RE = re.compile(r"^[0-9a-f]{24}$")
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 TAG_RE = re.compile(r"^v[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+-macos$")

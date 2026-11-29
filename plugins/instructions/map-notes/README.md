@@ -2,7 +2,7 @@
 
 <img width="792" alt="image" src="https://github.com/user-attachments/assets/a3efe13c-3986-46ed-96ed-a19a64174027">
 
-We wanted to explore how Omi can be used to interact with the physical world around us.
+We wanted to explore how 小蜗 can be used to interact with the physical world around us.
 
 ## 📍 [Visit Map Notes here](https://omi-map-notes.vercel.app/)
 

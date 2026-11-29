@@ -277,7 +277,7 @@ Current code behavior found in product repo:
 
 memory deletion/export must follow and extend these conventions:
 
-- Memory deletion removes Omi's memory item/projection/vector/search visibility; it does **not** delete original conversation/audio/imported raw artifacts unless the product's source/account deletion flow does so.
+- Memory deletion removes 小蜗's memory item/projection/vector/search visibility; it does **not** delete original conversation/audio/imported raw artifacts unless the product's source/account deletion flow does so.
 - Source deletion tombstones evidence/lineage and may retract/supersede memories, but raw artifact retention follows the source/account policy below.
 - Account deletion must block future writes first, increment account generation, cancel queued jobs, delete/tombstone memory Firestore state and vectors, and follow current product account-wipe conventions.
 - memory must not promise stronger erasure than product currently implements without a separate product/legal decision.

@@ -1,12 +1,12 @@
 ---
 title: "Setup"
 icon: "gear"
-description: "Connect your AI assistant to the Omi MCP server"
+description: "Connect your AI assistant to the 小蜗 MCP server"
 ---
 
 ## Fastest path: copy a prompt for your agent
 
-Open the **Developers** page in the Omi web app ([app.omi.me/developers](https://app.omi.me/developers)),
+Open the **Developers** page in the 小蜗 web app(小蜗渠道待定),
 also reachable from **Settings → Advanced → Connect an Agent** on macOS and **Settings → Connect an
 Agent** on mobile. It offers one copy-paste prompt per path; paste it into Claude Code, Codex, Cursor,
 ChatGPT, OpenClaw, Hermes, or any other agent and the agent configures itself and verifies the
@@ -20,7 +20,7 @@ connection (MCP `tools/list`, then one read-only call).
 
 ### Hand a key to an agent without pasting it
 
-After you create a key there, choose **Send to My Agent Securely**. Omi encrypts the key in your
+After you create a key there, choose **Send to My Agent Securely**. 小蜗 encrypts the key in your
 browser and stores only the ciphertext in [ZK Relay](https://zkr.scalingforever.com) as a one-time
 share that expires after one hour or its first reveal. The copy-paste prompt then contains only the
 share's **agent link** (`https://zkr.scalingforever.com/a/<id>#v1.<key>.<token>`), never the raw key.
@@ -35,11 +35,11 @@ new one. **Show the key instead** remains available when you would rather store 
 
 ## Choose a setup method
 
-Omi supports four setup paths:
+小蜗 supports four setup paths:
 
 | Method | Authentication | Best for |
 | --- | --- | --- |
-| Omi's guided connection | OAuth for ChatGPT and Claude; a generated MCP key for local clients | The current Omi macOS app (recommended) |
+| 小蜗's guided connection | OAuth for ChatGPT and Claude; a generated MCP key for local clients | The current 小蜗 macOS app (recommended) |
 | Hosted server with OAuth | Browser sign-in and consent; no key to copy | Supported cloud clients |
 | Hosted server with an MCP key | `Authorization: Bearer omi_mcp_...` | Clients that accept custom headers |
 | Local stdio server | An MCP key passed to `mcp-server-omi` | Clients that require a local process |
@@ -49,23 +49,23 @@ new cloud-connector UI; manual MCP keys remain available as a fallback. Cleanup 
 that hide retained data, such as `people.cleanup`, are never added to a default or legacy MCP
 key. They must be requested explicitly when the OAuth grant or key is created.
 
-## Connect from the Omi macOS app (Recommended)
+## Connect from the 小蜗 macOS app (Recommended)
 
-On the Omi home screen, find **Use omi memory anywhere**, choose a destination, and follow
+On the 小蜗 home screen, find **Use omi memory anywhere**, choose a destination, and follow
 the connection card:
 
-- **ChatGPT:** choose **ChatGPT / Codex**, then add Omi from its approved ChatGPT listing.
-  ChatGPT opens Omi's OAuth consent flow; you do not need to create or paste a key.
-- **Claude:** choose **Claude / Claude Code**, then **Claude (cloud)**. Omi opens Claude's
+- **ChatGPT:** choose **ChatGPT / Codex**, then add 小蜗 from its approved ChatGPT listing.
+  ChatGPT opens 小蜗's OAuth consent flow; you do not need to create or paste a key.
+- **Claude:** choose **Claude / Claude Code**, then **Claude (cloud)**. 小蜗 opens Claude's
   custom-connector flow with the registered public OAuth client.
-- **Claude Code, Codex, OpenClaw, and Hermes:** Omi generates an MCP connection key and
+- **Claude Code, Codex, OpenClaw, and Hermes:** 小蜗 generates an MCP connection key and
   offers guided local setup. Expand **Manual installation** to copy the server URL, key,
   command, or configuration yourself.
 - **ChatGPT custom app:** expand **Developer-mode fallback** only if your workspace cannot
   use the approved directory listing.
 
 OAuth grants can be reviewed or revoked from the connected client. Revoking an MCP key is
-separate; use the [Developers page](https://app.omi.me/developers) on the web.
+separate; use the Developers page on the web(小蜗渠道待定).
 
 ## Hosted Server with OAuth
 
@@ -74,6 +74,10 @@ Use the hosted server URL as the remote MCP URL:
 ```text
 https://api.omi.me/v1/mcp
 ```
+
+<Note>
+示例主机 `api.omi.me` 为上游 omi 的服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
 
 The endpoint speaks **Streamable HTTP** (MCP `2026-07-28`; older protocol
 versions remain supported) and advertises OAuth metadata at:
@@ -90,7 +94,7 @@ always use the canonical `/v1/mcp` URL above.
 </Note>
 
 OAuth uses browser sign-in, explicit consent, authorization code + PKCE, and refresh
-tokens. Omi provides registered public clients for its ChatGPT and Claude setup
+tokens. 小蜗 provides registered public clients for its ChatGPT and Claude setup
 flows. A generic MCP client that supports **Client ID Metadata Documents** can
 also identify itself with an HTTPS `client_id` URL (PKCE); dynamic client
 registration is not offered. Omitting `scope` grants all
@@ -102,8 +106,8 @@ the Omi account shown before selecting **Allow access**.
 
 <Tabs>
   <Tab title="ChatGPT" icon="robot">
-    The preferred path is **Omi → Use omi memory anywhere → ChatGPT / Codex → ChatGPT
-    (cloud)**. Add Omi from the directory page and approve the OAuth consent screen.
+    The preferred path is **小蜗 → Use omi memory anywhere → ChatGPT / Codex → ChatGPT
+    (cloud)**. Add 小蜗 from the directory page and approve the OAuth consent screen.
 
     For the advanced developer-mode fallback, use:
 
@@ -118,12 +122,12 @@ the Omi account shown before selecting **Allow access**.
   <Tab title="Claude" icon="robot">
     In Claude, open **Customize → Connectors → Add custom connector**, then use:
 
-    - **Name:** Omi Memory
+    - **Name:** 小蜗 Memory
     - **Remote MCP server URL:** `https://api.omi.me/v1/mcp`
     - **Advanced settings** (only if asked): OAuth Client ID `omi-claude-prod`,
       OAuth Client Secret **leave blank**
 
-    Click **Add**, then **Connect**, and approve Omi's OAuth consent screen. The Omi macOS
+    Click **Add**, then **Connect**, and approve 小蜗's OAuth consent screen. The 小蜗 macOS
     app exposes the same flow under **Use omi memory anywhere → Claude / Claude Code →
     Claude (cloud)**.
   </Tab>
@@ -131,19 +135,19 @@ the Omi account shown before selecting **Allow access**.
 
 ## Manual MCP-key fallback
 
-Use a manual key for clients that support a bearer header but cannot use Omi's registered
+Use a manual key for clients that support a bearer header but cannot use 小蜗's registered
 OAuth flows.
 
 <Steps>
   <Step title="Find or create an MCP key" icon="key">
     In the current macOS UI, open **Use omi memory anywhere**, choose Claude Code, Codex,
-    OpenClaw, or Hermes, and expand **Manual installation**. Omi generates the connection
+    OpenClaw, or Hermes, and expand **Manual installation**. 小蜗 generates the connection
     key and shows a masked **Your key** row with a **Copy** button.
 
-    On the web, open [app.omi.me/developers](https://app.omi.me/developers) and choose
+    On the web, open the Developers page(小蜗渠道待定) and choose
     **Create MCP Key & Prompt** (or **Create Key** under **MCP**). You can also use the
     mobile app: open **Settings → Developer Settings**, scroll to **MCP Server**, and create
-    a key in its **API Keys** list. Omi shows the full
+    a key in its **API Keys** list. 小蜗 shows the full
     `omi_mcp_...` value only once, when you create it. Copy and store it then.
 
     Keys start with `omi_mcp_`.
@@ -172,12 +176,12 @@ OAuth flows.
     Claude Desktop adds remote MCP servers in the Connectors UI, not in a
     config file. Open **Settings → Connectors → Add custom connector**, then use:
 
-    - **Name:** Omi Memory
+    - **Name:** 小蜗 Memory
     - **Remote MCP server URL:** `https://api.omi.me/v1/mcp`
     - **Advanced settings** (only if asked): OAuth Client ID `omi-claude-prod`,
       OAuth Client Secret **leave blank**
 
-    Click **Add**, then **Connect**, and approve Omi's OAuth consent screen.
+    Click **Add**, then **Connect**, and approve 小蜗's OAuth consent screen.
     `claude_desktop_config.json` only launches local stdio `command` servers. It
     cannot hold a hosted HTTP entry. For a manual-key local path use the
     [deprecated local stdio fallback](#local-stdio-server-with-uvx-or-python-deprecated).
@@ -279,7 +283,7 @@ OAuth flows.
 
   </Tab>
   <Tab title="OpenClaw / Hermes" icon="terminal">
-    The Omi macOS app provides the current command or configuration under each client's
+    The 小蜗 macOS app provides the current command or configuration under each client's
     **Manual installation** disclosure. Copy it there so the generated key is inserted
     without retyping it.
   </Tab>
