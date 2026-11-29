@@ -6,7 +6,6 @@ Read the guide for the area you are changing. `CLAUDE.md` points here.
 
 | Working on | Read |
 |---|---|
-| Backend | `backend/AGENTS.md` |
 | Flutter app | `app/AGENTS.md` |
 | macOS desktop | `desktop/macos/AGENTS.md` |
 | Windows/Linux desktop | `desktop/windows/AGENTS.md` |

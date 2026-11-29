@@ -7,7 +7,7 @@ import 'package:omi/backend/schema/message.dart';
 
 void main() {
   test('backend citation SSE capture settles to stripped text and owned cards', () {
-    final bytes = jsonDecode(File('../backend/tests/fixtures/chat_app_citations_pre_21240.sse.json').readAsStringSync())
+    final bytes = jsonDecode(File('test/fixtures/chat_app_citations_pre_21240.sse.json').readAsStringSync())
         as String;
     var streamedText = '';
     ServerMessage? finalMessage;
