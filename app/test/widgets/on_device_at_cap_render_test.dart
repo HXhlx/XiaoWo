@@ -181,7 +181,7 @@ void main() {
 
   testWidgets('storefront ladder copy, dark', (tester) async {
     final copy = GeneratedStorefrontCapChoice.fromJson(
-        jsonDecode(File('../backend/tests/fixtures/ladder_v1_at_cap.json').readAsStringSync()));
+        jsonDecode(File('test/fixtures/ladder_v1_at_cap.json').readAsStringSync()));
     await _pumpSheet(tester, dark: true, copy: copy, returnOn: DateTime(2026, 12, 1));
     expect(find.text(copy.title), findsOneWidget);
     await _capture(tester, '004-mobile-ios-at-cap-storefront-dark.png');

@@ -52,7 +52,7 @@ void main() {
   test('14-day-old missing-artifact upload never acknowledges or ages out its phone bytes', () async {
     // Shared golden is produced by the backend's real partial projection/status test.
     final status = SyncJobStatusResponse.fromJson(jsonDecode(
-      File('../backend/tests/fixtures/batch_artifact_missing_status.json').readAsStringSync(),
+      File('test/fixtures/batch_artifact_missing_status.json').readAsStringSync(),
     ));
     expect(status.isTerminal, isTrue);
     expect(syncJobTerminalPolicy(status: status.status, isTerminal: status.isTerminal), SyncJobTerminalPolicy.retry);

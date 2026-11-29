@@ -26,7 +26,7 @@ class _Listener implements IWalSyncListener {
 
 /// Every answer the backend can give, from its exhaustive custody property test.
 Map<String, List<SyncJobStatusResponse>> _shapes() {
-  final fixture = jsonDecode(File('../backend/tests/fixtures/custody_status_shapes.json').readAsStringSync());
+  final fixture = jsonDecode(File('test/fixtures/custody_status_shapes.json').readAsStringSync());
   SyncJobStatusResponse response(dynamic shape) => SyncJobStatusResponse.fromJson({
         'job_id': 'bp_upload',
         'status': shape['status'],

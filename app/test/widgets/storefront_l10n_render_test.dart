@@ -33,7 +33,7 @@ void main() {
   });
 
   Map<String, dynamic> sheet(String name) =>
-      jsonDecode(File('../backend/tests/fixtures/storefront_v2_l10n/$name.json').readAsStringSync())
+      jsonDecode(File('test/fixtures/storefront_v2_l10n/$name.json').readAsStringSync())
           as Map<String, dynamic>;
 
   Future<void> capture(WidgetTester tester, String name) async {

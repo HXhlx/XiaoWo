@@ -73,7 +73,7 @@ void main() {
   group('at-cap sheet', () {
     testWidgets('ladder cap renders backend strings and records the monthly preference', (tester) async {
       final copy = GeneratedStorefrontCapChoice.fromJson(
-          jsonDecode(File('../backend/tests/fixtures/ladder_v1_at_cap.json').readAsStringSync()));
+          jsonDecode(File('test/fixtures/ladder_v1_at_cap.json').readAsStringSync()));
       var dontAsk = false;
       await renders.pumpSheet(tester,
           title: null,
@@ -113,7 +113,7 @@ void main() {
 
     testWidgets('a non-english device keeps the backend at-cap title', (tester) async {
       final copy = GeneratedStorefrontCapChoice.fromJson(
-          jsonDecode(File('../backend/tests/fixtures/ladder_v1_at_cap.json').readAsStringSync()));
+          jsonDecode(File('test/fixtures/ladder_v1_at_cap.json').readAsStringSync()));
       final spanish = lookupAppLocalizations(const Locale('es'));
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('es'),
