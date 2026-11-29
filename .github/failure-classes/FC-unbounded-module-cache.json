@@ -4,7 +4,13 @@
   "family": "work-bounded-resumable",
   "violated_contract": "Module-owned in-memory caches must have an explicit capacity and eviction policy.",
   "canonical_prevention": "Put cache ownership behind one bounded cache primitive with a declared capacity and deterministic eviction policy.",
-  "evidence_prs": [9713, 9778, 9794],
-  "scope_hints": ["backend/**", "desktop/macos/**"],
+  "evidence_prs": [
+    9713,
+    9778,
+    9794
+  ],
+  "scope_hints": [
+    "desktop/macos/**"
+  ],
   "status": "open"
 }

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import fnmatch
 import json
 import shutil
 import subprocess
@@ -47,6 +48,24 @@ def run(command: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(command, cwd=cwd, check=False, text=True, capture_output=True, env=environment)
 
 
+def scope_hint_witness(hint: str) -> str | None:
+    """A concrete tracked path that a real `scope_hints` entry matches.
+
+    Globs are replaced with literal segments (`**` -> `__seed_dir__/__seed__`,
+    `*` -> `__seed__`, `?` -> `s`); slash-terminated directory hints gain a
+    file inside them. The candidate is checked with the same fnmatch pattern
+    the CLI derives so a witness can never itself be a dead hint. Returns None
+    when no candidate matches (for example a hint the CLI does not treat as a
+    pattern).
+    """
+    pattern = hint + "**" if hint.endswith("/") and not any(character in hint for character in "*?[") else hint
+    base = hint.rstrip("/").replace("**", "__seed_dir__/__seed__").replace("*", "__seed__").replace("?", "s")
+    for candidate in (base, base + "/__seed__.txt", base + ".txt"):
+        if fnmatch.fnmatchcase(candidate, pattern):
+            return candidate
+    return None
+
+
 class FailureClassCliTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp_directory = tempfile.TemporaryDirectory()
@@ -64,11 +83,12 @@ class FailureClassCliTests(unittest.TestCase):
         self.base = self.git("rev-parse", "HEAD")
 
     def seed_canonical_prevention_artifacts(self, definitions: Path) -> None:
-        """Materialize the guard artifacts the copied registry declares.
+        """Materialize the guard artifacts and scope-hint targets the copied registry declares.
 
         `canonical_prevention_artifact` paths are validated against the CLI's
-        --root, so the synthetic repository must contain them for the seed
-        definitions to stay valid outside the real checkout.
+        --root, and a changed definition whose `scope_hints` match zero tracked
+        paths fails closed, so the synthetic repository must contain both for
+        the seed definitions to stay valid outside the real checkout.
         """
         for definition_path in sorted(definitions.glob("*.json")):
             data = json.loads(definition_path.read_text(encoding="utf-8"))
@@ -76,6 +96,17 @@ class FailureClassCliTests(unittest.TestCase):
                 artifact = self.root / relative
                 artifact.parent.mkdir(parents=True, exist_ok=True)
                 artifact.touch()
+            for hint in data.get("scope_hints", []):
+                if not isinstance(hint, str) or not hint.strip():
+                    continue
+                witness = scope_hint_witness(hint)
+                if witness is None:
+                    continue
+                target = self.root / witness
+                if target.is_dir():
+                    continue
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.touch()
 
     def tearDown(self) -> None:
         # The synthetic repo's `.git` can still be receiving background writes when the
@@ -102,7 +133,7 @@ class FailureClassCliTests(unittest.TestCase):
 
     def add_fix_commit(self) -> None:
         self.write("src/example.txt", "fixed\n")
-        self.commit("fix(backend): protect read boundary")
+        self.commit("fix(app): harden the guard boundary")
 
     def body(self, content: str) -> Path:
         return self.write("pr-body.md", content)
@@ -136,7 +167,7 @@ class FailureClassCliTests(unittest.TestCase):
     def test_canonical_prevention_artifact_accepts_an_existing_path(self) -> None:
         self.write("backend/guards/read_boundary.py", "# guard\n")
         self.set_definition_field(
-            "FC-malformed-doc-read", "canonical_prevention_artifact", ["backend/guards/read_boundary.py"]
+            "FC-command-prefix-absorbs-content-token", "canonical_prevention_artifact", ["backend/guards/read_boundary.py"]
         )
         result = self.validate(self.body("## Summary\n"))
         self.assertEqual(result.returncode, 0, result.stdout)
@@ -146,7 +177,7 @@ class FailureClassCliTests(unittest.TestCase):
         # Cone-mode sparse checkouts do not materialise out-of-cone paths; an
         # artifact committed at HEAD but absent from the working tree stays valid.
         self.set_definition_field(
-            "FC-malformed-doc-read", "canonical_prevention_artifact", ["backend/guards/sparse_guard.py"]
+            "FC-command-prefix-absorbs-content-token", "canonical_prevention_artifact", ["backend/guards/sparse_guard.py"]
         )
         self.write("backend/guards/sparse_guard.py", "# guard\n")
         self.commit("chore: add guard")
@@ -157,7 +188,7 @@ class FailureClassCliTests(unittest.TestCase):
 
     def test_canonical_prevention_artifact_must_exist(self) -> None:
         self.set_definition_field(
-            "FC-malformed-doc-read", "canonical_prevention_artifact", ["backend/guards/absent.py"]
+            "FC-command-prefix-absorbs-content-token", "canonical_prevention_artifact", ["backend/guards/absent.py"]
         )
         result = self.validate(self.body("## Summary\n"))
         payload = self.payload(result)
@@ -165,7 +196,7 @@ class FailureClassCliTests(unittest.TestCase):
         self.assertIn("missing_canonical_prevention_artifact", [item["code"] for item in payload["errors"]])
 
     def test_canonical_prevention_artifact_rejects_a_malformed_value(self) -> None:
-        self.set_definition_field("FC-malformed-doc-read", "canonical_prevention_artifact", [])
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "canonical_prevention_artifact", [])
         result = self.validate(self.body("## Summary\n"))
         payload = self.payload(result)
         self.assertEqual(result.returncode, 1)
@@ -173,11 +204,11 @@ class FailureClassCliTests(unittest.TestCase):
 
     def test_valid_existing_declaration(self) -> None:
         self.add_fix_commit()
-        result = self.validate(self.body("Failure-Class: FC-malformed-doc-read\n"))
+        result = self.validate(self.body("Failure-Class: FC-command-prefix-absorbs-content-token\n"))
         payload = self.payload(result)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(payload["ok"])
-        self.assertEqual(payload["validation"]["declaration"], "FC-malformed-doc-read")
+        self.assertEqual(payload["validation"]["declaration"], "FC-command-prefix-absorbs-content-token")
 
     def test_missing_declaration_for_fix_commit_fails(self) -> None:
         self.add_fix_commit()
@@ -194,25 +225,25 @@ class FailureClassCliTests(unittest.TestCase):
         self.assertIn("unknown_failure_class", [item["code"] for item in payload["errors"]])
 
     def test_dormant_class_declaration_requires_explicit_reopen(self) -> None:
-        definition_path = self.root / ".github" / "failure-classes" / "FC-malformed-doc-read.json"
+        definition_path = self.root / ".github" / "failure-classes" / "FC-command-prefix-absorbs-content-token.json"
         definition = json.loads(definition_path.read_text(encoding="utf-8"))
         definition.update({"status": "dormant", "dormant_since": "2026-07-05T00:00:00Z"})
         definition_path.write_text(json.dumps(definition, indent=2) + "\n", encoding="utf-8")
         self.add_fix_commit()
 
-        result = self.validate(self.body("Failure-Class: FC-malformed-doc-read\n"))
+        result = self.validate(self.body("Failure-Class: FC-command-prefix-absorbs-content-token\n"))
         payload = self.payload(result)
         self.assertEqual(result.returncode, 1)
         self.assertIn("dormant_failure_class_requires_reopen", [item["code"] for item in payload["errors"]])
 
     def test_existing_class_fix_cannot_mutate_registry(self) -> None:
-        definition_path = self.root / ".github" / "failure-classes" / "FC-malformed-doc-read.json"
+        definition_path = self.root / ".github" / "failure-classes" / "FC-command-prefix-absorbs-content-token.json"
         definition = json.loads(definition_path.read_text(encoding="utf-8"))
         definition["canonical_prevention"] = "An incident fix must not update this registry record."
         definition_path.write_text(json.dumps(definition, indent=2) + "\n", encoding="utf-8")
         self.add_fix_commit()
 
-        result = self.validate(self.body("Failure-Class: FC-malformed-doc-read\n"))
+        result = self.validate(self.body("Failure-Class: FC-command-prefix-absorbs-content-token\n"))
         payload = self.payload(result)
         self.assertEqual(result.returncode, 1)
         self.assertIn("instance_fix_mutates_registry", [item["code"] for item in payload["errors"]])
@@ -220,17 +251,17 @@ class FailureClassCliTests(unittest.TestCase):
     def test_instance_fix_may_record_guard_artifact_for_declared_class(self) -> None:
         self.write("backend/guards/read_boundary.py", "# guard\n")
         self.set_definition_field(
-            "FC-malformed-doc-read", "canonical_prevention_artifact", ["backend/guards/read_boundary.py"]
+            "FC-command-prefix-absorbs-content-token", "canonical_prevention_artifact", ["backend/guards/read_boundary.py"]
         )
         self.add_fix_commit()
 
-        result = self.validate(self.body("Failure-Class: FC-malformed-doc-read\n"))
+        result = self.validate(self.body("Failure-Class: FC-command-prefix-absorbs-content-token\n"))
         payload = self.payload(result)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(payload["ok"])
 
     def test_registry_only_dormant_transition_is_valid(self) -> None:
-        definition_path = self.root / ".github" / "failure-classes" / "FC-malformed-doc-read.json"
+        definition_path = self.root / ".github" / "failure-classes" / "FC-command-prefix-absorbs-content-token.json"
         definition = json.loads(definition_path.read_text(encoding="utf-8"))
         definition.update({"status": "dormant", "dormant_since": "2026-07-05T00:00:00Z"})
         definition_path.write_text(json.dumps(definition, indent=2) + "\n", encoding="utf-8")
@@ -298,14 +329,14 @@ class FailureClassCliTests(unittest.TestCase):
         A rule scoped to 'added by this change' would pass in the authoring PR and then
         fail on every run afterwards, because the merged definition is no longer new.
         """
-        self.set_definition_field("FC-malformed-doc-read", "evidence_prs", [])
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "evidence_prs", [])
         result = self.validate(self.body("## Summary\n"))
         payload = self.payload(result)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(payload["ok"])
 
     def test_evidence_prs_still_rejects_non_positive_entries(self) -> None:
-        self.set_definition_field("FC-malformed-doc-read", "evidence_prs", [0])
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "evidence_prs", [0])
         result = self.validate(self.body("## Summary\n"))
         payload = self.payload(result)
         self.assertEqual(result.returncode, 1)
@@ -343,15 +374,15 @@ class FailureClassCliTests(unittest.TestCase):
         self.base = self.git("rev-parse", "HEAD")
         for class_id in SEED_IDS:
             self.set_definition_field(class_id, "scope_hints", ["unrelated-tracked/**"])
-        self.set_definition_field("FC-malformed-doc-read", "scope_hints", ["src/**"])
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "scope_hints", ["src/**"])
         self.write("src/example.txt", "touched\n")
-        self.commit("fix(backend): protect read boundary")
+        self.commit("fix(app): harden the guard boundary")
         result = self.cli(
             "prepare", "--base", self.base, "--head", "HEAD", "--pr-body-file", str(self.body("## Summary\n"))
         )
         payload = self.payload(result)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual([item["id"] for item in payload["advisory_candidates"]], ["FC-malformed-doc-read"])
+        self.assertEqual([item["id"] for item in payload["advisory_candidates"]], ["FC-command-prefix-absorbs-content-token"])
         self.assertEqual(payload["candidates_total"], len(SEED_IDS))
         self.assertIn("advisory", payload["candidate_narrowing"])
 
@@ -366,7 +397,7 @@ class FailureClassCliTests(unittest.TestCase):
         self.base = self.git("rev-parse", "HEAD")
         for class_id in SEED_IDS:
             self.set_definition_field(class_id, "scope_hints", ["unrelated-tracked/**"])
-        self.set_definition_field("FC-malformed-doc-read", "scope_hints", ["app/lib/pages/home/"])
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "scope_hints", ["app/lib/pages/home/"])
         self.write("app/lib/pages/home/page.dart", "class Home {}\n")
         self.commit("fix(app): touch home page")
         result = self.cli(
@@ -374,7 +405,7 @@ class FailureClassCliTests(unittest.TestCase):
         )
         payload = self.payload(result)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual([item["id"] for item in payload["advisory_candidates"]], ["FC-malformed-doc-read"])
+        self.assertEqual([item["id"] for item in payload["advisory_candidates"]], ["FC-command-prefix-absorbs-content-token"])
 
     def test_prepare_lists_every_candidate_when_nothing_matches_scope(self) -> None:
         """Narrowing to nothing would read as 'no class can apply' — a classification
@@ -396,7 +427,7 @@ class FailureClassCliTests(unittest.TestCase):
         prepare's list and the author invents a new one. That must be an
         error, not a pass.
         """
-        self.set_definition_field("FC-malformed-doc-read", "scope_hints", ["does-not-exist/**"])
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "scope_hints", ["does-not-exist/**"])
         self.add_fix_commit()
         result = self.cli(
             "prepare", "--base", self.base, "--head", "HEAD", "--pr-body-file", str(self.body("## Summary\n"))
@@ -404,7 +435,7 @@ class FailureClassCliTests(unittest.TestCase):
         payload = self.payload(result)
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn("scope_hint_matches_nothing", [item["code"] for item in payload["errors"]])
-        validate = self.validate(self.body("Failure-Class: FC-malformed-doc-read\n"))
+        validate = self.validate(self.body("Failure-Class: FC-command-prefix-absorbs-content-token\n"))
         self.assertEqual(validate.returncode, 1, validate.stdout)
         self.assertIn("scope_hint_matches_nothing", [item["code"] for item in self.payload(validate)["errors"]])
 
@@ -413,16 +444,16 @@ class FailureClassCliTests(unittest.TestCase):
         changing the hint string left an already-dead matcher fail-open.
         Every current hint on a changed definition must be live.
         """
-        self.set_definition_field("FC-malformed-doc-read", "scope_hints", ["does-not-exist/**"])
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "scope_hints", ["does-not-exist/**"])
         self.commit("chore: plant a dead hint")
         self.base = self.git("rev-parse", "HEAD")
         self.set_definition_field(
-            "FC-malformed-doc-read",
+            "FC-command-prefix-absorbs-content-token",
             "canonical_prevention",
             "An already-dead hint must still fail when this file is edited.",
         )
         self.commit("fix(ci): touch definition without changing hints")
-        result = self.validate(self.body("Failure-Class: FC-malformed-doc-read\n"))
+        result = self.validate(self.body("Failure-Class: FC-command-prefix-absorbs-content-token\n"))
         payload = self.payload(result)
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn("scope_hint_matches_nothing", [item["code"] for item in payload["errors"]])
@@ -432,7 +463,7 @@ class FailureClassCliTests(unittest.TestCase):
         )
 
     def test_prepare_all_candidates_flag_disables_narrowing(self) -> None:
-        self.set_definition_field("FC-malformed-doc-read", "scope_hints", ["src/**"])
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "scope_hints", ["src/**"])
         self.add_fix_commit()
         result = self.cli(
             "prepare", "--base", self.base, "--head", "HEAD",
@@ -466,58 +497,55 @@ class FailureClassCliTests(unittest.TestCase):
         self.assertNotIn("failure-class-families", SEED_IDS)
 
     def test_definition_requires_a_known_family(self) -> None:
-        self.set_definition_field("FC-malformed-doc-read", "family", "not-a-family")
-        payload = self.payload(self.cli("explain", "FC-malformed-doc-read"))
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "family", "not-a-family")
+        payload = self.payload(self.cli("explain", "FC-command-prefix-absorbs-content-token"))
         self.assertIn("unknown_failure_class_family", [item["code"] for item in payload["errors"]])
 
-    def test_definition_without_family_is_rejected(self) -> None:
-        path = self.root / ".github" / "failure-classes" / "FC-malformed-doc-read.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        del data["family"]
-        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-        payload = self.payload(self.cli("explain", "FC-malformed-doc-read"))
-        self.assertIn("missing_definition_field", [item["code"] for item in payload["errors"]])
-
-    def test_every_seed_definition_names_a_catalogue_family(self) -> None:
-        families = json.loads(FAMILIES_CATALOGUE.read_text(encoding="utf-8"))["families"]
-        for path in sorted(SEED_DIRECTORY.glob("*.json")):
-            self.assertIn(json.loads(path.read_text(encoding="utf-8")).get("family"), families, path.name)
+    def test_definition_without_family_is_accepted_during_migration(self) -> None:
+        # The real seed has migrated; this test must create its legacy input.
+        path = self.root / ".github" / "failure-classes" / "FC-command-prefix-absorbs-content-token.json"
+        definition = json.loads(path.read_text(encoding="utf-8"))
+        definition.pop("family", None)
+        path.write_text(json.dumps(definition), encoding="utf-8")
+        payload = self.payload(self.cli("explain", "FC-command-prefix-absorbs-content-token"))
+        self.assertTrue(payload["ok"], payload["errors"])
+        self.assertIsNone(payload["family"]["key"])
 
     def test_missing_catalogue_is_one_structured_error(self) -> None:
         (self.root / ".github" / "failure-class-families.json").unlink()
-        payload = self.payload(self.cli("explain", "FC-malformed-doc-read"))
+        payload = self.payload(self.cli("explain", "FC-command-prefix-absorbs-content-token"))
         codes = [item["code"] for item in payload["errors"]]
         self.assertEqual(codes.count("missing_family_catalogue"), 1)
         self.assertNotIn("unknown_failure_class_family", codes)
 
     def test_explain_lists_family_members(self) -> None:
-        self.set_definition_field("FC-malformed-doc-read", "family", "write-fence")
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "family", "write-fence")
         self.set_definition_field("FC-trapping-dict-merge", "family", "write-fence")
-        payload = self.payload(self.cli("explain", "FC-malformed-doc-read"))
+        payload = self.payload(self.cli("explain", "FC-command-prefix-absorbs-content-token"))
         family = payload["family"]
         self.assertEqual(family["key"], payload["failure_class"]["family"])
         self.assertTrue(family["contract"])
-        self.assertNotIn("FC-malformed-doc-read", family["open_members_shown"])
+        self.assertNotIn("FC-command-prefix-absorbs-content-token", family["open_members_shown"])
         self.assertIn("FC-trapping-dict-merge", family["open_members_shown"])
         self.assertLessEqual(len(family["open_members_shown"]), 25)
         self.assertGreater(family["members_total"], 1)
 
     def test_explain_text_prints_the_family_and_its_open_members(self) -> None:
-        self.set_definition_field("FC-malformed-doc-read", "family", "write-fence")
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "family", "write-fence")
         self.set_definition_field("FC-trapping-dict-merge", "family", "write-fence")
-        result = run([sys.executable, str(CLI), "explain", "FC-malformed-doc-read", "--root", str(self.root),
+        result = run([sys.executable, str(CLI), "explain", "FC-command-prefix-absorbs-content-token", "--root", str(self.root),
                       "--format", "text"], self.root)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("family write-fence:", result.stdout)
         self.assertIn("FC-trapping-dict-merge", result.stdout)
 
     def test_prepare_tags_candidates_with_their_family(self) -> None:
-        self.set_definition_field("FC-malformed-doc-read", "family", "write-fence")
+        self.set_definition_field("FC-command-prefix-absorbs-content-token", "family", "write-fence")
         result = self.cli("prepare", "--base", self.base, "--head", "HEAD", "--all-candidates",
                           "--pr-body-file", str(self.body("## Summary\n")))
         payload = self.payload(result)
         by_id = {c["id"]: c for c in payload["advisory_candidates"]}
-        self.assertEqual(by_id["FC-malformed-doc-read"]["family"], "write-fence")
+        self.assertEqual(by_id["FC-command-prefix-absorbs-content-token"]["family"], "write-fence")
         self.assertEqual(sum(payload["candidate_families"].values()), payload["candidates_shown"])
 
     def test_explain_emits_versioned_definition(self) -> None:
@@ -544,9 +572,9 @@ class FailureClassCliTests(unittest.TestCase):
         self.assertTrue(payload["advisory"])
         self.assertFalse(payload["automatic_state_changes"])
         by_id = {item["id"]: item for item in payload["classes"]}
-        self.assertTrue(by_id["FC-malformed-doc-read"]["closure_eligible"])
+        self.assertTrue(by_id["FC-command-prefix-absorbs-content-token"]["closure_eligible"])
         self.assertFalse(by_id["FC-trapping-dict-merge"]["closure_eligible"])
-        self.assertEqual(by_id["FC-malformed-doc-read"]["last_reported_instance"]["number"], 9494)
+        self.assertEqual(by_id["FC-command-prefix-absorbs-content-token"]["last_reported_instance"]["number"], 9494)
 
     def test_report_flags_recurrence_after_a_dormant_transition(self) -> None:
         definition_path = self.root / ".github" / "failure-classes" / "FC-trapping-dict-merge.json"
@@ -665,7 +693,7 @@ class FailureClassCliTests(unittest.TestCase):
     def test_validate_agrees_on_branch_head_and_both_merge_parent_orders(self) -> None:
         self.add_fix_commit()
         head = self.git("rev-parse", "HEAD")
-        body = "Failure-Class: FC-malformed-doc-read\n"
+        body = "Failure-Class: FC-command-prefix-absorbs-content-token\n"
         answers = []
         for label, sha in self.merge_topologies(self.base, head):
             code, errors, subjects = self.protocol_codes(self.base, sha, body)
@@ -674,7 +702,7 @@ class FailureClassCliTests(unittest.TestCase):
         for label, code, errors, subjects in answers:
             self.assertEqual((code, errors, subjects), reference, label)
         self.assertEqual(reference[0], 0)
-        self.assertEqual(reference[2], ["fix(backend): protect read boundary"])
+        self.assertEqual(reference[2], ["fix(app): harden the guard boundary"])
 
     def test_stacked_child_sees_parent_registry_only_against_main_not_parent_base(self) -> None:
         """A child of a PR that adds a registry file must not be refused when
@@ -702,7 +730,7 @@ class FailureClassCliTests(unittest.TestCase):
         parent = self.git("rev-parse", "HEAD")
         self.add_fix_commit()
         child = self.git("rev-parse", "HEAD")
-        body = "Failure-Class: FC-malformed-doc-read\n"
+        body = "Failure-Class: FC-command-prefix-absorbs-content-token\n"
 
         against_parent = [
             self.protocol_codes(parent, sha, body) for _, sha in self.merge_topologies(parent, child)

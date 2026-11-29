@@ -4,7 +4,7 @@
 CallKit attempts did not establish an interruption. Use this driver's status and
 the separate microphone interruption/recovery oracle together; an attempted
 call or Siri action alone is insufficient. See
-[the agent guide](../../../../scripts/dev-harness/IPHONE_HARNESS.md).
+the repository guide for iOS native probes.
 
 This separate offline app has three bounded stimuli: default playback of
 generated silence, or `--capture` for competing microphone ownership with

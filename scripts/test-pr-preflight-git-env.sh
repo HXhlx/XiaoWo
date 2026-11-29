@@ -22,15 +22,15 @@ fixture_git -C "$WORK/main" commit -q --allow-empty -m init
 fixture_git -C "$WORK/main" worktree add -q "$WORK/linked"
 GITDIR="$(git -C "$WORK/linked" rev-parse --absolute-git-dir)"
 COMMON="$(git -C "$WORK/main" rev-parse --absolute-git-dir)"
-mkdir -p "$WORK/linked/scripts/dev-harness" "$WORK/linked/.github/scripts"
+mkdir -p "$WORK/linked/scripts" "$WORK/linked/.github/scripts"
 cp "$ROOT/scripts/pr-preflight" "$WORK/linked/scripts/pr-preflight"
 # Use the repository's normal resolver to select a supported real interpreter.
-source "$ROOT/scripts/dev-harness/_resolve_python.sh"
+source "$ROOT/scripts/python_env.sh"
 TEST_PYTHON="$(dev_harness_python)"
 export TEST_PYTHON
 
 # Scrubbing must precede the sourced resolver as well as both Python runners.
-cat > "$WORK/linked/scripts/dev-harness/_resolve_python.sh" <<'STUB'
+cat > "$WORK/linked/scripts/python_env.sh" <<'STUB'
 git init -q "$FIXTURE_REPO/resolver"
 dev_harness_python() { printf '%s\n' "$TEST_PYTHON"; }
 dev_harness_python_floor_ok() { return 0; }

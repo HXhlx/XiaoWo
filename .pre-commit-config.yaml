@@ -2,7 +2,7 @@
 #
 # Install:  pip install pre-commit && pre-commit install
 # Run all:  pre-commit run --all-files
-# Run one:  pre-commit run black --files backend/utils/translation.py
+# Run one:  pre-commit run <hook> --files <path>
 #
 # Timing (warm cache, M2 MacBook):
 #   black           ~0.3s   ruff            ~0.4s

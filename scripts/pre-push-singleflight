@@ -9,8 +9,8 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 cd "$ROOT"
 
-# shellcheck source=dev-harness/_resolve_python.sh
-source scripts/dev-harness/_resolve_python.sh
+# shellcheck source=python_env.sh
+source scripts/python_env.sh
 PYTHON_BIN="$(dev_harness_python)"
 export PYTHON="$PYTHON_BIN"
 

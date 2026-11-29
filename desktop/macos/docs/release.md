@@ -75,9 +75,9 @@ Stable is manual: Codemagic never promotes Stable. `desktop_promote_prod.yml` re
 
 Implementation checklist: pin/checksum verification, separate compatibility-floor assertions, runtime smoke receipt and artifact-backed release notes are implemented. For each release, retain the cold/warm staging and named-app launch evidence, then verify the signed candidate and its published notes before marking rollout complete.
 
-## Backend deployment workflows
+## Remote service
 
-The shared Python backend must contain the manifest/pointer endpoints before the first beta promotion. Deploy it separately with `gcp_backend.yml`; `desktop_backend_auto_dev.yml` owns development Python desktop-backend delivery, while `desktop_backend_prod.yml` and `desktop_backend_recover_prod.yml` own protected production delivery and retained-revision recovery. Merging desktop code does not deploy either production backend. Static GCS/CDN feed ownership remains follow-up work and is not the channel source of truth.
+This fork ships no backend: the apps talk to the configured remote service, which must contain the manifest/pointer endpoints before the first beta promotion. Deploying that service is outside this repository; merging desktop code deploys nothing server-side. Static GCS/CDN feed ownership remains follow-up work and is not the channel source of truth.
 
 ## Codemagic CLI & API
 

@@ -282,9 +282,6 @@ class UIEvidenceTests(unittest.TestCase):
             "app/lib/core/app_shell.dart": "class AppShell { Widget build(BuildContext context) => const MobileApp(); }",
             "app/lib/startup_failure_app.dart": "class StartupFailureApp extends StatelessWidget {}",
             "app/lib/theme.dart": "ThemeData buildOmiTheme() => ThemeData.dark();",
-            "web/frontend/src/Home.tsx": "x",
-            "web/frontend/src/styles/app.css": "x",
-            "web/admin/app/page.tsx": "x",
         }
         for path, text in cases.items():
             with self.subTest(path=path):
@@ -316,12 +313,12 @@ class UIEvidenceTests(unittest.TestCase):
         from run_checks import load_manifest, resolve_checks
 
         manifest = load_manifest(SCRIPT_DIR.parent / "checks-manifest.yaml")
-        paths = ("app/lib/pages/home.dart", UI_FILE, "desktop/macos/Desktop/Sources/Main.swift", "desktop/windows/src/views/Home.tsx", "desktop/windows/src/renderer/src/styles/globals.css", "web/frontend/src/Home.tsx", "web/admin/app/page.tsx")
+        paths = ("app/lib/pages/home.dart", UI_FILE, "desktop/macos/Desktop/Sources/Main.swift", "desktop/windows/src/views/Home.tsx", "desktop/windows/src/renderer/src/styles/globals.css")
         for path in paths:
             self.assertTrue(CHECK.is_ui_source(path), path)
             for lane in ("local", "ci"):
                 self.assertIn("ui-evidence", {check.id for check in resolve_checks(manifest, [path], lane)}, (path, lane))
-        for path in ("backend/main.py", "app/test/home.dart", "desktop/windows/src/main.js", "web/admin/lib/api.ts", "desktop/windows/src/main.ts"):
+        for path in ("scripts/report.py", "app/test/home.dart", "desktop/windows/src/main.js", "desktop/windows/src/main.ts"):
             self.assertFalse(CHECK.is_ui_source(path), path)
 
 

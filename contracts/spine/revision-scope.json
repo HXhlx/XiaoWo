@@ -10,20 +10,10 @@
     "app/lib/utils/analytics/registry/REGISTRY.md",
     "app/test/support/spine/contract.dart",
     "app/test/support/spine/widgets.dart",
-    "backend/AGENTS.md",
-    "backend/testing/e2e/test_client_compat_replay.py",
     "contracts/analytics/TRACKING_PLAN.md",
     "contracts/client-compat/README.md",
     "contracts/session/README.md",
-    "scripts/check_spine_contracts.py",
-    "scripts/dev-harness/AGENTS.md",
-    "scripts/dev-harness/CLIENT_COMPAT.md",
-    "scripts/dev-harness/LIVE_SESSIONS.md",
-    "scripts/dev-harness/MOBILE_SESSIONS.md",
-    "scripts/dev-harness/MOBILE_VERIFY.md",
-    "scripts/dev-harness/PENDING_CONTRACTS.md",
-    "scripts/dev-harness/contracts/live/README.md",
-    "scripts/dev-harness/tests/test_spine_mechanism.py"
+    "scripts/check_spine_contracts.py"
   ],
   "scaffolding": {
     ".github/scripts/check_agents_md_lean.py": [
@@ -141,12 +131,6 @@
     "contracts/session/session-evidence-v1.schema.json": [
       "530043f94cd00afb4fd5ca8461899d5ddc4261d29e4e7f51d38d2080bc0c38f5"
     ],
-    "docs/doc/developer/Contribution.mdx": [
-      "1994392151850bf455c7ed28eab94f06e419f55689beb5f1b46e87346f677057",
-      "c0c9b7e8b7fcd28231311a804c0930addaba539a8e943e508924afa92b850d41",
-      "db39ca83cb4d54701985302ee93d42261c2858b61e56bafa9b983b63431aca4a",
-      "f79eec1d2229c7a4d4ab4d454adb5d088370c7fdab3efe124ede3a10789e9260"
-    ],
     "scripts/check_app_addressability.py": [
       "933fbc49097edc46d3588c5a476848fda9d69d2e1ca2456b910261ed875dd5e8"
     ],
@@ -158,34 +142,6 @@
     ],
     "scripts/check_mobile_boundaries.py": [
       "a62fe096308fa28c178f2d2a1b2a997fbb7157e94aea34f2c1f42ce6f7882d9c"
-    ],
-    "scripts/dev-harness/contracts/live/live-session-v1.schema.json": [
-      "fe097aaa01773f4715f9b12e4e988b7e786e0fd701da0d95ce215fa568843008"
-    ],
-    "scripts/dev-harness/dev_harness/client_compat.py": [
-      "7705f938df8e2d18a9521f65845affc8286de8a947ddb5a5f224cf84404fd368"
-    ],
-    "scripts/dev-harness/dev_harness/live_session.py": [
-      "f44fba0511e008b214884f6ab8945fda80e9b78e5d01daedd8dc8961f96cade0",
-      "bd8d0bb0187231459cd0e93e49c188b93644f07c02b89b1cb2fee5027f210c67"
-    ],
-    "scripts/dev-harness/dev_harness/mobile_session.py": [
-      "e2fc30c20ff5ff369ef6e52dbec48a8c963b7f4b52c33f72febcb2aff11db4ec"
-    ],
-    "scripts/dev-harness/dev_harness/mobile_verify.py": [
-      "e744b8db6b7ad037ab8cbac2402d1e87cf10a9b256ceca174ae6c699b43bbbab"
-    ],
-    "scripts/dev-harness/dev_harness/session_evidence.py": [
-      "769f15b665a3ff9e6348a69f9b063155035af75117ebf936b1d2872952215e50"
-    ],
-    "scripts/dev-harness/tests/test_client_compat_catalog.py": [
-      "e4ceeb84badab3610c7ca3258523dae94834be2fcd749f11009d6cb189500d2e"
-    ],
-    "scripts/dev-harness/tests/test_event_registry.py": [
-      "c292ea2e787d093ab3a65c9a98f92acb5380cb9362ad02453f69ee23002f1cad"
-    ],
-    "scripts/dev-harness/tests/test_live_skeleton.py": [
-      "5781320d913a1499ab11fcbb8b19e7b1ff2af7f99a5c5e13b785a07726142171"
     ],
     "scripts/test_check_app_addressability.py": [
       "ae0112c700580c849b2b6ee8d581d3efad0ead17b6c632f30b7da7e7a4683f99"

@@ -1,5 +1,9 @@
 # Mobile sync polling storm: root cause and lane handoff
 
+> Historical record (2026-10). The backend commands and paths below refer to the
+> Python backend tree that has since left this fork; the client-side findings and
+> tests under `app/` remain current.
+
 Evidence date: 2026-10-11. Repository: BasedHardware/omi. Lane base:
 `3ff45c29874b`. No production calls, infrastructure edits, publication, or
 release were performed. Production traffic figures below come from the task

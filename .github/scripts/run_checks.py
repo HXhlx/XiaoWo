@@ -295,15 +295,6 @@ def changed_files(root: Path, base: str, head: str, include_worktree: bool = Fal
 
 
 def trigger_matches(pattern: str, path: str) -> bool:
-    if pattern == "@firestore-index-guard":
-        # The backend selector owns both the inventory scope and guard inputs.
-        # It and its inventory imports are stdlib-only; selection needs no venv.
-        backend_scripts = Path(__file__).resolve().parents[2] / "backend/scripts"
-        if str(backend_scripts) not in sys.path:
-            sys.path.insert(0, str(backend_scripts))
-        from select_backend_unit_tests import is_firestore_index_guard_path
-
-        return is_firestore_index_guard_path(path)
     if pattern == "all":
         return True
     if pattern.endswith("/**") and path.startswith(pattern[:-3].rstrip("/") + "/"):
@@ -311,7 +302,7 @@ def trigger_matches(pattern: str, path: str) -> bool:
     if fnmatch.fnmatchcase(path, pattern):
         return True
     # Path.match treats a slash-free pattern as a final-component glob, so a
-    # trigger written as `package.json` also selects `web/frontend/package.json`.
+    # trigger written as `package.json` also selects a nested `package.json`.
     # A literal trigger names one repo path. Glob patterns still use Path.match.
     if ("/" in pattern or glob.has_magic(pattern)) and PurePath(path).match(pattern):
         return True

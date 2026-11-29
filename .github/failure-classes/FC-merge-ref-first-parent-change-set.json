@@ -8,10 +8,11 @@
     "scripts/test-changed-files.sh",
     "scripts/test_failure_class.py",
     ".github/scripts/test_pr_preflight.py",
-    ".github/scripts/test_check_product_invariants.py",
-    "backend/tests/unit/test_changed_files_script.py"
+    ".github/scripts/test_check_product_invariants.py"
   ],
-  "evidence_prs": [14465],
+  "evidence_prs": [
+    14465
+  ],
   "scope_hints": [
     "scripts/changed-files",
     "scripts/failure-class",
@@ -21,8 +22,7 @@
     ".github/scripts/run_checks.py",
     ".github/scripts/check_product_invariants.py",
     ".github/scripts/test_pr_preflight.py",
-    ".github/scripts/test_check_product_invariants.py",
-    "backend/tests/unit/test_changed_files_script.py"
+    ".github/scripts/test_check_product_invariants.py"
   ],
   "status": "open"
 }

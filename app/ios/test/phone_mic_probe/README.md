@@ -30,7 +30,7 @@ installation are also enforced by code signing/iOS. It never provisions,
 registers, leases, installs, or launches a device automatically.
 
 For unattended qualification use the dedicated-device ownership rules in
-[`PHYSICAL_DEVICES.md`](../../../../scripts/dev-harness/PHYSICAL_DEVICES.md).
+the physical-device notes in this README.
 An explicitly authorized, operator-assisted session on a borrowed personal
 phone can use this separate probe without declaring the phone dedicated or
 registering it for future agents. Authorization applies to the active session;
@@ -138,11 +138,8 @@ and a reviewed assertion to the existing replay harness. Make the regression
 fail against the old production policy before fixing it. Do not automatically
 bless observed output as correct or label synthetic traces device evidence.
 
-Offline analyzer/discovery mutation tests are included in:
-
-```bash
-bash scripts/dev-harness/run-tests.sh
-```
+Offline analyzer/discovery mutation tests live next to the probe sources under
+`app/ios/test/`.
 
 After the session, stop the probe. Its recordings contain only metadata;
 remove the separately named app when the user is done with further runs.

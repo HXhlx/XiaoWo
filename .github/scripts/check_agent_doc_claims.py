@@ -73,22 +73,13 @@ class Claim(NamedTuple):
 
 CLAIMS: tuple[Claim, ...] = (
     Claim(
-        doc=".cursor/cloud-agent-environment.md",
-        doc_anchor="own pytest process",
-        code="backend/test.sh",
-        # Anchored on the default, not just the name: flipping the default to 0
-        # leaves the variable in place and would slip past a bare-name anchor.
-        code_anchor="BACKEND_PYTEST_FILE_ISOLATION:-1",
-        reason="per-file process isolation is the documented execution model, and is the default.",
-    ),
-    Claim(
-        doc=".cursor/cloud-agent-environment.md",
-        doc_anchor="reports **all** failing files",
-        code="backend/test.sh",
-        # The append, not the name: a runner that early-exits on the first
-        # failure could still declare the variable and pass a name-only anchor.
-        code_anchor="failed_test_paths+=(",
-        reason="the runner accumulates every failing file instead of halting at the first.",
+        doc="product/invariants/task-capture-suggestion-only.md",
+        doc_anchor="the desktop screen policy returns no creating outcome",
+        code="desktop/macos/Desktop/Sources/ProactiveAssistants/Assistants/TaskExtraction/ScreenCandidateAdapter.swift",
+        # The policy rule, not the enum name: adding a creating case would keep
+        # the enum and its name while breaking the sentence that cites it.
+        code_anchor="I1: no outcome here may create a task",
+        reason="the invariant's guard list describes the desktop screen policy; the adapter must still encode it.",
     ),
 )
 # Deliberately no claim binding a doc to another doc. An anchor satisfied by
@@ -132,9 +123,9 @@ def check_claim(repo: Path, claim: Claim) -> list[str]:
 def self_test() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp)
-        (repo / "backend").mkdir()
-        doc, code = repo / "AGENTS.md", repo / "backend" / "test.sh"
-        claim = Claim("AGENTS.md", "halts at the first", "backend/test.sh", "ISOLATION_FLAG", "test claim")
+        (repo / "tools").mkdir()
+        doc, code = repo / "AGENTS.md", repo / "tools" / "test.sh"
+        claim = Claim("AGENTS.md", "halts at the first", "tools/test.sh", "ISOLATION_FLAG", "test claim")
 
         doc.write_text("halts at the first failing file\n")
         code.write_text("use=${ISOLATION_FLAG:-1}\n")
@@ -151,7 +142,7 @@ def self_test() -> None:
         missing_doc = check_claim(repo, claim._replace(doc="MISSING.md"))
         assert "missing or unreadable" in missing_doc[0], "missing doc file must fail"
 
-        missing_code = check_claim(repo, claim._replace(code="backend/gone.sh"))
+        missing_code = check_claim(repo, claim._replace(code="tools/gone.sh"))
         assert "missing or unreadable" in missing_code[0], "missing code file must fail"
 
         # A file that exists but is not decodable text must report, not raise.

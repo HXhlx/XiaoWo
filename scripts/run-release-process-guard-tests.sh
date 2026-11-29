@@ -3,16 +3,14 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# shellcheck source=dev-harness/_resolve_python.sh
-source "$ROOT_DIR/scripts/dev-harness/_resolve_python.sh"
+# shellcheck source=python_env.sh
+source "$ROOT_DIR/scripts/python_env.sh"
 
-if ! BACKEND_PYTHON="$(dev_harness_canonical_python)" \
-  || ! "$BACKEND_PYTHON" -c "import pytest, yaml" >/dev/null 2>&1; then
-  "$ROOT_DIR/backend/scripts/sync-python-deps.sh"
-  if ! BACKEND_PYTHON="$(dev_harness_canonical_python)"; then
-    echo "FAIL: dependency sync did not create the canonical backend/.venv interpreter." >&2
-    exit 1
-  fi
+if ! PYTHON_BIN="$(dev_harness_canonical_python)" \
+  || ! "$PYTHON_BIN" -c "import pytest, yaml" >/dev/null 2>&1; then
+  echo "FAIL: this guard requires a Python >= 3.10 interpreter with PyYAML and pytest." >&2
+  echo "      Install them with: python3 -m pip install pyyaml pytest (or select one with PYTHON=)." >&2
+  exit 1
 fi
 
-exec "$BACKEND_PYTHON" -m pytest "$ROOT_DIR/.github/scripts/test_check_release_process_guards.py" -q "$@"
+exec "$PYTHON_BIN" -m pytest "$ROOT_DIR/.github/scripts/test_check_release_process_guards.py" -q "$@"

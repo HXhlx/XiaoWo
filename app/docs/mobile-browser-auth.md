@@ -118,7 +118,7 @@ Complete resolution of #21378 also needs #21355's separate web sign-in fix.
 That PR changes the Firebase helper origin: its web client and generated Bun
 proxy are one coordinated release unit, and its exact Google/Apple callback
 settings must be verified before that change is rolled out. Follow the
-`web/app/docs/firebase-auth.md` from #21355, including authorized-domain coverage
+the upstream web app's Firebase auth doc from #21355 (not shipped in this fork), including authorized-domain coverage
 (a configured parent domain can cover its subdomains). Verify Google/Apple
 sign-in, referral return, cancellation and destination preservation in the
 provider-connected integration environment. Simulator/browser acceptance is

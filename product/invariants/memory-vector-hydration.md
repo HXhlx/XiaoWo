@@ -1,6 +1,6 @@
 # INV-MEM-2: Vector hydration fail-closed
 
-**Status:** locked
+**Status:** proposed
 **Statement:** Vector search hits are candidate memory IDs only. Every hit
 must hydrate against an authoritative `memory_items` record and pass projection
 freshness and access checks before it may appear in user-visible results.
@@ -23,16 +23,10 @@ candidates), never raw vector IDs.
 
 ## Guard tests
 
-- `backend/tests/unit/test_inv_mem_1_guard.py` — behavioral tests for
-  `hydrate_and_filter_vector_hits` (missing authoritative items, stale projection,
-  archive denied in default mode without repair candidates)
-- `backend/tests/unit/test_memory_search_gateway.py` — extended hydration gateway cases
-
+- No guard runs in this fork: the hydration gateway and its behavioural tests left with the backend.
+ The statement still binds client decoders and surfaces; re-lock with a client-side guard if one lands.
 ## Path globs
 
-- `backend/models/memory_search_gateway.py`
-- `backend/utils/memory/vector_search_service.py`
-- `backend/database/memory_vector_*.py`
 
 ## PR rule
 

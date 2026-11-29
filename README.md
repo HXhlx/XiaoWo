@@ -45,7 +45,7 @@ Starts the Windows desktop app from source using the public config in `.env.exam
 
 > **Requirements:** [Node.js](https://nodejs.org/)
 
-In a development worktree, run `make setup` once. It installs the Git hooks and syncs the pinned backend Python environment that some pre-push checks use. Mobile and desktop environments stay opt-in.
+In a development worktree, run `make setup` once. It installs the Git hooks. Mobile and desktop environments stay opt-in.
 
 ```bash
 make setup
@@ -54,13 +54,13 @@ make setup
 <details>
 <summary>Full Installation</summary>
 
-For local development with the full backend stack:
+The macOS app connects to the configured remote service; there is no local
+backend to configure.
 
 1. Install prerequisites
 
 ```bash
 xcode-select --install
-uv --version
 ```
 
 2. Clone and configure
@@ -68,7 +68,7 @@ uv --version
 ```bash
 git clone https://github.com/BasedHardware/omi.git
 cd omi/desktop/macos
-cp ../../backend/.env.template ../../backend/.env
+cp .env.example .env   # set the service address you want to target
 ```
 
 3. Build and run
@@ -97,33 +97,28 @@ cd app && bash setup.sh ios    # or: bash setup.sh android
 │                                                         │
 │  ┌────────────────┐    ┌───────────────────┐            │
 │  │ macOS App      │    │ Mobile App        │            │
-│  │ (Swift/Python) │    │ (Flutter)         │            │
+│  │ (Swift)        │    │ (Flutter)         │            │
 │  └───────┬────────┘    └─────────┬─────────┘            │
 │          │   HTTPS/WS            │                      │
 └──────────┼───────────────────────┼──────────────────────┘
            │                       │
            ▼                       ▼
 ┌─────────────────────────────────────────────────────────┐
-│                  小蜗 Backend (Python)                  │
+│        小蜗 Backend (hosted service, or in-process)      │
 │                                                         │
-│  ┌─────────┐  ┌──────────┐  ┌─────────┐  ┌──────────┐  │
-│  │ Listen  │  │ Pusher   │  │ VAD     │  │ Diarizer │  │
-│  │ (REST)  │  │ (WS)     │  │ (GPU)   │  │ (GPU)    │  │
-│  └─────────┘  └──────────┘  └─────────┘  └──────────┘  │
-│  ┌─────────┐  ┌──────────┐  ┌─────────┐  ┌──────────┐  │
-│  │ STT     │  │ Firestore│  │ Redis   │  │ LLMs     │  │
-│  │         │  │ (DB)     │  │ (Cache) │  │ (AI)     │  │
-│  └─────────┘  └──────────┘  └─────────┘  └──────────┘  │
+│  The mobile app can host the Dart backend in its own    │
+│  process (--dart-define=OMI_EMBEDDED_BACKEND=true) with  │
+│  on-device STT / TTS / embedding surfaces instead of a  │
+│  second server.                                         │
 └─────────────────────────────────────────────────────────┘
 ```
 
 | Component | Path | Stack |
 |-----------|------|-------|
-| **macOS app** | [`desktop/macos/`](desktop/macos/) | Swift, SwiftUI, Python desktop backend |
+| **macOS app** | [`desktop/macos/`](desktop/macos/) | Swift, SwiftUI |
+| Windows desktop app | [`desktop/windows/`](desktop/windows/) | Electron, TypeScript |
 | Mobile app | [`app/`](app/) | Flutter (iOS & Android) |
-| Backend API | [`backend/`](backend/) | Python, FastAPI, Firebase |
-| SDKs | [`sdks/`](sdks/) | Device (Python/Swift/RN + multi-lang protocol) |
-| AI Personas | [`web/personas-open-source/`](web/personas-open-source/) | Next.js |
+| On-device backend | [`tools/flutter_backend/`](tools/flutter_backend/) | Dart (in-process, optional) |
 
 </details>
 

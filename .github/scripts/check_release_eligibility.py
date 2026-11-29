@@ -279,13 +279,8 @@ def validate_action(text: str) -> list[str]:
             "identity validation step must run the immutable identity verifier",
         ),
         (identity_step, "git merge-base --is-ancestor", "identity validation step must enforce main ancestry"),
-        (uv_step, "enable-cache: true", "release eligibility uv setup must enable the deterministic dependency cache"),
+        (uv_step, 'version: "0.11.13"', "release eligibility uv setup must pin the uv version"),
         (bun_step, f"uses: {BUN_SETUP_ACTION}", "release eligibility Bun setup must use the pinned setup action"),
-        (
-            uv_step,
-            "cache-dependency-glob: backend/openapi-requirements.txt",
-            "release eligibility uv setup must key the OpenAPI dependency cache",
-        ),
         (
             preflight_step,
             ".github/scripts/run_checks.py",

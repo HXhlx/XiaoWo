@@ -79,7 +79,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Resolve current CI tier
         id: tier
@@ -105,7 +105,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -186,7 +186,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -328,7 +328,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -336,13 +336,6 @@ jobs:
           channel: stable
           flutter-version: 3.44.5
           cache: true
-
-      # The canonical verify entrypoint resolves the dev-harness python; its
-      # import probe needs python-dotenv (same dependency the backend venv
-      # provides locally). Nothing else: the lane is synthetic-fixture,
-      # loopback-only, and secret-free — safe for untrusted fork PRs.
-      - name: Install dev-harness python deps
-        run: python3 -m pip install --quiet --disable-pip-version-check python-dotenv
 
       - name: Resolve Flutter dependencies
         working-directory: app
@@ -365,13 +358,13 @@ jobs:
         working-directory: app
         run: dart run build_runner build --delete-conflicting-outputs
 
-      # Same command as the local lane (SCA-490): focused fast feedback with
-      # mechanical discovery, receipt validation, and fail-closed selection.
-      - name: Run hermetic seeded journeys
+      # The app suite is the hermetic journey lane: every test under app/test/
+      # is offline, loopback-only and secret-free, so it is safe for fork PRs.
+      - name: Run hermetic Flutter tests
         id: journeys
+        working-directory: app
         run: |
-          bash scripts/dev-harness/mobile-verify.sh fast --all \
-            --evidence-dir "$GITHUB_WORKSPACE/journey-evidence" --json
+          bash test.sh
 
       - name: Upload journey evidence
         if: ${{ always() && steps.journeys.conclusion != 'skipped' }}
@@ -402,7 +395,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Free runner disk space
         # ubuntu-latest ships with ~14GB free; the Gradle build runs out of
@@ -551,7 +544,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - uses: actions/setup-java@v5
         with:
@@ -662,7 +655,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - uses: actions/setup-java@v5
         with:
@@ -778,7 +771,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Select and assert pinned Xcode
         run: desktop/macos/scripts/run-swift-ci.sh --select-toolchain
@@ -797,17 +790,16 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-desktop-swift-tools-v3-xcode266-
 
-      # The macOS-scoped selection includes desktop-beta-admission-firestore-
-      # contention, whose run.sh needs backend/.venv or uv (the same fallback
-      # desktop-swift-ci.yml relies on). Nightly 39586610411 failed the iOS
-      # job at that check's setup with neither present.
+      # Manifest checks on this job resolve Python through uv, the same
+      # fallback desktop-swift-ci.yml relies on. (Nightly 39586610411 failed the
+      # iOS job at a since-removed check's setup with no interpreter present.)
       - name: Install uv for manifest checks
         uses: astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a
         with:
-          # v7.4 resolves an exact version offline; 7.5 and later fetch the
-          # astral-sh/versions manifest on every install and hard-fail CI when
-          # that single request blips. Matches desktop-swift-ci.yml and
-          # backend/Dockerfile UV_VERSION.
+          # Exact version resolves locally; an unset version means "latest",
+          # which fetches the astral-sh/versions manifest and has hard-failed
+          # CI on that network call. Matches desktop-swift-ci.yml and the
+          # release-eligibility action.
           version: "0.11.13"
 
       - name: Run macOS-scoped iOS manifest checks
@@ -959,7 +951,7 @@ jobs:
       - name: Inventory all nightly paths
         if: inputs.nightly_main_sha != ''
         shell: bash
-        run: git ls-files -- . ':!omi/**' ':!omiGlass/**' > /tmp/nightly-all-files.txt
+        run: git ls-files -- . > /tmp/nightly-all-files.txt
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2

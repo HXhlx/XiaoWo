@@ -41,30 +41,12 @@ jobs:
           ref: ${{ inputs.release_tag }}
           fetch-depth: 0
 
-      - name: Verify live desktop-backend chat compatibility
+      - name: Verify live remote API health
         run: |
           set -euo pipefail
-          curl -fsS --max-time 15 \
-            https://desktop-backend-hhibjajaja-uc.a.run.app/health \
-            > /tmp/desktop-backend-health.json
-          jq -e '
-            .status == "healthy"
-            and .service == "omi-desktop-backend"
-            and .chat_contract_version == "1"
-          ' /tmp/desktop-backend-health.json >/dev/null
           if ! curl -fsS --max-time 15 https://api.omi.me/health > /tmp/api-backend-health.json; then
             echo '{}' > /tmp/api-backend-health.json
           fi
-
-      - name: Report backend drift
-        run: |
-          set -euo pipefail
-          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
-          python3 .github/scripts/check_desktop_backend_drift.py \
-            --desktop-backend-health /tmp/desktop-backend-health.json \
-            --api-backend-health /tmp/api-backend-health.json \
-            --base origin/main \
-            --summary-file "$GITHUB_STEP_SUMMARY"
 
       - name: Validate stable promotion request
         env:
@@ -185,7 +167,6 @@ jobs:
               value = health.get(key)
               return value if isinstance(value, str) and value else None
 
-          desktop = json.load(open("/tmp/desktop-backend-health.json"))
           try:
               api = json.load(open("/tmp/api-backend-health.json"))
           except OSError:
@@ -195,12 +176,6 @@ jobs:
           if os.environ["EXPECTED_RELEASE_ID"]:
               payload["expected_current_release_id"] = os.environ["EXPECTED_RELEASE_ID"]
           payload["serving_backends"] = {
-              "desktop_backend": {
-                  "release_sha": sha(desktop),
-                  "release_channel": optional_text(desktop, "backend_release_channel"),
-                  "chat_contract_version": optional_text(desktop, "chat_contract_version"),
-                  "health_url": "https://desktop-backend-hhibjajaja-uc.a.run.app/health",
-              },
               "api_backend": {
                   "release_sha": sha(api),
                   "health_url": "https://api.omi.me/health",
@@ -213,25 +188,6 @@ jobs:
             --data-binary @/tmp/desktop-stable-pointer.json https://api.omi.me/v2/desktop/channels/promote \
             > /tmp/desktop-stable-pointer-response.json
           python3 -m json.tool /tmp/desktop-stable-pointer-response.json
-
-      - name: Bridge stable for legacy desktop clients
-        env:
-          PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-        run: |
-          set -euo pipefail
-          SERVICE_URL=$(gcloud run services describe desktop-backend --region us-central1 --project "$PROJECT_ID" --format='value(status.url)')
-          RELEASE_SECRET=$(gcloud secrets versions access latest --secret=RELEASE_SECRET --project "$PROJECT_ID")
-          python3 - <<'PY' > /tmp/legacy-desktop-release.json
-          import json
-          manifest = json.load(open('/tmp/desktop-release-manifest.json'))
-          print(json.dumps({"version": manifest["version"], "build_number": manifest["build_number"],
-              "download_url": manifest["zip_url"], "ed_signature": manifest["ed_signature"], "changelog": manifest["changelog"],
-              "is_live": True, "is_critical": manifest["mandatory"], "channel": "stable"}))
-          PY
-          RESPONSE=$(curl -sS -w '\n%{http_code}' -X POST -H 'Content-Type: application/json' \
-            -H "X-Release-Secret: $RELEASE_SECRET" --data-binary @/tmp/legacy-desktop-release.json "${SERVICE_URL%/}/updates/releases")
-          CODE=$(printf '%s\n' "$RESPONSE" | tail -n1)
-          test "$CODE" = 201 -o "$CODE" = 409 || { printf '%s\n' "$RESPONSE" >&2; exit 1; }
 
       - name: Publish latest stable repair route
         env:

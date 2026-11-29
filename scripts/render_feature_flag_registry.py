@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render backend/docs/feature-flag-registry.md from config/feature-flags.yaml.
+"""Render product/feature-flag-registry.md from config/feature-flags.yaml.
 
 Deterministic: the as-of date comes from --as-of or the committed doc's own
 header marker, never from wall-clock time, so CI drift checks are stable.
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".github/scripts"))
 from run_checks import _parse_yaml_subset
 
-DOC_PATH = "backend/docs/feature-flag-registry.md"
+DOC_PATH = "product/feature-flag-registry.md"
 REGISTRY_PATH = "config/feature-flags.yaml"
 AS_OF = re.compile(r"<!-- feature-flag-registry as-of: (\d{4}-\d{2}-\d{2}) -->")
 GENERATED_NOTICE = (

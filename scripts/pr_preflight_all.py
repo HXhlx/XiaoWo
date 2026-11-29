@@ -47,21 +47,7 @@ from run_checks import (  # noqa: E402
     load_manifest,
     manifest_changed_check_ids,
     resolve_check_selections,
-    trigger_matches,
     validate_manifest,
-)
-
-RATCHET_GATE_ID = "backend-ratchet-preflight"
-# Runs the backend ratchet guard tests through backend/test.sh under background
-# priority. Selected only when backend files change.
-RATCHET_GATE_TRIGGERS = ("backend/**",)
-RATCHET_CHECK = Check(
-    id=RATCHET_GATE_ID,
-    command=("make", "backend-ratchet-preflight"),
-    triggers=RATCHET_GATE_TRIGGERS,
-    lanes=("local", "ci"),
-    reason="run every backend ratchet guard test (test_*ratchet*.py plus the reason-label enums) "
-    "through backend/test.sh before pushing a backend change",
 )
 
 DEFAULT_BUDGET_SECONDS = 300.0
@@ -295,11 +281,6 @@ def _select_gates(
         manifest, files, lane, platform=detect_platform(), manifest_changed_ids=changed_ids
     )
     gates = [(selection.check, selection.matched_paths) for selection in selections]
-    ratchet_paths = tuple(
-        path for path in files if any(trigger_matches(pattern, path) for pattern in RATCHET_GATE_TRIGGERS)
-    )
-    if ratchet_paths:
-        gates.append((RATCHET_CHECK, ratchet_paths))
     return gates, manifest_errors
 
 

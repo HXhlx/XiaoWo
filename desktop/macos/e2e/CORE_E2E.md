@@ -1,24 +1,20 @@
 # Desktop Core E2E
 
-Tiered desktop confidence ladder built on `dev-harness` (`make dev-up` + `PROVIDER_MODE=offline`), the local automation bridge, and `omi-harness` typed v2 flows.
+Tiered desktop confidence ladder built on the local automation bridge, the configured remote service, and `omi-harness` typed v2 flows. There is no local Python backend in this fork: the desktop build points at the service address configured in `desktop/macos/.env`.
 
 **Primary entry:** `desktop/macos/scripts/desktop-core-harness.sh`
 
 ## Quick start (T1 on macOS)
 
-**Hermetic T2 (recommended — local Auth emulator + offline stack):**
+**T2 (recommended — remote service + seeded harness profile):**
 
 ```bash
-# 1. Boot local stack (requires Docker for Typesense)
-PROVIDER_MODE=offline make dev-up
-
-# 2. Launch named bundle with harness profile (signs in seeded alice user)
-make desktop-run-local DESKTOP_APP_NAME=omi-core-e2e DESKTOP_USER=alice
+# 1. Launch named bundle with harness profile
+cd desktop/macos && OMI_APP_NAME=omi-core-e2e ./run.sh
 # Note the Automation bridge port printed by run.sh (worktree-specific, not always 47777).
 
-# 3. Run tier 2 in another terminal (use --port from run.sh output)
-cd desktop/macos
-./scripts/desktop-core-harness.sh --tier 2 --bundle omi-core-e2e --port <PORT> --keep-stack
+# 2. Run tier 2 in another terminal (use --port from run.sh output)
+./scripts/desktop-core-harness.sh --tier 2 --bundle omi-core-e2e --port <PORT>
 ```
 
 **T1 smoke (navigation only; can use Omi Dev auth seed):**
@@ -36,15 +32,7 @@ cd desktop/macos
 ./scripts/desktop-core-harness.sh --fault-suite --port <PORT>
 ```
 
-Do **not** mix `omi-auth-seed.sh` (Omi Dev prod session) with `make desktop-run-local` (Auth emulator) — the app will boot unsigned-in.
-
-Linux / CI static gate (desktop checks only — backend contracts run in the sibling `contracts` job):
-
-```bash
-./desktop/macos/scripts/desktop-core-harness.sh --self-check --skip-backend-contracts
-```
-
-Local full T0 (includes backend preflight + pytest desktop contracts):
+Linux / CI static gate (desktop checks only):
 
 ```bash
 ./desktop/macos/scripts/desktop-core-harness.sh --self-check
@@ -54,9 +42,9 @@ Local full T0 (includes backend preflight + pytest desktop contracts):
 
 | Tier | Where | Time | Contents | Command |
 | --- | --- | --- | --- | --- |
-| **T0** | Linux + macOS, CI | <2 min | flow lint, gauntlet `--self-check`; backend contracts locally or in CI `contracts` job | `--tier 0` / `--self-check` |
+| **T0** | Linux + macOS, CI | <2 min | flow lint, gauntlet `--self-check` | `--tier 0` / `--self-check` |
 | **T1** | macOS agent-local | ~5 min | all flows with `tier: 1` metadata on bridge lane | `--tier 1` |
-| **T2** | macOS agent-local; **qualification tier** | ~15 min | dev-up offline (enforced); all flows with `tier <= 2` + spatial overlay swift tests | `--tier 2` |
+| **T2** | macOS agent-local; **qualification tier** | ~15 min | all flows with `tier <= 2` + spatial overlay swift tests against the configured service | `--tier 2` |
 | **Fault** | macOS agent-local | ~5 min | `omi-fault-inject` + `omi-fault` bundle; `chat-fault-5xx.yaml` (backend 5xx → surfaced chat error) | `--fault-suite` |
 | **T3** | macOS opt-in | 30+ min | agent continuity gauntlet (live LLM/BYOK) | `--tier 3` |
 | **Live P2** | macOS agent-local | varies | `tier: manual` flows — walker / TCC / external URL / destructive gates; **not** qualification tier | `omi-harness run e2e/flows/<name>.yaml --lane bridge` |
@@ -164,19 +152,18 @@ as revision-specific evidence.
 1. Read `manifest.json` for tier, git SHA, per-flow pass/fail.
 2. Read `summary.md` for human summary.
 3. For failed flows, open `flows/<name>/` for `omi-harness` step artifacts.
-4. T2 hermetic failures: confirm `provider_mode: offline` in `manifest.json`, `PROVIDER_MODE=offline` in dev-harness `config-digest.json`, `OMI_LLM_STUB=1` on Rust backend, and the bridge `/health` source receipt. If a live stack or differently built bundle is already up, the harness fails loudly instead of reusing it.
-5. **`dev-up failed: Port 8085 for firestore is already in use by a foreign process`:** Another harness instance (or stale Firebase emulator) owns the default ports. Either `make dev-down` on the owning worktree, or set a separate `OMI_INSTANCE` / harness state root before `PROVIDER_MODE=offline make dev-up`. If emulators are healthy but process records are stale, flows can still be qualified manually: launch `make desktop-run-local DESKTOP_APP_NAME=omi-core-e2e DESKTOP_USER=alice`, note the automation port, then run each T2 flow with `python3 scripts/omi-harness run e2e/flows/<name>.yaml --lane bridge --port <PORT>`.
+4. T2 failures: confirm the launched bundle points at the intended service and the bridge `/health` source receipt matches. If a differently built bundle is already up, the harness fails loudly instead of reusing it.
+5. Flows can still be qualified manually: launch a named bundle, note the automation port, then run each flow with `python3 scripts/omi-harness run e2e/flows/<name>.yaml --lane bridge --port <PORT>`.
 6. T3 failures: check LLM credentials / quota; inspect gauntlet evidence under `.harness/agent-continuity-gauntlet/`.
 
 ## Wave 8 qualification (2026-07-09)
 
-- **Harness gate:** `desktop-core-harness.sh --tier 2` blocked on `dev-up` port 8085 conflict (foreign Firestore emulator); see playbook item 5.
-- **Manual T2 qualification:** 32/32 tier-2 flows green via `omi-harness` bridge lane against `omi-core-e2e` on port 47877 (`make desktop-run-local` + seeded `happy_path` scenario).
-- **Static gate:** `desktop-core-harness.sh --self-check --skip-backend-contracts` passed; `DesktopAutomationSecondaryActionTests` (17 tests) passed.
+- **Manual T2 qualification:** 32/32 tier-2 flows green via `omi-harness` bridge lane against `omi-core-e2e` on port 47877.
+- **Static gate:** `desktop-core-harness.sh --self-check` passed; `DesktopAutomationSecondaryActionTests` (17 tests) passed.
 
 ## Hermetic vs live
 
-- **Hermetic (T2):** `make dev-up` with `PROVIDER_MODE=offline` (verified via config digest + service health; non-offline stacks abort), Rust `OMI_LLM_STUB=1`, bridge transcript seam — no real LLM or mic/STT.
+- **T2:** the configured service plus the bridge transcript seam — no real mic/STT on the bridge lane.
 - **Live P2 (manual):** Walker or hybrid flows for TCC, external URLs, destructive gates, and OAuth-adjacent paths. Not included in the qualification-tier matrix.
 - **Live (T3):** Real provider credentials; agent continuity gauntlet.
 
@@ -190,4 +177,4 @@ for a successful `get_memories`, then continues the same child session and
 requires a second successful memory-tool invocation. Evidence is written under
 `.harness/agent-continuity-gauntlet/`.
 
-See also `desktop/macos/e2e/SKILL.md`, `desktop/macos/e2e/feature-vector.md`, and `scripts/dev-harness/`.
+See also `desktop/macos/e2e/SKILL.md` and `desktop/macos/e2e/feature-vector.md`.

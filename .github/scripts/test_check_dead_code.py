@@ -19,7 +19,7 @@ from pathlib import Path
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 CHECKER = REPOSITORY_ROOT / ".github" / "scripts" / "check_dead_code.py"
 
-from check_dead_code import scan_agent, scan_backend, scan_flutter, scan_windows  # noqa: E402
+from check_dead_code import scan_agent, scan_flutter, scan_windows  # noqa: E402
 
 
 def run_checker(root: Path, *extra: str) -> subprocess.CompletedProcess[str]:
@@ -57,18 +57,6 @@ def build_fake_checkout(root: Path) -> None:
     write(root, "app/lib/widgets/contract_interface.dart", "abstract class Contract {}\n")
     write(root, "app/lib/widgets/gen/generated.dart", "// generated\n")
     write(root, "app/lib/widgets/model.g.dart", "// generated\n")
-    # backend: live via `from utils import x` (package-submodule edge), dead,
-    # allowlisted, entrypoint-class, and mention-only (demoted, never dead).
-    write(root, "backend/routers/api.py", "from utils import live_helper\nfrom utils.other import helper\n\ndef route():\n    return live_helper.helper()\n")
-    write(root, "backend/utils/__init__.py", "")
-    write(root, "backend/utils/live_helper.py", "helper = lambda: 1\n")
-    write(root, "backend/utils/other/__init__.py", "")
-    write(root, "backend/utils/other/helper.py", "value = 2\n")
-    write(root, "backend/utils/dead_module.py", "unused = True\n")
-    write(root, "backend/utils/legacy_contract.py", "contract = True\n")
-    write(root, "backend/utils/scratch_cli.py", "print('scratch')\nif __name__ == '__main__':\n    raise SystemExit(1)\n")
-    write(root, "backend/utils/mentioned_only.py", "flag = False\n")
-    write(root, "backend/routers/telemetry.py", "LABEL = 'utils.mentioned_only'\n")
     # agent: live via relative import, live via dynamic import(), dead, allowlisted.
     write(root, "desktop/macos/agent/src/index.ts", (
         "import { live } from './runtime/live';\n"
@@ -103,7 +91,6 @@ def seed_allowlist(root: Path) -> None:
     allowlist = {
         "entries": [
             {"path": "app/lib/widgets/contract_interface.dart", "reason": "codegen contract inputs, unimported by design"},
-            {"path": "backend/utils/legacy_contract.py", "reason": "lifecycle-permanent ops tooling"},
             {"path": "desktop/macos/agent/src/runtime/fixture_contract.ts", "reason": "contract test fixtures module"},
             {"path": "desktop/windows/src/renderer/src/fixture.testkit.ts", "reason": "intentional test infrastructure"},
         ]
@@ -111,14 +98,12 @@ def seed_allowlist(root: Path) -> None:
     path = root / ".github/scripts/dead_code"
     path.mkdir(parents=True, exist_ok=True)
     (path / "flutter.allowlist.json").write_text(json.dumps(allowlist), encoding="utf-8")
-    (path / "backend.allowlist.json").write_text(json.dumps(allowlist), encoding="utf-8")
     (path / "agent.allowlist.json").write_text(json.dumps(allowlist), encoding="utf-8")
     (path / "windows.allowlist.json").write_text(json.dumps(allowlist), encoding="utf-8")
 
 
 DEAD_BY_AREA = {
     "flutter": "app/lib/widgets/dead_widget.dart",
-    "backend": "backend/utils/dead_module.py",
     "agent": "desktop/macos/agent/src/runtime/dead.ts",
     "windows": "desktop/windows/src/renderer/src/dead.tsx",
 }
@@ -155,21 +140,21 @@ class DeadCodeRatchetTests(unittest.TestCase):
         git("add", "-A")
         git("commit", "-qm", "fixture")
         git("sparse-checkout", "init", "--cone")
-        git("sparse-checkout", "set", "backend", ".github")
+        git("sparse-checkout", "set", "desktop/macos/agent", ".github")
 
-        # app/ and desktop/ are cone-excluded: their areas carry no signal in
-        # this worktree and are skipped, not failed; CI's dense run enforces.
-        for area in ("flutter", "agent", "windows"):
+        # app/ and desktop/windows/ are cone-excluded: their areas carry no signal
+        # in this worktree and are skipped, not failed; CI's dense run enforces.
+        for area in ("flutter", "windows"):
             result = run_checker(self.root, "--area", area)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("skipped", result.stdout)
 
         # An area inside the cone keeps enforcing: the seeded dead file fails.
-        result = run_checker(self.root, "--area", "backend")
+        result = run_checker(self.root, "--area", "agent")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
 
         # A user deletion inside the cone is NOT sparse exclusion and fails.
-        git("sparse-checkout", "set", "backend", ".github", "app")
+        git("sparse-checkout", "set", "desktop/macos/agent", ".github", "app")
         (self.root / "app" / "lib" / "main.dart").unlink()
         result = run_checker(self.root, "--area", "flutter")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -191,18 +176,6 @@ class DeadCodeRatchetTests(unittest.TestCase):
         scan = scan_flutter(self.root)
         self.assertNotIn("app/lib/widgets/gen/generated.dart", scan.dead)
         self.assertNotIn("app/lib/widgets/model.g.dart", scan.dead)
-
-    def test_backend_trap_edges_keep_live_files_alive_and_demote_the_rest(self) -> None:
-        seed_allowlist(self.root)
-        scan = scan_backend(self.root)
-        # `from utils import live_helper` must edge to utils/live_helper.py.
-        self.assertNotIn("backend/utils/live_helper.py", scan.dead)
-        # `from utils.other import helper` must edge into the nested package.
-        self.assertNotIn("backend/utils/other/helper.py", scan.dead)
-        # __main__-guard files are entrypoint-class, not dead.
-        self.assertNotIn("backend/utils/scratch_cli.py", scan.dead)
-        # A dotted mention demotes to manual review instead of auto-dead.
-        self.assertNotIn("backend/utils/mentioned_only.py", scan.dead)
 
     def test_ts_dynamic_import_alias_and_spawned_sibling_edges(self) -> None:
         seed_allowlist(self.root)
@@ -244,14 +217,14 @@ class DeadCodeRatchetTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("freshly_dead.dart", result.stdout)
         # Deleting a baselined file lets --update-baseline prune the entry.
-        (self.root / DEAD_BY_AREA["backend"]).unlink()
-        result = run_checker(self.root, "--update-baseline", "--area", "backend")
+        (self.root / DEAD_BY_AREA["agent"]).unlink()
+        result = run_checker(self.root, "--update-baseline", "--area", "agent")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("1 pruned", result.stdout)
         floor = json.loads(
-            (self.root / ".github/scripts/dead_code/backend.baseline.json").read_text(encoding="utf-8")
+            (self.root / ".github/scripts/dead_code/agent.baseline.json").read_text(encoding="utf-8")
         )
-        self.assertNotIn("backend/utils/dead_module.py", floor["unreachable"])
+        self.assertNotIn("desktop/macos/agent/src/runtime/dead.ts", floor["unreachable"])
 
     def test_stale_allowlist_entry_warns_without_failing(self) -> None:
         seed_allowlist(self.root)
@@ -285,17 +258,6 @@ class DeadCodeRatchetTests(unittest.TestCase):
         self.assertNotIn("app/lib/build_output/generated_widget.dart", scan.dead)
         # The tracked dead file is still caught: this filters the checkout, not the verdict.
         self.assertIn(DEAD_BY_AREA["flutter"], scan.dead)
-
-    def test_gitignored_backend_module_is_not_reported_dead(self) -> None:
-        git_init(self.root)
-        write(self.root, ".gitignore", "/backend/utils/local_secrets.py\n")
-        write(self.root, "backend/utils/local_secrets.py", "TOKEN = 'x'\n")
-        git_stage_all(self.root)
-
-        scan = scan_backend(self.root)
-
-        self.assertNotIn("backend/utils/local_secrets.py", scan.dead)
-        self.assertIn(DEAD_BY_AREA["backend"], scan.dead)
 
     def test_gitignored_typescript_file_is_not_reported_dead(self) -> None:
         """scan_ts is shared by the agent and windows areas, so it needs its own case."""
@@ -331,7 +293,7 @@ class DeadCodeRatchetTests(unittest.TestCase):
 
     def test_scan_is_deterministic_across_runs(self) -> None:
         seed_allowlist(self.root)
-        for scanner in (scan_flutter, scan_backend, scan_agent, scan_windows):
+        for scanner in (scan_flutter, scan_agent, scan_windows):
             self.assertEqual(scanner(self.root), scanner(self.root))
 
     def test_missing_entry_files_fail_closed_with_guidance(self) -> None:

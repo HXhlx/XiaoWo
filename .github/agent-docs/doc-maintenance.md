@@ -6,8 +6,8 @@ Read this before changing an `AGENTS.md`, adding a rule, or adding a check.
 
 - **Root `AGENTS.md`** — cross-component rules and the index, nothing else. It loads in
   every session for every task, so every line is paid for constantly.
-- **Component `AGENTS.md`** (`backend/`, `app/`, `desktop/macos/`, `.github/`,
-  `web/admin/`, `omi/firmware/`) — that component's detail. Agents load the nearest one
+- **Component `AGENTS.md`** (`app/`, `desktop/macos/`, `desktop/windows/`, `.github/`)
+  — that component's detail. Agents load the nearest one
   just-in-time.
 - **`.github/agent-docs/`** — reference an agent needs occasionally and can be pointed to, like
   this file or `fallback-telemetry.md`.
@@ -45,7 +45,7 @@ Do not raise a budget to admit detail that has a component-guide home.
 - A PR changing setup, test commands, safety rules, service boundaries, or env vars
   updates the matching guide in the same PR.
 - Architecture, core-flow, and API changes update the Mintlify docs under
-  `docs/doc/developer/`.
+  the owning component.
 - Product direction or locked invariants update `PRODUCT.md` and
   `product/invariants/`, including the invariant's guard test.
 - After a failure, improve the responsible implementation, test, tool diagnostic,

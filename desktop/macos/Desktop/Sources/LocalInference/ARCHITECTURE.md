@@ -129,7 +129,7 @@ funding signal in the follow-up. Current main's transcription exhaustion alone
 does not enforce a shared cloud-processing cap on the server.
 
 Upload reuses the existing schema-v1 `client_processing` projection and transcript
-hash contract (`backend/models/client_processing.py`, read-only inspection).
+hash contract (the remote service's client-processing model, read-only inspection).
 Projections remain display-only, never canonical `structured`, task/memory/vector
 input. Stored retry bytes and thermal stored-only behavior are unchanged. Backend
 policy chooses whether to display a projection; this client change neither changes

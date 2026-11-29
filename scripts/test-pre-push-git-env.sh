@@ -31,11 +31,11 @@ fixture_git init -q "$WORK/main"
 fixture_git -C "$WORK/main" commit -q --allow-empty -m init
 fixture_git -C "$WORK/main" worktree add -q "$WORK/linked"
 
-mkdir -p "$WORK/linked/scripts/dev-harness"
+mkdir -p "$WORK/linked/scripts"
 cp "$ROOT/scripts/pre-push" "$WORK/linked/scripts/pre-push"
 # The gate sources this before starting anything else. The stub stands in for
 # that first child: it does what the check self-tests do, then ends the run.
-cat > "$WORK/linked/scripts/dev-harness/_resolve_python.sh" <<'STUB'
+cat > "$WORK/linked/scripts/python_env.sh" <<'STUB'
 git init -q "$FIXTURE_REPO"
 exit 0
 STUB

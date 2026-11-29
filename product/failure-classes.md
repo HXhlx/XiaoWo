@@ -89,7 +89,9 @@ in the same change; other definition edits still require a registry-only lifecyc
 
 ## Legacy narrative entries
 
-These predate the JSON registry and are kept for their closure history.
+These predate the JSON registry and are kept for their closure history. Canonical fix
+paths name the Python backend tree that left this fork; they are historical records, not
+live guards.
 
 | Class | Violated contract | Canonical fix primitive | Status | Closed by | Not covered |
 | --- | --- | --- | --- | --- | --- |

@@ -14,8 +14,7 @@
     "app/lib/pages/paywall/paywall_checkout.dart",
     "app/lib/utils/cancel_pending_purchase.dart",
     "desktop/macos/Desktop/Sources/MainWindow/Pages/Settings/Components/SettingsContentView+BillingHelpers.swift",
-    "desktop/windows/src/renderer/src/lib/billing.ts",
-    "web/app/src/components/settings/PlansSheet.tsx"
+    "desktop/windows/src/renderer/src/lib/billing.ts"
   ],
   "status": "open"
 }

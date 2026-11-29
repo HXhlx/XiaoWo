@@ -49,7 +49,7 @@ final class OnDeviceMeetingIdentityCallTileTests: XCTestCase {
       .deletingLastPathComponent()  // macos
       .deletingLastPathComponent()  // desktop
       .deletingLastPathComponent()  // repository root
-      .appendingPathComponent("backend/tests/fixtures/meeting_identity/call_tile_vectors.json")
+      .appendingPathComponent("desktop/macos/Desktop/Tests/fixtures/meeting_identity/call_tile_vectors.json")
   }
 
   func testSharedCallTileVectorsMatchTheBackendRule() throws {

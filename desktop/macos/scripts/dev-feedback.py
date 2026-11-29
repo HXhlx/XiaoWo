@@ -31,14 +31,6 @@ SWIFT_WATCH_INPUTS = (
     "Desktop/ObjCExceptionCatcher",
     "Desktop/CWebP",
 )
-PYTHON_WATCH_INPUTS = (
-    "../../backend/desktop_backend.py",
-    "../../backend/routers",
-    "../../backend/database",
-    "../../backend/utils",
-    "../../backend/requirements.txt",
-    "../../backend/pylock.toml",
-)
 
 # `swift test --filter` exits 0 when the filter matches nothing, so the reported
 # test counts — not the exit code — decide whether the selected coverage ran.
@@ -113,24 +105,16 @@ def test_command_for(desktop_root: Path, language: str, test_filter: str) -> Tes
             ),
             cwd=desktop_root,
         )
-    if language == "python":
-        return TestCommand(
-            language=language,
-            test_filter=selected_filter,
-            command=(".venv/bin/python", "-m", "pytest", selected_filter),
-            cwd=desktop_root.parent.parent / "backend",
-        )
     raise ValueError(f"unsupported test language: {language!r}")
 
 
 def watch_paths(desktop_root: Path, language: str) -> tuple[Path, ...]:
     """Return only source, test, and package inputs for the selected language."""
 
-    relative_inputs = SWIFT_WATCH_INPUTS if language == "swift" else PYTHON_WATCH_INPUTS
-    if language not in {"swift", "python"}:
+    if language != "swift":
         raise ValueError(f"unsupported test language: {language!r}")
     resolved_root = desktop_root.resolve()
-    return tuple(resolved_root / relative_path for relative_path in relative_inputs)
+    return tuple(resolved_root / relative_path for relative_path in SWIFT_WATCH_INPUTS)
 
 
 def _entry_fingerprint(path: Path) -> tuple[str, str, int, int]:
@@ -373,16 +357,15 @@ def parser() -> argparse.ArgumentParser:
         default=0.25,
         help="quiet time before rerunning after a save (default: 0.25)",
     )
-    argument_parser.add_argument("language", choices=("swift", "python"), help="focused test runner")
-    argument_parser.add_argument("test_filter", metavar="FILTER", help="non-empty XCTest or pytest test path")
+    argument_parser.add_argument("language", choices=("swift",), help="focused test runner")
+    argument_parser.add_argument("test_filter", metavar="FILTER", help="non-empty XCTest test path")
     return argument_parser
 
 
 def validate_layout(desktop_root: Path, language: str) -> None:
-    expected_path = desktop_root / "Desktop/Package.swift" if language == "swift" else desktop_root.parent.parent / "backend/desktop_backend.py"
+    expected_path = desktop_root / "Desktop/Package.swift"
     if not expected_path.is_file():
-        expected_file = "Desktop/Package.swift" if language == "swift" else "backend/desktop_backend.py"
-        raise ValueError(f"{expected_file} was not found under desktop root {desktop_root}")
+        raise ValueError(f"Desktop/Package.swift was not found under desktop root {desktop_root}")
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:

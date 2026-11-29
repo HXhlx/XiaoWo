@@ -71,4 +71,3 @@ exactly the deleted count and missing-recording reports do not rise.
 - `app/lib/services/wals/**`
 - `app/ios/Runner/Ble/**`
 - `app/android/app/src/main/kotlin/com/friend/ios/ble/**`
-- `omi/firmware/omi/src/lib/core/**`

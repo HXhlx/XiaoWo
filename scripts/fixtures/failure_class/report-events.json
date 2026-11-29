@@ -4,7 +4,7 @@
     {
       "number": 9494,
       "merged_at": "2026-07-01T00:00:00Z",
-      "body": "Failure-Class: FC-malformed-doc-read\n"
+      "body": "Failure-Class: FC-command-prefix-absorbs-content-token\n"
     },
     {
       "number": 9288,
