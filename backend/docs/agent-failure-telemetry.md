@@ -171,7 +171,7 @@ human-review surface. The report never pages anyone.
 No uid, no session id, no refs, no content in any counter label or report
 field — the Dream telemetry rule ("metric labels never contain owner IDs,
 refs or content", `backend/docs/runbooks/dream-agent.md`) applied fleet-wide.
-The weekly job reads only Omi's own structured log events, and the stored
+The weekly job reads only 小蜗's own structured log events, and the stored
 report is global aggregates. Because there are no per-owner rows, the k-anon
 gate is not needed *for this document*; anything that later wants
 owner-scoped failure rows must go through `agent-defect-reports.md`'s

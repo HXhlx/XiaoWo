@@ -3,7 +3,7 @@
 Status: approval-independent implementation seam; production admission is closed.
 
 This design owns delegated credentials that let Omi read data from an external
-provider. It does not replace Omi sign-in, Omi's first-party developer OAuth,
+provider. It does not replace 小蜗 sign-in, 小蜗's first-party developer OAuth,
 inbound app OAuth, or task-provider OAuth. Those are separate trust boundaries
 even when they share PKCE/state helpers.
 
@@ -30,7 +30,7 @@ families, clients, projects, consent attempts, credentials, and lifecycle rows:
 The alias registry canonicalizes Google's documented `userinfo.email` alias.
 Any other added scope, or any missing scope, rejects activation. Gmail remains
 a restricted-scope integration: `gmail.readonly` requires both Google OAuth
-verification and current CASA evidence when Omi's backend receives the data.
+verification and current CASA evidence when 小蜗's backend receives the data.
 
 The provider kill switch and deployment evidence live in
 `config/external_oauth_admission.json`. The checked-in manifest is deliberately

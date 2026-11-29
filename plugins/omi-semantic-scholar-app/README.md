@@ -1,6 +1,6 @@
-# Omi Semantic Scholar App
+# 小蜗 Semantic Scholar App
 
-A standalone no-auth Omi integration app that provides chat tools for discovering academic papers from Semantic Scholar.
+A standalone no-auth 小蜗 integration app that provides chat tools for discovering academic papers from Semantic Scholar.
 
 ## Tools
 
@@ -17,6 +17,6 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8080
 
 ## Manifest
 
-The Omi tools manifest is served at:
+The 小蜗 tools manifest is served at:
 
 - `/.well-known/omi-tools.json`

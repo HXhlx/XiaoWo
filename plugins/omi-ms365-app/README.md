@@ -1,8 +1,8 @@
-# Microsoft 365 Omi Integration
+# Microsoft 365 小蜗 Integration
 
-Full-featured Microsoft 365 integration for Omi — bringing Outlook Mail, Outlook
+Full-featured Microsoft 365 integration for 小蜗 — bringing Outlook Mail, Outlook
 Calendar, Microsoft Teams chats and meetings, SharePoint and OneDrive into
-Omi's chat and conversation capabilities.
+小蜗的 chat and conversation capabilities.
 
 ## Features
 
@@ -22,7 +22,7 @@ Omi's chat and conversation capabilities.
 
 1. Go to [Azure Portal](https://portal.azure.com) → **Microsoft Entra ID** → **App registrations** → **+ New registration**
 2. Configure:
-   - **Name**: `Omi Microsoft 365`
+   - **Name**: `小蜗 Microsoft 365`
    - **Account types**: *Accounts in any organizational directory and personal Microsoft accounts* (multi-tenant)
    - **Redirect URI**: Web → `http://localhost:8080/auth/microsoft/callback` (adjust after deploy)
 3. After creation, note the **Application (client) ID** and **Directory (tenant) ID** (`common` for multi-tenant).
@@ -72,9 +72,9 @@ This app is a vanilla FastAPI service. Any PaaS that supports Python + Redis wor
 5. Railway auto-installs `requirements.txt` and starts via `railway.toml`.
 6. After deploy, update Azure → **Authentication** with the final redirect URI.
 
-### 3. Register with Omi
+### 3. Register with 小蜗
 
-Create or update your Omi app and set:
+Create or update your 小蜗 app and set:
 
 | Field | Value |
 |---|---|
@@ -108,7 +108,7 @@ curl -X POST http://localhost:8080/tools/search_emails \
 ```
 
 Tool parameters travel flat at the top level of the body next to `uid`, which is
-how the Omi backend calls every chat tool. Run the hermetic dispatch tests with
+how the 小蜗 backend calls every chat tool. Run the hermetic dispatch tests with
 `python3 test_tool_dispatch.py` (no credentials or network).
 
 ## API endpoints
@@ -140,8 +140,8 @@ how the Omi backend calls every chat tool. Run the hermetic dispatch tests with
 |---|---|
 | `/setup/ms365?uid=...` | Start OAuth flow |
 | `/auth/microsoft/callback` | OAuth redirect target |
-| `/setup_check?uid=...` | Return `{is_setup_completed: bool}` for Omi |
-| `/.well-known/omi-tools.json` | Tool manifest Omi consumes |
+| `/setup_check?uid=...` | Return `{is_setup_completed: bool}` for 小蜗 |
+| `/.well-known/omi-tools.json` | Tool manifest 小蜗 consumes |
 | `/webhook/memory` | Memory webhook (no-op placeholder) |
 
 ## Required environment variables
@@ -163,7 +163,7 @@ how the Omi backend calls every chat tool. Run the hermetic dispatch tests with
 omi-ms365-app/
 ├── main.py              # FastAPI app + tool dispatch
 ├── config.py            # Settings + Graph scope list
-├── omi-tools.json       # Tool manifest Omi reads
+├── omi-tools.json       # Tool manifest 小蜗 reads
 ├── services/
 │   ├── auth.py          # Microsoft OAuth + MSAL
 │   ├── storage.py       # Redis / in-memory token store

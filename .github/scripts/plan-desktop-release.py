@@ -12,7 +12,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-CODEMAGIC_CHECK_NAME = "Release OMI Desktop (Swift)"
+CODEMAGIC_CHECK_NAME = "Release 小蜗 Desktop (Swift)"
 RELEASE_ELIGIBILITY_CHECK_NAME = "Release Eligibility"
 REQUIRED_SOURCE_CHECKS: dict[str, str] = {
     RELEASE_ELIGIBILITY_CHECK_NAME: ".github/workflows/release-eligibility.yml",

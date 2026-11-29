@@ -1,6 +1,6 @@
-# ShipBob Integration for Omi
+# ShipBob Integration for 小蜗
 
-A voice-enabled ShipBob integration for Omi that allows users to manage inventory, create Warehouse Receiving Orders (WROs), and track orders using natural language.
+A voice-enabled ShipBob integration for 小蜗 that allows users to manage inventory, create Warehouse Receiving Orders (WROs), and track orders using natural language.
 
 ## Features
 
@@ -67,9 +67,9 @@ python main.py
 3. Set the environment variables
 4. Deploy from this directory
 
-## Omi App Configuration
+## 小蜗 App Configuration
 
-When creating the Omi app, use these URLs (replace `YOUR_DOMAIN` with your deployed URL):
+When creating the 小蜗 app, use these URLs (replace `YOUR_DOMAIN` with your deployed URL):
 
 | Setting | URL |
 |---------|-----|
@@ -91,7 +91,7 @@ When creating the Omi app, use these URLs (replace `YOUR_DOMAIN` with your deplo
 ## Chat Tool Authentication
 
 All chat-tool endpoints (`/select-channel` and `/tools/*`) require a shared
-secret so only the trusted Omi backend can invoke them. The caller presents
+secret so only the trusted 小蜗 backend can invoke them. The caller presents
 `SHIPBOB_TOOLS_SECRET` either as an `Authorization: Bearer <secret>` header or
 a `shipbob_tools_token` query parameter. Requests without a valid secret are
 rejected with `401` (or `503` when the secret is not configured).

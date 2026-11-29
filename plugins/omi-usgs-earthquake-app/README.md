@@ -1,6 +1,6 @@
-# USGS Earthquake Omi Integration
+# USGS Earthquake 小蜗 Integration
 
-Check recent earthquake activity from Omi chat without connecting an account.
+Check recent earthquake activity from 小蜗 chat without connecting an account.
 
 ## What it does
 
@@ -11,9 +11,9 @@ Check recent earthquake activity from Omi chat without connecting an account.
 
 The app uses read-only USGS API calls. No OAuth or API key is required.
 
-## Omi App Configuration
+## 小蜗 App Configuration
 
-Use these values when creating the Omi app:
+Use these values when creating the 小蜗 app:
 
 | Field | Value |
 |-------|-------|
@@ -69,4 +69,4 @@ http://localhost:8080/.well-known/omi-tools.json
 
 ## Data Notes
 
-USGS earthquake data can be preliminary and may be revised after review. The app includes that caveat in tool responses so Omi does not present earthquake information as final safety guidance.
+USGS earthquake data can be preliminary and may be revised after review. The app includes that caveat in tool responses so 小蜗 does not present earthquake information as final safety guidance.

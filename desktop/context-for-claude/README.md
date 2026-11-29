@@ -2,23 +2,23 @@
 
 A menu-bar-only macOS app that keeps Claude caught up on what you see and say.
 
-It captures the two ambient streams Omi already captures — audio (your mic, plus the other side of
-your calls) and screen (active window and its text) — transcribes the audio via **Omi cloud ASR**
+It captures the two ambient streams 小蜗 already captures — audio (your mic, plus the other side of
+your calls) and screen (active window and its text) — transcribes the audio via **小蜗云 ASR**
 (`/v4/listen`), runs **on-device Parakeet in parallel on Apple Silicon only**, uploads finished
-conversations to your Omi account, and serves all of it to Claude over MCP.
+conversations to your 小蜗账号, and serves all of it to Claude over MCP.
 
 The point: you stop explaining context to Claude. It asks Context for Claude instead.
 
-> Standalone. It is not part of the Omi desktop app, shares no code or data with it, and is not
+> Standalone. It is not part of 小蜗桌面端, shares no code or data with it, and is not
 > meant to be merged.
 
 ## What you need
 
 - macOS 14.4 or later
-- Apple Silicon **or** Intel (Intel uses cloud transcription only — a signed-in Omi account and
+- Apple Silicon **or** Intel (Intel uses cloud transcription only — a signed-in 小蜗账号 and
   network are required for transcripts; offline/airgap is unsupported on Intel)
 - Xcode 26 / Swift 6.2
-- An Omi account
+- 一个小蜗账号
 - A code-signing certificate. Any self-signed one works; `scripts/build.sh` tells you how to make
   one in about thirty seconds if you have none.
 
@@ -35,7 +35,7 @@ prints the absolute path of the MCP binary. Flags: `--no-install`, `--clean`, `-
 `scripts/build.sh` builds for the **host architecture** (no arm64-only triple). For Intel QA, build
 on an Intel Mac (or ship a universal/lipo’d release artifact).
 
-Then follow onboarding. It is one click: sign in to Omi, grant microphone, call audio and screen,
+Then follow onboarding. It is one click: sign in to 小蜗, grant microphone, call audio and screen,
 and it registers itself with Claude Code and Claude Desktop and starts at login. On Apple Silicon,
 onboarding may also warm the on-device Parakeet model (~600 MB); Intel skips that step.
 
@@ -46,7 +46,7 @@ session that was already open will not see Context for Claude until it is relaun
 
 `build.sh` refuses to ad-hoc sign. An ad-hoc signature changes on every build, so macOS treats each
 build as a different app and revokes Screen Recording and microphone consent every time — for every
-Omi app on the machine. A stable identity is the only reason the grants stick.
+小蜗 app on the machine. A stable identity is the only reason the grants stick.
 
 The same fact is why shipping an update is not routine: an update replaces the signed bundle, so a
 release signed with a different certificate than the one before it revokes every user's permissions
@@ -57,7 +57,7 @@ at once, silently. See [`docs/releasing.md`](docs/releasing.md).
 Installed copies update themselves with [Sparkle](https://sparkle-project.org) — the same mechanism
 `desktop/macos` uses, with none of its identity. The shared micro-app update platform serves an
 identity-scoped feed for this app, while Context retains its own EdDSA key and bundle. An update
-prompt shows this app's name, icon and release notes, and never Omi's.
+prompt shows this app's name, icon and release notes, and never 小蜗的.
 
 Updates download and verify in the background. Installation stays behind an explicit
 "Install and Relaunch" prompt because replacing the signed bundle can affect capture permissions.
@@ -93,23 +93,23 @@ nothing at all.
 
 Twelve tools. The descriptions are written for Claude, so it reaches for them unprompted. In
 addition to searching captured context, Claude can look at your actual screen, and can list, create,
-edit, and delete durable Omi memories through the user's provisioned MCP key; those writes go to
-Omi's canonical memory store.
+edit, and delete durable 小蜗 memories through the user's provisioned MCP key; those writes go to
+小蜗的 canonical memory store.
 
 | tool | answers |
 |---|---|
-| `recall` | "What do I know about X?" — searches live local capture **and** your Omi history |
+| `recall` | "What do I know about X?" — searches live local capture **and** your 小蜗 history |
 | `recent` | "What's going on right now?" — the last N minutes, local, no backend lag |
 | `conversations` | Recent conversations with time, duration, app and preview |
-| `transcript` | One conversation in full (Omi: named speakers; local capture: me/them by mic vs system) |
+| `transcript` | One conversation in full (小蜗: named speakers; local capture: me/them by mic vs system) |
 | `screen` | What was on screen: window titles and their text |
 | `look` | Your screen **as an image** — the pixels, so Claude can see it |
 | `activity` | The shape of a day — contiguous blocks per app |
 | `status` | Capture health and coverage windows, for both halves |
-| `get_memories` | The user's durable Omi memories, listed directly |
-| `create_memory` | Save a durable fact to Omi's canonical memory store |
-| `edit_memory` | Correct the content of an existing Omi memory |
-| `delete_memory` | Remove an Omi memory when the user asks to forget it |
+| `get_memories` | The user's durable 小蜗 memories, listed directly |
+| `create_memory` | Save a durable fact to 小蜗的 canonical memory store |
+| `edit_memory` | Correct the content of an existing 小蜗 memory |
+| `delete_memory` | Remove a 小蜗 memory when the user asks to forget it |
 
 `look` is the one that changes what Claude can be asked to do. "Does this look right?" stops being a
 question you answer by pasting a screenshot, and Claude can check its own UI work by building it,
@@ -127,7 +127,7 @@ recorded, so Claude can tell "that never happened" apart from "that was never ca
 when cloud ASR is unavailable, `status` and the menu bar say so explicitly rather than inventing
 coverage.
 
-Local hits are literal full-text matches. Omi's are a **semantic** search with no relevance floor —
+Local hits are literal full-text matches. 小蜗的 are a **semantic** search with no relevance floor —
 it returns nearest neighbours even when nothing matches — so those are counted separately, labelled
 as related rather than matching, and carry a caveat telling Claude to treat them as leads.
 
@@ -139,9 +139,9 @@ Context for Claude.app                        context-for-claude-mcp
   sys ─┼→ AudioMixer ─→ /v4/listen ─┐
        │                 (cloud ASR) │
        └→ Parakeet* ────────────────┼→ context.db (SQLite, WAL, FTS5) ←┘ read-only
-                                    └→ Omi memories (canonical API writes)
+                                    └→ 小蜗 memories (canonical API writes)
   screen → Vision OCR ──────────────┘         │
-                                              └→ Omi account (from-segments + screen-activity)
+                                              └→ 小蜗账号 (from-segments + screen-activity)
 
   * Apple Silicon only — runs in parallel with cloud ASR (local resilience). Never loaded on Intel.
 ```
@@ -183,7 +183,7 @@ swift test        # 1,057 tests
 
 Hermetic — no network, no live services. Note that `OmiKeyResolver` deliberately refuses to resolve
 any credential while XCTest is loaded; without that the suite quietly picks up a developer's own key
-and starts querying a real Omi account.
+and starts querying a real 小蜗账号.
 
 ```bash
 python3 scripts/eval.py   # answer quality, scored
@@ -199,9 +199,9 @@ regression: `docs/evals.md`.
 
 ## Known issues
 
-- **Screen sync returns HTTP 500.** Omi's Rust desktop-backend fails to authenticate itself to
+- **Screen sync returns HTTP 500.** 小蜗的 Rust desktop-backend fails to authenticate itself to
   Firestore (`Expected OAuth 2 access token`). Nothing to fix client-side; frames queue locally with
   the cursor held, and sync when the backend is fixed. Audio is unaffected.
 - **Very short conversations are discarded** by the server. A single ten-second line will upload,
-  return `completed`, and be dropped — that is Omi's behaviour, not a bug here.
+  return `completed`, and be dropped — that is 小蜗的行为, not a bug here.
 - Uninstall with `scripts/uninstall.sh` (`--purge-data` to also remove the local database).

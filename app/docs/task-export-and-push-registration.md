@@ -45,7 +45,7 @@ external lifecycle/permission wakes renew it. Only an accepted token/timezone
 receipt deduplicates subsequent writes. Account/generation changes invalidate
 pending reads and retries, and guarded HTTP sends cannot borrow a replacement
 account. Guarded HTTP responses recheck the owner before refresh or account
-deletion side effects, including replay responses. Intercom remains best effort and cannot block Omi's accepted receipt.
+deletion side effects, including replay responses. Intercom remains best effort and cannot block 小蜗的 accepted receipt.
 Tokens and task contents are excluded from the new diagnostic logs.
 The client reserves a device-local order before each registration attempt and
 reuses it for transport retries. The backend compares it with the stored device

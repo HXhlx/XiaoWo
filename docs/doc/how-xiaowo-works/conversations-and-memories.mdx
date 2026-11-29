@@ -1,10 +1,10 @@
 ---
 title: "Conversations & memories"
 icon: "database"
-description: "The data model behind an Omi account: conversations, what gets extracted from them, and memories."
+description: "The data model behind a 小蜗 account: conversations, what gets extracted from them, and memories."
 ---
 
-Omi keeps two kinds of records. **Conversations** hold everything about one stretch of talk. **Memories** are short facts about you, extracted from conversations and linked back to them.
+小蜗 keeps two kinds of records. **Conversations** hold everything about one stretch of talk. **Memories** are short facts about you, extracted from conversations and linked back to them.
 
 ## Processing a conversation
 
@@ -22,8 +22,8 @@ Conversations that turn out to have no useful content are marked `discarded` rat
 | Field | Meaning |
 |-------|---------|
 | `started_at`, `finished_at` | When the conversation happened |
-| `source` | Where it was captured (wearable, phone, desktop, and so on) |
-| `transcript_segments` | The transcript ([segment fields](/doc/how-omi-works/capture-and-transcription#transcript-segments)) |
+| `source` | Where it was captured (phone, desktop, and so on) |
+| `transcript_segments` | The transcript ([segment fields](/doc/how-xiaowo-works/capture-and-transcription#transcript-segments)) |
 | `structured` | Title, overview, category, action items, and events |
 | `apps_results` | Output from apps that processed it |
 | `photos`, `audio_files`, `geolocation` | Attachments, when captured |

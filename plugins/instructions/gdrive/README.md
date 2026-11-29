@@ -1,11 +1,11 @@
-# 🔗 OMI + Google Drive Integration
+# 🔗 小蜗 + Google Drive Integration
 
-Seamlessly connect your OMI conversations with Google Drive! 🚀
+Seamlessly connect your 小蜗 conversations with Google Drive! 🚀
 
 ## 🌟 Features
 
-- 📝 Capture OMI Memories and/or Transcripts in Google Drive
-- 🗂️ Automatically create and organize files in a dedicated "OMI" folder
+- 📝 Capture 小蜗 Memories and/or Transcripts in Google Drive
+- 🗂️ Automatically create and organize files in a dedicated "小蜗" folder
 - 🔒 Secure OAuth2 authentication with Google
 - 🔍 Easily accessible notes in Google Drive
 
@@ -16,7 +16,7 @@ Seamlessly connect your OMI conversations with Google Drive! 🚀
 1. Visit Apps 
 2. Click on "Connect Google Drive"
 3. Log in to your Google account (if not already logged in)
-4. Authorize OMI to access your Google Drive
+4. Authorize 小蜗 to access your Google Drive
 
 ### 2. Configure the Integration
 
@@ -31,16 +31,16 @@ After authorization, you'll be redirected to the configuration page. Here's what
 
 ## 📝 Important Notes
 
-- Only selected data from OMI will be sent to your Google Drive.
+- Only selected data from 小蜗 will be sent to your Google Drive.
 - Your Google account remains secure and is only accessed as per the permissions you grant.
 - You can always change these settings later by revisiting the configuration page.
-- Files are created in a dedicated "OMI" folder in your Google Drive.
+- Files are created in a dedicated "小蜗" folder in your Google Drive.
 
 ## 🆘 Need Help?
 
 If you encounter any issues or have questions, please reach out to our support team or check our documentation for more detailed information.
 
-Enjoy seamless integration between OMI and Google Drive! 🎉
+Enjoy seamless integration between 小蜗 and Google Drive! 🎉
 
 ## About Google Drive
 
@@ -51,4 +51,4 @@ Google Drive is a cloud storage service that allows you to store files online an
 - 📄 Integration with Google Workspace apps
 - 🌐 Access from any device
 
-By integrating OMI with Google Drive, you can effortlessly store and organize your meeting insights, making them easily accessible and actionable within your cloud storage.
+By integrating 小蜗 with Google Drive, you can effortlessly store and organize your meeting insights, making them easily accessible and actionable within your cloud storage.

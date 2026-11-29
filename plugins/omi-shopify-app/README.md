@@ -1,6 +1,6 @@
-# Shopify Integration for Omi
+# Shopify Integration for 小蜗
 
-Manage your Shopify store with voice commands through your Omi device. Get analytics, manage orders, and handle customers – all hands-free!
+Manage your Shopify store with voice commands through your 小蜗 device. Get analytics, manage orders, and handle customers – all hands-free!
 
 ---
 
@@ -15,7 +15,7 @@ Manage your Shopify store with voice commands through your Omi device. Get analy
 
 ## 🚀 Quick Start
 
-1. Install the Shopify app from the Omi App Store
+1. Install the Shopify app from the 小蜗 App Store
 2. Enter your store domain (e.g., `your-store.myshopify.com`)
 3. Authorize the app in Shopify
 4. Start using voice commands!
@@ -40,7 +40,7 @@ Manage your Shopify store with voice commands through your Omi device. Get analy
 
 ---
 
-## 📋 Omi App Store Details
+## 📋 小蜗 App Store Details
 
 ### App Information
 
@@ -48,8 +48,8 @@ Manage your Shopify store with voice commands through your Omi device. Get analy
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **App Name**    | Shopify                                                                                                                                      |
 | **Category**    | Business & Productivity                                                                                                                      |
-| **Description** | Manage your Shopify store with voice commands. Get analytics, view orders, create orders, and manage customers – all hands-free through Omi. |
-| **Author**      | Omi Community                                                                                                                                |
+| **Description** | Manage your Shopify store with voice commands. Get analytics, view orders, create orders, and manage customers – all hands-free through 小蜗. |
+| **Author**      | 小蜗 Community                                                                                                                                |
 | **Version**     | 1.0.0                                                                                                                                        |
 
 ### Capabilities
@@ -57,7 +57,7 @@ Manage your Shopify store with voice commands through your Omi device. Get analy
 - ✅ **External Integration** (required for chat tools)
 - ✅ **Chat** (for voice command responses)
 
-### URLs for Omi App Configuration
+### URLs for 小蜗 App Configuration
 
 | URL Type                    | URL                                                                                 |
 | --------------------------- | ----------------------------------------------------------------------------------- |
@@ -66,7 +66,7 @@ Manage your Shopify store with voice commands through your Omi device. Get analy
 | **Setup Completed URL**     | `https://spacious-undiscouragingly-kelle.ngrok-free.dev/setup/shopify`              |
 | **Chat Tools Manifest URL** | `https://spacious-undiscouragingly-kelle.ngrok-free.dev/.well-known/omi-tools.json` |
 
-> **Note:** The Auth URL is the same as App Home URL because Shopify requires users to enter their store domain before OAuth. Omi automatically appends `?uid=USER_ID` to these URLs.
+> **Note:** The Auth URL is the same as App Home URL because Shopify requires users to enter their store domain before OAuth. 小蜗 automatically appends `?uid=USER_ID` to these URLs.
 
 ---
 
@@ -104,7 +104,7 @@ The app uses the following Shopify API scopes:
 
 ## 🔧 Chat Tools
 
-This app exposes a manifest endpoint at `/.well-known/omi-tools.json` that Omi automatically fetches when the app is created or updated.
+This app exposes a manifest endpoint at `/.well-known/omi-tools.json` that 小蜗 automatically fetches when the app is created or updated.
 
 ### Chat Tools Manifest URL
 
@@ -230,9 +230,9 @@ Add your Railway URL as a redirect URI:
 https://YOUR-APP.up.railway.app/auth/shopify/callback
 ```
 
-### Step 5: Update Omi App Store
+### Step 5: Update 小蜗 App Store
 
-Update your app URLs in the Omi App Store:
+Update your app URLs in the 小蜗 App Store:
 
 | URL Type                    | Value                                                        |
 | --------------------------- | ------------------------------------------------------------ |
@@ -273,8 +273,8 @@ MIT License - feel free to modify and distribute.
 
 ## 🤝 Support
 
-For issues or feature requests, please open an issue on GitHub or contact the Omi community.
+For issues or feature requests, please open an issue on GitHub or contact the 小蜗 community.
 
 ---
 
-Made with ❤️ for Omi
+Made with ❤️ for 小蜗

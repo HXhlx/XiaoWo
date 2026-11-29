@@ -38,7 +38,7 @@ The dev key was minted without the scope you're trying to exercise. For
 example, `omi memory create` requires `memories:write` but a read-only key
 only has `memories:read`.
 
-Generate a new key in the Omi web app under **Developer → API Keys** with the
+Generate a new key in the 小蜗 web app under **Developer → API Keys** with the
 scope you need, then `omi auth login` to swap it in.
 
 ## "Developer Memory API access is not ready" (exit 2)
@@ -48,10 +48,10 @@ scope you need, then `omi auth login` to swap it in.
 ```
 
 If a memory command returns `403` with code `developer_memory_access_not_ready`, the key has passed
-authentication and can already have the required memory scope. Omi also checks a server-side account
+authentication and can already have the required memory scope. 小蜗 also checks a server-side account
 readiness gate before exposing the canonical memory layer.
 
-Do not rotate or recreate the key to resolve this response. Retry after the account is enabled, or contact Omi
+Do not rotate or recreate the key to resolve this response. Retry after the account is enabled, or contact 小蜗
 support if it persists.
 
 ## "Rate limited" (exit 4)
@@ -83,7 +83,7 @@ backoff example.
 
 A `5xx` response from the API after retries exhausted. The CLI already retried
 4 times with backoff, so the issue is server-side. Try again in a minute; if
-the problem persists, check the Omi status page or report it.
+the problem persists, check the upstream omi status page or report it.
 
 ## "No such option: --json" with the flag after the verb
 
@@ -99,7 +99,7 @@ constraint.
 
 If `omi auth login` succeeds but the verification round-trip returns 401, the
 CLI clears the just-stored credential. It is better to be unauthenticated than
-silently broken. The fix: regenerate the key in the Omi web app and try
+silently broken. The fix: regenerate the key in the 小蜗 web app and try
 again. Network errors don't trigger the rollback (the credential is kept and
 the CLI just warns).
 

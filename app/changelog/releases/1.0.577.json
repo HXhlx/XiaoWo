@@ -26,13 +26,13 @@
     "Home no longer shows an Open Previous Episode link above your recaps",
     "Home no longer shows an error card when Daily Recaps fail to load; they reappear on the next refresh",
     "Change plans in Japanese yen with accurate monthly and annual prices.",
-    "Keep recording from your Omi when many recordings are waiting to sync, with smoother background saving.",
+    "Keep recording from your 小蜗 when many recordings are waiting to sync, with smoother background saving.",
     "Recording durations no longer count pauses between consecutive chunks",
     "Scrolling and reopening the app stay smoother while a large recording backlog syncs in the background.",
     "The live transcript can show an on-device preview while you record, replaced by the final transcript shortly after",
     "Home no longer shows the For you suggestions feed",
     "Short unidentified live turns stay unnamed across reconnects instead of creating a new numbered speaker for each socket.",
-    "Fixed the pendant tutorial getting stuck after asking Omi a question, including when another chat is open or a question fails.",
+    "Fixed the pendant tutorial getting stuck after asking 小蜗 a question, including when another chat is open or a question fails.",
     "Speaker labels stay consistent across transcripts and review questions, and excess unidentified voices are grouped as Others."
   ]
 }

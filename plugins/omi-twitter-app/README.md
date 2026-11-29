@@ -1,6 +1,6 @@
-# 🐦 Twitter Voice Poster for OMI
+# 🐦 Twitter Voice Poster for 小蜗
 
-Voice-activated Twitter posting through your OMI device. Simply say "Tweet Now" followed by your message, and it will be automatically posted to Twitter!
+Voice-activated Twitter posting through your 小蜗 device. Simply say "Tweet Now" followed by your message, and it will be automatically posted to Twitter!
 
 **Live Demo:** [omi-twitter.up.railway.app](https://omi-twitter.up.railway.app)
 
@@ -15,12 +15,12 @@ Voice-activated Twitter posting through your OMI device. Simply say "Tweet Now" 
 
 ## 🚀 Quick Start
 
-### For OMI Users
+### For 小蜗 Users
 
-1. **Install the app** in your OMI mobile app
+1. **Install the app** in your 小蜗 mobile app
 2. **Authenticate** your Twitter account (one-time)
 3. **Start tweeting!**
-   - Say: "Tweet Now, I love using OMI to tweet with my voice!"
+   - Say: "Tweet Now, I love using 小蜗 to tweet with my voice!"
    - The app collects your speech (up to 3 segments)
    - AI extracts and posts the tweet
    - You get a notification when it's posted! ✅
@@ -54,7 +54,7 @@ You: "voice AI and social media!"
      → Notification sent! 🔔
 ```
 
-## 🎯 OMI App Configuration
+## 🎯 小蜗 App Configuration
 
 | Field | Value |
 |-------|-------|
@@ -70,7 +70,7 @@ You: "voice AI and social media!"
 - Python 3.10+
 - Twitter Developer Account with API v2 access
 - OpenAI API key
-- OMI device and app
+- 小蜗 device and app
 
 ### Installation
 
@@ -154,8 +154,8 @@ Visit `http://localhost:8000/test` to test!
    - Railway Variables: `OAUTH_REDIRECT_URL=https://your-app.up.railway.app/auth/callback`
    - Twitter Portal: Add same callback URL
 
-5. **Configure OMI**
-   - Use your Railway URLs in OMI app settings
+5. **Configure 小蜗**
+   - Use your Railway URLs in 小蜗 app settings
 
 ### Railway Environment Variables
 
@@ -182,9 +182,9 @@ Visit `https://omi-twitter.up.railway.app/test` to:
 - See real-time logs
 - Verify tweets are posting
 
-### With OMI Device
+### With 小蜗 Device
 
-1. Configure webhook URLs in OMI Developer Settings
+1. Configure webhook URLs in 小蜗 Developer Settings
 2. Enable the integration
 3. Authenticate Twitter
 4. Say: "Tweet Now, This is a test!"
@@ -212,7 +212,7 @@ AI Output:
 
 ## 📊 How Segments Work
 
-**OMI sends transcripts in segments** as you speak. The app:
+**小蜗 sends transcripts in segments** as you speak. The app:
 - ✅ Detects "Tweet Now" trigger
 - ✅ Collects exactly 3 segments
 - ✅ Silent during collection (no spam)
@@ -302,14 +302,14 @@ MIT License - see [LICENSE](LICENSE) file for details.
 ## 🆘 Support
 
 - **Issues**: [GitHub Issues](https://github.com/aaravgarg/omi-twitter-app/issues)
-- **OMI Docs**: [docs.omi.me](https://docs.omi.me)
+- **小蜗 Docs**: [docs.omi.me](https://docs.omi.me)
 - **Twitter API**: [developer.twitter.com/en/docs](https://developer.twitter.com/en/docs)
 
 ## 🎉 Credits
 
-Built for the [OMI](https://omi.me) ecosystem.
+Built for the [小蜗](https://omi.me) ecosystem.
 
-- **OMI Team** - Amazing wearable AI platform
+- **小蜗 Team** - Amazing wearable AI platform
 - **Twitter API** - Social media integration
 - **OpenAI** - Intelligent text processing
 

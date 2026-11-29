@@ -29,7 +29,7 @@ The workflow builds with local Firebase fixtures and public debug signing. The
 emulator runner enables airplane mode and disables Wi-Fi/cellular data before
 installation and checks `Active default network: none` before and after every
 launch. No credentials, customers or remote backend are needed. It refuses
-physical devices, API levels below 36 and any emulator with Omi already installed;
+physical devices, API levels below 36 and any emulator with 小蜗 already installed;
 it never clears existing account data. It force-stops/uninstalls its own APK and
 restores network settings even after failure. Use an isolated AVD, not a developer
 emulator that owns valuable app state.

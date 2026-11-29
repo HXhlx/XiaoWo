@@ -1,6 +1,6 @@
 # Account deletion blocked by operational storage holds
 
-User-requested account erasure overrides Omi's operational audio preservation.
+User-requested account erasure overrides 小蜗's operational audio preservation.
 A genuine legal hold still blocks erasure. Never clear all GCS holds based on
 their age, bucket, or an untagged `temporaryHold=true` value.
 

@@ -1,9 +1,9 @@
-# Omi Admin Dashboard
+# 小蜗 Admin Dashboard
 
 The dashboard at `admin.omi.me` is a Next.js app. It presents the internal
 admin UI, authenticates the browser with Firebase, and exposes same-origin
 Next route handlers under `app/api/`. Those handlers authorize the caller and
-then read from Firebase or call the Omi API and vendor APIs. Browser code
+then read from Firebase or call the 小蜗 API and vendor APIs. Browser code
 never receives the server credentials.
 
 ## Run locally
@@ -32,7 +32,7 @@ Do not put production credentials in `.env.local`.
 
 ## Test against a local backend
 
-For a working Omi API integration, run the backend locally using its
+For a working 小蜗 API integration, run the backend locally using its
 [developer guide](../../backend/AGENTS.md) and use a separate development or
 offline data environment. Set these values in `web/admin/.env.local`:
 
@@ -91,7 +91,7 @@ For local work, permissions break down as follows:
 - Data-backed pages need a Firebase service account that can read the
   appropriate non-production Firestore project, plus only the service
   credentials for the page under test.
-- Local Omi API work needs a local backend `ADMIN_KEY`; do not request or use
+- Local 小蜗 API work needs a local backend `ADMIN_KEY`; do not request or use
   the production key.
 - Deployment through GitHub Actions needs permission to merge or push to the
   deployment branch and approval for the target GitHub Environment. The

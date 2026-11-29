@@ -265,7 +265,7 @@ def test_exact_contract_requires_shared_preview_script_node_not_a_copy(tmp_path,
     "mutation, expected",
     (
         ("    <<: *desktop_signed_artifact_steps\n", "merge keys"),
-        ("    name: !!str Release OMI Desktop (Swift)\n", "explicit YAML tags"),
+        ("    name: !!str Release 小蜗 Desktop (Swift)\n", "explicit YAML tags"),
         ("  omi-desktop-swift-release:\n    scripts: []\n", "duplicate key"),
     ),
 )

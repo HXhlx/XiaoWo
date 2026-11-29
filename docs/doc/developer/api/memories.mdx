@@ -4,6 +4,10 @@ icon: "brain"
 description: "Create and retrieve memories via the Developer API"
 ---
 
+<Note>
+本文代码示例中的主机 `api.omi.me` 为上游 omi 服务地址;小蜗 API 域名待定,自有部署后替换。
+</Note>
+
 ## Endpoints
 
 <CardGroup cols={3}>
@@ -32,7 +36,7 @@ records the matching key grant when the key includes a memory scope.
 
 Default memory reads also have a separate, server-owned account readiness gate. A valid, correctly scoped
 key can therefore receive `403` while that account is not yet provisioned for Developer Memory API access.
-Do not recreate the key in that case; retry after the account is enabled or contact Omi support if it remains
+Do not recreate the key in that case; retry after the account is enabled or contact 小蜗 support if it remains
 unavailable.
 
 ```json

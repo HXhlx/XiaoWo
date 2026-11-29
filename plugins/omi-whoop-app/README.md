@@ -1,6 +1,6 @@
-# Whoop Omi Integration
+# Whoop 小蜗 Integration
 
-Track your recovery, strain, sleep, and workouts from your Whoop through Omi chat.
+Track your recovery, strain, sleep, and workouts from your Whoop through 小蜗 chat.
 
 ## Features
 
@@ -19,7 +19,7 @@ Track your recovery, strain, sleep, and workouts from your Whoop through Omi cha
 1. Go to [Whoop Developer Portal](https://developer.whoop.com/)
 2. Create a new application
 3. Fill in application details:
-   - Name: "Omi Integration"
+   - Name: "小蜗 Integration"
    - Description: Your app description
    - Redirect URI: Add your callback URL (see below)
 4. Request the following scopes:
@@ -58,9 +58,9 @@ After deployment, update your Whoop app's redirect URI:
 https://your-app.up.railway.app/auth/whoop/callback
 ```
 
-## Omi App Configuration
+## 小蜗 App Configuration
 
-When creating/updating the Omi app, use these URLs:
+When creating/updating the 小蜗 app, use these URLs:
 
 | Field | Value |
 |-------|-------|

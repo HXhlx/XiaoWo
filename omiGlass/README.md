@@ -1,4 +1,4 @@
-<!-- This file is auto-generated from docs/doc/hardware/omiGlass.mdx. Do not edit manually. -->
+<!-- 曾自动生成自 docs/doc/hardware/omiGlass.mdx(源页已删除);现为手动维护。本项目基于 omi(BasedHardware,MIT)二次开发。 -->
 <Frame>
   <img src="https://github.com/user-attachments/assets/848f664b-183e-4df5-8928-f16f00ff144b" alt="omiGlass Front View" style={{ maxWidth: '500px', margin: '0 auto' }} />
 </Frame>
@@ -23,8 +23,8 @@ omiGlass is a developer kit. Features are experimental; treat battery life and s
 ## How to get it
 
 <CardGroup cols={2}>
-  <Card title="Pre-built Kit" icon="box" href="https://omi.me/glass">
-    Order a pre-built kit when available
+  <Card title="Pre-built Kit" icon="box">
+    Order a pre-built kit when available(购买渠道:小蜗待定)
   </Card>
   <Card title="Build Your Own" icon="screwdriver-wrench">
     Follow the guide below to build from scratch
@@ -33,7 +33,7 @@ omiGlass is a developer kit. Features are experimental; treat battery life and s
 
 ## Using it
 
-Pair omiGlass with the Omi app like any other Omi device: power it on, open the app, and follow the pairing flow. The camera captures first-person photos; the microphone captures audio for transcription. End-user setup help lives in the [help center](https://help.omi.me).
+Pair omiGlass with the 小蜗 app like any other device: power it on, open the app, and follow the pairing flow. The camera captures first-person photos; the microphone captures audio for transcription. End-user setup help lives in the [help center](https://help.omi.me)(上游参考,小蜗渠道待定).
 
 <Warning>
 Always get consent when recording others, and be mindful of local recording laws. Respect privacy in public and private spaces.
@@ -175,13 +175,13 @@ For flashing and monitoring details, see [Flash Firmware](/doc/hardware/omiglass
 
 ## Contributing
 
-Help improve omiGlass!
+Help improve omiGlass!(社区渠道:小蜗暂无自有社区,待定)
 
 ### Software
 
 | Task | Status |
 |------|--------|
-| Connect glasses with Omi AI app | ✅ Complete |
+| Connect glasses with 小蜗 AI app | ✅ Complete |
 
 ### Hardware
 
@@ -190,9 +190,7 @@ Help improve omiGlass!
 | Redesign legs/sides for bigger heads | ⬜ Open |
 | Add switch to design | ✅ Complete |
 
-<Card title="Join the Community" icon="discord" href="http://discord.omi.me">
-  Get help with setup, contribute to the project, and connect with other builders
-</Card>
+社区渠道:小蜗暂无自有社区,Discord 渠道已随品牌迁移移除(待定)。
 
 ## License
 
@@ -200,17 +198,8 @@ This project is licensed under the MIT License.
 
 ## Related Documentation
 
-<CardGroup cols={2}>
-  <Card title="Omi (CV1)" icon="circle-dot" href="/doc/hardware/OmiConsumer">
-    Production Omi wearable
-  </Card>
-  <Card title="DevKit 2" icon="microchip" href="/doc/hardware/DevKit2">
-    Necklace form factor DevKit (legacy)
-  </Card>
-  <Card title="Build Guide" icon="screwdriver-wrench" href="/doc/assembly/Build_the_device">
-    General assembly instructions
-  </Card>
-  <Card title="What is Omi" icon="circle-dot" href="/doc/get_started/what-is-omi">
+<CardGroup cols={1}>
+  <Card title="小蜗是什么" icon="circle-dot" href="/doc/get_started/what-is-xiaowo">
     Start here
   </Card>
 </CardGroup>

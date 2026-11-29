@@ -15,7 +15,7 @@ The independent production probes and private development profile routing are
 unchanged. Probes do not test whether a particular STT WebSocket is reachable.
 
 The settings page keeps the active transcription source separate from saved
-provider configuration. Omi and Omi Parakeet persist an Omi config; inactive
+provider configuration. 小蜗 and 小蜗 Parakeet persist a 小蜗 config; inactive
 BYOK credentials and unavailable Whisper assets cannot gate that choice.
 Editing a provider key updates only headers matching the previous generated
 credential. Explicit different header values, custom URLs and parameters are
@@ -34,11 +34,11 @@ recordings, modify WAL retention or alter subscription entitlements.
 - [x] Own periodic reachability checks; cover VPN and probe errors without real network I/O.
 - [x] Rotate/clear generated Deepgram headers while preserving explicit overrides.
 - [x] Preserve custom settings when Advanced is collapsed; reconnect on parser edits.
-- [x] Permit saving Omi/Parakeet with an inactive missing Whisper model.
+- [x] Permit saving 小蜗/Parakeet with an inactive missing Whisper model.
 - [x] Preserve legacy configuration IDs and release an existing paywall pin on paid upgrade.
 - [x] Exercise real settings widgets and the capture/WAL pipeline with retained bytes.
 - [ ] Merge and ship a mobile build containing these changes. No backend deployment is required.
-- [ ] On a physical CV1/iPhone, compare short recordings on Wi-Fi and cellular,
+- [ ] On a physical iPhone, compare short recordings on Wi-Fi and cellular,
       including a handover while recording; confirm transcripts and Offline Sync.
 - [ ] Privately correlate any continuing failure with app/iOS/firmware versions,
       a failed Wi-Fi timestamp and a successful cellular timestamp. This customer's

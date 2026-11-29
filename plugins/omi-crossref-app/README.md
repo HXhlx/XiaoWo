@@ -1,6 +1,6 @@
-# Omi Crossref App
+# 小蜗 Crossref App
 
-A no-auth Crossref integration app for Omi chat tools.
+A no-auth Crossref integration app for 小蜗 chat tools.
 
 ## Tools
 - `search_crossref_works`: search scholarly works by query
