@@ -30,6 +30,7 @@ import 'package:omi/pages/settings/integrations_page.dart';
 import 'package:omi/pages/settings/task_integrations_page.dart';
 import 'package:omi/pages/settings/language_settings_page.dart';
 import 'package:omi/pages/settings/notifications_settings_page.dart';
+import 'package:omi/pages/settings/owner_voiceprint_page.dart';
 import 'package:omi/pages/settings/people.dart';
 import 'package:omi/pages/settings/permissions_page.dart';
 import 'package:omi/pages/settings/phone_call_settings_page.dart';
@@ -165,6 +166,10 @@ final developerHomeUrl = Uri.parse('https://app.omi.me/developers');
 /// voice profile; the older question-based redo page is no longer reachable (see the PR notes).
 Future<void> openVoiceProfile(BuildContext context) async {
   PlatformManager.instance.analytics.pageOpened('Profile Speech Profile');
+  if (localFork) {
+    await routeToPage(context, const OwnerVoiceprintPage());
+    return;
+  }
   await routeToPage(
     context,
     Builder(
