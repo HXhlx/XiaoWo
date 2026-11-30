@@ -28,7 +28,7 @@ extension TranscriptionStorage {
           ])
         return database.changesCount
       }
-      // refactor: superseded by ResolvedSpeakerLabel when clients_refactor=serve
+      // Legacy speaker assignment remains authoritative after flag retirement.
       try database.execute(
         sql: """
           UPDATE transcription_segments
@@ -92,7 +92,7 @@ extension TranscriptionStorage {
           if !agrees { log("event=refactor_shadow lane=L5 check=label_graft outcome=disagree") }
           if serving {
             record = proposed
-            // refactor: superseded by ServerSegmentLabelMerge when clients_refactor=serve
+            // Legacy label grafting remains authoritative after flag retirement.
           } else if let existing = exact ?? existingByOrder[index], existing.hasSpeakerAssignment {
             record.isUser = existing.isUser
             record.personId = existing.personId

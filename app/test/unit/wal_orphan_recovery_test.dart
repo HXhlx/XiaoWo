@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
@@ -236,7 +237,7 @@ void main() {
     await json('capture_committed_$hash.json', []);
     final result = await census();
     expect(result.complete, isTrue);
-    expect(result.orphans.map((f) => f.filePath.split('/').last), [names[7]]);
+    expect(result.orphans.map((f) => p.basename(f.filePath)), [names[7]]);
     expect(result.orphans.single.classification, 'recoverable');
     expect((result.summary['orphan_classification'] as Map)['classes']['recoverable']['count'], 1);
     await json('omibatch_owners.json', {names[5]: 'owner-b'});
@@ -320,7 +321,7 @@ void main() {
     });
     final result = await census();
     expect(result.complete, isTrue);
-    expect(result.orphans.single.filePath, '${dir.path}/${name(now - 2)}');
+    expect(result.orphans.single.filePath, p.join(dir.path, name(now - 2)));
   });
 
   test('classifier scales to 3000 files and caches only unchanged framing', () async {
@@ -357,7 +358,7 @@ void main() {
         frameCache: cached.frameCache);
     expect((rechecked.summary['orphan_classification'] as Map)['frame_files_read'], 1);
     expect((rechecked.summary['orphan_classification'] as Map)['frame_cache_hits'], 2999);
-    expect(rechecked.orphans.singleWhere((f) => f.filePath == changed.path).classification, 'unparseable');
+    expect(rechecked.orphans.singleWhere((f) => p.equals(f.filePath, changed.path)).classification, 'unparseable');
     // An unchanged malformed file is not reread on every wake...
     final sameDay = await captureRecordingCensus(
         documents: dir.path,
@@ -367,7 +368,7 @@ void main() {
         frameCache: rechecked.frameCache);
     expect((sameDay.summary['orphan_classification'] as Map)['frame_files_read'], 0);
     expect((sameDay.summary['orphan_classification'] as Map)['frame_cache_hits'], 3000);
-    expect(sameDay.orphans.singleWhere((f) => f.filePath == changed.path).classification, 'unparseable');
+    expect(sameDay.orphans.singleWhere((f) => p.equals(f.filePath, changed.path)).classification, 'unparseable');
     // ...but zero may mean a transient read failure, so the negative result expires after a day.
     final retried = await captureRecordingCensus(
         documents: dir.path,
@@ -1868,7 +1869,7 @@ void main() {
     final unsupported = await audio(walCollisionName(clockName, 3, true));
     final classified = await census();
     expect(classified.orphans.where((f) => f.classification == 'recoverable').length, names.length);
-    expect(classified.orphans.singleWhere((f) => f.filePath == unsupported.path).classification, 'unparseable');
+    expect(classified.orphans.singleWhere((f) => p.equals(f.filePath, unsupported.path)).classification, 'unparseable');
     final sync = await ledger();
     await sync.recoverOrphanAudio();
     final recovered = sync.testWals.where((w) => w.status == WalStatus.miss).toList();

@@ -1,0 +1,3 @@
+{
+  "change": "Expired experiments no longer change app behavior, and screen activity sync stays on unless explicitly disabled."
+}

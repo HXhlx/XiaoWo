@@ -586,37 +586,7 @@ class VoiceRecorderProvider extends ChangeNotifier {
     );
   }
 
-  void close() {
-    if (_state == VoiceRecorderState.idle) {
-      return;
-    }
-
-    if (_state == VoiceRecorderState.recording) {
-      stopRecording();
-    }
-    _waveformTimer?.cancel();
-    _state = VoiceRecorderState.idle;
-    _transcript = '';
-    _isProcessing = false;
-    _pcmBytesWritten = 0;
-    _autoSendRequested = false;
-
-    // Close PCM sink if still open
-    _pcmSink?.close();
-    _pcmSink = null;
-
-    // Clean up temp files
-    _cleanupPcmFile();
-    _cleanupWavFile();
-
-    // Reset audio levels
-    for (int i = 0; i < _audioLevels.length; i++) {
-      _audioLevels[i] = 0.1;
-    }
-
-    notifyListeners();
-    _onClose?.call();
-  }
+  Future<void> close() => discardRecording();
 
   /// Discard the active draft without entering the transcription path. Await
   /// sink closure before deleting files so a late disk write cannot recreate

@@ -261,18 +261,11 @@ struct PlanStorefront: Equatable {
 }
 
 /// Client presentation gates for the ladder-v1 plans section. Backend visibility and
-/// entitlement decisions win. Lifecycle: rollout; owner: dazheng; review-by: 2026-11-13;
-/// default off. Mirrors mobile `PlanStorefrontGate` with the desktop- prefix.
+/// entitlement decisions win. Both rollouts were retired at their default-off behavior.
 @MainActor
 enum PlanStorefrontGate {
-  static let enabledFlag = "desktop-plan-storefront"
-  static let contextualUpsellsFlag = "desktop-contextual-upsells"
-
-  /// Dev builds never initialize PostHog, so both read off.
-  static var sheetEnabled: Bool { PostHogManager.shared.isFeatureEnabled(enabledFlag) }
-  static var contextualEnabled: Bool {
-    sheetEnabled && PostHogManager.shared.isFeatureEnabled(contextualUpsellsFlag)
-  }
+  static var sheetEnabled: Bool { false }
+  static var contextualEnabled: Bool { false }
 }
 
 extension APIClient {

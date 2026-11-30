@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/backend/schema/phone_call.dart';
@@ -215,7 +216,7 @@ class ScriptedUploads {
         attempts.add(
           UploadAttempt(
             at: clock.now(),
-            fileNames: files.map((f) => f.path.split(Platform.pathSeparator).last).toList(),
+            fileNames: files.map((f) => p.basename(f.path)).toList(),
             totalBytes: files.fold(0, (sum, f) => sum + f.lengthSync()),
             conversationId: conversationId,
             claimLiveCapture: claimLiveCapture,

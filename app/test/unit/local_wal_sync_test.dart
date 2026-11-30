@@ -7,6 +7,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/backend/preferences.dart';
@@ -1723,7 +1724,7 @@ void main() {
             claimLiveCapture = false,
             geolocation,
           }) async {
-            attempted?.add(files.map((f) => f.path.split(Platform.pathSeparator).last).toList());
+            attempted?.add(files.map((f) => p.basename(f.path)).toList());
             return outcome?.call() ??
                 UploadFilesResult.done(
                   SyncLocalFilesResponse(newConversationIds: ['c1'], updatedConversationIds: []),

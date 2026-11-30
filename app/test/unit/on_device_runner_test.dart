@@ -1,7 +1,10 @@
 import 'dart:io';
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import 'dart:typed_data';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -24,7 +27,9 @@ import 'package:omi/services/wals/live_wal_receipt.dart';
 import 'package:omi/services/wals/local_wal_sync.dart';
 import 'package:omi/services/wals/wal.dart';
 import 'package:omi/services/wals/wal_interfaces.dart';
+
 import '../support/on_device_fakes.dart';
+
 import 'package:omi/utils/analytics/analytics_manager.dart';
 import 'package:omi/utils/analytics/registry/events.g.dart';
 import 'package:omi/utils/wal_file_manager.dart';
@@ -56,7 +61,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await SharedPreferencesUtil.init();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('plugins.flutter.io/path_provider'), (_) async => directory.path);
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => directory.path,
+        );
   });
   tearDown(() async {
     AnalyticsManager.resetForTesting();
@@ -64,15 +72,33 @@ void main() {
   });
 
   test('engine selection gates OS and language; Android stays whisper', () {
-    OnDeviceEngine select(int version, {bool supported = true, bool english = true}) =>
-        selectOnDeviceEngine(ios: true, iosMajor: version, appleLocaleSupported: supported, english: english);
+    OnDeviceEngine select(
+      int version, {
+      bool supported = true,
+      bool english = true,
+    }) => selectOnDeviceEngine(
+      ios: true,
+      iosMajor: version,
+      appleLocaleSupported: supported,
+      english: english,
+    );
     expect(select(26), OnDeviceEngine.speechAnalyzer);
     expect(select(25), OnDeviceEngine.parakeetV2);
     expect(select(17), OnDeviceEngine.parakeetV2);
     expect(select(16), OnDeviceEngine.sfSpeech);
-    expect(select(26, supported: false, english: false), OnDeviceEngine.sfSpeech);
-    expect(selectOnDeviceEngine(ios: false, iosMajor: 0, appleLocaleSupported: false, english: true),
-        OnDeviceEngine.whisperTiny);
+    expect(
+      select(26, supported: false, english: false),
+      OnDeviceEngine.sfSpeech,
+    );
+    expect(
+      selectOnDeviceEngine(
+        ios: false,
+        iosMajor: 0,
+        appleLocaleSupported: false,
+        english: true,
+      ),
+      OnDeviceEngine.whisperTiny,
+    );
   });
 
   Future<File> recording({int frames = 6100, bool truncated = false}) async {
@@ -83,25 +109,33 @@ void main() {
       builder.add(Uint8List(320));
     }
     if (truncated) builder.add([5, 0]);
-    return File('${directory.path}/synthetic.bin')..writeAsBytesSync(builder.takeBytes());
+    return File('${directory.path}/synthetic.bin')
+      ..writeAsBytesSync(builder.takeBytes());
   }
 
   test('WAL read is bounded at 30s and rejects truncated custody', () async {
     final file = await recording();
-    final counts = await readOnDeviceChunks(file, 100).map((c) => c.length).toList();
+    final counts = await readOnDeviceChunks(
+      file,
+      100,
+    ).map((c) => c.length).toList();
     expect(counts, [3000, 3000, 100]);
     final broken = await recording(frames: 1, truncated: true);
-    await expectLater(readOnDeviceChunks(broken, 100).toList(), throwsFormatException);
+    await expectLater(
+      readOnDeviceChunks(broken, 100).toList(),
+      throwsFormatException,
+    );
   });
 
   test('phone-only WALs cannot enter an automatic upload, including flag-off recovery', () {
     final wal = Wal(
-        timerStart: 100,
-        codec: BleAudioCodec.pcm16,
-        seconds: 30,
-        status: WalStatus.miss,
-        storage: WalStorage.disk,
-        onDeviceOnly: true);
+      timerStart: 100,
+      codec: BleAudioCodec.pcm16,
+      seconds: 30,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      onDeviceOnly: true,
+    );
     expect(isAutoUploadEligible(wal), isFalse);
     final restored = Wal.fromJson(wal.toJson());
     expect(restored.onDeviceOnly, isTrue);
@@ -111,37 +145,51 @@ void main() {
   test('runner commits a transcript-only conversation and retries safely across runs', () async {
     await recording();
     final wal = Wal(
-        timerStart: 1700000000,
-        codec: BleAudioCodec.pcm16,
-        seconds: 61,
-        status: WalStatus.miss,
-        storage: WalStorage.disk,
-        filePath: 'synthetic.bin',
-        onDeviceOnly: true);
+      timerStart: 1700000000,
+      codec: BleAudioCodec.pcm16,
+      seconds: 61,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      onDeviceOnly: true,
+    );
     final persisted = <Map<String, dynamic>>[];
-    final sync = LocalWalSyncImpl(_Listener(), persistWals: (wals) async {
-      persisted.add(wals.first.toJson());
-    });
+    final sync = LocalWalSyncImpl(
+      _Listener(),
+      persistWals: (wals) async {
+        persisted.add(wals.first.toJson());
+      },
+    );
     sync.testWals = [wal];
-    final controller = OnDeviceTranscriptionController(model: FakeOnDeviceModel(), power: FakePhonePowerSource());
-    controller.debugActivate(settings: const OnDeviceSettings(enabled: true, keepEverythingOnDevice: true));
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
+    controller.debugActivate(
+      settings: const OnDeviceSettings(
+        enabled: true,
+        keepEverythingOnDevice: true,
+      ),
+    );
     var calls = 0;
     final rows = <ServerConversation>[];
     final usage = <RegisteredEvent>[];
     final runner = OnDeviceRunner(
-        sync: sync,
-        controller: controller,
-        publish: rows.add,
-        emitUsage: usage.add,
-        transcribeChunk: (bytes, language) async {
-          calls++;
-          final duration = (bytes.length - 44) / 32000;
-          expect(duration, lessThanOrEqualTo(30));
-          return OnDeviceBatchResult(
-              engine: 'synthetic',
-              text: 'A synthetic test sentence.',
-              words: [OnDeviceWord('A synthetic test sentence.', 0, duration)]);
-        });
+      sync: sync,
+      controller: controller,
+      publish: rows.add,
+      emitUsage: usage.add,
+      transcribeChunk: (bytes, language) async {
+        calls++;
+        final duration = (bytes.length - 44) / 32000;
+        expect(duration, lessThanOrEqualTo(30));
+        return OnDeviceBatchResult(
+          engine: 'synthetic',
+          text: 'A synthetic test sentence.',
+          words: [OnDeviceWord('A synthetic test sentence.', 0, duration)],
+        );
+      },
+    );
     await runner.run();
     expect(calls, 0); // Charging is the default.
     await runner.run(transcribeNow: true);
@@ -149,9 +197,16 @@ void main() {
     expect(rows, hasLength(1));
     expect(persisted, isNotEmpty);
     expect(rows.single.transcriptSegments.map((s) => s.start), [0, 30, 60]);
-    expect(OnDeviceProvenance.fromConversation(rows.single)?.summary, OnDeviceSummaryOrigin.none);
+    expect(
+      OnDeviceProvenance.fromConversation(rows.single)?.summary,
+      OnDeviceSummaryOrigin.none,
+    );
     expect(usage, hasLength(1));
-    expect(usage.single.properties, {'route': 'offline_batch', 'audio_ms': 61000, 'segment_count': 3});
+    expect(usage.single.properties, {
+      'route': 'offline_batch',
+      'audio_ms': 61000,
+      'segment_count': 3,
+    });
     await runner.run(transcribeNow: true);
     expect(calls, 3);
     expect(rows, hasLength(1));
@@ -163,29 +218,46 @@ void main() {
   test('account change during inference cannot commit or publish', () async {
     await recording(frames: 100);
     final wal = Wal(
-        timerStart: 1700000000,
-        codec: BleAudioCodec.pcm16,
-        seconds: 1,
-        status: WalStatus.miss,
-        storage: WalStorage.disk,
-        filePath: 'synthetic.bin',
-        onDeviceOnly: true);
+      timerStart: 1700000000,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      onDeviceOnly: true,
+    );
     var persists = 0;
-    final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {
-      persists++;
-    });
+    final sync = LocalWalSyncImpl(
+      _Listener(),
+      persistWals: (_) async {
+        persists++;
+      },
+    );
     sync.testWals = [wal];
-    final controller = OnDeviceTranscriptionController(model: FakeOnDeviceModel(), power: FakePhonePowerSource());
-    controller.debugActivate(settings: const OnDeviceSettings(enabled: true, keepEverythingOnDevice: true));
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
+    controller.debugActivate(
+      settings: const OnDeviceSettings(
+        enabled: true,
+        keepEverythingOnDevice: true,
+      ),
+    );
     final rows = <ServerConversation>[];
     final runner = OnDeviceRunner(
-        sync: sync,
-        controller: controller,
-        publish: rows.add,
-        transcribeChunk: (_, __) async {
-          sync.clearUserData();
-          return const OnDeviceBatchResult(engine: 'synthetic', text: 'Test.', words: [OnDeviceWord('Test.', 0, 1)]);
-        });
+      sync: sync,
+      controller: controller,
+      publish: rows.add,
+      transcribeChunk: (_, __) async {
+        sync.clearUserData();
+        return const OnDeviceBatchResult(
+          engine: 'synthetic',
+          text: 'Test.',
+          words: [OnDeviceWord('Test.', 0, 1)],
+        );
+      },
+    );
     await runner.run(transcribeNow: true);
     expect(persists, 0);
     expect(rows, isEmpty);
@@ -197,55 +269,68 @@ void main() {
   test('cloud summaries send transcript text, preserve provenance and retry failed ingestion', () async {
     await recording(frames: 100);
     final wal = Wal(
-        timerStart: 1700000000,
-        codec: BleAudioCodec.pcm16,
-        seconds: 1,
-        status: WalStatus.miss,
-        storage: WalStorage.disk,
-        filePath: 'synthetic.bin',
-        onDeviceOnly: true);
+      timerStart: 1700000000,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      onDeviceOnly: true,
+    );
     final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {});
     sync.testWals = [wal];
-    final controller = OnDeviceTranscriptionController(model: FakeOnDeviceModel(), power: FakePhonePowerSource());
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
     controller.debugActivate();
     final rows = <ServerConversation>[];
     var unavailable = true;
     final requests = <String>[];
     final cloud = ServerConversation(
-        id: 'cloud-synthetic',
-        createdAt: DateTime.utc(2026),
-        structured: Structured('Synthetic title', 'Synthetic cloud overview'),
-        transcriptSegments: [
-          TranscriptSegment(
-              id: '1',
-              text: 'A synthetic test.',
-              speaker: 'SPEAKER_00',
-              isUser: false,
-              personId: null,
-              start: 0,
-              end: 1,
-              translations: const [],
-              sttProvider: 'on_device:synthetic')
-        ]);
+      id: 'cloud-synthetic',
+      createdAt: DateTime.utc(2026),
+      structured: Structured('Synthetic title', 'Synthetic cloud overview'),
+      transcriptSegments: [
+        TranscriptSegment(
+          id: '1',
+          text: 'A synthetic test.',
+          speaker: 'SPEAKER_00',
+          isUser: false,
+          personId: null,
+          start: 0,
+          end: 1,
+          translations: const [],
+          sttProvider: 'on_device:synthetic',
+        ),
+      ],
+    );
     final runner = OnDeviceRunner(
-        sync: sync,
-        controller: controller,
-        publish: rows.add,
-        cloudBaseUrl: 'http://127.0.0.1:1/',
-        transcribeChunk: (_, __) async => const OnDeviceBatchResult(
-            engine: 'synthetic', text: 'A synthetic test.', words: [OnDeviceWord('A synthetic test.', 0, 1)]),
-        send: (request) async {
-          requests.add(request.method);
-          if (unavailable) return http.Response('', 503);
-          if (request.method == 'POST') {
-            final body = jsonDecode(request.body) as Map<String, dynamic>;
-            expect(body['client_session_id'], startsWith('ondevice-'));
-            expect(body['transcript_segments'][0]['stt_provider'], 'on_device:synthetic');
-            expect(body.containsKey('audio'), isFalse);
-            return http.Response(jsonEncode({'id': cloud.id}), 200);
-          }
-          return http.Response(jsonEncode(cloud.toJson()), 200);
-        });
+      sync: sync,
+      controller: controller,
+      publish: rows.add,
+      cloudBaseUrl: 'http://127.0.0.1:1/',
+      transcribeChunk: (_, __) async => const OnDeviceBatchResult(
+        engine: 'synthetic',
+        text: 'A synthetic test.',
+        words: [OnDeviceWord('A synthetic test.', 0, 1)],
+      ),
+      send: (request) async {
+        requests.add(request.method);
+        if (unavailable) return http.Response('', 503);
+        if (request.method == 'POST') {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          expect(body['client_session_id'], startsWith('ondevice-'));
+          expect(
+            body['transcript_segments'][0]['stt_provider'],
+            'on_device:synthetic',
+          );
+          expect(body.containsKey('audio'), isFalse);
+          return http.Response(jsonEncode({'id': cloud.id}), 200);
+        }
+        return http.Response(jsonEncode(cloud.toJson()), 200);
+      },
+    );
     await runner.run(transcribeNow: true);
     expect(wal.onDeviceConversation, isNull);
     expect(rows, isEmpty);
@@ -254,34 +339,40 @@ void main() {
     await runner.run(transcribeNow: true);
     expect(requests, ['POST', 'POST', 'GET']);
     expect(rows, hasLength(1));
-    expect(OnDeviceProvenance.fromConversation(rows.single)?.summary, OnDeviceSummaryOrigin.cloud);
+    expect(
+      OnDeviceProvenance.fromConversation(rows.single)?.summary,
+      OnDeviceSummaryOrigin.cloud,
+    );
     expect(controller.lastRunFailed, isFalse);
     runner.dispose();
     controller.dispose();
   });
 
   for (final count in [10, 501]) {
-    test('a prepared continuation snapshot is terminalized once without speech or upload ($count)', () async {
-      final file = await recording(frames: 100);
-      // The shape the retired continuation export persisted in the WAL index.
-      final prepared = {
-        'segments': List.generate(
+    test(
+      'disabled continuation terminalizes prepared input once without speech or upload ($count)',
+      () async {
+        final file = await recording(frames: 100);
+        // The shape the retired continuation export persisted in the WAL index.
+        final prepared = {
+          'segments': List.generate(
             count,
             (i) => TranscriptSegment(
-                    id: '$i',
-                    text: 'synthetic',
-                    speaker: 'SPEAKER_00',
-                    isUser: false,
-                    personId: null,
-                    translations: const [],
-                    start: i.toDouble(),
-                    end: i + .5)
-                .toJson()),
-        'duration': count.toDouble(),
-        'language': 'en',
-        'engine': 'synthetic',
-      };
-      final wal = Wal(
+              id: '$i',
+              text: 'synthetic',
+              speaker: 'SPEAKER_00',
+              isUser: false,
+              personId: null,
+              translations: const [],
+              start: i.toDouble(),
+              end: i + .5,
+            ).toJson(),
+          ),
+          'duration': count.toDouble(),
+          'language': 'en',
+          'engine': 'synthetic',
+        };
+        final wal = Wal(
           timerStart: 1700000000,
           codec: BleAudioCodec.pcm16,
           seconds: 1,
@@ -289,18 +380,23 @@ void main() {
           status: WalStatus.miss,
           filePath: 'synthetic.bin',
           onDeviceOnly: true,
-          onDevicePreparedUpload: prepared);
-      var saves = 0;
-      final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {
-        saves++;
-      })
-        ..testWals = [wal];
-      final controller = OnDeviceTranscriptionController(model: FakeOnDeviceModel(), power: FakePhonePowerSource())
-        ..debugActivate();
-      addTearDown(controller.dispose);
-      await controller.model.remove();
-      var modelCalls = 0, sends = 0;
-      final runner = OnDeviceRunner(
+          onDevicePreparedUpload: prepared,
+        );
+        var saves = 0;
+        final sync = LocalWalSyncImpl(
+          _Listener(),
+          persistWals: (_) async {
+            saves++;
+          },
+        )..testWals = [wal];
+        final controller = OnDeviceTranscriptionController(
+          model: FakeOnDeviceModel(),
+          power: FakePhonePowerSource(),
+        )..debugActivate();
+        addTearDown(controller.dispose);
+        await controller.model.remove();
+        var modelCalls = 0, sends = 0;
+        final runner = OnDeviceRunner(
           sync: sync,
           controller: controller,
           publish: (_) {},
@@ -311,36 +407,41 @@ void main() {
           send: (_) async {
             sends++;
             return http.Response('', 503);
-          });
-      addTearDown(runner.dispose);
-      await runner.run(transcribeNow: true);
-      expect(runner.lastError, 'continuation_disabled');
-      expect(wal.status, WalStatus.uploadRejected);
-      expect(wal.onDevicePreparedUpload, isNull);
-      expect(wal.onDeviceUploadFailure, 'continuation_disabled');
-      final restored = Wal.fromJson(jsonDecode(jsonEncode(wal.toJson())) as Map<String, dynamic>);
-      expect(restored.onDeviceUploadFailure, 'continuation_disabled');
-      expect(restored.status, WalStatus.uploadRejected);
-      final saved = saves;
-      await runner.run(transcribeNow: true);
-      expect(saves, saved);
-      expect(modelCalls, 0);
-      expect(sends, 0);
-      expect(await file.exists(), isTrue);
-    });
+          },
+        );
+        addTearDown(runner.dispose);
+        await runner.run(transcribeNow: true);
+        expect(runner.lastError, 'continuation_disabled');
+        expect(wal.status, WalStatus.uploadRejected);
+        expect(wal.onDevicePreparedUpload, isNull);
+        expect(wal.onDeviceUploadFailure, 'continuation_disabled');
+        final restored = Wal.fromJson(
+          jsonDecode(jsonEncode(wal.toJson())) as Map<String, dynamic>,
+        );
+        expect(restored.onDeviceUploadFailure, 'continuation_disabled');
+        expect(restored.status, WalStatus.uploadRejected);
+        final saved = saves;
+        await runner.run(transcribeNow: true);
+        expect(saves, saved);
+        expect(modelCalls, 0);
+        expect(sends, 0);
+        expect(await file.exists(), isTrue);
+      },
+    );
   }
   test('local summaries survive refresh only with a bound digest and the feature on', () {
     final segments = [
       TranscriptSegment(
-          id: '1',
-          text: 'Synthetic speech.',
-          speaker: 'SPEAKER_00',
-          isUser: false,
-          personId: null,
-          start: 0,
-          end: 1,
-          translations: const [],
-          sttProvider: 'on_device:synthetic')
+        id: '1',
+        text: 'Synthetic speech.',
+        speaker: 'SPEAKER_00',
+        isUser: false,
+        personId: null,
+        start: 0,
+        end: 1,
+        translations: const [],
+        sttProvider: 'on_device:synthetic',
+      ),
     ];
     final projection = {
       'transcript_sha256': onDeviceTranscriptHash(segments),
@@ -350,42 +451,60 @@ void main() {
         'runtime': 'local',
         'device_class': 'iphone',
         'model_id': 'apple-foundation-models',
-        'generated_at': '2026-10-14T00:00:00Z'
+        'generated_at': '2026-10-14T00:00:00Z',
       },
-      'structure': {'title': 'Local title', 'overview': 'Local overview'}
+      'structure': {'title': 'Local title', 'overview': 'Local overview'},
     };
     final row = ServerConversation(
-        id: 'test',
-        createdAt: DateTime.utc(2026),
-        structured: Structured('Cloud title', ''),
-        transcriptSegments: segments,
-        clientProcessing: projection);
+      id: 'test',
+      createdAt: DateTime.utc(2026),
+      structured: Structured('Cloud title', ''),
+      transcriptSegments: segments,
+      clientProcessing: projection,
+    );
     expect(applyOnDeviceProjection(row, enabled: false), same(row));
-    expect(applyOnDeviceProjection(row, enabled: true).structured.title, 'Local title');
+    expect(
+      applyOnDeviceProjection(row, enabled: true).structured.title,
+      'Local title',
+    );
     segments.first.text = 'Different speech.';
     expect(applyOnDeviceProjection(row, enabled: true), same(row));
   });
 
   test('v5 digest binds attribution and canonical UTF8 fields', () {
-    TranscriptSegment segment(String text, {bool user = false}) => TranscriptSegment(
-        id: '1',
-        text: text,
-        speaker: 'SPEAKER_00',
-        isUser: user,
-        personId: null,
-        start: 0,
-        end: 1,
-        translations: const []);
-    expect(onDeviceTranscriptHash([segment(' hello ')]), onDeviceTranscriptHash([segment('hello')]));
-    expect(onDeviceTranscriptHash([segment('hello')]), isNot(onDeviceTranscriptHash([segment('hello', user: true)])));
-    expect(onDeviceTranscriptHash([]), 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+    TranscriptSegment segment(String text, {bool user = false}) =>
+        TranscriptSegment(
+          id: '1',
+          text: text,
+          speaker: 'SPEAKER_00',
+          isUser: user,
+          personId: null,
+          start: 0,
+          end: 1,
+          translations: const [],
+        );
+    expect(
+      onDeviceTranscriptHash([segment(' hello ')]),
+      onDeviceTranscriptHash([segment('hello')]),
+    );
+    expect(
+      onDeviceTranscriptHash([segment('hello')]),
+      isNot(onDeviceTranscriptHash([segment('hello', user: true)])),
+    );
+    expect(
+      onDeviceTranscriptHash([]),
+      'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+    );
   });
 
   test('scheduled processing respects the shared ledger hold after headless receipt replay', () async {
     SharedPreferencesUtil().uid = 'synthetic-owner';
     final bytes = await (await recording()).readAsBytes();
     final id = LiveWalReceipt.newId();
-    final basename = LiveWalReceipt.uniqueName('audio_phone_pcm16_16000_1_1700000000.bin', id);
+    final basename = LiveWalReceipt.uniqueName(
+      'audio_phone_pcm16_16000_1_1700000000.bin',
+      id,
+    );
     final audio = File('${directory.path}/$basename');
     final captured = Wal(
       timerStart: 1700000000,
@@ -398,9 +517,12 @@ void main() {
     );
     await LiveWalReceipt.prepare(audio, captured, id, bytes);
     await audio.writeAsBytes(bytes, flush: true);
-    final sync = LocalWalSyncImpl(_Listener(), persistWals: (rows) async {
-      expect(await WalFileManager.saveWals(rows), isTrue);
-    });
+    final sync = LocalWalSyncImpl(
+      _Listener(),
+      persistWals: (rows) async {
+        expect(await WalFileManager.saveWals(rows), isTrue);
+      },
+    );
     await sync.loadForOnDeviceWorker();
     final held = sync.testWals.single;
     expect(held.holdForUser, isTrue);
@@ -409,7 +531,9 @@ void main() {
     expect(held.filePath, basename);
     final controller = OnDeviceTranscriptionController(
       model: FakeOnDeviceModel(),
-      power: FakePhonePowerSource(const PhonePowerState(isCharging: true, batteryPercent: 100)),
+      power: FakePhonePowerSource(
+        const PhonePowerState(isCharging: true, batteryPercent: 100),
+      ),
     )..debugActivate();
     var cloudSends = 0;
     final runner = OnDeviceRunner(
@@ -440,28 +564,38 @@ void main() {
   });
   group('Android model follows the transcription language', () {
     AsrModelSpec spec(AsrModelId id) => AsrModelSpec(
-          id: id,
-          engine: 'test_${id.name}',
-          displayName: id.name,
-          repo: 'repo-${id.name}',
-          revision: '1111111111111111111111111111111111111111',
-          files: const [AsrModelFile('tokens.txt', 8, '00')],
-          languages: const {},
-          needsLargeRam: false,
-        );
+      id: id,
+      engine: 'test_${id.name}',
+      displayName: id.name,
+      repo: 'repo-${id.name}',
+      revision: '1111111111111111111111111111111111111111',
+      files: const [AsrModelFile('tokens.txt', 8, '00')],
+      languages: const {},
+      needsLargeRam: false,
+    );
 
-    Future<({SherpaOnDeviceModel model, Directory root})> parakeetInstalled() async {
+    Future<({SherpaOnDeviceModel model, Directory root})>
+    parakeetInstalled() async {
       final root = Directory('${directory.path}/models');
-      final dir = Directory('${root.path}/parakeetV3')..createSync(recursive: true);
+      final dir = Directory('${root.path}/parakeetV3')
+        ..createSync(recursive: true);
       File('${dir.path}/tokens.txt').writeAsBytesSync(List.filled(8, 65));
-      File('${dir.path}/$installedMarker').writeAsStringSync('1111111111111111111111111111111111111111');
+      File('${dir.path}/$installedMarker')
+          .writeAsStringSync('1111111111111111111111111111111111111111');
       final model = SherpaOnDeviceModel(
         readDevice: () async => const AsrDevice(arm64: true, ramMiB: 8000),
         readSettings: () => const OnDeviceSettings(),
         root: () async => root,
-        choose: ({required language, required picked, required device}) => AsrChoice(
-            spec(language == 'ja' ? AsrModelId.senseVoice : AsrModelId.parakeetV3), AsrChoiceReason.auto,
-            language: language),
+        choose: ({required language, required picked, required device}) =>
+            AsrChoice(
+              spec(
+                language == 'ja'
+                    ? AsrModelId.senseVoice
+                    : AsrModelId.parakeetV3,
+              ),
+              AsrChoiceReason.auto,
+              language: language,
+            ),
       );
       return (model: model, root: root);
     }
@@ -469,13 +603,14 @@ void main() {
     Future<Wal> pendingWal() async {
       await recording(frames: 100);
       return Wal(
-          timerStart: 1700000000,
-          codec: BleAudioCodec.pcm16,
-          seconds: 1,
-          status: WalStatus.miss,
-          storage: WalStorage.disk,
-          filePath: 'synthetic.bin',
-          onDeviceOnly: true);
+        timerStart: 1700000000,
+        codec: BleAudioCodec.pcm16,
+        seconds: 1,
+        status: WalStatus.miss,
+        storage: WalStorage.disk,
+        filePath: 'synthetic.bin',
+        onDeviceOnly: true,
+      );
     }
 
     test('a switch to a language whose model is missing keeps the audio and offers the download', () async {
@@ -485,12 +620,27 @@ void main() {
       expect(model.status.isInstalled, isTrue);
       final wal = await pendingWal();
       var persists = 0;
-      final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async => persists++);
+      final sync = LocalWalSyncImpl(
+        _Listener(),
+        persistWals: (_) async => persists++,
+      );
       sync.testWals = [wal];
-      final controller = OnDeviceTranscriptionController(model: model, power: FakePhonePowerSource());
-      controller.debugActivate(settings: const OnDeviceSettings(enabled: true, keepEverythingOnDevice: true));
+      final controller = OnDeviceTranscriptionController(
+        model: model,
+        power: FakePhonePowerSource(),
+      );
+      controller.debugActivate(
+        settings: const OnDeviceSettings(
+          enabled: true,
+          keepEverythingOnDevice: true,
+        ),
+      );
       final rows = <ServerConversation>[];
-      final runner = OnDeviceRunner(sync: sync, controller: controller, publish: rows.add);
+      final runner = OnDeviceRunner(
+        sync: sync,
+        controller: controller,
+        publish: rows.add,
+      );
       addTearDown(runner.dispose);
       addTearDown(controller.dispose);
 
@@ -520,10 +670,23 @@ void main() {
       sync.testWals = [wal];
       // The controller reads power after the runner's model check, just before the groups run.
       final controller = OnDeviceTranscriptionController(
-          model: model, power: _PowerHook(() => SharedPreferencesUtil().userPrimaryLanguage = 'ja'));
-      controller.debugActivate(settings: const OnDeviceSettings(enabled: true, keepEverythingOnDevice: true));
+        model: model,
+        power: _PowerHook(
+          () => SharedPreferencesUtil().userPrimaryLanguage = 'ja',
+        ),
+      );
+      controller.debugActivate(
+        settings: const OnDeviceSettings(
+          enabled: true,
+          keepEverythingOnDevice: true,
+        ),
+      );
       final rows = <ServerConversation>[];
-      final runner = OnDeviceRunner(sync: sync, controller: controller, publish: rows.add);
+      final runner = OnDeviceRunner(
+        sync: sync,
+        controller: controller,
+        publish: rows.add,
+      );
       addTearDown(runner.dispose);
       addTearDown(controller.dispose);
 

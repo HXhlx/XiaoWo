@@ -284,7 +284,9 @@ actor ConversationFinalizationService {
       )
     }
 
-    let uploadSegments = Self.compactSegmentsForBackendLimit(segments)
+    let chunked = await ClientRefactorFlags.chunks
+    // Legacy segment compaction remains authoritative after flag retirement.
+    let uploadSegments = chunked ? segments : Self.compactSegmentsForBackendLimit(segments)
     if uploadSegments.count != segments.count {
       log(
         "ConversationFinalization: Compacted local session \(sessionId) from \(segments.count) to \(uploadSegments.count) segments for backend upload"

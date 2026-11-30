@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
@@ -254,8 +253,11 @@ void main() {
     final pending = telemetry.outbox.pending('owner-a');
     final receipt = _receipt(pending,
         disappeared: telemetry.disappearedWithoutTerminal, suppressed: telemetry.ingressDuplicatesSuppressed);
-    final fixture = File('test/fixtures/client_telemetry_parity_receipt.txt').readAsStringSync().trim();
-    expect(receipt, fixture);
+    final fixture = File('test/fixtures/client_telemetry_parity_receipt.txt')
+        .readAsStringSync()
+        .replaceAll('\r\n', '\n')
+        .trim();
+    expect(receipt.replaceAll('\r\n', '\n'), fixture);
     expect(receipt, contains('canary_acceptance=pending'));
     expect(receipt, contains('http_202_labeled_completed=false'));
     expect(pending.where((observation) => observation.attributes.containsKey('owner_id')), isEmpty);
