@@ -47,8 +47,10 @@ the card page can offer the download and a switch:
 - `local-denoise`: `/v4/listen` runs the stream through a streaming denoiser
   while the card's `audio_denoise` switch is on. Fail-open — a broken model
   passes raw chunks through.
-- `local-kws`: pure capability surface. The switch lives in app preferences
-  (`kwsEnabled`); nothing consumes the spotter yet.
+- `local-kws`: powers the local build's wake-word listener. The switch lives in
+  app preferences (`kwsEnabled`), and the phrase is stored as
+  `wakeWordDisplay` + `wakeWordTokens`; `WakeWordListener` consumes the spotter
+  in the foreground and background.
 - `local-punct`: `local-sensevoice` post-processes its transcript with it when
   the model is present and the text has no punctuation yet.
 
