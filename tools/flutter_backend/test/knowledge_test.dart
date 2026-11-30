@@ -27,6 +27,27 @@ class _CannedLlm extends LlmClient {
   }
 }
 
+class _ObjectArrayLlm extends LlmClient {
+  _ObjectArrayLlm() : super(upstream: 'http://unused');
+
+  @override
+  Future<LlmReply> complete(List<Map<String, String>> messages,
+      {String? model, double? temperature}) async {
+    final system = messages.first['content'] ?? '';
+    if (system.contains('"action_items"')) {
+      return LlmReply(content: jsonEncode({
+        'title': '周会',
+        'overview': '讨论了排期。',
+        'action_items': <String>[],
+      }));
+    }
+    return LlmReply(content: jsonEncode([
+      {'事实1': '用户关注无障碍产品'},
+      {'事实2': '用户在准备周会'},
+    ]));
+  }
+}
+
 void main() {
   late LocalDb db;
   late Handler handler;
@@ -130,6 +151,21 @@ void main() {
     final items = (await send('GET', '/v1/action-items'))['body'] as Map;
     expect(((items['action_items'] as List).first as Map)['description'],
         '周五前提交报告');
+  });
+
+  test('finalize ignores object arrays instead of storing map text as memories', () async {
+    handler = Api(db, llm: _ObjectArrayLlm()).handler;
+    final created = await send('POST', '/v1/conversations/from-segments', body: {
+      'transcript_segments': [
+        {'text': '周五前要交报告', 'is_user': true, 'start': 0.0, 'end': 2.0},
+      ],
+    });
+    final id = ((created['body'] as Map)['id']) as String;
+
+    final fin = await send('POST', '/v1/conversations/$id/finalize');
+    expect(fin['status'], 200);
+    expect(((fin['body'] as Map)['pipeline'] as Map)['memories'], 0);
+    expect(((await send('GET', '/v3/memories'))['body'] as List), isEmpty);
   });
 
   test('finalize on missing conversation 404s', () async {

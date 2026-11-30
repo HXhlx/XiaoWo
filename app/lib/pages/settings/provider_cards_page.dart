@@ -34,6 +34,9 @@ const List<String> _cardCapabilities = ['asr', 'tts', 'llm', 'realtime', 'vision
 /// internal to memory search — no user-facing route chain.
 const List<String> _routedCapabilities = ['asr', 'tts', 'llm', 'realtime'];
 
+// KWS has no consumer yet and its archive download exhausted the phone heap.
+const Set<String> _hiddenProviderCardIds = {'local-kws'};
+
 class _ProviderCardsPageState extends State<ProviderCardsPage> {
   late final api.ProviderApi _api = widget.apiClient ?? const api.ProviderApi();
 
@@ -338,11 +341,11 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
         subtitle: context.l10n.providerCardsSubtitle,
       ),
     ];
-    for (final account in draft.accounts) {
+    for (final account in draft.accounts.where((a) => !_hiddenProviderCardIds.contains(a.id))) {
       widgets.add(_cardWidget(account));
       widgets.add(const SizedBox(height: OmiSpacing.md));
     }
-    final addable = _catalog.where((c) => c.id != 'custom' && draft.account(c.id) == null).toList();
+    final addable = _catalog.where((c) => c.id != 'custom' && !_hiddenProviderCardIds.contains(c.id) && draft.account(c.id) == null).toList();
     if (addable.isNotEmpty) {
       widgets.add(
         OmiButton(
@@ -411,24 +414,27 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ListTile(
-            onTap: () => setState(() {
-              if (expanded) {
-                _expanded.remove(account.id);
-              } else {
-                _expanded.add(account.id);
-              }
-            }),
-            title: Text(label, style: OmiType.body),
-            subtitle: Text(
-              activated ? context.l10n.providerKeySaved : context.l10n.providerKeyMissing,
-              style: OmiType.footnote.copyWith(
-                color: activated ? OmiColors.success : OmiColors.textTertiary,
+          Material(
+            color: Colors.transparent,
+            child: ListTile(
+              onTap: () => setState(() {
+                if (expanded) {
+                  _expanded.remove(account.id);
+                } else {
+                  _expanded.add(account.id);
+                }
+              }),
+              title: Text(label, style: OmiType.body),
+              subtitle: Text(
+                activated ? context.l10n.providerKeySaved : context.l10n.providerKeyMissing,
+                style: OmiType.footnote.copyWith(
+                  color: activated ? OmiColors.success : OmiColors.textTertiary,
+                ),
               ),
-            ),
-            trailing: Icon(
-              expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-              color: OmiColors.textTertiary,
+              trailing: Icon(
+                expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                color: OmiColors.textTertiary,
+              ),
             ),
           ),
           if (expanded) ...[

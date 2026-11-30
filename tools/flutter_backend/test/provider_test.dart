@@ -71,9 +71,9 @@ void main() {
       final s = ProviderSettings.defaults();
       expect(s.routing.asr.primary, 'local-stt');
       expect(s.routing.tts.primary, 'local-tts');
-      // local-llm is the primary: it stays unactivated (and gets skipped)
-      // until the model downloads, so chat behaves cloud-only until then.
-      expect(s.routing.llm.primary, 'local-llm');
+      // On-device LLM is opt-in; cloud cards are the default chat path.
+      expect(s.routing.llm.primary, isEmpty);
+      expect(s.routing.llm.chain, isNot(contains('local-llm')));
       expect(s.routing.realtime.primary, isEmpty);
       // Domestic providers sit ahead of everything else in the fallback
       // chains: a key-less card is skipped, the first key the user fills
@@ -82,6 +82,13 @@ void main() {
       expect(s.routing.asr.fallbacks, ['siliconflow', 'unisound']);
       expect(s.routing.embed!.primary, 'local-embed');
       expect(s.routing.embed!.fallbacks, ['siliconflow']);
+    });
+
+    test('defaults keep the on-device LLM opt-in', () {
+      final s = ProviderSettings.defaults();
+      expect(s.routing.llm.primary, isEmpty);
+      expect(s.routing.llm.chain, isNot(contains('local-llm')));
+      expect(s.routing.llm.fallbacks, ['modelscope', 'siliconflow', 'unisound', 'xfyun']);
     });
 
     test('encode/decode preserves cards, selection and routes', () {
@@ -110,7 +117,7 @@ void main() {
 
     test('unknown version falls back to defaults', () {
       final back = ProviderSettings.decode('{"version": 99, "accounts": []}');
-      expect(back.routing.llm.primary, 'local-llm');
+      expect(back.routing.llm.primary, isEmpty);
     });
   });
 
