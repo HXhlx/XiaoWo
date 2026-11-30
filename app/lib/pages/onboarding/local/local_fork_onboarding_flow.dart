@@ -7,6 +7,7 @@ import 'package:omi/pages/onboarding/local/owner_voiceprint_step.dart';
 import 'package:omi/pages/onboarding/widgets/onboarding_step_layout.dart';
 import 'package:omi/pages/settings/provider_cards_page.dart';
 import 'package:omi/services/onboarding_sync_runtime.dart';
+import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/other/temp.dart';
@@ -63,6 +64,7 @@ class _LocalForkOnboardingFlowState extends State<LocalForkOnboardingFlow> {
     SharedPreferencesUtil().onboardingCompleted = true;
     SharedPreferencesUtil().permissionsCompleted = true;
     SharedPreferencesUtil().remove(_key);
+    await WakeWordListener.instance.refresh();
     if (mounted) routeToPage(context, const HomePageWrapper(), replace: true);
   }
 
