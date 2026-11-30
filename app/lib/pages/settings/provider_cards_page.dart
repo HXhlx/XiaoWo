@@ -5,6 +5,7 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/local_backend/sherpa_kws_surface.dart';
 import 'package:omi/pages/settings/transcription/transcription_fields.dart';
+import 'package:omi/pages/settings/wake_word_editor.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
@@ -16,14 +17,39 @@ import 'package:omi/utils/l10n_extensions.dart';
 ///
 /// All state lives on the local backend (`/v1/provider/*`), which routes every
 /// LLM/STT/TTS call through the selected card.
-class ProviderCardsPage extends StatefulWidget {
+///
+/// The view is embeddable: the settings page wraps it with a [Scaffold], and
+/// the local first-run flow renders it as an onboarding step.
+class ProviderCardsView extends StatefulWidget {
+  const ProviderCardsView({super.key, this.apiClient, this.embedded = false});
+
+  /// Test seam.
+  final api.ProviderApi? apiClient;
+
+  /// Embedded in onboarding: tighter padding, no page chrome of its own.
+  final bool embedded;
+
+  @override
+  State<ProviderCardsView> createState() => _ProviderCardsViewState();
+}
+
+class ProviderCardsPage extends StatelessWidget {
   const ProviderCardsPage({super.key, this.apiClient});
 
   /// Test seam.
   final api.ProviderApi? apiClient;
 
   @override
-  State<ProviderCardsPage> createState() => _ProviderCardsPageState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: const ValueKey('settings_page_provider_cards'),
+      appBar: AppBar(
+        leading: const OmiBackButton(),
+        title: Text(context.l10n.providerCards),
+      ),
+      body: ProviderCardsView(apiClient: apiClient),
+    );
+  }
 }
 
 /// Services shown as rows inside a card, in display order.
@@ -34,7 +60,7 @@ const List<String> _cardCapabilities = ['asr', 'tts', 'llm', 'realtime', 'vision
 /// internal to memory search — no user-facing route chain.
 const List<String> _routedCapabilities = ['asr', 'tts', 'llm', 'realtime'];
 
-class _ProviderCardsPageState extends State<ProviderCardsPage> {
+class _ProviderCardsViewState extends State<ProviderCardsView> {
   late final api.ProviderApi _api = widget.apiClient ?? const api.ProviderApi();
 
   bool _loading = true;
@@ -63,8 +89,11 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
   Map<String, bool> _flags = const {};
 
   /// The `local-kws` switch lives in app preferences, not on the backend:
-  /// nothing consumes the spotter server-side yet.
+  /// the wake listener consumes the spotter in the app process.
   bool _kwsEnabled = false;
+
+  /// Tokens the downloaded KWS model can match, for the wake-word editor.
+  Set<String>? _kwsModelTokens;
 
   @override
   void initState() {
@@ -105,6 +134,7 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
         flags = const {};
       }
       final kwsEnabled = SharedPreferencesUtil().kwsEnabled;
+      final kwsTokens = await kwsModelTokens();
       if (!mounted) return;
       // On-device model cards: already-downloaded check is local (files on
       // disk), so the page reflects reality even before the backend row.
@@ -119,6 +149,7 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
         _active = active;
         _flags = flags;
         _kwsEnabled = kwsEnabled;
+        _kwsModelTokens = kwsTokens;
         _modelReady..clear()..addAll(ready);
         _loading = false;
       });
@@ -301,33 +332,29 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
   @override
   Widget build(BuildContext context) {
     final draft = _draft;
-    return Scaffold(
-      key: const ValueKey('settings_page_provider_cards'),
-      appBar: AppBar(
-        leading: const OmiBackButton(),
-        title: Text(context.l10n.providerCards),
-        actions: [
-          if (draft != null)
-            TextButton(
-              key: const ValueKey('provider_cards_save'),
-              onPressed: _save,
-              child: Text(context.l10n.save),
-            ),
-        ],
-      ),
-      body: _loading
-          ? const OmiLoadingState()
-          : _error != null
-              ? OmiErrorState(message: _error!, onRetry: _load)
-              : ListView(
-                  padding: const EdgeInsets.fromLTRB(OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.xxl),
-                  children: [
-                    ..._cardSections(draft),
+    return _loading
+        ? const OmiLoadingState()
+        : _error != null
+            ? OmiErrorState(message: _error!, onRetry: _load)
+            : ListView(
+                padding: widget.embedded
+                    ? const EdgeInsets.symmetric(horizontal: OmiSpacing.lg, vertical: OmiSpacing.md)
+                    : const EdgeInsets.fromLTRB(OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.xxl),
+                children: [
+                  ..._cardSections(draft),
+                  const SizedBox(height: OmiSpacing.xl),
+                  _unifiedChannelSection(draft),
+                  if (draft != null) ...[
                     const SizedBox(height: OmiSpacing.xl),
-                    _unifiedChannelSection(draft),
+                    OmiButton(
+                      key: const ValueKey('provider_cards_save'),
+                      label: context.l10n.save,
+                      expand: true,
+                      onPressed: _save,
+                    ),
                   ],
-                ),
-    );
+                ],
+              );
   }
 
   List<Widget> _cardSections(api.ProviderSettings? draft) {
@@ -468,7 +495,8 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
 
   /// Switches a card carries once its model is present. `local-denoise`
   /// writes to the backend (`audio_denoise`, applied by `/v4/listen`);
-  /// `local-kws` is an app preference — nothing consumes the spotter yet.
+  /// `local-kws` is an app preference read by the wake listener, and its card
+  /// also edits the wake phrase.
   List<Widget> _cardSwitchRows(String id) => switch (id) {
         'local-denoise' => [
           _switchRow(
@@ -489,12 +517,24 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
           _switchRow(
             key: 'provider_flag_kws',
             label: context.l10n.providerKwsToggle,
-            // The phrase comes from settings; the card previews it.
             subtitle: SharedPreferencesUtil().wakeWordDisplay,
             value: _kwsEnabled,
             onChanged: (v) async {
               setState(() => _kwsEnabled = v);
               await SharedPreferencesUtil().setKwsEnabled(v);
+            },
+          ),
+          WakeWordEditor(
+            display: SharedPreferencesUtil().wakeWordDisplay,
+            tokens: SharedPreferencesUtil().wakeWordTokens,
+            modelTokens: _kwsModelTokens,
+            onSave: (display, tokens) async {
+              await SharedPreferencesUtil().setWakeWordDisplay(display);
+              await SharedPreferencesUtil().setWakeWordTokens(tokens);
+              if (mounted) OmiFeedback.confirm(context, context.l10n.wakeWordSaved);
+            },
+            onError: (message) {
+              if (mounted) OmiFeedback.error(context, message);
             },
           ),
         ],
