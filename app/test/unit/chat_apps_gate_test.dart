@@ -2,47 +2,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/services/experiments/chat_apps_gate.dart';
 
 void main() {
-  final payload = {
-    'telegram': {'provider': 'telegram', 'address': 'test_bot'},
-    'imessage': {'provider': 'test', 'address': '+10000000000'},
-  };
-
-  test('public key exposes only Telegram even if its payload includes private channels', () async {
+  test('retired public rollout stays off without reading flags or payloads', () async {
+    var flagReads = 0;
+    var payloadReads = 0;
     final config = await ChatAppsGate.read(
-      readFlag: (key) async => key == ChatAppsGate.enabledFlag,
-      readPayload: (_) async => payload,
-    );
-    expect(config.enabled, isTrue);
-    expect(config.endpoints.keys, [ChatChannel.telegram]);
-  });
-
-  test('separate allowlist key selects all-channels payload', () async {
-    final keys = <String>[];
-    final config = await ChatAppsGate.read(
-        readFlag: (key) async => key == ChatAppsGate.enabledFlag || key == ChatAppsGate.allChannelsFlag,
-        readPayload: (key) async {
-          keys.add(key);
-          return payload;
-        });
-    expect(keys, [ChatAppsGate.allChannelsFlag]);
-    expect(config.endpoints.keys, [ChatChannel.telegram, ChatChannel.imessage]);
-  });
-
-  test('absent or failed store remains off', () async {
-    expect((await ChatAppsGate.read(readFlag: (_) async => false)).enabled, isFalse);
-    expect((await ChatAppsGate.read(readFlag: (_) async => throw StateError('offline'))).enabled, isFalse);
-  });
-
-  test('public switch disables private channels too', () async {
-    var payloadRead = false;
-    final config = await ChatAppsGate.read(
-      readFlag: (key) async => key == ChatAppsGate.allChannelsFlag,
+      readFlag: (_) async {
+        flagReads++;
+        return true;
+      },
       readPayload: (_) async {
-        payloadRead = true;
-        return payload;
+        payloadReads++;
+        return {
+          'telegram': {'provider': 'telegram', 'address': 'test_bot'},
+          'imessage': {'provider': 'test', 'address': '+10000000000'},
+        };
       },
     );
-    expect(config.enabled, isFalse);
-    expect(payloadRead, isFalse);
+    expect(config, same(ChatAppsConfig.off));
+    expect(flagReads, 0);
+    expect(payloadReads, 0);
+  });
+
+  test('private-channel boundary key remains registered', () {
+    expect(ChatAppsGate.allChannelsFlag, 'mobile-chat-apps-all-channels');
   });
 }

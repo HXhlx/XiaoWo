@@ -2,8 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:omi/utils/analytics/analytics_manager.dart';
-
 /// The chat apps Omi can be reached from. [wireId] is the backend's `channel` value.
 enum ChatChannel {
   telegram('telegram', 'Telegram'),
@@ -88,38 +86,14 @@ class ChatAppsConfig {
 }
 
 abstract final class ChatAppsGate {
-  /// Omi flag keys. The separate key protects unreleased channel endpoints.
-  static const enabledFlag = 'mobile-chat-apps';
+  /// Retained private-channel boundary key. The public rollout itself is retired and stays off.
   static const allChannelsFlag = _PrivateChatChannels.enabledFlag;
-
-  /// Debug builds only: `--dart-define=OMI_CHAT_APPS_CONFIG='<payload json>'` turns the surface on
-  /// with that payload. `kDebugMode` excludes every store build.
-  static const _debugPayload = String.fromEnvironment('OMI_CHAT_APPS_CONFIG');
 
   static Future<ChatAppsConfig> read({
     Future<bool> Function(String key)? readFlag,
     Future<Object?> Function(String key)? readPayload,
-  }) async {
-    if (kDebugMode && _debugPayload.isNotEmpty) {
-      return ChatAppsConfig.fromPayload(enabled: true, payload: _debugPayload);
-    }
-    try {
-      final flag = readFlag ?? AnalyticsManager().isFeatureEnabled;
-      final payload = readPayload ?? AnalyticsManager().getFeatureFlagPayload;
-      if (!await flag(enabledFlag)) return ChatAppsConfig.off;
-      final allChannels = await flag(allChannelsFlag);
-      final key = allChannels ? allChannelsFlag : enabledFlag;
-      final config = ChatAppsConfig.fromPayload(enabled: true, payload: await payload(key));
-      // The public key can never expose private channels, even with a bad payload.
-      return allChannels
-          ? config
-          : ChatAppsConfig(enabled: config.enabled, endpoints: {
-              if (config.endpoints[ChatChannel.telegram] case final endpoint?) ChatChannel.telegram: endpoint,
-            });
-    } catch (_) {
-      return ChatAppsConfig.off;
-    }
-  }
+  }) async =>
+      ChatAppsConfig.off;
 }
 
 /// Permanent private-channel boundary; the public key exposes only Telegram.

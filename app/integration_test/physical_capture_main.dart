@@ -223,7 +223,7 @@ Future<void> _run() async {
       start: () async {
         if (selectedDevice == null) {
           await capture!.streamRecording();
-          if (capture.isPhoneMicBatchRecording) {
+          if (capture!.isPhoneMicBatchRecording) {
             throw StateError('Unexpected batch fallback; stream/WAL lane required.');
           }
         } else {

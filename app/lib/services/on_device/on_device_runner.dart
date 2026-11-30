@@ -270,7 +270,7 @@ class OnDeviceRunner with WidgetsBindingObserver {
       }
     }
     if (segments.isEmpty) throw StateError('No speech recognized; audio retained');
-    // refactor: superseded by on_device_segment_upload when clients_from_segments_chunks=serve
+    // Legacy single-request uploads remain authoritative after flag retirement.
     if (!chunked && segments.length > 500) throw StateError('Transcript exceeds ingestion limit; audio retained');
     if (_cancelled || generation != sync.sessionGeneration) return;
     final started = DateTime.fromMillisecondsSinceEpoch(wal.timerStart * 1000, isUtc: true);

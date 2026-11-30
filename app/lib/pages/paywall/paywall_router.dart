@@ -17,13 +17,11 @@ import 'package:omi/utils/platform/platform_manager.dart';
 /// UI hidden) never get a variant page.
 abstract final class PaywallRouter {
   /// True when a variant paywall was shown and the opener must not open the `PlansSheet`.
-  /// [record] replaces the exposure sink for tests.
   static Future<bool> openVariant(
     BuildContext context, {
     required String source,
     bool trackOpen = true,
     PaywallExperimentConfig? config,
-    bool Function(String key, String variant)? record,
     void Function(Object? result)? onResult,
   }) async {
     final usage = context.read<UsageProvider>();
@@ -38,9 +36,6 @@ abstract final class PaywallRouter {
     final trialBlocked =
         resolved.variant == PaywallVariant.trial && context.read<UsageProvider>().subscription?.trialEligible != true;
 
-    // The reader is about to see a paywall: the variant page below, or the sheet the opener shows
-    // right after a false return. Either way they count for their arm.
-    PaywallExperiment.recordExposure(resolved, record: record);
     const TypedEvents().emit(PaywallVariantShown(variant: variantWire(resolved.variant), source: sourceWire(source)));
     if (resolved.isControl || trialBlocked) return false;
 

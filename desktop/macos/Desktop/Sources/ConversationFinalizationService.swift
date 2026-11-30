@@ -286,7 +286,7 @@ actor ConversationFinalizationService {
     }
 
     let chunked = await ClientRefactorFlags.chunks
-    // refactor: superseded by SegmentContinuationUpload when clients_from_segments_chunks=serve
+    // Legacy segment compaction remains authoritative after flag retirement.
     let uploadSegments = chunked ? segments : Self.compactSegmentsForBackendLimit(segments)
     if uploadSegments.count != segments.count {
       log("event=refactor_shadow lane=L5 check=segment_compaction outcome=disagree")

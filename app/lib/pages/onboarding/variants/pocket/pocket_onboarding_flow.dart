@@ -19,7 +19,7 @@ import 'package:omi/utils/device.dart';
 import 'package:omi/utils/other/temp.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
-/// The `pocket` arm of `onboarding-variant`: the native steps in Pocket's order. After the sign-up
+/// The graduated Pocket onboarding: the native steps in Pocket's order. After the sign-up
 /// paywall (and its 30-day upsell, both owned by the wrapper): permissions, pairing that starts by
 /// itself, the device walkthrough when an Omi connected, how did you find us, language, and the
 /// name only when sign-in did not provide one. No voice intro, no capture-choice screen. The

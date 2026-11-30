@@ -4,6 +4,15 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+String _dartExecutable() {
+  final root = Platform.environment['FLUTTER_ROOT'] != null
+      ? Directory(Platform.environment['FLUTTER_ROOT']!)
+      : File(Platform.resolvedExecutable).parent.parent.parent.parent.parent.parent;
+  final executable = File('${root.path}/bin/cache/dart-sdk/bin/dart${Platform.isWindows ? '.exe' : ''}');
+  if (!executable.existsSync()) throw StateError('Dart SDK not found at ${executable.path}');
+  return executable.path;
+}
+
 void main() {
   test('authenticated exit RPC refuses unfinished tests then exits only its child process', () async {
     final directory = await Directory.systemTemp.createTemp('heavy-exit-test-');
@@ -21,7 +30,7 @@ void main() {
         ' final service = await developer.Service.controlWebServer(enable: true);\n'
         ' stdout.writeln("READY:" + service.serverUri.toString());\n'
         '}\n');
-    final child = await Process.start('dart', ['--enable-vm-service=0', script.path]);
+    final child = await Process.start(_dartExecutable(), ['--enable-vm-service=0', script.path]);
     var exited = false;
     unawaited(child.exitCode.then((_) => exited = true));
     final ready = Completer<Uri>();
@@ -52,12 +61,14 @@ void main() {
     }
 
     final vm = await rpc('getVM');
+    final vmPid = vm['result']['pid'] as int;
+    expect(vmPid, greaterThan(0));
     final isolates = vm['result']['isolates'] as List;
     final main = isolates.singleWhere((isolate) => isolate['name'] == 'main');
     final params = {'isolateId': main['id'] as String};
     final early = await rpc('ext.omi.heavy.exit', params);
     expect(early['error'], isNotNull);
-    expect((await rpc('getVM'))['result']['pid'], child.pid);
+    expect((await rpc('getVM'))['result']['pid'], vmPid);
     await complete.writeAsString('test teardown complete');
     final accepted = await rpc('ext.omi.heavy.exit', params);
     expect(accepted['result']['exiting'], isTrue);

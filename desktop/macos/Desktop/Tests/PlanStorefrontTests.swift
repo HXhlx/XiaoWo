@@ -8,6 +8,12 @@ import XCTest
 /// Runs the backend storefront goldens through the desktop decoder and checkout boundary.
 /// Mobile and web pin the same files, so a contract change shows up on every client.
 final class PlanStorefrontTests: XCTestCase {
+  @MainActor
+  func testRetiredStorefrontGatesStayOff() {
+    XCTAssertFalse(PlanStorefrontGate.sheetEnabled)
+    XCTAssertFalse(PlanStorefrontGate.contextualEnabled)
+  }
+
   static let goldenDir = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent()  // Tests
     .deletingLastPathComponent()  // Desktop

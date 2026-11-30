@@ -2,10 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:omi/utils/analytics/analytics_manager.dart';
-
-/// The paywall designs. Free users get [trial]; the others are reachable only through the
-/// debug-build override. A later test goes through the Omi flag store plus exposure events.
+/// The retained paywall designs. Free users always get [trial].
 enum PaywallVariant {
   /// The shipped `PlansSheet`, exactly as before the experiment existed.
   control('control'),
@@ -67,23 +64,9 @@ class PaywallExperimentConfig {
 
 /// Which paywall a free reader gets: always [PaywallExperimentConfig.trial]. Readers the backend says
 /// cannot get a trial see the shipped sheet instead ([PaywallRouter]).
-///
-/// Debug payload (JSON object): `{"url": "https://…", "onboarding_paywall": true}` — `url` is required
-/// for `web` and must be https; `onboarding_paywall` is optional and defaults to false.
 abstract final class PaywallExperiment {
-  /// The exposure's flag name dashboards break metrics down by; released builds still read this
-  /// PostHog flag. Registered in `config/feature-flags.yaml`.
-  static const enabledFlag = 'paywall-variant';
-
-  /// Debug-build override: `--dart-define=OMI_PAYWALL_VARIANT=outline|web|trial` (and optionally
-  /// `OMI_PAYWALL_WEB_URL=https://…`). `kDebugMode` excludes every store build.
-  static const _debugVariant = String.fromEnvironment('OMI_PAYWALL_VARIANT');
-  static const _debugWebUrl = String.fromEnvironment('OMI_PAYWALL_WEB_URL');
-
-  /// Default web page when the override names `web` without a URL.
+  /// Default web page retained for explicit test configurations.
   static const defaultWebUrl = 'https://omi-paywall.vercel.app/';
-
-  static bool get debugOverrideActive => kDebugMode && _debugVariant.isNotEmpty;
 
   /// Parses one flag read into a config. Anything unexpected collapses to control.
   static PaywallExperimentConfig parse({String? variant, Object? payload}) {
@@ -115,17 +98,6 @@ abstract final class PaywallExperiment {
     }
   }
 
-  /// The arm to show.
-  static PaywallExperimentConfig get current {
-    if (!debugOverrideActive) return PaywallExperimentConfig.trial;
-    return parse(
-      variant: _debugVariant,
-      payload: {'url': _debugWebUrl.isEmpty ? defaultWebUrl : _debugWebUrl, 'onboarding_paywall': true},
-    );
-  }
-
-  /// Records the exposure (`$feature_flag_called`), once per identity and arm, and tags every later
-  /// event with `$feature/paywall-variant`. True when an exposure was sent.
-  static bool recordExposure(PaywallExperimentConfig config, {bool Function(String key, String variant)? record}) =>
-      (record ?? AnalyticsManager().recordFeatureFlagExposure)(enabledFlag, config.variant.wireName);
+  /// The graduated arm to show.
+  static PaywallExperimentConfig get current => PaywallExperimentConfig.trial;
 }

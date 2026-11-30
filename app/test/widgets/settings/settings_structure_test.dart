@@ -314,6 +314,7 @@ void main() {
       // New child of Integrations. task_delivery_test.dart verifies its localized
       // search destination and opens the real TaskIntegrationsPage with zero tasks.
       SettingsDestination.taskIntegrations,
+      SettingsDestination.providerCards,
       // New in this change: the group pages themselves.
       SettingsDestination.deviceGroup,
       SettingsDestination.recordingGroup,
@@ -344,6 +345,7 @@ void main() {
     ]);
     expect(pageTitles['settings_page_recording'], [
       en.transcription,
+      en.providerCards,
       en.language,
       en.customVocabulary,
       en.speechProfile,
@@ -351,6 +353,7 @@ void main() {
       en.voiceResponseMode,
       en.conversationTimeout,
       en.transcribeLaterTitle,
+      en.chestCameraTitle,
     ]);
     expect(pageTitles['settings_page_notifications'], [en.notifications, en.conversationDisplay, en.appearance]);
     expect(pageTitles['settings_page_privacy'], [en.dataProtection, en.exportAllData, en.importData]);

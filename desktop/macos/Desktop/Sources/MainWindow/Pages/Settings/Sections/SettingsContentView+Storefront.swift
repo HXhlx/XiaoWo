@@ -2,8 +2,8 @@ import OmiTheme
 import SwiftUI
 
 extension SettingsContentView {
-  /// Ladder-v1 plans section, behind `desktop-plan-storefront` (default off). Replaces the
-  /// local plan card and plan grid; every plan string comes from the backend payload.
+  /// Retained ladder-v1 plans section. Its rollout stays retired/off; every plan string comes
+  /// from the backend payload when exercised by tests.
   var storefrontPlanSection: some View {
     let subscription = userSubscription?.subscription
     let reloadKey = [

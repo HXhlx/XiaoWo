@@ -2,7 +2,7 @@
 
 Status: fixture parity only. Live canary acceptance is pending. Lane 4 voice-panel parity and fallback-triage parity are pending. Do not retire `desktop_health_event`.
 
-Flags `client_telemetry_transport_shadow` and `client_telemetry_posthog_retirement` default off. The retirement flag does not stop PostHog infrastructure events in this lane. Non-release bundles do not invent a `production` or `beta` channel.
+`client_telemetry_transport_shadow` was retired at its default-off behavior. `client_telemetry_posthog_retirement` remains a default-off kill switch and does not stop PostHog infrastructure events in this lane. Non-release bundles do not invent a `production` or `beta` channel.
 
 ## What this lane proves
 
@@ -23,4 +23,4 @@ Owner-scoped outbox, frozen event ids across retry and restart, overflow by coun
 - Seven closed UTC canary days, volume floors, and the 1% / latency gates in the frozen contract.
 - Lane 1 must accept these attribute literals, including shadow `unknown` from/to values and the screen-task v2 strings.
 - Lane 4 rendered voice panel and fallback triage against this fixture. Backend aggregates alone do not prove those consumers.
-- Parent activation of the shadow flag. This lane does not enable it.
+- Parent activation of the shadow transport. The shadow flag is retired and stays off.

@@ -9,7 +9,7 @@ extension AppState {
       retracted: raw["retracted"] as? Bool == true)
     if label.isUser { log("event=refactor_shadow lane=L5 check=speaker_owner outcome=disagree") }
     guard ClientRefactorFlags.serving else {
-      // refactor: superseded by ResolvedSpeakerLabel when clients_refactor=serve
+      // Legacy live speaker assignment remains authoritative after flag retirement.
       if let personID { liveSpeakerPersonMap[speakerID] = personID }
       return
     }

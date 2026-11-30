@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/services/wals.dart';
@@ -353,10 +354,10 @@ void main() {
       final cached = await pcmFile(2700, [1, 2, 3, 4]);
       final path = await player.ensureAudioFileExists(cached);
       final uncached = await pcmFile(2710, [5, 6, 7, 8]);
-      final before = (await dir.list().map((e) => e.path).toList()).toSet();
-      final out = '${dir.path}/clean.wav';
+      final before = (await dir.list().map((e) => p.normalize(e.path)).toList()).toSet();
+      final out = p.join(dir.path, 'clean.wav');
       await player.writeRecordingWav([uncached, cached], outputPath: out);
-      expect((await dir.list().map((e) => e.path).toList()).toSet(), {...before, out});
+      expect((await dir.list().map((e) => p.normalize(e.path)).toList()).toSet(), {...before, out});
       expect(await File(path!).exists(), isTrue);
       expect(await File('${dir.path}/audio_2710.bin').exists(), isTrue);
     });
@@ -385,10 +386,10 @@ void main() {
             [1, 2, 3, 4]
           ],
           storage: WalStorage.mem);
-      final out = '${dir.path}/memory.wav';
+      final out = p.join(dir.path, 'memory.wav');
       await player.writeRecordingWav([wal], outputPath: out);
       expect((await File(out).readAsBytes()).sublist(44), [1, 2, 3, 4]);
-      expect(await dir.list().map((e) => e.path).toList(), [out]);
+      expect(await dir.list().map((e) => p.normalize(e.path)).toList(), [out]);
       expect(
           wal.data,
           [
@@ -464,7 +465,7 @@ void main() {
           Wal(timerStart: 2992, codec: BleAudioCodec.opus, seconds: 1, filePath: 'zero.bin', storage: WalStorage.disk);
       final memory = Wal(timerStart: 2993, codec: BleAudioCodec.opus, seconds: 1, data: [[]], storage: WalStorage.mem);
       expect(await player.writeRecordingWav([disk, memory], outputPath: '${dir.path}/zero.wav'), isNull);
-      expect(await dir.list().map((e) => e.path).toList(), ['${dir.path}/zero.bin']);
+      expect(await dir.list().map((e) => p.normalize(e.path)).toList(), [p.join(dir.path, 'zero.bin')]);
     });
 
     test('decoder typed-list view excludes unrelated backing samples', () async {
@@ -486,7 +487,7 @@ void main() {
       final wal =
           Wal(timerStart: 2995, codec: BleAudioCodec.opus, seconds: 1, filePath: 'empty.bin', storage: WalStorage.disk);
       expect(await player.writeRecordingWav([wal], outputPath: '${dir.path}/empty.wav'), isNull);
-      expect(await dir.list().map((e) => e.path).toList(), ['${dir.path}/empty.bin']);
+      expect(await dir.list().map((e) => p.normalize(e.path)).toList(), [p.join(dir.path, 'empty.bin')]);
     });
 
     test('returns null when no file in the recording has audio on the phone', () async {

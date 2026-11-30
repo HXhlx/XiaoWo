@@ -15,5 +15,5 @@
     "git_sha",
     "build_number"
   ],
-  "zero_policy": "Zero events is expected while the mobile-chat-apps flag is off for the namespace; check the flag's rollout before calling the funnel broken."
+  "zero_policy": "Zero events is expected while the mobile Chat Apps surface is retired/off for the namespace; do not expect a remote rollout to enable it."
 }

@@ -1,4 +1,4 @@
-<!-- feature-flag-registry as-of: 2026-11-29 -->
+<!-- feature-flag-registry as-of: 2026-11-30 -->
 
 # Feature-flag authority registry
 
@@ -109,13 +109,7 @@ true, stable is on only when the enable flag is true.
 
 ## Running experiments
 
-Every running experiment links its preregistration doc. `decision: kill`
-entries are exempt: they are queued for removal, not running.
-
-| key | terminal | owner | prereg | review_by |
-| --- | --- | --- | --- | --- |
-| `onboarding-variant` | on | uicleanup | [product/experiments/onboarding-variant.md](../../product/experiments/onboarding-variant.md) | 2026-11-13 OVERDUE |
-| `paywall-variant` | on | uicleanup | [product/experiments/paywall-variant.md](../../product/experiments/paywall-variant.md) | 2026-11-12 OVERDUE |
+(none)
 
 ## Overdue for a decision
 
@@ -123,23 +117,7 @@ These rollout/experiment entries passed their effective review due date.
 The checker warns during the seven-day grace, then fails. Ramp, retire,
 or use the row's one bounded extension; decided rows must retire the code path.
 
-- `client_telemetry_transport_shadow` — review_by 2026-11-12; effective due 2026-11-22 (uicleanup)
-- `clients_boundary_evidence` — review_by 2026-11-07; effective due 2026-11-22 (uicleanup)
-- `clients_from_segments_chunks` — review_by 2026-11-07; effective due 2026-11-22 (lead2)
-- `clients_refactor` — review_by 2026-11-07; effective due 2026-11-22 (auditfix)
-- `custody_capture_committed_release` — review_by 2026-11-07; effective due 2026-11-22 (lead2)
-- `desktop-contextual-upsells` — review_by 2026-11-13; effective due 2026-11-22 (uicleanup)
-- `desktop-plan-storefront` — review_by 2026-11-13; effective due 2026-11-22 (uicleanup)
-- `mobile-chat-apps` — review_by 2026-11-09; effective due 2026-11-22 (uicleanup)
-- `mobile-contextual-upsells` — review_by 2026-11-12; effective due 2026-11-22 (uicleanup)
-- `mobile-on-device-overflow` — review_by 2026-11-13; effective due 2026-11-22 (auditfix)
-- `mobile-plan-storefront` — review_by 2026-11-12; effective due 2026-11-22 (subscription lead)
 - `mobile-session-replay` — review_by 2026-11-25 (nik)
-- `onboarding-setup-rating-prompt` — review_by 2026-11-05; effective due 2026-11-22 (uicleanup)
-- `onboarding-variant` — review_by 2026-11-13; effective due 2026-11-22 (uicleanup)
-- `paywall-variant` — review_by 2026-11-12; effective due 2026-11-22 (uicleanup)
-- `screen_activity_lossless_sync` — review_by 2026-11-06; effective due 2026-11-22 (uicleanup)
-- `summary-generation-v2` — review_by 2026-11-16; effective due 2026-11-22 (uicleanup)
 
 ## Flags
 
@@ -153,30 +131,13 @@ and an explicit empty literal renders as `''`.
 
 ### experiment
 
-| key | summary | surfaces | kind | fail | _base | dev | prod | PostHog row | decision | terminal | review_by | owner |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `onboarding-variant` | Mobile first-run onboarding A/B/C/D after sign-in and consent: control (native steps unchanged) / reid (device-first onboarding rendered from a web page, OTA; payload names it) / yinka (onboarding ending in a first conversation, PR #21445, native) / pocket (Pocket's order and trial mechanics, native). Client-evaluated multivariate flag; an unread flag, an unknown variant or a reid payload without an https URL is control; the page never owns completion | mobile | posthog | closed | — | — | — | expected (exposure) | graduate | on | 2026-11-13 | uicleanup |
-| `paywall-variant` | Mobile paywall A/B test: control (current PlansSheet) / outline (PR #21412 soft paywall, native) / web (webview paywall whose page is the variant) / trial (native free-trial paywall shown once right after sign-up, Stripe checkout with trial_days). Client-evaluated multivariate flag; control collapses to the shipped sheet, paid readers and App Review builds never see a variant | mobile | posthog | closed | — | — | — | expected (exposure) | graduate | on | 2026-11-12 | uicleanup |
+(none)
 
 ### rollout
 
 | key | summary | surfaces | kind | fail | _base | dev | prod | PostHog row | decision | terminal | review_by | owner |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `client_telemetry_transport_shadow` | Default-off shadow transport mirroring client reliability telemetry to the frozen backend collector; PostHog stays the source of record until parity | macos | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-12 | uicleanup |
-| `clients_boundary_evidence` | Opt-in additive desktop meeting BoundarySignals; local segmentation remains authoritative | macos | posthog | closed | — | — | — | expected (enable) | kill | off | 2026-11-07 | uicleanup |
-| `clients_from_segments_chunks` | Opt-in continuation uploads preserving segments and one session id; requires the server continuation cohort | mobile, macos | posthog | closed | — | — | — | expected (enable) | kill | off | 2026-11-07 | lead2 |
-| `clients_refactor` | PostHog serving cohort for finished Home episode rows, explicit owner labels and id-only desktop label merges; absent is shadow | mobile, macos | posthog | closed | — | — | — | expected (enable) | kill | off | 2026-11-07 | auditfix |
-| `custody_capture_committed_release` | Data-release opt-in; only explicit boolean true replaces transcript coverage with exact capture_committed proof | mobile | posthog | closed | — | — | — | expected (enable) | kill | off | 2026-11-07 | lead2 |
-| `desktop-contextual-upsells` | macOS 80% budget nudge and exhausted-budget entry to the plans sheet (trigger=usage_budget); default off; requires desktop-plan-storefront | macos | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-13 | uicleanup |
-| `desktop-plan-storefront` | macOS backend-driven ladder-v1 plans section in Settings > Plan & Usage; default off; existing checkout and upgrade rails unchanged | macos | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-13 | uicleanup |
-| `mobile-chat-apps` | Mobile Chat apps entry on Integrations (connect Telegram/iMessage); client-evaluated, default off. The payload carries each channel's provider id and address (Telegram bot username, iMessage number); the backend per-channel policy and paid-plan entitlement remain the authority; prod Telegram is all-paid and iMessage stays David-only | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-09 | uicleanup |
-| `mobile-contextual-upsells` | Mobile 80% budget banner and backend-decided Pro gate entry; default off; legacy access unchanged; requires mobile-plan-storefront | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-12 | uicleanup |
-| `mobile-on-device-overflow` | Mobile on-device transcription after live hours run out: at-cap choice sheet, model setup, schedule, conversations queue banner, provenance and settings; default off; existing at-cap plans flow unchanged | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-13 | auditfix |
-| `mobile-plan-storefront` | Mobile backend-driven plans sheet; default off; existing payment rails and App Review hiding unchanged | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-12 | subscription lead |
 | `mobile-session-replay` | Mobile PostHog session replay, unmasked (frames show the screen as the user sees it); Omi-store boolean in new clients, proposed 5% plus internal UID list, default off. Never records with product analytics off, in App Review (subscription UI hidden; sandbox-receipt installs wait for that answer) or in the background | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-25 | nik |
-| `onboarding-setup-rating-prompt` | Mobile onboarding Setting up your Omi page with the store-rating pre-prompt before the completion screen; client-evaluated, default off so the flow is unchanged and store review never sees it | mobile | posthog | closed | — | — | — | expected (enable) | kill | off | 2026-11-05 | uicleanup |
-| `screen_activity_lossless_sync` | Enable lossless screen sync on stable | macos | posthog | closed | — | — | — | absent (enable) | graduate | on | 2026-11-06 | uicleanup |
-| `summary-generation-v2` | Mobile conversation-detail summary redesign: Not summarized yet card, Summarize with template sheet, summary source chips and inline failure cards; client-evaluated, default off; reliability fixes and the single in-tab progress state ship without it | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-16 | uicleanup |
 
 ### ops_kill
 
@@ -190,7 +151,7 @@ and an explicit empty literal renders as `''`.
 | `mobile-speech-analyzer-disabled` | Force existing iOS freemium fallback to SFSpeech; false or absent selects SpeechAnalyzer on supported iOS 26 devices/locales | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | auditfix |
 | `mobile-wal-delta-index-off` | True makes the iOS and Android clients save the WAL recording index through the pre-delta full-snapshot writer; false or absent keeps the delta index worker on | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | auditfix |
 | `negative_feedback_remediation_kill` | Stop negative-feedback remediation on macOS | macos | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | unowned |
-| `screen_activity_lossless_sync_kill` | Beta lossless screen sync stop | macos | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | auditfix |
+| `screen_activity_lossless_sync_kill` | Lossless screen sync stop | macos | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | auditfix |
 | `screen_task_jev_gate` | Default-on screen OCR text dedupe gate using Jev; explicit false is the kill switch; flag read failures keep it on | macos | posthog | open | — | — | — | expected (enable) | keep | keep | — | auditfix |
 
 ### config_switch
@@ -210,10 +171,6 @@ and an explicit empty literal renders as `''`.
 
 | key | cohorts | clean metric | expander | done_by |
 | --- | --- | --- | --- | --- |
-| `clients_boundary_evidence` | integrated synthetic and test cohort → 1% → 10% → 100% | Zero custody loss, duplicate session/chunk conversations, manual-label regressions, false frame acceptance or new upload failures; omi_clients_refactor_shadow_total errors stay zero | dazheng | 2026-10-26 |
-| `clients_from_segments_chunks` | integrated synthetic and test cohort → 1% → 10% → 100% | Zero custody loss, duplicate session/chunk conversations, manual-label regressions, false frame acceptance or new upload failures; omi_clients_refactor_shadow_total errors stay zero | dazheng | 2026-10-26 |
-| `clients_refactor` | integrated synthetic and test cohort → 1% → 10% → 100% | Zero custody loss, duplicate session/chunk conversations, manual-label regressions, false frame acceptance or new upload failures; omi_clients_refactor_shadow_total errors stay zero | dazheng | 2026-10-26 |
-| `custody_capture_committed_release` | integrated synthetic and test cohort → 1% → 10% → 100% | Zero custody loss, duplicate session/chunk conversations, manual-label regressions, false frame acceptance or new upload failures; omi_clients_refactor_shadow_total errors stay zero | dazheng | 2026-10-26 |
 | `mobile-session-replay` | internal test identities → 20% of new device owners during onboarding → 50% of new device owners | Stored frames match the device screen in sampled recordings; no rise in slow frames (lag recorder) or crash-free rate in the cohort; recording volume within the PostHog replay budget | nik | 2026-11-25 |
 | `orphan_audio_reclaim_off` | David device → whole fleet within one week | Census unreferenced count falls by exactly deleted count; missing-recording reports do not rise | mobile custody lead | 2026-11-24 |
 
@@ -299,6 +256,22 @@ admission.
 
 | Key | Retired | Reason |
 | --- | --- | --- |
+| `client_telemetry_transport_shadow` | 2026-11-30 | Retired at the approved current default off; the client telemetry transport shadow stays disabled. |
+| `clients_boundary_evidence` | 2026-11-30 | Retired per the existing kill decision; additive desktop boundary evidence remains off. |
+| `clients_from_segments_chunks` | 2026-11-30 | Retired per the existing kill decision; the absent/default behavior is fixed to legacy/off. |
+| `clients_refactor` | 2026-11-30 | Retired per the existing kill decision; the absent/default shadow behavior is fixed to legacy/off. |
+| `custody_capture_committed_release` | 2026-11-30 | Retired per the existing kill decision; capture-committed release remains off and transcript coverage stays authoritative. |
+| `desktop-contextual-upsells` | 2026-11-30 | Retired at the approved current default off; desktop contextual upsells stay disabled. |
+| `desktop-plan-storefront` | 2026-11-30 | Retired at the approved current default off; the desktop backend-driven storefront stays disabled. |
+| `mobile-chat-apps` | 2026-11-30 | Retired at the approved current default off; the mobile Chat Apps entry stays disabled. |
+| `mobile-contextual-upsells` | 2026-11-30 | Retired at the approved current default off; mobile contextual upsells stay disabled. |
+| `mobile-on-device-overflow` | 2026-11-30 | Retired at the approved current default off; mobile on-device overflow stays disabled. |
+| `mobile-plan-storefront` | 2026-11-30 | Retired at the approved current default off; the mobile backend-driven storefront stays disabled. |
+| `onboarding-setup-rating-prompt` | 2026-11-30 | Retired per the existing kill decision at its current default off; the setup rating page stays disabled. |
+| `onboarding-variant` | 2026-11-30 | Retired per the existing graduate decision; the shipped pocket onboarding arm is now unconditional. |
+| `paywall-variant` | 2026-11-30 | Retired per the existing graduate decision; the shipped trial paywall arm is now unconditional. |
+| `screen_activity_lossless_sync` | 2026-11-30 | Retired per the existing graduate decision; lossless screen sync is production-on while the kill switch and local off override remain. |
+| `summary-generation-v2` | 2026-11-30 | Retired at the approved current default off; the conversation summary redesign stays disabled. |
 | `AUDIO_ARCHIVE_UID_ALLOWLIST` | 2026-11-09 | David flag docket 2026-11-09 (ruling 2): retire ; prod nonempty one-member allowlist (moved to injected cohort) on every reader at 2026-11-09 03:20Z |
 | `AUDIO_CANONICAL_PACKING_ENABLED` | 2026-11-09 | David flag docket 2026-11-09 (ruling 2): retire ; prod unset (code default) on every reader at 2026-11-09 03:20Z |
 | `BATCH_PIPELINE_SHADOW_LANGUAGE_ONLY` | 2026-11-09 | David flag docket 2026-11-09 (ruling 2): retire ; prod false on every reader at 2026-11-09 03:20Z |

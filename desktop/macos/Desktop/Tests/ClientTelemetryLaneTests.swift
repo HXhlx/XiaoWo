@@ -26,8 +26,7 @@ import XCTest
       XCTAssertEqual(snapshot["event"] as? String, "voice_turn_terminal")
     }
 
-    func testVoiceAndFallbackShadowKeepsPostHogAndExactPopulations() throws {
-      ClientTelemetryFlags.setTransportShadowForTests(true)
+    func testRetiredTransportShadowStaysOffWhilePostHogKeepsRecording() throws {
       ClientTelemetryFlags.setChannelForTests("production")
       ClientTelemetryIdentity.setOwnerForTests { "owner-physical" }
       let box = TelemetryObservationBox()
@@ -44,21 +43,6 @@ import XCTest
         answerDelivered: true,
         staleEventCount: 0,
         invalidTransitionCount: 0)
-      DesktopDiagnosticsManager.shared.recordVoiceTurnTerminal(
-        turnID: UUID().uuidString,
-        reason: "too_short",
-        route: "hub",
-        intent: "locked",
-        durationMs: 100,
-        answerDelivered: false,
-        staleEventCount: 0,
-        invalidTransitionCount: 0)
-      DesktopDiagnosticsManager.shared.recordFallback(
-        area: "brand_new_area",
-        from: "Cloud Tasks!",
-        to: "",
-        reason: "totally_novel_failure",
-        outcome: .degraded)
       DesktopDiagnosticsManager.shared.recordFallback(
         area: "realtime_hub",
         from: "openai",
@@ -66,34 +50,12 @@ import XCTest
         reason: "auth",
         outcome: .recovered)
 
+      XCTAssertFalse(ClientTelemetryFlags.transportShadowEnabled)
+      XCTAssertTrue(box.items.isEmpty)
       let snapshot = try telemetrySnapshot()
       XCTAssertEqual(snapshot["event"] as? String, "fallback_triggered")
       XCTAssertEqual(snapshot["area"] as? String, "realtime_hub")
       XCTAssertEqual(snapshot["reason"] as? String, "auth")
-
-      let voice = box.items.filter { $0.family == "voice_turn" }
-      XCTAssertEqual(voice.filter { $0.attributes["population"] == .string("physical_shortcut") }.count, 3)
-      XCTAssertEqual(voice.filter { $0.attributes["population"] == .string("floating_voice") }.count, 0)
-      let success = try XCTUnwrap(voice.first { $0.attributes["outcome"] == .string("success") })
-      XCTAssertEqual(success.attributes["latency_ms"], .int(4_200))
-      XCTAssertEqual(success.attributes["route"], .string("hub"))
-      let excluded = try XCTUnwrap(voice.first { $0.attributes["outcome"] == .string("excluded") })
-      XCTAssertNil(excluded.attributes["latency_ms"])
-      let started = try XCTUnwrap(voice.first { $0.attributes["phase"] == .string("started") })
-      XCTAssertEqual(started.attributes["operation_id"], success.attributes["operation_id"])
-
-      let novel = try XCTUnwrap(
-        box.items.first { $0.family == "fallback" && $0.attributes["area"] == .string("other") })
-      XCTAssertEqual(novel.attributes["reason"], .string("unknown"))
-      XCTAssertEqual(novel.attributes["from"], .string("unknown"))
-      XCTAssertEqual(novel.attributes["to"], .string("unknown"))
-      XCTAssertEqual(novel.attributes["outcome"], .string("degraded"))
-      let known = try XCTUnwrap(
-        box.items.first { $0.family == "fallback" && $0.attributes["area"] == .string("realtime_hub") })
-      XCTAssertEqual(known.attributes["from"], .string("openai"))
-      XCTAssertEqual(known.attributes["to"], .string("gemini"))
-      XCTAssertEqual(known.attributes["reason"], .string("auth"))
-      XCTAssertEqual(known.attributes["outcome"], .string("recovered"))
     }
 
     func testFloatingVoiceShadowStaysDistinctFromPhysical() {
