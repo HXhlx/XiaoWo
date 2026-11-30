@@ -535,6 +535,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               onSave: (display, tokens) async {
                 await SharedPreferencesUtil().setWakeWordDisplay(display);
                 await SharedPreferencesUtil().setWakeWordTokens(tokens);
+                await WakeWordListener.instance.refresh();
                 if (mounted) OmiFeedback.confirm(context, context.l10n.wakeWordSaved);
               },
               onError: (message) {
