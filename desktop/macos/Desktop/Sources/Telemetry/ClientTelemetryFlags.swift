@@ -1,28 +1,20 @@
 import Foundation
 
-/// Transport shadow and PostHog retirement switches for the frozen client collector.
+/// PostHog retirement switch for the frozen client collector.
 ///
-/// Both default off. A missing PostHog value stays off. Retirement cannot suppress
-/// `desktop_health_event`, screen-task terminals, or Device Disconnected; those stay
-/// until Lane 4 voice-panel and fallback-triage parity plus a live canary receipt.
+/// Transport shadow was retired at its default-off behavior. A missing retirement value stays off.
+/// Retirement cannot suppress `desktop_health_event`, screen-task terminals, or Device Disconnected;
+/// those stay until Lane 4 voice-panel and fallback-triage parity plus a live canary receipt.
 enum ClientTelemetryFlags {
-  static let transportShadowFlagName = "client_telemetry_transport_shadow"
   static let postHogRetirementFlagName = "client_telemetry_posthog_retirement"
 
   private static let lock = NSLock()
-  nonisolated(unsafe) private static var shadowOverride: Bool?
   nonisolated(unsafe) private static var retirementOverride: Bool?
   nonisolated(unsafe) private static var channelOverride: String?
-  nonisolated(unsafe) private static var cachedShadowEnabled = false
   nonisolated(unsafe) private static var cachedRetirementEnabled = false
   nonisolated(unsafe) private static var didInstallRefresh = false
 
-  static var transportShadowEnabled: Bool {
-    lock.lock()
-    defer { lock.unlock() }
-    if let shadowOverride { return shadowOverride }
-    return cachedShadowEnabled
-  }
+  static var transportShadowEnabled: Bool { false }
 
   static var postHogRetirementEnabled: Bool {
     lock.lock()
@@ -66,17 +58,9 @@ enum ClientTelemetryFlags {
 
   @MainActor
   static func refreshCacheFromPostHog() {
-    let shadow = interpret(PostHogManager.shared.getFeatureFlag(transportShadowFlagName))
     let retirement = interpret(PostHogManager.shared.getFeatureFlag(postHogRetirementFlagName))
     lock.lock()
-    cachedShadowEnabled = shadow
     cachedRetirementEnabled = retirement
-    lock.unlock()
-  }
-
-  static func setTransportShadowForTests(_ enabled: Bool?) {
-    lock.lock()
-    shadowOverride = enabled
     lock.unlock()
   }
 
@@ -94,10 +78,8 @@ enum ClientTelemetryFlags {
 
   static func resetForTests() {
     lock.lock()
-    shadowOverride = nil
     retirementOverride = nil
     channelOverride = nil
-    cachedShadowEnabled = false
     cachedRetirementEnabled = false
     lock.unlock()
     ClientTelemetryIdentity.resetForTests()

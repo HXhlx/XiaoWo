@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/utils/plan_pricing.dart';
 
@@ -67,7 +68,7 @@ void main() {
     final locales = Directory('lib/l10n')
         .listSync()
         .whereType<File>()
-        .map((f) => f.path.split('/').last)
+        .map((f) => p.basename(f.path))
         .where((n) => n.startsWith('app_') && n.endsWith('.arb'))
         .map((n) => n.substring(4, n.length - 4))
         .toList()
@@ -98,7 +99,7 @@ void main() {
     // the new value, the old translation went dead, and the only reason it was
     // caught was review.
     for (final arb in Directory('lib/l10n').listSync().whereType<File>()) {
-      final name = arb.path.split('/').last;
+      final name = p.basename(arb.path);
       if (!name.startsWith('app_') || !name.endsWith('.arb')) continue;
       // Count with a map: the old nested `keys.where((k) => keys.where(...))`
       // compared every key against every other key (~800^2 per file, ~15s per
@@ -135,7 +136,7 @@ void main() {
     test('date and price placeholders are present in every locale', () {
       final withDate = ['endsOnDate', 'planEndedOn', 'planSetToCancelOn', 'planRenewsOn'];
       for (final file in Directory('lib/l10n').listSync().whereType<File>()) {
-        final name = file.path.split('/').last;
+        final name = p.basename(file.path);
         if (!name.startsWith('app_') || !name.endsWith('.arb')) continue;
         final locale = name.substring(4, name.length - 4);
         final values = _arb(locale);

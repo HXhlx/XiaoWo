@@ -163,7 +163,7 @@ ChatSessionsApi _sessionsApi() => ChatSessionsApi(
       },
     );
 
-const _state = 'Pro (Architect) account; mobile-chat-apps on with Telegram and iMessage addresses';
+const _state = 'Pro (Architect) account; retained Chat Apps config enabled with Telegram and iMessage addresses';
 
 final chatAppsScenarios = <AuditScenario>[
   AuditScenario(
@@ -266,7 +266,7 @@ final chatAppsScenarios = <AuditScenario>[
     id: 'chat-apps-free',
     title: 'Chat apps › free plan',
     page: 'lib/pages/settings/chat_apps/chat_apps_page.dart (ChatAppsPage)',
-    state: 'Free (basic) account; mobile-chat-apps on',
+    state: 'Free (basic) account; retained Chat Apps config enabled',
     run: (a) async {
       await _pumpChatApps(a, plan: PlanType.basic);
       await a.scrollSeries('Chat apps locked behind Pro');

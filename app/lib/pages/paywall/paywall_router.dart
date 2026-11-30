@@ -28,7 +28,6 @@ abstract final class PaywallRouter {
     required String source,
     bool trackOpen = true,
     PaywallExperimentConfig? config,
-    bool Function(String key, String variant)? record,
     void Function(Object? result)? onResult,
     Future<bool?> Function()? firstPresentation,
     VoidCallback? onOfferPresented,
@@ -43,7 +42,8 @@ abstract final class PaywallRouter {
     // it. Anyone else in that arm (a former subscriber, or a subscription not loaded yet) gets the
     // shipped sheet from the opener, exactly like control.
     final trialBlocked =
-        resolved.variant == PaywallVariant.trial && context.read<UsageProvider>().subscription?.trialEligible != true;
+        resolved.variant == PaywallVariant.trial &&
+        context.read<UsageProvider>().subscription?.trialEligible != true;
 
     // The reader is about to see a paywall: the variant page below, or the sheet the opener shows
     // right after a false return. Either way they count for their arm.
@@ -56,21 +56,36 @@ abstract final class PaywallRouter {
       counted = first;
     }
     if (counted) {
-      const TypedEvents().emit(PaywallVariantShown(variant: variantWire(resolved.variant), source: sourceWire(source)));
+      const TypedEvents().emit(
+        PaywallVariantShown(
+          variant: variantWire(resolved.variant),
+          source: sourceWire(source),
+        ),
+      );
     }
     if (!opensPage) return false;
 
     if (trackOpen && counted) {
       final plan = usage.subscription?.subscription.plan.wireName ?? 'unknown';
-      PlatformManager.instance.analytics.paywallOpened(source, currentPlan: plan);
+      PlatformManager.instance.analytics.paywallOpened(
+        source,
+        currentPlan: plan,
+      );
     }
     final page = switch (resolved.variant) {
       PaywallVariant.outline => OutlinePaywallPage(source: source),
       // The hosted page renders its own (Stripe) pricing: never for a Google Play purchaser.
-      PaywallVariant.web when usage.playBilledPurchaser || usage.billingProviderUnknown =>
+      PaywallVariant.web
+          when usage.playBilledPurchaser || usage.billingProviderUnknown =>
         OutlinePaywallPage(source: source),
-      PaywallVariant.web => WebPaywallPage(source: source, url: resolved.webUrl!),
-      PaywallVariant.trial => TrialPaywallPage(source: source, onOfferPresented: onOfferPresented),
+      PaywallVariant.web => WebPaywallPage(
+        source: source,
+        url: resolved.webUrl!,
+      ),
+      PaywallVariant.trial => TrialPaywallPage(
+        source: source,
+        onOfferPresented: onOfferPresented,
+      ),
       PaywallVariant.control => null,
     };
     if (page == null) return false;
@@ -79,7 +94,8 @@ abstract final class PaywallRouter {
     return true;
   }
 
-  static PaywallVariantShownVariant variantWire(PaywallVariant variant) => switch (variant) {
+  static PaywallVariantShownVariant variantWire(PaywallVariant variant) =>
+      switch (variant) {
         PaywallVariant.control => PaywallVariantShownVariant.control,
         PaywallVariant.outline => PaywallVariantShownVariant.outline,
         PaywallVariant.web => PaywallVariantShownVariant.web,

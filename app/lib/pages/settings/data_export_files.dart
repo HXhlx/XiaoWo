@@ -35,7 +35,7 @@ Future<int> cleanupStaleExportDirectories(
       if (!isOwnedExportDirectoryName(path.basename(entity.path))) continue;
       if (await FileSystemEntity.isLink(entity.path)) continue;
       scanned++;
-      if (protectedPaths.contains(entity.path)) continue;
+      if (protectedPaths.any((protected) => path.equals(protected, entity.path))) continue;
       DateTime? lastActivity;
       try {
         final lease = File('${entity.path}/$exportShareLeaseFileName');

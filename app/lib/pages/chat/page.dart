@@ -562,14 +562,14 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                         child: VoiceRecorderWidget(
                           onTranscriptReady: (transcript, autoSend) {
                             textController.text = transcript;
-                            voiceRecorderProvider.close();
+                            unawaited(voiceRecorderProvider.close());
                             context.read<MessageProvider>().setNextMessageOriginIsVoice(true);
                             if (autoSend && transcript.trim().isNotEmpty) {
                               _sendMessageUtil(transcript.trim());
                             }
                           },
                           onClose: () {
-                            voiceRecorderProvider.close();
+                            unawaited(voiceRecorderProvider.close());
                           },
                         ),
                       )

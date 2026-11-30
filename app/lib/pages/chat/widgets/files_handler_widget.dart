@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:path/path.dart' as p;
 
 import 'package:omi/backend/schema/message.dart';
 import 'package:omi/ui/ui.dart';
@@ -13,7 +14,7 @@ class FilesHandlerWidget extends StatelessWidget {
 
   bool _isLocalPath(String? path) {
     if (path == null || path.isEmpty) return false;
-    return path.startsWith('/') || path.startsWith('file://');
+    return p.isAbsolute(path) || path.startsWith('file://');
   }
 
   @override

@@ -3,15 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/pages/paywall/paywall_checkout.dart';
 import 'package:omi/services/experiments/paywall_experiment.dart';
 
-// Free readers get the trial paywall with its sign-up placement. parse() serves the debug-build
-// override, where anything but a well-formed variant means the shipped PlansSheet.
+// Free readers always get the graduated trial paywall with its sign-up placement.
 
 void main() {
-  test('readers get trial without any flag read; the key stays registered', () {
+  test('readers get trial', () {
     expect(PaywallExperiment.current, PaywallExperimentConfig.trial);
     expect(PaywallExperiment.current.onboardingPaywall, isTrue);
-    expect(PaywallExperiment.enabledFlag, 'paywall-variant');
-    expect(PaywallExperiment.debugOverrideActive, isFalse);
   });
 
   group('parse', () {
@@ -46,19 +43,6 @@ void main() {
       expect(PaywallExperiment.parse(variant: 'web', payload: {}), PaywallExperimentConfig.control);
       expect(PaywallExperiment.parse(variant: 'web', payload: {'url': 'nope'}), PaywallExperimentConfig.control);
     });
-  });
-
-  test('exposure records the flag key and the arm', () {
-    final recorded = <String>[];
-    final sent = PaywallExperiment.recordExposure(
-      const PaywallExperimentConfig(variant: PaywallVariant.outline),
-      record: (key, variant) {
-        recorded.add('$key=$variant');
-        return true;
-      },
-    );
-    expect(sent, isTrue);
-    expect(recorded, ['paywall-variant=outline']);
   });
 
   group('PaywallOffer.fromCatalog', () {

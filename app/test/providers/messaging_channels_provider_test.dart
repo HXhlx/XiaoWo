@@ -76,11 +76,16 @@ void main() {
       },
     );
 
-    test('the gate fails closed when the flag read throws', () async {
+    test('the retired gate stays off without reading the store', () async {
+      var reads = 0;
       final config = await ChatAppsGate.read(
-        readFlag: (_) async => throw StateError('no identity'),
+        readFlag: (_) async {
+          reads++;
+          throw StateError('must not read');
+        },
       );
       expect(config.enabled, isFalse);
+      expect(reads, 0);
     });
 
     test('a minted deep link wins and the flag address is the fallback', () {
@@ -109,29 +114,23 @@ void main() {
       expect(number.toString(), contains('+19995550100'));
     });
 
-    for (final privateChannels in [false, true]) {
-      test('the gate selects the ${privateChannels ? "private" : "public"} payload key', () async {
-        final keys = <String>[];
-        final config = await ChatAppsGate.read(
-          readFlag: (key) async {
-            keys.add(key);
-            return key == ChatAppsGate.enabledFlag || (privateChannels && key == ChatAppsGate.allChannelsFlag);
-          },
-          readPayload: (key) async {
-            keys.add(key);
-            return {
-              'telegram': {'provider': 'telegram', 'address': 'OmiBot'},
-            };
-          },
-        );
-        expect(keys, [
-          ChatAppsGate.enabledFlag,
-          ChatAppsGate.allChannelsFlag,
-          privateChannels ? ChatAppsGate.allChannelsFlag : ChatAppsGate.enabledFlag
-        ]);
-        expect(config.endpoint(ChatChannel.telegram)?.address, 'OmiBot');
-      });
-    }
+    test('the retired gate never selects a public or private payload key', () async {
+      final keys = <String>[];
+      final config = await ChatAppsGate.read(
+        readFlag: (key) async {
+          keys.add(key);
+          return true;
+        },
+        readPayload: (key) async {
+          keys.add(key);
+          return {
+            'telegram': {'provider': 'telegram', 'address': 'OmiBot'},
+          };
+        },
+      );
+      expect(keys, isEmpty);
+      expect(config.endpoint(ChatChannel.telegram), isNull);
+    });
   });
 
   group('ChannelLink.handle', () {

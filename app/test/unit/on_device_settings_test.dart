@@ -51,17 +51,15 @@ void main() {
   });
 
   group('OnDeviceOverflowGate', () {
-    test('reads the PostHog key and fails closed', () async {
-      String? asked;
+    test('retired rollout stays off without reading the store', () async {
+      var reads = 0;
       expect(
-          await OnDeviceOverflowGate.read(readFlag: (key) async {
-            asked = key;
+          await OnDeviceOverflowGate.read(readFlag: (_) async {
+            reads++;
             return true;
           }),
-          isTrue);
-      expect(asked, 'mobile-on-device-overflow');
-      expect(await OnDeviceOverflowGate.read(readFlag: (_) async => throw StateError('offline')), isFalse);
-      expect(await OnDeviceOverflowGate.read(readFlag: (_) async => false), isFalse);
+          isFalse);
+      expect(reads, 0);
     });
   });
 

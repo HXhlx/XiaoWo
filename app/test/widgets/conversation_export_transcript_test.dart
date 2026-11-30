@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -157,7 +158,7 @@ void main() {
     await exportFromMenu(tester);
 
     final written = Directory('${temp.path}/transcript_exports').listSync().whereType<File>().toList();
-    expect(written.map((f) => f.path.split('/').last), ['2026-10-22 0831 Design review.txt']);
+    expect(written.map((f) => p.basename(f.path)), ['2026-10-22 0831 Design review.txt']);
     expect(await tester.runAsync(() => written.single.readAsString()), contains('Ship it on Friday.'));
     expect(shares, hasLength(1), reason: 'the share sheet carries the file');
     expect(shares.single.arguments.toString(), allOf(contains('Design review.txt'), contains('text/plain')));

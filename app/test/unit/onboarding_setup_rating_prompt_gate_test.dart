@@ -2,35 +2,18 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:omi/services/experiments/onboarding_setup_rating_prompt.dart';
 
-// The in-app review prompt is fail-closed.
+// The setup page rollout was retired at its default-off behavior.
 
 void main() {
-  test('flag key is the registered PostHog key', () {
-    expect(OnboardingSetupRatingPromptGate.enabledFlag, 'onboarding-setup-rating-prompt');
-  });
-
-  test('no debug override in an ordinary test build', () {
-    expect(OnboardingSetupRatingPromptGate.debugOverrideActive, isFalse);
-  });
-
-  test('flag off -> disabled', () async {
-    final keys = <String>[];
-    final enabled = await OnboardingSetupRatingPromptGate.isEnabled(readFlag: (key) async {
-      keys.add(key);
-      return false;
-    });
-    expect(enabled, isFalse);
-    expect(keys, ['onboarding-setup-rating-prompt']);
-  });
-
-  test('flag on -> enabled', () async {
-    expect(await OnboardingSetupRatingPromptGate.isEnabled(readFlag: (_) async => true), isTrue);
-  });
-
-  test('flag read error -> disabled (fail closed)', () async {
-    expect(
-      await OnboardingSetupRatingPromptGate.isEnabled(readFlag: (_) => Future.error(StateError('no sdk'))),
-      isFalse,
+  test('retired gate stays disabled without reading the store', () async {
+    var reads = 0;
+    final enabled = await OnboardingSetupRatingPromptGate.isEnabled(
+      readFlag: (_) async {
+        reads++;
+        return true;
+      },
     );
+    expect(enabled, isFalse);
+    expect(reads, 0);
   });
 }

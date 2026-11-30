@@ -1,13 +1,11 @@
 import Foundation
 @preconcurrency import GRDB
 
-/// PostHog selects the serving cohort; absent/non-boolean values keep the old path.
+/// The client refactor flags were retired at their legacy/off defaults.
 enum ClientRefactorFlags {
-  static let clientsFlag = "clients_refactor"
-  @MainActor static var serving: Bool { enabled(clientsFlag) }
-  @MainActor static func enabled(_ key: String) -> Bool {
-    PostHogManager.shared.getFeatureFlag(key) as? Bool == true
-  }
+  @MainActor static var serving: Bool { false }
+  @MainActor static var chunks: Bool { false }
+  @MainActor static var boundaryEvidence: Bool { false }
 }
 
 struct ResolvedSpeakerLabel: Equatable, Sendable {

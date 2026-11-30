@@ -6,7 +6,7 @@ final class OmiFlagStoreTests: XCTestCase {
   func testUnlistedKeysRemainUnknownForCallerDefaults() {
     let store = OmiFlagStore()
     store.apply([OmiFlag(key: "screen_task_jev_gate", enabled: false)], generation: 0)
-    XCTAssertNil(store.value("desktop-plan-storefront"))
+    XCTAssertNil(store.value("unregistered-key"))
     XCTAssertEqual(store.value("screen_task_jev_gate") as? Bool, false)
   }
 

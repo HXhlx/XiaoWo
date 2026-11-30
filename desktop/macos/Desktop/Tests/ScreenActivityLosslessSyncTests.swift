@@ -4,6 +4,24 @@ import XCTest
 @testable import Omi_Computer
 
 final class ScreenActivityLosslessSyncTests: XCTestCase {
+  func testGraduatedLosslessSyncStaysOnExceptForKillAndLocalOffOverride() {
+    XCTAssertTrue(
+      ScreenActivityLosslessSyncFeature.isEnabled(
+        isNonProduction: false, localOverrideValue: nil, isKillSwitchEnabled: false))
+    XCTAssertFalse(
+      ScreenActivityLosslessSyncFeature.isEnabled(
+        isNonProduction: false, localOverrideValue: nil, isKillSwitchEnabled: true))
+    XCTAssertFalse(
+      ScreenActivityLosslessSyncFeature.isEnabled(
+        isNonProduction: false, localOverrideValue: "0", isKillSwitchEnabled: false))
+    XCTAssertTrue(
+      ScreenActivityLosslessSyncFeature.isEnabled(
+        isNonProduction: true, localOverrideValue: nil, isKillSwitchEnabled: false))
+    XCTAssertFalse(
+      ScreenActivityLosslessSyncFeature.isEnabled(
+        isNonProduction: true, localOverrideValue: "0", isKillSwitchEnabled: false))
+  }
+
   func testFrameRequestPayloadCarriesLocalExclusionAttestationAndBoundedRetention() throws {
     let payload = ScreenActivitySyncService.frameRequestSyncPayload(
       rows: [["id": 42]], accountGeneration: 7, retentionDays: 1)

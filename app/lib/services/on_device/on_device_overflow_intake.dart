@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:path/path.dart' as p;
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/services/capture/native_batch_geolocation.dart';
 import 'package:omi/services/wals/local_wal_sync.dart';
@@ -18,7 +19,7 @@ Future<void> intakeOnDeviceOverflow(LocalWalSyncImpl ledger) async {
   final owners = await LegacyRecordingOwners.read(dir);
   await for (final entry in dir.list()) {
     if (entry is! File) continue;
-    final name = entry.path.split('/').last;
+    final name = p.basename(entry.path);
     // This is a discovery prefix, not a separate marker/codec parser.
     if (!name.startsWith('audio_omibatchoverflow_') || !name.endsWith('.bin')) continue;
     final existing = ledger.nativeWalForFileName(name);
