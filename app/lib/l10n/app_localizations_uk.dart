@@ -16725,4 +16725,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Шумозаглушення звуку';
+
+  @override
+  String get providerKwsToggle => 'Розпізнавання слова активації';
 }

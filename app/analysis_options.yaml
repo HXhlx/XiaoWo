@@ -19,6 +19,7 @@ analyzer:
     - android/**
     - ios/**
     - macos/**
+    - web/**
   errors:
     use_build_context_synchronously: error
 

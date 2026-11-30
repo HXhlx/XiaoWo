@@ -16809,4 +16809,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Μείωση θορύβου ήχου';
+
+  @override
+  String get providerKwsToggle => 'Ανίχνευση λέξης αφύπνισης';
 }

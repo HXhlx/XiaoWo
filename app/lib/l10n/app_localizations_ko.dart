@@ -16438,4 +16438,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => '오디오 노이즈 제거';
+
+  @override
+  String get providerKwsToggle => '웨이크 워드 감지';
 }

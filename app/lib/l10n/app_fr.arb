@@ -5052,5 +5052,7 @@
     "providerModelDownload": "Download",
     "providerModelDownloading": "Downloading",
     "providerModelNotDownloaded": "Model not downloaded",
-    "providerModelDownloadFailed": "Model download failed"
+    "providerModelDownloadFailed": "Model download failed",
+    "providerDenoiseToggle": "Réduction du bruit audio",
+    "providerKwsToggle": "Détection du mot de réveil"
 }

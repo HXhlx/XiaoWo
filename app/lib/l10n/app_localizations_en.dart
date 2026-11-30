@@ -16665,4 +16665,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Audio denoising';
+
+  @override
+  String get providerKwsToggle => 'Wake word detection';
 }

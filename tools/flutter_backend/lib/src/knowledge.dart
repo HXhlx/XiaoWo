@@ -118,6 +118,7 @@ class KnowledgeStore {
         m.embedding == null ? null : jsonEncode(m.embedding),
       ],
     );
+    _syncMirror(m.id);
   }
 
   List<Memory> listMemories({int limit = 50, int offset = 0}) {
@@ -132,10 +133,15 @@ class KnowledgeStore {
     return rows.isEmpty ? null : _memoryFromRow(rows.first);
   }
 
-  void deleteMemory(String id) =>
-      _db.db.execute('DELETE FROM memories WHERE id = ?', [id]);
+  void deleteMemory(String id) {
+    _db.db.execute('DELETE FROM memories WHERE id = ?', [id]);
+    _db.db.execute('DELETE FROM memory_vectors WHERE memory_id = ?', [id]);
+  }
 
-  void clearMemories() => _db.db.execute('DELETE FROM memories');
+  void clearMemories() {
+    _db.db.execute('DELETE FROM memories');
+    _db.db.execute('DELETE FROM memory_vectors');
+  }
 
   List<Memory> searchMemories(String query, {int limit = 10}) {
     final like = '%$query%';
@@ -149,11 +155,100 @@ class KnowledgeStore {
   /// an embedding (created before the on-device embed engine was installed)
   /// are skipped. Null when no stored memory has a vector — callers then
   /// fall back to [searchMemories].
+  ///
+  /// When the sqlite-vector extension is loaded on this connection (the app
+  /// calls `sqlite3.loadSqliteVectorExtension()` at startup), the search runs
+  /// as SQL over the `memory_vectors` F32 mirror; without it (pure-Dart test
+  /// hosts) the Dart cosine path stays authoritative.
   List<Memory>? searchMemoriesVector(List<double> queryVector, {int limit = 10}) {
-    final rows = _db.db.select('SELECT * FROM memories WHERE embedding IS NOT NULL');
-    if (rows.isEmpty) return null;
     final query = _normalize(queryVector);
     if (query == null) return null;
+    if (_vectorReady) {
+      final hits = _vectorSearch(query, limit);
+      if (hits != null) return hits;
+    }
+    return _cosineSearch(query, limit);
+  }
+
+  /// Probes the connection once for `vector_as_f32`. A probe failure is
+  /// permanent for this connection: every later call takes the Dart path.
+  late final bool _vectorReady = _probeVector();
+
+  bool _probeVector() {
+    try {
+      _db.db.select("SELECT vector_as_f32('[1.0]')");
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Dimension the mirror was last initialized for; a model swap (768→512)
+  /// rebuilds the mirror from the JSON column.
+  int? _vectorDim;
+
+  void _ensureVectorIndex(int dim) {
+    if (_vectorDim == dim) return;
+    if (_vectorDim != null) {
+      _db.db.execute('DELETE FROM memory_vectors');
+    }
+    _db.db.select(
+        "SELECT vector_init('memory_vectors', 'embedding', 'type=FLOAT32,dimension=$dim')");
+    // Backfill memories stored before the extension loaded.
+    _db.db.execute(
+      'INSERT OR REPLACE INTO memory_vectors (memory_id, embedding) '
+      'SELECT id, vector_as_f32(embedding) FROM memories '
+      'WHERE embedding IS NOT NULL AND id NOT IN (SELECT memory_id FROM memory_vectors)',
+    );
+    _vectorDim = dim;
+  }
+
+  /// SQL nearest-neighbour via `vector_full_scan`. Null (not empty) means
+  /// the extension path is unusable and the caller should fall back.
+  List<Memory>? _vectorSearch(List<double> query, int limit) {
+    try {
+      _ensureVectorIndex(query.length);
+      final rows = _db.db.select(
+        'SELECT m.id, m.content, m.kind, m.source_conversation_id, m.created_at '
+        "FROM vector_full_scan('memory_vectors', 'embedding', ?, ?) AS v "
+        'JOIN memory_vectors mv ON mv.rowid = v.rowid '
+        'JOIN memories m ON m.id = mv.memory_id',
+        [jsonEncode(query), limit],
+      );
+      if (rows.isEmpty) return null;
+      return rows.map<Memory>(_memoryFromProjection).toList();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Keeps the F32 mirror in step with one memory row. Read-back from the
+  /// row: the upsert's ON CONFLICT branch deliberately keeps the old
+  /// embedding, so [m.embedding] is not the stored truth on update.
+  void _syncMirror(String id) {
+    if (!_vectorReady) return;
+    final rows = _db.db.select('SELECT embedding FROM memories WHERE id = ?', [id]);
+    final raw = rows.isEmpty ? null : rows.first['embedding'] as String?;
+    if (raw == null || raw.isEmpty) {
+      _db.db.execute('DELETE FROM memory_vectors WHERE memory_id = ?', [id]);
+      return;
+    }
+    final dim = (_decodeEmbedding(raw) ?? const <double>[]).length;
+    if (dim == 0) return;
+    try {
+      _ensureVectorIndex(dim);
+      _db.db.execute(
+        'INSERT OR REPLACE INTO memory_vectors (memory_id, embedding) VALUES (?, vector_as_f32(?))',
+        [id, raw],
+      );
+    } catch (_) {
+      // Mirror is best-effort; the Dart cosine path stays authoritative.
+    }
+  }
+
+  List<Memory>? _cosineSearch(List<double> query, int limit) {
+    final rows = _db.db.select('SELECT * FROM memories WHERE embedding IS NOT NULL');
+    if (rows.isEmpty) return null;
     final scored = <(double, Memory)>[];
     for (final r in rows) {
       final m = _memoryFromRow(r);
@@ -171,6 +266,16 @@ class KnowledgeStore {
     scored.sort((a, b) => b.$1.compareTo(a.$1));
     return scored.take(limit).map((e) => e.$2).toList();
   }
+
+  Memory _memoryFromProjection(Row r) => Memory(
+        id: r['id'] as String,
+        content: r['content'] as String,
+        category: r['kind'] as String? ?? 'interesting',
+        createdAt: r['created_at'] == null
+            ? null
+            : DateTime.tryParse(r['created_at'] as String),
+        sourceConversationId: r['source_conversation_id'] as String?,
+      );
 
   static List<double>? _normalize(List<double> v) {
     var norm = 0.0;

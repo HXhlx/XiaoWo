@@ -16584,4 +16584,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'إلغاء ضوضاء الصوت';
+
+  @override
+  String get providerKwsToggle => 'اكتشاف كلمة التنشيط';
 }

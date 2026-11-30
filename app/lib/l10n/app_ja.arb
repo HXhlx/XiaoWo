@@ -5017,5 +5017,7 @@
     "providerModelDownload": "Download",
     "providerModelDownloading": "Downloading",
     "providerModelNotDownloaded": "Model not downloaded",
-    "providerModelDownloadFailed": "Model download failed"
+    "providerModelDownloadFailed": "Model download failed",
+    "providerDenoiseToggle": "音声のノイズ除去",
+    "providerKwsToggle": "ウェイクワード検出"
 }

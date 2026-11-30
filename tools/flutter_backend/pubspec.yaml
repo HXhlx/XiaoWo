@@ -8,9 +8,10 @@ environment:
 
 dependencies:
   http: ^1.2.2
+  openai_dart: ^13.0.0
   shelf: ^1.4.2
   shelf_web_socket: ^3.0.0
-  sqlite3: ^2.4.0
+  sqlite3: ^3.0.0
   uuid: ^4.5.0
   web_socket_channel: ^3.0.0
 

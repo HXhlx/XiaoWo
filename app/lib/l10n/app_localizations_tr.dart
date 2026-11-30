@@ -16702,4 +16702,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Ses gürültü giderme';
+
+  @override
+  String get providerKwsToggle => 'Uyanma kelimesi algılama';
 }

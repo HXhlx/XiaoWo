@@ -120,13 +120,32 @@ class LocalDb {
       created_at TEXT,
       payload TEXT
     );
+    -- F32 mirror of memories.embedding for the sqlite-vector extension
+    -- (vector_full_scan walks BLOBs; the JSON column stays the wire shape).
+    -- Absent extension: the mirror stays empty and search uses the Dart
+    -- cosine path.
+    CREATE TABLE IF NOT EXISTS memory_vectors (
+      memory_id TEXT PRIMARY KEY,
+      embedding BLOB
+    );
+    -- Whole-capture audio `/v4/listen` keeps while a live conversation runs,
+    -- so finalize can diarize it (speaker labels). Scratch storage: rows are
+    -- deleted at finalize, at boot for stale captures, and on conversation
+    -- delete — never part of a conversation's wire shape.
+    CREATE TABLE IF NOT EXISTS conversation_audio (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      conversation_id TEXT,
+      pcm BLOB,
+      sample_rate INTEGER DEFAULT 16000,
+      created_at TEXT
+    );
   ''';
 
   Future<void> migrate() async {
     _db.execute(_schema);
   }
 
-  void close() => _db.dispose();
+  void close() => _db.close();
 
   Database get db => _db;
 

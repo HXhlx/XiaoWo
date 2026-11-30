@@ -119,10 +119,6 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
     requiresKey: false,
     requiresModel: true,
   ),
-  // No local-llm card: a generative LLM on a 2020-class phone (SD865,
-  // 11.8GB RAM) is not usable (~5-8 tok/s even at 1.7B Q4). LLM/VLM stay
-  // cloud-only (the slow model); a future on-device card would carry a small
-  // decision/routing model, not a chat generator.
   ProviderDescriptor(
     id: 'local-tts',
     label: '本地 TTS (speaches)',
@@ -134,6 +130,36 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
     defaultVoice: 'speaches-ai/piper-zh_CN-huayan-medium',
     discoverable: false,
     requiresKey: false,
+  ),
+  // On-device neural TTS via sherpa-onnx (vits-melo-tts-zh_en int8). Same
+  // on-demand model rule as the other on-device cards; joins the tts chain
+  // next to `local-tts` (system engine), which stays as the fallback.
+  ProviderDescriptor(
+    id: 'local-tts-sherpa',
+    label: '本地 TTS (Melo)',
+    capabilities: {ProviderCapability.tts},
+    staticModels: {
+      'tts': ['vits-melo-tts-zh_en-int8'],
+    },
+    discoverable: false,
+    requiresKey: false,
+    requiresModel: true,
+  ),
+  // On-device LLM via llama.cpp (llama_cpp_dart). The 2020-class-phone rule
+  // that used to live here is history: current phones run 0.6B Q4 at usable
+  // rates, and the card is `requiresModel` so it never activates (and never
+  // downloads) unless the user picks it — old devices simply leave it
+  // unactivated and the chain stays cloud-only, exactly the old behaviour.
+  ProviderDescriptor(
+    id: 'local-llm',
+    label: '本地 LLM (llama.cpp)',
+    capabilities: {ProviderCapability.llm},
+    staticModels: {
+      'llm': ['qwen3-0.6b-q4_k_m'],
+    },
+    discoverable: false,
+    requiresKey: false,
+    requiresModel: true,
   ),
   ProviderDescriptor(
     id: 'edge',
@@ -162,6 +188,50 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
         'qwen3-embedding-0.6b',
       ],
     },
+    discoverable: false,
+    requiresKey: false,
+    requiresModel: true,
+  ),
+  // On-device speaker diarization (sherpa-onnx: pyannote segmentation +
+  // 3D-Speaker CAM++ embedding). The card only gates the model download:
+  // `/v4/listen` labels a conversation at finalize when the card is active,
+  // so it serves no routable capability (same shape as `custom`).
+  ProviderDescriptor(
+    id: 'local-diar',
+    label: '本地说话人分离',
+    capabilities: <ProviderCapability>{},
+    discoverable: false,
+    requiresKey: false,
+    requiresModel: true,
+  ),
+  // On-device speech denoising (sherpa-onnx GTCRN). Model download only;
+  // the switch lives on the card and `/v4/listen` applies it when on.
+  ProviderDescriptor(
+    id: 'local-denoise',
+    label: '本地降噪 (GTCRN)',
+    capabilities: <ProviderCapability>{},
+    discoverable: false,
+    requiresKey: false,
+    requiresModel: true,
+  ),
+  // On-device keyword spotting (sherpa-onnx zipformer transducer). Model
+  // download only; nothing consumes the spotter yet — it is an exposed
+  // capability with a switch, not wired into the recording service.
+  ProviderDescriptor(
+    id: 'local-kws',
+    label: '本地唤醒词 (KWS)',
+    capabilities: <ProviderCapability>{},
+    discoverable: false,
+    requiresKey: false,
+    requiresModel: true,
+  ),
+  // On-device punctuation restoration (sherpa-onnx ct-transformer). Model
+  // download only; `local-sensevoice` post-processes its transcript with it
+  // when the model is present.
+  ProviderDescriptor(
+    id: 'local-punct',
+    label: '本地标点 (CT-Transformer)',
+    capabilities: <ProviderCapability>{},
     discoverable: false,
     requiresKey: false,
     requiresModel: true,

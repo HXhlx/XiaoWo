@@ -5017,5 +5017,7 @@
     "providerModelDownload": "Download",
     "providerModelDownloading": "Downloading",
     "providerModelNotDownloaded": "Model not downloaded",
-    "providerModelDownloadFailed": "Model download failed"
+    "providerModelDownloadFailed": "Model download failed",
+    "providerDenoiseToggle": "Riduzione del rumore audio",
+    "providerKwsToggle": "Rilevamento della parola di attivazione"
 }

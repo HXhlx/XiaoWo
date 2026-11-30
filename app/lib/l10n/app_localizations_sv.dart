@@ -16698,4 +16698,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Brusreducering av ljud';
+
+  @override
+  String get providerKwsToggle => 'Detektering av aktiveringsord';
 }

@@ -16818,4 +16818,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'ஆடியோ இரைச்சல் குறைப்பு';
+
+  @override
+  String get providerKwsToggle => 'வேக் வார்ட் கண்டறிதல்';
 }

@@ -7,21 +7,34 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter_backend/embedded.dart';
 
 import 'package:omi/local_backend/bge_embed_surface.dart';
+import 'package:omi/local_backend/local_llm_surface.dart';
 import 'package:omi/local_backend/sensevoice_stt_surface.dart';
+import 'package:omi/local_backend/sherpa_denoise_surface.dart';
+import 'package:omi/local_backend/sherpa_diarization_surface.dart';
+import 'package:omi/local_backend/sherpa_tts_surface.dart';
 import 'package:omi/services/sockets/on_device_whisper_provider.dart';
 import 'package:omi/utils/audio/wav_bytes.dart';
 
 /// On-device inference surfaces the embedded backend routes the on-device
-/// provider cards to. STT is per-card (whisper for `local-stt` /
-/// `local-whisper`, sherpa-onnx for `local-sensevoice`); TTS runs through the
-/// system speech engine (`flutter_tts`); embedding is bge via onnxruntime_v2.
-/// None opens a socket.
+/// provider cards to. STT and TTS are per-card (whisper vs SenseVoice;
+/// system engine vs sherpa Melo); embedding is bge via onnxruntime_v2; LLM
+/// is llama.cpp via `llama_cpp_dart` (loads lazily, after the user downloads
+/// the `local-llm` model); speaker diarization and streaming denoise are
+/// sherpa-onnx models that `/v4/listen` consumes. None opens a socket.
 class OnDeviceInferenceSurfaces {
-  OnDeviceInferenceSurfaces._(this.sttByCard, this.tts, this.embed);
+  OnDeviceInferenceSurfaces._(
+    this.sttByCard,
+    this.llmByCard,
+    this.ttsByCard,
+    this.embed,
+    this.diar,
+    this.denoise,
+  );
 
   static Future<OnDeviceInferenceSurfaces> create() async {
     final support = await getApplicationSupportDirectory();
-    final whisper = OnDeviceWhisperSttSurface(modelsDir: '${support.path}/models');
+    final modelsDir = '${support.path}/models';
+    final whisper = OnDeviceWhisperSttSurface(modelsDir: modelsDir);
     return OnDeviceInferenceSurfaces._(
       {
         // The legacy local-stt card: whisper fallback (the FunASR worker is
@@ -30,15 +43,35 @@ class OnDeviceInferenceSurfaces {
         'local-whisper': whisper,
         'local-sensevoice': SenseVoiceSttSurface(),
       },
-      OnDeviceTtsSurface(),
+      {'local-llm': OnDeviceLlmSurface()},
+      {
+        'local-tts': OnDeviceTtsSurface(),
+        'local-tts-sherpa': SherpaTtsSurface(),
+      },
       BgeEmbedSurface(),
+      SherpaDiarizationSurface(),
+      // The denoiser is created synchronously per capture, so it takes the
+      // model path up front rather than resolving it on first use.
+      SherpaDenoiseSurface(modelPath: '$modelsDir/denoise/gtcrn_simple.onnx'),
     );
   }
 
   /// Provider card id -> in-process STT surface.
   final Map<String, SttSurface> sttByCard;
-  final OnDeviceTtsSurface tts;
+
+  /// Provider card id -> in-process LLM surface.
+  final Map<String, LlmSurface> llmByCard;
+
+  /// Provider card id -> in-process TTS surface.
+  final Map<String, TtsSurface> ttsByCard;
+
   final BgeEmbedSurface embed;
+
+  /// Speaker diarization for the `local-diar` card.
+  final SherpaDiarizationSurface diar;
+
+  /// Streaming denoiser for the `local-denoise` card.
+  final SherpaDenoiseSurface denoise;
 }
 
 /// `local-stt` card, served by on-device whisper.cpp.

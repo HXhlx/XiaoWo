@@ -12,6 +12,15 @@ import 'package:omi/local_backend/on_device_models.dart';
 /// (the same runtime the VAD engine uses). WordPiece tokenizes, runs the BERT
 /// encoder, mean-pools the last hidden state, L2-normalizes — the standard
 /// bge sentence-embedding contract. ~10ms per sentence on an SD865.
+///
+/// The hand-written tokenizer below is load-bearing, not legacy: pub.dev
+/// alternatives were evaluated and all break bge-base-zh vectors —
+/// `bert_tokenizer` treats a CJK run as one WordPiece word, and Chinese
+/// continuation tokens (`##字`) don't exist in the BERT zh vocab, so the whole
+/// run collapses to [UNK]; `betto_inferencing` targets bge-small-**en** /
+/// e5-small models with a different tokenizer family; HuggingFace `tokenizers`
+/// has no Dart binding. Changing this file's token output changes every
+/// stored embedding vector (see `searchMemoriesVector`).
 class BgeEmbedSurface implements EmbedSurface {
   BgeEmbedSurface({this.maxSequenceLength = 128});
 

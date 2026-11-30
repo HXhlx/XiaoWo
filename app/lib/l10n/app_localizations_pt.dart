@@ -16727,4 +16727,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Redução de ruído do áudio';
+
+  @override
+  String get providerKwsToggle => 'Detecção da palavra de ativação';
 }

@@ -186,15 +186,15 @@ class ProviderRouting {
       ProviderRouting(asr: RouteChain(), tts: RouteChain(), realtime: RouteChain(), llm: RouteChain());
 
   /// Local defaults so a fresh install keeps the single-channel behaviour.
-  /// LLM primary stays empty (no on-device LLM) with the domestic free-tier
-  /// providers as fallbacks: a card without a key is skipped automatically,
-  /// so the first key the user fills (modelscope / siliconflow / unisound /
-  /// xfyun) becomes the working chat path.
+  /// LLM primary is the on-device card: it stays unactivated (skipped) until
+  /// the user downloads a model, so the first key the user fills (modelscope
+  /// / siliconflow / unisound / xfyun) becomes the working chat path until
+  /// then — and after the download the chain prefers on-device first.
   factory ProviderRouting.localDefaults() => ProviderRouting(
     asr: RouteChain(primary: 'local-stt', fallbacks: ['siliconflow', 'unisound']),
-    tts: RouteChain(primary: 'local-tts', fallbacks: ['unisound']),
+    tts: RouteChain(primary: 'local-tts', fallbacks: ['local-tts-sherpa', 'unisound']),
     realtime: RouteChain(),
-    llm: RouteChain(fallbacks: ['modelscope', 'siliconflow', 'unisound', 'xfyun']),
+    llm: RouteChain(primary: 'local-llm', fallbacks: ['modelscope', 'siliconflow', 'unisound', 'xfyun']),
     embed: RouteChain(primary: 'local-embed', fallbacks: ['siliconflow']),
   );
 

@@ -16755,4 +16755,10 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'ఆడియో నాయిస్ తగ్గింపు';
+
+  @override
+  String get providerKwsToggle => 'వేక్ వర్డ్ గుర్తింపు';
 }

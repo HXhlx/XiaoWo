@@ -16727,4 +16727,10 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Audio trokšņa slāpēšana';
+
+  @override
+  String get providerKwsToggle => 'Modināšanas vārda atpazīšana';
 }

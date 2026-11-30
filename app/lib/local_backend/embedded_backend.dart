@@ -1,5 +1,7 @@
 import 'package:flutter_backend/embedded.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:sqlite3/sqlite3.dart';
+import 'package:sqlite_vector/sqlite_vector.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
@@ -33,6 +35,14 @@ class EmbeddedLocalBackend {
   static Future<String?> start() async {
     if (_server != null) return _baseUrl;
 
+    // Vector search: load the sqlite-vector extension before the embedded
+    // server opens its connection (it only affects databases opened after
+    // the load). Failure is non-fatal — the backend's Dart cosine path
+    // remains the authoritative fallback.
+    try {
+      sqlite3.loadSqliteVectorExtension();
+    } catch (_) {}
+
     // The local backend is a fake root of trust, not a signed-in user: mint a
     // synthetic session so [AuthService.isSignedIn] and every authenticated
     // HTTP client resolve before the first request, with no Auth emulator, no
@@ -50,10 +60,11 @@ class EmbeddedLocalBackend {
     AuthService.installLocalHarnessTokenGateway(_StaticTokenGateway());
 
     final support = await getApplicationSupportDirectory();
-    // On-device inference: the local-stt / local-tts provider cards run
-    // whisper.cpp and the system speech engine in this process. A missing
-    // whisper model only fails those cards' calls (503 with a clear message),
-    // never the backend itself.
+    // On-device inference: every on-device provider card runs in this
+    // process (whisper.cpp / SenseVoice STT, system-engine and sherpa Melo
+    // TTS, bge embeddings, llama.cpp LLM, sherpa diarization and denoise).
+    // A missing model only fails that card's calls (503 with a clear
+    // message), never the backend itself.
     OnDeviceInferenceSurfaces? onDevice;
     try {
       onDevice = await OnDeviceInferenceSurfaces.create();
@@ -61,8 +72,11 @@ class EmbeddedLocalBackend {
     final server = await LocalBackendServer.start(
       dbPath: '${support.path}/omi_local.db',
       localStt: onDevice?.sttByCard,
-      localTts: onDevice?.tts,
+      localLlm: onDevice?.llmByCard,
+      localTts: onDevice?.ttsByCard,
       localEmbed: onDevice?.embed,
+      localDiar: onDevice?.diar,
+      localDenoise: onDevice?.denoise,
     );
 
     _server = server;

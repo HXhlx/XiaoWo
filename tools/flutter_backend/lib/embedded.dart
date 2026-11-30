@@ -7,8 +7,10 @@ import 'src/db.dart';
 import 'src/provider_router.dart';
 import 'src/provider_surfaces.dart';
 import 'src/router.dart';
+import 'src/store.dart';
 
 export 'src/provider_surfaces.dart';
+export 'src/llm_client.dart' show LlmException, LlmReply;
 export 'src/stt_client.dart' show SttException, SttResult, SttSegment;
 export 'src/tts.dart' show TtsRequest;
 export 'src/tts_client.dart' show TtsException;
@@ -31,30 +33,76 @@ class LocalBackendServer {
   /// location, the standalone server passes `FLUTTER_BACKEND_DB`.
   ///
   /// [localStt] maps provider card ids (`local-stt`, `local-whisper`,
-  /// `local-sensevoice`) to in-process STT surfaces; [localTts] is the
-  /// `local-tts` card's surface. Null/empty keeps the harness behaviour
-  /// (HTTP worker ports).
+  /// `local-sensevoice`) to in-process STT surfaces; [localLlm] maps
+  /// `local-llm` to an in-process LLM surface; [localTts] maps the on-device
+  /// TTS cards (`local-tts`, `local-tts-sherpa`) to their surfaces;
+  /// [localDiar] / [localDenoise] are the `local-diar` / `local-denoise`
+  /// surfaces (`/v4/listen` consumes both). Null/empty keeps the harness
+  /// behaviour (HTTP worker ports / skipped cards / no capture audio kept).
   static Future<LocalBackendServer> start({
     required String dbPath,
     int port = 0,
     Map<String, SttSurface>? localStt,
-    TtsSurface? localTts,
+    Map<String, LlmSurface>? localLlm,
+    Map<String, TtsSurface>? localTts,
     EmbedSurface? localEmbed,
+    DiarSurface? localDiar,
+    DenoiseSurface? localDenoise,
   }) async {
     final file = File(dbPath);
     await file.parent.create(recursive: true);
     final db = LocalDb.open(dbPath);
     await db.migrate();
     db.setSetting('booted', DateTime.now().toIso8601String());
+    // Capture audio kept for diarization outlives its conversation only
+    // when finalize never came (crash, dropped socket); a day is far past
+    // any finalize, so those rows are dead weight.
+    ConversationStore(db).sweepConversationAudio(const Duration(days: 1));
 
-    final server = await shelf_io.serve(_handler(db, localStt: localStt, localTts: localTts, localEmbed: localEmbed), InternetAddress.loopbackIPv4, port);
+    final server = await shelf_io.serve(
+      _handler(
+        db,
+        localStt: localStt,
+        localLlm: localLlm,
+        localTts: localTts,
+        localEmbed: localEmbed,
+        localDiar: localDiar,
+        localDenoise: localDenoise,
+      ),
+      InternetAddress.loopbackIPv4,
+      port,
+    );
     return LocalBackendServer._(db, server);
   }
 
-  static Handler _handler(LocalDb db, {Map<String, SttSurface>? localStt, TtsSurface? localTts, EmbedSurface? localEmbed}) => const Pipeline()
-      .addMiddleware(logRequests())
-      .addMiddleware(_cors())
-      .addHandler(Api(db, providers: ProviderRouter(db, localStt: localStt, localTts: localTts, localEmbed: localEmbed)).handler);
+  static Handler _handler(
+    LocalDb db, {
+    Map<String, SttSurface>? localStt,
+    Map<String, LlmSurface>? localLlm,
+    Map<String, TtsSurface>? localTts,
+    EmbedSurface? localEmbed,
+    DiarSurface? localDiar,
+    DenoiseSurface? localDenoise,
+  }) =>
+      const Pipeline()
+          .addMiddleware(logRequests())
+          .addMiddleware(_cors())
+          .addHandler(
+            Api(
+              db,
+              providers: ProviderRouter(
+                db,
+                localStt: localStt,
+                localLlm: localLlm,
+                localTts: localTts,
+                localEmbed: localEmbed,
+                localDiar: localDiar,
+                localDenoise: localDenoise,
+                onFallback: (from, to, error) =>
+                    print('llm fallback: $from -> $to ($error)'),
+              ),
+            ).handler,
+          );
 
   Future<void> close() async {
     await _server.close(force: true);
