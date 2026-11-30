@@ -22,6 +22,7 @@ import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/memory.dart';
 import 'package:omi/backend/schema/message.dart';
 import 'package:omi/backend/schema/person.dart';
+import 'package:omi/local_backend/wake_word.dart';
 import 'package:omi/models/custom_stt_config.dart';
 import 'package:omi/models/stt_provider.dart';
 import 'package:omi/services/capture/capture_policy.dart';
@@ -1039,6 +1040,15 @@ class SharedPreferencesUtil {
   // only — no service consumes the spotter yet; the card page owns the switch.
   bool get kwsEnabled => getBool('kwsEnabled', defaultValue: false);
   Future<bool> setKwsEnabled(bool value) => saveBool('kwsEnabled', value);
+
+  bool get ownerVoiceprintRecorded => getBool('ownerVoiceprintRecorded');
+  set ownerVoiceprintRecorded(bool value) => saveBool('ownerVoiceprintRecorded', value);
+
+  String get wakeWordDisplay => getString('wakeWordDisplay', defaultValue: kDefaultWakeWordDisplay);
+  Future<void> setWakeWordDisplay(String value) => saveString('wakeWordDisplay', value);
+
+  String get wakeWordTokens => getString('wakeWordTokens', defaultValue: kDefaultWakeWordTokens);
+  Future<void> setWakeWordTokens(String value) => saveString('wakeWordTokens', value);
 
   // Task category order for drag-and-drop sorting persistence
   // Format: { "today": ["id1", "id2"], "tomorrow": ["id3"] }

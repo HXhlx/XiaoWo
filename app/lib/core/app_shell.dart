@@ -10,6 +10,8 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/http/api/account_deletion.dart';
 import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/mobile/mobile_app.dart';
+import 'package:omi/env/local_fork.dart';
+import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/pages/action_items/widgets/accept_shared_tasks_sheet.dart';
 import 'package:omi/pages/apps/app_detail/app_detail.dart';
 import 'package:omi/pages/settings/asana_settings_page.dart';
@@ -37,6 +39,7 @@ import 'package:omi/services/integrations/google_tasks_service.dart';
 import 'package:omi/services/notifications.dart';
 import 'package:omi/services/integrations/todoist_service.dart';
 import 'package:omi/services/services.dart';
+import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/utils/alerts/app_snackbar.dart';
 import 'package:omi/utils/other/temp.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -50,7 +53,7 @@ class AppShell extends StatefulWidget {
   State<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   late AppLinks _appLinks;
   StreamSubscription<Uri>? _linkSubscription;
   Future<void>? _subscriptionReady;
@@ -408,6 +411,7 @@ class _AppShellState extends State<AppShell> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final ready = await _initializeProviders();
       // Start deep link handling AFTER providers are ready,
@@ -415,7 +419,28 @@ class _AppShellState extends State<AppShell> {
       if (mounted && ready) {
         initDeepLinks();
       }
+      if (mounted && ready) _startWakeListener();
     });
+  }
+
+  void _startWakeListener() {
+    if (!localFork) return;
+    final capture = context.read<CaptureProvider>();
+    WakeWordListener.instance.attachCaptureTap(
+      add: capture.addPhoneMicAudioListener,
+      remove: capture.removePhoneMicAudioListener,
+    );
+    WakeWordListener.instance.attachCaptureBusy(
+      () => capture.systemSurfacePhoneCapture || capture.isPhoneMicBatchRecording,
+    );
+    WakeWordListener.backgroundNotificationTitle = context.l10n.wakeWordNotificationTitle;
+    WakeWordListener.backgroundNotificationBody = context.l10n.wakeWordNotificationBody;
+    unawaited(WakeWordListener.instance.start());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(WakeWordListener.consumePendingOpen());
   }
 
   Future<bool> _initializeProviders() async {
@@ -464,6 +489,8 @@ class _AppShellState extends State<AppShell> {
   @override
   void dispose() {
     _linkSubscription?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(WakeWordListener.instance.stop());
     super.dispose();
   }
 

@@ -95,3 +95,7 @@ A changed saved label on summarized completed content offers Reprocess
 Conversation beside the transcript. It runs only on a tap; failed regeneration
 keeps the label and action. It is not proof that the earlier summary used an
 unnamed speaker. No exact historical summary receipt is stored.
+
+## Local fork onboarding (小蜗)
+
+OMI_LOCAL_FORK=true builds skip the account steps and run a three-page onboarding: privacy consent, provider cards, owner voiceprint. The voiceprint page reads three sentences, computes a CAM++ embedding from the downloaded local-diar model, stores only the vector under <app support>/voiceprint/owner.json, and deletes the audio. When the KWS model is present and the wake switch is on, WakeWordListener listens in the foreground and background, yielding the microphone to live capture and resuming afterwards. The default wake phrase is 小蜗助手; Settings → Provider cards → local-kws edits it. Background hits post a notification instead of opening UI directly (platform restriction).

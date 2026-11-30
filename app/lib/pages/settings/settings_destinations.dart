@@ -29,6 +29,7 @@ import 'package:omi/pages/settings/integrations_page.dart';
 import 'package:omi/pages/settings/task_integrations_page.dart';
 import 'package:omi/pages/settings/language_settings_page.dart';
 import 'package:omi/pages/settings/notifications_settings_page.dart';
+import 'package:omi/pages/settings/owner_voiceprint_page.dart';
 import 'package:omi/pages/settings/people.dart';
 import 'package:omi/pages/settings/permissions_page.dart';
 import 'package:omi/pages/settings/phone_call_settings_page.dart';
@@ -49,7 +50,10 @@ import 'package:omi/utils/platform/platform_manager.dart';
 /// Pages are pushed with the platform route (iOS back swipe intact); actions (export, timeout
 /// picker, sign out, What's New) run in place. The switch is exhaustive: every
 /// [SettingsDestination] has exactly one way to open it.
-Future<void> openSettingsDestination(BuildContext context, SettingsDestination destination) async {
+Future<void> openSettingsDestination(
+  BuildContext context,
+  SettingsDestination destination,
+) async {
   if (settingsDestinationHidden(destination, localFork: localFork)) return;
   switch (destination) {
     case SettingsDestination.profile:
@@ -58,16 +62,24 @@ Future<void> openSettingsDestination(BuildContext context, SettingsDestination d
       PlatformManager.instance.analytics.settingsPageOpened(pageName: 'device');
       await routeToPage(context, const DeviceGroupPage());
     case SettingsDestination.recordingGroup:
-      PlatformManager.instance.analytics.settingsPageOpened(pageName: 'recording_and_transcription');
+      PlatformManager.instance.analytics.settingsPageOpened(
+        pageName: 'recording_and_transcription',
+      );
       await routeToPage(context, const RecordingGroupPage());
     case SettingsDestination.notificationsGroup:
-      PlatformManager.instance.analytics.settingsPageOpened(pageName: 'notifications_and_display');
+      PlatformManager.instance.analytics.settingsPageOpened(
+        pageName: 'notifications_and_display',
+      );
       await routeToPage(context, const NotificationsDisplayGroupPage());
     case SettingsDestination.privacyGroup:
-      PlatformManager.instance.analytics.settingsPageOpened(pageName: 'privacy_and_data');
+      PlatformManager.instance.analytics.settingsPageOpened(
+        pageName: 'privacy_and_data',
+      );
       await routeToPage(context, const PrivacyDataGroupPage());
     case SettingsDestination.helpGroup:
-      PlatformManager.instance.analytics.settingsPageOpened(pageName: 'help_and_about');
+      PlatformManager.instance.analytics.settingsPageOpened(
+        pageName: 'help_and_about',
+      );
       await routeToPage(context, const HelpAboutGroupPage());
     case SettingsDestination.notifications:
       await routeToPage(context, const NotificationsSettingsPage());
@@ -76,13 +88,16 @@ Future<void> openSettingsDestination(BuildContext context, SettingsDestination d
     case SettingsDestination.upgrade:
       PlatformManager.instance.analytics.track('Settings Upgrade Row Tapped');
       final usage = context.read<UsageProvider>();
-      if (usage.subscription?.trialEligible == true && usage.subscription?.subscription.plan.isPaid != true) {
+      if (usage.subscription?.trialEligible == true &&
+          usage.subscription?.subscription.plan.isPaid != true) {
         await routeToPage(context, const TrialPaywallPage(source: 'settings'));
       } else {
         await routeToPage(context, const UsagePage());
       }
     case SettingsDestination.offlineSync:
-      final page = SharedPreferencesUtil().deviceSupportsMultiFileSync ? const AutoSyncPage() : const SyncPage();
+      final page = SharedPreferencesUtil().deviceSupportsMultiFileSync
+          ? const AutoSyncPage()
+          : const SyncPage();
       await routeToPage(context, page);
     case SettingsDestination.device:
       await routeToPage(context, const DeviceSettings());
@@ -108,12 +123,16 @@ Future<void> openSettingsDestination(BuildContext context, SettingsDestination d
     case SettingsDestination.people:
       await routeToPage(context, const UserPeoplePage());
     case SettingsDestination.deleteAccount:
-      PlatformManager.instance.analytics.pageOpened('Profile Delete Account Dialog');
+      PlatformManager.instance.analytics.pageOpened(
+        'Profile Delete Account Dialog',
+      );
       await routeToPage(context, const DeleteAccount());
     case SettingsDestination.transcription:
       await routeToPage(context, const TranscriptionSettingsPage());
     case SettingsDestination.providerCards:
-      PlatformManager.instance.analytics.settingsPageOpened(pageName: 'provider_cards');
+      PlatformManager.instance.analytics.settingsPageOpened(
+        pageName: 'provider_cards',
+      );
       await routeToPage(context, const ProviderCardsPage());
     case SettingsDestination.conversationDisplay:
       await routeToPage(context, const ConversationDisplaySettings());
@@ -135,12 +154,16 @@ Future<void> openSettingsDestination(BuildContext context, SettingsDestination d
       await openConnectAgent(context);
     case SettingsDestination.feedback:
       final url = Uri.parse('https://feedback.omi.me/');
-      if (await canLaunchUrl(url)) await launchUrl(url, mode: LaunchMode.inAppBrowserView);
+      if (await canLaunchUrl(url))
+        await launchUrl(url, mode: LaunchMode.inAppBrowserView);
     case SettingsDestination.helpCenter:
       await _openHelpCenter(context);
     case SettingsDestination.whatsNew:
       PlatformManager.instance.analytics.whatsNewOpened();
-      await ChangelogSheet.showWithLoading(context, () => getAppChangelogs(limit: 5));
+      await ChangelogSheet.showWithLoading(
+        context,
+        () => getAppChangelogs(limit: 5),
+      );
     case SettingsDestination.referral:
       await routeToPage(context, const ReferralPage());
     case SettingsDestination.signOut:
@@ -151,7 +174,9 @@ Future<void> openSettingsDestination(BuildContext context, SettingsDestination d
 /// Connect an Agent: ChatGPT in one tap, and agents with their own computer through a prompt that
 /// carries a one-time key link.
 Future<void> openConnectAgent(BuildContext context) async {
-  PlatformManager.instance.analytics.settingsPageOpened(pageName: 'connect_agent');
+  PlatformManager.instance.analytics.settingsPageOpened(
+    pageName: 'connect_agent',
+  );
   await routeToPage(context, const ConnectAgentPage());
 }
 
@@ -162,15 +187,56 @@ final developerHomeUrl = Uri.parse('https://app.omi.me/developers');
 /// The one voice-profile flow, from Settings and Home's "Teach Omi your voice" card: the same
 /// free-talk capture as first run (`TeachVoiceView`), on its own page. It records a real
 /// conversation and replaces the voice profile, with or without an existing one.
-Future<void> openVoiceProfile(BuildContext context, {VoiceProfileEntry entry = VoiceProfileEntry.settings}) async {
+Future<void> openVoiceProfile(
+  BuildContext context, {
+  VoiceProfileEntry entry = VoiceProfileEntry.settings,
+}) async {
   PlatformManager.instance.analytics.pageOpened('Profile Speech Profile');
+  if (localFork) {
+    await routeToPage(context, const OwnerVoiceprintPage());
+    return;
+  }
   await routeToPage(context, VoiceProfilePage(entry: entry));
 }
 
 /// Help center languages (checked 2026-09-24); any other app language opens English.
 const _helpCenterLocales = {
-  'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'et', 'fi', 'fr', 'he', 'hi', 'hr', 'hu', //
-  'id', 'it', 'ja', 'ko', 'lt', 'lv', 'ms', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'th', //
+  'ar',
+  'bg',
+  'bn',
+  'bs',
+  'ca',
+  'cs',
+  'da',
+  'de',
+  'el',
+  'en',
+  'es',
+  'et',
+  'fi',
+  'fr',
+  'he',
+  'hi',
+  'hr',
+  'hu', //
+  'id',
+  'it',
+  'ja',
+  'ko',
+  'lt',
+  'lv',
+  'ms',
+  'nl',
+  'pl',
+  'pt',
+  'ro',
+  'ru',
+  'sk',
+  'sl',
+  'sr',
+  'sv',
+  'ta',
+  'th', //
   'tl', 'tr', 'uk', 'ur', 'vi',
 };
 

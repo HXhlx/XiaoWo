@@ -9,6 +9,7 @@ import 'package:omi/local_backend/on_device_models.dart';
 import 'package:omi/local_backend/sensevoice_stt_surface.dart';
 import 'package:omi/local_backend/sherpa_kws_surface.dart';
 import 'package:omi/local_backend/sherpa_tts_surface.dart';
+import 'package:omi/local_backend/wake_word.dart';
 
 /// Pure helpers of the on-device provider surfaces. Every model-backed path
 /// needs a device; these pin the logic that runs before any FFI does.
@@ -80,7 +81,7 @@ void main() {
 
   group('parseKeywordLabels', () {
     test('lists the display names of every phrase', () {
-      expect(parseKeywordLabels(kKwsKeywords), ['小蜗', '小蜗同学', '开始收音']);
+      expect(parseKeywordLabels(buildKwsKeywords(display: '小蜗', tokens: 'x iǎo w ō')), ['小蜗']);
     });
 
     test('ignores blank and malformed lines', () {

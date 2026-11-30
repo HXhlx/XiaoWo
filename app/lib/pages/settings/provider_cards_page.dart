@@ -5,6 +5,8 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/local_backend/sherpa_kws_surface.dart';
 import 'package:omi/pages/settings/transcription/transcription_fields.dart';
+import 'package:omi/pages/settings/wake_word_editor.dart';
+import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
@@ -16,18 +18,51 @@ import 'package:omi/utils/l10n_extensions.dart';
 ///
 /// All state lives on the local backend (`/v1/provider/*`), which routes every
 /// LLM/STT/TTS call through the selected card.
-class ProviderCardsPage extends StatefulWidget {
+///
+/// The view is embeddable: the settings page wraps it with a [Scaffold], and
+/// the local first-run flow renders it as an onboarding step.
+class ProviderCardsView extends StatefulWidget {
+  const ProviderCardsView({super.key, this.apiClient, this.embedded = false});
+
+  /// Test seam.
+  final api.ProviderApi? apiClient;
+
+  /// Embedded in onboarding: tighter padding, no page chrome of its own.
+  final bool embedded;
+
+  @override
+  State<ProviderCardsView> createState() => _ProviderCardsViewState();
+}
+
+class ProviderCardsPage extends StatelessWidget {
   const ProviderCardsPage({super.key, this.apiClient});
 
   /// Test seam.
   final api.ProviderApi? apiClient;
 
   @override
-  State<ProviderCardsPage> createState() => _ProviderCardsPageState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: const ValueKey('settings_page_provider_cards'),
+      appBar: AppBar(
+        leading: const OmiBackButton(),
+        title: Text(context.l10n.providerCards),
+      ),
+      body: ProviderCardsView(apiClient: apiClient),
+    );
+  }
 }
 
 /// Services shown as rows inside a card, in display order.
-const List<String> _cardCapabilities = ['asr', 'tts', 'llm', 'realtime', 'vision', 'video', 'embed'];
+const List<String> _cardCapabilities = [
+  'asr',
+  'tts',
+  'llm',
+  'realtime',
+  'vision',
+  'video',
+  'embed',
+];
 
 /// Services the unified channel section routes. Vision follows the LLM and
 /// video is not routed by this page, so neither is offered here. Embedding is
@@ -37,7 +72,7 @@ const List<String> _routedCapabilities = ['asr', 'tts', 'llm', 'realtime'];
 // KWS has no consumer yet and its archive download exhausted the phone heap.
 const Set<String> _hiddenProviderCardIds = {'local-kws'};
 
-class _ProviderCardsPageState extends State<ProviderCardsPage> {
+class _ProviderCardsViewState extends State<ProviderCardsView> {
   late final api.ProviderApi _api = widget.apiClient ?? const api.ProviderApi();
 
   bool _loading = true;
@@ -66,8 +101,11 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
   Map<String, bool> _flags = const {};
 
   /// The `local-kws` switch lives in app preferences, not on the backend:
-  /// nothing consumes the spotter server-side yet.
+  /// the wake listener consumes the spotter in the app process.
   bool _kwsEnabled = false;
+
+  /// Tokens the downloaded KWS model can match, for the wake-word editor.
+  Set<String>? _kwsModelTokens;
 
   @override
   void initState() {
@@ -108,6 +146,7 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
         flags = const {};
       }
       final kwsEnabled = SharedPreferencesUtil().kwsEnabled;
+      final kwsTokens = await kwsModelTokens();
       if (!mounted) return;
       // On-device model cards: already-downloaded check is local (files on
       // disk), so the page reflects reality even before the backend row.
@@ -122,7 +161,10 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
         _active = active;
         _flags = flags;
         _kwsEnabled = kwsEnabled;
-        _modelReady..clear()..addAll(ready);
+        _kwsModelTokens = kwsTokens;
+        _modelReady
+          ..clear()
+          ..addAll(ready);
         _loading = false;
       });
     } catch (e) {
@@ -154,7 +196,8 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
         _modelReady.add(channelId);
       });
       await _load();
-      if (mounted) OmiFeedback.confirm(context, context.l10n.providerModelDownloaded);
+      if (mounted)
+        OmiFeedback.confirm(context, context.l10n.providerModelDownloaded);
     } catch (e) {
       if (!mounted) return;
       setState(() => _downloading.remove(channelId));
@@ -220,14 +263,19 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
       primary: channelId,
       fallbacks: existing.fallbacks.where((f) => f != channelId).toList(),
     );
-    setState(() => _draft = api.ProviderSettings(
-          version: draft.version,
-          accounts: draft.accounts,
-          routing: routes,
-        ));
+    setState(
+      () => _draft = api.ProviderSettings(
+        version: draft.version,
+        accounts: draft.accounts,
+        routing: routes,
+      ),
+    );
   }
 
-  static api.ProviderSettings _withAccount(api.ProviderSettings settings, api.ProviderAccount account) {
+  static api.ProviderSettings _withAccount(
+    api.ProviderSettings settings,
+    api.ProviderAccount account,
+  ) {
     final accounts = <api.ProviderAccount>[];
     var replaced = false;
     for (final a in settings.accounts) {
@@ -239,7 +287,11 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
       }
     }
     if (!replaced) accounts.add(account);
-    return api.ProviderSettings(version: settings.version, accounts: accounts, routing: settings.routing);
+    return api.ProviderSettings(
+      version: settings.version,
+      accounts: accounts,
+      routing: settings.routing,
+    );
   }
 
   /// Ensure a card exists for a catalog channel the user has not added yet.
@@ -291,46 +343,50 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
   }
 
   String _capabilityLabel(String cap) => switch (cap) {
-        'asr' => context.l10n.providerCapabilityAsr,
-        'tts' => context.l10n.providerCapabilityTts,
-        'llm' => context.l10n.providerCapabilityLlm,
-        'realtime' => context.l10n.providerCapabilityRealtime,
-        'vision' => context.l10n.providerCapabilityVision,
-        'video' => context.l10n.providerCapabilityVideo,
-        'embed' => '嵌入',
-        _ => cap,
-      };
+    'asr' => context.l10n.providerCapabilityAsr,
+    'tts' => context.l10n.providerCapabilityTts,
+    'llm' => context.l10n.providerCapabilityLlm,
+    'realtime' => context.l10n.providerCapabilityRealtime,
+    'vision' => context.l10n.providerCapabilityVision,
+    'video' => context.l10n.providerCapabilityVideo,
+    'embed' => '嵌入',
+    _ => cap,
+  };
 
   @override
   Widget build(BuildContext context) {
     final draft = _draft;
-    return Scaffold(
-      key: const ValueKey('settings_page_provider_cards'),
-      appBar: AppBar(
-        leading: const OmiBackButton(),
-        title: Text(context.l10n.providerCards),
-        actions: [
-          if (draft != null)
-            TextButton(
-              key: const ValueKey('provider_cards_save'),
-              onPressed: _save,
-              child: Text(context.l10n.save),
-            ),
-        ],
-      ),
-      body: _loading
-          ? const OmiLoadingState()
-          : _error != null
-              ? OmiErrorState(message: _error!, onRetry: _load)
-              : ListView(
-                  padding: const EdgeInsets.fromLTRB(OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.xxl),
-                  children: [
-                    ..._cardSections(draft),
-                    const SizedBox(height: OmiSpacing.xl),
-                    _unifiedChannelSection(draft),
-                  ],
+    return _loading
+        ? const OmiLoadingState()
+        : _error != null
+        ? OmiErrorState(message: _error!, onRetry: _load)
+        : ListView(
+            padding: widget.embedded
+                ? const EdgeInsets.symmetric(
+                    horizontal: OmiSpacing.lg,
+                    vertical: OmiSpacing.md,
+                  )
+                : const EdgeInsets.fromLTRB(
+                    OmiSpacing.lg,
+                    OmiSpacing.lg,
+                    OmiSpacing.lg,
+                    OmiSpacing.xxl,
+                  ),
+            children: [
+              ..._cardSections(draft),
+              const SizedBox(height: OmiSpacing.xl),
+              _unifiedChannelSection(draft),
+              if (draft != null) ...[
+                const SizedBox(height: OmiSpacing.xl),
+                OmiButton(
+                  key: const ValueKey('provider_cards_save'),
+                  label: context.l10n.save,
+                  expand: true,
+                  onPressed: _save,
                 ),
-    );
+              ],
+            ],
+          );
   }
 
   List<Widget> _cardSections(api.ProviderSettings? draft) {
@@ -341,11 +397,20 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
         subtitle: context.l10n.providerCardsSubtitle,
       ),
     ];
-    for (final account in draft.accounts.where((a) => !_hiddenProviderCardIds.contains(a.id))) {
+    for (final account in draft.accounts.where(
+      (a) => !_hiddenProviderCardIds.contains(a.id),
+    )) {
       widgets.add(_cardWidget(account));
       widgets.add(const SizedBox(height: OmiSpacing.md));
     }
-    final addable = _catalog.where((c) => c.id != 'custom' && !_hiddenProviderCardIds.contains(c.id) && draft.account(c.id) == null).toList();
+    final addable = _catalog
+        .where(
+          (c) =>
+              c.id != 'custom' &&
+              !_hiddenProviderCardIds.contains(c.id) &&
+              draft.account(c.id) == null,
+        )
+        .toList();
     if (addable.isNotEmpty) {
       widgets.add(
         OmiButton(
@@ -371,12 +436,15 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
               ListTile(
                 title: Text(c.label, style: OmiType.body),
                 onTap: () {
-                  setState(() => _draft = _withAccount(
+                  setState(
+                    () => _draft = _withAccount(
                       _draft!,
                       api.ProviderAccount(
                         id: c.id,
                         defaultVoice: c.defaultVoice,
-                      )));
+                      ),
+                    ),
+                  );
                   Navigator.of(sheetContext).pop();
                 },
               ),
@@ -397,12 +465,17 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
     var activated = !needsKey || activeIds.contains(account.id);
     if (needsModel && !_modelReady.contains(account.id)) activated = false;
     final expanded = _expanded.contains(account.id);
-    final caps = (account.capabilities.isNotEmpty
-            ? account.capabilities.toList()
-            : channel?.capabilities ?? const <String>[])
-        .where(_cardCapabilities.contains)
-        .toList()
-      ..sort((a, b) => _cardCapabilities.indexOf(a).compareTo(_cardCapabilities.indexOf(b)));
+    final caps =
+        (account.capabilities.isNotEmpty
+                ? account.capabilities.toList()
+                : channel?.capabilities ?? const <String>[])
+            .where(_cardCapabilities.contains)
+            .toList()
+          ..sort(
+            (a, b) => _cardCapabilities
+                .indexOf(a)
+                .compareTo(_cardCapabilities.indexOf(b)),
+          );
 
     return Container(
       key: ValueKey('provider_card_${account.id}'),
@@ -426,7 +499,9 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
               }),
               title: Text(label, style: OmiType.body),
               subtitle: Text(
-                activated ? context.l10n.providerKeySaved : context.l10n.providerKeyMissing,
+                activated
+                    ? context.l10n.providerKeySaved
+                    : context.l10n.providerKeyMissing,
                 style: OmiType.footnote.copyWith(
                   color: activated ? OmiColors.success : OmiColors.textTertiary,
                 ),
@@ -445,13 +520,17 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (needsModel) _modelDownloadRow(account.id),
-                  if (_modelReady.contains(account.id)) ..._cardSwitchRows(account.id),
+                  if (_modelReady.contains(account.id))
+                    ..._cardSwitchRows(account.id),
                   for (final cap in caps) _modelRow(account, cap),
                   if (needsKey && !activated) ...[
                     const SizedBox(height: OmiSpacing.sm),
                     TextField(
                       key: ValueKey('provider_key_field_${account.id}'),
-                      controller: _keyControllers.putIfAbsent(account.id, () => TextEditingController()),
+                      controller: _keyControllers.putIfAbsent(
+                        account.id,
+                        () => TextEditingController(),
+                      ),
                       obscureText: true,
                       style: OmiType.subhead,
                       decoration: transcriptionInputDecoration(
@@ -474,39 +553,54 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
 
   /// Switches a card carries once its model is present. `local-denoise`
   /// writes to the backend (`audio_denoise`, applied by `/v4/listen`);
-  /// `local-kws` is an app preference — nothing consumes the spotter yet.
+  /// `local-kws` is an app preference read by the wake listener, and its card
+  /// also edits the wake phrase.
   List<Widget> _cardSwitchRows(String id) => switch (id) {
-        'local-denoise' => [
-          _switchRow(
-            key: 'provider_flag_audio_denoise',
-            label: context.l10n.providerDenoiseToggle,
-            value: _flags['audio_denoise'] ?? false,
-            onChanged: (v) async {
-              try {
-                final flags = await _api.setFlag('audio_denoise', v);
-                if (mounted) setState(() => _flags = flags);
-              } catch (_) {
-                if (mounted) OmiFeedback.error(context, context.l10n.providerSaveFailed);
-              }
-            },
-          ),
-        ],
-        'local-kws' => [
-          _switchRow(
-            key: 'provider_flag_kws',
-            label: context.l10n.providerKwsToggle,
-            // The phrases ship in code with the spotter, so the card can
-            // always say what it listens for.
-            subtitle: parseKeywordLabels(kKwsKeywords).join('、'),
-            value: _kwsEnabled,
-            onChanged: (v) async {
-              setState(() => _kwsEnabled = v);
-              await SharedPreferencesUtil().setKwsEnabled(v);
-            },
-          ),
-        ],
-        _ => const [],
-      };
+    'local-denoise' => [
+      _switchRow(
+        key: 'provider_flag_audio_denoise',
+        label: context.l10n.providerDenoiseToggle,
+        value: _flags['audio_denoise'] ?? false,
+        onChanged: (v) async {
+          try {
+            final flags = await _api.setFlag('audio_denoise', v);
+            if (mounted) setState(() => _flags = flags);
+          } catch (_) {
+            if (mounted)
+              OmiFeedback.error(context, context.l10n.providerSaveFailed);
+          }
+        },
+      ),
+    ],
+    'local-kws' => [
+      _switchRow(
+        key: 'provider_flag_kws',
+        label: context.l10n.providerKwsToggle,
+        subtitle: SharedPreferencesUtil().wakeWordDisplay,
+        value: _kwsEnabled,
+        onChanged: (v) async {
+          setState(() => _kwsEnabled = v);
+          await SharedPreferencesUtil().setKwsEnabled(v);
+          await WakeWordListener.instance.refresh();
+        },
+      ),
+      WakeWordEditor(
+        display: SharedPreferencesUtil().wakeWordDisplay,
+        tokens: SharedPreferencesUtil().wakeWordTokens,
+        modelTokens: _kwsModelTokens,
+        onSave: (display, tokens) async {
+          await SharedPreferencesUtil().setWakeWordDisplay(display);
+          await SharedPreferencesUtil().setWakeWordTokens(tokens);
+          await WakeWordListener.instance.refresh();
+          if (mounted) OmiFeedback.confirm(context, context.l10n.wakeWordSaved);
+        },
+        onError: (message) {
+          if (mounted) OmiFeedback.error(context, message);
+        },
+      ),
+    ],
+    _ => const [],
+  };
 
   Widget _switchRow({
     required String key,
@@ -526,7 +620,12 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
                 Text(label, style: OmiType.subhead),
                 if (subtitle != null) ...[
                   const SizedBox(height: 2),
-                  Text(subtitle, style: OmiType.footnote.copyWith(color: OmiColors.textTertiary)),
+                  Text(
+                    subtitle,
+                    style: OmiType.footnote.copyWith(
+                      color: OmiColors.textTertiary,
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -545,17 +644,24 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(_capabilityLabel(cap), style: OmiType.footnote.copyWith(color: OmiColors.textSecondary)),
+          Text(
+            _capabilityLabel(cap),
+            style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
+          ),
           const SizedBox(height: OmiSpacing.xxs),
           if (candidates.isEmpty)
             Text(
-              account.defaultVoice.isNotEmpty && cap == 'tts' ? account.defaultVoice : '—',
+              account.defaultVoice.isNotEmpty && cap == 'tts'
+                  ? account.defaultVoice
+                  : '—',
               style: OmiType.subhead.copyWith(color: OmiColors.textTertiary),
             )
           else
             TranscriptionDropdown<String>(
               key: ValueKey('provider_model_${account.id}_$cap'),
-              value: candidates.contains(effective) ? effective : candidates.first,
+              value: candidates.contains(effective)
+                  ? effective
+                  : candidates.first,
               items: [
                 for (final m in candidates)
                   DropdownMenuItem(
@@ -576,7 +682,8 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
   /// progress, or "downloaded" with remove.
   Widget _modelDownloadRow(String id) {
     final progress = _downloading[id];
-    final sizeMb = ((models.kOnDeviceModelSizeBytes[id] ?? 0) / 1048576).round();
+    final sizeMb = ((models.kOnDeviceModelSizeBytes[id] ?? 0) / 1048576)
+        .round();
     return Padding(
       padding: const EdgeInsets.only(bottom: OmiSpacing.md),
       child: Column(
@@ -598,11 +705,18 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
               children: [
                 Icon(Icons.check_circle, size: 16, color: OmiColors.success),
                 const SizedBox(width: OmiSpacing.xs),
-                Text(context.l10n.providerModelDownloaded, style: OmiType.footnote),
+                Text(
+                  context.l10n.providerModelDownloaded,
+                  style: OmiType.footnote,
+                ),
                 const Spacer(),
                 IconButton(
                   key: ValueKey('provider_model_remove_$id'),
-                  icon: Icon(Icons.delete_outline, size: 18, color: OmiColors.textTertiary),
+                  icon: Icon(
+                    Icons.delete_outline,
+                    size: 18,
+                    color: OmiColors.textTertiary,
+                  ),
                   onPressed: () => _removeModel(id),
                 ),
               ],
@@ -613,7 +727,9 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
                 Expanded(
                   child: Text(
                     '${context.l10n.providerModelNotDownloaded} (${sizeMb}MB)',
-                    style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+                    style: OmiType.footnote.copyWith(
+                      color: OmiColors.textTertiary,
+                    ),
                   ),
                 ),
                 OmiButton(
@@ -655,11 +771,16 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(_capabilityLabel(cap), style: OmiType.footnote.copyWith(color: OmiColors.textSecondary)),
+          Text(
+            _capabilityLabel(cap),
+            style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
+          ),
           const SizedBox(height: OmiSpacing.xxs),
           if (activeIds.isEmpty)
-            Text(context.l10n.providerNoActiveProviders,
-                style: OmiType.footnote.copyWith(color: OmiColors.textTertiary))
+            Text(
+              context.l10n.providerNoActiveProviders,
+              style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+            )
           else
             TranscriptionDropdown<String>(
               key: ValueKey('provider_route_$cap'),
@@ -669,7 +790,10 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
                 for (final id in activeIds)
                   DropdownMenuItem(
                     value: id,
-                    child: Text(_channelOf(id)?.label ?? id, overflow: TextOverflow.ellipsis),
+                    child: Text(
+                      _channelOf(id)?.label ?? id,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
               ],
               onChanged: (v) {
