@@ -29379,6 +29379,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wake word detection'**
   String get providerKwsToggle;
+
+  /// No description provided for @localOnboardingProvidersSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get localOnboardingProvidersSkip;
+
+  /// No description provided for @ownerVoiceprintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner voiceprint'**
+  String get ownerVoiceprintTitle;
+
+  /// No description provided for @ownerVoiceprintIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.'**
+  String get ownerVoiceprintIntro;
+
+  /// No description provided for @ownerVoiceprintPrompt1.
+  ///
+  /// In en, this message translates to:
+  /// **'XiaoWo assistant, what day is it today?'**
+  String get ownerVoiceprintPrompt1;
+
+  /// No description provided for @ownerVoiceprintPrompt2.
+  ///
+  /// In en, this message translates to:
+  /// **'I am recording my owner voiceprint, please remember my voice.'**
+  String get ownerVoiceprintPrompt2;
+
+  /// No description provided for @ownerVoiceprintPrompt3.
+  ///
+  /// In en, this message translates to:
+  /// **'The weather is nice today, let us begin.'**
+  String get ownerVoiceprintPrompt3;
+
+  /// No description provided for @ownerVoiceprintRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get ownerVoiceprintRecord;
+
+  /// No description provided for @ownerVoiceprintStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get ownerVoiceprintStop;
+
+  /// No description provided for @ownerVoiceprintTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Too short. Please speak for at least 5 seconds.'**
+  String get ownerVoiceprintTooShort;
+
+  /// No description provided for @ownerVoiceprintSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Voiceprint saved'**
+  String get ownerVoiceprintSaved;
+
+  /// No description provided for @ownerVoiceprintNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'No voiceprint yet'**
+  String get ownerVoiceprintNotRecorded;
+
+  /// No description provided for @ownerVoiceprintProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded {done} of {total}'**
+  String ownerVoiceprintProgress(Object done, Object total);
+
+  /// No description provided for @ownerVoiceprintDownloadModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download voiceprint model'**
+  String get ownerVoiceprintDownloadModel;
+
+  /// No description provided for @ownerVoiceprintModelMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The local voiceprint model is not downloaded yet.'**
+  String get ownerVoiceprintModelMissing;
+
+  /// No description provided for @ownerVoiceprintEnableWake.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable voice wake'**
+  String get ownerVoiceprintEnableWake;
+
+  /// No description provided for @ownerVoiceprintEnableWakeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listens for the wake word in the foreground and background with a visible system notification.'**
+  String get ownerVoiceprintEnableWakeSubtitle;
+
+  /// No description provided for @ownerVoiceprintFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get ownerVoiceprintFinish;
+
+  /// No description provided for @ownerVoiceprintSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get ownerVoiceprintSkip;
+
+  /// No description provided for @voiceprintSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voiceprint'**
+  String get voiceprintSettingsTitle;
+
+  /// No description provided for @voiceprintSettingsRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Record again'**
+  String get voiceprintSettingsRedo;
+
+  /// No description provided for @voiceprintSettingsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete voiceprint'**
+  String get voiceprintSettingsDelete;
+
+  /// No description provided for @wakeWordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake word'**
+  String get wakeWordTitle;
+
+  /// No description provided for @wakeWordDisplayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get wakeWordDisplayLabel;
+
+  /// No description provided for @wakeWordTokensLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinyin tokens'**
+  String get wakeWordTokensLabel;
+
+  /// No description provided for @wakeWordTokensHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tone-marked initials/finals separated by spaces, e.g. x iǎo w ō'**
+  String get wakeWordTokensHint;
+
+  /// No description provided for @wakeWordTokensInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'These tokens are not in the model vocabulary.'**
+  String get wakeWordTokensInvalid;
+
+  /// No description provided for @wakeWordSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake word saved'**
+  String get wakeWordSaved;
+
+  /// No description provided for @wakeWordNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'XiaoWo is awake'**
+  String get wakeWordNotificationTitle;
+
+  /// No description provided for @wakeWordNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to start a voice chat.'**
+  String get wakeWordNotificationBody;
 }
 
 class _AppLocalizationsDelegate

@@ -16737,4 +16737,95 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get providerKwsToggle => 'Pengesanan kata bangun';
+
+  @override
+  String get localOnboardingProvidersSkip => 'Not now';
+
+  @override
+  String get ownerVoiceprintTitle => 'Owner voiceprint';
+
+  @override
+  String get ownerVoiceprintIntro =>
+      'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
+
+  @override
+  String get ownerVoiceprintPrompt1 => 'XiaoWo assistant, what day is it today?';
+
+  @override
+  String get ownerVoiceprintPrompt2 => 'I am recording my owner voiceprint, please remember my voice.';
+
+  @override
+  String get ownerVoiceprintPrompt3 => 'The weather is nice today, let us begin.';
+
+  @override
+  String get ownerVoiceprintRecord => 'Record';
+
+  @override
+  String get ownerVoiceprintStop => 'Stop';
+
+  @override
+  String get ownerVoiceprintTooShort => 'Too short. Please speak for at least 5 seconds.';
+
+  @override
+  String get ownerVoiceprintSaved => 'Voiceprint saved';
+
+  @override
+  String get ownerVoiceprintNotRecorded => 'No voiceprint yet';
+
+  @override
+  String ownerVoiceprintProgress(Object done, Object total) {
+    return 'Recorded $done of $total';
+  }
+
+  @override
+  String get ownerVoiceprintDownloadModel => 'Download voiceprint model';
+
+  @override
+  String get ownerVoiceprintModelMissing => 'The local voiceprint model is not downloaded yet.';
+
+  @override
+  String get ownerVoiceprintEnableWake => 'Enable voice wake';
+
+  @override
+  String get ownerVoiceprintEnableWakeSubtitle =>
+      'Listens for the wake word in the foreground and background with a visible system notification.';
+
+  @override
+  String get ownerVoiceprintFinish => 'Finish';
+
+  @override
+  String get ownerVoiceprintSkip => 'Skip';
+
+  @override
+  String get voiceprintSettingsTitle => 'Voiceprint';
+
+  @override
+  String get voiceprintSettingsRedo => 'Record again';
+
+  @override
+  String get voiceprintSettingsDelete => 'Delete voiceprint';
+
+  @override
+  String get wakeWordTitle => 'Wake word';
+
+  @override
+  String get wakeWordDisplayLabel => 'Display name';
+
+  @override
+  String get wakeWordTokensLabel => 'Pinyin tokens';
+
+  @override
+  String get wakeWordTokensHint => 'Tone-marked initials/finals separated by spaces, e.g. x iǎo w ō';
+
+  @override
+  String get wakeWordTokensInvalid => 'These tokens are not in the model vocabulary.';
+
+  @override
+  String get wakeWordSaved => 'Wake word saved';
+
+  @override
+  String get wakeWordNotificationTitle => 'XiaoWo is awake';
+
+  @override
+  String get wakeWordNotificationBody => 'Tap to start a voice chat.';
 }

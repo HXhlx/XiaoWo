@@ -16503,4 +16503,93 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get providerKwsToggle => '唤醒词检测';
+
+  @override
+  String get localOnboardingProvidersSkip => '稍后设置';
+
+  @override
+  String get ownerVoiceprintTitle => '主人声纹';
+
+  @override
+  String get ownerVoiceprintIntro => '跟读三句短句。音频只在本机计算，生成声纹后立即删除。';
+
+  @override
+  String get ownerVoiceprintPrompt1 => '小蜗助手，今天几号？';
+
+  @override
+  String get ownerVoiceprintPrompt2 => '我正在录制主人声纹，请记住我的声音。';
+
+  @override
+  String get ownerVoiceprintPrompt3 => '今天天气不错，我们开始吧。';
+
+  @override
+  String get ownerVoiceprintRecord => '开始录音';
+
+  @override
+  String get ownerVoiceprintStop => '停止';
+
+  @override
+  String get ownerVoiceprintTooShort => '录音太短，请至少说 5 秒。';
+
+  @override
+  String get ownerVoiceprintSaved => '声纹已保存';
+
+  @override
+  String get ownerVoiceprintNotRecorded => '尚未录制声纹';
+
+  @override
+  String ownerVoiceprintProgress(Object done, Object total) {
+    return '已录 $done/$total 句';
+  }
+
+  @override
+  String get ownerVoiceprintDownloadModel => '下载声纹模型';
+
+  @override
+  String get ownerVoiceprintModelMissing => '本地声纹模型尚未下载。';
+
+  @override
+  String get ownerVoiceprintEnableWake => '启用语音唤醒';
+
+  @override
+  String get ownerVoiceprintEnableWakeSubtitle => '前台和后台都会监听唤醒词，系统会显示常驻通知。';
+
+  @override
+  String get ownerVoiceprintFinish => '完成';
+
+  @override
+  String get ownerVoiceprintSkip => '跳过';
+
+  @override
+  String get voiceprintSettingsTitle => '声纹';
+
+  @override
+  String get voiceprintSettingsRedo => '重新录制';
+
+  @override
+  String get voiceprintSettingsDelete => '删除声纹';
+
+  @override
+  String get wakeWordTitle => '唤醒词';
+
+  @override
+  String get wakeWordDisplayLabel => '显示名称';
+
+  @override
+  String get wakeWordTokensLabel => '拼音 tokens';
+
+  @override
+  String get wakeWordTokensHint => '带声调的空格分隔声母/韵母，例如 x iǎo w ō';
+
+  @override
+  String get wakeWordTokensInvalid => '这些拼音不在模型的词表里。';
+
+  @override
+  String get wakeWordSaved => '唤醒词已保存';
+
+  @override
+  String get wakeWordNotificationTitle => '小蜗已唤醒';
+
+  @override
+  String get wakeWordNotificationBody => '点按开始语音对话。';
 }

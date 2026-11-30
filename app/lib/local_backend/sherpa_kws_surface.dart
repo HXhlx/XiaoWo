@@ -1,15 +1,12 @@
 import 'dart:convert' show utf8;
+import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:omi/backend/preferences.dart';
 import 'package:omi/local_backend/audio_convert.dart';
 import 'package:omi/local_backend/on_device_models.dart';
+import 'package:omi/local_backend/wake_word.dart';
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
-
-/// Wake phrases as sherpa `keywords.txt` lines: `pinyin tokens @display name`.
-/// The tokens are the wenetspeech zipformer model's tone-marked pinyin units.
-const kKwsKeywords = 'x iǎo w ō @小蜗\n'
-    'x iǎo w ō t óng x ué @小蜗同学\n'
-    'k āi sh ǐ sh ōu y īn @开始收音\n';
 
 /// Display names of every phrase in a `keywords.txt`-shaped buffer — the
 /// rows the card page lists as "what it listens for".
@@ -40,8 +37,12 @@ class SherpaKws {
   final String _modelDir;
 
   /// One independent spotting stream. Callers own its lifetime and must
-  /// [SherpaKwsSession.dispose] it.
-  SherpaKwsSession createSession({double threshold = 0.25}) {
+  /// [SherpaKwsSession.dispose] it. The phrase comes from the wake-word
+  /// preference unless [keywordsLine] overrides it (tests, previews).
+  SherpaKwsSession createSession({double threshold = 0.25, String? keywordsLine}) {
+    final prefs = SharedPreferencesUtil();
+    final line = keywordsLine ??
+        buildKwsKeywords(display: prefs.wakeWordDisplay, tokens: prefs.wakeWordTokens);
     final spotter = sherpa.KeywordSpotter(
       sherpa.KeywordSpotterConfig(
         model: sherpa.OnlineModelConfig(
@@ -54,16 +55,30 @@ class SherpaKws {
           numThreads: 1,
           debug: false,
         ),
-        // The wake phrases ship in code, not as a downloaded file: no
-        // keywords.txt to keep in sync with the model. The size is the
-        // native buffer's byte count, i.e. UTF-8, not Dart code units.
-        keywordsBuf: kKwsKeywords,
-        keywordsBufSize: utf8.encode(kKwsKeywords).length,
+        // The configured phrase ships as one keywords.txt line: no downloaded
+        // file to keep in sync with the model. The size is the native buffer's
+        // byte count, i.e. UTF-8, not Dart code units.
+        keywordsBuf: line,
+        keywordsBufSize: utf8.encode(line).length,
         keywordsThreshold: threshold,
       ),
     );
     return SherpaKwsSession._(spotter);
   }
+}
+
+/// Tokens the downloaded KWS model can match, read from its `tokens.txt`.
+/// Null when the model is absent; empty when present but unreadable.
+Future<Set<String>?> kwsModelTokens() async {
+  if (!await isOnDeviceModelDownloaded('local-kws')) return null;
+  final file = File('${await modelsRoot()}/kws/tokens.txt');
+  if (!await file.exists()) return const {};
+  final tokens = <String>{};
+  for (final line in await file.readAsLines()) {
+    final token = line.trim().split(RegExp(r'\s+')).first;
+    if (token.isNotEmpty) tokens.add(token);
+  }
+  return tokens;
 }
 
 class SherpaKwsSession {

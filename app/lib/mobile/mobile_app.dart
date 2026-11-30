@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:omi/services/account_cutover/account_cutover_runtime.dart';
 import 'package:omi/core/app_shell.dart';
 import 'package:flutter/material.dart';
@@ -6,8 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/pages/home/page.dart';
 import 'package:omi/pages/settings/restore_account.dart';
+import 'package:omi/pages/onboarding/permissions/permissions_checker.dart';
+import 'package:omi/pages/onboarding/local/local_fork_onboarding_flow.dart';
 import 'package:omi/pages/onboarding/wrapper.dart';
 import 'package:omi/providers/auth_provider.dart';
 import 'package:omi/services/account_cutover/account_cutover_blocking_gate.dart';
@@ -26,7 +30,10 @@ class MobileApp extends StatefulWidget {
 class _MobileAppState extends State<MobileApp> {
   int _lastPresentedSessionExpiration = 0;
 
-  void _presentSessionExpiration(int generation, AuthSessionExpirationReason? reason) {
+  void _presentSessionExpiration(
+    int generation,
+    AuthSessionExpirationReason? reason,
+  ) {
     if (generation <= _lastPresentedSessionExpiration) return;
     _lastPresentedSessionExpiration = generation;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -47,7 +54,10 @@ class _MobileAppState extends State<MobileApp> {
     return Consumer<AuthenticationProvider>(
       builder: (context, authProvider, child) {
         if (authProvider.requiresReauthentication) {
-          _presentSessionExpiration(authProvider.sessionExpirationGeneration, authProvider.sessionExpirationReason);
+          _presentSessionExpiration(
+            authProvider.sessionExpirationGeneration,
+            authProvider.sessionExpirationReason,
+          );
           return const OnboardingWrapper(forceAuthPage: true);
         }
         if (authProvider.isSignedIn()) {
@@ -55,16 +65,32 @@ class _MobileAppState extends State<MobileApp> {
           // navigator replacements cannot bypass enforcement, and product
           // widgets are not constructed while blocked.
           return AccountDeletionGate(
-            key: ValueKey(authProvider.user?.uid ?? SharedPreferencesUtil().uid),
+            key: ValueKey(
+              authProvider.user?.uid ?? SharedPreferencesUtil().uid,
+            ),
             check: authProvider.checkAccountDeletion,
-            onFinished: () =>
-                Navigator.of(context).pushAndRemoveUntil(omiPageRoute(builder: (_) => const AppShell()), (_) => false),
+            onFinished: () => Navigator.of(context).pushAndRemoveUntil(
+              omiPageRoute(builder: (_) => const AppShell()),
+              (_) => false,
+            ),
             onRestored: () {
               unawaited(AccountCutoverRuntime.instance.refresh());
-              Navigator.of(context).pushAndRemoveUntil(omiPageRoute(builder: (_) => const AppShell()), (_) => false);
+              Navigator.of(context).pushAndRemoveUntil(
+                omiPageRoute(builder: (_) => const AppShell()),
+                (_) => false,
+              );
             },
             productBuilder: (context) => AccountCutoverBlockingGate(
               productBuilder: (context) {
+                if (localFork) {
+                  if (!SharedPreferencesUtil().onboardingCompleted) {
+                    return const LocalForkOnboardingFlow();
+                  }
+                  if (!SharedPreferencesUtil().permissionsCompleted) {
+                    return const _PermissionsGate();
+                  }
+                  return const HomePageWrapper();
+                }
                 // Returning users who haven't yet given consent under the new
                 // model must see the consent screen before any AI processing
                 // begins, even if the server says they completed onboarding
@@ -76,7 +102,8 @@ class _MobileAppState extends State<MobileApp> {
                 // An onboarded account goes straight Home, even on a fresh install: Home asks for
                 // notifications next to the first daily recap and for location at the first
                 // recording, instead of a permissions screen up front.
-                if (SharedPreferencesUtil().onboardingCompleted && !OnboardingWrapper.rerunForTesting) {
+                if (SharedPreferencesUtil().onboardingCompleted &&
+                    !OnboardingWrapper.rerunForTesting) {
                   return const HomePageWrapper();
                 }
                 return const OnboardingWrapper();
