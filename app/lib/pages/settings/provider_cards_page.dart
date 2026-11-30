@@ -6,6 +6,7 @@ import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/local_backend/sherpa_kws_surface.dart';
 import 'package:omi/pages/settings/transcription/transcription_fields.dart';
 import 'package:omi/pages/settings/wake_word_editor.dart';
+import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
@@ -150,7 +151,9 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
         _flags = flags;
         _kwsEnabled = kwsEnabled;
         _kwsModelTokens = kwsTokens;
-        _modelReady..clear()..addAll(ready);
+        _modelReady
+          ..clear()
+          ..addAll(ready);
         _loading = false;
       });
     } catch (e) {
@@ -499,45 +502,46 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
   /// also edits the wake phrase.
   List<Widget> _cardSwitchRows(String id) => switch (id) {
         'local-denoise' => [
-          _switchRow(
-            key: 'provider_flag_audio_denoise',
-            label: context.l10n.providerDenoiseToggle,
-            value: _flags['audio_denoise'] ?? false,
-            onChanged: (v) async {
-              try {
-                final flags = await _api.setFlag('audio_denoise', v);
-                if (mounted) setState(() => _flags = flags);
-              } catch (_) {
-                if (mounted) OmiFeedback.error(context, context.l10n.providerSaveFailed);
-              }
-            },
-          ),
-        ],
+            _switchRow(
+              key: 'provider_flag_audio_denoise',
+              label: context.l10n.providerDenoiseToggle,
+              value: _flags['audio_denoise'] ?? false,
+              onChanged: (v) async {
+                try {
+                  final flags = await _api.setFlag('audio_denoise', v);
+                  if (mounted) setState(() => _flags = flags);
+                } catch (_) {
+                  if (mounted) OmiFeedback.error(context, context.l10n.providerSaveFailed);
+                }
+              },
+            ),
+          ],
         'local-kws' => [
-          _switchRow(
-            key: 'provider_flag_kws',
-            label: context.l10n.providerKwsToggle,
-            subtitle: SharedPreferencesUtil().wakeWordDisplay,
-            value: _kwsEnabled,
-            onChanged: (v) async {
-              setState(() => _kwsEnabled = v);
-              await SharedPreferencesUtil().setKwsEnabled(v);
-            },
-          ),
-          WakeWordEditor(
-            display: SharedPreferencesUtil().wakeWordDisplay,
-            tokens: SharedPreferencesUtil().wakeWordTokens,
-            modelTokens: _kwsModelTokens,
-            onSave: (display, tokens) async {
-              await SharedPreferencesUtil().setWakeWordDisplay(display);
-              await SharedPreferencesUtil().setWakeWordTokens(tokens);
-              if (mounted) OmiFeedback.confirm(context, context.l10n.wakeWordSaved);
-            },
-            onError: (message) {
-              if (mounted) OmiFeedback.error(context, message);
-            },
-          ),
-        ],
+            _switchRow(
+              key: 'provider_flag_kws',
+              label: context.l10n.providerKwsToggle,
+              subtitle: SharedPreferencesUtil().wakeWordDisplay,
+              value: _kwsEnabled,
+              onChanged: (v) async {
+                setState(() => _kwsEnabled = v);
+                await SharedPreferencesUtil().setKwsEnabled(v);
+                await WakeWordListener.instance.refresh();
+              },
+            ),
+            WakeWordEditor(
+              display: SharedPreferencesUtil().wakeWordDisplay,
+              tokens: SharedPreferencesUtil().wakeWordTokens,
+              modelTokens: _kwsModelTokens,
+              onSave: (display, tokens) async {
+                await SharedPreferencesUtil().setWakeWordDisplay(display);
+                await SharedPreferencesUtil().setWakeWordTokens(tokens);
+                if (mounted) OmiFeedback.confirm(context, context.l10n.wakeWordSaved);
+              },
+              onError: (message) {
+                if (mounted) OmiFeedback.error(context, message);
+              },
+            ),
+          ],
         _ => const [],
       };
 
