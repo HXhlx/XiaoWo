@@ -17,6 +17,7 @@ import 'package:omi/services/onboarding_sync_runtime.dart';
 import 'package:omi/backend/http/api/users.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/env/environment_profile.dart';
 import 'package:omi/flavors.dart';
 import 'package:omi/services/auth/auth_token_result.dart';
@@ -1033,6 +1034,10 @@ class AuthService {
   }
 
   Future<void> _restoreOnboardingState() async {
+    // LOCAL ADAPT: the local build owns its onboarding state; the embedded
+    // backend reports the account-completed stub, which would skip the local
+    // three-page flow on every fresh install.
+    if (localFork) return;
     try {
       OnboardingSyncRuntime.wake();
       final session = captureSessionSnapshot();
