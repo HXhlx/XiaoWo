@@ -15630,4 +15630,10 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Helimüra summutamine';
+
+  @override
+  String get providerKwsToggle => 'Äratussõna tuvastamine';
 }

@@ -116,10 +116,20 @@ class ProviderRouter {
   /// `local-stt` (whisper fallback), `local-whisper`, `local-sensevoice`.
   /// An absent id (or an empty map, the standalone harness) keeps that card
   /// on its HTTP worker port.
-  ProviderRouter(this._db, {Map<String, SttSurface>? localStt, this.localTts, this.localEmbed})
-    : _keys = ProviderKeyStore(_db),
-      localStt = localStt ?? const {},
-      _settings = ProviderSettings.decode(_db.getSetting(_settingsKey));
+  ProviderRouter(
+    this._db, {
+    Map<String, SttSurface>? localStt,
+    Map<String, LlmSurface>? localLlm,
+    Map<String, TtsSurface>? localTts,
+    this.localDiar,
+    this.localDenoise,
+    this.localEmbed,
+    this.onFallback,
+  })  : _keys = ProviderKeyStore(_db),
+        localStt = localStt ?? const {},
+        localLlm = localLlm ?? const {},
+        localTts = localTts ?? const {},
+        _settings = ProviderSettings.decode(_db.getSetting(_settingsKey));
 
   static const String _settingsKey = 'provider_settings';
 
@@ -127,17 +137,65 @@ class ProviderRouter {
   final ProviderKeyStore _keys;
 
   /// Channel id -> in-process STT surface. STT needs per-card engines
-  /// (whisper vs sensevoice); TTS is one engine, so it stays a single surface.
+  /// (whisper vs sensevoice).
   final Map<String, SttSurface> localStt;
 
-  /// In-process on-device TTS for the `local-tts` card. Null (the standalone
-  /// harness) keeps the card on its HTTP worker port.
-  final TtsSurface? localTts;
+  /// Channel id -> in-process LLM surface (`local-llm` on phones). An absent
+  /// id keeps that card unusable (the chain skips it).
+  final Map<String, LlmSurface> localLlm;
+
+  /// Channel id -> in-process TTS surface: `local-tts` (system engine),
+  /// `local-tts-sherpa` (neural). An absent id keeps that card on its HTTP
+  /// worker port (the standalone harness).
+  final Map<String, TtsSurface> localTts;
+
+  /// In-process speaker diarization for the `local-diar` card. Null keeps
+  /// `/v4/listen` from storing capture audio at all.
+  final DiarSurface? localDiar;
+
+  /// In-process streaming denoiser for the `local-denoise` card. Applied by
+  /// `/v4/listen` only while [audioDenoise] is on.
+  final DenoiseSurface? localDenoise;
 
   /// In-process on-device embedding for the `local-embed` card (memory
   /// vector search). Null keeps the zero-vector stub replies.
   final EmbedSurface? localEmbed;
+
+  /// Optional observer for LLM chain fallbacks (from-channel, to-channel,
+  /// error) — the host wires one line of logging.
+  final void Function(String from, String to, Object error)? onFallback;
   ProviderSettings _settings;
+
+  /// Per-channel LLM timeout, from the `llm_timeout_ms` settings row.
+  /// Null (unset or invalid) = no timeout; the chain waits on the upstream.
+  Duration? get llmTimeout {
+    final raw = _db.getSetting('llm_timeout_ms');
+    final ms = raw == null ? null : int.tryParse(raw);
+    return (ms == null || ms <= 0) ? null : Duration(milliseconds: ms);
+  }
+
+  /// `audio_denoise` switch (default off) — shown on the `local-denoise` card.
+  bool get audioDenoise => _db.getSetting('audio_denoise') == 'on';
+
+  void setAudioDenoise(bool on) {
+    if (on) {
+      _db.setSetting('audio_denoise', 'on');
+    } else {
+      _db.db.execute('DELETE FROM settings WHERE key = ?', ['audio_denoise']);
+    }
+  }
+
+  /// Switches the card page reads and writes (`GET/PUT /v1/provider/flags`).
+  Map<String, bool> flags() => {'audio_denoise': audioDenoise};
+
+  /// `/v4/listen` keeps capture audio only when the `local-diar` card has
+  /// its model and a surface was injected — otherwise nothing is stored.
+  bool get diarizationActive => localDiar != null && _keys.activated('local-diar');
+
+  /// `/v4/listen` denoises the stream only while the switch is on, a
+  /// surface was injected and the `local-denoise` card has its model.
+  bool get denoiseActive =>
+      audioDenoise && localDenoise != null && _keys.activated('local-denoise');
 
   ProviderSettings get settings => _settings;
   ProviderKeyStore get keys => _keys;
@@ -240,23 +298,73 @@ class _RoutingLlm implements LlmSurface {
   _RoutingLlm(this._router);
   final ProviderRouter _router;
 
+  /// On-device cards serve in-process when the host injected a surface for
+  /// that channel id; otherwise the chain skips the card (no HTTP base).
+  LlmSurface? _surfaceFor(ResolvedChannel c) => _router.localLlm[c.id];
+
+  String? _model(ResolvedChannel c, String? model) =>
+      model ?? (c.model.isEmpty ? null : c.model);
+
+  Future<LlmReply> _completeOn(
+    ResolvedChannel c,
+    List<Map<String, String>> messages, {
+    required String? model,
+    required double? temperature,
+    required Duration? timeout,
+  }) async {
+    final surface = _surfaceFor(c);
+    if (surface != null) {
+      final call = surface.complete(messages, model: model, temperature: temperature);
+      return timeout == null ? await call : await call.timeout(timeout);
+    }
+    final client = _llmClientFor(c);
+    try {
+      final call = client.complete(messages, model: model, temperature: temperature);
+      return timeout == null ? await call : await call.timeout(timeout);
+    } finally {
+      client.close();
+    }
+  }
+
+  Stream<String> _streamOn(
+    ResolvedChannel c,
+    List<Map<String, String>> messages, {
+    required String? model,
+    required double? temperature,
+  }) async* {
+    final surface = _surfaceFor(c);
+    if (surface != null) {
+      yield* surface.stream(messages, model: model, temperature: temperature);
+      return;
+    }
+    final client = _llmClientFor(c);
+    try {
+      yield* client.stream(messages, model: model, temperature: temperature);
+    } finally {
+      // Runs on completion, error propagation and stream cancellation —
+      // mirroring the complete() finally.
+      client.close();
+    }
+  }
+
   @override
   Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
     Object? lastErr;
-    for (final c in _router.resolve(ProviderCapability.llm)) {
+    final chain = _router.resolve(ProviderCapability.llm);
+    final timeout = _router.llmTimeout;
+    for (var i = 0; i < chain.length; i++) {
+      final c = chain[i];
       try {
-        final client = _llmClientFor(c);
-        try {
-          return await client.complete(
-            messages,
-            model: model ?? (c.model.isEmpty ? null : c.model),
-            temperature: temperature,
-          );
-        } finally {
-          client.close();
-        }
+        return await _completeOn(
+          c,
+          messages,
+          model: _model(c, model),
+          temperature: temperature,
+          timeout: timeout,
+        );
       } catch (e) {
         lastErr = e;
+        _noteFallback(chain, i, e);
       }
     }
     throw LlmException('no usable LLM channel: $lastErr');
@@ -265,24 +373,41 @@ class _RoutingLlm implements LlmSurface {
   @override
   Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) async* {
     Object? lastErr;
-    for (final c in _router.resolve(ProviderCapability.llm)) {
-      final client = _llmClientFor(c);
+    final chain = _router.resolve(ProviderCapability.llm);
+    final timeout = _router.llmTimeout;
+    for (var i = 0; i < chain.length; i++) {
+      final c = chain[i];
+      var yielded = false;
       try {
-        await for (final delta in client.stream(
-          messages,
-          model: model ?? (c.model.isEmpty ? null : c.model),
-          temperature: temperature,
-        )) {
+        var events = _streamOn(c, messages, model: _model(c, model), temperature: temperature);
+        if (timeout != null) {
+          events = events.timeout(
+            timeout,
+            onTimeout: (sink) => sink.addError(
+              LlmException('${c.id}: llm stream idle > ${timeout.inMilliseconds}ms'),
+            ),
+          );
+        }
+        await for (final delta in events) {
+          yielded = true;
           yield delta;
         }
-        client.close();
         return;
       } catch (e) {
+        // Bytes already delivered must never replay on another channel —
+        // the consumer saw half an answer; switching would duplicate it.
+        if (yielded) rethrow;
         lastErr = e;
-        client.close();
+        _noteFallback(chain, i, e);
       }
     }
     throw LlmException('no usable LLM channel: $lastErr');
+  }
+
+  void _noteFallback(List<ResolvedChannel> chain, int index, Object error) {
+    if (index + 1 >= chain.length) return;
+    final cb = _router.onFallback;
+    if (cb != null) cb(chain[index].id, chain[index + 1].id, error);
   }
 }
 
@@ -344,18 +469,21 @@ class _RoutingTts implements TtsSurface {
   _RoutingTts(this._router);
   final ProviderRouter _router;
 
-  /// The `local-tts` card serves in-process when the host injected an
-  /// on-device surface.
-  bool _onDevice(ResolvedChannel c) => c.id == 'local-tts' && _router.localTts != null;
+  /// On-device cards serve in-process when the host injected a surface for
+  /// that channel id; otherwise the card keeps its HTTP worker port.
+  TtsSurface? _surfaceFor(ResolvedChannel c) => _router.localTts[c.id];
 
   @override
   Future<Uint8List> synthesize(TtsRequest req) async {
     Object? lastErr;
     for (final c in _router.resolve(ProviderCapability.tts)) {
       try {
-        if (_onDevice(c)) {
-          // No voiceId: the on-device surface picks the system default voice.
-          return await _router.localTts!.synthesize(TtsRequest(req.text));
+        final surface = _surfaceFor(c);
+        if (surface != null) {
+          // voiceId is passed through so a neural surface can read a speaker
+          // id from it; the system engine ignores it and picks its default.
+          final voice = req.voiceId ?? (c.voice.isEmpty ? null : c.voice);
+          return await surface.synthesize(TtsRequest(req.text, voiceId: voice));
         }
         final client = _ttsClientFor(c);
         try {

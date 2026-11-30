@@ -15637,4 +15637,10 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Potlačení šumu zvuku';
+
+  @override
+  String get providerKwsToggle => 'Rozpoznání budícího slova';
 }

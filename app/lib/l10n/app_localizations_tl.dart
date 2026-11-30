@@ -15760,4 +15760,10 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Pagbabawas ng ingay ng audio';
+
+  @override
+  String get providerKwsToggle => 'Pagtuklas ng wake word';
 }

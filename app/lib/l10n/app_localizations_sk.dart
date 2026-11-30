@@ -15633,4 +15633,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Potlačenie šumu zvuku';
+
+  @override
+  String get providerKwsToggle => 'Rozpoznanie budiaceho slova';
 }

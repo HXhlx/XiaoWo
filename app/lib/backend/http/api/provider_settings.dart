@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:omi/env/env.dart';
@@ -158,12 +159,7 @@ class ProviderSettings {
     );
   }
 
-  ProviderAccount? account(String id) {
-    for (final a in accounts) {
-      if (a.id == id) return a;
-    }
-    return null;
-  }
+  ProviderAccount? account(String id) => accounts.where((a) => a.id == id).firstOrNull;
 
   Map<String, dynamic> toJson() => {
         'version': version,
@@ -248,6 +244,23 @@ class ProviderApi {
     if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
     final row = jsonDecode(res.body) as Map<String, dynamic>;
     return row['activated'] as bool? ?? false;
+  }
+
+  /// Card switches (`GET /v1/provider/flags`): the booleans a card toggles
+  /// that are neither routes nor keys. Today: `audio_denoise`.
+  Future<Map<String, bool>> getFlags() async {
+    final res = await _call('GET', 'v1/provider/flags');
+    if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
+    final row = jsonDecode(res.body) as Map<String, dynamic>;
+    return {for (final e in row.entries) if (e.value is bool) e.key: e.value as bool};
+  }
+
+  /// Flips one switch and returns the resulting flags.
+  Future<Map<String, bool>> setFlag(String name, bool value) async {
+    final res = await _call('PUT', 'v1/provider/flags', jsonEncode({name: value}));
+    if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
+    final row = jsonDecode(res.body) as Map<String, dynamic>;
+    return {for (final e in row.entries) if (e.value is bool) e.key: e.value as bool};
   }
 
   /// Candidate models for a card capability, newest first.

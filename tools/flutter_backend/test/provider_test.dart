@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_backend/src/db.dart';
 import 'package:flutter_backend/src/embed_client.dart';
+import 'package:flutter_backend/src/llm_client.dart';
 import 'package:flutter_backend/src/provider_catalog.dart';
 import 'package:flutter_backend/src/provider_router.dart';
 import 'package:flutter_backend/src/provider_settings.dart';
@@ -70,7 +71,9 @@ void main() {
       final s = ProviderSettings.defaults();
       expect(s.routing.asr.primary, 'local-stt');
       expect(s.routing.tts.primary, 'local-tts');
-      expect(s.routing.llm.primary, isEmpty);
+      // local-llm is the primary: it stays unactivated (and gets skipped)
+      // until the model downloads, so chat behaves cloud-only until then.
+      expect(s.routing.llm.primary, 'local-llm');
       expect(s.routing.realtime.primary, isEmpty);
       // Domestic providers sit ahead of everything else in the fallback
       // chains: a key-less card is skipped, the first key the user fills
@@ -107,7 +110,7 @@ void main() {
 
     test('unknown version falls back to defaults', () {
       final back = ProviderSettings.decode('{"version": 99, "accounts": []}');
-      expect(back.routing.llm.primary, isEmpty);
+      expect(back.routing.llm.primary, 'local-llm');
     });
   });
 
@@ -124,7 +127,8 @@ void main() {
     tearDown(() => db.close());
 
     test('fresh install activates exactly the key-free channels', () {
-      // No on-device LLM: chat stays cloud-only until a key is added.
+      // local-llm needs its model downloaded first: chat stays cloud-only
+      // until a key is added or the model lands.
       expect(router.activatedFor(ProviderCapability.llm), isEmpty);
       expect(router.activatedFor(ProviderCapability.vision), isEmpty);
       expect(router.activatedFor(ProviderCapability.asr), ['local-stt']);
@@ -195,8 +199,7 @@ void main() {
       final r = await call('GET', '/v1/provider/catalog');
       expect(r['status'], 200);
       final ids = (r['body']['channels'] as List).map((c) => c['id']).toList();
-      expect(ids, containsAll(['local-stt', 'local-sensevoice', 'local-tts']));
-      expect(ids, isNot(contains('local-llm')), reason: 'no on-device LLM card');
+      expect(ids, containsAll(['local-stt', 'local-sensevoice', 'local-tts', 'local-llm']));
     });
 
     test('settings PUT round-trips and GET reflects it', () async {
@@ -232,7 +235,9 @@ void main() {
     test('active lists only activated channels per capability', () async {
       final r = await call('GET', '/v1/provider/active?capability=llm');
       expect(r['status'], 200);
-      expect(r['body']['llm'], isEmpty, reason: 'no on-device LLM; cloud needs a key');
+      // local-llm still has no model row on a fresh install; cloud needs a
+      // key. Nothing activated.
+      expect(r['body']['llm'], isEmpty);
     });
 
     test('setting a key activates the channel without echoing it back', () async {
@@ -320,15 +325,170 @@ void main() {
     });
 
     test('local-tts card routes to the injected in-process surface, not HTTP', () async {
-      final router = ProviderRouter(db, localTts: _FakeTts());
+      final router = ProviderRouter(db, localTts: {'local-tts': _FakeTts()});
       final audio = await router.ttsSurface().synthesize(TtsRequest('你好'));
       expect(audio, Uint8List.fromList([9, 9, 9]));
+    });
+
+    test('per-card TTS surfaces: the melo card gets its own engine and voiceId', () async {
+      final router = ProviderRouter(db, localTts: {
+        'local-tts': _FakeTts(),
+        'local-tts-sherpa': _FakeTts(bytes: [7, 7]),
+      });
+      router.keys.setModelState('local-tts-sherpa', model: 'vits-melo-tts-zh_en-int8', sizeBytes: 1);
+      router.save(router.settings.copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts-sherpa'),
+          realtime: RouteChain(),
+          llm: RouteChain(),
+        ),
+      ));
+      final audio = await router.ttsSurface().synthesize(TtsRequest('你好', voiceId: '2'));
+      // The caller's voice id reaches the neural surface (speaker id).
+      expect(audio, Uint8List.fromList([7, 7]));
+      expect(_FakeTts.lastSeen?.voiceId, '2');
+    });
+
+    test('a TTS card without an injected surface falls through to the next channel', () async {
+      // Only the system engine is injected; the melo card is "active" but
+      // has no surface, so the chain moves on to it.
+      final router = ProviderRouter(db, localTts: {'local-tts': _FakeTts()});
+      router.keys.setModelState('local-tts-sherpa', model: 'vits-melo-tts-zh_en-int8', sizeBytes: 1);
+      router.save(router.settings.copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts-sherpa', fallbacks: ['local-tts']),
+          realtime: RouteChain(),
+          llm: RouteChain(),
+        ),
+      ));
+      final audio = await router.ttsSurface().synthesize(TtsRequest('你好'));
+      expect(audio, Uint8List.fromList([9, 9, 9]));
+    });
+
+    test('local-llm routes to the injected in-process surface', () async {
+      final seen = <String>[];
+      final router = ProviderRouter(db, localLlm: {'local-llm': _FakeLlm(onText: seen.add)});
+      router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 435159680);
+      router.save(router.settings.copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts'),
+          realtime: RouteChain(),
+          llm: RouteChain(primary: 'local-llm'),
+        ),
+      ));
+      final reply = await router.llmSurface().complete([
+        {'role': 'user', 'content': '你好'}
+      ]);
+      expect(reply.content, 'fake llm reply');
+      expect(seen, ['你好']);
+
+      final deltas = await router.llmSurface().stream([
+        {'role': 'user', 'content': '讲个故事'}
+      ]).toList();
+      expect(deltas.join(), '半答');
+    });
+
+    test('llm stream: error before first token falls back to the next channel', () async {
+      final fallbacks = <String>[];
+      final flaky = _FakeLlm(beforeFirstError: LlmException('primary exploded'));
+      final ok = _FakeLlm();
+      final router = ProviderRouter(
+        db,
+        localLlm: {'local-llm': flaky, 'custom': ok},
+        onFallback: (from, to, error) => fallbacks.add('$from->$to:$error'),
+      );
+      router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
+      router.keys.setKey('custom', 'sk-test');
+      router.save(router.settings
+          .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
+          .copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts'),
+          realtime: RouteChain(),
+          llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
+        ),
+      ));
+      final deltas = await router.llmSurface().stream([
+        {'role': 'user', 'content': 'hi'}
+      ]).toList();
+      expect(deltas.join(), '半答');
+      expect(flaky.streamCalls, 1);
+      expect(ok.streamCalls, 1, reason: 'chain moved to the fallback channel');
+      expect(fallbacks.single, startsWith('local-llm->custom:'));
+    });
+
+    test('llm stream: error after first token never replays on another channel', () async {
+      final flaky = _FakeLlm(afterFirstError: LlmException('died mid-stream'));
+      final ok = _FakeLlm();
+      final router = ProviderRouter(
+        db,
+        localLlm: {'local-llm': flaky, 'custom': ok},
+      );
+      router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
+      router.keys.setKey('custom', 'sk-test');
+      router.save(router.settings
+          .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
+          .copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts'),
+          realtime: RouteChain(),
+          llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
+        ),
+      ));
+      final received = <String>[];
+      try {
+        await for (final delta in router.llmSurface().stream([
+          {'role': 'user', 'content': 'hi'}
+        ])) {
+          received.add(delta);
+        }
+        fail('expected the stream to error after the first token');
+      } on LlmException {
+        // The mid-stream failure propagated instead of silently truncating.
+      }
+      // '半' was delivered, then the failure propagated — no duplicate
+      // generation on the fallback channel.
+      expect(received, ['半']);
+      expect(ok.streamCalls, 0, reason: 'no replay on the next channel');
+    });
+
+    test('llm timeout moves the chain to the next channel', () async {
+      db.setSetting('llm_timeout_ms', '20');
+      final slow = _FakeLlm(delay: const Duration(seconds: 2));
+      final ok = _FakeLlm();
+      final router = ProviderRouter(
+        db,
+        localLlm: {'local-llm': slow, 'custom': ok},
+      );
+      router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
+      router.keys.setKey('custom', 'sk-test');
+      router.save(router.settings
+          .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
+          .copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts'),
+          realtime: RouteChain(),
+          llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
+        ),
+      ));
+      final reply = await router.llmSurface().complete([
+        {'role': 'user', 'content': 'hi'}
+      ]);
+      expect(reply.content, 'fake llm reply');
+      expect(ok.completeCalls, 1, reason: 'slow primary timed out, chain moved on');
     });
 
     test('without injected surfaces the cards keep the HTTP chain', () {
       final router = ProviderRouter(db);
       expect(router.localStt, isEmpty);
-      expect(router.localTts, isNull);
+      expect(router.localLlm, isEmpty);
+      expect(router.localTts, isEmpty);
       // Resolution itself is unchanged: the local cards still come first.
       expect(router.resolve(ProviderCapability.asr).first.id, 'local-stt');
       expect(router.resolve(ProviderCapability.tts).first.id, 'local-tts');
@@ -355,12 +515,58 @@ class _FakeStt implements SttSurface {
 }
 
 class _FakeTts implements TtsSurface {
+  _FakeTts({this.bytes = const [9, 9, 9]});
+
+  final List<int> bytes;
+
+  /// Last request any fake received (per-card routing assertions).
+  static TtsRequest? lastSeen;
+
   @override
-  Future<Uint8List> synthesize(TtsRequest req) async => Uint8List.fromList([9, 9, 9]);
+  Future<Uint8List> synthesize(TtsRequest req) async {
+    lastSeen = req;
+    return Uint8List.fromList(bytes);
+  }
 }
 
 class _FakeEmbed implements EmbedSurface {
   @override
   Future<List<List<double>>> embed(List<String> texts) async =>
       [for (final _ in texts) [1.0, 2.0]];
+}
+
+class _FakeLlm implements LlmSurface {
+  _FakeLlm({
+    this.beforeFirstError,
+    this.afterFirstError,
+    this.delay,
+    this.onText,
+  });
+
+  final Object? beforeFirstError;
+  final Object? afterFirstError;
+  final Duration? delay;
+  final void Function(String prompt)? onText;
+
+  int completeCalls = 0;
+  int streamCalls = 0;
+
+  @override
+  Future<LlmReply> complete(List<Map<String, String>> messages,
+      {String? model, double? temperature}) async {
+    completeCalls++;
+    onText?.call(messages.where((m) => m['role'] == 'user').first['content'] ?? '');
+    if (delay != null) await Future<void>.delayed(delay!);
+    return LlmReply(content: 'fake llm reply', model: model);
+  }
+
+  @override
+  Stream<String> stream(List<Map<String, String>> messages,
+      {String? model, double? temperature}) async* {
+    streamCalls++;
+    if (beforeFirstError != null) throw beforeFirstError!;
+    yield '半';
+    if (afterFirstError != null) throw afterFirstError!;
+    yield '答';
+  }
 }

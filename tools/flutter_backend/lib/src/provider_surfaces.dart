@@ -30,3 +30,38 @@ abstract class TtsSurface {
 abstract class EmbedSurface {
   Future<List<List<double>>> embed(List<String> texts);
 }
+
+/// One speaker-labelled time span from diarization. Times are seconds from
+/// the start of the analysed audio; [speaker] is a cluster index (0, 1, ...),
+/// not an identity.
+class DiarSpan {
+  const DiarSpan({required this.start, required this.end, required this.speaker});
+
+  final double start;
+  final double end;
+  final int speaker;
+}
+
+/// Offline speaker diarization over a complete capture (PCM16, mono). The
+/// `local-diar` card serves this in-process; callers own the audio and only
+/// ask for spans — nothing is persisted here.
+abstract class DiarSurface {
+  Future<List<DiarSpan>> diarize(Uint8List pcm16, {int sampleRate = 16000});
+}
+
+/// Streaming speech denoiser for the `local-denoise` card. One session per
+/// live capture; [create] is synchronous so a stream batch stays synchronous
+/// up to its transcription call — an async gap there let end-of-capture
+/// cleanup run before a late batch had stored its audio.
+abstract class DenoiseSurface {
+  DenoiseSession create();
+}
+
+/// Stateful denoiser for one capture. Chunks go in and out in order.
+abstract class DenoiseSession {
+  /// Denoises one PCM16 mono chunk. On any failure it returns [pcm16]
+  /// unchanged — denoising is an enhancement, never a gate.
+  Uint8List process(Uint8List pcm16, {int sampleRate = 16000});
+
+  void free();
+}

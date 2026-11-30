@@ -15628,4 +15628,10 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Lydstøjreduktion';
+
+  @override
+  String get providerKwsToggle => 'Registrering af vækkeord';
 }

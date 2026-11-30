@@ -15562,4 +15562,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'ลดสัญญาณรบกวนเสียง';
+
+  @override
+  String get providerKwsToggle => 'การตรวจจับคำปลุก';
 }

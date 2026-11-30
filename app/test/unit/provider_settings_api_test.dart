@@ -110,4 +110,22 @@ void main() {
     });
     expect(await api.discover('siliconflow', 'asr'), ['XingChenASR-V3.2-Ultra', 'XingChenASR-V3.0']);
   });
+
+  test('model report activates the card and removal deactivates it', () async {
+    final api = apiWith({
+      'PUT v1/provider/model': {'status': 'ok', 'activated': true},
+      'DELETE v1/provider/model': {'status': 'ok', 'activated': false},
+    });
+    expect(await api.reportModelDownloaded('local-tts-sherpa', 60568022), isTrue);
+    expect(await api.reportModelRemoved('local-tts-sherpa'), isFalse);
+  });
+
+  test('flags round-trip: the audio_denoise switch', () async {
+    final api = apiWith({
+      'GET v1/provider/flags': {'audio_denoise': false},
+      'PUT v1/provider/flags': {'audio_denoise': true},
+    });
+    expect(await api.getFlags(), {'audio_denoise': false});
+    expect(await api.setFlag('audio_denoise', true), {'audio_denoise': true});
+  });
 }

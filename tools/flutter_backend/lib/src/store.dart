@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'conversation.dart';
 import 'db.dart';
@@ -45,6 +46,23 @@ class ConversationStore {
         'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker) '
         'VALUES (?, ?, ?, ?, ?)',
         [conversationId, s.text, s.start, s.end, s.speaker],
+      );
+    }
+  }
+
+  /// Rewrites `transcript_segments.speaker` for [conversationId] from a
+  /// list aligned with [segments] (start order). Shorter lists label the
+  /// leading segments only; no schema change — the column already exists.
+  void applySpeakerLabels(String conversationId, List<String> speakers) {
+    final rows = _db.db.select(
+      'SELECT id FROM transcript_segments WHERE conversation_id = ? ORDER BY start ASC',
+      [conversationId],
+    );
+    final n = rows.length < speakers.length ? rows.length : speakers.length;
+    for (var i = 0; i < n; i++) {
+      _db.db.execute(
+        'UPDATE transcript_segments SET speaker = ? WHERE id = ?',
+        [speakers[i], rows[i]['id']],
       );
     }
   }
@@ -118,9 +136,62 @@ class ConversationStore {
   void delete(String id, {bool cascade = false}) {
     _db.db.execute('DELETE FROM conversations WHERE id = ?', [id]);
     _db.db.execute('DELETE FROM transcript_segments WHERE conversation_id = ?', [id]);
+    _db.db.execute('DELETE FROM conversation_audio WHERE conversation_id = ?', [id]);
     if (cascade) {
       _db.db.execute('DELETE FROM action_items WHERE conversation_id = ?', [id]);
     }
+  }
+
+  // ---- conversation audio (diarization scratch) ----
+
+  /// Appends one PCM16 chunk of a live capture. Rows accumulate in arrival
+  /// order; [conversationAudio] concatenates them by `id`.
+  void appendConversationAudio(String conversationId, Uint8List pcm, {int sampleRate = 16000}) {
+    _db.db.execute(
+      'INSERT INTO conversation_audio (conversation_id, pcm, sample_rate, created_at) '
+      'VALUES (?, ?, ?, ?)',
+      [conversationId, pcm, sampleRate, DateTime.now().toIso8601String()],
+    );
+  }
+
+  /// The whole capture stored for [conversationId], or null when no audio
+  /// was kept (diarization off, desktop `from-segments`, already finalized).
+  ({Uint8List pcm, int sampleRate})? conversationAudio(String conversationId) {
+    final rows = _db.db.select(
+      'SELECT pcm, sample_rate FROM conversation_audio WHERE conversation_id = ? ORDER BY id ASC',
+      [conversationId],
+    );
+    if (rows.isEmpty) return null;
+    final builder = BytesBuilder(copy: false);
+    var sampleRate = 16000;
+    for (final r in rows) {
+      builder.add(r['pcm'] as Uint8List);
+      sampleRate = r['sample_rate'] as int? ?? sampleRate;
+    }
+    return (pcm: builder.takeBytes(), sampleRate: sampleRate);
+  }
+
+  /// Moves the kept audio when the client id arrives after audio already
+  /// landed under the server-minted placeholder.
+  void rekeyConversationAudio(String from, String to) {
+    if (from == to) return;
+    _db.db.execute(
+      'UPDATE conversation_audio SET conversation_id = ? WHERE conversation_id = ?',
+      [to, from],
+    );
+  }
+
+  void clearConversationAudio(String conversationId) => _db.db.execute(
+        'DELETE FROM conversation_audio WHERE conversation_id = ?',
+        [conversationId],
+      );
+
+  /// Drops audio kept for captures that were never finalized. Returns the
+  /// number of rows removed.
+  int sweepConversationAudio(Duration maxAge) {
+    final cutoff = DateTime.now().subtract(maxAge).toIso8601String();
+    _db.db.execute('DELETE FROM conversation_audio WHERE created_at < ?', [cutoff]);
+    return _db.db.updatedRows;
   }
 
   /// Serialise a conversation with its transcript for API responses.

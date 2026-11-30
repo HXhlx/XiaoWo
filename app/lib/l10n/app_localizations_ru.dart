@@ -15687,4 +15687,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Шумоподавление звука';
+
+  @override
+  String get providerKwsToggle => 'Распознавание слова активации';
 }

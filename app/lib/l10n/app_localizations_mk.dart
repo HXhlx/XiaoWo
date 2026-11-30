@@ -15702,4 +15702,10 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Намалување на шумот на звукот';
+
+  @override
+  String get providerKwsToggle => 'Препознавање збор за будење';
 }

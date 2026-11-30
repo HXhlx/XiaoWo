@@ -15649,4 +15649,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'آڈیو شور کم کرنا';
+
+  @override
+  String get providerKwsToggle => 'ویک لفظ کی نشاندہی';
 }
