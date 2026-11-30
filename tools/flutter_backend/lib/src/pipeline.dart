@@ -176,7 +176,7 @@ class ConversationPipeline {
     try {
       final decoded = jsonDecode(raw.substring(start, end + 1));
       if (decoded is! List) return const [];
-      return decoded.map((e) => e.toString()).toList();
+      return decoded.whereType<String>().toList();
     } catch (_) {
       return const [];
     }

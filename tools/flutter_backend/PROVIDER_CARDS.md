@@ -106,8 +106,8 @@ One route per service, each a primary card plus ordered fallbacks
 settings page edits them and only lists activated cards for that service.
 
 A fresh install routes speech to text → `local-stt`, text to speech → `local-tts`,
-language model → `local-llm`. That is the previous single-channel behaviour, now
-visible and editable instead of hardcoded.
+and language model → the first activated cloud card in the fallback chain. The on-device `local-llm`
+card stays available but opt-in for offline or private use.
 
 Resolution (`provider_router.dart` → `ProviderRouter.resolve`) walks the chain,
 skips a card that no longer supports the service or lost its key, and hands the
