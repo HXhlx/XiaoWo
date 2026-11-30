@@ -18,6 +18,8 @@ import 'package:omi/utils/logger.dart';
 class ServiceManager {
   late IMicRecorderService _mic;
   late IMicRecorderService _phoneMic;
+  late IMicRecorderService _wakeMic;
+  late MicArbiter _micArbiter;
   late DeviceService _device;
   late ISocketService _socket;
   late IWalService _wal;
@@ -26,6 +28,7 @@ class ServiceManager {
   static ServiceManager _create() {
     ServiceManager sm = ServiceManager();
     final micArbiter = MicArbiter();
+    sm._micArbiter = micArbiter;
     sm._mic = ArbitratedMic(
       inner: MicRecorderBackgroundService(runner: BackgroundService()),
       arbiter: micArbiter,
@@ -38,13 +41,16 @@ class ServiceManager {
     // iOS lengthens the healthy-state watchdog poll (5s, deadline-capped).
     // Android keeps the 1s poll; its native heartbeat also does mode checks
     // that this flag must not slow down.
-    sm._phoneMic = (Platform.isIOS || Platform.isAndroid)
-        ? ArbitratedMic(
-            inner: NativeMicRecorderService(paceHealthyChecks: Platform.isIOS),
-            arbiter: micArbiter,
-            owner: 'conversation',
-          )
-        : sm._mic;
+    if (Platform.isIOS || Platform.isAndroid) {
+      final native = NativeMicRecorderService(paceHealthyChecks: Platform.isIOS);
+      sm._phoneMic = ArbitratedMic(inner: native, arbiter: micArbiter, owner: 'conversation');
+      // Same native session, distinct low-priority owner: the wake listener
+      // yields the mic to every other stack and resumes when they release.
+      sm._wakeMic = ArbitratedMic(inner: native, arbiter: micArbiter, owner: 'wake');
+    } else {
+      sm._phoneMic = sm._mic;
+      sm._wakeMic = sm._mic;
+    }
     sm._device = DeviceService();
     sm._socket = SocketServicePool();
     sm._wal = WalService();
@@ -65,6 +71,12 @@ class ServiceManager {
   /// The recorder for conversation capture: native on iOS and Android,
   /// flutter_sound elsewhere. Chat voice memos and speech profile keep using [mic].
   IMicRecorderService get phoneMic => _phoneMic;
+
+  /// Low-priority native recorder for the wake listener. Shares the conversation
+  /// recorder's native session but yields to every other stack.
+  IMicRecorderService get wakeMic => _wakeMic;
+
+  MicArbiter get micArbiter => _micArbiter;
 
   DeviceService get device => _device;
 
@@ -93,6 +105,9 @@ class ServiceManager {
     _mic.stop();
     if (!identical(_phoneMic, _mic)) {
       _phoneMic.stop();
+    }
+    if (!identical(_wakeMic, _mic) && !identical(_wakeMic, _phoneMic)) {
+      _wakeMic.stop();
     }
     await _device.stop();
   }

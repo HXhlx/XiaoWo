@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:omi/services/services.dart';
@@ -5,10 +6,21 @@ import 'package:omi/services/services.dart';
 /// Single-owner token shared by every microphone stack (flutter_sound and the
 /// native iOS recorder), so two stacks can never hold the mic — and fight over
 /// the AVAudioSession — at the same time.
+///
+/// An owner registered as preemptible (the wake listener) is stopped before
+/// another stack acquires the mic; when that stack releases, the wake listener
+/// is told the mic is free again.
 class MicArbiter {
   String? _owner;
+  final Map<String, Future<void> Function()> _preempt = {};
+  final Map<String, Future<void> Function()> _available = {};
+  bool _preempting = false;
 
   String? get owner => _owner;
+
+  void registerPreemptible(String owner, Future<void> Function() onPreempt) => _preempt[owner] = onPreempt;
+
+  void registerAvailable(String owner, Future<void> Function() onAvailable) => _available[owner] = onAvailable;
 
   bool tryAcquire(String owner) {
     if (_owner != null && _owner != owner) return false;
@@ -16,8 +28,32 @@ class MicArbiter {
     return true;
   }
 
+  /// Acquire, stopping a preemptible owner first. A non-preemptible owner still
+  /// wins by refusing the request.
+  Future<bool> tryAcquireAsync(String owner) async {
+    final current = _owner;
+    if (current != null && current != owner) {
+      final preempt = _preempt[current];
+      if (preempt == null) return false;
+      _preempting = true;
+      try {
+        await preempt();
+      } finally {
+        _preempting = false;
+      }
+      if (_owner != null && _owner != owner) return false;
+    }
+    _owner = owner;
+    return true;
+  }
+
   void release(String owner) {
-    if (_owner == owner) _owner = null;
+    if (_owner != owner) return;
+    _owner = null;
+    if (_preempting) return;
+    for (final listener in _available.values) {
+      unawaited(listener());
+    }
   }
 }
 
@@ -43,7 +79,7 @@ class ArbitratedMic implements IMicRecorderService {
     Function()? onStalled,
     Function(bool began)? onInterruption,
   }) async {
-    if (!_arbiter.tryAcquire(_owner)) {
+    if (!await _arbiter.tryAcquireAsync(_owner)) {
       throw StateError('Microphone is busy (held by ${_arbiter.owner})');
     }
     try {
@@ -73,7 +109,7 @@ class ArbitratedMic implements IMicRecorderService {
     Function()? onBatchStalled,
     Function(String code, String message)? onError,
   }) async {
-    if (!_arbiter.tryAcquire(_owner)) {
+    if (!await _arbiter.tryAcquireAsync(_owner)) {
       throw StateError('Microphone is busy (held by ${_arbiter.owner})');
     }
     try {
