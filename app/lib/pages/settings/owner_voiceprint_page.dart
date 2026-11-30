@@ -51,7 +51,8 @@ class _OwnerVoiceprintPageState extends State<OwnerVoiceprintPage> {
             if (mounted) setState(() => _redo = false);
             await _load();
           },
-          onSkip: () {
+          onSkip: () async {
+            await WakeWordListener.instance.refresh();
             if (mounted) setState(() => _redo = false);
           },
         ),
