@@ -12,7 +12,6 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/utils/analytics/analytics_manager.dart';
 import 'package:omi/models/custom_stt_config.dart';
 import 'package:omi/models/stt_provider.dart';
-import '../../support/refactor_flag_adapter.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/message_event.dart';
@@ -382,7 +381,6 @@ void main() {
   for (final rawAudio in [false, true]) {
     for (final complete in [false, true]) {
       test('Custom STT durable coverage complete=$complete rawAudio=$rawAudio preserves upload choice', () async {
-        await setRefactorFlags({'custody_capture_committed_release': true});
         await SharedPreferencesUtil().saveCustomSttConfig(
             CustomSttConfig(provider: SttProvider.geminiLive, apiKey: 'synthetic-key', sendRawAudioToOmi: rawAudio));
         world.autoUploadAllowed = false;
@@ -406,7 +404,6 @@ void main() {
   }
 
   test('Custom STT Process Now confirms saved coverage instead of queuing an upload', () async {
-    await setRefactorFlags({'custody_capture_committed_release': true});
     await SharedPreferencesUtil().saveCustomSttConfig(
         const CustomSttConfig(provider: SttProvider.geminiLive, apiKey: 'synthetic-key', sendRawAudioToOmi: false));
     world.autoUploadAllowed = false;

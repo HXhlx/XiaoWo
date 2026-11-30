@@ -41,6 +41,13 @@ void main() {
   late HttpServer server;
   late List<WebSocket> peers;
   late List<Completer<void>> peerClosed;
+  late Completer<void> upgraded;
+
+  Future<void> expectUpgrade() => upgraded.future;
+
+  void resetUpgrade() {
+    upgraded = Completer<void>();
+  }
   late PureSocket socket;
   late _Listener listener;
   late int upgrades;
@@ -50,6 +57,7 @@ void main() {
   setUp(() async {
     peers = [];
     peerClosed = [];
+    upgraded = Completer<void>();
     upgrades = 0;
     beforeUpgrade = null;
     rejectHandshake = false;
@@ -64,6 +72,7 @@ void main() {
       final peer = await WebSocketTransformer.upgrade(request);
       peers.add(peer);
       upgrades++;
+      upgraded.complete();
       final closed = Completer<void>();
       peerClosed.add(closed);
       peer.listen((message) => peer.add(message), onDone: closed.complete);
@@ -108,11 +117,13 @@ void main() {
     socket.setListener(listener);
     final first = socket.connect();
     final second = socket.connect();
+    final upgrade = expectUpgrade();
     headers.complete({});
     // Keep both outcomes so the regression reports actual network work even
     // if the broken implementation also double-subscribes to a channel.
     Future<Object> outcome(Future<bool> attempt) => attempt.then<Object>((value) => value, onError: (Object e) => e);
     final results = await Future.wait([outcome(first), outcome(second)]);
+    await upgrade.timeout(const Duration(seconds: 5));
 
     expect({'authCalls': authCalls, 'upgrades': upgrades}, {'authCalls': 1, 'upgrades': 1});
     expect(results, [true, false]);
@@ -129,7 +140,9 @@ void main() {
     final pending = socket.connect();
     await requested.future;
     await socket.stop();
+    final upgrade = expectUpgrade();
     allowUpgrade.complete();
+    await upgrade.timeout(const Duration(seconds: 5));
 
     expect(await pending, isFalse);
     expect(listener.connected, 0);
@@ -147,7 +160,9 @@ void main() {
     socket.setListener(listener);
     final old = socket.connect();
     await socket.stop();
+    final upgrade = expectUpgrade();
     expect(await socket.connect(), isTrue);
+    await upgrade.timeout(const Duration(seconds: 5));
     oldHeaders.complete({});
     expect(await old, isFalse);
     expect(upgrades, 1);
@@ -164,7 +179,9 @@ void main() {
     socket.setListener(listener);
     final old = socket.connect();
     await socket.stop();
+    final upgrade = expectUpgrade();
     expect(await socket.connect(), isTrue);
+    await upgrade.timeout(const Duration(seconds: 5));
     oldHeaders.completeError(AuthTokenUnavailableException(const AuthTokenTransientFailure(failureClass: 'offline')));
     expect(await old, isFalse);
     expect(socket.status, PureSocketStatus.connected);
@@ -182,8 +199,13 @@ void main() {
     await requested.future;
     await socket.stop();
     beforeUpgrade = null;
+    final recoveredUpgrade = expectUpgrade();
     expect(await socket.connect(), isTrue);
+    await recoveredUpgrade.timeout(const Duration(seconds: 5));
+    resetUpgrade();
+    final lateUpgrade = expectUpgrade();
     allowUpgrade.complete();
+    await lateUpgrade.timeout(const Duration(seconds: 5));
     expect(await old, isFalse);
     await peerClosed.last.future.timeout(const Duration(seconds: 5));
     expect(listener.closed, 1);
@@ -200,7 +222,9 @@ void main() {
     expect(await socket.connect(), isFalse);
     expect(socket.status, isNot(PureSocketStatus.connecting));
     rejectHandshake = false;
+    final upgrade = expectUpgrade();
     expect(await socket.connect(), isTrue);
+    await upgrade.timeout(const Duration(seconds: 5));
     listener.messageReceived = Completer<void>();
     socket.send([8, 9]);
     await listener.messageReceived!.future;
@@ -215,13 +239,17 @@ void main() {
       return {};
     });
     await expectLater(socket.connect(), throwsStateError);
+    final upgrade = expectUpgrade();
     expect(await socket.connect(), isTrue);
+    await upgrade.timeout(const Duration(seconds: 5));
     expect(upgrades, 1);
   });
 
   test('synchronous stop from onConnected closes once and does not retain a channel', () async {
     listener.onConnect = () => unawaited(socket.stop());
+    final upgrade = expectUpgrade();
     expect(await socket.connect(), isFalse);
+    await upgrade.timeout(const Duration(seconds: 5));
     await peerClosed.single.future.timeout(const Duration(seconds: 5));
     await socket.stop();
     expect(listener.closed, 1);
@@ -230,7 +258,9 @@ void main() {
   });
 
   test('live audio and transcript survive remote close followed by reconnect', () async {
+    final firstUpgrade = expectUpgrade();
     expect(await socket.connect(), isTrue);
+    await firstUpgrade.timeout(const Duration(seconds: 5));
     listener.messageReceived = Completer<void>();
     socket.send([1, 2, 3, 4]);
     await listener.messageReceived!.future;
@@ -239,7 +269,10 @@ void main() {
     listener.connectionClosed = Completer<void>();
     unawaited(peers.single.close(WebSocketStatus.goingAway));
     await listener.connectionClosed!.future;
+    resetUpgrade();
+    final secondUpgrade = expectUpgrade();
     expect(await socket.connect(), isTrue);
+    await secondUpgrade.timeout(const Duration(seconds: 5));
     listener.messageReceived = Completer<void>();
     socket.send('synthetic transcript after recovery');
     await listener.messageReceived!.future;

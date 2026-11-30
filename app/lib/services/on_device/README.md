@@ -1,8 +1,7 @@
 # Mobile on-device overflow
 
-Everything, including the enhanced iOS freemium provider, is behind the default-off
-`mobile-on-device-overflow` gate. A debug build can override it with
-`--dart-define=OMI_ON_DEVICE_OVERFLOW=true`. No remote flag is changed by the app.
+The `mobile-on-device-overflow` rollout was retired at its default-off behavior.
+The retained on-device overflow surfaces stay disabled; there is no runtime or debug flag override.
 
 The existing WAL / native batch writer owns audio. `on_device_only` excludes a WAL
 from all cloud-audio drains; `omibatchoverflow` identifies native batch files in

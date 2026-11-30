@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 import 'package:omi/backend/schema/conversation.dart' show SyncJobStatusResponse;
 import 'package:omi/gen/phone_mic_pigeon.g.dart';
@@ -335,7 +336,7 @@ void main() {
     await captureSeconds(25, sessionId: sessionId, frameCursor: 500);
 
     expect(File('${tempDir.path}/wals.json').existsSync(), isTrue, reason: 'WAL index must be on disk');
-    final walIndexFiles = tempDir.listSync().whereType<File>().map((f) => f.path.split('/').last).toList();
+    final walIndexFiles = tempDir.listSync().whereType<File>().map((f) => p.basename(f.path)).toList();
     expect(walIndexFiles.any((n) => n.startsWith('audio_')), isTrue, reason: 'audio .bin must be on disk');
 
     world.killProcess();

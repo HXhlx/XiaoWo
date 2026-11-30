@@ -11,7 +11,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('first native setup attribution matches the resolved Flutter SDK', () {
-    final lock = File('pubspec.lock').readAsStringSync();
+    final lock = File('pubspec.lock').readAsStringSync().replaceAll('\r\n', '\n');
     final block = RegExp(r'^  posthog_flutter:\n((?: {4}.*\n)+)', multiLine: true).firstMatch(lock)?.group(1);
     expect(block, isNotNull);
     final version = RegExp(r'^    version: "([^"]+)"$', multiLine: true).firstMatch(block!)?.group(1);

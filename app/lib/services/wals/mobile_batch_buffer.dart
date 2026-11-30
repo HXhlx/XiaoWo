@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:uuid/uuid.dart';
+import 'package:path/path.dart' as p;
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/backend/schema/geolocation.dart';
 import 'package:omi/services/wals/wal.dart';
@@ -277,7 +278,7 @@ class MobileBatchBuffer {
       _isBatchAudio(path) || (path.endsWith('.torn') && _isBatchAudio(path.substring(0, path.length - 5)));
 
   static bool _isBatchAudio(String path) =>
-      path.split('/').last.startsWith('audio_omimobilebatch') && path.endsWith('.bin');
+      p.basename(path).startsWith('audio_omimobilebatch') && path.endsWith('.bin');
 
   /// Recover only unindexed journals. Never resurrect a completed/indexed WAL
   /// or cross ownership: the existing loader subsequently partitions by uid.

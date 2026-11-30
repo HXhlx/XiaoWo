@@ -1,8 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-
-/// The first-run onboarding arms of the `onboarding-variant` experiment.
+/// The retained first-run onboarding arms.
 enum OnboardingVariant {
   /// The native steps exactly as shipped.
   control('control'),
@@ -56,28 +54,7 @@ class OnboardingArm {
 }
 
 /// Which first-run onboarding a reader gets after sign-in and consent: always [OnboardingArm.pocket].
-/// The other arms remain reachable only through the debug-build override. A later test goes through
-/// the Omi flag store plus exposure events, not a PostHog flag read here.
 abstract final class OnboardingVariantGate {
-  /// The analytics property name dashboards break the funnel down by; released builds still read
-  /// this PostHog flag (project 302298). Registered in `config/feature-flags.yaml`.
-  static const enabledFlag = 'onboarding-variant';
-
-  /// Debug-build override: `--dart-define=OMI_ONBOARDING_VARIANT=reid|yinka|pocket`
-  /// (`reid` also needs `OMI_ONBOARDING_WEBVIEW_URL=https://…`).
-  static const _debugVariant = String.fromEnvironment('OMI_ONBOARDING_VARIANT');
-  static const _debugUrl = String.fromEnvironment('OMI_ONBOARDING_WEBVIEW_URL');
-
-  static OnboardingArm? get debugOverride {
-    if (!kDebugMode) return null;
-    return switch (OnboardingVariant.fromWire(_debugVariant)) {
-      OnboardingVariant.yinka => OnboardingArm.yinka,
-      OnboardingVariant.pocket => OnboardingArm.pocket,
-      OnboardingVariant.reid => parse(variant: 'reid', payload: {'url': _debugUrl}),
-      _ => null,
-    };
-  }
-
   /// Parses one flag read (the variant and, for `reid`, a decoded map or JSON payload) into an arm.
   /// Anything unexpected collapses to control.
   static OnboardingArm parse({String? variant, Object? payload}) {
@@ -105,6 +82,6 @@ abstract final class OnboardingVariantGate {
     }
   }
 
-  /// The arm to show.
-  static OnboardingArm get arm => debugOverride ?? OnboardingArm.pocket;
+  /// The graduated arm to show.
+  static OnboardingArm get arm => OnboardingArm.pocket;
 }

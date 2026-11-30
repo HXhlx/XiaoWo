@@ -160,7 +160,7 @@ void main() {
       expect(provider.isRecording, isTrue);
       expect(recordingsDir().listSync().length, 1);
 
-      provider.close();
+      await provider.close();
       expect(mic.stopCalls, 1);
       expect(provider.state, VoiceRecorderState.idle);
     });

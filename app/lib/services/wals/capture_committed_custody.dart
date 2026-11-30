@@ -103,7 +103,7 @@ extension CaptureCommittedCustody on LocalWalSyncImpl {
       final committed = await captureCommits.covers(_currentWalOwnerUid(), wal);
       if (!_isCurrent(generation)) return (released: 0, kept: 0);
       ClientRefactorFlags.compare('custody_release', legacyCovered == committed);
-      // refactor: superseded by CaptureCommittedJournal when custody_capture_committed_release=true
+      // Legacy transcript coverage remains authoritative after flag retirement.
       // Live custom STT sends suggested_transcript segments from the client's primary STT socket
       // without server audio-frame receipts, so verified transcript span coverage still releases it.
       final isCovered = useCommits

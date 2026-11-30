@@ -35,8 +35,8 @@ enum PaywallMoment {
 /// [PaywallPacing.window] of any other paywall, only to a free reader who owns an Omi, and never
 /// with the subscription UI hidden. The first-summary offer is a trial offer, so only a
 /// trial-eligible reader gets it; at the cap anyone else gets the plans sheet. The live
-/// `paywall-variant` arm still owns the design: the offer opens through [PaywallRouter], and the
-/// plans sheet is what the router's openers fall back to.
+/// graduated trial arm owns the design: the offer opens through [PaywallRouter], and the plans
+/// sheet is what the router's openers fall back to.
 abstract final class ValueMomentPaywall {
   /// How long a summary stays on screen before leaving it counts as having read it.
   static const summaryDwell = Duration(seconds: 3);

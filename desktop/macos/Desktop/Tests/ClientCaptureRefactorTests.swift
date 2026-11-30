@@ -5,6 +5,13 @@ import XCTest
 @testable import Omi_Computer
 
 final class ClientCaptureRefactorTests: XCTestCase {
+  @MainActor
+  func testRetiredClientRefactorFlagsKeepLegacyBehavior() {
+    XCTAssertFalse(ClientRefactorFlags.serving)
+    XCTAssertFalse(ClientRefactorFlags.chunks)
+    XCTAssertFalse(ClientRefactorFlags.boundaryEvidence)
+  }
+
   func testExplicitOwnerAndRetractionWithLegacyFallback() {
     XCTAssertEqual(ResolvedSpeakerLabel(personID: nil, isUser: true, retracted: false).liveMapValue, "user")
     XCTAssertFalse(ResolvedSpeakerLabel(personID: "user", isUser: false, retracted: false).isUser)

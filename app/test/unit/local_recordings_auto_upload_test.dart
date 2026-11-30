@@ -179,11 +179,12 @@ void main() {
     await for (final file in Directory('lib').list(recursive: true)) {
       if (file is! File || !file.path.endsWith('.dart') || file.path.endsWith('local_wal_sync.dart')) continue;
       final source = await file.readAsString();
+      final normalizedPath = file.path.replaceAll('\\', '/');
       final gated = source.contains('SyncUploadGate') && RegExp(r'\.\s*upload\s*\(').hasMatch(source);
-      final httpClient = file.path.endsWith('backend/http/api/conversations.dart');
+      final httpClient = normalizedPath.endsWith('backend/http/api/conversations.dart');
       final rawCalls = !httpClient && RegExp(r'uploadLocalFilesV2\s*\(|fetchSyncJobStatus\s*\(').hasMatch(source);
       final rawPath = !httpClient &&
-          !file.path.endsWith('backend/http/api_edge_throttle_telemetry.dart') &&
+          !normalizedPath.endsWith('backend/http/api_edge_throttle_telemetry.dart') &&
           source.contains('sync-local-files');
       final raw = rawCalls || rawPath;
       if (gated || raw) offenders.add(file.path);

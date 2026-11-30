@@ -346,10 +346,6 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with TickerProvid
     await _maybeShowSignupPaywall();
     if (!mounted) return;
     final arm = OnboardingVariantGate.arm;
-    PlatformManager.instance.analytics.track('Onboarding Variant Shown', properties: {
-      'variant': arm.variant.wireName,
-      '\$feature/${OnboardingVariantGate.enabledFlag}': arm.variant.wireName,
-    });
     switch (arm.variant) {
       case OnboardingVariant.pocket:
         // Closing the sign-up trial paywall earns the 30-day downsell, once.

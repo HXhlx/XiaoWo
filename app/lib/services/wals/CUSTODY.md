@@ -55,13 +55,13 @@ provider's scan: keeping that dependency would strand overflow once Home becomes
    delete: `LocalWalSyncImpl.discardRecording` (`wal_discard.dart`) drops the live tail and the
    WALs of that one recording session, never another recording's. A WAL of it that is uploading
    is not interrupted; it is never picked for upload again and is deleted once that upload settles.
-   With PostHog `custody_capture_committed_release` explicitly true, exact server `capture_committed`
-   source-frame receipts replace the live transcript heuristic for Omi audio sessions. Live Custom STT
-   uses HTTP transcript submission instead of frame receipts: only a confirmation carrying the
-   captured session mode may use saved transcript coverage for its stamped phone safety copies.
-   Current preferences never supply this authority. Partial/interrupted, held, on-device and
+   The `custody_capture_committed_release` rollout was retired at its default-off behavior, so the
+   live transcript heuristic remains authoritative. Exact server `capture_committed` source-frame
+   receipts are still journaled durably per owner for shadow comparison, but never release audio.
+   Live Custom STT uses HTTP transcript submission instead of frame receipts: only a confirmation
+   carrying the captured session mode may use saved transcript coverage for its stamped phone safety
+   copies. Current preferences never supply this authority. Partial/interrupted, held, on-device and
    unlinked copies remain recoverable, and the transfer coordinator still honors the upload choice.
-   Unknown/false keeps the heuristic.
    Receipt ranges are journaled durably per owner even in shadow; comparisons emit
    `event=refactor_shadow lane=L5 check=custody_release outcome=agree|disagree`. The union must cover
    the entire WAL in its capture root, mono channel, clock epoch and (when supplied) recording session.
@@ -108,11 +108,9 @@ Native batch directory and WAL documents directory must match. A mismatch (for e
 absolute path after an iOS update moves the app container) emits `Native Custody Observed /
 directory_mismatch`, repoints `batchAudioDir` at the documents directory, and scans there.
 
-Chunked on-device transcript exports freeze their prepared segments, language, duration and optional
-projection in the same owner-scoped WAL index before sending the first chunk. A restart reuses
-that immutable input instead of running speech recognition again and changing an accepted chunk.
-The outbox remains on failure and clears only with the durable conversation result. Flag:
-`clients_from_segments_chunks`; guard: `unit/on_device_runner_test.dart` restart test.
+Chunked on-device transcript exports remain in the tree as retained code, but the
+`clients_from_segments_chunks` rollout was retired at its default-off behavior. Production uses the
+legacy single-request path and rejects any previously prepared continuation input without uploading.
 
 ## Server contract used
 

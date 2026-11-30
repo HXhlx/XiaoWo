@@ -25,7 +25,7 @@ import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/other/temp.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
-/// Yinka's first-run onboarding (PR #21445) as the `yinka` arm of `onboarding-variant`: Name →
+/// Yinka's retained first-run onboarding (PR #21445): Name →
 /// Permissions → Language → Connect Omi → the activation (a first real conversation, its summary
 /// and to-dos, the paywall, the rating ask). Runs after sign-in and consent, like the web
 /// onboarding page; the native wrapper still owns completion through [onComplete], which saves,

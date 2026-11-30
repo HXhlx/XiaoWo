@@ -2,14 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:omi/services/experiments/onboarding_variant_gate.dart';
 
-// Every reader gets Pocket's flow. parse() serves the debug-build override, where an unknown variant
-// or a reid payload without an https URL means the native onboarding.
+// Every reader gets the graduated Pocket flow. parse() remains available to retained arm models.
 
 void main() {
-  test('readers get pocket without any flag read; the key stays registered', () {
+  test('readers always get pocket', () {
     expect(OnboardingVariantGate.arm, OnboardingArm.pocket);
-    expect(OnboardingVariantGate.enabledFlag, 'onboarding-variant');
-    expect(OnboardingVariantGate.debugOverride, isNull);
   });
 
   test('parse: yinka is native, reid needs an https URL from a map or a JSON string', () {
