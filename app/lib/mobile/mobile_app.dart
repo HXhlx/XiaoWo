@@ -53,6 +53,18 @@ class _MobileAppState extends State<MobileApp> {
   Widget build(BuildContext context) {
     return Consumer<AuthenticationProvider>(
       builder: (context, authProvider, child) {
+        // LOCAL ADAPT: the account-free build has no sign-in surface and its
+        // invisible identity is created during bootstrap, before the auth
+        // provider observes it. Route here, not behind isSignedIn().
+        if (localFork) {
+          if (!SharedPreferencesUtil().onboardingCompleted) {
+            return const LocalForkOnboardingFlow();
+          }
+          if (!SharedPreferencesUtil().permissionsCompleted) {
+            return const _PermissionsGate();
+          }
+          return const HomePageWrapper();
+        }
         if (authProvider.requiresReauthentication) {
           _presentSessionExpiration(
             authProvider.sessionExpirationGeneration,
@@ -82,15 +94,6 @@ class _MobileAppState extends State<MobileApp> {
             },
             productBuilder: (context) => AccountCutoverBlockingGate(
               productBuilder: (context) {
-                if (localFork) {
-                  if (!SharedPreferencesUtil().onboardingCompleted) {
-                    return const LocalForkOnboardingFlow();
-                  }
-                  if (!SharedPreferencesUtil().permissionsCompleted) {
-                    return const _PermissionsGate();
-                  }
-                  return const HomePageWrapper();
-                }
                 // Returning users who haven't yet given consent under the new
                 // model must see the consent screen before any AI processing
                 // begins, even if the server says they completed onboarding
