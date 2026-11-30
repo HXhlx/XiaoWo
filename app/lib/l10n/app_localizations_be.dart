@@ -16730,4 +16730,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Шумападаўленне аўдыя';
+
+  @override
+  String get providerKwsToggle => 'Выяўленне ключавога слова';
 }

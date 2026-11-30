@@ -12523,5 +12523,7 @@
     "providerModelDownload": "Download",
     "providerModelDownloading": "Downloading",
     "providerModelNotDownloaded": "Model not downloaded",
-    "providerModelDownloadFailed": "Model download failed"
+    "providerModelDownloadFailed": "Model download failed",
+    "providerDenoiseToggle": "ಆಡಿಯೊ ಶಬ್ದ ಕಡಿತಗೊಳಿಸುವಿಕೆ",
+    "providerKwsToggle": "ವೇಕ್ ವರ್ಡ್ ಪತ್ತೆ"
 }

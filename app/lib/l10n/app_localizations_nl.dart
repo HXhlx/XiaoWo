@@ -16736,4 +16736,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Geluidsruisonderdrukking';
+
+  @override
+  String get providerKwsToggle => 'Detectie van het activatiewoord';
 }

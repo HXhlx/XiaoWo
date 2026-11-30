@@ -16835,4 +16835,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Réduction du bruit audio';
+
+  @override
+  String get providerKwsToggle => 'Détection du mot de réveil';
 }

@@ -16681,4 +16681,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'অডিও নয়েজ কমানো';
+
+  @override
+  String get providerKwsToggle => 'ওয়েক ওয়ার্ড শনাক্তকরণ';
 }

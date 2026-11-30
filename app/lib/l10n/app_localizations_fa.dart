@@ -16685,4 +16685,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'حذف نویز صدا';
+
+  @override
+  String get providerKwsToggle => 'تشخیص کلمه بیدارباش';
 }

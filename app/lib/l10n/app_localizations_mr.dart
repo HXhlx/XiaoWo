@@ -16695,4 +16695,10 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'ऑडियो आवाज कमी करणे';
+
+  @override
+  String get providerKwsToggle => 'वेक वर्ड शोध';
 }

@@ -5027,5 +5027,7 @@
     "providerModelDownload": "下载模型",
     "providerModelDownloading": "正在下载",
     "providerModelNotDownloaded": "模型未下载",
-    "providerModelDownloadFailed": "模型下载失败"
+    "providerModelDownloadFailed": "模型下载失败",
+    "providerDenoiseToggle": "音频降噪",
+    "providerKwsToggle": "唤醒词检测"
 }

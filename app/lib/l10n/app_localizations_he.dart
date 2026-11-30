@@ -16560,4 +16560,10 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'הפחתת רעשי אודיו';
+
+  @override
+  String get providerKwsToggle => 'זיהוי מילת ההשקה';
 }

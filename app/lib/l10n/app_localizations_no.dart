@@ -16694,4 +16694,10 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Støyreduksjon for lyd';
+
+  @override
+  String get providerKwsToggle => 'Gjenkjenning av vekkeord';
 }

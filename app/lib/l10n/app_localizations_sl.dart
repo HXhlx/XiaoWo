@@ -16718,4 +16718,10 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Zmanjševanje hrupa zvuka';
+
+  @override
+  String get providerKwsToggle => 'Zaznavanje budilne besede';
 }

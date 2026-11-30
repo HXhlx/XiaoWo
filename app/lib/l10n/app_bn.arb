@@ -12523,5 +12523,7 @@
     "providerModelDownload": "Download",
     "providerModelDownloading": "Downloading",
     "providerModelNotDownloaded": "Model not downloaded",
-    "providerModelDownloadFailed": "Model download failed"
+    "providerModelDownloadFailed": "Model download failed",
+    "providerDenoiseToggle": "অডিও নয়েজ কমানো",
+    "providerKwsToggle": "ওয়েক ওয়ার্ড শনাক্তকরণ"
 }

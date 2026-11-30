@@ -1035,6 +1035,11 @@ class SharedPreferencesUtil {
   Future<bool> setShowCaptureLiveActivity(bool value) =>
       saveBool('showCaptureLiveActivity', value);
 
+  // On-device keyword spotting (`local-kws` card). Records the user's intent
+  // only — no service consumes the spotter yet; the card page owns the switch.
+  bool get kwsEnabled => getBool('kwsEnabled', defaultValue: false);
+  Future<bool> setKwsEnabled(bool value) => saveBool('kwsEnabled', value);
+
   // Task category order for drag-and-drop sorting persistence
   // Format: { "today": ["id1", "id2"], "tomorrow": ["id3"] }
   set taskCategoryOrder(Map<String, List<String>> value) {

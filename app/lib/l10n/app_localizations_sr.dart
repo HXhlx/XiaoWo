@@ -16699,4 +16699,10 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Смањивање шума звука';
+
+  @override
+  String get providerKwsToggle => 'Препознавање будне речи';
 }

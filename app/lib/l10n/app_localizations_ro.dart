@@ -16765,4 +16765,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Reducerea zgomotului audio';
+
+  @override
+  String get providerKwsToggle => 'Detectarea cuvântului de trezire';
 }

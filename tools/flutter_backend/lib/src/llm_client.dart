@@ -1,6 +1,5 @@
-import 'dart:convert';
-
 import 'package:http/http.dart' as http;
+import 'package:openai_dart/openai_dart.dart' as openai;
 
 import 'provider_surfaces.dart';
 
@@ -9,80 +8,87 @@ const kDefaultLlmUpstream = 'http://127.0.0.1:4000/v1';
 /// OpenAI-compatible chat client pointed at the local gateway (LiteLLM
 /// `:4000/v1` in the harness; deepseek-flash is the model behind it).
 /// Serves both desktop `/v2/chat/completions` (non-stream) and mobile
-/// `/v2/messages` (SSE stream).
+/// `/v2/messages` (SSE stream) — request framing and SSE parsing live in
+/// package:openai_dart.
 class LlmClient implements LlmSurface {
   LlmClient({
     http.Client? client,
     this.upstream = kDefaultLlmUpstream,
     this.apiKey,
     this.defaultModel = 'deepseek-flash',
-  }) : _client = client ?? http.Client();
+  })  : _borrowedHttp = client,
+        _openai = openai.OpenAIClient(
+          config: openai.OpenAIConfig(
+            baseUrl: upstream,
+            authProvider:
+                apiKey == null ? null : openai.ApiKeyProvider(apiKey),
+          ),
+          // Owned when null: OpenAIClient closes what it created.
+          httpClient: client,
+        );
 
-  final http.Client _client;
   final String upstream;
   final String? apiKey;
   final String defaultModel;
 
-  Map<String, String> _headers() => {
-    'content-type': 'application/json',
-    if (apiKey != null) 'authorization': 'Bearer $apiKey',
-  };
+  /// A caller-supplied [http.Client] this client must close (mirrors the
+  /// pre-SDK contract: `close()` always closed the injected client).
+  final http.Client? _borrowedHttp;
+  final openai.OpenAIClient _openai;
 
-  Uri get _uri => Uri.parse('$upstream/chat/completions');
+  List<openai.ChatMessage> _messages(List<Map<String, String>> messages) => [
+        for (final m in messages)
+          switch (m['role']) {
+            'system' => openai.ChatMessage.system(m['content'] ?? ''),
+            'assistant' => openai.ChatMessage.assistant(content: m['content']),
+            _ => openai.ChatMessage.user(m['content'] ?? ''),
+          },
+      ];
 
-  Map<String, dynamic> _body(
+  openai.ChatCompletionCreateRequest _request(
     String? model,
     List<Map<String, String>> messages,
-    double? temperature, {
-    required bool stream,
-  }) => {'model': model ?? defaultModel, 'messages': messages, 'stream': stream, 'temperature': ?temperature};
+    double? temperature,
+  ) =>
+      openai.ChatCompletionCreateRequest(
+        model: model ?? defaultModel,
+        messages: _messages(messages),
+        temperature: temperature,
+      );
 
   /// Non-streaming completion. Returns assistant text ('' when the provider
   /// returns no choices — the desktop tolerates that as empty_answer).
   @override
-  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
-    final res = await _client.post(
-      _uri,
-      headers: _headers(),
-      body: jsonEncode(_body(model, messages, temperature, stream: false)),
-    );
-    if (res.statusCode != 200) {
-      throw LlmException('upstream ${res.statusCode}: ${res.body}');
+  Future<LlmReply> complete(List<Map<String, String>> messages,
+      {String? model, double? temperature}) async {
+    try {
+      final res = await _openai.chat.completions
+          .create(_request(model, messages, temperature));
+      final content =
+          res.choices.isEmpty ? '' : (res.choices.first.message.content ?? '');
+      return LlmReply(content: content, model: res.model);
+    } on openai.OpenAIException catch (e) {
+      throw LlmException('upstream: $e');
     }
-    final decoded = jsonDecode(res.body) as Map<String, dynamic>;
-    final choices = decoded['choices'] as List? ?? const [];
-    final content = choices.isEmpty ? '' : (((choices.first as Map)['message'] as Map?)?['content'] as String? ?? '');
-    return LlmReply(content: content, model: decoded['model'] as String?);
   }
 
   /// Streaming completion yielding content deltas as they arrive.
   @override
-  Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) async* {
-    final req = http.Request('POST', _uri)
-      ..headers.addAll(_headers())
-      ..body = jsonEncode(_body(model, messages, temperature, stream: true));
-    final res = await _client.send(req);
-    if (res.statusCode != 200) {
-      throw LlmException('upstream ${res.statusCode}');
-    }
-    final lines = res.stream.transform(utf8.decoder).transform(const LineSplitter());
-    await for (final line in lines) {
-      if (!line.startsWith('data:')) continue;
-      final payload = line.substring(5).trim();
-      if (payload.isEmpty || payload == '[DONE]') continue;
-      Map<String, dynamic> chunk;
-      try {
-        chunk = jsonDecode(payload) as Map<String, dynamic>;
-      } catch (_) {
-        continue; // tolerate provider keep-alives / partial frames
-      }
-      final delta = ((chunk['choices'] as List?)?.first as Map?)?['delta'] as Map?;
-      final text = delta?['content'] as String?;
-      if (text != null && text.isNotEmpty) yield text;
+  Stream<String> stream(List<Map<String, String>> messages,
+      {String? model, double? temperature}) async* {
+    try {
+      yield* _openai.chat.completions
+          .createStream(_request(model, messages, temperature))
+          .textDeltas();
+    } on openai.OpenAIException catch (e) {
+      throw LlmException('upstream stream: $e');
     }
   }
 
-  void close() => _client.close();
+  void close() {
+    _openai.close();
+    _borrowedHttp?.close();
+  }
 }
 
 class LlmReply {

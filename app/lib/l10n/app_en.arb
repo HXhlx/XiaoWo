@@ -20662,5 +20662,13 @@
     "providerModelDownload": "Download",
     "providerModelDownloading": "Downloading",
     "providerModelNotDownloaded": "Model not downloaded",
-    "providerModelDownloadFailed": "Model download failed"
+    "providerModelDownloadFailed": "Model download failed",
+    "providerDenoiseToggle": "Audio denoising",
+    "@providerDenoiseToggle": {
+        "description": "Switch on the local-denoise provider card: clean the live audio stream before transcription"
+    },
+    "providerKwsToggle": "Wake word detection",
+    "@providerKwsToggle": {
+        "description": "Switch on the local-kws provider card. The keyword spotter is not wired into recording yet"
+    }
 }

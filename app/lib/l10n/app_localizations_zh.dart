@@ -16497,4 +16497,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => '模型下载失败';
+
+  @override
+  String get providerDenoiseToggle => '音频降噪';
+
+  @override
+  String get providerKwsToggle => '唤醒词检测';
 }

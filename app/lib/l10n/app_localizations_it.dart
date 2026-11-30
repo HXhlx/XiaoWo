@@ -16777,4 +16777,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Riduzione del rumore audio';
+
+  @override
+  String get providerKwsToggle => 'Rilevamento della parola di attivazione';
 }

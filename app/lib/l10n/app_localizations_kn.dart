@@ -16742,4 +16742,10 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'ಆಡಿಯೊ ಶಬ್ದ ಕಡಿತಗೊಳಿಸುವಿಕೆ';
+
+  @override
+  String get providerKwsToggle => 'ವೇಕ್ ವರ್ಡ್ ಪತ್ತೆ';
 }

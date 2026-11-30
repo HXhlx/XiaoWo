@@ -16775,4 +16775,10 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Reducció de soroll de l\'àudio';
+
+  @override
+  String get providerKwsToggle => 'Detecció de la paraula d\'activació';
 }

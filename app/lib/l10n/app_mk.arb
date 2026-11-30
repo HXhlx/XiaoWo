@@ -12523,5 +12523,7 @@
     "providerModelDownload": "Download",
     "providerModelDownloading": "Downloading",
     "providerModelNotDownloaded": "Model not downloaded",
-    "providerModelDownloadFailed": "Model download failed"
+    "providerModelDownloadFailed": "Model download failed",
+    "providerDenoiseToggle": "Намалување на шумот на звукот",
+    "providerKwsToggle": "Препознавање збор за будење"
 }

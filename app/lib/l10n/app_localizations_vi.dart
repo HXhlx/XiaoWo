@@ -16693,4 +16693,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Giảm ồn âm thanh';
+
+  @override
+  String get providerKwsToggle => 'Nhận diện từ đánh thức';
 }
