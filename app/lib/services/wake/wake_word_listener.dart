@@ -59,10 +59,11 @@ class WakeWordDeps {
 /// A hit opens chat voice in the foreground, or posts a notification in the
 /// background (platforms forbid background app bring-up).
 class WakeWordListener {
-  WakeWordListener._(this.deps);
-  WakeWordListener.forTest({required this.deps});
+  WakeWordListener._(this.deps) : hooksArbiter = true;
+  WakeWordListener.forTest({required this.deps}) : hooksArbiter = false;
 
   final WakeWordDeps deps;
+  final bool hooksArbiter;
 
   static WakeWordListener? _instance;
   static WakeWordListener get instance => _instance ??= WakeWordListener._(_defaultDeps());
@@ -70,11 +71,13 @@ class WakeWordListener {
   WakeSpotter? _spotter;
   bool _running = false;
   bool _suspended = false;
+  bool _micOpen = false;
   bool _starting = false;
   DateTime? _lastHit;
   void Function(void Function(List<int>))? _tapAdd;
   void Function(void Function(List<int>))? _tapRemove;
   bool Function()? _micBusy;
+  bool _arbiterHooked = false;
 
   /// Localized strings for the background notification, injected by AppShell.
   static String? backgroundNotificationTitle;
@@ -89,12 +92,43 @@ class WakeWordListener {
       enabled: () async => prefs.kwsEnabled && prefs.ownerVoiceprintRecorded,
       modelReady: () => isOnDeviceModelDownloaded('local-kws'),
       createSpotter: () async => SherpaWakeSpotter((await SherpaKws.open()).createSession()),
-      startMic: (onPcm) => ServiceManager.instance().phoneMic.start(onByteReceived: onPcm),
-      stopMic: () => ServiceManager.instance().phoneMic.stop(),
+      startMic: (onPcm) => ServiceManager.instance().wakeMic.start(onByteReceived: onPcm),
+      stopMic: () => ServiceManager.instance().wakeMic.stop(),
       foreground: () => WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
       openVoiceChat: _openVoiceChat,
       notifyBackground: _notifyBackground,
     );
+  }
+
+  /// The default deps run through ServiceManager's wake MicArbiter owner:
+  /// every other stack preempts the listener and the listener resumes when
+  /// they release the mic. Test instances skip this wiring.
+  void _hookArbiterIfNeeded() {
+    if (_arbiterHooked) return;
+    _arbiterHooked = true;
+    final arbiter = ServiceManager.instance().micArbiter;
+    arbiter.registerPreemptible('wake', _onPreempted);
+    arbiter.registerAvailable('wake', _onMicAvailable);
+  }
+
+  /// Another stack wants the mic; ours must stop first. The Arbiter holds the
+  /// acquisition until this completes and suppresses the available callback.
+  Future<void> _onPreempted() async {
+    if (!_running) return;
+    deps.stopMic();
+    _micOpen = false;
+  }
+
+  /// The mic is free again after another stack released it: reopen our session
+  /// unless we are suspended for capture or deliberately stopped.
+  Future<void> _onMicAvailable() async {
+    if (!_running || _suspended || _micOpen) return;
+    try {
+      await deps.startMic(_onFrame);
+      _micOpen = true;
+    } catch (e) {
+      Logger.debug('wake: resume failed: $e');
+    }
   }
 
   void attachCaptureTap({
@@ -114,8 +148,14 @@ class WakeWordListener {
     _starting = true;
     try {
       if (!await deps.enabled() || !await deps.modelReady()) return;
-      _spotter = await deps.createSpotter();
+      try {
+        _spotter = await deps.createSpotter();
+      } catch (e) {
+        Logger.debug('wake: spotter unavailable: $e');
+        return;
+      }
       _running = true;
+      if (hooksArbiter) _hookArbiterIfNeeded();
       if (_micBusy?.call() ?? false) {
         // Capture already owns the mic: decode its tap until it stops, then
         // resumeAfterCapture opens our own session.
@@ -123,12 +163,14 @@ class WakeWordListener {
         _tapAdd?.call(_onCaptureBytes);
         return;
       }
-      await deps.startMic(_onFrame);
-    } catch (e) {
-      Logger.debug('wake: start failed: $e');
-      _spotter?.dispose();
-      _spotter = null;
-      _running = false;
+      try {
+        await deps.startMic(_onFrame);
+        _micOpen = true;
+      } catch (e) {
+        // Another stack holds the mic; the arbiter's available callback
+        // reopens ours when it releases.
+        Logger.debug('wake: mic busy at start: $e');
+      }
     } finally {
       _starting = false;
     }
@@ -143,6 +185,7 @@ class WakeWordListener {
     if (!_running) return;
     _running = false;
     _suspended = false;
+    _micOpen = false;
     _tapRemove?.call(_onCaptureBytes);
     deps.stopMic();
     _spotter?.dispose();
@@ -153,6 +196,7 @@ class WakeWordListener {
   Future<void> suspendForCapture() async {
     if (!_running || _suspended) return;
     _suspended = true;
+    _micOpen = false;
     deps.stopMic();
     _tapAdd?.call(_onCaptureBytes);
   }
@@ -161,10 +205,18 @@ class WakeWordListener {
     if (!_running || !_suspended) return;
     _suspended = false;
     _tapRemove?.call(_onCaptureBytes);
-    await deps.startMic(_onFrame);
+    try {
+      await deps.startMic(_onFrame);
+      _micOpen = true;
+    } catch (e) {
+      // Another stack may have grabbed the mic between stop and resume; the
+      // arbiter's available callback reopens ours when it releases.
+      Logger.debug('wake: resume failed: $e');
+    }
   }
 
   /// Frames tapped out of a live capture session (List<int> PCM16).
+  @visibleForTesting
   void onCaptureFrame(List<int> pcm) => _onCaptureBytes(pcm);
 
   void _onCaptureBytes(List<int> pcm) {
