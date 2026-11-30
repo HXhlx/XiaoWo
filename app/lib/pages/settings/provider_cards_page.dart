@@ -489,9 +489,8 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
           _switchRow(
             key: 'provider_flag_kws',
             label: context.l10n.providerKwsToggle,
-            // The phrases ship in code with the spotter, so the card can
-            // always say what it listens for.
-            subtitle: parseKeywordLabels(kKwsKeywords).join('、'),
+            // The phrase comes from settings; the card previews it.
+            subtitle: SharedPreferencesUtil().wakeWordDisplay,
             value: _kwsEnabled,
             onChanged: (v) async {
               setState(() => _kwsEnabled = v);
