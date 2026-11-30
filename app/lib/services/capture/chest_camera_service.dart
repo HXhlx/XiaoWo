@@ -6,6 +6,8 @@ import 'package:camera/camera.dart';
 import 'package:collection/collection.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:omi/services/capture/capture_lifetime.dart';
+import 'package:omi/services/capture/capture_seams.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/platform/keep_screen_on.dart';
 
@@ -71,6 +73,7 @@ class ChestCameraService {
 
   CameraDescription? _description;
   CameraController? _controller;
+  CaptureLifetime? _lifetime;
   Timer? _timer;
   bool _capturing = false;
   bool _stopping = false;
@@ -102,7 +105,9 @@ class ChestCameraService {
     // The phone sits unattended in a pocket: without this the screen sleeps and
     // both platforms close the camera, ending every future tick.
     await keepScreenOn(true);
-    _timer = Timer.periodic(interval, (_) => _captureTick(onPhoto));
+    final lifetime = CaptureLifetime(const WallClockCaptureScheduling());
+    _lifetime = lifetime;
+    _timer = lifetime.periodic(interval, (_) => _captureTick(onPhoto));
     return true;
   }
 
@@ -236,8 +241,10 @@ class ChestCameraService {
 
   Future<void> stop() async {
     _stopping = true;
-    _timer?.cancel();
+    final lifetime = _lifetime;
+    _lifetime = null;
     _timer = null;
+    await lifetime?.close();
     final controller = _controller;
     _controller = null;
     try {
