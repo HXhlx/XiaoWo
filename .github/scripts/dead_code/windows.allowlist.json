@@ -27,6 +27,150 @@
     {
       "path": "desktop/windows/src/shared/agentControlTools.ts",
       "reason": "test-only contract module (AGENT_CONTROL_TOOL_NAMES assertions); the live IPC handler is self-contained in src/main/ipc/agentControl.ts"
+    },
+    {
+      "path": "desktop/windows/src/main/codingAgent/agentDetect.ts",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/main/codingAgent/taskRunner.ts",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/main/ipc/codingAgent.ts",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/CalendarConnector.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/ConnectTray.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/ConnectionsPanel.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/ConnectorRow.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/ExportsConnector.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/McpCloudConnectorCard.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/McpConfigConnectorRow.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/McpCopyRow.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/McpExportDetail.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/MemoryPackRow.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/MemoryPreviewList.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/PasteImportConnector.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/StickyNotesConnector.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/TrayTile.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/XConnector.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/register.ts",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/home/hub/connections/xConnectorView.ts",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/BillingCard.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/ChatUsageCard.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/ClaudeAuthSheet.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/CurrentPlanCard.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/OverageCard.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/PlanGrid.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/TrialCard.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/UsageBar.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/UsageLimitPopup.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/billing/UsageLimitTriggerHost.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/tabs/AgentsTab.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/components/settings/tabs/PlanUsageTab.tsx",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/hooks/useCodingAgents.ts",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/hooks/useMcpExports.ts",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/lib/mcpConnect.ts",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
+    },
+    {
+      "path": "desktop/windows/src/renderer/src/lib/xSession.ts",
+      "reason": "小蜗 local build intentionally hides Omi cloud surfaces (f9299dbfaf, LOCAL_FORK); the component is retained for the upstream cloud build and is not imported by design"
     }
   ]
 }
