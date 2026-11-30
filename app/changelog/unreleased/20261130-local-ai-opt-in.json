@@ -1,0 +1,3 @@
+{
+  "change": "Local AI models are now optional; cloud AI is the default, and the experimental wake-word download is hidden to prevent crashes."
+}
