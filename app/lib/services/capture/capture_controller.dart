@@ -101,6 +101,7 @@ import 'package:omi/services/wals/mobile_standard_batch.dart';
 import 'package:omi/services/live_preview/live_preview_controller.dart';
 import 'package:omi/services/live_preview/live_words_coordinator.dart';
 import 'package:omi/services/live_preview/local_preview_admission.dart';
+import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/utils/alerts/app_snackbar.dart';
 import 'package:omi/utils/enums.dart';
 import 'package:omi/utils/image/image_utils.dart';
@@ -3880,6 +3881,7 @@ class CaptureController extends ChangeNotifier
     setIsWalSupported(true);
 
     try {
+      await WakeWordListener.instance.suspendForCapture();
       await _phoneMic.start(
         onByteReceived: (bytes) {
           if (!_admitsCapture(revision)) return;
@@ -3946,6 +3948,7 @@ class CaptureController extends ChangeNotifier
       updateRecordingState(RecordingState.stop);
       await _socket?.stop(reason: 'phone mic start failed');
       _recordingTelemetry.failStart(failureClass: 'capture_unavailable');
+      await WakeWordListener.instance.resumeAfterCapture();
       return CaptureStageFailure(e);
     }
     return null;
@@ -3989,6 +3992,7 @@ class CaptureController extends ChangeNotifier
     );
     _recordingTelemetry.complete(reason: reason);
     await _clearPhoneRestoreMarker();
+    await WakeWordListener.instance.resumeAfterCapture();
     return true;
   }
 
@@ -4010,6 +4014,7 @@ class CaptureController extends ChangeNotifier
     await _cleanupCurrentState();
     updateRecordingState(RecordingState.stop);
     _recordingTelemetry.complete(reason: reason);
+    await WakeWordListener.instance.resumeAfterCapture();
     return true;
   }
 
