@@ -15652,4 +15652,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Peredaman bising audio';
+
+  @override
+  String get providerKwsToggle => 'Deteksi kata bangun';
 }

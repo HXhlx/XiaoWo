@@ -15696,4 +15696,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Zajcsökkentés';
+
+  @override
+  String get providerKwsToggle => 'Ébresztőszó felismerése';
 }

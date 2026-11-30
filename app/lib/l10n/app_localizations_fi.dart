@@ -15642,4 +15642,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Äänen kohinanvasennus';
+
+  @override
+  String get providerKwsToggle => 'Herätysanan tunnistus';
 }

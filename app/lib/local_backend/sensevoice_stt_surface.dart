@@ -52,12 +52,52 @@ class SenseVoiceSttSurface implements SttSurface {
     final stream = recognizer.createStream();
     stream.acceptWaveform(samples: samples, sampleRate: sampleRate);
     recognizer.decode(stream);
-    final text = recognizer.getResult(stream).text.trim();
+    var text = recognizer.getResult(stream).text.trim();
+    if (needsCjkPunctuation(text)) {
+      text = await _addPunctuation(text);
+    }
     return SttResult(
       text: text,
       segments: text.isEmpty
           ? const []
           : [SttSegment(text: text, start: 0, end: samples.length / sampleRate)],
+    );
+  }
+
+  sherpa.OfflinePunctuation? _punctuator;
+  bool _punctUnavailable = false;
+
+  /// `local-punct` card (ct-transformer zh-en) restores the punctuation of a
+  /// bare transcript. Model absent, or a failure, disables it for good —
+  /// an unpunctuated transcript beats a per-batch retry.
+  Future<String> _addPunctuation(String text) async {
+    if (_punctUnavailable) return text;
+    try {
+      final punctuator = _punctuator ??= await _ensurePunctuator();
+      final out = punctuator.addPunct(text).trim();
+      return out.isEmpty ? text : out;
+    } catch (_) {
+      _punctUnavailable = true;
+      return text;
+    }
+  }
+
+  Future<sherpa.OfflinePunctuation> _ensurePunctuator() async {
+    if (!await isOnDeviceModelDownloaded('local-punct')) {
+      throw StateError('punctuation model not downloaded');
+    }
+    if (!_bindingsReady) {
+      sherpa.initBindings();
+      _bindingsReady = true;
+    }
+    final root = await modelsRoot();
+    return sherpa.OfflinePunctuation(
+      config: sherpa.OfflinePunctuationConfig(
+        model: sherpa.OfflinePunctuationModelConfig(
+          ctTransformer: '$root/punct/model.int8.onnx',
+          debug: false,
+        ),
+      ),
     );
   }
 
@@ -100,3 +140,11 @@ Uint8List _stripWavHeader(Uint8List bytes) {
 /// Re-exported so the WAV helper stays the single wrapping implementation.
 WavBytes wrapPcmAsWav(Uint8List pcm, {int sampleRate = 16000, int channels = 1}) =>
     WavBytes.fromPcm(pcm, sampleRate: sampleRate, numChannels: channels);
+
+/// Whether a transcript still wants punctuation restoration: enough CJK
+/// text to form a sentence and not one sentence mark yet. SenseVoice often
+/// punctuates zh by itself — only bare runs go through the model.
+bool needsCjkPunctuation(String text) {
+  final cjk = RegExp(r'[\u4e00-\u9fff]').allMatches(text).length;
+  return cjk >= 6 && !RegExp(r'[，。！？；：、,.!?;:]').hasMatch(text);
+}

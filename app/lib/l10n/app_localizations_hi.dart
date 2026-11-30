@@ -15620,4 +15620,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'ऑडियो शोर कम करना';
+
+  @override
+  String get providerKwsToggle => 'वेक वर्ड का पता लगाना';
 }

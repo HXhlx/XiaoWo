@@ -15405,4 +15405,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => '音声のノイズ除去';
+
+  @override
+  String get providerKwsToggle => 'ウェイクワード検出';
 }

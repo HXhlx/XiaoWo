@@ -27458,6 +27458,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Model download failed'**
   String get providerModelDownloadFailed;
+
+  /// Switch on the local-denoise provider card: clean the live audio stream before transcription
+  ///
+  /// In en, this message translates to:
+  /// **'Audio denoising'**
+  String get providerDenoiseToggle;
+
+  /// Switch on the local-kws provider card. The keyword spotter is not wired into recording yet
+  ///
+  /// In en, this message translates to:
+  /// **'Wake word detection'**
+  String get providerKwsToggle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

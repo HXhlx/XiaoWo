@@ -15674,4 +15674,10 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Smanjivanje šuma zvuka';
+
+  @override
+  String get providerKwsToggle => 'Prepoznavanje budne riječi';
 }

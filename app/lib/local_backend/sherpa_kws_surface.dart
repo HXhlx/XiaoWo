@@ -1,0 +1,98 @@
+import 'dart:convert' show utf8;
+import 'dart:typed_data';
+
+import 'package:omi/local_backend/audio_convert.dart';
+import 'package:omi/local_backend/on_device_models.dart';
+import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
+
+/// Wake phrases as sherpa `keywords.txt` lines: `pinyin tokens @display name`.
+/// The tokens are the wenetspeech zipformer model's tone-marked pinyin units.
+const kKwsKeywords = 'x iǎo w ō @小蜗\n'
+    'x iǎo w ō t óng x ué @小蜗同学\n'
+    'k āi sh ǐ sh ōu y īn @开始收音\n';
+
+/// Display names of every phrase in a `keywords.txt`-shaped buffer — the
+/// rows the card page lists as "what it listens for".
+List<String> parseKeywordLabels(String raw) => [
+      for (final line in raw.split('\n'))
+        if (line.trim().contains('@')) line.split('@').last.trim(),
+    ].where((l) => l.isNotEmpty).toList();
+
+/// `local-kws` card: streaming keyword spotting through sherpa-onnx
+/// (zipformer transducer, int8) in-process. An exposed capability only —
+/// nothing in the recording service consumes it yet; the card page switch
+/// (`SharedPreferencesUtil.kwsEnabled`) records the user's intent.
+class SherpaKws {
+  SherpaKws._(this._modelDir);
+
+  /// Opens the spotter over the downloaded `local-kws` model. Throws when
+  /// the model is absent — the card is `requiresModel`, so a caller reaching
+  /// here without it is a programming error, not a user state.
+  static Future<SherpaKws> open() async {
+    if (!await isOnDeviceModelDownloaded('local-kws')) {
+      throw StateError('kws model not downloaded (请在供应商卡片里下载唤醒词模型)');
+    }
+    sherpa.initBindings();
+    final dir = '${await modelsRoot()}/kws';
+    return SherpaKws._(dir);
+  }
+
+  final String _modelDir;
+
+  /// One independent spotting stream. Callers own its lifetime and must
+  /// [SherpaKwsSession.dispose] it.
+  SherpaKwsSession createSession({double threshold = 0.25}) {
+    final spotter = sherpa.KeywordSpotter(
+      sherpa.KeywordSpotterConfig(
+        model: sherpa.OnlineModelConfig(
+          transducer: sherpa.OnlineTransducerModelConfig(
+            encoder: '$_modelDir/encoder.int8.onnx',
+            decoder: '$_modelDir/decoder.int8.onnx',
+            joiner: '$_modelDir/joiner.int8.onnx',
+          ),
+          tokens: '$_modelDir/tokens.txt',
+          numThreads: 1,
+          debug: false,
+        ),
+        // The wake phrases ship in code, not as a downloaded file: no
+        // keywords.txt to keep in sync with the model. The size is the
+        // native buffer's byte count, i.e. UTF-8, not Dart code units.
+        keywordsBuf: kKwsKeywords,
+        keywordsBufSize: utf8.encode(kKwsKeywords).length,
+        keywordsThreshold: threshold,
+      ),
+    );
+    return SherpaKwsSession._(spotter);
+  }
+}
+
+class SherpaKwsSession {
+  SherpaKwsSession._(this._spotter) {
+    _stream = _spotter.createStream();
+  }
+
+  final sherpa.KeywordSpotter _spotter;
+  late final sherpa.OnlineStream _stream;
+  var _disposed = false;
+
+  /// Feeds one PCM16 16 kHz chunk. Returns the display name of a phrase the
+  /// spotter just recognised, or null. The stream resets after a hit.
+  String? accept(Uint8List pcm16) {
+    if (_disposed || pcm16.isEmpty) return null;
+    _stream.acceptWaveform(samples: pcm16ToFloats(pcm16), sampleRate: 16000);
+    while (_spotter.isReady(_stream)) {
+      _spotter.decode(_stream);
+    }
+    final keyword = _spotter.getResult(_stream).keyword;
+    if (keyword.isEmpty) return null;
+    _spotter.reset(_stream);
+    return keyword;
+  }
+
+  void dispose() {
+    if (_disposed) return;
+    _disposed = true;
+    _stream.free();
+    _spotter.free();
+  }
+}

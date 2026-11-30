@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:omi/backend/http/api/provider_settings.dart' as api;
+import 'package:omi/backend/preferences.dart';
 import 'package:omi/local_backend/on_device_models.dart' as models;
+import 'package:omi/local_backend/sherpa_kws_surface.dart';
 import 'package:omi/pages/settings/transcription/transcription_fields.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -56,6 +58,14 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
   /// Card id -> current download fraction 0–1 (only while in flight).
   final Map<String, double> _downloading = {};
 
+  /// Backend card switches (`/v1/provider/flags`); the `local-denoise`
+  /// switch reads `audio_denoise` from here. Empty when the backend is older.
+  Map<String, bool> _flags = const {};
+
+  /// The `local-kws` switch lives in app preferences, not on the backend:
+  /// nothing consumes the spotter server-side yet.
+  bool _kwsEnabled = false;
+
   @override
   void initState() {
     super.initState();
@@ -86,6 +96,15 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
       final catalog = await _api.getCatalog();
       final settings = await _api.getSettings();
       final active = await _api.getActive();
+      // The switches are secondary to the cards: an older backend without
+      // the flags route must not fail the whole page.
+      Map<String, bool> flags;
+      try {
+        flags = await _api.getFlags();
+      } on api.ProviderApiException {
+        flags = const {};
+      }
+      final kwsEnabled = SharedPreferencesUtil().kwsEnabled;
       if (!mounted) return;
       // On-device model cards: already-downloaded check is local (files on
       // disk), so the page reflects reality even before the backend row.
@@ -98,6 +117,8 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
         _catalog = catalog;
         _draft = settings;
         _active = active;
+        _flags = flags;
+        _kwsEnabled = kwsEnabled;
         _modelReady..clear()..addAll(ready);
         _loading = false;
       });
@@ -418,6 +439,7 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (needsModel) _modelDownloadRow(account.id),
+                  if (_modelReady.contains(account.id)) ..._cardSwitchRows(account.id),
                   for (final cap in caps) _modelRow(account, cap),
                   if (needsKey && !activated) ...[
                     const SizedBox(height: OmiSpacing.sm),
@@ -439,6 +461,71 @@ class _ProviderCardsPageState extends State<ProviderCardsPage> {
               ),
             ),
           ],
+        ],
+      ),
+    );
+  }
+
+  /// Switches a card carries once its model is present. `local-denoise`
+  /// writes to the backend (`audio_denoise`, applied by `/v4/listen`);
+  /// `local-kws` is an app preference — nothing consumes the spotter yet.
+  List<Widget> _cardSwitchRows(String id) => switch (id) {
+        'local-denoise' => [
+          _switchRow(
+            key: 'provider_flag_audio_denoise',
+            label: context.l10n.providerDenoiseToggle,
+            value: _flags['audio_denoise'] ?? false,
+            onChanged: (v) async {
+              try {
+                final flags = await _api.setFlag('audio_denoise', v);
+                if (mounted) setState(() => _flags = flags);
+              } catch (_) {
+                if (mounted) OmiFeedback.error(context, context.l10n.providerSaveFailed);
+              }
+            },
+          ),
+        ],
+        'local-kws' => [
+          _switchRow(
+            key: 'provider_flag_kws',
+            label: context.l10n.providerKwsToggle,
+            // The phrases ship in code with the spotter, so the card can
+            // always say what it listens for.
+            subtitle: parseKeywordLabels(kKwsKeywords).join('、'),
+            value: _kwsEnabled,
+            onChanged: (v) async {
+              setState(() => _kwsEnabled = v);
+              await SharedPreferencesUtil().setKwsEnabled(v);
+            },
+          ),
+        ],
+        _ => const [],
+      };
+
+  Widget _switchRow({
+    required String key,
+    required String label,
+    String? subtitle,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: OmiSpacing.md),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: OmiType.subhead),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 2),
+                  Text(subtitle, style: OmiType.footnote.copyWith(color: OmiColors.textTertiary)),
+                ],
+              ],
+            ),
+          ),
+          OmiSwitch(key: ValueKey(key), value: value, onChanged: onChanged),
         ],
       ),
     );

@@ -13,18 +13,80 @@ chain, so what the settings page shows is what a request actually uses.
 
 `tools/flutter_backend/lib/src/provider_catalog.dart` lists the channels:
 
-| id | label | services | key |
+| id | label | services | key | model download |
+|---|---|---|---|---|
+| `local-stt` | 本地 STT (FunASR) | speech to text | none | — |
+| `local-whisper` | 本地 ASR (Whisper) | speech to text | none | required |
+| `local-sensevoice` | 本地 ASR (SenseVoice) | speech to text | none | required |
+| `local-tts` | 本地 TTS (speaches) | text to speech | none | — |
+| `local-tts-sherpa` | 本地 TTS (Melo) | text to speech | none | required |
+| `local-llm` | 本地 LLM (llama.cpp) | language model | none | required |
+| `local-embed` | 本地嵌入 (bge) | embedding | none | required |
+| `local-diar` | 本地说话人分离 | — (see below) | none | required |
+| `local-denoise` | 本地降噪 (GTCRN) | — (switch) | none | required |
+| `local-kws` | 本地唤醒词 (KWS) | — (switch) | none | required |
+| `local-punct` | 本地标点 (CT-Transformer) | — (see below) | none | required |
+| `edge` | Edge TTS | text to speech | none | — |
+| `minimax` | MiniMax | stt, tts, llm, image | yes | — |
+| `qwen` | 千问 Token Plan | stt, tts, realtime, video | yes | — |
+| `unisound` | 云知声 | stt, tts | yes | — |
+| `mimo` | MiMo | tts, llm, image | yes | — |
+| `doubao` | 豆包 Agent Plan | stt, tts | yes | — |
+| `siliconflow` | 硅基流动 | stt | yes | — |
+| `modelscope` | 魔搭社区 | stt, tts, llm, image | yes | — |
+| `xfyun` | 讯飞 MaaS | stt, tts, llm | yes | — |
+| `custom` | 自定义 OpenAI 兼容 | llm | yes | — |
+
+Four of the model-download cards serve no routable capability — they exist so
+the card page can offer the download and a switch:
+
+- `local-diar`: `/v4/listen` keeps the capture while a conversation runs, and
+  `finalize` labels the transcript's speakers (overlap-matched diarization
+  spans). `from-segments` (the desktop path) never kept audio and is
+  explicitly skipped.
+- `local-denoise`: `/v4/listen` runs the stream through a streaming denoiser
+  while the card's `audio_denoise` switch is on. Fail-open — a broken model
+  passes raw chunks through.
+- `local-kws`: pure capability surface. The switch lives in app preferences
+  (`kwsEnabled`); nothing consumes the spotter yet.
+- `local-punct`: `local-sensevoice` post-processes its transcript with it when
+  the model is present and the text has no punctuation yet.
+
+## On-device models
+
+`app/lib/local_backend/on_device_models.dart` owns the download list; the
+bytes land in `<app support>/models/`. Mirrors are tried domestic-first
+(hf-mirror.com, then huggingface.co); models with no HF copy at all come from
+the k2-fsa GitHub release. Sizes are the published blob sizes.
+
+| card | model | download | source |
 |---|---|---|---|
-| `local-stt` | 本地 STT (FunASR) | speech to text | none |
-| `local-llm` | 本地 LLM (LiteLLM) | language model, image | none |
-| `local-tts` | 本地 TTS (speaches) | text to speech | none |
-| `edge` | Edge TTS | text to speech | none |
-| `minimax` | MiniMax | stt, tts, llm, image | yes |
-| `qwen` | 千问 Token Plan | stt, tts, realtime, video | yes |
-| `unisound` | 云知声 | stt, tts | yes |
-| `mimo` | MiMo | tts, llm, image | yes |
-| `doubao` | 豆包 Agent Plan | stt, tts | yes |
-| `siliconflow` | 硅基流动 | stt | yes |
+| `local-whisper` | ggml-tiny.bin | 78 MB | HF `ggerganov/whisper.cpp` |
+| `local-sensevoice` | sherpa-onnx sense-voice zh-en-ja-ko-yue int8 | 240 MB | HF `csukuangfj/sherpa-onnx-sense-voice-…` |
+| `local-embed` | bge-base-zh int8 + vocab | 103 MB | HF `Xenova/bge-base-zh-v1.5` |
+| `local-llm` | Qwen3-0.6B Q4_K_M GGUF | 397 MB | HF `unsloth/Qwen3-0.6B-GGUF` |
+| `local-tts-sherpa` | vits-melo-tts-zh_en int8 + lexicon + tokens + 3 rule fsts | 61 MB | HF `csukuangfj/vits-melo-tts-zh_en` |
+| `local-diar` | pyannote segmentation + 3D-Speaker CAM++ zh/en | 34 MB | HF `csukuangfj` |
+| `local-denoise` | GTCRN gtcrn_simple.onnx | 0.5 MB | k2-fsa release (sha256 pinned in source, verified) |
+| `local-kws` | zipformer wenetspeech 3.3M int8 (tar.bz2 → 4 files, ≈5 MB on disk) | 33 MB | k2-fsa release |
+| `local-punct` | ct-transformer zh-en int8 | 76 MB | HF mirror, byte-identical to the official k2-fsa tarball (sha256 verified) |
+
+The `local-kws` archive is the one `.tar.bz2` artifact: the downloader extracts
+the int8 encoder/decoder/joiner and `tokens.txt` out of it — a missing member
+fails the download rather than leaving a half model that looks present.
+
+GTCRN and the KWS zipformer have no Hugging Face copy (the `csukuangfj`
+repositories 401), so those two downloads depend on GitHub being reachable.
+
+## Switches
+
+| switch | where | effect |
+|---|---|---|
+| `audio_denoise` | `GET`/`PUT /v1/provider/flags` | `/v4/listen` denoises while on (default off) |
+| `kwsEnabled` | app `SharedPreferencesUtil` | user intent only; no consumer yet |
+
+Both switches show on the card page only after the card's model is
+downloaded.
 
 Each channel carries `staticModels` — one list per service, newest first. A card
 opens with every service it supports, each row a dropdown; the selected value is
@@ -63,6 +125,10 @@ transcription and `/v1/audio/speech` are implemented today.
 | GET | `/v1/provider/active` | service → activated card ids (the unified picker) |
 | PUT | `/v1/provider/key` | store a key; answers only `{activated: bool}` |
 | POST | `/v1/provider/discover` | candidate models for one card + service |
+| PUT | `/v1/provider/model` | report an on-device model downloaded (activates the card) |
+| DELETE | `/v1/provider/model` | drop the model row (card deactivates) |
+| GET | `/v1/provider/flags` | card switches (`audio_denoise`) |
+| PUT | `/v1/provider/flags` | flip a switch, returns the resulting flags |
 
 `/v1/auto/model-pick` and `/v1/tts/voices` now report the routed channel instead of
 the old constants.
@@ -78,10 +144,25 @@ provider per service.
 
 `tools/flutter_backend/test/provider_test.dart` covers catalog invariants, the
 newest-first ordering, settings round-trip, resolution skipping unactivated cards,
-and the HTTP surface. `app/test/unit/provider_settings_api_test.dart` pins the wire
+and the HTTP surface. `tools/flutter_backend/test/diarization_test.dart` covers
+the label matcher, the audio scratch table, the switches, and the
+`/v4/listen` → `finalize` chain with injected fakes.
+`app/test/unit/provider_settings_api_test.dart` pins the wire
 contract the page depends on.
 
 ```bash
 cd tools/flutter_backend && dart test
-cd app && flutter test test/unit/provider_settings_api_test.dart
+cd app && flutter test test/unit/provider_settings_api_test.dart test/unit/local_backend_pure_functions_test.dart
 ```
+
+## Known gaps (deliberate)
+
+- The phone app never calls `{id}/finalize` for a live capture (its
+  process-in-progress POST returns the benign 404, and the WAL runner creates
+  the conversation through `from-segments`, which skips diarization by
+  design). Diarized labels therefore materialize through an explicit
+  `finalize`/`reprocess` call — the desktop client or a direct request. A
+  phone-side trigger would need the runner to finalize after `from-segments`.
+- KWS has no resident consumer: the switch records intent only.
+- The melo TTS surface runs one engine load per synthesis (worker isolate);
+  a resident engine would cut ~1s off each reply.

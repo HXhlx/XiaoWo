@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 import 'chat.dart';
 import 'conversation.dart';
 import 'db.dart';
+import 'diarization.dart';
 import 'extra_routes.dart';
 import 'knowledge.dart';
 import 'llm_client.dart';
@@ -123,20 +124,69 @@ class Api {
   /// them and transcribes through the local worker, emitting Omi's segment
   /// array frames (`[{text,start,end,speaker,is_user}]`). Finalization happens
   /// when the client sends `{'type':'finalization_reason'...}` or closes.
+  ///
+  /// Two per-connection processors ride along, each inert unless its card is
+  /// active: the stream can run through a streaming denoiser (`local-denoise`,
+  /// switch on the card), and the whole capture can be kept in the store so
+  /// finalize can diarize it (`local-diar`).
   Future<Response> _listenSocket(Request req) async {
     final q = req.url.queryParameters;
     final sampleRate = int.tryParse(q['sample_rate'] ?? '') ?? 16000;
     final language = q['language'];
     final handler = webSocketHandler((WebSocketChannel channel, _) {
       final pcm = BytesBuilder(copy: false);
-      var conversationId = _uuid.v4();
+      final queryConversationId = (q['client_conversation_id'] ?? '').trim();
+      var conversationId = queryConversationId.isNotEmpty ? queryConversationId : _uuid.v4();
+      // True once the id is the client's: only such an id can reach
+      // finalize, so only then is keeping the capture worth the storage.
+      var conversationIdKnown = queryConversationId.isNotEmpty;
       var lastStart = 0.0;
+
+      // Diarization scratch: the whole capture, flushed to the store every
+      // 10s. Capped at 30 minutes of audio — past that the tail is dropped
+      // and late segments simply keep their live label.
+      final diar = _providers.diarizationActive;
+      final diarPcm = BytesBuilder(copy: false);
+      var diarBytes = 0;
+      final diarWindow = sampleRate * 2 * 10;
+      final diarCap = sampleRate * 2 * 1800;
+      void keepForDiarization(Uint8List bytes) {
+        if (!diar || diarBytes >= diarCap) return;
+        diarPcm.add(bytes);
+        diarBytes += bytes.length;
+        if (diarPcm.length >= diarWindow) {
+          _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(),
+              sampleRate: sampleRate);
+        }
+      }
+
+      // Denoiser: one stateful session per connection, created on first use.
+      // A session that fails is abandoned for the rest of the capture — the
+      // raw chunks keep the stream flowing.
+      DenoiseSession? denoiser;
+      var denoiseBroken = false;
+      Uint8List denoise(Uint8List bytes) {
+        if (denoiseBroken) return bytes;
+        final surface = _providers.localDenoise;
+        if (!_providers.denoiseActive || surface == null) return bytes;
+        try {
+          return (denoiser ??= surface.create()).process(bytes, sampleRate: sampleRate);
+        } catch (_) {
+          denoiseBroken = true;
+          return bytes;
+        }
+      }
 
       Future<void> flush() async {
         if (pcm.length < sampleRate * 2 * 0.5) return; // <0.5s: nothing useful
         final bytes = pcm.takeBytes();
+        // STT and the diarization buffer see the same bytes, so segment
+        // times and speaker spans share one timeline. Both happen before
+        // the first await: the stored audio must never lag a close.
+        final clean = denoise(bytes);
+        keepForDiarization(clean);
         try {
-          final result = await _stt.transcribePcm(bytes, sampleRate: sampleRate, language: language);
+          final result = await _stt.transcribePcm(clean, sampleRate: sampleRate, language: language);
           final segs = <Map<String, dynamic>>[];
           for (final s in result.segments) {
             segs.add({
@@ -179,18 +229,59 @@ class Api {
                 jsonEncode({'type': 'conversation_processing_completed', 'conversation_id': conversationId}),
               );
             }
-            if (msg['client_conversation_id'] != null) {
-              conversationId = msg['client_conversation_id'] as String;
+            final lateId = msg['client_conversation_id'];
+            if (lateId is String && lateId.isNotEmpty) {
+              // The id arrived after audio landed under the placeholder:
+              // move the rows so finalize finds them under the real id.
+              if (!conversationIdKnown) {
+                _conversations.rekeyConversationAudio(conversationId, lateId);
+              }
+              conversationId = lateId;
+              conversationIdKnown = true;
             }
           }
         },
         onDone: () async {
           await flush();
+          if (diar && diarPcm.isNotEmpty && conversationIdKnown) {
+            _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(),
+                sampleRate: sampleRate);
+          }
+          // A server-minted id never reaches finalize: nothing can reference
+          // the rows, so they go now rather than at the boot sweep.
+          if (!conversationIdKnown) _conversations.clearConversationAudio(conversationId);
+          denoiser?.free();
           await channel.sink.close();
         },
       );
     });
     return handler(req);
+  }
+
+  /// Speaker labels for a finalized live capture: the whole-capture audio
+  /// `/v4/listen` kept for this conversation goes through the diarizer, the
+  /// spans are matched to the transcript by time overlap, and the labels
+  /// land in `transcript_segments.speaker`. Best-effort — no kept audio
+  /// (desktop `from-segments`, card off), a diarizer error or an empty
+  /// result leaves the transcript as it is; the pipeline runs either way.
+  /// The audio rows go whatever happens.
+  Future<void> _applyDiarization(String conversationId) async {
+    final audio = _conversations.conversationAudio(conversationId);
+    if (audio == null) return;
+    try {
+      final surface = _providers.localDiar;
+      if (surface != null && _providers.diarizationActive) {
+        final spans = await surface.diarize(audio.pcm, sampleRate: audio.sampleRate);
+        final segments = _conversations.segments(conversationId);
+        if (segments.isNotEmpty && spans.isNotEmpty) {
+          _conversations.applySpeakerLabels(conversationId, matchSpeakers(segments, spans));
+        }
+      }
+    } catch (_) {
+      // Diarization is an enhancement: never block the pipeline.
+    } finally {
+      _conversations.clearConversationAudio(conversationId);
+    }
   }
 
   /// `/v2/voice-message/transcribe-stream`: one-shot PTT stream; hand back the
@@ -276,10 +367,12 @@ class Api {
         return _json({'detail': 'channel requires no on-device model'}, status: 400);
       }
       // Model is optional in the wire call: the catalog's static list is the
-      // default selection (whisper 'tiny', sensevoice 'int8').
+      // default selection (whisper 'tiny', sensevoice 'int8', llm
+      // 'qwen3-0.6b-q4_k_m'). Every requiresModel card has exactly one
+      // capability today; firstOrNull keeps that assumption local.
       final model = (body['model'] as String?)?.isNotEmpty == true
           ? body['model'] as String
-          : (d.staticModels['asr']?.firstOrNull ?? '');
+          : (d.staticModels.entries.firstOrNull?.value.firstOrNull ?? '');
       final size = (body['sizeBytes'] as num?)?.toInt() ?? 0;
       _providers.keys.setModelState(id, model: model, sizeBytes: size);
       return _json({
@@ -319,6 +412,18 @@ class Api {
         'discoverable': urls.isNotEmpty,
         'urls': urls,
       });
+    }
+
+    // ---- card switches ----
+    // Booleans the card page toggles that are neither routes nor keys.
+    if (path == 'v1/provider/flags' && method == 'GET') {
+      return _json(_providers.flags());
+    }
+    if (path == 'v1/provider/flags' && (method == 'PUT' || method == 'POST')) {
+      final body = await _body(req);
+      final denoise = body['audio_denoise'];
+      if (denoise is bool) _providers.setAudioDenoise(denoise);
+      return _json(_providers.flags());
     }
 
     // ---- health ----
@@ -1001,6 +1106,9 @@ class Api {
       return _json({'count': _conversations.count()});
     }
     if (path == 'v1/conversations/from-segments' && method == 'POST') {
+      // Desktop path: segments arrive ready-made and no capture audio was
+      // kept, so speaker diarization does not apply here (the transcript
+      // keeps whatever speakers the client sent).
       final body = await _body(req);
       final segs = (body['transcript_segments'] as List? ?? body['segments'] as List? ?? [])
           .map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>))
@@ -1042,6 +1150,8 @@ class Api {
       if (tail == 'finalize' && method == 'POST') {
         final c = _conversations.get(id);
         if (c == null) return _json({'detail': 'Conversation not found'}, status: 404);
+        // Speaker labels first: the pipeline's notes read the transcript.
+        await _applyDiarization(id);
         final result = await _pipeline.process(id);
         return _json({
           ..._conversations.toWire(id),

@@ -15674,4 +15674,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get providerModelDownloadFailed => 'Model download failed';
+
+  @override
+  String get providerDenoiseToggle => 'Penapisan bising audio';
+
+  @override
+  String get providerKwsToggle => 'Pengesanan kata bangun';
 }

@@ -20,13 +20,17 @@ to it.
 
 Embedded deployments run inference in-process through on-device surfaces —
 whisper.cpp (`local-stt`/`local-whisper`), sherpa-onnx SenseVoice
-(`local-sensevoice`), system speech TTS (`local-tts`), bge embeddings via
-onnxruntime_v2 (`local-embed`) — injected through `LocalBackendServer.start`.
+(`local-sensevoice`), system speech TTS (`local-tts`) and sherpa-onnx Melo
+(`local-tts-sherpa`), llama.cpp (`local-llm`), bge embeddings via
+onnxruntime_v2 (`local-embed`), plus the two `/v4/listen` processors:
+sherpa-onnx speaker diarization (`local-diar`) and streaming GTCRN denoise
+(`local-denoise`). All are injected through `LocalBackendServer.start`.
 When a surface is absent the corresponding route degrades to a documented
 status (STT/TTS 503; embeddings stubbed at 1024 dims) instead of crashing.
 
 Provider cards let the app pick a different channel and model per service, and
-every call resolves through that route. See [PROVIDER_CARDS.md](PROVIDER_CARDS.md).
+every call resolves through that route. See [PROVIDER_CARDS.md](PROVIDER_CARDS.md)
+for the card list, the on-device model download sources, and the card switches.
 
 ## Surface
 
@@ -46,7 +50,14 @@ every call resolves through that route. See [PROVIDER_CARDS.md](PROVIDER_CARDS.m
 - **speech**: `v1/stt/transcribe`, `v2/voice-message/transcribe`,
   `v1/tts/voices`, `v1/users/voice`, `v2|v1/tts/synthesize`.
 - **live**: WebSocket `v4/listen` + `v4/web/listen` (PCM batching → local STT,
-  小蜗协议同款 segment-array and finalization frames), `v2/voice-message/transcribe-stream`.
+  小蜗协议同款 segment-array and finalization frames),
+  `v2/voice-message/transcribe-stream`. While the `local-denoise` card is
+  active and its switch (`audio_denoise`) is on, the stream runs through a
+  streaming denoiser (fail-open: a broken model passes raw chunks through).
+  While `local-diar` is active, the whole capture is kept in the
+  `conversation_audio` scratch table (10s rows, capped at 30 minutes) and
+  `finalize` labels the transcript's speakers from it before the pipeline
+  runs; the rows go afterwards whatever happened.
 - **desktop glue**: `v2/realtime/session` (inert mint), `v1/proxy/gemini/*`
   (generateContent via LLM, embeddings stubbed), `v2/desktop/prompts`,
   `v1/users/me/{subscription,usage-quota,trial}`, `v1/auto/model-pick`.
@@ -77,7 +88,7 @@ docs/PORT-PLAN.md          the original port plan (historical)
 
 ```bash
 dart analyze        # clean
-dart test           # 59 tests
+dart test           # 112 tests
 ```
 
 ## Not ported
