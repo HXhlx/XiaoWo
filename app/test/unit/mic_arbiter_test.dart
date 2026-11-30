@@ -93,7 +93,7 @@ void main() {
 
     test('second stack contends while first holds the mic', () async {
       await startMic(a);
-      expect(() => startMic(b), throwsStateError);
+      await expectLater(startMic(b), throwsStateError);
       expect(micB.startCalls, 0);
     });
 
@@ -123,7 +123,7 @@ void main() {
 
     test('startBatch contends while the other stack holds the mic', () async {
       await startMic(b);
-      expect(() => a.startBatch(), throwsStateError);
+      await expectLater(a.startBatch(), throwsStateError);
       expect(micA.startBatchCalls, 0);
     });
 

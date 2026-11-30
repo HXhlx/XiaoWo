@@ -6,9 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/pages/home/page.dart';
 import 'package:omi/pages/settings/restore_account.dart';
 import 'package:omi/pages/onboarding/permissions/permissions_checker.dart';
+import 'package:omi/pages/onboarding/local/local_fork_onboarding_flow.dart';
 import 'package:omi/pages/onboarding/wrapper.dart';
 import 'package:omi/providers/auth_provider.dart';
 import 'package:omi/services/account_cutover/account_cutover_blocking_gate.dart';
@@ -66,6 +68,15 @@ class _MobileAppState extends State<MobileApp> {
             },
             productBuilder: (context) => AccountCutoverBlockingGate(
               productBuilder: (context) {
+                if (localFork) {
+                  if (!SharedPreferencesUtil().onboardingCompleted) {
+                    return const LocalForkOnboardingFlow();
+                  }
+                  if (!SharedPreferencesUtil().permissionsCompleted) {
+                    return const _PermissionsGate();
+                  }
+                  return const HomePageWrapper();
+                }
                 // Returning users who haven't yet given consent under the new
                 // model must see the consent screen before any AI processing
                 // begins, even if the server says they completed onboarding

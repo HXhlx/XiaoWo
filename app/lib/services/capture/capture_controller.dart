@@ -93,6 +93,7 @@ import 'package:omi/services/wals.dart';
 import 'package:omi/services/wals/mobile_standard_batch.dart';
 import 'package:omi/services/live_preview/live_preview_controller.dart';
 import 'package:omi/services/live_preview/local_preview_admission.dart';
+import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/utils/alerts/app_snackbar.dart';
 import 'package:omi/utils/batch_recording.dart';
 import 'package:omi/utils/enums.dart';
@@ -3215,6 +3216,7 @@ class CaptureController extends ChangeNotifier
     setIsWalSupported(true);
 
     try {
+      await WakeWordListener.instance.suspendForCapture();
       await _phoneMic.start(
         onByteReceived: (bytes) {
           if (!_admitsCapture(revision)) return;
@@ -3275,6 +3277,7 @@ class CaptureController extends ChangeNotifier
       updateRecordingState(RecordingState.stop);
       await _socket?.stop(reason: 'phone mic start failed');
       _recordingTelemetry.failStart(failureClass: 'capture_unavailable');
+      await WakeWordListener.instance.resumeAfterCapture();
       return CaptureStageFailure(e);
     }
     return null;
@@ -3312,6 +3315,7 @@ class CaptureController extends ChangeNotifier
     await _socket?.stop(reason: 'stop stream recording', userStop: reason == 'user_stopped');
     _recordingTelemetry.complete(reason: reason);
     await _clearPhoneRestoreMarker();
+    await WakeWordListener.instance.resumeAfterCapture();
     return true;
   }
 
@@ -3332,6 +3336,7 @@ class CaptureController extends ChangeNotifier
     await _cleanupCurrentState();
     updateRecordingState(RecordingState.stop);
     _recordingTelemetry.complete(reason: reason);
+    await WakeWordListener.instance.resumeAfterCapture();
     return true;
   }
 
@@ -3463,6 +3468,7 @@ class CaptureController extends ChangeNotifier
     _offlineMuteStartedAt = isPaused ? _nowSeconds : null;
 
     try {
+      await WakeWordListener.instance.suspendForCapture();
       await (_phoneMicBatchRecorder ?? _phoneMic).startBatch(
         onStop: () {
           if (!_micInterrupted && !_phoneMicBatchRestartInFlight) {
@@ -3487,6 +3493,7 @@ class CaptureController extends ChangeNotifier
       _endOfflineSession();
       updateRecordingState(RecordingState.stop);
       _recordingTelemetry.failStart(failureClass: 'capture_unavailable');
+      await WakeWordListener.instance.resumeAfterCapture();
       return CaptureStageFailure(e);
     }
     return null;
