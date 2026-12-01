@@ -804,6 +804,43 @@ class Api {
     if (path == 'v2/apps' && method == 'GET') {
       return _json({'data': _apps(), 'count': _apps().length, 'has_more': false, 'offset': 0, 'limit': 0});
     }
+    // The chat drawer's app picker. Its client decodes this body with the
+    // generated `AppSearchResponse`, where `filters` and `pagination` are
+    // required: the old `{data, count, has_more}` stub answered 200 but failed
+    // that decode, so the picker said the chat apps could not be loaded.
+    if (path == 'v2/apps/search' && method == 'GET') {
+      final q = req.url.queryParameters;
+      final installedOnly = q['installed_apps'] == 'true';
+      final capability = q['capability'];
+      final offset = int.tryParse(q['offset'] ?? '') ?? 0;
+      final limit = int.tryParse(q['limit'] ?? '') ?? 20;
+      var apps = _apps();
+      if (installedOnly) apps = apps.where((a) => a['enabled'] == true).toList();
+      if (capability != null && capability.isNotEmpty) {
+        apps = apps.where((a) => (a['capabilities'] as List?)?.contains(capability) ?? false).toList();
+      }
+      final page = apps.skip(offset).take(limit).toList();
+      return _json({
+        'data': page,
+        'filters': {
+          'query': q['q'],
+          'category': q['category'],
+          'rating': q['rating'] == null ? null : double.tryParse(q['rating']!),
+          'capability': capability,
+          'sort': q['sort'] ?? 'installs',
+          'my_apps': q['my_apps'] == 'true',
+          'installed_apps': installedOnly,
+        },
+        'pagination': {
+          'total': apps.length,
+          'count': page.length,
+          'offset': offset,
+          'limit': limit,
+          'hasNext': offset + page.length < apps.length,
+          'hasPrevious': offset > 0,
+        },
+      });
+    }
     if ((path == 'v1/apps' || path == 'v1/apps/enabled') && method == 'GET') {
       if (path == 'v1/apps/enabled') {
         return _json(_apps().map((a) => a['id']).toList());

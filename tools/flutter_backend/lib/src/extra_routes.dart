@@ -359,9 +359,7 @@ class ExtraRoutes {
     }
 
     // ---- apps extras ----
-    if (path == 'v2/apps/search' && m == 'GET') {
-      return _json({'data': <Object>[], 'count': 0, 'has_more': false});
-    }
+    // `v2/apps/search` is owned by the router (it needs the seeded catalog).
     if (path.startsWith('v2/apps/capability/') && m == 'GET') {
       return _json({'data': <Object>[], 'groups': <Object>[], 'count': 0});
     }
@@ -646,7 +644,13 @@ class ExtraRoutes {
       return _json({'status': 'ok', 'oauth_url': ''});
     }
     if (path.startsWith('v1/messaging/')) {
-      if (m == 'GET') return _json(<Object>[]);
+      // `GET /v1/messaging/links` decodes into `ChannelLinksResponse`, whose
+      // `links` list is required; a bare array fails the client decode.
+      if (m == 'GET') {
+        return path == 'v1/messaging/links'
+            ? _json({'links': <Object>[], 'availability': <String, Object>{}})
+            : _json(<Object>[]);
+      }
       return _json({'status': 'ok'});
     }
     if (path.startsWith('v1/phone/')) {

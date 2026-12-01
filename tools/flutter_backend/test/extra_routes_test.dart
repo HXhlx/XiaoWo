@@ -77,6 +77,37 @@ void main() {
     expect((await send('GET', '/v1/knowledge-graph'))['status'], 200);
     expect((await send('GET', '/v1/agent/tools'))['status'], 200);
   });
+
+  // The chat drawer decodes these two bodies with the generated
+  // `AppSearchResponse` / `ChannelLinksResponse`, which require `filters` +
+  // `pagination` and a `links` list. Stubs missing them answered 200 but made
+  // the drawer report that the chat apps could not be loaded.
+  test('apps search answers the client contract with chat-capable apps', () async {
+    final res = await send('GET', '/v2/apps/search?installed_apps=true&offset=0&limit=100');
+    expect(res['status'], 200);
+    final body = res['body'] as Map<String, dynamic>;
+    final filters = body['filters'] as Map<String, dynamic>;
+    expect(filters['sort'], isA<String>());
+    final pagination = body['pagination'] as Map<String, dynamic>;
+    for (final key in ['total', 'count', 'offset', 'limit', 'hasNext', 'hasPrevious']) {
+      expect(pagination.containsKey(key), isTrue, reason: key);
+    }
+    final data = body['data'] as List;
+    expect(data, isNotEmpty);
+    expect(
+      data.any((app) => ((app as Map)['capabilities'] as List).contains('persona')),
+      isTrue,
+      reason: 'the drawer keeps only chat/persona apps',
+    );
+  });
+
+  test('messaging links answers the client contract', () async {
+    final res = await send('GET', '/v1/messaging/links');
+    expect(res['status'], 200);
+    final body = res['body'] as Map<String, dynamic>;
+    expect(body['links'], isEmpty);
+    expect(body['availability'], isA<Map<String, dynamic>>());
+  });
 }
 
 dynamic _tryJson(String s) {
