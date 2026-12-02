@@ -47,11 +47,11 @@ const Map<String, List<OnDeviceModelFile>> kOnDeviceModels = {
     ]),
   ],
   'local-sensevoice': [
-    OnDeviceModelFile('sensevoice/model.int8.onnx', [
+    OnDeviceModelFile('asr/model.int8.onnx', [
       '${_hf}csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/model.int8.onnx',
       '${_hfBackup}csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/model.int8.onnx',
     ]),
-    OnDeviceModelFile('sensevoice/tokens.txt', [
+    OnDeviceModelFile('asr/tokens.txt', [
       '${_hf}csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/tokens.txt',
       '${_hfBackup}csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/tokens.txt',
     ]),
@@ -179,8 +179,7 @@ Future<int> downloadOnDeviceModel(
 }) async {
   final files = kOnDeviceModels[channelId];
   if (files == null) throw ArgumentError('no on-demand model for $channelId');
-  final support = await getApplicationSupportDirectory();
-  final modelsDir = Directory('${support.path}/models');
+  final modelsDir = Directory(await modelsRoot());
   await modelsDir.create(recursive: true);
   final c = client ?? http.Client();
   var totalBytes = 0;
@@ -281,10 +280,10 @@ List<String> _relativeTargets(OnDeviceModelFile f) => f.archiveMembers.isEmpty
 Future<bool> isOnDeviceModelDownloaded(String channelId) async {
   final files = kOnDeviceModels[channelId];
   if (files == null) return false;
-  final support = await getApplicationSupportDirectory();
+  final root = await modelsRoot();
   for (final f in files) {
     for (final rel in _relativeTargets(f)) {
-      final file = File('${support.path}/models/$rel');
+      final file = File('$root/$rel');
       if (!await file.exists()) return false;
       if (await file.length() == 0) return false;
     }
@@ -296,10 +295,10 @@ Future<bool> isOnDeviceModelDownloaded(String channelId) async {
 Future<void> deleteOnDeviceModel(String channelId) async {
   final files = kOnDeviceModels[channelId];
   if (files == null) return;
-  final support = await getApplicationSupportDirectory();
+  final root = await modelsRoot();
   for (final f in files) {
     for (final rel in _relativeTargets(f)) {
-      final file = File('${support.path}/models/$rel');
+      final file = File('$root/$rel');
       if (await file.exists()) await file.delete();
     }
   }
@@ -307,13 +306,31 @@ Future<void> deleteOnDeviceModel(String channelId) async {
 
 /// Reads a downloaded model file's bytes (the sensevoice surface loads these).
 Future<Uint8List> readOnDeviceModelFile(String channelId, String relativePath) async {
-  final support = await getApplicationSupportDirectory();
-  return File('${support.path}/models/$relativePath').readAsBytes();
+  return File('${await modelsRoot()}/$relativePath').readAsBytes();
 }
 
-/// The models directory path (`<app support>/models`), for surfaces that
-/// build native config paths from it.
+/// Windows dev disk. Phone builds have no Z: and stay on app support.
+const kWindowsModelsRoot = r'Z:\models\xiaowo';
+
+/// Override for tests. Empty means the platform default.
+const kModelsDirEnv = 'XIAOWO_MODELS_DIR';
+
+/// Model root. On this machine that is `Z:\models\xiaowo`, with one folder
+/// per kind (`asr`, `tts`, `embed`, `llm`, `vlm`, `diar`, `kws`, …).
 Future<String> modelsRoot() async {
+  final fromEnv = Platform.environment[kModelsDirEnv];
+  if (fromEnv != null && fromEnv.trim().isNotEmpty) {
+    final dir = Directory(fromEnv.trim());
+    await dir.create(recursive: true);
+    return dir.path;
+  }
+  if (Platform.isWindows && await Directory(r'Z:\').exists()) {
+    final dir = Directory(kWindowsModelsRoot);
+    await dir.create(recursive: true);
+    return dir.path;
+  }
   final support = await getApplicationSupportDirectory();
-  return '${support.path}/models';
+  final dir = Directory('${support.path}/models');
+  await dir.create(recursive: true);
+  return dir.path;
 }

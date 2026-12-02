@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -19,6 +20,7 @@ import 'provider_discovery.dart';
 import 'provider_router.dart';
 import 'provider_settings.dart';
 import 'provider_surfaces.dart';
+import 'scene_vision.dart';
 import 'store.dart';
 import 'stt_client.dart';
 import 'tts.dart';
@@ -142,6 +144,7 @@ class Api {
       // finalize, so only then is keeping the capture worth the storage.
       var conversationIdKnown = queryConversationId.isNotEmpty;
       var lastStart = 0.0;
+      final images = ImageChunkAssembler();
 
       // Diarization scratch: the whole capture, flushed to the store every
       // 10s. Capped at 30 minutes of audio — past that the tail is dropped
@@ -224,6 +227,13 @@ class Api {
               return;
             }
             final type = msg['type']?.toString();
+            if (type == 'image_chunk') {
+              final image = images.add(msg);
+              if (image != null) {
+                final tempId = msg['id']! as String;
+                unawaited(_describePhoto(channel, image, tempId, () => conversationId));
+              }
+            }
             if (type == 'stop' || type == 'finalization_reason' || (msg['finalization_reason'] != null)) {
               await flush();
               channel.sink.add(
@@ -236,6 +246,7 @@ class Api {
               // move the rows so finalize finds them under the real id.
               if (!conversationIdKnown) {
                 _conversations.rekeyConversationAudio(conversationId, lateId);
+                _conversations.rekeyPhotos(conversationId, lateId);
               }
               conversationId = lateId;
               conversationIdKnown = true;
@@ -257,6 +268,43 @@ class Api {
       );
     });
     return handler(req);
+  }
+
+  /// Glass photo path: `image_chunk` is already reassembled. Emit the same
+  /// two events the app already applies, and keep the photo for a later GET.
+  /// A missing vision route discards the photo instead of failing the socket.
+  Future<void> _describePhoto(
+    WebSocketChannel channel,
+    String imageB64,
+    String tempId,
+    String Function() conversationId,
+  ) async {
+    final photoId = _uuid.v4();
+    try {
+      channel.sink.add(jsonEncode(photoProcessingEvent(tempId, photoId)));
+    } catch (_) {
+      return;
+    }
+    String description;
+    var discarded = false;
+    try {
+      description = await describeSceneOnChain(_providers, imageB64);
+      discarded = description.isEmpty;
+    } catch (_) {
+      description = sceneDescribeFailed;
+      discarded = true;
+    }
+    _conversations.appendPhoto(conversationId(), {
+      'id': photoId,
+      'base64': imageB64,
+      'description': description,
+      'discarded': discarded,
+      'content_type': 'image/jpeg',
+      'created_at': DateTime.now().toUtc().toIso8601String(),
+    });
+    try {
+      channel.sink.add(jsonEncode(photoDescribedEvent(photoId, description, discarded: discarded)));
+    } catch (_) {}
   }
 
   /// Speaker labels for a finalized live capture: the whole-capture audio

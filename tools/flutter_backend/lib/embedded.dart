@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
@@ -48,6 +49,7 @@ class LocalBackendServer {
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
+    Future<String> Function(String modelId, Uint8List jpeg)? localScene,
   }) async {
     final file = File(dbPath);
     await file.parent.create(recursive: true);
@@ -68,6 +70,7 @@ class LocalBackendServer {
         localEmbed: localEmbed,
         localDiar: localDiar,
         localDenoise: localDenoise,
+        localScene: localScene,
       ),
       InternetAddress.loopbackIPv4,
       port,
@@ -83,6 +86,7 @@ class LocalBackendServer {
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
+    Future<String> Function(String modelId, Uint8List jpeg)? localScene,
   }) =>
       const Pipeline()
           .addMiddleware(logRequests())
@@ -98,6 +102,7 @@ class LocalBackendServer {
                 localEmbed: localEmbed,
                 localDiar: localDiar,
                 localDenoise: localDenoise,
+                localScene: localScene,
                 onFallback: (from, to, error) =>
                     print('llm fallback: $from -> $to ($error)'),
               ),

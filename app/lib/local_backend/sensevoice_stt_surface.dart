@@ -34,11 +34,11 @@ class SenseVoiceSttSurface implements SttSurface {
       sherpa.OfflineRecognizerConfig(
         model: sherpa.OfflineModelConfig(
           senseVoice: sherpa.OfflineSenseVoiceModelConfig(
-            model: '$root/sensevoice/model.int8.onnx',
+            model: '$root/asr/model.int8.onnx',
             language: '',
             useInverseTextNormalization: true,
           ),
-          tokens: '$root/sensevoice/tokens.txt',
+          tokens: '$root/asr/tokens.txt',
         ),
       ),
     );
