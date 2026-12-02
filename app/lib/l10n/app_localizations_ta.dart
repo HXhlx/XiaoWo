@@ -16915,4 +16915,17 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+  @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
+
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo இந்தச் சாதனத்தில் இயங்குகிறது. உரையாடல்கள், பதிவுகள் மற்றும் தனிப்பட்ட தகவல்கள் இயல்பாகவே இந்தச் சாதனத்திலேயே இருக்கும். அந்தச் சேவைக்காக வழங்குநர் கார்டுகளில் நீங்கள் கிளவுட் வழங்குநரைத் செயல்படுத்தினால் மட்டுமே தரவு மூன்றாம் தரப்புக்கு அனுப்பப்படும்.';
 }

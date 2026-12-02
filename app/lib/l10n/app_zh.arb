@@ -5058,5 +5058,9 @@
     "wakeWordTokensInvalid": "这些拼音不在模型的词表里。",
     "wakeWordSaved": "唤醒词已保存",
     "wakeWordNotificationTitle": "小蜗已唤醒",
-    "wakeWordNotificationBody": "点按开始语音对话。"
+    "wakeWordNotificationBody": "点按开始语音对话。",
+    "providerLocalCard": "本地模型",
+    "providerLocalCardSubtitle": "本机运行，模型按需下载。",
+    "providerCapabilityEmbed": "嵌入",
+    "consentDataMessageLocal": "小蜗在您的设备上运行。对话、录音与个人信息默认保存在本设备。只有在「供应商卡片」中为某项服务启用云端供应商后，该服务处理的数据才会发送给该供应商。"
 }

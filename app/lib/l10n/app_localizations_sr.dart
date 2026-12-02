@@ -16796,4 +16796,17 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+  @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
+
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo ради на овом уређају. Разговори, снимци и лични подаци по подразумеваном остају на овом уређају. Подаци се шаљу трећој страни само када у картицама провајдера активирате провајдера у облаку за ту услугу.';
 }

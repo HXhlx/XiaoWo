@@ -5144,5 +5144,9 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
+    "providerCapabilityEmbed": "Embedding",
+    "consentDataMessageLocal": "A XiaoWo ezen az eszközön fut. A beszélgetések, felvételek és személyes adatok alapértelmezés szerint ezen az eszközön maradnak. Adatok csak akkor kerülnek harmadik félhez, ha az adott szolgáltatáshoz a szolgáltatókártyákon felhőszolgáltatót aktiválsz."
 }

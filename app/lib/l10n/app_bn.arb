@@ -12554,5 +12554,9 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
+    "providerCapabilityEmbed": "Embedding",
+    "consentDataMessageLocal": "XiaoWo এই ডিভাইসে চলে। কথোপকথন, রেকর্ডিং এবং ব্যক্তিগত তথ্য ডিফল্টভাবে এই ডিভাইসে থাকে। আপনি শুধুমাত্র প্রোভাইডার কার্ডে সেই পরিষেবার জন্য একজন ক্লাউড প্রোভাইডার সক্রিয় করলে তৃতীয় পক্ষের কাছে ডেটা পাঠানো হয়।"
 }

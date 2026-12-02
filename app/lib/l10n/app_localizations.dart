@@ -29730,4 +29730,28 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
     'that was used.',
   );
+  /// Single card that groups every on-device model and utility
+  ///
+  /// In en, this message translates to:
+  /// **'Local models'**
+  String get providerLocalCard;
+
+  /// Local models card intro
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on this device. Models download on demand.'**
+  String get providerLocalCardSubtitle;
+
+  /// Provider capability label
+  ///
+  /// In en, this message translates to:
+  /// **'Embedding'**
+  String get providerCapabilityEmbed;
+
+
+  /// Local-fork onboarding: data stays on device unless the user activates a cloud provider
+  ///
+  /// In en, this message translates to:
+  /// **'XiaoWo runs on this device. Conversations, recordings, and personal information stay on this device by default. Data is sent to a third party only when you activate a cloud provider for that service in Provider cards.'**
+  String get consentDataMessageLocal;
 }

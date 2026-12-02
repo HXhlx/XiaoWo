@@ -5048,5 +5048,9 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
+    "providerCapabilityEmbed": "Embedding",
+    "consentDataMessageLocal": "XiaoWo veikia šiame įrenginyje. Pokalbiai, įrašai ir asmeninė informacija pagal numatytuosius nustatymus lieka šiame įrenginyje. Duomenys trečiajai šaliai siunčiami tik tada, kai tiekėjų kortelėse tai paslaugai aktyvuojate debesijos tiekėją."
 }

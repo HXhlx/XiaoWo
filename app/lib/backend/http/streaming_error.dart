@@ -9,6 +9,9 @@ enum ChatStreamFailureClass {
   timeout,
   quota,
   notSignedIn,
+  // No provider route is configured for the capability (a setup problem the
+  // user fixes on the provider cards, not a server fault).
+  providerRequired,
   unknown,
 }
 

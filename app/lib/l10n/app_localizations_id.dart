@@ -16806,4 +16806,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+  @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
+
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo berjalan di perangkat ini. Percakapan, rekaman, dan informasi pribadi secara default tetap berada di perangkat ini. Data dikirim ke pihak ketiga hanya saat Anda mengaktifkan penyedia cloud untuk layanan tersebut di kartu penyedia.';
 }

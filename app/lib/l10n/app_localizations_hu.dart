@@ -16849,4 +16849,17 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+  @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
+
+
+  @override
+  String get consentDataMessageLocal =>
+      'A XiaoWo ezen az eszközön fut. A beszélgetések, felvételek és személyes adatok alapértelmezés szerint ezen az eszközön maradnak. Adatok csak akkor kerülnek harmadik félhez, ha az adott szolgáltatáshoz a szolgáltatókártyákon felhőszolgáltatót aktiválsz.';
 }

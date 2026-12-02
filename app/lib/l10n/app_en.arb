@@ -20705,5 +20705,21 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "providerLocalCard": "Local models",
+    "@providerLocalCard": {
+    "description": "Single card that groups every on-device model and utility"
+},
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
+    "@providerLocalCardSubtitle": {
+    "description": "Local models card intro"
+},
+    "providerCapabilityEmbed": "Embedding",
+    "@providerCapabilityEmbed": {
+    "description": "Provider capability label"
+},
+    "consentDataMessageLocal": "XiaoWo runs on this device. Conversations, recordings, and personal information stay on this device by default. Data is sent to a third party only when you activate a cloud provider for that service in Provider cards.",
+    "@consentDataMessageLocal": {
+    "description": "Local-fork onboarding: data stays on device unless the user activates a cloud provider"
+}
 }

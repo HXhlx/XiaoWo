@@ -16813,4 +16813,17 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+  @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
+
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo veikia šiame įrenginyje. Pokalbiai, įrašai ir asmeninė informacija pagal numatytuosius nustatymus lieka šiame įrenginyje. Duomenys trečiajai šaliai siunčiami tik tada, kai tiekėjų kortelėse tai paslaugai aktyvuojate debesijos tiekėją.';
 }
