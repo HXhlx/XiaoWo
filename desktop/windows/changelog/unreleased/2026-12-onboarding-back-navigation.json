@@ -1,0 +1,5 @@
+{
+  "changes": [
+    "Onboarding steps for profile scanning, shortcuts, voice intro, ask demo, data sources and goal now show a Back button that returns to the previous step."
+  ]
+}

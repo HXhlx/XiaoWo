@@ -9,11 +9,12 @@ import { render, cleanup, screen, fireEvent } from '@testing-library/react'
 const h = vi.hoisted(() => ({
   completeOnboarding: vi.fn(),
   setPendingRoute: vi.fn(),
-  setPreferences: vi.fn()
+  setPreferences: vi.fn(),
+  getPreferences: vi.fn(() => ({ onboardingStep: 13 }))
 }))
 
 vi.mock('../lib/preferences', () => ({
-  getPreferences: vi.fn(() => ({ onboardingStep: 13 })),
+  getPreferences: h.getPreferences,
   setPreferences: h.setPreferences,
   completeOnboarding: h.completeOnboarding,
   setPendingRoute: h.setPendingRoute
@@ -48,21 +49,43 @@ vi.mock('../components/onboarding/BackgroundPrivacyStep', () => ({
 vi.mock('../components/onboarding/ScreenPermissionStep', () => ({
   ScreenPermissionStep: () => null
 }))
-vi.mock('../components/onboarding/BuildProfileStep', () => ({ BuildProfileStep: () => null }))
+vi.mock('../components/onboarding/BuildProfileStep', () => ({
+  BuildProfileStep: ({ onBack }: { onBack: () => void }) => (
+    <button data-testid="step-back" onClick={onBack} />
+  )
+}))
 vi.mock('../components/onboarding/MicPermissionStep', () => ({ MicPermissionStep: () => null }))
 vi.mock('../components/onboarding/AutomationPermissionStep', () => ({
   AutomationPermissionStep: () => null
 }))
-vi.mock('../components/onboarding/ShortcutSetupStep', () => ({ ShortcutSetupStep: () => null }))
-vi.mock('../components/onboarding/VoiceIntroStep', () => ({ VoiceIntroStep: () => null }))
-vi.mock('../components/onboarding/AskDemoStep', () => ({ AskDemoStep: () => null }))
-vi.mock('../components/onboarding/DataSourcesStep', () => ({ DataSourcesStep: () => null }))
+vi.mock('../components/onboarding/ShortcutSetupStep', () => ({
+  ShortcutSetupStep: ({ onBack }: { onBack: () => void }) => (
+    <button data-testid="step-back" onClick={onBack} />
+  )
+}))
+vi.mock('../components/onboarding/VoiceIntroStep', () => ({
+  VoiceIntroStep: ({ onBack }: { onBack: () => void }) => (
+    <button data-testid="step-back" onClick={onBack} />
+  )
+}))
+vi.mock('../components/onboarding/AskDemoStep', () => ({
+  AskDemoStep: ({ onBack }: { onBack: () => void }) => (
+    <button data-testid="step-back" onClick={onBack} />
+  )
+}))
+vi.mock('../components/onboarding/DataSourcesStep', () => ({
+  DataSourcesStep: ({ onBack }: { onBack: () => void }) => (
+    <button data-testid="step-back" onClick={onBack} />
+  )
+}))
 vi.mock('../components/onboarding/GoalStep', () => ({
   GoalStep: ({
     onContinue,
+    onBack,
     onSkip
   }: {
     onContinue: (goal: string) => void
+    onBack: () => void
     onSkip: () => void
   }) => (
     <div data-testid="goal-step">
@@ -71,6 +94,9 @@ vi.mock('../components/onboarding/GoalStep', () => ({
       </button>
       <button data-testid="goal-skip" onClick={onSkip}>
         Skip
+      </button>
+      <button data-testid="step-back" onClick={onBack}>
+        Back
       </button>
     </div>
   )
@@ -82,8 +108,21 @@ beforeEach(() => {
   h.completeOnboarding.mockClear()
   h.setPendingRoute.mockClear()
   h.setPreferences.mockClear()
+  h.getPreferences.mockReturnValue({ onboardingStep: 13 })
 })
 afterEach(cleanup)
+
+describe('Onboarding — back navigation', () => {
+  it.each([6, 9, 10, 11, 12, 13])('step %i goes back one step', (step) => {
+    h.getPreferences.mockReturnValue({ onboardingStep: step })
+    const { unmount } = render(<Onboarding />)
+
+    fireEvent.click(screen.getByTestId('step-back'))
+
+    expect(h.setPreferences).toHaveBeenLastCalledWith({ onboardingStep: step - 1 })
+    unmount()
+  })
+})
 
 describe('Onboarding — AutoCreatedTasksStep wire-up (step 14)', () => {
   it('GoalStep onContinue advances to AutoCreatedTasksStep without completing onboarding', () => {

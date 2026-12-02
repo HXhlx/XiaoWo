@@ -9,6 +9,7 @@ type ShortcutSetupStepProps = {
   stepIndex: number
   totalSteps: number
   onContinue: () => void
+  onBack?: () => void
   onSkip?: () => void
 }
 
@@ -22,6 +23,7 @@ export function ShortcutSetupStep({
   stepIndex,
   totalSteps,
   onContinue,
+  onBack,
   onSkip
 }: ShortcutSetupStepProps): React.JSX.Element {
   const [accel, setAccel] = useState<string>(
@@ -100,6 +102,7 @@ export function ShortcutSetupStep({
       // (default or custom combo). Skip stays available as an escape hatch and
       // still saves the default shortcut so the bar always has one.
       onContinue={worked ? () => leaveWith(onContinue) : undefined}
+      onBack={onBack ? () => leaveWith(onBack) : undefined}
       onSkip={onSkip ? () => leaveWith(onSkip) : undefined}
     >
       {/* Keycap test box */}

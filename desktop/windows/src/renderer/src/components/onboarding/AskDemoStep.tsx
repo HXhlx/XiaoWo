@@ -9,6 +9,7 @@ type AskDemoStepProps = {
   stepIndex: number
   totalSteps: number
   onContinue: () => void
+  onBack?: () => void
   onSkip?: () => void
 }
 
@@ -23,6 +24,7 @@ export function AskDemoStep({
   stepIndex,
   totalSteps,
   onContinue,
+  onBack,
   onSkip
 }: AskDemoStepProps): React.JSX.Element {
   // Drives the enter transition: mount with the "from" classes, then flip to
@@ -57,6 +59,7 @@ export function AskDemoStep({
       align="center"
       widthClassName="max-w-[820px]"
       onContinue={onContinue}
+      onBack={onBack}
       onSkip={onSkip}
     >
       <div className="mt-4 flex min-h-[260px] w-full items-center justify-center">
