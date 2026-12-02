@@ -70,7 +70,7 @@ function globForPackageName(name) {
 // if the package is not installed (an optionalDependency for another platform, or
 // a dep pnpm pruned). Under node-linker=hoisted the top-level node_modules is
 // flat, but nested copies (version conflicts) still resolve correctly this way.
-function resolvePackageDir(name, fromDir) {
+export function resolvePackageDir(name, fromDir) {
   let dir = fromDir
   for (;;) {
     const candidate = join(dir, 'node_modules', name)
