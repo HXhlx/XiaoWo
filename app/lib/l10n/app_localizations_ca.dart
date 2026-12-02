@@ -15648,6 +15648,12 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onTheWayServerWork => 'Feina indicada pel servidor';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15660,9 +15666,6 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15681,6 +15684,9 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15811,4 +15817,8 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo funciona en aquest dispositiu. Les converses, gravacions i informació personal es queden en aquest dispositiu per defecte. Només s\'envien dades a tercers quan activeu un proveïdor al núvol per a aquest servei a les targetes de proveïdor.';
 }

@@ -1,0 +1,58 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:omi/backend/http/api/provider_settings.dart';
+import 'package:omi/local_backend/model_bootstrap.dart';
+
+ProviderChannel _channel(String id, {required bool requiresModel, List<String> caps = const []}) =>
+    ProviderChannel(id: id, label: id, capabilities: caps, staticModels: const {}, requiresModel: requiresModel);
+
+ProviderAccount _account(String id) => ProviderAccount(id: id);
+
+void main() {
+  test('collects routed local model channels plus voice/wake models', () {
+    final catalog = [
+      _channel('local-whisper', requiresModel: true, caps: ['asr']),
+      _channel('local-tts', requiresModel: false, caps: ['tts']),
+      _channel('local-llm', requiresModel: true, caps: ['llm']),
+      _channel('local-diar', requiresModel: true),
+      _channel('local-kws', requiresModel: true),
+      _channel('minimax', requiresModel: false, caps: ['asr']),
+    ];
+    final settings = ProviderSettings(
+      version: 1,
+      accounts: [_account('local-whisper'), _account('local-tts'), _account('local-llm')],
+      routing: const {
+        'asr': RouteChain(primary: 'local-whisper'),
+        'tts': RouteChain(primary: 'local-tts'),
+        'llm': RouteChain(primary: 'minimax'),
+      },
+    );
+    final pending = requiredModelChannels(
+      settings: settings,
+      catalog: catalog,
+      ready: const {},
+      includeVoiceWake: true,
+    );
+    expect(pending, {'local-whisper', 'local-diar', 'local-kws'});
+  });
+
+  test('skips ready models and unselected cards', () {
+    final catalog = [
+      _channel('local-whisper', requiresModel: true, caps: ['asr']),
+      _channel('local-sensevoice', requiresModel: true, caps: ['asr']),
+      _channel('local-diar', requiresModel: true),
+      _channel('local-kws', requiresModel: true),
+    ];
+    final settings = ProviderSettings(
+      version: 1,
+      accounts: [_account('local-sensevoice')],
+      routing: const {'asr': RouteChain(primary: 'local-sensevoice')},
+    );
+    final pending = requiredModelChannels(
+      settings: settings,
+      catalog: catalog,
+      ready: const {'local-sensevoice'},
+      includeVoiceWake: false,
+    );
+    expect(pending, isEmpty);
+  });
+}

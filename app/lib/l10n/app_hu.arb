@@ -4786,17 +4786,19 @@
     "onWifiLater": "Később Wi-Fin",
     "conversationWritingSummary": "Összefoglaló írása…",
     "onTheWayServerWork": "A szerver által jelzett munka",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
     "providerCards": "Provider cards",
     "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
     "providerUnifiedChannel": "Unified channel",
     "providerUnifiedChannelSubtitle": "Pick the provider used for each service. Only activated providers are listed.",
-    "providerAddCard": "Add a provider card",
     "providerCapabilityAsr": "Speech to text",
     "providerCapabilityTts": "Text to speech",
     "providerCapabilityLlm": "Language model",
     "providerCapabilityRealtime": "Realtime voice",
     "providerCapabilityVision": "Image understanding",
     "providerCapabilityVideo": "Video understanding",
+    "providerCapabilityEmbed": "Embedding",
     "providerApiKeyHint": "API key",
     "providerKeySaved": "Activated",
     "providerKeyMissing": "Not activated",
@@ -4838,5 +4840,6 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "A XiaoWo ezen az eszközön fut. A beszélgetések, felvételek és személyes adatok alapértelmezés szerint ezen az eszközön maradnak. Adatok csak akkor kerülnek harmadik félhez, ha az adott szolgáltatáshoz a szolgáltatókártyákon felhőszolgáltatót aktiválsz."
 }

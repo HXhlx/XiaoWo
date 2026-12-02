@@ -15600,6 +15600,12 @@ class AppLocalizationsBs extends AppLocalizations {
   String get onTheWayServerWork => 'Rad prijavljen sa servera';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15612,9 +15618,6 @@ class AppLocalizationsBs extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15633,6 +15636,9 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15763,4 +15769,8 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo radi na ovom uređaju. Razgovori, snimci i lični podaci podrazumijevano ostaju na ovom uređaju. Podaci se šalju trećoj strani samo kada aktivirate cloud provajdera za tu uslugu na karticama provajdera.';
 }

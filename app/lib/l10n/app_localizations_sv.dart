@@ -15580,6 +15580,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get onTheWayServerWork => 'Arbete rapporterat av servern';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15592,9 +15598,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15613,6 +15616,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15743,4 +15749,8 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo körs på den här enheten. Samtal, inspelningar och personuppgifter stannar som standard på den här enheten. Data skickas bara till tredje part när du aktiverar en molntjänstleverantör för den tjänsten i leverantörskorten.';
 }

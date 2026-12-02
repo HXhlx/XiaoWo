@@ -13,6 +13,8 @@ class ProviderChannel {
     required this.capabilities,
     this.defaultBase = '',
     this.staticModels = const {},
+    this.freeModels = const {},
+    this.validatesKey = false,
     this.defaultVoice = '',
     this.requiresKey = true,
     this.requiresModel = false,
@@ -24,6 +26,12 @@ class ProviderChannel {
   final List<String> capabilities;
   final String defaultBase;
   final Map<String, List<String>> staticModels;
+
+  /// Ids the provider price list marks free, per capability.
+  final Map<String, List<String>> freeModels;
+
+  /// The card probes `/models` before activating this key.
+  final bool validatesKey;
   final String defaultVoice;
   final bool requiresKey;
 
@@ -37,6 +45,8 @@ class ProviderChannel {
         capabilities: (j['capabilities'] as List?)?.whereType<String>().toList() ?? const [],
         defaultBase: j['defaultBase'] as String? ?? '',
         staticModels: _stringListMap(j['staticModels']),
+        freeModels: _stringListMap(j['freeModels']),
+        validatesKey: j['validatesKey'] as bool? ?? false,
         defaultVoice: j['defaultVoice'] as String? ?? '',
         requiresKey: j['requiresKey'] as bool? ?? true,
         requiresModel: j['requiresModel'] as bool? ?? false,
@@ -268,7 +278,9 @@ class ProviderApi {
     final res = await _call('POST', 'v1/provider/discover', jsonEncode({'id': id, 'capability': capability}));
     if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
     final row = jsonDecode(res.body) as Map<String, dynamic>;
-    return (row['candidates'] as List?)?.whereType<String>().toList() ?? const [];
+    return (row['models'] as List?)?.whereType<String>().toList() ??
+        (row['candidates'] as List?)?.whereType<String>().toList() ??
+        const [];
   }
 }
 

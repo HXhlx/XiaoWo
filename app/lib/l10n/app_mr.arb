@@ -12247,17 +12247,19 @@
     "onWifiLater": "नंतर Wi-Fi वर",
     "conversationWritingSummary": "तुमचा सारांश लिहित आहे…",
     "onTheWayServerWork": "सर्व्हरने नोंदवलेले काम",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
     "providerCards": "Provider cards",
     "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
     "providerUnifiedChannel": "Unified channel",
     "providerUnifiedChannelSubtitle": "Pick the provider used for each service. Only activated providers are listed.",
-    "providerAddCard": "Add a provider card",
     "providerCapabilityAsr": "Speech to text",
     "providerCapabilityTts": "Text to speech",
     "providerCapabilityLlm": "Language model",
     "providerCapabilityRealtime": "Realtime voice",
     "providerCapabilityVision": "Image understanding",
     "providerCapabilityVideo": "Video understanding",
+    "providerCapabilityEmbed": "Embedding",
     "providerApiKeyHint": "API key",
     "providerKeySaved": "Activated",
     "providerKeyMissing": "Not activated",
@@ -12299,5 +12301,6 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "XiaoWo या डिव्हाइसवर चालते. संभाषणे, रेकॉर्डिंग आणि वैयक्तिक माहिती डीफॉल्टनुसार याच डिव्हाइसवर राहते. तुम्ही प्रोव्हायडर कार्ड्समध्ये त्या सेवेसाठी क्लाउड प्रोव्हायडर सक्रिय केल्यावरच डेटा तृतीय पक्षाला पाठवला जातो."
 }

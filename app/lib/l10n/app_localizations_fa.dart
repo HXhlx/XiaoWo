@@ -15564,6 +15564,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onTheWayServerWork => 'کار گزارش‌شده توسط سرور';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15576,9 +15582,6 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15597,6 +15600,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15727,4 +15733,8 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo روی این دستگاه اجرا می‌شود. گفتگوها، ضبط‌ها و اطلاعات شخصی به‌طور پیش‌فرض روی این دستگاه می‌مانند. داده‌ها فقط زمانی به شخص ثالث ارسال می‌شوند که در کارت‌های ارائه‌دهنده، یک ارائه‌دهنده ابری را برای آن سرویس فعال کنید.';
 }

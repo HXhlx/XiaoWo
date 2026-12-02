@@ -15483,6 +15483,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onTheWayServerWork => 'عمل أبلغ عنه الخادم';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'بطاقات المزوّدين';
 
   @override
@@ -15494,9 +15500,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get providerUnifiedChannelSubtitle => 'اختر المزوّد لكل خدمة. تُعرض المزوّدون المفعّلون فقط.';
-
-  @override
-  String get providerAddCard => 'إضافة بطاقة مزوّد';
 
   @override
   String get providerCapabilityAsr => 'تحويل الكلام إلى نص';
@@ -15515,6 +15518,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'فهم الفيديو';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'مفتاح API';
@@ -15645,4 +15651,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'يعمل XiaoWo على هذا الجهاز. تبقى المحادثات والتسجيلات والمعلومات الشخصية على هذا الجهاز افتراضيًا. لا تُرسل البيانات إلى طرف ثالث إلا عند تفعيل مزوّد سحابي لتلك الخدمة في بطاقات المزوّدين.';
 }

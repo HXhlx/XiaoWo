@@ -15564,6 +15564,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onTheWayServerWork => 'Serveri teatatud töö';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15576,9 +15582,6 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15597,6 +15600,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15727,4 +15733,8 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo töötab selles seadmes. Vestlused, salvestused ja isiklik teave jäävad vaikimisi sellesse seadmesse. Andmeid saadetakse kolmandale osapoolele ainult siis, kui aktiveerite selle teenuse jaoks pilveteenusepakkuja teenusepakkuja kaartidel.';
 }

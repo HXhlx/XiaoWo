@@ -15567,6 +15567,12 @@ class AppLocalizationsSk extends AppLocalizations {
   String get onTheWayServerWork => 'Práca hlásená serverom';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15579,9 +15585,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15600,6 +15603,9 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15730,4 +15736,8 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo beží na tomto zariadení. Konverzácie, nahrávky a osobné údaje predvolene zostávajú v tomto zariadení. Údaje sa odosielajú tretej strane iba vtedy, keď v kartách poskytovateľov pre danú službu aktivujete poskytovateľa v cloude.';
 }

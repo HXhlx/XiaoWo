@@ -15607,6 +15607,12 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onTheWayServerWork => 'Праца паводле сервера';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15619,9 +15625,6 @@ class AppLocalizationsBe extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15640,6 +15643,9 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15770,4 +15776,8 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo працуе на гэтым прыладзе. Размовы, запісы і асабістая інфармацыя па змаўчанні застаюцца на гэтым прыладзе. Даныя перадаюцца трэцяй асобе толькі тады, калі вы актывуеце хмарнага правайдэра для гэтай паслугі ў картках правайдэраў.';
 }

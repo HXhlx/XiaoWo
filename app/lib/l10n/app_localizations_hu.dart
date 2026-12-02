@@ -15630,6 +15630,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onTheWayServerWork => 'A szerver által jelzett munka';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15642,9 +15648,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15663,6 +15666,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15793,4 +15799,8 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'A XiaoWo ezen az eszközön fut. A beszélgetések, felvételek és személyes adatok alapértelmezés szerint ezen az eszközön maradnak. Adatok csak akkor kerülnek harmadik félhez, ha az adott szolgáltatáshoz a szolgáltatókártyákon felhőszolgáltatót aktiválsz.';
 }

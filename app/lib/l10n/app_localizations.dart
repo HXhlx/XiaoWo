@@ -27327,6 +27327,18 @@ abstract class AppLocalizations {
   /// **'Server-reported work'**
   String get onTheWayServerWork;
 
+  /// Single card that groups every on-device model and utility
+  ///
+  /// In en, this message translates to:
+  /// **'Local models'**
+  String get providerLocalCard;
+
+  /// Local models card intro
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on this device. Models download on demand.'**
+  String get providerLocalCardSubtitle;
+
   /// Settings row and page title for the provider cards page
   ///
   /// In en, this message translates to:
@@ -27350,12 +27362,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick the provider used for each service. Only activated providers are listed.'**
   String get providerUnifiedChannelSubtitle;
-
-  /// Button that opens the list of providers to add
-  ///
-  /// In en, this message translates to:
-  /// **'Add a provider card'**
-  String get providerAddCard;
 
   /// Provider capability label
   ///
@@ -27392,6 +27398,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Video understanding'**
   String get providerCapabilityVideo;
+
+  /// Provider capability label
+  ///
+  /// In en, this message translates to:
+  /// **'Embedding'**
+  String get providerCapabilityEmbed;
 
   /// Text field hint for a provider API key
   ///
@@ -27644,6 +27656,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to start a voice chat.'**
   String get wakeWordNotificationBody;
+
+  /// Local-fork onboarding: data stays on device unless the user activates a cloud provider
+  ///
+  /// In en, this message translates to:
+  /// **'XiaoWo runs on this device. Conversations, recordings, and personal information stay on this device by default. Data is sent to a third party only when you activate a cloud provider for that service in Provider cards.'**
+  String get consentDataMessageLocal;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

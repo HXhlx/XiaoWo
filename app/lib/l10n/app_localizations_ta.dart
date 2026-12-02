@@ -15675,6 +15675,12 @@ class AppLocalizationsTa extends AppLocalizations {
   String get onTheWayServerWork => 'சேவையகம் தெரிவித்த பணி';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15687,9 +15693,6 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15708,6 +15711,9 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15838,4 +15844,8 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo இந்தச் சாதனத்தில் இயங்குகிறது. உரையாடல்கள், பதிவுகள் மற்றும் தனிப்பட்ட தகவல்கள் இயல்பாகவே இந்தச் சாதனத்திலேயே இருக்கும். அந்தச் சேவைக்காக வழங்குநர் கார்டுகளில் நீங்கள் கிளவுட் வழங்குநரைத் செயல்படுத்தினால் மட்டுமே தரவு மூன்றாம் தரப்புக்கு அனுப்பப்படும்.';
 }

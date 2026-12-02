@@ -4690,17 +4690,19 @@
     "onWifiLater": "Més tard amb Wi-Fi",
     "conversationWritingSummary": "Escrivint el teu resum…",
     "onTheWayServerWork": "Feina indicada pel servidor",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
     "providerCards": "Provider cards",
     "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
     "providerUnifiedChannel": "Unified channel",
     "providerUnifiedChannelSubtitle": "Pick the provider used for each service. Only activated providers are listed.",
-    "providerAddCard": "Add a provider card",
     "providerCapabilityAsr": "Speech to text",
     "providerCapabilityTts": "Text to speech",
     "providerCapabilityLlm": "Language model",
     "providerCapabilityRealtime": "Realtime voice",
     "providerCapabilityVision": "Image understanding",
     "providerCapabilityVideo": "Video understanding",
+    "providerCapabilityEmbed": "Embedding",
     "providerApiKeyHint": "API key",
     "providerKeySaved": "Activated",
     "providerKeyMissing": "Not activated",
@@ -4742,5 +4744,6 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "XiaoWo funciona en aquest dispositiu. Les converses, gravacions i informació personal es queden en aquest dispositiu per defecte. Només s'envien dades a tercers quan activeu un proveïdor al núvol per a aquest servei a les targetes de proveïdor."
 }

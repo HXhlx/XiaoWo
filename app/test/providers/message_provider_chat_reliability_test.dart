@@ -142,6 +142,7 @@ void main() {
       ('offline', ChatStreamFailureClass.offline),
       ('server_error', ChatStreamFailureClass.server),
       ('not_signed_in', ChatStreamFailureClass.notSignedIn),
+      ('provider_required', ChatStreamFailureClass.providerRequired),
       ('unlisted_code', ChatStreamFailureClass.server),
     ]) {
       test('typed error code $code maps to ${kind.name}', () async {

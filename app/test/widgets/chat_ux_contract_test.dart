@@ -73,6 +73,7 @@ void main() {
         ChatStreamFailureClass.quota:
             "You've hit your monthly limit. Upgrade to keep chatting with Omi without restrictions.",
         ChatStreamFailureClass.notSignedIn: "You're not signed in. Sign in and try again.",
+        ChatStreamFailureClass.providerRequired: 'No activated provider supports this service yet.',
         ChatStreamFailureClass.unknown: "Omi couldn't reply. Check your connection and try again.",
       };
       for (final entry in expected.entries) {

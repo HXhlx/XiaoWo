@@ -4725,17 +4725,19 @@
     "onWifiLater": "Depois no Wi-Fi",
     "conversationWritingSummary": "Escrevendo seu resumo…",
     "onTheWayServerWork": "Trabalho informado pelo servidor",
+    "providerLocalCard": "Modelos locais",
+    "providerLocalCardSubtitle": "Executa neste dispositivo. Os modelos são baixados sob demanda.",
     "providerCards": "Cartões de fornecedor",
     "providerCardsSubtitle": "Cada cartão lista todos os serviços deste fornecedor. O modelo mais recente é selecionado por predefinição.",
     "providerUnifiedChannel": "Canal unificado",
     "providerUnifiedChannelSubtitle": "Escolha o fornecedor de cada serviço. Apenas fornecedores ativados são listados.",
-    "providerAddCard": "Adicionar cartão de fornecedor",
     "providerCapabilityAsr": "Fala para texto",
     "providerCapabilityTts": "Texto para fala",
     "providerCapabilityLlm": "Modelo de linguagem",
     "providerCapabilityRealtime": "Voz em tempo real",
     "providerCapabilityVision": "Compreensão de imagens",
     "providerCapabilityVideo": "Compreensão de vídeo",
+    "providerCapabilityEmbed": "Embedding",
     "providerApiKeyHint": "Chave de API",
     "providerKeySaved": "Ativado",
     "providerKeyMissing": "Não ativado",
@@ -4777,5 +4779,6 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "O XiaoWo é executado neste dispositivo. As conversas, gravações e informações pessoais permanecem neste dispositivo por predefinição. Os dados só são enviados a terceiros quando ativa um fornecedor na nuvem para esse serviço nos cartões de fornecedor."
 }

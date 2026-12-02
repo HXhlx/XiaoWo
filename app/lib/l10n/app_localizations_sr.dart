@@ -15579,6 +15579,12 @@ class AppLocalizationsSr extends AppLocalizations {
   String get onTheWayServerWork => 'Рад који је пријавио сервер';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15591,9 +15597,6 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15612,6 +15615,9 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15742,4 +15748,8 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo ради на овом уређају. Разговори, снимци и лични подаци по подразумеваном остају на овом уређају. Подаци се шаљу трећој страни само када у картицама провајдера активирате провајдера у облаку за ту услугу.';
 }

@@ -15586,6 +15586,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get onTheWayServerWork => 'Pekerjaan yang dilaporkan server';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15598,9 +15604,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15619,6 +15622,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15749,4 +15755,8 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo berjalan di perangkat ini. Percakapan, rekaman, dan informasi pribadi secara default tetap berada di perangkat ini. Data dikirim ke pihak ketiga hanya saat Anda mengaktifkan penyedia cloud untuk layanan tersebut di kartu penyedia.';
 }

@@ -15611,6 +15611,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onTheWayServerWork => 'Door de server gemeld werk';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15623,9 +15629,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15644,6 +15647,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15774,4 +15780,8 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo draait op dit apparaat. Gesprekken, opnamen en persoonlijke gegevens blijven standaard op dit apparaat. Gegevens worden alleen naar derden verzonden wanneer je in de providerkaarten een cloudprovider voor die dienst activeert.';
 }

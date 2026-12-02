@@ -15699,6 +15699,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onTheWayServerWork => 'Traitement signalé par le serveur';
 
   @override
+  String get providerLocalCard => 'Modèles locaux';
+
+  @override
+  String get providerLocalCardSubtitle => 'Fonctionne sur cet appareil. Les modèles se téléchargent à la demande.';
+
+  @override
   String get providerCards => 'Cartes de fournisseur';
 
   @override
@@ -15711,9 +15717,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Choisissez le fournisseur de chaque service. Seuls les fournisseurs activés sont listés.';
-
-  @override
-  String get providerAddCard => 'Ajouter une carte de fournisseur';
 
   @override
   String get providerCapabilityAsr => 'Parole vers texte';
@@ -15732,6 +15735,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Compréhension des vidéos';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'Clé API';
@@ -15862,4 +15868,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo s\'exécute sur cet appareil. Les conversations, enregistrements et informations personnelles restent sur cet appareil par défaut. Les données ne sont envoyées à un tiers que lorsque vous activez un fournisseur cloud pour ce service dans les cartes de fournisseur.';
 }

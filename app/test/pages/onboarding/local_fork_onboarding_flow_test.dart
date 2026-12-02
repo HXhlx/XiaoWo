@@ -31,6 +31,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(seen, ['complete']);
   });
+
+  testWidgets('voiceprint step goes back to providers', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: LocalForkOnboardingFlow(
+        privacyStep: (onAgree) => _Button(label: 'privacy', onTap: onAgree),
+        providerStep: (onDone) => _Button(label: 'providers', onTap: onDone),
+        voiceprintStep: (onDone, onSkip) => _Button(label: 'voiceprint', onTap: onSkip),
+        onComplete: () async {},
+      ),
+    ));
+    await tester.tap(find.text('privacy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('providers'));
+    await tester.pumpAndSettle();
+    expect(find.text('voiceprint'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('onboarding_back')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('providers'), findsOneWidget);
+  });
 }
 
 class _Button extends StatelessWidget {

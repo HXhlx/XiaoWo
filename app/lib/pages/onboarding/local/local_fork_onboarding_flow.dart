@@ -78,6 +78,7 @@ class _LocalForkOnboardingFlowState extends State<LocalForkOnboardingFlow> {
     final privacy = widget.privacyStep?.call(_agree) ??
         AiConsentWidget(
           showUseDifferentAccount: false,
+          dataMessage: context.l10n.consentDataMessageLocal,
           onAgree: _agree,
           onUseDifferentAccount: () async {},
         );
@@ -95,7 +96,11 @@ class _LocalForkOnboardingFlowState extends State<LocalForkOnboardingFlow> {
         body: switch (_step) {
           0 => privacy,
           1 => providers,
-          _ => voiceprint,
+          _ => OnboardingStepLayout(
+              reserveHeader: true,
+              onBack: () => _go(1),
+              child: voiceprint,
+            ),
         },
       ),
     );
@@ -106,22 +111,10 @@ class _LocalForkOnboardingFlowState extends State<LocalForkOnboardingFlow> {
       reserveHeader: true,
       progress: _dots(1),
       onBack: () => _go(0),
-      child: Column(
-        children: [
-          const Expanded(child: ProviderCardsView(embedded: true)),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: OmiSpacing.lg, vertical: OmiSpacing.xs),
-              child: OmiButton.tertiary(
-                key: const ValueKey('local_onboarding_providers_skip'),
-                label: context.l10n.localOnboardingProvidersSkip,
-                expand: true,
-                onPressed: () => _go(2),
-              ),
-            ),
-          ),
-        ],
+      child: ProviderCardsView(
+        embedded: true,
+        onContinue: () => _go(2),
+        onSkip: () => _go(2),
       ),
     );
   }
