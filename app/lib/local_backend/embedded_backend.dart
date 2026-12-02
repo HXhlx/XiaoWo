@@ -1,7 +1,5 @@
 import 'package:flutter_backend/embedded.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:sqlite3/sqlite3.dart';
-import 'package:sqlite_vector/sqlite_vector.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
@@ -35,13 +33,10 @@ class EmbeddedLocalBackend {
   static Future<String?> start() async {
     if (_server != null) return _baseUrl;
 
-    // Vector search: load the sqlite-vector extension before the embedded
-    // server opens its connection (it only affects databases opened after
-    // the load). Failure is non-fatal — the backend's Dart cosine path
-    // remains the authoritative fallback.
-    try {
-      sqlite3.loadSqliteVectorExtension();
-    } catch (_) {}
+    // Vector search: KnowledgeStore probes the connection for `vector_as_f32`
+    // and permanently falls back to its Dart cosine path when the extension is
+    // absent (tools/flutter_backend/lib/src/knowledge.dart), so the LOC
+    // backend needs no sqlite-vector load here.
 
     // The local backend is a fake root of trust, not a signed-in user: mint a
     // synthetic session so [AuthService.isSignedIn] and every authenticated
