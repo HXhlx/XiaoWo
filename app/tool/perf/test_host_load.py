@@ -13,9 +13,9 @@ spec.loader.exec_module(guard)
 class HostLoadTests(unittest.TestCase):
     def test_threshold_is_inclusive(self):
         with patch.object(guard.os, 'cpu_count', return_value=10):
-            with patch.object(guard.os, 'getloadavg', return_value=(10, 20, 30)):
+            with patch.object(guard.os, 'getloadavg', return_value=(10, 20, 30), create=True):
                 self.assertTrue(guard.sample('before')['admitted'])
-            with patch.object(guard.os, 'getloadavg', return_value=(10.01, 0, 0)):
+            with patch.object(guard.os, 'getloadavg', return_value=(10.01, 0, 0), create=True):
                 self.assertFalse(guard.sample('before')['admitted'])
 
     def test_overloaded_precondition_never_launches(self):

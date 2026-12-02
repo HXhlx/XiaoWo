@@ -1,3 +1,4 @@
+import os
 import unittest
 import importlib.util
 from unittest.mock import patch, Mock
@@ -121,6 +122,7 @@ class ShellFidelityGateTests(unittest.TestCase):
 
 
 class RunnerTests(unittest.TestCase):
+    @unittest.skipUnless(hasattr(os, 'killpg'), 'POSIX process-group termination')
     def test_timeout_kills_only_owned_process_group_and_returns_red(self):
         with tempfile.TemporaryDirectory() as directory:
             child = Mock(pid=12345)
