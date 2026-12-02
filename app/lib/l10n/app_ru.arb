@@ -4725,17 +4725,19 @@
     "onWifiLater": "Позже по Wi-Fi",
     "conversationWritingSummary": "Пишем ваше резюме…",
     "onTheWayServerWork": "Работа по данным сервера",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
     "providerCards": "Карточки провайдеров",
     "providerCardsSubtitle": "На каждой карточке перечислены все сервисы провайдера. По умолчанию выбрана новейшая модель.",
     "providerUnifiedChannel": "Единый канал",
     "providerUnifiedChannelSubtitle": "Выберите провайдера для каждого сервиса. Показаны только активированные провайдеры.",
-    "providerAddCard": "Добавить карточку провайдера",
     "providerCapabilityAsr": "Речь в текст",
     "providerCapabilityTts": "Текст в речь",
     "providerCapabilityLlm": "Языковая модель",
     "providerCapabilityRealtime": "Голос в реальном времени",
     "providerCapabilityVision": "Понимание изображений",
     "providerCapabilityVideo": "Понимание видео",
+    "providerCapabilityEmbed": "Embedding",
     "providerApiKeyHint": "Ключ API",
     "providerKeySaved": "Активировано",
     "providerKeyMissing": "Не активировано",
@@ -4777,5 +4779,6 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "XiaoWo работает на этом устройстве. Разговоры, записи и личная информация по умолчанию остаются на этом устройстве. Данные отправляются третьей стороне только когда вы включаете облачного провайдера для этой услуги в карточках провайдеров."
 }

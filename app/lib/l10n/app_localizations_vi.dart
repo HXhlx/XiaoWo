@@ -15572,6 +15572,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onTheWayServerWork => 'Công việc do máy chủ báo cáo';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15584,9 +15590,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15605,6 +15608,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15735,4 +15741,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo chạy trên thiết bị này. Hội thoại, bản ghi âm và thông tin cá nhân mặc định được lưu trên thiết bị này. Dữ liệu chỉ được gửi đến bên thứ ba khi bạn kích hoạt nhà cung cấp đám mây cho dịch vụ đó trong thẻ nhà cung cấp.';
 }

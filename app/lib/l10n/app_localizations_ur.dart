@@ -15583,6 +15583,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get onTheWayServerWork => 'سرور کی بتائی ہوئی کارروائی';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15595,9 +15601,6 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15616,6 +15619,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15746,4 +15752,8 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo اس ڈیوائس پر چلتا ہے۔ گفتگو، ریکارڈنگ اور ذاتی معلومات بطور ڈیفالٹ اسی ڈیوائس پر رہتی ہیں۔ ڈیٹا کسی تیسرے فریق کو صرف اس وقت بھیجا جاتا ہے جب آپ پرووائیڈر کارڈز میں اس سروس کے لیے کلاؤڈ پرووائیڈر فعال کرتے ہیں۔';
 }

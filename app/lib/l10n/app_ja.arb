@@ -4690,17 +4690,19 @@
     "onWifiLater": "後で Wi-Fi で",
     "conversationWritingSummary": "要約を作成しています…",
     "onTheWayServerWork": "サーバーが報告した処理",
+    "providerLocalCard": "ローカルモデル",
+    "providerLocalCardSubtitle": "この端末で動作します。モデルは必要時にダウンロードされます。",
     "providerCards": "プロバイダーカード",
     "providerCardsSubtitle": "各カードにはこのプロバイダーが提供するすべてのサービスが表示され、最新のモデルが既定で選ばれます。",
     "providerUnifiedChannel": "統合チャネル",
     "providerUnifiedChannelSubtitle": "サービスごとに使用するプロバイダーを選択します。有効なプロバイダーのみ表示されます。",
-    "providerAddCard": "プロバイダーカードを追加",
     "providerCapabilityAsr": "音声認識",
     "providerCapabilityTts": "音声合成",
     "providerCapabilityLlm": "言語モデル",
     "providerCapabilityRealtime": "リアルタイム音声",
     "providerCapabilityVision": "画像理解",
     "providerCapabilityVideo": "動画理解",
+    "providerCapabilityEmbed": "埋め込み",
     "providerApiKeyHint": "API キー",
     "providerKeySaved": "有効",
     "providerKeyMissing": "未有効",
@@ -4742,5 +4744,6 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "XiaoWo はこのデバイス上で動作します。会話、録音、個人情報は既定でこのデバイスに保存されます。データが第三者に送信されるのは、プロバイダーカードでそのサービスにクラウドプロバイダーを有効化した場合のみです。"
 }

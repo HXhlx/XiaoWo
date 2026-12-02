@@ -4690,17 +4690,19 @@
     "onWifiLater": "Hiljem Wi-Fi kaudu",
     "conversationWritingSummary": "Kirjutame sinu kokkuvõtet…",
     "onTheWayServerWork": "Serveri teatatud töö",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
     "providerCards": "Provider cards",
     "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
     "providerUnifiedChannel": "Unified channel",
     "providerUnifiedChannelSubtitle": "Pick the provider used for each service. Only activated providers are listed.",
-    "providerAddCard": "Add a provider card",
     "providerCapabilityAsr": "Speech to text",
     "providerCapabilityTts": "Text to speech",
     "providerCapabilityLlm": "Language model",
     "providerCapabilityRealtime": "Realtime voice",
     "providerCapabilityVision": "Image understanding",
     "providerCapabilityVideo": "Video understanding",
+    "providerCapabilityEmbed": "Embedding",
     "providerApiKeyHint": "API key",
     "providerKeySaved": "Activated",
     "providerKeyMissing": "Not activated",
@@ -4742,5 +4744,6 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "XiaoWo töötab selles seadmes. Vestlused, salvestused ja isiklik teave jäävad vaikimisi sellesse seadmesse. Andmeid saadetakse kolmandale osapoolele ainult siis, kui aktiveerite selle teenuse jaoks pilveteenusepakkuja teenusepakkuja kaartidel."
 }

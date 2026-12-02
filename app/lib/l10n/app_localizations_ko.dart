@@ -15349,6 +15349,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onTheWayServerWork => '서버에서 보고한 작업';
 
   @override
+  String get providerLocalCard => '로컬 모델';
+
+  @override
+  String get providerLocalCardSubtitle => '이 기기에서 실행됩니다. 모델은 필요할 때 다운로드됩니다.';
+
+  @override
   String get providerCards => '공급자 카드';
 
   @override
@@ -15359,9 +15365,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get providerUnifiedChannelSubtitle => '서비스별로 사용할 공급자를 선택하세요. 활성화된 공급자만 표시됩니다.';
-
-  @override
-  String get providerAddCard => '공급자 카드 추가';
 
   @override
   String get providerCapabilityAsr => '음성 인식';
@@ -15380,6 +15383,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => '동영상 이해';
+
+  @override
+  String get providerCapabilityEmbed => '임베딩';
 
   @override
   String get providerApiKeyHint => 'API 키';
@@ -15510,4 +15516,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo는 이 기기에서 실행됩니다. 대화, 녹음, 개인 정보는 기본적으로 이 기기에 보관됩니다. 데이터는 공급자 카드에서 해당 서비스의 클라우드 공급자를 활성화한 경우에만 제3자에게 전송됩니다.';
 }

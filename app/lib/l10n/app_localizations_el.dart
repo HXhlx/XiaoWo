@@ -15673,6 +15673,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String get onTheWayServerWork => 'Εργασία που αναφέρει ο διακομιστής';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15685,9 +15691,6 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15706,6 +15709,9 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15836,4 +15842,8 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'Το XiaoWo εκτελείται σε αυτή τη συσκευή. Οι συνομιλίες, οι εγγραφές και τα προσωπικά δεδομένα παραμένουν σε αυτή τη συσκευή από προεπιλογή. Δεδομένα αποστέλλονται σε τρίτους μόνο όταν ενεργοποιείτε πάροχο cloud για αυτή την υπηρεσία στις κάρτες παρόχων.';
 }

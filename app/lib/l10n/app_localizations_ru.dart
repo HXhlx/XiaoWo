@@ -15621,6 +15621,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onTheWayServerWork => 'Работа по данным сервера';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Карточки провайдеров';
 
   @override
@@ -15633,9 +15639,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Выберите провайдера для каждого сервиса. Показаны только активированные провайдеры.';
-
-  @override
-  String get providerAddCard => 'Добавить карточку провайдера';
 
   @override
   String get providerCapabilityAsr => 'Речь в текст';
@@ -15654,6 +15657,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Понимание видео';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'Ключ API';
@@ -15784,4 +15790,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo работает на этом устройстве. Разговоры, записи и личная информация по умолчанию остаются на этом устройстве. Данные отправляются третьей стороне только когда вы включаете облачного провайдера для этой услуги в карточках провайдеров.';
 }

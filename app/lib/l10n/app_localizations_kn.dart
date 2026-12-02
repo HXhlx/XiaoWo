@@ -15622,6 +15622,12 @@ class AppLocalizationsKn extends AppLocalizations {
   String get onTheWayServerWork => 'ಸರ್ವರ್ ವರದಿ ಮಾಡಿದ ಕೆಲಸ';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15634,9 +15640,6 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15655,6 +15658,9 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15785,4 +15791,8 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'XiaoWo ಈ ಸಾಧನದಲ್ಲಿ ಚಲಿಸುತ್ತದೆ. ಸಂಭಾಷಣೆಗಳು, ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಮತ್ತು ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಡಿಫಾಲ್ಟ್ ಆಗಿ ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಆ ಸೇವೆಗಾಗಿ ಪ್ರೊವೈಡರ್ ಕಾರ್ಡ್‌ಗಳಲ್ಲಿ ನೀವು ಕ್ಲೌಡ್ ಪ್ರೊವೈಡರ್ ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ ಮಾತ್ರ ಮೂರನೇ ಪಕ್ಷಕ್ಕೆ ಡೇಟಾ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.';
 }

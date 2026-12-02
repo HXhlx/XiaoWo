@@ -4690,17 +4690,19 @@
     "onWifiLater": "لاحقًا عبر Wi-Fi",
     "conversationWritingSummary": "جارٍ كتابة ملخصك…",
     "onTheWayServerWork": "عمل أبلغ عنه الخادم",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
     "providerCards": "بطاقات المزوّدين",
     "providerCardsSubtitle": "تسرد كل بطاقة جميع الخدمات التي يوفّرها هذا المزوّد. يُختار أحدث نموذج افتراضيًا.",
     "providerUnifiedChannel": "قناة موحّدة",
     "providerUnifiedChannelSubtitle": "اختر المزوّد لكل خدمة. تُعرض المزوّدون المفعّلون فقط.",
-    "providerAddCard": "إضافة بطاقة مزوّد",
     "providerCapabilityAsr": "تحويل الكلام إلى نص",
     "providerCapabilityTts": "تحويل النص إلى كلام",
     "providerCapabilityLlm": "نموذج لغوي",
     "providerCapabilityRealtime": "صوت فوري",
     "providerCapabilityVision": "فهم الصور",
     "providerCapabilityVideo": "فهم الفيديو",
+    "providerCapabilityEmbed": "Embedding",
     "providerApiKeyHint": "مفتاح API",
     "providerKeySaved": "مفعّل",
     "providerKeyMissing": "غير مفعّل",
@@ -4742,5 +4744,6 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "يعمل XiaoWo على هذا الجهاز. تبقى المحادثات والتسجيلات والمعلومات الشخصية على هذا الجهاز افتراضيًا. لا تُرسل البيانات إلى طرف ثالث إلا عند تفعيل مزوّد سحابي لتلك الخدمة في بطاقات المزوّدين."
 }

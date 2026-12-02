@@ -12247,17 +12247,19 @@
     "onWifiLater": "بعد میں Wi-Fi پر",
     "conversationWritingSummary": "آپ کا خلاصہ لکھا جا رہا ہے…",
     "onTheWayServerWork": "سرور کی بتائی ہوئی کارروائی",
+    "providerLocalCard": "Local models",
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
     "providerCards": "Provider cards",
     "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
     "providerUnifiedChannel": "Unified channel",
     "providerUnifiedChannelSubtitle": "Pick the provider used for each service. Only activated providers are listed.",
-    "providerAddCard": "Add a provider card",
     "providerCapabilityAsr": "Speech to text",
     "providerCapabilityTts": "Text to speech",
     "providerCapabilityLlm": "Language model",
     "providerCapabilityRealtime": "Realtime voice",
     "providerCapabilityVision": "Image understanding",
     "providerCapabilityVideo": "Video understanding",
+    "providerCapabilityEmbed": "Embedding",
     "providerApiKeyHint": "API key",
     "providerKeySaved": "Activated",
     "providerKeyMissing": "Not activated",
@@ -12299,5 +12301,6 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "XiaoWo اس ڈیوائس پر چلتا ہے۔ گفتگو، ریکارڈنگ اور ذاتی معلومات بطور ڈیفالٹ اسی ڈیوائس پر رہتی ہیں۔ ڈیٹا کسی تیسرے فریق کو صرف اس وقت بھیجا جاتا ہے جب آپ پرووائیڈر کارڈز میں اس سروس کے لیے کلاؤڈ پرووائیڈر فعال کرتے ہیں۔"
 }

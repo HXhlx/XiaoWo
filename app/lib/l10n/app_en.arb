@@ -19013,6 +19013,14 @@
         "description": "Shown with a pen over a skeleton while the summary of a conversation in progress is written"
     },
     "onTheWayServerWork": "Server-reported work",
+    "providerLocalCard": "Local models",
+    "@providerLocalCard": {
+        "description": "Single card that groups every on-device model and utility"
+    },
+    "providerLocalCardSubtitle": "Runs on this device. Models download on demand.",
+    "@providerLocalCardSubtitle": {
+        "description": "Local models card intro"
+    },
     "providerCards": "Provider cards",
     "@providerCards": {
         "description": "Settings row and page title for the provider cards page"
@@ -19028,10 +19036,6 @@
     "providerUnifiedChannelSubtitle": "Pick the provider used for each service. Only activated providers are listed.",
     "@providerUnifiedChannelSubtitle": {
         "description": "Unified channel section intro"
-    },
-    "providerAddCard": "Add a provider card",
-    "@providerAddCard": {
-        "description": "Button that opens the list of providers to add"
     },
     "providerCapabilityAsr": "Speech to text",
     "@providerCapabilityAsr": {
@@ -19055,6 +19059,10 @@
     },
     "providerCapabilityVideo": "Video understanding",
     "@providerCapabilityVideo": {
+        "description": "Provider capability label"
+    },
+    "providerCapabilityEmbed": "Embedding",
+    "@providerCapabilityEmbed": {
         "description": "Provider capability label"
     },
     "providerApiKeyHint": "API key",
@@ -19128,5 +19136,9 @@
     "wakeWordTokensInvalid": "These tokens are not in the model vocabulary.",
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
-    "wakeWordNotificationBody": "Tap to start a voice chat."
+    "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "consentDataMessageLocal": "XiaoWo runs on this device. Conversations, recordings, and personal information stay on this device by default. Data is sent to a third party only when you activate a cloud provider for that service in Provider cards.",
+    "@consentDataMessageLocal": {
+        "description": "Local-fork onboarding: data stays on device unless the user activates a cloud provider"
+    }
 }

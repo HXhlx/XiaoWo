@@ -15694,6 +15694,12 @@ class AppLocalizationsTl extends AppLocalizations {
   String get onTheWayServerWork => 'Trabahong iniulat ng server';
 
   @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
   String get providerCards => 'Provider cards';
 
   @override
@@ -15706,9 +15712,6 @@ class AppLocalizationsTl extends AppLocalizations {
   @override
   String get providerUnifiedChannelSubtitle =>
       'Pick the provider used for each service. Only activated providers are listed.';
-
-  @override
-  String get providerAddCard => 'Add a provider card';
 
   @override
   String get providerCapabilityAsr => 'Speech to text';
@@ -15727,6 +15730,9 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get providerCapabilityVideo => 'Video understanding';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
 
   @override
   String get providerApiKeyHint => 'API key';
@@ -15857,4 +15863,8 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
+  @override
+  String get consentDataMessageLocal =>
+      'Tumatakbo ang XiaoWo sa device na ito. Nananatili sa device na ito bilang default ang mga pag-uusap, recording, at personal na impormasyon. Ipinapadala lang ang data sa third party kapag nag-activate ka ng cloud provider para sa serbisyong iyon sa mga provider card.';
 }
