@@ -29,20 +29,21 @@
 import { existsSync, readFileSync, rmSync, cpSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { resolvePackageDir } from './gen-pimono-unpack.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const WIN_ROOT = join(HERE, '..')
 
-// pi-coding-agent's own nested copy is the source of truth for what gets shipped —
+// pi-coding-agent's own chalk is the source of truth for what gets shipped —
 // never hardcode a version here; whatever pnpm actually resolved for pi wins.
-const SOURCE_CHALK = join(
-  WIN_ROOT,
-  'node_modules',
-  '@earendil-works',
-  'pi-coding-agent',
-  'node_modules',
-  'chalk'
-)
+// Resolve it the way Node does FROM PI'S REAL DIRECTORY so this holds under both
+// pnpm layouts: hoisted nests node_modules/chalk inside pi; isolated links it as
+// a sibling in the .pnpm virtual store. The old fixed hoisted path threw on every
+// isolated install (pnpm 11+ ignores .npmrc's node-linker).
+function resolveSourceChalk() {
+  const piDir = resolvePackageDir('@earendil-works/pi-coding-agent', WIN_ROOT)
+  return piDir ? resolvePackageDir('chalk', piDir) : null
+}
 
 // electron-builder's output layout differs by platform (Windows/Linux: flat
 // resources/app.asar.unpacked; macOS: nested under <Product>.app/Contents/
@@ -69,14 +70,24 @@ function findAsarUnpacked(root) {
 }
 
 export default async function afterPack(context) {
-  if (!existsSync(join(SOURCE_CHALK, 'package.json'))) {
+  const sourceChalk = resolveSourceChalk()
+  if (!sourceChalk || !existsSync(join(sourceChalk, 'package.json'))) {
     throw new Error(
-      `[fix-pimono-chalk-unpack] FAIL: no nested chalk at ${SOURCE_CHALK} — ` +
+      `[fix-pimono-chalk-unpack] FAIL: chalk does not resolve from ` +
+        `@earendil-works/pi-coding-agent (searched ${join(WIN_ROOT, 'node_modules')}) — ` +
         `@earendil-works/pi-coding-agent's dependency tree changed shape. Re-check ` +
         `whether this fix (and its "why not a pnpm override" reasoning) still applies.`
     )
   }
-  const sourceVersion = JSON.parse(readFileSync(join(SOURCE_CHALK, 'package.json'), 'utf8')).version
+  const sourceVersion = JSON.parse(readFileSync(join(sourceChalk, 'package.json'), 'utf8')).version
+  // Keep the original fail-loud guarantee: chalk 5 is ESM-only, so never ship a
+  // 4.x copy to pi if the hoist winner ever flips.
+  if (!sourceVersion.startsWith('5.')) {
+    throw new Error(
+      `[fix-pimono-chalk-unpack] FAIL: resolved chalk@${sourceVersion} for ` +
+        `@earendil-works/pi-coding-agent — expected the chalk 5.x line.`
+    )
+  }
 
   const asarUnpacked = findAsarUnpacked(context.appOutDir)
   if (!asarUnpacked) {
@@ -93,7 +104,7 @@ export default async function afterPack(context) {
   }
 
   rmSync(destChalk, { recursive: true, force: true })
-  cpSync(SOURCE_CHALK, destChalk, { recursive: true })
+  cpSync(sourceChalk, destChalk, { recursive: true })
   console.log(
     `[fix-pimono-chalk-unpack] OK — replaced packaged chalk with pi-coding-agent's ` +
       `own chalk@${sourceVersion} at ${destChalk}`
