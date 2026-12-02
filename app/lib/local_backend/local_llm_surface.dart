@@ -1,6 +1,8 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_backend/embedded.dart';
+import 'package:flutter_backend/src/scene_vision.dart';
 import 'package:llama_cpp_dart/llama_cpp_dart.dart';
 
 import 'package:omi/local_backend/on_device_models.dart';
@@ -36,15 +38,21 @@ class OnDeviceLlmSurface implements LlmSurface {
 
   LlamaEngine? _engine;
   String? _loadedPath;
+  LlamaEngine? _visionEngine;
+  String? _visionPath;
 
   /// The engine is reused across calls; a different model path (the user
   /// switched models on the card) reloads it.
   Future<LlamaEngine> _ensureEngine(String? model) async {
-    if (!await isOnDeviceModelDownloaded('local-llm')) {
+    final root = await modelsRoot();
+    // A multimodal GGUF under vlm/ serves text chat too; only when neither
+    // the downloader's llm/ artifact nor a vlm/ weight exists is the card
+    // actually missing a model.
+    final multimodalPath = File('$root/vlm/${model ?? _defaultModel}.gguf');
+    if (!await isOnDeviceModelDownloaded('local-llm') && !await multimodalPath.exists()) {
       throw LlmException(
           'on-device llm model not downloaded (请在供应商卡片里下载本地 LLM 模型)');
     }
-    final root = await modelsRoot();
     final modelPath = await _findModelFile(root, model);
     final existing = _engine;
     if (existing != null && _loadedPath == modelPath) return existing;
@@ -67,15 +75,21 @@ class OnDeviceLlmSurface implements LlmSurface {
   Future<String> _findModelFile(String root, String? model) async {
     final named = '$root/llm/${model ?? _defaultModel}.gguf';
     if (await File(named).exists()) return named;
+    // A multimodal GGUF can also answer text-only chat; the scene download
+    // keeps its weights under vlm/ and does not duplicate them into llm/.
+    final multimodal = '$root/vlm/${model ?? _defaultModel}.gguf';
+    if (await File(multimodal).exists()) return multimodal;
     // The picker may name a model that was never downloaded: fall back to
     // the only gguf present (whatever the downloader fetched).
-    final dir = Directory('$root/llm');
-    if (await dir.exists()) {
-      for (final f in await dir.list().toList()) {
-        if (f is File && f.path.endsWith('.gguf') && await f.length() > 0) return f.path;
+    for (final dirPath in ['$root/llm', '$root/vlm']) {
+      final dir = Directory(dirPath);
+      if (await dir.exists()) {
+        for (final f in await dir.list().toList()) {
+          if (f is File && f.path.endsWith('.gguf') && await f.length() > 0) return f.path;
+        }
       }
     }
-    throw LlmException('no gguf under $root/llm (重新下载本地 LLM 模型)');
+    throw LlmException('no gguf under $root/llm or $root/vlm (重新下载本地 LLM 模型)');
   }
 
   /// Card id of the model the downloader registers; also the reply's
@@ -140,10 +154,64 @@ class OnDeviceLlmSurface implements LlmSurface {
     yield* stripThinkStream(raw);
   }
 
+  /// Scene describe for a [ModelProfile] multimodal id. Needs the GGUF and a
+  /// sibling `mmproj` file. Cactus/Edge weight dirs are not loaded here.
+  Future<String> describeImage(String modelId, Uint8List jpeg) async {
+    final root = await modelsRoot();
+    final modelPath = await _firstExisting([
+      '$root/vlm/$modelId.gguf',
+      '$root/llm/$modelId.gguf',
+    ]);
+    final mmprojPath = await _firstExisting([
+      '$root/vlm/$modelId.mmproj.gguf',
+      '$root/llm/$modelId.mmproj.gguf',
+    ]);
+    if (modelPath == null || mmprojPath == null) {
+      throw LlmException('local vision weights missing for $modelId');
+    }
+    var engine = _visionEngine;
+    if (engine == null || _visionPath != modelPath) {
+      engine?.dispose();
+      engine = await LlamaEngine.spawn(
+        libraryPath: libraryPath,
+        modelParams: ModelParams(path: modelPath, gpuLayers: 0),
+        contextParams: ContextParams(nCtx: contextSize, nBatch: 512, nUbatch: 512),
+        // 1080x2400 frames tokenize to ~2500+ image tokens, which would
+        // blow nCtx=2048 at eval; clamp dynamic resolution so prompt +
+        // image + reply always fit.
+        multimodalParams: MultimodalParams(
+            mmprojPath: mmprojPath, useGpu: false, imageMaxTokens: 1024),
+      );
+      _visionEngine = engine;
+      _visionPath = modelPath;
+    }
+    final chat = await engine.createChat();
+    chat.addUser(scenePrompt, media: [LlamaMedia.imageBytes(jpeg, id: modelId)]);
+    final buffer = StringBuffer();
+    try {
+      await for (final event in chat.generate(sampler: _sampler(0.2), maxTokens: 150)) {
+        switch (event) {
+          case TokenEvent():
+            buffer.write(event.text);
+          case DoneEvent():
+            buffer.write(event.trailingText);
+          case ShiftEvent():
+            break;
+        }
+      }
+    } on Exception catch (e) {
+      throw LlmException('on-device vision: $e');
+    }
+    return stripThink(buffer.toString()).trim();
+  }
+
   void dispose() {
     _engine?.dispose();
+    _visionEngine?.dispose();
     _engine = null;
+    _visionEngine = null;
     _loadedPath = null;
+    _visionPath = null;
   }
 }
 
@@ -202,4 +270,12 @@ Stream<String> stripThinkStream(Stream<String> tokens) async* {
     }
   }
   if (buf.isNotEmpty) yield buf;
+}
+
+Future<String?> _firstExisting(List<String> paths) async {
+  for (final path in paths) {
+    final file = File(path);
+    if (await file.exists() && await file.length() > 0) return path;
+  }
+  return null;
 }

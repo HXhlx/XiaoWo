@@ -105,6 +105,7 @@ class ConversationStore {
       visibility: r['visibility'] as String? ?? 'private',
       discarded: (r['discarded'] as int? ?? 0) == 1,
       transcript: segments(id),
+      photos: photosOf(id),
     );
   }
 
@@ -137,9 +138,40 @@ class ConversationStore {
     _db.db.execute('DELETE FROM conversations WHERE id = ?', [id]);
     _db.db.execute('DELETE FROM transcript_segments WHERE conversation_id = ?', [id]);
     _db.db.execute('DELETE FROM conversation_audio WHERE conversation_id = ?', [id]);
+    _db.db.execute('DELETE FROM settings WHERE key = ?', [_photosKey(id)]);
     if (cascade) {
       _db.db.execute('DELETE FROM action_items WHERE conversation_id = ?', [id]);
     }
+  }
+
+  // ---- glasses / chest-camera photos ----
+
+  static String _photosKey(String id) => 'photos:$id';
+
+  List<Map<String, Object?>> photosOf(String conversationId) {
+    final raw = _db.getSetting(_photosKey(conversationId));
+    if (raw == null || raw.isEmpty) return [];
+    final decoded = jsonDecode(raw);
+    if (decoded is! List) return [];
+    return [
+      for (final item in decoded)
+        if (item is Map) Map<String, Object?>.from(item),
+    ];
+  }
+
+  // shortcut: stores the full JPEG base64, upgrade when a chest session runs for hours
+  void appendPhoto(String conversationId, Map<String, Object?> photo) {
+    final next = photosOf(conversationId)..add(photo);
+    _db.setSetting(_photosKey(conversationId), jsonEncode(next));
+  }
+
+  void rekeyPhotos(String from, String to) {
+    if (from == to) return;
+    final moved = photosOf(from);
+    if (moved.isEmpty) return;
+    final dest = photosOf(to)..addAll(moved);
+    _db.setSetting(_photosKey(to), jsonEncode(dest));
+    _db.db.execute('DELETE FROM settings WHERE key = ?', [_photosKey(from)]);
   }
 
   // ---- conversation audio (diarization scratch) ----

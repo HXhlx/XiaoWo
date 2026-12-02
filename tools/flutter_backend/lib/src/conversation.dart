@@ -57,6 +57,7 @@ class Conversation {
     this.title,
     this.visibility = 'private',
     this.transcript,
+    this.photos = const [],
     this.discarded = false,
   });
 
@@ -74,6 +75,11 @@ class Conversation {
         transcript: (j['transcript'] as List?)
             ?.map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>))
             .toList(),
+        photos: (j['photos'] as List?)
+                ?.whereType<Map>()
+                .map((e) => Map<String, Object?>.from(e))
+                .toList() ??
+            const [],
         discarded: j['discarded'] as bool? ?? false,
       );
 
@@ -86,6 +92,7 @@ class Conversation {
   final String? title;
   final String visibility;
   final List<TranscriptSegment>? transcript;
+  final List<Map<String, Object?>> photos;
   final bool discarded;
 
   Map<String, dynamic> toJson() => {
@@ -99,6 +106,7 @@ class Conversation {
         'visibility': visibility,
         if (transcript != null)
           'transcript': transcript!.map((s) => s.toJson()).toList(),
+        if (photos.isNotEmpty) 'photos': photos,
         'discarded': discarded,
         // Local-build defaults that client UI reads and tolerates missing.
         'apps_results': <Object>[],
