@@ -211,6 +211,7 @@ export function Onboarding(): React.JSX.Element {
           stepIndex={step}
           totalSteps={TOTAL_STEPS}
           onContinue={next}
+          onBack={back}
           onSkip={next}
         />
       )
@@ -245,20 +246,33 @@ export function Onboarding(): React.JSX.Element {
           stepIndex={step}
           totalSteps={TOTAL_STEPS}
           onContinue={next}
+          onBack={back}
           onSkip={next}
         />
       )
     }
     if (step === 10) {
       return (
-        <VoiceIntroStep stepIndex={step} totalSteps={TOTAL_STEPS} onContinue={next} onSkip={next} />
+        <VoiceIntroStep
+          stepIndex={step}
+          totalSteps={TOTAL_STEPS}
+          onContinue={next}
+          onBack={back}
+          onSkip={next}
+        />
       )
     }
     if (step === 11) {
       // Ask demo: type a question in the bar → Omi's answer (Mac comparison)
       // reveals, then advances to the goal step.
       return (
-        <AskDemoStep stepIndex={step} totalSteps={TOTAL_STEPS} onContinue={next} onSkip={next} />
+        <AskDemoStep
+          stepIndex={step}
+          totalSteps={TOTAL_STEPS}
+          onContinue={next}
+          onBack={back}
+          onSkip={next}
+        />
       )
     }
     if (step === 12) {
@@ -270,6 +284,7 @@ export function Onboarding(): React.JSX.Element {
           stepIndex={step}
           totalSteps={TOTAL_STEPS}
           onContinue={next}
+          onBack={back}
           onSkip={next}
         />
       )
@@ -281,6 +296,7 @@ export function Onboarding(): React.JSX.Element {
           totalSteps={TOTAL_STEPS}
           apps={appNames}
           onContinue={handleGoal}
+          onBack={back}
           onSkip={next}
         />
       )
