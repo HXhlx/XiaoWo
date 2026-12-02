@@ -133,6 +133,7 @@ class ProviderRouter {
     this.localDiar,
     this.localDenoise,
     this.localEmbed,
+    this.localScene,
     this.onFallback,
     this.probeKeys = true,
   })  : _keys = ProviderKeyStore(_db),
@@ -172,6 +173,10 @@ class ProviderRouter {
   /// In-process on-device embedding for the `local-embed` card (memory
   /// vector search). Null keeps the zero-vector stub replies.
   final EmbedSurface? localEmbed;
+
+  /// In-process scene describe for a local multimodal model. Null in the
+  /// standalone harness: those cards are skipped and the cloud chain runs.
+  final Future<String> Function(String modelId, Uint8List jpeg)? localScene;
 
   /// Optional observer for LLM chain fallbacks (from-channel, to-channel,
   /// error) — the host wires one line of logging.

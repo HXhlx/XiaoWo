@@ -163,6 +163,11 @@ dependencies:
   # archives (the KWS zipformer). Already in the graph transitively.
   archive: ^4.0.7
 dependency_overrides:
+  # Vendored copy carrying the mtmd_input_text.text_len fix
+  # (upstream netdur/llama_cpp_dart#116, unfixed in 0.9.0-dev.12);
+  # drop this override once a release containing it ships.
+  llama_cpp_dart:
+    path: packages/llama_cpp_dart
   js: ^0.7.1
   # Vendored with a one-time BGTask registration guard; see packages/flutter_background_service_ios/README.md.
   flutter_background_service_ios:

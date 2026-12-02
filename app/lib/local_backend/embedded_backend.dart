@@ -72,6 +72,7 @@ class EmbeddedLocalBackend {
       localEmbed: onDevice?.embed,
       localDiar: onDevice?.diar,
       localDenoise: onDevice?.denoise,
+      localScene: onDevice?.describeImage,
     );
 
     _server = server;
