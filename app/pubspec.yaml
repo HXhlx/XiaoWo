@@ -157,9 +157,8 @@ dependencies:
   in_app_review: ^2.0.12
   cryptography: ^2.9.0
   qr_flutter: ^4.1.0
-  sqlite_vector: ^1.2.0
-  sqlite3: 3.0.0
-  llama_cpp_dart: 0.9.0-dev.8
+  sqlite3: ^3.9.2
+  llama_cpp_dart: 0.9.0-dev.12
   # tar.bz2 extraction for on-device models published only as release
   # archives (the KWS zipformer). Already in the graph transitively.
   archive: ^4.0.7

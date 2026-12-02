@@ -234,10 +234,10 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.0.0-alpha3'
     implementation 'io.intercom.android:intercom-sdk:latest.release'
     implementation 'com.twilio:voice-android:6.10.2'
-    // llama.cpp for the `local-llm` card (llama_cpp_dart loads `libllama.so`
-    // from this AAR). It ships no plugin module — the Dart package is pure
-    // FFI — so the archive is added by hand from android/app/libs.
-    implementation files('libs/llama-cpp-dart.aar')
+    // llama.cpp for the `local-llm` card ships through llama_cpp_dart's
+    // native-assets build hook (16 KB-aligned AAR bundled in the package).
+    // Do NOT add the old android/app/libs AAR here: the hook already bundles
+    // libllama.so et al for arm64, and a Gradle copy would double-package it.
 }
 
 // Local dev uses the non-production Firebase emulator project. Do not try to
