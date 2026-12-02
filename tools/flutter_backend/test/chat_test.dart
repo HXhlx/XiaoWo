@@ -102,6 +102,19 @@ void main() {
     expect((list[1] as Map)['sender'], 'ai');
   });
 
+  test('v2/messages names a missing LLM route so clients can guide setup', () async {
+    // The default Api wires the provider router with no activated channel —
+    // exactly the fresh-install case. The SSE error must carry the setup code
+    // (not the generic server_error) so the app can point at provider cards.
+    final defaultHandler = Api(db).handler;
+    final req = Request('POST', Uri.parse('http://localhost/v2/messages'),
+        body: jsonEncode({'text': '你好'}), headers: {'content-type': 'application/json'});
+    final res = await defaultHandler(req);
+    expect(res.statusCode, 200);
+    final text = await res.readAsString();
+    expect(text, contains('"error":"provider_required"'));
+  });
+
   test('chat sessions create/list/get/patch/delete', () async {
     final created = await send('POST', '/v2/chat-sessions', body: {'title': '会话一'});
     final id = (created['body'] as Map)['id'] as String;

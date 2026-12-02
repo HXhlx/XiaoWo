@@ -32,10 +32,20 @@ chain, so what the settings page shows is what a request actually uses.
 | `unisound` | 云知声 | stt, tts | yes | — |
 | `mimo` | MiMo | tts, llm, image | yes | — |
 | `doubao` | 豆包 Agent Plan | stt, tts | yes | — |
-| `siliconflow` | 硅基流动 | stt | yes | — |
-| `modelscope` | 魔搭社区 | stt, tts, llm, image | yes | — |
-| `xfyun` | 讯飞 MaaS | stt, tts, llm | yes | — |
+| `siliconflow` | 硅基流动 | asr, tts, llm, embed, vision | yes | — |
+| `modelscope` | 魔搭社区 | llm, vision | yes | — |
+| `xfyun` | 讯飞 MaaS | llm, embed | yes | — |
+| `atomgit` | AtomGit | llm | yes | — |
 | `custom` | 自定义 OpenAI 兼容 | llm | yes | — |
+
+Static lists carry the free/0元 tiers first for `siliconflow` (pricing page +
+docs free-LLM list), `xfyun` (Spark-X2.6/X2.5 4B/1.7B, OCR VL,
+`xop3qwen8bembedding`), and `atomgit` (AtomCode CodingPlan lineup).
+ModelScope seeds the inference-enabled catalog snapshot and keeps live
+`/v1/models` discovery. Hosted criterion: the model supports the platform's
+experience/API with the platform's own key and a plain model id; vendor-suffixed
+ids (`:DashScope`) and vendor-key-only models (Kimi, StepFun, inclusionAI Ring)
+are excluded from both ModelScope and AtomGit. XingChen is ModelScope-hosted.
 
 Four of the model-download cards serve no routable capability — they exist so
 the card page can offer the download and a switch:
@@ -138,9 +148,13 @@ the old constants.
 ## App
 
 `app/lib/pages/settings/provider_cards_page.dart`, reachable from Settings →
-Recording & Transcription → Provider cards. Expand a card to change each service's
-model or paste its key; the unified-channel dropdowns below the cards pick the
-provider per service.
+Recording & Transcription → Provider cards. The page shows one "Local models"
+card that groups every `local-*` engine (pick one engine per service; the pick
+becomes that service's primary route on save) plus the on-device utilities
+(diarization, denoise, wake word, punctuation), and one card per cloud supplier
+listing every service it offers. Expand a card to change each service's model or
+paste its key; the unified-channel dropdowns below the cards pick the provider
+per service.
 
 ## Tests
 
@@ -150,7 +164,10 @@ and the HTTP surface. `tools/flutter_backend/test/diarization_test.dart` covers
 the label matcher, the audio scratch table, the switches, and the
 `/v4/listen` → `finalize` chain with injected fakes.
 `app/test/unit/provider_settings_api_test.dart` pins the wire
-contract the page depends on.
+contract the page depends on. `app/test/pages/settings/provider_cards_page_test.dart`
+pins the card layout: one local card with every local engine inside its service
+dropdowns, all cloud supplier cards shown, and the selected local engine saved as
+that service's primary route.
 
 ```bash
 cd tools/flutter_backend && dart test
