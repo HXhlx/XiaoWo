@@ -185,7 +185,7 @@ void main() {
     setUp(() async {
       db = LocalDb.inMemory();
       await db.migrate();
-      handler = Api(db).handler;
+      handler = Api(db, providers: ProviderRouter(db, probeKeys: false)).handler;
     });
 
     tearDown(() => db.close());

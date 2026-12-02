@@ -98,8 +98,15 @@ class LlmReply {
 }
 
 class LlmException implements Exception {
-  LlmException(this.message);
+  LlmException(this.message, {this.noRoute = false});
   final String message;
+
+  /// True when no channel is configured for the capability at all (an empty
+  /// route chain), as opposed to a configured channel failing mid-call. The
+  /// chat SSE layer turns this into an actionable "activate a provider" error
+  /// code instead of a generic server error.
+  final bool noRoute;
+
   @override
   String toString() => 'LlmException: $message';
 }

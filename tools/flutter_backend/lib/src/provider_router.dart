@@ -39,6 +39,14 @@ class ProviderKeyStore {
 
   static String _k(String id) => 'provider_key:$id';
   static String _m(String id) => 'provider_model:$id';
+  static String _v(String id) => 'provider_valid:$id';
+
+  /// False only after the key probe failed; absent/true means usable.
+  bool isValid(String id) => _db.getSetting(_v(id)) != 'false';
+
+  void setValid(String id, bool valid) => _db.setSetting(_v(id), valid ? 'true' : 'false');
+
+  void clearValid(String id) => _db.db.execute('DELETE FROM settings WHERE key = ?', [_v(id)]);
 
   String? key(String id) {
     final v = _db.getSetting(_k(id));
@@ -48,6 +56,7 @@ class ProviderKeyStore {
   void setKey(String id, String? key) {
     if (key == null || key.trim().isEmpty) {
       _db.db.execute('DELETE FROM settings WHERE key = ?', [_k(id)]);
+      clearValid(id);
       return;
     }
     _db.setSetting(_k(id), key.trim());
@@ -88,7 +97,7 @@ class ProviderKeyStore {
     if (d == null) return false;
     if (d.requiresModel && !modelDownloaded(id)) return false;
     if (!d.requiresKey) return true;
-    return key(id) != null;
+    return key(id) != null && isValid(id);
   }
 }
 
@@ -125,11 +134,14 @@ class ProviderRouter {
     this.localDenoise,
     this.localEmbed,
     this.onFallback,
+    this.probeKeys = true,
   })  : _keys = ProviderKeyStore(_db),
         localStt = localStt ?? const {},
         localLlm = localLlm ?? const {},
         localTts = localTts ?? const {},
         _settings = ProviderSettings.decode(_db.getSetting(_settingsKey));
+
+  final bool probeKeys;
 
   static const String _settingsKey = 'provider_settings';
 
@@ -367,7 +379,7 @@ class _RoutingLlm implements LlmSurface {
         _noteFallback(chain, i, e);
       }
     }
-    throw LlmException('no usable LLM channel: $lastErr');
+    throw LlmException('no usable LLM channel: $lastErr', noRoute: chain.isEmpty);
   }
 
   @override
@@ -401,7 +413,7 @@ class _RoutingLlm implements LlmSurface {
         _noteFallback(chain, i, e);
       }
     }
-    throw LlmException('no usable LLM channel: $lastErr');
+    throw LlmException('no usable LLM channel: $lastErr', noRoute: chain.isEmpty);
   }
 
   void _noteFallback(List<ResolvedChannel> chain, int index, Object error) {

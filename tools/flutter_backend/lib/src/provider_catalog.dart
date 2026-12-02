@@ -22,6 +22,8 @@ class ProviderDescriptor {
     this.defaultBase = '',
     this.defaultEndpoints = const {},
     this.staticModels = const {},
+    this.freeModels = const {},
+    this.validatesKey = false,
     this.defaultVoice = '',
     this.discoverable = true,
     this.requiresKey = true,
@@ -43,6 +45,13 @@ class ProviderDescriptor {
   /// discovery fails or is unavailable.
   final Map<String, List<String>> staticModels;
 
+  /// Capability name -> ids that the provider's own price list marks free.
+  /// Discovery cannot report prices, so this stays curated.
+  final Map<String, List<String>> freeModels;
+
+  /// Probe `/models` with the key before activating the card.
+  final bool validatesKey;
+
   /// Default TTS voice; empty = a custom card must fill it.
   final String defaultVoice;
 
@@ -63,7 +72,21 @@ class ProviderDescriptor {
     'capabilities': capabilities.map((c) => c.name).toList(),
     'defaultBase': defaultBase,
     'defaultEndpoints': defaultEndpoints,
-    'staticModels': staticModels,
+    'staticModels': {
+      for (final entry in staticModels.entries)
+        entry.key: [
+          for (final model in entry.value)
+            if (isPlatformHostedModel(id, model)) model,
+        ],
+    },
+    'freeModels': {
+      for (final entry in freeModels.entries)
+        entry.key: [
+          for (final model in entry.value)
+            if (isPlatformHostedModel(id, model)) model,
+        ],
+    },
+    'validatesKey': validatesKey,
     'defaultVoice': defaultVoice,
     'discoverable': discoverable,
     'requiresKey': requiresKey,
@@ -313,27 +336,90 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
     discoverable: false,
   ),
   // 硅基流动: 0元 free models (chat, ASR, embedding, rerank, image) —
-  // cloud.siliconflow.cn key.
+  // cloud.siliconflow.cn key. Free list scraped 2026-12 from
+  // siliconflow.cn/pricing (免费) and docs.siliconflow.com free-LLM list.
   ProviderDescriptor(
     id: 'siliconflow',
     label: '硅基流动',
-    capabilities: {ProviderCapability.asr, ProviderCapability.llm, ProviderCapability.embed, ProviderCapability.vision},
+    capabilities: {
+      ProviderCapability.asr,
+      ProviderCapability.tts,
+      ProviderCapability.llm,
+      ProviderCapability.embed,
+      ProviderCapability.vision,
+    },
     defaultBase: 'https://api.siliconflow.cn/v1',
+    defaultVoice: 'FunAudioLLM/CosyVoice2-0.5B:alex',
     staticModels: {
+      // Free ASR tier (pricing page 免费); Qwen3-ASR is metered.
       'asr': [
-        'XingChenAGI/XingChenASR-Diarize-V3.0',
         'XingChenAGI/XingChenASR-V3.2-Ultra',
+        'XingChenAGI/XingChenASR-V3.2',
+        'FunAudioLLM/SenseVoiceSmall',
+        'XingChenAGI/XingChenASR-Diarize-V3.0',
+        'XingChenAGI/XingChenGSR-V1.0',
+        'Qwen/Qwen3-ASR-1.7B',
+      ],
+      // No free TTS tier: CosyVoice2 and MOSS-TTSD bill ¥0.05/千字符.
+      'tts': ['FunAudioLLM/CosyVoice2-0.5B', 'fnlp/MOSS-TTSD-v0.5'],
+      // 0元 tier: current pricing page (expanded) first, then the docs' free list.
+      'llm': [
+        'deepseek-ai/DeepSeek-R1-0528-Qwen3-8B',
+        'Qwen/Qwen2.5-7B-Instruct',
+        'Qwen/Qwen3.5-4B',
+        'THUDM/GLM-Z1-9B-0414',
+        'THUDM/GLM-4-9B-0414',
+        'tencent/Hunyuan-MT-7B',
+        'XingChenAGI/Xing4.1-Preview',
+        'XingChenAGI/Xing4.0-29B',
+        'Qwen/Qwen3-8B',
+        'Qwen/Qwen3-14B',
+        'Qwen/Qwen3-32B',
+        'Qwen/Qwen3.5-9B',
+        'Qwen/Qwen3.5-27B',
+        'Qwen/Qwen3.5-35B-A3B',
+      ],
+      // Free embeddings (BAAI non-Pro tier).
+      'embed': ['BAAI/bge-m3', 'BAAI/bge-large-zh-v1.5', 'BAAI/bge-large-en-v1.5'],
+      'vision': [
+        'deepseek-ai/DeepSeek-OCR',
+        'PaddlePaddle/PaddleOCR-VL-1.5',
+        'Qwen/Qwen3-VL-32B-Instruct',
+        'Qwen/Qwen3-Omni-30B-A3B-Instruct',
+        'Qwen/Qwen3-VL-8B-Instruct',
+      ],
+    },
+    freeModels: {
+      'asr': [
+        'XingChenAGI/XingChenASR-V3.2-Ultra',
+        'XingChenAGI/XingChenASR-V3.2',
+        'FunAudioLLM/SenseVoiceSmall',
+        'XingChenAGI/XingChenASR-Diarize-V3.0',
         'XingChenAGI/XingChenGSR-V1.0',
       ],
-      // Free chat models (0元 tier).
-      'llm': ['THUDM/GLM-Z1-9B-0414', 'tencent/Hunyuan-MT-7B'],
-      // Free embeddings (BAAI non-Pro tier).
-      'embed': ['BAAI/bge-m3', 'BAAI/bge-large-zh-v1.5'],
-      'vision': ['PaddlePaddle/PaddleOCR-VL-1.5'],
+      'llm': [
+        'deepseek-ai/DeepSeek-R1-0528-Qwen3-8B',
+        'Qwen/Qwen2.5-7B-Instruct',
+        'Qwen/Qwen3.5-4B',
+        'THUDM/GLM-Z1-9B-0414',
+        'THUDM/GLM-4-9B-0414',
+        'tencent/Hunyuan-MT-7B',
+        'XingChenAGI/Xing4.1-Preview',
+        'XingChenAGI/Xing4.0-29B',
+      ],
+      'embed': ['BAAI/bge-m3', 'BAAI/bge-large-zh-v1.5', 'BAAI/bge-large-en-v1.5'],
+      'vision': ['deepseek-ai/DeepSeek-OCR', 'PaddlePaddle/PaddleOCR-VL-1.5'],
     },
+    validatesKey: true,
   ),
   // 魔搭社区 ModelScope API-Inference (OpenAI-compatible, free tier with a
-  // ModelScope account token from modelscope.cn → 访问令牌).
+  // ModelScope account token from modelscope.cn → 访问令牌). Static list is
+  // the inference-enabled catalog snapshot (modelscope.cn/models
+  // ?filter=inference_type), 2026-12; live discovery merges the rest.
+  // Hosted criterion: the model page's inference sample uses a plain
+  // ModelScope model id and shows the 魔搭社区 badge with 魔粒 cost. Ids with a
+  // vendor suffix (`:DashScope` etc.) and models with no API-Inference section
+  // (Kimi, StepFun, ...) are excluded. XingChen is ModelScope-hosted.
   ProviderDescriptor(
     id: 'modelscope',
     label: '魔搭社区',
@@ -341,26 +427,140 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
     defaultBase: 'https://api-inference.modelscope.cn/v1',
     staticModels: {
       'llm': [
-        'deepseek-ai/DeepSeek-V4-Flash-0731',
+        'Qwen/Qwen3.5-397B-A17B',
+        'Qwen/Qwen3.5-122B-A10B',
+        'Qwen/Qwen3.5-35B-A3B',
         'Qwen/Qwen3.5-27B',
+        'Qwen/Qwen3.8-27B',
+        'Qwen/Qwen3.8-Flash-Next',
+        'deepseek-ai/DeepSeek-V4.1-Flash-1017',
+        'deepseek-ai/DeepSeek-V4.1-Flash',
+        'deepseek-ai/DeepSeek-V4-Flash-0731',
+        'deepseek-ai/DeepSeek-V4-Pro',
+        'deepseek-ai/DeepSeek-V4-Pro-0813',
+        'ZhipuAI/GLM-5.2',
         'ZhipuAI/GLM-4.7-Flash',
-        'moonshotai/Kimi-K3.1-Pro',
+        'XingChen-AGI/Xing4.1-Preview',
+        'MiniMax/MiniMax-M3',
+        'MiniMax/MiniMax-M1-80k',
+        'meituan-longcat/LongCat-Flash-Lite',
+        'mistralai/Mistral-Large-Instruct-2407',
+        'PaddlePaddle/ERNIE-4.5-0.3B-PT',
+        'PaddlePaddle/ERNIE-4.5-21B-A3B-PT',
+        'PaddlePaddle/ERNIE-4.5-300B-A47B-PT',
+        'Shanghai_AI_Laboratory/Intern-S1',
+        'Shanghai_AI_Laboratory/Intern-S1-mini',
+        'Shanghai_AI_Laboratory/Intern-S2-Preview',
+        'nex-agi/Nex-N2.5-mini',
+        'nex-agi/Nex-N2.5-Pro',
+        'MedAIBase/AntAngelMed',
+        'opencompass/CompassJudger-1-32B-Instruct',
       ],
-      'vision': ['OpenGVLab/InternVL3_5-241B-A28B', 'Qwen/Qwen3.5-397B-A17B'],
+      'vision': [
+        'Qwen/Qwen3.5-397B-A17B',
+        'Qwen/Qwen3.5-122B-A10B',
+        'Qwen/Qwen3.5-35B-A3B',
+        'OpenGVLab/InternVL3_5-241B-A28B',
+        'MiniMax/MiniMax-M3',
+        'PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT',
+        'Shanghai_AI_Laboratory/Intern-S2-Preview',
+      ],
     },
-    // /v1/models lists the full 38-model lineup live.
-    discoverable: true,
+    // ModelScope API-Inference is free within the daily quota (2000 calls);
+    // mark the hosted list as free. Discovery still merges live ids.
+    freeModels: {
+      'llm': [
+        'Qwen/Qwen3.5-397B-A17B',
+        'Qwen/Qwen3.5-122B-A10B',
+        'Qwen/Qwen3.5-35B-A3B',
+        'Qwen/Qwen3.5-27B',
+        'Qwen/Qwen3.8-27B',
+        'Qwen/Qwen3.8-Flash-Next',
+        'deepseek-ai/DeepSeek-V4.1-Flash-1017',
+        'deepseek-ai/DeepSeek-V4.1-Flash',
+        'deepseek-ai/DeepSeek-V4-Flash-0731',
+        'deepseek-ai/DeepSeek-V4-Pro',
+        'deepseek-ai/DeepSeek-V4-Pro-0813',
+        'ZhipuAI/GLM-5.2',
+        'ZhipuAI/GLM-4.7-Flash',
+        'XingChen-AGI/Xing4.1-Preview',
+        'MiniMax/MiniMax-M3',
+        'MiniMax/MiniMax-M1-80k',
+        'meituan-longcat/LongCat-Flash-Lite',
+        'mistralai/Mistral-Large-Instruct-2407',
+        'PaddlePaddle/ERNIE-4.5-0.3B-PT',
+        'PaddlePaddle/ERNIE-4.5-21B-A3B-PT',
+        'PaddlePaddle/ERNIE-4.5-300B-A47B-PT',
+        'Shanghai_AI_Laboratory/Intern-S1',
+        'Shanghai_AI_Laboratory/Intern-S1-mini',
+        'Shanghai_AI_Laboratory/Intern-S2-Preview',
+        'nex-agi/Nex-N2.5-mini',
+        'nex-agi/Nex-N2.5-Pro',
+        'MedAIBase/AntAngelMed',
+        'opencompass/CompassJudger-1-32B-Instruct',
+      ],
+      'vision': [
+        'Qwen/Qwen3.5-397B-A17B',
+        'Qwen/Qwen3.5-122B-A10B',
+        'Qwen/Qwen3.5-35B-A3B',
+        'OpenGVLab/InternVL3_5-241B-A28B',
+        'MiniMax/MiniMax-M3',
+        'PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT',
+        'Shanghai_AI_Laboratory/Intern-S2-Preview',
+      ],
+    },
+    validatesKey: true,
   ),
-  // 讯飞 MaaS (spark-api-open.xf-yun.com, OpenAI-style). Free tier covers
-  // Spark LLM chat; embedding/rerank/OCR documented on xfyun.cn console.
+  // 讯飞星辰 MaaS (OpenAI-compatible v2 endpoint). Single-key surface: the
+  // models below are the ones this key's `/models` grants (plus the free
+  // embedding endpoint). spark-x2.6 stays listed because the account enabled
+  // it, even though the current key returns 403 until it is bound.
   ProviderDescriptor(
     id: 'xfyun',
     label: '讯飞 MaaS',
-    capabilities: {ProviderCapability.llm},
-    defaultBase: 'https://spark-api-open.xf-yun.com/v1',
+    capabilities: {ProviderCapability.llm, ProviderCapability.embed},
+    defaultBase: 'https://maas-api.cn-huabei-1.xf-yun.com/v2',
     staticModels: {
-      'llm': ['spark-max', 'spark-4.0-ultra', 'spark-lite'],
+      'llm': [
+        'spark-x2.6-4b',
+        'spark-x2.6-1.7b',
+        'spark-x2.5-4b',
+        'spark-x2.5-1.7b',
+        'spark-x2.6',
+        'xopdeepseekv4flash0731',
+        'xopqwen36v35b',
+        'xophunyuan7bmt',
+        'xop35qwen2b',
+      ],
+      'embed': ['xop3qwen8bembedding'],
     },
+    freeModels: {
+      'llm': [
+        'spark-x2.6-4b',
+        'spark-x2.6-1.7b',
+        'spark-x2.5-4b',
+        'spark-x2.5-1.7b',
+      ],
+      'embed': ['xop3qwen8bembedding'],
+    },
+    validatesKey: true,
+  ),
+  // AtomGit / GitCode serverless API. `/models` lists three ids, but only
+  // deepseek-ai/DeepSeek-V4-Flash answers chat/completions with this key;
+  // Qwen2.5-VL-72B is not served on the chat URL and GLM-5.1 returns
+  // model-not-found, so they are not offered.
+  ProviderDescriptor(
+    id: 'atomgit',
+    label: 'AtomGit',
+    capabilities: {ProviderCapability.llm},
+    defaultBase: 'https://api-ai.gitcode.com/v1',
+    staticModels: {
+      'llm': ['deepseek-ai/DeepSeek-V4-Flash'],
+    },
+    freeModels: {
+      'llm': ['deepseek-ai/DeepSeek-V4-Flash'],
+    },
+    validatesKey: true,
   ),
   ProviderDescriptor(
     id: 'custom',
@@ -368,6 +568,29 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
     capabilities: <ProviderCapability>{}, // chosen on the card
   ),
 ];
+
+/// Models whose inference demo still bills the vendor's own API key instead
+/// of a platform token. Suffixed ids (`owner/model:DashScope`) are rejected by
+/// the suffix rule; this set covers plain ids that do the same.
+const Set<String> _platformVendorKeyModels = {
+  'moonshotai/Kimi-K3.1-Pro',
+  'MoonshotAI/Kimi-K3.1-Pro',
+  'stepfun-ai/Step-5-Preview',
+  'StepFun/Step-5-Preview',
+  'inclusionAI/Ring-2.6-1T',
+};
+
+/// Whether [modelId] can be called with this channel's own key. The provider
+/// page and discovery both filter through this rule.
+bool isPlatformHostedModel(String channelId, String modelId) {
+  switch (channelId) {
+    case 'modelscope':
+    case 'atomgit':
+      return !modelId.contains(':') && !_platformVendorKeyModels.contains(modelId);
+    default:
+      return true;
+  }
+}
 
 ProviderDescriptor? descriptorOf(String id) {
   for (final d in kProviderCatalog) {

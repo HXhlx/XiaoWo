@@ -15,6 +15,7 @@ import 'knowledge.dart';
 import 'llm_client.dart';
 import 'pipeline.dart';
 import 'provider_catalog.dart';
+import 'provider_discovery.dart';
 import 'provider_router.dart';
 import 'provider_settings.dart';
 import 'provider_surfaces.dart';
@@ -353,7 +354,27 @@ class Api {
         return _json({'detail': 'key required'}, status: 400);
       }
       _providers.keys.setKey(id, key);
-      return _json({'status': 'ok', 'activated': _providers.keys.activated(id)});
+      final d = descriptorOf(id);
+      bool? valid;
+      if (d != null && _providers.probeKeys && d.validatesKey && key.trim().isNotEmpty && d.capabilities.isNotEmpty) {
+        final account = _providers.settings.account(id);
+        final base = account != null && account.baseUrl.trim().isNotEmpty
+            ? account.baseUrl.trim()
+            : d.defaultBase;
+        final models = await fetchProviderModels(
+          descriptor: d,
+          base: base,
+          key: key.trim(),
+          capability: d.capabilities.first,
+        );
+        valid = models.isNotEmpty;
+        _providers.keys.setValid(id, valid);
+      }
+      return _json({
+        'status': 'ok',
+        'valid': valid,
+        'activated': _providers.keys.activated(id),
+      });
     }
     // On-device model channels: the app reports a completed download (or asks
     // to drop the model) so the card activates only after the model exists.
@@ -404,11 +425,22 @@ class Api {
         return _json({'detail': 'unknown channel/capability'}, status: 400);
       }
       final base = account.baseUrl.trim().isNotEmpty ? account.baseUrl.trim() : d.defaultBase;
+      final key = _providers.keys.key(id);
       final urls = modelUrlCandidates(base, d);
+      final models = key == null
+          ? const <String>[]
+          : await fetchProviderModels(
+              descriptor: d,
+              base: base,
+              key: key,
+              capability: cap,
+            );
       return _json({
         'id': id,
         'capability': cap.name,
-        'candidates': account.candidates(cap),
+        'candidates': models.isEmpty ? account.candidates(cap) : models,
+        'models': models,
+        'valid': models.isNotEmpty,
         'discoverable': urls.isNotEmpty,
         'urls': urls,
       });
@@ -1272,7 +1304,11 @@ class Api {
           yield _sseLine('data: ', delta.replaceAll('\n', '__CRLF__'));
         }
       } on LlmException catch (e) {
-        yield _sseLine('error: ', e.message);
+        // A missing route chain is a setup problem the user can fix (activate
+        // a language model), not a server fault: give it a distinct code the
+        // clients turn into an actionable message with a route to the cards.
+        final code = e.noRoute ? 'provider_required' : 'server_error';
+        yield _sseLine('error: ', jsonEncode({'error': code, 'message': e.message}));
         return;
       }
       final aiText = full.toString();
