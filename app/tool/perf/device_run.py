@@ -2,7 +2,11 @@
 """Run one owned, bounded physical-device benchmark, including Aqua signing."""
 import argparse
 from datetime import datetime, timezone
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows: flock is POSIX-only; msvcrt.locking gives the same exclusion.
+    fcntl = None
+    import msvcrt
 import json
 import os
 from pathlib import Path
@@ -77,11 +81,20 @@ def preflight(platform, device):
 
 def stop(process):
     if process.poll() is None:
-        os.killpg(process.pid, signal.SIGTERM)
+        if hasattr(os, 'killpg'):
+            os.killpg(process.pid, signal.SIGTERM)
+            try:
+                process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
+            return
+        # Windows has no killpg/process groups; send the terminate signal directly.
+        process.terminate()
         try:
             process.wait(timeout=15)
         except subprocess.TimeoutExpired:
-            os.killpg(process.pid, signal.SIGKILL)
+            process.kill()
             process.wait()
 
 
@@ -90,9 +103,18 @@ def interrupted(signum, frame):
 
 
 def process_start(pid):
-    return subprocess.run(['ps', '-p', str(pid), '-o', 'lstart='], check=True,
-                          capture_output=True, text=True, timeout=5,
-                          env={**os.environ, 'LC_ALL': 'C', 'TZ': 'UTC'}).stdout.strip()
+    if hasattr(os, 'killpg'):
+        return subprocess.run(['ps', '-p', str(pid), '-o', 'lstart='], check=True,
+                              capture_output=True, text=True, timeout=5,
+                              env={**os.environ, 'LC_ALL': 'C', 'TZ': 'UTC'}).stdout.strip()
+    # Windows has no `ps`. The start time still has to be a stable identity for
+    # the expired-launch check, so use the process creation time from CIM
+    # (create_time is fixed for the lifetime of the process).
+    result = subprocess.run(
+        ['powershell', '-NoProfile', '-Command',
+         f'(Get-CimInstance Win32_Process -Filter "ProcessId={int(pid)}").CreationDate.ToString("o")'],
+        check=True, capture_output=True, text=True, timeout=15).stdout.strip()
+    return result
 
 
 def profile_command(spec, device):
@@ -153,7 +175,10 @@ def worker(spec_path):
         lock_path = APP / '.dart_tool/heavy-profile.lock'
         lock_path.parent.mkdir(parents=True, exist_ok=True)
         lock = lock_path.open('a')
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if fcntl is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        else:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         with (out / 'runner.log').open('w') as log:
             device = spec['device'] or detect(spec['platform'])
             command = profile_command(spec, device)
