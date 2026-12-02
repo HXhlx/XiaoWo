@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter_backend/embedded.dart';
 
 import 'package:omi/local_backend/bge_embed_surface.dart';
+import 'package:omi/local_backend/on_device_models.dart';
 import 'package:omi/local_backend/local_llm_surface.dart';
 import 'package:omi/local_backend/sensevoice_stt_surface.dart';
 import 'package:omi/local_backend/sherpa_denoise_surface.dart';
@@ -32,8 +33,7 @@ class OnDeviceInferenceSurfaces {
   );
 
   static Future<OnDeviceInferenceSurfaces> create() async {
-    final support = await getApplicationSupportDirectory();
-    final modelsDir = '${support.path}/models';
+    final modelsDir = await modelsRoot();
     final whisper = OnDeviceWhisperSttSurface(modelsDir: modelsDir);
     return OnDeviceInferenceSurfaces._(
       {
@@ -54,6 +54,14 @@ class OnDeviceInferenceSurfaces {
       // model path up front rather than resolving it on first use.
       SherpaDenoiseSurface(modelPath: '$modelsDir/denoise/gtcrn_simple.onnx'),
     );
+  }
+
+  Future<String> describeImage(String modelId, Uint8List jpeg) {
+    final surface = llmByCard['local-llm'];
+    if (surface is! OnDeviceLlmSurface) {
+      throw StateError('local vision surface missing');
+    }
+    return surface.describeImage(modelId, jpeg);
   }
 
   /// Provider card id -> in-process STT surface.

@@ -2934,8 +2934,9 @@ class CaptureController extends ChangeNotifier
       base64Image,
       id: tempId,
       emit: (payload) async {
-        if (_socket?.state == SocketServiceState.connected &&
-            !OnDeviceTranscriptionController.instance.shouldKeepAudioLocal) {
+        // Audio may stay on the phone. The photo still has to reach the local
+        // listen socket, which runs the glasses describe_image path.
+        if (_socket?.state == SocketServiceState.connected) {
           _socket?.send(payload);
         }
       },

@@ -176,9 +176,17 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
   ProviderDescriptor(
     id: 'local-llm',
     label: '本地 LLM (llama.cpp)',
-    capabilities: {ProviderCapability.llm},
+    capabilities: {ProviderCapability.llm, ProviderCapability.vision},
     staticModels: {
       'llm': ['qwen3-0.6b-q4_k_m'],
+      // Ids declared multimodal in model_profile.dart. Weights are not the
+      // text 0.6B file; a missing tower fails that call and the chain continues.
+      'vision': [
+        'edge-llama-qwen3.5-0.8b-q4_k_m',
+        'cactus-qwen3.5-0.8b-int4',
+        'edge-llama-qwen3.5-2b-q4_k_m',
+        'cactus-qwen3.5-2b-int4',
+      ],
     },
     discoverable: false,
     requiresKey: false,
