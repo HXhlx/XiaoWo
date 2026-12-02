@@ -29,11 +29,13 @@ class VirtualAdmissionTests(unittest.TestCase):
                                          'PERF_STUB_CALLS': str(calls)}, capture_output=True, text=True, timeout=10)
             return result, calls.exists()
 
+    @unittest.skipIf(os.name == 'nt', 'perf_sim_profile.sh requires POSIX bash')
     def test_shell_rejects_physical_serial_before_any_device_command(self):
         result, contacted = self.run_shell_with_stubbed_devices('1', 'physical-serial')
         self.assertEqual(result.returncode, 65)
         self.assertFalse(contacted, result.stderr)
 
+    @unittest.skipIf(os.name == 'nt', 'perf_sim_profile.sh requires POSIX bash')
     def test_shell_rejects_noncanonical_warmup_count_before_any_device_command(self):
         result, contacted = self.run_shell_with_stubbed_devices('01', 'emulator-5580')
         self.assertEqual(result.returncode, 64)
