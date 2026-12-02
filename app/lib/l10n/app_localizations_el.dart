@@ -16906,4 +16906,17 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+  @override
+  String get providerLocalCard => 'Local models';
+
+  @override
+  String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
+
+  @override
+  String get providerCapabilityEmbed => 'Embedding';
+
+
+  @override
+  String get consentDataMessageLocal =>
+      'Το XiaoWo εκτελείται σε αυτή τη συσκευή. Οι συνομιλίες, οι εγγραφές και τα προσωπικά δεδομένα παραμένουν σε αυτή τη συσκευή από προεπιλογή. Δεδομένα αποστέλλονται σε τρίτους μόνο όταν ενεργοποιείτε πάροχο cloud για αυτή την υπηρεσία στις κάρτες παρόχων.';
 }

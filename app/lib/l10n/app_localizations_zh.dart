@@ -16592,4 +16592,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => '点按开始语音对话。';
+  @override
+  String get providerLocalCard => '本地模型';
+
+  @override
+  String get providerLocalCardSubtitle => '本机运行，模型按需下载。';
+
+  @override
+  String get providerCapabilityEmbed => '嵌入';
+
+
+  @override
+  String get consentDataMessageLocal => '小蜗在您的设备上运行。对话、录音与个人信息默认保存在本设备。只有在「供应商卡片」中为某项服务启用云端供应商后，该服务处理的数据才会发送给该供应商。';
 }

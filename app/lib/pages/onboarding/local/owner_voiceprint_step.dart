@@ -1,7 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:omi/backend/preferences.dart';
-import 'package:omi/local_backend/on_device_models.dart';
+import 'package:omi/local_backend/model_bootstrap.dart';
 import 'package:omi/local_backend/owner_voiceprint.dart';
 import 'package:omi/local_backend/owner_voiceprint_controller.dart';
 import 'package:omi/pages/onboarding/widgets/onboarding_card.dart';
@@ -39,10 +41,10 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
         stopMic: () => ServiceManager.instance().mic.stop(),
       );
   bool _enableWake = true;
-  bool _downloading = false;
-  double _downloadFraction = 0;
   bool _modelReady = false;
+  bool _checkingModel = false;
   bool _saving = false;
+  Timer? _modelPoll;
 
   List<String> get _prompts => [
         context.l10n.ownerVoiceprintPrompt1,
@@ -55,10 +57,16 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
     super.initState();
     _controller.addListener(_onControllerChanged);
     _checkModel();
+    // The provider step queued the on-device models; wait for the voiceprint
+    // model instead of offering a second download button here.
+    _modelPoll = Timer.periodic(const Duration(seconds: 2), (_) {
+      if (!_modelReady) _checkModel();
+    });
   }
 
   @override
   void dispose() {
+    _modelPoll?.cancel();
     _controller.removeListener(_onControllerChanged);
     super.dispose();
   }
@@ -68,33 +76,18 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
   }
 
   Future<void> _checkModel() async {
+    if (_checkingModel) return;
+    _checkingModel = true;
     bool ready;
     try {
       ready = await (widget.modelReady ?? ownerVoiceprintModelReady)();
     } catch (_) {
       ready = false;
-    }
-    if (mounted) setState(() => _modelReady = ready);
-  }
-
-  Future<void> _downloadModel() async {
-    setState(() {
-      _downloading = true;
-      _downloadFraction = 0;
-    });
-    try {
-      await downloadOnDeviceModel(
-        'local-diar',
-        onProgress: (p) {
-          if (mounted) setState(() => _downloadFraction = p.fraction);
-        },
-      );
-      if (mounted) setState(() => _modelReady = true);
-    } catch (_) {
-      if (mounted) OmiFeedback.error(context, context.l10n.ownerVoiceprintModelMissing);
     } finally {
-      if (mounted) setState(() => _downloading = false);
+      _checkingModel = false;
     }
+    if (ready) _modelPoll?.cancel();
+    if (mounted) setState(() => _modelReady = ready);
   }
 
   Future<void> _finish() async {
@@ -128,14 +121,12 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
           if (!_modelReady) ...[
             Text(l10n.ownerVoiceprintModelMissing, style: OmiType.footnote),
             const SizedBox(height: OmiSpacing.xs),
-            OmiButton(
-              key: const ValueKey('voiceprint_download'),
-              label: _downloading
-                  ? '${(100 * _downloadFraction).round()}%'
-                  : l10n.ownerVoiceprintDownloadModel,
-              variant: OmiButtonVariant.secondary,
-              expand: true,
-              onPressed: _downloading ? null : _downloadModel,
+            Text(
+              ModelBootstrap.instance.current.value == null
+                  ? l10n.providerModelNotDownloaded
+                  : '${l10n.providerModelDownloading} '
+                      '${(ModelBootstrap.instance.fraction.value * 100).round()}%',
+              style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
             ),
           ] else ...[
             Text(

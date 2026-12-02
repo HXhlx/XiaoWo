@@ -19,11 +19,17 @@ class AiConsentWidget extends StatefulWidget {
   final FutureOr<void> Function() onUseDifferentAccount;
   final bool showUseDifferentAccount;
 
+  /// Body override: the local-fork build has no remote server, so its consent
+  /// text says data stays on the device instead of describing servers and
+  /// third-party processors. Null keeps the upstream copy.
+  final String? dataMessage;
+
   const AiConsentWidget({
     super.key,
     required this.onAgree,
     required this.onUseDifferentAccount,
     this.showUseDifferentAccount = true,
+    this.dataMessage,
   });
 
   @override
@@ -78,6 +84,11 @@ class _AiConsentWidgetState extends State<AiConsentWidget> {
               context.l10n.consentPromisesTitle,
               style: OmiType.title1,
             ),
+          ),
+          const SizedBox(height: OmiSpacing.md),
+          Text(
+            widget.dataMessage ?? context.l10n.consentDataMessage,
+            style: OmiType.subhead.copyWith(height: 1.5),
           ),
           const SizedBox(height: OmiSpacing.lg),
           // Plain promises first; each one is true today (confirmed by product before shipping copy).

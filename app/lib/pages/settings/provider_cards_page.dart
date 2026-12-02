@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:omi/backend/http/api/provider_settings.dart' as api;
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/local_backend/model_bootstrap.dart';
 import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/local_backend/sherpa_kws_surface.dart';
 import 'package:omi/pages/settings/transcription/transcription_fields.dart';
@@ -10,11 +13,11 @@ import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// Provider cards: one expandable card per channel listing every service it
-/// offers (speech-to-text, text-to-speech, language model, realtime), each with
-/// a dropdown whose default is the newest model. Below the cards, a unified
-/// channel section picks the primary provider per service and only lists
-/// activated providers.
+/// Provider cards: one expandable local card grouping every on-device model
+/// and utility, and one expandable card per cloud supplier listing every
+/// service it offers, each with a dropdown whose default is the newest model.
+/// Below the cards, a unified channel section picks the primary provider per
+/// service and only lists activated providers.
 ///
 /// All state lives on the local backend (`/v1/provider/*`), which routes every
 /// LLM/STT/TTS call through the selected card.
@@ -22,23 +25,44 @@ import 'package:omi/utils/l10n_extensions.dart';
 /// The view is embeddable: the settings page wraps it with a [Scaffold], and
 /// the local first-run flow renders it as an onboarding step.
 class ProviderCardsView extends StatefulWidget {
-  const ProviderCardsView({super.key, this.apiClient, this.embedded = false});
+  const ProviderCardsView({
+    super.key,
+    this.apiClient,
+    this.embedded = false,
+    this.autoDownloadModels = true,
+    this.onContinue,
+    this.onSkip,
+  });
 
   /// Test seam.
   final api.ProviderApi? apiClient;
 
-  /// Embedded in onboarding: tighter padding, no page chrome of its own.
+  /// Embedded in onboarding: tighter padding, onboarding footer actions.
   final bool embedded;
+
+  /// Settings saves queue the selected models; tests disable the network queue.
+  final bool autoDownloadModels;
+
+  /// Onboarding: continue after saving and queueing the models.
+  final VoidCallback? onContinue;
+
+  /// Onboarding: skip without saving (models still queue for the next pages).
+  final VoidCallback? onSkip;
 
   @override
   State<ProviderCardsView> createState() => _ProviderCardsViewState();
 }
 
 class ProviderCardsPage extends StatelessWidget {
-  const ProviderCardsPage({super.key, this.apiClient});
+  const ProviderCardsPage({
+    super.key,
+    this.apiClient,
+    this.autoDownloadModels = true,
+  });
 
   /// Test seam.
   final api.ProviderApi? apiClient;
+  final bool autoDownloadModels;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +72,10 @@ class ProviderCardsPage extends StatelessWidget {
         leading: const OmiBackButton(),
         title: Text(context.l10n.providerCards),
       ),
-      body: ProviderCardsView(apiClient: apiClient),
+      body: ProviderCardsView(
+        apiClient: apiClient,
+        autoDownloadModels: autoDownloadModels,
+      ),
     );
   }
 }
@@ -69,8 +96,19 @@ const List<String> _cardCapabilities = [
 /// internal to memory search — no user-facing route chain.
 const List<String> _routedCapabilities = ['asr', 'tts', 'llm', 'realtime'];
 
-// KWS has no consumer yet and its archive download exhausted the phone heap.
-const Set<String> _hiddenProviderCardIds = {'local-kws'};
+/// Expansion key of the single local card (not a channel id).
+const String _localCardKey = '__local__';
+
+/// Local service rows inside the combined card, in display order.
+const List<String> _localCardCapabilities = ['asr', 'tts', 'llm', 'embed'];
+
+/// On-device downloads that serve no routable service.
+const List<String> _localUtilityIds = [
+  'local-diar',
+  'local-denoise',
+  'local-kws',
+  'local-punct',
+];
 
 class _ProviderCardsViewState extends State<ProviderCardsView> {
   late final api.ProviderApi _api = widget.apiClient ?? const api.ProviderApi();
@@ -92,9 +130,6 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
   /// `requiresModel` cards the user reported downloaded to the backend
   /// (mirror of `provider_model:<id>` rows).
   final Set<String> _modelReady = {};
-
-  /// Card id -> current download fraction 0–1 (only while in flight).
-  final Map<String, double> _downloading = {};
 
   /// Backend card switches (`/v1/provider/flags`); the `local-denoise`
   /// switch reads `audio_denoise` from here. Empty when the backend is older.
@@ -126,6 +161,19 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       if (c.id == id) return c;
     }
     return null;
+  }
+
+  bool _isLocal(String id) => id.startsWith('local-');
+
+  /// Refreshes the activated lists without reloading the settings draft, so a
+  /// model download does not discard an unsaved local engine choice.
+  Future<void> _refreshActive() async {
+    try {
+      final active = await _api.getActive();
+      if (mounted) setState(() => _active = active);
+    } catch (_) {
+      // Secondary to the cards; keep the last known activation lists.
+    }
   }
 
   Future<void> _load() async {
@@ -167,6 +215,21 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
           ..addAll(ready);
         _loading = false;
       });
+      // Files already on disk mean the local card is downloaded even if the
+      // backend row was lost; report it once so routing sees it as activated.
+      for (final id in ready) {
+        if (!active.values.any((ids) => ids.contains(id))) {
+          unawaited(
+            _api
+                .reportModelDownloaded(
+                  id,
+                  models.kOnDeviceModelSizeBytes[id] ?? 0,
+                )
+                .then((_) => _refreshActive())
+                .catchError((_) {}),
+          );
+        }
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -176,47 +239,27 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     }
   }
 
-  /// Downloads the card's on-demand model (domestic mirror), reports it to
-  /// the backend so the card activates, and refreshes the active lists.
-  Future<void> _downloadModel(String channelId) async {
-    if (_downloading.containsKey(channelId)) return;
-    setState(() => _downloading[channelId] = 0);
-    try {
-      final bytes = await models.downloadOnDeviceModel(
-        channelId,
-        onProgress: (p) {
-          if (!mounted) return;
-          setState(() => _downloading[channelId] = p.fraction);
-        },
-      );
-      await _api.reportModelDownloaded(channelId, bytes);
-      if (!mounted) return;
-      setState(() {
-        _downloading.remove(channelId);
-        _modelReady.add(channelId);
-      });
-      await _load();
-      if (mounted)
-        OmiFeedback.confirm(context, context.l10n.providerModelDownloaded);
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _downloading.remove(channelId));
-      OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
+  Future<void> _discoverCard(String id) async {
+    final channel = _channelOf(id);
+    var draft = _draft;
+    if (channel == null || draft == null) return;
+    var account = draft.account(id);
+    if (account == null) return;
+    var changed = false;
+    for (final cap in channel.capabilities) {
+      try {
+        final models = await _api.discover(id, cap);
+        if (models.isEmpty) continue;
+        account = account!.copyWith(
+          discoveredModels: {...account.discoveredModels, cap: models},
+        );
+        draft = _withAccount(draft!, account);
+        changed = true;
+      } catch (_) {
+        // Discovery is best-effort; static/free entries stay usable.
+      }
     }
-  }
-
-  /// Deletes the card's model files and tells the backend (card deactivates).
-  Future<void> _removeModel(String channelId) async {
-    try {
-      await models.deleteOnDeviceModel(channelId);
-      await _api.reportModelRemoved(channelId);
-      if (!mounted) return;
-      setState(() => _modelReady.remove(channelId));
-      await _load();
-    } catch (_) {
-      if (!mounted) return;
-      OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
-    }
+    if (changed && mounted) setState(() => _draft = draft);
   }
 
   /// Candidate models for a card row: discovered then static, newest first.
@@ -233,24 +276,33 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     if (manual != null && manual.isNotEmpty && !merged.contains(manual)) {
       merged.insert(0, manual);
     }
-    return merged;
-  }
-
-  String _effectiveModel(api.ProviderAccount account, String cap) {
-    final selected = account.selectedModels[cap] ?? '';
-    if (selected.isNotEmpty) return selected;
-    final cands = _candidates(account, cap);
-    return cands.isEmpty ? '' : cands.first;
+    // Free ids first (curated order), then the rest; unchanged version order
+    // inside each block.
+    final free = channel?.freeModels[cap] ?? const <String>[];
+    final freeFirst = <String>[];
+    final rest = <String>[];
+    for (final m in merged) {
+      (free.contains(m) ? freeFirst : rest).add(m);
+    }
+    return [...freeFirst, ...rest];
   }
 
   void _setModel(String channelId, String cap, String model) {
     final draft = _draft;
     if (draft == null) return;
-    final account = draft.account(channelId);
-    if (account == null) return;
-    final next = account.copyWith(
-      selectedModels: {...account.selectedModels, cap: model},
-    );
+    final account =
+        draft.account(channelId) ??
+        api.ProviderAccount(
+          id: channelId,
+          defaultVoice: _channelOf(channelId)?.defaultVoice ?? '',
+        );
+    final models = Map<String, String>.of(account.selectedModels);
+    if (model.isEmpty) {
+      models.remove(cap);
+    } else {
+      models[cap] = model;
+    }
+    final next = account.copyWith(selectedModels: models);
     setState(() => _draft = _withAccount(draft, next));
   }
 
@@ -270,6 +322,39 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
         routing: routes,
       ),
     );
+  }
+
+  void _clearRoute(String cap) {
+    final draft = _draft;
+    if (draft == null) return;
+    final routes = Map<String, api.RouteChain>.of(draft.routing)..remove(cap);
+    setState(
+      () => _draft = api.ProviderSettings(
+        version: draft.version,
+        accounts: draft.accounts,
+        routing: routes,
+      ),
+    );
+  }
+
+  /// Picks a local engine for [cap] and makes it the primary route for that
+  /// service, adding its card if this settings document lacks one.
+  void _selectLocalEngine(String cap, String channelId) {
+    final draft = _draft;
+    if (draft == null) return;
+    if (draft.account(channelId) == null) {
+      final channel = _channelOf(channelId);
+      setState(
+        () => _draft = _withAccount(
+          draft,
+          api.ProviderAccount(
+            id: channelId,
+            defaultVoice: channel?.defaultVoice ?? '',
+          ),
+        ),
+      );
+    }
+    _setRoute(cap, channelId);
   }
 
   static api.ProviderSettings _withAccount(
@@ -294,20 +379,6 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     );
   }
 
-  /// Ensure a card exists for a catalog channel the user has not added yet.
-  api.ProviderAccount _ensureCard(String channelId) {
-    final draft = _draft!;
-    final existing = draft.account(channelId);
-    if (existing != null) return existing;
-    final channel = _channelOf(channelId);
-    final card = api.ProviderAccount(
-      id: channelId,
-      defaultVoice: channel?.defaultVoice ?? '',
-    );
-    setState(() => _draft = _withAccount(draft, card));
-    return card;
-  }
-
   Future<void> _saveKey(String channelId) async {
     final controller = _keyControllers[channelId];
     final key = controller?.text.trim() ?? '';
@@ -317,8 +388,31 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       if (!mounted) return;
       controller?.clear();
       if (activated) {
-        _ensureCard(channelId);
-        await _load();
+        final draft = _draft;
+        final channel = _channelOf(channelId);
+        setState(() {
+          if (draft != null) {
+            _draft = _withAccount(
+              draft,
+              draft.account(channelId) ??
+                  api.ProviderAccount(
+                    id: channelId,
+                    defaultVoice: channel?.defaultVoice ?? '',
+                  ),
+            );
+          }
+          // The key is stored; the backend only lists the card once settings
+          // are saved, so mark it active locally until then.
+          if (channel != null) {
+            final active = Map<String, List<String>>.of(_active);
+            for (final cap in channel.capabilities) {
+              final ids = List<String>.of(active[cap] ?? const <String>[]);
+              if (!ids.contains(channelId)) ids.add(channelId);
+              active[cap] = ids;
+            }
+            _active = active;
+          }
+        });
       }
       if (!mounted) return;
       OmiFeedback.confirm(context, context.l10n.providerKeySaved);
@@ -328,18 +422,63 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     }
   }
 
-  Future<void> _save() async {
+  Future<void> _save({bool downloadModels = true}) async {
     final draft = _draft;
     if (draft == null) return;
     try {
       final saved = await _api.saveSettings(draft);
       if (!mounted) return;
       setState(() => _draft = saved);
+      await _refreshActive();
+      if (!mounted) return;
       OmiFeedback.confirm(context, context.l10n.providerSaved);
+      if (downloadModels && widget.autoDownloadModels) {
+        unawaited(_bootstrapModels(includeVoiceWake: false));
+      }
     } catch (_) {
       if (!mounted) return;
       OmiFeedback.error(context, context.l10n.providerSaveFailed);
     }
+  }
+
+  /// The whole on-device queue: routed local engines (plus voiceprint/wake
+  /// models in onboarding) download once, in the background, instead of each
+  /// option carrying its own download button.
+  Set<String> _pendingModels({required bool includeVoiceWake}) {
+    final draft = _draft;
+    if (draft == null) return const {};
+    return requiredModelChannels(
+      settings: draft,
+      catalog: _catalog,
+      ready: _modelReady,
+      includeVoiceWake: includeVoiceWake,
+    );
+  }
+
+  Future<void> _bootstrapModels({required bool includeVoiceWake}) async {
+    final pending = _pendingModels(includeVoiceWake: includeVoiceWake);
+    if (pending.isEmpty) return;
+    try {
+      await ModelBootstrap.instance.ensure(pending);
+      if (!mounted) return;
+      await _load();
+      if (mounted)
+        OmiFeedback.confirm(context, context.l10n.providerModelDownloaded);
+    } catch (_) {
+      if (mounted)
+        OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
+    }
+  }
+
+  Future<void> _continueOnboarding() async {
+    await _save(downloadModels: false);
+    unawaited(_bootstrapModels(includeVoiceWake: true));
+    widget.onContinue?.call();
+  }
+
+  void _skipOnboarding() {
+    unawaited(_bootstrapModels(includeVoiceWake: true));
+    widget.onSkip?.call();
   }
 
   String _capabilityLabel(String cap) => switch (cap) {
@@ -349,7 +488,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     'realtime' => context.l10n.providerCapabilityRealtime,
     'vision' => context.l10n.providerCapabilityVision,
     'video' => context.l10n.providerCapabilityVideo,
-    'embed' => '嵌入',
+    'embed' => context.l10n.providerCapabilityEmbed,
     _ => cap,
   };
 
@@ -378,12 +517,28 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               _unifiedChannelSection(draft),
               if (draft != null) ...[
                 const SizedBox(height: OmiSpacing.xl),
-                OmiButton(
-                  key: const ValueKey('provider_cards_save'),
-                  label: context.l10n.save,
-                  expand: true,
-                  onPressed: _save,
-                ),
+                _modelBootstrapSection(),
+                const SizedBox(height: OmiSpacing.sm),
+                if (widget.onContinue != null) ...[
+                  OmiButton(
+                    key: const ValueKey('provider_cards_continue'),
+                    label: context.l10n.continueButton,
+                    expand: true,
+                    onPressed: _continueOnboarding,
+                  ),
+                  OmiButton.tertiary(
+                    key: const ValueKey('provider_cards_skip'),
+                    label: context.l10n.localOnboardingProvidersSkip,
+                    expand: true,
+                    onPressed: _skipOnboarding,
+                  ),
+                ] else
+                  OmiButton(
+                    key: const ValueKey('provider_cards_save'),
+                    label: context.l10n.save,
+                    expand: true,
+                    onPressed: _save,
+                  ),
               ],
             ],
           );
@@ -397,70 +552,188 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
         subtitle: context.l10n.providerCardsSubtitle,
       ),
     ];
-    for (final account in draft.accounts.where(
-      (a) => !_hiddenProviderCardIds.contains(a.id),
-    )) {
-      widgets.add(_cardWidget(account));
+    if (_catalog.any((c) => _isLocal(c.id))) {
+      widgets.add(_localCardWidget(draft));
       widgets.add(const SizedBox(height: OmiSpacing.md));
     }
-    final addable = _catalog
-        .where(
-          (c) =>
-              c.id != 'custom' &&
-              !_hiddenProviderCardIds.contains(c.id) &&
-              draft.account(c.id) == null,
-        )
+    // One card per supplier: every catalog channel, configured or not.
+    // `custom` has no base-URL/capability editor yet, so it only appears when
+    // settings already saved it.
+    final suppliers = _catalog
+        .where((c) => !_isLocal(c.id) && c.id != 'custom')
         .toList();
-    if (addable.isNotEmpty) {
-      widgets.add(
-        OmiButton(
-          label: context.l10n.providerAddCard,
-          variant: OmiButtonVariant.secondary,
-          expand: true,
-          onPressed: () => _showAddCardSheet(addable),
-        ),
-      );
+    for (final channel in suppliers) {
+      widgets.add(_cardWidget(channel, draft.account(channel.id)));
+      widgets.add(const SizedBox(height: OmiSpacing.md));
+    }
+    final shown = suppliers.map((c) => c.id).toSet();
+    for (final account in draft.accounts) {
+      if (_isLocal(account.id) || shown.contains(account.id)) continue;
+      widgets.add(_cardWidget(_channelOf(account.id), account));
+      widgets.add(const SizedBox(height: OmiSpacing.md));
     }
     return widgets;
   }
 
-  void _showAddCardSheet(List<api.ProviderChannel> addable) {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: OmiColors.surface1,
-      builder: (sheetContext) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            for (final c in addable)
-              ListTile(
-                title: Text(c.label, style: OmiType.body),
-                onTap: () {
-                  setState(
-                    () => _draft = _withAccount(
-                      _draft!,
-                      api.ProviderAccount(
-                        id: c.id,
-                        defaultVoice: c.defaultVoice,
-                      ),
-                    ),
-                  );
-                  Navigator.of(sheetContext).pop();
-                },
+  /// The single local card: one dropdown per local service plus the on-device
+  /// downloads that serve no route (diarization, denoise, wake word, punct).
+  Widget _localCardWidget(api.ProviderSettings draft) {
+    final expanded = _expanded.contains(_localCardKey);
+    return Container(
+      key: const ValueKey('provider_card_local'),
+      decoration: BoxDecoration(
+        color: OmiColors.surface1,
+        borderRadius: OmiRadius.lgAll,
+        border: Border.all(color: OmiColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Material(
+            color: Colors.transparent,
+            child: ListTile(
+              key: const ValueKey('provider_local_header'),
+              onTap: () => setState(() {
+                if (expanded) {
+                  _expanded.remove(_localCardKey);
+                } else {
+                  _expanded.add(_localCardKey);
+                }
+              }),
+              title: Text(context.l10n.providerLocalCard, style: OmiType.body),
+              subtitle: Text(
+                context.l10n.providerLocalCardSubtitle,
+                style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
               ),
+              trailing: Icon(
+                expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                color: OmiColors.textTertiary,
+              ),
+            ),
+          ),
+          if (expanded) ...[
+            Divider(height: 1, color: OmiColors.border),
+            Padding(
+              padding: const EdgeInsets.all(OmiSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final cap in _localCardCapabilities)
+                    _localServiceRow(draft, cap),
+                  ..._localUtilityRows(),
+                ],
+              ),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
 
+  /// One local service row: pick which local engine is the primary provider
+  /// for [cap], then download its model when it needs one.
+  Widget _localServiceRow(api.ProviderSettings draft, String cap) {
+    final options = _catalog
+        .where((c) => _isLocal(c.id) && c.capabilities.contains(cap))
+        .toList();
+    if (options.isEmpty) return const SizedBox.shrink();
+    final primary = draft.routing[cap]?.primary ?? '';
+    final selected = options.any((c) => c.id == primary) ? primary : null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: OmiSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            _capabilityLabel(cap),
+            style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
+          ),
+          const SizedBox(height: OmiSpacing.xxs),
+          TranscriptionDropdown<String>(
+            key: ValueKey('provider_local_$cap'),
+            value: selected,
+            hint: '—',
+            items: [
+              DropdownMenuItem(
+                value: '',
+                child: Text(
+                  context.l10n.clearSelection,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              for (final channel in options)
+                DropdownMenuItem(
+                  value: channel.id,
+                  child: Text(channel.label, overflow: TextOverflow.ellipsis),
+                ),
+            ],
+            onChanged: (v) {
+              if (v == null) return;
+              if (v.isEmpty) {
+                _clearRoute(cap);
+              } else {
+                _selectLocalEngine(cap, v);
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _localUtilityRows() {
+    final widgets = <Widget>[];
+    for (final id in _localUtilityIds) {
+      final channel = _channelOf(id);
+      if (channel == null) continue;
+      widgets.add(
+        Padding(
+          padding: const EdgeInsets.only(
+            top: OmiSpacing.sm,
+            bottom: OmiSpacing.xxs,
+          ),
+          child: Row(
+            children: [
+              Expanded(child: Text(channel.label, style: OmiType.subhead)),
+              Text(
+                _modelReady.contains(id)
+                    ? context.l10n.providerModelDownloaded
+                    : context.l10n.providerModelNotDownloaded,
+                style: OmiType.footnote.copyWith(
+                  color: _modelReady.contains(id)
+                      ? OmiColors.success
+                      : OmiColors.textTertiary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (_modelReady.contains(id)) widgets.addAll(_cardSwitchRows(id));
+    }
+    return widgets;
+  }
+
   /// One provider card: label, activation state, every service with a model
   /// dropdown, and the key field for channels that need one.
-  Widget _cardWidget(api.ProviderAccount account) {
-    final channel = _channelOf(account.id);
-    final label = channel?.label ?? account.id;
-    final needsKey = channel?.requiresKey ?? true;
-    final needsModel = channel?.requiresModel ?? false;
+  Widget _cardWidget(
+    api.ProviderChannel? descriptor,
+    api.ProviderAccount? saved,
+  ) {
+    final channel =
+        descriptor ??
+        api.ProviderChannel(
+          id: saved!.id,
+          label: saved.label,
+          capabilities: saved.capabilities.toList(),
+          defaultVoice: saved.defaultVoice,
+        );
+    final account =
+        saved ??
+        api.ProviderAccount(id: channel.id, defaultVoice: channel.defaultVoice);
+    final label = channel.label.isNotEmpty ? channel.label : account.id;
+    final needsKey = channel.requiresKey;
+    final needsModel = channel.requiresModel;
     final activeIds = _active.values.expand((ids) => ids).toSet();
     var activated = !needsKey || activeIds.contains(account.id);
     if (needsModel && !_modelReady.contains(account.id)) activated = false;
@@ -468,7 +741,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     final caps =
         (account.capabilities.isNotEmpty
                 ? account.capabilities.toList()
-                : channel?.capabilities ?? const <String>[])
+                : channel.capabilities)
             .where(_cardCapabilities.contains)
             .toList()
           ..sort(
@@ -490,13 +763,17 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
           Material(
             color: Colors.transparent,
             child: ListTile(
-              onTap: () => setState(() {
-                if (expanded) {
-                  _expanded.remove(account.id);
-                } else {
-                  _expanded.add(account.id);
-                }
-              }),
+              onTap: () {
+                final willExpand = !expanded;
+                setState(() {
+                  if (expanded) {
+                    _expanded.remove(account.id);
+                  } else {
+                    _expanded.add(account.id);
+                  }
+                });
+                if (willExpand) unawaited(_discoverCard(account.id));
+              },
               title: Text(label, style: OmiType.body),
               subtitle: Text(
                 activated
@@ -519,10 +796,10 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (needsModel) _modelDownloadRow(account.id),
                   if (_modelReady.contains(account.id))
                     ..._cardSwitchRows(account.id),
-                  for (final cap in caps) _modelRow(account, cap),
+                  if (activated)
+                    for (final cap in caps) _modelRow(account, cap),
                   if (needsKey && !activated) ...[
                     const SizedBox(height: OmiSpacing.sm),
                     TextField(
@@ -638,7 +915,13 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
 
   Widget _modelRow(api.ProviderAccount account, String cap) {
     final candidates = _candidates(account, cap);
-    final effective = _effectiveModel(account, cap);
+    final free = _channelOf(account.id)?.freeModels[cap] ?? const <String>[];
+    final selected = account.selectedModels[cap] ?? '';
+    // Empty means "use the newest static default"; the menu's Default row is
+    // the only way back to it once a model has been pinned.
+    final value = selected.isNotEmpty && candidates.contains(selected)
+        ? selected
+        : '';
     return Padding(
       padding: const EdgeInsets.only(bottom: OmiSpacing.sm),
       child: Column(
@@ -659,14 +942,22 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
           else
             TranscriptionDropdown<String>(
               key: ValueKey('provider_model_${account.id}_$cap'),
-              value: candidates.contains(effective)
-                  ? effective
-                  : candidates.first,
+              value: value,
               items: [
+                DropdownMenuItem(
+                  value: '',
+                  child: Text(
+                    context.l10n.clearSelection,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 for (final m in candidates)
                   DropdownMenuItem(
                     value: m,
-                    child: Text(m, overflow: TextOverflow.ellipsis),
+                    child: Text(
+                      free.contains(m) ? '$m · ${context.l10n.free}' : m,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
               ],
               onChanged: (v) {
@@ -678,71 +969,60 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     );
   }
 
-  /// The on-demand model row of a `requiresModel` card: download with
-  /// progress, or "downloaded" with remove.
-  Widget _modelDownloadRow(String id) {
-    final progress = _downloading[id];
-    final sizeMb = ((models.kOnDeviceModelSizeBytes[id] ?? 0) / 1048576)
-        .round();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: OmiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (progress != null) ...[
-            Text(
-              '${context.l10n.providerModelDownloading} ${(progress * 100).toStringAsFixed(0)}%',
-              style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
-            ),
-            const SizedBox(height: OmiSpacing.xxs),
-            LinearProgressIndicator(
-              key: ValueKey('provider_model_progress_$id'),
-              value: progress,
-              minHeight: 4,
-            ),
-          ] else if (_modelReady.contains(id)) ...[
-            Row(
-              children: [
-                Icon(Icons.check_circle, size: 16, color: OmiColors.success),
-                const SizedBox(width: OmiSpacing.xs),
+  /// One background queue for every on-device model this page needs. Shows the
+  /// pending list and, when idle, a single download action.
+  Widget _modelBootstrapSection() {
+    final includeVoiceWake = widget.onContinue != null;
+    final pending = _pendingModels(includeVoiceWake: includeVoiceWake);
+    return AnimatedBuilder(
+      animation: Listenable.merge([
+        ModelBootstrap.instance.current,
+        ModelBootstrap.instance.fraction,
+      ]),
+      builder: (context, _) {
+        final current = ModelBootstrap.instance.current.value;
+        if (current == null && pending.isEmpty) return const SizedBox.shrink();
+        final percent = (ModelBootstrap.instance.fraction.value * 100).round();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: OmiSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (current != null) ...[
                 Text(
-                  context.l10n.providerModelDownloaded,
-                  style: OmiType.footnote,
+                  '${context.l10n.providerModelDownloading} $current  $percent%',
+                  style: OmiType.footnote.copyWith(
+                    color: OmiColors.textSecondary,
+                  ),
                 ),
-                const Spacer(),
-                IconButton(
-                  key: ValueKey('provider_model_remove_$id'),
-                  icon: Icon(
-                    Icons.delete_outline,
-                    size: 18,
+                const SizedBox(height: OmiSpacing.xxs),
+                LinearProgressIndicator(
+                  key: const ValueKey('provider_models_progress'),
+                  value: ModelBootstrap.instance.fraction.value,
+                  minHeight: 4,
+                ),
+              ] else ...[
+                Text(
+                  '${context.l10n.providerModelNotDownloaded}: '
+                  '${pending.map((id) => _channelOf(id)?.label ?? id).join('、')}',
+                  style: OmiType.footnote.copyWith(
                     color: OmiColors.textTertiary,
                   ),
-                  onPressed: () => _removeModel(id),
                 ),
-              ],
-            ),
-          ] else ...[
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${context.l10n.providerModelNotDownloaded} (${sizeMb}MB)',
-                    style: OmiType.footnote.copyWith(
-                      color: OmiColors.textTertiary,
-                    ),
-                  ),
-                ),
+                const SizedBox(height: OmiSpacing.xs),
                 OmiButton(
-                  key: ValueKey('provider_model_download_$id'),
+                  key: const ValueKey('provider_models_download'),
                   label: context.l10n.providerModelDownload,
                   variant: OmiButtonVariant.secondary,
-                  onPressed: () => _downloadModel(id),
+                  expand: true,
+                  onPressed: () =>
+                      _bootstrapModels(includeVoiceWake: includeVoiceWake),
                 ),
               ],
-            ),
-          ],
-        ],
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 

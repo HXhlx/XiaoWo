@@ -1125,6 +1125,7 @@ class MessageProvider extends ChangeNotifier with ChatHistoryState {
         'timeout' => ChatStreamFailureClass.timeout,
         'quota_exceeded' => ChatStreamFailureClass.quota,
         'not_signed_in' => ChatStreamFailureClass.notSignedIn,
+        'provider_required' => ChatStreamFailureClass.providerRequired,
         _ => ChatStreamFailureClass.server,
       };
 
@@ -1134,6 +1135,7 @@ class MessageProvider extends ChangeNotifier with ChatHistoryState {
         ChatStreamFailureClass.timeout => ProductFailure.timeout,
         ChatStreamFailureClass.quota => ProductFailure.quota,
         ChatStreamFailureClass.notSignedIn => ProductFailure.unauthorized,
+        ChatStreamFailureClass.providerRequired => ProductFailure.unknown,
         ChatStreamFailureClass.unknown => ProductFailure.unknown,
       };
 

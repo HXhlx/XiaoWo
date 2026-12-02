@@ -1174,6 +1174,9 @@ class ChatReplyError extends StatelessWidget {
       ChatStreamFailureClass.timeout => l10n.chatReplyTimeout,
       ChatStreamFailureClass.notSignedIn => l10n.chatReplyNotSignedIn,
       ChatStreamFailureClass.quota => l10n.chatQuotaExceededReply,
+      // No language model is activated: point at the provider cards instead of
+      // blaming the server, which cannot be fixed by retrying.
+      ChatStreamFailureClass.providerRequired => l10n.providerNoActiveProviders,
       _ => l10n.chatReplyFailed,
     };
     return Semantics(
