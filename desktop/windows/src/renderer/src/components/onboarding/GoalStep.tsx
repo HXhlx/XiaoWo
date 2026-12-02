@@ -13,6 +13,7 @@ type GoalStepProps = {
   apps: string[]
   /** Commit the chosen goal text and advance. */
   onContinue: (goal: string) => void
+  onBack?: () => void
   onSkip?: () => void
 }
 
@@ -66,6 +67,7 @@ export function GoalStep({
   aside,
   apps,
   onContinue,
+  onBack,
   onSkip
 }: GoalStepProps): React.JSX.Element {
   // 'choose'   — the four buttons.
@@ -119,6 +121,7 @@ export function GoalStep({
       )}
       align="left"
       aside={aside}
+      onBack={onBack}
       onSkip={onSkip}
     >
       {mode === 'choose' ? (

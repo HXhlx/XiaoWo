@@ -9,6 +9,7 @@ type VoiceIntroStepProps = {
   stepIndex: number
   totalSteps: number
   onContinue: () => void
+  onBack?: () => void
   onSkip?: () => void
 }
 
@@ -48,6 +49,7 @@ export function VoiceIntroStep({
   stepIndex,
   totalSteps,
   onContinue,
+  onBack,
   onSkip
 }: VoiceIntroStepProps): React.JSX.Element {
   const [captured, setCaptured] = useState(false)
@@ -171,6 +173,7 @@ export function VoiceIntroStep({
       subtitleClassName="text-white"
       align="center"
       onContinue={canContinue ? onContinue : undefined}
+      onBack={onBack}
       onSkip={onSkip}
     >
       <div className="mt-2 flex w-full max-w-[420px] flex-col items-center gap-4 rounded-2xl border border-white/5 bg-white/[0.03] px-6 py-9">

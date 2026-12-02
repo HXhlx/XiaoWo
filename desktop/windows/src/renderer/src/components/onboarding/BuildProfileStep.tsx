@@ -11,6 +11,7 @@ type BuildProfileStepProps = {
   stepIndex: number
   totalSteps: number
   onContinue: () => void
+  onBack?: () => void
   onSkip?: () => void
 }
 
@@ -28,6 +29,7 @@ export function BuildProfileStep({
   stepIndex,
   totalSteps,
   onContinue,
+  onBack,
   onSkip
 }: BuildProfileStepProps): React.JSX.Element {
   const [phase, setPhase] = useState<Phase>('scanning')
@@ -53,6 +55,7 @@ export function BuildProfileStep({
       title={t('Start building your profile', '开始构建你的画像')}
       subtitle={t('Omi scans projects and recent files', '小蜗会扫描项目与最近文件')}
       onContinue={phase === 'done' ? onContinue : undefined}
+      onBack={onBack}
       onSkip={onSkip}
     >
       <div className="flex w-full flex-col items-center gap-4 rounded-2xl border border-white/5 bg-white/[0.03] px-6 py-8">

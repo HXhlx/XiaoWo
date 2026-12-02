@@ -36,6 +36,7 @@ type DataSourcesStepProps = {
   stepIndex: number
   totalSteps: number
   onContinue: () => void
+  onBack?: () => void
   onSkip: () => void
 }
 
@@ -43,6 +44,7 @@ export function DataSourcesStep({
   stepIndex,
   totalSteps,
   onContinue,
+  onBack,
   onSkip
 }: DataSourcesStepProps): React.JSX.Element {
   return (
@@ -58,6 +60,7 @@ export function DataSourcesStep({
         '连接更多你的上下文 —— 或者先跳过，稍后再添加。'
       )}
       onContinue={onContinue}
+      onBack={onBack}
       onSkip={onSkip}
     >
       <div className="w-full divide-y divide-white/5 overflow-hidden rounded-2xl border border-white/5 bg-white/[0.03]">
