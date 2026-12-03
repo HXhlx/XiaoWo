@@ -8,6 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'package:omi/services/capture/capture_lifetime.dart';
 import 'package:omi/services/capture/capture_seams.dart';
+import 'package:omi/services/capture/chest_clip_store.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/platform/keep_screen_on.dart';
 
@@ -105,6 +106,7 @@ class ChestCameraService {
     // The phone sits unattended in a pocket: without this the screen sleeps and
     // both platforms close the camera, ending every future tick.
     await keepScreenOn(true);
+    if (mode == ChestCameraMode.video) unawaited(_sweepClips());
     final lifetime = CaptureLifetime(const WallClockCaptureScheduling());
     _lifetime = lifetime;
     _timer = lifetime.periodic(interval, (_) => _captureTick(onPhoto));
@@ -140,6 +142,7 @@ class ChestCameraService {
         case ChestCameraMode.video:
           final clip = await _recordSegment(controller);
           if (clip == null) return;
+          var retained = false;
           try {
             // The clip's first frame is the segment's keyframe: same describe
             // pipeline as a photo, `segment` kind so the ingest can label it.
@@ -147,8 +150,11 @@ class ChestCameraService {
             if (keyframe != null && !_stopping && keyframe.isNotEmpty) {
               onPhoto(ChestCapture(kind: 'segment', jpegBytes: keyframe, capturedAt: DateTime.now()));
             }
+            retained = await _retainClip(clip);
           } finally {
-            unawaited(_deleteQuietly(clip.path));
+            // The cache copy goes only after the durable copy exists; a failed
+            // copy leaves the clip where the plugin wrote it.
+            if (retained) unawaited(_deleteQuietly(clip.path));
           }
       }
     } catch (e) {
@@ -231,6 +237,26 @@ class ChestCameraService {
     } catch (_) {}
     final controller = await _open(description);
     if (controller != null) _controller = controller;
+  }
+
+  /// Copies the tick's clip into durable storage. False means the cache copy
+  /// is the only one and must stay.
+  Future<bool> _retainClip(XFile clip) async {
+    try {
+      await ChestClipStore.retain(File(clip.path), capturedAt: DateTime.now());
+      return true;
+    } catch (e) {
+      Logger.debug('ChestCamera: clip retention failed: ${e.runtimeType}');
+      return false;
+    }
+  }
+
+  static Future<void> _sweepClips() async {
+    try {
+      await ChestClipStore.sweep();
+    } catch (e) {
+      Logger.debug('ChestCamera: clip sweep failed: ${e.runtimeType}');
+    }
   }
 
   static Future<void> _deleteQuietly(String path) async {
