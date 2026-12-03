@@ -16800,6 +16800,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
   @override
   String get providerLocalCard => 'Local models';
 
@@ -16808,7 +16809,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get providerCapabilityEmbed => 'Embedding';
-
 
   @override
   String get consentDataMessageLocal =>

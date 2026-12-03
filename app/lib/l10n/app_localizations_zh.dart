@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -218,8 +217,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tapSyncToStart => '点击同步以开始';
 
   @override
-  String get pendantStopQuestionTitle =>
-      'Why did you stop wearing your pendant?';
+  String get pendantStopQuestionTitle => 'Why did you stop wearing your pendant?';
 
   @override
   String get pendantStopReasonUncomfortable => 'Uncomfortable to wear';
@@ -565,8 +563,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unpairDialogTitle => '取消配对设备';
 
   @override
-  String get unpairDialogMessage =>
-      '这将取消配对设备，使其可以连接到其他手机。您必须前往 设置 > 蓝牙 并遗忘该设备以完成此过程。';
+  String get unpairDialogMessage => '这将取消配对设备，使其可以连接到其他手机。您必须前往 设置 > 蓝牙 并遗忘该设备以完成此过程。';
 
   @override
   String get deviceNotConnected => '设备未连接';
@@ -1774,8 +1771,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get multipleSpeakersDesc => '似乎有多人说话。';
 
   @override
-  String get discardedOnlyRecording =>
-      'That recording was too short or empty to keep.';
+  String get discardedOnlyRecording => 'That recording was too short or empty to keep.';
 
   @override
   String get tooShortDesc => '未检测到足够的语音。';
@@ -2340,8 +2336,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unpairDeviceDialogTitle => '取消配对设备';
 
   @override
-  String get unpairDeviceDialogMessage =>
-      '这将取消设备配对，以便可以连接到另一部手机。您需要转到设置 > 蓝牙并忘记设备以完成该过程。';
+  String get unpairDeviceDialogMessage => '这将取消设备配对，以便可以连接到另一部手机。您需要转到设置 > 蓝牙并忘记设备以完成该过程。';
 
   @override
   String get unpair => '取消配对';
@@ -2625,8 +2620,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noTasksYet => '暂无任务';
 
   @override
-  String get tasksFromConversationsWillAppear =>
-      '您的对话中的任务将显示在此处。\n单击创建以手动添加一个。';
+  String get tasksFromConversationsWillAppear => '您的对话中的任务将显示在此处。\n单击创建以手动添加一个。';
 
   @override
   String get monthJan => '1月';
@@ -2794,8 +2788,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get submitAppPublicDescription => '您的应用将被审核并公开。即使在审核期间，您也可以立即开始使用它！';
 
   @override
-  String get submitAppPrivateDescription =>
-      '您的应用将被审核并私下提供给您。即使在审核期间，您也可以立即开始使用它！';
+  String get submitAppPrivateDescription => '您的应用将被审核并私下提供给您。即使在审核期间，您也可以立即开始使用它！';
 
   @override
   String get startEarning => '开始赚钱！💰';
@@ -3042,8 +3035,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get microphonePermissionRequired => '录音需要麦克风权限。';
 
   @override
-  String get microphonePermissionDenied =>
-      '麦克风权限被拒绝。请在系统偏好设置 > 隐私与安全 > 麦克风 中授予权限。';
+  String get microphonePermissionDenied => '麦克风权限被拒绝。请在系统偏好设置 > 隐私与安全 > 麦克风 中授予权限。';
 
   @override
   String failedToCheckMicrophonePermission(String error) {
@@ -3261,8 +3253,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get whatWeCollect => '我们收集的信息';
 
   @override
-  String get dataCollectionMessage =>
-      '继续即表示您的对话、录音和个人信息将安全地存储在我们的服务器上，以提供 AI 驱动的见解并启用所有应用功能。';
+  String get dataCollectionMessage => '继续即表示您的对话、录音和个人信息将安全地存储在我们的服务器上，以提供 AI 驱动的见解并启用所有应用功能。';
 
   @override
   String get dataProtection => '数据保护';
@@ -3292,8 +3283,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nameMustBeAtLeast2Characters => '姓名必须至少包含2个字符';
 
   @override
-  String get tellUsHowYouWouldLikeToBeAddressed =>
-      '告诉我们您希望如何称呼您。这有助于个性化您的小蜗体验。';
+  String get tellUsHowYouWouldLikeToBeAddressed => '告诉我们您希望如何称呼您。这有助于个性化您的小蜗体验。';
 
   @override
   String charactersCount(int count) {
@@ -3322,8 +3312,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detectBrowserBasedMeetings => '检测基于浏览器的会议';
 
   @override
-  String get accessibilityDescription =>
-      '小蜗需要辅助功能权限来检测您何时在浏览器中加入 Zoom、Meet 或 Teams 会议。';
+  String get accessibilityDescription => '小蜗需要辅助功能权限来检测您何时在浏览器中加入 Zoom、Meet 或 Teams 会议。';
 
   @override
   String get pleaseWait => '请稍候…';
@@ -3940,8 +3929,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get issueActivatingApp => '激活此应用时出现问题。请重试。';
 
   @override
-  String get dataAccessNoticeDescription =>
-      '此应用将访问您的数据。小蜗 AI不对此应用如何使用、修改或删除您的数据负责';
+  String get dataAccessNoticeDescription => '此应用将访问您的数据。小蜗 AI不对此应用如何使用、修改或删除您的数据负责';
 
   @override
   String get copyUrl => '复制链接';
@@ -4029,8 +4017,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get omiApiKeys => '小蜗 API密钥';
 
   @override
-  String get apiKeysDescription =>
-      'API密钥用于在您的应用程序与小蜗服务器通信时进行身份验证。它们允许您的应用程序创建记忆并安全地访问其他小蜗服务。';
+  String get apiKeysDescription => 'API密钥用于在您的应用程序与小蜗服务器通信时进行身份验证。它们允许您的应用程序创建记忆并安全地访问其他小蜗服务。';
 
   @override
   String get aboutOmiApiKeys => '关于小蜗 API密钥';
@@ -4507,10 +4494,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String accessesAndTriggeredBy(
-    String accessDescription,
-    String triggerDescription,
-  ) {
+  String accessesAndTriggeredBy(String accessDescription, String triggerDescription) {
     return '$accessDescription，$triggerDescription。';
   }
 
@@ -4655,8 +4639,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get on => '开启';
 
   @override
-  String get storeAudioDescription =>
-      '近期对话可直接从手机即时播放。Omi 会保留最近 7 天的音频，最多 2 GB，并始终保留尚未上传的音频。选择“始终”即可保留所有音频。';
+  String get storeAudioDescription => '近期对话可直接从手机即时播放。Omi 会保留最近 7 天的音频，最多 2 GB，并始终保留尚未上传的音频。选择“始终”即可保留所有音频。';
 
   @override
   String get cloudStorageEnabled => '云存储已启用';
@@ -4781,8 +4764,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectingYourStripeAccount => '正在连接您的 Stripe 账户';
 
   @override
-  String get stripeOnboardingInstructions =>
-      '请在浏览器中完成 Stripe 注册流程。完成后此页面将自动更新。';
+  String get stripeOnboardingInstructions => '请在浏览器中完成 Stripe 注册流程。完成后此页面将自动更新。';
 
   @override
   String get failedTryAgain => '失败了？重试';
@@ -4913,15 +4895,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get installOmiOnAppleWatch => '在您的 Apple Watch 上\n安装小蜗';
 
   @override
-  String get installOmiOnAppleWatchDescription =>
-      '要将 Apple Watch 与小蜗配合使用，您需要先在手表上安装小蜗应用。';
+  String get installOmiOnAppleWatchDescription => '要将 Apple Watch 与小蜗配合使用，您需要先在手表上安装小蜗应用。';
 
   @override
   String get openOmiOnAppleWatch => '在您的 Apple Watch 上\n打开小蜗';
 
   @override
-  String get openOmiOnAppleWatchDescription =>
-      '小蜗应用已安装在您的 Apple Watch 上。打开它并点击开始。';
+  String get openOmiOnAppleWatchDescription => '小蜗应用已安装在您的 Apple Watch 上。打开它并点击开始。';
 
   @override
   String get openWatchApp => '打开 Watch 应用';
@@ -4930,8 +4910,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get iveInstalledAndOpenedTheApp => '我已安装并打开应用';
 
   @override
-  String get unableToOpenWatchApp =>
-      '无法打开 Apple Watch 应用。请在 Apple Watch 上手动打开 Watch 应用，并从「可用应用」部分安装小蜗。';
+  String get unableToOpenWatchApp => '无法打开 Apple Watch 应用。请在 Apple Watch 上手动打开 Watch 应用，并从「可用应用」部分安装小蜗。';
 
   @override
   String get appleWatchConnectedSuccessfully => 'Apple Watch 连接成功！';
@@ -5380,8 +5359,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get howToTakeGoodSample => '如何获取好的样本？';
 
   @override
-  String get goodSampleInstructions =>
-      '1. 确保您在安静的地方。\n2. 说话要清晰自然。\n3. 确保您的设备在颈部的自然位置。\n\n创建后，您随时可以改进它或重新创建。';
+  String get goodSampleInstructions => '1. 确保您在安静的地方。\n2. 说话要清晰自然。\n3. 确保您的设备在颈部的自然位置。\n\n创建后，您随时可以改进它或重新创建。';
 
   @override
   String get noDeviceConnectedUseMic => '没有连接设备。将使用手机麦克风。';
@@ -5795,8 +5773,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get performanceWarning => '性能警告';
 
   @override
-  String get largeModelWarning =>
-      '此模型较大，可能导致应用崩溃或在移动设备上运行非常缓慢。\n\n建议使用 \"small\" 或 \"base\" 模型。';
+  String get largeModelWarning => '此模型较大，可能导致应用崩溃或在移动设备上运行非常缓慢。\n\n建议使用 \"small\" 或 \"base\" 模型。';
 
   @override
   String get usingNativeIosSpeech => '使用原生 iOS 语音识别';
@@ -5871,8 +5848,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modelLabel => '模型';
 
   @override
-  String get modelTooLargeWarning =>
-      '此模型较大，可能导致应用在移动设备上崩溃或运行非常缓慢。\n\n建议使用 small 或 base。';
+  String get modelTooLargeWarning => '此模型较大，可能导致应用在移动设备上崩溃或运行非常缓慢。\n\n建议使用 small 或 base。';
 
   @override
   String get nativeEngineNoDownload => '将使用您设备的原生语音引擎。无需下载模型。';
@@ -6815,15 +6791,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get planUpgradeScheduledMessage =>
-      '升级已安排！您的月度计划将持续到计费周期结束，届时自动切换为年度计划。';
+  String get planUpgradeScheduledMessage => '升级已安排！您的月度计划将持续到计费周期结束，届时自动切换为年度计划。';
 
   @override
   String get couldNotSchedulePlanChange => '无法安排计划变更。请重试。';
 
   @override
-  String get subscriptionReactivatedDefault =>
-      '您的订阅已重新激活！现在不收费 - 您将在当前周期结束时计费。';
+  String get subscriptionReactivatedDefault => '您的订阅已重新激活！现在不收费 - 您将在当前周期结束时计费。';
 
   @override
   String get subscriptionSuccessfulCharged => '订阅成功！您已为新的计费周期付费。';
@@ -6979,8 +6953,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authFailedToSignInWithApple => '使用Apple登录失败，请重试。';
 
   @override
-  String get authAppleSignInFailedUseGoogle =>
-      '无法通过 Apple 登录。请重试，或使用 Google 继续。';
+  String get authAppleSignInFailedUseGoogle => '无法通过 Apple 登录。请重试，或使用 Google 继续。';
 
   @override
   String get authFailedToRetrieveToken => '获取Firebase令牌失败，请重试。';
@@ -6998,15 +6971,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountAddSignInMethod => '添加登录方式';
 
   @override
-  String get accountAddSignInMethodDetails =>
-      '为此 Omi 账号添加一种登录方式。您的订阅套餐、录音和集成仍保留在此账号中。';
+  String get accountAddSignInMethodDetails => '为此 Omi 账号添加一种登录方式。您的订阅套餐、录音和集成仍保留在此账号中。';
 
   @override
   String get accountSignInConflictTitle => '此登录方式属于另一个账号';
 
   @override
-  String get accountSignInConflictDetails =>
-      '您仍登录在当前账号。每个 Omi 账号都有各自的订阅套餐、录音和集成。';
+  String get accountSignInConflictDetails => '您仍登录在当前账号。每个 Omi 账号都有各自的订阅套餐、录音和集成。';
 
   @override
   String get accountSignInMethodAdded => '已添加登录方式';
@@ -7034,12 +7005,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get onboardingNotificationDeniedSystemPrefs =>
-      '通知权限被拒绝。请在系统偏好设置中授予权限。';
+  String get onboardingNotificationDeniedSystemPrefs => '通知权限被拒绝。请在系统偏好设置中授予权限。';
 
   @override
-  String get onboardingNotificationDeniedNotifications =>
-      '通知权限被拒绝。请在系统偏好设置 > 通知中授予权限。';
+  String get onboardingNotificationDeniedNotifications => '通知权限被拒绝。请在系统偏好设置 > 通知中授予权限。';
 
   @override
   String onboardingNotificationStatusCheckPrefs(String status) {
@@ -7058,8 +7027,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingMicrophoneRequired => '录音需要麦克风权限。';
 
   @override
-  String get onboardingMicrophoneDenied =>
-      '麦克风权限被拒绝。请在系统偏好设置 > 隐私与安全 > 麦克风中授予权限。';
+  String get onboardingMicrophoneDenied => '麦克风权限被拒绝。请在系统偏好设置 > 隐私与安全 > 麦克风中授予权限。';
 
   @override
   String onboardingMicrophoneStatusCheckPrefs(String status) {
@@ -7075,8 +7043,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingScreenCaptureRequired => '录制系统音频需要屏幕捕获权限。';
 
   @override
-  String get onboardingScreenCaptureDenied =>
-      '屏幕捕获权限被拒绝。请在系统偏好设置 > 隐私与安全 > 屏幕录制中授予权限。';
+  String get onboardingScreenCaptureDenied => '屏幕捕获权限被拒绝。请在系统偏好设置 > 隐私与安全 > 屏幕录制中授予权限。';
 
   @override
   String onboardingScreenCaptureStatusCheckPrefs(String status) {
@@ -7171,8 +7138,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get captureMicrophonePermissionRequired => '需要麦克风权限';
 
   @override
-  String get captureMicrophonePermissionInSystemPreferences =>
-      '在系统偏好设置中授予麦克风权限';
+  String get captureMicrophonePermissionInSystemPreferences => '在系统偏好设置中授予麦克风权限';
 
   @override
   String get captureScreenRecordingPermissionRequired => '需要屏幕录制权限';
@@ -7184,12 +7150,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get devModeInvalidAudioBytesWebhookUrl => '无效的音频字节 webhook URL';
 
   @override
-  String get devModeInvalidRealtimeTranscriptWebhookUrl =>
-      '无效的实时转录 webhook URL';
+  String get devModeInvalidRealtimeTranscriptWebhookUrl => '无效的实时转录 webhook URL';
 
   @override
-  String get devModeInvalidConversationCreatedWebhookUrl =>
-      '无效的对话创建 webhook URL';
+  String get devModeInvalidConversationCreatedWebhookUrl => '无效的对话创建 webhook URL';
 
   @override
   String get devModeInvalidDaySummaryWebhookUrl => '无效的每日摘要 webhook URL';
@@ -8119,8 +8083,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fairUseAboutTitle => '关于公平使用';
 
   @override
-  String get fairUseAboutBody =>
-      '小蜗专为个人对话、会议和实时互动而设计。用量按实际说话时长计算，而非连接时长。如果你的用量远高于正常个人使用，你会先收到提醒。持续的高强度使用可能会减慢或限制转录。';
+  String get fairUseAboutBody => '小蜗专为个人对话、会议和实时互动而设计。用量按实际说话时长计算，而非连接时长。如果你的用量远高于正常个人使用，你会先收到提醒。持续的高强度使用可能会减慢或限制转录。';
 
   @override
   String fairUseCaseRefCopied(String caseRef) {
@@ -8158,8 +8121,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get improveConnectionTitle => '改善连接';
 
   @override
-  String get improveConnectionContent =>
-      '我们改进了小蜗与您设备保持连接的方式。要激活此功能，请前往设备信息页面，点击\"断开设备\"，然后重新配对您的设备。';
+  String get improveConnectionContent => '我们改进了小蜗与您设备保持连接的方式。要激活此功能，请前往设备信息页面，点击\"断开设备\"，然后重新配对您的设备。';
 
   @override
   String get improveConnectionAction => '知道了';
@@ -8241,8 +8203,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permissionEnable => '启用';
 
   @override
-  String get permissionsPageDescription =>
-      '小蜗使用这些权限来连接你的设备、录制音频、在后台持续工作、发送提醒，并记录对话发生的地点。';
+  String get permissionsPageDescription => '小蜗使用这些权限来连接你的设备、录制音频、在后台持续工作、发送提醒，并记录对话发生的地点。';
 
   @override
   String get permissionsRequiredDescription => '小蜗需要一些权限才能正常工作。请授予权限以继续。';
@@ -8512,8 +8473,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recordingOfflineTranscriptWillCatchUp => '离线录音中 — 恢复联网后文字记录会自动补上。';
 
   @override
-  String get transcriptionUnavailableRecordingSaved =>
-      '转录不可用 — 录音仍在继续，你的音频已保存。';
+  String get transcriptionUnavailableRecordingSaved => '转录不可用 — 录音仍在继续，你的音频已保存。';
 
   @override
   String get captureNoAudioFromPendant => '挂件没有音频';
@@ -8573,8 +8533,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tasksMarkComplete => '已标记为完成';
 
   @override
-  String get appleHealthManageNote =>
-      '小蜗通过 Apple 的 HealthKit 框架访问 Apple Health。您可以随时在 iOS 设置中撤销访问权限。';
+  String get appleHealthManageNote => '小蜗通过 Apple 的 HealthKit 框架访问 Apple Health。您可以随时在 iOS 设置中撤销访问权限。';
 
   @override
   String get appleHealthConnectCta => '连接 Apple Health';
@@ -8607,8 +8566,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appleHealthDeniedTitle => 'Apple Health 访问被拒绝';
 
   @override
-  String get appleHealthDeniedBody =>
-      '小蜗没有读取您的 Apple Health 数据的权限。请在 iOS 设置 → 隐私与安全性 → 健康 → 小蜗中启用。';
+  String get appleHealthDeniedBody => '小蜗没有读取您的 Apple Health 数据的权限。请在 iOS 设置 → 隐私与安全性 → 健康 → 小蜗中启用。';
 
   @override
   String get deleteFlowReasonTitle => '您为何离开?';
@@ -8980,8 +8938,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteWhileProcessingTitle => '仍在处理';
 
   @override
-  String get deleteWhileProcessingMessage =>
-      '此录音已上传，但小蜗仍在创建对话。如果现在删除且处理失败，将无法恢复。仍要删除吗？';
+  String get deleteWhileProcessingMessage => '此录音已上传，但小蜗仍在创建对话。如果现在删除且处理失败，将无法恢复。仍要删除吗？';
 
   @override
   String get syncCardAllBackedUp => '所有录音已同步';
@@ -9087,13 +9044,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String subscriptionCodeResult(String result) {
-    String _temp0 = intl.Intl.selectLogic(result, {
-      'applied': '代码已应用于您当前的套餐。',
-      'refused': '无法应用此代码。请检查代码及其适用套餐。',
-      'conflict': '代码已使用，或您的套餐已有折扣。',
-      'rateLimited': '尝试次数过多。请稍后重试。',
-      'other': '无法应用此代码。请重试。',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      result,
+      {
+        'applied': '代码已应用于您当前的套餐。',
+        'refused': '无法应用此代码。请检查代码及其适用套餐。',
+        'conflict': '代码已使用，或您的套餐已有折扣。',
+        'rateLimited': '尝试次数过多。请稍后重试。',
+        'other': '无法应用此代码。请重试。',
+      },
+    );
     return '$_temp0';
   }
 
@@ -9113,8 +9073,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backgroundModeDescription => '即使完全关闭应用，也能让你的小蜗继续录音。';
 
   @override
-  String get backgroundModeUnavailable =>
-      '后台模式不可用，因为未连接兼容设备。请连接小蜗、OpenGlass 或 Friend Pendant 设备以使用此功能。';
+  String get backgroundModeUnavailable => '后台模式不可用，因为未连接兼容设备。请连接小蜗、OpenGlass 或 Friend Pendant 设备以使用此功能。';
 
   @override
   String get regenerateRecap => '重新生成回顾';
@@ -9135,8 +9094,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get syncCustomSttWarningTitle => '同步会使用小蜗转录';
 
   @override
-  String get syncCustomSttWarningMessage =>
-      '您使用的是自己的转录服务。同步这些录音会改为在小蜗的服务器上转录，并计入您套餐的转录额度。';
+  String get syncCustomSttWarningMessage => '您使用的是自己的转录服务。同步这些录音会改为在小蜗的服务器上转录，并计入您套餐的转录额度。';
 
   @override
   String get chestCameraTitle => '胸包相机';
@@ -9157,8 +9115,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transcribeLaterDescription => '现在录音，想转录时再转录。在此之前，音频保存在你的手机上。';
 
   @override
-  String get transcribeLaterNote =>
-      '支持手机麦克风以及小蜗和 Limitless 设备。在你主动上传之前，音频会一直保留在手机上。';
+  String get transcribeLaterNote => '支持手机麦克风以及小蜗和 Limitless 设备。在你主动上传之前，音频会一直保留在手机上。';
 
   @override
   String get transcribeLaterStorageFull => '手机存储空间不足，录音已暂停。请清理空间或上传录音，之后会自动恢复。';
@@ -9324,8 +9281,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectRayBanMeta => '连接 Ray-Ban Meta';
 
   @override
-  String get raybanMetaSetupDescription =>
-      '将您的 Ray-Ban Meta 眼镜用作小蜗采集设备，用于对话和视觉情境。小蜗将打开 Meta AI 应用以关联您的眼镜。';
+  String get raybanMetaSetupDescription => '将您的 Ray-Ban Meta 眼镜用作小蜗采集设备，用于对话和视觉情境。小蜗将打开 Meta AI 应用以关联您的眼镜。';
 
   @override
   String get raybanMetaOpenMetaAI => '通过 Meta AI 连接';
@@ -9340,8 +9296,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get raybanMetaAllowCamera => '允许在眼镜上使用摄像头';
 
   @override
-  String get raybanMetaCameraExplanation =>
-      '小蜗使用您眼镜的摄像头将照片添加到您的对话中。您可以跳过此步骤，仅使用音频。';
+  String get raybanMetaCameraExplanation => '小蜗使用您眼镜的摄像头将照片添加到您的对话中。您可以跳过此步骤，仅使用音频。';
 
   @override
   String get raybanMetaSkipForNow => '暂时跳过';
@@ -9350,8 +9305,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get raybanMetaAudioOnlyTitle => 'Ray-Ban Meta 纯音频模式';
 
   @override
-  String get raybanMetaAudioOnlyExplanation =>
-      '此版本的小蜗可以通过蓝牙使用您眼镜的麦克风。拍摄照片需要小蜗的 Meta 开发者版本。';
+  String get raybanMetaAudioOnlyExplanation => '此版本的小蜗可以通过蓝牙使用您眼镜的麦克风。拍摄照片需要小蜗的 Meta 开发者版本。';
 
   @override
   String get raybanMetaMusicPauseNote => '使用眼镜麦克风时，您手机上的音乐将暂停。';
@@ -9562,20 +9516,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rayBanMetaMicPickerTitle => '选择您的 Ray-Ban Meta 麦克风';
 
   @override
-  String get rayBanMetaMicPickerDescription =>
-      '选择眼镜的 Bluetooth 麦克风。小蜗使用麦克风时，音乐会暂停。';
+  String get rayBanMetaMicPickerDescription => '选择眼镜的 Bluetooth 麦克风。小蜗使用麦克风时，音乐会暂停。';
 
   @override
-  String get rayBanMetaMicPickerEmpty =>
-      '未找到 Bluetooth 麦克风。请在 iPhone 设置中连接眼镜，然后重试。';
+  String get rayBanMetaMicPickerEmpty => '未找到 Bluetooth 麦克风。请在 iPhone 设置中连接眼镜，然后重试。';
 
   @override
-  String get rayBanMetaMicPickerLoadError =>
-      '无法加载 Bluetooth 麦克风。请检查 Bluetooth 是否已开启，然后重试。';
+  String get rayBanMetaMicPickerLoadError => '无法加载 Bluetooth 麦克风。请检查 Bluetooth 是否已开启，然后重试。';
 
   @override
-  String get rayBanMetaMicPickerConnectError =>
-      '无法连接到该麦克风。请确保它已在 iPhone 设置中连接。';
+  String get rayBanMetaMicPickerConnectError => '无法连接到该麦克风。请确保它已在 iPhone 设置中连接。';
 
   @override
   String get syncStatusTooOld => '太旧，无法同步 — 小蜗无法接收';
@@ -9639,12 +9589,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountCutoverMigrationInProgressTitle => '正在迁移';
 
   @override
-  String get accountCutoverMigrationInProgressMessage =>
-      '您的账户正在迁移。产品功能将暂停，直到迁移完成。';
+  String get accountCutoverMigrationInProgressMessage => '您的账户正在迁移。产品功能将暂停，直到迁移完成。';
 
   @override
-  String get accountCutoverMigrationRollbackMessage =>
-      '账户迁移回滚后处于维护状态。部分较新的数据可能被隔离。';
+  String get accountCutoverMigrationRollbackMessage => '账户迁移回滚后处于维护状态。部分较新的数据可能被隔离。';
 
   @override
   String get accountCutoverOpenStore => '打开应用商店';
@@ -9661,8 +9609,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendRawAudioToOmi => '向小蜗发送原始音频';
 
   @override
-  String get sendRawAudioToOmiDescription =>
-      '关闭后不会向小蜗发送原始音频；转写文本及云端功能所需数据仍可能发送至小蜗。';
+  String get sendRawAudioToOmiDescription => '关闭后不会向小蜗发送原始音频；转写文本及云端功能所需数据仍可能发送至小蜗。';
 
   @override
   String get findDevice => '查找';
@@ -9705,12 +9652,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get prerecordedTranscript => '预录';
 
   @override
-  String get pendantRecordingSyncBlocked =>
-      'Pendant 仍在录音，因此无法传输已存储的音频。请按下 Pendant 的按钮停止录音，然后重新同步。';
+  String get pendantRecordingSyncBlocked => 'Pendant 仍在录音，因此无法传输已存储的音频。请按下 Pendant 的按钮停止录音，然后重新同步。';
 
   @override
-  String get pendantFullSyncBlocked =>
-      'Pendant 的存储空间已满，且仍处于录音模式，因此无法传输已存储的音频。请按下 Pendant 的按钮停止录音，然后重新同步。';
+  String get pendantFullSyncBlocked => 'Pendant 的存储空间已满，且仍处于录音模式，因此无法传输已存储的音频。请按下 Pendant 的按钮停止录音，然后重新同步。';
 
   @override
   String speechProfileOwnerTitle(String name) {
@@ -9787,8 +9732,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get couldNotLoadKnowledgeGraph => '无法加载知识图谱';
 
   @override
-  String get speechToTextUnavailableDesc =>
-      '目前无法将语音转换为文字。请检查网络连接和设备的语音识别设置，然后重试。';
+  String get speechToTextUnavailableDesc => '目前无法将语音转换为文字。请检查网络连接和设备的语音识别设置，然后重试。';
 
   @override
   String get speechProfileEnrollmentPrompt => '让小蜗知道哪个声音是你的——随便聊点什么，说大约 5 秒就好。';
@@ -9813,12 +9757,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String voiceRecognitionStatus(String status) {
-    String _temp0 = intl.Intl.selectLogic(status, {
-      'ready': '声音已就绪，可用于识别',
-      'saved_sample_awaiting_embedding': '样本已保存，仍需处理声音',
-      'not_learned': '尚未学习声音',
-      'other': '声音状态未知',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      status,
+      {
+        'ready': '声音已就绪，可用于识别',
+        'saved_sample_awaiting_embedding': '样本已保存，仍需处理声音',
+        'not_learned': '尚未学习声音',
+        'other': '声音状态未知',
+      },
+    );
     return '$_temp0';
   }
 
@@ -9833,13 +9780,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String chatStarterPrompt(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'capabilities': '你能为我做些什么？',
-      'goal': '帮我设定一个目标',
-      'activity': '总结我最近的活动',
-      'improve': '我该如何改进？',
-      'other': '',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'capabilities': '你能为我做些什么？',
+        'goal': '帮我设定一个目标',
+        'activity': '总结我最近的活动',
+        'improve': '我该如何改进？',
+        'other': '',
+      },
+    );
     return '$_temp0';
   }
 
@@ -10306,8 +10256,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get selectFirmwareZip => '选择固件 ZIP 文件';
 
   @override
-  String get customFirmwareWarning =>
-      '刷写自定义固件可能导致设备无法使用。请确认这是有效的小蜗固件版本，并且更新期间不要断开连接。';
+  String get customFirmwareWarning => '刷写自定义固件可能导致设备无法使用。请确认这是有效的小蜗固件版本，并且更新期间不要断开连接。';
 
   @override
   String get firmwareFlashed => '固件已刷写';
@@ -10395,8 +10344,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firmwareUpdateFailedTitle => '更新失败';
 
   @override
-  String get firmwareUpdateFailedMessage =>
-      '更新未完成。你的设备仍使用当前固件，可以安全使用。请保持充电并靠近手机，然后重试。';
+  String get firmwareUpdateFailedMessage => '更新未完成。你的设备仍使用当前固件，可以安全使用。请保持充电并靠近手机，然后重试。';
 
   @override
   String get firmwareDownloadFailedMessage => '无法下载更新，你的设备未作任何更改。请检查网络连接，然后重试。';
@@ -10479,8 +10427,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get startupFailedMessage => '小蜗启动时出了点问题。请检查您的网络连接，然后重试。';
 
   @override
-  String get startupFailedConfigMessage =>
-      '此版本的小蜗存在配置问题，这与您的设备无关。请联系支持团队并附上以下详细信息。';
+  String get startupFailedConfigMessage => '此版本的小蜗存在配置问题，这与您的设备无关。请联系支持团队并附上以下详细信息。';
 
   @override
   String get discardRecordingTitle => '放弃录音？';
@@ -10768,8 +10715,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get conversationDeveloperTools => '对话中的开发者工具';
 
   @override
-  String get conversationDeveloperToolsDescription =>
-      '在对话菜单中显示“复制对话 ID”和“测试提示词”';
+  String get conversationDeveloperToolsDescription => '在对话菜单中显示“复制对话 ID”和“测试提示词”';
 
   @override
   String participantsSummary(String name, int count) {
@@ -10829,8 +10775,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get speakerTagPromptSaveVoicesTitle => '记住你命名的人的声音';
 
   @override
-  String get speakerTagPromptSaveVoicesBody =>
-      '小蜗会保留一小段声音样本，以便下次认出对方。你可以随时在设置中更改。';
+  String get speakerTagPromptSaveVoicesBody => '小蜗会保留一小段声音样本，以便下次认出对方。你可以随时在设置中更改。';
 
   @override
   String get speakerTagPromptThanks => '谢谢！小蜗识别声音会越来越准。';
@@ -10851,8 +10796,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceSettingsAskToTagSubtitle => '小蜗偶尔会问你最近的对话中是谁在说话';
 
   @override
-  String get voiceSettingsSaveOthersSubtitle =>
-      '当你为某人命名时，小蜗会保留一小段声音样本，以便下次认出对方';
+  String get voiceSettingsSaveOthersSubtitle => '当你为某人命名时，小蜗会保留一小段声音样本，以便下次认出对方';
 
   @override
   String get leaveBlank => '留空';
@@ -10872,8 +10816,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '在 Claude Desktop → Settings → Connectors 上添加自定义连接器并粘贴服务器 URL。如果 Claude 要求提供高级 OAuth Client ID，请使用下方的值并将密钥留空——切勿将您的 MCP API 密钥用作 OAuth 密钥。';
 
   @override
-  String get transcriptionUnavailableRecordingContinues =>
-      '转录暂不可用，录音仍在设备上继续，稍后会进行处理';
+  String get transcriptionUnavailableRecordingContinues => '转录暂不可用，录音仍在设备上继续，稍后会进行处理';
 
   @override
   String transcriptionsPendingFraction(int pending, int total) {
@@ -10969,12 +10912,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get captureMicInUseElsewhere => '麦克风被其他应用占用';
 
   @override
-  String get captureMicInterruptedDetail =>
-      '通话或其他应用占用了麦克风，因此小蜗现在无法收音。麦克风空闲后小蜗会自动继续。此前录下的内容都已保存。';
+  String get captureMicInterruptedDetail => '通话或其他应用占用了麦克风，因此小蜗现在无法收音。麦克风空闲后小蜗会自动继续。此前录下的内容都已保存。';
 
   @override
-  String get captureCustomSttUnreachableDetail =>
-      '无法连接到你的自定义语音转文字服务。小蜗会把音频保存在这部手机上，服务恢复后再发送。不会丢失任何内容。';
+  String get captureCustomSttUnreachableDetail => '无法连接到你的自定义语音转文字服务。小蜗会把音频保存在这部手机上，服务恢复后再发送。不会丢失任何内容。';
 
   @override
   String get captureStarting => '正在启动…';
@@ -11026,15 +10967,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deviceOnboardingVoiceReplyPreviewThroughPhoneSpeaker => '通过手机扬声器';
 
   @override
-  String get deviceOnboardingVoiceReplyPreviewThroughCurrentOutput =>
-      '通过当前音频输出';
+  String get deviceOnboardingVoiceReplyPreviewThroughCurrentOutput => '通过当前音频输出';
 
   @override
   String get deviceOnboardingVoiceReplyOffDescription => '答案保留在屏幕上。什么也没说。';
 
   @override
-  String get deviceOnboardingVoiceReplyHeadphonesDescription =>
-      '私人的。仅通过 AirPods、Bluetooth 或有线耳机通话。';
+  String get deviceOnboardingVoiceReplyHeadphonesDescription => '私人的。仅通过 AirPods、Bluetooth 或有线耳机通话。';
 
   @override
   String get deviceOnboardingVoiceReplyAlwaysDescription => '未连接耳机时使用手机扬声器。';
@@ -11048,8 +10987,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected =>
-      '未连接耳机。小蜗保持沉默，直到您接通一些。';
+  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected => '未连接耳机。小蜗保持沉默，直到您接通一些。';
 
   @override
   String deviceOnboardingVoiceReplyStatusAlwaysHeadphones(String device) {
@@ -11060,19 +10998,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deviceOnboardingVoiceReplyStatusAlwaysSpeaker => '通过手机扬声器大声播放。';
 
   @override
-  String deviceOnboardingVoiceReplySettingsHint(
-    String settings,
-    String voiceResponse,
-  ) {
+  String deviceOnboardingVoiceReplySettingsHint(String settings, String voiceResponse) {
     return '您可以随时在 $settings › $voiceResponse 中更改此设置';
   }
 
   @override
-  String deviceOnboardingAllSetReplayHint(
-    String settings,
-    String deviceSettings,
-    String deviceTutorial,
-  ) {
+  String deviceOnboardingAllSetReplayHint(String settings, String deviceSettings, String deviceTutorial) {
     return '随时重播此导览 $settings › $deviceSettings › $deviceTutorial';
   }
 
@@ -11160,8 +11091,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deviceDiagnosticsTicket => 'Support ticket code';
 
   @override
-  String get deviceDiagnosticsUploadFailed =>
-      'Could not send diagnostics to support. Please try again.';
+  String get deviceDiagnosticsUploadFailed => 'Could not send diagnostics to support. Please try again.';
 
   @override
   String get feedbackGiveFeedback => '提供反馈';
@@ -11887,23 +11817,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String speakerLabelVoiceStatus(String state) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'learned': '已学会声音',
-      'pending': '正在学习声音…',
-      'disabled': '声音保存已关闭',
-      'other': '尚未学会声音',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'learned': '已学会声音',
+        'pending': '正在学习声音…',
+        'disabled': '声音保存已关闭',
+        'other': '尚未学会声音',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String speakerLabelVoiceDetail(String state, String name) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'learned': '下次小蜗就能认出 $name。',
-      'pending': '这需要几秒钟。',
-      'disabled': '请在设置中开启声音保存，以便小蜗能认出 $name。',
-      'other': '小蜗需要 $name 更清晰的语音，并会继续尝试。',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'learned': '下次小蜗就能认出 $name。',
+        'pending': '这需要几秒钟。',
+        'disabled': '请在设置中开启声音保存，以便小蜗能认出 $name。',
+        'other': '小蜗需要 $name 更清晰的语音，并会继续尝试。',
+      },
+    );
     return '$_temp0';
   }
 
@@ -11920,15 +11856,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String speakerLabelText(String part, String name) {
-    String _temp0 = intl.Intl.selectLogic(part, {
-      'likely': '可能',
-      'soundsLike': '听起来像 $name',
-      'notPerson': '不是 $name',
-      'alsoTitle': '这也是 $name 吗？',
-      'alsoBody': '小蜗在之前的对话中发现了相同的声音。',
-      'confirmed': '你已确认此标签',
-      'other': '查看',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      part,
+      {
+        'likely': '可能',
+        'soundsLike': '听起来像 $name',
+        'notPerson': '不是 $name',
+        'alsoTitle': '这也是 $name 吗？',
+        'alsoBody': '小蜗在之前的对话中发现了相同的声音。',
+        'confirmed': '你已确认此标签',
+        'other': '查看',
+      },
+    );
     return '$_temp0';
   }
 
@@ -12106,8 +12045,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get showOnLockScreen => '在锁定屏幕上显示';
 
   @override
-  String get accountDeletionInProgressSignInAgain =>
-      '此账号正在删除中。请使用其他账号登录，或等待几分钟后重试。';
+  String get accountDeletionInProgressSignInAgain => '此账号正在删除中。请使用其他账号登录，或等待几分钟后重试。';
 
   @override
   String get onboardingSetupTitle => '正在设置你的小蜗';
@@ -12146,8 +12084,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importTranscriptFiles => '转录文件';
 
   @override
-  String get importTranscriptFilesDescription =>
-      '选择 SRT、VTT 或 TXT 转录文件，或包含它们的 ZIP 文件';
+  String get importTranscriptFilesDescription => '选择 SRT、VTT 或 TXT 转录文件，或包含它们的 ZIP 文件';
 
   @override
   String get importTooManyAttempts => '当前导入次数过多，请稍后再试。';
@@ -12545,8 +12482,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatAppsPrivateMemoriesSubtitle => '健康、财务以及你标记为私密的任何内容都不会进入聊天应用。';
 
   @override
-  String get chatAppsConnectIMessageMessage =>
-      '用你想使用的号码给小蜗发一条消息。消息中的验证码会把该号码与你的账户关联。';
+  String get chatAppsConnectIMessageMessage => '用你想使用的号码给小蜗发一条消息。消息中的验证码会把该号码与你的账户关联。';
 
   @override
   String get chatAppsWhatsAppMessage => '我们正在努力把小蜗带到 WhatsApp。准备就绪后会显示在这里。';
@@ -12576,8 +12512,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatAppsProPerkContext => '小蜗会在每个应用中记住上下文';
 
   @override
-  String get chatAppsWhatsAppMeantime =>
-      'Telegram 和 iMessage 现在就能用，记忆和任务都与此相同。';
+  String get chatAppsWhatsAppMeantime => 'Telegram 和 iMessage 现在就能用，记忆和任务都与此相同。';
 
   @override
   String get chatAppsComingLater => '即将推出';
@@ -12623,8 +12558,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatAppsTelegramOtherDevice => '在另一台设备上使用 Telegram？';
 
   @override
-  String get chatAppsHeroMessage =>
-      '在 Telegram 或 iMessage 里询问你的一天、保存记忆、管理任务。你的聊天仍留在你使用的应用中，而小蜗会在所有地方记住你们聊过的内容。';
+  String get chatAppsHeroMessage => '在 Telegram 或 iMessage 里询问你的一天、保存记忆、管理任务。你的聊天仍留在你使用的应用中，而小蜗会在所有地方记住你们聊过的内容。';
 
   @override
   String get chatAppsTryRemind => '提醒我周日给妈妈打电话';
@@ -12653,8 +12587,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatAppsNotConnectedTitle => '未连接';
 
   @override
-  String get chatAppsTelegramPrivacyNote =>
-      '你与小蜗的聊天也会存储在 Telegram 中。小蜗只会回复你，绝不会回复其他人，你也可以随时断开连接。';
+  String get chatAppsTelegramPrivacyNote => '你与小蜗的聊天也会存储在 Telegram 中。小蜗只会回复你，绝不会回复其他人，你也可以随时断开连接。';
 
   @override
   String get chatAppsProblemOffline => '你已离线。请检查网络连接后重试。';
@@ -12897,8 +12830,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallRecommended => '推荐';
 
   @override
-  String get paywallNoPlans =>
-      'Plans aren\'t available right now. Try again in a minute.';
+  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
 
   @override
   String get paywallOtherPlans => '查看所有套餐';
@@ -12919,8 +12851,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallManageBilling => 'Manage billing';
 
   @override
-  String get paywallLoadError =>
-      'Couldn\'t load plans. Check your connection and try again.';
+  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -12929,8 +12860,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstCaptureTitle => 'How will you capture?';
 
   @override
-  String get firstCaptureDescription =>
-      'Choose how you want to capture your first conversation.';
+  String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
   String get firstCaptureOmi => 'I Have an 小蜗';
@@ -12982,8 +12912,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstCaptureResult => 'Your first conversation';
 
   @override
-  String get firstCaptureEmpty =>
-      'I didn\'t catch enough speech, try again with a few sentences';
+  String get firstCaptureEmpty => 'I didn\'t catch enough speech, try again with a few sentences';
 
   @override
   String get watchCaptureTitle => 'Record from your Apple Watch';
@@ -12992,23 +12921,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get watchCaptureOpen => 'Open 小蜗 on your Apple Watch.';
 
   @override
-  String get watchCaptureRecord =>
-      'Tap Record. Allow microphone access if asked.';
+  String get watchCaptureRecord => 'Tap Record. Allow microphone access if asked.';
 
   @override
   String get watchCaptureSync => 'Your recording syncs to 小蜗 on this phone.';
 
   @override
-  String get pairingBluetoothOff =>
-      'Turn on Bluetooth on your phone, then try again.';
+  String get pairingBluetoothOff => 'Turn on Bluetooth on your phone, then try again.';
 
   @override
-  String get pairingBluetoothPermission =>
-      'Allow Bluetooth access for 小蜗 in Settings, then try again.';
+  String get pairingBluetoothPermission => 'Allow Bluetooth access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingNearbyPermission =>
-      'Allow Nearby devices access for 小蜗 in Settings, then try again.';
+  String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
   String get pairingLocationPermission =>
@@ -13019,8 +12944,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
-  String get pairingBondRecovery =>
-      'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13052,8 +12976,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstCaptureShortTitle => 'Finish This Recording?';
 
   @override
-  String get firstCaptureShortWarning =>
-      'A few more sentences help 小蜗 understand you. About 30 seconds is ideal.';
+  String get firstCaptureShortWarning => 'A few more sentences help 小蜗 understand you. About 30 seconds is ideal.';
 
   @override
   String get firstCaptureCancelTitle => 'Leave This Recording?';
@@ -13070,19 +12993,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String billingRecurringPrice(String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(interval, {
-      'year': '/年',
-      'other': '/月',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      interval,
+      {
+        'year': '/年',
+        'other': '/月',
+      },
+    );
     return '$price$_temp0';
   }
 
   @override
   String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(interval, {
-      'year': '/年',
-      'other': '/月',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      interval,
+      {
+        'year': '/年',
+        'other': '/月',
+      },
+    );
     return '免费$days天，之后$price$_temp0';
   }
 
@@ -13207,8 +13136,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectAnAgent => '连接智能体';
 
   @override
-  String get connectAnAgentSubtitle =>
-      '获取适用于 Claude、ChatGPT、Codex 或任何智能体的设置提示词';
+  String get connectAnAgentSubtitle => '获取适用于 Claude、ChatGPT、Codex 或任何智能体的设置提示词';
 
   @override
   String syncCardSyncingAmount(String amount) {
@@ -13286,8 +13214,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get onboardingActDemoSummary =>
-      '和 Sam 吃了午饭，她六月要搬去里斯本。你打算周五前把演示稿发给团队，回家路上买牛奶。';
+  String get onboardingActDemoSummary => '和 Sam 吃了午饭，她六月要搬去里斯本。你打算周五前把演示稿发给团队，回家路上买牛奶。';
 
   @override
   String get onboardingActDemoTask1 => '周五前把演示文稿发给团队';
@@ -13305,8 +13232,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingActDictateBodyOmi => '直接说就好，你的小蜗正在听。';
 
   @override
-  String get onboardingActDictateExample =>
-      '刚和 Sam 吃完午饭，她六月要搬去里斯本！提醒我周五前把演示文稿发给团队，回家路上顺便买牛奶。';
+  String get onboardingActDictateExample => '刚和 Sam 吃完午饭，她六月要搬去里斯本！提醒我周五前把演示文稿发给团队，回家路上顺便买牛奶。';
 
   @override
   String get onboardingActDictateHint => '说完后点对勾';
@@ -13457,8 +13383,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectAgentComputerAgents => '拥有自己电脑的智能体';
 
   @override
-  String get connectAgentComputerAgentsSubtitle =>
-      '复制一条提示词。小蜗会为该智能体单独生成密钥并安全发送。';
+  String get connectAgentComputerAgentsSubtitle => '复制一条提示词。小蜗会为该智能体单独生成密钥并安全发送。';
 
   @override
   String get connectAgentOtherAgent => '其他智能体';
@@ -13553,8 +13478,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get connectAgentKeyCreatedBody =>
-      '提示词里是一次性链接，而不是密钥本身。链接只能打开一次，1 小时后失效。你可以随时在这里撤销密钥。';
+  String get connectAgentKeyCreatedBody => '提示词里是一次性链接，而不是密钥本身。链接只能打开一次，1 小时后失效。你可以随时在这里撤销密钥。';
 
   @override
   String get connectAgentPreparing => '正在生成密钥和安全链接…';
@@ -13592,8 +13516,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get askAboutConversation => '询问这段对话';
 
   @override
-  String get askAboutConversationSubtitle =>
-      '打开 ChatGPT 并填好你的问题。它会通过小蜗查找这段对话，无需粘贴转录内容。';
+  String get askAboutConversationSubtitle => '打开 ChatGPT 并填好你的问题。它会通过小蜗查找这段对话，无需粘贴转录内容。';
 
   @override
   String get askYourQuestion => '你的问题';
@@ -13931,8 +13854,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '这台 iPhone 无法自行生成摘要（需要 iPhone 15 Pro 或更新机型）。文字记录在你的手机上生成，仅将其文本发送给小蜗生成摘要。不计入你的用量。';
 
   @override
-  String get onDeviceWhyCloudPhone =>
-      '这部手机无法自行生成摘要。文字记录在你的手机上生成，仅将其文本发送给小蜗生成摘要。不计入你的用量。';
+  String get onDeviceWhyCloudPhone => '这部手机无法自行生成摘要。文字记录在你的手机上生成，仅将其文本发送给小蜗生成摘要。不计入你的用量。';
 
   @override
   String get onDeviceRedoWithCloud => '用小蜗 Cloud 重新处理';
@@ -13989,8 +13911,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDeviceFinishSetupTitle => '完成设置即可查看文字记录';
 
   @override
-  String get onDeviceFinishSetupBody =>
-      '你已达到本月上限。小蜗仍在你的手机上录音并保存音频。下载语音模型后，它会补上之前的内容。';
+  String get onDeviceFinishSetupBody => '你已达到本月上限。小蜗仍在你的手机上录音并保存音频。下载语音模型后，它会补上之前的内容。';
 
   @override
   String onDeviceDownloadSize(String size) {
@@ -14325,8 +14246,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get othersSpeakerLabel => '其他人';
 
   @override
-  String get livePreviewListening =>
-      'Listening… words appear here as you speak.';
+  String get livePreviewListening => 'Listening… words appear here as you speak.';
 
   @override
   String get livePreviewStarting => 'Starting live preview…';
@@ -14647,8 +14567,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reviewChangeViewTask => '查看任务';
 
   @override
-  String get dreamReportShadowBanner =>
-      '预览模式：Dream 会显示它将要更改的内容，但目前不会更改你账户中的任何内容。';
+  String get dreamReportShadowBanner => '预览模式：Dream 会显示它将要更改的内容，但目前不会更改你账户中的任何内容。';
 
   @override
   String dreamReportStats(int records, int tokens) {
@@ -14754,11 +14673,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String speakerRenameIssue(String reason) {
-    String _temp0 = intl.Intl.selectLogic(reason, {
-      'limit': '录音太大。请在一个对话中选择更少的行。',
-      'partial': '部分行已保存。请选择其余行并重试。',
-      'other': '部分行已保存。请选择其余行并重试。',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'limit': '录音太大。请在一个对话中选择更少的行。',
+        'partial': '部分行已保存。请选择其余行并重试。',
+        'other': '部分行已保存。请选择其余行并重试。',
+      },
+    );
     return '$_temp0';
   }
 
@@ -14770,10 +14692,13 @@ class AppLocalizationsZh extends AppLocalizations {
       other: '仅重命名了可用对话中的 $count 行。',
       one: '仅重命名了可用对话中的 1 行。',
     );
-    String _temp1 = intl.Intl.selectLogic(state, {
-      'scope': '此声音的其他行（录音覆盖范围未确认）',
-      'other': '$_temp0',
-    });
+    String _temp1 = intl.Intl.selectLogic(
+      state,
+      {
+        'scope': '此声音的其他行（录音覆盖范围未确认）',
+        'other': '$_temp0',
+      },
+    );
     return '$_temp1';
   }
 
@@ -14904,8 +14829,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createAndShareYourApp => '创建并分享您的应用';
 
   @override
-  String get e2eeDescription =>
-      '端到端加密是隐私保护的黄金标准。启用后，您的数据在发送到我们的服务器之前会在您的设备上加密。这意味着没有人，包括小蜗，可以访问您的内容。';
+  String get e2eeDescription => '端到端加密是隐私保护的黄金标准。启用后，您的数据在发送到我们的服务器之前会在您的设备上加密。这意味着没有人，包括小蜗，可以访问您的内容。';
 
   @override
   String get secureEncryptionDescription =>
@@ -14918,19 +14842,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get yourOmiUnleashed => '您的小蜗，解放了。选择无限版，开启无限可能。';
 
   @override
-  String get privacyIntroText =>
-      '在小蜗，我们非常重视您的隐私。我们希望透明地说明我们收集的数据以及如何使用它们来改进产品。以下是您需要了解的内容：';
+  String get privacyIntroText => '在小蜗，我们非常重视您的隐私。我们希望透明地说明我们收集的数据以及如何使用它们来改进产品。以下是您需要了解的内容：';
 
   @override
   String get commitmentText => '我们承诺仅使用收集的数据来为您改进小蜗产品。您的隐私和信任对我们至关重要。';
 
   @override
-  String get thankYouText =>
-      '感谢您成为小蜗的尊贵用户。如果您有任何问题或疑虑，请随时通过team@basedhardware.com与我们联系。';
+  String get thankYouText => '感谢您成为小蜗的尊贵用户。如果您有任何问题或疑虑，请随时通过team@basedhardware.com与我们联系。';
 
   @override
-  String get knowledgeGraphDeleteDescription =>
-      '这将删除所有派生的知识图谱数据（节点和连接）。您的原始记忆将保持安全。图谱将随时间推移或在下次请求时重建。';
+  String get knowledgeGraphDeleteDescription => '这将删除所有派生的知识图谱数据（节点和连接）。您的原始记忆将保持安全。图谱将随时间推移或在下次请求时重建。';
 
   @override
   String get howPeopleWorks => '创建人员后，您可以转到对话记录并为他们分配相应的片段，这样小蜗也能识别他们的语音！';
@@ -14987,8 +14908,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get captureRecoveryBanner => '小蜗未发送音频 — 轻点以重新连接';
 
   @override
-  String get capturePendantDisconnectedDetail =>
-      '吊坠与这部手机的连接已断开。吊坠开机并在附近时，小蜗会自动重新连接。此前录下的内容都已保存。';
+  String get capturePendantDisconnectedDetail => '吊坠与这部手机的连接已断开。吊坠开机并在附近时，小蜗会自动重新连接。此前录下的内容都已保存。';
 
   @override
   String get capturePendantDisconnectedShort => '小蜗会自动重新连接';
@@ -15056,8 +14976,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get referralAffiliate => '推广合作计划';
 
   @override
-  String get referralCampaignTerms =>
-      '好友购买小蜗硬件可享九折。前 2 位好友购买后解锁 2 个月 Pro，接下来 3 位再解锁 3 个月。最多 5 位好友，共 5 个月。';
+  String get referralCampaignTerms => '好友购买小蜗硬件可享九折。前 2 位好友购买后解锁 2 个月 Pro，接下来 3 位再解锁 3 个月。最多 5 位好友，共 5 个月。';
 
   @override
   String referralMilestone(int months, int count, int target) {
@@ -15139,8 +15058,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firmwareUpdateUnconfirmedTitle => 'Update Not Confirmed';
 
   @override
-  String get firmwareVerifyingInstallation =>
-      'Confirming installation… This may take up to 3 minutes.';
+  String get firmwareVerifyingInstallation => 'Confirming installation… This may take up to 3 minutes.';
 
   @override
   String get monthlySwitchTitle => '改为按月付费';
@@ -15178,12 +15096,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
-    final intl.NumberFormat usedNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat usedNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String usedString = usedNumberFormat.format(used);
-    final intl.NumberFormat limitNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat limitNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String limitString = limitNumberFormat.format(limit);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -15449,12 +15364,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deviceReadyToUse => '可正常使用';
 
   @override
-  String get firmwareUpdateFirmwareTooOld =>
-      '你的设备固件版本太旧，无法安装此更新。请联系支持团队，获取设备更新方面的帮助。';
+  String get firmwareUpdateFirmwareTooOld => '你的设备固件版本太旧，无法安装此更新。请联系支持团队，获取设备更新方面的帮助。';
 
   @override
-  String get firmwareUpdateAppRequired =>
-      '此固件更新需要更新版本的 Omi 应用。请前往应用商店更新应用，然后重新检查。';
+  String get firmwareUpdateAppRequired => '此固件更新需要更新版本的 Omi 应用。请前往应用商店更新应用，然后重新检查。';
 
   @override
   String get quietPayerTitle => '5 天没有录音';
@@ -15509,16 +15422,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String prepaidCodeResult(String reason) {
-    String _temp0 = intl.Intl.selectLogic(reason, {
-      'invalid': '此兑换码无效。请检查后重试。',
-      'used': '此兑换码已被使用。',
-      'expired': '此兑换码已过期。',
-      'hasPlan': '你已有套餐。你的兑换码未被使用。请在套餐结束后再兑换。',
-      'notPrepaid': '此兑换码无法在这里使用。请在选择套餐时使用。',
-      'notEligible': '此兑换码无法用于此账户。',
-      'rateLimited': '尝试次数过多。请稍后再试。',
-      'other': '出了点问题。请重试。',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'invalid': '此兑换码无效。请检查后重试。',
+        'used': '此兑换码已被使用。',
+        'expired': '此兑换码已过期。',
+        'hasPlan': '你已有套餐。你的兑换码未被使用。请在套餐结束后再兑换。',
+        'notPrepaid': '此兑换码无法在这里使用。请在选择套餐时使用。',
+        'notEligible': '此兑换码无法用于此账户。',
+        'rateLimited': '尝试次数过多。请稍后再试。',
+        'other': '出了点问题。请重试。',
+      },
+    );
     return '$_temp0';
   }
 
@@ -15540,15 +15456,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firmwareSyncRecordingsFirstTitle => '请先同步录音';
 
   @override
-  String get firmwareSyncRecordingsFirstMessage =>
-      '部分录音仍存储在您的设备上。请等待它们同步到手机完成后，再开始更新。';
+  String get firmwareSyncRecordingsFirstMessage => '部分录音仍存储在您的设备上。请等待它们同步到手机完成后，再开始更新。';
 
   @override
   String get deleteFromServerTitle => '要在所有位置删除吗？';
 
   @override
-  String get deleteFromServerMessage =>
-      '此录音已上传，但尚未转写。删除后，Omi 服务器上的副本也会被永久清除，因此它永远不会被转写。此操作无法撤销。';
+  String get deleteFromServerMessage => '此录音已上传，但尚未转写。删除后，Omi 服务器上的副本也会被永久清除，因此它永远不会被转写。此操作无法撤销。';
 
   @override
   String get deletedRecordingAlreadyTranscribed => '已转写。请删除其对话以将其移除。';
@@ -15683,8 +15597,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permissionPrimingNotificationsTitle => '后续事项准备好后立即通知您';
 
   @override
-  String get permissionPrimingNotificationsBody =>
-      'Omi 会发送对话摘要、任务提醒和来自您应用的回复。您可以随时在“设置”中更改此项。';
+  String get permissionPrimingNotificationsBody => 'Omi 会发送对话摘要、任务提醒和来自您应用的回复。您可以随时在“设置”中更改此项。';
 
   @override
   String get permissionPrimingNotificationsCta => '允许通知';
@@ -15696,8 +15609,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permissionPrimingLocationTitle => '记住事情发生的地点';
 
   @override
-  String get permissionPrimingLocationBody =>
-      'Omi 会记录每段对话发生的地点，方便您之后按地点查找。您可以随时在“设置”中更改此项。';
+  String get permissionPrimingLocationBody => 'Omi 会记录每段对话发生的地点，方便您之后按地点查找。您可以随时在“设置”中更改此项。';
 
   @override
   String get permissionPrimingLocationCta => '允许访问位置信息';
@@ -15784,8 +15696,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceProfileNotesOnTheWay => '您的笔记即将显示在首页';
 
   @override
-  String get voiceProfileRecordingInProgress =>
-      'Omi 正在录制对话。请先结束录制，然后再回来教 Omi 认识您的声音。';
+  String get voiceProfileRecordingInProgress => 'Omi 正在录制对话。请先结束录制，然后再回来教 Omi 认识您的声音。';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -15882,8 +15793,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get localAudioKeepRecentConfirmTitle => '只保留最近 7 天的音频？';
 
   @override
-  String get localAudioKeepRecentConfirmMessage =>
-      '这部手机上超过 7 天的音频将被移除。您的对话仍会保留，Omi 保存在云端的音频也会保留。';
+  String get localAudioKeepRecentConfirmMessage => '这部手机上超过 7 天的音频将被移除。您的对话仍会保留，Omi 保存在云端的音频也会保留。';
 
   @override
   String get localAudioKeepRecentConfirmAction => '移除较早的音频';
@@ -15968,8 +15878,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairingWakeStepPress => '按住按钮，直到 Omi 振动。';
 
   @override
-  String get pairingWakeStepLight =>
-      '查看红灯是否常亮或闪烁。红灯表示设备已开启并准备好配对。已经亮红灯了？那就可以了。';
+  String get pairingWakeStepLight => '查看红灯是否常亮或闪烁。红灯表示设备已开启并准备好配对。已经亮红灯了？那就可以了。';
 
   @override
   String get pairingWakeStepClose => '将设备放在手机旁边，然后点按“继续”。';
@@ -16032,8 +15941,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectClaudeTitle => '连接 Claude';
 
   @override
-  String get connectClaudeSubtitle =>
-      '大约需要一分钟。只需在 Claude 中添加一次 Omi，就能在手机和电脑上使用。';
+  String get connectClaudeSubtitle => '大约需要一分钟。只需在 Claude 中添加一次 Omi，就能在手机和电脑上使用。';
 
   @override
   String get connectClaudeStepCopy => '我们会复制 Omi 的服务器链接';
@@ -16045,8 +15953,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectClaudeStepAdd => '将链接粘贴到自定义连接器中';
 
   @override
-  String get connectClaudeStepAddBody =>
-      'Claude 会打开“Add custom connector”表单。将其命名为 Omi，然后粘贴链接。';
+  String get connectClaudeStepAddBody => 'Claude 会打开“Add custom connector”表单。将其命名为 Omi，然后粘贴链接。';
 
   @override
   String get connectClaudeStepApprove => '点击 Add，再点击 Connect，然后登录 Omi';
@@ -16402,8 +16309,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get onDeviceModelParakeetBody =>
-      '支持 25 种欧洲语言，包括英语、西班牙语、法语、德语、意大利语、葡萄牙语、波兰语、荷兰语、俄语和乌克兰语。';
+  String get onDeviceModelParakeetBody => '支持 25 种欧洲语言，包括英语、西班牙语、法语、德语、意大利语、葡萄牙语、波兰语、荷兰语、俄语和乌克兰语。';
 
   @override
   String get onDeviceModelSenseVoiceBody => '中文、粤语、日语、韩语和英语。';
@@ -16415,8 +16321,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDeviceModelWhisperBaseBody => '支持近 100 种语言。体积更小、速度更快，但准确度较低。';
 
   @override
-  String get onDeviceModelLowMemory =>
-      '这部手机的内存不足 6 GB，因此使用 Whisper base，而不使用更大的模型。';
+  String get onDeviceModelLowMemory => '这部手机的内存不足 6 GB，因此使用 Whisper base，而不使用更大的模型。';
 
   @override
   String get onDeviceModelSwitchTitle => '切换语音模型？';
@@ -16592,6 +16497,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => '点按开始语音对话。';
+
   @override
   String get providerLocalCard => '本地模型';
 
@@ -16600,7 +16506,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get providerCapabilityEmbed => '嵌入';
-
 
   @override
   String get consentDataMessageLocal => '小蜗在您的设备上运行。对话、录音与个人信息默认保存在本设备。只有在「供应商卡片」中为某项服务启用云端供应商后，该服务处理的数据才会发送给该供应商。';
