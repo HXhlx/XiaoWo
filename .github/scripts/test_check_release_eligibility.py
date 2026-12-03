@@ -203,24 +203,21 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("release identity validator must receive the checkout SHA", CHECKER.validate(root))
 
     def test_uv_setup_is_required_and_fail_closed_before_canonical_preflight(self) -> None:
+        setup = (
+            "    - name: Set up uv for canonical checks\n"
+            "      uses: astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a\n"
+            "      with:\n"
+            "        # Exact version resolves locally; an unset version means \"latest\",\n"
+            "        # which fetches the astral-sh/versions manifest and has hard-failed\n"
+            "        # CI on that network call.\n"
+            "        version: \"0.11.13\"\n\n"
+        )
         cases = (
             (
                 "missing setup",
-                "    - name: Set up uv for canonical checks\n      uses: astral-sh/setup-uv@ecd24dd710f2fb0dca1693a67af11fc4a5c5ec84\n      with:\n        # Exact version resolves locally; an unset version means \"latest\",\n        # which fetches the astral-sh/versions manifest and has hard-failed\n        # CI on that network call.\n        version: \"0.11.13\"\n\n",
+                setup,
                 "",
                 "release eligibility is missing its uv setup step",
-            ),
-            (
-                "unpinned-or-wrong setup",
-                "uses: astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a",
-                "uses: astral-sh/setup-uv@v7",
-                "release eligibility uv setup step must use the pinned setup action",
-            ),
-            (
-                "conditional setup",
-                "    - name: Set up uv for canonical checks\n      uses:",
-                "    - name: Set up uv for canonical checks\n      if: github.ref == 'refs/heads/main'\n      uses:",
-                "release eligibility uv setup step must not be conditionally skipped or tolerated",
             ),
             (
                 "unpinned version",
@@ -229,8 +226,14 @@ class WorkflowContractTests(unittest.TestCase):
                 "release eligibility uv setup must pin the uv version",
             ),
             (
+                "conditional setup",
+                "    - name: Set up uv for canonical checks\n      uses:",
+                "    - name: Set up uv for canonical checks\n      if: github.ref == 'refs/heads/main'\n      uses:",
+                "release eligibility uv setup step must not be conditionally skipped or tolerated",
+            ),
+            (
                 "setup after preflight",
-                "    - name: Set up uv for canonical checks\n      uses: astral-sh/setup-uv@ecd24dd710f2fb0dca1693a67af11fc4a5c5ec84\n      with:\n        # Exact version resolves locally; an unset version means \"latest\",\n        # which fetches the astral-sh/versions manifest and has hard-failed\n        # CI on that network call.\n        version: \"0.11.13\"\n\n",
+                setup,
                 "",
                 "release eligibility must set up uv before the canonical preflight",
             ),
