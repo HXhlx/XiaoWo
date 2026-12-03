@@ -99,7 +99,13 @@ function titleBracketGroups(input) {
 }
 
 function isTitleCitation(content, known) {
-  const bare = content.replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, "").trim();
+  const bare = content
+    .replaceAll("\u200b", "")
+    .replaceAll("\u200c", "")
+    .replaceAll("\u200d", "")
+    .replaceAll("\u2060", "")
+    .replaceAll("\ufeff", "")
+    .trim();
   if (TITLE_SPEAKER.test(bare)) return true;
   return bare
     .split(/[\s,;]+/)
