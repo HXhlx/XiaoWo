@@ -155,7 +155,7 @@ void main() {
     // 12s of PCM16 at 8 kHz: two 6s STT batches, one 10s diarization window.
     final audio = Uint8List.fromList(List<int>.filled(8000 * 2 * 12, 7));
 
-    test('the kept capture is diarized and labelled at finalize, then dropped', () async {
+    test('the kept capture is diarized and labelled at finalize, then retained', () async {
       final diar = _FakeDiar(spans: const [
         DiarSpan(start: 0, end: 2.5, speaker: 1),
         DiarSpan(start: 2.5, end: 6, speaker: 0),
@@ -182,8 +182,8 @@ void main() {
       final conv = jsonDecode((await http.get(Uri.parse('${server.uri}/v1/conversations/c1'))).body);
       final speakers = [for (final s in conv['transcript'] as List) s['speaker']];
       expect(speakers, ['SPEAKER_01', 'SPEAKER_00']);
-      expect(ConversationStore(db2).conversationAudio('c1'), isNull,
-          reason: 'audio goes after finalize whatever happened');
+      expect(ConversationStore(db2).conversationAudio('c1')?.pcm.length, audio.length,
+          reason: 'audio stays after finalize for the retention window');
     });
 
     test('finalize without kept audio leaves the transcript untouched', () async {
@@ -197,7 +197,7 @@ void main() {
       expect([for (final s in (conv['transcript'] as List)) s['speaker']], ['SPEAKER_00', 'SPEAKER_00']);
     });
 
-    test('a diarizer error never blocks the pipeline and still drops the audio', () async {
+    test('a diarizer error never blocks the pipeline and keeps the audio', () async {
       final (server, path) = await _boot(diar: _FakeDiar(error: StateError('model exploded')));
       final db2 = _openSide(path);
       await _capture(server, audio,
@@ -206,17 +206,15 @@ void main() {
       _seedConversation(db2, 'c1');
       final fin = await http.post(Uri.parse('${server.uri}/v1/conversations/c1/finalize'));
       expect(fin.statusCode, 200, reason: fin.body);
-      expect(ConversationStore(db2).conversationAudio('c1'), isNull);
+      expect(ConversationStore(db2).conversationAudio('c1')?.pcm.length, audio.length);
     });
 
-    test('without a client id nothing references the capture: dropped on close', () async {
+    test('without a client id the capture stays until the retention sweep', () async {
       final (server, path) = await _boot(diar: _FakeDiar());
       final db2 = _openSide(path);
       int rows() => db2.db.select('SELECT COUNT(*) AS n FROM conversation_audio').first['n'] as int;
-      // The completion frame implies the batch (and its row) already landed;
-      // the predicate then waits for the end-of-capture cleanup.
-      await _capture(server, audio, until: () => rows() == 0);
-      expect(rows(), 0);
+      await _capture(server, audio, until: () => rows() > 0);
+      expect(rows(), greaterThan(0));
     });
 
     test('a late client_conversation_id moves the kept rows under the real id', () async {

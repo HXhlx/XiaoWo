@@ -55,9 +55,10 @@ for the card list, the on-device model download sources, and the card switches.
   active and its switch (`audio_denoise`) is on, the stream runs through a
   streaming denoiser (fail-open: a broken model passes raw chunks through).
   While `local-diar` is active, the whole capture is kept in the
-  `conversation_audio` scratch table (10s rows, capped at 30 minutes) and
-  `finalize` labels the transcript's speakers from it before the pipeline
-  runs; the rows go afterwards whatever happened.
+  `conversation_audio` table (10s rows, capped at 30 minutes of live audio),
+  and `finalize` labels the transcript's speakers from it before the pipeline
+  runs. The rows stay for 30 days, matching local audio retention; only a
+  conversation delete or the age sweep removes them.
 - **desktop glue**: `v2/realtime/session` (inert mint), `v1/proxy/gemini/*`
   (generateContent via LLM, embeddings stubbed), `v2/desktop/prompts`,
   `v1/users/me/{subscription,usage-quota,trial}`, `v1/auto/model-pick`.
