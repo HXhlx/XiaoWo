@@ -16525,6 +16525,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
   @override
   String get providerLocalCard => 'ローカルモデル';
 
@@ -16533,7 +16534,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get providerCapabilityEmbed => '埋め込み';
-
 
   @override
   String get consentDataMessageLocal =>

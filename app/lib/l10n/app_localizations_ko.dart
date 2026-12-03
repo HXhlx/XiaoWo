@@ -16535,6 +16535,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
+
   @override
   String get providerLocalCard => '로컬 모델';
 
@@ -16543,7 +16544,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get providerCapabilityEmbed => '임베딩';
-
 
   @override
   String get consentDataMessageLocal =>
