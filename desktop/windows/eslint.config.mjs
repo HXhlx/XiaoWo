@@ -57,6 +57,7 @@ export default defineConfig(
       'scripts/**/*.{ts,js,mjs,cjs}',
       'tests/**/*.{ts,js,mjs,cjs}',
       'src/**/*.{mjs,cjs}',
+      'note-shared/**/*.{js,mjs,cjs}',
       '**/*.test.{ts,tsx,mjs}'
     ],
     rules: {
