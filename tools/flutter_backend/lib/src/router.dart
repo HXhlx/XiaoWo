@@ -259,9 +259,8 @@ class Api {
             _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(),
                 sampleRate: sampleRate);
           }
-          // A server-minted id never reaches finalize: nothing can reference
-          // the rows, so they go now rather than at the boot sweep.
-          if (!conversationIdKnown) _conversations.clearConversationAudio(conversationId);
+          // A server-minted id never reaches finalize; the rows stay for the
+          // retention window rather than being dropped on close.
           denoiser?.free();
           await channel.sink.close();
         },
@@ -313,7 +312,8 @@ class Api {
   /// land in `transcript_segments.speaker`. Best-effort — no kept audio
   /// (desktop `from-segments`, card off), a diarizer error or an empty
   /// result leaves the transcript as it is; the pipeline runs either way.
-  /// The audio rows go whatever happens.
+  /// The kept audio stays for the retention window; only the conversation
+  /// delete or the age sweep removes it.
   Future<void> _applyDiarization(String conversationId) async {
     final audio = _conversations.conversationAudio(conversationId);
     if (audio == null) return;
@@ -328,9 +328,8 @@ class Api {
       }
     } catch (_) {
       // Diarization is an enhancement: never block the pipeline.
-    } finally {
-      _conversations.clearConversationAudio(conversationId);
     }
+    _conversations.sweepConversationAudio(ConversationStore.conversationAudioRetention);
   }
 
   /// `/v2/voice-message/transcribe-stream`: one-shot PTT stream; hand back the

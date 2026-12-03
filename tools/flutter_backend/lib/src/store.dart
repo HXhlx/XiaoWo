@@ -174,7 +174,11 @@ class ConversationStore {
     _db.db.execute('DELETE FROM settings WHERE key = ?', [_photosKey(from)]);
   }
 
-  // ---- conversation audio (diarization scratch) ----
+  // ---- conversation audio (diarization + retained capture) ----
+
+  /// How long a kept capture outlives its finalize. Mirrors the app's
+  /// 30-day local audio retention; deletion is by age, never by use.
+  static const conversationAudioRetention = Duration(days: 30);
 
   /// Appends one PCM16 chunk of a live capture. Rows accumulate in arrival
   /// order; [conversationAudio] concatenates them by `id`.
@@ -187,7 +191,7 @@ class ConversationStore {
   }
 
   /// The whole capture stored for [conversationId], or null when no audio
-  /// was kept (diarization off, desktop `from-segments`, already finalized).
+  /// was kept (diarization off, desktop `from-segments`, already expired).
   ({Uint8List pcm, int sampleRate})? conversationAudio(String conversationId) {
     final rows = _db.db.select(
       'SELECT pcm, sample_rate FROM conversation_audio WHERE conversation_id = ? ORDER BY id ASC',
@@ -218,8 +222,8 @@ class ConversationStore {
         [conversationId],
       );
 
-  /// Drops audio kept for captures that were never finalized. Returns the
-  /// number of rows removed.
+  /// Drops kept audio past the retention age. Returns the number of rows
+  /// removed.
   int sweepConversationAudio(Duration maxAge) {
     final cutoff = DateTime.now().subtract(maxAge).toIso8601String();
     _db.db.execute('DELETE FROM conversation_audio WHERE created_at < ?', [cutoff]);
