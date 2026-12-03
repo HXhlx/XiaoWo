@@ -56,10 +56,9 @@ class LocalBackendServer {
     final db = LocalDb.open(dbPath);
     await db.migrate();
     db.setSetting('booted', DateTime.now().toIso8601String());
-    // Capture audio kept for diarization outlives its conversation only
-    // when finalize never came (crash, dropped socket); a day is far past
-    // any finalize, so those rows are dead weight.
-    ConversationStore(db).sweepConversationAudio(const Duration(days: 1));
+    // Kept capture follows the 30-day local audio retention; finalize no
+    // longer drops it. The boot sweep only clears rows past that age.
+    ConversationStore(db).sweepConversationAudio(ConversationStore.conversationAudioRetention);
 
     final server = await shelf_io.serve(
       _handler(
