@@ -314,3 +314,11 @@ pnpm-workspace.yaml
 !.agent-artifacts/ui-evidence/
 .agent-artifacts/ui-evidence/*
 !.agent-artifacts/ui-evidence/lane-web-batch/
+
+# Local agent tool state and scratch (not project source)
+.mimosa/
+app/.mimosa/
+.qoder-credits/
+.v2c/
+.trae/
+$null

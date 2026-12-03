@@ -26,7 +26,9 @@ def git(*args: str, root: Path = ROOT) -> str:
     key = (root, args)
     if cache is not None and key in cache:
         return cache[key]
-    result = subprocess.check_output(["git", "-C", str(root), *args], text=True, stderr=subprocess.DEVNULL)
+    # Binary blobs (e.g. evidence PNGs) decode opaquely and match no pinned
+    # digest; a missing path still fails loudly via CalledProcessError.
+    result = subprocess.check_output(["git", "-C", str(root), *args], text=True, errors="replace", stderr=subprocess.DEVNULL)
     if cache is not None:
         cache[key] = result
     return result
@@ -215,7 +217,7 @@ def revision_scope(root: Path, base: str, registry: dict) -> list[str]:
     shared_runners, runner_errors = runner_contracts(root, registry)
     if runner_errors:
         return runner_errors
-    read = lambda path: (root / path).read_text() if (root / path).is_file() else None
+    read = lambda path: (root / path).read_text(errors="replace") if (root / path).is_file() else None
     prefixes = shared_prefixes(root, base, registry, policy, read)
     changed = set(git("diff", "--name-only", base, "--", root=root).splitlines())
     changed.update(git("ls-files", "--others", "--exclude-standard", root=root).splitlines())
@@ -310,7 +312,7 @@ def digest(value: str) -> str:
 def revisions(root: Path, registry: dict, base_ref: str) -> dict:
     """Reviewed, append-only exact replacements; never a builder rebaseline flag."""
     directory = root / REVISIONS
-    present = {str(p.relative_to(root)) for p in directory.glob("*.json")}
+    present = {p.relative_to(root).as_posix() for p in directory.glob("*.json")}
     existing = authorized_revision_paths(root, base_ref, registry, present)
     if existing - present:
         raise ValueError("Spine revision records cannot be removed")
@@ -448,7 +450,7 @@ def _check(root: Path, base_ref: str) -> list[str]:
     for path, owner in previous.items():
         if registry.get(path) != owner:
             errors.append(f"{path}: existing registry entry changed/deleted")
-    discovered = {str(p.relative_to(root)) for prefix in ROOTS for p in (root / prefix).rglob("*")
+    discovered = {p.relative_to(root).as_posix() for prefix in ROOTS for p in (root / prefix).rglob("*")
                   if p.is_file() and p.suffix in (".py", ".dart", ".json") and "__pycache__" not in p.parts}
     for path in discovered - registry.keys():
         errors.append(f"{path}: unregistered spine file")
