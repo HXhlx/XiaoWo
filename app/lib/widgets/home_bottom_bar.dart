@@ -117,3 +117,44 @@ class HomeAskOmiButton extends StatelessWidget {
     );
   }
 }
+
+/// Centred "Ask anything" button in Home's bottom bar (#19854). Fork surface kept alongside
+/// [HomeAskOmiButton]; regression-tested by home_ask_anything_button_test.dart.
+class HomeAskAnythingButton extends StatelessWidget {
+  final VoidCallback? onTap;
+
+  const HomeAskAnythingButton({super.key, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final label = context.l10n.askAnything;
+    return Semantics(
+      container: true,
+      button: true,
+      label: label,
+      child: GestureDetector(
+        key: const ValueKey('home_ask_omi_bar'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          height: kHomeChatBarHeight,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: OmiColors.surface1,
+            borderRadius: OmiRadius.pillAll,
+            border: Border.all(color: OmiColors.border, width: 1),
+          ),
+          child: Text(
+            label,
+            style: OmiType.subhead.copyWith(
+              color: OmiColors.textPrimary,
+              fontWeight: FontWeight.w500,
+            ),
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ),
+    );
+  }
+}

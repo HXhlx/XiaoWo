@@ -12,6 +12,7 @@ library;
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:archive/archive.dart';
 import 'package:http/http.dart' as http;
 
@@ -315,9 +316,18 @@ const kWindowsModelsRoot = r'Z:\models\xiaowo';
 /// Override for tests. Empty means the platform default.
 const kModelsDirEnv = 'XIAOWO_MODELS_DIR';
 
+@visibleForTesting
+String? modelsRootOverrideForTesting;
+
 /// Model root. On this machine that is `Z:\models\xiaowo`, with one folder
 /// per kind (`asr`, `tts`, `embed`, `llm`, `vlm`, `diar`, `kws`, …).
 Future<String> modelsRoot() async {
+  final override = modelsRootOverrideForTesting;
+  if (override != null && override.trim().isNotEmpty) {
+    final dir = Directory(override.trim());
+    await dir.create(recursive: true);
+    return dir.path;
+  }
   final fromEnv = Platform.environment[kModelsDirEnv];
   if (fromEnv != null && fromEnv.trim().isNotEmpty) {
     final dir = Directory(fromEnv.trim());

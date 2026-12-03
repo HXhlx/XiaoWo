@@ -8,6 +8,7 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/device_onboarding_provider.dart';
+import 'package:omi/pages/onboarding/interactive_device_onboarding/steps/transcription_demo_step.dart';
 import 'package:omi/pages/onboarding/interactive_device_onboarding/steps/single_press_step.dart';
 import 'package:omi/pages/onboarding/interactive_device_onboarding/steps/voice_reply_step.dart';
 import 'package:omi/pages/onboarding/interactive_device_onboarding/steps/power_cycle_step.dart';
@@ -94,6 +95,11 @@ class _InteractiveDeviceOnboardingWrapperState extends State<InteractiveDeviceOn
 
   Widget _buildStep(int step) {
     switch (step) {
+      case DeviceOnboardingProvider.transcriptionStep:
+        return TranscriptionDemoStep(
+          key: const ValueKey(DeviceOnboardingProvider.transcriptionStep),
+          onComplete: () => _onStepComplete('transcription_demo'),
+        );
       case DeviceOnboardingProvider.askQuestionStep:
         return SinglePressStep(
           key: const ValueKey(DeviceOnboardingProvider.askQuestionStep),

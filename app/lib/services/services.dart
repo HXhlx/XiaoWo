@@ -66,12 +66,11 @@ class ServiceManager {
     // iOS 18+: saved devices move to Apple's accessory setup on the first launch after the update;
     // reconnect the saved one as soon as that finishes rather than waiting for the next trigger.
     AccessorySetup.instance.listen();
-    AccessorySetup.instance.events
-        .where((event) => event.name == 'migrationFinished')
-        .listen((event) {
-          if (event.ids('migrated').isNotEmpty)
-            unawaited(sm._device.reconnectSavedDevice('accessory_migrated'));
-        });
+    AccessorySetup.instance.events.where((event) => event.name == 'migrationFinished').listen((event) {
+      if (event.ids('migrated').isNotEmpty) {
+        unawaited(sm._device.reconnectSavedDevice('accessory_migrated'));
+      }
+    });
     sm._socket = SocketServicePool();
     sm._wal = WalService(fleetConnection: sm._device.connectionFor);
 
@@ -112,8 +111,8 @@ class ServiceManager {
     await ConnectivityService().init();
     // Pooled sockets opened on the previous network fail once reused there.
     ConnectivityService().onNetworkChange.listen(
-      (_) => HttpPoolManager.instance.resetConnections(),
-    );
+          (_) => HttpPoolManager.instance.resetConnections(),
+        );
   }
 
   Future<void> start() async {
@@ -276,12 +275,10 @@ class BackgroundService {
     Function()? onInitializing,
     Function()? onStalled,
   }) {
-    StreamSubscription? recordAudioByteStream = _service
-        .on('recorder.ui.audioBytes')
-        .listen((event) {
-          Uint8List bytes = Uint8List.fromList(event!['data'].cast<int>());
-          onByteReceived(bytes);
-        });
+    StreamSubscription? recordAudioByteStream = _service.on('recorder.ui.audioBytes').listen((event) {
+      Uint8List bytes = Uint8List.fromList(event!['data'].cast<int>());
+      onByteReceived(bytes);
+    });
     StreamSubscription? recordStalledStream;
     if (onStalled != null) {
       recordStalledStream = _service.on('recorder.ui.stalled').listen((event) {

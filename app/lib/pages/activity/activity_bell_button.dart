@@ -7,7 +7,7 @@ import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/pages/activity/activity_page.dart';
 import 'package:omi/pages/activity/activity_seen.dart';
 import 'package:omi/pages/activity/on_this_phone_section.dart';
-import 'package:omi/pages/conversations/home_rows.dart' show isFailedConversation;
+import 'package:omi/pages/conversations/home_rows.dart' show isFailedHomeConversation;
 import 'package:omi/pages/held_audio/processing_backlog_view.dart';
 import 'package:omi/providers/conversation_provider.dart';
 import 'package:omi/providers/local_recordings_provider.dart';
@@ -49,7 +49,7 @@ class ActivityBellButton extends StatelessWidget {
     // Selected as a joined id string so a list read with the same failures does not rebuild the bell.
     final failedIds = context.select<ConversationProvider?, String>((p) => [
           for (final c in p?.conversations ?? const <ServerConversation>[])
-            if (isFailedConversation(c) && !c.deleted && !c.discarded) c.id,
+            if (isFailedHomeConversation(c) && !c.deleted && !c.discarded) c.id,
         ].join(','));
     final onPhone = context.select<LocalRecordingsProvider?, bool>(OnThisPhoneSection.hasContent);
     final waitingOnServer = context.select<UsageProvider?, bool>(ProcessingBacklogChoiceCard.hasContent);

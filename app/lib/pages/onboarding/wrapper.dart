@@ -60,6 +60,25 @@ class OnboardingWrapper extends StatefulWidget {
     plans: plans,
   );
 
+  /// The step helpers live on the private state class. Tests call them through the public widget.
+  @visibleForTesting
+  static bool isResumableStepForTesting(int index) => _OnboardingWrapperState.isResumableStepForTesting(index);
+
+  @visibleForTesting
+  static int? previousStepForTesting({
+    required int currentIndex,
+    required bool setupPageEnabled,
+    required bool knowledgeGraphStepEnabled,
+  }) =>
+      _OnboardingWrapperState.previousStepForTesting(
+        currentIndex: currentIndex,
+        setupPageEnabled: setupPageEnabled,
+        knowledgeGraphStepEnabled: knowledgeGraphStepEnabled,
+      );
+
+  @visibleForTesting
+  static int resumeStepForTesting(int saved) => _OnboardingWrapperState.resolveResumeStep(saved);
+
   /// Debug builds with `--dart-define=OMI_ONBOARDING_RERUN=1` walk onboarding again on a
   /// signed-in account; startup routing honours it so the reader lands in the wrapper.
   static bool get rerunForTesting => _OnboardingWrapperState._rerunForTesting;
@@ -72,6 +91,30 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
     with SingleTickerProviderStateMixin {
   static const int kAuthPage = 0;
   static const int kAiConsentPage = 1;
+  static const int kNamePage = 2;
+  static const int kPrimaryLanguagePage = 3;
+  static const int kFoundOmiPage = 4;
+  static const int kPermissionsPage = 5;
+  static const int kSpeechProfilePage = 6; // Guided voice introduction
+  static const int kKnowledgeGraphPage = 7; // Memory graph preview
+  static const int kSetupPage = 8; // "Setting up your Omi" + rating pre-prompt; flag-gated, else skipped
+  static const int kCompletePage = 9; // Capture choice; keep persisted index stable.
+
+  /// The steps the progress dots count, in order. Auth, consent and the completion screen are not
+  /// steps: they are shown without dots.
+  ///
+  /// The Knowledge Graph preview is hidden from the first run for now (Oct 2026: the step does not
+  /// work well enough yet); the index stays reserved so persisted resume indices stay stable.
+  static const bool kKnowledgeGraphStepEnabled = false;
+
+  static const List<int> kProgressSteps = [
+    kNamePage,
+    kPrimaryLanguagePage,
+    kFoundOmiPage,
+    kPermissionsPage,
+    kSpeechProfilePage,
+    if (kKnowledgeGraphStepEnabled) kKnowledgeGraphPage,
+  ];
 
   static const _debugRerun = String.fromEnvironment('OMI_ONBOARDING_RERUN');
   static bool get _rerunForTesting => kDebugMode && _debugRerun == '1';
@@ -542,6 +585,106 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
                   : pages[page],
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  // ---- Resume and back ----------------------------------------------------------------------
+
+  /// After the knowledge graph: the setup page when its flag is on, otherwise straight to the
+  /// completion screen exactly as before the page existed.
+  static int stepAfterKnowledgeGraph({required bool setupPageEnabled}) =>
+      setupPageEnabled ? kSetupPage : kCompletePage;
+
+  /// The step to reopen after the app was killed mid-onboarding: the last step the reader reached,
+  /// or Name.
+  static int resolveResumeStep(int saved) {
+    if (!isResumableStepForTesting(saved)) return kNamePage;
+    if (!kKnowledgeGraphStepEnabled && saved == kKnowledgeGraphPage) {
+      return stepAfterKnowledgeGraph(setupPageEnabled: false);
+    }
+    return saved;
+  }
+
+  @visibleForTesting
+  static bool isResumableStepForTesting(int index) => index >= kNamePage && index <= kCompletePage;
+
+  /// The step before the current one, or null when there is nothing to go back to (Auth, consent,
+  /// Name).
+  @visibleForTesting
+  static int? previousStepForTesting({
+    required int currentIndex,
+    required bool setupPageEnabled,
+    required bool knowledgeGraphStepEnabled,
+  }) {
+    if (currentIndex == kCompletePage) {
+      return setupPageEnabled ? kSetupPage : (knowledgeGraphStepEnabled ? kKnowledgeGraphPage : kSpeechProfilePage);
+    }
+    if (currentIndex == kSetupPage) {
+      return knowledgeGraphStepEnabled ? kKnowledgeGraphPage : kSpeechProfilePage;
+    }
+    if (currentIndex == kKnowledgeGraphPage) {
+      return kSpeechProfilePage;
+    }
+    final steps = [
+      kNamePage,
+      kPrimaryLanguagePage,
+      kFoundOmiPage,
+      kPermissionsPage,
+      kSpeechProfilePage,
+      if (knowledgeGraphStepEnabled) kKnowledgeGraphPage,
+    ];
+    final position = steps.indexOf(currentIndex);
+    if (position <= 0) return null;
+    return steps[position - 1];
+  }
+}
+
+/// Exposes the counted steps to tests without widening the wrapper's state class.
+@visibleForTesting
+abstract final class OnboardingProgressStepsForTest {
+  static List<int> get steps => _OnboardingWrapperState.kProgressSteps;
+  static int get setupPage => _OnboardingWrapperState.kSetupPage;
+  static int get completePage => _OnboardingWrapperState.kCompletePage;
+  static int get knowledgeGraphPage => _OnboardingWrapperState.kKnowledgeGraphPage;
+  static bool get knowledgeGraphStepEnabled => _OnboardingWrapperState.kKnowledgeGraphStepEnabled;
+  static int stepAfterKnowledgeGraph({required bool setupPageEnabled}) =>
+      _OnboardingWrapperState.stepAfterKnowledgeGraph(setupPageEnabled: setupPageEnabled);
+}
+
+/// The first-run progress: one dot per real step, the current one larger, with a spoken
+/// "Step N of M".
+class OnboardingProgressDots extends StatelessWidget {
+  const OnboardingProgressDots({super.key, required this.current, required this.total});
+
+  /// Zero-based position of the current step.
+  final int current;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final motion = OmiMotion.of(context);
+    return Semantics(
+      label: context.l10n.onboardingStepOf(current + 1, total),
+      excludeSemantics: true,
+      child: SizedBox(
+        height: kOmiMinTapTarget,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(total, (i) {
+            final isCurrent = i == current;
+            return AnimatedContainer(
+              duration: motion.quick,
+              margin: const EdgeInsets.symmetric(horizontal: OmiSpacing.xxs),
+              width: isCurrent ? 12.0 : 8.0,
+              height: isCurrent ? 12.0 : 8.0,
+              decoration: BoxDecoration(
+                color: i <= current ? OmiColors.textPrimary : OmiColors.textTertiary,
+                shape: BoxShape.circle,
+              ),
+            );
+          }),
         ),
       ),
     );

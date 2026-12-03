@@ -105,8 +105,7 @@ class _MobileAppState extends State<MobileApp> {
                 // An onboarded account goes straight Home, even on a fresh install: Home asks for
                 // notifications next to the first daily recap and for location at the first
                 // recording, instead of a permissions screen up front.
-                if (SharedPreferencesUtil().onboardingCompleted &&
-                    !OnboardingWrapper.rerunForTesting) {
+                if (SharedPreferencesUtil().onboardingCompleted && !OnboardingWrapper.rerunForTesting) {
                   return const HomePageWrapper();
                 }
                 return const OnboardingWrapper();
@@ -119,5 +118,48 @@ class _MobileAppState extends State<MobileApp> {
         }
       },
     );
+  }
+}
+
+/// Checks if permissions are already granted. If so, marks as completed
+/// and shows home. Otherwise shows the permissions interstitial.
+class _PermissionsGate extends StatefulWidget {
+  const _PermissionsGate();
+
+  @override
+  State<_PermissionsGate> createState() => _PermissionsGateState();
+}
+
+class _PermissionsGateState extends State<_PermissionsGate> {
+  bool? _permissionsGranted;
+
+  @override
+  void initState() {
+    super.initState();
+    _check();
+  }
+
+  Future<void> _check() async {
+    final granted = await arePermissionsGranted();
+    if (granted) {
+      SharedPreferencesUtil().permissionsCompleted = true;
+    }
+    if (mounted) {
+      setState(() => _permissionsGranted = granted);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_permissionsGranted == null) {
+      return Scaffold(
+        backgroundColor: OmiColors.surface0,
+        body: const Center(child: OmiSpinner()),
+      );
+    }
+    if (_permissionsGranted!) {
+      return const HomePageWrapper();
+    }
+    return const PermissionsInterstitialPage();
   }
 }
