@@ -4,9 +4,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/http/api/provider_settings.dart';
 import 'package:omi/l10n/app_localizations.dart';
+import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/pages/settings/provider_cards_page.dart';
+import 'package:omi/ui/ui.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
 class _SupportPath extends PathProviderPlatform {
@@ -36,10 +40,16 @@ Map<String, Object?> _channel(
 
 void main() {
   testWidgets('local models collapse into one card with every local engine listed', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await SharedPreferencesUtil.init();
     await tester.binding.setSurfaceSize(const Size(1200, 2400));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final modelRoot = Directory.systemTemp.createTempSync('provider_cards_test');
-    addTearDown(() => modelRoot.deleteSync(recursive: true));
+    models.modelsRootOverrideForTesting = modelRoot.path;
+    addTearDown(() {
+      models.modelsRootOverrideForTesting = null;
+      modelRoot.deleteSync(recursive: true);
+    });
     final previousPaths = PathProviderPlatform.instance;
     PathProviderPlatform.instance = _SupportPath(modelRoot.path);
     addTearDown(() => PathProviderPlatform.instance = previousPaths);
@@ -142,11 +152,16 @@ void main() {
     ));
     // The page probes the models dir with real file IO while loading; let
     // those futures finish before the fake-async pump.
-    for (var i = 0; i < 20 && find.byKey(const ValueKey('provider_card_local')).evaluate().isEmpty; i++) {
+    for (var i = 0;
+        i < 100 &&
+            find.byKey(const ValueKey('provider_card_local')).evaluate().isEmpty &&
+            find.byType(OmiLoadingState).evaluate().isNotEmpty;
+        i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
       await tester.pump();
     }
 
+    expect(find.byType(OmiLoadingState), findsNothing);
     expect(find.byKey(const ValueKey('provider_card_local')), findsOneWidget);
     for (final id in [
       'local-stt',

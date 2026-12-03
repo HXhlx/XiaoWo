@@ -27,6 +27,11 @@ import 'package:omi/widgets/apple_watch_setup_bottom_sheet.dart';
 import 'package:omi/widgets/connection_guide_sheet.dart';
 import 'pairing_failure_card.dart';
 
+/// Test seam for an offline saved device's "Try Again": the retry is the rescan, so the helper
+/// simply runs the caller's connect step (found_devices_retry_test.dart).
+@visibleForTesting
+Future<void> retryOfflineSavedDevice(Future<void> Function() connect) => connect();
+
 class FoundDevices extends StatefulWidget {
   final bool isFromOnboarding;
   final VoidCallback goNext;

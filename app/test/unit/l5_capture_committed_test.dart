@@ -24,15 +24,16 @@ CaptureCommittedEvent receipt(
   String epoch = '0',
   String channel = 'mono',
   String session = 'session',
-}) => CaptureCommittedEvent(
-  conversationId: 'conversation',
-  captureRoot: root,
-  channel: channel,
-  clockEpoch: epoch,
-  recordingSessionId: session,
-  sourceStart: start,
-  sourceEnd: end,
-);
+}) =>
+    CaptureCommittedEvent(
+      conversationId: 'conversation',
+      captureRoot: root,
+      channel: channel,
+      clockEpoch: epoch,
+      recordingSessionId: session,
+      sourceStart: start,
+      sourceEnd: end,
+    );
 // Same envelope the authenticated mono Listen socket sends after both objects commit.
 AudioCustodyEvent audioReceipt(int start, int end, {int payload = 1}) {
   const archive = '0123456789abcdef0123456789abcdef';
@@ -85,22 +86,22 @@ Future<File> writeWal(Directory directory, Wal copy) async {
 }
 
 Wal wal() => Wal(
-  timerStart: 100,
-  codec: BleAudioCodec.pcm16,
-  sampleRate: 16000,
-  seconds: 1,
-  totalFrames: 100,
-  ownerUid: 'owner',
-  captureRoot: root,
-  sourceFrameStart: 0,
-  sourceClockEpoch: 0,
-  recordingSessionId: 'session',
-  conversationId: 'conversation',
-  storage: WalStorage.disk,
-  status: WalStatus.miss,
-  device: 'phone',
-  filePath: 'audio_phone_pcm16_16000_1_100.bin',
-);
+      timerStart: 100,
+      codec: BleAudioCodec.pcm16,
+      sampleRate: 16000,
+      seconds: 1,
+      totalFrames: 100,
+      ownerUid: 'owner',
+      captureRoot: root,
+      sourceFrameStart: 0,
+      sourceClockEpoch: 0,
+      recordingSessionId: 'session',
+      conversationId: 'conversation',
+      storage: WalStorage.disk,
+      status: WalStatus.miss,
+      device: 'phone',
+      filePath: 'audio_phone_pcm16_16000_1_100.bin',
+    );
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory directory;
@@ -140,8 +141,7 @@ void main() {
     await journal.record('owner', audioReceipt(40, 60));
     await journal.record('owner', audioReceipt(40, 60));
     expect(
-      await CaptureCommittedJournal(() async => directory)
-          .covers('owner', copy),
+      await CaptureCommittedJournal(() async => directory).covers('owner', copy),
       isTrue,
     );
     expect(await journal.covers('other', copy), isFalse);
@@ -159,9 +159,9 @@ void main() {
       final file = File('${directory.path}/${copy.filePath}');
       await file.writeAsBytes([1, 0, 0, 0, 1]);
       ledger.testWals = [copy];
-      await ledger.recordCaptureCommitted(receipt(0, 50));
+      await ledger.recordCustodyReceipt(receipt(0, 50), owner: 'owner', recordingSessionId: 'session');
       expect(copy.status, WalStatus.miss);
-      await ledger.recordCaptureCommitted(receipt(50, 100));
+      await ledger.recordCustodyReceipt(receipt(50, 100), owner: 'owner', recordingSessionId: 'session');
       expect(copy.status, WalStatus.miss);
       expect(copy.syncedAt, 0);
       expect(await file.exists(), isTrue);
@@ -186,7 +186,8 @@ void main() {
       expect(copy.keptForTranscriptRecovery, isFalse);
     },
   );
-  test('live custom STT releases covered phone backups without server frame receipts and keeps uncovered ones', () async {
+  test('live custom STT releases covered phone backups without server frame receipts and keeps uncovered ones',
+      () async {
     final ledger = await custodyLedger();
     final covered = wal();
     final uncovered = wal()

@@ -1,17 +1,22 @@
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
-import 'package:omi/backend/schema/conversation.dart'
-    show SyncJobStatusResponse;
+import 'package:omi/backend/schema/conversation.dart' show SyncJobStatusResponse;
+import 'package:omi/gen/phone_mic_pigeon.g.dart';
 import 'package:omi/services/capture/scenarios/capture_scenario.dart';
+import 'package:omi/services/capture/scenarios/native_event_vector.dart';
+import 'package:omi/services/mic/native_mic_recorder_service.dart';
 import 'package:omi/services/wals/recording_transfer_coordinator.dart';
 import 'package:omi/services/wals/wal.dart';
 import 'package:omi/services/wals/wal_interfaces.dart';
+import 'package:omi/utils/enums.dart';
 
 import '../support/capture/capture_replay_world.dart';
 import '../support/capture/scripted_device_connection.dart';
@@ -48,12 +53,26 @@ void main() {
   /// Keeps a live session healthy while advancing virtual time: 100 frames
   /// (10ms each = 1s of audio) per virtual second, matching the stall
   /// watchdog's expectations.
-  Future<void> captureSeconds(int seconds, {required int frameCursor}) async {
+  Future<void> captureSeconds(
+    int seconds, {
+    int? sessionId,
+    required int frameCursor,
+  }) async {
     for (var s = 0; s < seconds; s++) {
-      world.deviceConnection!.emitFixtureFrames(
-        100,
-        firstFrameIndex: frameCursor + s * 100,
-      );
+      // Phone lane (sessionId set) injects through the fake native host;
+      // pendant lane emits through the scripted BLE connection.
+      if (sessionId != null) {
+        world.injectAudioFrames(
+          100,
+          sessionId: sessionId,
+          firstFrameIndex: frameCursor + s * 100,
+        );
+      } else {
+        world.deviceConnection!.emitFixtureFrames(
+          100,
+          firstFrameIndex: frameCursor + s * 100,
+        );
+      }
       await world.elapse(const Duration(seconds: 1));
     }
   }

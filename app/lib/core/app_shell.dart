@@ -101,7 +101,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
               !transport.hasCharacteristic(speakerDataStreamServiceUuid, speakerDataStreamCharacteristicUuid)) {
             return false;
           }
-          return connection.performPlayToSpeakerHaptic(level);
+          return await connection.performPlayToSpeakerHaptic(level);
         } catch (e) {
           Logger.debug('External haptic trigger failed: $e');
           return false;

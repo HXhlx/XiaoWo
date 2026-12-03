@@ -34,14 +34,14 @@ class _Listener implements IPureSocketListener {
   }
 
   @override
-  void onError(Object error, StackTrace trace) =>
-      fail('Unexpected socket error: $error');
+  void onError(Object error, StackTrace trace) => fail('Unexpected socket error: $error');
 }
 
 void main() {
   late HttpServer server;
   late List<WebSocket> peers;
   late List<Completer<void>> peerClosed;
+  late List<dynamic> clientMessages;
   late Completer<void> upgraded;
 
   Future<void> expectUpgrade() => upgraded.future;
@@ -60,6 +60,7 @@ void main() {
   setUp(() async {
     peers = [];
     peerClosed = [];
+    clientMessages = [];
     upgraded = Completer<void>();
     upgrades = 0;
     beforeUpgrade = null;
@@ -148,8 +149,7 @@ void main() {
     headers.complete({});
     // Keep both outcomes so the regression reports actual network work even
     // if the broken implementation also double-subscribes to a channel.
-    Future<Object> outcome(Future<bool> attempt) =>
-        attempt.then<Object>((value) => value, onError: (Object e) => e);
+    Future<Object> outcome(Future<bool> attempt) => attempt.then<Object>((value) => value, onError: (Object e) => e);
     final results = await Future.wait([outcome(first), outcome(second)]);
     await upgrade.timeout(const Duration(seconds: 5));
 
@@ -301,7 +301,9 @@ void main() {
   test(
     'application text heartbeat does not inject fake binary audio',
     () async {
+      final upgrade = expectUpgrade();
       expect(await socket.connect(), isTrue);
+      await upgrade.timeout(const Duration(seconds: 5));
       echoPeerMessages = false;
       listener.messageReceived = Completer<void>();
       peers.single.add('ping');

@@ -1,20 +1,16 @@
 // Derived by python3 tool/perf_shell.py from main.dart. Do not hand edit.
-// Extracted shell SHA256 (imports, telemetry field, builder chain): a56e59839c20efa7c9089566b53c0f469ffd3888aac2049e559e7d9932ee659d
+// Extracted shell SHA256 (imports, telemetry field, builder chain): d89e553c2bfd437a0734f95dec06af570064566cb21bf0b4040affa4dd84d944
 // ignore_for_file: unused_import, unnecessary_import
 import 'package:omi/services/live_preview/live_preview_setup.dart';
 import 'package:omi/services/on_device/on_device_background.dart';
 import 'package:omi/services/onboarding_sync_runtime.dart';
 import 'package:omi/env/physical_qualification.dart';
-
 import 'dart:async';
-
 import 'package:omi/services/telemetry/client_telemetry.dart';
 import 'package:omi/services/telemetry/client_telemetry_flags.dart';
 import 'package:omi/services/telemetry/client_telemetry_transport.dart';
 import 'package:omi/local_backend/embedded_backend.dart';
-
 import 'dart:ui';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -137,40 +133,32 @@ import 'package:omi/main.dart' show MyApp, CustomErrorWidget;
 /// The exact production builder chain, with an inert seeded page boundary.
 /// Force the iOS + configured analytics arm on hosts; no analytics keys required.
 class PerfProductionShell extends StatefulWidget {
-  const PerfProductionShell({
-    super.key,
-    required this.page,
-    this.iosAnalytics = true,
-  });
+  const PerfProductionShell({super.key, required this.page, this.iosAnalytics = true});
   final Widget page;
   final bool iosAnalytics;
   @override
   State<PerfProductionShell> createState() => _PerfProductionShellState();
 }
-
 class _PerfProductionShellState extends State<PerfProductionShell> {
-  late final MobilePerformanceTelemetry _performanceTelemetry =
-      MobilePerformanceTelemetry(
-        emit: (name, properties) {
-          DebugLogManager.logEvent('mobile_render_diagnostic', {
-            for (final entry in properties.entries) entry.key: entry.value,
-          });
-        },
-        identityEpoch: () => AnalyticsManager.identityEpoch,
-        diagnosticsEnabled: () => SharedPreferencesUtil().devLogsToFileEnabled,
-      );
+  late final MobilePerformanceTelemetry _performanceTelemetry = MobilePerformanceTelemetry(
+    emit: (name, properties) {
+      DebugLogManager.logEvent('mobile_render_diagnostic', {
+        for (final entry in properties.entries) entry.key: entry.value,
+      });
+    },
+    identityEpoch: () => AnalyticsManager.identityEpoch,
+    diagnosticsEnabled: () => SharedPreferencesUtil().devLogsToFileEnabled,
+  );
   @override
   void initState() {
     super.initState();
     _performanceTelemetry.attach();
   }
-
   @override
   void dispose() {
     _performanceTelemetry.dispose();
     super.dispose();
   }
-
   @override
   Widget build(BuildContext context) => MultiProvider(
     providers: [
@@ -178,62 +166,52 @@ class _PerfProductionShellState extends State<PerfProductionShell> {
       ChangeNotifierProvider(create: (_) => LocaleProvider()),
     ],
     builder: (context, child) {
-      final mode = context.watch<AppearanceProvider>().mode;
-      final platformBrightness =
-          WidgetsBinding.instance.platformDispatcher.platformBrightness;
-      final brightness = resolveAppearanceBrightness(mode, platformBrightness);
-      OmiColors.active = OmiColors.forBrightness(brightness);
-      return WithForegroundTask(
-        child: MaterialApp(
-          debugShowCheckedModeBanner: F.env == Environment.dev,
-          title: F.title,
-          navigatorKey: MyApp.navigatorKey,
-          navigatorObservers: [
-            if (!PhysicalQualification.enabled) _performanceTelemetry,
-          ],
-          locale: context.watch<LocaleProvider>().locale,
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          supportedLocales: AppLocalizations.supportedLocales,
-          theme: buildOmiTheme(brightness: Brightness.light),
-          darkTheme: buildOmiTheme(brightness: Brightness.dark),
-          themeMode: mode,
-          builder: (context, child) {
-            syncIntlDefaultLocale(Localizations.localeOf(context));
-            ErrorWidget.builder = (errorDetails) {
-              return CustomErrorWidget(
-                errorMessage: errorDetails.exceptionAsString(),
+        final mode = context.watch<AppearanceProvider>().mode;
+        final platformBrightness = WidgetsBinding.instance.platformDispatcher.platformBrightness;
+        final brightness = resolveAppearanceBrightness(mode, platformBrightness);
+        OmiColors.active = OmiColors.forBrightness(brightness);
+        return WithForegroundTask(
+          child: MaterialApp(
+            debugShowCheckedModeBanner: F.env == Environment.dev,
+            title: F.title,
+            navigatorKey: MyApp.navigatorKey,
+            navigatorObservers: [if (!PhysicalQualification.enabled) _performanceTelemetry],
+            locale: context.watch<LocaleProvider>().locale,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: buildOmiTheme(brightness: Brightness.light),
+            darkTheme: buildOmiTheme(brightness: Brightness.dark),
+            themeMode: mode,
+            builder: (context, child) {
+              syncIntlDefaultLocale(Localizations.localeOf(context));
+              ErrorWidget.builder = (errorDetails) {
+                return CustomErrorWidget(errorMessage: errorDetails.exceptionAsString());
+              };
+              final content = AnnotatedRegion<SystemUiOverlayStyle>(
+                value: brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+                child: KeyedSubtree(key: ValueKey(brightness), child: child!),
               );
-            };
-            final content = AnnotatedRegion<SystemUiOverlayStyle>(
-              value: brightness == Brightness.dark
-                  ? SystemUiOverlayStyle.light
-                  : SystemUiOverlayStyle.dark,
-              child: KeyedSubtree(key: ValueKey(brightness), child: child!),
-            );
-            final guidedContent = BluetoothGuidanceListener(child: content);
-            return ExperimentalDesignScope(
-              child: SessionReplayScope(
-                child: widget.iosAnalytics
-                    ? RageClickContextTracker(child: guidedContent)
-                    : guidedContent,
-              ),
-            );
-          },
-          home: TalkerWrapper(
-            talker: Logger.instance.talker,
-            options: const TalkerWrapperOptions(
-              enableErrorAlerts: false,
-              enableExceptionAlerts: false,
+              final guidedContent = BluetoothGuidanceListener(child: content);
+              return ExperimentalDesignScope(
+                child: SessionReplayScope(
+                  child: widget.iosAnalytics
+                      ? RageClickContextTracker(child: guidedContent)
+                      : guidedContent,
+                ),
+              );
+            },
+            home: TalkerWrapper(
+              talker: Logger.instance.talker,
+              options: const TalkerWrapperOptions(enableErrorAlerts: false, enableExceptionAlerts: false),
+              child: widget.page,
             ),
-            child: widget.page,
           ),
-        ),
-      );
-    },
+        );
+      },
   );
 }
