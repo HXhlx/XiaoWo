@@ -1,12 +1,9 @@
 import 'dart:convert';
-
 import 'package:crypto/crypto.dart';
-
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:uuid/uuid.dart';
-import 'package:path/path.dart' as p;
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/backend/schema/geolocation.dart';
 import 'package:omi/services/wals/wal.dart';
@@ -19,20 +16,19 @@ import 'package:omi/utils/off_ui_isolate.dart';
 /// A sidecar precedes the first write; restart scans it even if the WAL index
 /// update was interrupted. Sealed files use the normal sync/retry/job pipeline.
 class MobileBatchBuffer {
-  MobileBatchBuffer({
-    required this.directory,
-    required this.publish,
-    this.onSealed,
-    this.onPublishFailed,
-    this.maxBytes = 256 * 1024 * 1024,
-    this.maxFiles = 4096,
-    DateTime Function()? now,
-    RandomAccessFile Function(File)? openWriter,
-  }) : _now = now ?? DateTime.now,
-       _openWriter = openWriter ?? _openAppend;
+  MobileBatchBuffer(
+      {required this.directory,
+      required this.publish,
+      this.onSealed,
+      this.onPublishFailed,
+      this.maxBytes = 256 * 1024 * 1024,
+      this.maxFiles = 4096,
+      DateTime Function()? now,
+      RandomAccessFile Function(File)? openWriter})
+      : _now = now ?? DateTime.now,
+        _openWriter = openWriter ?? _openAppend;
 
-  static RandomAccessFile _openAppend(File file) =>
-      file.openSync(mode: FileMode.append);
+  static RandomAccessFile _openAppend(File file) => file.openSync(mode: FileMode.append);
 
   static const defaultMaxFileSeconds = 60;
 
@@ -41,8 +37,7 @@ class MobileBatchBuffer {
   int get maxFileSeconds => _maxFileSeconds;
   int _maxFileSeconds = defaultMaxFileSeconds;
   set maxFileSeconds(int seconds) {
-    if (seconds > 0 && seconds <= defaultMaxFileSeconds)
-      _maxFileSeconds = seconds;
+    if (seconds > 0 && seconds <= defaultMaxFileSeconds) _maxFileSeconds = seconds;
   }
 
   /// [maxFiles] counts files at the default length. A shorter cap writes
@@ -81,13 +76,8 @@ class MobileBatchBuffer {
   /// With [ownerUid], a journal that names another account is not this
   /// account's pending audio: it can never be uploaded from here, so counting
   /// it would hold the recording open forever after an account switch.
-  Future<int> pendingJournalCount(
-    String recordingSessionId, {
-    String? ownerUid,
-    DateTime? through,
-    DateTime? now,
-    Map<String, int> acceptedFileBytes = const {},
-  }) async {
+  Future<int> pendingJournalCount(String recordingSessionId,
+      {String? ownerUid, DateTime? through, DateTime? now, Map<String, int> acceptedFileBytes = const {}}) async {
     var count = 0;
     final throughSeconds = through?.millisecondsSinceEpoch;
     final nowSeconds = (now ?? DateTime.now()).millisecondsSinceEpoch ~/ 1000;
@@ -98,17 +88,13 @@ class MobileBatchBuffer {
         continue;
       }
       final name = entry.uri.pathSegments.last;
-      final audioName = name.substring(
-        0,
-        name.length - '.batch-journal'.length,
-      );
+      final audioName = name.substring(0, name.length - '.batch-journal'.length);
       try {
         final acceptedBytes = acceptedFileBytes[audioName];
         // Replay can expose an open journal before its writer seals. A later
         // append is pending even if the server accepted an earlier prefix.
         if (acceptedBytes != null &&
-            await File('${directory.path}/$audioName').length() ==
-                acceptedBytes &&
+            await File('${directory.path}/$audioName').length() == acceptedBytes &&
             !await File('${directory.path}/$audioName.torn').exists()) {
           continue;
         }
@@ -123,16 +109,9 @@ class MobileBatchBuffer {
           continue;
         }
         if (metadata['recording_session_id'] != recordingSessionId) continue;
-        if (ownerUid != null &&
-            ownerUid.isNotEmpty &&
-            metadata['owner_uid'] != ownerUid)
-          continue;
+        if (ownerUid != null && ownerUid.isNotEmpty && metadata['owner_uid'] != ownerUid) continue;
         final start = metadata['timer_start'] as int;
-        if (throughSeconds == null ||
-            start <= 0 ||
-            start <= throughSeconds ~/ 1000 ||
-            start > nowSeconds)
-          count++;
+        if (throughSeconds == null || start <= 0 || start <= throughSeconds ~/ 1000 || start > nowSeconds) count++;
       } on FileSystemException {
         count++;
       } on FormatException {
@@ -169,12 +148,8 @@ class MobileBatchBuffer {
       // Overlapping re-scans: only the newest listing may land, or an older one that
       // finishes last would restore counts the uploader has since freed.
       final scan = ++_rescanGeneration;
-      final usage = await offUiIsolate(
-        () => _retainedBatchAudioUsage(path),
-        size: 1,
-        threshold: 0,
-        debugName: 'mobile_batch_buffer_usage',
-      );
+      final usage = await offUiIsolate(() => _retainedBatchAudioUsage(path),
+          size: 1, threshold: 0, debugName: 'mobile_batch_buffer_usage');
       if (_usageVersion == version && scan == _rescanGeneration) {
         _files = usage.files;
         _bytes = usage.bytes;
@@ -241,9 +216,7 @@ class MobileBatchBuffer {
     final enforceBudget = !preserveAccountChangeFrames || _pendingRescans == 0;
     bool fileLimitReached() => _files >= _fileLimit;
     if (enforceBudget) {
-      bool overBudget() =>
-          (_writer == null && fileLimitReached()) ||
-          _bytes + payload.length + 4 > maxBytes;
+      bool overBudget() => (_writer == null && fileLimitReached()) || _bytes + payload.length + 4 > maxBytes;
       _refreshIfRefused(overBudget);
       if (overBudget()) return false;
     }
@@ -267,8 +240,7 @@ class MobileBatchBuffer {
         }
         final token = const Uuid().v4().replaceAll('-', '');
         final start = now.microsecondsSinceEpoch / 1000000;
-        final name =
-            'audio_omimobilebatch${token}_${codec}_16000_1_fs${codec.getFrameSize()}_$start.bin';
+        final name = 'audio_omimobilebatch${token}_${codec}_16000_1_fs${codec.getFrameSize()}_$start.bin';
         final wal = Wal(
           timerStart: start.floor(),
           seconds: 0,
@@ -313,9 +285,7 @@ class MobileBatchBuffer {
           wal.liveOrdinalEnd = ordinal + 1;
           wal.batchLiveSession = liveContext.sessionId;
           wal.liveDeviceId = liveContext.deviceId;
-        } else if (ordinal != null &&
-            wal.liveOrdinalEnd == ordinal &&
-            wal.batchLiveSession == liveContext.sessionId) {
+        } else if (ordinal != null && wal.liveOrdinalEnd == ordinal && wal.batchLiveSession == liveContext.sessionId) {
           wal.liveOrdinalEnd = ordinal + 1;
         } else {
           // Do not bridge a missing, reordered or fragmented packet.
@@ -337,9 +307,7 @@ class MobileBatchBuffer {
       // The journal retains any complete writes for startup recovery.
       try {
         _writer?.closeSync();
-      } on FileSystemException {
-        /* journal retains bytes */
-      }
+      } on FileSystemException {/* journal retains bytes */}
       _writer = null;
       _wal = null;
       return accepted;
@@ -355,18 +323,14 @@ class MobileBatchBuffer {
     final snapshot = _wal!.toJson();
     final audio = File('${directory.path}/${_wal!.filePath}');
     final prefixBytes = _wal!.storageTotalBytes;
-    _pending = _pending
-        .then((_) async {
-          final tmp = File('${journal.path}.tmp');
-          snapshot['file_sha256'] =
-              (await sha256.bind(audio.openRead(0, prefixBytes)).first)
-                  .toString();
-          await tmp.writeAsString(jsonEncode(snapshot), flush: true);
-          await tmp.rename(journal.path);
-        })
-        .catchError((Object _) {
-          failed = true;
-        });
+    _pending = _pending.then((_) async {
+      final tmp = File('${journal.path}.tmp');
+      snapshot['file_sha256'] = (await sha256.bind(audio.openRead(0, prefixBytes)).first).toString();
+      await tmp.writeAsString(jsonEncode(snapshot), flush: true);
+      await tmp.rename(journal.path);
+    }).catchError((Object _) {
+      failed = true;
+    });
   }
 
   final _pendingSeals = <Wal>[];
@@ -374,8 +338,7 @@ class MobileBatchBuffer {
   Iterable<Wal> get pendingSeals => _pendingSeals;
 
   Wal? closingWal(String? recordingId) {
-    final candidate =
-        _wal ?? (_pendingSeals.isEmpty ? null : _pendingSeals.last);
+    final candidate = _wal ?? (_pendingSeals.isEmpty ? null : _pendingSeals.last);
     return candidate?.recordingSessionId == recordingId ? candidate : null;
   }
 
@@ -390,9 +353,7 @@ class MobileBatchBuffer {
       failed = true;
       try {
         writer.closeSync();
-      } on FileSystemException {
-        /* journal retains bytes */
-      }
+      } on FileSystemException {/* journal retains bytes */}
       _writer = null;
       _wal = null;
       _journal = null;
@@ -405,38 +366,29 @@ class MobileBatchBuffer {
     _pendingSeals.add(wal);
     onSealed?.call(wal);
     var published = false;
-    _pending = _pending
-        .then((_) async {
-          wal.fileSha256 =
-              (await sha256
-                      .bind(
-                        File('${directory.path}/${wal.filePath}').openRead(),
-                      )
-                      .first)
-                  .toString();
-          if (wal.mobileBatchHold != null) {
-            try {
-              final tmp = File('${journal.path}.tmp');
-              await tmp.writeAsString(jsonEncode(wal.toJson()), flush: true);
-              await tmp.rename(journal.path);
-            } on FileSystemException {
-              // The existing journal still protects the audio. The index can
-              // carry the hold stamp even if this optional checkpoint failed.
-            }
-          }
-          await publish(wal);
-          published = true;
-          // publish persists the shared WAL index before removing the journal.
-          if (await journal.exists()) await journal.delete();
-        })
-        .catchError((Object _) {
-          // Keep journal + bytes for recovery, and return to the live path.
-          failed = true;
-          if (!published) onPublishFailed?.call(wal);
-        })
-        .whenComplete(() {
-          _pendingSeals.removeAt(0);
-        });
+    _pending = _pending.then((_) async {
+      wal.fileSha256 = (await sha256.bind(File('${directory.path}/${wal.filePath}').openRead()).first).toString();
+      if (wal.mobileBatchHold != null) {
+        try {
+          final tmp = File('${journal.path}.tmp');
+          await tmp.writeAsString(jsonEncode(wal.toJson()), flush: true);
+          await tmp.rename(journal.path);
+        } on FileSystemException {
+          // The existing journal still protects the audio. The index can
+          // carry the hold stamp even if this optional checkpoint failed.
+        }
+      }
+      await publish(wal);
+      published = true;
+      // publish persists the shared WAL index before removing the journal.
+      if (await journal.exists()) await journal.delete();
+    }).catchError((Object _) {
+      // Keep journal + bytes for recovery, and return to the live path.
+      failed = true;
+      if (!published) onPublishFailed?.call(wal);
+    }).whenComplete(() {
+      _pendingSeals.removeAt(0);
+    });
   }
 
   Future<void> close() async {
@@ -449,20 +401,14 @@ class MobileBatchBuffer {
 
   // Torn originals are kept for recovery/export and share the same budget.
   static bool _isRetainedBatchAudio(String path) =>
-      _isBatchAudio(path) ||
-      (path.endsWith('.torn') &&
-          _isBatchAudio(path.substring(0, path.length - 5)));
+      _isBatchAudio(path) || (path.endsWith('.torn') && _isBatchAudio(path.substring(0, path.length - 5)));
 
   static bool _isBatchAudio(String path) =>
-      p.basename(path).startsWith('audio_omimobilebatch') &&
-      path.endsWith('.bin');
+      path.endsWith('.bin') && path.startsWith('audio_omimobilebatch', path.lastIndexOf('/') + 1);
 
   /// Recover only unindexed journals. Never resurrect a completed/indexed WAL
   /// or cross ownership: the existing loader subsequently partitions by uid.
-  static Future<List<Wal>> recover(
-    Directory directory,
-    List<Wal> indexed,
-  ) async {
+  static Future<List<Wal>> recover(Directory directory, List<Wal> indexed) async {
     final result = List<Wal>.of(indexed);
     if (!await directory.exists()) return result;
     final known = indexed.map((wal) => wal.filePath?.split('/').last).toSet();
@@ -479,11 +425,7 @@ class MobileBatchBuffer {
         }
         final wal = Wal.fromJson(metadata);
         final name = wal.filePath;
-        if (name == null ||
-            name.contains('/') ||
-            !_isBatchAudio(name) ||
-            !wal.codec.isOpusSupported())
-          continue;
+        if (name == null || name.contains('/') || !_isBatchAudio(name) || !wal.codec.isOpusSupported()) continue;
         if (known.contains(name)) continue;
         final audio = File('${directory.path}/$name');
         if (!await audio.exists()) continue;
@@ -495,10 +437,7 @@ class MobileBatchBuffer {
         var offset = 0, frames = 0;
         while (offset + 4 <= bytes.length) {
           final length = header.getUint32(offset, Endian.little);
-          if (length == 0 ||
-              length > 1275 ||
-              offset + 4 + length > bytes.length)
-            break;
+          if (length == 0 || length > 1275 || offset + 4 + length > bytes.length) break;
           offset += 4 + length;
           frames++;
           if (frames == claimedFrames) claimedPrefixBytes = offset;
@@ -516,8 +455,7 @@ class MobileBatchBuffer {
         if (!batchRingProofEnabled ||
             wal.fileSha256 == null ||
             claimedBytes > bytes.length ||
-            sha256.convert(bytes.sublist(0, claimedBytes)).toString() !=
-                wal.fileSha256 ||
+            sha256.convert(bytes.sublist(0, claimedBytes)).toString() != wal.fileSha256 ||
             wal.batchLiveSession == null ||
             wal.liveOrdinalStart == null ||
             wal.liveOrdinalEnd == null ||

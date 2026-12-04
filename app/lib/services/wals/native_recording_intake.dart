@@ -78,7 +78,7 @@ class NativeRecordingIntake {
     final files = <String, File>{};
     await for (final entry in dir.list()) {
       if (entry is! File) continue;
-      final name = path.basename(entry.path);
+      final name = entry.path.split('/').last;
       if (name.startsWith('audio_omibatch') && name.endsWith('.bin')) files[name] = entry;
     }
     // A missing local file with a queued job still belongs to the shared poller.

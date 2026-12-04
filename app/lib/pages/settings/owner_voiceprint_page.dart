@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/local_backend/owner_voiceprint.dart';
 import 'package:omi/pages/onboarding/local/owner_voiceprint_step.dart';
-import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
@@ -35,7 +34,6 @@ class _OwnerVoiceprintPageState extends State<OwnerVoiceprintPage> {
   Future<void> _delete() async {
     await deleteOwnerVoiceprint();
     SharedPreferencesUtil().ownerVoiceprintRecorded = false;
-    await WakeWordListener.instance.refresh();
     if (mounted) setState(() => _profile = null);
   }
 
@@ -47,12 +45,10 @@ class _OwnerVoiceprintPageState extends State<OwnerVoiceprintPage> {
         appBar: AppBar(leading: const OmiBackButton(), title: Text(l10n.voiceprintSettingsTitle)),
         body: OwnerVoiceprintStep(
           onDone: () async {
-            await WakeWordListener.instance.refresh();
             if (mounted) setState(() => _redo = false);
             await _load();
           },
           onSkip: () async {
-            await WakeWordListener.instance.refresh();
             if (mounted) setState(() => _redo = false);
           },
         ),

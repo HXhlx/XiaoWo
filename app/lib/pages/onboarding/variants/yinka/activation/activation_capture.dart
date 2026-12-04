@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 import 'dart:io' show File;
 import 'dart:typed_data';
 
@@ -7,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import 'package:provider/provider.dart';
 
@@ -100,7 +98,6 @@ class PipelineActivationCapture implements ActivationCapture {
   final ValueNotifier<double> _level = ValueNotifier(0);
   int _startIndex = 0;
   bool _device = false;
-  bool _phoneStarted = false;
   bool _listening = false;
 
   /// Set by [cancel]. [start] checks it after each wait, so a Skip while it is still starting does
@@ -121,7 +118,6 @@ class PipelineActivationCapture implements ActivationCapture {
   /// Words the reader must have said for the audio to be worth a voiceprint: silence, a TV or
   /// someone else talking makes few or no words of the reader's own.
   static const _minVoiceWords = 10;
-  static const _maxVoiceSeconds = 170;
 
   @override
   bool get usesDevice => _device;
@@ -136,20 +132,6 @@ class PipelineActivationCapture implements ActivationCapture {
   void _meter(double target) {
     final next = _level.value * 0.6 + target.clamp(0.0, 1.0) * 0.4;
     if ((next - _level.value).abs() > 0.01) _level.value = next;
-  }
-
-  /// Loudness of 16-bit little-endian PCM: speech sits roughly between 500 and 6000 RMS.
-  static double _pcmLevel(List<int> pcm) {
-    var sum = 0.0;
-    var n = 0;
-    for (var i = 0; i + 1 < pcm.length; i += 2) {
-      var v = pcm[i] | (pcm[i + 1] << 8);
-      if (v >= 0x8000) v -= 0x10000;
-      sum += v * v;
-      n++;
-    }
-    if (n == 0) return 0;
-    return ((math.sqrt(sum / n) - 300) / 4000).clamp(0.0, 1.0);
   }
 
   /// The pendant's packets are compressed: louder speech makes bigger packets, silence small ones.
@@ -182,22 +164,9 @@ class PipelineActivationCapture implements ActivationCapture {
         // Close that first, so the dictation is a conversation of its own.
         if (_capture.segments.isNotEmpty) await _capture.forceProcessingCurrentConversation();
       } else {
-        if (!await Permission.microphone.isGranted) return ActivationStart.needsMicrophone;
-        if (_cancelled) return ActivationStart.failed;
-        _phoneStarted = true;
-        final keepVoice = !SharedPreferencesUtil().hasSpeakerProfile;
-        _capture.phoneMicAudioTap = (pcm) {
-          _meter(_pcmLevel(pcm));
-          if (keepVoice && _voice.length < _maxVoiceSeconds * _bytesPerSecond) _voice.add(pcm);
-        };
-        await _capture.streamRecording();
-        // Skipped while the microphone was starting: cancel()'s stop may have run before it was on,
-        // so stop it again now that it is.
-        if (_cancelled) {
-          _phoneStarted = true;
-          await _stopPhone();
-          return ActivationStart.failed;
-        }
+        // Conversations are captured only by a wearable (SCA-4440): with no Omi streaming there is
+        // nothing to listen through.
+        return ActivationStart.failed;
       }
       if (_cancelled) return ActivationStart.failed;
       _capture.suppressShortCaptureNotice = true;
@@ -240,7 +209,6 @@ class PipelineActivationCapture implements ActivationCapture {
   void _stopListening() {
     _listening = false;
     _capture.removeListener(_onCapture);
-    _capture.phoneMicAudioTap = null;
     _capture.deviceAudioTap = null;
     _capture.suppressShortCaptureNotice = false;
     _level.value = 0;
@@ -296,11 +264,6 @@ class PipelineActivationCapture implements ActivationCapture {
 
     _conversations.addListener(watch);
     try {
-      if (_phoneStarted) {
-        // If an Omi is connected but was not streaming, give it back the recording.
-        await _capture.stopStreamRecording(resumeHandedOffPendant: expectDevice);
-        _phoneStarted = false;
-      }
       unawaited(_enrollVoice(_voice.takeBytes(), transcript));
       // Ends the conversation now instead of after the usual silence, and adds it to Home.
       await _capture.forceProcessingCurrentConversation();
@@ -332,15 +295,6 @@ class PipelineActivationCapture implements ActivationCapture {
     _cancelled = true;
     _stopListening();
     _voice.clear();
-    await _stopPhone();
-  }
-
-  Future<void> _stopPhone() async {
-    if (!_phoneStarted) return;
-    _phoneStarted = false;
-    try {
-      await _capture.stopStreamRecording(resumeHandedOffPendant: expectDevice);
-    } catch (_) {}
   }
 }
 

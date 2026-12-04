@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 
 import 'package:omi/backend/http/api/provider_settings.dart';
 import 'package:omi/local_backend/on_device_models.dart' as models;
-import 'package:omi/services/wake/wake_word_listener.dart';
 
 /// Channels that must have their model on disk before the current routes can
 /// run, minus the models already present. Voiceprint and wake models are added
@@ -76,6 +75,5 @@ class ModelBootstrap {
       );
       await api.reportModelDownloaded(id, bytes);
     }
-    await WakeWordListener.instance.refresh();
   }
 }

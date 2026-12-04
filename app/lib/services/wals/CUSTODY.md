@@ -63,18 +63,22 @@ provider's scan: keeping that dependency would strand overflow once Home becomes
    delete: `LocalWalSyncImpl.discardRecording` (`wal_discard.dart`) drops the live tail and the
    WALs of that one recording session, never another recording's. A WAL of it that is uploading
    is not interrupted; it is never picked for upload again and is deleted once that upload settles.
-   The `custody_capture_committed_release` rollout was retired at its default-off behavior, so the
-   live transcript heuristic remains authoritative. Exact server `capture_committed` source-frame
-   receipts are still journaled durably per owner for shadow comparison, but never release audio.
-   Live Custom STT uses HTTP transcript submission instead of frame receipts: only a confirmation
-   carrying the captured session mode may use saved transcript coverage for its stamped phone safety
-   copies. Current preferences never supply this authority. Partial/interrupted, held, on-device and
-   unlinked copies remain recoverable, and the transfer coordinator still honors the upload choice.
-   Receipt ranges are journaled durably per owner even in shadow; comparisons emit
-   `event=refactor_shadow lane=L5 check=custody_release outcome=agree|disagree`. The union must cover
-   the entire WAL in its capture root, mono channel, clock epoch and (when supplied) recording session.
-   Gaps, foreign owners, missing ordinals and in-flight/manual/on-device WALs never release.
-   A release marks server-confirmed synced retention; only the existing retention policy deletes bytes.
+   With PostHog `custody_durable_audio_release` explicitly true, the phone releases an Omi
+   safety WAL into synced retention after writer-proved original and manifest receipts cover
+   every source ordinal and the independent per-frame digest audit matches the local bytes.
+   `audio_custody` supplies independent proof. A `capture_committed` range contributes only
+   where explicitly bound to committed original-audio evidence. Legacy transcript-only
+   receipts remain readable. The socket owner, device capture root, mono channel, clock epoch
+   and supplied recording session must match. A server recording rollover can retain the
+   phone session only through an explicit client-session binding on the writer receipt.
+   Custom STT sockets do not negotiate receipt release. Gaps, conflicts and unknown mappings keep
+   the repair path open. Receipt ranges are journaled durably per owner in shadow and serve.
+   In-flight, manual and on-device WALs are excluded. The WAL index must persist synced
+   retention successfully. Only the existing retention policy deletes bytes. The existing
+   saved-transcript confirmation for a captured Live Custom STT session continues to honor
+   the user's upload choice. Unknown/false keeps the existing confirmation behavior.
+   `WAL Custody Audit` records aggregate per-frame audit agreement, disagreement, unknown
+   proof and persisted receipt releases by build.
 3. **Owner before anything.** A WAL's `ownerUid` is set before it is listed, played, uploaded or
    deleted. Watch copies take the owner from their iPhone receipt. Other native files take the
    signed-in uid at intake, the same as every other producer. Once registered, the ledger
@@ -116,9 +120,108 @@ Native batch directory and WAL documents directory must match. A mismatch (for e
 absolute path after an iOS update moves the app container) emits `Native Custody Observed /
 directory_mismatch`, repoints `batchAudioDir` at the documents directory, and scans there.
 
-Chunked on-device transcript exports remain in the tree as retained code, but the
-`clients_from_segments_chunks` rollout was retired at its default-off behavior. Production uses the
-legacy single-request path and rejects any previously prepared continuation input without uploading.
+On-device transcript exports send one from-segments request of at most 500 segments; a longer
+transcript keeps its audio and is not uploaded. The chunked continuation export (flag
+`clients_from_segments_chunks`, never served) is retired. A WAL that still carries its prepared
+snapshot (`on_device_prepared_upload`) is rejected once with `continuation_disabled`: the snapshot is
+dropped, the audio file stays, and no speech model or upload runs. Guard:
+`unit/on_device_runner_test.dart` prepared-snapshot test.
+
+## Synced retention policy (new installs)
+
+Confirmed audio stays on the phone after release so recent conversations play locally. Which
+retention applies (ruling David 2026-11-29):
+
+- **"Always"** (`unlimitedLocalStorageEnabled`): nothing confirmed is deleted automatically, under
+  either policy.
+- **New installs** (`localAudioRetention == recent`, set on the first launch of a not-yet-onboarded
+  install): `LocalAudioRetention` deletes confirmed audio (`synced`, `syncedAt > 0`) once its
+  recording ended more than 7 days ago and it was confirmed more than 24 hours ago. Then the oldest
+  go until retained audio fits 2 GB, and below 2 GB free the oldest go until 2.5 GB is free. A
+  PostHog payload `local_audio_retention` (`days` 1–30, `cap_mb` 256–10240) tunes it.
+- **Upgraded installs** keep the legacy Auto-Remove sweep (`autoRemoveSyncedCopiesDays` after
+  `syncedAt`), unchanged except below.
+- **Kill switch** `local_audio_retention_v2_off` (only `true`) puts new installs back on the 30-day
+  sweep after confirmation. The payload's `low_disk: false` turns off low-disk eviction. Values are
+  clamped, and anything malformed keeps the defaults.
+- **Cost.** Retention runs after the ready gate, never before it. Sizes come from the index
+  (`storageTotalBytes`, else the codec rate). A file is statted only when the cap or low disk is in
+  play, and then only for rows the age rule keeps. Deletes run in one batch: one reference census,
+  concurrent batches of 32 with a yield between them, one list rebuild and one index save. 20k rows
+  take a few seconds of file I/O (`local_audio_retention_test`).
+- **Playback copies** age out after 7 days under every policy, "Always" and the kill switch
+  included. A copy whose file is missing is dropped at the next sweep.
+
+Under every policy, retention never deletes:
+- custody (waiting, uploading, failed, refused, `syncedAt == 0`);
+- Transcribe Later holds;
+- on-device pending audio;
+- files the player has leased (`leasePlayback`);
+- the audio of an on-device result (`onDeviceConversation`). Its only copy is on the phone,
+  because from-segments uploads text only.
+
+Deletion still goes through `_deleteWal`. Guard: `test/unit/local_audio_retention_test.dart`.
+
+## Pendant playback copies
+
+Ruling David 2026-11-29 amends rule 2. On installs with the 7-day policy, live pendant frames the
+socket delivered are no longer dropped at once. `pendant_playback_copy.dart` appends them to rolling
+5-minute files in the app cache (`omi_playback/`, outside Documents), indexed as `playbackCopy`
+rows (`synced`, `syncedAt == 0`, id `playback_<device>_<start>`).
+
+A copy is never custody:
+- it is never uploaded, stamped into a conversation (`_canStampConversationWal`,
+  `stampConversationId`), judged for transcript repair (`_captureCommitEligible`) or counted as
+  pending;
+- the orphan census never sees it.
+
+Retention deletes copies by recording age, the cap and low disk, before any confirmed audio.
+Sign-out deletes them, and account purge removes them with the account. An OS-cleared file is a
+missing file: playback falls back to the server and retention drops the row.
+
+INV-CAP-1: the writer runs after acceptance and delivery, off the capture queue. A disk or write
+failure drops the copy, never a frame. It never takes an admission reservation and never sets
+`_pendantBlockedByStorage`. A new file needs the 512 MiB custody reserve plus 1.5 GiB free.
+
+No copies are made while frames are already kept: "Always", local STT and on-device routes, or
+phone-only sessions. Phone mic and Watch already keep live safety copies.
+
+Kill switch: PostHog `pendant_playback_copy_off` (only `true` stops new copies).
+Guard: `test/unit/pendant_playback_copy_test.dart`.
+
+## Local playback (reader only)
+
+The conversation player plays the phone's own recordings when they hold a whole conversation
+(`lib/services/playback/`, ruling David 2026-11-29). It is a reader: it never uploads, stamps,
+releases or deletes a WAL, and it reads only rows whose `ownerUid` is the signed-in account
+(invariant 3). Files are matched by the conversation's snapshot stamp (`conversationId`, or the
+on-device result id), otherwise by a trusted capture clock (never an estimated `clockRun`, never a
+row stamped to another conversation), one device per conversation. Spans are built exactly as the
+server's playback artifact builds them, so transcript taps and follow use the same mapping. Each
+file is clipped to the conversation, and a head overlapping the previous file is trimmed, so audio
+never plays twice.
+
+Drift guard: local audio must be within 2% of the server's `capturedDuration` when one exists.
+Without one, it must start and end within 2 s of the conversation. Partial coverage, drift or a
+missing file plays from the server. Audio only this phone held, with a file gone, shows "Audio
+unavailable". Decoded WAVs are temporary and deleted with the
+player. Kill switch: PostHog `local_conversation_playback_off` (only `true` disables).
+Guard: `test/unit/local_conversation_audio_test.dart`, `test/widgets/conversation_local_playback_test.dart`.
+
+## Exclusive live conversation cuts
+
+A conversation close uses `finalizeAndSnapshotSession` followed by `stampConversationSnapshot`,
+not a later time-range scan. Admission synchronously seals the current frame buffer and reserves
+eligible WAL object identities before queued disk I/O. Reserved memory rows cannot extend with
+subsequent ingress, and unresolved earlier cuts cannot be claimed by a later conversation. Tokens
+are bound to one ledger, owner and account generation; reconstructed rows or another ledger do
+not inherit their authority. Generic lifecycle/checkpoint finalization remains separate.
+
+A stamp establishes lineage, not transcript coverage. Existing coverage/receipt confirmation and
+retention rules still decide whether a copy leaves Pending. Uncertain Process Now results remain
+unlinked and recoverable. `unit/conversation_wal_snapshot_test.dart` covers queue barriers,
+post-cut ingress, same-second cuts, owner changes and durable source coordinates; the capture
+architecture documents the per-conversation close lifecycle.
 
 ## Server contract used
 
