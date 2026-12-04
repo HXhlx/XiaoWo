@@ -129,9 +129,10 @@ class LocalDb {
       embedding BLOB
     );
     -- Whole-capture audio `/v4/listen` keeps while a live conversation runs,
-    -- so finalize can diarize it (speaker labels). Scratch storage: rows are
-    -- deleted at finalize, at boot for stale captures, and on conversation
-    -- delete — never part of a conversation's wire shape.
+    -- so finalize can diarize it (speaker labels) and playback can serve it
+    -- (conversation wire audio_files/conversation_audio + the
+    -- v1/sync/audio/{id}/urls artifact). Rows stay for the 30-day retention;
+    -- only a conversation delete or the age sweep removes them.
     CREATE TABLE IF NOT EXISTS conversation_audio (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       conversation_id TEXT,
@@ -143,6 +144,11 @@ class LocalDb {
 
   Future<void> migrate() async {
     _db.execute(_schema);
+    // `apps.card` holds the full app JSON for rows the user registered (an
+    // MCP server, a marketplace entry) instead of the seeded name/description
+    // pair. Added after the table shipped, so existing stores need the ALTER.
+    final cols = _db.select('PRAGMA table_info(apps)').map((r) => r['name'] as String).toSet();
+    if (!cols.contains('card')) _db.execute('ALTER TABLE apps ADD COLUMN card TEXT');
   }
 
   void close() => _db.close();

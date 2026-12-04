@@ -11,6 +11,10 @@ class ConversationStore {
 
   final LocalDb _db;
 
+  /// App card catalog, seeded by `Api` at startup. Drives the wire
+  /// `suggested_summarization_apps` list and the pipeline's app runs.
+  List<Map<String, dynamic>> appCatalog = const [];
+
   void upsert(Conversation c) {
     _db.db.execute(
       'INSERT INTO conversations (id, started_at, finished_at, status, source, '
@@ -37,10 +41,7 @@ class ConversationStore {
   }
 
   void replaceSegments(String conversationId, List<TranscriptSegment> segs) {
-    _db.db.execute(
-      'DELETE FROM transcript_segments WHERE conversation_id = ?',
-      [conversationId],
-    );
+    _db.db.execute('DELETE FROM transcript_segments WHERE conversation_id = ?', [conversationId]);
     for (final s in segs) {
       _db.db.execute(
         'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker) '
@@ -54,16 +55,12 @@ class ConversationStore {
   /// list aligned with [segments] (start order). Shorter lists label the
   /// leading segments only; no schema change — the column already exists.
   void applySpeakerLabels(String conversationId, List<String> speakers) {
-    final rows = _db.db.select(
-      'SELECT id FROM transcript_segments WHERE conversation_id = ? ORDER BY start ASC',
-      [conversationId],
-    );
+    final rows = _db.db.select('SELECT id FROM transcript_segments WHERE conversation_id = ? ORDER BY start ASC', [
+      conversationId,
+    ]);
     final n = rows.length < speakers.length ? rows.length : speakers.length;
     for (var i = 0; i < n; i++) {
-      _db.db.execute(
-        'UPDATE transcript_segments SET speaker = ? WHERE id = ?',
-        [speakers[i], rows[i]['id']],
-      );
+      _db.db.execute('UPDATE transcript_segments SET speaker = ? WHERE id = ?', [speakers[i], rows[i]['id']]);
     }
   }
 
@@ -74,13 +71,15 @@ class ConversationStore {
       [conversationId],
     );
     return rows
-        .map((r) => TranscriptSegment(
-              text: r['text'] as String,
-              isUser: _isUserSpeaker(r['speaker'] as String?),
-              start: (r['start'] as num).toDouble(),
-              end: (r['end'] as num).toDouble(),
-              speaker: r['speaker'] as String? ?? 'SPEAKER_00',
-            ))
+        .map(
+          (r) => TranscriptSegment(
+            text: r['text'] as String,
+            isUser: _isUserSpeaker(r['speaker'] as String?),
+            start: (r['start'] as num).toDouble(),
+            end: (r['end'] as num).toDouble(),
+            speaker: r['speaker'] as String? ?? 'SPEAKER_00',
+          ),
+        )
         .toList();
   }
 
@@ -92,12 +91,18 @@ class ConversationStore {
     final rows = _db.db.select('SELECT * FROM conversations WHERE id = ?', [id]);
     if (rows.isEmpty) return null;
     final r = rows.first;
+    final startedAt = DateTime.parse(r['started_at'] as String);
+    final audioWire = conversationAudioWire(id, startedAt);
+    final structuredRaw = r['structured'] as String?;
+    Map<String, dynamic>? structured;
+    if (structuredRaw != null && structuredRaw.isNotEmpty) {
+      final decoded = jsonDecode(structuredRaw);
+      if (decoded is Map<String, dynamic>) structured = decoded;
+    }
     return Conversation(
       id: r['id'] as String,
-      startedAt: DateTime.parse(r['started_at'] as String),
-      finishedAt: r['finished_at'] == null
-          ? null
-          : DateTime.parse(r['finished_at'] as String),
+      startedAt: startedAt,
+      finishedAt: r['finished_at'] == null ? null : DateTime.parse(r['finished_at'] as String),
       status: r['status'] as String? ?? 'processing',
       source: r['source'] as String? ?? 'desktop',
       language: r['language'] as String? ?? 'zh',
@@ -106,21 +111,43 @@ class ConversationStore {
       discarded: (r['discarded'] as int? ?? 0) == 1,
       transcript: segments(id),
       photos: photosOf(id),
+      audioFile: audioWire?.audioFile,
+      conversationAudio: audioWire?.conversationAudio,
+      structured: structured,
+      appResults: _appResultsFrom(structured),
+      suggestedSummarizationApps: _suggestedSummarizationApps(),
     );
   }
 
+  /// The `structured.apps_results` entries projected onto the wire field.
+  /// Null (no key) keeps the current empty-list default.
+  static List<Map<String, dynamic>>? _appResultsFrom(Map<String, dynamic>? structured) {
+    final raw = structured?['apps_results'];
+    if (raw is! List) return null;
+    return [
+      for (final item in raw)
+        if (item is Map) Map<String, dynamic>.from(item),
+    ];
+  }
+
+  /// Ids of catalog apps that process a conversation — the apps the detail
+  /// page offers to re-run. Empty when the catalog is unseeded.
+  List<String> _suggestedSummarizationApps() => [
+    for (final a in appCatalog)
+      if (a['capabilities'] is List && (a['capabilities'] as List).contains('conversation_processing'))
+        a['id'] as String,
+  ];
+
   List<Conversation> list({int limit = 50, int offset = 0}) {
-    final rows = _db.db.select(
-      'SELECT * FROM conversations ORDER BY started_at DESC LIMIT ? OFFSET ?',
-      [limit, offset],
-    );
+    final rows = _db.db.select('SELECT * FROM conversations ORDER BY started_at DESC LIMIT ? OFFSET ?', [
+      limit,
+      offset,
+    ]);
     return rows.map((r) {
       final c = Conversation(
         id: r['id'] as String,
         startedAt: DateTime.parse(r['started_at'] as String),
-        finishedAt: r['finished_at'] == null
-            ? null
-            : DateTime.parse(r['finished_at'] as String),
+        finishedAt: r['finished_at'] == null ? null : DateTime.parse(r['finished_at'] as String),
         status: r['status'] as String? ?? 'processing',
         source: r['source'] as String? ?? 'desktop',
         language: r['language'] as String? ?? 'zh',
@@ -192,17 +219,19 @@ class ConversationStore {
 
   /// The whole capture stored for [conversationId], or null when no audio
   /// was kept (diarization off, desktop `from-segments`, already expired).
+  /// The sample rate is the first row's — the capture's primary rate, so the
+  /// WAV header and the spans math agree (a mid-capture rate change would
+  /// already produce a broken concatenation).
   ({Uint8List pcm, int sampleRate})? conversationAudio(String conversationId) {
     final rows = _db.db.select(
       'SELECT pcm, sample_rate FROM conversation_audio WHERE conversation_id = ? ORDER BY id ASC',
       [conversationId],
     );
     if (rows.isEmpty) return null;
+    final sampleRate = rows.first['sample_rate'] as int? ?? 16000;
     final builder = BytesBuilder(copy: false);
-    var sampleRate = 16000;
     for (final r in rows) {
       builder.add(r['pcm'] as Uint8List);
-      sampleRate = r['sample_rate'] as int? ?? sampleRate;
     }
     return (pcm: builder.takeBytes(), sampleRate: sampleRate);
   }
@@ -211,16 +240,62 @@ class ConversationStore {
   /// landed under the server-minted placeholder.
   void rekeyConversationAudio(String from, String to) {
     if (from == to) return;
-    _db.db.execute(
-      'UPDATE conversation_audio SET conversation_id = ? WHERE conversation_id = ?',
-      [to, from],
+    _db.db.execute('UPDATE conversation_audio SET conversation_id = ? WHERE conversation_id = ?', [to, from]);
+  }
+
+  /// Moves live-streamed segments the same way [rekeyConversationAudio] moves
+  /// the kept audio when the real client id arrives late.
+  void rekeySegments(String from, String to) {
+    if (from == to) return;
+    _db.db.execute('UPDATE transcript_segments SET conversation_id = ? WHERE conversation_id = ?', [to, from]);
+  }
+
+  /// Appends streamed segments without clearing prior ones — the continuation
+  /// shape `from-segments` uses for chunked uploads under a stable id.
+  void appendSegments(String conversationId, List<TranscriptSegment> segs) {
+    for (final s in segs) {
+      _db.db.execute(
+        'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker) VALUES (?, ?, ?, ?, ?)',
+        [conversationId, s.text, s.start, s.end, s.speaker],
+      );
+    }
+  }
+
+  /// The newest kept-audio conversation that has no conversations row yet —
+  /// the local notion of "the in-progress conversation". Null when nothing is
+  /// waiting to be processed.
+  String? latestKeptAudioConversationId() {
+    final rows = _db.db.select(
+      'SELECT conversation_id FROM conversation_audio '
+      'WHERE conversation_id NOT IN (SELECT id FROM conversations) '
+      'ORDER BY created_at DESC, id DESC LIMIT 1',
+    );
+    return rows.isEmpty ? null : rows.first['conversation_id'] as String;
+  }
+
+  /// Mints the conversations row for a kept capture so its audio and streamed
+  /// segments become a readable conversation. `started_at` backs off from the
+  /// first row's arrival by that row's length (the capture's start).
+  void mintKeptConversation(String id) {
+    final rows = conversationAudioRows(id);
+    if (rows.isEmpty) return;
+    final first = rows.first;
+    final seconds = first.bytes / (first.sampleRate * 2);
+    final startedAt = first.createdAt.subtract(Duration(milliseconds: (seconds * 1000).round()));
+    upsert(
+      Conversation(
+        id: id,
+        startedAt: startedAt,
+        finishedAt: rows.last.createdAt,
+        status: 'completed',
+        source: 'phone',
+        transcript: segments(id),
+      ),
     );
   }
 
-  void clearConversationAudio(String conversationId) => _db.db.execute(
-        'DELETE FROM conversation_audio WHERE conversation_id = ?',
-        [conversationId],
-      );
+  void clearConversationAudio(String conversationId) =>
+      _db.db.execute('DELETE FROM conversation_audio WHERE conversation_id = ?', [conversationId]);
 
   /// Drops kept audio past the retention age. Returns the number of rows
   /// removed.
@@ -228,6 +303,76 @@ class ConversationStore {
     final cutoff = DateTime.now().subtract(maxAge).toIso8601String();
     _db.db.execute('DELETE FROM conversation_audio WHERE created_at < ?', [cutoff]);
     return _db.db.updatedRows;
+  }
+
+  /// Whether any kept-audio row exists for [conversationId] — a flag check
+  /// that never loads the PCM.
+  bool hasConversationAudio(String conversationId) =>
+      _db.db.select('SELECT 1 FROM conversation_audio WHERE conversation_id = ? LIMIT 1', [conversationId]).isNotEmpty;
+
+  /// Per-row kept-audio layout (byte count, sample rate, arrival time), in
+  /// `id` order. Rows partition the kept capture: concatenated bytes are the
+  /// playback artifact, and each row's `created_at` is the wall-clock moment
+  /// its bytes ended, anchoring that row on the conversation's timeline.
+  List<({int bytes, int sampleRate, DateTime createdAt})> conversationAudioRows(String conversationId) => [
+    for (final r in _db.db.select(
+      'SELECT pcm, sample_rate, created_at FROM conversation_audio '
+      'WHERE conversation_id = ? ORDER BY id ASC',
+      [conversationId],
+    ))
+      (
+        bytes: (r['pcm'] as Uint8List).length,
+        sampleRate: r['sample_rate'] as int? ?? 16000,
+        createdAt: DateTime.parse(r['created_at'] as String),
+      ),
+  ];
+
+  /// Playback wiring for a kept capture, in the remote wire shapes the app
+  /// already consumes: one `audio_files` entry (so `hasAudio()` turns the
+  /// player on) and a `conversation_audio` spans stamp mapping wall-clock
+  /// seconds to byte offsets in the concatenated PCM. Null when nothing was
+  /// kept. A row's wall anchor is `created_at - len`, which corrects the
+  /// timeline drift a failed STT batch or a reconnect would otherwise leave.
+  ({Map<String, Object?> audioFile, Map<String, Object?> conversationAudio})? conversationAudioWire(
+    String conversationId,
+    DateTime startedAt,
+  ) {
+    final rows = conversationAudioRows(conversationId);
+    if (rows.isEmpty) return null;
+    final fileId = 'local-$conversationId';
+    final sampleRate = rows.first.sampleRate;
+    final spans = <Map<String, Object?>>[];
+    final chunkTimestamps = <double>[];
+    var artifact = 0.0;
+    var wallEnd = 0.0;
+    for (final r in rows) {
+      final len = r.bytes / (sampleRate * 2);
+      final rowEnd = r.createdAt.difference(startedAt).inMilliseconds / 1000;
+      final wallStart = rowEnd - len < 0 ? 0.0 : rowEnd - len;
+      spans.add({'file_id': fileId, 'wall_offset': wallStart, 'artifact_offset': artifact, 'len': len});
+      chunkTimestamps.add(r.createdAt.millisecondsSinceEpoch / 1000);
+      artifact += len;
+      if (rowEnd > wallEnd) wallEnd = rowEnd;
+    }
+    return (
+      audioFile: {
+        'id': fileId,
+        'uid': 'local-dev-user',
+        'conversation_id': conversationId,
+        'chunk_timestamps': chunkTimestamps,
+        'provider': 'local',
+        'started_at': startedAt.toIso8601String(),
+        'duration': artifact,
+      },
+      conversationAudio: {
+        'audio_files_fingerprint': fileId,
+        'built_at': DateTime.now().toIso8601String(),
+        'captured_duration': artifact,
+        'content_type': 'audio/wav',
+        'duration': wallEnd > artifact ? wallEnd : artifact,
+        'spans': spans,
+      },
+    );
   }
 
   /// Serialise a conversation with its transcript for API responses.
@@ -240,9 +385,91 @@ class ConversationStore {
   /// JSON body form used in `structured`-driven notes; kept for the pipeline
   /// step, which writes notes back into this column.
   void setStructured(String id, Object payload) {
+    _db.db.execute('UPDATE conversations SET structured = ? WHERE id = ?', [jsonEncode(payload), id]);
+  }
+
+  // ---- apps ----
+
+  /// Ids of apps the user has enabled (the `apps` table's `enabled=1`). The
+  /// router seeds the table from its catalog on startup; an empty table simply
+  /// reports nothing enabled.
+  List<String> enabledAppIds() => [
+    for (final r in _db.db.select('SELECT id FROM apps WHERE enabled = 1')) r['id'] as String,
+  ];
+
+  /// The enabled state a client toggled. Also inserts a row (with blank card
+  /// metadata) when the id was never seeded, so the toggle is durable.
+  void setAppEnabled(String id, bool enabled) {
     _db.db.execute(
-      'UPDATE conversations SET structured = ? WHERE id = ?',
-      [jsonEncode(payload), id],
+      'INSERT INTO apps (id, name, description, enabled, created_at) VALUES (?, ?, ?, ?, ?) '
+      'ON CONFLICT(id) DO UPDATE SET enabled = excluded.enabled',
+      [id, '', '', enabled ? 1 : 0, DateTime.now().toIso8601String()],
     );
   }
+
+  /// Seeds one app card from the catalog. An existing row keeps its `enabled`
+  /// — the user's toggle outlives a restart — while card metadata refreshes.
+  void upsertAppRow(String id, {required String name, required String description, required bool enabled}) {
+    _db.db.execute(
+      'INSERT INTO apps (id, name, description, enabled, created_at) VALUES (?, ?, ?, ?, ?) '
+      'ON CONFLICT(id) DO UPDATE SET name = excluded.name, description = excluded.description',
+      [id, name, description, enabled ? 1 : 0, DateTime.now().toIso8601String()],
+    );
+  }
+
+  /// Registers a user-added app (an MCP server) as a full wire card. The row
+  /// starts enabled — the user just added it — and a re-registration of the
+  /// same id refreshes the card without touching the toggle.
+  void upsertRegisteredApp(Map<String, dynamic> card) {
+    final id = card['id'] as String;
+    _db.db.execute(
+      'INSERT INTO apps (id, name, description, enabled, created_at, card) VALUES (?, ?, ?, 1, ?, ?) '
+      'ON CONFLICT(id) DO UPDATE SET name = excluded.name, description = excluded.description, '
+      'card = excluded.card',
+      [id, '${card['name'] ?? ''}', '${card['description'] ?? ''}', DateTime.now().toIso8601String(), jsonEncode(card)],
+    );
+  }
+
+  /// Every user-registered app card, with `enabled` reflecting the persisted
+  /// toggle (the card body always says enabled; the row is the truth).
+  List<Map<String, dynamic>> registeredApps() {
+    final rows = _db.db.select("SELECT enabled, card FROM apps WHERE card IS NOT NULL AND card != ''");
+    final out = <Map<String, dynamic>>[];
+    for (final r in rows) {
+      final decoded = jsonDecode(r['card'] as String);
+      if (decoded is! Map) continue;
+      out.add({...Map<String, dynamic>.from(decoded), 'enabled': r['enabled'] == 1});
+    }
+    return out;
+  }
+
+  /// Tools of enabled registered apps that carry an MCP server URL — the set
+  /// the chat loop may run server-side. Empty when nothing was registered.
+  List<({String appId, String url, Map<String, dynamic> tool})> enabledMcpTools() {
+    final out = <({String appId, String url, Map<String, dynamic> tool})>[];
+    for (final row in _db.db.select(
+      "SELECT id, card FROM apps WHERE enabled = 1 AND card IS NOT NULL AND card != ''",
+    )) {
+      final decoded = jsonDecode(row['card'] as String);
+      if (decoded is! Map) continue;
+      final card = Map<String, dynamic>.from(decoded);
+      final ext = card['external_integration'];
+      final url = ext is Map ? ext['mcp_server_url'] as String? : null;
+      final tools = card['chat_tools'];
+      if (url == null || url.isEmpty || tools is! List) continue;
+      for (final t in tools) {
+        if (t is Map) {
+          out.add((appId: row['id'] as String, url: url, tool: Map<String, dynamic>.from(t)));
+        }
+      }
+    }
+    return out;
+  }
+
+  /// Whether [id] is a registered (user-added) app rather than a seeded card.
+  bool isRegisteredApp(String id) =>
+      _db.db.select("SELECT 1 FROM apps WHERE id = ? AND card IS NOT NULL AND card != '' LIMIT 1", [id]).isNotEmpty;
+
+  /// Removes a user-registered app (the client's delete-app action).
+  void deleteRegisteredApp(String id) => _db.db.execute('DELETE FROM apps WHERE id = ? AND card IS NOT NULL', [id]);
 }

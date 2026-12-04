@@ -67,7 +67,7 @@ class SttClient implements SttSurface {
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) =>
       transcribe(
-        _wrapWav(pcm16, sampleRate: sampleRate, channels: channels),
+        wrapWav(pcm16, sampleRate: sampleRate, channels: channels),
         language: language,
         filename: 'audio.wav',
       );
@@ -89,12 +89,8 @@ class SttClient implements SttSurface {
 
   void close() => _client.close();
 
-  /// Test seam: expose WAV wrapping so tests assert the container, not a copy.
-  static Uint8List wrapWavForTest(Uint8List pcm, {int sampleRate = 16000, int channels = 1}) =>
-      _wrapWav(pcm, sampleRate: sampleRate, channels: channels);
-
   /// 44-byte canonical RIFF header + PCM16 LE payload.
-  static Uint8List _wrapWav(Uint8List pcm, {int sampleRate = 16000, int channels = 1}) {
+  static Uint8List wrapWav(Uint8List pcm, {int sampleRate = 16000, int channels = 1}) {
     final byteRate = sampleRate * channels * 2;
     final dataSize = pcm.length;
     final header = Uint8List(44);
