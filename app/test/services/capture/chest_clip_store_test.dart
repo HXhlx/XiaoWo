@@ -44,6 +44,34 @@ void main() {
     expect(second.existsSync(), isTrue);
   });
 
+  test('retain stamps the conversation id into the clip name', () async {
+    final source = File('${root.path}/source.mp4')..writeAsBytesSync([1]);
+    final clips = Directory('${root.path}/clips');
+
+    final retained = await ChestClipStore.retain(
+      source,
+      capturedAt: DateTime(2026, 1, 2, 3, 4, 5),
+      conversationId: 'conv-1234',
+      directory: clips,
+    );
+
+    expect(retained.path, contains('chest_conv-1234_'));
+    expect(retained.readAsBytesSync(), [1]);
+  });
+
+  test('retain without a conversation id keeps the legacy name', () async {
+    final source = File('${root.path}/source.mp4')..writeAsBytesSync([1]);
+    final clips = Directory('${root.path}/clips');
+
+    final retained = await ChestClipStore.retain(
+      source,
+      capturedAt: DateTime(2026, 1, 2, 3, 4, 5),
+      directory: clips,
+    );
+
+    expect(File(retained.path).uri.pathSegments.last, matches(RegExp(r'^chest_\d+_\d+\.mp4$')));
+  });
+
   test('sweep removes clips older than 30 days and keeps fresh ones', () async {
     final clips = Directory('${root.path}/clips')..createSync(recursive: true);
     final now = DateTime(2026, 2, 1, 12);

@@ -21,17 +21,21 @@ class ChestClipStore {
 
   /// Copies [source] into the clip store and returns the durable file.
   /// The caller still owns [source]; a failed copy leaves it untouched.
+  /// [conversationId], when the tick knows its live session, stamps the clip's
+  /// name so stored video maps back to the conversation it was recorded in.
   static Future<File> retain(
     File source, {
     required DateTime capturedAt,
+    String? conversationId,
     Directory? directory,
   }) async {
     final dir = directory ?? await _defaultDirectory();
     await dir.create(recursive: true);
     final extension = p.extension(source.path);
     final stamp = capturedAt.millisecondsSinceEpoch;
+    final prefix = (conversationId == null || conversationId.isEmpty) ? 'chest_' : 'chest_${conversationId}_';
     while (true) {
-      final target = File(p.join(dir.path, 'chest_${stamp}_${_sequence++}$extension'));
+      final target = File(p.join(dir.path, '$prefix$stamp' '_${_sequence++}$extension'));
       if (!await target.exists()) return source.copy(target.path);
     }
   }

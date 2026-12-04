@@ -2919,12 +2919,13 @@ class CaptureController extends ChangeNotifier
   /// transcript's sentence timeline.
   Future<void> _ingestCapturedPhoto(String base64Image, {String kind = 'photo', DateTime? capturedAt}) async {
     final String tempId = 'temp_img_${DateTime.now().millisecondsSinceEpoch}';
+    final at = capturedAt ?? DateTime.now();
 
     // Add placeholder to UI for immediate feedback
     photos.add(ConversationPhoto(
       id: tempId,
       base64: base64Image,
-      createdAt: capturedAt ?? DateTime.now(),
+      createdAt: at,
       contentType: kind == 'segment' ? 'image/jpeg;chest-segment' : 'image/jpeg',
     ));
     photos = List.from(photos);
@@ -2933,6 +2934,7 @@ class CaptureController extends ChangeNotifier
     await emitBase64ImageChunks(
       base64Image,
       id: tempId,
+      capturedAt: at,
       emit: (payload) async {
         // Audio may stay on the phone. The photo still has to reach the local
         // listen socket, which runs the glasses describe_image path.
@@ -2952,6 +2954,9 @@ class CaptureController extends ChangeNotifier
     if (!_preferences.chestCameraEnabled || _chestCamera != null) return;
     final service = ChestCameraService(
       mode: _preferences.chestCameraVideoMode ? ChestCameraMode.video : ChestCameraMode.photo,
+      // Retained clips carry the live conversation id so stored video maps
+      // back to the session it was recorded in.
+      conversationId: () => activeRecordingId,
     );
     final started = await service.start(
       onPhoto: (capture) => _ingestCapturedPhoto(

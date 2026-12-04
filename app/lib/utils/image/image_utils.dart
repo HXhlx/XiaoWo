@@ -46,12 +46,17 @@ Uint8List rotateImage(OrientedImage orientedImage) {
 }
 
 /// Split a base64 image into JSON chunks for the transcription socket.
+///
+/// [capturedAt], when the caller knows the capture instant, rides every frame
+/// as `captured_at` (epoch ms) so the backend stores the photo's real capture
+/// time instead of its describe-completion time.
 Future<void> emitBase64ImageChunks(
   String base64Image, {
   required String id,
   required Future<void> Function(String payload) emit,
   int chunkSize = 8192,
   Duration delay = const Duration(milliseconds: 20),
+  DateTime? capturedAt,
 }) async {
   final totalChunks = (base64Image.length / chunkSize).ceil();
   for (int i = 0; i < totalChunks; i++) {
@@ -64,6 +69,7 @@ Future<void> emitBase64ImageChunks(
         'index': i,
         'total': totalChunks,
         'data': base64Image.substring(start, end),
+        if (capturedAt != null) 'captured_at': capturedAt.millisecondsSinceEpoch,
       }),
     );
     await Future.delayed(delay);

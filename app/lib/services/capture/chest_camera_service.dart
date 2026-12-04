@@ -56,6 +56,7 @@ class ChestCameraService {
   ChestCameraService({
     this.interval = const Duration(seconds: 30),
     this.mode = ChestCameraMode.photo,
+    this.conversationId,
     this.ensurePermission = _requestCameraPermission,
     this.listCameras = availableCameras,
     this.keepScreenOn = KeepScreenOn.set,
@@ -66,6 +67,10 @@ class ChestCameraService {
 
   /// photo ticks or recorded segments; fixed for the service's lifetime.
   final ChestCameraMode mode;
+
+  /// Current live conversation id when the host tracks one; retained clips
+  /// carry it in their filename so stored video maps back to its session.
+  final String? Function()? conversationId;
 
   /// Test seams; production leaves the defaults.
   final Future<bool> Function() ensurePermission;
@@ -93,8 +98,8 @@ class ChestCameraService {
       return false;
     }
     final cameras = await listCameras();
-    final description = cameras.firstWhereOrNull((c) => c.lensDirection == CameraLensDirection.back) ??
-        cameras.firstOrNull;
+    final description =
+        cameras.firstWhereOrNull((c) => c.lensDirection == CameraLensDirection.back) ?? cameras.firstOrNull;
     if (description == null) {
       Logger.debug('ChestCamera: no camera available');
       return false;
@@ -140,17 +145,21 @@ class ChestCameraService {
             unawaited(_deleteQuietly(file.path));
           }
         case ChestCameraMode.video:
+          final clipStart = DateTime.now();
           final clip = await _recordSegment(controller);
           if (clip == null) return;
           var retained = false;
           try {
             // The clip's first frame is the segment's keyframe: same describe
             // pipeline as a photo, `segment` kind so the ingest can label it.
+            // The capture instant is the record start — the keyframe is the
+            // clip's first frame, so the end-of-record moment would skew the
+            // timeline by a whole interval.
             final keyframe = _extractKeyframe(clip);
             if (keyframe != null && !_stopping && keyframe.isNotEmpty) {
-              onPhoto(ChestCapture(kind: 'segment', jpegBytes: keyframe, capturedAt: DateTime.now()));
+              onPhoto(ChestCapture(kind: 'segment', jpegBytes: keyframe, capturedAt: clipStart));
             }
-            retained = await _retainClip(clip);
+            retained = await _retainClip(clip, capturedAt: clipStart);
           } finally {
             // The cache copy goes only after the durable copy exists; a failed
             // copy leaves the clip where the plugin wrote it.
@@ -240,10 +249,15 @@ class ChestCameraService {
   }
 
   /// Copies the tick's clip into durable storage. False means the cache copy
-  /// is the only one and must stay.
-  Future<bool> _retainClip(XFile clip) async {
+  /// is the only one and must stay. [capturedAt] is the record-start moment
+  /// the clip's filename stamps.
+  Future<bool> _retainClip(XFile clip, {required DateTime capturedAt}) async {
     try {
-      await ChestClipStore.retain(File(clip.path), capturedAt: DateTime.now());
+      await ChestClipStore.retain(
+        File(clip.path),
+        capturedAt: capturedAt,
+        conversationId: conversationId?.call(),
+      );
       return true;
     } catch (e) {
       Logger.debug('ChestCamera: clip retention failed: ${e.runtimeType}');
