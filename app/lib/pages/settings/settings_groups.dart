@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 
 import 'package:omi/pages/phone_calls/phone_calls_feature.dart';
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/local_fork.dart' as env;
 import 'package:omi/models/stt_provider.dart';
 import 'package:omi/pages/settings/data_export.dart';
 import 'package:omi/pages/settings/settings_destinations.dart';
@@ -16,6 +17,7 @@ import 'package:omi/pages/settings/settings_search_index.dart';
 import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/appearance_provider.dart';
 import 'package:omi/providers/device_provider.dart';
+import 'package:omi/services/phone_mic/phone_batch_mic_pump.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/platform/platform_service.dart';
@@ -174,6 +176,23 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
     if (accepted && mounted) setState(() {});
   }
 
+  // LOCAL ADAPT (local fork): phone mic -> pendant batch lane pump toggle.
+  Future<void> _setPhoneMicBatch(bool value) async {
+    _prefs.phoneMicBatchEnabled = value;
+    if (mounted) setState(() {});
+    final pump = PhoneBatchMicPump.instance;
+    if (pump == null) return;
+    if (value) {
+      final running = await pump.start();
+      if (!running && mounted) {
+        _prefs.phoneMicBatchEnabled = false;
+        setState(() {});
+      }
+    } else {
+      pump.stop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -194,6 +213,15 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
               value: _transcriptionValue(),
             ),
             row(SettingsDestination.providerCards, icon: FontAwesomeIcons.towerBroadcast, title: l10n.providerCards),
+            // LOCAL ADAPT (local fork, Android): phone mic journals into the batch lane.
+            if (env.localFork && PlatformService.isAndroid)
+              OmiSettingsRow.toggle(
+                key: const ValueKey('settings_row_phoneMicBatch'),
+                leading: const FaIcon(FontAwesomeIcons.microphone),
+                title: l10n.phoneMicRecording,
+                value: _prefs.phoneMicBatchEnabled,
+                onChanged: _setPhoneMicBatch,
+              ),
             row(SettingsDestination.language, icon: FontAwesomeIcons.globe, title: l10n.language),
             row(SettingsDestination.customVocabulary, icon: FontAwesomeIcons.book, title: l10n.customVocabulary),
           ],

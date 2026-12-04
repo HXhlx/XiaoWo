@@ -8,6 +8,12 @@ environment:
 
 dependencies:
   http: ^1.2.2
+  # Same git pin as the app (app/pubspec.yaml): the phone lane encodes with
+  # opus_dart's SimpleOpusEncoder; the backend decodes the mirrored frames.
+  opus_dart:
+    git:
+      url: https://github.com/mdmohsin7/opus_dart.git
+      ref: dev
   openai_dart: ^13.0.0
   shelf: ^1.4.2
   shelf_web_socket: ^3.0.0
