@@ -7,6 +7,9 @@ import 'package:omi/services/wals/mobile_batch_buffer.dart';
 import 'package:omi/services/wals/mobile_batch_upload_hold.dart';
 import 'package:omi/services/wals/mobile_batch_vad.dart';
 import 'package:omi/services/wals/mobile_standard_batch.dart';
+import 'package:omi/services/phone_mic/phone_batch_mic_pump.dart';
+import 'package:omi/env/local_fork.dart' as env;
+import 'package:omi/gen/phone_mic_pigeon.g.dart';
 import 'package:omi/services/live_preview/live_preview_composition.dart';
 import 'package:omi/services/live_preview/live_preview_controller.dart';
 import 'package:omi/services/live_preview/live_words_coordinator.dart';
@@ -391,6 +394,7 @@ Future<void> _installMobileStandardBatch(CaptureProvider provider) async {
       }
     });
     provider.installMobileStandardBatch(lane);
+    if (env.localFork) _installPhoneBatchMicPump(provider, lane);
     if (Platform.isIOS) {
       final clock =
           ffi.DynamicLibrary.process().lookupFunction<ffi.Uint64 Function(ffi.UnsignedInt), int Function(int)>(
@@ -416,4 +420,23 @@ Future<void> _installMobileStandardBatch(CaptureProvider provider) async {
   } catch (_) {
     // Directory/plugin availability cannot interrupt the existing live path.
   }
+}
+
+/// LOCAL ADAPT (local fork): the phone mic pumps PCM frames into the pendant
+/// batch lane. Plain composition ownership — no service-manager plumbing.
+void _installPhoneBatchMicPump(CaptureProvider provider, MobileStandardBatch lane) {
+  final pump = PhoneBatchMicPump(
+    lane: lane,
+    // The pendant end path: releases the upload hold for this recording.
+    onCaptureEnded: (recordingSessionId) => provider.onMobileBatchCaptureEnded?.call(recordingSessionId),
+  );
+  PhoneBatchMicPump.instance = pump;
+  provider.lifetime.own(() {
+    PhoneBatchMicPump.instance = null;
+    PhoneMicFlutterApi.setUp(null);
+    unawaited(pump.stop());
+  });
+  // Boot with the toggle on: fire and forget; a permission or native failure
+  // leaves the pump off until the user re-toggles it.
+  if (SharedPreferencesUtil().phoneMicBatchEnabled) unawaited(pump.start());
 }

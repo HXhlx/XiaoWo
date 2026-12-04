@@ -26,6 +26,7 @@ import 'provider_surfaces.dart';
 import 'scene_vision.dart';
 import 'store.dart';
 import 'stt_client.dart';
+import 'sync_local_files.dart';
 import 'tts.dart';
 import 'tts_client.dart';
 import 'user_store.dart';
@@ -79,11 +80,13 @@ class Api {
     MemoryVectorIndex? vectorIndex,
     Duration? deviceToolTimeout,
     McpConnector? mcpConnector,
+    OpusFrameDecoderFactory? opusDecoderFactory,
   }) : _conversations = ConversationStore(_db),
        _chat = ChatStore(_db),
        _knowledge = KnowledgeStore(_db, vectorIndex: vectorIndex),
        _users = UserStore(_db),
-       _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180) {
+       _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
+       _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory {
     // Seed the persisted app rows (enable flags) and expose the catalog to the
     // pipeline's app runs and the wire's suggested-apps list.
     for (final app in _localApps) {
@@ -133,6 +136,10 @@ class Api {
   /// `/v2/messages` (registration) and `/v2/messages/device-tool/{id}/result`.
   final PendingDeviceTools _pendingTools = PendingDeviceTools();
   final Duration _deviceToolTimeout;
+
+  /// Opus->PCM16 seam for the WAL upload lane. The default touches the native
+  /// opus library, so it is only constructed inside the factory — never here.
+  final OpusFrameDecoderFactory _opusDecoderFactory;
 
   Handler get handler => (Request req) async {
     final path = req.url.path;
@@ -786,7 +793,19 @@ class Api {
       final body = await _body(req);
       final convId = body['conversation_id'] as String? ?? _uuid.v4();
       final files = (body['files'] as List?) ?? const [];
-      final manifest = {'version': 1, 'conversation_id': convId, 'accepted_files': files.length, 'blobs': <Object>[]};
+      // The claimed file names ride along so a later upload without an
+      // explicit conversation_id can join this manifest's conversation.
+      final names = [
+        for (final f in files)
+          if (f is Map && f['name'] is String) f['name'] as String,
+      ];
+      final manifest = {
+        'version': 1,
+        'conversation_id': convId,
+        'accepted_files': files.length,
+        'files': names,
+        'blobs': <Object>[],
+      };
       _db.db.execute(
         'INSERT INTO sync_ledger (id, kind, created_at, payload) VALUES (?, ?, ?, ?) '
         'ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
@@ -804,10 +823,13 @@ class Api {
       return _json({'accepted': true, 'retry': false});
     }
     if (path == 'v2/sync-local-files' && method == 'POST') {
-      return _json({'job_id': 'sync-${_uuid.v4()}', 'status': 'queued'});
+      return _syncLocalFilesUpload(req);
     }
     if (path.startsWith('v2/sync-local-files/') && method == 'GET') {
-      return _json({'status': 'completed', 'processed': 0});
+      final jobId = path.substring('v2/sync-local-files/'.length);
+      final rows = _db.db.select('SELECT payload FROM sync_ledger WHERE id = ? AND kind = ?', [jobId, 'sync_job']);
+      if (rows.isEmpty) return _json({'detail': 'Not Found'}, status: 404);
+      return _json(jsonDecode(rows.first['payload'] as String));
     }
 
     // ---- desktop messages (durable chat persistence, separate from v2/messages) ----
@@ -1447,6 +1469,133 @@ class Api {
     } on SttException catch (e) {
       return _json({'detail': 'stt unavailable: ${e.message}'}, status: 503);
     }
+  }
+
+  /// `POST /v2/sync-local-files`: the WAL upload the phone-mic batch lane
+  /// uses. Every `files` part is a framed-opus `.bin` blob; each is decoded to
+  /// PCM16, transcribed through the same local STT `/v4/listen` uses, and
+  /// minted/continued as a conversation via the from-segments chain. The job
+  /// runs synchronously and its result is stored under the job id for the
+  /// client's poll (`GET /v2/sync-local-files/{job_id}`).
+  Future<Response> _syncLocalFilesUpload(Request req) async {
+    final q = req.url.queryParameters;
+    final bytes = await _readAll(req);
+    final jobId = 'sync-${_uuid.v4()}';
+    final errors = <String>[];
+    final newMemories = <String>[];
+    final updatedMemories = <String>[];
+    var totalSegments = 0;
+    var failedSegments = 0;
+    List<SyncUploadFile> files = const [];
+    try {
+      files = parseMultipartFiles(bytes, req.headers['content-type'] ?? '');
+    } on FormatException catch (e) {
+      failedSegments++;
+      errors.add('upload: ${e.message}');
+    }
+    final queryConversationId = (q['conversation_id'] ?? '').trim();
+    for (final file in files) {
+      final conversationId = queryConversationId.isNotEmpty
+          ? queryConversationId
+          : (_manifestConversationId(file.filename) ?? walConversationId(file.filename));
+      try {
+        final frames = parseWalFrames(file.bytes);
+        if (frames.isEmpty) throw const FormatException('no frames');
+        final decodeOpus = _opusDecoderFactory();
+        final pcm = BytesBuilder(copy: false);
+        for (final frame in frames) {
+          pcm.add(decodeOpus(frame));
+        }
+        final audio = pcm.takeBytes();
+        final result = await _stt.transcribePcm(audio, sampleRate: 16000, channels: 1, language: q['language']);
+        // Joining an existing conversation continues after its last segment,
+        // mirroring the `/v4/listen` batch-offset timeline.
+        final existing = _conversations.segments(conversationId);
+        final offset = existing.isEmpty ? 0.0 : existing.last.end;
+        final segs = [
+          for (final s in result.segments)
+            TranscriptSegment(
+              text: s.text,
+              isUser: true,
+              start: offset + s.start,
+              end: offset + s.end,
+              speaker: (s.speaker == null || s.speaker!.isEmpty) ? 'SPEAKER_00' : s.speaker!,
+            ),
+        ];
+        final now = DateTime.now();
+        if (existing.isEmpty) {
+          final seconds = audio.length / 32000; // 16k mono PCM16
+          _conversations.upsert(
+            Conversation(
+              id: conversationId,
+              startedAt: now.subtract(Duration(milliseconds: (seconds * 1000).round())),
+              finishedAt: now,
+              status: 'completed',
+              source: 'phone',
+              language: result.language ?? 'zh',
+              transcript: segs,
+            ),
+          );
+          _conversations.replaceSegments(conversationId, segs);
+          newMemories.add(conversationId);
+        } else {
+          _conversations.appendSegments(conversationId, segs);
+          updatedMemories.add(conversationId);
+        }
+        totalSegments += segs.length;
+      } catch (e) {
+        failedSegments++;
+        errors.add('${file.filename}: $e');
+      }
+    }
+    final status = {
+      'job_id': jobId,
+      'status': 'completed',
+      'lane': 'fresh',
+      'poll_after_ms': 500,
+      'total_files': files.length,
+      'total_segments': totalSegments,
+      'processed_segments': totalSegments + failedSegments,
+      'successful_segments': totalSegments,
+      'failed_segments': failedSegments,
+      'result': {
+        'new_memories': newMemories,
+        'updated_memories': updatedMemories,
+        'failed_segments': failedSegments,
+        'total_segments': totalSegments,
+        'errors': errors,
+      },
+    };
+    _db.db.execute(
+      'INSERT INTO sync_ledger (id, kind, created_at, payload) VALUES (?, ?, ?, ?) '
+      'ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
+      [jobId, 'sync_job', DateTime.now().toIso8601String(), jsonEncode(status)],
+    );
+    return _json({
+      'job_id': jobId,
+      'status': 'queued',
+      'lane': 'fresh',
+      'poll_after_ms': 500,
+      'total_files': files.length,
+      'total_segments': totalSegments,
+    }, status: 202);
+  }
+
+  /// Conversation id a capture manifest claimed for this WAL filename, if any.
+  String? _manifestConversationId(String filename) {
+    final rows = _db.db.select("SELECT payload FROM sync_ledger WHERE kind = 'manifest' ORDER BY created_at DESC");
+    for (final r in rows) {
+      try {
+        final payload = jsonDecode(r['payload'] as String) as Map<String, dynamic>;
+        final files = (payload['files'] as List?) ?? const [];
+        if (files.any((f) => f == filename)) {
+          return payload['conversation_id'] as String?;
+        }
+      } catch (_) {
+        // Malformed manifest rows are skipped, never fatal.
+      }
+    }
+    return null;
   }
 
   static Future<Uint8List> _readAll(Request req) async {

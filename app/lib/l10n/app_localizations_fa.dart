@@ -16913,4 +16913,7 @@ class AppLocalizationsFa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get phoneMicRecording => 'Phone Mic Recording';
 }

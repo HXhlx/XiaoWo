@@ -1089,6 +1089,10 @@ class SharedPreferencesUtil {
   bool get phoneBatchAuto => getBool('phoneBatchAuto');
   set phoneBatchAuto(bool value) => saveBool('phoneBatchAuto', value);
 
+  // LOCAL ADAPT (local fork): the phone mic journals into the pendant batch lane.
+  bool get phoneMicBatchEnabled => getBool('phoneMicBatchEnabled');
+  set phoneMicBatchEnabled(bool value) => saveBool('phoneMicBatchEnabled', value);
+
   bool get aiConsentGiven => getBool('aiConsentGiven');
 
   set aiConsentGiven(bool value) => saveBool('aiConsentGiven', value);
