@@ -221,7 +221,7 @@ class ReprocessDiscardedWidget extends StatelessWidget {
 bool summaryRetrySlotApplies(ServerConversation conversation) {
   if (conversation.isTranscriptionAllowanceHeld || conversation.isAdmittedForTranscription) return false;
   return TranscriptionPendingConversations.contains(conversation.id) ||
-      (isFailedHomeConversation(conversation) && !conversation.discarded && !conversation.isLocked) ||
+      (isFailedConversation(conversation) && !conversation.discarded && !conversation.isLocked) ||
       conversation.showsSummaryRetry ||
       (conversation.status == ConversationStatus.failed && !conversation.discarded && !conversation.isLocked);
 }

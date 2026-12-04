@@ -17,7 +17,7 @@ import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/conversation_v3.dart';
 import 'package:omi/models/local_recording.dart';
 import 'package:omi/models/subscription.dart';
-import 'package:omi/pages/conversations/home_rows.dart' show HomeStep, homeStepOf, isFailedHomeConversation;
+import 'package:omi/pages/conversations/home_rows.dart' show HomeStep, homeStepOf, isFailedConversation;
 
 /// How long an in-progress state may run before its row says it is taking longer than usual.
 /// Server work has no client timeout; the row only stops claiming that all is well.
@@ -187,16 +187,16 @@ DateTime _startOf(ServerConversation c) => c.startedAt ?? c.createdAt;
 
 /// Whether the server lists [c] on Home. A failed one is in Activity, with its Try Again.
 bool listedOnHome(ServerConversation c) =>
-    c.v3?.homeHidden != true && c.v3?.recording != true && !isFailedHomeConversation(c);
+    c.v3?.homeHidden != true && c.v3?.recording != true && !isFailedConversation(c);
 
 /// Whether a recording on this phone is on Home: only while it is being sent or processed. One
 /// waiting to be sent, or one that could not be, is in Activity.
 bool savedOnHome(LocalRecording r) => r.isBusy;
 
 /// Whether the server's conversation in progress can stand for the live row. A failed one (v3- or
-/// legacy-shaped, [isFailedHomeConversation]) cannot.
+/// legacy-shaped, [isFailedConversation]) cannot.
 bool usableLiveConversation(ServerConversation? c) =>
-    c != null && !c.discarded && !c.deleted && c.v3?.homeHidden != true && !isFailedHomeConversation(c);
+    c != null && !c.discarded && !c.deleted && c.v3?.homeHidden != true && !isFailedConversation(c);
 
 /// The live row's capture, or null when nothing is capturing (or End just hid it).
 HomeLiveKind? homeLiveKind({

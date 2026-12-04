@@ -94,7 +94,7 @@ void main() {
               ], nextCursor: null, hasMore: false, truncated: false, generation: 'fixture')));
       addTearDown(feed.dispose);
       if (compact) await feed.start();
-      final screen = await buildTypedConversationScreen(provider, pendingWork: store, feed: compact ? feed : null);
+      final screen = await buildTypedConversationScreen(provider, pendingWork: store);
       if (mode != 'cold') {
         store.homeProcessingToday = true;
         await store.refresh();

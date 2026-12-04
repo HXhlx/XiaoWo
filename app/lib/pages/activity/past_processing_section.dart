@@ -104,7 +104,7 @@ List<ServerConversation> failedActivityConversations({
           (c.isTranscriptionAllowanceHeld ||
               (includeFailures &&
                   !c.isAdmittedForTranscription &&
-                  isFailedHomeConversation(c) &&
+                  isFailedConversation(c) &&
                   (!v3Only || c.v3?.tileState == ConversationTileState.failed))))
       .toList()
     ..sort((a, b) => (b.startedAt ?? b.createdAt).compareTo(a.startedAt ?? a.createdAt));

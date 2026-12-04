@@ -188,7 +188,6 @@ Future<GlobalKey> _pumpHome(WidgetTester tester, List<ServerConversation> items,
     conversations,
     pendingWork: store,
     episodes: episodes,
-    feed: feed,
     captureProvider: capture,
     initializePreferences: false,
     theme: theme,
@@ -378,7 +377,7 @@ void main() {
       final capture = _LiveCapture();
       addTearDown(capture.dispose);
       final boundary = await _pumpHome(tester, compact ? [] : fixture.members,
-          episodeProvider: episodes, feed: compact ? feed : null, capture: capture, processing: fixture.localPending);
+          episodeProvider: episodes, capture: capture, processing: fixture.localPending);
       expect(find.byType(LiveEpisodeRow), findsOneWidget);
       expect(find.text('Listening now'), findsOneWidget);
       if (_baseline) {

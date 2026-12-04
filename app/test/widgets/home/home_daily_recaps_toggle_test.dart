@@ -34,7 +34,7 @@ void main() {
     final screen = await tester.runAsync(() async {
       SharedPreferences.setMockInitialValues(prefs);
       await SharedPreferencesUtil.init();
-      return buildTypedConversationScreen(provider, loadRecaps: load, initializePreferences: false);
+      return buildTypedConversationScreen(provider, initializePreferences: false);
     });
     await tester.pumpWidget(screen!);
     await tester.pump();
