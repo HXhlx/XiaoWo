@@ -5,12 +5,14 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
 
 import 'src/db.dart';
+import 'src/knowledge.dart' show MemoryVectorIndex;
 import 'src/provider_router.dart';
 import 'src/provider_surfaces.dart';
 import 'src/router.dart';
 import 'src/store.dart';
 
 export 'src/provider_surfaces.dart';
+export 'src/knowledge.dart' show MemoryVectorIndex;
 export 'src/llm_client.dart' show LlmException, LlmReply;
 export 'src/stt_client.dart' show SttException, SttResult, SttSegment;
 export 'src/tts.dart' show TtsRequest;
@@ -50,6 +52,7 @@ class LocalBackendServer {
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
     Future<String> Function(String modelId, Uint8List jpeg)? localScene,
+    MemoryVectorIndex? vectorIndex,
   }) async {
     final file = File(dbPath);
     await file.parent.create(recursive: true);
@@ -70,6 +73,7 @@ class LocalBackendServer {
         localDiar: localDiar,
         localDenoise: localDenoise,
         localScene: localScene,
+        vectorIndex: vectorIndex,
       ),
       InternetAddress.loopbackIPv4,
       port,
@@ -86,27 +90,27 @@ class LocalBackendServer {
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
     Future<String> Function(String modelId, Uint8List jpeg)? localScene,
-  }) =>
-      const Pipeline()
-          .addMiddleware(logRequests())
-          .addMiddleware(_cors())
-          .addHandler(
-            Api(
-              db,
-              providers: ProviderRouter(
-                db,
-                localStt: localStt,
-                localLlm: localLlm,
-                localTts: localTts,
-                localEmbed: localEmbed,
-                localDiar: localDiar,
-                localDenoise: localDenoise,
-                localScene: localScene,
-                onFallback: (from, to, error) =>
-                    print('llm fallback: $from -> $to ($error)'),
-              ),
-            ).handler,
-          );
+    MemoryVectorIndex? vectorIndex,
+  }) => const Pipeline()
+      .addMiddleware(logRequests())
+      .addMiddleware(_cors())
+      .addHandler(
+        Api(
+          db,
+          providers: ProviderRouter(
+            db,
+            localStt: localStt,
+            localLlm: localLlm,
+            localTts: localTts,
+            localEmbed: localEmbed,
+            localDiar: localDiar,
+            localDenoise: localDenoise,
+            localScene: localScene,
+            onFallback: (from, to, error) => print('llm fallback: $from -> $to ($error)'),
+          ),
+          vectorIndex: vectorIndex,
+        ).handler,
+      );
 
   Future<void> close() async {
     await _server.close(force: true);
@@ -115,15 +119,12 @@ class LocalBackendServer {
 }
 
 Middleware _cors() {
-  const h = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Authorization, Content-Type',
-  };
+  const h = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type'};
   return (inner) => (req) async {
-        if (req.method == 'OPTIONS') {
-          return Response.ok('', headers: h);
-        }
-        final res = await inner(req);
-        return res.change(headers: h);
-      };
+    if (req.method == 'OPTIONS') {
+      return Response.ok('', headers: h);
+    }
+    final res = await inner(req);
+    return res.change(headers: h);
+  };
 }

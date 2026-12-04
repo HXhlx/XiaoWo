@@ -156,6 +156,11 @@ dependencies:
   # tar.bz2 extraction for on-device models published only as release
   # archives (the KWS zipformer). Already in the graph transitively.
   archive: ^4.0.7
+  # ObjectBox native store for the memory-vector HNSW index
+  # (app/lib/local_backend/objectbox_vector_index.dart). The pure-Dart
+  # backend keeps its cosine fallback when this fails to open.
+  objectbox: ^5.3.2
+  objectbox_flutter_libs: ^5.3.2
 dependency_overrides:
   # Vendored copy carrying the mtmd_input_text.text_len fix
   # (upstream netdur/llama_cpp_dart#116, unfixed in 0.9.0-dev.12);
@@ -210,6 +215,8 @@ dev_dependencies:
   # consumes but does not re-export.
   nested: ^1.0.0
   envied_generator: 1.3.8
+  # Generates objectbox.model.g.dart / objectbox.g.dart for the HNSW entity.
+  objectbox_generator: ^5.3.2
   build_runner: ^2.15.1
   flutter_flavorizr: ^2.2.3
   flutter_gen_runner: 5.15.0
