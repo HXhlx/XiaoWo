@@ -431,8 +431,6 @@ void main() {
         en.identifyingOthers,
         en.voiceResponseMode,
         en.conversationTimeout,
-        en.transcribeLaterTitle,
-        en.chestCameraTitle,
       ]);
       expect(pageTitles['settings_page_notifications'], [
         en.notifications,
