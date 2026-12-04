@@ -3,9 +3,12 @@ import 'dart:convert';
 import 'package:shelf/shelf.dart';
 import 'package:uuid/uuid.dart';
 
+import 'conversation.dart';
 import 'knowledge.dart';
 import 'llm_client.dart';
+import 'mcp_client.dart';
 import 'provider_surfaces.dart';
+import 'stt_client.dart';
 import 'store.dart';
 import 'user_store.dart';
 
@@ -23,15 +26,108 @@ class ExtraRoutes {
     required KnowledgeStore knowledge,
     required UserStore users,
     required LlmSurface llm,
+    McpConnector? mcpConnector,
   }) : _conversations = conversations,
        _knowledge = knowledge,
        _users = users,
-       _llm = llm;
+       _llm = llm,
+       _mcpConnector = mcpConnector ?? McpSession.connect;
 
   final ConversationStore _conversations;
   final KnowledgeStore _knowledge;
   final UserStore _users;
   final LlmSurface _llm;
+
+  /// Opens an external MCP server. Defaults to the real client; tests inject a
+  /// fake that returns scripted tools and calls.
+  final McpConnector _mcpConnector;
+
+  /// Registers an external MCP server (`POST v1/apps/mcp`). Connects, lists
+  /// tools, persists a wire app card carrying those tools + `mcp_server_url`,
+  /// and returns the `GeneratedMcpAddServerResponse` the client decodes
+  /// (`app_id`, `requires_oauth`, `tools_count`, `tool_names`).
+  ///
+  /// Registration is local and never blocks the connect against the button's
+  /// 45s bound: the MCP client's `initialize` call has its own timeout, and a
+  /// failure here surfaces as `{'error': …}` which the client turns into a
+  /// dialog instead of a stuck poll.
+  Future<Response> registerMcp(Request req, Future<Map<String, dynamic>> Function() readBody) async {
+    final body = await readBody();
+    final name = (body['name'] ?? '').toString().trim();
+    final serverUrl = (body['mcp_server_url'] ?? '').toString().trim();
+    final description = (body['description'] ?? name).toString().trim();
+    if (serverUrl.isEmpty) {
+      return _json({'detail': 'mcp_server_url is required'}, status: 400);
+    }
+    final Uri url;
+    try {
+      url = Uri.parse(serverUrl);
+      if (!url.hasScheme || (url.scheme != 'http' && url.scheme != 'https')) {
+        throw ArgumentError('scheme');
+      }
+    } catch (_) {
+      return _json({'error': 'MCP 服务器地址无效：$serverUrl'});
+    }
+    try {
+      final session = await _mcpConnector(url);
+      try {
+        final tools = await session.listTools();
+        final id = _uuid.v4();
+        final toolNames = [for (final t in tools) t.name];
+        _conversations.upsertRegisteredApp({
+          'id': id,
+          'name': name.isEmpty ? url.host : name,
+          'author': 'MCP',
+          'category': 'external',
+          'status': 'approved',
+          'description': description,
+          'image': '',
+          'approved': true,
+          'official': false,
+          'private': true,
+          'enabled': true,
+          'capabilities': <String>['chat', 'external_integration'],
+          'chat_tools': [for (final t in tools) t.toJson()],
+          'external_integration': {
+            'mcp_server_url': serverUrl,
+            'chat_tools_manifest_url': serverUrl,
+            'auth_steps': <Object>[],
+            'actions': <Object>[],
+          },
+        });
+        session.close();
+        return _json({'app_id': id, 'requires_oauth': false, 'tools_count': toolNames.length, 'tool_names': toolNames});
+      } finally {
+        session.close();
+      }
+    } on McpException catch (e) {
+      return _json({'error': e.message});
+    } catch (e) {
+      return _json({'error': '无法连接 MCP 服务器：$e'});
+    }
+  }
+
+  /// Executes one registered MCP chat tool server-side (the chat loop calls
+  /// this for tools whose app carries an `mcp_server_url`). Returns the
+  /// server's text, or an error envelope.
+  Future<String> callMcpTool({
+    required String url,
+    required String tool,
+    required Map<String, dynamic> arguments,
+  }) async {
+    try {
+      final session = await _mcpConnector(Uri.parse(url));
+      try {
+        return await session.callTool(tool, arguments);
+      } finally {
+        session.close();
+      }
+    } on McpException catch (e) {
+      return '工具执行失败：${e.message}';
+    } catch (e) {
+      return '工具执行失败：$e';
+    }
+  }
 
   Future<Response?> handle(Request req, Future<Map<String, dynamic>> Function() readBody) async {
     final path = req.url.path;
@@ -130,7 +226,7 @@ class ExtraRoutes {
           final n = _knowledge.listActionItems().where((a) => a.conversationId == id).length;
           return _json({'count': n});
         case 'recording':
-          return _json({'has_recording': false});
+          return _json({'has_recording': _conversations.hasConversationAudio(id)});
         case 'screenshots':
         case 'photos':
           return m == 'DELETE' ? Response(204) : _json(<Object>[]);
@@ -149,7 +245,13 @@ class ExtraRoutes {
         case 'share-email':
           return _json({'status': 'ok'});
         case 'suggested-apps':
-          return _json(<Object>[]);
+          // GeneratedConversationSuggestedAppsResponse.suggested_apps is a
+          // list of app cards, not ids.
+          final suggested = [
+            for (final a in _conversations.appCatalog)
+              if (a['capabilities'] is List && (a['capabilities'] as List).contains('conversation_processing')) a,
+          ];
+          return _json({'conversation_id': id, 'suggested_apps': suggested});
         case 'test-prompt':
           return _json({'status': 'ok'});
         case 'capture-group/separate':
@@ -329,9 +431,6 @@ class ExtraRoutes {
     if (path == 'v2/voice-messages' && m == 'POST') {
       return _sse('data: 收到语音\n\ndone: \n\n');
     }
-    if (path.startsWith('v2/messages/device-tool')) {
-      return _json({'status': 'accepted'});
-    }
     if (path == 'v2/messages/share' && m == 'POST') {
       return _json({'share_token': 'local-share', 'status': 'ok'});
     }
@@ -360,7 +459,21 @@ class ExtraRoutes {
 
     // ---- apps extras ----
     if (path == 'v2/apps/search' && m == 'GET') {
-      return _json({'data': <Object>[], 'count': 0, 'has_more': false});
+      // GeneratedAppSearchResponse requires filters + pagination objects; the
+      // chat page loads installed chat apps through this route.
+      return _json({
+        'data': <Object>[],
+        'filters': {
+          'capability': q['capability'],
+          'category': q['category'],
+          'installed_apps': q['installed_apps'] == 'true' ? true : null,
+          'my_apps': q['my_apps'] == 'true' ? true : null,
+          'query': q['query'],
+          'rating': q['rating'] == null ? null : double.tryParse(q['rating']!),
+          'sort': q['sort'] ?? 'popular',
+        },
+        'pagination': {'count': 0, 'has_next': false, 'has_previous': false, 'limit': 50, 'offset': 0, 'total': 0},
+      });
     }
     if (path.startsWith('v2/apps/capability/') && m == 'GET') {
       return _json({'data': <Object>[], 'groups': <Object>[], 'count': 0});
@@ -387,6 +500,12 @@ class ExtraRoutes {
       }
       if (tail.startsWith('keys/')) return _json({'status': 'ok'});
       if (tail == 'subscription') return _json({'subscribed': false});
+      if (tail == 'mcp' && m == 'POST') {
+        // `v1/apps/{id}/mcp` (per-app transport alias) shares the registration
+        // handler; the canonical client path `v1/apps/mcp` is dispatched by
+        // Api before the app-id match.
+        return registerMcp(req, readBody);
+      }
       return _json({'status': 'ok'});
     }
     if (path.startsWith('v1/personas')) {
@@ -394,28 +513,31 @@ class ExtraRoutes {
     }
 
     // ---- tools (agent) ----
+    // Every /v1/tools/* route returns the ToolResponse envelope
+    // {tool_name, result_text, is_error} — the desktop agent executors read
+    // result_text directly, so each handler formats model-readable text.
     if (path.startsWith('v1/tools/')) {
-      if (m == 'GET' && path.contains('memories')) {
-        return _json({'data': _knowledge.listMemories().map((x) => x.toWire()).toList()});
-      }
-      if (m == 'GET' && path.contains('conversations')) {
-        return _json({'data': _conversations.list().map((c) => c.toJson()).toList()});
-      }
-      if (m == 'POST' && path.contains('search')) {
-        final body = await readBody();
-        final needle = (body['query'] ?? '').toString();
-        if (path.contains('memories')) {
-          return _json({'data': _knowledge.searchMemories(needle).map((x) => x.toWire()).toList()});
-        }
-        return _json({
-          'data': _conversations.list().where((c) => (c.title ?? '').contains(needle)).map((c) => c.toJson()).toList(),
-        });
-      }
-      return _json({'data': <Object>[]});
+      return _toolRoute(req, path, q, readBody);
     }
-    if (path == 'v1/agent/tools' && m == 'GET') return _json(<Object>[]);
+    if (path == 'v1/agent/tools' && m == 'GET') {
+      return _json({
+        'tools': [for (final t in _agentToolSpecs) t.asWire()],
+      });
+    }
     if (path == 'v1/agent/execute-tool' && m == 'POST') {
-      return _json({'status': 'ok', 'result': null});
+      final body = await readBody();
+      final name = body['tool_name'] as String?;
+      final params = body['params'];
+      _AgentToolSpec? spec;
+      for (final t in _agentToolSpecs) {
+        if (t.name == name) spec = t;
+      }
+      if (spec == null) return _json({'error': 'unknown tool: $name'});
+      try {
+        return _json({'result': await spec.execute(this, params is Map<String, dynamic> ? params : {})});
+      } catch (e) {
+        return _json({'error': '$e'});
+      }
     }
 
     // ---- speech profile ----
@@ -432,9 +554,39 @@ class ExtraRoutes {
     }
 
     // ---- sync audio ----
-    if (path.startsWith('v1/sync/audio/')) {
-      if (path.endsWith('/urls')) return _json({'urls': <Object>[]});
-      if (path.endsWith('/precache')) return _json({'status': 'ok', 'cached': 0});
+    // The kept capture is the conversation's playback artifact: `/urls` hands
+    // the app the dense-artifact wire shape its player already consumes, and
+    // `/artifact` serves the WAV bytes. No kept audio stays a well-formed
+    // empty answer, never a bare 404.
+    final syncAudio = _sub(path, 'v1/sync/audio/');
+    if (syncAudio != null) {
+      final id = syncAudio.$1;
+      final tail = syncAudio.$2;
+      if (tail == 'urls') {
+        final stamp = _conversations.get(id)?.conversationAudio;
+        if (stamp == null) return _json({'audio_files': <Object>[]});
+        final artifactUri = req.requestedUri.replace(path: '/v1/sync/audio/$id/artifact', query: '', fragment: '');
+        return _json({
+          'audio_files': <Object>[],
+          'conversation_audio': {
+            'status': 'cached',
+            'signed_url': '$artifactUri',
+            'content_type': 'audio/wav',
+            'duration': stamp['duration'],
+            'captured_duration': stamp['captured_duration'],
+            'spans': stamp['spans'],
+          },
+        });
+      }
+      if (tail == 'artifact') {
+        final audio = _conversations.conversationAudio(id);
+        if (audio == null) return _json({'detail': 'Not Found'}, status: 404);
+        final wav = SttClient.wrapWav(audio.pcm, sampleRate: audio.sampleRate);
+        return Response.ok(wav, headers: {'content-type': 'audio/wav'});
+      }
+      if (tail == 'precache') {
+        return _json({'status': 'ok', 'cached': _conversations.hasConversationAudio(id) ? 1 : 0});
+      }
       return _json({'status': 'ok'});
     }
 
@@ -450,7 +602,11 @@ class ExtraRoutes {
       return _json({'status': 'ok', 'nodes': <Object>[], 'edges': <Object>[]});
     }
     if (path == 'v1/connectors/synthesize' && m == 'POST') {
-      return _json({'status': 'ok', 'memories': <Object>[]});
+      // Return-only connector synthesis (calendar / gmail / notes). The model
+      // and prompts live here; the desktop clients format their own rows and
+      // persist what comes back. Response shape is ConnectorSynthesisResponse:
+      // {memories: [string], tasks: [{description, priority, due_at}], profile}.
+      return _synthesizeConnectors(readBody);
     }
 
     // ---- users extras ----
@@ -705,7 +861,18 @@ class ExtraRoutes {
       if (m == 'GET') return _json(<Object>[]);
       return _json({'status': 'ok'});
     }
-    if (path == 'v1/mcp' || path == 'v1/mcp/sse' || path.startsWith('v1/mcp/')) {
+    if (path == 'v1/mcp/keys' && m == 'GET') {
+      // McpApi expects a bare list of key summaries; key management stays inert.
+      return _json(<Object>[]);
+    }
+    if (path == 'v1/mcp' || path == 'v1/mcp/' || path == 'v1/mcp/sse') {
+      // Streamable HTTP: JSON-RPC arrives as a POST body. The SSE upgrade
+      // (GET) is not served, so non-POST answers 405 like a POST-only server.
+      if (m != 'POST') return Response(405);
+      return _mcpRpc(await readBody());
+    }
+    if (path.startsWith('v1/mcp/')) {
+      // Other MCP sub-paths (transport aliases) keep the inert shell.
       return _json({
         'jsonrpc': '2.0',
         'result': {'tools': <Object>[]},
@@ -753,7 +920,408 @@ class ExtraRoutes {
     final slash = rest.indexOf('/');
     return slash < 0 ? (rest, '') : (rest.substring(0, slash), rest.substring(slash + 1));
   }
+
+  // ---- agent tools (/v1/tools/* + /v1/agent/*) ----
+
+  /// Dispatches `/v1/tools/*` into the shared tool handlers. Every answer is
+  /// the ToolResponse envelope; `result_text` is formatted for a model, not
+  /// for a screen.
+  Future<Response> _toolRoute(
+    Request req,
+    String path,
+    Map<String, String> q,
+    Future<Map<String, dynamic>> Function() readBody,
+  ) async {
+    final m = req.method;
+    final tail = path.substring('v1/tools/'.length);
+    final limit = int.tryParse(q['limit'] ?? '') ?? 10;
+    final offset = int.tryParse(q['offset'] ?? '') ?? 0;
+    if (m == 'GET' && tail == 'memories') {
+      return _toolEnvelope(
+        'get_memories',
+        _formatMemories(_knowledge.listMemories(limit: limit, offset: offset)),
+        sources: _memorySources(_knowledge.listMemories(limit: limit, offset: offset)),
+      );
+    }
+    if (m == 'POST' && tail == 'memories/search') {
+      final body = await readBody();
+      final hits = _knowledge.searchMemories(
+        (body['query'] ?? '').toString(),
+        limit: int.tryParse('${body['limit'] ?? 10}') ?? 10,
+      );
+      return _toolEnvelope('search_memories', _formatMemories(hits), sources: _memorySources(hits));
+    }
+    if (m == 'GET' && tail == 'conversations') {
+      final items = _conversations.list(limit: limit, offset: offset);
+      return _toolEnvelope('get_conversations', _formatConversations(items), sources: _conversationSources(items));
+    }
+    if (m == 'POST' && tail == 'conversations/search') {
+      final body = await readBody();
+      final needle = (body['query'] ?? '').toString().toLowerCase();
+      final items = _conversations
+          .list(limit: 50)
+          .where((c) => (c.title ?? '').toLowerCase().contains(needle))
+          .toList();
+      return _toolEnvelope('search_conversations', _formatConversations(items), sources: _conversationSources(items));
+    }
+    if (m == 'POST' && tail == 'conversations/search-chunks') {
+      final body = await readBody();
+      final needle = (body['query'] ?? '').toString().toLowerCase();
+      final lines = <String>[];
+      for (final c in _conversations.list(limit: 50)) {
+        for (final s in c.transcript ?? const <TranscriptSegment>[]) {
+          if (s.text.toLowerCase().contains(needle)) {
+            final at = Duration(milliseconds: (s.start * 1000).round());
+            lines.add(
+              '${c.title ?? c.startedAt.toIso8601String()} [${at.inMinutes}:${(at.inSeconds % 60).toString().padLeft(2, '0')}] ${s.text}',
+            );
+          }
+        }
+      }
+      return _toolEnvelope(
+        'search_conversation_chunks',
+        lines.isEmpty ? '没有找到包含 "$needle" 的片段。' : lines.take(limit).map((l) => '· $l').join('\n'),
+      );
+    }
+    if (m == 'GET' && tail == 'action-items') {
+      return _toolEnvelope(
+        'get_action_items',
+        _formatActionItems(_knowledge.listActionItems(limit: limit, offset: offset)),
+      );
+    }
+    if (m == 'POST' && tail == 'action-items') {
+      final body = await readBody();
+      final a = ActionItem(
+        id: _uuid.v4(),
+        description: (body['description'] ?? '').toString(),
+        dueAt: body['due_at'] is String ? DateTime.tryParse(body['due_at'] as String) : null,
+        conversationId: body['conversation_id'] as String?,
+      );
+      if (a.description.isEmpty) {
+        return _toolEnvelope('create_action_item', 'description 不能为空。', isError: true);
+      }
+      _knowledge.upsertActionItem(a);
+      return _toolEnvelope('create_action_item', '已创建待办：${a.description}');
+    }
+    final aiSub = _sub(tail, 'action-items/');
+    if (m == 'PATCH' && aiSub != null && aiSub.$2.isEmpty) {
+      final body = await readBody();
+      final existing = _knowledge.getActionItem(aiSub.$1);
+      if (existing == null) return _toolEnvelope('update_action_item', '待办不存在。', isError: true);
+      final updated = ActionItem(
+        id: existing.id,
+        description: body['description'] as String? ?? existing.description,
+        completed: body['completed'] as bool? ?? existing.completed,
+        createdAt: existing.createdAt,
+        completedAt: (body['completed'] as bool? ?? existing.completed) ? DateTime.now() : existing.completedAt,
+        conversationId: existing.conversationId,
+        dueAt: body['due_at'] is String ? DateTime.tryParse(body['due_at'] as String) : existing.dueAt,
+        source: existing.source,
+      );
+      _knowledge.upsertActionItem(updated);
+      return _toolEnvelope(
+        'update_action_item',
+        updated.completed ? '已完成：${updated.description}' : '已重开：${updated.description}',
+      );
+    }
+    if (m == 'POST' && tail == 'calendar-events') {
+      // No local calendar provider exists; the honest answer is an error
+      // envelope, not a silent ok.
+      return _toolEnvelope('create_calendar_event', '本地后端没有日历服务，日历事件未创建。', isError: true);
+    }
+    return _toolEnvelope(tail, '未知工具路由。', isError: true);
+  }
+
+  /// MCP Streamable-HTTP JSON-RPC dispatch for `POST /v1/mcp`. An external
+  /// agent (Claude Code, Codex, Cursor) discovers the user's data tools and
+  /// calls them here. Hand-rolled JSON-RPC: the shelf handler already owns the
+  /// HTTP transport, so no MCP library rides along.
+  Future<Response> _mcpRpc(Map<String, dynamic> req) async {
+    final id = req['id'];
+    final method = req['method'] as String? ?? '';
+    final params = req['params'] is Map ? Map<String, dynamic>.from(req['params'] as Map) : <String, dynamic>{};
+    // A notification (no id) gets an empty 200, never a result envelope.
+    Response ok(Object? result) =>
+        _json(id == null ? <String, dynamic>{} : {'jsonrpc': '2.0', 'result': result, 'id': id});
+    Response fail(int code, String message) => _json({
+      'jsonrpc': '2.0',
+      'error': {'code': code, 'message': message},
+      'id': id,
+    });
+
+    if (method.startsWith('notifications/')) return _json(<String, dynamic>{});
+    if (method == 'initialize') {
+      final requested = params['protocolVersion'] as String? ?? req['protocolVersion'] as String?;
+      return ok({
+        'protocolVersion': requested ?? '2025-11-25',
+        'capabilities': {
+          'tools': {'listChanged': false},
+        },
+        'serverInfo': {'name': 'xiaowo', 'version': '0.1.0'},
+      });
+    }
+    if (method == 'tools/list') {
+      return ok({
+        'tools': [
+          for (final t in _agentToolSpecs) {'name': t.name, 'description': t.description, 'inputSchema': t.parameters},
+        ],
+      });
+    }
+    if (method == 'tools/call') {
+      final name = params['name'] as String?;
+      _AgentToolSpec? spec;
+      for (final t in _agentToolSpecs) {
+        if (t.name == name) spec = t;
+      }
+      if (spec == null) return fail(-32602, 'unknown tool: $name');
+      final rawArgs = params['arguments'];
+      final args = rawArgs is Map ? Map<String, dynamic>.from(rawArgs) : <String, dynamic>{};
+      try {
+        final text = await spec.execute(this, args);
+        return ok({
+          'content': [
+            {'type': 'text', 'text': text},
+          ],
+          'isError': false,
+        });
+      } catch (e) {
+        return fail(-32600, 'tool failed: $e');
+      }
+    }
+    return fail(-32601, 'method not found: $method');
+  }
+
+  Response _toolEnvelope(String name, String text, {bool isError = false, List<Map<String, Object?>>? sources}) =>
+      _json({
+        'tool_name': name,
+        'result_text': text,
+        'is_error': isError,
+        if (sources != null && sources.isNotEmpty) 'sources': sources,
+      });
+
+  String _formatMemories(List<Memory> items) {
+    if (items.isEmpty) return '没有找到相关记忆。';
+    return [for (var i = 0; i < items.length; i++) '${i + 1}. ${items[i].content}'].join('\n');
+  }
+
+  List<Map<String, Object?>> _memorySources(List<Memory> items) => [
+    for (final m in items)
+      {
+        'kind': 'memory',
+        'source_id': m.id,
+        'title': m.content.length > 60 ? '${m.content.substring(0, 60)}…' : m.content,
+        'preview': m.content,
+        if (m.createdAt != null) 'created_at': m.createdAt!.toIso8601String(),
+      },
+  ];
+
+  String _formatConversations(List<Conversation> items) {
+    if (items.isEmpty) return '没有找到相关对话。';
+    return [
+      for (var i = 0; i < items.length; i++)
+        '${i + 1}. ${items[i].title ?? items[i].startedAt.toIso8601String()} (${items[i].startedAt.toIso8601String()})',
+    ].join('\n');
+  }
+
+  List<Map<String, Object?>> _conversationSources(List<Conversation> items) => [
+    for (final c in items)
+      {
+        'kind': 'conversation',
+        'source_id': c.id,
+        'title': c.title ?? c.startedAt.toIso8601String(),
+        'created_at': c.startedAt.toIso8601String(),
+      },
+  ];
+
+  String _formatActionItems(List<ActionItem> items) {
+    if (items.isEmpty) return '没有待办。';
+    return [for (final a in items) '${a.completed ? '[x]' : '[ ]'} ${a.description}'].join('\n');
+  }
+
+  // ---- connector synthesis (/v1/connectors/synthesize) ----
+
+  static const _connectorPrompt = '''
+你是用户个人资料的整理助手。阅读下面来自 {source} 的原始条目，整理成三类输出，只输出严格的 JSON：
+{"memories": ["值得长期记住的关于用户的稳定事实，1-3条"],
+ "tasks": [{"description":"待办", "priority":"high|medium|low", "due_at":"ISO8601或空"}],
+ "profile": "一句话用户职业/身份概括或空字符串"}
+只输出 JSON。''';
+
+  /// Formats the connector rows as a dense prompt, runs the local LLM, and
+  /// maps the reply to the `ConnectorSynthesisResponse` shape both desktop
+  /// clients read. Fail-open: an LLM error returns an empty synthesis, never a
+  /// 5xx — the readers retry on their side.
+  Future<Response> _synthesizeConnectors(Future<Map<String, dynamic>> Function() readBody) async {
+    final body = await readBody();
+    final source = (body['source'] ?? 'unknown').toString();
+    final items = (body['items'] as List? ?? const [])
+        .whereType<String>()
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .take(200)
+        .toList();
+    if (items.isEmpty) {
+      return _json({'memories': <Object>[], 'tasks': <Object>[], 'profile': ''});
+    }
+    final existing = (body['existing_memories'] as List? ?? const []).whereType<String>().toList();
+    final prompt = _connectorPrompt.replaceFirst('{source}', source);
+    final user = [
+      '已知已有记忆（避免重复）：',
+      if (existing.isEmpty) '无',
+      ...existing.take(200),
+      '---',
+      '以下是要整理的条目：',
+      ...items,
+    ].join('\n');
+    final Map<String, dynamic> parsed;
+    try {
+      final reply = await _llm.complete([
+        {'role': 'system', 'content': prompt},
+        {'role': 'user', 'content': user},
+      ], temperature: 0.2);
+      parsed = _extractConnectorJson(reply.content);
+    } on LlmException {
+      return _json({'memories': <Object>[], 'tasks': <Object>[], 'profile': ''});
+    }
+    final memoriesRaw = parsed['memories'];
+    final memories = memoriesRaw is List
+        ? memoriesRaw.whereType<String>().map((s) => s.trim()).where((s) => s.isNotEmpty).toList()
+        : const <String>[];
+    final tasksRaw = parsed['tasks'];
+    final tasks = <Map<String, dynamic>>[];
+    if (tasksRaw is List) {
+      for (final t in tasksRaw) {
+        if (t is! Map) continue;
+        final description = '${t['description'] ?? ''}'.trim();
+        if (description.isEmpty) continue;
+        final priority = '${t['priority'] ?? ''}'.trim();
+        final dueRaw = '${t['due_at'] ?? ''}'.trim();
+        tasks.add({
+          'description': description,
+          'priority': priority == 'high' || priority == 'low' ? priority : 'medium',
+          if (dueRaw.isNotEmpty) 'due_at': dueRaw,
+        });
+      }
+    }
+    return _json({'memories': memories, 'tasks': tasks, 'profile': (parsed['profile'] ?? '').toString()});
+  }
+
+  /// The outermost `{...}` decoded as a map; empty on prose.
+  static Map<String, dynamic> _extractConnectorJson(String raw) {
+    final start = raw.indexOf('{');
+    final end = raw.lastIndexOf('}');
+    if (start < 0 || end <= start) return {};
+    try {
+      final decoded = jsonDecode(raw.substring(start, end + 1));
+      return decoded is Map<String, dynamic> ? decoded : {};
+    } catch (_) {
+      return {};
+    }
+  }
 }
+
+/// One agent-facing tool: the wire shape for `/v1/agent/tools` plus an
+/// executor for `/v1/agent/execute-tool`, reusing the same handlers the
+/// desktop `/v1/tools/*` routes serve.
+class _AgentToolSpec {
+  const _AgentToolSpec(this.name, this.description, this.parameters, this.execute);
+
+  final String name;
+  final String description;
+  final Map<String, Object?> parameters;
+  final Future<String> Function(ExtraRoutes self, Map<String, dynamic> params) execute;
+
+  Map<String, Object?> asWire() => {'name': name, 'description': description, 'parameters': parameters};
+}
+
+final List<_AgentToolSpec> _agentToolSpecs = [
+  _AgentToolSpec(
+    'get_memories',
+    'List the user\'s saved memories, newest first.',
+    {
+      'type': 'object',
+      'properties': {
+        'limit': {'type': 'integer', 'description': 'Max items (default 10)'},
+        'offset': {'type': 'integer'},
+      },
+    },
+    (self, params) async => self._formatMemories(
+      self._knowledge.listMemories(
+        limit: int.tryParse('${params['limit'] ?? 10}') ?? 10,
+        offset: int.tryParse('${params['offset'] ?? 0}') ?? 0,
+      ),
+    ),
+  ),
+  _AgentToolSpec(
+    'search_memories',
+    'Search the user\'s memories by keyword.',
+    {
+      'type': 'object',
+      'properties': {
+        'query': {'type': 'string'},
+        'limit': {'type': 'integer'},
+      },
+      'required': ['query'],
+    },
+    (self, params) async => self._formatMemories(
+      self._knowledge.searchMemories('${params['query'] ?? ''}', limit: int.tryParse('${params['limit'] ?? 10}') ?? 10),
+    ),
+  ),
+  _AgentToolSpec(
+    'get_conversations',
+    'List the user\'s recorded conversations, newest first.',
+    {
+      'type': 'object',
+      'properties': {
+        'limit': {'type': 'integer'},
+        'offset': {'type': 'integer'},
+      },
+    },
+    (self, params) async => self._formatConversations(
+      self._conversations.list(
+        limit: int.tryParse('${params['limit'] ?? 10}') ?? 10,
+        offset: int.tryParse('${params['offset'] ?? 0}') ?? 0,
+      ),
+    ),
+  ),
+  _AgentToolSpec(
+    'search_conversations',
+    'Search conversation titles by keyword.',
+    {
+      'type': 'object',
+      'properties': {
+        'query': {'type': 'string'},
+        'limit': {'type': 'integer'},
+      },
+      'required': ['query'],
+    },
+    (self, params) async {
+      final needle = '${params['query'] ?? ''}'.toLowerCase();
+      final items = self._conversations
+          .list(limit: 50)
+          .where((c) => (c.title ?? '').toLowerCase().contains(needle))
+          .toList();
+      return self._formatConversations(items);
+    },
+  ),
+  _AgentToolSpec(
+    'get_action_items',
+    'List the user\'s to-do items.',
+    {
+      'type': 'object',
+      'properties': {
+        'limit': {'type': 'integer'},
+        'offset': {'type': 'integer'},
+      },
+    },
+    (self, params) async => self._formatActionItems(
+      self._knowledge.listActionItems(
+        limit: int.tryParse('${params['limit'] ?? 10}') ?? 10,
+        offset: int.tryParse('${params['offset'] ?? 0}') ?? 0,
+      ),
+    ),
+  ),
+];
 
 Response _json(Object? data, {int status = 200}) =>
     Response(status, body: jsonEncode(data), headers: {'content-type': 'application/json'});

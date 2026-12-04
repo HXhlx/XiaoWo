@@ -1,0 +1,182 @@
+import 'dart:async';
+import 'dart:convert';
+
+/// One tool the client declared it can execute this turn.
+///
+/// Descriptions and argument schemas mirror the mobile surface
+/// (`app/lib/services/device_tools/device_tool_surface.dart`) so one
+/// model-facing contract covers both platforms. This local copy is the
+/// catalog the backend filters the client's `device_tools` list against.
+class DeviceToolSpec {
+  const DeviceToolSpec({required this.name, required this.description, required this.inputSchema});
+
+  final String name;
+  final String description;
+  final Map<String, dynamic> inputSchema;
+}
+
+const List<DeviceToolSpec> deviceToolCatalog = [
+  DeviceToolSpec(
+    name: 'search_contacts',
+    description:
+        "Resolve a person's name to their phone numbers and email addresses from the local Contacts store. "
+        "Use before propose_message when the user names a person instead of giving a handle.",
+    inputSchema: {
+      'type': 'object',
+      'properties': {
+        'query': {'type': 'string', 'description': 'Name or partial name to search for.'},
+        'limit': {'type': 'number', 'description': 'Maximum contacts to return (default 10, max 50).'},
+      },
+      'required': ['query'],
+    },
+  ),
+  DeviceToolSpec(
+    name: 'propose_message',
+    description:
+        'Open the system message composer prefilled with a recipient and body. iOS requires the user to tap Send; '
+        'the result reports whether they sent or cancelled. This does not send on its own.',
+    inputSchema: {
+      'type': 'object',
+      'properties': {
+        'to': {
+          'type': 'array',
+          'items': {'type': 'string'},
+          'description': 'Recipient phone numbers or emails.',
+        },
+        'text': {'type': 'string', 'description': 'Exact message body to prefill.'},
+        'subject': {'type': 'string', 'description': 'Optional subject, when the device supports it.'},
+      },
+      'required': ['to', 'text'],
+    },
+  ),
+  DeviceToolSpec(
+    name: 'request_permission',
+    description:
+        'Ask the user for a device permission this turn needs. Call only when a tool result says '
+        'next_tool=request_permission, and pass the type it named. On iOS the only supported type is contacts.',
+    inputSchema: {
+      'type': 'object',
+      'properties': {
+        'type': {'type': 'string', 'description': 'Which permission to ask for (iOS: contacts).'},
+      },
+      'required': ['type'],
+    },
+  ),
+];
+
+/// The in-flight device tool calls of one backend. Call ids are registered
+/// before their SSE `tool:` frame goes out, so a client that answers before
+/// the server starts awaiting still lands; a timed-out or late id is a no-op.
+class PendingDeviceTools {
+  final _pending = <String, Completer<Map<String, dynamic>>>{};
+
+  Completer<Map<String, dynamic>> register(String callId) =>
+      _pending.putIfAbsent(callId, () => Completer<Map<String, dynamic>>());
+
+  /// Waits for the result POSTed for [callId]. Throws [TimeoutException]
+  /// past [timeout]; the entry is consumed either way, so a late POST for a
+  /// timed-out or stale id is ignored (idempotent).
+  Future<Map<String, dynamic>> awaitResult(String callId, Duration timeout) async {
+    final completer = _pending.remove(callId);
+    if (completer == null) throw TimeoutException('device tool call $callId is not pending');
+    return completer.future.timeout(timeout);
+  }
+
+  /// The entry is left for [awaitResult] to consume, because the result POST
+  /// can land while the SSE stream is still parked on the yield that emitted
+  /// the tool frame (before the await starts).
+  void complete(String callId, Map<String, dynamic> result) {
+    final completer = _pending[callId];
+    if (completer != null && !completer.isCompleted) completer.complete(result);
+  }
+
+  /// Resolves the still-outstanding calls in [callIds] — the ones one SSE
+  /// stream registered — with a failure, so a closed or cancelled stream
+  /// leaves nothing dangling. Other streams' calls are untouched.
+  void failAll(Iterable<String> callIds, [String reason = 'stream_closed']) {
+    for (final callId in callIds) {
+      final completer = _pending.remove(callId);
+      if (completer != null && !completer.isCompleted) {
+        completer.complete({'ok': false, 'reason': reason});
+      }
+    }
+  }
+}
+
+/// Prompt-level tool protocol for models without native tool-calling (the
+/// on-device surface only has `stream`/`complete`). The model either answers
+/// in natural language or emits exactly one JSON object naming a tool; the
+/// chat loop parses it, runs the tool on the client, and feeds the result
+/// back as the next user message.
+String toolProtocolPrompt(List<DeviceToolSpec> tools) {
+  final entries = tools
+      .map((t) {
+        final args = (t.inputSchema['properties'] as Map?) ?? const {};
+        final params = args.entries.map((e) => '${e.key}(${(e.value as Map)['type'] ?? 'any'})').join(', ');
+        return '- ${t.name}($params): ${t.description}';
+      })
+      .join('\n');
+  return [
+    '',
+    '## 设备工具',
+    '本次对话中，设备上有以下工具可供调用：',
+    entries,
+    '当且仅当你需要使用工具时，只输出一行严格的 JSON（不要输出任何其他文字）：',
+    '{"tool": "工具名", "arguments": {参数对象}}',
+    '系统会执行该工具并把结果作为新的用户消息发回，你再继续。',
+    '如果不需要任何工具，直接用自然语言回答，不要以 { 开头。',
+    '',
+  ].join('\n');
+}
+
+/// Extracts the model's JSON tool call from [text]: the first balanced
+/// `{...}` block that decodes into a map with a string `tool`. Null when the
+/// model answered in natural language (or emitted unusable JSON) — the
+/// caller treats that text as the final answer.
+Map<String, dynamic>? parseToolCall(String text) {
+  final block = _firstBalancedObject(text);
+  if (block == null) return null;
+  final dynamic decoded;
+  try {
+    decoded = jsonDecode(block);
+  } catch (_) {
+    return null;
+  }
+  if (decoded is! Map || decoded['tool'] is! String) return null;
+  final args = decoded['arguments'];
+  return {
+    'tool': decoded['tool'] as String,
+    'arguments': args is Map ? Map<String, dynamic>.from(args) : <String, dynamic>{},
+  };
+}
+
+/// First `{...}` whose braces balance, ignoring braces inside JSON strings.
+String? _firstBalancedObject(String text) {
+  final start = text.indexOf('{');
+  if (start < 0) return null;
+  var depth = 0;
+  var inString = false;
+  var escaped = false;
+  for (var i = start; i < text.length; i++) {
+    final ch = text[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch == r'\') {
+        escaped = true;
+      } else if (ch == '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (ch == '"') {
+      inString = true;
+    } else if (ch == '{') {
+      depth++;
+    } else if (ch == '}') {
+      depth--;
+      if (depth == 0) return text.substring(start, i + 1);
+    }
+  }
+  return null;
+}

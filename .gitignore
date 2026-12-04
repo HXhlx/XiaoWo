@@ -181,6 +181,7 @@ startup-script.sh
 app/lib/env/dev_env.g.dart
 app/lib/env/prod_env.g.dart
 /app/lib/libobjectbox.dylib
+/app/lib/objectbox.dll
 /app/lib/objectbox-model.json
 
 /backend/scripts/research

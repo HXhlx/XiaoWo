@@ -14,14 +14,14 @@ class TranscriptSegment {
   });
 
   factory TranscriptSegment.fromJson(Map<String, dynamic> j) => TranscriptSegment(
-        text: j['text'] as String,
-        isUser: j['is_user'] as bool,
-        start: (j['start'] as num).toDouble(),
-        end: (j['end'] as num).toDouble(),
-        speaker: j['speaker'] as String? ?? 'SPEAKER_00',
-        speakerId: j['speaker_id'] as int?,
-        personId: j['person_id'] as String?,
-      );
+    text: j['text'] as String,
+    isUser: j['is_user'] as bool,
+    start: (j['start'] as num).toDouble(),
+    end: (j['end'] as num).toDouble(),
+    speaker: j['speaker'] as String? ?? 'SPEAKER_00',
+    speakerId: j['speaker_id'] as int?,
+    personId: j['person_id'] as String?,
+  );
 
   final String text;
   final bool isUser;
@@ -32,14 +32,14 @@ class TranscriptSegment {
   final String? personId;
 
   Map<String, dynamic> toJson() => {
-        'text': text,
-        'is_user': isUser,
-        'start': start,
-        'end': end,
-        'speaker': speaker,
-        if (speakerId != null) 'speaker_id': speakerId,
-        if (personId != null) 'person_id': personId,
-      };
+    'text': text,
+    'is_user': isUser,
+    'start': start,
+    'end': end,
+    'speaker': speaker,
+    if (speakerId != null) 'speaker_id': speakerId,
+    if (personId != null) 'person_id': personId,
+  };
 }
 
 /// Minimal structural projection of the Omi Conversation. Fields kept are the
@@ -59,29 +59,26 @@ class Conversation {
     this.transcript,
     this.photos = const [],
     this.discarded = false,
+    this.audioFile,
+    this.conversationAudio,
+    this.structured,
+    this.appResults,
+    this.suggestedSummarizationApps,
   });
 
   factory Conversation.fromJson(Map<String, dynamic> j) => Conversation(
-        id: j['id'] as String,
-        startedAt: DateTime.parse(j['started_at'] as String),
-        finishedAt: j['finished_at'] == null
-            ? null
-            : DateTime.parse(j['finished_at'] as String),
-        status: j['status'] as String? ?? 'processing',
-        source: j['source'] as String? ?? 'desktop',
-        language: j['language'] as String? ?? 'zh',
-        title: j['title'] as String?,
-        visibility: j['visibility'] as String? ?? 'private',
-        transcript: (j['transcript'] as List?)
-            ?.map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        photos: (j['photos'] as List?)
-                ?.whereType<Map>()
-                .map((e) => Map<String, Object?>.from(e))
-                .toList() ??
-            const [],
-        discarded: j['discarded'] as bool? ?? false,
-      );
+    id: j['id'] as String,
+    startedAt: DateTime.parse(j['started_at'] as String),
+    finishedAt: j['finished_at'] == null ? null : DateTime.parse(j['finished_at'] as String),
+    status: j['status'] as String? ?? 'processing',
+    source: j['source'] as String? ?? 'desktop',
+    language: j['language'] as String? ?? 'zh',
+    title: j['title'] as String?,
+    visibility: j['visibility'] as String? ?? 'private',
+    transcript: (j['transcript'] as List?)?.map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>)).toList(),
+    photos: (j['photos'] as List?)?.whereType<Map>().map((e) => Map<String, Object?>.from(e)).toList() ?? const [],
+    discarded: j['discarded'] as bool? ?? false,
+  );
 
   final String id;
   final DateTime startedAt;
@@ -95,22 +92,47 @@ class Conversation {
   final List<Map<String, Object?>> photos;
   final bool discarded;
 
+  /// Kept-capture playback wiring, set by `ConversationStore.get` when the
+  /// capture kept audio (local-diar active): one `audio_files` entry and the
+  /// `conversation_audio` spans stamp, both in the remote wire shape the app's
+  /// transcript-seek player already consumes. Null when nothing was kept.
+  final Map<String, Object?>? audioFile;
+  final Map<String, Object?>? conversationAudio;
+
+  /// The `structured` column payload (notes/action-item JSON), decoded on read
+  /// by `ConversationStore.get`. Emitted as an object — the client decoder
+  /// requires the key to exist and be non-null (GeneratedStructured tolerates
+  /// an empty one).
+  final Map<String, dynamic>? structured;
+
+  /// Conversation-processing app outputs (`{app_id, content}`), null when no
+  /// app ran. The client reads these as `apps_results`.
+  final List<Map<String, dynamic>>? appResults;
+
+  /// Apps the client may offer to re-run on this conversation. Null leaves the
+  /// key off the wire; the client defaults it to an empty list.
+  final List<String>? suggestedSummarizationApps;
+
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'started_at': startedAt.toIso8601String(),
-        if (finishedAt != null) 'finished_at': finishedAt!.toIso8601String(),
-        'status': status,
-        'source': source,
-        'language': language,
-        if (title != null) 'title': title,
-        'visibility': visibility,
-        if (transcript != null)
-          'transcript': transcript!.map((s) => s.toJson()).toList(),
-        if (photos.isNotEmpty) 'photos': photos,
-        'discarded': discarded,
-        // Local-build defaults that client UI reads and tolerates missing.
-        'apps_results': <Object>[],
-        'audio_files': <Object>[],
-        'recording': false,
-      };
+    'id': id,
+    'started_at': startedAt.toIso8601String(),
+    'created_at': startedAt.toIso8601String(),
+    'finished_at': finishedAt?.toIso8601String(),
+    'status': status,
+    'source': source,
+    'language': language,
+    if (title != null) 'title': title,
+    'visibility': visibility,
+    if (transcript != null) 'transcript': transcript!.map((s) => s.toJson()).toList(),
+    'transcript_segments': transcript?.map((s) => s.toJson()).toList() ?? const <Object>[],
+    if (photos.isNotEmpty) 'photos': photos,
+    'discarded': discarded,
+    'structured': structured ?? <String, dynamic>{},
+    // Local-build defaults that client UI reads and tolerates missing.
+    'apps_results': appResults ?? <Object>[],
+    if (suggestedSummarizationApps != null) 'suggested_summarization_apps': suggestedSummarizationApps,
+    'audio_files': audioFile == null ? <Object>[] : [audioFile],
+    'recording': audioFile != null,
+    if (conversationAudio != null) 'conversation_audio': conversationAudio,
+  };
 }

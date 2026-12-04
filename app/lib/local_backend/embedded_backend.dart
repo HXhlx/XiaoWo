@@ -3,6 +3,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
+import 'package:omi/local_backend/objectbox_vector_index.dart';
 import 'package:omi/local_backend/on_device_surfaces.dart';
 import 'package:omi/services/auth/auth_token_result.dart';
 import 'package:omi/services/auth_service.dart';
@@ -25,6 +26,7 @@ class EmbeddedLocalBackend {
 
   static LocalBackendServer? _server;
   static String? _baseUrl;
+  static MemoryVectorIndex? _vectorIndex;
 
   /// Base URL the embedded server is reachable at, or null if it never bound.
   static String? get baseUrl => _baseUrl;
@@ -64,8 +66,14 @@ class EmbeddedLocalBackend {
     try {
       onDevice = await OnDeviceInferenceSurfaces.create();
     } catch (_) {}
+    // Memory-vector HNSW accelerator. openObjectBoxVectorIndex never throws —
+    // it returns null (missing native lib / disk error), and the backend's
+    // exact cosine scan then serves vector search.
+    final vectorIndex = await openObjectBoxVectorIndex();
+    _vectorIndex = vectorIndex;
     final server = await LocalBackendServer.start(
       dbPath: '${support.path}/omi_local.db',
+      vectorIndex: vectorIndex,
       localStt: onDevice?.sttByCard,
       localLlm: onDevice?.llmByCard,
       localTts: onDevice?.ttsByCard,
@@ -88,6 +96,8 @@ class EmbeddedLocalBackend {
     final server = _server;
     _server = null;
     _baseUrl = null;
+    _vectorIndex?.dispose();
+    _vectorIndex = null;
     await server?.close();
   }
 }
