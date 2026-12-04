@@ -43,8 +43,9 @@ class ConversationPipeline {
 从下面的对话转写中抽取值得长期记住的关于用户的稳定事实（偏好、人物关系、长期计划）。
 输出严格的 JSON 数组：["事实1", "事实2"]。若没有，输出 []。只输出 JSON。''';
 
-  /// Runs notes + memory extraction for one conversation. Idempotent: marks
-  /// the conversation `completed` and writes `structured` notes back.
+  /// Runs notes + memory extraction + the enabled conversation-processing
+  /// apps for one conversation. Idempotent: marks the conversation `completed`
+  /// and writes `structured` notes (with `apps_results`) back.
   Future<PipelineResult> process(String conversationId) async {
     final conv = _conversations.get(conversationId);
     if (conv == null) {
@@ -56,11 +57,12 @@ class ConversationPipeline {
     }
 
     final notes = await _notes(transcript);
-    _conversations.setStructured(conversationId, notes);
-
     final memories = await _memories(transcript, conversationId);
     final items = _actionItems(notes, conversationId);
+    final appResults = await _runApps(transcript);
 
+    // Upsert first: it writes a null `structured`, so the notes payload has to
+    // land after it or it is wiped.
     _conversations.upsert(
       Conversation(
         id: conv.id,
@@ -74,6 +76,7 @@ class ConversationPipeline {
         discarded: conv.discarded,
       ),
     );
+    _conversations.setStructured(conversationId, {...notes, 'apps_results': appResults});
 
     return PipelineResult(
       conversationId: conversationId,
@@ -81,6 +84,75 @@ class ConversationPipeline {
       memories: memories.length,
       actionItems: items.length,
     );
+  }
+
+  /// Runs one conversation-processing app on demand (the `reprocess?app_id=`
+  /// path) and folds its result into `structured.apps_results`. Returns the
+  /// new entry, or null when the app is unknown or the call fails.
+  Future<Map<String, dynamic>?> processApp(String conversationId, String appId) async {
+    final conv = _conversations.get(conversationId);
+    if (conv == null) return null;
+    final transcript = _transcriptText(conv);
+    if (transcript.trim().isEmpty) return null;
+    final app = _appById(appId);
+    if (app == null) return null;
+    final result = await _runApp(app, transcript);
+    if (result == null) return null;
+
+    final existing = conv.structured ?? const <String, dynamic>{};
+    final merged = [
+      for (final r in (existing['apps_results'] as List? ?? const []))
+        if (r is Map && r['app_id'] != appId) Map<String, dynamic>.from(r),
+      result,
+    ];
+    _conversations.setStructured(conversationId, {...existing, 'apps_results': merged});
+    return result;
+  }
+
+  /// Every enabled catalog app that processes a conversation's transcript.
+  Future<List<Map<String, dynamic>>> _runApps(String transcript) async {
+    final enabled = _conversations.enabledAppIds().toSet();
+    final out = <Map<String, dynamic>>[];
+    for (final app in _conversations.appCatalog) {
+      if (!_isConversationProcessing(app)) continue;
+      if (!enabled.contains(app['id'])) continue;
+      final result = await _runApp(app, transcript);
+      if (result != null) out.add(result);
+    }
+    return out;
+  }
+
+  Future<Map<String, dynamic>?> _runApp(Map<String, dynamic> app, String transcript) async {
+    try {
+      final reply = await _llm.complete([
+        {'role': 'system', 'content': _appPrompt(app)},
+        {'role': 'user', 'content': transcript},
+      ], temperature: 0.3);
+      final content = reply.content.trim();
+      if (content.isEmpty) return null;
+      return {'app_id': app['id'], 'content': content};
+    } on LlmException {
+      return null;
+    }
+  }
+
+  Map<String, dynamic>? _appById(String appId) {
+    for (final a in _conversations.appCatalog) {
+      if (a['id'] == appId) return a;
+    }
+    return null;
+  }
+
+  static bool _isConversationProcessing(Map<String, dynamic> app) {
+    final caps = app['capabilities'];
+    return caps is List && caps.contains('conversation_processing');
+  }
+
+  static String _appPrompt(Map<String, dynamic> app) {
+    final name = app['name'] ?? app['id'];
+    final description = app['description'] ?? '';
+    return '你是「$name」。$description\n'
+        '阅读下面的对话转写并完成你的职责，用简明、结构清晰的中文输出结果，不要复述角色设定。';
   }
 
   Future<Map<String, dynamic>> _notes(String transcript) async {

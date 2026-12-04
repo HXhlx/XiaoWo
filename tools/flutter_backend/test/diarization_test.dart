@@ -22,18 +22,13 @@ void main() {
     ];
 
     test('the span with the longest overlap labels each segment', () {
-      final spans = [
-        const DiarSpan(start: 0, end: 2.5, speaker: 1),
-        const DiarSpan(start: 2.5, end: 6, speaker: 0),
-      ];
+      final spans = [const DiarSpan(start: 0, end: 2.5, speaker: 1), const DiarSpan(start: 2.5, end: 6, speaker: 0)];
       // 'b' (2–5) overlaps span 0 by 0.5s and span 1 by 2.5s → speaker 0.
       expect(matchSpeakers(segments, spans), ['SPEAKER_01', 'SPEAKER_00', 'SPEAKER_00']);
     });
 
     test('a segment with no overlapping span keeps its live label', () {
-      final labelled = [
-        TranscriptSegment(text: 'a', isUser: true, start: 0, end: 1, speaker: 'SPEAKER_07'),
-      ];
+      final labelled = [TranscriptSegment(text: 'a', isUser: true, start: 0, end: 1, speaker: 'SPEAKER_07')];
       expect(matchSpeakers(labelled, const [DiarSpan(start: 5, end: 6, speaker: 0)]), ['SPEAKER_07']);
     });
 
@@ -156,15 +151,17 @@ void main() {
     final audio = Uint8List.fromList(List<int>.filled(8000 * 2 * 12, 7));
 
     test('the kept capture is diarized and labelled at finalize, then retained', () async {
-      final diar = _FakeDiar(spans: const [
-        DiarSpan(start: 0, end: 2.5, speaker: 1),
-        DiarSpan(start: 2.5, end: 6, speaker: 0),
-      ]);
+      final diar = _FakeDiar(
+        spans: const [DiarSpan(start: 0, end: 2.5, speaker: 1), DiarSpan(start: 2.5, end: 6, speaker: 0)],
+      );
       final (server, path) = await _boot(diar: diar);
       final db2 = _openSide(path);
-      await _capture(server, audio,
-          clientConversationId: 'c1',
-          until: () => ConversationStore(db2).conversationAudio('c1')?.pcm.length == audio.length);
+      await _capture(
+        server,
+        audio,
+        clientConversationId: 'c1',
+        until: () => ConversationStore(db2).conversationAudio('c1')?.pcm.length == audio.length,
+      );
 
       // Rows exist before finalize, with the whole capture.
       final kept = ConversationStore(db2).conversationAudio('c1');
@@ -172,7 +169,7 @@ void main() {
       expect(kept!.pcm.length, audio.length);
       expect(kept.sampleRate, 8000);
 
-      _seedConversation(db2, 'c1');
+      _seedConversation(db2, 'c1', withTranscript: false);
       final fin = await http.post(Uri.parse('${server.uri}/v1/conversations/c1/finalize'));
       expect(fin.statusCode, 200, reason: fin.body);
 
@@ -182,8 +179,11 @@ void main() {
       final conv = jsonDecode((await http.get(Uri.parse('${server.uri}/v1/conversations/c1'))).body);
       final speakers = [for (final s in conv['transcript'] as List) s['speaker']];
       expect(speakers, ['SPEAKER_01', 'SPEAKER_00']);
-      expect(ConversationStore(db2).conversationAudio('c1')?.pcm.length, audio.length,
-          reason: 'audio stays after finalize for the retention window');
+      expect(
+        ConversationStore(db2).conversationAudio('c1')?.pcm.length,
+        audio.length,
+        reason: 'audio stays after finalize for the retention window',
+      );
     });
 
     test('finalize without kept audio leaves the transcript untouched', () async {
@@ -200,10 +200,13 @@ void main() {
     test('a diarizer error never blocks the pipeline and keeps the audio', () async {
       final (server, path) = await _boot(diar: _FakeDiar(error: StateError('model exploded')));
       final db2 = _openSide(path);
-      await _capture(server, audio,
-          clientConversationId: 'c1',
-          until: () => ConversationStore(db2).conversationAudio('c1')?.pcm.length == audio.length);
-      _seedConversation(db2, 'c1');
+      await _capture(
+        server,
+        audio,
+        clientConversationId: 'c1',
+        until: () => ConversationStore(db2).conversationAudio('c1')?.pcm.length == audio.length,
+      );
+      _seedConversation(db2, 'c1', withTranscript: false);
       final fin = await http.post(Uri.parse('${server.uri}/v1/conversations/c1/finalize'));
       expect(fin.statusCode, 200, reason: fin.body);
       expect(ConversationStore(db2).conversationAudio('c1')?.pcm.length, audio.length);
@@ -220,9 +223,12 @@ void main() {
     test('a late client_conversation_id moves the kept rows under the real id', () async {
       final (server, path) = await _boot(diar: _FakeDiar());
       final db2 = _openSide(path);
-      await _capture(server, audio,
-          lateConversationId: 'late',
-          until: () => ConversationStore(db2).conversationAudio('late')?.pcm.length == audio.length);
+      await _capture(
+        server,
+        audio,
+        lateConversationId: 'late',
+        until: () => ConversationStore(db2).conversationAudio('late')?.pcm.length == audio.length,
+      );
       expect(ConversationStore(db2).conversationAudio('late')!.pcm.length, audio.length);
     });
 
@@ -231,28 +237,29 @@ void main() {
       final flip = _FlipDenoise();
       final (server, _) = await _boot(stt: stt, denoise: flip);
       // Model present but switch off: the stream is untouched.
-      await _capture(server, audio,
-          clientConversationId: 'c1', until: () => stt.firstBytes.isNotEmpty);
+      await _capture(server, audio, clientConversationId: 'c1', until: () => stt.firstBytes.isNotEmpty);
       expect(stt.firstBytes, [7], reason: 'off: raw chunk reaches STT');
       expect(flip.sessions, 0, reason: 'no session while the switch is off');
 
       stt.firstBytes.clear();
-      await http.put(Uri.parse('${server.uri}/v1/provider/model'),
-          body: jsonEncode({'id': 'local-denoise', 'sizeBytes': 1}));
+      await http.put(
+        Uri.parse('${server.uri}/v1/provider/model'),
+        body: jsonEncode({'id': 'local-denoise', 'sizeBytes': 1}),
+      );
       await http.put(Uri.parse('${server.uri}/v1/provider/flags'), body: jsonEncode({'audio_denoise': true}));
-      await _capture(server, audio,
-          clientConversationId: 'c2', until: () => flip.freed == 1);
+      await _capture(server, audio, clientConversationId: 'c2', until: () => flip.freed == 1);
       expect(flip.sessions, 1, reason: 'one session per connection');
       expect(flip.freed, 1, reason: 'freed when the capture ends');
       expect(stt.firstBytes, [0xF8], reason: 'denoised chunk reaches STT');
 
       final failing = _RecordingStt();
       final (server2, _) = await _boot(stt: failing, denoise: _ThrowingDenoise());
-      await http.put(Uri.parse('${server2.uri}/v1/provider/model'),
-          body: jsonEncode({'id': 'local-denoise', 'sizeBytes': 1}));
+      await http.put(
+        Uri.parse('${server2.uri}/v1/provider/model'),
+        body: jsonEncode({'id': 'local-denoise', 'sizeBytes': 1}),
+      );
       await http.put(Uri.parse('${server2.uri}/v1/provider/flags'), body: jsonEncode({'audio_denoise': true}));
-      await _capture(server2, audio,
-          clientConversationId: 'c3', until: () => failing.firstBytes.isNotEmpty);
+      await _capture(server2, audio, clientConversationId: 'c3', until: () => failing.firstBytes.isNotEmpty);
       expect(failing.firstBytes, [7], reason: 'failure passes the raw chunk through');
     });
   });
@@ -260,11 +267,7 @@ void main() {
 
 /// Boots an embedded server on a temp DB with the local-diar model marked
 /// downloaded (so `/v4/listen` keeps audio) and the given surfaces injected.
-Future<(LocalBackendServer, String)> _boot({
-  _RecordingStt? stt,
-  _FakeDiar? diar,
-  DenoiseSurface? denoise,
-}) async {
+Future<(LocalBackendServer, String)> _boot({_RecordingStt? stt, _FakeDiar? diar, DenoiseSurface? denoise}) async {
   final dir = Directory.systemTemp.createTempSync('xiaowo_diar_');
   addTearDown(() => dir.deleteSync(recursive: true));
   final path = '${dir.path}/test.db';
@@ -276,8 +279,10 @@ Future<(LocalBackendServer, String)> _boot({
   );
   addTearDown(server.close);
   if (diar != null) {
-    final res = await http.put(Uri.parse('${server.uri}/v1/provider/model'),
-        body: jsonEncode({'id': 'local-diar', 'sizeBytes': 1}));
+    final res = await http.put(
+      Uri.parse('${server.uri}/v1/provider/model'),
+      body: jsonEncode({'id': 'local-diar', 'sizeBytes': 1}),
+    );
     expect(res.statusCode, 200);
   }
   return (server, path);
@@ -296,7 +301,8 @@ Future<void> _capture(
 }) async {
   final q = clientConversationId == null ? '' : '&client_conversation_id=$clientConversationId';
   final channel = IOWebSocketChannel.connect(
-      Uri.parse('${server.uri}/v4/listen?sample_rate=8000$q').replace(scheme: 'ws'));
+    Uri.parse('${server.uri}/v4/listen?sample_rate=8000$q').replace(scheme: 'ws'),
+  );
   await channel.ready;
   final events = <String>[];
   final completed = Completer<void>();
@@ -337,12 +343,16 @@ LocalDb _openSide(String path) {
   return db2;
 }
 
-void _seedConversation(LocalDb db, String id) {
+/// Seeds the conversations row. [withTranscript] seeds two segments — skip it
+/// for live captures, where `/v4/listen` now persists the streamed segments
+/// itself and a seeded pair would duplicate them.
+void _seedConversation(LocalDb db, String id, {bool withTranscript = true}) {
   db.db.execute(
     'INSERT INTO conversations (id, started_at, finished_at, status, source, language) '
     "VALUES (?, '2026-01-01T00:00:00.000', '2026-01-01T00:01:00.000', 'completed', 'phone', 'zh')",
     [id],
   );
+  if (!withTranscript) return;
   db.db.execute(
     'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker) VALUES (?, ?, 0, 2, ?), (?, ?, 3, 5, ?)',
     [id, 'a', 'SPEAKER_00', id, 'b', 'SPEAKER_00'],
@@ -353,13 +363,15 @@ class _RecordingStt implements SttSurface {
   final firstBytes = <int>[];
 
   @override
-  Future<SttResult> transcribePcm(Uint8List pcm16,
-      {int sampleRate = 16000, int channels = 1, String? language}) async {
+  Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
     if (pcm16.isNotEmpty) firstBytes.add(pcm16.first);
-    return SttResult(text: 'a b', segments: [
-      SttSegment(text: 'a', start: 0, end: 2),
-      SttSegment(text: 'b', start: 3, end: 5),
-    ]);
+    return SttResult(
+      text: 'a b',
+      segments: [
+        SttSegment(text: 'a', start: 0, end: 2),
+        SttSegment(text: 'b', start: 3, end: 5),
+      ],
+    );
   }
 
   @override
@@ -400,8 +412,7 @@ class _FlipSession implements DenoiseSession {
   final void Function() onFree;
 
   @override
-  Uint8List process(Uint8List pcm16, {int sampleRate = 16000}) =>
-      Uint8List.fromList([for (final b in pcm16) b ^ 0xFF]);
+  Uint8List process(Uint8List pcm16, {int sampleRate = 16000}) => Uint8List.fromList([for (final b in pcm16) b ^ 0xFF]);
 
   @override
   void free() => onFree();

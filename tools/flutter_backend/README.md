@@ -37,7 +37,32 @@ for the card list, the on-device model download sources, and the card switches.
 - **conversations**: list/get/create-from-segments/delete/finalize/reprocess/
   title/visibility/starred/count/live/search/segments — with an in-process
   pipeline on `finalize` (LLM notes + memory extraction + action-item
-  derivation, replacing the Cloud Tasks sweeper).
+  derivation, replacing the Cloud Tasks sweeper). Every enabled
+  `conversation_processing` app runs in that pipeline and its output lands in
+  the conversation's `apps_results` / `suggested_summarization_apps`;
+  `reprocess?app_id=` re-runs one app.
+- **agent tools**: `/v1/tools/*` (memories, conversations, search-chunks,
+  action-items CRUD, calendar-events) answers the desktop `ToolResponse`
+  envelope `{tool_name, result_text, is_error, sources}`; `/v1/agent/tools`
+  and `/v1/agent/execute-tool` describe and run the same tool set.
+- **chat tools**: `/v2/messages` honours a `device_tools` list — the loop
+  emits `tool: <base64 {call_id,tool,arguments}>` SSE frames for tools only the
+  device can run, waits for `POST /v2/messages/device-tool/{call_id}/result`
+  (180 s timeout), and feeds the result back. `/v2/chat/completions` passes
+  OpenAI `tools`/`tool_choice` through the same prompt-level protocol and
+  answers `tool_calls` + `finish_reason: "tool_calls"`. The on-device models
+  have no native tool calling, so both paths use a JSON output protocol.
+- **mcp**: `POST v1/mcp` is an MCP **server** (Streamable HTTP, JSON-RPC 2.0):
+  `initialize`, `tools/list`, `tools/call` over the same tool set. `POST
+  v1/apps/mcp` is an MCP **client**: it connects to an external MCP server,
+  lists its tools, and registers them as an app (`chat_tools` +
+  `external_integration.mcp_server_url`). Each registered tool joins the chat
+  tool loop above and runs **server-side** — no `tool:` frame, because the
+  client cannot execute it.
+- **memory**: `v3/memories` CRUD/batch, `memory/search`, `memory/vector/search`,
+  `v1/memories/extract`, review queue, ledger. Vector search prefers a
+  host-injected `MemoryVectorIndex` (ObjectBox HNSW on device), falls back to
+  the sqlite-vector mirror, then to the exact Dart cosine scan.
 - **chat**: `v2/chat/completions` (desktop, non-stream + SSE),
   `v2/messages` (小蜗 SSE grammar `data:`/`message:`/`done:`),
   `v2/chat-sessions`, `v2/desktop/messages`, `v2/initial-message`, files.
@@ -58,7 +83,11 @@ for the card list, the on-device model download sources, and the card switches.
   `conversation_audio` table (10s rows, capped at 30 minutes of live audio),
   and `finalize` labels the transcript's speakers from it before the pipeline
   runs. The rows stay for 30 days, matching local audio retention; only a
-  conversation delete or the age sweep removes them.
+  conversation delete or the age sweep removes them. The kept capture is also
+  the conversation's playback artifact: `GET v1/conversations/{id}` carries
+  its `audio_files` entry and `conversation_audio` spans stamp, and
+  `v1/sync/audio/{id}/urls` (+ `/artifact`) serve the WAV the app's
+  transcript-seek player consumes.
 - **desktop glue**: `v2/realtime/session` (inert mint), `v1/proxy/gemini/*`
   (generateContent via LLM, embeddings stubbed), `v2/desktop/prompts`,
   `v1/users/me/{subscription,usage-quota,trial}`, `v1/auto/model-pick`.
@@ -97,3 +126,7 @@ dart test           # 112 tests
 Payments/Stripe, referrals, subscription enforcement, cloud admin/scheduler
 sweeps, Google Calendar/X OAuth, Neo4j knowledge-graph rebuild, Twilio calls,
 marketplace network — each has a local no-op or empty payload instead.
+
+MCP **client** (`POST v1/apps/mcp`) is implemented; an OAuth-gated external
+server returns a clear error instead of authorizing (no browser OAuth on the
+embedded loopback backend). `connectors/synthesize` remains a no-op.

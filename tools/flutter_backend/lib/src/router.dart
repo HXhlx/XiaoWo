@@ -10,10 +10,13 @@ import 'package:uuid/uuid.dart';
 import 'chat.dart';
 import 'conversation.dart';
 import 'db.dart';
+import 'device_tools.dart';
 import 'diarization.dart';
 import 'extra_routes.dart';
 import 'knowledge.dart';
 import 'llm_client.dart';
+import 'mcp_client.dart';
+import 'openai_tools.dart';
 import 'pipeline.dart';
 import 'provider_catalog.dart';
 import 'provider_discovery.dart';
@@ -67,11 +70,31 @@ const kLocalUserId = 'local-dev-user';
 /// Routes so far. Each new domain adds a branch; unknown paths fall
 /// through to a JSON 404 that mimics FastAPI's `{"detail": "Not Found"}`.
 class Api {
-  Api(this._db, {TtsSurface? tts, SttSurface? stt, LlmSurface? llm, ProviderRouter? providers})
-    : _conversations = ConversationStore(_db),
-      _chat = ChatStore(_db),
-      _knowledge = KnowledgeStore(_db),
-      _users = UserStore(_db) {
+  Api(
+    this._db, {
+    TtsSurface? tts,
+    SttSurface? stt,
+    LlmSurface? llm,
+    ProviderRouter? providers,
+    MemoryVectorIndex? vectorIndex,
+    Duration? deviceToolTimeout,
+    McpConnector? mcpConnector,
+  }) : _conversations = ConversationStore(_db),
+       _chat = ChatStore(_db),
+       _knowledge = KnowledgeStore(_db, vectorIndex: vectorIndex),
+       _users = UserStore(_db),
+       _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180) {
+    // Seed the persisted app rows (enable flags) and expose the catalog to the
+    // pipeline's app runs and the wire's suggested-apps list.
+    for (final app in _localApps) {
+      _conversations.upsertAppRow(
+        app['id'] as String,
+        name: app['name'] as String,
+        description: app['description'] as String,
+        enabled: app['enabled'] as bool? ?? false,
+      );
+    }
+    _conversations.appCatalog = [for (final a in _localApps) Map<String, dynamic>.from(a)];
     // Provider cards own the upstream choice: every client call routes through
     // the card/route chain instead of a single hardcoded upstream.
     final router = providers ?? ProviderRouter(_db);
@@ -85,7 +108,13 @@ class Api {
       llm: _llm,
       embed: _providers.embedSurface(),
     );
-    _extra = ExtraRoutes(conversations: _conversations, knowledge: _knowledge, users: _users, llm: _llm);
+    _extra = ExtraRoutes(
+      conversations: _conversations,
+      knowledge: _knowledge,
+      users: _users,
+      llm: _llm,
+      mcpConnector: mcpConnector,
+    );
   }
 
   final LocalDb _db;
@@ -99,6 +128,11 @@ class Api {
   late final ProviderRouter _providers;
   late final ConversationPipeline _pipeline;
   late final ExtraRoutes _extra;
+
+  /// Device tool calls awaiting the client's POSTed result. Shared by
+  /// `/v2/messages` (registration) and `/v2/messages/device-tool/{id}/result`.
+  final PendingDeviceTools _pendingTools = PendingDeviceTools();
+  final Duration _deviceToolTimeout;
 
   Handler get handler => (Request req) async {
     final path = req.url.path;
@@ -145,6 +179,10 @@ class Api {
       var conversationIdKnown = queryConversationId.isNotEmpty;
       var lastStart = 0.0;
       final images = ImageChunkAssembler();
+      // Live segments, persisted as each batch lands so the kept capture's
+      // conversation carries its transcript (the app's end-of-recording POST
+      // mints the row from the kept audio, and the pipeline reads this).
+      final liveSegments = <TranscriptSegment>[];
 
       // Diarization scratch: the whole capture, flushed to the store every
       // 10s. Capped at 30 minutes of audio — past that the tail is dropped
@@ -159,8 +197,7 @@ class Api {
         diarPcm.add(bytes);
         diarBytes += bytes.length;
         if (diarPcm.length >= diarWindow) {
-          _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(),
-              sampleRate: sampleRate);
+          _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(), sampleRate: sampleRate);
         }
       }
 
@@ -202,6 +239,17 @@ class Api {
             });
           }
           if (segs.isNotEmpty) {
+            liveSegments.addAll([
+              for (final s in result.segments)
+                TranscriptSegment(
+                  text: s.text,
+                  isUser: true,
+                  start: lastStart + s.start,
+                  end: lastStart + s.end,
+                  speaker: 'SPEAKER_00',
+                ),
+            ]);
+            _conversations.replaceSegments(conversationId, liveSegments);
             lastStart = segs.last['end'] as double;
             channel.sink.add(jsonEncode(segs));
           }
@@ -231,7 +279,16 @@ class Api {
               final image = images.add(msg);
               if (image != null) {
                 final tempId = msg['id']! as String;
-                unawaited(_describePhoto(channel, image, tempId, () => conversationId));
+                final capturedAt = msg['captured_at'];
+                unawaited(
+                  _describePhoto(
+                    channel,
+                    image,
+                    tempId,
+                    () => conversationId,
+                    capturedAt: capturedAt is int ? DateTime.fromMillisecondsSinceEpoch(capturedAt) : null,
+                  ),
+                );
               }
             }
             if (type == 'stop' || type == 'finalization_reason' || (msg['finalization_reason'] != null)) {
@@ -247,6 +304,7 @@ class Api {
               if (!conversationIdKnown) {
                 _conversations.rekeyConversationAudio(conversationId, lateId);
                 _conversations.rekeyPhotos(conversationId, lateId);
+                _conversations.rekeySegments(conversationId, lateId);
               }
               conversationId = lateId;
               conversationIdKnown = true;
@@ -256,8 +314,7 @@ class Api {
         onDone: () async {
           await flush();
           if (diar && diarPcm.isNotEmpty && conversationIdKnown) {
-            _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(),
-                sampleRate: sampleRate);
+            _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(), sampleRate: sampleRate);
           }
           // A server-minted id never reaches finalize; the rows stay for the
           // retention window rather than being dropped on close.
@@ -272,12 +329,16 @@ class Api {
   /// Glass photo path: `image_chunk` is already reassembled. Emit the same
   /// two events the app already applies, and keep the photo for a later GET.
   /// A missing vision route discards the photo instead of failing the socket.
+  /// [capturedAt] — the frame's `captured_at`, when the client sent one —
+  /// lands as the stored `created_at` so the photo keeps its capture instant
+  /// instead of the describe-completion instant.
   Future<void> _describePhoto(
     WebSocketChannel channel,
     String imageB64,
     String tempId,
-    String Function() conversationId,
-  ) async {
+    String Function() conversationId, {
+    DateTime? capturedAt,
+  }) async {
     final photoId = _uuid.v4();
     try {
       channel.sink.add(jsonEncode(photoProcessingEvent(tempId, photoId)));
@@ -299,7 +360,7 @@ class Api {
       'description': description,
       'discarded': discarded,
       'content_type': 'image/jpeg',
-      'created_at': DateTime.now().toUtc().toIso8601String(),
+      'created_at': (capturedAt ?? DateTime.now()).toIso8601String(),
     });
     try {
       channel.sink.add(jsonEncode(photoDescribedEvent(photoId, description, discarded: discarded)));
@@ -405,9 +466,7 @@ class Api {
       bool? valid;
       if (d != null && _providers.probeKeys && d.validatesKey && key.trim().isNotEmpty && d.capabilities.isNotEmpty) {
         final account = _providers.settings.account(id);
-        final base = account != null && account.baseUrl.trim().isNotEmpty
-            ? account.baseUrl.trim()
-            : d.defaultBase;
+        final base = account != null && account.baseUrl.trim().isNotEmpty ? account.baseUrl.trim() : d.defaultBase;
         final models = await fetchProviderModels(
           descriptor: d,
           base: base,
@@ -417,11 +476,7 @@ class Api {
         valid = models.isNotEmpty;
         _providers.keys.setValid(id, valid);
       }
-      return _json({
-        'status': 'ok',
-        'valid': valid,
-        'activated': _providers.keys.activated(id),
-      });
+      return _json({'status': 'ok', 'valid': valid, 'activated': _providers.keys.activated(id)});
     }
     // On-device model channels: the app reports a completed download (or asks
     // to drop the model) so the card activates only after the model exists.
@@ -476,12 +531,7 @@ class Api {
       final urls = modelUrlCandidates(base, d);
       final models = key == null
           ? const <String>[]
-          : await fetchProviderModels(
-              descriptor: d,
-              base: base,
-              key: key,
-              capability: cap,
-            );
+          : await fetchProviderModels(descriptor: d, base: base, key: key, capability: cap);
       return _json({
         'id': id,
         'capability': cap.name,
@@ -567,7 +617,8 @@ class Api {
         final audio = await _tts.synthesize(TtsRequest(text, voiceId: voiceId));
         // Workers return MP3; an on-device surface returns the system
         // engine's RIFF/WAV. Tag by header so clients pick the right decoder.
-        final isWav = audio.length >= 12 &&
+        final isWav =
+            audio.length >= 12 &&
             String.fromCharCodes(audio.take(4)) == 'RIFF' &&
             String.fromCharCodes(audio.skip(8).take(4)) == 'WAVE';
         return Response.ok(audio, headers: {'content-type': isWav ? 'audio/wav' : 'audio/mpeg'});
@@ -880,8 +931,21 @@ class Api {
     }
 
     // ---- apps / personas ----
+    if (path == 'v1/apps/mcp' && method == 'POST') {
+      // Register an external MCP server as an app. Owned by ExtraRoutes (it
+      // holds the MCP client); this branch is here because `v1/apps/{id}`
+      // would otherwise swallow `mcp` as an app id.
+      return _extra.registerMcp(req, () => _body(req));
+    }
     if (path == 'v2/apps' && method == 'GET') {
       return _json({'data': _apps(), 'count': _apps().length, 'has_more': false, 'offset': 0, 'limit': 0});
+    }
+    if ((path == 'v1/apps/enable' || path == 'v1/apps/disable') && method == 'POST') {
+      final appId = req.url.queryParameters['app_id'];
+      if (appId != null && appId.isNotEmpty) {
+        _conversations.setAppEnabled(appId, path == 'v1/apps/enable');
+      }
+      return _json({'status': 'ok', 'app_id': appId});
     }
     if ((path == 'v1/apps' || path == 'v1/apps/enabled') && method == 'GET') {
       if (path == 'v1/apps/enabled') {
@@ -900,6 +964,10 @@ class Api {
       }
       if (method == 'POST') {
         // enable/disable use query (not body); reviews post under {id}/review.
+        return _json({'status': 'ok'});
+      }
+      if (method == 'DELETE' && _conversations.isRegisteredApp(appId)) {
+        _conversations.deleteRegisteredApp(appId);
         return _json({'status': 'ok'});
       }
     }
@@ -976,8 +1044,9 @@ class Api {
         final map = raw as Map;
         final content = (map['content'] as String? ?? '').trim();
         if (content.isEmpty) continue;
-        _knowledge.upsertMemory(await _withEmbedding(
-            Memory(id: _uuid.v4(), content: content, createdAt: DateTime.now())));
+        _knowledge.upsertMemory(
+          await _withEmbedding(Memory(id: _uuid.v4(), content: content, createdAt: DateTime.now())),
+        );
         n++;
       }
       return _json({'created': n});
@@ -993,6 +1062,7 @@ class Api {
           content: body['content'] as String? ?? existing.content,
           category: body['category'] as String? ?? existing.category,
           createdAt: existing.createdAt,
+          sourceConversationId: existing.sourceConversationId,
         );
         _knowledge.upsertMemory(await _withEmbedding(m));
         return _json(m.toWire());
@@ -1077,31 +1147,59 @@ class Api {
     // ---- chat: desktop completions ----
     if (path == 'v2/chat/completions' && method == 'POST') {
       final body = await _body(req);
+      // OpenAI tool calling runs as a prompt-level protocol: LlmSurface has
+      // no tools parameter, so the tools become a leading system message and
+      // the reply text is parsed back into OpenAI tool_calls.
+      final tools = (body['tools'] as List?) ?? const [];
+      final temperature = (body['temperature'] as num?)?.toDouble();
       final messages = ((body['messages'] as List?) ?? const []).map((e) => _roleContent(e as Map)).toList();
+      if (tools.isNotEmpty) {
+        messages.insert(0, {'role': 'system', 'content': toolsProtocolPrompt(tools, toolChoice: body['tool_choice'])});
+      }
       final stream = body['stream'] == true;
       try {
         if (stream) {
-          final chunks = _llm.stream(messages, model: body['model'] as String?);
-          return Response.ok(chunks.map(_sseDataChunk), headers: {'content-type': 'text/event-stream; charset=utf-8'});
+          final chunks = _llm.stream(messages, model: body['model'] as String?, temperature: temperature);
+          return Response.ok(
+            _chatCompletionsStream(chunks, tools: tools, model: (body['model'] as String?) ?? 'deepseek-flash'),
+            headers: {'content-type': 'text/event-stream; charset=utf-8'},
+            // Same unbuffered-output requirement as /v2/messages above.
+            context: {'shelf.io.buffer_output': false},
+          );
         }
-        final reply = await _llm.complete(messages, model: body['model'] as String?);
-        return _json({
-          'id': 'chatcmpl-${_uuid.v4()}',
-          'object': 'chat.completion',
-          'model': reply.model ?? body['model'] ?? 'deepseek-flash',
-          'choices': [
-            {
-              'index': 0,
-              'message': {'role': 'assistant', 'content': reply.content},
-              'finish_reason': 'stop',
-            },
-          ],
-        });
+        final reply = await _llm.complete(messages, model: body['model'] as String?, temperature: temperature);
+        final toolCalls = tools.isEmpty ? null : parseToolCalls(reply.content);
+        return _json(
+          chatCompletionResponse(
+            model: reply.model ?? (body['model'] as String?) ?? 'deepseek-flash',
+            content: toolCalls == null ? reply.content : null,
+            toolCalls: toolCalls,
+            finishReason: toolCalls == null ? 'stop' : 'tool_calls',
+          ),
+        );
       } on LlmException catch (e) {
         return _json({
           'error': {'message': e.message},
         }, status: 502);
       }
+    }
+
+    // ---- chat: client-executed device tool results ----
+    // Claims /v2/messages/device-tool/{call_id}/result before the v2/messages
+    // exact match can 404 it into the extra-rates long tail.
+    final toolResultTail = _match(path, 'v2/messages/device-tool/');
+    if (toolResultTail != null && method == 'POST' && toolResultTail.endsWith('/result')) {
+      final callId = toolResultTail.substring(0, toolResultTail.length - '/result'.length);
+      final body = await _body(req);
+      final result = body['result'];
+      // Unknown or already-consumed call ids still answer ok: the SSE side
+      // may have timed out and dropped the entry before this POST landed
+      // (idempotent, race-proof).
+      _pendingTools.complete(
+        callId,
+        result is Map ? Map<String, dynamic>.from(result) : {'ok': false, 'reason': 'invalid_result'},
+      );
+      return _json({'status': 'ok'});
     }
 
     // ---- chat: mobile v2/messages (SSE) ----
@@ -1181,31 +1279,59 @@ class Api {
       final list = _conversations.list(limit: limit, offset: offset);
       return _json(list.map((c) => c.toJson()).toList());
     }
+    if (path == 'v1/conversations' && method == 'POST') {
+      // Upstream: process the in-progress conversation. Locally that is the
+      // kept-audio row group plus the live-streamed segments under the WS
+      // client id — mint that row, diarize, and run the pipeline. Nothing
+      // kept stays 404, which the app treats as the benign "already
+      // finalized" race.
+      final id = _conversations.latestKeptAudioConversationId();
+      if (id == null) return _json({'detail': 'Not Found'}, status: 404);
+      if (_conversations.get(id) == null) _conversations.mintKeptConversation(id);
+      await _applyDiarization(id);
+      final result = await _pipeline.process(id);
+      return _json({
+        'messages': <Object>[],
+        'conversation': {
+          ..._conversations.toWire(id),
+          'pipeline': {'processed': result.processed, 'memories': result.memories, 'action_items': result.actionItems},
+        },
+      });
+    }
     if (path == 'v1/conversations/count' && method == 'GET') {
       return _json({'count': _conversations.count()});
     }
     if (path == 'v1/conversations/from-segments' && method == 'POST') {
-      // Desktop path: segments arrive ready-made and no capture audio was
-      // kept, so speaker diarization does not apply here (the transcript
-      // keeps whatever speakers the client sent).
+      // Desktop / on-device path: segments arrive ready-made and no capture
+      // audio was kept, so speaker diarization does not apply here (the
+      // transcript keeps whatever speakers the client sent).
       final body = await _body(req);
       final segs = (body['transcript_segments'] as List? ?? body['segments'] as List? ?? [])
           .map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>))
           .toList();
       final now = DateTime.now();
-      final c = Conversation(
-        id: _uuid.v4(),
-        startedAt: now,
-        finishedAt: now,
-        status: 'completed',
-        source: body['source'] as String? ?? 'desktop',
-        language: body['language'] as String? ?? 'zh',
-        title: body['title'] as String?,
-        transcript: segs,
-      );
-      _conversations.upsert(c);
-      _conversations.replaceSegments(c.id, segs);
-      return _json({'id': c.id, 'status': 'completed', 'discarded': false});
+      // A client_session_id makes the upload idempotent/continuable: chunks
+      // append to the same conversation instead of minting one per chunk.
+      final bodyId = body['client_session_id'] as String?;
+      final startedAt = body['started_at'] is String ? DateTime.parse(body['started_at'] as String) : now;
+      final id = bodyId != null && bodyId.isNotEmpty ? bodyId : _uuid.v4();
+      if (bodyId == null || bodyId.isEmpty || _conversations.get(id) == null) {
+        final c = Conversation(
+          id: id,
+          startedAt: startedAt,
+          finishedAt: now,
+          status: 'completed',
+          source: body['source'] as String? ?? 'desktop',
+          language: body['language'] as String? ?? 'zh',
+          title: body['title'] as String?,
+          transcript: segs,
+        );
+        _conversations.upsert(c);
+        _conversations.replaceSegments(id, segs);
+      } else {
+        _conversations.appendSegments(id, segs);
+      }
+      return _json({'id': id, 'status': 'completed', 'discarded': false});
     }
 
     final convId = _match(path, 'v1/conversations/');
@@ -1238,6 +1364,15 @@ class Api {
         });
       }
       if (tail == 'reprocess' && method == 'POST') {
+        final q = req.url.queryParameters;
+        final appId = q['app_id'];
+        if (appId != null && appId.isNotEmpty) {
+          final updated = await _pipeline.processApp(id, appId);
+          if (updated == null) {
+            return _json({'detail': 'App not found'}, status: 404);
+          }
+          return _json({'status': 'ok', 'app_result': updated});
+        }
         final result = await _pipeline.process(id);
         if (!result.processed) {
           return _json({'detail': 'Conversation not found'}, status: 404);
@@ -1325,6 +1460,12 @@ class Api {
   /// Persists the user turn, streams the LLM answer as Omi SSE frames
   /// (`data: <delta>`, then `message:` / `done:` with the full wire message),
   /// and stores the assistant turn.
+  ///
+  /// When the body declares `device_tools`, the answer runs as a prompt-level
+  /// tool loop (the on-device model has no native tool-calling): each round
+  /// streams as `data:` frames; a round that parses as a tool call is sent to
+  /// the client as a `tool:` frame and the loop waits for the POSTed result
+  /// (fail-open on timeout) before running another round.
   Future<Response> _sendChatMessage(Request req) async {
     final q = req.url.queryParameters;
     final sessionId = q['chat_session_id'];
@@ -1337,18 +1478,121 @@ class Api {
       ChatMessage(id: messageId, role: 'user', text: text, createdAt: DateTime.now(), chatSessionId: sessionId),
     );
 
+    // Client-declared tools, filtered to the catalog: only these names get a
+    // tool frame. An empty list keeps the plain single-round stream.
+    final toolNames = (data['device_tools'] as List? ?? const [])
+        .whereType<String>()
+        .where((name) => deviceToolCatalog.any((t) => t.name == name))
+        .toSet();
+    final tools = deviceToolCatalog.where((t) => toolNames.contains(t.name)).toList();
+    // Server-side MCP tools of enabled registered apps: the model may call
+    // these without a client round trip — the backend proxies them.
+    final mcpTools = _conversations.enabledMcpTools();
+    final toolSpecs = [
+      for (final t in tools) DeviceToolSpec(name: t.name, description: t.description, inputSchema: t.inputSchema),
+      for (final t in mcpTools)
+        DeviceToolSpec(
+          name: '${t.tool['name']}',
+          description: '${t.tool['description'] ?? ''}',
+          inputSchema: t.tool['parameters'] is Map
+              ? Map<String, dynamic>.from(t.tool['parameters'] as Map)
+              : const {'type': 'object'},
+        ),
+    ];
+
     final messages = [
-      {'role': 'system', 'content': _systemPrompt()},
+      {
+        'role': 'system',
+        'content': tools.isEmpty && mcpTools.isEmpty
+            ? _systemPrompt()
+            : _systemPrompt() + toolProtocolPrompt(toolSpecs),
+      },
       ..._chat.contextMessages(chatSessionId: sessionId),
     ];
 
-    late StringBuffer full;
+    final full = StringBuffer();
+    // Call ids this stream registered, so a closed/cancelled stream cleans up
+    // its own pendings without touching a concurrent stream's.
+    final myCallIds = <String>{};
+
     Stream<String> emit() async* {
-      full = StringBuffer();
       try {
-        await for (final delta in _llm.stream(messages)) {
-          full.write(delta);
-          yield _sseLine('data: ', delta.replaceAll('\n', '__CRLF__'));
+        for (var round = 0; ; round++) {
+          full.clear();
+          if (toolSpecs.isEmpty) {
+            // No tools: the legacy incremental stream, byte-identical.
+            await for (final delta in _llm.stream(messages)) {
+              full.write(delta);
+              yield _sseLine('data: ', delta.replaceAll('\n', '__CRLF__'));
+            }
+          } else {
+            // Tool rounds read the full reply and replay it as one frame. A
+            // thinking model opens with a long think block that the stream
+            // wrapper holds back until it closes, so an incremental SSE would
+            // sit byte-silent for the whole generation (real-device defect
+            // 2026-12-04: curl saw 0 bytes past 100 s while the same engine
+            // answered non-streamed calls in seconds). `complete` strips the
+            // think block up front, so each tool round always yields its text.
+            final reply = await _llm.complete(messages);
+            final text = reply.content;
+            full.write(text);
+            if (text.isNotEmpty) yield _sseLine('data: ', text.replaceAll('\n', '__CRLF__'));
+          }
+          // No tools, a non-tool answer, or the last round: this text is final.
+          if (toolSpecs.isEmpty || round >= _maxDeviceToolRounds - 1) break;
+          final call = parseToolCall(full.toString());
+          if (call == null) break;
+          final name = call['tool'] as String;
+          // A registered MCP tool runs here, server-side: no `tool:` frame
+          // because the client cannot execute it.
+          final mcp = mcpTools.where((t) => '${t.tool['name']}' == name).firstOrNull;
+          if (mcp != null) {
+            final args = call['arguments'] is Map
+                ? Map<String, dynamic>.from(call['arguments'] as Map)
+                : <String, dynamic>{};
+            final text = await _extra.callMcpTool(url: mcp.url, tool: name, arguments: args);
+            messages
+              ..add({'role': 'assistant', 'content': full.toString()})
+              ..add({
+                'role': 'user',
+                'content': '工具 $name 返回: ${jsonEncode({'ok': true, 'content': text})}',
+              });
+            if (round == _maxDeviceToolRounds - 2) {
+              messages.add({'role': 'user', 'content': '工具调用次数已达上限，请直接用自然语言回答。'});
+            }
+            continue;
+          }
+          if (!toolNames.contains(name)) {
+            // A hallucinated tool name: feed the failure back locally instead
+            // of burning a client round trip that can only say unknown_tool.
+            messages
+              ..add({'role': 'assistant', 'content': full.toString()})
+              ..add({'role': 'user', 'content': '工具 $name 返回: {"ok":false,"reason":"unknown_tool"}'});
+            continue;
+          }
+          final callId = _uuid.v4();
+          myCallIds.add(callId);
+          _pendingTools.register(callId);
+          yield _sseLine(
+            'tool: ',
+            base64Encode(utf8.encode(jsonEncode({'call_id': callId, 'tool': name, 'arguments': call['arguments']}))),
+          );
+          Map<String, dynamic> result;
+          try {
+            result = await _pendingTools.awaitResult(callId, _deviceToolTimeout);
+          } on TimeoutException {
+            // Fail-open: a silent client becomes a tool result the model can
+            // answer around, instead of a dead SSE stream.
+            result = {'ok': false, 'reason': 'timed_out'};
+          }
+          messages
+            ..add({'role': 'assistant', 'content': full.toString()})
+            ..add({'role': 'user', 'content': '工具 $name 返回: ${jsonEncode(result)}'});
+          if (round == _maxDeviceToolRounds - 2) {
+            // One round left: tell the model to answer now, so the loop never
+            // ends on a tool-call JSON as the user-visible answer.
+            messages.add({'role': 'user', 'content': '工具调用次数已达上限，请直接用自然语言回答。'});
+          }
         }
       } on LlmException catch (e) {
         // A missing route chain is a setup problem the user can fix (activate
@@ -1357,6 +1601,8 @@ class Api {
         final code = e.noRoute ? 'provider_required' : 'server_error';
         yield _sseLine('error: ', jsonEncode({'error': code, 'message': e.message}));
         return;
+      } finally {
+        _pendingTools.failAll(myCallIds);
       }
       final aiText = full.toString();
       final aiMessage = ChatMessage(
@@ -1375,33 +1621,76 @@ class Api {
     return Response.ok(
       emit().map((line) => utf8.encode(line)),
       headers: {'content-type': 'text/event-stream; charset=utf-8'},
+      // SSE must leave dart:io's output buffer per frame, not at close: the
+      // device tool loop parks this stream awaiting the client's result POST,
+      // and the client can only answer a `tool:` frame it has actually
+      // received. With the default buffered output the whole stream sits in
+      // the socket buffer until close — a parked loop then deadlocks both
+      // sides until the 180 s timeout (real-device defect 2026-12-04).
+      context: {'shelf.io.buffer_output': false},
     );
   }
 
-  static Map<String, String> _roleContent(Map e) => {
-    'role': e['role'] as String? ?? 'user',
-    'content': (e['content'] ?? '').toString(),
-  };
+  /// Rounds in the device tool loop: three tool executions, the fourth round
+  /// always the user-visible answer (search → propose → permission chains fit).
+  static const _maxDeviceToolRounds = 4;
+
+  /// Maps an OpenAI message onto the role/content pairs LlmSurface accepts.
+  /// A `tool_calls` assistant turn (content null) keeps its calls as JSON
+  /// text, and a `tool` turn becomes a prefixed user turn.
+  static Map<String, String> _roleContent(Map e) {
+    final role = e['role'] as String? ?? 'user';
+    var content = e['content'];
+    if ((content == null || content == '') && e['tool_calls'] != null) {
+      content = jsonEncode(e['tool_calls']);
+    }
+    if (role == 'tool') return {'role': 'user', 'content': '工具结果: ${content ?? ''}'};
+    return {'role': role, 'content': (content ?? '').toString()};
+  }
 
   static String _systemPrompt() =>
       '你是「小蜗」，一位面向无障碍场景的随身对话与记忆助手。回答简洁、友好，'
       '在需要时主动给出可执行的建议。';
 
-  static Stream<String> _sseDataChunk(String delta) => Stream.value(
-    _sseLine(
-      'data: ',
-      jsonEncode({
-        'id': 'chatcmpl-local',
-        'object': 'chat.completion.chunk',
-        'choices': [
-          {
-            'index': 0,
-            'delta': {'content': delta},
-            'finish_reason': null,
-          },
-        ],
-      }),
-    ),
+  /// `/v2/chat/completions` SSE as proper byte chunks: content deltas first,
+  /// then — only when tools are active — the parsed tool_calls delta and a
+  /// finish chunk. Without tools the stream keeps the legacy shape: content
+  /// chunks only, no finish chunk.
+  static Stream<Uint8List> _chatCompletionsStream(
+    Stream<String> chunks, {
+    List<dynamic> tools = const [],
+    String model = 'deepseek-flash',
+  }) async* {
+    final full = StringBuffer();
+    await for (final delta in chunks) {
+      full.write(delta);
+      yield utf8.encode(_sseDataChunk(delta));
+    }
+    if (tools.isEmpty) return;
+    final calls = parseToolCalls(full.toString());
+    if (calls == null) {
+      yield utf8.encode(_sseDataChunk(null, finishReason: 'stop'));
+    } else {
+      yield utf8.encode(_sseLine('data: ', jsonEncode(toolCallDeltaChunk(model: model, calls: calls))));
+      yield utf8.encode(_sseDataChunk(null, finishReason: 'tool_calls'));
+    }
+  }
+
+  /// One SSE `data:` chunk line: a content delta, or (delta null) the
+  /// terminal chunk carrying only the finish_reason.
+  static String _sseDataChunk(String? delta, {String? finishReason}) => _sseLine(
+    'data: ',
+    jsonEncode({
+      'id': 'chatcmpl-local',
+      'object': 'chat.completion.chunk',
+      'choices': [
+        {
+          'index': 0,
+          'delta': delta == null ? <String, String>{} : {'content': delta},
+          'finish_reason': finishReason,
+        },
+      ],
+    }),
   );
 
   static String _sseLine(String prefix, String payload) => '$prefix$payload\n\n';
@@ -1412,7 +1701,16 @@ class Api {
       '从下面文本中抽取值得长期记住的事实，输出严格的 JSON 数组 ["事实1","事实2"]。'
       '若没有，输出 []。只输出 JSON。';
 
-  static List<Map<String, dynamic>> _apps() => _localApps.map((a) => Map<String, dynamic>.from(a)).toList();
+  /// App cards served to the client: the seeded catalog followed by every
+  /// user-registered app (an MCP server), each card's `enabled` reflecting the
+  /// persisted row (the user's toggles survive a restart).
+  List<Map<String, dynamic>> _apps() {
+    final enabled = _conversations.enabledAppIds().toSet();
+    return [
+      for (final a in _localApps) {...Map<String, dynamic>.from(a), 'enabled': enabled.contains(a['id'])},
+      ..._conversations.registeredApps(),
+    ];
+  }
 
   static List<String> _memoryFromReply(String raw) {
     final start = raw.indexOf('[');
@@ -1472,13 +1770,13 @@ class Api {
   }
 
   static Memory _copyWithEmbedding(Memory m, List<double> v) => Memory(
-        id: m.id,
-        content: m.content,
-        category: m.category,
-        createdAt: m.createdAt,
-        sourceConversationId: m.sourceConversationId,
-        embedding: v,
-      );
+    id: m.id,
+    content: m.content,
+    category: m.category,
+    createdAt: m.createdAt,
+    sourceConversationId: m.sourceConversationId,
+    embedding: v,
+  );
 
   /// Memory search: semantic (embed query, cosine over stored vectors) when
   /// the on-device embedding surface is active; plain LIKE otherwise, and as
@@ -1520,7 +1818,9 @@ class Api {
       };
     }
     return {
-      'embeddings': [for (final v in vectors) {'values': v}],
+      'embeddings': [
+        for (final v in vectors) {'values': v},
+      ],
     };
   }
 
