@@ -9,7 +9,6 @@ import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/local_backend/sherpa_kws_surface.dart';
 import 'package:omi/pages/settings/transcription/transcription_fields.dart';
 import 'package:omi/pages/settings/wake_word_editor.dart';
-import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
@@ -765,7 +764,6 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               onChanged: (v) async {
                 setState(() => _kwsEnabled = v);
                 await SharedPreferencesUtil().setKwsEnabled(v);
-                await WakeWordListener.instance.refresh();
               },
             ),
             WakeWordEditor(
@@ -775,7 +773,6 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               onSave: (display, tokens) async {
                 await SharedPreferencesUtil().setWakeWordDisplay(display);
                 await SharedPreferencesUtil().setWakeWordTokens(tokens);
-                await WakeWordListener.instance.refresh();
                 if (mounted) OmiFeedback.confirm(context, context.l10n.wakeWordSaved);
               },
               onError: (message) {

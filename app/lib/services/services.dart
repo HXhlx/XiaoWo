@@ -10,17 +10,12 @@ import 'package:omi/backend/http/http_pool_manager.dart';
 import 'package:omi/services/connectivity_service.dart';
 import 'package:omi/services/devices.dart';
 import 'package:omi/services/devices/accessory_setup.dart';
-import 'package:omi/services/mic/mic_arbiter.dart';
-import 'package:omi/services/mic/native_mic_recorder_service.dart';
 import 'package:omi/services/sockets.dart';
 import 'package:omi/services/wals.dart';
 import 'package:omi/utils/logger.dart';
 
 class ServiceManager {
   late IMicRecorderService _mic;
-  late IMicRecorderService _phoneMic;
-  late IMicRecorderService _wakeMic;
-  late MicArbiter _micArbiter;
   late DeviceService _device;
   late ISocketService _socket;
   late IWalService _wal;
@@ -28,48 +23,13 @@ class ServiceManager {
 
   static ServiceManager _create() {
     ServiceManager sm = ServiceManager();
-    final micArbiter = MicArbiter();
-    sm._micArbiter = micArbiter;
-    sm._mic = ArbitratedMic(
-      inner: MicRecorderBackgroundService(runner: BackgroundService()),
-      arbiter: micArbiter,
-      owner: 'mic',
-    );
-    // Conversation capture uses the native recorder on iOS (AVAudioEngine) and
-    // Android (AudioRecord); chat voice memos and the speech profile stay on the
-    // flutter_sound path via [mic]. The shared arbiter keeps the two stacks from
-    // contending for the microphone.
-    // iOS lengthens the healthy-state watchdog poll (5s, deadline-capped).
-    // Android keeps the 1s poll; its native heartbeat also does mode checks
-    // that this flag must not slow down.
-    if (Platform.isIOS || Platform.isAndroid) {
-      final native = NativeMicRecorderService(
-        paceHealthyChecks: Platform.isIOS,
-      );
-      sm._phoneMic = ArbitratedMic(
-        inner: native,
-        arbiter: micArbiter,
-        owner: 'conversation',
-      );
-      // Same native session, distinct low-priority owner: the wake listener
-      // yields the mic to every other stack and resumes when they release.
-      sm._wakeMic = ArbitratedMic(
-        inner: native,
-        arbiter: micArbiter,
-        owner: 'wake',
-      );
-    } else {
-      sm._phoneMic = sm._mic;
-      sm._wakeMic = sm._mic;
-    }
+    sm._mic = MicRecorderBackgroundService(runner: BackgroundService());
     sm._device = DeviceService();
     // iOS 18+: saved devices move to Apple's accessory setup on the first launch after the update;
     // reconnect the saved one as soon as that finishes rather than waiting for the next trigger.
     AccessorySetup.instance.listen();
     AccessorySetup.instance.events.where((event) => event.name == 'migrationFinished').listen((event) {
-      if (event.ids('migrated').isNotEmpty) {
-        unawaited(sm._device.reconnectSavedDevice('accessory_migrated'));
-      }
+      if (event.ids('migrated').isNotEmpty) unawaited(sm._device.reconnectSavedDevice('accessory_migrated'));
     });
     sm._socket = SocketServicePool();
     sm._wal = WalService(fleetConnection: sm._device.connectionFor);
@@ -87,16 +47,6 @@ class ServiceManager {
 
   IMicRecorderService get mic => _mic;
 
-  /// The recorder for conversation capture: native on iOS and Android,
-  /// flutter_sound elsewhere. Chat voice memos and speech profile keep using [mic].
-  IMicRecorderService get phoneMic => _phoneMic;
-
-  /// Low-priority native recorder for the wake listener. Shares the conversation
-  /// recorder's native session but yields to every other stack.
-  IMicRecorderService get wakeMic => _wakeMic;
-
-  MicArbiter get micArbiter => _micArbiter;
-
   DeviceService get device => _device;
 
   ISocketService get socket => _socket;
@@ -110,9 +60,7 @@ class ServiceManager {
     _instance = ServiceManager._create();
     await ConnectivityService().init();
     // Pooled sockets opened on the previous network fail once reused there.
-    ConnectivityService().onNetworkChange.listen(
-          (_) => HttpPoolManager.instance.resetConnections(),
-        );
+    ConnectivityService().onNetworkChange.listen((_) => HttpPoolManager.instance.resetConnections());
   }
 
   Future<void> start() async {
@@ -125,12 +73,6 @@ class ServiceManager {
     if (!LocalWalSyncImpl.stopTailDrainEnabled) await _wal.stop();
     try {
       _mic.stop();
-      if (!identical(_phoneMic, _mic)) {
-        _phoneMic.stop();
-      }
-      if (!identical(_wakeMic, _mic) && !identical(_wakeMic, _phoneMic)) {
-        _wakeMic.stop();
-      }
       await _device.stop();
     } finally {
       if (LocalWalSyncImpl.stopTailDrainEnabled) await _wal.stop();
@@ -171,10 +113,7 @@ Future onStart(ServiceInstance service) async {
         },
       );
     } catch (e) {
-      service.invoke("recorder.ui.stateUpdate", {
-        "state": 'error',
-        "error": e.toString(),
-      });
+      service.invoke("recorder.ui.stateUpdate", {"state": 'error', "error": e.toString()});
     }
   });
 
@@ -221,11 +160,7 @@ class BackgroundService {
     _status = BackgroundServiceStatus.initiated;
 
     await _service.configure(
-      iosConfiguration: IosConfiguration(
-        autoStart: false,
-        onForeground: onStart,
-        onBackground: onIosBackground,
-      ),
+      iosConfiguration: IosConfiguration(autoStart: false, onForeground: onStart, onBackground: onIosBackground),
       androidConfiguration: AndroidConfiguration(
         autoStart: false,
         onStart: onStart,
@@ -435,9 +370,7 @@ class MicRecorderService implements IMicRecorderService {
     Function(bool began)? onInterruption,
   }) async {
     if (_status == RecorderServiceStatus.recording) {
-      throw Exception(
-        "Recorder is recording, please stop it before start new recording.",
-      );
+      throw Exception("Recorder is recording, please stop it before start new recording.");
     }
     if (_status == RecorderServiceStatus.initialising) {
       throw Exception("Recorder is initialising");

@@ -38,7 +38,7 @@ extension CaptureSpeakerEvents on CaptureController {
     if (serving) {
       applyResolvedSpeakerSuggestion(event, segments, taggingSegmentIds);
       _segmentsPhotosVersion++;
-      // Legacy speaker assignment remains authoritative after flag retirement.
+      // refactor: superseded by speaker_suggestions when clients_refactor=serve
     } else if (event.personId.isNotEmpty) {
       for (var seg in segments) {
         if (seg.speakerId == event.speakerId &&

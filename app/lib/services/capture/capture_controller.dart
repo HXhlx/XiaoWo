@@ -30,10 +30,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:flutter_provider_utilities/flutter_provider_utilities.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:omi/services/capture/capture_evidence_identity.dart';
-import 'package:omi/services/capture/capture_liveness_watchdog.dart';
-import 'package:omi/services/capture/native_batch_geolocation.dart';
 
 import 'package:omi/backend/http/api/conversations.dart';
 import 'package:omi/backend/http/api_result.dart';
@@ -67,7 +64,6 @@ import 'package:omi/services/capture/recording_lifecycle_telemetry.dart';
 import 'package:omi/backend/http/shared.dart' show accountDeletionWebSocketCloseCode;
 import 'package:omi/services/telemetry/client_telemetry.dart';
 import 'package:omi/services/capture/capture_seams.dart';
-import 'package:omi/services/capture/chest_camera_service.dart';
 import 'package:omi/services/capture/capture_session_owner.dart';
 import 'package:omi/services/capture/capture_wedge_monitor.dart';
 import 'package:omi/services/capture/capture_continuity_monitor.dart';
@@ -89,7 +85,6 @@ import 'package:omi/services/sockets/transcription_service.dart';
 import 'package:omi/services/audio_sources/audio_source.dart';
 import 'package:omi/services/capture/capture_ingress_health.dart';
 import 'package:omi/services/audio_sources/ble_device_source.dart';
-import 'package:omi/services/audio_sources/phone_mic_source.dart';
 import 'package:omi/services/devices/connectors/device_connection.dart';
 import 'package:omi/services/devices/connectors/limitless_connection.dart';
 import 'package:omi/services/devices/connectors/omi_connection.dart';
@@ -101,9 +96,7 @@ import 'package:omi/services/wals/mobile_standard_batch.dart';
 import 'package:omi/services/live_preview/live_preview_controller.dart';
 import 'package:omi/services/live_preview/live_words_coordinator.dart';
 import 'package:omi/services/live_preview/local_preview_admission.dart';
-import 'package:omi/services/wake/wake_word_listener.dart';
 import 'package:omi/utils/alerts/app_snackbar.dart';
-import 'package:omi/utils/batch_recording.dart';
 import 'package:omi/utils/enums.dart';
 import 'package:omi/utils/image/image_utils.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -192,13 +185,10 @@ class CaptureController extends ChangeNotifier
   final ConversationLocationCapture _conversationLocationCapture;
   final Future<void> Function()? _inProgressConversationLoader;
   final Future<BleAudioCodec> Function(String deviceId)? _audioCodecLoader;
-  final Future<bool> Function()? _microphonePermissionRequester;
   // Controllable external boundaries (capture_seams.dart). Null means the
   // production default: the shared singletons, wall clock, and dart:async
   // timers — identical behavior to before these seams existed.
   final IWalService? _walServiceOverride;
-  final IMicRecorderService? _phoneMicRecorderOverride;
-  final bool? _phoneMicBatchSupportedOverride;
   final CaptureAuthBoundary? _authOverride;
   final DateTime Function()? _nowOverride;
   final CaptureScheduling? _schedulingOverride;
@@ -206,7 +196,6 @@ class CaptureController extends ChangeNotifier
   final CaptureConversationSocketOpen? _openSocketOverride;
   final CaptureSessionOwner? _sessionOwner;
   final SharedPreferencesUtil _preferences;
-  final IMicRecorderService? _phoneMicBatchRecorder;
   final Future<bool> Function(String deviceId, int level)? _speakerHaptic;
   final Future<CreateConversationResponse?> Function()? _processInProgressConversationOverride;
   final Future<InProgressProcessOutcome> Function()? _processInProgressOutcomeOverride;
@@ -226,8 +215,6 @@ class CaptureController extends ChangeNotifier
   Geolocation? _sessionGeolocation;
   int _sessionGeolocationGeneration = 0;
   bool _sessionGeolocationPublishedToWal = false;
-  late final NativeBatchGeolocationPreferenceFence _phoneBatchGeolocationPreference =
-      NativeBatchGeolocationPreferenceFence(writer: _writePhoneBatchGeolocationPreference);
   final RecordingLifecycleTelemetry _recordingTelemetry;
   final Future<bool?> Function(String deviceId)? _deviceMuteReader;
   final Future<void> Function(String deviceId, bool muted)? _deviceMuteWriter;
@@ -372,12 +359,8 @@ class CaptureController extends ChangeNotifier
     lifetime.listenTo(preview, _checkLocalPreviewEngine);
   }
 
-  final CaptureLivenessWatchdog _livenessWatchdog = CaptureLivenessWatchdog();
-  bool _livenessCheckRunning = false;
-  int _livenessEpoch = 0;
   bool _appSuspended = false;
   Timer? _calendarGapTimer;
-  Timer? _captureHealthTimer;
   Timer? _continuityTimer;
 
   final _captureEvidenceIdentity = CaptureEvidenceIdentity();
@@ -431,15 +414,11 @@ class CaptureController extends ChangeNotifier
   IWalService get _wal => _walServiceOverride ?? ServiceManager.instance().wal;
 
   /// Audio taps for a caller that needs the sound itself (onboarding's dictation enrolls the voice
-  /// and meters the level): phone-mic PCM16 16 kHz mono, and the pendant's encoded packets.
-  void Function(List<int> pcm)? phoneMicAudioTap;
+  /// and meters the level from the device's encoded packets.
   void Function(List<int> packet)? deviceAudioTap;
 
   // Extra tap listeners (the live preview); the slots above stay onboarding's.
-  final _phoneMicAudioListeners = AudioTapListeners();
   final _deviceAudioListeners = AudioTapListeners();
-  void addPhoneMicAudioListener(void Function(List<int> pcm) listener) => _phoneMicAudioListeners.add(listener);
-  void removePhoneMicAudioListener(void Function(List<int> pcm) listener) => _phoneMicAudioListeners.remove(listener);
   void addDeviceAudioListener(void Function(List<int> packet) listener) => _deviceAudioListeners.add(listener);
   void removeDeviceAudioListener(void Function(List<int> packet) listener) => _deviceAudioListeners.remove(listener);
 
@@ -449,7 +428,6 @@ class CaptureController extends ChangeNotifier
   /// The conversation-capture recorder. Resolves an injected override first so
   /// deterministic scenarios can drive the real pipeline through the production
   /// decision path, then falls back to the shared service manager.
-  IMicRecorderService get _phoneMic => _phoneMicRecorderOverride ?? ServiceManager.instance().phoneMic;
 
   DateTime _now() => _nowOverride?.call() ?? DateTime.now();
 
@@ -512,15 +490,6 @@ class CaptureController extends ChangeNotifier
 
   Duration? get customSttBufferingDuration => customSttBufferingFor(_socket?.socket);
 
-  // Phone mic WAL: buffer for splitting variable-sized PCM chunks into fixed-size frames.
-  bool _phoneMicWalActive = false;
-
-  // Native batch capture writes .bin files directly, without a socket/WAL/AudioSource.
-  bool get _phoneMicBatchActive => _capture.stagedReadModel.phoneBatchSession;
-  bool get isPhoneMicBatchRecording => _capture.readModel.phoneBatchSession;
-  static bool get phoneMicSupportsTranscribeLater => Platform.isIOS || Platform.isAndroid;
-  bool get _phoneMicSupportsBatch => _phoneMicBatchSupportedOverride ?? phoneMicSupportsTranscribeLater;
-
   bool _isLoadingInProgressConversation = false;
 
   late final CaptureMetricsTracker _metrics = CaptureMetricsTracker(onNotify: notifyListeners);
@@ -558,13 +527,9 @@ class CaptureController extends ChangeNotifier
     ConversationLocationCapture? conversationLocationCapture,
     Future<void> Function()? inProgressConversationLoader,
     Future<BleAudioCodec> Function(String deviceId)? audioCodecLoader,
-    Future<bool> Function()? microphonePermissionRequester,
-    IMicRecorderService? phoneMicBatchRecorder,
     RecordingLifecycleTelemetry? recordingTelemetry,
     Future<bool> Function(String deviceId, int level)? speakerHaptic,
     IWalService? walService,
-    IMicRecorderService? phoneMicRecorder,
-    bool? phoneMicBatchSupported,
     CaptureConnectivityBoundary? connectivity,
     CaptureAuthBoundary? authBoundary,
     DateTime Function()? now,
@@ -593,13 +558,9 @@ class CaptureController extends ChangeNotifier
         _conversationLocationCapture = conversationLocationCapture ?? ConversationLocationCapture(),
         _inProgressConversationLoader = inProgressConversationLoader,
         _audioCodecLoader = audioCodecLoader,
-        _microphonePermissionRequester = microphonePermissionRequester,
-        _phoneMicBatchRecorder = phoneMicBatchRecorder,
         _recordingTelemetry = recordingTelemetry ?? RecordingLifecycleTelemetry(),
         _speakerHaptic = speakerHaptic,
         _walServiceOverride = walService,
-        _phoneMicRecorderOverride = phoneMicRecorder,
-        _phoneMicBatchSupportedOverride = phoneMicBatchSupported,
         _connectivity = connectivity ?? CaptureConnectivityBoundary.production(),
         _authOverride = authBoundary,
         _nowOverride = now,
@@ -658,7 +619,6 @@ class CaptureController extends ChangeNotifier
       lifetime.listenTo(calendarGapMonitor.localMeetings, _syncCalendarGapTimer);
       _syncCalendarGapTimer();
     }
-    _syncCaptureHealthTimer(null);
     _installIngressByteObserver();
     _installLiveRecovery();
     final omiCall = _omiCallState;
@@ -679,162 +639,6 @@ class CaptureController extends ChangeNotifier
     final owner = _sessionOwner;
     if (owner == null) return;
     await owner.setForegroundRequired(required);
-  }
-
-  // True while the audio session is interrupted (phone call, Siri, alarm).
-  bool get _micInterrupted => _capture.stagedReadModel.micInterrupted;
-
-  void _onMicInterruption(bool began) {
-    unawaited(_dispatchLogged(MicInterruptionChanged(began: began)));
-  }
-
-  Future<void> _micInterruptionBody(bool began) async {
-    if (began) {
-      updateRecordingState(RecordingState.interrupted);
-    } else if (_capture.stagedReadModel.phase == CapturePhase.phoneBatchLive) {
-      updateRecordingState(RecordingState.record);
-    }
-    notifyListeners();
-  }
-
-  bool _phoneMicRestartInFlight = false;
-  bool _phoneMicBatchRestartInFlight = false;
-
-  /// The CheckPhonePermission preflight's grant, consumed by the next phone start.
-  bool _prefetchedMicPermission = false;
-
-  Future<bool> _requestMicrophonePermission() async =>
-      await _microphonePermissionRequester?.call() ?? (await Permission.microphone.request()).isGranted;
-
-  Future<Object?> _restartPhoneMicRecording() async {
-    if (_phoneMicRestartInFlight || _capture.readModel.phase != CapturePhase.phoneLive) return null;
-    _phoneMicRestartInFlight = true;
-    final token = _sessionOwner?.token;
-    try {
-      _phoneMic.stop();
-      if (_capture.readModel.phase != CapturePhase.phoneLive) return null;
-      updateRecordingState(RecordingState.interrupted);
-      if (_activeSource is! PhoneMicSource) return null;
-      final sessionKey = _capture.state.active?.sessionKey;
-      _flushPhoneFrames();
-      if (!_captureSessionIsCurrent(token) || _capture.state.active?.sessionKey != sessionKey) return null;
-      final revision = _preferences.capturePolicy.revision;
-      if (_phoneMicPaused || !_admitsCapture(revision)) {
-        return CaptureStageFailure(StateError('phone mic restart refused: capture not admitted'));
-      }
-      await _resumeMicRecording();
-      return null;
-    } catch (e, st) {
-      Logger.error('[CaptureProvider] _restartPhoneMicRecording failed: $e\n$st');
-      return CaptureStageFailure(e);
-    } finally {
-      _phoneMicRestartInFlight = false;
-    }
-  }
-
-  // Restarts mic only — preserves existing socket and conversation segments.
-  Future<void> _resumeMicRecording() async {
-    if (_phoneMicPaused) return;
-    final revision = _preferences.capturePolicy.revision;
-    if (!_admitsCapture(revision)) return;
-    updateRecordingState(RecordingState.initialising);
-    _activeSource = PhoneMicSource();
-    _phoneMicWalActive = true;
-    await _phoneMic.start(
-      onByteReceived: (bytes) {
-        if (!_admitsCapture(revision)) return;
-        _phoneMicAudioListeners.emit(bytes, phoneMicAudioTap);
-        _recordingTelemetry.observeAudio(bytes.length);
-        if (bytes.isNotEmpty) _livenessWatchdog.observeFrame(_now());
-        final frames = _activeSource?.processBytes(bytes) ?? [];
-        for (final frame in frames) {
-          final positioned = _wal.getSyncs().phone.onFrameCaptured(frame, captureRoot: _captureEvidenceRoot);
-          if (_socket?.state == SocketServiceState.connected &&
-              !OnDeviceTranscriptionController.instance.shouldKeepAudioLocal) {
-            if (positioned.captureRoot != null) {
-              _socket?.sendEvidenceFrame(positioned);
-            } else {
-              _socket?.send(frame.payload);
-            }
-            _recordingTelemetry.observeSent(frame.payload.length);
-            if (_socket?.deliversToOmi ?? false) _wal.getSyncs().phone.markFrameSynced(frame.syncKey);
-          }
-        }
-      },
-      onRecording: () {
-        if (!_admitsCapture(revision)) return;
-        updateRecordingState(RecordingState.record);
-      },
-      onStop: () {
-        if (!_micInterrupted && !_phoneMicPaused) {
-          updateRecordingState(RecordingState.stop);
-        }
-      },
-      onInitializing: () {
-        updateRecordingState(RecordingState.initialising);
-      },
-      onStalled: _onMicStalled,
-      onInterruption: _onMicInterruption,
-    );
-  }
-
-  void _syncCaptureHealthTimer(CaptureCoordinatorState? state) {
-    if (state?.phase != CapturePhase.phoneLive) {
-      _captureHealthTimer?.cancel();
-      _captureHealthTimer = null;
-      _livenessWatchdog.reset();
-      return;
-    }
-    _captureHealthTimer ??= lifetime.periodic(const Duration(seconds: 15), (_) {
-      unawaited(_checkCaptureLiveness());
-    });
-  }
-
-  Future<void> _checkCaptureLiveness() async {
-    if (_captureControllerDisposed || _appSuspended || _livenessCheckRunning) return;
-    final failure = _livenessWatchdog.check(
-      _capture.state,
-      _now(),
-      socketReady: _socket?.state == SocketServiceState.connected && _transcriptServiceReady,
-      observationEpoch: _livenessEpoch,
-    );
-    if (failure == null) return;
-    _livenessCheckRunning = true;
-    try {
-      _recordingTelemetry.captureGap(reason: failure.reason.name, phase: _capture.readModel.phase.name);
-      await _dispatchLogged(failure);
-    } catch (e) {
-      Logger.debug('[CaptureProvider] liveness recovery failed: ${e.runtimeType}');
-    } finally {
-      _livenessCheckRunning = false;
-    }
-  }
-
-  void _onMicStalled() {
-    unawaited(_dispatchLogged(const NativeMicStalled()));
-  }
-
-  Future<Object?> _micStalledBody() async {
-    if (recordingState == RecordingState.record ||
-        recordingState == RecordingState.initialising ||
-        recordingState == RecordingState.stop) {
-      updateRecordingState(RecordingState.interrupted);
-    }
-    if (recordingState == RecordingState.interrupted) {
-      return _restartPhoneMicRecording();
-    }
-    return null;
-  }
-
-  void _invalidateLivenessObservations() {
-    _livenessEpoch++;
-    _livenessWatchdog.reset();
-    _captureInstance?.clearPendingLivenessFailures();
-  }
-
-  Future<void> _probeStallBody() async {
-    if (_phoneMicRestartInFlight) return;
-    _phoneMic.probeStallAfterForeground();
   }
 
   bool get _calendarCaptureOwns => _capture.state.pendantOwns || _capture.state.callActive;
@@ -871,7 +675,6 @@ class CaptureController extends ChangeNotifier
     }
     if (!_appSuspended) {
       _appSuspended = true;
-      _invalidateLivenessObservations();
       _syncCalendarGapTimer();
     }
   }
@@ -879,10 +682,8 @@ class CaptureController extends ChangeNotifier
   void onAppResumed() {
     if (_captureControllerDisposed) return;
     _appSuspended = false;
-    _invalidateLivenessObservations();
     _syncCalendarGapTimer();
     unawaited(_resumeSilenceLogged());
-    unawaited(_dispatchLogged(const AppForegrounded()));
     _recoverCaptureOnResume();
   }
 
@@ -1009,8 +810,7 @@ class CaptureController extends ChangeNotifier
   int _systemSurfaceConversationRevision = 0;
   int get systemSurfaceConversationRevision => _systemSurfaceConversationRevision;
   // Committed coordinator ownership, as the live page reads it.
-  bool get systemSurfacePhoneCapture => _capture.readModel.liveOwnerName == 'phone';
-  bool get systemSurfaceBatchCapture => _capture.readModel.phoneBatchSession || _capture.readModel.pendantBatchSession;
+  bool get systemSurfaceBatchCapture => _capture.readModel.pendantBatchSession;
 
   /// A Live Activity button: one more caller of the live page's controls, so the
   /// coordinator decides what pause, resume and finish do for the source that
@@ -1267,11 +1067,6 @@ class CaptureController extends ChangeNotifier
   StreamSubscription? _bleBytesStream;
   StreamSubscription? _blePhotoStream;
 
-  /// Chest-mounted periodic photo capture for sessions without a camera-capable
-  /// wearable: the phone's rear camera feeds the same photo pipeline the BLE
-  /// stream above feeds. Null while no chest session runs.
-  ChestCameraService? _chestCamera;
-
   get bleBytesStream => _bleBytesStream;
 
   StreamSubscription? _bleButtonStream;
@@ -1308,7 +1103,6 @@ class CaptureController extends ChangeNotifier
       readEnvironment: _readCaptureEnvironment,
       onCommit: (state) {
         if (!_captureControllerDisposed) {
-          _syncCaptureHealthTimer(state);
           _syncCalendarGapTimer();
           _syncReconnectGraceTimer(state);
           _reconcileTranscriptionKeepAlive();
@@ -1334,15 +1128,8 @@ class CaptureController extends ChangeNotifier
 
   SuspendedCapture? get _pendantSuspension => _capture.stagedReadModel.pendantSuspension;
 
-  /// The pendant is paused until the phone recording that took over from it finishes.
-  bool get pendantPausedForPhone => _capture.readModel.pendantSuspendedForPhone;
-
   /// The pendant is paused for an Omi phone call and resumes when the call ends.
   bool get pendantPausedForCall => _capture.readModel.pendantSuspendedForCall;
-
-  /// The phone recording is paused: the microphone is released, but the socket and recording id stay.
-  bool get _phoneMicPaused => _capture.stagedReadModel.phonePaused;
-  bool get isPhoneMicPaused => _capture.readModel.phonePaused;
 
   /// A recent disconnect can still resume the same recording.
   bool get isPendantAwaitingReconnect => _reconnectGraceDeadline?.isAfter(_now()) ?? false;
@@ -1351,11 +1138,6 @@ class CaptureController extends ChangeNotifier
 
   static const _phoneRestorePendingKey = 'capturePhoneRestorePending';
   static const _phoneRestoreMutedKey = 'capturePhoneRestoreMuted';
-
-  Future<void> _writePhoneRestoreMarker(bool mutedBefore) async {
-    await _preferences.saveBool(_phoneRestoreMutedKey, mutedBefore);
-    await _preferences.saveBool(_phoneRestorePendingKey, true);
-  }
 
   Future<void> _clearPhoneRestoreMarker() async {
     if (!_preferences.getBool(_phoneRestorePendingKey)) return;
@@ -1385,13 +1167,6 @@ class CaptureController extends ChangeNotifier
     } finally {
       _firstCaptureProcess = false;
     }
-  }
-
-  /// Finish through the coordinator and return that exact Process Now response.
-  /// Used by onboarding to avoid attributing an unrelated list refresh to this capture.
-  Future<CreateConversationResponse?> finishCaptureWithResult() async {
-    final outcome = await finishCaptureWithOutcome();
-    return outcome.response;
   }
 
   // Force-processing requests share one optimistic row; only the newest may remove it.
@@ -2810,7 +2585,6 @@ class CaptureController extends ChangeNotifier
     _socketReconnectPending = false;
     _stopInProgressConversationRefresh();
     await _closeBleStream(disableNativeBackground: disableNativeBackground);
-    await _stopChestCamera();
     _activeSource = null;
     notifyListeners();
   }
@@ -3264,74 +3038,28 @@ class CaptureController extends ChangeNotifier
       await connection.performGetImageListener(
         onImageReceived: (orientedImage) async {
           final rotatedImageBytes = rotateImage(orientedImage);
-          await _ingestCapturedPhoto(base64Encode(rotatedImageBytes));
+          final String tempId = 'temp_img_${DateTime.now().millisecondsSinceEpoch}';
+          final String base64Image = base64Encode(rotatedImageBytes);
+
+          // Add placeholder to UI for immediate feedback
+          photos.add(ConversationPhoto(id: tempId, base64: base64Image, createdAt: DateTime.now()));
+          photos = List.from(photos);
+          _segmentsPhotosVersion++;
+          notifyListeners();
+          await emitBase64ImageChunks(
+            base64Image,
+            id: tempId,
+            emit: (payload) async {
+              if (_socket?.state == SocketServiceState.connected &&
+                  !OnDeviceTranscriptionController.instance.shouldKeepAudioLocal) {
+                _socket?.send(payload);
+              }
+            },
+          );
         },
       ),
     );
     notifyListeners();
-  }
-
-  /// Ingests one captured photo into the live session: a placeholder for
-  /// immediate UI feedback, then the base64 chunk upload the backend turns
-  /// into an AI scene description (`describe_image`). Shared by the BLE photo
-  /// stream above and the chest-mounted camera below.
-  ///
-  /// [kind] tags the source — `photo` still or `segment` recorded-clip
-  /// keyframe — so backend alignment and the UI can label each item honestly;
-  /// [capturedAt] is the capture instant used to align the item against the
-  /// transcript's sentence timeline.
-  Future<void> _ingestCapturedPhoto(String base64Image, {String kind = 'photo', DateTime? capturedAt}) async {
-    final String tempId = 'temp_img_${DateTime.now().millisecondsSinceEpoch}';
-
-    // Add placeholder to UI for immediate feedback
-    photos.add(ConversationPhoto(
-      id: tempId,
-      base64: base64Image,
-      createdAt: capturedAt ?? DateTime.now(),
-      contentType: kind == 'segment' ? 'image/jpeg;chest-segment' : 'image/jpeg',
-    ));
-    photos = List.from(photos);
-    _segmentsPhotosVersion++;
-    notifyListeners();
-    await emitBase64ImageChunks(
-      base64Image,
-      id: tempId,
-      emit: (payload) async {
-        // Audio may stay on the phone. The photo still has to reach the local
-        // listen socket, which runs the glasses describe_image path.
-        if (_socket?.state == SocketServiceState.connected) {
-          _socket?.send(payload);
-        }
-      },
-    );
-  }
-
-  /// Starts chest-mounted periodic photo capture when the user enabled it.
-  /// Skipped when Transcribe Later owns the session (the photo upload path is
-  /// the realtime socket); a denied permission or a missing camera makes the
-  /// service report false once instead of failing on every tick.
-  Future<void> _startChestCameraIfEnabled() async {
-    if (_preferences.batchModeEnabled) return;
-    if (!_preferences.chestCameraEnabled || _chestCamera != null) return;
-    final service = ChestCameraService(
-      mode: _preferences.chestCameraVideoMode ? ChestCameraMode.video : ChestCameraMode.photo,
-    );
-    final started = await service.start(
-      onPhoto: (capture) => _ingestCapturedPhoto(
-        base64Encode(capture.jpegBytes),
-        kind: capture.kind,
-        capturedAt: capture.capturedAt,
-      ),
-    );
-    if (!started) return;
-    _chestCamera = service;
-    notifyListeners();
-  }
-
-  Future<void> _stopChestCamera() async {
-    final service = _chestCamera;
-    _chestCamera = null;
-    await service?.stop();
   }
 
   void clearTranscripts() {
@@ -3423,7 +3151,6 @@ class CaptureController extends ChangeNotifier
     _stopLimitlessCustomLiveWatch();
     _clearIngressByteObserver();
     _uplinkSilence.cancel();
-    unawaited(_stopChestCamera());
     _captureControllerDisposed = true;
     _retireConversationClosures(accountChanged: false);
     _reconnectGraceTimer?.cancel();
@@ -3494,25 +3221,6 @@ class CaptureController extends ChangeNotifier
     return geolocation;
   }
 
-  Future<void> _writePhoneBatchGeolocationPreference(Geolocation? geolocation) async {
-    if (geolocation == null) {
-      await _preferences.remove('phoneBatchGeolocation');
-    } else {
-      await _preferences.saveString('phoneBatchGeolocation', jsonEncode(geolocation.toJson()));
-    }
-  }
-
-  Future<void> _capturePhoneBatchSessionLocation(int batchGeneration) async {
-    final geolocation = await _captureSessionLocation(uploadCompatibility: false);
-    if (geolocation == null || !_phoneMicBatchActive || !_phoneBatchGeolocationPreference.isCurrent(batchGeneration)) {
-      return;
-    }
-    await _phoneBatchGeolocationPreference.writeIfCurrent(batchGeneration, geolocation);
-    if (_phoneMicBatchActive && _phoneBatchGeolocationPreference.isCurrent(batchGeneration)) {
-      await _conversationLocationCapture.uploadCompatibilitySnapshot(geolocation);
-    }
-  }
-
   void _clearSessionLocation() {
     _sessionGeolocationGeneration++;
     _sessionGeolocation = null;
@@ -3528,195 +3236,6 @@ class CaptureController extends ChangeNotifier
 
   /// Finish the current device conversation.
   Future<void> finishCapture() => _requestFinish(const FinishRequested());
-
-  streamRecording({bool resumeCapture = true}) async {
-    final outcome = await _capture.dispatch(PhoneStartRequested(resumePolicy: resumeCapture));
-    outcome.throwIfFailed();
-    if (outcome.result != true) {
-      throw StateError('phone recording start refused');
-    }
-  }
-
-  Future<Object?> _startPhoneSessionBody({required CaptureTransport mode}) async {
-    final revision = _preferences.capturePolicy.revision;
-    // Returning null here would publish a phone owner whose mic never opened.
-    if (!_admitsCapture(revision)) return const CaptureStageFailure('not_admitted');
-    await _setCaptureForegroundRequired(true);
-    if (_sessionOwner != null && !_sessionOwner!.foregroundRunning) {
-      return const CaptureStageFailure('foreground_not_running');
-    }
-    _sessionRecordingDevice = null;
-    // Drain any tail from the preceding phone session before replacing its
-    // location. A stale session snapshot must never be applied to a later WAL.
-    await _wal.getSyncs().phone.finalizeCurrentSession();
-    _bindSafetyWalRecordingSession();
-    _rollCaptureSession('phone');
-    _clearSessionLocation();
-    // Mode is fixed for the whole session at start. On iOS and Android the phone
-    // mic can capture Transcribe Later (batch) audio: explicitly when the user
-    // enabled it, or automatically as an offline fallback when there is no
-    // network. Both write .bin files natively instead of opening the realtime socket.
-    if (mode == CaptureTransport.batch) {
-      return _startPhoneMicBatchBody(auto: !_preferences.batchModeEnabled);
-    }
-
-    updateRecordingState(RecordingState.initialising);
-    final micPermissionGranted = _prefetchedMicPermission || await _requestMicrophonePermission();
-    _prefetchedMicPermission = false;
-    if (!micPermissionGranted) {
-      Logger.error('[CaptureProvider] microphone permission denied, not starting phone mic');
-      await _setCaptureForegroundRequired(false);
-      _clearSessionLocation();
-      updateRecordingState(RecordingState.stop);
-      _recordingTelemetry.failStart(failureClass: 'permission_denied');
-      return const CaptureStageFailure('permission_denied');
-    }
-
-    await changeAudioRecordProfile(audioCodec: BleAudioCodec.pcm16, sampleRate: 16000);
-
-    _activeSource = PhoneMicSource();
-    _phoneMicWalActive = true;
-    await _wal.getSyncs().phone.onAudioCodecChanged(BleAudioCodec.pcm16);
-    _wal.getSyncs().phone.setDeviceInfo('phone-mic', 'Phone Microphone');
-    setIsWalSupported(true);
-
-    try {
-      await WakeWordListener.instance.suspendForCapture();
-      await _phoneMic.start(
-        onByteReceived: (bytes) {
-          if (!_admitsCapture(revision)) return;
-          _phoneMicAudioListeners.emit(bytes, phoneMicAudioTap);
-          _recordingTelemetry.observeAudio(bytes.length);
-          if (bytes.isNotEmpty) _livenessWatchdog.observeFrame(_now());
-          // Process through AudioSource for frame splitting and sync key generation
-          final frames = _activeSource?.processBytes(bytes) ?? [];
-
-          for (final frame in frames) {
-            final positioned = _wal.getSyncs().phone.onFrameCaptured(frame, captureRoot: _captureEvidenceRoot);
-
-            if (_socket?.state == SocketServiceState.connected &&
-                !OnDeviceTranscriptionController.instance.shouldKeepAudioLocal) {
-              if (positioned.captureRoot != null) {
-                _socket?.sendEvidenceFrame(positioned);
-              } else {
-                _socket?.send(frame.payload);
-              }
-              _recordingTelemetry.observeSent(frame.payload.length);
-              if (_socket?.deliversToOmi ?? false) _wal.getSyncs().phone.markFrameSynced(frame.syncKey);
-            }
-          }
-        },
-        onRecording: () {
-          if (!_admitsCapture(revision)) return;
-          updateRecordingState(RecordingState.record);
-          _markCaptureStarted();
-        },
-        onStop: () {
-          if (!_micInterrupted && !_phoneMicPaused) {
-            updateRecordingState(RecordingState.stop);
-          }
-        },
-        onInitializing: () {
-          updateRecordingState(RecordingState.initialising);
-        },
-        onStalled: _onMicStalled,
-        onInterruption: _onMicInterruption,
-      );
-      // Product: recording is the tap; location is metadata. Do not hold
-      // RecordingState.initialising for the OS location dialog, and do not
-      // prompt location before the microphone. The async capture still stamps
-      // the recording-owned WAL snapshot and then updates the compatibility
-      // cache when the grant/fix lands.
-      unawaited(_captureSessionLocation());
-      // The phone in a chest pocket is the whole capture rig: mic above, here
-      // the rear camera feeding the same photo channel a wearable would.
-      unawaited(_startChestCameraIfEnabled());
-    } catch (e, st) {
-      // Typed native failures (permission_denied, engine_start_failed, ...) or
-      // mic contention — fail visibly instead of recording silence.
-      Logger.error('[CaptureProvider] phone mic start failed: $e\n$st');
-      _activeSource = null;
-      _phoneMicWalActive = false;
-      await _setCaptureForegroundRequired(false);
-      _clearSessionLocation();
-      updateRecordingState(RecordingState.stop);
-      await _socket?.stop(reason: 'phone mic start failed');
-      _recordingTelemetry.failStart(failureClass: 'capture_unavailable');
-      await WakeWordListener.instance.resumeAfterCapture();
-      return CaptureStageFailure(e);
-    }
-    return null;
-  }
-
-  /// Stops the phone recording. A user stop restores what the recording started from: a pendant
-  /// it took over from resumes (unless [resumeHandedOffPendant] is false, when the caller resumes
-  /// it after processing), and otherwise the capture policy returns to its value at start.
-  /// Returns false when a newer capture intent superseded this stop before it tore anything down.
-  Future<bool> stopStreamRecording({String reason = 'user_stopped', bool resumeHandedOffPendant = true}) async {
-    final outcome = await _capture.dispatch(
-      PhoneStopRequested(
-        reason: reason,
-        userStop: reason == 'user_stopped',
-        resumeSuspendedPendant: resumeHandedOffPendant,
-      ),
-    );
-    outcome.throwIfFailed();
-    return outcome.result as bool? ?? outcome.admitted;
-  }
-
-  Future<bool> _stopPhoneLiveBody({required String reason}) async {
-    await _setCaptureForegroundRequired(false);
-    // Flush remaining phone mic WAL buffer before stopping
-    if (_phoneMicWalActive) {
-      _flushPhoneFrames();
-      _phoneMicWalActive = false;
-    }
-    // Invalidate before native/WAL teardown so in-flight work cannot publish.
-    _rollCaptureSession('stopped');
-    await _cleanupCurrentState(disableNativeBackground: true);
-    _phoneMic.stop();
-    await _wal.getSyncs().phone.finalizeCurrentSession();
-    updateRecordingState(RecordingState.stop);
-    await _socket?.stop(reason: 'stop stream recording', userStop: reason == 'user_stopped');
-    _recordingTelemetry.complete(reason: reason);
-    await _clearPhoneRestoreMarker();
-    await WakeWordListener.instance.resumeAfterCapture();
-    return true;
-  }
-
-  /// Undo on Home's recording bar: end the phone's live recording and keep nothing of it; see
-  /// [_CapturePhoneDiscard]. Returns false when there was no live phone recording to discard.
-  Future<bool> discardPhoneRecording() => _discardPhoneRecording();
-
-  /// Discarded recordings whose server delete is running now; tests await it.
-  @visibleForTesting
-  Future<void> get pendingDiscardDeletes => Future.wait(_phoneDiscard.deletes.toList());
-
-  Future<bool> _stopPhoneBatchBody({required String reason}) async {
-    await _setCaptureForegroundRequired(false);
-    _phoneMic.stop();
-    _phoneBatchGeolocationPreference.invalidateSession();
-    _endOfflineSession();
-    _rollCaptureSession('stopped');
-    await _cleanupCurrentState();
-    updateRecordingState(RecordingState.stop);
-    _recordingTelemetry.complete(reason: reason);
-    await WakeWordListener.instance.resumeAfterCapture();
-    return true;
-  }
-
-  Future<void> _stopPhonePolicyRestoreBody({
-    required bool? mutedBefore,
-    required bool pendantResumeFollows,
-    required bool userStop,
-  }) async {
-    if (!userStop) return;
-    if (!pendantResumeFollows && mutedBefore == false && isPaused) {
-      // Nothing is live after this stop, so the mute written above only retired the recording's
-      // callbacks. Give the next source (a pendant connecting later) an unmuted policy.
-      await _setCaptureMuted(false);
-    }
-  }
 
   Future<void> _requestFinish(FinishRequested event) async {
     final outcome = await _capture.dispatch(event);
@@ -3774,117 +3293,6 @@ class CaptureController extends ChangeNotifier
       unawaited(_setIngressAuthorized(false));
     }
     unawaited(_dispatchLogged(const CallStateChanged()));
-  }
-
-  /// Start a phone-mic Transcribe Later (batch) session. Native opus-encodes and
-  /// writes WAL-compatible .bin files; no socket, WAL, or AudioSource is used
-  /// (_activeSource stays null). [auto] selects the file marker: false = explicit
-  /// Transcribe Later, true = automatic offline fallback.
-  Future<Object?> _startPhoneMicBatchBody({required bool auto}) async {
-    updateRecordingState(RecordingState.initialising);
-    final micPermissionGranted = _prefetchedMicPermission || await _requestMicrophonePermission();
-    _prefetchedMicPermission = false;
-    if (!micPermissionGranted) {
-      Logger.error('[CaptureProvider] microphone permission denied, not starting phone mic batch');
-      await _setCaptureForegroundRequired(false);
-      _clearSessionLocation();
-      updateRecordingState(RecordingState.stop);
-      _recordingTelemetry.failStart(failureClass: 'permission_denied');
-      return const CaptureStageFailure('permission_denied');
-    }
-
-    await _cleanupCurrentState();
-
-    // Clear the shared native handoff before the new recorder can open a file.
-    // The fenced writer prevents a late result from the prior session from
-    // restoring stale coordinates after this clear.
-    final batchLocationGeneration = _phoneBatchGeolocationPreference.beginSession();
-    await _phoneBatchGeolocationPreference.writeIfCurrent(batchLocationGeneration, null);
-
-    // batchAudioDir may never have been written if batch was chosen via the
-    // offline auto-switch (setBatchMode was never called with batch on).
-    final docs = await getApplicationDocumentsDirectory();
-    await _preferences.saveString('batchAudioDir', docs.path);
-    await _preferences.saveBool('phoneBatchAuto', auto);
-    if (_preferences.batchCutRequested) _preferences.batchCutRequested = false;
-
-    // Offline-session bookkeeping drives the capture-card timer (mirrors
-    // _initiateDeviceAudioStreaming); _onOfflineRecordingFinalized resets it on
-    // each native file rotation.
-    _offlineSessionStartSeconds = _nowSeconds;
-    _offlineMuteStartedAt = isPaused ? _nowSeconds : null;
-
-    try {
-      await WakeWordListener.instance.suspendForCapture();
-      await (_phoneMicBatchRecorder ?? _phoneMic).startBatch(
-        onStop: () {
-          if (!_micInterrupted && !_phoneMicBatchRestartInFlight) {
-            updateRecordingState(RecordingState.stop);
-          }
-        },
-        onInterruption: _onMicInterruption,
-        onBatchStalled: _onBatchStalled,
-        onError: _onBatchCaptureError,
-      );
-      updateRecordingState(RecordingState.record);
-      // Product: recording is the tap; location is metadata. Start native audio
-      // before showing an OS location prompt. Native writers retry the bounded
-      // preference while the file is open, so a later fix still gets a sidecar.
-      unawaited(_capturePhoneBatchSessionLocation(batchLocationGeneration));
-      _markCaptureStarted();
-    } catch (e, st) {
-      // No socket to clean in batch — fail visibly instead of recording nothing.
-      Logger.error('[CaptureProvider] phone mic batch start failed: $e\n$st');
-      _phoneBatchGeolocationPreference.invalidateSession();
-      _clearSessionLocation();
-      _endOfflineSession();
-      updateRecordingState(RecordingState.stop);
-      _recordingTelemetry.failStart(failureClass: 'capture_unavailable');
-      await WakeWordListener.instance.resumeAfterCapture();
-      return CaptureStageFailure(e);
-    }
-    return null;
-  }
-
-  @visibleForTesting
-  Future<void> startPhoneMicBatchForTesting({bool auto = false}) async {
-    final outcome = await _capture.dispatch(PhoneBatchStartRequested(auto: auto));
-    outcome.throwIfFailed();
-  }
-
-  /// Batch liveness watchdog escalation: the native progress feed went silent, so
-  /// tear the session down and start a fresh one. Never routes through the Live
-  /// restart path (_restartPhoneMicRecording), which assumes a socket/WAL.
-  Future<void> _onBatchStalled() async {
-    unawaited(_dispatchLogged(const NativeMicStalled()));
-  }
-
-  Future<Object?> _batchStalledBody() async {
-    if (_phoneMicBatchRestartInFlight || _capture.readModel.phase != CapturePhase.phoneBatchLive) return null;
-    _phoneMicBatchRestartInFlight = true;
-    try {
-      _phoneMic.stop();
-      if (_capture.readModel.phase != CapturePhase.phoneBatchLive) return null;
-      _prefetchedMicPermission = false;
-      final result = await _startPhoneMicBatchBody(auto: _preferences.phoneBatchAuto);
-      if (result is CaptureStageFailure) return result;
-      return null;
-    } catch (e, st) {
-      Logger.error('[CaptureProvider] _onBatchStalled restart failed: $e\n$st');
-      return CaptureStageFailure(e);
-    } finally {
-      _phoneMicBatchRestartInFlight = false;
-    }
-  }
-
-  Future<void> _onBatchCaptureError(String code, String message) async {
-    Logger.error('[CaptureProvider] batch capture error $code: $message');
-    if (code == 'batch_storage_full') {
-      // The flag is written natively; reload so the Dart prefs cache sees it
-      // before the UI re-reads it on notify.
-      await SharedPreferencesUtil.reload();
-      notifyListeners();
-    }
   }
 
   Future streamDeviceRecording({BtDevice? device}) async {
@@ -4137,21 +3545,6 @@ class CaptureController extends ChangeNotifier
       sampleRate: 16000,
       source: ConversationSource.phone.name,
     );
-  }
-
-  Future<void> _reconnectPhoneCaptureBody() async {
-    final token = _sessionOwner?.token;
-    if (!_captureSessionIsCurrent(token)) return;
-    if (_capture.stagedReadModel.phase == CapturePhase.phoneLive ||
-        recordingState == RecordingState.record ||
-        recordingState == RecordingState.interrupted ||
-        recordingState == RecordingState.systemAudioRecord) {
-      await _initiateWebsocket(
-        audioCodec: BleAudioCodec.pcm16,
-        sampleRate: 16000,
-        source: ConversationSource.phone.name,
-      );
-    }
   }
 
   @visibleForTesting
@@ -5176,10 +4569,6 @@ class CaptureController extends ChangeNotifier
 
   @override
   void onSegmentReceived(List<TranscriptSegment> newSegments) {
-    // Forward to interactive device onboarding if active on transcription step
-    if (deviceOnboardingProvider?.isOnboardingActive == true && deviceOnboardingProvider!.currentStep == 0) {
-      deviceOnboardingProvider!.onTranscriptSegments(newSegments);
-    }
     if (newSegments.any((segment) => segment.text.trim().isNotEmpty)) _armUplinkSilence();
     _processNewSegmentReceived(newSegments);
   }
@@ -5285,23 +4674,6 @@ class CaptureController extends ChangeNotifier
   /// Resume the source [pauseCapture] paused.
   Future<void> resumeCapture() => _resumeStartingIdlePendant(const ResumeCaptureRequested());
 
-  /// Writes the phone source's buffered tail to the WAL and, when connected, the socket.
-  void _flushPhoneFrames() {
-    for (final frame in _activeSource?.flush() ?? const []) {
-      final positioned = _wal.getSyncs().phone.onFrameCaptured(frame, captureRoot: _captureEvidenceRoot);
-      if (_socket?.state == SocketServiceState.connected &&
-          !OnDeviceTranscriptionController.instance.shouldKeepAudioLocal) {
-        if (positioned.captureRoot != null) {
-          _socket?.sendEvidenceFrame(positioned);
-        } else {
-          _socket?.send(frame.payload);
-        }
-        _recordingTelemetry.observeSent(frame.payload.length);
-        if (_socket?.deliversToOmi ?? false) _wal.getSyncs().phone.markFrameSynced(frame.syncKey);
-      }
-    }
-  }
-
   Future<void> pauseDeviceRecording() async {
     final outcome = await _capture.dispatch(const DevicePauseRequested());
     outcome.throwIfFailed();
@@ -5332,7 +4704,7 @@ class CaptureController extends ChangeNotifier
         deviceSupportsTranscribeLater: deviceSupportsTranscribeLater,
         networkConnected: _connectivity.isConnected,
         signedIn: _auth.isSignedIn,
-        phoneMicSupportsBatch: _phoneMicSupportsBatch,
+        phoneMicSupportsBatch: false,
         transcriptReady: _transcriptServiceReady,
         socketConnected: _socket?.state == SocketServiceState.connected,
         deviceServiceReady: recordingDeviceServiceReady,
@@ -5340,9 +4712,7 @@ class CaptureController extends ChangeNotifier
         callEpoch: _callCaptureEpoch,
         deviceRecording: recordingState == RecordingState.deviceRecord,
         systemAudioRecording: recordingState == RecordingState.systemAudioRecord,
-        micCapturing: recordingState == RecordingState.record ||
-            recordingState == RecordingState.interrupted ||
-            recordingState == RecordingState.systemAudioRecord,
+        micCapturing: false,
         systemSurfaceRecordingId: activeRecordingId,
         systemSurfaceConversationRevision: _systemSurfaceConversationRevision,
       );
@@ -5365,17 +4735,8 @@ class CaptureController extends ChangeNotifier
           );
         },
         closeSocket: (reason, {bool userStop = false}) async => _socket?.stop(reason: reason, userStop: userStop),
-        startNativeMic: (mode) async {
-          if (mode == PhoneMicSessionMode.live) {
-            await _resumeMicRecording();
-          } else {
-            await _startPhoneMicBatchBody(auto: mode == PhoneMicSessionMode.batchAuto);
-          }
-        },
-        stopNativeMic: () async {
-          _prefetchedMicPermission = false;
-          _phoneMic.stop();
-        },
+        startNativeMic: (_) async => throw UnsupportedError('Phone capture was retired'),
+        stopNativeMic: () async {},
         setNativeWriterGate: _nativeWriterGate.setGate,
         finalizeWal: () => _wal.getSyncs().phone.finalizeCurrentSession(),
         rollSession: (identity) async => _rollCaptureSession(identity),
@@ -5383,12 +4744,7 @@ class CaptureController extends ChangeNotifier
           _recordingTelemetry.complete(reason: 'session_roll');
           return _recordingTelemetry.prepare(source: telemetrySource, requestOrigin: requestOrigin);
         },
-        checkPhonePermission: () async {
-          final granted = await _requestMicrophonePermission();
-          _prefetchedMicPermission = granted;
-          return granted;
-        },
-        clearPhonePermissionGrant: () => _prefetchedMicPermission = false,
+        checkPhonePermission: () async => false,
         readSnapshot: () => _preferences.getString(_captureSnapshotKey),
         persistSnapshot: (encoded) => _preferences.saveString(_captureSnapshotKey, encoded),
         runStage: _runCaptureStage,
@@ -5427,23 +4783,20 @@ class CaptureController extends ChangeNotifier
           RecordProfileStage() => _resetState(),
           OnboardingBatchStage() =>
             stage.suspended ? _suspendBatchForOnboardingBody() : _restoreBatchAfterOnboardingBody(),
-          StartPhoneSessionStage() => _startPhoneSessionBody(mode: stage.mode),
-          WritePhoneRestoreMarkerStage() => _writePhoneRestoreMarker(stage.mutedBefore),
-          StopPhoneLiveStage() => _stopPhoneLiveBody(reason: stage.reason),
-          DiscardPhoneLiveStage() => _discardPhoneLiveBody(),
-          StopPhoneBatchStage() => _stopPhoneBatchBody(reason: stage.reason),
-          StopPhonePolicyRestoreStage() => _stopPhonePolicyRestoreBody(
-              mutedBefore: stage.mutedBefore,
-              pendantResumeFollows: stage.pendantResumeFollows,
-              userStop: stage.userStop,
-            ),
-          FlushPhoneFramesStage() => Future.sync(_flushPhoneFrames),
-          ReconnectPhoneStage() => _reconnectPhoneCaptureBody(),
-          MicInterruptionStage() => _micInterruptionBody(stage.began),
-          RestartLiveMicStage() => _micStalledBody(),
-          RestartBatchMicStage() => _batchStalledBody(),
-          ProbeStallStage() => _probeStallBody(),
-          StartPhoneBatchStage() => _startPhoneMicBatchBody(auto: stage.auto),
+          StartPhoneSessionStage() ||
+          WritePhoneRestoreMarkerStage() ||
+          StopPhoneLiveStage() ||
+          DiscardPhoneLiveStage() ||
+          StopPhoneBatchStage() ||
+          StopPhonePolicyRestoreStage() ||
+          FlushPhoneFramesStage() ||
+          ReconnectPhoneStage() ||
+          MicInterruptionStage() ||
+          RestartLiveMicStage() ||
+          RestartBatchMicStage() ||
+          ProbeStallStage() ||
+          StartPhoneBatchStage() =>
+            throw UnsupportedError('Phone capture was retired'),
         };
 
   Future<void> _processConversationBody(String? liveConversationId) async {
