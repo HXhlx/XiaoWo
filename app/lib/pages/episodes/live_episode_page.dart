@@ -129,7 +129,7 @@ class LiveEpisodePageState extends State<LiveEpisodePage> with SingleTickerProvi
   static ServerConversation? shownLive(ConversationsV3Provider? v3) {
     if (v3 == null || !v3.v3) return null;
     final live = v3.live;
-    if (live == null || live.v3?.homeHidden == true || isFailedHomeConversation(live)) return null;
+    if (live == null || live.v3?.homeHidden == true || isFailedConversation(live)) return null;
     return live;
   }
 

@@ -127,7 +127,6 @@ Future<void> main() async {
   await store.refresh();
   final home = await buildTypedConversationScreen(conversations,
       episodes: episodes,
-      feed: compact ? feed : null,
       pendingWork: store,
       captureProvider: withLive ? _LiveCapture() : null,
       theme: buildOmiTheme(brightness: Brightness.light));

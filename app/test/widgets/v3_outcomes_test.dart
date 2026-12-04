@@ -133,33 +133,33 @@ void main() {
   });
 
   group('X5: a failed conversation leaves Home for Activity and lights the bell until Activity shows it', () {
-    test('one predicate reads the legacy fields; a tile state alone fails nothing', () {
-      expect(isFailedHomeConversation(_decoded(null, status: 'failed')), isTrue, reason: 'legacy status failed');
-      expect(isFailedHomeConversation(_decoded(null)), isFalse);
-      expect(isFailedHomeConversation(_decoded('failed')), isFalse,
-          reason: 'a failed tile is server-side state; Home does not fail on it');
-      expect(isFailedHomeConversation(_decoded('done', status: 'failed')), isTrue, reason: 'the legacy status wins');
+    test('one predicate reads the tile state first, then the legacy fields', () {
+      expect(isFailedConversation(_decoded('failed')), isTrue, reason: 'status completed, tile failed');
+      expect(isFailedConversation(_decoded('done', status: 'failed')), isFalse, reason: 'the tile wins');
+      expect(isFailedConversation(_decoded(null, status: 'failed')), isTrue, reason: 'no tile: legacy status');
+      expect(isFailedConversation(_decoded(null)), isFalse);
     });
 
-    test('Home and Activity: the legacy status moves a row; a tile state alone moves neither', () {
-      for (final tile in const ['live', 'transcribing', 'writing', 'done', 'failed']) {
+    // Tile state → (on Home, in Activity).
+    const table = <(String, bool, bool)>[
+      ('live', true, false),
+      ('transcribing', true, false),
+      ('writing', true, false),
+      ('done', true, false),
+      ('failed', false, true),
+    ];
+
+    test('Home and Activity, per tile state', () {
+      for (final (tile, home, activity) in table) {
         final c = _decoded(tile);
-        expect(listedOnHome(c), isTrue, reason: '$tile stays on Home');
-        expect(failedActivityConversations(pending: const [], conversations: [c]), isEmpty,
-            reason: '$tile is not a failure');
+        expect(listedOnHome(c), home, reason: '$tile on Home');
+        expect(failedActivityConversations(pending: const [], conversations: [c], v3Only: true).isNotEmpty, activity,
+            reason: '$tile in Activity');
       }
-      final failed = _decoded(null, status: 'failed');
-      expect(listedOnHome(failed), isFalse);
-      expect(failedActivityConversations(pending: const [], conversations: [failed]), isNotEmpty);
-      expect(failedActivityConversations(pending: const [], conversations: [failed], v3Only: true), isEmpty,
-          reason: 'the v3-only section also requires the tile');
-      final both = _decoded('failed', status: 'failed');
-      expect(failedActivityConversations(pending: const [], conversations: [both], v3Only: true), isNotEmpty);
     });
 
-    testWidgets('only a legacy-failed conversation lights the bell, and only until Activity has shown it',
-        (tester) async {
-      for (final tile in const ['live', 'transcribing', 'writing', 'done', 'failed']) {
+    testWidgets('only a failed tile lights the bell, and only until Activity has shown it', (tester) async {
+      for (final (tile, _, activity) in table) {
         final conversations = ConversationProvider(isSignedIn: () => false)..conversations = [_decoded(tile)];
         final store = _store();
         await tester.pumpWidget(_app(
@@ -169,28 +169,14 @@ void main() {
             ChangeNotifierProvider<ConversationsV3Provider>.value(value: _v3(true)),
           ],
         ));
-        expect(find.byKey(const ValueKey('home_activity_attention_dot')), findsNothing,
-            reason: '$tile tile alone: no dot');
+        expect(find.byKey(const ValueKey('home_activity_attention_dot')), activity ? findsOneWidget : findsNothing,
+            reason: '$tile dot');
+        store.markFailedConversationsSeen(['c1']);
+        await tester.pump();
+        expect(find.byKey(const ValueKey('home_activity_attention_dot')), findsNothing, reason: '$tile seen');
         await tester.pumpWidget(const SizedBox());
         conversations.dispose();
       }
-
-      final conversations = ConversationProvider(isSignedIn: () => false)
-        ..conversations = [_decoded(null, status: 'failed')];
-      final store = _store();
-      await tester.pumpWidget(_app(
-        Scaffold(body: Center(child: ActivityBellButton(pendingWork: store))),
-        providers: [
-          ChangeNotifierProvider<ConversationProvider>.value(value: conversations),
-          ChangeNotifierProvider<ConversationsV3Provider>.value(value: _v3(true)),
-        ],
-      ));
-      expect(find.byKey(const ValueKey('home_activity_attention_dot')), findsOneWidget);
-      store.markFailedConversationsSeen(['c1']);
-      await tester.pump();
-      expect(find.byKey(const ValueKey('home_activity_attention_dot')), findsNothing, reason: 'seen');
-      await tester.pumpWidget(const SizedBox());
-      conversations.dispose();
     });
   });
 
