@@ -17042,5 +17042,5 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => 'Ηχογράφηση με το μικρόφωνο του τηλεφώνου';
 }

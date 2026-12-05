@@ -12,6 +12,7 @@ import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import com.friend.ios.R
 
 /**
  * Thin lifecycle shell that keeps native mic capture alive in the background. It
@@ -91,9 +92,10 @@ class PhoneMicForegroundService : Service() {
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Omi Phone Recording",
+            getString(R.string.phone_mic_notification_channel),
             NotificationManager.IMPORTANCE_LOW
         ).apply {
+            description = getString(R.string.phone_mic_notification_channel_description)
             setShowBadge(false)
         }
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
@@ -105,9 +107,10 @@ class PhoneMicForegroundService : Service() {
             PendingIntent.getActivity(this, 0, launchIntent, PendingIntent.FLAG_IMMUTABLE)
         } else null
 
+        // The launcher label is the brand (小蜗); the text follows the locale.
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Omi")
-            .setContentText("Recording in progress")
+            .setContentTitle(getString(R.string.app_name))
+            .setContentText(getString(R.string.phone_mic_notification_text))
             .setSmallIcon(applicationInfo.icon)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)

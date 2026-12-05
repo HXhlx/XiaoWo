@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone-mic foreground service (PhoneMicForegroundService). Brand title is
+         @string/app_name from the flavor's resValue; only these strings localize. -->
+    <string name="phone_mic_notification_channel">Phone recording</string>
+    <string name="phone_mic_notification_channel_description">Shown while the phone microphone is recording</string>
+    <string name="phone_mic_notification_text">Recording in progress</string>
+</resources>

@@ -16924,5 +16924,5 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => 'Ghi âm bằng micrô điện thoại';
 }

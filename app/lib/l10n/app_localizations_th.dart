@@ -16834,5 +16834,5 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => 'บันทึกเสียงด้วยไมโครโฟนของโทรศัพท์';
 }

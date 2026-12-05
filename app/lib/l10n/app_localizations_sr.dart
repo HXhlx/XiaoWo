@@ -16933,5 +16933,5 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => 'Snimanje mikrofonom telefona';
 }

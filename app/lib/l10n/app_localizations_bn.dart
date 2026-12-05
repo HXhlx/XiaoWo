@@ -16913,5 +16913,5 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => 'ফোনের মাইক্রোফোনে রেকর্ডিং';
 }
