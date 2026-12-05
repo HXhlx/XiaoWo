@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_mic_notification_channel">手机录音</string>
+    <string name="phone_mic_notification_channel_description">手机麦克风录音时显示</string>
+    <string name="phone_mic_notification_text">正在录音</string>
+</resources>

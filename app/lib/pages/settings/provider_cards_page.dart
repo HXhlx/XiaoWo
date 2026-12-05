@@ -155,7 +155,11 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     }
   }
 
-  Future<void> _load() async {
+  /// Reloads catalog, settings and activation. [keepDraft] leaves the
+  /// on-screen selections alone: a refresh after a model download must not
+  /// discard dropdown choices the user has not saved yet — only the
+  /// downloaded-state and activation lists are worth refreshing then.
+  Future<void> _load({bool keepDraft = false}) async {
     setState(() {
       _loading = true;
       _error = null;
@@ -184,7 +188,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       if (!mounted) return;
       setState(() {
         _catalog = catalog;
-        _draft = settings;
+        _draft = keepDraft ? (_draft ?? settings) : settings;
         _active = active;
         _flags = flags;
         _kwsEnabled = kwsEnabled;
@@ -413,7 +417,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     try {
       await ModelBootstrap.instance.ensure(pending);
       if (!mounted) return;
-      await _load();
+      await _load(keepDraft: true);
       if (mounted) OmiFeedback.confirm(context, context.l10n.providerModelDownloaded);
     } catch (_) {
       if (mounted) OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);

@@ -16960,5 +16960,5 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => 'Ierakstīšana ar tālruņa mikrofonu';
 }

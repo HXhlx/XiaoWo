@@ -16987,5 +16987,5 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => 'ఫోన్ మైక్‌తో రికార్డింగ్';
 }

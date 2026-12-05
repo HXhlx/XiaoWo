@@ -17050,5 +17050,5 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => 'போன் மைக்கில் பதிவு';
 }

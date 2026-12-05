@@ -16629,5 +16629,5 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => '手机麦克风录音';
 }

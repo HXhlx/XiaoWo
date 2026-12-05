@@ -16668,5 +16668,5 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => '휴대폰 마이크로 녹음';
 }

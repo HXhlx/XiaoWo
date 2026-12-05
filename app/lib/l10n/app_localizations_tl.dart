@@ -17061,5 +17061,5 @@ class AppLocalizationsTl extends AppLocalizations {
   }
 
   @override
-  String get phoneMicRecording => 'Phone Mic Recording';
+  String get phoneMicRecording => 'Pag-record gamit ang mikropono ng telepono';
 }
