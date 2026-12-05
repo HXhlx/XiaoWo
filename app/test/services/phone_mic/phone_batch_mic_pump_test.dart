@@ -158,4 +158,93 @@ void main() {
     expect(encodeCalls, 0);
     expect(ended, isEmpty);
   });
+
+  /// A lane whose disk admission is off refuses every frame (nothing else
+  /// about it changes), which is the shape of a stall-driven warm-up.
+  Future<({MobileStandardBatch lane, PhoneBatchMicPump pump, List<Wal> published, void Function(bool ok) disk})>
+      refusedLanePump(Uint8List Function(Int16List samples) encodeFrame) async {
+    final held = <Wal>[];
+    var diskOk = false;
+    final lane = MobileStandardBatch(
+      buffer: MobileBatchBuffer(directory: directory, publish: (wal) async => held.add(wal)),
+      loadVad: () async => FakeVad(),
+      freeDiskBytes: () async => diskOk ? 1 << 40 : 1024,
+      visibility: state,
+      ownerUid: () => 'owner',
+      now: DateTime.now,
+    );
+    final pump = PhoneBatchMicPump(
+      lane: lane,
+      onCaptureEnded: (_) {},
+      hostApi: RecordingHostApi(),
+      registerFlutterApi: false,
+      isAndroidPlatform: () => true,
+      microphonePermission: () async => true,
+      encodeFrame: encodeFrame,
+    );
+    expect(await pump.start(), isTrue);
+    return (lane: lane, pump: pump, published: held, disk: (ok) => diskOk = ok);
+  }
+
+  List<List<int>> framesOf(List<Wal> wals) => [
+        for (final wal in wals) ...readFrames(File('${directory.path}/${wal.filePath}')),
+      ];
+
+  test('frames the lane refuses are held and journaled in order once it recovers', () async {
+    var encodeCalls = 0;
+    final rig = await refusedLanePump((samples) => Uint8List.fromList([++encodeCalls]));
+    for (var i = 0; i < 3; i++) {
+      rig.pump.onAudioFrame(Uint8List.fromList(List.filled(640, 1)), 1);
+    }
+    await rig.pump.pendingDrain;
+    expect(rig.published, isEmpty, reason: 'nothing journaled while the lane refuses');
+    expect(encodeCalls, 3);
+
+    // The lane can journal again; the drain is paced to retry every 500ms,
+    // so the next frame after that gap flushes everything, oldest first.
+    rig.disk(true);
+    await Future<void>.delayed(const Duration(milliseconds: 650));
+    rig.pump.onAudioFrame(Uint8List.fromList(List.filled(640, 2)), 1);
+    await rig.pump.pendingDrain;
+    await rig.pump.stop();
+    await rig.lane.close();
+    expect(
+        framesOf(rig.published),
+        [
+          [1],
+          [2],
+          [3],
+          [4],
+        ],
+        reason: 'no frame lost, none reordered');
+  });
+
+  test('stop journals held frames before it seals, under the ended recording', () async {
+    var encodeCalls = 0;
+    final rig = await refusedLanePump((samples) => Uint8List.fromList([++encodeCalls]));
+    rig.pump.onAudioFrame(Uint8List.fromList(List.filled(640, 1)), 1);
+    rig.pump.onAudioFrame(Uint8List.fromList(List.filled(640, 1)), 1);
+    await rig.pump.pendingDrain;
+    rig.disk(true);
+    final recordingSessionId = rig.pump.recordingSessionId;
+    await rig.pump.stop();
+    await rig.lane.close();
+    expect(framesOf(rig.published), [
+      [1],
+      [2],
+    ]);
+    expect(rig.published.every((w) => w.recordingSessionId == recordingSessionId), isTrue);
+  });
+
+  test('a lane that never recovers drops held frames at stop instead of hanging it', () async {
+    var encodeCalls = 0;
+    final rig = await refusedLanePump((samples) => Uint8List.fromList([++encodeCalls]));
+    rig.pump.onAudioFrame(Uint8List.fromList(List.filled(640, 1)), 1);
+    rig.pump.onAudioFrame(Uint8List.fromList(List.filled(640, 1)), 1);
+    await rig.pump.pendingDrain;
+    await rig.pump.stop().timeout(const Duration(seconds: 5), onTimeout: () => fail('stop hung'));
+    await rig.lane.close();
+    expect(rig.pump.isRunning, isFalse);
+    expect(framesOf(rig.published), isEmpty);
+  });
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/gen/phone_mic_pigeon.g.dart';
 import 'package:omi/services/wals/mobile_standard_batch.dart';
@@ -54,12 +55,34 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
   int _sessionId = 0;
   String? _recordingSessionId;
 
+  /// Encoded frames the lane refused, oldest first, waiting for it to take
+  /// frames again. Bounded: past [_maxHeldFrames] the oldest go.
+  final List<Uint8List> _held = <Uint8List>[];
+  Future<void>? _draining;
+  DateTime? _retryDrainAt;
+
+  /// 90 s of audio at 50 frames/s. A lane down longer than that keeps its
+  /// newest audio rather than the start of the outage.
+  static const int _maxHeldFrames = 90 * 50;
+
+  /// Frames per group between pauses in a drain; the lane refuses VAD work
+  /// beyond 32 queued inferences, so a group stays under it.
+  static const int _drainPauseFrames = 16;
+  static const Duration _drainRetryEvery = Duration(milliseconds: 500);
+
+  /// How long [stop] waits for held frames to journal before sealing anyway.
+  static const Duration _stopDrainBudget = Duration(seconds: 3);
+
   /// The pump the composition root owns (local fork, Android); the settings
   /// toggle reaches it through this holder. Null everywhere else.
   static PhoneBatchMicPump? instance;
 
   bool get isRunning => _running;
   String? get recordingSessionId => _recordingSessionId;
+
+  /// Test seam: the drain of held frames in flight, for awaiting it.
+  @visibleForTesting
+  Future<void> get pendingDrain => _draining ?? Future.value();
 
   /// Splits accumulated PCM16 bytes into whole 320-sample (640-byte) frames
   /// plus the partial remainder to carry into the next arrival. Pure seam.
@@ -97,6 +120,9 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
     }
     _encoder = encoder;
     _pending = Uint8List(0);
+    // A new recording never inherits the last one's held frames.
+    _held.clear();
+    _retryDrainAt = null;
     _recordingSessionId = const Uuid().v4();
     _running = true;
     return true;
@@ -115,6 +141,17 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
     _encoder = null;
     _pending = Uint8List(0);
     final recordingSessionId = _recordingSessionId;
+    // Frames the lane refused earlier belong to this recording too: journal
+    // them before the file seals, bounded so a lane that never comes back
+    // cannot hold the stop (or the next start) hostage.
+    _retryDrainAt = null;
+    try {
+      await _drainHeld(force: true).timeout(_stopDrainBudget, onTimeout: () {});
+      if (_held.isNotEmpty) await _drainHeld(force: true).timeout(_stopDrainBudget, onTimeout: () {});
+    } catch (e) {
+      Logger.error('[PhoneBatchMic] held-frame drain failed: $e');
+    }
+    _held.clear();
     _recordingSessionId = null;
     if (recordingSessionId != null) {
       // The journal seals; the upload hold releases for this recording.
@@ -169,13 +206,75 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
     if (recordingSessionId == null) return;
     final samples = Int16List.view(frame.buffer, frame.offsetInBytes, _samplesPerFrame);
     final encoded = _encodeFrame != null ? _encodeFrame!(samples) : _encoder!.encode(input: samples);
-    if (!lane.route(encoded,
-        codec: BleAudioCodec.opusFS320, realtimeConsumer: false, recordingSessionId: recordingSessionId)) {
+    if (_held.isNotEmpty) {
+      // Behind a drain: queue, so older held frames journal before this one.
+      _hold(encoded);
+      unawaited(_drainHeld());
+      return;
+    }
+    if (!_journal(encoded, recordingSessionId)) {
       // Refused while warming up, after the 2-minute lease expiry, or on a
-      // transient VAD failure: re-assert the standing local-fork authorization
-      // so the next frame can journal. shortcut: the refused frame itself is
-      // lost — this pump has no live-socket fallback to hand it to.
-      lane.authorize(true, localPreview: false);
+      // transient VAD failure (the queue overflows whenever this isolate
+      // stalls and frames then arrive in a burst). Re-assert the standing
+      // local-fork authorization so the lane becomes ready again, and keep
+      // the frame until it does: this pump has no live socket to hand
+      // refused audio to, so dropping it loses speech.
+      _hold(encoded);
+      _requestLane();
+      unawaited(_drainHeld());
+    }
+  }
+
+  bool _journal(Uint8List encoded, String recordingSessionId) => lane.route(encoded,
+      codec: BleAudioCodec.opusFS320, realtimeConsumer: false, recordingSessionId: recordingSessionId);
+
+  /// Re-asserts the standing local-fork authorization: a warming, expired,
+  /// or failed lane initializes again.
+  void _requestLane() => lane.authorize(true, localPreview: false);
+
+  void _hold(Uint8List encoded) {
+    _held.add(encoded);
+    final overflow = _held.length - _maxHeldFrames;
+    if (overflow > 0) _held.removeRange(0, overflow);
+  }
+
+  /// Journals held frames in order, in small groups with a pause between
+  /// them so the lane's bounded VAD queue never overflows and flips it back
+  /// to warming up. A lane that still refuses after a fresh warm-up is left
+  /// alone until [_drainRetryEvery] has passed — the next refused frame or
+  /// [stop] tries again. Never throws.
+  Future<void> _drainHeld({bool force = false}) {
+    final running = _draining;
+    if (running != null) return force ? running : Future.value();
+    if (_held.isEmpty) return Future.value();
+    if (!force && _retryDrainAt != null && DateTime.now().isBefore(_retryDrainAt!)) return Future.value();
+    return _draining = _drain().whenComplete(() => _draining = null);
+  }
+
+  Future<void> _drain() async {
+    try {
+      await lane.pendingInitialization;
+      var sincePause = 0;
+      while (_held.isNotEmpty) {
+        final recordingSessionId = _recordingSessionId;
+        if (recordingSessionId == null) return;
+        if (!_journal(_held.first, recordingSessionId)) {
+          _requestLane();
+          await lane.pendingInitialization;
+          if (!_journal(_held.first, recordingSessionId)) {
+            _retryDrainAt = DateTime.now().add(_drainRetryEvery);
+            Logger.debug('[PhoneBatchMic] lane refused ${_held.length} held frames; retrying in $_drainRetryEvery');
+            return;
+          }
+        }
+        _held.removeAt(0);
+        if (++sincePause >= _drainPauseFrames) {
+          sincePause = 0;
+          await lane.pendingInference;
+        }
+      }
+    } catch (e) {
+      Logger.error('[PhoneBatchMic] held-frame drain failed: $e');
     }
   }
 }
