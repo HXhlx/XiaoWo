@@ -39,19 +39,24 @@ Uint8List multipart(Iterable<({String filename, Uint8List bytes})> files, {Strin
 
 class _FakeStt implements SttSurface {
   _FakeStt();
+
+  /// Transcript the next call returns; the gate reads `text`, the
+  /// conversation gets [segments].
+  String text = '甲乙';
+  List<SttSegment> segments = [
+    SttSegment(text: '甲', start: 0.0, end: 1.0),
+    SttSegment(text: '乙', start: 1.0, end: 2.0, speaker: '00'),
+  ];
+
+  /// When set, every call fails the way a missing on-device model does.
+  SttException? failure;
   final List<Uint8List> seenPcm = [];
 
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
     seenPcm.add(pcm16);
-    return SttResult(
-      text: '甲乙',
-      language: 'zh',
-      segments: [
-        SttSegment(text: '甲', start: 0.0, end: 1.0),
-        SttSegment(text: '乙', start: 1.0, end: 2.0, speaker: '00'),
-      ],
-    );
+    if (failure != null) throw failure!;
+    return SttResult(text: text, language: 'zh', segments: segments);
   }
 
   @override
@@ -244,7 +249,7 @@ void main() {
     expect(((conv2['transcript_segments'] as List).last as Map)['end'], 6.0);
   });
 
-  test('a corrupt WAL file is counted into errors without failing the job', () async {
+  test('a corrupt WAL file is counted into errors and the batch reports partial failure', () async {
     final good = walFrames([
       [0x55],
     ]);
@@ -258,13 +263,228 @@ void main() {
     expect(res['status'], 202);
     final jobId = ((res['body'] as Map)['job_id']) as String;
     final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
-    expect(poll['status'], 'completed');
+    // The client retries a partial failure and keeps its WAL; a `completed`
+    // here would mark the corrupt file synced and lose it silently.
+    expect(poll['status'], 'partial_failure');
+    expect(poll['failed_segments'], 1);
+    expect(poll['successful_segments'], 2, reason: 'the good file landed both its segments');
+    expect(poll['reason_code'], isNull);
     final result = poll['result'] as Map;
     expect(result['failed_segments'], 1);
     expect((result['errors'] as List).length, 1);
     expect((result['errors'] as List).first, contains('corrupt.bin'));
     expect(result['total_segments'], 2); // the good file still landed
     expect((result['new_memories'] as List).length, 1);
+
+    // A batch that is entirely torn input is a permanent input failure, so
+    // the client stops re-sending it instead of burning retries.
+    final res2 = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([(filename: 'corrupt.bin', bytes: corrupt)]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    final jobId2 = ((res2['body'] as Map)['job_id']) as String;
+    final poll2 = (await sendJson('GET', '/v2/sync-local-files/$jobId2', null))['body'] as Map;
+    expect(poll2['status'], 'failed');
+    expect(poll2['reason_code'], 'sync_invalid_audio');
+  });
+
+  test('a missing STT channel fails the job as retryable, never completed', () async {
+    stt.failure = SttException('sensevoice model not downloaded');
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'wal_a.bin',
+          bytes: walFrames([
+            [0x55],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    expect(res['status'], 202);
+    final jobId = ((res['body'] as Map)['job_id']) as String;
+    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    expect(poll['status'], 'failed');
+    expect(poll['reason_code'], 'stt_unavailable');
+    expect(poll['failed_segments'], 1);
+    expect((poll['result'] as Map)['new_memories'], isEmpty);
+  });
+
+  test('silence never reaches STT and never mints a conversation', () async {
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (filename: 'quiet.bin', bytes: walFrames([List.filled(40, 0x00), List.filled(40, 0x00)])),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    expect(res['status'], 202);
+    final jobId = ((res['body'] as Map)['job_id']) as String;
+    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    expect(poll['status'], 'completed');
+    expect(poll['skipped_silence'], 1);
+    expect(poll['failed_segments'], 0);
+    expect(poll['successful_segments'], 1, reason: 'a handled file is complete, not pending');
+    expect((poll['result'] as Map)['new_memories'], isEmpty);
+    expect(stt.seenPcm, isEmpty, reason: 'STT is skipped outright for silence');
+    expect((await sendJson('GET', '/v1/conversations', null))['body'], isEmpty);
+  });
+
+  test('a filler-shaped transcript over room noise is dropped, over speech level kept', () async {
+    // 0x0202 = 514 < kNoiseFloorMeanAbs (700): room level.
+    stt.text = '我。';
+    stt.segments = [SttSegment(text: '我', start: 0.0, end: 1.0)];
+    final quiet = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'noise.bin',
+          bytes: walFrames([
+            [0x02],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    final quietPoll =
+        (await sendJson('GET', '/v2/sync-local-files/${((quiet['body'] as Map)['job_id'])}', null))['body'] as Map;
+    expect(quietPoll['skipped_silence'], 1);
+    expect((quietPoll['result'] as Map)['new_memories'], isEmpty);
+
+    // 0x5555 = 21845: someone actually said it.
+    final loud = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'speech.bin',
+          bytes: walFrames([
+            [0x55],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    final loudPoll =
+        (await sendJson('GET', '/v2/sync-local-files/${((loud['body'] as Map)['job_id'])}', null))['body'] as Map;
+    expect(loudPoll['skipped_silence'], 0);
+    expect((loudPoll['result'] as Map)['new_memories'], hasLength(1));
+  });
+
+  test('a re-sent file is recognised by name and skipped, never duplicated', () async {
+    final file = walFrames([
+      [0x33],
+    ]);
+    Future<Map> upload() async {
+      final res = await sendRaw(
+        'POST',
+        '/v2/sync-local-files',
+        multipart([(filename: 'wal_retry.bin', bytes: file)]),
+        'multipart/form-data; boundary=test-boundary',
+      );
+      return (await sendJson('GET', '/v2/sync-local-files/${((res['body'] as Map)['job_id'])}', null))['body'] as Map;
+    }
+
+    final first = await upload();
+    final conversationId = ((first['result'] as Map)['new_memories'] as List).single as String;
+    expect(
+      ((await sendJson('GET', '/v1/conversations/$conversationId', null))['body'] as Map)['transcript_segments'],
+      hasLength(2),
+    );
+
+    // The client retries a batch whose sibling failed; this file comes again.
+    final again = await upload();
+    expect(again['status'], 'completed');
+    expect(again['duplicate_segments'], 1);
+    expect((again['result'] as Map)['new_memories'], isEmpty);
+    expect((again['result'] as Map)['updated_memories'], isEmpty);
+    expect(stt.seenPcm, hasLength(1), reason: 'a duplicate is not transcribed a second time');
+    final body = (await sendJson('GET', '/v1/conversations/$conversationId', null))['body'] as Map;
+    expect(body['transcript_segments'], hasLength(2), reason: 'the transcript is not appended to itself');
+
+    // Once the user deletes it, a re-sent file may be transcribed again.
+    await sendJson('DELETE', '/v1/conversations/$conversationId', null);
+    final afterDelete = await upload();
+    expect((afterDelete['result'] as Map)['new_memories'], [conversationId]);
+  });
+
+  test('a synced conversation is home_step ready on get and list, before any notes', () async {
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'wal_home.bin',
+          bytes: walFrames([
+            [0x44],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    final jobId = ((res['body'] as Map)['job_id']) as String;
+    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    final id = ((poll['result'] as Map)['new_memories'] as List).single as String;
+
+    final got = (await sendJson('GET', '/v1/conversations/$id', null))['body'] as Map;
+    expect(got['title'], isNull, reason: 'no LLM card: no title to show');
+    expect(got['home_step'], 'ready');
+
+    final list = (await sendJson('GET', '/v1/conversations?limit=50', null))['body'] as List;
+    expect((list.first as Map)['home_step'], 'ready', reason: 'the list read omits transcripts yet still knows');
+  });
+
+  test('energy and hallucination shape: pure rules', () {
+    Uint8List pcmOf(List<int> samples) {
+      final bytes = Uint8List(samples.length * 2);
+      final data = ByteData.sublistView(bytes);
+      for (var i = 0; i < samples.length; i++) {
+        data.setInt16(i * 2, samples[i], Endian.little);
+      }
+      return bytes;
+    }
+
+    final silent = measurePcm16Energy(pcmOf(List.filled(16000, 0)));
+    expect(silent.meanAbs, 0);
+    expect(isSilentEnergy(silent), isTrue);
+
+    // A muted mic's noise floor: -46 dBFS ≈ 164 RMS, ~130 mean |sample|.
+    final muted = measurePcm16Energy(pcmOf(List.filled(16000, 130)));
+    expect(muted.meanAbs, 130);
+    expect(isSilentEnergy(muted), isTrue);
+
+    final speech = measurePcm16Energy(pcmOf(List.filled(16000, 4000)));
+    expect(speech.meanAbs, 4000);
+    expect(speech.loudestSecondMeanAbs, 4000);
+    expect(isSilentEnergy(speech), isFalse);
+
+    // Loudest-second rule: a click in otherwise dead audio is not speech level.
+    final click = measurePcm16Energy(pcmOf([for (var i = 0; i < 16000; i++) i < 80 ? 600 : 0]));
+    expect(click.meanAbs, 3);
+    expect(click.loudestSecondMeanAbs, 3);
+    expect(isSilentEnergy(click), isTrue);
+
+    for (final noise in ['.', '。', 'Yeah.', 'The.', '我。', '嗯嗯。', 'Umm,', '', 'oh', 'no', 'a', '呃。']) {
+      expect(isHallucinationShaped(noise), isTrue, reason: '"$noise" is noise-shaped');
+    }
+    for (final real in ['今天下午三点开会。', 'Hello world', '好的谢谢', 'Turn left here', 'See you tomorrow', '是的是的']) {
+      expect(isHallucinationShaped(real), isFalse, reason: '"$real" is an utterance');
+    }
+
+    expect(isNoiseHallucination(muted, '我。'), isTrue);
+    expect(isNoiseHallucination(speech, '我。'), isFalse, reason: 'a said word is kept even when short');
+    expect(isNoiseHallucination(speech, '今天下午三点开会。'), isFalse);
+
+    expect(syncFailureReasonCode([SyncFileFailure.sttUnavailable]), 'stt_unavailable');
+    expect(syncFailureReasonCode([SyncFileFailure.invalidInput]), 'sync_invalid_audio');
+    expect(syncFailureReasonCode([SyncFileFailure.sttUnavailable, SyncFileFailure.other]), 'sync_failed');
+    expect(syncFailureReasonCode([]), 'sync_failed');
   });
 
   test('a capture manifest joins the conversation by filename', () async {

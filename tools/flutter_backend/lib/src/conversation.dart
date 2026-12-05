@@ -64,6 +64,7 @@ class Conversation {
     this.structured,
     this.appResults,
     this.suggestedSummarizationApps,
+    this.homeStep,
   });
 
   factory Conversation.fromJson(Map<String, dynamic> j) => Conversation(
@@ -78,6 +79,7 @@ class Conversation {
     transcript: (j['transcript'] as List?)?.map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>)).toList(),
     photos: (j['photos'] as List?)?.whereType<Map>().map((e) => Map<String, Object?>.from(e)).toList() ?? const [],
     discarded: j['discarded'] as bool? ?? false,
+    homeStep: j['home_step'] as String?,
   );
 
   final String id;
@@ -113,6 +115,14 @@ class Conversation {
   /// key off the wire; the client defaults it to an empty list.
   final List<String>? suggestedSummarizationApps;
 
+  /// Home-side processing state, emitted as `home_step`. This backend has no
+  /// server-side home pipeline to wait for: a completed conversation that
+  /// owns a transcript is `ready`, which `ConversationStore` stamps on read.
+  /// Null leaves the key off the wire, and the client then guesses from
+  /// title/overview/transcript — a list read carries none of them, so such a
+  /// row shows as still transcribing.
+  final String? homeStep;
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'started_at': startedAt.toIso8601String(),
@@ -134,5 +144,6 @@ class Conversation {
     'audio_files': audioFile == null ? <Object>[] : [audioFile],
     'recording': audioFile != null,
     if (conversationAudio != null) 'conversation_audio': conversationAudio,
+    if (homeStep != null) 'home_step': homeStep,
   };
 }

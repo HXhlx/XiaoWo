@@ -9,8 +9,7 @@ import 'package:test/test.dart';
 class _FakeLlm extends LlmClient {
   _FakeLlm() : super(upstream: 'http://unused');
   @override
-  Future<LlmReply> complete(List<Map<String, String>> messages,
-          {String? model, double? temperature}) async =>
+  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async =>
       LlmReply(content: jsonEncode(['用户喜欢喝茶']));
 }
 
@@ -18,17 +17,16 @@ void main() {
   late LocalDb db;
   late Handler handler;
 
-  Future<Map<String, dynamic>> send(String method, String path,
-      {Object? body}) async {
-    final req = Request(method, Uri.parse('http://localhost$path'),
-        body: body == null ? null : jsonEncode(body),
-        headers: {'content-type': 'application/json'});
+  Future<Map<String, dynamic>> send(String method, String path, {Object? body}) async {
+    final req = Request(
+      method,
+      Uri.parse('http://localhost$path'),
+      body: body == null ? null : jsonEncode(body),
+      headers: {'content-type': 'application/json'},
+    );
     final res = await handler(req);
     final text = await res.readAsString();
-    return {
-      'status': res.statusCode,
-      'body': text.isEmpty ? null : _tryJson(text),
-    };
+    return {'status': res.statusCode, 'body': text.isEmpty ? null : _tryJson(text)};
   }
 
   setUp(() async {
@@ -40,12 +38,16 @@ void main() {
   tearDown(() => db.close());
 
   test('sync capture manifest returns a manifest envelope', () async {
-    final r = await send('POST', '/v2/sync-capture-manifest', body: {
-      'conversation_id': 'c1',
-      'files': [
-        {'name': 'a.pcm', 'size': 128},
-      ],
-    });
+    final r = await send(
+      'POST',
+      '/v2/sync-capture-manifest',
+      body: {
+        'conversation_id': 'c1',
+        'files': [
+          {'name': 'a.pcm', 'size': 128},
+        ],
+      },
+    );
     expect(r['status'], 200);
     final manifest = jsonDecode((r['body'] as Map)['manifest'] as String) as Map;
     expect(manifest['conversation_id'], 'c1');
@@ -53,25 +55,31 @@ void main() {
   });
 
   test('sync capture end accepts and does not ask retry', () async {
-    final r = await send('POST', '/v2/sync-capture-end', body: {
-      'recording_session_id': 's1',
-      'end_type': 'user_stop',
-      'end_decided_at': 1,
-      'sent_at': 2,
-      'pending_wals': 0,
-    });
+    final r = await send(
+      'POST',
+      '/v2/sync-capture-end',
+      body: {
+        'recording_session_id': 's1',
+        'end_type': 'user_stop',
+        'end_decided_at': 1,
+        'sent_at': 2,
+        'pending_wals': 0,
+      },
+    );
     expect(r['status'], 200);
     expect((r['body'] as Map)['accepted'], true);
     expect((r['body'] as Map)['retry'], false);
   });
 
-  test('sync-local-files queues a job and reports completed', () async {
+  test('sync-local-files queues a job and reports an unreadable upload as failed', () async {
     final r = await send('POST', '/v2/sync-local-files', body: {});
     expect((r['body'] as Map)['status'], 'queued');
-    final job = (await send(
-            'GET', '/v2/sync-local-files/${(r['body'] as Map)['job_id']}'))['body']
-        as Map;
-    expect(job['status'], 'completed');
+    final job = (await send('GET', '/v2/sync-local-files/${(r['body'] as Map)['job_id']}'))['body'] as Map;
+    // A non-multipart body handled nothing: `completed` here would let the
+    // client mark its WAL synced and drop the audio (F4).
+    expect(job['status'], 'failed');
+    expect(job['reason_code'], 'sync_invalid_audio');
+    expect(job['failed_segments'], 1);
   });
 
   test('desktop messages persist and clear', () async {
@@ -83,8 +91,7 @@ void main() {
   });
 
   test('memories extract runs LLM and stores facts', () async {
-    final r = await send('POST', '/v1/memories/extract',
-        body: {'text': '我每天喝三杯茶'});
+    final r = await send('POST', '/v1/memories/extract', body: {'text': '我每天喝三杯茶'});
     expect(r['status'], 200);
     final mems = (r['body'] as Map)['memories'] as List;
     expect(mems.length, 1);
@@ -101,16 +108,19 @@ void main() {
   });
 
   test('gemini proxy returns candidates shape', () async {
-    final r = await send('POST', '/v1/proxy/gemini/models/x:generateContent',
-        body: {
-      'contents': [
-        {
-          'parts': [
-            {'text': '你好'}
-          ]
-        }
-      ]
-    });
+    final r = await send(
+      'POST',
+      '/v1/proxy/gemini/models/x:generateContent',
+      body: {
+        'contents': [
+          {
+            'parts': [
+              {'text': '你好'},
+            ],
+          },
+        ],
+      },
+    );
     expect(r['status'], 200);
     final candidates = (r['body'] as Map)['candidates'] as List;
     final parts = (((candidates.first as Map)['content'] as Map)['parts'] as List);

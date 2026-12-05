@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:opus_dart/opus_dart.dart' as opus_dart;
@@ -116,6 +117,189 @@ OpusFrameDecoder defaultOpusFrameDecoderFactory() {
     final samples = decoder.decode(input: frame);
     return samples.buffer.asUint8List(samples.offsetInBytes, samples.lengthInBytes);
   };
+}
+
+/// One WAL file decoded: a single PCM16 LE stream plus the energy the noise
+/// gate reads. Pure data, so it crosses an isolate boundary.
+class DecodedWalAudio {
+  DecodedWalAudio(this.pcm16, this.energy);
+
+  final Uint8List pcm16;
+  final Pcm16Energy energy;
+}
+
+/// Loudness of a PCM16 stream, the noise gate's input. Values are absolute
+/// 16-bit sample units (32768 = full scale; 150 ≈ −47 dBFS mean).
+class Pcm16Energy {
+  const Pcm16Energy({
+    required this.samples,
+    required this.meanAbs,
+    required this.peakAbs,
+    required this.loudestSecondMeanAbs,
+  });
+
+  final int samples;
+  final int meanAbs;
+  final int peakAbs;
+  final int loudestSecondMeanAbs;
+
+  bool get isEmpty => samples == 0;
+}
+
+Pcm16Energy measurePcm16Energy(Uint8List pcm16, {int sampleRate = 16000}) {
+  final count = pcm16.length ~/ 2;
+  if (count == 0) {
+    return const Pcm16Energy(samples: 0, meanAbs: 0, peakAbs: 0, loudestSecondMeanAbs: 0);
+  }
+  final bd = ByteData.sublistView(pcm16);
+  final window = sampleRate; // one second
+  var absSum = 0, peak = 0, windowAbsSum = 0, loudestWindow = 0;
+  for (var i = 0; i < count; i++) {
+    final v = bd.getInt16(i * 2, Endian.little).abs();
+    absSum += v;
+    if (v > peak) peak = v;
+    windowAbsSum += v;
+    if ((i + 1) % window == 0) {
+      if (windowAbsSum > loudestWindow) loudestWindow = windowAbsSum;
+      windowAbsSum = 0;
+    }
+  }
+  if (windowAbsSum > loudestWindow) loudestWindow = windowAbsSum;
+  return Pcm16Energy(
+    samples: count,
+    meanAbs: absSum ~/ count,
+    peakAbs: peak,
+    loudestSecondMeanAbs: loudestWindow ~/ window,
+  );
+}
+
+/// Audio quieter than this (whole file and its loudest second) carries no
+/// recoverable speech: a muted or dead microphone, digital silence. STT is
+/// skipped and no conversation is minted.
+const int kSilenceMeanAbs = 150;
+const int kSilenceSecondMeanAbs = 300;
+
+/// Mean level under which a one-word transcript is read as a recognizer
+/// hallucination on room noise rather than something a person said.
+const int kNoiseFloorMeanAbs = 700;
+
+/// Whether [pcm16] is silence: nothing anywhere near speech level.
+bool isSilentEnergy(Pcm16Energy energy) =>
+    energy.isEmpty || (energy.meanAbs < kSilenceMeanAbs && energy.loudestSecondMeanAbs < kSilenceSecondMeanAbs);
+
+/// Whether [text] has the shape a recognizer emits on noise: nothing but
+/// punctuation, a single letter, or one filler word ("Yeah.", "The.", "我。",
+/// "嗯嗯。") — never an utterance worth a conversation.
+bool isHallucinationShaped(String text) {
+  final compact = text.replaceAll(RegExp(r'[\s\p{P}\p{S}]', unicode: true), '');
+  if (compact.isEmpty) return true;
+  final cjk = compact.replaceAll(RegExp(r'[^\u4e00-\u9fff\u3400-\u4dbf]'), '');
+  final latin = compact.replaceAll(RegExp(r'[^a-zA-Z]'), '').toLowerCase();
+  if (cjk.isEmpty) {
+    if (latin.isEmpty) return compact.runes.length <= 1;
+    return latin.length <= 1 || (latin.length <= 4 && _fillerLatin.contains(latin));
+  }
+  if (latin.isNotEmpty) return false;
+  if (cjk.length == 1) return true;
+  return cjk.length <= 3 && cjk.runes.every((r) => _fillerCjk.runes.contains(r));
+}
+
+/// The gate: a filler-shaped transcript over room-level noise is dropped.
+bool isNoiseHallucination(Pcm16Energy energy, String text) =>
+    isHallucinationShaped(text) && energy.meanAbs < kNoiseFloorMeanAbs;
+
+const _fillerLatin = {
+  'yeah',
+  'the',
+  'a',
+  'an',
+  'no',
+  'nope',
+  'nah',
+  'uh',
+  'uhh',
+  'um',
+  'umm',
+  'hmm',
+  'hmmm',
+  'hm',
+  'oh',
+  'ooh',
+  'ah',
+  'ahh',
+  'hey',
+  'hi',
+  'hello',
+  'you',
+  'i',
+  'me',
+  'we',
+  'he',
+  'she',
+  'it',
+  'is',
+  'am',
+  'are',
+  'do',
+  'to',
+  'of',
+  'in',
+  'on',
+  'and',
+  'so',
+  'ok',
+  'okay',
+  'well',
+  'right',
+  'like',
+  'yes',
+  'bye',
+  'sorry',
+  'please',
+  'thanks',
+  'thank',
+  'huh',
+  'err',
+  'blah',
+};
+const _fillerCjk = '嗯啊呃哦噢唉哎呵哈呀呦呜嘿诶欸';
+
+/// Decodes every framed-opus packet with [decode] into one PCM16 stream and
+/// measures it. Synchronous and pure: the caller decides which isolate.
+DecodedWalAudio decodeWalFramesToPcm(List<Uint8List> frames, OpusFrameDecoder decode) {
+  final builder = BytesBuilder(copy: false);
+  for (final frame in frames) {
+    builder.add(decode(frame));
+  }
+  final pcm = builder.takeBytes();
+  return DecodedWalAudio(pcm, measurePcm16Energy(pcm));
+}
+
+/// Production decode. The pure-Dart opus decoder spends seconds of CPU on a
+/// 60 s file, and this backend shares the Flutter UI isolate, so the work
+/// runs in a short-lived worker. A test that injected a fake decoder must
+/// call [decodeWalFramesToPcm] inline instead — a closure cannot cross an
+/// isolate boundary.
+Future<DecodedWalAudio> decodeWalAudioInWorker(List<Uint8List> frames) =>
+    Isolate.run(() => decodeWalFramesToPcm(frames, defaultOpusFrameDecoderFactory()));
+
+/// Why one uploaded file failed. The client keeps a WAL whose batch failed
+/// for [sttUnavailable] (retry once a model is downloaded) and gives up on
+/// one that failed for [invalidInput]; a whole batch of either is told so by
+/// a reason code it understands.
+enum SyncFileFailure { sttUnavailable, invalidInput, other }
+
+/// `reason_code` for a job in which nothing was handled, from its failures:
+/// the client's permanent-input codes only when every failure is one, the
+/// retryable STT code only when every failure is one, else a plain retry.
+String syncFailureReasonCode(List<SyncFileFailure> failures) {
+  if (failures.isNotEmpty && failures.every((f) => f == SyncFileFailure.sttUnavailable)) {
+    return 'stt_unavailable';
+  }
+  if (failures.isNotEmpty && failures.every((f) => f == SyncFileFailure.invalidInput)) {
+    return 'sync_invalid_audio';
+  }
+  return 'sync_failed';
 }
 
 final Uint8List _crlfCrlf = Uint8List.fromList([0x0D, 0x0A, 0x0D, 0x0A]);

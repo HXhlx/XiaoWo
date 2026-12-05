@@ -86,7 +86,8 @@ class Api {
        _knowledge = KnowledgeStore(_db, vectorIndex: vectorIndex),
        _users = UserStore(_db),
        _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
-       _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory {
+       _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
+       _injectedOpusDecoder = opusDecoderFactory != null {
     // Seed the persisted app rows (enable flags) and expose the catalog to the
     // pipeline's app runs and the wire's suggested-apps list.
     for (final app in _localApps) {
@@ -140,6 +141,11 @@ class Api {
   /// Opus->PCM16 seam for the WAL upload lane. The default touches the native
   /// opus library, so it is only constructed inside the factory — never here.
   final OpusFrameDecoderFactory _opusDecoderFactory;
+
+  /// A test injected [OpusFrameDecoderFactory]: the WAL lane then decodes on
+  /// this isolate, since an injected closure cannot cross an isolate boundary.
+  /// Production decodes in a worker (`decodeWalAudioInWorker`).
+  final bool _injectedOpusDecoder;
 
   Handler get handler => (Request req) async {
     final path = req.url.path;
@@ -1477,6 +1483,14 @@ class Api {
   /// minted/continued as a conversation via the from-segments chain. The job
   /// runs synchronously and its result is stored under the job id for the
   /// client's poll (`GET /v2/sync-local-files/{job_id}`).
+  ///
+  /// This backend shares the Flutter UI isolate, so neither the opus decode
+  /// (worker) nor STT (the surface's own worker) may hold it for long. Silence
+  /// is dropped before STT and filler-shaped hallucinations after it, so room
+  /// noise never mints a conversation. A failure is reported as
+  /// `failed`/`partial_failure` with a reason code the client's retry policy
+  /// understands, never as `completed`; a re-sent file is recognised by name
+  /// and skipped, so a retried batch never duplicates what already landed.
   Future<Response> _syncLocalFilesUpload(Request req) async {
     final q = req.url.queryParameters;
     final bytes = await _readAll(req);
@@ -1484,13 +1498,17 @@ class Api {
     final errors = <String>[];
     final newMemories = <String>[];
     final updatedMemories = <String>[];
+    final failures = <SyncFileFailure>[];
     var totalSegments = 0;
     var failedSegments = 0;
+    var skippedSilence = 0;
+    var duplicates = 0;
     List<SyncUploadFile> files = const [];
     try {
       files = parseMultipartFiles(bytes, req.headers['content-type'] ?? '');
     } on FormatException catch (e) {
       failedSegments++;
+      failures.add(SyncFileFailure.invalidInput);
       errors.add('upload: ${e.message}');
     }
     final queryConversationId = (q['conversation_id'] ?? '').trim();
@@ -1498,20 +1516,34 @@ class Api {
       final conversationId = queryConversationId.isNotEmpty
           ? queryConversationId
           : (_manifestConversationId(file.filename) ?? walConversationId(file.filename));
+      final ledgerId = 'sync_file:${file.filename}';
       try {
+        if (_syncFileAlreadyHandled(ledgerId)) {
+          duplicates++;
+          continue;
+        }
         final frames = parseWalFrames(file.bytes);
         if (frames.isEmpty) throw const FormatException('no frames');
-        final decodeOpus = _opusDecoderFactory();
-        final pcm = BytesBuilder(copy: false);
-        for (final frame in frames) {
-          pcm.add(decodeOpus(frame));
+        final audio = _injectedOpusDecoder
+            ? decodeWalFramesToPcm(frames, _opusDecoderFactory())
+            : await decodeWalAudioInWorker(frames);
+        if (isSilentEnergy(audio.energy)) {
+          skippedSilence++;
+          _rememberSyncFile(ledgerId, null, jobId);
+          continue;
         }
-        final audio = pcm.takeBytes();
-        final result = await _stt.transcribePcm(audio, sampleRate: 16000, channels: 1, language: q['language']);
+        final result = await _stt.transcribePcm(audio.pcm16, sampleRate: 16000, channels: 1, language: q['language']);
+        final text = result.text.trim();
+        if (text.isEmpty || isNoiseHallucination(audio.energy, text)) {
+          skippedSilence++;
+          _rememberSyncFile(ledgerId, null, jobId);
+          continue;
+        }
         // Joining an existing conversation continues after its last segment,
         // mirroring the `/v4/listen` batch-offset timeline.
         final existing = _conversations.segments(conversationId);
         final offset = existing.isEmpty ? 0.0 : existing.last.end;
+        final seconds = audio.pcm16.length / 32000; // 16k mono PCM16
         final segs = [
           for (final s in result.segments)
             TranscriptSegment(
@@ -1521,10 +1553,11 @@ class Api {
               end: offset + s.end,
               speaker: (s.speaker == null || s.speaker!.isEmpty) ? 'SPEAKER_00' : s.speaker!,
             ),
+          if (result.segments.isEmpty)
+            TranscriptSegment(text: text, isUser: true, start: offset, end: offset + seconds, speaker: 'SPEAKER_00'),
         ];
         final now = DateTime.now();
         if (existing.isEmpty) {
-          final seconds = audio.length / 32000; // 16k mono PCM16
           _conversations.upsert(
             Conversation(
               id: conversationId,
@@ -1542,27 +1575,49 @@ class Api {
           _conversations.appendSegments(conversationId, segs);
           updatedMemories.add(conversationId);
         }
+        _rememberSyncFile(ledgerId, conversationId, jobId);
         totalSegments += segs.length;
+      } on SttException catch (e) {
+        failedSegments++;
+        failures.add(SyncFileFailure.sttUnavailable);
+        errors.add('${file.filename}: $e');
+      } on FormatException catch (e) {
+        failedSegments++;
+        failures.add(SyncFileFailure.invalidInput);
+        errors.add('${file.filename}: $e');
       } catch (e) {
         failedSegments++;
+        failures.add(SyncFileFailure.other);
         errors.add('${file.filename}: $e');
       }
     }
+    // Every file counts as one processed segment, so a batch that was all
+    // silence still reads as complete rather than "nothing ran".
+    final handledSegments = totalSegments + skippedSilence + duplicates;
+    final jobStatus = failedSegments == 0
+        ? 'completed'
+        : handledSegments > 0
+        ? 'partial_failure'
+        : 'failed';
+    final reasonCode = jobStatus == 'failed' ? syncFailureReasonCode(failures) : null;
     final status = {
       'job_id': jobId,
-      'status': 'completed',
+      'status': jobStatus,
       'lane': 'fresh',
       'poll_after_ms': 500,
       'total_files': files.length,
-      'total_segments': totalSegments,
-      'processed_segments': totalSegments + failedSegments,
-      'successful_segments': totalSegments,
+      'total_segments': handledSegments,
+      'processed_segments': handledSegments + failedSegments,
+      'successful_segments': handledSegments,
       'failed_segments': failedSegments,
+      'skipped_silence': skippedSilence,
+      'duplicate_segments': duplicates,
+      'reason_code': ?reasonCode,
       'result': {
         'new_memories': newMemories,
         'updated_memories': updatedMemories,
         'failed_segments': failedSegments,
-        'total_segments': totalSegments,
+        'total_segments': handledSegments,
         'errors': errors,
       },
     };
@@ -1571,14 +1626,58 @@ class Api {
       'ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
       [jobId, 'sync_job', DateTime.now().toIso8601String(), jsonEncode(status)],
     );
+    // Title/overview/memories: the notes chain runs after the reply so the
+    // upload never waits on the local LLM. The transcript is already durable
+    // and readable (`home_step: ready`); a failed run leaves the detail
+    // page's retry.
+    for (final id in {...newMemories, ...updatedMemories}) {
+      unawaited(Future<void>.delayed(Duration.zero, () => _processSyncedConversation(id)));
+    }
     return _json({
       'job_id': jobId,
       'status': 'queued',
       'lane': 'fresh',
       'poll_after_ms': 500,
       'total_files': files.length,
-      'total_segments': totalSegments,
+      'total_segments': handledSegments + failedSegments,
     }, status: 202);
+  }
+
+  /// Whether a file by this ledger id was already handled — transcribed into a
+  /// conversation that still exists, or judged silence. A conversation the
+  /// user deleted since makes its file transcribable again.
+  bool _syncFileAlreadyHandled(String ledgerId) {
+    final rows = _db.db.select('SELECT payload FROM sync_ledger WHERE id = ? AND kind = ?', [ledgerId, 'sync_file']);
+    if (rows.isEmpty) return false;
+    try {
+      final payload = jsonDecode(rows.first['payload'] as String) as Map;
+      final conversationId = payload['conversation_id'] as String?;
+      if (conversationId == null) return true;
+      return _db.db.select('SELECT 1 FROM conversations WHERE id = ?', [conversationId]).isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void _rememberSyncFile(String ledgerId, String? conversationId, String jobId) {
+    _db.db.execute(
+      'INSERT INTO sync_ledger (id, kind, created_at, payload) VALUES (?, ?, ?, ?) '
+      'ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
+      [
+        ledgerId,
+        'sync_file',
+        DateTime.now().toIso8601String(),
+        jsonEncode({'conversation_id': conversationId, 'job_id': jobId}),
+      ],
+    );
+  }
+
+  Future<void> _processSyncedConversation(String id) async {
+    try {
+      await _pipeline.process(id);
+    } catch (_) {
+      // The transcript is durable; notes can be retried from the page.
+    }
   }
 
   /// Conversation id a capture manifest claimed for this WAL filename, if any.
