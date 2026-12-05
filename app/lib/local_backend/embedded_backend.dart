@@ -92,13 +92,19 @@ class EmbeddedLocalBackend {
 
   static const String kLocalDevUid = 'local-dev-user';
 
+  /// Releases the listener. The listening socket is closed synchronously
+  /// before this returns a Future, so a caller that cannot await it — the
+  /// app's `detached` hook, after which the engine destroys this isolate —
+  /// still frees the port instead of leaving a listener nothing will accept.
   static Future<void> stop() async {
     final server = _server;
+    final vectorIndex = _vectorIndex;
     _server = null;
     _baseUrl = null;
-    _vectorIndex?.dispose();
     _vectorIndex = null;
-    await server?.close();
+    final closed = server?.close();
+    vectorIndex?.dispose();
+    await closed;
   }
 }
 

@@ -684,6 +684,16 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       Logger.error('App service shutdown failed: ${error.runtimeType}');
     }));
     ApiClient.dispose();
+    if (kEmbeddedLocalBackend && EmbeddedLocalBackend.baseUrl != null) {
+      // On an Activity recreation the engine destroys this isolate right after
+      // `detached`; a listener that outlives it keeps completing handshakes no
+      // isolate will ever accept (the old port shows a growing Recv-Q forever,
+      // so anything probing it reads "backend not accepting"). stop() closes
+      // the listening socket synchronously before its first await, which is
+      // all the time this isolate has left.
+      Logger.debug('App > closing embedded local backend listener at ${EmbeddedLocalBackend.baseUrl}');
+      unawaited(EmbeddedLocalBackend.stop());
+    }
   }
 
   Future<void> _refreshAccountCutoverThenWakeUploads() async {
