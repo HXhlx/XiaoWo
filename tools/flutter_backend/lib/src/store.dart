@@ -99,6 +99,7 @@ class ConversationStore {
       final decoded = jsonDecode(structuredRaw);
       if (decoded is Map<String, dynamic>) structured = decoded;
     }
+    final transcript = segments(id);
     return Conversation(
       id: r['id'] as String,
       startedAt: startedAt,
@@ -109,15 +110,23 @@ class ConversationStore {
       title: r['title'] as String?,
       visibility: r['visibility'] as String? ?? 'private',
       discarded: (r['discarded'] as int? ?? 0) == 1,
-      transcript: segments(id),
+      transcript: transcript,
       photos: photosOf(id),
       audioFile: audioWire?.audioFile,
       conversationAudio: audioWire?.conversationAudio,
       structured: structured,
       appResults: _appResultsFrom(structured),
       suggestedSummarizationApps: _suggestedSummarizationApps(),
+      homeStep: _homeStep(r['status'] as String?, transcript.isNotEmpty),
     );
   }
+
+  /// `home_step` for a completed conversation that owns a transcript: this
+  /// backend runs no home pipeline after the transcript lands, so the client
+  /// must not read a title-less row (notes still pending, or no LLM card) as
+  /// still transcribing. Anything else leaves the key off the wire.
+  static String? _homeStep(String? status, bool hasTranscript) =>
+      status == 'completed' && hasTranscript ? 'ready' : null;
 
   /// The `structured.apps_results` entries projected onto the wire field.
   /// Null (no key) keeps the current empty-list default.
@@ -139,10 +148,13 @@ class ConversationStore {
   ];
 
   List<Conversation> list({int limit = 50, int offset = 0}) {
-    final rows = _db.db.select('SELECT * FROM conversations ORDER BY started_at DESC LIMIT ? OFFSET ?', [
-      limit,
-      offset,
-    ]);
+    // Segment count rides along so a list read (which omits transcripts)
+    // can still stamp `home_step` without a second query per row.
+    final rows = _db.db.select(
+      'SELECT c.*, (SELECT COUNT(*) FROM transcript_segments ts WHERE ts.conversation_id = c.id) AS segment_count '
+      'FROM conversations c ORDER BY c.started_at DESC LIMIT ? OFFSET ?',
+      [limit, offset],
+    );
     return rows.map((r) {
       final c = Conversation(
         id: r['id'] as String,
@@ -154,6 +166,7 @@ class ConversationStore {
         title: r['title'] as String?,
         visibility: r['visibility'] as String? ?? 'private',
         discarded: (r['discarded'] as int? ?? 0) == 1,
+        homeStep: _homeStep(r['status'] as String?, (r['segment_count'] as int? ?? 0) > 0),
       );
       return c;
     }).toList();
