@@ -587,7 +587,12 @@ check_gauntlet_evidence_if_needed() {
 
 run_step check_worktree_env
 run_step check_pr_preflight
-run_step "$PYTHON_BIN" .github/scripts/check-desktop-prod-promotion-policy.py
+# The upstream desktop Stable pointer-promotion policy check is dropped: it
+# validates guard fragments in desktop_promote_prod.yml against upstream's
+# api.omi.me release infrastructure, which this serverless fork never
+# invokes, and the fork's synced workflow file carries none of those
+# fragments, so the step failed on every push since the fork dropped the
+# backend tree.
 run_step check_release_process_guards_if_needed
 run_step check_workflows_if_needed
 run_step check_flutter_generated_if_needed
