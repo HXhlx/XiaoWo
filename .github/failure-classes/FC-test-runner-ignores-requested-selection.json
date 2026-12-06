@@ -9,9 +9,6 @@
   ],
   "evidence_prs": [],
   "scope_hints": [
-    "backend/test.sh",
-    "backend/scripts/run-unit-ci.sh",
-    "backend/scripts/select_backend_unit_tests.py",
     "scripts/pre-push"
   ],
   "status": "open"

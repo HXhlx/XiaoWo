@@ -5,9 +5,5 @@
   "violated_contract": "An authentication option supported by the configured web provider must be offered across supported browsers. A native device label does not determine whether a browser can run that provider's hosted sign-in.",
   "canonical_prevention": "Configure the web sign-in provider independently of the device label. Exercise the rendered provider configuration on both Windows and Apple browser profiles.",
   "evidence_prs": [],
-  "scope_hints": [
-    "backend/templates/mcp_oauth_authorize.html",
-    "backend/tests/unit/test_mcp_oauth_template.py"
-  ],
   "status": "open"
 }

@@ -10,8 +10,7 @@
   ],
   "evidence_prs": [],
   "scope_hints": [
-    "web/app/src/components/settings/",
-    "web/app/src/lib/api.ts"
+    "web/app/src/components/settings/"
   ],
   "status": "open"
 }

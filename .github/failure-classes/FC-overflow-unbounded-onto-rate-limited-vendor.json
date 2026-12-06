@@ -9,9 +9,7 @@
   ],
   "evidence_prs": [],
   "scope_hints": [
-    "backend/utils/batch_pipeline/overflow_pump.py",
-    "backend/utils/batch_pipeline/vendor_health.py",
-    "backend/utils/batch_pipeline/provider_stt.py"
+    "backend/utils/batch_pipeline/overflow_pump.py"
   ],
   "status": "open"
 }

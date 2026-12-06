@@ -8,9 +8,5 @@
     "backend/tests/unit/test_app_subscription_cancel_all.py"
   ],
   "evidence_prs": [],
-  "scope_hints": [
-    "backend/routers/payment.py",
-    "backend/utils/stripe.py"
-  ],
   "status": "open"
 }

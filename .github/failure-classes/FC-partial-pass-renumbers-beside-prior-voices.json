@@ -8,9 +8,5 @@
     "backend/testing/pipeline_lab/scenario/scenarios/speaker_partial_final_pass_keeps_voices.json"
   ],
   "evidence_prs": [],
-  "scope_hints": [
-    "backend/utils/conversations/final_pass_batch.py",
-    "backend/utils/conversations/speaker_resolution.py"
-  ],
   "status": "open"
 }

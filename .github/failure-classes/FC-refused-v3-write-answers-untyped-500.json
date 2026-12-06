@@ -9,11 +9,7 @@
   ],
   "evidence_prs": [],
   "scope_hints": [
-    "backend/routers/conversations.py",
-    "backend/utils/conversations/v3/**",
-    "backend/utils/conversations/processing_retry.py",
-    "backend/utils/llm/notes_observability.py",
-    "backend/utils/llm/gateway_error_contract.py"
+    "backend/utils/conversations/v3/**"
   ],
   "status": "open"
 }

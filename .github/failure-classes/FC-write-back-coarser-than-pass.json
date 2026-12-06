@@ -9,9 +9,7 @@
   ],
   "evidence_prs": [],
   "scope_hints": [
-    "backend/utils/conversations/final_pass_batch.py",
-    "backend/utils/conversations/final_pass_split.py",
-    "backend/utils/conversations/v3/planner.py"
+    "backend/utils/conversations/final_pass_split.py"
   ],
   "status": "open"
 }

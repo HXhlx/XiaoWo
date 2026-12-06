@@ -10,8 +10,6 @@
   ],
   "evidence_prs": [],
   "scope_hints": [
-    "web/admin/grafana/build_wall_dashboard.py",
-    "web/admin/grafana/dashboards/omi-tv-v2.json",
     "web/admin/lib/wall-ledger.ts"
   ],
   "status": "open"
