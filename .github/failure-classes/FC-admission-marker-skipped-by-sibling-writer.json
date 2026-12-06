@@ -8,10 +8,5 @@
     "backend/tests/unit/test_batch_projection_v3_admission.py"
   ],
   "evidence_prs": [],
-  "scope_hints": [
-    "backend/utils/batch_pipeline/projection.py",
-    "backend/utils/conversations/lifecycle.py",
-    "backend/utils/conversations/v3/triggers.py"
-  ],
   "status": "open"
 }

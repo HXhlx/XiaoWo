@@ -36,7 +36,9 @@ def base_source(base, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', required=True)
-    parser.add_argument('--base', default='origin/main')
+    # This fork's trunk is xiaowo-main, not main: the default base must
+    # resolve or every run dies at the merge-base lookup.
+    parser.add_argument('--base', default='origin/xiaowo-main')
     parser.add_argument('--changed-files')
     args = parser.parse_args()
     config = json.loads((ROOT / args.config).read_text())
