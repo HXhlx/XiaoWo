@@ -6,7 +6,6 @@
   "canonical_prevention": "A client test drives the success branch with the server's literal response body (taken from the route, not invented for the test) and asserts the success UI and refresh; refusals carry the server's own detail sentence rather than a generic failure.",
   "canonical_prevention_artifact": [
     "web/app/src/components/settings/__tests__/PlansSheet.cancel.test.tsx",
-    "web/app/src/components/settings/__tests__/SettingsSubscriptionClarity.test.tsx",
     "web/app/src/lib/__tests__/cancelSubscriptionApi.test.ts"
   ],
   "evidence_prs": [],
