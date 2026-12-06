@@ -132,7 +132,11 @@ class DeadCodeRatchetTests(unittest.TestCase):
         seed_allowlist(self.root)
 
         def git(*args: str) -> None:
-            subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True)
+            # Same isolation as scripts/test_failure_class.py: a developer
+            # machine may carry a global core.hooksPath dispatcher, and this
+            # fixture repo has no scripts/ for it to dispatch to.
+            isolated = ["-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false"]
+            subprocess.run(["git", "-C", str(self.root), *isolated, *args], check=True, capture_output=True)
 
         git("init", "-q", "-b", "main")
         git("config", "user.email", "dead-code@example.test")
