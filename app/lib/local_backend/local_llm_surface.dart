@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_backend/embedded.dart';
-import 'package:flutter_backend/src/scene_vision.dart';
 import 'package:llama_cpp_dart/llama_cpp_dart.dart';
 
 import 'package:omi/local_backend/on_device_models.dart';
@@ -50,8 +49,7 @@ class OnDeviceLlmSurface implements LlmSurface {
     // actually missing a model.
     final multimodalPath = File('$root/vlm/${model ?? _defaultModel}.gguf');
     if (!await isOnDeviceModelDownloaded('local-llm') && !await multimodalPath.exists()) {
-      throw LlmException(
-          'on-device llm model not downloaded (请在供应商卡片里下载本地 LLM 模型)');
+      throw LlmException('on-device llm model not downloaded (请在供应商卡片里下载本地 LLM 模型)');
     }
     final modelPath = await _findModelFile(root, model);
     final existing = _engine;
@@ -112,12 +110,10 @@ class OnDeviceLlmSurface implements LlmSurface {
     return chat;
   }
 
-  SamplerParams _sampler(double? temperature) =>
-      SamplerParams(temperature: temperature ?? 0.7, topP: 0.9);
+  SamplerParams _sampler(double? temperature) => SamplerParams(temperature: temperature ?? 0.7, topP: 0.9);
 
   @override
-  Future<LlmReply> complete(List<Map<String, String>> messages,
-      {String? model, double? temperature}) async {
+  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
     final chat = await _chatFor(messages, model: model);
     final buffer = StringBuffer();
     try {
@@ -141,10 +137,10 @@ class OnDeviceLlmSurface implements LlmSurface {
   }
 
   @override
-  Stream<String> stream(List<Map<String, String>> messages,
-      {String? model, double? temperature}) async* {
+  Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) async* {
     final chat = await _chatFor(messages, model: model);
-    final raw = chat.generate(sampler: _sampler(temperature), maxTokens: maxTokens)
+    final raw = chat
+        .generate(sampler: _sampler(temperature), maxTokens: maxTokens)
         .map((event) => switch (event) {
               TokenEvent() => event.text,
               DoneEvent() => event.trailingText,
@@ -156,7 +152,10 @@ class OnDeviceLlmSurface implements LlmSurface {
 
   /// Scene describe for a [ModelProfile] multimodal id. Needs the GGUF and a
   /// sibling `mmproj` file. Cactus/Edge weight dirs are not loaded here.
-  Future<String> describeImage(String modelId, Uint8List jpeg) async {
+  /// [prompt] is the caller's ([scenePrompt] for a single photo, [sheetPrompt]
+  /// for a batched contact sheet); the sheet's cells fit the same
+  /// [imageMaxTokens] clamp because each photo is downscaled to a cell first.
+  Future<String> describeImage(String modelId, Uint8List jpeg, String prompt) async {
     final root = await modelsRoot();
     final modelPath = await _firstExisting([
       '$root/vlm/$modelId.gguf',
@@ -179,14 +178,13 @@ class OnDeviceLlmSurface implements LlmSurface {
         // 1080x2400 frames tokenize to ~2500+ image tokens, which would
         // blow nCtx=2048 at eval; clamp dynamic resolution so prompt +
         // image + reply always fit.
-        multimodalParams: MultimodalParams(
-            mmprojPath: mmprojPath, useGpu: false, imageMaxTokens: 1024),
+        multimodalParams: MultimodalParams(mmprojPath: mmprojPath, useGpu: false, imageMaxTokens: 1024),
       );
       _visionEngine = engine;
       _visionPath = modelPath;
     }
     final chat = await engine.createChat();
-    chat.addUser(scenePrompt, media: [LlamaMedia.imageBytes(jpeg, id: modelId)]);
+    chat.addUser(prompt, media: [LlamaMedia.imageBytes(jpeg, id: modelId)]);
     final buffer = StringBuffer();
     try {
       await for (final event in chat.generate(sampler: _sampler(0.2), maxTokens: 150)) {

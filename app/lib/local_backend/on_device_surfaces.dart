@@ -56,12 +56,12 @@ class OnDeviceInferenceSurfaces {
     );
   }
 
-  Future<String> describeImage(String modelId, Uint8List jpeg) {
+  Future<String> describeImage(String modelId, Uint8List jpeg, String prompt) {
     final surface = llmByCard['local-llm'];
     if (surface is! OnDeviceLlmSurface) {
       throw StateError('local vision surface missing');
     }
-    return surface.describeImage(modelId, jpeg);
+    return surface.describeImage(modelId, jpeg, prompt);
   }
 
   /// Provider card id -> in-process STT surface.
@@ -116,15 +116,13 @@ class OnDeviceWhisperSttSurface implements SttSurface {
     return SttResult(
       text: result.rawText ?? '',
       segments: [
-        for (final s in result.segments)
-          SttSegment(text: s.text.trim(), start: s.start, end: s.end),
+        for (final s in result.segments) SttSegment(text: s.text.trim(), start: s.start, end: s.end),
       ],
     );
   }
 
   @override
-  Future<SttResult> transcribePcm(Uint8List pcm16,
-      {int sampleRate = 16000, int channels = 1, String? language}) {
+  Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) {
     final wav = WavBytes.fromPcm(pcm16, sampleRate: sampleRate, numChannels: channels).asBytes();
     return _transcribe(wav, language);
   }
@@ -190,8 +188,7 @@ class OnDeviceTtsSurface implements TtsSurface {
 
   Future<T> _bounded<T>(Future<T> f) => f.timeout(
         engineTimeout,
-        onTimeout: () => throw TtsException(
-            'system tts engine unresponsive (no TTS engine installed?)'),
+        onTimeout: () => throw TtsException('system tts engine unresponsive (no TTS engine installed?)'),
       );
 
   Future<FlutterTts> _ensureTts() async {
@@ -216,8 +213,7 @@ class OnDeviceTtsSurface implements TtsSurface {
   Future<Uint8List> synthesize(TtsRequest req) async {
     final engine = await _ensureTts();
     final tmp = await getTemporaryDirectory();
-    final out = File(
-        '${tmp.path}/embedded_tts_${DateTime.now().millisecondsSinceEpoch}.wav');
+    final out = File('${tmp.path}/embedded_tts_${DateTime.now().millisecondsSinceEpoch}.wav');
     try {
       // isFullPath: Android otherwise resolves the name inside app storage.
       final code = await _bounded(engine.synthesizeToFile(req.text, out.path, true));

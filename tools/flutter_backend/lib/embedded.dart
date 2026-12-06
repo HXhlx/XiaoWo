@@ -51,7 +51,7 @@ class LocalBackendServer {
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
-    Future<String> Function(String modelId, Uint8List jpeg)? localScene,
+    Future<String> Function(String modelId, Uint8List jpeg, String prompt)? localScene,
     MemoryVectorIndex? vectorIndex,
   }) async {
     final file = File(dbPath);
@@ -89,7 +89,7 @@ class LocalBackendServer {
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
-    Future<String> Function(String modelId, Uint8List jpeg)? localScene,
+    Future<String> Function(String modelId, Uint8List jpeg, String prompt)? localScene,
     MemoryVectorIndex? vectorIndex,
   }) => const Pipeline()
       .addMiddleware(logRequests())
