@@ -11,12 +11,9 @@
   ],
   "evidence_prs": [],
   "scope_hints": [
-    "backend/scripts/provision_monitoring_alerts.py",
     "backend/scripts/restore_soniox_alert.py",
-    "backend/tests/unit/test_provision_monitoring_alerts.py",
     "backend/tests/unit/test_restore_soniox_alert.py",
-    "backend/docs/runbooks/grafana-soniox-alert.md",
-    ".github/workflows/grafana_dashboard_provisioning.yml"
+    "backend/docs/runbooks/grafana-soniox-alert.md"
   ],
   "status": "open"
 }

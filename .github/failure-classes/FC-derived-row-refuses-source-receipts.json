@@ -8,10 +8,5 @@
     "backend/testing/pipeline_lab/scenario/scenarios/speaker_owner_and_person_finish.json"
   ],
   "evidence_prs": [],
-  "scope_hints": [
-    "backend/database/batch_final_pass.py",
-    "backend/utils/conversations/final_pass_batch.py",
-    "backend/utils/conversations/batch_identity_evidence.py"
-  ],
   "status": "open"
 }

@@ -7,9 +7,5 @@
   "evidence_prs": [
     26093
   ],
-  "scope_hints": [
-    "backend/utils/enrichment/consumer.py",
-    "backend/database/summary_processing.py"
-  ],
   "status": "open"
 }
