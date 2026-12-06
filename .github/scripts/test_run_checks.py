@@ -1531,7 +1531,18 @@ class ParallelRunnerTests(unittest.TestCase):
             (root / "generated.txt").write_text("v1\n", encoding="utf-8")
             subprocess.run(["git", "add", "generated.txt"], cwd=root, check=True)
             subprocess.run(
-                ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "seed"],
+                [
+                    "git",
+                    "-c",
+                    "core.hooksPath=/dev/null",
+                    "-c",
+                    "user.name=t",
+                    "-c",
+                    "user.email=t@example.invalid",
+                    "commit",
+                    "-qm",
+                    "seed",
+                ],
                 cwd=root,
                 check=True,
             )

@@ -89,7 +89,9 @@ cp "$ROOT/Makefile" "$FB_ROOT/Makefile"
 cat >"$FB_ROOT/scripts/python_env.sh" <<'EOF'
 dev_harness_python() {
   local repo_root candidate
-  repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+  # scripts/ sits directly under the repo root, so one level up is the root
+  # the .toolchain/ stub lives in; ../.. would escape the fixture repo.
+  repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
   candidate="$repo_root/.toolchain/bin/python"
   if [ -x "$candidate" ]; then
     printf '%s\n' "$candidate"
