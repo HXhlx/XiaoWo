@@ -873,6 +873,9 @@ class _HomePageState extends State<HomePage>
   /// (first open 12 h after onboarding, with a conversation, nothing connected yet); it waits in
   /// [PromptQueue] until Home itself is the visible route, so it never covers something opened.
   Future<void> _maybeOfferConnectAi() async {
+    // Local fork: no external agent to connect; the connectAgent settings
+    // destination it points at is hidden (settings_search_index.dart).
+    if (localFork) return;
     final prompt = ConnectAiPrompt.instance;
     if (!await prompt.shouldShow(onboardingLaunch: FirstRunLaunch.deferred))
       return;
@@ -1381,19 +1384,21 @@ class _HomePageState extends State<HomePage>
         return Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            HeaderCircleButton(
-              semanticLabel: context.l10n.taskIntegrations,
-              icon: FaIcon(
-                FontAwesomeIcons.arrowUpFromBracket,
-                size: 16,
-                color: OmiColors.textSecondary,
+            // Task integrations stay hidden in the local fork (dead destination).
+            if (!localFork)
+              HeaderCircleButton(
+                semanticLabel: context.l10n.taskIntegrations,
+                icon: FaIcon(
+                  FontAwesomeIcons.arrowUpFromBracket,
+                  size: 16,
+                  color: OmiColors.textSecondary,
+                ),
+                onTap: () {
+                  OmiHaptics.selection();
+                  PlatformManager.instance.analytics.exportTasksBannerClicked();
+                  routeToPage(context, const TaskIntegrationsPage());
+                },
               ),
-              onTap: () {
-                OmiHaptics.selection();
-                PlatformManager.instance.analytics.exportTasksBannerClicked();
-                routeToPage(context, const TaskIntegrationsPage());
-              },
-            ),
             HeaderCircleButton(
               semanticLabel: context.l10n.completed,
               color: showCompleted ? OmiColors.surface3 : OmiColors.surface1,

@@ -6,7 +6,11 @@
       "request": "launch",
       "args": [
         "--flavor",
-        "dev"
+        "dev",
+        "--dart-define=OMI_APP_PROFILE=local_dev",
+        "--dart-define=OMI_EMBEDDED_BACKEND=true",
+        "--dart-define=OMI_LOCAL_FORK=true",
+        "--dart-define=OMI_API_BASE_URL=http://127.0.0.1:8100/"
       ],
       "program": "lib/main.dart",
       "flutterMode": "debug"
