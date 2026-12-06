@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show stderr;
 import 'dart:typed_data';
 
 import 'package:shelf/shelf.dart';
@@ -32,6 +33,28 @@ import 'tts_client.dart';
 import 'user_store.dart';
 
 const _uuid = Uuid();
+
+/// A glass photo waiting for its contact-sheet batch: [imageB64] holds the
+/// reassembled photo, [photoId] is already announced to the client via the
+/// `photo_processing` event, and [conversationId] is read at flush time so a
+/// late `client_conversation_id` rekey still lands the photo on the right row.
+class _PendingPhoto {
+  _PendingPhoto({
+    required this.channel,
+    required this.imageB64,
+    required this.tempId,
+    required this.photoId,
+    required this.capturedAt,
+    required this.conversationId,
+  });
+
+  final WebSocketChannel channel;
+  final String imageB64;
+  final String tempId;
+  final String photoId;
+  final DateTime? capturedAt;
+  final String Function() conversationId;
+}
 
 /// First-party app catalog served to both clients in the local build. The
 /// marketplace is offline, so apps comes from this small seeded list (matching
@@ -271,6 +294,62 @@ class Api {
         }
       }
 
+      // Contact-sheet batching (upstream omi's video-lane shape): photos
+      // arrive as a burst of near-identical frames, so N one-image vision
+      // calls become one call over a numbered grid — fewer forward passes,
+      // less battery, one shared prompt prefix. The batch flushes when full,
+      // when its window expires, or when the capture stops.
+      final sheetQueue = <_PendingPhoto>[];
+      Timer? sheetTimer;
+      // shortcut: 4 photos / 12s trades describe latency for battery; a
+      // faster-feeling live lane wants 2/6s, a longer-wearing one 6/30s.
+      const sheetMaxPhotos = 4;
+      const sheetWindow = Duration(seconds: 12);
+
+      Future<void> flushSheet() async {
+        sheetTimer?.cancel();
+        sheetTimer = null;
+        if (sheetQueue.isEmpty) return;
+        final batch = List.of(sheetQueue);
+        sheetQueue.clear();
+        try {
+          final sheet = buildContactSheet([for (final photo in batch) base64Decode(photo.imageB64)]);
+          final reply = await describeSceneOnChain(
+            _providers,
+            base64Encode(sheet),
+            prompt: sheetPrompt(batch.length),
+            maxTokens: 150 * batch.length,
+          );
+          final parsed = parseSheetDescriptions(reply);
+          for (var i = 0; i < batch.length; i++) {
+            final description = parsed[i + 1];
+            if (description != null) {
+              await _finishPhoto(batch[i], description, description.isEmpty);
+            } else {
+              await _describePhotoAlone(batch[i]); // a skipped cell: that photo alone
+            }
+          }
+          return;
+        } catch (e) {
+          // The sheet call failed (no vision channel, bad JPEG): each photo
+          // still gets the one-image treatment, so the capture is never
+          // worse off than the unbatched path.
+          stderr.writeln('[vision] contact sheet failed: $e');
+        }
+        for (final photo in batch) {
+          await _describePhotoAlone(photo);
+        }
+      }
+
+      void queuePhoto(_PendingPhoto photo) {
+        sheetQueue.add(photo);
+        if (sheetQueue.length >= sheetMaxPhotos) {
+          unawaited(flushSheet());
+          return;
+        }
+        sheetTimer ??= Timer(sheetWindow, () => unawaited(flushSheet()));
+      }
+
       channel.stream.listen(
         (Object? frame) async {
           if (frame is List<int>) {
@@ -293,19 +372,28 @@ class Api {
               if (image != null) {
                 final tempId = msg['id']! as String;
                 final capturedAt = msg['captured_at'];
-                unawaited(
-                  _describePhoto(
-                    channel,
-                    image,
-                    tempId,
-                    () => conversationId,
-                    capturedAt: capturedAt is int ? DateTime.fromMillisecondsSinceEpoch(capturedAt) : null,
-                  ),
+                final photo = _PendingPhoto(
+                  channel: channel,
+                  imageB64: image,
+                  tempId: tempId,
+                  photoId: _uuid.v4(),
+                  capturedAt: capturedAt is int ? DateTime.fromMillisecondsSinceEpoch(capturedAt) : null,
+                  conversationId: () => conversationId,
                 );
+                // The client learns the id now, so the UI can show the
+                // photo as processing while its description waits for the
+                // sheet batch.
+                try {
+                  channel.sink.add(jsonEncode(photoProcessingEvent(photo.tempId, photo.photoId)));
+                } catch (_) {
+                  return; // socket gone: nobody is waiting for this photo
+                }
+                queuePhoto(photo);
               }
             }
             if (type == 'stop' || type == 'finalization_reason' || (msg['finalization_reason'] != null)) {
               await flush();
+              await flushSheet();
               channel.sink.add(
                 jsonEncode({'type': 'conversation_processing_completed', 'conversation_id': conversationId}),
               );
@@ -326,6 +414,7 @@ class Api {
         },
         onDone: () async {
           await flush();
+          await flushSheet();
           if (diar && diarPcm.isNotEmpty && conversationIdKnown) {
             _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(), sampleRate: sampleRate);
           }
@@ -339,44 +428,40 @@ class Api {
     return handler(req);
   }
 
-  /// Glass photo path: `image_chunk` is already reassembled. Emit the same
-  /// two events the app already applies, and keep the photo for a later GET.
-  /// A missing vision route discards the photo instead of failing the socket.
-  /// [capturedAt] — the frame's `captured_at`, when the client sent one —
-  /// lands as the stored `created_at` so the photo keeps its capture instant
-  /// instead of the describe-completion instant.
-  Future<void> _describePhoto(
-    WebSocketChannel channel,
-    String imageB64,
-    String tempId,
-    String Function() conversationId, {
-    DateTime? capturedAt,
-  }) async {
-    final photoId = _uuid.v4();
-    try {
-      channel.sink.add(jsonEncode(photoProcessingEvent(tempId, photoId)));
-    } catch (_) {
-      return;
-    }
+  /// Glass photo path, batched into contact sheets (see `flushSheet` in
+  /// `_listenSocket`). `_describePhotoAlone` is the per-photo fallback — a
+  /// sheet cell the reply skipped, or the whole sheet call failing — and
+  /// keeps the exact one-image behaviour the unbatched path had. The
+  /// `photo_processing` event was already sent when the photo was queued,
+  /// so neither method repeats it.
+  Future<void> _describePhotoAlone(_PendingPhoto photo) async {
     String description;
     var discarded = false;
     try {
-      description = await describeSceneOnChain(_providers, imageB64);
+      description = await describeSceneOnChain(_providers, photo.imageB64);
       discarded = description.isEmpty;
     } catch (_) {
       description = sceneDescribeFailed;
       discarded = true;
     }
-    _conversations.appendPhoto(conversationId(), {
-      'id': photoId,
-      'base64': imageB64,
+    await _finishPhoto(photo, description, discarded);
+  }
+
+  /// Store one described photo and emit its `photo_described` event.
+  /// [capturedAt] — the frame's `captured_at`, when the client sent one —
+  /// lands as the stored `created_at` so the photo keeps its capture instant
+  /// instead of the describe-completion instant.
+  Future<void> _finishPhoto(_PendingPhoto photo, String description, bool discarded) async {
+    _conversations.appendPhoto(photo.conversationId(), {
+      'id': photo.photoId,
+      'base64': photo.imageB64,
       'description': description,
       'discarded': discarded,
       'content_type': 'image/jpeg',
-      'created_at': (capturedAt ?? DateTime.now()).toIso8601String(),
+      'created_at': (photo.capturedAt ?? DateTime.now()).toIso8601String(),
     });
     try {
-      channel.sink.add(jsonEncode(photoDescribedEvent(photoId, description, discarded: discarded)));
+      photo.channel.sink.add(jsonEncode(photoDescribedEvent(photo.photoId, description, discarded: discarded)));
     } catch (_) {}
   }
 

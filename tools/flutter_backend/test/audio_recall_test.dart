@@ -301,6 +301,9 @@ Future<void> _photo(
       if (capturedAt != null) 'captured_at': capturedAt.millisecondsSinceEpoch,
     }),
   );
+  // A lone photo waits for its contact-sheet batch; the stop the app always
+  // sends at capture end flushes it now instead of after the 12s window.
+  channel.sink.add(jsonEncode({'type': 'stop'}));
   final deadline = DateTime.now().add(const Duration(seconds: 10));
   while (!until()) {
     if (DateTime.now().isAfter(deadline)) fail('photo did not land');

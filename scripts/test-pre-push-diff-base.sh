@@ -20,6 +20,9 @@ trap cleanup EXIT
 git -C "$TMPDIR" init -q
 git -C "$TMPDIR" config user.email test@example.com
 git -C "$TMPDIR" config user.name test
+# A developer machine may carry a global core.hooksPath dispatcher; this
+# fixture repo has no scripts/ for it to dispatch to, so neutralize it.
+git -C "$TMPDIR" config core.hooksPath /dev/null
 printf 'base\n' >"$TMPDIR/base.txt"
 git -C "$TMPDIR" add base.txt
 git -C "$TMPDIR" commit -qm base
