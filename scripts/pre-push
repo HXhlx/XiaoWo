@@ -587,6 +587,8 @@ check_gauntlet_evidence_if_needed() {
 
 run_step check_worktree_env
 run_step check_pr_preflight
+# pre-push is intentionally a bounded local-feedback gate: #9440 keeps it to
+# the fast debug compile, full pinned suites belong to CI.
 # The upstream desktop Stable pointer-promotion policy check is dropped: it
 # validates guard fragments in desktop_promote_prod.yml against upstream's
 # api.omi.me release infrastructure, which this serverless fork never
