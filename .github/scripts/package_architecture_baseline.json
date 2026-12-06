@@ -1,8 +1,6 @@
 {
   "version": 1,
   "packages": {
-    "desktop/macos/agent/src": 45,
-    "backend/utils/batch_pipeline": 30,
-    "backend/utils/conversations": 38
+    "desktop/macos/agent/src": 45
   }
 }
