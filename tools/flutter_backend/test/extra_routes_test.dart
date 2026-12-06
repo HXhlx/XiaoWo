@@ -149,7 +149,7 @@ void main() {
     expect(body['filters'], isA<Map>());
     expect((body['filters'] as Map)['installed_apps'], true);
     final pagination = body['pagination'] as Map;
-    expect(pagination.keys, containsAll(['count', 'has_next', 'has_previous', 'limit', 'offset', 'total']));
+    expect(pagination.keys, containsAll(['count', 'hasNext', 'hasPrevious', 'limit', 'offset', 'total']));
   });
 
   test('suggested-apps answers the strict response shape', () async {

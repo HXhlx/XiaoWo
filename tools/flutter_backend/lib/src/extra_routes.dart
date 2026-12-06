@@ -472,7 +472,7 @@ class ExtraRoutes {
           'rating': q['rating'] == null ? null : double.tryParse(q['rating']!),
           'sort': q['sort'] ?? 'popular',
         },
-        'pagination': {'count': 0, 'has_next': false, 'has_previous': false, 'limit': 50, 'offset': 0, 'total': 0},
+        'pagination': {'count': 0, 'hasNext': false, 'hasPrevious': false, 'limit': 50, 'offset': 0, 'total': 0},
       });
     }
     if (path.startsWith('v2/apps/capability/') && m == 'GET') {

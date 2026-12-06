@@ -289,7 +289,7 @@ class JourneyFixtureBackend {
         req.response.headers.contentType = ContentType.json;
         req.response.write(jsonEncode({
           'data': [],
-          'pagination': {'total': 0, 'count': 0, 'offset': 0, 'limit': 50},
+          'pagination': {'total': 0, 'count': 0, 'offset': 0, 'limit': 50, 'hasNext': false, 'hasPrevious': false},
           'filters': {
             'sort': 'popular',
             'categories': [],
