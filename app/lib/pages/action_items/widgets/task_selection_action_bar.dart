@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
 
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/pages/settings/task_integrations_page.dart';
 import 'package:omi/providers/action_items_provider.dart';
 import 'package:omi/providers/task_integration_provider.dart';
@@ -96,12 +97,14 @@ class _TaskSelectionActionBarState extends State<TaskSelectionActionBar> with Si
                         onPressed: canExport ? () => _handleDelete(context, provider, taskCount) : null,
                       ),
                       const SizedBox(width: 8),
-                      OmiButton(
-                        icon: Icons.ios_share_rounded,
-                        size: OmiButtonSize.compact,
-                        label: canExport ? '${context.l10n.exportButton} · $taskCount' : context.l10n.exportButton,
-                        onPressed: canExport ? () => _handleExport(context, provider) : null,
-                      ),
+                      // Export rides task integrations; hidden in the local fork.
+                      if (!localFork)
+                        OmiButton(
+                          icon: Icons.ios_share_rounded,
+                          size: OmiButtonSize.compact,
+                          label: canExport ? '${context.l10n.exportButton} · $taskCount' : context.l10n.exportButton,
+                          onPressed: canExport ? () => _handleExport(context, provider) : null,
+                        ),
                     ],
                   ),
                 ),

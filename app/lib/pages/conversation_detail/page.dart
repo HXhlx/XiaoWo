@@ -19,6 +19,7 @@ import 'package:omi/widgets/top_bar_glass.dart';
 import 'package:omi/backend/http/api/conversations.dart';
 import 'package:omi/backend/http/api/messages.dart' show ChatPageContext;
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/conversation_v3.dart';
 import 'package:omi/pages/conversation_detail/widgets/live_summary_section.dart';
@@ -1003,6 +1004,9 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
   }
 
   Future<void> _handleLinkEvent(BuildContext context, ConversationDetailProvider provider) async {
+    // Local fork: calendar integrations stay hidden (settings destination is
+    // gated), so neither the connected sheet nor the connect prompt applies.
+    if (localFork) return;
     final integrationProvider = Provider.of<IntegrationProvider>(context, listen: false);
     final isConnected = integrationProvider.hasLoaded
         ? integrationProvider.isAppConnected(IntegrationApp.googleCalendar)

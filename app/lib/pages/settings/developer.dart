@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/services/experiments/experimental_design.dart';
 import 'package:omi/pages/settings/developer_firmware_flash_page.dart';
 import 'package:omi/pages/settings/developer_mcp_section.dart';
@@ -381,18 +382,20 @@ class _DeveloperSettingsPageState extends State<_DeveloperSettingsPageView> {
                 children: [
                   // Agent setup leads: most people open this page to connect Claude, ChatGPT or
                   // Codex, and the web developer home is where prompts and keys live.
-                  OmiSettingsGroup(
-                    children: [
-                      OmiSettingsRow(
-                        key: const ValueKey('developer_connect_agent'),
-                        leading: const FaIcon(FontAwesomeIcons.terminal),
-                        title: l10n.connectAnAgent,
-                        subtitle: l10n.connectAnAgentSubtitle,
-                        showChevron: true,
-                        onTap: () => openSettingsDestination(context, SettingsDestination.connectAgent),
-                      ),
-                    ],
-                  ),
+                  // Hidden in the local fork: the connectAgent destination is dead here.
+                  if (!localFork)
+                    OmiSettingsGroup(
+                      children: [
+                        OmiSettingsRow(
+                          key: const ValueKey('developer_connect_agent'),
+                          leading: const FaIcon(FontAwesomeIcons.terminal),
+                          title: l10n.connectAnAgent,
+                          subtitle: l10n.connectAnAgentSubtitle,
+                          showChevron: true,
+                          onTap: () => openSettingsDestination(context, SettingsDestination.connectAgent),
+                        ),
+                      ],
+                    ),
                   const SizedBox(height: OmiSpacing.xxl),
                   OmiSettingsGroup(
                     header: l10n.appCreators,

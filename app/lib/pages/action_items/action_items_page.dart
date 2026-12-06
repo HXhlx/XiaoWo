@@ -14,6 +14,7 @@ import 'package:omi/backend/http/action_items_api_contract.dart';
 import 'package:omi/backend/http/api_presentation.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/schema.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/pages/settings/task_integrations_page.dart';
 import 'package:omi/providers/action_items_provider.dart';
 import 'package:omi/providers/goals_provider.dart';
@@ -249,11 +250,13 @@ class _ActionItemsPageState extends State<ActionItemsPage> with AutomaticKeepAli
 
     return PullDownButton(
       itemBuilder: (context) => [
-        PullDownMenuItem(
-          title: context.l10n.taskIntegrations,
-          iconWidget: const Icon(Icons.ios_share_rounded, size: 18),
-          onTap: () => routeToPage(context, const TaskIntegrationsPage()),
-        ),
+        // Task integrations stay hidden in the local fork (dead destination).
+        if (!localFork)
+          PullDownMenuItem(
+            title: context.l10n.taskIntegrations,
+            iconWidget: const Icon(Icons.ios_share_rounded, size: 18),
+            onTap: () => routeToPage(context, const TaskIntegrationsPage()),
+          ),
         PullDownMenuItem(
           title: context.l10n.selectActionItems,
           iconWidget: const Icon(Icons.check_box_outlined, size: 18),
