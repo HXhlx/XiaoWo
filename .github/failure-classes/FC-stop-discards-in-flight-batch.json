@@ -7,12 +7,9 @@
   "canonical_prevention_artifact": [
     "sdks/device/dart/test/whisper_stop_test.dart"
   ],
-  "evidence_prs": [13619, 20407],
-  "scope_hints": [
-    "sdks/device/dart/lib/stt/",
-    "sdks/device/typescript/src/stt/",
-    "sdks/react-native/src/stt/",
-    "sdks/python/omi/stt/"
+  "evidence_prs": [
+    13619,
+    20407
   ],
   "status": "open"
 }

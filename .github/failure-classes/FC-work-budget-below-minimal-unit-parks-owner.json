@@ -9,9 +9,5 @@
     "backend/tests/integration/test_conversations_v3_locked_closure_cost_firestore.py"
   ],
   "evidence_prs": [],
-  "scope_hints": [
-    "backend/database/conversations_v3.py",
-    "backend/utils/conversations/v3/service.py"
-  ],
   "status": "open"
 }

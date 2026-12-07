@@ -13,8 +13,7 @@
   ],
   "scope_hints": [
     "app/lib/providers/device_provider.dart",
-    "app/lib/pages/home/widgets/battery_info_widget.dart",
-    "omi/firmware/omi/src/battery.c"
+    "app/lib/pages/home/widgets/battery_info_widget.dart"
   ],
   "status": "open"
 }
