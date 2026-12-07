@@ -927,7 +927,7 @@ class _ThinkingLine extends StatelessWidget {
   }
 }
 
-/// What Omi did for a reply, the way Granola shows it: while the reply works, one quiet line per
+/// What 小蜗 did for a reply, the way Granola shows it: while the reply works, one quiet line per
 /// tool step with the current step shimmering; once the answer starts, the steps fold into one
 /// line naming the last step. Any line opens the Activity sheet with the whole timeline.
 class ChatActivitySteps extends StatelessWidget {

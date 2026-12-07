@@ -106,7 +106,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// Omi, this phone and Omi Parakeet apply when picked: no Save, the page stays open.
+  /// 小蜗, this phone and 小蜗 Parakeet apply when picked: no Save, the page stays open.
   Future<void> applied(WidgetTester tester) async {
     expect(find.text('Save'), findsNothing);
     expect(find.text('Open settings'), findsNothing);

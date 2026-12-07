@@ -59,7 +59,7 @@ final _cachedDavid = {
   'cachedPeople': [jsonEncode(_david.toJson())],
 };
 
-/// The Omi v8 mock's conversation (#20037): today 12:40 PM, 14 minutes, filed under Work, a
+/// The 小蜗 v8 mock's conversation (#20037): today 12:40 PM, 14 minutes, filed under Work, a
 /// summary of headed bullets, two voices and a recording (the One bar's waveform player). The lines
 /// run on until the next one starts, except a quiet stretch from 6 to 11 minutes.
 Future<void> _pumpDesignConversation(AuditRun a) async {
@@ -145,13 +145,13 @@ Future<void> _pumpDesignConversation(AuditRun a) async {
 final conversationDetailScenarios = <AuditScenario>[
   AuditScenario(
     id: 'conversation-detail-design',
-    title: 'The Omi v8 conversation: title, chips, Summary | Transcript, one bottom bar',
+    title: 'The 小蜗 v8 conversation: title, chips, Summary | Transcript, one bottom bar',
     page: _page,
     state: 'The mock’s conversation (today 12:40 PM, 14 min, Work folder, two headed summary sections, eight lines, '
         'a 14 min recording)',
     run: (a) async {
       await _pumpDesignConversation(a);
-      await a.shot('Open the conversation: it opens on Summary, with the Ask Omi bar', step: 'summary');
+      await a.shot('Open the conversation: it opens on Summary, with the Ask 小蜗 bar', step: 'summary');
       await a.tap(find.byKey(const Key('conversation_tab_transcript')));
       await a.shot('Tap Transcript: the waveform player and the round Ask button', step: 'transcript');
       await a.tap(find.byKey(const Key('conversation_more')));
@@ -182,7 +182,7 @@ final conversationDetailScenarios = <AuditScenario>[
         ConversationDetailPage(conversation: conversation),
         providers: _detailProviders(conversation, provider: provider),
       );
-      await a.shot('Open an ungrouped conversation: Ask Omi, Star, Share and the overflow button', step: 'summary');
+      await a.shot('Open an ungrouped conversation: Ask 小蜗, Star, Share and the overflow button', step: 'summary');
       await a.tap(find.byKey(const Key('conversation_more')));
       await a.shot('Open the overflow menu', step: 'overflow');
     },

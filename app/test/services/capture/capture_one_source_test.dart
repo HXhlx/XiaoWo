@@ -1,4 +1,4 @@
-// One live source at a time (David, 2026-09-25): the pendant, the phone mic and an Omi call never
+// One live source at a time (David, 2026-09-25): the pendant, the phone mic and a 小蜗 call never
 // capture together, a pause keeps its conversation, and a source that another one paused comes
 // back on its own. Each scenario drives the real CaptureController over the replay world.
 import 'dart:io';
@@ -52,7 +52,7 @@ void main() {
     await world.settle();
   }
 
-  group('(d) an Omi call pauses the pendant and gives it back', () {
+  group('(d) a 小蜗 call pauses the pendant and gives it back', () {
     test('pendant audio stops during the call and flows again after it', () async {
       final link = await connectPendant();
       expect(await pendantBytesReaching(link), greaterThan(0));

@@ -90,11 +90,11 @@ void main() {
     );
   }
 
-  testWidgets('says "Connect Omi" and searches only after the arrival has played', (tester) async {
+  testWidgets('says "Connect 小蜗" and searches only after the arrival has played', (tester) async {
     final onboarding = _FakeOnboarding();
     await pump(tester, onboarding, onDone: (_) {});
 
-    expect(find.text('Connect Omi'), findsOneWidget);
+    expect(find.text('Connect 小蜗'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 500));
     expect(onboarding.scans, 0, reason: 'no Bluetooth guidance may cover the arrival');
     await tester.pump(const Duration(seconds: 2)); // The search rings never settle.
@@ -113,7 +113,7 @@ void main() {
     expect(choices, [OnboardingDeviceChoice.ordered]);
   });
 
-  testWidgets('"Not ordered yet" opens the Omi store, and onboarding carries on once it is closed', (tester) async {
+  testWidgets('"Not ordered yet" opens the 小蜗 store, and onboarding carries on once it is closed', (tester) async {
     final choices = <OnboardingDeviceChoice>[];
     final sources = <String>[];
     final closed = Completer<void>();
@@ -148,7 +148,7 @@ void main() {
     await tester.pump(const Duration(seconds: 2)); // The search rings never settle.
 
     expect(find.text('Omi'), findsOneWidget);
-    expect(find.text('Tap your Omi to connect.'), findsOneWidget);
+    expect(find.text('Tap your 小蜗 to connect.'), findsOneWidget);
   });
 
   testWidgets('leaving stops the search and clears "nothing found" for the in-app pairing page', (tester) async {

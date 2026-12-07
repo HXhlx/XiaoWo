@@ -11,7 +11,7 @@ import 'package:omi/widgets/app_review_prompt.dart';
 
 const _askDelay = AppReviewPrompt.defaultRatingAskDelay;
 
-// Any conversation summary asks "Are you enjoying Omi?" right after it opens, once per user. Yes opens the
+// Any conversation summary asks "Are you enjoying 小蜗?" right after it opens, once per user. Yes opens the
 // store sheet; No ends rating requests for that user. The flag off restores the native-only path.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -86,10 +86,10 @@ void main() {
     await pumpSummary(tester, reviewService: service(() => native++), onStoreReview: () => store++);
 
     await tester.pump(_askDelay - const Duration(milliseconds: 500));
-    expect(find.text('Are you enjoying Omi?'), findsNothing, reason: 'not mid page transition');
+    expect(find.text('Are you enjoying 小蜗?'), findsNothing, reason: 'not mid page transition');
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
-    expect(find.text('Are you enjoying Omi?'), findsOneWidget);
+    expect(find.text('Are you enjoying 小蜗?'), findsOneWidget);
 
     await tester.tap(find.text('Yes'));
     await tester.pumpAndSettle();
@@ -101,7 +101,7 @@ void main() {
     AppReviewPrompt.resetSessionForTesting();
     await pumpSummary(tester, reviewService: service(() => native++), contentId: 'conversation-2');
     await readLong(tester);
-    expect(find.text('Are you enjoying Omi?'), findsNothing);
+    expect(find.text('Are you enjoying 小蜗?'), findsNothing);
     expect(native, 1);
   });
 
@@ -118,7 +118,7 @@ void main() {
     AppReviewPrompt.resetSessionForTesting();
     await pumpSummary(tester, reviewService: service(() => native++), contentId: 'conversation-2');
     await readLong(tester);
-    expect(find.text('Are you enjoying Omi?'), findsNothing);
+    expect(find.text('Are you enjoying 小蜗?'), findsNothing);
     expect(native, 0);
   });
 
@@ -127,7 +127,7 @@ void main() {
     var native = 0;
     await pumpSummary(tester, reviewService: service(() => native++));
     await readLong(tester);
-    expect(find.text('Are you enjoying Omi?'), findsNothing);
+    expect(find.text('Are you enjoying 小蜗?'), findsNothing);
     expect(native, 0);
   });
 
@@ -137,7 +137,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await pumpSummary(tester, reviewService: service(() {}), enabled: false);
     await readLong(tester);
-    expect(find.text('Are you enjoying Omi?'), findsNothing);
+    expect(find.text('Are you enjoying 小蜗?'), findsNothing);
     expect(SharedPreferencesUtil().ratingAskAnswer, isEmpty);
   });
 
@@ -146,7 +146,7 @@ void main() {
     var native = 0;
     await pumpSummary(tester, reviewService: service(() => native++), flagOn: false);
     await readLong(tester);
-    expect(find.text('Are you enjoying Omi?'), findsNothing);
+    expect(find.text('Are you enjoying 小蜗?'), findsNothing);
     expect(native, 1);
     expect(SharedPreferencesUtil().ratingAskAnswer, isEmpty);
   });

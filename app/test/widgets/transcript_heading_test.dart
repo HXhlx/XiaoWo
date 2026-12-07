@@ -22,7 +22,7 @@ import 'package:omi/utils/constants.dart';
 const _explanation = 'Speaker labels may not match across the recordings in this conversation.';
 const _sheetTitle = 'About Speaker Labels';
 const _sheetBody =
-    'Omi could not tell the other voices apart across the recordings. Tap a speaker label to name who is speaking.';
+    '小蜗 could not tell the other voices apart across the recordings. Tap a speaker label to name who is speaking.';
 
 TranscriptSegment _seg(
   String id,
@@ -208,7 +208,7 @@ void main() {
       expect(headingLabel(tester), 'Transcript · 3 speakers');
     });
 
-    testWidgets('Omi is not counted as a speaker', (tester) async {
+    testWidgets('小蜗 is not counted as a speaker', (tester) async {
       final segments = [_seg('own', 0, 0, isUser: true), _seg('p1', 1, 10), _seg('omi', omiSpeakerId, 20)];
       await pumpDetail(
         tester,
@@ -277,7 +277,7 @@ void main() {
       expect(find.text(_explanation), findsNothing);
     });
 
-    testWidgets('is absent when every voice is the owner, Omi, or named', (tester) async {
+    testWidgets('is absent when every voice is the owner, 小蜗, or named', (tester) async {
       final segments = [
         _seg('own', 0, 0, isUser: true),
         _seg('omi', omiSpeakerId, 10),

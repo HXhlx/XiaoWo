@@ -13,7 +13,7 @@ import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/services/sockets/transcription_service.dart';
 
 enum SttResolvedPath {
-  /// Today's Omi managed socket (`customSttConfig == null`).
+  /// Today's 小蜗 managed socket (`customSttConfig == null`).
   managed,
 
   /// Honor the user's persisted Custom STT config.
@@ -54,13 +54,13 @@ class SttModeDecision {
 /// Order (flag on): persisted Custom STT → allowance `blocked` → allowance `managed` →
 /// allowance `on_device` (ready ⇒ synthesize on-device). Every case where the phone cannot
 /// transcribe yet (no snapshot, a transient server reason, model not ready, unsupported codec,
-/// no config) keeps today's Omi socket: the server still enforces the cap there, so the user is
+/// no config) keeps today's 小蜗 socket: the server still enforces the cap there, so the user is
 /// never worse off than with the flag off. A not-ready phone is asked to prepare its model.
 ///
 /// The first on-device decision at the cap is persisted as the free plan's phone choice
 /// ([PhoneTranscriptionChoice]); from then on the persisted config is honored like any Custom STT
 /// (blocked, never billed, when the phone is not ready) until the reader switches back or upgrades.
-/// The kill switch returns a pinned choice to the Omi socket.
+/// The kill switch returns a pinned choice to the 小蜗 socket.
 class SttModeResolver {
   static const freemiumOnDeviceId = 'freemium:on-device';
 
@@ -116,7 +116,7 @@ class SttModeResolver {
   static bool _defaultFlag() => FreeTierOnDeviceSttFlag.isEnabled();
 
   /// An at-cap snapshot older than this no longer proves the cap (an upgrade outside the app,
-  /// a new month): the session keeps today's Omi socket until the subscription refreshes.
+  /// a new month): the session keeps today's 小蜗 socket until the subscription refreshes.
   static const onDeviceSnapshotMaxAge = Duration(hours: 24);
 
   static TranscriptionAllowanceSnapshot? _defaultAllowance() {
@@ -144,7 +144,7 @@ class SttModeResolver {
     // The kill switch never governs a Custom STT the reader set up themselves; only read it when
     // the free-tier route (or its pinned phone choice) is in play.
     final freeTierOn = flagReader() && (pinned || !persistedCustomStt.isEnabled) && !await killSwitchReader();
-    // The kill switch also returns a pinned phone choice to today's Omi socket (the server holds
+    // The kill switch also returns a pinned phone choice to today's 小蜗 socket (the server holds
     // the audio at the cap); the pin itself is kept for when the switch is lifted.
     if (pinned && !freeTierOn) persistedCustomStt = CustomSttConfig.defaultConfig;
     final flag = freeTierOn && !persistedCustomStt.isEnabled;

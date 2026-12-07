@@ -729,7 +729,7 @@ void _batteryDisplayGuardTests() {
     expect(provider.batteryHideReason, isNull);
   });
 
-  testWidgets('non-Omi devices are never guarded', (tester) async {
+  testWidgets('non-小蜗 devices are never guarded', (tester) async {
     final transport = _ChargingTransport()..value = [1];
     final clock = _Clock();
     final provider = guarded(transport, clock);

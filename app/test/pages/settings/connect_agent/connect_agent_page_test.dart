@@ -21,7 +21,7 @@ void main() {
       tester,
       FakeAgentBackend(chatGptConnected: true, keys: {'Muse': null}),
     );
-    expect(find.text('Use your Omi memory in ChatGPT and your AI agents'), findsOneWidget);
+    expect(find.text('Use your 小蜗 memory in ChatGPT and your AI agents'), findsOneWidget);
     expect(find.text('ChatGPT'), findsOneWidget);
     expect(find.text('Connected'), findsOneWidget);
     for (final name in ['Grok Bot', 'Muse', 'Instinct', 'Hermes', 'OpenClaw', 'Other Agent']) {
@@ -53,21 +53,21 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('agent_key_copy_prompt')));
     await settle(tester);
-    expect(backend.created, ['Instinct (Omi app)']);
-    expect(find.text('Key “Instinct (Omi app)” created'), findsOneWidget);
+    expect(backend.created, ['Instinct (小蜗 app)']);
+    expect(find.text('Key “Instinct (小蜗 app)” created'), findsOneWidget);
     expect(copied.single, contains(fakeAgentLink));
     expect(copied.single, isNot(contains('omi_mcp_secret')));
 
     // Copying again reuses the same key and link.
     await tester.tap(find.byKey(const ValueKey('agent_key_copy_prompt')));
     await settle(tester);
-    expect(backend.created, ['Instinct (Omi app)']);
+    expect(backend.created, ['Instinct (小蜗 app)']);
     expect(copied, hasLength(2));
 
     // A new link replaces the key instead of adding a second one, once the new one exists.
     await tester.tap(find.byKey(const ValueKey('agent_key_new_link')));
     await settle(tester);
-    expect(backend.created, ['Instinct (Omi app)', 'Instinct (Omi app)']);
+    expect(backend.created, ['Instinct (小蜗 app)', 'Instinct (小蜗 app)']);
     expect(backend.revokedKeys, ['key-new-1']);
     expect(backend.keys.keys, ['key-new-2']);
   });
@@ -121,7 +121,7 @@ void main() {
     await settle(tester);
     backend.holdShare!.complete();
     await settle(tester);
-    expect(backend.created, ['Instinct (Omi app)']);
+    expect(backend.created, ['Instinct (小蜗 app)']);
     expect(backend.revokedKeys, ['key-new-1']);
     expect(find.text('Key active'), findsNothing);
   });
@@ -138,7 +138,7 @@ void main() {
     // The list reloaded while the key existed; the link then fails and the key is deleted.
     backend.holdShare!.completeError(Exception('zkr down'));
     await settle(tester);
-    expect(backend.created, ['Instinct (Omi app)']);
+    expect(backend.created, ['Instinct (小蜗 app)']);
     expect(backend.revokedKeys, ['key-new-1']);
     expect(find.text('Waiting for the agent to use its key'), findsNothing);
     expect(find.text('Connect'), findsNWidgets(8));

@@ -43,7 +43,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/logger.dart';
 
-/// Top-level transcription source: Omi cloud or this phone, with Omi Parakeet and a cloud provider
+/// Top-level transcription source: 小蜗 cloud or this phone, with 小蜗 Parakeet and a cloud provider
 /// under Advanced.
 enum TranscriptionMode { omi, onDevice, cloudProvider, omiParakeet }
 
@@ -59,8 +59,8 @@ class TranscriptionSettingsPage extends StatefulWidget {
 
 class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
   bool _useCustomStt = false;
-  // "Omi Parakeet" is an Omi-hosted engine (not custom STT): _useCustomStt stays false and the
-  // backend is told via transcriptionModel='parakeet'. This flag distinguishes it from plain Omi.
+  // "小蜗 Parakeet" is a 小蜗-hosted engine (not custom STT): _useCustomStt stays false and the
+  // backend is told via transcriptionModel='parakeet'. This flag distinguishes it from plain 小蜗.
   bool _omiParakeet = false;
   SttProvider _selectedProvider = SttProvider.openai;
   bool _showAdvanced = false;
@@ -547,7 +547,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
   bool get _isPaidPlan => context.read<UsageProvider>().subscription?.subscription.plan.isPaid ?? false;
 
   /// Persists an on-device config with raw audio kept on the phone. A free plan's phone choice is
-  /// pinned ([PhoneTranscriptionChoice]) so a later paid plan returns capture to Omi on its own; a
+  /// pinned ([PhoneTranscriptionChoice]) so a later paid plan returns capture to 小蜗 on its own; a
   /// paid reader's choice, and an on-device config set up before this flow, are theirs to keep.
   Future<void> _persistOnDevice(CustomSttConfig config) async {
     final prefs = SharedPreferencesUtil();
@@ -562,7 +562,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     }
   }
 
-  /// Omi cloud, this phone and Omi Parakeet apply as soon as they are picked; a cloud provider
+  /// 小蜗 cloud, this phone and 小蜗 Parakeet apply as soon as they are picked; a cloud provider
   /// needs its settings first, so it keeps the Save bar.
   Future<void> _applySource() async {
     final prefs = SharedPreferencesUtil();
@@ -618,7 +618,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
       final currentConfig = _buildCurrentConfig();
       final activeConfig = _useCustomStt ? currentConfig : const CustomSttConfig(provider: SttProvider.omi);
 
-      // Omi-hosted engine choice (server-side): pick Parakeet vs the default via transcriptionModel.
+      // 小蜗-hosted engine choice (server-side): pick Parakeet vs the default via transcriptionModel.
       // The backend reads this as stt_service and routes to the self-hosted Parakeet service.
       final prevModel = SharedPreferencesUtil().transcriptionModel;
       if (!_useCustomStt) {
@@ -947,7 +947,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
         _validateAndSetError();
         break;
       case TranscriptionMode.omiParakeet:
-        // Omi-hosted Parakeet — server-routed (transcriptionModel='parakeet' on save), not custom STT.
+        // 小蜗-hosted Parakeet — server-routed (transcriptionModel='parakeet' on save), not custom STT.
         setState(() {
           _useCustomStt = false;
           _omiParakeet = true;
@@ -958,13 +958,13 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     }
   }
 
-  /// "Omi cloud" and "This phone", then a cloud provider and Omi Parakeet under Advanced.
+  /// "小蜗 cloud" and "This phone", then a cloud provider and 小蜗 Parakeet under Advanced.
   Widget _buildSourceSelector() {
     final mode = _currentMode;
     final l10n = context.l10n;
     final usage = context.watch<UsageProvider>();
     // A free plan at its cap has no cloud minutes to go back to: the resolver would return it to
-    // the phone at the next recording, so Omi cloud is not offered until the reset.
+    // the phone at the next recording, so 小蜗 cloud is not offered until the reset.
     final cloudSpent = mode == TranscriptionMode.onDevice &&
         !_isPaidPlan &&
         SttModeResolver.wantsOnDevice(usage.subscription?.transcriptionAllowance);
@@ -1064,7 +1064,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
   }
 
   Widget _buildProviderSection() {
-    // On-Device Whisper and Omi Parakeet are fixed providers chosen from the
+    // On-Device Whisper and 小蜗 Parakeet are fixed providers chosen from the
     // top dropdown — there's no sub-provider to pick, so hide this section.
     if (_selectedProvider == SttProvider.onDeviceWhisper || _selectedProvider == SttProvider.omiParakeet) {
       return const SizedBox.shrink();
@@ -1118,7 +1118,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
       return _buildUrlConfig(
           context.l10n.websocketUrl, 'wss://your-stt-api.com/live', context.l10n.enterLiveSttWebsocket);
     } else if (_selectedProvider == SttProvider.omiParakeet) {
-      // Omi-hosted — no API key needed, just language.
+      // 小蜗-hosted — no API key needed, just language.
       return _buildLanguageSelector();
     }
     return Column(
@@ -1507,7 +1507,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
   }
 
   Widget _buildAdvancedSection() {
-    // Show advanced section for all providers except Omi
+    // Show advanced section for all providers except 小蜗
     if (_selectedProvider == SttProvider.omi) return const SizedBox.shrink();
     final isCustomized = _requestJsonCustomized[_selectedProvider] == true;
 

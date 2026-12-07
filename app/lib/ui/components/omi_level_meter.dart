@@ -13,7 +13,7 @@ enum OmiLevelMeterSize {
   final double gap;
 }
 
-/// A three-step level meter, never a percentage: how sure Omi is about a person (confidence) or how
+/// A three-step level meter, never a percentage: how sure 小蜗 is about a person (confidence) or how
 /// close a voice is to someone (voice match).
 ///
 /// Neutral by design (INV-UI-1): filled steps use [OmiColors.textPrimary] and empty steps a faint

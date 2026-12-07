@@ -5,7 +5,7 @@ import 'package:omi/pages/home/firmware_mixin.dart';
 import 'package:omi/utils/firmware_update_build_policy.dart';
 
 void main() {
-  testWidgets('DAT build exits every Omi DFU entry point before native plugin use', (tester) async {
+  testWidgets('DAT build exits every 小蜗 DFU entry point before native plugin use', (tester) async {
     final key = GlobalKey<_FirmwareHarnessState>();
     await tester.pumpWidget(MaterialApp(home: _FirmwareHarness(key: key)));
     final state = key.currentState!;

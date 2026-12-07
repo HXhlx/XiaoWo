@@ -1,4 +1,4 @@
-// Ask Omi before the UI program: starters, composing, a reply and its actions, the Chat Apps
+// Ask 小蜗 before the UI program: starters, composing, a reply and its actions, the Chat Apps
 // drawer and Clear Chat.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,7 +26,7 @@ Future<void> _ask(AuditRun a, String question) async {
 final chatScenarios = <AuditScenario>[
   AuditScenario(
     id: 'chat-ask',
-    title: 'Ask Omi: empty, starter, draft, reply and copy',
+    title: 'Ask 小蜗: empty, starter, draft, reply and copy',
     page: _page,
     state: 'No saved personal data; the fixture backend streams a fixed assistant reply',
     run: (a) async {
@@ -35,7 +35,7 @@ final chatScenarios = <AuditScenario>[
       await a.pump(const ChatPage());
       expect(find.text('What can you do for me?'), findsOneWidget);
       expect(find.text('Summarize my recent activity'), findsNothing);
-      await a.shot('Open Ask Omi with no saved personal data', step: 'empty');
+      await a.shot('Open Ask 小蜗 with no saved personal data', step: 'empty');
       await a.tap(find.byKey(const Key('chat_starter_goal')));
       expect(_composer(a), 'Help me set a goal');
       expect(a.server.countOf('POST', '/v2/messages'), 0);
@@ -54,7 +54,7 @@ final chatScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'chat-starters-with-memories',
-    title: 'Ask Omi starters for an account with saved data',
+    title: 'Ask 小蜗 starters for an account with saved data',
     page: _page,
     state: 'Fixture-backed MemoriesProvider holding one saved private memory',
     run: (a) async {

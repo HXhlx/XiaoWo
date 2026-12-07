@@ -16,7 +16,7 @@ class StartupTests(unittest.TestCase):
     def test_survival_is_not_enough_without_rendered_first_run_screen(self):
         # "Get Started" belongs to the welcome page retired in #23352; a dump
         # carrying it must no longer pass the first-run screen assertion.
-        for ui in ("", "Startup failed", "Recovering Omi", "Splash screen", "Get Started"):
+        for ui in ("", "Startup failed", "Recovering 小蜗", "Splash screen", "Get Started"):
             with self.subTest(ui=ui), self.assertRaisesRegex(ValueError, "render"):
                 assert_healthy("", "com.friend.ios.dev", "12", "12", "boot", "boot", ui)
         assert_healthy("", "com.friend.ios.dev", "12", "12", "boot", "boot", "Speak. Transcribe. Summarize.")

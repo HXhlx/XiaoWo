@@ -13,7 +13,7 @@ import 'package:omi/utils/other/temp.dart';
 
 enum PeopleFilter { all, lowConfidence, pinned, needsVoice, notHeard }
 
-/// A person whose voice Omi cannot recognize and is not already processing.
+/// A person whose voice 小蜗 cannot recognize and is not already processing.
 bool personNeedsVoice(Person p) => p.voiceReadiness != 'ready' && p.voiceReadiness != 'saved_sample_awaiting_embedding';
 
 bool matchesPeopleFilter(Person p, PeopleFilter filter) => switch (filter) {

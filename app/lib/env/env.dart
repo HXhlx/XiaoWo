@@ -60,7 +60,7 @@ abstract class Env {
 
   /// Arms the debug-only fixture trust registry. The hermetic journey boot is
   /// the only caller. Release and profile builds assert and leave the registry
-  /// disarmed, so a user-configured backend override never receives Omi
+  /// disarmed, so a user-configured backend override never receives 小蜗
   /// credentials through this path. [clearApiBaseUrlOverride] disarms it.
   static void armDebugJourneyCredentialTrust() {
     if (!_debugJourneyTrustPermitted) {

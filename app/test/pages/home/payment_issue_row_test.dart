@@ -100,7 +100,7 @@ Future<_FakeUsage> _pump(
           TextButton(onPressed: onLoaded, child: const Text('Finish loading portal')),
           Builder(
             builder: (context) =>
-                TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Back to Omi')),
+                TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Back to 小蜗')),
           ),
         ],
       ),
@@ -312,7 +312,7 @@ void main() {
 
     // The reader pays in the portal: the next subscription read has no payment issue.
     usage.backend.current = _response(plan: PlanType.unlimitedV2);
-    await tester.tap(find.text('Back to Omi'));
+    await tester.tap(find.text('Back to 小蜗'));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('payment_issue_row')), findsNothing);

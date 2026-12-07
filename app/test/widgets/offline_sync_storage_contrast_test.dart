@@ -78,7 +78,7 @@ void main() {
       }
       expect(find.text('Free up space'), findsNothing);
       expect(find.text('Delete from this phone'), findsNothing);
-      expect(find.text('Delete from your Omi'), findsNothing);
+      expect(find.text('Delete from your 小蜗'), findsNothing);
       expect(find.text('Delete everything'), findsNothing);
       expect(tester.takeException(), isNull);
     });
@@ -177,7 +177,7 @@ void main() {
     expect(find.text('4937'), findsNothing);
     await tester.tap(find.text('Free up space'));
     await tester.tap(find.text('Delete from this phone'));
-    await tester.tap(find.text('Delete from your Omi'));
+    await tester.tap(find.text('Delete from your 小蜗'));
     await tester.tap(find.text('Delete everything'));
     expect(calls, ['uploaded', 'notUploadedPhone', 'notUploadedOmi', 'all']);
   });
@@ -195,7 +195,7 @@ void main() {
             devicePendingCount: 0,
             allCount: 10,
             allSeconds: 600),
-        ('Delete from this phone', 'Delete from your Omi')
+        ('Delete from this phone', 'Delete from your 小蜗')
       ),
       (
         const StorageAmounts(
@@ -207,7 +207,7 @@ void main() {
             devicePendingCount: 1,
             allCount: 1,
             allSeconds: 11 * 3600),
-        ('Delete from your Omi', 'Delete from this phone')
+        ('Delete from your 小蜗', 'Delete from this phone')
       ),
     ]) {
       await tester.pumpWidget(MaterialApp(

@@ -58,7 +58,7 @@ enum CapturePhase {
   /// Phone batch muted: the native writer drops packets, same file.
   phoneBatchPaused,
 
-  /// An Omi call holds the channel; the previous owner is suspended.
+  /// A 小蜗 call holds the channel; the previous owner is suspended.
   callActive,
 
   /// OS audio interruption over a live phone session (call, Siri, alarm).
@@ -263,7 +263,7 @@ class CaptureCoordinatorState {
   /// The pendant identity last reported by the device provider.
   final ConnectedDevice? connectedDevice;
 
-  /// An Omi call is connecting/ringing/active (event mirror).
+  /// A 小蜗 call is connecting/ringing/active (event mirror).
   final bool callActive;
 
   /// The native phone-mic interruption mirror. Only meaningful for phone

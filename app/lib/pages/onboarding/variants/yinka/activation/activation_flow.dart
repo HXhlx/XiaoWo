@@ -28,15 +28,15 @@ const double _kHeadingGap = 76;
 /// for all four, so the card stays in the same place while the words turn into notes.
 const double _kControlHeight = 172;
 
-/// The stages of the first-run activation, in order. Some are skipped: [microphone] with an Omi (or
-/// when already allowed), [taskList] when Omi found no tasks. How to wear and use an Omi is the
+/// The stages of the first-run activation, in order. Some are skipped: [microphone] with a 小蜗 (or
+/// when already allowed), [taskList] when 小蜗 found no tasks. How to wear and use a 小蜗 is the
 /// device tutorial Home shows after onboarding.
 enum ActivationStage { intro, microphone, dictate, writing, summary, taskList, congrats, rating }
 
-/// Shows people what Omi does with their own words, then hands over to the paywall and Home.
+/// Shows people what 小蜗 does with their own words, then hands over to the paywall and Home.
 ///
-/// Everyone sees "Let's try Omi." and then says a few
-/// sentences. Omi turns them into a summary and to-dos (a real conversation, first on Home), then
+/// Everyone sees "Let's try 小蜗." and then says a few
+/// sentences. 小蜗 turns them into a summary and to-dos (a real conversation, first on Home), then
 /// come a congratulations screen, the rating ask and the paywall. Skipping the dictation shows a
 /// welcome card on Home instead.
 class ActivationFlow extends StatefulWidget {
@@ -68,7 +68,7 @@ class ActivationFlow extends StatefulWidget {
   final Future<bool> Function()? requestMicrophone;
   final Future<void> Function()? requestReview;
 
-  /// How long "Summarizing…" waits for Omi's notes. A few sentences usually take seconds; past this
+  /// How long "Summarizing…" waits for 小蜗's notes. A few sentences usually take seconds; past this
   /// the reader moves on with their own words, and the notes arrive on Home.
   final Duration notesDeadline;
 
@@ -134,7 +134,7 @@ class _ActivationFlowState extends State<ActivationFlow> {
     SharedPreferencesUtil().saveBool(ActivationFlow.welcomeCardKey, false);
     _heard = heard;
     _go(ActivationStage.writing);
-    // Keep "Summarizing…" up long enough to see the words being read, even when Omi is quick.
+    // Keep "Summarizing…" up long enough to see the words being read, even when 小蜗 is quick.
     final notes = result.timeout(
       widget.notesDeadline,
       onTimeout: () => ActivationResult(transcript: heard, notesPending: true),
@@ -368,7 +368,7 @@ class _ContinueButton extends StatelessWidget {
   }
 }
 
-/// "Let's try Omi." Word by word, then moves on by itself. Nothing to tap.
+/// "Let's try 小蜗." Word by word, then moves on by itself. Nothing to tap.
 class _IntroLine extends StatefulWidget {
   const _IntroLine({super.key, required this.text, required this.onDone});
 
@@ -420,7 +420,7 @@ class _IntroLineState extends State<_IntroLine> {
 }
 
 /// The microphone ask: the dark round control and soft ripple of the listening screen that follows,
-/// so allowing the microphone feels like the first step of talking to Omi.
+/// so allowing the microphone feels like the first step of talking to 小蜗.
 class _MicVisual extends StatelessWidget {
   const _MicVisual();
 
@@ -472,8 +472,8 @@ class _WordsCard extends StatelessWidget {
 
 TextStyle get _wordsStyle => OmiType.body.copyWith(height: 1.45);
 
-/// "Tell Omi about your day": a card that fills with the reader's words, Skip (grey, top right) and
-/// a round ✓ (done, enabled once Omi has heard something).
+/// "Tell 小蜗 about your day": a card that fills with the reader's words, Skip (grey, top right) and
+/// a round ✓ (done, enabled once 小蜗 has heard something).
 class _DictationStep extends StatefulWidget {
   const _DictationStep({
     super.key,
@@ -489,7 +489,7 @@ class _DictationStep extends StatefulWidget {
   final VoidCallback onSkip;
   final VoidCallback onNeedsMicrophone;
 
-  /// The reader dictates through their Omi, not the phone.
+  /// The reader dictates through their 小蜗, not the phone.
   final bool throughOmi;
 
   @override
@@ -506,7 +506,7 @@ class _DictationStepState extends State<_DictationStep> {
   Timer? _quietTimer;
 
   /// Still nothing heard well after the hint: offer a plain way on instead of a grey ✓ and a corner
-  /// Skip (the microphone, the Omi or transcription may simply not be working right now).
+  /// Skip (the microphone, the 小蜗 or transcription may simply not be working right now).
   bool _stuck = false;
   Timer? _stuckTimer;
 
@@ -514,7 +514,7 @@ class _DictationStepState extends State<_DictationStep> {
   void initState() {
     super.initState();
     widget.capture.liveText.addListener(_onWords);
-    // From the moment the step opens, so a start that hangs (waiting for the Omi, the microphone)
+    // From the moment the step opens, so a start that hangs (waiting for the 小蜗, the microphone)
     // still ends in Continue.
     _stuckTimer = Timer(const Duration(seconds: 25), () {
       if (mounted && widget.capture.liveText.value.trim().isEmpty) setState(() => _stuck = true);
@@ -541,7 +541,7 @@ class _DictationStepState extends State<_DictationStep> {
 
   bool _heardOnce = false;
 
-  /// A light tap when the first words land: the moment Omi visibly understood.
+  /// A light tap when the first words land: the moment 小蜗 visibly understood.
   void _onWords() {
     if (_heardOnce || widget.capture.liveText.value.trim().isEmpty) return;
     _heardOnce = true;
@@ -575,7 +575,7 @@ class _DictationStepState extends State<_DictationStep> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final source = widget.capture.usesDevice ? 'Omi' : l10n.onboardingActPhoneMic;
+    final source = widget.capture.usesDevice ? '小蜗' : l10n.onboardingActPhoneMic;
     return ValueListenableBuilder<String>(
       valueListenable: widget.capture.liveText,
       builder: (context, text, _) {
@@ -652,8 +652,8 @@ class _WayOn extends StatelessWidget {
   }
 }
 
-/// The bottom of the dictation step, in the style of Connect Omi: soft rings around one round ✓
-/// while Omi listens, and one quiet line under it. ✓ stays grey until Omi has heard something.
+/// The bottom of the dictation step, in the style of Connect 小蜗: soft rings around one round ✓
+/// while 小蜗 listens, and one quiet line under it. ✓ stays grey until 小蜗 has heard something.
 class _ListeningControl extends StatelessWidget {
   const _ListeningControl({
     required this.heard,
@@ -665,7 +665,7 @@ class _ListeningControl extends StatelessWidget {
   });
 
   /// How loud the person is right now: the ring around ✓ and the meter follow it, so it is
-  /// obvious Omi hears them even before words come back.
+  /// obvious 小蜗 hears them even before words come back.
   final ValueListenable<double> level;
   final bool heard;
   final bool listening;
@@ -792,11 +792,11 @@ class _LevelMeter extends StatelessWidget {
   }
 }
 
-/// What Omi made of the words, built in front of the reader the way it appears on Home: the emoji
+/// What 小蜗 made of the words, built in front of the reader the way it appears on Home: the emoji
 /// pops in, the title and "Just now" rise, a line draws across, the summary writes itself, and the
 /// reader's own words wait underneath behind "Transcript".
 ///
-/// When Omi could not make notes, the card holds the reader's words alone.
+/// When 小蜗 could not make notes, the card holds the reader's words alone.
 class _SummaryCard extends StatefulWidget {
   const _SummaryCard({required this.result, required this.heard});
 
@@ -955,7 +955,7 @@ class _SummaryCardState extends State<_SummaryCard> {
   }
 }
 
-/// The to-dos Omi caught, sliding in one by one with a tap each, then "Saved to your tasks".
+/// The to-dos 小蜗 caught, sliding in one by one with a tap each, then "Saved to your tasks".
 class _TasksCard extends StatefulWidget {
   const _TasksCard({required this.tasks});
 
@@ -1159,7 +1159,7 @@ class _HoorayState extends State<_Hooray> {
   }
 }
 
-/// After the celebration: "Enjoying Omi so far?" with five gold stars popping in one by one under
+/// After the celebration: "Enjoying 小蜗 so far?" with five gold stars popping in one by one under
 /// it, both above where the App Store rating pop-up opens by itself. The paywall follows once the
 /// pop-up is closed (or Continue, if it never showed).
 class _RatingAsk extends StatefulWidget {

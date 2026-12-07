@@ -29,7 +29,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 import '../helpers/sfpro_font_fixtures.dart';
 
-/// Renders the chat while Omi answers a message with a video attached: the bubble shows the
+/// Renders the chat while 小蜗 answers a message with a video attached: the bubble shows the
 /// clip's poster frame with a play badge and length, and the empty composer offers Stop.
 /// With `--dart-define=CHAT_ERGONOMICS_RENDER_OUTPUT=<dir>` it writes the PR evidence PNG.
 final _boundary = GlobalKey();
@@ -152,7 +152,7 @@ void main() {
     PlatformManager.initializeForLocalHarness();
   });
 
-  testWidgets('a video message shows its poster, and Stop is offered while Omi answers', (tester) async {
+  testWidgets('a video message shows its poster, and Stop is offered while 小蜗 answers', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     tester.view.physicalSize = const Size(393, 852);
     tester.view.devicePixelRatio = 1;

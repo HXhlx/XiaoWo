@@ -1,4 +1,4 @@
-# Testing the Omi App on a Physical iPhone (Agent Playbook)
+# Testing the 小蜗 App on a Physical iPhone (Agent Playbook)
 
 How an AI agent builds, drives, and verifies the Flutter app end-to-end on a real iPhone — no screenshots required, no human at the keyboard except for auth. Written from a real session (2026-07-11, iPhone XR, iOS 18.7.9, app 1.0.543) that smoke-tested PR #9484 on production backend with a signed-in account.
 
@@ -67,7 +67,7 @@ Primary command palette (all verified on iOS):
 | Text entry that actually works | MCP `mcp__marionette__enter_text` with a `ValueKey` (see §6) |
 | Screenshot (last resort / human evidence) | `agent-flutter screenshot /tmp/x.png` — path **must** be under `/tmp` |
 
-Navigation facts and the current screen map live in [`SKILL.md`](./SKILL.md) — notably: chat opens from the **"Ask Omi" input bar on home**, not a nav tab; back is the **in-app top-left IconButton** (`agent-flutter back` is adb/Android-only).
+Navigation facts and the current screen map live in [`SKILL.md`](./SKILL.md) — notably: chat opens from the **"Ask 小蜗" input bar on home**, not a nav tab; back is the **in-app top-left IconButton** (`agent-flutter back` is adb/Android-only).
 
 ## 5. Verify like an agent (no screenshots)
 
@@ -82,7 +82,7 @@ Three assertion channels, use all of them:
 Verified order of attack; stop at the first rung that works:
 
 1. `find text "…" press` — works for real text-bearing widgets; silently hits inert labels sometimes (verify via log/text-dump that something happened).
-2. `snapshot -i` → identify by `flutterType` + bounds → `press @ref` in the same step. Geometry knowledge helps: bottom-nav slots at y≈816 / x=20·114·207·300; "Ask Omi" bar y≈756 full-width; per-message action InkWells w≈12–14 at x≈22/54/88/122.
+2. `snapshot -i` → identify by `flutterType` + bounds → `press @ref` in the same step. Geometry knowledge helps: bottom-nav slots at y≈816 / x=20·114·207·300; "Ask 小蜗" bar y≈756 full-width; per-message action InkWells w≈12–14 at x≈22/54/88/122.
 3. **Do NOT bother on iOS**: `press x y` (adb), `back` (adb), `dismiss` (adb), `text --press/--fill` (UIAutomator). They fail with device/adb errors.
 4. **ValueKey + hot reload** — the durable fix when a field/button can't be targeted (e.g. keyless `TextField`s where `fill @ref` reports success but the controller stays empty):
    - Add `key: const ValueKey('descriptive_name')` to the widget in source.

@@ -189,7 +189,7 @@ void main() {
       );
       await tester.pump();
       if (_evidence.isNotEmpty) {
-        // Decode the Omi mark before capture; test image decoding is asynchronous.
+        // Decode the 小蜗 mark before capture; test image decoding is asynchronous.
         await tester.runAsync(() => precacheImage(
               AssetImage(Assets.images.herologo.path),
               tester.element(find.byType(GetAppsWidgets)),

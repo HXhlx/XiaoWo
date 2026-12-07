@@ -47,7 +47,7 @@ void main() {
   });
 
   group('template sheet selection', () {
-    testWidgets('an inherited selection the settled lists cannot back falls back to Omi', (tester) async {
+    testWidgets('an inherited selection the settled lists cannot back falls back to 小蜗', (tester) async {
       // The displayed summary came from a template that has since been deleted: no enabled or
       // suggested row carries it, and the durable catalog does not know it either.
       final fetches = SummaryTemplateFetches();
@@ -70,7 +70,7 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      // Nothing backs the inherited id, so the sheet shows Omi selected and Summarize runs Omi.
+      // Nothing backs the inherited id, so the sheet shows 小蜗 selected and Summarize runs 小蜗.
       expect(find.byKey(const Key('summary_template_app_gone')), findsNothing);
       final settled = tester.widget<OmiButton>(find.byKey(const Key('summary_template_confirm')));
       expect(settled.onPressed, isNotNull);

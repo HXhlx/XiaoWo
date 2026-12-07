@@ -53,9 +53,9 @@ class AppDetailSectionCard extends StatelessWidget {
   }
 }
 
-/// What an app that works outside Omi can read, create and what starts it.
+/// What an app that works outside 小蜗 can read, create and what starts it.
 ///
-/// Renders nothing for apps that stay inside Omi or declare no actions or trigger.
+/// Renders nothing for apps that stay inside 小蜗 or declare no actions or trigger.
 class AppPermissionsCard extends StatelessWidget {
   const AppPermissionsCard({super.key, required this.app});
 
@@ -134,7 +134,7 @@ class _PermissionRow extends StatelessWidget {
   }
 }
 
-/// The chat tools an app adds to Omi's chat, as chips.
+/// The chat tools an app adds to 小蜗's chat, as chips.
 class AppChatToolsCard extends StatelessWidget {
   const AppChatToolsCard({super.key, required this.app});
 

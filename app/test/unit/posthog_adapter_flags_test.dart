@@ -18,7 +18,7 @@ void main() {
     expect(PostHogAnalyticsAdapter.flutterSdkVersion, version);
   });
 
-  test('setup disables preloads; reload and every read use only Omi; capture still delivers', () async {
+  test('setup disables preloads; reload and every read use only 小蜗; capture still delivers', () async {
     SharedPreferences.setMockInitialValues({});
     final calls = <MethodCall>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(

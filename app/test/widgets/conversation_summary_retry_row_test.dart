@@ -139,7 +139,7 @@ void main() {
         return _conversation(status: ConversationStatus.processing, summaryRetryable: false);
       },
     );
-    expect(find.text("Omi couldn't finish"), findsOneWidget);
+    expect(find.text("小蜗 couldn't finish"), findsOneWidget);
     expect(find.text('Processing'), findsNothing);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(_retryButton, findsOneWidget);
@@ -176,7 +176,7 @@ void main() {
       addTearDown(detail.dispose);
       void expectPresentation() {
         expect(provider.conversations.single.homeStep, homeStep);
-        expect(find.text("Omi couldn't finish"), homeStep == 'failed' ? findsOneWidget : findsNothing);
+        expect(find.text("小蜗 couldn't finish"), homeStep == 'failed' ? findsOneWidget : findsNothing);
         expect(_retryButton, homeStep == 'failed' ? findsOneWidget : findsNothing);
         if (homeStep == null) expect(find.text(original.structured.title), findsOneWidget);
         expect(find.byType(CircularProgressIndicator), findsNothing);

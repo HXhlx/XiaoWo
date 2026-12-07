@@ -50,7 +50,7 @@ class BatteryWidgetService {
     }
   }
 
-  /// Whether the device is on its charger, for the Home Screen widget's "Omi · charging".
+  /// Whether the device is on its charger, for the Home Screen widget's "小蜗 · charging".
   Future<void> updateChargingState(bool isCharging) async {
     if (!Platform.isIOS) return;
     try {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Omi App — Test Runner
+# 小蜗 App — Test Runner
 # Usage:
 #   bash app/scripts/test.sh              # Run unit + widget tests
 #   bash app/scripts/test.sh --e2e        # Run Maestro E2E functional tests

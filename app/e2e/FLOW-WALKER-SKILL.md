@@ -1,12 +1,12 @@
 ---
 name: flow-walker-pipeline
-description: "How to use flow-walker to run, verify, and publish E2E flow reports for the Omi Flutter app. Covers the full pipeline from YAML flow definition to published HTML report with screenshots and real timestamps."
+description: "How to use flow-walker to run, verify, and publish E2E flow reports for the 小蜗 Flutter app. Covers the full pipeline from YAML flow definition to published HTML report with screenshots and real timestamps."
 allowed-tools: Bash, Read, Glob, Grep
 ---
 
 # Flow Walker — E2E Flow Testing Pipeline
 
-This skill teaches you how to use flow-walker to execute E2E flows on the Omi Flutter app, verify results, and publish shareable HTML reports. flow-walker is an agent-first testing CLI that works with agent-flutter (Marionette) for UI interaction.
+This skill teaches you how to use flow-walker to execute E2E flows on the 小蜗 Flutter app, verify results, and publish shareable HTML reports. flow-walker is an agent-first testing CLI that works with agent-flutter (Marionette) for UI interaction.
 
 ## Prerequisites
 
@@ -40,8 +40,8 @@ covers:
   - app/lib/path/to/tested/file.dart
 preconditions:
   - auth_ready          # User signed in, onboarding done, home screen visible
-  - no_omi_device       # No Omi BLE device paired (mic button visible)
-  - omi_device_connected # Omi device paired and streaming
+  - no_omi_device       # No 小蜗 BLE device paired (mic button visible)
+  - omi_device_connected # 小蜗 device paired and streaming
 
 steps:
   - id: S1
@@ -277,12 +277,12 @@ node $(which flow-walker) walk --dry-run --json
 | `login.yaml` | 5 | Google Sign-In, auth state, home screen |
 | `onboarding.yaml` | 9 | First-launch permissions, language, setup |
 | `logout.yaml` | 5 | Sign out, auth clear, return to login |
-| `ask-omi-chat.yaml` | 9 | Chat with Omi AI, send/receive messages |
+| `ask-omi-chat.yaml` | 9 | Chat with 小蜗 AI, send/receive messages |
 | `conversations.yaml` | 9 | Conversation list, filters, detail view |
 | `apps-marketplace.yaml` | 7 | Browse, search, enable/disable apps |
 | `memories.yaml` | 6 | View memories, categories, detail |
 | `action-items.yaml` | 7 | Action items list, mark complete |
-| `device-capture.yaml` | 10 | Omi BLE device recording, mute, process |
+| `device-capture.yaml` | 10 | 小蜗 BLE device recording, mute, process |
 | `device-connect.yaml` | 10 | BLE scan, pair, device details, disconnect |
 
 All flow YAMLs: `app/e2e/flows/*.yaml`

@@ -9,7 +9,7 @@ abstract final class SpeakerLabelSource {
   /// The user decided this label.
   static const manual = 'manual';
 
-  /// Omi matched the voice; nobody has confirmed it.
+  /// 小蜗 matched the voice; nobody has confirmed it.
   static const auto = 'auto';
 
   /// The user's own decision on the same voice earlier in this recording.
@@ -31,7 +31,7 @@ Set<String> firstAutoLabelSegmentIds(List<TranscriptSegment> segments) {
   return ids;
 }
 
-/// Beside a speaker's name: a check when the user decided the label, "Likely" when Omi guessed it,
+/// Beside a speaker's name: a check when the user decided the label, "Likely" when 小蜗 guessed it,
 /// nothing for an unnamed speaker.
 class SpeakerLabelBadge extends StatelessWidget {
   const SpeakerLabelBadge({super.key, required this.source});
@@ -70,7 +70,7 @@ class SpeakerLabelBadge extends StatelessWidget {
   }
 }
 
-/// Under the first line Omi named by voice: two light chips, Yes and "Not Maya", that answer
+/// Under the first line 小蜗 named by voice: two light chips, Yes and "Not Maya", that answer
 /// "Sounds like Maya" (the "Likely" badge beside the name asks it; screen readers hear it). Either
 /// answer applies to every line from that voice.
 class SpeakerLikelyConfirm extends StatelessWidget {

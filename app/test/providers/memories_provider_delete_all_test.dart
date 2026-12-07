@@ -151,7 +151,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(provider.memories.map((m) => m.id), [_memory.id]);
-    expect(find.text("Omi's memory about you has been cleared"), findsNothing);
+    expect(find.text("小蜗's memory about you has been cleared"), findsNothing);
     expect(find.text('Something went wrong! Please try again later.'), findsOneWidget);
 
     await tester.pumpAndSettle(const Duration(seconds: 3));

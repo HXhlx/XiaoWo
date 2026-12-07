@@ -5,11 +5,11 @@ import 'package:omi/pages/settings/widgets/voice_readiness.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// The top of People: whether Omi can learn the voices of the people the user names.
+/// The top of People: whether 小蜗 can learn the voices of the people the user names.
 ///
 /// While a step is missing it is a three-step checklist (your voice, cloud audio, Remember voices)
 /// with the button that completes each open step. Once all three are done it folds to one line that
-/// says how many people Omi recognizes by voice. Hidden until the settings have been read, so it
+/// says how many people 小蜗 recognizes by voice. Hidden until the settings have been read, so it
 /// never claims a step is missing on a guess.
 class VoiceSetupCard extends StatefulWidget {
   const VoiceSetupCard({super.key, required this.people});

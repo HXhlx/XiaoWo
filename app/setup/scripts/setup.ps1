@@ -1,4 +1,4 @@
-# Set up the Omi Mobile Project(iOS/Android).
+# Set up the 小蜗 Mobile Project(iOS/Android).
 #
 # Prerequisites (stable versions, use these or higher):
 #

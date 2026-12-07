@@ -200,7 +200,7 @@ void main() {
     expect(tile, findsOneWidget);
     expect(onDevice, findsNothing);
     expect(tileValue(tester), '3h');
-    expect(find.descendant(of: tile, matching: find.text('from your Omi')), findsOneWidget);
+    expect(find.descendant(of: tile, matching: find.text('from your 小蜗')), findsOneWidget);
     expect(find.byKey(const Key('device_right_now_catching_up')), findsNothing,
         reason: 'Right now keeps only Listening');
     expect(find.byType(LinearProgressIndicator), findsNothing);
@@ -318,7 +318,7 @@ void main() {
     await pump(tester,
         _Sync(wals: [_wal(minutes: 60), _phone(minutes: 20)..timerStart += 7200], state: _transferring, failing: true));
     expect(find.descendant(of: notUploading, matching: find.text('safe on this phone')), findsOneWidget);
-    expect(find.descendant(of: notUploading, matching: find.text('catching up from your Omi')), findsOneWidget);
+    expect(find.descendant(of: notUploading, matching: find.text('catching up from your 小蜗')), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -381,7 +381,7 @@ void main() {
         )));
     expect(tester.takeException(), isNull);
     final semantics = tester.ensureSemantics();
-    expect(tester.getSemantics(tile).label, 'Catching up, 8h 14m, from your Omi');
+    expect(tester.getSemantics(tile).label, 'Catching up, 8h 14m, from your 小蜗');
     expect(tester.getSemantics(tile).flagsCollection.isButton, isTrue);
     expect(tester.getSize(tile).height, greaterThanOrEqualTo(44));
     semantics.dispose();

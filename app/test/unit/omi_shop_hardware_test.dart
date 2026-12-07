@@ -1,4 +1,4 @@
-// Google Play-billed Android readers see only the Omi device in the store: its page (on the
+// Google Play-billed Android readers see only the 小蜗 device in the store: its page (on the
 // app-hardware template, without Omi Pro prices), cart and checkout, plus the payment pages checkout
 // hands off to. Never Omi Pro, gift cards or post-purchase upsells sold outside Google Play.
 import 'package:flutter_test/flutter_test.dart';
@@ -113,7 +113,7 @@ void main() {
     expect(_go(_checkout, 'https://blog.example.com/post-purchase-tips'), WebNavigation.allow);
   });
 
-  test('every other Omi host is blocked from the product page and from checkout', () {
+  test('every other 小蜗 host is blocked from the product page and from checkout', () {
     final paypal = Uri.parse('https://www.paypal.com/checkoutnow?token=1');
     for (final url in [
       'https://app.omi.me/',
@@ -126,7 +126,7 @@ void main() {
         expect(_go(from, url), WebNavigation.block, reason: '$from -> $url');
       }
     }
-    // Look-alike hosts are not Omi hosts: from checkout they are ordinary off-site pages.
+    // Look-alike hosts are not 小蜗 hosts: from checkout they are ordinary off-site pages.
     expect(_go(_checkout, 'https://notomi.me/'), WebNavigation.allow);
   });
 
@@ -151,7 +151,7 @@ void main() {
     // The dotted store host follows the store rules: the device page still gets the hardware view.
     expect(_go(_cart, 'https://www.omi.me./products/omi').kind, WebNavigationKind.replace);
     expect(_go(_cart, 'https://www.omi.me../products/omi').kind, WebNavigationKind.replace);
-    // Coming from a dotted Omi page is not coming from a payment page.
+    // Coming from a dotted 小蜗 page is not coming from a payment page.
     expect(_go(Uri.parse('https://www.omi.me./products/omi?view=app-hardware'), 'https://example.com/'),
         WebNavigation.block);
   });

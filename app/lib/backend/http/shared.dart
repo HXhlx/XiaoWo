@@ -238,7 +238,7 @@ Future<Map<String, String>> buildHeaders({
 
   // `fromHeaders` is used by older callers and may itself contain credentials.
   // Treat the override as a hard boundary for every header source, including
-  // multipart/custom callers. Official Omi destinations remain explicitly
+  // multipart/custom callers. Official 小蜗 destinations remain explicitly
   // trusted while an override is active.
   if (Env.hasApiBaseUrlOverride && (url == null || !shouldAttachOmiCredentials(url))) {
     headers.removeWhere(
@@ -253,7 +253,7 @@ Future<Map<String, String>> buildHeaders({
   )) {
     final accountGeneration = AccountCutoverRuntime.instance.control.accountGeneration;
     // Generation-zero remains compatible without the header; positive generations
-    // must present matching metadata on mutating Omi API requests / product WS.
+    // must present matching metadata on mutating 小蜗 API requests / product WS.
     if (accountGeneration > 0) {
       headers['X-Account-Generation'] = accountGeneration.toString();
     }
@@ -276,7 +276,7 @@ Future<Map<String, String>> buildHeaders({
 @visibleForTesting
 String normalizeOmiApiUrlForHostMatch(String url) {
   // HTTP helpers and product sockets share one API host; compare scheme-neutrally
-  // so `wss://` listen URLs still count as Omi API traffic.
+  // so `wss://` listen URLs still count as 小蜗 API traffic.
   return url
       .replaceFirst(RegExp(r'^https://', caseSensitive: false), '')
       .replaceFirst(RegExp(r'^http://', caseSensitive: false), '')
@@ -287,7 +287,7 @@ String normalizeOmiApiUrlForHostMatch(String url) {
 bool _isRequiredAuthCheck(String url) {
   if (shouldAttachOmiCredentials(url)) return true;
   // A runtime override is a separate trust boundary. Never send the user's
-  // Omi credential to it, even when it happens to share a path with the
+  // 小蜗 credential to it, even when it happens to share a path with the
   // configured API base URL.
   if (Env.hasApiBaseUrlOverride) return false;
   final base = Env.apiBaseUrl;
@@ -301,7 +301,7 @@ bool _isRequiredAuthCheck(String url) {
   return false;
 }
 
-/// Omi credentials are scoped to Omi-owned product API authorities. Hostname
+/// 小蜗 credentials are scoped to 小蜗-owned product API authorities. Hostname
 /// parsing avoids substring matches such as `api.omi.me.attacker.example`.
 /// A debug hermetic journey may additionally trust its registered loopback
 /// fixture; that registry stays empty for user-configured overrides.
@@ -316,7 +316,7 @@ bool shouldAttachOmiCredentials(String url) {
 
 /// Central guard for callers that historically requested auth unconditionally.
 /// A custom backend remains credential-free, while explicit calls to an
-/// official Omi authority (such as the agent VM) retain authentication.
+/// official 小蜗 authority (such as the agent VM) retain authentication.
 bool shouldHonorRequestedOmiAuth({required bool requested, required bool customBackendActive, String? url}) {
   if (!requested) return false;
   if (!customBackendActive) return true;
@@ -325,7 +325,7 @@ bool shouldHonorRequestedOmiAuth({required bool requested, required bool customB
 
 const _mutatingHttpMethods = {'POST', 'PUT', 'PATCH', 'DELETE'};
 
-/// `X-Account-Generation` is only for authenticated Omi API mutation traffic and
+/// `X-Account-Generation` is only for authenticated 小蜗 API mutation traffic and
 /// product WebSocket admission — never arbitrary third-party hosts (e.g. zip CDN).
 @visibleForTesting
 bool shouldAttachAccountGenerationHeader({
@@ -783,7 +783,7 @@ http.Request _buildRequest(String url, Map<String, String> headers, String body,
   return request;
 }
 
-/// Reads the Omi list-truncation header from a backend response.
+/// Reads the 小蜗 list-truncation header from a backend response.
 ///
 /// The header name is case-insensitive because `package:http` may preserve
 /// the server's casing, and the value is the literal string `"true"`.

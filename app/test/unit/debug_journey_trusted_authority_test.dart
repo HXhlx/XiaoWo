@@ -49,7 +49,7 @@ void main() {
       expect(() => Env.addDebugTrustedAuthority('127.0.0.1'), throwsA(isA<AssertionError>()));
       expect(shouldAttachOmiCredentials('http://127.0.0.1:9/v1/conversations/seeded'), isFalse);
       expect(shouldAttachOmiCredentials('https://api.omi.me/v1/users/me'), isTrue,
-          reason: 'refusing fixture trust must not drop official Omi hosts');
+          reason: 'refusing fixture trust must not drop official 小蜗 hosts');
     });
 
     test('registration without the journey boot flag asserts and does not trust the host', () {

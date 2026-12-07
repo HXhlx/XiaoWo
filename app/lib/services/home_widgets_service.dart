@@ -20,7 +20,7 @@ import 'package:omi/widgets/extensions/string.dart';
 /// latest conversation. Pure, so each document can be checked without a phone.
 abstract final class HomeWidgetsPayload {
   /// The picture the widget shows for [device]: the product photo the app shows, from the widget's
-  /// assets. An Omi pendant is "device-omi", which the widget swaps for its lights-off photo while
+  /// assets. An 小蜗 pendant is "device-omi", which the widget swaps for its lights-off photo while
   /// disconnected, as the device page does.
   static String image(BtDevice device) {
     final path = DeviceUtils.getDeviceImageFromBtDevice(device);
@@ -60,7 +60,7 @@ abstract final class HomeWidgetsPayload {
         for (final device in ordered.values)
           {
             'id': device.id,
-            'name': device.name.trim().isEmpty ? 'Omi' : device.name.trim(),
+            'name': device.name.trim().isEmpty ? '小蜗' : device.name.trim(),
             'image': image(device),
             'connected': device.id == live?.id,
             'battery': device.id == live?.id && battery >= 0 ? battery.clamp(0, 100) : -1,
@@ -148,7 +148,7 @@ class HomeWidgetsService {
 
   final Map<String, String?> _published = {};
 
-  /// Publishes [document] under [key]; null clears it (the widget then asks to open Omi).
+  /// Publishes [document] under [key]; null clears it (the widget then asks to open 小蜗).
   Future<void> publish(String key, Map<String, Object?>? document) async {
     if (!Platform.isIOS) return;
     final json = document == null ? null : jsonEncode(document);

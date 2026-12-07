@@ -26,7 +26,7 @@ abstract interface class LiveWordsCapture implements Listenable {
 }
 
 extension LiveWordsCapturing on LiveWordsCapture {
-  /// Capture is running for live words: recording from the phone, an Omi or system audio, or
+  /// Capture is running for live words: recording from the phone, a 小蜗 or system audio, or
   /// interrupted mid-recording, and not paused. The one rule for every reason the phone's
   /// recogniser runs with capture (capture in front, onboarding's screen).
   bool get capturingForLiveWords {

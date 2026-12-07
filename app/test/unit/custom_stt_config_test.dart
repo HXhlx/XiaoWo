@@ -39,7 +39,7 @@ void main() {
   });
 
   group('CustomSttConfig raw audio forwarding', () {
-    test('legacy configs keep forwarding raw audio to Omi', () {
+    test('legacy configs keep forwarding raw audio to 小蜗', () {
       final config = CustomSttConfig.fromJson({'provider': 'customLive'});
 
       expect(config.toJson()['send_raw_audio_to_omi'], isTrue);

@@ -1,4 +1,4 @@
-// Pilot admission for fleet sync telemetry through the existing Omi flag store.
+// Pilot admission for fleet sync telemetry through the existing 小蜗 flag store.
 // Failed or unavailable flag refreshes keep the sender off.
 
 import 'package:omi/utils/analytics/analytics_manager.dart';

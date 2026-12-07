@@ -101,7 +101,7 @@ def build(parser, args, output):
     plist = {
         "CFBundleIdentifier": BUNDLE_ID,
         "CFBundleName": "OmiMicProbe",
-        "CFBundleDisplayName": "Omi Mic Probe",
+        "CFBundleDisplayName": "小蜗 Mic Probe",
         "CFBundleExecutable": "OmiMicProbe",
         "CFBundlePackageType": "APPL",
         "CFBundleVersion": "1",
@@ -115,7 +115,7 @@ def build(parser, args, output):
             "UISceneConfigurations": {"UIWindowSceneSessionRoleApplication": [{"UISceneConfigurationName": "Probe"}]},
         },
         "UIBackgroundModes": ["bluetooth-central"],
-        "NSBluetoothAlwaysUsageDescription": "Test reconnect and audio packet delivery from your selected Omi wearable. Audio is discarded.",
+        "NSBluetoothAlwaysUsageDescription": "Test reconnect and audio packet delivery from your selected 小蜗 wearable. Audio is discarded.",
     }
     (app / "Info.plist").write_bytes(plistlib.dumps(plist))
     shutil.copyfile(args.profile, app / "embedded.mobileprovision")

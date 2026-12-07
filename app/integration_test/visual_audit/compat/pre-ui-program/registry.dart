@@ -1,4 +1,4 @@
-// The equivalent pages at revisions before the Omi UI program (#17297, the first commit in UNTIL):
+// The equivalent pages at revisions before the 小蜗 UI program (#17297, the first commit in UNTIL):
 // the old Settings sheet and Profile page, the pre-primitives conversation, memories, tasks, chat,
 // apps, device, onboarding and home screens. Ids match the current suite where a page has an
 // equivalent; pages that did not exist yet are left out. See ../README.md.

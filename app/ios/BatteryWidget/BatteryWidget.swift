@@ -18,14 +18,14 @@ struct BatteryTimelineProvider: TimelineProvider {
         BatteryEntry(
             date: Date(),
             info: DeviceBatteryInfo(
-                deviceName: "Omi",
+                deviceName: "小蜗",
                 batteryLevel: 85,
                 deviceType: "omi",
                 isConnected: true,
                 lastUpdated: Date(),
                 isMuted: false
             ),
-            devices: [WidgetDevice(id: "omi", name: "Omi", image: "device-omi", connected: true, battery: 85, charging: false)]
+            devices: [WidgetDevice(id: "omi", name: "小蜗", image: "device-omi", connected: true, battery: 85, charging: false)]
         )
     }
 
@@ -106,7 +106,7 @@ extension View {
 // MARK: - Home Screen: Small (v2 HomeScreen "Battery")
 
 /// Each wearable's charge at a glance (v2 HomeScreen): its picture (the product photo the app
-/// shows), "Battery", the level large, and its state ("Omi · charging").
+/// shows), "Battery", the level large, and its state ("小蜗 · charging").
 /// With more than one device, page dots show which it is; tapping them shows the next (iOS 17).
 /// The phone is never a device here.
 struct SmallBatteryView: View {
@@ -128,8 +128,8 @@ struct SmallBatteryView: View {
     }
 
     private var stateText: Text {
-        guard let device else { return Text("Open Omi to continue") }
-        let name = Text(verbatim: device.name.isEmpty ? "Omi" : device.name)
+        guard let device else { return Text("Open 小蜗 to continue") }
+        let name = Text(verbatim: device.name.isEmpty ? "小蜗" : device.name)
         if !device.connected { return name + Text(" · ") + Text("disconnected") }
         return device.charging ? name + Text(" · ") + Text("charging") : name
     }
@@ -192,7 +192,7 @@ struct SmallBatteryView: View {
 }
 
 /// A wearable's own picture, the product photo the app shows, as the app's device page shows it:
-/// unchanged while not connected, except that the Omi pendant shows its lights-off photo.
+/// unchanged while not connected, except that the 小蜗 pendant shows its lights-off photo.
 struct DevicePicture: View {
     let device: WidgetDevice?
     let size: CGFloat
@@ -215,7 +215,7 @@ struct AccessoryRectangularView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            // Left — Omi logo
+            // Left — 小蜗 logo
             Image("omi-logo")
                 .resizable()
                 .renderingMode(.template)
@@ -289,7 +289,7 @@ struct OmiBatteryWidget_Previews: PreviewProvider {
         let connected = BatteryEntry(
             date: Date(),
             info: DeviceBatteryInfo(
-                deviceName: "Omi DevKit",
+                deviceName: "小蜗 DevKit",
                 batteryLevel: 98,
                 deviceType: "omi",
                 isConnected: true,
@@ -300,7 +300,7 @@ struct OmiBatteryWidget_Previews: PreviewProvider {
         let muted = BatteryEntry(
             date: Date(),
             info: DeviceBatteryInfo(
-                deviceName: "Omi",
+                deviceName: "小蜗",
                 batteryLevel: 72,
                 deviceType: "omi",
                 isConnected: true,
@@ -311,7 +311,7 @@ struct OmiBatteryWidget_Previews: PreviewProvider {
         let disconnected = BatteryEntry(
             date: Date(),
             info: DeviceBatteryInfo(
-                deviceName: "Omi",
+                deviceName: "小蜗",
                 batteryLevel: -1,
                 deviceType: "omi",
                 isConnected: false,
@@ -323,7 +323,7 @@ struct OmiBatteryWidget_Previews: PreviewProvider {
         let charging = BatteryEntry(
             date: Date(),
             info: DeviceBatteryInfo(
-                deviceName: "Omi",
+                deviceName: "小蜗",
                 batteryLevel: 42,
                 deviceType: "omi",
                 isConnected: true,

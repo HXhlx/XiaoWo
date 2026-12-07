@@ -22,7 +22,7 @@ void main() {
         if (AccessoryCatalog.nonBleTypes.contains(type)) {
           expect(offered, isNot(contains(type)), reason: '$type pairs outside BLE');
         } else if (type == DeviceType.openglass) {
-          // OmiGlass advertises the Omi service; DeviceProvider promotes it after connecting.
+          // OmiGlass advertises the 小蜗 service; DeviceProvider promotes it after connecting.
           expect(offered, contains(DeviceType.omi));
         } else {
           expect(offered, contains(type), reason: '$type has no picker descriptor');

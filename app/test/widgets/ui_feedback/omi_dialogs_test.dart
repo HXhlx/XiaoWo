@@ -120,7 +120,7 @@ void main() {
       expect(find.byIcon(Icons.check_rounded), findsOneWidget);
     });
 
-    group('the opt-out confirm is Omi\'s card', () {
+    group('the opt-out confirm is 小蜗\'s card', () {
       Future<void> pumpDelete(WidgetTester tester, Size screen, {double textScale = 1}) async {
         tester.view.devicePixelRatio = 1;
         tester.view.physicalSize = screen;

@@ -168,7 +168,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
         });
       }
       // Handle auto-message from notification (e.g., daily reflection or goal advice)
-      // This sends a message FROM Omi AI, not from the user
+      // This sends a message FROM 小蜗 AI, not from the user
       if (widget.autoMessage != null && widget.autoMessage!.isNotEmpty && mounted) {
         // Wait for messages to load first, then add auto-message
         _runLater(const Duration(milliseconds: 800), () {
@@ -652,7 +652,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                           ValueListenableBuilder<TextEditingValue>(
                             valueListenable: textController,
                             builder: (context, value, child) {
-                              // While Omi answers, the empty composer offers Stop.
+                              // While 小蜗 answers, the empty composer offers Stop.
                               if (value.text.isEmpty && provider.canStopReply) {
                                 return ChatComposerRoundButton(
                                   buttonKey: const ValueKey('omi.chat.stop'),
@@ -676,7 +676,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                                 );
                               }
                               final hasText = value.text.trim().isNotEmpty;
-                              // A message sent while Omi answers replaces that reply.
+                              // A message sent while 小蜗 answers replaces that reply.
                               if (!hasText || (provider.sendingMessage && !provider.canStopReply)) {
                                 return const SizedBox.shrink();
                               }
@@ -757,7 +757,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
     );
   }
 
-  /// Omi, or the chat app picked for this thread; opens the chat apps drawer.
+  /// 小蜗, or the chat app picked for this thread; opens the chat apps drawer.
   Widget _buildAppChip(BuildContext context, MessageProvider provider) {
     return Consumer<AppProvider>(
       builder: (context, appProvider, _) {
@@ -778,7 +778,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
 
   _sendMessageUtil(String text) async {
     var provider = context.read<MessageProvider>();
-    // A new message while Omi is still answering stops that reply first. The
+    // A new message while 小蜗 is still answering stops that reply first. The
     // earlier message stays in the thread, so the next reply sees both.
     if (provider.canStopReply && !provider.isUploadingFiles) {
       final draft = textController.text;
@@ -1063,7 +1063,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   Future<void> _showClearChatDialog() async {
     if (!mounted) return;
     final l10n = context.l10n;
-    // While Omi answers the chat cannot be cleared; say why instead of ignoring the tap (H3).
+    // While 小蜗 answers the chat cannot be cleared; say why instead of ignoring the tap (H3).
     if (!context.read<MessageProvider>().canSwitchChat) {
       OmiFeedback.info(context, l10n.waitForOmiToFinish);
       return;
@@ -1253,7 +1253,7 @@ class _ComposerChip extends StatelessWidget {
   }
 }
 
-/// The quoted text the next message asks about ("Ask Omi" on a selection), with a remove control.
+/// The quoted text the next message asks about ("Ask 小蜗" on a selection), with a remove control.
 class _SelectedTextChip extends StatelessWidget {
   const _SelectedTextChip({required this.text, required this.onRemove});
 

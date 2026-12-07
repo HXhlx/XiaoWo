@@ -9,7 +9,7 @@ import 'package:omi/utils/l10n_extensions.dart';
 typedef IgnoredVoicesLoader = Future<ApiResult<GeneratedIgnoredVoicesResponse>> Function();
 typedef IgnoredVoiceRestorer = Future<ApiResult<void>> Function(String conversationId, int speakerId);
 
-/// Voices marked Not a Person (TV, podcasts). Restoring one lets Omi ask about it again.
+/// Voices marked Not a Person (TV, podcasts). Restoring one lets 小蜗 ask about it again.
 Future<void> showIgnoredVoicesSheet(
   BuildContext context, {
   IgnoredVoicesLoader load = api.getIgnoredVoices,

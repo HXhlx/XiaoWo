@@ -36,6 +36,6 @@ while a newer server URL is available. Home/settings use the system browser.
 Fresh launch grants and connection verdicts have separate owners: every home or
 setup-step click fetches current account-bound details, preserves the signed query,
 then starts the bounded completion owner only after a successful launch. Vendor
-completion probes use their capability, never Omi's Firebase bearer. Integration
+completion probes use their capability, never 小蜗's Firebase bearer. Integration
 checks in `app_install_flow_test.dart` cover a fresh launch followed by delayed
 completion and exactly one enable, alongside failed refresh and account retirement.

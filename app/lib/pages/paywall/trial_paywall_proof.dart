@@ -1,4 +1,4 @@
-// The trial paywall's proof block: what two named people say about Omi, shown between the feature list
+// The trial paywall's proof block: what two named people say about 小蜗, shown between the feature list
 // and the plan cards. Owns the quotes and the "Paywall Proof Shown" signal.
 //
 // Constraint: real proof only. Every quote is copied word for word, with its name and role, from a page

@@ -55,7 +55,7 @@ void main() {
       var retries = 0;
       await tester.pumpWidget(_host(ChatReplyError(onRetry: () => retries++)));
 
-      expect(find.text("Omi couldn't reply. Check your connection and try again."), findsOneWidget);
+      expect(find.text("小蜗 couldn't reply. Check your connection and try again."), findsOneWidget);
       await tester.tap(find.text('Try Again'));
       expect(retries, 1);
     });
@@ -71,10 +71,10 @@ void main() {
         ChatStreamFailureClass.server: 'Something went wrong on our side. Please try again.',
         ChatStreamFailureClass.timeout: 'The response took too long. Please try again.',
         ChatStreamFailureClass.quota:
-            "You've hit your monthly limit. Upgrade to keep chatting with Omi without restrictions.",
+            "You've hit your monthly limit. Upgrade to keep chatting with 小蜗 without restrictions.",
         ChatStreamFailureClass.notSignedIn: "You're not signed in. Sign in and try again.",
         ChatStreamFailureClass.providerRequired: 'No activated provider supports this service yet.',
-        ChatStreamFailureClass.unknown: "Omi couldn't reply. Check your connection and try again.",
+        ChatStreamFailureClass.unknown: "小蜗 couldn't reply. Check your connection and try again.",
       };
       for (final entry in expected.entries) {
         var retries = 0;
@@ -87,12 +87,12 @@ void main() {
 
     testWidgets('a null failure falls back to the generic copy', (tester) async {
       await tester.pumpWidget(_host(const ChatReplyError(failure: null)));
-      expect(find.text("Omi couldn't reply. Check your connection and try again."), findsOneWidget);
+      expect(find.text("小蜗 couldn't reply. Check your connection and try again."), findsOneWidget);
     });
 
     testWidgets('is translated', (tester) async {
       await tester.pumpWidget(_host(ChatReplyError(onRetry: () {}), locale: const Locale('de')));
-      expect(find.text('Omi konnte nicht antworten. Prüfe deine Verbindung und versuche es erneut.'), findsOneWidget);
+      expect(find.text('小蜗 konnte nicht antworten. Prüfe deine Verbindung und versuche es erneut.'), findsOneWidget);
     });
   });
 
@@ -229,7 +229,7 @@ void main() {
 
       key.currentState!.openEndDrawer();
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Omi'));
+      await tester.tap(find.text('小蜗'));
       await tester.pumpAndSettle();
       expect(selected, 'no_selected');
 
@@ -260,7 +260,7 @@ void main() {
       expect(find.text('Notes'), findsOneWidget);
     });
 
-    testWidgets('a genuine empty result keeps Omi and Enable Apps selectable with no error or spinner', (tester) async {
+    testWidgets('a genuine empty result keeps 小蜗 and Enable Apps selectable with no error or spinner', (tester) async {
       messages.chatApps = [];
 
       await pumpDrawer(tester, onDisable: (_) {});
@@ -268,7 +268,7 @@ void main() {
       expect(find.byType(OmiSpinner), findsNothing);
       expect(find.byType(OmiErrorState), findsNothing);
       expect(find.textContaining('No chat apps enabled'), findsNothing);
-      expect(find.text('Omi'), findsOneWidget);
+      expect(find.text('小蜗'), findsOneWidget);
       expect(find.text('Enable Apps'), findsOneWidget);
     });
   });

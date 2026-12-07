@@ -50,7 +50,7 @@ void main() {
     addTearDown(flow.dispose);
     var skipped = false;
     await pump(tester, flow, skip: () => skipped = true);
-    expect(find.text('Let Omi get to know you'), findsOneWidget);
+    expect(find.text('Let 小蜗 get to know you'), findsOneWidget);
     expect(io.audio, isNull);
     expect(find.textContaining('My name is'), findsOneWidget);
     // No subtext: the title and the sentence carry the step. One "1 of 4", no second progress bar.
@@ -99,7 +99,7 @@ void main() {
     await flow.skipPrompt();
     await tester.pumpAndSettle();
     expect(find.text('Here is what I heard'), findsOneWidget);
-    expect(find.text('Let Omi get to know you'), findsNothing, reason: 'review has one heading');
+    expect(find.text('Let 小蜗 get to know you'), findsNothing, reason: 'review has one heading');
     expect(find.text("Uncheck anything you don't want saved."), findsOneWidget);
     expect(find.textContaining('Saves your voice profile'), findsNothing);
     expect(find.byType(TextFormField), findsOneWidget);
@@ -259,18 +259,18 @@ void main() {
       await flow.skipPrompt();
     }
     await flow.start();
-    io.text = 'Right now my number one goal is to ship Omi.';
+    io.text = 'Right now my number one goal is to ship 小蜗.';
     io.speak();
     await flow.next();
     await flow.confirmAnswer();
     var exits = 0;
     await pump(tester, flow, next: () => exits++);
-    expect(find.text('Ship Omi'), findsOneWidget);
+    expect(find.text('Ship 小蜗'), findsOneWidget);
     expect(find.text('Save and Finish'), findsOneWidget);
     await tester.tap(find.byKey(const Key('introduction_save_all')));
     await tester.pumpAndSettle();
     expect(io.uploads, hasLength(1));
-    expect(io.goals, ['Ship Omi']);
+    expect(io.goals, ['Ship 小蜗']);
     expect(exits, 0);
     expect(find.byKey(const Key('payoff_title')), findsOneWidget);
     await tester.tap(find.byKey(const Key('payoff_continue')));
@@ -285,7 +285,7 @@ void main() {
       await flow.skipPrompt();
     }
     await flow.start();
-    io.text = 'My goal is to ship Omi.';
+    io.text = 'My goal is to ship 小蜗.';
     io.speak();
     await flow.next();
     await flow.confirmAnswer();
@@ -293,7 +293,7 @@ void main() {
     await tester.ensureVisible(find.text('Use Original Wording'));
     await tester.tap(find.text('Use Original Wording'));
     await tester.pumpAndSettle();
-    expect(find.text('My goal is to ship Omi.'), findsOneWidget);
+    expect(find.text('My goal is to ship 小蜗.'), findsOneWidget);
     expect(flow.answers.single.text, io.text);
   });
 

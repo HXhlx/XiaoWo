@@ -434,7 +434,7 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
             if (!stale) return@run
             when {
                 // Rule 2: a call mode is up and data stalled -> interruption, not a rebuild.
-                // Mode alone never drives this (Omi's own Twilio calls set
+                // Mode alone never drives this (小蜗's own Twilio calls set
                 // MODE_IN_COMMUNICATION while data still flows -> not stale); it only
                 // corroborates a genuine data stall.
                 inCall(audioMode) -> enterInterrupted(Cause.MODE)

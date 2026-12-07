@@ -12,7 +12,7 @@ import java.util.Locale
  * Batch (offline) capture sink. When the user enables "batch mode", incoming BLE
  * audio is NOT streamed to the transcription socket — instead each opus/pcm frame
  * is appended to a local `.bin` file with the exact length-prefixed layout the
- * Omi offline-sync backend (`POST /v2/sync-local-files`) expects.
+ * 小蜗 offline-sync backend (`POST /v2/sync-local-files`) expects.
  *
  * Files are named `audio_omibatch_{codec}_{sampleRate}_{channel}_fs{frameSize}_{startSec}.bin`
  * (the `omibatch` device marker distinguishes these from offline-sync WAL files,

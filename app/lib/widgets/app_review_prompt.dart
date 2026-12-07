@@ -33,7 +33,7 @@ class AppReviewPrompt extends StatefulWidget {
     this.requestStoreReview,
   });
 
-  /// Asks "Are you enjoying Omi?" right after a conversation opens, once its page has settled.
+  /// Asks "Are you enjoying 小蜗?" right after a conversation opens, once its page has settled.
   static const defaultRatingAskDelay = Duration(seconds: 1);
 
   @visibleForTesting
@@ -46,7 +46,7 @@ class AppReviewPrompt extends StatefulWidget {
   final AppReviewService? service;
   final Duration ratingAskDelay;
 
-  /// Kill switch for the "Are you enjoying Omi?" ask; defaults to the onboarding rating flag.
+  /// Kill switch for the "Are you enjoying 小蜗?" ask; defaults to the onboarding rating flag.
   final Future<bool> Function()? isRatingAskEnabled;
 
   /// Opens the store review sheet after "Yes"; defaults to `in_app_review`. Injectable for tests.
@@ -57,7 +57,7 @@ class AppReviewPrompt extends StatefulWidget {
 }
 
 class _AppReviewPromptState extends State<AppReviewPrompt> {
-  /// "Are you enjoying Omi?" is asked once per user (until answered), on any conversation summary.
+  /// "Are you enjoying 小蜗?" is asked once per user (until answered), on any conversation summary.
   /// The native reading prompt only runs for users who answered Yes, and stays quiet for the rest of
   /// the session in which the ask was shown, so nobody is asked twice in a row.
   static bool _ratingAskedThisSession = false;
@@ -127,7 +127,7 @@ class _AppReviewPromptState extends State<AppReviewPrompt> {
       !_ratingAskedThisSession &&
       SharedPreferencesUtil().ratingAskAnswer.isEmpty;
 
-  /// Native requests go only to users who said they enjoy Omi; with the ask switched off, everyone.
+  /// Native requests go only to users who said they enjoy 小蜗; with the ask switched off, everyone.
   bool get _nativeAllowed =>
       _askGateOn == false || (_askGateOn == true && SharedPreferencesUtil().ratingAskAnswer == 'yes');
 

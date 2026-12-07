@@ -69,7 +69,7 @@ class Person {
   /// person's voice came to, from the server.
   final String voiceLearningState;
 
-  /// Clear speech of this person Omi has to learn from, and how much more it needs.
+  /// Clear speech of this person 小蜗 has to learn from, and how much more it needs.
   final double? voiceSpeechSeconds;
   final double? voiceNeededSeconds;
 

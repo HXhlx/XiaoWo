@@ -46,9 +46,9 @@ HomePrompt? homePrompt({
 
 /// One slot above Home's list holding at most one prompt, chosen by [homePrompt]. The others wait
 /// their turn instead of stacking. With none of them, the slot holds [QuietPayerRow], which shows
-/// only for a paying monthly reader whose Omi is offline and has recorded nothing for 5 days (it
+/// only for a paying monthly reader whose 小蜗 is offline and has recorded nothing for 5 days (it
 /// reads the plan asynchronously, so it cannot be one of the pure answers; firmware and voice
-/// profile need a connected Omi, so they never compete with it). Review questions are still fetched while another prompt shows,
+/// profile need a connected 小蜗, so they never compete with it). Review questions are still fetched while another prompt shows,
 /// so they appear as soon as the slot frees up.
 class HomePromptSlot extends StatefulWidget {
   const HomePromptSlot({super.key, this.openFreeMinutesPlans});

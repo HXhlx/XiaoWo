@@ -3,7 +3,7 @@ import 'dart:async';
 typedef FullyChargedNotification = void Function(int batteryLevel);
 typedef FullyChargedLevelMismatch = void Function({required int notifiedAtLevel, required int correctedLevel});
 
-/// Decides when the "Omi is fully charged" notification may fire.
+/// Decides when the "小蜗 is fully charged" notification may fire.
 ///
 /// The phone only learns the pendant level when a BLE battery sample arrives.
 /// A cached 100% from an earlier charge must not notify on the next plug-in:

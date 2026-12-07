@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-// Owns which Omi battery percentage the UI may show. It never changes the raw reading the
+// Owns which 小蜗 battery percentage the UI may show. It never changes the raw reading the
 // pendant sent; it only withholds numbers the shipping firmware is known to get wrong.
 
 /// Why a pendant battery percentage is being withheld from the UI.
@@ -16,7 +16,7 @@ enum BatteryHideReason {
   /// The app watched a long charge end and the pendant still reports near-empty.
   longCharge,
 
-  /// A near-empty reading has not moved for a long time. A real near-empty Omi
+  /// A near-empty reading has not moved for a long time. A real near-empty 小蜗
   /// keeps stepping down and powers itself off; a stuck filter stays flat.
   flat,
 
@@ -40,7 +40,7 @@ class InMemoryBatteryStuckStore implements BatteryStuckStore {
   void save(Map<String, (int, DateTime)> readings) => _readings = Map.of(readings);
 }
 
-/// Decides whether an Omi battery reading is believable enough to show.
+/// Decides whether a 小蜗 battery reading is believable enough to show.
 ///
 /// Firmware 3.0.19 and 3.0.21 can keep notifying ~1% after a full charge until the
 /// pendant restarts (its filter refuses increases while the charge pin reads idle).

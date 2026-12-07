@@ -30,7 +30,7 @@ void main() {
     await pumpEntry(tester, FakeMessagingBackend().provider());
     expect(find.text('Chat apps'), findsOneWidget);
     expect(find.text('NEW'), findsOneWidget);
-    expect(find.text('Chat with Omi'), findsOneWidget);
+    expect(find.text('Chat with 小蜗'), findsOneWidget);
     expect(find.text('Telegram, iMessage, and more'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('chat_apps_open')));
     await tester.pumpAndSettle();

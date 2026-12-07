@@ -224,7 +224,7 @@ accepted profile baseline.
 
 ## Android and an always-on nightly host
 
-Use a dedicated Android phone with no production Omi account. Install the
+Use a dedicated Android phone with no production 小蜗 account. Install the
 documented Flutter/JDK/Android SDK versions on m4-mini, prepare a pinned product
 worktree on scratch, enable USB debugging and approve that Mac's RSA prompt.
 Keep USB connected, the phone powered, awake and thermally stable. Confirm

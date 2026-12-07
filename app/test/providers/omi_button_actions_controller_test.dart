@@ -163,7 +163,7 @@ void main() {
     provider.dispose();
   });
 
-  test('disabled Omi actions still deliver tutorial button events', () {
+  test('disabled 小蜗 actions still deliver tutorial button events', () {
     final onboarding = DeviceOnboardingProvider()..startOnboarding();
     final provider = _NoSocketCaptureProvider(speakerHaptic: (_, __) async => true);
     provider.deviceOnboardingProvider = onboarding;
@@ -212,7 +212,7 @@ void main() {
     onboarding.dispose();
   });
 
-  test('disabled Omi actions still deliver tutorial double-press events', () {
+  test('disabled 小蜗 actions still deliver tutorial double-press events', () {
     final onboarding = DeviceOnboardingProvider()..startOnboarding();
     onboarding.goToStep(DeviceOnboardingProvider.doublePressStep);
     onboarding.selectDoubleTapAction(1);
@@ -228,7 +228,7 @@ void main() {
     onboarding.dispose();
   });
 
-  test('capability-normalized OpenGlass identity bypasses the Omi-only gate', () async {
+  test('capability-normalized OpenGlass identity bypasses the 小蜗-only gate', () async {
     final actions = _RecordingCaptureExternalActions();
     final provider = _NoSocketCaptureProvider(
       externalActions: actions,

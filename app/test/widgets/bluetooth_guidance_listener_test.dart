@@ -30,7 +30,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Enable Bluetooth'), findsOneWidget);
-    expect(find.text('Omi needs Bluetooth to connect to your wearable. Please enable Bluetooth and try again.'),
+    expect(find.text('小蜗 needs Bluetooth to connect to your wearable. Please enable Bluetooth and try again.'),
         findsOneWidget);
 
     await tester.tap(find.text('OK'));

@@ -29,7 +29,7 @@ void fireOmiDoubleTapFeatures(AnalyticsManager analytics) {
 List<List<Object>> omiDoubleTapGoldens(Map<String, Object> globals) => [
       for (final feature in omiDoubleTapFeatures)
         [
-          'Omi Double Tap',
+          '小蜗 Double Tap',
           {...globals, 'feature': feature},
         ],
     ];
@@ -52,7 +52,7 @@ void main() {
 
   tearDown(AnalyticsManager.resetForTesting);
 
-  test('Omi Double Tap payloads match goldens pinned at $omiDoubleTapPreRemovalSha', () async {
+  test('小蜗 Double Tap payloads match goldens pinned at $omiDoubleTapPreRemovalSha', () async {
     final adapter = _FakeAnalyticsAdapter();
     AnalyticsManager.configure(adapter);
     await AnalyticsManager.init();

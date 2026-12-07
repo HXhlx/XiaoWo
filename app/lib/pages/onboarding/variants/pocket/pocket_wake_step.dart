@@ -6,7 +6,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/widgets/omi_pairing_help_sheet.dart';
 
-/// Before pairing: turn the Omi on and keep it close. Three short steps, and the render shows the
+/// Before pairing: turn the 小蜗 on and keep it close. Three short steps, and the render shows the
 /// red light a switched-on, not-yet-connected pendant really shows, so a red light reads as "ready"
 /// rather than as a fault (and one that is already red needs nothing). The press is a loop so the
 /// reader knows what to do with the device in their hand; the scan starts on the next screen.
@@ -115,7 +115,7 @@ class _WakeStep extends StatelessWidget {
   }
 }
 
-/// The Omi with a ring that tightens and releases: a press, on a loop. Shared by the pairing
+/// The 小蜗 with a ring that tightens and releases: a press, on a loop. Shared by the pairing
 /// screens so the device looks the same from "turn it on" to "connected". The light matches the
 /// pendant's own: red while it is on and waiting for the phone, blue once connected.
 class PressLoopIllustration extends StatelessWidget {

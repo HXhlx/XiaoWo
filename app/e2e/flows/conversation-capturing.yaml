@@ -3,7 +3,7 @@
 # Discovered by: flow-walker run10 (screen-gesture-19: 2 elevated, 1 FAB, 9 gesture, 1 icon, 5 inkwell, 1 textfield)
 
 name: conversation-capturing
-description: Active recording page — live transcript, waveform, stop button, Ask Omi during recording
+description: Active recording page — live transcript, waveform, stop button, Ask 小蜗 during recording
 covers:
   - app/lib/pages/episodes/live_episode_page.dart
   - app/lib/pages/home/page.dart
@@ -27,7 +27,7 @@ steps:
       interactive_count: { min: 15, verified: "flow-walker run10: 19 elements (2 elevated, 1 FAB, 9 gesture, 1 icon, 5 inkwell, 1 textfield)" }
     note: >
       Capturing page shows: live transcript area, audio waveform,
-      stop button (ElevatedButton), Ask Omi text field,
+      stop button (ElevatedButton), Ask 小蜗 text field,
       bottom nav still visible (5 InkWell — 4 tabs + center record).
 
   - name: Wait for transcript activity

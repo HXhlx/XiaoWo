@@ -102,7 +102,7 @@ class TranscriptWidget extends StatefulWidget {
   final VoidCallback? onUserScroll;
   final ValueChanged<TranscriptSegment>? onTopVisibleSegmentChanged;
 
-  /// "Yes" / "Not <name>" under the first line Omi named by voice. Both null hides the question
+  /// "Yes" / "Not <name>" under the first line 小蜗 named by voice. Both null hides the question
   /// and leaves only the Likely badge.
   final void Function(TranscriptSegment segment)? onConfirmSpeakerLabel;
   final void Function(TranscriptSegment segment)? onRejectSpeakerLabel;
@@ -1091,7 +1091,7 @@ class _TranscriptWidgetState extends State<TranscriptWidget> {
     return null;
   }
 
-  /// The avatar (and name) of a speaker other than Omi opens the sheet that names them.
+  /// The avatar (and name) of a speaker other than 小蜗 opens the sheet that names them.
   Widget _speakerTarget(TranscriptSegment data, Widget child) {
     if (data.speakerId == omiSpeakerId && !data.isUser) return ExcludeSemantics(child: child);
     void open() {
@@ -1327,7 +1327,7 @@ class _TranscriptWidgetState extends State<TranscriptWidget> {
     );
   }
 
-  /// One line of a saved conversation (Omi v8 `.tt`): who spoke and when, then what they said, with
+  /// One line of a saved conversation (小蜗 v8 `.tt`): who spoke and when, then what they said, with
   /// no bubble or avatar. The name and time are 13/600 in the tertiary ink (the owner's in the
   /// primary ink, a voice nobody has named underlined with dots); the words are 17 pt at a 1.5 line
   /// in 80 % ink (the owner's in the primary ink). Tapping the name names the speaker; tapping the

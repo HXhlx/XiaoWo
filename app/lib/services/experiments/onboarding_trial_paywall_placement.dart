@@ -8,10 +8,10 @@ import 'package:flutter/foundation.dart';
 import 'package:omi/utils/analytics/analytics_manager.dart';
 
 /// Where first-run onboarding offers the trial paywall and its 30-day downsell: right after
-/// sign-up and consent (shipped), or after the Connect step, whether an Omi was paired or not.
+/// sign-up and consent (shipped), or after the Connect step, whether a 小蜗 was paired or not.
 ///
 /// Lifecycle: experiment, dormant. Two things must both be true to enroll an account: this build
-/// has [enrollmentBuilt], and a fresh answer from the active Omi flag rule [enabledFlag] says yes.
+/// has [enrollmentBuilt], and a fresh answer from the active 小蜗 flag rule [enabledFlag] says yes.
 /// The phone then splits enrolled accounts in two by a stable hash of the account id ([armFor]).
 /// No rule, an inactive rule, an account the rule leaves out, a failed or slow read all leave the
 /// account out: the shipped order, nothing stored, no exposure.
@@ -20,7 +20,7 @@ import 'package:omi/utils/analytics/analytics_manager.dart';
 /// consent screen and hands the arm to `SignupOffers.assign`; [close] ends that window when the
 /// reader agrees, so an answer that arrives later moves nothing.
 abstract final class OnboardingTrialPaywallPlacement {
-  /// Omi flag store key. Registered in `config/feature-flags.yaml`.
+  /// 小蜗 flag store key. Registered in `config/feature-flags.yaml`.
   static const enabledFlag = 'onboarding-trial-paywall-after-connect';
 
   /// The two arms, as stored for the run and as sent to analytics.

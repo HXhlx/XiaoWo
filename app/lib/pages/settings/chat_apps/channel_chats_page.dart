@@ -15,9 +15,9 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/other/temp.dart';
 
-/// A chat app's sessions, shown only after "Show these chats in the Omi app" is on.
+/// A chat app's sessions, shown only after "Show these chats in the 小蜗 app" is on.
 ///
-/// They are separate from Ask Omi: each opens read-only, because replies belong in the chat app.
+/// They are separate from Ask 小蜗: each opens read-only, because replies belong in the chat app.
 class ChannelChatsPage extends StatefulWidget {
   const ChannelChatsPage({super.key, required this.linkId, this.api});
 

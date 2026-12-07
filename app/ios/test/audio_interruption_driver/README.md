@@ -51,7 +51,7 @@ separate diagnostic apps when the authorized session is finished.
 ## Synthetic local CallKit stimulus
 
 Launch the same separate bundle with **only** `--local-call`. This creates a
-CallKit provider labeled **Omi Local Test**, a generic `omi-local-test` handle,
+CallKit provider labeled **小蜗 Local Test**, a generic `omi-local-test` handle,
 and `includesCallsInRecents=false`. There is no phone number, contact, remote
 participant, SIP stack, PushKit registration, network client, or external call.
 It refuses to start if any call is already active or this helper lacks its

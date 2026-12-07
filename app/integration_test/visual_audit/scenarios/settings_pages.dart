@@ -270,7 +270,7 @@ final settingsPagesScenarios = <AuditScenario>[
       await a.shot('Tap Turn On: cloud storage asks first, as its own page does', step: 'confirm');
       await a.tap(find.text('Enable'));
       expect(find.byKey(const Key('voice_setup_ready')), findsOneWidget);
-      await a.shot('Enable: the card folds to one line counting the voices Omi knows', step: 'ready');
+      await a.shot('Enable: the card folds to one line counting the voices 小蜗 knows', step: 'ready');
     },
   ),
   AuditScenario(
@@ -291,7 +291,7 @@ final settingsPagesScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'settings-person-voice-blocked',
-    title: 'One person: why Omi does not know their voice, with the fix',
+    title: 'One person: why 小蜗 does not know their voice, with the fix',
     page: 'lib/pages/settings/widgets/person_voice_status.dart (PersonVoiceStatus)',
     state: 'Theo was labeled while cloud audio was off; the server reports voice learning disabled',
     run: (a) async {
@@ -346,9 +346,9 @@ final settingsPagesScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'settings-voice-profile',
-    title: 'Teach Omi your voice, from Settings (phone microphone)',
+    title: 'Teach 小蜗 your voice, from Settings (phone microphone)',
     page: 'lib/pages/voice_profile/voice_profile_page.dart (VoiceProfilePage)',
-    state: 'No Omi connected; listening through the phone, nothing heard yet, then a few sentences '
+    state: 'No 小蜗 connected; listening through the phone, nothing heard yet, then a few sentences '
         'heard and the voice sample 60% in',
     run: (a) async {
       final capture = AuditVoiceCapture(device: false);
@@ -358,7 +358,7 @@ final settingsPagesScenarios = <AuditScenario>[
       );
       await a.shot('Open Voice Profile from Settings: listening, Continue waits for words', step: 'empty');
       capture.say(
-        'Hey Omi, this week I am mostly fixing our onboarding flow, and on the weekend I am going '
+        'Hey 小蜗, this week I am mostly fixing our onboarding flow, and on the weekend I am going '
         'climbing with my sister and cooking a big dinner for friends.',
         voice: 0.6,
       );
@@ -368,9 +368,9 @@ final settingsPagesScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'settings-voice-profile-device',
-    title: 'Teach Omi your voice, from the Home card (through the Omi)',
+    title: 'Teach 小蜗 your voice, from the Home card (through the 小蜗)',
     page: 'lib/pages/voice_profile/voice_profile_page.dart (VoiceProfilePage)',
-    state: 'An Omi streaming; a few sentences heard and the voice sample full',
+    state: 'A 小蜗 streaming; a few sentences heard and the voice sample full',
     run: (a) async {
       final capture = AuditVoiceCapture(device: true);
       await a.pump(
@@ -383,14 +383,14 @@ final settingsPagesScenarios = <AuditScenario>[
         voice: 1,
       );
       await a.settle();
-      await a.shot('Listening through the Omi, "Omi knows your voice"');
+      await a.shot('Listening through the 小蜗, "小蜗 knows your voice"');
     },
   ),
   AuditScenario(
     id: 'settings-voice-profile-recording',
-    title: 'Teach Omi your voice, another recording already running',
+    title: 'Teach 小蜗 your voice, another recording already running',
     page: 'lib/pages/voice_profile/voice_profile_page.dart (VoiceProfilePage)',
-    state: 'Opened from the Home card while an Omi conversation (for example a meeting) is running; the '
+    state: 'Opened from the Home card while a 小蜗 conversation (for example a meeting) is running; the '
         'page does not start until the reader ends it',
     run: (a) async {
       await a.pump(
@@ -406,9 +406,9 @@ final settingsPagesScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'settings-voice-profile-microphone',
-    title: 'Teach Omi your voice, microphone not allowed',
+    title: 'Teach 小蜗 your voice, microphone not allowed',
     page: 'lib/pages/voice_profile/voice_profile_page.dart (VoiceProfilePage)',
-    state: 'No Omi; the phone microphone is not allowed yet',
+    state: 'No 小蜗; the phone microphone is not allowed yet',
     run: (a) async {
       await a.pump(
         VoiceProfilePage(

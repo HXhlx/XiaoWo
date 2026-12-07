@@ -1,5 +1,5 @@
 // Offline UI acceptance target. Buttons inject synthetic pendant events; this
-// never connects a real pendant, records microphone audio or signs into Omi.
+// never connects a real pendant, records microphone audio or signs into 小蜗.
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';

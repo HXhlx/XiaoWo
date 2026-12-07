@@ -288,7 +288,7 @@ class LiveEpisodePageState extends State<LiveEpisodePage> with SingleTickerProvi
   /// The Listening layout is still drawn over the conversation page that replaces it.
   bool _covering = false;
 
-  /// The conversation page's Star, menu and Ask Omi keep the Listening layout's unusable look.
+  /// The conversation page's Star, menu and Ask 小蜗 keep the Listening layout's unusable look.
   bool _chromeDimmed = false;
 
   /// Frames the conversation page spends under the Listening layout: it measures its header on
@@ -479,7 +479,7 @@ class LiveEpisodePageState extends State<LiveEpisodePage> with SingleTickerProvi
         ],
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      // Pause/Resume (a pause glyph: mics belong to Ask Omi) and Finish, the one stop.
+      // Pause/Resume (a pause glyph: mics belong to Ask 小蜗) and Finish, the one stop.
       floatingActionButton: (shell.hasCapture || _finishing || _held != null)
           ? Row(
               mainAxisSize: MainAxisSize.min,
@@ -643,7 +643,7 @@ class LiveEpisodePageState extends State<LiveEpisodePage> with SingleTickerProvi
                       ),
                     ),
                   if (canPause) const SizedBox(width: 10),
-                  // Ask Omi holds its place in the bar from the start, as on the conversation page
+                  // Ask 小蜗 holds its place in the bar from the start, as on the conversation page
                   // this page becomes: the glass faded and flat, its label dimmed, no tap and no press swell
                   // until the server has the conversation to ask about.
                   Expanded(

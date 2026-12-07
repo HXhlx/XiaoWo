@@ -218,12 +218,12 @@ void main() {
     return analytics.events.map((event) => event.$1).toList();
   }
 
-  testWidgets('a silent monthly payer with a disconnected Omi sees one quiet row with Check', (tester) async {
+  testWidgets('a silent monthly payer with a disconnected 小蜗 sees one quiet row with Check', (tester) async {
     await _pump(tester);
 
     expect(_row, findsOneWidget);
     expect(find.text('No recordings in 5 days'), findsOneWidget);
-    expect(find.text('Check your Omi.'), findsOneWidget);
+    expect(find.text('Check your 小蜗.'), findsOneWidget);
     expect(find.text('Check'), findsOneWidget);
   });
 
@@ -262,7 +262,7 @@ void main() {
     expect(_row, findsNothing);
   });
 
-  testWidgets('the row leaves by itself when the Omi connects', (tester) async {
+  testWidgets('the row leaves by itself when the 小蜗 connects', (tester) async {
     final world = await _pump(tester);
     expect(_row, findsOneWidget);
 
@@ -273,7 +273,7 @@ void main() {
     expect(_row, findsNothing);
   });
 
-  testWidgets('a pairing remembered before the device is read still counts as a paired Omi', (tester) async {
+  testWidgets('a pairing remembered before the device is read still counts as a paired 小蜗', (tester) async {
     await _pump(tester, paired: _none, remembered: _omi);
     expect(_row, findsOneWidget);
   });
@@ -286,7 +286,7 @@ void main() {
     await _pump(tester, textScale: 3.2);
 
     expect(tester.takeException(), isNull);
-    final message = tester.getRect(find.text('Check your Omi.'));
+    final message = tester.getRect(find.text('Check your 小蜗.'));
     final check = tester.getRect(find.byKey(const ValueKey('quiet_payer_check')));
     expect(check.top, greaterThanOrEqualTo(message.bottom));
     expect(check.right, lessThanOrEqualTo(402));
@@ -358,10 +358,10 @@ void main() {
       'with a conversation in the last 5 days': (t) =>
           _pump(t, conversations: [_conversation('recent', const Duration(days: 4, hours: 23))]),
       'before the conversation list has anything': (t) => _pump(t, conversations: []),
-      'for a phone-mic-only user with no Omi paired': (t) => _pump(t, paired: _none, remembered: _none),
+      'for a phone-mic-only user with no 小蜗 paired': (t) => _pump(t, paired: _none, remembered: _none),
       'for another brand of device': (t) =>
           _pump(t, paired: BtDevice(name: 'Plaud', id: 'CC:DD', type: DeviceType.plaud, rssi: 0)),
-      'while the Omi is connected': (t) => _pump(t, connected: _omi),
+      'while the 小蜗 is connected': (t) => _pump(t, connected: _omi),
     };
     for (final entry in cases.entries) {
       testWidgets(entry.key, (tester) async {

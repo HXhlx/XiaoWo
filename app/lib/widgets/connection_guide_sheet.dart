@@ -28,15 +28,15 @@ class ConnectionGuideSheet extends StatelessWidget {
     return [
       DeviceGuideProduct(
         id: 'omi',
-        name: 'Omi',
+        name: '小蜗',
         pairingTitle: l10n.pairingTitleOmi,
         pairingDescription: l10n.pairingDescOmi,
-        // Red: what a switched-on Omi shows before it connects.
+        // Red: what a switched-on 小蜗 shows before it connects.
         localImagePath: Assets.images.omiWithoutRopeRed.path,
       ),
       DeviceGuideProduct(
         id: 'omi_devkit',
-        name: 'Omi DevKit',
+        name: '小蜗 DevKit',
         pairingTitle: l10n.pairingTitleOmiDevkit,
         pairingDescription: l10n.pairingDescOmiDevkit,
         localImagePath: Assets.images.omiDevkitWithoutRope.path,

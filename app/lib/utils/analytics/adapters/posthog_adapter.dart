@@ -9,7 +9,7 @@ import 'package:omi/utils/analytics/analytics_adapter.dart';
 import 'package:omi/utils/analytics/session_replay.dart';
 import 'package:omi/utils/platform/platform_service.dart';
 
-/// One flag answered by Omi's own flag store (`GET /v1/flags`).
+/// One flag answered by 小蜗's own flag store (`GET /v1/flags`).
 typedef OmiFlag = ({bool enabled, String? variant, String? payloadJson});
 
 class PostHogAnalyticsAdapter
@@ -30,13 +30,13 @@ class PostHogAnalyticsAdapter
     this.exposedFlags = const {},
   });
 
-  /// Omi is the only flag authority. A failed refresh keeps this account's last
+  /// 小蜗 is the only flag authority. A failed refresh keeps this account's last
   /// answer; a missing key is unknown and each caller applies its own default.
   final Future<Map<String, OmiFlag>?> Function()? omiFlags;
   Map<String, OmiFlag> _omi = const {};
 
   /// Flag keys whose answer rides on every event as `$feature/<key>`, the property PostHog attaches
-  /// for its own flags. Omi's store answers these flags, so PostHog never learns who has one on;
+  /// for its own flags. 小蜗's store answers these flags, so PostHog never learns who has one on;
   /// with it a product metric can be compared between the accounts a rollout admits and the rest.
   /// A super property adds no event, so it costs nothing at ingestion. Only listed keys are stamped.
   final Set<String> exposedFlags;
@@ -106,7 +106,7 @@ class PostHogAnalyticsAdapter
     config.debug = debug;
     config.sendFeatureFlagEvents = false;
     config.preloadFeatureFlags = false;
-    // Omi has no PosthogObserver / survey surface; keep native survey UI off too.
+    // 小蜗 has no PosthogObserver / survey surface; keep native survey UI off too.
     config.surveys = false;
     SessionReplay.configure(config);
     // Own native transport before the Flutter bridge initializes. Native setup is
@@ -226,11 +226,11 @@ class PostHogAnalyticsAdapter
     return omi?.enabled == true ? omi?.variant : null;
   }
 
-  /// Refreshes only Omi's store. Analytics capture and identity stay in PostHog.
+  /// Refreshes only 小蜗's store. Analytics capture and identity stay in PostHog.
   @override
   Future<bool> reloadFeatureFlags() => _reloadOmiFlags();
 
-  /// A failed or superseded fetch keeps the previous Omi answer for this identity.
+  /// A failed or superseded fetch keeps the previous 小蜗 answer for this identity.
   Future<bool> _reloadOmiFlags() async {
     final fetch = omiFlags;
     if (fetch == null) return false;

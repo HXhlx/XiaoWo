@@ -38,7 +38,7 @@ enum OmiAccessoryCatalog {
     }
 
     static let entries: [Entry] = [
-        // Omi pendant (CV1, DevKit, Neo) and OmiGlass; Dart tells Glass apart after connecting.
+        // 小蜗 pendant (CV1, DevKit, Neo) and OmiGlass; Dart tells Glass apart after connecting.
         Entry(deviceType: "omi", name: "Omi", asset: "assets/images/omi-without-rope.webp",
               serviceUuid: "19B10000-E8F2-537E-4F6C-D104768A1214", companyId: nil, manufacturerData: nil),
         Entry(deviceType: "limitless", name: "Limitless Pendant", asset: "assets/images/limitless.png",
@@ -70,7 +70,7 @@ enum OmiAccessoryCatalog {
     #endif
 
     /// The entry whose service a discovered device advertises, for a discovery that carries no usable
-    /// descriptor; falls back to the Omi pendant, the only Omi-service product.
+    /// descriptor; falls back to the 小蜗 pendant, the only 小蜗-service product.
     static func entry(advertisement: [AnyHashable: Any]?) -> Entry {
         let services = (advertisement?[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID]) ?? []
         for service in services {
@@ -145,7 +145,7 @@ enum OmiAccessoryMigrationStore {
             guard seen.insert(id).inserted else { continue }
             result.append(OmiSavedPeripheral(id: id, deviceType: type, name: (object["name"] as? String) ?? ""))
         }
-        // A native saved-reconnect target Dart has not re-saved yet is an Omi-family pendant at worst;
+        // A native saved-reconnect target Dart has not re-saved yet is a 小蜗-family pendant at worst;
         // migration only needs a descriptor the picker can show.
         for rawId in OmiSavedReconnectIntent().saved {
             let id = rawId.uppercased()

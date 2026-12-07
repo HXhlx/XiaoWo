@@ -26,7 +26,7 @@ final onboardingScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'onboarding-found-omi',
-    title: '"Where did you hear about Omi" survey',
+    title: '"Where did you hear about 小蜗" survey',
     page: 'lib/pages/onboarding/found_omi/found_omi_widget.dart (FoundOmiWidget)',
     state: 'No answer chosen yet',
     run: (a) async {

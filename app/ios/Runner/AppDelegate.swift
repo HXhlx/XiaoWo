@@ -567,7 +567,7 @@ final class QuickActionsIconPatcher: NSObject {
         }
     }
 
-    // Battery widget channel — writes Omi device battery to the shared App Group
+    // Battery widget channel — writes 小蜗 device battery to the shared App Group
     // so the WidgetKit extension can read it.
     let batteryWidgetChannel = FlutterMethodChannel(name: "com.omi.battery_widget", binaryMessenger: messenger)
     batteryWidgetChannel.setMethodCallHandler { (call, result) in
@@ -578,7 +578,7 @@ final class QuickActionsIconPatcher: NSObject {
       }
       switch call.method {
       case "updateBatteryInfo":
-        defaults.map { try? SafeDefaults.store(.string(args["deviceName"] as? String ?? "Omi"), forKey: "widget_device_name", in: $0) }
+        defaults.map { try? SafeDefaults.store(.string(args["deviceName"] as? String ?? "小蜗"), forKey: "widget_device_name", in: $0) }
         defaults.map { try? SafeDefaults.store(.int(args["batteryLevel"] as? Int ?? -1), forKey: "widget_battery_level", in: $0) }
         defaults.map { try? SafeDefaults.store(.string(args["deviceType"] as? String ?? "omi"), forKey: "widget_device_type", in: $0) }
         defaults.map { try? SafeDefaults.store(.bool(args["isConnected"] as? Bool ?? false), forKey: "widget_is_connected", in: $0) }
@@ -650,7 +650,7 @@ final class QuickActionsIconPatcher: NSObject {
     let debugBuild = false
     #endif
     let displayName =
-      (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String) ?? "Omi"
+      (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String) ?? "小蜗"
     let message = FlutterLaunchEngineGuard.unavailableNotice(
       debugBuild: debugBuild,
       bundleDisplayName: displayName
@@ -821,7 +821,7 @@ final class QuickActionsIconPatcher: NSObject {
 
     private func handleAudioChunk(_ message: [String: Any]) {
         guard isRecordingActive else {
-            print("Ignoring audio chunk - recording not active") // probably started recording with main omi app closed
+            print("Ignoring audio chunk - recording not active") // probably started recording with the main 小蜗 app closed
             return
         }
 

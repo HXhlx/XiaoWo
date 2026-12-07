@@ -1215,7 +1215,7 @@ void main() {
     test('a 503 failure line in the shared debug log carries the server reason and pacing', () async {
       // Customer logs showed only "Server is temporarily unavailable": the reason the app
       // already parsed from the response was never written, so support could not tell an
-      // Omi refusal from platform shedding without server-side logs.
+      // 小蜗 refusal from platform shedding without server-side logs.
       await DebugLogManager.setEnabled(true);
       addTearDown(() => DebugLogManager.setEnabled(false));
 
@@ -1246,7 +1246,7 @@ void main() {
       expect(scoped['retryAfterSeconds'], 30);
       expect(scoped['recordingWaitSeconds'], 1800);
 
-      // A platform 5xx carries no Omi reason; its line must say so by omission.
+      // A platform 5xx carries no 小蜗 reason; its line must say so by omission.
       final platform = await failureLine(const SyncUploadHttpException(503, 'Server is temporarily unavailable'));
       expect(platform['statusCode'], 503);
       expect(platform.keys, isNot(contains('reasonCode')));

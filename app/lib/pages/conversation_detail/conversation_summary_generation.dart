@@ -22,7 +22,7 @@ typedef EnabledSummaryAppsFetch = Future<List<App>> Function();
 /// Templates suggested for one conversation; throws when the list could not be read.
 typedef SuggestedSummaryAppsFetch = Future<List<App>> Function(String conversationId);
 
-/// Saves [appId] as the server preferred template, or clears it (null: Omi's own summary).
+/// Saves [appId] as the server preferred template, or clears it (null: 小蜗's own summary).
 /// Resolves false when the server did not store it.
 typedef PreferredSummaryAppWrite = Future<bool> Function(String? appId);
 
@@ -64,7 +64,7 @@ class SummaryFailure {
   final String conversationId;
   final SummaryFailureKind kind;
 
-  /// The template that was asked for; null for Omi's own summary.
+  /// The template that was asked for; null for 小蜗's own summary.
   final String? appId;
   final ReprocessProviderAccountCode? providerAccountCode;
   final String? providerAccountGatewayMessage;
@@ -78,9 +78,9 @@ class SummaryFailure {
 }
 
 /// Whether [conversation] carries the summary a reprocess asked for: the template's non-empty
-/// result when [appId] is set, otherwise a non-empty Omi summary — the compatibility overview or
+/// result when [appId] is set, otherwise a non-empty 小蜗 summary — the compatibility overview or
 /// the rendered sections, which is exactly what [ConversationSummarySelection.firstParty] accepts.
-/// A template result never stands in for Omi's own: a stale stored one would read as success.
+/// A template result never stands in for 小蜗's own: a stale stored one would read as success.
 bool conversationHasRequestedSummary(ServerConversation conversation, String? appId) {
   if (appId != null) {
     return conversation.appResults.any((result) => result.appId == appId && result.content.trim().isNotEmpty);
@@ -88,7 +88,7 @@ bool conversationHasRequestedSummary(ServerConversation conversation, String? ap
   return ConversationSummarySelection.firstParty(conversation).kind != ConversationSummaryKind.empty;
 }
 
-/// The production [PreferredSummaryAppWrite]: `PUT` for a template, `DELETE` for Omi.
+/// The production [PreferredSummaryAppWrite]: `PUT` for a template, `DELETE` for 小蜗.
 Future<bool> writeServerPreferredSummaryApp(String? appId) =>
     appId == null ? clearPreferredSummarizationAppServer() : setPreferredSummarizationAppServer(appId);
 
@@ -252,7 +252,7 @@ mixin ConversationSummaryGeneration on ChangeNotifier {
     notifyListeners();
   }
 
-  /// After a reprocess lands, show the source it was asked for (Omi when [appId] is null).
+  /// After a reprocess lands, show the source it was asked for (小蜗 when [appId] is null).
   @protected
   void showRequestedSummarySource(String conversationId, String? appId) {
     _summaryViewConversationId = conversationId;
@@ -328,7 +328,7 @@ mixin ConversationSummaryGeneration on ChangeNotifier {
       return App(
           id: appId,
           name: 'The Best Summarizer',
-          author: 'Omi',
+          author: '小蜗',
           description: '',
           image: '',
           capabilities: {'memories'},
@@ -409,7 +409,7 @@ mixin ConversationSummaryGeneration on ChangeNotifier {
     return appProvider!.apps.any((app) => app.id == appId && app.worksWithMemories() && app.enabled);
   }
 
-  /// The template saved with "Make this my default"; null means Omi's own summary.
+  /// The template saved with "Make this my default"; null means 小蜗's own summary.
   /// Stored per signed-in user on this device, so another account never inherits it.
   static String _defaultTemplateKey() => 'defaultSummaryTemplateAppId:${SharedPreferencesUtil().uid}';
 
@@ -422,7 +422,7 @@ mixin ConversationSummaryGeneration on ChangeNotifier {
   }
 
   /// Saves the default locally (the sheet's initial choice on this device) and on the server, which
-  /// owns what automatic processing runs: a template is set as the preferred app, Omi clears it.
+  /// owns what automatic processing runs: a template is set as the preferred app, 小蜗 clears it.
   /// Resolves whether the server stored it; the local choice is kept either way.
   void rememberDefaultSummaryTemplateAppId(String? appId) {
     SharedPreferencesUtil().saveString(_defaultTemplateKey(), appId ?? '');

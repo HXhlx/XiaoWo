@@ -614,7 +614,7 @@ class ConversationDetailProvider extends ChangeNotifier
     }
   }
 
-  /// Tells Omi the label on [segment]'s voice is wrong: every line of that voice carrying the same
+  /// Tells 小蜗 the label on [segment]'s voice is wrong: every line of that voice carrying the same
   /// label is cleared at once, and restored if the server did not accept the rejection.
   Future<bool> rejectSpeakerLabel(TranscriptSegment segment, SpeakerRejection kind) async {
     final target = conversationOrNull;
@@ -772,7 +772,7 @@ class ConversationDetailProvider extends ChangeNotifier
   /// The conversation the last successful reprocess replaced.
   String? reprocessedConversationId;
 
-  /// The template the running reprocess asked for; null while it runs Omi's own summary.
+  /// The template the running reprocess asked for; null while it runs 小蜗's own summary.
   String? reprocessingAppId;
 
   /// Bumped by every detail read, by opening another conversation and by a reprocess landing. A
@@ -1131,7 +1131,7 @@ class ConversationDetailProvider extends ChangeNotifier
     notifyListeners();
   }
 
-  /// Regenerates the open conversation's summary, with [appId]'s template or Omi's own. Resolves
+  /// Regenerates the open conversation's summary, with [appId]'s template or 小蜗's own. Resolves
   /// false without doing anything while another reprocess or a speaker save is in flight.
   ///
   /// A failure is kept in [summaryFailure] (and announced as `REPROCESS_FAILED`): busy (409), the
@@ -1139,7 +1139,7 @@ class ConversationDetailProvider extends ChangeNotifier
   /// has no summary for the request, which an older backend sends when another writer held the
   /// claim — or anything else.
   ///
-  /// [forceOmi] (with a null [appId]) asks for Omi's own notes only: the server runs neither the
+  /// [forceOmi] (with a null [appId]) asks for 小蜗's own notes only: the server runs neither the
   /// preferred template nor a suggestion. Without it a null [appId] keeps the legacy meaning.
   Future<bool> reprocessConversation({String? appId, bool forceOmi = false}) async {
     if (conversation.id.startsWith('ondevice-') || loadingReprocessConversation || _savingSpeaker) return false;

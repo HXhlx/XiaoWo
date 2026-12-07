@@ -1,6 +1,6 @@
 # E2E Flow: Phone Mic Capture — record audio via phone microphone, verify conversation is created
 # Tests: Start phone mic recording, capture live transcription, process conversation, verify in conversations list
-# Core feature: recording conversations using the phone's built-in microphone (no Omi device required)
+# Core feature: recording conversations using the phone's built-in microphone (no 小蜗 device required)
 
 version: 2
 name: phone-capture
@@ -15,13 +15,13 @@ covers:
   - app/lib/pages/conversations/widgets/processing_capture.dart
 preconditions:
   - auth_ready  # User signed in and onboarding completed. App shows home screen.
-  - no_omi_device  # No Omi BLE device paired or connected. The central mic button must be visible in the bottom nav bar. If an Omi device is paired, disconnect it via Settings > Device > Disconnect Device first.
+  - no_omi_device  # No 小蜗 BLE device paired or connected. The central mic button must be visible in the bottom nav bar. If an 小蜗 device is paired, disconnect it via Settings > Device > Disconnect Device first.
   - microphone_permission  # Android: `adb shell pm grant com.friend.ios.dev android.permission.RECORD_AUDIO`. iOS: tap Allow on permission dialog.
 
 steps:
   - id: S1
     name: Verify home screen with mic button visible
-    do: "Verify the home screen shows: Omi icon (top-left), settings icon (top-right), 'Conversations' section header with filter tabs (All, Starred, Work, Personal), and importantly — a large purple circular mic button (80x80) in the center of the bottom navigation bar. The bottom nav has 4 tab icons (Home, Action Items, Memories, Apps) with the mic button centered between them."
+    do: "Verify the home screen shows: 小蜗 icon (top-left), settings icon (top-right), 'Conversations' section header with filter tabs (All, Starred, Work, Personal), and importantly — a large purple circular mic button (80x80) in the center of the bottom navigation bar. The bottom nav has 4 tab icons (Home, Action Items, Memories, Apps) with the mic button centered between them."
     verify: true
     expect:
       - kind: text_visible
@@ -30,7 +30,7 @@ steps:
         min: 5
     evidence:
       - screenshot: step-S1.webp
-    note: "The central mic button only appears when NO Omi BLE device is connected (isOmiDeviceConnected == false). The button is a GestureDetector with a purple circle (Colors.deepPurple) and white microphone icon (FontAwesomeIcons.microphone). It is positioned via Positioned widget at bottom: 40, centered horizontally. ADB coordinates: approximately (540, 2280) on 1080x2400 device."
+    note: "The central mic button only appears when NO 小蜗 BLE device is connected (isOmiDeviceConnected == false). The button is a GestureDetector with a purple circle (Colors.deepPurple) and white microphone icon (FontAwesomeIcons.microphone). It is positioned via Positioned widget at bottom: 40, centered horizontally. ADB coordinates: approximately (540, 2280) on 1080x2400 device."
 
   - id: S2
     name: Tap mic button to start recording

@@ -185,7 +185,7 @@ BoxDecoration _cardDecoration(BuildContext context, {BorderRadius? radius}) {
 }
 
 /// The app name on the illustrated notification; a brand name, not translated.
-const _appName = 'Omi';
+const _appName = '小蜗';
 
 /// Lock-screen style notifications, so the reader sees what they are allowing: the real one in front
 /// and a second one peeking out behind it.

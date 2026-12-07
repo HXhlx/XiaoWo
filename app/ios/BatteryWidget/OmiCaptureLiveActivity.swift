@@ -173,7 +173,7 @@ private func noticeIsland(snapshot: CaptureSnapshot, notice: CaptureNotice, id: 
             }
         }
     } compactLeading: {
-        // The pendant says this is Omi; the symbol says what is wrong. Values wait for the
+        // The pendant says this is 小蜗; the symbol says what is wrong. Values wait for the
         // expanded island, so nothing here can clip when the island turns sideways.
         CapturePendant(active: snapshot.isReceivingAudio, size: 20)
     } compactTrailing: {
@@ -300,8 +300,8 @@ private struct CaptureStatus: View {
     private var state: OmiCaptureAttributes.ContentState { snapshot.state }
 
     private var title: LocalizedStringKey {
-        if snapshot.isStale { return "Open Omi to reconnect" }
-        if state.actionFailed { return "Open Omi to continue" }
+        if snapshot.isStale { return "Open 小蜗 to reconnect" }
+        if state.actionFailed { return "Open 小蜗 to continue" }
         switch state.status {
         case "ended": return "Finished"
         case "paused": return "Paused"
@@ -310,7 +310,7 @@ private struct CaptureStatus: View {
         case "recording": return "Recording"
         case "reconnecting": return "Reconnecting…"
         // The pendant's audio is not verified yet: no Listening claim, as in the app.
-        case "unverified": return "Omi pendant"
+        case "unverified": return "小蜗 pendant"
         // Recovery is exhausted; the unheard notice card names it, this covers a
         // frame before the manager swaps the card.
         case "noAudio": return "No audio from pendant"
@@ -319,7 +319,7 @@ private struct CaptureStatus: View {
     }
 
     private var source: LocalizedStringKey {
-        "Omi pendant"
+        "小蜗 pendant"
     }
 
     /// What is happening to the audio right now; nil falls back to the source.
@@ -425,7 +425,7 @@ private struct CaptureClockText: View {
     }
 }
 
-/// The Omi pendant, as the app shows it: its photo with the light on while audio is captured
+/// The 小蜗 pendant, as the app shows it: its photo with the light on while audio is captured
 /// (a soft blue glow behind it), and its lights-off photo otherwise.
 @available(iOS 16.1, *)
 struct CapturePendant: View {
@@ -744,12 +744,12 @@ private struct CaptureNoticeTitle: View {
     let notice: CaptureNotice
 
     private var title: LocalizedStringKey {
-        if snapshot.isStale { return "Open Omi to reconnect" }
-        if snapshot.state.actionFailed { return "Open Omi to continue" }
+        if snapshot.isStale { return "Open 小蜗 to reconnect" }
+        if snapshot.state.actionFailed { return "Open 小蜗 to continue" }
         switch notice {
         case .muted: return "Paused"
         case .unheard: return "No audio from pendant"
-        case .battery: return "Omi pendant"
+        case .battery: return "小蜗 pendant"
         }
     }
 

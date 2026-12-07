@@ -160,7 +160,7 @@ void main() {
     expect(tester.getCenter(visibility).dy, moreOrLessEquals(tester.getCenter(transcript).dy, epsilon: 1));
     expect(tester.getCenter(visibility).dx, greaterThan(tester.getCenter(transcript).dx));
 
-    // Ask Omi left the top bar for the bottom bar; the summary template moved into the ⋯ menu.
+    // Ask 小蜗 left the top bar for the bottom bar; the summary template moved into the ⋯ menu.
     expect(find.byKey(const Key('conversation_ask_omi')), findsNothing);
     expect(find.byKey(const ValueKey('detail_ask_omi')), findsOneWidget);
     await tester.tap(find.byKey(const Key('conversation_more')));

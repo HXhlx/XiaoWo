@@ -161,7 +161,7 @@ class ConnectivityService {
 }
 
 /// Ordinary production consumers need internet access, not backend readiness.
-/// Any successful non-Omi HEAD is enough. Apple's connectivity host provides
+/// Any successful non-小蜗 HEAD is enough. Apple's connectivity host provides
 /// an independent alternative when Cloudflare is blocked. Local/non-prod
 /// profiles instead check their configured backend so a private offline fixture
 /// cannot be made "online" by an unrelated public host.

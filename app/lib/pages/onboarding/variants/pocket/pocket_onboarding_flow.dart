@@ -25,10 +25,10 @@ import 'package:omi/utils/platform/platform_manager.dart';
 /// The native first-run onboarding flow. After the sign-up
 /// paywall (and its 30-day upsell, both owned by the wrapper, which may offer them after pairing
 /// instead through [afterPairing]): one screen per permission, language
-/// (before pairing, so the first conversation is transcribed in it), pairing, "Omi is already
+/// (before pairing, so the first conversation is transcribed in it), pairing, "小蜗 is already
 /// listening" (the reader's first real conversation and their voice profile), the device walkthrough
-/// when an Omi CV1 connected, and how did you find us. The name comes first, and only when sign-in
-/// did not provide one, so every later step (Omi's spoken greeting included) already uses it. The
+/// when a 小蜗 CV1 connected, and how did you find us. The name comes first, and only when sign-in
+/// did not provide one, so every later step (小蜗's spoken greeting included) already uses it. The
 /// wrapper still owns completion through [onComplete].
 class PocketOnboardingFlow extends StatefulWidget {
   const PocketOnboardingFlow({
@@ -72,7 +72,7 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   late int _index;
   bool _finishing = false;
 
-  /// An Omi connected during pairing (this run); the first-memory step listens through it.
+  /// A 小蜗 connected during pairing (this run); the first-memory step listens through it.
   bool _deviceConnected = false;
 
   /// v3: the name moved from last to first. v2: permissions split, language before pairing, first
@@ -255,7 +255,7 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
           onDone: _leaveFirstMemory,
         );
       case kFoundOmiPage:
-        return FoundOmiWidget(goNext: () => _step('Found Omi', _kDone));
+        return FoundOmiWidget(goNext: () => _step('Found 小蜗', _kDone));
       default:
         return NameWidget(goNext: () => _step('Name', kNotificationsPage));
     }

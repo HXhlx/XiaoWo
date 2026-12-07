@@ -135,7 +135,7 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('Omi pairing shows one live status and skips the stale percentage', (tester) async {
+  testWidgets('小蜗 pairing shows one live status and skips the stale percentage', (tester) async {
     final device = BtDevice(id: 'omi-first-charge', name: 'Omi', type: DeviceType.omi, rssi: -50);
     final live = DiscoveryDeviceProvider(device: device, connected: true, battery: 3);
     addTearDown(live.dispose);
@@ -198,7 +198,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('OmiGlass advertised as Omi keeps its battery level after pairing', (tester) async {
+  testWidgets('OmiGlass advertised as 小蜗 keeps its battery level after pairing', (tester) async {
     final device = BtDevice(id: 'glass-discovery', name: 'OmiGlass', type: DeviceType.omi, rssi: -50);
     final live = DiscoveryDeviceProvider(device: device, connected: true, battery: 72);
     addTearDown(live.dispose);
@@ -250,7 +250,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('real empty-scan timer retains No Omi Found and never shows or emits a connection failure',
+  testWidgets('real empty-scan timer retains No 小蜗 Found and never shows or emits a connection failure',
       (tester) async {
     await pumpConnect(tester);
     expect(provider.enableInstructions, isFalse);
@@ -419,7 +419,7 @@ void main() {
   });
 
   test('advertising saved devices clear reachability, but stale-bond recovery is retained', () async {
-    final saved = BtDevice(id: 'saved-omi', name: 'Saved Omi', type: DeviceType.omi, rssi: -50);
+    final saved = BtDevice(id: 'saved-omi', name: 'Saved 小蜗', type: DeviceType.omi, rssi: -50);
     await SharedPreferencesUtil().btDeviceSet(saved);
     provider.pairingFailureReason = Reason.notFoundOrDropped;
     provider.onDevices([]);

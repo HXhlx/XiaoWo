@@ -14,7 +14,7 @@ Returning users with missing permissions use the permissions interstitial.
 
 ## Testing mobile voice enrollment
 
-Onboarding, Home's "Teach Omi your voice" card and Settings > Voice Profile
+Onboarding, Home's "Teach 小蜗 your voice" card and Settings > Voice Profile
 share one screen (`TeachVoiceView`): free talk with a live transcript; the talk
 becomes a conversation and its audio the voice sample. Run the regressions from
 `app/`:

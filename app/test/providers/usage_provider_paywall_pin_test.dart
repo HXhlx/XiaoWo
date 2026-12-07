@@ -101,9 +101,9 @@ void main() {
     });
   }
 
-  test('a paid plan releases the paywall on-device pin back to Omi', () async {
+  test('a paid plan releases the paywall on-device pin back to 小蜗', () async {
     final pinned = await _switchToFreeFromPaywall();
-    expect(pinned.sendRawAudioToOmi, isFalse, reason: 'the pin is what keeps audio from Omi');
+    expect(pinned.sendRawAudioToOmi, isFalse, reason: 'the pin is what keeps audio from 小蜗');
 
     final after = await _fetch(PlanType.unlimited);
 
@@ -209,7 +209,7 @@ void main() {
     expect(released, 1);
   });
 
-  test('sign-out releases the phone choice so the next account starts on Omi', () async {
+  test('sign-out releases the phone choice so the next account starts on 小蜗', () async {
     await _switchToFreeFromPaywall();
     SharedPreferencesUtil().phoneModelOnWifiPending = 'pin';
     final provider = UsageProvider(subscriptionRequest: () async => null);

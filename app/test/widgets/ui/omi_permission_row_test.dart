@@ -51,7 +51,7 @@ void main() {
       _app(
         OmiPermissionRow(
           title: 'Notifications',
-          reason: 'So Omi can remind you.',
+          reason: 'So 小蜗 can remind you.',
           status: OmiPermissionStatus.askable,
           onAllow: () => allowed++,
         ),
@@ -69,7 +69,7 @@ void main() {
         OmiPermissionRow(
           leading: const FaIcon(FontAwesomeIcons.solidBell),
           title: 'Notifications',
-          reason: 'So Omi can remind you.',
+          reason: 'So 小蜗 can remind you.',
           status: OmiPermissionStatus.askable,
           onAllow: () {},
         ),
@@ -84,7 +84,7 @@ void main() {
       _app(
         OmiPermissionRow(
           title: 'Notifications',
-          reason: 'So Omi can remind you.',
+          reason: 'So 小蜗 can remind you.',
           status: OmiPermissionStatus.granted,
           onAllow: () => fail('must not prompt'),
         ),
@@ -100,7 +100,7 @@ void main() {
       _app(
         OmiPermissionRow(
           title: 'Location',
-          reason: 'So Omi can note where.',
+          reason: 'So 小蜗 can note where.',
           status: OmiPermissionStatus.blocked,
           onAllow: () => fail('must not prompt'),
           onOpenSettings: () => opened++,
@@ -134,7 +134,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    const reason = 'So Omi can send you conversation summaries, task reminders and replies from your apps.';
+    const reason = 'So 小蜗 can send you conversation summaries, task reminders and replies from your apps.';
     await tester.pumpWidget(
       _app(
         Padding(

@@ -143,7 +143,7 @@ void main() {
 
       // The screen stays up while the rest of startup runs. It must now say so.
       expect(find.textContaining("Can't reach"), findsNothing);
-      expect(find.text('Starting Omi'), findsWidgets);
+      expect(find.text('Starting 小蜗'), findsWidgets);
       expect(find.text('Connected to the local dev stack at 192.168.1.20:8000.'), findsOneWidget);
       expect(find.byKey(const Key('local_dev_reachability_retry')), findsNothing);
       expect(find.byKey(const Key('local_dev_reachability_continue')), findsNothing);

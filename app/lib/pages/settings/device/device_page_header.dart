@@ -189,7 +189,7 @@ class DeviceStreamingMetrics extends StatelessWidget {
   }
 }
 
-/// The device's own name, or "Omi" while none is cached (BtDevice reports a missing name as the
+/// The device's own name, or "小蜗" while none is cached (BtDevice reports a missing name as the
 /// English word 'Unknown').
 String _displayName(String? name, String fallback) =>
     name == null || name.trim().isEmpty || name == 'Unknown' ? fallback : name;

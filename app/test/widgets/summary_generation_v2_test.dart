@@ -63,7 +63,7 @@ void main() {
   });
 
   group('empty state', () {
-    testWidgets('summarizes with Omi directly, without opening the sheet', (tester) async {
+    testWidgets('summarizes with 小蜗 directly, without opening the sheet', (tester) async {
       final reprocess = _Reprocess()..gate = Completer();
       final provider = summaryProvider(summaryConversation(), reprocess: reprocess.call);
       addTearDown(provider.dispose);
@@ -83,7 +83,7 @@ void main() {
       await tester.tap(find.text(l10n.summaryWithOmi));
       await tester.pump();
       expect(reprocess.appIds, [null]);
-      expect(reprocess.forcedOmi, [true], reason: 'a server preferred template must not run in place of Omi');
+      expect(reprocess.forcedOmi, [true], reason: 'a server preferred template must not run in place of 小蜗');
       expect(find.text(l10n.summarySheetTitle), findsNothing);
       // One progress surface, in the tab.
       expect(find.text(l10n.summarySummarizingWith(l10n.omiAppName)), findsOneWidget);
@@ -184,7 +184,7 @@ void main() {
       expect(find.byKey(const Key('dismissible_omi-default-summary')), findsOneWidget);
     });
 
-    testWidgets('Omi is there before any template request answers, over two visible skeleton rows', (tester) async {
+    testWidgets('小蜗 is there before any template request answers, over two visible skeleton rows', (tester) async {
       final fetches = SummaryTemplateFetches();
       final provider = summaryProvider(summaryConversation(), fetches: fetches);
       addTearDown(provider.dispose);
@@ -208,7 +208,7 @@ void main() {
       expect(color, isNot(OmiColors.surface1), reason: 'skeletons must not vanish into the sheet surface');
     });
 
-    testWidgets('a failed read says so, keeps Omi usable and retries', (tester) async {
+    testWidgets('a failed read says so, keeps 小蜗 usable and retries', (tester) async {
       final fetches = SummaryTemplateFetches();
       final provider = summaryProvider(summaryConversation(), fetches: fetches);
       addTearDown(provider.dispose);
@@ -247,7 +247,7 @@ void main() {
       expect(find.byKey(const Key('summary_template_skeleton')), findsNothing);
     });
 
-    testWidgets('Omi is selected first and Summarize runs it with no app id', (tester) async {
+    testWidgets('小蜗 is selected first and Summarize runs it with no app id', (tester) async {
       final fetches = SummaryTemplateFetches();
       final reprocess = _Reprocess()..gate = Completer();
       final provider = summaryProvider(summaryConversation(), fetches: fetches, reprocess: reprocess.call);
@@ -334,7 +334,7 @@ void main() {
     testWidgets('chips list every summary and switch between them', (tester) async {
       final provider = summaryProvider(
         summaryConversation(
-          overview: 'Omi overview of the drive.',
+          overview: '小蜗 overview of the drive.',
           appResults: [AppResponse('Essay about the drive.', appId: 'pg')],
         ),
         catalog: [summaryApp('pg', 'Paul Graham')],
@@ -348,7 +348,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('summary_source_omi')));
       await tester.pump();
-      expect(find.textContaining('Omi overview of the drive.'), findsOneWidget);
+      expect(find.textContaining('小蜗 overview of the drive.'), findsOneWidget);
       expect(find.textContaining('Essay about the drive.'), findsNothing);
     });
   });
@@ -368,7 +368,7 @@ void main() {
       return provider;
     }
 
-    testWidgets('template failed offers Try Again and Omi instead', (tester) async {
+    testWidgets('template failed offers Try Again and 小蜗 instead', (tester) async {
       final provider = await fail(tester, const ReprocessFailed(statusCode: 502), appId: 'pg');
       final l10n = summaryL10n(tester);
       expect(find.text(l10n.summaryTemplateFailedTitle('Paul Graham')), findsOneWidget);
@@ -376,7 +376,7 @@ void main() {
       expect(find.text(l10n.tryAgain), findsOneWidget);
       await tester.tap(find.text(l10n.summaryWithOmiInstead));
       await tester.pump();
-      // The fake fails again; what matters is that the retry asked Omi, not the template.
+      // The fake fails again; what matters is that the retry asked 小蜗, not the template.
       expect(provider.summaryFailure!.appId, isNull);
       expect(provider.summaryFailure!.kind, SummaryFailureKind.generic);
     });

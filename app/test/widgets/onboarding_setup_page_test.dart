@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/onboarding/setup_page.dart';
 
-// The "Setting up your Omi" page: the checklist ticks on a timer, the rating pre-prompt appears
+// The "Setting up your 小蜗" page: the checklist ticks on a timer, the rating pre-prompt appears
 // over it, both answers close it (only "Yes" asks the store for a review), and the page advances
 // itself once the ticks are done, the pending setup settled and the prompt answered.
 //
@@ -46,8 +46,8 @@ void main() {
     )));
     await tester.pump();
     expect(find.byKey(const Key('onboarding_setup_page')), findsOneWidget);
-    expect(find.text('Setting up your Omi'), findsOneWidget);
-    expect(find.text('Give Omi a moment to personalize'), findsOneWidget);
+    expect(find.text('Setting up your 小蜗'), findsOneWidget);
+    expect(find.text('Give 小蜗 a moment to personalize'), findsOneWidget);
     for (var i = 0; i < OnboardingSetupPage.stepCount; i++) {
       expect(find.byKey(Key('onboarding_setup_step_$i')), findsOneWidget);
     }
@@ -117,7 +117,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100)); // t = 1200: prompt
     await tester.pump(_transition);
     expect(find.byType(CupertinoAlertDialog), findsOneWidget, reason: 'native-style alert on iOS');
-    expect(find.text('Are you enjoying Omi?'), findsOneWidget);
+    expect(find.text('Are you enjoying 小蜗?'), findsOneWidget);
     expect(find.text('Yes'), findsOneWidget);
     expect(find.text('No'), findsOneWidget);
     expect(find.text('Rating us 5 stars really helps us out ❤️'), findsNothing);

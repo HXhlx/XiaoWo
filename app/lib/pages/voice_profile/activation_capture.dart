@@ -31,7 +31,7 @@ import 'package:omi/utils/audio/wav_bytes.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
-/// What the first-run dictation became: the conversation Omi wrote from it, or (when Omi could not
+/// What the first-run dictation became: the conversation 小蜗 wrote from it, or (when 小蜗 could not
 /// make one in time, or judged it not worth keeping) just the words the reader said.
 @immutable
 class ActivationResult {
@@ -50,10 +50,10 @@ class ActivationResult {
   final String overview;
   final List<String> tasks;
 
-  /// Omi had not finished its notes when the reader was moved on; they land on Home later.
+  /// 小蜗 had not finished its notes when the reader was moved on; they land on Home later.
   final bool notesPending;
 
-  /// Omi wrote notes from it; otherwise only [transcript] is shown.
+  /// 小蜗 wrote notes from it; otherwise only [transcript] is shown.
   bool get hasNotes => title.isNotEmpty || overview.isNotEmpty;
 }
 
@@ -61,7 +61,7 @@ class ActivationResult {
 enum ActivationStart {
   listening,
 
-  /// The reader's Omi is not streaming and the phone microphone is not allowed yet: ask for it first.
+  /// The reader's 小蜗 is not streaming and the phone microphone is not allowed yet: ask for it first.
   needsMicrophone,
   failed,
 
@@ -70,14 +70,14 @@ enum ActivationStart {
   busy,
 }
 
-/// The recording behind first run's "Omi is already listening" step and the voice profile page
+/// The recording behind first run's "小蜗 is already listening" step and the voice profile page
 /// (`TeachVoiceView`).
 ///
 /// Uses the app's own capture pipeline, so the dictation becomes a real conversation that is first
-/// on Home: through the reader's Omi when it is already streaming, otherwise through the phone
+/// on Home: through the reader's 小蜗 when it is already streaming, otherwise through the phone
 /// microphone. Replaceable in tests.
 abstract class ActivationCapture {
-  /// Whether the words come from the reader's Omi (true) or the phone microphone.
+  /// Whether the words come from the reader's 小蜗 (true) or the phone microphone.
   bool get usesDevice;
 
   /// What has been heard since [start], updated live, for display: the server's words and, where
@@ -88,14 +88,14 @@ abstract class ActivationCapture {
   /// what its transcript is; the phone's words in [liveText] are display only.
   ValueListenable<String> get heardText;
 
-  /// How loud the audio coming in is, 0–1, updated live: Omi visibly hears the person before any
+  /// How loud the audio coming in is, 0–1, updated live: 小蜗 visibly hears the person before any
   /// words come back.
   ValueListenable<double> get level;
 
   /// Starts listening.
   Future<ActivationStart> start();
 
-  /// Stops listening and waits (up to [timeout]) for Omi's notes.
+  /// Stops listening and waits (up to [timeout]) for 小蜗's notes.
   Future<ActivationResult> finish({Duration timeout});
 
   /// Stops listening without making notes.
@@ -111,7 +111,7 @@ abstract class VoiceSampleProgress {
 /// A capture that can end the recording that made [ActivationCapture.start] return
 /// [ActivationStart.busy], so the voice page can listen after it ("End Conversation and Teach").
 abstract class EndsRecordingInProgress {
-  /// Whether the running recording is one this page can end (an Omi conversation). A phone or
+  /// Whether the running recording is one this page can end (a 小蜗 conversation). A phone or
   /// system-audio recording keeps its own controls.
   bool get canEndRecordingInProgress;
 
@@ -148,11 +148,11 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
 
   /// The account's open conversation when this phone captures it (the End button's own check), or
   /// null. The capture's in-progress snapshot is account-wide, so a conversation another device
-  /// feeds can make the page busy while an Omi streams through this phone.
+  /// feeds can make the page busy while a 小蜗 streams through this phone.
   final String? Function() _ownedLiveId;
 
   /// Whether the reader already has a recording running that the voice page must leave alone. An
-  /// Omi conversation counts once it has words or photos: starting would close it early. The voice page cannot pause either and resume it
+  /// 小蜗 conversation counts once it has words or photos: starting would close it early. The voice page cannot pause either and resume it
   /// afterwards, because the dictation runs through the same capture session and would land in that
   /// recording's conversation, so it does not start at all.
   @visibleForTesting
@@ -173,7 +173,7 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
     return capture.segments.isNotEmpty || capture.photos.isNotEmpty || capture.liveTranscriptStartedAt != null;
   }
 
-  /// The reader connected an Omi: wait for it to stream rather than taking over with the phone.
+  /// The reader connected a 小蜗: wait for it to stream rather than taking over with the phone.
   final bool expectDevice;
 
   /// Opened from Home or Settings rather than first run. The sample replaces any existing voice
@@ -221,9 +221,9 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
   /// When the dictation began, to tell its conversation from the audio before it.
   DateTime? _listeningSince;
 
-  /// The dictation's own audio, kept to enroll the reader's voice (without it Omi cannot tell the
+  /// The dictation's own audio, kept to enroll the reader's voice (without it 小蜗 cannot tell the
   /// reader apart from the people they talk to). From the phone
-  /// microphone, or decoded from the Omi's packets, so the profile is learned on the microphone
+  /// microphone, or decoded from the 小蜗's packets, so the profile is learned on the microphone
   /// that will later hear the reader.
   final BytesBuilder _voice = BytesBuilder(copy: false);
 
@@ -245,7 +245,7 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
   static const _speechLevel = 0.06;
   double _voicedSeconds = 0;
 
-  /// Decodes the Omi's opus packets for the voice sample; made on the first packet.
+  /// Decodes the 小蜗's opus packets for the voice sample; made on the first packet.
   SimpleOpusDecoder? _opus;
 
   @override
@@ -262,7 +262,7 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
     }
   }
 
-  /// The PCM inside one Omi packet: the three-byte transport header comes off, then opus is decoded
+  /// The PCM inside one 小蜗 packet: the three-byte transport header comes off, then opus is decoded
   /// (pcm16 pendants send it raw). Null for codecs the server's voice profile cannot take.
   List<int>? _pendantPcm(List<int> packet) {
     if (packet.length <= 3) return null;
@@ -374,17 +374,17 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
       _suspendedBatch = true;
       _handedBack = false;
       await _capture.suspendBatchModeForOnboarding();
-      // Every await below can let a recording start (an Omi connecting mid-conversation, a phone
+      // Every await below can let a recording start (a 小蜗 connecting mid-conversation, a phone
       // recording from a quick action): the standalone page checks again after each one.
       if (_busy) return _yield();
-      // A just-connected Omi can take a moment to start streaming.
+      // A just-connected 小蜗 can take a moment to start streaming.
       for (var waited = 0; expectDevice && !_isDeviceRecording && waited < 5000; waited += 250) {
         await Future<void>.delayed(const Duration(milliseconds: 250));
         if (_cancelled) return ActivationStart.failed;
         if (_busy) return _yield();
       }
       if (_cancelled) return ActivationStart.failed;
-      // Last check, with no await between it and taking the Omi or the microphone.
+      // Last check, with no await between it and taking the 小蜗 or the microphone.
       if (_busy) return _yield();
       _device = _isDeviceRecording;
       if (_device) {
@@ -395,12 +395,12 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
           final pcm = _pendantPcm(packet);
           if (pcm != null) _keepVoice(pcm);
         };
-        // First run: the Omi has been listening since it connected (unboxing, the screens before
+        // First run: the 小蜗 has been listening since it connected (unboxing, the screens before
         // this one). Close that first, so the dictation is a conversation of its own. A standalone
         // page never closes a conversation here: one with words in it made [_busy] true above.
         if (!standalone && _capture.segments.isNotEmpty) await _capture.forceProcessingCurrentConversation();
       } else {
-        // Conversations are captured only by a wearable (SCA-4440): with no Omi streaming there is
+        // Conversations are captured only by a wearable (SCA-4440): with no 小蜗 streaming there is
         // nothing to listen through.
         _handBack();
         return ActivationStart.failed;
@@ -428,7 +428,7 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
   @visibleForTesting
   static Duration endTimeout = const Duration(seconds: 10);
 
-  /// Only an Omi streaming through this phone into the account's open conversation, verified the way
+  /// Only a 小蜗 streaming through this phone into the account's open conversation, verified the way
   /// End verifies it: a server-side conversation may belong to another device, and a paused one
   /// stays the reader's to resume or end.
   @override

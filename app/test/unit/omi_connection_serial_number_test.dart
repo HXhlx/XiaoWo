@@ -109,7 +109,7 @@ void main() {
       expect(device.serialNumber, isNull);
     });
 
-    test('a non-CV1 serial from another Omi-protocol device is ignored', () async {
+    test('a non-CV1 serial from another 小蜗-protocol device is ignored', () async {
       final device = await _resolve(_DisTransport(_cv1Reads(serial: 'SN-0001')));
 
       expect(device.serialNumber, isNull);

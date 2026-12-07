@@ -127,7 +127,7 @@ void main() {
               'type': 'goalLink',
               'id': 'block-goal',
               'goalId': 'goal-1',
-              'summary': 'Make Omi Great Again',
+              'summary': 'Make 小蜗 Great Again',
             },
             {'type': 'taskCard', 'id': 'block-task-1', 'taskId': 'task-1'},
             {'type': 'taskCard', 'id': 'block-task-2', 'taskId': 'task-2'},
@@ -136,7 +136,7 @@ void main() {
         ),
       );
 
-      expect(message.text, 'Goal - Make Omi Great Again\nTask\nTask\nTask');
+      expect(message.text, 'Goal - Make 小蜗 Great Again\nTask\nTask\nTask');
       // The body is nothing but the synthesized fallback, so the interactive
       // components replace it instead of repeating it.
       expect(message.textIsStructuredFallback, isTrue);
@@ -149,9 +149,9 @@ void main() {
   test('keeps stored one-line goal/task fallback dumps renderable', () {
     final message = ServerMessage.fromJson(
       messageJson(
-        text: 'Goal - Make Omi Great Again Task Task Task',
+        text: 'Goal - Make 小蜗 Great Again Task Task Task',
         contentBlocks: [
-          {'type': 'goalLink', 'id': 'block-goal', 'goalId': 'goal-1', 'summary': 'Make Omi Great Again'},
+          {'type': 'goalLink', 'id': 'block-goal', 'goalId': 'goal-1', 'summary': 'Make 小蜗 Great Again'},
           {'type': 'taskCard', 'id': 'block-task-1', 'taskId': 'task-1'},
           {'type': 'taskCard', 'id': 'block-task-2', 'taskId': 'task-2'},
           {'type': 'taskCard', 'id': 'block-task-3', 'taskId': 'task-3'},
@@ -205,7 +205,7 @@ void main() {
         text: 'I started tracking this.',
         contentBlocks: [
           {'type': 'text', 'id': 'block-text', 'text': 'I started tracking this.'},
-          {'type': 'goalLink', 'id': 'block-goal', 'goalId': 'goal-1', 'summary': 'Make Omi Great Again'},
+          {'type': 'goalLink', 'id': 'block-goal', 'goalId': 'goal-1', 'summary': 'Make 小蜗 Great Again'},
         ],
       ),
     );
@@ -213,7 +213,7 @@ void main() {
       messageJson(
         text: 'Here is a real reply about the weather.',
         contentBlocks: [
-          {'type': 'goalLink', 'id': 'block-goal', 'goalId': 'goal-1', 'summary': 'Make Omi Great Again'},
+          {'type': 'goalLink', 'id': 'block-goal', 'goalId': 'goal-1', 'summary': 'Make 小蜗 Great Again'},
         ],
       ),
     );

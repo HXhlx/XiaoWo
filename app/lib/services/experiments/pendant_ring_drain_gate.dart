@@ -3,7 +3,7 @@ import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/services/auth_service.dart';
 
 /// Default-on remote switch for independent pendant ring scheduling.
-/// Mobile resolves registry flags through Omi's authenticated flag store.
+/// Mobile resolves registry flags through 小蜗's authenticated flag store.
 abstract final class PendantRingDrainGate {
   static const enabledFlag = 'mobile-pendant-independent-ring-drain';
 

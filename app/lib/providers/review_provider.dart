@@ -36,7 +36,7 @@ enum ReviewAvailability { unknown, on, off }
 /// another device) stays gone and is reported differently from a send failure.
 enum OpenLoopAnswerStatus { saved, conflict, failed }
 
-/// The few questions Omi needs the user to answer, shared by the Home entry card, the Review page,
+/// The few questions 小蜗 needs the user to answer, shared by the Home entry card, the Review page,
 /// and the same cards shown in context (a transcript, a person page).
 ///
 /// Answers leave the list at once; a failed send puts the item back and reports false so the

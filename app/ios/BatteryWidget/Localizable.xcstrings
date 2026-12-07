@@ -1501,302 +1501,302 @@
         }
       }
     },
-    "Open Omi to continue" : {
+    "Open 小蜗 to continue" : {
       "comment" : "Home Screen widgets: shown until the app has published (never opened since installing, or signed out)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح Omi للمتابعة"
+            "value" : "افتح 小蜗 للمتابعة"
           }
         },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Адкрыйце Omi, каб працягнуць"
+            "value" : "Адкрыйце 小蜗, каб працягнуць"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете Omi, за да продължите"
+            "value" : "Отворете 小蜗, за да продължите"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "চালিয়ে যেতে Omi খুলুন"
+            "value" : "চালিয়ে যেতে 小蜗 খুলুন"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorite Omi da nastavite"
+            "value" : "Otvorite 小蜗 da nastavite"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obre Omi per continuar"
+            "value" : "Obre 小蜗 per continuar"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřete Omi a pokračujte"
+            "value" : "Otevřete 小蜗 a pokračujte"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn Omi for at fortsætte"
+            "value" : "Åbn 小蜗 for at fortsætte"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Omi, um fortzufahren"
+            "value" : "Öffne 小蜗, um fortzufahren"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ανοίξτε το Omi για να συνεχίσετε"
+            "value" : "Ανοίξτε το 小蜗 για να συνεχίσετε"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Omi to continue"
+            "value" : "Open 小蜗 to continue"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Omi para continuar"
+            "value" : "Abre 小蜗 para continuar"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jätkamiseks ava Omi"
+            "value" : "Jätkamiseks ava 小蜗"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "برای ادامه Omi را باز کنید"
+            "value" : "برای ادامه 小蜗 را باز کنید"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jatka avaamalla Omi"
+            "value" : "Jatka avaamalla 小蜗"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Omi pour continuer"
+            "value" : "Ouvrez 小蜗 pour continuer"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתחו את Omi כדי להמשיך"
+            "value" : "פתחו את 小蜗 כדי להמשיך"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जारी रखने के लिए Omi खोलें"
+            "value" : "जारी रखने के लिए 小蜗 खोलें"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorite Omi za nastavak"
+            "value" : "Otvorite 小蜗 za nastavak"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nyisd meg az Omit a folytatáshoz"
+            "value" : "Nyisd meg az 小蜗t a folytatáshoz"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Omi untuk melanjutkan"
+            "value" : "Buka 小蜗 untuk melanjutkan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Omi per continuare"
+            "value" : "Apri 小蜗 per continuare"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "続けるにはOmiを開いてください"
+            "value" : "続けるには小蜗を開いてください"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಮುಂದುವರಿಸಲು Omi ತೆರೆಯಿರಿ"
+            "value" : "ಮುಂದುವರಿಸಲು 小蜗 ತೆರೆಯಿರಿ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "계속하려면 Omi를 여세요"
+            "value" : "계속하려면 小蜗를 여세요"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atidarykite Omi, kad tęstumėte"
+            "value" : "Atidarykite 小蜗, kad tęstumėte"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atveriet Omi, lai turpinātu"
+            "value" : "Atveriet 小蜗, lai turpinātu"
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете го Omi за да продолжите"
+            "value" : "Отворете го 小蜗 за да продолжите"
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "पुढे जाण्यासाठी Omi उघडा"
+            "value" : "पुढे जाण्यासाठी 小蜗 उघडा"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Omi untuk meneruskan"
+            "value" : "Buka 小蜗 untuk meneruskan"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Omi om verder te gaan"
+            "value" : "Open 小蜗 om verder te gaan"
           }
         },
         "no" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Omi for å fortsette"
+            "value" : "Åpne 小蜗 for å fortsette"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz Omi, aby kontynuować"
+            "value" : "Otwórz 小蜗, aby kontynuować"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Omi para continuar"
+            "value" : "Abra o 小蜗 para continuar"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide Omi pentru a continua"
+            "value" : "Deschide 小蜗 pentru a continua"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Откройте Omi, чтобы продолжить"
+            "value" : "Откройте 小蜗, чтобы продолжить"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorte Omi a pokračujte"
+            "value" : "Otvorte 小蜗 a pokračujte"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odprite Omi za nadaljevanje"
+            "value" : "Odprite 小蜗 za nadaljevanje"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворите Omi да бисте наставили"
+            "value" : "Отворите 小蜗 да бисте наставили"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna Omi för att fortsätta"
+            "value" : "Öppna 小蜗 för att fortsätta"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "தொடர Omi-ஐத் திறக்கவும்"
+            "value" : "தொடர 小蜗-ஐத் திறக்கவும்"
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "కొనసాగించడానికి Omiని తెరవండి"
+            "value" : "కొనసాగించడానికి 小蜗ని తెరవండి"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิด Omi เพื่อดำเนินการต่อ"
+            "value" : "เปิด 小蜗 เพื่อดำเนินการต่อ"
           }
         },
         "tl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buksan ang Omi para magpatuloy"
+            "value" : "Buksan ang 小蜗 para magpatuloy"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Devam etmek için Omi’yi açın"
+            "value" : "Devam etmek için 小蜗’yi açın"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрийте Omi, щоб продовжити"
+            "value" : "Відкрийте 小蜗, щоб продовжити"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جاری رکھنے کے لیے Omi کھولیں"
+            "value" : "جاری رکھنے کے لیے 小蜗 کھولیں"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở Omi để tiếp tục"
+            "value" : "Mở 小蜗 để tiếp tục"
           }
         },
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 Omi 以继续"
+            "value" : "打开 小蜗 以继续"
           }
         }
       }
@@ -7200,1202 +7200,1202 @@
         }
       }
     },
-    "Omi pendant" : {
+    "小蜗 pendant" : {
       "extractionState" : "manual",
       "comment" : "Capture Live Activity",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi pendant"
+            "value" : "小蜗 pendant"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قلادة Omi"
+            "value" : "قلادة 小蜗"
           }
         },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кулон Omi"
+            "value" : "Кулон 小蜗"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Висулка Omi"
+            "value" : "Висулка 小蜗"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi পেনড্যান্ট"
+            "value" : "小蜗 পেনড্যান্ট"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi privjesak"
+            "value" : "小蜗 privjesak"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Penjoll Omi"
+            "value" : "Penjoll 小蜗"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přívěsek Omi"
+            "value" : "Přívěsek 小蜗"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi-vedhæng"
+            "value" : "小蜗-vedhæng"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi-Anhänger"
+            "value" : "小蜗-Anhänger"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μενταγιόν Omi"
+            "value" : "Μενταγιόν 小蜗"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colgante Omi"
+            "value" : "Colgante 小蜗"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi ripats"
+            "value" : "小蜗 ripats"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "آویز Omi"
+            "value" : "آویز 小蜗"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi-riipus"
+            "value" : "小蜗-riipus"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pendentif Omi"
+            "value" : "Pendentif 小蜗"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תליון Omi"
+            "value" : "תליון 小蜗"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi पेंडेंट"
+            "value" : "小蜗 पेंडेंट"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi privjesak"
+            "value" : "小蜗 privjesak"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi medál"
+            "value" : "小蜗 medál"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Liontin Omi"
+            "value" : "Liontin 小蜗"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ciondolo Omi"
+            "value" : "Ciondolo 小蜗"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi ペンダント"
+            "value" : "小蜗 ペンダント"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi ಪೆಂಡೆಂಟ್"
+            "value" : "小蜗 ಪೆಂಡೆಂಟ್"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi 펜던트"
+            "value" : "小蜗 펜던트"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi pakabukas"
+            "value" : "小蜗 pakabukas"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi kulons"
+            "value" : "小蜗 kulons"
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приврзок Omi"
+            "value" : "Приврзок 小蜗"
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi पेंडंट"
+            "value" : "小蜗 पेंडंट"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loket Omi"
+            "value" : "Loket 小蜗"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi-hanger"
+            "value" : "小蜗-hanger"
           }
         },
         "no" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi-anheng"
+            "value" : "小蜗-anheng"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wisiorek Omi"
+            "value" : "Wisiorek 小蜗"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pingente Omi"
+            "value" : "Pingente 小蜗"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pandantiv Omi"
+            "value" : "Pandantiv 小蜗"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кулон Omi"
+            "value" : "Кулон 小蜗"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prívesok Omi"
+            "value" : "Prívesok 小蜗"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obesek Omi"
+            "value" : "Obesek 小蜗"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi привезак"
+            "value" : "小蜗 привезак"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi-hänge"
+            "value" : "小蜗-hänge"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi பதக்கம்"
+            "value" : "小蜗 பதக்கம்"
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi పెండెంట్"
+            "value" : "小蜗 పెండెంట్"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จี้ Omi"
+            "value" : "จี้ 小蜗"
           }
         },
         "tl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi pendant"
+            "value" : "小蜗 pendant"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi kolye"
+            "value" : "小蜗 kolye"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кулон Omi"
+            "value" : "Кулон 小蜗"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi پینڈنٹ"
+            "value" : "小蜗 پینڈنٹ"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mặt dây Omi"
+            "value" : "Mặt dây 小蜗"
           }
         },
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi 吊坠"
+            "value" : "小蜗 吊坠"
           }
         }
       }
     },
-    "Open Omi to reconnect" : {
+    "Open 小蜗 to reconnect" : {
       "extractionState" : "manual",
       "comment" : "Capture Live Activity",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Omi to reconnect"
+            "value" : "Open 小蜗 to reconnect"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح Omi لإعادة الاتصال"
+            "value" : "افتح 小蜗 لإعادة الاتصال"
           }
         },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Адкрыйце Omi, каб перападключыцца"
+            "value" : "Адкрыйце 小蜗, каб перападключыцца"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете Omi, за да се свържете отново"
+            "value" : "Отворете 小蜗, за да се свържете отново"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "আবার সংযোগ করতে Omi খুলুন"
+            "value" : "আবার সংযোগ করতে 小蜗 খুলুন"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorite Omi da se ponovo povežete"
+            "value" : "Otvorite 小蜗 da se ponovo povežete"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obre Omi per tornar a connectar"
+            "value" : "Obre 小蜗 per tornar a connectar"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřete Omi pro opětovné připojení"
+            "value" : "Otevřete 小蜗 pro opětovné připojení"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn Omi for at genoprette forbindelsen"
+            "value" : "Åbn 小蜗 for at genoprette forbindelsen"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi öffnen, um die Verbindung wiederherzustellen"
+            "value" : "小蜗 öffnen, um die Verbindung wiederherzustellen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ανοίξτε το Omi για επανασύνδεση"
+            "value" : "Ανοίξτε το 小蜗 για επανασύνδεση"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Omi para volver a conectar"
+            "value" : "Abre 小蜗 para volver a conectar"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uuesti ühendamiseks ava Omi"
+            "value" : "Uuesti ühendamiseks ava 小蜗"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "برای اتصال دوباره، Omi را باز کنید"
+            "value" : "برای اتصال دوباره، 小蜗 را باز کنید"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa Omi yhdistääksesi uudelleen"
+            "value" : "Avaa 小蜗 yhdistääksesi uudelleen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Omi pour vous reconnecter"
+            "value" : "Ouvrez 小蜗 pour vous reconnecter"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש לפתוח את Omi כדי להתחבר מחדש"
+            "value" : "יש לפתוח את 小蜗 כדי להתחבר מחדש"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फिर से कनेक्ट करने के लिए Omi खोलें"
+            "value" : "फिर से कनेक्ट करने के लिए 小蜗 खोलें"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorite Omi za ponovno povezivanje"
+            "value" : "Otvorite 小蜗 za ponovno povezivanje"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nyisd meg az Omit az újracsatlakozáshoz"
+            "value" : "Nyisd meg az 小蜗t az újracsatlakozáshoz"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Omi untuk menyambungkan ulang"
+            "value" : "Buka 小蜗 untuk menyambungkan ulang"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Omi per riconnetterti"
+            "value" : "Apri 小蜗 per riconnetterti"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "再接続するには Omi を開いてください"
+            "value" : "再接続するには 小蜗 を開いてください"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಮರುಸಂಪರ್ಕಿಸಲು Omi ತೆರೆಯಿರಿ"
+            "value" : "ಮರುಸಂಪರ್ಕಿಸಲು 小蜗 ತೆರೆಯಿರಿ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다시 연결하려면 Omi를 여세요"
+            "value" : "다시 연결하려면 小蜗를 여세요"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atidarykite Omi, kad vėl prisijungtumėte"
+            "value" : "Atidarykite 小蜗, kad vėl prisijungtumėte"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atveriet Omi, lai atkārtoti izveidotu savienojumu"
+            "value" : "Atveriet 小蜗, lai atkārtoti izveidotu savienojumu"
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете го Omi за повторно поврзување"
+            "value" : "Отворете го 小蜗 за повторно поврзување"
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "पुन्हा कनेक्ट करण्यासाठी Omi उघडा"
+            "value" : "पुन्हा कनेक्ट करण्यासाठी 小蜗 उघडा"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Omi untuk menyambung semula"
+            "value" : "Buka 小蜗 untuk menyambung semula"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Omi om opnieuw te verbinden"
+            "value" : "Open 小蜗 om opnieuw te verbinden"
           }
         },
         "no" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Omi for å koble til på nytt"
+            "value" : "Åpne 小蜗 for å koble til på nytt"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz Omi, aby połączyć ponownie"
+            "value" : "Otwórz 小蜗, aby połączyć ponownie"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Omi para reconectar"
+            "value" : "Abra o 小蜗 para reconectar"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide Omi pentru a te reconecta"
+            "value" : "Deschide 小蜗 pentru a te reconecta"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Откройте Omi, чтобы переподключиться"
+            "value" : "Откройте 小蜗, чтобы переподключиться"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorte Omi na opätovné pripojenie"
+            "value" : "Otvorte 小蜗 na opätovné pripojenie"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odprite Omi za ponovno povezavo"
+            "value" : "Odprite 小蜗 za ponovno povezavo"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворите Omi да бисте се поново повезали"
+            "value" : "Отворите 小蜗 да бисте се поново повезали"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna Omi för att ansluta igen"
+            "value" : "Öppna 小蜗 för att ansluta igen"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "மீண்டும் இணைக்க Omi-ஐத் திறக்கவும்"
+            "value" : "மீண்டும் இணைக்க 小蜗-ஐத் திறக்கவும்"
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "మళ్లీ కనెక్ట్ చేయడానికి Omiని తెరవండి"
+            "value" : "మళ్లీ కనెక్ట్ చేయడానికి 小蜗ని తెరవండి"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิด Omi เพื่อเชื่อมต่อใหม่"
+            "value" : "เปิด 小蜗 เพื่อเชื่อมต่อใหม่"
           }
         },
         "tl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buksan ang Omi para muling kumonekta"
+            "value" : "Buksan ang 小蜗 para muling kumonekta"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yeniden bağlanmak için Omi'yi açın"
+            "value" : "Yeniden bağlanmak için 小蜗'yi açın"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрийте Omi, щоб перепідключитися"
+            "value" : "Відкрийте 小蜗, щоб перепідключитися"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "دوبارہ جڑنے کے لیے Omi کھولیں"
+            "value" : "دوبارہ جڑنے کے لیے 小蜗 کھولیں"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở Omi để kết nối lại"
+            "value" : "Mở 小蜗 để kết nối lại"
           }
         },
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 Omi 以重新连接"
+            "value" : "打开 小蜗 以重新连接"
           }
         }
       }
     },
-    "Open Omi to control this recording" : {
+    "Open 小蜗 to control this recording" : {
       "extractionState" : "manual",
       "comment" : "Capture Live Activity",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Omi to control this recording"
+            "value" : "Open 小蜗 to control this recording"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح Omi للتحكم في هذا التسجيل"
+            "value" : "افتح 小蜗 للتحكم في هذا التسجيل"
           }
         },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Адкрыйце Omi, каб кіраваць гэтым запісам"
+            "value" : "Адкрыйце 小蜗, каб кіраваць гэтым запісам"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете Omi, за да управлявате този запис"
+            "value" : "Отворете 小蜗, за да управлявате този запис"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "এই রেকর্ডিং নিয়ন্ত্রণ করতে Omi খুলুন"
+            "value" : "এই রেকর্ডিং নিয়ন্ত্রণ করতে 小蜗 খুলুন"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorite Omi da upravljate ovim snimkom"
+            "value" : "Otvorite 小蜗 da upravljate ovim snimkom"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obre Omi per controlar aquesta gravació"
+            "value" : "Obre 小蜗 per controlar aquesta gravació"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřete Omi a ovládejte tento záznam"
+            "value" : "Otevřete 小蜗 a ovládejte tento záznam"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn Omi for at styre denne optagelse"
+            "value" : "Åbn 小蜗 for at styre denne optagelse"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi öffnen, um diese Aufnahme zu steuern"
+            "value" : "小蜗 öffnen, um diese Aufnahme zu steuern"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ανοίξτε το Omi για να ελέγξετε αυτή την εγγραφή"
+            "value" : "Ανοίξτε το 小蜗 για να ελέγξετε αυτή την εγγραφή"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Omi para controlar esta grabación"
+            "value" : "Abre 小蜗 para controlar esta grabación"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selle salvestuse juhtimiseks ava Omi"
+            "value" : "Selle salvestuse juhtimiseks ava 小蜗"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "برای کنترل این ضبط، Omi را باز کنید"
+            "value" : "برای کنترل این ضبط، 小蜗 را باز کنید"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa Omi hallitaksesi tätä tallennetta"
+            "value" : "Avaa 小蜗 hallitaksesi tätä tallennetta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Omi pour contrôler cet enregistrement"
+            "value" : "Ouvrez 小蜗 pour contrôler cet enregistrement"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש לפתוח את Omi כדי לשלוט בהקלטה הזו"
+            "value" : "יש לפתוח את 小蜗 כדי לשלוט בהקלטה הזו"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इस रिकॉर्डिंग को नियंत्रित करने के लिए Omi खोलें"
+            "value" : "इस रिकॉर्डिंग को नियंत्रित करने के लिए 小蜗 खोलें"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorite Omi za upravljanje ovom snimkom"
+            "value" : "Otvorite 小蜗 za upravljanje ovom snimkom"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nyisd meg az Omit a felvétel vezérléséhez"
+            "value" : "Nyisd meg az 小蜗t a felvétel vezérléséhez"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Omi untuk mengontrol rekaman ini"
+            "value" : "Buka 小蜗 untuk mengontrol rekaman ini"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Omi per controllare questa registrazione"
+            "value" : "Apri 小蜗 per controllare questa registrazione"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この録音を操作するには Omi を開いてください"
+            "value" : "この録音を操作するには 小蜗 を開いてください"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಈ ರೆಕಾರ್ಡಿಂಗ್ ನಿಯಂತ್ರಿಸಲು Omi ತೆರೆಯಿರಿ"
+            "value" : "ಈ ರೆಕಾರ್ಡಿಂಗ್ ನಿಯಂತ್ರಿಸಲು 小蜗 ತೆರೆಯಿರಿ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 녹음을 제어하려면 Omi를 여세요"
+            "value" : "이 녹음을 제어하려면 小蜗를 여세요"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atidarykite Omi, kad valdytumėte šį įrašą"
+            "value" : "Atidarykite 小蜗, kad valdytumėte šį įrašą"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atveriet Omi, lai pārvaldītu šo ierakstu"
+            "value" : "Atveriet 小蜗, lai pārvaldītu šo ierakstu"
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете го Omi за да ја контролирате оваа снимка"
+            "value" : "Отворете го 小蜗 за да ја контролирате оваа снимка"
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "हे रेकॉर्डिंग नियंत्रित करण्यासाठी Omi उघडा"
+            "value" : "हे रेकॉर्डिंग नियंत्रित करण्यासाठी 小蜗 उघडा"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Omi untuk mengawal rakaman ini"
+            "value" : "Buka 小蜗 untuk mengawal rakaman ini"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Omi om deze opname te bedienen"
+            "value" : "Open 小蜗 om deze opname te bedienen"
           }
         },
         "no" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Omi for å styre dette opptaket"
+            "value" : "Åpne 小蜗 for å styre dette opptaket"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz Omi, aby sterować tym nagraniem"
+            "value" : "Otwórz 小蜗, aby sterować tym nagraniem"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Omi para controlar esta gravação"
+            "value" : "Abra o 小蜗 para controlar esta gravação"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide Omi pentru a controla această înregistrare"
+            "value" : "Deschide 小蜗 pentru a controla această înregistrare"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Откройте Omi, чтобы управлять этой записью"
+            "value" : "Откройте 小蜗, чтобы управлять этой записью"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorte Omi a ovládajte tento záznam"
+            "value" : "Otvorte 小蜗 a ovládajte tento záznam"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odprite Omi za upravljanje tega posnetka"
+            "value" : "Odprite 小蜗 za upravljanje tega posnetka"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворите Omi да бисте управљали овим снимком"
+            "value" : "Отворите 小蜗 да бисте управљали овим снимком"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna Omi för att styra den här inspelningen"
+            "value" : "Öppna 小蜗 för att styra den här inspelningen"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "இந்தப் பதிவைக் கட்டுப்படுத்த Omi-ஐத் திறக்கவும்"
+            "value" : "இந்தப் பதிவைக் கட்டுப்படுத்த 小蜗-ஐத் திறக்கவும்"
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ఈ రికార్డింగ్‌ను నియంత్రించడానికి Omiని తెరవండి"
+            "value" : "ఈ రికార్డింగ్‌ను నియంత్రించడానికి 小蜗ని తెరవండి"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิด Omi เพื่อควบคุมการบันทึกนี้"
+            "value" : "เปิด 小蜗 เพื่อควบคุมการบันทึกนี้"
           }
         },
         "tl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buksan ang Omi para kontrolin ang recording na ito"
+            "value" : "Buksan ang 小蜗 para kontrolin ang recording na ito"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu kaydı kontrol etmek için Omi'yi açın"
+            "value" : "Bu kaydı kontrol etmek için 小蜗'yi açın"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрийте Omi, щоб керувати цим записом"
+            "value" : "Відкрийте 小蜗, щоб керувати цим записом"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اس ریکارڈنگ کو کنٹرول کرنے کے لیے Omi کھولیں"
+            "value" : "اس ریکارڈنگ کو کنٹرول کرنے کے لیے 小蜗 کھولیں"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở Omi để điều khiển bản ghi âm này"
+            "value" : "Mở 小蜗 để điều khiển bản ghi âm này"
           }
         },
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 Omi 以控制此录音"
+            "value" : "打开 小蜗 以控制此录音"
           }
         }
       }
     },
-    "Control Omi recording" : {
+    "Control 小蜗 recording" : {
       "extractionState" : "manual",
       "comment" : "Capture Live Activity",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Control Omi recording"
+            "value" : "Control 小蜗 recording"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التحكم في تسجيل Omi"
+            "value" : "التحكم في تسجيل 小蜗"
           }
         },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кіраванне запісам Omi"
+            "value" : "Кіраванне запісам 小蜗"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Управление на записа в Omi"
+            "value" : "Управление на записа в 小蜗"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi রেকর্ডিং নিয়ন্ত্রণ"
+            "value" : "小蜗 রেকর্ডিং নিয়ন্ত্রণ"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upravljanje Omi snimkom"
+            "value" : "Upravljanje 小蜗 snimkom"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controla la gravació d'Omi"
+            "value" : "Controla la gravació d'小蜗"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ovládání záznamu Omi"
+            "value" : "Ovládání záznamu 小蜗"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Styr Omi-optagelse"
+            "value" : "Styr 小蜗-optagelse"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi-Aufnahme steuern"
+            "value" : "小蜗-Aufnahme steuern"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Έλεγχος εγγραφής Omi"
+            "value" : "Έλεγχος εγγραφής 小蜗"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controlar la grabación de Omi"
+            "value" : "Controlar la grabación de 小蜗"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi salvestuse juhtimine"
+            "value" : "小蜗 salvestuse juhtimine"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "کنترل ضبط Omi"
+            "value" : "کنترل ضبط 小蜗"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hallitse Omi-tallennusta"
+            "value" : "Hallitse 小蜗-tallennusta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contrôler l'enregistrement Omi"
+            "value" : "Contrôler l'enregistrement 小蜗"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שליטה בהקלטה של Omi"
+            "value" : "שליטה בהקלטה של 小蜗"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi रिकॉर्डिंग नियंत्रित करें"
+            "value" : "小蜗 रिकॉर्डिंग नियंत्रित करें"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upravljanje Omi snimkom"
+            "value" : "Upravljanje 小蜗 snimkom"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi-felvétel vezérlése"
+            "value" : "小蜗-felvétel vezérlése"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontrol rekaman Omi"
+            "value" : "Kontrol rekaman 小蜗"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controlla la registrazione di Omi"
+            "value" : "Controlla la registrazione di 小蜗"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi の録音を操作"
+            "value" : "小蜗 の録音を操作"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi ರೆಕಾರ್ಡಿಂಗ್ ನಿಯಂತ್ರಿಸಿ"
+            "value" : "小蜗 ರೆಕಾರ್ಡಿಂಗ್ ನಿಯಂತ್ರಿಸಿ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi 녹음 제어"
+            "value" : "小蜗 녹음 제어"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valdyti Omi įrašą"
+            "value" : "Valdyti 小蜗 įrašą"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pārvaldīt Omi ierakstu"
+            "value" : "Pārvaldīt 小蜗 ierakstu"
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Контрола на снимањето со Omi"
+            "value" : "Контрола на снимањето со 小蜗"
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi रेकॉर्डिंग नियंत्रित करा"
+            "value" : "小蜗 रेकॉर्डिंग नियंत्रित करा"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kawal rakaman Omi"
+            "value" : "Kawal rakaman 小蜗"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi-opname bedienen"
+            "value" : "小蜗-opname bedienen"
           }
         },
         "no" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Styr Omi-opptak"
+            "value" : "Styr 小蜗-opptak"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Steruj nagraniem Omi"
+            "value" : "Steruj nagraniem 小蜗"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controlar gravação do Omi"
+            "value" : "Controlar gravação do 小蜗"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controlează înregistrarea Omi"
+            "value" : "Controlează înregistrarea 小蜗"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Управление записью Omi"
+            "value" : "Управление записью 小蜗"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ovládanie záznamu Omi"
+            "value" : "Ovládanie záznamu 小蜗"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upravljanje posnetka Omi"
+            "value" : "Upravljanje posnetka 小蜗"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Управљање Omi снимком"
+            "value" : "Управљање 小蜗 снимком"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Styr Omi-inspelning"
+            "value" : "Styr 小蜗-inspelning"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi பதிவைக் கட்டுப்படுத்து"
+            "value" : "小蜗 பதிவைக் கட்டுப்படுத்து"
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi రికార్డింగ్‌ను నియంత్రించండి"
+            "value" : "小蜗 రికార్డింగ్‌ను నియంత్రించండి"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ควบคุมการบันทึกของ Omi"
+            "value" : "ควบคุมการบันทึกของ 小蜗"
           }
         },
         "tl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontrolin ang recording ng Omi"
+            "value" : "Kontrolin ang recording ng 小蜗"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi kaydını kontrol et"
+            "value" : "小蜗 kaydını kontrol et"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Керування записом Omi"
+            "value" : "Керування записом 小蜗"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omi ریکارڈنگ کنٹرول کریں"
+            "value" : "小蜗 ریکارڈنگ کنٹرول کریں"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Điều khiển ghi âm Omi"
+            "value" : "Điều khiển ghi âm 小蜗"
           }
         },
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "控制 Omi 录音"
+            "value" : "控制 小蜗 录音"
           }
         }
       }

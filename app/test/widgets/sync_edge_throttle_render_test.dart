@@ -128,7 +128,7 @@ void main() {
     await tester.pumpAndSettle();
     // David, 11-02: "remove the syncing paused briefly since it's not actionable by the user".
     expect(find.text('Syncing paused briefly — it will resume automatically'), findsNothing);
-    expect(find.textContaining('Omi servers are busy'), findsNothing);
+    expect(find.textContaining('小蜗 servers are busy'), findsNothing);
     expect(tester.takeException(), isNull);
     if (evidence.isNotEmpty) {
       await tester.runAsync(() async {

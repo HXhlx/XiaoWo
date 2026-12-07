@@ -5,7 +5,7 @@ import 'package:omi/services/agent_connect/agent_connections.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// Bundled app icons for Omi and the apps and agents it connects to (assets/agent_logos): each
+/// Bundled app icons for 小蜗 and the apps and agents it connects to (assets/agent_logos): each
 /// product's own full-bleed icon (App Store or official site), or its mark on its brand's backing,
 /// so every logo is a clean square that the widget alone rounds.
 abstract final class AgentLogos {

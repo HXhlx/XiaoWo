@@ -242,7 +242,7 @@ void main() {
   });
 
   for (final (name, codec, type, prefs, reason) in [
-    ('not an Omi pendant', BleAudioCodec.opus, DeviceType.friendPendant, <String, Object>{}, 'device_unsupported'),
+    ('not a 小蜗 pendant', BleAudioCodec.opus, DeviceType.friendPendant, <String, Object>{}, 'device_unsupported'),
     ('not an Opus codec', BleAudioCodec.pcm16, DeviceType.omi, <String, Object>{}, 'codec_unsupported'),
     (
       'auto-sync off',
@@ -417,8 +417,8 @@ void main() {
 
   test('FriendPendant (no BleDeviceSource, no batch, no safety WAL) routes exactly as main', () async {
     // Pin: main 86fcbcce500 capture_controller.dart:2341-2344 creates a
-    // BleDeviceSource only for Omi/OpenGlass, :2089 batch needs that source,
-    // :2132-2134 the safety WAL needs Omi/OpenGlass + Opus, :2148-2165 sends
+    // BleDeviceSource only for 小蜗/OpenGlass, :2089 batch needs that source,
+    // :2132-2134 the safety WAL needs 小蜗/OpenGlass + Opus, :2148-2165 sends
     // the raw packet when a socket is connected. #23617 never declares
     // local_preview here and its router sends such a frame unchanged.
     await boot(livePreview: preview(), type: DeviceType.friendPendant);

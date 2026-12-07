@@ -51,7 +51,7 @@ class _PermissionsInterstitialPageState extends State<PermissionsInterstitialPag
       backgroundColor: OmiColors.surface0,
       body: Column(
         children: [
-          // Omi logo in the top area, biased toward bottom
+          // 小蜗 logo in the top area, biased toward bottom
           Expanded(
             child: Align(
               alignment: const Alignment(0, 0.4),

@@ -1,7 +1,7 @@
 # Flow: Recording & Transcription — Start recording, verify transcription
 # Tags: device_required, recording
 # Tests: Start a recording session, verify audio capture, check transcription output
-# Requires: User signed in, Omi device connected (or phone microphone capture enabled)
+# Requires: User signed in, 小蜗 device connected (or phone microphone capture enabled)
 # NOTE: This flow requires audio input. Use with physical device or phone mic capture mode.
 
 appId: com.friend.ios.dev

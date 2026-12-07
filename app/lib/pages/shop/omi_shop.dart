@@ -9,7 +9,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
-/// The Omi store, tagged with where the reader came from so orders can be attributed.
+/// The 小蜗 store, tagged with where the reader came from so orders can be attributed.
 Uri omiShopUrl(String source) => Uri.https('www.omi.me', '/', {'_ref': source});
 
 /// The store template that shows the device without Omi Pro prices, the plan table or the Pro FAQ.
@@ -19,7 +19,7 @@ const omiHardwareView = 'app-hardware';
 /// silently serves the normal product page, which has no marker: the app then shows nothing.
 const omiHardwareMarkerScript = "document.getElementById('omi-app-hardware') !== null";
 
-/// The Omi device product page: the only store page a Google Play-billed Android reader is shown,
+/// The 小蜗 device product page: the only store page a Google Play-billed Android reader is shown,
 /// because the rest of the store also sells Omi Pro and gift cards outside Google Play.
 Uri omiHardwareUrl(String source) =>
     Uri.https('www.omi.me', '/products/omi', {'view': omiHardwareView, '_ref': source});
@@ -109,13 +109,13 @@ bool omiShopRestrictedToHardware(BuildContext context) {
   }
 }
 
-/// Opens the Omi store inside the app (a clean in-app web page, not the browser), so buying the
-/// device does not take the reader out of Omi. [source] names the entry point, e.g.
-/// `onboarding_not_ordered`, and is sent as `_ref` and on the `Omi Shop Opened` event. Completes
+/// Opens the 小蜗 store inside the app (a clean in-app web page, not the browser), so buying the
+/// device does not take the reader out of 小蜗. [source] names the entry point, e.g.
+/// `onboarding_not_ordered`, and is sent as `_ref` and on the `小蜗 Shop Opened` event. Completes
 /// when the reader closes the store.
 Future<void> openOmiShop(BuildContext context, {required String source}) async {
   PlatformManager.instance.analytics.getOmiDeviceClicked();
-  PlatformManager.instance.analytics.track('Omi Shop Opened', properties: {'source': source});
+  PlatformManager.instance.analytics.track('小蜗 Shop Opened', properties: {'source': source});
   final title = context.l10n.getOmiDevice;
   final hardwareOnly = omiShopRestrictedToHardware(context);
   // Presented as a sheet that slides up, with Close rather than Back: it is a detour, not a step.

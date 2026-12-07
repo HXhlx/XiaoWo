@@ -337,7 +337,7 @@ class _ConversationScreenshotsSectionState extends State<ConversationScreenshots
 }
 
 /// How the viewer and share sheet fetch a full-size frame. The URL is pre-signed; it carries no
-/// Omi credentials, so it goes out without the app's auth headers.
+/// 小蜗 credentials, so it goes out without the app's auth headers.
 Future<Uint8List?> _downloadBytes(String url) async {
   const maxBytes = 32 * 1024 * 1024;
   try {

@@ -50,7 +50,7 @@ void main() {
   // Default size, and iOS's largest accessibility size (body 17 → 53 pt).
   for (final scale in [1.0, 53 / 17]) {
     for (final locale in const [Locale('en'), Locale('de'), Locale('ja'), Locale('ar')]) {
-      testWidgets('Turn on Omi: Having trouble and Not Now read in full ($locale, x${scale.toStringAsFixed(2)})',
+      testWidgets('Turn on 小蜗: Having trouble and Not Now read in full ($locale, x${scale.toStringAsFixed(2)})',
           (tester) async {
         tester.view.physicalSize = const Size(375 * 3, 667 * 3);
         tester.view.devicePixelRatio = 3;
@@ -65,7 +65,7 @@ void main() {
         debugDefaultTargetPlatformOverride = null;
       });
 
-      testWidgets('Hold Omi close: Having trouble and Not Now read in full ($locale, x${scale.toStringAsFixed(2)})',
+      testWidgets('Hold 小蜗 close: Having trouble and Not Now read in full ($locale, x${scale.toStringAsFixed(2)})',
           (tester) async {
         tester.view.physicalSize = const Size(375 * 3, 667 * 3);
         tester.view.devicePixelRatio = 3;

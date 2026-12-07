@@ -79,7 +79,7 @@ class _OfflineHomeProvider extends HomeProvider {
   Future setupHasSpeakerProfile() async {}
 }
 
-/// The step after pairing reads these; with no Omi connected it only asks for one and uses neither.
+/// The step after pairing reads these; with no 小蜗 connected it only asks for one and uses neither.
 class _IdleCapture extends ChangeNotifier implements CaptureProvider {
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
@@ -425,7 +425,7 @@ void main() {
       expect(world.stored(_paywallKey), 'presented');
     });
 
-    testWidgets('pairing an Omi shows the same paywall', (tester) async {
+    testWidgets('pairing a 小蜗 shows the same paywall', (tester) async {
       await _launch(tester, step: _pairingStep, stored: _afterConnect);
       tester.widget<PocketPairingStep>(find.byType(PocketPairingStep)).onDone(true);
       await _settle(tester);

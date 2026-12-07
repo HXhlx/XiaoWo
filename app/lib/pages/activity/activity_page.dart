@@ -39,7 +39,7 @@ import 'package:omi/utils/other/temp.dart';
 
 Future<({List<DailySummary> items, bool ok})> _loadActivityRecaps() => getDailySummaries(limit: 7, offset: 0);
 
-/// What Omi did for the user, newest first: daily recaps and the changes it made on its own, each
+/// What 小蜗 did for the user, newest first: daily recaps and the changes it made on its own, each
 /// with a way back to the full record. Review questions stay in Review.
 ///
 /// Opening or leaving the page marks everything seen. A dot marks what arrived since the last visit,

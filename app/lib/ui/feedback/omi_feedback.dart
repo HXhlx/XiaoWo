@@ -214,7 +214,7 @@ abstract final class OmiFeedback {
 }
 
 /// Lifts toasts shown from inside [child] by [bottom] points, clear of a pinned bottom action the
-/// page draws over its content (the conversation page's Ask Omi bar). Takes precedence over
+/// page draws over its content (the conversation page's Ask 小蜗 bar). Takes precedence over
 /// [OmiFeedback.bottomClearance] for those toasts. A sheet shown from the page is not inside it; pass
 /// the page's context to [OmiFeedback] when such a toast lands on the page.
 class OmiFeedbackClearance extends InheritedWidget {

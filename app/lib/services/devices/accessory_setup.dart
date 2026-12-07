@@ -29,7 +29,7 @@ class AccessoryCatalogEntry {
 /// Mirrors `OmiAccessoryCatalog` in `ios/Runner/Ble/OmiAccessorySetupPlugin.swift`; each service UUID
 /// and company id is declared in both Info plists (`test/services/devices/accessory_setup_test.dart`
 /// holds the three in step). Apple Watch (WatchConnectivity) and Ray-Ban Meta (Meta's SDK) do not
-/// pair over the app's BLE stack and keep their own paths. OmiGlass advertises the Omi service and
+/// pair over the app's BLE stack and keep their own paths. OmiGlass advertises the 小蜗 service and
 /// is told apart after connecting, as with a scanned device.
 abstract final class AccessoryCatalog {
   static const entries = <AccessoryCatalogEntry>[

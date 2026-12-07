@@ -7,7 +7,7 @@ import 'package:omi/pages/paywall/paywall_checkout.dart';
 import 'package:omi/pages/paywall/trial_paywall_page.dart';
 import 'package:omi/providers/usage_provider.dart';
 
-// The trial paywall must lay out without overflow on the narrowest phones Omi supports, on every
+// The trial paywall must lay out without overflow on the narrowest phones 小蜗 supports, on every
 // carousel slide, with a long yearly price. Fixed pixel widths in the slide art were the regression.
 
 const _offer = PaywallOffer(

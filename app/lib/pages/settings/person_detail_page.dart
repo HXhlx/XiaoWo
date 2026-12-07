@@ -20,7 +20,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/other/temp.dart';
 
-/// One person: what Omi knows about them (conversations, talk time, whether it knows their voice and
+/// One person: what 小蜗 knows about them (conversations, talk time, whether it knows their voice and
 /// what is in the way, voice samples) and every conversation they are in, newest first.
 class PersonDetailPage extends StatefulWidget {
   const PersonDetailPage({super.key, required this.personId});
@@ -246,7 +246,7 @@ class _PersonDetailPageState extends State<PersonDetailPage> {
   }
 }
 
-/// Large avatar, name, and what Omi knows of their voice.
+/// Large avatar, name, and what 小蜗 knows of their voice.
 class _Header extends StatelessWidget {
   const _Header({required this.person});
 

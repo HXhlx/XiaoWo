@@ -130,7 +130,7 @@ builds; their event counts do not share the same measurement behavior.
 
 ## Dedicated Android device / nightly setup
 
-Prepare a dedicated phone without production Omi accounts, enable Developer
+Prepare a dedicated phone without production 小蜗 accounts, enable Developer
 Options and USB debugging, connect USB, and approve that host's RSA prompt.
 Confirm `adb -s <serial> get-state` says `device`; keep the phone powered, awake,
 unlocked and in a stable thermal state. Install the Android SDK/JDK and prepare

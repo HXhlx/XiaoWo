@@ -1,6 +1,6 @@
-# Omi Functional Test Suite (Maestro E2E)
+# 小蜗 Functional Test Suite (Maestro E2E)
 
-Automated functional tests for the Omi Flutter mobile app using [Maestro](https://maestro.mobile.dev/).
+Automated functional tests for the 小蜗 Flutter mobile app using [Maestro](https://maestro.mobile.dev/).
 
 ## Prerequisites
 
@@ -13,13 +13,13 @@ Automated functional tests for the Omi Flutter mobile app using [Maestro](https:
    curl -Ls "https://get.maestro.mobile.dev" | bash
    ```
 
-2. **Install the Omi app** on your device/emulator (dev flavor):
+2. **Install the 小蜗 app** on your device/emulator (dev flavor):
    ```bash
    cd app && flutter build apk --flavor dev
    adb install build/app/outputs/flutter-apk/app-dev-release.apk
    ```
 
-3. **For device-required tests:** Power on Omi hardware and keep it within BLE range.
+3. **For device-required tests:** Power on 小蜗 hardware and keep it within BLE range.
 
 ## Quick Start
 
@@ -48,14 +48,14 @@ bash app/.maestro/scripts/run_all.sh --output ./my-reports --tags core
 | 05 | Chat | `core`, `chat` | Send message, receive AI response |
 | 06 | Apps/Plugins | `core`, `apps` | Browse marketplace, view app detail |
 | 07 | Settings | `core`, `settings` | Navigate settings pages |
-| 08 | Device Connection | `device_required`, `connection` | BLE scan and pair Omi hardware |
+| 08 | Device Connection | `device_required`, `connection` | BLE scan and pair 小蜗 hardware |
 | 09 | Recording | `device_required`, `recording` | Start recording, verify transcription |
 | 10 | Logout | `core`, `auth` | Sign out and verify auth screen |
 
 ## Tag System
 
-- **`core`** — Runs on simulator/emulator, no physical Omi device needed
-- **`device_required`** — Requires physical Omi hardware nearby
+- **`core`** — Runs on simulator/emulator, no physical 小蜗 device needed
+- **`device_required`** — Requires physical 小蜗 hardware nearby
 - **`auth`** — Authentication flows (login/logout)
 - **`conversations`** — Conversation CRUD operations
 - **`memories`** — Memory management
@@ -76,7 +76,7 @@ After a run, find the report at `.maestro/reports/report.md` with:
 ## Typical Workflow
 
 ```bash
-# 1. Turn on Omi device, keep near phone
+# 1. Turn on 小蜗 device, keep near phone
 # 2. Connect phone via USB, verify: adb devices
 # 3. Run the full suite:
 bash app/.maestro/scripts/run_all.sh --tags all

@@ -1,4 +1,4 @@
-// Home's quiet row for a free Omi owner who has used half, then 70%, of this month's free cloud
+// Home's quiet row for a free 小蜗 owner who has used half, then 70%, of this month's free cloud
 // minutes. It says the numbers the limit is enforced with and offers the plans, before the limit
 // holds a recording.
 
@@ -110,8 +110,8 @@ class FreeMinutesWarning {
     return end.day == 1 && end.hour == 0 && end.minute == 0 && end.second == 0 ? end : null;
   }
 
-  /// An Omi is among the wearables saved on this phone, whichever one is selected now, or one of
-  /// [conversations] came from an Omi (the same account on another phone). An account with
+  /// A 小蜗 is among the wearables saved on this phone, whichever one is selected now, or one of
+  /// [conversations] came from a 小蜗 (the same account on another phone). An account with
   /// neither is not a known owner.
   static bool ownsOmi(Iterable<ServerConversation>? conversations) =>
       SharedPreferencesUtil().btDevices.any((device) => device.type.analyticsVendor == 'omi') ||
@@ -151,7 +151,7 @@ class FreeMinutesWarning {
     return answers.fold(0, (highest, answer) => math.max(highest, answer.$2));
   }
 
-  /// Whether the row may show now: the account owns an Omi ([ownsOmi]), Omi still transcribes in
+  /// Whether the row may show now: the account owns a 小蜗 ([ownsOmi]), 小蜗 still transcribes in
   /// the cloud (no Custom STT or phone choice), no automatic Home trial offer is waiting its turn,
   /// no paywall appeared within [PaywallPacing.window], and this step was not answered this month.
   bool due({required bool ownsOmi}) {
@@ -247,7 +247,7 @@ class FreeMinutesRow extends StatefulWidget {
 
   /// Always the native plans sheet, never an experiment's paywall page: the sheet has a code entry
   /// right above its paid button ("Have a code?" with no card where the server offers it, the
-  /// promo code field otherwise), for a reader whose Omi came with a year they have not applied.
+  /// promo code field otherwise), for a reader whose 小蜗 came with a year they have not applied.
   static Future<void> open(BuildContext context) => showPlansSheetPrompt(context, source: source);
 
   @override

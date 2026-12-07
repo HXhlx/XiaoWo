@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:omi/pages/onboarding/variants/yinka/activation/activation_motion.dart';
 
-// Omi's notes arrive as markdown; the onboarding card shows them as clean text and never grows
+// 小蜗's notes arrive as markdown; the onboarding card shows them as clean text and never grows
 // past its box, however long the notes are.
 
 const _realNotes = '''## Lunch Update on Sam

@@ -118,7 +118,7 @@ void main() {
 
   test('pendant voice turn stays out of an open app thread such as Mentor', () async {
     // A Mentor notification opens chat on app 'mentor'. The voice endpoint has no app field, so
-    // the backend saves the pendant question and its answer to the main Omi chat instead.
+    // the backend saves the pendant question and its answer to the main 小蜗 chat instead.
     final appProvider = AppProvider();
     addTearDown(appProvider.dispose);
     appProvider.setSelectedChatAppId('mentor');
@@ -140,10 +140,10 @@ void main() {
     expect(provider.canSwitchChat, isTrue);
   });
 
-  test('pendant voice turn still lands in the main chat after Omi is picked in the drawer', () async {
+  test('pendant voice turn still lands in the main chat after 小蜗 is picked in the drawer', () async {
     final appProvider = AppProvider();
     addTearDown(appProvider.dispose);
-    // The chat drawer's Omi row selects 'no_selected', which is the main chat.
+    // The chat drawer's 小蜗 row selects 'no_selected', which is the main chat.
     appProvider.setSelectedChatAppId('no_selected');
     final provider = MessageProvider(
       voiceAudioFileSaver: (_, __, ___) async => File('/tmp/unused-voice-question.opus'),

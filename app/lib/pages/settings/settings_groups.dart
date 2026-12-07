@@ -143,7 +143,7 @@ class _DeviceGroupPageState extends State<DeviceGroupPage> with _GroupRows {
 // -----------------------------------------------------------------------------------------------
 // Recording & Transcription
 
-/// Recording & Transcription: how Omi hears you (provider, language, vocabulary), your voice and
+/// Recording & Transcription: how 小蜗 hears you (provider, language, vocabulary), your voice and
 /// the people around you, when conversations end, and the two capture modes.
 class RecordingGroupPage extends StatefulWidget {
   const RecordingGroupPage({super.key});
@@ -156,7 +156,7 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
   final _prefs = SharedPreferencesUtil();
 
   String _transcriptionValue() {
-    return _prefs.useCustomStt ? SttProviderConfig.get(_prefs.customSttConfig.provider).displayName : 'Omi';
+    return _prefs.useCustomStt ? SttProviderConfig.get(_prefs.customSttConfig.provider).displayName : '小蜗';
   }
 
   String _voiceResponseModeLabel(int mode) {
@@ -437,7 +437,7 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
   }
 
   Future<void> _copyVersionInfo() async {
-    final versionPart = _buildNumber != null ? 'Omi AI ${_version ?? ""} ($_buildNumber)' : 'Omi AI ${_version ?? ""}';
+    final versionPart = _buildNumber != null ? '小蜗 AI ${_version ?? ""} ($_buildNumber)' : '小蜗 AI ${_version ?? ""}';
     final devicePart = _shortDeviceInfo ?? context.l10n.unknownDevice;
     await OmiClipboard.copy(context, '$versionPart — $devicePart');
   }

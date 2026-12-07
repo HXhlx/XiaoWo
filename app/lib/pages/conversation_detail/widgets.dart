@@ -804,7 +804,7 @@ extension _AppResultDetailWidgetSliver on _AppResultDetailWidgetState {
     );
   }
 
-  /// The app that wrote this summary, opening its page. Omi's own summary, the built-in template and an
+  /// The app that wrote this summary, opening its page. 小蜗's own summary, the built-in template and an
   /// app the catalog no longer knows have nowhere to go, so they show no row; the bottom pill names the source either way.
   Widget _buildAppAttribution(BuildContext context, App app) {
     const avatarRadius = 12.0;

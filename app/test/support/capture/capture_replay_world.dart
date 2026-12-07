@@ -296,7 +296,7 @@ class CaptureReplayWorld {
   /// Android Bluetooth stack.
   Future<DeviceConnection?> Function(String deviceId)? deviceConnectionOverride;
 
-  /// The Omi phone-call state capture observes (PhoneCallProvider.callStateListenable in the app).
+  /// The 小蜗 phone-call state capture observes (PhoneCallProvider.callStateListenable in the app).
   final ValueNotifier<PhoneCallState> omiCall = ValueNotifier(PhoneCallState.idle);
   bool nextConnectFailsOnce = false;
 

@@ -24,7 +24,7 @@ import 'package:omi/main.dart' as app;
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  group('Omi App Animation Performance', () {
+  group('小蜗 App Animation Performance', () {
     testWidgets('Profile all animation screens', (WidgetTester tester) async {
       debugPrint('');
       debugPrint('╔══════════════════════════════════════════════════════════════╗');
@@ -49,7 +49,7 @@ void main() {
       // Wait for home screen to fully load
       await _pumpFor(tester, 3000);
 
-      // Dismiss any popup that might appear (like "Loving Omi?" after home loads)
+      // Dismiss any popup that might appear (like "Loving 小蜗?" after home loads)
       await _dismissAnyPopup(tester);
 
       // Wait 60 seconds for app to stabilize before profiling
@@ -94,8 +94,8 @@ void main() {
       debugPrint('');
       debugPrint('[4/7] Navigating to CHAT screen...');
 
-      // Find and tap the "Ask Omi" button
-      final askOmiButton = find.text('Ask Omi');
+      // Find and tap the "Ask 小蜗" button
+      final askOmiButton = find.text('Ask 小蜗');
       if (askOmiButton.evaluate().isNotEmpty) {
         await tester.tap(askOmiButton);
         await _pumpFor(tester, 2000);
@@ -158,7 +158,7 @@ void main() {
         await tester.pageBack();
         await _pumpFor(tester, 1000);
       } else {
-        debugPrint('      ⚠ Could not find Ask Omi button - skipping chat test');
+        debugPrint('      ⚠ Could not find Ask 小蜗 button - skipping chat test');
       }
 
       // === FINAL SUMMARY ===
@@ -185,7 +185,7 @@ Future<void> _handleOnboardingIfNeeded(WidgetTester tester) async {
   debugPrint('[2/7] Checking for onboarding...');
 
   // Check if we're already on home screen
-  final askOmi = find.text('Ask Omi');
+  final askOmi = find.text('Ask 小蜗');
   if (askOmi.evaluate().isNotEmpty) {
     debugPrint('      Already logged in - on home screen');
     return;
@@ -275,7 +275,7 @@ Future<void> _handleAuthFlow(WidgetTester tester) async {
       await tester.pump(const Duration(milliseconds: 500));
 
       // Check if we've reached home screen
-      final askOmi = find.text('Ask Omi');
+      final askOmi = find.text('Ask 小蜗');
       if (askOmi.evaluate().isNotEmpty) {
         debugPrint('      Sign-in complete - reached home screen');
         return;
@@ -361,7 +361,7 @@ Future<void> _handlePermissionsScreen(WidgetTester tester) async {
   }
 }
 
-/// Handle user review screen ("Loving Omi?")
+/// Handle user review screen ("Loving 小蜗?")
 Future<void> _handleUserReviewScreen(WidgetTester tester) async {
   // Wait for screen to fully transition and check multiple times
   for (int attempt = 0; attempt < 10; attempt++) {
@@ -377,7 +377,7 @@ Future<void> _handleUserReviewScreen(WidgetTester tester) async {
     }
 
     // Check if we've already passed to home screen
-    final askOmi = find.text('Ask Omi');
+    final askOmi = find.text('Ask 小蜗');
     if (askOmi.evaluate().isNotEmpty) {
       debugPrint('      Already on home screen - skipping user review');
       return;
@@ -388,15 +388,15 @@ Future<void> _handleUserReviewScreen(WidgetTester tester) async {
 }
 
 /// Dismiss any popup that might appear during the test
-/// This handles popups like "Loving Omi?" that can appear after reaching home
+/// This handles popups like "Loving 小蜗?" that can appear after reaching home
 Future<void> _dismissAnyPopup(WidgetTester tester) async {
   // Pump frames to ensure UI is rendered
   await tester.pump(const Duration(milliseconds: 100));
 
-  // First check if "Loving Omi?" text is visible - that's the popup title
-  final lovingOmiTitle = find.text('Loving Omi?');
+  // First check if "Loving 小蜗?" text is visible - that's the popup title
+  final lovingOmiTitle = find.text('Loving 小蜗?');
   if (lovingOmiTitle.evaluate().isNotEmpty) {
-    debugPrint('      >>> POPUP DETECTED: "Loving Omi?" dialog is showing');
+    debugPrint('      >>> POPUP DETECTED: "Loving 小蜗?" dialog is showing');
 
     // The app_review_service.dart uses lowercase 'Maybe later' (line 210)
     // Try to find and tap the TextButton with "Maybe later" text
@@ -409,7 +409,7 @@ Future<void> _dismissAnyPopup(WidgetTester tester) async {
       await tester.pump(const Duration(milliseconds: 300));
 
       // Verify popup is gone
-      if (find.text('Loving Omi?').evaluate().isEmpty) {
+      if (find.text('Loving 小蜗?').evaluate().isEmpty) {
         debugPrint('      >>> Popup dismissed successfully!');
       } else {
         debugPrint('      >>> Popup still visible, trying again...');
@@ -484,7 +484,7 @@ Future<void> _handleSpeechProfileScreen(WidgetTester tester) async {
     await _pumpFor(tester, 500);
 
     // Check if we're already on home screen
-    final askOmi = find.text('Ask Omi');
+    final askOmi = find.text('Ask 小蜗');
     if (askOmi.evaluate().isNotEmpty) {
       debugPrint('      Onboarding complete - reached home screen');
       return;

@@ -15,7 +15,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/analytics/chat_apps_analytics.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// Connect iMessage: the person texts Omi a one-time code from the number to link. Messages opens
+/// Connect iMessage: the person texts 小蜗 a one-time code from the number to link. Messages opens
 /// prefilled; the sheet then waits for the backend to see the text. Resolves to the new link, or
 /// null when closed first.
 Future<ChannelLink?> showIMessageConnectSheet(BuildContext context) =>
@@ -171,7 +171,7 @@ class _IMessageConnectSheetState extends State<IMessageConnectSheet>
     final endpoint = _endpoint;
     if (endpoint == null) return;
     try {
-      await addContactLauncher('Omi', _address(_proof) ?? endpoint.address);
+      await addContactLauncher('小蜗', _address(_proof) ?? endpoint.address);
     } catch (_) {
       if (mounted) {
         OmiFeedback.error(

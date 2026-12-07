@@ -23,7 +23,7 @@ enum OmiWidgetPalette {
     }
 }
 
-/// The Omi mark: eight dots on a ring, as the app draws it (OmiRingLogo).
+/// The 小蜗 mark: eight dots on a ring, as the app draws it (OmiRingLogo).
 struct OmiRingMark: View {
     let size: CGFloat
     var color: Color = OmiWidgetPalette.label
@@ -45,7 +45,7 @@ struct OmiRingMark: View {
     }
 }
 
-/// A link into Omi: the widget extension's callback scheme, host "app", then the in-app route.
+/// A link into 小蜗: the widget extension's callback scheme, host "app", then the in-app route.
 func omiWidgetURL(_ route: String) -> URL? {
     var components = URLComponents()
     components.scheme = Bundle.main.object(forInfoDictionaryKey: "OmiCaptureURLScheme") as? String ?? "omi"
@@ -139,12 +139,12 @@ struct OmiUpNextWidget: Widget {
                 .widgetBackground(OmiWidgetPalette.background)
         }
         .configurationDisplayName("Up next")
-        .description("Your next tasks and reminders from Omi.")
+        .description("Your next tasks and reminders from 小蜗.")
         .supportedFamilies([.systemMedium])
     }
 }
 
-/// v2 HomeScreen "Up next": the Omi mark, Up next and how many are open, then three tasks with
+/// v2 HomeScreen "Up next": the 小蜗 mark, Up next and how many are open, then three tasks with
 /// their due time ("5:00 PM", "Overdue"). Tapping opens To do.
 struct UpNextMediumView: View {
     let entry: UpNextEntry
@@ -189,7 +189,7 @@ struct UpNextMediumView: View {
                 Spacer(minLength: 0)
             } else {
                 Spacer(minLength: 0)
-                Text(entry.data == nil ? "Open Omi to continue" : "All caught up")
+                Text(entry.data == nil ? "Open 小蜗 to continue" : "All caught up")
                     .font(.system(size: 15))
                     .foregroundStyle(OmiWidgetPalette.secondary)
                     .frame(maxWidth: .infinity)
@@ -249,7 +249,7 @@ struct OmiLatestWidget: Widget {
                 .widgetBackground(OmiWidgetPalette.background)
         }
         .configurationDisplayName("Latest")
-        .description("Your latest conversation in Omi.")
+        .description("Your latest conversation in 小蜗.")
         .supportedFamilies([.systemSmall])
     }
 }
@@ -293,7 +293,7 @@ struct LatestSmallView: View {
                     .foregroundStyle(OmiWidgetPalette.secondary)
                     .lineLimit(1)
             } else {
-                Text(entry.known ? "No conversations yet" : "Open Omi to continue")
+                Text(entry.known ? "No conversations yet" : "Open 小蜗 to continue")
                     .font(.system(size: 15))
                     .foregroundStyle(OmiWidgetPalette.secondary)
                 Spacer(minLength: 0)

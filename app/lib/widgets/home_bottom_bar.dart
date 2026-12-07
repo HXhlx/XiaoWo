@@ -9,12 +9,12 @@ import 'package:omi/ui/omi_tokens.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/widgets/footer_glass.dart';
 
-/// The two-bubbles glyph (FontAwesome `comments`, regular weight) that marks Ask Omi everywhere it
+/// The two-bubbles glyph (FontAwesome `comments`, regular weight) that marks Ask 小蜗 everywhere it
 /// appears, so every entry point reads as one family.
 const FaIconData kAskOmiGlyph = FontAwesomeIcons.comments;
 
 /// The Home shell has no tab bar: Home and Tasks are switched at the top of the screen, and the only
-/// thing at the bottom is Home's floating Ask Omi bar. These helpers are the one source of the space
+/// thing at the bottom is Home's floating Ask 小蜗 bar. These helpers are the one source of the space
 /// that bar and the system inset take, so nothing positions itself with a literal.
 
 /// Height of the fade that dissolves list content just above the chat bar. Paint only.
@@ -38,7 +38,7 @@ double homeBottomInset(BuildContext context) => MediaQuery.viewPaddingOf(context
 double homeBottomClearance(BuildContext context) => homeBottomInset(context) + kHomeScrollEndPadding;
 
 /// Offset from the bottom of the screen to the bottom edge of Home's chat bar: where the Listening
-/// and conversation pages' bar rests (`detailFloatingBarBottom`), so Ask Omi does not jump between
+/// and conversation pages' bar rests (`detailFloatingBarBottom`), so Ask 小蜗 does not jump between
 /// Home and those pages.
 double homeChatBarOffset(BuildContext context) => math.max(32, homeBottomInset(context));
 
@@ -51,7 +51,7 @@ double homeChatBarClearance(BuildContext context) => homeChatBarOffset(context) 
 Color get _fadeStart =>
     OmiColors.active == OmiPalette.light ? OmiColors.surface0.withValues(alpha: 0) : Colors.transparent;
 
-/// The backdrop behind Home's floating [Ask Omi | record] row: solid page colour from the screen
+/// The backdrop behind Home's floating [Ask 小蜗 | record] row: solid page colour from the screen
 /// edge up through the row, fading out above it, so list content never shows between the chat bar
 /// and the record button or around them. Paint only; a [Stack] child placed before the row.
 class HomeChatBarBackdrop extends StatelessWidget {
@@ -86,7 +86,7 @@ class HomeChatBarBackdrop extends StatelessWidget {
   }
 }
 
-/// Home's bottom bar: the Listening page's Ask Omi pill at full width, with no Pause or End beside
+/// Home's bottom bar: the Listening page's Ask 小蜗 pill at full width, with no Pause or End beside
 /// it (a live recording's controls stay behind its Home row). Opens the chat.
 class HomeAskOmiButton extends StatelessWidget {
   final VoidCallback? onTap;

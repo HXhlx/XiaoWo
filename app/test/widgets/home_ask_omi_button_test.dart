@@ -10,7 +10,7 @@ import 'package:omi/pages/conversation_detail/page.dart' show detailFloatingBarH
 import 'package:omi/widgets/footer_glass.dart';
 import 'package:omi/widgets/home_bottom_bar.dart';
 
-// Home's bottom bar is the Listening page's Ask Omi pill at full width (#19854, SCA-4440): the
+// Home's bottom bar is the Listening page's Ask 小蜗 pill at full width (#19854, SCA-4440): the
 // localized label centred, no icon or microphone inside, the same glass and height in both designs,
 // and a tap opens the chat.
 
@@ -38,7 +38,7 @@ Widget _buildHarness({required Widget child, Brightness brightness = Brightness.
 void main() {
   for (final experimental in [false, true]) {
     for (final brightness in Brightness.values) {
-      testWidgets('one glass Ask Omi pill that opens the chat (experimental: $experimental, $brightness)',
+      testWidgets('one glass Ask 小蜗 pill that opens the chat (experimental: $experimental, $brightness)',
           (tester) async {
         ExperimentalDesign.debugOverride = experimental;
         addTearDown(() => ExperimentalDesign.debugOverride = null);
@@ -49,16 +49,16 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(find.byType(FooterGlassSurface), findsOneWidget, reason: 'the Listening page bar\'s glass');
-        expect(find.text('Ask Omi'), findsOneWidget);
+        expect(find.text('Ask 小蜗'), findsOneWidget);
         expect(find.text('Ask anything'), findsNothing);
-        expect(tester.widget<Text>(find.text('Ask Omi')).textAlign, TextAlign.center);
+        expect(tester.widget<Text>(find.text('Ask 小蜗')).textAlign, TextAlign.center);
         expect(find.byType(FaIcon), findsNothing);
         expect(find.byIcon(Icons.mic), findsNothing);
         expect(tester.getSize(find.byKey(const ValueKey('home_ask_omi_bar'))), const Size(300, kHomeChatBarHeight));
         expect(kHomeChatBarHeight, detailFloatingBarHeight, reason: 'as tall as the Listening page bar');
         // One accessibility node: a button that carries the label and the tap.
         final node = tester.getSemantics(find.byKey(const ValueKey('home_ask_omi_bar')));
-        expect(node.label, 'Ask Omi', reason: 'read once, not twice');
+        expect(node.label, 'Ask 小蜗', reason: 'read once, not twice');
         expect(node.flagsCollection.isButton, isTrue);
         expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
 

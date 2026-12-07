@@ -16,7 +16,7 @@ void main() {
 
   tearDown(AnalyticsManager.resetForTesting);
 
-  test('Get Omi action emits purchase intent and opens the store', () async {
+  test('Get 小蜗 action emits purchase intent and opens the store', () async {
     final analytics = _TestAnalyticsAdapter();
     AnalyticsManager.configure(analytics);
     await AnalyticsManager.init();
@@ -30,7 +30,7 @@ void main() {
     );
     await AnalyticsManager.flushPending(force: true);
 
-    expect(analytics.events, ['Get Omi Device Clicked']);
+    expect(analytics.events, ['Get 小蜗 Device Clicked']);
     expect(launchedUrl, Uri.parse('https://www.omi.me/?_ref=omi_connect_device'));
   });
 }

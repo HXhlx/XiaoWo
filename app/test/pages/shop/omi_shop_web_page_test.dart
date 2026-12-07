@@ -94,7 +94,7 @@ void main() {
         builder: (context) => TextButton(
           onPressed: () => Navigator.of(context).push(MaterialPageRoute<WebNavigationKind>(
             builder: (_) => OmiWebPage(
-              title: 'Get Omi',
+              title: 'Get 小蜗',
               url: Uri.parse(_product),
               showClose: true,
               navigationPolicy: omiHardwareNavigation,

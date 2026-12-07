@@ -342,9 +342,9 @@ void main() {
       expect(provider.reprocessedConversationId, isNull);
     });
 
-    test('an Omi request answered 200 with an empty overview and a stale template result is a failure', () async {
+    test('a 小蜗 request answered 200 with an empty overview and a stale template result is a failure', () async {
       // summary-v2 F1: a busy echo from an older backend carries the stored row; a template result
-      // already on it is not the Omi summary that was asked for.
+      // already on it is not the 小蜗 summary that was asked for.
       final (provider, ok) = await run(ReprocessSuccess(summaryConversation(
         appResults: [AppResponse('Stale Paul Graham essay', appId: 'pg')],
       )));
@@ -354,7 +354,7 @@ void main() {
     });
 
     test('a 200 without the requested template result is that template failing', () async {
-      final (provider, ok) = await run(ReprocessSuccess(summaryConversation(overview: 'Omi wrote this')), appId: 'pg');
+      final (provider, ok) = await run(ReprocessSuccess(summaryConversation(overview: '小蜗 wrote this')), appId: 'pg');
       expect(ok, isFalse);
       expect(provider.summaryFailure!.kind, SummaryFailureKind.template);
       expect(provider.summaryFailure!.appId, 'pg');
@@ -368,13 +368,13 @@ void main() {
 
     test('success shows the summary that was asked for, even when another template result comes first', () async {
       final (provider, ok) = await run(ReprocessSuccess(summaryConversation(
-        overview: 'Omi overview',
+        overview: '小蜗 overview',
         appResults: [AppResponse('Paul Graham essay', appId: 'pg')],
       )));
       expect(ok, isTrue);
       expect(provider.summaryFailure, isNull);
       expect(provider.getSummarySelection().appId, 'pg', reason: 'the stored order still leads with the app');
-      expect(provider.getDisplayedSummarySelection().content, 'Omi overview');
+      expect(provider.getDisplayedSummarySelection().content, '小蜗 overview');
     });
 
     test('a throwing reprocess settles the page even when crash reporting throws too', () async {
@@ -395,7 +395,7 @@ void main() {
       expect(provider.lastFailedReprocessAppId, 'pg');
     });
 
-    test('forceOmi reaches the request only for Omi; a template request never forces Omi', () async {
+    test('forceOmi reaches the request only for 小蜗; a template request never forces 小蜗', () async {
       final seen = <(String?, bool)>[];
       final provider = summaryProvider(
         summaryConversation(),
@@ -498,14 +498,14 @@ void main() {
     });
   });
 
-  test('reprocessQuery: a template sends app_id, Omi sends source=omi, legacy regenerate sends nothing', () {
+  test('reprocessQuery: a template sends app_id, 小蜗 sends source=omi, legacy regenerate sends nothing', () {
     expect(reprocessQuery(appId: 'pg'), '?app_id=pg');
     expect(reprocessQuery(appId: 'pg', forceOmi: true), '?app_id=pg');
     expect(reprocessQuery(forceOmi: true), '?source=omi');
     expect(reprocessQuery(), '');
   });
 
-  test('"Make this my default" writes the server preference: a template sets it, Omi clears it', () async {
+  test('"Make this my default" writes the server preference: a template sets it, 小蜗 clears it', () async {
     final writes = <String?>[];
     final provider = summaryProvider(
       summaryConversation(),
@@ -546,7 +546,7 @@ void main() {
     expect(provider.defaultSummaryTemplateAppId, 'pg');
   });
 
-  test('the default summary template is saved locally; null is Omi', () {
+  test('the default summary template is saved locally; null is 小蜗', () {
     final provider = summaryProvider(summaryConversation());
     addTearDown(provider.dispose);
     expect(provider.defaultSummaryTemplateAppId, 'omi-default-summary');

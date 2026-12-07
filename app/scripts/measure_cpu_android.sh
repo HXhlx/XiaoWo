@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Android CPU Measurement Script for Omi App
+# Android CPU Measurement Script for 小蜗 App
 #
 # Usage:
 #   ./measure_cpu_android.sh -p <package> [-s <device>] [-n <samples>] [-d <delay>] [-o <csv>]

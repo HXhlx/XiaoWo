@@ -5,7 +5,7 @@ import java.util.Locale
 /**
  * Pure policy for the Android on-device live preview (display only; never
  * the record). Engine order: the OS on-device recognizer (API 33+, language
- * already installed) here; Omi's downloaded Whisper model is the Dart-side
+ * already installed) here; 小蜗's downloaded Whisper model is the Dart-side
  * fallback; otherwise none. Never a cloud recognizer, never a model download.
  */
 object LivePreviewPolicy {

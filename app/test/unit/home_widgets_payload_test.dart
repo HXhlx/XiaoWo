@@ -39,7 +39,7 @@ void main() {
       });
       expect(devices[1]['connected'], false);
       expect(devices[1]['battery'], -1, reason: 'a device that is not connected has no live battery');
-      expect(devices[2]['image'], 'device-omi', reason: 'an Omi pendant shows the photo the app shows');
+      expect(devices[2]['image'], 'device-omi', reason: 'a 小蜗 pendant shows the photo the app shows');
     });
 
     test('nothing connected: every paired device, none live; the phone is never listed', () {

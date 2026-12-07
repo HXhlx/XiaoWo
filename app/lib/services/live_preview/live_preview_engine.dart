@@ -52,7 +52,7 @@ class LivePreviewStart {
   final LivePreviewEngineKind engine;
   final LivePreviewReason reason;
 
-  /// Whether Omi's own downloadable on-device model is present on this phone.
+  /// Whether 小蜗's own downloadable on-device model is present on this phone.
   final bool bundledInstalled;
 
   bool get running => engine != LivePreviewEngineKind.none;

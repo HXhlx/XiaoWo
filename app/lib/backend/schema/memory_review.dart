@@ -1,6 +1,6 @@
 import 'package:omi/backend/schema/gen/users_wire.g.dart' as wire;
 
-/// One memory Omi says it learned, as referenced by the daily summary.
+/// One memory 小蜗 says it learned, as referenced by the daily summary.
 ///
 /// Deliberately carries no review verdict: `user_review`/`edited` are read live
 /// from the memory itself (`MemoriesProvider`), so a vote cast on one device is

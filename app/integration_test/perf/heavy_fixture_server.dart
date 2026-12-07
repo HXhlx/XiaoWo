@@ -10,7 +10,7 @@ import 'heavy_fixture.dart';
 /// talks to itself over loopback with the real HTTP client.
 ///
 /// Profile builds never arm the debug fixture-authority registry, so requests
-/// carry no Omi credentials — this fixture is deliberately credential-free.
+/// carry no 小蜗 credentials — this fixture is deliberately credential-free.
 ///
 /// Shape decisions (each mirrors a heavy-account offline-ish cold start):
 ///  - `/v1/conversations*` → 200 with an empty page: the provider then

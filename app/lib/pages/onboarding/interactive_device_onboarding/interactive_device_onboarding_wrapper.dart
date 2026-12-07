@@ -69,7 +69,7 @@ class _InteractiveDeviceOnboardingWrapperState extends State<InteractiveDeviceOn
     // Cancel only a tutorial-owned voice session. Opening Settings → Device
     // Tutorial attaches CaptureProvider in the post-frame callback before the
     // user starts the flow; exiting the intro must not discard an unrelated
-    // in-flight Omi voice command. `_showIntro` stays true until `_startTutorial`.
+    // in-flight 小蜗 voice command. `_showIntro` stays true until `_startTutorial`.
     if (!_showIntro) {
       _captureProvider?.cancelTutorialOwnedVoiceSession();
     }

@@ -49,7 +49,7 @@ String? recentChangeSourceTitle(ReviewChange change) {
   return conversation == null ? null : recentChangeRefLabel(conversation);
 }
 
-/// When the source happened, falling back to when Omi made the change.
+/// When the source happened, falling back to when 小蜗 made the change.
 DateTime recentChangeSourceTime(ReviewChange change) =>
     change.diff?.sourceStartedAt ?? change.context?.conversationDate ?? change.createdAt;
 

@@ -39,23 +39,23 @@ enum SiriDebugProbe {
             NSLog("[SiriSceneProbe] syntheticIndexStage=published")
             let now = CheckedIntegerConversion.epochMs()
             try await SiriSnapshotStore.shared.upsert([
-                SiriConversation(id: "spotlight-conversation", title: "Spotlight Omi Probe Conversation",
+                SiriConversation(id: "spotlight-conversation", title: "Spotlight 小蜗 Probe Conversation",
                                  summary: "Synthetic probe", startedAtMs: now, updatedAtMs: now)
             ], uid: uid)
             NSLog("[SiriSceneProbe] syntheticIndexStage=conversation")
             try await SiriSnapshotStore.shared.upsert([
-                SiriMemory(id: "spotlight-memory", content: "Spotlight Omi Probe Memory",
+                SiriMemory(id: "spotlight-memory", content: "Spotlight 小蜗 Probe Memory",
                            createdAtMs: now, expiresAtMs: nil)
             ], uid: uid)
             NSLog("[SiriSceneProbe] syntheticIndexStage=memory")
             try await SiriSnapshotStore.shared.upsert([
-                SiriTask(id: "spotlight-task", title: "Spotlight Omi Probe Task", completed: false,
+                SiriTask(id: "spotlight-task", title: "Spotlight 小蜗 Probe Task", completed: false,
                          createdAtMs: now, dueAtMs: nil, completedAtMs: nil)
             ], uid: uid)
             try await SiriSnapshotStore.shared.rebuildIndex()
             NSLog("[SiriSceneProbe] syntheticIndex=ready owner=%@", uid)
             let found: Int = await withCheckedContinuation { continuation in
-                let query = CSSearchQuery(queryString: "title == \"Spotlight Omi Probe Conversation\"",
+                let query = CSSearchQuery(queryString: "title == \"Spotlight 小蜗 Probe Conversation\"",
                                           queryContext: nil)
                 query.completionHandler = { error in
                     NSLog("[SiriSceneProbe] syntheticQueryError=%@", String(describing: error))
@@ -253,7 +253,7 @@ enum SiriDebugProbe {
             let decodedDraft = encodedRoute.flatMap { URLComponents(string: $0)?.queryItems?.first?.value }
             NSLog("[SiriProbe] askOmiDraftEncoding=%@",
                   decodedDraft == reservedDraft && encodedRoute?.contains("%2B") == true ? "PASS" : "FAIL")
-            let normalizedQuestion = cleanedSiriQuestion("  Ask Omi about what I did today  ")
+            let normalizedQuestion = cleanedSiriQuestion("  Ask 小蜗 about what I did today  ")
             let normalizedFallback = cleanedSiriQuestion("Ask about what I did today")
             let normalizedBareCarrier = cleanedSiriQuestion("Ask what I did today")
             NSLog("[SiriProbe] askOmiQuestionRouting=%@",
@@ -534,7 +534,7 @@ enum SiriDebugProbe {
                         query.start()
                     }
                     NSLog("[SiriProbe] spotlightFetch=%d", fetched)
-                    for title in ["Conversations", "Memories", "Omi"] {
+                    for title in ["Conversations", "Memories", "小蜗"] {
                         let count: Int = await withCheckedContinuation { continuation in
                             let query = CSSearchQuery(queryString: "title == \"\(title)\"", queryContext: nil)
                             query.completionHandler = { error in
@@ -706,16 +706,16 @@ enum SiriDebugProbe {
                           SiriSnapshotStore.shared.tasks(ids: [oldTask.id]).isEmpty ? "PASS" : "FAIL")
                     NSLog("[SiriProbe] deviceListeningDialog=%@",
                           SiriListeningFailure(pigeonCode: "device_already_listening").spokenDialog(starting: true) ==
-                          "Omi is already listening from your device." ? "PASS" : "FAIL")
+                          "小蜗 is already listening from your device." ? "PASS" : "FAIL")
                     NSLog("[SiriProbe] listeningFailureDialogs=%@",
                           SiriListeningFailure(pigeonCode: "recording_off").spokenDialog(starting: true) ==
-                            "Turn on audio recording in Omi first." &&
+                            "Turn on audio recording in 小蜗 first." &&
                           SiriListeningFailure(pigeonCode: "mic_permission_denied").spokenDialog(starting: true) ==
-                            "Allow microphone access in Omi first." &&
+                            "Allow microphone access in 小蜗 first." &&
                           SiriListeningFailure(pigeonCode: "capture_paused").spokenDialog(starting: true) ==
-                            "Omi is paused. Open Omi to resume." &&
+                            "小蜗 is paused. Open 小蜗 to resume." &&
                           SiriListeningFailure(pigeonCode: "nothing_to_stop").spokenDialog(starting: false) ==
-                            "Omi isn't listening right now." ? "PASS" : "FAIL")
+                            "小蜗 isn't listening right now." ? "PASS" : "FAIL")
                     defaults.removeObject(forKey: SiriStorageNamespace.current.ownerKey)
                     NSLog("[SiriProbe] ownerMissingVisible=%d", SiriSnapshotStore.shared.memories(ids: nil).count)
                     try await SiriSnapshotStore.shared.bind(uid: "siri-probe-next")
@@ -776,7 +776,7 @@ enum SiriDebugProbe {
                         NSLog("[SiriProbe] unsupportedNoteFolder=%@ spoken=%@",
                               SiriProbeURLProtocol.requestCount == beforeUnsupported &&
                               (error as? LocalizedError)?.errorDescription ==
-                              "Omi can only save note text to Memories." ? "PASS" : "FAIL",
+                              "小蜗 can only save note text to Memories." ? "PASS" : "FAIL",
                               (error as? LocalizedError)?.errorDescription ?? "nil")
                     }
                     var extraTask = CreateOmiTaskIntent()
@@ -789,7 +789,7 @@ enum SiriDebugProbe {
                         NSLog("[SiriProbe] unsupportedTaskFields=%@ spoken=%@",
                               SiriProbeURLProtocol.requestCount == beforeUnsupported &&
                               (error as? LocalizedError)?.errorDescription ==
-                              "Omi can only create tasks with a title, due date, and the Omi list." ? "PASS" : "FAIL",
+                              "小蜗 can only create tasks with a title, due date, and the 小蜗 list." ? "PASS" : "FAIL",
                               (error as? LocalizedError)?.errorDescription ?? "nil")
                     }
                     for status in [401, 402, 429, 500, 200, 0] {

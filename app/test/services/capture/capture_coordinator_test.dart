@@ -1313,12 +1313,12 @@ void main() {
       phase: CapturePhase.pendantLive,
     ),
     (
-      name: 'speech-profile hold survives Omi call end without reopening pendant',
+      name: 'speech-profile hold survives 小蜗 call end without reopening pendant',
       steps: [0, 2, 29, 6, 7],
       phase: CapturePhase.idle,
     ),
     (name: 'pause during an OS interruption survives its end', steps: [2, 13, 4, 14], phase: CapturePhase.phonePaused),
-    (name: 'deferred Omi call does not pause a live phone mic', steps: [2, 6], phase: CapturePhase.phoneLive),
+    (name: 'deferred 小蜗 call does not pause a live phone mic', steps: [2, 6], phase: CapturePhase.phoneLive),
     (name: 'phone interruption restores the same owner', steps: [2, 13, 14], phase: CapturePhase.phoneLive),
     (name: 'no resumed pendant after disconnect during phone handoff', steps: [0, 2, 1, 3], phase: CapturePhase.idle),
     (
@@ -2788,7 +2788,7 @@ void main() {
     }, pendantCodec: BleAudioCodec.opus);
   });
 
-  test('settings and reconnect under an Omi call never open a pendant socket', () async {
+  test('settings and reconnect under a 小蜗 call never open a pendant socket', () async {
     await withReviewWorld((world) async {
       world.deviceConnection = ScriptedDeviceConnection();
       await world.controller.streamDeviceRecording(device: pendant);

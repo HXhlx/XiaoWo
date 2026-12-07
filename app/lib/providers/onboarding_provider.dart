@@ -225,7 +225,7 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
     notifyListeners();
   }
 
-  /// Whether Omi may scan for and connect to Bluetooth devices, read without prompting.
+  /// Whether 小蜗 may scan for and connect to Bluetooth devices, read without prompting.
   Future<bool> readBluetoothPermission() async {
     final granted = Platform.isIOS
         ? (await AccessorySetup.instance.isActive() || await Permission.bluetooth.isGranted)
@@ -235,14 +235,14 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
   }
 
   /// Starts looking for nearby devices in the background, without prompts, when Bluetooth is
-  /// already allowed. "Connect your Omi" then shows the device the moment it opens.
+  /// already allowed. "Connect your 小蜗" then shows the device the moment it opens.
   Future<void> startQuietDeviceScan() async {
     if (_isDisposed || isConnected) return;
     // iOS 18+: devices are found by Apple's accessory picker, not by the app's scan.
     if (await AccessorySetup.instance.isActive()) return;
     if (!await readBluetoothPermission()) return;
     // Only when the radio is already on: an off adapter would raise the shared "Enable Bluetooth"
-    // guidance over an unrelated step. "Connect your Omi" handles that case itself.
+    // guidance over an unrelated step. "Connect your 小蜗" handles that case itself.
     try {
       if (BluetoothReadiness.parse(await BleHostApi().getBluetoothState()) != BluetoothAdapterState.on) return;
     } catch (_) {
@@ -254,8 +254,8 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
   }
 
   /// Ends a search screen's session: stops scanning and clears "nothing found", so the next search
-  /// screen (onboarding's Connect Omi or the in-app pairing page, which share this provider) starts
-  /// fresh instead of opening on a stale "No Omi Found".
+  /// screen (onboarding's Connect 小蜗 or the in-app pairing page, which share this provider) starts
+  /// fresh instead of opening on a stale "No 小蜗 Found".
   void endSearch() {
     cancelActiveScan();
     enableInstructions = false;
@@ -568,7 +568,7 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
     await deviceProvider?.initiateConnection("Onboarding");
   }
 
-  /// Arms the delayed "No Omi Found" help (Scan Again, pairing guide, Contact Support). A blocked
+  /// Arms the delayed "No 小蜗 Found" help (Scan Again, pairing guide, Contact Support). A blocked
   /// search arms it too, so the help never depends on discovery having started; only a scan that
   /// actually ran reports Device Scan Empty (a blocked one already reported Device Pairing Blocked).
   void _armInstructionsTimer(int epoch, {required bool scanStarted}) {

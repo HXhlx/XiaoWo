@@ -22,8 +22,8 @@ import '../helpers/sfpro_font_fixtures.dart';
 import '../spine/c7_registry_test.dart' show RecordingAdapter;
 import '../support/surface_render.dart';
 
-// Check My Omi on the cancel feedback step: only for the two reasons a device check can fix and only
-// with a connected or remembered Omi; opens the device page, comes back with the typed text, and never
+// Check My 小蜗 on the cancel feedback step: only for the two reasons a device check can fix and only
+// with a connected or remembered 小蜗; opens the device page, comes back with the typed text, and never
 // adds a step to cancelling.
 
 class _Usage extends UsageProvider {
@@ -51,7 +51,7 @@ DeviceProvider _device({BtDevice? connected, BtDevice? paired}) => DeviceProvide
 final _omi = BtDevice(name: 'Omi', id: 'AA:BB', type: DeviceType.omi, rssi: 0);
 final _plaud = BtDevice(name: 'Plaud', id: 'CC:DD', type: DeviceType.plaud, rssi: 0);
 final _forgotten = BtDevice(name: '', id: '', type: DeviceType.omi, rssi: 0);
-// One OmiGlass: advertised as Omi, resolved as OpenGlass once the provider read its capabilities.
+// One OmiGlass: advertised as 小蜗, resolved as OpenGlass once the provider read its capabilities.
 final _glassAdvertisedAsOmi = BtDevice(name: 'Omi', id: 'EE:FF', type: DeviceType.omi, rssi: 0);
 final _glassResolved = BtDevice(name: 'Omi', id: 'EE:FF', type: DeviceType.openglass, rssi: 0);
 
@@ -182,20 +182,20 @@ void main() {
 
   for (final entry in reasons.entries) {
     final shows = withLink.contains(entry.key);
-    testWidgets('${entry.key}: Check My Omi ${shows ? 'shows' : 'is absent'}; Continue and Skip unchanged',
+    testWidgets('${entry.key}: Check My 小蜗 ${shows ? 'shows' : 'is absent'}; Continue and Skip unchanged',
         (tester) async {
       final l10n = await _pumpFlow(tester);
       await _pickReason(tester, entry.value(l10n), l10n);
 
       expect(_link, shows ? findsOneWidget : findsNothing);
-      if (shows) expect(find.text('Check My Omi'), findsOneWidget);
+      if (shows) expect(find.text('Check My 小蜗'), findsOneWidget);
       expect(_button(l10n.continueButton).hitTestable(), findsOneWidget);
       expect(_button(l10n.skipForNow).hitTestable(), findsOneWidget);
     });
   }
 
   for (final key in withLink) {
-    testWidgets('$key: Check My Omi opens the device page, Back keeps the text, Continue confirms in one tap',
+    testWidgets('$key: Check My 小蜗 opens the device page, Back keeps the text, Continue confirms in one tap',
         (tester) async {
       final l10n = await _pumpFlow(tester);
       await _pickReason(tester, reasons[key]!(l10n), l10n);
@@ -223,7 +223,7 @@ void main() {
     });
   }
 
-  testWidgets('largest text: Continue, Skip For Now and Check My Omi stay readable and reachable', (tester) async {
+  testWidgets('largest text: Continue, Skip For Now and Check My 小蜗 stay readable and reachable', (tester) async {
     final l10n = await _pumpFlow(tester, textScale: 53 / 17);
     await _pickReason(tester, l10n.cancelReasonNotUsing, l10n);
 
@@ -266,15 +266,15 @@ void main() {
       await expectLink(tester, false, saved: _forgotten, device: _device(paired: _forgotten));
     });
 
-    testWidgets('a remembered device that is not an Omi: no link', (tester) async {
+    testWidgets('a remembered device that is not a 小蜗: no link', (tester) async {
       await expectLink(tester, false, saved: _plaud, device: _device(paired: _plaud));
     });
 
-    testWidgets('saved Omi before the device provider hydrates it: link shows', (tester) async {
+    testWidgets('saved 小蜗 before the device provider hydrates it: link shows', (tester) async {
       await expectLink(tester, true, savedOmi: true, device: _device(), render: 'saved-pairing-before-hydration');
     });
 
-    testWidgets('OmiGlass advertised as Omi, resolved as OpenGlass: no link', (tester) async {
+    testWidgets('OmiGlass advertised as 小蜗, resolved as OpenGlass: no link', (tester) async {
       await expectLink(tester, false,
           saved: _glassResolved, device: _device(connected: _glassAdvertisedAsOmi, paired: _glassResolved));
     });
@@ -306,11 +306,11 @@ void main() {
       expect(find.text('Mic seems off'), findsOneWidget);
     });
 
-    testWidgets('remembered Omi, disconnected: link shows', (tester) async {
+    testWidgets('remembered 小蜗, disconnected: link shows', (tester) async {
       await expectLink(tester, true, device: _device(paired: _omi));
     });
 
-    testWidgets('connected Omi: link shows', (tester) async {
+    testWidgets('connected 小蜗: link shows', (tester) async {
       await expectLink(tester, true, device: _device(connected: _omi));
     });
   });

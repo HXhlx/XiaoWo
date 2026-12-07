@@ -24,7 +24,7 @@ import 'package:omi/services/experiments/free_tier_on_device_stt_gate.dart';
 import 'package:omi/ui/prompts/prompt_queue.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
-// A free Omi owner gets the paywall at the first summary they read and at the first conversation
+// A free 小蜗 owner gets the paywall at the first summary they read and at the first conversation
 // the free allowance locks: once per moment, never within 72h of another paywall, never for a paying
 // reader or one whose subscription UI is hidden, and the first-summary offer only with a trial left.
 
@@ -333,7 +333,7 @@ void main() {
     expect(opened, isEmpty);
   });
 
-  test('only Omi owners: paired here, or the conversation came from an Omi', () async {
+  test('only 小蜗 owners: paired here, or the conversation came from a 小蜗', () async {
     expect(ValueMomentPaywall.ownsOmi(_conversation(source: ConversationSource.phone)), isFalse);
     expect(ValueMomentPaywall.ownsOmi(_conversation(source: null)), isFalse);
     expect(ValueMomentPaywall.ownsOmi(_conversation(source: ConversationSource.limitless)), isFalse);
@@ -504,7 +504,7 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('an Omi conversation the free allowance locked queues the cap offer', (tester) async {
+    testWidgets('a 小蜗 conversation the free allowance locked queues the cap offer', (tester) async {
       await pumpRow(tester, _conversation(locked: true));
       expect(PromptQueue.instance.pendingIds, ['value-moment-free_cap']);
     });

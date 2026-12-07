@@ -13,7 +13,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/other/temp.dart';
 
-/// Review: the few questions only the user can answer. Omi tidies everything else on its own;
+/// Review: the few questions only the user can answer. 小蜗 tidies everything else on its own;
 /// what it changed is behind the quiet Recent Changes link.
 class ReviewPage extends StatefulWidget {
   const ReviewPage({super.key, this.probeDreamReport});

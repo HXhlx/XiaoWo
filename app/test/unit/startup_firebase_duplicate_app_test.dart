@@ -39,7 +39,7 @@ void main() {
       // storageBucket against the native ones, disagreed, and threw
       // `[core/duplicate-app]`. That throw escaped _init() before the first frame,
       // so runApp() was never reached and the user got StartupFailureApp with
-      // "Omi could not start" — with a working native Firebase app right there.
+      // "小蜗 could not start" — with a working native Firebase app right there.
       const native = _App('omi-project');
       var apps = <_App>[];
       var initializeCalls = 0;

@@ -67,7 +67,7 @@ void main() {
 
     await openPage(tester);
 
-    final forwardingRow = find.widgetWithText(OmiSettingsRow, 'Send raw audio to Omi');
+    final forwardingRow = find.widgetWithText(OmiSettingsRow, 'Send raw audio to 小蜗');
     OmiSwitch forwardingTile() =>
         tester.widget<OmiSwitch>(find.descendant(of: forwardingRow, matching: find.byType(OmiSwitch)));
 

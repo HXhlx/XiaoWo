@@ -1,12 +1,12 @@
 ---
 name: mobile-app-flows
-description: "Understand and explore the Omi Flutter mobile app's UI flows, navigation patterns, and widget architecture. Use when developing features, fixing bugs, or verifying changes in app/lib/ Dart files. Provides agent-flutter commands to explore the live app, understand how screens connect, and verify your work."
+description: "Understand and explore the 小蜗 Flutter mobile app's UI flows, navigation patterns, and widget architecture. Use when developing features, fixing bugs, or verifying changes in app/lib/ Dart files. Provides agent-flutter commands to explore the live app, understand how screens connect, and verify your work."
 allowed-tools: Bash, Read, Glob, Grep
 ---
 
-# Omi Mobile App — Flows & Exploration
+# 小蜗 Mobile App — Flows & Exploration
 
-This skill teaches you the Omi Flutter mobile app's navigation structure, screen architecture, and widget patterns. Use it when developing features (to understand how the app works), fixing bugs (to navigate to the affected screen), or verifying changes (to confirm your code works in the live app).
+This skill teaches you the 小蜗 Flutter mobile app's navigation structure, screen architecture, and widget patterns. Use it when developing features (to understand how the app works), fixing bugs (to navigate to the affected screen), or verifying changes (to confirm your code works in the live app).
 
 > **Verifying changes (agents and contributors):** this skill drives a *live*
 > app on an emulator/device and assumes a manually-authenticated session
@@ -120,14 +120,14 @@ Onboarding (wrapper.dart)
 ├── Pocket (variants/pocket/pocket_onboarding_flow.dart)
 │   ├── Name, when missing from the account
 │   ├── Notifications → Location → Background activity (Android only)
-│   ├── Primary Language → Pair Omi or continue without it
-│   ├── Omi is already listening (first_memory/first_memory_step.dart)
+│   ├── Primary Language → Pair 小蜗 or continue without it
+│   ├── 小蜗 is already listening (first_memory/first_memory_step.dart)
 │   ├── Pendant button walkthrough (eligible paired CV1 only)
 │   └── How did you hear about us? → Home
 └── Returning users with missing permissions → permissions interstitial → Home
 
 Home (home/page.dart) — main app after auth, 4-slot bottom nav
-├── ["Ask Omi" input bar] → Chat (chat/page.dart) — full-width bar above bottom nav, not a tab
+├── ["Ask 小蜗" input bar] → Chat (chat/page.dart) — full-width bar above bottom nav, not a tab
 │   ├── Message history, "Ask anything" field, AI responses
 │   └── AI-message action row: Copy ("✨ Message copied to clipboard" snackbar), thumbs up, thumbs down, Share
 ├── [mic in the bar] → Chat with voice auto-start
@@ -183,7 +183,7 @@ Scaffold key (`settings_page_<page>`); rows on group/Account pages are `settings
 │   └── Permissions (permissions_page.dart) — microphone, Bluetooth, notifications
 ├── Recording & Transcription [settings_group_recording] → settings_groups.dart
 │   ├── Transcription (transcription_settings_page.dart) — provider value; Language; Custom Vocabulary
-│   ├── Voice Profile → Teach Omi your voice (voice_profile/voice_profile_page.dart); Identifying Others (people.dart)
+│   ├── Voice Profile → Teach 小蜗 your voice (voice_profile/voice_profile_page.dart); Identifying Others (people.dart)
 │   ├── Voice Response (picker sheet); Conversation Timeout (picker)
 │   └── Recording (BETA): Transcribe Later switch; Background Mode switch (Android only)
 ├── Notifications & Display [settings_group_notifications] → settings_groups.dart
@@ -225,9 +225,9 @@ Connected Device (home/device.dart) — requires BLE
 ├── Actions: Firmware Update, SD Card Sync, Disconnect, Unpair
 └── Device info: Product, Model, Manufacturer, Firmware, ID, Serial
 
-Voice Profile — Teach Omi your voice (voice_profile/voice_profile_page.dart; also Home's "Teach Omi your voice" card)
+Voice Profile — Teach 小蜗 your voice (voice_profile/voice_profile_page.dart; also Home's "Teach 小蜗 your voice" card)
 ├── Same view as onboarding (voice_profile/teach_voice_view.dart): free talk, live transcript, sound meter, voice-sample progress
-├── Listens through the Omi when one is connected, else the phone mic (asks for the mic first)
+├── Listens through the 小蜗 when one is connected, else the phone mic (asks for the mic first)
 └── Continue (after 15 words) closes the talk into a conversation on Home and replaces the voice profile; Skip leaves
 ```
 
@@ -242,7 +242,7 @@ Voice Profile — Teach Omi your voice (voice_profile/voice_profile_page.dart; a
   slot 3 = Apps marketplace ("Search apps" / "Featured")
 
 **Chat entry point (not a bottom-nav tab):**
-- Open chat by tapping the "Ask Omi" input bar on the home screen — a full-width gesture
+- Open chat by tapping the "Ask 小蜗" input bar on the home screen — a full-width gesture
   element directly above the bottom nav (~y=756, w≈382 on a 414pt-wide screen; verified iOS 2026-07-11)
 
 **Settings gear:**
@@ -295,10 +295,10 @@ Every flow lists `prerequisites:` — conditions that MUST be true before runnin
 | Prerequisite | What it means | How to achieve (Android) | How to achieve (iOS) |
 |-------------|---------------|--------------------------|----------------------|
 | `auth_ready` | User completed sign-in (Google or Apple), app shows home screen | Run `bash setup.sh android` → launch app → complete Google Sign-In flow → complete onboarding | Run `bash setup.sh ios` → launch on simulator or device → complete Google/Apple Sign-In → complete onboarding |
-| `signed_out` | Fresh app, user NOT signed in, shows Get Started screen | Uninstall + reinstall, or clear app data via Settings → Apps → Omi → Clear Data | Delete app from simulator/device and reinstall |
+| `signed_out` | Fresh app, user NOT signed in, shows Get Started screen | Uninstall + reinstall, or clear app data via Settings → Apps → 小蜗 → Clear Data | Delete app from simulator/device and reinstall |
 | `microphone_permission` | App has mic permission granted | When app requests mic permission during use, tap "Allow". Or pre-grant: `adb shell pm grant com.friend.ios.dev android.permission.RECORD_AUDIO` | When app requests mic permission, tap "Allow" in the iOS permission dialog |
 | `ble_on` | Bluetooth enabled on device | Enable Bluetooth in device Settings → Connected Devices. **Emulators/simulators do not support BLE** — requires physical device | Enable Bluetooth in device Settings. **iOS Simulator has no BLE** — requires physical iPhone |
-| `omi_device_connected` | Omi hardware paired and connected via BLE | Power on Omi device within BLE range → app auto-discovers on home screen → tap Connect. **Physical device only** | Same — power on Omi, app discovers it. **Physical iPhone only** |
+| `omi_device_connected` | 小蜗 hardware paired and connected via BLE | Power on 小蜗 device within BLE range → app auto-discovers on home screen → tap Connect. **Physical device only** | Same — power on 小蜗, app discovers it. **Physical iPhone only** |
 | `phone_number_verified` | Phone number added and verified in settings | Settings → Phone Calls → add phone number → receive SMS → enter code. Requires real phone number | Same flow — requires real phone number that receives SMS |
 | `developer_settings_enabled` | Developer Settings screen is open | Settings drawer → scroll down → tap "Developer Settings" (visible to all users) | Same navigation path |
 | `adb_access` | Shell access for locale/prefs manipulation (Android only) | Debug build + `adb` in PATH. Verify: `adb shell run-as com.friend.ios.dev ls shared_prefs/` | Not applicable — iOS equivalent uses `xcrun simctl` for simulator or Xcode for device |
@@ -312,7 +312,7 @@ auth_ready ─── launch app → sign in with Google/Apple → complete onboa
   ├── microphone_permission  (grant when prompted, or pre-grant via platform tools)
   ├── developer_settings_enabled  (navigate in-app to Settings → Developer Settings)
   ├── phone_number_verified  (in-app SMS verification — manual step)
-  ├── ble_on + omi_device_connected  (physical device + physical Omi hardware)
+  ├── ble_on + omi_device_connected  (physical device + physical 小蜗 hardware)
   └── adb_access  (Android debug builds only — for locale manipulation)
 ```
 
@@ -400,7 +400,7 @@ Home (24 elements: 17 gesture, 3 icon, 4 inkwell)
 │   ├── Apps Sub-page (14 el: 3 elevated, 6 gesture, 1 icon, 4 inkwell)
 │   ├── App Form (5 el: 1 elevated, 2 gesture, 1 icon, 1 textfield)
 │   └── Back → Home
-├── [Ask Omi] Chat (22 el: 19 gesture, 1 textbutton, 2 textfield)
+├── [Ask 小蜗] Chat (22 el: 19 gesture, 1 textbutton, 2 textfield)
 │   ├── Delete Account (6 el: 1 checkbox, 4 gesture, 1 textfield)
 │   └── Back → Home
 ├── [record] Capturing (19 el: 2 elevated, 1 FAB, 9 gesture, 1 icon, 5 inkwell, 1 textfield)
@@ -450,9 +450,9 @@ Only flows that have been executed, verified, and pushed through the v2 flow-wal
 | Flow | Steps | Prerequisites | What it tests | Reports |
 |------|-------|--------------|---------------|---------|
 | `flows/login.yaml` | 5 | signed_out | Auth screen → Google Sign-In → consent → OAuth → home | [normal](https://flow-walker.beastoin.workers.dev/runs/hao5vbBsBI.html), [replay](https://flow-walker.beastoin.workers.dev/runs/-aeMGlV88w.html) |
-| `flows/onboarding.yaml` | 9 | signed_out + auth | Name → Language → Found Omi → Permissions → Review → Speech → Knowledge → Complete → Home | [normal](https://flow-walker.beastoin.workers.dev/runs/UHqa8Fysj2.html), [replay](https://flow-walker.beastoin.workers.dev/runs/B9Py6uoJaO.html) |
+| `flows/onboarding.yaml` | 9 | signed_out + auth | Name → Language → Found 小蜗 → Permissions → Review → Speech → Knowledge → Complete → Home | [normal](https://flow-walker.beastoin.workers.dev/runs/UHqa8Fysj2.html), [replay](https://flow-walker.beastoin.workers.dev/runs/B9Py6uoJaO.html) |
 | `flows/logout.yaml` | 5 | auth_ready | Home → Settings → Sign Out → Confirm → Auth screen | [normal](https://flow-walker.beastoin.workers.dev/runs/SH4MXH9gkv.html), [replay](https://flow-walker.beastoin.workers.dev/runs/NcZlCUW0W7.html) |
-| `flows/ask-omi-chat.yaml` | 9 | auth_ready | Home → Ask Omi → Chat page → Type message → AI response → Chat apps drawer → Home | [normal](https://flow-walker.beastoin.workers.dev/runs/O5h8bR6izW.html) |
+| `flows/ask-omi-chat.yaml` | 9 | auth_ready | Home → Ask 小蜗 → Chat page → Type message → AI response → Chat apps drawer → Home | [normal](https://flow-walker.beastoin.workers.dev/runs/O5h8bR6izW.html) |
 
 When you modify a Dart file, check if any flow's `covers:` includes it. If so, that flow describes the user journey your change affects — use it to understand context and verify your work.
 

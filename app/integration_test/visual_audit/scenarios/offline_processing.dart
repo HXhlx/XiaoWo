@@ -1,4 +1,4 @@
-// Recordings that are not conversations yet, and what Omi did on its own: Home's pending row in
+// Recordings that are not conversations yet, and what 小蜗 did on its own: Home's pending row in
 // Today, the On the Way page it opens, the Activity bell in the header and the Activity page.
 import 'dart:async';
 
@@ -291,7 +291,7 @@ final offlineProcessingScenarios = <AuditScenario>[
     id: 'device-catching-up-large',
     title: 'Device: a large backlog waiting on the pendant',
     page: 'lib/pages/settings/device_settings.dart (DeviceSettings)',
-    state: 'Three hours saved on Omi; nothing is moving it to the phone yet',
+    state: 'Three hours saved on 小蜗; nothing is moving it to the phone yet',
     run: (a) async {
       await _runDevice(
           a,
@@ -311,7 +311,7 @@ final offlineProcessingScenarios = <AuditScenario>[
     id: 'device-catching-up-transfer',
     title: 'Device: catching up from the pendant',
     page: 'lib/pages/settings/device_settings.dart (DeviceSettings)',
-    state: 'Three hours saved on Omi, downloading to the phone right now',
+    state: 'Three hours saved on 小蜗, downloading to the phone right now',
     run: (a) async {
       await _runDevice(
           a,
@@ -321,7 +321,7 @@ final offlineProcessingScenarios = <AuditScenario>[
           ]));
       final tile = find.byKey(const Key('device_stat_catching_up'));
       expect(tile, findsOneWidget);
-      expect(find.descendant(of: tile, matching: find.text('from your Omi')), findsOneWidget);
+      expect(find.descendant(of: tile, matching: find.text('from your 小蜗')), findsOneWidget);
       await a.shot('Catching up only while audio moves from the pendant');
     },
   ),
@@ -359,7 +359,7 @@ final offlineProcessingScenarios = <AuditScenario>[
             for (var i = 0; i < 20; i++) _wal(_at(0, 8, i), 1, WalStatus.miss),
           ]));
       final tile = find.byKey(const Key('device_stat_not_uploading'));
-      expect(find.descendant(of: tile, matching: find.text('catching up from your Omi')), findsOneWidget);
+      expect(find.descendant(of: tile, matching: find.text('catching up from your 小蜗')), findsOneWidget);
       await a.shot('The failure wins the tile and the transfer stays visible');
     },
   ),
@@ -472,7 +472,7 @@ final offlineProcessingScenarios = <AuditScenario>[
         scaffold: false,
         providers: [ChangeNotifierProvider<SyncProvider>.value(value: sync)],
       );
-      expect(find.textContaining('Moving audio from your Omi'), findsOneWidget);
+      expect(find.textContaining('Moving audio from your 小蜗'), findsOneWidget);
       await a.shot('Open On the Way while the pendant transfers');
     },
   ),
@@ -550,7 +550,7 @@ final offlineProcessingScenarios = <AuditScenario>[
     id: 'activity',
     title: 'Activity',
     page: 'lib/pages/activity/activity_page.dart (ActivityPage)',
-    state: 'Two recaps (one new since yesterday’s visit) and three changes Omi made on its own',
+    state: 'Two recaps (one new since yesterday’s visit) and three changes 小蜗 made on its own',
     run: (a) async {
       await a.pump(
         ActivityPage(

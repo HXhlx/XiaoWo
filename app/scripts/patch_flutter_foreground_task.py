@@ -241,7 +241,7 @@ HELPERS = """
             }
             return Notification.Builder(this, channelId)
                 .setSmallIcon(android.R.drawable.stat_notify_sync)
-                .setContentTitle("Omi")
+                .setContentTitle("小蜗")
                 .setOngoing(true)
                 .build()
         }

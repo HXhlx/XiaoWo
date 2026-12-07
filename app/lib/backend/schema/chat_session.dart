@@ -17,7 +17,7 @@ class ChatSessionSummary {
   final DateTime updatedAt;
   final int messageCount;
 
-  /// The chat app this session lives in (`telegram`, `imessage`), or null for an Omi app chat.
+  /// The chat app this session lives in (`telegram`, `imessage`), or null for an 小蜗 app chat.
   /// Channel sessions are read-only here: their replies go back to that app.
   final String? channel;
 
@@ -52,7 +52,7 @@ class ChatSessionSummary {
   /// An id and one parseable timestamp remain required — without them the row cannot be listed.
   ///
   /// `channel` and `channel_link_id` are read when present: the session list includes a chat
-  /// app's sessions only after the person turns on "Show these chats in the Omi app".
+  /// app's sessions only after the person turns on "Show these chats in the 小蜗 app".
   factory ChatSessionSummary.fromJson(Map<String, dynamic> json) {
     final channel = json['channel'];
     final linkId = json['channel_link_id'];

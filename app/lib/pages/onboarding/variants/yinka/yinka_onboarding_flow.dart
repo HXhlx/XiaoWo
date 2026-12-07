@@ -26,7 +26,7 @@ import 'package:omi/utils/other/temp.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
 /// Yinka's retained first-run onboarding (PR #21445): Name →
-/// Permissions → Language → Connect Omi → the activation (a first real conversation, its summary
+/// Permissions → Language → Connect 小蜗 → the activation (a first real conversation, its summary
 /// and to-dos, the paywall, the rating ask). Runs after sign-in and consent, like the web
 /// onboarding page; the native wrapper still owns completion through [onComplete], which saves,
 /// routes home and answers false when the save failed (the activation then stays, so the reader
@@ -50,7 +50,7 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
   static const int kActivationPage = 4;
 
   /// The steps the progress line counts, in order. The activation is a moment, not a form: it is
-  /// counted (so the line reads 4 of 5 on Connect Omi) but drawn without a line.
+  /// counted (so the line reads 4 of 5 on Connect 小蜗) but drawn without a line.
   static const List<int> kProgressSteps = [
     kNamePage,
     kPermissionsPage,
@@ -74,11 +74,11 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
       resumeKey(SharedPreferencesUtil().uid),
       defaultValue: kNamePage,
     );
-    // The activation listens afresh: a reader killed there comes back to Connect Omi.
+    // The activation listens afresh: a reader killed there comes back to Connect 小蜗.
     _index = saved >= kNamePage && saved <= kConnectOmiPage ? saved : kNamePage;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      // Start looking for the reader's Omi now, so "Connect your Omi" can show it at once.
+      // Start looking for the reader's 小蜗 now, so "Connect your 小蜗" can show it at once.
       unawaited(context.read<OnboardingProvider>().startQuietDeviceScan());
     });
   }
@@ -98,7 +98,7 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
 
   void _goNext() => _show(_index + 1);
 
-  /// The step before the current one, or null when there is nothing to go back to. Connect Omi is
+  /// The step before the current one, or null when there is nothing to go back to. Connect 小蜗 is
   /// the threshold into the experience: no way back into the setup questions (language and
   /// permissions can be changed later in Settings); the activation is not a form either.
   int? get _previousStep {
@@ -117,8 +117,8 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
 
   Future<void> _leaveConnectOmi(OnboardingDeviceChoice choice) async {
     _deviceChoice = choice;
-    PlatformManager.instance.analytics.onboardingStepCompleted('Connect Omi');
-    // A reader who just connected an Omi learns its button now, before trying it; the tutorial
+    PlatformManager.instance.analytics.onboardingStepCompleted('Connect 小蜗');
+    // A reader who just connected a 小蜗 learns its button now, before trying it; the tutorial
     // marks itself done, so Home won't show it again.
     if (choice == OnboardingDeviceChoice.connected && _needsDeviceTutorial()) {
       await routeToPage(context, const InteractiveDeviceOnboardingWrapper());
@@ -236,7 +236,7 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
             child: _StepTransition(
               index: _index,
               forward: _forward,
-              // Arriving at Connect Omi is a moment, not another form: a plain cross-fade lets the
+              // Arriving at Connect 小蜗 is a moment, not another form: a plain cross-fade lets the
               // step's own entrance carry it.
               fadeOnly: _index == kConnectOmiPage,
               child: _page(_index),

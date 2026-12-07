@@ -215,7 +215,7 @@ void main() {
     expect(p.sourceSpeakerId('b', 99), 1);
     p.dispose();
   });
-  test('large recordings reserve Omi identity while allocating display voices', () async {
+  test('large recordings reserve 小蜗 identity while allocating display voices', () async {
     final p = ConversationDetailProvider(
       assignSpeaker: (_, __, {isUser, personId, speakerId}) async => true,
       fetchRecording: (_) async => RecordingTranscript([

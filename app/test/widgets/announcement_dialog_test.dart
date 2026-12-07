@@ -14,7 +14,7 @@ Announcement _announcement() => Announcement.fromJson({
       'type': 'announcement',
       'created_at': '2026-09-01T00:00:00Z',
       'active': true,
-      'content': {'title': 'Meet Omi Memories', 'body': 'Everything you said, remembered.'},
+      'content': {'title': 'Meet 小蜗 Memories', 'body': 'Everything you said, remembered.'},
     });
 
 void main() {
@@ -46,7 +46,7 @@ void main() {
     await open(tester);
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
-    expect(find.text('Meet Omi Memories'), findsOneWidget);
+    expect(find.text('Meet 小蜗 Memories'), findsOneWidget);
     expect(outcome, isNull);
   });
 

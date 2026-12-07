@@ -91,7 +91,7 @@ class NeedsAttentionSection extends StatelessWidget {
         final syncSilence = monitor.syncSilence;
         final acute = monitor.acuteEpisode;
         final ingressFailure = acute?.trigger == CaptureWedgeMonitor.triggerIngressRecoveryFailed;
-        // "Still recording on your Omi" only where the pendant is off the link and keeps audio on
+        // "Still recording on your 小蜗" only where the pendant is off the link and keeps audio on
         // the device. A pendant that is connected but silent may be discarding live frames, and an
         // exhausted ingress recovery proves ingress, not durability (INV-CAP-1): no claim for either.
         final retentionPlausible =

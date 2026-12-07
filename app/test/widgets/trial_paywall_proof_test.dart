@@ -13,7 +13,7 @@ import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/utils/analytics/analytics_adapter.dart';
 import 'package:omi/utils/analytics/analytics_manager.dart';
 
-// The trial paywall's proof block: two testimonials Omi publishes under a real name on
+// The trial paywall's proof block: two testimonials 小蜗 publishes under a real name on
 // https://www.omi.me/products/omi, word for word, between the feature list and the plan cards. No rating,
 // no count, no urgency. The pinned price line, button and legal links do not move.
 
@@ -164,7 +164,7 @@ void main() {
 
     await _scrollTo(tester, find.byKey(const Key('trial_paywall_yearly')));
     final proof = tester.getRect(_proof);
-    final features = tester.getRect(find.text('Unlimited Ask Omi'));
+    final features = tester.getRect(find.text('Unlimited Ask 小蜗'));
     final plans = tester.getRect(find.byKey(const Key('trial_paywall_yearly')));
     expect(proof.top, greaterThanOrEqualTo(features.bottom), reason: 'under the feature list');
     expect(proof.bottom, lessThanOrEqualTo(plans.top), reason: 'above the plan cards');

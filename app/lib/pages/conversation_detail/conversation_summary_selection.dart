@@ -62,7 +62,7 @@ class ConversationSummarySelection {
     return firstParty(conversation);
   }
 
-  /// Every summary [conversation] holds: Omi's own first (when it has one), then each non-empty
+  /// Every summary [conversation] holds: 小蜗's own first (when it has one), then each non-empty
   /// app result in server order — except results that share a source identity: duplicate app ids
   /// are valid read-only data, but sibling chips with the same `sourceKey` would both look
   /// selected and the second could never be resolved by key, so only the first is offered (the
@@ -79,7 +79,7 @@ class ConversationSummarySelection {
     ];
   }
 
-  /// Omi's own summary: the compatibility overview or the section projection, else empty.
+  /// 小蜗's own summary: the compatibility overview or the section projection, else empty.
   static ConversationSummarySelection firstParty(ServerConversation conversation) {
     final knownIDs = conversation.transcriptSegments.map((segment) => segment.id).where((id) => id.isNotEmpty);
     String presentable(String text) => repairNoteCitations(text, knownIDs).text;

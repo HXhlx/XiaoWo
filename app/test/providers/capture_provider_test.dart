@@ -1483,14 +1483,14 @@ void main() {
 
     test('returns false for empty device id (stale sentinel)', () {
       final provider = CaptureProvider();
-      // Simulate an Omi device with empty id — should be rejected to avoid
+      // Simulate a 小蜗 device with empty id — should be rejected to avoid
       // false positive where a sentinel device is treated as available.
       provider.updateRecordingDevice(_device(id: '', type: DeviceType.omi));
       expect(provider.hasNativeBleAudioRoute, isFalse);
       provider.dispose();
     });
 
-    test('returns true for Omi device with non-empty id', () {
+    test('returns true for 小蜗 device with non-empty id', () {
       final provider = CaptureProvider();
       provider.updateRecordingDevice(_device(id: 'AA:BB:CC:DD:EE:FF', type: DeviceType.omi));
       expect(provider.hasNativeBleAudioRoute, isTrue);
@@ -1661,7 +1661,7 @@ void main() {
       provider.dispose();
     });
 
-    test('enable rejects for empty-id Omi device (stale sentinel)', () async {
+    test('enable rejects for empty-id 小蜗 device (stale sentinel)', () async {
       final provider = CaptureProvider();
       provider.updateRecordingDevice(_device(id: '', type: DeviceType.omi));
 
@@ -1672,7 +1672,7 @@ void main() {
       provider.dispose();
     });
 
-    test('enable accepts for Omi device with valid id', () async {
+    test('enable accepts for 小蜗 device with valid id', () async {
       final provider = CaptureProvider();
       provider.updateRecordingDevice(_device(id: 'AA:BB:CC:DD:EE:FF', type: DeviceType.omi));
 
@@ -1685,7 +1685,7 @@ void main() {
       provider.dispose();
     });
 
-    test('keeps native Omi background audio disabled when Custom STT raw forwarding is off', () async {
+    test('keeps native 小蜗 background audio disabled when Custom STT raw forwarding is off', () async {
       await SharedPreferencesUtil().saveCustomSttConfig(
         const CustomSttConfig(provider: SttProvider.onDeviceWhisper, sendRawAudioToOmi: false),
       );
@@ -1800,7 +1800,7 @@ void main() {
       await SharedPreferencesUtil().saveCustomSttConfig(CustomSttConfig.defaultConfig);
     });
 
-    test('disables native Omi audio and schedules a websocket retry', () {
+    test('disables native 小蜗 audio and schedules a websocket retry', () {
       fakeAsync((async) {
         final provider = _NullSocketCaptureProvider();
         provider.updateRecordingDevice(_device(id: 'AA:BB:CC:DD:EE:FF', type: DeviceType.omi));
@@ -1846,7 +1846,7 @@ void main() {
       provider.dispose();
     });
 
-    test('switching from Omi to Apple Watch clears route', () {
+    test('switching from 小蜗 to Apple Watch clears route', () {
       final provider = CaptureProvider();
       provider.updateRecordingDevice(_device(id: 'AA:BB:CC:DD:EE:FF', type: DeviceType.omi));
       expect(provider.hasNativeBleAudioRoute, isTrue);
@@ -1856,7 +1856,7 @@ void main() {
       provider.dispose();
     });
 
-    test('switching from no-route device to Omi gains route', () {
+    test('switching from no-route device to 小蜗 gains route', () {
       final provider = CaptureProvider();
       provider.updateRecordingDevice(_device(id: 'AA:BB:CC:DD:EE:FF', type: DeviceType.fieldy));
       expect(provider.hasNativeBleAudioRoute, isFalse);

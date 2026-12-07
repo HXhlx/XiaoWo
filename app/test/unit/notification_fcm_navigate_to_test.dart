@@ -72,7 +72,7 @@ void main() {
 
   group('NotificationUtil.routeFromFcmData (chat answer, #5126)', () {
     test('a chat_answer push opens the chat it names', () {
-      // The data map the backend sends with an Omi answer (utils/notifications.py, utils/chat.py).
+      // The data map the backend sends with a 小蜗 answer (utils/notifications.py, utils/chat.py).
       expect(
         NotificationUtil.routeFromFcmData(const {
           'push_type': 'chat_answer',

@@ -19,7 +19,7 @@ import 'package:omi/services/sockets/on_device_whisper_provider.dart';
 
 /// Production wiring: the native engine per platform (iOS
 /// `LivePreviewPlugin.swift`, Android `LivePreviewPlugin.kt`); on Android,
-/// Omi's downloaded Whisper model is the windowed fallback. Other platforms
+/// 小蜗's downloaded Whisper model is the windowed fallback. Other platforms
 /// have no preview controller, so they never declare `local_preview=enabled`.
 LivePreviewController? composeLivePreview() {
   if (!Platform.isIOS && !Platform.isAndroid) return null;

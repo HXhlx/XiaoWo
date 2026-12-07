@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:omi/backend/schema/conversation.dart';
 
-/// How much Omi heard today, in seconds of speech.
+/// How much 小蜗 heard today, in seconds of speech.
 ///
 /// `startedAt` is the streaming session's origin, not this conversation's
 /// start, so a pendant that streams without a break files today's

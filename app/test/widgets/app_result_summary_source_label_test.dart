@@ -74,7 +74,7 @@ App _templateApp({String id = 'app-1', String name = 'My Template'}) => App(
     );
 
 void main() {
-  // The attribution row under a summary opens the app that wrote it. Omi's own summary and an app
+  // The attribution row under a summary opens the app that wrote it. 小蜗's own summary and an app
   // the catalog no longer knows have nowhere to open, so they show no row (the bottom pill still
   // names the source: "Summary" / "Unknown App", SCA-359).
   group('summary attribution row', () {

@@ -66,7 +66,7 @@ class _FakeConnection implements DeviceConnection {
   }
 
   /// Mirrors [DeviceConnection.connect]: guard, transport connect, then
-  /// device-specific setup (time sync on Omi pendants) — never the bare
+  /// device-specific setup (time sync on 小蜗 pendants) — never the bare
   /// transport alone.
   @override
   Future<void> connect({void Function(String deviceId, DeviceConnectionState state)? onConnectionStateChanged}) async {
@@ -82,7 +82,7 @@ class _FakeConnection implements DeviceConnection {
       // DeviceConnectionException so service-level handling stays uniform.
       throw DeviceConnectionException('Transport connection failed: $e');
     }
-    syncTimeCalls++; // Omi pendant: device-specific reconnect setup
+    syncTimeCalls++; // 小蜗 pendant: device-specific reconnect setup
     _state = DeviceConnectionState.connected;
     stateCallback?.call(device.id, _state);
   }

@@ -8,13 +8,13 @@ import 'package:omi/providers/device_provider.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-// The voice profile page Home's "Teach Omi your voice" card and Settings > Voice Profile open. It
+// The voice profile page Home's "Teach 小蜗 your voice" card and Settings > Voice Profile open. It
 // hosts the same TeachVoiceView as first run; nothing here may grow a second voice flow.
 
 /// Where the voice profile page was opened from, for analytics.
 enum VoiceProfileEntry { home, settings }
 
-/// "Teach Omi your voice" outside first run: the same [TeachVoiceView] as onboarding, on a pushed
+/// "Teach 小蜗 your voice" outside first run: the same [TeachVoiceView] as onboarding, on a pushed
 /// page. The talk becomes a real conversation on Home and replaces the reader's voice profile;
 /// Continue and Skip return to where the reader came from.
 class VoiceProfilePage extends StatefulWidget {
@@ -25,7 +25,7 @@ class VoiceProfilePage extends StatefulWidget {
   /// Tests and the visual audit pass a fake; otherwise the app's capture pipeline.
   final ActivationCapture? capture;
 
-  /// Tests and the visual audit say whether an Omi is connected; otherwise [DeviceProvider] does.
+  /// Tests and the visual audit say whether a 小蜗 is connected; otherwise [DeviceProvider] does.
   final bool? deviceConnected;
 
   @override

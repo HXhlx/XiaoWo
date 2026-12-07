@@ -11,7 +11,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
 /// Review before a bulk delete: every Unverified, unpinned person starts ticked, each with the reason
-/// Omi is unsure about them, so unticking is a judgment rather than a guess. Pinned people are never
+/// 小蜗 is unsure about them, so unticking is a judgment rather than a guess. Pinned people are never
 /// listed. The delete confirms every time and cannot be undone.
 class PeopleCleanUpPage extends StatefulWidget {
   const PeopleCleanUpPage({super.key});

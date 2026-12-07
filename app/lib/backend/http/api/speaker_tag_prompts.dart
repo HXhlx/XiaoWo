@@ -109,7 +109,7 @@ Future<ApiResult<wire.GeneratedIgnoredVoicesResponse>> getIgnoredVoices() => exe
       decode: (body) => wire.GeneratedIgnoredVoicesResponse.fromJson(_object(body)),
     );
 
-/// Undo Not a Person for one conversation speaker; Omi may ask about it again.
+/// Undo Not a Person for one conversation speaker; 小蜗 may ask about it again.
 Future<ApiResult<void>> restoreIgnoredVoice(String conversationId, int speakerId) => executeApi<void>(
       request: ApiRequest(
         url: '${Env.apiBaseUrl}v1/speaker-tag-prompts/ignored-voices/${Uri.encodeComponent(conversationId)}/$speakerId',

@@ -80,7 +80,7 @@ final conversationDetailScenarios = <AuditScenario>[
       await a.tester.runAsync(provider.forceRefreshConversations);
       await a.pump(ConversationDetailPage(conversation: conversation),
           providers: _detailProviders(conversation, provider: provider));
-      await a.shot('Open an ungrouped conversation: Ask Omi, Star, Share and the overflow button', step: 'summary');
+      await a.shot('Open an ungrouped conversation: Ask 小蜗, Star, Share and the overflow button', step: 'summary');
       await a.tap(_more);
       await a.shot('Open the overflow menu', step: 'overflow');
     },

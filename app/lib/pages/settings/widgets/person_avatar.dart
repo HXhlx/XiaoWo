@@ -4,7 +4,7 @@ import 'package:omi/backend/schema/person.dart';
 import 'package:omi/ui/ui.dart';
 
 /// A person's initials on a muted speaker colour, stable for their id (list order and deletes do
-/// not recolour anyone). A small badge says whether Omi knows their voice: green when it is
+/// not recolour anyone). A small badge says whether 小蜗 knows their voice: green when it is
 /// ready, amber while a saved sample is still processing, none when it has not been learned.
 ///
 /// Decorative for accessibility: the row or header that holds it names the person and the voice
@@ -15,7 +15,7 @@ class PersonAvatar extends StatelessWidget {
   final Person person;
   final double size;
 
-  /// Off in the People list, where the reason line already says what Omi knows of the voice.
+  /// Off in the People list, where the reason line already says what 小蜗 knows of the voice.
   final bool showVoiceBadge;
 
   /// The surface behind the avatar, drawn as a ring around the badge so it reads as cut out.

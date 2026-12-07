@@ -26,7 +26,7 @@ class TeachVoiceEvents {
     this.properties = const {},
   });
 
-  /// First run ("Omi is already listening").
+  /// First run ("小蜗 is already listening").
   static const onboarding = TeachVoiceEvents(
     started: 'Onboarding First Memory Started',
     completed: 'Onboarding First Memory Completed',
@@ -49,10 +49,10 @@ class TeachVoiceEvents {
   final Map<String, Object> properties;
 }
 
-/// The one way the app teaches Omi the reader's voice: the reader talks freely for a few sentences
+/// The one way the app teaches 小蜗 the reader's voice: the reader talks freely for a few sentences
 /// while the live transcript comes in. The talk becomes a real conversation on Home (the recording
 /// is closed on Continue so it is summarized now) and its audio becomes the voice profile. The words
-/// come from the reader's Omi; without one the page asks to connect it first (SCA-4440: the phone
+/// come from the reader's 小蜗; without one the page asks to connect it first (SCA-4440: the phone
 /// microphone no longer records conversations).
 ///
 /// Hosts give it a [frame]: first run puts it in the onboarding card (`FirstMemoryStep`), Home and
@@ -68,7 +68,7 @@ class TeachVoiceView extends StatefulWidget {
     this.standalone = false,
   });
 
-  /// An Omi is paired and should be streaming.
+  /// A 小蜗 is paired and should be streaming.
   final bool deviceConnected;
 
   /// [made] is true when the reader's talk was handed over to become a conversation.
@@ -126,7 +126,7 @@ class _TeachVoiceViewState extends State<TeachVoiceView> {
       _learnsVoice && _capture is VoiceSampleProgress ? (_capture as VoiceSampleProgress).voiceProgress : null;
   Timer? _autoAdvance;
 
-  static const _demoScript = 'Hey Omi, so this week I am mostly fixing our onboarding flow, starting with pairing, '
+  static const _demoScript = 'Hey 小蜗, so this week I am mostly fixing our onboarding flow, starting with pairing, '
       'and on the weekend I play a lot of Hearthstone Battlegrounds with friends.';
 
   @override
@@ -165,7 +165,7 @@ class _TeachVoiceViewState extends State<TeachVoiceView> {
   /// Connected from this page's own prompt.
   bool _connectedHere = false;
 
-  /// No Omi to listen through. Tests and the demo bring their own capture.
+  /// No 小蜗 to listen through. Tests and the demo bring their own capture.
   bool get _needsDevice =>
       !widget.deviceConnected && !_connectedHere && widget.capture == null && !DemoActivationCapture.enabled;
 
@@ -321,7 +321,7 @@ class _TeachVoiceViewState extends State<TeachVoiceView> {
             text: _endable != null ? l10n.voiceProfileEndToTeach : l10n.voiceProfileRecordingInProgress,
           )
         else
-          // Shown from the first moment, so the reader sees Omi is hearing them before words come back.
+          // Shown from the first moment, so the reader sees 小蜗 is hearing them before words come back.
           _LiveTranscript(
             text: _capture.liveText,
             level: _capture.level,
@@ -390,7 +390,7 @@ class _LiveTranscript extends StatelessWidget {
   final ValueListenable<double> level;
   final bool listening;
 
-  /// "Listening through your Omi" or "... phone": where the words come from.
+  /// "Listening through your 小蜗" or "... phone": where the words come from.
   final String source;
 
   @override

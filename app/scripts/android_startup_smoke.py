@@ -27,7 +27,7 @@ def apk_identity(apk, aapt):
     ).stdout
     match = re.search(r"^package: name='([^']+)' versionCode='([0-9]+)' versionName='([^']+)'", output, re.M)
     if not match or match[1] not in PACKAGES:
-        raise ValueError("APK must identify an Omi Android package and version.")
+        raise ValueError("APK must identify a 小蜗 Android package and version.")
     return {"package": match[1], "version_code": match[2], "version_name": match[3]}
 
 
@@ -63,7 +63,7 @@ def run_smoke(device, apk, output, *, aapt, rounds=3, observe_seconds=20):
     if not device.run("shell", "pm", "path", "com.omi.fgsprobe"):
         raise ValueError("Run android_fgs_probe.py first to install the accessibility probe.")
     if any(device.run("shell", "pm", "list", "packages", existing) for existing in sorted(PACKAGES)):
-        raise ValueError("Use a fresh emulator without Omi installed; acceptance never clears existing account data.")
+        raise ValueError("Use a fresh emulator without 小蜗 installed; acceptance never clears existing account data.")
     artifact_hash = sha256_file(apk)
     receipt = {
         "schema_version": 1,

@@ -4155,14 +4155,14 @@ class _SummaryCollageAnimatedState extends State<_SummaryCollageAnimated> with T
 
             const Spacer(),
 
-            // Share button row with omi branding
+            // Share button row with 小蜗 branding
             Row(
               children: [
                 _AnimatedShareButton(progress: tilesProgress, onShare: widget.onShare, buttonColor: WrappedColors.mint),
                 const Spacer(),
                 Opacity(
                   opacity: tilesProgress.clamp(0.0, 1.0),
-                  child: const Text('omi', style: _wordmarkStyle), // omi-ux-allow: hardcoded-text -- brand wordmark
+                  child: const Text('小蜗', style: _wordmarkStyle), // omi-ux-allow: hardcoded-text -- brand wordmark
                 ),
               ],
             ),

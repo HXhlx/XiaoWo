@@ -8,7 +8,7 @@ import 'package:omi/pages/conversation_detail/conversation_summary_selection.dar
 /// summary text. Any other conversation keeps the tab, which is where a missing summary is
 /// generated or retried.
 abstract final class SummaryTabPresence {
-  /// The fetched conversation carries summary text: Omi's own, an app's, or a stored live recap.
+  /// The fetched conversation carries summary text: 小蜗's own, an app's, or a stored live recap.
   static bool fetched(ServerConversation conversation) {
     if (ConversationSummarySelection.select(conversation).kind != ConversationSummaryKind.empty) return true;
     final recap = conversation.v3?.liveSummary?.structured;

@@ -46,9 +46,9 @@ void main() {
   }
 
   group('Chat apps page', () {
-    testWidgets('Pro, nothing connected: header, three rows, what Omi does', (tester) async {
+    testWidgets('Pro, nothing connected: header, three rows, what 小蜗 does', (tester) async {
       await pumpPage(tester);
-      expect(find.text('Chat with Omi where you already chat'), findsOneWidget);
+      expect(find.text('Chat with 小蜗 where you already chat'), findsOneWidget);
       expect(find.text('INCLUDED WITH OMI PRO'), findsOneWidget);
       expect(find.text('Telegram'), findsOneWidget);
       expect(find.text('iMessage'), findsOneWidget);
@@ -178,15 +178,15 @@ void main() {
       expect(find.text('Notify Me'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('chat_apps_row_whatsapp')));
       await settle(tester);
-      expect(find.text('Text Omi to connect'), findsOneWidget);
-      expect(find.textContaining('Hi Omi, link code 9F2C4A7B'), findsOneWidget);
+      expect(find.text('Text 小蜗 to connect'), findsOneWidget);
+      expect(find.textContaining('Hi 小蜗, link code 9F2C4A7B'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('chat_apps_open_messages')));
       await settle(tester);
       expect(launched.single.host, 'wa.me');
       expect(launched.single.path, '/15550100200');
       expect(launched.single.toString(), contains('link%20code%209F2C4A7B'));
-      expect(find.text('Send the message in WhatsApp. This screen updates as soon as Omi gets it.'), findsOneWidget);
+      expect(find.text('Send the message in WhatsApp. This screen updates as soon as 小蜗 gets it.'), findsOneWidget);
       expect(find.text('Open WhatsApp'), findsOneWidget);
 
       backend.links = [linkJson(id: linkIdIMessage, channel: 'whatsapp', externalId: 'wa:+15550100')];
@@ -207,8 +207,8 @@ void main() {
       final backend = await pumpPage(tester);
       await tester.tap(find.byKey(const ValueKey('chat_apps_row_imessage')));
       await settle(tester);
-      expect(find.text('Text Omi to connect'), findsOneWidget);
-      expect(find.textContaining('Hi Omi, link code 9F2C4A7B'), findsOneWidget);
+      expect(find.text('Text 小蜗 to connect'), findsOneWidget);
+      expect(find.textContaining('Hi 小蜗, link code 9F2C4A7B'), findsOneWidget);
       expect(find.text('The code works once and expires in 10 minutes.'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('chat_apps_open_messages')));
@@ -261,10 +261,10 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('chat_apps_new_code')));
       await settle(tester);
       expect(backend.count('POST', 'v1/messaging/link-proofs'), 2);
-      expect(find.text('Text Omi to connect'), findsOneWidget);
+      expect(find.text('Text 小蜗 to connect'), findsOneWidget);
     });
 
-    testWidgets('Add Omi to Contacts opens the contact form with the number', (tester) async {
+    testWidgets('Add 小蜗 to Contacts opens the contact form with the number', (tester) async {
       final added = <String>[];
       addContactLauncher = (name, number) async => added.add('$name $number');
       await pumpPage(tester);
@@ -272,7 +272,7 @@ void main() {
       await settle(tester);
       await tester.tap(find.byKey(const ValueKey('chat_apps_add_contact')));
       await settle(tester);
-      expect(added, ['Omi +15550100100']);
+      expect(added, ['小蜗 +15550100100']);
     });
   });
 
@@ -308,7 +308,7 @@ void main() {
       expect(find.text('Connect'), findsNWidgets(2));
       await tester.tap(find.byKey(const ValueKey('chat_apps_row_imessage')));
       await settle(tester);
-      expect(find.text('Text Omi to connect'), findsOneWidget);
+      expect(find.text('Text 小蜗 to connect'), findsOneWidget);
     });
 
     testWidgets('paid_plan keeps the Pro lock even if the plan has not loaded', (tester) async {
@@ -401,7 +401,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('chat_apps_row_imessage')));
       await settle(tester);
       await tester.pumpAndSettle();
-      expect(find.text('Text Omi to connect'), findsNothing);
+      expect(find.text('Text 小蜗 to connect'), findsNothing);
       expect(find.byKey(const ValueKey('chat_apps_problem_failed')), findsNothing);
       expect(find.text("You're on the waitlist. We'll let you know when there's room."), findsOneWidget);
       expect(find.text("You're on the waitlist"), findsOneWidget);

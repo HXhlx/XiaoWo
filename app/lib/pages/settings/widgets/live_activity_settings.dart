@@ -36,14 +36,14 @@ class _LiveActivitySettingsState extends State<LiveActivitySettings> with Widget
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // Live Activities can be switched off for Omi in iOS Settings.
+    // Live Activities can be switched off for 小蜗 in iOS Settings.
     if (state == AppLifecycleState.resumed && _isIOS) _load();
   }
 
   Future<void> _load() async {
     try {
       final value = await _channel.invokeMapMethod<String, Object?>('availability');
-      // While iOS has Live Activities off for Omi, this switch would change nothing.
+      // While iOS has Live Activities off for 小蜗, this switch would change nothing.
       if (mounted) setState(() => _supported = value?['supported'] == true && value?['authorized'] == true);
     } on PlatformException {
       // A system presentation is optional on older iOS versions.

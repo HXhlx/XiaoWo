@@ -1,4 +1,4 @@
-// Recordings that are not conversations yet, and what Omi did on its own: Home's pending row in
+// Recordings that are not conversations yet, and what 小蜗 did on its own: Home's pending row in
 // Today, the On the Way page it opens, the Activity bell in the header and the Activity page.
 import 'dart:async';
 
@@ -273,7 +273,7 @@ final offlineProcessingScenarios = <AuditScenario>[
     id: 'activity',
     title: 'Activity',
     page: 'lib/pages/activity/activity_page.dart (ActivityPage)',
-    state: 'Two recaps (one new since yesterday’s visit) and three changes Omi made on its own',
+    state: 'Two recaps (one new since yesterday’s visit) and three changes 小蜗 made on its own',
     run: (a) async {
       await a.pump(
         ActivityPage(

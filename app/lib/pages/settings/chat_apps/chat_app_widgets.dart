@@ -79,7 +79,7 @@ class StackedChatAppLogos extends StatelessWidget {
   }
 }
 
-/// The Omi mark: a ring in the primary text colour.
+/// The 小蜗 mark: a ring in the primary text colour.
 class OmiRingMark extends StatelessWidget {
   const OmiRingMark({super.key, this.size = 28});
 
@@ -330,7 +330,7 @@ class ChatAppsConnectedChip extends StatelessWidget {
   }
 }
 
-/// Opens Omi's chat in [channel] at [endpoint]. Returns false when nothing could open it.
+/// Opens 小蜗's chat in [channel] at [endpoint]. Returns false when nothing could open it.
 ///
 /// Telegram opens `https://t.me/<bot>` (with `?start=<token>` while linking), which the
 /// Telegram app claims when installed. iMessage opens the Messages composer through `sms:`,

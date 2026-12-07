@@ -1,6 +1,6 @@
-// When Home offers "Bring Omi into the AI you already use": once per account, on the first open at
+// When Home offers "Bring 小蜗 into the AI you already use": once per account, on the first open at
 // least 12 hours after onboarding finished, and only once the person has a conversation to ask
-// about. Anyone who already connects anything to Omi (a live OAuth grant or any MCP key) never
+// about. Anyone who already connects anything to 小蜗 (a live OAuth grant or any MCP key) never
 // sees it. Existing accounts that onboarded before this shipped are eligible on their next open.
 
 import 'package:flutter/foundation.dart';

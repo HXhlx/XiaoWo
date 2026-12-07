@@ -65,7 +65,7 @@ On-device speech deadlines and cleanup: [contract](../.github/agent-docs/on-devi
 | Permission | Android | iOS | Feature |
 |-----------|---------|-----|---------|
 | Microphone | RECORD_AUDIO | NSMicrophoneUsageDescription | Recording, speech profile |
-| Bluetooth | BLUETOOTH_SCAN, BLUETOOTH_CONNECT | NSBluetoothAlwaysUsageDescription | Omi device connection |
+| Bluetooth | BLUETOOTH_SCAN, BLUETOOTH_CONNECT | NSBluetoothAlwaysUsageDescription | 小蜗 device connection |
 | Location | ACCESS_FINE_LOCATION | NSLocationUsageDescription | Background features |
 | Contacts | READ_CONTACTS | NSContactsUsageDescription | People recognition |
 | Calendar | READ/WRITE_CALENDAR | NSCalendarsUsageDescription | Calendar integration |

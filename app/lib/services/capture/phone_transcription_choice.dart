@@ -25,7 +25,7 @@ abstract final class PhoneTranscriptionChoice {
     return persisted;
   }
 
-  /// Returns to Omi's cloud transcription when the pinned choice is still the persisted config.
+  /// Returns to 小蜗's cloud transcription when the pinned choice is still the persisted config.
   /// Returns true when the persisted config changed.
   static Future<bool> release(SharedPreferencesUtil p) async {
     final changed = isPinned(p);

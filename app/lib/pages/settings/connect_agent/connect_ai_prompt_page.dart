@@ -1,4 +1,4 @@
-// The one-time Home page that invites someone to use Omi from ChatGPT, Claude or another agent,
+// The one-time Home page that invites someone to use 小蜗 from ChatGPT, Claude or another agent,
 // shown after their first day (ConnectAiPrompt decides when). Each row opens the same connect sheet
 // Settings › Connect an Agent uses.
 
@@ -35,7 +35,7 @@ typedef ConnectAiPromptTrack = void Function(String event, Map<String, dynamic> 
 void _platformTrack(String event, Map<String, dynamic> properties) =>
     PlatformManager.instance.analytics.track(event, properties: properties);
 
-/// "Bring Omi into the AI you already use": the one-time page Home shows after the first day
+/// "Bring 小蜗 into the AI you already use": the one-time page Home shows after the first day
 /// ([ConnectAiPrompt] decides when). One page for someone who does not use AI tools; each row opens
 /// the same connect sheet Settings › Connect an Agent uses, and nothing is created until the person
 /// taps inside one. Closing it with the X says where to find it again.

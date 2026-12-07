@@ -1,4 +1,4 @@
-// Review: the few questions Omi asks (Home entry card, Review page, the shared detail sheet for
+// Review: the few questions 小蜗 asks (Home entry card, Review page, the shared detail sheet for
 // every kind), Recent Changes with Undo, person / organization / project pages, the entity chips
 // and inline question on a conversation, and Tasks grouped by project. Synthetic data only.
 import 'dart:typed_data';
@@ -679,7 +679,7 @@ final reviewScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'review-entity-person',
-    title: 'Person page kept current by Omi',
+    title: 'Person page kept current by 小蜗',
     page: _entityPage,
     state: 'Béla: summary, a pending same-person question, open threads, facts with sources, conversations',
     run: (a) async {
@@ -808,5 +808,5 @@ final reviewScenarios = <AuditScenario>[
   ),
 ];
 
-/// A paired Omi, so Home's prompt slot holds Review rather than the connect-a-device prompt.
+/// A paired 小蜗, so Home's prompt slot holds Review rather than the connect-a-device prompt.
 final _pairedOmi = BtDevice(id: 'pendant-1', name: 'Omi', type: DeviceType.omi, rssi: -40);

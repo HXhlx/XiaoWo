@@ -204,7 +204,7 @@ abstract class BleHostApi {
   @SwiftFunction('unsubscribeCharacteristic(peripheralUuid:serviceUuid:characteristicUuid:)')
   void unsubscribeCharacteristic(String peripheralUuid, String serviceUuid, String characteristicUuid);
 
-  /// iOS Omi ingress recovery; Android leaves this cut disabled.
+  /// iOS 小蜗 ingress recovery; Android leaves this cut disabled.
   @SwiftFunction('setCaptureAuthorized(uuid:authorized:)')
   void setCaptureAuthorized(String uuid, bool authorized);
 

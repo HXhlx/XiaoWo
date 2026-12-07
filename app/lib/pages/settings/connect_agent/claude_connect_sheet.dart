@@ -8,9 +8,9 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/mcp_config.dart';
 
-/// The Claude path: Claude has no one-tap listing for Omi, so the person adds Omi as a custom
-/// connector. One button copies Omi's server URL and opens Claude's "Add custom connector" form;
-/// Claude then sends them through Omi's sign-in, which creates the grant. Nothing is made on Omi's
+/// The Claude path: Claude has no one-tap listing for 小蜗, so the person adds 小蜗 as a custom
+/// connector. One button copies 小蜗's server URL and opens Claude's "Add custom connector" form;
+/// Claude then sends them through 小蜗's sign-in, which creates the grant. Nothing is made on 小蜗's
 /// side by this sheet, and the caller reloads its state when the app returns to the foreground.
 ///
 /// When Claude already holds a grant, the sheet also offers Disconnect. Resolves `true` after one.

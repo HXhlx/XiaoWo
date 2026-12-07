@@ -44,7 +44,7 @@ void main() {
       await socket.stop();
     });
 
-    test('does not send input frames to the Omi socket when disabled', () async {
+    test('does not send input frames to the 小蜗 socket when disabled', () async {
       final primary = _FakeSocket();
       final secondary = _FakeSocket();
       final socket = CompositeTranscriptionSocket(
@@ -61,7 +61,7 @@ void main() {
       expect(secondary.sent, isEmpty);
     });
 
-    test('still forwards primary transcripts to Omi when input forwarding is disabled', () async {
+    test('still forwards primary transcripts to 小蜗 when input forwarding is disabled', () async {
       final primary = _FakeSocket();
       final secondary = _FakeSocket();
       final socket = CompositeTranscriptionSocket(
@@ -88,7 +88,7 @@ void main() {
       });
     });
 
-    test('routes Omi controls away from the audio-only Custom Live primary', () async {
+    test('routes 小蜗 controls away from the audio-only Custom Live primary', () async {
       final primary = _FakeSocket();
       final secondary = _FakeSocket();
       final socket = CompositeTranscriptionSocket(
@@ -108,7 +108,7 @@ void main() {
     });
 
     for (final shareRawAudio in [false, true]) {
-      test('Custom Live direct send follows Omi raw-audio consent ($shareRawAudio)', () async {
+      test('Custom Live direct send follows 小蜗 raw-audio consent ($shareRawAudio)', () async {
         final primary = _FakeSocket();
         final secondary = _FakeSocket();
         final socket = CompositeTranscriptionSocket(
@@ -127,7 +127,7 @@ void main() {
         expect(secondary.sent, shareRawAudio ? [same(audio)] : isEmpty);
       });
 
-      test('Custom Live evidence follows Omi raw-audio consent ($shareRawAudio)', () async {
+      test('Custom Live evidence follows 小蜗 raw-audio consent ($shareRawAudio)', () async {
         final primary = _FakeSocket();
         final secondary = _FakeSocket();
         final socket = CompositeTranscriptionSocket(
@@ -140,7 +140,7 @@ void main() {
         final service = TranscriptSegmentSocketService.withSocket(16000, BleAudioCodec.opus, 'en', socket);
 
         expect(await socket.connect(), isTrue);
-        expect(primary.sent, isEmpty, reason: 'initial client state is Omi-only');
+        expect(primary.sent, isEmpty, reason: 'initial client state is 小蜗-only');
         secondary.sent.clear();
         final audio = Uint8List.fromList([1, 2, 3]);
         service.sendEvidenceFrame(WalFrame(
@@ -163,7 +163,7 @@ void main() {
       });
     }
 
-    test('preserves evidence and audio order on the Omi record connection for polling STT', () async {
+    test('preserves evidence and audio order on the 小蜗 record connection for polling STT', () async {
       final primary = _FakeSocket();
       final secondary = _FakeSocket();
       final socket = CompositeTranscriptionSocket(
@@ -212,7 +212,7 @@ void main() {
       expect((service.socket as CompositeTranscriptionSocket).forwardRawAudioToSecondary, isFalse);
     });
 
-    test('user custom STT still requests a speech profile on the Omi secondary', () {
+    test('user custom STT still requests a speech profile on the 小蜗 secondary', () {
       expect(
         TranscriptSocketServiceFactory.includeSpeechProfileForCustomSecondary('custom:deepgram'),
         isTrue,
@@ -233,7 +233,7 @@ void main() {
     });
 
     test('speech-profile on-device fallback honors the raw-audio setting too', () {
-      // A local-only config must not leak raw audio to the Omi secondary in
+      // A local-only config must not leak raw audio to the 小蜗 secondary in
       // the speech-profile flow either; suggested transcripts still flow.
       const config = CustomSttConfig(
         provider: SttProvider.custom,
@@ -253,7 +253,7 @@ void main() {
       expect((service.socket as CompositeTranscriptionSocket).forwardRawAudioToSecondary, isFalse);
     });
 
-    test('blocks unsupported-codec Omi fallback when raw audio forwarding is disabled', () {
+    test('blocks unsupported-codec 小蜗 fallback when raw audio forwarding is disabled', () {
       const config = CustomSttConfig(
         provider: SttProvider.customLive,
         url: 'wss://stt.example.test/live',
@@ -266,7 +266,7 @@ void main() {
       );
     });
 
-    test('allows unsupported-codec Omi fallback only when raw audio forwarding is enabled', () {
+    test('allows unsupported-codec 小蜗 fallback only when raw audio forwarding is enabled', () {
       const config = CustomSttConfig(
         provider: SttProvider.customLive,
         url: 'wss://stt.example.test/live',
@@ -290,7 +290,7 @@ void main() {
     });
   });
 
-  group('CompositeTranscriptionSocket when the Omi socket fails', () {
+  group('CompositeTranscriptionSocket when the 小蜗 socket fails', () {
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
       await SharedPreferencesUtil.init();
@@ -310,7 +310,7 @@ void main() {
       );
     }
 
-    test('default behaviour is unchanged: a failed Omi connect fails the composite', () async {
+    test('default behaviour is unchanged: a failed 小蜗 connect fails the composite', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket(connectResults: [false]);
       // Default constructor: keepPrimaryWhenSecondaryFails is not passed.
@@ -323,7 +323,7 @@ void main() {
       expect(primary.status, PureSocketStatus.disconnected);
     });
 
-    test('a failed Omi connect keeps the custom STT socket live and degraded', () async {
+    test('a failed 小蜗 connect keeps the custom STT socket live and degraded', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket(connectResults: [false, false, false, false, false]);
       final listener = _RecordingListener();
@@ -342,11 +342,11 @@ void main() {
       primary.emitMessage(jsonEncode([
         {'text': 'turn on the lights'},
       ]));
-      expect(secondary.sent, isEmpty, reason: 'transcripts cannot reach Omi while degraded');
+      expect(secondary.sent, isEmpty, reason: 'transcripts cannot reach 小蜗 while degraded');
       await socket.stop();
     });
 
-    test('a thrown initial Omi connect keeps the custom STT socket live and retries', () async {
+    test('a thrown initial 小蜗 connect keeps the custom STT socket live and retries', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket(
         connectErrors: [StateError('header provider failed')],
@@ -371,7 +371,7 @@ void main() {
       await socket.stop();
     });
 
-    test('an Omi socket that drops mid-session does not tear down the composite', () async {
+    test('a 小蜗 socket that drops mid-session does not tear down the composite', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket(connectResults: [true, false, false, false, false, false]);
       final listener = _RecordingListener();
@@ -388,14 +388,14 @@ void main() {
       await socket.stop();
     });
 
-    test('an Omi socket error mid-session does not tear down the composite', () async {
+    test('a 小蜗 socket error mid-session does not tear down the composite', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket();
       final listener = _RecordingListener();
       final socket = build(primary, secondary)..setListener(listener);
 
       expect(await socket.connect(), isTrue);
-      secondary.emitError(StateError('Omi connection failed'), StackTrace.current);
+      secondary.emitError(StateError('小蜗 connection failed'), StackTrace.current);
 
       expect(socket.status, PureSocketStatus.connected);
       expect(socket.secondaryDegraded, isTrue);
@@ -421,7 +421,7 @@ void main() {
       expect(listener.closed, [1001]);
     });
 
-    test('the Omi socket is retried in the background and restored', () async {
+    test('the 小蜗 socket is retried in the background and restored', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket(connectResults: [false, false, true]);
       final socket = build(primary, secondary);
@@ -439,7 +439,7 @@ void main() {
       await socket.stop();
     });
 
-    test('stopping the composite cancels Omi retries', () async {
+    test('stopping the composite cancels 小蜗 retries', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket(connectResults: [false, true]);
       final socket = build(primary, secondary);
@@ -452,7 +452,7 @@ void main() {
       expect(socket.secondaryDegraded, isFalse);
     });
 
-    test('the service reports no delivery to Omi while degraded with raw-audio forwarding', () async {
+    test('the service reports no delivery to 小蜗 while degraded with raw-audio forwarding', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket(connectResults: [false, false, false, false, false]);
       final service =
@@ -484,7 +484,7 @@ void main() {
       await service.stop();
     });
 
-    test('raw-audio opt-out buffers transcripts and flushes them after Omi reconnects', () async {
+    test('raw-audio opt-out buffers transcripts and flushes them after 小蜗 reconnects', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket(connectResults: [false, true]);
       final composite = CompositeTranscriptionSocket(
@@ -502,7 +502,7 @@ void main() {
       expect(service.deliversToOmi, isTrue, reason: "the user's raw-audio opt-out must not queue audio for upload");
 
       primary.emitMessage(jsonEncode([
-        {'text': 'transcript retained while Omi is offline'},
+        {'text': 'transcript retained while 小蜗 is offline'},
       ]));
       expect(secondary.sent, isEmpty);
 
@@ -512,7 +512,7 @@ void main() {
       expect(jsonDecode(secondary.sent.single as String), {
         'type': 'suggested_transcript',
         'segments': [
-          {'text': 'transcript retained while Omi is offline'},
+          {'text': 'transcript retained while 小蜗 is offline'},
         ],
       });
       await service.stop();
@@ -543,7 +543,7 @@ void main() {
       await composite.stop();
     });
 
-    test('a primary close clears degraded state so a reconnect retries Omi again', () async {
+    test('a primary close clears degraded state so a reconnect retries 小蜗 again', () async {
       final primary = _ScriptedSocket();
       final secondary = _ScriptedSocket(connectResults: [false, false, false, false, false, false, false, true]);
       final socket = build(primary, secondary);
@@ -601,7 +601,7 @@ void main() {
       await socket.stop();
     });
 
-    test('live custom STT turns degraded mode on and reports delivery to Omi', () {
+    test('live custom STT turns degraded mode on and reports delivery to 小蜗', () {
       const config = CustomSttConfig(
         provider: SttProvider.customLive,
         url: 'wss://stt.example.test/live',

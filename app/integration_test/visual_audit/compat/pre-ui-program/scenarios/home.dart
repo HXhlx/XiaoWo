@@ -18,7 +18,7 @@ final homeScenarios = <AuditScenario>[
     id: 'home-header',
     title: 'Home header device pill and record button',
     page: 'lib/pages/home/widgets/battery_info_widget.dart (BatteryInfoWidget, HomeRecordButton)',
-    state: 'An Omi device connected at 72% battery, not charging; nothing recording',
+    state: 'A 小蜗 device connected at 72% battery, not charging; nothing recording',
     run: (a) async {
       final device = AuditDeviceProvider(
           connected: true,
@@ -48,7 +48,7 @@ final homeScenarios = <AuditScenario>[
         'type': 'announcement',
         'created_at': '2026-09-01T00:00:00Z',
         'active': true,
-        'content': {'title': 'Meet Omi Memories', 'body': 'Everything you said, remembered.'},
+        'content': {'title': 'Meet 小蜗 Memories', 'body': 'Everything you said, remembered.'},
       });
       await a.pumpHost((context) => AnnouncementDialog.show(context, announcement));
       await a.shot('Show the announcement dialog');
@@ -58,10 +58,10 @@ final homeScenarios = <AuditScenario>[
     id: 'home-startup-failure',
     title: 'Start-up failure screen',
     page: 'lib/startup_failure_app.dart (StartupFailureApp)',
-    state: 'Start-up threw "Could not reach the Omi backend"; this revision takes no retry callback',
+    state: 'Start-up threw "Could not reach the 小蜗 backend"; this revision takes no retry callback',
     run: (a) async {
       // StartupFailureApp is its own MaterialApp; it nests under the harness app unchanged.
-      await a.pump(StartupFailureApp(error: Exception('Could not reach the Omi backend')), scaffold: false);
+      await a.pump(StartupFailureApp(error: Exception('Could not reach the 小蜗 backend')), scaffold: false);
       await a.shot('The start-up failure screen');
     },
   ),

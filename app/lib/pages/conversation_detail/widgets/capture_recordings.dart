@@ -48,7 +48,7 @@ class CaptureRecordingsChip extends StatelessWidget {
           OmiHaptics.selection();
           onTap();
         },
-        // The header's outlined chip (Omi v8 `.chipm`), led by the recording devices.
+        // The header's outlined chip (小蜗 v8 `.chipm`), led by the recording devices.
         child: Container(
           constraints: const BoxConstraints(minHeight: 34),
           padding: const EdgeInsets.only(left: 6, right: 10),

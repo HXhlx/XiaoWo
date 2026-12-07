@@ -32,7 +32,7 @@ class CancelSubscriptionFlow extends StatefulWidget {
   /// Hermetic preview/test seam; production reads the retention endpoint.
   final Future<wire.GeneratedRetentionOfferResponse?> Function()? loadOffer;
 
-  /// The page Check My Omi opens; tests swap in a plain page. Defaults to [DeviceSettings].
+  /// The page Check My 小蜗 opens; tests swap in a plain page. Defaults to [DeviceSettings].
   final Widget Function()? devicePage;
 
   static Future<bool?> show(BuildContext context) {
@@ -141,12 +141,12 @@ class _CancelSubscriptionFlowState extends State<CancelSubscriptionFlow> {
   }
 }
 
-/// Reasons a device check might fix; only these offer Check My Omi on the feedback step.
+/// Reasons a device check might fix; only these offer Check My 小蜗 on the feedback step.
 const _deviceCheckReasons = {'not_using_enough', 'audio_quality'};
 
-/// A connected or remembered Omi. Uses the provider's capability-normalized identity (an OmiGlass that
+/// A connected or remembered 小蜗. Uses the provider's capability-normalized identity (an OmiGlass that
 /// advertises as Omi resolves as OpenGlass) and falls back to the saved pairing before the provider
-/// hydrates it. Without an Omi, Device Settings has nothing to check.
+/// hydrates it. Without a 小蜗, Device Settings has nothing to check.
 bool _hasOmi(DeviceProvider? device) {
   final normalized = device?.capabilityNormalizedDevice;
   final identity = normalized != null && normalized.id.isNotEmpty ? normalized : SharedPreferencesUtil().btDevice;

@@ -8,7 +8,7 @@ import 'package:omi/utils/audio/wav_bytes.dart';
 /// usable was heard.
 typedef WhisperWindowTranscriber = Future<String?> Function(Uint8List wav, String language);
 
-/// Omi's downloaded Whisper model as a windowed pseudo-stream: PCM collects in
+/// 小蜗's downloaded Whisper model as a windowed pseudo-stream: PCM collects in
 /// a bounded rolling buffer and each full window is transcribed once, one at a
 /// time, as a settled line. Display only; the audio is a preview copy.
 ///
@@ -117,7 +117,7 @@ class WhisperWindowPreviewEngine implements LivePreviewEngine {
   }
 }
 
-/// The OS engine first; if it has none, Omi's downloaded model when present;
+/// The OS engine first; if it has none, 小蜗's downloaded model when present;
 /// otherwise none with the OS engine's reason. Never a cloud recognizer.
 class FallbackLivePreviewEngine implements LivePreviewEngine {
   FallbackLivePreviewEngine({required this.primary, required this.fallback});

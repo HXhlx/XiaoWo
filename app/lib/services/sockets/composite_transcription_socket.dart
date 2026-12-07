@@ -20,12 +20,12 @@ class CompositeTranscriptionSocket implements IPureSocket {
   final String? sttProvider;
   final bool forwardRawAudioToSecondary;
 
-  /// When true, a secondary (Omi backend) socket that fails to connect, closes
+  /// When true, a secondary (小蜗 backend) socket that fails to connect, closes
   /// or errors no longer tears down the primary (custom STT) socket. The
   /// composite stays connected on the primary, retries the secondary in the
   /// background with backoff, and reports [secondaryDegraded] meanwhile.
   ///
-  /// While degraded, nothing reaches Omi: raw audio and suggested transcripts
+  /// While degraded, nothing reaches 小蜗: raw audio and suggested transcripts
   /// for that window are not sent. Callers that mark audio as synced on send
   /// must check [secondaryDegraded] so the durable copy is kept for later sync.
   final bool keepPrimaryWhenSecondaryFails;
@@ -44,8 +44,8 @@ class CompositeTranscriptionSocket implements IPureSocket {
   int _secondaryRetryAttempts = 0;
   bool _secondaryRetryInFlight = false;
 
-  /// Suggested transcript messages held while Omi reconnects when the user
-  /// opted out of sending raw audio to Omi.
+  /// Suggested transcript messages held while 小蜗 reconnects when the user
+  /// opted out of sending raw audio to 小蜗.
   final Queue<String> _pendingSuggestedTranscripts = Queue<String>();
   int _pendingSuggestedTranscriptCharacters = 0;
 
@@ -179,7 +179,7 @@ class CompositeTranscriptionSocket implements IPureSocket {
 
   void _continueWithPrimary(String reason) {
     _status = PureSocketStatus.connected;
-    CustomSttLogService.instance.warning('Composite', 'Primary connected, Omi socket failed - continuing on primary');
+    CustomSttLogService.instance.warning('Composite', 'Primary connected, 小蜗 socket failed - continuing on primary');
     DebugLogManager.logWarning('composite_socket_connected_primary_only', {
       'primary_status': primarySocket.status.toString(),
       'secondary_status': secondarySocket.status.toString(),
@@ -224,7 +224,7 @@ class CompositeTranscriptionSocket implements IPureSocket {
     _nextSecondaryRetryDelay = secondaryRetryInitialDelay;
     CustomSttLogService.instance.warning(
       'Composite',
-      'Omi socket unavailable ($reason) - keeping custom STT live, retrying Omi in ${_nextSecondaryRetryDelay.inSeconds}s',
+      '小蜗 socket unavailable ($reason) - keeping custom STT live, retrying 小蜗 in ${_nextSecondaryRetryDelay.inSeconds}s',
     );
     DebugLogManager.logWarning('composite_secondary_degraded', {'reason': reason});
     _scheduleSecondaryRetry();
@@ -257,7 +257,7 @@ class CompositeTranscriptionSocket implements IPureSocket {
     try {
       ok = await secondarySocket.connect();
     } catch (e) {
-      CustomSttLogService.instance.warning('Composite', 'Omi socket retry error: $e');
+      CustomSttLogService.instance.warning('Composite', '小蜗 socket retry error: $e');
     } finally {
       if (epoch == _degradedEpoch) _secondaryRetryInFlight = false;
     }
@@ -274,7 +274,7 @@ class CompositeTranscriptionSocket implements IPureSocket {
     // A connect that raced with another attempt can report false while the
     // socket is in fact connected; trust the socket's own status.
     if (secondarySocket.status == PureSocketStatus.connected) {
-      CustomSttLogService.instance.info('Composite', 'Omi socket restored after $_secondaryRetryAttempts attempt(s)');
+      CustomSttLogService.instance.info('Composite', '小蜗 socket restored after $_secondaryRetryAttempts attempt(s)');
       DebugLogManager.logEvent('composite_secondary_restored', {'attempts': _secondaryRetryAttempts});
       _clearDegraded();
       _flushPendingSuggestedTranscripts();
@@ -349,7 +349,7 @@ class CompositeTranscriptionSocket implements IPureSocket {
     }
   }
 
-  /// Source evidence describes the next binary frame on the Omi connection.
+  /// Source evidence describes the next binary frame on the 小蜗 connection.
   /// Keep the pair together and honor the same raw-audio consent as [send].
   void sendEvidenceAudioFrame(String evidence, List<int> audio) {
     if (_status != PureSocketStatus.connected) return;
@@ -409,7 +409,7 @@ class CompositeTranscriptionSocket implements IPureSocket {
   void _queueSuggestedTranscript(String message) {
     final length = message.length;
     if (length > _maxPendingSuggestedTranscriptCharacters) {
-      CustomSttLogService.instance.warning('Composite', 'Omi transcript buffer skipped an oversized message');
+      CustomSttLogService.instance.warning('Composite', '小蜗 transcript buffer skipped an oversized message');
       return;
     }
 
@@ -423,7 +423,7 @@ class CompositeTranscriptionSocket implements IPureSocket {
     _pendingSuggestedTranscriptCharacters += length;
     if (dropped > 0) {
       CustomSttLogService.instance
-          .warning('Composite', 'Omi transcript buffer limit reached; dropped $dropped old message(s)');
+          .warning('Composite', '小蜗 transcript buffer limit reached; dropped $dropped old message(s)');
     }
   }
 

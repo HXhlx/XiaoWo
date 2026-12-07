@@ -2,7 +2,7 @@
 // PostHog/telemetry gates deciding what leaves the device.
 //
 // Events go through the typed registry (registry/typed_events.dart) instead of
-// free-form properties, flags dual-read the Omi flag store with a PostHog
+// free-form properties, flags dual-read the 小蜗 flag store with a PostHog
 // fallback, and session replay ships with all text and images masked --
 // privacy masking is enforced here, not left to call sites.
 export 'registry/typed_events.dart';
@@ -256,7 +256,7 @@ class AnalyticsManager {
           ApiSuccess(:final data) => {
               for (final f in data) f.key: (enabled: f.enabled, variant: f.variant, payloadJson: f.payloadJson),
             },
-          // Failed refreshes keep this account's last Omi answers; missing keys use caller defaults.
+          // Failed refreshes keep this account's last 小蜗 answers; missing keys use caller defaults.
           ApiFailure() => null,
         },
         exposedFlags: ReliabilityFlags.keys.values.toSet(),
@@ -592,7 +592,7 @@ class AnalyticsManager {
     _setUserPropertiesBatch({'\$name': _preferences.fullName, '\$email': _preferences.email});
   }
 
-  /// Off-path refresh updates the account's Omi flag snapshot.
+  /// Off-path refresh updates the account's 小蜗 flag snapshot.
   /// Set [requireSuccessfulReload] when a cached answer cannot authorize the operation.
   Future<bool> refreshBooleanFeatureFlag(String key, {bool requireSuccessfulReload = false}) async =>
       await _readFlag((a) async {
@@ -1808,7 +1808,7 @@ class AnalyticsManager {
   void setUserProperties(String whatDoYouDo, String whereDoYouPlanToUseYourFriend, String ageRange) {
     _setUserPropertiesBatch({
       'What the user does': whatDoYouDo,
-      'Using Omi At': whereDoYouPlanToUseYourFriend,
+      'Using 小蜗 At': whereDoYouPlanToUseYourFriend,
       'Age Range': ageRange,
     });
   }
@@ -2787,7 +2787,7 @@ class AnalyticsManager {
   }
 
   void omiDoubleTap({required String feature}) {
-    track('Omi Double Tap', properties: {'feature': feature});
+    track('小蜗 Double Tap', properties: {'feature': feature});
   }
 
   // ============================================================================

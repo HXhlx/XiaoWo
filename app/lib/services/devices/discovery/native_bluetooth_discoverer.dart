@@ -159,7 +159,7 @@ class NativeBluetoothDiscoverer extends DeviceDiscoverer {
 
   static BtDevice _peripheralToDevice(BlePeripheral p) {
     DeviceType type;
-    // The Omi service identifies the device even when the name contains
+    // The 小蜗 service identifies the device even when the name contains
     // another brand (for example, the short hardware ID in "Omi BEEF").
     if (_isOmi(p)) {
       type = DeviceType.omi;

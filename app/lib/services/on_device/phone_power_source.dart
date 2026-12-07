@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// The phone's own power state (not the Omi device's battery).
+/// The phone's own power state (not the 小蜗 device's battery).
 @immutable
 class PhonePowerState {
   const PhonePowerState({required this.isCharging, this.batteryPercent});

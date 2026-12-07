@@ -13,7 +13,7 @@ Person? personById(List<Person> people, String? id) {
   return null;
 }
 
-/// In-app name for [segment]'s speaker: "You", the assigned [person], "Omi", or "Speaker N".
+/// In-app name for [segment]'s speaker: "You", the assigned [person], "小蜗", or "Speaker N".
 ///
 /// Pass the conversation's [segments] so "Speaker N" uses the conversation's dense numbering
 /// (see [SpeakerNames]); without them only [segment] is known and it is numbered 1. Code that

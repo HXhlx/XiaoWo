@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:omi/ui/omi_tokens.dart';
 import 'package:omi/utils/sync/offline_sync_amounts.dart';
 
-/// One determinate bar for the whole sync: Omi → phone, upload, transcribe.
+/// One determinate bar for the whole sync: 小蜗 → phone, upload, transcribe.
 ///
 /// Each finished step counts as a third and the active step adds its [fraction], so the bar only
 /// ever fills left to right across the sync. A null [fraction] means the active step has started

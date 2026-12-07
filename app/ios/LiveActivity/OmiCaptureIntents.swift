@@ -6,7 +6,7 @@ import AppIntents
 
 @available(iOS 17.0, *)
 struct OmiCaptureIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Control Omi recording"
+    static var title: LocalizedStringResource = "Control 小蜗 recording"
     static var isDiscoverable: Bool = false
 
     @Parameter(title: "Recording") var recordingId: String

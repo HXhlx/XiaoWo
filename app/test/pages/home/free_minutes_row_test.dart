@@ -692,15 +692,15 @@ void main() {
       expect(_step(70).due(ownsOmi: true), isTrue);
     });
 
-    test('a known Omi owner on any phone; never an account with no Omi behind it', () async {
+    test('a known 小蜗 owner on any phone; never an account with no 小蜗 behind it', () async {
       final omi = [_conversation(ConversationSource.phone), _conversation(ConversationSource.omi)];
       final phoneOnly = [_conversation(ConversationSource.phone), _conversation(ConversationSource.desktop)];
-      expect(FreeMinutesWarning.ownsOmi(null), isTrue, reason: 'an Omi is saved on this phone');
+      expect(FreeMinutesWarning.ownsOmi(null), isTrue, reason: 'a 小蜗 is saved on this phone');
 
       await SharedPreferencesUtil().saveString('btDevice', '');
       expect(FreeMinutesWarning.ownsOmi(null), isFalse);
       expect(FreeMinutesWarning.ownsOmi(phoneOnly), isFalse);
-      expect(FreeMinutesWarning.ownsOmi(omi), isTrue, reason: 'a replacement phone: the Omi shows in the account');
+      expect(FreeMinutesWarning.ownsOmi(omi), isTrue, reason: 'a replacement phone: the 小蜗 shows in the account');
 
       await SharedPreferencesUtil().saveString(
           'btDevice', jsonEncode(BtDevice(name: 'Other', id: 'CC:DD', type: DeviceType.limitless, rssi: 0).toJson()));
@@ -709,7 +709,7 @@ void main() {
       expect(_step(50).due(ownsOmi: false), isFalse);
     });
 
-    test('an Omi saved on this phone counts whichever wearable is selected', () async {
+    test('a 小蜗 saved on this phone counts whichever wearable is selected', () async {
       final prefs = SharedPreferencesUtil();
       final omi = BtDevice(name: 'Omi', id: 'AA:BB', type: DeviceType.omi, rssi: 0);
       final other = BtDevice(name: 'Other', id: 'CC:DD', type: DeviceType.limitless, rssi: 0);
@@ -722,7 +722,7 @@ void main() {
       expect(ValueMomentPaywall.pairedOmi(), isFalse);
 
       await prefs.btDeviceForget('AA:BB');
-      expect(FreeMinutesWarning.ownsOmi(null), isFalse, reason: 'the Omi was forgotten');
+      expect(FreeMinutesWarning.ownsOmi(null), isFalse, reason: 'the 小蜗 was forgotten');
     });
 
     test('not when the reader transcribes with their own provider or on this phone', () async {
@@ -904,7 +904,7 @@ void main() {
   });
 
   // The trial page is the shipped paywall arm. The row does not go through the arms: a reader whose
-  // Omi came with a year they have not applied must meet a code entry before a paid button.
+  // 小蜗 came with a year they have not applied must meet a code entry before a paid button.
   for (final redeem in [true, false]) {
     at(
         'the default Upgrade opens the native plans with a code action above the paid button '

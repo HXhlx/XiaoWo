@@ -218,7 +218,7 @@ final class LiveActivityManager {
     private static func cardKey(_ id: String, _ notice: String?) -> String { "\(id)|\(notice ?? "recording")" }
 
     /// The pendant battery the Home Screen widget shows (AppDelegate's battery channel), when the
-    /// pendant is connected and not charging. Only Omi pendants report charging, so other
+    /// pendant is connected and not charging. Only 小蜗 pendants report charging, so other
     /// wearables never show this card. Unknown readings are -1.
     private static func pendantBattery() -> Int? {
         guard let defaults = UserDefaults(suiteName: "group.com.friend-app-with-wearable.ios12"),
@@ -228,8 +228,8 @@ final class LiveActivityManager {
         return level
     }
 
-    /// A live card goes stale when Omi stops refreshing it. A stopped one does not: iOS may suspend
-    /// Omi while the mic is off, and Start must stay on the card. If Omi is killed meanwhile, its
+    /// A live card goes stale when 小蜗 stops refreshing it. A stopped one does not: iOS may suspend
+    /// 小蜗 while the mic is off, and Start must stay on the card. If 小蜗 is killed meanwhile, its
     /// next launch, including one from a tap on this card, closes the card.
     private static func staleDate(for state: OmiCaptureAttributes.ContentState) -> Date? {
         state.status == "paused" ? nil : Date().addingTimeInterval(90)
@@ -280,7 +280,7 @@ final class LiveActivityManager {
             closeCard(for: id)
             return
         }
-        let backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "Omi recording action")
+        let backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "小蜗 recording action")
         actionsInFlight += 1
         defer {
             actionsInFlight -= 1

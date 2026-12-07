@@ -5,7 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
-/// Standalone engine/driver smoke. No Omi bootstrap, auth, backend or native I/O.
+/// Standalone engine/driver smoke. No 小蜗 bootstrap, auth, backend or native I/O.
 /// Deliberately does not measure the production shell or seeded product scenarios.
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();

@@ -14,7 +14,7 @@ import 'package:omi/utils/l10n_extensions.dart';
 typedef ReviewChangesLoader = Future<ApiResult<ReviewChangesPage>> Function({String? cursor});
 typedef ReviewChangeToggler = Future<ApiResult<ReviewChange>> Function(String changeId, {required bool undone});
 
-/// What Omi changed on its own in the last 30 days, grouped by day. Each row shows the change's
+/// What 小蜗 changed on its own in the last 30 days, grouped by day. Each row shows the change's
 /// title with Undo, and opens every place it landed, in context. A back-office screen reached from
 /// Review; nothing here is pushed at the user.
 class RecentChangesPage extends StatefulWidget {
@@ -258,7 +258,7 @@ String _sectionLabel(BuildContext context, RecentChangeSection section) {
   };
 }
 
-/// The glyph a change of [kind] wears wherever Omi's own changes are listed.
+/// The glyph a change of [kind] wears wherever 小蜗's own changes are listed.
 IconData reviewChangeIcon(ReviewChangeKind kind) => switch (kind) {
       ReviewChangeKind.rename => Icons.spellcheck,
       ReviewChangeKind.mergeMemories => Icons.call_merge,

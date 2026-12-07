@@ -54,14 +54,14 @@ void main() {
   bool switchValue(WidgetTester tester) =>
       tester.widget<OmiSwitch>(find.descendant(of: find.byKey(toggle), matching: find.byType(OmiSwitch))).value;
 
-  testWidgets('the Lock Screen switch is hidden while iOS has Live Activities off for Omi', (tester) async {
+  testWidgets('the Lock Screen switch is hidden while iOS has Live Activities off for 小蜗', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     try {
       authorized = false;
       await pumpSettings(tester);
       expect(find.byKey(toggle), findsNothing);
 
-      // Turned back on in iOS Settings, then back to Omi.
+      // Turned back on in iOS Settings, then back to 小蜗.
       authorized = true;
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);

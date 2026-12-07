@@ -6,7 +6,7 @@ import 'package:omi/utils/analytics/analytics_manager.dart';
 
 /// Turns on the new design of the app before it is released.
 ///
-/// On for a person who turns it on in Developer Settings, and for an account the Omi flag
+/// On for a person who turns it on in Developer Settings, and for an account the 小蜗 flag
 /// [enabledFlag] admits. Lifecycle: rollout; default off; off while the flag is unknown.
 abstract final class ExperimentalDesign {
   static const enabledFlag = 'mobile-experimental-design';

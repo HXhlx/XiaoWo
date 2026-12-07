@@ -3,7 +3,7 @@
 Reproduces the October 2026 startup incident with the actual
 `SyncTransferForegroundService` and its two production dependencies. The probe
 has no Flutter, Firebase, network permission, credentials, or user accounts.
-Its package is `com.omi.fgsprobe`; it does not install over Omi.
+Its package is `com.omi.fgsprobe`; it does not install over 小蜗.
 
 With Java 21, SDK 36, Gradle 8.14.2, and an isolated Android 16 emulator:
 

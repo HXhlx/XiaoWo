@@ -27,7 +27,7 @@ Future<void> openOmiStore({Future<bool> Function(Uri)? launcher}) async {
   await (launcher ?? (url) => launchUrl(url, mode: LaunchMode.externalApplication))(_omiStoreUrl);
 }
 
-/// Get Omi from Connect: a browser cannot be held to the device page, so a Google Play-billed Android
+/// Get 小蜗 from Connect: a browser cannot be held to the device page, so a Google Play-billed Android
 /// reader gets the in-app store limited to it ([openOmiShop]); everyone else keeps the browser.
 Future<void> openOmiStoreFor(BuildContext context) =>
     omiShopRestrictedToHardware(context) ? openOmiShop(context, source: 'omi_connect_device') : openOmiStore();

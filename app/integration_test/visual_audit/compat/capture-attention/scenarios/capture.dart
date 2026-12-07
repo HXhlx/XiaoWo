@@ -1,6 +1,6 @@
 // Home's capture surfaces where the app really draws them: the live card at the top of Home, the
-// record button to the right of the floating Ask Omi bar, the device chip in the header,
-// the sheets they open, and the live page. The frame mirrors HomePage's layout; its Ask Omi bar
+// record button to the right of the floating Ask 小蜗 bar, the device chip in the header,
+// the sheets they open, and the live page. The frame mirrors HomePage's layout; its Ask 小蜗 bar
 // is a copy of HomePage._buildChatBar (private there).
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -195,9 +195,9 @@ Future<({List<DailySummary> items, bool ok})> _noRecaps() async => (items: const
 final auditPendant = BtDevice(id: 'd1', name: 'Omi Device', type: DeviceType.omi, rssi: -40);
 
 /// Home as HomePage lays it out: header (device chip, settings), content, the tab bar, and the
-/// [Ask Omi | record] row floating above it.
+/// [Ask 小蜗 | record] row floating above it.
 /// Mirrors HomePage's layout: the header, the Home | Tasks switcher, Home, and the floating
-/// Ask Omi row. [recaps] feeds the Daily Recaps row (none by default).
+/// Ask 小蜗 row. [recaps] feeds the Daily Recaps row (none by default).
 class HomeFrame extends StatelessWidget {
   const HomeFrame({super.key, this.recaps = _noRecaps, this.tasks, this.activitySeen});
 
@@ -276,7 +276,7 @@ class _AskOmiBar extends StatelessWidget {
         ),
         child: Row(children: [
           const SizedBox(width: 18),
-          Expanded(child: Text('Ask Omi', style: OmiType.subhead.copyWith(color: OmiColors.textTertiary))),
+          Expanded(child: Text('Ask 小蜗', style: OmiType.subhead.copyWith(color: OmiColors.textTertiary))),
           Container(
             width: 42,
             height: 42,
@@ -328,7 +328,7 @@ Future<void> _runFeed(AuditRun a, {AuditLive live = AuditLive.idle}) async {
     convo('h2', 'Trying to Identify a Place', '📍', today.subtract(const Duration(hours: 1, minutes: 42)), 3),
     convo('h3', 'Dinner, a Mall Walk, and Plans for Tomorrow', '🍽️',
         today.subtract(const Duration(hours: 2, minutes: 50)), 49),
-    convo('h4', 'Omi Reliability Talk on Stage', '🎤', today.subtract(const Duration(hours: 9)), 31),
+    convo('h4', '小蜗 Reliability Talk on Stage', '🎤', today.subtract(const Duration(hours: 9)), 31),
     convo('h5', 'Weekly Sync', '📅', today.subtract(const Duration(days: 6, hours: 7)), 32),
   ];
   final conversations = ConversationProvider(
@@ -352,7 +352,7 @@ Future<void> _runFeed(AuditRun a, {AuditLive live = AuditLive.idle}) async {
       id: 'r2',
       date: today.subtract(const Duration(days: 2)).toIso8601String().substring(0, 10),
       createdAt: today,
-      headline: 'Omi Reliability Talk on Stage',
+      headline: '小蜗 Reliability Talk on Stage',
       overview: '',
       stats: DayStats(totalConversations: 4, actionItemsCount: 1),
     ),
@@ -431,7 +431,7 @@ final captureScenarios = <AuditScenario>[
     id: 'home-header',
     title: 'Home, nothing recording, pendant connected',
     page: _home,
-    state: 'An Omi pendant connected at 72% battery; nothing recording',
+    state: 'A 小蜗 pendant connected at 72% battery; nothing recording',
     run: (a) => _runHome(a, AuditLive.idle, pendantConnected: true),
   ),
   AuditScenario(
@@ -457,9 +457,9 @@ final captureScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'home-capture-call-live',
-    title: 'Omi phone call',
+    title: '小蜗 phone call',
     page: _home,
-    state: 'An Omi call is active, 3:10 in',
+    state: 'A 小蜗 call is active, 3:10 in',
     run: (a) => _runHome(a, AuditLive.idle, call: true),
   ),
   AuditScenario(
