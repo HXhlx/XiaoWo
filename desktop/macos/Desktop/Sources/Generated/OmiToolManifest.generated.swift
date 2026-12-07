@@ -76,7 +76,7 @@ enum OmiToolManifest {
     ),
     LocalAgentTool(
       name: "fill_cloud_connector_form",
-      description: "Fill the currently visible ChatGPT or Claude custom MCP connector form using Omi's native macOS Accessibility automation. Use first for one-click cloud connector setup after opening the signed-in browser to the connector page.",
+      description: "Fill the currently visible ChatGPT or Claude custom MCP connector form using 小蜗's native macOS Accessibility automation. Use first for one-click cloud connector setup after opening the signed-in browser to the connector page.",
       properties: [
         "provider": [
           "type": "string",
@@ -85,7 +85,7 @@ enum OmiToolManifest {
         ],
         "name": [
           "type": "string",
-          "description": "Connector name, usually 'Omi Memory'.",
+          "description": "Connector name, usually '小蜗 Memory'.",
         ],
         "server_url": [
           "type": "string",
@@ -93,7 +93,7 @@ enum OmiToolManifest {
         ],
         "oauth_client_id": [
           "type": "string",
-          "description": "OAuth Client ID. Defaults to Omi's public ChatGPT/Claude connector client.",
+          "description": "OAuth Client ID. Defaults to 小蜗's public ChatGPT/Claude connector client.",
         ],
         "oauth_client_secret": [
           "type": "string",
@@ -105,7 +105,7 @@ enum OmiToolManifest {
         ],
         "token_auth_method": [
           "type": "string",
-          "description": "OAuth token auth method. Use 'none' for Omi's public ChatGPT connector client.",
+          "description": "OAuth token auth method. Use 'none' for 小蜗's public ChatGPT connector client.",
         ],
         "auth_url": [
           "type": "string",
@@ -174,7 +174,7 @@ enum OmiToolManifest {
     ),
     LocalAgentTool(
       name: "get_local_status",
-      description: "Report whether local Omi Desktop context is available, including screen-history counts, indexed screenshot counts, and latest capture time.",
+      description: "Report whether local 小蜗 Desktop context is available, including screen-history counts, indexed screenshot counts, and latest capture time.",
       properties: [:],
       required: [],
       annotations: ["readOnlyHint": true, "destructiveHint": false, "openWorldHint": false]
