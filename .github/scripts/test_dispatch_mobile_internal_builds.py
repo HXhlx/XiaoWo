@@ -400,7 +400,7 @@ class TestCodemagicSourcePinCheckout(unittest.TestCase):
 
     def _git(self, *args):
         return subprocess.run(
-            ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+            ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", *args],
             cwd=self.repo,
             capture_output=True,
             text=True,
