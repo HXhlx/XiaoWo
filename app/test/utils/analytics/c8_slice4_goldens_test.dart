@@ -414,7 +414,7 @@ List<List<Object>> c8Slice4Goldens(Map<String, Object> globals) => [
         {...globals},
       ],
       [
-        'Get 小蜗 Device Clicked',
+        'Get Omi Device Clicked',
         {...globals},
       ],
       [
