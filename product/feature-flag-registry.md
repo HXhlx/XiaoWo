@@ -19,6 +19,9 @@ no terminal ruling is recorded yet.
 
 ## Contributing registry rows
 
+- Deadline and decided-reader failures gate new or edited rows and keys with added readers, including aliases, against the merge-base with `origin/main`. The registry's consistency checks still scan the entire tree.
+- [The committed debt baseline](../../config/feature-flag-registry-baseline.json) records the initial overdue keys and their required actions. It may only shrink as rows are resolved. The daily deadline tracker lists overdue rows even when the diff leaves them untouched.
+- A reviewed [ruling record](../../config/feature-flag-registry-rulings.json) lists approved `keys`, a `decision_ref`, and a `done_by` date. For those keys, it defers earlier review and ramp deadlines through the completion date and seven-day grace. Keep the original dates and extension. After the grace period, the original deadlines apply again.
 - One due date: the later of `review_by` and `extension.until`; pending rollout ramps also enforce `done_by` with the same extension and seven-day grace.
 - One `extension: {until, reason, by, granted}` per row, at most 14 days; grants cannot be future-dated. Explain the delay and name the owning lane. Do not move original dates later or remove an applicable ramp deadline.
 - The owner cap of five counts pending/undecided rollout rows without a live dated ramp, including ramps past grace and all additions in the same diff; shared rows count once per distinct lane token, and new rows cannot name account tokens.
@@ -109,14 +112,20 @@ true, stable is on only when the enable flag is true.
 
 ## Running experiments
 
-(none)
+Every running experiment links its preregistration doc. `decision: kill`
+entries are exempt: they are queued for removal, not running.
+
+| key | terminal | owner | prereg | review_by |
+| --- | --- | --- | --- | --- |
+| `onboarding-trial-paywall-after-connect` | undecided | Goal: Conversion | [product/experiments/onboarding-trial-paywall-after-connect.md](../../product/experiments/onboarding-trial-paywall-after-connect.md) | 2026-12-16 |
 
 ## Overdue for a decision
 
 These rollout/experiment entries passed their effective review due date.
-The checker warns during the seven-day grace, then fails. Ramp, retire,
+The checker warns during the seven-day grace, then gates touched keys. Ramp, retire,
 or use the row's one bounded extension; decided rows must retire the code path.
 
+- `clients_refactor` — review_by 2026-11-07; effective due 2026-11-22 (auditfix)
 - `mobile-session-replay` — review_by 2026-11-25 (nik)
 
 ## Flags
@@ -131,13 +140,23 @@ and an explicit empty literal renders as `''`.
 
 ### experiment
 
-(none)
+| key | summary | surfaces | kind | fail | _base | dev | prod | PostHog row | decision | terminal | review_by | owner |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `onboarding-trial-paywall-after-connect` | Mobile first-run onboarding experiment, dormant and not ready to enable: the app ignores this rule until a build turns on OnboardingTrialPaywallPlacement.enrollmentBuilt (false today). In a build with it, an account this rule enrolls is split 50/50 on the phone; one half gets the trial paywall and its 30-day downsell when the reader leaves the Connect step, paired or not, the other half keeps them right after sign-up as the measured control. Same page, prices and onboarding source. Default off; absent, inactive or false enrolls nobody and keeps the sign-up order | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-16 | Goal: Conversion |
 
 ### rollout
 
 | key | summary | surfaces | kind | fail | _base | dev | prod | PostHog row | decision | terminal | review_by | owner |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `clients_refactor` | PostHog serving cohort for finished Home episode rows, explicit owner labels and id-only desktop label merges; absent is shadow | mobile, macos | posthog | closed | — | — | — | expected (enable) | kill | off | 2026-11-07 | auditfix |
+| `custody_durable_audio_release` | Eligible phone WAL enters synced retention on complete durable original and manifest coverage with a matching local frame audit | mobile | posthog | closed | — | — | — | expected (enable) | pending | undecided | 2026-12-07 | mobile-custody |
+| `early_title_icon` | Home lists an ended conversation with its title and emoji as soon as the server has fixed them (title_locked), while the summary is still being written. Absent or false: Home lists completed rows only and shows Processing until the summary is stored. | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-09 | Goal: Pipeline |
+| `end_checkpoint` | Every End (End Conversation, Finish, Wrap Up, a pendant double-tap) is a barrier in the audio: the phone sends its last pre-End audio, then an end_checkpoint frame on the live socket (or seals, tags and uploads the batch file holding it), and the End request carries X-Omi-End-Id / X-Omi-End-Lane so the server finalizes once that audio is transcribed (bounded 5 s live, 30 s batch). Absent or false: the End finalizes with whatever the server already has. | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-14 | Goal: Pipeline |
+| `mobile-batch-file-cap-smaller` | Phone batch files written by the mobile Standard batch route seal at 15 seconds instead of 60; false or absent keeps the 60-second cap | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-08 | Goal: Pipeline |
+| `mobile-batch-upload-hold` | Hold sealed mobile Standard batch audio for up to 300 seconds in the background or with live preview, and 60 seconds in the foreground without live preview | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-09 | Goal: Margin |
+| `mobile-experimental-design` | Mobile experimental design: frosted floating controls with a soft shadow at the bottom of Home and of the conversation page (the page-coloured block under them left out or softened), conversation rows without a card, with a larger icon tile, title and subtitle; top-bar buttons grouped on the same frosted surface; and on the conversation page capsule tabs, a header that scrolls with the content, a transparent top bar, and a press-and-hold menu on transcript lines (Select, Name Speaker, Copy) in place of the heading chip. Default off; also a Developer Settings toggle (Experimental Design) that turns it on for one phone | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-11 | Nizarius |
 | `mobile-session-replay` | Mobile PostHog session replay, unmasked (frames show the screen as the user sees it); Omi-store boolean in new clients, proposed 5% plus internal UID list, default off. Never records with product analytics off, in App Review (subscription UI hidden; sandbox-receipt installs wait for that answer) or in the background | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-25 | nik |
+| `no_live_player` | The conversation page of a conversation still in progress shows no audio player: its bar is Ask Omi and, where it applies, End Conversation; a tap on a transcript line does not seek and no audio is loaded. The player returns when the conversation ends. Absent or false: the Transcript tab shows the player over the audio saved so far. | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-10 | Goal: Pipeline |
 
 ### ops_kill
 
@@ -146,11 +165,17 @@ and an explicit empty literal renders as `''`.
 | `client_telemetry_posthog_retirement` | Kill switch that stops moved infrastructure telemetry on PostHog after parity; desktop_health_event and connection-balance events are structurally exempt | macos | posthog | inverted | — | — | — | absent (enable) | keep | keep | — | auditfix |
 | `desktop-rating-prompt-disabled` | Stop the rating prompt | macos | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | unowned |
 | `free-tier-kill-switch-v1` | Remote free-tier stop | macos | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | unowned |
+| `mobile-battery-display-guard-off` | True shows every Omi battery percentage exactly as the pendant reports it; false or absent keeps hiding unbelievable readings (low while charging, stuck near-empty after a charge or on first pairing) | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | mobile-device |
 | `mobile-free-tier-on-device-stt-disabled` | Stop live on-device transcription once a plan's cloud minutes are spent (S17 SttModeResolver); false or absent keeps it on, so at-cap users transcribe on the phone instead of the held Omi socket | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | free-tier-on-device |
 | `mobile-local-preview-disabled` | Stop the iOS and Android clients declaring local_preview=enabled on /v4/listen; false or absent keeps the on-device live preview request on for batch-lane sessions | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | auditfix |
+| `mobile-on-device-runner-disabled` | Stop the on-device runner (the phone-only transcription queue for drained pendant audio of on-device STT users and opted-in overflow audio, with its model setup, schedule, queue banner and provenance; live on-device STT is unaffected); false or absent keeps it on | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | free-tier-on-device |
+| `mobile-pendant-independent-ring-drain` | Default-on independent ring drain for pendants on firmware 3.0.20 or later. Explicit false selects the legacy upload-coordinated ring download; missing or unreadable keeps independent drain on. | mobile | posthog | open | — | — | — | absent (enable) | keep | keep | — | Goal: Pipeline |
+| `mobile-phone-first-disabled` | Stop the phone-first free tier on the app: no X-Omi-Phone-First header on sync uploads and the subscription read, so over-allowance uploads are parked in the cloud as before; false or absent keeps it on | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | free-tier-on-device |
 | `mobile-speech-analyzer-disabled` | Force existing iOS freemium fallback to SFSpeech; false or absent selects SpeechAnalyzer on supported iOS 26 devices/locales | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | auditfix |
 | `mobile-wal-delta-index-off` | True makes the iOS and Android clients save the WAL recording index through the pre-delta full-snapshot writer; false or absent keeps the delta index worker on | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | auditfix |
+| `mobile-wal-source-positions-off` | Disable new source-position metadata on sealed WALs and uploads | mobile | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | Goal: Pipeline |
 | `negative_feedback_remediation_kill` | Stop negative-feedback remediation on macOS | macos | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | unowned |
+| `pendant_stop_question_off` | True suppresses the in-app pendant-stop question. False, absent or unreadable keeps it on. | mobile | posthog | open | — | — | — | absent (kill) | keep | keep | — | Goal: Churn |
 | `screen_activity_lossless_sync_kill` | Lossless screen sync stop | macos | posthog | inverted | — | — | — | expected (kill) | keep | keep | — | auditfix |
 | `screen_task_jev_gate` | Default-on screen OCR text dedupe gate using Jev; explicit false is the kill switch; flag read failures keep it on | macos | posthog | open | — | — | — | expected (enable) | keep | keep | — | auditfix |
 
@@ -158,12 +183,22 @@ and an explicit empty literal renders as `''`.
 
 | key | summary | surfaces | kind | fail | _base | dev | prod | PostHog row | decision | terminal | review_by | owner |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ANDROID_BILLING` | stripe (default) or play: how new Android Omi Pro purchases start; play also needs ANDROID_PLAY_BILLING_MIN_BUILD | backend | env | closed | — | — | — | — | keep | keep | — | billing |
+| `ANDROID_PLAY_BILLING_COHORT` | uid:<uid>,pct:<n> or all: users on Google Play Billing while ANDROID_BILLING stays stripe (internal-track test accounts); malformed admits none | backend | env | closed | — | — | — | — | keep | keep | — | billing |
+| `ANDROID_PLAY_BILLING_MIN_BUILD` | First Android version code with Google Play Billing; unset means no build is told to use Play | backend | env | closed | — | — | — | — | keep | keep | — | billing |
+| `MOBILE_BATCH_UPLOAD_HOLD_IOS_MIN_BUILD` | First qualifying public iOS build for the Omi batch upload hold flag. Unset or invalid disables the rule on iOS. | backend | env | closed | — | — | — | — | keep | keep | — | Goal: Margin |
+| `PREPAID_CODE_REDEEM` | off (default: nobody, no read), cohort (members of the prepaid-code-redeem rollout cohort) or on (everyone): redeem a fully prepaid single-use Omi Pro code with no card | backend | env | closed | — | — | — | — | keep | keep | — | billing |
+| `STOREFRONT_LOCAL_CURRENCY` | android in prod (default since 2026-12-01, David) or off (kill switch) or all: new buyers whose Android Play billing country (other platforms: locale region) is in STOREFRONT_LOCAL_CURRENCY_TABLE see and pay that currency through Stripe currency_options; anything missing or mismatched falls back to USD | backend | env | closed | — | — | — | — | keep | keep | — | billing |
+| `STOREFRONT_LOCAL_CURRENCY_TABLE` | JSON country->currency map and per-currency monthly/annual minor-unit amounts for STOREFRONT_LOCAL_CURRENCY; an entry Stripe does not carry at the same amount is offered in USD | backend | env | closed | — | — | — | — | keep | keep | — | billing |
 | `VITE_ENABLE_GMAIL_SESSION` | Keep shipped Gmail session integration enabled | windows | build_define | open | — | — | — | — | keep | keep | — | unowned |
 | `X-Omi-Memory-Default-Delete-Supported` | Indicate default-memory deletion support | backend, macos | server_capability | closed | — | — | — | — | keep | keep | — | unowned |
 | `X-Omi-Memory-Device-Scope-Supported` | Indicate device-scoped memory query support | backend, macos, windows | server_capability | closed | — | — | — | — | keep | keep | — | unowned |
+| `device_dropoff_telemetry_off` | True omits the pendant drop-off fields (gap cause, battery before the gap, failed reconnects, connected-without-audio split, inferred charging) from Mobile Device Health Daily and keeps schema_version 2; absent, false or unreadable keeps them | mobile | posthog | open | — | — | — | absent (kill) | keep | keep | — | Goal: Churn |
+| `maintenance_notice` | Shows a scheduled-maintenance notice through channels released apps already render: a dialog from GET /v1/announcements/pending on iOS and Android, and a dismissible banner from GET /v2/desktop/update-policy on macOS. No rule or an inactive rule is off. | backend | posthog | closed | — | — | — | absent (payload) | keep | keep | — | Release: Omi prod |
 | `mobile-chat-apps-all-channels` | Omi store only: private chat channel endpoints for David; prevents the public Telegram rule from exposing iMessage/WhatsApp. Default off, explicit allowlist only; backend channel admission remains authoritative | mobile | posthog | closed | — | — | — | absent (enable) | keep | keep | — | auditfix |
 | `orphan_audio_reclaim_off` | Only resolved false permits foreground aged orphan reclaim; true, unknown or unreadable retains all files | mobile | posthog | closed | — | — | — | expected (kill) | keep | keep | — | mobile-custody |
 | `orphan_audio_recovery_off` | True stops non-destructive foreground orphan audio adoption; unknown or false keeps recovery on | mobile | posthog | open | — | — | — | expected (kill) | keep | keep | — | mobile-custody |
+| `sync-backlog-fleet-snapshot` | Enables hourly offline-sync fleet snapshots for accounts admitted to the pilot. | mobile | posthog | closed | — | — | — | absent (enable) | keep | keep | — | Goal: Pipeline |
 | `upload_end_marker_off` | True stops the phone sending the end-of-recording marker; absent, false or unreadable sends it | mobile | posthog | open | — | — | — | absent (kill) | keep | keep | — | lifecycle-owner |
 | `watch_copy_dedupe_off` | True keeps and uploads Watch recovery copies; false deduplicates copies covered at least 95% by server-reachable live custody | mobile | posthog | closed | — | — | — | expected (kill) | keep | keep | — | uicleanup |
 
@@ -171,12 +206,29 @@ and an explicit empty literal renders as `''`.
 
 | key | cohorts | clean metric | expander | done_by |
 | --- | --- | --- | --- | --- |
+| `clients_refactor` | integrated synthetic and test cohort → 1% → 10% → 100% | Zero custody loss, duplicate session/chunk conversations, manual-label regressions, false frame acceptance or new upload failures; omi_clients_refactor_shadow_total errors stay zero | dazheng | 2026-10-26 |
+| `custody_durable_audio_release` | 24h shadow → internal devices → 1% → 10% → 50% → 100% | Positive independent per-frame audits, zero disagreements and zero releases without durable audio. Missing audit evidence holds the cohort. | Goal: Margin owner | 2026-12-07 |
+| `early_title_icon` | internal accounts (allow list) → 5% → 25% → 100% | End to title shown seconds on admitted accounts, no rise in Home list errors or blank rows | Goal: Pipeline owner | 2026-12-09 |
+| `end_checkpoint` | internal accounts (allow list) → 5% → 25% → 100% | First-finalize transcript covers the pre-End audio (end_finalize_completeness) with no rise in End latency beyond the bounded wait or in End failures | Goal: Pipeline owner | 2026-12-14 |
+| `mobile-batch-file-cap-smaller` | internal devices → 1% → 10% → 50% → 100% | Batch units per captured audio hour and Firestore reads and writes per unit stay within the expected rise for the cohort; sync upload refusal share and the phone's stale-file reports (Local WAL Stuck) do not rise; capture end to transcript written into the conversation does not regress. | Goal: Pipeline owner | 2026-12-08 |
+| `mobile-batch-upload-hold` | iOS 0% → iOS 5% (2 h with the SCA-3891 guard clean) → iOS 100% → Android joins at 100% after its Play build receipt (David 2026-11-28 01:40Z) | SCA-3891 cut guard. Roll back if p90 transcript lateness exceeds the hold window plus five minutes in any state, or on any lost-audio or custody alarm. | Release owner with Margin GO | 2026-12-09 |
+| `mobile-experimental-design` | internal accounts (allow list) → 5% → 25% → 100% | No rise in slow frames on Home and the conversation page (lag recorder) or in rage taps on the footer controls in the cohort; crash-free rate unchanged | Nizarius | 2026-12-11 |
 | `mobile-session-replay` | internal test identities → 20% of new device owners during onboarding → 50% of new device owners | Stored frames match the device screen in sampled recordings; no rise in slow frames (lag recorder) or crash-free rate in the cohort; recording volume within the PostHog replay budget | nik | 2026-11-25 |
+| `no_live_player` | internal accounts (allow list) → 5% → 25% → 100% | No rise in conversation page errors on admitted accounts; playback starts on ended conversations as before | Goal: Pipeline owner | 2026-12-10 |
 | `orphan_audio_reclaim_off` | David device → whole fleet within one week | Census unreferenced count falls by exactly deleted count; missing-recording reports do not rise | mobile custody lead | 2026-11-24 |
 
 ## Undeclared env flags
 
-None.
+Env flags with no declaration in `runtime_env` or any chart; they run on
+their code default (`fail` tells you which way a missing value resolves).
+
+- `ANDROID_BILLING` — stripe (default) or play: how new Android Omi Pro purchases start; play also needs ANDROID_PLAY_BILLING_MIN_BUILD (fail: closed)
+- `ANDROID_PLAY_BILLING_COHORT` — uid:<uid>,pct:<n> or all: users on Google Play Billing while ANDROID_BILLING stays stripe (internal-track test accounts); malformed admits none (fail: closed)
+- `ANDROID_PLAY_BILLING_MIN_BUILD` — First Android version code with Google Play Billing; unset means no build is told to use Play (fail: closed)
+- `MOBILE_BATCH_UPLOAD_HOLD_IOS_MIN_BUILD` — First qualifying public iOS build for the Omi batch upload hold flag. Unset or invalid disables the rule on iOS. (fail: closed)
+- `PREPAID_CODE_REDEEM` — off (default: nobody, no read), cohort (members of the prepaid-code-redeem rollout cohort) or on (everyone): redeem a fully prepaid single-use Omi Pro code with no card (fail: closed)
+- `STOREFRONT_LOCAL_CURRENCY` — android in prod (default since 2026-12-01, David) or off (kill switch) or all: new buyers whose Android Play billing country (other platforms: locale region) is in STOREFRONT_LOCAL_CURRENCY_TABLE see and pay that currency through Stripe currency_options; anything missing or mismatched falls back to USD (fail: closed)
+- `STOREFRONT_LOCAL_CURRENCY_TABLE` — JSON country->currency map and per-currency monthly/annual minor-unit amounts for STOREFRONT_LOCAL_CURRENCY; an entry Stripe does not carry at the same amount is offered in USD (fail: closed)
 
 ## Not feature flags
 
@@ -256,10 +308,38 @@ admission.
 
 | Key | Retired | Reason |
 | --- | --- | --- |
-| `client_telemetry_transport_shadow` | 2026-11-30 | Retired at the approved current default off; the client telemetry transport shadow stays disabled. |
+| `ACTION_ITEMS_V2_MODE` | 2026-12-01 | David ruled retire on 2026-11-17 and 2026-11-28 (card prod-shadows-settled-retire-the-dead). Default off since 2026-11-28; no production runtime ever set the mode or a serve cohort key, so every account got the legacy extractor. Code path deleted. |
+| `ACTION_ITEMS_V2_MODE_SERVE_PERCENT` | 2026-12-01 | David ruled retire on 2026-11-17 and 2026-11-28 (card prod-shadows-settled-retire-the-dead). Default off since 2026-11-28; no production runtime ever set the mode or a serve cohort key, so every account got the legacy extractor. Code path deleted. |
+| `ACTION_ITEMS_V2_MODE_SERVE_UID_SHA256S` | 2026-12-01 | David ruled retire on 2026-11-17 and 2026-11-28 (card prod-shadows-settled-retire-the-dead). Default off since 2026-11-28; no production runtime ever set the mode or a serve cohort key, so every account got the legacy extractor. Code path deleted. |
+| `ACTION_ITEM_VALIDITY_MODE` | 2026-12-01 | David ruled retire on 2026-11-17 and 2026-11-28 (card prod-shadows-settled-retire-the-dead). Shadow-only since 2026-10-28 with no readout, default off since 2026-11-28; no production runtime ever set the mode or a serve cohort key. Code path deleted. |
+| `ACTION_ITEM_VALIDITY_MODE_SERVE_PERCENT` | 2026-12-01 | David ruled retire on 2026-11-17 and 2026-11-28 (card prod-shadows-settled-retire-the-dead). Shadow-only since 2026-10-28 with no readout, default off since 2026-11-28; no production runtime ever set the mode or a serve cohort key. Code path deleted. |
+| `ACTION_ITEM_VALIDITY_MODE_SERVE_UID_SHA256S` | 2026-12-01 | David ruled retire on 2026-11-17 and 2026-11-28 (card prod-shadows-settled-retire-the-dead). Shadow-only since 2026-10-28 with no readout, default off since 2026-11-28; no production runtime ever set the mode or a serve cohort key. Code path deleted. |
+| `STT_VOCAB_MODE` | 2026-12-01 | David ruled retire on 2026-11-28 (card prod-shadows-settled-retire-the-dead); the approved owner-only serve pilot never ran. Default off since 2026-11-28; no production runtime ever set the mode or a cohort key, so no Soniox session carried context terms. Code path deleted. |
+| `STT_VOCAB_MODE_SHADOW_PERCENT` | 2026-12-01 | David ruled retire on 2026-11-28 (card prod-shadows-settled-retire-the-dead); the approved owner-only serve pilot never ran. Default off since 2026-11-28; no production runtime ever set the mode or a cohort key, so no Soniox session carried context terms. Code path deleted. |
+| `STT_VOCAB_MODE_SERVE_PERCENT` | 2026-12-01 | David ruled retire on 2026-11-28 (card prod-shadows-settled-retire-the-dead); the approved owner-only serve pilot never ran. Default off since 2026-11-28; no production runtime ever set the mode or a cohort key, so no Soniox session carried context terms. Code path deleted. |
+| `STT_VOCAB_MODE_SERVE_UID_SHA256S` | 2026-12-01 | David ruled retire on 2026-11-28 (card prod-shadows-settled-retire-the-dead); the approved owner-only serve pilot never ran. Default off since 2026-11-28; no production runtime ever set the mode or a cohort key, so no Soniox session carried context terms. Code path deleted. |
+| `onboarding-variant` | 2026-11-30 | Retired per the existing graduate decision; the shipped pocket onboarding arm is now unconditional. |
+| `SONIOX_ORDERED_FINALIZE` | 2026-11-23 | SCA-3889 retired the Soniox ordered-finalize runtime reader in #26136. Reserve the name so live configuration adoption cannot restore the binding. |
 | `clients_boundary_evidence` | 2026-11-30 | Retired per the existing kill decision; additive desktop boundary evidence remains off. |
-| `clients_from_segments_chunks` | 2026-11-30 | Retired per the existing kill decision; the absent/default behavior is fixed to legacy/off. |
-| `clients_refactor` | 2026-11-30 | Retired per the existing kill decision; the absent/default shadow behavior is fixed to legacy/off. |
+| `DREAM_HUNT_BACKOFF_MODE` | 2026-11-22 | SCA-3686: Nov 17 retirement ruling; Nov 22 serving readback confirmed shadow defaults and no serving cohort. |
+| `DREAM_HUNT_BACKOFF_MODE_SERVE_PERCENT` | 2026-11-22 | SCA-3686: Nov 17 retirement ruling; Nov 22 serving readback confirmed shadow defaults and no serving cohort. |
+| `DREAM_MATERIAL_BUDGET_MODE` | 2026-11-22 | SCA-3686: Nov 17 retirement ruling; Nov 22 serving readback confirmed shadow defaults and no serving cohort. |
+| `DREAM_MATERIAL_BUDGET_MODE_SERVE_PERCENT` | 2026-11-22 | SCA-3686: Nov 17 retirement ruling; Nov 22 serving readback confirmed shadow defaults and no serving cohort. |
+| `DREAM_PRESCAN_MODE` | 2026-11-22 | SCA-3686: Nov 17 retirement ruling; Nov 22 serving readback confirmed shadow defaults and no serving cohort. |
+| `DREAM_PRESCAN_MODE_SERVE_PERCENT` | 2026-11-22 | SCA-3686: Nov 17 retirement ruling; Nov 22 serving readback confirmed shadow defaults and no serving cohort. |
+| `DREAM_IDLE_SKIP_MODE_SERVE_PERCENT` | 2026-11-22 | SCA-3686: idle-skip was off on the serving fleet and defaults off. |
+| `DREAM_IDLE_SKIP_MODE` | 2026-11-22 | SCA-3686: idle-skip was off on the serving fleet and defaults off. |
+| `AUDIO_ARCHIVE_SEPARATE_MERGE_ENABLED` | 2026-11-22 | David 2026-11-17 quality-ladder flag docket: retire the never-provisioned separate merge phase (SCA-3691); false on every committed serving surface (composed prod/dev manifest, listen and pusher charts) and no separate merge worker exists |
+| `AUDIO_MERGE_WORKER_URL` | 2026-11-22 | David 2026-11-17 quality-ladder flag docket: retire with AUDIO_ARCHIVE_SEPARATE_MERGE_ENABLED (SCA-3691); empty on every committed serving surface and AUDIO_MERGE_HANDLER_URL already covers dispatch |
+| `EPISODE_BOUNDARIES_MODE` | 2026-11-22 | PR #26010: episode-only boundary selection retired; shared evidence sampling and calendar polling retained. |
+| `EPISODE_BOUNDARIES_MODE_SERVE_PERCENT` | 2026-11-22 | PR #26010: episode-only boundary selection retired; shared evidence sampling and calendar polling retained. |
+| `EPISODE_BOUNDARIES_MODE_SERVE_UID_SHA256S` | 2026-11-22 | PR #26010: episode-only boundary selection retired; shared evidence sampling and calendar polling retained. |
+| `EPISODE_BOUNDARIES_MODE_SHADOW_PERCENT` | 2026-11-22 | PR #26010: episode-only boundary selection retired; shared evidence sampling and calendar polling retained. |
+| `PARAKEET_WINDOW_DIARIZATION` | 2026-11-22 | DEC-BTR-001, PR #26014: live gate removed; offline qualification explicitly selects embeddings. |
+| `SONIOX_ELAPSED_AXIS` | 2026-11-22 | DEC-STT-006, PR #26014: elapsed shadow removed; compact accepted-send placement retained. |
+| `STT_RESILIENT_RECONNECT` | 2026-11-22 | DEC-STT-005, PR #26014: dedicated ring removed; shared replay and recovery retained. |
+| `TRANSCRIPTION_FINAL_PASS_VAD_COMPACTION_ENABLED` | 2026-11-22 | SCA-3682 pipeline docket 2026-11-22: kill at its kill value; prod unset (off) on every reader since 2026-10-15 creation |
+| `client_telemetry_transport_shadow` | 2026-11-30 | Retired at the approved current default off; the client telemetry transport shadow stays disabled. |
 | `custody_capture_committed_release` | 2026-11-30 | Retired per the existing kill decision; capture-committed release remains off and transcript coverage stays authoritative. |
 | `desktop-contextual-upsells` | 2026-11-30 | Retired at the approved current default off; desktop contextual upsells stay disabled. |
 | `desktop-plan-storefront` | 2026-11-30 | Retired at the approved current default off; the desktop backend-driven storefront stays disabled. |
@@ -268,7 +348,6 @@ admission.
 | `mobile-on-device-overflow` | 2026-11-30 | Retired at the approved current default off; mobile on-device overflow stays disabled. |
 | `mobile-plan-storefront` | 2026-11-30 | Retired at the approved current default off; the mobile backend-driven storefront stays disabled. |
 | `onboarding-setup-rating-prompt` | 2026-11-30 | Retired per the existing kill decision at its current default off; the setup rating page stays disabled. |
-| `onboarding-variant` | 2026-11-30 | Retired per the existing graduate decision; the shipped pocket onboarding arm is now unconditional. |
 | `paywall-variant` | 2026-11-30 | Retired per the existing graduate decision; the shipped trial paywall arm is now unconditional. |
 | `screen_activity_lossless_sync` | 2026-11-30 | Retired per the existing graduate decision; lossless screen sync is production-on while the kill switch and local off override remain. |
 | `summary-generation-v2` | 2026-11-30 | Retired at the approved current default off; the conversation summary redesign stays disabled. |
@@ -354,16 +433,29 @@ admission.
 | `jit-processing-v1` | 2026-10-18 | David 2026-10-18, DEC-FREE-006: remove JIT admission and its PostHog control. |
 | `CONVERSATION_RELEVANCE_JEV_ENABLED` | 2026-10-18 | David 2026-10-18, DEC-JEVREL-003: Jev relevance is governed only by the percentage kill switch. |
 | `CONVERSATION_SMART_MERGE_WALLCLOCK_GAP_MODE` | 2026-10-18 | David 2026-10-18: graduate the wall-clock gap rescue; legacy-first behavior is unconditional under smart merge. |
+| `EDGE_SHADOW_PERCENT` | 2026-12-01 | The owner ruled retire (kill; delete the code path) on 2026-11-17, due 2026-12-01. listen-edge was never deployed and production listen ran EDGE_SHADOW_PERCENT=0, so no session was ever mirrored. Listen-side mirror deleted. |
+| `EDGE_SHADOW_TOKEN` | 2026-12-01 | Config switch that existed only for the listen-side D2 mirror (EDGE_SHADOW_PERCENT, retired the same day); deleted with it. |
+| `EDGE_SHADOW_URL` | 2026-12-01 | Config switch that existed only for the listen-side D2 mirror (EDGE_SHADOW_PERCENT, retired the same day); deleted with it. |
 | `MEETING_NOTES_EPISODE_SELECTION_EFFORT` | 2026-10-18 | David 2026-10-18: retire model-based episode evidence selection; deterministic selection is unconditional. |
+| `clients_from_segments_chunks` | 2026-12-01 | Retired per the 2026-11-17 review (decision kill, terminal off) and the 2026-11-28 ruling: no rule in the flag store or PostHog, so every client read it as off. The phone and macOS apps keep the single from-segments request; the chunked continuation upload is deleted. |
+| `AUDIO_ARCHIVE_SYNC_ENABLED` | 2026-12-01 | Stale-flag cleanup 2026-12-01: false on every production service that carried it since 2026-10-14; device sync originals are not archived and sync renditions write the private bucket. Phone batch archival is unchanged. |
 | `MEETING_NOTES_EPISODE_SELECTION_TIMEOUT_SECONDS` | 2026-10-18 | David 2026-10-18: retire model-based episode evidence selection; deterministic selection is unconditional. |
 | `CONVERSATION_RELEVANCE_JEV_RESCUE` | 2026-10-18 | David 2026-10-18: remove the relevance keep-rescue path. |
 | `CONVERSATION_RELEVANCE_JEV_SHADOW_DAILY_CAP` | 2026-10-18 | David 2026-10-18, DEC-JEVREL-001: retire the relevance shadow measurement lane. |
+| `CLIENTS_FROM_SEGMENTS_CHUNKS_MODE` | 2026-12-01 | Retired per the 2026-11-17 review (decision kill, terminal off) and the 2026-11-28 ruling: unset on every production workload, so no account was served. from-segments keeps refusing chunked continuation requests with 409; the encrypted chunk staging is deleted. |
+| `CLIENTS_FROM_SEGMENTS_CHUNKS_MODE_SERVE_PERCENT` | 2026-12-01 | Retired per the 2026-11-17 review (decision kill, terminal off) and the 2026-11-28 ruling: unset on every production workload, so no account was served. from-segments keeps refusing chunked continuation requests with 409; the encrypted chunk staging is deleted. |
+| `CLIENTS_FROM_SEGMENTS_CHUNKS_MODE_SERVE_UID_SHA256S` | 2026-12-01 | Retired per the 2026-11-17 review (decision kill, terminal off) and the 2026-11-28 ruling: unset on every production workload, so no account was served. from-segments keeps refusing chunked continuation requests with 409; the encrypted chunk staging is deleted. |
 | `CONVERSATION_RELEVANCE_JEV_SHADOW_PERCENT` | 2026-10-18 | David 2026-10-18, DEC-JEVREL-001: retire the relevance shadow measurement lane. |
+| `STT_PAID_SPILLOVER_BUDGET_ENABLED` | 2026-12-01 | Registry decision was pending (one listen canary or retire). The budget was never set in any environment, and with the GPU fleet off no Parakeet capacity refusal can occur, so it could not act. The budget, its Redis admission module, its metric and the three per-provider caps (read only by the budget) are deleted; the cost router itself (STT_ROUTING_*) is unchanged. The serialized session-policy fields stay at their defaults so recorded policies keep their hash. |
+| `STT_PAID_SPILLOVER_SONIOX_PER_MINUTE` | 2026-12-01 | Registry decision was pending (one listen canary or retire). The budget was never set in any environment, and with the GPU fleet off no Parakeet capacity refusal can occur, so it could not act. The budget, its Redis admission module, its metric and the three per-provider caps (read only by the budget) are deleted; the cost router itself (STT_ROUTING_*) is unchanged. The serialized session-policy fields stay at their defaults so recorded policies keep their hash. |
+| `STT_PAID_SPILLOVER_MODULATE_PER_MINUTE` | 2026-12-01 | Registry decision was pending (one listen canary or retire). The budget was never set in any environment, and with the GPU fleet off no Parakeet capacity refusal can occur, so it could not act. The budget, its Redis admission module, its metric and the three per-provider caps (read only by the budget) are deleted; the cost router itself (STT_ROUTING_*) is unchanged. The serialized session-policy fields stay at their defaults so recorded policies keep their hash. |
+| `STT_PAID_SPILLOVER_DEEPGRAM_PER_MINUTE` | 2026-12-01 | Registry decision was pending (one listen canary or retire). The budget was never set in any environment, and with the GPU fleet off no Parakeet capacity refusal can occur, so it could not act. The budget, its Redis admission module, its metric and the three per-provider caps (read only by the budget) are deleted; the cost router itself (STT_ROUTING_*) is unchanged. The serialized session-policy fields stay at their defaults so recorded policies keep their hash. |
 | `CONVERSATION_RELEVANCE_JEV_UID_ALLOWLIST` | 2026-10-18 | David 2026-10-18, DEC-JEVREL-003: remove dev-only UID selection; percentage is the sole relevance cohort control. |
 | `CONVERSATION_RELEVANCE_KEEP_ALL_PERCENT` | 2026-10-18 | David 2026-10-18, DEC-JEVREL-002: remove the keep-all comparison arm; the live value was zero everywhere. |
 | `CONVERSATION_SMART_MERGE_UID_ALLOWLIST` | 2026-10-18 | David 2026-10-18: smart merge is universal; the allowlist was empty everywhere. |
 | `DESKTOP_PENDANT_CALL_LINK_MODE` | 2026-10-18 | David 2026-10-18: kill desktop and pendant call linking; existing capture groups remain untouched. |
 | `DESKTOP_PENDANT_CALL_LINK_PERCENT` | 2026-10-18 | David 2026-10-18: kill desktop and pendant call linking; existing capture groups remain untouched. |
+| `STT_PRERECORDED_LANGUAGE_GATE_PERCENT` | 2026-12-01 | Registry decision was pending (ramp 5, 25, 100 percent). It was never set in any environment, so every account kept the Modulate probe path, and with the GPU fleet off the self gate has no default endpoint. The percent reader, the uid or audio-hash cohort, the enforced branch and its metric are deleted; the shadow gate, the confident skip on legacy sync and the vendor-outage self-LID fallback stay. |
 | `MEETING_NOTES_EPISODE_JEV_THRESHOLD` | 2026-10-18 | David 2026-10-18: remove the retired Jev episode evidence selector threshold. |
 | `MEETING_NOTES_EPISODE_SELECTION` | 2026-10-18 | David 2026-10-18: remove the Jev and Luna evidence selector; deterministic selection remains unconditional. |
 | `MEMORY_OWNER_JEV_FLIP_ENABLED` | 2026-10-18 | David 2026-10-18: owner labels did not reach the bar; owner attribution is being fixed at the source. |
@@ -380,6 +472,8 @@ admission.
 | `MEETING_NOTES_EPISODE_EVIDENCE_ENABLED` | 2026-10-08 | Removed unconsumed episode evidence capture after legacy notes writer deletion |
 | `autoCreateSpeakersEnabled` | 2026-09-26 | Shipped developer preference removed; create_speakers always true |
 | `context_buckets` | 2026-09-24 | Unused nominal enable row; bundle identity owns the active gate |
+| `DREAM_REQUIRED_INTAKE_BACKLOG_COHORT` | 2026-12-01 | Retired with DREAM_REQUIRED_INTAKE_BACKLOG_ENABLED; the empty cohort admitted nobody. |
+| `DREAM_REQUIRED_INTAKE_BACKLOG_ENABLED` | 2026-12-01 | Never enabled in production (decision pending, planned on). Removed Dream's retrospective fold-in of pre-cutoff required submissions and the Dream-only resolve_required_memory edit; those submissions stay pending and ordinary required intake is unchanged. |
 | `daily-memory-sweep-v1` | 2026-09-24 | Decoy name never authorizes JIT or sweep admission |
 | `desktop-onboarding-rerun` | 2026-09-26 | Onboarding rerun policy removed; onboarding resumes via persisted state |
 | `desktop_persistent_capture_stream` | 2026-09-26 | Persistent capture stream removed; capture uses the one-shot path |
@@ -408,3 +502,55 @@ admission.
 | `AUDIO_ARCHIVE_COALESCE_ENABLED` | 2026-11-09 | David 2026-11-09 flag rulings: graduate to recorded production behavior (full); control removed. |
 | `FIRST_SUMMARY_DEADLINE_ENABLED` | 2026-11-09 | David 2026-11-09 flag rulings: graduate to recorded production behavior (full); control removed. |
 | `SERVER_BATCH_ONLY_VISIBLE_RESTORE_PERCENT` | 2026-11-09 | David 2026-11-09 flag rulings: graduate to recorded production behavior (off); control removed. |
+| `BATCH_HELD_POLL_SKIP_ENABLED` | 2026-11-21 | SCA-3503. Held-poll terminal filtering was disabled on 2026-11-18 and the required evidence was never produced. |
+| `BATCH_PROJECTION_FINISH_BACKOFF_ENABLED` | 2026-11-21 | SCA-3503. The production window showed no read savings and hit the 5xx rollback trigger. |
+| `SONIOX_IDLE_COHORT_PERCENT` | 2026-11-21 | SCA-3503. The listen cohort was pinned at zero when retirement was approved. |
+| `SONIOX_IDLE_COHORT_CLOSE_SECONDS` | 2026-11-21 | SCA-3503. The listen cohort was pinned at zero when retirement was approved. |
+| `SONIOX_IDLE_COHORT_REARM_SECONDS` | 2026-11-21 | SCA-3503. The listen cohort was pinned at zero when retirement was approved. |
+| `SONIOX_IDLE_COHORT_MAX_CLOSES_PER_HOUR` | 2026-11-21 | SCA-3503. The listen cohort was pinned at zero when retirement was approved. |
+| `LIVE_CAPTURE_WINDOW_MERGE_PRESERVATION` | 2026-11-22 | Provider-piece preservation retired at its serving value of false. Independent accepted-send window union remains available. |
+| `BATCH_PIPELINE_SHARED_LIVE_ENABLED` | 2026-11-21 | David 2026-11-21 (survey item 19): retire; off in overlay and live everywhere, no M3 readout by 11-20. Shared-live GPU pull, its capacity snapshot, GPU reservation and worker pool kind removed. |
+| `EPISODE_LIVE_MEMBER_CLOSE_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_EMPTY_MEMBER_CLEANUP_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSE_ANCHORED_WAIT_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSE_SETTLED_TERMINAL_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSER_CONTEXT_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSER_DETAIL_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSE_TRANSCRIPT_WAIT_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSE_TRANSCRIPT_READY_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `HOME_LIVE_OWNER_CACHE_ENABLED` | 2026-11-29 | SCA-5535 PR4a deleted its only reader with the unreachable Episodes modules. |
+| `HOME_LIVE_MEMBER_NOTES_BOUNDED_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `HOME_LIVE_MEMBER_NOTES_DEFERRED_ENABLED` | 2026-11-29 | SCA-5535 PR4a deleted its only reader with the unreachable Episodes modules. |
+| `EPISODE_F_JOIN_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_F_JOIN_PERCENT` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `episode_f_join` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSE_SETTLE_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSE_LATE_ATTACH_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSER_THRIFT` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_ATTACH_OPTIMIZATIONS_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_ATTACH_CONTENT_GATE_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_ATTACH_NOOP_SCHEDULE_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_ATTACH_OWNER_REUSE_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_ATTACH_MEMBERSHIP_DEDUPE_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_ATTACH_ROW_VISIBILITY_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_ATTACH_WALK_CONTEXT_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_ATTACH_DUPLICATES_DEDUPE_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_RECORDED_TIME_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_BATCH_CLOSE_ATTACH_ENABLED` | 2026-11-29 | SCA-5535 PR4a deleted its only reader with the unreachable Episodes modules. |
+| `EPISODE_BATCH_ADMISSION_ATTACH_ENABLED` | 2026-11-29 | SCA-5535 PR4a deleted its only reader with the unreachable Episodes modules. |
+| `EPISODE_LIVE_TIMER_START_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODES_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODES_CLIENT_CHANNELS` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_HARD_CAP_ACROSS_CONVERSATIONS` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_CARRY_ON_SESSION_END` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `HOME_HIDE_EPISODE_MEMBERS` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_MOMENT_OUTPUT_VALIDATOR` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `EPISODE_COMPOSER` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `OCCASION_CONVERSATIONS_ENABLED` | 2026-11-29 | SCA-5535 PR4b deleted the Episodes engine; nothing reads it (ruling: David 2026-11-29, delete Episodes, recorded on anx card:m-legacy). |
+| `MEETING_NOTES_EPISODE_EFFORT` | 2026-11-29 | SCA-5535 PR4a deleted its only reader with the unreachable Episodes modules. |
+| `MEETING_NOTES_EPISODE_THINKING_MAX_INPUT_BYTES` | 2026-11-29 | SCA-5535 PR4a deleted its only reader with the unreachable Episodes modules. |
+| `DREAM_STATE_PASS_MODE` | 2026-11-16 | SCA-5315: a96ada8922c deleted the Dream state pass and its only reader on 2026-11-16. The shadow value stayed on backend-sync and backend-sync-backfill; this row lets the deployer drop it. |
+| `PARAKEET_JA_WINDOW_PERCENT` | 2026-11-30 | Decision kill (owner two-lane lead, 2026-11-30): live Parakeet fleet retired (0 replicas), no ja deployment; Japanese stays on vendors. The ja window code, its config module and the parakeet chart ja block are deleted. |
+| `HOSTED_PARAKEET_JA_API_URL` | 2026-11-30 | Decision kill (owner two-lane lead, 2026-11-30): live Parakeet fleet retired (0 replicas), no ja deployment; Japanese stays on vendors. The ja window code, its config module and the parakeet chart ja block are deleted. |
+| `AUDIO_ARCHIVE_STOP_PCM_ENABLED` | 2026-11-30 | Decision kill (owner two-lane lead, 2026-11-30): superseded by the durable audio outbox and lossless PCM compaction (c6f8c99c767); custody unchanged. The STOP_PCM phase, its PCM-write skip and the pcm_writes_avoided counter are deleted. |
+| `AUDIO_ARCHIVE_STOP_PCM_PERCENT` | 2026-11-30 | Decision kill (owner two-lane lead, 2026-11-30): superseded by the durable audio outbox and lossless PCM compaction (c6f8c99c767); custody unchanged. The STOP_PCM phase, its PCM-write skip and the pcm_writes_avoided counter are deleted. |
