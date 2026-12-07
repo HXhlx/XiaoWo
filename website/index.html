@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小蜗小站 · 说过的话，过后找得到</title>
+  <meta name="description" content="小蜗是装在手机上的记事帮手。它帮你记下聊天的内容，过后你问它：刚才说了什么、我要做什么。免费，不用注册。">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="30" height="30">小蜗</a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="./" aria-current="page">主页</a></li>
+        <li><a href="docs/">使用说明</a></li>
+        <li><a href="community/">社区</a></li>
+        <li><a href="changelog/">更新日志</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" data-action="size" type="button" aria-label="字号 标准，点按切换">A<span aria-hidden="true">+</span></button>
+      <button class="icon-btn" data-action="theme" type="button">跟随系统</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-layout">
+      <div>
+        <p class="eyebrow">免费 · 不用注册 · 安卓手机</p>
+        <h1>说过的话，<br>过后找得到。</h1>
+        <p class="lead">小蜗是装在手机上的记事帮手。聊天时，它在一旁帮你记。聊完了，你问它：<strong>刚才说了什么？我要做什么？</strong></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="docs/#quickstart">怎么装、怎么用</a>
+          <a class="btn btn-ghost" href="#phone">我的手机能用吗</a>
+        </div>
+      </div>
+
+      <figure class="demo" aria-label="使用示意：聊完后问小蜗，小蜗过一会儿回答">
+        <div class="bar"><span><span class="dot" aria-hidden="true"></span>正在帮你记</span><span>不联网也能用</span></div>
+        <div class="row me"><div class="who" aria-hidden="true">我</div><div class="bubble">刚才医生说了什么？</div></div>
+        <p class="wait">小蜗在找……要等一会儿</p>
+        <div class="row"><div class="who" aria-hidden="true">蜗</div><div class="bubble">医生说：药一天两次，饭后吃；下周三上午复查。</div></div>
+        <div class="row me"><div class="who" aria-hidden="true">我</div><div class="bubble">我要做什么？</div></div>
+        <div class="row"><div class="who" aria-hidden="true">蜗</div><div class="bubble">1. 下周三上午去复查<br>2. 带上次的检查报告</div></div>
+        <figcaption class="sr-only">示意画面，不是真实截图。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 三步 -->
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">怎么用</p>
+      <h2>三步，很简单</h2>
+      <div class="steps" style="margin-top:2rem">
+        <div class="card"><h3>打开小蜗</h3><p>点“开始记录”，把手机放在桌上或口袋里。</p></div>
+        <div class="card"><h3>照常聊天</h3><p>该怎么说就怎么说，不用管手机。</p></div>
+        <div class="card"><h3>聊完问它</h3><p>打字或说话问它。它会想一会儿，再告诉你。</p></div>
+      </div>
+      <p class="note" style="margin-top:1.5rem">记录前，请先问一句对方：“我用小蜗记一下，可以吗？”</p>
+    </div>
+  </section>
+
+  <!-- 画面 -->
+  <section id="screens">
+    <div class="wrap">
+      <p class="eyebrow">看一看</p>
+      <h2>小蜗长这样</h2>
+      <div class="shots" style="margin-top:2rem">
+        <figure class="shot"><div class="shot-frame" role="img" aria-label="截图待补：开始记录">截图待补</div><figcaption>开始记录</figcaption></figure>
+        <figure class="shot"><div class="shot-frame" role="img" aria-label="截图待补：聊完问它">截图待补</div><figcaption>聊完问它</figcaption></figure>
+        <figure class="shot"><div class="shot-frame" role="img" aria-label="截图待补：它的回答">截图待补</div><figcaption>它的回答</figcaption></figure>
+      </div>
+      <div class="video" style="margin-top:2rem">
+        <div class="video-frame" role="img" aria-label="演示视频即将上线">▶ 一分钟演示视频，即将上线</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 手机能用吗 -->
+  <section id="phone">
+    <div class="wrap">
+      <p class="eyebrow">装之前看一看</p>
+      <h2>我的手机能用吗？</h2>
+      <table style="max-width:44em">
+        <tbody>
+          <tr><th scope="row">手机</th><td>安卓手机。苹果手机暂时不行。</td></tr>
+          <tr><th scope="row">空间</th><td>至少留出 2 GB。小蜗要下载约 1 GB 的文件。</td></tr>
+          <tr><th scope="row">电量</th><td>一直记的时候，会比平时费电。</td></tr>
+          <tr><th scope="row">网络</th><td>下载时要联网。下载好以后，不联网也能用。</td></tr>
+          <tr><th scope="row">花钱吗</th><td>小蜗免费。不用注册，不用登录。</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">我们在红米 K80 Pro、红米 K40（安卓 13）、红米 Pad 2 Pro 上试过。</p>
+    </div>
+  </section>
+
+  <!-- 能做 / 不能做 -->
+  <section id="honest">
+    <div class="wrap">
+      <p class="eyebrow">说实话</p>
+      <h2>现在能做什么，还做不到什么</h2>
+      <div class="grid grid-2" style="margin-top:1.5rem">
+        <div class="card">
+          <h3>能做</h3>
+          <ul class="muted">
+            <li>帮你记下聊天的内容</li>
+            <li>聊完以后，帮你找、帮你理</li>
+            <li>不联网也能用，不用注册</li>
+            <li>能配合人工耳蜗的颈环用</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>还做不到</h3>
+          <ul class="muted">
+            <li>不能一边说一边出字幕</li>
+            <li>回答要等一会儿</li>
+            <li>“没听清，再放一遍”还在做</li>
+            <li>第一次设置有点麻烦，可能要人帮</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" style="margin-top:1.5rem">小蜗不能代替助听器或人工耳蜗，也不能治病。</p>
+    </div>
+  </section>
+
+  <!-- 一起来 -->
+  <section id="open">
+    <div class="wrap">
+      <p class="eyebrow">全民参与，全民共有</p>
+      <h2>小蜗是大家的</h2>
+      <p class="lead">小蜗不卖钱，也不靠广告。它是大家一起做的。你用一用、说说哪里不好，就是在帮它变好。</p>
+      <div class="grid grid-3" style="margin-top:2rem">
+        <div class="card"><h3>我想试试</h3><p>跟着说明一步步装。</p><a class="more" href="docs/#quickstart">使用说明 →</a></div>
+        <div class="card"><h3>我用了，有话说</h3><p>哪里好、哪里不好，告诉我们。</p><a class="more" href="community/#users">用户社区 →</a></div>
+        <div class="card"><h3>我会写程序</h3><p>小蜗最缺写程序的人。</p><a class="more" href="developers/">开发者 →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 视频 -->
+  <section id="videos">
+    <div class="wrap">
+      <p class="eyebrow">视频</p>
+      <h2>看小蜗怎么长大</h2>
+      <p class="lead">小蜗的作者戴着助听器和人工耳蜗。做小蜗的经过，拍成了视频，在抖音、快手、B 站更新。</p>
+      <p class="muted">账号即将公布。喜欢的话，给视频充个电，就是在支持小蜗。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="26" height="26">小蜗</a>
+      <p>全民参与，全民共有。<br>免费开放，大家都能用、都能改。</p>
+    </div>
+    <div><h5>使用</h5><ul><li><a href="docs/#quickstart">怎么装</a></li><li><a href="docs/#faq">常见问题</a></li><li><a href="changelog/">更新日志</a></li></ul></div>
+    <div><h5>社区</h5><ul><li><a href="community/#users">用户社区</a></li><li><a href="community/#help">找人帮忙</a></li><li><a href="community/#support">支持小蜗</a></li></ul></div>
+    <div><h5>开发者</h5><ul><li><a href="developers/">开发者文档</a></li><li><a href="community/#dev">开发者社区</a></li><li><a href="https://github.com/HXhlx/XiaoWo">源代码</a></li></ul></div>
+  </div>
+  <div class="wrap beian"><!-- beian --></div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

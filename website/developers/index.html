@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开发者文档 · 小蜗</title>
+  <meta name="description" content="小蜗开发者文档：项目结构、从源码构建、贡献流程、产品原则、开发路线。">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30">小蜗</a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="../">主页</a></li>
+        <li><a href="../docs/">使用说明</a></li>
+        <li><a href="../community/">社区</a></li>
+        <li><a href="../changelog/">更新日志</a></li>
+        <li><a href="./" aria-current="page">开发者</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" data-action="size" type="button" aria-label="字号 标准，点按切换">A<span aria-hidden="true">+</span></button>
+      <button class="icon-btn" data-action="theme" type="button">跟随系统</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside aria-label="目录">
+    <label class="sr-only" for="doc-filter">筛选目录</label>
+    <input id="doc-filter" class="search" type="search" placeholder="筛选目录…">
+    <h4>开发者文档</h4>
+    <ul>
+      <li><a href="#overview">项目结构</a></li>
+      <li><a href="#build">从源码构建</a></li>
+      <li><a href="#contrib">贡献流程</a></li>
+      <li><a href="#principles">产品原则</a></li>
+      <li><a href="#roadmap">开发路线</a></li>
+      <li><a href="#copy">对外文案口径</a></li>
+    </ul>
+  </aside>
+
+  <article id="main">
+    <p class="eyebrow">开发者</p>
+    <h1 style="font-size:clamp(2rem,4vw,2.8rem)">一起来做小蜗</h1>
+    <p class="lead">小蜗基于 <a href="https://github.com/BasedHardware/omi">omi</a> 二次开发，MIT 许可。规则以仓库里的 <code>AGENTS.md</code> 和各目录说明为准。</p>
+
+    <h2 id="overview">项目结构</h2>
+    <table>
+      <thead><tr><th scope="col">目录</th><th scope="col">内容</th></tr></thead>
+      <tbody>
+        <tr><td><code>app/</code></td><td>Flutter 手机应用（主战场）</td></tr>
+        <tr><td><code>app/lib/local_backend/</code></td><td>跑在手机里的后端接入</td></tr>
+        <tr><td><code>tools/flutter_backend/</code></td><td>进程内 Dart 后端（不另起服务器）</td></tr>
+        <tr><td><code>desktop/</code></td><td>macOS、Windows/Linux 桌面端</td></tr>
+        <tr><td><code>product/invariants/</code></td><td>锁定的产品规则</td></tr>
+        <tr><td><code>contracts/</code></td><td>多端一致与兼容契约</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="build">从源码构建</h2>
+    <p>本地版安卓应用（示例，以 <code>app/README.md</code> 为准）：</p>
+<pre><code>git clone https://github.com/HXhlx/XiaoWo.git
+cd omi
+make setup                 # 安装 Git 钩子
+cd app
+bash setup.sh android      # pub get、代码生成、多语言
+flutter run --flavor dev \
+  --dart-define=OMI_LOCAL_FORK=true \
+  --dart-define=OMI_EMBEDDED_BACKEND=true</code></pre>
+    <p class="muted">生成文件（<code>*.g.dart</code>、<code>*.gen.dart</code>）不要手改，用 <code>build_runner</code> 和 <code>gen-l10n</code> 重新生成。已验证真机：Redmi K80 Pro、Redmi K40（Android 13）、REDMI Pad 2 Pro（Android 16）。</p>
+
+    <h2 id="contrib">贡献流程</h2>
+    <ol>
+      <li>先看 <a href="../community/#dev">开发者社区</a> 里标着“新手友好”的 issue。大功能先开 issue 讨论。</li>
+      <li>基于最新 <code>origin/main</code> 新建分支或 worktree。</li>
+      <li>改完跑组件自己的验证，再跑 <code>make preflight</code>。</li>
+      <li>写 PR 说明前跑 <code>scripts/pr-preflight --suggest</code>，再用 <code>--pr-body-file</code> 校验。</li>
+      <li>PR 用合并提交（merge commit）合入，不 squash，不直推 <code>main</code>。</li>
+      <li>用户能感知的改动，在 PR 里写一句给用户看的说明，发布时并入<a href="../changelog/">更新日志</a>。</li>
+    </ol>
+    <p class="note">不写代码也能贡献：文档、翻译、真机测试、帮用户答疑、整理场景反馈，都算贡献。</p>
+
+    <h2 id="principles">产品原则</h2>
+    <ol>
+      <li><strong>记忆优先</strong>：守住“采集 → 理解 → 记住 → 找回 → 行动”。</li>
+      <li><strong>可靠胜过聪明</strong>：静默丢数据、两份真相，都是产品 bug。</li>
+      <li><strong>一个产品</strong>：障碍用户和大众共用一条链路，不拆两个版本。</li>
+      <li><strong>说实话</strong>：不宣传没验证的能力，不承诺医疗效果。</li>
+    </ol>
+    <p>详见仓库 <code>PRODUCT.md</code> 与 <code>product/invariants/</code>。</p>
+
+    <h2 id="roadmap">开发路线</h2>
+    <table>
+      <thead><tr><th scope="col">方向</th><th scope="col">状态</th></tr></thead>
+      <tbody>
+        <tr><td>供应商国产化</td><td><span class="tag tag-ok">进行中</span></td></tr>
+        <tr><td>后端端侧化</td><td><span class="tag tag-ok">进行中</span></td></tr>
+        <tr><td>模型本地化</td><td><span class="tag tag-ok">进行中</span></td></tr>
+        <tr><td>设备依赖最小化（一部手机可用）</td><td><span class="tag tag-ok">进行中</span></td></tr>
+        <tr><td>留存原声与“再听一遍”回放</td><td><span class="tag tag-wip">待开发，欢迎认领</span></td></tr>
+        <tr><td>iOS 本地版</td><td><span class="tag">未验证</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="copy">对外文案口径</h2>
+    <p>改用户页面的文字前，对一遍：</p>
+    <ul>
+      <li>面向用户的页面用白话，不出现 API、PR、MIT、供应商等词。</li>
+      <li>不说“实时字幕”“秒回”，不说医疗效果，不说“人人都能轻松上手”。</li>
+      <li>隐私核验通过前，不说“数据不出手机”。</li>
+      <li>不接受投资；支持以视频充电为主。</li>
+    </ul>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="26" height="26">小蜗</a>
+      <p>全民参与，全民共有。<br>基于 omi 二次开发 · MIT 许可</p>
+    </div>
+    <div><h5>使用</h5><ul><li><a href="../docs/#quickstart">怎么装</a></li><li><a href="../docs/#faq">常见问题</a></li><li><a href="../changelog/">更新日志</a></li></ul></div>
+    <div><h5>社区</h5><ul><li><a href="../community/#users">用户社区</a></li><li><a href="../community/#help">找人帮忙</a></li><li><a href="../community/#support">支持小蜗</a></li></ul></div>
+    <div><h5>项目</h5><ul><li><a href="https://github.com/HXhlx/XiaoWo">源代码</a></li><li><a href="https://github.com/HXhlx/XiaoWo/blob/xiaowo-main/LICENSE">许可证</a></li><li><a href="https://github.com/HXhlx/XiaoWo/blob/xiaowo-main/CODE_OF_CONDUCT.md">行为准则</a></li></ul></div>
+  </div>
+  <div class="wrap beian"><!-- beian --></div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
