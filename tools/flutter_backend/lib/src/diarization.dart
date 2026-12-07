@@ -14,9 +14,7 @@ String speakerLabel(int speaker) => 'SPEAKER_${speaker.toString().padLeft(2, '0'
 /// what to do with an all-`SPEAKER_00` result (nothing to relabel).
 List<String> matchSpeakers(List<TranscriptSegment> segments, List<DiarSpan> spans) {
   if (spans.isEmpty) return [for (final s in segments) s.speaker];
-    return [
-    for (final s in segments) _speakerOf(s, spans) ?? s.speaker,
-  ];
+  return [for (final s in segments) _speakerOf(s, spans) ?? s.speaker];
 }
 
 String? _speakerOf(TranscriptSegment s, List<DiarSpan> spans) {
