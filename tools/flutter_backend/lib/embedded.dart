@@ -19,7 +19,7 @@ export 'src/tts.dart' show TtsRequest;
 export 'src/tts_client.dart' show TtsException;
 
 /// The same shelf handler `bin/server.dart` binds, started inside a host
-/// process (the Omi Flutter app) instead of a standalone `dart run`.
+/// process (the 小蜗 Flutter app) instead of a standalone `dart run`.
 ///
 /// Loopback only, and port 0 by default so the OS picks a free one: a host app
 /// restart must never collide with its own previous listener, and nothing else

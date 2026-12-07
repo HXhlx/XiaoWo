@@ -186,7 +186,7 @@ dev_harness_require_cli() {
   fi
 
   {
-    echo "Omi dev harness is not provisioned: $python_bin cannot import dev_harness.cli"
+    echo "小蜗 dev harness is not provisioned: $python_bin cannot import dev_harness.cli"
     printf '%s\n' "$probe" | tail -n 1 | sed 's/^/  /'
     echo "Install the cheap-gate packages: python3 -m pip install pyyaml python-dotenv"
   } >&2

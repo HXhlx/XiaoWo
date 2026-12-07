@@ -1183,7 +1183,7 @@
               "type": "string"
             },
             "incident_url": {
-              "description": "Omi GitHub issue or discussion documenting the incident",
+              "description": "小蜗 GitHub issue or discussion documenting the incident",
               "required": "true",
               "type": "string"
             },
@@ -1360,7 +1360,7 @@
               "type": "string"
             },
             "incident_url": {
-              "description": "Omi GitHub issue or discussion documenting the incident",
+              "description": "小蜗 GitHub issue or discussion documenting the incident",
               "required": "true",
               "type": "string"
             },

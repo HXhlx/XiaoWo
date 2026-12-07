@@ -1,5 +1,5 @@
 name: flutter_backend
-description: Local Dart/Flutter reimplementation of the Omi Python backend behind the same HTTP/WS wire contract.
+description: Local Dart/Flutter reimplementation of the upstream omi Python backend behind the same HTTP/WS wire contract.
 publish_to: none
 version: 0.1.0
 

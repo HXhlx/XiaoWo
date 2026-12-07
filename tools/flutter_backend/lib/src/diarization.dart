@@ -2,7 +2,7 @@ import 'conversation.dart';
 import 'provider_surfaces.dart';
 
 /// Wire label for a diarization cluster index (`SPEAKER_00`, `SPEAKER_01`,
-/// ...), matching the Omi transcript convention the clients already render.
+/// ...), matching the 小蜗 transcript convention the clients already render.
 String speakerLabel(int speaker) => 'SPEAKER_${speaker.toString().padLeft(2, '0')}';
 
 /// Assigns a diarization speaker to every transcript segment: the span with

@@ -325,7 +325,7 @@ class PlatformTagTests(unittest.TestCase):
         with patched_changelog_dirs() as (_unreleased, releases):
             changelog.write_json(
                 releases / "1.2.3.json",
-                {"version": "1.2.3", "date": "2026-09-24", "changes": ["Omi no longer crashes on Android"]},
+                {"version": "1.2.3", "date": "2026-09-24", "changes": ["小蜗 no longer crashes on Android"]},
             )
             with self.assertRaises(changelog.ChangelogError):
                 changelog.store_notes("1.2.3", "ios")

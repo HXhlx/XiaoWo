@@ -35,7 +35,7 @@ const _uuid = Uuid();
 
 /// First-party app catalog served to both clients in the local build. The
 /// marketplace is offline, so apps comes from this small seeded list (matching
-/// Omi category shapes) instead of a store network call.
+/// 小蜗 category shapes) instead of a store network call.
 const List<Map<String, dynamic>> _localApps = [
   {
     'id': 'meeting_summarizer',
@@ -171,7 +171,7 @@ class Api {
   };
 
   /// `/v4/listen`: client streams PCM16/other audio frames; the server batches
-  /// them and transcribes through the local worker, emitting Omi's segment
+  /// them and transcribes through the local worker, emitting 小蜗's segment
   /// array frames (`[{text,start,end,speaker,is_user}]`). Finalization happens
   /// when the client sends `{'type':'finalization_reason'...}` or closes.
   ///
@@ -1444,7 +1444,7 @@ class Api {
 
   String _userVoice() => _db.getSetting('assistant_voice') ?? kDefaultAssistantVoice;
 
-  /// Handles both client shapes the Omi backend accepts:
+  /// Handles both client shapes the 小蜗 backend accepts:
   /// - `application/octet-stream` raw PCM (desktop PTT), query `sample_rate`,
   ///   `channels`, `language`;
   /// - `multipart/form-data` with a `file` part (mobile), forwarded as-is.
@@ -1705,7 +1705,7 @@ class Api {
     return builder.takeBytes();
   }
 
-  /// Persists the user turn, streams the LLM answer as Omi SSE frames
+  /// Persists the user turn, streams the LLM answer as 小蜗 SSE frames
   /// (`data: <delta>`, then `message:` / `done:` with the full wire message),
   /// and stores the assistant turn.
   ///

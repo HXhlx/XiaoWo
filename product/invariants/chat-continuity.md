@@ -88,7 +88,7 @@ rollback window; this is migration input, not a second store.
 - A local Hermes or OpenClaw override is selected only when the current user
   explicitly names that exact provider. A provider value proposed by a model,
   stale context, or a generic delegation request is not authority and is
-  stripped before child-session admission, leaving the child on regular Omi
+  stripped before child-session admission, leaving the child on regular 小蜗
   managed routing.
 - Each terminal canonical child run converges into exactly one visible pill
   status and one `agentCompletion` block on its producing journal turn. A

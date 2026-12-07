@@ -3,7 +3,7 @@
   "$id": "https://omi.me/schemas/desktop-release-manifest-v1.schema.json",
   "$comment": "Structural projection of the authoritative executable contract in .github/scripts/desktop_release_manifest.py. Schema-only validation is insufficient for cross-field identity and provenance rules.",
   "x-omi-executable-contract": ".github/scripts/desktop_release_manifest.py",
-  "title": "Omi Desktop Release Manifest v1",
+  "title": "小蜗 Desktop Release Manifest v1",
   "description": "Immutable identity for one qualified macOS app release and its optional Rust backend.",
   "type": "object",
   "additionalProperties": false,

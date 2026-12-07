@@ -6,7 +6,7 @@
 
 ## Problem
 
-Omi watches the screen all day and knows a great deal about the user, but surfaces
+小蜗 watches the screen all day and knows a great deal about the user, but surfaces
 none of it in the moment. The proactive stack that used to do this is still compiled
 and registered — it is dark at default settings, and when it was on it did not earn
 its interruptions.
@@ -51,7 +51,7 @@ Two structural defects are:
    `extractionInterval` (default **600s**) has elapsed. The moment of firing is unrelated
    to what the user is doing. A suggestion routinely lands about a context the user left
    minutes ago — correct, but stale, which reads as noise.
-2. **It is not grounded in what Omi knows.** Its only inputs are the current screenshot and
+2. **It is not grounded in what 小蜗 knows.** Its only inputs are the current screenshot and
    SQL over the local `screenshots` table. It never consults the user's memories, open
    action items, or people. So it can only ever tell the user something derivable from
    their own screen — which is precisely the class of suggestion the prompt's own
@@ -92,7 +92,7 @@ app-switching, not with wall-clock time.
 
 ### Grounding: the part that is new
 
-Before judging, the assistant assembles a context bundle from what Omi already knows,
+Before judging, the assistant assembles a context bundle from what 小蜗 already knows,
 scoped to the current app/window:
 
 - **Memories** — local memory store, so the model can connect the screen to the user's

@@ -1,7 +1,7 @@
 # Mobile voice enrollment
 
-The app has one way to teach Omi the owner's voice: free talk. The reader is
-asked to "Tell Omi about your week" and talks for a few sentences while the live
+The app has one way to teach 小蜗 the owner's voice: free talk. The reader is
+asked to "Tell 小蜗 about your week" and talks for a few sentences while the live
 transcript comes in. Their talk becomes a real conversation on Home, and its
 audio becomes their voice profile.
 
@@ -13,19 +13,19 @@ audio becomes their voice profile.
   and Skip. Hosts supply only the frame and their analytics names.
 - First run: `FirstMemoryStep` (`app/lib/pages/onboarding/first_memory/`) puts
   it in the Pocket onboarding card after pairing or choosing to continue without a device.
-- Home's "Teach Omi your voice" card and Settings > Voice Profile open
+- Home's "Teach 小蜗 your voice" card and Settings > Voice Profile open
   `VoiceProfilePage` (`app/lib/pages/voice_profile/voice_profile_page.dart`)
-  through `openVoiceProfile`. The card shows only with a connected Omi and no
+  through `openVoiceProfile`. The card shows only with a connected 小蜗 and no
   profile (`HomeProvider.hasSpeakerProfile`).
 - Capture: `PipelineActivationCapture`
-  (`app/lib/pages/voice_profile/activation_capture.dart`) records through the connected Omi using the app's own capture
+  (`app/lib/pages/voice_profile/activation_capture.dart`) records through the connected 小蜗 using the app's own capture
   pipeline (live transport; Transcribe Later is suspended while it runs).
 
 ## What Continue does
 
 - The recording is closed with `forceProcessingCurrentConversation`, so the
   conversation is summarized now and lands on Home. Continue does not wait for it.
-- The dictation's PCM (phone mic, or the Omi's opus packets decoded) is uploaded
+- The dictation's PCM (phone mic, or the 小蜗's opus packets decoded) is uploaded
   to `POST /v3/upload-audio` in the background when it has at least 6 seconds of
   audio and 10 words. Only a 200 sets `hasSpeakerProfile` and fires
   `Speech Profile Upload Succeeded` / `Speech Profile Embedding Stored`;
@@ -36,18 +36,18 @@ audio becomes their voice profile.
   (`onRecordProfileSettingChanged`) once the upload succeeds.
 - Skip, back and leaving the screen cancel the recording without a conversation.
 - The standalone page never stops, pauses or absorbs a recording the reader
-  already has running (it may be a meeting): any phone recording, or an Omi
+  already has running (it may be a meeting): any phone recording, or a 小蜗
   conversation with words, photos or an open server conversation
   (`liveTranscriptStartedAt`). `recordingInProgress` is checked before capture
   is touched and again after every await in `start()`; the page shows why it
   did not start (no Continue). At Continue, a conversation the server says
   began before the page (its transcript landed late) is neither
   force-processed nor used as the voice sample.
-- An Omi recording for Transcribe Later is not busy: the page turns Transcribe
+- A 小蜗 recording for Transcribe Later is not busy: the page turns Transcribe
   Later off exactly as the Settings toggle does (same session, transport
   flipped), and the native batch writer finalizes the open file on that edge
   (`BatchAudioWriter.swift`, `OmiBatchAudioWriter.kt`), so it uploads as usual.
-- Stopping the page's phone recording always resumes an Omi that connected and
+- Stopping the page's phone recording always resumes a 小蜗 that connected and
   was parked behind it (`resumeHandedOffPendant: true`; a no-op otherwise). Pausing and
   resuming cannot work: the dictation runs through the same capture session, so
   it would land in that recording's conversation and close it.

@@ -396,6 +396,13 @@ void main() {
         {'role': 'user', 'content': '讲个故事'}
       ]).toList();
       expect(deltas.join(), '半答');
+
+      // An empty model from the request means "the card's selection", not a
+      // path under llm/ named '.gguf'.
+      final empty = await router.llmSurface().complete([
+        {'role': 'user', 'content': '你好'}
+      ], model: '');
+      expect(empty.model, 'qwen3-0.6b-q4_k_m');
     });
 
     test('llm stream: error before first token falls back to the next channel', () async {

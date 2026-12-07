@@ -24,7 +24,7 @@ jobs:
             const comment = [
               "Hey @" + prAuthor + " 👋",
               "",
-              "Thank you so much for taking the time to contribute to Omi! We truly appreciate you putting in the effort to submit this pull request.",
+              "Thank you so much for taking the time to contribute to 小蜗! We truly appreciate you putting in the effort to submit this pull request.",
               "",
               "After careful review, we've decided not to merge this particular PR. Please don't take this personally — we genuinely try to merge as many contributions as possible, but sometimes we have to make tough calls based on:",
               "",

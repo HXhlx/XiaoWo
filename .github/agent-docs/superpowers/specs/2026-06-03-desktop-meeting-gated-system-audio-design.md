@@ -1,7 +1,7 @@
 # Desktop: Meeting-Gated System Audio Capture — Design
 
 **Date:** 2026-06-03
-**Component:** Omi macOS desktop app (Swift)
+**Component:** 小蜗 macOS desktop app (Swift)
 **Branch:** `feat/desktop-meeting-gated-system-audio`
 **Status:** Approved (design decisions confirmed); ready for implementation planning
 
@@ -275,7 +275,7 @@ add (only shown on `#available(macOS 14.4, *)`):
   `@State private var systemAudioCaptureMode` initialized from
   `AssistantSettings.shared.systemAudioCaptureMode`, with a handler that writes the setting.
   Options: "Always", "Only during meetings", "Never".
-- A caption under it: *"When set to Only during meetings, Omi captures other apps' audio only
+- A caption under it: *"When set to Only during meetings, 小蜗 captures other apps' audio only
   while a call app like Zoom, Google Meet, or Teams is active."* (Plus a one-line note that
   browser-based call detection needs Screen Recording permission.)
 - Disable the control (or show "Requires macOS 14.4+") when system audio is unavailable.

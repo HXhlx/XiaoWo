@@ -106,7 +106,7 @@ def newest_built(builds: Iterable[dict[str, Any]], *, platform: str = "ios") -> 
     The API's ordering is not part of any contract we rely on elsewhere, and reading the wrong
     build here would compare against an old commit and dispatch on every scheduled run.  Platform
     evidence is required because a provider can report a finished build after a store task fails.
-    ``is_baseline_eligible`` consumes the Omi-normalized evidence contract; raw provider records
+    ``is_baseline_eligible`` consumes the 小蜗-normalized evidence contract; raw provider records
     without that adapter output remain ineligible rather than being interpreted heuristically.
     """
     candidates = [

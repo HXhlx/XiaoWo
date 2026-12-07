@@ -26,7 +26,7 @@ likes intact.
 | Decision | Choice |
 |---|---|
 | Aesthetic | Dark, one ink system (reuse `Theme/SecondBrainTokens.swift`) |
-| Accent | White / neutral ink. **No purple** (Omi brand rule); no amber this round |
+| Accent | White / neutral ink. **No purple** (小蜗 brand rule); no amber this round |
 | Navigation | Keep the thin left icon rail; previous chats in a slide-out history panel |
 | Home landing | Open directly into chat; hero "ready" empty-state when no messages |
 | Home stats | Removed from home entirely — counts live on their own pages |
@@ -57,7 +57,7 @@ Rework `MainWindow/Pages/DashboardPage.swift` `redesignedHome` / `homeStage`:
 ### ② Ask bar + Connect
 
 - Keep `HomeAskBar` (`DashboardPage.swift`) — the user likes it. Restyle: sparkle icon,
-  "Ask omi anything", ⌘K hint, subtle rounded border on dark.
+  "Ask 小蜗 anything", ⌘K hint, subtle rounded border on dark.
 - Connect (`HomeAskBarConnectButton`) stays in the bar, restyled unobtrusive. If it still
   crowds the bar in review, move it to a floating affordance at the rail bottom.
 
