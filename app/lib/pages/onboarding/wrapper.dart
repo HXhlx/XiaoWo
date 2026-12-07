@@ -54,11 +54,12 @@ class OnboardingWrapper extends StatefulWidget {
     required bool shown,
     required bool purchased,
     Map<String, dynamic>? plans,
-  }) => _OnboardingWrapperState.signupPaywallAnswer(
-    shown: shown,
-    purchased: purchased,
-    plans: plans,
-  );
+  }) =>
+      _OnboardingWrapperState.signupPaywallAnswer(
+        shown: shown,
+        purchased: purchased,
+        plans: plans,
+      );
 
   /// The step helpers live on the private state class. Tests call them through the public widget.
   @visibleForTesting
@@ -87,8 +88,7 @@ class OnboardingWrapper extends StatefulWidget {
   State<OnboardingWrapper> createState() => _OnboardingWrapperState();
 }
 
-class _OnboardingWrapperState extends State<OnboardingWrapper>
-    with SingleTickerProviderStateMixin {
+class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTickerProviderStateMixin {
   static const int kAuthPage = 0;
   static const int kAiConsentPage = 1;
   static const int kNamePage = 2;
@@ -146,9 +146,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
       );
     }
     final signedIn = !widget.forceAuthPage && AuthService.instance.isSignedIn();
-    _entryPage = signedIn
-        ? (SharedPreferencesUtil().aiConsentGiven ? null : kAiConsentPage)
-        : kAuthPage;
+    _entryPage = signedIn ? (SharedPreferencesUtil().aiConsentGiven ? null : kAiConsentPage) : kAuthPage;
     if (_entryPage case final page?) _stepTelemetry.seed(page);
 
     // Initialize animation controllers
@@ -178,8 +176,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
           // once before any AI processing begins.
           if (!SharedPreferencesUtil().aiConsentGiven) {
             _showConsent();
-          } else if (SharedPreferencesUtil().onboardingCompleted &&
-              !_rerunForTesting) {
+          } else if (SharedPreferencesUtil().onboardingCompleted && !_rerunForTesting) {
             await _routeHome(context);
           } else {
             _enterSteps();
@@ -301,18 +298,14 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
     if (localFork) return;
     if (_signupPaywallShown) return;
     final config = PaywallExperiment.current;
-    if (!mounted ||
-        config.variant != PaywallVariant.trial ||
-        !config.onboardingPaywall)
-      return;
+    if (!mounted || config.variant != PaywallVariant.trial || !config.onboardingPaywall) return;
     _signupPaywallShown = true;
     final uid = SharedPreferencesUtil().uid;
     _signupPaywallPurchased = await SignupOffers.paywall(uid, () async {
       // The router needs the subscription (trial eligibility) that sign-in only started fetching.
       // After Connect it was just read again ([_showOffersAfterConnect]).
       final usage = context.read<UsageProvider>();
-      if (placement != SignupOffers.afterConnect && usage.subscription == null)
-        await usage.fetchSubscription();
+      if (placement != SignupOffers.afterConnect && usage.subscription == null) await usage.fetchSubscription();
       if (!mounted) return null;
       bool purchased = false;
       if (placement == null) {
@@ -333,8 +326,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
         context,
         source: 'onboarding',
         config: config,
-        firstPresentation: () =>
-            SignupOffers.claimPaywallPresentation(uid, placement),
+        firstPresentation: () => SignupOffers.claimPaywallPresentation(uid, placement),
         onOfferPresented: () => offered = true,
         onResult: (result) => purchased = result == true,
       );
@@ -379,9 +371,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
       () => TrialUpsellSheet.show(
         context,
         source: 'onboarding',
-        firstPresentation: placement == null
-            ? null
-            : () => SignupOffers.claimUpsellPresentation(uid),
+        firstPresentation: placement == null ? null : () => SignupOffers.claimUpsellPresentation(uid),
       ),
     );
   }
@@ -402,12 +392,10 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
     } on TimeoutException {
       return;
     }
-    if (!mounted || usage.subscriptionReadFailed || usage.subscription == null)
-      return;
+    if (!mounted || usage.subscriptionReadFailed || usage.subscription == null) return;
     await _maybeShowSignupPaywall(placement: SignupOffers.afterConnect);
     if (!mounted) return;
-    if (_signupPaywallShown && !_signupPaywallPurchased)
-      await _showDownsell(placement: SignupOffers.afterConnect);
+    if (_signupPaywallShown && !_signupPaywallPurchased) await _showDownsell(placement: SignupOffers.afterConnect);
   }
 
   Object? _enrollmentWindow;
@@ -416,16 +404,11 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
   /// the reader is on the consent screen and nothing waits for the answer. Never runs in a build
   /// without [OnboardingTrialPaywallPlacement.enrollmentEnabled].
   void _lookUpPlacement() {
-    if (!OnboardingTrialPaywallPlacement.enrollmentEnabled ||
-        _enrollmentWindow != null)
-      return;
+    if (!OnboardingTrialPaywallPlacement.enrollmentEnabled || _enrollmentWindow != null) return;
     final config = PaywallExperiment.current;
-    if (config.variant != PaywallVariant.trial || !config.onboardingPaywall)
-      return;
+    if (config.variant != PaywallVariant.trial || !config.onboardingPaywall) return;
     final uid = SharedPreferencesUtil().uid;
-    if (SharedPreferencesUtil().onboardingCompleted ||
-        !SignupOffers.undecided(uid))
-      return;
+    if (SharedPreferencesUtil().onboardingCompleted || !SignupOffers.undecided(uid)) return;
     _enrollmentWindow = OnboardingTrialPaywallPlacement.lookUp(
       uid,
       assign: SignupOffers.assign,
@@ -445,12 +428,10 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
   String? _placement() {
     if (!OnboardingTrialPaywallPlacement.enrollmentEnabled) return null;
     final config = PaywallExperiment.current;
-    if (config.variant != PaywallVariant.trial || !config.onboardingPaywall)
-      return null;
+    if (config.variant != PaywallVariant.trial || !config.onboardingPaywall) return null;
     final uid = SharedPreferencesUtil().uid;
     final placement = SignupOffers.assignedPlacement(uid);
-    if (placement != null)
-      OnboardingTrialPaywallPlacement.recordExposure(uid, placement);
+    if (placement != null) OnboardingTrialPaywallPlacement.recordExposure(uid, placement);
     return placement;
   }
 
@@ -496,8 +477,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
     _closeEnrollment();
     final navigator = Navigator.of(context, rootNavigator: true);
     final rootContext = globalNavigatorKey.currentContext;
-    if (rootContext != null && rootContext.mounted)
-      clearAllUserState(rootContext);
+    if (rootContext != null && rootContext.mounted) clearAllUserState(rootContext);
     await SharedPreferencesUtil().clear();
     await AuthService.instance.signOut();
     navigator.pushAndRemoveUntil(
@@ -536,12 +516,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
         AuthComponent(
           onSignIn: () async {
             if (!mounted) return;
-            final deletion = await context
-                .read<AuthenticationProvider>()
-                .checkAccountDeletion();
+            final deletion = await context.read<AuthenticationProvider>().checkAccountDeletion();
             if (!context.mounted) return;
-            if (deletion is! ApiSuccess<AccountDeletionStatus> ||
-                deletion.data.pendingDeletion) {
+            if (deletion is! ApiSuccess<AccountDeletionStatus> || deletion.data.pendingDeletion) {
               Navigator.of(context).pushAndRemoveUntil(
                 omiPageRoute(builder: (_) => const AppShell()),
                 (_) => false,
@@ -580,9 +557,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
             _background(),
             OnboardingStepLayout(
               reserveHeader: false,
-              child: _enteringSteps || page == null
-                  ? const SizedBox.shrink()
-                  : pages[page],
+              child: _enteringSteps || page == null ? const SizedBox.shrink() : pages[page],
             ),
           ],
         ),
@@ -594,8 +569,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
 
   /// After the knowledge graph: the setup page when its flag is on, otherwise straight to the
   /// completion screen exactly as before the page existed.
-  static int stepAfterKnowledgeGraph({required bool setupPageEnabled}) =>
-      setupPageEnabled ? kSetupPage : kCompletePage;
+  static int stepAfterKnowledgeGraph({required bool setupPageEnabled}) => setupPageEnabled ? kSetupPage : kCompletePage;
 
   /// The step to reopen after the app was killed mid-onboarding: the last step the reader reached,
   /// or Name.
