@@ -1,0 +1,4 @@
+{
+  "kind": "none",
+  "reason": "Phase-one test refresh: test-only changes (rebrand assertions, chat-app fixtures, deletion of residue tests for the removed Python backend/web/plugins/sdks/firmware trees). No product code changes, nothing user-facing."
+}
