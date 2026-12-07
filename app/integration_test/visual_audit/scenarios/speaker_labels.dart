@@ -178,7 +178,7 @@ final speakerLabelScenarios = <AuditScenario>[
       expect(find.byKey(const Key('speaker_label_confirmed')), findsOneWidget);
       expect(find.byKey(const Key('speaker_label_likely')), findsOneWidget);
       expect(find.byKey(const Key('speaker_likely_confirm')), findsOneWidget);
-      await a.shot('Open the transcript: a check on the label you made, Likely on the one Omi guessed', step: 'labels');
+      await a.shot('Open the transcript: a check on the label you made, Likely on the one 小蜗 guessed', step: 'labels');
 
       await a.tap(find.byKey(const Key('speaker_likely_not')));
       expect(find.byKey(const Key('speaker_likely_confirm')), findsNothing);

@@ -92,7 +92,7 @@ void main() {
     expect(presentation.snapshot['canPause'], true);
   });
 
-  test('an Omi call holding the pendant reads as an interruption, without Stop or Start', () async {
+  test('a 小蜗 call holding the pendant reads as an interruption, without Stop or Start', () async {
     world.omiCall.value = PhoneCallState.active;
     await world.controller.pendingSourceSwitch;
     await world.settle();

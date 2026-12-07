@@ -53,8 +53,8 @@ void main() {
   test('the processing copy does not promise the audio survives', () {
     expect(
       en.deleteWhileProcessingMessage,
-      "This recording is already uploaded and Omi is processing it. Deleting it here removes the phone's copy. "
-      "If processing fails, Omi can't retry from this phone.",
+      "This recording is already uploaded and 小蜗 is processing it. Deleting it here removes the phone's copy. "
+      "If processing fails, 小蜗 can't retry from this phone.",
     );
   });
 
@@ -111,7 +111,7 @@ void main() {
         confirm([wal(WalSyncDisplayState.uploaded), wal(WalSyncDisplayState.synced, offset: 30)], paused: false),
         keepsConversation,
       );
-      expect(en.deleteFromServerMessage, contains("permanently erases the copy on Omi's servers"));
+      expect(en.deleteFromServerMessage, contains("permanently erases the copy on 小蜗's servers"));
     });
 
     test('anything not yet on the server keeps the warning either way', () {

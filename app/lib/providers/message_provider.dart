@@ -192,7 +192,7 @@ class MessageProvider extends ChangeNotifier with ChatHistoryState {
 
   ChatStreamFailureClass? replyFailure(ServerMessage message) => _failedReplies[message]?.failure;
 
-  /// The words Omi already said stay on screen; the failure shows under them with Try Again (H2).
+  /// The words 小蜗 already said stay on screen; the failure shows under them with Try Again (H2).
   void _markReplyFailed(ServerMessage message, _FailedReply reply) {
     _failedReplies[message] = reply;
   }
@@ -721,7 +721,7 @@ class MessageProvider extends ChangeNotifier with ChatHistoryState {
       currentAppId = null;
     }
     // Pendant voice addresses the server-current main conversation: the voice endpoint carries no
-    // app or session, so the backend saves the question and answer to the main Omi chat. Its
+    // app or session, so the backend saves the question and answer to the main 小蜗 chat. Its
     // playback may continue while Past chats or an app's thread (Mentor included) is open, but its
     // transient reply must never become a row in that other thread.
     final voiceMessages =
@@ -768,7 +768,7 @@ class MessageProvider extends ChangeNotifier with ChatHistoryState {
     _registerChatTelemetryAttempt(responseMessageId, chatAttempt);
     notifyListeners();
 
-    // Voice response playback is triggered only from the Omi device-button
+    // Voice response playback is triggered only from the 小蜗 device-button
     // path (capture_provider). The chat-screen mic input does not pass
     // playResponseAudio=true.
     // Placeholder chat rows share an id. Playback cancellation must name this
@@ -878,7 +878,7 @@ class MessageProvider extends ChangeNotifier with ChatHistoryState {
             final l10n = globalNavigatorKey.currentContext?.l10n;
             message.text = chatAtCap?.title ??
                 l10n?.chatQuotaExceededReply ??
-                "You've hit your monthly limit. Upgrade to keep chatting with Omi without restrictions.";
+                "You've hit your monthly limit. Upgrade to keep chatting with 小蜗 without restrictions.";
             stopPlayback(VoiceReplyPlaybackInterruptSource.quotaError);
             notifyListeners();
             setShowTypingIndicator(false);
@@ -926,7 +926,7 @@ class MessageProvider extends ChangeNotifier with ChatHistoryState {
     _readAloud.newQuery();
     final readAloudGeneration = _readAloud.generation;
     var readAloudDelivered = false;
-    // If Omi was still speaking a prior voice reply, stop it — the user's
+    // If 小蜗 was still speaking a prior voice reply, stop it — the user's
     // typed message takes precedence.
     if (OmiVoicePlaybackService.instance.isSpeaking) {
       await OmiVoicePlaybackService.instance.interrupt(source: VoiceReplyPlaybackInterruptSource.userTyped);
@@ -1063,7 +1063,7 @@ class MessageProvider extends ChangeNotifier with ChatHistoryState {
               final l10n = globalNavigatorKey.currentContext?.l10n;
               message.text = chatAtCap?.title ??
                   l10n?.chatQuotaExceededReply ??
-                  "You've hit your monthly limit. Upgrade to keep chatting with Omi without restrictions.";
+                  "You've hit your monthly limit. Upgrade to keep chatting with 小蜗 without restrictions.";
               _logChatFailure(ChatStreamFailureClass.quota, stage: 'stream');
               completeChat(ProductOutcome.failure, failure: ProductFailure.quota);
               notifyListeners();

@@ -124,7 +124,7 @@ class _SummaryTabState extends State<SummaryTab> with AutomaticKeepAliveClientMi
           // Base the surrounding tab state on the summary the user is actually looking at
           // (the displayed source chip), not the canonical server selection.
           final summarySelection = provider.getDisplayedSummarySelection();
-          // Room under the tab row (Omi v8 `.sum`). A leading section heading brings its own.
+          // Room under the tab row (小蜗 v8 `.sum`). A leading section heading brings its own.
           final leadsWithHeading = summarySelection.content.trimLeft().startsWith('#');
           // App-result summaries require result coordinates for trustworthy
           // feedback provenance. Keep this prompt on the canonical overview /

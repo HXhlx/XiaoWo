@@ -30,8 +30,8 @@ const chatGptRequiredScopes = {'memories.read', 'conversations.read', 'action_it
 /// Product name; never translated.
 const claudeBrandName = 'Claude';
 
-/// Claude's "Add custom connector" form. Claude has no one-tap listing for Omi yet, so the person
-/// pastes the server URL there and approves Omi's sign-in; that sign-in is the OAuth grant.
+/// Claude's "Add custom connector" form. Claude has no one-tap listing for 小蜗 yet, so the person
+/// pastes the server URL there and approves 小蜗's sign-in; that sign-in is the OAuth grant.
 final claudeConnectorUrl = Uri.parse('https://claude.ai/customize/connectors?modal=add-custom-connector');
 
 /// OAuth client ids that mean "Claude holds a grant", when the backend does not serve them.
@@ -49,7 +49,7 @@ bool isClaudeClientId(String clientId, {Set<String> ids = claudeClientIds}) {
   return _claudeClientHosts.any((host) => uri.host == host || uri.host.endsWith('.$host'));
 }
 
-/// Agents that run on their own computer. They cannot approve Omi in the phone's browser, so each
+/// Agents that run on their own computer. They cannot approve 小蜗 in the phone's browser, so each
 /// gets its own MCP key, handed over through a one-time zkr link inside a copy-paste prompt.
 ///
 /// Order is the order on screen: personal agents with their own computer, then the catch-all,
@@ -69,11 +69,11 @@ enum ComputerAgent {
 
   /// The MCP key's name, which is also how the row finds its active key again. The suffix keeps a
   /// key someone named "Muse" or "Agent" on the web from being mistaken for one this screen made.
-  String get keyName => '${brandName ?? 'Agent'} (Omi app)';
+  String get keyName => '${brandName ?? 'Agent'} (小蜗 app)';
 }
 
 /// Mirrors the backend token check (`database/mcp_oauth.py`): only an `active`, unrevoked grant
-/// whose optional expiry is still ahead lets ChatGPT call Omi.
+/// whose optional expiry is still ahead lets ChatGPT call 小蜗.
 bool isLiveGrant(Map<String, dynamic> grant, {DateTime? now}) {
   if (grant['status'] != 'active' || grant['revoked_at'] != null) return false;
   final expiresAt = grant['expires_at'];
@@ -205,7 +205,7 @@ class AgentConnectService {
     );
   }
 
-  /// Whether anything at all reaches Omi over MCP: a live OAuth grant from any app, or any MCP key
+  /// Whether anything at all reaches 小蜗 over MCP: a live OAuth grant from any app, or any MCP key
   /// (including keys made on the web or desktop). Throws when either list cannot load, so a caller
   /// never mistakes "offline" for "nothing connected".
   Future<bool> hasAnyConnection() async {

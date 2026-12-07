@@ -71,7 +71,7 @@ class _AppShellState extends State<AppShell> {
     });
   }
 
-  /// The places Omi's own links open (see [openAppLink]).
+  /// The places 小蜗's own links open (see [openAppLink]).
   static const Set<String> _appLinkRoutes = {'action-items', 'capture', 'conversation', 'conversations', 'settings'};
 
   void openAppLink(Uri uri) async {
@@ -111,7 +111,7 @@ class _AppShellState extends State<AppShell> {
       return;
     }
 
-    // Omi's own links (the Home Screen widgets): <scheme>://app/<route> opens that place in Home —
+    // 小蜗's own links (the Home Screen widgets): <scheme>://app/<route> opens that place in Home —
     // To do, a conversation, the Conversations tab, device settings.
     if (uri.host == 'app' && _appLinkRoutes.contains(uri.pathSegments.firstOrNull)) {
       await HomeNavigation.openRoute(uri.hasQuery ? '${uri.path}?${uri.query}' : uri.path);

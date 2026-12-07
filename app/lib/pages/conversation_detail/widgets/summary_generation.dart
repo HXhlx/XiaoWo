@@ -14,7 +14,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/widgets/extensions/string.dart';
 
-/// The name a summary source goes by: Omi for its own summary ([appId] null), otherwise the
+/// The name a summary source goes by: 小蜗 for its own summary ([appId] null), otherwise the
 /// template's name.
 String summarySourceName(ConversationDetailProvider provider, String? appId, AppLocalizations l10n) {
   if (appId == null) return l10n.omiAppName;
@@ -30,8 +30,8 @@ String? resolvedDefaultSummaryTemplateId(ConversationDetailProvider provider) {
   return id;
 }
 
-/// Starts a summary with [appId]'s template, remembering a template as last used. Null is Omi:
-/// the request forces Omi's own notes, so a server preferred template never runs in its place.
+/// Starts a summary with [appId]'s template, remembering a template as last used. Null is 小蜗:
+/// the request forces 小蜗's own notes, so a server preferred template never runs in its place.
 Future<void> startSummary(ConversationDetailProvider provider, String? appId) async {
   if (provider.loadingReprocessConversation) return;
   if (appId != null) {
@@ -42,7 +42,7 @@ Future<void> startSummary(ConversationDetailProvider provider, String? appId) as
   await provider.reprocessConversation(appId: appId, forceOmi: appId == null);
 }
 
-/// The Omi mark drawn on the primary pill, in the pill's label colour.
+/// The 小蜗 mark drawn on the primary pill, in the pill's label colour.
 class _OmiMark extends StatelessWidget {
   const _OmiMark();
 
@@ -77,7 +77,7 @@ class _SummaryCard extends StatelessWidget {
   }
 }
 
-/// "Not summarized yet": one primary action that summarizes straight away (with Omi, or the saved
+/// "Not summarized yet": one primary action that summarizes straight away (with 小蜗, or the saved
 /// default template) and one way to the template sheet, then the first line of the transcript.
 class SummaryEmptyState extends StatelessWidget {
   const SummaryEmptyState({super.key, this.onOpenTranscript});
@@ -131,7 +131,7 @@ class SummaryEmptyState extends StatelessWidget {
   }
 }
 
-/// "From the transcript": the conversation's first line, so the reader sees what Omi will
+/// "From the transcript": the conversation's first line, so the reader sees what 小蜗 will
 /// summarize, with a link to the whole transcript.
 class SummaryTranscriptExcerpt extends StatelessWidget {
   const SummaryTranscriptExcerpt({super.key, required this.segment, required this.segments, this.onOpenTranscript});
@@ -389,7 +389,7 @@ class SummaryFailureCard extends StatelessWidget {
   }
 }
 
-/// The summaries this conversation holds, on top of the one shown: Omi's own and each template's,
+/// The summaries this conversation holds, on top of the one shown: 小蜗's own and each template's,
 /// the shown one filled; tapping another shows it, and "+" opens the template sheet.
 class SummarySourceChips extends StatelessWidget {
   const SummarySourceChips({super.key, required this.selection});

@@ -9,11 +9,11 @@ void main() {
     await SharedPreferencesUtil.init();
   });
 
-  test('Omi button actions are enabled by default', () {
+  test('小蜗 button actions are enabled by default', () {
     expect(SharedPreferencesUtil().omiButtonActionsEnabled, isTrue);
   });
 
-  test('Omi button actions setting persists changes', () {
+  test('小蜗 button actions setting persists changes', () {
     SharedPreferencesUtil().omiButtonActionsEnabled = false;
     expect(SharedPreferencesUtil().omiButtonActionsEnabled, isFalse);
 

@@ -1,4 +1,4 @@
-// Ask Omi: starters, composing, a reply and its actions, the Chat Apps drawer and Clear Chat.
+// Ask 小蜗: starters, composing, a reply and its actions, the Chat Apps drawer and Clear Chat.
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -31,7 +31,7 @@ Future<void> _ask(AuditRun a, String question) async {
 final chatScenarios = <AuditScenario>[
   AuditScenario(
     id: 'chat-current-thread',
-    title: 'Ask Omi resumes the current conversation after a provider restart',
+    title: 'Ask 小蜗 resumes the current conversation after a provider restart',
     page: _page,
     state: 'The existing current-thread endpoint returns one saved assistant reply',
     run: (a) async {
@@ -73,7 +73,7 @@ final chatScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'chat-ask',
-    title: 'Ask Omi: empty, starter, draft, reply and copy',
+    title: 'Ask 小蜗: empty, starter, draft, reply and copy',
     page: _page,
     state: 'No saved personal data; the fixture backend streams a fixed assistant reply',
     run: (a) async {
@@ -82,7 +82,7 @@ final chatScenarios = <AuditScenario>[
       await a.pump(const ChatPage());
       expect(find.text('What can you do for me?'), findsOneWidget);
       expect(find.text('Summarize my recent activity'), findsNothing);
-      await a.shot('Open Ask Omi with no saved personal data', step: 'empty');
+      await a.shot('Open Ask 小蜗 with no saved personal data', step: 'empty');
       await a.tap(find.byKey(const Key('chat_starter_goal')));
       expect(_composer(a), 'Help me set a goal');
       expect(a.server.countOf('POST', '/v2/messages'), 0);
@@ -105,7 +105,7 @@ final chatScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'chat-starters-with-memories',
-    title: 'Ask Omi starters for an account with saved data',
+    title: 'Ask 小蜗 starters for an account with saved data',
     page: _page,
     state: 'Fixture-backed MemoriesProvider holding one saved private memory',
     run: (a) async {
@@ -114,7 +114,7 @@ final chatScenarios = <AuditScenario>[
       await a.pump(const ChatPage(), providers: [ChangeNotifierProvider<MemoriesProvider>.value(value: memories)]);
       expect(find.text('What did I decide today?'), findsOneWidget);
       expect(find.text('What do I still owe people?'), findsOneWidget);
-      expect(find.text('What did Omi notice?'), findsOneWidget);
+      expect(find.text('What did 小蜗 notice?'), findsOneWidget);
       expect(find.text('What can you do for me?'), findsNothing);
       await a.shot('Open empty chat with a saved memory');
       await a.tap(find.byKey(const Key('chat_starter_decide')));
@@ -150,7 +150,7 @@ final chatScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'chat-sheet',
-    title: 'Ask Omi rising over Home',
+    title: 'Ask 小蜗 rising over Home',
     page: 'lib/pages/chat/chat_route.dart (ChatSheetTransition)',
     state: 'The rise at 70% of its run over a stand-in Home list; empty chat; signed in as Alex',
     run: (a) async {
@@ -185,7 +185,7 @@ final chatScenarios = <AuditScenario>[
         ),
         scaffold: false,
       );
-      await a.shot('Tap Ask Omi: the page blurs and the chat sheet rises');
+      await a.shot('Tap Ask 小蜗: the page blurs and the chat sheet rises');
     },
   ),
   AuditScenario(

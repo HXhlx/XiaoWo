@@ -201,7 +201,7 @@ class TranscriptSegment {
   ///
   /// Names come from [SpeakerNames] so they match the screen: the owner is [ownerName] (default:
   /// the user's given name, else the localized "You"), assigned people by name ([people], default
-  /// the cached list), Omi as "Omi", everyone else "Speaker N" in the conversation's dense
+  /// the cached list), 小蜗 as "小蜗", everyone else "Speaker N" in the conversation's dense
   /// numbering, localized with [l10n] (default: the app locale via [SpeakerNames.contextFreeL10n]).
   /// Pass [numberingSegments] (the whole conversation) when [segments] is only a slice of it.
   static String segmentsAsString(
@@ -249,7 +249,7 @@ class TranscriptSegment {
 
   /// The "Speaker N" number shown for [speakerId] in the conversation made of [segments].
   ///
-  /// Dense and 1-based in order of first appearance, skipping the owner and Omi (see
+  /// Dense and 1-based in order of first appearance, skipping the owner and 小蜗 (see
   /// [SpeakerNames]): canonical ids keep their gaps (provider restarts allocate new identities),
   /// the display does not. Assigning a person keeps everyone's number; tagging a speaker as the
   /// owner removes them from the count.

@@ -153,7 +153,7 @@ void main() {
     await SharedPreferencesUtil.init();
   });
 
-  testWidgets('pinned first, then recent by last heard, then not heard yet; rows say why Omi is sure', (tester) async {
+  testWidgets('pinned first, then recent by last heard, then not heard yet; rows say why 小蜗 is sure', (tester) async {
     await _pump(tester);
 
     expect(find.text('1 pinned'), findsOneWidget);
@@ -333,7 +333,7 @@ void main() {
       },
     );
 
-    expect(find.text('3 people Omi is unsure about'), findsOneWidget);
+    expect(find.text('3 people 小蜗 is unsure about'), findsOneWidget);
     await tester.tap(find.byKey(const Key('people_clean_up_review')));
     await tester.pumpAndSettle();
     expect(find.text('Clean Up'), findsOneWidget);
@@ -416,7 +416,7 @@ void main() {
 
     expect(find.text('Confidence'), findsOneWidget);
     expect(
-      find.text("Omi usually recognizes Sam Okafor's voice, but you've only confirmed it a few times."),
+      find.text("小蜗 usually recognizes Sam Okafor's voice, but you've only confirmed it a few times."),
       findsOneWidget,
     );
     expect(find.text('Picked in 2 suggestions'), findsWidgets);

@@ -60,7 +60,7 @@ class MyUpgradeAlertState extends UpgradeAlertState {
   }
 }
 
-/// Shows the update prompt as an Omi sheet and reports the answer: [onUpdate] for Update, [onLater]
+/// Shows the update prompt as an 小蜗 sheet and reports the answer: [onUpdate] for Update, [onLater]
 /// for Not Now, a swipe down or a tap outside.
 ///
 /// A [required] update has no Not Now and no drag handle, and nothing dismisses it (swipe, scrim,
@@ -97,7 +97,7 @@ Future<void> showUpdatePrompt(
   updated == true ? onUpdate() : onLater();
 }
 
-/// The update sheet's content, in Omi's own words rather than the `upgrader` package's ("…is now
+/// The update sheet's content, in 小蜗's own words rather than the `upgrader` package's ("…is now
 /// available-you have…"), in every locale: the app icon, the title and message, a short What's New
 /// from the store's release notes when there are any, then Update and Not Now. A version that is
 /// no longer supported gets "Update required" and no Not Now.
@@ -160,7 +160,7 @@ class UpdatePrompt extends StatelessWidget {
   }
 }
 
-/// Omi's app icon: the eight dots in black on a white tile, and in dark mode the way iOS draws a
+/// 小蜗's app icon: the eight dots in black on a white tile, and in dark mode the way iOS draws a
 /// dark icon, white dots on a dark tile, so it doesn't glare out of the sheet.
 class _OmiAppIcon extends StatelessWidget {
   const _OmiAppIcon();

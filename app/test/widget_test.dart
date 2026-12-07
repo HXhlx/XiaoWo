@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('Smoke test — MaterialApp renders', (WidgetTester tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: Text('Omi'))));
-    expect(find.text('Omi'), findsOneWidget);
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: Text('小蜗'))));
+    expect(find.text('小蜗'), findsOneWidget);
   });
 }

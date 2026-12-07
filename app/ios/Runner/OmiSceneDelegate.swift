@@ -136,7 +136,7 @@ enum OmiSceneLinkRouter {
 }
 
 #if compiler(>=6.4)
-/// The Spotlight activity contains an App Entity identifier, not an Omi URL.
+/// The Spotlight activity contains an App Entity identifier, not a 小蜗 URL.
 /// Only an entity still present in the current owner's snapshot may navigate.
 @available(iOS 27.0, *)
 enum OmiSpotlightActivityRoute {

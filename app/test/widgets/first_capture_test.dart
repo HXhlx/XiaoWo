@@ -65,7 +65,7 @@ void main() {
     expect(events.whereType<OnboardingFirstCaptureSkipped>().length, 1);
   });
 
-  testWidgets('already saved Omi retains has_omi_device without a new pair', (tester) async {
+  testWidgets('already saved 小蜗 retains has_omi_device without a new pair', (tester) async {
     await SharedPreferencesUtil().btDeviceSet(BtDevice(id: 'saved-omi', name: 'Omi', type: DeviceType.omi, rssi: -40));
     final props = <String, Object>{};
     await tester.pumpWidget(host(

@@ -255,10 +255,10 @@ abstract final class LocalDevReachabilityCopy {
       'this retries automatically.';
 
   static String stopped(String hostPort) =>
-      "Can't reach the local dev stack at $hostPort. Check that the stack is running and that Omi has "
+      "Can't reach the local dev stack at $hostPort. Check that the stack is running and that 小蜗 has "
       'Local Network access in Settings › Privacy & Security › Local Network, then tap Retry.';
 
-  static const startingTitle = 'Starting Omi';
+  static const startingTitle = 'Starting 小蜗';
 
   static String connected(String hostPort) => 'Connected to the local dev stack at $hostPort.';
 

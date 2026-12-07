@@ -1,6 +1,6 @@
 # Seeded acceptance journeys (SCA-488 / C2)
 
-Five canonical, executable UI-journey definitions for the Omi mobile app,
+Five canonical, executable UI-journey definitions for the 小蜗 mobile app,
 plus the typed semantic-control surface they (and agents) drive. One
 executable definition per behavior — replaced duplicates are retired, not
 forked. C4 (verification integration) consumes this runner; C5 (device

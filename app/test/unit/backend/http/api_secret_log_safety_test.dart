@@ -129,7 +129,7 @@ void main() {
     expect(logs, isNot(contains(_secret)));
   });
 
-  test('vendor completion uses the real HTTP pool without forwarding an Omi bearer or logging the grant', () async {
+  test('vendor completion uses the real HTTP pool without forwarding a 小蜗 bearer or logging the grant', () async {
     final vendor = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     String? authorization;
     vendor.listen((request) async {

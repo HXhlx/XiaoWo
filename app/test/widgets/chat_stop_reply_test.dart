@@ -87,7 +87,7 @@ void main() {
     PlatformManager.initializeForLocalHarness();
   });
 
-  testWidgets('while Omi answers, Stop ends the reply and a typed message replaces it', (tester) async {
+  testWidgets('while 小蜗 answers, Stop ends the reply and a typed message replaces it', (tester) async {
     tester.view.physicalSize = const Size(400, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);

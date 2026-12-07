@@ -5,14 +5,14 @@ import 'package:markdown/markdown.dart' as md;
 
 import 'package:omi/ui/ui.dart';
 
-/// Vertical space around conversation-summary headers (#5622; Omi v8 `.sum h4`: 26 above, 6 below).
+/// Vertical space around conversation-summary headers (#5622; 小蜗 v8 `.sum h4`: 26 above, 6 below).
 ///
 /// `flutter_markdown` defaults every `h*Padding` to zero, so #–######
 /// sections sat flush against the previous block. Keep list / paragraph
 /// spacing unchanged — only headers get this breathing room.
 const EdgeInsets conversationMarkdownHeaderPadding = EdgeInsets.only(top: 26, bottom: 6);
 
-/// Omi v8 `.sum`: 17/600 section headings in the primary ink over 17 pt words at a 1.5 line in 80 %
+/// 小蜗 v8 `.sum`: 17/600 section headings in the primary ink over 17 pt words at a 1.5 line in 80 %
 /// ink, bullets 20 pt in.
 MarkdownStyleSheet _conversationMarkdownStyle(BuildContext context) {
   final style = OmiType.body.copyWith(height: 1.5, color: OmiColors.textPrimary.withValues(alpha: 0.8));

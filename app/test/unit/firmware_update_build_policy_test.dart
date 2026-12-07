@@ -4,21 +4,21 @@ import 'package:omi/utils/firmware_update_build_policy.dart';
 
 void main() {
   group('FirmwareUpdateBuildPolicy', () {
-    test('default build keeps Omi firmware updates enabled', () {
+    test('default build keeps 小蜗 firmware updates enabled', () {
       const policy = FirmwareUpdateBuildPolicy(rayBanDat: false);
 
       expect(policy.allowsOmiFirmwareUpdate, isTrue);
       expect(policy.allowsOpenGlassFirmwareUpdate, isTrue);
     });
 
-    test('Ray-Ban DAT build disables Omi firmware updates only', () {
+    test('Ray-Ban DAT build disables 小蜗 firmware updates only', () {
       const policy = FirmwareUpdateBuildPolicy(rayBanDat: true);
 
       expect(policy.allowsOmiFirmwareUpdate, isFalse);
       expect(policy.allowsOpenGlassFirmwareUpdate, isTrue);
     });
 
-    test('routes OpenGlass updates independently from native Omi DFU', () {
+    test('routes OpenGlass updates independently from native 小蜗 DFU', () {
       const defaultPolicy = FirmwareUpdateBuildPolicy(rayBanDat: false);
       const datPolicy = FirmwareUpdateBuildPolicy(rayBanDat: true);
 
@@ -35,7 +35,7 @@ void main() {
       expect(policy.isOpenGlassDevice(_device(type: DeviceType.raybanMeta, name: 'Ray-Ban Meta glasses')), isFalse);
     });
 
-    test('never offers Omi firmware UI for Ray-Ban devices', () {
+    test('never offers 小蜗 firmware UI for Ray-Ban devices', () {
       const defaultPolicy = FirmwareUpdateBuildPolicy(rayBanDat: false);
       const datPolicy = FirmwareUpdateBuildPolicy(rayBanDat: true);
       final rayBan = _device(type: DeviceType.raybanMeta, name: 'Ray-Ban Meta glasses');

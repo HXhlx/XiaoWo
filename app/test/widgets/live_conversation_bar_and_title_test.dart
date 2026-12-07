@@ -104,7 +104,7 @@ void main() {
       await writeSurfaceRender(tester, 'live-conversation-bar-with-player');
     });
 
-    testWidgets('on: a conversation in progress has no player, and the bar is Ask Omi', (tester) async {
+    testWidgets('on: a conversation in progress has no player, and the bar is Ask 小蜗', (tester) async {
       ReliabilityExperiments.overrideForTesting({'no_live_player'});
       final seek = await pumpBar(tester, _conversation(live: true));
 

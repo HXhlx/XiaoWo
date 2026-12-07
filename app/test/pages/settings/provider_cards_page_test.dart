@@ -196,12 +196,19 @@ void main() {
     expect(find.byKey(const ValueKey('provider_model_download_local-kws')), findsNothing);
     expect(find.byKey(const ValueKey('provider_flag_kws')), findsNothing);
 
+    // An on-device engine with no weights on disk is marked in the list.
+    await tester.tap(find.byKey(const ValueKey('provider_local_llm')));
+    await tester.pumpAndSettle();
+    expect(find.text('本地 LLM (llama.cpp) · Not downloaded'), findsOneWidget);
+    await tester.tap(find.text('Clear selection').last);
+    await tester.pumpAndSettle();
+
     await tester.tap(find.byKey(const ValueKey('provider_local_asr')));
     await tester.pumpAndSettle();
-    expect(find.text('本地 ASR (Whisper)'), findsWidgets);
-    expect(find.text('本地 ASR (SenseVoice)'), findsOneWidget);
+    expect(find.textContaining('本地 ASR (Whisper)'), findsWidgets);
+    expect(find.text('本地 ASR (SenseVoice) · Not downloaded'), findsOneWidget);
 
-    await tester.tap(find.text('本地 ASR (SenseVoice)').last);
+    await tester.tap(find.textContaining('本地 ASR (SenseVoice)').last);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('provider_model_download_local-sensevoice')), findsNothing);
 

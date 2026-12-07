@@ -16,7 +16,7 @@ void main() {
 
       await tester.pumpWidget(StartupFailureApp(error: error, stack: StackTrace.current));
 
-      expect(find.text('Omi couldn’t start'), findsOneWidget);
+      expect(find.text('小蜗 couldn’t start'), findsOneWidget);
       await tester.tap(find.byKey(const Key('startup_failure_details')));
       await tester.pump();
       expect(
@@ -53,12 +53,12 @@ void main() {
     });
 
     testWidgets('a runtime failure keeps the raw error behind a collapsed Details disclosure', (tester) async {
-      await tester.pumpWidget(StartupFailureApp(error: Exception('Could not reach the Omi backend'), stack: null));
+      await tester.pumpWidget(StartupFailureApp(error: Exception('Could not reach the 小蜗 backend'), stack: null));
 
-      expect(find.textContaining('Could not reach the Omi backend', findRichText: true), findsNothing);
+      expect(find.textContaining('Could not reach the 小蜗 backend', findRichText: true), findsNothing);
       await tester.tap(find.byKey(const Key('startup_failure_details')));
       await tester.pump();
-      expect(find.text('Exception: Could not reach the Omi backend', findRichText: true), findsOneWidget);
+      expect(find.text('Exception: Could not reach the 小蜗 backend', findRichText: true), findsOneWidget);
       await tester.tap(find.byKey(const Key('startup_failure_details')));
       await tester.pump();
       expect(find.byType(SelectableText), findsNothing);

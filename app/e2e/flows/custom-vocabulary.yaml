@@ -40,7 +40,7 @@ steps:
 
   - id: S3
     name: Tap Custom Vocabulary
-    do: "Tap 'Custom Vocabulary' (book icon) in the Profile menu. The Custom Vocabulary page opens showing: 'Add Words' card header with word count badge, subtitle 'Names, terms, or uncommon words', text input field with placeholder 'Omi, Callie, OpenAI', add button (+), and any existing vocabulary words as dismissible chips."
+    do: "Tap 'Custom Vocabulary' (book icon) in the Profile menu. The Custom Vocabulary page opens showing: 'Add Words' card header with word count badge, subtitle 'Names, terms, or uncommon words', text input field with placeholder '小蜗, Callie, OpenAI', add button (+), and any existing vocabulary words as dismissible chips."
     verify: true
     expect:
       - kind: interactive_count

@@ -4,7 +4,7 @@ import 'package:omi/backend/http/api/apps.dart';
 import 'package:omi/backend/http/api_result.dart';
 
 void main() {
-  test('plugin completion uses the signed query without Omi bearer headers', () async {
+  test('plugin completion uses the signed query without 小蜗 bearer headers', () async {
     final result = await getAppSetupStatus(
       'https://plugin.test/status?omi_token=synthetic.signed&uid=old',
       uid: 'fixture-user',

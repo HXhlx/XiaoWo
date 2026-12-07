@@ -10,7 +10,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
 /// Ask an AI app about one conversation without pasting it: the question names the conversation and
-/// the app looks it up through its Omi connector. ChatGPT opens with the question typed in once it
+/// the app looks it up through its 小蜗 connector. ChatGPT opens with the question typed in once it
 /// is connected; Copy works for any app. Pops `true` when the person chose to connect ChatGPT first.
 Future<void> showAskAgentSheet(BuildContext context, ServerConversation conversation,
     {AgentConnectService? service}) async {

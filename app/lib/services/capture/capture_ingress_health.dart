@@ -79,7 +79,7 @@ class CaptureIngressHealth {
   }
 }
 
-/// Optional seam while iOS Omi adopts ingress truth. Other adapters keep their
+/// Optional seam while iOS 小蜗 adopts ingress truth. Other adapters keep their
 /// existing behavior; implementing this port does not grant them a health claim.
 abstract interface class CaptureIngressPort {
   bool get supportsIngressHealth;

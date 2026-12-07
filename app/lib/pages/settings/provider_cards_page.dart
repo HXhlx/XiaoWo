@@ -599,7 +599,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               for (final channel in options)
                 DropdownMenuItem(
                   value: channel.id,
-                  child: Text(channel.label, overflow: TextOverflow.ellipsis),
+                  child: Text(_localEngineLabel(channel), overflow: TextOverflow.ellipsis),
                 ),
             ],
             onChanged: (v) {
@@ -615,6 +615,12 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       ),
     );
   }
+
+  /// Local engine label in the picker, with its on-disk state when the model
+  /// has not been downloaded yet.
+  String _localEngineLabel(api.ProviderChannel channel) => channel.requiresModel && !_modelReady.contains(channel.id)
+      ? '${channel.label} · ${context.l10n.onDeviceModelNotDownloaded}'
+      : channel.label;
 
   List<Widget> _localUtilityRows() {
     final widgets = <Widget>[];

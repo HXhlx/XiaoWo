@@ -13,7 +13,7 @@ import 'package:omi/services/devices/accessory_setup.dart';
 import 'package:omi/ui/omi_tokens.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
-/// Pairing with no "do you have an Omi" question. It opens on "Turn on your Omi" ([PocketWakeStep]),
+/// Pairing with no "do you have an 小蜗" question. It opens on "Turn on your 小蜗" ([PocketWakeStep]),
 /// then, on iOS 18+, Apple's accessory sheet ([AccessoryPairingStep]), which is the only way the app
 /// may find a new device there (AccessorySetupKit), so it never falls back to a scan list; on Android
 /// and iOS 17 and older, Home's Connect page itself ([ConnectDevicePage]): the same scan, nearby
@@ -22,7 +22,7 @@ import 'package:omi/utils/platform/platform_manager.dart';
 class PocketPairingStep extends StatefulWidget {
   const PocketPairingStep({super.key, required this.onDone});
 
-  /// `true` when an Omi was connected, `false` when the reader left without one.
+  /// `true` when a 小蜗 was connected, `false` when the reader left without one.
   final void Function(bool connected) onDone;
 
   @override

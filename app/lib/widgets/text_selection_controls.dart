@@ -64,7 +64,7 @@ Widget omiSelectionMenuBuilder(
     text = delegate.textEditingValue.selection.textInside(delegate.textEditingValue.text);
   }
 
-  // Ask Omi
+  // Ask 小蜗
   if (text.trim().isNotEmpty) {
     toolbarItems.add(
       OmiToolbarAction(

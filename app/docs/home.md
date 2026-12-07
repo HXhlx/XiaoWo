@@ -21,7 +21,7 @@ then free minutes running out, then Review (`HomePromptSlot`). When none of thos
 the slot may hold the quiet-payer row ("No recordings in 5 days", `QuietPayerRow`), which
 decides for itself.
 
-The free-minutes row (`FreeMinutesRow`, "150 of 300 free minutes used") shows to a free Omi
+The free-minutes row (`FreeMinutesRow`, "150 of 300 free minutes used") shows to a free 小蜗
 owner at 50% and again at 70% of the month's cloud minutes. It is a plain row on the page, not a
 card. The server decides who sees it and what it says: the subscription read carries an optional
 `free_minutes_warning` object (`backend/utils/free_minutes_warning.py`), and the row shows only
@@ -37,8 +37,8 @@ from that object after a successful read. No object, an older server or a failed
   its end from the read (`period_end - as_of`), not from the phone's date. When it passes, the row
   leaves and one read follows; a failed read shows nothing.
 - The phone adds only what the server cannot know: Google Play telling this phone the trial is
-  used, recordings waiting in the cloud (`cloud_held_audio`), and Omi ownership: an Omi among the
-  wearables saved on this phone, whichever is selected, or a conversation an Omi captured.
+  used, recordings waiting in the cloud (`cloud_held_audio`), and 小蜗 ownership: a 小蜗 among the
+  wearables saved on this phone, whichever is selected, or a conversation a 小蜗 captured.
 
 Upgrade opens the native plans sheet directly, never an experiment's paywall page, because the
 sheet has a code entry right above its paid button ("Have a code?" with no card where the server
@@ -88,7 +88,7 @@ reader leaves, or that fails, closes the plans sheet back to Home
 
 The compact card feed (`/v1/home/feed`), the episode projection and the legacy list
 fallback are gone from the client; it no longer reads the feed endpoint. Background-recap
-hiding and the offline-sync "adding from your Omi" label only ran with episodes on, and
+hiding and the offline-sync "adding from your 小蜗" label only ran with episodes on, and
 v3 suppresses episodes, so neither had run since v3 reached every account.
 
 The opt-in Daily Recaps row on Home and its Developer Settings toggle are gone; recaps are

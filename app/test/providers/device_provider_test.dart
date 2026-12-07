@@ -153,7 +153,7 @@ void main() {
     expect(observations, isEmpty);
   });
 
-  test('Glass capability clears a first-charge check for a device advertised as Omi', () async {
+  test('Glass capability clears a first-charge check for a device advertised as 小蜗', () async {
     final provider = DeviceProvider(deviceInfoConnectionLoader: (_) async => _InfoConnection());
     addTearDown(provider.dispose);
     final device = _RetryInfoDevice();

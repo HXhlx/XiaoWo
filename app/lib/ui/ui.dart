@@ -1,4 +1,4 @@
-/// Omi's mobile design system: tokens, theme, and the shared controls every page is built from.
+/// 小蜗's mobile design system: tokens, theme, and the shared controls every page is built from.
 ///
 /// `import 'package:omi/ui/ui.dart';` and reach for these before drawing anything by hand:
 ///

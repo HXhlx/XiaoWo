@@ -80,7 +80,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(monitor.acuteEpisode, isNotNull, reason: 'the seeded episode is acute and visible');
     expect(find.byKey(const Key('capture_recovery_status')), findsNothing);
-    expect(find.text('Omi isn\'t sending audio'), findsNothing,
+    expect(find.text('小蜗 isn\'t sending audio'), findsNothing,
         reason: 'Home carries no capture banner; the bell dot is the signal');
     expect(monitor.hasUnseenCaptureAttention.value, isTrue, reason: 'the bell warns instead');
     expect(find.text('Capture banner check'), findsOneWidget, reason: 'the page itself still renders');

@@ -1,6 +1,6 @@
 // Home's capture surfaces where the app really draws them: the live card at the top of Home, the
-// floating Ask Omi bar, the device chip in the header, the sheets they open, and the live page.
-// The frame mirrors HomePage's layout; its Ask Omi bar is HomePage._buildChatBar's widget.
+// floating Ask 小蜗 bar, the device chip in the header, the sheets they open, and the live page.
+// The frame mirrors HomePage's layout; its Ask 小蜗 bar is HomePage._buildChatBar's widget.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -198,9 +198,9 @@ Future<({List<DailySummary> items, bool ok})> _noRecaps() async => (items: const
 final auditPendant = BtDevice(id: 'd1', name: 'Omi Device', type: DeviceType.omi, rssi: -40);
 
 /// Home as HomePage lays it out: header (device chip, settings), content, the tab bar, and the
-/// [Ask Omi | record] row floating above it.
+/// [Ask 小蜗 | record] row floating above it.
 /// Mirrors HomePage's layout: the header, the Home | Tasks switcher, Home, and the floating
-/// Ask Omi row.
+/// Ask 小蜗 row.
 class HomeFrame extends StatelessWidget {
   const HomeFrame({super.key, this.tasks, this.activitySeen});
 
@@ -310,7 +310,7 @@ Future<void> _runFeed(AuditRun a, {AuditLive live = AuditLive.idle}) async {
     convo('h2', 'Trying to Identify a Place', '📍', today.subtract(const Duration(hours: 1, minutes: 42)), 3),
     convo('h3', 'Dinner, a Mall Walk, and Plans for Tomorrow', '🍽️',
         today.subtract(const Duration(hours: 2, minutes: 50)), 49),
-    convo('h4', 'Omi Reliability Talk on Stage', '🎤', today.subtract(const Duration(hours: 9)), 31),
+    convo('h4', '小蜗 Reliability Talk on Stage', '🎤', today.subtract(const Duration(hours: 9)), 31),
     convo('h5', 'Weekly Sync', '📅', today.subtract(const Duration(days: 6, hours: 7)), 32),
   ];
   final conversations = ConversationProvider(
@@ -396,7 +396,7 @@ CaptureWedgeMonitor _seededCaptureAttention() {
   return monitor;
 }
 
-const _home = 'lib/pages/home/page.dart (Home: live card, Ask Omi bar, device chip)';
+const _home = 'lib/pages/home/page.dart (Home: live card, Ask 小蜗 bar, device chip)';
 const _live = 'lib/pages/episodes/live_episode_page.dart (LiveEpisodePage)';
 
 final captureScenarios = <AuditScenario>[
@@ -419,7 +419,7 @@ final captureScenarios = <AuditScenario>[
     id: 'home-header',
     title: 'Home, nothing recording, pendant connected',
     page: _home,
-    state: 'An Omi pendant connected at 72% battery; nothing recording',
+    state: 'A 小蜗 pendant connected at 72% battery; nothing recording',
     run: (a) => _runHome(a, AuditLive.idle, pendantConnected: true),
   ),
   AuditScenario(
@@ -456,9 +456,9 @@ final captureScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'home-capture-call-live',
-    title: 'Omi phone call',
+    title: '小蜗 phone call',
     page: _home,
-    state: 'An Omi call is active, 3:10 in',
+    state: 'A 小蜗 call is active, 3:10 in',
     run: (a) => _runHome(a, AuditLive.idle, call: true),
   ),
   AuditScenario(
@@ -479,7 +479,7 @@ final captureScenarios = <AuditScenario>[
       return _runLivePage(a, AuditLive.pendant).then((_) async {
         // The seeded episode is the retryable kind (zero-byte streak), so the line must offer
         // the in-place retry this scenario exists to audit, not the manual-reconnect variant.
-        expect(find.text('Omi isn\'t sending audio'), findsOneWidget);
+        expect(find.text('小蜗 isn\'t sending audio'), findsOneWidget);
         expect(find.text('Reconnect'), findsOneWidget);
       });
     },
@@ -549,7 +549,7 @@ final captureScenarios = <AuditScenario>[
         scaffold: false,
       );
       expect(find.byKey(const Key('activity_attention_sync_stalled')), findsOneWidget);
-      expect(find.text("Omi isn't syncing"), findsOneWidget);
+      expect(find.text("小蜗 isn't syncing"), findsOneWidget);
       // The only capture problem: no other attention row shares the section.
       expect(find.byKey(const Key('activity_attention_upload_stalled')), findsNothing);
       await a.shot('Open the bell: the sustained sync stall sits under Needs attention');
@@ -564,7 +564,7 @@ final captureScenarios = <AuditScenario>[
     run: (a) => _runLivePage(a, AuditLive.pendantOutage).then((_) async {
       // A terminal transcription failure is not a BLE wedge: it must not grow a
       // recovery banner for an unrelated failure the page never declared.
-      expect(find.text('Omi isn\'t sending audio'), findsNothing);
+      expect(find.text('小蜗 isn\'t sending audio'), findsNothing);
     }),
   ),
 ];

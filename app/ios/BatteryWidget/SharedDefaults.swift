@@ -27,7 +27,7 @@ struct DeviceBatteryInfo {
     /// Reads the latest device battery info from the shared App Group UserDefaults.
     static func fromSharedDefaults() -> DeviceBatteryInfo {
         let defaults = UserDefaults(suiteName: appGroupIdentifier)
-        let name = defaults?.string(forKey: BatteryWidgetKeys.deviceName) ?? "Omi"
+        let name = defaults?.string(forKey: BatteryWidgetKeys.deviceName) ?? "小蜗"
         let battery = defaults?.integer(forKey: BatteryWidgetKeys.batteryLevel) ?? -1
         let type = defaults?.string(forKey: BatteryWidgetKeys.deviceType) ?? "omi"
         let connected = defaults?.bool(forKey: BatteryWidgetKeys.isConnected) ?? false
@@ -48,7 +48,7 @@ struct DeviceBatteryInfo {
 
 // MARK: - Home Screen widgets (Devices, Up next, Latest)
 
-/// Keys the app writes for the Home Screen widgets: JSON documents published by Omi (see
+/// Keys the app writes for the Home Screen widgets: JSON documents published by 小蜗 (see
 /// `lib/services/home_widgets_service.dart`), and the device the Devices widget is showing.
 enum HomeWidgetKeys {
     static let devices = "widget_devices"
@@ -61,7 +61,7 @@ enum HomeWidgetKeys {
 struct WidgetDevice: Codable, Hashable {
     let id: String
     let name: String
-    /// The product photo in the widget's assets, as the app shows it ("device-omi" for an Omi pendant).
+    /// The product photo in the widget's assets, as the app shows it ("device-omi" for a 小蜗 pendant).
     let image: String
     let connected: Bool
     /// 0–100, or -1 when unknown.

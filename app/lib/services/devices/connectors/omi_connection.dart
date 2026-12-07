@@ -1467,7 +1467,7 @@ class OmiDeviceConnection extends DeviceConnection {
 
   /// CV1 publishes its nRF FICR device ID as exactly 16 hex characters.
   /// Only that shape is accepted: this connection also serves other
-  /// Omi-protocol devices, and any constant or fallback serial they report
+  /// 小蜗-protocol devices, and any constant or fallback serial they report
   /// (e.g. the firmware's "unknown") would merge every unit into one
   /// analytics hardware_id.
   static final RegExp _unitIdPattern = RegExp(r'^[0-9A-F]{16}$');
@@ -1486,7 +1486,7 @@ class OmiDeviceConnection extends DeviceConnection {
     return serial;
   }
 
-  /// Get device information from Omi device
+  /// Get device information from 小蜗 device
   Future<Map<String, String>> getDeviceInfo() async {
     Map<String, String> deviceInfo = {};
 

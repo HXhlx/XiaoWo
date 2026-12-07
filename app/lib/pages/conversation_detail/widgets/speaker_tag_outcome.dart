@@ -9,7 +9,7 @@ import 'package:omi/pages/settings/widgets/voice_readiness.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// What tagging a person came to: how many lines got the name, whether Omi learned the voice, and
+/// What tagging a person came to: how many lines got the name, whether 小蜗 learned the voice, and
 /// whether the same voice is waiting in earlier conversations.
 class SpeakerTagOutcome {
   const SpeakerTagOutcome({

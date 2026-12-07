@@ -14,7 +14,7 @@ import 'package:omi/services/sockets/apple_speech_readiness.dart';
 
 /// Enum representing the current freemium transcription state
 enum FreemiumTranscriptionState {
-  /// Using premium (Omi) STT
+  /// Using premium (小蜗) STT
   premium,
 
   /// Using free (on-device) STT
@@ -228,7 +228,7 @@ class FreemiumTranscriptionService extends ChangeNotifier {
   /// Check if currently using free (on-device) STT
   bool get isUsingFreeStt => _state == FreemiumTranscriptionState.free;
 
-  /// Check if currently using premium (Omi) STT
+  /// Check if currently using premium (小蜗) STT
   bool get isUsingPremiumStt => _state == FreemiumTranscriptionState.premium;
 
   /// Reset state

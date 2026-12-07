@@ -12,7 +12,7 @@ import 'package:omi/utils/analytics/chat_apps_analytics.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/other/temp.dart';
 
-/// Manage one chat-app link: show its chats in the Omi app, voice notes, private memories, and disconnect.
+/// Manage one chat-app link: show its chats in the 小蜗 app, voice notes, private memories, and disconnect.
 ///
 /// Insights are stored but not applied yet, so that row stays disabled.
 class ChannelSettingsPage extends StatelessWidget {

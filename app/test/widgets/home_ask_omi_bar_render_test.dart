@@ -16,7 +16,7 @@ import 'package:omi/widgets/home_bottom_bar.dart';
 
 import '../helpers/sfpro_font_fixtures.dart';
 
-// Home's bottom bar is the Listening page's Ask Omi pill at full width (SCA-4440): the same height,
+// Home's bottom bar is the Listening page's Ask 小蜗 pill at full width (SCA-4440): the same height,
 // glass and resting line in both designs. Laid out the way HomePage lays it out, over an iPhone
 // home indicator. The layout check runs everywhere; with
 // --dart-define=HOME_ASK_OMI_RENDER_OUTPUT=<dir> the PNGs used as PR evidence are written there.
@@ -111,7 +111,7 @@ void main() {
       expect(_size.height - bar.bottom, detailFloatingBarBottom(_inset));
       expect(bar.left, 16);
       expect(bar.right, _size.width - 16);
-      expect(find.text('Ask Omi'), findsOneWidget);
+      expect(find.text('Ask 小蜗'), findsOneWidget);
       expect(find.byType(FooterGlassSurface), findsOneWidget);
 
       if (_output.isNotEmpty && file != null) {

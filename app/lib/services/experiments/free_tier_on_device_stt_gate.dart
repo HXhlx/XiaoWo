@@ -4,7 +4,7 @@ import 'package:omi/utils/analytics/analytics_manager.dart';
 
 /// Operational kill switch for live on-device transcription past the cloud cap (S17).
 /// A missing flag, or a read that errors or times out, keeps it on (ops_kill, owner
-/// free-tier-on-device); true returns new sockets to today's Omi socket, where the server holds
+/// free-tier-on-device); true returns new sockets to today's 小蜗 socket, where the server holds
 /// the audio at the cap. A failed refresh keeps the last answer this app saw, so a kill that
 /// reached the phone stays in force while it is offline.
 ///

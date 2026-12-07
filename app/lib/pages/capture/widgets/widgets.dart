@@ -58,7 +58,7 @@ class SpeechProfileCardWidget extends StatelessWidget {
   }
 }
 
-/// A Home prompt row (Teach Omi your voice, Update firmware): the Home row shape with the prompt's
+/// A Home prompt row (Teach 小蜗 your voice, Update firmware): the Home row shape with the prompt's
 /// icon in the tile, its label, and a chevron; a dot marks a setup step still to do.
 class _CardRow extends StatelessWidget {
   const _CardRow({required this.icon, required this.label, required this.onTap, this.badge = false});

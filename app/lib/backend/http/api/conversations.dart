@@ -368,8 +368,8 @@ Duration reprocessRetryDelay(http.Response response, DateTime Function() now) {
   return delay;
 }
 
-/// The reprocess query: `app_id` for a template, `source=omi` for Omi's own notes ([forceOmi]),
-/// nothing for the legacy "regenerate" (Omi notes plus the user's server preferred template).
+/// The reprocess query: `app_id` for a template, `source=omi` for 小蜗's own notes ([forceOmi]),
+/// nothing for the legacy "regenerate" (小蜗 notes plus the user's server preferred template).
 /// A backend that predates `source` ignores the unknown parameter.
 @visibleForTesting
 String reprocessQuery({String? appId, bool forceOmi = false}) {
@@ -1150,7 +1150,7 @@ class SyncUploadHttpException implements Exception {
 /// Server-provided classification for a sync upload HTTP 429.
 ///
 /// Fair use is deliberately opt-in: an unknown, proxy-generated, or platform
-/// 429 is an edge throttle unless the response carries Omi's explicit capacity reason.
+/// 429 is an edge throttle unless the response carries 小蜗's explicit capacity reason.
 enum SyncRateLimitKind { fairUse, backendCapacity, edgeThrottle }
 
 @visibleForTesting
@@ -2019,7 +2019,7 @@ Future<MergeConversationsResponse?> mergeConversations(List<String> conversation
   }
 }
 
-/// Creates the "Get Started with Omi" conversation that opens the `pocket` onboarding's Home.
+/// Creates the "Get Started with 小蜗" conversation that opens the `pocket` onboarding's Home.
 /// Idempotent on the server; false on any failure (Home then simply starts empty).
 Future<bool> seedOnboardingConversation() async {
   var response = await makeApiCall(

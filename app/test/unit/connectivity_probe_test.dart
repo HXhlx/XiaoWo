@@ -25,7 +25,7 @@ CaptureEnvironment captureEnvironment(bool connected) => CaptureEnvironment(
     );
 
 void main() {
-  test('production probes only Cloudflare and Apple connectivity hosts, never Omi', () {
+  test('production probes only Cloudflare and Apple connectivity hosts, never 小蜗', () {
     final options = connectivityProbeOptions(
       physicalQualification: false,
       profile: AppEnvironmentProfile.production,

@@ -1292,7 +1292,7 @@ void main() {
             schemaJson: SttResponseSchema.openAI.toJson())
         .toJson(),
   ]) {
-    test('valid complete Omi STT schema $config permits cloud recovery', () async {
+    test('valid complete 小蜗 STT schema $config permits cloud recovery', () async {
       await json('wals.json', {
         'wals': [row('existing.bin')]
       });

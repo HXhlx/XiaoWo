@@ -63,7 +63,7 @@ provider's scan: keeping that dependency would strand overflow once Home becomes
    delete: `LocalWalSyncImpl.discardRecording` (`wal_discard.dart`) drops the live tail and the
    WALs of that one recording session, never another recording's. A WAL of it that is uploading
    is not interrupted; it is never picked for upload again and is deleted once that upload settles.
-   With PostHog `custody_durable_audio_release` explicitly true, the phone releases an Omi
+   With PostHog `custody_durable_audio_release` explicitly true, the phone releases a 小蜗
    safety WAL into synced retention after writer-proved original and manifest receipts cover
    every source ordinal and the independent per-frame digest audit matches the local bytes.
    `audio_custody` supplies independent proof. A `capture_committed` range contributes only
@@ -292,7 +292,7 @@ locally. A storage integrity refusal keeps the file eligible for daily retry. A 
 job is processing. Unresolved coverage waits stay out of both individual
 and bulk lookback retirement, including when Release disables new grants.
 
-HTTP 400/413 is feedback for Omi, not a per-recording user repair. The ledger
+HTTP 400/413 is feedback for 小蜗, not a per-recording user repair. The ledger
 stores only a closed reason token, HTTP status, first refusal time and last
 attempt time. Daily attempts stop seven days after the first refusal, except
 `invalid_capture_time`: that reason retries daily during the first week, then
@@ -489,7 +489,7 @@ on-device choice), malformed/unknown STT settings, keep-everything-on-device, sa
 on-device overflow or the selected local capture route all preserve the hold.
 The raw Custom STT document must match the current serialized schema, including
 nullable text, port, transport, string maps and response schema fields. Unknown
-keys, wrong types or invalid structured values hold even when provider is Omi
+keys, wrong types or invalid structured values hold even when provider is 小蜗
 and send-raw is true; no coercing parser can silently manufacture cloud consent.
 Preferences, memory policy and the kill switch are checked again after budget I/O at admission.
 The ruling is recorded in the lane evidence `ruling-2026-11-17-orphans.md`. The hold also overrides the daily

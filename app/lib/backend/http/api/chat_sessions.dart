@@ -61,7 +61,7 @@ class ChatSessionsApi {
     return ApiSuccess(rows, rejectedRows: rejectedRows, truncated: truncated);
   }
 
-  /// The backend orders default Omi sessions newest first. App conversations stay separate.
+  /// The backend orders default 小蜗 sessions newest first. App conversations stay separate.
   Future<ApiResult<List<ChatSessionSummary>>> list({int offset = 0, int limit = 50}) =>
       _rows('v2/chat-sessions', {'offset': '$offset', 'limit': '$limit'}, ChatSessionSummary.fromJson);
 

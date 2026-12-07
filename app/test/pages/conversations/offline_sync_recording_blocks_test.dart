@@ -276,7 +276,7 @@ void main() {
       // The copy names no day count: the server lookback is 60 days in production, 30 on dev.
       expect(
           find.text(
-              "This recording is older than Omi's sync window, so Omi can't transcribe it. Download the audio to keep it, then delete it here."),
+              "This recording is older than 小蜗's sync window, so 小蜗 can't transcribe it. Download the audio to keep it, then delete it here."),
           findsOneWidget);
       for (final locale in AppLocalizations.supportedLocales) {
         expect(lookupAppLocalizations(locale).syncTooOldExplanation, isNot(matches(RegExp(r'\d'))), reason: '$locale');
@@ -332,7 +332,7 @@ void main() {
   testWidgets('one continuous recording is one row with one Delete, not one per file', (tester) async {
     await _pump(tester, _tooOldAfternoon());
 
-    expect(find.text("Too old to sync — Omi can't accept it"), findsOneWidget);
+    expect(find.text("Too old to sync — 小蜗 can't accept it"), findsOneWidget);
     expect(find.text('Delete'), findsOneWidget);
     expect(find.textContaining('30m'), findsOneWidget, reason: 'ten 3 min files read as one 30 min recording');
   });
@@ -481,7 +481,7 @@ void main() {
       expect(find.text('Delete Everywhere?'), findsOneWidget);
       expect(
           find.text("This recording is uploaded but not transcribed yet. Deleting it also permanently erases the copy "
-              "on Omi's servers, so it will never be transcribed. This can't be undone."),
+              "on 小蜗's servers, so it will never be transcribed. This can't be undone."),
           findsOneWidget);
       if (render) await _frame(tester, '003-mobile-ios-delete-everywhere-confirm');
       await tester.tap(find.text('Delete').last);
@@ -561,7 +561,7 @@ void main() {
     tearDown(() => ServerCancelPause.instance.reset());
     final en = lookupAppLocalizations(const Locale('en'));
     const uploadedCopy =
-        "This recording is already uploaded and Omi is processing it. Deleting it here removes the phone's copy. If processing fails, Omi can't retry from this phone.";
+        "This recording is already uploaded and 小蜗 is processing it. Deleting it here removes the phone's copy. If processing fails, 小蜗 can't retry from this phone.";
 
     Wal phoneWal(int ageMinutes, WalStatus status) => Wal(
           timerStart: DateTime.now().subtract(Duration(minutes: ageMinutes)).millisecondsSinceEpoch ~/ 1000,

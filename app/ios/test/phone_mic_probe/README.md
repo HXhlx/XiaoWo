@@ -1,6 +1,6 @@
 # Physical microphone and wearable traces → offline replay
 
-Build a small, separately signed **Omi Mic Probe** app from the current
+Build a small, separately signed **小蜗 Mic Probe** app from the current
 production `PhoneMicController`, engine, converter, permission gate, session
 configurator, and interruption monitor. It runs optimized native code without
 a debugger or Flutter. The replacement sink counts and immediately discards
@@ -143,7 +143,7 @@ Offline analyzer/discovery mutation tests live next to the probe sources under
 
 After the session, stop the probe. Its recordings contain only metadata;
 remove the separately named app when the user is done with further runs.
-Never uninstall/reset the user's Omi app as part of probe cleanup.
+Never uninstall/reset the user's 小蜗 app as part of probe cleanup.
 
 ## Additional acoustic and wearable checks
 
@@ -156,7 +156,7 @@ or acoustic quality. Old traces lacking these measurements remain unqualified
 for this check.
 
 The **Start wearable reconnect test** button runs a separate CoreBluetooth
-radio observer. Select only your own Omi from the discovered candidates. Its
+radio observer. Select only your own 小蜗 from the discovered candidates. Its
 service/characteristic UUIDs are extracted from the production Dart device
 constants during build. It subscribes to the audio characteristic, counts and
 discards notifications, and records callback order and connection generations.
@@ -169,7 +169,7 @@ then on. Wait for packets to resume and stop the test. The probe requests a
 new connection after an unexpected disconnect, rediscovers the audio service,
 and resubscribes. Its own connection is canceled when the test ends. The run
 automatically ends after 90 seconds, including discovery. Disconnecting a
-wearable can also interrupt its connection to the user's ordinary Omi app;
+wearable can also interrupt its connection to the user's ordinary 小蜗 app;
 do this only in an explicitly authorized active test session.
 
 Collect `Documents/wearable-<uuid>.json` using the same scoped copy command.
@@ -236,7 +236,7 @@ is selecting the user's own device.
 
 A compact operator session can handle any OS actions automation cannot perform:
 
-1. Disable Microphone and Bluetooth for **Omi Mic Probe** in its Settings page.
+1. Disable Microphone and Bluetooth for **小蜗 Mic Probe** in its Settings page.
    Run the mic attempt, then a 15-second wearable attempt. Save both completed
    denied receipts before changing permissions. Mic denial completes after its
    two-second quiet observation; BLE denial records authorization `denied`.

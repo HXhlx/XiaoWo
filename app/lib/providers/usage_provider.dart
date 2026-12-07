@@ -651,7 +651,7 @@ class UsageProvider with ChangeNotifier {
   /// Wipes user-scoped state on logout so the next account doesn't inherit
   /// the previous account's subscription/usage (e.g. a stale Pro badge).
   void clearUserData() {
-    // The phone choice belongs to the account that made it; the next account starts on Omi.
+    // The phone choice belongs to the account that made it; the next account starts on 小蜗.
     unawaited(PhoneTranscriptionChoice.release(SharedPreferencesUtil()));
     SharedPreferencesUtil().phoneModelOnWifiPending = '';
     unawaited(_wifiWait?.cancel());
@@ -864,8 +864,8 @@ class UsageProvider with ChangeNotifier {
 
   /// The free plan's phone choice ([PhoneTranscriptionChoice]: the cap switch, the at-cap sheet,
   /// Settings, or the paywall's "switch to free") is permanent: the monthly reset keeps it, and the
-  /// reader switches back in Settings. Only a paid plan releases it, so capture returns to Omi (and
-  /// audio reaches Omi again, e.g. for audio-bytes webhooks) without the reader asking.
+  /// reader switches back in Settings. Only a paid plan releases it, so capture returns to 小蜗 (and
+  /// audio reaches 小蜗 again, e.g. for audio-bytes webhooks) without the reader asking.
   Future<void> _releasePaywallOnDevicePin() async {
     final prefs = SharedPreferencesUtil();
     // A paid plan that is itself out of cloud minutes (a finite plan at its cap) stays on the phone.

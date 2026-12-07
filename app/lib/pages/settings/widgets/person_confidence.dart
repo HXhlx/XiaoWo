@@ -51,7 +51,7 @@ class VoiceMatchMeter extends StatelessWidget {
       OmiLevelMeter(level: level, semanticsLabel: context.l10n.voiceMatchMeterLabel(voiceMatchLabel(context, level)));
 }
 
-/// One line under a person's name: why Omi believes it knows this voice, then what it knows of it.
+/// One line under a person's name: why 小蜗 believes it knows this voice, then what it knows of it.
 String personReasonLine(BuildContext context, Person person) {
   final l10n = context.l10n;
   if (person.confidence == 'unknown') return l10n.unknown;

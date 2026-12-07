@@ -7,7 +7,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/sync/audio_pipeline_status.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// The device page's numbers: battery, how much Omi heard today, and audio still on the device —
+/// The device page's numbers: battery, how much 小蜗 heard today, and audio still on the device —
 /// or, while audio is moving from the pendant to this phone, how much is still catching up. Upload
 /// trouble reads as its own plain status, never as catching up (ruling David 2026-11-29). A dash
 /// marks a value that has yet to be confirmed.

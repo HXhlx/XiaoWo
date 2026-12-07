@@ -40,7 +40,7 @@ class _FakeCapture implements ActivationCapture {
   Future<void> cancel() async => cancelled = true;
 }
 
-/// Omi never finishes its notes (a slow network or a slow server).
+/// 小蜗 never finishes its notes (a slow network or a slow server).
 class _SlowCapture extends _FakeCapture {
   _SlowCapture() : super(const ActivationResult(transcript: ''));
 
@@ -123,14 +123,14 @@ void main() {
     final paywall = Completer<void>();
     final run = await pump(tester, paywall: paywall);
 
-    expect(find.text("Let's see Omi at work."), findsNothing, reason: 'words appear one by one');
+    expect(find.text("Let's see 小蜗 at work."), findsNothing, reason: 'words appear one by one');
     await tester.pump(const Duration(seconds: 4)); // Moves on by itself, straight to the dictation.
 
-    // Dictation: the check stays off until Omi has heard something.
-    expect(find.text('Tell Omi about your day'), findsOneWidget);
+    // Dictation: the check stays off until 小蜗 has heard something.
+    expect(find.text('Tell 小蜗 about your day'), findsOneWidget);
     await tester.tap(find.byKey(const Key('activation_dictation_done')));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Tell Omi about your day'), findsOneWidget, reason: 'nothing heard yet');
+    expect(find.text('Tell 小蜗 about your day'), findsOneWidget, reason: 'nothing heard yet');
     run.capture.live.value = 'Remind me to send the deck';
     await tester.pump();
     await tapKey(tester, 'activation_dictation_done');
@@ -140,7 +140,7 @@ void main() {
     expect(find.text('Just now'), findsOneWidget);
     await tapKey(tester, 'activation_continue_summary');
 
-    expect(find.text('Omi caught your to-dos'), findsOneWidget);
+    expect(find.text('小蜗 caught your to-dos'), findsOneWidget);
     expect(find.text('Grab milk on the way home'), findsOneWidget);
     expect(find.text('Saved to your tasks'), findsOneWidget);
     await tapKey(tester, 'activation_continue_tasks');
@@ -150,10 +150,10 @@ void main() {
     expect(run.events, isEmpty);
     await tapKey(tester, 'activation_continue_congrats');
     await tester.pump(const Duration(seconds: 2)); // The pop-up waits for the stars.
-    expect(find.text('Enjoying Omi so far?'), findsOneWidget);
+    expect(find.text('Enjoying 小蜗 so far?'), findsOneWidget);
     expect(run.events, ['review'], reason: 'the App Store pop-up opens by itself');
     // The stars sit right under the title, above where the pop-up opens.
-    final titleBottom = tester.getBottomLeft(find.text('Enjoying Omi so far?')).dy;
+    final titleBottom = tester.getBottomLeft(find.text('Enjoying 小蜗 so far?')).dy;
     final starsTop = tester.getTopLeft(find.byIcon(Icons.star_rounded).first).dy;
     expect(starsTop - titleBottom, lessThan(40));
 
@@ -178,7 +178,7 @@ void main() {
     await tapKey(tester, 'activation_continue_congrats');
 
     // A tap before the pop-up has been asked for stays on the rating screen.
-    await tester.tapAt(tester.getCenter(find.text('Enjoying Omi so far?')));
+    await tester.tapAt(tester.getCenter(find.text('Enjoying 小蜗 so far?')));
     await tester.pump();
     expect(run.events, isEmpty);
 
@@ -190,14 +190,14 @@ void main() {
     expect(run.events, ['review', 'paywall', 'finished']);
   });
 
-  testWidgets('Omi owners go straight to the intro (how to wear it is the button tutorial before it)', (tester) async {
+  testWidgets('小蜗 owners go straight to the intro (how to wear it is the button tutorial before it)', (tester) async {
     await pump(tester, hasDevice: true);
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Wear your Omi'), findsNothing);
+    expect(find.text('Wear your 小蜗'), findsNothing);
     await tester.pump(const Duration(seconds: 5));
   });
 
-  testWidgets('when the Omi is not streaming, the microphone is asked for before the dictation', (tester) async {
+  testWidgets('when the 小蜗 is not streaming, the microphone is asked for before the dictation', (tester) async {
     var asked = false;
     await pump(
       tester,
@@ -207,19 +207,19 @@ void main() {
     );
     await tester.pump(const Duration(seconds: 4));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text("Your Omi isn't sending audio yet. Use your phone for now."), findsOneWidget);
+    expect(find.text("Your 小蜗 isn't sending audio yet. Use your phone for now."), findsOneWidget);
     await tapKey(tester, 'activation_continue_microphone');
     expect(asked, isTrue);
-    expect(find.text('Tell Omi about your day'), findsOneWidget, reason: 'listening again, through the phone');
+    expect(find.text('Tell 小蜗 about your day'), findsOneWidget, reason: 'listening again, through the phone');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 13));
   });
 
-  testWidgets('after a quiet stretch the dictation says it cannot hear the Omi', (tester) async {
+  testWidgets('after a quiet stretch the dictation says it cannot hear the 小蜗', (tester) async {
     await pump(tester, hasDevice: true, capture: () => _FakeCapture(notes, device: true));
     await tester.pump(const Duration(seconds: 4));
     await tester.pump(const Duration(seconds: 13));
-    expect(find.text("Can't hear your Omi. Make sure it's on and close by."), findsOneWidget);
+    expect(find.text("Can't hear your 小蜗. Make sure it's on and close by."), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
   });
@@ -235,7 +235,7 @@ void main() {
     await tester.pump(const Duration(seconds: 3)); // Lets the celebration finish.
   });
 
-  testWidgets('when Omi could not make notes, the reader still sees their own words', (tester) async {
+  testWidgets('when 小蜗 could not make notes, the reader still sees their own words', (tester) async {
     final run = await pump(tester, result: const ActivationResult(transcript: 'Just testing this out'));
     await tester.pump(const Duration(seconds: 4));
     run.capture.live.value = 'Just testing this out';
@@ -263,7 +263,7 @@ void main() {
     expect(find.text("Here's what you said"), findsOneWidget);
     expect(find.text('Lunch with Sam today'), findsOneWidget);
     expect(find.textContaining('still writing'), findsNothing, reason: 'no apology line; the notes reach Home');
-    expect(find.text("Omi remembers so you don't have to"), findsOneWidget);
+    expect(find.text("小蜗 remembers so you don't have to"), findsOneWidget);
     await tapKey(tester, 'activation_continue_summary');
     expect(find.byKey(const Key('activation_continue_congrats')), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
@@ -311,7 +311,7 @@ void main() {
     expect(attempts, 2);
   });
 
-  testWidgets('Omi visibly hears the person: the voice ring and meter follow the level', (tester) async {
+  testWidgets('小蜗 visibly hears the person: the voice ring and meter follow the level', (tester) async {
     final run = await pump(tester);
     await tester.pump(const Duration(seconds: 4));
     await tester.pump();

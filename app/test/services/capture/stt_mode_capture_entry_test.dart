@@ -52,7 +52,7 @@ void main() {
     );
   }
 
-  test('entry: basic on_device + ready never opens a managed Omi socket', () async {
+  test('entry: basic on_device + ready never opens a managed 小蜗 socket', () async {
     SttModeResolver.instance = SttModeResolver(
       flagReader: () => true,
       allowanceReader: () =>
@@ -77,7 +77,7 @@ void main() {
   var prepared = 0;
   setUp(() => prepared = 0);
 
-  test('entry: not-ready basic keeps today\'s Omi socket (server holds the audio) and prepares the model', () async {
+  test('entry: not-ready basic keeps today\'s 小蜗 socket (server holds the audio) and prepares the model', () async {
     SttModeResolver.instance = SttModeResolver(
       flagReader: () => true,
       allowanceReader: () => const TranscriptionAllowanceSnapshot(mode: 'on_device', reason: 'subscription_inactive'),
@@ -90,11 +90,11 @@ void main() {
     await start(capture);
 
     expect(capture.openCalls, 1);
-    expect(capture.lastConfig, isNull, reason: 'not ready falls back to the Omi default socket, as with the flag off');
+    expect(capture.lastConfig, isNull, reason: 'not ready falls back to the 小蜗 default socket, as with the flag off');
     expect(prepared, 1);
   });
 
-  test('entry: unsupported codec + on_device keeps today\'s Omi socket', () async {
+  test('entry: unsupported codec + on_device keeps today\'s 小蜗 socket', () async {
     SttModeResolver.instance = SttModeResolver(
       flagReader: () => true,
       allowanceReader: () =>
@@ -122,6 +122,6 @@ void main() {
     await start(capture);
 
     expect(capture.openCalls, 1);
-    expect(capture.lastConfig, isNull, reason: 'flag off keeps the Omi default socket');
+    expect(capture.lastConfig, isNull, reason: 'flag off keeps the 小蜗 default socket');
   });
 }

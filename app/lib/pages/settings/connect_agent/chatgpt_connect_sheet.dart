@@ -7,7 +7,7 @@ import 'package:omi/services/agent_connect/agent_connections.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// The one-tap ChatGPT path: opens Omi's approved listing in the ChatGPT app (or the browser). The
+/// The one-tap ChatGPT path: opens 小蜗's approved listing in the ChatGPT app (or the browser). The
 /// person approves there; the caller reloads its state when the app comes back to the foreground.
 ///
 /// When ChatGPT already holds a grant that is missing access ([AgentConnections.chatGptNeedsReconnect]),

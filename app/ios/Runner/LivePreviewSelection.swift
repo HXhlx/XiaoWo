@@ -1,7 +1,7 @@
 import Foundation
 
 /// Engine order for the on-device live preview (display only; never the record):
-/// SpeechAnalyzer/SpeechTranscriber (iOS 26+) → on-device SFSpeech → Omi's own
+/// SpeechAnalyzer/SpeechTranscriber (iOS 26+) → on-device SFSpeech → 小蜗's own
 /// model (not built for streaming in this release) → none. There is never a
 /// cloud fallback. Pure policy, so it is testable without Speech or Flutter.
 enum LivePreviewTier: Equatable {
@@ -26,7 +26,7 @@ enum LivePreviewSelection {
 
     /// `analyzer` is `.unavailable("os_too_old")` below iOS 26. The reported
     /// reason for "none" is the preferred OS engine's refusal: the analyzer's
-    /// when this OS has it, otherwise SFSpeech's. Omi's model is never selected
+    /// when this OS has it, otherwise SFSpeech's. 小蜗's model is never selected
     /// in this release (`bundled_not_built`); its presence is reported separately.
     static func choose(analyzer: LivePreviewTier, sfSpeech: LivePreviewTier, bundledInstalled: Bool) -> LivePreviewChoice {
         if analyzer == .ready {

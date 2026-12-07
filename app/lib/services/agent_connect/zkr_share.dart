@@ -1,4 +1,4 @@
-// Phone side of the ZK Relay (zkr) v1 hand-off: encrypt a freshly created Omi key on the device and
+// Phone side of the ZK Relay (zkr) v1 hand-off: encrypt a freshly created 小蜗 key on the device and
 // turn it into a one-time agent link, so the copy-paste prompt carries a capability URL instead of
 // the raw secret. Mirrors web/app/src/lib/zkr.ts byte for byte.
 //

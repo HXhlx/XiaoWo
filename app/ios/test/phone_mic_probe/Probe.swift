@@ -53,8 +53,8 @@ final class ProbeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        let title = UILabel(); title.text = "Omi Wearable Probe"; title.font = .preferredFont(forTextStyle: .largeTitle)
-        status.text = "Tests reconnect and audio packet delivery from your Omi wearable."
+        let title = UILabel(); title.text = "小蜗 Wearable Probe"; title.font = .preferredFont(forTextStyle: .largeTitle)
+        status.text = "Tests reconnect and audio packet delivery from your 小蜗 wearable."
         status.numberOfLines = 0; status.font = .preferredFont(forTextStyle: .body)
         let wearable = UIButton(type: .system); wearable.setTitle("Start wearable reconnect test", for: .normal)
         wearable.addTarget(self, action: #selector(startWearable), for: .touchUpInside)

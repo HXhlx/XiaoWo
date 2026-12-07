@@ -130,12 +130,12 @@ Future<BtDevice> _connectWearable(String boot) async {
         {'peripheral_id': candidate.id, 'name': candidate.name, 'rssi': candidate.rssi}
     ],
   });
-  if (candidates.length != 1) throw StateError('Wearable scan must contain exactly one Omi.');
+  if (candidates.length != 1) throw StateError('Wearable scan must contain exactly one 小蜗.');
   final selectedId = _wearable.isNotEmpty
       ? _wearable
       : await _waitWearableSelection(scanId, candidates.map((candidate) => candidate.id).toList());
   final selected = candidates.single;
-  if (selected.id != selectedId) throw StateError('Selected wearable is not the current sole Omi.');
+  if (selected.id != selectedId) throw StateError('Selected wearable is not the current sole 小蜗.');
   final connection = await service.ensureConnection(selected.id, force: true);
   if (connection == null || connection.status != DeviceConnectionState.connected || !await connection.isConnected()) {
     throw StateError('Production wearable connection did not become ready.');

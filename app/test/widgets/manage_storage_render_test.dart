@@ -152,7 +152,7 @@ void main() {
       expect(find.text('440h'), findsOneWidget);
       expect(find.text('Delete from this phone'), findsOneWidget);
       expect(find.text('71h'), findsOneWidget);
-      expect(find.text('Delete from your Omi'), findsOneWidget);
+      expect(find.text('Delete from your 小蜗'), findsOneWidget);
       expect(find.text('11h'), findsOneWidget);
       await writeFrame(tester, slug);
       debugDefaultTargetPlatformOverride = null;

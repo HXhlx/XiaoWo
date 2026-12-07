@@ -108,13 +108,13 @@ class TranscriptSegmentSocketService implements IPureSocketListener {
   SocketServiceState get state =>
       _socket.status == PureSocketStatus.connected ? SocketServiceState.connected : SocketServiceState.disconnected;
 
-  /// False while a custom-STT composite that forwards raw audio to Omi runs
-  /// without its Omi connection (see
+  /// False while a custom-STT composite that forwards raw audio to 小蜗 runs
+  /// without its 小蜗 connection (see
   /// [CompositeTranscriptionSocket.keepPrimaryWhenSecondaryFails]). Audio sent
-  /// in that state never reached Omi, so it must not be marked as synced.
+  /// in that state never reached 小蜗, so it must not be marked as synced.
   ///
   /// When raw-audio forwarding is off the user has opted out of sending audio
-  /// to Omi, so frames keep being marked synced as before; leaving them
+  /// to 小蜗, so frames keep being marked synced as before; leaving them
   /// unsynced would queue them for a later upload the user did not consent to.
   bool get deliversToOmi {
     final socket = _socket;
@@ -572,7 +572,7 @@ class TranscriptSocketServiceFactory {
     return !config.sendRawAudioToOmi;
   }
 
-  /// Create default Omi transcription service
+  /// Create default 小蜗 transcription service
   static TranscriptSegmentSocketService createDefault(
     int sampleRate,
     BleAudioCodec codec,
@@ -617,7 +617,7 @@ class TranscriptSocketServiceFactory {
   /// custom-STT mode (routers/listen/receiver.py) and feeds them to the
   /// OnboardingHandler exactly like server-side STT output. Raw audio follows
   /// the same forwarding setting as the conversation composite (a local-only
-  /// config keeps raw audio off the Omi socket; suggested transcripts still
+  /// config keeps raw audio off the 小蜗 socket; suggested transcripts still
   /// reach the backend and keep its session clock alive); the voice print
   /// itself is computed from the WAV the client uploads at finalize(), never
   /// from the transcript, so a locally transcribed session yields the same
@@ -693,7 +693,7 @@ class TranscriptSocketServiceFactory {
         ? _createStreamingSocket(sampleRate, codec, config)
         : _createPollingSocket(sampleRate, codec, config);
 
-    // Wrap with composite service (primary STT + Omi backend)
+    // Wrap with composite service (primary STT + 小蜗 backend)
     return _createCompositeService(
       sampleRate,
       codec,
@@ -709,7 +709,7 @@ class TranscriptSocketServiceFactory {
   }
 
   /// S19: synthesized freemium local mode is unnamed. User Custom STT keeps
-  /// today's speech-profile request on the Omi secondary socket.
+  /// today's speech-profile request on the 小蜗 secondary socket.
   static bool includeSpeechProfileForCustomSecondary(String? sttConfigId) {
     return sttConfigId != 'freemium:on-device';
   }
@@ -832,7 +832,7 @@ class TranscriptSocketServiceFactory {
     return uri.replace(queryParameters: {...uri.queryParameters, ...params}).toString();
   }
 
-  /// Create composite service: primary STT socket + Omi backend for conversation processing
+  /// Create composite service: primary STT socket + 小蜗 backend for conversation processing
   static TranscriptSegmentSocketService _createCompositeService(
     int sampleRate,
     BleAudioCodec codec,
@@ -859,7 +859,7 @@ class TranscriptSocketServiceFactory {
       secondarySocket: secondaryService.socket,
       sttProvider: sttProvider,
       forwardRawAudioToSecondary: forwardRawAudioToSecondary,
-      // Live custom STT keeps running through Omi socket outages; the capture
+      // Live custom STT keeps running through 小蜗 socket outages; the capture
       // controller keeps WAL frames unsynced while degraded (deliversToOmi).
       keepPrimaryWhenSecondaryFails: true,
     );

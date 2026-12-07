@@ -1,15 +1,15 @@
 # Operator-authorized iPhone permission automation
 
-This XCUITest runner changes Omi Mic Probe's Microphone and Bluetooth
+This XCUITest runner changes 小蜗 Mic Probe's Microphone and Bluetooth
 switches. It opens that probe's own Settings URL, locates the named controls,
 taps their trailing toggles, and waits for the requested value. A centre tap
 hits the label area on iOS 27 and leaves the value unchanged; the assertion
-must fail in that case. It never changes the user's ordinary Omi permissions.
+must fail in that case. It never changes the user's ordinary 小蜗 permissions.
 
 Use only during an active, explicitly authorized physical-phone session.
 An unlocked paired phone and development signing are required. Never add a
 personal phone to the unattended dedicated-device registry for this purpose.
-The XCTest host is another separate diagnostic app, not the Omi product.
+The XCTest host is another separate diagnostic app, not the 小蜗 product.
 
 Generate outside Git (requires XcodeGen):
 

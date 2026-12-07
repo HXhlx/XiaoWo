@@ -75,7 +75,7 @@ class AuditSearchSource extends GlobalSearchSource {
   @override
   Future<List<ServerConversation>> conversationsIn({String? folderId, bool starred = false}) async => [
         _conversation('w1', 'Rewrite, equity, and product polish', '🧭', _now.subtract(const Duration(hours: 3))),
-        _conversation('w2', 'Omi reliability talk on stage', '🎤', _now.subtract(const Duration(days: 1))),
+        _conversation('w2', '小蜗 reliability talk on stage', '🎤', _now.subtract(const Duration(days: 1))),
         _conversation('w3', 'Design review with Alex', '🎨', _now.subtract(const Duration(days: 2))),
         _conversation('w4', 'Hiring loop debrief', '🤝', _now.subtract(const Duration(days: 3))),
       ];
@@ -86,7 +86,7 @@ class AuditSearchSource extends GlobalSearchSource {
           id: 'r1',
           date: '2026-09-28',
           createdAt: DateTime.utc(2026, 9, 28, 22),
-          headline: 'Omi reliability talk on stage',
+          headline: '小蜗 reliability talk on stage',
           overview: 'Pendant Bluetooth drops during demos',
           dayEmoji: '🎤',
           stats: DayStats(totalConversations: 6, actionItemsCount: 2),

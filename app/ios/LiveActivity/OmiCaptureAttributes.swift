@@ -38,7 +38,7 @@ enum OmiCaptureActionDispatcher {
     static var handler: Handler?
 
     static func perform(recordingId: String, revision: Int, action: String) async throws {
-        // A cold intent launches Omi in the background, and Flutter registers its ready
+        // A cold intent launches 小蜗 in the background, and Flutter registers its ready
         // handler only once the engine is up, which can take seconds on older iPhones.
         let deadline = Date().addingTimeInterval(10)
         while Date() < deadline {
@@ -54,5 +54,5 @@ enum OmiCaptureActionDispatcher {
 
 enum CaptureActionError: LocalizedError {
     case unavailable
-    var errorDescription: String? { NSLocalizedString("Open Omi to control this recording", comment: "Live Activity action failure") }
+    var errorDescription: String? { NSLocalizedString("Open 小蜗 to control this recording", comment: "Live Activity action failure") }
 }

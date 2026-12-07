@@ -27,11 +27,11 @@ steps:
         min: 3
     evidence:
       - screenshot: step-S1.webp
-    note: "Bottom nav tabs: Home (house, idx 0), Action Items (list-check, idx 1), Memories (brain, idx 2), Apps (puzzle-piece, idx 3). Action Items tab center ADB coordinates: (339, 2232). Top bar shows: Omi icon (top-left), upload/export icon, check icon, settings icon (top-right)."
+    note: "Bottom nav tabs: Home (house, idx 0), Action Items (list-check, idx 1), Memories (brain, idx 2), Apps (puzzle-piece, idx 3). Action Items tab center ADB coordinates: (339, 2232). Top bar shows: 小蜗 icon (top-left), upload/export icon, check icon, settings icon (top-right)."
 
   - id: S2
     name: Verify Action Items page — Overdue section collapsed
-    do: "Verify the Action Items page shows: Omi icon (top-left), 3 top-right icons (upload, checkmark, settings), 'Overdue' section header with count badge (collapsed by default, showing expand_more chevron), '+' FAB button at bottom-right."
+    do: "Verify the Action Items page shows: 小蜗 icon (top-left), 3 top-right icons (upload, checkmark, settings), 'Overdue' section header with count badge (collapsed by default, showing expand_more chevron), '+' FAB button at bottom-right."
     verify: true
     expect:
       - kind: text_visible

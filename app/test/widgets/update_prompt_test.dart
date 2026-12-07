@@ -1,4 +1,4 @@
-/// The update prompt (#20039): an Omi sheet in Omi's own words in every locale, instead of the
+/// The update prompt (#20039): a 小蜗 sheet in 小蜗's own words in every locale, instead of the
 /// `upgrader` package's ("…is now available-you have…"), with the app icon, a short What's New from
 /// the store notes, then Update and Not Now. A required update has no Not Now and no handle, and
 /// nothing dismisses it.
@@ -33,12 +33,12 @@ void main() {
     await tapTrigger(tester);
   }
 
-  testWidgets('an update is a sheet in Omi\'s words: Update over Not Now', (tester) async {
+  testWidgets('an update is a sheet in 小蜗\'s words: Update over Not Now', (tester) async {
     await show(tester);
     expect(sheet, findsOneWidget);
     expect(tester.widget<BottomSheet>(sheet).showDragHandle, isTrue);
     expect(find.text('Update available'), findsOneWidget);
-    expect(find.text('A new version of Omi is ready, with fixes and improvements.'), findsOneWidget);
+    expect(find.text('A new version of 小蜗 is ready, with fixes and improvements.'), findsOneWidget);
     expect(find.textContaining('available-you'), findsNothing);
     expect(find.textContaining('Version'), findsNothing, reason: 'no version numbers');
     expect(tester.widget<OmiButton>(update).variant, OmiButtonVariant.primary);
@@ -71,7 +71,7 @@ void main() {
     await show(tester, required: true);
     expect(find.text('Update required'), findsOneWidget);
     expect(
-        find.text('This version of Omi is no longer supported. Update to keep recording and syncing.'), findsOneWidget);
+        find.text('This version of 小蜗 is no longer supported. Update to keep recording and syncing.'), findsOneWidget);
     expect(later, findsNothing);
     expect(tester.widget<BottomSheet>(sheet).showDragHandle, isFalse);
 

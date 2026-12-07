@@ -22,7 +22,7 @@ final homeScenarios = <AuditScenario>[
         'created_at': '2026-09-01T00:00:00Z',
         'active': true,
         'content': {
-          'title': 'Meet Omi Memories',
+          'title': 'Meet 小蜗 Memories',
           'body': 'Everything you said, remembered.',
           'cta': {'text': 'See My Memories', 'action': 'navigate:/memories'},
         },
@@ -35,18 +35,18 @@ final homeScenarios = <AuditScenario>[
     id: 'home-startup-failure',
     title: 'Start-up failure screen',
     page: 'lib/startup_failure_app.dart (StartupFailureApp)',
-    state: 'Start-up threw "Could not reach the Omi backend"; a retry callback is available',
+    state: 'Start-up threw "Could not reach the 小蜗 backend"; a retry callback is available',
     run: (a) async {
       // StartupFailureApp is its own MaterialApp; it nests under the harness app unchanged.
       await a.pump(
-        StartupFailureApp(error: Exception('Could not reach the Omi backend'), onRetry: () async {}),
+        StartupFailureApp(error: Exception('Could not reach the 小蜗 backend'), onRetry: () async {}),
         scaffold: false,
       );
       await a.shot('The start-up failure screen with Try Again and Contact Support');
       // The raw error stays behind Details until support asks for it.
-      expect(find.textContaining('Could not reach the Omi backend', findRichText: true), findsNothing);
+      expect(find.textContaining('Could not reach the 小蜗 backend', findRichText: true), findsNothing);
       await a.tap(find.byKey(const Key('startup_failure_details')));
-      expect(find.text('Exception: Could not reach the Omi backend', findRichText: true), findsOneWidget);
+      expect(find.text('Exception: Could not reach the 小蜗 backend', findRichText: true), findsOneWidget);
       await a.shot('Open Details to show the raw error for support', step: 'details');
     },
   ),

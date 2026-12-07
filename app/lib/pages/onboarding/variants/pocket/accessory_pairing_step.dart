@@ -19,7 +19,7 @@ import 'package:omi/utils/platform/platform_manager.dart';
 import 'package:omi/services/services.dart';
 import 'package:omi/widgets/omi_pairing_help_sheet.dart';
 
-/// "Hold Omi close to your phone", then Apple's accessory sheet (iOS 18+, AccessorySetupKit). The
+/// "Hold 小蜗 close to your phone", then Apple's accessory sheet (iOS 18+, AccessorySetupKit). The
 /// device the person picks is connected by its identifier through the same path as a tap in the list
 /// ([OnboardingProvider.connectAuthorizedDevice]), so saving, settling and failures behave the same.
 ///
@@ -285,7 +285,7 @@ Future<void> releaseAccessory(BtDevice device) async {
   await AccessorySetup.instance.remove(device.id);
 }
 
-/// Remove From Omi on a listed device: gives up the app's access to it (Settings → the app →
+/// Remove From 小蜗 on a listed device: gives up the app's access to it (Settings → the app →
 /// Accessories) and, as Forget Device does, drops its saved entry and stops reconnecting to it, so an
 /// old pendant stays removed after a relaunch. False when iOS kept the accessory.
 Future<bool> removeAccessoryDevice(BtDevice device, {DeviceProvider? provider}) async {

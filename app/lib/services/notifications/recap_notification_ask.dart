@@ -1,6 +1,6 @@
 // When Home asks for notifications in context: the first open after a daily recap exists while
 // notifications are off, once per account on this install. It replaces the returning-user
-// permissions screen, which asked a reinstalling user up front before Omi had shown anything.
+// permissions screen, which asked a reinstalling user up front before 小蜗 had shown anything.
 
 import 'package:flutter/foundation.dart';
 

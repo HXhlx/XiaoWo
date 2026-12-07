@@ -33,7 +33,7 @@ enum OmiPermissionStatus {
       };
 }
 
-/// One permission as a pre-prompt: what it is, why Omi wants it, and one action that fits its state.
+/// One permission as a pre-prompt: what it is, why 小蜗 wants it, and one action that fits its state.
 ///
 /// * [OmiPermissionStatus.askable] → **Allow**, which runs [onAllow] (the caller fires the system
 ///   prompt there and then reports the new status).
@@ -69,7 +69,7 @@ class OmiPermissionRow extends StatelessWidget {
 
   final String title;
 
-  /// One sentence saying what Omi does with the permission.
+  /// One sentence saying what 小蜗 does with the permission.
   final String reason;
   final OmiPermissionStatus status;
 

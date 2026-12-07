@@ -95,14 +95,14 @@ void main() {
   });
 
   group('On the Way', () {
-    testWidgets('says audio is moving from the Omi while it transfers', (tester) async {
+    testWidgets('says audio is moving from the 小蜗 while it transfers', (tester) async {
       final sync = _Sync(
         [_onPendant(120, 70)],
         state: const SyncState(status: SyncStatus.syncing, phase: SyncPhase.downloadingFromDevice),
       );
       await tester.pumpWidget(_app(OnTheWayPage(multiFileSync: true, clock: () => _now), sync));
       await tester.pump();
-      expect(find.text('Moving audio from your Omi to this phone. Conversations fill in as it lands.'), findsOneWidget);
+      expect(find.text('Moving audio from your 小蜗 to this phone. Conversations fill in as it lands.'), findsOneWidget);
       expect(find.text('Uploads by itself. Conversations fill in as it lands.'), findsNothing);
     });
 
@@ -115,7 +115,7 @@ void main() {
       expect(find.descendant(of: row, matching: find.text("Uploads aren't going through")), findsOneWidget);
       expect(
         find.descendant(
-            of: row, matching: find.text('2 recordings are safe on this phone. Omi keeps trying on its own.')),
+            of: row, matching: find.text('2 recordings are safe on this phone. 小蜗 keeps trying on its own.')),
         findsOneWidget,
       );
       expect(find.textContaining('Catching up'), findsNothing);
@@ -129,7 +129,7 @@ void main() {
       );
       await tester.pumpWidget(_app(OnTheWayPage(multiFileSync: true, clock: () => _now), sync));
       await tester.pump();
-      expect(find.textContaining('Moving audio from your Omi'), findsOneWidget);
+      expect(find.textContaining('Moving audio from your 小蜗'), findsOneWidget);
       expect(find.byKey(const Key('on_the_way_not_uploading')), findsOneWidget);
     });
 
@@ -160,7 +160,7 @@ void main() {
       expect(find.descendant(of: row, matching: find.text("Uploads aren't going through")), findsOneWidget);
       expect(
         find.descendant(
-            of: row, matching: find.text('56 recordings are safe on this phone. Omi keeps trying on its own.')),
+            of: row, matching: find.text('56 recordings are safe on this phone. 小蜗 keeps trying on its own.')),
         findsOneWidget,
       );
     });

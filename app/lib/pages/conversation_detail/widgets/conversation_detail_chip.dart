@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:omi/ui/ui.dart';
 
-/// The conversation page's inks (Omi v8 `--i80`, `--i55`, `--i14`): words at 80 % of the primary
+/// The conversation page's inks (小蜗 v8 `--i80`, `--i55`, `--i14`): words at 80 % of the primary
 /// ink, labels in the tertiary ink (55 %), hairlines at 14 %.
 abstract final class ConversationDetailInk {
   static Color get words => OmiColors.textPrimary.withValues(alpha: 0.8);
@@ -10,7 +10,7 @@ abstract final class ConversationDetailInk {
   static Color get hairline => OmiColors.textPrimary.withValues(alpha: 0.14);
 }
 
-/// One fact or control on the conversation page (Omi v8 `.chipm`): a 34 pt capsule with a hairline
+/// One fact or control on the conversation page (小蜗 v8 `.chipm`): a 34 pt capsule with a hairline
 /// edge, a glyph and normally one line of text. Used under the title (when, folder, people, visibility) and
 /// at the top of the transcript ("Transcript · 14 min · 2 speakers").
 class ConversationDetailChip extends StatelessWidget {

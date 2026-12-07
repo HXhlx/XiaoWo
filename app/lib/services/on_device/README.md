@@ -29,7 +29,7 @@ HTTP range resume, SHA-256 check, retry; changing the choice deletes the other
 model. When the language moves to a model that is not installed, its audio stays
 pending and the status offers that download. The live on-device STT setting (Settings ›
 Transcription) still uses whisper.cpp. iOS Parakeet v2 is approximately 443 MiB;
-there is no Omi package download for Apple speech.
+there is no 小蜗 package download for Apple speech.
 Wi-Fi-only setup checks connectivity and cancels native setup if Wi-Fi leaves.
 Apple ultimately manages its asset lifetime; there is no remove-model button
 for OS-managed engines.

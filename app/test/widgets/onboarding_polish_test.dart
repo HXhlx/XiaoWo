@@ -194,13 +194,13 @@ void main() {
     final l10n = AppLocalizationsEn();
     final copies = {
       Reason.bluetoothOff: 'Turn on Bluetooth on your phone, then try again.',
-      Reason.bluetoothPermissionDenied: 'Allow Bluetooth access for Omi in Settings, then try again.',
-      Reason.nearbyDevicesDenied: 'Allow Nearby devices access for Omi in Settings, then try again.',
+      Reason.bluetoothPermissionDenied: 'Allow Bluetooth access for 小蜗 in Settings, then try again.',
+      Reason.nearbyDevicesDenied: 'Allow Nearby devices access for 小蜗 in Settings, then try again.',
       Reason.locationPermissionMissing:
-          'Allow location access for Omi in Settings so this phone can find your device, then try again.',
+          'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.',
       Reason.notFoundOrDropped:
-          "Couldn't reach your Omi. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-      Reason.staleBond: 'Forget Omi in your phone’s Bluetooth settings, then try pairing again.',
+          "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
+      Reason.staleBond: 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.',
       Reason.unknown: 'An error occurred. Please try again.',
     };
     for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {

@@ -60,7 +60,7 @@ bool omiUsesCupertinoDialogs(BuildContext context) {
   return platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
 }
 
-/// The adaptive alert dialog every Omi confirmation and alert is drawn with.
+/// The adaptive alert dialog every 小蜗 confirmation and alert is drawn with.
 class OmiAlertDialog extends StatelessWidget {
   const OmiAlertDialog({super.key, this.title, this.message, this.content, required this.actions});
 
@@ -590,7 +590,7 @@ class _OmiCheckBox extends StatelessWidget {
   }
 }
 
-/// A dialog that holds a control (the "Don't ask again" row): Omi's own card, on every platform.
+/// A dialog that holds a control (the "Don't ask again" row): 小蜗's own card, on every platform.
 ///
 /// Its width follows the screen, 32pt in from each side and at most 400pt. Title, message and
 /// [content] are centred, like the system alerts beside it, and scroll at large text sizes. The buttons are plain text in a bar

@@ -115,7 +115,7 @@ void showStorageClearOutcome(BuildContext context, StorageClearOutcome outcome) 
   if (outcome.remainingCount == 0) {
     OmiFeedback.confirm(context, l.storageClearDone(dur(outcome.targetSeconds)));
   } else if (outcome.failed && outcome.deletedSeconds == 0) {
-    // Sync would not stop, or a store refused: nothing was tried on the Omi,
+    // Sync would not stop, or a store refused: nothing was tried on the 小蜗,
     // so asking the user to reconnect it would send them the wrong way.
     OmiFeedback.error(context, l.storageClearFailed);
   } else if (!outcome.failed &&

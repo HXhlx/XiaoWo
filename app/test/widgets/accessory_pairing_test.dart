@@ -128,7 +128,7 @@ void main() {
       await tester.pump();
     });
 
-    testWidgets('Having trouble opens Omi pairing help, with every other device one tap away', (tester) async {
+    testWidgets('Having trouble opens 小蜗 pairing help, with every other device one tap away', (tester) async {
       await tester.pumpWidget(_host(AccessoryPairingStep(
         onConnected: () {},
         onSkip: () {},

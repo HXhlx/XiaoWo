@@ -16,10 +16,10 @@ import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 import 'package:omi/widgets/extensions/string.dart';
 
-/// Analytics id for Omi's own summary (the sheet-viewed event already calls it "auto").
+/// Analytics id for 小蜗's own summary (the sheet-viewed event already calls it "auto").
 const _omiAnalyticsId = 'auto';
 
-/// The "Summarize with" sheet: Omi's own summary first (no network needed), the reader's templates,
+/// The "Summarize with" sheet: 小蜗's own summary first (no network needed), the reader's templates,
 /// suggestions for this conversation, then the catalog and the template creator. A tap selects a
 /// row; Summarize runs it and closes the sheet.
 Future<void> showSummaryTemplateSheet(BuildContext context) {
@@ -42,7 +42,7 @@ class SummaryTemplateSheet extends StatefulWidget {
 class _SummaryTemplateSheetState extends State<SummaryTemplateSheet> {
   late final ConversationDetailProvider _provider;
 
-  /// The selected row; null is Omi.
+  /// The selected row; null is 小蜗.
   String? _selectedAppId;
   bool _useForNewConversations = false;
   String? _installingAppId;
@@ -52,7 +52,7 @@ class _SummaryTemplateSheetState extends State<SummaryTemplateSheet> {
     super.initState();
     _provider = context.read<ConversationDetailProvider>();
     final current = _provider.getDisplayedSummarySelection();
-    // Omi unless the summary on screen came from a template.
+    // 小蜗 unless the summary on screen came from a template.
     _selectedAppId = current.isApp ? current.appId : null;
     PlatformManager.instance.analytics.summarizedAppSheetViewed(
       conversationId: _provider.conversation.id,
@@ -84,14 +84,14 @@ class _SummaryTemplateSheetState extends State<SummaryTemplateSheet> {
         _provider.findAppById(appId);
   }
 
-  /// Whether [_selectedAppId] still names a source the sheet offers (or is Omi). The displayed
+  /// Whether [_selectedAppId] still names a source the sheet offers (or is 小蜗). The displayed
   /// summary may reference a template that has since been deleted; such a selection must not
   /// survive into Summarize as an invisible, predictable 403/404. While the template lists are
   /// still loading nothing can prove the selection, so it does not resolve yet: Summarize stays
-  /// disabled until a row backs it (or the provider change drops it onto Omi).
+  /// disabled until a row backs it (or the provider change drops it onto 小蜗).
   bool get _selectionResolves {
     final appId = _selectedAppId;
-    if (appId == null) return true; // Omi is always offered.
+    if (appId == null) return true; // 小蜗 is always offered.
     final app = _appFor(appId);
     return app != null && (_isEnabled(app) || _isSuggested(app));
   }
@@ -107,7 +107,7 @@ class _SummaryTemplateSheetState extends State<SummaryTemplateSheet> {
     final provider = _provider;
     if (provider.loadingReprocessConversation || _installingAppId != null) return;
     // An inherited selection that no offered row backs (the template was deleted) is not a real
-    // choice: fall back to Omi instead of submitting an invisible id.
+    // choice: fall back to 小蜗 instead of submitting an invisible id.
     if (!_selectionResolves) _selectedAppId = null;
     final appId = _selectedAppId;
     final app = _appFor(appId);
@@ -150,7 +150,7 @@ class _SummaryTemplateSheetState extends State<SummaryTemplateSheet> {
     final lastUsedId = provider.getLastUsedSummarizationAppId();
     final load = provider.enabledTemplatesLoad;
     // An inherited selection with no offered row behind it is not a choice yet: Summarize waits
-    // for the lists to back it (or the provider change to drop it onto Omi).
+    // for the lists to back it (or the provider change to drop it onto 小蜗).
     final busy = provider.loadingReprocessConversation || _installingAppId != null || !_selectionResolves;
 
     final templates = <Widget>[

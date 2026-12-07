@@ -22,7 +22,7 @@ void main() {
   /// sends for it.
   const desktopRenderedBlocks = <String, Map<String, dynamic>>{
     'taskCard': {'id': 'b-task', 'type': 'taskCard', 'taskId': 'task-1'},
-    'goalLink': {'id': 'b-goal', 'type': 'goalLink', 'goalId': 'goal-1', 'summary': 'Make Omi Great Again'},
+    'goalLink': {'id': 'b-goal', 'type': 'goalLink', 'goalId': 'goal-1', 'summary': 'Make 小蜗 Great Again'},
     'captureLink': {'id': 'b-capture', 'type': 'captureLink', 'conversationId': 'conversation-1', 'summary': 'Standup'},
     'conversationLink': {
       'id': 'b-conversation',
@@ -85,7 +85,7 @@ void main() {
     ]);
 
     // What the runtime synthesizes for an unaware client, verbatim.
-    expect(message.text, 'Goal - Make Omi Great Again\nTask\nTask');
+    expect(message.text, 'Goal - Make 小蜗 Great Again\nTask\nTask');
     expect(message.textIsStructuredFallback, isTrue);
   });
 

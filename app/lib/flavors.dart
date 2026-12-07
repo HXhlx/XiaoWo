@@ -34,9 +34,9 @@ class F {
   static String get title {
     switch (env) {
       case Environment.prod:
-        return 'Omi';
+        return '小蜗';
       case Environment.dev:
-        return 'Omi Dev';
+        return '小蜗 Dev';
     }
   }
 }

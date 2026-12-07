@@ -96,7 +96,7 @@ class DeviceProvider extends ChangeNotifier implements IDeviceServiceSubsciption
   /// `getDeviceInfo()` reclassifies image-stream hardware as
   /// [DeviceType.openglass] on [pairedDevice]. Home and speech-profile
   /// restarts must prefer that over the advertising-time [connectedDevice]
-  /// so the Omi-button gate matches Device Settings.
+  /// so the 小蜗-button gate matches Device Settings.
   BtDevice? get capabilityNormalizedDevice {
     final connected = connectedDevice;
     final paired = pairedDevice;
@@ -148,13 +148,13 @@ class DeviceProvider extends ChangeNotifier implements IDeviceServiceSubsciption
     return _batteryDisplay.hideReason(batteryLevel, charging: isCharging);
   }
 
-  /// Only the Omi pendant firmware has the stale-reading behavior the guard handles.
+  /// Only the 小蜗 pendant firmware has the stale-reading behavior the guard handles.
   bool get _batteryGuardApplies {
     final device = capabilityNormalizedDevice ?? connectedDevice;
     return device != null && DeviceConnectionFactory.resolveDeviceType(device) == DeviceType.omi;
   }
 
-  /// True when a near-empty reading looks stuck; restarting Omi refreshes it.
+  /// True when a near-empty reading looks stuck; restarting 小蜗 refreshes it.
   bool get batteryReadingStuck {
     final reason = batteryHideReason;
     // A first pairing may be genuinely empty; only an observed stuck reading suggests a restart.
@@ -926,7 +926,7 @@ class DeviceProvider extends ChangeNotifier implements IDeviceServiceSubsciption
 
     var connection = await _chargingConnectionLoader(deviceId);
     if (!_isCurrentBatterySession(generation, batterySession, deviceId)) return;
-    // TODO(astra): non-Omi connections, including Friend Pendant, expose no charging-status API. (#5491)
+    // TODO(astra): non-小蜗 connections, including Friend Pendant, expose no charging-status API. (#5491)
     if (connection is! OmiDeviceConnection) {
       _updateFirstChargeCheck(isCharging);
       return;
@@ -993,8 +993,8 @@ class DeviceProvider extends ChangeNotifier implements IDeviceServiceSubsciption
     final generation = _sessionGeneration;
     final ctx = globalNavigatorKey.currentContext;
     final presented = await NotificationService.instance.createNotification(
-      title: ctx?.l10n.batteryFullyChargedTitle ?? "Omi is fully charged",
-      body: ctx?.l10n.batteryFullyChargedBody ?? "Your Omi device is fully charged. Feel free to unplug!",
+      title: ctx?.l10n.batteryFullyChargedTitle ?? "小蜗 is fully charged",
+      body: ctx?.l10n.batteryFullyChargedBody ?? "Your 小蜗 device is fully charged. Feel free to unplug!",
     );
     if (!_isCurrent(generation) || !presented) return;
     _fullyChargedAlert.markPresented(deviceId);
@@ -1307,7 +1307,7 @@ class DeviceProvider extends ChangeNotifier implements IDeviceServiceSubsciption
 
     if (!_isCurrent(generation)) return;
 
-    PlatformManager.instance.crashReporter.logInfo('Omi Device Disconnected');
+    PlatformManager.instance.crashReporter.logInfo('小蜗 Device Disconnected');
 
     unawaited(_trackDeviceDisconnected(disconnectedDeviceId, generation));
     BatteryWidgetService().updateBatteryInfo(
@@ -1317,7 +1317,7 @@ class DeviceProvider extends ChangeNotifier implements IDeviceServiceSubsciption
       isConnected: false,
     );
 
-    // #3328: do not create a user-facing disconnect / "wear your Omi" push.
+    // #3328: do not create a user-facing disconnect / "wear your 小蜗" push.
     // Onboard storage keeps recording across BLE drops; backend daily wear
     // reminder is also off.
 
@@ -1470,10 +1470,10 @@ class DeviceProvider extends ChangeNotifier implements IDeviceServiceSubsciption
     }
     SharedPreferencesUtil().deviceName = device.name;
 
-    // getDeviceInfo() may have reclassified the discovery object — an Omi-typed
+    // getDeviceInfo() may have reclassified the discovery object — an 小蜗-typed
     // Glass unit becomes DeviceType.openglass once hasImageStream is read. Push
     // the capability-normalized paired device so consumers of the recording
-    // device (e.g. the Omi button-actions gate) see the same identity as
+    // device (e.g. the 小蜗 button-actions gate) see the same identity as
     // pairedDevice instead of the raw advertising-time object.
     final normalizedPairedDevice = pairedDevice ?? normalizedDevice;
     if (captureProvider != null) {

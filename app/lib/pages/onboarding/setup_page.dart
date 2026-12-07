@@ -9,11 +9,11 @@ import 'package:omi/utils/analytics/registry/events.g.dart';
 import 'package:omi/utils/analytics/registry/typed_events.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// "Setting up your Omi": the last moment before the completion screen. A short checklist ticks
+/// "Setting up your 小蜗": the last moment before the completion screen. A short checklist ticks
 /// through the personalization steps while any setup the flow started earlier ([pendingWork])
 /// finishes, then the page advances itself through [onFinished].
 ///
-/// [ratingPromptDelay] after the page appears, a native-style alert asks whether Omi has been nice
+/// [ratingPromptDelay] after the page appears, a native-style alert asks whether 小蜗 has been nice
 /// to use; "Yes" opens the platform's in-app review sheet ([requestReview]), "Not really" just
 /// closes. The page never advances while that alert is open.
 ///

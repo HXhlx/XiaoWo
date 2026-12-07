@@ -424,8 +424,8 @@ Future<ApiResult<AppSetupStatus>> getAppSetupStatus(String? url, {ApiSend? send,
       target.scheme == omi.scheme &&
       target.host == omi.host &&
       target.port == omi.port;
-  // Plugin capabilities are the vendor authority. Never forward Omi's Firebase
-  // bearer token, refresh the Omi session on a vendor 401, or log signed URLs.
+  // Plugin capabilities are the vendor authority. Never forward 小蜗's Firebase
+  // bearer token, refresh the 小蜗 session on a vendor 401, or log signed URLs.
   final ApiSend? transport = send ??
       (isOmiOrigin
           ? null

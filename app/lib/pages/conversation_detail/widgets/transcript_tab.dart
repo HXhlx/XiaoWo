@@ -401,7 +401,7 @@ class _TranscriptWidgetsState extends State<TranscriptWidgets> with AutomaticKee
     );
   }
 
-  /// "Yes" under a line Omi named by voice: the user's answer for every line from that voice.
+  /// "Yes" under a line 小蜗 named by voice: the user's answer for every line from that voice.
   void _confirmSpeakerLabel(ConversationDetailProvider provider, TranscriptSegment segment) {
     final personId = segment.personId;
     if (personId == null || !_readyForTranscriptEdit(provider)) return;
@@ -411,7 +411,7 @@ class _TranscriptWidgetsState extends State<TranscriptWidgets> with AutomaticKee
         personId, name, [segment.id], true);
   }
 
-  /// "Not <name>": clears that label from the voice and tells Omi not to match it that way again.
+  /// "Not <name>": clears that label from the voice and tells 小蜗 not to match it that way again.
   Future<void> _rejectSpeakerLabel(ConversationDetailProvider provider, TranscriptSegment segment) async {
     if (!_readyForTranscriptEdit(provider)) return;
     OmiHaptics.light();
@@ -763,7 +763,7 @@ class _TranscriptWidgetsState extends State<TranscriptWidgets> with AutomaticKee
   }
 }
 
-/// "Transcript · 2 speakers" over the lines (Omi v8 transcript heading): how many voices took part,
+/// "Transcript · 2 speakers" over the lines (小蜗 v8 transcript heading): how many voices took part,
 /// counting the owner once. The length is in the header's date chip, so it is not repeated here.
 class _TranscriptHeading extends StatelessWidget {
   const _TranscriptHeading({required this.conversation, this.segments, this.onSelect, this.holdHint = false});

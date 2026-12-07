@@ -62,7 +62,7 @@ class CaptureSystemSurface {
             state == RecordingState.interrupted ||
             (state == RecordingState.initialising && _anchor != null && id == _recordingId));
     // Only a user pause offers Resume. Connecting and interruptions recover on
-    // their own; they freeze the clock but still offer Pause for privacy. An Omi
+    // their own; they freeze the clock but still offer Pause for privacy. A 小蜗
     // call holds the pendant in the pause state without a user pause; like a phone
     // call holding the mic, it is an interruption that offers neither.
     final heldForCall = capture.pendantPausedForCall;

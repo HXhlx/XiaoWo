@@ -81,7 +81,7 @@ class FakeVoiceIO implements GuidedVoiceIO {
 Future<void> _completeAnswers(FakeVoiceIO io, GuidedVoiceController flow) async {
   await flow.start();
   for (var i = 0; i < 4; i++) {
-    io.text = i == 3 ? 'Right now my number one goal is to ship Omi.' : 'Personal detail $i';
+    io.text = i == 3 ? 'Right now my number one goal is to ship 小蜗.' : 'Personal detail $i';
     io.speak();
     await flow.next();
     await flow.confirmAnswer();
@@ -110,7 +110,7 @@ void _registerSaveAndCompletionTests() {
     expect(flow.stage, IntroductionStage.done);
     expect(flow.busy, isFalse);
     expect(io.remembered, ['Personal detail 0', 'Personal detail 2']);
-    expect(io.goals, ['Ship Omi']);
+    expect(io.goals, ['Ship 小蜗']);
   });
 
   test('voice failure does not block answers; retry only repeats the failed voice save', () async {
@@ -127,7 +127,7 @@ void _registerSaveAndCompletionTests() {
     expect(flow.stage, IntroductionStage.done);
     expect(io.uploads, hasLength(2));
     expect(io.remembered, hasLength(3));
-    expect(io.goals, ['Ship Omi']);
+    expect(io.goals, ['Ship 小蜗']);
   });
 
   test('goal failure retries only the goal without reuploading a saved voice profile', () async {
@@ -208,7 +208,7 @@ void _registerPromptAndVoiceTests() {
     expect(io.startCount, 4);
     expect(flow.stage, IntroductionStage.review);
     expect(flow.answers.last.isGoal, isTrue);
-    flow.edit(3, 'Ship Omi');
+    flow.edit(3, 'Ship 小蜗');
     await flow.saveMemories();
     expect(flow.error, 'goal');
     expect(io.remembered, ['Personal detail 0', 'Personal detail 1', 'Personal detail 2']);
@@ -216,7 +216,7 @@ void _registerPromptAndVoiceTests() {
     flow.edit(3, 'Must not change a pending request');
     io.goalSuccess = true;
     await flow.saveMemories();
-    expect(io.goals, ['Ship Omi']);
+    expect(io.goals, ['Ship 小蜗']);
     expect(io.goalKeys[0], io.goalKeys[1]);
     expect(io.remembered, hasLength(3));
     expect(flow.goalSaved, isTrue);

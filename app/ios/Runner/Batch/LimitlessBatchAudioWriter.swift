@@ -11,7 +11,7 @@ import Foundation
 ///    true start time even when drained minutes or hours after capture.
 ///  - A new file starts when consecutive pages are more than `sessionGapMs` apart
 ///    (the pendant wasn't recording in between) or after `maxAudioSeconds` of audio
-///    (frames/50 — opus_fs320 is 50 frames per second), mirroring the Omi 15-min cap.
+///    (frames/50 — opus_fs320 is 50 frames per second), mirroring the 小蜗 15-min cap.
 ///  - The device marker is `omibatchlimitless`: the `omibatch` prefix keeps the Dart
 ///    recordings scanner matching, and the `limitless` substring makes the backend tag
 ///    the resulting conversation `source=limitless`.

@@ -14,7 +14,7 @@ import 'package:omi/services/app_review_service.dart';
 import 'package:omi/ui/prompts/prompt_queue.dart';
 import 'package:omi/widgets/freemium_switch_dialog.dart';
 
-/// A moment a free Omi owner has just felt what the paid plan keeps.
+/// A moment a free 小蜗 owner has just felt what the paid plan keeps.
 enum PaywallMoment {
   /// Back from reading the summary of their own conversation.
   ahaFirstSummary('aha_first_summary', Duration(milliseconds: 400)),
@@ -32,7 +32,7 @@ enum PaywallMoment {
 }
 
 /// Offers the paywall at a [PaywallMoment]: once per moment per account, never within
-/// [PaywallPacing.window] of any other paywall, only to a free reader who owns an Omi, and never
+/// [PaywallPacing.window] of any other paywall, only to a free reader who owns a 小蜗, and never
 /// with the subscription UI hidden. The first-summary offer is a trial offer, so only a
 /// trial-eligible reader gets it; at the cap anyone else gets the plans sheet. The live
 /// graduated trial arm owns the design: the offer opens through [PaywallRouter], and the plans
@@ -72,16 +72,16 @@ abstract final class ValueMomentPaywall {
     );
   }
 
-  /// Paired an Omi on this phone, or [conversation] was captured by one.
+  /// Paired a 小蜗 on this phone, or [conversation] was captured by one.
   static bool ownsOmi(ServerConversation conversation) => pairedOmi() || capturedByOmi(conversation);
 
-  /// An Omi is saved on this phone.
+  /// A 小蜗 is saved on this phone.
   static bool pairedOmi() {
     final device = SharedPreferencesUtil().btDevice;
     return device.id.isNotEmpty && device.type.analyticsVendor == 'omi';
   }
 
-  /// [conversation] came from an Omi, whichever phone it was paired to.
+  /// [conversation] came from a 小蜗, whichever phone it was paired to.
   static bool capturedByOmi(ServerConversation conversation) => switch (conversation.source) {
         ConversationSource.omi ||
         ConversationSource.friend ||

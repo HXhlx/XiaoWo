@@ -1128,7 +1128,7 @@ class CaptureController extends ChangeNotifier
 
   SuspendedCapture? get _pendantSuspension => _capture.stagedReadModel.pendantSuspension;
 
-  /// The pendant is paused for an Omi phone call and resumes when the call ends.
+  /// The pendant is paused for a 小蜗 phone call and resumes when the call ends.
   bool get pendantPausedForCall => _capture.readModel.pendantSuspendedForCall;
 
   /// A recent disconnect can still resume the same recording.
@@ -1823,7 +1823,7 @@ class CaptureController extends ChangeNotifier
     }
 
     // Check codec compatibility for custom STT - fallback to default if incompatible.
-    // On-device allowance never falls back to a billed Omi socket (S17).
+    // On-device allowance never falls back to a billed 小蜗 socket (S17).
     CustomSttConfig? effectiveConfig = decision.customSttConfig;
     if (effectiveConfig != null && !TranscriptSocketServiceFactory.isCodecSupportedForCustomStt(codec)) {
       if (TranscriptSocketServiceFactory.shouldBlockUnsupportedCodecFallback(
@@ -1831,7 +1831,7 @@ class CaptureController extends ChangeNotifier
         effectiveConfig,
         allowanceOnDevice: decision.allowanceOnDevice,
       )) {
-        Logger.warning('[CustomSTT] Codec $codec is unsupported; refusing Omi fallback (${decision.reason})');
+        Logger.warning('[CustomSTT] Codec $codec is unsupported; refusing 小蜗 fallback (${decision.reason})');
         await _abandonTranscriptionSocket(reason: 'unsupported custom STT codec');
         if (!_captureSessionIsCurrent(sessionToken)) return null;
         await _reconcileNativeBackgroundStreamingPolicy();
@@ -1839,7 +1839,7 @@ class CaptureController extends ChangeNotifier
         _startKeepAliveServices();
         return null;
       }
-      Logger.debug('[CustomSTT] Codec $codec not supported, falling back to Omi');
+      Logger.debug('[CustomSTT] Codec $codec not supported, falling back to 小蜗');
       effectiveConfig = null;
     }
 
@@ -2000,13 +2000,13 @@ class CaptureController extends ChangeNotifier
     );
   }
 
-  // Omi-button actions are user-configurable; when disabled, single/double-tap
+  // 小蜗-button actions are user-configurable; when disabled, single/double-tap
   // and device-button voice commands are ignored. This gate intentionally does
   // NOT apply to interactive onboarding, which must still receive button events.
   bool get _omiButtonActionsDisabled =>
       _isOmiButtonActionsDevice(_recordingDevice) && !SharedPreferencesUtil().omiButtonActionsEnabled;
 
-  /// Whether this device honors the Omi button actions preference. Identity is
+  /// Whether this device honors the 小蜗 button actions preference. Identity is
   /// capability-normalized: BtDevice.getDeviceInfo() reclassifies image-stream
   /// hardware as DeviceType.openglass, and DeviceProvider pushes that normalized
   /// paired device into updateRecordingDevice after connect — so the device type
@@ -2075,7 +2075,7 @@ class CaptureController extends ChangeNotifier
   /// Cancel a voice session only if the tutorial started it.
   ///
   /// Tapping Start then exiting during step 0 never starts a voice session, so
-  /// a pre-existing Omi command must be left alone.
+  /// a pre-existing 小蜗 command must be left alone.
   void cancelTutorialOwnedVoiceSession() {
     if (!_voiceCommandStartedDuringOnboarding) return;
     cancelActiveVoiceSession();
@@ -2140,7 +2140,7 @@ class CaptureController extends ChangeNotifier
       if (_voiceCommandSession != null && !_voiceCommandStartedDuringOnboarding) cancelActiveVoiceSession();
     }
 
-    // Omi button actions are disabled by the user: skip action handling but
+    // 小蜗 button actions are disabled by the user: skip action handling but
     // onboarding (handled above) still receives button events regardless.
     if (_omiButtonActionsDisabled && deviceOnboardingProvider?.isOnboardingActive != true) {
       _recordPendantVoiceQuestionDrop(PendantVoiceQuestionDroppedReason.actionsDisabled);
@@ -2305,7 +2305,7 @@ class CaptureController extends ChangeNotifier
         bool voiceCommandSupported = _recordingDevice != null
             ? (_recordingDevice?.type == DeviceType.omi || _recordingDevice?.type == DeviceType.openglass)
             : false;
-        // Once Omi button actions are disabled, stop collecting command audio so
+        // Once 小蜗 button actions are disabled, stop collecting command audio so
         // a session missed by cancelActiveVoiceSession cannot keep buffering
         // frames that would be submitted later. Interactive onboarding still
         // receives command audio (its step-1 session runs while disabled).

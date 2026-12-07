@@ -80,7 +80,7 @@ final demoFreeSubscription = UserSubscriptionResponse(
   // A trial-eligible reader can be sent to the trial page instead of the plans sheet.
   trialEligible: false,
   availablePlans: [
-    SubscriptionPlan(id: 'unlimited_v2', title: 'Omi Pro', features: ['Unlimited conversations', 'Ask Omi anything']),
+    SubscriptionPlan(id: 'unlimited_v2', title: 'Omi Pro', features: ['Unlimited conversations', 'Ask 小蜗 anything']),
     SubscriptionPlan(id: 'plus', title: 'Plus', features: ['More transcription']),
   ],
 );

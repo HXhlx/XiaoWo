@@ -80,7 +80,7 @@ class _Capture extends CaptureProvider {
     ];
   }
 
-  /// An Omi starts streaming a conversation that already has words in it.
+  /// A 小蜗 starts streaming a conversation that already has words in it.
   void omiConversationStarts() {
     recordingState = RecordingState.deviceRecord;
     source = 'omi';
@@ -205,7 +205,7 @@ void main() {
   });
 
   group('the voice profile page leaves a running recording alone', () {
-    test('an Omi streaming a conversation that already has words in it', () async {
+    test('a 小蜗 streaming a conversation that already has words in it', () async {
       final capture = _Capture(state: RecordingState.deviceRecord, source: 'omi', heard: true);
       expect(await _openAndLeave(capture, expectDevice: true), ActivationStart.busy);
       _expectUntouched(capture);
@@ -214,7 +214,7 @@ void main() {
   });
 
   group('End Conversation and Teach', () {
-    test('ends a running Omi conversation the way End does, then the page can listen', () async {
+    test('ends a running 小蜗 conversation the way End does, then the page can listen', () async {
       final capture = _Capture(state: RecordingState.deviceRecord, source: 'omi', heard: true)..endClears = true;
       final page = _page(capture, expectDevice: true);
       expect(await page.start(), ActivationStart.busy);
@@ -226,7 +226,7 @@ void main() {
       await page.cancel();
     });
 
-    test('a conversation another device feeds is not ended, though an Omi streams here', () async {
+    test('a conversation another device feeds is not ended, though a 小蜗 streams here', () async {
       final capture = _Capture(state: RecordingState.deviceRecord, source: 'omi', heard: true)..endClears = true;
       final page = _page(capture, expectDevice: true, owned: null);
       expect(await page.start(), ActivationStart.busy);
@@ -304,7 +304,7 @@ void main() {
   });
 
   group('a recording that starts while the page is starting is left alone too', () {
-    test('an Omi conversation that starts while Transcribe Later is being turned off', () async {
+    test('a 小蜗 conversation that starts while Transcribe Later is being turned off', () async {
       final capture = _Capture();
       capture.duringSuspend = capture.omiConversationStarts;
       final page = _page(capture, expectDevice: true);
@@ -316,7 +316,7 @@ void main() {
       expect(capture.segments, hasLength(1), reason: 'the conversation is not closed or cleared');
     });
 
-    test('an Omi that connects mid-conversation while the page waits for it', () async {
+    test('a 小蜗 that connects mid-conversation while the page waits for it', () async {
       final capture = _Capture();
       Future<void>.delayed(const Duration(milliseconds: 100), capture.omiConversationStarts);
       final page = _page(capture, expectDevice: true);
@@ -326,7 +326,7 @@ void main() {
       expect(capture.segments, hasLength(1));
     });
 
-    test('an Omi that starts streaming silence while the page waits: listens, closes nothing', () async {
+    test('a 小蜗 that starts streaming silence while the page waits: listens, closes nothing', () async {
       final capture = _Capture();
       Future<void>.delayed(const Duration(milliseconds: 100), () {
         capture.recordingState = RecordingState.deviceRecord;
@@ -489,7 +489,7 @@ void main() {
     });
   });
 
-  group('an Omi recording for Transcribe Later', () {
+  group('a 小蜗 recording for Transcribe Later', () {
     test("is not busy: the page takes the Settings toggle's path and closes nothing", () async {
       final capture = _Capture(state: RecordingState.deviceRecord, source: 'omi', pendantBatch: true);
       expect(PipelineActivationCapture.recordingInProgress(capture), isFalse);
@@ -516,7 +516,7 @@ void main() {
   });
 
   group('when nothing is being recorded', () {
-    test('an Omi streaming silence: the page listens through it without closing anything', () async {
+    test('a 小蜗 streaming silence: the page listens through it without closing anything', () async {
       final capture = _Capture(state: RecordingState.deviceRecord, source: 'omi');
       final page = _page(capture, expectDevice: true);
       expect(await page.start(), ActivationStart.listening);
@@ -563,7 +563,7 @@ void main() {
 
 final _omi = BtDevice(id: 'omi-1', name: 'Omi', type: DeviceType.omi, rssi: -40);
 
-/// An Omi recording (live, or for Transcribe Later), through the coordinator's own reducer.
+/// A 小蜗 recording (live, or for Transcribe Later), through the coordinator's own reducer.
 CaptureCoordinatorState _pendantRecording({required bool batch}) {
   final idle = CaptureCoordinatorState.idle();
   return transitionCapture(idle, DeviceStartRequested(device: _omi), environment(idle, batch: batch)).state;

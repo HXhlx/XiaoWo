@@ -4,7 +4,7 @@ import 'package:omi/pages/review/widgets/recent_change_groups.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// Text Omi replaced: struck through on a red tint.
+/// Text 小蜗 replaced: struck through on a red tint.
 TextStyle recentChangeRemovedStyle(TextStyle base) => base.copyWith(
       color: OmiColors.danger,
       decoration: TextDecoration.lineThrough,
@@ -12,7 +12,7 @@ TextStyle recentChangeRemovedStyle(TextStyle base) => base.copyWith(
       backgroundColor: OmiColors.dangerSurface,
     );
 
-/// Text Omi wrote in its place: on a green tint.
+/// Text 小蜗 wrote in its place: on a green tint.
 TextStyle recentChangeAddedStyle(TextStyle base) =>
     base.copyWith(color: OmiColors.success, fontWeight: FontWeight.w600, backgroundColor: OmiColors.successSurface);
 

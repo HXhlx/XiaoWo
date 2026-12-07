@@ -4,7 +4,7 @@ import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/backend/schema/gen/flags_wire.g.dart' as wire;
 import 'package:omi/env/env.dart';
 
-/// Flags owned by Omi's flag store for the signed-in account. Keys the store does not list keep reading PostHog.
+/// Flags owned by 小蜗's flag store for the signed-in account. Keys the store does not list keep reading PostHog.
 class OmiFlagsApi {
   const OmiFlagsApi({this.send});
 

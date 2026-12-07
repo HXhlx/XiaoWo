@@ -1,4 +1,4 @@
-// Home's quiet row for a paying monthly reader whose saved Omi has recorded nothing for 5 days.
+// Home's quiet row for a paying monthly reader whose saved 小蜗 has recorded nothing for 5 days.
 // It decides who sees it (unknown answers show nothing) and sends its two Subscription events.
 
 import 'package:flutter/material.dart';
@@ -26,7 +26,7 @@ import 'package:omi/utils/analytics/registry/typed_events.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/other/temp.dart';
 
-/// How long a paying reader's Omi can go without a conversation before Home says so.
+/// How long a paying reader's 小蜗 can go without a conversation before Home says so.
 /// The copy says 5 days in every locale (quietPayerTitle); change both together.
 const quietPayerAfter = Duration(days: 5);
 
@@ -44,15 +44,15 @@ bool? paidMonthlyFromYearlySwitch(wire.GeneratedYearlySwitchResponse? offer) =>
 
 Future<bool?> _loadMonthlyPayer() async => paidMonthlyFromYearlySwitch(await payment_api.getYearlySwitch());
 
-/// Home's quiet row for a paying monthly reader whose Omi has recorded nothing for 5 days.
+/// Home's quiet row for a paying monthly reader whose 小蜗 has recorded nothing for 5 days.
 ///
 /// Shown only when all hold: a paid monthly subscription with subscription UI allowed and no
-/// payment issue (that row wins); an Omi pendant is paired and not connected; the conversation list
+/// payment issue (that row wins); a 小蜗 pendant is paired and not connected; the conversation list
 /// has loaded, unfiltered, and its newest conversation is older than [quietPayerAfter]; and nothing
 /// is being recorded or is on its way to a conversation (live capture, processing, held recordings,
 /// pendant audio waiting to sync). Unknown answers show nothing. The row leaves by itself when a
-/// conversation arrives or the Omi connects. Check opens the device page, the one the Home device
-/// chip opens for a paired Omi.
+/// conversation arrives or the 小蜗 connects. Check opens the device page, the one the Home device
+/// chip opens for a paired 小蜗.
 class QuietPayerRow extends StatefulWidget {
   const QuietPayerRow({super.key, this.loadMonthlyPayer, this.rememberedDevice, this.devicePage});
 

@@ -87,7 +87,7 @@ class PhysicalQualification {
     return write;
   }
 
-  /// The host may select only the sole Omi from this app's fresh native scan.
+  /// The host may select only the sole 小蜗 from this app's fresh native scan.
   /// A stale selection, another fixture, or ambiguous scan never connects.
   static String? selectedWearable({
     required Map<String, dynamic> control,
@@ -96,7 +96,7 @@ class PhysicalQualification {
     required List<String> candidateIds,
   }) {
     if (candidateIds.length != 1 || candidateIds.single.isEmpty) {
-      throw StateError('Wearable qualification requires exactly one discovered Omi.');
+      throw StateError('Wearable qualification requires exactly one discovered 小蜗.');
     }
     if (control['command'] == 'wait') return null;
     if (control['command'] != 'select_wearable' ||

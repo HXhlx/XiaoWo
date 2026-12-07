@@ -99,7 +99,7 @@ void main() {
         expect(decision.reason, case_.$3);
       });
 
-      test('not ready + ${case_.$1} ⇒ today\'s Omi socket, never blocked', () {
+      test('not ready + ${case_.$1} ⇒ today\'s 小蜗 socket, never blocked', () {
         final decision = _resolve(allowance: case_.$2, readiness: FreemiumReadiness.requiresSetup);
         expect(decision.path, SttResolvedPath.managed);
         expect(decision.blockSocket, isFalse);
@@ -108,21 +108,21 @@ void main() {
       });
     }
 
-    test('no snapshot yet ⇒ today\'s Omi socket (paid users never land on-device at cold start)', () {
+    test('no snapshot yet ⇒ today\'s 小蜗 socket (paid users never land on-device at cold start)', () {
       final decision = _resolve(allowance: null);
       expect(decision.path, SttResolvedPath.managed);
       expect(decision.reason, SttModeResolver.reasonAllowanceUnknown);
     });
 
     for (final reason in ['allowance_unavailable', 'usage_invalid']) {
-      test('transient on_device reason $reason ⇒ Omi socket, not on-device', () {
+      test('transient on_device reason $reason ⇒ 小蜗 socket, not on-device', () {
         final decision = _resolve(allowance: _allowance('on_device', reason: reason));
         expect(decision.path, SttResolvedPath.managed);
         expect(decision.reason, reason);
       });
     }
 
-    test('on-device config unavailable ⇒ Omi socket', () {
+    test('on-device config unavailable ⇒ 小蜗 socket', () {
       final decision = SttModeResolver(onDeviceConfigBuilder: () => null).resolve(
         flagEnabled: true,
         persistedCustomStt: _default,
@@ -134,7 +134,7 @@ void main() {
       expect(decision.reason, SttModeResolver.reasonConfigUnavailable);
     });
 
-    test('plus / managed stays on the Omi socket', () {
+    test('plus / managed stays on the 小蜗 socket', () {
       final decision = _resolve(allowance: _allowance('managed', reason: 'plan_within_allowance'));
       expect(decision.path, SttResolvedPath.managed);
       expect(decision.opensManagedOmiSocket, isTrue);
@@ -157,7 +157,7 @@ void main() {
       expect(decision.opensManagedOmiSocket, isFalse);
     });
 
-    test('unsupported codec + on_device keeps today\'s Omi socket', () {
+    test('unsupported codec + on_device keeps today\'s 小蜗 socket', () {
       final decision = _resolve(
         allowance: _allowance('on_device', reason: 'plan_allowance_exhausted'),
         codec: BleAudioCodec.aac,
@@ -166,7 +166,7 @@ void main() {
       expect(decision.reason, SttModeResolver.reasonUnsupportedCodec);
     });
 
-    test('unknown allowance mode is not proof of the cap: today\'s Omi socket', () {
+    test('unknown allowance mode is not proof of the cap: today\'s 小蜗 socket', () {
       final decision = _resolve(allowance: _allowance('surprise', reason: 'future'));
       expect(decision.path, SttResolvedPath.managed);
       expect(decision.reason, 'allowance_unrecognized');

@@ -14,7 +14,7 @@ import 'package:omi/utils/l10n_extensions.dart';
 
 /// The chat's app picker, opened from the chat header.
 ///
-/// Top to bottom: pick who you chat with (Omi or an enabled chat app), "Enable Apps" to add more,
+/// Top to bottom: pick who you chat with (小蜗 or an enabled chat app), "Enable Apps" to add more,
 /// and — at the bottom, away from the everyday actions — Clear Chat. Each app that is not the
 /// current one has a labelled "Disable {app}" control; it disables the app everywhere, with Undo.
 class ChatAppsDrawer extends StatelessWidget {
@@ -26,7 +26,7 @@ class ChatAppsDrawer extends StatelessWidget {
     required this.onClearChat,
   });
 
-  /// The id of the chosen app, or `'no_selected'` for Omi.
+  /// The id of the chosen app, or `'no_selected'` for 小蜗.
   final ValueChanged<String> onSelectApp;
   final VoidCallback onEnableApps;
   final ValueChanged<App> onDisableApp;
@@ -148,7 +148,7 @@ class _AppRow extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  /// Null for Omi and for the app you are chatting with (switch away first).
+  /// Null for 小蜗 and for the app you are chatting with (switch away first).
   final VoidCallback? onDisable;
 
   @override
@@ -195,7 +195,7 @@ class ChatAppAvatar extends StatelessWidget {
   }
 }
 
-/// Omi's own avatar (24 pt), matching [ChatAppAvatar].
+/// 小蜗's own avatar (24 pt), matching [ChatAppAvatar].
 class ChatOmiAvatar extends StatelessWidget {
   const ChatOmiAvatar({super.key});
 

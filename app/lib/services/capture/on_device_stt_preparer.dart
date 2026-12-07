@@ -14,7 +14,7 @@ import 'package:omi/utils/logger.dart';
 /// Gets the live on-device speech model onto the phone before the plan's cloud minutes run out,
 /// so the switch to on-device transcription at the cap is seamless.
 ///
-/// iOS: asks Apple to install its speech assets (OS-managed, no Omi download), never the permission.
+/// iOS: asks Apple to install its speech assets (OS-managed, no 小蜗 download), never the permission.
 /// Android: downloads the Whisper model the live on-device provider reads, on Wi-Fi only.
 /// Best effort and single-flight; failures are logged and retried on the next trigger.
 abstract final class OnDeviceSttPreparer {

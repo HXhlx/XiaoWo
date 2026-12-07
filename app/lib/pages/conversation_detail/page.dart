@@ -97,7 +97,7 @@ import 'package:omi/pages/held_audio/processing_backlog_view.dart';
 /// so the bar never sits lower than the inset the window reports.
 double detailFloatingBarBottom(double bottomSystemInset) => math.max(32, bottomSystemInset);
 
-/// Height of the floating bottom bar (Ask Omi, or the player and Ask button).
+/// Height of the floating bottom bar (Ask 小蜗, or the player and Ask button).
 const double detailFloatingBarHeight = 56;
 
 /// How far above the safe area a toast must float to clear the floating bottom bar.
@@ -157,7 +157,7 @@ class ConversationDetailPage extends StatefulWidget {
     this.chromeDimmed = false,
   });
 
-  /// Experimental design: Star, the menu and Ask Omi drawn as shown-but-not-usable-yet, the
+  /// Experimental design: Star, the menu and Ask 小蜗 drawn as shown-but-not-usable-yet, the
   /// Listening layout's look. The page that replaces that layout starts with it; when the caller
   /// drops it the buttons fade to usable in place.
   final bool chromeDimmed;
@@ -953,7 +953,7 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
         await _exportTranscript(provider);
         break;
       case 'copy_summary':
-        // Copy the source the reader put on screen (a chip can show Omi while the canonical
+        // Copy the source the reader put on screen (a chip can show 小蜗 while the canonical
         // selection is still a template's result), not the canonical selection.
         _copyContent(context, provider.getDisplayedSummarySelection().content, context.l10n.summary);
         break;
@@ -1414,7 +1414,7 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
     ];
   }
 
-  /// Ask about this conversation (#4515), from the bottom bar's Ask button or Ask Omi bar. Chat is a
+  /// Ask about this conversation (#4515), from the bottom bar's Ask button or Ask 小蜗 bar. Chat is a
   /// pushed page (D1).
   void _openAskOmi(ConversationDetailProvider provider) {
     trackConversationAction(ConversationActionAction.askOmi, ConversationActionSurface.detailBody);
@@ -1638,7 +1638,7 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
   }
 
   /// Header actions: Star and Share as 44pt icon buttons, then one overflow holding the summary
-  /// template, Rename, Move to Folder, Recordings and the rest, Delete last. Ask Omi is the bottom bar.
+  /// template, Rename, Move to Folder, Recordings and the rest, Delete last. Ask 小蜗 is the bottom bar.
   /// While the conversation is still going, Share is hidden until it ends.
   Widget _buildHeaderActions(BuildContext context, ConversationDetailProvider provider) {
     final l10n = context.l10n;
@@ -1913,7 +1913,7 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
           titleSpacing: 0,
           actions: [_buildHeaderActions(context, detailProvider)],
         ),
-        // Toasts float above the pinned Ask Omi bar instead of covering it.
+        // Toasts float above the pinned Ask 小蜗 bar instead of covering it.
         body: OmiFeedbackClearance(
           bottom: hasBar ? detailToastClearance(MediaQuery.viewPaddingOf(context).bottom) : 0,
           child: Stack(

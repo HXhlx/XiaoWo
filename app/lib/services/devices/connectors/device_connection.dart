@@ -411,7 +411,7 @@ abstract class DeviceConnection {
     return BleAudioCodec.pcm8;
   }
 
-  /// Plays a distinctive three-pulse pattern so a nearby Omi can be located.
+  /// Plays a distinctive three-pulse pattern so a nearby 小蜗 can be located.
   ///
   /// Haptic level 3 maps to a 500 ms vibration in the pendant firmware. The
   /// gap leaves enough silence between writes for each pulse to be distinct.

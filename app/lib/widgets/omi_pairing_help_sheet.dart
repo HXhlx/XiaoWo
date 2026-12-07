@@ -1,4 +1,4 @@
-// Omi pairing help: what the pendant's light means, how to turn it on and off, and what to try when
+// 小蜗 pairing help: what the pendant's light means, how to turn it on and off, and what to try when
 // it will not connect. Pairing screens open it from "Having trouble?" instead of the all-brands
 // connection guide, which stays one tap away for readers with another device. The light colors
 // follow the firmware (main.c set_led_state): red on and not connected, blue connected, blinking red

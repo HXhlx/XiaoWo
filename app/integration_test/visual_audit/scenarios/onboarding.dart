@@ -38,7 +38,7 @@ final onboardingScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'onboarding-found-omi',
-    title: '"Where did you hear about Omi" survey',
+    title: '"Where did you hear about 小蜗" survey',
     page: 'lib/pages/onboarding/found_omi/found_omi_widget.dart (FoundOmiWidget)',
     state: 'No answer chosen yet',
     run: (a) async {
@@ -125,7 +125,7 @@ final onboardingScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'onboarding-pairing-wake',
-    title: 'Pairing: turn on your Omi',
+    title: 'Pairing: turn on your 小蜗',
     page: 'lib/pages/onboarding/variants/pocket/pocket_wake_step.dart (PocketWakeStep)',
     state: 'Before the scan starts',
     run: (a) async {
@@ -146,7 +146,7 @@ final onboardingScenarios = <AuditScenario>[
         onSkip: () {},
         pick: () => pending.future,
       ));
-      await a.shot('Hold close: looking for your Omi while the sheet is up', step: 'picking');
+      await a.shot('Hold close: looking for your 小蜗 while the sheet is up', step: 'picking');
       await a.pump(AccessoryPairingStep(
         key: const ValueKey('cancelled'),
         onConnected: () {},
@@ -159,9 +159,9 @@ final onboardingScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'onboarding-first-memory',
-    title: 'Omi is already listening (first conversation)',
+    title: '小蜗 is already listening (first conversation)',
     page: 'lib/pages/onboarding/first_memory/first_memory_step.dart (FirstMemoryStep)',
-    state: 'An Omi streaming; nothing heard yet, then a few sentences heard and the voice sample 60% in',
+    state: 'A 小蜗 streaming; nothing heard yet, then a few sentences heard and the voice sample 60% in',
     run: (a) async {
       final capture = AuditVoiceCapture(device: true);
       await a.pump(FirstMemoryStep(
@@ -172,7 +172,7 @@ final onboardingScenarios = <AuditScenario>[
       ));
       await a.shot('Listening, nothing heard yet: Continue waits for words', step: 'empty');
       capture.say(
-        'Hey Omi, so this week I am mostly fixing our onboarding flow, starting with pairing, and on the '
+        'Hey 小蜗, so this week I am mostly fixing our onboarding flow, starting with pairing, and on the '
         'weekend I play a lot of Hearthstone Battlegrounds with friends.',
         voice: 0.6,
       );
@@ -182,9 +182,9 @@ final onboardingScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'onboarding-first-memory-phone',
-    title: 'Omi is listening through the phone (no Omi paired)',
+    title: '小蜗 is listening through the phone (no 小蜗 paired)',
     page: 'lib/pages/onboarding/first_memory/first_memory_step.dart (FirstMemoryStep)',
-    state: 'No Omi; phone microphone not allowed yet',
+    state: 'No 小蜗; phone microphone not allowed yet',
     run: (a) async {
       await a.pump(FirstMemoryStep(
         deviceConnected: false,

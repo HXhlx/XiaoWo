@@ -64,7 +64,7 @@ class PendingSpeakerTagAnswer {
 
 typedef ClipPlayer = Future<bool> Function(String promptId, Uint8List wav);
 
-/// Drives the "Help Omi recognize voices" card: a small daily set of short clips
+/// Drives the "Help 小蜗 recognize voices" card: a small daily set of short clips
 /// from the last 48 hours, answered one at a time. The server owns eligibility and
 /// pacing; this provider only asks once per app session window and reports what
 /// the user saw, played and answered.

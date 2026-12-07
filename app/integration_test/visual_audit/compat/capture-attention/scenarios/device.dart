@@ -41,7 +41,7 @@ final deviceScenarios = <AuditScenario>[
     id: 'device-firmware-low-battery',
     title: 'Firmware update available but the battery is too low',
     page: 'lib/pages/home/firmware_update.dart (FirmwareUpdate)',
-    state: 'Omi device on firmware 2.0.10 at 8% battery, not charging; the fixture backend offers firmware 3.0.1',
+    state: '小蜗 device on firmware 2.0.10 at 8% battery, not charging; the fixture backend offers firmware 3.0.1',
     run: (a) async {
       PackageInfo.setMockInitialValues(
         appName: 'Omi',

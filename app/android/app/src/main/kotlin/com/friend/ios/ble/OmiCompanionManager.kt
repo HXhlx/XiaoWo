@@ -33,7 +33,7 @@ class OmiCompanionManager(
 
     /**
      * Start association flow — scans for BLE devices and shows system chooser UI.
-     * Optionally filters by a service UUID (e.g., Omi service UUID).
+     * Optionally filters by a service UUID (e.g., 小蜗 service UUID).
      */
     fun associate(deviceAddress: String? = null, serviceUuid: String? = null) {
         disassociateAll()

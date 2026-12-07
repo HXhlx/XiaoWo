@@ -4,7 +4,7 @@ import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/utils/device.dart';
 
 void main() {
-  test('stock Omi names accept the factory short ID without matching variants', () {
+  test('stock 小蜗 names accept the factory short ID without matching variants', () {
     expect(DeviceUtils.isDefaultOmiName('Omi'), isTrue);
     expect(DeviceUtils.isDefaultOmiName('Omi 0BEE'), isTrue);
     expect(DeviceUtils.getDeviceImagePath(deviceName: 'Omi 0BEE'), DeviceUtils.getDeviceImagePath(deviceName: 'Omi'));
@@ -17,7 +17,7 @@ void main() {
     BtDevice device(DeviceType type, String model, {String name = 'Omi'}) =>
         BtDevice(id: 'device-id', name: name, type: type, rssi: -50, modelNumber: model);
 
-    test('normalizes Omi hardware variants', () {
+    test('normalizes 小蜗 hardware variants', () {
       expect(DeviceUtils.analyticsHardwareFamily(device(DeviceType.omi, 'Omi CV 1')), 'omi_cv1');
       expect(DeviceUtils.analyticsHardwareFamily(device(DeviceType.omi, 'Omi DevKit 2')), 'omi_devkit');
       expect(DeviceUtils.analyticsHardwareFamily(device(DeviceType.omi, 'Omi Neo')), 'omi_neo');
@@ -42,7 +42,7 @@ void main() {
 
     test('detects the spaced "Dev Kit" spelling (Friend Dev Kit 1)', () {
       expect(DeviceUtils.isOmiDevKit(deviceName: 'Friend Dev Kit 1'), isTrue);
-      expect(DeviceUtils.isOmiDevKit(modelNumber: 'Omi Dev Kit 2'), isTrue);
+      expect(DeviceUtils.isOmiDevKit(modelNumber: '小蜗 Dev Kit 2'), isTrue);
     });
 
     test('is case-insensitive', () {
@@ -67,7 +67,7 @@ void main() {
     });
   });
 
-  // The "How to use your Omi" tutorial is CV1-only. Other omi-enumerated
+  // The "How to use your 小蜗" tutorial is CV1-only. Other omi-enumerated
   // variants (DevKit, Glass, Neo, Friend) share DeviceType.omi, so isOmiCv1
   // distinguishes them by GATT model number / advertised name.
   group('DeviceUtils.isOmiCv1', () {

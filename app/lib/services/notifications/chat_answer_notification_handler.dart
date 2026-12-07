@@ -38,7 +38,7 @@ class ChatAnswerNotificationHandler {
       return;
     }
 
-    final title = (data['title']?.toString().isNotEmpty == true) ? data['title'].toString() : 'omi says';
+    final title = (data['title']?.toString().isNotEmpty == true) ? data['title'].toString() : '小蜗 says';
     final body = _resolveBody(data);
     if (body.isEmpty) {
       Logger.debug('[ChatAnswerNotification] Skipping empty body');

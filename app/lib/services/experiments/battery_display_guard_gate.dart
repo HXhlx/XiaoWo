@@ -1,6 +1,6 @@
 import 'package:omi/utils/analytics/analytics_manager.dart';
 
-/// Operational kill switch for hiding unbelievable Omi battery readings
+/// Operational kill switch for hiding unbelievable 小蜗 battery readings
 /// (BatteryDisplayPolicy). False/missing/offline/error keeps the guard on;
 /// true shows every reading exactly as the pendant reports it, from the next
 /// connection after the flag is read. Raw readings are never changed either way.

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:omi/gen/assets.gen.dart';
 import 'package:omi/ui/omi_tokens.dart';
 
-/// The decorative header of the plans sheet: an audio waveform scrolling into the Omi device on
+/// The decorative header of the plans sheet: an audio waveform scrolling into the 小蜗 device on
 /// the left and notes scrolling out on the right. Purely decorative, so it is hidden from screen
 /// readers.
 class PlansHero extends StatelessWidget {

@@ -2,7 +2,7 @@
 
 `capture_coordinator.dart` owns conversation capture in the mobile app. The
 wearable streams live; Transcribe Later is retired (SCA-4440), so no user path
-enables batch capture and startup turns the old preference off. An Omi call can suspend wearable capture. Home and onboarding
+enables batch capture and startup turns the old preference off. A 小蜗 call can suspend wearable capture. Home and onboarding
 send people without a wearable to pairing. Siri Start Listening uses that
 same device capture path.
 
@@ -20,7 +20,7 @@ Related documents:
 | `idle` | No active owner. A wearable can still be connected. |
 | `pendantLive` / `pendantPaused` | Wearable live capture, with intake blocked while muted. |
 | `pendantBatchLive` / `pendantBatchPaused` | Retained for old snapshots and contracts; unreachable while `batchModeEnabled` stays off. The device batch writer holds the recording. |
-| `callActive` | An Omi call holds the channel. A suspended wearable can resume after the call. |
+| `callActive` | A 小蜗 call holds the channel. A suspended wearable can resume after the call. |
 
 `ActiveCaptureSession` carries the account, source, transport, device identity,
 session key and recording ID. `SuspendedCapture` keeps the device and user pause

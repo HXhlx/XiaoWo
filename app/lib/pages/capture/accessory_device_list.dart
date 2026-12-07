@@ -10,7 +10,7 @@ import 'package:omi/utils/l10n_extensions.dart';
 
 /// The rows of [AccessoryPairingFlow.choices]. A row says whether its device is near the phone, marks
 /// the app's current device, and shows the connect in progress or its failure on the device it is
-/// about, so the person always sees which device the app is trying. Several identical "Omi" rows are
+/// about, so the person always sees which device the app is trying. Several identical "小蜗" rows are
 /// told apart by the end of their identifier. The trailing menu removes a device (an old pendant)
 /// from the app.
 class AccessoryDeviceList extends StatelessWidget {

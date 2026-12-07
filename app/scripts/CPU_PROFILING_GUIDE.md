@@ -1,4 +1,4 @@
-# Android CPU Profiling Guide for Omi App
+# Android CPU Profiling Guide for 小蜗 App
 
 ## Overview
 

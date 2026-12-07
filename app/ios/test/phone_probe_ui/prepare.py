@@ -35,7 +35,7 @@ targets:
     info:
       path: Host-Info.plist
       properties:
-        CFBundleDisplayName: Omi Permission Driver
+        CFBundleDisplayName: 小蜗 Permission Driver
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

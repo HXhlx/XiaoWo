@@ -26,7 +26,7 @@ import 'package:omi/utils/firmware_update_hold.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/manifest/manifest.dart';
 
-/// Why an Omi firmware update stopped, so the page can say what happened and what to do.
+/// Why a 小蜗 firmware update stopped, so the page can say what happened and what to do.
 enum FirmwareUpdateFailure {
   /// The firmware file could not be downloaded (network).
   download,
@@ -165,7 +165,7 @@ mixin FirmwareMixin<T extends StatefulWidget> on State<T> {
 
   Future<void> startDfu(BtDevice btDevice, {bool fileInAssets = false, String? zipFilePath}) async {
     if (!firmwareUpdatePolicy.allowsOmiFirmwareUpdate) {
-      Logger.debug('Omi firmware updates are unavailable in the Ray-Ban DAT build');
+      Logger.debug('小蜗 firmware updates are unavailable in the Ray-Ban DAT build');
       return;
     }
     if (isLegacySecureDFU) {

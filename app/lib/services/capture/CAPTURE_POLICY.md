@@ -51,7 +51,7 @@ policy; new application code cannot write the old keys.
 
 ## Live sources
 
-One source captures at a time: the pendant, the phone microphone, or an Omi
+One source captures at a time: the pendant, the phone microphone, or a 小蜗
 phone call. `CaptureController` owns the switch, so no caller can mix two
 sources into one transcription socket.
 
@@ -63,7 +63,7 @@ sources into one transcription socket.
   cannot reach the pendant's next conversation.
 - A pendant that connects during a phone recording waits for it the same way,
   and a pendant (dis)connecting never rolls the phone's capture session.
-- An Omi call (connecting, ringing, active) pauses a streaming pendant without
+- A 小蜗 call (connecting, ringing, active) pauses a streaming pendant without
   touching the policy or its conversation; the pendant resumes when the call
   ends. A pendant the user paused stays paused.
 - A phone pause mutes, releases the microphone and keeps the socket and the

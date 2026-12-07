@@ -31,7 +31,7 @@ class LivePreviewPluginTest < Minitest::Test
                 // iOS < 26: the SFSpeech refusal is the reason.
                 let old = S.choose(analyzer: .unavailable("os_too_old"), sfSpeech: .unavailable("speech_permission_denied"), bundledInstalled: false)
                 precondition(old == LivePreviewChoice(engine: "none", reason: "speech_permission_denied", bundledInstalled: false))
-                // iOS 26+: the analyzer's refusal is the reason; an installed Omi model is reported, not used.
+                // iOS 26+: the analyzer's refusal is the reason; an installed 小蜗 model is reported, not used.
                 let none = S.choose(analyzer: .unavailable("locale_asset_missing"), sfSpeech: .unavailable("os_engine_unavailable"), bundledInstalled: true)
                 precondition(none == LivePreviewChoice(engine: "none", reason: "locale_asset_missing", bundledInstalled: true))
                 // Unknown reasons never leak onto the closed wire set.

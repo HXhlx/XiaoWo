@@ -16,8 +16,8 @@ import 'package:omi/utils/other/temp.dart';
 typedef EntityPageLoader = Future<ApiResult<EntityPageData>> Function(String entityId);
 typedef EntityCorrectionSender = Future<ApiResult<void>> Function(String entityId, String text);
 
-/// A person, organization or project page that Omi keeps current: a short summary, the open
-/// threads, what Omi knows (each fact with its source), and recent conversations. One template
+/// A person, organization or project page that 小蜗 keeps current: a short summary, the open
+/// threads, what 小蜗 knows (each fact with its source), and recent conversations. One template
 /// for every entity type; sections without content are left out.
 class EntityPage extends StatefulWidget {
   const EntityPage({super.key, required this.entityId, this.load, this.sendCorrection});

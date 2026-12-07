@@ -62,7 +62,7 @@ class BleCompanionService : CompanionDeviceService() {
     }
 
     private fun handleDeviceDisappeared() {
-        // Intentionally a no-op. Omi holds a live connection, and a connected BLE peripheral stops
+        // Intentionally a no-op. 小蜗 holds a live connection, and a connected BLE peripheral stops
         // advertising — so the OS fires BLE_DISAPPEARED while we are connected and streaming.
         // Stopping the service here tears down a healthy link (and then flaps). A genuinely off /
         // out-of-range device is handled by the parked autoConnect, which is low power and

@@ -215,7 +215,7 @@ struct OmiNativeAPI {
         else { throw SiriSession.Failure.server }
         return answer
     }
-    /// Mobile Ask Omi uses the same authenticated, persistent chat stream as
+    /// Mobile Ask 小蜗 uses the same authenticated, persistent chat stream as
     /// MessageProvider. Only a terminal done frame is a completed answer.
     func ask(question: String, owner config: SiriSession.Config) async throws -> String {
         try await withThrowingTaskGroup(of: String.self) { group in

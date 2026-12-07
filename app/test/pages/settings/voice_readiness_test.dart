@@ -157,7 +157,7 @@ void main() {
 
       expect(settings.cloudWrites, 1);
       expect(find.byKey(const Key('voice_setup_ready')), findsOneWidget);
-      expect(find.text('Voices Omi recognizes: 0/1'), findsOneWidget);
+      expect(find.text('Voices 小蜗 recognizes: 0/1'), findsOneWidget);
     });
 
     testWidgets('folds to one line that counts recognized voices once setup is done', (tester) async {
@@ -167,7 +167,7 @@ void main() {
         VoiceSetupCard(people: [_person('Maya', readiness: 'ready'), _person('Jordan'), _person('Sam')]),
       );
       expect(find.byKey(const Key('voice_setup_ready')), findsOneWidget);
-      expect(find.text('Voices Omi recognizes: 1/3'), findsOneWidget);
+      expect(find.text('Voices 小蜗 recognizes: 1/3'), findsOneWidget);
       expect(find.byKey(const Key('voice_setup_step_cloudAudio')), findsNothing);
     });
 
@@ -218,7 +218,7 @@ void main() {
       await tester.tap(find.byKey(const Key('voice_blocker_fix_rememberVoicesOff')));
       await tester.pumpAndSettle();
       expect(settings.rememberVoices, isTrue);
-      // Turning it on does not retry the earlier label: no promise that Omi will now learn the voice.
+      // Turning it on does not retry the earlier label: no promise that 小蜗 will now learn the voice.
       expect(find.byKey(const Key('voice_blocker_labelAgain')), findsOneWidget);
       expect(find.text('Voice not learned yet'), findsOneWidget);
     });
@@ -230,7 +230,7 @@ void main() {
         SpeakerTagOutcomeCard(outcome: settled('needs_more_speech'), onClose: () {}),
       );
       expect(find.byKey(const Key('speaker_tag_outcome_voice_needs_more_speech')), findsOneWidget);
-      expect(find.text('Teach Omi'), findsNothing);
+      expect(find.text('Teach 小蜗'), findsNothing);
     });
 
     testWidgets('without the settings providers the old states still render', (tester) async {
@@ -276,7 +276,7 @@ void main() {
   group('PersonVoiceStatus', () {
     testWidgets('a recognized voice says so', (tester) async {
       await _pump(tester, _Settings(cloudAudio: false), PersonVoiceStatus(person: _person('Maya', readiness: 'ready')));
-      expect(find.text("Omi recognizes Maya's voice"), findsOneWidget);
+      expect(find.text("小蜗 recognizes Maya's voice"), findsOneWidget);
     });
 
     testWidgets('a person with no sample and cloud audio off gets the fix', (tester) async {
@@ -333,7 +333,7 @@ void main() {
         expect(find.byKey(const Key('person_voice_pending')), findsOneWidget);
         await tester.pumpAndSettle();
         expect(reads, 2);
-        expect(find.text("Omi recognizes Maya's voice"), findsOneWidget);
+        expect(find.text("小蜗 recognizes Maya's voice"), findsOneWidget);
       });
 
       testWidgets('stops spinning after a bounded wait and offers Try Again', (tester) async {

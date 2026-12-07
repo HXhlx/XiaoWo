@@ -97,7 +97,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
   static const int kPermissionsPage = 5;
   static const int kSpeechProfilePage = 6; // Guided voice introduction
   static const int kKnowledgeGraphPage = 7; // Memory graph preview
-  static const int kSetupPage = 8; // "Setting up your Omi" + rating pre-prompt; flag-gated, else skipped
+  static const int kSetupPage = 8; // "Setting up your 小蜗" + rating pre-prompt; flag-gated, else skipped
   static const int kCompletePage = 9; // Capture choice; keep persisted index stable.
 
   /// The steps the progress dots count, in order. Auth, consent and the completion screen are not
@@ -215,7 +215,7 @@ class _OnboardingWrapperState extends State<OnboardingWrapper>
 
   /// A returning account (onboarding already done on the server) goes straight Home. Home asks for
   /// notifications next to the first daily recap and for location at the first recording, instead
-  /// of a permissions screen before Omi has shown anything.
+  /// of a permissions screen before 小蜗 has shown anything.
   Future<void> _routeHome(BuildContext context) async {
     if (_entryPage != null) _stepTelemetry.exit();
     if (context.mounted) {

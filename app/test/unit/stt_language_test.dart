@@ -79,7 +79,7 @@ void main() {
     expect(prefs.getConfigForProvider(SttProvider.deepgram)?.language, 'fr');
   });
 
-  test('nothing changes when Omi transcribes', () async {
+  test('nothing changes when 小蜗 transcribes', () async {
     expect(await SttLanguage.syncToPrimary('de', previous: 'es'), isFalse);
     expect(SharedPreferencesUtil().customSttConfig.isEnabled, isFalse);
   });

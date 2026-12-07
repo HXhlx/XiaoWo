@@ -68,7 +68,7 @@ class ChatComposerSideButton extends StatelessWidget {
   }
 }
 
-/// Who answers: Omi or the chat app picked for this thread, as a small chip in the composer.
+/// Who answers: 小蜗 or the chat app picked for this thread, as a small chip in the composer.
 /// Tapping it opens the chat apps drawer.
 class ChatAppChip extends StatelessWidget {
   const ChatAppChip({super.key, required this.name, required this.avatar, required this.onPressed});

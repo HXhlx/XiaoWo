@@ -1,6 +1,6 @@
 # E2E Flow: Conversations — view conversation list, detail (summary/transcript/action items), filter by folder tab
 # Tests: Navigate conversations list, open detail, switch tabs, star conversation, three-dot menu, folder tab filtering
-# Core feature: reviewing past conversations captured by Omi
+# Core feature: reviewing past conversations captured by 小蜗
 
 version: 2
 name: conversations

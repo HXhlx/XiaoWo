@@ -42,7 +42,7 @@ void main() {
         await pump(tester, ChannelSettingsPage(linkId: linkIdTelegram));
         expect(find.text('@sam'), findsOneWidget);
         expect(find.textContaining('Connected'), findsOneWidget);
-        expect(find.text('Show these chats in the Omi app'), findsOneWidget);
+        expect(find.text('Show these chats in the 小蜗 app'), findsOneWidget);
         expect(
           find.text('Off: you only see them in Telegram.'),
           findsOneWidget,
@@ -238,7 +238,7 @@ void main() {
       (tester) async {
         final api = sessionsApi(
           sessions: [
-            session('app', title: 'Ask Omi chat'),
+            session('app', title: 'Ask 小蜗 chat'),
             session('tg', link: linkIdTelegram),
             session('im', link: linkIdIMessage, title: 'Other'),
           ],
@@ -250,7 +250,7 @@ void main() {
         );
         expect(find.text('Telegram chats'), findsOneWidget);
         expect(find.text('Offsite'), findsOneWidget);
-        expect(find.text('Ask Omi chat'), findsNothing);
+        expect(find.text('Ask 小蜗 chat'), findsNothing);
         expect(find.text('Other'), findsNothing);
         expect(find.textContaining('Reply in Telegram.'), findsOneWidget);
 
@@ -261,7 +261,7 @@ void main() {
           findsOneWidget,
         );
         expect(
-          find.text('Read-only. Reply to Omi in Telegram.'),
+          find.text('Read-only. Reply to 小蜗 in Telegram.'),
           findsOneWidget,
         );
         expect(find.byType(TextField), findsNothing);

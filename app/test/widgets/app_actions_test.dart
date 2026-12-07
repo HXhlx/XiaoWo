@@ -1,5 +1,5 @@
 /// One app action button with one meaning everywhere, and one consent question before an app
-/// that works outside Omi gets data (mobile UX contract, lane 3 #18/#19).
+/// that works outside 小蜗 gets data (mobile UX contract, lane 3 #18/#19).
 library;
 
 import 'package:flutter/material.dart';
@@ -99,7 +99,7 @@ void main() {
     await tearDownProvider(tester);
   });
 
-  testWidgets('Enable on an in-Omi app enables it in place', (tester) async {
+  testWidgets('Enable on an in-小蜗 app enables it in place', (tester) async {
     await pump(tester, _app());
     await tester.tap(find.text('Enable'));
     await tester.pumpAndSettle();

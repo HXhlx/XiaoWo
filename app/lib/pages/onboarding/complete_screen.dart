@@ -13,7 +13,7 @@ import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 import 'first_capture_layout.dart';
 
-/// The last onboarding step puts the device first: pair an Omi (the one main action), get one if
+/// The last onboarding step puts the device first: pair a 小蜗 (the one main action), get one if
 /// the reader has none (the store, in-app), or skip and go straight to Home without waiting.
 /// Keeps completion at persisted index 9; pairing never marks onboarding complete until it
 /// succeeds or the reader explicitly skips.

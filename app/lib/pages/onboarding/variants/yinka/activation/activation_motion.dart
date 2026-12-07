@@ -39,7 +39,7 @@ List<String> activationTokens(String text) => text
   return (reached: reached, match: found / heard.length);
 }
 
-/// The dictation card. Before Omi's words come back (they come a sentence at a time), the script
+/// The dictation card. Before 小蜗's words come back (they come a sentence at a time), the script
 /// lights up word by word while the reader's voice is heard, with a soft tick per word, and waits
 /// when they pause. When a sentence arrives it either confirms the script (the lit words turn solid)
 /// or, when the reader said something else, their own words ink in instead. A waveform along the
@@ -57,7 +57,7 @@ class ReadAlongCard extends StatefulWidget {
 
   final String script;
 
-  /// What Omi heard so far (whole sentences).
+  /// What 小蜗 heard so far (whole sentences).
   final ValueListenable<String> live;
 
   /// Voice loudness, 0..1.
@@ -65,8 +65,8 @@ class ReadAlongCard extends StatefulWidget {
   final bool listening;
   final TextStyle style;
 
-  /// False when the voice level is not available (talking through the Omi): the highlight then
-  /// moves at speaking pace, a few words ahead of what Omi confirmed at most.
+  /// False when the voice level is not available (talking through the 小蜗): the highlight then
+  /// moves at speaking pace, a few words ahead of what 小蜗 confirmed at most.
   final bool levelDriven;
 
   @override
@@ -91,7 +91,7 @@ class _ReadAlongCardState extends State<ReadAlongCard> with SingleTickerProvider
   final List<double> _history = List.filled(_bars, 0, growable: true);
   double _sinceSample = 0;
 
-  /// When each word was heard by Omi (script index, or own-word index): drives its flash.
+  /// When each word was heard by 小蜗 (script index, or own-word index): drives its flash.
   final Map<int, DateTime> _heardAt = {};
   int _ownSeen = 0;
   static const _flash = Duration(milliseconds: 750);
@@ -127,7 +127,7 @@ class _ReadAlongCardState extends State<ReadAlongCard> with SingleTickerProvider
         landed = count > _ownSeen;
         _ownSeen = math.max(_ownSeen, count);
       } else if (p.reached > _confirmed) {
-        // Omi's words landed: each newly heard word flashes in turn.
+        // 小蜗's words landed: each newly heard word flashes in turn.
         for (var i = _confirmed; i < p.reached; i++) {
           _heardAt[i] = now.add(Duration(milliseconds: 45 * (i - _confirmed)));
         }
@@ -139,7 +139,7 @@ class _ReadAlongCardState extends State<ReadAlongCard> with SingleTickerProvider
     if (landed) OmiHaptics.light();
   }
 
-  /// 1 the moment a word is heard by Omi, easing to 0 over [_flash]; 0 when not flashing.
+  /// 1 the moment a word is heard by 小蜗, easing to 0 over [_flash]; 0 when not flashing.
   double _flashOf(int i) {
     final at = _heardAt[i];
     if (at == null) return 0;
@@ -217,8 +217,8 @@ class _ReadAlongCardState extends State<ReadAlongCard> with SingleTickerProvider
     );
   }
 
-  /// Three clear states: not said yet (faint), heard by the microphone but not yet by Omi (grey),
-  /// and heard by Omi (full ink, arriving with a flash behind it).
+  /// Three clear states: not said yet (faint), heard by the microphone but not yet by 小蜗 (grey),
+  /// and heard by 小蜗 (full ink, arriving with a flash behind it).
   Widget _word(int i, bool reduce) {
     final lit = (_cursor - i).clamp(0.0, 1.0);
     final confirmed = i < _confirmed;
@@ -231,7 +231,7 @@ class _ReadAlongCardState extends State<ReadAlongCard> with SingleTickerProvider
         lift: lift);
   }
 
-  /// The moment Omi hears a word: a soft highlight behind it and a small pop, fading out.
+  /// The moment 小蜗 hears a word: a soft highlight behind it and a small pop, fading out.
   Widget _flashWord(Widget word, double f, {double lift = 0}) {
     return Transform.translate(
       offset: Offset(0, lift),
@@ -362,7 +362,7 @@ const _fillerWords = {
 
 /// "Summarizing…": the reader's words stay in the same card and visibly condense. Filler words fade
 /// and fold away, the words that matter draw together and darken, and the card shrinks around them;
-/// then a light passes over what is left while Omi finishes.
+/// then a light passes over what is left while 小蜗 finishes.
 class CompactingCard extends StatefulWidget {
   const CompactingCard({super.key, required this.text, required this.style});
 
@@ -485,7 +485,7 @@ class _CompactingCardState extends State<CompactingCard> with TickerProviderStat
   }
 }
 
-/// Where the ✓ was while Omi writes: the same dark circle, holding three lines that shorten into
+/// Where the ✓ was while 小蜗 writes: the same dark circle, holding three lines that shorten into
 /// one and grow back, over and over — notes condensing.
 class CondensingControl extends StatefulWidget {
   const CondensingControl({super.key});
@@ -635,7 +635,7 @@ class _SummaryRevealState extends State<SummaryReveal> with SingleTickerProvider
 @visibleForTesting
 typedef SummaryLine = ({String text, bool heading, bool bullet});
 
-/// Omi's notes arrive as light markdown; the onboarding card shows them as text: headings become
+/// 小蜗's notes arrive as light markdown; the onboarding card shows them as text: headings become
 /// short bold lines, `-`/`*` items become bullets, emphasis markers go, blank lines collapse.
 @visibleForTesting
 List<SummaryLine> summaryLines(String markdown) {

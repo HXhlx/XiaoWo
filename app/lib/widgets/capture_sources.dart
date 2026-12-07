@@ -39,7 +39,7 @@ abstract final class CaptureSources {
       case 'system_audio':
         return context.l10n.systemAudio;
       // The wearable is "Pendant" wherever a capture source is named (design ruling 2026-09-24),
-      // never "Omi", which is the app.
+      // never "Omi" (now "小蜗"), which is the app.
       case 'omi':
         return context.l10n.captureSourcePendant;
       case 'phone':

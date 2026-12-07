@@ -42,17 +42,17 @@ class FlutterLaunchEngineGuardTest < Minitest::Test
 
                 let debugNotice = FlutterLaunchEngineGuard.unavailableNotice(
                     debugBuild: true,
-                    bundleDisplayName: "Omi Dev"
+                    bundleDisplayName: "小蜗 Dev"
                 )
-                precondition(debugNotice.contains("Omi Dev"))
+                precondition(debugNotice.contains("小蜗 Dev"))
                 precondition(debugNotice.contains("flutter run"))
                 precondition(debugNotice.contains("OMI_MOBILE_BUILD_MODE=profile"))
 
                 let releaseNotice = FlutterLaunchEngineGuard.unavailableNotice(
                     debugBuild: false,
-                    bundleDisplayName: "Omi"
+                    bundleDisplayName: "小蜗"
                 )
-                precondition(releaseNotice.contains("Omi"))
+                precondition(releaseNotice.contains("小蜗"))
                 precondition(!releaseNotice.contains("OMI_MOBILE_BUILD_MODE"))
             }
         }

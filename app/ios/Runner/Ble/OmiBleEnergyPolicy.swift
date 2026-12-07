@@ -40,7 +40,7 @@ enum OmiBleEnergyPolicy {
     }
 }
 
-/// Pure decoder for the append-only Omi Diagnostics GATT value.
+/// Pure decoder for the append-only 小蜗 Diagnostics GATT value.
 enum OmiBleFirmwareDiagnostics {
     static func parse(_ data: Data, timestampMs: Int64) -> [String: Any]? {
         guard data.count >= 25, data[0] != 0 else { return nil }

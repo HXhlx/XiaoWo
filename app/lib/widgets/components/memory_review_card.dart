@@ -21,7 +21,7 @@ enum MemoryReviewSource {
   const MemoryReviewSource(this.analyticsValue);
 }
 
-/// "Things I learned today" — up to three memories Omi stored, each with
+/// "Things I learned today" — up to three memories 小蜗 stored, each with
 /// confirm / drop / correct controls.
 ///
 /// The card owns no verdict state. Every row reads `userReview`/`edited` live

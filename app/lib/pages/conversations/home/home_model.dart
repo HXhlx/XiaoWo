@@ -39,7 +39,7 @@ enum HomeLiveKind {
   /// A streaming capture the server has no conversation for yet (or between two).
   capture,
 
-  /// An Omi call.
+  /// A 小蜗 call.
   call,
 }
 

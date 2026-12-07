@@ -107,7 +107,7 @@ class _FindDevicesPageState extends State<FindDevicesPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Stays mounted: it owns the connection listener. Once the scan has ended with nothing
-            // found it draws nothing, so "Searching for devices" does not sit above "No Omi Found".
+            // found it draws nothing, so "Searching for devices" does not sit above "No 小蜗 Found".
             FoundDevices(
               goNext: widget.goNext,
               isFromOnboarding: widget.isFromOnboarding,

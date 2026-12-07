@@ -25,7 +25,7 @@ class MessagingChannelsApi {
 
   static String _id(String id) => Uri.encodeComponent(id);
 
-  /// [kind] is `token` (app-to-channel deep link) or `code` (the user texts it to Omi).
+  /// [kind] is `token` (app-to-channel deep link) or `code` (the user texts it to 小蜗).
   Future<ApiResult<wire.GeneratedChannelLinkProof>> mintProof({
     required String channel,
     required String provider,

@@ -23,7 +23,7 @@ import 'package:omi/widgets/footer_glass.dart';
 
 /// Ends the conversation this phone is capturing: the same action as a pendant double-tap
 /// (`CaptureProvider.forceProcessingCurrentConversation`). It sits in the live conversation's detail
-/// bar beside Ask Omi, never on Home.
+/// bar beside Ask 小蜗, never on Home.
 ///
 /// An overlapping transcript segment or the verified source recording establishes ownership.
 /// A live window on another device must never end this phone's capture.
@@ -260,12 +260,12 @@ class _LiveConversationEndButtonState extends State<LiveConversationEndButton> {
             child: InkWell(
               borderRadius: OmiRadius.pillAll,
               onTap: end,
-              // At most half the bar, so Ask Omi keeps its room; a long translation scales down on one
+              // At most half the bar, so Ask 小蜗 keeps its room; a long translation scales down on one
               // line, then ellipsizes, rather than overflowing a 320pt screen.
               child: ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.45),
                 child: ExperimentalDesign.of(context)
-                    // As wide as its short label needs, so Ask Omi keeps the middle of the bar.
+                    // As wide as its short label needs, so Ask 小蜗 keeps the middle of the bar.
                     ? IntrinsicWidth(
                         child: widget.flatRed
                             ? PressSwell(

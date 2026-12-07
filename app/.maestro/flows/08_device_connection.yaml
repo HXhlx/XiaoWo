@@ -1,8 +1,8 @@
-# Flow: Device Connection — Pair Omi hardware via BLE
+# Flow: Device Connection — Pair 小蜗 hardware via BLE
 # Tags: device_required, connection
-# Tests: Navigate to device pairing, scan for devices, connect to Omi
-# Requires: User signed in, physical Omi device powered on and nearby
-# NOTE: This flow requires a physical Omi device. Skip in simulator-only runs.
+# Tests: Navigate to device pairing, scan for devices, connect to 小蜗
+# Requires: User signed in, physical 小蜗 device powered on and nearby
+# NOTE: This flow requires a physical 小蜗 device. Skip in simulator-only runs.
 
 appId: com.friend.ios.dev
 tags:

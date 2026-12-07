@@ -117,7 +117,7 @@ void main() {
     await tester.tap(offlineSync);
     await tester.pumpAndSettle();
 
-    expect(find.text('Connect your Omi to sync.'), findsOneWidget);
+    expect(find.text('Connect your 小蜗 to sync.'), findsOneWidget);
     expect(find.text('Offline Sync unavailable'), findsNothing);
   });
 
@@ -155,7 +155,7 @@ void main() {
     expect(find.text('Pause/Resume Recording'), findsNothing);
   });
 
-  testWidgets('Find triggers one guarded request for a connected Omi', (tester) async {
+  testWidgets('Find triggers one guarded request for a connected 小蜗', (tester) async {
     final findCompleter = Completer<bool>();
     final provider = _StubDeviceProvider(
       device: BtDevice(id: 'omi-1', name: 'Omi', type: DeviceType.omi, rssi: -40),

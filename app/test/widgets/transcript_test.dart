@@ -120,7 +120,7 @@ void main() {
 
   group('Speaker label display', () {
     for (final source in ['auto', 'manual']) {
-      testWidgets('Omi speaker with $source label stays inert', (tester) async {
+      testWidgets('小蜗 speaker with $source label stays inert', (tester) async {
         await setupSharedPreferences();
         var edits = 0;
         final segment = segmentFor('omi', omiSpeakerId)..speakerLabelSource = source;
@@ -131,8 +131,8 @@ void main() {
         ));
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('edit_speaker_label_omi')), findsNothing);
-        expect(find.text('Omi'), findsOneWidget);
-        await tester.tap(find.text('Omi'));
+        expect(find.text('小蜗'), findsOneWidget);
+        await tester.tap(find.text('小蜗'));
         await tester.pump();
         expect(edits, 0);
       });
@@ -1338,15 +1338,15 @@ void main() {
         }
       });
 
-      testWidgets('consecutive Omi lines do not group', (tester) async {
+      testWidgets('consecutive 小蜗 lines do not group', (tester) async {
         await setupSharedPreferences();
         await pumpDetail(tester, [
-          line('o1', omiSpeakerId, 'Omi first.', 0),
-          line('o2', omiSpeakerId, 'Omi second.', 10),
+          line('o1', omiSpeakerId, '小蜗 first.', 0),
+          line('o2', omiSpeakerId, '小蜗 second.', 10),
         ]);
         await tester.pumpAndSettle();
 
-        expect(find.text('Omi'), findsNWidgets(2));
+        expect(find.text('小蜗'), findsNWidgets(2));
         expect(find.text('0:00'), findsOneWidget);
         expect(find.text('0:10'), findsOneWidget);
       });

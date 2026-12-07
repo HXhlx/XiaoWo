@@ -112,10 +112,10 @@ class ConversationBottomBar extends StatefulWidget {
   final Function(Future<void> Function(double start, double end))? onSeekFunctionReady;
   final VoidCallback? onAudioInteraction;
 
-  /// Opens Ask Omi about this conversation; the detail bar's Ask button and Ask Omi bar.
+  /// Opens Ask 小蜗 about this conversation; the detail bar's Ask button and Ask 小蜗 bar.
   final VoidCallback? onAskOmi;
 
-  /// Experimental design: Ask Omi drawn as shown-but-not-usable-yet (the Listening layout's look).
+  /// Experimental design: Ask 小蜗 drawn as shown-but-not-usable-yet (the Listening layout's look).
   /// The page that replaced the Listening layout starts with it and drops it, so the button fades
   /// to usable in place.
   final bool askDimmed;
@@ -1275,11 +1275,11 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
   }
 
   /// The detail page's one bar (v3): on Transcript the recording's waveform player with a round Ask
-  /// button beside it; on Summary, or a conversation without audio, the Ask Omi bar alone. The
+  /// button beside it; on Summary, or a conversation without audio, the Ask 小蜗 bar alone. The
   /// summarizing app is picked from the ⋯ menu. A conversation still in progress that this phone is
-  /// capturing has End Conversation beside Ask Omi, the pendant double-tap's action.
+  /// capturing has End Conversation beside Ask 小蜗, the pendant double-tap's action.
   /// Reliability experiment no_live_player: a conversation still in progress has no audio player.
-  /// Its audio is still arriving, and the bar's room goes to Ask Omi and End Conversation. Off, the
+  /// Its audio is still arriving, and the bar's room goes to Ask 小蜗 and End Conversation. Off, the
   /// player shows over the audio saved so far.
   bool _noPlayerWhileLive(bool v3) =>
       v3 &&
@@ -1297,14 +1297,14 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
       final exp = ExperimentalDesign.of(context);
       final currentLiveId = context.select<ConversationsV3Provider?, String?>((v3) => v3?.live?.id);
       final liveDevice = context.select<ConversationsV3Provider?, String?>((v3) => v3?.live?.v3?.captureDeviceId);
-      // Experimental design: when this phone captures the conversation, the bar is Pause, Ask Omi
-      // and End. Pause and Ask Omi are frosted white buttons; End is a flat red pill.
+      // Experimental design: when this phone captures the conversation, the bar is Pause, Ask 小蜗
+      // and End. Pause and Ask 小蜗 are frosted white buttons; End is a flat red pill.
       final mine = exp &&
           context.select<CaptureProvider?, bool>((capture) =>
               capture != null &&
               LiveConversationEndButton.phoneCaptures(widget.conversation!, capture,
                   currentLiveId: currentLiveId, liveCaptureDeviceId: liveDevice));
-      // End is on both tabs: beside Ask Omi, or beside the player's round Ask button.
+      // End is on both tabs: beside Ask 小蜗, or beside the player's round Ask button.
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: OmiSpacing.md),
         child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -1351,7 +1351,7 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     widget.onAskOmi?.call();
   }
 
-  /// "Ask Omi", centred in a full-width 56 pt capsule.
+  /// "Ask 小蜗", centred in a full-width 56 pt capsule.
   Widget _buildAskBar(BuildContext context) {
     final label = context.l10n.askOmi;
     return Semantics(

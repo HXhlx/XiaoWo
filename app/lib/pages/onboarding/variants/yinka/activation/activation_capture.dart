@@ -21,7 +21,7 @@ import 'package:omi/utils/audio/wav_bytes.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
-/// What the first-run dictation became: the conversation Omi wrote from it, or (when Omi could not
+/// What the first-run dictation became: the conversation 小蜗 wrote from it, or (when 小蜗 could not
 /// make one in time, or judged it not worth keeping) just the words the reader said.
 @immutable
 class ActivationResult {
@@ -40,10 +40,10 @@ class ActivationResult {
   final String overview;
   final List<String> tasks;
 
-  /// Omi had not finished its notes when the reader was moved on; they land on Home later.
+  /// 小蜗 had not finished its notes when the reader was moved on; they land on Home later.
   final bool notesPending;
 
-  /// Omi wrote notes from it; otherwise only [transcript] is shown.
+  /// 小蜗 wrote notes from it; otherwise only [transcript] is shown.
   bool get hasNotes => title.isNotEmpty || overview.isNotEmpty;
 }
 
@@ -51,31 +51,31 @@ class ActivationResult {
 enum ActivationStart {
   listening,
 
-  /// The reader's Omi is not streaming and the phone microphone is not allowed yet: ask for it first.
+  /// The reader's 小蜗 is not streaming and the phone microphone is not allowed yet: ask for it first.
   needsMicrophone,
   failed,
 }
 
-/// The recording behind the first-run "Tell Omi about your day" step.
+/// The recording behind the first-run "Tell 小蜗 about your day" step.
 ///
 /// Uses the app's own capture pipeline, so the dictation becomes a real conversation that is first
-/// on Home: through the reader's Omi when it is already streaming, otherwise through the phone
+/// on Home: through the reader's 小蜗 when it is already streaming, otherwise through the phone
 /// microphone. Replaceable in tests.
 abstract class ActivationCapture {
-  /// Whether the words come from the reader's Omi (true) or the phone microphone.
+  /// Whether the words come from the reader's 小蜗 (true) or the phone microphone.
   bool get usesDevice;
 
   /// What has been heard since [start], updated live.
   ValueListenable<String> get liveText;
 
-  /// How loud the audio coming in is, 0–1, updated live: Omi visibly hears the person before any
+  /// How loud the audio coming in is, 0–1, updated live: 小蜗 visibly hears the person before any
   /// words come back.
   ValueListenable<double> get level;
 
   /// Starts listening.
   Future<ActivationStart> start();
 
-  /// Stops listening and waits (up to [timeout]) for Omi's notes.
+  /// Stops listening and waits (up to [timeout]) for 小蜗's notes.
   Future<ActivationResult> finish({Duration timeout});
 
   /// Stops listening without making notes.
@@ -88,7 +88,7 @@ class PipelineActivationCapture implements ActivationCapture {
         _conversations = context.read<ConversationProvider>(),
         _home = context.read<HomeProvider>();
 
-  /// The reader connected an Omi: wait for it to stream rather than taking over with the phone.
+  /// The reader connected a 小蜗: wait for it to stream rather than taking over with the phone.
   final bool expectDevice;
 
   final CaptureProvider _capture;
@@ -108,7 +108,7 @@ class PipelineActivationCapture implements ActivationCapture {
   DateTime? _listeningSince;
 
   /// The phone dictation's own audio, kept to enroll the reader's voice (the old voice step did this;
-  /// without it Omi cannot tell the reader apart from the people they talk to).
+  /// without it 小蜗 cannot tell the reader apart from the people they talk to).
   final BytesBuilder _voice = BytesBuilder(copy: false);
 
   // 16 kHz mono PCM16. The server takes 5–180 s; a few sentences is plenty.
@@ -151,7 +151,7 @@ class PipelineActivationCapture implements ActivationCapture {
     try {
       // Live words need the streaming transport, not "transcribe later".
       await _capture.suspendBatchModeForOnboarding();
-      // A just-connected Omi can take a moment to start streaming.
+      // A just-connected 小蜗 can take a moment to start streaming.
       for (var waited = 0; expectDevice && !_isDeviceRecording && waited < 5000; waited += 250) {
         await Future<void>.delayed(const Duration(milliseconds: 250));
         if (_cancelled) return ActivationStart.failed;
@@ -160,11 +160,11 @@ class PipelineActivationCapture implements ActivationCapture {
       _device = _isDeviceRecording;
       if (_device) {
         _capture.deviceAudioTap = (packet) => _meter(_packetLevel(packet));
-        // The Omi has been listening since it connected (unboxing, the screens before this one).
+        // The 小蜗 has been listening since it connected (unboxing, the screens before this one).
         // Close that first, so the dictation is a conversation of its own.
         if (_capture.segments.isNotEmpty) await _capture.forceProcessingCurrentConversation();
       } else {
-        // Conversations are captured only by a wearable (SCA-4440): with no Omi streaming there is
+        // Conversations are captured only by a wearable (SCA-4440): with no 小蜗 streaming there is
         // nothing to listen through.
         return ActivationStart.failed;
       }

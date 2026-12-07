@@ -1,6 +1,6 @@
 # E2E Flow: Apps Marketplace — browse, search, view app detail, install
 # Tests: Navigate to Apps tab, browse featured apps, view categories, open app detail, verify capabilities
-# Core feature: discovering and installing AI apps that enhance Omi conversations
+# Core feature: discovering and installing AI apps that enhance 小蜗 conversations
 
 version: 2
 name: apps-marketplace
@@ -43,7 +43,7 @@ steps:
         min: 6
     evidence:
       - screenshot: step-S2.webp
-    note: "Marketplace layout: green Omi icon (top-left), settings icon (top-right), 'Create Your Own App' banner, search bar, Featured section with 3 apps, External Integration section, Notification section. Each app shows: icon, name, category, Install/Open button."
+    note: "Marketplace layout: green 小蜗 icon (top-left), settings icon (top-right), 'Create Your Own App' banner, search bar, Featured section with 3 apps, External Integration section, Notification section. Each app shows: icon, name, category, Install/Open button."
 
   - id: S3
     name: Scroll to see more categories

@@ -12,14 +12,14 @@ tags:
 
 # Navigate to chat (bottom nav or home shortcut)
 - tapOn:
-    text: "Chat|Ask Omi|What's on your mind"
+    text: "Chat|Ask 小蜗|What's on your mind"
     optional: true
 - takeScreenshot: "05_chat_open"
 
 # Verify chat screen is displayed
 - extendedWaitUntil:
     visible:
-      text: "Chat|Ask Omi|What's on your mind|Type a message"
+      text: "Chat|Ask 小蜗|What's on your mind|Type a message"
     timeout: 5000
 
 # Type a message in the chat input

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize the lag capture in an Omi mobile debug log.
+"""Summarize the lag capture in a 小蜗 mobile debug log.
 
 Usage: python3 app/tool/lag_report.py omi_debug_YYYYMMDD.log [more.log ...]
 

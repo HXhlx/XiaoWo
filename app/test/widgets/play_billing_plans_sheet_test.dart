@@ -1386,13 +1386,13 @@ void main() {
     expect(find.text('In 7 days'), findsNothing);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-  testWidgets('Restore says when the purchase belongs to another Omi account', (tester) async {
+  testWidgets('Restore says when the purchase belongs to another 小蜗 account', (tester) async {
     final world = await _pump(tester, [_response()]);
     world.server.answer = (_, __) => const PlayVerifyResult('error', code: 'purchase_owned_elsewhere');
     world.platform.owned = [playPurchase(PurchaseStatus.restored, token: 'theirs')];
     await tester.tap(find.byKey(const Key('play_restore')));
     await tester.pumpAndSettle();
-    expect(find.text('This Google Play purchase belongs to another Omi account.'), findsOneWidget);
+    expect(find.text('This Google Play purchase belongs to another 小蜗 account.'), findsOneWidget);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   testWidgets('a Play subscriber on iOS sees Managed in Google Play, not Stripe', (tester) async {
@@ -1405,7 +1405,7 @@ void main() {
 
   test('server refusal codes map to plain messages', () async {
     final l10n = await AppLocalizations.delegate.load(const Locale('en'));
-    expect(playRefusalMessage(l10n, 'purchase_owned_elsewhere'), contains('another Omi account'));
+    expect(playRefusalMessage(l10n, 'purchase_owned_elsewhere'), contains('another 小蜗 account'));
     expect(playRefusalMessage(l10n, null), contains("couldn't confirm"));
     expect(const PlayVerifyResult('active').retryable, isFalse);
   });

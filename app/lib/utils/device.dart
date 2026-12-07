@@ -155,7 +155,7 @@ class DeviceUtils {
         } else {
           return (
             status: FirmwareUpdateCheck.updateAvailable,
-            message: 'A new version is available! Update your Omi now.',
+            message: 'A new version is available! Update your 小蜗 now.',
             version: latestVersionStr,
           );
         }
@@ -169,7 +169,7 @@ class DeviceUtils {
     }
   }
 
-  /// Whether an Omi-type device is a DevKit board rather than the consumer
+  /// Whether an 小蜗-type device is a DevKit board rather than the consumer
   /// pendant. Match on `DEVKIT`/`DEV KIT` (both spellings ship, e.g.
   /// "Friend Dev Kit 1"), not a loose `DEV` — the consumer's default model
   /// fallback is `'Omi Device'`.
@@ -186,7 +186,7 @@ class DeviceUtils {
   /// Whether a [DeviceType.omi] device is the consumer CV1 pendant rather than
   /// another omi-enumerated variant (DevKit 1/2, Glass, Neo, Friend), which all
   /// report the same DeviceType. Used to scope CV1-only UI like the "How to use
-  /// your Omi" button tutorial. Callers must have already checked the device is
+  /// your 小蜗" button tutorial. Callers must have already checked the device is
   /// [DeviceType.omi]. CV1 reports `'Omi CV 1'` (or the `'Omi Device'` fallback
   /// when the GATT model read fails), so match by excluding the known non-CV1
   /// variants instead of allow-listing an exact CV1 string.
@@ -351,14 +351,14 @@ class DeviceUtils {
     return getDeviceImagePath(deviceType: device.type, modelNumber: device.modelNumber, deviceName: device.name);
   }
 
-  /// Get device image with connection state (for special cases like Omi)
+  /// Get device image with connection state (for special cases like 小蜗)
   static String getDeviceImagePathWithState({
     DeviceType? deviceType,
     String? modelNumber,
     String? deviceName,
     required bool isConnected,
   }) {
-    // Special case for Omi when disconnected
+    // Special case for 小蜗 when disconnected
     if (deviceType == DeviceType.omi && !isConnected) {
       return Assets.images.omiWithoutRopeTurnedOff.path;
     }

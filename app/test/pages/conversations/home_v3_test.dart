@@ -1730,13 +1730,13 @@ void main() {
       expect(find.descendant(of: pause, matching: find.byType(BackdropFilter)), findsOneWidget);
       expect(tester.getRect(pause).right, lessThan(tester.getRect(finishButton).left));
       expect(find.bySemanticsLabel('End Conversation'), findsOneWidget);
-      // Ask Omi already in its place between them, dimmed and without a tap, until the server has
+      // Ask 小蜗 already in its place between them, dimmed and without a tap, until the server has
       // the conversation.
       final ask = find.byKey(const Key('live_shell_ask_omi'));
       expect(tester.getRect(ask).left, greaterThan(tester.getRect(pause).right));
       expect(tester.getRect(ask).right, lessThan(tester.getRect(finishButton).left));
       expect(tester.widget<FooterGlassSurface>(ask).onTap, isNull);
-      expect(tester.widget<Text>(find.descendant(of: ask, matching: find.text('Ask Omi'))).style?.color,
+      expect(tester.widget<Text>(find.descendant(of: ask, matching: find.text('Ask 小蜗'))).style?.color,
           OmiColors.textTertiary);
       // Star and the menu already in the top bar, faded and without a tap, for the same reason.
       final star = find.byKey(const Key('live_shell_star'));
@@ -1791,7 +1791,7 @@ void main() {
       await tester.pump(const Duration(seconds: 15));
       // Every frame of the change is a whole page. The conversation page is first built under the
       // Listening layout, which stays on screen until that page has laid itself out, and then fades
-      // away over it while Ask Omi and the top bar's buttons fade from its unusable look to usable.
+      // away over it while Ask 小蜗 and the top bar's buttons fade from its unusable look to usable.
       final ask = find.byKey(const ValueKey('detail_ask_omi'));
       final shell = find.byKey(const Key('live_conversation_shell'));
       double shellOpacity() => tester
@@ -1886,15 +1886,15 @@ void main() {
       expect(find.descendant(of: end, matching: find.byType(FooterGlassSurface)), findsNothing, reason: 'flat red');
       expect(tester.widget<Text>(find.descendant(of: end, matching: find.text('End'))).style!.color, Colors.white);
       expect(find.bySemanticsLabel('End Conversation'), findsOneWidget, reason: 'full name for a screen reader');
-      // Pause at the start, Ask Omi between, End at the end.
+      // Pause at the start, Ask 小蜗 between, End at the end.
       final pause = find.byKey(const Key('live_conversation_pause'));
       final ask = find.byKey(const ValueKey('detail_ask_omi'));
       expect(tester.getSize(pause), const Size(56, 56));
       expect(find.bySemanticsLabel('Pause'), findsOneWidget);
       expect(tester.getRect(pause).right, lessThan(tester.getRect(ask).left));
       expect(tester.getRect(ask).right, lessThan(tester.getRect(end).left));
-      expect(tester.getSize(ask).width, greaterThan(100), reason: 'Ask Omi keeps the middle');
-      // Pause and Ask Omi are the frosted white buttons, with nothing drawn under the row.
+      expect(tester.getSize(ask).width, greaterThan(100), reason: 'Ask 小蜗 keeps the middle');
+      // Pause and Ask 小蜗 are the frosted white buttons, with nothing drawn under the row.
       expect(find.descendant(of: pause, matching: find.byType(BackdropFilter)), findsOneWidget);
       expect(find.descendant(of: ask, matching: find.byType(BackdropFilter)), findsOneWidget);
       expect(find.byKey(const ValueKey('detail_live_tray')), findsNothing);
@@ -1912,7 +1912,7 @@ void main() {
     });
   });
 
-  testWidgets('a 320pt phone: the live detail bar fits Ask Omi and End', (tester) async {
+  testWidgets('a 320pt phone: the live detail bar fits Ask 小蜗 and End', (tester) async {
     await withClock(Clock.fixed(_now), () async {
       final home = await _pumpHome(tester, v3: true, size: const Size(320, 640));
       await tester.tap(find.text('Launch checklist'));
@@ -1928,7 +1928,7 @@ void main() {
   });
 
   group('no connect-a-device banner (the header Connect pill pairs)', () {
-    const prompt = 'Pair your Omi and it captures your conversations hands-free, all day.';
+    const prompt = 'Pair your 小蜗 and it captures your conversations hands-free, all day.';
     Future<void> pumpWith(WidgetTester tester, void Function(_StubDeviceProvider device) setUp) async {
       final home = await _pumpHome(tester, v3: true, prepare: (home) => setUp(home.device));
       home.capture.streaming = false;
@@ -2001,7 +2001,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         // No banner: pairing starts from the header's Connect pill.
-        expect(find.text('Pair your Omi and it captures your conversations hands-free, all day.'), findsNothing);
+        expect(find.text('Pair your 小蜗 and it captures your conversations hands-free, all day.'), findsNothing);
         expect(find.bySemanticsLabel('Start Recording'), findsNothing);
         await shoot(tester, '001-mobile-ios-connect-recording-device');
         await _dispose(tester, home);
@@ -3299,7 +3299,7 @@ void main() {
 }
 
 /// The live conversation's page as it opens: on its transcript, a live chip with the speech so far,
-/// no Share, and End beside Ask Omi.
+/// no Share, and End beside Ask 小蜗.
 void _expectLiveDetail(WidgetTester tester) {
   expect(find.textContaining('Deposit is due Friday', findRichText: true), findsWidgets,
       reason: 'it opens on the transcript');

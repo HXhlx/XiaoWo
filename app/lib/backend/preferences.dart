@@ -155,7 +155,7 @@ class SharedPreferencesUtil {
 
   /// Pin Light for everyone who never chose an appearance by hand. The Oct 4 2026
   /// upgrade (#20355) gave existing installs System, so phones in dark mode opened a
-  /// dark Omi without anyone asking for it; that migrated value is flipped to Light
+  /// dark 小蜗 without anyone asking for it; that migrated value is flipped to Light
   /// once. The migration marker is only ever written here, so a stored System whose
   /// marker still says System came from the migration, not from Settings. Explicit
   /// Dark, and System chosen after a Light default, are kept.
@@ -860,7 +860,7 @@ class SharedPreferencesUtil {
 
   set phoneModelOnWifiPending(String value) => saveString('phoneModelOnWifiPending', value);
 
-  // Whether offline recordings auto-sync to Omi when the device connects.
+  // Whether offline recordings auto-sync to 小蜗 when the device connects.
   // Defaults to true (auto-sync on) — the feature is opt-out from introduction.
   bool get autoSyncOfflineRecordings => getBool('autoSyncOfflineRecordings', defaultValue: true);
 
@@ -946,7 +946,7 @@ class SharedPreferencesUtil {
   //   0 = off (never speak)
   //   1 = headphones only — AirPods / wired / USB / AirPlay (default)
   //   2 = always, including the phone speaker
-  // Default is 1 so Omi never blasts a private answer out of the speaker
+  // Default is 1 so 小蜗 never blasts a private answer out of the speaker
   // in public unless the user explicitly opts in.
   set voiceResponseMode(int value) => saveInt('voiceResponseMode', value);
 
@@ -1077,7 +1077,7 @@ class SharedPreferencesUtil {
 
   String get ratingAskAnswer => getString(
         'ratingAskAnswer',
-      ); // '' until "Are you enjoying Omi?" is answered
+      ); // '' until "Are you enjoying 小蜗?" is answered
   set ratingAskAnswer(String value) => saveString('ratingAskAnswer', value); // 'yes' | 'no'
 
   bool get onboardingCompleted => getBool('onboardingCompleted');

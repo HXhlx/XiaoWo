@@ -196,7 +196,7 @@ CaptureProvider composeProductionCaptureProvider({
     ),
     localSegmentStore: localSegmentStore ?? LocalSegmentStore.appSupport(),
     externalActions: externalActions,
-    // An Omi phone call pauses a streaming pendant and gives it back when it ends.
+    // A 小蜗 phone call pauses a streaming pendant and gives it back when it ends.
     omiCallState: PhoneCallProvider.callStateListenable,
   );
   unawaited(_installMobileStandardBatch(provider));

@@ -165,7 +165,7 @@ void main() {
     }
   });
 
-  test('iOS Omi has no competing Dart subscription watchdog', () {
+  test('iOS 小蜗 has no competing Dart subscription watchdog', () {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     try {
       fakeAsync((async) {

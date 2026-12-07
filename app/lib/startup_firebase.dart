@@ -20,7 +20,7 @@ const String _duplicateAppCode = 'duplicate-app';
 ///
 /// That throw only reproduces on a device, and it is fatal: it escapes startup
 /// before the first frame, so `runApp` is never reached for the real UI and the
-/// user gets `StartupFailureApp` ("Omi could not start") — while a perfectly
+/// user gets `StartupFailureApp` ("小蜗 could not start") — while a perfectly
 /// usable native Firebase app sits right next to it. A configuration mismatch is
 /// worth complaining loudly about; it is not worth refusing to start over.
 ///

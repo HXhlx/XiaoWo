@@ -19,7 +19,7 @@ class _TestEnv implements EnvFields {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('built-in default is persisted with PUT; explicit Omi clears with DELETE', () async {
+  test('built-in default is persisted with PUT; explicit 小蜗 clears with DELETE', () async {
     SharedPreferences.setMockInitialValues({});
     await SharedPreferencesUtil.init();
     PlatformManager.initializeForLocalHarness();

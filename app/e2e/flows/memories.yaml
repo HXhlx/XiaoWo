@@ -32,7 +32,7 @@ steps:
 
   - id: S2
     name: Verify Memories page content
-    do: "Verify the Memories page shows: Omi icon (top-left), settings icon (top-right), search bar ('Search memories...'), category toggle icon, filter icon, and a list of memory facts as cards. Each card shows extracted text about the user with a chat icon on the right."
+    do: "Verify the Memories page shows: 小蜗 icon (top-left), settings icon (top-right), search bar ('Search memories...'), category toggle icon, filter icon, and a list of memory facts as cards. Each card shows extracted text about the user with a chat icon on the right."
     verify: true
     expect:
       - kind: text_visible
@@ -41,7 +41,7 @@ steps:
         min: 6
     evidence:
       - screenshot: step-S2.webp
-    note: "Memory facts are extracted from conversations. Each card shows a sentence like 'Beastoin appreciates discussing the role of music...' with a chat icon (for discussing the memory with Omi). A blue '+' FAB button at bottom-right allows adding new memories."
+    note: "Memory facts are extracted from conversations. Each card shows a sentence like 'Beastoin appreciates discussing the role of music...' with a chat icon (for discussing the memory with 小蜗). A blue '+' FAB button at bottom-right allows adding new memories."
 
   - id: S3
     name: Scroll to see more memories

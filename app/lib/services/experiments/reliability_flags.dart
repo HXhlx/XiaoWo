@@ -2,7 +2,7 @@ import 'package:omi/utils/analytics/analytics_manager.dart';
 
 /// Remote switches of the recording-reliability rollouts, one flag-store key per behaviour.
 ///
-/// Lifecycle: rollout; default off. The app reads them from the account's Omi flag snapshot
+/// Lifecycle: rollout; default off. The app reads them from the account's 小蜗 flag snapshot
 /// (`GET /v1/flags`), so each is off until the snapshot has loaded and off for an account the
 /// rule does not admit. The backend evaluates the same key for the same account
 /// (backend/config/reliability_experiments.py), so one rule switches both sides.

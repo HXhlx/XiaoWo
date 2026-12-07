@@ -3,7 +3,7 @@ import 'package:omi/pages/onboarding/goal_text_cleanup.dart';
 
 void main() {
   final cases = {
-    'Right now my number one goal is to ship Omi this month.': 'Ship Omi this month',
+    'Right now my number one goal is to ship 小蜗 this month.': 'Ship 小蜗 this month',
     'Um, right now, my number one goal is to get 10 customers by Friday.': 'Get 10 customers by Friday',
     'My goal is not to work on weekends.': 'Not to work on weekends',
     'My primary goal is to not miss my medication.': 'Not miss my medication',

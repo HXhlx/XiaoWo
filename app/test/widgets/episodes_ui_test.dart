@@ -533,7 +533,7 @@ void main() {
       expect(find.textContaining('Book a table for Friday'), findsOneWidget);
       expect(find.text('Where to eat'), findsNothing);
       expect(find.byKey(const Key('episode_wrap_up_button')), findsOneWidget);
-      expect(find.text('Omi wraps this up when you move on'), findsOneWidget);
+      expect(find.text('小蜗 wraps this up when you move on'), findsOneWidget);
       expect(find.byKey(const Key('process_now_button')), findsNothing);
       // The episode's model state mentions Maya, but no transcript line is resolved to her: the
       // header names only who the transcript names.

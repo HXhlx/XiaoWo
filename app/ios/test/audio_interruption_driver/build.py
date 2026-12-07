@@ -63,8 +63,8 @@ def build(output, profile=None, identity=None):
     info = {
         "CFBundleIdentifier": BUNDLE,
         "CFBundleName": "OmiAudioInterruption",
-        "CFBundleDisplayName": "Omi Audio Interrupter",
-        "NSMicrophoneUsageDescription": "Briefly take microphone ownership to test Omi capture recovery; audio is discarded.",
+        "CFBundleDisplayName": "小蜗 Audio Interrupter",
+        "NSMicrophoneUsageDescription": "Briefly take microphone ownership to test 小蜗 capture recovery; audio is discarded.",
         "CFBundleExecutable": "OmiAudioInterruption",
         "CFBundlePackageType": "APPL",
         "CFBundleVersion": "1",

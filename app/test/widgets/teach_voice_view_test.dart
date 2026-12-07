@@ -169,7 +169,7 @@ void main() {
         (tester) async {
       final capture = _Capture();
       await _open(tester, capture);
-      expect(find.text('Tell Omi about your week'), findsOneWidget);
+      expect(find.text('Tell 小蜗 about your week'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('first_memory_continue')));
       await tester.pump();
@@ -222,7 +222,7 @@ void main() {
       expect(capture.finished, 0);
     });
 
-    testWidgets('a running Omi conversation is ended and saved, then the page listens', (tester) async {
+    testWidgets('a running 小蜗 conversation is ended and saved, then the page listens', (tester) async {
       final capture = _RecordingCapture();
       await _open(tester, capture);
       expect(find.byKey(const Key('voice_profile_recording_in_progress')), findsOneWidget);
@@ -345,7 +345,7 @@ void main() {
             FirstMemoryStep(deviceConnected: false, onDone: ({required bool made}) => result = made, capture: capture),
       )));
       await tester.pump();
-      expect(find.text('Tell Omi about your week'), findsOneWidget);
+      expect(find.text('Tell 小蜗 about your week'), findsOneWidget);
       expect(find.text('Keep talking…'), findsOneWidget);
 
       capture.voice.value = 1;
@@ -366,7 +366,7 @@ void main() {
         body: FirstMemoryStep(deviceConnected: false, onDone: ({required bool made}) {}, capture: _Capture()),
       )));
       await tester.pump();
-      expect(find.text('Tell Omi about your week'), findsOneWidget);
+      expect(find.text('Tell 小蜗 about your week'), findsOneWidget);
       expect(find.text('Keep talking…'), findsNothing);
     });
   });
@@ -387,7 +387,7 @@ class _Live extends ConversationsV3Provider {
   void changed() => notifyListeners();
 }
 
-/// An Omi conversation is running when the page opens; ending it lets the page listen.
+/// A 小蜗 conversation is running when the page opens; ending it lets the page listen.
 class _RecordingCapture extends _Capture implements EndsRecordingInProgress {
   _RecordingCapture({this.endable = true, this.endSucceeds = true});
 

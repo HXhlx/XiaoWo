@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/services/devices/battery_display_policy.dart';
 
-/// Stuck Omi battery readings kept in SharedPreferences, per device: `{id: [percent, epochMs]}`.
+/// Stuck 小蜗 battery readings kept in SharedPreferences, per device: `{id: [percent, epochMs]}`.
 /// Entries for devices that are no longer saved (forgotten) are dropped on read and write.
 class PrefsBatteryStuckStore implements BatteryStuckStore {
   static const key = 'batteryStuckReadings';

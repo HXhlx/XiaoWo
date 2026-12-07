@@ -81,7 +81,7 @@ class OmiWebPage extends StatefulWidget {
   /// Overrides the web view's user agent (some app home pages sniff it).
   final String? userAgent;
 
-  /// A Close (×) that dismisses the whole page, for a page presented as a sheet (the Omi store).
+  /// A Close (×) that dismisses the whole page, for a page presented as a sheet (the 小蜗 store).
   /// The default back button steps back through the web history first.
   final bool showClose;
 

@@ -4,7 +4,7 @@ import 'package:omi/backend/schema/person.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// "Maya Chen?" on an unlabeled speaker in the live transcript: Omi heard a close-but-not-sure match
+/// "Maya Chen?" on an unlabeled speaker in the live transcript: 小蜗 heard a close-but-not-sure match
 /// to a pinned person and asks instead of labeling. Collapsed it is a dashed chip beside the speaker
 /// name; tapped it opens the same answers as the suggestion card, scoped to the whole speaker.
 class SpeakerSuggestionChip extends StatefulWidget {

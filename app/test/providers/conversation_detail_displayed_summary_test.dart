@@ -15,10 +15,10 @@ void main() {
 
   group('displayed summary selection', () {
     test('a reader chip pick overrides the canonical selection for every copy/read surface', () {
-      // Omi's notes and a template result both exist; canonically the template is first.
+      // 小蜗's notes and a template result both exist; canonically the template is first.
       final provider = summaryProvider(
         summaryConversation(
-          overview: 'Omi overview of the drive.',
+          overview: '小蜗 overview of the drive.',
           appResults: [AppResponse('Essay about the drive.', appId: 'pg')],
         ),
         catalog: [summaryApp('pg', 'Paul Graham')],
@@ -31,13 +31,13 @@ void main() {
       provider.showSummarySource(ConversationSummarySelection.firstParty(provider.conversation));
       final displayed = provider.getDisplayedSummarySelection();
       expect(displayed.isApp, isFalse);
-      expect(displayed.content, 'Omi overview of the drive.');
+      expect(displayed.content, '小蜗 overview of the drive.');
     });
 
     test('without a reader pick the displayed selection is the canonical one', () {
       final provider = summaryProvider(
         summaryConversation(
-          overview: 'Omi overview of the drive.',
+          overview: '小蜗 overview of the drive.',
           appResults: [AppResponse('Essay about the drive.', appId: 'pg')],
         ),
         catalog: [summaryApp('pg', 'Paul Graham')],

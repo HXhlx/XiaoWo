@@ -165,7 +165,7 @@ Changing `--profile` alone does not make the seeded scenarios supported.
 `device_smoke_main.dart` is a separate profile-safe shell smoke: a standalone
 MaterialApp scrolls deterministic rows, captures engine `FrameTiming` build,
 raster and total durations, and returns them through the existing
-`test_driver/integration_test_driver.dart`. It imports no Omi app bootstrap,
+`test_driver/integration_test_driver.dart`. It imports no 小蜗 app bootstrap,
 production shell, auth, network client, providers or fixture backend. It does not
 write host paths from the device. This proves only engine sampling and driver
 transport once run. It does **not** measure Home/detail/Memories/chat, production

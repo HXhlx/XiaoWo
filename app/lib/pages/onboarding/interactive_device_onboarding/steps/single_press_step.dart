@@ -211,7 +211,7 @@ class _SinglePressStepState extends State<SinglePressStep> with TickerProviderSt
       );
     }
 
-    // Listening — Omi with pulsating circles + waveform
+    // Listening — 小蜗 with pulsating circles + waveform
     if (provider.voiceSessionActive) {
       return Column(
         children: [
@@ -260,7 +260,7 @@ class _SinglePressStepState extends State<SinglePressStep> with TickerProviderSt
       );
     }
 
-    // Waiting — Omi with bounce click animation and an explicit "press once" cue
+    // Waiting — 小蜗 with bounce click animation and an explicit "press once" cue
     return Column(
       children: [
         _buildOmiWithBounce(),

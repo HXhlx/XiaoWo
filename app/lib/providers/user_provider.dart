@@ -498,7 +498,7 @@ class UserProvider with ChangeNotifier {
       final l10n = ctx?.l10n;
       NotificationService.instance.showNotification(
         id: _migrationNotificationId,
-        title: ctx?.l10n.omiSays ?? 'omi says',
+        title: ctx?.l10n.omiSays ?? '小蜗 says',
         body: l10n == null
             ? 'Migrating to $targetLevel protection...'
             : l10n.migratingToProtection(dataProtectionLevelLabel(l10n, targetLevel)),
@@ -543,7 +543,7 @@ class UserProvider with ChangeNotifier {
 
       NotificationService.instance.showNotification(
         id: _migrationNotificationId,
-        title: ctx?.l10n.omiSays ?? 'omi says',
+        title: ctx?.l10n.omiSays ?? '小蜗 says',
         body: ctx?.l10n.migrationErrorOccurred ?? 'An error occurred during data migration. Please try again.',
         layout: NotificationLayout.Default,
         payload: {'navigate_to': '/settings/data-privacy'},
@@ -568,7 +568,7 @@ class UserProvider with ChangeNotifier {
     final l10n = ctx?.l10n;
     NotificationService.instance.showNotification(
       id: _migrationNotificationId,
-      title: ctx?.l10n.omiSays ?? 'omi says',
+      title: ctx?.l10n.omiSays ?? '小蜗 says',
       body: l10n == null
           ? 'Your data is now protected with the new $targetLevel settings.'
           : l10n.dataProtectedWithSettings(dataProtectionLevelLabel(l10n, targetLevel)),

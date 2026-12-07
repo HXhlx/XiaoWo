@@ -71,13 +71,13 @@ void main() {
   });
 
   group('backend auth isolation', () {
-    test('Omi credentials remain attached to official API hosts', () {
+    test('小蜗 credentials remain attached to official API hosts', () {
       expect(shouldAttachOmiCredentials('https://api.omi.me/v1/users/me'), isTrue);
       expect(shouldAttachOmiCredentials('wss://api.omi.me/v4/listen'), isTrue);
       expect(shouldAttachOmiCredentials('https://api.omiapi.com/v1/users/me'), isTrue);
     });
 
-    test('custom backends never receive Omi credentials', () {
+    test('custom backends never receive 小蜗 credentials', () {
       expect(shouldAttachOmiCredentials('https://self-hosted.example.test/v1/users/me'), isFalse);
       expect(shouldAttachOmiCredentials('ws://100.64.0.8:8000/v4/listen'), isFalse);
       expect(shouldAttachOmiCredentials('https://api.omi.me.attacker.example/v1/users/me'), isFalse);
@@ -119,7 +119,7 @@ void main() {
       expect(headers['X-Request-Id'], 'preserved');
     });
 
-    test('explicit official Omi destinations retain caller supplied credentials', () async {
+    test('explicit official 小蜗 destinations retain caller supplied credentials', () async {
       Env.overrideApiBaseUrl('https://self-hosted.example.test/');
 
       final headers = await buildHeaders(

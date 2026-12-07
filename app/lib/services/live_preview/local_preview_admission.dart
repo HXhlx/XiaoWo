@@ -67,7 +67,7 @@ enum LocalPreviewClientRefusal {
 }
 
 /// Mirrors MobileStandardBatch's ordinary refusals (route() and the
-/// realtime-consumer clauses): an Omi pendant on an Opus codec, auto-sync on,
+/// realtime-consumer clauses): a 小蜗 pendant on an Opus codec, auto-sync on,
 /// no Transcribe Later, no custom STT, not kept on the phone, no onboarding,
 /// and a batch journal installed. Transient refusals (disk, journal failure)
 /// are not here; they keep the WAL+socket carve-out.

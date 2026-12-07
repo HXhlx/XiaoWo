@@ -869,7 +869,7 @@ class _HomePageState extends State<HomePage>
     );
   }
 
-  /// The one-time "Bring Omi into the AI you already use" page. [ConnectAiPrompt] decides when
+  /// The one-time "Bring 小蜗 into the AI you already use" page. [ConnectAiPrompt] decides when
   /// (first open 12 h after onboarding, with a conversation, nothing connected yet); it waits in
   /// [PromptQueue] until Home itself is the visible route, so it never covers something opened.
   Future<void> _maybeOfferConnectAi() async {
@@ -970,14 +970,14 @@ class _HomePageState extends State<HomePage>
       final syncProvider = Provider.of<SyncProvider>(context, listen: false);
       deviceProvider.onOfflineDataDetected = (device, fileCount, totalBytes) {
         // Custom STT users sync manually (with confirmation) — never auto-sync,
-        // since offline files are transcribed on Omi and count toward the limit.
+        // since offline files are transcribed on 小蜗 and count toward the limit.
         if (SharedPreferencesUtil().useCustomStt) {
           Logger.debug(
             'HomePage: Auto-sync skipped, custom STT provider enabled',
           );
           return;
         }
-        // Omi users can disable auto-sync from device settings. Defaults to on.
+        // 小蜗 users can disable auto-sync from device settings. Defaults to on.
         if (!SharedPreferencesUtil().autoSyncOfflineRecordings) {
           Logger.debug('HomePage: Auto-sync skipped, disabled by user');
           return;
@@ -1503,7 +1503,7 @@ class _HomePageState extends State<HomePage>
               ),
               onTap: () => unawaited(_openSearch()),
             ),
-            // Activity: what Omi did on its own; the dot only for something new worth opening.
+            // Activity: what 小蜗 did on its own; the dot only for something new worth opening.
             if (onHome) ActivityBellButton(fillColor: fill),
             // Settings button - always visible
             HeaderCircleButton(

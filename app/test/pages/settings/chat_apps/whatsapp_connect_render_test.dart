@@ -100,7 +100,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('chat_apps_open_messages')));
     await settle(tester);
-    expect(find.text('Send the message in WhatsApp. This screen updates as soon as Omi gets it.'), findsOneWidget);
+    expect(find.text('Send the message in WhatsApp. This screen updates as soon as 小蜗 gets it.'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await _capture(tester, '003-mobile-ios-whatsapp-connect-waiting.png');
 

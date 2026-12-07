@@ -76,7 +76,7 @@ class _ChatAppsPageState extends State<ChatAppsPage> {
   /// Set when a connect sheet just finished, for the success banner and the open button.
   ChatChannel? _justConnected;
 
-  /// The line the connect sheet texted. Omi has several, so the flag's address may be another one.
+  /// The line the connect sheet texted. 小蜗 has several, so the flag's address may be another one.
   String? _connectedAddress;
 
   @override

@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 /// Where Android on-device speech models are downloaded from: the sherpa-onnx maintainer's
 /// Hugging Face model repositories, pinned per model to a commit below. Change this one constant to
-/// move hosting (for example to an Omi CDN that mirrors `<repo>/resolve/<revision>/<file>`).
+/// move hosting (for example to a 小蜗 CDN that mirrors `<repo>/resolve/<revision>/<file>`).
 const String asrModelBaseUrl = 'https://huggingface.co/csukuangfj';
 
 /// Phones reporting less total memory than this run only the small models. A phone sold as 6 GB

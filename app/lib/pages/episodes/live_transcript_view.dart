@@ -47,10 +47,10 @@ import 'package:omi/widgets/transcript.dart';
 import 'package:omi/pages/episodes/finish_capture.dart';
 
 /// The live transcript: the capture's recovery and upload banners, then every line as it arrives,
-/// photos in the timeline, speaker naming and Omi's speaker suggestions.
+/// photos in the timeline, speaker naming and 小蜗's speaker suggestions.
 ///
 /// With an [episode] (the episodes overlay is on), it also draws the episode's moment dividers
-/// with their short headings and, under the line they were heard in, the tasks and reminders Omi
+/// with their short headings and, under the line they were heard in, the tasks and reminders 小蜗
 /// captured, each with Undo ([onDismissItem]). Without one it is exactly today's live transcript.
 class LiveTranscriptView extends StatefulWidget {
   const LiveTranscriptView({
@@ -623,7 +623,7 @@ class _LiveTranscriptViewState extends State<LiveTranscriptView> {
   void _editSegmentSpeaker(TranscriptSegment segment, CaptureProvider provider) =>
       _nameSpeaker(segment.id, segment.speakerId, provider);
 
-  /// "Someone Else…" on a suggestion is an answer too: tell Omi this voice is not that person,
+  /// "Someone Else…" on a suggestion is an answer too: tell 小蜗 this voice is not that person,
   /// then let the user say who it is.
   Future<void> _rejectSuggestion(TranscriptSegment segment, Person person, CaptureProvider provider) async {
     if (_rejectingSuggestion) return;
@@ -1259,7 +1259,7 @@ class EpisodeMomentDivider extends StatelessWidget {
   }
 }
 
-/// A task or reminder Omi heard, under the line it was heard in. Provisional items carry Undo;
+/// A task or reminder 小蜗 heard, under the line it was heard in. Provisional items carry Undo;
 /// once the conversation's processing saved it, it says so.
 class EpisodeCapturedItemCard extends StatelessWidget {
   const EpisodeCapturedItemCard({super.key, required this.item, this.onUndo});

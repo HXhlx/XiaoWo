@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-/// The chat apps Omi can be reached from. [wireId] is the backend's `channel` value.
+/// The chat apps 小蜗 can be reached from. [wireId] is the backend's `channel` value.
 enum ChatChannel {
   telegram('telegram', 'Telegram'),
   imessage('imessage', 'iMessage'),
@@ -23,7 +23,7 @@ enum ChatChannel {
   }
 }
 
-/// Where Omi answers on one channel: the backend provider id the link proof is minted for and the
+/// Where 小蜗 answers on one channel: the backend provider id the link proof is minted for and the
 /// address a person opens (Telegram bot username, iMessage phone number or address).
 @immutable
 class ChatChannelEndpoint {
@@ -37,7 +37,7 @@ class ChatChannelEndpoint {
 /// and the kill switch); this only decides whether to show the entry and which addresses to open.
 ///
 /// The link-proof response carries `deep_link` and `address` when the server is configured.
-/// The Omi flag payload is only the fallback, and it still names the provider used to mint:
+/// The 小蜗 flag payload is only the fallback, and it still names the provider used to mint:
 /// `{"telegram": {"provider": "telegram", "address": "<bot username>"},
 /// "imessage": {"provider": "<provider>", "address": "+1..."}, "whatsapp": {...}}`. A channel without an address
 /// is not offered. Fail-closed: no analytics identity, a slow read or a malformed payload all mean

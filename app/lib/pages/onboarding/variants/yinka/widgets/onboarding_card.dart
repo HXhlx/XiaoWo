@@ -11,7 +11,7 @@ import 'package:omi/ui/ui.dart';
 const double kOnboardingButtonBottomGap = OmiSpacing.xl;
 
 /// The bottom block of a first-run step (title, text, buttons), pinned to the bottom of the step.
-/// No card: it sits straight on the onboarding surface, under the Omi pendant.
+/// No card: it sits straight on the onboarding surface, under the 小蜗 pendant.
 ///
 /// [content] scrolls when they do not fit (large text, small phones); [footer] (the step's
 /// buttons) stays visible under them. The card reserves the bottom system inset once, through its
@@ -90,7 +90,7 @@ class OnboardingStep extends StatelessWidget {
   }
 }
 
-/// How sign-in and the data & privacy step look: the Omi pendant on the light onboarding surface
+/// How sign-in and the data & privacy step look: the 小蜗 pendant on the light onboarding surface
 /// (default), or the launch film full-screen under white type. The film is a design comparison for
 /// now: `--dart-define=OMI_ONBOARDING_HERO=video`, honoured in debug and local_dev builds only.
 abstract final class OnboardingHero {

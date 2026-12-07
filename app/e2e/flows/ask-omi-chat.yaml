@@ -1,10 +1,10 @@
-# E2E Flow: Ask Omi Chat — core AI chat feature
+# E2E Flow: Ask 小蜗 Chat — core AI chat feature
 # Tests: Navigate to chat, send text message, receive AI response, view chat apps, multi-turn conversation
-# Top 1 core feature: the primary AI interaction without Omi hardware
+# Top 1 core feature: the primary AI interaction without 小蜗 hardware
 
 version: 2
 name: ask-omi-chat
-description: Ask Omi chat flow — send text messages, receive AI streaming responses, browse chat apps, multi-turn conversation
+description: Ask 小蜗 chat flow — send text messages, receive AI streaming responses, browse chat apps, multi-turn conversation
 app: com.friend.ios.dev
 evidence:
   video: true
@@ -23,36 +23,36 @@ preconditions:
 steps:
   - id: S1
     name: Verify home screen
-    do: "Verify home screen is showing with conversations, Ask Omi button, and bottom navigation bar."
+    do: "Verify home screen is showing with conversations, Ask 小蜗 button, and bottom navigation bar."
     verify: true
     expect:
       - kind: interactive_count
         min: 4
       - kind: text_visible
-        values: ["Ask Omi"]
+        values: ["Ask 小蜗"]
     evidence:
       - screenshot: step-S1.webp
-    note: "Home screen has 4 bottom nav tabs, Ask Omi button (purple pill), record button (center), conversations list."
+    note: "Home screen has 4 bottom nav tabs, Ask 小蜗 button (purple pill), record button (center), conversations list."
 
   - id: S2
-    name: Tap Ask Omi button
-    do: "Tap the 'Ask Omi' button on the home screen. It is a purple pill-shaped button overlaying the bottom-right of the conversations list. Use ADB coordinates — the button center is at approximately x=900, y=2004 on 1080x2400 device."
+    name: Tap Ask 小蜗 button
+    do: "Tap the 'Ask 小蜗' button on the home screen. It is a purple pill-shaped button overlaying the bottom-right of the conversations list. Use ADB coordinates — the button center is at approximately x=900, y=2004 on 1080x2400 device."
     evidence:
       - screenshot: step-S2.webp
-    note: "The Ask Omi button overlaps with conversation items. Precise coordinates needed to avoid opening a conversation instead."
+    note: "The Ask 小蜗 button overlaps with conversation items. Precise coordinates needed to avoid opening a conversation instead."
 
   - id: S3
     name: Verify chat page loaded
-    do: "Verify the chat page is showing with Omi header, initial AI message with capabilities, text input field, plus button, and microphone button."
+    do: "Verify the chat page is showing with 小蜗 header, initial AI message with capabilities, text input field, plus button, and microphone button."
     verify: true
     expect:
       - kind: text_visible
-        values: ["Omi"]
+        values: ["小蜗"]
       - kind: interactive_count
         min: 5
     evidence:
       - screenshot: step-S3.webp
-    note: "Chat page shows: back button, 'Omi' header with avatar, extension icon (chat apps drawer), initial AI message listing capabilities, 'Ask anything' text field, (+) button for files, mic button."
+    note: "Chat page shows: back button, '小蜗' header with avatar, extension icon (chat apps drawer), initial AI message listing capabilities, 'Ask anything' text field, (+) button for files, mic button."
 
   - id: S4
     name: Type and send a message
@@ -87,18 +87,18 @@ steps:
     do: "Tap the extension icon (puzzle piece) at the top-right of the chat header to open the chat apps end drawer."
     evidence:
       - screenshot: step-S7.webp
-    note: "The drawer slides from the right side. Contains: Clear Chat, Enable Apps, and a list of available chat apps (Omi is selected by default)."
+    note: "The drawer slides from the right side. Contains: Clear Chat, Enable Apps, and a list of available chat apps (小蜗 is selected by default)."
 
   - id: S8
     name: Verify chat apps drawer content
-    do: "Verify the chat apps drawer shows 'Chat Apps' header, 'Clear Chat' option, 'Enable Apps' option, and at least one app (Omi) selected."
+    do: "Verify the chat apps drawer shows 'Chat Apps' header, 'Clear Chat' option, 'Enable Apps' option, and at least one app (小蜗) selected."
     verify: true
     expect:
       - kind: text_visible
         values: ["Chat Apps"]
     evidence:
       - screenshot: step-S8.webp
-    note: "Available apps depend on user's enabled apps. Omi is always present as default. Each non-default app has a delete icon."
+    note: "Available apps depend on user's enabled apps. 小蜗 is always present as default. Each non-default app has a delete icon."
 
   - id: S9
     name: Close drawer and return to home

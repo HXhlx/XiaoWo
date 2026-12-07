@@ -133,7 +133,7 @@ ChatSessionsApi _sessionsApi() => ChatSessionsApi(
                 },
               {
                 'id': 'app',
-                'title': 'Ask Omi chat',
+                'title': 'Ask 小蜗 chat',
                 'created_at': '2026-10-10T09:00:00Z',
                 'updated_at': '2026-10-10T09:00:00Z',
                 'message_count': 2,
@@ -148,7 +148,7 @@ ChatSessionsApi _sessionsApi() => ChatSessionsApi(
           (
             'm2',
             'ai',
-            'From your chat in the Omi app this morning: Lisbon, the week of Nov 9. '
+            'From your chat in the 小蜗 app this morning: Lisbon, the week of Nov 9. '
                 'You said you would draft the agenda.'
           ),
           ('m1', 'human', 'what did we land on for the offsite'),
@@ -219,7 +219,7 @@ final chatAppsScenarios = <AuditScenario>[
     run: (a) async {
       await _pumpChatApps(a);
       await a.tap(find.byKey(const ValueKey('chat_apps_row_imessage')));
-      await a.shot('Text Omi to connect', step: 'sheet');
+      await a.shot('Text 小蜗 to connect', step: 'sheet');
       await a.tap(find.byKey(const ValueKey('chat_apps_open_messages')));
       await a.shot('Waiting for your text', step: 'waiting');
     },
@@ -284,7 +284,7 @@ final chatAppsScenarios = <AuditScenario>[
   ),
   AuditScenario(
     id: 'chat-apps-history',
-    title: 'Chat apps › Telegram chats in the Omi app',
+    title: 'Chat apps › Telegram chats in the 小蜗 app',
     page: 'lib/pages/settings/chat_apps/channel_chats_page.dart (ChannelChatsPage)',
     state: '$_state; Telegram linked with show in app on; two Telegram sessions and one app chat',
     run: (a) async {

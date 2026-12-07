@@ -32,7 +32,7 @@ TranscriptSegment seg(int speakerId, {bool isUser = false, String? personId, Str
 Person person(String id, String name) =>
     Person(id: id, name: name, createdAt: DateTime(2026), updatedAt: DateTime(2026));
 
-/// One speaker vocabulary on every surface: "You", people's names, "Omi", and dense "Speaker N".
+/// One speaker vocabulary on every surface: "You", people's names, "小蜗", and dense "Speaker N".
 void main() {
   final en = lookupAppLocalizations(const Locale('en'));
 
@@ -98,10 +98,10 @@ void main() {
     expect(rows.map(names.forSegment), ['You', 'Ada', 'Speaker', 'You']);
   });
 
-  test('Omi is "Omi", never "Speaker 100", and never takes a number', () {
+  test('小蜗 is "小蜗", never "Speaker 100", and never takes a number', () {
     final segments = [seg(omiSpeakerId), seg(4)];
     final names = SpeakerNames.forSegments(segments, l10n: en);
-    expect(names.forSegment(segments[0]), 'Omi');
+    expect(names.forSegment(segments[0]), '小蜗');
     expect(names.forSegment(segments[1]), 'Speaker 1');
   });
 
@@ -120,10 +120,10 @@ void main() {
     expect(names.anonymousName(30), 'Speaker');
   });
 
-  test('unresolved keeps Omi and falls back on a missing or blank name', () {
+  test('unresolved keeps 小蜗 and falls back on a missing or blank name', () {
     final segments = [seg(omiSpeakerId), seg(27, personId: 'gone'), seg(28, personId: 'blank')];
     final names = SpeakerNames.forSegments(segments, people: [person('blank', '  ')], unresolved: true, l10n: en);
-    expect(segments.map(names.forSegment), ['Omi', 'Speaker', 'Speaker']);
+    expect(segments.map(names.forSegment), ['小蜗', 'Speaker', 'Speaker']);
   });
 
   test('owner name replaces "You" only when given', () {
@@ -186,7 +186,7 @@ void main() {
       final out = TranscriptSegment.segmentsAsString(segments, l10n: de, ownerName: 'Dana', people: const []);
       expect(out, contains('Dana: Hello'));
       expect(out, contains('${de.speakerWithId('1')}: Hi'));
-      expect(out, contains('Omi: Noted'));
+      expect(out, contains('小蜗: Noted'));
       expect(out, isNot(contains('Speaker 100')));
       expect(out, isNot(contains('User:')));
     });

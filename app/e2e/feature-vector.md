@@ -1,8 +1,8 @@
-# Omi Mobile App Feature Vector for Flow-Walker
+# 小蜗 Mobile App Feature Vector for Flow-Walker
 ## Updated 2026-03-17 (originally Codex-validated 2026-03-12)
 
 ### Purpose
-Prioritized feature map to guide flow-walker E2E coverage of core Omi mobile app flows. Uses two scoring dimensions from the Omi Issue Triage Guide.
+Prioritized feature map to guide flow-walker E2E coverage of core 小蜗 mobile app flows. Uses two scoring dimensions from the 小蜗 Issue Triage Guide.
 
 ---
 
@@ -21,7 +21,7 @@ Prioritized feature map to guide flow-walker E2E coverage of core Omi mobile app
 - 1 = needs human/physical setup first, then walker can verify
 - 0 = unreachable (SMS, external OAuth, real payment)
 
-> **Note (2026-03-17):** BLE device flows were originally scored walker=0 (unreachable). Proved automatable on physical Pixel 7a with Omi device — upgraded to walker=1 (needs physical device setup, then agent can drive full flow via ADB + agent-flutter).
+> **Note (2026-03-17):** BLE device flows were originally scored walker=0 (unreachable). Proved automatable on physical Pixel 7a with 小蜗 device — upgraded to walker=1 (needs physical device setup, then agent can drive full flow via ADB + agent-flutter).
 
 ---
 
@@ -33,12 +33,12 @@ Prioritized feature map to guide flow-walker E2E coverage of core Omi mobile app
 |---|---------|-------|----------|--------|-----------------|
 | 1 | Conversation list & browse | capture (5) | 15 | 3 | ✅ flow: conversations.yaml (9 steps) |
 | 2 | Conversation detail (transcript/summary/actions tabs) | capture (5) | 15 | 2 | ✅ flow: conversations.yaml |
-| 4 | Conversation recording (Omi device) | capture (5) | 15 | 1 | ✅ flow: device-capture.yaml (10 steps) |
+| 4 | Conversation recording (小蜗 device) | capture (5) | 15 | 1 | ✅ flow: device-capture.yaml (10 steps) |
 | 5 | Device discover & connect (BLE) | capture (5) | 15 | 1 | ✅ flow: device-connect.yaml (10 steps) |
 | 6 | Device disconnect & reconnect | capture (5) | 15 | 1 | ✅ flow: device-connect.yaml |
 | 7 | Memory list & browse | memory (4) | 12 | 2 | ✅ flow: memories.yaml (6 steps) |
 | 8 | Memory search | memory (4) | 12 | 2 | ✅ flow: memories.yaml |
-| 9 | AI Chat open/close (Ask Omi) | intelligence (3) | 9 | 2 | ✅ flow: ask-omi-chat.yaml (9 steps) |
+| 9 | AI Chat open/close (Ask 小蜗) | intelligence (3) | 9 | 2 | ✅ flow: ask-omi-chat.yaml (9 steps) |
 | 10 | Action items view | intelligence (3) | 9 | 2 | ✅ flow: action-items.yaml (7 steps) |
 | 11 | Daily summary/score (home cards) | intelligence (3) | 9 | 2 | ✅ flow: daily-summary.yaml (stub) |
 | 12 | Global search | retrieval-action (3) | 9 | 2 | ✅ covered |
@@ -140,7 +140,7 @@ Prioritized feature map to guide flow-walker E2E coverage of core Omi mobile app
 - **Coverage: 30/33 features** (91%) — remaining 3 are partial/blocked, not actionable gaps
 
 ### What Changed (2026-03-17 update #1)
-- **BLE device flows promoted to CORE DAILY** — device-connect and device-capture proved automatable on physical Pixel 7a with real Omi device (were scored walker=0, now walker=1)
+- **BLE device flows promoted to CORE DAILY** — device-connect and device-capture proved automatable on physical Pixel 7a with real 小蜗 device (were scored walker=0, now walker=1)
 - **3 new flows added**: phone-capture, device-capture, device-connect (15 + 10 + 10 = 29 new steps)
 - **Auth flows added to vector**: login, logout, onboarding (previously unlisted)
 - **Flow YAML references added** to coverage status for traceability

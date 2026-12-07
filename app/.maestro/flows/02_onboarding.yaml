@@ -12,11 +12,11 @@ tags:
 
 # If onboarding name screen appears, fill in name
 - assertVisible:
-    text: "What should Omi call you?"
+    text: "How should 小蜗 call you?"
     optional: true
 - runFlow:
     when:
-      visible: "What should Omi call you?"
+      visible: "How should 小蜗 call you?"
     commands:
       - tapOn:
           id: ".*name.*"

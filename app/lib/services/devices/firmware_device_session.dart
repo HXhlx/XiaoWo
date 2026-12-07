@@ -1,4 +1,4 @@
-// Binds loader reads to the existing Omi transport and its connection epoch.
+// Binds loader reads to the existing 小蜗 transport and its connection epoch.
 // Never connects, scans, or reuses evidence from a replaced/reconnected peer.
 import 'package:omi/services/devices.dart';
 import 'package:omi/services/services.dart';

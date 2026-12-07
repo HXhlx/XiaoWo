@@ -20,7 +20,7 @@ CaptureProvider? _liveCaptureProvider(BuildContext context) {
   }
 }
 
-/// The voice settings at the end of People: whether Omi asks the user to tag voices, whether naming
+/// The voice settings at the end of People: whether 小蜗 asks the user to tag voices, whether naming
 /// someone saves a short voice sample of them, and the voices marked Not a Person. The setup card at
 /// the top of People turns things on; this is where they are turned off.
 class VoiceProfileSettingsSection extends StatefulWidget {

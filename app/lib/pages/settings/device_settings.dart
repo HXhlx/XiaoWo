@@ -486,7 +486,7 @@ class _DeviceSettingsState extends State<DeviceSettings> {
               }
             },
           ),
-          // Double tap is only configurable while Omi button actions are enabled.
+          // Double tap is only configurable while 小蜗 button actions are enabled.
           if (_omiButtonActionsEnabled) doubleTapRow,
         ] else
           doubleTapRow,
@@ -578,7 +578,7 @@ class _DeviceSettingsState extends State<DeviceSettings> {
           title: l10n.transcriptionLanguage,
           onTap: () => routeToPage(context, const TranscriptionSettingsPage()),
         ),
-        // Omi devices only: opt out of syncing offline recordings automatically on connect.
+        // 小蜗 devices only: opt out of syncing offline recordings automatically on connect.
         if (paired?.type == DeviceType.omi)
           OmiSettingsRow.toggle(
             leading: const FaIcon(FontAwesomeIcons.arrowsRotate),

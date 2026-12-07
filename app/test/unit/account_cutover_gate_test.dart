@@ -416,7 +416,7 @@ void main() {
     expect(runtime.control.accountGeneration, 3);
   });
 
-  test('account generation header attaches only to authenticated Omi API mutations', () {
+  test('account generation header attaches only to authenticated 小蜗 API mutations', () {
     expect(
       shouldAttachAccountGenerationHeader(
         url: 'https://api.omi.me/v1/conversations',
@@ -451,7 +451,7 @@ void main() {
     );
   });
 
-  test('account generation header attaches to authenticated Omi product WebSockets', () {
+  test('account generation header attaches to authenticated 小蜗 product WebSockets', () {
     expect(
       shouldAttachAccountGenerationHeader(
         url: 'wss://api.omi.me/v4/listen',

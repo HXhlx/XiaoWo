@@ -16,7 +16,7 @@ The server grants it on `service_status` `ready` / `mobile_batch_admission` with
 socket-scoped: close, reconnect and account change clear it until re-granted,
 and it rides `MobileStandardBatch.authorize` (same two-minute expiry).
 
-A client asks only when its routing can journal pendant audio: an Omi pendant
+A client asks only when its routing can journal pendant audio: a 小蜗 pendant
 on an Opus codec, auto-sync on, no Transcribe Later, no custom STT, not kept on
 the phone, no onboarding, and a batch journal installed. Otherwise it does not
 declare `local_preview` and reports `Live Preview Not Requested` (closed
@@ -73,7 +73,7 @@ Known gaps:
 single-flight `com.omi/on_device`. iOS (`ios/Runner/LivePreviewPlugin.swift`):
 SpeechAnalyzer/SpeechTranscriber with volatile results on iOS 26+ when the locale
 asset is already installed (capture never downloads), else on-device SFSpeech with
-existing permission (never prompts), rotated every 50 s, else none. Omi's own
+existing permission (never prompts), rotated every 50 s, else none. 小蜗's own
 Parakeet model is not used for streaming yet (`bundled_not_built`). A running
 engine that dies reports a typed runtime failure (`engine_error`); the
 controller retries the selection once without it, else shows the no-engine
@@ -104,7 +104,7 @@ looper; PCM is written on one background thread behind a bounded queue. The
 recognition service checks the caller's RECORD_AUDIO even for an app-supplied
 audio source, so without it the reason is `speech_permission_denied` (never
 prompted). Android 11-12: `os_too_old`; no on-device service (e.g. no Google
-speech services): `os_engine_unavailable`. Without an OS engine, Omi's already
+speech services): `os_engine_unavailable`. Without an OS engine, 小蜗's already
 downloaded Whisper model (`whisper_flutter_new`) runs as a windowed
 pseudo-stream (4 s windows, one at a time, 30 s bounded buffer, final lines
 only); otherwise none.

@@ -97,7 +97,7 @@ class WalUploadRejection {
 /// recording is never shown as an indistinct row — every state is explicit.
 ///
 /// - [syncing]    — actively uploading right now
-/// - [uploaded]   — uploaded; processing on Omi's servers (will finish in the background)
+/// - [uploaded]   — uploaded; processing on 小蜗's servers (will finish in the background)
 /// - [synced]     — safely backed up to the cloud
 /// - [waiting]    — recorded, never attempted yet (will sync automatically)
 /// - [retrying]   — a sync attempt failed; will be retried automatically

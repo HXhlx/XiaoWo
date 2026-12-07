@@ -16,7 +16,7 @@ class FirmwareUpdateStep {
   FirmwareUpdateStep({required this.title, required this.description, required this.icon, this.isLastStep = false});
 }
 
-/// The pre-flight sheet shown before every Omi firmware update: the server's checklist (minus the
+/// The pre-flight sheet shown before every 小蜗 firmware update: the server's checklist (minus the
 /// battery item, which the page enforces in code) and the "do not close the app" warning, then one
 /// Start Update button. Nothing is written to the device until it is pressed.
 void showFirmwareUpdateSheet({

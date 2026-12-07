@@ -22,7 +22,7 @@ Expiry is checked on every coordinator event; a cancellable lifetime-owned timer
 also wakes the reducer at the deadline. Manual stop/finish/disconnect, device
 switch, account reset/sign-out, source takeover and mode changes retire grace.
 Mute/unmute during the gap changes its saved pause bit and local capture policy.
-A reconnect during an Omi call becomes call suspension with a typed pending
+A reconnect during a 小蜗 call becomes call suspension with a typed pending
 resume observation; the event is emitted only after the call releases capture.
 Historical silence recovery clears its old marker without minting through grace
 or overriding a call that started during an awaited effect. Manual-disconnect

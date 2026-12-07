@@ -129,7 +129,7 @@ void main() {
       // On this phone section while it waits (SCA-5226).
       expect(find.byType(RecordingListItem), processing ? findsOneWidget : findsNothing);
       expect(find.text('Planning the weekend'), findsOneWidget);
-      if (processing) expect(find.text('Uploaded · processing on Omi'), findsOneWidget);
+      if (processing) expect(find.text('Uploaded · processing on 小蜗'), findsOneWidget);
       expect(tester.takeException(), isNull);
       const output = String.fromEnvironment('CUSTODY_RENDER_OUTPUT');
       if (output.isNotEmpty) {

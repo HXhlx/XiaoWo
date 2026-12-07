@@ -236,7 +236,7 @@ void main() {
       await Scrollable.ensureVisible(tester.element(find.byKey(const Key('referral-claim'))), alignment: 0.5);
       await tester.pumpAndSettle();
       final pill = tester.getRect(find.byKey(const Key('referral-claim')));
-      final detail = tester.getRect(find.text('When 2 friends buy Omi'));
+      final detail = tester.getRect(find.text('When 2 friends buy 小蜗'));
       if (scale == 1.0) {
         expect(pill.left, greaterThanOrEqualTo(detail.right));
       } else {

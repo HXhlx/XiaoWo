@@ -14,7 +14,7 @@ import 'package:omi/services/auth_service.dart';
 
 // This probe runs against a disposable Auth emulator and simulator. It substitutes
 // provider authorization with the emulator's synthetic provider claims, then uses
-// the real Firebase SDK, account-mutation queue, and Omi preferences.
+// the real Firebase SDK, account-mutation queue, and 小蜗 preferences.
 // Start `firebase emulators:start --only auth --project demo-omi-25927` from
 // the repository root, then pass the Auth port and the disposable simulator to
 // `flutter test --flavor dev --dart-define=OMI_APP_PROFILE=local_dev

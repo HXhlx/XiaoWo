@@ -11,7 +11,7 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/error_message.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-// What Omi needs before it can learn the voice of someone the user names, and why a voice was not
+// What 小蜗 needs before it can learn the voice of someone the user names, and why a voice was not
 // learned. The server reports one `disabled` state for several causes (the Remember voices switch,
 // cloud audio for the account, no saved audio for that conversation), so the app names the cause
 // from what it knows instead of always blaming the switch.
@@ -85,7 +85,7 @@ class VoiceReadiness {
   ///
   /// [ownVoice] never explains a person's voice: the app reads it from the profile recording, and an
   /// owner taught by labeling their own speech has a voiceprint without one, so its absence is not
-  /// evidence that Omi cannot tell the user apart. It stays a setup step the user can take.
+  /// evidence that 小蜗 cannot tell the user apart. It stays a setup step the user can take.
   VoiceBlocker? blockerFor(String state) {
     if (state == 'learned' || state == 'pending') return null;
     if (known && !rememberVoices) return VoiceBlocker.rememberVoicesOff;
@@ -315,7 +315,7 @@ class _VoiceBlockerLineState extends State<VoiceBlockerLine> {
     } finally {
       _asking = false;
     }
-    // No "Done, Omi will learn it now": turning a setting on does not retry the earlier label, so
+    // No "Done, 小蜗 will learn it now": turning a setting on does not retry the earlier label, so
     // the line moves straight to what is next (another setting, or labeling the person again).
     if (mounted && done) OmiHaptics.success();
   }

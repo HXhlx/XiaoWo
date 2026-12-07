@@ -13,7 +13,7 @@ import 'package:omi/widgets/extensions/string.dart';
 // these, so an app reads and behaves the same in the store lists, the chat drawer and its
 // detail page:
 //
-// * enabling an app that works outside Omi asks once, with [confirmAppDataAccess];
+// * enabling an app that works outside 小蜗 asks once, with [confirmAppDataAccess];
 // * disabling is immediate with a 5 s Undo, via [disableAppWithUndo];
 // * a list row's button is [AppListActionButton]: Open / Enable / View.
 
@@ -30,10 +30,10 @@ bool appNeedsDetailToEnable(App app) {
   return integration.authSteps.isNotEmpty || (integration.setupInstructionsFilePath?.isNotEmpty ?? false);
 }
 
-/// The one consent question before an app that works outside Omi receives the reader's data.
+/// The one consent question before an app that works outside 小蜗 receives the reader's data.
 ///
-/// Resolves `true` straight away for apps that stay inside Omi. Otherwise asks
-/// "Allow {app} Access?" with what leaves Omi and where it goes, and resolves `true` only when the
+/// Resolves `true` straight away for apps that stay inside 小蜗. Otherwise asks
+/// "Allow {app} Access?" with what leaves 小蜗 and where it goes, and resolves `true` only when the
 /// reader chose Enable.
 Future<bool> confirmAppDataAccess(BuildContext context, App app) async {
   if (!app.worksExternally()) return true;
@@ -81,7 +81,7 @@ Future<bool> disableAppWithUndo(
 ///
 /// * enabled → **Open**, which opens the app ([onOpen]);
 /// * can be enabled with a tap → **Enable**, which asks for data access when the app works outside
-///   Omi ([confirmAppDataAccess]) and enables it in place, spinning until the server answers;
+///   小蜗 ([confirmAppDataAccess]) and enables it in place, spinning until the server answers;
 /// * needs payment or setup ([appNeedsDetailToEnable]) → **View**, which opens the app's detail
 ///   page where that happens.
 ///

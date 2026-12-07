@@ -18,7 +18,7 @@ import 'package:omi/widgets/device_widget.dart';
 import 'package:omi/widgets/scanning_ripple.dart';
 import 'package:omi/pages/onboarding/variants/yinka/widgets/onboarding_card.dart';
 
-/// What the reader told the connect step about their Omi. Sent as `choice` on
+/// What the reader told the connect step about their 小蜗. Sent as `choice` on
 /// `Onboarding Device Choice`.
 enum OnboardingDeviceChoice {
   connected('connected'),
@@ -29,18 +29,18 @@ enum OnboardingDeviceChoice {
   final String wireValue;
 }
 
-/// First-run "Connect your Omi" step.
+/// First-run "Connect your 小蜗" step.
 ///
-/// The search started in the background right after sign-in, so a reader whose Omi is on and nearby
+/// The search started in the background right after sign-in, so a reader whose 小蜗 is on and nearby
 /// sees it revealed as the step opens. Otherwise the step searches with instructions, and readers
-/// without their Omi say whether it is on its way or not ordered yet.
+/// without their 小蜗 say whether it is on its way or not ordered yet.
 class ConnectOmiStep extends StatefulWidget {
   const ConnectOmiStep({super.key, required this.onDone, this.openShop = openOmiShop});
 
   /// Called once with how the reader left the step.
   final void Function(OnboardingDeviceChoice choice) onDone;
 
-  /// Opens the Omi store for "Not ordered yet"; replaceable in tests (no web view there).
+  /// Opens the 小蜗 store for "Not ordered yet"; replaceable in tests (no web view there).
   final Future<void> Function(BuildContext context, {required String source}) openShop;
 
   @override
@@ -75,7 +75,7 @@ class _ConnectOmiStepState extends State<ConnectOmiStep> with TickerProviderStat
   );
   Timer? _landingTap;
 
-  /// The moment the Omi connects: a ring draws around it, a ✓ lands on the ring and one soft pulse
+  /// The moment the 小蜗 connects: a ring draws around it, a ✓ lands on the ring and one soft pulse
   /// goes out, the title says Connected, then the step moves on by itself.
   late final AnimationController _celebration = AnimationController(
     vsync: this,
@@ -147,7 +147,7 @@ class _ConnectOmiStepState extends State<ConnectOmiStep> with TickerProviderStat
     await _scan();
   }
 
-  /// "Not ordered yet": the Omi store opens inside the app; closing it carries on with onboarding.
+  /// "Not ordered yet": the 小蜗 store opens inside the app; closing it carries on with onboarding.
   bool _shopOpen = false;
   Future<void> _notOrdered() async {
     if (_done || _shopOpen) return;
@@ -196,7 +196,7 @@ class _ConnectOmiStepState extends State<ConnectOmiStep> with TickerProviderStat
   bool _feltFound = false;
   bool _feltConnected = false;
 
-  /// A light tap when the Omi appears, a firmer one when it is connected: felt, not only seen.
+  /// A light tap when the 小蜗 appears, a firmer one when it is connected: felt, not only seen.
   void _feelProgress({required bool found, required bool connected}) {
     if (found && !_feltFound) {
       _feltFound = true;
@@ -297,7 +297,7 @@ class _ConnectOmiStepState extends State<ConnectOmiStep> with TickerProviderStat
                             Semantics(
                               header: true,
                               liveRegion: true,
-                              // The title becomes the news once the Omi is connected.
+                              // The title becomes the news once the 小蜗 is connected.
                               child: AnimatedSwitcher(
                                 duration: OmiMotion.of(context).standard,
                                 transitionBuilder: (child, animation) => FadeTransition(
@@ -356,7 +356,7 @@ class _ConnectOmiStepState extends State<ConnectOmiStep> with TickerProviderStat
                     ),
                   ),
                 ),
-                // Once the reader is connecting their own Omi, "Don't have your Omi yet?" no longer applies.
+                // Once the reader is connecting their own 小蜗, "Don't have your 小蜗 yet?" no longer applies.
                 // It fades out but keeps its space, so the device and title above don't jump.
                 AnimatedOpacity(
                   opacity: provider.isConnected || provider.isClicked ? 0 : 1,
@@ -407,7 +407,7 @@ class _ConnectOmiStepState extends State<ConnectOmiStep> with TickerProviderStat
   }
 }
 
-/// Around the connected Omi: a ring that draws itself, a ✓ that lands where the ring closes, and
+/// Around the connected 小蜗: a ring that draws itself, a ✓ that lands where the ring closes, and
 /// one pulse outward. Nothing shows until [active].
 class _ConnectedHalo extends StatelessWidget {
   const _ConnectedHalo({required this.progress, required this.active, required this.diameter, required this.child});

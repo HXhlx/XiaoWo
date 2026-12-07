@@ -13,7 +13,7 @@ class EpisodePoint {
       EpisodePoint(p.text, details: p.details ?? const []);
 }
 
-/// One stretch of speech inside an episode's conversation, with Omi's short heading for it.
+/// One stretch of speech inside an episode's conversation, with 小蜗's short heading for it.
 class EpisodeMoment {
   const EpisodeMoment({
     required this.id,
@@ -58,7 +58,7 @@ class EpisodeMoment {
 
 enum EpisodeItemStatus { provisional, kept, dropped, dismissed }
 
-/// A task or reminder Omi heard while the episode was live. Provisional: it is not in Tasks until
+/// A task or reminder 小蜗 heard while the episode was live. Provisional: it is not in Tasks until
 /// the conversation's own processing saves it ([EpisodeItemStatus.kept]).
 class EpisodeItem {
   const EpisodeItem({

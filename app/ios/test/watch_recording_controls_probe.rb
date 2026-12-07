@@ -42,7 +42,7 @@ target.build_configurations.each do |configuration|
   configuration.build_settings.merge!(
     'PRODUCT_BUNDLE_IDENTIFIER' => bundle, 'GENERATE_INFOPLIST_FILE' => 'YES',
     'INFOPLIST_KEY_WKApplication' => 'YES', 'INFOPLIST_KEY_WKWatchOnly' => 'YES',
-    'INFOPLIST_KEY_CFBundleDisplayName' => 'Omi Controls QA', 'SWIFT_VERSION' => '5.0',
+    'INFOPLIST_KEY_CFBundleDisplayName' => '小蜗 Controls QA', 'SWIFT_VERSION' => '5.0',
     'TARGETED_DEVICE_FAMILY' => '4', 'CODE_SIGNING_ALLOWED' => 'NO'
   )
 end

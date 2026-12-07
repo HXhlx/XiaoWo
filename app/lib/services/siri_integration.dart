@@ -1048,7 +1048,7 @@ class SiriIntegration extends SiriEventsApi {
     final capture = _testListeningCapture ??
         (() {
           final context = globalNavigatorKey.currentContext;
-          if (context == null) throw StateError('Omi is not ready');
+          if (context == null) throw StateError('小蜗 is not ready');
           final provider = context.read<CaptureProvider>();
           final device = context.read<DeviceProvider>();
           return (
@@ -1069,7 +1069,7 @@ class SiriIntegration extends SiriEventsApi {
         })();
     if (enabled) {
       if (!capture.deviceConnected()) {
-        throw PlatformException(code: 'device_required', message: 'Connect an Omi device to record conversations.');
+        throw PlatformException(code: 'device_required', message: 'Connect an 小蜗 device to record conversations.');
       }
       if (!capture.listening()) {
         await capture.start();

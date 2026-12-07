@@ -22,14 +22,14 @@ void main() {
       final io1 = FakeVoiceIO();
       final flow1 = GuidedVoiceController(io1, accountUid: 'test-user-42');
       addTearDown(flow1.dispose);
-      await _answerAll(io1, flow1, goal: 'Right now my goal is to ship Omi.', memory: 'Personal detail');
+      await _answerAll(io1, flow1, goal: 'Right now my goal is to ship 小蜗.', memory: 'Personal detail');
       expect(flow1.answers.length, 4);
       expect(flow1.answers.last.isGoal, isTrue);
       final goalKey1 = flow1.answers.last.id;
       expect(goalKey1, 'intro-goal-test-user-42');
 
       await flow1.saveAll();
-      expect(io1.goals, ['Ship Omi']);
+      expect(io1.goals, ['Ship 小蜗']);
       expect(io1.goalKeys.first, 'intro-goal-test-user-42');
 
       // Session 2: If flow is recreated or relaunched for the same account,
@@ -37,14 +37,14 @@ void main() {
       final io2 = FakeVoiceIO();
       final flow2 = GuidedVoiceController(io2, accountUid: 'test-user-42');
       addTearDown(flow2.dispose);
-      await _answerAll(io2, flow2, goal: 'Right now my goal is to ship Omi.', memory: 'Personal detail');
+      await _answerAll(io2, flow2, goal: 'Right now my goal is to ship 小蜗.', memory: 'Personal detail');
       expect(flow2.answers.length, 4);
       expect(flow2.answers.last.isGoal, isTrue);
       final goalKey2 = flow2.answers.last.id;
       expect(goalKey2, goalKey1);
 
       await flow2.saveAll();
-      expect(io2.goals, ['Ship Omi']);
+      expect(io2.goals, ['Ship 小蜗']);
       expect(io2.goalKeys.first, io1.goalKeys.first);
     });
 

@@ -387,7 +387,7 @@ void main() {
           chatAppUri(
             ChatChannel.imessage,
             endpoint,
-            body: 'Hi Omi, link code AB12',
+            body: 'Hi 小蜗, link code AB12',
             platform: TargetPlatform.iOS,
           ).toString(),
           'sms:+15550100100&body=Hi%20Omi%2C%20link%20code%20AB12',
@@ -407,7 +407,7 @@ void main() {
     test('WhatsApp opens click-to-chat with the digits and a prefilled text', () {
       const endpoint = ChatChannelEndpoint(provider: 'keiki', address: '+1 (555) 010-0100');
       expect(
-        chatAppUri(ChatChannel.whatsapp, endpoint, body: 'Hi Omi, link code AB12', platform: TargetPlatform.iOS)
+        chatAppUri(ChatChannel.whatsapp, endpoint, body: 'Hi 小蜗, link code AB12', platform: TargetPlatform.iOS)
             .toString(),
         'https://wa.me/15550100100?text=Hi%20Omi%2C%20link%20code%20AB12',
       );

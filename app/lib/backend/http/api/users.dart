@@ -616,7 +616,7 @@ Future<bool> setPreferredSummarizationAppServer(String appId) async {
   return data.status == 'ok';
 }
 
-/// Clears the server preferred summary template, so automatic processing uses Omi's own summary.
+/// Clears the server preferred summary template, so automatic processing uses 小蜗's own summary.
 Future<bool> clearPreferredSummarizationAppServer() async {
   var response = await makeApiCall(
     url: '${Env.apiBaseUrl}v1/users/preferences/app',

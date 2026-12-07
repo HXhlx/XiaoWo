@@ -10,7 +10,7 @@ import 'package:omi/backend/http/http_pool_manager.dart';
 /// requests, and multipart uploads don't send stale timestamps.
 ///
 /// stampRequestTime is the single enforcement point: every HTTP request
-/// to the Omi backend flows through send() or sendStreaming(), both of
+/// to the 小蜗 backend flows through send() or sendStreaming(), both of
 /// which call it right before _client.send(). (#6274)
 ///
 /// The "wiring" group verifies that send() and sendStreaming() actually
