@@ -286,7 +286,7 @@ Direct defines: `PERF_SIM_UPLOAD=accept`, `PERF_SIM_UPLOAD_WALS=12`, and
 After owner-approved DEV installation/device access, run from the repository root:
 
 ```bash
-export PATH="$HOME/fvm/versions/3.44.5/bin:$PATH"
+export PATH="$HOME/fvm/versions/3.47.9/bin:$PATH"
 bash app/tool/perf_device_run.sh --device "$UDID" --runs 3 \
   --upload accept --upload-wals 12 --semantics off --synced-wals 66222 \
   --artifact-root "$SCRATCH_ROOT/mobile-heavy-profile/harness2-off" \
