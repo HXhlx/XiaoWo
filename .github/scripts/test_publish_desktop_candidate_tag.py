@@ -54,10 +54,19 @@ class PublishDesktopCandidateTagTests(unittest.TestCase):
             remote = root / "remote.git"
             source.mkdir()
             git_environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+            # The publisher pushes through its own run_git, which reads only the
+            # environment; drop a global hooksPath there too so push --not just
+            # the fixture's own commits -- cannot exec a dispatcher.
+            count = int(git_environment.get("GIT_CONFIG_COUNT", "0"))
+            git_environment["GIT_CONFIG_COUNT"] = str(count + 1)
+            git_environment[f"GIT_CONFIG_KEY_{count}"] = "core.hooksPath"
+            git_environment[f"GIT_CONFIG_VALUE_{count}"] = "/dev/null"
 
             def git(*args: str, cwd: Path = source) -> str:
+                # A global core.hooksPath dispatcher would exec here; isolate the fixture.
+                isolated = ["-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false"]
                 result = subprocess.run(
-                    ["git", *args],
+                    ["git", *isolated, *args],
                     cwd=cwd,
                     env=git_environment,
                     check=True,
@@ -69,6 +78,10 @@ class PublishDesktopCandidateTagTests(unittest.TestCase):
             git("init", "--quiet")
             git("config", "user.name", "Candidate contract")
             git("config", "user.email", "candidate-contract@example.com")
+            # The publisher's push reads the environment's git config, which a
+            # global core.hooksPath would poison with a missing pre-push dispatcher;
+            # a repo-local /dev/null hooksPath wins over the global one.
+            git("config", "core.hooksPath", "/dev/null")
             (source / "candidate.txt").write_text("candidate source\n", encoding="utf-8")
             git("add", "candidate.txt")
             git("commit", "--quiet", "-m", "candidate")
@@ -84,7 +97,10 @@ class PublishDesktopCandidateTagTests(unittest.TestCase):
                     release_tag=RELEASE_TAG,
                     candidate_sha=candidate_sha,
                 )
-                publisher.publish_immutable_tag_ref(RELEASE_TAG)
+                # publish_immutable_tag_ref's run_git reads os.environ; drop a
+                # global hooksPath there so push cannot exec a dispatcher.
+                with patch.dict(os.environ, git_environment, clear=False):
+                    publisher.publish_immutable_tag_ref(RELEASE_TAG)
             finally:
                 os.chdir(original_directory)
 

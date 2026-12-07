@@ -62,7 +62,12 @@ class DeploymentSecretBoundaryFixture(unittest.TestCase):
 
     def commit(self, message: str) -> None:
         subprocess.run(["git", "add", "."], cwd=self.root, check=True, env=git_environment())
-        subprocess.run(["git", "commit", "-qm", message], cwd=self.root, check=True, env=git_environment())
+        subprocess.run(
+            ["git", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "commit", "-qm", message],
+            cwd=self.root,
+            check=True,
+            env=git_environment(),
+        )
 
     def errors(self) -> list[str]:
         policy = CHECKER.load_policy(self.root / "config/deployment-setting-classification.json")
