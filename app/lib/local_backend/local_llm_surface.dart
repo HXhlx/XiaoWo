@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_backend/embedded.dart';
-import 'package:flutter_backend/src/scene_vision.dart';
 import 'package:llama_cpp_dart/llama_cpp_dart.dart';
 
 import 'package:omi/local_backend/on_device_models.dart';
@@ -45,6 +44,13 @@ class OnDeviceLlmSurface implements LlmSurface {
   /// switched models on the card) reloads it.
   Future<LlamaEngine> _ensureEngine(String? model) async {
     final root = await modelsRoot();
+    // A multimodal GGUF under vlm/ serves text chat too; only when neither
+    // the downloader's llm/ artifact nor a vlm/ weight exists is the card
+    // actually missing a model.
+    final multimodalPath = File('$root/vlm/${model ?? _defaultModel}.gguf');
+    if (!await isOnDeviceModelDownloaded('local-llm') && !await multimodalPath.exists()) {
+      throw LlmException('on-device llm model not downloaded (请在供应商卡片里下载本地 LLM 模型)');
+    }
     final modelPath = await _findModelFile(root, model);
     final existing = _engine;
     if (existing != null && _loadedPath == modelPath) return existing;
@@ -60,17 +66,28 @@ class OnDeviceLlmSurface implements LlmSurface {
     return engine;
   }
 
-  /// The card's model id maps to `llm/<id>.gguf` or the scene download's
-  /// `vlm/<id>.gguf`. A selected id with no weights throws: loading a
-  /// different gguf would silently answer as the wrong model.
+  /// The card's model id maps to `llm/<id>.gguf` under the models root —
+  /// whichever model the user picked on the card is the one that loads. A
+  /// second model (0.6B → 1.7B) only needs its catalog entry and download
+  /// registration; nothing here changes.
   Future<String> _findModelFile(String root, String? model) async {
-    final id = model ?? _defaultModel;
-    for (final dir in const ['llm', 'vlm']) {
-      final path = '$root/$dir/$id.gguf';
-      final file = File(path);
-      if (await file.exists() && await file.length() > 0) return path;
+    final named = '$root/llm/${model ?? _defaultModel}.gguf';
+    if (await File(named).exists()) return named;
+    // A multimodal GGUF can also answer text-only chat; the scene download
+    // keeps its weights under vlm/ and does not duplicate them into llm/.
+    final multimodal = '$root/vlm/${model ?? _defaultModel}.gguf';
+    if (await File(multimodal).exists()) return multimodal;
+    // The picker may name a model that was never downloaded: fall back to
+    // the only gguf present (whatever the downloader fetched).
+    for (final dirPath in ['$root/llm', '$root/vlm']) {
+      final dir = Directory(dirPath);
+      if (await dir.exists()) {
+        for (final f in await dir.list().toList()) {
+          if (f is File && f.path.endsWith('.gguf') && await f.length() > 0) return f.path;
+        }
+      }
     }
-    throw LlmException('on-device llm model $id not downloaded (请在供应商卡片里下载或放置 $id.gguf)');
+    throw LlmException('no gguf under $root/llm or $root/vlm (重新下载本地 LLM 模型)');
   }
 
   /// Card id of the model the downloader registers; also the reply's
@@ -135,7 +152,10 @@ class OnDeviceLlmSurface implements LlmSurface {
 
   /// Scene describe for a [ModelProfile] multimodal id. Needs the GGUF and a
   /// sibling `mmproj` file. Cactus/Edge weight dirs are not loaded here.
-  Future<String> describeImage(String modelId, Uint8List jpeg) async {
+  /// [prompt] is the caller's ([scenePrompt] for a single photo, [sheetPrompt]
+  /// for a batched contact sheet); the sheet's cells fit the same
+  /// [imageMaxTokens] clamp because each photo is downscaled to a cell first.
+  Future<String> describeImage(String modelId, Uint8List jpeg, String prompt) async {
     final root = await modelsRoot();
     final modelPath = await _firstExisting([
       '$root/vlm/$modelId.gguf',
@@ -164,7 +184,7 @@ class OnDeviceLlmSurface implements LlmSurface {
       _visionPath = modelPath;
     }
     final chat = await engine.createChat();
-    chat.addUser(scenePrompt, media: [LlamaMedia.imageBytes(jpeg, id: modelId)]);
+    chat.addUser(prompt, media: [LlamaMedia.imageBytes(jpeg, id: modelId)]);
     final buffer = StringBuffer();
     try {
       await for (final event in chat.generate(sampler: _sampler(0.2), maxTokens: 150)) {

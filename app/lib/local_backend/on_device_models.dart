@@ -292,18 +292,6 @@ Future<bool> isOnDeviceModelDownloaded(String channelId) async {
   return true;
 }
 
-/// Whether one `local-llm` model id has weights on disk. The card lists text
-/// and vision ids while [isOnDeviceModelDownloaded] only knows the downloader's
-/// default artifact; the runtime loads `llm/<id>.gguf` or `vlm/<id>.gguf`.
-Future<bool> isOnDeviceLlmModelDownloaded(String modelId) async {
-  final root = await modelsRoot();
-  for (final dir in const ['llm', 'vlm']) {
-    final file = File('$root/$dir/$modelId.gguf');
-    if (await file.exists() && await file.length() > 0) return true;
-  }
-  return false;
-}
-
 /// Deletes the channel's model files (the card's "remove model" action).
 Future<void> deleteOnDeviceModel(String channelId) async {
   final files = kOnDeviceModels[channelId];

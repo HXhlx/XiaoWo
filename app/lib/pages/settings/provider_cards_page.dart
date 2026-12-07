@@ -110,11 +110,6 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
   /// (mirror of `provider_model:<id>` rows).
   final Set<String> _modelReady = {};
 
-  /// `local-llm` model ids whose own weights exist under `llm/` or `vlm/`,
-  /// for the per-model "not downloaded" labels. Side-loaded ids are not in
-  /// [kOnDeviceModels], so this is a disk check, not a downloader row.
-  final Set<String> _localModelReady = {};
-
   /// Backend card switches (`/v1/provider/flags`); the `local-denoise`
   /// switch reads `audio_denoise` from here. Empty when the backend is older.
   Map<String, bool> _flags = const {};
@@ -187,18 +182,8 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       // On-device model cards: already-downloaded check is local (files on
       // disk), so the page reflects reality even before the backend row.
       final ready = <String>{};
-      final modelFiles = <String>{};
       for (final c in catalog.where((c) => c.requiresModel)) {
-        var downloaded = await models.isOnDeviceModelDownloaded(c.id);
-        // The local LLM card can also serve side-loaded Qwen3.5 weights that
-        // the channel downloader does not know about.
-        for (final id in [...?c.staticModels['llm'], ...?c.staticModels['vision']]) {
-          if (await models.isOnDeviceLlmModelDownloaded(id)) {
-            modelFiles.add(id);
-            downloaded = true;
-          }
-        }
-        if (downloaded) ready.add(c.id);
+        if (await models.isOnDeviceModelDownloaded(c.id)) ready.add(c.id);
       }
       if (!mounted) return;
       setState(() {
@@ -211,9 +196,6 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
         _modelReady
           ..clear()
           ..addAll(ready);
-        _localModelReady
-          ..clear()
-          ..addAll(modelFiles);
         _loading = false;
       });
       // Files already on disk mean the local card is downloaded even if the
@@ -617,7 +599,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               for (final channel in options)
                 DropdownMenuItem(
                   value: channel.id,
-                  child: Text(_localEngineLabel(channel), overflow: TextOverflow.ellipsis),
+                  child: Text(channel.label, overflow: TextOverflow.ellipsis),
                 ),
             ],
             onChanged: (v) {
@@ -629,59 +611,10 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               }
             },
           ),
-          if (selected == 'local-llm' && cap == 'llm') _localLlmModelRow(draft),
         ],
       ),
     );
   }
-
-  /// Model list under the local LLM engine. Qwen3.5 ids live in the card's
-  /// `vision` list but also answer text chat (the runtime loads either
-  /// `llm/<id>.gguf` or `vlm/<id>.gguf`), so both lists are offered here.
-  Widget _localLlmModelRow(api.ProviderSettings draft) {
-    final channel = _channelOf('local-llm');
-    if (channel == null) return const SizedBox.shrink();
-    final candidates = <String>[
-      ...?channel.staticModels['llm'],
-      ...?channel.staticModels['vision'],
-    ];
-    final selected = draft.account('local-llm')?.selectedModels['llm'] ?? '';
-    if (selected.isNotEmpty && !candidates.contains(selected)) candidates.insert(0, selected);
-    if (candidates.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(left: OmiSpacing.md, bottom: OmiSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(context.l10n.model, style: OmiType.footnote.copyWith(color: OmiColors.textSecondary)),
-          const SizedBox(height: OmiSpacing.xxs),
-          TranscriptionDropdown<String>(
-            key: const ValueKey('provider_model_local-llm_llm'),
-            value: candidates.contains(selected) ? selected : candidates.first,
-            items: [
-              for (final id in candidates)
-                DropdownMenuItem(
-                  value: id,
-                  child: Text(
-                    _localModelReady.contains(id) ? id : '$id · ${context.l10n.onDeviceModelNotDownloaded}',
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-            ],
-            onChanged: (v) {
-              if (v != null) _setModel('local-llm', 'llm', v);
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Local engine label in the picker, with its on-disk state when the model
-  /// has not been downloaded yet.
-  String _localEngineLabel(api.ProviderChannel channel) => channel.requiresModel && !_modelReady.contains(channel.id)
-      ? '${channel.label} · ${context.l10n.onDeviceModelNotDownloaded}'
-      : channel.label;
 
   List<Widget> _localUtilityRows() {
     final widgets = <Widget>[];
