@@ -41,7 +41,7 @@ struct ClaudeAuthSheet: View {
             .foregroundColor(Ink.primary)
             .multilineTextAlignment(.center)
 
-          Text("Your browser will open to the Omi Pro checkout. After subscribing, return to Omi.")
+          Text("Your browser will open to the Omi Pro checkout. After subscribing, return to 小蜗.")
             .scaledFont(size: OmiType.body)
             .foregroundColor(Ink.secondary)
             .multilineTextAlignment(.center)

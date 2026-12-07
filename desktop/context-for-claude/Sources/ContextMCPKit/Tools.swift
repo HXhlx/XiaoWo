@@ -81,12 +81,12 @@ public enum ToolError: LocalizedError, CustomStringConvertible {
 //
 // Two very different records reach these tools. Claude has to be able to tell them apart without
 // guessing: the local half is seconds fresh but only covers this Mac since Context for Claude was installed;
-// the Omi half is the user's whole account history but lags a conversation by minutes.
+// the 小蜗 half is the user's whole account history but lags a conversation by minutes.
 
 private enum Origin {
     /// Captured by Context for Claude on this Mac.
     case live
-    /// The Omi account's own history, read from api.omi.me.
+    /// The 小蜗 account's own history, read from api.omi.me.
     case omi
 
     var tag: String { self == .live ? "live" : "omi" }
@@ -117,7 +117,7 @@ public enum Tools {
     /// Executes a tool and returns the payload for the MCP content blocks.
     ///
     /// `store` is nil when nothing has been captured on this Mac yet — which is the *normal* state
-    /// five minutes after install, and no longer means the tools have nothing to say: the Omi
+    /// five minutes after install, and no longer means the tools have nothing to say: the 小蜗
     /// account's own history answers most of them on its own.
     public static func call(name: String, arguments: JSONValue?, store: ContextStore?, openError: Error? = nil) throws -> ToolOutput {
         guard all.contains(where: { $0.name == name }) else { throw ToolError.unknownTool(name) }
@@ -247,19 +247,19 @@ public enum Tools {
             // The account is only a way out of an empty local capture when this process is allowed
             // to reach it. Pointing at `recall` and `conversations` under Airgap Mode would send the
             // reader to two tools that will come back just as empty, and make the switch look like a
-            // fault. `recall` still searches the main Omi app's local memories, which is worth
+            // fault. `recall` still searches the main 小蜗 app's local memories, which is worth
             // saying, because that half never touches the network.
             out += MCPNetworkEgress.isAirgapped()
                 ? """
-                The user's Omi account history cannot be reached either: Airgap Mode is on in \
+                The user's 小蜗 account history cannot be reached either: Airgap Mode is on in \
                 Context for Claude, so this process sends no requests. `recall` still searches the \
-                memories the Omi app stored on this Mac, but the account's own conversations are \
+                memories the 小蜗 app stored on this Mac, but the account's own conversations are \
                 out of reach until Airgap Mode is turned off in Settings › General. None of that \
                 means the user's history is empty.
                 """
                 : """
-                The user's Omi account history is still available: use `recall` for what they have \
-                said and what Omi remembers about them, and `conversations` for their recorded \
+                The user's 小蜗 account history is still available: use `recall` for what they have \
+                said and what 小蜗 remembers about them, and `conversations` for their recorded \
                 conversations.
                 """
         }
@@ -271,11 +271,11 @@ public enum Tools {
 //
 // These are the product. They are the only thing Claude sees before deciding whether the answer to
 // the user's question already exists, so they say *when to reach for the tool* — and, now that these
-// tools read the user's whole Omi account, that the answer is very likely in here.
+// tools read the user's whole 小蜗 account, that the answer is very likely in here.
 
 extension Tools {
     static let recallDescription = """
-    Search the user's entire recorded life: their Omi account — every conversation Omi has recorded \
+    Search the user's entire recorded life: their 小蜗 account — every conversation 小蜗 has recorded \
     and every durable fact it has learned about them, going back years — merged with what Context for Claude \
     captured on this Mac in the last few seconds.
 
@@ -290,7 +290,7 @@ extension Tools {
     a call, *screen* is text on their display), `omi` is the account's own history. A spoken line \
     marked `(uncertain — may be background audio, not speech)` scored below the transcriber's \
     confidence floor: it is shown rather than hidden, but it may be music or a video written out as \
-    speech, so do not quote it or attribute it to anyone. Facts Omi remembers carry no date and are \
+    speech, so do not quote it or attribute it to anyone. Facts 小蜗 remembers carry no date and are \
     listed separately. Bound the search with `since` / `until` when the user anchors it in time. If \
     it comes back empty, check `status` before saying it never happened.
     """
@@ -302,20 +302,20 @@ extension Tools {
     This is the tool for "what was I just reading?", "what was I doing a few minutes ago?", "what \
     was that thing I had open?", "what have I been up to?" — anything anchored to the recent past \
     rather than to a name or a topic. Answer those from here instead of saying you cannot see it: \
-    within this window nothing else can, because the Omi account has not received it yet.
+    within this window nothing else can, because the 小蜗 account has not received it yet.
 
     Reach for it too when a request starts mid-thought and assumes context you were never given: \
     "help me with this", "what do you think?", "draft a reply", "summarise that", "why is this \
     failing?". They mean something in front of them. Look before you ask them to paste it.
 
-    This one is deliberately local only: it answers "what is happening this minute", where the Omi \
+    This one is deliberately local only: it answers "what is happening this minute", where the 小蜗 \
     account still lags by minutes. For anything older than the current session, use `recall` or \
     `conversations`, which read the account too.
     """
 
     static let conversationsDescription = """
-    List the user's conversations: their Omi account's recorded conversations — each with the title \
-    and summary Omi wrote for it — merged with any conversation Context for Claude captured on this Mac that \
+    List the user's conversations: their 小蜗 account's recorded conversations — each with the title \
+    and summary 小蜗 wrote for it — merged with any conversation Context for Claude captured on this Mac that \
     has not reached the account yet.
 
     Reach for this when the user points at a conversation rather than a fact — "my call with \
@@ -327,8 +327,8 @@ extension Tools {
     """
 
     static let transcriptDescription = """
-    Read one whole conversation line by line. From the Omi account the speakers are resolved to real \
-    names and the conversation carries Omi's own title and summary; from this Mac's local capture \
+    Read one whole conversation line by line. From the 小蜗 account the speakers are resolved to real \
+    names and the conversation carries 小蜗's own title and summary; from this Mac's local capture \
     the lines are attributed to *me* (the user) and *them* (whoever they were speaking with).
 
     Reach for this once `conversations` or `recall` has pointed you at a conversation and you need \
@@ -336,7 +336,7 @@ extension Tools {
     paraphrase. Use it before writing anything that must be faithful to a call: follow-up emails, \
     summaries, action items, meeting notes, "what did I promise them?".
 
-    `session_id` takes either id shape exactly as printed: an Omi conversation id (a UUID) or a \
+    `session_id` takes either id shape exactly as printed: a 小蜗 conversation id (a UUID) or a \
     local Context for Claude conversation number. Quote from the transcript when details matter — it is speech \
     recognition, so names and rare words can be misheard; read around a line before treating it as \
     exact. A line marked `(uncertain — may be background audio, not speech)` is one the recogniser \
@@ -345,7 +345,7 @@ extension Tools {
 
     static let screenDescription = """
     See what the user was reading, writing, or looking at: window titles and on-screen text, \
-    newest-first, from the Omi account's screen history and from Context for Claude's capture on this Mac.
+    newest-first, from the 小蜗 account's screen history and from Context for Claude's capture on this Mac.
 
     Reach for this when the question is visual rather than spoken — an article, a document, a \
     dashboard, an error message, a chat thread, a pull request, a booking or checkout page, code \
@@ -355,7 +355,7 @@ extension Tools {
     Filter with `app` ("Safari", "Xcode", "Slack", "Figma") when you know where to look, and bound \
     it with `since` / `until`. For the shape of the day rather than its contents, use `activity`.
 
-    One freshness rule matters here: the Omi account's screen history is uploaded in batches and \
+    One freshness rule matters here: the 小蜗 account's screen history is uploaded in batches and \
     runs hours behind this Mac's own capture, so the last couple of hours come from the `live` half \
     only. A gap there means "not synced yet", not "not on screen" — `recent` is the tool for the \
     current session. Every answer states how far that half has synced ("Screen synced through: …"), \
@@ -404,14 +404,14 @@ extension Tools {
     static let statusDescription = """
     Check what these tools can actually see, on both halves: whether Context for Claude is capturing on this \
     Mac right now, which permissions are granted, how much is stored locally — and whether the \
-    user's Omi account is reachable, how far back its history goes, and which key source was used.
+    user's 小蜗 account is reachable, how far back its history goes, and which key source was used.
 
     Call this before telling the user that something never happened, or that you cannot find \
     anything. An empty search inside the coverage window is real evidence; an empty search outside \
-    it, with a capture permission denied, or while the Omi account is unreachable, only means \
+    it, with a capture permission denied, or while the 小蜗 account is unreachable, only means \
     nothing was recorded or nothing could be read. Those must never be reported the same way.
 
-    This is also the tool to reach for when the user asks whether Omi is working, why you seem to be \
+    This is also the tool to reach for when the user asks whether 小蜗 is working, why you seem to be \
     missing something, or how far back your knowledge of their life goes.
 
     Read the history-depth section carefully: the dates in it come from a bounded probe of the \
@@ -420,26 +420,26 @@ extension Tools {
     """
 
     static let getMemoriesDescription = """
-    List the durable facts Omi currently remembers about the user. Use this when you need to inspect
+    List the durable facts 小蜗 currently remembers about the user. Use this when you need to inspect
     the memory collection itself rather than search for a particular topic. These are account-backed
-    Omi memories, not the live transcript captured by Context for Claude.
+    小蜗 memories, not the live transcript captured by Context for Claude.
     """
 
     static let createMemoryDescription = """
-    Save a durable fact to the user's Omi memories. Use this when the user asks you to remember a
+    Save a durable fact to the user's 小蜗 memories. Use this when the user asks you to remember a
     preference, identity detail, decision, standing instruction, or other fact for future chats.
     Save the user's request directly and do not claim it was saved until this tool succeeds. This
-    writes to Omi's canonical memory store so the memory is available across Omi and future Context
+    writes to 小蜗's canonical memory store so the memory is available across 小蜗 and future Context
     for Claude sessions.
     """
 
     static let editMemoryDescription = """
-    Change the content of an existing Omi memory. Use this only when the user identifies a memory
+    Change the content of an existing 小蜗 memory. Use this only when the user identifies a memory
     that should be corrected or updated. Pass the memory id returned by `get_memories` or `recall`.
     """
 
     static let deleteMemoryDescription = """
-    Delete an existing Omi memory. Use this when the user explicitly asks to forget or remove a
+    Delete an existing 小蜗 memory. Use this when the user explicitly asks to forget or remove a
     durable fact. Pass the memory id returned by `get_memories` or `recall`.
     """
 }
@@ -497,7 +497,7 @@ extension Tools {
             properties: [
                 ("session_id", Schema.stringOrInteger("""
                 The id of the conversation to read, copied exactly as `conversations` or `recall` \
-                printed it. Two shapes are accepted: an Omi conversation id, which is a UUID such as \
+                printed it. Two shapes are accepted: a 小蜗 conversation id, which is a UUID such as \
                 "5db3de8c-3c1c-5fee-bad1-2907d2a5a473", and a local Context for Claude conversation number such \
                 as 14 (the number after the #).
                 """)),
@@ -565,8 +565,8 @@ extension Tools {
     static var createMemorySchema: JSONValue {
         Schema.object(
             properties: [
-                ("content", Schema.string("The durable fact to save to Omi.")),
-                ("category", Schema.string("Optional Omi memory category.")),
+                ("content", Schema.string("The durable fact to save to 小蜗.")),
+                ("category", Schema.string("Optional 小蜗 memory category.")),
             ],
             required: ["content"])
     }
@@ -574,7 +574,7 @@ extension Tools {
     static var editMemorySchema: JSONValue {
         Schema.object(
             properties: [
-                ("memory_id", Schema.string("The Omi memory id to edit.")),
+                ("memory_id", Schema.string("The 小蜗 memory id to edit.")),
                 ("content", Schema.string("The replacement durable fact text.")),
             ],
             required: ["memory_id", "content"])
@@ -582,7 +582,7 @@ extension Tools {
 
     static var deleteMemorySchema: JSONValue {
         Schema.object(
-            properties: [("memory_id", Schema.string("The Omi memory id to delete."))],
+            properties: [("memory_id", Schema.string("The 小蜗 memory id to delete."))],
             required: ["memory_id"])
     }
 }
@@ -660,7 +660,7 @@ extension Tools {
         merged += omi.conversations.map(omiConversationHit)
 
         // The headline prints the range it was asked for, so — as in `screen` and `conversations` —
-        // the range is applied here rather than trusted to whichever half answered. Omi's search is
+        // the range is applied here rather than trusted to whichever half answered. 小蜗's search is
         // semantic and its date bounds are a request, not a guarantee. The remembered facts below
         // are deliberately exempt: they carry no timestamp at all, are rendered in their own
         // section, and that section says so.
@@ -729,7 +729,7 @@ extension Tools {
         until: Double?,
         localSearched: Bool
     ) -> String {
-        // Local hits are a literal full-text match; Omi's are not. `conversations/search` and
+        // Local hits are a literal full-text match; 小蜗's are not. `conversations/search` and
         // `memories/search` are semantic — they return nearest neighbours with no relevance floor,
         // so a word the user has never said still comes back with a page of confident-looking
         // results ("chinchilla" returns a conversation about jewellery). Calling those "matches"
@@ -740,8 +740,8 @@ extension Tools {
         let live = hits.filter { $0.origin == .live }.count
         let omi = hits.count - live
         if live > 0 { parts.append("\(number(live)) captured live on this Mac") }
-        if omi > 0 { parts.append("\(number(omi)) related from Omi's history") }
-        if !memories.isEmpty { parts.append(plural(memories.count, "related fact") + " Omi remembers") }
+        if omi > 0 { parts.append("\(number(omi)) related from 小蜗's history") }
+        if !memories.isEmpty { parts.append(plural(memories.count, "related fact") + " 小蜗 remembers") }
 
         let headline = recallHeadline(
             query: query,
@@ -753,7 +753,7 @@ extension Tools {
 
         let breakdown = parts.isEmpty ? "" : " — " + parts.joined(separator: ", ")
         let caveat = (omi > 0 || !memories.isEmpty)
-            ? "\n\n_Omi's half of this is a semantic search: it returns the closest things it has, "
+            ? "\n\n_小蜗's half of this is a semantic search: it returns the closest things it has, "
                 + "even when nothing genuinely matches. Treat those as leads to confirm, not as "
                 + "evidence the words were said._"
             : ""
@@ -778,7 +778,7 @@ extension Tools {
             return "**\(plural(liveMatches, "match", "matches")) for \"\(query)\"\(range)**"
         }
         if !localSearched {
-            let tail = omiRelated > 0 ? " Here is what Omi found related to it." : ""
+            let tail = omiRelated > 0 ? " Here is what 小蜗 found related to it." : ""
             return """
             **This Mac's local capture was not searched for "\(query)"\(range) — the search could \
             not run, so nothing here is evidence about what was said or on screen at this Mac.\(tail)**
@@ -787,7 +787,7 @@ extension Tools {
         if omiRelated > 0 {
             return """
             **Context for Claude searched this Mac's local capture for "\(query)"\(range) and found \
-            no match — here is what Omi found related to it**
+            no match — here is what 小蜗 found related to it**
             """
         }
         return "**No results for \"\(query)\"\(range)**"
@@ -807,7 +807,7 @@ extension Tools {
                 out += "\n\n"
                 out += """
                 _This tool is local only, by design — it answers "what is happening this minute". \
-                The user's Omi account history is not empty just because this window is: reach for \
+                The user's 小蜗 account history is not empty just because this window is: reach for \
                 `recall` or `conversations` for anything older than the current session._
                 """
             }
@@ -837,7 +837,7 @@ extension Tools {
 
         // `renderConversations` prints the range it was *asked* for, so the range is enforced here
         // rather than trusted to whichever half answered — the same reason `screen` enforces it.
-        // Omi's list endpoint takes date bounds and does not always honour them, and a conversation
+        // 小蜗's list endpoint takes date bounds and does not always honour them, and a conversation
         // shown under a header claiming a window it falls outside is worse than no filter at all:
         // the reader believes it is looking at one slice of the user's day while it is looking at
         // another, and nothing in the answer reveals the swap. Before the limit, so the cap is
@@ -873,7 +873,7 @@ extension Tools {
                 argument: "session_id",
                 value: String(describing: raw),
                 expected: """
-                It must be an Omi conversation id (a UUID) or the local conversation number printed \
+                It must be a 小蜗 conversation id (a UUID) or the local conversation number printed \
                 after the # by `conversations`.
                 """
             )
@@ -897,7 +897,7 @@ extension Tools {
             \(noLocalCaptureMessage)
 
             \(number(Int(sessionId))) is a local Context for Claude conversation number, and this Mac has no \
-            local capture, so there is nothing to read. Omi conversation ids are UUIDs — call \
+            local capture, so there is nothing to read. 小蜗 conversation ids are UUIDs — call \
             `conversations` to list the ids that do exist.
             """
         }
@@ -907,7 +907,7 @@ extension Tools {
                 store,
                 """
                 Context for Claude has no local conversation #\(sessionId) — the id may be wrong, or the \
-                conversation may live in the Omi account instead, where ids are UUIDs. Call \
+                conversation may live in the 小蜗 account instead, where ids are UUIDs. Call \
                 `conversations` to list the ids that exist on both sides.
                 """
             )
@@ -932,12 +932,12 @@ extension Tools {
             // conclusions for a reader, so they never share wording.
             if error == .notFound {
                 return """
-                The Omi account holds no conversation with the id `\(id)`. The id may be mistyped, or \
-                it may be a local Context for Claude conversation number rather than an Omi id — those are plain \
+                The 小蜗 account holds no conversation with the id `\(id)`. The id may be mistyped, or \
+                it may be a local Context for Claude conversation number rather than a 小蜗 id — those are plain \
                 numbers, not UUIDs. Call `conversations` to list the ids that exist on both sides.
                 """
             }
-            var out = "The Omi conversation `\(id)` could not be read: \(error.reason)."
+            var out = "The 小蜗 conversation `\(id)` could not be read: \(error.reason)."
             if error == .notConfigured {
                 out += "\n\n" + OmiBackend.notConfiguredSentence
                 // "Sign in and this will work" is not true while Airgap Mode is on — the app
@@ -948,7 +948,7 @@ extension Tools {
             out += "\n\n"
             out += """
             That is "could not be reached", not "the conversation does not exist" — do not tell the \
-            user it is missing. Call `status` to see whether the Omi account is reachable at all.
+            user it is missing. Call `status` to see whether the 小蜗 account is reachable at all.
             """
             return out
         }
@@ -1042,7 +1042,7 @@ extension Tools {
     /// `look` — the newest captured frames at or before a moment, as pictures.
     ///
     /// Local only, and unlike every other local-only tool it cannot fall back to the account: the
-    /// Omi backend stores screen *text*, never pixels, so there is no remote half to merge. When
+    /// 小蜗 backend stores screen *text*, never pixels, so there is no remote half to merge. When
     /// this Mac has nothing, the honest answer is that there is nothing to look at.
     ///
     /// The prose is built even when a picture is returned, and it is built first, because the two
@@ -1325,12 +1325,12 @@ extension Tools {
         case let .ok(memories):
             guard !memories.isEmpty else {
                 return offset == 0
-                    ? "Omi has no durable memories matching that request."
-                    : "Omi has no more durable memories at offset \(offset)."
+                    ? "小蜗 has no durable memories matching that request."
+                    : "小蜗 has no more durable memories at offset \(offset)."
             }
-            return "**Omi memories** · \(memories.count) returned\n\n" + renderMemories(memories)
+            return "**小蜗 memories** · \(memories.count) returned\n\n" + renderMemories(memories)
         case let .unavailable(error):
-            return memoryOperationFailure("read Omi memories", error)
+            return memoryOperationFailure("read 小蜗 memories", error)
         }
     }
 
@@ -1342,9 +1342,9 @@ extension Tools {
         switch OmiBackend.shared.createMemory(content: content, category: category) {
         case let .ok(memory):
             let categorySuffix = memory.category.flatMap(nonEmpty).map { " (\($0))" } ?? ""
-            return "Saved Omi memory\(categorySuffix): \(collapse(memory.content))\nMemory id: `\(memory.id)`"
+            return "Saved 小蜗 memory\(categorySuffix): \(collapse(memory.content))\nMemory id: `\(memory.id)`"
         case let .unavailable(error):
-            return memoryOperationFailure("save this Omi memory", error)
+            return memoryOperationFailure("save this 小蜗 memory", error)
         }
     }
 
@@ -1357,9 +1357,9 @@ extension Tools {
         }
         switch OmiBackend.shared.editMemory(id: id, content: content) {
         case .ok:
-            return "Updated Omi memory `\(id)`."
+            return "Updated 小蜗 memory `\(id)`."
         case let .unavailable(error):
-            return memoryOperationFailure("update Omi memory `\(id)`", error)
+            return memoryOperationFailure("update 小蜗 memory `\(id)`", error)
         }
     }
 
@@ -1369,9 +1369,9 @@ extension Tools {
         }
         switch OmiBackend.shared.deleteMemory(id: id) {
         case .ok:
-            return "Deleted Omi memory `\(id)`."
+            return "Deleted 小蜗 memory `\(id)`."
         case let .unavailable(error):
-            return memoryOperationFailure("delete Omi memory `\(id)`", error)
+            return memoryOperationFailure("delete 小蜗 memory `\(id)`", error)
         }
     }
 
@@ -1427,15 +1427,15 @@ extension Tools {
         }
     }
 
-    /// True when the Omi half actually ran. `isConfigured` alone is not enough: a configured account
+    /// True when the 小蜗 half actually ran. `isConfigured` alone is not enough: a configured account
     /// that answered 429 was not searched either.
     fileprivate static func omiSearched(_ backendFailures: [String]) -> Bool {
         OmiBackend.shared.isConfigured && backendFailures.isEmpty
     }
 
-    /// Why the Omi half did not run, as a clause that reads inside a sentence.
+    /// Why the 小蜗 half did not run, as a clause that reads inside a sentence.
     fileprivate static func omiNotSearchedClause(_ backendFailures: [String]) -> String {
-        guard OmiBackend.shared.isConfigured else { return "no Omi MCP API key is configured" }
+        guard OmiBackend.shared.isConfigured else { return "no 小蜗 MCP API key is configured" }
         guard !backendFailures.isEmpty else { return "it was searched" }
         return "it could not be read (\(backendFailures.joined(separator: "; ")))"
     }
@@ -1444,13 +1444,13 @@ extension Tools {
 // MARK: - Freshness
 //
 // The two halves are not equally fresh, and the gap is widest exactly where it hurts most. Speech
-// reaches the Omi account within minutes; **screen observations reach it hours later**, because they
+// reaches the 小蜗 account within minutes; **screen observations reach it hours later**, because they
 // are uploaded in batches behind everything else. So the freshest hour of the user's screen is
 // precisely the hour the account cannot show — and a model that does not know this reads the gap as
 // "the user was not looking at that", when the truth is "this has not synced yet".
 
 extension Tools {
-    /// How far the Omi account's screen half is expected to trail this Mac's own capture. Measured
+    /// How far the 小蜗 account's screen half is expected to trail this Mac's own capture. Measured
     /// against a live account: conversations arrived in minutes, screen rows in roughly two hours.
     static let omiScreenSyncLag: Double = 2 * 3_600
 
@@ -1461,20 +1461,20 @@ extension Tools {
         return screenLagSentence(until: until, now: now)
     }
 
-    /// The pure half: does this window reach into the part of the day Omi has not ingested yet?
+    /// The pure half: does this window reach into the part of the day 小蜗 has not ingested yet?
     /// `until` in the past by more than the lag means the whole window has had time to arrive.
     static func screenLagSentence(until: Double?, now: Double) -> String? {
         if let until, until < now - omiScreenSyncLag { return nil }
         return """
-        _Freshness: the Omi account's screen history syncs in batches and runs roughly \
+        _Freshness: the 小蜗 account's screen history syncs in batches and runs roughly \
         \(duration(omiScreenSyncLag)) behind this Mac, while its conversations lag only minutes. \
         Anything on screen in the last couple of hours therefore exists only in the `live` rows from \
-        this Mac — a gap there means "not synced to Omi yet", never "not on screen". Use `recent` \
+        this Mac — a gap there means "not synced to 小蜗 yet", never "not on screen". Use `recent` \
         for the current session._
         """
     }
 
-    /// How far the Omi account's screen history has actually synced, as this response can honestly
+    /// How far the 小蜗 account's screen history has actually synced, as this response can honestly
     /// state it.
     ///
     /// `screenLagSentence` says the account is *behind*; it never says *how far, as of when*. A
@@ -1517,23 +1517,23 @@ extension Tools {
         case let .observed(at):
             return """
             _Screen synced through: **at least \(ContextTime.describe(at))** — the newest screen row \
-            the Omi account returned for this query. That is a floor rather than a ceiling, since \
+            the 小蜗 account returned for this query. That is a floor rather than a ceiling, since \
             this query's own filters cap what could come back. Anything after it may exist only in \
-            the `live` rows captured on this Mac, so read a gap there as "not synced to Omi yet", \
+            the `live` rows captured on this Mac, so read a gap there as "not synced to 小蜗 yet", \
             never as "not on screen"._
             """
         case let .estimated(at, reason):
             return """
             _Screen synced through: **not confirmed — estimated at about \(approximateTime(at))**, \
             i.e. now minus the \(duration(omiScreenSyncLag)) batch lag measured against a live \
-            account (\(reason)). It is an estimate from that lag, not a time Omi reported, which is \
+            account (\(reason)). It is an estimate from that lag, not a time 小蜗 reported, which is \
             why it is stated to the hour: do not quote it back as the sync time. Treat anything after \
             it as "may not have synced yet" rather than as absent, and use `recent` for the current \
             session._
             """
         case let .unavailable(clause):
             return """
-            _Screen synced through: **unknown** — the Omi account's screen history was not read for \
+            _Screen synced through: **unknown** — the 小蜗 account's screen history was not read for \
             this answer (\(clause)), so nothing here establishes how far it has synced. A missing \
             screen record is therefore not evidence that nothing was on screen._
             """
@@ -1549,7 +1549,7 @@ extension Tools {
     /// The same fact, said in `status`, where a model goes to find out what these tools can see.
     static var screenLagStatusLine: String {
         """
-        Freshness: this Mac's own capture is seconds old. The Omi account's *conversations* trail it \
+        Freshness: this Mac's own capture is seconds old. The 小蜗 account's *conversations* trail it \
         by minutes, but its *screen* history trails it by roughly \(duration(omiScreenSyncLag)) — it \
         is uploaded in batches. The most recent couple of hours of screen text therefore exist only \
         here, on this Mac, and are missing from the account half of `recall` and `screen`. Do not \
@@ -1650,7 +1650,7 @@ private enum Identifier {
 // wall of records, and the day headings are what let it answer "on Tuesday you said…".
 
 /// One rendered line plus everything needed to order, dedupe and budget it. Pre-rendering the line
-/// is what lets a local `Hit` and an Omi conversation share one timeline without either being
+/// is what lets a local `Hit` and a 小蜗 conversation share one timeline without either being
 /// squeezed into the other's shape.
 private struct MergedHit {
     let at: Double
@@ -2051,7 +2051,7 @@ extension Tools {
 
     private static func renderMemories(_ memories: [OmiMemory]) -> String {
         var out: [String] = [
-            "**What Omi remembers about the user** · omi",
+            "**What 小蜗 remembers about the user** · omi",
             "",
         ]
         for memory in memories {
@@ -2062,7 +2062,7 @@ extension Tools {
         }
         out.append("")
         out.append("""
-        _These are durable facts Omi has learned, not moments — the Omi API returns them without a \
+        _These are durable facts 小蜗 has learned, not moments — the 小蜗 API returns them without a \
         timestamp, so they are listed undated rather than placed on the timeline._
         """)
         return out.joined(separator: "\n")
@@ -2086,7 +2086,7 @@ private struct ConversationEntry {
 extension Tools {
     private static func omiConversationEntry(_ conversation: OmiConversation) -> ConversationEntry {
         let at = conversation.startedAt ?? 0
-        var meta: [String] = ["Omi"]
+        var meta: [String] = ["小蜗"]
         if at > 0 { meta.append(sessionHeaderFormatter.string(from: Date(timeIntervalSince1970: at))) }
         if let seconds = conversation.durationSeconds { meta.append(duration(seconds)) }
         if let category = conversation.category.flatMap(nonEmpty) { meta.append(category) }
@@ -2096,7 +2096,7 @@ extension Tools {
         var body: [String] = []
         let overview = collapse(conversation.overview)
         if !overview.isEmpty { body.append("  " + overview) }
-        // Omi's own apps often carry the action items; one is a useful hint, all of them is a wall.
+        // 小蜗's own apps often carry the action items; one is a useful hint, all of them is a wall.
         if let note = conversation.appNotes.first.map(collapse), !note.isEmpty {
             body.append("  " + truncate(note, to: omiOverviewLimit))
         }
@@ -2145,7 +2145,7 @@ extension Tools {
         let omi = entries.filter { $0.origin == .omi }.count
         let live = entries.count - omi
         var parts: [String] = []
-        if omi > 0 { parts.append("\(number(omi)) from the Omi account") }
+        if omi > 0 { parts.append("\(number(omi)) from the 小蜗 account") }
         if live > 0 { parts.append("\(number(live)) captured live on this Mac") }
         let breakdown = parts.isEmpty ? "" : " — " + parts.joined(separator: ", ")
 
@@ -2161,7 +2161,7 @@ extension Tools {
         }
         out.append("""
         _Read any of these in full with `transcript`, passing the id exactly as printed: a UUID reads \
-        the Omi record (title, overview, speaker names), a number reads Context for Claude's local capture on \
+        the 小蜗 record (title, overview, speaker names), a number reads Context for Claude's local capture on \
         this Mac._
         """)
         return out.joined(separator: "\n")
@@ -2171,7 +2171,7 @@ extension Tools {
         let conversation = full.conversation
         let start = conversation.startedAt ?? 0
 
-        var meta: [String] = ["Omi conversation `\(conversation.id)`"]
+        var meta: [String] = ["小蜗 conversation `\(conversation.id)`"]
         if start > 0 { meta.append(ContextTime.describe(start)) }
         if let seconds = conversation.durationSeconds { meta.append(duration(seconds)) }
         if let category = conversation.category.flatMap(nonEmpty) { meta.append(category) }
@@ -2184,7 +2184,7 @@ extension Tools {
         if full.truncated {
             out.append("")
             out.append("""
-            **This transcript is partial** — the Omi response was truncated, so anything after the \
+            **This transcript is partial** — the 小蜗 response was truncated, so anything after the \
             last line shown here is missing.
             """)
         }
@@ -2198,12 +2198,12 @@ extension Tools {
             out.append("")
             if full.truncated {
                 out.append("""
-                No transcript lines arrived before the cut, so Omi may hold lines this response \
+                No transcript lines arrived before the cut, so 小蜗 may hold lines this response \
                 never carried.
                 """)
             } else {
                 out.append("""
-                Omi kept the summary above but no transcript for this conversation, so nothing here can \
+                小蜗 kept the summary above but no transcript for this conversation, so nothing here can \
                 be quoted as an exact line.
                 """)
             }
@@ -2223,7 +2223,7 @@ extension Tools {
 
         if !conversation.appNotes.isEmpty {
             out.append("")
-            out.append("**What Omi's apps wrote about this conversation**")
+            out.append("**What 小蜗's apps wrote about this conversation**")
             out.append("")
             for note in conversation.appNotes.prefix(3) {
                 out.append(note)
@@ -2232,7 +2232,7 @@ extension Tools {
         }
 
         out.append("""
-        _Speakers are resolved by Omi against the account's known people; an unrecognised voice is \
+        _Speakers are resolved by 小蜗 against the account's known people; an unrecognised voice is \
         numbered rather than named. It is speech recognition, so read around a line before treating \
         it as exact._
         """)
@@ -2241,7 +2241,7 @@ extension Tools {
 
     private static func speakerLabel(_ segment: OmiTranscriptSegment) -> String {
         if let name = segment.speakerName.flatMap(nonEmpty) {
-            // Omi labels the account owner "User"; the rest of this surface calls them "me".
+            // 小蜗 labels the account owner "User"; the rest of this surface calls them "me".
             return name.lowercased() == "user" ? "me" : name
         }
         if let id = segment.speakerID { return "speaker \(id)" }
@@ -2308,7 +2308,7 @@ extension Tools {
         guard let store else {
             return sentence + "\n\n" + """
             Context for Claude has captured nothing on this Mac (no local database), so this answer rests \
-            entirely on the Omi account. Treat it as "not found in what could be read" rather than \
+            entirely on the 小蜗 account. Treat it as "not found in what could be read" rather than \
             "did not happen", and call `status` to see which halves are actually available.
             """ + sensorOff
         }
@@ -2326,7 +2326,7 @@ extension Tools {
         if status.segmentCount == 0 && status.frameCount == 0 {
             return sentence + "\n\n" + """
             Context for Claude has recorded nothing locally on this Mac yet, so nothing here rules anything out. \
-            Call `status` to see whether the Omi account is reachable before telling the user this \
+            Call `status` to see whether the 小蜗 account is reachable before telling the user this \
             did not happen.
             """ + sensorOff
         }
@@ -2347,7 +2347,7 @@ extension Tools {
         out += "\n\n"
         out += """
         Try different wording, widen `since` / `until`, or call `status` for the full picture — \
-        including whether the Omi account was reachable for this answer — before telling the user it \
+        including whether the 小蜗 account was reachable for this answer — before telling the user it \
         did not happen.
         """
         return out
@@ -2456,19 +2456,19 @@ extension Tools {
         switch (localSearched, omiSearched) {
         case (true, true):
             return """
-            No \(what) were found in the Omi account or Context for Claude's local capture on this \
+            No \(what) were found in the 小蜗 account or Context for Claude's local capture on this \
             Mac. Both halves were searched, so this is a real empty result rather than a failed \
             search.
             """
         case (true, false):
             return """
-            No \(what) were found in Context for Claude's local capture on this Mac. The Omi account \
+            No \(what) were found in Context for Claude's local capture on this Mac. The 小蜗 account \
             was **not** searched — \(omiClause) — so nothing here is evidence about the user's \
             account history.
             """
         case (false, true):
             return """
-            No \(what) were found in the user's Omi account. This Mac's local capture was **not** \
+            No \(what) were found in the user's 小蜗 account. This Mac's local capture was **not** \
             searched — \(localClause) — so nothing here is evidence about what was said or on screen \
             at this Mac.
             """
@@ -2495,8 +2495,8 @@ extension Tools {
             // normal case, and a lie in the one where the local half did not run either — so that
             // case gets its own wording rather than a claim plus a contradiction two lines later.
             lines.append(localSearched ? "_\(OmiBackend.notConfiguredSentence)_" : """
-            _Omi account history is unavailable: no Omi MCP API key is configured — sign in to the \
-            Omi account from Context for Claude in the menu bar. This Mac's local capture could not \
+            _小蜗 account history is unavailable: no 小蜗 MCP API key is configured — sign in to the \
+            小蜗 account from Context for Claude in the menu bar. This Mac's local capture could not \
             be read either, so nothing at all was searched for this answer._
             """)
             // Both branches above end by telling the reader to sign in, which Airgap Mode also
@@ -2504,21 +2504,21 @@ extension Tools {
             if let blocked = MCPNetworkEgress.signInBlockedNote { lines.append("_\(blocked)_") }
         } else if !backendFailures.isEmpty {
             lines.append("""
-            _Omi account history could not be reached — \(backendFailures.joined(separator: "; ")). \
+            _小蜗 account history could not be reached — \(backendFailures.joined(separator: "; ")). \
             Everything above is only what Context for Claude captured locally on this Mac, so an absence here is \
             not evidence about the user's history._
             """)
         } else {
             lines.append("""
-            _Origins: `live` = captured by Context for Claude on this Mac, seconds fresh; `omi` = the user's Omi \
+            _Origins: `live` = captured by Context for Claude on this Mac, seconds fresh; `omi` = the user's 小蜗 \
             account history, which lags a conversation by a few minutes and its screen text by \
             about \(duration(omiScreenSyncLag))._
             """)
         }
 
         // The notes are already whole sentences that say which half did not run and why — appending
-        // a fixed clause to them used to assert "results above come from the Omi account only" even
-        // when the Omi half had not run either.
+        // a fixed clause to them used to assert "results above come from the 小蜗 account only" even
+        // when the 小蜗 half had not run either.
         for note in localNotes {
             lines.append("_\(note)_")
         }

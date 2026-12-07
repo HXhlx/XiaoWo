@@ -27,7 +27,7 @@ Hermetic by construction:
     first thing this script does is make the binary *print* the database path it opened and refuse
     to score anything unless that path is inside the temp root;
   * the child process gets an explicitly built environment, never this one's, so no
-    `CONTEXT_OMI_MCP_KEY` can leak in. With no credential reachable the Omi half never runs, which
+    `CONTEXT_OMI_MCP_KEY` can leak in. With no credential reachable the 小蜗 half never runs, which
     is what makes the run offline — and is itself the "one half could not be searched" condition
     several checks are about.
 
@@ -887,7 +887,7 @@ def check_no_confabulation(report: Report, servers: dict[str, Server], c: Corpus
             cls,
             f"the empty answer for {label} names the half that did not run",
             has_any(r.text, ["**not** searched", "no omi mcp api key is configured"]),
-            "with no Omi credential the account half was not searched and must say so",
+            "with no 小蜗 credential the account half was not searched and must say so",
             critical=True,
             excerpt=r.text,
         )
@@ -1355,7 +1355,7 @@ def check_coherence(report: Report, s: Server, c: Corpus) -> None:
     # A truncated list must say it was truncated, or a reader treats the cap as the total. `screen`
     # has the sentence for it ("the N newest of at least M"), but `Queries.screen` already caps to
     # `limit` before `Tools` compares the two counts — so the disclosure can only ever fire when the
-    # Omi half contributed rows, and never on a local-only answer.
+    # 小蜗 half contributed rows, and never on a local-only answer.
     r = s.call("screen", {"limit": 3})
     hits = [h for h in parse_hits(r.text) if h.kind == "screen"]
     report.add(
@@ -1901,7 +1901,7 @@ def check_traceability(report: Report, s: Server, c: Corpus) -> None:
     t = s.call("transcript", {"session_id": "5db3de8c-3c1c-5fee-bad1-2907d2a5a473"})
     report.add(
         cls,
-        "an Omi id with no account configured reads as 'unreachable', not 'does not exist'",
+        "a 小蜗 id with no account configured reads as 'unreachable', not 'does not exist'",
         has_any(t.text, ["could not be read", "could not be reached", "not configured"])
         and "holds no conversation" not in t.text.lower(),
         "an unreachable account must never be reported as a missing conversation",
@@ -2003,7 +2003,7 @@ def preflight(report: Report, s: Server, root: Path) -> None:
 
     if "Not configured" not in r.text:
         raise SystemExit(
-            "harness error: an Omi credential resolved inside the eval's temp home. This run would "
+            "harness error: a 小蜗 credential resolved inside the eval's temp home. This run would "
             "hit the network and a real account. Refusing to continue."
         )
     report.metric("omi_backend", "not configured (offline, as required)")

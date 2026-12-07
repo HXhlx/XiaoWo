@@ -110,10 +110,10 @@ export async function ingestRewindFrame(jpeg: Buffer): Promise<IngestResult> {
   if (!settings.captureEnabled) return { captured: false, reason: 'disabled' }
   if (!isRewindFrameSizeAllowed(jpeg.length)) return { captured: false, reason: 'frame-too-large' }
 
-  // NOTE: we don't skip capture while an Omi window is focused. The main window is
-  // no longer content-protected, so Omi appears in the Rewind timeline like any
+  // NOTE: we don't skip capture while an 小蜗 window is focused. The main window is
+  // no longer content-protected, so 小蜗 appears in the Rewind timeline like any
   // other app; the timeline keeps filling (and the chat's screen cache stays fresh)
-  // even while Omi is focused. The dedup hash below still skips unchanged frames.
+  // even while 小蜗 is focused. The dedup hash below still skips unchanged frames.
 
   let win = { app: '', title: '', processName: '' }
   const exe = getForegroundExePath()

@@ -134,7 +134,7 @@ function load(): Native | null {
                 try {
                   if (!isActiveLeaf(leaf)) continue
                   const path = appKey.replace(/#/g, '\\')
-                  if (excluded && path.toLowerCase() === excluded) continue // Omi itself
+                  if (excluded && path.toLowerCase() === excluded) continue // 小蜗 itself
                   const base = path.slice(path.lastIndexOf('\\') + 1).toLowerCase()
                   out.push({ id: base, path, packaged: false })
                 } finally {
@@ -148,7 +148,8 @@ function load(): Native | null {
             const leaf = openKey(root, name, KEY_READ)
             if (!leaf) continue
             try {
-              if (isActiveLeaf(leaf)) out.push({ id: name.toLowerCase(), path: null, packaged: true })
+              if (isActiveLeaf(leaf))
+                out.push({ id: name.toLowerCase(), path: null, packaged: true })
             } finally {
               RegCloseKey(leaf)
             }

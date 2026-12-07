@@ -14,9 +14,9 @@ export type ProviderSessionCallbacks = {
   onConnected: () => void
   /** The session cannot continue (handshake failed or a fatal mid-session drop). */
   onFatal: (message: string, retryable: boolean) => void
-  /** Omi's voice became audible (echo gate: activate). */
+  /** 小蜗's voice became audible (echo gate: activate). */
   onSpeakingStart: () => void
-  /** Omi's voice finished/drained/was interrupted (echo gate: start release). */
+  /** 小蜗's voice finished/drained/was interrupted (echo gate: start release). */
   onSpeakingEnd: () => void
   /** One completed spoken utterance, from provider SOURCE text (id is stable). */
   onUtterance: (utteranceId: string, text: string) => void
@@ -30,9 +30,9 @@ export type ProviderSessionHandle = {
   stop: () => void
   /** Mute/unmute the user's mic into the provider. */
   setMuted: (muted: boolean) => void
-  /** Route Omi's voice to a different output device mid-conversation. */
+  /** Route 小蜗's voice to a different output device mid-conversation. */
   setOutputDevice: (deviceId: string) => Promise<void>
   /** Send a typed user turn into the live conversation (the model replies with
-   *  voice). Also how the loop-check harness makes Omi speak deterministically. */
+   *  voice). Also how the loop-check harness makes 小蜗 speak deterministically. */
   sendUserText: (text: string) => void
 }

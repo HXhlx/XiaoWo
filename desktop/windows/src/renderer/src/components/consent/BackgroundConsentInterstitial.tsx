@@ -4,7 +4,7 @@ import { shouldShowBackgroundConsent, persistBackgroundConsent } from '../../lib
 import { BackgroundConsentControls } from './BackgroundConsentControls'
 
 /**
- * One-time modal shown to existing users on the first launch after Omi becomes a
+ * One-time modal shown to existing users on the first launch after 小蜗 becomes a
  * tray-resident, launch-at-login companion. Launch-at-login is pre-checked so
  * existing users match the new-user onboarding default (BackgroundPrivacyStep also
  * pre-checks it) — but the user sees the box and can uncheck it before confirming,
@@ -32,11 +32,11 @@ export function BackgroundConsentInterstitial(): React.JSX.Element | null {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg-primary/50 p-6 backdrop-blur-md">
       <div className="glass w-full max-w-[480px] p-7">
         <h2 className="font-display text-2xl font-semibold text-white/95">
-          Omi now runs in the background
+          小蜗 now runs in the background
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-white/60">
-          Omi keeps working from your system tray so it’s always ready. Take a moment to confirm how
-          it should behave — you can change any of this later in Settings.
+          小蜗 keeps working from your system tray so it’s always ready. Take a moment to confirm
+          how it should behave — you can change any of this later in Settings.
         </p>
         <div className="mt-6">
           <BackgroundConsentControls

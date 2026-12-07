@@ -237,7 +237,7 @@ async function main() {
   log('generating fixtures…')
   const base = path.join(tmp, 'base.wav')
   sapiSpeakToWav(
-    'Omi test fixture. The quick brown fox jumps over the lazy dog while we watch the wave form follow this voice.',
+    '小蜗 test fixture. The quick brown fox jumps over the lazy dog while we watch the wave form follow this voice.',
     base
   )
   const wavs = {

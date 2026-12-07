@@ -1024,7 +1024,7 @@ public final class ContextStore: @unchecked Sendable {
             }
         }
 
-        // Backend speaker attribution. Transcription moved to the Omi cloud precisely because the
+        // Backend speaker attribution. Transcription moved to the 小蜗 cloud precisely because the
         // server diarizes the stream and matches voices against the account's enrolled speech
         // profiles — and until this column existed there was nowhere to put either answer, so the
         // whole reason for the move died at this boundary and every line was still "mic is the user,
@@ -1223,7 +1223,7 @@ public final class ContextStore: @unchecked Sendable {
             }
         }
 
-        // The last answer the user's Omi account gave, so a cold launch paints it before the
+        // The last answer the user's 小蜗 account gave, so a cold launch paints it before the
         // network has said anything. See `AccountCacheQueries` for what the table is and is not.
         //
         // `WITHOUT ROWID` because every access is by the primary key and the payload is small: the

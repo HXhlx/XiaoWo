@@ -229,7 +229,7 @@ final class HomeStageCloseSemanticsTests: XCTestCase {
   }
 
   /// `close_ask_omi` still closes the floating panel, but when the chat-first composer is
-  /// presented it must not let a paired flow read a floating-bar-only result as "Ask Omi
+  /// presented it must not let a paired flow read a floating-bar-only result as "Ask 小蜗
   /// closed": the main-chat composer is the resting Chat surface and has no close.
   func testCloseAskOmiDisclosesMainChatRestingSurfaceWhenPresented() async throws {
     let registry = DesktopAutomationActionRegistry.shared

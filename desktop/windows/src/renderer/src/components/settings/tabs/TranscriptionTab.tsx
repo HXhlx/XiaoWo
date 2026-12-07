@@ -51,7 +51,9 @@ export function TranscriptionTab(): React.JSX.Element {
     setPreferences({ language: code })
     // Best-effort account sync (the local pref already drives transcription; this
     // keeps the account's language in step, like the macOS client). Never blocks.
-    void syncLanguage(code).catch(() => toast(t('Language sync failed', '语言同步失败'), { tone: 'warn' }))
+    void syncLanguage(code).catch(() =>
+      toast(t('Language sync failed', '语言同步失败'), { tone: 'warn' })
+    )
   }
 
   const changeVadGate = (next: boolean): void => {
@@ -64,7 +66,10 @@ export function TranscriptionTab(): React.JSX.Element {
       <SettingRow
         icon={Languages}
         title={t('Language mode', '语言模式')}
-        subtitle={t('How Omi transcribes what you say. Applies to your next recording session.', '小蜗如何转写你说的话。下一次录音会话生效。')}
+        subtitle={t(
+          'How 小蜗 transcribes what you say. Applies to your next recording session.',
+          '小蜗如何转写你说的话。下一次录音会话生效。'
+        )}
         keywords="language transcription auto-detect multilingual single accuracy speech"
       >
         <div className="space-y-2">
@@ -72,13 +77,19 @@ export function TranscriptionTab(): React.JSX.Element {
             selected={autoDetect}
             onSelect={() => applyLanguage(AUTO_DETECT)}
             title={t('Auto-detect (multi-language)', '自动检测（多语言）')}
-            subtitle={t('Detects and transcribes several languages at once — best when you switch languages.', '同时检测并转写多种语言 —— 适合经常切换语言。')}
+            subtitle={t(
+              'Detects and transcribes several languages at once — best when you switch languages.',
+              '同时检测并转写多种语言 —— 适合经常切换语言。'
+            )}
           />
           <RadioCard
             selected={!autoDetect}
             onSelect={() => applyLanguage(lastSingle)}
             title={t('Single language (better accuracy)', '单一语言（更准确）')}
-            subtitle={t('Best when you speak one language. Pick it below.', '只说一种语言时最佳。在下方选择。')}
+            subtitle={t(
+              'Best when you speak one language. Pick it below.',
+              '只说一种语言时最佳。在下方选择。'
+            )}
           >
             {!autoDetect && (
               <div className="mt-3 flex items-center gap-2 text-sm text-text-tertiary">
@@ -109,7 +120,13 @@ export function TranscriptionTab(): React.JSX.Element {
           '设备端语音活动检测在转写前跳过静音，降低用量和成本。关闭则发送全部捕获音频。'
         )}
         keywords="vad voice activity detection silence gate deepgram cost usage"
-        control={<Toggle on={vadGate} onChange={changeVadGate} label={t('Local VAD gate', '本地 VAD 门控')} />}
+        control={
+          <Toggle
+            on={vadGate}
+            onChange={changeVadGate}
+            label={t('Local VAD gate', '本地 VAD 门控')}
+          />
+        }
       />
     </>
   )

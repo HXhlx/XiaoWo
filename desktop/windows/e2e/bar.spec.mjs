@@ -218,7 +218,7 @@ test('summon reveals the bar at the computed size, never oversized (fullscreen D
   assert.ok(b.height <= 644, `bar revealed oversized: height ${b.height} (expected ≤ 644)`)
 })
 
-// The user's reported trigger: with an Omi window ITSELF FULLSCREEN, a summoned
+// The user's reported trigger: with an 小蜗 window ITSELF FULLSCREEN, a summoned
 // bar revealed bigger/off-center. This drives that exact scenario — fullscreen the
 // main window, then summon — and asserts the bar reveals at the computed size, not
 // oversized. Note: on normally-composited hardware this passes without the fix
@@ -387,13 +387,13 @@ test('pill click expands into the chat surface (Bug A)', async (t) => {
     // Expand is async: the mode IPC flips focus in main immediately, but the
     // renderer's pill→panel morph + content render lands a beat later. Wait for
     // the expanded surface's content rather than reading once (that read raced the
-    // morph). Presence of the hub's "Ask Omi" inline input proves the click
+    // morph). Presence of the hub's "Ask 小蜗" inline input proves the click
     // reached the real chat surface. (Mac parity: the hub has no idle connected-
     // agent rows — see the pills-only regression below.)
     await barPage.waitForFunction(() => {
       const active = document.querySelector('.bar-content-active')
       if (!active) return false
-      return !!active.querySelector('textarea[placeholder*="Ask Omi"]')
+      return !!active.querySelector('textarea[placeholder*="Ask 小蜗"]')
     })
 
     const s = await app.evaluate(() => globalThis.__omiE2E.barState())
@@ -420,26 +420,26 @@ test('pill click expands from a ptt-summoned pill too (Bug A live gap)', async (
   const barPage = await findBarPage(app)
   await barShow(app, 'ptt')
   // The ptt pill is collapsed (!expanded), so its content is clickable; a click
-  // must expand into the shared chat surface (the hub's Ask-Omi input).
+  // must expand into the shared chat surface (the hub's Ask-小蜗 input).
   await barPage.locator('.bar-content[role="button"]').click()
   await barPage.waitForFunction(() => {
     const active = document.querySelector('.bar-content-active')
     if (!active) return false
-    return !!active.querySelector('textarea[placeholder*="Ask Omi"]')
+    return !!active.querySelector('textarea[placeholder*="Ask 小蜗"]')
   })
   const s = await app.evaluate(() => globalThis.__omiE2E.barState())
   assert.equal(s.focusable, true, 'a ptt-summoned pill must expand on click (focusable)')
 })
 
 // Hub inline-input regression (fix/win-hub-inline-input): clicking/focusing the
-// hub's "Ask Omi anything" input must NOT navigate — the surface only flips to the
+// hub's "Ask 小蜗 anything" input must NOT navigate — the surface only flips to the
 // conversation on SEND (macOS AskAIInputView: .mainInput → .mainResponse on send).
 // Drives the REAL built app (signed-in fake auth) end-to-end: expand the bar,
 // confirm the hub hosts the inline input, focus+click it and assert we stay on the
 // hub (no back chevron), then type + Enter and assert the conversation opens (the
 // back chevron appears). The view flip is a renderer transition, independent of the
 // backend, so it is deterministic under fake auth with no network.
-test('hub Ask-Omi input: focus stays on the hub; only send opens the conversation', async (t) => {
+test('hub Ask-小蜗 input: focus stays on the hub; only send opens the conversation', async (t) => {
   mkdirSync(shotsDir, { recursive: true })
   const { app, cleanup } = await launch([], { OMI_E2E_FAKE_AUTH: '1' })
   t.after(cleanup)
@@ -449,7 +449,7 @@ test('hub Ask-Omi input: focus stays on the hub; only send opens the conversatio
   await barShow(app, 'expanded')
 
   // The hub hosts the inline input, not a navigate-on-click row.
-  const input = barPage.locator('.bar-content-active textarea[placeholder*="Ask Omi"]')
+  const input = barPage.locator('.bar-content-active textarea[placeholder*="Ask 小蜗"]')
   await input.waitFor({ state: 'visible' })
 
   // Auto-focus on expand (Mac AskAIInputView focusOnAppear): the hub input holds
@@ -457,7 +457,7 @@ test('hub Ask-Omi input: focus stays on the hub; only send opens the conversatio
   // proof of the focus fix (BarChatSurface stays mounted while collapsed, so the
   // focus effect must key on becoming-expanded, not just the view).
   await barPage.waitForFunction(() => {
-    const el = document.querySelector('.bar-content-active textarea[placeholder*="Ask Omi"]')
+    const el = document.querySelector('.bar-content-active textarea[placeholder*="Ask 小蜗"]')
     return !!el && document.activeElement === el
   })
 
@@ -481,16 +481,16 @@ test('hub Ask-Omi input: focus stays on the hub; only send opens the conversatio
   await barPage.screenshot({ path: path.join(shotsDir, 'bar-hub-input-conversation.png') })
 })
 
-// Omi Chat row regression (fix/win-bar-omi-chat-row): after the hub input was made
+// 小蜗 Chat row regression (fix/win-bar-omi-chat-row): after the hub input was made
 // focus-only (#209) and the idle agent launcher rows were removed (#220), there was
-// no way to open the shared Omi conversation from the bar WITHOUT sending a message.
+// no way to open the shared 小蜗 conversation from the bar WITHOUT sending a message.
 // Mac's FloatingControlBarView renders a static notchOmiChatRow (the assistant's own
 // chat entry) above the pills for exactly this. Drives the REAL built app (signed-in
-// fake auth): expand the hub, confirm the "Omi Chat" row is present alongside the
+// fake auth): expand the hub, confirm the "小蜗 Chat" row is present alongside the
 // (still focus-only) input, click it, and assert the conversation opens (back chevron
 // appears) — a pure view flip, NOT a send (the input was never touched, so an empty
 // draft could not have produced a turn; the empty-thread invite renders instead).
-test('hub Omi Chat row opens the conversation without sending (fix/win-bar-omi-chat-row)', async (t) => {
+test('hub 小蜗 Chat row opens the conversation without sending (fix/win-bar-omi-chat-row)', async (t) => {
   mkdirSync(shotsDir, { recursive: true })
   const { app, cleanup } = await launch([], { OMI_E2E_FAKE_AUTH: '1' })
   t.after(cleanup)
@@ -499,14 +499,14 @@ test('hub Omi Chat row opens the conversation without sending (fix/win-bar-omi-c
   const barPage = await findBarPage(app)
   await barShow(app, 'expanded')
 
-  // The hub renders both the focus-only Ask-Omi input AND the static Omi Chat row.
+  // The hub renders both the focus-only Ask-小蜗 input AND the static 小蜗 Chat row.
   await barPage
-    .locator('.bar-content-active textarea[placeholder*="Ask Omi"]')
+    .locator('.bar-content-active textarea[placeholder*="Ask 小蜗"]')
     .waitFor({ state: 'visible' })
-  const omiChatRow = barPage.locator('.bar-content-active button', { hasText: 'Omi Chat' })
+  const omiChatRow = barPage.locator('.bar-content-active button', { hasText: '小蜗 Chat' })
   await omiChatRow.waitFor({ state: 'visible' })
   // It is a ROW below the input, not the input itself.
-  assert.equal(await omiChatRow.count(), 1, 'the hub must render exactly one Omi Chat row')
+  assert.equal(await omiChatRow.count(), 1, 'the hub must render exactly one 小蜗 Chat row')
   await barPage.screenshot({ path: path.join(shotsDir, 'bar-hub-omi-chat-row.png') })
 
   // A single click opens the shared conversation (the back chevron appears). The
@@ -518,11 +518,11 @@ test('hub Omi Chat row opens the conversation without sending (fix/win-bar-omi-c
   // Positive proof no message was sent: the empty-thread invite renders (a thread
   // with any turn would show the message list instead of this copy).
   await barPage
-    .locator('.bar-content-active', { hasText: 'Ask Omi anything, or hold Space to talk.' })
+    .locator('.bar-content-active', { hasText: 'Ask 小蜗 anything, or hold Space to talk.' })
     .waitFor({ state: 'visible' })
   await barPage.screenshot({ path: path.join(shotsDir, 'bar-omi-chat-conversation.png') })
 
-  // Back returns to the hub, where the Omi Chat row is present again.
+  // Back returns to the hub, where the 小蜗 Chat row is present again.
   await barPage.locator('[aria-label="Back to list"]').click()
   await omiChatRow.waitFor({ state: 'visible' })
 })
@@ -531,7 +531,7 @@ test('hub Omi Chat row opens the conversation without sending (fix/win-bar-omi-c
 // render idle connected-agent summon rows. Upstream Mac's bar list is strictly
 // pills-for-actual-runs; connecting agents lives in Settings → Agents. Even
 // though the built-in "Claude Code" adapter is CONNECTED under fake auth (so the
-// OLD hub would have shown its row), the hub must now show only the Ask-Omi
+// OLD hub would have shown its row), the hub must now show only the Ask-小蜗
 // composer (no run pills are spawned in this hermetic launch). Drives the REAL
 // built app, signed-in, and captures the surface for the skeptical review.
 test('bar expanded hub renders no idle connected-agent rows (Mac parity)', async (t) => {
@@ -546,7 +546,7 @@ test('bar expanded hub renders no idle connected-agent rows (Mac parity)', async
   // Wait for the expanded hub to render its composer.
   await barPage.waitForFunction(() => {
     const active = document.querySelector('.bar-content-active')
-    return !!active?.querySelector('textarea[placeholder*="Ask Omi"]')
+    return !!active?.querySelector('textarea[placeholder*="Ask 小蜗"]')
   })
   await new Promise((r) => setTimeout(r, 900)) // morph + content dissolve settle
 
@@ -569,10 +569,10 @@ test('bar expanded hub renders no idle connected-agent rows (Mac parity)', async
 })
 
 // Bug C: the collapsed pill shows "Listening" while the orb is in its listening
-// pose (always-on mic live), and the resting "Omi" wordmark otherwise. Drives a
+// pose (always-on mic live), and the resting "小蜗" wordmark otherwise. Drives a
 // REAL listening state: signed-in (fake auth) + the continuousRecording pref
 // flipped on via the bar's own localStorage prefs channel — no test-only render
-// hook. Asserts the label flips Omi→Listening and captures the pill for review.
+// hook. Asserts the label flips 小蜗→Listening and captures the pill for review.
 test('pill shows the Listening label in the listening pose (Bug C)', async (t) => {
   mkdirSync(shotsDir, { recursive: true })
   const { app, cleanup } = await launch([], { OMI_E2E_FAKE_AUTH: '1' })
@@ -585,11 +585,11 @@ test('pill shows the Listening label in the listening pose (Bug C)', async (t) =
   const labelText = () =>
     barPage.evaluate(() => document.querySelector('.bar-pill-label')?.textContent ?? null)
 
-  // Resting pill: the "Omi" wordmark (continuous recording off).
+  // Resting pill: the "小蜗" wordmark (continuous recording off).
   await barPage.waitForFunction(
-    () => document.querySelector('.bar-pill-label')?.textContent === 'Omi'
+    () => document.querySelector('.bar-pill-label')?.textContent === '小蜗'
   )
-  assert.equal(await labelText(), 'Omi', 'resting pill should show the Omi wordmark')
+  assert.equal(await labelText(), '小蜗', 'resting pill should show the 小蜗 wordmark')
 
   // Flip always-on mic ON through the real preferences channel (the bar listens
   // for the cross-window `storage` event and re-derives the orb pose).

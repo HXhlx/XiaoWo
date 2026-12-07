@@ -20,7 +20,6 @@ import { isAllowedExternalScheme } from './externalUrl'
 import { installContextMenu } from './contextMenu'
 import { GPU_CONTEXT_LOST_CHANNEL } from '../shared/types'
 import type { ConversationFolder, LiveNote } from '../shared/types'
-import { isZhBrand } from '../shared/brand'
 import {
   isListenSessionOwnedBy,
   registerOmiListenHandlers,
@@ -386,7 +385,7 @@ const AUTOMATION_ENABLED = process.env.OMI_AUTOMATION !== '0'
 // single-instance lock and any DB open.
 if (import.meta.env.DEV) devBench.applySandboxUserDataOverride()
 
-// Single-instance lock: only ONE Omi runs per userData profile. A second launch
+// Single-instance lock: only ONE 小蜗 runs per userData profile. A second launch
 // hands off to the first (see the 'second-instance' handler) and exits. Acquired
 // AFTER the sandbox repin above so distinct OMI_SANDBOX profiles (and the E2E
 // harness's --user-data-dir) each get their own lock instead of contending.
@@ -465,15 +464,15 @@ import {
   wipeUserData
 } from './ipc/db'
 
-// The first time the user closes the window to the tray, tell them Omi is still
+// The first time the user closes the window to the tray, tell them 小蜗 is still
 // running (otherwise "it disappeared but didn't quit" is confusing). Shown once,
 // persisted in app-settings.json.
 function maybeShowCloseToTrayNotice(): void {
   if (getAppSettings().closeToTrayNoticeShown) return
   setAppSettings({ closeToTrayNoticeShown: true })
   showBestEffortNotification(
-    'Omi is still running',
-    'Omi keeps listening in the tray. Right-click the tray icon to pause or quit.'
+    '小蜗 is still running',
+    '小蜗 keeps listening in the tray. Right-click the tray icon to pause or quit.'
   )
 }
 
@@ -489,8 +488,8 @@ function createWindow(): BrowserWindow {
   // data-mica); older builds fall back to the flat token canvas.
   const mica = supportsMica()
   const mainWindow = new BrowserWindow({
-    // LOCAL ADAPT (XiaoWo): zh window title; test/en locale keeps upstream.
-    title: isZhBrand() ? '小蜗' : 'omi',
+    // LOCAL ADAPT (XiaoWo): branded window title (小蜗 in every locale).
+    title: '小蜗',
     width: DEFAULT_WINDOW_WIDTH,
     height: DEFAULT_WINDOW_HEIGHT,
     minWidth: 500,
@@ -542,7 +541,7 @@ function createWindow(): BrowserWindow {
       sandbox: false,
       // Tell the preload whether Mica is active (renderer sets data-mica).
       additionalArguments: [`--omi-mica=${mica ? '1' : '0'}`],
-      // webSecurity stays ON. The Omi API CORS gap is handled by the header
+      // webSecurity stays ON. The 小蜗 API CORS gap is handled by the header
       // injection + OPTIONS-preflight forcing in the webRequest hooks below, so
       // we no longer weaken the renderer's web security to work around it.
       // Keep renderer timers running at full rate when the window is minimized/
@@ -559,9 +558,9 @@ function createWindow(): BrowserWindow {
 
   // NOTE: the main window is intentionally NOT content-protected. We used to call
   // setContentProtection(true) here (Windows WDA_EXCLUDEFROMCAPTURE) so Rewind/chat
-  // screenshots read only what's BEHIND Omi — but Omi's own window should appear in
+  // screenshots read only what's BEHIND 小蜗 — but 小蜗's own window should appear in
   // the Rewind timeline like any other app. The frame dedup hash still skips
-  // unchanged frames, and the foreground-window metadata records when Omi is
+  // unchanged frames, and the foreground-window metadata records when 小蜗 is
   // frontmost. (The floating overlay keeps its own protection in overlay/window.ts.)
   mainWindow.on('ready-to-show', () => {
     // Tray-only login start (--hidden): keep the window hidden until the user
@@ -570,7 +569,7 @@ function createWindow(): BrowserWindow {
   })
 
   // Close = hide to tray (Windows stays resident in the tray), unless the app is
-  // really quitting. The overlay and background services keep running so Omi
+  // really quitting. The overlay and background services keep running so 小蜗
   // keeps listening. Real teardown happens on quit (see will-quit).
   mainWindow.on('close', (e) => {
     if (!isQuitting()) {
@@ -678,7 +677,7 @@ app.whenReady().then(async () => {
     }
   }
   // Set the App User Model ID before any BrowserWindow or Notification is created,
-  // so Windows attributes toasts + taskbar grouping to Omi (packaged toasts fail
+  // so Windows attributes toasts + taskbar grouping to 小蜗 (packaged toasts fail
   // silently otherwise). This MUST run first: it matches electron-builder.yml's
   // appId (com.omiwindows.app) exactly — the NSIS shortcut AUMID the installer
   // writes — which is what lets packaged toasts attribute correctly. Both
@@ -699,7 +698,7 @@ app.whenReady().then(async () => {
   // See appMenu.ts for why removing it breaks no edit/app shortcuts.
   disableApplicationMenu()
 
-  // Omi's API doesn't advertise the renderer's localhost origin as CORS-allowed.
+  // 小蜗's API doesn't advertise the renderer's localhost origin as CORS-allowed.
   // We used to work around this by disabling webSecurity on every window; that's
   // now OFF (webSecurity is ON — see the window webPreferences), so instead we
   // control the network stack: strip the Origin header on outgoing requests and
@@ -776,7 +775,7 @@ app.whenReady().then(async () => {
     }
     // Preflight gotcha (surfaces only with webSecurity ON): a CORS preflight
     // OPTIONS must get a 2xx carrying the allow-* headers or the browser blocks
-    // the real request. The Omi API may not answer OPTIONS with a success + these
+    // the real request. The 小蜗 API may not answer OPTIONS with a success + these
     // headers, so force a 200 for preflights on the allowlisted hosts.
     if (details.method === 'OPTIONS') {
       cb({ responseHeaders, statusLine: 'HTTP/1.1 200 OK' })
@@ -986,7 +985,7 @@ app.whenReady().then(async () => {
   // cadence). Rewind handlers/services are already registered/deferred above + below.
   registerScreenSynthHandlers()
   // Isolate the Claude coding agent's credentials from the user's real ~/.claude
-  // by pinning CLAUDE_CONFIG_DIR to an Omi-owned dir BEFORE the coding-agent IPC
+  // by pinning CLAUDE_CONFIG_DIR to an 小蜗-owned dir BEFORE the coding-agent IPC
   // (sign-in / sign-out) or any agent spawn can touch it. userData is already
   // final here (sandbox override runs at module load, before whenReady).
   initClaudeAgentConfigDir(app.getPath('userData'))
@@ -1007,7 +1006,7 @@ app.whenReady().then(async () => {
   registerVoiceToolHandlers()
   // BYOK key management IPC (encrypted-at-rest provider keys for Settings).
   registerByokHandlers()
-  // "Use omi memory anywhere" MCP export connectors (hosted key + config writers).
+  // "Use 小蜗 memory anywhere" MCP export connectors (hosted key + config writers).
   registerMcpExportsHandlers()
   // Firebase auth token store IPC (encrypted-at-rest ID/refresh tokens). Backs the
   // renderer's custom Firebase Persistence so the session never sits in plaintext
@@ -1221,8 +1220,8 @@ app.whenReady().then(async () => {
         },
         // Foreground app-usage tracking. No-ops when disabled in Settings or off-Windows.
         { name: 'foregroundMonitor', run: () => startForegroundMonitor() },
-        // Track the last non-Omi foreground window so the automation planner snapshots
-        // the app the user was actually using (Omi is foreground once they click chat).
+        // Track the last non-小蜗 foreground window so the automation planner snapshots
+        // the app the user was actually using (小蜗 is foreground once they click chat).
         {
           name: 'automationTargetTracker',
           run: () => {
@@ -1259,7 +1258,7 @@ app.whenReady().then(async () => {
         // Delete JPEGs orphaned by a crash between the file write and the DB insert
         // (Windows-specific — frames are per-file). Startup pass + every 6h.
         { name: 'orphanSweep', run: () => startOrphanSweep() },
-        // Pre-create the (hidden) acrylic toast window so the first Omi insight shows instantly.
+        // Pre-create the (hidden) acrylic toast window so the first 小蜗 insight shows instantly.
         { name: 'insightToastWindow', run: () => createInsightToastWindow() },
         // Pre-create the focus-halo window. It is created ONCE and never hidden after
         // its off-screen prime — a transparent frameless window fades in via the OS
@@ -1297,7 +1296,7 @@ app.whenReady().then(async () => {
         // peer — it's a time-triggered job (no screen frames). Registers the manual
         // Suggest IPC and starts the periodic scheduler; both no-op until a session is
         // relayed and the goalAutoGenerationEnabled toggle is on (default OFF).
-        { name: 'goalGeneration', run: () => registerGoalGeneration() },
+        { name: 'goalGeneration', run: () => registerGoalGeneration() }
       ],
       undefined,
       undefined,
@@ -1361,7 +1360,7 @@ app.whenReady().then(async () => {
 
   // Mic record chord (default Ctrl+Space, rebindable + persisted). Fires
   // 'recorder:hotkey' at the renderer (receiver already exists) and surfaces the
-  // window if it was hidden, so a global hotkey both starts capture AND brings Omi
+  // window if it was hidden, so a global hotkey both starts capture AND brings 小蜗
   // to the front.
   // Always create the slot (so getRecordShortcut + a later enable work); when the
   // user has turned the chord off, `claim: false` attaches the handler WITHOUT
@@ -1591,7 +1590,7 @@ app.on('will-quit', () => {
   helperProcess.dispose()
   // Same for the PTT audio-mute helper — and here it's not just hygiene: quitting
   // mid-hold would otherwise orphan a helper still holding the system-audio mute,
-  // leaving the user's speakers muted with Omi gone. dispose() closes its stdin,
+  // leaving the user's speakers muted with 小蜗 gone. dispose() closes its stdin,
   // which is its cue to unmute and exit.
   systemAudioMuteBridge.dispose()
 })

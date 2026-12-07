@@ -724,10 +724,10 @@ class TaskChatState: ObservableObject {
       guard isCurrent(lease) else { return }
       errorMessage = nil
       failedAdapterID = nil
-      OmiToastCenter.shared.confirm("Thread now uses Omi AI")
+      OmiToastCenter.shared.confirm("Thread now uses 小蜗 AI")
     } catch {
       guard isCurrent(lease) else { return }
-      errorMessage = "Could not switch this thread to Omi AI. Reopen the task and try again."
+      errorMessage = "Could not switch this thread to 小蜗 AI. Reopen the task and try again."
       logError("TaskChatState: explicit provider change failed", error: error)
     }
   }

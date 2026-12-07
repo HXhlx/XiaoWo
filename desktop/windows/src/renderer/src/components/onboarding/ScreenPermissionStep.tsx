@@ -21,7 +21,7 @@ export function ScreenPermissionStep({
 }: ScreenPermissionStepProps): React.JSX.Element {
   // Windows has NO OS consent prompt for desktop capture (unlike macOS Screen
   // Recording), so this is an honest opt-in, not a permission request: it turns
-  // on Omi's local screen timeline (the Settings "Capture my screen" toggle).
+  // on 小蜗's local screen timeline (the Settings "Capture my screen" toggle).
   // No fake OS round-trip. If the write fails we say so and let the user retry or
   // skip; we never claim it's on when it isn't.
   const enableCapture = async (): Promise<void> => {
@@ -71,9 +71,9 @@ export function ScreenPermissionStep({
       totalSteps={totalSteps}
       aside={aside}
       eyebrow={t('SCREEN', '屏幕')}
-      title={t('Let Omi read your screen', '让小蜗读取你的屏幕')}
+      title={t('Let 小蜗 read your screen', '让小蜗读取你的屏幕')}
       subtitle={t(
-        "Omi keeps a private, local timeline of what's on your screen. It stays on this device, and you can turn it off any time in Settings.",
+        "小蜗 keeps a private, local timeline of what's on your screen. It stays on this device, and you can turn it off any time in Settings.",
         '小蜗会为你屏幕上的内容保留一条私密的本机时间线。数据只保存在这台设备上，你可以随时在设置中关闭。'
       )}
       icon={<Monitor className="h-5 w-5 text-white/60" />}

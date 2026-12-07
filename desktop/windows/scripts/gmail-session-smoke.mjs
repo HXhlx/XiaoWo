@@ -1,7 +1,7 @@
 // Manual smoke for the Gmail "session" connector (Option B).
 //
 // Launches the REAL built app (out/main/index.js) via Playwright's _electron and
-// exercises the real IPC: window.omi.gmailSessionConnect() opens the Omi-owned login
+// exercises the real IPC: window.omi.gmailSessionConnect() opens the 小蜗-owned login
 // BrowserWindow on the persist:omi-gmail partition. We read the login window's URL,
 // title, and a snippet of its text straight from the main process, screenshot it, and
 // assert it reached accounts.google.com — proving the window/partition wiring WITHOUT

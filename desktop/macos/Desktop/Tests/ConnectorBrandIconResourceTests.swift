@@ -3,7 +3,7 @@ import XCTest
 
 @testable import Omi_Computer
 
-/// The onboarding "Use Omi memory where you work" step (and the matching home
+/// The onboarding "Use 小蜗 memory where you work" step (and the matching home
 /// stack) must show a real brand mark for every destination even on a machine
 /// where none of the apps are installed. Regression coverage for icons falling
 /// back to a generic gray SF Symbol when the hardcoded /Applications path was

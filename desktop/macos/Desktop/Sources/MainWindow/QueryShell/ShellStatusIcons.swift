@@ -251,7 +251,7 @@ enum ShellStatusGlyph {
 enum ShellStatusTooltip {
   /// What a click on the audio control does in every state but blocked. It opens the mode menu, so
   /// the sentence promises the menu, never a particular next mode.
-  static let audioOpensMenu = "Click to choose what Omi records"
+  static let audioOpensMenu = "Click to choose what 小蜗 records"
 
   /// `mode` is `CaptureListeningLogic.listeningModeTitle`: "Always On", "Only Meetings", "In
   /// Meeting", or a named mic. `.armed` is the Only Meetings wait: switched on, nothing recorded
@@ -271,14 +271,14 @@ enum ShellStatusTooltip {
       // Without the grant no call can be recorded, so the sentence names what is missing instead
       // of promising a recording that cannot start.
       guard hasMicrophonePermission else {
-        return "Audio — \(mode), but Omi needs microphone access to record a call. \(audioOpensMenu)"
+        return "Audio — \(mode), but 小蜗 needs microphone access to record a call. \(audioOpensMenu)"
       }
       return "Audio — \(mode), waiting for a call. Recording starts when one is detected. \(audioOpensMenu)"
     case .active:
       return "Audio — recording (\(mode)). \(audioOpensMenu)"
     case .inactive:
       guard hasMicrophonePermission else {
-        return "Audio — off. Omi needs microphone access to record. \(audioOpensMenu)"
+        return "Audio — off. 小蜗 needs microphone access to record. \(audioOpensMenu)"
       }
       return "Audio — off. Nothing is being recorded. \(audioOpensMenu)"
     }

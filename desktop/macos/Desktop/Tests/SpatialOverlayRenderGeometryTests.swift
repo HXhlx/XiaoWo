@@ -264,12 +264,12 @@ final class SpatialOverlayRenderGeometryTests: XCTestCase {
   func testInstructionCardUsesCompactHeightForShortClaudeGuidance() {
     let compact = CloudConnectorGuidanceOverlay.instructionCardSize(
       title: "Finish in Claude",
-      subtitle: "Click Add in the connector window to finish creating the Omi connector."
+      subtitle: "Click Add in the connector window to finish creating the 小蜗 connector."
     )
     let expanded = CloudConnectorGuidanceOverlay.instructionCardSize(
-      title: "Allow Screen Recording for Omi",
+      title: "Allow Screen Recording for 小蜗",
       subtitle:
-        "Flip the Omi toggle on under Screen & System Audio Recording, then return to Claude and click Add."
+        "Flip the 小蜗 toggle on under Screen & System Audio Recording, then return to Claude and click Add."
     )
 
     XCTAssertEqual(compact.width, 420)
@@ -337,7 +337,7 @@ final class SpatialOverlayRenderGeometryTests: XCTestCase {
     XCTAssertFalse(
       CloudConnectorCopyField(id: "empty", label: "OAuth Client Secret", value: "").masksValue)
     XCTAssertFalse(
-      CloudConnectorCopyField(id: "name", label: "Name", value: "Omi Memory").masksValue)
+      CloudConnectorCopyField(id: "name", label: "Name", value: "小蜗 Memory").masksValue)
     XCTAssertEqual(
       CloudConnectorCopyField(id: "key2", label: "API Key", value: "secret").displayValue,
       String(repeating: "•", count: 12))

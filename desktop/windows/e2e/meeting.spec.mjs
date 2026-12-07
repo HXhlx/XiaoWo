@@ -104,45 +104,45 @@ function withApp(name, fn) {
   })
 }
 
-withApp('auto mode: idle → candidate → active (toast + capture cmd) → ending → idle', async (app) => {
-  await meeting.override(app, { mode: 'auto', debounceMs: 300, endGraceMs: 1500 })
+withApp(
+  'auto mode: idle → candidate → active (toast + capture cmd) → ending → idle',
+  async (app) => {
+    await meeting.override(app, { mode: 'auto', debounceMs: 300, endGraceMs: 1500 })
 
-  assert.equal(await meeting.phase(app), 'idle')
+    assert.equal(await meeting.phase(app), 'idle')
 
-  // Tier 1 only (Zoom running, mic idle) — candidate, never active.
-  await meeting.inject(app, { candidate: true, agreed: null, tier2Ids: [] })
-  assert.equal(await meeting.phase(app), 'candidate')
-  await new Promise((r) => setTimeout(r, 700)) // > debounce: still not active
-  assert.equal(await meeting.phase(app), 'candidate')
+    // Tier 1 only (Zoom running, mic idle) — candidate, never active.
+    await meeting.inject(app, { candidate: true, agreed: null, tier2Ids: [] })
+    assert.equal(await meeting.phase(app), 'candidate')
+    await new Promise((r) => setTimeout(r, 700)) // > debounce: still not active
+    assert.equal(await meeting.phase(app), 'candidate')
 
-  // Agreement → debounced activation (deadline timer re-steps on its own).
-  await meeting.inject(app, zoomAgreed)
-  await pollUntil(async () => (await meeting.phase(app)) === 'active', 'phase=active')
+    // Agreement → debounced activation (deadline timer re-steps on its own).
+    await meeting.inject(app, zoomAgreed)
+    await pollUntil(async () => (await meeting.phase(app)) === 'active', 'phase=active')
 
-  const toast = await findPage(app, 'insight-toast')
+    const toast = await findPage(app, 'insight-toast')
 
-  // The capture window received meeting-capture-start, ran the session host,
-  // failed its unauthenticated listen start, and reported back to main.
-  const log = await pollUntil(
-    async () => {
+    // The capture window received meeting-capture-start, ran the session host,
+    // failed its unauthenticated listen start, and reported back to main.
+    const log = await pollUntil(async () => {
       const l = await meeting.statusLog(app)
       return l.some((s) => s.endsWith(':startup-error')) ? l : null
-    },
-    'meeting-capture-status round trip'
-  )
-  assert.ok(log[0].startsWith('meeting-'), `status carries the meeting id: ${log[0]}`)
-  await pollUntil(
-    async () => (await toast.textContent('body'))?.includes("Capture didn't start"),
-    'failure toast text'
-  )
-  assert.equal((await toast.textContent('body'))?.includes('Omi is capturing'), false)
+    }, 'meeting-capture-status round trip')
+    assert.ok(log[0].startsWith('meeting-'), `status carries the meeting id: ${log[0]}`)
+    await pollUntil(
+      async () => (await toast.textContent('body'))?.includes("Capture didn't start"),
+      'failure toast text'
+    )
+    assert.equal((await toast.textContent('body'))?.includes('小蜗 is capturing'), false)
 
-  // Tier 2 quiet → ending → (grace) → idle.
-  await meeting.inject(app, quiet)
-  assert.equal(await meeting.phase(app), 'ending')
-  await pollUntil(async () => (await meeting.phase(app)) === 'idle', 'phase=idle after grace')
-  assert.equal(await meeting.capturing(app), false)
-})
+    // Tier 2 quiet → ending → (grace) → idle.
+    await meeting.inject(app, quiet)
+    assert.equal(await meeting.phase(app), 'ending')
+    await pollUntil(async () => (await meeting.phase(app)) === 'idle', 'phase=idle after grace')
+    assert.equal(await meeting.capturing(app), false)
+  }
+)
 
 withApp('ask mode: toast buttons drive capture start/stop', async (app) => {
   await meeting.override(app, { mode: 'ask', debounceMs: 200, endGraceMs: 60_000 })

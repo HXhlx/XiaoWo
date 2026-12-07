@@ -456,7 +456,7 @@ final class SuggestionPromptContractTests: XCTestCase {
   }
 }
 
-/// The card Omi delivered at 90% on 2026-08-10: "You still haven't sent the investor update
+/// The card 小蜗 delivered at 90% on 2026-08-10: "You still haven't sent the investor update
 /// to Bob." Bob existed only in the prompt's worked examples — the user had no such task.
 /// A fabricated commitment clears the confidence bar (it scores *higher* than grounded
 /// ones) and clears dedup (it is novel), so the only thing that can catch it is asking
@@ -505,7 +505,7 @@ final class SuggestionCommitmentGuardTests: XCTestCase {
     XCTAssertFalse(isGrounded("Follow up on Sarah's Figma comments", commitments: []))
   }
 
-  /// Only `commitment` claims work Omi holds; the rest describe the screen, which this
+  /// Only `commitment` claims work 小蜗 holds; the rest describe the screen, which this
   /// guard cannot see and must not veto.
   func testOtherCategoriesArePassedThrough() {
     for category in [SuggestionCategory.mistake, .opportunity, .connection, .other] {
@@ -811,7 +811,7 @@ final class SuggestionGoalOwnerScopingTests: XCTestCase {
 /// `latestCapturedFrame` is nil whenever the user is moving around — but it is *also* nil
 /// precisely when the frontmost app is privacy-excluded, because the capture gate refuses
 /// those. Without an exclusion check the probe would photograph exactly the apps the user
-/// told Omi never to look at and send them to a model.
+/// told 小蜗 never to look at and send them to a model.
 @MainActor
 final class SuggestionProbePrivacyTests: XCTestCase {
   /// Exclusions live in shared settings, so each test restores what it found. Done inline

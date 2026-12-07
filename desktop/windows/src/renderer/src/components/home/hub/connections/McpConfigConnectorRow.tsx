@@ -30,11 +30,11 @@ function description(
   if (!status) return 'Checking…'
   switch (status.kind) {
     case 'connected':
-      return 'Connected — reading your Omi memory'
+      return 'Connected — reading your 小蜗 memory'
     case 'needsUpdate':
       return 'Using the old endpoint — update to the new URL'
     case 'available':
-      return `Give ${connector.tool} access to your Omi memory`
+      return `Give ${connector.tool} access to your 小蜗 memory`
     case 'requiresTool':
       return `Requires ${connector.tool}`
   }

@@ -155,7 +155,7 @@ final class AirgapTests: XCTestCase {
     /// that exists today, because the file is only written once someone opens Settings.
     ///
     /// That state is `.defaultsOnly`, not fail-closed, and it must stay that way. A gate that read
-    /// "no file" as "airgapped" would cut every existing user off from their own Omi account on the
+    /// "no file" as "airgapped" would cut every existing user off from their own 小蜗 account on the
     /// day it shipped, without anyone having asked for it.
     func testAMacWithNoExclusionConfigurationIsNotAirgapped() throws {
         let directory = try makeTemporaryDirectory()

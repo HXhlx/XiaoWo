@@ -8,7 +8,7 @@ import XCTest
 /// filled it in from `assistantId`, whose default arm was `.general`. Five
 /// producers never passed one, so their rows journaled a bare
 /// `notification:<uuid>` key and came back badged "Notification" — a row that
-/// says nothing about what Omi noticed. Nothing failed; the copy was simply
+/// says nothing about what 小蜗 noticed. Nothing failed; the copy was simply
 /// wrong forever.
 final class ProactiveNotificationKindTests: XCTestCase {
   /// Every assistant id a producer actually ships, mapped to what its card is.
@@ -72,7 +72,7 @@ final class ProactiveNotificationKindTests: XCTestCase {
     XCTAssertFalse(ProactiveNotificationKind.dailyRecap.isJournaled)
     for kind in ProactiveNotificationKind.allCases
     where kind != .trial && kind != .onboarding && kind != .dailyRecap && kind != .proactivityV2 {
-      XCTAssertTrue(kind.isJournaled, "\(kind.rawValue) is something Omi observed")
+      XCTAssertTrue(kind.isJournaled, "\(kind.rawValue) is something 小蜗 observed")
     }
   }
 

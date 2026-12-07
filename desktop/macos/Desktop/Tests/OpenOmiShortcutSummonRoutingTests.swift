@@ -2,7 +2,7 @@ import XCTest
 
 @testable import Omi_Computer
 
-/// Regression coverage for the global Open-Omi shortcut (⌃⌘O) failing to bring the
+/// Regression coverage for the global Open-小蜗 shortcut (⌃⌘O) failing to bring the
 /// app to the foreground.
 ///
 /// Root cause: the summon call sites resolved the delegate with
@@ -27,7 +27,7 @@ final class OpenOmiShortcutSummonRoutingTests: XCTestCase {
 
     XCTAssertTrue(
       AppDelegate.summonWindowTarget() === delegate,
-      "The Open-Omi shortcut / floating bar summon must resolve the delegate through AppDelegate.shared. "
+      "The Open-小蜗 shortcut / floating bar summon must resolve the delegate through AppDelegate.shared. "
         + "Using `NSApp.delegate as? AppDelegate` (nil under SwiftUI's delegate adaptor) silently no-ops the summon."
     )
   }

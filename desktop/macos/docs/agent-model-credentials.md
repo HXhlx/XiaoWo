@@ -2,9 +2,9 @@
 
 Task threads resolve their creation profile before continuity preparation or
 journal reads. The shared workstream resolver uses the owner's stored profile
-and defaults to managed Omi when no preference exists; preparation must not
+and defaults to managed 小蜗 when no preference exists; preparation must not
 implicitly pin Claude and its separate billing account. Existing sessions keep
-their provider. After a Claude failure, a user whose current choice is Omi AI can
+their provider. After a Claude failure, a user whose current choice is 小蜗 AI can
 explicitly switch that idle thread with its expected profile generation, retaining
 the journal and without automatically resending the failed request.
 Reopened threads read the exact owned session's bounded latest-run summary;
@@ -58,7 +58,7 @@ expired credential, or a sign-in still in progress. That observation outranks a
 cached `oauth:tokenCache` and any earlier OAuth success in this process, so the
 row offers Connect Claude and a passive status refresh cannot restore Connected.
 Only a verified `auth_success` from an explicit sign-in does. Rejection never
-signs out the Omi session, never deletes Claude credentials, and never opens the
+signs out the 小蜗 session, never deletes Claude credentials, and never opens the
 browser; only Connect opens a validated sign-in URL, reusing a live callback
 flow and accepting a fresh flow on retry.
 

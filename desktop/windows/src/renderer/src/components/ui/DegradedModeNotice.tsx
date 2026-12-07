@@ -50,9 +50,14 @@ export function DegradedModeNotice(): React.JSX.Element | null {
     >
       <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.9} />
       <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium text-white/95">{t('Omi is catching up', `${brandName()}正在追赶进度`)}</div>
+        <div className="text-sm font-medium text-white/95">
+          {t('小蜗 is catching up', `${brandName()}正在追赶进度`)}
+        </div>
         <div className="mt-0.5 break-words text-xs leading-relaxed text-white/65">
-          {t("Omi's servers are busy. Syncing will resume automatically.", '服务器繁忙，同步会自动恢复。')}
+          {t(
+            "小蜗's servers are busy. Syncing will resume automatically.",
+            '服务器繁忙，同步会自动恢复。'
+          )}
         </div>
       </div>
       <button

@@ -30,7 +30,10 @@ export function IntegrationsTab(): React.JSX.Element {
       if (outcome.status === 'unavailable')
         toast(t('No Sticky Notes found on this PC', '这台电脑上没有找到便笺'), { tone: 'warn' })
       else if (outcome.status === 'error')
-        toast(t('Could not read Sticky Notes', '无法读取便笺'), { tone: 'error', body: outcome.error })
+        toast(t('Could not read Sticky Notes', '无法读取便笺'), {
+          tone: 'error',
+          body: outcome.error
+        })
       else if (outcome.status === 'empty')
         toast(
           outcome.reason === 'no-notes'
@@ -43,7 +46,10 @@ export function IntegrationsTab(): React.JSX.Element {
         setStickyProfile(outcome.profile)
       }
     } catch (e) {
-      toast(t('Could not read Sticky Notes', '无法读取便笺'), { tone: 'error', body: (e as Error).message })
+      toast(t('Could not read Sticky Notes', '无法读取便笺'), {
+        tone: 'error',
+        body: (e as Error).message
+      })
     } finally {
       setStickyReading(false)
     }
@@ -62,7 +68,7 @@ export function IntegrationsTab(): React.JSX.Element {
     }
   }
 
-  // --- Gmail (session): Option B. Sign into Google once inside an Omi-owned window;
+  // --- Gmail (session): Option B. Sign into Google once inside a 小蜗-owned window;
   // we replay Gmail's web endpoints against that persisted session (no OAuth scopes). ---
   const [gmailStatus, setGmailStatus] = useState<GmailSessionStatus>({ connected: false })
   const [gmailBusy, setGmailBusy] = useState(false)
@@ -80,14 +86,18 @@ export function IntegrationsTab(): React.JSX.Element {
     if (gmailBusy) return
     setGmailBusy(true)
     try {
-      // Pre-select the account: pass the signed-in Omi user's Google email so Google
+      // Pre-select the account: pass the signed-in 小蜗 user's Google email so Google
       // lands on "Continue as <account>" instead of an empty identifier field.
       const next = await window.omi.gmailSessionConnect(auth.currentUser?.email ?? undefined)
       setGmailStatus(next)
       if (next.connected) toast(t('Gmail connected', 'Gmail 已连接'), { tone: 'success' })
-      else if (next.message) toast(t('Gmail not connected', 'Gmail 未连接'), { tone: 'warn', body: next.message })
+      else if (next.message)
+        toast(t('Gmail not connected', 'Gmail 未连接'), { tone: 'warn', body: next.message })
     } catch (e) {
-      toast(t('Could not connect Gmail', '无法连接 Gmail'), { tone: 'error', body: (e as Error).message })
+      toast(t('Could not connect Gmail', '无法连接 Gmail'), {
+        tone: 'error',
+        body: (e as Error).message
+      })
     } finally {
       setGmailBusy(false)
     }
@@ -99,9 +109,12 @@ export function IntegrationsTab(): React.JSX.Element {
     try {
       const res = await window.omi.gmailSessionFetch('newer_than:7d', 25)
       if (res.ok) {
-        toast(t(`Read ${res.emails.length} recent emails`, `已读取 ${res.emails.length} 封近期邮件`), {
-          tone: 'success'
-        })
+        toast(
+          t(`Read ${res.emails.length} recent emails`, `已读取 ${res.emails.length} 封近期邮件`),
+          {
+            tone: 'success'
+          }
+        )
       } else {
         toast(t('Could not read Gmail', '无法读取 Gmail'), { tone: 'warn', body: res.error })
         // Network-probe the session (not the cheap cookie check): a stale-but-present
@@ -109,7 +122,10 @@ export function IntegrationsTab(): React.JSX.Element {
         setGmailStatus(await window.omi.gmailSessionVerify())
       }
     } catch (e) {
-      toast(t('Could not read Gmail', '无法读取 Gmail'), { tone: 'error', body: (e as Error).message })
+      toast(t('Could not read Gmail', '无法读取 Gmail'), {
+        tone: 'error',
+        body: (e as Error).message
+      })
     } finally {
       setGmailFetching(false)
     }
@@ -133,7 +149,7 @@ export function IntegrationsTab(): React.JSX.Element {
       <SettingRow
         icon={Calendar}
         title="Google Calendar"
-        subtitle="Choose which connected calendars Omi reads and uses for meeting context."
+        subtitle="Choose which connected calendars 小蜗 reads and uses for meeting context."
         keywords="calendar selection integration"
       >
         <GoogleCalendarSelectionPanel />
@@ -163,7 +179,10 @@ export function IntegrationsTab(): React.JSX.Element {
               >
                 {stickyImporting
                   ? t('Importing…', '导入中…')
-                  : t(`Import ${stickyMemories.length} memories`, `导入 ${stickyMemories.length} 条记忆`)}
+                  : t(
+                      `Import ${stickyMemories.length} memories`,
+                      `导入 ${stickyMemories.length} 条记忆`
+                    )}
               </button>
             )}
           </div>
@@ -192,9 +211,15 @@ export function IntegrationsTab(): React.JSX.Element {
           title={t('Gmail (session)', 'Gmail（会话）')}
           subtitle={
             gmailStatus.connected
-              ? t('Connected — reads recent mail through your signed-in Google session. No OAuth scopes; sign-in stays inside Omi.', '已连接 —— 通过你登录的 Google 会话读取近期邮件。无 OAuth 授权域；登录留在小蜗内。')
+              ? t(
+                  'Connected — reads recent mail through your signed-in Google session. No OAuth scopes; sign-in stays inside 小蜗.',
+                  '已连接 —— 通过你登录的 Google 会话读取近期邮件。无 OAuth 授权域；登录留在小蜗内。'
+                )
               : gmailStatus.message ||
-                t('Sign into Google once inside Omi, then read recent mail without restricted-scope OAuth.', '在小蜗内登录一次 Google，即可读取近期邮件，无需受限 OAuth 授权域。')
+                t(
+                  'Sign into Google once inside 小蜗, then read recent mail without restricted-scope OAuth.',
+                  '在小蜗内登录一次 Google，即可读取近期邮件，无需受限 OAuth 授权域。'
+                )
           }
           keywords="gmail session email inbox connect integration"
           control={

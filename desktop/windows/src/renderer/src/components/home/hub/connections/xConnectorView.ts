@@ -20,7 +20,7 @@ export function deriveView(status: XStatus | null, run: XRunState): XView {
   if (run.phase === 'connecting')
     return {
       state: 'busy',
-      description: 'Waiting for X sign-in… you can close this panel; Omi keeps importing.'
+      description: 'Waiting for X sign-in… you can close this panel; 小蜗 keeps importing.'
     }
   if (run.phase === 'syncing')
     return {
@@ -40,6 +40,6 @@ export function deriveView(status: XStatus | null, run: XRunState): XView {
   if (run.phase === 'failed') return { state: 'idle', description: friendlyError(run.error) }
   return {
     state: 'idle',
-    description: 'Connect your X account so Omi learns from your tweets and bookmarks.'
+    description: 'Connect your X account so 小蜗 learns from your tweets and bookmarks.'
   }
 }

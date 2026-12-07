@@ -106,7 +106,7 @@ describe('AboutTab', () => {
     fireEvent.click(screen.getByText('Check for updates'))
     await waitFor(() => expect(screen.getByText(/downloading in the background/)).toBeTruthy())
     expect(screen.queryByText('Restart to update')).toBeNull()
-    expect(screen.queryByText(/is ready\. Restart Omi to apply it\./)).toBeNull()
+    expect(screen.queryByText(/is ready\. Restart 小蜗 to apply it\./)).toBeNull()
   })
 
   it('keeps the app open when the staged update vanished', async () => {

@@ -58,7 +58,7 @@ describe('meeting capture status toast', () => {
     show('starting')
 
     expect(screen.getByText('Starting capture — Google Meet')).toBeTruthy()
-    expect(screen.queryByText(/Omi is capturing/)).toBeNull()
+    expect(screen.queryByText(/小蜗 is capturing/)).toBeNull()
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeTruthy()
   })
 

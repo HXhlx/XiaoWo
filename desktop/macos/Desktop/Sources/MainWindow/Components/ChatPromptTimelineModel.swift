@@ -15,7 +15,7 @@ struct ChatPromptMark: Identifiable, Equatable {
 
 /// One user prompt's text, paired with the reply it drew. Derived from the
 /// transcript alone, so it survives every scroll and every point the document
-/// grows while omi is answering.
+/// grows while 小蜗 is answering.
 struct ChatPromptSource: Identifiable, Equatable {
   let id: String
   let prompt: String
@@ -122,7 +122,7 @@ enum ChatPromptTimelineModel {
   // MARK: - Internals
 
   /// The assistant turn that answered a prompt, skipping any further user turns
-  /// (a reader can send twice before omi replies, and the second prompt owns
+  /// (a reader can send twice before 小蜗 replies, and the second prompt owns
   /// that reply).
   private static func reply(after promptIndex: Int, in messages: [ChatMessage]) -> String {
     for message in messages[(promptIndex + 1)...] {

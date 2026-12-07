@@ -29,39 +29,61 @@ describe('pickTarget', () => {
     let t: string | null = null
     t = pickTarget({ handle: '111', exePath: 'C:\\x\\notepad.exe' }, SELF, t)
     t = pickTarget({ handle: '222', exePath: 'C:\\y\\slack.exe' }, SELF, t)
-    t = pickTarget({ handle: '333', exePath: SELF }, SELF, t) // clicked into Omi
+    t = pickTarget({ handle: '333', exePath: SELF }, SELF, t) // clicked into 小蜗
     expect(t).toBe('222')
   })
 
   it('keeps the previous target when the foreground is a bare shell surface', () => {
     // The desktop, taskbar, etc. are explorer.exe windows with no actionable
     // tree — adopting one left the planner snapshotting an empty window (B2 bug).
-    const taskbar = { handle: '65984', exePath: 'C:\\Windows\\explorer.exe', className: 'Shell_TrayWnd' }
+    const taskbar = {
+      handle: '65984',
+      exePath: 'C:\\Windows\\explorer.exe',
+      className: 'Shell_TrayWnd'
+    }
     expect(pickTarget(taskbar, SELF, '111')).toBe('111')
   })
 
   it('still adopts a real File Explorer folder window (CabinetWClass)', () => {
-    const folder = { handle: '777', exePath: 'C:\\Windows\\explorer.exe', className: 'CabinetWClass' }
+    const folder = {
+      handle: '777',
+      exePath: 'C:\\Windows\\explorer.exe',
+      className: 'CabinetWClass'
+    }
     expect(pickTarget(folder, SELF, '111')).toBe('777')
   })
 
-  it('keeps the real app when a shell surface flashes between it and Omi', () => {
+  it('keeps the real app when a shell surface flashes between it and 小蜗', () => {
     let t: string | null = null
-    t = pickTarget({ handle: '111', exePath: 'C:\\x\\chrome.exe', className: 'Chrome_WidgetWin_1' }, SELF, t)
-    t = pickTarget({ handle: '65984', exePath: 'C:\\Windows\\explorer.exe', className: 'WorkerW' }, SELF, t) // clicked desktop/taskbar
-    t = pickTarget({ handle: '333', exePath: SELF, className: 'Chrome_WidgetWin_1' }, SELF, t) // clicked into Omi
+    t = pickTarget(
+      { handle: '111', exePath: 'C:\\x\\chrome.exe', className: 'Chrome_WidgetWin_1' },
+      SELF,
+      t
+    )
+    t = pickTarget(
+      { handle: '65984', exePath: 'C:\\Windows\\explorer.exe', className: 'WorkerW' },
+      SELF,
+      t
+    ) // clicked desktop/taskbar
+    t = pickTarget({ handle: '333', exePath: SELF, className: 'Chrome_WidgetWin_1' }, SELF, t) // clicked into 小蜗
     expect(t).toBe('111')
   })
 })
 
 describe('isShellWindow', () => {
   it('flags desktop/taskbar/start shell classes, case-insensitively', () => {
-    for (const c of ['Progman', 'WorkerW', 'Shell_TrayWnd', 'Shell_SecondaryTrayWnd', 'Windows.UI.Core.CoreWindow']) {
+    for (const c of [
+      'Progman',
+      'WorkerW',
+      'Shell_TrayWnd',
+      'Shell_SecondaryTrayWnd',
+      'Windows.UI.Core.CoreWindow'
+    ]) {
       expect(isShellWindow(c)).toBe(true)
     }
   })
   it('flags the Alt-Tab/window-switch transient surfaces (real B2 culprits)', () => {
-    // Observed live: switching browser->Omi flashed these explorer.exe windows
+    // Observed live: switching browser->小蜗 flashed these explorer.exe windows
     // as foreground, and the tracker latched onto an empty 0-element snapshot.
     expect(isShellWindow('ForegroundStaging')).toBe(true)
     expect(isShellWindow('XamlExplorerHostIslandWindow')).toBe(true)

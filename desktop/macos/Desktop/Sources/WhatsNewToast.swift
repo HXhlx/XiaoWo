@@ -103,7 +103,7 @@ private struct WhatsNewToastCard: View {
 
       VStack(alignment: .leading, spacing: OmiSpacing.hairline) {
         HStack(alignment: .top, spacing: OmiSpacing.sm) {
-          Text("Omi updated")
+          Text("小蜗 updated")
             .inkStyle(.rowCopy, color: Ink.primary)
           Spacer(minLength: 0)
           closeButton

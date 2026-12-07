@@ -1,7 +1,7 @@
 // Whether the Gmail "session" connector (Option B) is surfaced in this build.
 //
 // This is the verification-free Gmail lane: the user signs into Google once inside an
-// Omi-owned persistent session partition and we replay Gmail's web endpoints against
+// 小蜗-owned persistent session partition and we replay Gmail's web endpoints against
 // that own-session cookie jar (mirrors macOS, which harvests the system browser's
 // cookies — an approach Windows can't take because of Chrome App-Bound Encryption).
 //

@@ -8,8 +8,8 @@ afterEach(cleanup)
 
 describe('CurrentPlanCard provider-scoped BYOK', () => {
   it.each([
-    ['plan_within_allowance', 'Transcription: Omi plan allowance'],
-    ['plan_allowance_exhausted', 'Transcription: Omi plan allowance'],
+    ['plan_within_allowance', 'Transcription: 小蜗 plan allowance'],
+    ['plan_allowance_exhausted', 'Transcription: 小蜗 plan allowance'],
     ['byok', 'Transcription: Deepgram BYOK'],
     ['allowance_unavailable', 'Transcription allowance unavailable — refresh to check'],
     ['usage_invalid', 'Transcription allowance unavailable — refresh to check'],

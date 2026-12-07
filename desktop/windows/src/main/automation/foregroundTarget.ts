@@ -3,10 +3,10 @@ import { getForegroundWindowInfo, subscribeForegroundChange } from '../usage/nat
 import { pickTarget } from './foregroundTargetLogic'
 
 // The desktop-automation planner needs the window the user actually wants to act
-// on — but by the time they type into Omi and hit Enter, OMI itself is the
+// on — but by the time they type into 小蜗 and hit Enter, OMI itself is the
 // foreground window (and it's blocklisted). So we track the most recent
-// foreground window whose owning process ISN'T Omi, and hand that to the
-// snapshot. Without this the chat path can only ever see Omi's own UI.
+// foreground window whose owning process ISN'T 小蜗, and hand that to the
+// snapshot. Without this the chat path can only ever see 小蜗's own UI.
 
 let lastTargetHandle: string | null = null
 
@@ -21,7 +21,7 @@ function record(): void {
 let unsubscribe: (() => void) | null = null
 let pollTimer: NodeJS.Timeout | null = null
 
-// Start tracking the last non-Omi foreground window. Event-driven via the
+// Start tracking the last non-小蜗 foreground window. Event-driven via the
 // foreground hook, with a coarse poll as a backstop. No-op off-Windows / if
 // already running. Safe at startup.
 export function startAutomationTargetTracker(): void {

@@ -25,7 +25,7 @@ extension SBInk {
 
 // MARK: - Logo
 
-/// The 8-dot Omi mark, tinted to the current ink. Spins ONLY while Omi is
+/// The 8-dot 小蜗 mark, tinted to the current ink. Spins ONLY while 小蜗 is
 /// actively working (listening / thinking) — never decoratively.
 struct SBLogo: View {
   var size: CGFloat = 16
@@ -47,7 +47,7 @@ struct SBLogo: View {
           .renderingMode(.template)
           .scaledToFit()
       } else {
-        // A missing bitmap must never turn Omi into a generic progress ring.
+        // A missing bitmap must never turn 小蜗 into a generic progress ring.
         // Keep the same eight-dot brand silhouette at every shared SBLogo call
         // site while the signed bundle's resource lookup is unavailable.
         OmiBrandMarkFallback(size: size, color: tint ?? Ink.primary)
@@ -72,7 +72,7 @@ struct SBLogo: View {
   }
 }
 
-/// Resolves the packaged Omi mark without depending on a single bundle's
+/// Resolves the packaged 小蜗 mark without depending on a single bundle's
 /// registration order. Named, signed app bundles load the SwiftPM resource
 /// bundle beneath `Contents/Resources`, while tests and preview hosts can make
 /// it available through one of the already-loaded bundles instead.
@@ -130,7 +130,7 @@ enum OmiBrandMarkAsset {
 
 /// Vector-equivalent recovery mark for the rare case where an external host
 /// has not made the packaged PNG available yet. It intentionally mirrors the
-/// eight-dot Omi logo rather than drawing a generic circle.
+/// eight-dot 小蜗 logo rather than drawing a generic circle.
 private struct OmiBrandMarkFallback: View {
   let size: CGFloat
   let color: Color

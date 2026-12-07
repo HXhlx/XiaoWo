@@ -1,7 +1,7 @@
 // Tests for the kernel AdapterRegistry (macOS adapter-registry.ts). Covers the
 // register/get/has/capacity API and — the load-bearing part — that every
 // registered adapter is wrapped in the contract-checking proxy that rejects the
-// Omi/adapter id-conflation the invariants forbid (INV-AGENT).
+// 小蜗/adapter id-conflation the invariants forbid (INV-AGENT).
 
 import { describe, expect, it } from 'vitest'
 import { AdapterRegistry } from './adapterRegistry'
@@ -110,13 +110,13 @@ describe('AdapterRegistry — contract checking', () => {
     expect(binding.adapterNativeSessionId).toBe('native-1')
   })
 
-  it('throws when an adapter conflates the Omi sessionId with its native id', async () => {
+  it('throws when an adapter conflates the 小蜗 sessionId with its native id', async () => {
     const registry = new AdapterRegistry()
     const pool = registry.register('test-adapter', () => fakeAdapter({ conflateBinding: true }), 1)
     await expect(
       pool.runExclusiveQueued(undefined, 'attempt-1', (worker) =>
         worker.adapter.openBinding({ sessionId: 'ses_1', cwd: '/tmp' })
       )
-    ).rejects.toThrow(/conflated Omi sessionId/)
+    ).rejects.toThrow(/conflated 小蜗 sessionId/)
   })
 })

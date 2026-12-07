@@ -111,7 +111,7 @@ struct ModelQoS {
     ///
     /// Deliberately a tier below the other proactive assistants. This one is triggered by
     /// ordinary context changes rather than a slow timer, so its call volume is an order of
-    /// magnitude higher; the work — "does this screen plus what Omi already knows justify
+    /// magnitude higher; the work — "does this screen plus what 小蜗 already knows justify
     /// one short sentence?" — is well within Flash-Lite. Cost, not capability, sets this.
     static var suggestions: String {
       switch activeTier {

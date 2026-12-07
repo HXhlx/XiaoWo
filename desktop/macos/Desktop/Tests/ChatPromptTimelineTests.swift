@@ -147,7 +147,7 @@ final class ChatPromptTimelineSourceTests: XCTestCase {
     XCTAssertEqual(sources[1].reply, "It lets you write concurrent code without callbacks.")
   }
 
-  /// A reader can send twice before omi answers. The reply belongs to the second
+  /// A reader can send twice before 小蜗 answers. The reply belongs to the second
   /// prompt, and the first must not borrow it.
   func testAPromptSentBeforeTheLastOneWasAnsweredShowsNoReply() {
     let sources = ChatPromptTimelineModel.sources(messages: [

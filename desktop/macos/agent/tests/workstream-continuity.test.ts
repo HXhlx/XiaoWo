@@ -33,7 +33,7 @@ afterEach(() => {
 });
 
 describe("workstream continuity", () => {
-  it("keeps the same task journal when an idle Claude thread explicitly migrates to Omi", () => {
+  it("keeps the same task journal when an idle Claude thread explicitly migrates to 小蜗", () => {
     const store = new SqliteAgentStore({ databasePath: newDatabasePath(), reconcileOnOpen: false });
     const kernel = new AgentRuntimeKernel({ store, registry: new AdapterRegistry() });
     const previous = resolveWorkstreamSession(store, {
@@ -61,7 +61,7 @@ describe("workstream continuity", () => {
     store.close();
   });
 
-  it("uses managed Omi for an owner with no preference and preserves explicitly selected Claude threads", () => {
+  it("uses managed 小蜗 for an owner with no preference and preserves explicitly selected Claude threads", () => {
     const store = new SqliteAgentStore({ databasePath: newDatabasePath(), reconcileOnOpen: false });
     const managed = resolveWorkstreamSession(store, { ownerId: "new-owner", workstreamId: "new-thread" });
     expect(readSessionExecutionProfile(store, managed.agentSessionId)).toMatchObject({

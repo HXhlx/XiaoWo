@@ -11,7 +11,7 @@ import XCTest
 /// reopened it in Omi Beta 0.12.146). The bar is on `SelectionOverlay`, not on
 /// selecting — an `NSTextView` *is* one selection, with no per-`Text` overlay to
 /// install — so the words themselves are the surface now, on the reader's own
-/// turns as much as Omi's.
+/// turns as much as 小蜗's.
 @MainActor
 final class ChatSelectableProseTests: XCTestCase {
   private func attributed(

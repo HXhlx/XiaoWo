@@ -172,7 +172,7 @@ describe('startLiveMicSession', () => {
     const ctrl = startLiveMicSession()
     await vi.advanceTimersByTimeAsync(0)
     latest().cb.onError(
-      new Error('Omi transcription stopped: free Omi transcription quota is used up (1008)')
+      new Error('小蜗 transcription stopped: free 小蜗 transcription quota is used up (1008)')
     )
     // Give any (wrongly-scheduled) reconnect ample time to fire — none should.
     await vi.advanceTimersByTimeAsync(60_000)
@@ -214,7 +214,7 @@ describe('startLiveMicSession', () => {
     await vi.advanceTimersByTimeAsync(0)
     const ready = waitForLiveMicSessionReady()
 
-    latest().cb.onError(new Error('Omi transcription unavailable (not signed in)'))
+    latest().cb.onError(new Error('小蜗 transcription unavailable (not signed in)'))
 
     await expect(ready).resolves.toBe(false)
     expect(getLiveMicSessionHealth()).toBe('failed')

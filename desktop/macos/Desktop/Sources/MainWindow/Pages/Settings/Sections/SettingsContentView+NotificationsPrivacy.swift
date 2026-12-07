@@ -37,7 +37,7 @@ extension SettingsContentView {
             GlassSeparator()
 
             // Sits with the frequency slider because it answers the same question — how
-            // often may Omi interrupt — but for a bounded window rather than forever. The
+            // often may 小蜗 interrupt — but for a bounded window rather than forever. The
             // floating bar's "Hide for 2 hours" is deliberately not this: that hides the
             // bar and still lets notifications through.
             settingRow(
@@ -172,7 +172,7 @@ extension SettingsContentView {
             // a second writer on one key only invites drift.
             settingRow(
               title: "Integration Notifications",
-              subtitle: "Occasionally offer to connect an app Omi can use — Gmail, Notion, ChatGPT",
+              subtitle: "Occasionally offer to connect an app 小蜗 can use — Gmail, Notion, ChatGPT",
               settingId: "notifications.integrationsuggestions"
             ) {
               Toggle("", isOn: $integrationNudgesEnabled)
@@ -311,7 +311,7 @@ extension SettingsContentView {
         HStack(spacing: OmiSpacing.lg) {
           SettingsIconTile(symbol: "sparkles")
           VStack(alignment: .leading, spacing: OmiSpacing.xxs) {
-            Text("Use Omi with Siri & Apple Intelligence")
+            Text("Use 小蜗 with Siri & Apple Intelligence")
               .scaledFont(size: OmiType.subheading, weight: .semibold)
               .foregroundColor(Ink.primary)
             Text("Make conversation summaries, memories and tasks available to Siri on this Mac")
@@ -344,7 +344,7 @@ extension SettingsContentView {
           privacyToggleRow(
             icon: "mic.fill",
             title: "Store Recordings",
-            subtitle: "Allow Omi to store audio recordings of your conversations",
+            subtitle: "Allow 小蜗 to store audio recordings of your conversations",
             isOn: $recordingPermissionEnabled,
             errorText: recordingPermissionError
           ) { newValue in

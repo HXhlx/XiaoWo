@@ -193,7 +193,7 @@ final class TaskChatCoordinator: ObservableObject {
     "\(legacyUnreadTaskIdsKey).owner.\(ownerID)"
   }
 
-  /// Explicit user action behind “Work on this with Omi”. An unlinked task is
+  /// Explicit user action behind “Work on this with 小蜗”. An unlinked task is
   /// allowed to create its durable workstream only through this method.
   func openChat(for task: TaskActionItem) async {
     guard let lease = captureOwnerLease() else { return }
@@ -1055,7 +1055,7 @@ final class TaskChatCoordinator: ObservableObject {
         backing: .buffered,
         defer: false
       )
-      created.title = "Omi — Task thread scenario"
+      created.title = "小蜗 — Task thread scenario"
       created.isReleasedWhenClosed = false
       created.contentView = hostingView
       created.center()
@@ -1075,9 +1075,9 @@ enum TaskThreadError: LocalizedError {
   var errorDescription: String? {
     switch self {
     case .taskIsUnlinked:
-      "Choose Work on this with Omi to start ongoing work for this task."
+      "Choose Work on this with 小蜗 to start ongoing work for this task."
     case .unresolvedWorkflowControl:
-      "Omi could not safely resolve task continuity yet. Try again."
+      "小蜗 could not safely resolve task continuity yet. Try again."
     case .requestedTaskUnavailable:
       "The requested task is no longer part of this thread."
     case .threadHasNoTasks:

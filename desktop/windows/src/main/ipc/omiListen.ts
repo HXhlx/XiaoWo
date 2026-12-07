@@ -36,7 +36,7 @@ function byokSttHeaders(base: Record<string, string>): Record<string, string> {
     return isByokActive(keys) ? withByokHeaders(base, keys) : base
   } catch {
     // A broken/unavailable key store must never fail the listen socket — fall
-    // back to Omi-managed transcription (no BYOK headers) rather than throw.
+    // back to 小蜗-managed transcription (no BYOK headers) rather than throw.
     return base
   }
 }
@@ -81,7 +81,8 @@ export function buildListenEndpoint(
   const lang = encodeURIComponent(language || 'en')
   if (mode === 'ptt' || mode === 'transcribe') {
     return (
-      LISTEN_WS_BASE + '/v2/voice-message/transcribe-stream' +
+      LISTEN_WS_BASE +
+      '/v2/voice-message/transcribe-stream' +
       `?language=${lang}` +
       '&sample_rate=16000' +
       '&codec=linear16' +
@@ -89,7 +90,8 @@ export function buildListenEndpoint(
     )
   }
   return (
-    LISTEN_WS_BASE + '/v4/listen' +
+    LISTEN_WS_BASE +
+    '/v4/listen' +
     `?language=${lang}` +
     '&sample_rate=16000' +
     '&codec=pcm16' +
@@ -201,9 +203,7 @@ const ownersWithDestroyHook = new Set<number>()
 const ADMIN_KEY =
   import.meta.env.MODE === 'test' ? '' : String(import.meta.env.VITE_OMI_ADMIN_KEY || '')
 export function buildListenHeaders(token: string, deviceIdHash: string): Record<string, string> {
-  const auth = ADMIN_KEY
-    ? `Bearer ${ADMIN_KEY}${decodeUidFromIdToken(token)}`
-    : `Bearer ${token}`
+  const auth = ADMIN_KEY ? `Bearer ${ADMIN_KEY}${decodeUidFromIdToken(token)}` : `Bearer ${token}`
   return {
     Authorization: auth,
     'X-App-Platform': 'windows',

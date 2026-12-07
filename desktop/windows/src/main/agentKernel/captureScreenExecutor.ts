@@ -32,7 +32,7 @@ export function screenshotSharingDeniedMessage(): string {
     capability: SCREENSHOT_IMAGE_CAPABILITY,
     code: 'disabled_by_user_setting',
     message:
-      'Screenshot sharing is turned off. The user can enable "Screen Sharing in Chat" in Settings → Privacy to let Omi see the screen.',
+      'Screenshot sharing is turned off. The user can enable "Screen Sharing in Chat" in Settings → Privacy to let 小蜗 see the screen.',
     ok: false,
     tool: CAPTURE_SCREEN_TOOL
   }

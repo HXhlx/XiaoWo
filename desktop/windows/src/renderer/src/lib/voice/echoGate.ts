@@ -1,17 +1,17 @@
 // Pure echo-gate decision logic (Phase 6, layer 2 of the echo architecture).
 //
 // Layer 1 is Chromium AEC on every mic stream. Layer 2 — this module — is the
-// hard app-wide `assistantSpeaking` gate: while Omi's voice is audibly playing
+// hard app-wide `assistantSpeaking` gate: while 小蜗's voice is audibly playing
 // (realtime audio or TTS), the always-on transcription feed must be PAUSED so
-// Omi never transcribes itself; the assistant's words are instead injected into
+// 小蜗 never transcribes itself; the assistant's words are instead injected into
 // the record from source text (see injectedTranscript.ts). The gate releases a
 // short RELEASE_MS after the playback buffer drains, covering the acoustic tail
 // (room reverb + output latency) that outlives the last queued sample.
 //
 // When the default output is a HEADSET, the speaker→mic acoustic path is gone,
-// so the gate relaxes (feed keeps running) — Omi's voice physically can't leak
+// so the gate relaxes (feed keeps running) — 小蜗's voice physically can't leak
 // into the mic. Classification is by device label, conservative toward
-// 'speaker' (gating too much is safer than transcribing Omi).
+// 'speaker' (gating too much is safer than transcribing 小蜗).
 //
 // This module is pure and clock-explicit (every method takes `now` in ms) so
 // the decision logic is exhaustively unit-testable; the impure driver
@@ -37,7 +37,7 @@ export function classifyOutputDevice(label: string): OutputDeviceKind {
   return HEADSET_RE.test(label) ? 'headset' : 'speaker'
 }
 
-/** True when the device list says Omi's voice is playing into a headset.
+/** True when the device list says 小蜗's voice is playing into a headset.
  *  `sinkId` '' / 'default' means the system default output; otherwise the
  *  explicitly selected sink is what matters. Missing/unlabeled devices →
  *  false (assume speakers; keep the gate hard). */

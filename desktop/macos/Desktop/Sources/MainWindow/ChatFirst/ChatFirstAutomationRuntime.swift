@@ -149,7 +149,7 @@ final class ChatFirstAutomationRuntime: ObservableObject {
     registry.register(
       name: "chat_first_open_capture",
       effects: [.localState, .networkOrModel],
-      summary: "Select an Omi-device capture through the visible archive page",
+      summary: "Select a 小蜗-device capture through the visible archive page",
       category: "coordinator",
       surfaces: ["conversations"],
       sideEffects: ["selects a local capture detail"]

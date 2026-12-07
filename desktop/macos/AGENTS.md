@@ -1,7 +1,7 @@
 # Desktop (macOS) — Developer Guide
 
 ## Project Overview
-OMI Desktop App for macOS (Swift). This is the `desktop/macos/` subfolder of the
+小蜗 Desktop App for macOS (Swift). This is the `desktop/macos/` subfolder of the
 **OMI monorepo** (`BasedHardware/omi`).
 
 ## Logs & Debugging

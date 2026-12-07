@@ -52,7 +52,7 @@ final class ConnectorImportOperationsTests: XCTestCase {
         hasReadableUserFileTarget: false, deniedUserFolders: ["~/Downloads", "~/Desktop"]))
     XCTAssertEqual(
       line,
-      "Omi couldn't access your folders (Downloads, Desktop). Click Allow on the macOS permission dialogs, then reindex."
+      "小蜗 couldn't access your folders (Downloads, Desktop). Click Allow on the macOS permission dialogs, then reindex."
     )
   }
 
@@ -61,7 +61,7 @@ final class ConnectorImportOperationsTests: XCTestCase {
       for: outcome(hasReadableUserFileTarget: false))
     XCTAssertEqual(
       line,
-      "Omi couldn't access your folders. Click Allow on the macOS permission dialogs, then reindex."
+      "小蜗 couldn't access your folders. Click Allow on the macOS permission dialogs, then reindex."
     )
   }
 
@@ -102,7 +102,7 @@ final class ConnectorImportOperationsTests: XCTestCase {
     guard case .failure(let message, failureClass: let failureClass) = outcome else {
       return XCTFail("expected failure, got \(outcome)")
     }
-    XCTAssertEqual(message, "Omi couldn't reach the memory service. Check your connection, then try again.")
+    XCTAssertEqual(message, "小蜗 couldn't reach the memory service. Check your connection, then try again.")
     XCTAssertEqual(failureClass, .network)
   }
 
@@ -122,7 +122,7 @@ final class ConnectorImportOperationsTests: XCTestCase {
     }
     XCTAssertNil(result.sourceCount)
     XCTAssertNil(result.memoryCount)
-    XCTAssertEqual(message, "Google Calendar disconnected. Imported memories remain in Omi.")
+    XCTAssertEqual(message, "Google Calendar disconnected. Imported memories remain in 小蜗.")
   }
 
   func testCalendarDisconnectTreatsMissingGrantAsAlreadyDisconnected() async {
@@ -133,7 +133,7 @@ final class ConnectorImportOperationsTests: XCTestCase {
     guard case .success(_, let message) = outcome else {
       return XCTFail("expected idempotent success, got \(outcome)")
     }
-    XCTAssertEqual(message, "Google Calendar disconnected. Imported memories remain in Omi.")
+    XCTAssertEqual(message, "Google Calendar disconnected. Imported memories remain in 小蜗.")
   }
 
   func testCalendarDisconnectFailureProvidesRetryableCopy() async {

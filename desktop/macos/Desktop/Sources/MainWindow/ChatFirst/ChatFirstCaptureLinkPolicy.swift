@@ -1,6 +1,6 @@
 import Foundation
 
-/// The cohort Conversations destination is a strict Omi-device archive, not
+/// The cohort Conversations destination is a strict 小蜗-device archive, not
 /// a general conversation browser. A task can refer to a desktop or phone
 /// conversation too, so the link is present only for the one task provenance
 /// that is known to resolve inside that archive. Unknown provenance fails

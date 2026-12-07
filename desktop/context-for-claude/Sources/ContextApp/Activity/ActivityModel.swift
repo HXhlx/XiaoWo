@@ -72,7 +72,7 @@ enum ActivityKind: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// True when the Omi account is a source of what this filter shows. Conversations come from
+    /// True when the 小蜗 account is a source of what this filter shows. Conversations come from
     /// both halves, so only `rewind` is outside it.
     var showsAccount: Bool {
         switch self {
@@ -160,7 +160,7 @@ struct ActivityMoment: Identifiable, Equatable, Sendable {
 /// macOS app reads `structured.title` with `"Untitled conversation"` behind it and `structured.emoji`
 /// with `"💬"` behind it, and nothing else is ever put in either. This surface used to synthesise a
 /// headline out of the capture session's app hint — "Arc conversation", "Warp conversation" — which
-/// is not a title anybody wrote, is not what the same conversation is called anywhere else in Omi,
+/// is not a title anybody wrote, is not what the same conversation is called anywhere else in 小蜗,
 /// and read as the product having failed to summarise. A row that cannot be titled says so.
 struct ActivityConversation: Identifiable, Equatable, Sendable {
     /// Who told us about this conversation. It decides nothing on screen; the detail sheet reads it
@@ -508,7 +508,7 @@ struct ActivityDay: Identifiable, Equatable {
     /// `ActivityComposer.momentRow`, which scales the sample back up. Before it did, this sum was
     /// denominated in *sampled* frames while `thingCount` above was denominated in real ones, and
     /// the corner compared the two: soloing `Rewind` over 2,845 captures that the chip excluded
-    /// none of read "51 results · of 2,954 in everything Omi has kept". Observed in the render
+    /// none of read "51 results · of 2,954 in everything 小蜗 has kept". Observed in the render
     /// harness; the two halves of that sentence must always count the same unit.
     var matchCount: Int {
         rows.reduce(0) { total, row in
@@ -697,7 +697,7 @@ enum ActivityFormat {
 enum ActivityCount {
     /// **The scope this corner counts, in the app's own words.** One constant rather than three
     /// literals, so the branches cannot end up describing three different corpora.
-    static let scope = "everything Omi has kept"
+    static let scope = "everything 小蜗 has kept"
 
     /// …and what it counts when the account did not answer.
     ///
@@ -713,7 +713,7 @@ enum ActivityCount {
     /// really came back unreachable, so this cannot flicker to the narrow claim during the opening
     /// moments when nothing has answered yet.
     ///
-    /// **It stays correct when `ActivityLocalMemories` fills the memory column from the Omi app's
+    /// **It stays correct when `ActivityLocalMemories` fills the memory column from the 小蜗 app's
     /// own database**, and that is not a coincidence — those rows are kept on this Mac, in
     /// `~/Library/Application Support/Omi`, exactly as the screen capture is. "What this Mac has
     /// kept" is the true description of both halves, so a surface reading its memories locally needs
@@ -727,7 +727,7 @@ enum ActivityCount {
     /// The number is `ActivityDay.thingCount` summed — screen moments *plus* conversations,
     /// memories and tasks — and this line said "moments", the word the day header a hundred points
     /// below it uses for screen frames alone. The render harness caught the two side by side:
-    /// `1,213 moments in everything Omi has kept` over `TODAY · 1,204 moments · 3 conversations ·
+    /// `1,213 moments in everything 小蜗 has kept` over `TODAY · 1,204 moments · 3 conversations ·
     /// 3 memories · 3 tasks`. One word, two counts, one screen. "Things" is the only noun true of
     /// all four kinds, and it is the word the model itself uses (`thingCount`).
     static func unit(_ count: Int) -> String { count == 1 ? "thing" : "things" }

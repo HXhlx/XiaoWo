@@ -36,8 +36,8 @@ steps:
       interactive_count: { min: 1 }
 
   - id: S3
-    name: Recover a saved Claude thread using Omi AI
-    do: "With AI Provider set to Omi AI, open an existing Claude task thread that reports a billing failure. Verify the banner names Claude and offers 'Use Omi AI for This Thread'. Press that action, verify the switch confirmation and retained earlier messages, then explicitly submit a new message. The old request must not be resent automatically."
+    name: Recover a saved Claude thread using 小蜗 AI
+    do: "With AI Provider set to 小蜗 AI, open an existing Claude task thread that reports a billing failure. Verify the banner names Claude and offers 'Use 小蜗 AI for This Thread'. Press that action, verify the switch confirmation and retained earlier messages, then explicitly submit a new message. The old request must not be resent automatically."
     expect:
       text_visible:
-        - Thread now uses Omi AI
+        - Thread now uses 小蜗 AI

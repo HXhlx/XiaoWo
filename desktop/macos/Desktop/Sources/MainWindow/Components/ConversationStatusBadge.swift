@@ -92,7 +92,7 @@ private struct ProcessingPill: View {
   static func help(for phase: ConversationProcessingPhase) -> String {
     switch phase {
     case .summarizing:
-      return "Omi is writing the title and summary. This usually takes under two minutes."
+      return "小蜗 is writing the title and summary. This usually takes under two minutes."
     case .slow:
       return "Still processing. Longer conversations and busy periods can take a few minutes."
     case .stalled:

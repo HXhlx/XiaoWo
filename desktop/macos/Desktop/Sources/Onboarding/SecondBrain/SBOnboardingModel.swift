@@ -3,7 +3,7 @@ import Combine
 import Foundation
 
 enum SBOnboardingLanguageCopy {
-  static let question = "What language should Omi listen and reply in?"
+  static let question = "What language should 小蜗 listen and reply in?"
   static let detectedLanguageDetail = "· detected from your Mac"
   static let changeSpokenLanguageAction = "Change spoken language"
 
@@ -27,7 +27,7 @@ struct SBOnboardingWidgetShape: Equatable {
   var shortcutRegistrationError: String? = nil
 }
 
-/// Drives the Second Brain conversational onboarding: a real chat with Omi that
+/// Drives the Second Brain conversational onboarding: a real chat with 小蜗 that
 /// streams word-by-word, collects answers, and performs the SAME live side-effects
 /// as the legacy wizard (name/language → backend, every permission, the summon
 /// shortcut, a live screen+voice demo, agent + context connectors, capture,
@@ -58,7 +58,7 @@ final class SBOnboardingModel: ObservableObject {
     case shortcutOpen, shortcutTalk, screenDemo, agents, context, capture, referral
   }
 
-  /// "How did you hear about Omi?" options (mirrors the legacy step).
+  /// "How did you hear about 小蜗?" options (mirrors the legacy step).
   static let howHeardSources = [
     "Social media", "YouTube", "Friend", "Search engine", "AI chat", "Podcast", "Colleague", "Product Hunt", "Other",
   ]
@@ -92,7 +92,7 @@ final class SBOnboardingModel: ObservableObject {
   /// See `SBOnboardingModel+History.swift`.
   var shownStepHistory: [Step] = []
   @Published var thread: [Msg] = []
-  /// The current Omi message streaming in (nil once committed).
+  /// The current 小蜗 message streaming in (nil once committed).
   @Published var streamingText: String?
   @Published var typing = false
   @Published var showWidget = false
@@ -133,12 +133,12 @@ final class SBOnboardingModel: ObservableObject {
   @Published var shortcutPicked = false
   @Published var shortcutPressed = false
   @Published var shortcutRecording = false
-  /// Set when Carbon could not claim the chosen Open Omi chord.
+  /// Set when Carbon could not claim the chosen Open 小蜗 chord.
   /// Keep the stage active so the user can choose another chord instead of finishing with a shortcut
   /// that appears to work only inside onboarding.
   @Published var shortcutRegistrationError: String?
   /// Set when the user pressed a bare key while recording. `acceptsRecordedChord` refuses it — a
-  /// bare `L` bound as a **global** hotkey makes every `L` typed anywhere open Omi — and the refusal
+  /// bare `L` bound as a **global** hotkey makes every `L` typed anywhere open 小蜗 — and the refusal
   /// used to be silent, so the step simply stopped responding with nothing said. Cleared the moment
   /// a valid chord arrives or the stage re-arms.
   @Published var shortcutNeedsModifier = false
@@ -160,7 +160,7 @@ final class SBOnboardingModel: ObservableObject {
   @Published var screenDemoLoading = false
   @Published var voiceHeard = false
   @Published var voiceAnswer: String?
-  /// True once Omi has actually answered the demo question (the notch shows a
+  /// True once 小蜗 has actually answered the demo question (the notch shows a
   /// response). The screen-demo Continue button stays hidden until then, so the
   /// user can't skip past before seeing the "fun part" work.
   @Published var screenDemoDone = false
@@ -232,7 +232,7 @@ final class SBOnboardingModel: ObservableObject {
         expectedOwnerID: authorization.ownerID,
         authorizationSnapshot: authorization)
       guard !Task.isCancelled, RuntimeOwnerIdentity.isAuthorizationCurrent(authorization) else {
-        return .failed(message: "Your account changed before Omi could save your local profile.")
+        return .failed(message: "Your account changed before 小蜗 could save your local profile.")
       }
       guard outcome.didCompleteSuccessfully, outcome.hasReadableUserFileTarget else {
         return .failed(message: ConnectorImportOperations.localFilesFailureLine(for: outcome))
@@ -246,11 +246,11 @@ final class SBOnboardingModel: ObservableObject {
         expectedOwnerID: authorization.ownerID,
         authorizationSnapshot: authorization)
       guard !Task.isCancelled, RuntimeOwnerIdentity.isAuthorizationCurrent(authorization) else {
-        return .failed(message: "Your account changed before Omi could save your local profile.")
+        return .failed(message: "Your account changed before 小蜗 could save your local profile.")
       }
       let fileCount = coordinator.scanSnapshot?.fileCount ?? outcome.indexedFileCount
       if fileCount > 0, coordinator.localFileMemoriesSaved == 0 {
-        return .failed(message: "Your files were indexed, but Omi couldn't save your profile memories. Try again.")
+        return .failed(message: "Your files were indexed, but 小蜗 couldn't save your profile memories. Try again.")
       }
       return .complete(
         fileCount: fileCount,
@@ -301,9 +301,9 @@ final class SBOnboardingModel: ObservableObject {
     switch step {
     case .promise:
       return
-        "Hey, I'm Omi, your second brain. I listen to your conversations, remember the important parts, and help with follow-ups. Three quick things:"
+        "Hey, I'm 小蜗, your second brain. I listen to your conversations, remember the important parts, and help with follow-ups. Three quick things:"
     case .name: return "What should I call you?"
-    case .howHeard: return "Quick one. How did you hear about Omi?"
+    case .howHeard: return "Quick one. How did you hear about 小蜗?"
     case .language:
       return SBOnboardingLanguageCopy.question
     case .role:
@@ -390,7 +390,7 @@ final class SBOnboardingModel: ObservableObject {
     }?.name ?? code
   }
 
-  /// The chosen open-Omi chord as individual tokens, rendered as keycap chips in
+  /// The chosen open-小蜗 chord as individual tokens, rendered as keycap chips in
   /// `captureWidget` (e.g. ⌘ + O) rather than plain glyphs in the message copy.
   var summonTokens: [String] { ShortcutSettings.shared.askOmiShortcut.displayTokens }
 
@@ -473,8 +473,8 @@ final class SBOnboardingModel: ObservableObject {
       var effective = resumed
       // Clamp values >= shortcutTalk (not just >) because a legacy resume at exactly
       // shortcutTalk without the completion flag means the user never selected or
-      // exercised Open Omi — completing only the Talk stage would set the flag and
-      // bypass Open Omi entirely.
+      // exercised Open 小蜗 — completing only the Talk stage would set the flag and
+      // bypass Open 小蜗 entirely.
       if !shortcutsDone, effective.rawValue >= Step.shortcutTalk.rawValue {
         effective = .shortcutOpen
         UserDefaults.standard.set(Step.shortcutOpen.rawValue, forKey: Self.resumeStepKey)

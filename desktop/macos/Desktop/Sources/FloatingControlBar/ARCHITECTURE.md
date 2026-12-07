@@ -43,7 +43,7 @@ double-tap shortcut already drives: first click locks, next click finalizes.
 ## Voice typing ("type <text>")
 
 A push-to-talk turn that opens with the spoken word "type" dictates into
-whichever app owns the caret instead of asking Omi. It works the way Wispr
+whichever app owns the caret instead of asking 小蜗. It works the way Wispr
 Flow does: the hold is recorded whole, nothing is typed while the key is held,
 and at key-up the turn is transcribed once with the most accurate recognizer
 that can be reached, cleaned up, and pasted in one piece. `VoiceTypeSession`
@@ -269,4 +269,4 @@ fetch cannot stick `entitlementRefreshInFlight`.
 Run the focused Swift tests with `xcrun swift test --package-path Desktop`, then
 run `desktop/macos/scripts/agent-logic-harness.sh`. For PTT behavior changes,
 also exercise a named `omi-*` development bundle; never target the production
-Omi app.
+小蜗 app.

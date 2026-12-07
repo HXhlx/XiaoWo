@@ -108,7 +108,7 @@ enum SessionStore {
         // Before the SecItem call, which is the whole point: a read that already came back refused
         // is a password sheet this process has no way to answer differently. The app is left in the
         // state it was already showing — nothing signed in, and `ActivityAccountUnreachableReason`
-        // `.signedOut` telling the user to sign in to Omi — but without asking again.
+        // `.signedOut` telling the user to sign in to 小蜗 — but without asking again.
         guard !refusal.isSignalled else { return nil }
 
         let result = read()
@@ -135,9 +135,9 @@ enum SessionStore {
             // `milestone` rather than `error`: `info` is evicted from the unified log within minutes
             // and this is the line that explains why a signed-in Mac came up signed out.
             ContextLog.milestone(
-                "The stored Omi session belongs to an earlier signature of this app, so macOS refused "
+                "The stored 小蜗 session belongs to an earlier signature of this app, so macOS refused "
                     + "this process (OSStatus \(result.status)). Not asking again this launch — sign in "
-                    + "to Omi to replace it.",
+                    + "to 小蜗 to replace it.",
                 "auth")
             return nil
         }
@@ -176,7 +176,7 @@ enum SessionStore {
         // credential a correctly-signed build could still spend.
         if isDefinitiveRefusal(updateStatus) {
             ContextLog.milestone(
-                "The stored Omi session cannot be updated by this signature (OSStatus \(updateStatus)); "
+                "The stored 小蜗 session cannot be updated by this signature (OSStatus \(updateStatus)); "
                     + "replacing it with the session that just signed in",
                 "auth")
             let deleteStatus = ops.delete()

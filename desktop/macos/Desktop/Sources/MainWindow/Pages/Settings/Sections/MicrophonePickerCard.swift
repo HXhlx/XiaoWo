@@ -137,7 +137,7 @@ struct MicrophonePickerCard: View {
         row(
           selected: true,
           title: "Selected microphone unavailable",
-          subtitle: "The microphone you picked isn't connected. Omi is capturing on the Mac's "
+          subtitle: "The microphone you picked isn't connected. 小蜗 is capturing on the Mac's "
             + "input device until it comes back. Choose another to stop waiting for it.",
           warning: true
         ) {

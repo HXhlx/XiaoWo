@@ -22,7 +22,7 @@ describe('export file I/O (real disk)', () => {
     const file = await exportToObsidian(vault, memories)
     expect(file).toBe(join(vault, 'Omi', 'Memories.md'))
     const text = await fs.readFile(file, 'utf8')
-    expect(text).toContain('# Omi Memories')
+    expect(text).toContain('# 小蜗 Memories')
     expect(text).toContain('## Personal')
     expect(text).toContain('- Has two cats')
     expect(text).toContain('## Work')

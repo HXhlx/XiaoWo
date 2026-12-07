@@ -310,7 +310,7 @@ export function hasKnownControlPlaneOwner(): boolean {
 
 /**
  * Context for a call made by the user through the app's own UI. This is the
- * trusted path: the user clicking "Approve" in Omi is exactly the explicit user
+ * trusted path: the user clicking "Approve" in 小蜗 is exactly the explicit user
  * consent `resolve_desktop_dispatch` requires. Models never reach this — they
  * have no IPC.
  */

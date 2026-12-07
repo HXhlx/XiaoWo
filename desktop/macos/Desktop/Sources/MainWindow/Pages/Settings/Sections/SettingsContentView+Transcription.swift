@@ -314,7 +314,7 @@ extension SettingsContentView {
                 .scaledFont(size: OmiType.subheading, weight: .medium)
                 .foregroundColor(Ink.primary)
 
-              Text("Keeps what you dictate with Omi Type out of the chat.")
+              Text("Keeps what you dictate with 小蜗 Type out of the chat.")
                 .scaledFont(size: OmiType.body)
                 .foregroundColor(Ink.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -342,7 +342,7 @@ extension SettingsContentView {
                 .foregroundColor(Ink.primary)
 
               Text(
-                "While Wispr Flow, superwhisper, or macOS Dictation is using the microphone, Omi stops listening so dictations don't become conversations. Calls are never muted."
+                "While Wispr Flow, superwhisper, or macOS Dictation is using the microphone, 小蜗 stops listening so dictations don't become conversations. Calls are never muted."
               )
               .scaledFont(size: OmiType.body)
               .foregroundColor(Ink.secondary)
@@ -625,7 +625,7 @@ private struct VoiceAssistantLanguagesCard: View {
             .foregroundColor(Ink.primary)
 
           Text(
-            "Languages you speak to Omi over push-to-talk — the first is your primary. Omi identifies which one you're speaking each turn."
+            "Languages you speak to 小蜗 over push-to-talk — the first is your primary. 小蜗 identifies which one you're speaking each turn."
           )
           .scaledFont(size: OmiType.body)
           .foregroundColor(Ink.secondary)
@@ -710,7 +710,7 @@ struct CloudTranscriptionLanguageHint: View {
         .scaledFont(size: OmiType.caption)
         .foregroundColor(Ink.secondary)
 
-      Text("This language isn't available on-device, so Omi transcribes meetings in the cloud.")
+      Text("This language isn't available on-device, so 小蜗 transcribes meetings in the cloud.")
         .scaledFont(size: OmiType.caption)
         .foregroundColor(Ink.secondary)
     }

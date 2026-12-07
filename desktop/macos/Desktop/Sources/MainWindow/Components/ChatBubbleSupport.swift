@@ -220,7 +220,7 @@ enum ChatAssistantAnswerText {
 /// The unaware-client projection of a turn's structured blocks.
 ///
 /// A turn that answers with cards writes no prose, so the runtime synthesizes
-/// one line per block — "Goal - Make Omi Great Again", the bare word "Task"
+/// one line per block — "Goal - Make 小蜗 Great Again", the bare word "Task"
 /// once per task card — and puts it on the message's ordinary text field. That
 /// is the degradation contract for clients that cannot draw the cards
 /// (`agent/src/runtime/content-block-fallback.ts`). A client that *does* draw
@@ -352,14 +352,14 @@ enum ChatMessageTimestampFormat {
 /// re-derived by whichever modifier happens to be reading `sender`.
 ///
 /// Three cases because the surface has three jobs: words you typed, an answer to
-/// them, and something omi said with nothing in front of it. The first two are a
+/// them, and something 小蜗 said with nothing in front of it. The first two are a
 /// conversation. The third has to account for its own presence.
 enum ChatRowPresentation: Equatable {
   /// Your own words — a filled capsule on the trailing edge.
   case userTurn
-  /// omi answering you. Deliberately unfilled; see `chatMessageBlock(filled:)`.
+  /// 小蜗 answering you. Deliberately unfilled; see `chatMessageBlock(filled:)`.
   case assistantReply
-  /// omi speaking first. Journaled under
+  /// 小蜗 speaking first. Journaled under
   /// `ChatContinuityInvariants.proactiveNotificationContinuityKeyPrefix` (INV-6).
   case proactivePush
 
@@ -506,7 +506,7 @@ struct ProactiveNotificationBadge: Equatable {
     case .integration:
       (label, systemImage) = ("Integration", "sparkles.rectangle.stack")
     case .functional, .proactivityV2:
-      (label, systemImage) = ("Omi", "bell")
+      (label, systemImage) = ("小蜗", "bell")
     case .general:
       // Decode-only: rows journaled before proactive kinds were part of the
       // continuity key. No producer can reach it (`showNotification` requires a
@@ -515,7 +515,7 @@ struct ProactiveNotificationBadge: Equatable {
     case .trial, .onboarding:
       // Never journaled, so never rendered as a transcript row. Kept exhaustive
       // so a future decision to journal them has to state its badge here.
-      (label, systemImage) = ("Omi", "bell")
+      (label, systemImage) = ("小蜗", "bell")
     case .dailyRecap:
       // Never journaled either — the recap's transcript presence is the
       // dedicated `ChatDailyRecapRow` day boundary, not a bell card. Kept
@@ -639,7 +639,7 @@ enum ChatBubbleIdentity {
   }
 }
 
-/// A task Omi proposed while listening, rendered in chat as a card the reader can
+/// A task 小蜗 proposed while listening, rendered in chat as a card the reader can
 /// act on. INVARIANT I1: the proposal is a pending Candidate — it is not in the
 /// task list, and "Add to Tasks" is the gesture that puts it there. This replaces
 /// the old "✓ Saved to Tasks" receipt, which announced a write the user never asked

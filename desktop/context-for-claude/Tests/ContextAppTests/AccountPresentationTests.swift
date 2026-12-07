@@ -39,7 +39,7 @@ final class AccountPresentationTests: XCTestCase {
     /// This is the whole bug. The popover carried `Sign out` and offered nothing to undo it, and
     /// there is nowhere else in the product to recover: onboarding does not run a second time, the
     /// app is `LSUIElement` so there is no Dock icon and no window menu, and there is no account
-    /// pane. A user who signed out had no route back to an Omi account at all, and everything that
+    /// pane. A user who signed out had no route back to a 小蜗 account at all, and everything that
     /// needs one — the uploaders, cloud transcription, the MCP credential — stayed dark forever.
     ///
     /// Asserted over every combination of the two flags that are *not* about signing in, so the way
@@ -113,7 +113,7 @@ final class AccountPresentationTests: XCTestCase {
 
         // A session restored from the Keychain carries no email claim until the first refresh, and
         // "Syncing to " with nothing after it is the shape of a bug.
-        XCTAssertEqual(line(signedIn: true).summary, "Syncing to your Omi account")
+        XCTAssertEqual(line(signedIn: true).summary, "Syncing to your 小蜗 account")
 
         // A stale disclosure cannot outlive a sign-in either.
         XCTAssertFalse(line(signedIn: true, offeringProviders: true).showsProviders)
@@ -137,10 +137,10 @@ final class AccountPresentationTests: XCTestCase {
     /// Showing the backlog instead would report the symptom and hide the cause.
     func testAFailedSignInDisplacesTheBacklogNote() {
         let failed = line(
-            signInError: "Omi rejected the sign-in.",
+            signInError: "小蜗 rejected the sign-in.",
             uploadNote: "3 conversations waiting to upload")
 
-        XCTAssertEqual(failed.note, "Omi rejected the sign-in.")
+        XCTAssertEqual(failed.note, "小蜗 rejected the sign-in.")
         XCTAssertTrue(failed.noteIsError)
 
         // With no failure to report, the backlog gets the line back.
@@ -161,7 +161,7 @@ final class AccountPresentationTests: XCTestCase {
     ///
     /// `OmiAuth.signOut()` calls `MCPKeyProvisioner.shared.removeKey()`. `/v1/mcp/*` is the one
     /// endpoint family a Firebase session token cannot open, so without that key Claude loses the
-    /// account half of this product outright — months of Omi history — while the local capture on
+    /// account half of this product outright — months of 小蜗 history — while the local capture on
     /// this Mac keeps working and keeps answering. Two halves failing separately, one of them
     /// silently, is precisely the state a user cannot diagnose from outside; the popover's summary
     /// only ever said uploads had stopped, which is the smaller and less surprising half.
@@ -184,7 +184,7 @@ final class AccountPresentationTests: XCTestCase {
     /// Something actually wrong still outranks the standing explanation. One small line, and a live
     /// failure or a stuck backlog is the more urgent thing to put in it.
     func testALiveProblemDisplacesTheCostLine() {
-        XCTAssertEqual(line(signInError: "Omi rejected the sign-in.").note, "Omi rejected the sign-in.")
+        XCTAssertEqual(line(signInError: "小蜗 rejected the sign-in.").note, "小蜗 rejected the sign-in.")
         XCTAssertEqual(
             line(uploadNote: "3 conversations waiting to upload").note,
             "3 conversations waiting to upload")

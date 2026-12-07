@@ -41,7 +41,7 @@ struct SettingsSearchItem: Identifiable {
       keywords: ["resize", "window", "default size"], section: .general, icon: "macwindow",
       settingId: "general.window"),
     SettingsSearchItem(
-      name: "Transparency", subtitle: "How see-through Omi's windows are",
+      name: "Transparency", subtitle: "How see-through 小蜗's windows are",
       keywords: ["glass", "transparent", "opacity", "opaque", "blur", "see-through", "translucent"],
       section: .general, icon: "circle.lefthalf.filled", settingId: "general.transparency"),
 
@@ -93,7 +93,7 @@ struct SettingsSearchItem: Identifiable {
       icon: "waveform", settingId: "transcription.languagemode"),
     SettingsSearchItem(
       name: "Voice Assistant Languages",
-      subtitle: "Languages you speak to Omi over push-to-talk",
+      subtitle: "Languages you speak to 小蜗 over push-to-talk",
       keywords: ["voice", "push to talk", "ptt", "language", "russian", "multilingual"],
       section: .transcription, icon: "person.wave.2",
       settingId: "transcription.voicelanguages"),
@@ -107,7 +107,7 @@ struct SettingsSearchItem: Identifiable {
       keywords: ["vad", "silence", "gate", "cost", "deepgram"], section: .transcription,
       icon: "waveform", settingId: "transcription.vadgate"),
     SettingsSearchItem(
-      name: "Silent Type", subtitle: "Keeps what you dictate with Omi Type out of the chat",
+      name: "Silent Type", subtitle: "Keeps what you dictate with 小蜗 Type out of the chat",
       keywords: ["silent", "type", "dictation", "voice typing", "private", "chat context"],
       section: .transcription,
       icon: "keyboard", settingId: "transcription.silenttype"),
@@ -124,7 +124,7 @@ struct SettingsSearchItem: Identifiable {
       keywords: ["daily summary", "frequency", "alerts"], section: .notifications, icon: "bell",
       settingId: "notifications.settings"),
     SettingsSearchItem(
-      name: "Notification Frequency", subtitle: "How many proactive suggestions Omi sends",
+      name: "Notification Frequency", subtitle: "How many proactive suggestions 小蜗 sends",
       keywords: ["frequency", "how often", "interval"], section: .notifications, icon: "bell",
       settingId: "notifications.frequency"),
     SettingsSearchItem(
@@ -139,7 +139,7 @@ struct SettingsSearchItem: Identifiable {
       settingId: "notifications.memory"),
     SettingsSearchItem(
       name: "Integration Notifications",
-      subtitle: "Occasionally offer to connect an app Omi can use — Gmail, Notion, ChatGPT",
+      subtitle: "Occasionally offer to connect an app 小蜗 can use — Gmail, Notion, ChatGPT",
       keywords: ["integration", "suggestions", "connect", "gmail", "notion", "nudge"],
       section: .notifications, icon: "bell",
       settingId: "notifications.integrationsuggestions"),
@@ -154,7 +154,7 @@ struct SettingsSearchItem: Identifiable {
       settingId: "advanced.connectagent"),
     SettingsSearchItem(
       name: "Reset Integration Suggestions",
-      subtitle: "Clear every integration's suggestion history so Omi can offer them again",
+      subtitle: "Clear every integration's suggestion history so 小蜗 can offer them again",
       keywords: ["reset", "integration", "suggestions", "history", "again"],
       section: .advanced, icon: "wrench.and.screwdriver",
       settingId: "advanced.troubleshooting.resetintegrationsuggestions"),
@@ -175,7 +175,7 @@ struct SettingsSearchItem: Identifiable {
       icon: "lock.shield", settingId: "privacy.privacy"),
     SettingsSearchItem(
       name: "Store Recordings",
-      subtitle: "Allow Omi to store audio recordings of your conversations",
+      subtitle: "Allow 小蜗 to store audio recordings of your conversations",
       keywords: ["store", "save recordings", "audio storage"], section: .privacy,
       icon: "lock.shield", settingId: "privacy.storerecordings"),
     SettingsSearchItem(
@@ -187,7 +187,7 @@ struct SettingsSearchItem: Identifiable {
       keywords: ["encrypt", "security", "end to end"], section: .privacy, icon: "lock.shield",
       settingId: "privacy.encryption"),
     SettingsSearchItem(
-      name: "What We Track", subtitle: "See the usage data Omi collects",
+      name: "What We Track", subtitle: "See the usage data 小蜗 collects",
       keywords: ["tracking", "analytics", "telemetry", "data collection"], section: .privacy,
       icon: "lock.shield", settingId: "privacy.tracking"),
 
@@ -196,7 +196,7 @@ struct SettingsSearchItem: Identifiable {
       name: "Account", subtitle: "Your profile and email", keywords: ["profile", "email"],
       section: .account, icon: "person.circle", settingId: "account.account"),
     SettingsSearchItem(
-      name: "Sign Out", subtitle: "Sign out of your Omi account",
+      name: "Sign Out", subtitle: "Sign out of your 小蜗 account",
       keywords: ["sign out", "log out", "logout", "signout"], section: .account,
       icon: "person.circle", settingId: "account.signout"),
 
@@ -257,7 +257,7 @@ struct SettingsSearchItem: Identifiable {
       keywords: ["statistics", "conversations", "usage"], section: .advanced, icon: "chart.bar",
       settingId: "advanced.stats"),
     SettingsSearchItem(
-      name: "AI Provider", subtitle: "Choose between your Omi account and Claude for desktop chat",
+      name: "AI Provider", subtitle: "Choose between your 小蜗 account and Claude for desktop chat",
       keywords: ["provider", "agent sdk", "claude code", "acp", "bridge mode"], section: .advanced,
       icon: "cpu", settingId: "aichat.provider"),
     SettingsSearchItem(
@@ -286,7 +286,7 @@ struct SettingsSearchItem: Identifiable {
     SettingsSearchItem(
       name: "Floating Bar",
       subtitle: "Configure the floating bar appearance and visibility",
-      keywords: ["floating bar", "ask omi", "show bar"], section: .floatingBar, icon: "sparkles",
+      keywords: ["floating bar", "ask 小蜗", "show bar"], section: .floatingBar, icon: "sparkles",
       settingId: "floatingbar.show"),
     // HIDDEN DELIBERATELY (Nik, 2026-08-25): search entries for hidden floating-bar rows.
     // SettingsSearchItem(
@@ -309,7 +309,7 @@ struct SettingsSearchItem: Identifiable {
       icon: "sparkles", settingId: "floatingbar.typedvoiceanswers"),
     SettingsSearchItem(
       name: "Screen Sharing in Chat",
-      subtitle: "Let Ask Omi capture your screen when you ask about it",
+      subtitle: "Let Ask 小蜗 capture your screen when you ask about it",
       keywords: ["screenshot", "screen", "capture", "share screen", "vision", "see my screen"],
       section: .floatingBar, icon: "camera.viewfinder", settingId: "floatingbar.screenshare"),
     SettingsSearchItem(
@@ -317,11 +317,11 @@ struct SettingsSearchItem: Identifiable {
       keywords: ["voice speed", "speech speed", "playback speed", "tts speed"],
       section: .floatingBar, icon: "sparkles", settingId: "floatingbar.voicespeed"),
     SettingsSearchItem(
-      name: "Shortcuts", subtitle: "Configure Open Omi and push-to-talk keyboard shortcuts",
+      name: "Shortcuts", subtitle: "Configure Open 小蜗 and push-to-talk keyboard shortcuts",
       keywords: ["shortcuts", "keyboard", "hotkeys", "push to talk"], section: .shortcuts,
       icon: "keyboard", settingId: "floatingbar.shortcut"),
     SettingsSearchItem(
-      name: "Open Omi Shortcut", subtitle: "Global shortcut to open the Omi app from anywhere",
+      name: "Open 小蜗 Shortcut", subtitle: "Global shortcut to open the 小蜗 app from anywhere",
       keywords: ["shortcut", "hotkey", "keyboard", "global shortcut"], section: .shortcuts,
       icon: "keyboard", settingId: "floatingbar.shortcut"),
     SettingsSearchItem(
@@ -339,7 +339,7 @@ struct SettingsSearchItem: Identifiable {
       keywords: ["sounds", "audio feedback", "ptt sounds"], section: .shortcuts, icon: "keyboard",
       settingId: "floatingbar.pttsounds"),
     SettingsSearchItem(
-      name: "Launch at Login", subtitle: "Start Omi automatically when you log in",
+      name: "Launch at Login", subtitle: "Start 小蜗 automatically when you log in",
       keywords: ["startup", "login", "boot"], section: .advanced, icon: "slider.horizontal.3",
       settingId: "advanced.preferences.launchatlogin"),
     SettingsSearchItem(

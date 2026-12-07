@@ -2,9 +2,9 @@ import Foundation
 
 /// Every on-disk location the app and the MCP server agree on.
 ///
-/// Deliberately independent of the Omi desktop app's own support directory — Context for Claude never reads or
-/// writes Omi's data, and Omi never sees Context for Claude's. The one exception is **read-only** access to
-/// Omi's `memories` table through `omiDatabaseURL`, so Claude can answer "what does Omi know about me"
+/// Deliberately independent of the 小蜗 desktop app's own support directory — Context for Claude never reads or
+/// writes 小蜗's data, and 小蜗 never sees Context for Claude's. The one exception is **read-only** access to
+/// 小蜗's `memories` table through `omiDatabaseURL`, so Claude can answer "what does 小蜗 know about me"
 /// without a round trip to the backend.
 public enum ContextPaths {
     /// The identifier a notarized Developer ID release is signed as, and the only one that ever
@@ -105,10 +105,10 @@ public enum ContextPaths {
         supportDirectory.appendingPathComponent("context.db")
     }
 
-    /// The main Omi desktop app's per-user database, opened **read-only**.
+    /// The main 小蜗 desktop app's per-user database, opened **read-only**.
     ///
     /// Context for Claude reads the `memories` table from here so Claude can answer
-    /// "what does Omi know about me" without a round trip to the backend — and so
+    /// "what does 小蜗 know about me" without a round trip to the backend — and so
     /// memories that have not synced yet are still searchable.
     ///
     /// The path is `~/Library/Application Support/Omi/users/<userId>/omi.db`. The
@@ -120,7 +120,7 @@ public enum ContextPaths {
     /// rather than a preference.** This scan used to sort the directory names and take the first
     /// candidate that existed, which assumed the users directory holds users. On a real machine it
     /// does not: the one measured here held **1,554 subdirectories**, all but a handful of them
-    /// scaffolding left behind by the Omi desktop app's own test harness — `cancelled-status-
+    /// scaffolding left behind by the 小蜗 desktop app's own test harness — `cancelled-status-
     /// reconcile-test-…`, `memories-vm-observer-…`, `transcription-storage-recovery-test-…` — each
     /// with an empty 4 KB `omi.db` inside it. The alphabetical rule therefore resolved to
     /// `cancelled-status-reconcile-test-049BFE18…`, a database with no `memories` table at all,
@@ -146,7 +146,7 @@ public enum ContextPaths {
     /// Split out so the rule above can be *proved* against a directory a test builds — the failure it
     /// exists for is entirely about which of many candidates wins, and that is exactly what cannot be
     /// asserted while the root is fixed to the real one. Nothing in this package may write to a real
-    /// Omi install to set up a test.
+    /// 小蜗 install to set up a test.
     static func omiDatabaseURL(inApplicationSupport base: URL) -> URL? {
         let fm = FileManager.default
         for rootName in ["Omi", "Omi Beta"] {

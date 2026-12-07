@@ -202,8 +202,8 @@ export function HubAskBar(props: {
             // the keystroke the user meant for the IME.
             if (e.key === 'Enter' && !e.nativeEvent.isComposing) onSubmit()
           }}
-          placeholder={t('Ask omi anything', '随便问小蜗…')}
-          aria-label={t('Ask omi anything', '随便问小蜗…')}
+          placeholder={t('Ask 小蜗 anything', '随便问小蜗…')}
+          aria-label={t('Ask 小蜗 anything', '随便问小蜗…')}
           className="mr-3 min-w-0 flex-1 border-0 bg-transparent text-[15px] text-home-ink placeholder:text-home-muted focus:outline-none focus:ring-0"
         />
 
@@ -221,7 +221,7 @@ export function HubAskBar(props: {
           <div
             role="status"
             aria-busy="true"
-            aria-label={t('Omi is replying', '小蜗正在回复')}
+            aria-label={t('小蜗 is replying', '小蜗正在回复')}
             className="flex h-[34px] w-[34px] shrink-0 items-center justify-center"
           >
             <Loader2 className="h-4 w-4 animate-spin text-home-muted" strokeWidth={2.5} />

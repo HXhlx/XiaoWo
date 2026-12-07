@@ -124,7 +124,7 @@ if (typeof window !== 'undefined') {
 }
 
 function makeClient(baseURL: string): AxiosInstance {
-  // 12s is enough for normal Omi responses and short enough that a stuck
+  // 12s is enough for normal 小蜗 responses and short enough that a stuck
   // request doesn't lock the UI in a perpetual loading state.
   const client = axios.create({ baseURL, timeout: 12_000 })
 
@@ -142,7 +142,7 @@ function makeClient(baseURL: string): AxiosInstance {
       config.headers.Authorization = `Bearer ${token}`
     }
     // BYOK: when the user has a full key set, attach X-BYOK-* (all-or-none) so
-    // Omi-managed lanes run on their own provider keys. No-op when inactive.
+    // 小蜗-managed lanes run on their own provider keys. No-op when inactive.
     const byokHeaders = withByokHeadersIfActive<Record<string, string>>({})
     for (const [name, value] of Object.entries(byokHeaders)) {
       config.headers[name] = value

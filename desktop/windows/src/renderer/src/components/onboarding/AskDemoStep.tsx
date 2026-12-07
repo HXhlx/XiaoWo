@@ -15,7 +15,7 @@ type AskDemoStepProps = {
 
 /**
  * Onboarding demo step: the user is invited to type "Which computer should I
- * buy?" in the floating bar; Omi's "answer" — a Mac comparison image — is shown
+ * buy?" in the floating bar; 小蜗's "answer" — a Mac comparison image — is shown
  * as the payoff. The image renders unconditionally (with a mount fade-in) so it
  * can never be held hostage to the floating-bar event firing; Continue is always
  * available so the step can't dead-end.
@@ -65,7 +65,7 @@ export function AskDemoStep({
       <div className="mt-4 flex min-h-[260px] w-full items-center justify-center">
         <img
           src={macsImg}
-          alt={t("Omi's answer: a comparison of Mac models", '小蜗的回答：Mac 机型对比')}
+          alt={t("小蜗's answer: a comparison of Mac models", '小蜗的回答：Mac 机型对比')}
           onError={(e) => console.error('[AskDemoStep] macs.png failed to load', e)}
           className={
             'w-full rounded-2xl shadow-2xl ring-1 ring-white/10 transition-all duration-500 ease-out ' +
@@ -77,9 +77,7 @@ export function AskDemoStep({
       {/* How to actually summon the bar this step asks the user to type into. */}
       <div className="mt-2 flex w-full max-w-[420px] flex-col items-center gap-3">
         <div className="flex items-center gap-2">
-          <span className="mr-1 text-sm font-medium text-white/50">
-            {t('First press', '先按')}
-          </span>
+          <span className="mr-1 text-sm font-medium text-white/50">{t('First press', '先按')}</span>
           {hotkeyTokens.map((token, i) => (
             <kbd
               key={`${token}-${i}`}

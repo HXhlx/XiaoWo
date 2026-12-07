@@ -69,7 +69,7 @@ final class SBOnboardingCloudContextStateTests: XCTestCase {
     for connectorID in ["chatgpt", "claude"] {
       let connector = ImportConnector.all.first(where: { $0.id == connectorID })
       XCTAssertEqual(connector?.subtitle, "Memory import")
-      XCTAssertEqual(connector?.description, "Paste a memory export into Omi.")
+      XCTAssertEqual(connector?.description, "Paste a memory export into 小蜗.")
     }
   }
 

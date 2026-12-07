@@ -6,7 +6,7 @@ enum NotchMoment {
   static let endAssistantId = "notch_end"
 }
 
-/// Drives the Second Brain notch "moments" — live receipts as Omi writes things
+/// Drives the Second Brain notch "moments" — live receipts as 小蜗 writes things
 /// down, and the conversation-end "N follow-ups ready" card — off REAL app state
 /// (transcription lifecycle + TasksStore), routed through the existing hardened
 /// notification path. It never touches the notch geometry or the voice/PTT code.
@@ -105,7 +105,7 @@ final class NotchMomentsCoordinator {
   /// The proposal worth surfacing: one not announced before AND created within
   /// the freshness window. The window is what keeps a store load or
   /// cross-device sync (new ids, stale `createdAt`) from announcing an old
-  /// suggestion mid-conversation as if Omi had just proposed it.
+  /// suggestion mid-conversation as if 小蜗 had just proposed it.
   nonisolated static func suggestedMomentCandidate(
     candidates: [SuggestedCandidate],
     knownIDs: Set<String>,
@@ -124,7 +124,7 @@ final class NotchMomentsCoordinator {
       .max(by: { $0.1 < $1.1 })?.0
   }
 
-  /// Surface a task Omi proposed while listening. INVARIANT I1: this is a
+  /// Surface a task 小蜗 proposed while listening. INVARIANT I1: this is a
   /// proposal, not a save. The card and its chat row both carry "Add to Tasks";
   /// nothing enters the task list until the user presses it. This replaces the
   /// old "✓ Saved to Tasks" receipt, which acknowledged a write the user never
@@ -162,12 +162,12 @@ final class NotchMomentsCoordinator {
 
   /// Posts through `NotificationService` rather than straight to the bar.
   ///
-  /// These moments are proactive — Omi deciding to surface something off transcription
+  /// These moments are proactive — 小蜗 deciding to surface something off transcription
   /// and task state, with no user request behind them. Calling
   /// `FloatingControlBarManager.showNotification` directly skipped every gate that lives
   /// in `sendNotification`: the master toggle, the frequency throttle, the snooze, and the
   /// presence check. A user who silenced notifications, or who was presenting, still
-  /// received "Omi wrote this down" receipts.
+  /// received "小蜗 wrote this down" receipts.
   ///
   /// `respectFrequency` is left at its default of `true` because that is exactly what
   /// these are: proactive cards, subject to every control the user has.

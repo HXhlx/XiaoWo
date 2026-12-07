@@ -10,8 +10,8 @@ final class PermissionsPagePresentationTests: XCTestCase {
     XCTAssertEqual(PermissionsPageChrome.headerTitle, "Permissions")
     XCTAssertEqual(
       PermissionsPageChrome.allGrantedMessage,
-      "All permissions granted! Omi is ready to use.")
-    XCTAssertTrue(PermissionsPageChrome.allGrantedMessage.contains("Omi"))
+      "All permissions granted! 小蜗 is ready to use.")
+    XCTAssertTrue(PermissionsPageChrome.allGrantedMessage.contains("小蜗"))
     XCTAssertFalse(PermissionsPageChrome.allGrantedMessage.contains("omi "))
   }
 

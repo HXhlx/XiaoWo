@@ -895,7 +895,7 @@ test("classifyFileWrite: blocks /System, /Library, /usr, /etc, /bin, /sbin", () 
   assert.ok(classifyFileWrite("/sbin/mount"));
 });
 
-test("classifyFileWrite: allows Omi-owned Library subpaths", () => {
+test("classifyFileWrite: allows 小蜗-owned Library subpaths", () => {
   assert.equal(
     classifyFileWrite("/Library/Application Support/com.omi.desktop/state"),
     null
@@ -1041,7 +1041,7 @@ test("summarizeInput: read path preserved", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Omi tool relay — pipe connection, timeout, disconnect
+// 小蜗 tool relay — pipe connection, timeout, disconnect
 // ---------------------------------------------------------------------------
 
 /** Helper: create a Unix socket server on a temp path. */
@@ -1714,7 +1714,7 @@ test("skill catalog: project skills override globals and search returns compact 
 test("callSwiftTool: returns error when not connected", async () => {
   __resetOmiPipeForTest();
   const result = await __callSwiftToolForTest("execute_sql", { query: "SELECT 1" });
-  assert.equal(result, "Error: not connected to Omi bridge");
+  assert.equal(result, "Error: not connected to 小蜗 bridge");
 });
 
 test("callSwiftTool: rechecks abort after async capability lookup before writing to Swift", async () => {
@@ -1749,7 +1749,7 @@ test("callSwiftTool: requires a kernel-issued capability before emitting tool_us
 
     await __connectOmiPipeForTest(sockPath);
     const result = await __callSwiftToolForTest("execute_sql", { query: "SELECT 1" });
-    assert.equal(result, "Error: missing active Omi run capability for tool relay");
+    assert.equal(result, "Error: missing active 小蜗 run capability for tool relay");
     assert.equal(__omiPendingCallsForTest.size, 0);
     assert.equal(sawToolUse, false, "missing capabilities must not emit tool_use to Swift");
   } finally {
@@ -1921,7 +1921,7 @@ test("callSwiftTool: disconnect resolves pending calls with error", async () => 
 
     // Start a call that will be pending when the socket closes
     const result = await __callSwiftToolForTest("execute_sql", { query: "SELECT 1" });
-    assert.equal(result, "Error: Omi bridge disconnected");
+    assert.equal(result, "Error: 小蜗 bridge disconnected");
     assert.equal(__omiPendingCallsForTest.size, 0, "pending calls should be cleared");
   } finally {
     __resetOmiPipeForTest();
@@ -2791,7 +2791,7 @@ test("bare managed 401 refreshes once, preserves replay bytes and reports typed 
   assert.deepEqual(reports, [{ type: "omi_provider_status", status: 401, failureCode: "authentication" }]);
 });
 
-test("BYOK and third-party 401s never become Omi session failures", async () => {
+test("BYOK and third-party 401s never become 小蜗 session failures", async () => {
   const forces: boolean[] = [];
   const reports: ProviderStatus[] = [];
   const modelFetch = credentialedModelFetch({
@@ -2988,7 +2988,7 @@ test("withOmiProviderHeadersFetch attaches per-turn requestId across multi-round
   });
   await wrappedFetch("http://127.0.0.1:9999/v2/chat/completions", { method: "POST", body: '{"round":1}' });
 
-  // Third-party requests never receive Omi relay headers.
+  // Third-party requests never receive 小蜗 relay headers.
   await wrappedFetch("http://127.0.0.1:9998/v2/chat/completions", { method: "POST", body: "{}" });
 
   assert.deepEqual(seenCapabilities, ["cap_turn_1", "cap_turn_1", "cap_turn_2"]);

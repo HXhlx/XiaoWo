@@ -140,7 +140,7 @@ describe('record shortcut', () => {
 
   // Regression: a chord the user turned OFF must never be claimed at launch — not
   // even claimed-then-released. Someone who disabled Record to free Ctrl+Space for
-  // the IME would otherwise have Omi grab it for an instant on every boot.
+  // the IME would otherwise have 小蜗 grab it for an instant on every boot.
   it('claim:false attaches the handler without ever registering the chord', () => {
     const fired: number[] = []
     const state = registerRecordShortcut('Ctrl+Space', () => fired.push(1), { claim: false })

@@ -3,7 +3,7 @@
 
 This harness is safe by default: offline validation only reads JSONL, and live
 mode only talks to a caller-supplied non-production automation bridge URL. It
-does not launch, restart, kill, or discover any Omi app bundle.
+does not launch, restart, kill, or discover any 小蜗 app bundle.
 """
 
 from __future__ import annotations

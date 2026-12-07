@@ -146,8 +146,8 @@ extension FloatingControlBarManager {
   /// The director's copy contract (5a076e10b3) makes the title AND the message both
   /// name the same specific referent — measured as the only shape that keeps each
   /// field useful on its own surface. Journaled together into one chat row, that
-  /// contract reads as saying everything twice ("Latest Omi desktop app download
-  /// link" / "The latest Omi desktop app download link is …"), so the headline is
+  /// contract reads as saying everything twice ("Latest 小蜗 desktop app download
+  /// link" / "The latest 小蜗 desktop app download link is …"), so the headline is
   /// kept only when it adds words the body does not already carry.
   ///
   /// A second, later redundancy: several producers used the Settings category as
@@ -188,7 +188,7 @@ extension FloatingControlBarManager {
   /// compared case-insensitively with punctuation (smart quotes, dashes, commas)
   /// stripped — so a body that quotes, inflects, or reorders the title still counts
   /// as restating it. Function words are ignored on both sides: live beta rows
-  /// ("Latest Omi desktop link for David at scalingforever.com" over a body that
+  /// ("Latest 小蜗 desktop link for David at scalingforever.com" over a body that
   /// says the same thing with "to" instead of "for"/"at") kept their redundant
   /// headline because a preposition was the title's only "novel" token. A title
   /// contributing even one new CONTENT token keeps its own line.

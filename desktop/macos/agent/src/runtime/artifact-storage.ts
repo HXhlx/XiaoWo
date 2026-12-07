@@ -168,9 +168,9 @@ export class OmiArtifactStorage {
    * adapter path. Recover that narrow, user-visible case without treating every
    * pathname mentioned in model text as an artifact.
    *
-   * Absolute paths are eligible under a temporary directory or Omi's managed
+   * Absolute paths are eligible under a temporary directory or 小蜗's managed
    * artifact root. The latter covers nested agents that report a file from
-   * their assigned Omi workspace rather than emitting the structured event.
+   * their assigned 小蜗 workspace rather than emitting the structured event.
    * Desktop uses its own stricter delivery grammar ("I built file.html on your
    * Desktop" or "file.html was built on the Desktop"), which resolves only a
    * simple filename beneath the signed-in user's Desktop.

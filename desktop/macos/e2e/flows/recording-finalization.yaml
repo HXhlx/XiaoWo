@@ -55,7 +55,7 @@ steps:
 
   - id: S2
     name: Start a desktop recording
-    do: "Click the Start Recording button. Verify the app enters an active recording state with a Stop Recording action, timer, waveform, or recording indicator. Keep the recording active for at least 10 seconds and speak a short unique phrase such as 'Omi finalization test recording'."
+    do: "Click the Start Recording button. Verify the app enters an active recording state with a Stop Recording action, timer, waveform, or recording indicator. Keep the recording active for at least 10 seconds and speak a short unique phrase such as '小蜗 finalization test recording'."
     expect:
       interactive_count: { min: 1 }
 
@@ -83,7 +83,7 @@ steps:
     expect:
       interactive_count: { min: 2 }
       text_visible:
-        - Omi finalization test recording
+        - 小蜗 finalization test recording
 
   - id: S7
     name: Return without duplicate recovery

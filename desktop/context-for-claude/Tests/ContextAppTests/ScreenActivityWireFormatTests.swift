@@ -10,7 +10,7 @@ import XCTest
 /// `row["timestamp"]` into Firestore verbatim and then answers every range query by **string**
 /// comparison against `strftime('%Y-%m-%d %H:%M:%S.000')` boundaries
 /// (`backend/database/screen_activity.py`). A timestamp is therefore not "a time in some agreed
-/// encoding" — it is a sort key, and the only encoding that sorts correctly beside the rows the Omi
+/// encoding" — it is a sort key, and the only encoding that sorts correctly beside the rows the 小蜗
 /// desktop app writes is the one GRDB uses to persist a `Date`: `yyyy-MM-dd HH:mm:ss.SSS` in UTC.
 ///
 /// Asserted through `drain()` and the injected transport rather than against the formatter, because
@@ -42,8 +42,8 @@ final class ScreenActivityWireFormatTests: XCTestCase {
     /// A day filter builds `'YYYY-MM-DD 00:00:00.000'` and `'YYYY-MM-DD 23:59:59.999'` and compares
     /// with `>=` / `<=` — lexicographically. `'T'` is 0x54 and `' '` is 0x20, so an RFC-3339 stamp
     /// sorts above *every* string the backend can build for that day: it falls outside the upper
-    /// bound of its own date, and above every row the Omi desktop app wrote that day. That is the
-    /// live symptom this pins — 71 Omi rows from 04:57Z followed by all 64 of ours through 12:08Z,
+    /// bound of its own date, and above every row the 小蜗 desktop app wrote that day. That is the
+    /// live symptom this pins — 71 小蜗 rows from 04:57Z followed by all 64 of ours through 12:08Z,
     /// with the two devices never interleaving.
     @MainActor
     func testAnUploadedRowFallsInsideTheDayFilterTheBackendBuildsForIt() async throws {
@@ -62,7 +62,7 @@ final class ScreenActivityWireFormatTests: XCTestCase {
         let omiDesktopRowLaterThatDay = "2026-08-14 13:00:00.000"
         XCTAssertLessThan(
             row.timestamp, omiDesktopRowLaterThatDay,
-            "sorting beside the Omi desktop app's rows is the whole reason for this format")
+            "sorting beside the 小蜗 desktop app's rows is the whole reason for this format")
 
         // The shape the bug had, kept as the counter-example so this test says why it exists.
         XCTAssertGreaterThan(

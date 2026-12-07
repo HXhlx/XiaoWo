@@ -70,7 +70,7 @@ struct QueryShellHome: View {
   @State private var screenCount: Int?
   /// Recent Rewind frames the paperclip's menu offers as one-click image
   /// attachments ("paste past screenshots"). Metadata only — bytes load when
-  /// one is staged. `RewindFrameLoader` filters Omi and the user's excluded
+  /// one is staged. `RewindFrameLoader` filters 小蜗 and the user's excluded
   /// apps at read time, so those rows never appear here even when they persist
   /// in the store.
   @State private var recentScreenFrames: [RecentScreenFrameRow] = []
@@ -189,7 +189,7 @@ struct QueryShellHome: View {
     .onReceive(NotificationCenter.default.publisher(for: .openMainChatRequested)) { _ in
       takePendingDraftIfAny()
     }
-    // **Coming back to Omi puts the caret back in the field.** This surface's whole job is to be typed
+    // **Coming back to 小蜗 puts the caret back in the field.** This surface's whole job is to be typed
     // into, and re-activating the app is the one moment it is certain the person is here to type.
     // `onAppear` claims the caret exactly once — the page `switch` in `DesktopHomeView` only rebuilds
     // this view on a tab change — so anything that took the keyboard away in between (another app
@@ -316,7 +316,7 @@ struct QueryShellHome: View {
       references: chatProvider.pendingComposerReferences,
       onReferenceRemoved: { chatProvider.removeComposerReference(id: $0) }
     )
-    // Chat is the one page with two fields on it. Typing here means talking to Omi, so the composer
+    // Chat is the one page with two fields on it. Typing here means talking to 小蜗, so the composer
     // outranks the search bar above it; when the composer is unmounted (`.results`) the bar takes over.
     .straysTypingHere(priority: .primary) { claimCaret() }
     // The footer unit (quota banner + composer) is measured where it is
@@ -653,7 +653,7 @@ struct QueryShellHome: View {
   }
 
   /// A conversation citation must open the conversation it names. The agent
-  /// cites desktop and phone recordings as readily as Omi-device captures, but
+  /// cites desktop and phone recordings as readily as 小蜗-device captures, but
   /// the capture focus resolves through the archive's source-scoped fetch —
   /// navigating first used to strand a non-capture citation on the
   /// Conversations list with nothing opened. Fetch the unscoped record, then
@@ -711,7 +711,7 @@ struct QueryShellHome: View {
 
   // MARK: - The corpus
 
-  /// What the count line in the panel's corner is a fraction of: everything Omi is holding.
+  /// What the count line in the panel's corner is a fraction of: everything 小蜗 is holding.
   ///
   /// `nil` until the screen count comes back, so the line says it is still counting rather than
   /// confidently under-reporting by the size of the whole Rewind archive.

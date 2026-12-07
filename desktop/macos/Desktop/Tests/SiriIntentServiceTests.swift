@@ -46,7 +46,7 @@ final class SiriIntentServiceTests: XCTestCase {
     XCTAssertThrowsError(try SiriListeningState.requireActive(isTranscribing: true, isAwaitingMeeting: true)) {
       XCTAssertEqual($0 as? SiriFailure, .capturePaused)
     }
-    XCTAssertEqual(SiriFailure.capturePaused.message(for: "start_listening"), "Omi is paused. Open Omi to resume.")
+    XCTAssertEqual(SiriFailure.capturePaused.message(for: "start_listening"), "小蜗 is paused. Open 小蜗 to resume.")
   }
 
   func testRebuildPreparationFailurePreservesExistingIndex() async {
@@ -159,20 +159,20 @@ final class SiriIntentServiceTests: XCTestCase {
 
     func spokenMessage(for action: String) -> String {
       switch self {
-      case .auth: "Open Omi and sign in first."
+      case .auth: "Open 小蜗 and sign in first."
       case .network:
         action == "complete"
-          ? "I couldn't reach Omi, so the task wasn't changed."
-          : "I couldn't reach Omi, so nothing was saved."
+          ? "I couldn't reach 小蜗, so the task wasn't changed."
+          : "I couldn't reach 小蜗, so nothing was saved."
       case .quota:
         action == "complete"
-          ? "Your Omi limit has been reached, so the task wasn't changed."
-          : "Your Omi limit has been reached, so nothing was saved."
-      case .rateLimited: "Omi is receiving too many requests. Try again shortly."
+          ? "Your 小蜗 limit has been reached, so the task wasn't changed."
+          : "Your 小蜗 limit has been reached, so nothing was saved."
+      case .rateLimited: "小蜗 is receiving too many requests. Try again shortly."
       case .server:
         action == "complete"
-          ? "Omi couldn't change the task right now."
-          : "Omi couldn't save that right now."
+          ? "小蜗 couldn't change the task right now."
+          : "小蜗 couldn't save that right now."
       }
     }
   }
@@ -191,8 +191,8 @@ final class SiriIntentServiceTests: XCTestCase {
   }
 
   func testSiriQuestionCarrierIsRemovedWithoutRewritingItsWords() {
-    XCTAssertEqual(SiriIntentService.normalizedQuestion("  Ask Omi about what I did today  "), "what I did today")
-    XCTAssertEqual(SiriIntentService.normalizedQuestion("Ask Omi what did Sam promise?"), "what did Sam promise?")
+    XCTAssertEqual(SiriIntentService.normalizedQuestion("  Ask 小蜗 about what I did today  "), "what I did today")
+    XCTAssertEqual(SiriIntentService.normalizedQuestion("Ask 小蜗 what did Sam promise?"), "what did Sam promise?")
     XCTAssertEqual(SiriIntentService.normalizedQuestion("Ask about my tasks"), "my tasks")
     XCTAssertEqual(SiriIntentService.normalizedQuestion("Ask what I did today"), "what I did today")
     XCTAssertEqual(SiriIntentService.normalizedQuestion("What did I do today?"), "What did I do today?")
@@ -232,11 +232,11 @@ final class SiriIntentServiceTests: XCTestCase {
   }
 
   func testAskOmiFailureIsNeverSpokenAsAnAnswer() {
-    XCTAssertEqual(SiriFailure.auth.message(for: "ask"), "Open Omi and sign in first.")
+    XCTAssertEqual(SiriFailure.auth.message(for: "ask"), "Open 小蜗 and sign in first.")
     XCTAssertEqual(
       SiriFailure.network.message(for: "ask"),
-      "Omi couldn't finish the answer. Open Omi and ask in chat.")
-    XCTAssertEqual(SiriFailure.unsupported.message(for: "ask"), "What would you like to ask Omi?")
+      "小蜗 couldn't finish the answer. Open 小蜗 and ask in chat.")
+    XCTAssertEqual(SiriFailure.unsupported.message(for: "ask"), "What would you like to ask 小蜗?")
   }
 
   /// Ask runs under the weaker companion-device `.requiresAuthentication` policy,
@@ -254,12 +254,12 @@ final class SiriIntentServiceTests: XCTestCase {
 
   func testBackendFailuresHaveTypedSpokenOutcomes() {
     let cases: [(Error, SiriFailure, String)] = [
-      (APIError.unauthorized, .auth, "Open Omi and sign in first."),
-      (APIError.httpError(statusCode: 402), .quota, "Your Omi limit has been reached, so nothing was saved."),
-      (APIError.httpError(statusCode: 429), .rateLimited, "Omi is receiving too many requests. Try again shortly."),
-      (APIError.httpError(statusCode: 503), .server, "Omi couldn't save that right now."),
-      (APIError.invalidResponse, .server, "Omi couldn't save that right now."),
-      (URLError(.notConnectedToInternet), .network, "I couldn't reach Omi, so nothing was saved."),
+      (APIError.unauthorized, .auth, "Open 小蜗 and sign in first."),
+      (APIError.httpError(statusCode: 402), .quota, "Your 小蜗 limit has been reached, so nothing was saved."),
+      (APIError.httpError(statusCode: 429), .rateLimited, "小蜗 is receiving too many requests. Try again shortly."),
+      (APIError.httpError(statusCode: 503), .server, "小蜗 couldn't save that right now."),
+      (APIError.invalidResponse, .server, "小蜗 couldn't save that right now."),
+      (URLError(.notConnectedToInternet), .network, "I couldn't reach 小蜗, so nothing was saved."),
       (CancellationError(), .cancelled, "The action was cancelled."),
     ]
     for (error, expected, message) in cases {
@@ -267,7 +267,7 @@ final class SiriIntentServiceTests: XCTestCase {
       XCTAssertEqual(result, expected)
       XCTAssertEqual(result.message(for: "remember"), message)
     }
-    XCTAssertEqual(SiriFailure.network.message(for: "complete"), "I couldn't reach Omi, so the task wasn't changed.")
+    XCTAssertEqual(SiriFailure.network.message(for: "complete"), "I couldn't reach 小蜗, so the task wasn't changed.")
   }
 
   func testEmptyMemoryNeverAttemptsBackendWrite() async {
@@ -296,7 +296,7 @@ final class SiriIntentServiceTests: XCTestCase {
     } catch let error as SiriActionFailure {
       XCTAssertEqual(error.action, "remember")
       XCTAssertEqual(error.failure, .server)
-      XCTAssertEqual(error.errorDescription, "Omi couldn't save that right now.")
+      XCTAssertEqual(error.errorDescription, "小蜗 couldn't save that right now.")
     } catch {
       XCTFail("Unexpected failure: \(error)")
     }
@@ -314,7 +314,7 @@ final class SiriIntentServiceTests: XCTestCase {
       XCTFail("Failed write must not return an intent success")
     } catch let error as SiriActionFailure {
       XCTAssertEqual(error, SiriActionFailure(action: "remember", failure: .server))
-      XCTAssertEqual(error.errorDescription, "Omi couldn't save that right now.")
+      XCTAssertEqual(error.errorDescription, "小蜗 couldn't save that right now.")
     } catch {
       XCTFail("Unexpected failure: \(error)")
     }
@@ -573,11 +573,11 @@ final class SiriIntentServiceTests: XCTestCase {
   }
 
   func testListeningFailuresUseListeningDialogs() {
-    XCTAssertEqual(SiriFailure.server.message(for: "start_listening"), "Omi couldn't start listening right now.")
-    XCTAssertEqual(SiriFailure.server.message(for: "stop_listening"), "Omi couldn't stop listening right now.")
-    XCTAssertEqual(SiriFailure.recordingOff.message(for: "start_listening"), "Turn on audio recording in Omi first.")
-    XCTAssertEqual(SiriFailure.micDenied.message(for: "start_listening"), "Allow microphone access in Omi first.")
-    XCTAssertEqual(SiriFailure.nothingToStop.message(for: "stop_listening"), "Omi isn't listening right now.")
+    XCTAssertEqual(SiriFailure.server.message(for: "start_listening"), "小蜗 couldn't start listening right now.")
+    XCTAssertEqual(SiriFailure.server.message(for: "stop_listening"), "小蜗 couldn't stop listening right now.")
+    XCTAssertEqual(SiriFailure.recordingOff.message(for: "start_listening"), "Turn on audio recording in 小蜗 first.")
+    XCTAssertEqual(SiriFailure.micDenied.message(for: "start_listening"), "Allow microphone access in 小蜗 first.")
+    XCTAssertEqual(SiriFailure.nothingToStop.message(for: "stop_listening"), "小蜗 isn't listening right now.")
   }
 
   func testOwnerTransitionWipesOldIndexBeforeAdoptingNewOwner() async {
@@ -634,7 +634,7 @@ final class SiriIntentServiceTests: XCTestCase {
     } catch let error as SiriActionFailure {
       XCTAssertEqual(error.action, "complete")
       XCTAssertEqual(error.failure, .network)
-      XCTAssertEqual(error.errorDescription, "I couldn't reach Omi, so the task wasn't changed.")
+      XCTAssertEqual(error.errorDescription, "I couldn't reach 小蜗, so the task wasn't changed.")
     } catch {
       XCTFail("Unexpected failure: \(error)")
     }
@@ -651,7 +651,7 @@ final class SiriIntentServiceTests: XCTestCase {
     } catch let error as SiriActionFailure {
       XCTAssertEqual(error.action, "create")
       XCTAssertEqual(error.failure, .quota)
-      XCTAssertEqual(error.errorDescription, "Your Omi limit has been reached, so nothing was saved.")
+      XCTAssertEqual(error.errorDescription, "Your 小蜗 limit has been reached, so nothing was saved.")
     } catch {
       XCTFail("Unexpected failure: \(error)")
     }
@@ -706,7 +706,7 @@ final class SiriIntentServiceTests: XCTestCase {
       }) { try await intent.perform() }
       XCTFail("The folder must be rejected")
     } catch let error as SiriActionFailure {
-      XCTAssertEqual(error.errorDescription, "Omi can only save note text to Memories.")
+      XCTAssertEqual(error.errorDescription, "小蜗 can only save note text to Memories.")
     } catch { XCTFail("Unexpected error: \(error)") }
   }
 
@@ -729,7 +729,7 @@ final class SiriIntentServiceTests: XCTestCase {
         }) { try await intent.perform() }
         XCTFail("Unsupported task field must be rejected")
       } catch let error as SiriActionFailure {
-        XCTAssertEqual(error.errorDescription, "Omi can only create tasks with a title, due date, and the Omi list.")
+        XCTAssertEqual(error.errorDescription, "小蜗 can only create tasks with a title, due date, and the 小蜗 list.")
       } catch { XCTFail("Unexpected error: \(error)") }
     }
   }

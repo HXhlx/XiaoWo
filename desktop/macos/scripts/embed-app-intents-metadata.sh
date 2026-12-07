@@ -48,7 +48,7 @@ fi
 
 # Xcode's SwiftPM backend emits supplementary constant values only for sources
 # compiled with -Xswiftc -emit-const-values. Filter to this executable and arch:
-# dependency metadata must not be mistaken for Omi's own actions.
+# dependency metadata must not be mistaken for 小蜗's own actions.
 find "$build_root" -type f -name '*.swiftconstvalues' \
   -path "*/${configuration}/*/Objects-normal/${architecture}/*" \
   | { grep -E '/(Omi Computer|Omi_Computer)(-p)?\.build/Objects-normal/' || true; } \

@@ -27,8 +27,16 @@ import {
   type MeetingPatterns
 } from './patterns'
 import { listProcessNames } from './processSnapshot'
-import { readMicCaptureEntries, watchMicConsentStore, type MicConsentWatcher } from './micConsentStore'
-import { getForegroundExePath, getForegroundWindowTitle, subscribeForegroundChange } from '../usage/nativeForeground'
+import {
+  readMicCaptureEntries,
+  watchMicConsentStore,
+  type MicConsentWatcher
+} from './micConsentStore'
+import {
+  getForegroundExePath,
+  getForegroundWindowTitle,
+  subscribeForegroundChange
+} from '../usage/nativeForeground'
 import { showMeetingToast, hideMeetingToast, getCurrentMeetingToast } from '../insight/toastWindow'
 import { onCaptureEventInMain } from '../ipc/captureBridge'
 import { getAppSettings, setAppSettings } from '../appSettings'
@@ -135,7 +143,7 @@ function startCapture(): boolean {
   if (currentMeeting.capturing) return true
   const attemptId = nextCaptureAttemptSeq++
   // Only mark capturing once the command actually reached a live capture
-  // window — otherwise `capturing` would latch true (toast lying "Omi is
+  // window — otherwise `capturing` would latch true (toast lying "小蜗 is
   // capturing") with nothing recording when the capture window is absent.
   const sent = sendCaptureCommand({
     type: 'meeting-capture-start',
@@ -189,7 +197,8 @@ function stopCapture(): void {
 /** Hide the shared toast window ONLY if the meeting card currently on it belongs
  *  to this meeting — never clobber a proactive insight toast that replaced it. */
 function hideOwnMeetingToast(): void {
-  if (currentMeeting && getCurrentMeetingToast()?.meetingId === currentMeeting.id) hideMeetingToast()
+  if (currentMeeting && getCurrentMeetingToast()?.meetingId === currentMeeting.id)
+    hideMeetingToast()
 }
 
 /** Consume the one-time first-run flag (true exactly once). */
@@ -322,7 +331,7 @@ export function startMeetingMonitor(d: Deps): void {
       return
     }
     // Keep the toast honest: if the capture window reports an error, drop the
-    // "Omi is capturing" notice instead of lying.
+    // "小蜗 is capturing" notice instead of lying.
     if (ev.type !== 'meeting-capture-status') return
     if (process.env.OMI_E2E === '1') statusLog.push(`${ev.meetingId}:${ev.status}`)
     if (!currentMeeting || ev.meetingId !== currentMeeting.id) return

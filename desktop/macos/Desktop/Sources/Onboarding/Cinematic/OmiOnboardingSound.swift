@@ -618,7 +618,7 @@ final class OmiSoundController {
   /// Settings ▸ General "Interface Sounds" row once the app is past onboarding.
   ///
   /// It lives here rather than in `OmiUISoundService` so that it is the one mute: onboarding fires
-  /// cues straight through this controller, and a user who turned Omi's sounds off and then ran
+  /// cues straight through this controller, and a user who turned 小蜗's sounds off and then ran
   /// onboarding again would otherwise be told the switch had not been honoured. The bed keeps its
   /// own control above — it is content with a visible toggle of its own inside the cinematic, and a
   /// second switch silently overriding that one would make that toggle look broken.

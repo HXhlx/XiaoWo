@@ -1,7 +1,7 @@
 import Foundation
 import GRDB
 
-/// A memory read from the main Omi desktop app's local database.
+/// A memory read from the main 小蜗 desktop app's local database.
 ///
 /// Mirrors the subset of `MemoryRecord` columns that Context for Claude renders.
 /// `id` is the backend ID when synced, or `local_<rowid>` when the memory has
@@ -43,11 +43,11 @@ public struct LocalMemory: Sendable, Equatable {
     }
 }
 
-/// Read-only access to the main Omi desktop app's `memories` table.
+/// Read-only access to the main 小蜗 desktop app's `memories` table.
 ///
 /// Opens `omi.db` with a read-only WAL connection — the same safe pattern
 /// `ContextStore` uses for `context.db`. A reader never blocks the main app's
-/// writer, so a Claude query can run while Omi is capturing.
+/// writer, so a Claude query can run while 小蜗 is capturing.
 ///
 /// `@unchecked Sendable` is honest: the only stored state is GRDB's pool, which
 /// serializes its own connections.
@@ -78,7 +78,7 @@ public final class OmiMemoryStore: @unchecked Sendable {
     /// so an unbounded read is a read whose cost is the user's history.
     public static let maximumRows = 500
 
-    /// True when the main Omi app's database was found and opened.
+    /// True when the main 小蜗 app's database was found and opened.
     public var isAvailable: Bool { pool != nil }
 
     /// Searches memories by substring, matching the main app's `content LIKE` pattern.

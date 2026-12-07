@@ -227,7 +227,7 @@ final class ChatFirstTaskCardCompletionTests: XCTestCase {
   func testAReaderCompletionSurvivesARowThatReadsRetired() throws {
     let tombstoned = TaskActionItem(
       id: "card-task",
-      description: "Fix Omi tasks being too noisy",
+      description: "Fix 小蜗 tasks being too noisy",
       completed: true,
       createdAt: Date(),
       source: "manual"

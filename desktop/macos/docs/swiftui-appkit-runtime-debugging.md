@@ -32,7 +32,7 @@ future races harder to reason about.
 
 ## Trace facts, not theories
 
-Add temporary, non-production instrumentation through Omi's file logger. Do
+Add temporary, non-production instrumentation through 小蜗's file logger. Do
 not use `print`: named app launches do not reliably capture standard output.
 Obtain the exact log path from the running bundle with
 `./scripts/omi-ctl log-path`.

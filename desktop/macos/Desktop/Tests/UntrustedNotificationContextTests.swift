@@ -46,7 +46,7 @@ final class UntrustedNotificationContextTests: XCTestCase {
   }
 
   /// The old wording said "treat it as your immediately previous turn" with no qualification,
-  /// which hands quoted third-party text the standing of Omi's own output.
+  /// which hands quoted third-party text the standing of 小蜗's own output.
   func testWrapperDoesNotGrantTheContentTurnAuthority() {
     let block = typedBlock(body: "card")
     XCTAssertFalse(

@@ -12,23 +12,23 @@ enum VoicePlaybackEchoDecision: Equatable {
 /// Pure policy separating the assistant's own spoken output — heard back through the
 /// microphone — from what a person actually said.
 ///
-/// Omi speaks into a room Omi is also recording. Ambient capture returns the playback as a
+/// 小蜗 speaks into a room 小蜗 is also recording. Ambient capture returns the playback as a
 /// transcript segment attributed to the primary speaker; observed live,
-/// `Transcript [ADD] Speaker 0: It's 8 57 p.m. on Sunday...` was Omi, not a person. Four
+/// `Transcript [ADD] Speaker 0: It's 8 57 p.m. on Sunday...` was 小蜗, not a person. Four
 /// consumers then act on it as if the user had spoken: barge-in halts the very playback
 /// that produced it (three times in one six-turn session, which is why a long answer stops
 /// partway), the wake word can be commanded by an answer carrying the wake phrase, and the
 /// conversation record and memory extraction gain speech nobody said.
 ///
-/// Dropping the whole segment is not enough. While Omi is talking there is no pause to
+/// Dropping the whole segment is not enough. While 小蜗 is talking there is no pause to
 /// close the transcription window on, so a barge-in lands *inside* the same window as the
 /// playback — measured: `1. Ganges Ganga, India's most sacred river, and a vital water
-/// source. Omi, stop that and tell me the time is.` One 9-second window, two speakers.
+/// source. 小蜗, stop that and tell me the time is.` One 9-second window, two speakers.
 /// Discarding it would eat the interruption, which is the one utterance that must never be
 /// lost. So the match is consumed as a prefix and whatever the user said after it survives.
 ///
 /// A prefix rather than a scattered match because that is the physical situation: the user
-/// starts talking after Omi has already been talking. It is also far safer — deleting
+/// starts talking after 小蜗 has already been talking. It is also far safer — deleting
 /// matched words wherever they occur would shred an interruption against the common words
 /// ("the", "and", "a") in several sentences of playback history.
 ///
@@ -52,7 +52,7 @@ enum VoicePlaybackEchoPolicy {
   ///
   /// Four, not fewer, because speech-to-text produces mismatch runs *inside* an echo as
   /// well as at its edge: "9:29 PM" came back as "929 p.m.", three unmatched tokens two
-  /// words into the answer. At three the walk stopped there and the rest of Omi's own
+  /// words into the answer. At three the walk stopped there and the rest of 小蜗's own
   /// sentence read as a barge-in and reached the transcript. Raising it is close to free —
   /// unmatched words never advance the split point, so the user's words are kept whether
   /// the walk stops at them or scans past them.
@@ -71,7 +71,7 @@ enum VoicePlaybackEchoPolicy {
     guard leading >= minimumWordCount else { return .keep }
     guard tokens.count - leading >= minimumWordCount else {
       // A short but sentence-delimited tail is still a real interruption. The
-      // earlier 80% coverage rule dropped “... Omi's answer. Stop now” because
+      // earlier 80% coverage rule dropped “... 小蜗's answer. Stop now” because
       // two user words could not meet the four-word residue floor. Contiguous
       // playback fragments have no sentence boundary and retain the strict drop.
       if leading < tokens.count,
@@ -99,7 +99,7 @@ enum VoicePlaybackEchoPolicy {
     guard end - leading >= minimumWordCount else { return .drop }
 
     // What survives has to *start* an utterance. Speech-to-text also mangles the tail of a
-    // long answer — live, Omi's own "Based on today's recording active for roughly about
+    // long answer — live, 小蜗's own "Based on today's recording active for roughly about
     // one hour" diverged from what was synthesised and was kept as if the user had said
     // it. A garbled continuation runs straight on from the matched words; a person
     // interrupting starts a new sentence, and the recognizer marks that.
@@ -113,11 +113,11 @@ enum VoicePlaybackEchoPolicy {
     return .keepResidue(String(transcript[tokens[leading].start..<upperBound]))
   }
 
-  /// Whether an utterance too short for `classify` to attribute is a run of Omi's own words.
+  /// Whether an utterance too short for `classify` to attribute is a run of 小蜗's own words.
   ///
   /// `classify` refuses to call fewer than `minimumWordCount` words an echo, because
   /// deleting a short utterance from the transcript risks deleting the user. Barge-in carries
-  /// the opposite risk: acting on Omi's own words stops the answer Omi is giving. Measured
+  /// the opposite risk: acting on 小蜗's own words stops the answer 小蜗 is giving. Measured
   /// live: playback began "Fun fact: A day on Venus is longer than a year on Venus—it rotates
   /// so slowly…", the microphone window closed on its first two words, and `Fun fact.` reached
   /// barge-in as the user speaking. The rest of the answer was never heard.
@@ -171,7 +171,7 @@ enum VoicePlaybackEchoPolicy {
 
   /// The synthesiser reads digits aloud and speech-to-text writes them back as words, so
   /// the same numbered list is "1." going out and "One." coming back. Unifying them keeps
-  /// a numbered answer — the common shape for anything Omi lists — matchable.
+  /// a numbered answer — the common shape for anything 小蜗 lists — matchable.
   private static let spokenNumbers: [String: String] = {
     let names = [
       "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
@@ -203,7 +203,7 @@ enum VoicePlaybackEchoPolicy {
 
   /// Anchors tried before giving up on finding where in the history this utterance begins.
   /// A walk pinned to index 0 only sees an echo of the *first* thing said in the window.
-  /// Omi keeps talking, and speech-to-text repeats itself — live, Parakeet returned "Your
+  /// 小蜗 keeps talking, and speech-to-text repeats itself — live, Parakeet returned "Your
   /// current save task appears to be testing the protocol product." twice in one segment,
   /// and the second copy survived as if the user had said it because the backward walk
   /// started at the end of the history rather than at the sentence.
@@ -245,10 +245,10 @@ enum VoicePlaybackEchoPolicy {
         // The exception is the utterance's own last word, once a run has already proved
         // this is an echo. It can never reach two-in-a-row when the word before it was
         // garbled, so the closing word of a short answer was permanently uncountable —
-        // measured live: Omi said "I don't know the details of Wake Word yet.", the
+        // measured live: 小蜗 said "I don't know the details of Wake Word yet.", the
         // microphone returned "WakeMore" for the product name, and the trailing "yet"
         // could not commit. Coverage came out 6 of 8 = 0.75, under the 0.80 floor, so
-        // Omi's own sentence was written into the transcript as a second speaker.
+        // 小蜗's own sentence was written into the transcript as a second speaker.
         //
         // Only the final token, and only after `minimumWordCount` words already matched
         // in a run, so a lone coincidental word still cannot start or extend an echo.

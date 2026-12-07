@@ -2,9 +2,9 @@
 // Regression tests for the bar's reveal/expand view reset. The bug: the peek
 // pill's click-to-expand (bar:mode 'expanded') re-rendered whatever view the
 // renderer was last in — a stale conversation/agent surface — instead of the hub
-// with the "Ask Omi anything" composer. A collapse (bar:mode 'peek') keeps this
+// with the "Ask 小蜗 anything" composer. A collapse (bar:mode 'peek') keeps this
 // renderer mounted and does NOT reset view, so a collapse→expand cycle exposed
-// it. Mac spec: the thing labeled "Ask Omi anything" ALWAYS lands at the input.
+// it. Mac spec: the thing labeled "Ask 小蜗 anything" ALWAYS lands at the input.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, cleanup, fireEvent, screen, act } from '@testing-library/react'
 import type { AgentPill } from './agentPills'
@@ -141,12 +141,12 @@ const fire = (name: string, ...args: unknown[]) =>
     ipc[name]?.(...args)
   })
 
-/** The hub (list) view is identified by its "Ask Omi anything…" composer. */
+/** The hub (list) view is identified by its "Ask 小蜗 anything…" composer. */
 const hubInput = () =>
-  document.querySelector('textarea[placeholder^="Ask Omi anything"]') as HTMLTextAreaElement | null
-/** The conversation view's composer placeholder differs ("Ask Omi…  ·  hold…"). */
+  document.querySelector('textarea[placeholder^="Ask 小蜗 anything"]') as HTMLTextAreaElement | null
+/** The conversation view's composer placeholder differs ("Ask 小蜗…  ·  hold…"). */
 const conversationInput = () =>
-  document.querySelector('textarea[placeholder^="Ask Omi…"]') as HTMLTextAreaElement | null
+  document.querySelector('textarea[placeholder^="Ask 小蜗…"]') as HTMLTextAreaElement | null
 
 async function enterConversation() {
   const ta = hubInput()

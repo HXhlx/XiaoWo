@@ -20,7 +20,7 @@ stale instruction further down descends from it.
   memories, tasks and screen moments, with a filter chip row (`All · Conversations · Memories ·
   Tasks · Rewind`) and an hour rail. It answers inside the floating panel *before anything is typed*,
   so it is what the app opens on (`Activity/ActivitySurface.swift`, `Search/SearchBarView.swift`).
-- **Conversations, memories and tasks come from the user's Omi account**; screen moments are local.
+- **Conversations, memories and tasks come from the user's 小蜗 account**; screen moments are local.
   An unreachable account is an ordinary state the surface distinguishes from an empty one, so the
   value card's consent line has to name the account as something the *user* reads back too, not only
   Claude (`OnboardingView.valueClaims`).
@@ -215,13 +215,13 @@ again once `context.onboarded` is set.
 
 ## Phase 4 — Onboarding cards
 
-`welcome → value → sign in to Omi → permissions → connector → tutorial intro → done`, with progress
+`welcome → value → sign in to 小蜗 → permissions → connector → tutorial intro → done`, with progress
 dots and click sounds. The machine is `OnboardingStep` (`OnboardingView.swift`), and it is a value
 with pure `itinerary` / `next` / `back` / `progressSteps` functions rather than a private enum inside
 the view, because the ordering is the part with wrong answers available and a `View` cannot be
 asserted against.
 
-- **Sign-in comes before permissions, deliberately.** Everything recorded lands in an Omi account and
+- **Sign-in comes before permissions, deliberately.** Everything recorded lands in a 小蜗 account and
   the permissions are what start the recording, so the account has to be known before macOS is asked
   for a microphone. A restored session drops `.signIn` and nothing else.
 - **Back is refused from `.permissions` onward.** TCC shows each prompt exactly once and will not

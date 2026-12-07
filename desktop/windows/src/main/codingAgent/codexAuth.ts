@@ -1,4 +1,4 @@
-// Codex API-key lane — the easy, OAuth-free way to auth Codex from inside Omi.
+// Codex API-key lane — the easy, OAuth-free way to auth Codex from inside 小蜗.
 // Codex's ACP bridge authenticates either via the user's ChatGPT login
 // (`codex login`, machine-level) OR via an OpenAI API key. This module owns the
 // key path: paste a key → we validate it against OpenAI → store it encrypted →

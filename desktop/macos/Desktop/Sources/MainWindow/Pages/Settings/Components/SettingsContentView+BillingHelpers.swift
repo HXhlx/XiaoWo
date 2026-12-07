@@ -111,11 +111,11 @@ enum TranscriptionAllowancePresentation {
     guard let allowance else { return "Transcription allowance unavailable — refresh to check" }
     switch allowance.reason {
     case "byok": return "Transcription: using your Deepgram key"
-    case "plan_within_allowance": return "Transcription: Omi-managed allowance"
-    case "plan_allowance_exhausted": return "Transcription: Omi-managed allowance exhausted"
-    case "plan_unlimited", "marketplace_reviewer": return "Transcription: Omi-managed (unlimited)"
-    case "trial_paywalled": return "Transcription: Omi trial access ended"
-    case "subscription_inactive": return "Transcription: Omi plan inactive"
+    case "plan_within_allowance": return "Transcription: 小蜗-managed allowance"
+    case "plan_allowance_exhausted": return "Transcription: 小蜗-managed allowance exhausted"
+    case "plan_unlimited", "marketplace_reviewer": return "Transcription: 小蜗-managed (unlimited)"
+    case "trial_paywalled": return "Transcription: 小蜗 trial access ended"
+    case "subscription_inactive": return "Transcription: 小蜗 plan inactive"
     default: return "Transcription allowance unavailable — refresh to check"
     }
   }
@@ -209,7 +209,7 @@ extension SettingsContentView {
 
   var currentPlanSubtitle: String {
     if isLoadingSubscription {
-      return "Fetching subscription details from Omi."
+      return "Fetching subscription details from 小蜗."
     }
     if userSubscription?.subscription.features.contains("byok") == true {
       return "Using your own AI keys for supported features."

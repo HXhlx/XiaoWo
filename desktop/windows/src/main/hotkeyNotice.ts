@@ -1,6 +1,6 @@
 // Turn a set of global-shortcut registration outcomes into a single, actionable
 // user notice. A chord fails to register when the OS won't claim it — typically
-// another app (or a second Omi instance) already owns it. The only in-app signal
+// another app (or a second 小蜗 instance) already owns it. The only in-app signal
 // otherwise is Settings → Shortcuts, which a new user never opens, so a failed
 // summon/record chord leaves their hotkey silently dead. Kept pure (no Electron)
 // so the decision is unit-tested in isolation; the caller shows the result via
@@ -37,6 +37,6 @@ export function buildHotkeyConflictNotice(
   const list = failed.map((r) => `${r.name} (${r.accelerator})`).join(' and ')
   return {
     title: one ? 'Shortcut unavailable' : 'Shortcuts unavailable',
-    body: `Omi couldn't register the ${list} ${one ? 'shortcut' : 'shortcuts'} — another app may already be using ${one ? 'it' : 'them'}. Pick another in Settings → Shortcuts.`
+    body: `小蜗 couldn't register the ${list} ${one ? 'shortcut' : 'shortcuts'} — another app may already be using ${one ? 'it' : 'them'}. Pick another in Settings → Shortcuts.`
   }
 }

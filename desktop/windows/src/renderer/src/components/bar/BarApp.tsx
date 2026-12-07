@@ -73,13 +73,13 @@ function SignedOutContent(): React.JSX.Element {
   return (
     <div className="flex flex-col items-center gap-3 px-6 pb-5 pt-6 text-center text-neutral-100">
       <div className="text-sm text-neutral-300">
-        {t('Sign in to Omi to chat.', '登录小蜗后即可对话。')}
+        {t('Sign in to 小蜗 to chat.', '登录小蜗后即可对话。')}
       </div>
       <button
         onClick={() => window.omiOverlay.focusMain()}
         className="rounded-xl bg-neutral-200 px-4 py-2 text-sm font-medium text-neutral-900"
       >
-        {t('Open Omi to sign in', '打开小蜗登录')}
+        {t('Open 小蜗 to sign in', '打开小蜗登录')}
       </button>
     </div>
   )
@@ -106,7 +106,7 @@ export function BarApp(): React.JSX.Element {
   const [activePillId, setActivePillId] = useState<string | null>(null)
   // Live/recent spawned-agent pills (B3) — projected from the SAME kernel source
   // the LLM reads (list_agent_sessions, surfaceKind 'floating_bar'); each opens
-  // its own client-synthesized transcript, never the shared Omi thread.
+  // its own client-synthesized transcript, never the shared 小蜗 thread.
   const {
     pills,
     markViewed: markPillViewed,
@@ -184,7 +184,7 @@ export function BarApp(): React.JSX.Element {
     // the main window (spoken:false — the gesture veto is visual only, matching Mac).
     checkUsageLimit: () => sender.checkSync(),
     onUsageLimitBlocked: (message) => window.omiBar.notifyUsageLimit({ message, spoken: false }),
-    // Barge-in: a new PTT hold cuts off Omi's still-playing spoken reply. The
+    // Barge-in: a new PTT hold cuts off 小蜗's still-playing spoken reply. The
     // reply plays in the MAIN window (useChat → voiceController), so hop over the
     // bar→main bridge; ChatBridgeHost calls interruptCurrentResponse there.
     onHoldStart: () => window.omiBar.interruptTts(),
@@ -268,7 +268,7 @@ export function BarApp(): React.JSX.Element {
     // eslint-disable-next-line react-hooks/refs -- the getter runs at orb-sample time, never during render
     constantLevelWaveformSource(() => hubOrbRef.current.orbLevel)
   )
-  // Playback-amplitude lane: the latest loudness of Omi's OWN audible reply —
+  // Playback-amplitude lane: the latest loudness of 小蜗's OWN audible reply —
   // the played-out PCM's linear peak, posted by the player worklet's tap and
   // relayed over IPC (every PCM player is main-window-resident, D3 — the bar
   // renderer never constructs one, so IPC is the sole feed). Ref-only: a ~31Hz
@@ -393,7 +393,7 @@ export function BarApp(): React.JSX.Element {
   // A mode flip to expanded is the peek pill's click-to-expand (main-side
   // click-detect or the bar:expand IPC — both land here via setBarMode →
   // bar:mode). Land on the hub with the inline composer, exactly like a fresh
-  // reveal (onShow): the thing labeled "Ask Omi anything" must ALWAYS open at the
+  // reveal (onShow): the thing labeled "Ask 小蜗 anything" must ALWAYS open at the
   // input (Mac showAIConversation → .mainInput), never a stale conversation/agent
   // surface left over from a prior expanded session. This renderer stays mounted
   // across a collapse (bar:mode 'peek') — which does NOT reset view — so a
@@ -567,9 +567,9 @@ export function BarApp(): React.JSX.Element {
   const orbState = orb.state
   // Pill wordmark tracks the whole voice turn: "Listening" while the user's
   // voice is captured (PTT hold or always-on), "Thinking" while finalizing /
-  // awaiting the reply, "Speaking" while the reply plays, else "Omi".
+  // awaiting the reply, "Speaking" while the reply plays, else "小蜗".
   // Activity-keyed, not orb-pose-keyed: a PTT hold derives as the 'speaking'
-  // pose but is still Omi listening to you. barChat.status folds a hub spoken
+  // pose but is still 小蜗 listening to you. barChat.status folds a hub spoken
   // reply into 'speaking' (deriveBarVoiceState), so both voice routes match.
   const pillText = pillLabel({
     recording: recordingNow,
@@ -600,10 +600,10 @@ export function BarApp(): React.JSX.Element {
             ? '思考中'
             : pillText === 'Speaking'
               ? '回答中'
-              : t('Omi', '小蜗')
+              : t('小蜗', '小蜗')
       )
   // The orb's live level, by lane: the user's mic while capturing (hub-projected
-  // or local analyser), the reply's own played audio while Omi speaks (fresh
+  // or local analyser), the reply's own played audio while 小蜗 speaks (fresh
   // playback tap only — stale ⇒ null ⇒ pose-only choreography), else none.
   const amplitudeSource: (() => WaveformSource | null) | null =
     orb.amplitude === 'mic'
@@ -617,9 +617,9 @@ export function BarApp(): React.JSX.Element {
               : null
         : null
 
-  // Open the inline Omi Chat conversation (the hub's ask state → response state).
+  // Open the inline 小蜗 Chat conversation (the hub's ask state → response state).
   // Reached two ways: a SEND from the composer (which also fires the turn) OR a
-  // click on the static Omi Chat row (a pure view flip, no send). The engine +
+  // click on the static 小蜗 Chat row (a pure view flip, no send). The engine +
   // history are one shared thread (INV-CHAT-1); the draft carries the typed text
   // across on the send path.
   const openConversation = (): void => {
@@ -627,7 +627,7 @@ export function BarApp(): React.JSX.Element {
   }
 
   // Open a spawned-agent pill's OWN transcript (the B3 fix — routes to that run's
-  // synthesized conversation keyed by pill id, never the shared Omi thread).
+  // synthesized conversation keyed by pill id, never the shared 小蜗 thread).
   // markViewed stamps a finished pill's 10-min TTL; it no-ops while still active.
   const openPill = (id: string): void => {
     setActivePillId(id)
@@ -677,7 +677,7 @@ export function BarApp(): React.JSX.Element {
           <div
             className={`bar-content ${!expanded ? 'bar-content-active' : ''}`}
             role="button"
-        aria-label={t('Open assistant', '打开小蜗')}
+            aria-label={t('Open assistant', '打开小蜗')}
             tabIndex={-1}
             onClick={() => window.omiBar.expand()}
           >
@@ -707,7 +707,7 @@ export function BarApp(): React.JSX.Element {
                   <SignedOutContent />
                 ) : view === 'agent' && activePill ? (
                   // A spawned-agent pill's OWN transcript — keyed by pill id, a
-                  // SEPARATE message array from the shared Omi thread (INV-CHAT-1).
+                  // SEPARATE message array from the shared 小蜗 thread (INV-CHAT-1).
                   <AgentPillView
                     pill={activePill}
                     transcript={transcriptFor(activePill.id)}
@@ -722,7 +722,7 @@ export function BarApp(): React.JSX.Element {
                     chat={barChat}
                     view={view === 'conversation' ? 'conversation' : 'list'}
                     expanded={expanded}
-      conversationTitle={t('Omi Chat', '小蜗对话')}
+                    conversationTitle={t('小蜗 Chat', '小蜗对话')}
                     onOpenConversation={openConversation}
                     pills={pills}
                     onOpenPill={openPill}

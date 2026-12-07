@@ -320,7 +320,7 @@ function openAIToolDefinition({ exposedName, tool }, { includeSpawnProvider = fa
       brief: {
         type: "string",
         description:
-          "The user's raw delegation intent or proposed task. Include concrete details you know; Omi's resolver will rewrite it before any child agent sees it.",
+          "The user's raw delegation intent or proposed task. Include concrete details you know; 小蜗's resolver will rewrite it before any child agent sees it.",
       },
       title: {
         type: "string",
@@ -333,7 +333,7 @@ function openAIToolDefinition({ exposedName, tool }, { includeSpawnProvider = fa
         type: "string",
         enum: directedProviders,
         description:
-          "Optional local provider only when the current user explicitly names it; omit for a regular Omi agent.",
+          "Optional local provider only when the current user explicitly names it; omit for a regular 小蜗 agent.",
       };
     }
     return {

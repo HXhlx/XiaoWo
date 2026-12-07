@@ -15,7 +15,7 @@ import geminiLogo from '../../../../assets/brands/gemini_logo.png'
 // vector: ChatGPT the OpenAI knot path, Claude the Anthropic spark, Notion the real
 // two-tone logomark. None are hand-drawn approximations. X has no logo asset
 // on either platform: macOS renders the 𝕏 wordmark glyph, and so do we. The `omi`
-// mark (Ask Omi / Omi Device) is an inline white dot-ring — the shipped omi-mark.png
+// mark (Ask 小蜗 / 小蜗 Device) is an inline white dot-ring — the shipped omi-mark.png
 // is black-on-transparent and would vanish on the dark tile. Drop an official
 // `<brand>.png` into assets/brands/ and add it to PNG below to upgrade any inline
 // mark to a shipped asset.
@@ -134,9 +134,9 @@ function StickyMark(): React.JSX.Element {
   )
 }
 
-// Omi mark — eight white dots in a ring, exactly the shipped omi-mark.png glyph but
+// 小蜗 mark — eight white dots in a ring, exactly the shipped omi-mark.png glyph but
 // drawn inline in home-ink so it reads on the dark tile (the PNG is black). Used by
-// the "Ask Omi" and "Omi Device" tray rows, matching macOS's HomeOmiMarkIcon.
+// the "Ask 小蜗" and "小蜗 Device" tray rows, matching macOS's HomeOmiMarkIcon.
 function OmiMark(): React.JSX.Element {
   const dots = Array.from({ length: 8 }, (_, i) => {
     const a = (i * Math.PI) / 4

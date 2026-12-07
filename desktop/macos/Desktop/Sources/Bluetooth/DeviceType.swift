@@ -1,8 +1,8 @@
 import Foundation
 
-// MARK: - Omi Feature Flags
+// MARK: - 小蜗 Feature Flags
 
-/// Feature flags for Omi device capabilities
+/// Feature flags for 小蜗 device capabilities
 /// Must match the firmware definitions in features.h
 /// Ported from: omi/app/lib/services/devices.dart
 struct OmiFeatures: OptionSet {
@@ -153,7 +153,7 @@ enum DeviceType: String, CaseIterable, Codable {
     }
 
     return """
-      Your device's current firmware works great with Omi.
+      Your device's current firmware works great with 小蜗.
 
       We recommend keeping your current firmware and not updating through the \(appName) app, as newer versions may affect compatibility.
       """

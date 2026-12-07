@@ -17,7 +17,7 @@
 export const POLL_INTERVAL_MS = 2000
 export const POLL_MAX_ATTEMPTS = 15
 
-/** True while Omi is still generating the summary / action items. */
+/** True while 小蜗 is still generating the summary / action items. */
 export function isProcessing(status?: string | null): boolean {
   return status === 'processing'
 }

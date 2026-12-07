@@ -14,7 +14,7 @@ will link.
    the build-fix loop happen centrally afterwards.
 3. Swift language mode is **v5** (not strict-concurrency v6). Platform floor is **macOS 14.4**.
    Target the SDK in Xcode 26.2 / Swift 6.2.
-4. Style: match the surrounding Omi desktop code. Comments explain *why*, never *what*. No purple in
+4. Style: match the surrounding 小蜗 desktop code. Comments explain *why*, never *what*. No purple in
    any UI, ever (`INV-UI-1`).
 5. Log via `ContextLog.info/error(...)` (owned by the support agent). Never `print()` in
    `ContextApp`; **never write anything to stdout in `ContextMCP`** except JSON-RPC frames — stdout
@@ -277,8 +277,8 @@ Output is human-readable **Markdown**, not raw JSON — Claude consumes it far b
 one line per hit, prefixed with time and speaker/app. When a result set is empty, say so and say what
 the coverage window is, so Claude can distinguish "never happened" from "not captured".
 
-When `store` is nil (database missing), every tool returns a plain sentence explaining that Omi
-Context for Claude has not captured anything yet — never an exception.
+When `store` is nil (database missing), every tool returns a plain sentence explaining that Context
+for Claude has not captured anything yet — never an exception.
 
 `look` is the only tool that fills `ToolOutput.images`, and it holds three rules the others cannot
 break for it:
@@ -587,7 +587,7 @@ still no main window and no `WindowGroup`; the scene's `.commands` point ⌘, at
 ⌘Q at the same `TerminationOrigin.userAskedToQuit()` + `terminate` pair the menu bar's Quit uses. An
 `NSApplicationDelegateAdaptor` registers the bundled fonts (`CTFontManagerRegisterFontsForURL` over
 `Contents/Resources/Fonts`), starts `Engine.shared`, and opens `OnboardingWindow` when
-`UserDefaults.standard.bool(forKey: "context.onboarded")` is false. Menu bar icon: the eight-dot Omi
+`UserDefaults.standard.bool(forKey: "context.onboarded")` is false. Menu bar icon: the eight-dot 小蜗
 mark drawn in code (see `Ink.swift`), faintly animated while capturing.
 
 ### `Sources/ContextApp/MenuBar/StatusView.swift` — owner: **menu bar agent**
@@ -611,7 +611,7 @@ lists, no settings page. That is the entire non-onboarding UI.
 `swift build -c release` both products, assemble the app bundle, copy `context-for-claude-mcp` into
 `Contents/MacOS/`, copy `Resources/Fonts`, generate `Info.plist` (`LSUIElement`, usage strings,
 `CFBundleIdentifier`), sign with the resolved identity and the entitlements — **never ad-hoc, which
-resets Screen Recording for every Omi app on this machine** — then install to `/Applications`.
+resets Screen Recording for every 小蜗 app on this machine** — then install to `/Applications`.
 Idempotent, and it must not touch `/Applications/Omi.app` or `Omi Beta.app`.
 
 **Which identifiers the build claims follows from which certificate signs it**, and

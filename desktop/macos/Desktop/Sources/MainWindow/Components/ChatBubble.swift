@@ -249,7 +249,7 @@ struct ChatBubble: View {
         )
 
         HStack(alignment: .top, spacing: OmiSpacing.md) {
-          // Default omi replies render avatar-free for a quieter timeline; only
+          // Default 小蜗 replies render avatar-free for a quieter timeline; only
           // app personas keep their identity mark.
           if message.sender == .ai, let app = app {
             AsyncImage(url: URL(string: app.image)) { phase in
@@ -267,7 +267,7 @@ struct ChatBubble: View {
             .clipShape(Circle())
           }
 
-          // Bubbles hug their content up to a readable cap — omi replies sit
+          // Bubbles hug their content up to a readable cap — 小蜗 replies sit
           // left, user messages sit right, neither spans the full column.
           VStack(alignment: message.sender == .user ? .trailing : .leading, spacing: OmiSpacing.xxs) {
             messageContentView(groupedBlocks, rowText: rowText)
@@ -340,7 +340,7 @@ struct ChatBubble: View {
     // user turn has ever had.
     .contextMenu { messageContextMenu(copyPayload: copyPayload(rowText)) }
     .accessibilityElement(children: .contain)
-    .accessibilityLabel(message.sender == .user ? "You" : "Omi")
+    .accessibilityLabel(message.sender == .user ? "You" : "小蜗")
   }
 
   /// The text the row's copy actions put on the pasteboard. `copyableText`
@@ -377,7 +377,7 @@ struct ChatBubble: View {
   @ViewBuilder
   private func messageContentView(_ groupedBlocks: [ContentBlockGroup], rowText: RowText) -> some View {
     if message.isStreaming && message.text.isEmpty && message.contentBlocks.isEmpty {
-      // Omi's own reply shows the spinning Omi-mark avatar while thinking, so no
+      // 小蜗's own reply shows the spinning 小蜗-mark avatar while thinking, so no
       // extra typing dots are needed; only app personas (no spinning mark) do.
       if app != nil {
         TypingIndicator()
@@ -603,7 +603,7 @@ struct ChatBubble: View {
         )
       )
     case .thinking:
-      // Omi replies like a person texting — no exposed "Thinking" reasoning
+      // 小蜗 replies like a person texting — no exposed "Thinking" reasoning
       // disclosure. The streaming typing indicator (spinning mark) carries the
       // wait on its own.
       return AnyView(EmptyView())
@@ -1478,7 +1478,7 @@ enum ContentBlockGroup: Identifiable {
         }
         // Tool-call chips are live progress, not history: show them only while
         // the reply is streaming (tools actively being called) and drop them
-        // once omi has finished replying, so the timeline reads like a clean
+        // once 小蜗 has finished replying, so the timeline reads like a clean
         // text conversation.
         if !isStreaming { return nil }
         return visibleCalls.isEmpty ? nil : .toolCalls(id: id, calls: visibleCalls)

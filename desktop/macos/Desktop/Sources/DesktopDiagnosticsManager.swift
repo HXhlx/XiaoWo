@@ -985,7 +985,7 @@ final class DesktopDiagnosticsManager {
     var sections: [String] = []
 
     let meta = commonProperties()
-    var header = ["# Omi Desktop Diagnostics"]
+    var header = ["# 小蜗 Desktop Diagnostics"]
     header.append("generated_at: \(ISO8601DateFormatter.desktopDiagnostics.string(from: Date()))")
     header.append("privacy: redacted_local_export")
     for key in ["build", "build_number", "os_version", "device_model", "audio_recording_mode"] {

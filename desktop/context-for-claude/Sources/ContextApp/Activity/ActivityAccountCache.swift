@@ -8,12 +8,12 @@
 //  round trips came back. What the user saw was a column of `Untitled conversation` that turned into
 //  real titles a second or two later, every single launch.
 //
-//  The shipping Omi app has never looked like that over the same data, and not because it is faster
+//  The shipping 小蜗 app has never looked like that over the same data, and not because it is faster
 //  on the wire: `ConversationRepository.load` reads its SQLite cache, emits it, and *then* fetches,
 //  so `structured.title` is on screen in milliseconds and the server answer replaces it in place.
 //  `ActivityLocalMemories` already brought half of that arrangement to this app for the memory
 //  column. This is the other half, for all three sources, and it is this app's own store rather than
-//  a read of somebody else's — Context for Claude ships standalone and cannot assume Omi is
+//  a read of somebody else's — Context for Claude ships standalone and cannot assume 小蜗 is
 //  installed beside it.
 //
 //  ## What it is allowed to claim
@@ -134,7 +134,7 @@ actor ActivityAccountCache {
     /// really said.
     ///
     /// **And never a locally-sourced one.** `ActivityLocalMemories` merges this Mac's own memories
-    /// into the column, and those rows already live in the Omi app's database. Caching them here
+    /// into the column, and those rows already live in the 小蜗 app's database. Caching them here
     /// would mean a second copy of somebody else's table, and — worse — a later launch would read
     /// them back as *the account's* answer, which is a claim this app has no business making on
     /// their behalf.

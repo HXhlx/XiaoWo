@@ -17,7 +17,7 @@ enum FirstRealAppCardState: String, Equatable, CaseIterable {
 /// Pure, clock-free decision layer for the first-real-app tap-to-ask card.
 ///
 /// The card fires **exactly once per fresh install** — the first time the user
-/// brings a real (non-Omi, non-system-UI) app to the front after onboarding —
+/// brings a real (non-小蜗, non-system-UI) app to the front after onboarding —
 /// and never at all for someone who was already onboarded when this build
 /// arrived. Getting that wrong in either direction is expensive: firing twice
 /// makes the notch feel like an ad, and firing for a two-year user teaches them
@@ -44,7 +44,7 @@ enum FirstRealAppCardPolicy {
   /// `loginwindow` and the screen saver own the front during login and lock;
   /// Dock owns it while Launchpad or a Dock menu is open; System Settings owns
   /// it during a permission grant — which is precisely when onboarding hands
-  /// the front away, and a card about System Settings would be Omi describing
+  /// the front away, and a card about System Settings would be 小蜗 describing
   /// its own setup detour.
   static let excludedBundleIdentifiers: Set<String> = [
     "com.apple.loginwindow",
@@ -64,8 +64,8 @@ enum FirstRealAppCardPolicy {
     case gateNotRun = "gate_not_run"
     /// Onboarding is still on screen; the card would compete with it.
     case onboardingIncomplete = "onboarding_incomplete"
-    /// Omi is frontmost — the 19%-of-first-questions defect this card exists to
-    /// avoid is Omi describing its own window.
+    /// 小蜗 is frontmost — the 19%-of-first-questions defect this card exists to
+    /// avoid is 小蜗 describing its own window.
     case omiFrontmost = "omi_frontmost"
     /// System UI, not an app the user chose to open.
     case systemUI = "system_ui"
@@ -146,7 +146,7 @@ enum FirstRealAppCardPolicy {
   }
 
   /// Version gate. The card is a *fresh install* moment: someone who finished
-  /// onboarding on an older build has been using Omi for a while and does not
+  /// onboarding on an older build has been using 小蜗 for a while and does not
   /// need to be told it can see their screen. Their marker is written straight
   /// to `consumed` the first time this build looks, so the card never fires for
   /// them and no later launch reconsiders. Same shape as

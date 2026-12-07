@@ -485,7 +485,7 @@ private final class KeyableWindow: NSWindow {
 //
 // This app is an `.accessory` — it is never the active application when onboarding appears. By
 // default AppKit spends the first click activating the window and never delivers it to the control
-// underneath, so the user's first press on "Hi Omi!" does nothing at all. Accepting first mouse is
+// underneath, so the user's first press on "Hi 小蜗!" does nothing at all. Accepting first mouse is
 // what makes the very first click count.
 
 private final class FirstMouseView: NSView {

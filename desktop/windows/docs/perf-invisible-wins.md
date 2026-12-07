@@ -1,4 +1,4 @@
-# Invisible performance wins — Omi Windows desktop
+# Invisible performance wins — 小蜗 Windows desktop
 
 **Scope:** performance techniques that are **invisible to users** — zero change to functionality, interaction, or visual design. Same pixels, same behavior, same feature set. Anything that would remove an animation, reduce visual quality, change latency a user could feel, or alter UX is **excluded** (and where a tempting technique fails that bar, it's listed as EXCLUDED with the reason).
 

@@ -203,7 +203,7 @@ struct DesktopAutomationSnapshot: Codable, Sendable {
   var isAppActive: Bool
   var mainWindowTitle: String?
   var floatingBarVisible: Bool
-  /// True when the chat-first Chat route is selected, so the main-window composer is the typed Ask Omi surface.
+  /// True when the chat-first Chat route is selected, so the main-window composer is the typed Ask 小蜗 surface.
   var askOmiOpen: Bool
   /// True when that composer’s text view is first responder.
   var askOmiFocused: Bool
@@ -1896,7 +1896,7 @@ final class DesktopAutomationActionRegistry {
     register(
       name: "debug_reach_error",
       effects: [.localState],
-      summary: "Show the actionable 'Couldn't reach Omi' card on the bar (Retry/Skip) for visual verification",
+      summary: "Show the actionable 'Couldn't reach 小蜗' card on the bar (Retry/Skip) for visual verification",
       params: []
     ) { _ in
       let mgr = FloatingControlBarManager.shared
@@ -1951,7 +1951,7 @@ final class DesktopAutomationActionRegistry {
       ]
     }
 
-    // Presents the same "Omi is taking notes" notice the meeting boundary
+    // Presents the same "小蜗 is taking notes" notice the meeting boundary
     // posts once a detected meeting has rotated into its recording session.
     register(
       name: "trigger_meeting_started_notice",
@@ -2684,7 +2684,7 @@ final class DesktopAutomationActionRegistry {
     register(
       name: "capture_main_window_png",
       effects: [.localArtifact],
-      summary: "Write PNG of the frontmost Omi window (in-process capture)",
+      summary: "Write PNG of the frontmost 小蜗 window (in-process capture)",
       params: ["path", "surface"]
     ) { params in
       guard let path = params["path"], !path.isEmpty else {
@@ -2829,7 +2829,7 @@ final class DesktopAutomationActionRegistry {
     register(
       name: "back_from_subagent",
       effects: [.localState],
-      summary: "Return from the selected subagent to the main Ask Omi chat",
+      summary: "Return from the selected subagent to the main Ask 小蜗 chat",
       params: ["wait"]
     ) { params in
       let wait = boolParam(params["wait"], default: true)
@@ -3186,10 +3186,10 @@ final class DesktopAutomationActionRegistry {
       effects: [.localState],
       summary: "Present the Screen Recording fallback instruction card (dogfood/visual)"
     ) { params in
-      let title = params["title"] ?? "Allow Screen Recording for Omi"
+      let title = params["title"] ?? "Allow Screen Recording for 小蜗"
       let subtitle =
         params["subtitle"]
-        ?? "Turn on Omi under Screen & System Audio Recording, then return to Claude and click Add."
+        ?? "Turn on 小蜗 under Screen & System Audio Recording, then return to Claude and click Add."
       let anchor = CloudConnectorGuidanceOverlay.anchorRect(fromParam: params["anchor"])
       CloudConnectorGuidanceOverlay.shared.presentInstructionCard(
         title: title, subtitle: subtitle, near: anchor)
@@ -5085,7 +5085,7 @@ final class DesktopAutomationBridge: @unchecked Sendable {
       } else if payload.target == "overlay" {
         window = CloudConnectorGuidanceOverlay.shared.automationWindow
       } else if payload.target == "task_thread" {
-        window = NSApp.windows.first(where: { $0.title == "Omi — Task thread scenario" && $0.isVisible })
+        window = NSApp.windows.first(where: { $0.title == "小蜗 — Task thread scenario" && $0.isVisible })
       } else {
         window = NSApp.windows.first(where: { window in
           window.title.lowercased().hasPrefix("omi") || window.isMainWindow || window.isKeyWindow

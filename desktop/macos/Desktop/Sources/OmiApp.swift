@@ -240,8 +240,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
   /// floating bar) must go through this reference instead of casting `NSApp.delegate`.
   nonisolated(unsafe) static weak var shared: AppDelegate?
 
-  /// The delegate that the summon call sites (global Open-Omi shortcut, floating bar
-  /// "Continue in Omi") route through to bring the main window forward. This exists as
+  /// The delegate that the summon call sites (global Open-小蜗 shortcut, floating bar
+  /// "Continue in 小蜗") route through to bring the main window forward. This exists as
   /// a single chokepoint precisely because `NSApp.delegate as? AppDelegate` returns
   /// `nil` under SwiftUI's `@NSApplicationDelegateAdaptor` — that cast silently
   /// no-oped every summon, so the app's window never came to the foreground.
@@ -476,7 +476,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
 
     scheduleAppLifecycleMaintenance()
 
-    // Offer an integration when the user opens an app Omi can connect to.
+    // Offer an integration when the user opens an app 小蜗 can connect to.
     //
     // Deliberately outside the signed-in branch below: at launch, auth is often
     // still being restored, so that branch is skipped for exactly the users who
@@ -552,7 +552,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
     // Register global hotkey for Rewind (Cmd+Shift+Space)
     setupGlobalHotkeys()
 
-    // Register Carbon-based global shortcuts for floating control bar (Ask Omi)
+    // Register Carbon-based global shortcuts for floating control bar (Ask 小蜗)
     GlobalShortcutManager.shared.registerShortcuts()
 
     // Ensure app always shows in dock as a regular app
@@ -740,7 +740,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
       return event
     }
 
-    // Ask Omi shortcut is registered via Carbon RegisterEventHotKey in
+    // Ask 小蜗 shortcut is registered via Carbon RegisterEventHotKey in
     // GlobalShortcutManager (works regardless of accessibility permission state).
 
     // Global monitor - for when OTHER apps are focused (Ctrl+Option+R only)
@@ -756,7 +756,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
     log(
       "AppDelegate: Hotkey monitors registered - global=\(globalHotkeyMonitor != nil), local=\(localHotkeyMonitor != nil)"
     )
-    log("AppDelegate: Hotkey is Ctrl+Option+R (⌃⌥R), Ask Omi via Carbon hotkeys")
+    log("AppDelegate: Hotkey is Ctrl+Option+R (⌃⌥R), Ask 小蜗 via Carbon hotkeys")
   }
 
   // Dock icon is always visible — LSUIElement=false and activation policy stays .regular
@@ -777,7 +777,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
     if let button = item.button {
       if OMIApp.launchMode == .rewind {
         if let icon = NSImage(
-          systemSymbolName: "clock.arrow.circlepath", accessibilityDescription: "Omi Rewind")
+          systemSymbolName: "clock.arrow.circlepath", accessibilityDescription: "小蜗 Rewind")
         {
           icon.isTemplate = true
           button.image = icon
@@ -835,7 +835,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
       if OMIApp.launchMode == .rewind {
         // Rewind mode uses SF Symbol
         if let icon = NSImage(
-          systemSymbolName: "clock.arrow.circlepath", accessibilityDescription: "Omi Rewind")
+          systemSymbolName: "clock.arrow.circlepath", accessibilityDescription: "小蜗 Rewind")
         {
           icon.isTemplate = true
           button.image = icon
@@ -844,7 +844,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
       } else {
         button.image = omiMenuBarIcon()
         button.imagePosition = .imageOnly
-        log("AppDelegate: [MENUBAR] Omi brand mark set successfully")
+        log("AppDelegate: [MENUBAR] 小蜗 brand mark set successfully")
       }
       button.toolTip = OMIApp.launchMode == .rewind ? "omi Rewind" : displayName
     } else {
@@ -1009,7 +1009,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
     OMIApp.navigate(to: .settings)
   }
 
-  /// "Continue in Omi": bring the main window forward *and* land on the chat
+  /// "Continue in 小蜗": bring the main window forward *and* land on the chat
   /// timeline, wherever the window was last resting. The pending request
   /// survives window creation, so a freshly created window also lands on chat.
   @MainActor func openMainAppChat() {
@@ -1031,17 +1031,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
     openMainAppWindow()
   }
 
-  /// Bring the main Omi window to the front, creating it if needed. Shared by
-  /// the menu-bar "Open Omi" item, the auth callback, and the floating bar's
-  /// "Continue in Omi" affordance. The Dock callback summons directly, while
-  /// the global Open Omi shortcut uses `toggleMainAppWindow()` so it can also
+  /// Bring the main 小蜗 window to the front, creating it if needed. Shared by
+  /// the menu-bar "Open 小蜗" item, the auth callback, and the floating bar's
+  /// "Continue in 小蜗" affordance. The Dock callback summons directly, while
+  /// the global Open 小蜗 shortcut uses `toggleMainAppWindow()` so it can also
   /// dismiss the shell.
   @MainActor func openMainAppWindow() {
     DesktopAutomationWindowPresentation.revealForUser()
     // Capture this BEFORE any activate call mutates AppKit's notion of frontmost.
     let alreadyFrontmost = NSWorkspace.shared.frontmostApplication == NSRunningApplication.current
     // The screen still shows the app the user is leaving; pin it now — once
-    // Omi is front, the periodic capture skips Omi and nothing fresher exists.
+    // 小蜗 is front, the periodic capture skips 小蜗 and nothing fresher exists.
     if !alreadyFrontmost {
       RewindFrameLoader.shared.recordSummonBoundary()
     }
@@ -1052,7 +1052,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
       foundWindow = revealMainWindowIfAvailable()
     }
     NSApp.activate(ignoringOtherApps: true)
-    // Bring Omi itself frontmost. On recent macOS an app can't reliably activate
+    // Bring 小蜗 itself frontmost. On recent macOS an app can't reliably activate
     // ITSELF from a background global-hotkey handler — `NSApp.activate` /
     // `NSWorkspace.openApplication(on self)` are ignored, so the window orders
     // front but the app never becomes active and keyboard focus stays with the
@@ -1066,12 +1066,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
       try? opener.run()
     }
     if !foundWindow {
-      log("AppDelegate: [MENUBAR] WARNING - No Omi window found when opening main window")
+      log("AppDelegate: [MENUBAR] WARNING - No 小蜗 window found when opening main window")
     }
   }
 
-  /// Toggle the main shell for the global Open Omi shortcut. Other entry points intentionally use
-  /// `openMainAppWindow()` (or direct summon for the Dock) because menu-bar, Dock, Continue-in-Omi,
+  /// Toggle the main shell for the global Open 小蜗 shortcut. Other entry points intentionally use
+  /// `openMainAppWindow()` (or direct summon for the Dock) because menu-bar, Dock, Continue-in-小蜗,
   /// and auth flows are open/focus actions even when the shell is already visible.
   @MainActor func toggleMainAppWindow() -> ShellSummon.ToggleAction {
     if DesktopAutomationWindowPresentation.revealForUser() {

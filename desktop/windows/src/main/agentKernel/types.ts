@@ -38,7 +38,7 @@ export type RunMode = 'ask' | 'act'
 /** Whether a session may orchestrate sub-agents (`coordinator`) or is a leaf. */
 export type AgentExecutionRole = 'coordinator' | 'leaf'
 
-/** Provider trust boundary: Omi-managed cloud, or a user-local adapter. */
+/** Provider trust boundary: 小蜗-managed cloud, or a user-local adapter. */
 export type ProviderBoundary = 'managed_cloud' | `local_user:${string}`
 
 /** How faithfully an adapter binding can resume prior native session state. */

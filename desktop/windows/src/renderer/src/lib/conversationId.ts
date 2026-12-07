@@ -3,7 +3,7 @@
 // Conversation ids come from three sources and only ONE of them is safe to fetch
 // from the server via `GET /v1/conversations/{id}`:
 //   - `local-…`  → a recording stored only on this device (useRecording.ts)
-//   - `chat-…`   → a local chat session with Omi (useChat.ts)
+//   - `chat-…`   → a local chat session with 小蜗 (useChat.ts)
 //   - `pending-…`→ an optimistic placeholder shown right after a recording is
 //                  finalized, before the backend has produced the real cloud
 //                  conversation (pageCache.ts). It has no server document yet.

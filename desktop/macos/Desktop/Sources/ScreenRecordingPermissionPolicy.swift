@@ -13,7 +13,7 @@ enum ScreenRecordingPermissionPolicy {
   /// A screen-recording grant only takes effect at process launch (the window
   /// server evaluates it once per connection). Granted now but not at launch
   /// means capture stays dead until the app relaunches — that is the only
-  /// case where offering "Reopen Omi" is correct. In particular, an app that
+  /// case where offering "Reopen 小蜗" is correct. In particular, an app that
   /// already relaunched after the grant must never be asked to reopen again.
   static func needsRelaunchToApply(grantedNow: Bool, grantedAtLaunch: Bool) -> Bool {
     grantedNow && !grantedAtLaunch
@@ -36,7 +36,7 @@ enum ScreenRecordingPermissionPolicy {
   ///
   /// - **The grant is not live in this process.** ScreenCaptureKit is bound to the
   ///   window-server connection opened at launch, so capture cannot work until the next
-  ///   launch no matter how many times we restart. The onboarding "Reopen Omi" prompt is the
+  ///   launch no matter how many times we restart. The onboarding "Reopen 小蜗" prompt is the
   ///   one place that relaunch belongs.
   /// - **Onboarding is not finished.** A new Mac has not granted anything yet, so capture
   ///   fails by definition. Restarting there quits the app out from under someone who is

@@ -33,8 +33,8 @@ const MAIN_CHAT_TAIL_LIMIT = 8
 /** Kernel run-lifecycle event types that mean the turn is over. */
 const TERMINAL_RUN_EVENT_TYPES = new Set(['run.succeeded', 'run.failed', 'run.cancelled'])
 
-/** The Omi desktop-chat system prompt, baked into every main-chat turn so the
- *  model gets Omi's persona and — the point — the <initiative> guidance that
+/** The 小蜗 desktop-chat system prompt, baked into every main-chat turn so the
+ *  model gets 小蜗's persona and — the point — the <initiative> guidance that
  *  hands long/coding/research work to spawn_agent (macOS-parity auto-routing)
  *  instead of answering in text. Computed ONCE so it is byte-identical across a
  *  session's turns: the kernel binding is then reused rather than restarting the

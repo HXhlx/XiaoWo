@@ -45,7 +45,7 @@ struct DesktopTopBar: View {
   @ObservedObject var appState: AppState
   @ObservedObject var memoriesViewModel: MemoriesViewModel
   @ObservedObject var tasksStore: TasksStore
-  /// Items created after this instant count as "new" — updated whenever Omi
+  /// Items created after this instant count as "new" — updated whenever 小蜗
   /// last resigned front (see DesktopHomeView).
   let sinceDate: Date
   @State private var showingReferral = false

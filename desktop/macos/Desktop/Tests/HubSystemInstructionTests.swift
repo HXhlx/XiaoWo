@@ -101,7 +101,7 @@ final class HubSystemInstructionTests: XCTestCase {
       toolContext: "I did not find a timeline.",
       publicWebEvidence: receipt.evidence(for: turnID))
 
-    XCTAssertTrue(prompt.contains("Fresh public-web evidence captured by Omi for this exact voice turn"))
+    XCTAssertTrue(prompt.contains("Fresh public-web evidence captured by 小蜗 for this exact voice turn"))
     XCTAssertTrue(prompt.contains("launch sprint took six weeks"))
     XCTAssertFalse(prompt.contains("I did not find a timeline."))
     XCTAssertFalse(prompt.contains("Tool-provided context (untrusted):"))

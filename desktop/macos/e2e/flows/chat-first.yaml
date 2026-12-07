@@ -129,7 +129,7 @@ steps:
       result.detail.route_visible: "true"
 
   - id: S9
-    name: Navigate from Tasks to the Omi-device capture archive
+    name: Navigate from Tasks to the 小蜗-device capture archive
     bridge.navigate:
       target: conversations
       activateApp: false

@@ -40,7 +40,7 @@ enum OmiAuthError: LocalizedError {
     }
 }
 
-/// Signs Context for Claude in to the user's real Omi account and keeps a Firebase ID token available.
+/// Signs Context for Claude in to the user's real 小蜗 account and keeps a Firebase ID token available.
 ///
 /// No Firebase SDK. Context for Claude is a small menu-bar app and the SDK would drag in a method-swizzling
 /// app-delegate, its own keychain item, and a background token-refresh thread we cannot see into.
@@ -267,7 +267,7 @@ final class OmiAuth: ObservableObject {
 
     func idToken(forceRefresh: Bool = false) async throws -> String {
         guard let session else {
-            throw OmiAuthError.badResponse("Not signed in to Omi.")
+            throw OmiAuthError.badResponse("Not signed in to 小蜗.")
         }
         if !forceRefresh, !session.isExpired {
             return session.idToken
@@ -291,7 +291,7 @@ final class OmiAuth: ObservableObject {
             return try await inFlight.task.value
         }
         guard let refreshToken = session?.refreshToken else {
-            throw OmiAuthError.badResponse("Not signed in to Omi.")
+            throw OmiAuthError.badResponse("Not signed in to 小蜗.")
         }
 
         let id = UUID()
@@ -448,12 +448,12 @@ final class OmiAuth: ObservableObject {
             client: .signIn)
         guard response.statusCode == 200 else {
             throw OmiAuthError.http(
-                response.statusCode, "Omi rejected the sign-in \(Self.errorSummary(data)).")
+                response.statusCode, "小蜗 rejected the sign-in \(Self.errorSummary(data)).")
         }
         guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
             let customToken = json["custom_token"] as? String
         else {
-            throw OmiAuthError.badResponse("Omi's sign-in response didn't contain a token.")
+            throw OmiAuthError.badResponse("小蜗's sign-in response didn't contain a token.")
         }
         // The provider's own id_token rides along and is the only place the email appears.
         let email = (json["id_token"] as? String).flatMap { Self.claim("email", in: $0) }
@@ -483,7 +483,7 @@ final class OmiAuth: ObservableObject {
             url: url, contentType: "application/json", body: body, client: .signIn)
         guard response.statusCode == 200 else {
             throw OmiAuthError.http(
-                response.statusCode, "Firebase rejected Omi's sign-in \(Self.errorSummary(data)).")
+                response.statusCode, "Firebase rejected 小蜗's sign-in \(Self.errorSummary(data)).")
         }
         guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
             let idToken = json["idToken"] as? String,

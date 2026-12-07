@@ -1,8 +1,8 @@
 // PiMonoAdapter — Windows port of desktop/macos/agent/src/adapters/pi-mono.ts.
 //
-// pi-mono is Omi's managed-cloud chat harness: the bundled
+// pi-mono is 小蜗's managed-cloud chat harness: the bundled
 // `@earendil-works/pi-coding-agent` CLI run as a `--mode rpc` subprocess whose
-// model calls route through Omi's own backend using the user's Firebase token
+// model calls route through 小蜗's own backend using the user's Firebase token
 // (server-billed). This file is a near-verbatim port of the macOS adapter — the
 // RPC event loop, generation/pending-request correlation, required-control-tool
 // tracking, model mapping, and deferred-restart lifecycle are unchanged.
@@ -74,13 +74,13 @@ import type {
 
 /** Configuration for creating the pi-mono harness adapter. */
 export interface HarnessConfig {
-  /** Omi API base URL for the pi-mono provider (wired in PR-B). */
+  /** 小蜗 API base URL for the pi-mono provider (wired in PR-B). */
   omiApiBaseUrl?: string
-  /** Firebase auth token for Omi API authentication (wired in PR-B). */
+  /** Firebase auth token for 小蜗 API authentication (wired in PR-B). */
   authToken?: string
   /**
    * The complete `OMI_BYOK_*` env set to inject at spawn when the user has all
-   * four BYOK provider keys, or undefined/`{}` for Omi-managed billing. Built by
+   * four BYOK provider keys, or undefined/`{}` for 小蜗-managed billing. Built by
    * the pi-mono session store from `ByokKeyStore` (`byokEnvVars`, all-or-nothing)
    * and passed through at spawn — the bundled omi-provider extension reads these
    * and re-emits them as `X-BYOK-*` headers. Separate from `authToken`: the
@@ -440,8 +440,8 @@ export function resolveBundledExtension(): string {
  *
  * Tool execution flows:
  * 1. Pi-mono executes its built-in tools internally (bash, read, write, edit).
- * 2. Custom Omi tools are registered via the extension, which routes them
- *    through the Omi API backend / the OMI_BRIDGE_PIPE relay (PR-C).
+ * 2. Custom 小蜗 tools are registered via the extension, which routes them
+ *    through the 小蜗 API backend / the OMI_BRIDGE_PIPE relay (PR-C).
  */
 export class PiMonoAdapter {
   private static nextAdapterInstanceId = 1
@@ -555,7 +555,7 @@ export class PiMonoAdapter {
     }
 
     // SECURITY: require a Firebase ID token. We MUST NOT fall back to
-    // ANTHROPIC_API_KEY — the Omi backend rejects provider keys and forwarding
+    // ANTHROPIC_API_KEY — the 小蜗 backend rejects provider keys and forwarding
     // one here would leak the upstream secret to api.omi.me.
     if (!this.config.authToken) {
       throw new Error('pi-mono adapter requires config.authToken (Firebase ID token)')
@@ -1019,7 +1019,7 @@ export class PiMonoAdapter {
       case HarnessFeature.MODEL_SWITCH:
         return true
       case HarnessFeature.COST_TRACKING:
-        return true // Server-side via Omi API
+        return true // Server-side via 小蜗 API
       case HarnessFeature.MCP_CLIENT:
         return false // Pi-mono doesn't use MCP
       case HarnessFeature.SESSION_RESUME:

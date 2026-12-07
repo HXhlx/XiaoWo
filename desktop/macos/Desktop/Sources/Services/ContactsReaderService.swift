@@ -49,7 +49,7 @@ enum ContactsReaderError: LocalizedError {
     switch self {
     case .authorizationDenied:
       return
-        "Omi needs Contacts permission to resolve names to phone numbers. Grant it in System Settings > Privacy & Security > Contacts."
+        "小蜗 needs Contacts permission to resolve names to phone numbers. Grant it in System Settings > Privacy & Security > Contacts."
     case .authorizationRestricted:
       return "Contacts access is restricted on this Mac by policy."
     case .lookupFailed(let reason):

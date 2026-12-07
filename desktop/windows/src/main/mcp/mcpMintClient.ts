@@ -1,5 +1,5 @@
 // Hosted MCP key REST client (main process). Mints / lists / revokes the hosted
-// MCP API key against Omi's backend. The Firebase bearer token is RELAYED from
+// MCP API key against 小蜗's backend. The Firebase bearer token is RELAYED from
 // the renderer (same pattern as byok:enroll / the listen WebSocket) since the
 // session lives in the renderer's Firebase client — main never holds it.
 //

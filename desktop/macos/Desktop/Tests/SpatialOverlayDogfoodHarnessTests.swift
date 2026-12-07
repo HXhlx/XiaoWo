@@ -93,7 +93,7 @@ final class SpatialOverlayDogfoodHarnessTests: XCTestCase {
     XCTAssertEqual(fixtureState["fixture"], "screen-recording-drag")
     XCTAssertEqual(fixtureState["action"], "screen recording")
     XCTAssertEqual(fixtureState["kind"], "dragToGrant")
-    XCTAssertEqual(fixtureState["appName"], "Omi Fixture")
+    XCTAssertEqual(fixtureState["appName"], "小蜗 Fixture")
     XCTAssertEqual(fixtureState["dropTargetPane"], "content")
     XCTAssertEqual(fixtureState["dropTargetVertical"], "upper")
     XCTAssertEqual(fixtureState["dragDirection"], "right")

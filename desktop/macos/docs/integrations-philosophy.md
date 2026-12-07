@@ -1,6 +1,6 @@
 # Integrations Philosophy
 
-**Audience:** any agent (or human) working on Omi's desktop integrations — the
+**Audience:** any agent (or human) working on 小蜗's desktop integrations — the
 "Connect data" sources (Gmail, Calendar, Notes, Files, …) and the "Connect your
 AI" connectors (Claude, ChatGPT, Codex, OpenClaw, Hermes, …).
 

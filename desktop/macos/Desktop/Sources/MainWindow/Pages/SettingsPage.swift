@@ -177,7 +177,7 @@ struct SettingsContentView: View {
   @State var isToggling: Bool = false
   @State var permissionError: String?
 
-  // Ask Omi floating bar state
+  // Ask 小蜗 floating bar state
   @State var showAskOmiBar: Bool = false
 
   // Grant for chat screenshot tools (capture_screen / get_screenshot);

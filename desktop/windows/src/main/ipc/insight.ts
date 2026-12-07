@@ -38,10 +38,10 @@ export function registerInsightHandlers(): void {
   ipcMain.on('insight:test', () =>
     deliverInsight({
       headline: 'Test notification',
-      advice: 'If you can see this, Omi notifications are working.',
+      advice: 'If you can see this, 小蜗 notifications are working.',
       reasoning: 'Triggered from Settings.',
       category: 'other',
-      sourceApp: 'Omi',
+      sourceApp: '小蜗',
       confidence: 1
     })
   )

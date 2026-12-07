@@ -48,7 +48,7 @@ enum HomeChatTranscript {
   /// reasoning or its tool traffic — the same promise the per-message copy button already makes.
   /// A turn with nothing copyable (a pure tool row, a failed send) contributes no line at all
   /// instead of an attributed blank.
-  static func plainText(_ messages: [ChatMessage], assistantName: String = "omi") -> String {
+  static func plainText(_ messages: [ChatMessage], assistantName: String = "小蜗") -> String {
     messages
       .compactMap { message -> String? in
         let body = message.copyableText.trimmingCharacters(in: .whitespacesAndNewlines)

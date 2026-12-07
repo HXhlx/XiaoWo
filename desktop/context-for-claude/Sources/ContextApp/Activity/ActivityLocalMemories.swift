@@ -10,7 +10,7 @@
 //      GET  /v3/memories  → 503: Canonical memory unavailable   (every shape, every attempt)
 //      POST /v3/memories  → 503: Memory writes are globally paused
 //
-//  — while the shipping Omi app, on the same Mac and the same account, showed the user **6,598
+//  — while the shipping 小蜗 app, on the same Mac and the same account, showed the user **6,598
 //  memories** throughout. Its last successful read of that endpoint was eight hours earlier and it
 //  never noticed, because `MemoriesPage.loadMemories()` is cache-first by construction: it renders
 //  its local SQLite first and *then* fetches, and a failed fetch leaves the rendered list alone.
@@ -58,12 +58,12 @@ import Foundation
 /// The main app's local memories, as the spine needs to see them.
 ///
 /// A protocol for the reason every boundary in this package is one: the real implementation opens a
-/// database at a path that only exists on a machine with Omi installed, and every test of the merge
+/// database at a path that only exists on a machine with 小蜗 installed, and every test of the merge
 /// rules would otherwise need one.
 protocol ActivityLocalMemoryReading: Sendable {
     /// The newest memories this Mac holds, newest first, or an empty array when there is no local
     /// database to read. **Never a throw** — the same bargain `ActivityAccountReading` makes, and for
-    /// the same reason: a missing Omi install is an ordinary state, not an error.
+    /// the same reason: a missing 小蜗 install is an ordinary state, not an error.
     func recent(limit: Int) -> [ActivityAccountMemory]
 
     /// Whether there is a local database at all. Distinct from "it returned nothing", which is what
@@ -71,7 +71,7 @@ protocol ActivityLocalMemoryReading: Sendable {
     var isAvailable: Bool { get }
 }
 
-/// The real one, over the Omi desktop app's `omi.db`.
+/// The real one, over the 小蜗 desktop app's `omi.db`.
 struct ActivityLocalMemorySource: ActivityLocalMemoryReading {
     private let store: OmiMemoryStore
 
@@ -98,7 +98,7 @@ struct ActivityLocalMemorySource: ActivityLocalMemoryReading {
 }
 
 /// A reader with no local database behind it. Previews, the render harness, and every test that is
-/// about composition rather than about the Omi app being installed.
+/// about composition rather than about the 小蜗 app being installed.
 struct ActivityLocalMemoriesAbsent: ActivityLocalMemoryReading {
     var isAvailable: Bool { false }
     func recent(limit: Int) -> [ActivityAccountMemory] { [] }
@@ -210,7 +210,7 @@ struct ActivityLocalMemories: ActivityAccountReading, ActivityAccountDiagnosing,
     /// Whether this id is the main app's stand-in for a memory that has never reached the backend.
     ///
     /// The convention is that app's, mirrored in `LocalMemoryRow.toMemory()`: a synced row is known
-    /// by its `backendId`, and an unsynced one by `local_<rowid>`. Nothing else in Omi mints an id of
+    /// by its `backendId`, and an unsynced one by `local_<rowid>`. Nothing else in 小蜗 mints an id of
     /// that shape, and a backend id is a UUID, so the prefix cannot collide with one.
     static func isUnsynced(_ id: String) -> Bool { id.hasPrefix("local_") }
 
@@ -226,7 +226,7 @@ struct ActivityLocalMemories: ActivityAccountReading, ActivityAccountDiagnosing,
     }
 
     /// Forwarded for the same reason. Nothing of the previous account is held here — the local rows
-    /// are re-read from SQLite on every call and belong to whoever is signed into the Omi app — so
+    /// are re-read from SQLite on every call and belong to whoever is signed into the 小蜗 app — so
     /// there is nothing of this decorator's own to forget.
     func forget() async {
         await (upstream as? ActivityAccountCursor)?.forget()

@@ -6,7 +6,7 @@ and no API** — ChatGPT (custom connector / developer mode) and Claude
 [integrations-philosophy.md](./integrations-philosophy.md) §1 and is not covered
 here.
 
-**Status (July 2026):** ChatGPT is directory-first: Desktop opens Omi’s
+**Status (July 2026):** ChatGPT is directory-first: Desktop opens 小蜗’s
 approved ChatGPT listing and reads the user’s existing OAuth grant on return.
 The developer-mode custom-app fields remain an advanced fallback. Claude is
 still assisted-first. Autonomous setup remains **parked**, not abandoned — this
@@ -61,7 +61,7 @@ Follow-ups worth doing inside Phase 1:
 Re-introduce autonomous setup only with real DOM perception (philosophy §5),
 not AX/OCR of a native browser window. Preferred shape:
 
-- **Embedded WKWebView inside Omi**: load claude.ai / chatgpt.com in our own
+- **Embedded WKWebView inside 小蜗**: load claude.ai / chatgpt.com in our own
   webview, drive it with `evaluateJavaScript`. Full DOM fidelity, zero
   cross-browser AX variance, no macOS permission dance. Cost: separate cookie
   jar → user signs in once inside it (Google OAuth blocks webviews; email/code
@@ -79,10 +79,10 @@ completion is gated on the functional probe. When this lands, delete
 
 The real fix is distribution, not automation:
 
-- **Anthropic connector directory**: get Omi Memory listed so Claude users
+- **Anthropic connector directory**: get 小蜗 Memory listed so Claude users
   click "Connect" in the directory and do a standard OAuth consent. No form,
   no automation.
-- **OpenAI Apps SDK (SHIPPED):** Omi is listed as a ChatGPT app. Desktop opens
+- **OpenAI Apps SDK (SHIPPED):** 小蜗 is listed as a ChatGPT app. Desktop opens
   the directory listing directly and verifies the resulting OAuth grant after
   the user returns.
 

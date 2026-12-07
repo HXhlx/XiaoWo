@@ -26,7 +26,7 @@ enum AnalyticsIdentity {
     /// `cfc_` + 16 hex characters of salted SHA-256.
     ///
     /// The prefix keeps these ids from ever colliding with, or being mistaken for, the Firebase uids
-    /// the Omi app sends as `distinct_id` into the same PostHog project — a shared project means a
+    /// the 小蜗 app sends as `distinct_id` into the same PostHog project — a shared project means a
     /// shared id space, and two products silently sharing a person record would corrupt both.
     static let distinctID: String = derive(from: ClientDevice.installId(in: .standard))
 
@@ -48,10 +48,10 @@ struct AnalyticsPayload: Sendable, Equatable {
     /// Properties attached to every event, so a call site cannot forget them and no event is left
     /// unattributable to a build.
     ///
-    /// **`$os_name` is deliberately absent, and must stay absent.** Omi's macOS retention,
+    /// **`$os_name` is deliberately absent, and must stay absent.** 小蜗's macOS retention,
     /// activation and weekly-actives queries — in `web/admin/app/api/omi/stats/` and in the
     /// analytics runbook — all scope on `properties.$os_name = 'macOS'`. Setting it here would
-    /// enrol every Context for Claude install into the Omi macOS numbers, which is both wrong and
+    /// enrol every Context for Claude install into the 小蜗 macOS numbers, which is both wrong and
     /// almost undetectable after the fact. `macos_version` carries the same information under a name
     /// nothing else queries. `AnalyticsPayloadTests.testPayloadNeverSetsDollarOSName` pins this.
     static func superProperties(

@@ -5,7 +5,7 @@
 //
 // WHY THIS EXISTS: the shipped macOS-style art (resources/icon-source.png) is a
 // near-full-bleed white ROUNDED-SQUARE (squircle) backing with the small black
-// 8-dot Omi ring centered on it. macOS masks that shape to its own superellipse;
+// 8-dot 小蜗 ring centered on it. macOS masks that shape to its own superellipse;
 // Windows renders the art as-is, so the taskbar/Alt-Tab icon looked like a white
 // square. Windows never masks, so the icon must supply its OWN circular shape.
 //
@@ -140,8 +140,5 @@ writeFileSync(pngPath, PNG.sync.write(drawFrame(PNG_SIZE)))
 console.log(`wrote ${pngPath}`)
 
 const icoPath = join(resDir, 'icon.ico')
-writeFileSync(
-  icoPath,
-  packIco(ICO_SIZES.map((s) => [s, drawFrame(s)]))
-)
+writeFileSync(icoPath, packIco(ICO_SIZES.map((s) => [s, drawFrame(s)])))
 console.log(`wrote ${icoPath}`)

@@ -1,7 +1,7 @@
 # Windows desktop — startup burst (system-wide launch lag) — 2026-07-19
 
-User report: when the Omi app opens, the **whole computer** lags — the mouse cursor goes
-slow/glitchy for a couple seconds, then recovers. System-wide cursor lag means Omi's startup
+User report: when the 小蜗 app opens, the **whole computer** lags — the mouse cursor goes
+slow/glitchy for a couple seconds, then recovers. System-wide cursor lag means 小蜗's startup
 saturates a *shared* resource (all-core CPU, GPU/DWM compositor, or the main process's ability
 to service window/compositor IPC), not just its own process.
 

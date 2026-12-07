@@ -1027,7 +1027,7 @@ struct ImportConnector: Identifiable {
       id: "x",
       title: "X (Twitter)",
       subtitle: "Your posts & bookmarks",
-      description: "Connect your X account so Omi learns from your tweets and bookmarks.",
+      description: "Connect your X account so 小蜗 learns from your tweets and bookmarks.",
       brand: .x,
       statusText: "Not connected",
       metricText: nil,
@@ -1038,7 +1038,7 @@ struct ImportConnector: Identifiable {
       id: "chatgpt",
       title: "ChatGPT",
       subtitle: "Memory import",
-      description: "Paste a memory export into Omi.",
+      description: "Paste a memory export into 小蜗.",
       brand: .chatgpt,
       statusText: "Optional",
       metricText: nil,
@@ -1049,7 +1049,7 @@ struct ImportConnector: Identifiable {
       id: "claude",
       title: "Claude",
       subtitle: "Memory import",
-      description: "Paste a memory export into Omi.",
+      description: "Paste a memory export into 小蜗.",
       brand: .claude,
       statusText: "Optional",
       metricText: nil,
@@ -1797,7 +1797,7 @@ struct ImportConnectorSheet: View {
     .shellConfirmation(
       isPresented: $showingDisconnectConfirmation,
       title: "Disconnect Google Calendar?",
-      message: "Omi will stop syncing and using your Google Calendar. Memories already imported into Omi will remain.",
+      message: "小蜗 will stop syncing and using your Google Calendar. Memories already imported into 小蜗 will remain.",
       confirmTitle: "Disconnect"
     ) {
       disconnectCalendar()
@@ -1838,7 +1838,7 @@ struct ImportConnectorSheet: View {
       }
 
       if connector.id == "local-files" {
-        Text("Omi reads files on this Mac to learn about your work. Nothing is uploaded.")
+        Text("小蜗 reads files on this Mac to learn about your work. Nothing is uploaded.")
           .scaledFont(size: OmiType.caption)
           .foregroundColor(Ink.secondary)
       }
@@ -1970,7 +1970,7 @@ struct ImportConnectorSheet: View {
     case "local-files":
       startRun(
         title: "Indexing local files",
-        detail: "Scanning your on-device files so Omi can use them in memory search.",
+        detail: "Scanning your on-device files so 小蜗 can use them in memory search.",
         availabilityText: "On-device index"
       ) { _ in
         await ConnectorImportOperations.rescanLocalFiles()
@@ -2179,7 +2179,7 @@ struct ImportConnectorSheet: View {
               .scaledFont(size: OmiType.caption, weight: .semibold)
               .foregroundColor(Ink.primary)
 
-            Text("Revoking Omi's future Calendar access. Imported memories will remain.")
+            Text("Revoking 小蜗's future Calendar access. Imported memories will remain.")
               .scaledFont(size: OmiType.caption)
               .foregroundColor(Ink.secondary)
               .fixedSize(horizontal: false, vertical: true)
@@ -2211,7 +2211,7 @@ struct ImportConnectorSheet: View {
               .foregroundColor(Ink.secondary)
               .fixedSize(horizontal: false, vertical: true)
 
-            Text("You can close this window now. Omi keeps importing in the background.")
+            Text("You can close this window now. 小蜗 keeps importing in the background.")
               .scaledFont(size: OmiType.caption)
               .foregroundColor(Ink.secondary)
               .fixedSize(horizontal: false, vertical: true)
@@ -2248,7 +2248,7 @@ struct ImportConnectorSheet: View {
       }
     } else {
       Text(
-        "Start the import here. Once it starts, you can close this window and Omi keeps importing in the background."
+        "Start the import here. Once it starts, you can close this window and 小蜗 keeps importing in the background."
       )
       .scaledFont(size: OmiType.caption)
       .foregroundColor(Ink.secondary)

@@ -10,7 +10,7 @@ import SwiftUI
 class TaskAgentSettings: ObservableObject, @unchecked Sendable {
   static let shared = TaskAgentSettings()
 
-  /// Whether "Work on this with Omi" (the task chat thread) is available.
+  /// Whether "Work on this with 小蜗" (the task chat thread) is available.
   @Published var isChatEnabled: Bool {
     didSet { UserDefaults.standard.set(isChatEnabled, forKey: "taskChatAgentEnabled") }
   }

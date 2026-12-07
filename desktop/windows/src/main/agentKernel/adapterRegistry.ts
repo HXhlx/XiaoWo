@@ -6,7 +6,7 @@
 // registry the kernel holds: it owns one AdapterWorkerPool per registered
 // adapter id and wraps every adapter factory in a contract-checking proxy that
 // asserts the id-conflation invariants on each openBinding/resumeBinding/
-// executeAttempt (INV-AGENT: no Omi/adapter id conflation).
+// executeAttempt (INV-AGENT: no 小蜗/adapter id conflation).
 
 import {
   assertAdapterAttemptResultContract,

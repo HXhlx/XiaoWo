@@ -345,7 +345,7 @@ class PushToTalkManager: ObservableObject {
   private var seenFinalSegmentIDs: Set<String> = []
   private var lastInterimText: String = ""
   /// Owns the "type <text>" branch of a turn: whether this utterance dictates
-  /// into the focused app instead of asking Omi, and the paste if it does.
+  /// into the focused app instead of asking 小蜗, and the paste if it does.
   private let voiceTypeSession = VoiceTypeSession()
   /// 60s of 16 kHz mono s16le.
   private var hasMicPermission: Bool = false
@@ -773,7 +773,7 @@ class PushToTalkManager: ObservableObject {
 
   // MARK: - Listening Lifecycle
 
-  /// True iff the user is on the Omi account (not BYOK) and has hit the monthly free-tier
+  /// True iff the user is on the 小蜗 account (not BYOK) and has hit the monthly free-tier
   /// chat-question limit. PTT turns count toward that limit (desktop_chat_realtime), so they
   /// must be gated by it too — same as typed chat (ChatProvider / floating bar). Without this,
   /// a free user over 30 questions could keep talking for free. Posts the same usage-limit
@@ -1915,7 +1915,7 @@ class PushToTalkManager: ObservableObject {
     voiceTurnCoordinator.publish(.transcriptionFinal(turnID: turnID, text: query))
 
     // This route's transcript already came from the backend, so it is the one
-    // pasted: the turn asks Omi nothing, so no query is dispatched and no
+    // pasted: the turn asks 小蜗 nothing, so no query is dispatched and no
     // response is awaited.
     if dictates {
       log("PushToTalkManager: voice typing consumed turn (\(query.count) chars)")
@@ -2017,14 +2017,14 @@ class PushToTalkManager: ObservableObject {
     }
   }
 
-  /// Captures one in-memory visual evidence object before Omi expands its PTT overlay.
+  /// Captures one in-memory visual evidence object before 小蜗 expands its PTT overlay.
   /// The realtime hub may later deliver these exact pixels only through the authorized
   /// screenshot tool; it must never take a second, pointer-selected screen capture.
   private func captureTurnScreenEvidence() -> CGImage? {
     guard let turnID = currentVoiceTurnID else { return nil }
     if skipsCompositorCaptureForAutomation {
       // Deferring compositor capture would run after overlay expansion and include
-      // Omi's own chrome. Skip it and record explicit unavailable skip-state.
+      // 小蜗's own chrome. Skip it and record explicit unavailable skip-state.
       // Realtime automation is excluded: it still needs the pre-overlay frame.
       RealtimeHubController.shared.installScreenEvidence(
         RealtimeScreenEvidenceCapture.unavailable(for: turnID, failure: .automationBypass))
@@ -3865,7 +3865,7 @@ class PushToTalkManager: ObservableObject {
 
   /// Puts a dictated turn in the chat transcript as `Typed: <text>`.
   ///
-  /// A dictation is still something the user said to Omi, so it belongs in the
+  /// A dictation is still something the user said to 小蜗, so it belongs in the
   /// same journal as a spoken question: without it the next turn cannot refer
   /// back to what was just written. This goes through the ordinary journal
   /// exchange the realtime voice surface already uses, so the record persists

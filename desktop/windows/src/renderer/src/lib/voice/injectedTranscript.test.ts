@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { formatAssistantLine, shouldInjectIntoLive, ASSISTANT_SPEAKER } from './injectedTranscript'
 
 describe('formatAssistantLine', () => {
-  it('formats an utterance with the Omi speaker and a stable id', () => {
+  it('formats an utterance with the 小蜗 speaker and a stable id', () => {
     const line = formatAssistantLine('Sure — I added that task.', 'u1')
     expect(line).toEqual({
       id: 'omi-voice-u1',

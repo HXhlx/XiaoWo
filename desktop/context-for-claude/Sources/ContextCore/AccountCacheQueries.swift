@@ -33,7 +33,7 @@ public struct CachedAccountRow: Sendable, Equatable {
 /// **Why it exists.** The Activity spine's account half was network-only, so a cold launch drew the
 /// local sessions it had — every one of them titled `Untitled conversation`, because a title is
 /// written by the backend when a transcript is uploaded — and sat there until three HTTP round trips
-/// came back. The shipping Omi app has never looked like that for the same data: its conversation
+/// came back. The shipping 小蜗 app has never looked like that for the same data: its conversation
 /// list is cache-first by construction (`ConversationRepository.load` reads SQLite, emits, *then*
 /// fetches), so it paints real titles in milliseconds. This is that arrangement, in this app's store.
 ///

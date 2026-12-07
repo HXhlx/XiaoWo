@@ -1718,7 +1718,7 @@ describe("kernel conversation journal", () => {
   // on whether the runtime already terminalized the row.
   it("rejects a late failure notice on a pre-terminalized empty failed turn but accepts one on a live turn", () => {
     const fixture = newSurface("main_chat", "chat", "failure-notice");
-    const notice = "Omi's AI service declined this request.";
+    const notice = "小蜗's AI service declined this request.";
 
     // (1) REJECT — the runtime discarded the turn first (user Stop, watchdog,
     // owner revocation, or a throw escaping the run), leaving an empty

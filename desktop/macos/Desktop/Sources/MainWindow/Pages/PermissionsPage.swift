@@ -40,7 +40,7 @@ struct PermissionsPage: View {
   }
 
   /// Bluetooth is only probed once the radio has been initialised, which happens when the user
-  /// actually has an Omi device in play. Reporting "Not Granted" for a permission that was never
+  /// actually has a 小蜗 device in play. Reporting "Not Granted" for a permission that was never
   /// asked about would be a claim the app cannot support — and a nag aimed at people who own no
   /// wearable. A proven grant still shows, so a later revocation is visible.
   private var showsBluetooth: Bool {
@@ -144,7 +144,7 @@ struct PermissionsPage: View {
       appState.refreshPermissionsForSettingsPage()
       // The user is most likely to grant something while this page is open, and most likely to
       // do it without leaving System Settings, so listen for the system's own signal rather
-      // than waiting for Omi to be activated again.
+      // than waiting for 小蜗 to be activated again.
       appState.startAccessibilityChangeObserver()
     }
     .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
@@ -556,14 +556,14 @@ struct MicrophonePermissionSection: View {
           }
         }
 
-        // Step 2: Find Omi and toggle ON
+        // Step 2: Find 小蜗 and toggle ON
         HStack(alignment: .top, spacing: OmiSpacing.sm) {
           Text("2.")
             .scaledFont(size: OmiType.body, weight: .semibold)
             .foregroundColor(Ink.secondary)
 
           VStack(alignment: .leading, spacing: OmiSpacing.xs) {
-            Text("Find \"Omi\" and toggle it ON")
+            Text("Find \"小蜗\" and toggle it ON")
               .scaledFont(size: OmiType.body)
               .foregroundColor(Ink.secondary)
 
@@ -678,7 +678,7 @@ struct ScreenRecordingPermissionSection: View {
       PermissionGrantedRow(
         icon: "rectangle.inset.filled.and.person.filled",
         title: "Screen Recording",
-        subtitle: "Lets Omi see your screen so it can pick up tasks and answer questions about what you're working on")
+        subtitle: "Lets 小蜗 see your screen so it can pick up tasks and answer questions about what you're working on")
     } else {
       PermissionActionCard(
         symbol: appState.isScreenRecordingStale
@@ -690,7 +690,7 @@ struct ScreenRecordingPermissionSection: View {
         title: "Screen Recording",
         description: appState.isScreenRecordingStale
           ? "Permission needs re-enabling after app update"
-          : "Lets Omi see your screen so it can pick up tasks and answer questions about what you're working on",
+          : "Lets 小蜗 see your screen so it can pick up tasks and answer questions about what you're working on",
         descriptionColor: appState.isScreenRecordingStale ? Ink.errorRed : Ink.secondary,
         borderColor: appState.isScreenRecordingStale
           ? Ink.errorRed.opacity(0.5) : Ink.hairline,
@@ -769,7 +769,7 @@ struct ScreenRecordingPermissionSection: View {
             .background(Circle().fill(Ink.primary))
 
           VStack(alignment: .leading, spacing: OmiSpacing.xs) {
-            Text("Come back to Omi and grant the permission")
+            Text("Come back to 小蜗 and grant the permission")
               .scaledFont(size: OmiType.body)
               .foregroundColor(Ink.secondary)
 
@@ -813,10 +813,10 @@ struct ScreenRecordingPermissionSection: View {
         .foregroundColor(Ink.primary)
 
       VStack(alignment: .leading, spacing: OmiSpacing.md) {
-        instructionStep(number: 1, text: "Click \"Open Settings\" below - this will make Omi appear in the list")
+        instructionStep(number: 1, text: "Click \"Open Settings\" below - this will make 小蜗 appear in the list")
         instructionStep(number: 2, text: "Find \"\(appName)\" in the Screen Recording list")
         instructionStep(number: 3, text: "Toggle the switch to enable screen recording")
-        instructionStep(number: 4, text: "Return to Omi - permission will update automatically")
+        instructionStep(number: 4, text: "Return to 小蜗 - permission will update automatically")
       }
 
       // Tutorial GIF
@@ -965,7 +965,7 @@ struct SystemAudioPermissionSection: View {
     case .unsupported:
       return "Requires macOS 14.4 or later"
     case .unknown:
-      return "Test access to confirm Omi can capture audio from other apps"
+      return "Test access to confirm 小蜗 can capture audio from other apps"
     }
   }
 
@@ -994,8 +994,8 @@ struct SystemAudioPermissionSection: View {
         VStack(alignment: .leading, spacing: OmiSpacing.md) {
           neutralInstructionStep(number: 1, text: "Click Test Access below")
           neutralInstructionStep(
-            number: 2, text: "If System Settings opens, enable Omi under Screen & System Audio Recording")
-          neutralInstructionStep(number: 3, text: "Return to Omi and click Test Access again")
+            number: 2, text: "If System Settings opens, enable 小蜗 under Screen & System Audio Recording")
+          neutralInstructionStep(number: 3, text: "Return to 小蜗 and click Test Access again")
         }
       }
 
@@ -1162,7 +1162,7 @@ struct NotificationPermissionSection: View {
         instructionStep(number: 2, text: "Click \"Allow\" to enable notifications")
         instructionStep(
           number: 3,
-          text: "Tip: In System Settings > Notifications > Omi, set style to \"Banners\" to see visual alerts")
+          text: "Tip: In System Settings > Notifications > 小蜗, set style to \"Banners\" to see visual alerts")
       }
 
       Button(action: {
@@ -1190,7 +1190,7 @@ struct NotificationPermissionSection: View {
 
 // MARK: - Accessibility Permission Section
 
-/// Accessibility is what lets Omi read *what* the user is looking at — the URL of the tab, the
+/// Accessibility is what lets 小蜗 read *what* the user is looking at — the URL of the tab, the
 /// path of the open document — rather than only that some window was frontmost. Without it the
 /// work index still records every visit, but every handle degrades to the window title it was
 /// meant to replace, and nothing anywhere says so.
@@ -1208,7 +1208,7 @@ struct AccessibilityPermissionSection: View {
       PermissionGrantedRow(
         icon: "accessibility",
         title: "Accessibility",
-        subtitle: "Lets Omi identify the document, page, or file you are working in")
+        subtitle: "Lets 小蜗 identify the document, page, or file you are working in")
     } else {
       PermissionActionCard(
         symbol: appState.isAccessibilityBroken ? "exclamationmark.triangle.fill" : "accessibility",
@@ -1217,7 +1217,7 @@ struct AccessibilityPermissionSection: View {
         title: "Accessibility",
         description: appState.isAccessibilityBroken
           ? "Permission needs re-enabling after app update"
-          : "Lets Omi identify the document, page, or file you are working in",
+          : "Lets 小蜗 identify the document, page, or file you are working in",
         descriptionColor: appState.isAccessibilityBroken ? Ink.errorRed : Ink.secondary,
         borderColor: appState.isAccessibilityBroken ? Ink.errorRed.opacity(0.5) : Ink.hairline,
         fillColor: appState.isAccessibilityBroken ? Ink.errorRed.opacity(0.05) : Ink.wash,
@@ -1246,7 +1246,7 @@ struct AccessibilityPermissionSection: View {
 
   private var normalGrantContent: some View {
     VStack(alignment: .leading, spacing: OmiSpacing.lg) {
-      Text("Without this, Omi can see that you were in an app, but not which page or file.")
+      Text("Without this, 小蜗 can see that you were in an app, but not which page or file.")
         .scaledFont(size: OmiType.body)
         .foregroundColor(Ink.secondary)
         .fixedSize(horizontal: false, vertical: true)
@@ -1259,7 +1259,7 @@ struct AccessibilityPermissionSection: View {
         instructionStep(number: 1, text: "Click \"Grant Access\" below")
         instructionStep(number: 2, text: "Find \"\(appName)\" in the Accessibility list")
         instructionStep(number: 3, text: "Toggle the switch to enable accessibility")
-        instructionStep(number: 4, text: "Return to Omi - permission will update automatically")
+        instructionStep(number: 4, text: "Return to 小蜗 - permission will update automatically")
       }
 
       Button(action: { appState.triggerAccessibilityPermission() }) {
@@ -1392,7 +1392,7 @@ struct AccessibilityPermissionSection: View {
   }
 }
 
-/// How Omi talks to the physical wearable at all — `BluetoothManager` opens a `CBCentralManager`
+/// How 小蜗 talks to the physical wearable at all — `BluetoothManager` opens a `CBCentralManager`
 /// to scan and connect. Denial breaks pairing and device audio with nothing else to show for it.
 struct BluetoothPermissionSection: View {
   @ObservedObject var appState: AppState
@@ -1402,11 +1402,11 @@ struct BluetoothPermissionSection: View {
       granted: appState.hasBluetoothPermission,
       icon: "wave.3.right",
       title: "Bluetooth",
-      subtitle: "Needed to pair and record with an Omi device",
+      subtitle: "Needed to pair and record with a 小蜗 device",
       steps: [
         "Click \"Open Settings\" below",
         "Find \"\(AppBuild.displayName)\" in the Bluetooth list",
-        "Toggle the switch on, then return to Omi",
+        "Toggle the switch on, then return to 小蜗",
       ],
       openSettings: { appState.openBluetoothPreferences() },
       identifier: "permissions.bluetooth.open-settings")
@@ -1423,11 +1423,11 @@ struct FullDiskAccessPermissionSection: View {
       granted: appState.hasFullDiskAccess,
       icon: "folder",
       title: "Full Disk Access",
-      subtitle: "Lets Omi read Apple Notes and search your files when you ask",
+      subtitle: "Lets 小蜗 read Apple Notes and search your files when you ask",
       steps: [
         "Click \"Open Settings\" below",
         "Find \"\(AppBuild.displayName)\" in the Full Disk Access list",
-        "Toggle the switch on, then return to Omi",
+        "Toggle the switch on, then return to 小蜗",
       ],
       openSettings: { appState.openFullDiskAccessPreferences() },
       identifier: "permissions.full-disk-access.open-settings")
@@ -1444,11 +1444,11 @@ struct AutomationPermissionSection: View {
       granted: appState.hasAutomationPermission,
       icon: "gearshape.2",
       title: "Automation",
-      subtitle: "Lets Omi see which app you're using",
+      subtitle: "Lets 小蜗 see which app you're using",
       steps: [
         "Click \"Open Settings\" below",
         "Find \"\(AppBuild.displayName)\" in the Automation list",
-        "Enable \"System Events\" beneath it, then return to Omi",
+        "Enable \"System Events\" beneath it, then return to 小蜗",
       ],
       openSettings: { appState.openAutomationPreferences() },
       identifier: "permissions.automation.open-settings")

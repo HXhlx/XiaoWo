@@ -4,7 +4,7 @@ import Foundation
 ///
 /// `LaunchAtLoginManager` owns the system call; this type owns the user's
 /// recorded intent and the one-shot default-on migration decision, so both are
-/// testable without `SMAppService`. Rule: Omi launches at login unless the user
+/// testable without `SMAppService`. Rule: 小蜗 launches at login unless the user
 /// turned it off in Settings. A fresh install starts on; an existing install is
 /// re-evaluated exactly once (V2) and enabled unless the decline marker exists.
 enum LaunchAtLoginPreference {

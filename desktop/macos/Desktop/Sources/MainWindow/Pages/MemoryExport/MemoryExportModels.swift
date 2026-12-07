@@ -42,7 +42,7 @@ struct MemoryExportConnectionPresentation: Equatable {
     } else {
       switch destination.mcpExecuteKind {
       case .directoryApp:
-        title = "Add Omi to ChatGPT"
+        title = "Add 小蜗 to ChatGPT"
       case .localAutonomous:
         title = "Do it for me"
       case .browserAutonomous:
@@ -79,7 +79,7 @@ struct AgentConnectionTestResult: Sendable {
   let localToolCount: Int
 
   var summary: String {
-    "Connection looks good: Omi returned \(hostedMemoryCount) hosted memories, and Desktop shared \(localToolCount) local tools."
+    "Connection looks good: 小蜗 returned \(hostedMemoryCount) hosted memories, and Desktop shared \(localToolCount) local tools."
   }
 }
 

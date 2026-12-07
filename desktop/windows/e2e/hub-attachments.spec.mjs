@@ -121,7 +121,7 @@ describe('Hub attachments', () => {
       await page.evaluate(() => {
         window.location.hash = '#/home'
       })
-      await page.waitForSelector('[aria-label="Ask omi anything"]', { timeout: 15000 })
+      await page.waitForSelector('[aria-label="Ask 小蜗 anything"]', { timeout: 15000 })
       const clip = await page.waitForSelector('[aria-label="Attach files"]', { timeout: 15000 })
       assert.ok(clip, 'paperclip renders in the resting hub')
       await page.screenshot({ path: path.join(shotsDir, 'hub-attach-01-resting.png') })

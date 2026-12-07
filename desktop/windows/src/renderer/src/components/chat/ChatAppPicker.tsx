@@ -72,12 +72,12 @@ export function ChatAppPickerView(props: {
         <button
           type="button"
           className="focus-ring flex items-center gap-2 rounded-lg px-2 py-1 text-left transition-colors hover:bg-white/10"
-              title={t('Chat assistant', '对话助手')}
-              aria-label={t('Select chat assistant', '选择对话助手')}
+          title={t('Chat assistant', '对话助手')}
+          aria-label={t('Select chat assistant', '选择对话助手')}
         >
           <AppIcon image={selected?.image ?? ''} size={22} />
           <span className="max-w-[160px] truncate text-[13px] font-medium text-white/90">
-          {selected ? selected.name : 'omi'}
+            {selected ? selected.name : 'omi'}
           </span>
           <ChevronDown className="h-3.5 w-3.5 text-white/40" />
         </button>
@@ -88,7 +88,7 @@ export function ChatAppPickerView(props: {
             Select Assistant
           </div>
 
-          {/* Default (no app) — the main Omi assistant. */}
+          {/* Default (no app) — the main 小蜗 assistant. */}
           <AssistantRow
             name="omi"
             author="Default assistant"

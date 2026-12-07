@@ -69,7 +69,7 @@ struct DesktopHomeView: View {
   @AppStorage(MemoryHubDestination.storageKey) private var memoryDestinationRawValue =
     MemoryHubDestination.memories.rawValue
   /// Reference instant for the top bar's "new since you were last here" counts —
-  /// updated to now whenever Omi resigns front (see the didResignActive handler).
+  /// updated to now whenever 小蜗 resigns front (see the didResignActive handler).
   @AppStorage("topBarNewSince") private var topBarNewSinceRaw: Double = 0
 
   // Settings sidebar state
@@ -454,7 +454,7 @@ struct DesktopHomeView: View {
     }
     .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
       reportAutomationState()
-      // Mark the moment Omi went to the background; anything created after this
+      // Mark the moment 小蜗 went to the background; anything created after this
       // shows in the top bar's "new since you were last here" counter.
       topBarNewSinceRaw = Date().timeIntervalSince1970
     }
@@ -463,12 +463,12 @@ struct DesktopHomeView: View {
       handleAutomationNavigation(notification)
     }
     .onReceive(NotificationCenter.default.publisher(for: .navigateToChat)) { _ in
-      // The global shortcut / notch "Ask Omi" opens the continuous chat, which
+      // The global shortcut / notch "Ask 小蜗" opens the continuous chat, which
       // is the shell's Chat route. Selecting it is idempotent, so no re-emit
       // loop guard is needed.
       chatFirstNavigation.selectPrimary(.chat)
     }
-    // "Continue in Omi" from the floating bar. The one shell has no second chat
+    // "Continue in 小蜗" from the floating bar. The one shell has no second chat
     // panel to consume the pending request on its behalf.
     .onReceive(NotificationCenter.default.publisher(for: .openMainChatRequested)) { _ in
       handleMainChatRequest()

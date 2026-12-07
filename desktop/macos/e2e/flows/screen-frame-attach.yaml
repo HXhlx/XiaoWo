@@ -22,7 +22,7 @@ covers:
   - desktop/macos/Desktop/Sources/Automation/DesktopAutomationActivationActions.swift
 steps:
   - id: SF1
-    name: The loader offers recent non-excluded frames (excluded apps and Omi never appear)
+    name: The loader offers recent non-excluded frames (excluded apps and 小蜗 never appear)
     bridge.action:
       name: recent_screen_frames_snapshot
       params:

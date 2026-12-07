@@ -187,7 +187,7 @@ const omi: OmiBridgeApi = {
   kgExecuteSql: (sql) => ipcRenderer.invoke('kg:executeSql', sql),
   readStickyNotes: () => ipcRenderer.invoke('integrations:stickyNotes:read'),
   signInWithProvider: (provider: SignInProvider) => ipcRenderer.invoke('auth:signIn', provider),
-  // --- Gmail session connector (Option B): Omi-owned login window + own-session
+  // --- Gmail session connector (Option B): 小蜗-owned login window + own-session
   // cookie replay. connect opens the login window and resolves once signed in. ---
   gmailSessionConnect: (email?: string) =>
     ipcRenderer.invoke('integrations:gmailSession:connect', email),
@@ -408,7 +408,7 @@ const omi: OmiBridgeApi = {
     ipcRenderer.on('byok:changed', listener)
     return () => ipcRenderer.removeListener('byok:changed', listener)
   },
-  // --- "Use omi memory anywhere" MCP export connectors ---
+  // --- "Use 小蜗 memory anywhere" MCP export connectors ---
   // The renderer relays its Firebase token + uid; main mints/reads the hosted key
   // and writes the tool's config itself (the key never crosses to the renderer).
   mcpStatus: (ownerUserId: string): Promise<McpExportsSnapshot> =>
@@ -773,10 +773,8 @@ const omiBar: OmiBarApi = {
     return () => ipcRenderer.removeListener('bar:parked', listener)
   },
   onPtt: (cb: (phase: 'down' | 'confirm' | 'up') => void) => {
-    const listener = (
-      _e: Electron.IpcRendererEvent,
-      phase: 'down' | 'confirm' | 'up'
-    ): void => cb(phase)
+    const listener = (_e: Electron.IpcRendererEvent, phase: 'down' | 'confirm' | 'up'): void =>
+      cb(phase)
     ipcRenderer.on('bar:ptt', listener)
     return () => ipcRenderer.removeListener('bar:ptt', listener)
   },

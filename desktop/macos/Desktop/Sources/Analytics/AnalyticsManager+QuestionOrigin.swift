@@ -3,7 +3,7 @@ import Foundation
 // Where a question came from, on top of which surface it was asked on.
 //
 // `question_asked` already answers "chat window or push-to-talk". It could not
-// answer "did Omi invite this question, or did the user arrive with it" — which
+// answer "did 小蜗 invite this question, or did the user arrive with it" — which
 // is the whole measurement for the grounded follow-up chip. 57% of asker-days
 // are exactly one question; a chip that works shows up as `followup` questions
 // with a continuation rate of its own, not as a bump in an undifferentiated

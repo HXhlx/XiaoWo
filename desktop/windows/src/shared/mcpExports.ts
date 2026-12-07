@@ -1,11 +1,11 @@
-// Shared constants + types for the "Use omi memory anywhere" MCP memory-bank
+// Shared constants + types for the "Use 小蜗 memory anywhere" MCP memory-bank
 // exports. Pure, browser-safe module: no Node built-ins, no Electron, no I/O —
 // imported by BOTH the main process (config writers, mint client) and the
 // renderer (connector UI). All wire values live here so the config a tool reads
 // and the copy the UI shows can never drift apart.
 //
 // Mirrors macOS's memory-export MCP flow: a hosted MCP key authenticates the
-// external tool against Omi's canonical hosted MCP endpoint (Streamable HTTP;
+// external tool against 小蜗's canonical hosted MCP endpoint (Streamable HTTP;
 // the backend keeps /v1/mcp/sse as a permanent compatibility alias), and each
 // config-write agent (Claude Code, Codex, OpenClaw, Hermes) points its MCP
 // client there.
@@ -14,9 +14,9 @@
 export const MCP_SERVER_KEY = 'omi-memory'
 
 /** Display name the hosted MCP key is minted under. */
-export const MCP_KEY_NAME = 'Omi Desktop'
+export const MCP_KEY_NAME = '小蜗 Desktop'
 
-/** Path of Omi's canonical hosted MCP endpoint (Streamable HTTP). */
+/** Path of 小蜗's canonical hosted MCP endpoint (Streamable HTTP). */
 export const MCP_PATH = '/v1/mcp'
 
 /** Legacy SSE-alias path older installs may still point at — a migration
@@ -38,7 +38,7 @@ export function mcpLegacyServerUrl(apiBase: string): string {
 
 /**
  * The `mcpServers["omi-memory"]` entry written into an HTTP-transport MCP client
- * config (Claude Code's ~/.claude.json). `type: "http"` is Omi's hosted
+ * config (Claude Code's ~/.claude.json). `type: "http"` is 小蜗's hosted
  * Streamable HTTP transport; the hosted key rides as a Bearer header.
  */
 export interface McpHttpServerEntry {
@@ -52,8 +52,8 @@ export function buildHttpServerEntry(url: string, key: string): McpHttpServerEnt
 }
 
 // --- Connector taxonomy -----------------------------------------------------
-// The non-"Ask Omi" rows of the export column. Two kinds:
-//   • 'config' — Omi writes the tool's MCP client config for it (needs a hosted
+// The non-"Ask 小蜗" rows of the export column. Two kinds:
+//   • 'config' — 小蜗 writes the tool's MCP client config for it (needs a hosted
 //     key). Claude Code ships now; codex/openclaw/hermes are gated behind a CLI
 //     presence check (a "requires <tool>" row when the CLI/config is absent).
 //   • 'cloud'  — a hosted OAuth connector (ChatGPT/Claude). No hosted key; an
@@ -141,8 +141,8 @@ export interface McpConnectResult {
 }
 
 // --- Cloud (OAuth) connectors -----------------------------------------------
-// ChatGPT and Claude connect to Omi's hosted MCP via the provider's OWN OAuth
-// flow against public OAuth clients (no hosted key). Omi can't drive the
+// ChatGPT and Claude connect to 小蜗's hosted MCP via the provider's OWN OAuth
+// flow against public OAuth clients (no hosted key). 小蜗 can't drive the
 // provider's form, so the assisted flow ("open & guide me") opens the connector
 // URL and shows an on-screen card of copy-rows the user pastes into it.
 

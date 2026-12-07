@@ -1,7 +1,7 @@
 // HarnessAdapter interface — harness-agnostic abstraction for AI harnesses
 //
 // Issue #6592: Support multiple AI harnesses via common interface.
-// Issue #6594: Pi-mono harness with Omi API proxy.
+// Issue #6594: Pi-mono harness with 小蜗 API proxy.
 
 import type { OutboundMessageDraft } from "../protocol.js";
 import type { RuntimeFailure } from "../runtime/failures.js";
@@ -11,9 +11,9 @@ import type { ArtifactRole, ResumeFidelity, RunMode } from "../runtime/types.js"
  * Configuration for creating a harness adapter.
  */
 export interface HarnessConfig {
-  /** Omi API base URL for pi-mono provider */
+  /** 小蜗 API base URL for pi-mono provider */
   omiApiBaseUrl?: string;
-  /** Firebase auth token for Omi API authentication */
+  /** Firebase auth token for 小蜗 API authentication */
 }
 
 /**
@@ -230,7 +230,7 @@ export const ADAPTER_CAPABILITY_MATRIX = {
       pinnedWorker: required("pi-mono keeps session state in the adapter process and must stay worker-pinned while active."),
       modelSwitching: required("pi-mono maps desktop model ids and sends set_model."),
       artifactEmission: unsupported("pi-mono runtime does not emit artifact references yet."),
-      toolSupport: required("pi-mono uses the Omi extension/tool relay path for tools."),
+      toolSupport: required("pi-mono uses the 小蜗 extension/tool relay path for tools."),
       restartOrphanSemantics: required("Startup reconciliation orphans active attempts and marks non-resumable bindings stale."),
     },
   },
@@ -264,7 +264,7 @@ export const ADAPTER_CAPABILITY_MATRIX = {
       pinnedWorker: unsupported("OpenClaw ACP sessions are native and do not require process-local pinned workers."),
       modelSwitching: unsupported("OpenClaw ACP does not currently expose session/set_model; model selection is configured in the OpenClaw gateway/agent."),
       artifactEmission: unsupported("OpenClaw ACP adapter does not emit artifact references yet."),
-      toolSupport: unsupported("OpenClaw ACP rejects per-session MCP servers; Omi tools are unavailable until configured through the OpenClaw gateway/agent."),
+      toolSupport: unsupported("OpenClaw ACP rejects per-session MCP servers; 小蜗 tools are unavailable until configured through the OpenClaw gateway/agent."),
       restartOrphanSemantics: required("Startup reconciliation orphans active attempts while preserving native-resumable OpenClaw bindings."),
     },
   },
@@ -321,7 +321,7 @@ export function adapterCredentialScopeFor(adapterId: ProductionAdapterId): Adapt
 }
 
 export interface OpenBindingInput {
-  /** Omi-owned correlation id. Adapters must not treat this as their native session id. */
+  /** 小蜗-owned correlation id. Adapters must not treat this as their native session id. */
   sessionId: string;
   cwd: string;
   model?: string;
@@ -337,7 +337,7 @@ export interface ResumeBindingInput extends OpenBindingInput {
 
 export interface AdapterBindingHandle {
   bindingId?: string;
-  /** Omi-owned correlation id. Runtime state uses this to group runs and bindings. */
+  /** 小蜗-owned correlation id. Runtime state uses this to group runs and bindings. */
   sessionId: string;
   adapterId: string;
   /** Adapter-owned native session id. This is the only id adapters should send back to native runtimes. */
@@ -351,16 +351,16 @@ export interface AdapterBindingHandle {
 export type OpenedBinding = AdapterBindingHandle;
 
 export interface AdapterAttemptContext {
-  /** Omi-owned correlation id for host/runtime bookkeeping only. */
+  /** 小蜗-owned correlation id for host/runtime bookkeeping only. */
   sessionId: string;
-  /** Omi/Firebase owner from the active Omi request context. Adapter payloads must not override this. */
+  /** 小蜗/Firebase owner from the active 小蜗 request context. Adapter payloads must not override this. */
   ownerId: string;
   /** Transport correlation for request-scoped tool relays. */
   requestId: string;
   clientId: string;
   runId: string;
   attemptId: string;
-  /** Opaque, attempt-bounded authority for Omi/Swift-backed tools. */
+  /** Opaque, attempt-bounded authority for 小蜗/Swift-backed tools. */
   toolCapabilityRef: string;
   /** Kernel-derived policy for adapter-native tools; request metadata cannot widen it. */
   builtInToolPolicy: "default" | "read_only";
@@ -481,7 +481,7 @@ export function assertAdapterBindingContract(binding: AdapterBindingHandle, oper
   }
   if (binding.adapterNativeSessionId === binding.sessionId) {
     throw new Error(
-      `${operation} conflated Omi sessionId ${binding.sessionId} with adapterNativeSessionId`
+      `${operation} conflated 小蜗 sessionId ${binding.sessionId} with adapterNativeSessionId`
     );
   }
 }
@@ -496,7 +496,7 @@ export function assertAdapterAttemptResultContract(
   }
   if (result.adapterSessionId === context.sessionId) {
     throw new Error(
-      `${operation} conflated Omi sessionId ${context.sessionId} with adapter native session id`
+      `${operation} conflated 小蜗 sessionId ${context.sessionId} with adapter native session id`
     );
   }
   if (result.adapterSessionId !== context.binding.adapterNativeSessionId) {

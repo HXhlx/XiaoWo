@@ -63,7 +63,7 @@ public enum ClaudeSkill {
 
         This Mac runs Context for Claude, which continuously records what the user says, hears, and
         has on screen, and serves it over the `\(ClaudeConfig.serverName)` MCP server together with their
-        full Omi account history. **You are not limited to the current conversation.** Never tell
+        full 小蜗 account history. **You are not limited to the current conversation.** Never tell
         this user you cannot see what they were doing, or ask them to paste something back that they
         have already lived through — call a tool instead.
 
@@ -78,8 +78,8 @@ public enum ClaudeSkill {
         | `conversations` / `transcript` | Find a conversation, then read it line by line. Use before writing anything that must be faithful to a call. |
         | `activity` | Where the time went — app and window blocks with totals. Standups, timesheets, weekly reviews. |
         | `status` | What was and was not recorded. Call this **before** telling the user something never happened. |
-        | `get_memories` | The durable facts Omi has learned about them, listed directly. |
-        | `create_memory` / `edit_memory` / `delete_memory` | Write to Omi's canonical memory store when they tell you something worth keeping, correct a fact, or ask you to forget one. |
+        | `get_memories` | The durable facts 小蜗 has learned about them, listed directly. |
+        | `create_memory` / `edit_memory` / `delete_memory` | Write to 小蜗's canonical memory store when they tell you something worth keeping, correct a fact, or ask you to forget one. |
 
         ## When to reach for them
 

@@ -12,7 +12,7 @@
 //
 // Sign-in: the spawned bridge (and the SDK it runs) reads OAuth credentials from
 // `<CLAUDE_CONFIG_DIR>/.credentials.json`. Startup pins CLAUDE_CONFIG_DIR to an
-// Omi-owned, ISOLATED dir (see ./agentConfigDir.ts) so the agent never touches
+// 小蜗-owned, ISOLATED dir (see ./agentConfigDir.ts) so the agent never touches
 // the user's real ~/.claude. The default-adapter spawn in acp.ts inherits the
 // parent environment (`{...process.env}`), so that pinned dir flows through
 // unchanged — and claudeOAuth.ts writes the credentials file to the same

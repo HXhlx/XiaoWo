@@ -783,7 +783,7 @@ extension SettingsContentView {
           } else {
             settingRow(
               title: "Omi Beta",
-              subtitle: "This app updates from the Beta feed and runs beside Omi.",
+              subtitle: "This app updates from the Beta feed and runs beside 小蜗.",
               settingId: "about.channel"
             ) {
               Text("Installed")
@@ -805,7 +805,7 @@ extension SettingsContentView {
               .scaledFont(size: OmiType.subheading, weight: .medium)
               .foregroundColor(Ink.primary)
 
-            Text("Get help from the Omi community and team")
+            Text("Get help from the 小蜗 community and team")
               .scaledFont(size: OmiType.body)
               .foregroundColor(Ink.secondary)
           }
@@ -830,7 +830,7 @@ extension SettingsContentView {
               .scaledFont(size: OmiType.subheading, weight: .medium)
               .foregroundColor(Ink.primary)
 
-            Text("Help us improve Omi")
+            Text("Help us improve 小蜗")
               .scaledFont(size: OmiType.body)
               .foregroundColor(Ink.secondary)
           }

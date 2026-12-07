@@ -80,7 +80,7 @@ final class DesktopStorageIdentityTests: XCTestCase {
     let beta = DesktopStorageIdentity(
       bundleIdentifier: DesktopStorageIdentity.betaProductionBundleIdentifier,
       localProfileEnabled: true,
-      localProfileStorageName: "Omi Harness")
+      localProfileStorageName: "小蜗 Harness")
 
     XCTAssertEqual(beta.applicationSupportPathComponents, ["Omi Beta"])
   }

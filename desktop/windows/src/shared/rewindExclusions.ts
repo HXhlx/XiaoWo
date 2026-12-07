@@ -1,6 +1,6 @@
 // Built-in Rewind capture exclusions. Always on (not user-editable), matched
 // case-insensitively as a substring — the same matcher as user-added exclusions.
-// NOTE: Omi's own main window is NOT excluded — it's intentionally captured like
+// NOTE: 小蜗's own main window is NOT excluded — it's intentionally captured like
 // any other app (see index.ts). Only the transient overlay HUD is hidden, via
 // setContentProtection in overlay/window.ts (not this list).
 

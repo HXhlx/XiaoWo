@@ -490,7 +490,7 @@ private struct AudioRecordingModeSwitcher: View {
 /// only needs somewhere local to hold the last read for SwiftUI to diff against.
 ///
 /// Deliberately separate from macOS's "Play user interface sound effects": that switch governs the
-/// swooshes, and this one governs everything Omi plays, including the completion chimes the system
+/// swooshes, and this one governs everything 小蜗 plays, including the completion chimes the system
 /// switch has no say over.
 private struct InterfaceSoundsRow: View {
   @State private var isEnabled = OmiUISound.isEnabled

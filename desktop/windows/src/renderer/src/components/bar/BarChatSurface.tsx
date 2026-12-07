@@ -1,5 +1,5 @@
 // The bar's expanded content — Mac-parity. The hub (list view) hosts an inline
-// "Ask Omi anything" input (Mac's AskAIInputView / .mainInput) plus the connected
+// "Ask 小蜗 anything" input (Mac's AskAIInputView / .mainInput) plus the connected
 // coding-agent rows; a send flips to the conversation INLINE in the panel (Mac's
 // showAIConversation / .mainResponse), with a back chevron to the hub. The chat is
 // a VIEWPORT over the main window's single engine: messages arrive as projected
@@ -54,10 +54,10 @@ function ChatBubbleIcon(): React.JSX.Element {
   )
 }
 
-/** The bar hub's static "Omi Chat" entry (Mac FloatingControlBarView's
+/** The bar hub's static "小蜗 Chat" entry (Mac FloatingControlBarView's
  *  notchOmiChatRow) — the assistant's own chat entry. A plain navigable ROW that
- *  opens the shared Omi conversation WITHOUT sending anything (pure view flip, no
- *  draft seeding). Sits between the Ask-Omi composer and the run pills. Styled
+ *  opens the shared 小蜗 conversation WITHOUT sending anything (pure view flip, no
+ *  draft seeding). Sits between the Ask-小蜗 composer and the run pills. Styled
  *  deliberately as a list row (leading chat glyph + trailing chevron), NOT like the
  *  input above it: an input-styled entry whose single click navigated was the
  *  reported #209 bug. Neutral only (no purple — brand rule). */
@@ -75,7 +75,7 @@ function OmiChatRow({ onOpen }: { onOpen: () => void }): React.JSX.Element {
         <ChatBubbleIcon />
       </span>
       <span className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-100">
-        {t('Omi Chat', '小蜗对话')}
+        {t('小蜗 Chat', '小蜗对话')}
       </span>
       <span
         aria-hidden="true"
@@ -88,7 +88,7 @@ function OmiChatRow({ onOpen }: { onOpen: () => void }): React.JSX.Element {
 }
 
 /** Leading status column shared by EVERY list row so all titles line up on one
- *  left margin (no ragged edge). The dot pulses when that row is active — Omi
+ *  left margin (no ragged edge). The dot pulses when that row is active — 小蜗
  *  thinking/speaking, or an agent running a task — and is a calm neutral marker
  *  otherwise. Neutral/emerald only (no purple — brand rule). */
 function RowStatusDot({ active }: { active: boolean }): React.JSX.Element {
@@ -237,15 +237,15 @@ export type BarChatSurfaceProps = {
    *  hub input is only focused once the surface actually opens. */
   expanded: boolean
   /** Title for the open conversation's header. The bar's chat is always the one
-   *  shared Omi thread (INV-CHAT-1), so this is "Omi Chat"; kept a prop so the
+   *  shared 小蜗 thread (INV-CHAT-1), so this is "小蜗 Chat"; kept a prop so the
    *  header stays data-driven rather than hardcoded. */
   conversationTitle: string
-  /** Open the inline Omi Chat conversation. The ONLY transition from the hub's
+  /** Open the inline 小蜗 Chat conversation. The ONLY transition from the hub's
    *  ask state (Mac's .mainInput) to the response state (.mainResponse), driven by
    *  a SEND (Enter or the Send button). */
   onOpenConversation: () => void
   /** Live/recent floating agent pills — one per spawned kernel run (B3). Each pill
-   *  row opens that run's OWN transcript (onOpenPill), never the shared Omi thread.
+   *  row opens that run's OWN transcript (onOpenPill), never the shared 小蜗 thread.
    *  This is the ONLY agent surface in the bar's hub (Mac parity: the list is
    *  strictly pills-for-actual-runs; there are no idle connected-agent rows —
    *  connecting agents lives in Settings → Agents). */
@@ -346,7 +346,7 @@ export function BarChatSurface(props: BarChatSurfaceProps): React.JSX.Element {
     p.setDraft('')
     resumeFollow()
     // Flip to the conversation BEFORE awaiting the send so the reply streams into
-    // the response state (always the shared Omi thread). A send refused by the
+    // the response state (always the shared 小蜗 thread). A send refused by the
     // usage limit still lands here and surfaces its notice + restored text inline,
     // exactly as an in-conversation refusal does.
     if (p.view === 'list') p.onOpenConversation()
@@ -416,9 +416,9 @@ export function BarChatSurface(props: BarChatSurfaceProps): React.JSX.Element {
       // key={view} remounts on every list⇄conversation switch so bar-view-enter
       // replays — the swap morphs in place instead of popping a new sheet.
       <div key="list" className="bar-view-enter flex flex-col gap-1 px-3 pb-3 pt-1">
-        {/* The hub's Ask-Omi input (Mac AskAIInputView / .mainInput). Clicking or
+        {/* The hub's Ask-小蜗 input (Mac AskAIInputView / .mainInput). Clicking or
             focusing it just puts the cursor here — it does NOT navigate (the old
-            "Omi Chat" row opened the conversation on a single click, the reported
+            "小蜗 Chat" row opened the conversation on a single click, the reported
             bug). Typing stays in place; only SEND (Enter or the button) flips to
             the conversation (.mainResponse), driven by submit()'s view-derived
             navigate. The shared draft (INV-CHAT-1) carries the text into the one
@@ -432,7 +432,7 @@ export function BarChatSurface(props: BarChatSurfaceProps): React.JSX.Element {
           onSubmit={submit}
           sendDisabled={sendDisabled}
           placeholder={t(
-            'Ask Omi anything…  ·  hold Space to talk',
+            'Ask 小蜗 anything…  ·  hold Space to talk',
             '向小蜗提问…  ·  按住 Space 说话'
           )}
           className="flex items-end gap-2 px-1 pb-1 pt-1"
@@ -446,14 +446,14 @@ export function BarChatSurface(props: BarChatSurfaceProps): React.JSX.Element {
           </div>
         ) : null}
 
-        {/* The static "Omi Chat" row (Mac notchOmiChatRow) — always present so the
-            shared Omi conversation is reachable from the bar without sending a
+        {/* The static "小蜗 Chat" row (Mac notchOmiChatRow) — always present so the
+            shared 小蜗 conversation is reachable from the bar without sending a
             message. A single click flips to the response state (no draft, no send).
             Sits above the run pills when any exist. */}
         <OmiChatRow onOpen={props.onOpenConversation} />
 
         {/* Live/recent spawned agent runs (B3) — the bar's only agent surface.
-            Each pill opens its OWN run transcript, not the shared Omi thread. */}
+            Each pill opens its OWN run transcript, not the shared 小蜗 thread. */}
         {props.pills.length > 0 ? (
           <div className="flex flex-col gap-1">
             {props.pills.map((pill) => (
@@ -510,7 +510,7 @@ export function BarChatSurface(props: BarChatSurfaceProps): React.JSX.Element {
         </div>
       ) : (
         <div className="px-4 pb-2 pt-1 text-sm text-neutral-500">
-          {t('Ask Omi anything, or hold Space to talk.', '向小蜗提问，或按住 Space 说话。')}
+          {t('Ask 小蜗 anything, or hold Space to talk.', '向小蜗提问，或按住 Space 说话。')}
         </div>
       )}
 
@@ -534,7 +534,7 @@ export function BarChatSurface(props: BarChatSurfaceProps): React.JSX.Element {
         onKeyUp={onComposerKeyUp}
         onSubmit={submit}
         sendDisabled={sendDisabled}
-        placeholder={t('Ask Omi…  ·  hold Space to talk', '向小蜗提问…  ·  按住 Space 说话')}
+        placeholder={t('Ask 小蜗…  ·  hold Space to talk', '向小蜗提问…  ·  按住 Space 说话')}
         className="flex items-end gap-2 px-3 pb-3 pt-2"
       />
     </div>

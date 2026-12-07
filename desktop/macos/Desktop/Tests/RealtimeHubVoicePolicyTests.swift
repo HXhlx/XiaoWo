@@ -4,7 +4,7 @@ import XCTest
 
 final class RealtimeHubVoicePolicyTests: XCTestCase {
   /// Both lanes pin a deep male voice so a quota failover changes the engine,
-  /// not who Omi sounds like. marin (female) regressing into the OpenAI lane
+  /// not who 小蜗 sounds like. marin (female) regressing into the OpenAI lane
   /// is exactly the drift this guards against.
   func testEveryProviderPinsItsDeepMaleVoice() {
     XCTAssertEqual(RealtimeHubVoicePolicy.voiceName(for: .gemini), "Charon")

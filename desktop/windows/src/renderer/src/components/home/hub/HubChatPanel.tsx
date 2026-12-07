@@ -69,7 +69,7 @@ export function HubChatPanel(props: {
             // something to say instead of rendering a void.
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
               <p className="text-[15px] font-medium text-home-ink">
-                {t('Ask omi anything', '随便问小蜗…')}
+                {t('Ask 小蜗 anything', '随便问小蜗…')}
               </p>
               <p className="max-w-sm text-[13px] text-home-muted">
                 {t(

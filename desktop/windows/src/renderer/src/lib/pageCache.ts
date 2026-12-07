@@ -9,7 +9,7 @@ export type ConversationRow = {
   subtitle: string
   preview: string
   source: 'cloud' | 'local'
-  // For local rows: distinguishes captured recordings from saved Omi chats so
+  // For local rows: distinguishes captured recordings from saved 小蜗 chats so
   // the list can badge them differently. Undefined for cloud rows.
   localKind?: 'recording' | 'chat'
   // For local recording rows in the sync outbox: 'pending' (queued/in-flight/
@@ -80,7 +80,7 @@ export function subscribeConversationsCache(cb: (rows: ConversationRow[]) => voi
 }
 
 // Notify a mounted Conversations list that the local store changed so it can
-// refresh in real time (e.g. while an Omi chat is being saved) without waiting
+// refresh in real time (e.g. while a 小蜗 chat is being saved) without waiting
 // for a remount. Subscribers should re-read local conversations only.
 const subscribers = new Set<() => void>()
 

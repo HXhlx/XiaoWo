@@ -3,7 +3,7 @@ import XCTest
 @testable import Omi_Computer
 
 /// Every echo string below was captured live on a named dev bundle with the wake word
-/// answering out loud: the microphone heard Omi and ambient capture returned it as the
+/// answering out loud: the microphone heard 小蜗 and ambient capture returned it as the
 /// primary speaker. Before this policy, barge-in halted playback on them — three times in
 /// one six-turn session, which is why a long answer stopped partway.
 final class VoicePlaybackEchoPolicyTests: XCTestCase {
@@ -36,12 +36,12 @@ final class VoicePlaybackEchoPolicyTests: XCTestCase {
   }
 
   /// The wake phrase inside the assistant's own answer is the loop this closes: without
-  /// it, Omi commands itself with its own words.
+  /// it, 小蜗 commands itself with its own words.
   func testAnswerCarryingTheWakePhraseIsEcho() {
     XCTAssertTrue(
       isEcho(
         "Only open my tasks now.",
-        spoken: "Omi open my tasks now."))
+        spoken: "小蜗 open my tasks now."))
   }
 
   /// Ambient capture returns a partial window while the rest is still playing.
@@ -92,7 +92,7 @@ final class VoicePlaybackEchoPolicyTests: XCTestCase {
     XCTAssertFalse(isEcho("okay sure", spoken: "Okay, sure, I can do that for you right now."))
   }
 
-  /// A command the user issues while Omi happens to be speaking similar words must still
+  /// A command the user issues while 小蜗 happens to be speaking similar words must still
   /// get through — the run of shared words is short relative to the utterance.
   func testCommandDuringPlaybackWithIncidentalWordOverlapIsNotEcho() {
     XCTAssertFalse(
@@ -103,7 +103,7 @@ final class VoicePlaybackEchoPolicyTests: XCTestCase {
 
   // MARK: - The user talking over playback
 
-  /// Captured live. While Omi is speaking there is no pause to close the transcription
+  /// Captured live. While 小蜗 is speaking there is no pause to close the transcription
   /// window on, so the barge-in landed inside the same 9-second window as the answer.
   /// Dropping the segment would eat the interruption — the one utterance that must never
   /// be lost — so the playback is consumed and the user's words survive.
@@ -111,9 +111,9 @@ final class VoicePlaybackEchoPolicyTests: XCTestCase {
     XCTAssertEqual(
       classify(
         "1. Ganges Ganga, India's most sacred river, and a vital water source. "
-          + "Omi, stop that and tell me the time is.",
+          + "小蜗, stop that and tell me the time is.",
         spoken: "1. Ganges (Ganga), India's most sacred river, and a vital water source."),
-      .keepResidue("Omi, stop that and tell me the time is."))
+      .keepResidue("小蜗, stop that and tell me the time is."))
   }
 
   /// The residue is sliced from the original string, not rebuilt from normalized words:
@@ -154,10 +154,10 @@ final class VoicePlaybackEchoPolicyTests: XCTestCase {
     XCTAssertEqual(
       classify(
         "One. Ganges, Ganga. India's most sacred river. "
-          + "Omi, stop that and tell me the time instead. "
+          + "小蜗, stop that and tell me the time instead. "
           + "One. Ganges, Ganga. India's most sacred river, a vital water source.",
         spoken: "1. Ganges (Ganga), India's most sacred river, a vital water source."),
-      .keepResidue("Omi, stop that and tell me the time instead"))
+      .keepResidue("小蜗, stop that and tell me the time instead"))
   }
 
   /// Captured live and initially leaked into the transcript: "9:29 PM" came back as
@@ -199,7 +199,7 @@ final class VoicePlaybackEchoPolicyTests: XCTestCase {
 
   /// Captured live: Parakeet returned the same sentence twice in one segment. The second
   /// copy survived as if the user had said it, because the backward walk started at the end
-  /// of the playback history instead of at the sentence — Omi had kept talking past it.
+  /// of the playback history instead of at the sentence — 小蜗 had kept talking past it.
   func testRepeatedSentenceInOneSegmentIsEntirelyEcho() {
     XCTAssertEqual(
       classify(
@@ -223,7 +223,7 @@ final class VoicePlaybackEchoPolicyTests: XCTestCase {
       .drop)
   }
 
-  /// The echo can start partway through the history when Omi has been talking a while.
+  /// The echo can start partway through the history when 小蜗 has been talking a while.
   func testEchoOfALaterSentenceInTheHistoryIsStillMatched() {
     XCTAssertEqual(
       classify(
@@ -239,16 +239,16 @@ final class VoicePlaybackEchoPolicyTests: XCTestCase {
     XCTAssertEqual(
       classify(
         "1. Mumbai, India's financial capital and home to Bollywood. "
-          + "Omi, stop and tell me the time. "
+          + "小蜗, stop and tell me the time. "
           + "3. Bengaluru, a major technology and startup hub.",
         spoken: "1. Mumbai, India's financial capital and home to Bollywood. "
           + "2. Delhi, the national capital. 3. Bengaluru, a major technology and startup hub."),
-      .keepResidue("Omi, stop and tell me the time"))
+      .keepResidue("小蜗, stop and tell me the time"))
   }
-  /// Live defect: Omi's own answer was written into the transcript as a second speaker,
+  /// Live defect: 小蜗's own answer was written into the transcript as a second speaker,
   /// and the user heard the reply twice in two voices.
   ///
-  /// Omi said "Wake Word"; the microphone returned "WakeMore". In an eight-token sentence
+  /// 小蜗 said "Wake Word"; the microphone returned "WakeMore". In an eight-token sentence
   /// that single garbled product name was enough: the closing "yet" followed a mismatch,
   /// so it could never reach two-in-a-row and never committed. Coverage came out 6 of 8 =
   /// 0.75, under the 0.80 floor, and the segment was kept.
@@ -263,7 +263,7 @@ final class VoicePlaybackEchoPolicyTests: XCTestCase {
         VoicePlaybackEchoPolicy.classify(
           transcript: incoming, spokenWords: VoicePlaybackEchoPolicy.words(spoken)),
         .drop,
-        "kept Omi's own answer against: \(spoken)")
+        "kept 小蜗's own answer against: \(spoken)")
     }
   }
 

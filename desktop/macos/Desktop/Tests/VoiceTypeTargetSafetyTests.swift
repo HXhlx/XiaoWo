@@ -601,7 +601,7 @@ final class VoiceTypeTargetSafetyTests: XCTestCase {
     XCTAssertEqual(blocked.statusHint, "Copied: turn on Accessibility to paste automatically")
     XCTAssertEqual(
       blocked.journalAcknowledgement,
-      "Copied to clipboard: Hello\n\nTurn on Accessibility for this Omi app "
+      "Copied to clipboard: Hello\n\nTurn on Accessibility for this 小蜗 app "
         + "(System Settings → Privacy & Security → Accessibility) to have dictation "
         + "paste at your cursor automatically.")
     XCTAssertEqual(blocked.text, "Hello")

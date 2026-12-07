@@ -1,6 +1,6 @@
-// Cloud (OAuth) MCP connectors — ChatGPT and Claude. These connect to Omi's
-// hosted MCP endpoint through the PROVIDER's own OAuth flow against Omi's public
-// PKCE OAuth clients; they need NO hosted key (secret is left blank). Omi can't
+// Cloud (OAuth) MCP connectors — ChatGPT and Claude. These connect to 小蜗's
+// hosted MCP endpoint through the PROVIDER's own OAuth flow against 小蜗's public
+// PKCE OAuth clients; they need NO hosted key (secret is left blank). 小蜗 can't
 // drive the provider's form, so the assisted flow opens the provider's connector
 // page and shows a guide card of copy-rows the user pastes in.
 //
@@ -39,7 +39,7 @@ export function buildCloudConnectors(apiBase: string): McpCloudConnectorInfo[] {
     title: 'Claude',
     connectorUrl: 'https://claude.ai/customize/connectors?modal=add-custom-connector',
     rows: [
-      { label: 'Name', value: 'Omi Memory' },
+      { label: 'Name', value: '小蜗 Memory' },
       { label: 'Server URL', value: serverUrl },
       { label: 'OAuth Client ID', value: CLAUDE_CLIENT_ID },
       { label: 'OAuth Client Secret', value: '', blank: true }
@@ -51,7 +51,7 @@ export function buildCloudConnectors(apiBase: string): McpCloudConnectorInfo[] {
     title: 'ChatGPT',
     connectorUrl: 'https://chatgpt.com/#settings/Connectors',
     rows: [
-      { label: 'Name', value: 'Omi Memory' },
+      { label: 'Name', value: '小蜗 Memory' },
       { label: 'Server URL', value: serverUrl },
       { label: 'OAuth Client ID', value: chatgptClientId(base) },
       { label: 'Client Secret', value: '', blank: true },

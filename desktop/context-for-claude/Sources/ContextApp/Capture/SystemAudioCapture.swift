@@ -6,7 +6,7 @@ import Foundation
 /// Captures everything the machine plays out of its speakers — the other side of a call —
 /// with a CoreAudio process tap (macOS 14.4+), converted to 16 kHz mono Int16 LE PCM.
 ///
-/// This is a direct port of Omi desktop's `SystemAudioCaptureService`, which is the proven
+/// This is a direct port of 小蜗 desktop's `SystemAudioCaptureService`, which is the proven
 /// implementation: global tap → private aggregate device → `AVAudioConverter` → IOProc.
 /// Every deviation from that shape has previously produced audible artifacts or phantom
 /// devices, so the structure is deliberately conservative.

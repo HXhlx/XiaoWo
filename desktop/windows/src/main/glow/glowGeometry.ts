@@ -124,7 +124,7 @@ export type GlowTargetInput = {
   /** DWM-cloaked: WS_VISIBLE yet composited away, so it paints nothing on screen
    *  (suspended UWP host, another virtual desktop). Framing it rings empty desktop. */
   cloaked: boolean
-  /** The foreground window belongs to Omi itself (the bar goes focusable when
+  /** The foreground window belongs to 小蜗 itself (the bar goes focusable when
    *  expanded). Never frame our own UI — the halo is feedback ABOUT another app. */
   ownWindow: boolean
 }

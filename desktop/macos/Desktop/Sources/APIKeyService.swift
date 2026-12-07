@@ -95,10 +95,10 @@ struct BYOKOwnerResetNotice: Codable, Equatable {
     switch reason {
     case .legacyUnownedKeys:
       return
-        "Omi cleared custom API keys saved before keys were linked to an account. This keeps them from being used by another account on this Mac. Add them again in Settings → Advanced → Developer Keys."
+        "小蜗 cleared custom API keys saved before keys were linked to an account. This keeps them from being used by another account on this Mac. Add them again in Settings → Advanced → Developer Keys."
     case .differentOwner:
       return
-        "Omi cleared custom API keys saved by another account on this Mac. Add your keys in Settings → Advanced → Developer Keys."
+        "小蜗 cleared custom API keys saved by another account on this Mac. Add your keys in Settings → Advanced → Developer Keys."
     }
   }
 }
@@ -360,7 +360,7 @@ final class APIKeyService: ObservableObject {
   /// provider is OpenRouter — the default — could hold a valid Gemini key, pick Gemini
   /// Live, and still be refused their own key, because OpenRouter has no realtime API
   /// and can never be the hub's provider. The turn then fell through to the managed
-  /// lane and failed on Omi billing while a paid-for key sat unused.
+  /// lane and failed on 小蜗 billing while a paid-for key sat unused.
   ///
   /// `chosenForVoice` is what separates that from the case the guard exists for: a key
   /// left behind by a provider the user has since moved off, which the failover path

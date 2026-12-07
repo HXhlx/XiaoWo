@@ -6,7 +6,7 @@ import Foundation
 // dropped and the OCR truncated, and a cursor needs the id and the untruncated text.
 import GRDB
 
-/// Pushes captured screen frames into the user's Omi account so the rest of Omi — chat, memories,
+/// Pushes captured screen frames into the user's 小蜗 account so the rest of 小蜗 — chat, memories,
 /// the phone app — can see what was on screen, not just what was said.
 ///
 /// This runs for the lifetime of the app, so every decision here is about being cheap and quiet:
@@ -628,7 +628,7 @@ final class ScreenActivityUploader: ObservableObject {
 
                 case 402:
                     return .paywalled(
-                        "Your Omi desktop trial has expired, so screen activity is no longer syncing. "
+                        "Your 小蜗 desktop trial has expired, so screen activity is no longer syncing. "
                             + "Everything stays captured on this Mac; upgrade your plan and sync resumes.")
 
                 default:
@@ -685,12 +685,12 @@ final class ScreenActivityUploader: ObservableObject {
     /// `>=` / `<=` against `strftime('%Y-%m-%d %H:%M:%S.000')` (`backend/database/screen_activity.py`).
     /// Those comparisons are lexicographic, so the separator is load-bearing: this used to send
     /// RFC-3339 (`2026-08-14T12:08:49Z`), and `'T'` (0x54) sorts above `' '` (0x20). Every row this
-    /// app wrote therefore sorted *after* every row the Omi desktop app wrote on the same day — an
+    /// app wrote therefore sorted *after* every row the 小蜗 desktop app wrote on the same day — an
     /// `end_date` on that day excluded all of ours, and an intra-day `start_date` admitted all of
-    /// them whatever their real time. Confirmed in live data: 71 Omi rows from 04:57Z, then all 64
+    /// them whatever their real time. Confirmed in live data: 71 小蜗 rows from 04:57Z, then all 64
     /// of ours through 12:08Z, with no interleaving at all.
     ///
-    /// The Omi desktop app never had this bug because it never formats anything: its `screenshots`
+    /// The 小蜗 desktop app never had this bug because it never formats anything: its `screenshots`
     /// row holds a `Date`, GRDB persists a `Date` as exactly this string in UTC, and its sync
     /// service forwards the stored text unchanged (`ScreenActivitySyncService.payloadRow`). Our
     /// `frames.capturedAt` is epoch seconds, so the same string has to be produced here.
@@ -732,7 +732,7 @@ final class ScreenActivityUploader: ObservableObject {
 
     // MARK: - Device identity
 
-    /// `{platform}_{hash}` — the same shape the Omi desktop client sends, because the backend's
+    /// `{platform}_{hash}` — the same shape the 小蜗 desktop client sends, because the backend's
     /// storage key is `"{clientDeviceId}-{id}"`. Local row ids restart at 1 on every install, so
     /// without this two Macs would write over each other's screen history.
     ///

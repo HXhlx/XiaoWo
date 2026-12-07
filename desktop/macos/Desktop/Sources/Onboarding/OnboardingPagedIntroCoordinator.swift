@@ -308,7 +308,7 @@ final class OnboardingPagedIntroCoordinator: ObservableObject {
       }
     }
 
-    return "Omi is still reading the sources you connected."
+    return "小蜗 is still reading the sources you connected."
   }
 
   func importedMemoryCount(for source: OnboardingMemoryLogSource) -> Int {
@@ -403,7 +403,7 @@ final class OnboardingPagedIntroCoordinator: ObservableObject {
 
     let panel = NSOpenPanel()
     panel.title = "Select your Apple Notes data folder"
-    panel.message = "Choose the Apple Notes group container so Omi can sync your notes."
+    panel.message = "Choose the Apple Notes group container so 小蜗 can sync your notes."
     panel.prompt = "Select Folder"
     panel.canChooseFiles = false
     panel.canChooseDirectories = true
@@ -1088,7 +1088,7 @@ final class OnboardingPagedIntroCoordinator: ObservableObject {
 
         let summary =
           result.profileSummary.isEmpty
-          ? "Your calendar is busy enough that Omi can start surfacing deadlines and prep work."
+          ? "Your calendar is busy enough that 小蜗 can start surfacing deadlines and prep work."
           : result.profileSummary
 
         await self.saveGraph(

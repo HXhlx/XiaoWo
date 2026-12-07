@@ -6,7 +6,7 @@ import Security
 /// The question is not rhetorical, and the reason it has its own type is that four builds of this app
 /// exist on a developer's Mac at once — the one in `/Applications`, the one still in `build/`,
 /// whatever `swift run` produced, and the XCTest runner — and exactly one of them may ever take an
-/// update. Omi solves the same problem with `AppBuild.allowsSparkleUpdates`; this is the same idea
+/// update. 小蜗 solves the same problem with `AppBuild.allowsSparkleUpdates`; this is the same idea
 /// narrowed to what this package can actually check about itself.
 ///
 /// **Every refusal below is a refusal to *start* Sparkle, not a refusal to check.** That distinction

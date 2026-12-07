@@ -42,12 +42,12 @@ enum SiriIntentTelemetry {
 }
 
 struct RememberIntent: AppIntent {
-  static let title: LocalizedStringResource = "Remember in Omi"
-  static let description = IntentDescription("Save a personal memory in Omi.")
+  static let title: LocalizedStringResource = "Remember in 小蜗"
+  static let description = IntentDescription("Save a personal memory in 小蜗.")
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
   static let openAppWhenRun = false
 
-  @Parameter(title: "What should Omi remember?") var text: String
+  @Parameter(title: "What should 小蜗 remember?") var text: String
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
     let saved = try await SiriIntentTelemetry.perform("remember") {
@@ -59,8 +59,8 @@ struct RememberIntent: AppIntent {
 }
 
 struct OpenOmiChatIntent: AppIntent {
-  static let title: LocalizedStringResource = "Open Omi chat"
-  static let description = IntentDescription("Open Omi's chat without asking a new question.")
+  static let title: LocalizedStringResource = "Open 小蜗 chat"
+  static let description = IntentDescription("Open 小蜗's chat without asking a new question.")
   static let isDiscoverable = false
   static let openAppWhenRun = true
   @Parameter(title: "Draft") var draft: String?
@@ -91,10 +91,10 @@ struct OpenOmiChatIntent: AppIntent {
   }
 }
 
-/// Siri can open chat directly without a free-text slot that competes with Ask Omi.
+/// Siri can open chat directly without a free-text slot that competes with Ask 小蜗.
 struct OpenOmiChatActionIntent: AppIntent {
-  static let title: LocalizedStringResource = "Open Omi chat"
-  static let description = IntentDescription("Open Omi chat to view or continue a conversation.")
+  static let title: LocalizedStringResource = "Open 小蜗 chat"
+  static let description = IntentDescription("Open 小蜗 chat to view or continue a conversation.")
   static let openAppWhenRun = true
 
   @MainActor
@@ -104,22 +104,22 @@ struct OpenOmiChatActionIntent: AppIntent {
 }
 
 struct AskOmiIntent: AppIntent {
-  static let title: LocalizedStringResource = "Ask Omi"
+  static let title: LocalizedStringResource = "Ask 小蜗"
   static let description = IntentDescription(
-    "Ask Omi a question about your conversations, memories, and tasks and get a spoken answer."
+    "Ask 小蜗 a question about your conversations, memories, and tasks and get a spoken answer."
   )
   // Siri must authenticate before reading personal answers aloud.
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
   static let openAppWhenRun = false
 
   static var parameterSummary: some ParameterSummary {
-    Summary("Ask Omi \(\.$question)")
+    Summary("Ask 小蜗 \(\.$question)")
   }
 
   @Parameter(
     title: "Question",
-    description: "A question for Omi to answer from your conversations, memories, and tasks.",
-    requestValueDialog: "What would you like to ask Omi?"
+    description: "A question for 小蜗 to answer from your conversations, memories, and tasks.",
+    requestValueDialog: "What would you like to ask 小蜗?"
   )
   var question: String
 
@@ -145,7 +145,7 @@ struct AskOmiIntent: AppIntent {
   static func rememberRedirectDialog(for question: String) -> String? {
     let lower = question.lowercased()
     guard lower.hasPrefix("remember ") || lower.hasPrefix("to remember ") else { return nil }
-    return "To save that, say 'Remember something in Omi' instead."
+    return "To save that, say 'Remember something in 小蜗' instead."
   }
 
   @MainActor
@@ -167,30 +167,30 @@ struct AskOmiIntent: AppIntent {
     case .draft:
       let continuation = Self.continuation(after: result, question: value, ownerID: ownerID)
       if #available(macOS 15.2, *) {
-        return .result(opensIntent: continuation, dialog: "Open Omi to finish your question in chat.")
+        return .result(opensIntent: continuation, dialog: "Open 小蜗 to finish your question in chat.")
       }
       _ = try await continuation.perform()
-      return .result(dialog: "Open Omi to finish your question in chat.")
+      return .result(dialog: "Open 小蜗 to finish your question in chat.")
     case .pending:
       let continuation = Self.continuation(after: result, question: value, ownerID: ownerID)
       if #available(macOS 15.2, *) {
         return .result(
-          opensIntent: continuation, dialog: "Omi couldn't finish the answer here. Open Omi chat to check it.")
+          opensIntent: continuation, dialog: "小蜗 couldn't finish the answer here. Open 小蜗 chat to check it.")
       }
       _ = try await continuation.perform()
-      return .result(dialog: "Omi couldn't finish the answer here. Open Omi chat to check it.")
+      return .result(dialog: "小蜗 couldn't finish the answer here. Open 小蜗 chat to check it.")
     case .answered(let answer):
       guard !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
         let continuation = Self.continuation(after: result, question: value, ownerID: ownerID)
         if #available(macOS 15.2, *) {
-          return .result(opensIntent: continuation, dialog: "Open Omi chat to continue.")
+          return .result(opensIntent: continuation, dialog: "Open 小蜗 chat to continue.")
         }
         _ = try await continuation.perform()
-        return .result(dialog: "Open Omi chat to continue.")
+        return .result(dialog: "Open 小蜗 chat to continue.")
       }
       // The full answer is persisted to the owner's chat, so a truncated spoken
       // answer must still say where the remainder can be read.
-      let spoken = answer.count > 450 ? String(answer.prefix(447)) + "… Open Omi chat for the rest." : answer
+      let spoken = answer.count > 450 ? String(answer.prefix(447)) + "… Open 小蜗 chat for the rest." : answer
       return .result(dialog: IntentDialog("\(spoken)"))
     }
   }
@@ -199,7 +199,7 @@ struct AskOmiIntent: AppIntent {
 @available(macOS 27, *)
 @AppIntent(schema: .notes.createNote)
 struct OmiCreateNoteIntent {
-  static let title: LocalizedStringResource = "Save a Memory in Omi"
+  static let title: LocalizedStringResource = "Save a Memory in 小蜗"
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
   var name: String
   var content: AttributedString?
@@ -232,7 +232,7 @@ struct OmiCreateNoteIntent {
 @available(macOS 27, *)
 @AppIntent(schema: .reminders.createReminder)
 struct OmiCreateTaskIntent {
-  static let title: LocalizedStringResource = "Add an Omi Task"
+  static let title: LocalizedStringResource = "Add a 小蜗 Task"
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
   var title: String
   var list: OmiListEntity?
@@ -280,7 +280,7 @@ struct OmiCreateTaskIntent {
 @available(macOS 27, *)
 @AppIntent(schema: .reminders.updateReminder)
 struct OmiCompleteTaskIntent {
-  static let title: LocalizedStringResource = "Complete an Omi Task"
+  static let title: LocalizedStringResource = "Complete a 小蜗 Task"
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
   var target: TaskEntity
   var title: String?
@@ -309,7 +309,7 @@ struct OmiCompleteTaskIntent {
 @AppEntity(schema: .reminders.section)
 struct OmiSectionEntity: IndexedEntity {
   static let defaultQuery = OmiSectionQuery()
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Omi Task Section")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "小蜗 Task Section")
   let id: String
   var name: String
   var list: OmiListEntity
@@ -322,7 +322,7 @@ struct OmiSectionQuery: EntityQuery {
 }
 
 struct StartListeningIntent: AppIntent {
-  static let title: LocalizedStringResource = "Start Listening in Omi"
+  static let title: LocalizedStringResource = "Start Listening in 小蜗"
   static let openAppWhenRun = true
 
   @MainActor
@@ -334,12 +334,12 @@ struct StartListeningIntent: AppIntent {
       app.startTranscription()
       try SiriListeningState.requireActive(isTranscribing: app.isTranscribing, isAwaitingMeeting: app.isAwaitingMeeting)
     }
-    return .result(dialog: "Omi is listening.")
+    return .result(dialog: "小蜗 is listening.")
   }
 }
 
 struct StopListeningIntent: AppIntent {
-  static let title: LocalizedStringResource = "Stop Listening in Omi"
+  static let title: LocalizedStringResource = "Stop Listening in 小蜗"
   static let openAppWhenRun = true
 
   @MainActor
@@ -349,7 +349,7 @@ struct StopListeningIntent: AppIntent {
       let completion = app.stopTranscription()
       await completion?.value
     }
-    return .result(dialog: "Omi stopped listening.")
+    return .result(dialog: "小蜗 stopped listening.")
   }
 }
 
@@ -381,13 +381,13 @@ struct OmiAppShortcuts: AppShortcutsProvider {
         "Ask a question in \(.applicationName)",
         "Ask \(.applicationName) something",
         "I have a question for \(.applicationName)",
-      ], shortTitle: "Ask Omi", systemImageName: "bubble.left.and.text.bubble.right")
+      ], shortTitle: "Ask 小蜗", systemImageName: "bubble.left.and.text.bubble.right")
     AppShortcut(
       intent: OpenOmiChatActionIntent(),
       phrases: [
         "Open \(.applicationName) chat",
         "Open chat in \(.applicationName)",
-      ], shortTitle: "Open Omi chat", systemImageName: "bubble.left.and.bubble.right")
+      ], shortTitle: "Open 小蜗 chat", systemImageName: "bubble.left.and.bubble.right")
     AppShortcut(
       intent: RememberIntent(),
       phrases: [

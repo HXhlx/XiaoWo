@@ -3,7 +3,7 @@
 //
 //  The mic used to cycle Off → Always On → Only Meetings on each click, with no menu and no
 //  confirmation, so one stray click could turn on always-on room recording. A control that changes
-//  what Omi records names the choices instead (ux-contract §2): this popover lists the three modes,
+//  what 小蜗 records names the choices instead (ux-contract §2): this popover lists the three modes,
 //  marks the current one, says under each what it records, and links to Settings → Transcription.
 //
 //  Keyboard: the popover takes focus when it opens; ↑/↓ move the highlight, Return or Space choose,

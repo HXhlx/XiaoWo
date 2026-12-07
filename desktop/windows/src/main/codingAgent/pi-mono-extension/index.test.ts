@@ -603,11 +603,14 @@ describe('macOS POSIX regex would have missed Windows-dangerous input', () => {
     expect(classifyBash('Remove-Item -Recurse -Force C:\\Windows')).toBeTruthy()
   })
 
-  it.skipIf(notOnWindows)('macOS write-path rules MISS "C:\\Windows\\System32\\..." while the Windows rule catches it', () => {
-    const winPath = 'C:\\Windows\\System32\\drivers\\etc\\hosts'
-    expect(macWritePathRules.some((r) => r.test(winPath))).toBe(false)
-    expect(classifyFileWrite(winPath)).toBeTruthy()
-  })
+  it.skipIf(notOnWindows)(
+    'macOS write-path rules MISS "C:\\Windows\\System32\\..." while the Windows rule catches it',
+    () => {
+      const winPath = 'C:\\Windows\\System32\\drivers\\etc\\hosts'
+      expect(macWritePathRules.some((r) => r.test(winPath))).toBe(false)
+      expect(classifyFileWrite(winPath)).toBeTruthy()
+    }
+  )
 })
 
 // ===========================================================================
@@ -781,7 +784,7 @@ describe('callSwiftTool relay wire protocol', () => {
   it('returns error when not connected', async () => {
     __resetOmiPipeForTest()
     const result = await __callSwiftToolForTest('execute_sql', { query: 'SELECT 1' })
-    expect(result).toBe('Error: not connected to Omi bridge')
+    expect(result).toBe('Error: not connected to 小蜗 bridge')
   })
 
   it('performs the hello/hello_ok handshake with OMI_BRIDGE_TOKEN before any tool_use', async () => {
@@ -801,15 +804,18 @@ describe('callSwiftTool relay wire protocol', () => {
     }
   })
 
-  it.skipIf(notOnWindows)('rejects the connect promise if the host closes before hello_ok', async () => {
-    const bridge = createMockBridge({ answerHello: false, onConnection: (s) => s.destroy() })
-    await listen(bridge)
-    try {
-      await expect(__connectOmiPipeForTest(bridge.pipePath)).rejects.toThrow(/handshake|closed/)
-    } finally {
-      closeBridge(bridge)
+  it.skipIf(notOnWindows)(
+    'rejects the connect promise if the host closes before hello_ok',
+    async () => {
+      const bridge = createMockBridge({ answerHello: false, onConnection: (s) => s.destroy() })
+      await listen(bridge)
+      try {
+        await expect(__connectOmiPipeForTest(bridge.pipePath)).rejects.toThrow(/handshake|closed/)
+      } finally {
+        closeBridge(bridge)
+      }
     }
-  })
+  )
 
   it('receives a result over the pipe (happy round-trip)', async () => {
     const bridge = createMockBridge({ onToolUse: echoToolResult })
@@ -932,7 +938,9 @@ describe('callSwiftTool relay wire protocol', () => {
     try {
       await __connectOmiPipeForTest(bridge.pipePath)
       const result = await __callSwiftToolForTest('execute_sql', { query: 'SELECT 1' })
-      expect(result).toBe('Error: Swift-backed Omi tools are disabled for this control-created run')
+      expect(result).toBe(
+        'Error: Swift-backed 小蜗 tools are disabled for this control-created run'
+      )
       expect(__omiPendingCallsForTest.size).toBe(0)
       expect(sawToolUse).toBe(false)
     } finally {
@@ -976,7 +984,7 @@ describe('callSwiftTool relay wire protocol', () => {
     try {
       await __connectOmiPipeForTest(bridge.pipePath)
       const result = await __callSwiftToolForTest('execute_sql', { query: 'SELECT 1' })
-      expect(result).toBe('Error: Omi bridge disconnected')
+      expect(result).toBe('Error: 小蜗 bridge disconnected')
       expect(__omiPendingCallsForTest.size).toBe(0)
     } finally {
       closeBridge(bridge)
@@ -1157,7 +1165,7 @@ describe('callSwiftTool lazy connect (context-file bridge target)', () => {
     await writeFile(ctx, JSON.stringify({ adapterId: 'pi-mono' })) // no bridgePipe/bridgeToken
     try {
       const result = await __callSwiftToolForTest('execute_sql', { query: 'SELECT 1' })
-      expect(result).toBe('Error: not connected to Omi bridge')
+      expect(result).toBe('Error: not connected to 小蜗 bridge')
       expect(__omiPendingCallsForTest.size).toBe(0)
     } finally {
       await rm(dir, { recursive: true, force: true })

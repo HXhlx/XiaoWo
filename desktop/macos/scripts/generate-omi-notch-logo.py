@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the notch-mode Omi logo SVG from the canonical app icon.
+"""Generate the notch-mode 小蜗 logo SVG from the canonical app icon.
 
-The source app icon is a white rounded square with the black Omi dot mark.
+The source app icon is a white rounded square with the black 小蜗 dot mark.
 This script extracts only the black dot geometry, writes a transparent SVG with
 white dots, rasterizes it, and reports fit metrics against the original mask.
 """
@@ -94,7 +94,7 @@ def svg_for_dots(dots: list[Dot]) -> str:
         [
             '<?xml version="1.0" encoding="UTF-8"?>',
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{min_x:.3f} {min_y:.3f} {view_width:.3f} {view_height:.3f}">',
-            "  <title>Omi notch logo</title>",
+            "  <title>小蜗 notch logo</title>",
             circles,
             "</svg>",
             "",

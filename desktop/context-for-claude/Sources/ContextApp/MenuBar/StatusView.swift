@@ -413,7 +413,7 @@ struct StatusView: View {
         .padding(.trailing, 4)
     }
 
-    /// Which Omi account the recordings land in, whether anything is stuck on the way there, and —
+    /// Which 小蜗 account the recordings land in, whether anything is stuck on the way there, and —
     /// when there is no account — the way back in.
     ///
     /// A recorder that is quietly not syncing looks identical to one that is, which is why the

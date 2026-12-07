@@ -129,7 +129,7 @@ describe.skipIf(!RUN_E2E)('real subprocess speaks MCP end to end', () => {
     const goals = await client.request('tools/call', { name: 'get_goals', arguments: {} })
     const goalsText = (goals.result as { content: Array<{ text: string }> }).content[0].text
     expect(goalsText).not.toContain('unknown_control_tool')
-    expect(goalsText).toMatch(/not signed in to Omi/)
+    expect(goalsText).toMatch(/not signed in to 小蜗/)
 
     const denied = await client.request('tools/call', {
       name: 'spawn_background_agent',

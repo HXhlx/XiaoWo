@@ -327,7 +327,7 @@ import XCTest
   /// choosing one of those under Advanced → Voice Model is choosing that provider for
   /// voice. Withholding the key because the *text* provider is something the hub can
   /// never use — OpenRouter has no realtime API, and is the default — sent the turn to
-  /// the managed lane, where it failed on Omi billing with the user's own key unspent.
+  /// the managed lane, where it failed on 小蜗 billing with the user's own key unspent.
   func testVoiceModelChoiceUnlocksItsOwnKeyWhileTextProviderDiffers() {
     clearAllBYOKKeys()
     UserDefaults.standard.set(BYOKLLMProvider.openrouter.rawValue, forKey: .byokLLMProvider)

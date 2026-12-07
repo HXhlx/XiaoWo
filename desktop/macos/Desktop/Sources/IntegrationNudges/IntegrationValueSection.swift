@@ -7,7 +7,7 @@ import SwiftUI
 /// Before this existed, a connector sheet said one line ("Import email history
 /// and follow-ups") and then showed a Connect button. That is a description of
 /// a mechanism, not a reason. This section names three things the user can do
-/// afterwards that they cannot do now, and states plainly what Omi reads — so
+/// afterwards that they cannot do now, and states plainly what 小蜗 reads — so
 /// the decision is informed from either entry point, the Apps tab or a nudge.
 struct IntegrationValueSection: View {
   let entry: IntegrationNudgeCatalogEntry

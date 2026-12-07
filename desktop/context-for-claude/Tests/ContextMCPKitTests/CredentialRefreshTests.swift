@@ -10,7 +10,7 @@ import XCTest
 /// `~/Library/Application Support/ContextForClaude/mcp-key` underneath it whenever it re-provisions.
 /// With the credential read once at construction and `.unauthorized` cached with an infinite TTL,
 /// those two facts combined into the worst failure this product has: a server that took one 401 in
-/// the morning told Claude "the Omi MCP API key was rejected (HTTP 401) … only this Mac's local
+/// the morning told Claude "the 小蜗 MCP API key was rejected (HTTP 401) … only this Mac's local
 /// capture is searchable" for the rest of the day, over a key file that had been replaced with a
 /// working one at 08:02 and answered 200 to `curl` with those exact bytes. Claude then states, with
 /// confidence and no hedge, that the user has no history — which is the one thing every tool in this

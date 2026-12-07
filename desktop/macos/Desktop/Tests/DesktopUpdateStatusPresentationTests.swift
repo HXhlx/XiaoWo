@@ -81,7 +81,7 @@ final class DesktopUpdateStatusPresentationTests: XCTestCase {
       restartImminent: true
     )
     XCTAssertEqual(kind, .restartImminent(version: "0.12.149"))
-    XCTAssertEqual(kind.title, "Update ready — Omi will restart")
+    XCTAssertEqual(kind.title, "Update ready — 小蜗 will restart")
     XCTAssertEqual(kind.checkActionTitle, "Restarting…")
   }
 

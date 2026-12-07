@@ -81,7 +81,7 @@ enum CloudConnectorFormAutomation {
       return "Error: server_url is required."
     }
 
-    let connectorName = nonEmptyString(args["name"]) ?? "Omi Memory"
+    let connectorName = nonEmptyString(args["name"]) ?? "小蜗 Memory"
     let clientID = nonEmptyString(args["oauth_client_id"]) ?? defaultOAuthClientID(for: provider)
     let clientSecret = nonEmptyString(args["oauth_client_secret"])
     let submit = (args["submit"] as? Bool) ?? false
@@ -148,7 +148,7 @@ enum CloudConnectorFormAutomation {
 
     guard accessibilityLooksUsable() else {
       return
-        "Error: Accessibility permission is not available to Omi, so the native connector form filler cannot inspect browser fields."
+        "Error: Accessibility permission is not available to 小蜗, so the native connector form filler cannot inspect browser fields."
     }
 
     if provider == "claude" {
@@ -362,7 +362,7 @@ enum CloudConnectorFormAutomation {
     guard !candidates.isEmpty else {
       CloudConnectorGuidanceOverlay.shared.presentInstructionCard(
         title: "Finish in Claude",
-        subtitle: "Click Add in the connector window to finish creating the Omi connector.",
+        subtitle: "Click Add in the connector window to finish creating the 小蜗 connector.",
         near: windowFrame
       )
       return true
@@ -387,7 +387,7 @@ enum CloudConnectorFormAutomation {
     let appName =
       (Bundle.main.infoDictionary?["CFBundleName"] as? String)
       ?? (Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String)
-      ?? "Omi"
+      ?? "小蜗"
     var anchor: CGRect?
     for _ in 0..<12 {
       if let frame = systemSettingsWindowAppKitFrame() {
@@ -847,7 +847,7 @@ enum CloudConnectorFormAutomation {
     }
     guard CGPreflightScreenCaptureAccess() else {
       return
-        "Error: Screen Recording permission is not available to Omi, so the native connector form filler cannot OCR Claude's hidden Add button."
+        "Error: Screen Recording permission is not available to 小蜗, so the native connector form filler cannot OCR Claude's hidden Add button."
     }
 
     let appElement = AXUIElementCreateApplication(target.app.processIdentifier)
@@ -902,7 +902,7 @@ enum CloudConnectorFormAutomation {
       activeTarget.state == .connectorDetailNotConnected
     else {
       return
-        "Error: Refusing Claude Connect because the active window is not the Omi connector detail page."
+        "Error: Refusing Claude Connect because the active window is not the 小蜗 connector detail page."
     }
 
     let appElement = AXUIElementCreateApplication(target.app.processIdentifier)
@@ -923,7 +923,7 @@ enum CloudConnectorFormAutomation {
 
     guard CGPreflightScreenCaptureAccess() else {
       return
-        "Error: Screen Recording permission is not available to Omi, so the native connector form filler cannot OCR the hidden Claude Connect button."
+        "Error: Screen Recording permission is not available to 小蜗, so the native connector form filler cannot OCR the hidden Claude Connect button."
     }
 
     guard

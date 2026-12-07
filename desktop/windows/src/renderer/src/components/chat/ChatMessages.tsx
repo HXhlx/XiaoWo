@@ -65,8 +65,8 @@ function CopyMessageButton({
     <button
       type="button"
       onClick={copy}
-        aria-label={copied ? t('Copied', '已复制') : t('Copy message', '复制消息')}
-        title={t('Copy message', '复制消息')}
+      aria-label={copied ? t('Copied', '已复制') : t('Copy message', '复制消息')}
+      title={t('Copy message', '复制消息')}
       className={`focus-ring pointer-events-none absolute bottom-1 ${side} ${
         compact ? 'h-5 w-5' : 'h-6 w-6'
       } flex items-center justify-center rounded-md text-white/50 opacity-0 transition-[opacity,color,background-color] hover:bg-white/10 hover:text-white/90 focus-visible:opacity-100 group-hover/msg:pointer-events-auto group-hover/msg:opacity-100`}
@@ -120,9 +120,9 @@ const MessageRow = memo(function MessageRow({
       )
     }
   }
-  // Bar chat (overlay): while Omi's reply is still pending — the last
+  // Bar chat (overlay): while 小蜗's reply is still pending — the last
   // assistant turn exists as an empty placeholder — show a standalone
-  // spinning Omi mark instead of a bubble of dots. A distinct element type means
+  // spinning 小蜗 mark instead of a bubble of dots. A distinct element type means
   // the real bubble mounts fresh (bubble-in pop-in) the moment content lands and
   // this loader is unmounted. The main window keeps its own indicators.
   if (variant === 'overlay' && isLast && sending && m.role === 'assistant' && !m.content) {

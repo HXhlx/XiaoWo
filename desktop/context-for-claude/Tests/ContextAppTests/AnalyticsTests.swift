@@ -21,9 +21,9 @@ final class AnalyticsPayloadTests: XCTestCase {
 
     /// **The single most consequential line in this file.**
     ///
-    /// Omi's macOS retention, activation and weekly-actives queries all scope on
+    /// 小蜗's macOS retention, activation and weekly-actives queries all scope on
     /// `properties.$os_name = 'macOS'`. Setting it here would silently enrol every Context for Claude
-    /// install into a four-month Omi trend line, and nothing would look wrong until somebody tried to
+    /// install into a four-month 小蜗 trend line, and nothing would look wrong until somebody tried to
     /// explain the jump.
     func testPayloadNeverSetsDollarOSName() {
         for event in AnalyticsEvent.everyShape {

@@ -30,7 +30,7 @@ enum PTTImmediateScreenCaptureIntent: Sendable {
 }
 
 enum PTTImmediateScreenTextSource: Equatable, Sendable {
-  /// Pixels frozen before the Omi overlay appeared. Empty or failed OCR stays
+  /// Pixels frozen before the 小蜗 overlay appeared. Empty or failed OCR stays
   /// on this capture; a later frontmost recapture would be a different surface.
   case preferredImage
   case liveFrontmostCapture
@@ -143,7 +143,7 @@ enum PTTContextVocabularyProvider {
     } else {
       activeWindowImage = nil
       if !activeAppName.isEmpty {
-        log("PTTContextVocabulary: skipped active-window OCR for Omi window (\(activeAppName))")
+        log("PTTContextVocabulary: skipped active-window OCR for 小蜗 window (\(activeAppName))")
       }
     }
 

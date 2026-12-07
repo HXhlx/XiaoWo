@@ -1,7 +1,7 @@
 version: 2
 name: integration-nudges
 tier: 2
-description: Opening an app Omi integrates with but has not connected offers the connection once, with budgets that stop it repeating.
+description: Opening an app 小蜗 integrates with but has not connected offers the connection once, with budgets that stop it repeating.
 app: non-prod
 covers:
   - desktop/macos/Desktop/Sources/IntegrationNudges/IntegrationConnectOrigin.swift
@@ -48,7 +48,7 @@ steps:
         trigger_kind: browser_site
 
   - id: S3
-    name: A site Omi has no integration for is not recognized
+    name: A site 小蜗 has no integration for is not recognized
     # LinkedIn has no macOS connector. Offering a connection that does not exist
     # is the worst failure this feature can have, so it gets its own step.
     bridge.action:

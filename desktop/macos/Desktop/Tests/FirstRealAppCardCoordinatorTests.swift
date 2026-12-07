@@ -166,9 +166,9 @@ final class FirstRealAppCardCoordinatorTests: XCTestCase {
     isOnboardingComplete = true
     coordinator.beginObservingActivationsIfReady()
 
-    // The user switches to Omi itself — the card is suppressed.
-    frontmost = (omiBundleID, "Omi")
-    coordinator.handleActivation(bundleIdentifier: omiBundleID, appName: "Omi")
+    // The user switches to 小蜗 itself — the card is suppressed.
+    frontmost = (omiBundleID, "小蜗")
+    coordinator.handleActivation(bundleIdentifier: omiBundleID, appName: "小蜗")
     scheduler.fire(after: FirstRealAppCardPolicy.requiredDwell)
 
     XCTAssertEqual(presented.count, 0)
@@ -251,8 +251,8 @@ final class FirstRealAppCardCoordinatorTests: XCTestCase {
     coordinator.start()
     isOnboardingComplete = true
 
-    frontmost = (omiBundleID, "Omi")
-    coordinator.handleActivation(bundleIdentifier: omiBundleID, appName: "Omi")
+    frontmost = (omiBundleID, "小蜗")
+    coordinator.handleActivation(bundleIdentifier: omiBundleID, appName: "小蜗")
     scheduler.fire(after: FirstRealAppCardPolicy.requiredDwell)
     XCTAssertTrue(presented.isEmpty)
 
@@ -471,9 +471,9 @@ final class FirstRealAppCardCoordinatorTests: XCTestCase {
     XCTAssertNil(store.consumeAttachment(), "a second composer must not re-take the frame")
 
     // A plain request owns the slot: no attachment may survive from before.
-    store.request(draft: "Continue in Omi")
+    store.request(draft: "Continue in 小蜗")
     XCTAssertNil(store.consumeAttachment())
-    XCTAssertEqual(store.consumeDraft(), "Continue in Omi")
+    XCTAssertEqual(store.consumeDraft(), "Continue in 小蜗")
   }
 
   /// A requester that must suspend before committing (the card's frame
@@ -487,11 +487,11 @@ final class FirstRealAppCardCoordinatorTests: XCTestCase {
 
     let generation = store.reserve()
     // A newer request overtakes the suspended card handoff.
-    store.request(draft: "Continue in Omi")
+    store.request(draft: "Continue in 小蜗")
 
     // The stale reservation sees it lost and drops its commit.
     XCTAssertTrue(generation < store.currentGeneration)
-    XCTAssertEqual(store.consumeDraft(), "Continue in Omi")
+    XCTAssertEqual(store.consumeDraft(), "Continue in 小蜗")
     XCTAssertNil(store.consumeAttachment())
   }
 

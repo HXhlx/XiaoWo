@@ -122,7 +122,7 @@ describe('AiProfileCard', () => {
     renderCard()
     fireEvent.click(await screen.findByText('Edit'))
     fireEvent.click(screen.getByText('Save'))
-    await waitFor(() => expect(screen.getByText(/Couldn't reach Omi/)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/Couldn't reach 小蜗/)).toBeTruthy())
     // Still in edit mode with the draft intact.
     expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe(profile.profileText)
   })

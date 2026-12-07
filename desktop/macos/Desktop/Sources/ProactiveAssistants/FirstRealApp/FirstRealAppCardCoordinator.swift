@@ -38,14 +38,14 @@ struct FirstRealAppCardMainQueueScheduler: FirstRealAppCardScheduling {
 }
 
 /// The first-real-app tap-to-ask card: once per fresh install, the first time
-/// the user brings a real app to the front after onboarding, Omi says it can
+/// the user brings a real app to the front after onboarding, 小蜗 says it can
 /// see it and offers the two ways to ask about it.
 ///
 /// **Why the card exists.** A third of new macOS users never ask a single
 /// question. The best-performing first question is about the screen — but 19%
-/// of those were asked while Omi's own window was frontmost, so Omi described
+/// of those were asked while 小蜗's own window was frontmost, so 小蜗 described
 /// its own onboarding. Meanwhile notch cards convert at ~2% because they are
-/// dead ends: nothing on them opens Ask Omi, and push-to-talk is discoverable
+/// dead ends: nothing on them opens Ask 小蜗, and push-to-talk is discoverable
 /// only as two hover lines. This card is the one that is not a dead end.
 ///
 /// **Split.** Exactly the shape `IntegrationNudgeCoordinator` uses: this type
@@ -169,10 +169,10 @@ final class FirstRealAppCardCoordinator {
       target.openMainAppChat(prefilledDraft: prompt, attachedFrame: nil)
       Task { @MainActor in
         // The boundary's JPEG encode runs detached; wait for it to publish.
-        // If Omi was already frontmost when the card was tapped, no boundary
+        // If 小蜗 was already frontmost when the card was tapped, no boundary
         // was recorded for this tap — fall back to the newest stored frame,
-        // whose loader excludes Omi and capture-excluded apps, so the
-        // referent can never be Omi's own window either way.
+        // whose loader excludes 小蜗 and capture-excluded apps, so the
+        // referent can never be 小蜗's own window either way.
         var frame = await RewindFrameLoader.shared.awaitSummonBoundary(recordedAfter: tappedAt)
         if frame == nil {
           frame = await RewindFrameLoader.shared.loadLatestAttachableFrame(
@@ -352,7 +352,7 @@ final class FirstRealAppCardCoordinator {
     dwell = nil
     guard !cardIsLive, state == .pending else { return }
     guard let bundleIdentifier, !bundleIdentifier.isEmpty else { return }
-    // Cheap pre-filter on the activation itself, so switching to Omi or to the
+    // Cheap pre-filter on the activation itself, so switching to 小蜗 or to the
     // Dock does not arm a three-second timer whose only job is to be discarded.
     guard evaluate(bundleIdentifier: bundleIdentifier, appName: appName).isFire else { return }
 

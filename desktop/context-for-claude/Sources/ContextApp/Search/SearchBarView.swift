@@ -660,7 +660,7 @@ private struct SearchField: NSViewRepresentable {
         // **The same size and the same family as the query, one weight lighter.** It used to be the
         // query's own semibold face, which on a bar that has no field well around it made an
         // untouched surface look like it already held a question — the prompt read as content, at
-        // the loudest weight on the whole surface. The shipping Omi search field draws its
+        // the loudest weight on the whole surface. The shipping 小蜗 search field draws its
         // placeholder at reading weight and its query heavier, and that contrast is the whole of
         // how a field says "nothing typed yet" when the glass gives it no other edge to say it
         // with. Only the weight moves: the rung is the same, so the contrast this bar needs over a

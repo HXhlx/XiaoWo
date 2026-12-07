@@ -11,7 +11,7 @@ enum ProactiveNotificationKind: String, Equatable, CaseIterable {
   /// category toggles, exactly as `.general` was.
   case functional
   /// Trial/plan messaging. Never journaled: it is product copy about billing,
-  /// not something Omi observed.
+  /// not something 小蜗 observed.
   case trial
   /// First-run permission help. Never journaled, for the same reason.
   case onboarding

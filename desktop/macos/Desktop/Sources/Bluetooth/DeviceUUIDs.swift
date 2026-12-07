@@ -4,7 +4,7 @@
 /// Ported from: omi/app/lib/services/devices/models.dart
 enum DeviceUUIDs {
 
-  // MARK: - Omi Device
+  // MARK: - 小蜗 Device
 
   enum Omi {
     // Main service

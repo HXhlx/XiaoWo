@@ -104,7 +104,7 @@ export function createGlowWindow(): BrowserWindow {
   // because it has interactive islands; the halo has none and must not consume a
   // single event: the user has to keep working in the window we are framing.
   win.setIgnoreMouseEvents(true)
-  // Deliberately NO setContentProtection here (unlike the bar). The bar is Omi's
+  // Deliberately NO setContentProtection here (unlike the bar). The bar is 小蜗's
   // private UI, so excluding it from capture protects the user. The halo is
   // feedback ABOUT the window the user is looking at — WDA_EXCLUDEFROMCAPTURE
   // would make it invisible to every screen capture and recording, including the
@@ -210,7 +210,7 @@ function currentPlan(): { plan: GlowPlan; handle: string | null } | null {
     minimized: frame.minimized,
     visible: frame.visible,
     cloaked: frame.cloaked,
-    // All of Omi's BrowserWindows are owned by this (the main/browser) process, so
+    // All of 小蜗's BrowserWindows are owned by this (the main/browser) process, so
     // a foreground window sharing our pid is our own UI — never frame it.
     ownWindow: frame.pid != null && frame.pid === process.pid
   })

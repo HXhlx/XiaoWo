@@ -2,7 +2,7 @@ import AppKit
 import Combine
 import Foundation
 
-/// Watches which app the user brings to the front and, when it is one Omi
+/// Watches which app the user brings to the front and, when it is one 小蜗
 /// integrates with but the user has not connected, offers the connection once.
 ///
 /// **Why this is not a `ProactiveAssistant`.** The assistant pipeline only runs
@@ -200,7 +200,7 @@ final class IntegrationNudgeCoordinator {
   func handleActivation(bundleIdentifier: String?, appName: String?) {
     cancelPendingWork()
     guard let bundleIdentifier, !bundleIdentifier.isEmpty else { return }
-    // Omi's own windows are not a trigger; nudging the user about an
+    // 小蜗's own windows are not a trigger; nudging the user about an
     // integration while they are already looking at the Apps tab is noise.
     guard bundleIdentifier != Bundle.main.bundleIdentifier else { return }
     // Switched off means switched off: no Accessibility window-title read, no
@@ -432,7 +432,7 @@ final class IntegrationNudgeCoordinator {
   }
 
   /// Window titles are content. Do not read one for an app the user excluded
-  /// from Rewind capture — that list is their statement about which apps Omi
+  /// from Rewind capture — that list is their statement about which apps 小蜗
   /// may look at, and it does not stop being true because a different feature
   /// is asking. Non-browsers need no title at all, so they never pay the
   /// Accessibility round-trip.

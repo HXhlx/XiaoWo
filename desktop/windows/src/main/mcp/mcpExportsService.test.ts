@@ -30,7 +30,7 @@ function mintResponse(id: string, key: string): Response {
   return {
     ok: true,
     status: 200,
-    json: async () => ({ id, name: 'Omi Desktop', key }),
+    json: async () => ({ id, name: '小蜗 Desktop', key }),
     text: async () => ''
   } as unknown as Response
 }
@@ -42,7 +42,7 @@ describe('McpExportsService.ensureKey', () => {
     const svc = new McpExportsService(store, fetchImpl as unknown as typeof fetch)
 
     const first = await svc.ensureKey('uid-A', TOKEN, API)
-    expect(first).toEqual({ id: 'k1', name: 'Omi Desktop', key: 'secret1' })
+    expect(first).toEqual({ id: 'k1', name: '小蜗 Desktop', key: 'secret1' })
     const second = await svc.ensureKey('uid-A', TOKEN, API)
     expect(second).toEqual(first)
     expect(fetchImpl).toHaveBeenCalledTimes(1) // reused, not re-minted
@@ -68,7 +68,7 @@ describe('McpExportsService.ensureKey', () => {
 describe('McpExportsService.rotateKey', () => {
   it('mints a new key and revokes the old one', async () => {
     const store = fakeStore()
-    store.write('uid-A', { id: 'old', name: 'Omi Desktop', key: 'oldsecret' })
+    store.write('uid-A', { id: 'old', name: '小蜗 Desktop', key: 'oldsecret' })
     const calls: Array<{ method: string; url: string }> = []
     const fetchImpl = vi.fn(async (url: string, init: { method: string }) => {
       calls.push({ method: init.method, url })
@@ -91,7 +91,7 @@ describe('McpExportsService.rotateKey', () => {
 
   it('keeps the existing key when the mint fails (mint-first safety)', async () => {
     const store = fakeStore()
-    store.write('uid-A', { id: 'old', name: 'Omi Desktop', key: 'oldsecret' })
+    store.write('uid-A', { id: 'old', name: '小蜗 Desktop', key: 'oldsecret' })
     const fetchImpl = vi.fn(
       async () =>
         ({

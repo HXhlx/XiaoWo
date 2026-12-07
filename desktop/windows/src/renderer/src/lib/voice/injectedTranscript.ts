@@ -1,5 +1,5 @@
 // Injected-transcript formatting (Phase 6). While the echo gate pauses the
-// always-on transcription feed, Omi's spoken words still belong in the record —
+// always-on transcription feed, 小蜗's spoken words still belong in the record —
 // injected from SOURCE TEXT (the provider's own output transcript / the TTS
 // input string), never re-transcribed from the speaker. Pure so formatting is
 // unit-testable; ContinuousSessionHost applies the result to the live store.

@@ -19,7 +19,7 @@ import SwiftUI
 /// nothing per-`Text` is mounted at all. `ChatSelectableTextPopover` already
 /// said so in its own header — it just kept that view outside the transcript.
 /// This brings it inside, so a reader drags across the answer in place, on
-/// their own turns as much as Omi's, and `⌘C` copies exactly what they
+/// their own turns as much as 小蜗's, and `⌘C` copies exactly what they
 /// highlighted.
 ///
 /// `.github/scripts/check_chat_selection_boundary.py` still forbids SwiftUI

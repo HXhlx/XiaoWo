@@ -33,7 +33,7 @@ enum MemoryExportCatalog {
           destination: .chatgpt,
           title: "ChatGPT / Codex",
           subtitle: "ChatGPT app or Codex CLI",
-          description: "Add Omi in ChatGPT or connect Codex locally — choose in setup."
+          description: "Add 小蜗 in ChatGPT or connect Codex locally — choose in setup."
         )
       default:
         return MemoryExportCatalogEntry(
@@ -325,7 +325,7 @@ final class MemoryExportDestinationSheetModel: ObservableObject {
         localToken: localToken)
       statusMessage = result.summary
     } catch {
-      errorMessage = "Omi couldn't test the connection: \(error.localizedDescription)"
+      errorMessage = "小蜗 couldn't test the connection: \(error.localizedDescription)"
     }
   }
 
@@ -352,7 +352,7 @@ final class MemoryExportDestinationSheetModel: ObservableObject {
           localToken: localToken),
         label: "Agent prompt")
       statusMessage =
-        "Prompt copied. Only share it with an agent you trust; it includes Omi access keys."
+        "Prompt copied. Only share it with an agent you trust; it includes 小蜗 access keys."
       return await MemoryExportService.shared.status(for: .agents)
     } catch {
       errorMessage = "Couldn't create the prompt: \(error.localizedDescription)"
@@ -366,7 +366,7 @@ final class MemoryExportDestinationSheetModel: ObservableObject {
 
   @Published var isExecuting = false
 
-  /// Hand the whole setup to Omi: create a task and run it through the standard
+  /// Hand the whole setup to 小蜗: create a task and run it through the standard
   /// execute flow (TasksStore.createTask + AgentPillsManager.spawn) — the same path
   /// the floating-bar "Execute" button uses. No new execution flow.
   func executeWithOmi(destination: MemoryExportDestination) async {
@@ -379,7 +379,7 @@ final class MemoryExportDestinationSheetModel: ObservableObject {
       mcpKey = await MemoryExportService.shared.storedMCPKey()
       switch outcome.mode {
       case .autonomous:
-        statusMessage = "Omi is setting this up — follow along in the floating bar."
+        statusMessage = "小蜗 is setting this up — follow along in the floating bar."
       case .assisted:
         statusMessage = outcome.taskTitle
       case .completed:
@@ -401,7 +401,7 @@ final class MemoryExportDestinationSheetModel: ObservableObject {
       switch destination {
       case .notion:
         if !NotionMCPConnector.shared.isConnected {
-          statusMessage = "Approve Omi in your browser…"
+          statusMessage = "Approve 小蜗 in your browser…"
           try await NotionMCPConnector.shared.connect()
         }
         let result = try await MemoryExportService.shared.exportToNotion()
@@ -689,12 +689,12 @@ struct MemoryExportDestinationSheet: View {
       agentSetupHeader
 
       VStack(alignment: .leading, spacing: OmiSpacing.sm) {
-        agentSetupBullet("Omi creates fresh connection keys for this prompt.")
+        agentSetupBullet("小蜗 creates fresh connection keys for this prompt.")
         agentSetupBullet(
           "Your agent can read synced memories and conversations, then use this Mac for screen history, screenshots, recaps, files, and tasks."
         )
         agentSetupBullet(
-          "The included Omi guide helps your agent choose the right context and ask before changing memories."
+          "The included 小蜗 guide helps your agent choose the right context and ask before changing memories."
         )
       }
 
@@ -718,7 +718,7 @@ struct MemoryExportDestinationSheet: View {
         }
         .buttonStyle(OmiButtonStyle(.secondary, size: .compact))
         .disabled(model.isLoadingMCPKey || model.isTestingAgentConnection)
-        .help("Test hosted and local Omi access")
+        .help("Test hosted and local 小蜗 access")
 
         Button {
           Task {
@@ -749,7 +749,7 @@ struct MemoryExportDestinationSheet: View {
           .background(Capsule().fill(Ink.listeningGreen.opacity(0.15)))
       }
       Text(
-        "Copy one setup prompt for your agent. It connects Omi memories through MCP, turns on local Desktop access through the Omi CLI, and includes a short Omi guide the agent can keep."
+        "Copy one setup prompt for your agent. It connects 小蜗 memories through MCP, turns on local Desktop access through the 小蜗 CLI, and includes a short 小蜗 guide the agent can keep."
       )
       .scaledFont(size: OmiType.caption)
       .foregroundColor(Ink.secondary)
@@ -790,29 +790,29 @@ struct MemoryExportDestinationSheet: View {
     switch destination.mcpExecuteKind {
     case .directoryApp:
       return
-        "Open Omi’s approved ChatGPT listing, then add Omi and authorize it in ChatGPT. Omi checks the connection when you return."
+        "Open 小蜗’s approved ChatGPT listing, then add 小蜗 and authorize it in ChatGPT. 小蜗 checks the connection when you return."
     case .localAutonomous:
       return
-        "Omi sets up \(destination.title) for you — it runs as an Omi task you can watch in the floating bar. If it gets stuck, use the manual steps below."
+        "小蜗 sets up \(destination.title) for you — it runs as a 小蜗 task you can watch in the floating bar. If it gets stuck, use the manual steps below."
     case .browserAutonomous:
       if MemoryExportExecutor.accessibilityPreflightMissing(for: destination) {
         return
-          "Omi needs Accessibility permission to use your signed-in browser for \(destination.title). If you prefer not to grant it, use the manual steps below."
+          "小蜗 needs Accessibility permission to use your signed-in browser for \(destination.title). If you prefer not to grant it, use the manual steps below."
       } else {
         return
-          "Omi uses your signed-in browser to set up \(destination.title). If sign-in or permissions block it, Omi will tell you exactly where it stopped."
+          "小蜗 uses your signed-in browser to set up \(destination.title). If sign-in or permissions block it, 小蜗 will tell you exactly where it stopped."
       }
     case .assisted:
       if destination.assistedOverlayHint != nil {
         return
-          "Omi opens \(destination.title) and shows an on-screen card — copy each value with one click and paste it into the form."
+          "小蜗 opens \(destination.title) and shows an on-screen card — copy each value with one click and paste it into the form."
       }
       return
-        "Omi opens \(destination.title) and copies your key, then you confirm the quick steps below."
+        "小蜗 opens \(destination.title) and copies your key, then you confirm the quick steps below."
     }
   }
 
-  /// "Execute" — hands the whole setup to Omi to run as a task.
+  /// "Execute" — hands the whole setup to 小蜗 to run as a task.
   private var executeBlock: some View {
     VStack(alignment: .leading, spacing: OmiSpacing.sm) {
       if let completion = executePresentation.completion {
@@ -822,7 +822,7 @@ struct MemoryExportDestinationSheet: View {
           Image(systemName: "sparkles")
             .scaledFont(size: OmiType.body, weight: .semibold)
             .foregroundColor(Ink.secondary)
-          Text(destination.mcpExecuteKind == .directoryApp ? "Connect in ChatGPT" : "Let Omi do it")
+          Text(destination.mcpExecuteKind == .directoryApp ? "Connect in ChatGPT" : "Let 小蜗 do it")
             .scaledFont(size: OmiType.subheading, weight: .semibold)
             .foregroundColor(Ink.primary)
           Text(destination.mcpExecuteKind == .directoryApp ? "ONE CLICK" : "FASTEST")
@@ -850,7 +850,7 @@ struct MemoryExportDestinationSheet: View {
           }
         } label: {
           ConnectionModalActionButton(
-            title: model.isExecuting ? "Starting Omi…" : executeButtonTitle,
+            title: model.isExecuting ? "Starting 小蜗…" : executeButtonTitle,
             isConnected: isConnected
           )
         }
@@ -1009,7 +1009,7 @@ struct MemoryExportDestinationSheet: View {
         .foregroundColor(Ink.secondary)
         .fixedSize(horizontal: false, vertical: true)
 
-      mcpCodeRow(label: "Name", value: "Omi Memory", copyLabel: "Name")
+      mcpCodeRow(label: "Name", value: "小蜗 Memory", copyLabel: "Name")
 
       mcpCodeRow(
         label: "Remote MCP server URL",
@@ -1042,7 +1042,7 @@ struct MemoryExportDestinationSheet: View {
         .foregroundColor(Ink.secondary)
         .fixedSize(horizontal: false, vertical: true)
 
-      mcpCodeRow(label: "Name", value: "Omi Memory", copyLabel: "Name")
+      mcpCodeRow(label: "Name", value: "小蜗 Memory", copyLabel: "Name")
       mcpCodeRow(
         label: "Connection / server URL",
         value: MemoryExportDestination.mcpServerURL,
@@ -1149,8 +1149,8 @@ struct MemoryExportDestinationSheet: View {
     case .notion:
       let notionConnected = NotionMCPConnector.shared.isConnected
       let notionSteps = [
-        "Click Connect and approve Omi in your browser",
-        "Omi creates an Omi Memories page in your workspace. Hit Sync anytime to refresh",
+        "Click Connect and approve 小蜗 in your browser",
+        "小蜗 creates a 小蜗 Memories page in your workspace. Hit Sync anytime to refresh",
         "Find the page in your Notion sidebar or search",
       ]
       VStack(alignment: .leading, spacing: OmiSpacing.md) {
@@ -1158,7 +1158,7 @@ struct MemoryExportDestinationSheet: View {
           title: notionConnected ? "Connected to Notion" : "Not connected yet",
           value: notionConnected
             ? (NotionMCPConnector.shared.memoriesPageURL?.absoluteString
-              ?? "First Sync creates your Omi Memories page.")
+              ?? "First Sync creates your 小蜗 Memories page.")
             : "One browser approval connects your workspace."
         )
 
@@ -1191,14 +1191,14 @@ struct MemoryExportDestinationSheet: View {
     case .obsidian:
       let obsidianSteps = [
         "Choose your vault folder",
-        "Omi writes your memories to Omi/Memories.md and opens Obsidian. Hit Sync anytime to refresh",
-        "If Obsidian asks “Do you trust the author of this vault?”, pick either option. Omi only adds a Markdown note",
+        "小蜗 writes your memories to Omi/Memories.md and opens Obsidian. Hit Sync anytime to refresh",
+        "If Obsidian asks “Do you trust the author of this vault?”, pick either option. 小蜗 only adds a Markdown note",
       ]
       VStack(alignment: .leading, spacing: OmiSpacing.md) {
         selectedLocationCard(
           title: model.obsidianVaultPath.isEmpty ? "No vault selected yet" : "Selected vault",
           value: model.obsidianVaultPath.isEmpty
-            ? "Pick your Obsidian vault once, then Omi will keep refreshing `Omi/Memories.md`."
+            ? "Pick your Obsidian vault once, then 小蜗 will keep refreshing `Omi/Memories.md`."
             : model.obsidianVaultPath
         )
 
@@ -1228,7 +1228,7 @@ struct MemoryExportDestinationSheet: View {
     case .chatgpt, .claude, .gemini:
       VStack(alignment: .leading, spacing: OmiSpacing.md) {
         Text(
-          "Omi will generate a Markdown memory pack, copy the prompt and export together, reveal the file in Finder, and open \(destination.title)."
+          "小蜗 will generate a Markdown memory pack, copy the prompt and export together, reveal the file in Finder, and open \(destination.title)."
         )
         .scaledFont(size: OmiType.body)
         .foregroundColor(Ink.secondary)

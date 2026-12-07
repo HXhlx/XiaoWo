@@ -113,7 +113,7 @@ struct DailySummaryRecord: Decodable, Identifiable, Equatable {
   /// One memory the day actually produced, addressed by its canonical id.
   ///
   /// This is the identity `knowledge_nuggets` never had. `knowledge_nuggets` is LLM prose about
-  /// the day; a `LearnedMemory` is a row in the memory store, so the card can show what Omi
+  /// the day; a `LearnedMemory` is a row in the memory store, so the card can show what 小蜗
   /// actually stored and the owner can accept, reject, or correct it through the existing memory
   /// endpoints. Review state (`user_review` / `edited`) is deliberately *not* on the wire here:
   /// clients read it live from the memory, so a vote on the phone shows on the Mac.

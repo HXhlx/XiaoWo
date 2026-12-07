@@ -219,7 +219,7 @@ describe("runtime stdio contract", () => {
       ownerId: "owner-contract",
       sessionId: resolved.sessionId,
       turnId: "turn-oversized-relay",
-      prompt: "Check Omi's screen-recording permission status.",
+      prompt: "Check 小蜗's screen-recording permission status.",
       mode: "act",
     });
     const begun = await fixture.waitForMessage(
@@ -295,7 +295,7 @@ describe("runtime stdio contract", () => {
     store.close();
   });
 
-  it("relays an external ACP adapter's Omi tool call through the tools server it launched", async () => {
+  it("relays an external ACP adapter's 小蜗 tool call through the tools server it launched", async () => {
     const here = dirname(fileURLToPath(import.meta.url));
     const work = mkdtempSync(join(tmpdir(), "omi-external-adapter-"));
     const outputPath = join(work, "report.json");
@@ -376,7 +376,7 @@ describe("runtime stdio contract", () => {
       };
       expect(report.omiToolsStderr).not.toContain("No OMI_BRIDGE_PIPE set");
       expect(report.toolResponse.result?.content[0]?.text).toContain("1 row");
-      // The relay socket is a capability: only Omi's own tools server gets it.
+      // The relay socket is a capability: only 小蜗's own tools server gets it.
       const byName = new Map(report.servers.map((server) => [server.name, server.envNames]));
       expect(byName.get("omi-tools")).toContain("OMI_BRIDGE_PIPE");
       expect(byName.get("notes")).toEqual(expect.arrayContaining(["OMI_TEST_MARKER"]));

@@ -4,7 +4,7 @@ import { assistantGate, wrapFeed, GATE_TTL_MS, GATE_REASSERT_MS } from './assist
 afterEach(() => assistantGate.setSpeaking(false))
 
 describe('assistantGate.wrapFeed', () => {
-  it('passes frames through while Omi is silent', () => {
+  it('passes frames through while 小蜗 is silent', () => {
     const got: number[] = []
     const feed = wrapFeed((n: number) => got.push(n))
     feed(1)
@@ -17,7 +17,7 @@ describe('assistantGate.wrapFeed', () => {
     const feed = wrapFeed((n: number) => got.push(n))
     feed(1)
     assistantGate.setSpeaking(true)
-    feed(2) // Omi's own voice — must never reach the transcription feed
+    feed(2) // 小蜗's own voice — must never reach the transcription feed
     feed(3)
     assistantGate.setSpeaking(false)
     feed(4)

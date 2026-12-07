@@ -22,8 +22,8 @@ export const CHAT_RATE_LIMIT_RETRIES = 2
 
 /** Interim line shown in the pending assistant bubble WHILE a rate-limited send is
  *  backing off to retry. Honest + non-blaming, consistent with DegradedModeNotice
- *  ("Omi’s servers are busy."). */
-export const CHAT_BUSY_RETRY_INTERIM = 'Omi’s servers are busy. Retrying…'
+ *  ("小蜗’s servers are busy."). */
+export const CHAT_BUSY_RETRY_INTERIM = '小蜗’s servers are busy. Retrying…'
 
 /**
  * True when a failed send should be auto-retried: a transient backend rate limit

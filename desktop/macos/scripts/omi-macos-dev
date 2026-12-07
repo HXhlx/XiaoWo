@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Agent-oriented diagnostics and safe cleanup for macOS Omi dev bundles.
+"""Agent-oriented diagnostics and safe cleanup for macOS 小蜗 dev bundles.
 
 This tool intentionally manages only identity-derived `com.omi.omi-*` bundles.
-It never reads Keychain data, database content, or the shared legacy Omi root.
+It never reads Keychain data, database content, or the shared legacy 小蜗 root.
 JSON is the default stdout contract; use --human for interactive inspection.
 """
 

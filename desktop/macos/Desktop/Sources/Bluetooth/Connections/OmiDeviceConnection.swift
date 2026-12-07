@@ -3,7 +3,7 @@ import Combine
 import Foundation
 import os.log
 
-/// Device connection implementation for Omi and OpenGlass devices
+/// Device connection implementation for 小蜗 and OpenGlass devices
 /// Ported from: omi/app/lib/services/devices/omi_connection.dart
 final class OmiDeviceConnection: BaseDeviceConnection {
 

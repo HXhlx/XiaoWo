@@ -56,7 +56,7 @@ That's everything I have.`
     expect(parseMemoryDump('\n\n   \n')).toEqual([])
   })
 
-  // The offline fallback path when re-importing a file Omi itself exported: none
+  // The offline fallback path when re-importing a file 小蜗 itself exported: none
   // of the exporter's own scaffolding (title, "_Exported …_" stamp, category
   // headings) may survive as a memory, but every real content line must.
   describe('round-trips the real exporter without leaking scaffolding', () => {
@@ -75,7 +75,7 @@ That's everything I have.`
     })
 
     it('drops the title, export stamp, and category headings', () => {
-      expect(parsed).not.toContain('Omi Memories')
+      expect(parsed).not.toContain('小蜗 Memories')
       expect(parsed.some((l) => /^exported/i.test(l))).toBe(false)
       for (const cat of ['Personal', 'Work', 'Preferences']) {
         expect(parsed).not.toContain(cat)

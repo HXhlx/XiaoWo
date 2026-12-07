@@ -23,7 +23,7 @@ enum ConversationDeleteOutcome: Equatable, Sendable {
     case .deleted: return "Conversation deleted"
     case .alreadyDeleted: return "Conversation was already deleted"
     case .busy(let retryAfter):
-      return "Omi is finishing another account task. Try again in \(Int(ceil(retryAfter))) seconds."
+      return "小蜗 is finishing another account task. Try again in \(Int(ceil(retryAfter))) seconds."
     case .failed(let message): return message
     }
   }

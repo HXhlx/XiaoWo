@@ -53,11 +53,11 @@ final class RewindAllTimeSearchTests: XCTestCase {
       .appendingPathComponent("users", isDirectory: true)
       .appendingPathComponent(testUserId, isDirectory: true)
 
-    // Fail loudly rather than quietly writing into the user's real Omi directory if the storage
+    // Fail loudly rather than quietly writing into the user's real 小蜗 directory if the storage
     // redirection ever stops working.
     XCTAssertTrue(
       FileManager.default.fileExists(atPath: userDir.appendingPathComponent("omi.db").path),
-      "the test database must live under the throwaway storage root, not in the user's Omi data")
+      "the test database must live under the throwaway storage root, not in the user's 小蜗 data")
   }
 
   override func tearDown() async throws {

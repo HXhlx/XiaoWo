@@ -1,4 +1,4 @@
-// Gemini embeddings, via Omi's desktop-backend proxy. Main-process twin of the
+// Gemini embeddings, via 小蜗's desktop-backend proxy. Main-process twin of the
 // renderer's `lib/geminiClient.ts` (same base URL, same Firebase Bearer auth —
 // the backend injects the real Gemini key), and a faithful port of the macOS
 // embedding client: `gemini-embedding-001`, RETRIEVAL_DOCUMENT for stored OCR

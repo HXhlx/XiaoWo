@@ -99,7 +99,7 @@ final class ChatDiscoverabilityTests: XCTestCase {
   func testToolPromptDoesNotPinStaleToolCount() {
     let prompt = ChatPrompts.desktopChat
     XCTAssertFalse(prompt.contains("You have 7 tools"))
-    XCTAssertFalse(prompt.contains("You have \(DesktopCapabilityRegistry.desktopToolNames.count) Omi tools"))
+    XCTAssertFalse(prompt.contains("You have \(DesktopCapabilityRegistry.desktopToolNames.count) 小蜗 tools"))
   }
 
   func testDesktopPromptDistinguishesPublicWebFromPrivateOmiRetrieval() {

@@ -5,7 +5,7 @@ import Foundation
 /// One memory the day produced, as the card addresses it.
 ///
 /// The card renders memories, not prose. `knowledge_nuggets` is an LLM sentence about the day with
-/// no identity behind it: the reader cannot tell Omi it is wrong, because there is nothing to be
+/// no identity behind it: the reader cannot tell 小蜗 it is wrong, because there is nothing to be
 /// wrong *about*. A `MemoryReviewItem` is a row in the memory store, so ✓ / ✗ / Fix are real
 /// mutations on a real record and the verdict survives to the next extraction.
 struct MemoryReviewItem: Identifiable, Equatable, Sendable {
@@ -421,7 +421,7 @@ enum MemoryReviewCardRegistry {
   }
 
   /// The gate as a parameter, because `AppBuild.isNonProduction` reads `Bundle.main`, and under
-  /// `swift test` that is the test runner rather than an Omi bundle — so a test asserting the
+  /// `swift test` that is the test runner rather than a 小蜗 bundle — so a test asserting the
   /// production no-op would pass for the wrong reason and a test asserting the registration
   /// could not run at all.
   static func register(_ store: MemoryReviewCardStore, enabled: Bool) {

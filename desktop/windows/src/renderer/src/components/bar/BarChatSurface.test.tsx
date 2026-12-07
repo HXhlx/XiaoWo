@@ -37,7 +37,7 @@ function makeProps(overrides: Partial<BarChatSurfaceProps> = {}): BarChatSurface
     chat: baseChat,
     view: 'list',
     expanded: true,
-    conversationTitle: 'Omi Chat',
+    conversationTitle: '小蜗 Chat',
     onOpenConversation: vi.fn(),
     pills: [],
     onOpenPill: vi.fn(),
@@ -76,7 +76,7 @@ function renderLiveSurface(
         chat={baseChat}
         view="conversation"
         expanded={true}
-        conversationTitle="Omi Chat"
+        conversationTitle="小蜗 Chat"
         onOpenConversation={vi.fn()}
         pills={[]}
         onOpenPill={vi.fn()}
@@ -95,19 +95,19 @@ function renderLiveSurface(
     )
   }
   render(<Harness />)
-  return screen.getByPlaceholderText(/Ask Omi/i) as HTMLTextAreaElement
+  return screen.getByPlaceholderText(/Ask 小蜗/i) as HTMLTextAreaElement
 }
 
 afterEach(() => cleanup())
 
 describe('BarChatSurface', () => {
-  it('list: the hub hosts the Ask-Omi input, and clicking/focusing it does NOT navigate', () => {
-    // Regression for the reported bug: the hub used to be an "Omi Chat" row whose
+  it('list: the hub hosts the Ask-小蜗 input, and clicking/focusing it does NOT navigate', () => {
+    // Regression for the reported bug: the hub used to be an "小蜗 Chat" row whose
     // single click opened the conversation. Mac (AskAIInputView / .mainInput) puts
     // an inline focused input here instead — clicking/focusing just seats the
     // cursor; nothing navigates until the user sends.
     const props = renderSurface({ view: 'list' })
-    const input = screen.getByPlaceholderText(/Ask Omi/i)
+    const input = screen.getByPlaceholderText(/Ask 小蜗/i)
     expect(input).toBeTruthy()
     fireEvent.click(input)
     fireEvent.focus(input)
@@ -116,10 +116,10 @@ describe('BarChatSurface', () => {
 
   it('list: Enter in the hub input sends ONCE and opens the conversation with the typed text', () => {
     // The send is the only transition to the response state (.mainInput → .mainResponse):
-    // onSubmit fires exactly once, the surface flips to the Omi thread (null target),
+    // onSubmit fires exactly once, the surface flips to the 小蜗 thread (null target),
     // and the shared draft is cleared (INV-CHAT-1 — one thread carries the text).
     const props = renderSurface({ view: 'list', draft: 'what is on my calendar' })
-    fireEvent.keyDown(screen.getByPlaceholderText(/Ask Omi/i), { key: 'Enter' })
+    fireEvent.keyDown(screen.getByPlaceholderText(/Ask 小蜗/i), { key: 'Enter' })
     expect(props.onSubmit).toHaveBeenCalledTimes(1)
     expect(props.onSubmit).toHaveBeenCalledWith('what is on my calendar')
     expect(props.onOpenConversation).toHaveBeenCalledTimes(1)
@@ -135,7 +135,7 @@ describe('BarChatSurface', () => {
 
   it('list: an empty draft cannot send (Enter is a no-op, Send is disabled)', () => {
     const props = renderSurface({ view: 'list', draft: '' })
-    fireEvent.keyDown(screen.getByPlaceholderText(/Ask Omi/i), { key: 'Enter' })
+    fireEvent.keyDown(screen.getByPlaceholderText(/Ask 小蜗/i), { key: 'Enter' })
     expect(props.onSubmit).not.toHaveBeenCalled()
     expect(props.onOpenConversation).not.toHaveBeenCalled()
     expect((screen.getByText('Send') as HTMLButtonElement).disabled).toBe(true)
@@ -143,7 +143,7 @@ describe('BarChatSurface', () => {
 
   it('list: Esc with text clears the draft in place and does NOT navigate (Mac: clears inline)', () => {
     const props = renderSurface({ view: 'list', draft: 'draft text' })
-    fireEvent.keyDown(screen.getByPlaceholderText(/Ask Omi/i), { key: 'Escape' })
+    fireEvent.keyDown(screen.getByPlaceholderText(/Ask 小蜗/i), { key: 'Escape' })
     expect(props.setDraft).toHaveBeenCalledWith('')
     expect(props.onOpenConversation).not.toHaveBeenCalled()
     expect(props.onSubmit).not.toHaveBeenCalled()
@@ -153,7 +153,7 @@ describe('BarChatSurface', () => {
     // An already-idle hub lets Esc bubble to BarApp's window handler (which hides
     // the bar) — the local handler only intercepts when there is text to clear.
     const props = renderSurface({ view: 'list', draft: '' })
-    fireEvent.keyDown(screen.getByPlaceholderText(/Ask Omi/i), { key: 'Escape' })
+    fireEvent.keyDown(screen.getByPlaceholderText(/Ask 小蜗/i), { key: 'Escape' })
     expect(props.setDraft).not.toHaveBeenCalled()
   })
 
@@ -164,7 +164,7 @@ describe('BarChatSurface', () => {
     window.addEventListener('keydown', onWindowKeyDown)
     try {
       renderSurface({ view: 'list', draft: '   ' })
-      fireEvent.keyDown(screen.getByPlaceholderText(/Ask Omi/i), { key: 'Escape' })
+      fireEvent.keyDown(screen.getByPlaceholderText(/Ask 小蜗/i), { key: 'Escape' })
       expect(onWindowKeyDown).toHaveBeenCalledTimes(1)
     } finally {
       window.removeEventListener('keydown', onWindowKeyDown)
@@ -181,7 +181,7 @@ describe('BarChatSurface', () => {
     try {
       const withText = makeProps({ view: 'list', draft: 'unsent question' })
       const { unmount } = render(<BarChatSurface {...withText} />)
-      fireEvent.keyDown(screen.getByPlaceholderText(/Ask Omi/i), { key: 'Escape' })
+      fireEvent.keyDown(screen.getByPlaceholderText(/Ask 小蜗/i), { key: 'Escape' })
       expect(withText.setDraft).toHaveBeenCalledWith('')
       expect(onWindowKeyDown).not.toHaveBeenCalled()
       unmount()
@@ -189,7 +189,7 @@ describe('BarChatSurface', () => {
 
       const empty = makeProps({ view: 'list', draft: '' })
       render(<BarChatSurface {...empty} />)
-      fireEvent.keyDown(screen.getByPlaceholderText(/Ask Omi/i), { key: 'Escape' })
+      fireEvent.keyDown(screen.getByPlaceholderText(/Ask 小蜗/i), { key: 'Escape' })
       expect(empty.setDraft).not.toHaveBeenCalled()
       expect(onWindowKeyDown).toHaveBeenCalledTimes(1)
     } finally {
@@ -205,20 +205,20 @@ describe('BarChatSurface', () => {
     // focus; flip expanded → it focuses (Mac AskAIInputView focusOnAppear).
     const props = makeProps({ view: 'list', expanded: false })
     const { rerender } = render(<BarChatSurface {...props} />)
-    const input = screen.getByPlaceholderText(/Ask Omi/i)
+    const input = screen.getByPlaceholderText(/Ask 小蜗/i)
     expect(document.activeElement).not.toBe(input)
     rerender(<BarChatSurface {...props} expanded={true} />)
     expect(document.activeElement).toBe(input)
   })
 
-  it('list: the hub with zero pills shows the composer + Omi Chat row — no idle connected-agent rows', () => {
-    // Mac parity (FloatingControlBarView): the bar's list is the Ask-Omi composer,
-    // the static Omi Chat row (notchOmiChatRow), and STRICTLY pills-for-actual-runs
+  it('list: the hub with zero pills shows the composer + 小蜗 Chat row — no idle connected-agent rows', () => {
+    // Mac parity (FloatingControlBarView): the bar's list is the Ask-小蜗 composer,
+    // the static 小蜗 Chat row (notchOmiChatRow), and STRICTLY pills-for-actual-runs
     // below. There is no persistent "Claude Code" summon row — connecting agents
     // lives in Settings → Agents.
     renderSurface({ view: 'list', pills: [] })
-    expect(screen.getByPlaceholderText(/Ask Omi/i)).toBeTruthy()
-    expect(screen.getByText('Omi Chat')).toBeTruthy()
+    expect(screen.getByPlaceholderText(/Ask 小蜗/i)).toBeTruthy()
+    expect(screen.getByText('小蜗 Chat')).toBeTruthy()
     expect(screen.queryByText('Claude Code')).toBeNull()
     expect(screen.queryByText('Ready')).toBeNull()
     // No agent-run rows (those carry a status chip in a rounded-full span).
@@ -228,21 +228,21 @@ describe('BarChatSurface', () => {
     expect(agentRows.length).toBe(0)
   })
 
-  it('list: the static Omi Chat row opens the conversation without sending', () => {
+  it('list: the static 小蜗 Chat row opens the conversation without sending', () => {
     // The reported gap (post #209/#220): after the idle launcher rows were removed
-    // and the hub input made focus-only, there was NO way to open the Omi
+    // and the hub input made focus-only, there was NO way to open the 小蜗
     // conversation from the bar without sending a message. Mac renders a static
     // notchOmiChatRow for exactly this; Windows shows it always (its hub surface is
     // persistent). A single click flips to the response state via onOpenConversation
     // — a pure view flip, NOT a send (no draft seeding, onSubmit untouched).
     const props = renderSurface({ view: 'list' })
-    fireEvent.click(screen.getByText('Omi Chat'))
+    fireEvent.click(screen.getByText('小蜗 Chat'))
     expect(props.onOpenConversation).toHaveBeenCalledTimes(1)
     expect(props.onSubmit).not.toHaveBeenCalled()
     expect(props.setDraft).not.toHaveBeenCalled()
   })
 
-  it('list: the Omi Chat row renders ABOVE the run pills when pills exist', () => {
+  it('list: the 小蜗 Chat row renders ABOVE the run pills when pills exist', () => {
     const pill = {
       id: 'p1',
       runId: 'r1',
@@ -258,9 +258,9 @@ describe('BarChatSurface', () => {
       viewedAtMs: null
     }
     renderSurface({ view: 'list', pills: [pill] })
-    const omiRow = screen.getByText('Omi Chat')
+    const omiRow = screen.getByText('小蜗 Chat')
     const pillRow = screen.getByText('Refactor the parser')
-    // Omi Chat precedes the pill in document order (Mac: notchOmiChatRow above the pills).
+    // 小蜗 Chat precedes the pill in document order (Mac: notchOmiChatRow above the pills).
     expect(omiRow.compareDocumentPosition(pillRow) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
@@ -282,15 +282,15 @@ describe('BarChatSurface', () => {
     const props = renderSurface({ view: 'list', pills: [pill] })
     expect(screen.getByText('Refactor the parser')).toBeTruthy()
     expect(screen.getByText('Editing files…')).toBeTruthy()
-    // A pill opens its OWN run transcript, never the shared Omi thread.
+    // A pill opens its OWN run transcript, never the shared 小蜗 thread.
     fireEvent.click(screen.getByText('Refactor the parser'))
     expect(props.onOpenPill).toHaveBeenCalledWith('p1')
     expect(props.onOpenConversation).not.toHaveBeenCalled()
   })
 
   it('conversation: header renders the passed title prop (data-driven, not hardcoded)', () => {
-    renderSurface({ view: 'conversation', conversationTitle: 'Omi Chat' })
-    expect(screen.getByText('Omi Chat')).toBeTruthy()
+    renderSurface({ view: 'conversation', conversationTitle: '小蜗 Chat' })
+    expect(screen.getByText('小蜗 Chat')).toBeTruthy()
   })
 
   it('conversation: renders the thread and the back chevron returns to the list', () => {
@@ -302,7 +302,7 @@ describe('BarChatSurface', () => {
 
   it('conversation: typed input keeps the input and Enter sends a NON-voice turn', () => {
     const props = renderSurface({ view: 'conversation', draft: 'hello there' })
-    const input = screen.getByPlaceholderText(/Ask Omi/i)
+    const input = screen.getByPlaceholderText(/Ask 小蜗/i)
     fireEvent.keyDown(input, { key: 'Enter' })
     expect(props.onSubmit).toHaveBeenCalledWith('hello there')
     expect(props.setDraft).toHaveBeenCalledWith('')
@@ -327,7 +327,7 @@ describe('BarChatSurface', () => {
 
   it('conversation: an IN-QUOTA send clears the input and leaves it cleared (no restore)', async () => {
     const props = renderSurface({ view: 'conversation', draft: 'hello there' })
-    fireEvent.keyDown(screen.getByPlaceholderText(/Ask Omi/i), { key: 'Enter' })
+    fireEvent.keyDown(screen.getByPlaceholderText(/Ask 小蜗/i), { key: 'Enter' })
     await vi.waitFor(() => expect(props.onSubmit).toHaveBeenCalled())
     // The only draft write is the immediate clear — normal typing is untouched.
     expect(props.setDraft).toHaveBeenCalledTimes(1)
@@ -340,7 +340,7 @@ describe('BarChatSurface', () => {
     // vanished behind the amber notice and had to be retyped.
     const onSubmit = vi.fn(async () => "You've reached your monthly free message limit.")
     const props = renderSurface({ view: 'conversation', draft: 'what is on my calendar', onSubmit })
-    fireEvent.keyDown(screen.getByPlaceholderText(/Ask Omi/i), { key: 'Enter' })
+    fireEvent.keyDown(screen.getByPlaceholderText(/Ask 小蜗/i), { key: 'Enter' })
 
     await vi.waitFor(() => expect(props.setDraft).toHaveBeenCalledTimes(2))
     expect(props.setDraft).toHaveBeenNthCalledWith(1, '')
@@ -402,7 +402,7 @@ describe('BarChatSurface', () => {
 
   it('conversation: an empty thread invites instead of dead-ending', () => {
     renderSurface({ view: 'conversation', chat: { messages: [], sending: false, status: 'idle' } })
-    expect(screen.getByText(/Ask Omi anything/i)).toBeTruthy()
+    expect(screen.getByText(/Ask 小蜗 anything/i)).toBeTruthy()
   })
 
   it('conversation: the close control fires onClose', () => {

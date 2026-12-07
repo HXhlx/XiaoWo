@@ -2,7 +2,7 @@
 // by the Rewind capture pipeline so the chat can read it with ZERO latency at send
 // time — no DB scan, no on-demand OCR, no desktopCapturer. Frames captured by the
 // Rewind host already exclude Omi's own windows, so this is the user's actual work,
-// not Omi's UI. Freshness is ~1s (the capture cadence); the chat accepts that in
+// not 小蜗's UI. Freshness is ~1s (the capture cadence); the chat accepts that in
 // exchange for an instant, always-ready answer.
 
 let text = ''

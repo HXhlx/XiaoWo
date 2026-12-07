@@ -119,7 +119,7 @@ ${escaped}
 // Order and wording follow RealtimeHubTools.systemInstruction; the tool NAMES are
 // narrowed to what buildVoiceHubToolCatalog advertises (see the header note).
 
-/** macOS "IMPORTANT: You CAN read the user's Omi data directly…" block
+/** macOS "IMPORTANT: You CAN read the user's 小蜗 data directly…" block
  *  (RealtimeHubTools.swift:134-143), scoped to Windows-advertised tools. */
 const READ_TOOLS_BLOCK =
   "IMPORTANT: You CAN read the user's 小蜗 data directly with fast tools — their tasks " +

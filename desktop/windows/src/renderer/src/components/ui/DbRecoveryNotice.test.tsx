@@ -158,7 +158,7 @@ describe('DbRecoveryNotice', () => {
       })
 
       const notice = screen.getByRole('status')
-      expect(notice.textContent).toContain('Restart Omi')
+      expect(notice.textContent).toContain('Restart 小蜗')
       expect(notice.textContent).toContain('repair the database automatically')
       // Must NOT imply data loss — the repair has not even run yet.
       expect(notice.textContent).toContain('still on disk')
@@ -171,7 +171,7 @@ describe('DbRecoveryNotice', () => {
         fireCorruption?.()
       })
 
-      fireEvent.click(screen.getByRole('button', { name: 'Restart Omi' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Restart 小蜗' }))
       expect(relaunchSpy).toHaveBeenCalledOnce()
     })
   })
@@ -199,7 +199,9 @@ describe('DbRecoveryNotice', () => {
         fireEvent.click(btn)
       })
       expect(rebuildSpy).toHaveBeenCalledOnce()
-      expect(screen.getByRole('status').textContent).toContain('Rebuilt Rewind index (12 recovered)')
+      expect(screen.getByRole('status').textContent).toContain(
+        'Rebuilt Rewind index (12 recovered)'
+      )
     })
 
     it('says "up to date" when the rebuild finds nothing to recover', async () => {

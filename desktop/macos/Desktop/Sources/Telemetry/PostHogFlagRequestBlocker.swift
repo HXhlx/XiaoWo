@@ -1,6 +1,6 @@
 import Foundation
 
-/// Scoped to the PostHog SDK session. It has no flag authority: Omi serves flags.
+/// Scoped to the PostHog SDK session. It has no flag authority: 小蜗 serves flags.
 /// Capture, replay and remote configuration continue through their usual paths.
 final class PostHogFlagRequestBlocker: URLProtocol {
   override class func canInit(with request: URLRequest) -> Bool {

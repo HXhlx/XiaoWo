@@ -2,7 +2,7 @@ import Combine
 import ContextCore
 import Foundation
 
-/// Pushes finished local sessions into the user's real Omi account.
+/// Pushes finished local sessions into the user's real 小蜗 account.
 ///
 /// **Why `POST v1/conversations/from-segments` and not only relying on `/v4/listen`.** Live
 /// capture already streams audio to `/v4/listen` for cloud STT (and, on Apple Silicon, also runs

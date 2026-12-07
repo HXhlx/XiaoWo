@@ -56,7 +56,7 @@ final class CaptureHostPolicyTests: XCTestCase {
             usesLocalSTT: false, isSignedIn: false, cloud: .idle)
         XCTAssertEqual(
             reason,
-            "Transcription needs an Omi account — sign in to keep transcripts on this Mac")
+            "Transcription needs a 小蜗 account — sign in to keep transcripts on this Mac")
     }
 
     func testCloudGapReasonOfflineOnIntel() {
@@ -64,7 +64,7 @@ final class CaptureHostPolicyTests: XCTestCase {
             usesLocalSTT: false, isSignedIn: true, cloud: .failed)
         XCTAssertEqual(
             reason,
-            "Transcription needs a network connection to Omi — audio is still captured but nothing is being transcribed")
+            "Transcription needs a network connection to 小蜗 — audio is still captured but nothing is being transcribed")
     }
 
     func testCloudGapReasonPaywalledOnIntel() {
@@ -72,7 +72,7 @@ final class CaptureHostPolicyTests: XCTestCase {
             usesLocalSTT: false, isSignedIn: true, cloud: .paywalled)
         XCTAssertEqual(
             reason,
-            "Transcription off — Omi trial expired; upgrade to keep transcripts on this Mac")
+            "Transcription off — 小蜗 trial expired; upgrade to keep transcripts on this Mac")
     }
 
     // MARK: - Socket → cloud state mapping
@@ -150,7 +150,7 @@ final class CaptureHostPolicyTests: XCTestCase {
             usesLocalSTT: false, isSignedIn: true, cloud: .airgapped)
         XCTAssertEqual(
             reason,
-            "Transcription off — Airgap Mode is on; turn it off to send audio to Omi")
+            "Transcription off — Airgap Mode is on; turn it off to send audio to 小蜗")
     }
 
     func testConnectingBuffersAndLiveTransmitsWhenTaskExists() {

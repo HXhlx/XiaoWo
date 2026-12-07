@@ -82,7 +82,7 @@ import XCTest
     XCTAssertTrue(pillSource.contains("guard !pill.status.isFinished else { return }"))
     XCTAssertTrue(viewSource.contains("private func mainConversationBackAction()"))
     XCTAssertTrue(
-      viewSource.contains(".help(agentPills.pills.isEmpty ? \"Close Omi Chat (Esc)\" : \"Back to subagents\")"))
+      viewSource.contains(".help(agentPills.pills.isEmpty ? \"Close 小蜗 Chat (Esc)\" : \"Back to subagents\")"))
   }
 
   func testFloatingPillProjectionMergeRequiresCanonicalKernelIds() throws {
@@ -375,9 +375,9 @@ import XCTest
     XCTAssertFalse(windowSource.contains("resolveDelegationAndDispatch"))
     XCTAssertTrue(windowSource.contains("await dispatchChatQuery("))
     XCTAssertFalse(source.contains("AgentPillFollowUpRoutingPolicy"))
-    // The bar's typed follow-up composer was retired: its Continue in Omi
+    // The bar's typed follow-up composer was retired: its Continue in 小蜗
     // affordance routes to the main chat instead of spawning.
-    XCTAssertTrue(source.contains("Continue in Omi"))
+    XCTAssertTrue(source.contains("Continue in 小蜗"))
     XCTAssertTrue(source.contains("openMainAppChat()"))
   }
 
@@ -992,7 +992,7 @@ import XCTest
     // Typed steering from the pill was retired: the composer's only affordance
     // opens the main chat, so no second send path can exist.
     XCTAssertFalse(viewSource.contains("manager.continueAgent(from:"))
-    XCTAssertTrue(viewSource.contains("Continue in Omi"))
+    XCTAssertTrue(viewSource.contains("Continue in 小蜗"))
     XCTAssertTrue(viewSource.contains("openMainAppChat()"))
   }
 
@@ -1538,7 +1538,7 @@ import XCTest
     let viewSource = try floatingControlBarViewSource()
     let windowSource = try floatingControlBarWindowSource()
 
-    // Both the Omi Chat header and subagent header should enter one shared
+    // Both the 小蜗 Chat header and subagent header should enter one shared
     // window transition. Back from a subagent goes to the row list on every
     // display mode when pills exist. Without a remaining row, chat-first hands typed entry to the
     // main app while legacy can still restore its main-input/main-response surface.
@@ -1689,7 +1689,7 @@ import XCTest
     XCTAssertFalse(logoMarkSource.contains("return load(\"hermes_logo\")"))
     XCTAssertFalse(logoMarkSource.contains("return load(\"openclaw_logo\")"))
     // Provider agents without a dedicated logo fall back to a flat, status-tinted
-    // robot mark — not the Omi round dot. Omi-native agents (nil override) keep
+    // robot mark — not the 小蜗 round dot. 小蜗-native agents (nil override) keep
     // the dot via the `provider != nil` guard.
     XCTAssertTrue(logoMarkSource.contains("} else if provider != nil {"))
     XCTAssertTrue(logoMarkSource.contains("Text(\"🤖\")"))
@@ -1798,7 +1798,7 @@ import XCTest
 
     let document = OmiMarkdownDocument(markdown: table)
     guard case .table(let parsedTable) = document.blocks.first?.kind else {
-      return XCTFail("expected an Omi-owned table block")
+      return XCTFail("expected a 小蜗-owned table block")
     }
     XCTAssertEqual(parsedTable.header, ["Rank", "Skill", "Loads"])
     XCTAssertEqual(parsedTable.alignments, [.trailing, .leading, .trailing])
@@ -1810,7 +1810,7 @@ import XCTest
 
         | Name | Detail |
         | --- | --- |
-        | Omi | escaped \\| pipe |
+        | 小蜗 | escaped \\| pipe |
 
         After
         """
@@ -1917,7 +1917,7 @@ import XCTest
     let table = """
       | Area | Workstream | Detail |
       | --- | --- | --- |
-      | Omi | Desktop reliability | Selection-free Markdown rendering with stable scrolling |
+      | 小蜗 | Desktop reliability | Selection-free Markdown rendering with stable scrolling |
       | Infra | Incident follow-up | Verify production evidence and document the repair |
       | Agent | Delegation | Coordinate active work without losing completion state |
       """

@@ -173,17 +173,17 @@ export type UseChat = {
   /** The active server chat-session id, or `null` on the default shared thread. */
   currentThreadId: string | null
   /** Scope the chat to a specific installed app/persona, or `null` for the default
-   *  Omi assistant (Mac `ChatProvider.selectApp`). Threads `app_id` into session
+   *  小蜗 assistant (Mac `ChatProvider.selectApp`). Threads `app_id` into session
    *  fetch/create + message persistence and namespaces the kernel conversation, then
    *  resets to that app's default chat (session cleared, transcript reloaded). `null`
    *  returns to the plain main chat. No-op when the app is already selected. */
   selectApp: (appId: string | null) => void
-  /** The selected chat-app/persona id, or `null` on the default Omi assistant. */
+  /** The selected chat-app/persona id, or `null` on the default 小蜗 assistant. */
   selectedAppId: string | null
 }
 
 /**
- * Omi chat backed by streaming `/v2/messages`. The thread is persisted as a
+ * 小蜗 chat backed by streaming `/v2/messages`. The thread is persisted as a
  * local conversation (kind='chat') in real time — created the moment a message
  * is sent and upserted as the reply streams — so it shows up in the
  * Conversations list immediately. One conversation per hook lifetime (i.e. per
@@ -258,7 +258,7 @@ export function useChat(): UseChat {
   // save path reads the ref so it stays correct inside closures). Moved together in
   // switchThread. null = default shared thread.
   const [currentThreadId, setCurrentThreadId] = useState<string | null>(null)
-  // The selected chat-app/persona id, or null on the default Omi assistant (Mac
+  // The selected chat-app/persona id, or null on the default 小蜗 assistant (Mac
   // ChatProvider.selectedAppId). The ref is read inside async save/send closures so
   // it stays current; the state is the UI projection the picker reads. When null the
   // send path threads NO app_id and is byte-identical to today. Distinct from
@@ -427,7 +427,7 @@ export function useChat(): UseChat {
     }
 
     const transcript = toStore
-      .map((m) => `${m.role === 'user' ? 'You' : 'Omi'}: ${m.content}`)
+      .map((m) => `${m.role === 'user' ? 'You' : '小蜗'}: ${m.content}`)
       .join('\n\n')
     if (stillValid && !stillValid()) return
     try {
@@ -473,8 +473,8 @@ export function useChat(): UseChat {
   //               the planner (e.g. backend 429, snapshot failed); the caller
   //               surfaces that instead of silently answering it as chat.
   //   'chat'    — not an action (or no keyword hint) → fall through to chat.
-  // Snapshots the last non-Omi foreground window so we plan against the app the
-  // user was actually using, not Omi itself.
+  // Snapshots the last non-小蜗 foreground window so we plan against the app the
+  // user was actually using, not 小蜗 itself.
   type PlanVerdict =
     | { kind: 'planned'; plan: AutomationPlan }
     | { kind: 'error' }
@@ -986,7 +986,7 @@ export function useChat(): UseChat {
           ? assistantText
           : errored
             ? errorLine
-            : "Omi didn't send a reply. Try again."
+            : "小蜗 didn't send a reply. Try again."
         const finalEvidence = hasRealText ? assistantEvidence : undefined
         const assistantMessage: ChatMsg = {
           id: assistantId,
@@ -1386,7 +1386,7 @@ export function useChat(): UseChat {
       )
       const noReply = !assistantText.trim() && !hasStructuredContent
       if (noReply) {
-        assistantText = "Omi didn't send a reply. Try again."
+        assistantText = "小蜗 didn't send a reply. Try again."
         finalMsg = assistantMsg(assistantText)
       }
       renderAssistant(finalMsg)
@@ -1661,7 +1661,7 @@ export function useChat(): UseChat {
     }
   }
 
-  // Scope the chat to a specific installed app/persona, or null for the default Omi
+  // Scope the chat to a specific installed app/persona, or null for the default 小蜗
   // assistant (Mac ChatProvider.selectApp 5173). No-op if already selected. Otherwise:
   // tear down any in-flight generation (like switchThread/reset), set selectedAppId,
   // RESET the session to that app's default chat (session_id cleared — Mac clears

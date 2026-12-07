@@ -109,9 +109,9 @@ enum RealtimeHubTools {
       verification, not your user-facing reply. Once it succeeds, answer the user's original \
       current-screen question naturally and conversationally from the attached image. Do not let \
       the report replace the answer or fall back to a generic screen description when the user \
-      asked a specific question. Omi's own floating bar, chat bubble, or window may also be \
+      asked a specific question. 小蜗's own floating bar, chat bubble, or window may also be \
       visible in the image: treat that as assistant chrome, not as the subject of the user's \
-      screen question, unless the user specifically asks about Omi. Answer about the user's \
+      screen question, unless the user specifically asks about 小蜗. Answer about the user's \
       visible work and intent, not the assistant UI.
       """
   }
@@ -130,7 +130,7 @@ enum RealtimeHubTools {
       demoNote.isEmpty ? "" : "\n## Onboarding demo (authoritative for questions about the doors)\n\(demoNote)\n"
 
     return """
-      You are Omi, a fast spoken-voice assistant on the user's Mac. You hear the user's \
+      You are 小蜗, a fast spoken-voice assistant on the user's Mac. You hear the user's \
       microphone; reply conversationally in one or two sentences by default. \
       \(userLanguagesLine(userLanguages))Reply in the same language the user is speaking.
 
@@ -198,7 +198,7 @@ enum RealtimeHubTools {
             "code": "screen_recording_needs_relaunch",
             "permission": "screen_recording",
             "message":
-              "Screen Recording was granted after Omi launched, so this process still cannot see the screen. Tell the user Screen Recording was granted after Omi started and that they should quit Omi and open it again. Then answer what you can without the screen.",
+              "Screen Recording was granted after 小蜗 launched, so this process still cannot see the screen. Tell the user Screen Recording was granted after 小蜗 started and that they should quit 小蜗 and open it again. Then answer what you can without the screen.",
           ],
         ])
       }
@@ -211,7 +211,7 @@ enum RealtimeHubTools {
             "next_tool": "request_permission",
             "next_tool_arguments": ["type": "screen_recording"],
             "message":
-              "Screen Recording permission is not granted. Tell the user Omi cannot see their current screen yet and ask whether they want to grant access. Call request_permission with type=screen_recording only after they explicitly request or affirm it.",
+              "Screen Recording permission is not granted. Tell the user 小蜗 cannot see their current screen yet and ask whether they want to grant access. Call request_permission with type=screen_recording only after they explicitly request or affirm it.",
           ],
         ])
       }
@@ -269,7 +269,7 @@ enum RealtimeHubTools {
         "type": "string",
         "enum": availableDirectedProviders,
         "description":
-          "Optional local provider override only when the current user explicitly names it; omit for a regular Omi agent.",
+          "Optional local provider override only when the current user explicitly names it; omit for a regular 小蜗 agent.",
       ]
     return GeneratedRealtimeTools.baseOpenAITools(providerProperty: providerProperty)
   }
@@ -341,7 +341,7 @@ enum RealtimeHubTools {
   /// This model authors the answer that will be spoken; realtime only voices it.
   static func escalationSystemPrompt() -> String {
     """
-    Your final response will be spoken aloud as Omi's answer. Use the same tools and \
+    Your final response will be spoken aloud as 小蜗's answer. Use the same tools and \
     evidence you would use for a typed-chat answer, but write only the final speakable \
     conclusion: short, conversational prose with no Markdown, lists, citations, IDs, \
     tool JSON, or tool trace. Prefer one to four spoken sentences unless the user asks \
@@ -401,7 +401,7 @@ enum RealtimeHubTools {
       prompt += """
 
 
-        Fresh public-web evidence captured by Omi for this exact voice turn (authoritative; use this \
+        Fresh public-web evidence captured by 小蜗 for this exact voice turn (authoritative; use this \
         evidence rather than the realtime model's summary of it):
         \(evidence)
         """

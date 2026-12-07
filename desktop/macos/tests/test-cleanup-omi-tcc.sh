@@ -186,10 +186,10 @@ assert data["tccutil_bundle_ids"] == ["com.omi.omi-test-one"], data["tccutil_bun
 PY
 
 if "$SCRIPT" --candidate-prefix org.example. >/tmp/cleanup-omi-tcc-invalid.out 2>/tmp/cleanup-omi-tcc-invalid.err; then
-  fail "invalid non-Omi candidate prefix unexpectedly succeeded"
+  fail "invalid non-小蜗 candidate prefix unexpectedly succeeded"
 fi
 if ! grep -q "expected an Omi bundle ID" /tmp/cleanup-omi-tcc-invalid.err; then
-  fail "invalid candidate prefix did not explain Omi bundle ID requirement"
+  fail "invalid candidate prefix did not explain 小蜗 bundle ID requirement"
 fi
 
 echo "cleanup-omi-tcc tests passed"

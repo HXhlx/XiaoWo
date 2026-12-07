@@ -31,7 +31,7 @@ enum AppleScriptRunnerError: LocalizedError {
         "macOS refused the automation request. Grant Automation permission for the target app in System Settings > Privacy & Security > Automation, then try again. Detail: \(detail)"
     case .assistiveAccessDenied(let detail):
       return
-        "macOS refused UI scripting. Grant Omi Accessibility permission in System Settings > Privacy & Security > Accessibility, then try again. Detail: \(detail)"
+        "macOS refused UI scripting. Grant 小蜗 Accessibility permission in System Settings > Privacy & Security > Accessibility, then try again. Detail: \(detail)"
     case .outputLimitExceeded:
       return "AppleScript output exceeded the capture limit."
     case .executionFailed(let detail):

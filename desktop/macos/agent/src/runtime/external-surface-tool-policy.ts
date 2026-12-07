@@ -139,7 +139,7 @@ export function routeExternalSurfaceTool(
       return {
         action: "reject",
         code: "permission_route_rejected",
-        message: "Permission tools require one supported Omi permission type",
+        message: "Permission tools require one supported 小蜗 permission type",
       };
     }
     if (
@@ -149,7 +149,7 @@ export function routeExternalSurfaceTool(
       return {
         action: "reject",
         code: "permission_target_rejected",
-        message: "Omi can only check or request permissions for the Omi app itself",
+        message: "小蜗 can only check or request permissions for the 小蜗 app itself",
       };
     }
     if (
@@ -216,7 +216,7 @@ export function routeExternalSurfaceTool(
     return {
       action: "reject",
       code: "permission_target_rejected",
-      message: "Omi can only check or request permissions for the Omi app itself",
+      message: "小蜗 can only check or request permissions for the 小蜗 app itself",
     };
   }
   if (
@@ -240,7 +240,7 @@ export function routeExternalSurfaceTool(
 /**
  * A realtime model may propose a local provider, but choosing a user's local
  * Hermes/OpenClaw credential boundary is not model authority. Only the current
- * user utterance may select it. Everything else stays on the regular Omi
+ * user utterance may select it. Everything else stays on the regular 小蜗
  * managed-agent path, including a model-invented or stale provider field.
  */
 function constrainSpawnProviderToCurrentUserIntent(

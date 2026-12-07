@@ -54,7 +54,7 @@ import Foundation
 enum ActivityAccountUnreachableReason: Sendable, Equatable {
     /// The user turned Airgap Mode on. Nothing was asked, and nothing is wrong.
     case airgapped
-    /// No Omi account is signed in.
+    /// No 小蜗 account is signed in.
     case signedOut
     /// Signed in, but this Mac has no key to read the account with — one has never been provisioned,
     /// or minting one failed.
@@ -86,7 +86,7 @@ protocol ActivityAccountDiagnosing: Sendable {
 /// threw; an empty stream says a read ran and found nothing. A store that never opened is neither:
 /// nothing was asked, so nothing threw, and the surface fell through to reporting *the account's*
 /// state instead. Observed on a real launch whose migration threw — a Mac holding 2,837 frames drew
-/// "Sign in to Omi to see your account here", which is true, irrelevant, and the single most
+/// "Sign in to 小蜗 to see your account here", which is true, irrelevant, and the single most
 /// misleading sentence available at that moment.
 ///
 /// So the local half's availability travels beside the account's, and `ActivityEmptyCopy` reports it
@@ -421,7 +421,7 @@ final class ActivityStore: ObservableObject {
     /// obligation it used to discharge by accident is discharged here on purpose.
     ///
     /// The local half is deliberately untouched. Frames and speech on this Mac are not scoped to an
-    /// Omi account — they were captured whether or not anybody was signed in, and they are the whole
+    /// 小蜗 account — they were captured whether or not anybody was signed in, and they are the whole
     /// of what a signed-out user should still be able to see.
     func forgetTheAccount() {
         ContextLog.info("Signed out; forgetting the account half of the spine", "activity")
@@ -826,9 +826,9 @@ final class ActivityStore: ObservableObject {
     ///
     /// **This is the corner's honesty, and it is not the same claim as "the read came back".** The
     /// account is read one page per source at a time and the first of those pages came back at the
-    /// cap on the real account — 200 conversations, 200 memories, 200 tasks — while the shipping Omi
+    /// cap on the real account — 200 conversations, 200 memories, 200 tasks — while the shipping 小蜗
     /// app beside it had already paged 1,996 rows in and was still going. A surface that settled on
-    /// the first answer stated `3,334 things in everything Omi has kept` over the newest two hundred
+    /// the first answer stated `3,334 things in everything 小蜗 has kept` over the newest two hundred
     /// of each kind. The reference draws the same sentence from `SpineHydrator.state == .whole` and
     /// keeps saying `so far · still counting` until every page is in; this is that signal.
     private var accountCorpusIsWhole = false
@@ -839,7 +839,7 @@ final class ActivityStore: ObservableObject {
     /// `accountCorpusIsWhole` true on purpose — there are no more pages coming, so the count has
     /// genuinely stopped moving — and before there was a cache that was also honest, because an
     /// unreachable account contributed no rows at all. Now it can contribute two hundred, and
-    /// "everything Omi has kept" stated over yesterday's copy is a claim nobody checked.
+    /// "everything 小蜗 has kept" stated over yesterday's copy is a claim nobody checked.
     private var isShowingCachedRows = false
 
     /// How many reads this window has spent on the account. Bounded by `maximumAccountReads`.
@@ -1100,7 +1100,7 @@ final class ActivityStore: ObservableObject {
     ///
     /// **A page is not a corpus, and that is the half that was missing.** `accountSettled` says only
     /// that a read came *back*; settling on it alone let the corner state `3,334 things in everything
-    /// Omi has kept` as a finished figure over the newest two hundred of each kind, while the
+    /// 小蜗 has kept` as a finished figure over the newest two hundred of each kind, while the
     /// shipping app beside it read `4,491 so far · still counting`. `accountCorpusIsWhole` is the
     /// real signal — the reference's `SpineHydrator.state == .whole`, reached when the account has
     /// no more pages to give rather than when the first of them arrived.

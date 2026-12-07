@@ -15,7 +15,7 @@ enum SuggestionCategory: String, Codable {
 
 // MARK: - Grounding Bundle
 
-/// What Omi already knows, assembled before judgment so the model can produce a
+/// What 小蜗 already knows, assembled before judgment so the model can produce a
 /// suggestion carrying information the user does not already have on screen.
 ///
 /// Every field is optional and best-effort: grounding must never delay a card past the
@@ -139,7 +139,7 @@ enum SuggestionGateDecision: Equatable, Sendable {
   case skippedDwell
   /// Today's evaluation budget is spent.
   case skippedDailyBudget
-  /// Omi knows nothing about this context, so it could only state the obvious.
+  /// 小蜗 knows nothing about this context, so it could only state the obvious.
   case skippedNoGrounding
 
   var allowsEvaluation: Bool { self == .evaluate }

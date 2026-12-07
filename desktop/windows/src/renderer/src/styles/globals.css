@@ -116,7 +116,7 @@
        York): the stat-ribbon numerals, the Connect column headers, and the "Try
        asking" headline. New York is Apple-only, so we bundle Newsreader Variable
        (OFL) — a Times/New-York-class transitional serif — as the analog. It is an
-       ACCENT face only: body text stays --font-app. (The omi wordmark is NOT serif;
+       ACCENT face only: body text stays --font-app. (The 小蜗 wordmark is NOT serif;
        Mac renders it with design:.rounded.) */
     --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
 
@@ -616,7 +616,7 @@
     }
   }
 
-  /* Bar chat "waiting for the reply" loader — the Omi dot-ring mark spun fast, so
+  /* Bar chat "waiting for the reply" loader — the 小蜗 dot-ring mark spun fast, so
      a pending assistant turn reads as a live brand spinner (standalone, no bubble)
      instead of a bubble of dots. The graded dot opacity (set inline on the SVG)
      gives the ring a bright head + faded tail so the rotation is unmistakable

@@ -291,7 +291,7 @@ final class VoiceTypeSessionTests: XCTestCase {
   }
 
   func testFocusThatMovedAfterReleaseCopiesInsteadOfPasting() async {
-    // Observed live before this existed: a dock click brought Omi's own window
+    // Observed live before this existed: a dock click brought 小蜗's own window
     // forward and the dictation landed in it instead of the document.
     let (session, sink) = makeSession()
     XCTAssertNotNil(session.payload(from: "Type hello world"))

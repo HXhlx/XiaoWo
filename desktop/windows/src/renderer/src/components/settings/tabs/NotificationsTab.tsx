@@ -62,7 +62,10 @@ export function NotificationsTab(): React.JSX.Element {
         icon={Bell}
         dot={notifOn ? 'on' : 'off'}
         title={t('Notifications', '通知')}
-        subtitle={t("Control how often Omi's proactive assistants can notify you.", '控制小蜗主动助手通知你的频率。')}
+        subtitle={t(
+          "Control how often 小蜗's proactive assistants can notify you.",
+          '控制小蜗主动助手通知你的频率。'
+        )}
         keywords="proactive notifications master enable assistants"
         control={
           <Toggle
@@ -82,7 +85,10 @@ export function NotificationsTab(): React.JSX.Element {
         note={
           level === 0 ? (
             <span className="text-xs text-amber-400/90">
-              {t('Proactive notifications are off. Raise the frequency to let Omi notify you.', '主动通知已关闭。调高频率让小蜗可以通知你。')}
+              {t(
+                'Proactive notifications are off. Raise the frequency to let 小蜗 notify you.',
+                '主动通知已关闭。调高频率让小蜗可以通知你。'
+              )}
             </span>
           ) : undefined
         }
@@ -115,7 +121,10 @@ export function NotificationsTab(): React.JSX.Element {
         keywords="focus notifications distraction refocus"
         note={
           <span className="text-xs text-text-tertiary">
-            {t('Turning this off also pauses focus analysis entirely.', '关闭此项也会完全暂停专注分析。')}
+            {t(
+              'Turning this off also pauses focus analysis entirely.',
+              '关闭此项也会完全暂停专注分析。'
+            )}
           </span>
         }
         control={
@@ -133,7 +142,7 @@ export function NotificationsTab(): React.JSX.Element {
         dot={settings && settings.memoryEnabled && notifOn ? 'on' : 'off'}
         title={t('Extract memories from your screen', '从屏幕提取记忆')}
         subtitle={t(
-          'Periodically looks at your screen and saves useful facts to your Omi memories. Runs quietly — no notifications. Requires Screen Analysis (Settings → General).',
+          'Periodically looks at your screen and saves useful facts to your 小蜗 memories. Runs quietly — no notifications. Requires Screen Analysis (Settings → General).',
           '定期查看你的屏幕并把有用事实存入记忆。静默运行 —— 无通知。需要开启屏幕分析（设置 → 通用）。'
         )}
         keywords="memory notifications extraction screen facts memories synth"

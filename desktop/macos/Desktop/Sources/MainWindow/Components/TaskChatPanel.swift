@@ -1,7 +1,7 @@
 import OmiTheme
 import SwiftUI
 
-/// Task-scoped view into one durable Omi thread. Multiple tasks may project the
+/// Task-scoped view into one durable 小蜗 thread. Multiple tasks may project the
 /// same messages, artifacts, and kernel run while keeping distinct UI scope.
 struct TaskChatPanel: View {
   @ObservedObject var taskState: TaskChatState
@@ -97,13 +97,13 @@ struct TaskChatPanel: View {
                     accessibilityLabel: "Dismiss Error", size: .compact)
                 }
                 if taskState.canUseOmiAI {
-                  Button("Use Omi AI for This Thread") {
+                  Button("Use 小蜗 AI for This Thread") {
                     Task { await taskState.useOmiAI() }
                   }
                   .buttonStyle(OmiButtonStyle(.secondary, size: .compact))
                   .disabled(taskState.isSending || taskState.isSwitchingProvider)
                   .help(
-                    "Switch this thread to Omi AI and keep its messages. Your request will not be resent automatically."
+                    "Switch this thread to 小蜗 AI and keep its messages. Your request will not be resent automatically."
                   )
                 }
               }
@@ -169,12 +169,12 @@ struct TaskChatPanel: View {
           .scaledFont(size: OmiType.caption)
           .foregroundColor(Ink.secondary)
 
-        Text(task?.description ?? coordinator.activeThreadProjection?.title ?? "Omi thread")
+        Text(task?.description ?? coordinator.activeThreadProjection?.title ?? "小蜗 thread")
           .scaledFont(size: OmiType.body, weight: .semibold)
           .foregroundColor(Ink.primary)
           .lineLimit(1)
           .truncationMode(.tail)
-          .help(task?.description ?? coordinator.activeThreadProjection?.title ?? "Omi thread")
+          .help(task?.description ?? coordinator.activeThreadProjection?.title ?? "小蜗 thread")
 
         Spacer()
 
@@ -216,7 +216,7 @@ struct TaskChatPanel: View {
         .scaledFont(size: OmiType.body, weight: .medium)
         .foregroundColor(Ink.secondary)
 
-      Text("Choose Work on this with Omi on a task, or open one that already has a thread.")
+      Text("Choose Work on this with 小蜗 on a task, or open one that already has a thread.")
         .scaledFont(size: OmiType.caption)
         .foregroundColor(Ink.secondary)
         .multilineTextAlignment(.center)
@@ -235,11 +235,11 @@ struct TaskChatPanel: View {
         .scaledFont(size: 32)
         .foregroundColor(Ink.secondary)
 
-      Text("Work on this with Omi")
+      Text("Work on this with 小蜗")
         .scaledFont(size: OmiType.body, weight: .medium)
         .foregroundColor(Ink.secondary)
 
-      Text("Keep chatting about this task. Omi remembers what you've already discussed here.")
+      Text("Keep chatting about this task. 小蜗 remembers what you've already discussed here.")
         .scaledFont(size: OmiType.caption)
         .foregroundColor(Ink.secondary)
         .multilineTextAlignment(.center)
@@ -266,7 +266,7 @@ private struct TaskThreadOverview: View {
           }
 
           if let runtimeProjection, runtimeProjection.status.isActive {
-            contextSection("Omi activity") {
+            contextSection("小蜗 activity") {
               HStack(spacing: OmiSpacing.xs) {
                 ProgressView().controlSize(.small)
                 Text(
@@ -430,7 +430,7 @@ struct TaskChatPanelPlaceholder: View {
         Text(coordinator.errorMessage == nil ? "Select a task to continue" : "Couldn’t open this work")
           .scaledFont(size: OmiType.body, weight: .medium)
           .foregroundColor(Ink.secondary)
-        Text(coordinator.errorMessage ?? "Choose Work on this with Omi when a task deserves ongoing context.")
+        Text(coordinator.errorMessage ?? "Choose Work on this with 小蜗 when a task deserves ongoing context.")
           .scaledFont(size: OmiType.caption)
           .foregroundColor(Ink.secondary)
           .multilineTextAlignment(.center)

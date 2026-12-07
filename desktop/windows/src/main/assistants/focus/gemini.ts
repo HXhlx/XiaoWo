@@ -1,4 +1,4 @@
-// The Gemini vision call. The FIRST image Omi-on-Windows has ever sent to a
+// The Gemini vision call. The FIRST image 小蜗-on-Windows has ever sent to a
 // model — both existing Gemini callers (screenSynthesis, insightEngine) are
 // text-only.
 //
@@ -124,7 +124,9 @@ async function attempt(
   // configured (VITE_OMI_LOCAL_VISION_BASE / _MODEL) — the Gemini proxy's
   // generateContent has no working route on the local gateway. Same image,
   // same prompts, same JSON contract; only the wire format changes.
-  const visionBase = String(import.meta.env.VITE_OMI_LOCAL_VISION_BASE || '').trim().replace(/\/+$/, '')
+  const visionBase = String(import.meta.env.VITE_OMI_LOCAL_VISION_BASE || '')
+    .trim()
+    .replace(/\/+$/, '')
   if (visionBase && import.meta.env.MODE !== 'test') {
     return withTimeout(
       REQUEST_TIMEOUT_MS,

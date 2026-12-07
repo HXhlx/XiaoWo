@@ -307,7 +307,7 @@ function App(): React.JSX.Element {
       <div className="app-canvas flex h-full items-center justify-center">
         {!IS_SECONDARY_WINDOW && <TitleBar variant="overlay" />}
         <SandboxBadge />
-        <Spinner label={t('Loading Omi…', '小蜗加载中…')} />
+        <Spinner label={t('Loading 小蜗…', '小蜗加载中…')} />
       </div>
     )
   }

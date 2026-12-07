@@ -116,7 +116,7 @@ test('the new failure-UX bridge surfaces work end-to-end in the built app', asyn
 
   // (2) Degraded banner: not present healthy, appears on the broadcast, clears on recovery.
   assert.equal(
-    await page.evaluate(() => document.body.innerText.includes('Omi is catching up')),
+    await page.evaluate(() => document.body.innerText.includes('小蜗 is catching up')),
     false,
     'the degraded banner must not show while healthy'
   )
@@ -126,12 +126,12 @@ test('the new failure-UX bridge surfaces work end-to-end in the built app', asyn
     true,
     page,
     () =>
-      document.body.innerText.includes('Omi is catching up') &&
+      document.body.innerText.includes('小蜗 is catching up') &&
       document.body.innerText.includes('Syncing will resume automatically'),
     'degraded banner to appear'
   )
   await broadcast(app, 'backend:degraded', false)
-  await page.waitForFunction(() => !document.body.innerText.includes('Omi is catching up'), null, {
+  await page.waitForFunction(() => !document.body.innerText.includes('小蜗 is catching up'), null, {
     timeout: 5000
   })
 

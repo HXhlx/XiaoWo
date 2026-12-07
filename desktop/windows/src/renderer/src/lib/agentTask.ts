@@ -1,6 +1,6 @@
 // Detection for delegated coding-agent tasks — the chat pre-step that decides
 // whether a message (typed or push-to-talk) should be handed to Claude Code /
-// OpenClaw / Hermes / Codex instead of the normal Omi chat. Conservative on
+// OpenClaw / Hermes / Codex instead of the normal 小蜗 chat. Conservative on
 // purpose, like the automation planner's looksLikeAction: a false negative
 // just falls through to ordinary chat; a false positive would hijack a normal
 // message, so detection requires an explicit agent mention (or an explicit
@@ -9,7 +9,7 @@
 import type { CodingAgentId } from '../../../shared/types'
 
 export type AgentTaskDetection = {
-  /** Named agent, or undefined for "some agent" (Omi picks the best one). */
+  /** Named agent, or undefined for "some agent" (小蜗 picks the best one). */
   agentId?: CodingAgentId
   /** The task text to hand to the agent (mention phrasing stripped). */
   prompt: string

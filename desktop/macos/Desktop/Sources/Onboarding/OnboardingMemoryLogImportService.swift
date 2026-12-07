@@ -97,7 +97,7 @@ actor OnboardingMemoryLogImportService {
       }
       extracted = extractedFixture
     } else if let taggedMemories = Self.extractTaggedMemories(from: trimmed) {
-      // Omi's export prompt asks ChatGPT/Claude to produce one explicitly tagged,
+      // 小蜗's export prompt asks ChatGPT/Claude to produce one explicitly tagged,
       // durable memory per line. That output is already the final memory shape, so
       // importing it locally avoids an unnecessary provider call and keeps the
       // documented paste flow working during an extraction-service outage.
@@ -164,7 +164,7 @@ actor OnboardingMemoryLogImportService {
       profileSummary: extracted.profileSummary)
   }
 
-  /// Parses the explicit one-memory-per-line format requested by Omi's own
+  /// Parses the explicit one-memory-per-line format requested by 小蜗's own
   /// ChatGPT/Claude export prompt. Returns nil when the paste is unstructured so
   /// the managed extractor remains the fallback; an empty tagged item is ignored.
   static func extractTaggedMemories(from rawText: String) -> [String]? {

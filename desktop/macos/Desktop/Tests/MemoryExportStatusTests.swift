@@ -141,7 +141,7 @@ final class MemoryExportStatusTests: XCTestCase {
 
     XCTAssertFalse(status.isConfigured)
     XCTAssertFalse(status.hasConnection)
-    XCTAssertEqual(presentation.primaryActionTitle, "Add Omi to ChatGPT")
+    XCTAssertEqual(presentation.primaryActionTitle, "Add 小蜗 to ChatGPT")
   }
 
   func testDisconnectCloudAuthorizationRevokesGrantAndClearsProjection() async throws {
@@ -249,7 +249,7 @@ final class MemoryExportStatusTests: XCTestCase {
       presentation.completion,
       MCPSetupCompletionSummary(
         title: "Setup complete",
-        subtitle: "Restart Codex to load Omi Memory."
+        subtitle: "Restart Codex to load 小蜗 Memory."
       )
     )
   }

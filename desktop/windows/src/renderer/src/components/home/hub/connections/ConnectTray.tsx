@@ -8,8 +8,8 @@ import { TrayTile } from './TrayTile'
 
 // The Connections tray — the top level of the Connect stage, and the faithful port
 // of macOS's homeConnectPanel (DashboardPage.swift): two rounded column cards under
-// serif headers with a chevron between them. LEFT is data Omi learns FROM (import
-// sources); RIGHT is where Omi's memory flows OUT (AI destinations). Each tile
+// serif headers with a chevron between them. LEFT is data 小蜗 learns FROM (import
+// sources); RIGHT is where 小蜗's memory flows OUT (AI destinations). Each tile
 // drills into that connector's detail; the "+ More" tiles open the full list views.
 //
 // This renders inside HubConnectPanel's chrome (the outer bordered panel), so the
@@ -25,9 +25,9 @@ export interface ConnectTrayCallbacks {
   onOpenExports: () => void
   /** RIGHT brand tile → that export destination's connect/detail view. */
   onOpenExport: (id: 'claude' | 'chatgpt' | 'openclaw' | 'hermes') => void
-  /** RIGHT "Ask Omi" → close the panel and focus the hub ask bar. */
+  /** RIGHT "Ask 小蜗" → close the panel and focus the hub ask bar. */
   onAskOmi: () => void
-  /** LEFT "Omi Device" → open the omi.me device page (no drill-in, like Mac). */
+  /** LEFT "小蜗 Device" → open the omi.me device page (no drill-in, like Mac). */
   onOpenDevice: () => void
   /** The close X (top-right) → dismiss the Connect stage. */
   onDismiss: () => void
@@ -63,7 +63,7 @@ export function ConnectTray(props: ConnectTrayCallbacks): React.JSX.Element {
 
   // Connected labels reuse the SAME status derivations the connectors do — a
   // one-shot Calendar status probe. Sticky Notes is a one-shot import with no
-  // persistent connection, and Windows has no Omi-device-history signal yet, so
+  // persistent connection, and Windows has no 小蜗-device-history signal yet, so
   // those tiles carry no "Connected" label.
   const [calendar, setCalendar] = useState<CalendarStatus>({ connected: false })
   const canceled = useRef(false)
@@ -116,7 +116,10 @@ export function ConnectTray(props: ConnectTrayCallbacks): React.JSX.Element {
         <div className="flex min-h-full items-center justify-center px-5 py-6">
           <div className="flex w-full max-w-[920px] items-stretch gap-2.5">
             <ColumnCard>
-              <ColumnHeader title={t('Connect data', '连接数据')} subtitle={t('Sources Omi learns from.', '小蜗学习的来源。')} />
+              <ColumnHeader
+                title={t('Connect data', '连接数据')}
+                subtitle={t('Sources 小蜗 learns from.', '小蜗学习的来源。')}
+              />
               <div className="flex flex-col gap-2.5">
                 <TrayTile
                   title={t('Calendar', '日历')}
@@ -135,7 +138,7 @@ export function ConnectTray(props: ConnectTrayCallbacks): React.JSX.Element {
                   connected={xConnected}
                   onClick={() => onOpenSource('x')}
                 />
-                <TrayTile title={t('Omi Device', '小蜗设备')} brand="omi" onClick={onOpenDevice} />
+                <TrayTile title={t('小蜗 Device', '小蜗设备')} brand="omi" onClick={onOpenDevice} />
                 <TrayTile
                   title={t('More', '更多')}
                   plus
@@ -153,11 +156,11 @@ export function ConnectTray(props: ConnectTrayCallbacks): React.JSX.Element {
 
             <ColumnCard>
               <ColumnHeader
-                title={t('Use omi memory anywhere', '随处使用小蜗记忆')}
+                title={t('Use 小蜗 memory anywhere', '随处使用小蜗记忆')}
                 subtitle={t('Bring your memories to the apps you use', '把你的记忆带进常用应用')}
               />
               <div className="flex flex-col gap-2.5">
-                <TrayTile title={t('Ask Omi', '问小蜗')} brand="omi" onClick={onAskOmi} />
+                <TrayTile title={t('Ask 小蜗', '问小蜗')} brand="omi" onClick={onAskOmi} />
                 <TrayTile
                   title="Claude / Claude Code"
                   brand="claude"
@@ -168,7 +171,11 @@ export function ConnectTray(props: ConnectTrayCallbacks): React.JSX.Element {
                   brand="chatgpt"
                   onClick={() => onOpenExport('chatgpt')}
                 />
-                <TrayTile title="OpenClaw" brand="openclaw" onClick={() => onOpenExport('openclaw')} />
+                <TrayTile
+                  title="OpenClaw"
+                  brand="openclaw"
+                  onClick={() => onOpenExport('openclaw')}
+                />
                 <TrayTile title="Hermes" brand="hermes" onClick={() => onOpenExport('hermes')} />
                 <TrayTile
                   title={t('More', '更多')}

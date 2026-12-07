@@ -89,18 +89,18 @@ enum MemoryBankConnector {
       }
       switch outcome {
       case .installed:
-        log("MemoryBankConnector: installed Omi context skill for \(destination.title)")
+        log("MemoryBankConnector: installed 小蜗 context skill for \(destination.title)")
       case .unchanged:
         break
       case .preservedExisting:
-        log("MemoryBankConnector: preserved existing Omi skill for \(destination.title)")
+        log("MemoryBankConnector: preserved existing 小蜗 skill for \(destination.title)")
       }
     } catch {
       // MCP is the connection contract; the skill only improves tool discovery.
       // A skill-directory permission failure must not turn a working connector
       // into a failed one.
       log(
-        "MemoryBankConnector: couldn't install Omi context skill for \(destination.title): \(error.localizedDescription)"
+        "MemoryBankConnector: couldn't install 小蜗 context skill for \(destination.title): \(error.localizedDescription)"
       )
     }
   }
@@ -150,7 +150,7 @@ enum MemoryBankConnector {
 
     guard MemoryExportConnectionDetector.hasExistingConnection(for: .claudeCode, matchingKey: key) else {
       throw ConnectError.invalidConfig(
-        "Claude Code settings were updated, but Omi could not verify the connection.")
+        "Claude Code settings were updated, but 小蜗 could not verify the connection.")
     }
     return "Claude Code is now connected."
   }
@@ -228,7 +228,7 @@ enum MemoryBankConnector {
           environment: processEnvironment(extra: ["CODEX_HOME": codexHome.path]))
       } catch {
         throw ConnectError.invalidConfig(
-          "Codex refused to remove the existing Omi entry: \(sanitizeCommandError(error.localizedDescription))")
+          "Codex refused to remove the existing 小蜗 entry: \(sanitizeCommandError(error.localizedDescription))")
       }
     }
     do {
@@ -255,7 +255,7 @@ enum MemoryBankConnector {
 
     guard MemoryExportConnectionDetector.hasExistingConnection(for: .codex, matchingKey: key) else {
       throw ConnectError.invalidConfig(
-        "Codex was updated, but Omi could not verify the connection.")
+        "Codex was updated, but 小蜗 could not verify the connection.")
     }
     return "Codex is now connected."
   }
@@ -678,7 +678,7 @@ enum MemoryBankConnector {
     """
     <!-- \(marker) -->
     ## OMI memory (search FIRST)
-    Omi is your memory bank. Before any task, call the OpenClaw MCP tool `omi-memory__search_memories` for context. Use `omi-memory__get_conversations`, `omi-memory__get_daily_summaries`, or `omi-memory__get_screen_activity` when the user asks about activity/history. Save durable new facts with `omi-memory__create_memory`. Do not substitute OpenClaw's local `memory_search` or `memory_get` tools for Omi memory.
+    小蜗 is your memory bank. Before any task, call the OpenClaw MCP tool `omi-memory__search_memories` for context. Use `omi-memory__get_conversations`, `omi-memory__get_daily_summaries`, or `omi-memory__get_screen_activity` when the user asks about activity/history. Save durable new facts with `omi-memory__create_memory`. Do not substitute OpenClaw's local `memory_search` or `memory_get` tools for 小蜗 memory.
     <!-- /\(marker) -->
     """
   }
@@ -694,7 +694,7 @@ enum MemoryBankConnector {
       )
     }
 
-    // 1. Wire the Omi memory MCP into config.yaml (idempotent).
+    // 1. Wire the 小蜗 memory MCP into config.yaml (idempotent).
     let cfg = hermesDir.appendingPathComponent("config.yaml")
     var content = (try? String(contentsOf: cfg, encoding: .utf8)) ?? ""
     let alreadyWired = hermesEntryIsCurrent(content: content, key: key)
@@ -703,9 +703,9 @@ enum MemoryBankConnector {
       try content.write(to: cfg, atomically: true, encoding: .utf8)
     }
 
-    // 2. Tell the agent to *use* it — append a "search Omi first" note to the
+    // 2. Tell the agent to *use* it — append a "search 小蜗 first" note to the
     //    Hermes system prompt (SOUL.md), matching OpenClaw's memory file. Having
-    //    the tool isn't enough; this makes the agent prefer Omi memory.
+    //    the tool isn't enough; this makes the agent prefer 小蜗 memory.
     let noteAdded = try ensureHermesSoulNote(hermesDir: hermesDir)
 
     if alreadyWired {
@@ -744,8 +744,8 @@ enum MemoryBankConnector {
     return true
   }
 
-  /// Appends the marked "search Omi first" block to the Hermes system prompt so
-  /// every user's agent is told to prefer Omi memory. Writes SOUL.md, creating
+  /// Appends the marked "search 小蜗 first" block to the Hermes system prompt so
+  /// every user's agent is told to prefer 小蜗 memory. Writes SOUL.md, creating
   /// it when needed. Writes *through* a symlinked
   /// prompt instead of replacing it. Idempotent; returns true only when it wrote.
   @discardableResult
@@ -765,7 +765,7 @@ enum MemoryBankConnector {
     """
     <!-- \(marker) -->
     ## OMI memory (search FIRST)
-    Omi is your memory bank. Before any task, search Omi memory first for context, then save durable new facts back to it. The `omi-memory` MCP server is configured for you — use it.
+    小蜗 is your memory bank. Before any task, search 小蜗 memory first for context, then save durable new facts back to it. The `omi-memory` MCP server is configured for you — use it.
     <!-- /\(marker) -->
     """
   }

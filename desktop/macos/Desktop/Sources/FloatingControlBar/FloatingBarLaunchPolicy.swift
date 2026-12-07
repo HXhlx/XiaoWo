@@ -40,7 +40,7 @@ enum FloatingBarPresentationPolicy {
   }
 
   /// Only an explicit request may acquire keyboard focus. A text field left
-  /// open in Omi is not permission to interrupt typing in another app (#24782).
+  /// open in 小蜗 is not permission to interrupt typing in another app (#24782).
   static func shouldMakeKeyOnPresent(request: FloatingBarPresentationRequest) -> Bool {
     request == .explicitUserAction
   }
@@ -116,7 +116,7 @@ enum FloatingBarDurableVisibilityPolicy {
 
 /// Where the notch may land after a Space / display reassignment.
 ///
-/// The main Omi shell is often the key window on another display. Using that
+/// The main 小蜗 shell is often the key window on another display. Using that
 /// screen to recenter or to flip island vs pill parks a notch-sized panel in
 /// the middle of the laptop — or draws pill chrome inside the camera housing.
 enum FloatingBarPlacementScreenPolicy {

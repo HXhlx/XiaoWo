@@ -264,7 +264,7 @@ export function HomeHub(): React.JSX.Element {
                 className="shrink-0 select-none font-display text-[58px] font-bold lowercase leading-none text-home-ink"
                 style={{ textShadow: '0 0 26px rgb(var(--home-stage-glow-rgb) / 0.46)' }}
               >
-                {t('omi.', '小蜗')}
+                {t('小蜗.', '小蜗')}
               </h1>
 
               {/* Mac: Spacer(minLength: 24) — absorbs slack, docking the cluster. The

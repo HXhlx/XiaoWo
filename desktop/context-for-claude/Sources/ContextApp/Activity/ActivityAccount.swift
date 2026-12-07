@@ -3,7 +3,7 @@
 //
 //  Three of the five things the spine can show do not live on this Mac. Conversations carry the
 //  titles and emoji the account gave them, memories are durable facts, and tasks are commitments;
-//  all three are the user's Omi account answering, not `context.db`. Only screen moments are local.
+//  all three are the user's 小蜗 account answering, not `context.db`. Only screen moments are local.
 //
 //  **A protocol rather than a call into the network client**, for the reason every other boundary in
 //  this package is one: a store that reaches for `OmiAPI` cannot be composed in a test or a preview
@@ -73,7 +73,7 @@ struct ActivityAccountTask: Sendable, Equatable, Identifiable {
 /// because the account is on the canonical memory path and the backend fails it closed. A feed that
 /// can only say *reachable* collapses that into one bit, which is both too coarse to tell the reader
 /// what is missing and too coarse to *substitute* for: `ActivityLocalMemories` fills the memory
-/// column from the Omi app's own database precisely when memories did not answer, and it can only
+/// column from the 小蜗 app's own database precisely when memories did not answer, and it can only
 /// know that if the answer is recorded per source.
 enum ActivityAccountSource: String, Sendable, Hashable, CaseIterable, Codable {
     case conversations
@@ -116,7 +116,7 @@ struct ActivityAccountFeed: Sendable, Equatable {
     ///
     /// **Nothing in this feed may present a locally-read row as an account row**, and this is the
     /// only thing standing between the two: the rows are indistinguishable once composed, because
-    /// they are the same memories — the Omi app on this Mac holds the account's own copy. See
+    /// they are the same memories — the 小蜗 app on this Mac holds the account's own copy. See
     /// `ActivityAccountLocalNote` for what the reader is shown, and `ActivityLocalMemories`, which is
     /// the only thing that ever sets this.
     ///

@@ -4,14 +4,14 @@
 // synchronous file I/O. The key is a CREDENTIAL — it is NEVER logged.
 //
 // OWNER-UID GUARD (the security-critical part): the hosted MCP key is minted for
-// a specific Omi account. If account A signs out and account B signs in on the
+// a specific 小蜗 account. If account A signs out and account B signs in on the
 // same install without a full wipe, B must NEVER be served A's key. So the record
 // stores the owner uid alongside the ciphertext, and `read(uid)` returns the key
 // ONLY when the stored owner matches the caller's uid — otherwise it clears the
 // stale record and returns null (mirrors macOS's memoryExportMCPApiKeyOwnerUserId).
 //
 // Storage shape (plaintext JSON, encrypted key field):
-//   { ownerUserId: "<uid>", id: "<backend key id>", name: "Omi Desktop",
+//   { ownerUserId: "<uid>", id: "<backend key id>", name: "小蜗 Desktop",
 //     key: "<base64 safeStorage ciphertext>" }
 
 import { app, safeStorage } from 'electron'
@@ -23,7 +23,7 @@ import { atomicWriteFileSync } from './atomicWrite'
 export interface McpKeyRecord {
   /** Backend key id — used for DELETE /v1/mcp/keys/{id} on rotate/sign-out. */
   id: string
-  /** Display name the key was minted under ("Omi Desktop"). */
+  /** Display name the key was minted under ("小蜗 Desktop"). */
   name: string
   /** The raw hosted MCP key (secret). */
   key: string

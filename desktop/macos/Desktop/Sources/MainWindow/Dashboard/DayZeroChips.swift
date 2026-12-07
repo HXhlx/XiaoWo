@@ -1,7 +1,7 @@
 import AppKit
 import Foundation
 
-/// What the app can honestly answer for a user Omi knows nothing about yet.
+/// What the app can honestly answer for a user 小蜗 knows nothing about yet.
 ///
 /// Day-0 evidence (2026-09 activation analysis, 291 new macOS users): ~30% of
 /// first messages are a suggestion chip pasted verbatim, and three of the six
@@ -9,7 +9,7 @@ import Foundation
 /// on this week", "highest-leverage thing"). Users who stopped after one or two
 /// questions over-indexed 3x on exactly those empty-state answers; users who
 /// kept going asked for things with an artifact at the end: the screen, a task,
-/// a fact they just taught Omi. Every chip below is gated on the signal that
+/// a fact they just taught 小蜗. Every chip below is gated on the signal that
 /// makes it answerable right now, with zero history.
 struct DayZeroChipSignals: Equatable, Sendable {
   /// Screen Recording is granted and live in this process (a grant made after
@@ -17,7 +17,7 @@ struct DayZeroChipSignals: Equatable, Sendable {
   var canSeeScreen = false
   /// Screen analysis is on, so screen history exists to answer "the last hour".
   var screenHistoryEnabled = false
-  /// Endonym of the system language when it differs from the language Omi
+  /// Endonym of the system language when it differs from the language 小蜗
   /// listens and replies in (e.g. "Español"). `nil` when they already match.
   var systemLanguageName: String? = nil
 
@@ -38,7 +38,7 @@ struct DayZeroChipSignals: Equatable, Sendable {
     )
   }
 
-  /// The endonym of the system language when Omi is set to a different one.
+  /// The endonym of the system language when 小蜗 is set to a different one.
   /// Language only (no region): "pt-BR" on a "pt" system is not a mismatch.
   static func languageMismatchName(systemLanguageCode: String?, omiLanguageCode: String) -> String? {
     guard let systemLanguageCode, !systemLanguageCode.isEmpty else { return nil }

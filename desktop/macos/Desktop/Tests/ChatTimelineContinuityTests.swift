@@ -4,7 +4,7 @@ import XCTest
 
 @testable import Omi_Computer
 
-/// Omi chat is one canonical timeline. Main chat, Home chat, and the notch
+/// 小蜗 chat is one canonical timeline. Main chat, Home chat, and the notch
 /// floating-bar chat must all show typed notch turns, notch PTT turns, and
 /// assistant tool blocks that link to spawned subagents.
 final class ChatTimelineContinuityTests: XCTestCase {
@@ -260,15 +260,15 @@ final class ChatTimelineContinuityTests: XCTestCase {
   /// one line per block for clients that cannot draw them and puts it on the
   /// message's ordinary text field. The desktop draws the cards, so printing
   /// that line too rendered the goal card, three task cards, and then
-  /// "Goal - Make Omi Great Again / Task / Task / Task" underneath them.
+  /// "Goal - Make 小蜗 Great Again / Task / Task / Task" underneath them.
   func testTheCardsOwnDegradationIsNotPrintedUnderTheCards() {
     let blocks: [ChatContentBlock] = [
-      .goalLink(id: "goal_1", goalId: "g-1", summary: "Make Omi Great Again"),
+      .goalLink(id: "goal_1", goalId: "g-1", summary: "Make 小蜗 Great Again"),
       .taskCard(id: "task_1", taskId: "t-1"),
       .taskCard(id: "task_2", taskId: "t-2"),
       .taskCard(id: "task_3", taskId: "t-3"),
     ]
-    let projection = "Goal - Make Omi Great Again\nTask\nTask\nTask"
+    let projection = "Goal - Make 小蜗 Great Again\nTask\nTask\nTask"
     XCTAssertEqual(
       ChatStructuredFallbackText.projected(blocks), projection,
       "the desktop has to recognize the exact text the runtime synthesizes")

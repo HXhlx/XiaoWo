@@ -172,7 +172,7 @@ Concrete example end-to-end for a DB-table-backed read: `window.omi.rewindFrames
 
 ### Pattern B — Direct backend REST via renderer axios (for memories/goals/tasks — the actual pattern in use today)
 
-Memories, goals, and tasks do **NOT** go through main-process SQLite at all — they are server-side resources on the Omi backend, fetched directly from the renderer via `omiApi` (an axios instance in `lib/apiClient.ts`, not read in this pass, that attaches the Firebase auth token). Concrete example: `hooks/useMemories.ts`'s `fetchMemories()` calls `omiApi.get('/v3/memories', { params: { limit: 500, offset: 0 } })` directly — no IPC round-trip, no local table. Same for `Goals.tsx`'s `omiApi.get('/v1/goals/all')` and `Tasks.tsx`'s `omiApi.get('/v1/action-items', ...)`.
+Memories, goals, and tasks do **NOT** go through main-process SQLite at all — they are server-side resources on the 小蜗 backend, fetched directly from the renderer via `omiApi` (an axios instance in `lib/apiClient.ts`, not read in this pass, that attaches the Firebase auth token). Concrete example: `hooks/useMemories.ts`'s `fetchMemories()` calls `omiApi.get('/v3/memories', { params: { limit: 500, offset: 0 } })` directly — no IPC round-trip, no local table. Same for `Goals.tsx`'s `omiApi.get('/v1/goals/all')` and `Tasks.tsx`'s `omiApi.get('/v1/action-items', ...)`.
 
 The only place main-process IPC gets involved for memories today is for operations that need main-process-only capabilities: file dialogs (`memoryExport.ts`) or survivability-across-navigation + Electron's `net.fetch` (`memoryCleanup.ts`'s bulk-delete, which still hits the same `/v3/memories/{id}` REST endpoint, just from main instead of the renderer, passing the renderer's token through as an IPC argument).
 

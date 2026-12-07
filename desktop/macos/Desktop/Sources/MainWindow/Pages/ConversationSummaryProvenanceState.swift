@@ -52,7 +52,7 @@ enum ConversationSummaryProvenanceState {
     var label: String {
       switch self {
       case .onDevice: return "Summarized on this Mac"
-      case .server: return "Summarized by Omi"
+      case .server: return "Summarized by 小蜗"
       }
     }
 

@@ -75,7 +75,7 @@ Local T2 and fault suites remain available as engineering QA tools. They do not 
 | `capture-lifecycle` | v2 | typed bridge | 2 | STT seam via `capture_test_transcript` |
 | `rewind-artifact-recovery` | v2 | typed bridge | 2 | Synthetic Rewind → HEVC → SQLite → finalized-video readback, privacy admission, and database reopen |
 | `chat-hermetic` | v2 | typed bridge | 2 | Rust `OMI_LLM_STUB=1` |
-| `floating-bar-functional` | v2 | typed bridge | 2 | Ask Omi open + stubbed turn |
+| `floating-bar-functional` | v2 | typed bridge | 2 | Ask 小蜗 open + stubbed turn |
 | `memories` | v2 | typed bridge | 2 | Navigate + snapshot + search step |
 | `tasks` | v2 | typed bridge | 2 | Navigate + snapshot |
 | `settings-basic` | v2 | typed bridge | 2 | Settings sections + Advanced snapshot |

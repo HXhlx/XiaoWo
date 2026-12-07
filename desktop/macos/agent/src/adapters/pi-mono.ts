@@ -5,7 +5,7 @@ import { AdapterRuntimeError, isRuntimeFailureCode, type RuntimeFailureCode } fr
 // in the same Node.js process. Custom tools relay back to Swift
 // via the existing tool_use/tool_result bridge protocol.
 //
-// Issue #6594: Pi-mono harness with Omi API proxy for server-side cost control.
+// Issue #6594: Pi-mono harness with 小蜗 API proxy for server-side cost control.
 
 import { ChildProcess, spawn } from "child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "fs";
@@ -75,7 +75,7 @@ interface PiRpcEvent {
 
 interface PiMonoRelayContext {
   capabilityRef: string;
-  /** Omi-owned opaque correlation id. Never contains prompt or account data. */
+  /** 小蜗-owned opaque correlation id. Never contains prompt or account data. */
   requestId: string;
   /** Per-turn effort lane ("adaptive" | "fast") relayed to the gateway. */
   reasoningEffort?: string;
@@ -185,8 +185,8 @@ function requiredControlOperationKey(toolName: string, input: Record<string, unk
  *
  * Tool execution flows:
  * 1. Pi-mono executes its built-in tools internally (bash, read, write, edit)
- * 2. Custom Omi tools are registered via the extension, which routes them
- *    through the Omi API backend
+ * 2. Custom 小蜗 tools are registered via the extension, which routes them
+ *    through the 小蜗 API backend
  *
  * For desktop chat, we disable pi-mono's built-in tools and rely on
  * the omi-provider extension to handle all tool calls server-side.
@@ -244,7 +244,7 @@ function resolveBundledExtension(): string {
   ).pathname);
 }
 
-const PUBLIC_WEB_ROUTING_INSTRUCTION = "<omi_retrieval_policy>Web search is required and available for this fresh public request. Use a live public-web or search tool before answering. Base time-sensitive claims only on that lookup and identify the source. Never say, imply, or hedge that you lack internet, web-search, real-time-data, or tool access; if the lookup itself fails, state that the lookup failed instead. Do not use private Omi context unless the user explicitly asks for it.</omi_retrieval_policy>";
+const PUBLIC_WEB_ROUTING_INSTRUCTION = "<omi_retrieval_policy>Web search is required and available for this fresh public request. Use a live public-web or search tool before answering. Base time-sensitive claims only on that lookup and identify the source. Never say, imply, or hedge that you lack internet, web-search, real-time-data, or tool access; if the lookup itself fails, state that the lookup failed instead. Do not use private 小蜗 context unless the user explicitly asks for it.</omi_retrieval_policy>";
 
 const EXPLICIT_WEB_REQUESTS = [
   "search the web", "search web", "search the internet", "search online",
@@ -1062,7 +1062,7 @@ export class PiMonoAdapter implements HarnessAdapter {
       case HarnessFeature.MODEL_SWITCH:
         return true;
       case HarnessFeature.COST_TRACKING:
-        return true; // Server-side via Omi API
+        return true; // Server-side via 小蜗 API
       case HarnessFeature.MCP_CLIENT:
         return false; // Pi-mono doesn't use MCP
       case HarnessFeature.SESSION_RESUME:
@@ -1217,7 +1217,7 @@ export class PiMonoAdapter implements HarnessAdapter {
         // error (rate limit, 5xx). They do NOT end the in-flight turn — the
         // subsequent turn_end is still authoritative for completion.
         // agent_settled is an upstream advisory event; only turn_end carries
-        // the terminal result that can settle Omi's canonical run lifecycle.
+        // the terminal result that can settle 小蜗's canonical run lifecycle.
         break;
 
       case "extension_ui_request":

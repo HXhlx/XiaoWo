@@ -1,7 +1,7 @@
 import Foundation
 import GRDB
 
-/// Which finished local sessions have reached the user's Omi account, and which are still waiting.
+/// Which finished local sessions have reached the user's 小蜗 account, and which are still waiting.
 ///
 /// This lives in `ContextCore` rather than in the app because the state belongs beside the sessions
 /// it describes: same file, same transaction domain, so a queue row can never outlive, or disagree
@@ -39,7 +39,7 @@ public enum UploadQueue {
         public let updatedAt: Double
         /// Epoch before which this entry must not be attempted again.
         public let nextAttemptAt: Double
-        /// Omi conversation ids created so far, oldest part first.
+        /// 小蜗 conversation ids created so far, oldest part first.
         public let conversationIds: [String]
         public let lastError: String?
 

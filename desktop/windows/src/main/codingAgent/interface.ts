@@ -171,7 +171,7 @@ export const ADAPTER_CAPABILITY_MATRIX = {
       ),
       artifactEmission: unsupported('OpenClaw ACP adapter does not emit artifact references yet.'),
       toolSupport: unsupported(
-        'OpenClaw ACP rejects per-session MCP servers; Omi tools are unavailable until configured through the OpenClaw gateway/agent.'
+        'OpenClaw ACP rejects per-session MCP servers; 小蜗 tools are unavailable until configured through the OpenClaw gateway/agent.'
       ),
       restartOrphanSemantics: required(
         'Native-resumable OpenClaw bindings survive adapter restarts; active attempts are abandoned.'
@@ -234,7 +234,7 @@ export const ADAPTER_CAPABILITY_MATRIX = {
       )
     }
   },
-  // pi-mono is the Omi-managed-cloud DEFAULT-CHAT engine (macOS parity). Unlike
+  // pi-mono is the 小蜗-managed-cloud DEFAULT-CHAT engine (macOS parity). Unlike
   // acp/openclaw/hermes/codex it is NOT a user-selectable coding agent — it is
   // reached only through the default-chat (main_chat) path, never a pill or a
   // delegated-task fallback (see PRODUCTION_ADAPTER_IDS below). Its matrix
@@ -257,7 +257,7 @@ export const ADAPTER_CAPABILITY_MATRIX = {
       ),
       modelSwitching: required('pi-mono maps desktop model ids and sends set_model.'),
       artifactEmission: unsupported('pi-mono runtime does not emit artifact references yet.'),
-      toolSupport: required('pi-mono uses the Omi extension/tool relay path for tools.'),
+      toolSupport: required('pi-mono uses the 小蜗 extension/tool relay path for tools.'),
       restartOrphanSemantics: required(
         'Startup reconciliation orphans active attempts and marks non-resumable bindings stale.'
       )
@@ -348,7 +348,7 @@ export interface ToolDef {
 // === Binding / attempt contracts =============================================
 
 export interface OpenBindingInput {
-  /** Omi-owned correlation id. Adapters must not treat this as their native session id. */
+  /** 小蜗-owned correlation id. Adapters must not treat this as their native session id. */
   sessionId: string
   cwd: string
   model?: string
@@ -370,7 +370,7 @@ export interface AdapterBindingHandle {
    * keys pinned-worker reuse on this.
    */
   bindingId?: string
-  /** Omi-owned correlation id. */
+  /** 小蜗-owned correlation id. */
   sessionId: string
   adapterId: string
   /** Adapter-owned native session id. */
@@ -384,7 +384,7 @@ export interface AdapterBindingHandle {
 export type OpenedBinding = AdapterBindingHandle
 
 export interface AdapterAttemptContext {
-  /** Omi-owned correlation id for host bookkeeping only. */
+  /** 小蜗-owned correlation id for host bookkeeping only. */
   sessionId: string
   /**
    * Host-owned identity fields. Optional so the pre-kernel in-memory task path
@@ -484,7 +484,7 @@ export interface RuntimeAdapter {
 
 // === Contract assertions =====================================================
 // Guard against the id-conflation bugs macOS's tests caught: an adapter must
-// never echo the Omi correlation id back as its native session id.
+// never echo the 小蜗 correlation id back as its native session id.
 
 export function assertAdapterBindingContract(
   binding: AdapterBindingHandle,
@@ -495,7 +495,7 @@ export function assertAdapterBindingContract(
   }
   if (binding.adapterNativeSessionId === binding.sessionId) {
     throw new Error(
-      `${operation} conflated Omi sessionId ${binding.sessionId} with adapterNativeSessionId`
+      `${operation} conflated 小蜗 sessionId ${binding.sessionId} with adapterNativeSessionId`
     )
   }
 }
@@ -510,7 +510,7 @@ export function assertAdapterAttemptResultContract(
   }
   if (result.adapterSessionId === context.sessionId) {
     throw new Error(
-      `${operation} conflated Omi sessionId ${context.sessionId} with adapter native session id`
+      `${operation} conflated 小蜗 sessionId ${context.sessionId} with adapter native session id`
     )
   }
   if (result.adapterSessionId !== context.binding.adapterNativeSessionId) {

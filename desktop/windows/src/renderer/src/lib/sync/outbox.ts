@@ -1,5 +1,5 @@
 /**
- * Client-owned outbox for syncing screen-session conversations to Omi via
+ * Client-owned outbox for syncing screen-session conversations to 小蜗 via
  * POST /v1/conversations/from-segments.
  *
  * WHY CLIENT-OWNED IDEMPOTENCY (do not simplify this away): prod does NOT honor
@@ -86,7 +86,10 @@ export type FromSegmentsRequest = {
 /** Build the POST body. `source: 'desktop'` is the only provenance field that
  * round-trips on prod; client_platform is accepted but not returned (rely on
  * source), and client_session_id is future idempotency (ignored today). */
-export function buildFromSegmentsRequest(conv: SyncableConversation, language = 'en'): FromSegmentsRequest {
+export function buildFromSegmentsRequest(
+  conv: SyncableConversation,
+  language = 'en'
+): FromSegmentsRequest {
   return {
     transcript_segments: conv.segments,
     started_at: new Date(conv.startedAt).toISOString(),
@@ -139,7 +142,9 @@ export function findCloudMatch(
         c.transcript_segments.length === conv.segmentCount
     })
   }
-  candidates.sort((a, b) => Number(b.countMatch) - Number(a.countMatch) || a.startDiff - b.startDiff)
+  candidates.sort(
+    (a, b) => Number(b.countMatch) - Number(a.countMatch) || a.startDiff - b.startDiff
+  )
   return candidates[0]?.id ?? null
 }
 

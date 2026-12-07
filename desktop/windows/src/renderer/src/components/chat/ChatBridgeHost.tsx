@@ -102,7 +102,7 @@ export function ChatBridgeHost(): null {
     return window.omi?.onBarRequestChatState?.(() => publish())
   }, [publish])
 
-  // Barge-in: a bar PTT hold started → stop Omi's still-playing spoken reply.
+  // Barge-in: a bar PTT hold started → stop 小蜗's still-playing spoken reply.
   // Playback lives here (main window) in the voiceController singleton useChat
   // speaks through, so this is the surface that can actually interrupt it.
   useEffect(() => {

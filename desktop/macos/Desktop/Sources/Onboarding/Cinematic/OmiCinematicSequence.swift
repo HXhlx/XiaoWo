@@ -3,10 +3,10 @@ import Foundation
 //  The first-run cinematic's *values*: the beat order, the timing tables, and the cue table.
 //
 //  Six beats over ~8.6 s, played on one borderless window covering the display under the pointer,
-//  which then hands off to the onboarding Omi already has. Every beat carries a sound.
+//  which then hands off to the onboarding 小蜗 already has. Every beat carries a sound.
 //
 //      1  dim      the desktop darkens; the ambient bed fades in
-//      2  mark     the eight dots of the Omi mark arrive one at a time, then the wordmark resolves
+//      2  mark     the eight dots of the 小蜗 mark arrive one at a time, then the wordmark resolves
 //      3  bar      mark and wordmark collapse into a single horizontal bar
 //      4  prompt   the bar stretches into a prompt field and a question types itself
 //      5  windows  window cards fly in on staggered swooshes and settle into a grid
@@ -296,7 +296,7 @@ enum OmiCinematicCue {
 
 /// How far beat 2 has got. The director walks this from all-zero to `.complete`.
 struct OmiCinematicMarkDraw: Equatable, Sendable {
-  /// The eight dots of the Omi mark. Not a coincidence that it is also `OmiCinematicMark`'s ring
+  /// The eight dots of the 小蜗 mark. Not a coincidence that it is also `OmiCinematicMark`'s ring
   /// size — the arrival math below is expressed in dots, so the two must be the same number.
   static let dotCount = 8
 

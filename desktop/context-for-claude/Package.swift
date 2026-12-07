@@ -11,7 +11,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/groue/GRDB.swift.git", from: "6.24.0"),
-        // Tags were pulled upstream; pin the revision Omi desktop uses.
+        // Tags were pulled upstream; pin the revision 小蜗 desktop uses.
         .package(
             url: "https://github.com/FluidInference/FluidAudio.git",
             revision: "19600a485baa4998812e4654b70d2bab8f2c9949"

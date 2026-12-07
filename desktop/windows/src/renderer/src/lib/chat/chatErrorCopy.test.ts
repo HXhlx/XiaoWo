@@ -6,7 +6,7 @@ import { friendlyChatError, chatErrorStatus } from './chatErrorCopy'
 // never a raw `Error: <technical string>`. Classify by pattern on the raw error
 // message (plus the connectivity signal). Mirrors detailErrors.test.ts.
 describe('friendlyChatError', () => {
-  const GENERIC = 'Omi couldn’t answer right now. Try again.'
+  const GENERIC = '小蜗 couldn’t answer right now. Try again.'
 
   it('maps HTTP 5xx to the generic try-again copy', () => {
     expect(friendlyChatError('HTTP 500')).toBe(GENERIC)
@@ -22,7 +22,7 @@ describe('friendlyChatError', () => {
   it('maps HTTP 429 to the non-blaming "servers busy" copy (not "you\'re too quickly")', () => {
     // A 429 reaches this copy only after the send path's auto-retry is exhausted, so
     // it means a sustained rate limit — never a fast typer on their first message.
-    const BUSY = 'Omi’s servers are busy. Try again in a moment.'
+    const BUSY = '小蜗’s servers are busy. Try again in a moment.'
     expect(friendlyChatError('HTTP 429')).toBe(BUSY)
     // Regression: the old copy blamed the user; it must be gone.
     expect(friendlyChatError('HTTP 429')).not.toMatch(/too quickly/i)
@@ -45,7 +45,7 @@ describe('friendlyChatError', () => {
 
   it('recognizes a status inside an axios-style message', () => {
     expect(friendlyChatError('Request failed with status code 429')).toBe(
-      'Omi’s servers are busy. Try again in a moment.'
+      '小蜗’s servers are busy. Try again in a moment.'
     )
   })
 
@@ -71,7 +71,7 @@ describe('friendlyChatError', () => {
     })
     it('still prefers an HTTP status over the offline signal (we reached the server)', () => {
       Object.defineProperty(navigator, 'onLine', { value: false, configurable: true })
-      expect(friendlyChatError('HTTP 500')).toBe('Omi couldn’t answer right now. Try again.')
+      expect(friendlyChatError('HTTP 500')).toBe('小蜗 couldn’t answer right now. Try again.')
     })
   })
 })

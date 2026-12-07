@@ -1,4 +1,4 @@
-// REAL-AUDIO voice→agent→tool→voice E2E gauntlet for the Windows Omi desktop app.
+// REAL-AUDIO voice→agent→tool→voice E2E gauntlet for the Windows 小蜗 desktop app.
 //
 // Proves the WHOLE loop end-to-end with real audio and a real agent tool call:
 //   synthesized speech (Windows SAPI)
@@ -12,7 +12,7 @@
 //     → ffmpeg captures the reply; we assert sustained voiced audio (it SPOKE).
 //
 // Tool surface today (see docs research): pi_mono has ONLY pi's BUILT-IN tools
-// (bash/read/write/edit/grep/find/ls) — the Omi product/control tool relay is
+// (bash/read/write/edit/grep/find/ls) — the 小蜗 product/control tool relay is
 // DARK on merged main. So the LIVE matrix targets built-in tools only:
 //   A1  "run echo hello world in the shell"          → bash
 //   A2  "read package.json and tell me the version"  → read (then bash/grep)
@@ -88,7 +88,9 @@ function snapshotDefaults() {
   return m ? { playIndex: Number(m[1]), recIndex: Number(m[2]) } : null
 }
 function setupVirtualCable() {
-  const probe = ps("if (Get-Module -ListAvailable -Name AudioDeviceCmdlets) { 'yes' } else { 'no' }")
+  const probe = ps(
+    "if (Get-Module -ListAvailable -Name AudioDeviceCmdlets) { 'yes' } else { 'no' }"
+  )
   if ((probe.stdout || '').trim() !== 'yes') {
     log('AudioDeviceCmdlets PowerShell module not found — cannot auto-route the cable.')
     return false
@@ -181,9 +183,13 @@ function voicedMsOfPcm(pcmBuf) {
 const FFMPEG = 'ffmpeg'
 function findDshowCaptureName() {
   // `-list_devices true` prints device names to stderr.
-  const out = spawnSync(FFMPEG, ['-hide_banner', '-list_devices', 'true', '-f', 'dshow', '-i', 'dummy'], {
-    encoding: 'utf8'
-  })
+  const out = spawnSync(
+    FFMPEG,
+    ['-hide_banner', '-list_devices', 'true', '-f', 'dshow', '-i', 'dummy'],
+    {
+      encoding: 'utf8'
+    }
+  )
   const text = `${out.stdout || ''}\n${out.stderr || ''}`
   // Lines look like:  [dshow @ ...] "CABLE Output (VB-Audio Virtual Cable)" (audio)
   for (const line of text.split(/\r?\n/)) {
@@ -299,10 +305,10 @@ async function injectAuth(page, { apiKey, idToken, refreshToken }) {
     apiKey,
     appName: '[DEFAULT]'
   }
-  await page.evaluate(
-    ({ key, value }) => localStorage.setItem(key, JSON.stringify(value)),
-    { key: `firebase:authUser:${apiKey}:[DEFAULT]`, value: user }
-  )
+  await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), {
+    key: `firebase:authUser:${apiKey}:[DEFAULT]`,
+    value: user
+  })
 }
 
 // ── The tests (built-in-tool matrix, reachable TODAY) ─────────────────────────
@@ -337,7 +343,9 @@ function extractCreatedPath(outputs, fileName) {
   for (const out of outputs) {
     if (!out) continue
     // Match an absolute Windows or POSIX path ending in our file name.
-    const re = new RegExp(`([A-Za-z]:[\\\\/][^\\s"']*${fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}|/[^\\s"']*${fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`)
+    const re = new RegExp(
+      `([A-Za-z]:[\\\\/][^\\s"']*${fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}|/[^\\s"']*${fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`
+    )
     const m = out.match(re)
     if (m) return m[1].replace(/\\/g, '/')
   }
@@ -424,8 +432,18 @@ async function main() {
     await new Promise((r) => setTimeout(r, 3000))
     page = await findMainWindow(app)
     await page.waitForLoadState('domcontentloaded')
-    await waitFor(page, () => typeof globalThis.__omiVoice?.getAuthUid === 'function', 30_000, 'e2e hook')
-    const uid = await waitFor(page, () => globalThis.__omiVoice.getAuthUid(), 30_000, 'signed-in uid')
+    await waitFor(
+      page,
+      () => typeof globalThis.__omiVoice?.getAuthUid === 'function',
+      30_000,
+      'e2e hook'
+    )
+    const uid = await waitFor(
+      page,
+      () => globalThis.__omiVoice.getAuthUid(),
+      30_000,
+      'signed-in uid'
+    )
     log(`app signed in as ${uid}`)
 
     // Subscribe to the pi-mono tool/reply event stream on the MAIN window
@@ -443,7 +461,12 @@ async function main() {
     const barPage = await findBarWindow(app)
     if (!barPage) throw new Error('bar window never appeared (barEnable did not pre-warm it)')
     await barPage.waitForLoadState('domcontentloaded')
-    await waitFor(barPage, () => typeof globalThis.__omiPtt?.beginHold === 'function', 30_000, '__omiPtt hook')
+    await waitFor(
+      barPage,
+      () => typeof globalThis.__omiPtt?.beginHold === 'function',
+      30_000,
+      '__omiPtt hook'
+    )
     // Mirror the bar chat state (user transcript + assistant reply) onto window.
     await barPage.evaluate(() => {
       window.__bcs = { messages: [], sending: false, status: 'idle' }
@@ -492,10 +515,7 @@ async function main() {
 
       let filePass = true
       if (t.file) {
-        const created = extractCreatedPath(
-          [...outcome.toolOutputs, outcome.reply],
-          t.file
-        )
+        const created = extractCreatedPath([...outcome.toolOutputs, outcome.reply], t.file)
         let exists = false
         if (created && fs.existsSync(created)) {
           exists = true
@@ -569,9 +589,18 @@ function searchForFile(fileName, dirs) {
  *  STT/hold timeout (machine contention can drop a turn). */
 async function runTurn({ page, barPage, t, tmp, dshowName, auditLog }) {
   const wav = path.join(tmp, `${t.id}-req.wav`)
-  sapiSpeakToWav(`Omi test fixture. ${t.request}`, wav)
+  sapiSpeakToWav(`小蜗 test fixture. ${t.request}`, wav)
 
-  let last = { transcript: '', reply: '', toolsFired: [], toolOutputs: [], auditTools: [], replyVoicedMs: 0, attempts: 0, note: '' }
+  let last = {
+    transcript: '',
+    reply: '',
+    toolsFired: [],
+    toolOutputs: [],
+    auditTools: [],
+    replyVoicedMs: 0,
+    attempts: 0,
+    note: ''
+  }
 
   for (let attempt = 1; attempt <= MAX_TURN_ATTEMPTS; attempt++) {
     last.attempts = attempt
@@ -590,7 +619,8 @@ async function runTurn({ page, barPage, t, tmp, dshowName, auditLog }) {
     const holdStart = Date.now()
     playWav(wav) // blocks ~2-4s
     const held = Date.now() - holdStart
-    if (held < HOLD_THRESHOLD_MS) await new Promise((r) => setTimeout(r, HOLD_THRESHOLD_MS - held + 50))
+    if (held < HOLD_THRESHOLD_MS)
+      await new Promise((r) => setTimeout(r, HOLD_THRESHOLD_MS - held + 50))
     await barPage.evaluate(() => window.__omiPtt.endHold())
 
     // Start capturing the reply NOW (request audio has finished; only the TTS
@@ -640,10 +670,17 @@ async function runTurn({ page, barPage, t, tmp, dshowName, auditLog }) {
       .filter((e) => e.type === 'tool_result_display')
       .map((e) => e.output || '')
     const replyText =
-      (evts.filter((e) => e.type === 'completed').map((e) => e.text).filter(Boolean).pop()) ||
-      evts.filter((e) => e.type === 'text_delta').map((e) => e.text).join('')
+      evts
+        .filter((e) => e.type === 'completed')
+        .map((e) => e.text)
+        .filter(Boolean)
+        .pop() ||
+      evts
+        .filter((e) => e.type === 'text_delta')
+        .map((e) => e.text)
+        .join('')
     const bcs = await barPage.evaluate(() => window.__bcs)
-    const msgs = (bcs?.messages || [])
+    const msgs = bcs?.messages || []
     const newMsgs = msgs.slice(preMsgCount)
     const transcript =
       [...newMsgs].reverse().find((m) => m.role === 'user')?.content ||

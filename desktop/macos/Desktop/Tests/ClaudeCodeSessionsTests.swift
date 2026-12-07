@@ -27,10 +27,10 @@ final class ClaudeCodeSessionsTests: XCTestCase {
   func testCompletionSubtitleStates() {
     XCTAssertEqual(
       ClaudeCodeSessions.completionSubtitle(sessionCount: 0, didStop: false),
-      "You're all set — Omi Memory loads automatically in your next Claude Code session.")
+      "You're all set — 小蜗 Memory loads automatically in your next Claude Code session.")
     XCTAssertEqual(
       ClaudeCodeSessions.completionSubtitle(sessionCount: 2, didStop: false),
-      "Restart Claude Code to load Omi Memory.")
+      "Restart Claude Code to load 小蜗 Memory.")
     XCTAssertEqual(
       ClaudeCodeSessions.completionSubtitle(sessionCount: 2, didStop: true),
       "Sessions stopped — run claude --continue in your terminal to pick up where you left off.")

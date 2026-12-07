@@ -31,7 +31,7 @@ final class DesktopLocalProfileTests: XCTestCase {
       DesktopStorageIdentity(
         bundleIdentifier: "com.omi.omi-memory-atlas-types",
         localProfileEnabled: true,
-        localProfileStorageName: "Omi-local-test"
+        localProfileStorageName: "小蜗-local-test"
       ).applicationSupportPathComponents,
       ["Omi Dev Bundles", "com.omi.omi-memory-atlas-types"]
     )

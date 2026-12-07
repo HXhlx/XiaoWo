@@ -18,11 +18,11 @@ const BODY: Record<UsageLimitReason, string> = {
     '已达到本月用量上限。升级套餐，确保新的录音不会丢失。'
   ),
   chat: t(
-    "You've hit your monthly limit. Upgrade to keep chatting with Omi without restrictions.",
+    "You've hit your monthly limit. Upgrade to keep chatting with 小蜗 without restrictions.",
     '已达到本月用量上限。升级套餐，继续无限制地和小蜗对话。'
   ),
   trial_expired: t(
-    "You've hit your monthly limit. Upgrade to keep using Omi without restrictions.",
+    "You've hit your monthly limit. Upgrade to keep using 小蜗 without restrictions.",
     '已达到本月用量上限。升级套餐，继续无限制地使用小蜗。'
   )
 }

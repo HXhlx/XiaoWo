@@ -29,7 +29,7 @@ if (!supported) {
       : 'This project depends on packages that require Node >= 22.19.0.'
 
   process.stderr.write(
-    `\nUnsupported Node version for the Omi Windows desktop test suite.\n\n` +
+    `\nUnsupported Node version for the 小蜗 Windows desktop test suite.\n\n` +
       `  required: ${RANGE}   (package.json "engines.node", and what CI pins)\n` +
       `  running:  v${process.versions.node}\n\n` +
       `${why}\n\n` +

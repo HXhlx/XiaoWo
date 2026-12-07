@@ -135,8 +135,8 @@ final class RealtimeScreenEvidenceHonestFailureTests: XCTestCase {
     let relaunchError = try XCTUnwrap(relaunch["error"] as? [String: Any])
     XCTAssertEqual(relaunchError["code"] as? String, "screen_recording_needs_relaunch")
     let message = try XCTUnwrap(relaunchError["message"] as? String).lowercased()
-    XCTAssertTrue(message.contains("after omi launched"))
-    XCTAssertTrue(message.contains("quit omi"))
+    XCTAssertTrue(message.contains("after 小蜗 launched"))
+    XCTAssertTrue(message.contains("quit 小蜗"))
     XCTAssertNil(
       relaunchError["next_tool"],
       "asking for the permission again cannot repair a grant that is already granted")

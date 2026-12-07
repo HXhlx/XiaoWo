@@ -45,7 +45,7 @@ enum ProactiveTaskExecute {
       System Events can click buttons, type text, read window contents.
     - Filesystem: read/write any file the user can. Drop drafts to
       ~/Desktop or ~/Documents if you need a working file.
-    - Omi data: execute_sql, get_memories, search_memories, get_conversations,
+    - 小蜗 data: execute_sql, get_memories, search_memories, get_conversations,
       get_action_items — gather context (recent activity, the actual content
       the task is referring to) BEFORE composing a message.
     - Accessibility API is granted to this app — you can drive any visible UI

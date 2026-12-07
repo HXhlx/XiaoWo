@@ -14,7 +14,7 @@ final class OnDeviceMeetingIdentityExtractorTests: XCTestCase {
     Meet
     david@scalingforever.com
     Switch account
-    Omi Monitor
+    小蜗 Monitor
     ANX
     Spud
     David Zhang

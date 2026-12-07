@@ -1,4 +1,4 @@
-# Omi on Linux
+# 小蜗 on Linux
 
 Status: **MVP + screen-reading working** — builds, the focused Linux unit tests
 pass (`linuxForeground` / `nativeForeground` / `foregroundMonitor` / Wayland
@@ -102,4 +102,4 @@ continuous capture explicitly. X11 sessions keep continuous Rewind on by default
 ### Future enhancement
 For one-shot "look at my screen now" questions, a vision model (Claude vision, or
 the moondream path used by the Glasses) would understand UI/images better than OCR.
-OCR is used here for parity with Omi's continuous, local, searchable Rewind model.
+OCR is used here for parity with 小蜗's continuous, local, searchable Rewind model.

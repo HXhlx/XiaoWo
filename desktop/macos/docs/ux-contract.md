@@ -52,7 +52,7 @@ Esc removes the **innermost layer first**, one layer per press:
 | Selected / on state | neutral ink: `GlassShell.pillFill` for nav rows, `PageGlass.chipFill` / `SettingsSelection` for chosen options, `OmiToggleStyle` (ink track) for switches | an `Ink.accent` / system-blue fill; the accent is reserved for the one actionable link on a surface |
 | Editing a long text setting in its own window (assistant prompts) | `AssistantPromptEditorView`: a draft, Cancel (Esc), Save (⌘↩), Reset to Default bottom-left behind `.shellConfirmation` | saving on every keystroke, a "Done" button |
 
-- A control that changes **what Omi records** (the top bar's microphone, and any future capture
+- A control that changes **what 小蜗 records** (the top bar's microphone, and any future capture
   switch with more than on/off) opens a menu naming the choices, marks the current one and says under
   each what it records (`ShellListeningModeMenu`). It never cycles through modes on click: one stray
   click must not start recording. A two-state capture toggle whose tooltip names the result is fine.
@@ -126,7 +126,7 @@ it before the pane's own Esc.
 ## 7. Typography, radius, spacing
 
 - Type: `.scaledFont(size: OmiType.<rung>)` — micro 10, caption 11, body 13, subheading 15, heading 20,
-  title 28, display 40. It applies Omi's typeface and the user's text-size setting; `.font(.system(size:))`
+  title 28, display 40. It applies 小蜗's typeface and the user's text-size setting; `.font(.system(size:))`
   applies neither.
 - Radius: `OmiChrome` / `PageGlass` tokens. Spacing: `OmiSpacing`.
 - Illustrations that draw miniature UI at a fixed scale (onboarding previews) are the exception; mark
@@ -136,7 +136,7 @@ it before the pane's own Esc.
 
 | Say | Not |
 |---|---|
-| Omi | omi (in UI copy) |
+| 小蜗 | omi (in UI copy) |
 | Tasks | Action items, To-dos, except the meeting-note section of extracted items is Action items |
 | Memories | Facts |
 | Apps | Plugins (Integrations is a section of Apps) |

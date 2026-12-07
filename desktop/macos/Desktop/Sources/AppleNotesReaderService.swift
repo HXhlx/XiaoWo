@@ -24,7 +24,7 @@ enum AppleNotesReaderError: LocalizedError {
       return "Apple Notes data store not found."
     case .authorizationDenied:
       return
-        "Omi needs permission to read Apple Notes. Select the Apple Notes folder or grant Full Disk Access, then try again."
+        "小蜗 needs permission to read Apple Notes. Select the Apple Notes folder or grant Full Disk Access, then try again."
     case .invalidSelectedFolder:
       return "Choose the Apple Notes folder named group.com.apple.notes."
     case .schemaUnavailable:

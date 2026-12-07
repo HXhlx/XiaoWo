@@ -7,7 +7,7 @@
 //  generic "record viewer", because the three rows are three different claims:
 //
 //  - **A conversation** is a summary standing in front of a recording, and the detail is laid out in
-//    that order — the summary first, the recording behind a button. This is Omi's own conversation
+//    that order — the summary first, the recording behind a button. This is 小蜗's own conversation
 //    detail (`MainWindow/Pages/ConversationDetailView.swift`) ported rather than re-invented: the
 //    reader lands on the overview, the metadata chips, whatever apps made of it and the action
 //    items, and reaches the transcript through `View Transcript` if they want it. It used to open
@@ -172,7 +172,7 @@ struct ActivityActionItem: Identifiable, Equatable, Sendable {
     let sourceSegmentIDs: [String]
 }
 
-/// What one Omi app made of the conversation.
+/// What one 小蜗 app made of the conversation.
 ///
 /// **Deliberately just the prose.** The reference draws each result under the app's icon, name and
 /// author, resolved from the app catalog it keeps loaded; this app has no catalog and no way to get
@@ -300,17 +300,17 @@ enum ActivityDetailCopy {
     static let airgapped =
         "Airgap Mode is on, so this conversation isn't being read from your account. Turn it off in "
         + "Settings to see the transcript."
-    static let signedOut = "Sign in to Omi to read this conversation."
+    static let signedOut = "Sign in to 小蜗 to read this conversation."
     /// A 401 the session could not survive. `OmiAPI` has already spent its one forced token refresh
     /// by the time this is reached, so the refusal is the account's answer and not a stale token.
     static let unauthenticated =
-        "Omi couldn't authenticate this Mac, so this conversation can't be read. Sign out and back "
+        "小蜗 couldn't authenticate this Mac, so this conversation can't be read. Sign out and back "
         + "in from the menu bar to reconnect it."
     static let rateLimited =
-        "Your Omi account is rate-limiting this Mac right now. Wait a moment and try again."
+        "Your 小蜗 account is rate-limiting this Mac right now. Wait a moment and try again."
     static let gone = "This conversation is no longer in your account."
     static let locked = "A paid plan is required to open this conversation."
-    static let noAnswer = "I couldn't reach your Omi account to read this conversation."
+    static let noAnswer = "I couldn't reach your 小蜗 account to read this conversation."
     static let unreadable = "Your account answered with something I couldn't read."
     /// A local session whose transcript is in a database this app has not opened yet.
     static let captureClosed =
@@ -374,7 +374,7 @@ enum ActivityDetailCopy {
     /// The local half, said once at the top of the only pane a local conversation has. It answers
     /// the question the missing summary raises before the reader has to ask it.
     static let localOnly =
-        "This Mac heard this conversation and never sent it to your Omi account, so nothing "
+        "This Mac heard this conversation and never sent it to your 小蜗 account, so nothing "
         + "summarised it. These are the lines as they were heard."
     /// What the metadata row calls a conversation that only this Mac has.
     static let localSourceLabel = "This Mac"
@@ -383,7 +383,7 @@ enum ActivityDetailCopy {
     /// keeps the section from becoming a provenance claim the record cannot support.
     static let contextHeading = "What was happening then"
     static let contextCaveat =
-        "Omi doesn't record which conversation this came out of. This is the conversation that was "
+        "小蜗 doesn't record which conversation this came out of. This is the conversation that was "
         + "running at the time."
     // "Activity", not "the spine". The latter is what this code calls the chronological list among
     // itself, and it appears in no other string the user ever sees — while the back chip 40 pt above

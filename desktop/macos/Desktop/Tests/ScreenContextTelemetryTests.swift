@@ -481,7 +481,7 @@ final class ScreenContextTelemetryTests: XCTestCase {
       imageAttached: false
     )
     let guidance = payload["guidance"] as? String ?? ""
-    XCTAssertTrue(guidance.contains("quit and reopen Omi"))
+    XCTAssertTrue(guidance.contains("quit and reopen 小蜗"))
   }
 
   func testAmbientPermissionUnavailablePayloadIsConditionalOnScreenDependence() {
@@ -493,7 +493,7 @@ final class ScreenContextTelemetryTests: XCTestCase {
     XCTAssertEqual(permission?["screen_recording"], "not_granted")
   }
 
-  // MARK: - Main-chat explicit evidence (the Omi-frontmost fallback)
+  // MARK: - Main-chat explicit evidence (the 小蜗-frontmost fallback)
 
   /// Fake store: one ChatGPT row plus, optionally, an excluded one. No GRDB.
   @MainActor private func fallbackLoader(
@@ -561,13 +561,13 @@ final class ScreenContextTelemetryTests: XCTestCase {
     XCTAssertEqual((screenNow?["omi_frontmost_at_send"] as? NSNumber)?.boolValue, true)
     let guidance = evidence.payload["guidance"] as? String ?? ""
     XCTAssertTrue(guidance.contains("ChatGPT"))
-    XCTAssertTrue(guidance.contains("Do not describe Omi"))
+    XCTAssertTrue(guidance.contains("Do not describe 小蜗"))
   }
 
   @MainActor
   func testMainChatExplicitRequestWithoutFramesFailsHonestNeverSelfPortrait() async {
     // An empty store (fresh install, capture off): no frame, so the honest
-    // failure payload answers and no capture of Omi's own window is taken.
+    // failure payload answers and no capture of 小蜗's own window is taken.
     let emptyLoader = RewindFrameLoader(
       environment: .init(
         recentScreenshots: { _ in [] },
@@ -723,7 +723,7 @@ final class ScreenContextTelemetryTests: XCTestCase {
       ) ?? ""
     XCTAssertTrue(json.contains(#""source":"last_external_frame""#))
     XCTAssertTrue(json.contains("How do I parse JSON?"))
-    XCTAssertTrue(json.contains("Do not describe Omi"))
+    XCTAssertTrue(json.contains("Do not describe 小蜗"))
     XCTAssertTrue(json.contains("42 seconds"))
   }
 
@@ -741,7 +741,7 @@ final class ScreenContextTelemetryTests: XCTestCase {
         encoding: .utf8
       ) ?? ""
     XCTAssertTrue(json.contains(#""source":"summon_boundary_capture""#))
-    XCTAssertTrue(json.contains("at the moment Omi's window came to the front"))
+    XCTAssertTrue(json.contains("at the moment 小蜗's window came to the front"))
   }
 
   func testSelfFrontmostUnavailablePayloadCarriesStalenessDetail() throws {

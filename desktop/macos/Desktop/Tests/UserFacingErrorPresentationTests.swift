@@ -28,7 +28,7 @@ final class UserFacingErrorPresentationTests: XCTestCase {
 
     XCTAssertEqual(
       UserFacingErrorPresentation.message(for: APIError.decodingError(decodingError), while: .screenshots),
-      "Omi received an unexpected response. Try again."
+      "小蜗 received an unexpected response. Try again."
     )
   }
 

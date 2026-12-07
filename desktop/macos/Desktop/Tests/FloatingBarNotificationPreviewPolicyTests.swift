@@ -6,7 +6,7 @@ import XCTest
 /// plus the bar-disabled temp-show contract).
 ///
 /// Only the Notifications master toggle (and frequency gate in
-/// `NotificationService`) decide whether a notification is owed. The Ask Omi
+/// `NotificationService`) decide whether a notification is owed. The Ask 小蜗
 /// enable toggle controls persistent bar UI only: a disabled bar still presents
 /// via temp-show, then re-hides. Muting in-bar previews while the bar stays
 /// enabled is the one case that falls back to a native system banner so the

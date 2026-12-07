@@ -64,7 +64,7 @@ extension AppState {
         segment = incomingSegment
       }
 
-      // Omi speaks into a room Omi is also recording, so ambient capture returns the
+      // 小蜗 speaks into a room 小蜗 is also recording, so ambient capture returns the
       // assistant's own voice attributed to the primary speaker. Every consumer below
       // then acts on it as if a person had spoken: barge-in halts the very playback that
       // produced it (observed live, three times in one six-turn session, which is why a
@@ -78,18 +78,18 @@ extension AppState {
       case .keep:
         break
       case .drop:
-        log("Transcription [ECHO]: dropped Omi's own playback heard back: \(segment.text.prefix(60))")
+        log("Transcription [ECHO]: dropped 小蜗's own playback heard back: \(segment.text.prefix(60))")
         continue
       case .keepResidue(let spoken):
         // The user talked over the end of the playback. There is no pause to close the
-        // window on while Omi is speaking, so both land in one segment; keeping only the
-        // part Omi did not say is what lets a barge-in survive.
-        log("Transcription [ECHO]: kept the user's words from a segment Omi spoke over: \(spoken.prefix(60))")
+        // window on while 小蜗 is speaking, so both land in one segment; keeping only the
+        // part 小蜗 did not say is what lets a barge-in survive.
+        log("Transcription [ECHO]: kept the user's words from a segment 小蜗 spoke over: \(spoken.prefix(60))")
         segment.text = spoken
       }
 
       // Barge-in interruption: if the user speaks while voice playback is active,
-      // halt playback immediately so Omi never talks over the user.
+      // halt playback immediately so 小蜗 never talks over the user.
       if VoiceBargeInPolicy.shouldInterrupt(
         isUser: segment.is_user,
         speaker: speakerId,
@@ -647,7 +647,7 @@ extension AppState {
 
     case "proactive_message":
       let appId = event.raw["app_id"] as? String ?? ""
-      let title = event.raw["title"] as? String ?? "Omi"
+      let title = event.raw["title"] as? String ?? "小蜗"
       let message = event.raw["message"] as? String ?? ""
       // The message body is user conversation content; log only its provenance.
       let authorizationSnapshot = RuntimeOwnerIdentity.captureAuthorizationSnapshot()

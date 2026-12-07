@@ -132,7 +132,7 @@ final class VoiceTurnUIProjectionCopyTests: XCTestCase {
 
   /// A generic spawn failure (empty/transport/technical error with no known
   /// external provider) must not blame OpenClaw — the default agent is
-  /// Omi-native, and the user may never have installed or intended OpenClaw.
+  /// 小蜗-native, and the user may never have installed or intended OpenClaw.
   /// Regression for the "Agent couldn't start — check OpenClaw setup" copy that
   /// showed on plain background-agent failures.
   func testGenericSpawnFailureIsProviderNeutral() {

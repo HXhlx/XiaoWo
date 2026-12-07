@@ -58,7 +58,7 @@ const NotificationCard: React.FC<{
       </div>
       <div style={{ flex: 1 }}>
         <div style={{ color: accent, fontSize: 7, fontWeight: 600, marginBottom: 1, textTransform: "uppercase", letterSpacing: 0.5 }}>
-          Omi Suggestion
+          小蜗 Suggestion
         </div>
         <div style={{ color: "white", fontSize: 10, fontWeight: 600, marginBottom: 2 }}>{title}</div>
         <div style={{ color: "#9ca3af", fontSize: 9, lineHeight: 1.4 }}>{body}</div>
@@ -155,7 +155,7 @@ export const ProactiveAdviceScene: React.FC = () => {
             <span style={{ color: "#a78bfa" }}>ahead of you</span>
           </h2>
           <p style={{ color: "#a1a1aa", fontSize: 10, lineHeight: 1.6, marginTop: 8, maxWidth: 220 }}>
-            Based on your screen and conversations, Omi proactively surfaces tips, reminders, and insights — right when you need them.
+            Based on your screen and conversations, 小蜗 proactively surfaces tips, reminders, and insights — right when you need them.
           </p>
         </div>
 

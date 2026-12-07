@@ -1,4 +1,4 @@
-// Window-scoped signal for the loudness of Omi's OWN audible reply — the
+// Window-scoped signal for the loudness of 小蜗's OWN audible reply — the
 // linear 0..1 peak of the PCM actually played out, posted by the player worklet
 // (~31Hz while playing, one trailing 0 at burst end; see PlaybackLevelMeter).
 //

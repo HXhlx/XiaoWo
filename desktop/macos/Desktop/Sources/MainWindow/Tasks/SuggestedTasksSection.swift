@@ -513,11 +513,11 @@ struct AutoAcceptedTaskWhyButton: View {
 
   private var provenanceDescription: String {
     let source = task.source ?? ""
-    if source.contains("screen") { return "Omi spotted it on your screen." }
+    if source.contains("screen") { return "小蜗 spotted it on your screen." }
     if source.contains("transcription") || source.contains("conversation") {
       return "It came from a conversation you captured."
     }
-    return "It came from an authorized Omi source."
+    return "It came from an authorized 小蜗 source."
   }
 
   private var linkedSourceSummary: String {
@@ -532,7 +532,7 @@ private struct AutoAcceptedTaskWhyPopover: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
-      Text("Why Omi added this")
+      Text("Why 小蜗 added this")
         .scaledFont(size: 12, weight: .semibold)
         .foregroundColor(Ink.primary)
       Text(description)

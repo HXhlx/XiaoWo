@@ -614,7 +614,7 @@ class ChatToolExecutor {
       return "Unknown tool: web_search"
     }
     guard !AppState.isPaywalledEffective else {
-      return "Web search is only available on paid Omi plans."
+      return "Web search is only available on paid 小蜗 plans."
     }
     guard let query = arguments["query"] as? String, !query.isEmpty else {
       return "Error: query is required"
@@ -846,7 +846,7 @@ class ChatToolExecutor {
           toolName: toolName,
           reason: "screenshot_sharing_disabled",
           message:
-            "Screenshot sharing is turned off. The user can enable \"Screen Sharing in Chat\" in Settings → Floating Bar to let Omi see the screen."
+            "Screenshot sharing is turned off. The user can enable \"Screen Sharing in Chat\" in Settings → Floating Bar to let 小蜗 see the screen."
         ))
 
     default:
@@ -939,7 +939,7 @@ class ChatToolExecutor {
         toolName: "capture_screen",
         permission: "screen_recording",
         message:
-          "Screen Recording permission is not granted. Tell the user Omi cannot see their current screen yet and ask whether they want to grant access. Call request_permission with type=screen_recording only after they explicitly request or affirm it."
+          "Screen Recording permission is not granted. Tell the user 小蜗 cannot see their current screen yet and ask whether they want to grant access. Call request_permission with type=screen_recording only after they explicitly request or affirm it."
       )
     }
     guard
@@ -1506,7 +1506,7 @@ class ChatToolExecutor {
           "database_available": false,
           "screen_history_available": false,
           "local_affordances": \(localAffordancesJSON()),
-          "message": "Omi Desktop is running, but the local database is not available yet."
+          "message": "小蜗 Desktop is running, but the local database is not available yet."
         }
         """
     }
@@ -1537,7 +1537,7 @@ class ChatToolExecutor {
         let data = try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted, .sortedKeys]),
         let json = String(data: data, encoding: .utf8)
       else {
-        return "Local Omi Desktop is available. Screenshots: \(stats.total), indexed: \(stats.indexed)."
+        return "Local 小蜗 Desktop is available. Screenshots: \(stats.total), indexed: \(stats.indexed)."
       }
       return json
     } catch {
@@ -1549,7 +1549,7 @@ class ChatToolExecutor {
           "database_available": false,
           "screen_history_available": false,
           "local_affordances": \(localAffordancesJSON()),
-          "message": "Failed to read local Omi status: \(error.localizedDescription)"
+          "message": "Failed to read local 小蜗 status: \(error.localizedDescription)"
         }
         """
     }
@@ -1559,7 +1559,7 @@ class ChatToolExecutor {
     "Rewind screen history and OCR search",
     "raw screenshot image retrieval by screenshot_id",
     "local transcription and conversation tables",
-    "read-only SQL over the local Omi Desktop database",
+    "read-only SQL over the local 小蜗 Desktop database",
     "daily activity recaps",
     "indexed files and app/window activity",
     "local goals and progress data",
@@ -2005,12 +2005,12 @@ class ChatToolExecutor {
       guard isExpectedOwnerCurrent(expectedOwnerID) else { return authorizedOwnerChangedResult() }
       if stats.total == 0 {
         return """
-          No screen history is available yet. Omi Desktop has not captured screenshots on this Mac, so there are no results for "\(query)".
+          No screen history is available yet. 小蜗 Desktop has not captured screenshots on this Mac, so there are no results for "\(query)".
           """
       }
       if stats.indexed == 0 {
         return """
-          Omi has \(stats.total) screenshot(s), but they are not ready to search yet. Use get_work_context for recent work, or SQL only for counts and exact structured checks.
+          小蜗 has \(stats.total) screenshot(s), but they are not ready to search yet. Use get_work_context for recent work, or SQL only for counts and exact structured checks.
           """
       }
       let appText = appFilter.map { " with app filter \"\($0)\"" } ?? ""
@@ -2329,7 +2329,7 @@ class ChatToolExecutor {
         type: type,
         granted: ScreenCaptureService.checkPermission(),
         pendingMessage:
-          "User needs to toggle Screen Recording for Omi in System Settings. Don't restart yet — the restart is deferred until after Full Disk Access so it happens once.",
+          "User needs to toggle Screen Recording for 小蜗 in System Settings. Don't restart yet — the restart is deferred until after Full Disk Access so it happens once.",
         requiresRestart: false
       )
 
@@ -2397,7 +2397,7 @@ class ChatToolExecutor {
         return permissionRequestResult(
           type: type, granted: false,
           pendingMessage:
-            "Notifications are denied at the system level; tell the user to re-enable Omi in System Settings › Notifications.",
+            "Notifications are denied at the system level; tell the user to re-enable 小蜗 in System Settings › Notifications.",
           requiresRestart: false)
       }
       guard let granted = await requestNotificationPermissionDirectly(),
@@ -2419,7 +2419,7 @@ class ChatToolExecutor {
         type: type,
         granted: granted,
         pendingMessage:
-          "User needs to allow notifications in the system dialog or enable Omi in System Settings > Notifications.",
+          "User needs to allow notifications in the system dialog or enable 小蜗 in System Settings > Notifications.",
         requiresRestart: false
       )
 
@@ -2443,7 +2443,7 @@ class ChatToolExecutor {
       return permissionRequestResult(
         type: type,
         granted: AXIsProcessTrusted(),
-        pendingMessage: "User needs to toggle Accessibility for Omi in System Settings.",
+        pendingMessage: "User needs to toggle Accessibility for 小蜗 in System Settings.",
         requiresRestart: false
       )
 
@@ -2467,7 +2467,7 @@ class ChatToolExecutor {
       return permissionRequestResult(
         type: type,
         granted: granted,
-        pendingMessage: "User needs to toggle Automation for Omi in System Settings.",
+        pendingMessage: "User needs to toggle Automation for 小蜗 in System Settings.",
         requiresRestart: false
       )
 
@@ -2500,7 +2500,7 @@ class ChatToolExecutor {
         type: type,
         granted: granted,
         pendingMessage:
-          "User needs to toggle Full Disk Access for Omi in System Settings > Privacy & Security > Full Disk Access, then quit and reopen the app. This restart also applies the Screen Recording grant.",
+          "User needs to toggle Full Disk Access for 小蜗 in System Settings > Privacy & Security > Full Disk Access, then quit and reopen the app. This restart also applies the Screen Recording grant.",
         requiresRestart: true
       )
 

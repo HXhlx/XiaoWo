@@ -24,7 +24,7 @@ import { requestFreshSession } from '../assistants/core/session'
 export interface PiMonoSession {
   /** Firebase ID token → the subprocess's OMI_API_KEY (raw, no `Bearer`). */
   token: string
-  /** Omi API base the renderer resolved (VITE_OMI_DESKTOP_API_BASE). */
+  /** 小蜗 API base the renderer resolved (VITE_OMI_DESKTOP_API_BASE). */
   desktopApiBase: string
 }
 

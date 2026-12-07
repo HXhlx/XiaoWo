@@ -32,7 +32,7 @@ final class MeetingNoteTakingNoticeTests: XCTestCase {
   /// prompt the notice deliberately replaces.
   func testNoticeCopyIsAStatementNotAPrompt() {
     XCTAssertEqual(MeetingNoteTakingNotice.title, "Meeting detected")
-    XCTAssertEqual(MeetingNoteTakingNotice.message, "Omi is taking notes")
+    XCTAssertEqual(MeetingNoteTakingNotice.message, "小蜗 is taking notes")
     XCTAssertFalse(MeetingNoteTakingNotice.message.contains("?"))
   }
 

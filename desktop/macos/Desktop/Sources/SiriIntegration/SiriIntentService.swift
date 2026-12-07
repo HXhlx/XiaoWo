@@ -19,52 +19,52 @@ enum SiriFailure: Error, Equatable {
   func message(for action: String) -> String {
     if action == "ask" {
       switch self {
-      case .auth: return "Open Omi and sign in first."
-      case .network: return "Omi couldn't finish the answer. Open Omi and ask in chat."
-      case .quota: return "Your Omi limit has been reached."
-      case .rateLimited: return "Omi is receiving too many requests. Try again shortly."
-      case .unsupported: return "What would you like to ask Omi?"
+      case .auth: return "Open 小蜗 and sign in first."
+      case .network: return "小蜗 couldn't finish the answer. Open 小蜗 and ask in chat."
+      case .quota: return "Your 小蜗 limit has been reached."
+      case .rateLimited: return "小蜗 is receiving too many requests. Try again shortly."
+      case .unsupported: return "What would you like to ask 小蜗?"
       case .cancelled: return "The question was cancelled."
-      default: return "Omi couldn't answer right now. Open Omi and try again."
+      default: return "小蜗 couldn't answer right now. Open 小蜗 and try again."
       }
     }
     if action == "start_listening" || action == "stop_listening" {
       switch self {
-      case .recordingOff: return "Turn on audio recording in Omi first."
-      case .micDenied: return "Allow microphone access in Omi first."
-      case .nothingToStop: return "Omi isn't listening right now."
-      case .capturePaused: return "Omi is paused. Open Omi to resume."
-      case .auth: return "Open Omi and sign in first."
-      case .network: return "I couldn't reach Omi to control listening."
-      case .quota: return "Your Omi limit has been reached, so listening couldn't start."
-      case .rateLimited: return "Omi is receiving too many requests. Try again shortly."
+      case .recordingOff: return "Turn on audio recording in 小蜗 first."
+      case .micDenied: return "Allow microphone access in 小蜗 first."
+      case .nothingToStop: return "小蜗 isn't listening right now."
+      case .capturePaused: return "小蜗 is paused. Open 小蜗 to resume."
+      case .auth: return "Open 小蜗 and sign in first."
+      case .network: return "I couldn't reach 小蜗 to control listening."
+      case .quota: return "Your 小蜗 limit has been reached, so listening couldn't start."
+      case .rateLimited: return "小蜗 is receiving too many requests. Try again shortly."
       case .server, .unsupported:
         return action == "start_listening"
-          ? "Omi couldn't start listening right now." : "Omi couldn't stop listening right now."
+          ? "小蜗 couldn't start listening right now." : "小蜗 couldn't stop listening right now."
       case .cancelled: return "The action was cancelled."
       }
     }
     let changed = action == "complete" ? "the task wasn't changed" : "nothing was saved"
     switch self {
-    case .auth: return "Open Omi and sign in first."
+    case .auth: return "Open 小蜗 and sign in first."
     case .network:
-      return action == "open" ? "I couldn't reach Omi to open that." : "I couldn't reach Omi, so \(changed)."
-    case .quota: return "Your Omi limit has been reached, so \(changed)."
-    case .rateLimited: return "Omi is receiving too many requests. Try again shortly."
+      return action == "open" ? "I couldn't reach 小蜗 to open that." : "I couldn't reach 小蜗, so \(changed)."
+    case .quota: return "Your 小蜗 limit has been reached, so \(changed)."
+    case .rateLimited: return "小蜗 is receiving too many requests. Try again shortly."
     case .server:
       return action == "open"
-        ? "Omi couldn't open that right now."
-        : action == "complete" ? "Omi couldn't change the task right now." : "Omi couldn't save that right now."
+        ? "小蜗 couldn't open that right now."
+        : action == "complete" ? "小蜗 couldn't change the task right now." : "小蜗 couldn't save that right now."
     case .cancelled: return "The action was cancelled."
-    case .recordingOff, .micDenied, .nothingToStop, .capturePaused: return "Omi couldn't complete that action."
+    case .recordingOff, .micDenied, .nothingToStop, .capturePaused: return "小蜗 couldn't complete that action."
     case .unsupported:
       return action == "open"
-        ? "That item is no longer available in Omi."
+        ? "That item is no longer available in 小蜗."
         : action == "create_note_fields"
-          ? "Omi can only save note text to Memories."
+          ? "小蜗 can only save note text to Memories."
           : action == "create_task_fields"
-            ? "Omi can only create tasks with a title, due date, and the Omi list."
-            : action == "complete" ? "Omi can only change task completion through Siri." : "Tell Omi what to save."
+            ? "小蜗 can only create tasks with a title, due date, and the 小蜗 list."
+            : action == "complete" ? "小蜗 can only change task completion through Siri." : "Tell 小蜗 what to save."
     }
   }
 
@@ -127,7 +127,7 @@ enum SiriIntentService {
 
   static func normalizedQuestion(_ input: String) -> String {
     var value = input.trimmingCharacters(in: .whitespacesAndNewlines)
-    for prefix in ["ask omi about ", "ask omi ", "ask about ", "ask "] where value.lowercased().hasPrefix(prefix) {
+    for prefix in ["ask 小蜗 about ", "ask 小蜗 ", "ask omi about ", "ask omi ", "ask about ", "ask "] where value.lowercased().hasPrefix(prefix) {
       value = String(value.dropFirst(prefix.count)).trimmingCharacters(in: .whitespacesAndNewlines)
       break
     }
@@ -139,7 +139,7 @@ enum SiriIntentService {
   }
 
   /// Use the canonical main-chat provider so Siri's turn belongs to the same
-  /// journal and answer timeline as a typed Ask Omi turn.
+  /// journal and answer timeline as a typed Ask 小蜗 turn.
   @MainActor
   static func ask(_ input: String) async throws -> SiriAskResult {
     let question = normalizedQuestion(input)

@@ -69,7 +69,10 @@ export type BackendJsonResult = { ok: true; data: unknown } | { ok: false; error
 async function backendFetchJson(req: BackendToolRequest): Promise<BackendJsonResult> {
   const session = getBackendSession()
   if (!session) {
-    return { ok: false, error: 'Error: not signed in to Omi. Ask the user to sign in, then retry.' }
+    return {
+      ok: false,
+      error: 'Error: not signed in to 小蜗. Ask the user to sign in, then retry.'
+    }
   }
 
   const external = req.signal

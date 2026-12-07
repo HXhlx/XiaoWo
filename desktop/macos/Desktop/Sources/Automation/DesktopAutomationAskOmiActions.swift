@@ -1,7 +1,7 @@
 //
 //  DesktopAutomationAskOmiActions.swift — `open_ask_omi` reports the chat-first composer.
 //
-//  Typed Ask Omi is the main-window composer (`openMainAppChat` / `QueryShellHome`), not the
+//  Typed Ask 小蜗 is the main-window composer (`openMainAppChat` / `QueryShellHome`), not the
 //  retired notch composer. This action is a second caller of that path: it selects Chat and
 //  posts `.homeStageOpenChat` (the same caret claim `home_open_chat` uses). It never calls
 //  `openMainAppWindow()` / `revealForUser()`, so a quiet automation harness stays quiet instead
@@ -13,7 +13,7 @@
 import AppKit
 import Foundation
 
-/// Snapshot and action answers for "is typed Ask Omi presented / focused".
+/// Snapshot and action answers for "is typed Ask 小蜗 presented / focused".
 @MainActor
 enum OpenAskOmiAutomation {
   static let targetName = "main_chat"
@@ -102,7 +102,7 @@ extension DesktopAutomationActionRegistry {
       name: "open_ask_omi",
       effects: [.localState, .networkOrModel, .remoteWrite],
       summary:
-        "Open the chat-first main-window composer (typed Ask Omi) and return open/focus timing. "
+        "Open the chat-first main-window composer (typed Ask 小蜗) and return open/focus timing. "
         + "Does not call revealForUser, so quiet automation presentation stays quiet: the action "
         + "returns target=main_chat and presentation=quiet with focused=false rather than timing out "
         + "on the retired notch composer.",
@@ -121,7 +121,7 @@ extension DesktopAutomationActionRegistry {
     }
   }
 
-  /// The close half of the Ask Omi pair, kept next to the open action so the two
+  /// The close half of the Ask 小蜗 pair, kept next to the open action so the two
   /// cannot drift apart again (`open_ask_omi` opens `main_chat`, this closes the
   /// floating panel and discloses the resting main-chat surface).
   func registerCloseAskOmiActions() {
@@ -129,7 +129,7 @@ extension DesktopAutomationActionRegistry {
       name: "close_ask_omi",
       effects: [.localState],
       summary:
-        "Close the floating Ask Omi input panel if it is open; the chat-first main-window "
+        "Close the floating Ask 小蜗 input panel if it is open; the chat-first main-window "
         + "composer is the resting Chat surface, so when it is presented the result reports "
         + "mainChatPresented=true / mainChatClosed=false instead of implying a floating-bar-only close",
       params: ["wait"]
@@ -138,7 +138,7 @@ extension DesktopAutomationActionRegistry {
       var result = await FloatingControlBarManager.shared.closeAskOmiForAutomation(wait: wait)
       // `open_ask_omi` opens the chat-first main-window composer. That composer
       // is the resting Chat destination (INV-NAV-1): it has no close, so a
-      // paired flow must not read a floating-bar-only result as "Ask Omi is
+      // paired flow must not read a floating-bar-only result as "Ask 小蜗 is
       // closed" while the main-chat surface is presented. Name it instead.
       if OpenAskOmiAutomation.isComposerPresented() {
         result["mainChatPresented"] = "true"

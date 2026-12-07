@@ -4,7 +4,7 @@ import SwiftUI
 /// The floating-bar card that offers to connect an integration the user has
 /// open but has not set up.
 ///
-/// "You just opened Gmail — Omi can read it", plus the three answers that
+/// "You just opened Gmail — 小蜗 can read it", plus the three answers that
 /// exist: yes, later, never. The brand mark and the data-scope line are not
 /// decoration: the user is being asked for access to a tool they are looking
 /// at, and a card that names the value without naming the cost is a worse

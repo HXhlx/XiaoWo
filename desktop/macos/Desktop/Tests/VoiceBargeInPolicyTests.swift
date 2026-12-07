@@ -70,7 +70,7 @@ final class VoiceBargeInPolicyTests: XCTestCase {
   /// playback by a re-delivery of the very segment that asked the question — byte-identical
   /// to the copy already stored, so nothing had been said.
   func testUnchangedRedeliveryDoesNotInterrupt() {
-    let heard = "I'm fine. What about you? Omi, I'm fine. What about you?"
+    let heard = "I'm fine. What about you? 小蜗, I'm fine. What about you?"
     XCTAssertFalse(
       VoiceBargeInPolicy.shouldInterrupt(
         isUser: true, speaker: 0, text: heard, previouslyHeard: heard, isSpeaking: true))
@@ -108,7 +108,7 @@ final class VoiceBargeInPolicyTests: XCTestCase {
         isSpeaking: true))
   }
 
-  // MARK: - Omi's own words heard back
+  // MARK: - 小蜗's own words heard back
 
   /// Playback as it was synthesised in the live session where the answer stopped after two words.
   private let venusAnswer = VoicePlaybackEchoPolicy.words(

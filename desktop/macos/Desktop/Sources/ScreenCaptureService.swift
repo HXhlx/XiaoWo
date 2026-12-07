@@ -73,7 +73,7 @@ final class ScreenCaptureService: Sendable {
   ///
   /// Cleared by `rearmAccessibilityAfterPermissionChange()`. The latch is a rate limit on a
   /// call that is known to be failing, not a verdict for the life of the process: a user who
-  /// grants Accessibility in System Settings expects Omi to start reading window contents
+  /// grants Accessibility in System Settings expects 小蜗 to start reading window contents
   /// without being told to quit and reopen it.
   nonisolated(unsafe) private static var axSystemwideDisabled = false
 
@@ -155,7 +155,7 @@ final class ScreenCaptureService: Sendable {
   /// Check whether macOS TCC says this app has Screen Recording permission.
   ///
   /// Do not spawn `/usr/sbin/screencapture` here. That helper process can fail
-  /// for reasons unrelated to this app's TCC grant, which made Omi show a red
+  /// for reasons unrelated to this app's TCC grant, which made 小蜗 show a red
   /// "Screen Recording disabled" state while System Settings correctly showed
   /// the app as allowed.
   static func checkPermission(forceActualTestIfPreflightDenied: Bool = false) -> Bool {
@@ -201,8 +201,8 @@ final class ScreenCaptureService: Sendable {
   /// Open System Preferences to Screen Recording settings
   @MainActor
   static func openScreenRecordingPreferences() {
-    // System Settings must own the screen while the user drags the Omi row or toggles access.
-    // Returning to Omi is handled by ShellSummon on app activation, using the frame captured here.
+    // System Settings must own the screen while the user drags the 小蜗 row or toggles access.
+    // Returning to 小蜗 is handled by ShellSummon on app activation, using the frame captured here.
     ShellSummon.suspendForPermissionPrompt()
     guard
       let url = URL(
@@ -318,7 +318,7 @@ final class ScreenCaptureService: Sendable {
     ensureLaunchServicesRegistration()
 
     // 1. Request traditional Screen Recording TCC permission.
-    // Activate first so the request fires while Omi is frontmost. A
+    // Activate first so the request fires while 小蜗 is frontmost. A
     // screen-capture access request from a backgrounded app does not reliably
     // register the kTCCServiceScreenCapture row, so the app never appears in the
     // Screen Recording list (PERM-02). This mirrors requestMicrophonePermission,
@@ -356,10 +356,10 @@ final class ScreenCaptureService: Sendable {
   }
 
   /// Guided grant flow (PERM-02 / BL-050): register the screen-recording TCC row
-  /// **while Omi is frontmost**, then open System Settings so the user lands on a
-  /// list that already contains Omi. Opening Settings first backgrounded the app
+  /// **while 小蜗 is frontmost**, then open System Settings so the user lands on a
+  /// list that already contains 小蜗. Opening Settings first backgrounded the app
   /// before the registering call, so a screen-capture request from the
-  /// backgrounded app never created the `kTCCServiceScreenCapture` row and Omi
+  /// backgrounded app never created the `kTCCServiceScreenCapture` row and 小蜗
   /// never appeared in the list. Mirrors MemoryExportExecutor.requestScreenRecordingApprovalForCloudSetup, the existing register-while-frontmost path.
   @MainActor
   static func requestScreenRecordingAccessAndOpenSettings() {

@@ -121,12 +121,12 @@ final class SpineEmptyCopyTests: XCTestCase {
     let searched = SpineEmptyCopy.resolve(
       isPreparing: false, request: request("charlie"), kind: .everything, foot: .nothing)
     XCTAssertEqual(searched.headline, "Nothing captured matches “charlie”.")
-    XCTAssertEqual(searched.detail, "Press ⌘⏎ to ask Omi instead.")
+    XCTAssertEqual(searched.detail, "Press ⌘⏎ to ask 小蜗 instead.")
 
     let resting = SpineEmptyCopy.resolve(
       isPreparing: false, request: request(), kind: .memories, foot: .nothing)
     XCTAssertEqual(resting.headline, "Nothing captured in this window yet.")
-    XCTAssertEqual(resting.detail, "Memories appear here as Omi learns about you from your conversations and screen.")
+    XCTAssertEqual(resting.detail, "Memories appear here as 小蜗 learns about you from your conversations and screen.")
   }
 
   func testTheFirstReadOffersNoExplanationBecauseThereIsNothingToExplainYet() {

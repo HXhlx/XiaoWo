@@ -85,7 +85,7 @@ struct ConversationDetailView: View {
   var onTitleUpdated: ((String) -> Void)?
 
   /// Optional capture-archive context. The archive owns the list/filter; this
-  /// canonical detail owns the source-specific playback affordances so an Omi
+  /// canonical detail owns the source-specific playback affordances so a 小蜗
   /// capture never gets a second full detail presentation.
   var initialCaptureMomentTimestamp: TimeInterval? = nil
   var onCaptureFocusResolved: ((Bool) -> Void)? = nil
@@ -215,7 +215,7 @@ struct ConversationDetailView: View {
     transcriptOpen ? .transcript : .summary
   }
 
-  /// The canonical detail only renders capture playback for first-party Omi
+  /// The canonical detail only renders capture playback for first-party 小蜗
   /// captures. Other conversation sources retain the same summary/transcript
   /// editor without advertising unavailable audio controls.
   static func showsCapturePlayback(

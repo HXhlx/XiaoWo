@@ -219,7 +219,7 @@ final class OmiCinematicDirector: ObservableObject {
     await sleep(timing.dim)
   }
 
-  /// Beat 2 — the centrepiece. The eight dots of the Omi mark arrive one at a time, then the
+  /// Beat 2 — the centrepiece. The eight dots of the 小蜗 mark arrive one at a time, then the
   /// wordmark resolves under them, then the mark takes over its own comet pulse.
   ///
   /// One `placed` progress drives all eight entrances (`OmiCinematicMarkDraw.arrival`), stepped

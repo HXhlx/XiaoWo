@@ -39,10 +39,10 @@ export function friendlyChatError(raw: string): string {
     // typer. Frame it as the server being busy (matching DegradedModeNotice),
     // NOT as the user sending "too quickly", which wrongly blamed the user on
     // their first message during one of this account's 429 storms.
-    return 'Omi’s servers are busy. Try again in a moment.'
+    return '小蜗’s servers are busy. Try again in a moment.'
   }
   if (status !== null && status >= 500 && status <= 599) {
-    return 'Omi couldn’t answer right now. Try again.'
+    return '小蜗 couldn’t answer right now. Try again.'
   }
 
   // No usable status: an offline / transport failure has its own copy. Either the
@@ -56,5 +56,5 @@ export function friendlyChatError(raw: string): string {
   }
 
   // Anything else: the friendly generic — NEVER echo the raw technical string.
-  return 'Omi couldn’t answer right now. Try again.'
+  return '小蜗 couldn’t answer right now. Try again.'
 }

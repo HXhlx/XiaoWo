@@ -6,7 +6,7 @@ import { ModelCredentialRelay } from "./runtime/model-credentials.js";
  *
  * THIS IS THE DESKTOP APP FLOW. It is unrelated to the VM agent flow, which
  * runs the Claude Agent SDK on a remote VM for
- * the Omi Agent feature. This bridge runs locally on the user's Mac.
+ * the 小蜗 Agent feature. This bridge runs locally on the user's Mac.
  *
  * Session lifecycle:
  * 1. resolve_surface_session pins an immutable kernel-owned execution profile.
@@ -1676,7 +1676,7 @@ async function main(): Promise<void> {
     },
   });
   const artifactStorage = new OmiArtifactStorage({ rootDir: agentArtifactsDir() });
-  logErr(`Omi artifact root: ${artifactStorage.rootDir}`);
+  logErr(`小蜗 artifact root: ${artifactStorage.rootDir}`);
   const prunedToolOutputs = artifactStorage.pruneExpiredToolOutputs();
   if (prunedToolOutputs.deletedFiles > 0) {
     logErr(

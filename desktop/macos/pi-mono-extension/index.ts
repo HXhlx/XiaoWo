@@ -1,5 +1,5 @@
 import { credentialedModelFetch, type ModelHeadersReply } from "../agent/dist/runtime/model-fetch.js";
-// Omi Provider Extension for pi-mono
+// 小蜗 Provider Extension for pi-mono
 //
 // Responsibilities:
 //   1. Register "omi" as an LLM provider using the OpenAI-compatible
@@ -19,7 +19,7 @@ import { credentialedModelFetch, type ModelHeadersReply } from "../agent/dist/ru
 // export with an ExtensionAPI instance; named exports are ignored by pi
 // but picked up by the test runner.
 //
-// Issue #6594: Pi-mono harness with Omi API proxy for server-side cost control.
+// Issue #6594: Pi-mono harness with 小蜗 API proxy for server-side cost control.
 
 import {
   defineTool,
@@ -159,7 +159,7 @@ const BASH_DENY_RULES: DenyRule[] = [
     // because the `"` is not a shell-command separator.
     pattern: /(?:^|[\n;&|`(]|\$\()\s*(?:sudo|doas|pkexec|su\s)/,
     reason:
-      "Privilege escalation (sudo/doas/pkexec/su) is blocked by the Omi " +
+      "Privilege escalation (sudo/doas/pkexec/su) is blocked by the 小蜗 " +
       "pi-mono denylist. Perform the operation as your current user or ask " +
       "the user to run the command manually.",
   },
@@ -294,7 +294,7 @@ const WRITE_PATH_DENY_RULES: DenyRule[] = [
   {
     pattern: /^\/Library\/(?!Caches\/|Application Support\/com\.omi)/,
     reason:
-      "Writing under /Library is blocked except for Omi-owned subpaths. " +
+      "Writing under /Library is blocked except for 小蜗-owned subpaths. " +
       "Use ~/Library/... for user-scoped state.",
   },
   {
@@ -516,7 +516,7 @@ export async function restrictAuditLogPermissions(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// Omi tools — forwarded to Swift via Unix socket (OMI_BRIDGE_PIPE)
+// 小蜗 tools — forwarded to Swift via Unix socket (OMI_BRIDGE_PIPE)
 // ---------------------------------------------------------------------------
 
 let omiPipeConnection: Socket | null = null;
@@ -563,7 +563,7 @@ function connectOmiPipe(pipePath: string): Promise<void> {
         omiPipeConnection = null;
         for (const [callId, pending] of omiPendingCalls) {
           if (pending.connection === connection) {
-            pending.resolve("Error: Omi bridge disconnected");
+            pending.resolve("Error: 小蜗 bridge disconnected");
             omiPendingCalls.delete(callId);
           }
         }
@@ -594,13 +594,13 @@ async function requestModelHeaders(forceRefresh: boolean, capabilityRef?: string
 
 async function callSwiftTool(name: string, input: Record<string, unknown>, signal?: AbortSignal, timeoutMs = OMI_TOOL_TIMEOUT_MS): Promise<string> {
   const connection: Socket | null = omiPipeConnection;
-  if (!connection) return Promise.resolve("Error: not connected to Omi bridge");
+  if (!connection) return Promise.resolve("Error: not connected to 小蜗 bridge");
   if (signal?.aborted) return Promise.resolve("Error: tool call aborted");
   const callId = `omi-ext-${++omiCallIdCounter}-${Date.now()}`;
   const capabilityRef = await omiRelayCapabilityRef();
-  if (!capabilityRef) return Promise.resolve("Error: missing active Omi run capability for tool relay");
+  if (!capabilityRef) return Promise.resolve("Error: missing active 小蜗 run capability for tool relay");
   if (signal?.aborted) return Promise.resolve("Error: tool call aborted");
-  if (omiPipeConnection !== connection) return Promise.resolve("Error: Omi bridge disconnected");
+  if (omiPipeConnection !== connection) return Promise.resolve("Error: 小蜗 bridge disconnected");
   return new Promise<string>((resolve) => {
     const timer = setTimeout(() => {
       omiPendingCalls.delete(callId);
@@ -709,10 +709,10 @@ export function withOmiProviderHeadersFetch(options: {
 export { isSafeSkillName };
 
 // ---------------------------------------------------------------------------
-// Omi tool definitions — pi-mono defineTool() with TypeBox schemas
+// 小蜗 tool definitions — pi-mono defineTool() with TypeBox schemas
 // ---------------------------------------------------------------------------
 
-/** Factory: create a defineTool()-compliant Omi tool that forwards to Swift. */
+/** Factory: create a defineTool()-compliant 小蜗 tool that forwards to Swift. */
 function omiTool<T extends Parameters<typeof Type.Object>[0]>(spec: {
   name: string;
   label: string;
@@ -903,7 +903,7 @@ export const OMI_TOOLS = omiToolsForProjectionContext(projectionContext);
 async function registerOmiTools(pi: ExtensionAPI): Promise<void> {
   const pipePath = process.env.OMI_BRIDGE_PIPE;
   if (!pipePath) {
-    process.stderr.write("[omi-tools] OMI_BRIDGE_PIPE not set — Omi tools unavailable\n");
+    process.stderr.write("[omi-tools] OMI_BRIDGE_PIPE not set — 小蜗 tools unavailable\n");
     return;
   }
   try {
@@ -1426,7 +1426,7 @@ export default async function omiProvider(pi: ExtensionAPI): Promise<void> {
     models: [
       {
         id: "omi-sonnet",
-        name: "Omi Sonnet",
+        name: "小蜗 Sonnet",
         reasoning: true,
         input: ["text", "image"],
         contextWindow: 200_000,
@@ -1499,7 +1499,7 @@ export default async function omiProvider(pi: ExtensionAPI): Promise<void> {
     });
   });
 
-  // Register Omi-specific tools (execute_sql, semantic_search, etc.)
+  // Register 小蜗-specific tools (execute_sql, semantic_search, etc.)
   // These forward to Swift via the OMI_BRIDGE_PIPE Unix socket.
   await registerOmiTools(pi);
 

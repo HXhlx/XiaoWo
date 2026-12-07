@@ -16,7 +16,7 @@ enum VoiceTypeCommandParser {
     /// The transcript is still a viable prefix of a type command. Type nothing
     /// yet, but do not route the turn to chat either.
     case undecided
-    /// This turn types `payload` instead of asking Omi. `payload` may be empty
+    /// This turn types `payload` instead of asking 小蜗. `payload` may be empty
     /// while the user has said only the wake word.
     case typing(payload: String)
     /// Not a type command. The turn routes to chat as usual.

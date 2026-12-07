@@ -30,7 +30,7 @@ struct QueryShellMatchCount: PreferenceKey {
 
 /// Whether the body has composed the whole account yet, or is still paging it in.
 ///
-/// The corner sentence is a claim about how much Omi is holding, and while hydration is still
+/// The corner sentence is a claim about how much 小蜗 is holding, and while hydration is still
 /// walking the account that claim is provisional and visibly climbing — the tester watched it go
 /// 5,562 → 7,310 in under a minute. A number that moves under the reader has to say why.
 struct QueryShellCorpusSettled: PreferenceKey {

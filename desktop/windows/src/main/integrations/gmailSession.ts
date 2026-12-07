@@ -2,7 +2,7 @@
 //
 // Windows can't harvest the system browser's Google cookies the way macOS does
 // (Chrome 127+ App-Bound Encryption makes that an infostealer technique). Instead we
-// own the jar: the user signs into Google ONCE inside an Omi-owned BrowserWindow on a
+// own the jar: the user signs into Google ONCE inside a 小蜗-owned BrowserWindow on a
 // PERSISTENT session partition, and we replay the same Gmail web endpoints macOS uses
 // over that session (cookies auto-attach). No restricted-scope OAuth, no DPAPI.
 //
@@ -32,7 +32,7 @@ const CHROME_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'
 
 // The sign-in URL is built per-call by buildGmailLoginUrl (adds login_hint when the
-// signed-in Omi email is known) — see gmailSessionParse.ts.
+// signed-in 小蜗 email is known) — see gmailSessionParse.ts.
 
 const LOGIN_TIMEOUT_MS = 5 * 60_000
 const HTTP_TIMEOUT_MS = 30_000
@@ -99,7 +99,7 @@ const readerDeps: GmailReaderDeps = { httpGet, getAuthCookieNames }
  * session is authenticated (auth cookies present) or the window is closed/times out.
  * Verifying against Gmail happens separately via the reader.
  *
- * `email` is the signed-in Omi user's Google address (from the renderer); when present
+ * `email` is the signed-in 小蜗 user's Google address (from the renderer); when present
  * it is passed to Google as `login_hint` so the window lands on "Continue as <account>".
  */
 export function gmailSessionConnect(email?: string): Promise<GmailSessionStatus> {

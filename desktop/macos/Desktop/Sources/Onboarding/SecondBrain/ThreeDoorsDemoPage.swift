@@ -12,7 +12,7 @@ enum ThreeDoorsDemoPage {
   /// Exact markup of the default key in the bundled template; replaced per user.
   static let templateKeyMarkup = #"<span id="keys"><span class="key">⌥</span></span>"#
   /// Exact return-link attribute in the template; replaced with this bundle's registered URL scheme so
-  /// "Back to Omi" reaches this app and not a sibling bundle.
+  /// "Back to 小蜗" reaches this app and not a sibling bundle.
   static let templateReturnMarkup = #"data-return="omi-computer-dev://onboarding/doors-complete""#
   static let returnPath = "onboarding/doors-complete"
 
@@ -46,7 +46,7 @@ enum ThreeDoorsDemoPage {
   /// Handed to the kernel while the demo step is active (see `ChatProvider.onboardingDemoContext`).
   /// Mirrors the bundled page exactly; update both together.
   static let modelNote = """
-    Onboarding demo in progress: the user is solving three riddle doors on a web page Omi opened. \
+    Onboarding demo in progress: the user is solving three riddle doors on a web page 小蜗 opened. \
     Door 1 riddle: "I have keys but open no locks. I have space but no room. You can enter, but never go inside." (answer: keyboard). \
     Door 2: "Which planet has a day longer than its year?" (answer: Venus). \
     Door 3 asks for the last word of the first riddle (answer: inside). \
@@ -72,7 +72,7 @@ enum ThreeDoorsDemoPage {
     return "omi-computer-dev"
   }
 
-  /// True for the URL the finished page opens to hand the user back to Omi.
+  /// True for the URL the finished page opens to hand the user back to 小蜗.
   static func isReturnURL(_ url: URL) -> Bool {
     (url.host ?? "") + url.path == "onboarding/doors-complete"
   }

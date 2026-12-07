@@ -3,12 +3,12 @@ import AppKit
 import OmiTheme
 @preconcurrency import SwiftUI
 
-/// Omi's stable Markdown renderer for chat and other live-updating text surfaces.
+/// 小蜗's stable Markdown renderer for chat and other live-updating text surfaces.
 ///
 /// Parses content once into text, code, and table blocks:
 /// - Text segments render as a single `Text(AttributedString)`.
 /// - Code blocks render with proper monospace font and background box.
-/// - Tables use an Omi-owned `Grid` with fixed decoration. They deliberately
+/// - Tables use a 小蜗-owned `Grid` with fixed decoration. They deliberately
 ///   avoid geometry preferences.
 /// - Thematic breaks render as a quiet, branded section divider rather than
 ///   leaking their Markdown source (`---`) into a response.

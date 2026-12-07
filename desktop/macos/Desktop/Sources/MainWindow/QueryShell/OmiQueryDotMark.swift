@@ -1,8 +1,8 @@
 //
-//  OmiQueryDotMark.swift — the eight-dot Omi mark at the leading edge of the query bar.
+//  OmiQueryDotMark.swift — the eight-dot 小蜗 mark at the leading edge of the query bar.
 //
 //  Eight dots on a ring. **At rest it does not move**, and that is the whole point: the mark turns
-//  only while Omi is working on a turn, so turning *means* something. A mark that turns forever is a
+//  only while 小蜗 is working on a turn, so turning *means* something. A mark that turns forever is a
 //  spinner, and a spinner that is always on tells the user the app is always loading — a claim about
 //  the app's own state that is false in every resting frame. It also costs a repaint every frame for
 //  as long as the window is open, which measured as the only moving region on an otherwise static

@@ -8,7 +8,7 @@
 //  way live ones are drawn, under a panel that says nothing. Unmarked, an eight-hour outage looks
 //  like an ordinary Tuesday.
 //
-//  **The shipping Omi app says nothing here at all** — it renders its cache, the fetch fails, and no
+//  **The shipping 小蜗 app says nothing here at all** — it renders its cache, the fetch fails, and no
 //  error UI appears; that is why the 503s ran for eight hours without a single failure line in its
 //  log. That silence is defensible for an app whose job is to show you your memories. It is not
 //  defensible for this one, whose whole character is telling you what it does and does not know, and
@@ -69,8 +69,8 @@ struct ActivityAccountLocalNote: Equatable, Sendable {
         guard !standingIn.isEmpty else { return nil }
 
         return ActivityAccountLocalNote(
-            sentence: "\(subject(standingIn, kind: kind)) come from the Omi app on this Mac — "
-                + "your Omi account couldn't be read just now. " + repair(reason))
+            sentence: "\(subject(standingIn, kind: kind)) come from the 小蜗 app on this Mac — "
+                + "your 小蜗 account couldn't be read just now. " + repair(reason))
     }
 
     /// What the sentence is about. Under a soloed chip the reader already knows which kind they are
@@ -95,9 +95,9 @@ struct ActivityAccountLocalNote: Equatable, Sendable {
             return "Airgap Mode is on, so your account isn't being read — turn it off in Settings "
                 + "to bring it up to date."
         case .signedOut:
-            return "Nothing is signed in, so sign in to Omi to bring it up to date."
+            return "Nothing is signed in, so sign in to 小蜗 to bring it up to date."
         case .keyRejected, .keyUnavailable:
-            return "Omi couldn't authenticate this Mac — sign out and back in from the menu bar to "
+            return "小蜗 couldn't authenticate this Mac — sign out and back in from the menu bar to "
                 + "reconnect it."
         // The failures time fixes, plus the partial outage, which the store schedules on the same
         // ladder. This is the only branch entitled to say that waiting is the answer.

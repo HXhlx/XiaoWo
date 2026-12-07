@@ -3,7 +3,7 @@ import SwiftUI
 
 // MARK: - Policy
 
-/// Decides when the one-time "rate Omi Desktop" ask is due. Pure so the
+/// Decides when the one-time "rate 小蜗 Desktop" ask is due. Pure so the
 /// trigger contract stays unit-testable: the prompt appears once the user has
 /// asked their 3rd question (or the server-configured threshold), and never
 /// again after a submit or a dismiss.
@@ -436,7 +436,7 @@ enum RatingPromptButtonStyle {
 }
 
 /// Closable sticky bar pinned to the bottom of the main window asking
-/// "How would you rate Omi Desktop?" with 1–5 stars.
+/// "How would you rate 小蜗 Desktop?" with 1–5 stars.
 struct RatingPromptBar: View {
   @ObservedObject private var manager = RatingPromptManager.shared
   @State private var hoveredStar = 0

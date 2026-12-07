@@ -1,4 +1,4 @@
-// Omi product-tool manifest — Windows port of the macOS agent runtime's
+// 小蜗 product-tool manifest — Windows port of the macOS agent runtime's
 // omi-tool-manifest.ts (desktop/macos/agent/src/runtime/).
 //
 // Defines the 33 product ("swift") tool descriptors, merges in the 18 control
@@ -305,7 +305,7 @@ const swiftToolSurfacePatches: Record<string, OmiToolSurfacePatch> = {
     surfaces: ['desktop_chat'],
     capabilityDoc: doc(
       'Fill Cloud Connector Form',
-      "Fill the visible ChatGPT or Claude custom MCP connector form using Omi's native macOS Accessibility automation.",
+      "Fill the visible ChatGPT or Claude custom MCP connector form using 小蜗's native macOS Accessibility automation.",
       [
         'Call this first for ChatGPT or Claude cloud MCP connector setup when the connector form is visible.',
         'Do not install browser extensions before trying this tool.'
@@ -402,7 +402,7 @@ const swiftToolSurfacePatches: Record<string, OmiToolSurfacePatch> = {
     ),
     voice: {
       realtimeDescription:
-        "Read what Omi knows about the user — their memories and facts (preferences, background, people, habits). Fast synchronous read with NO query. Use this for 'who am I', 'what do you know about me', 'what are my preferences'. Speak what it returns."
+        "Read what 小蜗 knows about the user — their memories and facts (preferences, background, people, habits). Fast synchronous read with NO query. Use this for 'who am I', 'what do you know about me', 'what are my preferences'. Speak what it returns."
     }
   },
   search_memories: {
@@ -470,7 +470,7 @@ const swiftToolSurfacePatches: Record<string, OmiToolSurfacePatch> = {
     ]),
     voice: {
       realtimeDescription:
-        "Read the user's GOALS — the personal goals they set in Omi — with current progress toward each target (active + completed). Use this for 'what are my goals', 'how am I doing on my goals', 'my goal progress'. Goals are NOT tasks and NOT memories; never answer goal questions from get_action_items or get_memories. Fast synchronous read with NO inputs. Speak a short summary of what it returns."
+        "Read the user's GOALS — the personal goals they set in 小蜗 — with current progress toward each target (active + completed). Use this for 'what are my goals', 'how am I doing on my goals', 'my goal progress'. Goals are NOT tasks and NOT memories; never answer goal questions from get_action_items or get_memories. Fast synchronous read with NO inputs. Speak a short summary of what it returns."
     }
   },
   create_calendar_event: {
@@ -531,7 +531,7 @@ const swiftToolSurfacePatches: Record<string, OmiToolSurfacePatch> = {
     ),
     voice: {
       realtimeDescription:
-        'Check whether Omi has the requested macOS permission. This is a fast local action; use it directly when the user asks to check permissions, never by spawning an agent.'
+        'Check whether 小蜗 has the requested macOS permission. This is a fast local action; use it directly when the user asks to check permissions, never by spawning an agent.'
     }
   },
   request_permission: {
@@ -547,7 +547,7 @@ const swiftToolSurfacePatches: Record<string, OmiToolSurfacePatch> = {
     ),
     voice: {
       realtimeDescription:
-        "Request Omi's macOS permission directly by opening the native prompt or the relevant System Settings pane. Use for Screen Recording, microphone, notifications, Accessibility, Automation, or Full Disk Access. Never use spawn_agent for a permission request."
+        "Request 小蜗's macOS permission directly by opening the native prompt or the relevant System Settings pane. Use for Screen Recording, microphone, notifications, Accessibility, Automation, or Full Disk Access. Never use spawn_agent for a permission request."
     }
   },
   scan_files: {
@@ -594,7 +594,7 @@ const swiftToolSurfacePatches: Record<string, OmiToolSurfacePatch> = {
     surfaces: ['desktop_chat'],
     capabilityDoc: doc(
       'Get Local Status',
-      'Report whether local Omi Desktop context is available.',
+      'Report whether local 小蜗 Desktop context is available.',
       ['Local API only.']
     )
   },
@@ -669,7 +669,7 @@ const swiftToolSurfacePatches: Record<string, OmiToolSurfacePatch> = {
         ['x', 'y']
       )
     }
-  },
+  }
 }
 
 const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
@@ -744,7 +744,7 @@ const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
     timeoutClass: 'normal',
     executor: { kind: 'swiftTool' },
     intendedForAgents: true,
-    runtimePreconditions: ['Requires local Omi activity data.'],
+    runtimePreconditions: ['Requires local 小蜗 activity data.'],
     adapters: {
       ...piAndStdio(),
       'local-agent-api': { advertised: true }
@@ -754,7 +754,7 @@ const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
     name: 'fill_cloud_connector_form',
     label: 'Fill Cloud Connector Form',
     description:
-      "Fill the currently visible ChatGPT or Claude custom MCP connector form using Omi's native macOS Accessibility automation. Use first for one-click cloud connector setup after opening the signed-in browser to the connector page.",
+      "Fill the currently visible ChatGPT or Claude custom MCP connector form using 小蜗's native macOS Accessibility automation. Use first for one-click cloud connector setup after opening the signed-in browser to the connector page.",
     promptSnippet:
       'fill_cloud_connector_form - Fill and optionally submit the visible ChatGPT/Claude MCP connector form',
     promptGuidelines: [
@@ -770,14 +770,14 @@ const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
           enum: ['claude', 'chatgpt'],
           description: 'Cloud platform whose connector form is visible.'
         },
-        name: { type: 'string', description: "Connector name, usually 'Omi Memory'." },
+        name: { type: 'string', description: "Connector name, usually '小蜗 Memory'." },
         server_url: {
           type: 'string',
           description: 'Remote MCP server URL to paste into the connector form.'
         },
         oauth_client_id: {
           type: 'string',
-          description: "OAuth Client ID. Defaults to Omi's public ChatGPT/Claude connector client."
+          description: "OAuth Client ID. Defaults to 小蜗's public ChatGPT/Claude connector client."
         },
         oauth_client_secret: {
           type: 'string',
@@ -787,7 +787,7 @@ const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
         token_auth_method: {
           type: 'string',
           description:
-            "OAuth token auth method. Use 'none' for Omi's public ChatGPT connector client."
+            "OAuth token auth method. Use 'none' for 小蜗's public ChatGPT connector client."
         },
         auth_url: {
           type: 'string',
@@ -808,7 +808,7 @@ const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
     intendedForAgents: true,
     runtimePreconditions: [
       'Requires a signed-in supported browser on the connector page.',
-      'Requires macOS Accessibility permission for Omi and the target browser.'
+      'Requires macOS Accessibility permission for 小蜗 and the target browser.'
     ],
     adapters: {
       ...piAndStdio(),
@@ -1041,7 +1041,7 @@ const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
   {
     name: 'get_action_items',
     label: 'Get Action Items',
-    description: 'Retrieve user tasks from Omi backend. Filter by completion status or due date.',
+    description: 'Retrieve user tasks from 小蜗 backend. Filter by completion status or due date.',
     promptSnippet: 'get_action_items - Retrieve tasks',
     latency: 'fast network',
     inputSchema: schema({
@@ -1107,7 +1107,7 @@ const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
     name: 'get_goals',
     label: 'Get Goals',
     description:
-      "Read the user's goals with progress (active and completed) from the Omi backend. Use for questions about the user's goals or goal progress.",
+      "Read the user's goals with progress (active and completed) from the 小蜗 backend. Use for questions about the user's goals or goal progress.",
     promptSnippet: "get_goals - Read the user's goals and progress",
     latency: 'fast network',
     inputSchema: schema({}),
@@ -1394,7 +1394,7 @@ const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
     name: 'get_local_status',
     label: 'Get Local Status',
     description:
-      'Report whether local Omi Desktop context is available, including screen-history counts, indexed screenshot counts, and latest capture time.',
+      'Report whether local 小蜗 Desktop context is available, including screen-history counts, indexed screenshot counts, and latest capture time.',
     promptSnippet: 'get_local_status - Check local desktop context status',
     latency: 'fast local',
     inputSchema: schema({}),
@@ -1453,7 +1453,7 @@ const swiftToolManifestDrafts: OmiToolManifestEntryDraft[] = [
       'Requires local Rewind database; raw screenshot pixels still require separate approval.'
     ],
     adapters: piLocalApiAndScreenContextStdio()
-  },
+  }
 ]
 
 export const swiftToolManifest: OmiToolManifestEntry[] = finalizeManifestEntries(
@@ -1464,7 +1464,7 @@ export const swiftToolManifest: OmiToolManifestEntry[] = finalizeManifestEntries
 const controlVoicePatches: Partial<Record<AgentControlManifestTool['name'], OmiToolVoiceConfig>> = {
   spawn_agent: {
     realtimeDescription:
-      "Start canonical Omi background work. Visible runs appear as floating-bar pills. Use for multi-step work in the user's apps/browser/files that you cannot do directly.",
+      "Start canonical 小蜗 background work. Visible runs appear as floating-bar pills. Use for multi-step work in the user's apps/browser/files that you cannot do directly.",
     schemaOverride: schema(
       {
         objective: { type: 'string', description: 'Self-contained background-agent objective.' },
@@ -1492,7 +1492,7 @@ const controlVoicePatches: Partial<Record<AgentControlManifestTool['name'], OmiT
   },
   list_agent_sessions: {
     realtimeDescription:
-      'List canonical Omi-managed agent sessions/runs across chat, PTT/realtime, task chat, floating-bar pills, and migrated surfaces. Use when the user asks what canonical agents or subagents are active, recent, failed, or manageable.',
+      'List canonical 小蜗-managed agent sessions/runs across chat, PTT/realtime, task chat, floating-bar pills, and migrated surfaces. Use when the user asks what canonical agents or subagents are active, recent, failed, or manageable.',
     schemaOverride: schema(
       {
         status: {
@@ -1520,11 +1520,11 @@ const controlVoicePatches: Partial<Record<AgentControlManifestTool['name'], OmiT
   },
   get_agent_run: {
     realtimeDescription:
-      'Inspect one canonical Omi-managed agent run. Prefer an agentRef from list_agent_sessions.',
+      'Inspect one canonical 小蜗-managed agent run. Prefer an agentRef from list_agent_sessions.',
     schemaOverride: schema(
       {
         agentRef: { type: 'string', description: 'Opaque agent handle from list_agent_sessions.' },
-        runId: { type: 'string', description: 'Canonical Omi run id.' },
+        runId: { type: 'string', description: 'Canonical 小蜗 run id.' },
         includeEvents: {
           type: 'boolean',
           description: 'Include ordered kernel events. Default true.'
@@ -1536,18 +1536,18 @@ const controlVoicePatches: Partial<Record<AgentControlManifestTool['name'], OmiT
   },
   cancel_agent_run: {
     realtimeDescription:
-      'Request cancellation for one canonical Omi-managed agent run. Use when the user asks to stop or kill a running canonical agent/subagent.',
+      'Request cancellation for one canonical 小蜗-managed agent run. Use when the user asks to stop or kill a running canonical agent/subagent.',
     schemaOverride: schema(
       {
         agentRef: { type: 'string', description: 'Opaque agent handle from list_agent_sessions.' },
-        runId: { type: 'string', description: 'Canonical Omi run id to cancel.' }
+        runId: { type: 'string', description: 'Canonical 小蜗 run id to cancel.' }
       },
       []
     )
   },
   inspect_agent_artifacts: {
     realtimeDescription:
-      'Inspect metadata and references for canonical Omi-managed agent artifacts. Does not read arbitrary artifact contents.',
+      'Inspect metadata and references for canonical 小蜗-managed agent artifacts. Does not read arbitrary artifact contents.',
     schemaOverride: schema(
       {
         agentRef: { type: 'string', description: 'Opaque agent handle from list_agent_sessions.' },
@@ -1555,10 +1555,10 @@ const controlVoicePatches: Partial<Record<AgentControlManifestTool['name'], OmiT
           type: 'string',
           description: 'Opaque artifact handle from inspect_agent_artifacts.'
         },
-        artifactId: { type: 'string', description: 'Canonical Omi artifact id.' },
-        sessionId: { type: 'string', description: 'Canonical Omi session id.' },
-        runId: { type: 'string', description: 'Canonical Omi run id.' },
-        attemptId: { type: 'string', description: 'Canonical Omi attempt id.' },
+        artifactId: { type: 'string', description: 'Canonical 小蜗 artifact id.' },
+        sessionId: { type: 'string', description: 'Canonical 小蜗 session id.' },
+        runId: { type: 'string', description: 'Canonical 小蜗 run id.' },
+        attemptId: { type: 'string', description: 'Canonical 小蜗 attempt id.' },
         role: {
           type: 'string',
           enum: ['input', 'result', 'checkpoint', 'tool_output', 'log', 'other'],
@@ -1571,14 +1571,14 @@ const controlVoicePatches: Partial<Record<AgentControlManifestTool['name'], OmiT
   },
   update_agent_artifact_lifecycle: {
     realtimeDescription:
-      'Update metadata-only lifecycle state for one canonical Omi-managed agent artifact. Does not open, delete, retain, or read files.',
+      'Update metadata-only lifecycle state for one canonical 小蜗-managed agent artifact. Does not open, delete, retain, or read files.',
     schemaOverride: schema(
       {
         artifactRef: {
           type: 'string',
           description: 'Opaque artifact handle from inspect_agent_artifacts.'
         },
-        artifactId: { type: 'string', description: 'Canonical Omi artifact id.' },
+        artifactId: { type: 'string', description: 'Canonical 小蜗 artifact id.' },
         state: {
           type: 'string',
           enum: ['retained', 'dismissed', 'opened'],
@@ -1586,12 +1586,12 @@ const controlVoicePatches: Partial<Record<AgentControlManifestTool['name'], OmiT
         },
         sessionId: {
           type: 'string',
-          description: 'Optional canonical Omi session id scope guard.'
+          description: 'Optional canonical 小蜗 session id scope guard.'
         },
-        runId: { type: 'string', description: 'Optional canonical Omi run id scope guard.' },
+        runId: { type: 'string', description: 'Optional canonical 小蜗 run id scope guard.' },
         attemptId: {
           type: 'string',
-          description: 'Optional canonical Omi attempt id scope guard.'
+          description: 'Optional canonical 小蜗 attempt id scope guard.'
         },
         reason: { type: 'string', description: 'Optional short reason.' }
       },

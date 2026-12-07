@@ -9,17 +9,17 @@ use this" could not be answered.
 
 ## Where it goes
 
-PostHog project `302298`, the same project as the Omi macOS app, via `https://us.i.posthog.com/batch/`.
+PostHog project `302298`, the same project as the 小蜗 macOS app, via `https://us.i.posthog.com/batch/`.
 The project token in `AnalyticsSink.projectToken` is public by design: it can only write events into
-that project, it reads nothing, and it already ships inside the Omi desktop binary.
+that project, it reads nothing, and it already ships inside the 小蜗 desktop binary.
 
 **Two products, one project, kept apart by two independent mechanisms:**
 
 1. Every event name is prefixed `cfc_`.
 2. Every event carries `app = "context-for-claude"`.
-3. **No event sets `$os_name`.** Omi's macOS retention, activation and weekly-actives queries all
+3. **No event sets `$os_name`.** 小蜗's macOS retention, activation and weekly-actives queries all
    scope on `properties.$os_name = 'macOS'`. Setting it here would silently enrol every Context for
-   Claude install into a four-month Omi trend line. `macos_version` carries the same information
+   Claude install into a four-month 小蜗 trend line. `macos_version` carries the same information
    under a name nothing else queries.
 
 Either of the first two alone is enough to separate the products; both are present so that whichever
@@ -39,7 +39,7 @@ enum; `AnalyticsEventTests.testNoEventCarriesFreeFormText` fails if a free strin
 | `cfc_daily_active` | **DAU, retention, and "how much"** — see below |
 | `cfc_permission` | the setup funnel, per capability, snapshotted every launch |
 | `cfc_onboarding_step` / `cfc_onboarding_finished` | where first run is abandoned |
-| `cfc_account_state` | whether an Omi account is attached (never which) |
+| `cfc_account_state` | whether a 小蜗 account is attached (never which) |
 | `cfc_capture_state` | mic / system audio / screen going live and stopping |
 | `cfc_gesture_fired` | ⌘ + ⌘ actually firing — inert without Accessibility |
 | `cfc_surface_opened` | which surfaces people open by hand, **and by which route** |
@@ -122,7 +122,7 @@ being switched on, and `cfc_daily_active`'s capture minutes look the same on the
 the first. An install that captured all day and one that captured nothing were indistinguishable.
 
 **There is no `memory` kind, and that is a fact about the product.** This app never stores a memory:
-`create_memory` writes to the Omi account from `context-for-claude-mcp`, a separate short-lived
+`create_memory` writes to the 小蜗 account from `context-for-claude-mcp`, a separate short-lived
 process that cannot report anything (see below), and the local `account_rows` table is a copy of what
 the account already holds — first-storing a *downloaded* memory would fire this for an install that
 has captured nothing at all.

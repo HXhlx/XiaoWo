@@ -10,7 +10,7 @@ import XCTest
 /// cold launch composed the local sessions `context.db` holds and nothing else — every one drawn as
 /// `ActivityConversation.untitled`, because a title is written by the backend when a transcript is
 /// uploaded. The user watched a column of `Untitled conversation` become real titles a second or
-/// two later, every launch. The shipping Omi app does not look like that over the same data because
+/// two later, every launch. The shipping 小蜗 app does not look like that over the same data because
 /// `ConversationRepository.load` reads SQLite, emits, and *then* fetches.
 ///
 /// The danger in copying that arrangement is not staleness — a stale row is replaced by the next
@@ -107,7 +107,7 @@ final class ActivityAccountCacheTests: XCTestCase {
             "memories did not answer this read, so nothing about them was learned")
     }
 
-    /// **And a locally-sourced one is not written either.** `ActivityLocalMemories` merges the Omi
+    /// **And a locally-sourced one is not written either.** `ActivityLocalMemories` merges the 小蜗
     /// app's own database into the memory column; caching those would be a second copy of somebody
     /// else's table, and a later launch would read them back as *the account's* answer — a claim
     /// this app has no business making on their behalf.

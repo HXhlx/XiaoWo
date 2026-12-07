@@ -136,7 +136,7 @@ function fakeAdapter(options: FakeAdapterOptions = {}): FakeAdapter {
       return {
         sessionId: input.sessionId,
         adapterId,
-        // INV-AGENT: never echo the Omi sessionId back as the native id.
+        // INV-AGENT: never echo the 小蜗 sessionId back as the native id.
         adapterNativeSessionId: `native-${nativeSessionCounter}`,
         resumeFidelity: capabilitiesFor(options).resumeFidelity,
         cwd: input.cwd,
@@ -265,7 +265,7 @@ describe('AgentRuntimeKernel — executeRun', () => {
     expect(result.run.inputTokens).toBe(10)
     expect(result.run.costUsd).toBeCloseTo(0.01)
 
-    // The adapter's native session id is recorded, and is never the Omi id.
+    // The adapter's native session id is recorded, and is never the 小蜗 id.
     const binding = store.getRow('SELECT * FROM adapter_bindings WHERE session_id = ?', [
       result.session.sessionId
     ])

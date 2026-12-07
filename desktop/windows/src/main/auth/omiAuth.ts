@@ -1,4 +1,4 @@
-// Pure helpers for the backend-mediated Omi sign-in flow (Google or Apple via
+// Pure helpers for the backend-mediated 小蜗 sign-in flow (Google or Apple via
 // /v1/auth/authorize + /v1/auth/token, PKCE S256, loopback callback).
 // No Electron/IO imports so everything here is unit-testable under node Vitest.
 //
@@ -134,7 +134,7 @@ export type TokenExchangeSuccess = {
   familyName?: string
 }
 
-/** Exchange the Omi auth code for a Firebase custom token (+ profile claims). */
+/** Exchange the 小蜗 auth code for a Firebase custom token (+ profile claims). */
 export async function exchangeCodeForCustomToken(
   apiBase: string,
   args: { code: string; redirectUri: string; codeVerifier: string },
@@ -181,12 +181,12 @@ export async function exchangeCodeForCustomToken(
 function callbackHtml(title: string, body: string): string {
   return (
     '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
-    '<title>Omi</title></head>' +
+    '<title>小蜗</title></head>' +
     '<body style="margin:0;display:flex;align-items:center;justify-content:center;' +
     'min-height:100vh;background:#121212;color:#fff;' +
     "font-family:'Segoe UI',system-ui,sans-serif\">" +
     '<div style="text-align:center;max-width:420px;padding:2rem">' +
-    '<div style="font-size:28px;font-weight:600;letter-spacing:-0.02em;margin-bottom:16px">omi</div>' +
+    '<div style="font-size:28px;font-weight:600;letter-spacing:-0.02em;margin-bottom:16px">小蜗</div>' +
     `<div style="font-size:17px;margin-bottom:8px">${title}</div>` +
     `<div style="font-size:14px;color:rgba(255,255,255,0.6)">${body}</div>` +
     '</div>' +
@@ -197,7 +197,7 @@ function callbackHtml(title: string, body: string): string {
 }
 
 export function successHtml(): string {
-  return callbackHtml('You&rsquo;re signed in', 'Return to Omi — you can close this tab.')
+  return callbackHtml('You&rsquo;re signed in', 'Return to 小蜗 — you can close this tab.')
 }
 
 export function errorHtml(message: string): string {

@@ -114,7 +114,7 @@ export function AiProfileCard(): React.JSX.Element {
       icon={UserRound}
       title={t('AI profile', 'AI 画像')}
       subtitle={t(
-        'A synthesized “about you” summary Omi builds from your memories, tasks, goals, and conversations — used to personalize proactive help.',
+        'A synthesized “about you” summary 小蜗 builds from your memories, tasks, goals, and conversations — used to personalize proactive help.',
         '小蜗从你的记忆、任务、目标和对话中合成的「关于你」摘要 —— 用于个性化主动帮助。'
       )}
       keywords="ai profile about you dossier synthesized personalize regenerate"
@@ -171,9 +171,15 @@ export function AiProfileCard(): React.JSX.Element {
             </div>
             <p className="text-xs text-text-tertiary">
               {updatedAt !== null && (
-                <>{t('Last updated:', '上次更新：')} {new Date(updatedAt).toLocaleDateString()} · </>
+                <>
+                  {t('Last updated:', '上次更新：')} {new Date(updatedAt).toLocaleDateString()}{' '}
+                  ·{' '}
+                </>
               )}
-              {t(`Data sources: ${record.dataSourcesUsed} items`, `数据来源：${record.dataSourcesUsed} 项`)}
+              {t(
+                `Data sources: ${record.dataSourcesUsed} items`,
+                `数据来源：${record.dataSourcesUsed} 项`
+              )}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button

@@ -1,14 +1,14 @@
 version: 1
 name: ask-omi-animation-benchmark
 tier: 3
-description: Capture short frame sequences for Ask Omi open of the chat-first main-window composer.
+description: Capture short frame sequences for Ask 小蜗 open of the chat-first main-window composer.
 app: non-prod
 preconditions:
   - automation_bridge_ready
 
 steps:
   - id: S1
-    name: Reset Ask Omi
+    name: Reset Ask 小蜗
     bridge.action:
       name: close_ask_omi
 

@@ -46,7 +46,7 @@ final class TaskDetailPanelTests: XCTestCase {
     XCTAssertTrue(content.fields.contains(.init(label: "Status", value: "Active")))
 
     let source = try XCTUnwrap(content.linkedSources.first)
-    XCTAssertEqual(source.title, "Omi capture")
+    XCTAssertEqual(source.title, "小蜗 capture")
     XCTAssertEqual(source.route, .capture(id: "capture-42"))
   }
 

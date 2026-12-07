@@ -1,7 +1,7 @@
 import Foundation
 
 /// Rating-prompt automation actions: inspect and drive the one-time
-/// "rate Omi Desktop" bar without cursor clicks. `rating_prompt_submit`
+/// "rate 小蜗 Desktop" bar without cursor clicks. `rating_prompt_submit`
 /// goes through the same `RatingPromptManager.submit` the star buttons call,
 /// so exercising it covers the production path.
 extension DesktopAutomationActionRegistry {

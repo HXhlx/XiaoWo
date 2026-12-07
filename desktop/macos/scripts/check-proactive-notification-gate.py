@@ -20,7 +20,7 @@ checker exists rather than a third copy of the guard:
 
   * `presentContextDirectorNotification` presented director cards straight through
     the primitive while marking them `isProactive: true`.
-  * `NotchMomentsCoordinator.post` posted "Omi wrote this down" receipts the same
+  * `NotchMomentsCoordinator.post` posted "小蜗 wrote this down" receipts the same
     way, while its own doc comment claimed it was "routed through the existing
     hardened notification path".
 

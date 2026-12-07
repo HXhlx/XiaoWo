@@ -22,7 +22,7 @@
 #                     run.sh resolves this from OMI_AUTH_DUMP_SOURCE and falls
 #                     back to the production app com.omi.computer-macos when
 #                     the default source has no usable session; any installed
-#                     Omi bundle works when invoked directly.
+#                     小蜗 bundle works when invoked directly.
 #   out-file          default: desktop/tmp/desktop-auth.json (gitignored)
 set -euo pipefail
 

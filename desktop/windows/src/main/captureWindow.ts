@@ -61,7 +61,7 @@ export function createCaptureWindow(): BrowserWindow {
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false,
-      // webSecurity stays ON (default). The capture window talks to the Omi API
+      // webSecurity stays ON (default). The capture window talks to the 小蜗 API
       // only through the main-process WebSocket (omi-listen:*), so it never needs
       // the CORS workaround the UI windows historically used.
       // Keep audio/screen capture running at full rate while hidden — the whole

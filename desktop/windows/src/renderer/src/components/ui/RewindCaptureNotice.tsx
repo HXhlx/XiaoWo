@@ -47,11 +47,11 @@ export function RewindCaptureNotice(): React.JSX.Element | null {
 
   const body = diagnostics.likelyMissingLinuxPortal
     ? t(
-        "Your Linux desktop doesn't have a working screen-sharing portal for this compositor, so Omi can't get a screen source. Install a matching xdg-desktop-portal backend (e.g. xdg-desktop-portal-wlr for niri/Sway/Hyprland), make sure it's preferred for ScreenCast, then restart Omi.",
+        "Your Linux desktop doesn't have a working screen-sharing portal for this compositor, so 小蜗 can't get a screen source. Install a matching xdg-desktop-portal backend (e.g. xdg-desktop-portal-wlr for niri/Sway/Hyprland), make sure it's preferred for ScreenCast, then restart 小蜗.",
         `当前 Linux 桌面缺少可用的屏幕共享 portal，${brandName()}无法获取屏幕画面。请安装匹配的 xdg-desktop-portal 后端（如 niri/Sway/Hyprland 使用 xdg-desktop-portal-wlr），并将其设为 ScreenCast 首选，然后重启${brandName()}。`
       )
     : t(
-        `Omi couldn't get a screen source${diagnostics.reason ? ` (${diagnostics.reason})` : ''}. Recording will stay off until this is resolved.`,
+        `小蜗 couldn't get a screen source${diagnostics.reason ? ` (${diagnostics.reason})` : ''}. Recording will stay off until this is resolved.`,
         `${brandName()}无法获取屏幕画面${diagnostics.reason ? `（${diagnostics.reason}）` : ''}。问题解决前将保持停止录制。`
       )
 
@@ -62,7 +62,9 @@ export function RewindCaptureNotice(): React.JSX.Element | null {
     >
       <MonitorX className="mt-0.5 h-4 w-4 shrink-0 text-white/85" />
       <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium text-white/95">{t("Screen recording isn't working", '屏幕录制无法工作')}</div>
+        <div className="text-sm font-medium text-white/95">
+          {t("Screen recording isn't working", '屏幕录制无法工作')}
+        </div>
         <div className="mt-0.5 break-words text-xs leading-relaxed text-white/65">{body}</div>
       </div>
       <button

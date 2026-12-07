@@ -3,7 +3,7 @@
 // treats the session's MCP servers the way a real external agent does: it
 // launches the "omi-tools" server from the config it was handed, with its own
 // (allowlisted) environment plus that server's configured env, and calls one
-// Omi tool through it over MCP. It writes the env names each configured server
+// 小蜗 tool through it over MCP. It writes the env names each configured server
 // was given and the tool call's MCP response to the file named by argv[2].
 import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";

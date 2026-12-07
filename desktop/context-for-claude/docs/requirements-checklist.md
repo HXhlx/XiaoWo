@@ -56,10 +56,10 @@ distrust.
 | E1 | Welcome card: title, one-line value, "Get started" + "Skip intro" | PARTIAL — card and action DONE; there is no "Skip intro" on the CARD (the cinematic carries it). Skipping the cards would leave a non-functional app |
 | E2 | Value card: heading, paragraph, three bulleted claims, "Continue" | DONE |
 | E3 | "Enable permissions" card listing each permission with its own explanation | DONE — each row renders its own first-person sentence via `Capability.title` |
-| E4 | Sign in with the Omi account | EXISTS — restyle only |
+| E4 | Sign in with the 小蜗 account | EXISTS — restyle only |
 | E5 | Connectors card: which agent surfaces to register with, checkboxes | EXISTS — restyle only |
 | E6 | Progress dots across the flow | DONE — 5 dots when sign-in is needed, 4 when the session restores |
-| E7 | An optional "stay in touch" email step exists in the reference | DECIDED OUT — the Omi account already identifies the user; do not add a second email capture |
+| E7 | An optional "stay in touch" email step exists in the reference | DECIDED OUT — the 小蜗 account already identifies the user; do not add a second email capture |
 
 ## F. Permission choreography
 
@@ -99,7 +99,7 @@ distrust.
 
 | # | Requirement | Status |
 |---|---|---|
-| H1 | Ported from the Omi repo rather than reinvented | DONE |
+| H1 | Ported from the 小蜗 repo rather than reinvented | DONE |
 | H2 | Functionally as close to the reference as possible | DONE — verify |
 | H3 | Centred window title for the mode | DONE |
 | H4 | "Search All" pill with its `/` hint, top-left | DONE |
@@ -227,7 +227,7 @@ These are decisions, not omissions. An audit should confirm each is still the ri
    made every recall a round trip through another app. It now searches this app's own indexes and
    renders the hits. `ClaudeRouter` survives for the one act that is genuinely about Claude — the
    first-run hand-off (I9) — and for the Settings row that steers it.
-4. **No second email capture** (E7); the Omi account already identifies the user.
+4. **No second email capture** (E7); the 小蜗 account already identifies the user.
 5. **Update controls exist exactly as far as the updater does** (I7). They were omitted while there
    was no updater; there is one now, so `Check Now` is real — and it disappears again on any build
    `UpdatePolicy` refuses, which is every locally signed one. The rule was never "no update

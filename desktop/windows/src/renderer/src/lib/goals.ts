@@ -2,7 +2,7 @@
 //
 // Two pure helpers (prompt builder + target-value parser) are exported for unit
 // testing; the network-touching pieces (`generateGoal`, `createGoal`) wrap them
-// with the agent LLM and the Omi goals API respectively.
+// with the agent LLM and the 小蜗 goals API respectively.
 import { omiApi } from './apiClient'
 import { callAgentLLM } from './agentLLM'
 
@@ -12,9 +12,7 @@ import { callAgentLLM } from './agentLLM'
 // generic productivity goal.
 export function buildGoalPrompt(apps: string[]): string {
   const cleaned = apps.map((a) => a.trim()).filter(Boolean)
-  const context = cleaned.length
-    ? `I work with these apps and tools: ${cleaned.join(', ')}. `
-    : ''
+  const context = cleaned.length ? `I work with these apps and tools: ${cleaned.join(', ')}. ` : ''
   return (
     `${context}Suggest ONE specific personal-productivity goal tailored to me. ` +
     `It must be a single sentence and contain a measurable number so progress ` +
@@ -46,7 +44,7 @@ export async function generateGoal(apps: string[]): Promise<string> {
     .trim()
 }
 
-// Best-effort: persist the chosen goal to the Omi backend so it shows up in the
+// Best-effort: persist the chosen goal to the 小蜗 backend so it shows up in the
 // goals dashboard. target_value is REQUIRED by POST /v1/goals (it 422s without
 // one), so we derive it from the goal text. Callers should treat failure as
 // non-fatal — onboarding must not block on the network.

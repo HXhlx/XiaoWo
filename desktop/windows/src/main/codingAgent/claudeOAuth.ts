@@ -1,7 +1,7 @@
 // Claude Code sign-in — the Windows port of macOS's agent/src/oauth-flow.ts.
 // Implements the PKCE + loopback login flow of the Claude Code CLI, so a
 // fresh-install user can authenticate the built-in Claude Code agent from
-// inside Omi (no CLI install, no manual `claude /login`).
+// inside 小蜗 (no CLI install, no manual `claude /login`).
 //
 // GROUND TRUTH (2026-07-17): every constant and parameter below was extracted
 // from the bundled real CLI (claude.exe v2.1.205, `buildAuthUrl`/`startOAuthFlow`
@@ -23,7 +23,7 @@
 // node_modules) reads `<CLAUDE_CONFIG_DIR or ~/.claude>/.credentials.json` with
 // the shape `{ claudeAiOauth: { accessToken, refreshToken, expiresAt, scopes } }`
 // (verified against sdk.mjs, and against the real file the CLI writes on
-// Windows) and self-refreshes from the stored refresh token — Omi never
+// Windows) and self-refreshes from the stored refresh token — 小蜗 never
 // refreshes. We write that file directly (the SDK-native path, same as the
 // Claude Code CLI itself on Windows), and we MERGE so any other top-level keys
 // (e.g. `mcpOAuth`) and extra `claudeAiOauth` subkeys the SDK maintains
@@ -406,7 +406,7 @@ function waitForCallback(
         },
         respondFailure: () => {
           res.writeHead(500)
-          res.end('Sign-in failed. Return to Omi and try again.')
+          res.end('Sign-in failed. Return to 小蜗 and try again.')
         }
       })
     })

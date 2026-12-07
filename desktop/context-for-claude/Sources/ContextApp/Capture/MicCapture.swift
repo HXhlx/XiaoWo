@@ -8,7 +8,7 @@ import Foundation
 /// `AVAudioEngine`: the engine creates an implicit aggregate device, which degrades system
 /// audio *output* quality — most visibly by dragging Bluetooth headphones out of A2DP into
 /// the 16 kHz SCO/HFP profile and chopping whatever the user is listening to. Ported from
-/// Omi desktop's `AudioCaptureService`, which learned every detail here the hard way.
+/// 小蜗 desktop's `AudioCaptureService`, which learned every detail here the hard way.
 ///
 /// Threading: `queue` is the single owner of all mutable state. The HAL IO thread reads that
 /// state inside `handleAudioInput` and owns the watchdog counters, which is safe because a

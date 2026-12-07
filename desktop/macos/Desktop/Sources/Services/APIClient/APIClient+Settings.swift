@@ -92,7 +92,7 @@ extension APIClient {
       authorizationSnapshot: authorizationSnapshot)
   }
 
-  /// Persists the "how did you hear about Omi" answer to the user's backend
+  /// Persists the "how did you hear about 小蜗" answer to the user's backend
   /// onboarding state (`acquisition_source`). Previously the desktop only wrote
   /// this to local `@AppStorage` + analytics, so the answer never reached the
   /// user record and was lost on reinstall / other devices.

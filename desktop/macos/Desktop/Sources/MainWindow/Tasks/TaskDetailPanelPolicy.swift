@@ -142,7 +142,7 @@ enum TaskDetailSourceLinkPolicy {
         // `conversationId` remains the original/canonical source. Routing every
         // ref through that one field makes later provenance open the wrong row.
         route = conversationRoute(task: task, id: evidenceID)
-        title = task.source == "transcription:omi" ? "Omi capture" : "Conversation"
+        title = task.source == "transcription:omi" ? "小蜗 capture" : "Conversation"
         subtitle = evidenceID
         systemImage = "bubble.left.and.bubble.right"
       case .chat_message:
@@ -151,7 +151,7 @@ enum TaskDetailSourceLinkPolicy {
         // would be a plausible-looking but invalid destination.
         guard let conversationID = normalizedOptional(task.conversationId) else { continue }
         route = conversationRoute(task: task, id: conversationID)
-        title = task.source == "transcription:omi" ? "Omi capture" : "Conversation"
+        title = task.source == "transcription:omi" ? "小蜗 capture" : "Conversation"
         subtitle = conversationID
         systemImage = "bubble.left.and.bubble.right"
       case .memory_item:
@@ -212,7 +212,7 @@ enum TaskDetailSourceLinkPolicy {
       links.append(
         TaskDetailSourceLink(
           id: sourceIdentity(route),
-          title: task.source == "transcription:omi" ? "Omi capture" : "Conversation",
+          title: task.source == "transcription:omi" ? "小蜗 capture" : "Conversation",
           subtitle: conversationID,
           systemImage: "bubble.left.and.bubble.right",
           route: route
@@ -228,12 +228,12 @@ enum TaskDetailSourceLinkPolicy {
       return "You added this task directly."
     }
     if task.source?.contains("screen") == true || task.source == "screenshot" {
-      return "Omi spotted it on your screen."
+      return "小蜗 spotted it on your screen."
     }
     if task.source?.contains("transcription") == true || task.source?.contains("conversation") == true {
       return "It came from a conversation you captured."
     }
-    return "It came from an authorized Omi source."
+    return "It came from an authorized 小蜗 source."
   }
 
   static func detailFields(for task: TaskActionItem) -> [TaskDetailField] {

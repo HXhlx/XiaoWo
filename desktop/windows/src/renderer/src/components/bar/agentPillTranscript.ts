@@ -1,6 +1,6 @@
 // Pure client-side transcript synthesis for a floating agent pill (B3).
 //
-// A pill's transcript is CLIENT-SYNTHESIZED and SEPARATE from the shared Omi
+// A pill's transcript is CLIENT-SYNTHESIZED and SEPARATE from the shared 小蜗
 // chat thread (INV-CHAT-1 — this never reads or writes the shared message
 // array). It is a faithful port of macOS' AgentMainChatView.displayedMessages
 // (upstream FloatingControlBar/FloatingControlBarView.swift:1863-1870), built

@@ -50,7 +50,7 @@ extension DesktopAutomationActionRegistry {
     }
 
     // The distributed com.omi.test.notification channel is machine-global: every
-    // running Omi bundle — the user's production install included — receives it,
+    // running 小蜗 bundle — the user's production install included — receives it,
     // delivers it, and journals it into the real account's chat (#11943). This is
     // the bundle-scoped alternative: it reaches only the bundle whose port and
     // token the caller holds, through the same production sendNotification path.
@@ -61,7 +61,7 @@ extension DesktopAutomationActionRegistry {
       params: ["title", "message", "assistant_id"]
     ) { params in
       let title = params["title"] ?? "Insight"
-      let message = params["message"] ?? "Test notification from Omi"
+      let message = params["message"] ?? "Test notification from 小蜗"
       let assistantId = params["assistant_id"] ?? "insight"
       let posted = await MainActor.run { () -> Bool in
         guard let ownerID = RuntimeOwnerIdentity.currentOwnerId() else { return false }

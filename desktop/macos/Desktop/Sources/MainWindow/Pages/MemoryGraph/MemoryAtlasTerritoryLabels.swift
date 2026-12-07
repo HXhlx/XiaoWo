@@ -47,7 +47,7 @@ struct MemoryAtlasNeighbourhoodCaption: View {
         // the towns inside it. Without that, a region's name is the same
         // treatment as an entity's own, in a pill bigger than any node — so it
         // reads as a very important entity rather than as the ground they
-        // stand on, and "Omi · pull request · GitHub" competes with the Omi
+        // stand on, and "小蜗 · pull request · GitHub" competes with the 小蜗
         // and GitHub labels a few points away instead of describing them.
         Text(caption.uppercased())
           .scaledFont(size: 9, weight: .semibold)

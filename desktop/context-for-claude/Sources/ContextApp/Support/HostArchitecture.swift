@@ -3,7 +3,7 @@ import Foundation
 
 /// Runtime host facts for Context for Claude.
 ///
-/// Detection matches Omi desktop (`AppState.isAppleSilicon`): `hw.optional.arm64` via sysctl.
+/// Detection matches 小蜗 desktop (`AppState.isAppleSilicon`): `hw.optional.arm64` via sysctl.
 /// Policy decisions live in `CaptureHostPolicy` so tests can inject Silicon vs Intel without
 /// needing both machines.
 enum HostArchitecture {

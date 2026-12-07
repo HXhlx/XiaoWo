@@ -11,7 +11,7 @@ const basename = win32.basename
 // in electron + native koffi) so it can be unit-tested under node Vitest.
 
 // True when an exe path belongs to our own app (so we must NOT treat it as a
-// target). Compared by basename, case-insensitively — in dev both Omi and the
+// target). Compared by basename, case-insensitively — in dev both 小蜗 and the
 // inspector share electron.exe, which is fine: we just won't target ourselves.
 export function isSelfExe(exePath: string | null, selfExe: string): boolean {
   if (!exePath) return false

@@ -1,4 +1,4 @@
-// Settings → Agents: connect the coding agents Omi can delegate tasks to.
+// Settings → Agents: connect the coding agents 小蜗 can delegate tasks to.
 // Claude Code ships built in; OpenClaw, Hermes, and Codex are external CLIs.
 // We make those three easy: PATH auto-detection shows whether each CLI is
 // installed, a one-click "Connect" fills + saves the known launch command and
@@ -32,7 +32,7 @@ type AgentGuide = {
   /** Suggested launch command the Connect button auto-fills + saves. */
   suggestedCommand: string
   docsUrl: string
-  /** How to sign in after install (honest — Omi does not automate these logins). */
+  /** How to sign in after install (honest — 小蜗 does not automate these logins). */
   authNote: string
   /** Codex exposes an in-app OpenAI API-key lane; the others don't (yet). */
   supportsApiKey?: boolean
@@ -40,26 +40,44 @@ type AgentGuide = {
 
 const EXTERNAL_AGENT_GUIDES: Record<ExternalAgentId, AgentGuide> = {
   openclaw: {
-    description: t('Open-source AI coding assistant with its own gateway and model routing.', '开源 AI 编程助手，自带网关和模型路由。'),
+    description: t(
+      'Open-source AI coding assistant with its own gateway and model routing.',
+      '开源 AI 编程助手，自带网关和模型路由。'
+    ),
     installCommands: ['npm install -g openclaw@latest'],
     suggestedCommand: 'openclaw acp',
     docsUrl: 'https://docs.openclaw.ai/install',
-    authNote: t('After installing, sign in: run `openclaw onboard` in a terminal.', '安装后登录：在终端运行 `openclaw onboard`。')
+    authNote: t(
+      'After installing, sign in: run `openclaw onboard` in a terminal.',
+      '安装后登录：在终端运行 `openclaw onboard`。'
+    )
   },
   hermes: {
-    description: t("Nous Research's Hermes agent, connected over its ACP server mode.", 'Nous Research 的 Hermes 智能体，通过其 ACP 服务模式连接。'),
+    description: t(
+      "Nous Research's Hermes agent, connected over its ACP server mode.",
+      'Nous Research 的 Hermes 智能体，通过其 ACP 服务模式连接。'
+    ),
     installCommands: [],
     installNote: t('Install the Hermes CLI from its documentation.', '按 Hermes 文档安装 CLI。'),
     suggestedCommand: 'hermes acp',
     docsUrl: 'https://hermes-agent.nousresearch.com/docs',
-    authNote: t('After installing, sign in: run `hermes login` in a terminal.', '安装后登录：在终端运行 `hermes login`。')
+    authNote: t(
+      'After installing, sign in: run `hermes login` in a terminal.',
+      '安装后登录：在终端运行 `hermes login`。'
+    )
   },
   codex: {
-    description: t("OpenAI's Codex agent, driven through the official codex-acp bridge.", 'OpenAI 的 Codex 智能体，通过官方 codex-acp 桥接驱动。'),
+    description: t(
+      "OpenAI's Codex agent, driven through the official codex-acp bridge.",
+      'OpenAI 的 Codex 智能体，通过官方 codex-acp 桥接驱动。'
+    ),
     installCommands: ['npm install -g @openai/codex'],
     suggestedCommand: 'npx -y @agentclientprotocol/codex-acp',
     docsUrl: 'https://github.com/agentclientprotocol/codex-acp',
-    authNote: t('Sign in with `codex login`, or add your OpenAI API key below.', '用 `codex login` 登录，或在下方填入 OpenAI API 密钥。'),
+    authNote: t(
+      'Sign in with `codex login`, or add your OpenAI API key below.',
+      '用 `codex login` 登录，或在下方填入 OpenAI API 密钥。'
+    ),
     supportsApiKey: true
   }
 }
@@ -295,10 +313,15 @@ export function AgentsTab(): React.JSX.Element {
           det ? (
             installed ? (
               <span className="text-sm text-emerald-400">
-                {t(`CLI installed${det.version ? ` · v${det.version}` : ''}`, `CLI 已安装${det.version ? ` · v${det.version}` : ''}`)}
+                {t(
+                  `CLI installed${det.version ? ` · v${det.version}` : ''}`,
+                  `CLI 已安装${det.version ? ` · v${det.version}` : ''}`
+                )}
               </span>
             ) : (
-              <span className="text-sm text-text-tertiary">{t('CLI not found on PATH', 'PATH 中未找到 CLI')}</span>
+              <span className="text-sm text-text-tertiary">
+                {t('CLI not found on PATH', 'PATH 中未找到 CLI')}
+              </span>
             )
           ) : null
         }
@@ -330,7 +353,9 @@ export function AgentsTab(): React.JSX.Element {
         {/* Install guidance when the CLI isn't detected. */}
         {!installed && (
           <div className="mb-3 rounded-lg bg-white/[0.04] p-3 text-sm text-text-tertiary">
-            <div className="mb-1 font-medium text-text-secondary">{t(`Install ${displayName}`, `安装 ${displayName}`)}</div>
+            <div className="mb-1 font-medium text-text-secondary">
+              {t(`Install ${displayName}`, `安装 ${displayName}`)}
+            </div>
             {guide.installCommands.map((cmd) => (
               <code key={cmd} className="mb-1 block font-mono text-xs text-text-secondary">
                 {cmd}
@@ -361,11 +386,19 @@ export function AgentsTab(): React.JSX.Element {
         {/* Codex-only: paste-your-OpenAI-key lane (validated, no browser sign-in). */}
         {guide.supportsApiKey && (
           <div className="mb-3 rounded-lg bg-white/[0.04] p-3">
-            <div className="mb-1 text-sm font-medium text-text-secondary">{t('OpenAI API key', 'OpenAI API 密钥')}</div>
+            <div className="mb-1 text-sm font-medium text-text-secondary">
+              {t('OpenAI API key', 'OpenAI API 密钥')}
+            </div>
             <div className="mb-2 text-xs text-text-tertiary">
               {codexKey.hasKey
-                ? t('A key is saved — Codex will use it to authenticate.', '已保存密钥 —— Codex 将用它鉴权。')
-                : t("Paste your OpenAI API key and we'll validate it — no browser sign-in needed.", '粘贴你的 OpenAI API 密钥，我们会验证 —— 无需浏览器登录。')}
+                ? t(
+                    'A key is saved — Codex will use it to authenticate.',
+                    '已保存密钥 —— Codex 将用它鉴权。'
+                  )
+                : t(
+                    "Paste your OpenAI API key and we'll validate it — no browser sign-in needed.",
+                    '粘贴你的 OpenAI API 密钥，我们会验证 —— 无需浏览器登录。'
+                  )}
             </div>
             <div className="flex items-center gap-2">
               <input
@@ -378,7 +411,9 @@ export function AgentsTab(): React.JSX.Element {
                     saveCodexKey()
                   }
                 }}
-                placeholder={codexKey.hasKey ? t('•••••••••••• (saved)', '••••••••••••（已保存）') : 'sk-…'}
+                placeholder={
+                  codexKey.hasKey ? t('•••••••••••• (saved)', '••••••••••••（已保存）') : 'sk-…'
+                }
                 className="glass-subtle w-full rounded-lg px-4 py-3 font-mono text-sm text-text-secondary focus:outline-none"
                 spellCheck={false}
                 autoComplete="off"
@@ -415,7 +450,9 @@ export function AgentsTab(): React.JSX.Element {
           onClick={() => setAdvancedOpen((s) => ({ ...s, [id]: !s[id] }))}
           className="text-xs text-text-tertiary underline"
         >
-          {advancedOpen[id] ? t('Hide advanced', '收起高级') : t('Advanced: custom launch command', '高级：自定义启动命令')}
+          {advancedOpen[id]
+            ? t('Hide advanced', '收起高级')
+            : t('Advanced: custom launch command', '高级：自定义启动命令')}
         </button>
         {advancedOpen[id] && (
           <div className="mt-2 flex items-center gap-2">
@@ -428,7 +465,10 @@ export function AgentsTab(): React.JSX.Element {
                   saveCommand(id)
                 }
               }}
-              placeholder={t(`Launch command, e.g. ${guide.suggestedCommand}`, `启动命令，例如 ${guide.suggestedCommand}`)}
+              placeholder={t(
+                `Launch command, e.g. ${guide.suggestedCommand}`,
+                `启动命令，例如 ${guide.suggestedCommand}`
+              )}
               className="glass-subtle w-full rounded-lg px-4 py-3 font-mono text-sm text-text-secondary focus:outline-none"
               spellCheck={false}
             />
@@ -446,7 +486,7 @@ export function AgentsTab(): React.JSX.Element {
     <div>
       <p className="mb-2 text-sm text-text-tertiary">
         {t(
-          'Ask for an agent by name in chat or push-to-talk — “ask Codex to fix the failing test”, “use Claude Code to add a readme” — and Omi hands the task over, streaming the agent’s progress into the conversation. If the agent you named is down, Omi falls back to the next connected one.',
+          'Ask for an agent by name in chat or push-to-talk — “ask Codex to fix the failing test”, “use Claude Code to add a readme” — and 小蜗 hands the task over, streaming the agent’s progress into the conversation. If the agent you named is down, 小蜗 falls back to the next connected one.',
           '在聊天或长按说话时点名智能体 —— 「让 Codex 修复失败的测试」「用 Claude Code 加个 readme」——小蜗会把任务移交过去，并把智能体的进度流式呈现到对话里。点名的智能体不可用时，小蜗会回退到下一个已连接的。'
         )}
       </p>
@@ -456,8 +496,14 @@ export function AgentsTab(): React.JSX.Element {
         title="Claude Code"
         subtitle={
           claudeConnected
-            ? t('Built in — signed in with your Claude account.', '内置 —— 已用你的 Claude 账户登录。')
-            : t('Built in — no install needed. Sign in with your Claude account to use it.', '内置 —— 无需安装。用你的 Claude 账户登录即可使用。')
+            ? t(
+                'Built in — signed in with your Claude account.',
+                '内置 —— 已用你的 Claude 账户登录。'
+              )
+            : t(
+                'Built in — no install needed. Sign in with your Claude account to use it.',
+                '内置 —— 无需安装。用你的 Claude 账户登录即可使用。'
+              )
         }
         keywords="claude code anthropic coding agent builtin sign in login authenticate"
         dot={claudeConnected ? 'on' : 'off'}
@@ -481,14 +527,19 @@ export function AgentsTab(): React.JSX.Element {
               disabled={claudeAuth.busy || claudeAuth.status === null}
               className="btn-ghost disabled:opacity-40"
             >
-              {claudeAuth.busy ? t('Signing in…', '登录中…') : t('Sign in to Claude', '登录 Claude')}
+              {claudeAuth.busy
+                ? t('Signing in…', '登录中…')
+                : t('Sign in to Claude', '登录 Claude')}
             </button>
           )
         }
       >
         {claudeAuth.busy && (
           <div className="mt-2 text-sm text-text-tertiary">
-            {t('Finish signing in in your browser, then come back here.', '在浏览器中完成登录，然后回到这里。')}
+            {t(
+              'Finish signing in in your browser, then come back here.',
+              '在浏览器中完成登录，然后回到这里。'
+            )}
           </div>
         )}
         {claudeAuth.error && <div className="mt-2 text-sm text-amber-400">{claudeAuth.error}</div>}

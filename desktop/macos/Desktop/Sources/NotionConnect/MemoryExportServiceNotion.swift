@@ -1,7 +1,7 @@
 import Foundation
 
 extension MemoryExportService {
-  /// Writes memories to the "Omi Memories" page in the connected Notion
+  /// Writes memories to the "小蜗 Memories" page in the connected Notion
   /// workspace over Notion's hosted MCP (create once, replace on later syncs).
   func exportToNotion() async throws -> MemoryExportResult {
     let memories = try await fetchMemories(limit: 400)

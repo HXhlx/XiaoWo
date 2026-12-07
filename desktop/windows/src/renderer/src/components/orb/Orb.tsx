@@ -1,4 +1,4 @@
-// The Omi orb — React mount for the WebGL2 orb (one component, multiple
+// The 小蜗 orb — React mount for the WebGL2 orb (one component, multiple
 // mounts: the bar, the main-window sidebar header, onboarding later). Owns an
 // OrbAnimator (self-throttled rAF: 30fps idle / 60fps active / 0fps hidden)
 // and wires REAL app signals: state, speech activity (PTT capturing / VAD

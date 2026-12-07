@@ -351,7 +351,7 @@ final class ChatCitationTests: XCTestCase {
       preview: "The team agreed to ship",
       momentTimestampMs: 1_786_648_000_000,
       createdAt: "2026-08-13T15:00:00-04:00",
-      appName: "Omi")
+      appName: "小蜗")
     let annotated = ChatCitationProvenanceRegistry.annotatedToolResult(
       "tool result", references: [original])
     let envelopeData = try JSONSerialization.data(withJSONObject: ["text": annotated, "ok": true])
@@ -395,7 +395,7 @@ final class ChatCitationTests: XCTestCase {
           preview: "The team agreed to ship",
           momentTimestampMs: 1_786_648_000_000,
           createdAt: "2026-08-13T15:00:00-04:00",
-          appName: "Omi")
+          appName: "小蜗")
       ])
   }
 
@@ -521,7 +521,7 @@ final class ChatCitationTests: XCTestCase {
           "kind": "conversation",
           "sourceId": "conversation-3",
           "title": "Saturday recap",
-          "preview": "Worked on Omi",
+          "preview": "Worked on 小蜗",
         ]
       ])
     let decoded = try XCTUnwrap(
@@ -743,9 +743,9 @@ final class ChatCitationTests: XCTestCase {
   }
 
   func testTerminalAnswerReplacesShorterPostToolStreamBeforePersistence() {
-    let partial = "The most recent discussion was about launching the Omi"
+    let partial = "The most recent discussion was about launching the 小蜗"
     let complete =
-      "The most recent discussion was about launching the Omi Desktop App Beta, including backend fixes and QA work."
+      "The most recent discussion was about launching the 小蜗 Desktop App Beta, including backend fixes and QA work."
     var message = ChatMessage(
       id: "ai-terminal",
       text: "Looking that up.\n\n" + partial,
@@ -802,7 +802,7 @@ final class ChatCitationTests: XCTestCase {
 
   @MainActor
   func testFinalizationPersistsCompleteTerminalAnswerWhenStreamEndsOnPrefix() async {
-    let partial = "The last recorded conversation was about launching the Omi"
+    let partial = "The last recorded conversation was about launching the 小蜗"
     let complete = partial + " Desktop App Beta, including backend fixes and QA work."
     let provider = ChatProvider()
     provider.messages = [

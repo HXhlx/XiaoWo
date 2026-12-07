@@ -68,8 +68,8 @@ final class RewindFrameLoaderTests: XCTestCase {
   }
 
   func testOmiRowsAreFilteredUnconditionally() async {
-    // A frame of Omi describing itself is the defect this loader exists to
-    // prevent, so the Omi names are filtered even when the user-editable
+    // A frame of 小蜗 describing itself is the defect this loader exists to
+    // prevent, so the 小蜗 names are filtered even when the user-editable
     // exclusion list does not contain them.
     let loader = loader(
       rows: [
@@ -237,7 +237,7 @@ final class RewindFrameLoaderTests: XCTestCase {
   func testAwaitSummonBoundaryNeverReturnsAnOlderSummon() async {
     // A boundary from an earlier summon must not pass itself off as this
     // tap's referent: an expired wait falls back to nil so the caller uses
-    // the store-frame fallback, whose loader excludes Omi.
+    // the store-frame fallback, whose loader excludes 小蜗.
     let loader = loader(rows: [])
     let cutoff = Date()
     loader.storeSummonBoundary(

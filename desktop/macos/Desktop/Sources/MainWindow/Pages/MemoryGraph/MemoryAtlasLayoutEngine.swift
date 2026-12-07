@@ -351,7 +351,7 @@ enum MemoryAtlasLayoutEngine {
   }
 
   /// The longest a member's label may be and still work as part of a region's
-  /// name. Roughly a long proper noun — "Ho Chi Minh City", "Omi Desktop App".
+  /// name. Roughly a long proper noun — "Ho Chi Minh City", "小蜗 Desktop App".
   static let captionNameCeiling = 26
 
   /// The most a region's name may be and still be read at a glance.
@@ -375,7 +375,7 @@ enum MemoryAtlasLayoutEngine {
   ///
   /// So the caption prefers members whose labels read as names, and only falls
   /// back to truncating a sentence when a region has nothing shorter to offer.
-  /// Reading like a name means short *and* few words: "Omi Desktop App" is a
+  /// Reading like a name means short *and* few words: "小蜗 Desktop App" is a
   /// landmark and "explicit request by David" is a sentence that happens to fit.
   static func caption(
     from ranked: [MemoryAtlasNodePlacement], count: Int, ceiling: Int = captionNameCeiling

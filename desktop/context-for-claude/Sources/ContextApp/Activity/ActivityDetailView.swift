@@ -12,7 +12,7 @@
 //
 //  ## What it draws: the reference's information architecture, in this app's tokens
 //
-//  This is Omi's own conversation detail (`MainWindow/Pages/ConversationDetailView.swift`) ported
+//  This is 小蜗's own conversation detail (`MainWindow/Pages/ConversationDetailView.swift`) ported
 //  section for section and in its order. A conversation opens on its **summary**:
 //
 //      header  ·  back · emoji · title · when it ran ·  [status]  [View Transcript]

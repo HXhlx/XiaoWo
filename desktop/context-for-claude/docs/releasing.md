@@ -1,7 +1,7 @@
 # Releasing Context for Claude
 
 Context for Claude has its own product identity, Developer ID bundle signature, Sparkle EdDSA key
-pair, artifact names, and release tag namespace. The release path is separate from the Omi Desktop
+pair, artifact names, and release tag namespace. The release path is separate from the 小蜗 Desktop
 release workflow.
 
 **GitHub is the entire update backend.** No platform endpoint serves this app's feed, nothing has to

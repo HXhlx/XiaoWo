@@ -12,7 +12,7 @@ import XCTest
 /// shape, a batch envelope PostHog silently discards: every one of those passes the offline suite and
 /// produces zero events forever, with no error anywhere.
 ///
-/// That failure mode is not hypothetical in this codebase. Omi's backend has had no PostHog key
+/// That failure mode is not hypothetical in this codebase. 小蜗's backend has had no PostHog key
 /// configured for months; the client fails open, every server-side product event is dropped, and it
 /// took a three-attempt investigation into an impossible-looking activation rate to notice. The
 /// lesson is that an analytics pipeline nobody has watched deliver should be assumed dead.

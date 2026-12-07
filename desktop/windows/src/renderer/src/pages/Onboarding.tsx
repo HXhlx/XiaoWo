@@ -127,7 +127,7 @@ export function Onboarding(): React.JSX.Element {
 
   const handleGoal = (goal: string): void => {
     setPreferences({ goal })
-    // Best-effort sync to the Omi goals backend — never block onboarding on the
+    // Best-effort sync to the 小蜗 goals backend — never block onboarding on the
     // network or delay the transition into Chat.
     void createGoal(goal).catch(() => {
       toast(
@@ -263,7 +263,7 @@ export function Onboarding(): React.JSX.Element {
       )
     }
     if (step === 11) {
-      // Ask demo: type a question in the bar → Omi's answer (Mac comparison)
+      // Ask demo: type a question in the bar → 小蜗's answer (Mac comparison)
       // reveals, then advances to the goal step.
       return (
         <AskDemoStep

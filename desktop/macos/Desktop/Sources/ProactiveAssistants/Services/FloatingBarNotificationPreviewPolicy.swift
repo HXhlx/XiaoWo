@@ -1,7 +1,7 @@
 import Foundation
 
 enum FloatingBarNotificationPreviewPolicy {
-  /// In-bar card presentation is independent of the persisted Ask Omi enable
+  /// In-bar card presentation is independent of the persisted Ask 小蜗 enable
   /// toggle. That toggle only controls whether the bar stays on screen; the
   /// Notifications master toggle (and frequency gate) decide whether a
   /// notification is owed at all.

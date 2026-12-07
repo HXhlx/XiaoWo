@@ -3,7 +3,7 @@ import Foundation
 
 // MARK: - Key resolution
 
-/// Where the Omi MCP API key came from.
+/// Where the 小蜗 MCP API key came from.
 ///
 /// `status` reports this **by name**. The key itself is never printed, logged, cached to disk, or
 /// echoed back to the model — this process only ever reads it and puts it in an Authorization
@@ -47,7 +47,7 @@ enum OmiKeyResolver {
     ///
     /// Ambient credential discovery and a test suite are a bad combination: without this, running
     /// `swift test` silently picked up the developer's own key and every tool assertion started
-    /// making live calls against a real person's Omi account — non-hermetic, rate-limited, and
+    /// making live calls against a real person's 小蜗 account — non-hermetic, rate-limited, and
     /// dependent on what happened to be in someone's history that day. Tests that want the backend
     /// must opt in explicitly by constructing `OmiBackend(credential:)` themselves.
     /// `XCTestConfigurationFilePath` is set by Xcode but **not** by `swift test`, which is how this
@@ -148,7 +148,7 @@ struct OmiCredentialSource: Sendable {
 // MARK: - Failure
 
 /// Every way a read can fail. Each case carries a clause that reads inside
-/// "Omi history could not be reached: <reason>." — the model is told what broke, never nothing.
+/// "小蜗 history could not be reached: <reason>." — the model is told what broke, never nothing.
 public enum OmiBackendError: Error, Sendable, Equatable {
     case notConfigured
     /// The user turned Airgap Mode on, so no request was sent. Not a failure of the account or of
@@ -167,7 +167,7 @@ public enum OmiBackendError: Error, Sendable, Equatable {
         switch self {
         case .notConfigured:
             return """
-            no Omi MCP API key is configured, so this process has no way to authenticate to the \
+            no 小蜗 MCP API key is configured, so this process has no way to authenticate to the \
             account
             """
         case .airgapped:
@@ -176,21 +176,21 @@ public enum OmiBackendError: Error, Sendable, Equatable {
             // rather than each of them growing its own branch that could drift or be forgotten.
             return MCPNetworkEgress.suppressedReadClause
         case .unauthorized:
-            return "the Omi MCP API key was rejected (HTTP 401) — it has expired or been revoked"
+            return "the 小蜗 MCP API key was rejected (HTTP 401) — it has expired or been revoked"
         case .forbidden:
-            return "the Omi MCP API key does not carry the required access for this operation (HTTP 403)"
+            return "the 小蜗 MCP API key does not carry the required access for this operation (HTTP 403)"
         case .notFound:
-            return "the Omi account holds no such record (HTTP 404)"
+            return "the 小蜗 account holds no such record (HTTP 404)"
         case .rateLimited:
-            return "the account hit Omi's MCP rate limit (HTTP 429) — it will recover on its own within the hour"
+            return "the account hit 小蜗's MCP rate limit (HTTP 429) — it will recover on its own within the hour"
         case .timedOut:
             return "the request timed out after \(Int(OmiBackend.requestTimeout)) s"
         case let .offline(detail):
             return "this Mac could not reach api.omi.me (\(detail))"
         case let .httpStatus(code):
-            return "Omi answered HTTP \(code)"
+            return "小蜗 answered HTTP \(code)"
         case let .malformedResponse(detail):
-            return "Omi's answer could not be read (\(detail))"
+            return "小蜗's answer could not be read (\(detail))"
         }
     }
 
@@ -234,14 +234,14 @@ public enum OmiResult<Value: Sendable>: Sendable {
 
 public struct OmiConversation: Sendable {
     public let id: String
-    /// Unix epoch seconds, when Omi recorded one.
+    /// Unix epoch seconds, when 小蜗 recorded one.
     public let startedAt: Double?
     public let finishedAt: Double?
     public let title: String
     public let overview: String
     public let category: String?
     public let language: String?
-    /// Whatever Omi's own apps wrote about the conversation (summaries, action items).
+    /// Whatever 小蜗's own apps wrote about the conversation (summaries, action items).
     public let appNotes: [String]
 
     public var durationSeconds: Double? {
@@ -284,7 +284,7 @@ extension OmiConversation: Decodable {
 
 public struct OmiTranscriptSegment: Decodable, Sendable {
     public let text: String
-    /// Omi resolves speakers against the account's people, so this is a real name when it knows one.
+    /// 小蜗 resolves speakers against the account's people, so this is a real name when it knows one.
     public let speakerName: String?
     public let speakerID: Int?
     /// Seconds from the start of the conversation.
@@ -325,7 +325,7 @@ public struct OmiFullConversation: Decodable, Sendable {
     }
 }
 
-/// A durable fact Omi has learned about the user. The MCP surface returns these **without a
+/// A durable fact 小蜗 has learned about the user. The MCP surface returns these **without a
 /// timestamp**, which is why they are rendered as an undated section rather than interleaved into
 /// the timeline — dating them would be a fabrication.
 public struct OmiMemory: Decodable, Sendable {
@@ -487,7 +487,7 @@ public final class OmiBackend: @unchecked Sendable {
     /// The *name* of the source, never the key.
     public var keySourceLabel: String? { credentials.current()?.source.label }
 
-    /// Oldest / newest conversation start this process has seen from Omi, across every call made so
+    /// Oldest / newest conversation start this process has seen from 小蜗, across every call made so
     /// far. Cheap extra evidence for `status` that costs no request.
     public var seenRange: (oldest: Double, newest: Double)? { seen.range }
 
@@ -497,9 +497,9 @@ public final class OmiBackend: @unchecked Sendable {
     /// signed in, so "no key" almost always means "signed out", not "misconfigured" — and telling
     /// the reader to go hunting through environment variables would send them the wrong way.
     public static let notConfiguredSentence = """
-    Omi account history is unavailable: no Omi MCP API key is configured. Context for Claude provisions \
+    小蜗 account history is unavailable: no 小蜗 MCP API key is configured. Context for Claude provisions \
     one for itself at ~/Library/Application Support/ContextForClaude/mcp-key once you are signed in, and \
-    nothing is there yet — open Context for Claude in the menu bar and sign in to your Omi account. Only \
+    nothing is there yet — open Context for Claude in the menu bar and sign in to your 小蜗 account. Only \
     what Context for Claude captured locally on this Mac was searched.
     """
 
@@ -508,7 +508,7 @@ public final class OmiBackend: @unchecked Sendable {
     /// Search memories and conversations at once. Two calls, issued in parallel, because `recall`
     /// genuinely needs both: memories are the durable facts, conversations are the episodes.
     ///
-    /// Local memories from the main Omi app's `omi.db` are always included — even when the API key
+    /// Local memories from the main 小蜗 app's `omi.db` are always included — even when the API key
     /// is not configured — so memories that have not synced yet are still searchable.
     public func recall(query: String, since: Double?, until: Double?, limit: Int) -> OmiRecallResults {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -543,7 +543,7 @@ public final class OmiBackend: @unchecked Sendable {
 
     public func searchMemories(query: String, limit: Int) -> OmiResult<[OmiMemory]> {
         let clamped = clamp(limit, 1, 50)
-        // Local memories from the main Omi app's omi.db — always available when the app has run,
+        // Local memories from the main 小蜗 app's omi.db — always available when the app has run,
         // even without an API key. These include memories that have not synced to the backend yet.
         let local = OmiMemoryStore.shared.searchMemories(query: query, limit: clamped)
         let localMemories = local.map {
@@ -575,7 +575,7 @@ public final class OmiBackend: @unchecked Sendable {
         }
     }
 
-    /// Lists durable Omi memories without the semantic search used by `recall`.
+    /// Lists durable 小蜗 memories without the semantic search used by `recall`.
     public func getMemories(
         limit: Int,
         offset: Int = 0,
@@ -596,7 +596,7 @@ public final class OmiBackend: @unchecked Sendable {
         return get([OmiMemory].self, path: "v1/mcp/memories", query: items, ttl: 30)
     }
 
-    /// Creates a durable Omi memory. The server assigns the category when one is not supplied.
+    /// Creates a durable 小蜗 memory. The server assigns the category when one is not supplied.
     public func createMemory(content: String, category: String? = nil) -> OmiResult<OmiMemory> {
         let trimmed = content.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
@@ -615,7 +615,7 @@ public final class OmiBackend: @unchecked Sendable {
         return result
     }
 
-    /// Changes only the content of an existing durable Omi memory.
+    /// Changes only the content of an existing durable 小蜗 memory.
     public func editMemory(id: String, content: String) -> OmiResult<Bool> {
         guard let path = memoryPath(id), let value = content.nonEmpty else {
             return .unavailable(.malformedResponse("memory id and content must not be empty"))
@@ -630,7 +630,7 @@ public final class OmiBackend: @unchecked Sendable {
         return mapped
     }
 
-    /// Deletes an existing durable Omi memory.
+    /// Deletes an existing durable 小蜗 memory.
     public func deleteMemory(id: String) -> OmiResult<Bool> {
         guard let path = memoryPath(id) else {
             return .unavailable(.malformedResponse("memory id must not be empty"))
@@ -683,7 +683,7 @@ public final class OmiBackend: @unchecked Sendable {
         return map(result) { self.record($0) }
     }
 
-    /// One conversation in full, with Omi's speaker-resolved transcript.
+    /// One conversation in full, with 小蜗's speaker-resolved transcript.
     public func conversation(id: String) -> OmiResult<OmiFullConversation> {
         let trimmed = id.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return .unavailable(.malformedResponse("empty conversation id")) }
@@ -1127,7 +1127,7 @@ private final class ResponseCache: @unchecked Sendable {
     }
 }
 
-/// The span of Omi history this process has actually observed. Free evidence for `status`.
+/// The span of 小蜗 history this process has actually observed. Free evidence for `status`.
 private final class SeenRange: @unchecked Sendable {
     private let lock = NSLock()
     private var oldest: Double?
@@ -1174,7 +1174,7 @@ private final class Box<Value>: @unchecked Sendable {
 
 // MARK: - Dates
 
-/// Omi returns several timestamp shapes (`…Z`, six-digit fractions, no zone at all). Parsing them
+/// 小蜗 returns several timestamp shapes (`…Z`, six-digit fractions, no zone at all). Parsing them
 /// leniently is the difference between a dated timeline and a wall of undated text.
 enum OmiDate {
     static func parse(_ raw: String?) -> Double? {
@@ -1200,7 +1200,7 @@ enum OmiDate {
     }
 
     /// Drops fractional seconds (Firestore emits six digits, which `DateFormatter` will not read)
-    /// and supplies UTC when the string carries no zone, which is how Omi stores naive timestamps.
+    /// and supplies UTC when the string carries no zone, which is how 小蜗 stores naive timestamps.
     private static func normalize(_ value: String) -> String {
         var text = value
         if let dot = text.firstIndex(of: ".") {
@@ -1256,7 +1256,7 @@ private extension URLError.Code {
 
 // MARK: - Decoding helpers
 //
-// One bad field must never fail a whole record: Omi's history spans years of schema changes.
+// One bad field must never fail a whole record: 小蜗's history spans years of schema changes.
 
 private extension KeyedDecodingContainer {
     func optionalString(_ key: K) -> String? {

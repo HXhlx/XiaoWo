@@ -259,14 +259,14 @@ class FixtureHandler(BaseHTTPRequestHandler):
             if version not in ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"):
                 version = "2025-03-26"
             result = {"protocolVersion": version, "capabilities": {"tools": {}},
-                      "serverInfo": {"name": "Omi marketplace QA (read-only fixture)", "version": "1.0"}}
+                      "serverInfo": {"name": "小蜗 marketplace QA (read-only fixture)", "version": "1.0"}}
         elif method == "tools/list":
             result = {"tools": [{"name": "qa_read", "description": "Read a static QA fixture string; no external data",
                                   "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
                                   "annotations": {"readOnlyHint": True, "destructiveHint": False,
                                                   "idempotentHint": True, "openWorldHint": False}}]}
         elif method == "tools/call" and params.get("name") == "qa_read":
-            result = {"content": [{"type": "text", "text": "Omi marketplace QA read-only fixture connected successfully"}],
+            result = {"content": [{"type": "text", "text": "小蜗 marketplace QA read-only fixture connected successfully"}],
                       "isError": False}
         elif method == "ping":
             result = {}

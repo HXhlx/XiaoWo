@@ -101,12 +101,16 @@ export function RewindTab(): React.JSX.Element {
         dot={continuousRec ? 'on' : 'off'}
         title={t('Continuous recording', '持续录音')}
         subtitle={t(
-          'Always-on microphone. Omi turns what you hear into conversations automatically.',
+          'Always-on microphone. 小蜗 turns what you hear into conversations automatically.',
           '麦克风常开，小蜗自动把听到的内容整理成对话。'
         )}
         keywords="continuous recording microphone audio always-on"
         control={
-          <Toggle on={continuousRec} onChange={toggleContinuous} label={t('Continuous recording', '持续录音')} />
+          <Toggle
+            on={continuousRec}
+            onChange={toggleContinuous}
+            label={t('Continuous recording', '持续录音')}
+          />
         }
       />
       <SettingRow
@@ -129,7 +133,11 @@ export function RewindTab(): React.JSX.Element {
                   : 'rounded-md px-2.5 py-1 text-xs text-white/50 hover:text-white/80'
               }
             >
-              {m === 'off' ? t('Off', '关闭') : m === 'dry-run' ? t('Preview', '预览') : t('Delete', '删除')}
+              {m === 'off'
+                ? t('Off', '关闭')
+                : m === 'dry-run'
+                  ? t('Preview', '预览')
+                  : t('Delete', '删除')}
             </button>
           ))}
         </div>
@@ -333,7 +341,7 @@ export function RewindTab(): React.JSX.Element {
         dot={screenSynth?.enabled ? 'on' : 'off'}
         title={t('Screen activity → memories', '屏幕活动 → 记忆')}
         subtitle={t(
-          'Turns recent on-screen text (from Rewind) into memories. On-device redaction first; skips private/incognito windows. Off by default — writes to your Omi account.',
+          'Turns recent on-screen text (from Rewind) into memories. On-device redaction first; skips private/incognito windows. Off by default — writes to your 小蜗 account.',
           '把最近的屏幕文字（来自回溯）提炼成记忆。先在本机脱敏，跳过隐私/无痕窗口。默认关闭 —— 会写入你的账号。'
         )}
         keywords="synthesis screen memories gemini"
@@ -385,7 +393,7 @@ export function RewindTab(): React.JSX.Element {
       <SettingRow
         icon={Lightbulb}
         title={t('Notification presentation', '通知展示方式')}
-        subtitle={t('Choose how Omi displays notifications.', '选择小蜗展示通知的方式。')}
+        subtitle={t('Choose how 小蜗 displays notifications.', '选择小蜗展示通知的方式。')}
         keywords="notifications style privacy"
       >
         {insight && (
@@ -402,7 +410,7 @@ export function RewindTab(): React.JSX.Element {
                 className="rounded-md bg-white/10 px-2 py-1.5 text-white focus:outline-none"
               >
                 <option value="omi" className="bg-neutral-900">
-                  {t('Omi notification', '小蜗内置通知')}
+                  {t('小蜗 notification', '小蜗内置通知')}
                 </option>
                 <option value="native" className="bg-neutral-900">
                   {t('Windows notification', 'Windows 系统通知')}
@@ -412,7 +420,6 @@ export function RewindTab(): React.JSX.Element {
             <button onClick={() => window.omi.insightTest()} className="btn-ghost self-start">
               {t('Send a test notification', '发送测试通知')}
             </button>
-
           </div>
         )}
       </SettingRow>

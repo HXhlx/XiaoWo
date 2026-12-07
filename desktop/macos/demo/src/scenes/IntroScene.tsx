@@ -101,7 +101,7 @@ export const IntroScene: React.FC = () => {
           }}
         />
 
-        {/* Omi Logo */}
+        {/* 小蜗 Logo */}
         <div
           style={{
             transform: `scale(${logoScale}) rotate(${logoRotate}deg)`,
@@ -130,7 +130,7 @@ export const IntroScene: React.FC = () => {
               letterSpacing: -1.5,
             }}
           >
-            Meet Omi
+            Meet 小蜗
           </h1>
         </div>
 

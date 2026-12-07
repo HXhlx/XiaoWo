@@ -242,7 +242,7 @@ struct ActivityStream: View {
 /// **And "unreachable" is itself several different things to the person reading it.** A key the
 /// account rejected is a thing they can fix in one action; being signed out is not a fault at all;
 /// Airgap Mode is a switch they turned on themselves and can turn off. Telling all three "I couldn't
-/// reach your Omi account" is true and useless — it hands someone a dead end where they had a next
+/// reach your 小蜗 account" is true and useless — it hands someone a dead end where they had a next
 /// step. So each names the state and the action, and none of them ever implies the account is empty.
 struct ActivityEmptyCopy: Equatable, Sendable {
     let headline: String
@@ -264,7 +264,7 @@ struct ActivityEmptyCopy: Equatable, Sendable {
     /// What the reader is told about the half this filter is *not* showing.
     private static func stillShowing(under kind: ActivityKind) -> String {
         guard kind.showsLocalCapture else {
-            return "\(kind.title) come from your Omi account, so this list stays empty until it answers."
+            return "\(kind.title) come from your 小蜗 account, so this list stays empty until it answers."
         }
         return localHalfStillShows
     }
@@ -342,11 +342,11 @@ struct ActivityEmptyCopy: Equatable, Sendable {
         switch reason {
         case .airgapped:
             return ActivityEmptyCopy(
-                headline: "Airgap Mode is on, so your Omi account isn't being read.",
+                headline: "Airgap Mode is on, so your 小蜗 account isn't being read.",
                 detail: stillShowing + " Turn Airgap Mode off in Settings to bring them back.")
         case .signedOut:
             return ActivityEmptyCopy(
-                headline: "Sign in to Omi to see your account here.",
+                headline: "Sign in to 小蜗 to see your account here.",
                 detail: stillShowing)
         // The one unreachable reason that repairs itself: nothing is wrong with the key or this Mac,
         // the account is asking us to wait, and `ActivityStore.scheduleAccountReread` is already
@@ -354,20 +354,20 @@ struct ActivityEmptyCopy: Equatable, Sendable {
         // send someone to fix a thing that is not broken.
         case .rateLimited:
             return ActivityEmptyCopy(
-                headline: "Your Omi account is rate-limiting this Mac, so it isn't answering yet.",
+                headline: "Your 小蜗 account is rate-limiting this Mac, so it isn't answering yet.",
                 detail: "Nothing is wrong with your account — I'll ask again shortly. " + stillShowing)
         // One sentence for both, because they are one thing to the reader: this Mac cannot open an
         // account that is there. Which of the two it was — a key the account refused, or one that
         // was never minted — changes nothing they can do about it.
         case .keyRejected, .keyUnavailable:
             return ActivityEmptyCopy(
-                headline: "Omi couldn't authenticate this Mac, so your account can't be read.",
+                headline: "小蜗 couldn't authenticate this Mac, so your account can't be read.",
                 detail:
-                    "This is not an empty account. Sign out and back in to Omi from the menu bar to "
+                    "This is not an empty account. Sign out and back in to 小蜗 from the menu bar to "
                     + "reconnect it. " + stillShowing)
         case .noAnswer, .none:
             return ActivityEmptyCopy(
-                headline: "I couldn't reach your Omi account.", detail: stillShowing)
+                headline: "I couldn't reach your 小蜗 account.", detail: stillShowing)
         }
     }
 
@@ -375,8 +375,8 @@ struct ActivityEmptyCopy: Equatable, Sendable {
         switch kind {
         case .all: return "Conversations, memories, tasks and screen moments appear here as they happen."
         case .conversations: return "Conversations appear here once this Mac has heard one."
-        case .memories: return "Memories appear here as Omi learns something worth keeping."
-        case .tasks: return "Tasks appear here as Omi hears you commit to something."
+        case .memories: return "Memories appear here as 小蜗 learns something worth keeping."
+        case .tasks: return "Tasks appear here as 小蜗 hears you commit to something."
         case .rewind: return "Screen moments appear here while screen capture is on."
         }
     }

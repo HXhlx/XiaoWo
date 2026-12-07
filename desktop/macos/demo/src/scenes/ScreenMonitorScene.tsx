@@ -206,7 +206,7 @@ export const ScreenMonitorScene: React.FC = () => {
             }}
           >
             <div style={{ width: 5, height: 5, borderRadius: "50%", background: "#22c55e", boxShadow: "0 0 4px rgba(34, 197, 94, 0.8)" }} />
-            <span style={{ color: "white", fontSize: 8, fontWeight: 600 }}>Omi is watching</span>
+            <span style={{ color: "white", fontSize: 8, fontWeight: 600 }}>小蜗 is watching</span>
           </div>
         </div>
 
@@ -223,7 +223,7 @@ export const ScreenMonitorScene: React.FC = () => {
         >
           <h2 style={{ color: "white", fontSize: 20, fontWeight: 700, margin: 0 }}>Sees your screen</h2>
           <p style={{ color: "#a1a1aa", fontSize: 11, lineHeight: 1.6, margin: 0 }}>
-            Omi monitors your screen to understand what you're working on — docs, code, emails, meetings.
+            小蜗 monitors your screen to understand what you're working on — docs, code, emails, meetings.
           </p>
 
           <div

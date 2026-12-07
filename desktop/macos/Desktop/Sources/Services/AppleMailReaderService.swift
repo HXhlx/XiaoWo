@@ -40,7 +40,7 @@ enum AppleMailReaderError: LocalizedError {
         "The Apple Mail index was not found. Mail.app may never have been set up on this Mac."
     case .authorizationDenied:
       return
-        "Omi needs Full Disk Access to read Apple Mail. Grant it in System Settings > Privacy & Security > Full Disk Access, then quit and reopen Omi."
+        "小蜗 needs Full Disk Access to read Apple Mail. Grant it in System Settings > Privacy & Security > Full Disk Access, then quit and reopen 小蜗."
     case .schemaUnavailable(_, let detail):
       return "The Apple Mail index format was not recognized: \(detail)"
     case .storeReadFailed(_, let reason):

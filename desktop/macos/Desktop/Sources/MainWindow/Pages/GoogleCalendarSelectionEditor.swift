@@ -18,7 +18,7 @@ struct GoogleCalendarSelectionEditor: View {
     VStack(alignment: .leading, spacing: OmiSpacing.md) {
       if busy { ProgressView().controlSize(.small) }
       if needsConnection || failed {
-        Text("Connect Google Calendar to choose which calendars Omi reads.")
+        Text("Connect Google Calendar to choose which calendars 小蜗 reads.")
           .scaledFont(size: OmiType.body).foregroundColor(Ink.secondary)
         Button("Connect Google Calendar") { Task { await connect() } }
           .buttonStyle(OmiButtonStyle(.primary, size: .compact)).disabled(busy)

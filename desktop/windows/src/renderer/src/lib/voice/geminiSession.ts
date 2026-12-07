@@ -138,7 +138,7 @@ export async function startGeminiSession(args: {
       config: {
         responseModalities: [Modality.AUDIO],
         systemInstruction: args.instructions,
-        // Omi's spoken words as SOURCE text for the injected record.
+        // 小蜗's spoken words as SOURCE text for the injected record.
         outputAudioTranscription: {}
       },
       callbacks: {

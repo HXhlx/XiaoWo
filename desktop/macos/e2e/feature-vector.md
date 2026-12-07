@@ -1,4 +1,4 @@
-# Omi Desktop App Feature Vector for Flow-Walker
+# 小蜗 Desktop App Feature Vector for Flow-Walker
 ## Updated 2026-07-09
 
 ### Purpose
@@ -48,7 +48,7 @@ Prioritized feature map to guide desktop E2E coverage. Uses the same two-dimensi
 | 9 | Memory search | memory (4) | 12 | 3 | 2 | ✅ flow: `memory-depth.yaml` + `memories.yaml` |
 | 10 | Tasks — list, refresh | retrieval-action (3) | 9 | 3 | 2 | ✅ flow: `tasks-crud.yaml` + `tasks.yaml` |
 | 11 | Quick Note (dashboard) | intelligence (3) | 9 | 2 | 2 | ✅ flow: `quick-note.yaml` |
-| 12 | Floating bar / Ask Omi | intelligence (3) | 9 | 2 | 2 | ✅ flow: `floating-bar-functional.yaml` |
+| 12 | Floating bar / Ask 小蜗 | intelligence (3) | 9 | 2 | 2 | ✅ flow: `floating-bar-functional.yaml` |
 
 ### SECONDARY SURFACES (priority 6-12) — first-class rows
 

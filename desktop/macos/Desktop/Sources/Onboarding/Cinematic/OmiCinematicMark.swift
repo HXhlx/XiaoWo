@@ -1,9 +1,9 @@
 import OmiTheme
 import SwiftUI
 
-//  The Omi mark, the wordmark, and the one object they become — beats 2, 3 and 4.
+//  The 小蜗 mark, the wordmark, and the one object they become — beats 2, 3 and 4.
 //
-//  The geometry is the eight-dot Omi logo, authored on a 260-unit canvas: four dots on the axes at
+//  The geometry is the eight-dot 小蜗 logo, authored on a 260-unit canvas: four dots on the axes at
 //  radius 86.71 and four on the diagonals at 91.92, so the mark reads as a ring rather than as a
 //  square. `angle(i) = i·π/4` clockwise from due north, and `direction(θ) = (sin θ, −cos θ)`, which
 //  lands correctly in SwiftUI's y-down space.
@@ -53,7 +53,7 @@ enum OmiCinematicPalette {
 
 // MARK: - Geometry
 
-/// The eight-dot Omi mark's geometry and its comet pulse.
+/// The eight-dot 小蜗 mark's geometry and its comet pulse.
 enum OmiCinematicMark {
   /// The canvas the geometry was authored on; every value below is in this space and scales.
   static let canvas: CGFloat = 260
@@ -102,7 +102,7 @@ enum OmiCinematicMark {
 
 // MARK: - The mark
 
-/// The Omi mark, arriving one dot at a time and then pulsing.
+/// The 小蜗 mark, arriving one dot at a time and then pulsing.
 ///
 /// Drawn as eight `Circle` views rather than into a `Canvas`, and that is load-bearing: the arrival
 /// is an animated `Double` on the director, and SwiftUI can only interpolate it through animatable

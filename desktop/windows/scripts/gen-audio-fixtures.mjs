@@ -26,13 +26,13 @@ const SAMPLE_RATE = 16000
 const VOICED_RMS_THRESHOLD = 300
 const VOICED_FRAME_SAMPLES = 320 // 20ms @ 16kHz
 
-// Each clip opens with "Omi test fixture" (test-data hygiene) so that if a fixture
+// Each clip opens with "小蜗 test fixture" (test-data hygiene) so that if a fixture
 // is ever transcribed into a real account it is unmistakably identifiable as test
 // data. The live PTT E2E only asserts the "hello"/"world" tokens, which remain.
 const SPEECH_TEXTS = {
-  'speech-hello': 'Omi test fixture. Hello world. Testing one two three.',
+  'speech-hello': '小蜗 test fixture. Hello world. Testing one two three.',
   'speech-long':
-    'Omi test fixture. ' +
+    '小蜗 test fixture. ' +
     Array(12)
       .fill(
         'The quick brown fox jumps over the lazy dog while the transcription service listens carefully to every word.'
@@ -97,7 +97,12 @@ function wavToPcm(wavPath) {
     off = body + size + (size % 2) // chunks are word-aligned
   }
   if (!fmt || !data) throw new Error(`${wavPath}: missing fmt/data chunk`)
-  if (fmt.format !== 1 || fmt.channels !== 1 || fmt.sampleRate !== SAMPLE_RATE || fmt.bitsPerSample !== 16) {
+  if (
+    fmt.format !== 1 ||
+    fmt.channels !== 1 ||
+    fmt.sampleRate !== SAMPLE_RATE ||
+    fmt.bitsPerSample !== 16
+  ) {
     throw new Error(`${wavPath}: expected PCM 16kHz/mono/16-bit, got ${JSON.stringify(fmt)}`)
   }
   return data
@@ -206,7 +211,9 @@ function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2))
   log(`done → ${OUT_DIR}`)
   for (const [file, s] of Object.entries(manifest)) {
-    log(`  ${file.padEnd(24)} ${String(s.ms).padStart(6)}ms  rms=${String(s.rms).padStart(5)}  voiced=${s.voicedMs}ms`)
+    log(
+      `  ${file.padEnd(24)} ${String(s.ms).padStart(6)}ms  rms=${String(s.rms).padStart(5)}  voiced=${s.voicedMs}ms`
+    )
   }
 }
 

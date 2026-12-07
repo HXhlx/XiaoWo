@@ -18,7 +18,7 @@ enum NotificationSpeech {
   ///
   /// Only proactive notifications speak (`isProactive` = the caller's `respectFrequency`
   /// marker): functional notices — the onboarding test banner, screen-recording repair
-  /// prompts, support replies — are system chrome, not omi talking to you, and reading
+  /// prompts, support replies — are system chrome, not 小蜗 talking to you, and reading
   /// them aloud would be exactly the wrong voice for the feature.
   ///
   /// Only the message is spoken: the title is banner chrome ("Suggestion", "Insight")

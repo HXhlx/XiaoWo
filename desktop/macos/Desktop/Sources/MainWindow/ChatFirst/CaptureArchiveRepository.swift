@@ -1,6 +1,6 @@
 import Foundation
 
-/// Adapts an Omi-capture deep link to the canonical Conversations detail.
+/// Adapts a 小蜗-capture deep link to the canonical Conversations detail.
 /// The capture repository resolves provenance; this policy keeps focus
 /// acknowledgement tied to the exact record and playback preparation.
 enum CaptureConversationFocusRoutingPolicy {
@@ -122,7 +122,7 @@ struct LiveCaptureArchiveLocalDataSource: CaptureArchiveLocalDataSource {
   }
 }
 
-/// Read-only cache/network owner for the universal Omi capture archive. It
+/// Read-only cache/network owner for the universal 小蜗 capture archive. It
 /// has no mutation or mixed-source fallback path by design.
 @MainActor
 final class CaptureArchiveRepository: ObservableObject {
@@ -213,7 +213,7 @@ final class CaptureArchiveRepository: ObservableObject {
     } catch {
       guard token == activeListLoadToken else { return }
       // Do not retry without the source predicate. The user must choose Refresh.
-      errorMessage = "Omi-device captures are unavailable. Refresh to try again."
+      errorMessage = "小蜗-device captures are unavailable. Refresh to try again."
     }
   }
 
@@ -270,7 +270,7 @@ final class CaptureArchiveRepository: ObservableObject {
       return detail
     } catch {
       guard token == activeDetailLoadToken else { return nil }
-      errorMessage = "This Omi-device capture is unavailable. Refresh to try again."
+      errorMessage = "This 小蜗-device capture is unavailable. Refresh to try again."
       return nil
     }
   }
@@ -297,7 +297,7 @@ final class CaptureArchiveRepository: ObservableObject {
       guard token == activeListLoadToken else { return }
       // Cache rows may remain visible, but the state is never silently healthy:
       // archive data is unavailable rather than silently replaced with a mixed list.
-      errorMessage = "Omi-device captures are unavailable. Refresh to try again."
+      errorMessage = "小蜗-device captures are unavailable. Refresh to try again."
     }
   }
 

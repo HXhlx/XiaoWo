@@ -1,7 +1,7 @@
 import Foundation
 
 enum AgentFailureTranscriptFormatter {
-  // Provider-neutral fallback: the default background agent is Omi-native, so a
+  // Provider-neutral fallback: the default background agent is 小蜗-native, so a
   // generic start failure must not blame OpenClaw (or any external provider) —
   // the user may never have installed or intended to use one. Genuine
   // missing-adapter errors still map to provider-specific setup copy below.
@@ -122,7 +122,7 @@ enum AgentFailureTranscriptFormatter {
       return
         "This thread uses Claude. Claude reported a billing issue. Check its billing settings or reconnect your account."
     case "pi-mono", "piMono":
-      return "Omi AI declined this request for billing reasons. Check AI & Automation settings or contact Omi Support."
+      return "小蜗 AI declined this request for billing reasons. Check AI & Automation settings or contact 小蜗 Support."
     default:
       return
         "The AI provider declined this request for billing reasons. Check the provider account used by this thread."

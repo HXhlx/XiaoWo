@@ -325,8 +325,8 @@ describe("external realtime surface authority", () => {
   it("reroutes permission-like spawn proposals to native tools and rejects external targets", () => {
     expect(routeExternalSurfaceTool({
       toolName: "spawn_agent",
-      toolInput: { objective: "Check whether Omi has screen recording permission" },
-      originatingPrompt: "Can you check Omi's screen recording permission?",
+      toolInput: { objective: "Check whether 小蜗 has screen recording permission" },
+      originatingPrompt: "Can you check 小蜗's screen recording permission?",
     })).toEqual({
       action: "execute",
       toolName: "check_permission_status",
@@ -352,7 +352,7 @@ describe("external realtime surface authority", () => {
     expect(routeExternalSurfaceTool({
       toolName: "request_permission",
       toolInput: { type: "microphone" },
-      originatingPrompt: "Please grant Omi microphone permission",
+      originatingPrompt: "Please grant 小蜗 microphone permission",
     })).toMatchObject({
       action: "execute",
       toolName: "request_permission",
@@ -367,25 +367,25 @@ describe("external realtime surface authority", () => {
       toolName: "request_permission",
       toolInput: { type: "microphone" },
       originatingPrompt: "Yes, go ahead",
-      precedingAssistantText: "Would you like me to request Omi's microphone permission?",
+      precedingAssistantText: "Would you like me to request 小蜗's microphone permission?",
     })).toMatchObject({ action: "execute", toolName: "request_permission" });
     expect(routeExternalSurfaceTool({
       toolName: "request_permission",
       toolInput: { type: "screen_recording" },
       originatingPrompt: "Request it",
-      precedingAssistantText: "I cannot see your screen because Omi needs Screen Recording permission. I can request that permission now.",
+      precedingAssistantText: "I cannot see your screen because 小蜗 needs Screen Recording permission. I can request that permission now.",
     })).toMatchObject({ action: "execute", toolName: "request_permission", toolInput: { type: "screen_recording" } });
     expect(routeExternalSurfaceTool({
       toolName: "request_permission",
       toolInput: { type: "screen_recording" },
       originatingPrompt: "Request permissions",
-      precedingAssistantText: "Omi needs microphone and Screen Recording permissions before continuing.",
+      precedingAssistantText: "小蜗 needs microphone and Screen Recording permissions before continuing.",
     })).toMatchObject({ action: "reject", code: "permission_request_not_authorized" });
     expect(routeExternalSurfaceTool({
       toolName: "request_permission",
       toolInput: { type: "microphone" },
       originatingPrompt: "Request it",
-      precedingAssistantText: "Omi needs Screen Recording permission before I can see your screen.",
+      precedingAssistantText: "小蜗 needs Screen Recording permission before I can see your screen.",
     })).toMatchObject({ action: "reject", code: "permission_request_not_authorized" });
     expect(routeExternalSurfaceTool({
       toolName: "request_permission",
@@ -405,7 +405,7 @@ describe("external realtime surface authority", () => {
     })).toMatchObject({ action: "reject", code: "permission_target_rejected" });
   });
 
-  it("canonicalizes screen-share vocabulary to Omi's Screen Recording permission", () => {
+  it("canonicalizes screen-share vocabulary to 小蜗's Screen Recording permission", () => {
     for (const [phrase, inputType] of [
       ["screen share", "screen_share"],
       ["screen sharing", "screen_sharing"],
@@ -414,7 +414,7 @@ describe("external realtime surface authority", () => {
       expect(routeExternalSurfaceTool({
         toolName: "request_permission",
         toolInput: { type: inputType },
-        originatingPrompt: `Please request Omi's ${phrase} permission`,
+        originatingPrompt: `Please request 小蜗's ${phrase} permission`,
       })).toEqual({
         action: "execute",
         toolName: "request_permission",
@@ -425,7 +425,7 @@ describe("external realtime surface authority", () => {
 
     expect(routeExternalSurfaceTool({
       toolName: "spawn_agent",
-      toolInput: { objective: "Request Omi's screen-sharing permission" },
+      toolInput: { objective: "Request 小蜗's screen-sharing permission" },
       originatingPrompt: "Can you request screen share permissions?",
     })).toEqual({
       action: "execute",
@@ -471,7 +471,7 @@ describe("external realtime surface authority", () => {
     for (const prompt of memorySaveIntentCorpus.authorized) {
       expect(hasExplicitMemorySaveIntent(prompt), prompt).toBe(true);
       const groundedContent = prompt.toLowerCase().includes("proactivity")
-        ? "David is currently testing proactivity in Omi"
+        ? "David is currently testing proactivity in 小蜗"
         : "I prefer tea.";
       expect(routeExternalSurfaceTool({
         toolName: "create_memory",
@@ -527,8 +527,8 @@ describe("external realtime surface authority", () => {
     })).toMatchObject({ action: "execute", toolName: "create_memory" });
     expect(routeExternalSurfaceTool({
       toolName: "create_memory",
-      toolInput: { content: "David is currently testing proactivity in Omi" },
-      originatingPrompt: "Please remember that I am currently testing proactivity in Omi",
+      toolInput: { content: "David is currently testing proactivity in 小蜗" },
+      originatingPrompt: "Please remember that I am currently testing proactivity in 小蜗",
     })).toMatchObject({ action: "execute", toolName: "create_memory" });
     expect(routeExternalSurfaceTool({
       toolName: "create_memory",
@@ -549,7 +549,7 @@ describe("external realtime surface authority", () => {
     })).toMatchObject({ action: "reject", code: "memory_content_not_in_user_request" });
   });
 
-  it("defaults external spawns to Omi unless the current user selects one provider", () => {
+  it("defaults external spawns to 小蜗 unless the current user selects one provider", () => {
     expect(routeExternalSurfaceTool({
       toolName: "spawn_agent",
       toolInput: { objective: "Sleep for five seconds", provider: "hermes" },
@@ -588,7 +588,7 @@ describe("external realtime surface authority", () => {
     const permissionFixture = createFixture();
     const permissionRun = permissionFixture.kernel.beginExternalSurfaceRun({
       ...beginInput(permissionFixture.sessionId),
-      prompt: "Can you check Omi's screen recording permission?",
+      prompt: "Can you check 小蜗's screen recording permission?",
     });
     expect(permissionFixture.kernel.routeExternalSurfaceToolInvocation({
       ownerId: "owner",
@@ -598,7 +598,7 @@ describe("external realtime surface authority", () => {
       invocationId: "permission-route",
       toolName: "spawn_agent",
       toolInput: {
-        objective: "Check whether Omi has screen recording permission",
+        objective: "Check whether 小蜗 has screen recording permission",
       },
     })).toMatchObject({
       toolName: "check_permission_status",
@@ -649,7 +649,7 @@ describe("external realtime surface authority", () => {
     });
     const proposal = {
       toolName: "spawn_agent",
-      toolInput: { objective: "Request Omi's screen-sharing permission" },
+      toolInput: { objective: "Request 小蜗's screen-sharing permission" },
     };
     const typedRoute = typed.kernel.routeRelayedRunToolProposal({
       capabilityRef: typedAttempt.toolCapabilityRef,
@@ -1498,7 +1498,7 @@ describe("external realtime surface authority", () => {
       ok: false,
       error: {
         code: "control_tool_failed",
-        message: "Managed Omi agents can only use Omi cloud routing.",
+        message: "Managed 小蜗 agents can only use 小蜗 cloud routing.",
       },
     });
     store.close();

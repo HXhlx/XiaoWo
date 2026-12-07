@@ -68,7 +68,7 @@ click clears it.
   as any named bundle does. Developer sources dump from a JSON file under
   Application Support (`developer-secrets/<bundle-id>.json`), so cloning works
   from a Background agent shell (launchd `Background` session, ssh) as well as
-  a GUI shell. Rebuilds never prompt for Keychain access. Sign in once to Omi
+  a GUI shell. Rebuilds never prompt for Keychain access. Sign in once to 小蜗
   Dev; later slots clone that file-backed session. Tests then run as the
   developer's account against the dev backend, so their writes are real.
 - **isolated** — the slot keeps its own session. Sign in **once** inside the

@@ -1,4 +1,4 @@
-// Orb choreography — ALL motion math for the Omi orb, as pure functions of an
+// Orb choreography — ALL motion math for the 小蜗 orb, as pure functions of an
 // injected time. Nothing here reads a clock, touches the DOM, or knows about
 // WebGL: `computeOrbFrame(t, …)` returns the full pose for that instant, so
 // every frame is deterministic and scrubbable (the harness drives `t` directly;
@@ -68,7 +68,7 @@ export type OrbParams = {
   /** Orbit speed multiplier at the busiest state (thinking). Idle is always 1×;
    *  busy states target a fraction of the way to this, and the animator eases
    *  the live multiplier toward the target so the ring visibly spins up while
-   *  Omi is working and slows as it settles. Kept lower on compact mounts so a
+   *  小蜗 is working and slows as it settles. Kept lower on compact mounts so a
    *  22–26px orb never reads as frantic. */
   spinBusyMult: number
 }
@@ -405,7 +405,9 @@ export function unrollProgressFor(audioMix: number): number {
  *  `waveResponse`; callers may still pass an explicit `waveResponse` to override
  *  it (the isolation checks pin it to 0). */
 export function barResponseFor(audioMix: number): number {
-  return easeInOut((Math.min(1, Math.max(0, audioMix)) - AUDIO_STAGE_SPLIT) / (1 - AUDIO_STAGE_SPLIT))
+  return easeInOut(
+    (Math.min(1, Math.max(0, audioMix)) - AUDIO_STAGE_SPLIT) / (1 - AUDIO_STAGE_SPLIT)
+  )
 }
 
 /** Per-dot stagger for the unroll (0 = all dots straighten together, 1 = fully

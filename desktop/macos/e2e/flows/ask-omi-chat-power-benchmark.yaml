@@ -1,7 +1,7 @@
 version: 1
 name: ask-omi-chat-power-benchmark
 tier: 3
-description: Cursor-free CPU/RSS sampling while the floating Ask Omi chat is open and idle.
+description: Cursor-free CPU/RSS sampling while the floating Ask 小蜗 chat is open and idle.
 app: non-prod
 preconditions:
   - automation_bridge_ready
@@ -9,7 +9,7 @@ preconditions:
 
 steps:
   - id: S1
-    name: Open Ask Omi
+    name: Open Ask 小蜗
     bridge.action:
       name: open_ask_omi
       reset: true
@@ -26,7 +26,7 @@ steps:
       interval_ms: 250
 
   - id: S3
-    name: Assert Ask Omi Stayed Open
+    name: Assert Ask 小蜗 Stayed Open
     state.expect:
       state.askOmiOpen: true
 

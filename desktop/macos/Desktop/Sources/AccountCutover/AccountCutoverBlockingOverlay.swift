@@ -24,7 +24,7 @@ struct AccountCutoverBlockingOverlay: View {
         maximumBuildNumber: nil,
         latestBuildNumber: nil,
         title: "Update Required",
-        message: "Install the latest Omi desktop app to continue after account migration.",
+        message: "Install the latest 小蜗 desktop app to continue after account migration.",
         ctaText: "Download latest",
         downloadURL: DesktopUpdatePolicyResponse.stableManualDownloadURL.absoluteString,
         canDismiss: false

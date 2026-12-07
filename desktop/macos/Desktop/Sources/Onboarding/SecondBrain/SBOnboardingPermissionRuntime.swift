@@ -8,7 +8,7 @@ import Foundation
 /// unable to act on, however real it is in System Settings.
 ///
 /// macOS evaluates the Screen Recording grant once per window-server
-/// connection — at launch. A grant that lands while Omi is running is on in
+/// connection — at launch. A grant that lands while 小蜗 is running is on in
 /// System Settings and dead here: capture cannot produce a frame until the app
 /// relaunches. Marking the row "on" from the preflight and advancing (what this
 /// flow used to do) walks the user straight into the live screen demo, which
@@ -257,7 +257,7 @@ extension SBOnboardingModel {
   /// Re-probe the permission the visible step gates on. Wired to
   /// `NSApplication.didBecomeActiveNotification`.
   ///
-  /// Granting in System Settings means leaving Omi and coming back, so that
+  /// Granting in System Settings means leaving 小蜗 and coming back, so that
   /// return is the signal a grant may have landed. The 20s poll is only a
   /// backstop for a grant made without ever switching apps — Full Disk Access
   /// and Accessibility (open Settings → authenticate → toggle) routinely

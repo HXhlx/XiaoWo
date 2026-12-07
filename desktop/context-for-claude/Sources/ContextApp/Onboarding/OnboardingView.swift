@@ -14,7 +14,7 @@ import SwiftUI
 ///
 /// The order changed deliberately. Registering the Claude connector used to come first, on the
 /// reasoning that the first product action should be the one that makes Claude useful. That is a good
-/// argument for a different app: everything this one records lands in an Omi account, and the
+/// argument for a different app: everything this one records lands in a 小蜗 account, and the
 /// permissions are what start the recording, so the account has to be known *before* macOS is asked
 /// for a microphone. The connector is local configuration and can be done at any point; consent
 /// cannot. `docs/first-run-experience.md` (Phase 4) is the spec this follows.
@@ -492,13 +492,13 @@ struct OnboardingView: View {
     private static let valueClaims: [(glyph: String, copy: String)] = [
         ("rectangle.on.rectangle", "I watch your screen — the frames, and the text in your windows."),
         ("waveform", "I listen — your microphone, and the audio of your calls."),
-        ("lock", "It lands in your Omi account, and you and Claude both read it back from there."),
+        ("lock", "It lands in your 小蜗 account, and you and Claude both read it back from there."),
     ]
 
     // MARK: - 3. Sign in — before anything is recorded, not after
 
     /// The one screen with a real choice on it. It exists because everything Context for Claude hears
-    /// lands in an Omi account, and starting to record before knowing which account that is would be
+    /// lands in a 小蜗 account, and starting to record before knowing which account that is would be
     /// wrong. The OAuth round trip is untouched from the version that shipped; only the card around
     /// it changed.
     private var signIn: some View {
@@ -506,7 +506,7 @@ struct OnboardingView: View {
             says(
                 [("Which account is this?", .plain)],
                 style: .stepHeadline,
-                aside: "It all lands in your Omi account.")
+                aside: "It all lands in your 小蜗 account.")
 
             if isWaitingForBrowser {
                 VStack(spacing: 12) {
@@ -665,7 +665,7 @@ struct OnboardingView: View {
             if auth.isSignedIn {
                 return HostArchitecture.usesLocalSTT
                     ? "Now the permissions."
-                    : "Now the permissions — transcripts use your Omi account."
+                    : "Now the permissions — transcripts use your 小蜗 account."
             }
             return "First…"
         }

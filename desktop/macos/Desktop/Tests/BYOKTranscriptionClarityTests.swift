@@ -10,7 +10,7 @@ final class BYOKTranscriptionClarityTests: XCTestCase {
     XCTAssertTrue(response.subscription.features.contains("byok"))
     XCTAssertEqual(
       TranscriptionAllowancePresentation.statusText(response.transcriptionAllowance),
-      "Transcription: Omi-managed allowance")
+      "Transcription: 小蜗-managed allowance")
   }
 
   func testLLMAndDeepgramBYOKShowsProviderScopedTranscription() throws {
@@ -29,7 +29,7 @@ final class BYOKTranscriptionClarityTests: XCTestCase {
       allowance: #"{"mode":"on_device","remaining_seconds":0,"reason":"plan_allowance_exhausted"}"#)
     XCTAssertEqual(
       TranscriptionAllowancePresentation.statusText(exhausted.transcriptionAllowance),
-      "Transcription: Omi-managed allowance exhausted")
+      "Transcription: 小蜗-managed allowance exhausted")
 
     let olderBackend = try subscription(allowance: nil)
     XCTAssertNil(olderBackend.transcriptionAllowance)
