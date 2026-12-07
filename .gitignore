@@ -358,3 +358,7 @@ build_stdout.txt
 *.aar
 *.dylib
 *.dll
+
+# Syncthing folder metadata (cross-machine mirror; never tracked)
+.stfolder/
+.stignore

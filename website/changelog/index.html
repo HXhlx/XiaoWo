@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新日志 · 小蜗</title>
+  <meta name="description" content="小蜗每次发布的新功能、改进和修复。你的反馈改了什么，都记在这里。">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30">小蜗</a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="../">主页</a></li>
+        <li><a href="../docs/">使用说明</a></li>
+        <li><a href="../community/">社区</a></li>
+        <li><a href="./" aria-current="page">更新日志</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" data-action="size" type="button" aria-label="字号 标准，点按切换">A<span aria-hidden="true">+</span></button>
+      <button class="icon-btn" data-action="theme" type="button">跟随系统</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap" style="padding:4rem 1.5rem 5rem">
+  <p class="eyebrow">更新日志</p>
+  <h1>小蜗变了什么</h1>
+  <p class="lead">每次更新，加了什么、改好了什么，都写在这里。你说的问题改好了，会写上“感谢你”。</p>
+  <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="../community/#users">说说哪里不好</a></p>
+
+  <!-- 新版本写在最上面。格式：
+       <article class="release" id="v版本号">
+         <header><h2>v版本号</h2><time datetime="YYYY-MM-DD">YYYY-MM-DD</time></header>
+         <h3><span class="tag tag-new">新增</span></h3><ul><li>…</li></ul>
+         <h3><span class="tag tag-ok">改进</span></h3><ul><li>…（感谢 <a href="#">@某某</a> 反馈）</li></ul>
+         <h3><span class="tag tag-fix">修复</span></h3><ul><li>…</li></ul>
+       </article> -->
+
+  <div class="releases">
+    <article class="release" id="v0.1.0">
+      <header>
+        <h2>v0.1.0 <span class="tag tag-wip">预览版</span></h2>
+        <time datetime="2026-12">即将发布</time>
+      </header>
+      <h3><span class="tag tag-new">新增</span></h3>
+      <ul>
+        <li>一部安卓手机就能用，不用注册。</li>
+        <li>帮你记下聊天，聊完问它：刚才说了什么、我要做什么。</li>
+        <li>可以选“本地”，不联网也能用。</li>
+        <li>第一次打开，有三步设置。</li>
+        <li>说“小蜗助手”，就能叫醒它。</li>
+        <li>能配合人工耳蜗的颈环用。</li>
+      </ul>
+      <h3><span class="tag">还没做好</span></h3>
+      <ul>
+        <li>不能一边说一边出字幕。</li>
+        <li>回答要等一会儿。</li>
+        <li>“没听清，再放一遍”还在做。</li>
+        <li>苹果手机暂时不能用。</li>
+      </ul>
+    </article>
+  </div>
+
+  <p class="muted" style="margin-top:3rem">开发者想看改动细节，见 <a href="https://github.com/HXhlx/XiaoWo/releases">GitHub Releases</a>。</p>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="26" height="26">小蜗</a>
+      <p>全民参与，全民共有。<br>免费开放，大家都能用、都能改。</p>
+    </div>
+    <div><h5>使用</h5><ul><li><a href="../docs/#quickstart">怎么装</a></li><li><a href="../docs/#faq">常见问题</a></li><li><a href="./">更新日志</a></li></ul></div>
+    <div><h5>社区</h5><ul><li><a href="../community/#users">用户社区</a></li><li><a href="../community/#help">找人帮忙</a></li><li><a href="../community/#support">支持小蜗</a></li></ul></div>
+    <div><h5>开发者</h5><ul><li><a href="../developers/">开发者文档</a></li><li><a href="../community/#dev">开发者社区</a></li><li><a href="https://github.com/HXhlx/XiaoWo">源代码</a></li></ul></div>
+  </div>
+  <div class="wrap beian"><!-- beian --></div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
