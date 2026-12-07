@@ -80,7 +80,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "list_agent_sessions",
-    "description": "List canonical Omi-managed agents and subagents, including their sessions/runs, across chat, PTT/realtime, task chat, floating-bar pills, and migrated surfaces. For a prior child agent's final answer, omit status filters: session archive state is not run completion. List recent sessions, then answer from latestRun.finalText or inspect the returned run with get_agent_run. Keep internal ids out of the user-visible response.",
+    "description": "List canonical 小蜗-managed agents and subagents, including their sessions/runs, across chat, PTT/realtime, task chat, floating-bar pills, and migrated surfaces. For a prior child agent's final answer, omit status filters: session archive state is not run completion. List recent sessions, then answer from latestRun.finalText or inspect the returned run with get_agent_run. Keep internal ids out of the user-visible response.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -108,7 +108,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "get_agent_run",
-    "description": "Inspect one canonical Omi-managed agent run. Prefer an agentRef or runId from list_agent_sessions. For a completed child, answer from run.finalText and do not expose the internal id.",
+    "description": "Inspect one canonical 小蜗-managed agent run. Prefer an agentRef or runId from list_agent_sessions. For a completed child, answer from run.finalText and do not expose the internal id.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -118,7 +118,7 @@ enum GeneratedRealtimeTools {
         },
         "runId": {
           "type": "string",
-          "description": "Canonical Omi run id."
+          "description": "Canonical 小蜗 run id."
         },
         "includeEvents": {
           "type": "boolean",
@@ -135,7 +135,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "cancel_agent_run",
-    "description": "Request cancellation for one canonical Omi-managed agent run. Use when the user asks to stop or kill a running canonical agent/subagent.",
+    "description": "Request cancellation for one canonical 小蜗-managed agent run. Use when the user asks to stop or kill a running canonical agent/subagent.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -145,7 +145,7 @@ enum GeneratedRealtimeTools {
         },
         "runId": {
           "type": "string",
-          "description": "Canonical Omi run id to cancel."
+          "description": "Canonical 小蜗 run id to cancel."
         }
       },
       "required": []
@@ -154,7 +154,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "inspect_agent_artifacts",
-    "description": "Inspect metadata and references for canonical Omi-managed agent artifacts. Does not read arbitrary artifact contents.",
+    "description": "Inspect metadata and references for canonical 小蜗-managed agent artifacts. Does not read arbitrary artifact contents.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -168,19 +168,19 @@ enum GeneratedRealtimeTools {
         },
         "artifactId": {
           "type": "string",
-          "description": "Canonical Omi artifact id."
+          "description": "Canonical 小蜗 artifact id."
         },
         "sessionId": {
           "type": "string",
-          "description": "Canonical Omi session id."
+          "description": "Canonical 小蜗 session id."
         },
         "runId": {
           "type": "string",
-          "description": "Canonical Omi run id."
+          "description": "Canonical 小蜗 run id."
         },
         "attemptId": {
           "type": "string",
-          "description": "Canonical Omi attempt id."
+          "description": "Canonical 小蜗 attempt id."
         },
         "role": {
           "type": "string",
@@ -205,7 +205,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "read_tool_output",
-    "description": "Read a bounded excerpt from an Omi tool-output artifact referenced by a prior toolResultEnvelope. Never request an arbitrary file path.",
+    "description": "Read a bounded excerpt from a 小蜗 tool-output artifact referenced by a prior toolResultEnvelope. Never request an arbitrary file path.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -226,7 +226,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "search_tool_output",
-    "description": "Search a saved Omi tool-output artifact for matching lines without returning the complete artifact.",
+    "description": "Search a saved 小蜗 tool-output artifact for matching lines without returning the complete artifact.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -252,7 +252,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "update_agent_artifact_lifecycle",
-    "description": "Update metadata-only lifecycle state for one canonical Omi-managed agent artifact. Does not open, delete, retain, or read files.",
+    "description": "Update metadata-only lifecycle state for one canonical 小蜗-managed agent artifact. Does not open, delete, retain, or read files.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -262,7 +262,7 @@ enum GeneratedRealtimeTools {
         },
         "artifactId": {
           "type": "string",
-          "description": "Canonical Omi artifact id."
+          "description": "Canonical 小蜗 artifact id."
         },
         "state": {
           "type": "string",
@@ -275,15 +275,15 @@ enum GeneratedRealtimeTools {
         },
         "sessionId": {
           "type": "string",
-          "description": "Optional canonical Omi session id scope guard."
+          "description": "Optional canonical 小蜗 session id scope guard."
         },
         "runId": {
           "type": "string",
-          "description": "Optional canonical Omi run id scope guard."
+          "description": "Optional canonical 小蜗 run id scope guard."
         },
         "attemptId": {
           "type": "string",
-          "description": "Optional canonical Omi attempt id scope guard."
+          "description": "Optional canonical 小蜗 attempt id scope guard."
         },
         "reason": {
           "type": "string",
@@ -298,7 +298,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "spawn_agent",
-    "description": "Start canonical Omi background work. Visible runs appear as floating-bar pills. Use for multi-step work in the user's apps/browser/files that you cannot do directly.",
+    "description": "Start canonical 小蜗 background work. Visible runs appear as floating-bar pills. Use for multi-step work in the user's apps/browser/files that you cannot do directly.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -312,7 +312,7 @@ enum GeneratedRealtimeTools {
             "openclaw",
             "hermes"
           ],
-          "description": "Optional local provider override only when the current user explicitly names it; omit for a regular Omi agent."
+          "description": "Optional local provider override only when the current user explicitly names it; omit for a regular 小蜗 agent."
         },
         "parent_run_id": {
           "type": "string",
@@ -498,7 +498,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "get_memories",
-    "description": "Read what Omi knows about the user — their memories and facts (preferences, background, people, habits). Fast synchronous read with NO query. Use this for 'who am I', 'what do you know about me', 'what are my preferences'. Speak what it returns.",
+    "description": "Read what 小蜗 knows about the user — their memories and facts (preferences, background, people, habits). Fast synchronous read with NO query. Use this for 'who am I', 'what do you know about me', 'what are my preferences'. Speak what it returns.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -646,7 +646,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "check_permission_status",
-    "description": "Check whether Omi has the requested macOS permission through the kernel-authorized native executor.",
+    "description": "Check whether 小蜗 has the requested macOS permission through the kernel-authorized native executor.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -673,7 +673,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "request_permission",
-    "description": "Request Omi's macOS permission through the kernel-authorized native executor by opening the native prompt or relevant System Settings pane. Screen share, screen sharing, and screen-share mean Screen Recording. Supports Screen Recording, microphone, notifications, Accessibility, Automation, and Full Disk Access.",
+    "description": "Request 小蜗's macOS permission through the kernel-authorized native executor by opening the native prompt or relevant System Settings pane. Screen share, screen sharing, and screen-share mean Screen Recording. Supports Screen Recording, microphone, notifications, Accessibility, Automation, and Full Disk Access.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -751,7 +751,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "think_deeper",
-    "description": "Take more time and use Omi's full answer capabilities before replying. ALWAYS call this tool before answering when the user says 'think carefully', 'think about this', 'go deep', 'reason it out', 'take your time', 'don't just guess', or 'what should I do', or otherwise asks for advice, tradeoffs, a multi-step plan, or reconsideration of a weak answer. A short, vague, or first-turn request still counts: call the tool with the question as given instead of answering or asking a clarifying question first. For historical public research about how, when, or why a company, product, or person did something, or any public question requiring multiple sources, ALWAYS use two calls in this order: first web_search, then this tool with the original question and the complete web_search result in context. If no web_search result is present in this turn, call web_search instead of this tool first. Call proactively on the first turn for complicated reasoning, consequential judgment, personalized synthesis across the user's data, or any answer that would be shallow in one or two realtime sentences. If unsure whether deeper thought would improve the answer, call it. Skip only chit-chat, short confirmations, obvious stable facts, or one narrow current fact that a fast realtime tool fully answers, such as weather, a current price, or a score. Call immediately without speaking a wait-line or answer first: the app acknowledges the delay as soon as the tool is accepted. Never describe internal model, tool, delegation, or routing choices, and never say the request is being sent elsewhere. When the result arrives, speak only its conclusion faithfully; do not add a delayed status line. Set thinking='heavy' only when the user asks to think harder, think extra carefully, or take more time, or the question is genuinely hard; the default 'normal' already thinks at a high level. Screenshots you viewed this turn and other same-turn context are forwarded to the thinking agent automatically; still pass the useful facts as text in context. The thinking agent cannot open evidence references or execute actions. For historical source questions, retrieve needed source text using the shared evidence tools before this call and pass the results, source identities, and missing or partial status in context.",
+    "description": "Take more time and use 小蜗's full answer capabilities before replying. ALWAYS call this tool before answering when the user says 'think carefully', 'think about this', 'go deep', 'reason it out', 'take your time', 'don't just guess', or 'what should I do', or otherwise asks for advice, tradeoffs, a multi-step plan, or reconsideration of a weak answer. A short, vague, or first-turn request still counts: call the tool with the question as given instead of answering or asking a clarifying question first. For historical public research about how, when, or why a company, product, or person did something, or any public question requiring multiple sources, ALWAYS use two calls in this order: first web_search, then this tool with the original question and the complete web_search result in context. If no web_search result is present in this turn, call web_search instead of this tool first. Call proactively on the first turn for complicated reasoning, consequential judgment, personalized synthesis across the user's data, or any answer that would be shallow in one or two realtime sentences. If unsure whether deeper thought would improve the answer, call it. Skip only chit-chat, short confirmations, obvious stable facts, or one narrow current fact that a fast realtime tool fully answers, such as weather, a current price, or a score. Call immediately without speaking a wait-line or answer first: the app acknowledges the delay as soon as the tool is accepted. Never describe internal model, tool, delegation, or routing choices, and never say the request is being sent elsewhere. When the result arrives, speak only its conclusion faithfully; do not add a delayed status line. Set thinking='heavy' only when the user asks to think harder, think extra carefully, or take more time, or the question is genuinely hard; the default 'normal' already thinks at a high level. Screenshots you viewed this turn and other same-turn context are forwarded to the thinking agent automatically; still pass the useful facts as text in context. The thinking agent cannot open evidence references or execute actions. For historical source questions, retrieve needed source text using the shared evidence tools before this call and pass the results, source identities, and missing or partial status in context.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -780,7 +780,7 @@ enum GeneratedRealtimeTools {
   {
     "type": "function",
     "name": "web_search",
-    "description": "Search Omi's fast public-web lane and receive grounded evidence. You MUST call this tool for current public information such as weather, news, prices, scores, schedules, releases, or officeholders, and for an explicitly requested lookup, verification, or citation of a public fact. Use scope=narrow_current and this tool alone only when one narrow current fact fully answers the request. For historical company or product research, comparisons, or any question likely to need multiple sources or synthesis, ALWAYS call this tool first with scope=historical_research. After its result arrives, do not answer yet: call think_deeper with the original question and the complete search result in context. Call immediately without speaking a heads-up or answer first: the app acknowledges the lookup as soon as the tool is accepted. Never say that you lack web search, internet access, or real-time data. If the tool itself fails, say the lookup failed. For a narrow current fact, read the returned answer faithfully with light spoken-flow adjustments.",
+    "description": "Search 小蜗's fast public-web lane and receive grounded evidence. You MUST call this tool for current public information such as weather, news, prices, scores, schedules, releases, or officeholders, and for an explicitly requested lookup, verification, or citation of a public fact. Use scope=narrow_current and this tool alone only when one narrow current fact fully answers the request. For historical company or product research, comparisons, or any question likely to need multiple sources or synthesis, ALWAYS call this tool first with scope=historical_research. After its result arrives, do not answer yet: call think_deeper with the original question and the complete search result in context. Call immediately without speaking a heads-up or answer first: the app acknowledges the lookup as soon as the tool is accepted. Never say that you lack web search, internet access, or real-time data. If the tool itself fails, say the lookup failed. For a narrow current fact, read the returned answer faithfully with light spoken-flow adjustments.",
     "parameters": {
       "type": "object",
       "properties": {
