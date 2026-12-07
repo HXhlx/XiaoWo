@@ -1,7 +1,7 @@
 # Context for Claude — architecture
 
 A menu-bar-only macOS app that captures ambient audio and screen context, stores it locally, and
-serves it to Claude over MCP. Standalone: it shares no code, no data, and no process with the Omi
+serves it to Claude over MCP. Standalone: it shares no code, no data, and no process with the 小蜗
 desktop app in `desktop/macos/`.
 
 ## Why it is shaped this way
@@ -17,10 +17,10 @@ structural decision follows from it:
   matters before knowing the question, which is exactly the mistake that makes ambient tools feel
   lossy.
 - **Capture is ported, not reinvented.** The mic, system-audio and screen paths are lifted from the
-  Omi desktop app because they encode years of real-world corrections (Bluetooth A2DP, tap drift
+  小蜗 desktop app because they encode years of real-world corrections (Bluetooth A2DP, tap drift
   compensation, transducer decoder state) that are invisible until they bite.
 - **Updates use a shared micro-app platform, but retain product trust boundaries.** Sparkle is the
-  same library used by Omi Desktop; the backend serves an identity-scoped Context feed, while this
+  same library used by 小蜗 Desktop; the backend serves an identity-scoped Context feed, while this
   app keeps its own EdDSA key, bundle identifier, artifact namespace, and Developer ID continuity.
   The release helper publishes GitHub assets and metadata, so adding another micro-app does not
   require hand-editing an appcast. The hard part is that macOS keys this app's three TCC grants to
@@ -33,7 +33,7 @@ structural decision follows from it:
 | Target | Kind | Depends on | Contains |
 |---|---|---|---|
 | `ContextCore` | library | GRDB | Storage, queries, and every pure policy. No AppKit, no AVFoundation — it has to link into the MCP binary. |
-| `ContextMCPKit` | library | ContextCore | JSON-RPC framing, the twelve tools, frame-to-JPEG conversion, MCP handshake, Omi memory reads and writes. |
+| `ContextMCPKit` | library | ContextCore | JSON-RPC framing, the twelve tools, frame-to-JPEG conversion, MCP handshake, 小蜗 memory reads and writes. |
 | `ContextMCP` | executable | ContextMCPKit | `main.swift`. Opens the store read-only, pumps stdio. |
 | `ContextApp` | executable | ContextCore, FluidAudio, Sparkle | Capture, transcription, menu bar, onboarding, Claude registration, auto-update. |
 | `context_for_claude_windows_core_smoke` | Windows executable | `ContextForClaude::core`, swift-winrt | Calls the portable C ABI for a session decision and ranking score. |
@@ -106,7 +106,7 @@ A session is a contiguous run of speech; a gap over five minutes starts a new on
 thing pruned.
 
 `account_rows` is the one table in here that is **a copy and not an authority**: the last answer the
-user's Omi account gave, bounded to one page per source, so the Activity panel paints real titles on
+user's 小蜗 account gave, bounded to one page per source, so the Activity panel paints real titles on
 a cold launch instead of the untitled local sessions it used to show while three HTTP round trips
 were in flight. Every row came off the wire and is rewritten by the wire; nothing reads it once a
 real answer exists, and signing out empties it. See `AccountCacheQueries` and
@@ -117,7 +117,7 @@ real answer exists, and signing out empties it. See `AccountCacheQueries` and
 Twelve tools — `recall`, `recent`, `conversations`, `transcript`, `screen`, `look`, `activity`,
 `status`, `get_memories`, `create_memory`, `edit_memory`, and `delete_memory` — return Markdown
 rather than JSON, because Claude reads prose better than it reads a dump. Memory writes go through
-Omi's canonical `/v1/mcp/memories` API using the provisioned MCP key; CFC does not create a second
+小蜗's canonical `/v1/mcp/memories` API using the provisioned MCP key; CFC does not create a second
 local memory store. Tool descriptions are written to tell Claude *when to reach for them*; they are
 the product's real interface and deserve more care than the code behind them.
 
@@ -175,4 +175,4 @@ Windows validation is documented in `windows/README.md` and must run on Windows;
 project on macOS intentionally fails before it fetches Windows-only dependencies.
 
 Signed with the local `Omi Local Dev Signing` identity, never ad-hoc — ad-hoc signing resets Screen
-Recording permission for every Omi app on the machine.
+Recording permission for every 小蜗 app on the machine.

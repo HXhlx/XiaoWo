@@ -5,7 +5,7 @@ import XCTest
 /// Regression coverage for the Second Brain onboarding launch-at-login override.
 ///
 /// `SBOnboardingModel.complete(startListening:)` used to call
-/// `LaunchAtLoginManager.shared.setEnabled(true)` unconditionally, forcing Omi to
+/// `LaunchAtLoginManager.shared.setEnabled(true)` unconditionally, forcing 小蜗 to
 /// reopen at login even for a user who had auto-start turned off — overriding the
 /// selected `launchAtLogin` value instead of preserving it. Completion now routes
 /// through `applyLaunchAtLoginSelection`, which forwards the user's actual

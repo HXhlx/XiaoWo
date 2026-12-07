@@ -1,4 +1,4 @@
-// ROBUST agent-tool-plane gauntlet for the Windows Omi desktop app.
+// ROBUST agent-tool-plane gauntlet for the Windows 小蜗 desktop app.
 //
 // Proves — against a REAL signed-in account, deterministically, no audio — that
 // every PRODUCT tool the agent can invoke actually FIRES and produces the correct
@@ -678,7 +678,7 @@ const PHASE2 = [
     alt: ['search_memories'],
     prompts: [
       'What do you know about me? Check my memories.',
-      'Use get_memories to retrieve what Omi knows about me.'
+      'Use get_memories to retrieve what 小蜗 knows about me.'
     ]
   },
   {

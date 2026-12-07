@@ -53,7 +53,7 @@ describe('ConnectionsPanel tray (top level)', () => {
     renderPanel()
     // Column headers.
     expect(screen.getByText('Connect data')).toBeTruthy()
-    expect(screen.getByText('Use omi memory anywhere')).toBeTruthy()
+    expect(screen.getByText('Use 小蜗 memory anywhere')).toBeTruthy()
     // Left (sources) + right (destinations) tiles.
     for (const tile of [
       'tray-tile-calendar',
@@ -124,13 +124,13 @@ describe('ConnectionsPanel tray (top level)', () => {
     expect(screen.getByTestId('connector-openclaw')).toBeTruthy()
   })
 
-  it('opens the omi.me device page (no drill-in) for Omi Device', () => {
+  it('opens the omi.me device page (no drill-in) for 小蜗 Device', () => {
     renderPanel()
     fireEvent.click(screen.getByTestId('tray-tile-omi-device'))
     expect(openExternalUrl).toHaveBeenCalledWith('https://www.omi.me')
   })
 
-  it('dismisses the stage when Ask Omi is picked', () => {
+  it('dismisses the stage when Ask 小蜗 is picked', () => {
     const { onDismiss } = renderPanel()
     fireEvent.click(screen.getByTestId('tray-tile-ask-omi'))
     expect(onDismiss).toHaveBeenCalledTimes(1)

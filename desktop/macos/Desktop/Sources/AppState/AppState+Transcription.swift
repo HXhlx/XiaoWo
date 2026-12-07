@@ -799,12 +799,12 @@ extension AppState {
       outcome: .degraded,
       extra: ["status": String(describing: AudioCaptureService.authorizationStatus())])
     showAlert(
-      title: "Omi Needs Microphone Access",
+      title: "小蜗 Needs Microphone Access",
       message:
-        "macOS is not letting Omi hear the microphone. Enable Omi under "
+        "macOS is not letting 小蜗 hear the microphone. Enable 小蜗 under "
         + "System Settings → Privacy & Security → Microphone, then start recording again."
     ) {
-      // Pause before the hand-off. NSWorkspace.open can return while Omi is
+      // Pause before the hand-off. NSWorkspace.open can return while 小蜗 is
       // still the active app, and a queued alert must not attach a sheet that
       // System Settings then covers. didBecomeActive resumes the queue.
       self.alertPresenter.pauseQueueUntilAppActive()

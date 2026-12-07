@@ -3,7 +3,7 @@ import XCTest
 
 @testable import ContextApp
 
-/// The memory column, read the way the shipping Omi app reads it: this Mac first, the account
+/// The memory column, read the way the shipping 小蜗 app reads it: this Mac first, the account
 /// second.
 ///
 /// The defect these cover was measured rather than imagined. `GET /v3/memories` returned
@@ -124,7 +124,7 @@ final class ActivityLocalMemoriesTests: XCTestCase {
         XCTAssertEqual(merged.map(\.content), ["The corrected wording"])
     }
 
-    // MARK: - No Omi app
+    // MARK: - No 小蜗 app
 
     /// A Mac running Context for Claude on its own has no local database, and the feed must come
     /// through untouched — not merely empty, but unmarked, so nothing claims a local source that does
@@ -252,7 +252,7 @@ final class ActivityAccountLocalNoteTests: XCTestCase {
         ).sentence
 
         XCTAssertTrue(sentence.contains("These memories"), sentence)
-        XCTAssertTrue(sentence.contains("Omi app on this Mac"), sentence)
+        XCTAssertTrue(sentence.contains("小蜗 app on this Mac"), sentence)
         XCTAssertTrue(sentence.contains("couldn't be read"), sentence)
     }
 
@@ -274,7 +274,7 @@ final class ActivityAccountLocalNoteTests: XCTestCase {
             note(locallySourced: [.memories], answered: [.conversations], kind: .memories)
         ).sentence
 
-        XCTAssertTrue(sentence.hasPrefix("These come from the Omi app on this Mac"), sentence)
+        XCTAssertTrue(sentence.hasPrefix("These come from the 小蜗 app on this Mac"), sentence)
     }
 
     /// **The note may only promise a refresh that is actually scheduled.**
@@ -299,7 +299,7 @@ final class ActivityAccountLocalNoteTests: XCTestCase {
         XCTAssertFalse(airgapped.contains("ask it again"), airgapped)
 
         let signedOut = try sentence(.signedOut)
-        XCTAssertTrue(signedOut.contains("sign in to Omi"), signedOut)
+        XCTAssertTrue(signedOut.contains("sign in to 小蜗"), signedOut)
         XCTAssertFalse(signedOut.contains("ask it again"), signedOut)
 
         let rejected = try sentence(.keyRejected)

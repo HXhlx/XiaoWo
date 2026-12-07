@@ -11,8 +11,8 @@ final class OmiBrandMarkAssetTests: XCTestCase {
       .appendingPathComponent("Sources/Resources")
     let image = OmiBrandMarkAsset.templateImage(in: [], resourceBundleRoots: [sourceResourceRoot])
 
-    XCTAssertNotNil(image, "the shared Omi mark must resolve from a loaded app resource bundle")
-    XCTAssertTrue(image?.isTemplate ?? false, "shared Omi marks must inherit their surface tint")
+    XCTAssertNotNil(image, "the shared 小蜗 mark must resolve from a loaded app resource bundle")
+    XCTAssertTrue(image?.isTemplate ?? false, "shared 小蜗 marks must inherit their surface tint")
   }
 
   func testTemplateImageDoesNotInventAGenericFallbackBitmap() {

@@ -83,7 +83,7 @@ describe('Attachment rehydrate after reload', () => {
       await page.evaluate(() => {
         window.location.hash = '#/home'
       })
-      await page.waitForSelector('[aria-label="Ask omi anything"]', { timeout: 20000 })
+      await page.waitForSelector('[aria-label="Ask 小蜗 anything"]', { timeout: 20000 })
 
       // Seed the DEFAULT thread's local conversation with a files-only image message
       // AND a files-only PDF message (the exact C/D/E fixtures: attachments present,
@@ -114,7 +114,7 @@ describe('Attachment rehydrate after reload', () => {
             id,
             startedAt: now,
             endedAt: now,
-            transcript: 'You: \n\nOmi: Got your files.',
+            transcript: 'You: \n\n小蜗: Got your files.',
             createdAt: now,
             kind: 'chat',
             messages
@@ -130,10 +130,10 @@ describe('Attachment rehydrate after reload', () => {
       await page.evaluate(() => {
         window.location.hash = '#/home'
       })
-      await page.waitForSelector('[aria-label="Ask omi anything"]', { timeout: 20000 })
+      await page.waitForSelector('[aria-label="Ask 小蜗 anything"]', { timeout: 20000 })
 
       // Focus the ask bar → hubStage 'askFocused' → chat panel renders the thread.
-      await page.click('[aria-label="Ask omi anything"]')
+      await page.click('[aria-label="Ask 小蜗 anything"]')
       // Wait for the rehydrated thread to paint the assistant reply (proves history
       // loaded), then assert on the attachment cards.
       await page.waitForFunction(() => document.body.textContent?.includes('Got your files.'), {

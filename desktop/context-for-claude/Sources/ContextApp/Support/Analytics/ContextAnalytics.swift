@@ -32,7 +32,7 @@ import Foundation
 ///
 /// ## What this deliberately does not do
 ///
-/// No session replay, no autocapture, no feature flags, no identify() against an Omi account. The
+/// No session replay, no autocapture, no feature flags, no identify() against a 小蜗 account. The
 /// distinct id is a salted hash of the install id and stays that way even after sign-in: knowing
 /// *that* an install has an account (`signed_in`) answers every product question that matters here,
 /// and knowing *which* account would turn an anonymous series into a per-person record of when

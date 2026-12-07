@@ -193,7 +193,7 @@ struct ActivitySurface: View {
             // **The scope narrows when the account is silent.** The empty copy that would otherwise
             // say so is only reachable on a *completely* empty stream, which on any Mac with screen
             // capture on never happens — so this line was the only thing on screen, and it was
-            // claiming to count "everything Omi has kept" over half of it.
+            // claiming to count "everything 小蜗 has kept" over half of it.
             scope: ActivityCount.scope(accountUnreachable: store.accountUnreachableReason))
     }
 
@@ -261,7 +261,7 @@ enum ActivitySurfaceLayout {
     ///
     /// It used to, always — and a pill was precisely the wrong thing to give it. The five things
     /// directly underneath are pills, so a sixth one a line above them said `Filter` was another
-    /// kind you could solo rather than the control that reveals them. The shipping Omi Activity page
+    /// kind you could solo rather than the control that reveals them. The shipping 小蜗 Activity page
     /// draws this row's leading control bare for that reason, and this surface is the same row.
     ///
     /// The pill comes back for the only two states where it is doing work: a **soloed kind**, where

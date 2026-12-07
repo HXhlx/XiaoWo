@@ -63,7 +63,7 @@ import tempfile
 src, target = sys.argv[1], sys.argv[2]
 
 KEYS = [
-    # Floating bar, Ask Omi, push-to-talk, voice, and model choices.
+    # Floating bar, Ask 小蜗, push-to-talk, voice, and model choices.
     "shortcut_askOmiKey",
     "shortcut_pttKey",
     "shortcut_askOmiEnabled",
@@ -185,7 +185,7 @@ if source_exists:
 # to prevent: every mirrored bundle would ship compiled hotkey defaults that
 # collide with other apps. Name the effective default instead of staying quiet.
 HOTKEY_COMPILED_DEFAULTS = {
-    "shortcut_askOmiKey": "Ask Omi ⌘O",
+    "shortcut_askOmiKey": "Ask 小蜗 ⌘O",
     "shortcut_pttKey": "push-to-talk ⌥",
 }
 missing_hotkeys = [key for key in HOTKEY_COMPILED_DEFAULTS if key not in source]

@@ -802,7 +802,7 @@ enum ChatFirstConversationLinkPolicy {
 /// Where a chat citation for a conversation opens, decided from the record the
 /// server returns for the cited ID.
 enum ChatFirstConversationCitationRoute: Equatable {
-  /// An Omi-device capture. The capture focus routes through the capture
+  /// A 小蜗-device capture. The capture focus routes through the capture
   /// archive, which carries the transcript moment into playback.
   case captureFocus(momentTs: TimeInterval?)
   /// Any other recorded conversation — a desktop or phone session the agent

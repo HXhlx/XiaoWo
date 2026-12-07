@@ -274,10 +274,10 @@ extension APIClient {
   func fetchTotalOmiAICost() async -> Double? {
     struct Res: Decodable { let total_cost_usd: Double }
     do {
-      log("APIClient: Fetching total Omi AI cost from backend")
+      log("APIClient: Fetching total 小蜗 AI cost from backend")
       let res: Res = try await get("v1/users/me/llm-usage/total")
       log(
-        "APIClient: Total Omi AI cost from backend: $\(String(format: "%.4f", res.total_cost_usd))")
+        "APIClient: Total 小蜗 AI cost from backend: $\(String(format: "%.4f", res.total_cost_usd))")
       return res.total_cost_usd
     } catch {
       log("APIClient: LLM total cost fetch failed: \(error.localizedDescription)")
@@ -404,7 +404,7 @@ extension APIClient {
 
     // This desktop-backend route can surface upstream OpenAI/BYOK credential
     // failures as HTTP 401. Refresh the Firebase header once in case it is stale,
-    // but never let a voice-only provider failure invalidate the Omi session.
+    // but never let a voice-only provider failure invalidate the 小蜗 session.
     // Only remap to providerAuth when the body is OpenAI-shaped — a bare/Firebase
     // 401 after refresh is a real login failure and must require re-auth.
     let (data, httpResponse) = try await performAuthenticatedData(

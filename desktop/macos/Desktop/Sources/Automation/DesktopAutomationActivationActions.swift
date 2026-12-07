@@ -178,7 +178,7 @@ extension DesktopAutomationActionRegistry {
       // The exact chain the card tap's default closure runs, in the same
       // order: summon the chat with the draft first (the window opens now),
       // take the referent from the summon boundary the summon itself
-      // recorded, and fall back to the newest stored non-Omi frame when this
+      // recorded, and fall back to the newest stored non-小蜗 frame when this
       // tap recorded no boundary. The staged frame lands through
       // `ChatProvider.addAttachments` after the composer is up.
       let tappedAt = Date()

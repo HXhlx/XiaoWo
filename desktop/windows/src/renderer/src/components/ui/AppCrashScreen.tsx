@@ -20,9 +20,14 @@ export function AppCrashScreen(): React.JSX.Element {
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-[var(--bg-primary)] p-6"
     >
       <div className="w-full max-w-sm rounded-[var(--radius-card)] border border-white/[0.08] bg-[var(--bg-secondary)] p-6 text-center shadow-[0_1px_3px_rgba(0,0,0,0.3)]">
-        <div className="text-base font-medium text-white/95">{t('Something went wrong', '出了点问题')}</div>
+        <div className="text-base font-medium text-white/95">
+          {t('Something went wrong', '出了点问题')}
+        </div>
         <div className="mt-1.5 text-sm leading-relaxed text-white/60">
-          {t('Omi ran into an unexpected error. Reloading usually fixes it.', `${brandName()}遇到意外错误，重新加载通常可以解决。`)}
+          {t(
+            '小蜗 ran into an unexpected error. Reloading usually fixes it.',
+            `${brandName()}遇到意外错误，重新加载通常可以解决。`
+          )}
         </div>
         <div className="mt-5 flex justify-center">
           {/* location.reload() recovers this window and is lighter than a full app

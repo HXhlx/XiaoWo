@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Omi's Electron + React + TypeScript desktop app. One codebase ships both the
+小蜗's Electron + React + TypeScript desktop app. One codebase ships both the
 Windows and Linux builds (`electron-builder.config.mjs`'s `linux`/`win` targets);
 there is no separate Linux-only source tree. See `README.md` for the quickstart
 and feature overview.

@@ -173,7 +173,7 @@ struct AIResponseView: View {
           .scaledFont(size: OmiType.body)
           .foregroundColor(.secondary)
       } else {
-        Text("Omi says")
+        Text("小蜗 says")
           .scaledFont(size: OmiType.body)
           .foregroundColor(.secondary)
       }
@@ -497,7 +497,7 @@ struct AIResponseView: View {
 
         Button(action: { onOpenMainApp?() }) {
           HStack(spacing: OmiSpacing.xs) {
-            Text("Continue in Omi")
+            Text("Continue in 小蜗")
               .scaledFont(size: OmiType.body, weight: .medium)
               .foregroundColor(NotchGlass.ink(.w85))
             Spacer(minLength: 0)
@@ -512,7 +512,7 @@ struct AIResponseView: View {
           .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .help("Open the Omi app to keep chatting")
+        .help("Open the 小蜗 app to keep chatting")
       }
       .chatComposerShell(fill: NotchGlass.fill)
     }

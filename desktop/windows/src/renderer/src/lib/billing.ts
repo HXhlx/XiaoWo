@@ -370,12 +370,12 @@ const PLAN_FALLBACKS: Record<
 > = {
   unlimited_v2: {
     eyebrow: '7-day free trial',
-    subtitle: 'Everything in Omi',
-    description: 'The full Omi experience on desktop, mobile and web.',
+    subtitle: 'Everything in 小蜗',
+    description: 'The full 小蜗 experience on desktop, mobile and web.',
     features: [
       'Unlimited listening and transcription',
       'Unlimited memories and insights',
-      'Omi desktop app included',
+      '小蜗 desktop app included',
       'Shared with mobile and web'
     ]
   }

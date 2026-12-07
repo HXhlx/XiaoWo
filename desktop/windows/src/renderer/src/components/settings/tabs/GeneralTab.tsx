@@ -109,13 +109,19 @@ function ActionAutomationRow(): React.JSX.Element {
     <SettingRow
       icon={Zap}
       dot={automationAvailable && autoConsent ? 'on' : 'off'}
-      title={t('Let Omi take actions', '让小蜗代操作')}
+      title={t('Let 小蜗 take actions', '让小蜗代操作')}
       subtitle={
         !automationAvailable
           ? t('Disabled in this build.', '此版本不可用。')
           : autoConsent
-            ? t('Omi can click and type in your apps when you ask.', '你开口时，小蜗可以在你的应用里点击和输入。')
-            : t('Turn on to let Omi act in your apps when you ask.', '开启后，你开口时小蜗可以在你的应用里代操作。')
+            ? t(
+                '小蜗 can click and type in your apps when you ask.',
+                '你开口时，小蜗可以在你的应用里点击和输入。'
+              )
+            : t(
+                'Turn on to let 小蜗 act in your apps when you ask.',
+                '开启后，你开口时小蜗可以在你的应用里代操作。'
+              )
       }
       keywords="automation actions desktop control agent take action flaui approve"
       control={
@@ -123,7 +129,7 @@ function ActionAutomationRow(): React.JSX.Element {
           on={automationAvailable && autoConsent}
           onChange={toggleAutomation}
           disabled={!automationAvailable}
-          label={t('Let Omi take actions', '让小蜗代操作')}
+          label={t('Let 小蜗 take actions', '让小蜗代操作')}
         />
       }
     />
@@ -162,7 +168,12 @@ function ScreenCaptureRow(): React.JSX.Element {
       }
       keywords="screen capture rewind record monitor recording"
       control={
-        <Toggle on={on} onChange={change} disabled={rewind === null} label={t('Screen Capture', '屏幕截取')} />
+        <Toggle
+          on={on}
+          onChange={change}
+          disabled={rewind === null}
+          label={t('Screen Capture', '屏幕截取')}
+        />
       }
     />
   )
@@ -223,12 +234,17 @@ export function ScreenAnalysisRow(): React.JSX.Element {
       dot={on ? 'on' : 'off'}
       title={t('Screen Analysis', '屏幕分析')}
       subtitle={t(
-        "Master switch for Omi's proactive screen features — Focus, memory and task extraction, and insights. When off, Omi never analyzes your screen. Separate from Screen Capture above, which only records your local Rewind timeline.",
+        "Master switch for 小蜗's proactive screen features — Focus, memory and task extraction, and insights. When off, 小蜗 never analyzes your screen. Separate from Screen Capture above, which only records your local Rewind timeline.",
         '小蜗主动屏幕功能的总开关 —— 专注、记忆与任务提取、洞察。关闭后小蜗绝不分析你的屏幕。与上面的屏幕截取独立，后者只记录本地回顾时间线。'
       )}
       keywords="screen analysis proactive focus memory task insight vision master consent"
       control={
-        <Toggle on={!!on} onChange={change} disabled={on === null} label={t('Screen Analysis', '屏幕分析')} />
+        <Toggle
+          on={!!on}
+          onChange={change}
+          disabled={on === null}
+          label={t('Screen Analysis', '屏幕分析')}
+        />
       }
     />
   )
@@ -259,7 +275,9 @@ function MultiChatRow(): React.JSX.Element {
           : t('Single chat synced with the mobile app', '与手机应用同步的单条聊天')
       }
       keywords="multi chat sessions threads history switcher conversations separate"
-      control={<Toggle on={on} onChange={change} label={t('Multiple Chat Sessions', '多聊天会话')} />}
+      control={
+        <Toggle on={on} onChange={change} label={t('Multiple Chat Sessions', '多聊天会话')} />
+      }
     />
   )
 }
@@ -285,7 +303,11 @@ function LegacyHomeRow(): React.JSX.Element {
       )}
       keywords="hub home dashboard layout redesign legacy old classic"
       control={
-        <Toggle on={!legacy} onChange={(on) => change(!on)} label={t('Use the new Home screen', '使用新版主页')} />
+        <Toggle
+          on={!legacy}
+          onChange={(on) => change(!on)}
+          label={t('Use the new Home screen', '使用新版主页')}
+        />
       }
     />
   )
@@ -311,7 +333,7 @@ function MeetingDetectionRow(): React.JSX.Element {
       dot={mode === 'off' ? 'off' : 'on'}
       title={t('Meeting detection', '会议检测')}
       subtitle={t(
-        'When a meeting app is holding the microphone (Zoom, Teams, Meet, and more), Omi can capture and transcribe it — always with a visible notice, never silently.',
+        'When a meeting app is holding the microphone (Zoom, Teams, Meet, and more), 小蜗 can capture and transcribe it — always with a visible notice, never silently.',
         '当会议应用占用麦克风时（Zoom、Teams、Meet 等），小蜗可以捕获并转写 —— 始终有可见提示，绝不静默。'
       )}
       keywords="meeting zoom teams meet webex discord detect auto capture record"
@@ -362,9 +384,12 @@ function LaunchAtLoginRow(): React.JSX.Element {
       title={t('Launch at login', '开机自启')}
       subtitle={
         supported
-          ? t('Start Omi automatically when you sign in to Windows.', '登录 Windows 时自动启动小蜗。')
+          ? t(
+              'Start 小蜗 automatically when you sign in to Windows.',
+              '登录 Windows 时自动启动小蜗。'
+            )
           : t(
-              'Start Omi automatically when you sign in to Windows. Available in installed builds only.',
+              'Start 小蜗 automatically when you sign in to Windows. Available in installed builds only.',
               '登录 Windows 时自动启动小蜗。仅安装版可用。'
             )
       }

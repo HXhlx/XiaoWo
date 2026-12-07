@@ -2,7 +2,7 @@ import Combine
 import ContextCore
 import Foundation
 
-/// One transcript line, attributed by the Omi backend rather than by this app.
+/// One transcript line, attributed by the 小蜗 backend rather than by this app.
 ///
 /// `speaker` and `personId` are the whole reason the cloud path exists: the server diarizes the
 /// mixed stream and matches voices against the account's enrolled speech profiles, so a line can be
@@ -13,7 +13,7 @@ struct CloudSegment: Sendable, Equatable {
     let speaker: String?
     /// True when the backend's speech profile matched this line to the signed-in user.
     let isUser: Bool
-    /// The Omi person this voice belongs to, when the account has one enrolled for it.
+    /// The 小蜗 person this voice belongs to, when the account has one enrolled for it.
     let personId: String?
     /// **Seconds from the start of the conversation, not a Unix epoch.** Convert with
     /// `ListenSocket.conversationStartedAt`.
@@ -307,7 +307,7 @@ final class ListenSocket: ObservableObject {
             return
         }
         guard let url = Self.listenURL(clientConversationId: clientConversationId) else {
-            permanentFailure("The Omi backend URL is unusable, so transcription cannot start.")
+            permanentFailure("The 小蜗 backend URL is unusable, so transcription cannot start.")
             return
         }
 
@@ -514,7 +514,7 @@ final class ListenSocket: ObservableObject {
             state = .paywalled
             discardBuffer(reason: "trial expired")
             ContextLog.error(
-                "Omi trial expired — cloud transcription is off until the account is upgraded",
+                "小蜗 trial expired — cloud transcription is off until the account is upgraded",
                 Self.logCategory)
             return
         }
@@ -522,7 +522,7 @@ final class ListenSocket: ObservableObject {
         // 1003: the server rejected the audio format itself. Reconnecting sends the same bytes.
         if raw == 1003 {
             permanentFailure(
-                "The Omi backend rejected this audio format\(detail.isEmpty ? "" : " (\(detail))").")
+                "The 小蜗 backend rejected this audio format\(detail.isEmpty ? "" : " (\(detail))").")
             return
         }
 
@@ -530,7 +530,7 @@ final class ListenSocket: ObservableObject {
         // alongside the number rather than after it: whether a 4001 survives the round trip through
         // an @objc enum is not something this path should depend on.
         if raw == Self.closeRelogin || detail.localizedCaseInsensitiveContains("re-login") {
-            permanentFailure("Sign in to Omi again to keep transcribing.")
+            permanentFailure("Sign in to 小蜗 again to keep transcribing.")
             return
         }
 
@@ -544,7 +544,7 @@ final class ListenSocket: ObservableObject {
                     "The backend could not parse this Mac's Authorization header", Self.logCategory)
             }
             guard !didRefreshToken else {
-                permanentFailure("Omi would not accept this Mac's credentials. Sign in again.")
+                permanentFailure("小蜗 would not accept this Mac's credentials. Sign in again.")
                 return
             }
             didRefreshToken = true
@@ -556,7 +556,7 @@ final class ListenSocket: ObservableObject {
         // Any other policy close — an unsupported language, an account the backend will not serve —
         // is a settled answer too.
         if raw == 1008 {
-            permanentFailure(detail.isEmpty ? "The Omi backend refused the connection." : detail)
+            permanentFailure(detail.isEmpty ? "The 小蜗 backend refused the connection." : detail)
             return
         }
 

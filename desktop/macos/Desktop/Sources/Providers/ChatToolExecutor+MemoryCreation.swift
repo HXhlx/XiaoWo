@@ -179,12 +179,12 @@ extension ChatToolExecutor {
       "ok": true,
       "saved": true,
       "memory_id": memory.id,
-      "message": "Memory saved; its lifecycle is managed by Omi.",
+      "message": "Memory saved; its lifecycle is managed by 小蜗.",
     ]
     if memory.tierIsExplicit {
       payload["layer"] = memory.tier.rawValue
       if memory.tier == .shortTerm {
-        payload["message"] = "Memory saved to short-term memory; its lifecycle is managed by Omi."
+        payload["message"] = "Memory saved to short-term memory; its lifecycle is managed by 小蜗."
       }
     }
     guard
@@ -198,7 +198,7 @@ extension ChatToolExecutor {
 
   nonisolated static func memorySaveStatusUnknownResult() -> String {
     [
-      #"{"ok":false,"status":"unknown","error":{"code":"memory_save_status_unknown","message":"Memory save status is unknown; the request may have reached Omi. Check memories before retrying."}}"#
+      #"{"ok":false,"status":"unknown","error":{"code":"memory_save_status_unknown","message":"Memory save status is unknown; the request may have reached 小蜗. Check memories before retrying."}}"#
     ].joined()
   }
 

@@ -4,7 +4,7 @@ import SwiftUI
 /// "Things I learned today" — the memories the day produced, each one correctable.
 ///
 /// The section is the whole point of the contract behind it. A summary that only *tells* the owner
-/// what Omi thinks it learned is a claim they cannot answer; three rows with ✓ / ✗ / Fix make the
+/// what 小蜗 thinks it learned is a claim they cannot answer; three rows with ✓ / ✗ / Fix make the
 /// claim answerable, and every answer is a real mutation on the memory it names. Rejection is not
 /// cosmetic — it feeds bounded negative feedback back into extraction — so the copy under a dropped
 /// row is true rather than reassuring.

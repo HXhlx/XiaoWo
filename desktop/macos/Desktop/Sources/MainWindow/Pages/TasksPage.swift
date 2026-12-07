@@ -136,10 +136,10 @@ enum TaskFilterTag: String, CaseIterable, Identifiable, Hashable {
     case .health: return "Health"
     case .other: return "Other"
     case .sourceScreen: return "Screen"
-    case .sourceOmi: return "OMI"
+    case .sourceOmi: return "小蜗"
     case .sourceDesktop: return "Desktop"
     case .sourceManual: return "Manual"
-    case .sourceOmiAnalytics: return "OMI Analytics"
+    case .sourceOmiAnalytics: return "小蜗 Analytics"
     case .priorityHigh: return "High"
     case .priorityMedium: return "Medium"
     case .priorityLow: return "Low"
@@ -3692,7 +3692,7 @@ struct TasksPage: View {
       }
     }
     // Generic navigation only resumes an existing thread. Durable work is
-    // created solely by the labeled “Work on this with Omi” action.
+    // created solely by the labeled “Work on this with 小蜗” action.
     Task {
       if task.workstreamId != nil {
         _ = await chatCoordinator.openExistingThread(for: task)
@@ -5656,7 +5656,7 @@ struct TaskRow: View {
                   HStack(spacing: OmiSpacing.hairline) {
                     Image(systemName: "sparkles")
                       .scaledFont(size: OmiType.micro)
-                    Text("Work on this with Omi")
+                    Text("Work on this with 小蜗")
                       .scaledFont(size: OmiType.micro, weight: .medium)
                   }
                   .foregroundColor(Ink.primary)

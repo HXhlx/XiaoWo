@@ -17,7 +17,7 @@ final class OnboardingStepMachineTests: XCTestCase {
     /// permissions → connectors → tutorial intro.
     ///
     /// Sign-in before permissions is the load-bearing part. Everything this app records lands in an
-    /// Omi account, the permissions are what start the recording, so the account has to be known
+    /// 小蜗 account, the permissions are what start the recording, so the account has to be known
     /// first. The connector is local configuration and can wait; consent cannot.
     func testTheItineraryFollowsTheSpecOrder() {
         XCTAssertEqual(

@@ -51,7 +51,7 @@ final class IntegrationNudgeCatalogTests: XCTestCase {
     for entry in IntegrationNudgeCatalog.all {
       XCTAssertFalse(entry.displayName.isEmpty, "\(entry.telemetryID) has no display name")
       XCTAssertFalse(entry.pitch.isEmpty, "\(entry.telemetryID) has no pitch")
-      XCTAssertFalse(entry.dataScope.isEmpty, "\(entry.telemetryID) does not say what Omi reads")
+      XCTAssertFalse(entry.dataScope.isEmpty, "\(entry.telemetryID) does not say what 小蜗 reads")
       XCTAssertEqual(
         entry.useCases.count, 3,
         "\(entry.telemetryID) should name exactly three concrete use cases"
@@ -198,7 +198,7 @@ final class IntegrationNudgeCatalogTests: XCTestCase {
     }
   }
 
-  /// Omi's own bundle must never be a trigger — nudging the user about an
+  /// 小蜗's own bundle must never be a trigger — nudging the user about an
   /// integration while they are looking at the Apps tab is noise.
   func testOmiIsNotATrigger() {
     let omiIdentifiers = ["com.omi.computer-macos", "com.omi.computer-macos.beta", "com.omi.desktop-dev"]
@@ -206,7 +206,7 @@ final class IntegrationNudgeCatalogTests: XCTestCase {
       for trigger in entry.triggers {
         guard case .application(let identifiers) = trigger.match else { continue }
         for omi in omiIdentifiers {
-          XCTAssertFalse(identifiers.contains(omi), "\(entry.telemetryID) triggers on Omi itself")
+          XCTAssertFalse(identifiers.contains(omi), "\(entry.telemetryID) triggers on 小蜗 itself")
         }
       }
     }

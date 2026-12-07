@@ -56,7 +56,7 @@ export async function getConversationShareLink(id: string): Promise<string> {
   return url
 }
 
-/** Re-run Omi's summarization. `appId` targets a specific app (Mac's App Insights
+/** Re-run 小蜗's summarization. `appId` targets a specific app (Mac's App Insights
  *  "Reprocess" picker); omitted, it regenerates the default summary. Both params
  *  are query params. */
 export async function reprocessConversation(id: string, appId?: string): Promise<void> {

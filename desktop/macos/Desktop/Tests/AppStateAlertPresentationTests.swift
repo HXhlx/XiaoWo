@@ -121,7 +121,7 @@ final class AppStateAlertPresentationTests: XCTestCase {
     // Capture the owner never asked for still alerts when it fails: the
     // sleep-wake restart, the preferred-microphone reconnect and the silent-mic
     // watchdog all arm it on their own. Revealing for those warnings put the
-    // Omi window in front of the app the owner was working in, with no setting
+    // 小蜗 window in front of the app the owner was working in, with no setting
     // that stopped it (Discord report, 2026-09-20).
     let windowSource = WindowSource()
     let recorder = SheetPresentationRecorder()
@@ -133,9 +133,9 @@ final class AppStateAlertPresentationTests: XCTestCase {
       revealMainWindow: { revealCount += 1 },
       isAppActive: { isActive })
 
-    presenter.present(title: "Omi Needs Microphone Access", message: "Enable Omi under System Settings.")
+    presenter.present(title: "小蜗 Needs Microphone Access", message: "Enable 小蜗 under System Settings.")
 
-    XCTAssertEqual(revealCount, 0, "a background alert must not pull Omi over the owner's work")
+    XCTAssertEqual(revealCount, 0, "a background alert must not pull 小蜗 over the owner's work")
     XCTAssertTrue(recorder.presentations.isEmpty)
 
     let window = NSWindow()
@@ -146,7 +146,7 @@ final class AppStateAlertPresentationTests: XCTestCase {
     XCTAssertEqual(revealCount, 0, "the owner's own return presents the alert; no summon is needed")
     XCTAssertEqual(
       recorder.presentations,
-      [.init(title: "Omi Needs Microphone Access", message: "Enable Omi under System Settings.", window: window)])
+      [.init(title: "小蜗 Needs Microphone Access", message: "Enable 小蜗 under System Settings.", window: window)])
   }
 
   func testAppKitPresenterDefersWhileTheShellAlreadyOwnsASheet() async {
@@ -215,7 +215,7 @@ final class AppStateAlertPresentationTests: XCTestCase {
       revealMainWindow: {})
 
     var completions = 0
-    presenter.present(title: "Omi Needs Microphone Access", message: "Enable Omi under System Settings.") {
+    presenter.present(title: "小蜗 Needs Microphone Access", message: "Enable 小蜗 under System Settings.") {
       completions += 1
     }
 
@@ -234,8 +234,8 @@ final class AppStateAlertPresentationTests: XCTestCase {
 
   func testAppKitPresenterPausesQueuedAlertsAfterACompletionDropsTheForeground() async {
     // The microphone-permission alert's completion opens System Settings, which
-    // deactivates Omi. The next queued alert must not immediately summon Omi
-    // back over the settings pane: presentation waits until Omi is active again.
+    // deactivates 小蜗. The next queued alert must not immediately summon 小蜗
+    // back over the settings pane: presentation waits until 小蜗 is active again.
     let windowSource = WindowSource()
     let recorder = SheetPresentationRecorder(deferCompletions: true)
     let presenter = AppKitSheetAlertPresenter(
@@ -245,14 +245,14 @@ final class AppStateAlertPresentationTests: XCTestCase {
 
     let window = NSWindow()
     windowSource.window = window
-    presenter.present(title: "Omi Needs Microphone Access", message: "Enable Omi under System Settings.")
+    presenter.present(title: "小蜗 Needs Microphone Access", message: "Enable 小蜗 under System Settings.")
     presenter.present(title: "Device Not Connected", message: "Connect your wearable device first.")
 
     await Task.yield()
     await Task.yield()
     XCTAssertEqual(recorder.presentations.count, 1, "only the permission alert presents first")
 
-    // The first sheet's completion opens System Settings: Omi is no longer the
+    // The first sheet's completion opens System Settings: 小蜗 is no longer the
     // active app, so the shell provider returns no presentable window.
     windowSource.window = nil
     recorder.endSheet()
@@ -261,9 +261,9 @@ final class AppStateAlertPresentationTests: XCTestCase {
 
     XCTAssertEqual(
       recorder.presentations.count, 1,
-      "queued alert must not be dragged forward while Omi is behind System Settings")
+      "queued alert must not be dragged forward while 小蜗 is behind System Settings")
 
-    // Omi becomes active again; the queued alert presents on the next window.
+    // 小蜗 becomes active again; the queued alert presents on the next window.
     windowSource.window = window
     NotificationCenter.default.post(name: NSApplication.didBecomeActiveNotification, object: nil)
     await Task.yield()
@@ -272,7 +272,7 @@ final class AppStateAlertPresentationTests: XCTestCase {
     XCTAssertEqual(
       recorder.presentations,
       [
-        .init(title: "Omi Needs Microphone Access", message: "Enable Omi under System Settings.", window: window),
+        .init(title: "小蜗 Needs Microphone Access", message: "Enable 小蜗 under System Settings.", window: window),
         .init(title: "Device Not Connected", message: "Connect your wearable device first.", window: window),
       ])
   }
@@ -290,7 +290,7 @@ final class AppStateAlertPresentationTests: XCTestCase {
 
     let window = NSWindow()
     windowSource.window = window
-    presenter.present(title: "Omi Needs Microphone Access", message: "Enable Omi under System Settings.") {
+    presenter.present(title: "小蜗 Needs Microphone Access", message: "Enable 小蜗 under System Settings.") {
       presenter.pauseQueueUntilAppActive()
     }
     presenter.present(title: "Device Not Connected", message: "Connect your wearable device first.")
@@ -314,7 +314,7 @@ final class AppStateAlertPresentationTests: XCTestCase {
     XCTAssertEqual(
       recorder.presentations,
       [
-        .init(title: "Omi Needs Microphone Access", message: "Enable Omi under System Settings.", window: window),
+        .init(title: "小蜗 Needs Microphone Access", message: "Enable 小蜗 under System Settings.", window: window),
         .init(title: "Device Not Connected", message: "Connect your wearable device first.", window: window),
       ])
   }

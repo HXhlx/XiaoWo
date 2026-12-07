@@ -40,7 +40,7 @@ export function PrivacyTab(): React.JSX.Element {
   }
 
   // "Screen Sharing in Chat" (Mac's chatScreenshotSharingEnabled, default ON).
-  // The consent gate for the model-invoked capture_screen tool: on → Omi may
+  // The consent gate for the model-invoked capture_screen tool: on → 小蜗 may
   // capture the screen when you ask about it; off → the tool is refused. Turning
   // it on captures nothing by itself — it only permits the tool.
   const [screenShareInChat, setScreenShareInChat] = useState<boolean | null>(null)
@@ -95,7 +95,7 @@ export function PrivacyTab(): React.JSX.Element {
       <SettingRow
         icon={EyeOff}
         dot={hudProtected ? 'on' : 'off'}
-        title={t('Hide the Omi bar from screen sharing', '屏幕共享时隐藏悬浮栏')}
+        title={t('Hide the 小蜗 bar from screen sharing', '屏幕共享时隐藏悬浮栏')}
         subtitle={t(
           'Excludes the top-edge bar from screenshots, recordings, and shared screens. Turn off if you want it visible in captures.',
           '把顶部悬浮栏从截图、录屏和共享屏幕中排除。想让它在捕获中可见就关闭。'
@@ -106,7 +106,7 @@ export function PrivacyTab(): React.JSX.Element {
             on={!!hudProtected}
             onChange={toggleHudProtection}
             disabled={hudProtected === null}
-            label={t('Hide the Omi bar from screen sharing', '屏幕共享时隐藏悬浮栏')}
+            label={t('Hide the 小蜗 bar from screen sharing', '屏幕共享时隐藏悬浮栏')}
           />
         }
       />
@@ -115,10 +115,10 @@ export function PrivacyTab(): React.JSX.Element {
         dot={screenShareInChat ? 'on' : 'off'}
         title={t('Screen Sharing in Chat', '聊天中的屏幕共享')}
         subtitle={t(
-          "Let Omi capture your screen when you ask about what's on it. Omi only captures when you ask — turning this on doesn't share anything on its own.",
+          "Let 小蜗 capture your screen when you ask about what's on it. 小蜗 only captures when you ask — turning this on doesn't share anything on its own.",
           '当你询问屏幕内容时允许小蜗截屏。小蜗只在你开口时截取 —— 开启本身不会共享任何内容。'
         )}
-        keywords="screen sharing chat capture screenshot ask omi see my screen vision"
+        keywords="screen sharing chat capture screenshot ask 小蜗 see my screen vision"
         control={
           <Toggle
             on={!!screenShareInChat}
@@ -132,7 +132,7 @@ export function PrivacyTab(): React.JSX.Element {
         icon={ShieldCheck}
         title={t('On-device by default', '默认本地存储')}
         subtitle={t(
-          'Your screen timeline, file index, and app usage stay on this PC. Only synthesized facts (memories) are sent to your Omi account, and only for features you turn on.',
+          'Your screen timeline, file index, and app usage stay on this PC. Only synthesized facts (memories) are sent to your 小蜗 account, and only for features you turn on.',
           '你的屏幕时间线、文件索引和应用使用记录都留在这台电脑。只有合成的事实（记忆）会发送到你的账户，且仅限你开启的功能。'
         )}
         keywords="privacy local data on-device cloud"

@@ -439,7 +439,7 @@ export class RunToolCapabilityBroker {
     const projection = relayAdapterId(capability.adapterId);
     const normalized = normalizeOmiToolName(projection, input.toolName).canonicalName;
     const tool = toolManifestEntry(normalized);
-    if (!tool) this.reject("tool_not_manifested", "Tool is absent from the canonical Omi manifest");
+    if (!tool) this.reject("tool_not_manifested", "Tool is absent from the canonical 小蜗 manifest");
     if (capability.builtInToolPolicy === "read_only" && tool.annotations.readOnlyHint !== true) {
       this.reject("tool_not_allowed", "Ask-mode service runs have hard read-only tool authority");
     }

@@ -5,7 +5,7 @@ import SwiftUI
 ///
 /// It is a chip rather than a sentence in the prose because the measurement it
 /// exists for is whether the reader takes it: a tap is an unambiguous accept,
-/// and it sends the exact question Omi offered rather than whatever the reader
+/// and it sends the exact question 小蜗 offered rather than whatever the reader
 /// retypes. The secondary hint appears only where push-to-talk is actually
 /// available — offering a shortcut that does nothing on this surface is worse
 /// than offering none.

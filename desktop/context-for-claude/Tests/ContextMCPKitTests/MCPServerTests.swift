@@ -9,7 +9,7 @@ import XCTest
 ///
 /// The framing rules are the whole contract: one JSON object per line, a notification is never
 /// answered, and a failing tool comes back as a *result* the model can read rather than an error the
-/// client swallows. Getting any of these wrong looks like "Omi is not connected" and nothing else.
+/// client swallows. Getting any of these wrong looks like "小蜗 is not connected" and nothing else.
 final class MCPServerTests: XCTestCase {
 
     // MARK: - Handshake

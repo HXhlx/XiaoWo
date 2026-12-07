@@ -68,7 +68,7 @@ extension ProactiveAssistantsPlugin {
   /// This fallback exists because `latestCapturedFrame` is nil whenever the user is moving
   /// around — but it is *also* nil precisely when the frontmost app is excluded, since the
   /// capture gate refuses those. Without this check the probe would reach for the shutter
-  /// exactly in the apps the user asked Omi never to look at, and send the result to a
+  /// exactly in the apps the user asked 小蜗 never to look at, and send the result to a
   /// model. The excluded case must be decided before anything is captured, not filtered
   /// afterwards.
   private func captureActiveWindowRespectingExclusions(

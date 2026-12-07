@@ -3,12 +3,12 @@ import XCTest
 
 @testable import Omi_Computer
 
-/// The two rules that decide whether a keystroke may become the user's Omi chord.
+/// The two rules that decide whether a keystroke may become the user's 小蜗 chord.
 ///
 /// Both were found by walking the live flow: with the shortcut step on screen, a bare `L` typed in
 /// **another application** was captured by the step's global monitor, persisted as
 /// `askOmiShortcut`, and confirmed with "Perfect, that works." — which would have made every `L`
-/// typed anywhere on the Mac open Omi.
+/// typed anywhere on the Mac open 小蜗.
 @MainActor
 final class SBOnboardingShortcutRecordingTests: XCTestCase {
 
@@ -18,7 +18,7 @@ final class SBOnboardingShortcutRecordingTests: XCTestCase {
     XCTAssertTrue(SBOnboardingModel.acceptsRecordingSource(appIsActive: true))
     XCTAssertFalse(
       SBOnboardingModel.acceptsRecordingSource(appIsActive: false),
-      "a key typed in another app must not become the user's Omi chord")
+      "a key typed in another app must not become the user's 小蜗 chord")
   }
 
   // MARK: - What the chord may be

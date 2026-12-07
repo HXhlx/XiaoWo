@@ -128,7 +128,7 @@ final class FloatingBarVoicePlaybackService: NSObject, AVAudioPlayerDelegate, AV
   private var activeRealtimeSlowToolAcknowledgementTransport: String?
   private var lifecycleObservers: [NSObjectProtocol] = []
 
-  /// What this service has recently said, so ambient capture can recognise Omi's own voice
+  /// What this service has recently said, so ambient capture can recognise 小蜗's own voice
   /// coming back through the microphone instead of treating it as the user
   /// (`VoicePlaybackEchoPolicy`). Kept for a window *after* playback ends, because the
   /// transcript of the last words arrives about a second behind the audio.
@@ -158,7 +158,7 @@ final class FloatingBarVoicePlaybackService: NSObject, AVAudioPlayerDelegate, AV
   /// nothing here would know what was said — and the microphone hears it identically. Left
   /// unrecorded, the model's own answer comes back through ambient capture and is attributed
   /// to the user, which is the exact defect `VoicePlaybackEchoPolicy` exists to prevent.
-  /// What matters to the echo check is that Omi said it out loud, not which engine spoke it.
+  /// What matters to the echo check is that 小蜗 said it out loud, not which engine spoke it.
   /// Arrives as a stream, and providers differ on whether each event is the new fragment or
   /// the whole reply so far. Recording every event verbatim would enter the same words over
   /// and over, and a padded history matches more of what a person says — the direction that
@@ -1495,7 +1495,7 @@ enum VoiceSampleUnavailable: Error {
 /// no longer has a silent failure mode, because the copy *is* this type.
 enum FloatingBarAnswerFailureCopy {
   /// The turn finished with no answer content at all — no text, no blocks.
-  static let emptyResponse = "Omi couldn't get an answer for that one."
+  static let emptyResponse = "小蜗 couldn't get an answer for that one."
 
   /// Retired wording. Kept because a transcript written by an older build can
   /// still hold it, and because staying silent on it costs one string.

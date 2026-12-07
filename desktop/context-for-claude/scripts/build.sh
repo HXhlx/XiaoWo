@@ -172,7 +172,7 @@ assert_not_production "Info.plist CFBundleIdentifier" "$TEMPLATE_ID"
 if ! security find-identity -v -p codesigning 2>/dev/null | grep -q "$SIGN_IDENTITY"; then
   # Any self-signed codesigning certificate works. What must not happen is ad-hoc signing: the
   # signature changes on every build, so macOS treats each build as a new app and Screen Recording
-  # and microphone consent are revoked every time — for every Omi app on the machine, not just this
+  # and microphone consent are revoked every time — for every 小蜗 app on the machine, not just this
   # one. A stable identity is what makes the grants stick.
   die "signing identity '$SIGN_IDENTITY' is not in your keychain.
 
@@ -321,9 +321,9 @@ fi
 # Firebase Web API key for project `based-hardware`. This is a public client key by design — it
 # identifies the project to identitytoolkit/securetoken and grants nothing on its own; the user's
 # actual credential is the OAuth code they get in the browser. It is injected at build time rather
-# than committed to this package so there is exactly one copy of it on disk, in the Omi checkout
+# than committed to this package so there is exactly one copy of it on disk, in the 小蜗 checkout
 # that already ships it.
-# Found relative to this checkout: Context for Claude lives at desktop/context-for-claude inside the Omi repo, and the
+# Found relative to this checkout: Context for Claude lives at desktop/context-for-claude inside the 小蜗 repo, and the
 # plist ships at desktop/macos. `OMI_GOOGLE_SERVICE_PLIST` overrides it for a checkout laid out
 # differently. An absolute path to somebody's home directory would build only on their machine.
 GS_PLIST="${OMI_GOOGLE_SERVICE_PLIST:-$PKG_DIR/../macos/Desktop/Sources/GoogleService-Info.plist}"
@@ -386,7 +386,7 @@ log "copied $BUNDLE_COUNT SPM resource bundle(s)"
 # Sign
 #
 # Never ad-hoc ('-'): the runbook records that ad-hoc signing resets Screen Recording consent for
-# every Omi app on this machine. Nested code is signed before the enclosing bundle, otherwise the
+# every 小蜗 app on this machine. Nested code is signed before the enclosing bundle, otherwise the
 # outer seal is computed over an unsigned nested binary and codesign rejects it.
 #
 # Sparkle makes "nested code" mean more than it used to. The framework contains four separately
@@ -403,7 +403,7 @@ log "copied $BUNDLE_COUNT SPM resource bundle(s)"
 # belongs on a downloader or on an installer helper, and granting it would widen the attack surface
 # of the one component whose whole job is to execute code it fetched from the internet.
 # ---------------------------------------------------------------------------------------------
-[[ "$SIGN_IDENTITY" != "-" ]] || die "ad-hoc signing is forbidden — it resets Screen Recording consent for every Omi app"
+[[ "$SIGN_IDENTITY" != "-" ]] || die "ad-hoc signing is forbidden — it resets Screen Recording consent for every 小蜗 app"
 assert_not_production "signing target" "$APP_BUNDLE"
 
 # Signs one piece of nested code with no entitlements. A secure timestamp is added only for a real

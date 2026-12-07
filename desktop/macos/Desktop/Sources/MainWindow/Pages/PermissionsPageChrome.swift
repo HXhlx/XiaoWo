@@ -14,7 +14,7 @@ enum PermissionNavSymbol {
 /// Granted rows are a compact status list, not empty disclosures. The success banner is the
 /// settled-state signal; the page title itself stays "Permissions" in both states.
 enum PermissionsPageChrome {
-  static let allGrantedMessage = "All permissions granted! Omi is ready to use."
+  static let allGrantedMessage = "All permissions granted! 小蜗 is ready to use."
   static let headerTitle = "Permissions"
 
   /// Settled state keeps the green check. Missing grants do not wear a warning glyph here —
@@ -62,7 +62,7 @@ enum PermissionsPageChrome {
   static func fullDiskAccessNeedsAction(granted: Bool) -> Bool { !granted }
   static func automationNeedsAction(granted: Bool) -> Bool { !granted }
 
-  /// Permissions Omi cannot run without. Asserted equal to the universe of
+  /// Permissions 小蜗 cannot run without. Asserted equal to the universe of
   /// `AppState.missingPermissions`, because those two sets diverged once: Accessibility was
   /// required by the app and absent from the page, so the sidebar wore a warning that the page
   /// offered no way to clear, and "All permissions granted" was unreachable on a machine with
@@ -75,7 +75,7 @@ enum PermissionsPageChrome {
   ///
   /// They get a row because a revoked grant is otherwise invisible after onboarding — the probes
   /// run at every launch and nothing ever displays them. They deliberately stay out of
-  /// `missingPermissions`: a user with no Omi wearable should not be told Bluetooth is missing,
+  /// `missingPermissions`: a user with no 小蜗 wearable should not be told Bluetooth is missing,
   /// and a warning that cannot be resolved by anyone who does not want the feature is noise.
   static let supportingKinds: Set<String> = [
     "Bluetooth", "Full Disk Access", "Automation",

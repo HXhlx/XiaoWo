@@ -18,7 +18,7 @@ const SCAFFOLDING = [
   /^(?:and )?that'?s (?:all|everything)\b/i,
   /^is there anything\b/i,
   /^i (?:currently )?(?:remember|have stored|don'?t have)\b.*(?:memor|the following|about you)/i,
-  // Omi's own export stamp ("_Exported <date> · N memories_", italics already
+  // 小蜗's own export stamp ("_Exported <date> · N memories_", italics already
   // stripped) — so a user who exports and re-imports doesn't inject it as a memory.
   /^exported\s+\d{4}-\d{2}-\d{2}\b/i
 ]
@@ -43,7 +43,7 @@ function isMarkdownFence(line: string): boolean {
 }
 
 // A markdown heading line is structural, never a memory. The exporter renders
-// its title ("# Omi Memories") and every category ("## Personal") as headings,
+// its title ("# 小蜗 Memories") and every category ("## Personal") as headings,
 // and section headers in any pasted dump are labels, not memories. Detected on
 // the RAW line — before stripFormatting would turn "## Personal" into the bogus
 // memory "Personal".

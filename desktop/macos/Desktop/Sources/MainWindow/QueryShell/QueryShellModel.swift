@@ -136,7 +136,7 @@ enum QueryShellMode: Equatable, Sendable {
   case answer
 
   /// What Home is when it first appears: the conversation. Opening the app is opening a chat with
-  /// Omi; the spine/search surface stays one `esc` (or `‹ Results`) away rather than being the
+  /// 小蜗; the spine/search surface stays one `esc` (or `‹ Results`) away rather than being the
   /// landing page.
   static let homeDefault: QueryShellMode = .answer
 
@@ -184,10 +184,10 @@ enum ChatComposerAutomationSnapshot {
 ///
 /// The chat composer used to say `Ask a follow-up…` whenever it stood under the conversation,
 /// including the moment after the reader cleared it: an invitation to follow up on nothing. It now
-/// says the one thing it always means — `Ask Omi` — whatever the transcript holds. Only the search
+/// says the one thing it always means — `Ask 小蜗` — whatever the transcript holds. Only the search
 /// placement carries a different prompt, because it is a different control.
 enum QueryComposerPlaceholder {
-  static let chat = "Ask Omi"
+  static let chat = "Ask 小蜗"
 
   static func text(mode: QueryShellMode) -> String {
     switch mode {
@@ -279,7 +279,7 @@ enum QueryShellSubmit: Equatable, Sendable {
 /// **One submit, resolved once — including what the field is left holding.**
 ///
 /// The text is a *message*, and a composer that keeps the message it just sent is a composer you
-/// have to empty by hand before you can write the next one: the `Ask Omi` placeholder was
+/// have to empty by hand before you can write the next one: the `Ask 小蜗` placeholder was
 /// unreachable, a second `⏎` re-sent the question verbatim, and emptying the field to type a
 /// follow-up used to throw the whole conversation away because an empty field was read as "take me
 /// back to the list".
@@ -376,7 +376,7 @@ struct QueryShellSendLedger: Equatable, Sendable {
 enum QueryShellRoute: Equatable, CaseIterable, Sendable {
   /// A conversation row, and the `Conversations` chip's underlying list.
   case conversation
-  /// The answer thread's citations into what Omi kept.
+  /// The answer thread's citations into what 小蜗 kept.
   case memories
   /// The panel header's `Brain Map ›` **and** the spine's end-of-day card. One destination, so one
   /// case: two controls that landed in different places would be two maps.
@@ -406,7 +406,7 @@ enum QueryShellRoute: Equatable, CaseIterable, Sendable {
 
 /// The one sentence in the panel's top-right corner.
 ///
-/// It has two jobs and they are not the same sentence: at rest it says how much Omi is holding, and
+/// It has two jobs and they are not the same sentence: at rest it says how much 小蜗 is holding, and
 /// under a filter it says how much of that survived the filter. Collapsing them into one string is how
 /// a search surface ends up claiming "0 moments captured" the moment you type a letter.
 ///
@@ -427,7 +427,7 @@ enum QueryShellCount {
   ///
   /// It is one constant rather than three literals so the three branches cannot end up describing
   /// three different corpora — which is the drift that produced the contradiction in the first place.
-  static let scope = "everything Omi has kept"
+  static let scope = "everything 小蜗 has kept"
 
   /// - Parameter isSettled: whether `total` is a finished count. While the account is still paging
   ///   in, the number climbs under the reader — so it says that instead of presenting a moving

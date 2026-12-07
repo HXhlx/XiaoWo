@@ -265,7 +265,7 @@ describe("AcpRuntimeAdapter process spawning", () => {
     }
   });
 
-  it("does not scrub Omi credentials for the built-in ACP (Claude) subprocess", async () => {
+  it("does not scrub 小蜗 credentials for the built-in ACP (Claude) subprocess", async () => {
     const proc = createMockProcess();
     vi.mocked(spawn).mockReturnValue(proc as any);
     // adapterId "acp" uses the built-in nodeBin + acpEntry path (no external command).
@@ -285,7 +285,7 @@ describe("AcpRuntimeAdapter process spawning", () => {
       // Built-in path: spawn(nodeBin, [acpEntry], options) — options at index [2].
       const callArgs = vi.mocked(spawn).mock.calls[0] as readonly unknown[];
       const callEnv = callArgs[2] as { env: Record<string, string> };
-      // The built-in ACP subprocess is Omi's own Claude Code process; it may legitimately
+      // The built-in ACP subprocess is 小蜗's own Claude Code process; it may legitimately
       // need OMI_AUTH_TOKEN (e.g. for pi-mono). Credential scrubbing is only for external commands.
       expect(callEnv.env).toHaveProperty("OMI_AUTH_TOKEN", "should-be-preserved");
       await adapter.stop();
@@ -912,7 +912,7 @@ describe("AdapterRegistry", () => {
     expect(registry.capacity("fake")).toBe(1);
   });
 
-  it("rejects fake adapters that conflate Omi sessionId and adapterNativeSessionId", async () => {
+  it("rejects fake adapters that conflate 小蜗 sessionId and adapterNativeSessionId", async () => {
     const registry = new AdapterRegistry();
     registry.register("fake", () => fakeAdapter("fake"), 1);
     const worker = registry.get("fake").acquire();
@@ -941,7 +941,7 @@ describe("AdapterRegistry", () => {
     await expect(badOpenRegistry.get("bad-open").acquire()!.adapter.openBinding({
       sessionId: "omi-session",
       cwd: "/tmp/work",
-    })).rejects.toThrow("bad-open.openBinding conflated Omi sessionId omi-session with adapterNativeSessionId");
+    })).rejects.toThrow("bad-open.openBinding conflated 小蜗 sessionId omi-session with adapterNativeSessionId");
 
     const badResumeRegistry = new AdapterRegistry();
     badResumeRegistry.register("bad-resume", () => ({
@@ -958,7 +958,7 @@ describe("AdapterRegistry", () => {
       sessionId: "omi-session",
       adapterNativeSessionId: "native-session",
       cwd: "/tmp/work",
-    })).rejects.toThrow("bad-resume.resumeBinding conflated Omi sessionId omi-session with adapterNativeSessionId");
+    })).rejects.toThrow("bad-resume.resumeBinding conflated 小蜗 sessionId omi-session with adapterNativeSessionId");
 
     const badExecuteRegistry = new AdapterRegistry();
     badExecuteRegistry.register("bad-execute", () => ({
@@ -990,7 +990,7 @@ describe("AdapterRegistry", () => {
       },
       () => {},
       new AbortController().signal,
-    )).rejects.toThrow("bad-execute.executeAttempt conflated Omi sessionId omi-session with adapter native session id");
+    )).rejects.toThrow("bad-execute.executeAttempt conflated 小蜗 sessionId omi-session with adapter native session id");
 
     const driftExecuteRegistry = new AdapterRegistry();
     driftExecuteRegistry.register("drift-execute", () => ({

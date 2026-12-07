@@ -12,7 +12,7 @@ import Foundation
 ///
 /// **There is exactly one remote client in this target** — ``OmiBackend`` for
 /// `https://api.omi.me/v1/mcp/*`. Everything else the MCP tools do is local or passes through this
-/// client: the capture database, the main Omi app's `omi.db` (``OmiMemoryStore``), and the query
+/// client: the capture database, the main 小蜗 app's `omi.db` (``OmiMemoryStore``), and the query
 /// stamp. Neither
 /// `ContextCore` nor `ContextMCP` opens a socket. That is why suppressing egress here costs a tool
 /// its *account* half and never its answer — and it is a property worth re-checking rather than

@@ -14,7 +14,7 @@ import SwiftUI
 /// | `.spring(0.18, 0.74)` | `logoHover` |
 /// | `.spring(0.35, 0.75)` / `.spring(0.3, 1.0)` | `hoverMenuExpand` / `hoverMenuCollapse` (defined on the window, where source tests pin them) |
 enum FloatingBarMotion {
-  /// The Ask Omi answer surface appearing or leaving.
+  /// The Ask 小蜗 answer surface appearing or leaving.
   static let responseSurface: Animation = .spring(response: 0.24, dampingFraction: 0.9)
   /// A notch notice card arriving or being replaced by the next one.
   static let notice: Animation = .spring(response: 0.35, dampingFraction: 0.82)

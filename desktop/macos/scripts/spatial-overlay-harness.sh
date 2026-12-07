@@ -200,7 +200,7 @@ run_visual_flow() {
 
 total_start="$(now_seconds)"
 
-echo "Omi desktop spatial overlay harness"
+echo "小蜗 desktop spatial overlay harness"
 echo "repo: $REPO_ROOT"
 echo "desktop: $DESKTOP_DIR"
 echo "git: $(git -C "$REPO_ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"

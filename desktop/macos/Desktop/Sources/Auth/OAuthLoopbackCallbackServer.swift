@@ -177,8 +177,8 @@ final class OAuthLoopbackCallbackServer: @unchecked Sendable {
 
     var documentTitle: String {
       switch self {
-      case .success: return "Signed in - Omi"
-      case .failure, .invalid: return "Authentication failed - Omi"
+      case .success: return "Signed in - 小蜗"
+      case .failure, .invalid: return "Authentication failed - 小蜗"
       }
     }
 
@@ -192,7 +192,7 @@ final class OAuthLoopbackCallbackServer: @unchecked Sendable {
 
     var message: String {
       switch self {
-      case .success: return "You can close this tab and return to Omi."
+      case .success: return "You can close this tab and return to 小蜗."
       case .failure: return "You can close this tab and try again in the app."
       case .invalid: return "This authentication callback was invalid. You can close this tab."
       }
@@ -221,8 +221,8 @@ final class OAuthLoopbackCallbackServer: @unchecked Sendable {
     case (.success, let .some(appOpenURL)):
       let escapedURL = htmlAttributeEscaped(appOpenURL)
       openAppAction = """
-                <p class="open-app-message">Opening Omi… If it doesn’t come to the front, select Open Omi.</p>
-                <a class="open-app-button" id="open-omi" href="\(escapedURL)">Open Omi</a>
+                <p class="open-app-message">Opening 小蜗… If it doesn’t come to the front, select Open 小蜗.</p>
+                <a class="open-app-button" id="open-omi" href="\(escapedURL)">Open 小蜗</a>
         """
     default:
       openAppAction = ""

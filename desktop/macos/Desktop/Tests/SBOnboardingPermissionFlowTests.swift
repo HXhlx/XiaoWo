@@ -633,7 +633,7 @@ final class AppStatePermissionProbeTests: XCTestCase {
   /// The regression this replaced. The projection used to grant the permission whenever a
   /// `CGEvent` tap could be created, and a listen-only session tap is satisfied by **Input
   /// Monitoring**, not Accessibility. On a machine with Input Monitoring granted and the
-  /// Accessibility toggle visibly off, Omi displayed "Granted".
+  /// Accessibility toggle visibly off, 小蜗 displayed "Granted".
   ///
   /// There is no `eventTapWorks` signal any more, so the shape of this test is the assertion:
   /// with TCC false, nothing short of a working AX call may report a grant.
@@ -649,7 +649,7 @@ final class AppStatePermissionProbeTests: XCTestCase {
 
   /// Probing our own process is what made the false positive flip to a clean "Granted" exactly
   /// when the user opened the Permissions page: a process can always read its own accessibility
-  /// tree, permission or not, and Omi is frontmost while its own settings are on screen.
+  /// tree, permission or not, and 小蜗 is frontmost while its own settings are on screen.
   func testProbeCandidatesNeverIncludeThisProcess() {
     let targets = AppState.accessibilityProbeTargets()
     let ownPID = ProcessInfo.processInfo.processIdentifier

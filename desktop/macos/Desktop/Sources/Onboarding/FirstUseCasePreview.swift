@@ -1,7 +1,7 @@
 import OmiTheme
 import SwiftUI
 
-/// The picture beside the chips: a sketch of the site the case opens, with the Omi bar over it
+/// The picture beside the chips: a sketch of the site the case opens, with the 小蜗 bar over it
 /// carrying the question. Drawn, not screenshotted, so it renders identically in both appearances,
 /// weighs nothing, and cannot go stale against a site's real chrome.
 ///
@@ -36,7 +36,7 @@ struct FirstUseCasePreview: View {
     )
     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("\(useCase.siteName) with the Omi bar asking: \(useCase.question)")
+    .accessibilityLabel("\(useCase.siteName) with the 小蜗 bar asking: \(useCase.question)")
   }
 
   // MARK: - Browser chrome

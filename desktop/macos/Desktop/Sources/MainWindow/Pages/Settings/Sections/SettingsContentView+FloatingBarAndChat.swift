@@ -116,7 +116,7 @@ extension SettingsContentView {
             Text("Screen Sharing in Chat")
               .scaledFont(size: OmiType.subheading, weight: .semibold)
               .foregroundColor(Ink.primary)
-            Text("Let Ask Omi capture your screen when you ask about what's on it.")
+            Text("Let Ask 小蜗 capture your screen when you ask about what's on it.")
               .scaledFont(size: OmiType.body)
               .foregroundColor(Ink.secondary)
           }

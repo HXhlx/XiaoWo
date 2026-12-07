@@ -5,7 +5,7 @@
 // Every frame is DRAWN AT ITS NATIVE SIZE (supersampled 4x for anti-aliasing)
 // instead of downscaling one large image — a naive downscale fuses the
 // 8-dot ring into blobs at 16px (found by skeptical icon review, 2026-07-10).
-// The mark is the Omi ring of 8 dots, drawn programmatically so geometry can
+// The mark is the 小蜗 ring of 8 dots, drawn programmatically so geometry can
 // be tuned per size: small frames get a wider ring and guaranteed inter-dot
 // gaps; the listening badge gets a carved transparent moat and edge margin.
 //

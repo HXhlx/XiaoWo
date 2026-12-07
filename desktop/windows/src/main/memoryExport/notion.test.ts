@@ -42,7 +42,7 @@ describe('exportToNotion', () => {
     })
     const body = JSON.parse(init.body)
     expect(body.parent).toEqual({ page_id: 'parent-123' })
-    expect(body.properties.title.title[0].text.content).toBe('Omi Memories')
+    expect(body.properties.title.title[0].text.content).toBe('小蜗 Memories')
     expect(body.children).toHaveLength(3)
     expect(body.children[0].type).toBe('bulleted_list_item')
   })

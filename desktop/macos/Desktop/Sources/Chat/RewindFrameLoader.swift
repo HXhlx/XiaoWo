@@ -11,9 +11,9 @@ struct LoadedRewindFrame: Equatable {
 }
 
 /// Loads Rewind frames for chat surfaces that need "the screen" without
-/// photographing Omi itself.
+/// photographing 小蜗 itself.
 ///
-/// The periodic capture already skips Omi and the user's excluded apps, but
+/// The periodic capture already skips 小蜗 and the user's excluded apps, but
 /// that guarantee is only forward-looking: removing an app from the exclusion
 /// list never purges its existing rows (`RewindSettings.excludedApps` writes
 /// defaults and generation markers only, and the store has no delete-by-app),
@@ -24,8 +24,8 @@ struct LoadedRewindFrame: Equatable {
 final class RewindFrameLoader {
   static let shared = RewindFrameLoader()
 
-  /// Names Omi ships under. `RewindSettings.defaultExcludedApps` already lists
-  /// these, but that list is user-editable and a frame of Omi describing
+  /// Names 小蜗 ships under. `RewindSettings.defaultExcludedApps` already lists
+  /// these, but that list is user-editable and a frame of 小蜗 describing
   /// itself is the exact defect this loader exists to prevent, so they are
   /// filtered unconditionally rather than trusted to the setting.
   static let omiAppNames: Set<String> = [
@@ -73,9 +73,9 @@ final class RewindFrameLoader {
 
   // MARK: - Summon boundary
 
-  /// The screen as the user left it, captured at the instant Omi's window
+  /// The screen as the user left it, captured at the instant 小蜗's window
   /// took the front. This is the one frame the Rewind store can never have:
-  /// the periodic capture excludes Omi, so once Omi is frontmost the newest
+  /// the periodic capture excludes 小蜗, so once 小蜗 is frontmost the newest
   /// stored frame only ages, and frames captured just before the summon sit
   /// in the active video chunk, which cannot be decoded mid-write. Held in
   /// memory only — it reaches the model when the user asks a screen question
@@ -85,7 +85,7 @@ final class RewindFrameLoader {
   private var summonBoundaryOwnerID: String?
 
   /// Capture-and-hold the pre-summon screen. Call at the summon boundary,
-  /// *before* Omi's window orders front. The pixels are grabbed synchronously
+  /// *before* 小蜗's window orders front. The pixels are grabbed synchronously
   /// (the display still shows the outgoing app); the JPEG encode is off-main
   /// and the frame is published only if the owner hasn't switched meanwhile.
   /// Capture and encode are injectable so hermetic tests can arm the
@@ -140,7 +140,7 @@ final class RewindFrameLoader {
   /// first-real-app card) polls here instead of taking a second, racy capture
   /// of a screen its own summon is about to cover. A boundary older than
   /// `date` belongs to an earlier summon and is never returned; when the wait
-  /// expires — Omi already frontmost, capture denied, encode failed — the
+  /// expires — 小蜗 already frontmost, capture denied, encode failed — the
   /// caller falls back like the send-time policy does.
   @MainActor
   func awaitSummonBoundary(
@@ -155,7 +155,7 @@ final class RewindFrameLoader {
     return nil
   }
 
-  /// Whether a row may ever be surfaced: not Omi itself, not a capture-excluded
+  /// Whether a row may ever be surfaced: not 小蜗 itself, not a capture-excluded
   /// app (privacy — exclusion is not retroactive), and not a frame inside the
   /// video chunk still being written.
   func isAttachable(_ screenshot: Screenshot, activeChunkPath: String?) -> Bool {

@@ -217,7 +217,7 @@ extension SettingsContentView {
                 .foregroundColor(Ink.primary)
 
               Text(
-                "On battery, Omi captures your screen less often to save power while keeping text recognition accurate."
+                "On battery, 小蜗 captures your screen less often to save power while keeping text recognition accurate."
               )
               .scaledFont(size: OmiType.body)
               .foregroundColor(Ink.secondary)

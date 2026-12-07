@@ -218,7 +218,7 @@ export const FocusScene: React.FC = () => {
           }}
         >
           <p style={{ color: "#a1a1aa", fontSize: 10, lineHeight: 1.6, margin: 0 }}>
-            Omi detects when you're distracted and gently nudges you back. Track your focus streaks and understand your productivity patterns.
+            小蜗 detects when you're distracted and gently nudges you back. Track your focus streaks and understand your productivity patterns.
           </p>
 
           {/* Activity timeline */}

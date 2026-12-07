@@ -73,12 +73,12 @@ final class NotchMomentsFollowUpCountTests: XCTestCase {
   }
 
   func testSuggestedTaskCardRejectsOrdinaryNotificationText() {
-    XCTAssertNil(SuggestedTaskChatCard.parse("Omi noticed something"))
+    XCTAssertNil(SuggestedTaskChatCard.parse("小蜗 noticed something"))
     XCTAssertNil(SuggestedTaskChatCard.parse("[Suggested task id=] no candidate"))
     XCTAssertNil(SuggestedTaskChatCard.parse("[Suggested task id=cand_1]"))
   }
 
-  // The live-suggestion moment must fire only for a proposal Omi made just now.
+  // The live-suggestion moment must fire only for a proposal 小蜗 made just now.
   // A store load mid-conversation (all ids new to the coordinator, `createdAt`
   // stale) must not announce an old suggestion as a "just now" moment.
 

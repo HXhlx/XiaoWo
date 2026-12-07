@@ -31,22 +31,22 @@ final class QueryShellTests: XCTestCase {
   // MARK: - What the empty bar says
 
   /// Clearing the chat left the bar saying `Ask a follow-up…` over an empty transcript — an
-  /// invitation to follow up on nothing. The composer now says `Ask Omi`, full stop: the prompt
+  /// invitation to follow up on nothing. The composer now says `Ask 小蜗`, full stop: the prompt
   /// does not depend on what the transcript holds, so there is no state for it to get wrong.
   func testTheChatComposerAlwaysSaysAskOmi() {
-    XCTAssertEqual(QueryComposerPlaceholder.text(mode: .answer), "Ask Omi")
-    XCTAssertEqual(QueryComposerPlaceholder.chat, "Ask Omi")
+    XCTAssertEqual(QueryComposerPlaceholder.text(mode: .answer), "Ask 小蜗")
+    XCTAssertEqual(QueryComposerPlaceholder.chat, "Ask 小蜗")
   }
 
   /// `chat_composer_snapshot` must expose the same placeholder/mode the composer draws, or a
-  /// harness cannot assert the Ask Omi prompt through the supported headless bridge (#13201).
+  /// harness cannot assert the Ask 小蜗 prompt through the supported headless bridge (#13201).
   func testChatComposerSnapshotExposesPlaceholderAndMode() {
     let answer = ChatComposerAutomationSnapshot.detail(
       draft: "", stagedAttachments: 0, firstAttachment: "", mode: .answer)
-    XCTAssertEqual(answer["placeholder"], "Ask Omi")
+    XCTAssertEqual(answer["placeholder"], "Ask 小蜗")
     XCTAssertEqual(answer["mode"], "answer")
     QueryShellComposerAutomation.publish(.answer)
-    XCTAssertEqual(QueryShellComposerAutomation.placeholder, "Ask Omi")
+    XCTAssertEqual(QueryShellComposerAutomation.placeholder, "Ask 小蜗")
 
     let results = ChatComposerAutomationSnapshot.detail(
       draft: "priya", stagedAttachments: 0, firstAttachment: "", mode: .results)
@@ -126,7 +126,7 @@ final class QueryShellTests: XCTestCase {
     }
   }
 
-  /// **Opening the app is opening a chat with Omi.** Home lands in the conversation, with the
+  /// **Opening the app is opening a chat with 小蜗.** Home lands in the conversation, with the
   /// spine/search surface one `esc` / `‹ Results` away — not the other way round.
   func testHomeOpensInTheConversation() {
     XCTAssertEqual(QueryShellMode.homeDefault, .answer)
@@ -309,13 +309,13 @@ final class QueryShellTests: XCTestCase {
   func testTheCountLineSaysTheCorpusAtRestAndTheFractionUnderAFilter() {
     XCTAssertEqual(
       QueryShellCount.sentence(matching: 0, total: 3_741, isFiltering: false, isSettled: true),
-      "3,741 moments in everything Omi has kept")
+      "3,741 moments in everything 小蜗 has kept")
     XCTAssertEqual(
       QueryShellCount.sentence(matching: 12, total: 3_741, isFiltering: true, isSettled: true),
-      "12 results · of 3,741 in everything Omi has kept")
+      "12 results · of 3,741 in everything 小蜗 has kept")
     XCTAssertEqual(
       QueryShellCount.sentence(matching: 1, total: 3_741, isFiltering: true, isSettled: true),
-      "1 result · of 3,741 in everything Omi has kept")
+      "1 result · of 3,741 in everything 小蜗 has kept")
   }
 
   /// **Every branch says what it counted.** There is a second counter on this page — the hour rail,
@@ -341,9 +341,9 @@ final class QueryShellTests: XCTestCase {
         "\"\(sentence)\" does not say what it counted, so it only means something next to the rail")
     }
     XCTAssertEqual(
-      states[1], "798 so far · still counting everything Omi has kept",
+      states[1], "798 so far · still counting everything 小蜗 has kept",
       "the unsettled line named no scope at all — it is the one the reader asked about")
-    XCTAssertEqual(states[3], "0 results · of 798 in everything Omi has kept")
+    XCTAssertEqual(states[3], "0 results · of 798 in everything 小蜗 has kept")
   }
 
   /// **The corner has to say all of that inside the corner.** The count is set on one line
@@ -388,14 +388,14 @@ final class QueryShellTests: XCTestCase {
     let counting = QueryShellCount.sentence(
       matching: 0, total: 5_562, isFiltering: false, isSettled: false)
 
-    XCTAssertEqual(counting, "5,562 so far · still counting everything Omi has kept")
+    XCTAssertEqual(counting, "5,562 so far · still counting everything 小蜗 has kept")
     XCTAssertTrue(
       counting.contains("so far"),
       "A count that is still climbing must not claim to be the whole account.")
 
     XCTAssertEqual(
       QueryShellCount.sentence(matching: 0, total: 7_311, isFiltering: false, isSettled: true),
-      "7,311 moments in everything Omi has kept",
+      "7,311 moments in everything 小蜗 has kept",
       "Once hydration finishes the same line settles into a total.")
   }
 
@@ -631,7 +631,7 @@ final class QueryShellTests: XCTestCase {
         ]),
     ]
     let copied = HomeChatTranscript.plainText(messages)
-    XCTAssertEqual(copied, "You: what did priya say about the deadline\n\nomi: She moved it to Friday.")
+    XCTAssertEqual(copied, "You: what did priya say about the deadline\n\n小蜗: She moved it to Friday.")
     XCTAssertFalse(copied.contains("the user is asking"))
   }
 

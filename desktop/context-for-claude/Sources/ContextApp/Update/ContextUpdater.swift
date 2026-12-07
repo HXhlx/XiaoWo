@@ -10,7 +10,7 @@ import Sparkle
 /// to stop. Sparkle draws its sheet from the host bundle — the name, the icon, the current version —
 /// and its release notes from the feed, so an update prompt here says "Context for Claude", shows
 /// this app's icon, and lists this app's changes. Nothing in this file hardcodes a product name for
-/// exactly that reason: the day one is added is the day a user of this app is shown Omi's.
+/// exactly that reason: the day one is added is the day a user of this app is shown 小蜗's.
 ///
 /// **Nothing starts unless ``UpdatePolicy`` says so, and the ordering is not stylistic.**
 /// `SPUStandardUpdaterController(startingUpdater: true, …)` calls `abort()` — a process kill, not an

@@ -4,7 +4,7 @@ import SwiftUI
 /// The first thing a new user sees once onboarding closes.
 ///
 /// Modelled on the "How would you like to use Flow first?" card: pick one of the things people
-/// actually come to Omi for, see where it happens, press one button and be there. It used to list
+/// actually come to 小蜗 for, see where it happens, press one button and be there. It used to list
 /// orientation cues and generic questions, which told the user what they *could* ask and left them on
 /// an empty Home to work out where. Every case here is a concrete place — a Minecraft world, a Figma
 /// file, a compose box, a product page — and "Try it now" opens it with the question already in the
@@ -87,7 +87,7 @@ struct TryAskingPopupView: View {
           .fill(Ink.rowFill)
       )
 
-      Text("How would you like to use Omi first?")
+      Text("How would you like to use 小蜗 first?")
         .inkStyle(.stepHeadline, color: Ink.primary)
         .fixedSize(horizontal: false, vertical: true)
 
@@ -218,7 +218,7 @@ struct PromptSuggestionBanner: View {
     VStack(alignment: .leading, spacing: OmiSpacing.md) {
       Button(action: onOpen) {
         VStack(alignment: .leading, spacing: OmiSpacing.md) {
-          Text("Next step → Ask Omi")
+          Text("Next step → Ask 小蜗")
             .inkStyle(.firstTitle, color: bannerPrimaryText)
 
           Text(

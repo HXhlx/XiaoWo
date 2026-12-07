@@ -25,7 +25,7 @@ Usage: cleanup-omi-tcc.sh [--list] [--apply-tccutil] [--json] [--verbose]
                           [--keep-bundle-id BUNDLE_ID]
                           [--candidate-prefix BUNDLE_ID_PREFIX] [--help]
 
-List or reset Omi-related macOS app bundle privacy permissions.
+List or reset 小蜗-related macOS app bundle privacy permissions.
 
 Default mode is read-only. Apply mode calls `tccutil reset All <bundle-id>` only
 for candidate bundle IDs and still does not edit the TCC SQLite database,
@@ -37,9 +37,9 @@ Options:
   --json           Emit deterministic JSON instead of human-readable text
   --verbose        Include every matching app, preference, and TCC row
   --keep-bundle-id BUNDLE_ID
-                   Preserve this Omi bundle ID. May be passed more than once.
+                   Preserve this 小蜗 bundle ID. May be passed more than once.
   --candidate-prefix BUNDLE_ID_PREFIX
-                   Mark matching Omi bundle IDs as reset candidates. May be
+                   Mark matching 小蜗 bundle IDs as reset candidates. May be
                    passed more than once and is additive with the default
                    com.omi.omi- prefix.
   --help           Show this help
@@ -214,7 +214,7 @@ def app_info(app_path):
 def iter_apps(root):
     if not root.exists():
         return
-    # Keep the scan bounded and deterministic. Omi dev bundles are installed as
+    # Keep the scan bounded and deterministic. 小蜗 dev bundles are installed as
     # direct children of /Applications by run.sh, but include one nested level for
     # user-created folders without walking the entire filesystem.
     try:
@@ -487,16 +487,16 @@ if OUTPUT == "json":
     sys.exit(0)
 
 if not VERBOSE:
-    print("Omi macOS permissions cleanup summary")
+    print("小蜗 macOS permissions cleanup summary")
     print("====================================")
     print(json.dumps(output_inventory(inventory), indent=2, sort_keys=True))
     sys.exit(0)
 
 if MODE == "apply-tccutil":
-    print("Omi macOS permissions cleanup apply (tccutil only)")
+    print("小蜗 macOS permissions cleanup apply (tccutil only)")
     print("==================================================")
 else:
-    print("Omi macOS permissions cleanup inventory (read-only)")
+    print("小蜗 macOS permissions cleanup inventory (read-only)")
     print("====================================================")
 print("Keeps:")
 for bundle_id in inventory["keep_bundle_ids"]:

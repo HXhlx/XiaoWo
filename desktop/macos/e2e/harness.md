@@ -1,4 +1,4 @@
-# Omi Desktop Experience Harness
+# 小蜗 Desktop Experience Harness
 
 `scripts/omi-harness` runs cursor-free desktop experience checks against the local
 automation bridge. Use it to collect behavior, latency, logs, traces, and screenshots
@@ -141,7 +141,7 @@ captures frames concurrently, which avoids missing transitions that finish befor
 a normal action response returns:
 
 ```yaml
-- name: Capture Ask Omi Open Animation
+- name: Capture Ask 小蜗 Open Animation
   visual.action_sequence:
     action: open_ask_omi
     params:

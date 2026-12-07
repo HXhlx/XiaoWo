@@ -68,7 +68,7 @@ struct QueryAnswerThread: View {
 
         // **Not zero.** The assistant's identity mark is drawn in an overlay offset
         // `ChatOmiMarkPlacement.markGutter` to the left of the message column, so a transcript with
-        // no leading inset draws it outside the panel and clips it away — leaving omi's replies as
+        // no leading inset draws it outside the panel and clips it away — leaving 小蜗's replies as
         // bare text with no anchor while the user's keep their capsule. Asking for exactly the
         // gutter the mark needs is what makes the two sides read as a conversation.
         horizontalContentPadding: ChatOmiMarkPlacement.markGutter,

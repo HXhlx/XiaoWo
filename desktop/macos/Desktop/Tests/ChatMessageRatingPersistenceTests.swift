@@ -139,7 +139,7 @@ final class ChatMessageRatingPersistenceTests: XCTestCase {
 
   func testProactiveNotificationRatingResolvesToNotificationSurface() {
     // A thumb on a proactive-notification message (focus/insight/task/memory
-    // card in the transcript) rates the notification, not a general Omi
+    // card in the transcript) rates the notification, not a general 小蜗
     // answer — it must report source="notification" so the admin response
     // quality % can exclude it, no matter which surface the caller passed.
     let notification = ChatMessage(

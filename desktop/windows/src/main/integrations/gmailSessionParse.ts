@@ -94,7 +94,7 @@ export function buildAtomFeedUrl(query: string, feedPath?: string | null): strin
 
 /**
  * Build the Google sign-in URL the login window opens. Starts at accounts.google.com
- * and continues to Gmail once signed in. When the signed-in Omi user's Google email is
+ * and continues to Gmail once signed in. When the signed-in 小蜗 user's Google email is
  * known, add `login_hint` so Google lands on "Continue as <account>" instead of making
  * the user type it; a missing/blank email just opens the normal sign-in (no crash).
  */

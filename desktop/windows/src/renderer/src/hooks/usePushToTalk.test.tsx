@@ -448,7 +448,7 @@ describe('silent-mic escalation (A7b)', () => {
   // Zeros, 1s: totalSec 1 ≥ 0.35, no voiced frames, peak 0 < DEAD_MIC_PEAK → dead-mic.
   const DEAD_1S = new Int16Array(16000)
   const BASE_HINT = 'Mic heard nothing — check your input device in Windows sound settings'
-  const ESCALATED_HINT = 'Mic still silent — check your microphone, or restart Omi'
+  const ESCALATED_HINT = 'Mic still silent — check your microphone, or restart 小蜗'
 
   // A completed dead-mic hold (release → drain → gate 'dead-mic' → terminal).
   const deadHold = async (result: { current: ReturnType<typeof usePushToTalk> }): Promise<void> => {

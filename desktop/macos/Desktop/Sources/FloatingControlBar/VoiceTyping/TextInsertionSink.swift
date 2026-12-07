@@ -229,7 +229,7 @@ final class PasteboardTextInsertionSink: TextInsertionSink {
     return nil
   }
 
-  /// Opening an Omi menu can temporarily hide the focused text element. A
+  /// Opening a 小蜗 menu can temporarily hide the focused text element. A
   /// presentation read must not consume the receipt or decide where to edit.
   var canUndoInsertion: Bool {
     guard let receipt = insertionReceipt else { return false }

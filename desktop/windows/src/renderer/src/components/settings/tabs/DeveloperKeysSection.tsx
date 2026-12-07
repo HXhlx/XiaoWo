@@ -1,6 +1,6 @@
 // Settings → Advanced → "Developer API Keys" subsection: bring-your-own-key
 // (BYOK). Configure at least one LLM provider key (Deepgram is optional) and
-// Omi runs on your keys — the "free forever" plan — with no Omi subscription
+// 小蜗 runs on your keys — the "free forever" plan — with no 小蜗 subscription
 // charge. Ported from the macOS DeveloperKeys section
 // (SettingsContentView+DeveloperKeys.swift): same capability-scoped model,
 // same copy, same up-front live validation before the backend is ever flipped
@@ -32,7 +32,12 @@ const PROVIDERS: { id: ByokProvider; title: string; subtitle: string; displayNam
     subtitle: t('For OpenRouter models.', '用于 OpenRouter 模型。'),
     displayName: 'OpenRouter'
   },
-  { id: 'openai', title: t('OpenAI API Key', 'OpenAI API 密钥'), subtitle: t('For GPT calls.', '用于 GPT 调用。'), displayName: 'OpenAI' },
+  {
+    id: 'openai',
+    title: t('OpenAI API Key', 'OpenAI API 密钥'),
+    subtitle: t('For GPT calls.', '用于 GPT 调用。'),
+    displayName: 'OpenAI'
+  },
   {
     id: 'anthropic',
     title: t('Anthropic API Key', 'Anthropic API 密钥'),
@@ -42,7 +47,10 @@ const PROVIDERS: { id: ByokProvider; title: string; subtitle: string; displayNam
   {
     id: 'gemini',
     title: t('Gemini API Key', 'Gemini API 密钥'),
-    subtitle: t('For proactive AI (memory, tasks, insights, focus).', '用于主动 AI（记忆、任务、洞察、专注）。'),
+    subtitle: t(
+      'For proactive AI (memory, tasks, insights, focus).',
+      '用于主动 AI（记忆、任务、洞察、专注）。'
+    ),
     displayName: 'Gemini'
   },
   {
@@ -146,7 +154,12 @@ export function DeveloperKeysSection(): React.JSX.Element {
     } else if (result.backendError) {
       // The enroll POST failed; the store retains prior enrollment evidence
       // only for keys that still match its accepted fingerprints.
-      setActivationError(t("Couldn't reach Omi to switch on the free plan. Try again.", '无法连接服务器开启免费套餐。请重试。'))
+      setActivationError(
+        t(
+          "Couldn't reach 小蜗 to switch on the free plan. Try again.",
+          '无法连接服务器开启免费套餐。请重试。'
+        )
+      )
     } else {
       // Deactivate DELETE sent (or every LLM key rejected) — the free plan is off.
       if (willValidate) {
@@ -208,16 +221,24 @@ export function DeveloperKeysSection(): React.JSX.Element {
         )}
         <div className="min-w-0">
           <div className="text-[15px] font-semibold text-text-primary">
-            {hasActiveLLMByok ? t('Chat and AI: BYOK keys active', '聊天与 AI：BYOK 密钥已激活') : t('Bring your own keys', '自带密钥')}
+            {hasActiveLLMByok
+              ? t('Chat and AI: BYOK keys active', '聊天与 AI：BYOK 密钥已激活')
+              : t('Bring your own keys', '自带密钥')}
           </div>
           <div className="mt-0.5 text-sm text-text-tertiary">
             {hasActiveLLMByok
-              ? t('Your LLM keys cover supported chat and AI features. Keys stay on this PC.', '你的 LLM 密钥覆盖支持的聊天和 AI 功能。密钥只留在这台电脑。')
-              : t('Add an LLM key for supported chat and AI features. OpenRouter is preferred when configured. Keys stay on this PC — we never store them on our servers.', '添加 LLM 密钥以使用支持的聊天和 AI 功能。配置后优先走 OpenRouter。密钥只留在这台电脑 —— 我们绝不存到服务器。')}
+              ? t(
+                  'Your LLM keys cover supported chat and AI features. Keys stay on this PC.',
+                  '你的 LLM 密钥覆盖支持的聊天和 AI 功能。密钥只留在这台电脑。'
+                )
+              : t(
+                  'Add an LLM key for supported chat and AI features. OpenRouter is preferred when configured. Keys stay on this PC — we never store them on our servers.',
+                  '添加 LLM 密钥以使用支持的聊天和 AI 功能。配置后优先走 OpenRouter。密钥只留在这台电脑 —— 我们绝不存到服务器。'
+                )}
           </div>
           <div className="mt-2 text-sm text-text-tertiary">
             {t(
-              'A validated Deepgram key is required for BYOK transcription. Without it, your Omi transcription allowance and conversation locks still apply.',
+              'A validated Deepgram key is required for BYOK transcription. Without it, your 小蜗 transcription allowance and conversation locks still apply.',
               'BYOK 转写需要一个通过验证的 Deepgram 密钥。没有它，仍按套餐转写额度和对话锁执行。'
             )}
           </div>
@@ -225,8 +246,11 @@ export function DeveloperKeysSection(): React.JSX.Element {
             {hasTranscriptionByok
               ? t('Transcription: Deepgram BYOK', '转写：Deepgram BYOK')
               : validatedProviders
-                ? t('Transcription: Omi plan allowance', '转写：套餐额度')
-                : t('Transcription status unavailable — reopen settings to check', '转写状态不可用 —— 重新打开设置查看')}
+                ? t('Transcription: 小蜗 plan allowance', '转写：套餐额度')
+                : t(
+                    'Transcription status unavailable — reopen settings to check',
+                    '转写状态不可用 —— 重新打开设置查看'
+                  )}
           </div>
         </div>
       </div>
@@ -276,7 +300,11 @@ export function DeveloperKeysSection(): React.JSX.Element {
                 type="button"
                 onClick={() => setReveal((r) => ({ ...r, [id]: !r[id] }))}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-white/45 hover:text-white/75"
-                aria-label={reveal[id] ? t(`Hide ${title}`, `隐藏 ${title}`) : t(`Show ${title}`, `显示 ${title}`)}
+                aria-label={
+                  reveal[id]
+                    ? t(`Hide ${title}`, `隐藏 ${title}`)
+                    : t(`Show ${title}`, `显示 ${title}`)
+                }
               >
                 {reveal[id] ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>

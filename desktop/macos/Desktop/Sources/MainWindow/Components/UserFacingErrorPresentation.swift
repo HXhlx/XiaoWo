@@ -74,23 +74,23 @@ enum UserFacingErrorPresentation {
         case 403:
           return "You don't have permission to do that."
         case 409:
-          return "This changed while Omi was updating. Refresh and try again."
+          return "This changed while 小蜗 was updating. Refresh and try again."
         case 429:
-          return "Omi is busy right now. Try again in a moment."
+          return "小蜗 is busy right now. Try again in a moment."
         case 500...599:
-          return "Omi's service is unavailable right now. Try again."
+          return "小蜗's service is unavailable right now. Try again."
         default:
           return fallback(for: context)
         }
       case .invalidResponse, .decodingError:
-        return "Omi received an unexpected response. Try again."
+        return "小蜗 received an unexpected response. Try again."
       case .memoryDeleteGateBusy:
         if case .memoryDeletion = context {
-          return "Deletion is delayed while Omi finishes another account task. It will retry automatically."
+          return "Deletion is delayed while 小蜗 finishes another account task. It will retry automatically."
         }
-        return "Omi is busy right now. Try again in a moment."
+        return "小蜗 is busy right now. Try again in a moment."
       case .syncRateLimited:
-        return "Omi is busy right now. Try again in a moment."
+        return "小蜗 is busy right now. Try again in a moment."
       case .unsupportedTierScopedBulkMutation:
         return "That option isn't available yet."
       case .syncUploadRejected, .accountCutoverOfflineQueueBlocked:

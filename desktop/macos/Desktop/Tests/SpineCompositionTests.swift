@@ -417,15 +417,15 @@ final class SpineCompositionTests: XCTestCase {
   /// The generated shape the spine actually receives, four times in a row.
   func testAMemoryStatesItsCategoryOnceAndItsSentenceOnce() {
     let copy = SpineFormat.memoryCopy(
-      "Focused on Omi App: Archit is reviewing the Omi app interface, which shows a timeline.")
-    XCTAssertEqual(copy.label, "Focused on Omi App")
-    XCTAssertEqual(copy.body, "Archit is reviewing the Omi app interface, which shows a timeline.")
+      "Focused on 小蜗 App: Archit is reviewing the 小蜗 app interface, which shows a timeline.")
+    XCTAssertEqual(copy.label, "Focused on 小蜗 App")
+    XCTAssertEqual(copy.body, "Archit is reviewing the 小蜗 app interface, which shows a timeline.")
   }
 
   /// The split moves words; it never loses them. Label and body together are the whole memory less
   /// the colon that already separated them.
   func testTheSplitKeepsEveryWordOfTheMemory() {
-    let text = "Focused on Omi Memories: Archit prefers spacious layouts."
+    let text = "Focused on 小蜗 Memories: Archit prefers spacious layouts."
     let copy = SpineFormat.memoryCopy(text)
     let rejoined = [copy.label, copy.body].compactMap { $0 }.joined(separator: ": ")
     XCTAssertEqual(rejoined, text)
@@ -521,7 +521,7 @@ final class SpineCompositionTests: XCTestCase {
     for index in 0..<5_849 {
       memories.append(
         memory(
-          "m\(index)", "Focused on Omi App: note \(index).",
+          "m\(index)", "Focused on 小蜗 App: note \(index).",
           at: date(1 + index % 28, index % 24, index % 60),
           from: index % 3 == 0 ? "c\(index % 995)" : nil))
       if index % memoryPage == memoryPage - 1 {

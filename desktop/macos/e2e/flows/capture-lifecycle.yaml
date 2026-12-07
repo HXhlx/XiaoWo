@@ -230,7 +230,7 @@ steps:
     expect:
       result.detail.present: "true"
       result.detail.title: "Meeting detected"
-      result.detail.message: "Omi is taking notes"
+      result.detail.message: "小蜗 is taking notes"
       result.detail.persistent: "false"
 
   - id: S13

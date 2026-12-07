@@ -4,7 +4,7 @@ import XCTest
 
 // The honesty seams — `nothingFound`, `recallHeadline`, `deepenHistory`, `historyDepthLines`,
 // `isWithinRange`, `screenLagSentence` — are internal on purpose: they are the decisions worth
-// testing, and testing them through a live Omi account would be neither hermetic nor possible.
+// testing, and testing them through a live 小蜗 account would be neither hermetic nor possible.
 @testable import ContextMCPKit
 
 /// The twelve tools: their declarations, their date arguments, and what they say when there is
@@ -67,7 +67,7 @@ final class ToolsTests: XCTestCase {
 
             for (name, property) in properties {
                 // JSON Schema allows a union, and `transcript.session_id` is genuinely one: a
-                // session is a local integer id until it has been uploaded, and Omi's UUID after.
+                // session is a local integer id until it has been uploaded, and 小蜗's UUID after.
                 let declared = property["type"]
                 let isSingle = declared?.stringValue != nil
                 let isUnion = (declared?.arrayValue?.allSatisfy { $0.stringValue != nil }) == true
@@ -99,19 +99,19 @@ final class ToolsTests: XCTestCase {
             name: "create_memory",
             arguments: ["content": .string("Nik is the founder")],
             store: nil)
-        XCTAssertTrue(create.contains("no Omi MCP API key is configured"), create)
+        XCTAssertTrue(create.contains("no 小蜗 MCP API key is configured"), create)
 
         let edit = try toolText(
             name: "edit_memory",
             arguments: ["memory_id": .string("memory-1"), "content": .string("corrected")],
             store: nil)
-        XCTAssertTrue(edit.contains("no Omi MCP API key is configured"), edit)
+        XCTAssertTrue(edit.contains("no 小蜗 MCP API key is configured"), edit)
 
         let delete = try toolText(
             name: "delete_memory",
             arguments: ["memory_id": .string("memory-1")],
             store: nil)
-        XCTAssertTrue(delete.contains("no Omi MCP API key is configured"), delete)
+        XCTAssertTrue(delete.contains("no 小蜗 MCP API key is configured"), delete)
     }
 
     // MARK: - Date arguments
@@ -269,7 +269,7 @@ final class ToolsTests: XCTestCase {
             // **Either disclosure counts, and the reason there are two is worth recording.**
             //
             // The tool has two ways of saying the local read failed, and which one it reaches for
-            // depends on whether the *Omi* half found anything: with nothing to show it prints the
+            // depends on whether the *小蜗* half found anything: with nothing to show it prints the
             // reader-fault footer, and with related memories to show it leads with the headline
             // instead. This assertion used to name only the footer, and it held for one reason —
             // `ContextPaths.omiDatabaseURL` was resolving to an empty test fixture rather than to
@@ -361,8 +361,8 @@ final class ToolsTests: XCTestCase {
 
         let localOnly = Tools.nothingFound(
             what: "conversations", localSearched: true, omiSearched: false,
-            omiClause: "no Omi MCP API key is configured")
-        XCTAssertTrue(localOnly.contains("The Omi account was **not** searched"), localOnly)
+            omiClause: "no 小蜗 MCP API key is configured")
+        XCTAssertTrue(localOnly.contains("The 小蜗 account was **not** searched"), localOnly)
 
         let omiOnly = Tools.nothingFound(
             what: "conversations", localSearched: false, omiSearched: true, omiClause: "it was searched")
@@ -371,7 +371,7 @@ final class ToolsTests: XCTestCase {
         // Nothing ran at all. This must never read as a result of any kind.
         let neither = Tools.nothingFound(
             what: "conversations", localSearched: false, omiSearched: false,
-            omiClause: "no Omi MCP API key is configured")
+            omiClause: "no 小蜗 MCP API key is configured")
         XCTAssertTrue(neither.contains("No search ran"), neither)
         XCTAssertTrue(neither.contains("not a negative result"), neither)
     }
@@ -513,7 +513,7 @@ final class ToolsTests: XCTestCase {
     }
 
     /// `conversations` prints the same kind of promise in its header and used to leave it entirely
-    /// to whichever half answered — the local query, and an Omi endpoint whose date bounds are a
+    /// to whichever half answered — the local query, and a 小蜗 endpoint whose date bounds are a
     /// request rather than a guarantee. A conversation listed under a window it falls outside is the
     /// worst shape this failure takes: the reader is confident about the wrong slice of the day.
     func testConversationsListsOnlyWhatIsInsideTheRangeItPrints() throws {
@@ -579,7 +579,7 @@ final class ToolsTests: XCTestCase {
 
     // MARK: - The two halves are not equally fresh
 
-    /// Omi ingests screen text hours after it happened while conversations arrive in minutes, so the
+    /// 小蜗 ingests screen text hours after it happened while conversations arrive in minutes, so the
     /// freshest screen data is exactly what the account half cannot see. Unsaid, a model reads that
     /// gap as "the user was not looking at that".
     func testScreenWarnsThatTheOmiHalfLagsHoursBehind() {
@@ -587,7 +587,7 @@ final class ToolsTests: XCTestCase {
 
         let live = Tools.screenLagSentence(until: nil, now: now)
         XCTAssertTrue(
-            live?.contains("not synced to Omi yet") == true,
+            live?.contains("not synced to 小蜗 yet") == true,
             "an unbounded screen query must carry the lag caveat, said: \(live ?? "nothing")")
         XCTAssertNotNil(
             Tools.screenLagSentence(until: now - 600, now: now),
@@ -708,7 +708,7 @@ final class ToolsTests: XCTestCase {
 
     // MARK: - The sync watermark, carried on the answer
 
-    /// A caller who asks `screen` for "the last hour" gets nothing from the Omi half whether or not
+    /// A caller who asks `screen` for "the last hour" gets nothing from the 小蜗 half whether or not
     /// the user was at their screen, because that half runs hours behind. Finding out which used to
     /// take a second `status` call — so the answer now carries the watermark itself.
     func testScreenCarriesTheSyncWatermarkWithoutASecondStatusCall() throws {
@@ -771,8 +771,8 @@ final class ToolsTests: XCTestCase {
         // be a number with no evidence behind it at all.
         let unread = Tools.screenWatermark(
             newestOmiScreenRow: nil, accountRead: false,
-            notReadClause: "no Omi MCP API key is configured", estimateReason: "", now: now)
-        XCTAssertEqual(unread, .unavailable("no Omi MCP API key is configured"))
+            notReadClause: "no 小蜗 MCP API key is configured", estimateReason: "", now: now)
+        XCTAssertEqual(unread, .unavailable("no 小蜗 MCP API key is configured"))
         let unreadText = Tools.screenWatermarkSentence(unread)
         XCTAssertTrue(unreadText.contains("unknown"), unreadText)
         XCTAssertFalse(

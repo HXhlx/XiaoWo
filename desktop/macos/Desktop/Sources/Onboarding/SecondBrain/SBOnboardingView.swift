@@ -19,7 +19,7 @@ enum SBOnboardingPanelLayout {
   }
 }
 
-/// The Second Brain conversational onboarding — a chat with Omi that streams
+/// The Second Brain conversational onboarding — a chat with 小蜗 that streams
 /// word-by-word and performs real side-effects. Replaces the legacy wizard.
 ///
 /// **It paints exactly one ground, and that ground is the app's glass.** A full-bleed dune photograph
@@ -74,7 +74,7 @@ struct SBOnboardingView: View {
       if model.step == .context {
         refreshContextStates()
       }
-      // Granting a permission means leaving Omi for System Settings and coming
+      // Granting a permission means leaving 小蜗 for System Settings and coming
       // back, so this return is the signal a grant may have landed — not a 20s
       // poll that Full Disk Access and Accessibility routinely outlive.
       model.recheckActivePermission()
@@ -137,7 +137,7 @@ struct SBOnboardingView: View {
             if model.typing {
               HStack(spacing: 10) {
                 SBLogo(size: 16, spinning: true)
-                Text("Omi is typing…").inkStyle(InkType.statusLabel, color: Ink.secondary)
+                Text("小蜗 is typing…").inkStyle(InkType.statusLabel, color: Ink.secondary)
               }
             }
             if model.showWidget {
@@ -251,7 +251,7 @@ struct SBOnboardingView: View {
     if msg.isOmi { omiRow(msg.text) } else { meRow(msg.text) }
   }
 
-  /// Omi's turn. `prose` is the one role that carries paragraphs, and it is the reading rung — this
+  /// 小蜗's turn. `prose` is the one role that carries paragraphs, and it is the reading rung — this
   /// is a sentence someone reads, not a label they glance at.
   private func omiRow(_ text: String) -> some View {
     HStack(alignment: .top, spacing: 10) {
@@ -263,7 +263,7 @@ struct SBOnboardingView: View {
     }
   }
 
-  /// The user's own turn, which is why it is `primary` against Omi's `secondary`: on this card the
+  /// The user's own turn, which is why it is `primary` against 小蜗's `secondary`: on this card the
   /// thing you said is the thing you look back for.
   private func meRow(_ text: String) -> some View {
     HStack {
@@ -336,7 +336,7 @@ struct SBOnboardingView: View {
         trustRow("YOURS") { Text("Pause me anytime. Delete anything, forever.") }
       }
       .glassCard(cornerRadius: PageGlass.rowRadius)
-      SBInkButton(title: "Set up Omi →", isDefaultAction: true) { model.answerPromise() }
+      SBInkButton(title: "Set up 小蜗 →", isDefaultAction: true) { model.answerPromise() }
     }
   }
 
@@ -484,7 +484,7 @@ struct SBOnboardingView: View {
         Button {
           model.acceptPermissionRelaunch(key)
         } label: {
-          Text("Reopen Omi").frame(maxWidth: .infinity)
+          Text("Reopen 小蜗").frame(maxWidth: .infinity)
         }
         .buttonStyle(InkButtonStyle(kind: .primary))
         // The escape, with the consequence spelled out — never gate a step on something macOS cannot
@@ -520,7 +520,7 @@ struct SBOnboardingView: View {
         .buttonStyle(InkButtonStyle(kind: action == .recheck ? .secondary : .primary))
         // The escape is a **link, not a capsule**. Two full-width pills stacked read as a choice
         // between equals, and this choice is not between equals: every permission on this card is
-        // something Omi cannot work without, and the skip is the exit, not the alternative. The
+        // something 小蜗 cannot work without, and the skip is the exit, not the alternative. The
         // capsule this replaces was itself a correction of a bare `.plain` caption that people
         // missed — so the link keeps what that correction was actually buying: an underline and a
         // pointing-hand cursor, so it still reads as pressable, and `skipLinkMinHeight` of target so
@@ -696,7 +696,7 @@ struct SBOnboardingView: View {
       .buttonStyle(.plain)
       if model.shortcutRecording {
         // A bare key is refused (`acceptsRecordedChord`) because a global bare `L` would make every
-        // `L` typed anywhere open Omi. The refusal used to be silent, so the step looked broken to
+        // `L` typed anywhere open 小蜗. The refusal used to be silent, so the step looked broken to
         // anyone who pressed one; this is the refusal said out loud, in place of the instruction it
         // has just answered.
         Text(
@@ -783,7 +783,7 @@ struct SBOnboardingView: View {
         }
       }
       // Skip for now is always offered, so the step never traps someone whose demo did not fire;
-      // Continue replaces it once Omi has answered (`SBOnboardingModel.screenDemoFooter`).
+      // Continue replaces it once 小蜗 has answered (`SBOnboardingModel.screenDemoFooter`).
       Group {
         switch model.screenDemoFooter {
         case .continue:
@@ -956,7 +956,7 @@ struct SBOnboardingView: View {
     VStack(alignment: .leading, spacing: 14) {
       ReferralProgramView(showsIntroduction: false)
 
-      SBInkButton(title: "Take me to Omi", isDefaultAction: true) {
+      SBInkButton(title: "Take me to 小蜗", isDefaultAction: true) {
         model.finishReferral()
       }
     }

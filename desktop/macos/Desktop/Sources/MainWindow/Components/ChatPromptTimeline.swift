@@ -366,7 +366,7 @@ struct ChatPromptTimelineOverlay: View {
   }
 }
 
-/// What a mark is: the question, and how omi started answering it.
+/// What a mark is: the question, and how 小蜗 started answering it.
 ///
 /// Built as a floating panel rather than a filled rectangle. A fill the colour of
 /// the canvas *is* the canvas — the first version was a near-black card on a

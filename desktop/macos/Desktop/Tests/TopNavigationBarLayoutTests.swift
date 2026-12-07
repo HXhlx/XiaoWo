@@ -205,12 +205,12 @@ final class TopNavigationBarLayoutTests: XCTestCase {
       hubPill?.icon, "clock.arrow.circlepath",
       "the Brain pill must not wear Rewind's section glyph")
     // Chat is a peer pill, not a brand mark: the eight-dot mark belongs to the query bar, where it
-    // animates while Omi is answering. The pill wears a chat glyph because the page IS the chat.
+    // animates while 小蜗 is answering. The pill wears a chat glyph because the page IS the chat.
     XCTAssertEqual(ShellDestination.home.navItem, .dashboard)
     XCTAssertEqual(ShellDestination.home.reach, .topBar)
     XCTAssertEqual(
       TopNavigationRoutes.primaryItems.first?.icon, "bubble.left.and.text.bubble.right",
-      "Chat must not spend the Omi mark on a static nav glyph")
+      "Chat must not spend the 小蜗 mark on a static nav glyph")
 
   }
 

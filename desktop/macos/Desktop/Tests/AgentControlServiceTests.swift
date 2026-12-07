@@ -379,7 +379,7 @@ final class AgentControlServiceTests: XCTestCase {
   /// The raw-value routing table must recognize the persisted Claude
   /// spelling: "claudeCode" is what Settings writes for the Claude provider,
   /// and collapsing it to piMono would silently route Claude users to the
-  /// Omi AI agent.
+  /// 小蜗 AI agent.
   func testHarnessModeFromRawValueRecognizesPersistedClaudeCodeSpelling() {
     XCTAssertEqual(AgentRuntimeRouting.harnessMode(from: "claudeCode"), .acp)
     XCTAssertEqual(AgentRuntimeRouting.harnessMode(from: "acp"), .acp)

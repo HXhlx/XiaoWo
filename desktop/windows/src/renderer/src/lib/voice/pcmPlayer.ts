@@ -2,7 +2,7 @@
 // 24kHz downlink path. All buffer math lives in playerCore (node-tested); the
 // worklet (playerWorklet.ts) hosts one PlayerCore; this wrapper owns the
 // AudioContext, the sink (setSinkId so AEC references the device actually
-// playing Omi's voice), and the started/drained edges the echo gate keys off.
+// playing 小蜗's voice), and the started/drained edges the echo gate keys off.
 //
 // `?worker&url` is load-bearing: a plain `?url` import ships RAW TypeScript in
 // production builds and addModule rejects (Phase 2 lesson — capture died

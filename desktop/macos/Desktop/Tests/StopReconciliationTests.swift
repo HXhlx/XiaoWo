@@ -19,7 +19,7 @@ final class StopReconciliationTests: XCTestCase {
 
     XCTAssertEqual(desktopSource, .desktop, "Desktop source should match")
     XCTAssertNotEqual(phoneSource, .desktop, "Phone source should not match desktop filter")
-    XCTAssertNotEqual(omiSource, .desktop, "Omi source should not match desktop filter")
+    XCTAssertNotEqual(omiSource, .desktop, "小蜗 source should not match desktop filter")
   }
 
   // MARK: - Legacy Timestamp Fallback Validation

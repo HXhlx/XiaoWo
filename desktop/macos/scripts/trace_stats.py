@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate omi QueryTracer traces for benchmarking.
+"""Aggregate 小蜗 QueryTracer traces for benchmarking.
 
 Reads ~/Library/Logs/Omi/traces.jsonl (one JSON trace per line) and prints
 median/p90 stats per metric, per span, and per flagged gap. Can save a labeled

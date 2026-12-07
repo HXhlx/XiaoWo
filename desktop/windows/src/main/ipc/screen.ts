@@ -12,12 +12,15 @@ import { latestRewindFrame } from './db'
 const READ_TIMEOUT_MS = 4500
 
 // Last-resort: capture the primary screen via desktopCapturer and OCR it. Slow
-// (getSources can take seconds) and would include Omi's own window, so it's only
+// (getSources can take seconds) and would include 小蜗's own window, so it's only
 // used when Rewind has no frame yet (capture just enabled / disabled).
 async function desktopCapturerOcr(): Promise<string> {
   try {
     const primaryId = await getPrimarySourceId().catch((error: unknown) => {
-      console.warn('[screen:readNow] primary source lookup failed; falling back to first screen:', error)
+      console.warn(
+        '[screen:readNow] primary source lookup failed; falling back to first screen:',
+        error
+      )
       return null
     })
     const sources = await desktopCapturer.getSources({

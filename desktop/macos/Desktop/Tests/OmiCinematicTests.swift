@@ -138,7 +138,7 @@ final class OmiCinematicTests: XCTestCase {
     XCTAssertFalse(OmiSoundEffect.chime.isChrome)
   }
 
-  // MARK: - The Omi mark's per-dot arrival
+  // MARK: - The 小蜗 mark's per-dot arrival
 
   /// `clamp(placed · 8 − i, 0, 1)`: one progress value, eight staggered entrances.
   func testDotArrivalIsStaggeredAcrossThePlacedProgress() {

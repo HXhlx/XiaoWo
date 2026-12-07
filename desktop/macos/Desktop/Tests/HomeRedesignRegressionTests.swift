@@ -434,9 +434,9 @@ final class ChatRowPresentationTests: XCTestCase {
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
         title: "Focus",
-        body: "Meet with Aryan Gupta for Omi project discussion",
+        body: "Meet with Aryan Gupta for 小蜗 project discussion",
         kind: .suggestion),
-      "Meet with Aryan Gupta for Omi project discussion")
+      "Meet with Aryan Gupta for 小蜗 project discussion")
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
         title: "Insight",
@@ -474,14 +474,14 @@ final class ChatRowPresentationTests: XCTestCase {
   func testChatDisplayDropsARedundantCategoryFirstLineForEveryKind() {
     XCTAssertEqual(
       FloatingControlBarManager.chatDisplayText(
-        "Focus\nMeet with Aryan Gupta for Omi project discussion",
+        "Focus\nMeet with Aryan Gupta for 小蜗 project discussion",
         kind: .suggestion),
-      "Meet with Aryan Gupta for Omi project discussion")
+      "Meet with Aryan Gupta for 小蜗 project discussion")
     XCTAssertEqual(
       FloatingControlBarManager.chatDisplayText(
-        "**Focus**\nMeet with Aryan Gupta for Omi project discussion",
+        "**Focus**\nMeet with Aryan Gupta for 小蜗 project discussion",
         kind: .suggestion),
-      "Meet with Aryan Gupta for Omi project discussion")
+      "Meet with Aryan Gupta for 小蜗 project discussion")
     XCTAssertEqual(
       FloatingControlBarManager.chatDisplayText(
         "Insight\nPR blocked, needs review",
@@ -506,7 +506,7 @@ final class ChatRowPresentationTests: XCTestCase {
       FloatingControlBarManager.chatDisplayText(
         "Integration\nOmi can read your inbox",
         kind: .integration),
-      "Omi can read your inbox")
+      "小蜗 can read your inbox")
     // Unique headlines stay, including when they share a function word with the badge.
     XCTAssertEqual(
       FloatingControlBarManager.chatDisplayText(
@@ -518,10 +518,10 @@ final class ChatRowPresentationTests: XCTestCase {
   func testFloatingBarCardPromotesTheMessageWhenTheTitleIsCategoryChrome() {
     let focus = FloatingControlBarManager.notificationCardCopy(
       title: "Focus",
-      message: "Meet with Aryan Gupta for Omi project discussion",
+      message: "Meet with Aryan Gupta for 小蜗 project discussion",
       kind: .suggestion)
     XCTAssertEqual(focus.caption, "Focus")
-    XCTAssertEqual(focus.heading, "Meet with Aryan Gupta for Omi project discussion")
+    XCTAssertEqual(focus.heading, "Meet with Aryan Gupta for 小蜗 project discussion")
     XCTAssertNil(focus.detail)
     XCTAssertEqual(focus.systemImage, ProactiveNotificationBadge.suggestionSystemImage)
 
@@ -558,22 +558,22 @@ final class ChatRowPresentationTests: XCTestCase {
     // Body quotes the title verbatim (smart quotes stripped by tokenization).
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
-        title: "Instruct David Editor to write extra script for main Omi demo video",
+        title: "Instruct David Editor to write extra script for main 小蜗 demo video",
         body:
-          "\u{201C}Instruct David Editor to write extra script for main Omi demo video\u{201D} is due August 21."),
-      "\u{201C}Instruct David Editor to write extra script for main Omi demo video\u{201D} is due August 21.")
+          "\u{201C}Instruct David Editor to write extra script for main 小蜗 demo video\u{201D} is due August 21."),
+      "\u{201C}Instruct David Editor to write extra script for main 小蜗 demo video\u{201D} is due August 21.")
     // Body restates the title with different casing and inflection.
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
-        title: "Latest Omi desktop app download link",
+        title: "Latest 小蜗 desktop app download link",
         body: "The latest Omi desktop app download link is omi.me/desktop."),
       "The latest Omi desktop app download link is omi.me/desktop.")
     // Body reorders the title's tokens ("fix on main" -> "fix is live on main").
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
-        title: "The Omi macOS click-away deadzone fix on main",
-        body: "The Omi macOS click-away deadzone fix is live on main; verify it when you can."),
-      "The Omi macOS click-away deadzone fix is live on main; verify it when you can.")
+        title: "The 小蜗 macOS click-away deadzone fix on main",
+        body: "The 小蜗 macOS click-away deadzone fix is live on main; verify it when you can."),
+      "The 小蜗 macOS click-away deadzone fix is live on main; verify it when you can.")
     // A headline contributing even one new token keeps its own line.
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
@@ -585,7 +585,7 @@ final class ChatRowPresentationTests: XCTestCase {
     // redundant headline alive.
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
-        title: "Latest Omi desktop link for David at scalingforever.com",
+        title: "Latest 小蜗 desktop link for David at scalingforever.com",
         body:
           "The latest Omi desktop app download link is omi.me/desktop. You can paste it into the message to david@scalingforever.com."
       ),
@@ -593,7 +593,7 @@ final class ChatRowPresentationTests: XCTestCase {
     )
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
-        title: "Latest Omi desktop link for david@scalingforever.com",
+        title: "Latest 小蜗 desktop link for david@scalingforever.com",
         body:
           "The latest Omi desktop download link is omi.me/desktop, so you may not need to send the draft to david@scalingforever.com."
       ),

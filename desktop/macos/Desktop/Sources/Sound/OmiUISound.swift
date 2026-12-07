@@ -88,7 +88,7 @@ final class OmiUISoundService {
 
   /// The app's own mute, persisted, surfaced in Settings ▸ General. Separate from the system's
   /// "Play user interface sound effects" switch, which `OmiSoundController` applies to chrome only:
-  /// this one silences chrome *and* content, because a user who mutes Omi means Omi.
+  /// this one silences chrome *and* content, because a user who mutes 小蜗 means 小蜗.
   var isEnabled: Bool {
     get { controller.areEffectsEnabled }
     set { controller.areEffectsEnabled = newValue }

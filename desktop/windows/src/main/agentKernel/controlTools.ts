@@ -1043,7 +1043,7 @@ export async function handleAgentControlToolCall(
 function assertCanonicalRunId(value: string, fieldName: string): void {
   if (!value.startsWith('run_')) {
     throw new Error(
-      `${fieldName} must be a canonical Omi run_id starting with "run_"; omit it for a top-level background agent`
+      `${fieldName} must be a canonical 小蜗 run_id starting with "run_"; omit it for a top-level background agent`
     )
   }
 }

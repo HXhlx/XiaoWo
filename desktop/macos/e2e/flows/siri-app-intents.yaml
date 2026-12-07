@@ -28,10 +28,10 @@ steps:
     do: "Open Settings > Privacy in the named development bundle."
     expect:
       visible_text:
-        - "Use Omi with Siri & Apple Intelligence"
+        - "Use 小蜗 with Siri & Apple Intelligence"
   - id: S2
     name: Turn Siri indexing off and on
     do: "Turn the Siri switch off, then on. Verify the preference persists after reopening Settings."
     expect:
       visible_text:
-        - "Use Omi with Siri & Apple Intelligence"
+        - "Use 小蜗 with Siri & Apple Intelligence"

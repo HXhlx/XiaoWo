@@ -1,8 +1,8 @@
 import AppKit
 import Foundation
 
-/// One of the things new users most often do with Omi first, paired with the site that hosts it and
-/// the question Omi answers well there.
+/// One of the things new users most often do with 小蜗 first, paired with the site that hosts it and
+/// the question 小蜗 answers well there.
 ///
 /// The popup that closes onboarding used to list generic questions ("What should I do today?"). Those
 /// answer *what could I ask*, but a new user's real blocker is *where do I go to see this work*. Each
@@ -22,7 +22,7 @@ struct FirstUseCase: Identifiable, Equatable, Sendable {
 
   /// Minecraft in the browser (Eaglercraft) rather than a launcher like Steam: it is the one game
   /// everyone recognises, it loads with no install or account, and the whole scene is on screen,
-  /// which is exactly the input Omi grounds an answer in.
+  /// which is exactly the input 小蜗 grounds an answer in.
   static let game = FirstUseCase(
     id: "game",
     label: "Play a game",

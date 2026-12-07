@@ -116,7 +116,7 @@ Generate native realtime acknowledgement clips with the exact managed provider v
   --provider gemini,openai,both  providers to generate (default: both)
   --auth-export PATH              output from scripts/omi-auth-dump.sh
   --firebase-plist PATH           Firebase plist (default: Omi Dev app)
-  --backend URL                   Omi backend (default: development desktop backend)
+  --backend URL                   小蜗 backend (default: development desktop backend)
   --out PATH                      VoicePhrases output directory
   --kind KIND[,KIND]              deeper-thinking and/or public-web-search
   --phrase TEXT                   generate only one exact phrase

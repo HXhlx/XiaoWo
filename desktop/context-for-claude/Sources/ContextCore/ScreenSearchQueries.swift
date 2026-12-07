@@ -56,7 +56,7 @@ public enum ScreenSearchQueries {
     /// spoken.
     ///
     /// It carries no speaker *name* and never will: `Queries`' attribution note is the contract for
-    /// this whole package — a name is a current property of the user's Omi account, and one copied
+    /// this whole package — a name is a current property of the user's 小蜗 account, and one copied
     /// into a local row decays with nothing to correct it. `source` says which side of the microphone
     /// the words arrived on, which is a fact this app observed itself and stays true forever.
     public struct SpokenLine: Sendable, Equatable, Identifiable {

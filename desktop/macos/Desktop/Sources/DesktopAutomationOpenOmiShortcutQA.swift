@@ -1,7 +1,7 @@
 import Cocoa
 
 extension DesktopAutomationActionRegistry {
-  /// Named-bundle QA selects the same Open Omi presets as the settings buttons,
+  /// Named-bundle QA selects the same Open 小蜗 presets as the settings buttons,
   /// then reads the real owner's registration trace around that atomic mutation.
   func registerOpenOmiShortcutActionsForQA() {
     #if DEBUG
@@ -37,7 +37,7 @@ extension DesktopAutomationActionRegistry {
       register(
         name: "set_open_omi_shortcut",
         effects: [.localState],
-        summary: "Select an Open Omi shortcut preset through the production settings mutation. DEBUG non-prod only.",
+        summary: "Select an Open 小蜗 shortcut preset through the production settings mutation. DEBUG non-prod only.",
         params: ["preset"]
       ) { params in
         guard AppBuild.isNonProduction else {
@@ -76,7 +76,7 @@ extension DesktopAutomationActionRegistry {
       register(
         name: "trigger_open_omi_shortcut",
         effects: [.localState],
-        summary: "Trigger the registered Open Omi shortcut action. DEBUG non-prod only."
+        summary: "Trigger the registered Open 小蜗 shortcut action. DEBUG non-prod only."
       ) { _ in
         guard AppBuild.isNonProduction else {
           return ["error": "trigger_open_omi_shortcut is disabled on production bundles"]

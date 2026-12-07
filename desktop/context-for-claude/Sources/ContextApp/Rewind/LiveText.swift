@@ -39,7 +39,7 @@ struct LiveTextBlock: Sendable, Equatable, Identifiable {
 
     /// The rect in top-left origin coordinates, scaled to `imageSize`.
     ///
-    /// The Y flip is ported from the Omi desktop implementation
+    /// The Y flip is ported from the 小蜗 desktop implementation
     /// (`Rewind/Core/RewindOCRService.swift:17`) because it is the one line here that is easy to get
     /// subtly wrong. Vision measures from the bottom-left; every drawing system this lands in
     /// measures from the top-left. The flip is `1 - y - height` and **not** `1 - y`: the latter maps

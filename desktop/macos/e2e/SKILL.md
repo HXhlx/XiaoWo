@@ -1,12 +1,12 @@
 ---
 name: desktop-app-flows
-description: "Understand and explore the Omi desktop macOS app's UI flows, navigation patterns, and SwiftUI architecture. Use when developing features, fixing bugs, or verifying changes in desktop/ Swift files. Provides agent-swift commands to explore the live app, understand how screens connect, and verify your work."
+description: "Understand and explore the 小蜗 desktop macOS app's UI flows, navigation patterns, and SwiftUI architecture. Use when developing features, fixing bugs, or verifying changes in desktop/ Swift files. Provides agent-swift commands to explore the live app, understand how screens connect, and verify your work."
 allowed-tools: Bash, Read, Glob, Grep
 ---
 
-# Omi Desktop App — Flows & Exploration
+# 小蜗 Desktop App — Flows & Exploration
 
-This skill teaches you the Omi desktop macOS app's navigation structure, screen architecture, and SwiftUI patterns. Use it when developing features (to understand how the app works), fixing bugs (to navigate to the affected screen), or verifying changes (to confirm your code works in the live app).
+This skill teaches you the 小蜗 desktop macOS app's navigation structure, screen architecture, and SwiftUI patterns. Use it when developing features (to understand how the app works), fixing bugs (to navigate to the affected screen), or verifying changes (to confirm your code works in the live app).
 
 ## Fast-Path for Local Iteration (start here)
 
@@ -483,7 +483,7 @@ Settings (SettingsPage.swift) — use `click` for section rows
 ├── Floating Bar — show/hide, background style, draggable, typed questions, screen sharing, voice
 ├── Notifications & Privacy — notification frequency/types, daily summary
 ├── Rewind — storage info, excluded apps list
-├── Shortcuts — Open Omi shortcut, Push to Talk key, PTT microphone, locked mode, PTT sounds
+├── Shortcuts — Open 小蜗 shortcut, Push to Talk key, PTT microphone, locked mode, PTT sounds
 ├── Advanced — AI Setup (Voice Model, AI Provider), Workspace, Browser Extension, Dev Mode
 └── About — version info, links, software updates, update channel
 
@@ -530,7 +530,7 @@ System Tray Menu (menu bar icon)
 - Click popupbutton → menu items appear as `menuitem` elements
 
 **System tray menu:**
-- Menu items accessible via the Omi menu bar extra (unnamed `AXMenuBarItem`)
+- Menu items accessible via the 小蜗 menu bar extra (unnamed `AXMenuBarItem`)
 - Items: Screen Capture, Audio Recording, Open Omi Beta, Check for Updates, [auth status], Quit
 - Access via `snapshot --json` (includes menu bar items)
 

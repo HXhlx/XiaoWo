@@ -39,7 +39,7 @@ export function registerAutomationHandlers(): void {
     return automationBridge.snapshot(windowHandle)
   })
 
-  // The last non-Omi foreground window the planner should target (null → caller
+  // The last non-小蜗 foreground window the planner should target (null → caller
   // falls back to the live foreground window).
   ipcMain.handle('automation:targetWindow', async (): Promise<string | null> => {
     return getAutomationTargetHandle()
@@ -65,8 +65,8 @@ export function registerAutomationHandlers(): void {
       ].join('\n')
       const opts = {
         type: 'question' as const,
-        title: 'Omi — approve action',
-        message: plan.summary || `Omi wants to do something in “${plan.targetWindow}”`,
+        title: '小蜗 — approve action',
+        message: plan.summary || `小蜗 wants to do something in “${plan.targetWindow}”`,
         detail,
         buttons: ['Approve & run', 'Cancel'],
         defaultId: 0,

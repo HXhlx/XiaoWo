@@ -53,13 +53,13 @@ final class RewindRetentionCleanupTests: XCTestCase {
       .appendingPathComponent("users", isDirectory: true)
       .appendingPathComponent(testUserId, isDirectory: true)
 
-    // Fail loudly rather than quietly writing recordings into the user's real Omi directory if
+    // Fail loudly rather than quietly writing recordings into the user's real 小蜗 directory if
     // the storage redirection ever stops working.
     let videosDirectory = await RewindStorage.shared.getVideosDirectory()
     XCTAssertEqual(
       videosDirectory?.standardizedFileURL,
       userDir.appendingPathComponent("Videos", isDirectory: true).standardizedFileURL,
-      "test recordings must be written under the throwaway storage root, not the user's Omi data")
+      "test recordings must be written under the throwaway storage root, not the user's 小蜗 data")
 
     // Pin retention to a known value so the test is deterministic.
     savedRetentionDays = RewindSettings.shared.retentionDays

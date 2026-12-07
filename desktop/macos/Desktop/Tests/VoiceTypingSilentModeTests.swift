@@ -4,7 +4,7 @@ import XCTest
 @testable import Omi_Computer
 
 /// Silent Type: dictation still types into the focused app, but the turn never
-/// reaches the chat transcript, so voice-typed text stays out of Omi's chat
+/// reaches the chat transcript, so voice-typed text stays out of 小蜗's chat
 /// context. Off by default — dictations are journaled as they always were.
 @MainActor
 final class VoiceTypingSilentModeTests: XCTestCase {

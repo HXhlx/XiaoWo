@@ -1,7 +1,7 @@
 // Managed artifact storage — Windows port of the macOS agent runtime's
 // artifact-storage.ts (desktop/macos/agent/src/runtime/artifact-storage.ts).
 //
-// Normalizes adapter-emitted file artifacts into an Omi-owned per-run directory
+// Normalizes adapter-emitted file artifacts into an 小蜗-owned per-run directory
 // (copying external files in, leaving already-managed / user-specified paths
 // where they are) and discovers files an adapter wrote into the managed run cwd
 // without emitting an explicit reference. Pure fs/path logic — no kernel deps —

@@ -2,7 +2,7 @@
 // Regression suite for the onboarding voice step (step 10).
 //
 // THE BUG (reported from a real run): "when I clicked my hotkey in the onboarding
-// to talk to Omi, the Continue button never popped up until I did it a couple
+// to talk to 小蜗, the Continue button never popped up until I did it a couple
 // times." Verified against the built app by driving the real global chord with
 // Win32 keybd_event: a TAP produces `gesture END kind=tap` and NO
 // `overlay:voiceCaptured`, so Continue — gated on that event — never appeared. A
@@ -167,7 +167,7 @@ describe('VoiceIntroStep', () => {
     renderStep()
     await tick()
 
-    expect(screen.getByText(/blocking Omi’s microphone/i)).toBeTruthy()
+    expect(screen.getByText(/blocking 小蜗’s microphone/i)).toBeTruthy()
     expect(continueButton()).not.toBeNull()
   })
 

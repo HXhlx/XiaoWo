@@ -18,7 +18,7 @@ const CONNECT_TIMEOUT_MS = 3000
 export type TranscriptionCallbacks = {
   /** Fires every time a new finalized line is ready (a v4/listen segment). */
   onLine: (line: TranscriptLine) => void
-  /** Reserved for in-progress interim text. The Omi v4/listen path emits only
+  /** Reserved for in-progress interim text. The 小蜗 v4/listen path emits only
    *  finalized segments, so this currently never fires; kept so callers that
    *  render interim text don't need to change. */
   onInterim: (text: string) => void
@@ -54,7 +54,7 @@ function segmentToLine(seg: BackendSegment): TranscriptLine {
 }
 
 /**
- * Omi cloud signals an exhausted free quota two ways: a typed
+ * 小蜗 cloud signals an exhausted free quota two ways: a typed
  * `freemium_threshold_reached` event sent right after connect, and/or a
  * `1008 trial_expired` WebSocket close. Either way the cloud STT will never emit
  * transcripts, so the session has effectively ended.
@@ -84,7 +84,7 @@ function isQuotaClose(code: number, reason: string): boolean {
   return code === 1008 || /trial_expired|freemium|quota/i.test(reason)
 }
 const QUOTA_MESSAGE =
-  'free Omi transcription quota is used up (1008) — add an Omi subscription or sign in with an entitled account to keep transcribing'
+  'free 小蜗 transcription quota is used up (1008) — add a 小蜗 subscription or sign in with an entitled account to keep transcribing'
 
 type OmiStartOutcome = {
   handle: OmiListenHandle | null
@@ -97,7 +97,7 @@ function startupAbortError(): Error {
   return error
 }
 
-/** Start one Omi lane and return its handle or the exact startup failure. */
+/** Start one 小蜗 lane and return its handle or the exact startup failure. */
 async function startWithOmi(
   source: ListenSource,
   cb: TranscriptionCallbacks,
@@ -109,7 +109,7 @@ async function startWithOmi(
   if (!auth.currentUser) {
     return {
       handle: null,
-      error: new Error('Omi transcription unavailable (not signed in)')
+      error: new Error('小蜗 transcription unavailable (not signed in)')
     }
   }
   return new Promise<OmiStartOutcome>((resolve) => {
@@ -152,7 +152,7 @@ async function startWithOmi(
     }
     signal?.addEventListener('abort', onAbort, { once: true })
     timeout = setTimeout(() => {
-      const error = new Error('Omi transcription unavailable (connection or audio timed out)')
+      const error = new Error('小蜗 transcription unavailable (connection or audio timed out)')
       error.name = 'TimeoutError'
       fail(error)
     }, CONNECT_TIMEOUT_MS)
@@ -178,18 +178,18 @@ async function startWithOmi(
             fail(new Error(QUOTA_MESSAGE))
           } else if (outcome === 'omi') {
             // Already connected and committed: tell the caller the session is over.
-            onLost('Omi free quota exhausted')
+            onLost('小蜗 free quota exhausted')
           }
         },
         onClosed: (code, reason) => {
-          // The Omi socket dropped AFTER connecting (abnormal 1005/1006, clean
-          // 1000, etc.). Omi will emit no more transcripts, so end the session.
+          // The 小蜗 socket dropped AFTER connecting (abnormal 1005/1006, clean
+          // 1000, etc.). 小蜗 will emit no more transcripts, so end the session.
           // (Pre-connect closes arrive via onError and drive the initial failure.)
           if (outcome !== 'omi') return
           onLost(
             isQuotaClose(code, reason)
               ? QUOTA_MESSAGE
-              : `Omi /v4/listen closed (${code})${reason ? ` ${reason}` : ''}`
+              : `小蜗 /v4/listen closed (${code})${reason ? ` ${reason}` : ''}`
           )
         },
         onError: (err, fatal) => {
@@ -198,7 +198,7 @@ async function startWithOmi(
             fail(err)
             return
           }
-          // Only surface post-connect errors when Omi actually connected.
+          // Only surface post-connect errors when 小蜗 actually connected.
           if (outcome === 'omi') {
             // Quota backstop: a 1008 'trial_expired' close (in case the typed
             // event didn't arrive first). End the session rather than erroring twice.
@@ -241,14 +241,14 @@ async function startWithOmi(
 /**
  * Begin transcribing one audio source.
  *
- * - mode 'conversation' (default): Omi `/v4/listen`, the full conversation
+ * - mode 'conversation' (default): 小蜗 `/v4/listen`, the full conversation
  *   pipeline with per-uid server-side state — used by continuous MIC-ONLY
  *   recording (one socket, so the backend's user-global pointer is safe).
  * - mode 'transcribe': `/v2/voice-message/transcribe-stream`, transcription-only
  *   — used for BOTH screen-session lanes so no server conversation exists until
  *   the client posts from-segments on stop (see lib/sync/).
  *
- * Push-to-talk does NOT ride this client; it lives in `lib/ptt/`. Omi is the
+ * Push-to-talk does NOT ride this client; it lives in `lib/ptt/`. 小蜗 is the
  * only transcription backend: if it can't connect, runs out of free quota, or
  * its socket drops mid-session, the session ends and `onError` fires. (There is
  * no Deepgram fallback.)
@@ -266,7 +266,7 @@ export async function startTranscription(
     source,
     cb,
     (reason) => {
-      cb.onError(new Error(`Omi transcription stopped: ${reason}`))
+      cb.onError(new Error(`小蜗 transcription stopped: ${reason}`))
     },
     mode,
     clientConversationId,
@@ -276,7 +276,7 @@ export async function startTranscription(
   if (!startup.handle) {
     const error =
       startup.error ??
-      new Error('Omi transcription unavailable (could not connect or acquire audio)')
+      new Error('小蜗 transcription unavailable (could not connect or acquire audio)')
     cb.onError(error)
     throw error
   }

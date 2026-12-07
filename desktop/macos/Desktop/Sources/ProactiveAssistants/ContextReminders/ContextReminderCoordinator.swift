@@ -150,7 +150,7 @@ final class ContextReminderCoordinator {
     }
     guard !context.normalizedTitle.isEmpty, !context.bundleID.isEmpty, !context.isOmiBundle else {
       return
-        "I need a real document or app in front — not Omi itself — to bind a reminder to this place."
+        "I need a real document or app in front — not 小蜗 itself — to bind a reminder to this place."
     }
     do {
       let reminder = try await store.create(

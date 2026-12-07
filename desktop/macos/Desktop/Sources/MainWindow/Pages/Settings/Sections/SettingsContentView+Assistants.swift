@@ -43,7 +43,7 @@ extension SettingsContentView {
                 Text("Task Agent")
                   .scaledFont(size: OmiType.body)
                   .foregroundColor(Ink.secondary)
-                Text("Adds an Investigate button and a chat panel to tasks so Omi can work on them with you")
+                Text("Adds an Investigate button and a chat panel to tasks so 小蜗 can work on them with you")
                   .scaledFont(size: OmiType.caption)
                   .foregroundColor(Ink.secondary)
               }
@@ -741,7 +741,7 @@ extension SettingsContentView {
               .scaledFont(size: OmiType.subheading, weight: .semibold)
               .foregroundColor(Ink.primary)
 
-            Text("Clears every integration's suggestion history, including ones you hid, so Omi can offer them again")
+            Text("Clears every integration's suggestion history, including ones you hid, so 小蜗 can offer them again")
               .scaledFont(size: OmiType.body)
               .foregroundColor(Ink.secondary)
           }
@@ -757,7 +757,7 @@ extension SettingsContentView {
       .shellConfirmation(
         isPresented: $isConfirmingNudgeReset,
         title: "Reset Integration Suggestions?",
-        message: "Every integration's suggestion history is cleared, including ones you hid, so Omi may "
+        message: "Every integration's suggestion history is cleared, including ones you hid, so 小蜗 may "
           + "suggest them again. This can't be undone.",
         confirmTitle: "Reset"
       ) {
@@ -944,7 +944,7 @@ struct RescanFilesRow: View {
     .shellConfirmation(
       isPresented: $showConfirmation,
       title: "Rescan Files?",
-      message: "Omi re-reads the names, sizes and folders of the files in your standard folders so recent "
+      message: "小蜗 re-reads the names, sizes and folders of the files in your standard folders so recent "
         + "ones are searchable. File contents are not read.",
       confirmTitle: "Rescan",
       isDestructive: false

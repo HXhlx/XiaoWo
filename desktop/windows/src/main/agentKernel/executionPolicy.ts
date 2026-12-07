@@ -72,7 +72,7 @@ export function resolveAdapterWithinBoundary(input: {
   }
   if (input.providerBoundary === 'managed_cloud') {
     if (adapterCredentialScopeFor(requestedAdapterId) !== 'managed_cloud') {
-      throw new Error('Managed Omi agents can only use Omi cloud routing.')
+      throw new Error('Managed 小蜗 agents can only use 小蜗 cloud routing.')
     }
     return requestedAdapterId
   }

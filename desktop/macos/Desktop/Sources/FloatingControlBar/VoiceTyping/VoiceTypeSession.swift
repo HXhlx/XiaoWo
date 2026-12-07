@@ -5,7 +5,7 @@ import Foundation
 /// One push-to-talk turn's worth of voice typing.
 ///
 /// The session is the only thing that decides whether a turn dictates into the
-/// focused app instead of asking Omi, and the only thing that delivers the
+/// focused app instead of asking 小蜗, and the only thing that delivers the
 /// text. Nothing is delivered while the key is held: the turn is recorded
 /// whole, transcribed once the key comes up, and pasted in one piece — the
 /// transcript of a finished utterance is more accurate than any moving edge,
@@ -45,7 +45,7 @@ final class VoiceTypeSession: ObservableObject {
     enum CopyReason: Equatable {
       /// No Accessibility grant, so no insertion was attempted at all.
       case accessibilityDenied
-      /// Omi was allowed to type, but the destination was not there to type
+      /// 小蜗 was allowed to type, but the destination was not there to type
       /// into: focus moved, or no insertion could be dispatched. The text is on
       /// the clipboard rather than in the wrong app.
       case insertionUnavailable
@@ -70,7 +70,7 @@ final class VoiceTypeSession: ObservableObject {
       case .copied(_, .insertionUnavailable): return "Copied: press ⌘V to paste"
       // Plain enough to act on. "Insertion unconfirmed" read to people as an
       // error the dictation had hit, rather than as the one thing it means:
-      // the words were sent and Omi could not watch them arrive.
+      // the words were sent and 小蜗 could not watch them arrive.
       case .pasteRequested, .insertionUncertain: return "Couldn't confirm it landed — check the editor"
       }
     }
@@ -81,11 +81,11 @@ final class VoiceTypeSession: ObservableObject {
       case .pasted(let text): return "Typed: \(text)"
       case .pasteRequested(let text): return "Paste requested; check the editor: \(text)"
       // A dictation that lands on the clipboard because the permission is off
-      // reads as Omi failing. Say what to turn on, in the transcript the user
+      // reads as 小蜗 failing. Say what to turn on, in the transcript the user
       // is already looking at — the status hint is gone a moment later, and
       // nothing else in the turn mentions Accessibility.
       case .copied(let text, .accessibilityDenied):
-        return "Copied to clipboard: \(text)\n\nTurn on Accessibility for this Omi app "
+        return "Copied to clipboard: \(text)\n\nTurn on Accessibility for this 小蜗 app "
           + "(System Settings → Privacy & Security → Accessibility) to have dictation "
           + "paste at your cursor automatically."
       case .copied(let text, .insertionUnavailable): return "Copied to clipboard: \(text)"

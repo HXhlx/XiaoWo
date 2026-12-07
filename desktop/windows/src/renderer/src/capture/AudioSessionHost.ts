@@ -98,9 +98,9 @@ async function startAudioSession(
       mode: resolveVadGateMode(getPreferences().vadGateEnabled)
     })
     session.gate = gate
-    // Echo gate (Phase 6): while Omi's voice plays, drop frames BEFORE the VAD
-    // gate so Omi's speech never enters the pre-roll ring either. Applies to both
-    // lanes — mic (acoustic echo) and system audio (Omi's voice IS system output).
+    // Echo gate (Phase 6): while 小蜗's voice plays, drop frames BEFORE the VAD
+    // gate so 小蜗's speech never enters the pre-roll ring either. Applies to both
+    // lanes — mic (acoustic echo) and system audio (小蜗's voice IS system output).
     session.pipeline = createPcmPipeline(
       stream,
       wrapFeed((pcm) => gate.push(pcm))

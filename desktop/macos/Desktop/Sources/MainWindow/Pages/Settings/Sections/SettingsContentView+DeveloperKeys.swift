@@ -69,7 +69,7 @@ extension SettingsContentView {
       developerKeyField(
         provider: .deepgram,
         title: "Deepgram API Key",
-        subtitle: "Needed to use your own Deepgram key. Without it, transcription counts toward your Omi plan.",
+        subtitle: "Needed to use your own Deepgram key. Without it, transcription counts toward your 小蜗 plan.",
         settingId: "advanced.devkeys.deepgram",
         value: $devDeepgramKey
       )
@@ -166,7 +166,7 @@ extension SettingsContentView {
   }
 
   var byokUsageDescription: String {
-    "An LLM key covers supported AI features only. Desktop chat supports Anthropic keys; other LLM keys do not remove Omi's chat limit."
+    "An LLM key covers supported AI features only. Desktop chat supports Anthropic keys; other LLM keys do not remove 小蜗's chat limit."
   }
 
   @ViewBuilder
@@ -183,7 +183,7 @@ extension SettingsContentView {
             .scaledFont(size: OmiType.caption)
             .foregroundColor(Ink.secondary)
           Text(
-            "A validated Deepgram key is required to avoid Omi's transcription allowance. Without it, new synced conversations may be locked when that allowance runs out."
+            "A validated Deepgram key is required to avoid 小蜗's transcription allowance. Without it, new synced conversations may be locked when that allowance runs out."
           )
           .scaledFont(size: OmiType.caption)
           .foregroundColor(Ink.secondary)
@@ -193,7 +193,7 @@ extension SettingsContentView {
           Text("Adding Deepgram later does not unlock conversations already locked.")
             .scaledFont(size: OmiType.caption)
             .foregroundColor(Ink.secondary)
-          Text("Keys are saved on this Mac and sent with requests, never stored on Omi's servers.")
+          Text("Keys are saved on this Mac and sent with requests, never stored on 小蜗's servers.")
             .scaledFont(size: OmiType.caption)
             .foregroundColor(Ink.secondary)
         }
@@ -300,7 +300,7 @@ extension SettingsContentView {
           await MainActor.run {
             byokKeyStatuses = results
             byokActivationError =
-              "Could not enroll keys with Omi. Free plan stays off until enrollment succeeds."
+              "Could not enroll keys with 小蜗. Free plan stays off until enrollment succeeds."
           }
         }
       } else if BYOKValidator.isTransient(results[selectedBYOKLLMProvider.provider] ?? .failed("missing")) {

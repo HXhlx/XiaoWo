@@ -496,7 +496,7 @@ final class LoopbackCallbackListener: @unchecked Sendable {
     }
 
     let body =
-      "You can close this window and return to Omi."
+      "You can close this window and return to 小蜗."
     let response = """
       HTTP/1.1 200 OK\r
       Content-Type: text/plain; charset=utf-8\r

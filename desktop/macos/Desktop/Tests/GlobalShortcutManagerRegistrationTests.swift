@@ -81,7 +81,7 @@ import XCTest
       let result = try driveRegistration(status: noErr, reference: nil)
 
       assertRegistrationIncident(result.incidents, failureClass: "unknown", osStatus: 0)
-      XCTAssertFalse(result.successLogs.contains { $0.contains("Registered Ask Omi") })
+      XCTAssertFalse(result.successLogs.contains { $0.contains("Registered Ask 小蜗") })
     }
 
     func testCarbonConflictRecordsOneConflictIncidentAndNeverLogsSuccess() throws {
@@ -90,7 +90,7 @@ import XCTest
       let result = try driveRegistration(status: OSStatus(-9878), reference: nil)
 
       assertRegistrationIncident(result.incidents, failureClass: "hotkey_conflict", osStatus: -9878)
-      XCTAssertFalse(result.successLogs.contains { $0.contains("Registered Ask Omi") })
+      XCTAssertFalse(result.successLogs.contains { $0.contains("Registered Ask 小蜗") })
     }
 
     func testOtherCarbonFailureRecordsGenericIncidentAndNeverLogsSuccess() throws {
@@ -99,7 +99,7 @@ import XCTest
       let result = try driveRegistration(status: OSStatus(-50), reference: nil)
 
       assertRegistrationIncident(result.incidents, failureClass: "unknown", osStatus: -50)
-      XCTAssertFalse(result.successLogs.contains { $0.contains("Registered Ask Omi") })
+      XCTAssertFalse(result.successLogs.contains { $0.contains("Registered Ask 小蜗") })
     }
 
     func testSuccessfulCarbonRegistrationLogsSuccessAndRecordsNoFailure() throws {
@@ -108,7 +108,7 @@ import XCTest
       let result = try driveRegistration(status: noErr, reference: .init("success"))
 
       XCTAssertTrue(result.incidents.isEmpty)
-      XCTAssertEqual(result.successLogs, ["GlobalShortcutManager: Registered Ask Omi shortcut: ⌘ O"])
+      XCTAssertEqual(result.successLogs, ["GlobalShortcutManager: Registered Ask 小蜗 shortcut: ⌘ O"])
     }
 
     func testSuccessfulRegistrationRetainsReturnedReferenceThenReplacementAndDisableUnregisterItOnce() {
@@ -228,7 +228,7 @@ import XCTest
 
     /// Onboarding offers ⌃⌘O as an open chord, and `registerSummonHotkey` already holds ⌃⌘O
     /// unconditionally with both ids routed to the same `openOmiFromShortcut`. Without this the
-    /// Ask-Omi path re-registers the live chord, Carbon returns `eventHotKeyExistsErr`, and the user
+    /// Ask-小蜗 path re-registers the live chord, Carbon returns `eventHotKeyExistsErr`, and the user
     /// gets a hard hotkey-registration incident describing a shortcut that works.
     func testPickingTheSummonChordDoesNotReRegisterOrReportAConflict() throws {
       let original = savedRegistration()

@@ -8,7 +8,7 @@ import Foundation
 // (22.6% vs 48.3% of the 2026-08 true-new cohort reaching three questions).
 
 extension AnalyticsManager {
-  /// Where a question entered Omi. Coarser than the per-surface `source`
+  /// Where a question entered 小蜗. Coarser than the per-surface `source`
   /// strings so activation can be measured with one event instead of a
   /// union of `Chat Message Sent` and `floating_bar_query_sent`, which
   /// undercounted push-to-talk by half in the 2026-09 activation analysis.

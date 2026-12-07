@@ -157,14 +157,14 @@ extension CaptureHostPolicy {
         case .live, .connecting:
             return nil
         case .paywalled:
-            return "Transcription off — Omi trial expired; upgrade to keep transcripts on this Mac"
+            return "Transcription off — 小蜗 trial expired; upgrade to keep transcripts on this Mac"
         case .airgapped:
-            return "Transcription off — Airgap Mode is on; turn it off to send audio to Omi"
+            return "Transcription off — Airgap Mode is on; turn it off to send audio to 小蜗"
         case .idle, .failed:
             if !isSignedIn {
-                return "Transcription needs an Omi account — sign in to keep transcripts on this Mac"
+                return "Transcription needs a 小蜗 account — sign in to keep transcripts on this Mac"
             }
-            return "Transcription needs a network connection to Omi — audio is still captured but nothing is being transcribed"
+            return "Transcription needs a network connection to 小蜗 — audio is still captured but nothing is being transcribed"
         }
     }
 }

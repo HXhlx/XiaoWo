@@ -84,7 +84,7 @@ import XCTest
       XCTAssertTrue(ConferencingApps.isNativeCallApp(bundleID: "com.apple.facetime"))
       XCTAssertTrue(ConferencingApps.isNativeCallApp(bundleID: "com.tdesktop.Telegram"))
       XCTAssertTrue(ConferencingApps.isNativeCallApp(bundleID: "ru.keepcoder.telegram"))
-      // Omi itself (which is always using the mic while recording) must not count as a meeting.
+      // 小蜗 itself (which is always using the mic while recording) must not count as a meeting.
       XCTAssertFalse(ConferencingApps.isNativeCallApp(bundleID: "com.omi.omi-mtg-sysaudio"))
       XCTAssertFalse(ConferencingApps.isNativeCallApp(bundleID: "com.google.Chrome"))
     }
@@ -110,13 +110,13 @@ import XCTest
       XCTAssertNil(ConferencingApps.nativeCallAppID(bundleID: "com.google.Chrome.helper"))
       XCTAssertTrue(ConferencingApps.isNativeCallApp(bundleID: "com.tinyspeck.slackmacgap"))
       XCTAssertTrue(ConferencingApps.isNativeCallApp(bundleID: "net.whatsapp.WhatsApp"))
-      // Omi itself and browsers are not native call apps (browser calls are matched
+      // 小蜗 itself and browsers are not native call apps (browser calls are matched
       // separately by browserBundleIDPrefixes inside callAppIsUsingMicrophone).
       XCTAssertFalse(ConferencingApps.isNativeCallApp(bundleID: "com.omi.omi-mtg-sysaudio"))
       XCTAssertFalse(ConferencingApps.isNativeCallApp(bundleID: "com.google.Chrome"))
     }
 
-    // Regression: issue #10143 — Omi's periodic capture stopped an active screen share.
+    // Regression: issue #10143 — 小蜗's periodic capture stopped an active screen share.
     // These signatures gate the capture pause; a match means "user is presenting now".
     func testShareIndicatorMatchesKnownPresentingWindows() {
       // Zoom floating share controls (internal window names, present only while sharing).

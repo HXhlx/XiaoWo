@@ -505,7 +505,7 @@ describe("native component guidance", () => {
     expect(byName("get_action_items")?.promptGuidelines?.join("\n")).toContain("a count, never their names");
   });
 
-  it("makes the component the default for anything Omi draws natively, with prose reserved for reading", () => {
+  it("makes the component the default for anything 小蜗 draws natively, with prose reserved for reading", () => {
     const lead = byName("render_chat_blocks")?.promptGuidelines?.[0] ?? "";
     expect(lead).toContain("Default to a component");
     expect(lead).toContain("a summary, a recap, an analysis, a comparison, a count");

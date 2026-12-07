@@ -112,7 +112,7 @@ extension BtDevice {
     let name = peripheralName?.lowercased() ?? ""
     let serviceUUIDs = advertisementData[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID] ?? []
 
-    // An Omi hardware suffix such as BEEF can match a third-party name.
+    // A 小蜗 hardware suffix such as BEEF can match a third-party name.
     // OpenGlass is identified separately after characteristic discovery.
     if serviceUUIDs.contains(DeviceUUIDs.Omi.mainService) {
       return .omi
@@ -215,7 +215,7 @@ extension BtDevice {
   func checkingForOpenGlass(services: [CBService]) -> BtDevice {
     guard type == .omi else { return self }
 
-    // Check if the Omi service has the image data stream characteristic
+    // Check if the 小蜗 service has the image data stream characteristic
     for service in services where service.uuid == DeviceUUIDs.Omi.mainService {
       let hasImageStream =
         service.characteristics?.contains { char in

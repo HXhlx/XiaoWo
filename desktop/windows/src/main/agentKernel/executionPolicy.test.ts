@@ -125,7 +125,7 @@ describe('executionPolicy — provider boundaries', () => {
         defaultAdapterId: 'pi-mono',
         requestedAdapterId: 'openclaw'
       })
-    ).toThrow(/Managed Omi agents can only use Omi cloud routing/)
+    ).toThrow(/Managed 小蜗 agents can only use 小蜗 cloud routing/)
   })
 
   it('rejects rerouting a pinned local session to the managed pi-mono adapter', () => {

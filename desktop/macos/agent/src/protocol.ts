@@ -17,7 +17,7 @@ export interface ProtocolEnvelope {
   protocolVersion: ProtocolVersion;
   requestId: string;
   clientId: string;
-  /** Signed-in Omi/Firebase uid used to scope persisted runtime state. */
+  /** Signed-in 小蜗/Firebase uid used to scope persisted runtime state. */
   ownerId?: string;
 }
 
@@ -691,7 +691,7 @@ export interface TextDeltaMessage extends QueryScopedOutbound {
 export interface ToolUseMessage extends QueryScopedOutbound {
   type: "tool_use";
   callId: string;
-  /** Required together for executable Omi/Swift tool invocations; absent on display-only adapter events. */
+  /** Required together for executable 小蜗/Swift tool invocations; absent on display-only adapter events. */
   invocationId?: string;
   capabilityRef?: string;
   ownerId?: string;

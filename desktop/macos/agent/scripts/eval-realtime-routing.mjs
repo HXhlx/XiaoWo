@@ -12,10 +12,10 @@ const defaultCases = new URL("../evals/realtime-routing-cases.json", import.meta
 const defaultPlist = "/Applications/Omi Dev.app/Contents/Resources/GoogleService-Info.plist";
 const defaultBackend = "https://desktop-backend-dt5lrfkkoa-uc.a.run.app";
 
-const originalCard = "Send a difficult question through Omi's full typed-chat model and tools, then receive its final answer to speak. Use it when the user is dissatisfied with your previous answer, or when a complicated question needs deeper reasoning, memories, or other tools unavailable in the realtime lane. Use web_search instead for current public information or an explicit web lookup. Before calling it, say a short varied wait-line such as 'let me think about that' or 'give me a second'; do not use a fixed script, do not answer before the tool returns, and do not call it for chit-chat or simple creative requests. When it returns, read its answer faithfully; you may lightly adapt phrasing for speech but must not invent a different answer.";
+const originalCard = "Send a difficult question through 小蜗's full typed-chat model and tools, then receive its final answer to speak. Use it when the user is dissatisfied with your previous answer, or when a complicated question needs deeper reasoning, memories, or other tools unavailable in the realtime lane. Use web_search instead for current public information or an explicit web lookup. Before calling it, say a short varied wait-line such as 'let me think about that' or 'give me a second'; do not use a fixed script, do not answer before the tool returns, and do not call it for chit-chat or simple creative requests. When it returns, read its answer faithfully; you may lightly adapt phrasing for speech but must not invent a different answer.";
 
 const strongerCard = [
-  "Use Omi's full Chat model and tools to think deeply before answering, then return a spoken answer.",
+  "Use 小蜗's full Chat model and tools to think deeply before answering, then return a spoken answer.",
   "ALWAYS call this before answering when the user asks you to think carefully, go deep, reason it out, take your time, not guess, advise what they should do, compare tradeoffs, make a multi-step plan, or reconsider a weak prior answer.",
   "Also call it proactively on the first turn when a good answer requires complicated reasoning, consequential judgment, personalized synthesis across the user's data, or would be shallow as a quick realtime response.",
   "If unsure whether the question needs deeper thought, call it.",
@@ -25,7 +25,7 @@ const strongerCard = [
 ].join(" ");
 
 const conciseCard = [
-  "Call Omi's full Chat model and tools before answering any request that needs deeper thought.",
+  "Call 小蜗's full Chat model and tools before answering any request that needs deeper thought.",
   "ALWAYS call for explicit think-hard language, advice about what to do, tradeoffs, multi-step plans, consequential judgment, personalized synthesis, complicated first-turn questions, or pushback on a weak answer.",
   "If unsure whether a quick realtime answer would be shallow, call it.",
   "Skip only chit-chat, short confirmations, obvious stable facts, and a single fast realtime tool that fully answers.",
@@ -34,7 +34,7 @@ const conciseCard = [
 ].join(" ");
 
 const reinforcedCard = [
-  "Use Omi's full Chat model and tools to think deeply before answering, then return a spoken answer.",
+  "Use 小蜗's full Chat model and tools to think deeply before answering, then return a spoken answer.",
   "ALWAYS call this tool before answering when the user says 'think carefully', 'think about this', 'go deep', 'reason it out', 'take your time', 'don't just guess', or 'what should I do', or otherwise asks for advice, tradeoffs, a multi-step plan, or reconsideration of a weak answer.",
   "A short, vague, or first-turn request still counts: call the tool with the question as given instead of answering or asking a clarifying question first.",
   "Also call proactively on the first turn for complicated reasoning, consequential judgment, personalized synthesis across the user's data, or any answer that would be shallow in one or two realtime sentences.",
@@ -183,7 +183,7 @@ function declarationsFor(variant) {
 
 function systemInstruction(variant) {
   return [
-    "You are Omi, a fast spoken-voice assistant on the user's Mac. Reply conversationally in one or two sentences by default.",
+    "You are 小蜗, a fast spoken-voice assistant on the user's Mac. Reply conversationally in one or two sentences by default.",
     "The declared tools describe the capabilities available on this surface. A tool call is only a proposal; the kernel makes the authoritative route and permission decision.",
     "When a request needs a tool, ordinarily give a brief request-specific spoken heads-up and call the tool in the same turn. The think_deeper and web_search cards are exceptions: call them silently and immediately because the app acknowledges the accepted tool. Do not answer before a required tool returns.",
     variant.latency,

@@ -6,7 +6,7 @@ import VoiceTurnDomain
 
 /// The in-memory, single-turn source of truth for a PTT current-screen answer.
 ///
-/// Pixels are captured before Omi expands its overlay, keyed to the current voice turn,
+/// Pixels are captured before 小蜗 expands its overlay, keyed to the current voice turn,
 /// and never persisted into Rewind, the kernel context, or app logs. The provider only
 /// receives the JPEG through the kernel-authorized `screenshot` tool result.
 enum RealtimeScreenEvidenceTarget: String, Equatable, Sendable {
@@ -19,12 +19,12 @@ enum RealtimeScreenEvidenceTarget: String, Equatable, Sendable {
 enum RealtimeScreenEvidenceCaptureFailure: String, CaseIterable, Equatable, Sendable {
   case screenRecordingPermissionRequired = "screen_recording_permission_required"
   /// Screen Recording is granted now but was not granted when this process launched, so the
-  /// window-server connection carries no grant and capture stays dead until Omi is reopened.
-  /// Collapsing this into `captureUnavailable` made Omi tell the user nothing actionable.
+  /// window-server connection carries no grant and capture stays dead until 小蜗 is reopened.
+  /// Collapsing this into `captureUnavailable` made 小蜗 tell the user nothing actionable.
   case screenRecordingNeedsRelaunch = "screen_recording_needs_relaunch"
   case captureUnavailable = "capture_unavailable"
   /// Headless automation skipped the compositor so `ptt_start` is not blocked on WindowServer.
-  /// A deferred capture would include Omi's own expanded overlay, so this is explicit skip
+  /// A deferred capture would include 小蜗's own expanded overlay, so this is explicit skip
   /// state rather than a missing image.
   case automationBypass = "automation_bypass"
 }
@@ -131,7 +131,7 @@ enum RealtimeScreenEvidenceFreshnessPolicy {
   /// The image is frozen at PTT-down, but the model cannot ask for it until the user stops
   /// speaking — so measuring from capture spent the whole budget on the user's own sentence and
   /// made screen grounding fail for any question longer than `maximumAge`. A held PTT key is not
-  /// screen drift: Omi's overlay is up and the user is talking, not switching applications.
+  /// screen drift: 小蜗's overlay is up and the user is talking, not switching applications.
   /// The budget therefore covers provider latency after the utterance ends, which is the interval
   /// during which the screen can actually change behind the frozen pixels.
   static func referenceInstant(
@@ -465,7 +465,7 @@ enum RealtimeScreenGroundingPolicy {
         "I need Screen Recording permission before I can view your screen. Say ‘grant it’ and I’ll open the permission request."
     case .screenRecordingNeedsRelaunch:
       return
-        "Screen Recording was granted after Omi launched, so I still can't see your screen. Quit Omi and open it again and I'll be able to."
+        "Screen Recording was granted after 小蜗 launched, so I still can't see your screen. Quit 小蜗 and open it again and I'll be able to."
     case .captureUnavailable, .automationBypass, nil:
       return "I couldn't verify the current screen."
     }
@@ -654,7 +654,7 @@ enum RealtimeScreenEvidenceCapture {
   ///
   /// "Granted now but not at launch" used to collapse into `captureUnavailable`, which told the
   /// user nothing: the window server evaluates the grant once per process connection, so capture
-  /// stays dead until Omi is reopened no matter how many times it is retried.
+  /// stays dead until 小蜗 is reopened no matter how many times it is retried.
   static func captureFailure(
     grantedNow: Bool,
     grantedAtLaunch: Bool,

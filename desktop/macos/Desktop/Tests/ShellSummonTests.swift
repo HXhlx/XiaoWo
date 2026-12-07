@@ -38,8 +38,8 @@ final class ShellSummonTests: XCTestCase {
   }
 
   /// **The chord is not a hide button.** The shell stays on screen behind whatever you are working in,
-  /// so "visible" alone would turn every Open Omi press from another app into a dismissal — the chord
-  /// would appear to do nothing, or worse, put Omi away just as you asked for it.
+  /// so "visible" alone would turn every Open 小蜗 press from another app into a dismissal — the chord
+  /// would appear to do nothing, or worse, put 小蜗 away just as you asked for it.
   @MainActor
   func testGlobalLaunchToggleSummonsAVisibleShellWhenYouAreInAnotherApp() {
     let window = makeShellWindow()
@@ -50,7 +50,7 @@ final class ShellSummonTests: XCTestCase {
     XCTAssertEqual(
       ShellSummon.toggleAction(for: window, isAppActive: false),
       .summon,
-      "Open Omi pressed from another app must bring Omi forward, never hide it")
+      "Open 小蜗 pressed from another app must bring 小蜗 forward, never hide it")
   }
 
   @MainActor
@@ -201,7 +201,7 @@ final class ShellSummonTests: XCTestCase {
 
   // MARK: - When a summon moves the shell, and when it must not
 
-  /// The restraint. "Continue in Omi" from the notch, a Dock click, and the menu-bar item all land
+  /// The restraint. "Continue in 小蜗" from the notch, a Dock click, and the menu-bar item all land
   /// here; if every one of them re-placed the window, a shell you were reading would jump under you.
   func testASummonDoesNotMoveAShellYouAreAlreadyUsingOnThisDisplay() {
     XCTAssertFalse(

@@ -122,7 +122,7 @@ class GlobalShortcutManager: @unchecked Sendable {
   #endif
 
   private func observeSettings() {
-    // Re-register Ask Omi shortcut when user changes it in settings.
+    // Re-register Ask 小蜗 shortcut when user changes it in settings.
     shortcutObserver = NotificationCenter.default.addObserver(
       forName: ShortcutSettings.askOmiShortcutChanged,
       object: nil,
@@ -144,23 +144,23 @@ class GlobalShortcutManager: @unchecked Sendable {
   func registerShortcuts() {
     unregisterShortcuts()
     guard !isRegistrationSuspended else { return }
-    // Register Ask Omi shortcut from user settings
+    // Register Ask 小蜗 shortcut from user settings
     registerAskOmi()
     registerSummonHotkey()
   }
 
-  /// Registers ⌃⌘O as a dedicated global Carbon hotkey that summons Omi (fronts the
-  /// app + opens chat), independent of the user-configurable Ask-Omi shortcut. A
+  /// Registers ⌃⌘O as a dedicated global Carbon hotkey that summons 小蜗 (fronts the
+  /// app + opens chat), independent of the user-configurable Ask-小蜗 shortcut. A
   /// Carbon hotkey fires system-wide without any extra permission.
   ///
   /// ⌃⌘O is chosen because it collides with nothing. Note what the collision *is*: a Carbon hotkey
   /// is not swallowed by the frontmost app's menu, it preempts it. Measured — a probe holding a
   /// Carbon ⌘O fired while another app was frontmost, and that app's own key-down monitor never
   /// received the event. So a chord registered here is taken away from every other app on the Mac
-  /// for as long as Omi runs, which is exactly why ⌘O (File ▸ Open everywhere) is a poor default and
+  /// for as long as 小蜗 runs, which is exactly why ⌘O (File ▸ Open everywhere) is a poor default and
   /// why any Option-based combo is worse still (Option held = push-to-talk).
   private func registerSummonHotkey() {
-    // The Ask-Omi shortcut is registered first and may be this same chord — onboarding offers ⌃⌘O.
+    // The Ask-小蜗 shortcut is registered first and may be this same chord — onboarding offers ⌃⌘O.
     // Both ids run `openOmiFromShortcut`, so the second registration would add nothing and fail with
     // `eventHotKeyExistsErr`, reporting a hard hotkey-registration incident for a chord that is
     // working perfectly.
@@ -175,13 +175,13 @@ class GlobalShortcutManager: @unchecked Sendable {
     )
     if status == noErr, let hotKeyRef {
       hotKeyRefs[.summonOmi] = .carbon(hotKeyRef)
-      logger("GlobalShortcutManager: Registered ⌃⌘O Omi summon hotkey")
+      logger("GlobalShortcutManager: Registered ⌃⌘O 小蜗 summon hotkey")
     } else {
       logger("GlobalShortcutManager: Failed to register ⌃⌘O hotkey, error: \(status)")
     }
   }
 
-  /// The chord `registerSummonHotkey` holds unconditionally, expressed once so the Ask-Omi path can
+  /// The chord `registerSummonHotkey` holds unconditionally, expressed once so the Ask-小蜗 path can
   /// recognise it rather than restating ⌃⌘O in a second place that could drift.
   @MainActor
   static var summonShortcut: ShortcutSettings.KeyboardShortcut { ShortcutSettings.askOmiControlCommandOShortcut }
@@ -198,7 +198,7 @@ class GlobalShortcutManager: @unchecked Sendable {
   @discardableResult
   func registerAskOmi() -> HotKeyRegistrationOutcome? {
     guard !isRegistrationSuspended else { return nil }
-    // Unregister previous Ask Omi hotkey if any
+    // Unregister previous Ask 小蜗 hotkey if any
     if let ref = hotKeyRefs.removeValue(forKey: .askOmi) {
       _ = unregisterHotKey(ref)
     }
@@ -209,11 +209,11 @@ class GlobalShortcutManager: @unchecked Sendable {
       )
     }
     guard askOmiEnabled else {
-      logger("GlobalShortcutManager: Ask Omi shortcut is disabled")
+      logger("GlobalShortcutManager: Ask 小蜗 shortcut is disabled")
       return nil
     }
     guard askOmiShortcut.supportsGlobalHotKey, let keyCode = askOmiShortcut.keyCode else {
-      logger("GlobalShortcutManager: Ask Omi shortcut is not a registerable hotkey")
+      logger("GlobalShortcutManager: Ask 小蜗 shortcut is not a registerable hotkey")
       return .otherFailure
     }
     // Onboarding now offers ⌃⌘O — the chord `registerSummonHotkey` already holds unconditionally,
@@ -221,7 +221,7 @@ class GlobalShortcutManager: @unchecked Sendable {
     // second attempt fails with `eventHotKeyExistsErr`, which `registerHotKey` reports as a hard
     // hotkey-registration incident for a chord that is working perfectly.
     guard !isSummonChord else {
-      logger("GlobalShortcutManager: Ask Omi shortcut is the summon hotkey; already registered")
+      logger("GlobalShortcutManager: Ask 小蜗 shortcut is the summon hotkey; already registered")
       return .registered
     }
     let outcome = registerHotKey(keyCode: Int(keyCode), modifiers: askOmiShortcut.carbonModifiers, id: .askOmi)
@@ -229,12 +229,12 @@ class GlobalShortcutManager: @unchecked Sendable {
     // "Registered" unconditionally — even when Carbon had rejected the combo
     // (e.g. another app owns it) — which made the silent failure actively misleading.
     if outcome == .registered {
-      logger("GlobalShortcutManager: Registered Ask Omi shortcut: \(askOmiShortcut.displayLabel)")
+      logger("GlobalShortcutManager: Registered Ask 小蜗 shortcut: \(askOmiShortcut.displayLabel)")
     }
     return outcome
   }
 
-  /// Probe the selected Ask Omi chord while onboarding's local event monitor is armed. The monitor
+  /// Probe the selected Ask 小蜗 chord while onboarding's local event monitor is armed. The monitor
   /// intentionally suspends Carbon registration so it can observe the test press; this narrow probe
   /// temporarily re-enables registration and then removes the probe before the stage advances. A
   /// conflict therefore keeps onboarding active instead of claiming a shortcut that will not work
@@ -378,9 +378,9 @@ class GlobalShortcutManager: @unchecked Sendable {
   }
 
   private func openOmiFromShortcut() {
-    NSLog("GlobalShortcutManager: Open Omi shortcut detected")
+    NSLog("GlobalShortcutManager: Open 小蜗 shortcut detected")
     DispatchQueue.main.async {
-      // Typing moved to the main app: when hidden, the shortcut opens Omi itself
+      // Typing moved to the main app: when hidden, the shortcut opens 小蜗 itself
       // instead of the floating bar's typed input panel — and lands straight in
       // the chat surface (the one continuous thread), not the resting hero. When
       // the shell is already visible, the same shortcut dismisses it instead.
@@ -392,7 +392,7 @@ class GlobalShortcutManager: @unchecked Sendable {
   }
 
   #if DEBUG
-    /// Drives the same dispatched Open Omi action as a registered Carbon event.
+    /// Drives the same dispatched Open 小蜗 action as a registered Carbon event.
     func triggerOpenOmiShortcutForAutomation() {
       openOmiFromShortcut()
     }

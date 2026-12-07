@@ -10,7 +10,7 @@
 // transition as a persisted event. Everything above it is API surface over these
 // primitives.
 //
-// INV-AGENT: the Omi-owned `sessionId` and the adapter-owned
+// INV-AGENT: the 小蜗-owned `sessionId` and the adapter-owned
 // `adapterNativeSessionId` are distinct throughout; `createAttempt` refuses a
 // second active attempt on a run (single-active-run enforcement); and the
 // provider boundary of a session is re-checked on every accepted run so a session

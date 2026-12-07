@@ -151,7 +151,7 @@ describe("AgentRuntimeKernel run and attempt lifecycle", () => {
     store.close();
   });
 
-  it("hands the tool relay socket to Omi's tools server only", async () => {
+  it("hands the tool relay socket to 小蜗's tools server only", async () => {
     const { store, adapter, kernel } = createKernelHarness(newDatabasePath());
     const servers = (pipe: string) => [
       {

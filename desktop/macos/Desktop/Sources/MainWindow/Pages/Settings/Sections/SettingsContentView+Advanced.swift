@@ -519,7 +519,7 @@ extension SettingsContentView {
           .shellConfirmation(
             isPresented: $isConfirmingAIProfileDelete,
             title: "Delete AI User Profile?",
-            message: "Omi forgets this profile. A new one is generated automatically, or with Generate Now.",
+            message: "小蜗 forgets this profile. A new one is generated automatically, or with Generate Now.",
             confirmTitle: "Delete"
           ) {
             deleteCurrentAIProfile()

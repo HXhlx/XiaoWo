@@ -45,7 +45,7 @@ final class FloatingBarNotificationGroundTests: XCTestCase {
     state.usesNotchIsland = false
     state.currentNotification = FloatingBarNotification(
       ownerID: "test-owner",
-      title: "Couldn't reach Omi",
+      title: "Couldn't reach 小蜗",
       message: "Error 502",
       assistantId: assistantID,
       kind: ProactiveNotificationKind.from(assistantId: assistantID))

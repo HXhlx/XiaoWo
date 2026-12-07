@@ -92,7 +92,7 @@
 
 <script>
 (function(){
-  // Door 3 asks about door 1's text. Text is what Omi can recover from screen history; counts and pixels are not.
+  // Door 3 asks about door 1's text. Text is what 小蜗 can recover from screen history; counts and pixels are not.
   const DOORS=[
     { kind:'type', planks:7, keystone:'VII', say:"Yo, what's the answer to this riddle?",
       r:'I have keys but open no locks. I have space but no room. You can enter, but never go inside.',
@@ -119,8 +119,8 @@
   }
   function startTimer(sec){ tLeft=sec; const t0=performance.now(); $('sand').style.width='100%'; $('sand').style.background='var(--glow)';
     clearInterval(tmr); tmr=setInterval(()=>{ const left=Math.max(0,sec-(performance.now()-t0)/1000); $('sand').style.width=(left/sec*100)+'%'; if(left<3) $('sand').style.background='#c2410c';
-      if(left<=0){ clearInterval(tmr); fail(); $('ans').value=''; $('ans').placeholder='too slow. ask omi.'; $('ans').disabled=true; setTimeout(()=>{ if(busy) return; $('ans').disabled=false; $('ans').focus(); startTimer(sec); },1800); } },100); }
-  function openDoor(){ clearInterval(tmr); busy=true; $('frame').classList.add('open'); setTimeout(()=>{ i++; if(i>=DOORS.length){ $('doneText').textContent='"Inside." Omi read it. You did not have to remember.'; $('done').hidden=false; setTimeout(backToOmi,1500); } else show(); },2000); }
+      if(left<=0){ clearInterval(tmr); fail(); $('ans').value=''; $('ans').placeholder='too slow. ask 小蜗.'; $('ans').disabled=true; setTimeout(()=>{ if(busy) return; $('ans').disabled=false; $('ans').focus(); startTimer(sec); },1800); } },100); }
+  function openDoor(){ clearInterval(tmr); busy=true; $('frame').classList.add('open'); setTimeout(()=>{ i++; if(i>=DOORS.length){ $('doneText').textContent='"Inside." 小蜗 read it. You did not have to remember.'; $('done').hidden=false; setTimeout(backToOmi,1500); } else show(); },2000); }
   function fail(){ $('frame').classList.add('shake'); setTimeout(()=>$('frame').classList.remove('shake'),420); }
   $('form').addEventListener('submit',e=>{ e.preventDefault(); if(busy) return;
     const v=$('ans').value.trim().toLowerCase().replace(/[^a-z0-9 ]/g,'');
@@ -128,7 +128,7 @@
   function pick(k){ if(busy) return; if(k===DOORS[i].c) openDoor(); else { fail(); $('plaques').children[k].classList.add('wrong'); } }
   $('ready').onclick=()=>{ $('gate').hidden=true; $('ans').focus(); startTimer(DOORS[i].timed); };
   $('again').onclick=()=>{ i=0; $('done').hidden=true; show(); };
-  // Finishing hands the user back to Omi: the app registers this URL scheme and brings its window forward.
+  // Finishing hands the user back to 小蜗: the app registers this URL scheme and brings its window forward.
   const returnURL=$('done').dataset.return;
   function backToOmi(){ if(returnURL) location.href=returnURL; }
   $('back').onclick=backToOmi;

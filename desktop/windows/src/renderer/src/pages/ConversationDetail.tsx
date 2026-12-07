@@ -267,7 +267,7 @@ function ConversationDetailView({ conversationId }: { conversationId: string }):
           setLocal(
             c.kind === 'chat'
               ? {
-                  title: c.title || t('Chat with Omi', '与小蜗聊天'),
+                  title: c.title || t('Chat with 小蜗', '与小蜗聊天'),
                   subtitle: `${new Date(c.startedAt).toLocaleString()} · ${c.messages?.length ?? 0} ${t('messages', '条消息')}`,
                   chatMessages: c.messages ?? [],
                   transcript: c.transcript
@@ -304,7 +304,7 @@ function ConversationDetailView({ conversationId }: { conversationId: string }):
     }
   }, [id, isLocal, isPending, fetchConversation, reloadNonce])
 
-  // Poll while Omi enriches: 15 attempts, 2s apart, stopping the moment the
+  // Poll while 小蜗 enriches: 15 attempts, 2s apart, stopping the moment the
   // status leaves `processing`. A self-scheduling timeout (not setInterval) so a
   // slow response can't stack requests.
   useEffect(() => {
@@ -418,7 +418,7 @@ function ConversationDetailView({ conversationId }: { conversationId: string }):
       await reprocessConversation(id, appId)
       toast(t('Reprocessing', '重新处理中'), {
         tone: 'info',
-        body: t('Omi is regenerating the summary.', '小蜗正在重新生成摘要。')
+        body: t('小蜗 is regenerating the summary.', '小蜗正在重新生成摘要。')
       })
       setConv((c) => (c ? { ...c, status: 'processing' } : c))
     } catch (e) {
@@ -523,7 +523,7 @@ function ConversationDetailView({ conversationId }: { conversationId: string }):
         <Loader2 className="h-6 w-6 animate-spin text-text-tertiary" aria-hidden />
         <p className="max-w-sm text-sm text-text-tertiary">
           {t(
-            'Omi is still processing this conversation. It’ll appear in your list shortly.',
+            '小蜗 is still processing this conversation. It’ll appear in your list shortly.',
             '小蜗正在处理这段对话，稍后会出现在你的列表中。'
           )}
         </p>
@@ -575,7 +575,7 @@ function ConversationDetailView({ conversationId }: { conversationId: string }):
                     }
                   >
                     <div className="mb-1 text-[10px] uppercase tracking-wide text-text-quaternary">
-            {m.role === 'user' ? t('You', '你') : brandName()}
+                      {m.role === 'user' ? t('You', '你') : brandName()}
                     </div>
                     <div className="whitespace-pre-wrap">{m.content}</div>
                   </li>
@@ -765,7 +765,7 @@ function ConversationDetailView({ conversationId }: { conversationId: string }):
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-xs text-text-tertiary">
                     {t(
-                      'Run an Omi app over this conversation for extra insights.',
+                      'Run a 小蜗 app over this conversation for extra insights.',
                       '运行一个小蜗应用，为这段对话生成更多洞察。'
                     )}
                   </p>

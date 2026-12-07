@@ -6,9 +6,9 @@ import Foundation
 /// nudge opens exactly the sheet the Apps tab would — there is no second,
 /// nudge-only connect path that could drift from the real one.
 enum IntegrationNudgeRoute: Equatable, Hashable {
-  /// An `ImportConnector.id` — data flowing *into* Omi.
+  /// An `ImportConnector.id` — data flowing *into* 小蜗.
   case importConnector(String)
-  /// A `MemoryExportDestination.rawValue` — Omi's memory flowing *out* to a tool.
+  /// A `MemoryExportDestination.rawValue` — 小蜗's memory flowing *out* to a tool.
   case exportDestination(String)
 
   /// The connector/destination identifier, as the sheet APIs expect it.
@@ -110,7 +110,7 @@ struct IntegrationNudgeCatalogEntry: Equatable {
   /// ("better context") are worse than nothing — each of these names a thing
   /// the user could not do a minute ago.
   let useCases: [String]
-  /// Plainly what Omi reads or is given. A nudge that asks for access without
+  /// Plainly what 小蜗 reads or is given. A nudge that asks for access without
   /// saying what it touches is a dark pattern, so this is not optional.
   let dataScope: String
   /// Empty for integrations that have no reliable foreground signal. Those
@@ -153,17 +153,17 @@ enum IntegrationNudgeCatalog {
   ]
 
   static let all: [IntegrationNudgeCatalogEntry] = [
-    // MARK: Imports — data flowing into Omi
+    // MARK: Imports — data flowing into 小蜗
 
     IntegrationNudgeCatalogEntry(
       route: .importConnector("calendar"),
       displayName: "Google Calendar",
       brand: .calendar,
-      pitch: "Omi can see your meetings before they happen, and remember what came out of them.",
+      pitch: "小蜗 can see your meetings before they happen, and remember what came out of them.",
       useCases: [
         "Walk into a call already briefed on who you're meeting and what you last discussed.",
         "Ask \"what did I agree to in Monday's standup?\" and get the answer with the meeting attached.",
-        "Omi sees your real meetings and plans around them.",
+        "小蜗 sees your real meetings and plans around them.",
       ],
       dataScope: "Reads event titles, times, and attendees from your calendar.",
       triggers: [
@@ -182,13 +182,13 @@ enum IntegrationNudgeCatalog {
       route: .importConnector("email"),
       displayName: "Gmail",
       brand: .gmail,
-      pitch: "Omi can read your inbox, so it knows what you owe people and what they owe you.",
+      pitch: "小蜗 can read your inbox, so it knows what you owe people and what they owe you.",
       useCases: [
         "Ask \"what am I waiting on from Sarah?\" and get the thread, not a search box.",
         "Surface follow-ups you promised in an email and never wrote down anywhere else.",
-        "Give Omi the history behind a name so a new thread doesn't start from zero.",
+        "Give 小蜗 the history behind a name so a new thread doesn't start from zero.",
       ],
-      dataScope: "Reads your Gmail messages. Omi never sends mail on your behalf.",
+      dataScope: "Reads your Gmail messages. 小蜗 never sends mail on your behalf.",
       triggers: [
         IntegrationNudgeTrigger(
           id: "gmail_web",
@@ -209,7 +209,7 @@ enum IntegrationNudgeCatalog {
       route: .importConnector("local-files"),
       displayName: "Local Files",
       brand: .localFiles,
-      pitch: "Omi can index the documents and code you actually work in, without any of it leaving your Mac.",
+      pitch: "小蜗 can index the documents and code you actually work in, without any of it leaving your Mac.",
       useCases: [
         "Find a spec or contract by what it said, not by where you filed it.",
         "Get answers that cite your own files instead of guessing at them.",
@@ -228,10 +228,10 @@ enum IntegrationNudgeCatalog {
       route: .importConnector("apple-notes"),
       displayName: "Apple Notes",
       brand: .appleNotes,
-      pitch: "Omi can search your Apple Notes.",
+      pitch: "小蜗 can search your Apple Notes.",
       useCases: [
         "Find a note by describing it, even without the exact words.",
-        "Let Omi connect something you wrote in March to the conversation you're having today.",
+        "Let 小蜗 connect something you wrote in March to the conversation you're having today.",
         "Stop re-explaining context you already captured once.",
       ],
       dataScope: "Reads the text of your local Apple Notes.",
@@ -247,11 +247,11 @@ enum IntegrationNudgeCatalog {
       route: .importConnector("x"),
       displayName: "X",
       brand: .x,
-      pitch: "Omi can learn from what you post, bookmark, and like on X.",
+      pitch: "小蜗 can learn from what you post, bookmark, and like on X.",
       useCases: [
         "Ask \"what was that thread I bookmarked about pricing?\" and get it back.",
         "Turn a year of bookmarks into something you can actually search.",
-        "Let Omi use what you've publicly said as context for how you think.",
+        "Let 小蜗 use what you've publicly said as context for how you think.",
       ],
       dataScope: "Reads your own posts, bookmarks, and likes.",
       triggers: [
@@ -271,13 +271,13 @@ enum IntegrationNudgeCatalog {
       route: .importConnector("chatgpt"),
       displayName: "ChatGPT",
       brand: .chatgpt,
-      pitch: "Bring what ChatGPT already knows about you into Omi.",
+      pitch: "Bring what ChatGPT already knows about you into 小蜗.",
       useCases: [
-        "Start Omi with the preferences and history you spent a year teaching ChatGPT.",
+        "Start 小蜗 with the preferences and history you spent a year teaching ChatGPT.",
         "Keep one memory instead of splitting it across two apps.",
-        "Import once. Omi adds new memories from your conversations after that.",
+        "Import once. 小蜗 adds new memories from your conversations after that.",
       ],
-      dataScope: "You paste a ChatGPT memory export. Omi never signs in to your ChatGPT account.",
+      dataScope: "You paste a ChatGPT memory export. 小蜗 never signs in to your ChatGPT account.",
       triggers: []
     ),
 
@@ -285,29 +285,29 @@ enum IntegrationNudgeCatalog {
       route: .importConnector("claude"),
       displayName: "Claude",
       brand: .claude,
-      pitch: "Bring what Claude already knows about you into Omi.",
+      pitch: "Bring what Claude already knows about you into 小蜗.",
       useCases: [
-        "Start Omi with the context you've already built up in Claude.",
+        "Start 小蜗 with the context you've already built up in Claude.",
         "Keep one memory instead of splitting it across two apps.",
-        "Import once. Omi adds new memories from your conversations after that.",
+        "Import once. 小蜗 adds new memories from your conversations after that.",
       ],
-      dataScope: "You paste a Claude memory export. Omi never signs in to your Claude account.",
+      dataScope: "You paste a Claude memory export. 小蜗 never signs in to your Claude account.",
       triggers: []
     ),
 
-    // MARK: Exports — Omi's memory flowing out to a tool
+    // MARK: Exports — 小蜗's memory flowing out to a tool
 
     IntegrationNudgeCatalogEntry(
       route: .exportDestination("chatgpt"),
       displayName: "ChatGPT",
       brand: .chatgpt,
-      pitch: "Give ChatGPT everything Omi remembers about you.",
+      pitch: "Give ChatGPT everything 小蜗 remembers about you.",
       useCases: [
         "Open a new ChatGPT conversation that already knows your projects and people.",
         "Stop pasting the same paragraph of background into every chat.",
         "Ask ChatGPT about something you said out loud last week.",
       ],
-      dataScope: "Lets ChatGPT query your Omi memories and conversations. Revocable any time.",
+      dataScope: "Lets ChatGPT query your 小蜗 memories and conversations. Revocable any time.",
       triggers: [
         IntegrationNudgeTrigger(
           id: "chatgpt_app",
@@ -324,13 +324,13 @@ enum IntegrationNudgeCatalog {
       route: .exportDestination("claude"),
       displayName: "Claude",
       brand: .claude,
-      pitch: "Give Claude everything Omi remembers about you.",
+      pitch: "Give Claude everything 小蜗 remembers about you.",
       useCases: [
         "Start a Claude conversation that already has your context loaded.",
         "Ask Claude to draft something in your voice, from your own history.",
         "Skip the re-briefing at the start of every new chat.",
       ],
-      dataScope: "Lets Claude query your Omi memories and conversations. Revocable any time.",
+      dataScope: "Lets Claude query your 小蜗 memories and conversations. Revocable any time.",
       triggers: [
         IntegrationNudgeTrigger(
           id: "claude_app",
@@ -347,13 +347,13 @@ enum IntegrationNudgeCatalog {
       route: .exportDestination("gemini"),
       displayName: "Gemini",
       brand: .gemini,
-      pitch: "Give Gemini everything Omi remembers about you.",
+      pitch: "Give Gemini everything 小蜗 remembers about you.",
       useCases: [
         "Ask Gemini about your own week, not just the public internet.",
-        "Carry your Omi context into Google's tools without copy-pasting it.",
+        "Carry your 小蜗 context into Google's tools without copy-pasting it.",
         "Keep one memory across the assistants you actually use.",
       ],
-      dataScope: "Lets Gemini query your Omi memories and conversations. Revocable any time.",
+      dataScope: "Lets Gemini query your 小蜗 memories and conversations. Revocable any time.",
       triggers: [
         IntegrationNudgeTrigger(
           id: "gemini_web",
@@ -366,13 +366,13 @@ enum IntegrationNudgeCatalog {
       route: .exportDestination("notion"),
       displayName: "Notion",
       brand: .notion,
-      pitch: "Omi can write what it learns into the Notion workspace you already keep.",
+      pitch: "小蜗 can write what it learns into the Notion workspace you already keep.",
       useCases: [
         "Land meeting notes and takeaways where your team already looks for them.",
         "Stop re-typing decisions from a conversation into a doc.",
         "Keep one workspace as the record instead of two half-records.",
       ],
-      dataScope: "Writes Omi memories into the Notion workspace you authorize.",
+      dataScope: "Writes 小蜗 memories into the Notion workspace you authorize.",
       triggers: [
         IntegrationNudgeTrigger(
           id: "notion_app",
@@ -385,13 +385,13 @@ enum IntegrationNudgeCatalog {
       route: .exportDestination("obsidian"),
       displayName: "Obsidian",
       brand: .obsidian,
-      pitch: "Omi can drop what it learns straight into your Obsidian vault.",
+      pitch: "小蜗 can drop what it learns straight into your Obsidian vault.",
       useCases: [
         "Get conversations and memories as notes in the vault you already link from.",
         "Keep everything local and plain-text, the way the vault already is.",
         "Let your daily notes fill themselves in from what you actually did.",
       ],
-      dataScope: "Writes Omi memories into the vault folder you choose, on-device.",
+      dataScope: "Writes 小蜗 memories into the vault folder you choose, on-device.",
       triggers: [
         IntegrationNudgeTrigger(
           id: "obsidian_app",
@@ -409,13 +409,13 @@ enum IntegrationNudgeCatalog {
       route: .exportDestination("claudeCode"),
       displayName: "Claude Code",
       brand: .claudeCode,
-      pitch: "Give Claude Code your Omi memory, so it codes with your context.",
+      pitch: "Give Claude Code your 小蜗 memory, so it codes with your context.",
       useCases: [
         "Let the agent read decisions you made out loud, not just what's in the repo.",
         "Skip explaining the same project background at the start of every session.",
         "Keep one memory across your editor and your assistant.",
       ],
-      dataScope: "Adds Omi as an MCP server in your Claude Code config.",
+      dataScope: "Adds 小蜗 as an MCP server in your Claude Code config.",
       triggers: []
     ),
 
@@ -423,13 +423,13 @@ enum IntegrationNudgeCatalog {
       route: .exportDestination("codex"),
       displayName: "Codex",
       brand: .codex,
-      pitch: "Give Codex your Omi memory, so it codes with your context.",
+      pitch: "Give Codex your 小蜗 memory, so it codes with your context.",
       useCases: [
         "Let the agent read decisions you made out loud, not just what's in the repo.",
         "Skip re-describing the project at the start of every session.",
         "Keep one memory across your editor and your assistant.",
       ],
-      dataScope: "Adds Omi as an MCP server in your Codex config.",
+      dataScope: "Adds 小蜗 as an MCP server in your Codex config.",
       triggers: []
     ),
 
@@ -437,13 +437,13 @@ enum IntegrationNudgeCatalog {
       route: .exportDestination("openclaw"),
       displayName: "OpenClaw",
       brand: .openclaw,
-      pitch: "Give OpenClaw your Omi memory, so its agents work from your context.",
+      pitch: "Give OpenClaw your 小蜗 memory, so its agents work from your context.",
       useCases: [
-        "Its agents start with what Omi already knows about you.",
+        "Its agents start with what 小蜗 already knows about you.",
         "Hand off work without writing a brief first.",
         "Keep one memory across every agent you run.",
       ],
-      dataScope: "Adds Omi as an MCP server in your OpenClaw config.",
+      dataScope: "Adds 小蜗 as an MCP server in your OpenClaw config.",
       triggers: []
     ),
 
@@ -451,13 +451,13 @@ enum IntegrationNudgeCatalog {
       route: .exportDestination("hermes"),
       displayName: "Hermes",
       brand: .hermes,
-      pitch: "Give Hermes your Omi memory, so its agents work from your context.",
+      pitch: "Give Hermes your 小蜗 memory, so its agents work from your context.",
       useCases: [
-        "Its agents start with what Omi already knows about you.",
+        "Its agents start with what 小蜗 already knows about you.",
         "Hand off work without writing a brief first.",
         "Keep one memory across every agent you run.",
       ],
-      dataScope: "Adds Omi as an MCP server in your Hermes config.",
+      dataScope: "Adds 小蜗 as an MCP server in your Hermes config.",
       triggers: []
     ),
 
@@ -465,13 +465,13 @@ enum IntegrationNudgeCatalog {
       route: .exportDestination("agents"),
       displayName: "Agents",
       brand: .agents,
-      pitch: "Give your own agents the same memory Omi has.",
+      pitch: "Give your own agents the same memory 小蜗 has.",
       useCases: [
-        "Connect any MCP-compatible agent to your Omi memory.",
+        "Connect any MCP-compatible agent to your 小蜗 memory.",
         "Agents start from your history instead of from scratch.",
         "Revoke access from one place when you're done.",
       ],
-      dataScope: "Exposes your Omi memory over MCP to the agent you authorize.",
+      dataScope: "Exposes your 小蜗 memory over MCP to the agent you authorize.",
       triggers: []
     ),
   ]

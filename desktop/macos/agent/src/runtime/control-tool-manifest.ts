@@ -117,21 +117,21 @@ export const agentControlCapabilityManifest = [
   {
     name: "list_agent_sessions",
     label: "List Agent Sessions",
-    description: `List Omi-managed agent sessions from the local runtime kernel.
+    description: `List 小蜗-managed agent sessions from the local runtime kernel.
 
-Use when the user asks what Omi agents/subagents are active, recent, failed, or attached to a surface.
+Use when the user asks what 小蜗 agents/subagents are active, recent, failed, or attached to a surface.
 Returns canonical session/run summaries plus task_agents and floating_agent_pills projections.`,
-    promptSnippet: "list_agent_sessions - List Omi-managed agent sessions and active runs",
+    promptSnippet: "list_agent_sessions - List 小蜗-managed agent sessions and active runs",
     promptGuidelines: [
-      "Use for current or recent kernel-backed Omi agents/subagents across chat, PTT/realtime, task chat, and floating-bar pills.",
+      "Use for current or recent kernel-backed 小蜗 agents/subagents across chat, PTT/realtime, task chat, and floating-bar pills.",
       "Returns task_agents and floating_agent_pills alongside canonical session summaries.",
       "For a prior child agent's final answer, do not infer run completion from session status or restrict discovery to status='open'. List recent sessions, then call get_agent_run with the returned runId and answer from run.finalText without exposing the internal id.",
     ],
     capabilityDoc: controlDoc(
       "List Agent Sessions",
-      "List Omi-managed agent sessions from the local runtime kernel.",
+      "List 小蜗-managed agent sessions from the local runtime kernel.",
       [
-        "Use for current or recent kernel-backed Omi agents/subagents across chat, PTT/realtime, task chat, and floating-bar pills.",
+        "Use for current or recent kernel-backed 小蜗 agents/subagents across chat, PTT/realtime, task chat, and floating-bar pills.",
         "Returns task_agents and floating_agent_pills alongside canonical session summaries.",
       ],
     ),
@@ -157,20 +157,20 @@ Returns canonical session/run summaries plus task_agents and floating_agent_pill
   {
     name: "get_agent_run",
     label: "Get Agent Run",
-    description: `Inspect one canonical Omi agent run.
+    description: `Inspect one canonical 小蜗 agent run.
 
-Use a runId returned by list_agent_sessions or a correlated Omi response. Returns the run, session, attempts, adapter bindings, artifact metadata, and optionally events.`,
-    promptSnippet: "get_agent_run - Inspect one Omi agent run",
+Use a runId returned by list_agent_sessions or a correlated 小蜗 response. Returns the run, session, attempts, adapter bindings, artifact metadata, and optionally events.`,
+    promptSnippet: "get_agent_run - Inspect one 小蜗 agent run",
     promptGuidelines: [
-      "Use a runId from list_agent_sessions or a correlated Omi result.",
+      "Use a runId from list_agent_sessions or a correlated 小蜗 result.",
       "Returns the run, attempts, adapter bindings, events, and artifact metadata.",
       "For a completed child, use run.finalText to answer the user and keep the internal runId out of the user-visible response.",
     ],
     capabilityDoc: controlDoc(
       "Get Agent Run",
-      "Inspect one canonical Omi agent run.",
+      "Inspect one canonical 小蜗 agent run.",
       [
-        "Use a runId from list_agent_sessions or a correlated Omi result.",
+        "Use a runId from list_agent_sessions or a correlated 小蜗 result.",
         "Returns the run, attempts, adapter bindings, events, and artifact metadata.",
       ],
     ),
@@ -178,12 +178,12 @@ Use a runId returned by list_agent_sessions or a correlated Omi response. Return
     surfaces: ["desktopChat", "realtimeHub"],
     ...agentControlReadPolicy,
     runtimePreconditions: [
-      "Requires a canonical Omi run_id.",
+      "Requires a canonical 小蜗 run_id.",
       "Defaults ownerId to the active signed-in owner when omitted and rejects runs outside that owner.",
     ],
     timeoutClass: "normal",
     properties: {
-      runId: { type: "string", description: "Canonical Omi run_id." },
+      runId: { type: "string", description: "Canonical 小蜗 run_id." },
       ownerId: { type: "string", description: "Owner guard. Defaults to the active signed-in owner." },
       includeEvents: { type: "boolean", description: "Include ordered kernel events. Default true." },
       eventLimit: { type: "number", description: "Maximum events to return. Default 100, max 500." },
@@ -427,10 +427,10 @@ Use a runId returned by list_agent_sessions or a correlated Omi response. Return
       title: { type: "string", description: "Short title." },
       decisionPrompt: { type: "string", description: "Exact decision prompt." },
       recommendedDefault: { type: "string", description: "Optional recommended default decision label." },
-      sourceSessionId: { type: "string", description: "Optional source Omi session_id scope guard." },
-      sourceRunId: { type: "string", description: "Optional source Omi run_id scope guard." },
-      sourceAttemptId: { type: "string", description: "Optional source Omi attempt_id scope guard." },
-      sourceArtifactId: { type: "string", description: "Optional source Omi artifact_id scope guard." },
+      sourceSessionId: { type: "string", description: "Optional source 小蜗 session_id scope guard." },
+      sourceRunId: { type: "string", description: "Optional source 小蜗 run_id scope guard." },
+      sourceAttemptId: { type: "string", description: "Optional source 小蜗 attempt_id scope guard." },
+      sourceArtifactId: { type: "string", description: "Optional source 小蜗 artifact_id scope guard." },
       capability: { type: "string", description: "Capability being requested, e.g. desktop.context.screenshot_image." },
       operation: { type: "string", description: "Operation being requested, e.g. get_screenshot." },
       resourceRef: { type: "string", description: "Resource reference for scoped approval." },
@@ -471,19 +471,19 @@ Use a runId returned by list_agent_sessions or a correlated Omi response. Return
   {
     name: "cancel_agent_run",
     label: "Cancel Agent Run",
-    description: `Request cancellation for one canonical Omi agent run through the runtime kernel.
+    description: `Request cancellation for one canonical 小蜗 agent run through the runtime kernel.
 
-Use when the user asks to stop a running Omi agent/subagent. Returns whether cancellation was accepted, dispatched to the adapter, and acknowledged by the adapter.`,
-    promptSnippet: "cancel_agent_run - Stop a running Omi agent",
+Use when the user asks to stop a running 小蜗 agent/subagent. Returns whether cancellation was accepted, dispatched to the adapter, and acknowledged by the adapter.`,
+    promptSnippet: "cancel_agent_run - Stop a running 小蜗 agent",
     promptGuidelines: [
-      "Use when the user asks to stop a running Omi agent/subagent.",
+      "Use when the user asks to stop a running 小蜗 agent/subagent.",
       "Returns whether cancellation was accepted, dispatched, and acknowledged.",
     ],
     capabilityDoc: controlDoc(
       "Cancel Agent Run",
-      "Request cancellation for one canonical Omi agent run through the runtime kernel.",
+      "Request cancellation for one canonical 小蜗 agent run through the runtime kernel.",
       [
-        "Use when the user asks to stop a running Omi agent/subagent.",
+        "Use when the user asks to stop a running 小蜗 agent/subagent.",
         "Returns whether cancellation was accepted, dispatched, and acknowledged.",
       ],
     ),
@@ -491,12 +491,12 @@ Use when the user asks to stop a running Omi agent/subagent. Returns whether can
     surfaces: ["desktopChat", "realtimeHub"],
     ...agentControlManagePolicy,
     runtimePreconditions: [
-      "Requires a canonical Omi run_id.",
+      "Requires a canonical 小蜗 run_id.",
       "Defaults ownerId to the active signed-in owner when omitted and rejects runs outside that owner.",
     ],
     timeoutClass: "normal",
     properties: {
-      runId: { type: "string", description: "Canonical Omi run_id to cancel." },
+      runId: { type: "string", description: "Canonical 小蜗 run_id to cancel." },
       ownerId: { type: "string", description: "Owner guard. Defaults to the active signed-in owner." },
     },
     required: ["runId"],
@@ -504,17 +504,17 @@ Use when the user asks to stop a running Omi agent/subagent. Returns whether can
   {
     name: "inspect_agent_artifacts",
     label: "Inspect Agent Artifacts",
-    description: `Inspect canonical artifact metadata for an Omi agent artifact, session, run, or attempt.
+    description: `Inspect canonical artifact metadata for a 小蜗 agent artifact, session, run, or attempt.
 
 Returns metadata and references only. It does not read arbitrary artifact contents.`,
-    promptSnippet: "inspect_agent_artifacts - Inspect Omi agent artifact metadata",
+    promptSnippet: "inspect_agent_artifacts - Inspect 小蜗 agent artifact metadata",
     promptGuidelines: [
       "Returns artifact references and metadata only.",
       "Use after get_agent_run when the user asks what files or outputs an agent produced.",
     ],
     capabilityDoc: controlDoc(
       "Inspect Agent Artifacts",
-      "Inspect canonical artifact metadata for an Omi agent artifact, session, run, or attempt.",
+      "Inspect canonical artifact metadata for a 小蜗 agent artifact, session, run, or attempt.",
       [
         "Returns artifact references and metadata only.",
         "Use after get_agent_run when the user asks what files or outputs an agent produced.",
@@ -529,10 +529,10 @@ Returns metadata and references only. It does not read arbitrary artifact conten
     ],
     timeoutClass: "normal",
     properties: {
-      artifactId: { type: "string", description: "Canonical Omi artifact_id." },
-      sessionId: { type: "string", description: "Canonical Omi session_id." },
-      runId: { type: "string", description: "Canonical Omi run_id." },
-      attemptId: { type: "string", description: "Canonical Omi attempt_id." },
+      artifactId: { type: "string", description: "Canonical 小蜗 artifact_id." },
+      sessionId: { type: "string", description: "Canonical 小蜗 session_id." },
+      runId: { type: "string", description: "Canonical 小蜗 run_id." },
+      attemptId: { type: "string", description: "Canonical 小蜗 attempt_id." },
       ownerId: { type: "string", description: "Owner guard. Defaults to the active signed-in owner." },
       role: { type: "string", enum: ["input", "result", "checkpoint", "tool_output", "log", "other"] },
       limit: { type: "number", description: "Maximum artifacts to return. Default 50, max 200." },
@@ -542,15 +542,15 @@ Returns metadata and references only. It does not read arbitrary artifact conten
   {
     name: "read_tool_output",
     label: "Read Tool Output",
-    description: "Read a bounded excerpt from a canonical Omi tool-output artifact.",
-    promptSnippet: "read_tool_output - Read a bounded excerpt from a saved Omi tool result",
+    description: "Read a bounded excerpt from a canonical 小蜗 tool-output artifact.",
+    promptSnippet: "read_tool_output - Read a bounded excerpt from a saved 小蜗 tool result",
     promptGuidelines: [
       "Use an artifactId returned by a toolResultEnvelope fullOutputRef or inspect_agent_artifacts.",
       "The response is bounded; use search_tool_output for targeted retrieval.",
     ],
     capabilityDoc: controlDoc(
       "Read Tool Output",
-      "Read a bounded excerpt from a canonical Omi tool-output artifact.",
+      "Read a bounded excerpt from a canonical 小蜗 tool-output artifact.",
       ["Requires a canonical artifact id and keeps provider payloads bounded."],
     ),
     latency: "fast local",
@@ -568,12 +568,12 @@ Returns metadata and references only. It does not read arbitrary artifact conten
   {
     name: "search_tool_output",
     label: "Search Tool Output",
-    description: "Search a canonical Omi tool-output artifact without sending the complete artifact to a provider.",
-    promptSnippet: "search_tool_output - Search a saved Omi tool result",
+    description: "Search a canonical 小蜗 tool-output artifact without sending the complete artifact to a provider.",
+    promptSnippet: "search_tool_output - Search a saved 小蜗 tool result",
     promptGuidelines: ["Use after a truncated toolResultEnvelope to find the relevant local output."],
     capabilityDoc: controlDoc(
       "Search Tool Output",
-      "Search a canonical Omi tool-output artifact without returning the complete artifact.",
+      "Search a canonical 小蜗 tool-output artifact without returning the complete artifact.",
       ["Requires a canonical artifact id and returns bounded matching lines."],
     ),
     latency: "fast local",
@@ -592,10 +592,10 @@ Returns metadata and references only. It does not read arbitrary artifact conten
   {
     name: "update_agent_artifact_lifecycle",
     label: "Update Agent Artifact Lifecycle",
-    description: `Update metadata-only lifecycle state for one canonical Omi agent artifact.
+    description: `Update metadata-only lifecycle state for one canonical 小蜗 agent artifact.
 
 This only records artifact metadata state and ordered kernel events. It does not open files, delete files, retain blobs, or read artifact contents.`,
-    promptSnippet: "update_agent_artifact_lifecycle - Mark an Omi agent artifact retained, dismissed, or opened",
+    promptSnippet: "update_agent_artifact_lifecycle - Mark a 小蜗 agent artifact retained, dismissed, or opened",
     promptGuidelines: [
       "Use to mark artifact metadata as retained, dismissed, or opened after a user-visible artifact decision.",
       "Pass sessionId, runId, or attemptId when available as a scope guard.",
@@ -603,7 +603,7 @@ This only records artifact metadata state and ordered kernel events. It does not
     ],
     capabilityDoc: controlDoc(
       "Update Agent Artifact Lifecycle",
-      "Update metadata-only lifecycle state for one canonical Omi agent artifact.",
+      "Update metadata-only lifecycle state for one canonical 小蜗 agent artifact.",
       [
         "Use to mark artifact metadata as retained, dismissed, or opened after a user-visible artifact decision.",
         "Pass sessionId, runId, or attemptId when available as a scope guard.",
@@ -620,11 +620,11 @@ This only records artifact metadata state and ordered kernel events. It does not
     ],
     timeoutClass: "normal",
     properties: {
-      artifactId: { type: "string", description: "Canonical Omi artifact_id." },
+      artifactId: { type: "string", description: "Canonical 小蜗 artifact_id." },
       state: { type: "string", enum: ["retained", "dismissed", "opened"], description: "Target metadata lifecycle state." },
-      sessionId: { type: "string", description: "Optional canonical Omi session_id scope guard." },
-      runId: { type: "string", description: "Optional canonical Omi run_id scope guard." },
-      attemptId: { type: "string", description: "Optional canonical Omi attempt_id scope guard." },
+      sessionId: { type: "string", description: "Optional canonical 小蜗 session_id scope guard." },
+      runId: { type: "string", description: "Optional canonical 小蜗 run_id scope guard." },
+      attemptId: { type: "string", description: "Optional canonical 小蜗 attempt_id scope guard." },
       ownerId: { type: "string", description: "Owner guard. Defaults to the active signed-in owner." },
       reason: { type: "string", description: "Optional short reason for the lifecycle event." },
       metadata: { type: "object", description: "Small structured metadata for the lifecycle event.", additionalProperties: true },
@@ -634,19 +634,19 @@ This only records artifact metadata state and ordered kernel events. It does not
   {
     name: "send_agent_message",
     label: "Send Agent Message",
-    description: `Send a follow-up message to an existing canonical Omi agent session.
+    description: `Send a follow-up message to an existing canonical 小蜗 agent session.
 
 Creates a new run in that session through the runtime kernel.`,
-    promptSnippet: "send_agent_message - Continue an Omi-managed agent session",
+    promptSnippet: "send_agent_message - Continue a 小蜗-managed agent session",
     promptGuidelines: [
-      "Use when continuing a multi-turn conversation with an Omi-managed agent by sessionId.",
+      "Use when continuing a multi-turn conversation with a 小蜗-managed agent by sessionId.",
       "Creates a new run in the existing session.",
     ],
     capabilityDoc: controlDoc(
       "Send Agent Message",
-      "Send a follow-up message to an existing canonical Omi agent session.",
+      "Send a follow-up message to an existing canonical 小蜗 agent session.",
       [
-        "Use when continuing a multi-turn conversation with an Omi-managed agent by sessionId.",
+        "Use when continuing a multi-turn conversation with a 小蜗-managed agent by sessionId.",
         "Creates a new run in the existing session.",
       ],
     ),
@@ -664,7 +664,7 @@ Creates a new run in that session through the runtime kernel.`,
     ],
     timeoutClass: "long",
     properties: {
-      sessionId: { type: "string", description: "Canonical Omi session_id to continue." },
+      sessionId: { type: "string", description: "Canonical 小蜗 session_id to continue." },
       originSurfaceKind: { type: "string", enum: ["main_chat", "floating_bar", "realtime", "task_chat", "agent_control"], description: "Surface that originated the continuation request. Persisted caller session authority overrides this routing fact." },
       ownerId: { type: "string", description: "Owner id. Defaults to the active signed-in owner." },
       prompt: { type: "string", description: "The follow-up message." },
@@ -716,28 +716,28 @@ Not exposed to agent-facing surfaces.`,
       requestId: { type: "string", description: "Optional caller-provided request correlation id." },
       clientId: { type: "string", description: "Logical caller id. Defaults to omi-control-tools." },
       metadata: { type: "object", description: "Small structured metadata for this run.", additionalProperties: true },
-      toolPolicy: { type: "object", description: "Optional child tool restriction: { allowedToolNames: string[] } of canonical Omi tool names. The child's tools become the intersection with its default set; an empty intersection leaves the child with no tools.", additionalProperties: true },
+      toolPolicy: { type: "object", description: "Optional child tool restriction: { allowedToolNames: string[] } of canonical 小蜗 tool names. The child's tools become the intersection with its default set; an empty intersection leaves the child with no tools.", additionalProperties: true },
     },
     required: ["prompt", "originSurfaceKind"],
   },
   {
     name: "spawn_agent",
     label: "Spawn Agent",
-    description: `Start canonical Omi background work. Visible runs project into floating-bar pills; invisible runs stay kernel-only child work.
+    description: `Start canonical 小蜗 background work. Visible runs project into floating-bar pills; invisible runs stay kernel-only child work.
 
 Pass parentRunId to link the new run to a parent.`,
-    promptSnippet: "spawn_agent - Start canonical Omi background work",
+    promptSnippet: "spawn_agent - Start canonical 小蜗 background work",
     promptGuidelines: [
       "Calling spawn_agent is the only way to start a visible floating-bar background agent; saying you will start one does not start it.",
       "Use visible=false for parent-linked background work that should not appear as a pill.",
       "The primary coordinator decides in its model loop whether to call spawn_agent. When the current user explicitly asks OpenClaw or Hermes to do work, call spawn_agent in that same turn with that provider; do not delegate that instruction to another agent, use a text-pattern handoff, or narrate that only another chat surface can do it.",
-      "Pass provider='openclaw' or provider='hermes' only when the current user explicitly names that provider; otherwise omit provider so Omi starts its regular managed agent.",
-      "Pass toolPolicy.allowedToolNames to restrict which Omi tools the child agent may call; it can only narrow, never widen, the child's tool set.",
+      "Pass provider='openclaw' or provider='hermes' only when the current user explicitly names that provider; otherwise omit provider so 小蜗 starts its regular managed agent.",
+      "Pass toolPolicy.allowedToolNames to restrict which 小蜗 tools the child agent may call; it can only narrow, never widen, the child's tool set.",
       "Inspect progress with list_agent_sessions or get_agent_run.",
     ],
     capabilityDoc: controlDoc(
       "Spawn Agent",
-      "Start canonical Omi background work and optionally project it into floating-bar pills.",
+      "Start canonical 小蜗 background work and optionally project it into floating-bar pills.",
       ["Creates a canonical kernel session/run; visible runs project into floating-bar pills."],
     ),
     latency: "async background",
@@ -752,7 +752,7 @@ Pass parentRunId to link the new run to a parent.`,
     properties: {
       objective: { type: "string", description: "Self-contained background-agent objective." },
       requestedAgentCount: { type: "number", description: "Number of sibling agents requested in this single canonical route decision (default 1, maximum 8)." },
-      provider: { type: "string", enum: ["openclaw", "hermes"], description: "Optional local provider override only when the current user explicitly names it; omit for a regular Omi agent." },
+      provider: { type: "string", enum: ["openclaw", "hermes"], description: "Optional local provider override only when the current user explicitly names it; omit for a regular 小蜗 agent." },
       parentRunId: { type: "string", description: "Optional parent run to link via delegation." },
       visible: { type: "boolean", description: "Whether to project into floating-bar pill UI. Default true." },
       title: { type: "string", description: "Optional visible session title." },
@@ -763,7 +763,7 @@ Pass parentRunId to link the new run to a parent.`,
       requestId: { type: "string", description: "Optional caller-provided request correlation id." },
       clientId: { type: "string", description: "Logical caller id. Defaults to omi-control-tools." },
       metadata: { type: "object", description: "Small structured metadata for this run.", additionalProperties: true },
-      toolPolicy: { type: "object", description: "Optional child tool restriction: { allowedToolNames: string[] } of canonical Omi tool names. The child's tools become the intersection with its default set; an empty intersection leaves the child with no tools.", additionalProperties: true },
+      toolPolicy: { type: "object", description: "Optional child tool restriction: { allowedToolNames: string[] } of canonical 小蜗 tool names. The child's tools become the intersection with its default set; an empty intersection leaves the child with no tools.", additionalProperties: true },
     },
     required: ["objective"],
   },
@@ -790,7 +790,7 @@ Pass parentRunId to link the new run to a parent.`,
     timeoutClass: "long",
     properties: {
       objective: { type: "string", description: "Delegated objective for the child agent." },
-      parentRunId: { type: "string", description: "Canonical parent Omi run_id." },
+      parentRunId: { type: "string", description: "Canonical parent 小蜗 run_id." },
       originSurfaceKind: { type: "string", enum: ["main_chat", "floating_bar", "realtime", "task_chat", "agent_control"], description: "Surface that originated the synchronous delegation request. Persisted caller session authority overrides this routing fact." },
       context: { type: "string", description: "Optional concise context, not a full transcript." },
       ownerId: { type: "string", description: "Optional owner guard for the parent run." },

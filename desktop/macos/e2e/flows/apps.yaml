@@ -106,11 +106,11 @@ steps:
 
   - id: S5g
     name: Calendar disconnect states its retention boundary
-    do: "Activate Disconnect…. Verify the confirmation names Google Calendar, says future Calendar access stops, and explicitly says memories already imported into Omi will remain."
+    do: "Activate Disconnect…. Verify the confirmation names Google Calendar, says future Calendar access stops, and explicitly says memories already imported into 小蜗 will remain."
     expect:
       text_visible:
         - Disconnect Google Calendar?
-        - Memories already imported into Omi will remain.
+        - Memories already imported into 小蜗 will remain.
 
   - id: S5h
     name: Cancelling Calendar disconnect is non-destructive
@@ -125,7 +125,7 @@ steps:
     do: "Open Disconnect… again and confirm it on the disposable account. Verify the sheet returns to Connect Calendar and reports that imported memories remain."
     expect:
       text_visible:
-        - Google Calendar disconnected. Imported memories remain in Omi.
+        - Google Calendar disconnected. Imported memories remain in 小蜗.
         - Connect Calendar
 
   - id: S5j

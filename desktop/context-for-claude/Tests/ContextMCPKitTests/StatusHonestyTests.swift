@@ -55,7 +55,7 @@ final class StatusHonestyTests: XCTestCase {
 
     func testCapturingPlusTranscriptionGapStaysVisible() {
         let gap =
-            "Transcription needs a network connection to Omi — audio is still captured but nothing is being transcribed"
+            "Transcription needs a network connection to 小蜗 — audio is still captured but nothing is being transcribed"
         let headline = Tools.headline(
             for: status(
                 health: .capturing,

@@ -93,7 +93,7 @@ final class DesktopAutomationBridgeRouteTests: XCTestCase {
       DesktopAutomationActionRegistry.shared.descriptors().first { $0.name == "open_ask_omi" })
     XCTAssertEqual(descriptor.surfaces, ["main_chat"])
     XCTAssertTrue(descriptor.summary.contains("quiet"))
-    XCTAssertFalse(descriptor.summary.contains("Ask Omi input panel"))
+    XCTAssertFalse(descriptor.summary.contains("Ask 小蜗 input panel"))
   }
 
   func testQuietNavigationKeepsItsNonActivatingContractAcrossTheNotificationHandoff() {

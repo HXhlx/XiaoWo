@@ -207,7 +207,7 @@ async function openMicStep(app, { grant, stubMic = true }) {
   await mainPage(app)
   // The mic step's real title (MicPermissionStep.tsx).
   await page
-    .getByText('Let Omi use your mic', { exact: true })
+    .getByText('Let 小蜗 use your mic', { exact: true })
     .waitFor({ state: 'visible', timeout: 20000 })
   return page
 }
@@ -263,10 +263,10 @@ describe('Onboarding — microphone permission', () => {
     // stubbed 'denied' state and never rescue the step into granted).
     await new Promise((r) => setTimeout(r, 1800))
     await page
-      .getByText('Let Omi use your mic', { exact: true })
+      .getByText('Let 小蜗 use your mic', { exact: true })
       .waitFor({ state: 'visible', timeout: 2000 })
     assert.equal(
-      await page.getByText('Let Omi act when asked', { exact: true }).count(),
+      await page.getByText('Let 小蜗 act when asked', { exact: true }).count(),
       0,
       'the next step (Automation) must not have been reached'
     )
@@ -304,10 +304,10 @@ describe('Onboarding — microphone permission', () => {
 
     // …and onboarding advances off the mic step onto Automation (step 8).
     await page
-      .getByText('Let Omi act when asked', { exact: true })
+      .getByText('Let 小蜗 act when asked', { exact: true })
       .waitFor({ state: 'visible', timeout: 4000 })
     assert.equal(
-      await page.getByText('Let Omi use your mic', { exact: true }).count(),
+      await page.getByText('Let 小蜗 use your mic', { exact: true }).count(),
       0,
       'the mic step is gone after the auto-advance'
     )
@@ -366,7 +366,7 @@ describe('Onboarding — microphone permission', () => {
     // does NOT advance onboardingStep — so the step check stays honest while the title
     // check would flake.
     assert.equal(
-      await page.getByText('Let Omi act when asked', { exact: true }).count(),
+      await page.getByText('Let 小蜗 act when asked', { exact: true }).count(),
       0,
       'the mic step must not hand off to the Automation step on its own'
     )

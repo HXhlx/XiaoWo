@@ -284,7 +284,7 @@ describe('tools/list visibility for a model-facing caller', () => {
     const result = await client.callRawResult('get_goals', {})
     expect(result).not.toContain('unknown_control_tool')
     expect(result).not.toContain('policy_denied')
-    expect(result).toMatch(/not signed in to Omi/)
+    expect(result).toMatch(/not signed in to 小蜗/)
   })
 })
 
@@ -334,7 +334,7 @@ describe('product tools dispatch through the bridge to their executors', () => {
     // the control-tool `{ok:false, error:{code:'unknown_control_tool'}}` envelope.
     const result = await client.callRawResult('get_goals', {})
     expect(result).not.toContain('unknown_control_tool')
-    expect(result).toMatch(/not signed in to Omi/)
+    expect(result).toMatch(/not signed in to 小蜗/)
   })
 
   it('save_knowledge_graph reaches its executor and returns the validation error', async () => {

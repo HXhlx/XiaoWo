@@ -220,7 +220,7 @@ extension SettingsContentView {
           try await AuthService.shared.signOut(acceptedAccountDeletion: true)
           isDeletingAccount = false
         } catch {
-          deleteAccountError = "Your account was deleted, but Omi couldn't sign you out. Quit and reopen Omi."
+          deleteAccountError = "Your account was deleted, but 小蜗 couldn't sign you out. Quit and reopen 小蜗."
           isDeletingAccount = false
         }
       } catch {

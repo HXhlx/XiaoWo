@@ -254,7 +254,7 @@ describe("PiMonoAdapter prompt correlation", () => {
 
   it("does not invert explicit web intent for unrelated negation", () => {
     for (const message of [
-      "Search the web for naming ideas, but don't call it Omi.",
+      "Search the web for naming ideas, but don't call it 小蜗.",
       "Search the web for webpack docs; don't use webpack examples.",
       "Use web search for the answer, but don't call it authoritative.",
       "Search the web because I got no results from the prior search.",
@@ -751,7 +751,7 @@ describe("PiMonoAdapter prompt correlation", () => {
           type: "text",
           text: JSON.stringify({
             ok: false,
-            error: { code: "missing_request_context", message: "missing active Omi request context" },
+            error: { code: "missing_request_context", message: "missing active 小蜗 request context" },
           }),
         }],
       },
@@ -762,7 +762,7 @@ describe("PiMonoAdapter prompt correlation", () => {
     expect(events).toContainEqual(
       expect.objectContaining({
         type: "error",
-        message: expect.stringContaining("missing active Omi request context"),
+        message: expect.stringContaining("missing active 小蜗 request context"),
       })
     );
   });
@@ -943,7 +943,7 @@ describe("PiMonoAdapter spawn args (behavioral)", () => {
     vi.mocked(spawn).mockClear();
   });
 
-  it("keeps user extensions enabled while loading the Omi extension", async () => {
+  it("keeps user extensions enabled while loading the 小蜗 extension", async () => {
     const config: HarnessConfig = {
 
     };

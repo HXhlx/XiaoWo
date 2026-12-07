@@ -33,7 +33,7 @@ The self-hosted T2/fault harness remains available for engineering QA, but it is
 
 For a failed canonical Codemagic build, dispatch **Desktop Release Recovery Required** (`desktop_codemagic_failure_recovery.yml`) from `main` with the failed build ID; it no longer runs on every `check_run` event. Its job summary and retained JSON capsule bind the build ID, immutable tag, source SHA, failed step, sanitized diagnostics, and whether the step is locally reproducible. This is the just-in-time handoff for operators and agents; do not infer a fix from the generic Codemagic check title alone.
 
-For a locally reproducible bundle-audit or signed-smoke failure, run the capsule's exact command manually. On a managed Omi Mac:
+For a locally reproducible bundle-audit or signed-smoke failure, run the capsule's exact command manually. On a managed 小蜗 Mac:
 
 ```bash
 . "$HOME/.config/omi/codemagic-env.sh"

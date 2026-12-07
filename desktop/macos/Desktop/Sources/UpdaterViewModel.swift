@@ -79,32 +79,32 @@ struct UpdateFailureDiagnostics: Equatable, Sendable {
   var userMessage: String {
     if isRecoverableLaunchLocation {
       return
-        "Omi cannot update from its current location. Move it to Applications, reopen it, then check again."
+        "小蜗 cannot update from its current location. Move it to Applications, reopen it, then check again."
     }
 
     switch reason {
     case .appcastRetrieval:
       return
-        "Omi could not retrieve update information. You can try again or download the latest version manually."
+        "小蜗 could not retrieve update information. You can try again or download the latest version manually."
     case .download:
       return
-        "Omi found an update but could not download it. You can try again or download the latest version manually."
+        "小蜗 found an update but could not download it. You can try again or download the latest version manually."
     case .signature:
-      return "Omi could not verify the downloaded update. Download the latest version manually."
+      return "小蜗 could not verify the downloaded update. Download the latest version manually."
     case .network:
       return
-        "Omi could not reach the update server. Check your connection or download the latest version manually."
+        "小蜗 could not reach the update server. Check your connection or download the latest version manually."
     case .installerLaunch:
       return
-        "Omi downloaded an update but could not start the installer. Try again or download the latest version manually."
+        "小蜗 downloaded an update but could not start the installer. Try again or download the latest version manually."
     case .noUpdate:
-      return "Omi is up to date."
+      return "小蜗 is up to date."
     case .unknown:
       return
-        "Omi could not complete the update check. You can try again or download the latest version manually."
+        "小蜗 could not complete the update check. You can try again or download the latest version manually."
     case .readOnlyLocation, .downloadsLocation, .temporaryLocation:
       return
-        "Omi cannot update from its current location. Move it to Applications, reopen it, then check again."
+        "小蜗 cannot update from its current location. Move it to Applications, reopen it, then check again."
     }
   }
 

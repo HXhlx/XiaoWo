@@ -54,7 +54,7 @@ function ChatBar(props: {
         onKeyDown={(e) => {
           if (e.key === 'Enter') props.onSend()
         }}
-        placeholder={t('Ask Omi…', '问小蜗…')}
+        placeholder={t('Ask 小蜗…', '问小蜗…')}
         className="flex-1 border-0 bg-transparent py-2 pr-2 text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:ring-0"
       />
       <button
@@ -62,7 +62,7 @@ function ChatBar(props: {
         aria-label={
           props.voiceOpen
             ? t('Hide voice session', '隐藏语音会话')
-            : t('Talk with Omi', '和小蜗说话')
+            : t('Talk with 小蜗', '和小蜗说话')
         }
         className={cn(
           'shrink-0 rounded-full p-2.5 transition-colors duration-150',
@@ -495,7 +495,7 @@ export function LegacyHome(): React.JSX.Element {
                           badge (h-14 in an h-11 badge) to offset the asset's
                           ~23% built-in padding, so the dot-ring reads at ~30px. */}
                       <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
-                        <BrandImage src={omiMark} alt="Omi" className="h-14 w-14 object-contain" />
+                        <BrandImage src={omiMark} alt="小蜗" className="h-14 w-14 object-contain" />
                       </div>
                       {/* pt-3 (12px) optically centers the first reply line on
                           the 44px badge: Inter 15px/24.75px puts the first line's
@@ -513,7 +513,7 @@ export function LegacyHome(): React.JSX.Element {
                         ) : chat.sending && isLast ? (
                           <span
                             className="typing-dots"
-                            aria-label={t('Omi is replying', '小蜗正在回复')}
+                            aria-label={t('小蜗 is replying', '小蜗正在回复')}
                           >
                             <span />
                             <span />

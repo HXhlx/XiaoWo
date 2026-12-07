@@ -13,7 +13,7 @@ Create or update `desktop_update_policy/current`:
   "maximum_build_number": 11507,
   "latest_build_number": 11590,
   "title": "Update required",
-  "message": "Your Omi desktop app has an older updater issue. Please install the latest version manually.",
+  "message": "Your 小蜗 desktop app has an older updater issue. Please install the latest version manually.",
   "cta_text": "Download latest",
   "download_url": "https://storage.googleapis.com/omi_macos_updates/stable/index.html",
   "can_dismiss": false,

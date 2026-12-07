@@ -6,7 +6,7 @@
 // Never blocks the voice warm path (macOS RealtimeHubController.aboutUserCard is
 // a cached ivar refreshed off the hot path): `getAboutUserCard()` is a synchronous
 // cache read, and `refreshAboutUserCard()` is fire-and-forget. A cache miss emits
-// no card at all rather than a card that falsely claims Omi knows nothing.
+// no card at all rather than a card that falsely claims 小蜗 knows nothing.
 //
 // PII: the card holds the user's name and memory contents — it is never logged.
 

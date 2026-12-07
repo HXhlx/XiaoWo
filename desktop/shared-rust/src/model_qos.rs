@@ -5,7 +5,7 @@ use std::sync::OnceLock;
 
 static ACTIVE_TIER: OnceLock<ModelTier> = OnceLock::new();
 
-/// Active Omi model tier.
+/// Active 小蜗 model tier.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ModelTier {
     /// Cost-optimized tier.

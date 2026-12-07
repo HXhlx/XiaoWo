@@ -147,9 +147,9 @@ public class ProactiveAssistantsPlugin: NSObject {
   // (system-audio gating).
 
   /// Bundle IDs of third-party and system screenshot/screen-recording apps.
-  /// When one of these is frontmost, Omi's 3s capture loop contends with the
+  /// When one of these is frontmost, 小蜗's 3s capture loop contends with the
   /// user's active capture (WindowServer locks + SCK arbitration), which can
-  /// freeze the other app's capture UI for 20-60 seconds. We pause Omi's
+  /// freeze the other app's capture UI for 20-60 seconds. We pause 小蜗's
   /// capture entirely while any of these is frontmost.
   private static let screenshotAppBundleIDs: Set<String> = [
     "pl.maketheweb.cleanshotx",  // CleanShot X
@@ -734,7 +734,7 @@ public class ProactiveAssistantsPlugin: NSObject {
         ownerID: ownerID,
         title: NotificationService.screenCaptureConsentTitle,
         message:
-          "macOS asked to re-confirm screen recording for Omi. Click to resume capture.",
+          "macOS asked to re-confirm screen recording for 小蜗. Click to resume capture.",
         deliverSystemBanner: true,
         respectFrequency: false
       )
@@ -1356,7 +1356,7 @@ public class ProactiveAssistantsPlugin: NSObject {
       let assistantId = payload["assistantId"]?.trimmingCharacters(in: .whitespacesAndNewlines)
 
       let resolvedTitle = title?.isEmpty == false ? title! : "Insight"
-      let resolvedMessage = message?.isEmpty == false ? message! : "Test notification from Omi"
+      let resolvedMessage = message?.isEmpty == false ? message! : "Test notification from 小蜗"
       let resolvedAssistantId = assistantId?.isEmpty == false ? assistantId! : "insight"
 
       let context = FloatingBarNotificationContext(
@@ -1621,7 +1621,7 @@ public class ProactiveAssistantsPlugin: NSObject {
           ownerID: ownerID,
           title: "Screen Recording Permission Required",
           message:
-            "omi needs screen recording permission to continue monitoring. Please re-enable it in System Settings.",
+            "小蜗 needs screen recording permission to continue monitoring. Please re-enable it in System Settings.",
           deliverSystemBanner: true,
           respectFrequency: false
         )
@@ -1640,8 +1640,8 @@ public class ProactiveAssistantsPlugin: NSObject {
   // MARK: - Screenshot App Detection
 
   /// True when a known third-party / system screenshot or screen-recording app is
-  /// frontmost. While one is, Omi pauses its 3s capture loop so the user's capture
-  /// doesn't stall on WindowServer lock contention with Omi. See PR attached to
+  /// frontmost. While one is, 小蜗 pauses its 3s capture loop so the user's capture
+  /// doesn't stall on WindowServer lock contention with 小蜗. See PR attached to
   /// the "CleanShot lags 20-60s" investigation.
   private func isScreenshotAppFrontmost() -> Bool {
     guard let frontApp = NSWorkspace.shared.frontmostApplication,

@@ -118,7 +118,7 @@ class ChatLabViewModel: ObservableObject {
   // MARK: - Production Prompt History
 
   /// Load prompt version history by checking git commits that modified the prompt files,
-  /// then fetch ratings from the Omi backend API and attribute them to each version.
+  /// then fetch ratings from the 小蜗 backend API and attribute them to each version.
   func loadPromptHistory() async {
     isLoadingHistory = true
 
@@ -266,7 +266,7 @@ class ChatLabViewModel: ObservableObject {
     }
   }
 
-  /// Fetch rated messages from the Omi backend, return (date, ups, downs) tuples
+  /// Fetch rated messages from the 小蜗 backend, return (date, ups, downs) tuples
   private func fetchRatingsFromBackend() async -> [(String, Int, Int)] {
     do {
       let authHeader = try await AuthService.shared.getAuthHeader()
@@ -421,7 +421,7 @@ class ChatLabViewModel: ObservableObject {
     }.joined(separator: "\n---\n")
 
     let metaPrompt = """
-      You are an expert prompt engineer. Below is a system prompt for an AI assistant called Omi, and the evaluation results from testing it with real user questions.
+      You are an expert prompt engineer. Below is a system prompt for an AI assistant called 小蜗, and the evaluation results from testing it with real user questions.
 
       CURRENT FLOATING BAR PREFIX:
       \(currentVersion.floatingPrefix)

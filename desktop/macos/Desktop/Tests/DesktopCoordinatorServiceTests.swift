@@ -622,7 +622,7 @@ final class DesktopCoordinatorServiceTests: XCTestCase {
     XCTAssertFalse(managerSource.contains("floatingChatProvider ="))
     XCTAssertFalse(managerSource.contains("let floatingProvider = floatingChatProvider ?? ChatProvider()"))
     XCTAssertFalse(managerSource.contains("activeFloatingProvider()?.stopAgent()"))
-    XCTAssertFalse(managerSource.contains("prepareVisibleQueryState(\"Omi is responding\""))
+    XCTAssertFalse(managerSource.contains("prepareVisibleQueryState(\"小蜗 is responding\""))
     XCTAssertFalse(providerSource.contains("func stopAgent(owner: ChatTurnOwner?"))
     XCTAssertTrue(managerSource.contains("surfaceRef: provider.mainChatSurfaceReference()"))
     XCTAssertFalse(managerSource.contains("surfaceRef: .floatingChat()"))

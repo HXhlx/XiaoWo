@@ -55,7 +55,7 @@ enum ActivityComposer {
     ///
     /// - Parameters:
     ///   - sessions: every spoken session read so far, any order.
-    ///   - uploads: what the queue holds for each session it is answerable for — the Omi
+    ///   - uploads: what the queue holds for each session it is answerable for — the 小蜗
     ///     conversation ids that session became, or an empty list while it is still owed to an
     ///     account (`UploadQueue.conversationLinks`, keyed by session id). Empty when the caller has
     ///     not read the queue; see `merge`, which then has only the clock to go on.

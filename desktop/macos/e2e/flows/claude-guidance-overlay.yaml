@@ -106,7 +106,7 @@ steps:
       name: spatial_overlay_present_instruction
       params:
         title: Finish in Claude
-        subtitle: Click Add in the connector window to finish creating the Omi connector.
+        subtitle: Click Add in the connector window to finish creating the 小蜗 connector.
         anchor: "200,80,1100,820"
     expect:
       result.detail.visible: "true"

@@ -33,7 +33,7 @@ enum SiriNavigator {
 @available(macOS 27, *)
 @AppIntent(schema: .system.open)
 struct OmiOpenIntent: OpenIntent {
-  static let title: LocalizedStringResource = "Open in Omi"
+  static let title: LocalizedStringResource = "Open in 小蜗"
   var target: ConversationEntity
 
   @MainActor
@@ -54,7 +54,7 @@ struct OmiOpenIntent: OpenIntent {
 @available(macOS 27, *)
 @AppIntent(schema: .system.open)
 struct OmiOpenMemoryIntent: OpenIntent {
-  static let title: LocalizedStringResource = "Open Memory in Omi"
+  static let title: LocalizedStringResource = "Open Memory in 小蜗"
   var target: MemoryEntity
 
   @MainActor
@@ -71,7 +71,7 @@ struct OmiOpenMemoryIntent: OpenIntent {
 @available(macOS 27, *)
 @AppIntent(schema: .system.open)
 struct OmiOpenTaskIntent: OpenIntent {
-  static let title: LocalizedStringResource = "Open Task in Omi"
+  static let title: LocalizedStringResource = "Open Task in 小蜗"
   var target: TaskEntity
 
   @MainActor
@@ -95,7 +95,7 @@ struct OmiOpenTaskIntent: OpenIntent {
 @available(macOS 27, *)
 @AppIntent(schema: .system.open)
 struct OmiOpenFolderIntent: OpenIntent {
-  static let title: LocalizedStringResource = "Open Omi Folder"
+  static let title: LocalizedStringResource = "Open 小蜗 Folder"
   var target: OmiFolderEntity
 
   @MainActor
@@ -118,7 +118,7 @@ struct OmiOpenFolderIntent: OpenIntent {
 @available(macOS 27, *)
 @AppIntent(schema: .system.open)
 struct OmiOpenListIntent: OpenIntent {
-  static let title: LocalizedStringResource = "Open Omi Tasks"
+  static let title: LocalizedStringResource = "Open 小蜗 Tasks"
   var target: OmiListEntity
 
   @MainActor
@@ -134,7 +134,7 @@ struct OmiOpenListIntent: OpenIntent {
 @available(macOS 27, *)
 @AppIntent(schema: .system.searchInApp)
 struct OmiSearchIntent: ShowInAppSearchResultsIntent {
-  static let title: LocalizedStringResource = "Search Omi and answer"
+  static let title: LocalizedStringResource = "Search 小蜗 and answer"
   static let searchScopes: [StringSearchScope] = [.general]
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
   var criteria: StringSearchCriteria

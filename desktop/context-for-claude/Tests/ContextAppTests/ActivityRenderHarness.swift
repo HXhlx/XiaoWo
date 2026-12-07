@@ -379,7 +379,7 @@ extension ActivityRenderHarness {
             Draft(
                 daysAgo: 0,
                 conversations: [
-                    (9, 12, 34, "🎬", "Team Refines Omi Update Video"),
+                    (9, 12, 34, "🎬", "Team Refines 小蜗 Update Video"),
                     (13, 2, 62, "📊", "Pricing review with finance"),
                 ],
                 sessions: [(16, 40, 3.5, nil, 5)],
@@ -409,7 +409,7 @@ extension ActivityRenderHarness {
         static let fiveDays: [Draft] = [
             Draft(
                 daysAgo: 0,
-                conversations: [(9, 12, 34, "🎬", "Team Refines Omi Update Video")],
+                conversations: [(9, 12, 34, "🎬", "Team Refines 小蜗 Update Video")],
                 sessions: [(15, 20, 18, "Slack", 41)],
                 memories: [
                     (11, 34, "Wants the update video under two minutes."),

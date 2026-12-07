@@ -3,9 +3,9 @@ import XCTest
 @testable import Omi_Computer
 
 /// The first-real-app card is a *one-shot*: it fires once per fresh install and
-/// never again, and it must never fire for someone who was already using Omi
+/// never again, and it must never fire for someone who was already using 小蜗
 /// when the feature shipped. Both failure directions are expensive — a repeat
-/// makes the notch read as an ad, and a card telling a two-year user that Omi
+/// makes the notch read as an ad, and a card telling a two-year user that 小蜗
 /// can see their screen teaches them to ignore the surface — so every gate has
 /// a test here, where there is no clock and no window server.
 final class FirstRealAppCardPolicyTests: XCTestCase {
@@ -60,7 +60,7 @@ final class FirstRealAppCardPolicyTests: XCTestCase {
     XCTAssertEqual(decide(isOnboardingComplete: false), .suppress(.onboardingIncomplete))
   }
 
-  /// The defect this whole feature exists to avoid: Omi describing its own
+  /// The defect this whole feature exists to avoid: 小蜗 describing its own
   /// window because it was frontmost when the user asked about "the screen".
   func testOmiItselfIsNotARealApp() {
     XCTAssertEqual(

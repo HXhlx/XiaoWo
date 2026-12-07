@@ -274,7 +274,7 @@ private struct ConnectOptionCard: View {
       do {
         mcpKey = try await MemoryExportService.shared.mcpKeyForLocalConnectorSetup()
       } catch {
-        resultMessage = .failure("Couldn't prepare your Omi key. Try again.")
+        resultMessage = .failure("Couldn't prepare your 小蜗 key. Try again.")
       }
     }
   }
@@ -287,7 +287,7 @@ private struct ConnectOptionCard: View {
         mcpKey = await MemoryExportService.shared.storedMCPKey()
         switch outcome.mode {
         case .autonomous:
-          resultMessage = .success("Omi is setting this up — follow along in the floating bar.")
+          resultMessage = .success("小蜗 is setting this up — follow along in the floating bar.")
         case .assisted:
           resultMessage = .success(outcome.taskTitle)
           // Assisted flow: the user pastes values by hand, so open the
@@ -382,18 +382,18 @@ private struct ConnectOptionCard: View {
       case .notInstalled:
         return "\(optionLabel) isn't installed or available on this Mac."
       case .invalidConfig:
-        return "Omi couldn't update \(optionLabel). Check its setup, then try again."
+        return "小蜗 couldn't update \(optionLabel). Check its setup, then try again."
       }
     }
 
-    return "Omi couldn't finish setup. Try again."
+    return "小蜗 couldn't finish setup. Try again."
   }
 
   private var chatGPTDeveloperModeText: String {
     let clientID = destination.cloudOAuthClientID ?? ""
     let tokenAuthMethod = destination.cloudTokenAuthMethod ?? "none"
     return [
-      "Name: Omi Memory",
+      "Name: 小蜗 Memory",
       "Connection / server URL: \(MemoryExportDestination.mcpServerURL)",
       "Authentication: OAuth",
       "OAuth Client ID: \(clientID)",

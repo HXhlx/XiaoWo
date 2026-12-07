@@ -64,7 +64,7 @@ enum WorkHistoryHandleExtractor {
     // thread, so AppKit answers it by driving `NSHostingView.accessibilityChildren()`
     // — which evaluates SwiftUI bodies right here. This runs on a cooperative
     // background thread, so any `@MainActor` state a body touches trips Swift's
-    // isolation check and traps (EXC_BREAKPOINT). Omi becoming frontmost is
+    // isolation check and traps (EXC_BREAKPOINT). 小蜗 becoming frontmost is
     // routine (dock click, or the integration-connect card opening the Apps
     // tab), and every one of those was a crash.
     guard front.processIdentifier != ProcessInfo.processInfo.processIdentifier else {

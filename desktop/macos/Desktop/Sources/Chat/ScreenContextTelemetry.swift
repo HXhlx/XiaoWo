@@ -13,10 +13,10 @@ enum ScreenContextFailureCode: String, CaseIterable {
   case imageUnavailable = "image_unavailable"
   case policyApprovalRequired = "policy_approval_required"
   case captureFailed = "capture_failed"
-  /// The ask came from Omi's own window and no usable frame of another app
+  /// The ask came from 小蜗's own window and no usable frame of another app
   /// existed to stand in for the screen (none found, unreadable, or stale).
   /// Distinct from a capture failure so the explicit-screen funnel can tell
-  /// "Omi was the subject" turns apart from broken ones.
+  /// "小蜗 was the subject" turns apart from broken ones.
   case omiFrontmostNoFrame = "omi_frontmost_no_frame"
   case unknown = "unknown"
 }
@@ -127,7 +127,7 @@ enum ScreenContextAutoIncludePolicy {
 
     switch turnOwner {
     case .floatingDefault, .floatingVoice:
-      // The onboarding demo's whole premise is "Omi reads your screen", but its
+      // The onboarding demo's whole premise is "小蜗 reads your screen", but its
       // suggested query has no screen-cue words. Treat onboarding floating turns
       // as explicit so a real capture is attempted and capture/permission
       // failures surface in the answer instead of a silently blind reply.
@@ -485,7 +485,7 @@ enum ScreenContextWorkContextBuilder {
       ],
       "timeline": [],
       "guidance":
-        "No screen context is available because Screen Recording is not enabled for Omi. ONLY if the user's question depends on seeing their screen: start your reply by telling them to enable Screen Recording for Omi in System Settings > Privacy & Security, then answer what you can. For questions that do not need the screen, answer normally and do not mention permissions.",
+        "No screen context is available because Screen Recording is not enabled for 小蜗. ONLY if the user's question depends on seeing their screen: start your reply by telling them to enable Screen Recording for 小蜗 in System Settings > Privacy & Security, then answer what you can. For questions that do not need the screen, answer normally and do not mention permissions.",
     ]
   }
 
@@ -513,7 +513,7 @@ enum ScreenContextWorkContextBuilder {
         ],
         "timeline": [],
         "guidance":
-          "A live capture failed even though Screen Recording shows granted. The usual cause is that the permission was granted after Omi launched and only takes effect after a relaunch. START your reply by telling the user to quit and reopen Omi to activate Screen Recording, then answer what you can without the screen. Do not answer from screen history.",
+          "A live capture failed even though Screen Recording shows granted. The usual cause is that the permission was granted after 小蜗 launched and only takes effect after a relaunch. START your reply by telling the user to quit and reopen 小蜗 to activate Screen Recording, then answer what you can without the screen. Do not answer from screen history.",
       ]
     }
     return [
@@ -532,12 +532,12 @@ enum ScreenContextWorkContextBuilder {
     ]
   }
 
-  /// The explicit current-screen question was asked from Omi's own window, so
-  /// a fresh capture would photograph Omi describing itself. The attached
+  /// The explicit current-screen question was asked from 小蜗's own window, so
+  /// a fresh capture would photograph 小蜗 describing itself. The attached
   /// image is instead the screen as the user left it — either the summon-
   /// boundary capture or the most recent store frame of another app. The
   /// envelope names that provenance positively and forbids the substitution
-  /// in the direction the failure actually happens: describing Omi.
+  /// in the direction the failure actually happens: describing 小蜗.
   static func explicitLastExternalFramePayload(
     source: String,
     appName: String,
@@ -553,10 +553,10 @@ enum ScreenContextWorkContextBuilder {
     switch source {
     case "summon_boundary_capture":
       originSentence =
-        "It was captured \(max(0, frameAgeSeconds)) seconds ago, at the moment Omi's window came to the front."
+        "It was captured \(max(0, frameAgeSeconds)) seconds ago, at the moment 小蜗's window came to the front."
     default:
       originSentence =
-        "It was captured \(max(0, frameAgeSeconds)) seconds before Omi came to the front."
+        "It was captured \(max(0, frameAgeSeconds)) seconds before 小蜗 came to the front."
     }
     return [
       "ok": true,
@@ -571,11 +571,11 @@ enum ScreenContextWorkContextBuilder {
       ],
       "timeline": [],
       "guidance":
-        "The user asked about their screen from inside Omi's own window, so a capture at send time would show Omi, not what they mean. The attached image shows \(appName)\(windowPart). \(originSentence) Treat it as the screen the user is asking about. Do not describe Omi, its interface, or this conversation. Answer about \(appName) from the attached image only; do not substitute OCR text or stored history.",
+        "The user asked about their screen from inside 小蜗's own window, so a capture at send time would show 小蜗, not what they mean. The attached image shows \(appName)\(windowPart). \(originSentence) Treat it as the screen the user is asking about. Do not describe 小蜗, its interface, or this conversation. Answer about \(appName) from the attached image only; do not substitute OCR text or stored history.",
     ]
   }
 
-  /// The explicit current-screen question was asked from Omi's own window and
+  /// The explicit current-screen question was asked from 小蜗's own window and
   /// no honest stand-in exists. The self-referential capture is never shipped
   /// "with a warning" — a payload that names the failure and the way out is
   /// the file's standing doctrine for unavailable evidence.
@@ -605,8 +605,8 @@ enum ScreenContextWorkContextBuilder {
         " The most recent frame of another app is \(ageSeconds) seconds old, past the freshness limit."
     }
     // The recovery matches the failure. A missing frame usually means the
-    // user has been in Omi for a while, and the honest way out is handing the
-    // model fresh pixels from inside Omi — the picker and ⌘V both exist —
+    // user has been in 小蜗 for a while, and the honest way out is handing the
+    // model fresh pixels from inside 小蜗 — the picker and ⌘V both exist —
     // while a too-stale frame means they may simply have taken a while to
     // send. The switch-apps round trip stays as the fallback in both.
     let recovery: String
@@ -616,7 +616,7 @@ enum ScreenContextWorkContextBuilder {
         "START your reply by asking the user to switch to the app they want summarized and ask again from there. You can also mention they can attach a recent screen from the paperclip's menu or paste a screenshot with ⌘V."
     case .frameTooStale:
       recovery =
-        "START your reply by telling the user the frame on file is too old to answer from, and offer the ways to hand you fresh pixels without leaving Omi: attach a recent screen from the paperclip's menu, or paste a screenshot with ⌘V. If they would rather switch to the app they want summarized and ask again from there, that works too."
+        "START your reply by telling the user the frame on file is too old to answer from, and offer the ways to hand you fresh pixels without leaving 小蜗: attach a recent screen from the paperclip's menu, or paste a screenshot with ⌘V. If they would rather switch to the app they want summarized and ask again from there, that works too."
     }
     return [
       "ok": false,
@@ -625,7 +625,7 @@ enum ScreenContextWorkContextBuilder {
       "screen_now": screenNow,
       "timeline": [],
       "guidance":
-        "This question was asked from Omi's own window, so a live capture would show Omi itself, and no recent frame of another app is available to stand in for the screen.\(stalenessNote) \(recovery) Do not describe Omi's own window or interface, and do not answer from stored history.",
+        "This question was asked from 小蜗's own window, so a live capture would show 小蜗 itself, and no recent frame of another app is available to stand in for the screen.\(stalenessNote) \(recovery) Do not describe 小蜗's own window or interface, and do not answer from stored history.",
     ]
   }
 
@@ -633,7 +633,7 @@ enum ScreenContextWorkContextBuilder {
   /// through `ScreenContextFallbackPolicy`. The policy owns the decision; this
   /// gathers its inputs and performs the effects (live capture or frame load).
   /// On the main chat the live-capture branch never fires, because the
-  /// composer is Omi's own window — the policy's one self-referential surface.
+  /// composer is 小蜗's own window — the policy's one self-referential surface.
   ///
   /// Main-actor isolated: the frame loader and the workspace state behind the
   /// defaults live there. The capture itself is dispatched off-main below.
@@ -661,7 +661,7 @@ enum ScreenContextWorkContextBuilder {
     }
     // The staleness input needs the newest honest candidate. Two exist for a
     // main-chat ask: the newest attachable store row and the summon-boundary
-    // capture (the screen as the user left it when Omi took the front) — the
+    // capture (the screen as the user left it when 小蜗 took the front) — the
     // newest wins, because both depict the same referent at different ages.
     // Non-main-chat surfaces never fall back, so no work is paid there.
     var fallbackCandidate:
@@ -826,7 +826,7 @@ enum ScreenContextWorkContextBuilder {
         "failure_code": ScreenContextFailureCode.databaseUnavailable.rawValue,
         "screen_now": ["available": false, "failure_code": ScreenContextFailureCode.databaseUnavailable.rawValue],
         "timeline": [],
-        "guidance": "Omi Desktop local screen history is not available yet.",
+        "guidance": "小蜗 Desktop local screen history is not available yet.",
       ]
     }
 
@@ -1014,7 +1014,7 @@ enum ScreenContextWorkContextBuilder {
       ],
       "timeline": [],
       "guidance":
-        "Omi does not have Screen Recording permission for current screen access. Tell the user plainly, then call request_permission with type=screen_recording if current screen access is needed.",
+        "小蜗 does not have Screen Recording permission for current screen access. Tell the user plainly, then call request_permission with type=screen_recording if current screen access is needed.",
       "next_tool": "request_permission",
       "next_tool_arguments": [
         "type": "screen_recording"

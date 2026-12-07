@@ -57,7 +57,7 @@ export function attachVoiceE2eHook(): void {
     },
     // Loop-check support: the harness signs in by injecting a persisted Firebase
     // session, flips the continuousRecording pref, and reads the mirrored live
-    // transcript to assert Omi's own words never appear as transcribed speech.
+    // transcript to assert 小蜗's own words never appear as transcribed speech.
     getAuthUid: () => auth.currentUser?.uid ?? null,
     getLiveTranscript: () => ({
       status: liveConversation.getStatus(),

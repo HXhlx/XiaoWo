@@ -198,10 +198,10 @@ describe('planGlow — every failed gate draws nothing', () => {
     // desktop) reports visible + a valid on-display frame, so it passed every gate
     // and rang empty desktop. Rejected even though it is otherwise a perfect target.
     ['a DWM-cloaked (composited-away) window', { cloaked: true }, 'cloaked'],
-    // Omi's own window as foreground (the bar goes focusable:true when expanded):
+    // 小蜗's own window as foreground (the bar goes focusable:true when expanded):
     // Chrome_WidgetWin_1 is a real, non-shell class that passed every gate, so a
-    // verdict firing while the bar was up ringed Omi's own UI.
-    ['Omi framing its own window', { ownWindow: true }, 'own-window']
+    // verdict firing while the bar was up ringed 小蜗's own UI.
+    ['小蜗 framing its own window', { ownWindow: true }, 'own-window']
   ])('draws nothing for %s', (_label, over, reason) => {
     const decision = planGlow(input(over as Partial<GlowTargetInput>))
     expect(decision.ok).toBe(false)

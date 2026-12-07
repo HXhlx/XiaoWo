@@ -149,7 +149,7 @@ describe('built-in app exclusions', () => {
 // appear inside unrelated names.
 //
 // The one that matters is Obsidian: `OBS` is a substring of it, so Rewind never
-// records an Obsidian window. Omi ships an Obsidian export integration
+// records an Obsidian window. 小蜗 ships an Obsidian export integration
 // (`main/memoryExport/obsidian.ts`), so this is a product the app expects its
 // users to have.
 //

@@ -4,7 +4,7 @@
 // try the inbox "bootstrap" page first for recent mail, fall back to the Atom feed,
 // and (for long look-back windows) fan out across the per-label Atom feeds. The only
 // structural difference from macOS is the credential source: instead of decrypting a
-// system browser's cookie store, the emails are fetched over an Omi-owned Electron
+// system browser's cookie store, the emails are fetched over a 小蜗-owned Electron
 // session partition where the user has signed in (cookies auto-attach). All network
 // + cookie I/O is injected so this logic is unit-testable without Electron.
 

@@ -67,7 +67,7 @@ struct ArmedChangeSignalGate {
   }
 
   private static func currentInput() -> InputSnapshot? {
-    // The private aggregate has an Omi-owned UID; exclude it even if the
+    // The private aggregate has a 小蜗-owned UID; exclude it even if the
     // background HAL teardown has not finished when waiting starts. Resolve
     // the default through the same filtered list so its removal cannot look
     // like a real user input change either.

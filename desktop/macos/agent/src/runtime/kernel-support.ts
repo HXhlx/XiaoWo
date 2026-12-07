@@ -59,7 +59,7 @@ export function stableHash(value: string | undefined): string {
   return createHash("sha256").update(value ?? "").digest("hex");
 }
 
-/** The MCP server entry for Omi's own tools server (omi-tools-stdio). */
+/** The MCP server entry for 小蜗's own tools server (omi-tools-stdio). */
 export const OMI_TOOLS_MCP_SERVER_NAME = "omi-tools";
 
 const VOLATILE_MCP_ENV_KEYS = new Set([
@@ -670,7 +670,7 @@ export function mcpServersForBinding(
       // The relay socket lives as long as this runtime process, so a binding
       // may carry it (it stays out of the binding hash). An adapter that
       // launches omi-tools from this config has no other way to find it. It
-      // is the tool relay capability, so only Omi's own tools server keeps it.
+      // is the tool relay capability, so only 小蜗's own tools server keeps it.
       if (name === "OMI_BRIDGE_PIPE") return isOmiToolsServer;
       return typeof name !== "string" || !VOLATILE_MCP_ENV_KEYS.has(name) || name === "OMI_CONTEXT_FILE";
     });

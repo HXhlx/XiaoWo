@@ -133,9 +133,9 @@ final class GeminiHomeSuggestionGeneratorClassificationTests: XCTestCase {
   func testFullContextClassifiesAsAvailable() {
     XCTAssertEqual(
       GeminiHomeSuggestionGenerator.classifyContext(
-        memories: "Nik runs Omi", conversations: "Hiring sync", tasks: "Ship v2", goals: "50k"),
+        memories: "Nik runs 小蜗", conversations: "Hiring sync", tasks: "Ship v2", goals: "50k"),
       .available(
-        memories: "Nik runs Omi", conversations: "Hiring sync", tasks: "Ship v2", goals: "50k")
+        memories: "Nik runs 小蜗", conversations: "Hiring sync", tasks: "Ship v2", goals: "50k")
     )
   }
 }

@@ -21,20 +21,20 @@ enum OmiAPIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notSignedIn:
-            return "Sign in to Omi first — I have nothing to authenticate with."
+            return "Sign in to 小蜗 first — I have nothing to authenticate with."
         case .airgapMode:
             return NetworkEgress.explanation(.omiAPI)
         case .http(let status, let detail):
-            return detail.isEmpty ? "The Omi backend returned HTTP \(status)." : detail
+            return detail.isEmpty ? "The 小蜗 backend returned HTTP \(status)." : detail
         case .decoding(let detail):
-            return "The Omi backend sent something I couldn't read: \(detail)"
+            return "The 小蜗 backend sent something I couldn't read: \(detail)"
         case .transport(let detail):
-            return "I couldn't reach the Omi backend: \(detail)"
+            return "I couldn't reach the 小蜗 backend: \(detail)"
         }
     }
 }
 
-/// The only way Context for Claude talks to the Omi backend.
+/// The only way Context for Claude talks to the 小蜗 backend.
 ///
 /// One shared instance, one shared `URLSession`, one header set, one retry policy. The retry policy
 /// is the reason this is centralised: Context for Claude runs all day, so a client that reacts to a 429 by

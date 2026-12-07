@@ -268,7 +268,7 @@ struct SpineStarButton: View {
 
 // MARK: - Memories
 
-/// What the conversation above this taught Omi. A sentence with a tick beside it — not a card,
+/// What the conversation above this taught 小蜗. A sentence with a tick beside it — not a card,
 /// because a memory is one line and a card around one line is a box around a sentence.
 struct SpineMemoriesRow: View {
   let memories: [SpineMemory]
@@ -338,7 +338,7 @@ private struct SpineMemoryLine: View {
     .accessibilityElement(children: .combine)
     // **A memory line used to be inert.** Every other row kind in the spine — conversation, task,
     // moment, brain map — carried an action; `.memories` shipped with none, so the one row that
-    // names what Omi learned was the one row you could not open. The hit region is the whole line
+    // names what 小蜗 learned was the one row you could not open. The hit region is the whole line
     // rather than the sentence, so the dash and the timestamp are not dead pixels beside it.
     .contentShape(Rectangle())
     .onTapGesture(perform: onOpen)

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Whether a delivered dictation also enters Omi's chat context.
+/// Whether a delivered dictation also enters 小蜗's chat context.
 ///
 /// By the time this is asked the text has already been typed into the focused
 /// app, so the only remaining question is what the turn does to the chat

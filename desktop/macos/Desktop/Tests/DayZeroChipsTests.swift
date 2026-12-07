@@ -2,7 +2,7 @@ import XCTest
 
 @testable import Omi_Computer
 
-/// Day-0 chips are gated on what Omi can answer with zero history.
+/// Day-0 chips are gated on what 小蜗 can answer with zero history.
 final class DayZeroChipsTests: XCTestCase {
   func testNoSignalsYieldsOnlyTheTeachMeDraft() {
     XCTAssertEqual(DayZeroChips.chips(for: DayZeroChipSignals()), [DayZeroChips.rememberDraft])

@@ -84,7 +84,7 @@ final class LocalTranscriptionService: @unchecked Sendable {
   /// talking nearby, the quietest 100 ms of microphone audio never dropped below 0.0041 RMS in
   /// two minutes and the trailing 0.6 s sat at a median of 0.0084, so against 0.004 no pause
   /// ever registered: every microphone window ran the full 10 s, a wake-word command waited
-  /// for it, and window boundaries split Omi's own answer into fragments that read as speech.
+  /// for it, and window boundaries split 小蜗's own answer into fragments that read as speech.
   static let roomNoiseMargin: Float = 2
   /// Ceiling on the pause floor, so a loud room cannot make ordinary speech count as quiet.
   static let maximumQuietFloor: Float = 0.02
@@ -275,7 +275,7 @@ final class LocalTranscriptionService: @unchecked Sendable {
         // Drop silence sitting ahead of the first speech, advancing the cursor over it so
         // absolute timestamps stay exact. Otherwise quiet counts against the 10 s cap and
         // the window fills partway through the next sentence — observed live cutting
-        // "Omi, what time is it now" down to "Now". Now the cap can only be reached by
+        // "小蜗, what time is it now" down to "Now". Now the cap can only be reached by
         // 10 s of continuous talking, where a cut is unavoidable anyway.
         let quiet = Self.quietFloor(recentFrameRMS: recentFrameRMS)
         let lead = Self.leadingSilenceSamples(buffer, chunk: sampleRate / 10, keep: 2, floor: quiet)

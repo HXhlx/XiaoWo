@@ -1,4 +1,4 @@
-/// Existing free-tier emergency stop, read from Omi's flag store only. Unknown is
+/// Existing free-tier emergency stop, read from 小蜗's flag store only. Unknown is
 /// not killed. No flag fetch, exposure event, content, or per-frame telemetry.
 enum LocalCapabilityRemoteKill {
   static let killSwitchFlag = "free-tier-kill-switch-v1"

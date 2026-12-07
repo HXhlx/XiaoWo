@@ -30,7 +30,7 @@ describe('chatRetry — rate-limit policy', () => {
 
   it('agrees with friendlyChatError: exactly the strings it retries map to the busy copy', () => {
     // Zero-drift contract — the retry predicate and the shown copy share one parse.
-    const BUSY = 'Omi’s servers are busy. Try again in a moment.'
+    const BUSY = '小蜗’s servers are busy. Try again in a moment.'
     for (const raw of ['HTTP 429', 'Request failed with status code 429']) {
       expect(isRetryableChatRateLimit(raw)).toBe(true)
       expect(friendlyChatError(raw)).toBe(BUSY)

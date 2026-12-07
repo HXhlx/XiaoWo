@@ -24,7 +24,7 @@ actor MemoryExportService {
   ) {
     self.apiClient = apiClient
     self.defaults = defaults
-    self.createMCPKey = createMCPKey ?? { try await apiClient.createMCPKey(name: "Omi Desktop") }
+    self.createMCPKey = createMCPKey ?? { try await apiClient.createMCPKey(name: "小蜗 Desktop") }
   }
 
   private struct OAuthGrant: Decodable {
@@ -198,7 +198,7 @@ actor MemoryExportService {
 
     for grant in activeGrants {
       guard let grantID = grant.id, !grantID.isEmpty else {
-        throw MemoryExportError.requestFailed("Omi could not identify the (destination.title) authorization.")
+        throw MemoryExportError.requestFailed("小蜗 could not identify the (destination.title) authorization.")
       }
       let escapedGrantID = grantID.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? grantID
       try await apiClient.delete(
@@ -280,7 +280,7 @@ actor MemoryExportService {
     let key = try await createMCPKey()
     guard currentAuthUserId() == ownerUserId else {
       throw MemoryExportError.requestFailed(
-        "Signed-in Omi account changed while preparing the connection key.")
+        "Signed-in 小蜗 account changed while preparing the connection key.")
     }
     storeMCPKey(key, ownerUserId: ownerUserId)
     return key
@@ -295,7 +295,7 @@ actor MemoryExportService {
       let key = try await task.value
       guard currentAuthUserId() == ownerUserId else {
         throw MemoryExportError.requestFailed(
-          "Signed-in Omi account changed while preparing the connection key.")
+          "Signed-in 小蜗 account changed while preparing the connection key.")
       }
       storeMCPKey(key, ownerUserId: ownerUserId)
       if mcpKeyCreationTask?.id == id {
@@ -318,7 +318,7 @@ actor MemoryExportService {
 
   private func requireCurrentAuthUserId() throws -> String {
     guard let userId = currentAuthUserId() else {
-      throw MemoryExportError.requestFailed("Sign in to Omi before creating a connection key.")
+      throw MemoryExportError.requestFailed("Sign in to 小蜗 before creating a connection key.")
     }
     return userId
   }
@@ -455,7 +455,7 @@ actor MemoryExportService {
 
   private func testLocalAgentToolCount(token: String) async throws -> Int {
     guard let url = URL(string: "\(LocalAgentAPISettings.serverURL)/v1/local/tools") else {
-      throw MemoryExportError.requestFailed("Local Omi Desktop URL is invalid.")
+      throw MemoryExportError.requestFailed("Local 小蜗 Desktop URL is invalid.")
     }
 
     var request = URLRequest(url: url)
@@ -464,18 +464,18 @@ actor MemoryExportService {
 
     let (data, response) = try await URLSession.shared.data(for: request)
     guard let httpResponse = response as? HTTPURLResponse else {
-      throw MemoryExportError.requestFailed("Local Omi Desktop returned an invalid response.")
+      throw MemoryExportError.requestFailed("Local 小蜗 Desktop returned an invalid response.")
     }
     guard (200...299).contains(httpResponse.statusCode) else {
       throw MemoryExportError.requestFailed(
-        "Local Omi Desktop returned HTTP \(httpResponse.statusCode).")
+        "Local 小蜗 Desktop returned HTTP \(httpResponse.statusCode).")
     }
 
     guard
       let payload = try JSONSerialization.jsonObject(with: data) as? [String: Any],
       let tools = payload["tools"] as? [Any]
     else {
-      throw MemoryExportError.requestFailed("Local Omi Desktop did not return tools.")
+      throw MemoryExportError.requestFailed("Local 小蜗 Desktop did not return tools.")
     }
 
     return tools.count
@@ -491,9 +491,9 @@ actor MemoryExportService {
     localToken: String
   ) -> String {
     """
-    Set up Omi access for this agent.
+    Set up 小蜗 access for this agent.
 
-    1. Configure hosted Omi MCP for synced memories, conversations, and profile context.
+    1. Configure hosted 小蜗 MCP for synced memories, conversations, and profile context.
 
     Hosted server URL:
     \(MemoryExportDestination.mcpServerURL)
@@ -501,12 +501,12 @@ actor MemoryExportService {
     Hosted authorization header:
     Authorization: Bearer \(hostedKey)
 
-    2. Configure the local Omi CLI for this Mac. Local access includes screen history, screenshot retrieval, local transcriptions, read-only SQL, daily recaps, indexed files, goals, app/window activity, and task search/complete/delete while Omi Desktop is running.
+    2. Configure the local 小蜗 CLI for this Mac. Local access includes screen history, screenshot retrieval, local transcriptions, read-only SQL, daily recaps, indexed files, goals, app/window activity, and task search/complete/delete while 小蜗 Desktop is running.
 
-    Local Omi Desktop URL:
+    Local 小蜗 Desktop URL:
     \(localURL)
 
-    Local Omi Desktop token:
+    Local 小蜗 Desktop token:
     \(localToken)
 
     CLI setup:
@@ -515,7 +515,7 @@ actor MemoryExportService {
     - Verify: `omi --json local status`
     - Discover local tools: `omi --json local tools`
 
-    3. Save the Omi guide below. If this agent supports skills, install it as a skill named `omi`; otherwise save it in durable agent or project instructions.
+    3. Save the 小蜗 guide below. If this agent supports skills, install it as a skill named `omi`; otherwise save it in durable agent or project instructions.
 
     \(omiAgentSkillText)
 
@@ -538,7 +538,7 @@ actor MemoryExportService {
     let memories = try await fetchMemories(limit: 250)
     guard !memories.isEmpty else { throw MemoryExportError.noMemories }
 
-    let pageTitle = "Omi Memory Export \(Self.exportTitleFormatter.string(from: Date()))"
+    let pageTitle = "小蜗 Memory Export \(Self.exportTitleFormatter.string(from: Date()))"
     let pageID = try await createNotionPage(
       token: sanitizedToken,
       parentPageID: sanitizedParentPageID,
@@ -723,7 +723,7 @@ actor MemoryExportService {
     destination: MemoryExportDestination
   ) -> String {
     var lines: [String] = [
-      "# Omi Memory Export",
+      "# 小蜗 Memory Export",
       "",
       "Generated: \(Self.exportTitleFormatter.string(from: Date()))",
       "Destination: \(destination.title)",
@@ -745,7 +745,7 @@ actor MemoryExportService {
     lines.append("")
     lines.append("## How to use this")
     if destination.isAutomated {
-      lines.append("This export was generated by Omi and can be refreshed at any time.")
+      lines.append("This export was generated by 小蜗 and can be refreshed at any time.")
     } else {
       lines.append(
         "Upload or paste this export into \(destination.title) together with the copied prompt.")
@@ -758,7 +758,7 @@ actor MemoryExportService {
     let downloads =
       FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
       ?? FileManager.default.homeDirectoryForCurrentUser
-    let directory = downloads.appendingPathComponent("Omi Exports", isDirectory: true)
+    let directory = downloads.appendingPathComponent("小蜗 Exports", isDirectory: true)
     try FileManager.default.createDirectory(
       at: directory,
       withIntermediateDirectories: true,
@@ -860,7 +860,7 @@ actor MemoryExportService {
 
   private func notionChildren(memories: [ServerMemory]) -> [[String: Any]] {
     var children: [[String: Any]] = [
-      headingBlock(level: 1, text: "Omi Memory Export"),
+      headingBlock(level: 1, text: "小蜗 Memory Export"),
       paragraphBlock(text: "Generated \(Self.exportTitleFormatter.string(from: Date()))"),
       headingBlock(level: 2, text: "Durable memories"),
     ]

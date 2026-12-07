@@ -3,9 +3,9 @@ import CryptoKit
 import Foundation
 import Network
 
-/// Connects Omi to the user's Notion workspace over Notion's hosted MCP server
+/// Connects 小蜗 to the user's Notion workspace over Notion's hosted MCP server
 /// (mcp.notion.com). One OAuth grant powers both directions: writing the
-/// "Omi Memories" page today, and reading workspace content into Omi later
+/// "小蜗 Memories" page today, and reading workspace content into 小蜗 later
 /// (the token also covers notion-search / notion-fetch).
 ///
 /// Auth is standard MCP OAuth: dynamic client registration + PKCE + loopback
@@ -20,7 +20,7 @@ final class NotionMCPConnector: @unchecked Sendable {
   private static let pageIDKey = "memoryExportNotionPageID"
   private static let pageURLKey = "memoryExportNotionPageURL"
   private static let userAgent = "omi-desktop/1.0"
-  private static let memoriesPageTitle = "Omi Memories"
+  private static let memoriesPageTitle = "小蜗 Memories"
 
   struct StoredAuth: Codable {
     var accessToken: String
@@ -67,7 +67,7 @@ final class NotionMCPConnector: @unchecked Sendable {
     let registration = try await postJSON(
       url: Self.base.appendingPathComponent("register"),
       body: [
-        "client_name": "Omi Memory",
+        "client_name": "小蜗 Memory",
         "redirect_uris": [redirectURI],
         "grant_types": ["authorization_code", "refresh_token"],
         "response_types": ["code"],
@@ -172,7 +172,7 @@ final class NotionMCPConnector: @unchecked Sendable {
 
   // MARK: - Memories page sync
 
-  /// Writes the markdown pack to the "Omi Memories" page: replaces content when
+  /// Writes the markdown pack to the "小蜗 Memories" page: replaces content when
   /// the page exists, creates it (and remembers its id) on first sync or if the
   /// user deleted it.
   func syncMemories(markdown: String) async throws -> URL? {
@@ -415,7 +415,7 @@ private final class OAuthCallbackListener: @unchecked Sendable {
         return
       }
       let params = Self.queryParams(fromRequestLine: request)
-      let html = "<html><body><h2>Omi is connected to Notion. Close this tab.</h2></body></html>"
+      let html = "<html><body><h2>小蜗 is connected to Notion. Close this tab.</h2></body></html>"
       let response =
         "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: \(html.utf8.count)\r\nConnection: close\r\n\r\n\(html)"
       connection.send(

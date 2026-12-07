@@ -78,7 +78,7 @@ struct FileIndexingView: View {
           .foregroundColor(Ink.secondary)
           .multilineTextAlignment(.center)
       } else {
-        Text("Your files are read on this Mac and aren't uploaded. Omi is open source.")
+        Text("Your files are read on this Mac and aren't uploaded. 小蜗 is open source.")
           .scaledFont(size: OmiType.body)
           .foregroundColor(Ink.secondary)
           .multilineTextAlignment(.center)
@@ -193,7 +193,7 @@ struct FileIndexingView: View {
           Image(systemName: "brain")
             .scaledFont(size: OmiType.hero)
             .foregroundColor(Ink.hairline)
-          Text("More connections appear as Omi learns about you")
+          Text("More connections appear as 小蜗 learns about you")
             .scaledFont(size: OmiType.body)
             .foregroundColor(Ink.secondary)
             .multilineTextAlignment(.center)

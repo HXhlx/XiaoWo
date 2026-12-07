@@ -35,7 +35,7 @@ export function describeTray(
   opts: { updateReady?: boolean } = {}
 ): TrayPresentation {
   // LOCAL ADAPT (XiaoWo): zh tray copy on this machine; test mode keeps the
-  // upstream English strings so trayState.test.ts passes unmodified.
+  // English strings (brand word 小蜗) so trayState.test.ts stays in sync.
   const zh = isZhBrand()
   const name = brandName()
   const base: Record<TrayState, TrayPresentation> = zh
@@ -45,9 +45,9 @@ export function describeTray(
         paused: { tooltip: `${name} — 已暂停`, toggleLabel: '继续收音' }
       }
     : {
-        idle: { tooltip: 'Omi', toggleLabel: 'Resume listening' },
-        listening: { tooltip: 'Omi — listening', toggleLabel: 'Pause listening' },
-        paused: { tooltip: 'Omi — paused', toggleLabel: 'Resume listening' }
+        idle: { tooltip: name, toggleLabel: 'Resume listening' },
+        listening: { tooltip: `${name} — listening`, toggleLabel: 'Pause listening' },
+        paused: { tooltip: `${name} — paused`, toggleLabel: 'Resume listening' }
       }
   const p = base[state]
   const readySuffix = zh ? ' · 有更新' : ' · update ready'
@@ -59,7 +59,7 @@ export function describeTray(
 // (window control, listening, updater, settings) via TrayDeps. Mirrors
 // contextMenuTemplate.ts's ContextMenuDeps.
 export interface TrayMenuActions {
-  /** Surface + focus the main window (Open Omi). */
+  /** Surface + focus the main window (Open 小蜗). */
   showMainWindow: () => void
   /** Pause/Resume listening (the renderer flips its pref and reports back). */
   toggleListening: () => void
@@ -86,7 +86,7 @@ export interface TrayMenuActions {
  * Menu.buildFromTemplate. Layout mirrors Mac's menu bar (OmiApp.swift): the
  * Screen Analysis toggle sits at the top and Check for Updates sits just before
  * Quit. `screenCaptureEnabled` drives the checkbox; `toggleLabel` is the
- * pause/resume label from describeTray. "Toggle OMI Bar" has no Mac equivalent (the
+ * pause/resume label from describeTray. "Toggle 小蜗 Bar" has no Mac equivalent (the
  * bar is Windows/Linux-only) — it's the manual fallback for platforms where
  * the global summon hotkey can't register.
  */
@@ -102,14 +102,20 @@ export function buildTrayMenuTemplate(
       click: () => actions.toggleScreenCapture()
     },
     { type: 'separator' },
-    { label: isZhBrand() ? `打开${brandName()}` : 'Open Omi', click: () => actions.showMainWindow() },
-    { label: isZhBrand() ? '唤出悬浮栏' : 'Toggle OMI Bar', click: () => actions.openBar() },
+    {
+      label: isZhBrand() ? `打开${brandName()}` : 'Open 小蜗',
+      click: () => actions.showMainWindow()
+    },
+    { label: isZhBrand() ? '唤出悬浮栏' : 'Toggle 小蜗 Bar', click: () => actions.openBar() },
     { label: opts.toggleLabel, click: () => actions.toggleListening() },
     { type: 'separator' },
     { label: isZhBrand() ? '设置' : 'Settings', click: () => actions.openSettings() },
     { type: 'separator' },
-    { label: isZhBrand() ? '检查更新' : 'Check for Updates', click: () => actions.checkForUpdates() },
+    {
+      label: isZhBrand() ? '检查更新' : 'Check for Updates',
+      click: () => actions.checkForUpdates()
+    },
     { type: 'separator' },
-    { label: isZhBrand() ? `退出${brandName()}` : 'Quit Omi', click: () => actions.quit() }
+    { label: isZhBrand() ? `退出${brandName()}` : 'Quit 小蜗', click: () => actions.quit() }
   ]
 }

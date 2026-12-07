@@ -148,7 +148,7 @@ export function realFetchers(session: BackendSession): GoalContextFetchers {
         .filter((t) => t.id.length > 0 && t.description.length > 0)
     },
     fetchPersona: async () => {
-      // /v1/personas → the user's Omi-persona App (name + description), or a
+      // /v1/personas → the user's 小蜗-persona App (name + description), or a
       // non-OK when they have none → null → "No persona set".
       const data = await authedJson(session, '/v1/personas')
       const app = data as { name?: string; description?: string } | null

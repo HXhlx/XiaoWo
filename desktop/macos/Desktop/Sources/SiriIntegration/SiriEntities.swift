@@ -7,7 +7,7 @@ import Foundation
 @AppEntity(schema: .notes.folder)
 struct OmiFolderEntity: IndexedEntity {
   static let defaultQuery = OmiFolderQuery()
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Omi Folder")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "小蜗 Folder")
   let id: String
   var name: String
   var parentFolder: OmiFolderEntity?
@@ -29,7 +29,7 @@ struct OmiFolderEntity: IndexedEntity {
 @AppEntity(schema: .notes.account)
 struct OmiAccountEntity: AppEntity {
   static let defaultQuery = OmiAccountQuery()
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Omi Account")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "小蜗 Account")
   let id: String
   var name: String
   var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(name)") }
@@ -44,7 +44,7 @@ struct OmiAccountEntity: AppEntity {
 @AppEntity(schema: .notes.note)
 struct ConversationEntity: IndexedEntity {
   static let defaultQuery = ConversationEntityQuery()
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Omi Conversation")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "小蜗 Conversation")
   let id: String
   var name: AttributedString
   var content: AttributedString?
@@ -90,7 +90,7 @@ struct ConversationEntity: IndexedEntity {
 
   init(donationID: String) {
     id = donationID
-    name = AttributedString("Omi Conversation")
+    name = AttributedString("小蜗 Conversation")
     content = nil
     attachments = []
     isPinned = false
@@ -103,7 +103,7 @@ struct ConversationEntity: IndexedEntity {
 @available(macOS 15.4, *)
 struct MemoryEntity: IndexedEntity {
   static let defaultQuery = MemoryEntityQuery()
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Omi Memory")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "小蜗 Memory")
   let id: String
   @Property(title: "Name", indexingKey: \.displayName) var name: String
   @Property(title: "Content", indexingKey: \.contentDescription) var content: String
@@ -131,7 +131,7 @@ struct MemoryEntity: IndexedEntity {
 
   init(donationID: String) {
     id = donationID
-    name = "Omi Memory"
+    name = "小蜗 Memory"
     content = ""
     creationDate = .distantPast
     eligibilityCutoff = nil
@@ -142,7 +142,7 @@ struct MemoryEntity: IndexedEntity {
 @AppEntity(schema: .reminders.list)
 struct OmiListEntity: IndexedEntity {
   static let defaultQuery = OmiListQuery()
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Omi Task List")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "小蜗 Task List")
   let id: String
   var name: String
   var type: OmiReminderListType
@@ -152,7 +152,7 @@ struct OmiListEntity: IndexedEntity {
     self.name = name
     self.type = .standard
   }
-  static let omi = OmiListEntity(id: "omi", name: "Omi")
+  static let omi = OmiListEntity(id: "omi", name: "小蜗")
 }
 
 @available(macOS 27, *)
@@ -167,7 +167,7 @@ enum OmiReminderListType: String, AppEnum {
 @AppEntity(schema: .reminders.reminder)
 struct TaskEntity: IndexedEntity {
   static let defaultQuery = TaskEntityQuery()
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Omi Task")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "小蜗 Task")
   let id: String
   var title: String
   var note: AttributedString?
@@ -217,7 +217,7 @@ struct TaskEntity: IndexedEntity {
 
   init(donationID: String) {
     id = donationID
-    title = "Omi Task"
+    title = "小蜗 Task"
     note = nil
     tags = []
     urls = []

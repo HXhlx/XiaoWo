@@ -664,7 +664,7 @@ struct ChatMessage: Identifiable {
 
   /// Which surface produced this turn. This is only an ownership label for
   /// interruption/cancellation policy; chat history is canonical and renders
-  /// every Omi turn in every full chat timeline.
+  /// every 小蜗 turn in every full chat timeline.
   var turnOwner: ChatTurnOwner?
 
   /// Kernel journal lifecycle when this message was projected from a journal
@@ -813,7 +813,7 @@ extension ChatContentBlock {
       return trimmed.isEmpty ? nil : trimmed
     case .citation:
       return nil
-    // A copied answer is what Omi said, not the control offering the next turn.
+    // A copied answer is what 小蜗 said, not the control offering the next turn.
     case .followUp:
       return nil
     // Same rule for the review card: it is three controls over memories that already exist, not
@@ -1054,7 +1054,7 @@ class ChatProvider: ObservableObject {
     ================================================================================
     🚨 FLOATING BAR MODE — READ THIS FIRST BEFORE ANYTHING ELSE 🚨
     ================================================================================
-    Tool calls are untrusted capability proposals. The kernel owns the authoritative route, clarification decision, authorization, execution profile, and background-agent identity for this surface. Use returned Omi data rather than inventing personal facts, and never claim a proposed action or agent start succeeded before its canonical tool result.
+    Tool calls are untrusted capability proposals. The kernel owns the authoritative route, clarification decision, authorization, execution profile, and background-agent identity for this surface. Use returned 小蜗 data rather than inventing personal facts, and never claim a proposed action or agent start succeeded before its canonical tool result.
     If a screenshot is attached and the user asks a deictic question like "which one", "which option", "which suits me", "what should I choose", or "what's on my screen", ground the answer in the visible options first and prefer what is actually on screen over unrelated context.
     If the screenshot already clearly shows the relevant options, do not ignore it just because the query is short or ambiguous.
     Respond concisely in 1-2 sentences. No lists. No headers.
@@ -1152,7 +1152,7 @@ class ChatProvider: ObservableObject {
   /// Said, not swallowed: a refused send is the reader's message going
   /// nowhere, so it needs an account of where it went.
   static let sendRefusedWhileBusyMessage =
-    "Omi is still answering your last message. Send this once it finishes."
+    "小蜗 is still answering your last message. Send this once it finishes."
   private var activeBridgeSendGeneration: Int?
   private var activeChatTelemetryAttempt: (generation: Int, attempt: ChatQueryTelemetryAttempt)?
   private var activeChatTurnLifecycle: (generation: Int, lifecycle: ChatTurnLifecycle)?
@@ -1214,7 +1214,7 @@ class ChatProvider: ObservableObject {
 
   // MARK: - Agent client
   // NOTE: initialized lazily so it reads the persisted bridgeMode from UserDefaults,
-  // not always defaulting to Omi mode on cold start.
+  // not always defaulting to 小蜗 mode on cold start.
   private var agentClient: AgentClient.Session?
   private func resolvedAgentClient() -> AgentClient.Session {
     if let agentClient { return agentClient }
@@ -1299,9 +1299,9 @@ class ChatProvider: ObservableObject {
     return Self.harnessMode(for: BridgeMode(rawValue: mode) ?? .piMono)
   }
 
-  /// The legacy "$50 lifetime Omi AI spend" upgrade nudge (`showOmiThresholdAlert`)
+  /// The legacy "$50 lifetime 小蜗 AI spend" upgrade nudge (`showOmiThresholdAlert`)
   /// must never fire for users who already pay — paid subscribers and BYOK users
-  /// aren't capped by the free Omi quota. `omiAICumulativeCostUsd` is seeded from the
+  /// aren't capped by the free 小蜗 quota. `omiAICumulativeCostUsd` is seeded from the
   /// backend *lifetime* total, so without this guard any heavy paying user (e.g. on
   /// Operator/Architect) trips $50 and gets a bogus "Upgrade Required" alert even
   /// while well within their plan. The authoritative free-tier block is the
@@ -1335,12 +1335,12 @@ class ChatProvider: ObservableObject {
   var readLegacyClaudeConfigToken: () -> String? = { ChatProvider.legacyClaudeConfigToken() }
   /// A validated sign-in URL from an explicit Connect opens through this seam.
   var openClaudeSignInURL: (URL) -> Void = { NSWorkspace.shared.open($0) }
-  /// Cumulative tokens used in the current session via Omi account
+  /// Cumulative tokens used in the current session via 小蜗 account
   @Published var sessionTokensUsed: Int = 0
-  /// Cumulative USD cost spent using the Omi account, persisted across sessions.
+  /// Cumulative USD cost spent using the 小蜗 account, persisted across sessions.
   /// Used to enforce the $50 threshold for auto-switching to the user's Claude account.
   @AppStorage("omiAICumulativeCostUsd") var omiAICumulativeCostUsd: Double = 0.0
-  /// Set to true when the $50 Omi account usage threshold is reached, triggering an alert.
+  /// Set to true when the $50 小蜗 account usage threshold is reached, triggering an alert.
   @Published var showOmiThresholdAlert = false
 
   private let messagesPageSize = 50
@@ -2213,7 +2213,7 @@ class ChatProvider: ObservableObject {
     }
   }
 
-  /// Switch between bridge modes (Omi AI via piMono, or user's Claude OAuth)
+  /// Switch between bridge modes (小蜗 AI via piMono, or user's Claude OAuth)
   func switchBridgeMode(to mode: BridgeMode) async {
     let resolvedMode: BridgeMode = (mode == .omiAI) ? .piMono : mode
     let newHarness = Self.harnessMode(for: resolvedMode)
@@ -2315,7 +2315,7 @@ class ChatProvider: ObservableObject {
 
   func handleClaudeAuthRequired(methods: [[String: Any]], authUrl: String?) {
     // Claude is not authenticated right now. Expose Connect without signing out
-    // of Omi or deleting the Claude credential, and never open the browser here.
+    // of 小蜗 or deleting the Claude credential, and never open the browser here.
     claudeProviderRejected = true
     claudeAuthSucceededInCurrentProcess = false
     isClaudeConnected = false
@@ -2890,7 +2890,7 @@ class ChatProvider: ObservableObject {
 
   /// Load the chat state that is directly visible in Dashboard/Chat without warming prompt-only context.
   func initializeVisibleMessages() async {
-    // Seed cumulative Omi AI cost from backend now that auth is ready (background, no latency)
+    // Seed cumulative 小蜗 AI cost from backend now that auth is ready (background, no latency)
     Task.detached(priority: .background) { [weak self] in
       guard let serverCost = await APIClient.shared.fetchTotalOmiAICost() else { return }
       guard let self else { return }
@@ -2900,13 +2900,13 @@ class ChatProvider: ObservableObject {
       await MainActor.run {
         // Always trust the server value — it's the authoritative total
         self.omiAICumulativeCostUsd = serverCost
-        log("ChatProvider: Seeded Omi AI cumulative cost from backend: $\(String(format: "%.4f", serverCost))")
+        log("ChatProvider: Seeded 小蜗 AI cumulative cost from backend: $\(String(format: "%.4f", serverCost))")
         // Show upgrade prompt if over threshold but don't block chat. Never for
-        // paid/BYOK users — they aren't subject to the free Omi spend cap.
+        // paid/BYOK users — they aren't subject to the free 小蜗 spend cap.
         if self.isUsingOmiAccountProvider && serverCost >= 50.0
           && !self.isExemptFromOmiUpgradeNudge
         {
-          log("ChatProvider: Omi AI cost at $\(String(format: "%.2f", serverCost)) on startup — showing upgrade prompt")
+          log("ChatProvider: 小蜗 AI cost at $\(String(format: "%.2f", serverCost)) on startup — showing upgrade prompt")
           self.showOmiThresholdAlert = true
         }
       }
@@ -2994,7 +2994,7 @@ class ChatProvider: ObservableObject {
       }
     }
 
-    // Skills the user created in Omi's Apps page, stored locally at
+    // Skills the user created in 小蜗's Apps page, stored locally at
     // ~/.omi/skills. Same layout as ~/.claude/skills.
     let userSkillsDir = LocalSkillsStore.skillsDirURL.path
     if let skillDirs = try? fm.contentsOfDirectory(atPath: userSkillsDir) {
@@ -4254,7 +4254,7 @@ class ChatProvider: ObservableObject {
       return nil
     }
     if turnUsesOmiAccount, usageLimiter.isLimitReached {
-      log("ChatProvider: pinned Omi session blocked by free-tier monthly limit")
+      log("ChatProvider: pinned 小蜗 session blocked by free-tier monthly limit")
       errorMessage = "You've reached \(usageLimiter.limitDescription). Upgrade to keep chatting."
       NotificationCenter.default.post(
         name: .showUsageLimitPopup,
@@ -4669,7 +4669,7 @@ class ChatProvider: ObservableObject {
           if screenContextReason.isExplicitScreenRequest {
             // The policy decides what "my screen" is (see
             // `ScreenContextFallbackPolicy`): on the main chat the composer is
-            // Omi's own window, so the most recent non-Omi frame stands in;
+            // 小蜗's own window, so the most recent non-小蜗 frame stands in;
             // everywhere else the subject is live and a turn-scoped capture
             // wins. Never let a Rewind frame or OCR summary impersonate the
             // image the model receives.
@@ -5293,7 +5293,7 @@ class ChatProvider: ObservableObject {
       }
 
       // Skip client-side cost telemetry for piMono because /v2/chat/completions
-      // already logs Omi-account token/cost usage server-side. Question
+      // already logs 小蜗-account token/cost usage server-side. Question
       // quota is recorded by the backend when the accepted human message
       // is persisted, so model calls and helper calls cannot double-count. Local harnesses
       // (Hermes/OpenClaw) skip telemetry entirely; use the actual harness, not
@@ -5318,8 +5318,8 @@ class ChatProvider: ObservableObject {
       if isPiMonoHarness {
         sessionTokensUsed += queryResult.inputTokens + queryResult.outputTokens
         omiAICumulativeCostUsd += queryResult.costUsd
-        // Show the upgrade flow when the free Omi usage threshold is reached.
-        // Never for paid/BYOK users — they aren't subject to the free Omi spend cap.
+        // Show the upgrade flow when the free 小蜗 usage threshold is reached.
+        // Never for paid/BYOK users — they aren't subject to the free 小蜗 spend cap.
         if omiAICumulativeCostUsd >= 50.0 && !isExemptFromOmiUpgradeNudge {
           showOmiThresholdAlert = true
         }

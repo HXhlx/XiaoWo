@@ -177,10 +177,10 @@ enum AppInstaller {
   private static func showManualInstallHint() {
     DispatchQueue.main.async {
       let alert = NSAlert()
-      alert.messageText = "Move Omi to Applications"
+      alert.messageText = "Move 小蜗 to Applications"
       alert.informativeText =
-        "omi is running from the installer image, so macOS permissions and updates won't work. "
-        + "Drag Omi to the Applications folder, then open it from there."
+        "小蜗 is running from the installer image, so macOS permissions and updates won't work. "
+        + "Drag 小蜗 to the Applications folder, then open it from there."
       alert.alertStyle = .warning
       alert.addButton(withTitle: "OK")
       alert.runModal()

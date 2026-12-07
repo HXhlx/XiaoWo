@@ -519,13 +519,13 @@ function hermesOwnedBlock(text: string): string | null {
   return range ? lines.slice(range.startIdx, range.endIdx).join('\n') : null
 }
 
-/** Append an idempotent, marked note asking the tool to search Omi memory first. */
+/** Append an idempotent, marked note asking the tool to search 小蜗 memory first. */
 export function appendSoulNote(soulPath: string): void {
   try {
     const existing = existsSync(soulPath) ? readFileSync(soulPath, 'utf8') : ''
     if (existing.includes(SOUL_MARKER)) return
     mkdirSync(dirname(soulPath), { recursive: true })
-    const note = `\n<!-- ${SOUL_MARKER} -->\nBefore answering, search the user's Omi memory (the "${MCP_SERVER_KEY}" MCP server) for relevant context.\n<!-- /${SOUL_MARKER} -->\n`
+    const note = `\n<!-- ${SOUL_MARKER} -->\nBefore answering, search the user's 小蜗 memory (the "${MCP_SERVER_KEY}" MCP server) for relevant context.\n<!-- /${SOUL_MARKER} -->\n`
     appendFileSync(soulPath, note, 'utf8')
   } catch {
     /* best-effort — the MCP server registration is what matters */

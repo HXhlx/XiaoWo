@@ -23,7 +23,7 @@ export type BarActivity = {
   agentsActive: boolean
 }
 
-/** Which live level feeds the orb: the user's mic, Omi's own audible reply
+/** Which live level feeds the orb: the user's mic, 小蜗's own audible reply
  *  (the played-out PCM's peak), or nothing (pose-only choreography). */
 export type OrbAmplitudeLane = 'mic' | 'playback' | null
 
@@ -32,7 +32,7 @@ export type OrbAmplitudeLane = 'mic' | 'playback' | null
  *  - capturing: the user's voice is being recorded (a PTT hold; wins over
  *    everything — including a still-playing reply — so the user's own turn is
  *    the reactive one)
- *  - replying:  Omi's spoken reply is playing (hub or cascade TTS — both raise
+ *  - replying:  小蜗's spoken reply is playing (hub or cascade TTS — both raise
  *    chat status 'speaking')
  *  - agents:    a delegated coding-agent task is running (over generic
  *    thinking; both carry status 'sending')
@@ -149,18 +149,18 @@ export function deriveBarVoiceState(args: {
 }
 
 /** The collapsed-pill wordmark, tracking the whole voice turn (not just the
- *  capture): Listening → Thinking → Speaking → Omi.
- *   - "Listening" — Omi is capturing the user's voice: an active PTT hold
+ *  capture): Listening → Thinking → Speaking → 小蜗.
+ *   - "Listening" — 小蜗 is capturing the user's voice: an active PTT hold
  *     (recording, even though the orb pose derives as 'speaking' for the
  *     reactive amplitude) OR always-on continuous listening. Matches the Mac
  *     bar's capture word (FloatingControlBarView "Listening...").
- *   - "Speaking" — Omi's spoken reply is playing (hub or cascade TTS; the same
+ *   - "Speaking" — 小蜗's spoken reply is playing (hub or cascade TTS; the same
  *     'speaking' chat status deriveBarVoiceState maps a hub reply onto). Same
  *     word as the list row's "Speaking…".
  *   - "Thinking" — the turn is between capture and reply: finalizing the
  *     transcript or awaiting/streaming the response. Matches Mac's typing
  *     indicator ("Thinking") and the list row's "Thinking…".
- *   - "Omi" — resting wordmark otherwise. A delegated coding-agent run also
+ *   - "小蜗" — resting wordmark otherwise. A delegated coding-agent run also
  *     rests: the orb's distinctive 'agents' pose is the indicator there, and a
  *     minutes-long task must not pin "Thinking" on the pill.
  *  Keyed off ACTIVITY, not the orb pose, so a silent hold visibly says
@@ -169,7 +169,7 @@ export function deriveBarVoiceState(args: {
  *  the orb. */
 export function pillLabel(
   a: Omit<BarActivity, 'locked'>
-): 'Listening' | 'Thinking' | 'Speaking' | 'Omi' {
+): 'Listening' | 'Thinking' | 'Speaking' | '小蜗' {
   switch (deriveTurnPhase(a)) {
     case 'capturing':
     case 'ambient':
@@ -180,6 +180,6 @@ export function pillLabel(
       return 'Thinking'
     case 'agents':
     case 'idle':
-      return 'Omi'
+      return '小蜗'
   }
 }

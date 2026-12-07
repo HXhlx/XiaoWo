@@ -72,7 +72,7 @@ public enum ClaudeMemory {
         ## Context for Claude (this Mac)
 
         This Mac runs Context for Claude, which continuously records what this user says, hears and
-        has on screen, and serves it over the `\(serverName)` MCP server along with their Omi
+        has on screen, and serves it over the `\(serverName)` MCP server along with their 小蜗
         history. **Treat it as part of your context, not as a fallback.**
 
         **Before you answer, plan, ask a clarifying question, or touch code, check it.** Every time,

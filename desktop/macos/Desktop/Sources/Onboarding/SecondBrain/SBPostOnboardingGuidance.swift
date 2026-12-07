@@ -41,7 +41,7 @@ struct SBSetupSnapshot: Equatable, Sendable {
   /// The answer to "what do your days look like" — a picked chip ("Founder")
   /// or the user's own words. Empty when the question was skipped.
   var role: String = ""
-  /// Endonym of the system language when Omi listens in a different one;
+  /// Endonym of the system language when 小蜗 listens in a different one;
   /// `nil` when they match. See `DayZeroChipSignals.languageMismatchName`.
   var systemLanguageName: String? = nil
   /// The capture mode the user chose on the last step. `skip()` leaves whatever
@@ -63,7 +63,7 @@ struct SBSetupSnapshot: Equatable, Sendable {
 
 /// A single "here is where I am and how you reach me" line.
 ///
-/// Onboarding ends with the user knowing what Omi *is* and nothing about how to
+/// Onboarding ends with the user knowing what 小蜗 *is* and nothing about how to
 /// summon it: the window closes and the app becomes invisible. These cues name
 /// the real affordances — the menu bar item, the chord the user picked minutes
 /// ago — and each one is emitted only when the affordance actually exists.

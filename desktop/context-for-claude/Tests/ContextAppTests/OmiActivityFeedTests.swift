@@ -901,7 +901,7 @@ extension OmiActivityFeedTests {
     /// `GET /v3/memories` sends a zero offset to a Firestore *keyset* scan whose failures surface as
     /// `503 Canonical memory unavailable`; a non-zero offset loads the set and slices it in Python,
     /// touching no keyset query at all. Observed live on this account, four seconds apart: the
-    /// shipping Omi app's `offset: 0` refresh 503'd while its `offset > 0` pages returned 100 rows
+    /// shipping 小蜗 app's `offset: 0` refresh 503'd while its `offset > 0` pages returned 100 rows
     /// each. A client that only ever asks for the first page therefore gets **nothing**, which is
     /// exactly where this surface was — every memory or none.
     func testAnUnavailableFirstPageIsAskedAgainFromTheSecondRow() async throws {
@@ -985,7 +985,7 @@ private actor AskedQueries {
 /// **The defect these are written from: the reader only ever held the first page.**
 ///
 /// Every source came back at `maxPerSource` on the real account — the app's own log said
-/// `200 conversations, 200 memories, 200 tasks` — while the shipping Omi app beside it had already
+/// `200 conversations, 200 memories, 200 tasks` — while the shipping 小蜗 app beside it had already
 /// paged 1,996 rows in and was still going. A first page is not a corpus, and nothing downstream can
 /// tell the two apart from the outside.
 ///

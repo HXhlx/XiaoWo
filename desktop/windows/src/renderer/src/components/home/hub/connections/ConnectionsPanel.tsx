@@ -18,7 +18,7 @@ import { McpExportDetail } from './McpExportDetail'
 // TWO LEVELS, one shallow internal navigator (no router — this lives inside a Hub
 // stage, so it owns its own view state):
 //   • TRAY (top level) — Mac's homeConnectPanel: two columns, "Connect data" (import
-//     SOURCES) and "Use omi memory anywhere" (export DESTINATIONS). Each tile drills
+//     SOURCES) and "Use 小蜗 memory anywhere" (export DESTINATIONS). Each tile drills
 //     into that connector's detail; "+ More" opens the full list for that side.
 //   • DETAIL (level 2) — a single connector's flow, or the full Imports / Exports
 //     lists, each reached from the tray and returning to it via Back.
@@ -105,7 +105,10 @@ function MarketplaceLink({ onOpen }: { onOpen: () => void }): React.JSX.Element 
     <ConnectorRow
       icon={LayoutGrid}
       title={t('Browse the App Marketplace', '浏览应用市场')}
-      description={t('Discover chat personas, notification plugins, and more.', '发现对话角色、通知插件等更多能力。')}
+      description={t(
+        'Discover chat personas, notification plugins, and more.',
+        '发现对话角色、通知插件等更多能力。'
+      )}
       onClick={onOpen}
       action={<ArrowRight className="h-4 w-4 text-home-faint" strokeWidth={2} />}
     />
@@ -121,7 +124,7 @@ export function ConnectionsPanel({ onDismiss }: HubConnectSlotProps): React.JSX.
     navigate('/apps')
   }
 
-  // "Ask Omi": leave the Connect stage and hand focus to the hub's ask bar. The slot
+  // "Ask 小蜗": leave the Connect stage and hand focus to the hub's ask bar. The slot
   // gives us only onDismiss, so we reach the bar the way HomeHub identifies it (a
   // stable testid) once React has re-mounted the resting hub — two frames is enough
   // for the panel→hub transition to commit.
@@ -190,7 +193,11 @@ export function ConnectionsPanel({ onDismiss }: HubConnectSlotProps): React.JSX.
 
   if (view.kind === 'exports') {
     return (
-      <DetailShell title={t('Use omi memory anywhere', '随处使用小蜗记忆')} onBack={back} onDismiss={onDismiss}>
+      <DetailShell
+        title={t('Use 小蜗 memory anywhere', '随处使用小蜗记忆')}
+        onBack={back}
+        onDismiss={onDismiss}
+      >
         <SectionHeader>{t('Exports', '导出')}</SectionHeader>
         <div className="flex flex-col">
           <ExportsConnector />
@@ -204,10 +211,10 @@ export function ConnectionsPanel({ onDismiss }: HubConnectSlotProps): React.JSX.
 
   // export — a single destination's connect/detail (Claude·Claude Code,
   // ChatGPT·Codex, OpenClaw, Hermes): the real MCP memory-bank connectors that
-  // give an external tool read access to your Omi memory.
+  // give an external tool read access to your 小蜗 memory.
   return (
     <DetailShell title={EXPORT_TITLES[view.id]} onBack={back} onDismiss={onDismiss}>
-      <SectionHeader>{t('Use omi memory anywhere', '随处使用小蜗记忆')}</SectionHeader>
+      <SectionHeader>{t('Use 小蜗 memory anywhere', '随处使用小蜗记忆')}</SectionHeader>
       <McpExportDetail exportId={view.id} />
       <div className="mt-6">
         <MarketplaceLink onOpen={openApps} />

@@ -14,7 +14,7 @@ sources:
   - Desktop/Sources/MainWindow/Pages/SettingsPage.swift
 ---
 
-Omi stores this Mac's data locally first. For the signed-in user the database is ~/Library/Application Support/Omi/users/<account>/omi.db, with a Screenshots folder beside it. Omi Beta uses ~/Library/Application Support/Omi Beta/ and does not share the stable app's database.
+小蜗 stores this Mac's data locally first. For the signed-in user the database is ~/Library/Application Support/Omi/users/<account>/omi.db, with a Screenshots folder beside it. Omi Beta uses ~/Library/Application Support/Omi Beta/ and does not share the stable app's database.
 
 Conversations, memories, and tasks are cached in that local database and sync with the signed-in account. Screen history is written on this Mac. Settings → Alerts & Privacy → Data Controls has Store Recordings (whether audio recordings of conversations are stored) and Private Cloud Sync. That page also says account data is encrypted and stored with Google Cloud infrastructure. Export All Data downloads a JSON copy of the account.
 

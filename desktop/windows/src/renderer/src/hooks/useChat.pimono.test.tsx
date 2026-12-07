@@ -227,7 +227,7 @@ describe('useChat — pi_mono engine', () => {
     // PR-C: the raw kernel error ("the model exploded") is mapped to the friendly
     // generic copy — never `Error: <raw>` in the bubble.
     expect(lastAssistant(result.current.history)?.content).toBe(
-      'Omi couldn’t answer right now. Try again.'
+      '小蜗 couldn’t answer right now. Try again.'
     )
     expect(lastAssistant(result.current.history)?.content).not.toContain('the model exploded')
     // Only the human turn is persisted to the shared thread — never the error line.
@@ -590,7 +590,7 @@ describe('useChat — first-chat not ready (retry once)', () => {
       // to the friendly generic copy, never surfaced verbatim.
       expect(sendMock).toHaveBeenCalledTimes(1)
       expect(lastAssistant(result.current.history)?.content).toBe(
-        'Omi couldn’t answer right now. Try again.'
+        '小蜗 couldn’t answer right now. Try again.'
       )
       expect(lastAssistant(result.current.history)?.content).not.toContain('the model exploded')
       expect(saveSpy).toHaveBeenCalledTimes(1)
@@ -802,7 +802,7 @@ describe('useChat — pi_mono rate-limit (429) auto-retry', () => {
       expect(ids.size).toBe(1)
       // Terminal copy is the honest "servers busy" line — NOT the user-blaming one.
       expect(lastAssistant(result.current.history)?.content).toBe(
-        'Omi’s servers are busy. Try again in a moment.'
+        '小蜗’s servers are busy. Try again in a moment.'
       )
       expect(lastAssistant(result.current.history)?.content).not.toMatch(/too quickly/i)
       // The friendly line is not written to the shared thread nor spoken.
@@ -846,7 +846,7 @@ describe('useChat — pi_mono rate-limit (429) auto-retry', () => {
       // A 5xx is a hard failure → exactly one send, mapped to the generic copy.
       expect(sendMock).toHaveBeenCalledTimes(1)
       expect(lastAssistant(result.current.history)?.content).toBe(
-        'Omi couldn’t answer right now. Try again.'
+        '小蜗 couldn’t answer right now. Try again.'
       )
       // No 429 retry happened → no fallback event (a hard failure is an error metric,
       // not a fallback — AGENTS.md).

@@ -34,7 +34,7 @@ export function ContinuousSessionHost(): null {
         // running liveMicSession), which ends → stores → restarts the session.
         requestFinalize()
       } else if (cmd.type === 'assistant-utterance') {
-        // Echo gate companion (Phase 6): while the gate pauses the feed, Omi's
+        // Echo gate companion (Phase 6): while the gate pauses the feed, 小蜗's
         // spoken words still belong in the record — injected from SOURCE text,
         // never re-transcribed. Only when a session is actually running (a line
         // injected into a dead store would leak into the next session's view).

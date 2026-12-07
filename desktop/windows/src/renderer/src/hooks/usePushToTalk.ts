@@ -68,7 +68,7 @@ type Options = {
   /** Fires at the start of every new PTT hold (once the hold threshold is
    *  crossed and capture begins) — the barge-in seam. macOS calls
    *  FloatingBarVoicePlaybackService.interruptCurrentResponse() at exactly this
-   *  point so a new hold cuts off Omi's still-playing spoken reply. */
+   *  point so a new hold cuts off 小蜗's still-playing spoken reply. */
   onHoldStart?: () => void
   /** Pre-capture usage veto (mirrors macOS PushToTalkManager.isBlockedByUsageLimit,
    *  checked at the top of startListening). Read once at hold-start, BEFORE the mic
@@ -135,7 +135,7 @@ const HINTS = {
   // Escalated after repeated dead-mic turns (silent-mic recovery, A7b): the
   // automatic capture-stack rebuild didn't help, so prompt a stronger action.
   'dead-mic-escalated': {
-    text: 'Mic still silent — check your microphone, or restart Omi',
+    text: 'Mic still silent — check your microphone, or restart 小蜗',
     ms: TOO_LONG_HINT_MS
   }
 } as const
@@ -219,8 +219,7 @@ export function usePushToTalk(opts: Options): PushToTalk {
    *  from the machine state (or a delegated hub hold), never a second source of
    *  truth. `hubActiveRef` is always false unless a hold delegated (flag on), so
    *  flag-off this reads exactly as before. */
-  const isHolding = (): boolean =>
-    jobRef.current?.state.phase === 'holding' || hubActiveRef.current
+  const isHolding = (): boolean => jobRef.current?.state.phase === 'holding' || hubActiveRef.current
 
   // Warm the mic at key-down so a confirmed hold can backfill the threshold,
   // prefetch the auth token alongside the mic spin-up, and (re-)arm the idle
@@ -476,7 +475,7 @@ export function usePushToTalk(opts: Options): PushToTalk {
       optsRef.current.onUsageLimitBlocked?.(veto.message ?? '')
       return
     }
-    // Barge-in: a new hold interrupts Omi's still-playing spoken reply at
+    // Barge-in: a new hold interrupts 小蜗's still-playing spoken reply at
     // hold-start (macOS PushToTalkManager.startListening → interruptCurrentResponse),
     // before mic capture begins. Safe no-op when nothing is playing.
     optsRef.current.onHoldStart?.()

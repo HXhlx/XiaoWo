@@ -775,7 +775,7 @@ enum MemoryAtlasForceLayout {
   ///
   /// Modularity asks whether a group has more internal relationships than it
   /// would by chance given its members' degrees, which is the right question
-  /// here: without the degree term, "everyone who ever appeared with Omi" wins
+  /// here: without the degree term, "everyone who ever appeared with 小蜗" wins
   /// every time, because the popular entities are popular everywhere.
   ///
   /// Label propagation was tried first and is a third of the code, but it

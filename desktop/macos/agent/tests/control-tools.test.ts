@@ -2935,7 +2935,7 @@ describe("agent control tools", () => {
     }
   });
 
-  it("lets the canonical directed-provider tool start Hermes and OpenClaw from an Omi coordinator", async () => {
+  it("lets the canonical directed-provider tool start Hermes and OpenClaw from a 小蜗 coordinator", async () => {
     for (const provider of ["hermes", "openclaw"] as const) {
       const { store, adapter, kernel } = createKernelHarness(newDatabasePath(), provider);
       const spawned = parseToolResult(
@@ -2994,7 +2994,7 @@ describe("agent control tools", () => {
     store.close();
   });
 
-  it("lets signed desktop control continue a local provider session through the Omi cloud bridge", async () => {
+  it("lets signed desktop control continue a local provider session through the 小蜗 cloud bridge", async () => {
     for (const provider of ["hermes", "openclaw"] as const) {
       const { store, adapter, kernel } = createKernelHarness(newDatabasePath(), provider);
       const initial = await kernel.executeRun({
@@ -3141,7 +3141,7 @@ describe("agent control tools", () => {
       ok: false,
       error: {
         code: "control_tool_failed",
-        message: "Managed Omi agents can only use Omi cloud routing.",
+        message: "Managed 小蜗 agents can only use 小蜗 cloud routing.",
       },
     });
     expect(store.allRows("SELECT * FROM runs")).toHaveLength(1);
@@ -3180,7 +3180,7 @@ describe("agent control tools", () => {
     store.close();
   });
 
-  it("keeps every managed control entry point on Omi cloud routing", async () => {
+  it("keeps every managed control entry point on 小蜗 cloud routing", async () => {
     const { store, kernel } = createKernelHarness(newDatabasePath(), "pi-mono");
     const context = { ...ownerContext(kernel), defaultAdapterId: "pi-mono" };
     const parent = await kernel.executeRun({
@@ -3195,7 +3195,7 @@ describe("agent control tools", () => {
           ? "Local Claude is available only when the User Claude mode is selected."
           : provider === "unknown-adapter"
             ? "Unknown production adapter: unknown-adapter"
-            : "Managed Omi agents can only use Omi cloud routing.";
+            : "Managed 小蜗 agents can only use 小蜗 cloud routing.";
       const spawned = parseToolResult(
         await handleAgentControlToolCall(context, "spawn_agent", {
           objective: `do not route to ${provider}`,
@@ -3581,7 +3581,7 @@ describe("agent control tools", () => {
 
     expect(delegated.ok).toBe(false);
     expect(delegated.error.code).toBe("control_tool_failed");
-    expect(delegated.error.message).toContain("parentRunId must be a canonical Omi run_id");
+    expect(delegated.error.message).toContain("parentRunId must be a canonical 小蜗 run_id");
     store.close();
   });
 

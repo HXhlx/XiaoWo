@@ -8,7 +8,7 @@ struct StartupSystemMaintenanceCommand: Equatable, Sendable {
 
 /// System commands allowed during normal app startup.
 ///
-/// Keep this list bundle-local. Launching Omi must not mutate shared macOS
+/// Keep this list bundle-local. Launching 小蜗 must not mutate shared macOS
 /// services such as the Dock or icon cache agents.
 enum StartupSystemMaintenancePolicy {
   static func commands(bundlePath: String) -> [StartupSystemMaintenanceCommand] {

@@ -6,7 +6,7 @@ import SoundAnalysis
 
 /// On-device speech-to-text: NVIDIA Parakeet TDT 0.6B, CoreML, on the Apple Neural Engine.
 ///
-/// Ported from Omi desktop's `LocalTranscriptionService`, which is the version that survived
+/// Ported from 小蜗 desktop's `LocalTranscriptionService`, which is the version that survived
 /// contact with real always-on capture. Nothing here is novel and that is the point — every
 /// constant and every ordering decision below was paid for by a transcript that came out wrong.
 ///

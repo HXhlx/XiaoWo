@@ -70,7 +70,7 @@ private final class MemoryMutationURLCapture: URLProtocol, @unchecked Sendable {
     let payload: Data
     if request.httpMethod == "GET", request.url?.path == "/v1/users/transcription-preferences" {
       payload = Data(
-        "{\"single_language_mode\":false,\"vocabulary\":[\"Omi\",\"Codex\"],\"language\":\"en\"}".utf8)
+        "{\"single_language_mode\":false,\"vocabulary\":[\"小蜗\",\"Codex\"],\"language\":\"en\"}".utf8)
     } else if request.httpMethod == "POST", request.url?.path == "/v3/memories" {
       payload = Data(
         "{\"id\":\"memory-created\",\"content\":\"screen claim\",\"category\":\"system\",\"created_at\":\"2026-06-21T10:00:00Z\",\"updated_at\":\"2026-06-21T10:00:00Z\"}"

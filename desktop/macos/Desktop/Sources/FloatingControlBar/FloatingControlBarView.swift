@@ -233,7 +233,7 @@ struct FloatingControlBarView: View {
 
   /// The notch "thinking" state: a PTT query is committed and being processed,
   /// with no live listening or open conversation surface. Shows the spinning
-  /// Omi mark in the left notch lobe (chat already has its own loading UI).
+  /// 小蜗 mark in the left notch lobe (chat already has its own loading UI).
   private var showingNotchThinking: Bool {
     (state.isThinking || state.isVoiceResponseWaiting)
       && !state.showingAIConversation
@@ -581,7 +581,7 @@ struct FloatingControlBarView: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
   }
 
-  /// Picks the actionable "Couldn't reach Omi" card for reach errors, else the
+  /// Picks the actionable "Couldn't reach 小蜗" card for reach errors, else the
   /// normal notification card.
 
   @ViewBuilder
@@ -649,7 +649,7 @@ struct FloatingControlBarView: View {
         }
 
         VStack(alignment: .leading, spacing: 3) {
-          Text("Suggested by Omi")
+          Text("Suggested by 小蜗")
             .scaledFont(size: OmiType.caption, weight: .semibold)
             .foregroundColor(.white.opacity(0.5))
             .lineLimit(1)
@@ -831,7 +831,7 @@ struct FloatingControlBarView: View {
     .accessibilityLabel(
       showingNotchVoiceControl
         ? NotchVoiceControlPresentation.accessibilityLabel(isLocked: state.isVoiceLocked)
-        : "Open Omi chat"
+        : "Open 小蜗 chat"
     )
     .accessibilityValue(
       showingNotchVoiceControl
@@ -841,12 +841,12 @@ struct FloatingControlBarView: View {
     .accessibilityHint(
       showingNotchVoiceControl
         ? NotchVoiceControlPresentation.accessibilityHint(isLocked: state.isVoiceLocked)
-        : "Open the main Omi chat window"
+        : "Open the main 小蜗 chat window"
     )
     .help(
       showingNotchVoiceControl
         ? NotchVoiceControlPresentation.accessibilityHint(isLocked: state.isVoiceLocked)
-        : "Open the main Omi chat window"
+        : "Open the main 小蜗 chat window"
     )
   }
 
@@ -968,10 +968,10 @@ struct FloatingControlBarView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .help(agentPills.pills.isEmpty ? "Close Omi Chat (Esc)" : "Back to subagents")
-        .accessibilityLabel(agentPills.pills.isEmpty ? "Close Omi Chat" : "Back to subagents")
+        .help(agentPills.pills.isEmpty ? "Close 小蜗 Chat (Esc)" : "Back to subagents")
+        .accessibilityLabel(agentPills.pills.isEmpty ? "Close 小蜗 Chat" : "Back to subagents")
 
-        Text("Omi Chat")
+        Text("小蜗 Chat")
           .scaledFont(size: OmiType.body, weight: .bold)
           .foregroundColor(.white)
           .lineLimit(1)
@@ -2194,7 +2194,7 @@ private struct AgentMainChatView: View {
         AppDelegate.summonWindowTarget()?.openMainAppChat()
       } label: {
         HStack(spacing: OmiSpacing.xs) {
-          Text("Continue in Omi")
+          Text("Continue in 小蜗")
             .scaledFont(size: OmiType.body, weight: .medium)
             .foregroundColor(.white.opacity(0.85))
           Spacer(minLength: 0)
@@ -2209,7 +2209,7 @@ private struct AgentMainChatView: View {
         .contentShape(Rectangle())
       }
       .buttonStyle(.plain)
-      .help("Open the Omi app to steer this agent")
+      .help("Open the 小蜗 app to steer this agent")
     }
   }
 }
@@ -2311,7 +2311,7 @@ private struct NotchAgentPillsRowView: View {
       isDictating: isDictating
     )
     // Keep every PTT dot inside the same 21pt identity slot as the resting
-    // Omi mark. The slot is frontmost and trails the visible left lobe, so the
+    // 小蜗 mark. The slot is frontmost and trails the visible left lobe, so the
     // physical notch/header surface cannot cover or crop the waveform.
     .frame(
       width: NotchVoiceMorphGeometry.markSize.width,
@@ -2410,12 +2410,12 @@ private enum NotchAgentStackMetrics {
   }
 
   /// The expanded-row identity mark uses the full orb size. The fixed header
-  /// owns the compact Omi ring independently.
+  /// owns the compact 小蜗 ring independently.
   static let logoDotScale: CGFloat = (logoFrameSize * logoDotDiameterRatio) / listOrbSize
 }
 
 /// The expanded agent rows live below the fixed notch header. Their status marks
-/// fade into their row slots, while the Omi logo remains anchored in the compact
+/// fade into their row slots, while the 小蜗 logo remains anchored in the compact
 /// header above.
 private struct NotchAgentMorphField: View {
   @ObservedObject var manager: AgentPillsManager
@@ -2578,7 +2578,7 @@ private struct NotchAgentListRow: View {
 
   var body: some View {
     HStack(spacing: OmiSpacing.sm) {
-      // The identity mark (Omi dot or provider logo) is rendered by the
+      // The identity mark (小蜗 dot or provider logo) is rendered by the
       // traveling `notchAgentIdentityMark` that morphs from the collapsed
       // logo ring and lands on this slot. The row only reserves the space —
       // drawing a logo here too would double it up under the morph mark.

@@ -1,6 +1,6 @@
 import Foundation
 
-/// One flag answered by Omi's own flag store (`GET /v1/flags`).
+/// One flag answered by 小蜗's own flag store (`GET /v1/flags`).
 struct OmiFlag: Sendable, Equatable {
   let key: String
   let enabled: Bool

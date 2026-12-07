@@ -14,8 +14,8 @@ import { ConnectorBrandMark } from './ConnectorBrandMark'
 import { McpCopyRow } from './McpCopyRow'
 
 // The assisted cloud (OAuth) connector — ChatGPT or Claude. These connect over
-// the provider's OWN OAuth flow against Omi's public PKCE client (no hosted key).
-// Omi can't drive the provider's form, so "Open & guide me" opens the provider's
+// the provider's OWN OAuth flow against 小蜗's public PKCE client (no hosted key).
+// 小蜗 can't drive the provider's form, so "Open & guide me" opens the provider's
 // connector page and reveals a guide card of copy-rows the user pastes in
 // (mirrors macOS's guidance overlay — the parked browser automation is NOT
 // ported). Connected state is a LOCAL "opened" latch, matching Mac's unclosed

@@ -40,15 +40,15 @@ enum AgentErrorClassifier {
   /// re-classify already-classified messages, so the phrase in the copy has to
   /// be the same phrase the rule matches.
   static let runtimeInstallIncompleteMessage =
-    "Omi's local AI runtime is not installed correctly, so chat can't start. "
-    + "Reinstall or update Omi to repair it."
+    "小蜗's local AI runtime is not installed correctly, so chat can't start. "
+    + "Reinstall or update 小蜗 to repair it."
 
   /// A transport status identifies a billing rejection, not whose account
   /// paid for the request. BYOK and managed requests can share the same proxy.
   static let billingFailureMessage =
     "The AI service declined this request for billing reasons. "
     + "Check your provider and API key in Settings → AI & Automation. "
-    + "If they look correct, contact Omi Support. Resending the same message won't help."
+    + "If they look correct, contact 小蜗 Support. Resending the same message won't help."
 
   /// Worker recycle rewrites `userMessage` to "send again" while leaving the
   /// provider's 402 on `technicalMessage`. Classify both or the billing rule
@@ -100,6 +100,7 @@ enum AgentErrorClassifier {
     // help; the user must change the agent mode/provider in Settings.
     if lower.contains("only when the user claude mode")
       || lower.contains("can only use omi cloud routing")
+      || lower.contains("can only use 小蜗 cloud routing")
       || lower.contains("provider mode is pinned")
       || (lower.contains("is not available") && lower.contains("make sure"))
     {
@@ -128,10 +129,10 @@ enum AgentErrorClassifier {
         retryable: false)
     }
 
-    // Omi's own desktop chat backend reports every upstream failure as the
+    // 小蜗's own desktop chat backend reports every upstream failure as the
     // fixed string "Upstream provider error" with code 502, delivered as an SSE
     // error frame inside an HTTP 200 body. The corpus had no rule for it, so it
-    // fell through to `unknown` and the transcript showed the generic "Omi
+    // fell through to `unknown` and the transcript showed the generic "小蜗
     // couldn't answer this one" — which is what users saw for ~19 hours during
     // the 2026-08-20 gateway-parameter outage, with nothing on screen
     // indicating the failure was ours rather than their message.
@@ -144,7 +145,7 @@ enum AgentErrorClassifier {
     // Desktop-backend also answers a coded 503 with an empty body
     // (`HTTP 503 status code (no body)`). That string never contains
     // "Upstream provider error", so without a status-shaped rule it fell
-    // through to `unknown` and the generic "Omi couldn't answer this one".
+    // through to `unknown` and the generic "小蜗 couldn't answer this one".
     if lower.contains("upstream provider error")
       || lower.range(of: #"\bhttp[\s/]*503\b"#, options: .regularExpression) != nil
       || lower.range(
@@ -154,7 +155,7 @@ enum AgentErrorClassifier {
       return ClassifiedAgentError(
         code: .upstreamProviderFailed,
         userMessage:
-          "Omi's AI service didn't respond. This is on our side, not your message. "
+          "小蜗's AI service didn't respond. This is on our side, not your message. "
           + "Try again in a moment.",
         retryable: true)
     }
@@ -267,7 +268,7 @@ enum AgentErrorClassifier {
     {
       return ClassifiedAgentError(
         code: .localDataError,
-        userMessage: "Omi hit a local data error. Restarting the app usually fixes this — your data is safe.",
+        userMessage: "小蜗 hit a local data error. Restarting the app usually fixes this — your data is safe.",
         retryable: false)
     }
 

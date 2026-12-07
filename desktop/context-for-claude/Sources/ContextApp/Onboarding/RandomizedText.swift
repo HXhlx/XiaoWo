@@ -5,7 +5,7 @@ import SwiftUI
 ///
 ///     RandomizedText(
 ///         segments: [
-///             ("Hi, I’m Omi. I give ", .plain),
+///             ("Hi, I’m 小蜗. I give ", .plain),
 ///             ("Claude", .bold),
 ///             (" everything you’ve seen and said.", .plain),
 ///         ],

@@ -11,7 +11,7 @@ export function fireNativeInsight(p: InsightPayload, hooks?: ToastDeliveryHooks)
   if (hooks && !hooks.isCurrent()) return
   try {
     if (!Notification.isSupported()) return
-    const n = new Notification({ title: p.headline || 'Omi insight', body: p.advice })
+    const n = new Notification({ title: p.headline || '小蜗 insight', body: p.advice })
     n.on('click', () => {
       if (hooks) {
         if (hooks.isCurrent()) hooks.onOpened()

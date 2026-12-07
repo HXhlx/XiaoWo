@@ -1473,7 +1473,7 @@ class AuthService {
     resumeOAuthContinuation(returning: (code: code, state: state))
   }
 
-  /// Focus the main Omi window after the browser finishes the OAuth handoff.
+  /// Focus the main 小蜗 window after the browser finishes the OAuth handoff.
   /// Reuses the app's primary summon path, which requests LaunchServices
   /// activation when AppKit alone cannot take focus from the browser.
   @MainActor

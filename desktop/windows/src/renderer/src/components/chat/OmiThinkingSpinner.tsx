@@ -1,4 +1,4 @@
-// The bar chat's "waiting for Omi's reply" loader: the Omi dot-ring mark, spun
+// The bar chat's "waiting for 小蜗's reply" loader: the 小蜗 dot-ring mark, spun
 // fast (see .omi-thinking-spin in globals.css). It stands ALONE — deliberately
 // NOT wrapped in a message bubble — left-aligned where the assistant reply will
 // land, so when the reply arrives the bubble simply pops in (bubble-in) and this
@@ -25,7 +25,7 @@ const DOTS = Array.from({ length: 8 }, (_, i) => {
 
 export function OmiThinkingSpinner(): React.JSX.Element {
   return (
-    <div className="mr-auto flex items-center pl-1" role="status" aria-label="Omi is thinking">
+    <div className="mr-auto flex items-center pl-1" role="status" aria-label="小蜗 is thinking">
       <svg
         viewBox="0 0 24 24"
         className="omi-thinking-spin h-5 w-5"

@@ -573,7 +573,7 @@ struct SearchMoment: Identifiable, Equatable {
 /// What a conversation card calls the thing it is showing.
 ///
 /// Attribution here is only ever *which side of the microphone*, which is a fact this app observed
-/// itself and stays true forever. A name is a current property of the user's Omi account — see the
+/// itself and stays true forever. A name is a current property of the user's 小蜗 account — see the
 /// attribution note in `Queries` — so nothing in this app's own UI may invent one from a row.
 enum SearchSpeech {
 

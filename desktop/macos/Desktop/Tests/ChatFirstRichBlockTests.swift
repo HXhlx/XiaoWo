@@ -103,7 +103,7 @@ final class ChatFirstRichBlockTests: XCTestCase {
         requestedID: "omi-1",
         momentTimestampMs: 16_000),
       .captureFocus(momentTs: 16.0),
-      "An Omi-device capture keeps the capture focus so its moment still plays"
+      "A 小蜗-device capture keeps the capture focus so its moment still plays"
     )
     XCTAssertEqual(
       ChatFirstConversationLinkPolicy.citationRoute(

@@ -24,7 +24,7 @@ export function AutomationPermissionStep({
   // is a local opt-in that records consent, so what `checkGranted` reads below is that
   // consent, not an OS state. useChat's action-planner pre-step gates on this preference
   // (alongside the OMI_AUTOMATION env kill-switch), so flipping it on here is what
-  // actually lets Omi take real UI actions in your apps.
+  // actually lets 小蜗 take real UI actions in your apps.
   const enableAutomation = async (): Promise<void> => {
     setPreferences({ automationConsentedAt: Date.now() })
   }
@@ -42,8 +42,8 @@ export function AutomationPermissionStep({
       totalSteps={totalSteps}
       aside={aside}
       eyebrow={t('PERMISSION', '权限')}
-      title={t('Let Omi act when asked', '按你的要求执行操作')}
-      subtitle={t('Automation lets Omi take actions for you', '自动化让小蜗替你执行操作')}
+      title={t('Let 小蜗 act when asked', '按你的要求执行操作')}
+      subtitle={t('Automation lets 小蜗 take actions for you', '自动化让小蜗替你执行操作')}
       icon={<Zap className="h-5 w-5 text-white/60" />}
       cardLabel={t('Automation', '自动化')}
       statusText={{

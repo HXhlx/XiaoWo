@@ -23,27 +23,27 @@ describe('trayState', () => {
 
   it('listening offers Pause', () => {
     const p = describeTray('listening')
-    expect(p.tooltip).toBe('Omi — listening')
+    expect(p.tooltip).toBe('小蜗 — listening')
     expect(p.toggleLabel).toBe('Pause listening')
   })
 
   it('paused offers Resume', () => {
     const p = describeTray('paused')
-    expect(p.tooltip).toBe('Omi — paused')
+    expect(p.tooltip).toBe('小蜗 — paused')
     expect(p.toggleLabel).toBe('Resume listening')
   })
 
   it('idle offers Resume (nothing to pause yet)', () => {
     const p = describeTray('idle')
-    expect(p.tooltip).toBe('Omi')
+    expect(p.tooltip).toBe('小蜗')
     expect(p.toggleLabel).toBe('Resume listening')
   })
 
   it('appends an update-ready suffix to the tooltip when staged', () => {
     expect(describeTray('listening', { updateReady: true }).tooltip).toBe(
-      'Omi — listening · update ready'
+      '小蜗 — listening · update ready'
     )
-    expect(describeTray('idle', { updateReady: true }).tooltip).toBe('Omi · update ready')
+    expect(describeTray('idle', { updateReady: true }).tooltip).toBe('小蜗 · update ready')
     // Non-tooltip fields are unchanged by the update flag.
     expect(describeTray('paused', { updateReady: true }).toggleLabel).toBe('Resume listening')
   })
@@ -80,12 +80,12 @@ describe('buildTrayMenuTemplate', () => {
     ) as Item[]
     expect(labels(items)).toEqual([
       'Screen Analysis',
-      'Open Omi',
+      'Open 小蜗',
       'Toggle OMI Bar',
       'Pause listening',
       'Settings',
       'Check for Updates',
-      'Quit Omi'
+      'Quit 小蜗'
     ])
   })
 
@@ -127,12 +127,12 @@ describe('buildTrayMenuTemplate', () => {
       actions
     ) as Item[]
     byLabel(items, 'Screen Analysis').click?.()
-    byLabel(items, 'Open Omi').click?.()
+    byLabel(items, 'Open 小蜗').click?.()
     byLabel(items, 'Toggle OMI Bar').click?.()
     byLabel(items, 'Pause listening').click?.()
     byLabel(items, 'Settings').click?.()
     byLabel(items, 'Check for Updates').click?.()
-    byLabel(items, 'Quit Omi').click?.()
+    byLabel(items, 'Quit 小蜗').click?.()
     expect(actions.toggleScreenCapture).toHaveBeenCalledOnce()
     expect(actions.showMainWindow).toHaveBeenCalledOnce()
     expect(actions.openBar).toHaveBeenCalledOnce()

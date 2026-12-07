@@ -30,7 +30,7 @@ Safety, because both stores are the user's real life:
   * Context for Claude is driven against a **snapshot** of `~/Library/Application Support/
     ContextForClaude/context.db`, taken through a `mode=ro` connection with SQLite's backup API.
     The real file is never opened for writing and the shipping binary never sees its directory.
-  * The snapshot home carries **no `mcp-key`**, so the Omi half cannot resolve a credential and the
+  * The snapshot home carries **no `mcp-key`**, so the 小蜗 half cannot resolve a credential and the
     run stays offline and local-only. That is also what makes the comparison fair: coast is
     local-only by construction, so Context for Claude is measured on its local half alone.
   * coast is only ever driven through read-only `query` / `usage` subcommands.
@@ -223,7 +223,7 @@ class CFCDriver:
         fix.execute("PRAGMA journal_mode=DELETE")
         fix.close()
 
-        # No `mcp-key` is copied. With no credential reachable the Omi half never runs, so this
+        # No `mcp-key` is copied. With no credential reachable the 小蜗 half never runs, so this
         # measures the local capture the way coast is measured — and keeps the run off the network
         # and off a real account.
         (support / "capture-state.json").write_text(
@@ -256,7 +256,7 @@ class CFCDriver:
             )
         if "Not configured" not in text:
             raise SystemExit(
-                "harness error: an Omi credential resolved inside the snapshot home. This run "
+                "harness error: a 小蜗 credential resolved inside the snapshot home. This run "
                 "would hit the network and a real account. Refusing to continue."
             )
         return path

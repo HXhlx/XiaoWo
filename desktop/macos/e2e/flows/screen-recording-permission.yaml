@@ -67,7 +67,7 @@ steps:
 
   - id: S3
     name: Interact with Grant Permission button
-    do: "If the 'Grant Permission' button is visible, click it. This should open System Settings to the Screen Recording privacy pane. Verify the system preferences window opens (or note if it does). After 3 seconds, return focus to the Omi app and re-snapshot to check if permission state changed."
+    do: "If the 'Grant Permission' button is visible, click it. This should open System Settings to the Screen Recording privacy pane. Verify the system preferences window opens (or note if it does). After 3 seconds, return focus to the 小蜗 app and re-snapshot to check if permission state changed."
     expect:
       interactive_count: { min: 1 }
 

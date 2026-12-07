@@ -39,7 +39,7 @@ preconditions:
 steps:
   - id: S1
     name: Verify Home tab loads
-    do: "Verify the app is on the search surface. The top bar shows the flat row of destinations — Home, Activity, Tasks, Rewind, Apps — with nothing that opens a menu and no Omi mark duplicated out of the query bar; the right cluster is three wordless icons with state dots (microphone, screen capture, settings). Home content is a query bar above a separate results panel."
+    do: "Verify the app is on the search surface. The top bar shows the flat row of destinations — Home, Activity, Tasks, Rewind, Apps — with nothing that opens a menu and no 小蜗 mark duplicated out of the query bar; the right cluster is three wordless icons with state dots (microphone, screen capture, settings). Home content is a query bar above a separate results panel."
     expect:
       interactive_count: { min: 8 }
       text_visible:
@@ -164,7 +164,7 @@ steps:
     do: >-
       Open Settings from the gear and verify its left section list is a grounded lane rather than
       showing the desktop directly underneath it, then click General followed by Account & Plan.
-      Each click must change the destination inside Omi rather than reaching the app behind its
+      Each click must change the destination inside 小蜗 rather than reaching the app behind its
       transparent top-level window. (The "Use old Home design" preference and the frosted legacy
       navigation sidebar this step used to enable were deleted with the second shell, #12598.)
     expect:
@@ -205,7 +205,7 @@ steps:
       itself away with no close button pressed. Summon once more, drag it somewhere
       deliberate, dismiss, re-summon, and confirm it returns exactly where you left it —
       and on a second display, that each display keeps its own placement. Finally open the
-      menu-bar icon and confirm both Open Omi and Quit still work.
+      menu-bar icon and confirm both Open 小蜗 and Quit still work.
     expect:
       text_visible:
         - Home

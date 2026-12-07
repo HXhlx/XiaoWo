@@ -114,7 +114,7 @@ final class StatusPopoverLayoutTests: XCTestCase {
             nil,
             "HTTP 503",
             "The last upload failed with HTTP 503 — the service is unavailable, so nothing has "
-                + "reached your Omi account since.",
+                + "reached your 小蜗 account since.",
         ]
         let emails = ["a@b.co", "david.d.zhang.a.very.long.address@some-long-domain.example.com"]
 

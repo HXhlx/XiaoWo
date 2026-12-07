@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════════════
-// REAL-AUDIO voice → hub → TOOL → spoken-reply GAUNTLET for the Windows Omi app.
+// REAL-AUDIO voice → hub → TOOL → spoken-reply GAUNTLET for the Windows 小蜗 app.
 //
-// A LIVE, manual/dev harness (NOT hermetic CI) that proves "a human talking to Omi
+// A LIVE, manual/dev harness (NOT hermetic CI) that proves "a human talking to 小蜗
 // gets the right tool run + a spoken answer" — end to end, with real synthesized
 // speech looped through a virtual mic and the REAL push-to-talk hub path.
 //
@@ -208,7 +208,7 @@ const MATRIX = [
   {
     id: 'chitchat',
     category: 'negative',
-    request: 'Hey Omi, how are you doing today?',
+    request: 'Hey 小蜗, how are you doing today?',
     expectNoTool: true
   },
   {

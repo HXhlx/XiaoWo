@@ -11,7 +11,7 @@ final class ScreenRecordingPermissionPolicyTests: XCTestCase {
     return try String(contentsOf: url, encoding: .utf8)
   }
 
-  /// PERM-02 / BL-050: register the screen-recording TCC row while Omi is
+  /// PERM-02 / BL-050: register the screen-recording TCC row while 小蜗 is
   /// frontmost, then open Settings. The guided-grant helper must call
   /// requestAllScreenCapturePermissions() BEFORE openScreenRecordingPreferences(),
   /// and requestAll must activate before CGRequestScreenCaptureAccess(). A
@@ -213,11 +213,11 @@ final class ScreenRecordingPermissionPolicyTests: XCTestCase {
   @MainActor
   func testDragHelperDirectsUsersToTheAppListWithoutClaimingExactBounds() {
     XCTAssertEqual(
-      CloudConnectorGuidanceOverlay.dragInstructionText(appName: "Omi"),
-      "Drag Omi into the app list")
+      CloudConnectorGuidanceOverlay.dragInstructionText(appName: "小蜗"),
+      "Drag 小蜗 into the app list")
     XCTAssertEqual(
-      CloudConnectorGuidanceOverlay.dragInstructionAccessibilityText(appName: "Omi"),
-      "Press and drag Omi into the privacy permission app list, then release")
+      CloudConnectorGuidanceOverlay.dragInstructionAccessibilityText(appName: "小蜗"),
+      "Press and drag 小蜗 into the privacy permission app list, then release")
   }
 
   /// Regression for the reported detached icon: the draggable source must begin
@@ -350,7 +350,7 @@ final class ScreenRecordingPermissionPolicyTests: XCTestCase {
     }
   }
 
-  /// Regression: the onboarding "Reopen Omi" prompt looped forever because the
+  /// Regression: the onboarding "Reopen 小蜗" prompt looped forever because the
   /// offer was static step config with no memory of restarts. The offer must
   /// fire only for a grant that arrived during this process's lifetime.
   func testRelaunchOfferedOnlyForGrantsArrivingWhileRunning() {

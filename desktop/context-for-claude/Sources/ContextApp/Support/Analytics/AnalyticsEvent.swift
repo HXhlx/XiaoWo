@@ -60,7 +60,7 @@ enum AnalyticsEvent: Sendable {
     /// this is the drop-off curve; on its own it is how long setup costs somebody.
     case onboardingFinished(secondsElapsed: Int)
 
-    /// Whether this install has an Omi account attached. Not who — see the disclosure rule above.
+    /// Whether this install has a 小蜗 account attached. Not who — see the disclosure rule above.
     case accountStateChanged(signedIn: Bool)
 
     // MARK: - Use — "how much do they use it"
@@ -281,7 +281,7 @@ enum AnalyticsEvent: Sendable {
     /// no emitter is the defect this file's `Surface` comment already names.
     ///
     /// A memory is conspicuously absent and that is a fact about the product, not an omission: this
-    /// app never stores one. `create_memory` writes to the Omi account, from
+    /// app never stores one. `create_memory` writes to the 小蜗 account, from
     /// `context-for-claude-mcp` — a different process, spawned by Claude and killed without warning,
     /// which cannot report anything (see `ToolCallLedger`, and `docs/analytics.md`). The local
     /// `account_rows` cache is a copy of what the account already holds and is explicitly never an
@@ -359,7 +359,7 @@ enum AnalyticsEvent: Sendable {
     /// The PostHog event name.
     ///
     /// **Every name is prefixed `cfc_`, and that prefix is load-bearing.** These events land in the
-    /// same PostHog project as the Omi macOS app, whose retention, activation and DAU queries are
+    /// same PostHog project as the 小蜗 macOS app, whose retention, activation and DAU queries are
     /// written against unprefixed names like `App Launched`. An unprefixed event here would silently
     /// enter those numbers and make a four-month macOS trend line jump for no reason anybody could
     /// find. The prefix — plus never setting `$os_name`, see `AnalyticsPayload` — is what keeps two
@@ -466,7 +466,7 @@ struct DailyRollup: Sendable, Equatable {
     /// Distinct hours of the day in which anything at all happened — a coarse "spread across the
     /// day" measure that separates an app left running from an app in use.
     var activeHours: Int
-    /// Whether an Omi account was attached at rollup time.
+    /// Whether a 小蜗 account was attached at rollup time.
     var signedIn: Bool
     /// Whether Airgap Mode was on. A rollup from an airgapped install never sends at all, so this is
     /// always false in practice; it is here so that if the suppression is ever wrongly relaxed the

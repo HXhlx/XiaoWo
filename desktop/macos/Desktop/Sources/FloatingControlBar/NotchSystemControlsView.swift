@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The control cluster revealed on the trailing side of the notch hover surface.
 ///
-/// Shows what Omi is looking at right now and lets the user cut its two inputs — screen
+/// Shows what 小蜗 is looking at right now and lets the user cut its two inputs — screen
 /// and audio — without going to the menu bar. Those are the same two toggles the status
 /// item owns; both surfaces route through `SystemCaptureControls` so the paywall and
 /// permission gates cannot drift between them.
@@ -25,7 +25,7 @@ struct NotchSystemControlsView: View {
   @State private var audioRecordingOn = false
   /// The frontmost app the capture loop is currently on. Sampled with the toggles rather than
   /// observed: it used to be read off the retired Focus feature's storage, and the plugin that
-  /// actually drives capture is the honest owner of "what Omi is looking at".
+  /// actually drives capture is the honest owner of "what 小蜗 is looking at".
   @State private var currentAppName: String?
 
   var body: some View {
@@ -72,7 +72,7 @@ struct NotchSystemControlsView: View {
     return name
   }
 
-  /// What Omi is currently looking at.
+  /// What 小蜗 is currently looking at.
   private func currentAppRow(_ name: String) -> some View {
     HStack(spacing: OmiSpacing.xxs) {
       Circle()
@@ -85,7 +85,7 @@ struct NotchSystemControlsView: View {
         .truncationMode(.tail)
     }
     .accessibilityElement(children: .combine)
-    .accessibilityLabel(screenCaptureOn ? "Omi is watching \(name)" : "Omi is not watching \(name)")
+    .accessibilityLabel(screenCaptureOn ? "小蜗 is watching \(name)" : "小蜗 is not watching \(name)")
   }
 
   // MARK: - Shortcut legend
@@ -95,7 +95,7 @@ struct NotchSystemControlsView: View {
   /// used to live here were removed for exactly that reason (FC-split-mutation-authority).
   private var shortcutLegend: some View {
     // One row per configurable shortcut, named the way Settings advertises it
-    // ("Open Omi Shortcut"). The fixed window-summon chord is deliberately not
+    // ("Open 小蜗 Shortcut"). The fixed window-summon chord is deliberately not
     // listed: two near-identical "open" rows read as a bug, not a feature.
     VStack(alignment: .trailing, spacing: 3) {
       if shortcuts.pttEnabled {
@@ -154,7 +154,7 @@ struct NotchSystemControlsView: View {
     .buttonStyle(.plain)
     .accessibilityLabel("\(label) capture")
     .accessibilityValue(isOn ? "On" : "Off")
-    .accessibilityHint("Toggles whether Omi captures \(label.lowercased())")
+    .accessibilityHint("Toggles whether 小蜗 captures \(label.lowercased())")
     .help("\(label) capture is \(isOn ? "on" : "off")")
   }
 
@@ -178,7 +178,7 @@ struct NotchSystemControlsView: View {
     }
     .buttonStyle(.plain)
     .accessibilityLabel("Hide notch")
-    .accessibilityHint("Hides the notch. Bring it back from the Omi menu bar icon, Push-to-Talk, or Settings")
+    .accessibilityHint("Hides the notch. Bring it back from the 小蜗 menu bar icon, Push-to-Talk, or Settings")
     .help("Hide the notch — bring it back from the menu bar (Show Floating Bar)")
   }
 

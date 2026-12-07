@@ -37,7 +37,7 @@ const MEMORIES = [
   {
     id: 'mem-1',
     uid: 'e2e',
-    content: 'I am building the Omi Windows desktop app.',
+    content: 'I am building the 小蜗 Windows desktop app.',
     created_at: '2026-07-01T14:30:00Z',
     updated_at: '2026-07-01T14:30:00Z'
   },
@@ -56,18 +56,54 @@ const MEMORIES = [
 const GRAPH = {
   nodes: [
     { id: 'you', label: 'You', node_type: 'person', aliases: [], memory_ids: ['mem-1', 'mem-2'] },
-    { id: 'omi', label: 'Omi', node_type: 'organization', aliases: [], memory_ids: ['mem-1'] },
-    { id: 'windows-app', label: 'Windows App', node_type: 'thing', aliases: [], memory_ids: ['mem-1', 'mem-2'] },
-    { id: 'typescript', label: 'TypeScript', node_type: 'thing', aliases: [], memory_ids: ['mem-2'] },
+    { id: 'omi', label: '小蜗', node_type: 'organization', aliases: [], memory_ids: ['mem-1'] },
+    {
+      id: 'windows-app',
+      label: 'Windows App',
+      node_type: 'thing',
+      aliases: [],
+      memory_ids: ['mem-1', 'mem-2']
+    },
+    {
+      id: 'typescript',
+      label: 'TypeScript',
+      node_type: 'thing',
+      aliases: [],
+      memory_ids: ['mem-2']
+    },
     { id: 'react', label: 'React', node_type: 'thing', aliases: [], memory_ids: ['mem-2'] },
     { id: 'electron', label: 'Electron', node_type: 'concept', aliases: [], memory_ids: ['mem-2'] }
   ],
   edges: [
     { id: 'e1', source_id: 'you', target_id: 'omi', label: 'builds', memory_ids: ['mem-1'] },
-    { id: 'e2', source_id: 'you', target_id: 'windows-app', label: 'builds', memory_ids: ['mem-1'] },
-    { id: 'e3', source_id: 'windows-app', target_id: 'typescript', label: 'uses', memory_ids: ['mem-2'] },
-    { id: 'e4', source_id: 'windows-app', target_id: 'react', label: 'uses', memory_ids: ['mem-2'] },
-    { id: 'e5', source_id: 'windows-app', target_id: 'electron', label: 'uses', memory_ids: ['mem-2'] }
+    {
+      id: 'e2',
+      source_id: 'you',
+      target_id: 'windows-app',
+      label: 'builds',
+      memory_ids: ['mem-1']
+    },
+    {
+      id: 'e3',
+      source_id: 'windows-app',
+      target_id: 'typescript',
+      label: 'uses',
+      memory_ids: ['mem-2']
+    },
+    {
+      id: 'e4',
+      source_id: 'windows-app',
+      target_id: 'react',
+      label: 'uses',
+      memory_ids: ['mem-2']
+    },
+    {
+      id: 'e5',
+      source_id: 'windows-app',
+      target_id: 'electron',
+      label: 'uses',
+      memory_ids: ['mem-2']
+    }
   ]
 }
 
@@ -165,7 +201,10 @@ describe('Knowledge-Graph viewer — full-screen interactive brain map', () => {
     )
     const canvas = await page.evaluate(biggestCanvas)
     assert.ok(canvas, 'interactive brain-map canvas must be mounted')
-    assert.ok(canvas.w > 600 && canvas.h > 400, `canvas must be full-bleed, got ${canvas.w}x${canvas.h}`)
+    assert.ok(
+      canvas.w > 600 && canvas.h > 400,
+      `canvas must be full-bleed, got ${canvas.w}x${canvas.h}`
+    )
 
     // The empty state must NOT be showing when there is graph data.
     assert.equal(
@@ -194,14 +233,14 @@ describe('Knowledge-Graph viewer — full-screen interactive brain map', () => {
 
     await openGraph(page)
 
-    await page
-      .getByText('Your brain map is empty')
-      .waitFor({ state: 'visible', timeout: 20000 })
+    await page.getByText('Your brain map is empty').waitFor({ state: 'visible', timeout: 20000 })
     // No brain-map WebGL scene is mounted for an empty graph. (The tiny sidebar
     // Orb is also an r3f canvas, so assert there's no LARGE/full-bleed canvas
     // rather than zero canvases outright.)
     const hasBigCanvas = await page.evaluate(() =>
-      [...document.querySelectorAll('canvas')].some((c) => c.clientWidth > 600 && c.clientHeight > 400)
+      [...document.querySelectorAll('canvas')].some(
+        (c) => c.clientWidth > 600 && c.clientHeight > 400
+      )
     )
     assert.equal(hasBigCanvas, false, 'empty graph must not mount a full-bleed brain-map canvas')
     // Chrome is still present (back affordance).

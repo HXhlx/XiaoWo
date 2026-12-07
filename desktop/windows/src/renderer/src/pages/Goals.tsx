@@ -284,7 +284,7 @@ export function Goals(): React.JSX.Element {
         toast(t('Not enough context yet', '上下文还不够'), {
           tone: 'info',
           body: t(
-            'Omi needs a few memories, conversations, or tasks before it can suggest a goal.',
+            '小蜗 needs a few memories, conversations, or tasks before it can suggest a goal.',
             '小蜗需要先积累一些记忆、对话或任务，才能给出目标建议。'
           )
         })

@@ -30,7 +30,7 @@ model would read, the eval moves.
   path it opened (`status` reports it) and abort with exit `2` unless that path is inside the temp
   root. There is no mode in which this eval scores against real capture.
 - **The child gets an explicitly built environment**, never the parent's, so no
-  `CONTEXT_OMI_MCP_KEY` can leak in. With no credential reachable the Omi half never runs, which
+  `CONTEXT_OMI_MCP_KEY` can leak in. With no credential reachable the 小蜗 half never runs, which
   makes the run offline — and is itself the "one half could not be searched" condition several
   checks are about.
 - **The fixture database is written directly** against the schema in `Sources/ContextCore/Store.swift`
@@ -141,7 +141,7 @@ that.
 
 ### `traceability` (weight 0.75)
 An id printed by `conversations` resolves in `transcript`; an unknown local id is refused rather
-than answered with a neighbouring conversation; an Omi UUID with no account configured reads as
+than answered with a neighbouring conversation; a 小蜗 UUID with no account configured reads as
 "unreachable", never as "does not exist". **Chosen because** a citation that resolves to the wrong
 record is worse than no citation.
 
@@ -191,7 +191,7 @@ known failure starts passing the run prints a nudge to delete its entry; do that
 
 ## What it does not cover
 
-- **The Omi half.** No credential is reachable by design, so every account-side path — the semantic
+- **The 小蜗 half.** No credential is reachable by design, so every account-side path — the semantic
   search caveat, the history-depth probe, screen watermarks derived from real rows — is exercised
   only in its "not configured" branch. Those paths need a live account and stay out of this eval.
 - **Capture.** Audio, transcription, OCR, and permissions are upstream of the database this seeds.

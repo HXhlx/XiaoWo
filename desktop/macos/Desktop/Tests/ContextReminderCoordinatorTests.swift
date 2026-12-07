@@ -124,7 +124,7 @@ final class ContextReminderCoordinatorTests: XCTestCase {
 
     let omiFront = await coordinator.createFromCurrentContext(
       text: "look at this", expectedOwnerID: "owner-1")
-    XCTAssertTrue(omiFront.contains("not Omi"))
+    XCTAssertTrue(omiFront.contains("not 小蜗"))
     let remaining = try await store.allReminders()
     XCTAssertTrue(remaining.isEmpty)
   }

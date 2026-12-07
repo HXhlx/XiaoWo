@@ -95,7 +95,7 @@ extension SBOnboardingModel {
     fdaState = .waiting
     if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
       NSWorkspace.shared.open(url)
-      // Show the drag-to-grant helper card (drag the Omi icon into the FDA list),
+      // Show the drag-to-grant helper card (drag the 小蜗 icon into the FDA list),
       // matching Screen Recording's flow. Full Disk Access has no in-place toggle,
       // so the drag card is the fastest grant path (#9742). Both FDA entry points
       // (the permission step and the Files connector) route through here.
@@ -135,7 +135,7 @@ extension SBOnboardingModel {
       // Timed out without a grant. This is a backstop, not the mechanism:
       // FDA/Accessibility routinely exceed 20s (open System Settings →
       // authenticate → toggle), and a grant made in that window is picked up by
-      // `recheckActivePermission()` when the user switches back to Omi. Re-arm
+      // `recheckActivePermission()` when the user switches back to 小蜗. Re-arm
       // the Allow button so the row is never stranded on "macOS…".
       guard let self, !Task.isCancelled, self.permissionKey(for: self.step) == key else { return }
       self.resetPermToAsk(key)
@@ -518,7 +518,7 @@ extension SBOnboardingModel {
 // MARK: - Summon shortcut (pick → press → notch)
 
 extension SBOnboardingModel {
-  /// Open-Omi options (tap to open the window).
+  /// Open-小蜗 options (tap to open the window).
   var openShortcutOptions: [(id: String, shortcut: ShortcutSettings.KeyboardShortcut, sub: String)] {
     // ⌃⌘O first because it is the one chord here that costs the user nothing. Whatever is picked is
     // registered with `RegisterEventHotKey`, and a Carbon hotkey does not lose to the frontmost app
@@ -526,7 +526,7 @@ extension SBOnboardingModel {
     // fired while another app was frontmost, and that app's own key-down monitor never saw the
     // event. So picking ⌘O does not fail (the comment this replaced had that backwards, citing a
     // `GlobalShortcutManager.registerCommandO` that no longer exists) — it takes ⌘O away from every
-    // app on the Mac for as long as Omi runs. ⌃⌘O collides with nothing, and is already the app's
+    // app on the Mac for as long as 小蜗 runs. ⌃⌘O collides with nothing, and is already the app's
     // own always-on summon chord (`registerSummonHotkey`). ⌘O stays offered, with its price named.
     [
       ("ctrlCmdO", ShortcutSettings.askOmiControlCommandOShortcut, "recommended"),
@@ -547,7 +547,7 @@ extension SBOnboardingModel {
   }
 
   /// Arm key detection exactly like the legacy OnboardingFloatingBarShortcutStepView:
-  /// suspend the live Ask-Omi Carbon hotkey (so pressing it doesn't steal focus or
+  /// suspend the live Ask-小蜗 Carbon hotkey (so pressing it doesn't steal focus or
   /// get swallowed before our monitor sees it) and null the main menu (⌘O/⌘↩ are
   /// NSMenu key equivalents that AppKit dispatches before local monitors). Both are
   /// restored on leave. This is why the earlier attempt's monitor never fired.
@@ -637,8 +637,8 @@ extension SBOnboardingModel {
       // The global monitor is here for the *test* phase, so a chord pressed while another app is
       // focused still counts as "that works". While the step is still **recording** it is a hazard
       // instead: the first key the user happens to type anywhere on the Mac — a terminal, a
-      // browser, a message — becomes their Omi chord, and the step then congratulates them on it.
-      // Only what is typed at Omi may set it.
+      // browser, a message — becomes their 小蜗 chord, and the step then congratulates them on it.
+      // Only what is typed at 小蜗 may set it.
       guard Self.acceptsRecordingSource(appIsActive: NSApp.isActive) else { return false }
       return recordShortcut(from: event)
     }
@@ -668,7 +668,7 @@ extension SBOnboardingModel {
   }
 
   /// Pick + persist a shortcut. `isTalk` → push-to-talk chord (held, drives the
-  /// voice demo); otherwise the Ask-Omi open hotkey (tapped to open the window).
+  /// voice demo); otherwise the Ask-小蜗 open hotkey (tapped to open the window).
   func pickShortcut(_ shortcut: ShortcutSettings.KeyboardShortcut, isTalk: Bool) {
     shortcutRegistrationError = nil
     chosenShortcut = shortcut
@@ -754,7 +754,7 @@ extension SBOnboardingModel {
 
   /// Which events may set the chord.
   ///
-  /// Recording only listens to Omi. Testing (`shortcutPressed`) still listens everywhere, which is
+  /// Recording only listens to 小蜗. Testing (`shortcutPressed`) still listens everywhere, which is
   /// the whole point of the global monitor.
   static func acceptsRecordingSource(appIsActive: Bool) -> Bool { appIsActive }
 
@@ -762,7 +762,7 @@ extension SBOnboardingModel {
   ///
   /// A key chord with no modifier is not a shortcut, it is a stolen letter: `askOmiShortcut` is
   /// registered as a **global** hotkey, so persisting a bare `L` makes every `L` typed anywhere on
-  /// the Mac open Omi, and the only way back is Settings. PTT is also observed system-wide, so a bare
+  /// the Mac open 小蜗, and the only way back is Settings. PTT is also observed system-wide, so a bare
   /// letter would start a voice turn during ordinary typing. The copy invites it ("Press any key"),
   /// and nothing downstream refuses it. Both offered open chords carry ⌘ and every offered talk chord
   /// is modifier-only, so this rejects nothing the step actually presents.
@@ -778,7 +778,7 @@ extension SBOnboardingModel {
     guard canContinueShortcut else { return }
     guard validateRegistration() == .registered else {
       shortcutRegistrationError =
-        "That shortcut is already in use. Choose a different Open Omi shortcut."
+        "That shortcut is already in use. Choose a different Open 小蜗 shortcut."
       shortcutPressed = false
       return
     }
@@ -800,7 +800,7 @@ extension SBOnboardingModel {
   /// transcription, warm the bridge, and SHOW the notch so it stays visible while
   /// the user holds their key and asks about the screen. Screen capture is
   /// attached automatically for screen-aware questions; the answer streams into
-  /// the notch, which spins while Omi is thinking.
+  /// the notch, which spins while 小蜗 is thinking.
   func startScreenDemo() {
     screenDemoDone = false
     threeDoorsOpened = false
@@ -861,7 +861,7 @@ extension SBOnboardingModel {
       let bar = FloatingControlBarManager.shared.barState
     else { return }
     PushToTalkManager.shared.setup(barState: bar)
-    // Mark the demo done the first time Omi actually answers. Voice answers
+    // Mark the demo done the first time 小蜗 actually answers. Voice answers
     // surface through `voiceProjection`; typed answers use `showingAIResponse`.
     // Drop the current voice projection so re-entering the demo cannot inherit a
     // stale response from a prior turn.
@@ -1125,7 +1125,7 @@ extension SBOnboardingModel {
   }
 
   /// ChatGPT and Claude on this surface mean importing existing memories into
-  /// Omi. Live MCP exports are a separate Apps > Exports action and must never
+  /// 小蜗. Live MCP exports are a separate Apps > Exports action and must never
   /// be substituted here.
   nonisolated static func contextConnectionRoute(for id: String) -> ContextConnectionRoute {
     switch id {
@@ -1260,7 +1260,7 @@ extension SBOnboardingModel {
     let task = ConnectorImportRunner.shared.start(
       connectorID: connectorID,
       progressTitle: "Connecting to \(connector.title)",
-      progressDetail: "Reading data and saving it to your Omi memory.",
+      progressDetail: "Reading data and saving it to your 小蜗 memory.",
       surface: .onboarding
     ) { [self] progress in
       let outcome = await operation(progress)
@@ -1348,7 +1348,7 @@ extension SBOnboardingModel {
   }
 
   /// A reconnect failure intentionally hands focus to browser sign-in. Only terminal states
-  /// that keep the user in Omi should summon the onboarding window.
+  /// that keep the user in 小蜗 should summon the onboarding window.
   nonisolated static func shouldRefocusContext(from oldStates: [String: String], to newStates: [String: String]) -> Bool
   {
     oldStates.contains { id, state in

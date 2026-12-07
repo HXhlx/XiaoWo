@@ -72,7 +72,7 @@ final class ConversationSummaryProvenanceStateTests: XCTestCase {
     // `provenance.model_id` is "afm" — an internal id. A reader can act on where
     // it ran; an acronym tells them nothing.
     XCTAssertEqual(State.Attribution.onDevice.label, "Summarized on this Mac")
-    XCTAssertEqual(State.Attribution.server.label, "Summarized by Omi")
+    XCTAssertEqual(State.Attribution.server.label, "Summarized by 小蜗")
     XCTAssertFalse(State.Attribution.onDevice.label.lowercased().contains("afm"))
   }
 

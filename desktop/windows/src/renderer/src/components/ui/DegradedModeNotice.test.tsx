@@ -54,7 +54,7 @@ describe('DegradedModeNotice', () => {
     await renderNotice()
     await act(async () => fireDegraded?.(true))
     const notice = screen.getByRole('status')
-    expect(notice.textContent).toContain('Omi is catching up')
+    expect(notice.textContent).toContain('小蜗 is catching up')
     expect(notice.textContent).toContain('Syncing will resume automatically')
 
     await act(async () => fireDegraded?.(false))

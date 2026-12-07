@@ -30,7 +30,7 @@ final class AudioReconfigurationRetryPolicyTests: XCTestCase {
 
   /// Backoff has to climb — retrying every second for five minutes would hammer CoreAudio
   /// through exactly the churn that triggered this — but it must also stop climbing, or the
-  /// last attempts land minutes apart and the device is back long before Omi notices.
+  /// last attempts land minutes apart and the device is back long before 小蜗 notices.
   func testBackoffClimbsToACeilingAndStaysThere() {
     XCTAssertEqual(delay(0, elapsed: 0), 1)
     XCTAssertEqual(delay(1, elapsed: 1), 2)

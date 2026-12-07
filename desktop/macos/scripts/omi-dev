@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Developer-only updater for isolated named Omi bundles. It never uses Sparkle.
+# Developer-only updater for isolated named 小蜗 bundles. It never uses Sparkle.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -13,7 +13,7 @@ COMMAND=""
 
 usage() {
   cat <<'USAGE'
-Developer-only updater for isolated named Omi bundles.
+Developer-only updater for isolated named 小蜗 bundles.
 
 Usage:
   omi-dev <install|update|run|status> --name omi-<name> [--ref <git-ref>]

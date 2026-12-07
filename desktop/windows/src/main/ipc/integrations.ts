@@ -48,7 +48,7 @@ function broadcastSignLanguageEnabled(enabled: boolean): void {
 export function registerIntegrationsHandlers(): void {
   ipcMain.handle('integrations:stickyNotes:read', async () => readStickyNotes())
 
-  // --- Gmail via an Omi-owned Electron session (Option B). The user signs into
+  // --- Gmail via an 小蜗-owned Electron session (Option B). The user signs into
   // Google once inside our persistent-partition login window; we replay the same
   // Gmail web endpoints macOS uses over that own-session cookie jar. No OAuth. ---
   ipcMain.handle(

@@ -14,7 +14,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
 
   var id: String { rawValue }
 
-  /// Base of the hosted Omi API for this build — stable channel hits prod
+  /// Base of the hosted 小蜗 API for this build — stable channel hits prod
   /// (api.omi.me), beta hits dev (api.omiapi.com). Always ends with "/".
   static var mcpBaseURL: String {
     DesktopBackendEnvironment.pythonBaseURL()
@@ -76,7 +76,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
   /// as a permanent compatibility alias but clients target `/v1/mcp`.
   static let mcpEndpointPath = "v1/mcp"
 
-  /// The canonical hosted Omi MCP endpoint every client connects to.
+  /// The canonical hosted 小蜗 MCP endpoint every client connects to.
   static var mcpServerURL: String { "\(mcpBaseURL)\(mcpEndpointPath)" }
 
   /// Legacy SSE alias the backend keeps serving and that older client configs
@@ -173,8 +173,8 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
     switch self {
     case .notion: return "Live page in your workspace"
     case .obsidian: return "Choose once, refresh anytime"
-    case .chatgpt: return "Use your Omi context in every chat"
-    case .claude: return "Use your Omi context in every chat"
+    case .chatgpt: return "Use your 小蜗 context in every chat"
+    case .claude: return "Use your 小蜗 context in every chat"
     case .gemini: return "Prompt + memory pack"
     case .agents: return "One prompt for your agent"
     case .claudeCode: return "MCP + context skill"
@@ -186,21 +186,21 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
 
   var description: String {
     switch self {
-    case .notion: return "Connect once and Omi keeps an Omi Memories page fresh in your workspace."
-    case .obsidian: return "Write Omi memories into your Obsidian vault."
+    case .notion: return "Connect once and 小蜗 keeps a 小蜗 Memories page fresh in your workspace."
+    case .obsidian: return "Write 小蜗 memories into your Obsidian vault."
     case .chatgpt:
       return
-        "Add Omi in ChatGPT once, then retrieve memories, conversations, people, commitments, and screen history with source evidence."
+        "Add 小蜗 in ChatGPT once, then retrieve memories, conversations, people, commitments, and screen history with source evidence."
     case .claude:
-      return "Connect over MCP so Claude can retrieve your Omi context live with source evidence."
+      return "Connect over MCP so Claude can retrieve your 小蜗 context live with source evidence."
     case .gemini: return "Copy the prompt and memory pack, then open Gemini."
-    case .agents: return "Give your agent one prompt that connects Omi memories and this Mac."
+    case .agents: return "Give your agent one prompt that connects 小蜗 memories and this Mac."
     case .claudeCode:
-      return "Connect Omi MCP and install a skill that teaches Claude Code when to retrieve your context."
+      return "Connect 小蜗 MCP and install a skill that teaches Claude Code when to retrieve your context."
     case .codex:
-      return "Connect Omi MCP and install a skill that teaches Codex when to retrieve your context."
-    case .openclaw: return "Wire Omi memory into OpenClaw so your agent reads your memories."
-    case .hermes: return "Wire Omi memory into Hermes so your agent reads your memories."
+      return "Connect 小蜗 MCP and install a skill that teaches Codex when to retrieve your context."
+    case .openclaw: return "Wire 小蜗 memory into OpenClaw so your agent reads your memories."
+    case .hermes: return "Wire 小蜗 memory into Hermes so your agent reads your memories."
     }
   }
 
@@ -240,7 +240,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
 
   /// How the primary connection button performs setup.
   /// - `.directoryApp`: opens an approved provider directory listing. Provider
-  ///   consent completes the connection, then Omi refreshes the OAuth grant.
+  ///   consent completes the connection, then 小蜗 refreshes the OAuth grant.
   /// - `.localAutonomous`: deterministic local CLI/config/file work.
   /// - `.browserAutonomous`: open the cloud connector in the user's default
   ///   signed-in browser and use native macOS automation, with assisted fallback
@@ -308,15 +308,15 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
       return ""
     case .chatgpt:
       return """
-        I’m attaching an Omi memory export. Read it carefully and keep the durable facts, preferences, projects, relationships, and goals as working context for future conversations with me. Start by giving me a concise profile summary of what you learned.
+        I’m attaching a 小蜗 memory export. Read it carefully and keep the durable facts, preferences, projects, relationships, and goals as working context for future conversations with me. Start by giving me a concise profile summary of what you learned.
         """
     case .claude:
       return """
-        I’m attaching an Omi memory export. Absorb the durable facts about me, including projects, habits, preferences, relationships, and goals, and use them as context for future conversations. Start by summarizing the most important things you learned about me.
+        I’m attaching a 小蜗 memory export. Absorb the durable facts about me, including projects, habits, preferences, relationships, and goals, and use them as context for future conversations. Start by summarizing the most important things you learned about me.
         """
     case .gemini:
       return """
-        I’m attaching an Omi memory export. Read it as persistent context about me and keep the durable facts, preferences, projects, and goals in mind for future chats. Start with a short profile summary of what stands out.
+        I’m attaching a 小蜗 memory export. Read it as persistent context about me and keep the durable facts, preferences, projects, and goals in mind for future chats. Start with a short profile summary of what stands out.
         """
     case .obsidian:
       return ""
@@ -340,7 +340,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
 
   // MARK: - MCP connection setup
 
-  /// Per-client instructions for wiring Omi memory in over MCP, rendered with the user's key.
+  /// Per-client instructions for wiring 小蜗 memory in over MCP, rendered with the user's key.
   func mcpSetup(key: String) -> MCPSetup? {
     let url = Self.mcpServerURL
     switch self {
@@ -365,7 +365,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
         copyText: nil,
         steps: [
           "Open ChatGPT → Settings → Apps → Advanced, then enable Developer mode",
-          "Click Create app, then fill the first visible fields: Name “Omi Memory”, Connection / server URL, and Authentication OAuth",
+          "Click Create app, then fill the first visible fields: Name “小蜗 Memory”, Connection / server URL, and Authentication OAuth",
           "Paste OAuth Client ID “\(cloudOAuthClientID ?? "")”, leave Client Secret blank, set token auth method “\(cloudTokenAuthMethod ?? "none")”, Auth URL, and Token URL",
           "Click Create app, then Connect. Syncs to ChatGPT desktop + mobile automatically.",
         ],
@@ -380,7 +380,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
           "claude mcp add --scope user --transport http omi-memory \(url) --header \"Authorization: Bearer \(key)\"",
         steps: [
           "Run the command below in your terminal",
-          "It registers Omi at user scope, so every Claude Code project reads your memories",
+          "It registers 小蜗 at user scope, so every Claude Code project reads your memories",
         ],
         openURL: nil,
         openTitle: nil
@@ -396,7 +396,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
           """,
         steps: [
           "Add the block below to ~/.codex/config.toml",
-          "Restart Codex — it will read your Omi memories over MCP",
+          "Restart Codex — it will read your 小蜗 memories over MCP",
         ],
         openURL: nil,
         openTitle: nil
@@ -412,7 +412,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
           """,
         steps: [
           "Add the block below under mcp_servers: in ~/.hermes/config.yaml",
-          "Restart Hermes — it reads your Omi memories over MCP and searches them first",
+          "Restart Hermes — it reads your 小蜗 memories over MCP and searches them first",
         ],
         openURL: nil,
         openTitle: nil
@@ -428,9 +428,9 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
           openclaw mcp reload
           """,
         steps: [
-          "Run the command below to add the Omi MCP server to ~/.openclaw/openclaw.json",
+          "Run the command below to add the 小蜗 MCP server to ~/.openclaw/openclaw.json",
           "Reload OpenClaw MCP so open sessions rebuild their tool list",
-          "Add a SOUL.md note asking OpenClaw to search Omi memory first",
+          "Add a SOUL.md note asking OpenClaw to search 小蜗 memory first",
         ],
         openURL: nil,
         openTitle: nil
@@ -445,32 +445,32 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
     case .codex:
       return MCPSetupCompletionSummary(
         title: "Setup complete",
-        subtitle: "Restart Codex to load Omi Memory."
+        subtitle: "Restart Codex to load 小蜗 Memory."
       )
     case .claudeCode:
       return MCPSetupCompletionSummary(
         title: "Setup complete",
-        subtitle: "Restart Claude Code to load Omi Memory."
+        subtitle: "Restart Claude Code to load 小蜗 Memory."
       )
     case .hermes:
       return MCPSetupCompletionSummary(
         title: "Setup complete",
-        subtitle: "Restart Hermes to load Omi Memory."
+        subtitle: "Restart Hermes to load 小蜗 Memory."
       )
     case .openclaw:
       return MCPSetupCompletionSummary(
         title: "Connected",
-        subtitle: "OpenClaw is ready to read Omi Memory."
+        subtitle: "OpenClaw is ready to read 小蜗 Memory."
       )
     case .chatgpt:
       return MCPSetupCompletionSummary(
         title: "Authorized in ChatGPT",
-        subtitle: "ChatGPT can now use your Omi memories."
+        subtitle: "ChatGPT can now use your 小蜗 memories."
       )
     case .claude:
       return MCPSetupCompletionSummary(
         title: "Connected",
-        subtitle: "\(title) can read Omi Memory."
+        subtitle: "\(title) can read 小蜗 Memory."
       )
     case .notion, .obsidian, .gemini, .agents:
       return MCPSetupCompletionSummary(
@@ -484,20 +484,20 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
     "'\(value.replacingOccurrences(of: "'", with: "'\\''"))'"
   }
 
-  /// Title + body for an Omi task that asks Omi to perform this connection
+  /// Title + body for a 小蜗 task that asks 小蜗 to perform this connection
   /// autonomously (driving the browser/terminal) via the standard execute flow.
   func omiExecutionTask(key: String) -> (title: String, body: String)? {
     guard let setup = mcpSetup(key: key) else { return nil }
     let clientName = title
-    let taskTitle = "Connect my Omi memory to \(clientName) over MCP"
+    let taskTitle = "Connect my 小蜗 memory to \(clientName) over MCP"
     var lines = [
-      "Set up the Omi memory MCP connector in \(clientName) end-to-end for me so it can read my Omi memories. Complete this autonomously if the user is already signed in and the UI allows it. Hand back only if sign-in, missing workspace permission, security confirmation, or changed UI blocks you.",
+      "Set up the 小蜗 memory MCP connector in \(clientName) end-to-end for me so it can read my 小蜗 memories. Complete this autonomously if the user is already signed in and the UI allows it. Hand back only if sign-in, missing workspace permission, security confirmation, or changed UI blocks you.",
       "",
     ]
     if self == .claude {
       lines.append(contentsOf: [
         "Claude custom connector fields:",
-        "Name: Omi Memory",
+        "Name: 小蜗 Memory",
         "Remote MCP server URL: \(setup.serverURL)",
         "OAuth Client ID: \(cloudOAuthClientID ?? "")",
         "Leave OAuth Client Secret blank.",
@@ -506,7 +506,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
     } else {
       lines.append(contentsOf: [
         "MCP server URL: \(setup.serverURL)",
-        "My Omi MCP key: \(key)",
+        "My 小蜗 MCP key: \(key)",
         "",
       ])
     }
@@ -524,12 +524,12 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
 
   func guidedBrowserSetupTask(key: String, browserName: String) -> (title: String, body: String)? {
     guard let setup = mcpSetup(key: key), let openURL = setup.openURL else { return nil }
-    let taskTitle = "Connect my Omi memory to \(title) over MCP"
+    let taskTitle = "Connect my 小蜗 memory to \(title) over MCP"
     let values: [String]
     switch self {
     case .chatgpt:
       values = [
-        "Name: Omi Memory",
+        "Name: 小蜗 Memory",
         "Remote MCP server URL: \(setup.serverURL)",
         "Authentication: OAuth",
         "OAuth Client ID: \(cloudOAuthClientID ?? "")",
@@ -539,7 +539,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
       ]
     case .claude:
       values = [
-        "Name: Omi Memory",
+        "Name: 小蜗 Memory",
         "Remote MCP server URL: \(setup.serverURL)",
         "OAuth Client ID: \(cloudOAuthClientID ?? "")",
       ]
@@ -562,7 +562,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
 
     var nativeToolArgs: [(String, String)] = [
       ("provider", rawValue),
-      ("name", "Omi Memory"),
+      ("name", "小蜗 Memory"),
       ("server_url", setup.serverURL),
       ("submit", "true"),
     ]
@@ -594,7 +594,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
       + "}"
 
     var lines = [
-      "Finish connecting Omi memory to \(title) in \(browserName).",
+      "Finish connecting 小蜗 memory to \(title) in \(browserName).",
       "FIRST ACTION: call the `fill_cloud_connector_form` tool with this exact JSON, then read its result before doing anything else:",
       nativeToolJSON,
       "Only fall back to bash, osascript, screenshots, or keyboard automation if that tool reports a missing form, missing required field, or missing permission.",
@@ -635,7 +635,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
     }
     lines.append("")
     lines.append(
-      "After setup, verify that \(title) shows Omi Memory as connected or available. If a final OAuth consent/connect button appears, click it only when it is clearly for Omi Memory."
+      "After setup, verify that \(title) shows 小蜗 Memory as connected or available. If a final OAuth consent/connect button appears, click it only when it is clearly for 小蜗 Memory."
     )
     return (taskTitle, lines.joined(separator: "\n"))
   }
@@ -659,7 +659,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
           id: "main_fields",
           title: "Main fields",
           fields: [
-            CloudConnectorCopyField(id: "name", label: "Name", value: "Omi Memory"),
+            CloudConnectorCopyField(id: "name", label: "Name", value: "小蜗 Memory"),
             CloudConnectorCopyField(
               id: "server_url", label: "Remote MCP server URL", value: setup.serverURL),
           ]),
@@ -681,7 +681,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
           id: "visible_fields",
           title: "Main fields",
           fields: [
-            CloudConnectorCopyField(id: "name", label: "Name", value: "Omi Memory"),
+            CloudConnectorCopyField(id: "name", label: "Name", value: "小蜗 Memory"),
             CloudConnectorCopyField(
               id: "server_url", label: "Connection / server URL", value: setup.serverURL),
             CloudConnectorCopyField(id: "authentication", label: "Authentication", value: "OAuth"),
@@ -707,7 +707,7 @@ enum MemoryExportDestination: String, CaseIterable, Identifiable, Sendable {
     }
   }
 
-  /// Short on-screen guidance card shown right after Omi opens the provider page.
+  /// Short on-screen guidance card shown right after 小蜗 opens the provider page.
   var assistedOverlayHint: (title: String, subtitle: String)? {
     switch self {
     case .claude:

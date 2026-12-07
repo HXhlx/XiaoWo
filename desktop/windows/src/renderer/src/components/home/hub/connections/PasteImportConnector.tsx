@@ -73,7 +73,7 @@ export function PasteImportConnector({ source }: { source: MemorySource }): Reac
     <ConnectorRow
       iconNode={<ConnectorBrandMark brand={source} />}
       title={title}
-      description="Paste a memory export into Omi."
+      description="Paste a memory export into 小蜗."
       action={
         <PillButton tone={open ? 'ghost' : 'primary'} onClick={() => setOpen((v) => !v)}>
           {open ? 'Close' : 'Connect'}

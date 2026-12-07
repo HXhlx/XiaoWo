@@ -63,7 +63,7 @@ covers:
   - desktop/macos/Desktop/Sources/MainWindow/ChatFirst/Blocks/ChatFirstContentBlockViews.swift
   # S2/S3 prove the enabled main Chat rendered and operated the rich-block context.
   - desktop/macos/Desktop/Sources/MainWindow/ChatFirst/Blocks/ChatFirstRichBlockContext.swift
-  # S2 and S12 activate the real task card's Omi-capture badge. The local
+  # S2 and S12 activate the real task card's 小蜗-capture badge. The local
   # fixture uses only transcription:omi provenance, so the policy's
   # fail-closed branch is part of the mounted path rather than a paper cover.
   - desktop/macos/Desktop/Sources/MainWindow/ChatFirst/ChatFirstCaptureLinkPolicy.swift
@@ -116,7 +116,7 @@ steps:
         - chat-first-task-chat-first-e2e-task-v1-toggle
 
   - id: S2
-    name: Verify the materialized rich Goal link and Omi-capture task badge are exposed through Accessibility
+    name: Verify the materialized rich Goal link and 小蜗-capture task badge are exposed through Accessibility
     ax.expect:
       identifiers_visible:
         - chat-first-goal-chat-first-e2e-goal-v1-open
@@ -196,7 +196,7 @@ steps:
       result.detail.completed_visible_task_count: "1"
 
   - id: S12
-    name: Open the fixture's Omi capture through the real mounted task-card badge
+    name: Open the fixture's 小蜗 capture through the real mounted task-card badge
     ax.activate:
       identifier: chat-first-task-chat-first-e2e-task-v1-capture-chat-first-e2e-capture-v1
     timeout_seconds: 10

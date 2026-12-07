@@ -1,4 +1,4 @@
-//! Platform-neutral policy and wire types shared by Omi desktop hosts.
+//! Platform-neutral policy and wire types shared by 小蜗 desktop hosts.
 
 pub mod fallback;
 pub mod model_qos;

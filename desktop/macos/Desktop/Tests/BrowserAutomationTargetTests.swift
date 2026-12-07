@@ -292,7 +292,7 @@ import XCTest
 
     XCTAssertTrue(
       MemoryExportExecutor.cloudFormFillRequiresAccessibilityApproval(
-        "Error: Accessibility permission is not available to Omi, so the native connector form filler cannot inspect browser fields."
+        "Error: Accessibility permission is not available to 小蜗, so the native connector form filler cannot inspect browser fields."
       )
     )
     XCTAssertFalse(
@@ -302,7 +302,7 @@ import XCTest
     )
     XCTAssertTrue(
       MemoryExportExecutor.cloudFormFillRequiresScreenRecordingApproval(
-        "Error: Screen Recording permission is not available to Omi, so the native connector form filler cannot OCR the hidden Claude Connect button."
+        "Error: Screen Recording permission is not available to 小蜗, so the native connector form filler cannot OCR the hidden Claude Connect button."
       )
     )
     XCTAssertFalse(
@@ -339,21 +339,21 @@ import XCTest
 
     XCTAssertEqual(
       CloudConnectorFormAutomation.classifyClaudeConnectorPageText(
-        "AXText claude.ai/customize/connectors Omi CUSTOM You are not connected to Omi yet. Connect"
+        "AXText claude.ai/customize/connectors 小蜗 CUSTOM You are not connected to 小蜗 yet. Connect"
       ),
       .connectorDetailNotConnected
     )
 
     XCTAssertEqual(
       CloudConnectorFormAutomation.classifyClaudeConnectorPageText(
-        "AXText claude.ai/customize/connectors Omi CUSTOM You are connected to Omi"
+        "AXText claude.ai/customize/connectors 小蜗 CUSTOM You are connected to 小蜗"
       ),
       .connectorDetailConnected
     )
 
     XCTAssertEqual(
       CloudConnectorFormAutomation.classifyClaudeConnectorPageText(
-        "AXText claude.ai/customize/connectors Omi \(MemoryExportDestination.mcpServerURL) You are connected to Omi"
+        "AXText claude.ai/customize/connectors 小蜗 \(MemoryExportDestination.mcpServerURL) You are connected to 小蜗"
       ),
       .connectorDetailConnected
     )
@@ -381,7 +381,7 @@ import XCTest
 
     XCTAssertEqual(
       CloudConnectorFormAutomation.classifyClaudeConnectorPageText(
-        "AXText claude.ai/customize/connectors Slack You are not connected to Omi yet. Connect"
+        "AXText claude.ai/customize/connectors Slack You are not connected to 小蜗 yet. Connect"
       ),
       .other
     )

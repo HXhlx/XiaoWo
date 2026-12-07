@@ -2,7 +2,7 @@ import XCTest
 
 @testable import Omi_Computer
 
-/// A dictation into Wispr Flow used to become an Omi conversation: ambient capture heard it, and
+/// A dictation into Wispr Flow used to become a 小蜗 conversation: ambient capture heard it, and
 /// anything over the backend's 100-word discard early-exit was never reconsidered. These pin the
 /// capture-time rule — a catalogued dictation app holding the microphone mutes the ambient mic
 /// contribution, and a call surface holding it outranks that — without CoreAudio or a clock.

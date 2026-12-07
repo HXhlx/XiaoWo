@@ -2,7 +2,7 @@
 // single spawned agent RUN, keyed by pill id. Faithful port of macOS'
 // AgentMainChatView (upstream FloatingControlBar/FloatingControlBarView.swift):
 // its messages are the pill's OWN client-synthesized transcript (query + evolving
-// assistant text), NOT the shared Omi thread (INV-CHAT-1). This is the fix — a
+// assistant text), NOT the shared 小蜗 thread (INV-CHAT-1). This is the fix — a
 // click on a spawned-agent pill lands here, on that run's own conversation, never
 // the shared chat.
 import { useEffect, useRef } from 'react'
@@ -54,7 +54,7 @@ export function AgentPillView(props: AgentPillViewProps): React.JSX.Element {
 
   // Keep the list pinned to the live edge while the assistant text streams, but
   // disengage when the reader scrolls up (re-engage at the bottom). Same follow
-  // logic as the Omi conversation in BarChatSurface.
+  // logic as the 小蜗 conversation in BarChatSurface.
   useLiveEdgeFollow(scrollRef, messagesRef)
 
   return (

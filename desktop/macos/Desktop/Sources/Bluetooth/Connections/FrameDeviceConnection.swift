@@ -146,7 +146,7 @@ final class FrameDeviceConnection: BaseDeviceConnection {
   // MARK: - Unsupported Features
 
   override func getFeatures() async -> OmiFeatures {
-    // Frame does not support Omi features
+    // Frame does not support 小蜗 features
     []
   }
 

@@ -87,7 +87,7 @@ enum CaptureListeningLogic {
   enum ListeningModeSelection: Equatable {
     /// The mode is already selected and can record; nothing moves.
     case unchanged
-    /// The mode needs the microphone and Omi has no grant: the choice is spent on the permission
+    /// The mode needs the microphone and 小蜗 has no grant: the choice is spent on the permission
     /// request and the mode stays where it was.
     case needsMicrophonePermission
     /// The mode is applied.

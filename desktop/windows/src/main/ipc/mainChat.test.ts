@@ -450,7 +450,7 @@ describe('runMainChatTurn', () => {
     expect(systemPrompt).toContain(
       'Work needing more than ~30 seconds of tool calls or research: start a background agent with spawn_agent'
     )
-    // Persona is present too — this is the Omi desktop chat prompt, not pi's default.
+    // Persona is present too — this is the 小蜗 desktop chat prompt, not pi's default.
     expect(systemPrompt).toContain('You are 小蜗')
   })
 

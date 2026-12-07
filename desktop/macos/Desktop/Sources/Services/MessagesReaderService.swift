@@ -43,7 +43,7 @@ enum MessagesReaderError: LocalizedError {
       return "The Messages database was not found. Messages.app may never have been signed in on this Mac."
     case .authorizationDenied:
       return
-        "Omi needs Full Disk Access to read the Messages database. Grant it in System Settings > Privacy & Security > Full Disk Access, then quit and reopen Omi."
+        "小蜗 needs Full Disk Access to read the Messages database. Grant it in System Settings > Privacy & Security > Full Disk Access, then quit and reopen 小蜗."
     case .schemaUnavailable:
       return "The Messages database format was not recognized."
     case .storeReadFailed(_, let reason):

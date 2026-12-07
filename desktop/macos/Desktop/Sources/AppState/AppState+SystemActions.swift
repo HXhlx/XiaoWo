@@ -225,7 +225,7 @@ extension AppState {
     let fileManager = FileManager.default
     let homeDir = fileManager.homeDirectoryForCurrentUser.path
 
-    // Clean Omi apps from Trash (they still pollute Launch Services!)
+    // Clea 小蜗 apps from Trash (they still pollute Launch Services!)
     let trashPath = "\(homeDir)/.Trash"
     if let contents = try? fileManager.contentsOfDirectory(atPath: trashPath) {
       for item in contents where item.lowercased().contains("omi") {
@@ -253,7 +253,7 @@ extension AppState {
       }
     }
 
-    // Clean Xcode DerivedData Omi builds
+    // Clean Xcode DerivedData 小蜗 builds
     let derivedDataPath = "\(homeDir)/Library/Developer/Xcode/DerivedData"
     if let contents = try? fileManager.contentsOfDirectory(atPath: derivedDataPath) {
       for item in contents where item.lowercased().contains("omi") {
@@ -280,7 +280,7 @@ extension AppState {
     }
   }
 
-  /// Eject any mounted Omi DMG volumes
+  /// Eject any mounted 小蜗 DMG volumes
   nonisolated func ejectMountedDMGVolumes() {
     let fileManager = FileManager.default
     let volumesPath = "/Volumes"
@@ -328,7 +328,7 @@ extension AppState {
       arguments: ["-kill", "-r", "-domain", "local", "-domain", "user"])
   }
 
-  /// Clean user TCC database entries for Omi apps
+  /// Clean user TCC database entries for 小蜗 apps
   nonisolated func cleanUserTCCDatabase() {
     let homeDir = FileManager.default.homeDirectoryForCurrentUser.path
     let tccDbPath = "\(homeDir)/Library/Application Support/com.apple.TCC/TCC.db"

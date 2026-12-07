@@ -324,12 +324,12 @@ describe('useChat — blank-reply guard', () => {
     })
     // The empty pending bubble is replaced with the error copy, not left blank.
     expect(lastAssistant(result.current.history)?.content).toBe(
-      "Omi didn't send a reply. Try again."
+      "小蜗 didn't send a reply. Try again."
     )
     // The FINAL persisted assistant message carries the error, never blank text.
     const finalThread = persisted.at(-1) as { role: string; content: string }[]
     const persistedAssistant = [...finalThread].reverse().find((m) => m.role === 'assistant')
-    expect(persistedAssistant?.content).toBe("Omi didn't send a reply. Try again.")
+    expect(persistedAssistant?.content).toBe("小蜗 didn't send a reply. Try again.")
     expect(persistedAssistant?.content).not.toBe('')
     // Like the catch path, the no-reply error is never spoken.
     expect(speakSpy).not.toHaveBeenCalled()
@@ -344,7 +344,7 @@ describe('useChat — blank-reply guard', () => {
       await p
     })
     expect(lastAssistant(result.current.history)?.content).toBe(
-      "Omi didn't send a reply. Try again."
+      "小蜗 didn't send a reply. Try again."
     )
     expect(speakSpy).not.toHaveBeenCalled()
   })
@@ -389,7 +389,7 @@ describe('useChat — blank-reply guard', () => {
     })
     const msg = lastAssistant(result.current.history) as { content: string; chartData?: unknown }
     expect(msg.content).toBe('')
-    expect(msg.content).not.toBe("Omi didn't send a reply. Try again.")
+    expect(msg.content).not.toBe("小蜗 didn't send a reply. Try again.")
     expect(msg.chartData).toEqual({ series: [1, 2, 3] })
   })
 })
@@ -413,7 +413,7 @@ describe('useChat — legacy_sse error taxonomy (friendly copy, never raw)', () 
       await flush()
     })
     const content = lastAssistant(result.current.history)?.content
-    expect(content).toBe('Omi couldn’t answer right now. Try again.')
+    expect(content).toBe('小蜗 couldn’t answer right now. Try again.')
     expect(content).not.toContain('HTTP 500')
     expect(content).not.toMatch(/^Error:/)
   })
@@ -551,7 +551,7 @@ describe('useChat — legacy_sse rate-limit (429) auto-retry', () => {
       // Initial attempt + the bounded retries.
       expect(call).toBeGreaterThanOrEqual(2)
       expect(lastAssistant(result.current.history)?.content).toBe(
-        'Omi’s servers are busy. Try again in a moment.'
+        '小蜗’s servers are busy. Try again in a moment.'
       )
       expect(lastAssistant(result.current.history)?.content).not.toMatch(/too quickly/i)
       // Silent-ops guard: one exhausted fallback event.

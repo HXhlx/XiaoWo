@@ -2,7 +2,7 @@ import Foundation
 
 /// Pure, synchronous decision layer for proactive integration nudges.
 ///
-/// A nudge fires when the user brings an app to the front that Omi has an
+/// A nudge fires when the user brings an app to the front that 小蜗 has an
 /// integration for and has not connected yet. The value of that nudge decays
 /// fast: the first one is useful, the fourth is nagging. Every suppression rule
 /// below exists to bound that, and lives here — not in the service — so the

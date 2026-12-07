@@ -131,7 +131,7 @@ async function requestSwiftTool(
 
   const capability = activeRunCapability();
   if (capability.contextError || !capability.capabilityRef) {
-    return `Error: missing active Omi run capability for tool relay${capability.contextError ? `: ${capability.contextError}` : ""}`;
+    return `Error: missing active 小蜗 run capability for tool relay${capability.contextError ? `: ${capability.contextError}` : ""}`;
   }
 
   return new Promise<string>((resolve) => {

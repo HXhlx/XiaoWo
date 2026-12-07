@@ -1,7 +1,7 @@
 // The model-facing edge of the agent control plane — the coding agent's `omi` MCP.
 //
 // WHAT THIS IS. This module is the door that lets a MODEL running inside a
-// subprocess adapter (Claude Code / ACP) call Omi's tools. It IS the
+// subprocess adapter (Claude Code / ACP) call 小蜗's tools. It IS the
 // `omi-tools-stdio` adapter surface, so it serves what macOS' omi-tools-stdio
 // server serves: the 18 agent-control tools AND the serviceable PRODUCT tools
 // (get_goals, get_memories, execute_sql, semantic_search, the task/conversation/

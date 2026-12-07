@@ -681,13 +681,13 @@ final class OnboardingGlassGroundRenderTests: XCTestCase {
 
   /// The first step's copy, at the faintest rung the card carries.
   ///
-  /// `Ink.secondary` because that is what `SBOnboardingView.omiRow` sets Omi's turn in, and what the
+  /// `Ink.secondary` because that is what `SBOnboardingView.omiRow` sets 小蜗's turn in, and what the
   /// `OPEN` / `PRIVATE` / `YOURS` tags on the reported frame are — the weakest thing on the surface, so
   /// the bound is evaluated where the card is weakest.
   private func copy(_ color: Color) -> some View {
     Text(
       """
-      Hey, I'm Omi, your second brain. I hear your conversations, remember everything, and \
+      Hey, I'm 小蜗, your second brain. I hear your conversations, remember everything, and \
       handle the follow-ups. Three quick things:
       """
     )

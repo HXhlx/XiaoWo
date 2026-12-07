@@ -46,7 +46,10 @@ export function AdvancedTab(): React.JSX.Element {
       toast(t('File index updated', '文件索引已更新'), { tone: 'success' })
       void buildLocalGraph().catch(() => {})
     } catch (e) {
-      toast(t('File indexing failed', '文件索引失败'), { tone: 'error', body: (e as Error).message })
+      toast(t('File indexing failed', '文件索引失败'), {
+        tone: 'error',
+        body: (e as Error).message
+      })
     } finally {
       setScanning(false)
     }
@@ -68,7 +71,10 @@ export function AdvancedTab(): React.JSX.Element {
       setKgStatus(await buildLocalGraph())
       toast(t('Knowledge graph rebuilt', '知识图谱已重建'), { tone: 'success' })
     } catch (e) {
-      toast(t('Knowledge graph rebuild failed', '知识图谱重建失败'), { tone: 'error', body: (e as Error).message })
+      toast(t('Knowledge graph rebuild failed', '知识图谱重建失败'), {
+        tone: 'error',
+        body: (e as Error).message
+      })
     } finally {
       setRebuildingKg(false)
     }
@@ -96,7 +102,10 @@ export function AdvancedTab(): React.JSX.Element {
       setProfile(r.profile)
       toastForExtractResult(r)
     } catch (e) {
-      toast(t('Could not extract memories', '无法提取记忆'), { tone: 'error', body: (e as Error).message })
+      toast(t('Could not extract memories', '无法提取记忆'), {
+        tone: 'error',
+        body: (e as Error).message
+      })
     } finally {
       setExtracting(false)
     }
@@ -134,7 +143,9 @@ export function AdvancedTab(): React.JSX.Element {
       return
     }
     if (target === 'notion' && (!notionToken.trim() || !notionPage.trim())) {
-      toast(t('Enter your Notion token and parent page ID', '请输入 Notion 令牌和父页面 ID'), { tone: 'warn' })
+      toast(t('Enter your Notion token and parent page ID', '请输入 Notion 令牌和父页面 ID'), {
+        tone: 'warn'
+      })
       return
     }
     setExporting(true)
@@ -174,7 +185,10 @@ export function AdvancedTab(): React.JSX.Element {
       setMemAllMemories(all)
       setMemBreakdown(summarizeMemories(all))
     } catch (e) {
-      toast(t('Could not load memories', '无法加载记忆'), { tone: 'error', body: (e as Error).message })
+      toast(t('Could not load memories', '无法加载记忆'), {
+        tone: 'error',
+        body: (e as Error).message
+      })
     } finally {
       setMemAuditing(false)
     }
@@ -206,15 +220,21 @@ export function AdvancedTab(): React.JSX.Element {
     const offProgress = window.omi.onMemoriesDeleteProgress((p) => setMemDeleteProgress(p.deleted))
     try {
       const result = await window.omi.memoriesBulkDelete({ token, ids })
-      toast(t(`Deleted ${result.deleted} of ${ids.length} memories`, `已删除 ${result.deleted}/${ids.length} 条记忆`), {
-        tone: result.failed ? 'warn' : 'success',
-        body: result.failed
-          ? t(
-              `${result.failed} failed. Analyze again to retry.`,
-              `${result.failed} 条失败。重新分析后可重试。`
-            )
-          : undefined
-      })
+      toast(
+        t(
+          `Deleted ${result.deleted} of ${ids.length} memories`,
+          `已删除 ${result.deleted}/${ids.length} 条记忆`
+        ),
+        {
+          tone: result.failed ? 'warn' : 'success',
+          body: result.failed
+            ? t(
+                `${result.failed} failed. Analyze again to retry.`,
+                `${result.failed} 条失败。重新分析后可重试。`
+              )
+            : undefined
+        }
+      )
     } catch (e) {
       toast(t('Delete failed', '删除失败'), { tone: 'error', body: (e as Error).message })
     } finally {
@@ -236,7 +256,7 @@ export function AdvancedTab(): React.JSX.Element {
         icon={Download}
         title={t('Import memories', '导入记忆')}
         subtitle={t(
-          'Paste a ChatGPT/Claude “everything you remember about me” reply; Omi extracts distinct, durable facts.',
+          'Paste a ChatGPT/Claude “everything you remember about me” reply; 小蜗 extracts distinct, durable facts.',
           '粘贴 ChatGPT/Claude 的「你记得关于我的一切」回复；小蜗会提取独立、持久的事实。'
         )}
         keywords="import chatgpt claude memories paste extract"
@@ -330,7 +350,10 @@ export function AdvancedTab(): React.JSX.Element {
           </div>
           <div className="border-t border-white/5 pt-3">
             <p className="mb-2 text-sm text-text-tertiary">
-              {t('Notion — paste an internal-integration token and a page ID it can access.', 'Notion —— 粘贴内部集成令牌和它可访问的页面 ID。')}
+              {t(
+                'Notion — paste an internal-integration token and a page ID it can access.',
+                'Notion —— 粘贴内部集成令牌和它可访问的页面 ID。'
+              )}
             </p>
             <input
               value={notionToken}
@@ -380,8 +403,14 @@ export function AdvancedTab(): React.JSX.Element {
                 className="btn-primary px-4 py-2 disabled:opacity-40"
               >
                 {memDeleting
-                  ? t(`Deleting ${memDeleteProgress}/${memBreakdown.appIndexCount}…`, `删除中 ${memDeleteProgress}/${memBreakdown.appIndexCount}…`)
-                  : t(`Delete ${memBreakdown.appIndexCount} app/file memories`, `删除 ${memBreakdown.appIndexCount} 条应用/文件记忆`)}
+                  ? t(
+                      `Deleting ${memDeleteProgress}/${memBreakdown.appIndexCount}…`,
+                      `删除中 ${memDeleteProgress}/${memBreakdown.appIndexCount}…`
+                    )
+                  : t(
+                      `Delete ${memBreakdown.appIndexCount} app/file memories`,
+                      `删除 ${memBreakdown.appIndexCount} 条应用/文件记忆`
+                    )}
               </button>
             )}
           </div>
@@ -401,7 +430,9 @@ export function AdvancedTab(): React.JSX.Element {
                   ))}
                 </ul>
               )}
-              <p className="mb-1 text-text-secondary">{t('Breakdown by tag (not deleted):', '按标签分组（不删除）：')}</p>
+              <p className="mb-1 text-text-secondary">
+                {t('Breakdown by tag (not deleted):', '按标签分组（不删除）：')}
+              </p>
               <ul className="max-h-40 overflow-y-auto">
                 {memBreakdown.groups.map((g) => (
                   <li key={g.key} className="py-0.5">
@@ -443,7 +474,10 @@ export function AdvancedTab(): React.JSX.Element {
                     : ''
                 }`
               )
-            : t('Indexes file names/metadata locally (contents never read or uploaded).', '在本地索引文件名/元数据（绝不读取或上传内容）。')
+            : t(
+                'Indexes file names/metadata locally (contents never read or uploaded).',
+                '在本地索引文件名/元数据（绝不读取或上传内容）。'
+              )
         }
         keywords="file index scan rescan local"
         control={
@@ -470,7 +504,10 @@ export function AdvancedTab(): React.JSX.Element {
                     : ''
                 }`
               )
-            : t('A local graph of your projects, tech, people, and apps — used to ground chat answers.', '项目、技术、人物和应用的本地图谱 —— 用于让聊天回答有据可依。')
+            : t(
+                'A local graph of your projects, tech, people, and apps — used to ground chat answers.',
+                '项目、技术、人物和应用的本地图谱 —— 用于让聊天回答有据可依。'
+              )
         }
         keywords="knowledge graph rebuild kg nodes"
         control={

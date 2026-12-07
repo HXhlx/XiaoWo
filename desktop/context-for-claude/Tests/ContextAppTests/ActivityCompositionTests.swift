@@ -69,7 +69,7 @@ final class ActivityCompositionTests: XCTestCase {
     }
 
     private func accountConversation(
-        id: String, start: Date, minutes: Double, title: String = "Team Refines Omi Update Video",
+        id: String, start: Date, minutes: Double, title: String = "Team Refines 小蜗 Update Video",
         emoji: String = "🎬", overview: String? = nil
     ) -> ActivityAccountConversation {
         ActivityAccountConversation(
@@ -404,14 +404,14 @@ final class ActivityCompositionTests: XCTestCase {
         XCTAssertEqual(
             fromAccount.counted(memoryCount: 2, momentCount: 6).subtitle,
             "8m 9s · 2 memories · 6 screen moments")
-        XCTAssertEqual(fromAccount.title, "Team Refines Omi Update Video")
+        XCTAssertEqual(fromAccount.title, "Team Refines 小蜗 Update Video")
         XCTAssertEqual(fromAccount.emoji, "🎬")
     }
 
     /// **A row is never given a title nobody wrote.** This surface used to build one out of the
     /// capture session's app hint — "Arc conversation", "Warp conversation" — which named the window
     /// the sound came through rather than what was said, disagreed with what the same conversation is
-    /// called everywhere else in Omi, and was indistinguishable from a real title. The shipping app's
+    /// called everywhere else in 小蜗, and was indistinguishable from a real title. The shipping app's
     /// two fallbacks are the whole vocabulary for an unnamed conversation, and they are the same two
     /// on both halves of this stream.
     func testAConversationNobodyTitledSaysSoRatherThanNamingTheApp() {
@@ -583,7 +583,7 @@ final class ActivityCompositionTests: XCTestCase {
         XCTAssertEqual(survivor.source, .local)
         XCTAssertEqual(survivor.title, "Untitled conversation", "no title means no title")
         XCTAssertEqual(fromAccount.source, .account)
-        XCTAssertEqual(fromAccount.title, "Team Refines Omi Update Video")
+        XCTAssertEqual(fromAccount.title, "Team Refines 小蜗 Update Video")
         XCTAssertEqual(
             try! XCTUnwrap(days.first).conversationCount, 2,
             "the day counts the conversations it kept, not the records it read")
@@ -611,7 +611,7 @@ final class ActivityCompositionTests: XCTestCase {
         guard case .conversation(let only) = rows[0].content else {
             return XCTFail("the surviving row is the account's telling")
         }
-        XCTAssertEqual(only.title, "Team Refines Omi Update Video")
+        XCTAssertEqual(only.title, "Team Refines 小蜗 Update Video")
         XCTAssertEqual(only.emoji, "🎬")
     }
 
@@ -949,7 +949,7 @@ final class ActivityCompositionTests: XCTestCase {
         XCTAssertNotEqual(
             unreachable, empty,
             "\"nobody answered\" and \"there was nothing\" are different claims")
-        XCTAssertEqual(unreachable.headline, "I couldn't reach your Omi account.")
+        XCTAssertEqual(unreachable.headline, "I couldn't reach your 小蜗 account.")
         XCTAssertEqual(empty.headline, "Nothing captured in this window yet.")
     }
 
@@ -968,7 +968,7 @@ final class ActivityCompositionTests: XCTestCase {
 
         let rejected = copy(.keyRejected)
         XCTAssertEqual(
-            rejected.headline, "Omi couldn't authenticate this Mac, so your account can't be read.")
+            rejected.headline, "小蜗 couldn't authenticate this Mac, so your account can't be read.")
         XCTAssertEqual(
             copy(.keyUnavailable), rejected,
             "a key that was never minted and one the account refused are the same thing to do about")
@@ -976,13 +976,13 @@ final class ActivityCompositionTests: XCTestCase {
             try XCTUnwrap(rejected.detail).contains("not an empty account"),
             "the one thing an expired key must never be reported as")
 
-        XCTAssertEqual(copy(.signedOut).headline, "Sign in to Omi to see your account here.")
+        XCTAssertEqual(copy(.signedOut).headline, "Sign in to 小蜗 to see your account here.")
         XCTAssertEqual(
-            copy(.airgapped).headline, "Airgap Mode is on, so your Omi account isn't being read.")
+            copy(.airgapped).headline, "Airgap Mode is on, so your 小蜗 account isn't being read.")
         // No reason given — a preview, a fake, a reader with nothing to say — keeps the sentence
         // this surface has always shown rather than inventing a cause.
         XCTAssertEqual(copy(.noAnswer), copy(nil))
-        XCTAssertEqual(copy(nil).headline, "I couldn't reach your Omi account.")
+        XCTAssertEqual(copy(nil).headline, "I couldn't reach your 小蜗 account.")
 
         for reason in [ActivityAccountUnreachableReason.airgapped, .signedOut, .keyUnavailable, .keyRejected, .noAnswer] {
             XCTAssertNotEqual(
@@ -996,7 +996,7 @@ final class ActivityCompositionTests: XCTestCase {
     /// The failure this pins was observed on a real launch: the capture database's first open threw,
     /// so no read ever ran, `readFailure` stayed nil and `isPreparing` was false — and the empty
     /// state fell all the way through to the account, telling somebody holding 2,837 captured frames
-    /// to "Sign in to Omi to see your account here". True, irrelevant, and the most misleading
+    /// to "Sign in to 小蜗 to see your account here". True, irrelevant, and the most misleading
     /// sentence available at that moment.
     func testADatabaseThatNeverOpenedIsReportedBeforeTheAccountIs() throws {
         func copy(_ capture: ActivityCaptureAvailability) -> ActivityEmptyCopy {
@@ -1008,7 +1008,7 @@ final class ActivityCompositionTests: XCTestCase {
         XCTAssertEqual(copy(.opening).headline, "This Mac's capture isn't open yet.")
         XCTAssertEqual(copy(.unavailable).headline, "This Mac's capture didn't open.")
         XCTAssertEqual(
-            copy(.open).headline, "Sign in to Omi to see your account here.",
+            copy(.open).headline, "Sign in to 小蜗 to see your account here.",
             "an open database still lets the account explain itself")
 
         // …and neither of the two says the local half is on screen, because at that instant it is
@@ -1094,17 +1094,17 @@ final class ActivityCompositionTests: XCTestCase {
     func testTheCorpusSentenceSaysWhichQuestionItIsAnswering() {
         XCTAssertEqual(
             ActivityCount.sentence(matching: 12, total: 2_278, isFiltering: false, isSettled: false),
-            "2,278 so far · still counting everything Omi has kept")
+            "2,278 so far · still counting everything 小蜗 has kept")
         XCTAssertEqual(
             ActivityCount.sentence(matching: 12, total: 2_278, isFiltering: false, isSettled: true),
-            "2,278 things in everything Omi has kept",
+            "2,278 things in everything 小蜗 has kept",
             "the total is moments *plus* conversations, memories and tasks — see `ActivityCount.unit`")
         XCTAssertEqual(
             ActivityCount.sentence(matching: 1, total: 2_278, isFiltering: true, isSettled: true),
-            "1 result · of 2,278 in everything Omi has kept")
+            "1 result · of 2,278 in everything 小蜗 has kept")
         XCTAssertEqual(
             ActivityCount.sentence(matching: 0, total: 1, isFiltering: false, isSettled: true),
-            "1 thing in everything Omi has kept",
+            "1 thing in everything 小蜗 has kept",
             "the noun agrees with the number it is beside")
     }
 
@@ -1114,7 +1114,7 @@ final class ActivityCompositionTests: XCTestCase {
     /// frames of a day — while the day header counts every frame there was. Summing the sample on
     /// one side of `N results · of M` and the real capture on the other made a chip that excluded
     /// nothing look like a chip that had thrown away nine captures in ten: the render harness caught
-    /// `51 results · of 2,954 in everything Omi has kept` with `Rewind` lit over 2,845 frames.
+    /// `51 results · of 2,954 in everything 小蜗 has kept` with `Rewind` lit over 2,845 frames.
     func testASurvivingStripIsCountedInRealFramesAndNotInTiles() throws {
         let start = at(day: 10, hour: 9)
         // Ten sampled frames standing for a thousand — the ratio a day of three-second capture
@@ -1134,7 +1134,7 @@ final class ActivityCompositionTests: XCTestCase {
         XCTAssertEqual(
             ActivityCount.sentence(
                 matching: 1_000, total: day.thingCount, isFiltering: true, isSettled: true),
-            "1,000 results · of 1,000 in everything Omi has kept")
+            "1,000 results · of 1,000 in everything 小蜗 has kept")
     }
 
     /// The same scaling reaches the two sentences a reader actually looks at: what a conversation
@@ -1201,7 +1201,7 @@ final class ActivityCompositionTests: XCTestCase {
     /// Three of the five kinds live in the account, and the empty copy that reports a silent account
     /// is only reachable when the stream is *completely* empty — which, on any Mac with screen
     /// capture on, it never is. So a signed-out user saw a full-looking list of their screen moments
-    /// under a line promising "everything Omi has kept".
+    /// under a line promising "everything 小蜗 has kept".
     func testTheCorpusLineNarrowsItsScopeWhenTheAccountDidNotAnswer() {
         XCTAssertEqual(
             ActivityCount.sentence(
@@ -1212,7 +1212,7 @@ final class ActivityCompositionTests: XCTestCase {
             ActivityCount.sentence(
                 matching: 0, total: 743, isFiltering: false, isSettled: true,
                 scope: ActivityCount.scope(accountUnreachable: nil)),
-            "743 things in everything Omi has kept")
+            "743 things in everything 小蜗 has kept")
         // No reason recorded means no read has come back unreachable, so the wide claim stands and
         // the line cannot flicker to the narrow one during the opening moments.
         XCTAssertEqual(ActivityCount.scope(accountUnreachable: nil), ActivityCount.scope)
@@ -1346,9 +1346,9 @@ extension ActivityCompositionTests {
     ///
     /// The account is read a page at a time, so the newest `accountCeiling` rows of each kind are
     /// all the *first* read can ever have counted. On the real account every source came back at the
-    /// cap — 200 conversations, 200 memories, 200 tasks — while the shipping Omi app beside it had
+    /// cap — 200 conversations, 200 memories, 200 tasks — while the shipping 小蜗 app beside it had
     /// paged 1,996 rows in and was still going; the corner nevertheless said `3,334 things in
-    /// everything Omi has kept`, in the settled form, as a finished figure.
+    /// everything 小蜗 has kept`, in the settled form, as a finished figure.
     ///
     /// So the store reads again while the answer keeps growing, and settles only when it stops. The
     /// reference resolves the same sentence from `SpineHydrator.state == .whole` and reads
@@ -1369,13 +1369,13 @@ extension ActivityCompositionTests {
             ActivityCount.sentence(
                 matching: 0, total: store.corpusTotal ?? 0, isFiltering: false,
                 isSettled: store.corpusSettled),
-            "600 things in everything Omi has kept")
+            "600 things in everything 小蜗 has kept")
     }
 
     /// And the corner may not claim a finished count while pages are still landing.
     ///
     /// Held mid-walk by an account that hands over one page and then stops answering: the rows on
-    /// screen are real and the reader may read them, but they are not everything Omi has kept and
+    /// screen are real and the reader may read them, but they are not everything 小蜗 has kept and
     /// the sentence has to say so.
     @MainActor
     func testAPartialAccountKeepsTheCornerCounting() async {
@@ -1393,7 +1393,7 @@ extension ActivityCompositionTests {
             ActivityCount.sentence(
                 matching: 0, total: store.corpusTotal ?? 0, isFiltering: false,
                 isSettled: store.corpusSettled),
-            "200 so far · still counting everything Omi has kept")
+            "200 so far · still counting everything 小蜗 has kept")
     }
 
     /// **Hydration is bounded, whatever the account does.** A reader whose pages never run out — a
@@ -1432,7 +1432,7 @@ extension ActivityCompositionTests {
     ///
     /// The five chips a line below it are pills, so a pill on this control put it in their visual
     /// class — a sixth kind you could solo, sitting above the five you actually can. The shipping
-    /// Omi Activity page draws the same row's leading control bare for the same reason.
+    /// 小蜗 Activity page draws the same row's leading control bare for the same reason.
     ///
     /// It is a test rather than a screenshot because the two states that *do* fill it are the ones
     /// a screenshot never catches: a soloed kind, where the fill is the only thing on the row saying

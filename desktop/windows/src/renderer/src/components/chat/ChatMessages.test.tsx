@@ -79,11 +79,11 @@ describe('ChatMessages copy button', () => {
 })
 
 describe('ChatMessages [overlay] — pending spinner', () => {
-  it('shows the standalone spinning Omi mark (not a bubble) while the reply is pending', () => {
+  it('shows the standalone spinning 小蜗 mark (not a bubble) while the reply is pending', () => {
     const { container } = render(
       <ChatMessages messages={[user('hi'), assistant('')]} sending={true} variant="overlay" />
     )
-    const spinner = screen.getByRole('status', { name: 'Omi is thinking' })
+    const spinner = screen.getByRole('status', { name: '小蜗 is thinking' })
     expect(spinner.querySelector('svg.omi-thinking-spin')).not.toBeNull()
     // The loader is NOT itself a message bubble: only the user turn is a bubble,
     // the pending assistant turn is the standalone spinner.
@@ -98,7 +98,7 @@ describe('ChatMessages [overlay] — pending spinner', () => {
         variant="overlay"
       />
     )
-    expect(screen.queryByRole('status', { name: 'Omi is thinking' })).toBeNull()
+    expect(screen.queryByRole('status', { name: '小蜗 is thinking' })).toBeNull()
     // Both turns are now bubbles (the assistant bubble carries bubble-in for the
     // pop-in); the loader is gone.
     expect(container.querySelectorAll('[class*="group/msg"]').length).toBe(2)
@@ -106,7 +106,7 @@ describe('ChatMessages [overlay] — pending spinner', () => {
 
   it('does not use the bar spinner in the main window (keeps its own indicator)', () => {
     render(<ChatMessages messages={[user('hi'), assistant('')]} sending={true} variant="main" />)
-    expect(screen.queryByRole('status', { name: 'Omi is thinking' })).toBeNull()
+    expect(screen.queryByRole('status', { name: '小蜗 is thinking' })).toBeNull()
   })
 })
 
@@ -244,7 +244,7 @@ describe('ChatMessages — shared-thread agent cards (B4)', () => {
     // branch must precede the overlay pending-spinner branch (empty content +
     // last + sending), or the card would be swallowed by the thinking spinner.
     render(<ChatMessages messages={[user('go'), spawnCard()]} sending={true} variant="overlay" />)
-    expect(screen.queryByRole('status', { name: 'Omi is thinking' })).toBeNull()
+    expect(screen.queryByRole('status', { name: '小蜗 is thinking' })).toBeNull()
     expect(screen.getByText('Build the report')).not.toBeNull()
   })
 })

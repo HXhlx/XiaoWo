@@ -259,7 +259,7 @@ extension AppState {
     hasCompletedOnboarding && notificationAuthorizationStatus == .denied
   }
 
-  /// Open notification preferences in System Settings (directly to Omi's settings)
+  /// Open notification preferences in System Settings (directly to 小蜗's settings)
   func openNotificationPreferences() {
     let bundleId = Bundle.main.bundleIdentifier ?? "com.omi.computer-macos"
     if let url = URL(

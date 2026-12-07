@@ -12,7 +12,7 @@ The coordinator uses the existing TypeScript desktop runtime kernel as the execu
 
 - **TypeScript runtime kernel:** owns `AgentSession`, `AgentRun`, `RunAttempt`, `AdapterBinding`, events, artifacts, delegations, grants, terminal state, and future coordinator tables in `omi-agentd.sqlite3`.
 - **Desktop Coordinator:** owns deterministic routing, scoped context packets, dispatch decisions, lifecycle monitoring, approval/artifact/memory/task candidate projection, and the derived action queue.
-- **Swift app:** renders Ask Omi, task chat, voice, floating-pill, and future Agents & Attention surfaces; sends control/query requests; displays projections from kernel/coordinator state.
+- **Swift app:** renders Ask 小蜗, task chat, voice, floating-pill, and future Agents & Attention surfaces; sends control/query requests; displays projections from kernel/coordinator state.
 - **Adapters:** execute attempts and request capabilities. They never approve grants or establish product lifecycle truth.
 
 ## Core Invariants
@@ -25,12 +25,12 @@ The coordinator uses the existing TypeScript desktop runtime kernel as the execu
 6. Policy owns grants and approvals. Adapters describe capability requests; only local policy may approve, deny, create grants, consume grants, or write approval events.
 7. Screenshots, screen history, and broad local context are sensitive. Screenshot image bytes or broad screen access require explicit policy allow or dispatch.
 8. Agents create memory/task candidates unless the user made an explicit unambiguous command and policy allows direct mutation.
-9. Surface state is not execution state: Ask Omi, task chat, floating pills, voice refs, and adapter-native session IDs are views or transport details.
+9. Surface state is not execution state: Ask 小蜗, task chat, floating pills, voice refs, and adapter-native session IDs are views or transport details.
 10. Desktop first: backend/mobile/cloud/AgentVM/public MCP coordinator work stays out of this wave.
 
 ## Phase 0 Decisions
 
-- Task chat should become a canonical task-chat session bound to `surfaceKind=task_chat`, `externalRefKind=task`, and the task id; legacy ACP resume IDs stay separate from Omi session IDs.
+- Task chat should become a canonical task-chat session bound to `surfaceKind=task_chat`, `externalRefKind=task`, and the task id; legacy ACP resume IDs stay separate from 小蜗 session IDs.
 - Main chat is the canonical user-facing conversation envelope for new typed routing. Typed main-chat turns may ask the coordinator for route context before the normal bridge call, but the bridge still produces the assistant response and child task/subagent runtime sessions remain isolated and auditable.
 - PTT/realtime turns are mirrored into main chat history after completion, but realtime reasoning still uses its warm voice path. True single-chat parity requires routing final PTT transcripts through the same parent-turn coordinator contract before removing separate voice/subagent affordances.
 - Floating pills are kernel run projections: `spawn_agent` is the only agent-facing spawn tool; pills render from `list_agent_sessions` / attention overrides. Use `list_agent_sessions`, `cancel_agent_run`, and `update_agent_artifact_lifecycle` for pill management.

@@ -35,7 +35,7 @@ final class ChatWorkingIndicatorTests: XCTestCase {
     #endif
   }
 
-  /// Every Omi reply carries the identity mark; limiting it to the newest
+  /// Every 小蜗 reply carries the identity mark; limiting it to the newest
   /// reply left older answers looking unattributed (reverted by request).
   func testEveryAssistantMessageOwnsTheOmiMark() {
     let messages = [

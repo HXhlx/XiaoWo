@@ -149,7 +149,7 @@ final class MemoriesDeleteGateBusyRecoveryTests: XCTestCase {
     XCTAssertEqual(afterFailure?.deleted, true, "a gate-busy delete must not resurrect the row")
     XCTAssertEqual(
       viewModel.errorMessage,
-      "Deletion is delayed while Omi finishes another account task. It will retry automatically.")
+      "Deletion is delayed while 小蜗 finishes another account task. It will retry automatically.")
     while delays.value.isEmpty { await Task.yield() }
     XCTAssertEqual(delays.value, [MemoryDeleteRecovery.minRetryDelay], "Retry-After 1s clamps up to 5s")
     XCTAssertEqual(viewModel.deferredDeleteRetry.pendingDelay, MemoryDeleteRecovery.minRetryDelay)

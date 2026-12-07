@@ -348,7 +348,7 @@ final class Engine: ObservableObject {
         ContextLog.milestone("Engine started", "engine")
     }
 
-    /// Everything that touches the user's Omi account: the stored session, the MCP credential, and
+    /// Everything that touches the user's 小蜗 account: the stored session, the MCP credential, and
     /// the two uploaders. All of it is a no-op while signed out — captures queue locally and go up
     /// once an account is attached — which is exactly why none of it belongs in front of capture.
     ///
@@ -371,7 +371,7 @@ final class Engine: ObservableObject {
 
             OmiAuth.shared.restore()
 
-            // The MCP server needs its own Omi credential rather than borrowing one out of another
+            // The MCP server needs its own 小蜗 credential rather than borrowing one out of another
             // server's entry in ~/.claude.json. A fresh install is still signed out here, so this is
             // a no-op until the sign-in below fires it again.
             Task { await MCPKeyProvisioner.shared.ensureKey() }
@@ -390,7 +390,7 @@ final class Engine: ObservableObject {
         }
     }
 
-    /// Streams mixed audio to the Omi backend, which transcribes it with real diarization and the
+    /// Streams mixed audio to the 小蜗 backend, which transcribes it with real diarization and the
     /// user's own speech profile — attribution this app can only approximate locally as
     /// "mic is me, system is everyone else".
     ///
@@ -1523,7 +1523,7 @@ private final class EngineStore: @unchecked Sendable {
                     // After the write and inside the `do`, so a close that threw is not counted.
                     UsageClock.shared.noteConversation()
                     // A closed session is a finished conversation; the uploader turns it into a
-                    // real one in the user's Omi account. Enqueued, not sent — it survives being
+                    // real one in the user's 小蜗 account. Enqueued, not sent — it survives being
                     // signed out, offline, or rate limited.
                     Task { @MainActor in ConversationUploader.shared.enqueue(sessionId: previous) }
                 }

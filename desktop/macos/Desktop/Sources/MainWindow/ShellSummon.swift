@@ -22,7 +22,7 @@
 //  ## What a summon does not do
 //
 //  It does not move a shell you are already using. Repositioning on every route into this function
-//  would make the notch's "Continue in Omi" and a Dock click yank the window across the desktop for
+//  would make the notch's "Continue in 小蜗" and a Dock click yank the window across the desktop for
 //  no reason. `shouldReposition` is the whole rule: land it if it is not up, or if you called it from
 //  a different display than the one it is on.
 //
@@ -101,7 +101,7 @@ enum ShellSummonPlacement {
   }
 
   /// `recoverStrandedFrameIfNeeded` runs on `didChangeScreenParametersNotification`
-  /// as well as `didBecomeActiveNotification`. While Omi is inactive, display
+  /// as well as `didBecomeActiveNotification`. While 小蜗 is inactive, display
   /// reconfiguration may reposition the off-screen frame in place, but must not
   /// call `makeKeyAndOrderFront` and pull the `.moveToActiveSpace` shell over the
   /// application the user is working in (#24782).
@@ -204,7 +204,7 @@ enum ShellSummon {
   /// Whether this window is the shell and not one of the app's auxiliary windows.
   ///
   /// The exact title first, because several auxiliary windows (the chat lab, the prompt editors) also
-  /// begin with "Omi" and dressing one of those as the shell would float and auto-hide it. The loose
+  /// begin with "小蜗" and dressing one of those as the shell would float and auto-hide it. The loose
   /// test is the fallback for a build whose title has drifted from `OMIApp.currentWindowTitle`, where
   /// wrongly identifying nothing is worse than occasionally identifying a large window.
   static func isShellWindow(_ window: NSWindow) -> Bool {
@@ -226,8 +226,8 @@ enum ShellSummon {
   ///
   /// `isAppActive` is what stops the chord from turning into a hide button. The shell no longer hides
   /// itself when you switch apps, so "still on screen" stopped meaning "you are looking at it" — it is
-  /// usually sitting behind whatever you are working in. Pressing Open Omi from another app is a
-  /// request to be shown Omi; only pressing it while Omi is the app you are already in means "put it
+  /// usually sitting behind whatever you are working in. Pressing Open 小蜗 from another app is a
+  /// request to be shown 小蜗; only pressing it while 小蜗 is the app you are already in means "put it
   /// away". It defaults to AppKit's answer so the shortcut path reads it without ceremony, and is a
   /// parameter at all so a test can state the case it is asserting.
   static func toggleAction(
@@ -311,7 +311,7 @@ enum ShellSummon {
     return true
   }
 
-  /// Bring the shell back when the user activates Omi with no shell on screen — a ⌘-Tab, a click on
+  /// Bring the shell back when the user activates 小蜗 with no shell on screen — a ⌘-Tab, a click on
   /// the app in Mission Control, anything that is not the Dock icon (which has its own delegate hook).
   ///
   /// Without this, dismissing with Escape and then ⌘-Tabbing back lands you in an app with no windows
@@ -350,10 +350,10 @@ enum ShellSummon {
     return !hasCompletedOnboarding
   }
 
-  /// Temporarily remove the main Omi surface before handing control to macOS permission UI.
+  /// Temporarily remove the main 小蜗 surface before handing control to macOS permission UI.
   ///
   /// This does not deactivate the application: callers may be about to trigger an in-process
-  /// microphone/notification prompt, and AppKit needs Omi to remain the active owner of that prompt.
+  /// microphone/notification prompt, and AppKit needs 小蜗 to remain the active owner of that prompt.
   /// A second call while the flow is already suspended is intentionally a no-op.
   @discardableResult
   static func suspendForPermissionPrompt() -> Bool {

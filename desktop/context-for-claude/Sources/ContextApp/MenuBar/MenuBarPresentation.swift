@@ -294,7 +294,7 @@ struct AccountPresentation: Equatable {
         uploadFailed: Bool
     ) {
         if signedIn {
-            summary = "Syncing to \(email ?? "your Omi account")"
+            summary = "Syncing to \(email ?? "your 小蜗 account")"
             note = uploadNote
             noteIsError = uploadFailed
             action = .signOut
@@ -313,7 +313,7 @@ struct AccountPresentation: Equatable {
             return
         }
 
-        summary = "Not signed in — nothing is reaching your Omi account"
+        summary = "Not signed in — nothing is reaching your 小蜗 account"
         // A failed sign-in is *why* the backlog is not moving, so it wins the one line available:
         // the cause is actionable and the symptom is noise.
         if let signInError, !signInError.isEmpty {
@@ -337,13 +337,13 @@ struct AccountPresentation: Equatable {
     /// `OmiAuth.signOut()` calls `MCPKeyProvisioner.shared.removeKey()`, which deletes this Mac's
     /// `omi_mcp_…` credential. That is not only "uploads stop": `/v1/mcp/*` is the one endpoint
     /// family a Firebase session token cannot open, so with the key gone Claude can no longer reach
-    /// the account half of this product at all — months of Omi history — while the local capture on
+    /// the account half of this product at all — months of 小蜗 history — while the local capture on
     /// this Mac keeps working and keeps answering. The two halves failing separately is exactly the
     /// state a user cannot diagnose from the outside, and until this line existed nothing in the app
     /// said the press had done it or that signing back in undoes it. `MCPKeyProvisioner.ensureKey()`
     /// runs on the next successful sign-in, which is what makes the second sentence true.
     static let signedOutCost =
-        "Signing out removed this Mac's Omi key, so Claude can only see what was captured here — not "
+        "Signing out removed this Mac's 小蜗 key, so Claude can only see what was captured here — not "
         + "your account history. Signing in restores it."
 
     /// One provider row. A named type rather than a tuple because `ForEach` identifies its elements

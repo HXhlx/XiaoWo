@@ -1164,7 +1164,7 @@ struct ChatMessagesView<WelcomeContent: View>: View {
         ChatBubble(
           message: message,
           app: app,
-          // Every Omi reply carries the identity mark — limiting it to the
+          // Every 小蜗 reply carries the identity mark — limiting it to the
           // newest reply left older answers looking unattributed.
           showsOmiMark: message.sender == .ai,
           onRate: { rating, reason in

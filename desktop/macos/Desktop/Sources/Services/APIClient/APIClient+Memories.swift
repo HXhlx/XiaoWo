@@ -83,7 +83,7 @@ enum MemoryLayer: String, Codable, CaseIterable, Identifiable {
     switch self {
     case .shortTerm:
       return
-        "Recent things Omi noticed. They move to Long-term if they keep coming up, or fade if they don't."
+        "Recent things 小蜗 noticed. They move to Long-term if they keep coming up, or fade if they don't."
     case .longTerm:
       return
         "Lasting facts about you, your preferences, and your life."
@@ -511,7 +511,7 @@ struct ServerMemory: Decodable, Identifiable {
     guard let source = source else { return nil }
     switch source {
     case "screenshot": return "Screenshot"
-    case "omi": return "OMI"
+    case "omi": return "小蜗"
     case "desktop": return "Desktop"
     case "phone": return "Phone"
     case "frame": return "Frame"

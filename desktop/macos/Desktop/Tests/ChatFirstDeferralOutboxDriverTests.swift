@@ -85,7 +85,7 @@ final class ChatFirstDeferralOutboxDriverTests: XCTestCase {
           isStreaming: true,
           hidesEmptyStreamingPlaceholder: true
         ),
-        ChatMessage(id: "later", text: "A later Omi bubble", sender: .ai),
+        ChatMessage(id: "later", text: "A later 小蜗 bubble", sender: .ai),
       ]))
   }
 }

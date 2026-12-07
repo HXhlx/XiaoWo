@@ -77,7 +77,7 @@ enum ChatWorkingStatus {
   /// time — the assistant's identity, not a progress bar.
   ///
   /// This is the rule app personas have always followed: `ChatBubble` withholds their
-  /// `TypingIndicator` when the last group has a running tool. Omi's own mark was the one
+  /// `TypingIndicator` when the last group has a running tool. 小蜗's own mark was the one
   /// indicator that did not.
   ///
   /// Still is also cheap. `nil` puts `ChatOmiMark` on its static branch, which *destroys* the

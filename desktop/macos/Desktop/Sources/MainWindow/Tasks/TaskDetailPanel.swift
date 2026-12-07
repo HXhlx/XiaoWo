@@ -137,7 +137,7 @@ struct TaskDetailPanel: View {
 
   private var whySection: some View {
     VStack(alignment: .leading, spacing: OmiSpacing.sm) {
-      sectionTitle("Why Omi added this")
+      sectionTitle("Why 小蜗 added this")
       Text(content.whyOmiAddedThis)
         .scaledFont(size: OmiType.body)
         .foregroundColor(Ink.secondary)
@@ -280,7 +280,7 @@ struct TaskDetailPanel: View {
 
         if let onOpenChat {
           actionButton(
-            title: task.workstreamId == nil ? "Work on This with Omi" : "Open Thread",
+            title: task.workstreamId == nil ? "Work on This with 小蜗" : "Open Thread",
             systemImage: task.workstreamId == nil ? "sparkles" : "bubble.left",
             action: onOpenChat,
             identifier: "task-detail-chat"

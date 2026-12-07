@@ -17,7 +17,7 @@ final class HomeDailySummaryTests: XCTestCase {
     let json = """
       {"summaries": [{
         "id": "ds_1", "date": "2026-09-01", "created_at": "2026-09-02T09:00:00Z",
-        "headline": "A focused day", "overview": "You set up Omi.", "day_emoji": "🚀",
+        "headline": "A focused day", "overview": "You set up 小蜗.", "day_emoji": "🚀",
         "stats": {"total_conversations": 1, "total_duration_minutes": 12, "action_items_count": 2,
                   "memories_created": 9, "action_items_created": 2, "watching_minutes": 130,
                   "proactive_moments": 3},

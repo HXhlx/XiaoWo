@@ -67,7 +67,7 @@ final class ProactiveListenEventTests: XCTestCase {
 
     XCTAssertEqual(event.type, "proactive_message")
     XCTAssertEqual(event.raw["app_id"] as? String, "mentor")
-    XCTAssertEqual(event.raw["title"] as? String, "Omi")
+    XCTAssertEqual(event.raw["title"] as? String, "小蜗")
     XCTAssertEqual(
       event.raw["message"] as? String,
       "You mentioned earlier you needed to email your boss.")

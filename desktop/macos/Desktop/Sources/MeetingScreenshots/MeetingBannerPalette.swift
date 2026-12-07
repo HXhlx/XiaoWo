@@ -107,7 +107,7 @@ enum MeetingBannerPalette {
     return MeetingBannerGround(stops: stops(forHue: hue), isNeutral: false)
   }
 
-  /// The ground for a frame with no colour of its own: Omi's neutral slate, not a random angle.
+  /// The ground for a frame with no colour of its own: 小蜗's neutral slate, not a random angle.
   static let neutral = MeetingBannerGround(
     stops: [
       .init(hue: 0.62, saturation: 0.12, brightness: 0.40),

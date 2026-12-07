@@ -52,7 +52,7 @@ describe('isRateLimitedDropError', () => {
     expect(isRateLimitedDropError('Unexpected server response: 429')).toBe(true)
   })
   it('does not match unrelated numbers or other statuses', () => {
-    expect(isRateLimitedDropError('Omi /v4/listen closed (1006)')).toBe(false)
+    expect(isRateLimitedDropError('小蜗 /v4/listen closed (1006)')).toBe(false)
     expect(isRateLimitedDropError('Unexpected server response: 503')).toBe(false)
     expect(isRateLimitedDropError('error 4290')).toBe(false)
   })
@@ -61,19 +61,19 @@ describe('isRateLimitedDropError', () => {
 describe('isRetryableDropError', () => {
   it('retries transient network/server drops', () => {
     expect(isRetryableDropError('socket dropped')).toBe(true)
-    expect(isRetryableDropError('Omi /v4/listen closed (1006)')).toBe(true)
-    expect(isRetryableDropError('Omi transcription stopped: connection reset')).toBe(true)
+    expect(isRetryableDropError('小蜗 /v4/listen closed (1006)')).toBe(true)
+    expect(isRetryableDropError('小蜗 transcription stopped: connection reset')).toBe(true)
   })
 
   it('does NOT retry quota/entitlement/sign-in errors (reconnecting re-hits the same wall)', () => {
     expect(
       isRetryableDropError(
-        'Omi transcription stopped: free Omi transcription quota is used up (1008)'
+        '小蜗 transcription stopped: free 小蜗 transcription quota is used up (1008)'
       )
     ).toBe(false)
     expect(isRetryableDropError('trial_expired')).toBe(false)
-    expect(isRetryableDropError('Omi transcription unavailable (not signed in)')).toBe(false)
-    expect(isRetryableDropError('Omi v4/listen requires sign-in.')).toBe(false)
+    expect(isRetryableDropError('小蜗 transcription unavailable (not signed in)')).toBe(false)
+    expect(isRetryableDropError('小蜗 v4/listen requires sign-in.')).toBe(false)
   })
 
   it('does NOT retry a permanent mic/loopback source failure (no device, denied, unreadable)', () => {

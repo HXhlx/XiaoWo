@@ -12,7 +12,7 @@ extension ChatProvider {
   }
 
   /// Snapshot for the floating-bar chat. It intentionally returns the same
-  /// canonical Omi chat timeline as main chat so typed notch, PTT, and
+  /// canonical 小蜗 chat timeline as main chat so typed notch, PTT, and
   /// spawned-agent links can be verified from either surface.
   func automationFloatingChatSnapshot(limit: Int) -> [String: String] {
     automationChatSnapshot(limit: limit)

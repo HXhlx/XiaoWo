@@ -73,7 +73,7 @@ enum PermissionDragGuidance {
     }
 
     // Startup/test fallback for the brief interval before AppDelegate.shared
-    // is installed. Keep the currently visible Omi window as the focus target.
+    // is installed. Keep the currently visible 小蜗 window as the focus target.
     NSApp.activate(ignoringOtherApps: true)
     NSApp.windows.first(where: { $0.isVisible && $0.title.lowercased().hasPrefix("omi") })?
       .makeKeyAndOrderFront(nil)
@@ -94,7 +94,7 @@ enum PermissionDragGuidance {
     let appName =
       (Bundle.main.infoDictionary?["CFBundleName"] as? String)
       ?? (Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String)
-      ?? "Omi"
+      ?? "小蜗"
     let icon = NSApp.applicationIconImage ?? NSWorkspace.shared.icon(forFile: appURL.path)
 
     // System Settings launches asynchronously (100s of ms). Wait for its window to

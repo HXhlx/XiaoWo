@@ -20,7 +20,7 @@ const ACTION_KEYWORDS = [
   'navigate'
 ]
 
-// Guidance QUESTIONS, not commands: the user is asking Omi where/what/how to act
+// Guidance QUESTIONS, not commands: the user is asking 小蜗 where/what/how to act
 // ("where should I click?", "what do I type here?", "how do I send this?"), not
 // telling it to do the action. These must fall through to normal chat — where the
 // always-on screen OCR can actually answer them — instead of hitting the planner,
@@ -36,7 +36,7 @@ export function looksLikeAction(text: string): boolean {
 }
 
 // True when a chat reply is actually a raw automation-plan JSON leaking from the
-// conversational backend. The Omi /v2/messages endpoint answers action-intent
+// conversational backend. The 小蜗 /v2/messages endpoint answers action-intent
 // messages with plan-shaped JSON; when a message reaches chat WITHOUT going
 // through our planner (e.g. a keyword-less follow-up like "again"), that JSON
 // would otherwise render raw in the thread. Callers use this to suppress it.
@@ -115,7 +115,8 @@ export async function planActions(text: string, deps: PlannerDeps): Promise<Plan
   } catch (e) {
     return { ok: false, kind: 'error', reason: `snapshot threw: ${(e as Error).message}` }
   }
-  if (!snapshot.ok) return { ok: false, kind: 'error', reason: `snapshot failed: ${snapshot.message}` }
+  if (!snapshot.ok)
+    return { ok: false, kind: 'error', reason: `snapshot failed: ${snapshot.message}` }
 
   let raw: string
   try {
@@ -149,7 +150,7 @@ export async function planActions(text: string, deps: PlannerDeps): Promise<Plan
     if (typeof ref === 'string' && ref.length > 0 && !patternsByRef.has(ref)) {
       return { ok: false, kind: 'error', reason: `planner referenced unknown element "${ref}"` }
     }
-    const pats = ref ? patternsByRef.get(ref) ?? [] : []
+    const pats = ref ? (patternsByRef.get(ref) ?? []) : []
     // invoke_element needs the Invoke pattern, but the model often "clicks" a
     // text box (value pattern, no invoke) before typing — which throws
     // "Invoke not supported" at execute time. A real mouse click (the `click`
@@ -177,9 +178,9 @@ export async function planActions(text: string, deps: PlannerDeps): Promise<Plan
   }
   // Guarantee the target window is frontmost before any element step. Element
   // refs resolve against the FOREGROUND window at execute time, and the instant
-  // the user clicks Approve, Omi is foreground — so a plan that lacks a leading
+  // the user clicks Approve, 小蜗 is foreground — so a plan that lacks a leading
   // focus step (the model includes one only inconsistently) would resolve refs
-  // against Omi and fail "element not found". Focus the EXACT window we
+  // against 小蜗 and fail "element not found". Focus the EXACT window we
   // snapshotted, by handle (more reliable than the model's title), dropping any
   // model-supplied focus step.
   const focusStep: AutomationStep = { type: 'focus_window', windowRef: snapshot.window.handle }

@@ -26,10 +26,10 @@ struct CsatConfig: Codable, Equatable {
   /// PostHog kill switch still applies on top of it.
   static let fallback = CsatConfig(
     enabled: true,
-    title: "How would you rate Omi Desktop?",
+    title: "How would you rate 小蜗 Desktop?",
     body: "",
     thankYouText: "Thank you!",
-    referCtaText: "Enjoying Omi? Give a friend a free month.",
+    referCtaText: "Enjoying 小蜗? Give a friend a free month.",
     questionThreshold: 3,
     commentMaxScore: 3,
     revision: 0

@@ -18,8 +18,8 @@ import SwiftUI
 struct SignInView: View {
   @ObservedObject var authState: AuthState
   @State private var breathe = false
-  /// Sign-in opens on just the Omi mark + wordmark; after a beat the mark spins,
-  /// the "Omi" wordmark fades, and the rest of the screen reveals.
+  /// Sign-in opens on just the 小蜗 mark + wordmark; after a beat the mark spins,
+  /// the "小蜗" wordmark fades, and the rest of the screen reveals.
   @State private var introRevealed = false
 
   var body: some View {
@@ -32,7 +32,7 @@ struct SignInView: View {
           .animation(InkReduceMotion.animation(SBMotion.breathe), value: breathe)
 
         if !introRevealed {
-          Text("Omi")
+          Text("小蜗")
             .inkStyle(InkType.introHero, color: Ink.primary)
             .transition(.opacity)
         }

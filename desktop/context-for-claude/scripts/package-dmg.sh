@@ -66,7 +66,7 @@ die()  { printf '\033[1;31m[dmg]\033[0m %s\n' "$*" >&2; exit 1; }
 
 # ---------------------------------------------------------------- the production guard
 #
-# Same guard as build.sh. Anything that names a shipping Omi bundle stops the run dead, so no rm,
+# Same guard as build.sh. Anything that names a shipping 小蜗 bundle stops the run dead, so no rm,
 # SetFile, hdiutil detach or Finder command in this script can ever be aimed at one.
 assert_not_production() {
     local what="$1" value="$2"

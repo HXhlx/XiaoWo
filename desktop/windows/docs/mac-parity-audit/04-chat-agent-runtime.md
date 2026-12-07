@@ -122,7 +122,7 @@ parity audit re-pass to date.
 - **Where (Windows, current):** Two layers, matching the Mac split more closely than the old
   audit's single-bullet framing suggested: `codingAgent/adapterRegistry.ts` (149 lines) handles
   activation-env-var profiles per adapter; `agentKernel/adapterRegistry.ts` (95 lines) wraps each
-  factory in a contract check (`assertAdapterBindingContract`) asserting Omi's `sessionId` and the
+  factory in a contract check (`assertAdapterBindingContract`) asserting 小蜗's `sessionId` and the
   adapter's native session id never collide — the exact invariant the old audit cited from Mac's
   `contractCheckedAdapter()`.
 - **Landed:** 2026-07-14 (`feat(windows): agent-kernel adapter layer + foundation modules (PR
@@ -242,7 +242,7 @@ parity audit re-pass to date.
 - **Where (Mac):** `Providers/ChatProvider.swift` (`BridgeMode`), `SettingsContentView
   +FloatingBarAndChat.swift`, `Chat/ClaudeAuthSheet.swift`, `agent/src/oauth-flow.ts`.
 - **What actually shipped on Windows — a different shape, not a subset:**
-  `components/settings/tabs/AgentsTab.tsx` is "Settings → Agents: connect the coding agents Omi
+  `components/settings/tabs/AgentsTab.tsx` is "Settings → Agents: connect the coding agents 小蜗
   can delegate tasks to" — PATH auto-detection per external agent (OpenClaw/Hermes/Codex), a
   one-click Connect that fills the known launch command *and* runs a real ACP handshake (so a
   green check means the command actually works, not just that a string was saved), install

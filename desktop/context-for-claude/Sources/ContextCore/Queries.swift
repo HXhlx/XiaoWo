@@ -48,14 +48,14 @@ public enum Queries {
     // reports the people a conversation contained. All of it is **ids, never names**, and that is a
     // deliberate boundary rather than an omission.
     //
-    // A name is a current property of the user's Omi account: people get renamed, merged, and
+    // A name is a current property of the user's 小蜗 account: people get renamed, merged, and
     // re-enrolled, and none of that comes back to rewrite rows written months earlier. A name copied
     // into a row at capture time is therefore a claim that decays with nothing to correct it — and
     // the failure it produces is the worst one this layer can produce, a model quoting the wrong
     // person by name with a durable local database behind it. An id ages into whoever the person
     // becomes.
     //
-    // Resolution belongs one layer up, and already lives there: the MCP reader holds its own Omi
+    // Resolution belongs one layer up, and already lives there: the MCP reader holds its own 小蜗
     // credential and already renders account-side speaker names. Caching names here as well would
     // create two copies that disagree, and the stale one would be the one that looks authoritative.
     // It would also turn a local file the user is invited to delete into a list of their contacts'
@@ -857,7 +857,7 @@ public enum Queries {
         return truncate(lines.joined(separator: " / "), to: sessionPreviewLimit)
     }
 
-    /// The distinct Omi people the backend identified in one session, in the order they first spoke.
+    /// The distinct 小蜗 people the backend identified in one session, in the order they first spoke.
     ///
     /// A second small query per session rather than a `group_concat` in the header query: the ids
     /// are opaque strings from another system, and a delimiter that turns out to occur inside one

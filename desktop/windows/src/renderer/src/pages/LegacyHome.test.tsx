@@ -91,7 +91,7 @@ describe('LegacyHome — streaming reply reveal (bug 3)', () => {
     // square asset can never escape the circle, whatever its size or background.
     render(<LegacyHome />)
     act(() => vi.advanceTimersByTime(1150))
-    const logo = document.querySelector('img[alt="Omi"]') as HTMLImageElement | null
+    const logo = document.querySelector('img[alt="小蜗"]') as HTMLImageElement | null
     expect(logo).not.toBeNull()
     const badge = logo!.parentElement as HTMLElement
     // The clip is the load-bearing guarantee against the corner poke.
@@ -115,7 +115,7 @@ describe('LegacyHome — streaming reply reveal (bug 3)', () => {
     // entrance keyed by m.id, so appending a message pops it in once on mount.
     chat.sending = false
     chat.history = [
-      { id: 'u1', role: 'user', content: 'Hello Omi' },
+      { id: 'u1', role: 'user', content: 'Hello 小蜗' },
       { id: 'a1', role: 'assistant', content: 'Hi there' }
     ]
     const { container } = render(<LegacyHome />)
@@ -123,7 +123,7 @@ describe('LegacyHome — streaming reply reveal (bug 3)', () => {
 
     const bubbles = Array.from(container.querySelectorAll('.bubble-in'))
     // The user bubble itself and the assistant turn's wrapper both animate in.
-    expect(bubbles.some((el) => el.textContent?.includes('Hello Omi'))).toBe(true)
+    expect(bubbles.some((el) => el.textContent?.includes('Hello 小蜗'))).toBe(true)
     expect(bubbles.some((el) => el.textContent?.includes('Hi there'))).toBe(true)
   })
 })
@@ -150,7 +150,7 @@ describe('LegacyHome — top cards persist per visit, dismiss on click below the
 
   it('shows the cards on mount even when a conversation already exists', () => {
     chat.sending = false
-    chat.history = [{ id: 'u1', role: 'user', content: 'Hello Omi' }]
+    chat.history = [{ id: 'u1', role: 'user', content: 'Hello 小蜗' }]
     render(<LegacyHome />)
     advanceToReady()
     // New spec: a visit always starts with the cards up, thread or not.

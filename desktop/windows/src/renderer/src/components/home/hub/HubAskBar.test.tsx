@@ -160,7 +160,7 @@ describe('HubAskBar — whole-pill hit target (Mac contentShape parity)', () => 
   // while the paperclip and Connect/Send button keep their own actions.
   it('focuses the input when the pill body (not the text line) is pressed', async () => {
     renderBar()
-    const input = screen.getByLabelText('Ask omi anything')
+    const input = screen.getByLabelText('Ask 小蜗 anything')
     const pill = input.parentElement as HTMLElement
     expect(document.activeElement).not.toBe(input)
     fireEvent.mouseDown(pill)
@@ -176,7 +176,7 @@ describe('HubAskBar — whole-pill hit target (Mac contentShape parity)', () => 
 
   it('does NOT hijack focus when the paperclip button is pressed (button keeps its action)', async () => {
     renderBar()
-    const input = screen.getByLabelText('Ask omi anything')
+    const input = screen.getByLabelText('Ask 小蜗 anything')
     fireEvent.mouseDown(screen.getByLabelText('Attach files'))
     await flushFocusFrame()
     expect(document.activeElement).not.toBe(input)
@@ -184,7 +184,7 @@ describe('HubAskBar — whole-pill hit target (Mac contentShape parity)', () => 
 
   it('does NOT hijack focus when the Connect button is pressed', async () => {
     renderBar()
-    const input = screen.getByLabelText('Ask omi anything')
+    const input = screen.getByLabelText('Ask 小蜗 anything')
     fireEvent.mouseDown(screen.getByRole('button', { name: 'Connect' }))
     await flushFocusFrame()
     expect(document.activeElement).not.toBe(input)
@@ -195,7 +195,7 @@ describe('HubAskBar — whole-pill hit target (Mac contentShape parity)', () => 
   // the next message.
   it('returns focus to the input after a mouse-click Send', async () => {
     renderBar({ value: 'hello' })
-    const input = screen.getByLabelText('Ask omi anything')
+    const input = screen.getByLabelText('Ask 小蜗 anything')
     fireEvent.click(screen.getByLabelText('Send'))
     await waitFor(() => expect(document.activeElement).toBe(input))
   })

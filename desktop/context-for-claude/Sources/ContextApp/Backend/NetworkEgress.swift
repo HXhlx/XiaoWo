@@ -22,7 +22,7 @@ enum NetworkEgress {
 
     /// Every client in this app that opens a connection to something off this Mac.
     ///
-    /// "Off this Mac" is the test, not "to Omi". The two entries that are neither an upload nor an
+    /// "Off this Mac" is the test, not "to 小蜗". The two entries that are neither an upload nor an
     /// account call are the ones the list was missing for longest, and they are the two that make the
     /// point: the largest single egress this app performs is a ~600 MB model fetch from a third party
     /// that has nothing to do with the user's account, and the client that discloses the most per
@@ -40,8 +40,8 @@ enum NetworkEgress {
         /// `https://<an excluded host>/favicon.ico`, drawn beside each website exclusion.
         case faviconFetch = "favicon-fetch"
         /// Sparkle asking `github.com` for this app's own appcast asset, and downloading the release
-        /// enclosure it names if a newer build exists. Not an Omi endpoint (updates involve no
-        /// backend at all) and not the user's data — but "off this Mac" is the test, not "to Omi", and
+        /// enclosure it names if a newer build exists. Not a 小蜗 endpoint (updates involve no
+        /// backend at all) and not the user's data — but "off this Mac" is the test, not "to 小蜗", and
         /// a scheduled request every six hours discloses that this app is installed here and which
         /// build is running. See `Update/UpdateEgress.Step` for the three places it is enforced.
         case updateCheck = "update-check"
@@ -122,17 +122,17 @@ enum NetworkEgress {
     static func explanation(_ client: Client) -> String {
         switch client {
         case .signIn, .tokenRefresh:
-            return "Airgap Mode is on, so Context for Claude can't reach Omi to sign in. "
+            return "Airgap Mode is on, so Context for Claude can't reach 小蜗 to sign in. "
                 + "Turn it off in Settings › General to sign in."
         case .screenActivitySync, .conversationUpload, .omiAPI, .mcpKeyProvisioning:
-            return "Airgap Mode is on, so nothing is being uploaded to your Omi account. "
+            return "Airgap Mode is on, so nothing is being uploaded to your 小蜗 account. "
                 + "Everything stays captured on this Mac and syncs when you turn it off."
         case .mcpOmiBackend:
             // Reads, not uploads, and the reader is Claude — so this says what an answer is missing
             // rather than what is queued. The sentence the MCP process actually renders is
             // `MCPNetworkEgress.suppressedReadClause`, written for a model rather than for a
             // Settings row; this is the same promise in this list's voice.
-            return "Airgap Mode is on, so Context for Claude's MCP tools aren't reading your Omi "
+            return "Airgap Mode is on, so Context for Claude's MCP tools aren't reading your 小蜗 "
                 + "account. They still answer from what this Mac captured locally."
         case .listenSocket:
             return "Airgap Mode is on, so audio isn't being sent for cloud transcription. "

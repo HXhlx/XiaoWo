@@ -8,7 +8,7 @@ final class TaskAssistantPromptTests: XCTestCase {
       baseSystemPrompt: "custom detector rules",
       appName: "Slack",
       today: "2026-08-17 (Monday)",
-      profileText: "Works on Omi",
+      profileText: "Works on 小蜗",
       contextEvidence: "ACTIVE TASKS:\n- Ship cache change"
     )
 
@@ -17,7 +17,7 @@ final class TaskAssistantPromptTests: XCTestCase {
     XCTAssertFalse(prompts.user.contains(TaskAssistant.cacheStableCapturePolicy))
     XCTAssertTrue(prompts.user.contains("Screenshot from Slack. Today is 2026-08-17 (Monday)."))
     XCTAssertTrue(prompts.user.contains("REMINDER — THIS IS A MESSAGING APP:"))
-    XCTAssertTrue(prompts.user.contains("Works on Omi"))
+    XCTAssertTrue(prompts.user.contains("Works on 小蜗"))
     XCTAssertTrue(prompts.user.hasSuffix("ACTIVE TASKS:\n- Ship cache change"))
   }
 

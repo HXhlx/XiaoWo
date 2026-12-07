@@ -208,7 +208,7 @@ class PostHogManager {
   }
 
   // MARK: - Feature Flags
-  // Omi is the only flag authority; missing keys use the caller's default.
+  // 小蜗 is the only flag authority; missing keys use the caller's default.
 
   /// Check if a feature flag is enabled
   func isFeatureEnabled(_ flag: String) -> Bool {

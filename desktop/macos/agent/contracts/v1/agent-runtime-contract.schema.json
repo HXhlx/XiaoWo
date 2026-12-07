@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Omi Agent Runtime Contract v1",
+  "title": "小蜗 Agent Runtime Contract v1",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "contextSnapshot", "toolResultEnvelope", "toolInvocation", "permissionDecision", "lifecycle", "failureTaxonomy", "sessionListingBudget", "adapterConformance"],

@@ -318,7 +318,7 @@ class NotificationService: NSObject, UNUserNotificationCenterDelegate {
           self.handleScreenCaptureResumeAction(source: "notification_click")
         case .openMainChat:
           // The same reveal-and-land-on-chat path the floating bar's
-          // "Continue in Omi" affordance uses; the chat transcript there
+          // "Continue in 小蜗" affordance uses; the chat transcript there
           // carries the meeting-notes card with the conversation link.
           AppDelegate.summonWindowTarget()?.openMainAppChat()
         case .none:
@@ -510,7 +510,7 @@ class NotificationService: NSObject, UNUserNotificationCenterDelegate {
 
   /// The two ways other people being around changes what a proactive nudge costs.
   struct PresenceSignals: Equatable {
-    /// The user's screen is being broadcast, so anything Omi draws is seen by everyone.
+    /// The user's screen is being broadcast, so anything 小蜗 draws is seen by everyone.
     let screenShared: Bool
     /// The user is in a call. Others can hear the room, but they cannot see the screen.
     let onCall: Bool
@@ -551,7 +551,7 @@ class NotificationService: NSObject, UNUserNotificationCenterDelegate {
   /// `activeScreenSharePresent()` (used to pause capture during shares, #10143),
   /// `callAppIsUsingMicrophone()` for an active call, and `browserCallWindowPresent()`
   /// which is the documented fallback for a *muted* browser call where mic input has
-  /// dropped. Omi's own ambient capture cannot trip the mic signal: it matches only
+  /// dropped. 小蜗's own ambient capture cannot trip the mic signal: it matches only
   /// native call apps and browsers by bundle id.
   nonisolated static func currentPresence() -> PresenceSignals {
     let shared = ConferencingApps.activeScreenSharePresent()
@@ -572,7 +572,7 @@ class NotificationService: NSObject, UNUserNotificationCenterDelegate {
   }
 
   /// Only the Notifications master toggle (and frequency gate) decide whether a
-  /// notification is owed. Disabling the Ask Omi bar (`askOmiBarEnabled`) hides the
+  /// notification is owed. Disabling the Ask 小蜗 bar (`askOmiBarEnabled`) hides the
   /// persistent bar UI only: delivery still uses the existing temp-show path, which
   /// pops the card and re-hides afterwards. `FloatingBarNotificationPreviewPolicy`
   /// forces a system banner once the user has explicitly muted in-bar previews
@@ -697,7 +697,7 @@ class NotificationService: NSObject, UNUserNotificationCenterDelegate {
     }
 
     // A proactive notification is addressed to one person. While the user is presenting,
-    // every surface Omi draws on is broadcast to everyone on the call, so the audience for
+    // every surface 小蜗 draws on is broadcast to everyone on the call, so the audience for
     // a private nudge is no longer the audience it was written for — "Submit prototype for
     // SBI Hackathon before the deadline" is useful alone and a disclosure on a shared
     // screen. Suppress rather than reveal.

@@ -37,7 +37,7 @@ enum DesktopUpdateStatusPresentation {
       case .updateAvailable:
         return "Update Available"
       case .restartImminent:
-        return "Update ready — Omi will restart"
+        return "Update ready — 小蜗 will restart"
       case .deferredForRecording:
         return "Update ready — waiting for quiet moment"
       }

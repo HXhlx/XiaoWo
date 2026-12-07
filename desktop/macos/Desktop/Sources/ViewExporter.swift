@@ -152,7 +152,7 @@ enum ViewExporter {
             .fill(Ink.primary.opacity(0.9))
             .frame(width: 28, height: 28)
             .overlay(Text("O").font(.system(size: 14, weight: .bold)).foregroundColor(.black))
-          Text("Omi")
+          Text("小蜗")
             .font(.system(size: 18, weight: .semibold))
             .foregroundColor(.white)
           Spacer()
@@ -319,7 +319,7 @@ enum ViewExporter {
       ),
       (
         "Design system cleanup",
-        "We aligned search fields, filter pills, radii, and loading states around the existing Omi neutral palette.",
+        "We aligned search fields, filter pills, radii, and loading states around the existing 小蜗 neutral palette.",
         "◐"
       ),
     ]
@@ -407,7 +407,7 @@ enum ViewExporter {
         scoring: nil,
         source: "manual",
         confidence: 0.98,
-        sourceApp: "Omi Desktop",
+        sourceApp: "小蜗 Desktop",
         contextSummary: "Founder preferences captured from direct instruction.",
         isRead: false,
         isDismissed: false,
@@ -459,7 +459,7 @@ enum ViewExporter {
         scoring: nil,
         source: "advice",
         confidence: 0.89,
-        sourceApp: "Omi Assistant",
+        sourceApp: "小蜗 Assistant",
         contextSummary: "Extracted from the desktop UI polish pass.",
         isRead: false,
         isDismissed: false,

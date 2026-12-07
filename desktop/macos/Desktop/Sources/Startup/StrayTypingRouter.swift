@@ -17,7 +17,7 @@
 //    the view leaves the window or is freed — a closed window cannot leave a stale claim behind.
 //  - When several fields share a window, `priority` decides. Chat mounts a search bar and the
 //    composer together, and the composer wins, because Chat is the page where typing means "talk to
-//    Omi". A modal drawn *inside* the window (`ShellModalScrim`) registers as a blocker above both,
+//    小蜗". A modal drawn *inside* the window (`ShellModalScrim`) registers as a blocker above both,
 //    so typing over a modal never lights up the bar behind it.
 //  - **Nothing is focused ahead of time.** The bar sits with no caret and no focus stroke until the
 //    first key arrives. That first key is what claims focus, so the field only ever lights up as the

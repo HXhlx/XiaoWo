@@ -56,18 +56,22 @@ export function BackgroundConsentControls({
         icon={Mic}
         title={t('Continuous listening', '持续聆听')}
         detail={t(
-          'Omi listens through your microphone and turns what you hear into conversations automatically. Turn this off to listen only when you ask.',
+          '小蜗 listens through your microphone and turns what you hear into conversations automatically. Turn this off to listen only when you ask.',
           `${brandName()}通过麦克风聆听，并自动把听到的内容整理成对话。关闭后仅在你主动唤起时聆听。`
         )}
         control={
-          <Toggle on={listening} onChange={onListeningChange} label={t('Continuous listening', '持续聆听')} />
+          <Toggle
+            on={listening}
+            onChange={onListeningChange}
+            label={t('Continuous listening', '持续聆听')}
+          />
         }
       />
       <Row
         icon={AppWindow}
         title={t('Runs in the background', '后台运行')}
         detail={t(
-          "Omi stays in your system tray after you close the window, so it's ready the moment you need it. Quit any time from the tray.",
+          "小蜗 stays in your system tray after you close the window, so it's ready the moment you need it. Quit any time from the tray.",
           `关闭窗口后${brandName()}仍驻留在系统托盘，随时待命。可随时从托盘退出。`
         )}
         control={
@@ -81,8 +85,14 @@ export function BackgroundConsentControls({
         title={t('Launch at login', '开机自启')}
         detail={
           launchSupported
-            ? t('Start Omi automatically when you sign in to Windows.', `登录 Windows 时自动启动${brandName()}。`)
-            : t('Start Omi automatically when you sign in to Windows. Available in installed builds only.', `登录 Windows 时自动启动${brandName()}。仅安装版可用。`)
+            ? t(
+                'Start 小蜗 automatically when you sign in to Windows.',
+                `登录 Windows 时自动启动${brandName()}。`
+              )
+            : t(
+                'Start 小蜗 automatically when you sign in to Windows. Available in installed builds only.',
+                `登录 Windows 时自动启动${brandName()}。仅安装版可用。`
+              )
         }
         control={
           <Toggle

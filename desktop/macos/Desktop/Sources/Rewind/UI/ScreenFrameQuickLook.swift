@@ -374,7 +374,7 @@ final class ScreenFrameQuickLook: NSObject {
   /// What an automation probe can read back about the live panel.
   ///
   /// This exists because the risky part of this design is invisible to every capture path the app
-  /// has: `capture_main_window_png` uses `cacheDisplay`, which draws only Omi's own content view,
+  /// has: `capture_main_window_png` uses `cacheDisplay`, which draws only 小蜗's own content view,
   /// and Quick Look's panel is a separate window belonging to the system. Whether the responder
   /// chain accepted the panel is therefore not a thing anyone can screenshot — but it is a thing
   /// the app can be asked.

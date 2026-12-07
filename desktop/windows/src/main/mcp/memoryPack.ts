@@ -12,11 +12,11 @@ export type MemoryPackProvider = 'gemini' | 'chatgpt' | 'claude'
 // The exact per-provider prompt preamble macOS prepends to the pack.
 const PROMPTS: Record<MemoryPackProvider, string> = {
   chatgpt:
-    'I’m attaching an Omi memory export. Read it carefully and keep the durable facts, preferences, projects, relationships, and goals as working context for future conversations with me. Start by giving me a concise profile summary of what you learned.',
+    'I’m attaching a 小蜗 memory export. Read it carefully and keep the durable facts, preferences, projects, relationships, and goals as working context for future conversations with me. Start by giving me a concise profile summary of what you learned.',
   claude:
-    'I’m attaching an Omi memory export. Absorb the durable facts about me, including projects, habits, preferences, relationships, and goals, and use them as context for future conversations. Start by summarizing the most important things you learned about me.',
+    'I’m attaching a 小蜗 memory export. Absorb the durable facts about me, including projects, habits, preferences, relationships, and goals, and use them as context for future conversations. Start by summarizing the most important things you learned about me.',
   gemini:
-    'I’m attaching an Omi memory export. Read it as persistent context about me and keep the durable facts, preferences, projects, and goals in mind for future chats. Start with a short profile summary of what stands out.'
+    'I’m attaching a 小蜗 memory export. Read it as persistent context about me and keep the durable facts, preferences, projects, and goals in mind for future chats. Start with a short profile summary of what stands out.'
 }
 
 // The chat the pack is meant to be pasted into (macOS destinationURL).

@@ -60,13 +60,13 @@ enum AIUserProfileRefreshError: LocalizedError, Equatable {
     case .alreadyRefreshing:
       return "Your profile is already being generated. Try again in a minute."
     case .insufficientData:
-      return "There isn't enough to build a profile yet. Keep using Omi and try again later."
+      return "There isn't enough to build a profile yet. Keep using 小蜗 and try again later."
     case .synthesisFailed:
-      return "Omi couldn't generate your profile just now. Try again later."
+      return "小蜗 couldn't generate your profile just now. Try again later."
     case .rateLimited:
       return "Too many requests. Try again in a few minutes."
     case .unavailable:
-      return "Couldn't reach Omi to generate your profile. Check your connection and try again."
+      return "Couldn't reach 小蜗 to generate your profile. Check your connection and try again."
     }
   }
 }

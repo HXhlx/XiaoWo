@@ -68,7 +68,7 @@ import XCTest
     }
 
     func testScreenObservationTravelsInUserRowMetadata() throws {
-      // Regression: "what was the last word of the first riddle?" failed because what Omi saw on
+      // Regression: "what was the last word of the first riddle?" failed because what 小蜗 saw on
       // the earlier turn lived only in a dropped tool observation. The user row now carries it.
       let projection = RealtimeStreamingJournalProjection(
         ownerID: "owner", continuityKey: "voice:abc",

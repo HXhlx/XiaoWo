@@ -64,7 +64,7 @@ if [ "$SHOW_HELP" = "1" ]; then
     cat <<'USAGE'
 Usage: ./run.sh [options]
 
-Build and run the Omi Desktop dev app against a remote backend.
+Build and run the 小蜗 Desktop dev app against a remote backend.
 
 Options (via environment variables):
   OMI_APP_NAME="Omi Dev"   App name (default: "Omi Dev")

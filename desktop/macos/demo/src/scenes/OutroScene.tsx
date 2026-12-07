@@ -87,7 +87,7 @@ export const OutroScene: React.FC = () => {
           gap: 12,
         }}
       >
-        {/* Omi Logo */}
+        {/* 小蜗 Logo */}
         <div
           style={{
             transform: `scale(${logoScale})`,

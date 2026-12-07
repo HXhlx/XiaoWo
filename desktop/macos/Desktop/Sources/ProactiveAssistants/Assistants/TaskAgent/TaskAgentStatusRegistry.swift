@@ -1,6 +1,6 @@
 import Foundation
 
-/// Compatibility status surface for Omi task-chat agents.
+/// Compatibility status surface for 小蜗 task-chat agents.
 ///
 /// The runtime projection is the lifecycle authority. This registry only keeps
 /// task titles and forwards old call sites while tool output migrates.

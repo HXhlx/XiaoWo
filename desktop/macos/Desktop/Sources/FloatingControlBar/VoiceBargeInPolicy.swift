@@ -3,7 +3,7 @@ import Foundation
 /// Pure policy deciding when incoming ambient speech interrupts active voice output.
 ///
 /// When the assistant is speaking (proactive advice, voice response, or TTS)
-/// and the user begins speaking, barge-in halts playback immediately so Omi
+/// and the user begins speaking, barge-in halts playback immediately so 小蜗
 /// never talks over the user.
 enum VoiceBargeInPolicy: Sendable {
   /// Evaluates whether an incoming transcript segment warrants interrupting voice playback.
@@ -15,7 +15,7 @@ enum VoiceBargeInPolicy: Sendable {
   ///   - previouslyHeard: The text already stored for this segment id, if the segment is a
   ///     re-delivery rather than a new one.
   ///   - isSpeaking: Whether voice playback/synthesis is currently active.
-  ///   - spokenWords: What playback said in the last few seconds, so a short run of Omi's
+  ///   - spokenWords: What playback said in the last few seconds, so a short run of 小蜗's
   ///     own words heard back does not stop the answer it came from.
   /// - Returns: True if playback should be halted immediately.
   static func shouldInterrupt(

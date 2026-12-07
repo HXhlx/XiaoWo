@@ -1,7 +1,7 @@
 import Foundation
 
 /// Installs the small routing guide that teaches local coding agents when to use
-/// the Omi MCP server they have just connected.
+/// the 小蜗 MCP server they have just connected.
 ///
 /// The hosted MCP server remains the data authority. This file contains no user
 /// context or credential; it only points the agent at the tools exposed by that
@@ -11,17 +11,17 @@ enum AgentContextSkillInstaller {
     """
     ---
     name: omi
-    description: Retrieve Omi memories, conversations, people, commitments, screen history, and same-Mac context when the user's request depends on their life or work history.
+    description: Retrieve 小蜗 memories, conversations, people, commitments, screen history, and same-Mac context when the user's request depends on their life or work history.
     ---
 
-    # Omi Agent Skill
+    # 小蜗 Agent Skill
 
     Use this skill whenever a request depends on context the user has already lived through: a person, conversation, decision, commitment, project, screen, transcription, or recent activity. Retrieve it before asking the user to repeat themselves.
 
     ## Discovery
 
     - Hosted MCP: list available tools before use. If `get_user_profile` exists, use it for a high-level summary. If it is absent or returns `profile: null`, use `get_memories(limit=5)` and `search_memories`.
-    - Local Omi CLI: run `omi --json local status` and `omi --json local tools` before local work. If status fails, Omi Desktop, the local URL, or the local token is not ready.
+    - Local 小蜗 CLI: run `omi --json local status` and `omi --json local tools` before local work. If status fails, 小蜗 Desktop, the local URL, or the local token is not ready.
 
     ## Routing
 
@@ -47,7 +47,7 @@ enum AgentContextSkillInstaller {
 
     ## Write Discipline
 
-    - Do not create, edit, complete, or delete Omi memories or local tasks unless the user clearly asked for that change.
+    - Do not create, edit, complete, or delete 小蜗 memories or local tasks unless the user clearly asked for that change.
     - Prefer proposing the memory or task change first when intent is ambiguous.
     - Never treat transient screen activity as a durable memory without explicit user intent or strong evidence.
 
@@ -57,7 +57,7 @@ enum AgentContextSkillInstaller {
     Authorization header: Bearer <omi_mcp_key>
     Config-file MCP clients should prefer `mcp-remote` with the endpoint and Authorization header above.
 
-    Local Omi Desktop CLI:
+    Local 小蜗 Desktop CLI:
     - Install or update `omi-cli`.
     - Configure local access with `omi local configure --url <local_api_url> --token <omi_local_key>`.
     """

@@ -2,8 +2,8 @@ import Combine
 import Foundation
 import SwiftUI
 
-/// A visible background-agent projection launched from the Ask Omi floating
-/// bar. Execution is owned by the canonical Omi agent runtime; this model only
+/// A visible background-agent projection launched from the Ask 小蜗 floating
+/// bar. Execution is owned by the canonical 小蜗 agent runtime; this model only
 /// drives the floating/notch-less pill UI.
 @MainActor
 final class AgentPill: ObservableObject, Identifiable {
@@ -446,7 +446,7 @@ final class AgentPillsManager: ObservableObject {
   }
 
   /// Spawn a visible pill projection backed by a canonical background-agent
-  /// session/run in the Omi runtime.
+  /// session/run in the 小蜗 runtime.
   @discardableResult
   func spawn(
     query: String,
@@ -925,10 +925,10 @@ final class AgentPillsManager: ObservableObject {
 
   /// Force-dismiss a pill.
   func dismiss(pillID: UUID) {
-    // If the pill being dismissed is the one currently shown in the Ask Omi
+    // If the pill being dismissed is the one currently shown in the Ask 小蜗
     // surface, leave the agent surface first so conversationSurface does
     // not stay as .agent(id) pointing to a removed pill — which would leave
-    // the view falling through to blank/stale Omi content. (Codex P2.)
+    // the view falling through to blank/stale 小蜗 content. (Codex P2.)
     if FloatingControlBarManager.shared.activeAgentChatPillID == pillID {
       FloatingControlBarManager.shared.leaveActiveAgentSurfaceFromPillDismiss()
     }

@@ -48,7 +48,7 @@ export type TranscriptSegment = {
   end: number
 }
 
-/** One transcript segment as returned by Omi v4/listen. Snake_case to match
+/** One transcript segment as returned by 小蜗 v4/listen. Snake_case to match
  * the wire format verbatim; the renderer maps these into TranscriptLine. */
 export type BackendSegment = {
   id?: string
@@ -189,11 +189,11 @@ export type LocalConversation = {
   transcript: string
   createdAt: number
   // 'recording' (default) for captured audio/screen sessions, 'chat' for
-  // persisted Omi chat threads. `messages` holds the structured thread for
+  // persisted 小蜗 chat threads. `messages` holds the structured thread for
   // chat conversations (null for recordings).
   kind?: 'recording' | 'chat'
   messages?: ChatMessage[]
-  // User-given name. When null/absent a default ("Recording"/"Chat with Omi")
+  // User-given name. When null/absent a default ("Recording"/"Chat with 小蜗")
   // is shown instead.
   title?: string | null
   // --- Cloud-sync outbox (screen recordings only; see ConversationSyncState) ---
@@ -292,14 +292,14 @@ export type CaptureCommand =
   // `sourceId` is the user-picked capture source; the capture window falls back to
   // the primary screen when it's absent.
   | { type: 'screen-view'; active: boolean; sourceId?: string }
-  // Echo gate (Phase 6, layer 2): while Omi's voice is audibly playing (realtime
+  // Echo gate (Phase 6, layer 2): while 小蜗's voice is audibly playing (realtime
   // session or TTS), the voice surface holds this ACTIVE and every continuous
-  // transcription lane in the capture window pauses its feed, so Omi never
+  // transcription lane in the capture window pauses its feed, so 小蜗 never
   // transcribes itself. The sender owns the timing (including the ~300ms
   // release after the playback buffer drains); the capture window just obeys
   // the final boolean. PTT and the realtime session's own mic are NEVER gated.
   | { type: 'assistant-speaking'; active: boolean }
-  // Omi's spoken words, injected into the live record from SOURCE text (the
+  // 小蜗's spoken words, injected into the live record from SOURCE text (the
   // provider's output transcript / the TTS input) instead of re-transcription.
   // `utteranceId` is stable per utterance so re-delivery upserts, not duplicates.
   | { type: 'assistant-utterance'; utteranceId: string; text: string }
@@ -542,7 +542,7 @@ export type OmiBarApi = {
   /** Send a chat message through the bar→main bridge (the main window's single
    *  chat engine owns the thread). `fromVoice` requests a spoken reply. */
   sendChat: (text: string, fromVoice: boolean) => void
-  /** Barge-in: a new PTT hold started — stop Omi's still-playing spoken reply.
+  /** Barge-in: a new PTT hold started — stop 小蜗's still-playing spoken reply.
    *  The reply plays in the MAIN window (useChat → voiceController), so this hops
    *  over the bar→main bridge; ChatBridgeHost calls interruptCurrentResponse. */
   interruptTts: () => void
@@ -588,7 +588,7 @@ export type OmiBarApi = {
    *  animates during a main-owned turn (no per-frame audio crosses — just the low-
    *  rate orb level + phase). `active:false` ⇒ the bar uses its local orb state. */
   onVoiceHubState: (cb: (state: VoiceHubBarState) => void) => () => void
-  /** Throttled loudness (canonical linear 0..1 peak) of Omi's own AUDIBLE reply,
+  /** Throttled loudness (canonical linear 0..1 peak) of 小蜗's own AUDIBLE reply,
    *  tapped at the main window's PCM player worklet and pushed main → bar, so the
    *  orb's speaking pose animates with the reply's real speech dynamics. ~30Hz
    *  while audio is playing, a trailing 0 when the burst ends, silent otherwise.
@@ -761,7 +761,7 @@ export type OmiBridgeApi = {
   // brand images can be left broken; listeners remount/re-decode to recover.
   // Returns an unsubscribe function.
   onGpuContextLost: (cb: () => void) => () => void
-  // Omi v4/listen WebSocket sessions (main-process owned).
+  // 小蜗 v4/listen WebSocket sessions (main-process owned).
   listenStart: (args: ListenStartArgs) => Promise<void>
   listenStop: (sessionId: string) => Promise<void>
   /** Push a PCM16 chunk for an active listen session. Fire-and-forget. */
@@ -958,7 +958,7 @@ export type OmiBridgeApi = {
   // browser (main owns the loopback callback + token exchange; the renderer
   // finishes with signInWithCustomToken on the returned custom token).
   signInWithProvider: (provider: SignInProvider) => Promise<SignInResult>
-  // Gmail session connector (Option B): an Omi-owned login window + own-session
+  // Gmail session connector (Option B): a 小蜗-owned login window + own-session
   // cookie replay against Gmail's web endpoints — no restricted-scope OAuth.
   // `gmailSessionConnect` opens the login window and resolves once signed in;
   // fetch/status/disconnect operate on the persisted session partition.
@@ -1158,7 +1158,7 @@ export type OmiBridgeApi = {
   onVoiceHubWake: (cb: () => void) => () => void
   /** Push the projected warm-hub turn state to the bar orb (main → bar). */
   publishVoiceHubState: (state: VoiceHubBarState) => void
-  /** Push the loudness of Omi's own audible reply (PCM player worklet peak,
+  /** Push the loudness of 小蜗's own audible reply (PCM player worklet peak,
    *  canonical linear 0..1) to the bar orb's playback-amplitude lane (main → bar). */
   publishVoicePlaybackLevel: (level: number) => void
   // --- Voice-plane flight recorder + reset (2026-07-18 supervisor) ---
@@ -1342,7 +1342,7 @@ export type OmiBridgeApi = {
   /** Fires when the BYOK key set or activation changed (any window). Returns an
    *  unsubscribe fn. Carries no key material — reload via byokGetAll. */
   onByokChanged: (cb: () => void) => () => void
-  // --- "Use omi memory anywhere" MCP export connectors ---
+  // --- "Use 小蜗 memory anywhere" MCP export connectors ---
   /** Current status of every export connector (detected / connected / requires),
    *  plus whether this account has a hosted MCP key. `ownerUserId` is the caller's
    *  Firebase uid (owner-uid guard on the key). */
@@ -1788,7 +1788,7 @@ export type UsageSettings = {
   retentionDays: number
 }
 
-// --- Knowledge graph (Omi backend /v1/knowledge-graph) ---
+// --- Knowledge graph (小蜗 backend /v1/knowledge-graph) ---
 // camelCase renderer-facing shapes; wire format is snake_case (see knowledgeGraphMap).
 export type KGNode = {
   id: string
@@ -1923,9 +1923,9 @@ export type SignInResult =
   | { ok: true; customToken: string; email?: string; givenName?: string; familyName?: string }
   | { ok: false; error: string }
 
-// --- Integrations: Gmail via an Omi-owned Electron session (Option B) ---
+// --- Integrations: Gmail via a 小蜗-owned Electron session (Option B) ---
 // Windows can't harvest system-browser cookies the way macOS does (Chrome 127+
-// App-Bound Encryption), so the user signs into Google once inside an Omi-owned
+// App-Bound Encryption), so the user signs into Google once inside a 小蜗-owned
 // PERSISTENT session partition, and we replay the SAME Gmail web endpoints macOS
 // uses (Atom feed + inbox bootstrap) against that own-session cookie jar. The email
 // shape mirrors macOS `GmailEmail` (see GmailReaderService.swift).

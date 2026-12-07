@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The MCP server that exposes Omi's agent-control tools to a model.
+ * The MCP server that exposes 小蜗's agent-control tools to a model.
  *
  * Spawned as a subprocess by the ACP bridge (Claude Code), which is itself a
  * subprocess of Electron main — so this process cannot reach the kernel directly.
@@ -91,7 +91,7 @@ export function createMcpServer({ askHost, send }) {
           const frame = await askHost({ type: 'list' })
           send({ jsonrpc: '2.0', id, result: { tools: frame.tools ?? [] } })
         } catch (error) {
-          errorResponse(id, -32603, `Failed to list Omi tools: ${error.message}`)
+          errorResponse(id, -32603, `Failed to list 小蜗 tools: ${error.message}`)
         }
         return
       }
@@ -116,7 +116,7 @@ export function createMcpServer({ askHost, send }) {
           const frame = await askHost({ type: 'call', name, input: args })
           toolResult(id, frame.result ?? '')
         } catch (error) {
-          errorResponse(id, -32603, `Omi tool call failed: ${error.message}`)
+          errorResponse(id, -32603, `小蜗 tool call failed: ${error.message}`)
         }
         return
       }

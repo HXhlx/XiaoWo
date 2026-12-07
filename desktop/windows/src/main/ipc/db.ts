@@ -1521,7 +1521,7 @@ export function rewindDayBounds(): { min: number; max: number } | null {
   return row.min == null || row.max == null ? null : { min: row.min, max: row.max }
 }
 
-/** The single most-recent captured frame (Omi's own windows are never captured),
+/** The single most-recent captured frame (小蜗's own windows are never captured),
  *  used by the chat to read "what's on screen right now". null if none yet. */
 export function latestRewindFrame(): RewindFrame | null {
   const row = cachedStmt(
@@ -1579,14 +1579,8 @@ export function rewindImagePathsBetween(fromMs: number, toMs: number): string[] 
 
 export function deleteRewindFramesOlderThan(cutoffTs: number): RewindFrame[] {
   const d = get()
-  const select = cachedStmt(
-    d,
-    `SELECT ${REWIND_COLUMNS} FROM rewind_frames WHERE ts < ?`
-  )
-  const del = cachedStmt(
-    d,
-    'DELETE FROM rewind_frames WHERE ts < ?'
-  )
+  const select = cachedStmt(d, `SELECT ${REWIND_COLUMNS} FROM rewind_frames WHERE ts < ?`)
+  const del = cachedStmt(d, 'DELETE FROM rewind_frames WHERE ts < ?')
   const pruneOlderThan = d.transaction((cutoff: number) => {
     const doomed = select.all(cutoff) as RewindFrame[]
     del.run(cutoff)

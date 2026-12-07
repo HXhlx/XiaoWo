@@ -10,7 +10,7 @@
 //    unpackaged dev → "unsupported") and the staged-update restart affordance
 //    (getPendingUpdate + onUpdateReady + quitApp), relocated here from General.
 //
-// Privacy Policy is intentionally not a link here: Omi's privacy content lives in
+// Privacy Policy is intentionally not a link here: 小蜗's privacy content lives in
 // the dedicated Privacy tab, and there is no confirmed standalone public URL to
 // link without guessing.
 import { useEffect, useState } from 'react'
@@ -38,7 +38,11 @@ const LINKS: Link[] = [
   { label: t('Visit website', '访问官网'), icon: Globe, href: 'https://omi.me' },
   { label: t('Help center', '帮助中心'), icon: LifeBuoy, href: 'https://help.omi.me' },
   { label: t('Terms of service', '服务条款'), icon: FileText, href: 'https://omi.me/terms' },
-  { label: t('Release notes', '更新日志'), icon: Newspaper, onClick: () => window.omi?.whatsNewOpenNotes?.() }
+  {
+    label: t('Release notes', '更新日志'),
+    icon: Newspaper,
+    onClick: () => window.omi?.whatsNewOpenNotes?.()
+  }
 ]
 
 function checkResultMessage(r: UpdateCheckResult): string {
@@ -49,14 +53,20 @@ function checkResultMessage(r: UpdateCheckResult): string {
         `更新会自动安装。当前版本 ${r.version ?? '本构建'}。`
       )
     case 'up-to-date':
-      return t(`You're on the latest version (${r.version ?? 'current'}).`, `已是最新版本（${r.version ?? '当前'}）。`)
+      return t(
+        `You're on the latest version (${r.version ?? 'current'}).`,
+        `已是最新版本（${r.version ?? '当前'}）。`
+      )
     case 'update-available':
       return t(
-        `Update available${r.version ? ` (version ${r.version})` : ''} — downloading in the background. Omi will offer to restart once it's ready.`,
+        `Update available${r.version ? ` (version ${r.version})` : ''} — downloading in the background. 小蜗 will offer to restart once it's ready.`,
         `有可用更新${r.version ? `（版本 ${r.version}）` : ''} —— 正在后台下载。就绪后小蜗会提示重启。`
       )
     case 'error':
-      return t(`Couldn't check for updates${r.message ? `: ${r.message}` : '.'}`, `检查更新失败${r.message ? `：${r.message}` : '。'}`)
+      return t(
+        `Couldn't check for updates${r.message ? `: ${r.message}` : '.'}`,
+        `检查更新失败${r.message ? `：${r.message}` : '。'}`
+      )
     default:
       return ''
   }
@@ -110,7 +120,7 @@ export function AboutTab(): React.JSX.Element {
     setPending(null)
     setCheckMsg(
       t(
-        'That update is no longer staged. Omi will offer to restart once it downloads again.',
+        'That update is no longer staged. 小蜗 will offer to restart once it downloads again.',
         '该更新已不在待安装状态。重新下载完成后小蜗会提示重启。'
       )
     )
@@ -130,7 +140,7 @@ export function AboutTab(): React.JSX.Element {
     <>
       <SettingRow
         icon={Info}
-        title={t('Omi for Windows', `${brandName()} Windows 版`)}
+        title={t('小蜗 for Windows', `${brandName()} Windows 版`)}
         subtitle={
           version
             ? t(
@@ -139,13 +149,16 @@ export function AboutTab(): React.JSX.Element {
               )
             : t('Loading version…', '加载版本信息…')
         }
-        keywords="about version build app info omi"
+        keywords="about version build app info 小蜗"
       />
 
       <SettingRow
         icon={Globe}
         title={t('Links', '链接')}
-        subtitle={t('Learn more about Omi, get help, and read the terms.', '了解更多、获取帮助、阅读条款。')}
+        subtitle={t(
+          'Learn more about 小蜗, get help, and read the terms.',
+          '了解更多、获取帮助、阅读条款。'
+        )}
         keywords="website help support terms release notes links docs"
       >
         <div className="divide-y divide-white/[0.06] overflow-hidden rounded-xl border border-white/10 bg-white/[0.02]">
@@ -181,7 +194,10 @@ export function AboutTab(): React.JSX.Element {
       <SettingRow
         icon={RefreshCw}
         title={t('Software updates', '软件更新')}
-        subtitle={t('Omi updates itself in the background and installs the next time you restart.', '小蜗在后台自动更新，下次重启时安装。')}
+        subtitle={t(
+          '小蜗 updates itself in the background and installs the next time you restart.',
+          '小蜗在后台自动更新，下次重启时安装。'
+        )}
         keywords="update upgrade version check for updates release"
         note={checkMsg && <p className="text-xs text-white/60">{checkMsg}</p>}
         control={
@@ -220,7 +236,10 @@ export function AboutTab(): React.JSX.Element {
           icon={Download}
           dot="on"
           title={t('Update ready', '更新就绪')}
-          subtitle={t(`Version ${pending} is ready. Restart Omi to apply it.`, `版本 ${pending} 已就绪。重启小蜗以应用。`)}
+          subtitle={t(
+            `Version ${pending} is ready. Restart 小蜗 to apply it.`,
+            `版本 ${pending} 已就绪。重启小蜗以应用。`
+          )}
           keywords="update upgrade restart version release ready"
           control={
             <button

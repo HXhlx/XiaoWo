@@ -15,10 +15,10 @@
 //  - **The rest are genuinely separate views**, so they are flat pills: `Tasks` and `Apps`.
 //    Always visible, one click, no disclosure, no hover.
 //
-//  `Home` is a peer of those, with a magnifying glass for a glyph. It used to be the eight-dot Omi
+//  `Home` is a peer of those, with a magnifying glass for a glyph. It used to be the eight-dot 小蜗
 //  mark, and the mark also leads the query bar on Home — the same glyph twice on one screen, once
-//  static in chrome and once **animating while Omi is answering**. Only the second one earns it: the
-//  mark means "this is Omi answering", and a nav button that spends it on "you are on Home" dilutes
+//  static in chrome and once **animating while 小蜗 is answering**. Only the second one earns it: the
+//  mark means "this is 小蜗 answering", and a nav button that spends it on "you are on Home" dilutes
 //  that to decoration. The bar's row is uniform now — every item is a glyph and a word.
 //
 //  What is left is a row of four words. That fits the lane at the narrowest window
@@ -214,7 +214,7 @@ enum TopNavigationRoutes {
   static let primaryItems = [
     TopNavigationItem(
       index: SidebarNavItem.dashboard.rawValue, title: "Chat", icon: "bubble.left.and.text.bubble.right",
-      tooltip: "Chat — talk to Omi about everything you've seen and heard"),
+      tooltip: "Chat — talk to 小蜗 about everything you've seen and heard"),
     // The hub's pill names the view it opens. It used to say `Memories` while opening whichever hub
     // view was last persisted, so the word on the bar and the page you landed on were only
     // sometimes the same thing. It opens `Brain` — the chronological spine over everything
@@ -223,7 +223,7 @@ enum TopNavigationRoutes {
     // The glyph is deliberately not `clock.arrow.circlepath`: that belongs to Rewind inside Brain.
     TopNavigationItem(
       index: SidebarNavItem.conversations.rawValue, title: "Memories", icon: "brain",
-      tooltip: "Memories — everything Omi captured, newest first"),
+      tooltip: "Memories — everything 小蜗 captured, newest first"),
     TopNavigationItem(
       index: SidebarNavItem.tasks.rawValue, title: "Tasks", icon: "checklist",
       tooltip: "Tasks: things you said you'd do"),
@@ -345,7 +345,7 @@ struct TopNavigationPill: View {
   }
 }
 
-/// How many of this destination's rows arrived since Omi last lost the front.
+/// How many of this destination's rows arrived since 小蜗 last lost the front.
 private struct TopNavigationBadge: View {
   let count: Int
 

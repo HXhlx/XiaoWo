@@ -50,8 +50,8 @@ enum DefaultsKey: String {
   /// Opt-out (defaults to on): the post-meeting summary share notification —
   /// the persistent notch card offering "Copy link" / "Send to <participant>".
   case meetingSummaryNotificationsEnabled = "meetingSummaryNotificationsEnabled"
-  /// Opt-out: when you open an app Omi integrates with but have not connected,
-  /// Omi offers the connection once. Defaults to on; the per-integration
+  /// Opt-out: when you open an app 小蜗 integrates with but have not connected,
+  /// 小蜗 offers the connection once. Defaults to on; the per-integration
   /// budgets in `IntegrationNudgePolicy` are what keep that from being noise.
   case integrationNudgesEnabled = "integrationNudgesEnabled"
   case aiChatWorkingDirectory = "aiChatWorkingDirectory"

@@ -452,7 +452,7 @@ final class DeviceProvider: ObservableObject {
     // Send low battery notification
     let content = UNMutableNotificationContent()
     content.title = "Low Battery Alert"
-    content.body = "Your Omi device is running low on battery. Time for a recharge! 🔋"
+    content.body = "Your 小蜗 device is running low on battery. Time for a recharge! 🔋"
     content.sound = .default
 
     let request = UNNotificationRequest(
@@ -552,8 +552,8 @@ final class DeviceProvider: ObservableObject {
 
   private func sendDisconnectNotification() {
     let content = UNMutableNotificationContent()
-    content.title = "Your Omi Device Disconnected"
-    content.body = "Please reconnect to continue using your Omi."
+    content.title = "Your 小蜗 Device Disconnected"
+    content.body = "Please reconnect to continue using your 小蜗."
     content.sound = .default
 
     let request = UNNotificationRequest(
@@ -570,7 +570,7 @@ final class DeviceProvider: ObservableObject {
 
     let content = UNMutableNotificationContent()
     content.title = "Fall Detected"
-    content.body = "A potential fall was detected by your Omi device."
+    content.body = "A potential fall was detected by your 小蜗 device."
     content.sound = .default
 
     let request = UNNotificationRequest(

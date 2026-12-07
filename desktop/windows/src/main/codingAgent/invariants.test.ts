@@ -11,7 +11,7 @@
 // Each `describe` names the specific "MUST NOT" from
 // product/invariants/agent-control-plane.md that it guards, so the linkage
 // stays greppable:
-//   (a) Conflate Omi ids with adapter-native session ids.
+//   (a) Conflate 小蜗 ids with adapter-native session ids.
 //   (b) Authorize control operations from a tool-supplied owner alone.
 //   (c) Allow >1 non-terminal attempt with execution authority per run.
 // Semantic (d) — request-scoped state keyed by bare requestId under concurrent
@@ -71,7 +71,7 @@ vi.mock('./adapterRegistry', async () => {
 // no registry doing that check, and acp.ts does not self-assert the contract, so
 // this is the one place the PRODUCTION adapter's real openBinding/executeAttempt
 // output is run through the identity-contract assertions.
-describe('INV-AGENT (a): Omi ids are never conflated with adapter-native ids', () => {
+describe('INV-AGENT (a): 小蜗 ids are never conflated with adapter-native ids', () => {
   afterEach(() => {
     vi.useRealTimers()
     vi.restoreAllMocks()
@@ -96,7 +96,7 @@ describe('INV-AGENT (a): Omi ids are never conflated with adapter-native ids', (
     const adapter = new AcpRuntimeAdapter({ acpEntry: 'stub-entry.mjs' })
 
     const binding = await adapter.openBinding({ sessionId: 'omi-session', cwd: 'C:/work' })
-    // openBinding half: a real, non-empty native id distinct from the Omi id.
+    // openBinding half: a real, non-empty native id distinct from the 小蜗 id.
     expect(() => assertAdapterBindingContract(binding, 'openBinding')).not.toThrow()
     expect(binding.adapterNativeSessionId).not.toBe(binding.sessionId)
 
@@ -116,8 +116,10 @@ describe('INV-AGENT (a): Omi ids are never conflated with adapter-native ids', (
     )
 
     // executeAttempt half: the result's native id matches the binding's native
-    // id and is never the Omi correlation id.
-    expect(() => assertAdapterAttemptResultContract(context, result, 'executeAttempt')).not.toThrow()
+    // id and is never the 小蜗 correlation id.
+    expect(() =>
+      assertAdapterAttemptResultContract(context, result, 'executeAttempt')
+    ).not.toThrow()
     expect(result.adapterSessionId).toBe(binding.adapterNativeSessionId)
     expect(result.adapterSessionId).not.toBe(context.sessionId)
 
@@ -270,8 +272,9 @@ describe('INV-AGENT (c): one execution-authority attempt at a time per run', () 
     }
     // Two candidates are connected, so a fallback target exists — yet it must
     // not be built while the first attempt is still running.
-    vi.mocked(adapterIsActivated).mockImplementation(((id: ProductionAdapterId) =>
-      id === 'acp' || id === 'openclaw') as never)
+    vi.mocked(adapterIsActivated).mockImplementation(
+      ((id: ProductionAdapterId) => id === 'acp' || id === 'openclaw') as never
+    )
 
     const events: CodingAgentEvent[] = []
     const run = runCodingAgentTask({ taskId: 'inv-c', prompt: 'x', agentId: 'acp' }, (event) =>

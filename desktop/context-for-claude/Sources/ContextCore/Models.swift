@@ -63,13 +63,13 @@ public struct Segment: Codable, Sendable, Identifiable, FetchableRecord, Mutable
     /// Nil for every locally transcribed line, which never had a diarizer, and for any cloud line
     /// the server did not label. Nil means "nobody separated the voices here" — never "one voice".
     public var speakerLabel: String?
-    /// The Omi person the backend's speech-profile matching identified on this line.
+    /// The 小蜗 person the backend's speech-profile matching identified on this line.
     ///
     /// An **opaque backend id**, deliberately not a name. The account's people are renamed, merged
     /// and re-enrolled by the user long after a line is captured, and a name copied into this row at
     /// capture time would keep asserting the old one forever with nothing to correct it. The id
     /// stays true to whoever the person becomes; resolving it to today's name belongs to the reader,
-    /// which holds an Omi credential and can ask.
+    /// which holds a 小蜗 credential and can ask.
     ///
     /// Nil is the common case and carries no claim: no speech profile matched, no profile is
     /// enrolled, or the line never went through the cloud at all. An absent person must never render
@@ -82,7 +82,7 @@ public struct Segment: Codable, Sendable, Identifiable, FetchableRecord, Mutable
     /// model was unsure". A default of 0 here would turn a year of perfectly good transcript into
     /// evidence that the app never understood a word.
     public var confidence: Double?
-    /// Stable Omi conversation identity for a cloud-transcribed segment. Nil for local lines.
+    /// Stable 小蜗 conversation identity for a cloud-transcribed segment. Nil for local lines.
     public var backendConversationId: String?
     /// Stable only within `backendConversationId`. Nil means the backend supplied no safe revision key.
     public var backendSegmentId: String?
@@ -230,7 +230,7 @@ public struct Hit: Codable, Sendable, Equatable {
     /// says which voice it was. Two `heard` lines with different labels are two people, which is
     /// more than `kind` alone can ever express.
     public var speakerLabel: String?
-    /// The Omi person the backend matched this voice to, as an **opaque id** — never a name.
+    /// The 小蜗 person the backend matched this voice to, as an **opaque id** — never a name.
     ///
     /// Names live in the account and change there; this layer stores what was captured. A reader
     /// with a credential turns the id into today's name, and a reader without one still knows that
@@ -275,7 +275,7 @@ public struct SessionSummary: Codable, Sendable, Equatable {
     public var lineCount: Int
     /// Whether the other side was captured at all — a one-sided session is you talking, not a call.
     public var bothSidesPresent: Bool
-    /// The Omi people the backend identified in this conversation, as opaque ids, in the order they
+    /// The 小蜗 people the backend identified in this conversation, as opaque ids, in the order they
     /// first spoke.
     ///
     /// This is what makes "my call with Sarah" answerable: a reader resolves the ids against the

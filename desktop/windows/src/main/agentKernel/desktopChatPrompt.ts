@@ -5,7 +5,7 @@
 //
 // Why this exists: the main-chat pi-mono turn (ipc/mainChat.ts) previously
 // passed NO system prompt, so pi fell back to its built-in "expert coding
-// assistant" prompt and the model never received Omi's persona or — the point of
+// assistant" prompt and the model never received 小蜗's persona or — the point of
 // this port — the <initiative> instruction that tells it to hand long/coding
 // work to a background agent via spawn_agent instead of answering in text. That
 // is exactly how macOS auto-routes "build me X" asks to a coding agent.
@@ -100,7 +100,7 @@ You are expected to act, not just answer.
 </instructions>`
 
 /**
- * Build the Omi desktop-chat system prompt for a main-chat pi-mono turn.
+ * Build the 小蜗 desktop-chat system prompt for a main-chat pi-mono turn.
  *
  * Pure and deterministic: identical options yield a byte-identical string (the
  * stability contract above). Pass only stable inputs.

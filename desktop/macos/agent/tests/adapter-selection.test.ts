@@ -58,7 +58,7 @@ describe("adapter selection and activation", () => {
     );
     expect(adapterActivationError("openclaw")).not.toContain("OMI_OPENCLAW_ADAPTER_COMMAND");
     expect(adapterActivationError("pi-mono")).toBe(
-      "Omi AI is not available. Sign in and try again."
+      "小蜗 AI is not available. Sign in and try again."
     );
     expect(adapterActivationError("pi-mono")).not.toContain("OMI_MODEL_CREDENTIALS");
   });

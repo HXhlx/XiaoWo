@@ -4,7 +4,7 @@ import Foundation
 /// A one-shot HTTP listener on `127.0.0.1:<ephemeral port>` that catches the OAuth redirect.
 ///
 /// A loopback redirect is the only browser-based flow a non-sandboxed Mac app can complete without
-/// registering a custom URL scheme, and it is what the Omi backend already expects. The socket is
+/// registering a custom URL scheme, and it is what the 小蜗 backend already expects. The socket is
 /// raw BSD on purpose: this needs to serve exactly one GET and one HTML page, and `NWListener` would
 /// bring an event-loop and a framer for that.
 ///

@@ -140,7 +140,7 @@ struct SpineTask: Identifiable, Equatable {
 /// A memory's text, split where it repeats.
 ///
 /// Memories are generated, and generated copy runs to a template: four in a row arrive as
-/// "Focused on Omi App: …", "Focused on Omi: …", "Focused on Omi App: …", "Focused on Omi Memories: …".
+/// "Focused on 小蜗 App: …", "Focused on 小蜗: …", "Focused on 小蜗 App: …", "Focused on 小蜗 Memories: …".
 /// Set as one sentence in the largest reading role the spine owns, the half that is the *same* every
 /// time is the loudest thing on the surface, and the half that is actually this memory is what the eye
 /// gets to last.
@@ -335,7 +335,7 @@ struct SpineDay: Identifiable, Equatable {
 ///
 /// **Session-only, deliberately.** A day found silently collapsed on the next launch is
 /// indistinguishable from a day whose capture failed, and this surface is the one place a user checks
-/// whether Omi recorded anything at all. Folding is a thing you do while reading, not a preference.
+/// whether 小蜗 recorded anything at all. Folding is a thing you do while reading, not a preference.
 struct SpineDayCollapse: Equatable {
   private var folded: Set<Date> = []
 

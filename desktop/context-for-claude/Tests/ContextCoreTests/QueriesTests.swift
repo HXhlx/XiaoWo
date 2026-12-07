@@ -548,7 +548,7 @@ final class QueriesTests: XCTestCase {
     func testStatusPassesThroughCapturingPlusTranscriptionGap() throws {
         // Intel cloud-ASR gap while sensors stay live: MCP `status` must keep both facts.
         let gap =
-            "Transcription needs a network connection to Omi — audio is still captured but nothing is being transcribed"
+            "Transcription needs a network connection to 小蜗 — audio is still captured but nothing is being transcribed"
         let heartbeat = CaptureState(
             capturing: true,
             pausedReason: gap,

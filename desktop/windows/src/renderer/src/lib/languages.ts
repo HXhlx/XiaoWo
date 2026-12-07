@@ -1,5 +1,5 @@
 // Default language list offered by the startup wizard and Settings. Codes are
-// stored verbatim in preferences and passed to the Omi v4/listen URL. English is
+// stored verbatim in preferences and passed to the 小蜗 v4/listen URL. English is
 // the default selection.
 
 export type Language = { code: string; label: string }
@@ -34,7 +34,7 @@ export const DEFAULT_LANGUAGE = 'en'
 // is a reasonable multilingual signal to the transcription backend.
 export const FALLBACK_LANGUAGE = 'multi'
 
-// Codes carry a region subtag ('pt-BR'), and preferences written by other Omi
+// Codes carry a region subtag ('pt-BR'), and preferences written by other 小蜗
 // surfaces don't guarantee its casing, so match without it.
 function findByCode(code: string): Language | undefined {
   const normalized = code.trim().toLowerCase()

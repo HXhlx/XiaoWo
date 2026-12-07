@@ -21,7 +21,7 @@
 //      failure, printing the app's ACP spawn log for diagnosis.
 //   6. Kills the isolated app and removes the throwaway profile.
 //
-// LIVE + NOT HERMETIC: needs a machine already signed in to Claude in the Omi app
+// LIVE + NOT HERMETIC: needs a machine already signed in to Claude in the 小蜗 app
 // (real OAuth creds) and costs a few cents per run. It is therefore NOT wired into
 // `pnpm test` / CI. Run it locally after a build:
 //
@@ -50,14 +50,14 @@ function arg(name) {
   return i >= 0 ? process.argv[i + 1] : undefined
 }
 
-const APP_DIR = arg('--app-dir') || process.env.OMI_SMOKE_APP_DIR || path.join(ROOT, 'dist', 'win-unpacked')
+const APP_DIR =
+  arg('--app-dir') || process.env.OMI_SMOKE_APP_DIR || path.join(ROOT, 'dist', 'win-unpacked')
 const EXE = path.join(APP_DIR, 'omi-windows.exe')
 const CREDS_DIR =
   process.env.OMI_SMOKE_CREDS_DIR ||
   path.join(process.env.APPDATA || '', 'omi-windows', 'claude-agent')
 const CDP_PORT = Number(process.env.OMI_SMOKE_CDP_PORT || 9522)
-const PROMPT =
-  'Reply with exactly the single word READY and nothing else. Do not use any tools.'
+const PROMPT = 'Reply with exactly the single word READY and nothing else. Do not use any tools.'
 
 function fail(msg) {
   console.error(`\n[packaged-agent-smoke] FAIL: ${msg}\n`)
@@ -65,7 +65,9 @@ function fail(msg) {
 }
 
 if (!existsSync(EXE)) {
-  fail(`packaged exe not found at ${EXE}\n  Build first: pnpm build:win (or electron-builder --dir)`)
+  fail(
+    `packaged exe not found at ${EXE}\n  Build first: pnpm build:win (or electron-builder --dir)`
+  )
   process.exit(1)
 }
 if (!existsSync(path.join(CREDS_DIR, '.credentials.json'))) {
@@ -83,7 +85,10 @@ let child = null
 function cleanup() {
   try {
     if (child && child.pid) {
-      execFileSync('taskkill', ['/pid', String(child.pid), '/t', '/f'], { windowsHide: true, stdio: 'ignore' })
+      execFileSync('taskkill', ['/pid', String(child.pid), '/t', '/f'], {
+        windowsHide: true,
+        stdio: 'ignore'
+      })
     }
   } catch {
     /* already gone */
@@ -104,11 +109,11 @@ async function main() {
   const logStream = require('node:fs').createWriteStream(logFile)
   console.log(`[packaged-agent-smoke] booting ${EXE}`)
   console.log(`[packaged-agent-smoke] isolated profile: ${profileDir}`)
-  child = spawn(
-    EXE,
-    [`--user-data-dir=${profileDir}`, `--remote-debugging-port=${CDP_PORT}`],
-    { env: { ...process.env, OMI_AUTOMATION: '0' }, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }
-  )
+  child = spawn(EXE, [`--user-data-dir=${profileDir}`, `--remote-debugging-port=${CDP_PORT}`], {
+    env: { ...process.env, OMI_AUTOMATION: '0' },
+    stdio: ['ignore', 'pipe', 'pipe'],
+    windowsHide: true
+  })
   child.stdout.pipe(logStream)
   child.stderr.pipe(logStream)
 
@@ -138,7 +143,12 @@ async function main() {
     const taskId = 'pkg-smoke-' + Date.now()
     try {
       const r = await window.omi.codingAgentRun({ taskId, prompt, agentId: 'acp' })
-      return { ok: r.ok, error: r.error, adapterId: r.adapterId, text: (r.text || '').slice(0, 200) }
+      return {
+        ok: r.ok,
+        error: r.error,
+        adapterId: r.adapterId,
+        text: (r.text || '').slice(0, 200)
+      }
     } catch (e) {
       return { threw: String(e) }
     }

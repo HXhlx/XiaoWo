@@ -6,7 +6,7 @@ struct MainChatAutoSendRequest {
 }
 
 /// One-shot "open the main chat" request raised by surfaces outside the main
-/// window (the floating bar's "Continue in Omi" affordances). Revealing the
+/// window (the floating bar's "Continue in 小蜗" affordances). Revealing the
 /// window alone is not enough: the main window may be resting on any tab, so
 /// the conversation the user asked to continue would be nowhere in sight.
 ///
@@ -60,7 +60,7 @@ final class MainChatNavigationRequestStore {
   ) {
     requestGeneration &+= 1
     isPending = true
-    // Every request owns the draft slot: a plain "Continue in Omi" must never
+    // Every request owns the draft slot: a plain "Continue in 小蜗" must never
     // surface a suggestion left over from an earlier, unconsumed request.
     let trimmed = draft?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     pendingDraft = trimmed.isEmpty ? nil : draft

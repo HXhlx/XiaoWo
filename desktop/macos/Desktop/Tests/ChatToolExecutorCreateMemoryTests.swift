@@ -290,10 +290,10 @@ final class ChatToolExecutorCreateMemoryTests: XCTestCase {
     let result = await ChatToolExecutor.execute(
       ToolCall(
         name: "create_memory",
-        arguments: ["content": "David is currently testing proactivity in Omi"],
+        arguments: ["content": "David is currently testing proactivity in 小蜗"],
         thoughtSignature: nil),
       originatingSurfaceRef: .mainChat(chatId: "test"),
-      originatingUserText: "Please remember that I am currently testing proactivity in Omi",
+      originatingUserText: "Please remember that I am currently testing proactivity in 小蜗",
       expectedOwnerID: "create-memory-tool-owner",
       backendAPIClient: client)
 
@@ -301,7 +301,7 @@ final class ChatToolExecutorCreateMemoryTests: XCTestCase {
     XCTAssertEqual(CreateMemoryRequestCapture.count(), 1)
     let body = try XCTUnwrap(CreateMemoryRequestCapture.requestBody())
     let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
-    XCTAssertEqual(payload["content"] as? String, "David is currently testing proactivity in Omi")
+    XCTAssertEqual(payload["content"] as? String, "David is currently testing proactivity in 小蜗")
     XCTAssertTrue(result.contains(#""memory_id":"memory-1""#), result)
   }
 

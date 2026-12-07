@@ -1,5 +1,5 @@
 // Shared rasterization helpers for the Windows icon generators
-// (gen-tray-icons.mjs and gen-app-icon.mjs). Both draw the Omi 8-dot ring at
+// (gen-tray-icons.mjs and gen-app-icon.mjs). Both draw the 小蜗 8-dot ring at
 // each native size on a supersampled coverage grid, then pack the frames into a
 // multi-size .ico. Only the compositing/downsampling and per-size geometry
 // differ between the two generators; the primitives below are identical, so

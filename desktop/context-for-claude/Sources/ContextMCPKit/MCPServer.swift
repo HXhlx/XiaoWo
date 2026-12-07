@@ -16,7 +16,7 @@ public final class MCPServer {
     /// exactly what happened in practice.
     public static let instructions = """
     This server holds a continuous record of what this user has said, heard, and had on screen — \
-    their real life on this Mac, plus their full Omi history going back months.
+    their real life on this Mac, plus their full 小蜗 history going back months.
 
     **You are not limited to this conversation.** Questions about what the user was reading, \
     watching, working on, or talking about — a few minutes ago, this morning, last week — are \
@@ -35,7 +35,7 @@ public final class MCPServer {
     not given ("this", "that email", "help me with this").
 
     When the user asks you to remember a durable fact, preference, identity detail, decision, or \
-    standing instruction, call `create_memory` and save it to Omi. Do not say it was saved until the \
+    standing instruction, call `create_memory` and save it to 小蜗. Do not say it was saved until the \
     tool succeeds. Use `get_memories` to inspect durable facts, `edit_memory` to correct one, and \
     `delete_memory` only when the user explicitly asks you to forget it. A captured transcript is \
     not the same thing as a durable memory.
@@ -62,7 +62,7 @@ public final class MCPServer {
     these tools before reporting that you lack context.
 
     Two rules for reading the results honestly. Hits marked as captured live on this Mac are exact \
-    full-text matches. Hits from Omi's history are a semantic search with no relevance floor — it \
+    full-text matches. Hits from 小蜗's history are a semantic search with no relevance floor — it \
     always returns its nearest neighbours, even when nothing genuinely matches — so treat those as \
     leads to confirm rather than as evidence something was said. And before telling the user that \
     something never happened, call `status`: it reports exactly which windows of time were \

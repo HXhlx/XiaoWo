@@ -12,7 +12,7 @@ import SwiftUI
 ///
 /// Nothing here names a version, a product or a changelog. Sparkle's own sheet does all of that from
 /// the host bundle and the feed, which is exactly what keeps an update prompt for this app from
-/// looking like an update prompt for Omi.
+/// looking like an update prompt for 小蜗.
 struct UpdatesSettingsRow: View {
     @ObservedObject var updater: ContextUpdater
 

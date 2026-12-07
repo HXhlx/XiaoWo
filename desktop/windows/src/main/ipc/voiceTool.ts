@@ -1,5 +1,5 @@
 // IPC surface for the realtime-hub TOOL LOOP (INV-AGENT). The default hub-native
-// voice path can now ACT, not just talk: a spoken request dispatches Omi tools
+// voice path can now ACT, not just talk: a spoken request dispatches 小蜗 tools
 // through the SAME in-process host executor registry the typed chat path uses
 // (`executeHostTool`), mirroring macOS' `hubDidRequestTool` in-process dispatch —
 // NOT a second executor path and NOT the pi socket relay.

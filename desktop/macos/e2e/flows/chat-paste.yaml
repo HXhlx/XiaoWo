@@ -30,7 +30,7 @@ steps:
       name: chat_composer_snapshot
     expect:
       ok: true
-      result.detail.placeholder: "Ask Omi"
+      result.detail.placeholder: "Ask 小蜗"
       result.detail.mode: "answer"
       result.detail.mainStagedAttachments:
         min: 1

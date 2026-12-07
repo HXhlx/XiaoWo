@@ -1,7 +1,7 @@
 version: 1
 name: subagent-row-benchmark
 tier: 3
-description: Cursor-free timing for selecting subagent rows and returning to main Ask Omi.
+description: Cursor-free timing for selecting subagent rows and returning to main Ask 小蜗.
 app: non-prod
 covers:
   - desktop/macos/Desktop/Sources/FloatingControlBar/AgentPill.swift

@@ -10,7 +10,7 @@ import { OVERLAY_ACCELERATOR } from './overlay/shortcut'
 import type { MeetingMode, MeetingSettings } from '../shared/types'
 
 export type AppSettings = {
-  /** Whether the one-time "Omi keeps running in the tray" notice has been shown. */
+  /** Whether the one-time "小蜗 keeps running in the tray" notice has been shown. */
   closeToTrayNoticeShown: boolean
   /** Whether the one-time "a global shortcut couldn't be registered" notice has
    *  been shown. Set only after the notice actually fires on a real conflict, so

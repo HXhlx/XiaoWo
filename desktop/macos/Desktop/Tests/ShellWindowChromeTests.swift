@@ -138,7 +138,7 @@ final class ShellWindowChromeTests: XCTestCase {
 
   /// **The app-switcher guard.** The shell used to be a `.floating` panel with `hidesOnDeactivate`, so
   /// switching to any other app ordered it out — and a window that is not on screen is in no switcher's
-  /// list, which left ⌥-Tab and ⌘-Tab window cycling with no Omi window to offer at all. These two
+  /// list, which left ⌥-Tab and ⌘-Tab window cycling with no 小蜗 window to offer at all. These two
   /// properties are the whole difference between an application window and an overlay, so they are
   /// asserted directly rather than through the presentation that happens to be applied.
   func testASummonedShellStaysOnScreenAtNormalLevelSoWindowSwitchersCanOfferIt() {

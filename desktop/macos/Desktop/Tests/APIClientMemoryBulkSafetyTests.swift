@@ -234,8 +234,8 @@ final class APIClientMemoryBulkSafetyTests: XCTestCase {
     let item = ImportEvidenceBatchItem(
       externalId: "gmail:m1",
       title: "Omi",
-      snippet: "The user works on Omi.",
-      content: "The user works on Omi.",
+      snippet: "The user works on 小蜗.",
+      content: "The user works on 小蜗.",
       metadata: ["import_kind": "email"]
     )
     let batch = ImportEvidenceBatch(sourceType: "gmail", items: [item])

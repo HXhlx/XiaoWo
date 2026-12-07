@@ -128,13 +128,13 @@ async function main() {
     )
     await sleep(600 * SLOWMO) // let it fully settle
 
-    // 2) LIST -> CONVERSATION (click the Omi Chat row).
+    // 2) LIST -> CONVERSATION (click the 小蜗 Chat row).
     await captureStrip(
       app,
       page,
       'list-to-convo',
       async () => {
-        await page.locator('.bar-content-active button', { hasText: 'Omi Chat' }).first().click()
+        await page.locator('.bar-content-active button', { hasText: '小蜗 Chat' }).first().click()
       },
       frames,
       step

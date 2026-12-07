@@ -22,11 +22,11 @@ final class CandidateOutboxValidationPoisonTests: XCTestCase {
     // Real values observed wedged in a field outbox: titles, not ids.
     XCTAssertNil(
       ScreenCandidateAdapter.canonicalTaskReference(
-        "Fix Omi Windows app time context issue for Schlemosel"))
+        "Fix 小蜗 Windows app time context issue for Schlemosel"))
     XCTAssertNil(
       ScreenCandidateAdapter.canonicalTaskReference(
-        "Help Aida implement Apple login option on Omi Windows app"))
-    XCTAssertNil(ScreenCandidateAdapter.canonicalTaskReference("Review Omi PR #11580"))
+        "Help Aida implement Apple login option on 小蜗 Windows app"))
+    XCTAssertNil(ScreenCandidateAdapter.canonicalTaskReference("Review 小蜗 PR #11580"))
   }
 
   func testCanonicalTaskReferenceAcceptsStableIds() {
@@ -63,7 +63,7 @@ final class CandidateOutboxValidationPoisonTests: XCTestCase {
     refinesTask: String? = nil
   ) -> ExtractedTask {
     ExtractedTask(
-      title: "Fix Omi Windows app time context issue for Schlemosel",
+      title: "Fix 小蜗 Windows app time context issue for Schlemosel",
       description: nil,
       priority: .high,
       sourceApp: "Telegram",
@@ -94,7 +94,7 @@ final class CandidateOutboxValidationPoisonTests: XCTestCase {
       task: makeTask(
         captureKind: "already_done",
         alreadyDone: true,
-        refinesTask: "Fix Omi Windows app time context issue for Schlemosel"),
+        refinesTask: "Fix 小蜗 Windows app time context issue for Schlemosel"),
       dueAt: nil,
       localEvidenceID: "screen-2391",
       deviceID: "macos_device"
@@ -110,7 +110,7 @@ final class CandidateOutboxValidationPoisonTests: XCTestCase {
     let decision = ScreenCandidateAdapter.adapt(
       task: makeTask(
         captureKind: "direct_request",
-        duplicateOf: "Help Aida implement Apple login option on Omi Windows app"),
+        duplicateOf: "Help Aida implement Apple login option on 小蜗 Windows app"),
       dueAt: nil,
       localEvidenceID: "screen-2389",
       deviceID: "macos_device"
@@ -195,7 +195,7 @@ final class CanonicalOutboxRejectionStorageTests: XCTestCase {
     let record = try await StagedTaskStorage.shared.insertLocalStagedTask(
       StagedTaskRecord(
         backendSynced: false,
-        description: "Fix Omi Windows app time context issue for Schlemosel",
+        description: "Fix 小蜗 Windows app time context issue for Schlemosel",
         source: "candidate_outbox",
         createdAt: Date(),
         updatedAt: Date()))

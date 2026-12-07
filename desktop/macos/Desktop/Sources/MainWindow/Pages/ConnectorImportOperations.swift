@@ -82,7 +82,7 @@ enum ConnectorImportOperations {
         failureClass: .rateLimit)
     case .network:
       return .failure(
-        message: "Omi couldn't reach the memory service. Check your connection, then try again.",
+        message: "小蜗 couldn't reach the memory service. Check your connection, then try again.",
         failureClass: .network)
     case .timeout:
       return .failure(
@@ -90,11 +90,11 @@ enum ConnectorImportOperations {
         failureClass: .timeout)
     case .server:
       return .failure(
-        message: "Omi's memory service is temporarily unavailable. Try again shortly.",
+        message: "小蜗's memory service is temporarily unavailable. Try again shortly.",
         failureClass: .server)
     case .invalidResponse:
       return .failure(
-        message: "Omi couldn't read the extracted memories. Try the import again.",
+        message: "小蜗 couldn't read the extracted memories. Try the import again.",
         failureClass: .invalidResponse)
     case .requestRejected:
       return .failure(
@@ -102,7 +102,7 @@ enum ConnectorImportOperations {
         failureClass: .invalidResponse)
     case .saveFailed:
       return .failure(
-        message: "Memories were extracted, but Omi couldn't save them. Check your connection, then try again.",
+        message: "Memories were extracted, but 小蜗 couldn't save them. Check your connection, then try again.",
         failureClass: .unknown)
     case .fixtureUnavailable:
       return .failure(
@@ -161,7 +161,7 @@ enum ConnectorImportOperations {
   private static func calendarDisconnectSuccess() -> Outcome {
     .success(
       SyncResult(sourceCount: nil, memoryCount: nil, newItems: nil),
-      message: "Google Calendar disconnected. Imported memories remain in Omi."
+      message: "Google Calendar disconnected. Imported memories remain in 小蜗."
     )
   }
 
@@ -498,9 +498,9 @@ enum ConnectorImportOperations {
       return "Indexing couldn't complete. Try again."
     }
     guard !outcome.deniedUserFolders.isEmpty else {
-      return "Omi couldn't access your folders. Click Allow on the macOS permission dialogs, then reindex."
+      return "小蜗 couldn't access your folders. Click Allow on the macOS permission dialogs, then reindex."
     }
-    return "Omi couldn't access your folders (\(folderList(outcome.deniedUserFolders))). "
+    return "小蜗 couldn't access your folders (\(folderList(outcome.deniedUserFolders))). "
       + "Click Allow on the macOS permission dialogs, then reindex."
   }
 

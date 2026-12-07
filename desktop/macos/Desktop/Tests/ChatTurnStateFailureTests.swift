@@ -114,7 +114,7 @@ final class ChatTurnStateFailureTests: XCTestCase {
     provider.projectJournalTurns([
       try Self.failedJournalTurn(
         id: "a-reason", seq: 1, surface: surface,
-        content: "Omi's AI service declined this request."),
+        content: "小蜗's AI service declined this request."),
       try Self.failedJournalTurn(id: "a-empty", seq: 2, surface: surface, content: ""),
     ])
 

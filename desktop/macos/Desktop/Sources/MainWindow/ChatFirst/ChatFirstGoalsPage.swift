@@ -138,9 +138,9 @@ struct ChatFirstGoalsPage: View {
     GlassEmptyState(
       systemImage: "target",
       title: "No Active Goals",
-      message: "Tell Omi what you're working toward and it'll help turn it into a goal."
+      message: "Tell 小蜗 what you're working toward and it'll help turn it into a goal."
     ) {
-      Button("Talk to Omi About a Goal") {
+      Button("Talk to 小蜗 About a Goal") {
         navigation.discuss(.goals, using: chatProvider)
       }
       .buttonStyle(OmiButtonStyle(.primary, size: .compact))

@@ -6,7 +6,7 @@ import XCTest
 ///
 /// The panel itself — whether the responder chain accepts it, whether it opens, whether the bytes
 /// reach it — is not reachable from a unit test and is not reachable from a screenshot either:
-/// `capture_main_window_png` uses `cacheDisplay`, which draws Omi's own content view and nothing
+/// `capture_main_window_png` uses `cacheDisplay`, which draws 小蜗's own content view and nothing
 /// else, and Quick Look's panel is a system window. That half is verified by the
 /// `screen_frame_quick_look_probe` automation action instead, which reads the live panel back.
 /// What is left here is the part that decides whether the panel gets a *usable* file: the title it

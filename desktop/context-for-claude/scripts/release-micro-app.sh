@@ -16,7 +16,7 @@
 #
 # It deliberately does not know how to sign the app or notarize it. The configured package script
 # remains the authority for those operations, so a future micro-app can reuse this flow without
-# copying Omi's large desktop release workflow.
+# copying 小蜗's large desktop release workflow.
 #
 # Usage (normally through the product wrapper, e.g. release-context.sh):
 #   release-micro-app.sh --tag <prefix><version> --dry-run     # validate config, touch nothing

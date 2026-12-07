@@ -1693,7 +1693,7 @@ enum LocalSummaryEvalCorpus {
       ),
       Turn(
         "SPEAKER_02",
-        "Dana wants Command-Option-O for Omi. Option chords are awkward on some laptops. Lee remaps Caps Lock and thinks everyone will. They will not."
+        "Dana wants Command-Option-O for 小蜗. Option chords are awkward on some laptops. Lee remaps Caps Lock and thinks everyone will. They will not."
       ),
       Turn(
         "SPEAKER_01",

@@ -1,7 +1,7 @@
 import CryptoKit
 import Foundation
 
-/// Who this Mac is, as the Omi backend understands the question.
+/// Who this Mac is, as the 小蜗 backend understands the question.
 ///
 /// One value, two spellings, and the backend derives the second from the first — which is the whole
 /// reason this is a type rather than a helper next to each caller. Its contract is stated in
@@ -18,14 +18,14 @@ import Foundation
 /// `re.fullmatch(r'[0-9a-f]{8}', hash_norm)` and returns `None` — silently, with no error and no log
 /// — for anything else. This app used to send a 32-character hash, which meant every request it ever
 /// made resolved to an unknown device: no capture provenance, no per-device rate limiting, and
-/// nothing the shipping Omi app would ever label "This Mac", because the id it compares against was
+/// nothing the shipping 小蜗 app would ever label "This Mac", because the id it compares against was
 /// never built. Nothing failed loudly; the device context was simply always nil.
 ///
 /// **The install id, not the hardware UUID.** The header used to be rooted in `IOPlatformUUID` on
 /// the reasoning that hardware identity is the most durable thing available. It is — and it is the
 /// wrong root anyway, for two reasons. The contract asks for a *per-install* id, and the shipping
 /// macOS client honours that (`ClientDeviceService.deviceIdHash`), so a hardware-rooted hash would
-/// name this Mac differently from the way the rest of Omi names it. And the raw `IOPlatformUUID` is
+/// name this Mac differently from the way the rest of 小蜗 names it. And the raw `IOPlatformUUID` is
 /// a global hardware serial; the less of it that leaves the machine in any form, the better.
 ///
 /// The id lives in `UserDefaults` rather than the Keychain because it identifies a *capture source*,

@@ -34,7 +34,7 @@ enum MemoryExportExecutor {
       }
       NSWorkspace.shared.open(directoryURL)
       return Outcome(
-        taskTitle: "Opened Omi in ChatGPT. Add Omi and authorize it there, then return to Omi.",
+        taskTitle: "Opened 小蜗 in ChatGPT. Add 小蜗 and authorize it there, then return to 小蜗.",
         mode: .assisted)
     }
 
@@ -157,7 +157,7 @@ enum MemoryExportExecutor {
 
     let args: [String: Any] = [
       "provider": "claude",
-      "name": "Omi Memory",
+      "name": "小蜗 Memory",
       "server_url": setup.serverURL,
       "oauth_client_id": MemoryExportDestination.claude.cloudOAuthClientID ?? "",
       "submit": true,
@@ -166,7 +166,7 @@ enum MemoryExportExecutor {
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(
       """
-      Name: Omi Memory
+      Name: 小蜗 Memory
       Remote MCP server URL: \(setup.serverURL)
       OAuth Client ID: \(MemoryExportDestination.claude.cloudOAuthClientID ?? "")
       OAuth Client Secret: leave blank
@@ -193,7 +193,7 @@ enum MemoryExportExecutor {
         }
         return Outcome(
           taskTitle:
-            "Claude connector form submitted. If Claude shows a final consent prompt, approve Omi Memory.",
+            "Claude connector form submitted. If Claude shows a final consent prompt, approve 小蜗 Memory.",
           mode: .completed)
       }
       if cloudFormFillRequiresAccessibilityApproval(lastResult) {
@@ -273,9 +273,9 @@ enum MemoryExportExecutor {
 
   private static var cloudSetupNativeAutomationBlockedMessage: String {
     """
-    Omi opened Claude in your default browser, but Claude still needs one manual step.
+    小蜗 opened Claude in your default browser, but Claude still needs one manual step.
 
-    Finish the connector setup in the Claude window that is already open. If the connector form is filled, click Add. If Claude asks for permission, approve Omi Memory.
+    Finish the connector setup in the Claude window that is already open. If the connector form is filled, click Add. If Claude asks for permission, approve 小蜗 Memory.
 
     If nothing is waiting in Claude, click "Do it for me" again or use the manual installation steps below.
     """
@@ -283,17 +283,17 @@ enum MemoryExportExecutor {
 
   private static var cloudSetupAccessibilityPermissionMessage: String {
     """
-    Omi needs Accessibility permission to finish Claude setup automatically.
+    小蜗 needs Accessibility permission to finish Claude setup automatically.
 
-    Approve Accessibility for this Omi app in System Settings, then click "Do it for me" again. If you do not want to grant it, use the manual installation steps below.
+    Approve Accessibility for this 小蜗 app in System Settings, then click "Do it for me" again. If you do not want to grant it, use the manual installation steps below.
     """
   }
 
   private static var cloudSetupScreenRecordingPermissionMessage: String {
     """
-    Omi needs Screen Recording permission to finish Claude setup automatically.
+    小蜗 needs Screen Recording permission to finish Claude setup automatically.
 
-    I added the Claude connector, but Claude hides the final Connect button from Accessibility in this browser. Approve Screen Recording for this Omi app in System Settings, then click "Do it for me" again.
+    I added the Claude connector, but Claude hides the final Connect button from Accessibility in this browser. Approve Screen Recording for this 小蜗 app in System Settings, then click "Do it for me" again.
     """
   }
 
@@ -363,7 +363,7 @@ enum MemoryExportExecutor {
     NSPasteboard.general.setString(key, forType: .string)
 
     _ = await TasksStore.shared.createTask(
-      description: "Finish connecting \(destination.title) to Omi (page opened, key copied)",
+      description: "Finish connecting \(destination.title) to 小蜗 (page opened, key copied)",
       dueAt: Date(), priority: "medium", tags: ["mcp-setup"])
     return Outcome(
       taskTitle: "Opened \(destination.title) and copied your key — finish with the steps below.",
@@ -402,9 +402,9 @@ enum ClaudeCodeSessions {
       return "Sessions stopped — run claude --continue in your terminal to pick up where you left off."
     }
     if sessionCount == 0 {
-      return "You're all set — Omi Memory loads automatically in your next Claude Code session."
+      return "You're all set — 小蜗 Memory loads automatically in your next Claude Code session."
     }
-    return "Restart Claude Code to load Omi Memory."
+    return "Restart Claude Code to load 小蜗 Memory."
   }
 
   /// Current user's running Claude Code CLI processes.

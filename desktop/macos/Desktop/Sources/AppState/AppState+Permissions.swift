@@ -111,7 +111,7 @@ final class AppKitSheetAlertPresenter: DesktopAlertPresenting {
     }
     let pending = pendingAlerts[0]
     guard let window = shellWindowProvider() else {
-      // Only summon the shell when Omi already holds the foreground. Warnings
+      // Only summon the shell when 小蜗 already holds the foreground. Warnings
       // still reach here from work the owner never started:
       // `MicrophoneCaptureAuthorizationPolicy.action(for:userInitiated:)`
       // abandons an automatic start before the pre-capture permission alert,
@@ -148,7 +148,7 @@ final class AppKitSheetAlertPresenter: DesktopAlertPresenting {
         // A completion can change the foreground application (for example the
         // microphone-permission alert opens System Settings once dismissed).
         // The completion must request the pause explicitly: NSWorkspace.open
-        // can return before macOS deactivates Omi, so a synchronous
+        // can return before macOS deactivates 小蜗, so a synchronous
         // shellWindowProvider() check would still drain the next alert.
         // didBecomeActive resumes the queue when the user comes back.
         guard let self else { return }
@@ -164,9 +164,9 @@ final class AppKitSheetAlertPresenter: DesktopAlertPresenting {
   /// shell is usually ordered in behind whatever the user is working in, so
   /// attaching a sheet to it would leave the warning invisible behind the
   /// foreground application. Requiring the app to be active means an inactive
-  /// Omi has no presentable window: the alert then waits for the owner to come
+  /// 小蜗 has no presentable window: the alert then waits for the owner to come
   /// back rather than pulling the app over their work, and the reveal path
-  /// (`openMainAppWindow` / `ShellSummon.summon`) runs only for an active Omi
+  /// (`openMainAppWindow` / `ShellSummon.summon`) runs only for an active 小蜗
   /// whose shell is hidden or minimized.
   static func presentableShellWindow(_ window: NSWindow?, isActive: Bool) -> NSWindow? {
     guard isActive, let window, window.isVisible, !window.isMiniaturized else { return nil }
@@ -190,7 +190,7 @@ struct AccessibilityProbeTargets: Sendable, Equatable {
   /// Processes worth asking, frontmost first — never this process.
   ///
   /// Self is excluded because a process can always read its own accessibility tree without the
-  /// permission. Probing the frontmost app therefore answered "AX works" whenever Omi itself was
+  /// permission. Probing the frontmost app therefore answered "AX works" whenever 小蜗 itself was
   /// frontmost, which is exactly when someone is looking at the Permissions page.
   var candidates: [AccessibilityProbeCandidate]
   var frontmostName: String
@@ -529,7 +529,7 @@ extension AppState {
   }
 
   /// Screen recording was granted while this process was running, so capture
-  /// stays dead until the app relaunches. Drives the "Reopen Omi" offer.
+  /// stays dead until the app relaunches. Drives the "Reopen 小蜗" offer.
   var screenRecordingNeedsRelaunch: Bool {
     ScreenRecordingPermissionPolicy.needsRelaunchToApply(
       grantedNow: hasScreenRecordingPermission,

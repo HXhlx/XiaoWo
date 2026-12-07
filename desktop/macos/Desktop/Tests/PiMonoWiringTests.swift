@@ -245,7 +245,7 @@ final class PiMonoWiringTests: XCTestCase {
   func testAIProviderPiMonoHasCorrectValues() {
     let p = AIProvider.piMono
     XCTAssertEqual(p.id, "piMono")
-    XCTAssertEqual(p.displayName, "Omi AI")
+    XCTAssertEqual(p.displayName, "小蜗 AI")
     XCTAssertEqual(p.bridgeModeRawValue, "piMono")
     XCTAssertNil(p.attributionURL)
     XCTAssertEqual(p.sfSymbol, "")

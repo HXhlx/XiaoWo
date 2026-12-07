@@ -3,7 +3,7 @@ import XCTest
 @testable import Omi_Computer
 
 /// A proactive notification is addressed to one person. Sharing a screen broadcasts every
-/// surface Omi draws to the whole call, so a private nudge reaches an audience it was never
+/// surface 小蜗 draws to the whole call, so a private nudge reaches an audience it was never
 /// written for — and once seen, that cannot be taken back.
 ///
 /// Being on a call is a different matter. Nobody can see the screen, and the moment is often

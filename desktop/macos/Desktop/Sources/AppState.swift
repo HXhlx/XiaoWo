@@ -288,11 +288,11 @@ struct FinishedRecordingEnvelope: Equatable, Sendable {
 @MainActor
 protocol DesktopAlertPresenting: AnyObject {
   func present(title: String, message: String, completion: (@MainActor () -> Void)?)
-  /// Stop draining the alert queue until Omi is the active app again.
+  /// Stop draining the alert queue until 小蜗 is the active app again.
   ///
   /// Completions that hand the foreground to another app (System Settings)
   /// must call this *before* that hand-off. `NSWorkspace.open` can return
-  /// while Omi is still active, so inferring a pause from the current shell
+  /// while 小蜗 is still active, so inferring a pause from the current shell
   /// window would drain the next alert and hide it behind Settings.
   func pauseQueueUntilAppActive()
 }
@@ -1072,7 +1072,7 @@ extension Notification.Name {
   /// Automation bridge → onboarding screen-demo step: open the three-doors page (same code path as
   /// the step's "Open the doors" button), so agents can exercise the demo without the cursor.
   static let onboardingOpenDoorsRequested = Notification.Name("onboardingOpenDoorsRequested")
-  /// The three-doors page finished and handed the user back to Omi via the app URL scheme.
+  /// The three-doors page finished and handed the user back to 小蜗 via the app URL scheme.
   static let onboardingDoorsCompleted = Notification.Name("onboardingDoorsCompleted")
   /// Posted when the system wakes from sleep
   static let systemDidWake = Notification.Name("systemDidWake")
@@ -1114,7 +1114,7 @@ extension Notification.Name {
   static let navigateToDeviceSettings = Notification.Name("navigateToDeviceSettings")
   /// Posted to navigate to Task Assistant settings (Developer Settings)
   static let navigateToTaskSettings = Notification.Name("navigateToTaskSettings")
-  /// Posted to navigate to Ask Omi Floating Bar settings
+  /// Posted to navigate to Ask 小蜗 Floating Bar settings
   static let navigateToFloatingBarSettings = Notification.Name("navigateToFloatingBarSettings")
   /// Posted to navigate to AI Chat settings
   static let navigateToAIChatSettings = Notification.Name("navigateToAIChatSettings")

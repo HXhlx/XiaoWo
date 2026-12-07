@@ -1,4 +1,4 @@
-// The coding agents Omi can delegate to — Claude Code (built in) plus the
+// The coding agents 小蜗 can delegate to — Claude Code (built in) plus the
 // external CLIs the user configures in Settings. Shared by the Settings → Agents
 // tab and the bar's list view so the fetch + refresh-on-command-change logic
 // lives in one place (was duplicated verbatim). Fetches on mount and whenever the

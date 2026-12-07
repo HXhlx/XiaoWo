@@ -447,7 +447,7 @@ struct SpineEmptyCopy: Equatable, Sendable {
         headline: headline, detail: "Some of your history isn’t loaded yet.")
     }
     guard request.term.isEmpty else {
-      return SpineEmptyCopy(headline: headline, detail: "Press ⌘⏎ to ask Omi instead.")
+      return SpineEmptyCopy(headline: headline, detail: "Press ⌘⏎ to ask 小蜗 instead.")
     }
     return SpineEmptyCopy(headline: headline, detail: emptyKindDetail(kind))
   }
@@ -455,9 +455,9 @@ struct SpineEmptyCopy: Equatable, Sendable {
   private static func emptyKindDetail(_ kind: SpineKind) -> String {
     switch kind {
     case .everything: return "Conversations, memories, tasks and screen moments appear here as they happen."
-    case .conversations: return "Conversations appear here once Omi has heard one."
-    case .memories: return "Memories appear here as Omi learns about you from your conversations and screen."
-    case .tasks: return "Tasks you add, or that Omi finds in your conversations, appear here."
+    case .conversations: return "Conversations appear here once 小蜗 has heard one."
+    case .memories: return "Memories appear here as 小蜗 learns about you from your conversations and screen."
+    case .tasks: return "Tasks you add, or that 小蜗 finds in your conversations, appear here."
     case .screen: return "Screen moments appear here while screen capture is on."
     }
   }

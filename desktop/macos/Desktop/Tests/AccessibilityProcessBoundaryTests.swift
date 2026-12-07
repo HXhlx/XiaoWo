@@ -3,8 +3,8 @@ import XCTest
 
 @testable import Omi_Computer
 
-/// Regression for a crash observed the moment Accessibility started working: with the Omi window
-/// frontmost, the capture tick walked Omi's *own* accessibility tree, evaluated a `@MainActor`
+/// Regression for a crash observed the moment Accessibility started working: with the 小蜗 window
+/// frontmost, the capture tick walked 小蜗's *own* accessibility tree, evaluated a `@MainActor`
 /// SwiftUI binding on a cooperative thread, and the process took a `SIGTRAP` from
 /// `_swift_task_checkIsolatedSwift`. Same-process accessibility is not IPC — it runs our own view
 /// code on whichever thread asked.

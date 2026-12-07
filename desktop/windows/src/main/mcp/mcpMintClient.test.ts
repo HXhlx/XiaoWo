@@ -19,28 +19,28 @@ describe('mintMcpKey', () => {
       async (
         _url: string,
         _init: { method: string; headers: Record<string, string>; body: string }
-      ) => jsonResponse({ id: 'k1', name: 'Omi Desktop', key: 'mcp_secret' })
+      ) => jsonResponse({ id: 'k1', name: '小蜗 Desktop', key: 'mcp_secret' })
     )
-    const r = await mintMcpKey(API, TOKEN, 'Omi Desktop', fetchImpl as unknown as typeof fetch)
-    expect(r).toEqual({ id: 'k1', name: 'Omi Desktop', key: 'mcp_secret' })
+    const r = await mintMcpKey(API, TOKEN, '小蜗 Desktop', fetchImpl as unknown as typeof fetch)
+    expect(r).toEqual({ id: 'k1', name: '小蜗 Desktop', key: 'mcp_secret' })
     const [url, init] = fetchImpl.mock.calls[0]
     expect(url).toBe('https://api.omi.me/v1/mcp/keys')
     expect(init.method).toBe('POST')
     expect(init.headers.Authorization).toBe(`Bearer ${TOKEN}`)
-    expect(JSON.parse(init.body)).toEqual({ name: 'Omi Desktop' })
+    expect(JSON.parse(init.body)).toEqual({ name: '小蜗 Desktop' })
   })
 
   it('throws when the response omits a key', async () => {
     const fetchImpl = vi.fn(async () => jsonResponse({ id: 'k1', name: 'x' }))
     await expect(
-      mintMcpKey(API, TOKEN, 'Omi Desktop', fetchImpl as unknown as typeof fetch)
+      mintMcpKey(API, TOKEN, '小蜗 Desktop', fetchImpl as unknown as typeof fetch)
     ).rejects.toThrow('no key')
   })
 
   it('surfaces a non-2xx status as an error', async () => {
     const fetchImpl = vi.fn(async () => jsonResponse({ detail: 'nope' }, 402))
     await expect(
-      mintMcpKey(API, TOKEN, 'Omi Desktop', fetchImpl as unknown as typeof fetch)
+      mintMcpKey(API, TOKEN, '小蜗 Desktop', fetchImpl as unknown as typeof fetch)
     ).rejects.toThrow('402')
   })
 })

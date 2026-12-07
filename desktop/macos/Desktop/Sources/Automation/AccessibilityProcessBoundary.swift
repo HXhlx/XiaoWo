@@ -13,12 +13,12 @@ import Foundation
 ///
 ///     _swift_task_checkIsolatedSwift → dispatch_assert_queue_fail → SIGTRAP
 ///
-/// Observed exactly that way: with Accessibility granted and the Omi window frontmost, the
-/// capture tick walked Omi's own accessibility tree looking for a document URL, evaluated
+/// Observed exactly that way: with Accessibility granted and the 小蜗 window frontmost, the
+/// capture tick walked 小蜗's own accessibility tree looking for a document URL, evaluated
 /// `ChatFirstShell.legacySelectionBinding` on a cooperative thread, and the process died. It
-/// needs no unusual state — only the permission working and the user looking at Omi.
+/// needs no unusual state — only the permission working and the user looking at 小蜗.
 ///
-/// Nothing of value is lost by declining: Omi's own window is not one of the user's work sources,
+/// Nothing of value is lost by declining: 小蜗's own window is not one of the user's work sources,
 /// and every caller here has a non-accessibility fallback that still names the window.
 enum AccessibilityProcessBoundary {
   /// Whether an accessibility read against `processID` crosses a process boundary, and is

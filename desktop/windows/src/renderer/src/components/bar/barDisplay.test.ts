@@ -141,7 +141,7 @@ describe('deriveOrbState', () => {
       state: 'speaking',
       amplitude: 'mic'
     })
-    // Omi speaking a reply also outranks the agents pose
+    // 小蜗 speaking a reply also outranks the agents pose
     expect(deriveOrbState({ ...base, agentsActive: true, status: 'speaking' }).state).toBe(
       'speaking'
     )
@@ -268,13 +268,13 @@ describe('pillLabel', () => {
     expect(pillLabel({ ...base, recording: true, status: 'speaking' })).toBe('Listening')
   })
 
-  it('keeps the resting "Omi" wordmark when idle', () => {
-    expect(pillLabel(base)).toBe('Omi')
+  it('keeps the resting "小蜗" wordmark when idle', () => {
+    expect(pillLabel(base)).toBe('小蜗')
   })
 
-  it('a delegated coding-agent run rests on "Omi" — the orb agents pose is the indicator', () => {
+  it('a delegated coding-agent run rests on "小蜗" — the orb agents pose is the indicator', () => {
     // Agent tasks ride status 'sending' for minutes; the pill must not pin "Thinking".
-    expect(pillLabel({ ...base, agentsActive: true, status: 'sending' })).toBe('Omi')
+    expect(pillLabel({ ...base, agentsActive: true, status: 'sending' })).toBe('小蜗')
   })
 })
 

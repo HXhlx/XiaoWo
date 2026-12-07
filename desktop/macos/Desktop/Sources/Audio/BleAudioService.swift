@@ -215,7 +215,7 @@ final class BleAudioService: ObservableObject {
       processor.processAudioData(data)
 
     case .omi, .openglass:
-      // Omi devices send packet-framed audio
+      // 小蜗 devices send packet-framed audio
       processor.processAudioData(data)
 
     default:

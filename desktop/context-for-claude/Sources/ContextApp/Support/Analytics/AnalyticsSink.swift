@@ -23,11 +23,11 @@ import Foundation
 actor AnalyticsSink {
 
     /// PostHog's *project* token. Public by design — it can only write events into this project, and
-    /// it ships in the Omi macOS app's binary already (`desktop/macos/Desktop/Sources/PostHogManager.swift`).
+    /// it ships in the 小蜗 macOS app's binary already (`desktop/macos/Desktop/Sources/PostHogManager.swift`).
     /// It is not a secret and must not be treated as one; it is also not a personal API key and can
     /// read nothing.
     ///
-    /// The same project as the Omi app on purpose: one place to query, and the existing dashboards
+    /// The same project as the 小蜗 app on purpose: one place to query, and the existing dashboards
     /// and the analytics runbook already point at it. Separation between the two products is by
     /// `cfc_` event prefix and the `app` property — see `AnalyticsPayload.superProperties`.
     static let projectToken = "phc_z3qUFhGUgYIOMYnfxVSrLmYISQvbgph8iREQv3sez3Y"

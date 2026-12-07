@@ -10,7 +10,7 @@ extension RealtimeHubSession {
 
   /// The OpenAI `session.update` output-audio block. cedar: the deep, calm
   /// male voice of the gpt-realtime family, Charon's counterpart, so a
-  /// provider failover does not change who Omi sounds like mid-conversation.
+  /// provider failover does not change who 小蜗 sounds like mid-conversation.
   static func openAIOutputAudioConfig() -> [String: Any] {
     [
       "format": ["type": "audio/pcm", "rate": 24000],

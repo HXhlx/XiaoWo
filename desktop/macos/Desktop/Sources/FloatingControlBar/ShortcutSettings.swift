@@ -6,7 +6,7 @@ import Cocoa
 class ShortcutSettings: ObservableObject {
   static let shared = ShortcutSettings()
 
-  /// Notification posted when the Ask Omi shortcut changes so hotkeys can be re-registered.
+  /// Notification posted when the Ask 小蜗 shortcut changes so hotkeys can be re-registered.
   nonisolated static let askOmiShortcutChanged = Notification.Name("ShortcutSettings.askOmiShortcutChanged")
 
   struct KeyboardShortcut: Codable, Hashable {
@@ -284,7 +284,7 @@ class ShortcutSettings: ObservableObject {
   )
   static let askOmiCommandJShortcut = KeyboardShortcut(keyCode: 38, keyDisplay: "J", modifiers: .command)
   /// The app's own always-on summon chord (`GlobalShortcutManager.registerSummonHotkey`), also
-  /// offered as an Ask-Omi binding. It is the only offered chord that takes nothing from anywhere
+  /// offered as an Ask-小蜗 binding. It is the only offered chord that takes nothing from anywhere
   /// else: ⌘O is File ▸ Open everywhere, and Option-based combos collide with push-to-talk.
   static let askOmiControlCommandOShortcut = KeyboardShortcut(
     keyCode: 31, keyDisplay: "O", modifiers: [.control, .command])
@@ -337,7 +337,7 @@ class ShortcutSettings: ObservableObject {
     }
   }
 
-  /// Keeps the registration owner from observing a half-applied Ask Omi selection.
+  /// Keeps the registration owner from observing a half-applied Ask 小蜗 selection.
   /// The individual published values still update for SwiftUI, but the hotkey owner
   /// receives one notification only after both persisted values are final.
   func updateAskOmiRegistration(enabled: Bool, shortcut: KeyboardShortcut) {
@@ -377,7 +377,7 @@ class ShortcutSettings: ObservableObject {
 
   /// Silent Type: dictation still types into the focused app, but the turn is
   /// never written to the chat transcript, so what you type by voice stays out
-  /// of Omi's chat context. Off by default — dictations are journaled as usual.
+  /// of 小蜗's chat context. Off by default — dictations are journaled as usual.
   @Published var silentTypeEnabled: Bool {
     didSet { UserDefaults.standard.set(silentTypeEnabled, forKey: .shortcutSilentTypeEnabled) }
   }
@@ -435,12 +435,12 @@ class ShortcutSettings: ObservableObject {
     didSet { UserDefaults.standard.set(pttInputDeviceUID, forKey: .shortcutPTTInputDeviceUID) }
   }
 
-  /// Selected AI model for Ask Omi.
+  /// Selected AI model for Ask 小蜗.
   @Published var selectedModel: String {
     didSet { UserDefaults.standard.set(selectedModel, forKey: "shortcut_selectedModel") }
   }
 
-  /// Available models for Ask Omi (driven by QoS tier).
+  /// Available models for Ask 小蜗 (driven by QoS tier).
   static var availableModels: [(id: String, label: String)] { ModelQoS.Claude.availableModels }
 
   /// Push-to-talk transcription mode.

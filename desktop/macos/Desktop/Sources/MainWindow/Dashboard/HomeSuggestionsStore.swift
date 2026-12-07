@@ -319,7 +319,7 @@ struct GeminiHomeSuggestionGenerator: HomeSuggestionGenerating {
     let responseText = try await client.sendRequest(
       prompt: prompt,
       systemPrompt:
-        "You write the suggested questions shown under the ask bar of omi, the user's personal AI assistant. The questions are ones the user would tap to ask about their own life and work.",
+        "You write the suggested questions shown under the ask bar of 小蜗, the user's personal AI assistant. The questions are ones the user would tap to ask about their own life and work.",
       responseSchema: responseSchema
     )
 

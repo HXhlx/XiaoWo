@@ -726,7 +726,7 @@ function assertAdapterAllowedForTopLevelLocalProviderSpawn(
 /**
  * Signed direct control resumes the target session's persisted boundary. This
  * keeps a user-selected Hermes/OpenClaw pill usable while the coordinator
- * bridge itself is using Omi cloud routing, and still prevents adapter changes
+ * bridge itself is using 小蜗 cloud routing, and still prevents adapter changes
  * on either local or managed sessions.
  */
 function assertAdapterAllowedForDirectSessionContinuation(
@@ -1281,7 +1281,7 @@ export async function handleAgentControlToolCall(
         const cwd = parsed.cwd ?? (inheritsParentExecutionProfile ? undefined : spawnProfile.workingDirectory);
         // An explicitly selected local provider is a new credential/model
         // boundary.  Its adapter owns model selection, so it must not inherit
-        // the managed Omi model profile from the realtime coordinator (for
+        // the managed 小蜗 model profile from the realtime coordinator (for
         // example `omi-sonnet`, which Hermes/OpenClaw cannot use with a Codex
         // ChatGPT account).  An explicitly supplied model remains intentional
         // user/provider input; ordinary parent-linked children still inherit.
@@ -1953,7 +1953,7 @@ function buildControlRunMcpServers(
 function assertCanonicalRunId(value: string, fieldName: string): void {
   if (!value.startsWith("run_")) {
     throw new Error(
-      `${fieldName} must be a canonical Omi run_id starting with "run_"; omit it for a top-level background agent`,
+      `${fieldName} must be a canonical 小蜗 run_id starting with "run_"; omit it for a top-level background agent`,
     );
   }
 }

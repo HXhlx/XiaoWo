@@ -86,7 +86,7 @@ export const ADAPTER_PROFILES: Record<ProductionAdapterId, AdapterProfile> = {
   // that actually spawns pi-mono lives in agentKernel/controlPlane.ts.
   'pi-mono': {
     adapterId: 'pi-mono',
-    displayName: 'Omi',
+    displayName: '小蜗',
     activationEnv: ADAPTER_ACTIVATION_ENV['pi-mono'],
     capabilities: adapterCapabilitiesFor('pi-mono'),
     createAdapter: ({ log }) => {

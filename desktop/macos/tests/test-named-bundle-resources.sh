@@ -33,4 +33,4 @@ for required_path in "${required_paths[@]}"; do
   fi
 done
 
-echo "PASS: named bundle contains every Omi identity and provider-logo asset"
+echo "PASS: named bundle contains every 小蜗 identity and provider-logo asset"

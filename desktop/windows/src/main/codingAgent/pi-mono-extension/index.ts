@@ -1,9 +1,9 @@
-// Omi Provider Extension for pi-mono (Windows port of
+// 小蜗 Provider Extension for pi-mono (Windows port of
 // desktop/macos/pi-mono-extension/index.ts).
 //
 // Responsibilities:
 //   1. Register "omi" as an LLM provider using the OpenAI-compatible
-//      completions API. All inference routes through the Omi backend for
+//      completions API. All inference routes through the 小蜗 backend for
 //      server-side cost tracking, model selection, and billing.
 //   2. Install a "tool_call" handler that denies a small set of clearly
 //      dangerous operations before pi runs its built-in tools, so tool
@@ -11,7 +11,7 @@
 //      machine on a single hallucinated command.
 //   3. Install a "tool_result" handler that appends every tool invocation to a
 //      per-user audit log (~/.omi/pi-mono-audit.log).
-//   4. Register Omi product/control tools that relay to the host over
+//   4. Register 小蜗 product/control tools that relay to the host over
 //      OMI_BRIDGE_PIPE (a Windows named pipe on win32).
 //
 // WINDOWS DENYLIST REWRITE (security-critical): pi's built-in `bash` tool runs
@@ -160,7 +160,7 @@ export const BASH_DENY_RULES: DenyRule[] = [
     // of the line, after a newline, or after a shell operator / subshell head.
     pattern: /(?:^|[\n;&|`(]|\$\()\s*(?:runas|gsudo|sudo|doas|pkexec)\b/i,
     reason:
-      'Privilege escalation (runas/gsudo/sudo) is blocked by the Omi pi-mono ' +
+      'Privilege escalation (runas/gsudo/sudo) is blocked by the 小蜗 pi-mono ' +
       'denylist. Perform the operation as your current user or ask the user to ' +
       'run the command manually with elevation.'
   },
@@ -527,7 +527,7 @@ export async function appendAudit(entry: AuditEntry): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// Omi tools — forwarded to the host over OMI_BRIDGE_PIPE (a Windows named pipe)
+// 小蜗 tools — forwarded to the host over OMI_BRIDGE_PIPE (a Windows named pipe)
 // ---------------------------------------------------------------------------
 
 let omiPipeConnection: Socket | null = null
@@ -565,7 +565,7 @@ function connectOmiPipe(pipePath: string, token: string): Promise<void> {
     const handshakeTimer = setTimeout(() => {
       if (!handshakeDone) {
         handshakeDone = true
-        reject(new Error('Omi bridge handshake timed out'))
+        reject(new Error('小蜗 bridge handshake timed out'))
         connection.destroy()
       }
     }, OMI_BRIDGE_HANDSHAKE_TIMEOUT_MS)
@@ -615,14 +615,14 @@ function connectOmiPipe(pipePath: string, token: string): Promise<void> {
       if (!handshakeDone) {
         handshakeDone = true
         clearTimeout(handshakeTimer)
-        reject(new Error('Omi bridge closed before handshake'))
+        reject(new Error('小蜗 bridge closed before handshake'))
       }
       if (omiPipeConnection === connection) {
         omiPipeConnection = null
         omiConnectedKey = null
         for (const [callId, pending] of omiPendingCalls) {
           if (pending.connection === connection) {
-            pending.resolve('Error: Omi bridge disconnected')
+            pending.resolve('Error: 小蜗 bridge disconnected')
             omiPendingCalls.delete(callId)
           }
         }
@@ -699,7 +699,7 @@ async function callSwiftTool(
   const correlation = await omiRelayCorrelation()
   if (correlation.disableSwiftBackedTools === true) {
     return Promise.resolve(
-      'Error: Swift-backed Omi tools are disabled for this control-created run'
+      'Error: Swift-backed 小蜗 tools are disabled for this control-created run'
     )
   }
   if (signal?.aborted) return Promise.resolve('Error: tool call aborted')
@@ -723,7 +723,7 @@ async function callSwiftTool(
     try {
       await ensureOmiConnection(target.pipePath, target.token)
     } catch (err) {
-      return `Error: could not connect to Omi bridge: ${
+      return `Error: could not connect to 小蜗 bridge: ${
         err instanceof Error ? err.message : String(err)
       }`
     }
@@ -731,7 +731,7 @@ async function callSwiftTool(
   }
 
   const connection: Socket | null = omiPipeConnection
-  if (!connection) return Promise.resolve('Error: not connected to Omi bridge')
+  if (!connection) return Promise.resolve('Error: not connected to 小蜗 bridge')
   return new Promise<string>((resolvePromise) => {
     const timer = setTimeout(() => {
       omiPendingCalls.delete(callId)
@@ -810,10 +810,10 @@ export const OMI_LONG_CONTROL_TOOL_TIMEOUT_MS = 10 * 60_000
 export { isSafeSkillName }
 
 // ---------------------------------------------------------------------------
-// Omi tool definitions — pi-mono defineTool() with TypeBox schemas
+// 小蜗 tool definitions — pi-mono defineTool() with TypeBox schemas
 // ---------------------------------------------------------------------------
 
-/** Factory: create a defineTool()-compliant Omi tool that forwards to the host. */
+/** Factory: create a defineTool()-compliant 小蜗 tool that forwards to the host. */
 function omiTool<T extends Parameters<typeof Type.Object>[0]>(spec: {
   name: string
   label: string
@@ -1061,7 +1061,7 @@ export default function omiProvider(pi: ExtensionAPI): void {
     models: [
       {
         id: 'omi-sonnet',
-        name: 'Omi Sonnet',
+        name: '小蜗 Sonnet',
         reasoning: true,
         input: ['text', 'image'],
         contextWindow: 200_000,
@@ -1127,7 +1127,7 @@ export default function omiProvider(pi: ExtensionAPI): void {
     })
   })
 
-  // Register Omi-specific tools (execute_sql, semantic_search, etc.). These
+  // Register 小蜗-specific tools (execute_sql, semantic_search, etc.). These
   // forward to the host over the OMI_BRIDGE_PIPE named pipe.
   void registerOmiTools(pi)
 }

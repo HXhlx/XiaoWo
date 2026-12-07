@@ -50,7 +50,7 @@ export type AgentPillsApi = {
   /** Manually remove a pill from the bar (Mac dismiss → cleanup). */
   dismiss: (id: string) => void
   /** The client-synthesized transcript for a pill — its OWN messages, never the
-   *  shared Omi thread (INV-CHAT-1). Empty when the pill is unknown. */
+   *  shared 小蜗 thread (INV-CHAT-1). Empty when the pill is unknown. */
   transcriptFor: (id: string) => { messages: ChatMsg[]; sending: boolean }
 }
 

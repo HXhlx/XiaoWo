@@ -53,7 +53,7 @@ describe('startVoiceSession — system instruction', () => {
     const { instructions } = startOpenAiSession.mock.calls[0][0]
     expect(instructions).toContain('You are 小蜗, a fast spoken-voice assistant')
     expect(instructions).toContain('Current local datetime:')
-    // Nothing cached yet → no card, rather than a card that falsely claims Omi
+    // Nothing cached yet → no card, rather than a card that falsely claims 小蜗
     // knows nothing about the user. (The routing rule still names the tag.)
     expect(instructions).not.toContain('What 小蜗 knows about them:')
   })

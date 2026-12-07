@@ -5,7 +5,7 @@ import Foundation
 ///
 /// The MCP server is spawned per Claude session, lives for seconds, and has nowhere to show a
 /// browser, so it can only ever read a key that is already on disk. Nothing used to put one there,
-/// so a Mac without a provisioned key reported the Omi account unreachable while Omi was
+/// so a Mac without a provisioned key reported the 小蜗 account unreachable while 小蜗 was
 /// demonstrably working everywhere else in the same session.
 ///
 /// The app is the only part of the product that can fix that. It is signed in with a real Firebase
@@ -115,12 +115,12 @@ final class MCPKeyProvisioner {
 
         guard reprovisions < Self.reprovisionCeiling else {
             ContextLog.error(
-                "The Omi backend rejected this Mac's MCP key again; not minting another this launch",
+                "The 小蜗 backend rejected this Mac's MCP key again; not minting another this launch",
                 Self.category)
             return nil
         }
         reprovisions += 1
-        ContextLog.info("The Omi backend rejected this Mac's MCP key; provisioning a new one", Self.category)
+        ContextLog.info("The 小蜗 backend rejected this Mac's MCP key; provisioning a new one", Self.category)
 
         // Removed before the mint, because `provision()` treats a key on disk as the reuse
         // mechanism and would otherwise hand the rejected one straight back.
@@ -149,7 +149,7 @@ final class MCPKeyProvisioner {
         {
             if !didLogReuse {
                 didLogReuse = true
-                ContextLog.info("Reusing the Omi MCP key already on disk", Self.category)
+                ContextLog.info("Reusing the 小蜗 MCP key already on disk", Self.category)
             }
             return
         }
@@ -168,7 +168,7 @@ final class MCPKeyProvisioner {
         // Placed *after* the reuse check, and that is a real limitation worth naming rather than
         // papering over. A key already on disk is left alone, because deleting it would be both
         // destructive and ineffective: `OmiKeyResolver` in `ContextMCPKit` falls back to any other
-        // Omi key it can find in `~/.claude.json`, so removing ours would not stop the MCP binary
+        // 小蜗 key it can find in `~/.claude.json`, so removing ours would not stop the MCP binary
         // reaching the backend — it would only make it borrow someone else's credential. That binary
         // is a separate process with its own `URLSession` (`ContextMCPKit/OmiBackend.swift`), and
         // that is where that hole is closed rather than here: it re-reads the same `exclusions.json`
@@ -179,7 +179,7 @@ final class MCPKeyProvisioner {
             if !didLogAirgap {
                 didLogAirgap = true
                 ContextLog.info(
-                    "Airgap Mode on; not provisioning an Omi MCP key. Account-backed MCP tools stay unavailable.",
+                    "Airgap Mode on; not provisioning a 小蜗 MCP key. Account-backed MCP tools stay unavailable.",
                     Self.category)
                 NetworkEgress.recordSuppression(.mcpKeyProvisioning, outcome: .degraded)
             }
@@ -192,7 +192,7 @@ final class MCPKeyProvisioner {
             // here. Said once, so a support log still shows why there is no key.
             if !didLogSignedOut {
                 didLogSignedOut = true
-                ContextLog.info("Signed out; no Omi MCP key to provision yet", Self.category)
+                ContextLog.info("Signed out; no 小蜗 MCP key to provision yet", Self.category)
             }
             return
         }
@@ -207,7 +207,7 @@ final class MCPKeyProvisioner {
         } catch {
             // Offline, rate-limited, a token that would not refresh. The resolver falls back to
             // whatever else it can find, and the tools report the account unreachable — which is true.
-            ContextLog.error("Could not provision an Omi MCP key: \(error.localizedDescription)", Self.category)
+            ContextLog.error("Could not provision a 小蜗 MCP key: \(error.localizedDescription)", Self.category)
             return
         }
 
@@ -218,10 +218,10 @@ final class MCPKeyProvisioner {
         } catch {
             isBlockedForThisLaunch = true
             ContextLog.error(
-                "Provisioned an Omi MCP key but could not store it: \(error.localizedDescription)", Self.category)
+                "Provisioned a 小蜗 MCP key but could not store it: \(error.localizedDescription)", Self.category)
             return
         }
-        ContextLog.info("Provisioned an Omi MCP key for this Mac", Self.category)
+        ContextLog.info("Provisioned a 小蜗 MCP key for this Mac", Self.category)
 
         // Only now: a mint that failed must leave the account exactly as it was.
         for id in superseded {
@@ -237,7 +237,7 @@ final class MCPKeyProvisioner {
             let keys = try await OmiAPI.shared.get("v1/mcp/keys", as: [MCPKeyRecord].self)
             return keys.filter { $0.name == name }.map(\.id)
         } catch {
-            ContextLog.error("Could not list Omi MCP keys: \(error.localizedDescription)", category)
+            ContextLog.error("Could not list 小蜗 MCP keys: \(error.localizedDescription)", category)
             return []
         }
     }
@@ -281,12 +281,12 @@ final class MCPKeyProvisioner {
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
             // 404 counts: the key is gone, which is the whole point of the call.
             guard status == 204 || status == 200 || status == 404 else {
-                ContextLog.error("Superseded Omi MCP key could not be revoked (HTTP \(status))", category)
+                ContextLog.error("Superseded 小蜗 MCP key could not be revoked (HTTP \(status))", category)
                 return .attempted
             }
-            ContextLog.info("Revoked this Mac's superseded Omi MCP key", category)
+            ContextLog.info("Revoked this Mac's superseded 小蜗 MCP key", category)
         } catch {
-            ContextLog.error("Superseded Omi MCP key could not be revoked: \(error.localizedDescription)", category)
+            ContextLog.error("Superseded 小蜗 MCP key could not be revoked: \(error.localizedDescription)", category)
         }
         return .attempted
     }

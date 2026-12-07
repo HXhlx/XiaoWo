@@ -4,14 +4,14 @@
 // first npx fetch non-interactive so one-click Connect can't hang on a prompt).
 // The bridge auths via the user's ChatGPT login (codex CLI) or an OpenAI API
 // key — which is why the key env vars are forwarded for this adapter only, and
-// why `openAiApiKey` (from Omi's encrypted store) is injected as OPENAI_API_KEY.
+// why `openAiApiKey` (from 小蜗's encrypted store) is injected as OPENAI_API_KEY.
 
 import { AcpRuntimeAdapter } from './acp'
 
 export interface CodexRuntimeAdapterOptions {
   command?: string
   log?: (message: string) => void
-  /** The user's OpenAI API key from Omi's encrypted store. Injected as
+  /** The user's OpenAI API key from 小蜗's encrypted store. Injected as
    *  OPENAI_API_KEY so the bridge's API-key auth path works without a separate
    *  `codex login`. Overrides any OPENAI_API_KEY inherited from the parent env. */
   openAiApiKey?: string

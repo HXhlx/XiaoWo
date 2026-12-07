@@ -17,7 +17,7 @@ export const MyComposition = () => {
   return (
     <AbsoluteFill style={{ background: "#0a0a0a" }}>
       <TransitionSeries>
-        {/* Scene 1: Intro - Meet Omi */}
+        {/* Scene 1: Intro - Meet 小蜗 */}
         <TransitionSeries.Sequence durationInFrames={90}>
           <IntroScene />
         </TransitionSeries.Sequence>

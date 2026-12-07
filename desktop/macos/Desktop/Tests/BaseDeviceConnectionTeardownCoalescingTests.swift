@@ -50,7 +50,7 @@ final class BaseDeviceConnectionTeardownCoalescingTests: XCTestCase {
 private var teardownTestDevice: BtDevice {
   BtDevice(
     id: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE",
-    name: "Teardown Test Omi",
+    name: "Teardown Test 小蜗",
     type: .omi,
     rssi: -50
   )

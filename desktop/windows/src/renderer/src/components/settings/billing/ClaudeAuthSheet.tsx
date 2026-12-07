@@ -49,9 +49,14 @@ export function ClaudeAuthSheet(): React.JSX.Element {
     >
       <p className="text-text-secondary">{t('Unlock Omi Pro', '解锁小蜗 Pro')}</p>
       <p className="mt-2 text-text-tertiary">
-        {t('Your browser will open to the Omi Pro checkout. After subscribing, return to omi.', '浏览器将打开小蜗 Pro 的订阅页面。订阅完成后回到小蜗即可。')}
+        {t(
+          'Your browser will open to the Omi Pro checkout. After subscribing, return to 小蜗.',
+          '浏览器将打开小蜗 Pro 的订阅页面。订阅完成后回到小蜗即可。'
+        )}
       </p>
-      <p className="mt-3 text-xs text-text-tertiary">{t('Complete sign-in in your browser…', '请在浏览器中完成登录…')}</p>
+      <p className="mt-3 text-xs text-text-tertiary">
+        {t('Complete sign-in in your browser…', '请在浏览器中完成登录…')}
+      </p>
     </Modal>
   )
 }

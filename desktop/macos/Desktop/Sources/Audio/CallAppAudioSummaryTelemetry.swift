@@ -23,7 +23,7 @@ enum CallAppAudioLocalDay {
 }
 
 /// Largest call-like session count first, then bundle id. At most 20 bundles,
-/// and only bundles that had a call-like session that day. Omi's own processes are excluded.
+/// and only bundles that had a call-like session that day. 小蜗's own processes are excluded.
 enum CallAppAudioSummaryRanking {
   static let dailyBundleCap = 20
 
@@ -35,7 +35,7 @@ enum CallAppAudioSummaryRanking {
     counters: [String: CallAudioBundleCounters],
     localDay: String
   ) -> [CallAppAudioSummary] {
-    // Omi's own capture holds the mic and speaker for hours; it is not a call app.
+    // 小蜗's own capture holds the mic and speaker for hours; it is not a call app.
     let ranked = counters.filter { $0.value.callLikeSessions >= 1 && !isOwnApp($0.key) }.sorted { lhs, rhs in
       if lhs.value.callLikeSessions != rhs.value.callLikeSessions {
         return lhs.value.callLikeSessions > rhs.value.callLikeSessions

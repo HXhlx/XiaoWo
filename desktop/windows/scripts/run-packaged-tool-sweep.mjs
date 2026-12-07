@@ -1,4 +1,4 @@
-// Packaged-build TOOL SWEEP — exercises every agent-reachable Omi tool in the
+// Packaged-build TOOL SWEEP — exercises every agent-reachable 小蜗 tool in the
 // REAL packaged runtime through the LLM-free door, and prints a pass/fail table.
 //
 // WHY THIS EXISTS. The coding-agent "check my goals" failure was a tool-EXPOSURE
@@ -29,7 +29,7 @@
 //   6. Prints a table and exits non-zero if any non-skipped tool errored.
 //   7. Kills the isolated app and removes the throwaway profile.
 //
-// LIVE + NOT HERMETIC: needs a machine already signed in to Omi (real Firebase
+// LIVE + NOT HERMETIC: needs a machine already signed in to 小蜗 (real Firebase
 // session) and hits the real backend. NOT wired into `pnpm test` / CI. Run after a
 // build:
 //   pnpm build:win
@@ -126,7 +126,7 @@ if (!existsSync(EXE)) {
 }
 if (!existsSync(AUTH_FILE)) {
   fail(
-    `no Firebase session at ${AUTH_FILE}\n  Sign in to Omi in the app first, or set OMI_SMOKE_AUTH_FILE.`
+    `no Firebase session at ${AUTH_FILE}\n  Sign in to 小蜗 in the app first, or set OMI_SMOKE_AUTH_FILE.`
   )
   process.exit(1)
 }

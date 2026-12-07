@@ -685,13 +685,13 @@ final class RealtimeHubBargeInContinuityTests: XCTestCase {
     XCTAssertTrue(selection.usedOverride)
 
     let productionSelection = RealtimeAutomationTranscriptOverridePolicy.select(
-      providerText: "Request Omi's Screen Recording permission.",
+      providerText: "Request 小蜗's Screen Recording permission.",
       providerIsFinal: true,
       forcedText: nil)
     XCTAssertEqual(
       productionSelection,
       .init(
-        text: "Request Omi's Screen Recording permission.",
+        text: "Request 小蜗's Screen Recording permission.",
         isFinal: true,
         usedOverride: false))
   }

@@ -41,7 +41,7 @@ export function credentialedModelFetch(options: {
       request.signal.throwIfAborted();
       if (!reply.headers?.Authorization) {
         report({ type: "omi_provider_status", failureCode: reply.failureCode ?? "transport_interruption" });
-        throw new Error("Omi model credentials unavailable");
+        throw new Error("小蜗 model credentials unavailable");
       }
       const headers = new Headers(request.headers);
       // Never forward a stale provider header from an SDK retry or an ambient key.

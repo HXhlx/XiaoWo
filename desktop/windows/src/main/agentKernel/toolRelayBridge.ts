@@ -1,8 +1,8 @@
 // The pi-mono-facing product/control tool relay — the second model-facing edge of
 // the agent control plane (the first is controlMcpBridge.ts).
 //
-// WHAT THIS IS. When pi-mono runs inside a subprocess adapter, its Omi extension
-// connects to THIS server over a local pipe and forwards every Omi tool call as a
+// WHAT THIS IS. When pi-mono runs inside a subprocess adapter, its 小蜗 extension
+// connects to THIS server over a local pipe and forwards every 小蜗 tool call as a
 // bespoke newline-delimited JSON `tool_use` frame. The host dispatches it and
 // writes back a `tool_result`. This is the Windows analog of macOS'
 // `startOmiToolsRelay()` (desktop/macos/agent/src/index.ts) — but pi-mono's path,
@@ -508,7 +508,7 @@ export interface HostToolDispatchContext {
 }
 
 /**
- * Dispatch one Omi tool IN-PROCESS, without the pi socket relay. This is the shared
+ * Dispatch one 小蜗 tool IN-PROCESS, without the pi socket relay. This is the shared
  * entry the voice-kernel hub dispatcher reuses so voice and chat answer from one
  * code path (macOS parity — same executor functions, no second process hop). Same
  * host-authoritative posture as the socket relay: control tools go through

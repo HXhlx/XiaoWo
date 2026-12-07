@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Omi desktop experience flows through the local automation bridge."""
+"""Run 小蜗 desktop experience flows through the local automation bridge."""
 
 from __future__ import annotations
 

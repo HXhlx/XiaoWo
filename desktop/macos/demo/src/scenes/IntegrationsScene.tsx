@@ -154,7 +154,7 @@ export const IntegrationsScene: React.FC = () => {
         ))}
       </svg>
 
-      {/* Center Omi hub */}
+      {/* Center 小蜗 hub */}
       <div
         style={{
           position: "absolute",
@@ -179,7 +179,7 @@ export const IntegrationsScene: React.FC = () => {
         >
           <Img src={staticFile("omi-logo.png")} width={56} height={56} />
         </div>
-        <span style={{ color: "white", fontSize: 10, fontWeight: 600 }}>Omi</span>
+        <span style={{ color: "white", fontSize: 10, fontWeight: 600 }}>小蜗</span>
       </div>
 
       {/* App icons */}

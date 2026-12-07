@@ -239,7 +239,7 @@ final class TaskChatKernelIdentityTests: XCTestCase {
             retryable: false
           ))
       )
-      XCTAssertTrue(message.contains(adapter == "acp" ? "Claude" : "Omi AI"))
+      XCTAssertTrue(message.contains(adapter == "acp" ? "Claude" : "小蜗 AI"))
       XCTAssertFalse(message.contains("Internal error"))
       XCTAssertFalse(message.contains("Send your message again"))
     }

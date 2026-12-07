@@ -515,7 +515,7 @@ final class SBOnboardingBackNavigationTests: XCTestCase {
     XCTAssertFalse(model.canSkipOnboarding)
 
     // A legacy resume at exactly shortcutTalk (without the completion flag) is also
-    // clamped back to shortcutOpen — completing only Talk would bypass Open Omi.
+    // clamped back to shortcutOpen — completing only Talk would bypass Open 小蜗.
     UserDefaults.standard.set(SBOnboardingModel.Step.shortcutTalk.rawValue, forKey: resumeKey)
     // omi-test-quality: shared-defaults -- integration: the onboarding completion gate owns standard defaults
     UserDefaults.standard.set(false, forKey: completedKey)

@@ -36,7 +36,7 @@ extension Tools {
             out.append("""
             Local coverage: **\(status.coverage)**. Anything inside that window was recorded here, so \
             an empty local search there is real evidence it did not happen at this Mac. Anything \
-            outside it was never captured here — check the Omi account below before concluding \
+            outside it was never captured here — check the 小蜗 account below before concluding \
             anything.
             """)
         }
@@ -81,7 +81,7 @@ extension Tools {
         if OmiMemoryStore.shared.isAvailable {
             out.append("")
             out.append("""
-            Omi memories: the main Omi app's local database is connected, so `recall` searches \
+            小蜗 memories: the main 小蜗 app's local database is connected, so `recall` searches \
             memories that have not synced to the backend yet as well as those that have.
             """)
         }
@@ -182,9 +182,9 @@ extension Tools {
         let backend = OmiBackend.shared
         guard let source = backend.keySourceLabel else {
             var out = """
-            **The Omi account — history**
+            **The 小蜗 account — history**
 
-            Not configured: no Omi MCP API key was found in the \(OmiKeyResolver.environmentVariable) \
+            Not configured: no 小蜗 MCP API key was found in the \(OmiKeyResolver.environmentVariable) \
             environment variable or in ~/Library/Application Support/ContextForClaude/mcp-key. \
             The account's conversations and remembered facts cannot be read, so every tool above \
             answers from this Mac's local capture only. That is a missing connection, not an empty \
@@ -199,7 +199,7 @@ extension Tools {
             return out
         }
 
-        var out: [String] = ["**The Omi account — history**", ""]
+        var out: [String] = ["**The 小蜗 account — history**", ""]
         switch backend.history() {
         case let .ok(probe):
             out.append("Reachable. Key source: \(source) — Context for Claude reads that key and never prints, copies, or stores it.")
@@ -219,7 +219,7 @@ extension Tools {
                     sampledStart: probe.atProbeOffset?.startedAt))
             out.append("")
             if let range = backend.seenRange, range.oldest > 0 {
-                out.append("Oldest Omi record read in this session: \(ContextTime.describe(range.oldest)).")
+                out.append("Oldest 小蜗 record read in this session: \(ContextTime.describe(range.oldest)).")
             }
             out.append("")
             out.append("""

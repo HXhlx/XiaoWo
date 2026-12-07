@@ -445,7 +445,7 @@ extension RealtimeHubController {
               failedProvider: requestedProvider)
             let continuationMessage =
               requestedProvider.map {
-                "The \($0) agent could not start. You may retry once with a different installed agent, or without a provider for Omi's default agent — or tell the user it failed."
+                "The \($0) agent could not start. You may retry once with a different installed agent, or without a provider for 小蜗's default agent — or tell the user it failed."
               } ?? "The default background agent could not start. You may retry once or tell the user it failed."
             self.sendToolResultIfCurrent(
               source: source,

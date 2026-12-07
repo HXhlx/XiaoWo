@@ -133,7 +133,7 @@ enum SpatialOverlayDogfoodFixture: String, CaseIterable {
   var appName: String {
     switch self {
     case .screenRecordingDrag:
-      return "Omi Fixture"
+      return "小蜗 Fixture"
     default:
       return ""
     }

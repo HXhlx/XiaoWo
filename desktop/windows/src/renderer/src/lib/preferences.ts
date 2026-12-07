@@ -59,9 +59,9 @@ export type Preferences = {
   chatAppPickerEnabled?: boolean
   recordingConsentedAt?: number
   // The single goal the user picked during onboarding ("Pick one goal"). Stored
-  // locally and best-effort synced to the Omi goals backend.
+  // locally and best-effort synced to the 小蜗 goals backend.
   goal?: string
-  // Opt-in for the desktop-automation bridge ("let Omi take actions"). Set when
+  // Opt-in for the desktop-automation bridge ("let 小蜗 take actions"). Set when
   // the user grants the Automation onboarding step. Undefined = not opted in, so
   // the chat action-planner pre-step stays off (in addition to the OMI_AUTOMATION
   // env kill-switch).
@@ -106,7 +106,7 @@ export type Preferences = {
   // on this — the restore is unconditional, so flipping the pref off mid-hold can
   // never strand the machine muted.
   pttMuteSystemAudio?: boolean
-  // Speak Omi's reply to TYPED floating-bar questions too (macOS
+  // Speak 小蜗's reply to TYPED floating-bar questions too (macOS
   // shortcut_floatingBarTypedQuestionVoiceAnswersEnabled). Undefined = off
   // (opt-in), matching macOS's default: PTT/voice-originated replies are always
   // spoken; a typed bar question is spoken only when this is true.

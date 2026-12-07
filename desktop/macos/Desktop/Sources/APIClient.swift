@@ -846,7 +846,7 @@ struct MCPKeyCreatedResponse: Codable {
 
 extension APIClient {
   /// Creates a new MCP API key and returns the raw secret (shown only once by the server).
-  /// Used to wire Omi memory into external MCP clients (Claude, ChatGPT, Claude Code, Codex).
+  /// Used to wire 小蜗 memory into external MCP clients (Claude, ChatGPT, Claude Code, Codex).
   func createMCPKey(name: String = "Desktop") async throws -> String {
     struct Body: Encodable { let name: String }
     let response: MCPKeyCreatedResponse = try await post("v1/mcp/keys", body: Body(name: name))
@@ -969,7 +969,7 @@ extension APIClient {
     return data
   }
 
-  /// Reads a capture detail through the archive's strict Omi-device provenance
+  /// Reads a capture detail through the archive's strict 小蜗-device provenance
   /// contract. This is intentionally separate from the legacy mixed-source
   /// conversation detail API.
   func getOmiCapture(id: String) async throws -> ServerConversation {
@@ -1169,7 +1169,7 @@ extension APIClient {
     return response.count
   }
 
-  /// True when this account has any conversations captured by an Omi wearable
+  /// True when this account has any conversations captured by a 小蜗 wearable
   /// (paired on any platform — usually the mobile app).
   func hasOmiDeviceConversations() async throws -> Bool {
     struct CountResponse: Decodable {

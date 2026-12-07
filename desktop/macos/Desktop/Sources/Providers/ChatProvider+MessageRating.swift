@@ -26,7 +26,7 @@ extension ChatProvider {
   }
 
   /// Thumbs on proactive-notification messages (focus/insight/task/memory
-  /// cards in the transcript) rate the notification, not a general Omi
+  /// cards in the transcript) rate the notification, not a general 小蜗
   /// answer — tag them "notification" so response-quality % excludes them,
   /// whichever surface the caller rated from.
   static func ratingSurface(for message: ChatMessage?, requested: String) -> String {

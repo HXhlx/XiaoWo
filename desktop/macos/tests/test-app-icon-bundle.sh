@@ -40,4 +40,4 @@ if copy_app_icon >"$TMP_ROOT/missing.out" 2>"$TMP_ROOT/missing.err"; then
 fi
 grep -Fq "missing app icon at $SCRIPT_DIR/omi_icon.icns" "$TMP_ROOT/missing.err"
 
-echo "PASS: named bundles receive the canonical Omi icon and missing assets fail loud"
+echo "PASS: named bundles receive the canonical 小蜗 icon and missing assets fail loud"

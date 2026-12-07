@@ -29,7 +29,7 @@ describe('startTranscription startup contract', () => {
     const cb = callbacks()
 
     await expect(startTranscription('system', cb, 'transcribe')).rejects.toThrow(
-      'Omi transcription unavailable (not signed in)'
+      '小蜗 transcription unavailable (not signed in)'
     )
     expect(cb.onError).toHaveBeenCalledOnce()
     expect(h.startOmiListen).not.toHaveBeenCalled()

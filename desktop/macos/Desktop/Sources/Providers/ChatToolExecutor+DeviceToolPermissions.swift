@@ -139,7 +139,7 @@ extension ChatToolExecutor {
       "status": granted ? "granted" : "pending",
       "message": granted
         ? "\(type) permission granted."
-        : "User needs to enable \(type) for Omi in System Settings > Privacy & Security.",
+        : "User needs to enable \(type) for 小蜗 in System Settings > Privacy & Security.",
       "requires_restart": false,
     ])
   }

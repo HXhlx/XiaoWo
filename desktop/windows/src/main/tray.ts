@@ -10,7 +10,7 @@ import pausedIconPath from '../../resources/tray/paused.ico?asset'
 import { buildTrayMenuTemplate, describeTray, isTrayState, type TrayState } from './trayState'
 
 export interface TrayDeps {
-  /** Surface + focus the main window (used by Open Omi / Settings / left-click). */
+  /** Surface + focus the main window (used by Open 小蜗 / Settings / left-click). */
   showMainWindow: () => void
   /** Hide the main window (left-click when it is already visible). */
   hideMainWindow: () => void

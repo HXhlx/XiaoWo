@@ -1,4 +1,4 @@
-// Reconstruct the assistant reply from Omi's /v2/messages SSE response when it's
+// Reconstruct the assistant reply from 小蜗's /v2/messages SSE response when it's
 // consumed as one buffered string (not streamed). Mirrors useChat's streaming
 // parse: each line is `data: <chunk>` (drop the prefix), `done:`/`message:` are
 // terminal/side-message base64 frames (drop them — never reply text), `think:`

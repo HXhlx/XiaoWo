@@ -3,7 +3,7 @@ import Foundation
 /// Closed, privacy-safe telemetry contract for monitoring session duration.
 ///
 /// `Monitoring Started` / `Monitoring Stopped` used to carry zero properties,
-/// so a churn analysis could only proxy "ran Omi" against a start-event
+/// so a churn analysis could only proxy "ra 小蜗" against a start-event
 /// count — it could not tell a 10-minute session from an 8-hour one. This
 /// contract adds the session boundary needed to compute a real runtime dose:
 /// wall-clock duration, active duration with sleep/screen-lock time removed,
@@ -48,7 +48,7 @@ enum MonitoringTelemetry {
 
   /// Recovery-only payload. The event is stamped "now" — recovery time, not
   /// the original session's stop time — so a session that ran and crashed
-  /// Monday night reports its `Monitoring Stopped` on Tuesday, whenever Omi
+  /// Monday night reports its `Monitoring Stopped` on Tuesday, whenever 小蜗
   /// is next launched. That lag matters for day-bucketed queries.
   /// `recovered_after_seconds` tells the analyst how stale the underlying
   /// heartbeat was at recovery time.

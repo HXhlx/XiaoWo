@@ -50,7 +50,7 @@ const ACTIVE_FPS = 60
 const MORPH_SECONDS = 0.28
 
 /** Which adaptive amplitude mapper calibrates the raw level: the user's mic
- *  capture, or Omi's own audible reply (the player tap). Separate instances
+ *  capture, or 小蜗's own audible reply (the player tap). Separate instances
  *  with identical constants keep the two signal families' floor/ceiling
  *  trackers isolated (see the field docs on OrbAnimator). */
 export type AmplitudeLane = 'mic' | 'playback'
@@ -90,7 +90,7 @@ export class OrbAnimator {
    *  display envelope. The mappers live on the animator (not per-frame) so their
    *  floor/ceiling trackers persist across utterances. TWO mapper instances,
    *  selected by the producer's lane: 'mic' (the user's capture) and 'playback'
-   *  (Omi's own audible reply). Same constants, isolated trackers — a loud TTS
+   *  (小蜗's own audible reply). Same constants, isolated trackers — a loud TTS
    *  reply must not teach the MIC lane's AGC ceiling a hotter range and dampen
    *  the user's next hold (ceiling decay is ~12s), and vice versa. */
   private rawAmplitude = 0
@@ -217,7 +217,7 @@ export class OrbAnimator {
    *  pcmPeakLevel / the capture window's time-domain peak / the player tap's
    *  played-audio peak). Hot input above 1 is tolerated — the adaptive mapper
    *  bounds it downstream. `lane` picks which adaptive mapper calibrates it
-   *  ('mic' default; 'playback' for Omi's own audible reply) so the two signal
+   *  ('mic' default; 'playback' for 小蜗's own audible reply) so the two signal
    *  families never cross-contaminate each other's floor/ceiling trackers. */
   setAmplitude(a: number, lane: AmplitudeLane = 'mic'): void {
     this.rawAmplitude = Math.max(0, a)

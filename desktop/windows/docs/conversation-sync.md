@@ -1,7 +1,7 @@
-# Conversation Sync (screen sessions → Omi cloud)
+# Conversation Sync (screen sessions → 小蜗 cloud)
 
 How the Windows app gets screen-session (mic + system audio) conversations into
-the Omi cloud without touching backend code. Client-only; the design was settled
+the 小蜗 cloud without touching backend code. Client-only; the design was settled
 by live-prod experiments on 2026-07-10 — the "prod facts" below are verified
 behavior, not assumptions.
 
@@ -111,4 +111,4 @@ local_only ─▶ pending ─▶ posting ─▶ done
   completed → assert → DELETE → verify by re-list). Auth via
   `OMI_E2E_REFRESH_TOKEN` in `.env`, opt-in `OMI_E2E=1` (the runner sets it);
   never runs in plain `pnpm test`. All created content is labeled
-  "Omi test fixture" and deleted, with an afterAll cleanup backstop.
+  "小蜗 test fixture" and deleted, with an afterAll cleanup backstop.

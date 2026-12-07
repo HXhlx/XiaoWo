@@ -21,7 +21,7 @@ import { McpKeyStore, type McpKeyRecord } from './mcpKeyStore'
 
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
 
-const REC: McpKeyRecord = { id: 'key_123', name: 'Omi Desktop', key: 'mcp_secret_abc' }
+const REC: McpKeyRecord = { id: 'key_123', name: '小蜗 Desktop', key: 'mcp_secret_abc' }
 
 let store: McpKeyStore
 
@@ -61,7 +61,7 @@ describe('McpKeyStore', () => {
 
   it('write replaces a prior record (rotate)', () => {
     store.write('uid-A', REC)
-    const rotated: McpKeyRecord = { id: 'key_456', name: 'Omi Desktop', key: 'mcp_secret_xyz' }
+    const rotated: McpKeyRecord = { id: 'key_456', name: '小蜗 Desktop', key: 'mcp_secret_xyz' }
     store.write('uid-A', rotated)
     expect(store.read('uid-A')).toEqual(rotated)
     expect(store.storedId()).toBe('key_456')

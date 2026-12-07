@@ -53,7 +53,7 @@ import type {
 export { messageFrom } from '../codingAgent/failures'
 
 /**
- * Protocol version stamped into the MCP tool-context file the Omi tools bridge
+ * Protocol version stamped into the MCP tool-context file the 小蜗 tools bridge
  * reads. Windows runs the kernel in-process (no JSONL transport), so there is no
  * wire protocol to negotiate — but the context-file contract is shared with the
  * macOS tools bridge, which pins v2. Keep these in lockstep.

@@ -943,7 +943,7 @@ struct InkCheckbox: View {
 
 // MARK: - The mark
 
-/// The eight-dot Omi mark. One geometry, drawn at 18 pt in the menu bar and 120 pt in onboarding.
+/// The eight-dot 小蜗 mark. One geometry, drawn at 18 pt in the menu bar and 120 pt in onboarding.
 struct OmiMark: View {
     /// The canvas the geometry was authored on; every value below is in this space and scales.
     static let canvas: CGFloat = 260

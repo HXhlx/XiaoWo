@@ -12,7 +12,7 @@ struct ContextReminderObservedContext: Equatable, Sendable {
     ContextReminderKey(bundleID: bundleID, normalizedTitle: normalizedTitle, bucketID: bucketID)
   }
 
-  /// Omi describing its own window is not a place the user asked to come back to.
+  /// 小蜗 describing its own window is not a place the user asked to come back to.
   var isOmiBundle: Bool {
     let bundle = bundleID.lowercased()
     return bundle == AppBuild.productionBundleIdentifier.lowercased()

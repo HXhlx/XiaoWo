@@ -96,8 +96,8 @@ describe("cross-surface contract smoke", () => {
 
     expect(routeExternalSurfaceTool({
       toolName: "spawn_agent",
-      toolInput: { objective: "Request Omi screen share permission" },
-      originatingPrompt: "Please request Omi screen share permission now",
+      toolInput: { objective: "Request 小蜗 screen share permission" },
+      originatingPrompt: "Please request 小蜗 screen share permission now",
     })).toMatchObject({
       action: "execute",
       toolName: "request_permission",

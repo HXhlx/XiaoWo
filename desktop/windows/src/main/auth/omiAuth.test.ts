@@ -245,7 +245,7 @@ describe('callback pages', () => {
   it('are dark, branded, and purple-free (INV-UI-1)', () => {
     for (const html of [successHtml(), errorHtml('Nope <script>')]) {
       expect(html).toContain('#121212')
-      expect(html).toContain('omi')
+      expect(html).toContain('小蜗')
       expect(html.toLowerCase()).not.toMatch(/purple|#a855f7|#8b5cf6|#7c3aed/)
     }
   })

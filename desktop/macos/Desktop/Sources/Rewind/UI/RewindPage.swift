@@ -1454,7 +1454,7 @@ struct RewindPage: View {
     TransparentWindowStatusPanel {
       GlassErrorState(
         title: "Couldn't Load Screenshots",
-        message: "Try again. If this continues, restart Omi.",
+        message: "Try again. If this continues, restart 小蜗.",
         placement: .panel,
         retry: { Task { await viewModel.loadInitialData() } }
       )

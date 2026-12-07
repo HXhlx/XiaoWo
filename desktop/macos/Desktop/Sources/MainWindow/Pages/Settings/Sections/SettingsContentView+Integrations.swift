@@ -356,7 +356,7 @@ extension SettingsContentView {
   // MARK: - Connect an Agent
 
   /// The desktop door to the web developer home. Model-provider keys (BYOK) live under Advanced;
-  /// Omi's own MCP and Developer API keys, and the prompts that hand them to an agent, live on the web.
+  /// 小蜗's own MCP and Developer API keys, and the prompts that hand them to an agent, live on the web.
   var connectAgentSubsection: some View {
     settingsCard(settingId: "advanced.connectagent") {
       VStack(alignment: .leading, spacing: OmiSpacing.md) {
@@ -369,7 +369,7 @@ extension SettingsContentView {
               .scaledFont(size: OmiType.subheading, weight: .semibold)
               .foregroundColor(Ink.primary)
             Text(
-              "Copy a setup prompt your agent follows on its own, or create MCP and Developer API keys. Opens Omi on the web."
+              "Copy a setup prompt your agent follows on its own, or create MCP and Developer API keys. Opens 小蜗 on the web."
             )
             .scaledFont(size: OmiType.caption)
             .foregroundColor(Ink.secondary)

@@ -15,7 +15,7 @@ import Foundation
 ///    reads would cost the sum of three round trips to show one screen.
 /// 3. **One dead source never zeroes the others.** See `reachable` below.
 ///
-/// ## These are the endpoints the shipping Omi clients read, on the credential they read them with
+/// ## These are the endpoints the shipping 小蜗 clients read, on the credential they read them with
 ///
 /// `GET /v1/conversations`, `GET /v3/memories` and `GET /v1/action-items`, carrying the signed-in
 /// session's Firebase ID token — which is to say, exactly what the macOS app and the Flutter app
@@ -48,7 +48,7 @@ import Foundation
 ///
 /// **A read used to be the newest page of each source and nothing else, forever.** Every source came
 /// back at `maxPerSource` on a real account — the log said `200 conversations, 200 memories, 200
-/// tasks` — while the shipping Omi app beside it had already paged 1,996 rows in and was still
+/// tasks` — while the shipping 小蜗 app beside it had already paged 1,996 rows in and was still
 /// going. One page is not a corpus, and a surface denominated in the account's rows cannot tell the
 /// two apart from the outside.
 ///
@@ -335,7 +335,7 @@ struct OmiActivityFeed: ActivityAccountReading, ActivityAccountDiagnosing, Activ
     /// that scan raises surfaces as `503 Canonical memory unavailable`. A non-zero offset goes to
     /// `MemoryService.read`, which loads the set and slices it in Python — no keyset query at all.
     ///
-    /// That is not a theory. The shipping Omi app was observed doing both within four seconds on
+    /// That is not a theory. The shipping 小蜗 app was observed doing both within four seconds on
     /// this account: its `offset: 0` auto-refresh failed with that exact 503 at 10:26:37, and its
     /// `offset > 0` pages returned 100 rows each at 10:26:41, 10:26:52 and 10:26:57. The reason the
     /// app still looks healthy is that its refresh swallows the failure and keeps the rows it

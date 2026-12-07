@@ -6,7 +6,7 @@ backend implements it for the running compositor, Electron fails immediately
 (`Failed to get sources.`), Rewind never starts, and — before this doc's
 companion fix — nothing told the user why.
 
-## What Omi does automatically
+## What 小蜗 does automatically
 
 - `RewindCaptureNotice` (`src/renderer/src/components/ui/RewindCaptureNotice.tsx`)
   shows an in-app banner when Rewind is enabled but `desktopCapturer.getSources()`
@@ -22,7 +22,7 @@ companion fix — nothing told the user why.
 
 A portal **backend** (`xdg-desktop-portal-wlr`/`-gnome`/`-kde`/…) has to run on the
 host, register on the system D-Bus session bus, and integrate with whichever
-compositor is actually running. That's true regardless of how Omi is packaged —
+compositor is actually running. That's true regardless of how 小蜗 is packaged —
 `.deb`, `AppImage`, or a hypothetical future Flatpak — none of these formats can
 bundle or install a working backend themselves:
 
@@ -65,7 +65,7 @@ with no `ScreenCast` route at all:
    systemctl --user restart xdg-desktop-portal
    ```
    (a full logout/login also works if that doesn't take effect)
-4. Restart Omi. `getRewindCaptureSourceId()`'s screen-source lookup is cached
+4. Restart 小蜗. `getRewindCaptureSourceId()`'s screen-source lookup is cached
    for the whole process lifetime (`src/main/rewind/sourceId.ts` — deliberately,
    `desktopCapturer.getSources()` is slow), so a running instance won't pick up
    a newly-fixed portal without a restart.

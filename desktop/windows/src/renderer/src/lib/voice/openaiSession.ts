@@ -49,7 +49,7 @@ export async function startOpenAiSession(args: {
   clientSecret: string
   /** The assembled per-session system instruction (systemInstruction.ts). */
   instructions: string
-  /** true when Omi's voice plays on open speakers (far_field noise reduction). */
+  /** true when 小蜗's voice plays on open speakers (far_field noise reduction). */
   onSpeakers: boolean
   sinkId?: string
   cb: ProviderSessionCallbacks
@@ -76,7 +76,7 @@ export async function startOpenAiSession(args: {
       outputModalities: ['audio'],
       audio: {
         input: {
-          // On speakers the mic hears the room (and Omi) — far_field matches.
+          // On speakers the mic hears the room (and 小蜗) — far_field matches.
           // On a headset the near_field default is correct.
           noiseReduction: args.onSpeakers ? { type: 'far_field' } : { type: 'near_field' }
         }
