@@ -159,8 +159,7 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
   Future<bool> _finish() async {
     PlatformManager.instance.analytics.onboardingStepCompleted('Activation');
     final saved = await widget.onComplete(paywallShown: _paywallShown);
-    if (saved)
-      SharedPreferencesUtil().remove(resumeKey(SharedPreferencesUtil().uid));
+    if (saved) SharedPreferencesUtil().remove(resumeKey(SharedPreferencesUtil().uid));
     return saved;
   }
 
@@ -200,9 +199,7 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
         return ConnectOmiStep(onDone: _leaveConnectOmi);
       default:
         return ActivationFlow(
-          hasDevice:
-              _deviceChoice == OnboardingDeviceChoice.connected ||
-              context.read<DeviceProvider>().isConnected,
+          hasDevice: _deviceChoice == OnboardingDeviceChoice.connected || context.read<DeviceProvider>().isConnected,
           showPaywall: _showPaywall,
           onFinished: _finish,
         );
@@ -270,9 +267,7 @@ class _StepTransition extends StatelessWidget {
     final reduce = OmiMotion.of(context).emphasized == Duration.zero;
     return AnimatedSwitcher(
       duration: reduce ? Duration.zero : const Duration(milliseconds: 420),
-      reverseDuration: reduce
-          ? Duration.zero
-          : const Duration(milliseconds: 260),
+      reverseDuration: reduce ? Duration.zero : const Duration(milliseconds: 260),
       switchInCurve: Curves.easeOutCubic,
       switchOutCurve: Curves.easeInCubic,
       layoutBuilder: (current, previous) => Stack(
@@ -282,9 +277,7 @@ class _StepTransition extends StatelessWidget {
       transitionBuilder: (child, animation) {
         final incoming = child.key == ValueKey(index);
         // An outgoing child runs its animation backwards, ending at its begin offset.
-        final from = fadeOnly
-            ? 0.0
-            : ((incoming == forward) ? _shift : -_shift);
+        final from = fadeOnly ? 0.0 : ((incoming == forward) ? _shift : -_shift);
         return IgnorePointer(
           ignoring: !incoming,
           child: FadeTransition(

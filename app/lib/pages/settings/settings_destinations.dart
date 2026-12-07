@@ -88,16 +88,13 @@ Future<void> openSettingsDestination(
     case SettingsDestination.upgrade:
       PlatformManager.instance.analytics.track('Settings Upgrade Row Tapped');
       final usage = context.read<UsageProvider>();
-      if (usage.subscription?.trialEligible == true &&
-          usage.subscription?.subscription.plan.isPaid != true) {
+      if (usage.subscription?.trialEligible == true && usage.subscription?.subscription.plan.isPaid != true) {
         await routeToPage(context, const TrialPaywallPage(source: 'settings'));
       } else {
         await routeToPage(context, const UsagePage());
       }
     case SettingsDestination.offlineSync:
-      final page = SharedPreferencesUtil().deviceSupportsMultiFileSync
-          ? const AutoSyncPage()
-          : const SyncPage();
+      final page = SharedPreferencesUtil().deviceSupportsMultiFileSync ? const AutoSyncPage() : const SyncPage();
       await routeToPage(context, page);
     case SettingsDestination.device:
       await routeToPage(context, const DeviceSettings());
@@ -154,8 +151,7 @@ Future<void> openSettingsDestination(
       await openConnectAgent(context);
     case SettingsDestination.feedback:
       final url = Uri.parse('https://feedback.omi.me/');
-      if (await canLaunchUrl(url))
-        await launchUrl(url, mode: LaunchMode.inAppBrowserView);
+      if (await canLaunchUrl(url)) await launchUrl(url, mode: LaunchMode.inAppBrowserView);
     case SettingsDestination.helpCenter:
       await _openHelpCenter(context);
     case SettingsDestination.whatsNew:

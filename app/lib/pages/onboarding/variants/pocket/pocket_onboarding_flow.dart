@@ -48,8 +48,7 @@ class PocketOnboardingFlow extends StatefulWidget {
       _PocketOnboardingFlowState.resumeKey(uid),
       defaultValue: -1,
     );
-    return saved > _PocketOnboardingFlowState.kPairingPage &&
-        saved < _PocketOnboardingFlowState.kNamePage;
+    return saved > _PocketOnboardingFlowState.kPairingPage && saved < _PocketOnboardingFlowState.kNamePage;
   }
 
   @override
@@ -78,8 +77,7 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   /// v3: the name moved from last to first. v2: permissions split, language before pairing, first
   /// memory added.
   static String resumeKey(String uid) => 'onboarding/pocket/v3/resumeStep/$uid';
-  static String firstMemoryKey(String uid) =>
-      'onboarding/pocket/v3/firstMemoryMade/$uid';
+  static String firstMemoryKey(String uid) => 'onboarding/pocket/v3/firstMemoryMade/$uid';
 
   /// Sign-in usually brings a name; the name step only runs when it did not.
   static bool get needsName => SharedPreferencesUtil().givenName.trim().isEmpty;
@@ -118,8 +116,7 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   }
 
   /// Background activity is an Android-only ask; iOS goes from location straight to language.
-  int get _afterLocation =>
-      Platform.isAndroid ? kBackgroundPage : kPrimaryLanguagePage;
+  int get _afterLocation => Platform.isAndroid ? kBackgroundPage : kPrimaryLanguagePage;
 
   bool _needsDeviceTutorial() {
     if (SharedPreferencesUtil().deviceOnboardingCompleted) return false;

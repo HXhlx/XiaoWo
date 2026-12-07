@@ -77,11 +77,7 @@ class ProviderKeyStore {
 
   /// Record the downloaded model for an on-device channel.
   void setModelState(String id, {required String model, required int sizeBytes}) {
-    _db.setSetting(_m(id), jsonEncode({
-      'downloaded': true,
-      'model': model,
-      'sizeBytes': sizeBytes,
-    }));
+    _db.setSetting(_m(id), jsonEncode({'downloaded': true, 'model': model, 'sizeBytes': sizeBytes}));
   }
 
   void clearModelState(String id) {
@@ -136,11 +132,11 @@ class ProviderRouter {
     this.localScene,
     this.onFallback,
     this.probeKeys = true,
-  })  : _keys = ProviderKeyStore(_db),
-        localStt = localStt ?? const {},
-        localLlm = localLlm ?? const {},
-        localTts = localTts ?? const {},
-        _settings = ProviderSettings.decode(_db.getSetting(_settingsKey));
+  }) : _keys = ProviderKeyStore(_db),
+       localStt = localStt ?? const {},
+       localLlm = localLlm ?? const {},
+       localTts = localTts ?? const {},
+       _settings = ProviderSettings.decode(_db.getSetting(_settingsKey));
 
   final bool probeKeys;
 
@@ -211,8 +207,7 @@ class ProviderRouter {
 
   /// `/v4/listen` denoises the stream only while the switch is on, a
   /// surface was injected and the `local-denoise` card has its model.
-  bool get denoiseActive =>
-      audioDenoise && localDenoise != null && _keys.activated('local-denoise');
+  bool get denoiseActive => audioDenoise && localDenoise != null && _keys.activated('local-denoise');
 
   ProviderSettings get settings => _settings;
   ProviderKeyStore get keys => _keys;
@@ -374,13 +369,7 @@ class _RoutingLlm implements LlmSurface {
     for (var i = 0; i < chain.length; i++) {
       final c = chain[i];
       try {
-        return await _completeOn(
-          c,
-          messages,
-          model: _model(c, model),
-          temperature: temperature,
-          timeout: timeout,
-        );
+        return await _completeOn(c, messages, model: _model(c, model), temperature: temperature, timeout: timeout);
       } catch (e) {
         lastErr = e;
         _noteFallback(chain, i, e);
@@ -402,9 +391,7 @@ class _RoutingLlm implements LlmSurface {
         if (timeout != null) {
           events = events.timeout(
             timeout,
-            onTimeout: (sink) => sink.addError(
-              LlmException('${c.id}: llm stream idle > ${timeout.inMilliseconds}ms'),
-            ),
+            onTimeout: (sink) => sink.addError(LlmException('${c.id}: llm stream idle > ${timeout.inMilliseconds}ms')),
           );
         }
         await for (final delta in events) {
