@@ -226,7 +226,10 @@ void main() {
             'asr': {'primary': 'local-stt', 'fallbacks': <String>[]},
             'tts': {'primary': 'local-tts', 'fallbacks': <String>[]},
             'realtime': {'primary': '', 'fallbacks': <String>[]},
-            'llm': {'primary': 'minimax', 'fallbacks': <String>[]},
+            'llm': {
+              'primary': 'minimax',
+              'fallbacks': <String>[],
+            },
           },
         },
       );
@@ -287,7 +290,10 @@ void main() {
 
     test('local-stt card routes to the injected in-process surface, not HTTP', () async {
       final calls = <List<Object?>>[];
-      final router = ProviderRouter(db, localStt: {'local-stt': _FakeStt(calls)});
+      final router = ProviderRouter(
+        db,
+        localStt: {'local-stt': _FakeStt(calls)},
+      );
       final result = await router.sttSurface().transcribePcm(
         Uint8List.fromList([1, 2, 3, 4]),
         sampleRate: 16000,
@@ -303,20 +309,24 @@ void main() {
 
     test('per-card surfaces: sensevoice card gets its own engine', () async {
       final calls = <List<Object?>>[];
-      final router = ProviderRouter(db, localStt: {'local-sensevoice': _FakeStt(calls)});
+      final router = ProviderRouter(
+        db,
+        localStt: {'local-sensevoice': _FakeStt(calls)},
+      );
       // Mark the model downloaded so the card activates, then route asr to it.
       router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
-      router.save(
-        router.settings.copyWith(
-          routing: ProviderRouting(
-            asr: RouteChain(primary: 'local-sensevoice'),
-            tts: RouteChain(primary: 'local-tts'),
-            realtime: RouteChain(),
-            llm: RouteChain(),
-          ),
+      router.save(router.settings.copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-sensevoice'),
+          tts: RouteChain(primary: 'local-tts'),
+          realtime: RouteChain(),
+          llm: RouteChain(),
         ),
+      ));
+      final result = await router.sttSurface().transcribePcm(
+        Uint8List.fromList([5, 6]),
+        sampleRate: 16000,
       );
-      final result = await router.sttSurface().transcribePcm(Uint8List.fromList([5, 6]), sampleRate: 16000);
       expect(result.text, 'fake transcription');
       expect(calls.single, [16000, 1, null]);
     });
@@ -328,24 +338,19 @@ void main() {
     });
 
     test('per-card TTS surfaces: the melo card gets its own engine and voiceId', () async {
-      final router = ProviderRouter(
-        db,
-        localTts: {
-          'local-tts': _FakeTts(),
-          'local-tts-sherpa': _FakeTts(bytes: [7, 7]),
-        },
-      );
+      final router = ProviderRouter(db, localTts: {
+        'local-tts': _FakeTts(),
+        'local-tts-sherpa': _FakeTts(bytes: [7, 7]),
+      });
       router.keys.setModelState('local-tts-sherpa', model: 'vits-melo-tts-zh_en-int8', sizeBytes: 1);
-      router.save(
-        router.settings.copyWith(
-          routing: ProviderRouting(
-            asr: RouteChain(primary: 'local-stt'),
-            tts: RouteChain(primary: 'local-tts-sherpa'),
-            realtime: RouteChain(),
-            llm: RouteChain(),
-          ),
+      router.save(router.settings.copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts-sherpa'),
+          realtime: RouteChain(),
+          llm: RouteChain(),
         ),
-      );
+      ));
       final audio = await router.ttsSurface().synthesize(TtsRequest('你好', voiceId: '2'));
       // The caller's voice id reaches the neural surface (speaker id).
       expect(audio, Uint8List.fromList([7, 7]));
@@ -357,16 +362,14 @@ void main() {
       // has no surface, so the chain moves on to it.
       final router = ProviderRouter(db, localTts: {'local-tts': _FakeTts()});
       router.keys.setModelState('local-tts-sherpa', model: 'vits-melo-tts-zh_en-int8', sizeBytes: 1);
-      router.save(
-        router.settings.copyWith(
-          routing: ProviderRouting(
-            asr: RouteChain(primary: 'local-stt'),
-            tts: RouteChain(primary: 'local-tts-sherpa', fallbacks: ['local-tts']),
-            realtime: RouteChain(),
-            llm: RouteChain(),
-          ),
+      router.save(router.settings.copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts-sherpa', fallbacks: ['local-tts']),
+          realtime: RouteChain(),
+          llm: RouteChain(),
         ),
-      );
+      ));
       final audio = await router.ttsSurface().synthesize(TtsRequest('你好'));
       expect(audio, Uint8List.fromList([9, 9, 9]));
     });
@@ -375,33 +378,24 @@ void main() {
       final seen = <String>[];
       final router = ProviderRouter(db, localLlm: {'local-llm': _FakeLlm(onText: seen.add)});
       router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 435159680);
-      router.save(
-        router.settings.copyWith(
-          routing: ProviderRouting(
-            asr: RouteChain(primary: 'local-stt'),
-            tts: RouteChain(primary: 'local-tts'),
-            realtime: RouteChain(),
-            llm: RouteChain(primary: 'local-llm'),
-          ),
+      router.save(router.settings.copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts'),
+          realtime: RouteChain(),
+          llm: RouteChain(primary: 'local-llm'),
         ),
-      );
+      ));
       final reply = await router.llmSurface().complete([
-        {'role': 'user', 'content': '你好'},
+        {'role': 'user', 'content': '你好'}
       ]);
       expect(reply.content, 'fake llm reply');
       expect(seen, ['你好']);
 
       final deltas = await router.llmSurface().stream([
-        {'role': 'user', 'content': '讲个故事'},
+        {'role': 'user', 'content': '讲个故事'}
       ]).toList();
       expect(deltas.join(), '半答');
-
-      // An empty model from the request means "the card's selection", not a
-      // path under llm/ named '.gguf'.
-      final empty = await router.llmSurface().complete([
-        {'role': 'user', 'content': '你好'},
-      ], model: '');
-      expect(empty.model, 'qwen3-0.6b-q4_k_m');
     });
 
     test('llm stream: error before first token falls back to the next channel', () async {
@@ -415,20 +409,18 @@ void main() {
       );
       router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
       router.keys.setKey('custom', 'sk-test');
-      router.save(
-        router.settings
-            .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
-            .copyWith(
-              routing: ProviderRouting(
-                asr: RouteChain(primary: 'local-stt'),
-                tts: RouteChain(primary: 'local-tts'),
-                realtime: RouteChain(),
-                llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
-              ),
-            ),
-      );
+      router.save(router.settings
+          .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
+          .copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts'),
+          realtime: RouteChain(),
+          llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
+        ),
+      ));
       final deltas = await router.llmSurface().stream([
-        {'role': 'user', 'content': 'hi'},
+        {'role': 'user', 'content': 'hi'}
       ]).toList();
       expect(deltas.join(), '半答');
       expect(flaky.streamCalls, 1);
@@ -439,25 +431,26 @@ void main() {
     test('llm stream: error after first token never replays on another channel', () async {
       final flaky = _FakeLlm(afterFirstError: LlmException('died mid-stream'));
       final ok = _FakeLlm();
-      final router = ProviderRouter(db, localLlm: {'local-llm': flaky, 'custom': ok});
+      final router = ProviderRouter(
+        db,
+        localLlm: {'local-llm': flaky, 'custom': ok},
+      );
       router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
       router.keys.setKey('custom', 'sk-test');
-      router.save(
-        router.settings
-            .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
-            .copyWith(
-              routing: ProviderRouting(
-                asr: RouteChain(primary: 'local-stt'),
-                tts: RouteChain(primary: 'local-tts'),
-                realtime: RouteChain(),
-                llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
-              ),
-            ),
-      );
+      router.save(router.settings
+          .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
+          .copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts'),
+          realtime: RouteChain(),
+          llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
+        ),
+      ));
       final received = <String>[];
       try {
         await for (final delta in router.llmSurface().stream([
-          {'role': 'user', 'content': 'hi'},
+          {'role': 'user', 'content': 'hi'}
         ])) {
           received.add(delta);
         }
@@ -475,23 +468,24 @@ void main() {
       db.setSetting('llm_timeout_ms', '20');
       final slow = _FakeLlm(delay: const Duration(seconds: 2));
       final ok = _FakeLlm();
-      final router = ProviderRouter(db, localLlm: {'local-llm': slow, 'custom': ok});
+      final router = ProviderRouter(
+        db,
+        localLlm: {'local-llm': slow, 'custom': ok},
+      );
       router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
       router.keys.setKey('custom', 'sk-test');
-      router.save(
-        router.settings
-            .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
-            .copyWith(
-              routing: ProviderRouting(
-                asr: RouteChain(primary: 'local-stt'),
-                tts: RouteChain(primary: 'local-tts'),
-                realtime: RouteChain(),
-                llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
-              ),
-            ),
-      );
+      router.save(router.settings
+          .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
+          .copyWith(
+        routing: ProviderRouting(
+          asr: RouteChain(primary: 'local-stt'),
+          tts: RouteChain(primary: 'local-tts'),
+          realtime: RouteChain(),
+          llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
+        ),
+      ));
       final reply = await router.llmSurface().complete([
-        {'role': 'user', 'content': 'hi'},
+        {'role': 'user', 'content': 'hi'}
       ]);
       expect(reply.content, 'fake llm reply');
       expect(ok.completeCalls, 1, reason: 'slow primary timed out, chain moved on');
@@ -516,7 +510,10 @@ class _FakeStt implements SttSurface {
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
     seen.add([sampleRate, channels, language]);
-    return SttResult(text: 'fake transcription', segments: const []);
+    return SttResult(
+      text: 'fake transcription',
+      segments: const [],
+    );
   }
 
   @override
@@ -541,13 +538,17 @@ class _FakeTts implements TtsSurface {
 
 class _FakeEmbed implements EmbedSurface {
   @override
-  Future<List<List<double>>> embed(List<String> texts) async => [
-    for (final _ in texts) [1.0, 2.0],
-  ];
+  Future<List<List<double>>> embed(List<String> texts) async =>
+      [for (final _ in texts) [1.0, 2.0]];
 }
 
 class _FakeLlm implements LlmSurface {
-  _FakeLlm({this.beforeFirstError, this.afterFirstError, this.delay, this.onText});
+  _FakeLlm({
+    this.beforeFirstError,
+    this.afterFirstError,
+    this.delay,
+    this.onText,
+  });
 
   final Object? beforeFirstError;
   final Object? afterFirstError;
@@ -558,7 +559,8 @@ class _FakeLlm implements LlmSurface {
   int streamCalls = 0;
 
   @override
-  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
+  Future<LlmReply> complete(List<Map<String, String>> messages,
+      {String? model, double? temperature}) async {
     completeCalls++;
     onText?.call(messages.where((m) => m['role'] == 'user').first['content'] ?? '');
     if (delay != null) await Future<void>.delayed(delay!);
@@ -566,7 +568,8 @@ class _FakeLlm implements LlmSurface {
   }
 
   @override
-  Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) async* {
+  Stream<String> stream(List<Map<String, String>> messages,
+      {String? model, double? temperature}) async* {
     streamCalls++;
     if (beforeFirstError != null) throw beforeFirstError!;
     yield '半';

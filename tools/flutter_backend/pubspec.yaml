@@ -1,5 +1,5 @@
 name: flutter_backend
-description: Local Dart/Flutter reimplementation of the upstream omi Python backend behind the same HTTP/WS wire contract.
+description: Local Dart/Flutter reimplementation of the 小蜗 Python backend behind the same HTTP/WS wire contract.
 publish_to: none
 version: 0.1.0
 
@@ -8,6 +8,9 @@ environment:
 
 dependencies:
   http: ^1.2.2
+  # Contact-sheet tiling for the glass-photo batch (same pure-Dart package
+  # the app already uses for EXIF rotation, so no new toolchain on a phone).
+  image: ^4.3.0
   # Same git pin as the app (app/pubspec.yaml): the phone lane encodes with
   # opus_dart's SimpleOpusEncoder; the backend decodes the mirrored frames.
   opus_dart:

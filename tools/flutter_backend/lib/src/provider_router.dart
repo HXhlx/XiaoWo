@@ -172,7 +172,9 @@ class ProviderRouter {
 
   /// In-process scene describe for a local multimodal model. Null in the
   /// standalone harness: those cards are skipped and the cloud chain runs.
-  final Future<String> Function(String modelId, Uint8List jpeg)? localScene;
+  /// The prompt is the caller's ([scenePrompt] for one photo, [sheetPrompt]
+  /// for a contact sheet) so the surface reuses one engine per model.
+  final Future<String> Function(String modelId, Uint8List jpeg, String prompt)? localScene;
 
   /// Optional observer for LLM chain fallbacks (from-channel, to-channel,
   /// error) — the host wires one line of logging.
@@ -314,10 +316,7 @@ class _RoutingLlm implements LlmSurface {
   /// that channel id; otherwise the chain skips the card (no HTTP base).
   LlmSurface? _surfaceFor(ResolvedChannel c) => _router.localLlm[c.id];
 
-  /// An empty request model (`"model": ""` from a chat body) means "the
-  /// card's selection", not a model named ''.
-  String? _model(ResolvedChannel c, String? model) =>
-      (model == null || model.isEmpty) ? (c.model.isEmpty ? null : c.model) : model;
+  String? _model(ResolvedChannel c, String? model) => model ?? (c.model.isEmpty ? null : c.model);
 
   Future<LlmReply> _completeOn(
     ResolvedChannel c,

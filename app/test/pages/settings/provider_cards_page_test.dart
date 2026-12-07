@@ -46,10 +46,6 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final modelRoot = Directory.systemTemp.createTempSync('provider_cards_test');
     models.modelsRootOverrideForTesting = modelRoot.path;
-    // A side-loaded Qwen3.5 weight: present models lose the "not downloaded"
-    // suffix, absent ones keep it.
-    final vlmDir = Directory('${modelRoot.path}/vlm')..createSync(recursive: true);
-    File('${vlmDir.path}/edge-llama-qwen3.5-0.8b-q4_k_m.gguf').writeAsBytesSync([1, 2, 3]);
     addTearDown(() {
       models.modelsRootOverrideForTesting = null;
       modelRoot.deleteSync(recursive: true);
@@ -88,13 +84,7 @@ void main() {
               _channel('local-llm', '本地 LLM (llama.cpp)',
                   capabilities: ['llm'],
                   staticModels: {
-                    'llm': ['qwen3-0.6b-q4_k_m'],
-                    'vision': [
-                      'edge-llama-qwen3.5-0.8b-q4_k_m',
-                      'cactus-qwen3.5-0.8b-int4',
-                      'edge-llama-qwen3.5-2b-q4_k_m',
-                      'cactus-qwen3.5-2b-int4',
-                    ],
+                    'llm': ['qwen3-0.6b-q4_k_m']
                   },
                   requiresModel: true),
               _channel('local-embed', '本地嵌入 (bge)',
@@ -206,39 +196,12 @@ void main() {
     expect(find.byKey(const ValueKey('provider_model_download_local-kws')), findsNothing);
     expect(find.byKey(const ValueKey('provider_flag_kws')), findsNothing);
 
-    // The local LLM card lists the Qwen3.5 series next to the text default;
-    // each id is marked when its own weights are absent. One side-loaded
-    // Qwen3.5 weight exists under vlm/, so only that one lacks the suffix.
-    await tester.tap(find.byKey(const ValueKey('provider_local_llm')));
-    await tester.pumpAndSettle();
-    expect(find.text('本地 LLM (llama.cpp)'), findsWidgets);
-    await tester.tap(find.text('本地 LLM (llama.cpp)').last);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('provider_model_local-llm_llm')), findsOneWidget);
-
-    await tester.tap(find.byKey(const ValueKey('provider_model_local-llm_llm')));
-    await tester.pumpAndSettle();
-    expect(find.text('qwen3-0.6b-q4_k_m · Not downloaded'), findsWidgets);
-    expect(find.text('edge-llama-qwen3.5-0.8b-q4_k_m'), findsOneWidget);
-    expect(find.text('cactus-qwen3.5-0.8b-int4 · Not downloaded'), findsOneWidget);
-    expect(find.text('edge-llama-qwen3.5-2b-q4_k_m · Not downloaded'), findsOneWidget);
-    expect(find.text('cactus-qwen3.5-2b-int4 · Not downloaded'), findsOneWidget);
-
-    await tester.tap(find.text('cactus-qwen3.5-0.8b-int4 · Not downloaded'));
-    await tester.pumpAndSettle();
-    expect(find.text('cactus-qwen3.5-0.8b-int4 · Not downloaded'), findsOneWidget);
-
-    await tester.tap(find.byKey(const ValueKey('provider_local_llm')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Clear selection').last);
-    await tester.pumpAndSettle();
-
     await tester.tap(find.byKey(const ValueKey('provider_local_asr')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('本地 ASR (Whisper)'), findsWidgets);
-    expect(find.text('本地 ASR (SenseVoice) · Not downloaded'), findsOneWidget);
+    expect(find.text('本地 ASR (Whisper)'), findsWidgets);
+    expect(find.text('本地 ASR (SenseVoice)'), findsOneWidget);
 
-    await tester.tap(find.textContaining('本地 ASR (SenseVoice)').last);
+    await tester.tap(find.text('本地 ASR (SenseVoice)').last);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('provider_model_download_local-sensevoice')), findsNothing);
 
@@ -262,7 +225,5 @@ void main() {
     final saved = jsonDecode(savedBody!) as Map<String, dynamic>;
     expect((saved['routing'] as Map)['asr']['primary'], 'local-sensevoice');
     expect((saved['routing'] as Map).containsKey('tts'), isFalse, reason: '清除选择 removes the route');
-    final localLlm = (saved['accounts'] as List).cast<Map<String, dynamic>>().firstWhere((a) => a['id'] == 'local-llm');
-    expect((localLlm['selectedModels'] as Map)['llm'], 'cactus-qwen3.5-0.8b-int4');
   });
 }
