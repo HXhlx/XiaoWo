@@ -10,27 +10,27 @@ the invariant they affect and update the matching guard test.
 
 ## Identity
 
-### Omi IDs and adapter-native IDs are separate namespaces
+### 小蜗 IDs and adapter-native IDs are separate namespaces
 
 `session_id`, `run_id`, `attempt_id`, `binding_id`, `artifact_id`,
-`delegation_id`, and `grant_id` are Omi-owned. Adapter-native session IDs are
+`delegation_id`, and `grant_id` are 小蜗-owned. Adapter-native session IDs are
 opaque adapter data and live only in `adapter_bindings.adapter_native_session_id`
 or explicitly named compatibility fields such as `adapterSessionId` and
 `legacyAdapterSessionId`.
 
 Guard surface:
 
-- `assertAdapterBindingContract` rejects adapters that return an Omi session ID
+- `assertAdapterBindingContract` rejects adapters that return a 小蜗 session ID
   as their native session ID.
 - `assertAdapterAttemptResultContract` rejects terminal results that conflate or
   drift away from the binding's adapter-native ID.
 - `runtime-adapter.test.ts` pins both failure modes.
 
-### An Omi session ID does not change when bindings change
+### A 小蜗 session ID does not change when bindings change
 
 Adapter changes, stale native sessions, process restarts, and model or MCP
 compatibility changes create a new binding generation or attempt under the same
-Omi session/run as appropriate.
+小蜗 session/run as appropriate.
 
 Guard surface:
 
@@ -73,9 +73,9 @@ Guard surface:
 
 ## Authority
 
-### Owner authority comes from active Omi context
+### Owner authority comes from active 小蜗 context
 
-The active owner for a control operation comes from the Omi request, run, or
+The active owner for a control operation comes from the 小蜗 request, run, or
 attempt context. Tool-supplied `ownerId` values are guards: they can reject a
 request, but they do not authorize it.
 
@@ -251,13 +251,13 @@ Guard surface:
 - `stableMcpServerConfig` strips request-scoped MCP env keys before hashing.
 - `mcpServersForBinding` strips request-scoped env from the MCP servers a
   binding receives, but keeps the process-scoped tool relay socket
-  (`OMI_BRIDGE_PIPE`) on Omi's own `omi-tools` server, and only there:
+  (`OMI_BRIDGE_PIPE`) on 小蜗's own `omi-tools` server, and only there:
   external adapters launch that server from the binding's config. No other
   server entry in a binding carries it.
 - `RuntimeAdapter.effectiveMcpServers` documents adapter mutation behavior.
 - `run-attempt-lifecycle.test.ts` covers request-scoped env changes,
   adapter-stripped MCP sets, and the relay socket reaching only `omi-tools`;
-  `runtime-stdio-contract.test.ts` covers an external adapter calling an Omi
+  `runtime-stdio-contract.test.ts` covers an external adapter calling a 小蜗
   tool through the server it launched.
 
 ### Process-local bindings are pinned or stale
@@ -302,7 +302,7 @@ run's boundary or override an existing session's adapter.
 For model-driven external surfaces, that selector is valid only when the
 current user explicitly names the exact provider. The external-surface policy
 normalizes a matching provider, strips an invented/stale/mismatched provider,
-and therefore defaults generic delegation to the managed Omi adapter before the
+and therefore defaults generic delegation to the managed 小蜗 adapter before the
 kernel mints a child session. A signed desktop UI selection remains explicit
 user control and follows the same provider-boundary rules.
 

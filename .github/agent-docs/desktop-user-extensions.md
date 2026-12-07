@@ -231,7 +231,7 @@ Start the read-only local OAuth fixture with
 `python3 desktop/macos/scripts/mcp-marketplace-fixture.py`; it prints its loopback
 endpoint and performs no external calls. Its inert token is not an authentication
 boundary. The fixture validates PKCE/resource/redirect and one-time redemption
-only to exercise Omi's client journey. Keep actual account connections separate.
+only to exercise 小蜗's client journey. Keep actual account connections separate.
 
 ## Server status
 

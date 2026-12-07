@@ -126,7 +126,7 @@ def _publishing_action_is_successful(action: Any) -> bool:
 def distribution_decision(build: Any, *, platform: str) -> DistributionDecision:
     """Return whether a build may advance the named platform baseline.
 
-    ``distribution_evidence`` is an Omi-owned normalized contract, not a
+    ``distribution_evidence`` is a 小蜗-owned normalized contract, not a
     claim about any provider's wire payload.  Unknown fields are rejected so
     a provider response cannot accidentally look verified after a schema
     change.

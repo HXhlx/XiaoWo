@@ -7,7 +7,7 @@ Related: `backend/models/transcript_segment.py` (`combine_segments`), `backend/u
 
 ## Problem statement
 
-An open design question in the FAL postprocess pipeline asks whether Omi should **store non-beautified (raw) transcript segments and beautify on read**, instead of persisting the already-merged list written today.
+An open design question in the FAL postprocess pipeline asks whether 小蜗 should **store non-beautified (raw) transcript segments and beautify on read**, instead of persisting the already-merged list written today.
 
 That change would touch the identity, encryption, live WebSocket delta, edit, LLM, sync, and search contracts that treat `transcript_segments` as a single canonical list. This note evaluates current behavior, tradeoffs, migration risk, and a recommended follow-up. **It does not authorize or schedule the migration.**
 

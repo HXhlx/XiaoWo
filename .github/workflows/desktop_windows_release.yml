@@ -384,7 +384,7 @@ jobs:
           # Create the release if the plan job did not (idempotent on re-run).
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release create "$RELEASE_TAG" \
-              --title "Omi for Windows ${VERSION} (beta)" \
+              --title "小蜗 for Windows ${VERSION} (beta)" \
               --notes "$NOTES" \
               --prerelease
           fi

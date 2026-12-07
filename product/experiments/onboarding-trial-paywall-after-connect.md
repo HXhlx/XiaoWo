@@ -8,9 +8,9 @@ The constant is turned on only by the change that lands every item under "Blocki
 at the end of this page. Do not activate the rule before that.
 
 **Question.** Does offering the 7-day trial after the Connect step, instead of right after
-sign-up, cut early trial cancels without losing paying Omi owners?
+sign-up, cut early trial cancels without losing paying 小蜗 owners?
 
-**Why.** Onboarding trial starts Nov 17 to 28, followed for 48 hours: people with no Omi paired
+**Why.** Onboarding trial starts Nov 17 to 28, followed for 48 hours: people with no 小蜗 paired
 cancelled in the app at 17.3% (39/225), people who paired at 6.3% (38/599). Two reviewed timelines
 started a trial in seconds, skipped Connect within 6 seconds and cancelled within a day. Plaud and
 Fieldy both offer their plan after pairing.

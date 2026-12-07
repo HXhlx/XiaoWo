@@ -2,7 +2,7 @@
   "id": "chat-apps-funnel",
   "kind": "question",
   "owner": "Messaging channels",
-  "question": "Of the people who start connecting a chat app from the Omi app, how many finish linking, how many later disconnect, and how many ask to be told when WhatsApp arrives, per channel, namespace and build? Link success is confirmed by the app seeing the new link; the server's link records remain the authority.",
+  "question": "Of the people who start connecting a chat app from the 小蜗 app, how many finish linking, how many later disconnect, and how many ask to be told when WhatsApp arrives, per channel, namespace and build? Link success is confirmed by the app seeing the new link; the server's link records remain the authority.",
   "query": "contracts/analytics/consumers/chat-apps-funnel.sql",
   "events": [
     "chatAppConnectStarted",

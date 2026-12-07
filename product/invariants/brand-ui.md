@@ -14,7 +14,7 @@ the inverse color for content on the accent. No purple hues, glows, or gradients
 
 - Desktop SwiftUI (`OmiTheme` and views)
 - Flutter app UI
-- Web marketing / admin UI that ships under the Omi brand
+- Web marketing / admin UI that ships under the 小蜗 brand
 
 ## Guard tests
 

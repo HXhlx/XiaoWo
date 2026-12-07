@@ -45,14 +45,6 @@ class OnDeviceLlmSurface implements LlmSurface {
   /// switched models on the card) reloads it.
   Future<LlamaEngine> _ensureEngine(String? model) async {
     final root = await modelsRoot();
-    // A multimodal GGUF under vlm/ serves text chat too; only when neither
-    // the downloader's llm/ artifact nor a vlm/ weight exists is the card
-    // actually missing a model.
-    final multimodalPath = File('$root/vlm/${model ?? _defaultModel}.gguf');
-    if (!await isOnDeviceModelDownloaded('local-llm') && !await multimodalPath.exists()) {
-      throw LlmException(
-          'on-device llm model not downloaded (请在供应商卡片里下载本地 LLM 模型)');
-    }
     final modelPath = await _findModelFile(root, model);
     final existing = _engine;
     if (existing != null && _loadedPath == modelPath) return existing;
@@ -68,28 +60,17 @@ class OnDeviceLlmSurface implements LlmSurface {
     return engine;
   }
 
-  /// The card's model id maps to `llm/<id>.gguf` under the models root —
-  /// whichever model the user picked on the card is the one that loads. A
-  /// second model (0.6B → 1.7B) only needs its catalog entry and download
-  /// registration; nothing here changes.
+  /// The card's model id maps to `llm/<id>.gguf` or the scene download's
+  /// `vlm/<id>.gguf`. A selected id with no weights throws: loading a
+  /// different gguf would silently answer as the wrong model.
   Future<String> _findModelFile(String root, String? model) async {
-    final named = '$root/llm/${model ?? _defaultModel}.gguf';
-    if (await File(named).exists()) return named;
-    // A multimodal GGUF can also answer text-only chat; the scene download
-    // keeps its weights under vlm/ and does not duplicate them into llm/.
-    final multimodal = '$root/vlm/${model ?? _defaultModel}.gguf';
-    if (await File(multimodal).exists()) return multimodal;
-    // The picker may name a model that was never downloaded: fall back to
-    // the only gguf present (whatever the downloader fetched).
-    for (final dirPath in ['$root/llm', '$root/vlm']) {
-      final dir = Directory(dirPath);
-      if (await dir.exists()) {
-        for (final f in await dir.list().toList()) {
-          if (f is File && f.path.endsWith('.gguf') && await f.length() > 0) return f.path;
-        }
-      }
+    final id = model ?? _defaultModel;
+    for (final dir in const ['llm', 'vlm']) {
+      final path = '$root/$dir/$id.gguf';
+      final file = File(path);
+      if (await file.exists() && await file.length() > 0) return path;
     }
-    throw LlmException('no gguf under $root/llm or $root/vlm (重新下载本地 LLM 模型)');
+    throw LlmException('on-device llm model $id not downloaded (请在供应商卡片里下载或放置 $id.gguf)');
   }
 
   /// Card id of the model the downloader registers; also the reply's
@@ -112,12 +93,10 @@ class OnDeviceLlmSurface implements LlmSurface {
     return chat;
   }
 
-  SamplerParams _sampler(double? temperature) =>
-      SamplerParams(temperature: temperature ?? 0.7, topP: 0.9);
+  SamplerParams _sampler(double? temperature) => SamplerParams(temperature: temperature ?? 0.7, topP: 0.9);
 
   @override
-  Future<LlmReply> complete(List<Map<String, String>> messages,
-      {String? model, double? temperature}) async {
+  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
     final chat = await _chatFor(messages, model: model);
     final buffer = StringBuffer();
     try {
@@ -141,10 +120,10 @@ class OnDeviceLlmSurface implements LlmSurface {
   }
 
   @override
-  Stream<String> stream(List<Map<String, String>> messages,
-      {String? model, double? temperature}) async* {
+  Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) async* {
     final chat = await _chatFor(messages, model: model);
-    final raw = chat.generate(sampler: _sampler(temperature), maxTokens: maxTokens)
+    final raw = chat
+        .generate(sampler: _sampler(temperature), maxTokens: maxTokens)
         .map((event) => switch (event) {
               TokenEvent() => event.text,
               DoneEvent() => event.trailingText,
@@ -179,8 +158,7 @@ class OnDeviceLlmSurface implements LlmSurface {
         // 1080x2400 frames tokenize to ~2500+ image tokens, which would
         // blow nCtx=2048 at eval; clamp dynamic resolution so prompt +
         // image + reply always fit.
-        multimodalParams: MultimodalParams(
-            mmprojPath: mmprojPath, useGpu: false, imageMaxTokens: 1024),
+        multimodalParams: MultimodalParams(mmprojPath: mmprojPath, useGpu: false, imageMaxTokens: 1024),
       );
       _visionEngine = engine;
       _visionPath = modelPath;

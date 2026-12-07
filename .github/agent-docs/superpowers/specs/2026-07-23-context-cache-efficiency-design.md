@@ -92,7 +92,7 @@ The 64-turn fixture's `recentTurns` payload was 47,166 characters. The oldest 56
 - Binding replacement, eviction, or daemon restart: discard the cursor and send a complete snapshot.
 - Dynamic sources, run state, capabilities, and the full context-plan metadata continue to be sent every turn.
 
-The cursor is in-memory and keyed by Omi's binding ID. It is committed only after the adapter returns, so a pre-dispatch failure cannot falsely claim hydration. A changed turn is additive in the next delta; existing provider conversation content is never rewritten.
+The cursor is in-memory and keyed by 小蜗's binding ID. It is committed only after the adapter returns, so a pre-dispatch failure cannot falsely claim hydration. A changed turn is additive in the next delta; existing provider conversation content is never rewritten.
 
 This is the workable form of Candidate A for the actual architecture. Placing a marker “N turns back” inside each repeated JSON string would not create an independent cache segment, and after front truncation its cumulative prefix would miss every mature turn.
 

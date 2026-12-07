@@ -1,13 +1,13 @@
 # INV-AGENT-*: Agent control-plane contracts
 
 **Status:** locked
-**Statement:** Omi owns session/run/attempt identity, authority, and lifecycle;
+**Statement:** 小蜗 owns session/run/attempt identity, authority, and lifecycle;
 adapters are bound under that control plane. Future PRs that touch the runtime
 must name the invariant they affect and update the matching guard test.
 
 ## MUST NOT
 
-- Conflate Omi IDs with adapter-native session IDs.
+- Conflate 小蜗 IDs with adapter-native session IDs.
 - Authorize control operations from tool-supplied `ownerId` alone.
 - Allow more than one non-terminal attempt with execution authority per run.
 - Key request-scoped state by bare `requestId` under concurrent clients.

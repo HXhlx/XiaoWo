@@ -83,7 +83,7 @@ class ConversationStore {
         .toList();
   }
 
-  /// Omi encodes the user's own speech as speaker `SPEAKER_00` by default and
+  /// 小蜗 encodes the user's own speech as speaker `SPEAKER_00` by default and
   /// flags it with `is_user`; the local build keeps that convention.
   static bool _isUserSpeaker(String? speaker) => speaker == null || speaker == 'SPEAKER_00';
 

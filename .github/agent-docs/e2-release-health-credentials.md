@@ -358,7 +358,7 @@ Include sessions.
 - Whether Play `versionCode` equals Codemagic `BUILD_NUMBER` for every
   production track.
 - ASC crash-free field name inside the xcode-metrics payload; sample
-  delay for Omi's population.
+  delay for 小蜗's population.
 - Who is Play Account Owner vs Firebase Owner vs Apple Account Holder if
   they are not the same person.
 - Whether mobile production git tags encode `+BUILD_NUMBER`.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and digest the immutable Omi desktop release manifest v1.
+"""Validate and digest the immutable 小蜗 desktop release manifest v1.
 
 This module is intentionally stdlib-only so candidate, beta, and stable
 workflows can use the exact same contract on clean runners. The detached

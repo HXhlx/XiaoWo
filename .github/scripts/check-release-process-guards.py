@@ -632,10 +632,10 @@ def check_desktop_codemagic_release() -> list[str]:
     elif release_index == -1 or smoke_index > release_index:
         errors.append("desktop signed artifact smoke must run before Create GitHub release")
     if beta_smoke_index == -1:
-        errors.append("desktop release must run the signed Omi Beta artifact smoke in a distinct provider step")
+        errors.append("desktop release must run the signed 小蜗 Beta artifact smoke in a distinct provider step")
     elif release_index == -1 or not (smoke_index < beta_smoke_index < release_index):
         errors.append(
-            "desktop signed Omi Beta artifact smoke must run after stable smoke and before Create GitHub release"
+            "desktop signed 小蜗 Beta artifact smoke must run after stable smoke and before Create GitHub release"
         )
     if promotion_index == -1 or release_index == -1 or promotion_index < release_index:
         errors.append("desktop release must promote the signed candidate after GitHub publication")

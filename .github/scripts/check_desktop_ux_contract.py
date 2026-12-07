@@ -95,7 +95,7 @@ RULES: tuple[Rule, ...] = (
     Rule(
         "raw-system-font",
         re.compile(r"\.font\(\.system\(size:"),
-        "Use `.scaledFont(size: OmiType.<rung>)` — `.system(size:)` skips Omi's typeface and the "
+        "Use `.scaledFont(size: OmiType.<rung>)` — `.system(size:)` skips 小蜗's typeface and the "
         "user's text-size setting.",
         (THEME_DIR,),
     ),

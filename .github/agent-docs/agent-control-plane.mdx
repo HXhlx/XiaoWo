@@ -1,20 +1,20 @@
-# Omi Agent Control Plane and Subagent Architecture Specification
+# 小蜗 Agent Control Plane and Subagent Architecture Specification
 
 **Status:** Locked for phased implementation
 **Date:** 2026-06-23
 **Phase 1 implementation baseline:** `desktop/macos/agent` TypeScript runtime
 **Normative terms:** **MUST**, **MUST NOT**, **SHOULD**, and **MAY** are requirements levels.
 
-This document is the long-term source of truth for Omi's agent control plane and subagent architecture. Future implementation plans and tickets should reference this document instead of redefining the same session, run, adapter, event, and migration semantics.
+This document is the long-term source of truth for 小蜗's agent control plane and subagent architecture. Future implementation plans and tickets should reference this document instead of redefining the same session, run, adapter, event, and migration semantics.
 
 For the short enforceable contract used by reviewers and guard tests, see
 [agent-control-plane-invariants](./agent-control-plane-invariants.mdx).
 
 ## 1. Executive decision
 
-Omi is the agent control plane. ACP, pi-mono, Hermes, OpenClaw, AgentVM, A2A agents, and future runtimes are execution adapters beneath it.
+小蜗 is the agent control plane. ACP, pi-mono, Hermes, OpenClaw, AgentVM, A2A agents, and future runtimes are execution adapters beneath it.
 
-The canonical product object is an Omi `AgentSession`. Every user turn or delegated objective is an Omi `AgentRun`. Every concrete execution or retry of that run is a `RunAttempt`. Runtime-native session IDs are opaque `AdapterBinding` data and are never Omi session IDs.
+The canonical product object is a 小蜗 `AgentSession`. Every user turn or delegated objective is a 小蜗 `AgentRun`. Every concrete execution or retry of that run is a `RunAttempt`. Runtime-native session IDs are opaque `AdapterBinding` data and are never 小蜗 session IDs.
 
 Phase 1 MUST evolve the existing `desktop/macos/agent` TypeScript runtime into the first `omi-agentd`. It MUST NOT begin with a Rust rewrite or a separate new service.
 
@@ -23,7 +23,7 @@ The implementation MUST introduce a durable runtime kernel above the existing ha
 ## 2. Non-negotiable invariants
 
 1. `task_id`, `session_id`, `run_id`, `attempt_id`, and adapter-native session IDs are distinct identifiers.
-2. An Omi session ID never changes because the selected adapter changes, an adapter process restarts, a native session becomes stale, or execution moves to another runtime node.
+2. A 小蜗 session ID never changes because the selected adapter changes, an adapter process restarts, a native session becomes stale, or execution moves to another runtime node.
 3. Every accepted user query creates exactly one `AgentRun`.
 4. Every time control is handed to an adapter for that run, the kernel creates a `RunAttempt`.
 5. Retries and failover create new attempts under the same run; follow-up user messages create new runs in the same session.
@@ -33,9 +33,9 @@ The implementation MUST introduce a durable runtime kernel above the existing ha
 9. Silence, unchanged terminal output, UI dismissal, or process disappearance never means success.
 10. Run completion is determined only by a terminal kernel state persisted by the control plane.
 11. Cancellation acknowledgement means the kernel accepted and dispatched the cancellation request; it MUST NOT falsely claim that an adapter stopped unless the adapter confirmed or the worker terminated.
-12. Omi long-term memory and agent-session history remain separate systems. Agent output may produce memory candidates, but agents do not directly establish canonical memories.
+12. 小蜗 long-term memory and agent-session history remain separate systems. Agent output may produce memory candidates, but agents do not directly establish canonical memories.
 13. Phase 1 MUST NOT create another in-memory session authority alongside the kernel.
-14. Owner authority for control operations comes from Omi request context. Tool-supplied `ownerId` values are guards only; they may reject a request but MUST NOT become the active owner.
+14. Owner authority for control operations comes from 小蜗 request context. Tool-supplied `ownerId` values are guards only; they may reject a request but MUST NOT become the active owner.
 15. Request-scoped control and tool-relay paths MUST carry `clientId` and `requestId` together. A bare `requestId` is not globally unique under concurrent clients.
 16. Request and client IDs are correlation, never execution authority; physical tool execution requires a persisted run/attempt invocation claim.
 17. A session's adapter, model profile, working directory, credential scope, and execution role are one immutable, generation-numbered profile. Defaults apply only to future sessions.
@@ -61,7 +61,7 @@ Specific correctness issues that Phase 1 was required to fix:
 - ACP retries recursively call `handleQuery`, hiding whether a fresh execution occurred.
 - ACP process exit clears all in-memory session mappings.
 - pi-mono advertises session resume even though its synthetic sessions do not survive a process restart.
-- Task chat stored adapter-native ACP IDs in message rows and had no canonical Omi session identity.
+- Task chat stored adapter-native ACP IDs in message rows and had no canonical 小蜗 session identity.
 - Cancellation is an uncorrelated notification with no acknowledgement contract.
 - Parallel floating pills achieve isolation by multiplying UI-owned processes rather than using a scheduler and worker pool.
 
@@ -69,7 +69,7 @@ The post-Phase-1 baseline is the local TypeScript control plane in `desktop/maco
 owns canonical session/run/attempt lifecycle, `AgentStore` persists that lifecycle in SQLite, ACP and pi-mono
 execute through `RuntimeAdapter`, Swift uses `AgentRuntimeProcess` plus projection stores rather than owning
 runtime authority, and local control tools operate through the kernel. Runtime-native IDs remain adapter bindings
-or explicitly named compatibility fields; they are not Omi session IDs.
+or explicitly named compatibility fields; they are not 小蜗 session IDs.
 
 ## 4. Target architecture
 
@@ -85,7 +85,7 @@ flowchart TB
     ACP[ACP adapter pool]
     Pi[pi-mono adapter pool]
     Future[Hermes / OpenClaw / AgentVM / A2A adapters]
-    Broker[Omi capability broker and MCP]
+    Broker[小蜗 capability broker and MCP]
     Journal[Conversation journal and backend outbox]
     Context[Execution profiles and context snapshots]
 
@@ -137,7 +137,7 @@ Phase 1 MUST introduce `AgentRuntimeKernel` above the current `HarnessAdapter` i
 
 `HarnessAdapter` MUST NOT become the canonical session or lifecycle API. It lacks:
 
-- Omi session, run, and attempt identity;
+- 小蜗 session, run, and attempt identity;
 - durable persistence;
 - native-session adoption and resume fidelity;
 - ordered events and replay;
@@ -171,7 +171,7 @@ export interface RuntimeAdapter {
 }
 ```
 
-The adapter contract uses Omi IDs only for correlation; adapters never create or persist those IDs.
+The adapter contract uses 小蜗 IDs only for correlation; adapters never create or persist those IDs.
 
 Implementation rules:
 
@@ -203,10 +203,10 @@ One concrete execution of a run by one adapter worker. Attempts make retries, st
 
 ### 6.4 `AdapterBinding`
 
-The opaque relationship between an Omi session and a runtime-native session. Bindings have generations and resume fidelity:
+The opaque relationship between a 小蜗 session and a runtime-native session. Bindings have generations and resume fidelity:
 
 - `native`: the runtime can resume its own durable state;
-- `reconstructed`: Omi can reconstruct sufficient context from canonical data;
+- `reconstructed`: 小蜗 can reconstruct sufficient context from canonical data;
 - `none`: native state does not survive worker/process loss.
 
 ACP bindings are normally `native`. Current pi-mono bindings are `none`.
@@ -589,7 +589,7 @@ For a run using adapter `A`:
 - ACP native IDs are stored only in `adapter_bindings.adapter_native_session_id`.
 - Successful `session/resume` establishes or revalidates a `native` binding.
 - A stale native session failure creates a new attempt and a new binding generation.
-- Process restart does not delete the Omi session or run history.
+- Process restart does not delete the 小蜗 session or run history.
 
 ### 10.3 pi-mono
 
@@ -905,7 +905,7 @@ Every outbound query-scoped message includes:
 ```text
 protocolVersion
 requestId
-sessionId       # canonical Omi session ID
+sessionId       # canonical 小蜗 session ID
 runId
 attemptId
 eventId, when durable
@@ -961,16 +961,16 @@ Cancellation acknowledgement:
 
 ### 13.6 Request and control context propagation
 
-Every owner-scoped control operation runs under a canonical Omi control context:
+Every owner-scoped control operation runs under a canonical 小蜗 control context:
 
 ```ts
 type ControlContext = {
-  ownerId: string;       // Omi/Firebase owner from the active request context
+  ownerId: string;       // 小蜗/Firebase owner from the active request context
   clientId: string;      // bridge/client handle identity
   requestId: string;     // request identity scoped by clientId
-  sessionId?: string;    // canonical Omi session ID
-  runId?: string;        // canonical Omi run ID
-  attemptId?: string;    // canonical Omi attempt ID
+  sessionId?: string;    // canonical 小蜗 session ID
+  runId?: string;        // canonical 小蜗 run ID
+  attemptId?: string;    // canonical 小蜗 attempt ID
   adapterId?: string;    // runtime adapter handling the request
   source: "jsonl" | "omi-tools" | "mcp" | "kernel";
 }
@@ -978,7 +978,7 @@ type ControlContext = {
 
 Rules:
 
-- `ownerId` is authority only when it comes from the active Omi request/control context.
+- `ownerId` is authority only when it comes from the active 小蜗 request/control context.
 - A tool-supplied or adapter-supplied `ownerId` is only a guard. If present, it must match the active context owner or the operation is rejected.
 - No owner-scoped path may fall back to process-global mutable owner state when `clientId`/`requestId` context is expected but absent.
 - Internal maps and queues MUST key request-scoped state by `(clientId, requestId)`, not `requestId` alone.
@@ -1004,7 +1004,7 @@ Rules:
 - Multi-agent admission records each child as soon as the kernel accepts it. If
   a later sibling fails, the handler immediately cancels every admitted child;
   any cleanup failure returns the admitted run IDs and cancellation receipts.
-- Query-scoped tool relay messages MUST carry all available Omi correlation fields: `protocolVersion`, `clientId`, `requestId`, `sessionId`, `runId`, `attemptId`, adapter IDs, and explicitly named adapter-native compatibility fields. Request/client IDs remain tracing fields; only the persisted invocation claim authorizes execution.
+- Query-scoped tool relay messages MUST carry all available 小蜗 correlation fields: `protocolVersion`, `clientId`, `requestId`, `sessionId`, `runId`, `attemptId`, adapter IDs, and explicitly named adapter-native compatibility fields. Request/client IDs remain tracing fields; only the persisted invocation claim authorizes execution.
 - Adapter subprocess environments and adapter-to-daemon relay messages are one contract. If the daemon sets `OMI_REQUEST_ID` and `OMI_CLIENT_ID`, the adapter relay MUST serialize them onto any tool-use message that depends on request ownership.
 - Long-lived adapter workers MUST NOT rely on launch-time environment variables as per-attempt context. They MUST refresh active run/attempt capability context through a per-attempt channel before execution, and relay tools MUST read that channel when emitting invocation messages.
 - Missing run/attempt authority for an owner-scoped physical effect is a hard error even when request correlation is present. An operation may omit it only when it is explicitly unscoped and safe by design.
@@ -1049,7 +1049,7 @@ For one release, the Node facade SHOULD accept current v1 `query`, `interrupt`, 
 
 ### 14.1 Interpretation
 
-`task_chat_messages` is a read-only legacy source. Its `acpSessionId` values are adapter-native ACP session IDs; they MUST NOT be copied into `sessions.session_id` or reinterpreted as Omi IDs. New task/workstream turns use the kernel conversation journal and `TaskChatState` is only its projection.
+`task_chat_messages` is a read-only legacy source. Its `acpSessionId` values are adapter-native ACP session IDs; they MUST NOT be copied into `sessions.session_id` or reinterpreted as 小蜗 IDs. New task/workstream turns use the kernel conversation journal and `TaskChatState` is only its projection.
 
 ### 14.2 Migration strategy
 
@@ -1071,7 +1071,7 @@ Use lazy, idempotent import on first workstream-chat access:
 
 No new `agentSessionId` column is required in the legacy task-message database because canonical surface/session mapping is durable in `omi-agentd`.
 
-The current action-item `chatSessionId = task.id` marker is a separate legacy scheduler/deduplication field. It MUST NOT be repurposed to store an Omi agent session ID.
+The current action-item `chatSessionId = task.id` marker is a separate legacy scheduler/deduplication field. It MUST NOT be repurposed to store a 小蜗 agent session ID.
 
 ## 15. Canonical status projection
 
@@ -1128,8 +1128,8 @@ Required sequence:
 
 The Phase 1 baseline includes seven hand-written local control tools: `list_agent_sessions`, `get_agent_run`,
 `cancel_agent_run`, `inspect_agent_artifacts`, `update_agent_artifact_lifecycle`, `send_agent_message`, and
-`delegate_agent`. `send_agent_message` creates a follow-up run in an existing Omi session. `delegate_agent`
-creates or continues a distinct child Omi session linked to a parent run and records the delegation through
+`delegate_agent`. `send_agent_message` creates a follow-up run in an existing 小蜗 session. `delegate_agent`
+creates or continues a distinct child 小蜗 session linked to a parent run and records the delegation through
 kernel-owned state.
 
 Observe/manage-by-id tools (`list_agent_sessions`, `get_agent_run`, `cancel_agent_run`,
@@ -1152,7 +1152,7 @@ A child result returns a summary, artifacts, verified effects, usage, and open q
 
 ### 16.4 Delegation versus floating-pill tools
 
-`delegate_agent` is the canonical control-plane delegation path. It creates or continues an Omi child
+`delegate_agent` is the canonical control-plane delegation path. It creates or continues a 小蜗 child
 `AgentSession`, `AgentRun`, and `Delegation` through kernel-owned state.
 
 The existing `spawn_agent` and `manage_agent_pills` tools remain the floating-bar UI workflow for now. They start and
@@ -1194,7 +1194,7 @@ However:
 
 The following remain dangerous and are deliberate temporary debt:
 
-- selecting `allow_always` can create broader runtime state than a run-scoped Omi grant represents;
+- selecting `allow_always` can create broader runtime state than a run-scoped 小蜗 grant represents;
 - `--dangerously-skip-permissions` bypasses runtime checks in the legacy tmux path;
 - user-installed pi-mono extensions execute inside the adapter subprocess trust boundary.
 
@@ -1220,14 +1220,14 @@ Phase 1 may continue accepting explicit model IDs through the compatibility faca
 ### 18.2 Context boundary
 
 - A delegated child receives minimal explicit context, not the complete parent transcript by default.
-- Omi memories are retrieved through scoped Omi tools/MCP.
+- 小蜗 memories are retrieved through scoped 小蜗 tools/MCP.
 - Agent outputs may create `memory_candidate` artifacts with provenance and uncertainty.
 - The memory ingestion pipeline decides whether a candidate becomes a canonical memory.
 - Canonical memories created from agent work record the originating run ID.
 
 ## 19. Standards and future adapters
 
-These standards remain edge protocols, not Omi's internal domain model:
+These standards remain edge protocols, not 小蜗's internal domain model:
 
 - ACP: interactive coding-harness adapter.
 - MCP: capability and context plane.
@@ -1236,7 +1236,7 @@ These standards remain edge protocols, not Omi's internal domain model:
 - OpenClaw: preserve the distinction between native subagents and ACP harness sessions.
 - AgentVM: becomes another runtime node and placement target.
 
-No external standard may redefine Omi session, run, attempt, grant, or artifact identity.
+No external standard may redefine 小蜗 session, run, attempt, grant, or artifact identity.
 
 ## 20. Smallest implementation sequence
 
@@ -1285,7 +1285,7 @@ No external standard may redefine Omi session, run, attempt, grant, or artifact 
 2. Translate adapter events into current `text_delta`, tool, thinking/progress, result, and error messages with correlation fields.
 3. Translate current `interrupt` to `runs.cancel`.
 4. Keep `warmup` as a scheduler hint, not session authority.
-5. Keep `invalidate_session` as binding invalidation, not Omi session deletion.
+5. Keep `invalidate_session` as binding invalidation, not 小蜗 session deletion.
 
 **Exit condition:** Current `AgentBridge.query(...)` behavior passes compatibility tests while all execution flows through the kernel.
 
@@ -1301,7 +1301,7 @@ No external standard may redefine Omi session, run, attempt, grant, or artifact 
 ### Step 6 — canonical surface identities
 
 1. Main chat passes a stable chat surface reference.
-2. Task chat passes `task_id`, lazily adopts the latest legacy ACP ID, and stores Omi and ACP IDs separately.
+2. Task chat passes `task_id`, lazily adopts the latest legacy ACP ID, and stores 小蜗 and ACP IDs separately.
 3. Floating pills pass their pill UUID as the external reference.
 4. All three surfaces subscribe to canonical status.
 5. `TaskAgentStatusRegistry` becomes a projection adapter rather than an authority.
@@ -1313,8 +1313,8 @@ No external standard may redefine Omi session, run, attempt, grant, or artifact 
 Phase 1 baseline:
 
 1. Read/control tools run against the kernel.
-2. `send_agent_message` creates a follow-up run in an existing Omi session.
-3. Transactional delegation and `delegate_agent` create or continue child Omi sessions.
+2. `send_agent_message` creates a follow-up run in an existing 小蜗 session.
+3. Transactional delegation and `delegate_agent` create or continue child 小蜗 sessions.
 4. Artifact metadata is exposed through local kernel tools; richer product UI for artifacts remains a later phase.
 
 ## 21. First code files to change
@@ -1394,7 +1394,7 @@ The immediate next wave is:
    - current v1 query maps to canonical session/run/attempt;
    - `resume` becomes an ACP binding only;
    - current outbound callbacks still receive expected message types;
-   - `invalidate_session` invalidates a binding, not the Omi session.
+   - `invalidate_session` invalidates a binding, not the 小蜗 session.
    - owner isolation is enforced for missing IDs, duplicate request IDs, duplicate request IDs across clients, and run-id-only interrupts.
 
 8. **Update `pi-mono-adapter.test.ts`**
@@ -1406,7 +1406,7 @@ The immediate next wave is:
 
 9. **`control-context-property.test.ts`**
    - generate owner/client/request/run/attempt combinations across query, interrupt, control-tool, and relay paths;
-   - assert owner-scoped operations either use the active Omi owner or reject;
+   - assert owner-scoped operations either use the active 小蜗 owner or reject;
    - assert tool-supplied `ownerId` never becomes authority;
    - assert request context maps are keyed by `(clientId, requestId)`.
 
@@ -1428,8 +1428,8 @@ The immediate next wave is:
 2. **Task-chat legacy migration**
    - latest `acpSessionId` becomes an ACP binding;
    - canonical session is resolved by task ID;
-   - Omi session ID is never written into `acpSessionId`;
-   - stale ACP resume retains the same Omi session.
+   - 小蜗 session ID is never written into `acpSessionId`;
+   - stale ACP resume retains the same 小蜗 session.
 
 3. **Status projection**
    - main chat, task chat, and pill statuses follow canonical run events;
@@ -1437,7 +1437,7 @@ The immediate next wave is:
    - process restart produces `orphaned` status rather than silent completion.
 
 4. **Protocol v2 parsing**
-   - result exposes Omi, run, attempt, and adapter IDs separately;
+   - result exposes 小蜗, run, attempt, and adapter IDs separately;
    - cancellation acknowledgement parses correctly;
    - deprecated `sessionId` retains legacy native behavior.
 
@@ -1446,11 +1446,11 @@ The immediate next wave is:
 These acceptance criteria describe the Phase 1 baseline contract and remain the regression guard for the merged
 implementation:
 
-1. Every main-chat, task-chat, and floating-pill query returns durable Omi `session_id`, `run_id`, and `attempt_id` values.
+1. Every main-chat, task-chat, and floating-pill query returns durable 小蜗 `session_id`, `run_id`, and `attempt_id` values.
 2. Restarting the Node daemon preserves canonical sessions, runs, bindings, events, and terminal statuses.
 3. ACP and pi-mono both execute through `RuntimeAdapter` and the kernel.
 4. ACP native IDs and pi-mono synthetic IDs appear only as adapter bindings or explicitly named compatibility fields.
-5. Current task `acpSessionId` data lazily migrates without being reinterpreted as an Omi ID.
+5. Current task `acpSessionId` data lazily migrates without being reinterpreted as a 小蜗 ID.
 6. Recursive retry logic is removed; retries create visible attempts.
 7. Every query-scoped outbound message is correlated by request, session, run, and attempt.
 8. Cancellation produces an explicit acknowledgement and a truthful terminal state.
@@ -1475,7 +1475,7 @@ The following are not Phase 1 blockers:
 
 Phase 2 may accept local consolidation that reuses Phase 1 authority without changing the architecture:
 
-- local capability-manifest consolidation for the existing Omi control tools from one canonical source;
+- local capability-manifest consolidation for the existing 小蜗 control tools from one canonical source;
 - artifact write/lifecycle APIs over the existing `artifacts` table;
 - a minimal desktop artifact projection that exposes references and metadata already owned by the kernel;
 - prompt and discoverability alignment that keeps canonical `delegate_agent` delegation distinct from the existing
@@ -1489,8 +1489,8 @@ Still deferred beyond that local consolidation:
 
 ## 25. Long-term direction
 
-After Phase 1, Omi should add a cloud agent directory and relay that owns global routing, runtime registration, single-writer leases, compact status synchronization, and optional artifact synchronization. The local TypeScript daemon remains a runtime node. AgentVM becomes another node. Failover creates a new attempt from a checkpoint rather than moving a live process invisibly.
+After Phase 1, 小蜗 should add a cloud agent directory and relay that owns global routing, runtime registration, single-writer leases, compact status synchronization, and optional artifact synchronization. The local TypeScript daemon remains a runtime node. AgentVM becomes another node. Failover creates a new attempt from a checkpoint rather than moving a live process invisibly.
 
 The durable abstraction remains:
 
-> A globally addressable Omi `AgentSession`, containing durable `AgentRun`s and explicit `RunAttempt`s, executed by selected runtime adapters under Omi-owned grants, with ordered events and concrete artifacts.
+> A globally addressable 小蜗 `AgentSession`, containing durable `AgentRun`s and explicit `RunAttempt`s, executed by selected runtime adapters under 小蜗-owned grants, with ordered events and concrete artifacts.

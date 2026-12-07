@@ -10,7 +10,7 @@ pay: today's steps, a device-first onboarding, or one that ends in a first real 
 - `reid` — Reid's device-first onboarding (PR #21412 prototype) rendered from a web page after
   sign-in and consent (payload `url`); a page that errors or never reports ready falls back to
   control.
-- `yinka` — Yinka's onboarding (PR #21445): Name → Permissions → Language → Connect Omi → a first
+- `yinka` — Yinka's onboarding (PR #21445): Name → Permissions → Language → Connect 小蜗 → a first
   real conversation with its summary and to-dos, the paywall and a rating ask, native.
 New designs join as new arms; the split is set in PostHog, never in code.
 

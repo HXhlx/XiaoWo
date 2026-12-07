@@ -56,9 +56,9 @@ ledger lives with the memory-convergence work that produced it.
 ## Mobile own-voice enrollment direction
 
 There is one voice-teaching experience (David, 2026-11-28): free talk. First
-run's "Tell Omi about your week" step, Home's "Teach Omi your voice" card and
+run's "Tell 小蜗 about your week" step, Home's "Teach 小蜗 your voice" card and
 Settings > Voice Profile all show the same screen. The reader talks about
-anything while the live transcript comes in, through their Omi when one is
+anything while the live transcript comes in, through their 小蜗 when one is
 connected, else the phone microphone. Continue turns the talk into a real
 conversation on Home and uploads it as the voice sample; Skip is always there.
 Personal-life content is never an enrollment requirement. A successful upload,

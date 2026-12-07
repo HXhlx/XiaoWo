@@ -165,7 +165,7 @@ do not add both.
 
 ## 2. Pendant connect
 
-**Task:** the user's Omi (or other BLE device) is the capture source. **Transport:**
+**Task:** the user's 小蜗 (or other BLE device) is the capture source. **Transport:**
 GATT/BLE session is up. Connected-but-not-recording is the outage-looks-like-empty-account
 shape for this intent.
 

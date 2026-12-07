@@ -3,7 +3,7 @@
 #
 # Multiple agents/worktrees building the macOS app used to collide: they all grabbed
 # the same ports (Python 8080, Rust 10201, automation 47777), the same bundle name
-# ("Omi Dev"), and run.sh killed *every* backend by process name. This derives a
+# ("小蜗 Dev"), and run.sh killed *every* backend by process name. This derives a
 # stable, unique "instance" from the current git worktree so each one gets its own
 # ports, its own bundle, and its own pidfile — zero cross-talk, automatically.
 # Pair with desktop/macos/scripts/run-sh-build-lock.sh: build serialization is also
@@ -18,7 +18,7 @@
 #   OMI_DEV_DIR       per-instance pidfile/scratch dir (<worktree>/.dev)
 #
 # The PRIMARY worktree (a normal `git clone`, not a linked `git worktree add`) keeps
-# the historical defaults — offset 0, app name "Omi Dev" — so the main checkout is
+# the historical defaults — offset 0, app name "小蜗 Dev" — so the main checkout is
 # unchanged. Only linked worktrees get isolated values.
 
 _omi_wt="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
@@ -41,7 +41,7 @@ if [ "$_omi_linked" = "1" ]; then
   : "${OMI_APP_NAME:=omi-$OMI_INSTANCE}"
 else
   _omi_off=0
-  : "${OMI_APP_NAME:=Omi Dev}"
+  : "${OMI_APP_NAME:=小蜗 Dev}"
 fi
 
 : "${RUST_PORT:=$((10201 + _omi_off))}"
