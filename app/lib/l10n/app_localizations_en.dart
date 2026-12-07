@@ -12,7 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionExpiredSignInAgain => 'Session expired — sign in again.';
 
   @override
-  String get appTitle => 'Omi';
+  String get appTitle => '小蜗';
 
   @override
   String get conversationTab => 'Conversation';
@@ -131,7 +131,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editPerson => 'Edit Person';
 
   @override
-  String get createPersonHint => 'Create a new person and train Omi to recognize their speech too!';
+  String get createPersonHint => 'Create a new person and train 小蜗 to recognize their speech too!';
 
   @override
   String get speechProfile => 'Voice Profile';
@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotAccessFile => 'Could not access the selected file';
 
   @override
-  String get askOmi => 'Ask Omi';
+  String get askOmi => 'Ask 小蜗';
 
   @override
   String get done => 'Done';
@@ -300,7 +300,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMessagesYet => 'No messages yet!\nWhy don\'t you start a conversation?';
 
   @override
-  String get deletingMessages => 'Deleting your messages from Omi\'s memory…';
+  String get deletingMessages => 'Deleting your messages from 小蜗\'s memory…';
 
   @override
   String get messageCopied => '✨ Message copied to clipboard';
@@ -330,7 +330,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maxFilesLimit => 'You can only upload 4 files at a time';
 
   @override
-  String get chatWithOmi => 'Chat with Omi';
+  String get chatWithOmi => 'Chat with 小蜗';
 
   @override
   String get apps => 'Apps';
@@ -357,7 +357,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unableToFetchApps => 'Unable to fetch apps :(\n\nPlease check your internet connection and try again.';
 
   @override
-  String get aboutOmi => 'About Omi';
+  String get aboutOmi => 'About 小蜗';
 
   @override
   String get privacyPolicy => 'Privacy Policy';
@@ -460,7 +460,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoSyncDescription => 'Automatically sync offline recordings when your device connects';
 
   @override
-  String get omiButtonActions => 'Omi Button Actions';
+  String get omiButtonActions => '小蜗 Button Actions';
 
   @override
   String get deviceSettings => 'Device Settings';
@@ -478,7 +478,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get developerSettings => 'Developer Settings';
 
   @override
-  String get getOmiForMac => 'Get Omi for Mac';
+  String get getOmiForMac => 'Get 小蜗 for Mac';
 
   @override
   String get referralProgram => 'Referral Program';
@@ -559,7 +559,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unpairAndForget => 'Unpair and Forget Device';
 
   @override
-  String get deviceDisconnectedMessage => 'Your Omi has been disconnected 😔';
+  String get deviceDisconnectedMessage => 'Your 小蜗 has been disconnected 😔';
 
   @override
   String get deviceUnpairedMessage =>
@@ -576,7 +576,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceNotConnected => 'Device Not Connected';
 
   @override
-  String get connectDeviceMessage => 'Connect your Omi device to access\ndevice settings and customization';
+  String get connectDeviceMessage => 'Connect your 小蜗 device to access\ndevice settings and customization';
 
   @override
   String get deviceInfoSection => 'Device Information';
@@ -592,7 +592,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get v2UndetectedMessage =>
-      'Offline Sync needs a connected Omi device with SD-card storage. Your current device doesn\'t support it.';
+      'Offline Sync needs a connected 小蜗 device with SD-card storage. Your current device doesn\'t support it.';
 
   @override
   String get endConversation => 'End Conversation';
@@ -676,7 +676,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get conversationTimeout => 'Conversation Timeout';
 
   @override
-  String get conversationTimeoutConfig => 'How long Omi waits in silence before ending a conversation';
+  String get conversationTimeoutConfig => 'How long 小蜗 waits in silence before ending a conversation';
 
   @override
   String get importData => 'Import Data';
@@ -700,7 +700,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get docs => 'Docs';
 
   @override
-  String get yourOmiInsights => 'Your Omi Insights';
+  String get yourOmiInsights => 'Your 小蜗 Insights';
 
   @override
   String get today => 'Today';
@@ -718,13 +718,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noActivityYet => 'No Activity Yet';
 
   @override
-  String get startConversationToSeeInsights => 'Start a conversation with Omi\nto see your usage insights here.';
+  String get startConversationToSeeInsights => 'Start a conversation with 小蜗\nto see your usage insights here.';
 
   @override
   String get listening => 'Listening';
 
   @override
-  String get listeningSubtitle => 'Total time Omi has actively listened.';
+  String get listeningSubtitle => 'Total time 小蜗 has actively listened.';
 
   @override
   String get understanding => 'Understanding';
@@ -769,19 +769,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shareStatsMessage => 'Sharing my Omi stats! (omi.me - your always-on AI assistant)';
+  String get shareStatsMessage => 'Sharing my 小蜗 stats! (omi.me - your always-on AI assistant)';
 
   @override
-  String get sharePeriodToday => 'Today, Omi has:';
+  String get sharePeriodToday => 'Today, 小蜗 has:';
 
   @override
-  String get sharePeriodMonth => 'This month, Omi has:';
+  String get sharePeriodMonth => 'This month, 小蜗 has:';
 
   @override
-  String get sharePeriodYear => 'This year, Omi has:';
+  String get sharePeriodYear => 'This year, 小蜗 has:';
 
   @override
-  String get sharePeriodAllTime => 'So far, Omi has:';
+  String get sharePeriodAllTime => 'So far, 小蜗 has:';
 
   @override
   String shareStatsListened(String minutes) {
@@ -813,7 +813,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noLogFilesFound => 'No log files found.';
 
   @override
-  String get omiDebugLog => 'Omi debug log';
+  String get omiDebugLog => '小蜗 debug log';
 
   @override
   String get logShared => 'Log shared';
@@ -837,7 +837,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportDataDesc => 'Export conversations to a JSON file';
 
   @override
-  String get exportedConversations => 'Exported Conversations from Omi';
+  String get exportedConversations => 'Exported Conversations from 小蜗';
 
   @override
   String get exportShared => 'Export shared';
@@ -1004,7 +1004,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addWordsDesc => 'Names, terms, or uncommon words';
 
   @override
-  String get vocabularyHint => 'Omi, Callie, OpenAI';
+  String get vocabularyHint => '小蜗, Callie, OpenAI';
 
   @override
   String get connect => 'Connect';
@@ -1048,7 +1048,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String authAccessMessage(String appName) {
-    return 'You\'ll need to authorize Omi to access your $appName data. This will open your browser for authentication.';
+    return 'You\'ll need to authorize 小蜗 to access your $appName data. This will open your browser for authentication.';
   }
 
   @override
@@ -1139,7 +1139,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editName => 'Edit Name';
 
   @override
-  String get howShouldOmiCallYou => 'How should Omi call you?';
+  String get howShouldOmiCallYou => 'How should 小蜗 call you?';
 
   @override
   String get enterYourName => 'Enter your name';
@@ -1270,7 +1270,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tellUsPrimaryLanguage => 'Tell us your primary language';
 
   @override
-  String get languageForTranscription => 'Omi uses this language for transcription, summaries, and memories.';
+  String get languageForTranscription => '小蜗 uses this language for transcription, summaries, and memories.';
 
   @override
   String get singleLanguageModeInfo => 'Single Language Mode is enabled. Translation is disabled for higher accuracy.';
@@ -1415,7 +1415,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String authorizeOmiForTasks(String appName) {
-    return 'You\'ll need to authorize Omi to create tasks in your $appName account. This will open your browser for authentication.';
+    return 'You\'ll need to authorize 小蜗 to create tasks in your $appName account. This will open your browser for authentication.';
   }
 
   @override
@@ -1450,13 +1450,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bringYourOwn => 'Bring your own';
 
   @override
-  String get payYourSttProvider => 'Free in Omi. You pay your transcription provider directly.';
+  String get payYourSttProvider => 'Free in 小蜗. You pay your transcription provider directly.';
 
   @override
   String get freeMinutesMonth => '300 free minutes/month included. Unlimited with ';
 
   @override
-  String get omiUnlimited => 'Omi Unlimited';
+  String get omiUnlimited => '小蜗 Unlimited';
 
   @override
   String get hostRequired => 'Host is required';
@@ -1574,11 +1574,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deviceUsesCodec(String device, String reason) {
-    return '$device records in a format this provider can\'t read ($reason), so Omi\'s transcription will be used instead.';
+    return '$device records in a format this provider can\'t read ($reason), so 小蜗\'s transcription will be used instead.';
   }
 
   @override
-  String get omiTranscription => 'Omi Transcription';
+  String get omiTranscription => '小蜗 Transcription';
 
   @override
   String get instantSpeakerLabels => 'Instant speaker labels';
@@ -1718,7 +1718,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bluetoothNeeded =>
-      'Omi needs Bluetooth to connect to your wearable. Please enable Bluetooth and try again.';
+      '小蜗 needs Bluetooth to connect to your wearable. Please enable Bluetooth and try again.';
 
   @override
   String get contactSupport => 'Contact Support?';
@@ -1733,20 +1733,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backgroundActivity => 'Background activity';
 
   @override
-  String get backgroundActivityDesc => 'So Omi keeps capturing when the screen is off or you switch apps.';
+  String get backgroundActivityDesc => 'So 小蜗 keeps capturing when the screen is off or you switch apps.';
 
   @override
   String get locationAccess => 'Location access';
 
   @override
-  String get locationAccessDesc => 'So Omi can note where your conversations happened.';
+  String get locationAccessDesc => 'So 小蜗 can note where your conversations happened.';
 
   @override
   String get notifications => 'Notifications';
 
   @override
   String get notificationsDesc =>
-      'So Omi can send you conversation summaries, task reminders and replies from your apps.';
+      'So 小蜗 can send you conversation summaries, task reminders and replies from your apps.';
 
   @override
   String get locationServiceDisabled => 'Location Service Disabled';
@@ -1762,7 +1762,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please go to device settings and set location permission to \"Always Allow\"';
 
   @override
-  String get lovingOmi => 'Loving Omi?';
+  String get lovingOmi => 'Loving 小蜗?';
 
   @override
   String get maybeLater => 'Not Now';
@@ -1823,7 +1823,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tryAgain => 'Try Again';
 
   @override
-  String get connectOmiOmiGlass => 'Connect Omi / OmiGlass';
+  String get connectOmiOmiGlass => 'Connect 小蜗 / OmiGlass';
 
   @override
   String get continueWithoutDevice => 'Continue Without Device';
@@ -1857,10 +1857,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get termsOfUse => 'Terms of Use';
 
   @override
-  String get omiYourAiCompanion => 'Omi – Your AI Companion';
+  String get omiYourAiCompanion => '小蜗 – Your AI Companion';
 
   @override
-  String get captureEveryMoment => 'Omi records your conversations and writes\nthe summary and to-dos for you.';
+  String get captureEveryMoment => '小蜗 records your conversations and writes\nthe summary and to-dos for you.';
 
   @override
   String get appleWatchSetup => 'Apple Watch Setup';
@@ -1873,7 +1873,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionGrantedNow =>
-      'Permission granted! Now:\n\nOpen the Omi app on your watch and tap \"Continue\" below';
+      'Permission granted! Now:\n\nOpen the 小蜗 app on your watch and tap \"Continue\" below';
 
   @override
   String get needMicrophonePermission =>
@@ -1887,7 +1887,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get troubleshootingSteps =>
-      'Troubleshooting:\n\n1. Ensure Omi is installed on your watch\n2. Open the Omi app on your watch\n3. Look for the permission popup\n4. Tap \"Allow\" when prompted\n5. App on your watch will close - reopen it\n6. Come back and tap \"Continue\" on your iPhone';
+      'Troubleshooting:\n\n1. Ensure 小蜗 is installed on your watch\n2. Open the 小蜗 app on your watch\n3. Look for the permission popup\n4. Tap \"Allow\" when prompted\n5. App on your watch will close - reopen it\n6. Come back and tap \"Continue\" on your iPhone';
 
   @override
   String get recordingStartedSuccessfully => 'Recording started successfully!';
@@ -1910,7 +1910,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectPrimaryLanguage => 'Select your primary language';
 
   @override
-  String get languageBenefits => 'Omi uses this language for transcription, summaries, and memories.';
+  String get languageBenefits => '小蜗 uses this language for transcription, summaries, and memories.';
 
   @override
   String get whatsYourPrimaryLanguage => 'What\'s your primary language?';
@@ -2051,7 +2051,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addFirstMemory => 'Add Your First Memory';
 
   @override
-  String get clearMemoryTitle => 'Clear Omi\'s Memory';
+  String get clearMemoryTitle => 'Clear 小蜗\'s Memory';
 
   @override
   String get clearMemoryMessage => 'All your memories are deleted. This can\'t be undone.';
@@ -2060,7 +2060,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearMemoryButton => 'Clear Memory';
 
   @override
-  String get memoryClearedSuccess => 'Omi\'s memory about you has been cleared';
+  String get memoryClearedSuccess => '小蜗\'s memory about you has been cleared';
 
   @override
   String get noMemoriesToDelete => 'No memories to delete';
@@ -2217,7 +2217,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get translationNoticeMessage =>
-      'Omi translates conversations into your primary language. Update it anytime in Settings → Profiles.';
+      '小蜗 translates conversations into your primary language. Update it anytime in Settings → Profiles.';
 
   @override
   String get pleaseCheckInternetConnection => 'Please check your internet connection and try again';
@@ -2407,7 +2407,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicyTitle => 'Privacy Policy';
 
   @override
-  String get omiSttProvider => 'Omi';
+  String get omiSttProvider => '小蜗';
 
   @override
   String labelCopied(String label) {
@@ -2421,7 +2421,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createKeyToGetStarted => 'Create a key to get started';
 
   @override
-  String get setWhenConversationsAutoEnd => 'How long Omi waits in silence before ending a conversation';
+  String get setWhenConversationsAutoEnd => 'How long 小蜗 waits in silence before ending a conversation';
 
   @override
   String get importDataFromOtherSources => 'Import data from other sources';
@@ -2534,7 +2534,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checksForAudioFiles => 'Checks for audio files on the SD Card';
 
   @override
-  String get omiSyncsAudioFiles => 'Omi then syncs the audio files with the server';
+  String get omiSyncsAudioFiles => '小蜗 then syncs the audio files with the server';
 
   @override
   String get serverProcessesAudio => 'The server processes the audio files and creates memories';
@@ -2543,7 +2543,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youreAllSet => 'You\'re all set!';
 
   @override
-  String get startUsingOmi => 'Start Using Omi';
+  String get startUsingOmi => 'Start Using 小蜗';
 
   @override
   String get back => 'Back';
@@ -2625,7 +2625,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showAll => 'Show All';
 
   @override
-  String get noTasksForToday => 'No tasks for today.\nAsk Omi for more tasks or create manually.';
+  String get noTasksForToday => 'No tasks for today.\nAsk 小蜗 for more tasks or create manually.';
 
   @override
   String get dailyScore => 'DAILY SCORE';
@@ -2770,7 +2770,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createNewApp => 'Create New App';
 
   @override
-  String get buildSubmitCustomOmiApp => 'Build and submit your custom Omi app';
+  String get buildSubmitCustomOmiApp => 'Build and submit your custom 小蜗 app';
 
   @override
   String get submittingYourApp => 'Submitting your app…';
@@ -2818,7 +2818,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get submitAppTermsAgreement =>
-      'By submitting this app, I agree to the Omi AI Terms of Service and Privacy Policy';
+      'By submitting this app, I agree to the 小蜗 AI Terms of Service and Privacy Policy';
 
   @override
   String get submitApp => 'Submit App';
@@ -2863,7 +2863,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'This app will access your data. Omi AI is not responsible for how your data is used, modified, or deleted by this app';
+      'This app will access your data. 小蜗 AI is not responsible for how your data is used, modified, or deleted by this app';
 
   @override
   String get installApp => 'Install App';
@@ -3204,7 +3204,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get upgradeToPro => 'Upgrade to Omi Pro';
 
   @override
-  String get getOmiDevice => 'Get Omi Device';
+  String get getOmiDevice => 'Get 小蜗 Device';
 
   @override
   String get loadingMemories => 'Loading memories…';
@@ -3258,7 +3258,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get makeAllMemoriesPublic => 'Make All Memories Public';
 
   @override
-  String get permanentlyRemoveAllMemories => 'Permanently remove all memories from Omi';
+  String get permanentlyRemoveAllMemories => 'Permanently remove all memories from 小蜗';
 
   @override
   String get allMemoriesAreNowPrivate => 'All memories are now private';
@@ -3267,7 +3267,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allMemoriesAreNowPublic => 'All memories are now public';
 
   @override
-  String get clearOmisMemory => 'Clear Omi\'s Memory';
+  String get clearOmisMemory => 'Clear 小蜗\'s Memory';
 
   @override
   String clearMemoryConfirmation(int count) {
@@ -3275,10 +3275,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get omisMemoryCleared => 'Omi\'s memory about you has been cleared';
+  String get omisMemoryCleared => '小蜗\'s memory about you has been cleared';
 
   @override
-  String get welcomeToOmi => 'Welcome to Omi';
+  String get welcomeToOmi => 'Welcome to 小蜗';
 
   @override
   String get continueWithApple => 'Continue with Apple';
@@ -3340,7 +3340,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tellUsHowYouWouldLikeToBeAddressed =>
-      'Tell us how you\'d like to be addressed. This helps personalize your Omi experience.';
+      'Tell us how you\'d like to be addressed. This helps personalize your 小蜗 experience.';
 
   @override
   String charactersCount(int count) {
@@ -3361,7 +3361,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get screenRecordingDescription =>
-      'Omi needs screen recording permission to capture system audio from your browser-based meetings.';
+      '小蜗 needs screen recording permission to capture system audio from your browser-based meetings.';
 
   @override
   String get accessibility => 'Accessibility';
@@ -3371,7 +3371,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accessibilityDescription =>
-      'Omi needs accessibility permission to detect when you join Zoom, Meet, or Teams meetings in your browser.';
+      '小蜗 needs accessibility permission to detect when you join Zoom, Meet, or Teams meetings in your browser.';
 
   @override
   String get pleaseWait => 'Please wait…';
@@ -3404,10 +3404,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceAndPeople => 'Voice & People';
 
   @override
-  String get teachOmiYourVoice => 'Teach Omi your voice';
+  String get teachOmiYourVoice => 'Teach 小蜗 your voice';
 
   @override
-  String get tellOmiWhoSaidIt => 'Tell Omi who said it 🗣️';
+  String get tellOmiWhoSaidIt => 'Tell 小蜗 who said it 🗣️';
 
   @override
   String get payment => 'Payment';
@@ -3419,7 +3419,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preferences => 'Preferences';
 
   @override
-  String get helpImproveOmiBySharing => 'Help improve Omi by sharing anonymized analytics data';
+  String get helpImproveOmiBySharing => 'Help improve 小蜗 by sharing anonymized analytics data';
 
   @override
   String get deleteAccount => 'Delete Account';
@@ -3444,7 +3444,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpDescription =>
-      'To connect Omi with other applications to read, search, and manage your memories and conversations. Create a key to get started.';
+      'To connect 小蜗 with other applications to read, search, and manage your memories and conversations. Create a key to get started.';
 
   @override
   String get apiKeys => 'API Keys';
@@ -3479,7 +3479,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get triggersWhenDaySummaryGenerated => 'Triggers when day summary is generated.';
 
   @override
-  String get tryLatestExperimentalFeatures => 'Try the latest experimental features from Omi Team.';
+  String get tryLatestExperimentalFeatures => 'Try the latest experimental features from 小蜗 Team.';
 
   @override
   String get transcriptionServiceDiagnosticStatus => 'Transcription service diagnostic status';
@@ -3550,7 +3550,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get letOmiChooseAutomatically => 'Let Omi choose the best app automatically';
+  String get letOmiChooseAutomatically => 'Let 小蜗 choose the best app automatically';
 
   @override
   String get deleteConversationConfirmation => 'Delete this conversation? This can\'t be undone.';
@@ -3674,7 +3674,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get translatedByOmi => 'translated by Omi';
+  String get translatedByOmi => 'translated by 小蜗';
 
   @override
   String get backToConversations => 'Back to Conversations';
@@ -3736,7 +3736,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customVocabularyHeader => 'CUSTOM VOCABULARY';
 
   @override
-  String get addWordsDescription => 'Add words that Omi should recognize during transcription.';
+  String get addWordsDescription => 'Add words that 小蜗 should recognize during transcription.';
 
   @override
   String get enterWordsHint => 'Enter words (comma separated)';
@@ -3806,7 +3806,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteKnowledgeGraphQuestion => 'Delete Knowledge Graph?';
 
   @override
-  String get connectOmiWithAI => 'Connect Omi with AI assistants';
+  String get connectOmiWithAI => 'Connect 小蜗 with AI assistants';
 
   @override
   String get noAPIKeys => 'No API keys. Create one to get started.';
@@ -3839,7 +3839,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get holdOnPreparingForm => 'Hold on, we are preparing the form for you';
 
   @override
-  String get bySubmittingYouAgreeToOmi => 'By submitting, you agree to Omi ';
+  String get bySubmittingYouAgreeToOmi => 'By submitting, you agree to 小蜗 ';
 
   @override
   String get termsAndPrivacyPolicy => 'Terms & Privacy Policy';
@@ -3996,7 +3996,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataAccessNoticeDescription =>
-      'This app will access your data. Omi AI is not responsible for how your data is used, modified, or deleted by this app';
+      'This app will access your data. 小蜗 AI is not responsible for how your data is used, modified, or deleted by this app';
 
   @override
   String get copyUrl => 'Copy URL';
@@ -4081,14 +4081,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get omiApiKeys => 'Omi API Keys';
+  String get omiApiKeys => '小蜗 API Keys';
 
   @override
   String get apiKeysDescription =>
-      'API Keys are used for authentication when your app communicates with the Omi server. They allow your application to create memories and access other Omi services securely.';
+      'API Keys are used for authentication when your app communicates with the 小蜗 server. They allow your application to create memories and access other 小蜗 services securely.';
 
   @override
-  String get aboutOmiApiKeys => 'About Omi API Keys';
+  String get aboutOmiApiKeys => 'About 小蜗 API Keys';
 
   @override
   String get yourNewKey => 'Your new key:';
@@ -4309,7 +4309,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get omiTraining => 'Omi Training';
+  String get omiTraining => '小蜗 Training';
 
   @override
   String get trainingDataProgram => 'Training Data Program';
@@ -4435,7 +4435,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unlimitedConversations => 'Unlimited conversations';
 
   @override
-  String get askOmiAnything => 'Ask Omi anything about your life';
+  String get askOmiAnything => 'Ask 小蜗 anything about your life';
 
   @override
   String get unlockOmiInfiniteMemory => 'Unlimited memories';
@@ -4587,7 +4587,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get minutes => 'minutes';
 
   @override
-  String get omiHas => 'Omi has:';
+  String get omiHas => '小蜗 has:';
 
   @override
   String get premiumMinutesUsed => 'Premium minutes used.';
@@ -4716,7 +4716,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Recent conversations play instantly from your phone. Omi keeps the last 7 days, up to 2 GB, and always keeps audio that hasn\'t uploaded yet. Choose Always to keep everything.';
+      'Recent conversations play instantly from your phone. 小蜗 keeps the last 7 days, up to 2 GB, and always keeps audio that hasn\'t uploaded yet. Choose Always to keep everything.';
 
   @override
   String get cloudStorageEnabled => 'Cloud storage enabled';
@@ -4950,7 +4950,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enableApps => 'Enable Apps';
 
   @override
-  String get omiAppName => 'Omi';
+  String get omiAppName => '小蜗';
 
   @override
   String get showMore => 'show more ↓';
@@ -4974,18 +4974,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkingAppleWatch => 'Checking Apple Watch…';
 
   @override
-  String get installOmiOnAppleWatch => 'Install Omi on your\nApple Watch';
+  String get installOmiOnAppleWatch => 'Install 小蜗 on your\nApple Watch';
 
   @override
   String get installOmiOnAppleWatchDescription =>
-      'To use your Apple Watch with Omi, you need to install the Omi app on your watch first.';
+      'To use your Apple Watch with 小蜗, you need to install the 小蜗 app on your watch first.';
 
   @override
-  String get openOmiOnAppleWatch => 'Open Omi on your\nApple Watch';
+  String get openOmiOnAppleWatch => 'Open 小蜗 on your\nApple Watch';
 
   @override
   String get openOmiOnAppleWatchDescription =>
-      'The Omi app is installed on your Apple Watch. Open it and tap Start to begin.';
+      'The 小蜗 app is installed on your Apple Watch. Open it and tap Start to begin.';
 
   @override
   String get openWatchApp => 'Open Watch App';
@@ -4995,14 +4995,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unableToOpenWatchApp =>
-      'Unable to open Apple Watch app. Please manually open the Watch app on your Apple Watch and install Omi from the \"Available Apps\" section.';
+      'Unable to open Apple Watch app. Please manually open the Watch app on your Apple Watch and install 小蜗 from the \"Available Apps\" section.';
 
   @override
   String get appleWatchConnectedSuccessfully => 'Apple Watch connected successfully!';
 
   @override
   String get appleWatchNotReachable =>
-      'Apple Watch still not reachable. Please make sure the Omi app is open on your watch.';
+      'Apple Watch still not reachable. Please make sure the 小蜗 app is open on your watch.';
 
   @override
   String errorCheckingConnection(String error) {
@@ -5077,7 +5077,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSummary => 'No summary';
 
   @override
-  String get updateOmiFirmware => 'Update Omi firmware';
+  String get updateOmiFirmware => 'Update 小蜗 firmware';
 
   @override
   String get anErrorOccurredTryAgain => 'An error occurred. Please try again.';
@@ -5086,7 +5086,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBackSimple => 'Welcome back';
 
   @override
-  String get addVocabularyDescription => 'Add words that Omi should recognize during transcription.';
+  String get addVocabularyDescription => 'Add words that 小蜗 should recognize during transcription.';
 
   @override
   String get enterWordsCommaSeparated => 'Enter words (comma separated)';
@@ -5247,13 +5247,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wrappedNoDataAvailable => 'No data available';
 
   @override
-  String get wrappedOmiLifeRecap => 'Omi Life Recap';
+  String get wrappedOmiLifeRecap => '小蜗 Life Recap';
 
   @override
   String get wrappedSwipeUpToBegin => 'Swipe up to begin';
 
   @override
-  String get wrappedShareText => 'My 2025, remembered by Omi ✨ omi.me/wrapped';
+  String get wrappedShareText => 'My 2025, remembered by 小蜗 ✨ omi.me/wrapped';
 
   @override
   String get wrappedFailedToShare => 'Failed to share. Please try again.';
@@ -5274,7 +5274,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wrappedMy2025 => 'My 2025';
 
   @override
-  String get wrappedRememberedByOmi => 'remembered by Omi';
+  String get wrappedRememberedByOmi => 'remembered by 小蜗';
 
   @override
   String get wrappedMostFunDay => 'Most Fun';
@@ -5490,7 +5490,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationFrequency => 'Notification Frequency';
 
   @override
-  String get controlNotificationFrequency => 'Control how often Omi sends you proactive notifications.';
+  String get controlNotificationFrequency => 'Control how often 小蜗 sends you proactive notifications.';
 
   @override
   String get yourScore => 'Your score';
@@ -5516,7 +5516,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationFrequencyDescription =>
-      'Control how often Omi sends you proactive notifications and reminders.';
+      'Control how often 小蜗 sends you proactive notifications and reminders.';
 
   @override
   String get sliderOff => 'Off';
@@ -5708,7 +5708,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noRecordings => 'No Recordings';
 
   @override
-  String get audioFromOmiWillAppearHere => 'Audio from your Omi device will appear here';
+  String get audioFromOmiWillAppearHere => 'Audio from your 小蜗 device will appear here';
 
   @override
   String get deleteProcessed => 'Delete Processed';
@@ -5981,7 +5981,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get omiTranscriptionOptimized =>
-      'Omi\'s live transcription is built for real-time conversations and labels who said what.';
+      '小蜗\'s live transcription is built for real-time conversations and labels who said what.';
 
   @override
   String get reset => 'Reset';
@@ -6069,13 +6069,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get writeReviewOptional => 'Write a review (optional)';
 
   @override
-  String get setupQuestionsIntro => 'Help us improve Omi by answering a few questions.  🫶 💜';
+  String get setupQuestionsIntro => 'Help us improve 小蜗 by answering a few questions.  🫶 💜';
 
   @override
   String get setupQuestionProfession => '1. What do you do?';
 
   @override
-  String get setupQuestionUsage => '2. Where do you plan to use your Omi?';
+  String get setupQuestionUsage => '2. Where do you plan to use your 小蜗?';
 
   @override
   String get setupQuestionAge => '3. What\'s your age range?';
@@ -6589,23 +6589,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get batteryFullyChargedTitle => 'Omi is fully charged';
+  String get batteryFullyChargedTitle => '小蜗 is fully charged';
 
   @override
-  String get batteryFullyChargedBody => 'Your Omi device is fully charged. Feel free to unplug!';
+  String get batteryFullyChargedBody => 'Your 小蜗 device is fully charged. Feel free to unplug!';
 
   @override
-  String get deviceDisconnectedNotificationTitle => 'Your Omi Device Disconnected';
+  String get deviceDisconnectedNotificationTitle => 'Your 小蜗 Device Disconnected';
 
   @override
-  String get deviceDisconnectedNotificationBody => 'Please reconnect to continue using your Omi.';
+  String get deviceDisconnectedNotificationBody => 'Please reconnect to continue using your 小蜗.';
 
   @override
   String get firmwareUpdateAvailable => 'Firmware Update Available';
 
   @override
   String firmwareUpdateAvailableDescription(String version) {
-    return 'A new firmware update ($version) is available for your Omi device. Would you like to update now?';
+    return 'A new firmware update ($version) is available for your 小蜗 device. Would you like to update now?';
   }
 
   @override
@@ -6643,7 +6643,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get almostDone => 'Almost done…';
 
   @override
-  String get omiSays => 'Omi says';
+  String get omiSays => '小蜗 says';
 
   @override
   String get analyzingYourData => 'Analyzing your data…';
@@ -6884,7 +6884,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextButton => 'Next';
 
   @override
-  String get connectOmiDevice => 'Connect Omi Device';
+  String get connectOmiDevice => 'Connect 小蜗 Device';
 
   @override
   String planSwitchingDescriptionWithTitle(String title) {
@@ -6916,7 +6916,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transcriptionJsonPlaceholder => 'Paste your JSON configuration here…';
 
   @override
-  String get transcriptionSourceOmi => 'Omi';
+  String get transcriptionSourceOmi => '小蜗';
 
   @override
   String get pricePlaceholder => '0.00';
@@ -6940,7 +6940,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get actionItemReminderTitle => 'Omi Reminder';
+  String get actionItemReminderTitle => '小蜗 Reminder';
 
   @override
   String deviceDisconnectedTitle(String deviceName) {
@@ -6968,7 +6968,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingComplete => 'Complete';
 
   @override
-  String get onboardingWelcomeToOmi => 'Welcome to Omi';
+  String get onboardingWelcomeToOmi => 'Welcome to 小蜗';
 
   @override
   String get onboardingTellUsAboutYourself => 'Tell us about yourself';
@@ -7076,14 +7076,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountAddSignInMethodDetails =>
-      'Add a way to sign in to this Omi account. Your plan, recordings and integrations stay with this account.';
+      'Add a way to sign in to this 小蜗 account. Your plan, recordings and integrations stay with this account.';
 
   @override
   String get accountSignInConflictTitle => 'This sign-in belongs to another account';
 
   @override
   String get accountSignInConflictDetails =>
-      'You’re still signed in here. Each Omi account keeps its plan, recordings and integrations.';
+      'You’re still signed in here. Each 小蜗 account keeps its plan, recordings and integrations.';
 
   @override
   String get accountSignInMethodAdded => 'Sign-in method added';
@@ -7718,13 +7718,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportAnIssue => 'Report an Issue';
 
   @override
-  String get pairingTitleOmi => 'Turn on Omi';
+  String get pairingTitleOmi => 'Turn on 小蜗';
 
   @override
-  String get pairingDescOmi => 'Press the button until Omi vibrates. A red light means it\'s on and ready to pair.';
+  String get pairingDescOmi => 'Press the button until 小蜗 vibrates. A red light means it\'s on and ready to pair.';
 
   @override
-  String get pairingTitleOmiDevkit => 'Put Omi DevKit in pairing mode';
+  String get pairingTitleOmiDevkit => 'Put 小蜗 DevKit in pairing mode';
 
   @override
   String get pairingDescOmiDevkit =>
@@ -7773,7 +7773,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairingTitleAppleWatch => 'Connect Apple Watch';
 
   @override
-  String get pairingDescAppleWatch => 'Install and open the Omi app on your Apple Watch, then tap Connect in the app.';
+  String get pairingDescAppleWatch => 'Install and open the 小蜗 app on your Apple Watch, then tap Connect in the app.';
 
   @override
   String get pairingTitleNeoOne => 'Put Neo One in pairing mode';
@@ -7868,7 +7868,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingWhatIKnowAboutYouTitle => 'Here is what I know about you';
 
   @override
-  String get onboardingWhatIKnowAboutYouDescription => 'This map updates as Omi learns from your conversations.';
+  String get onboardingWhatIKnowAboutYouDescription => 'This map updates as 小蜗 learns from your conversations.';
 
   @override
   String get apiEnvironment => 'API Environment';
@@ -7919,7 +7919,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasksOverdue => 'Overdue';
 
   @override
-  String get phoneCallsWithOmi => 'Phone Calls with Omi';
+  String get phoneCallsWithOmi => 'Phone Calls with 小蜗';
 
   @override
   String get phoneCallsSubtitle => 'Make calls with real-time transcription';
@@ -8121,11 +8121,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showTasksOnHomepage => 'Show Tasks on homepage';
 
   @override
-  String get phoneCallsUnlimitedOnly => 'Phone Calls via Omi';
+  String get phoneCallsUnlimitedOnly => 'Phone Calls via 小蜗';
 
   @override
   String get phoneCallsUpsellSubtitle =>
-      'Make calls through Omi and get real-time transcription, automatic summaries, and more. Available exclusively for Unlimited plan subscribers.';
+      'Make calls through 小蜗 and get real-time transcription, automatic summaries, and more. Available exclusively for Unlimited plan subscribers.';
 
   @override
   String get phoneCallsUpsellFeature1 => 'Real-time transcription of every call';
@@ -8203,7 +8203,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fairUseAboutBody =>
-      'Omi is designed for personal conversations, meetings, and live interactions. Usage is measured by time spent speaking, not time connected. If your usage is far above normal personal use, you\'ll get a warning first. Continued heavy use can slow down or limit transcription.';
+      '小蜗 is designed for personal conversations, meetings, and live interactions. Usage is measured by time spent speaking, not time connected. If your usage is far above normal personal use, you\'ll get a warning first. Continued heavy use can slow down or limit transcription.';
 
   @override
   String fairUseCaseRefCopied(String caseRef) {
@@ -8242,7 +8242,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get improveConnectionContent =>
-      'We\'ve improved how Omi stays connected to your device. To activate this, please go to the Device Info page, tap \"Disconnect Device\", and then pair your device again.';
+      'We\'ve improved how 小蜗 stays connected to your device. To activate this, please go to the Device Info page, tap \"Disconnect Device\", and then pair your device again.';
 
   @override
   String get improveConnectionAction => 'Got It';
@@ -8253,7 +8253,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get omisStorage => 'Omi\'s Storage';
+  String get omisStorage => '小蜗\'s Storage';
 
   @override
   String get phoneStorage => 'Phone Storage';
@@ -8298,7 +8298,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneStorageDesc =>
-      'When Omi reconnects, recordings are automatically transferred to your phone as a temporary holding area before uploading.';
+      'When 小蜗 reconnects, recordings are automatically transferred to your phone as a temporary holding area before uploading.';
 
   @override
   String get cloudStorageDesc =>
@@ -8327,11 +8327,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionsPageDescription =>
-      'Omi uses these to connect to your device, record audio, keep working in the background, send reminders, and note where conversations happened.';
+      '小蜗 uses these to connect to your device, record audio, keep working in the background, send reminders, and note where conversations happened.';
 
   @override
   String get permissionsRequiredDescription =>
-      'Omi needs a few permissions to work properly. Please grant them to continue.';
+      '小蜗 needs a few permissions to work properly. Please grant them to continue.';
 
   @override
   String get permissionsSetupTitle => 'Get the best experience';
@@ -8423,7 +8423,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackTitleFoundAlternative => 'What are you switching to?';
 
   @override
-  String get feedbackTitleNotUsing => 'What would make you use Omi more?';
+  String get feedbackTitleNotUsing => 'What would make you use 小蜗 more?';
 
   @override
   String get feedbackSubtitleTooExpensive => 'Your feedback helps us find the right balance.';
@@ -8441,7 +8441,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackSubtitleFoundAlternative => 'We\'d love to learn what caught your eye.';
 
   @override
-  String get feedbackSubtitleNotUsing => 'We want to make Omi more useful for you.';
+  String get feedbackSubtitleNotUsing => 'We want to make 小蜗 more useful for you.';
 
   @override
   String get deviceDiagnostics => 'Device Diagnostics';
@@ -8661,7 +8661,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appleHealthManageNote =>
-      'Omi accesses Apple Health through Apple\'s HealthKit framework. You can revoke access anytime in iOS Settings.';
+      '小蜗 accesses Apple Health through Apple\'s HealthKit framework. You can revoke access anytime in iOS Settings.';
 
   @override
   String get appleHealthConnectCta => 'Connect to Apple Health';
@@ -8676,32 +8676,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appleHealthFeatureChatTitle => 'Chat about your health';
 
   @override
-  String get appleHealthFeatureChatDesc => 'Ask Omi about your steps, sleep, heart rate, and workouts.';
+  String get appleHealthFeatureChatDesc => 'Ask 小蜗 about your steps, sleep, heart rate, and workouts.';
 
   @override
   String get appleHealthFeatureReadOnlyTitle => 'Read-only access';
 
   @override
-  String get appleHealthFeatureReadOnlyDesc => 'Omi never writes to Apple Health or modifies your data.';
+  String get appleHealthFeatureReadOnlyDesc => '小蜗 never writes to Apple Health or modifies your data.';
 
   @override
   String get appleHealthFeatureSecureTitle => 'Secure sync';
 
   @override
-  String get appleHealthFeatureSecureDesc => 'Your Apple Health data syncs privately to your Omi account.';
+  String get appleHealthFeatureSecureDesc => 'Your Apple Health data syncs privately to your 小蜗 account.';
 
   @override
   String get appleHealthDeniedTitle => 'Apple Health access denied';
 
   @override
   String get appleHealthDeniedBody =>
-      'Omi doesn\'t have permission to read your Apple Health data. Enable it in iOS Settings → Privacy & Security → Health → Omi.';
+      '小蜗 doesn\'t have permission to read your Apple Health data. Enable it in iOS Settings → Privacy & Security → Health → 小蜗.';
 
   @override
   String get deleteFlowReasonTitle => 'Why are you leaving?';
 
   @override
-  String get deleteFlowReasonSubtitle => 'Your feedback helps us improve Omi for everyone.';
+  String get deleteFlowReasonSubtitle => 'Your feedback helps us improve 小蜗 for everyone.';
 
   @override
   String get deleteReasonPrivacy => 'Privacy concerns';
@@ -8725,7 +8725,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteReasonOther => 'Other';
 
   @override
-  String get deletePauseInsteadTitle => 'Pause Omi Instead?';
+  String get deletePauseInsteadTitle => 'Pause 小蜗 Instead?';
 
   @override
   String get deletePauseInsteadSubtitle => 'Stop recording and keep everything. Come back anytime.';
@@ -8741,7 +8741,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You stay signed in. Resume recording anytime. Your subscription continues unchanged.';
 
   @override
-  String get pauseOmiButton => 'Pause Omi';
+  String get pauseOmiButton => 'Pause 小蜗';
 
   @override
   String get continueDeletingButton => 'Continue Deleting';
@@ -8750,7 +8750,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteFlowFeedbackTitle => 'Tell us more';
 
   @override
-  String get deleteFlowFeedbackSubtitle => 'What would have made Omi work for you?';
+  String get deleteFlowFeedbackSubtitle => 'What would have made 小蜗 work for you?';
 
   @override
   String get deleteFlowFeedbackHint => 'Optional — your thoughts help us build a better product.';
@@ -8912,14 +8912,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chatQuotaSubtitle => 'AI chat messages used with Omi this month.';
+  String get chatQuotaSubtitle => 'AI chat messages used with 小蜗 this month.';
 
   @override
   String get chatQuotaExceededReply =>
-      'You\'ve hit your monthly limit. Upgrade to keep chatting with Omi without restrictions.';
+      'You\'ve hit your monthly limit. Upgrade to keep chatting with 小蜗 without restrictions.';
 
   @override
-  String get voiceResponseAudio => 'Speak Omi responses aloud';
+  String get voiceResponseAudio => 'Speak 小蜗 responses aloud';
 
   @override
   String get voiceResponseMode => 'Voice Response';
@@ -8952,7 +8952,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceMode => 'Voice Mode';
 
   @override
-  String get quickActionAskOmi => 'Ask Omi Anything';
+  String get quickActionAskOmi => 'Ask 小蜗 Anything';
 
   @override
   String get record => 'Record';
@@ -9064,14 +9064,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncInProgress => 'Sync in progress';
 
   @override
-  String get syncStatusUploaded => 'Uploaded · processing on Omi';
+  String get syncStatusUploaded => 'Uploaded · processing on 小蜗';
 
   @override
   String get deleteWhileProcessingTitle => 'Still Processing';
 
   @override
   String get deleteWhileProcessingMessage =>
-      'This recording is already uploaded and Omi is processing it. Deleting it here removes the phone\'s copy. If processing fails, Omi can\'t retry from this phone.';
+      'This recording is already uploaded and 小蜗 is processing it. Deleting it here removes the phone\'s copy. If processing fails, 小蜗 can\'t retry from this phone.';
 
   @override
   String get syncCardAllBackedUp => 'All recordings synced';
@@ -9088,7 +9088,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncCardProcessing => 'Processing on Omi…';
+  String get syncCardProcessing => 'Processing on 小蜗…';
 
   @override
   String get syncCardWaitingInternet => 'Waiting for internet';
@@ -9106,19 +9106,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncFlowIntro =>
-      'Recordings are transferred from your device to this phone and stored locally, then uploaded to Omi\'s server where they\'re transcribed and turned into conversations.';
+      'Recordings are transferred from your device to this phone and stored locally, then uploaded to 小蜗\'s server where they\'re transcribed and turned into conversations.';
 
   @override
   String get syncStepUpload => 'Sync';
 
   @override
-  String get syncStepUploadDesc => 'Your recording is sent to Omi\'s server';
+  String get syncStepUploadDesc => 'Your recording is sent to 小蜗\'s server';
 
   @override
   String get syncStepProcess => 'Transcribe';
 
   @override
-  String get syncStepProcessDesc => 'Omi turns the audio into a conversation';
+  String get syncStepProcessDesc => '小蜗 turns the audio into a conversation';
 
   @override
   String get syncStepBackedUp => 'Conversation ready';
@@ -9133,7 +9133,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncStatusConversationCreated => 'Conversation created';
 
   @override
-  String get syncCardUploadingTitle => 'Uploading to Omi';
+  String get syncCardUploadingTitle => 'Uploading to 小蜗';
 
   @override
   String get syncCardDownloadingTitle => 'Downloading from your device';
@@ -9170,7 +9170,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncCardThrottlePaused => 'Syncing paused briefly — it will resume automatically';
 
   @override
-  String get syncCardBackendBusy => 'Omi servers are busy — your recordings will sync once capacity returns';
+  String get syncCardBackendBusy => '小蜗 servers are busy — your recordings will sync once capacity returns';
 
   @override
   String get unableToDetermineFirmwareVersion => 'Unable to determine current firmware version';
@@ -9206,11 +9206,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backgroundModeTitle => 'Background Mode';
 
   @override
-  String get backgroundModeDescription => 'Keep your Omi recording even when the app is fully closed.';
+  String get backgroundModeDescription => 'Keep your 小蜗 recording even when the app is fully closed.';
 
   @override
   String get backgroundModeUnavailable =>
-      'Background Mode is not available because no compatible device is connected. Connect an Omi, OpenGlass, or Friend Pendant device to use this feature.';
+      'Background Mode is not available because no compatible device is connected. Connect an 小蜗, OpenGlass, or Friend Pendant device to use this feature.';
 
   @override
   String get regenerateRecap => 'Regenerate Recap';
@@ -9228,11 +9228,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recapRegenerateNoConversations => 'No conversations to summarize for this day.';
 
   @override
-  String get syncCustomSttWarningTitle => 'Sync uses Omi transcription';
+  String get syncCustomSttWarningTitle => 'Sync uses 小蜗 transcription';
 
   @override
   String get syncCustomSttWarningMessage =>
-      'You use your own transcription provider. Syncing these recordings transcribes them on Omi\'s servers instead, and they count toward your plan\'s transcription limit.';
+      'You use your own transcription provider. Syncing these recordings transcribes them on 小蜗\'s servers instead, and they count toward your plan\'s transcription limit.';
 
   @override
   String get chestCameraTitle => 'Chest Camera';
@@ -9257,7 +9257,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transcribeLaterNote =>
-      'Works with the phone microphone and Omi or Limitless wearables. Audio stays on your phone until you choose to upload it.';
+      'Works with the phone microphone and 小蜗 or Limitless wearables. Audio stays on your phone until you choose to upload it.';
 
   @override
   String get transcribeLaterStorageFull =>
@@ -9303,10 +9303,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoryProvenanceAndroid => 'Android';
 
   @override
-  String get deviceTutorial => 'How to Use Your Omi';
+  String get deviceTutorial => 'How to Use Your 小蜗';
 
   @override
-  String get deviceOnboardingAskQuestionTitle => 'Ask Omi a question';
+  String get deviceOnboardingAskQuestionTitle => 'Ask 小蜗 a question';
 
   @override
   String get deviceOnboardingAskQuestionSubtitle =>
@@ -9370,7 +9370,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceOnboardingSingleTapHint => 'That was a single tap — try tapping twice quickly!';
 
   @override
-  String get deviceOnboardingTryDoubleTap => 'Try it now! Double tap your Omi';
+  String get deviceOnboardingTryDoubleTap => 'Try it now! Double tap your 小蜗';
 
   @override
   String get deviceOnboardingContinue => 'Continue';
@@ -9379,7 +9379,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceOnboardingFinish => 'Finish';
 
   @override
-  String get deviceOnboardingIntroTitle => 'Get to know your Omi';
+  String get deviceOnboardingIntroTitle => 'Get to know your 小蜗';
 
   @override
   String get deviceOnboardingIntroSubtitle => 'A quick hands-on tour.';
@@ -9427,7 +9427,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get raybanMetaSetupDescription =>
-      'Use your Ray-Ban Meta glasses as your Omi capture device for conversations and visual context. Omi will open the Meta AI app to link your glasses.';
+      'Use your Ray-Ban Meta glasses as your 小蜗 capture device for conversations and visual context. 小蜗 will open the Meta AI app to link your glasses.';
 
   @override
   String get raybanMetaOpenMetaAI => 'Connect through Meta AI';
@@ -9443,7 +9443,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get raybanMetaCameraExplanation =>
-      'Omi uses your glasses camera to add photos to your conversations. You can skip this and use audio only.';
+      '小蜗 uses your glasses camera to add photos to your conversations. You can skip this and use audio only.';
 
   @override
   String get raybanMetaSkipForNow => 'Skip for Now';
@@ -9453,7 +9453,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get raybanMetaAudioOnlyExplanation =>
-      'This version of Omi can use your glasses microphone over Bluetooth. Photo capture needs the Meta developer build of Omi.';
+      'This version of 小蜗 can use your glasses microphone over Bluetooth. Photo capture needs the Meta developer build of 小蜗.';
 
   @override
   String get raybanMetaMusicPauseNote => 'Music on your phone pauses while the glasses microphone is in use.';
@@ -9667,7 +9667,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rayBanMetaMicPickerDescription =>
-      'Select the Bluetooth microphone for your glasses. Music pauses while Omi uses it.';
+      'Select the Bluetooth microphone for your glasses. Music pauses while 小蜗 uses it.';
 
   @override
   String get rayBanMetaMicPickerEmpty =>
@@ -9682,7 +9682,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not connect to that microphone. Make sure it is connected in iPhone Settings.';
 
   @override
-  String get syncStatusTooOld => 'Too old to sync — Omi can\'t accept it';
+  String get syncStatusTooOld => 'Too old to sync — 小蜗 can\'t accept it';
 
   @override
   String get planSheetChooseYourPlan => 'Choose the plan that fits you.';
@@ -9716,7 +9716,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get freemiumLimitsIntro => 'Omi is free, but freemium has limits that affect your experience:';
+  String get freemiumLimitsIntro => '小蜗 is free, but freemium has limits that affect your experience:';
 
   @override
   String get downgradeLimitDelayNotRealTime => '5-7 second delay (not real-time)';
@@ -9737,7 +9737,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCutoverUpdateRequiredTitle => 'Update Required';
 
   @override
-  String get accountCutoverUpdateRequiredMessage => 'Install the latest Omi app to continue after account migration.';
+  String get accountCutoverUpdateRequiredMessage => 'Install the latest 小蜗 app to continue after account migration.';
 
   @override
   String get accountCutoverMigrationInProgressTitle => 'Migration in Progress';
@@ -9762,11 +9762,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askAboutThisConversation => 'Ask about this';
 
   @override
-  String get sendRawAudioToOmi => 'Send raw audio to Omi';
+  String get sendRawAudioToOmi => 'Send raw audio to 小蜗';
 
   @override
   String get sendRawAudioToOmiDescription =>
-      'Turn off to prevent raw audio from being sent to Omi. Transcripts and data needed by cloud features may still be sent to Omi.';
+      'Turn off to prevent raw audio from being sent to 小蜗. Transcripts and data needed by cloud features may still be sent to 小蜗.';
 
   @override
   String get findDevice => 'Find';
@@ -9781,7 +9781,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appDisabledWebhookFailures => 'Its endpoint failed for 72 hours in a row, so deliveries were stopped.';
 
   @override
-  String get appDisabledGeneric => 'It was disabled by Omi.';
+  String get appDisabledGeneric => 'It was disabled by 小蜗.';
 
   @override
   String get appDisabledOwnerHint => 'Fix the endpoint first — re-enabling re-checks every configured URL.';
@@ -9896,7 +9896,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speechProfileEnrollmentPrompt =>
-      'So Omi knows which voice is yours — talk for about 5 seconds about anything.';
+      'So 小蜗 knows which voice is yours — talk for about 5 seconds about anything.';
 
   @override
   String get home => 'Home';
@@ -10279,7 +10279,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneNoVerifiedNumbersTitle => 'No Verified Numbers';
 
   @override
-  String get phoneNoVerifiedNumbersMessage => 'Verify your number to make calls through Omi.';
+  String get phoneNoVerifiedNumbersMessage => 'Verify your number to make calls through 小蜗.';
 
   @override
   String get phoneDeleteNumberFailed => 'Couldn\'t delete this number';
@@ -10288,7 +10288,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgetDeviceConfirmTitle => 'Forget Device?';
 
   @override
-  String get forgetDeviceConfirmMessage => 'Omi will stop connecting to this device.';
+  String get forgetDeviceConfirmMessage => '小蜗 will stop connecting to this device.';
 
   @override
   String get deviceForgottenMessage => 'Device forgotten';
@@ -10305,7 +10305,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get diagnosticsExportTitle => 'Omi Device Diagnostics';
+  String get diagnosticsExportTitle => '小蜗 Device Diagnostics';
 
   @override
   String get diagnosticsFailBadge => 'Failed';
@@ -10419,7 +10419,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customFirmwareWarning =>
-      'Flashing custom firmware can brick your device. Make sure this is a valid Omi firmware build. Do not disconnect during the update.';
+      'Flashing custom firmware can brick your device. Make sure this is a valid 小蜗 firmware build. Do not disconnect during the update.';
 
   @override
   String get firmwareFlashed => 'Firmware flashed';
@@ -10471,7 +10471,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingCompleteMessage =>
-      'Keep Omi running for a couple of days. Your conversations, memories, and to-dos will start filling in.';
+      'Keep 小蜗 running for a couple of days. Your conversations, memories, and to-dos will start filling in.';
 
   @override
   String get cantFindDeviceHint =>
@@ -10589,15 +10589,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appNotFoundOrRemoved => 'This app is no longer available';
 
   @override
-  String get startupFailedTitle => 'Omi couldn’t start';
+  String get startupFailedTitle => '小蜗 couldn’t start';
 
   @override
   String get startupFailedMessage =>
-      'Something went wrong while Omi was starting. Check your connection, then try again.';
+      'Something went wrong while 小蜗 was starting. Check your connection, then try again.';
 
   @override
   String get startupFailedConfigMessage =>
-      'This build of Omi has a configuration problem. It is not a problem with your device. Contact support and include the details below.';
+      'This build of 小蜗 has a configuration problem. It is not a problem with your device. Contact support and include the details below.';
 
   @override
   String get discardRecordingTitle => 'Discard Recording?';
@@ -10618,7 +10618,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String appDataAccessMessage(String appName) {
-    return '$appName will receive your conversations, memories and recordings on its developer\'s server. Omi isn\'t responsible for how that data is used there.';
+    return '$appName will receive your conversations, memories and recordings on its developer\'s server. 小蜗 isn\'t responsible for how that data is used there.';
   }
 
   @override
@@ -10674,7 +10674,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatOfflineHint => 'You\'re offline. Reconnect to send messages.';
 
   @override
-  String get chatReplyFailed => 'Omi couldn\'t reply. Check your connection and try again.';
+  String get chatReplyFailed => '小蜗 couldn\'t reply. Check your connection and try again.';
 
   @override
   String disableAppNamed(String appName) {
@@ -10911,7 +10911,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpAndAbout => 'Help & About';
 
   @override
-  String get speakerTagPromptTitle => 'Help Omi recognize voices';
+  String get speakerTagPromptTitle => 'Help 小蜗 recognize voices';
 
   @override
   String get speakerTagPromptIsThisYou => 'Was this you?';
@@ -10947,10 +10947,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speakerTagPromptSaveVoicesBody =>
-      'Omi keeps a short voice sample so it can recognize them next time. You can change this anytime in Settings.';
+      '小蜗 keeps a short voice sample so it can recognize them next time. You can change this anytime in Settings.';
 
   @override
-  String get speakerTagPromptThanks => 'Thanks! Omi will get better at recognizing voices.';
+  String get speakerTagPromptThanks => 'Thanks! 小蜗 will get better at recognizing voices.';
 
   @override
   String get speakerTagPromptNameHint => 'Their name';
@@ -10965,11 +10965,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceSettingsAskToTag => 'Ask me to tag voices';
 
   @override
-  String get voiceSettingsAskToTagSubtitle => 'Once in a while, Omi asks who was speaking in your recent conversations';
+  String get voiceSettingsAskToTagSubtitle => 'Once in a while, 小蜗 asks who was speaking in your recent conversations';
 
   @override
   String get voiceSettingsSaveOthersSubtitle =>
-      'When you name someone, Omi keeps a short voice sample so it can recognize them next time';
+      'When you name someone, 小蜗 keeps a short voice sample so it can recognize them next time';
 
   @override
   String get leaveBlank => 'Leave blank';
@@ -11021,7 +11021,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pendantIsListeningTitle => 'Your pendant is listening';
 
   @override
-  String get oneSourceAtATime => 'Omi records from one source at a time.';
+  String get oneSourceAtATime => '小蜗 records from one source at a time.';
 
   @override
   String get recordWithPhoneInstead => 'Record with phone instead';
@@ -11045,7 +11045,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openCall => 'Open call';
 
   @override
-  String get captureRecoveryBannerTitle => 'Omi isn\'t sending audio';
+  String get captureRecoveryBannerTitle => '小蜗 isn\'t sending audio';
 
   @override
   String get phoneRecordingBlockedByPendantBatch =>
@@ -11065,7 +11065,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get captureWedgeBleExplanation =>
-      'The Bluetooth link to your Omi stalled, so audio isn\'t reaching the app. Omi keeps recording on the device and will sync once the link recovers. Retrying reconnects the link; if it keeps failing, check your device in Settings > Device.';
+      'The Bluetooth link to your 小蜗 stalled, so audio isn\'t reaching the app. 小蜗 keeps recording on the device and will sync once the link recovers. Retrying reconnects the link; if it keeps failing, check your device in Settings > Device.';
 
   @override
   String get captureConnecting => 'Connecting…';
@@ -11074,11 +11074,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureNoAudioDetail => 'Pendant connected, but no audio is reaching your phone';
 
   @override
-  String get captureIngressNeedsReconnect => 'Audio isn\'t reaching the app — reconnect your Omi';
+  String get captureIngressNeedsReconnect => 'Audio isn\'t reaching the app — reconnect your 小蜗';
 
   @override
   String get captureIngressNeedsReconnectExplanation =>
-      'The app stopped receiving audio from your Omi and could not restore the connection automatically. Disconnect and reconnect the device — from device settings, or by powering it off and on. Any audio saved on the device will sync later.';
+      'The app stopped receiving audio from your 小蜗 and could not restore the connection automatically. Disconnect and reconnect the device — from device settings, or by powering it off and on. Any audio saved on the device will sync later.';
 
   @override
   String get captureStillRecording => 'Still recording';
@@ -11088,11 +11088,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get captureMicInterruptedDetail =>
-      'A call or another app took the microphone, so Omi can\'t hear right now. Omi resumes on its own when the microphone is free. Everything recorded before this is safe.';
+      'A call or another app took the microphone, so 小蜗 can\'t hear right now. 小蜗 resumes on its own when the microphone is free. Everything recorded before this is safe.';
 
   @override
   String get captureCustomSttUnreachableDetail =>
-      'Your custom speech-to-text service can\'t be reached. Omi keeps your audio on this phone and sends it when the service is back. Nothing is lost.';
+      'Your custom speech-to-text service can\'t be reached. 小蜗 keeps your audio on this phone and sends it when the service is back. Nothing is lost.';
 
   @override
   String get captureStarting => 'Starting…';
@@ -11109,7 +11109,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingVoiceReplyTitle => 'Hear Omi\'s answers';
+  String get deviceOnboardingVoiceReplyTitle => 'Hear 小蜗\'s answers';
 
   @override
   String get deviceOnboardingVoiceReplySample => 'I\'ve got it. Your next meeting starts in twenty minutes.';
@@ -11127,7 +11127,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceOnboardingAllSetDoublePressBadge => '2×';
 
   @override
-  String get deviceOnboardingVoiceReplySubtitle => 'When you ask with the button, Omi can read its answer out loud.';
+  String get deviceOnboardingVoiceReplySubtitle => 'When you ask with the button, 小蜗 can read its answer out loud.';
 
   @override
   String get deviceOnboardingVoiceReplyPreviewIdle => 'Hear your last answer';
@@ -11157,16 +11157,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceOnboardingVoiceReplyAlwaysDescription => 'Uses the phone speaker when no headphones are connected.';
 
   @override
-  String get deviceOnboardingVoiceReplyStatusOff => 'Omi will stay silent. Answers still appear in the app.';
+  String get deviceOnboardingVoiceReplyStatusOff => '小蜗 will stay silent. Answers still appear in the app.';
 
   @override
   String deviceOnboardingVoiceReplyStatusHeadphonesConnected(String device) {
-    return '$device connected. Omi will speak here.';
+    return '$device connected. 小蜗 will speak here.';
   }
 
   @override
   String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected =>
-      'No headphones connected. Omi stays silent until you connect some.';
+      'No headphones connected. 小蜗 stays silent until you connect some.';
 
   @override
   String deviceOnboardingVoiceReplyStatusAlwaysHeadphones(String device) {
@@ -11253,7 +11253,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'Didn\'t catch that — try again';
 
   @override
-  String get siriIndexSetting => 'Use Omi with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
@@ -11424,7 +11424,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askSuggestOwe => 'What do I still owe people?';
 
   @override
-  String get askSuggestNotice => 'What did Omi notice?';
+  String get askSuggestNotice => 'What did 小蜗 notice?';
 
   @override
   String get pastChats => 'Past chats';
@@ -11436,7 +11436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startFresh => 'Start fresh';
 
   @override
-  String get noPastChats => 'Your chats with Omi show up here.';
+  String get noPastChats => 'Your chats with 小蜗 show up here.';
 
   @override
   String get deleteChatQuestion => 'Delete this chat?';
@@ -11448,7 +11448,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteChat => 'Delete chat';
 
   @override
-  String get appsAskWith => 'Ask Omi with';
+  String get appsAskWith => 'Ask 小蜗 with';
 
   @override
   String conversationsTodayCount(int count) {
@@ -11579,17 +11579,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confidenceSummaryConfirmed(String name) {
-    return 'Omi recognizes $name\'s voice, and you\'ve confirmed it.';
+    return '小蜗 recognizes $name\'s voice, and you\'ve confirmed it.';
   }
 
   @override
   String confidenceSummaryLikely(String name) {
-    return 'Omi usually recognizes $name\'s voice, but you\'ve only confirmed it a few times.';
+    return '小蜗 usually recognizes $name\'s voice, but you\'ve only confirmed it a few times.';
   }
 
   @override
   String confidenceSummaryUnverified(String name) {
-    return 'You haven\'t labeled or confirmed $name yet, so Omi isn\'t sure it knows their voice.';
+    return 'You haven\'t labeled or confirmed $name yet, so 小蜗 isn\'t sure it knows their voice.';
   }
 
   @override
@@ -11696,7 +11696,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confidenceNextVoice(String name) {
-    return 'Omi also needs a voice sample of $name. Label them with Remember voices on.';
+    return '小蜗 also needs a voice sample of $name. Label them with Remember voices on.';
   }
 
   @override
@@ -11744,7 +11744,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deletePinnedPersonMessage(String name) {
-    return '$name is pinned. Their voice samples are removed, Omi stops recognizing them, and past transcripts show them as an unnamed speaker. This can\'t be undone.';
+    return '$name is pinned. Their voice samples are removed, 小蜗 stops recognizing them, and past transcripts show them as an unnamed speaker. This can\'t be undone.';
   }
 
   @override
@@ -11757,8 +11757,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people Omi is unsure about',
-      one: '1 person Omi is unsure about',
+      other: '$count people 小蜗 is unsure about',
+      one: '1 person 小蜗 is unsure about',
     );
     return '$_temp0';
   }
@@ -11778,8 +11778,8 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Omi is unsure about these $count people. Most are names misheard from transcripts. Untick anyone you want to keep.',
-      one: 'Omi is unsure about this person. Untick them to keep them.',
+          '小蜗 is unsure about these $count people. Most are names misheard from transcripts. Untick anyone you want to keep.',
+      one: '小蜗 is unsure about this person. Untick them to keep them.',
     );
     return '$_temp0';
   }
@@ -11813,7 +11813,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cleanUpNothingTitle => 'Nothing to Clean Up';
 
   @override
-  String get cleanUpNothingMessage => 'Omi isn\'t unsure about anyone right now.';
+  String get cleanUpNothingMessage => '小蜗 isn\'t unsure about anyone right now.';
 
   @override
   String get selectAllSkipsPinned => 'Select All skips pinned people. Delete them one at a time from their page.';
@@ -11834,7 +11834,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreAction => 'Restore';
 
   @override
-  String get voiceRestoredToast => 'Omi may ask about this voice again';
+  String get voiceRestoredToast => '小蜗 may ask about this voice again';
 
   @override
   String get speakerTagPromptSomeoneElse => 'Someone Else…';
@@ -11869,7 +11869,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get speakerTagPromptHintIdentify => 'Your answer helps Omi recognize this voice next time.';
+  String get speakerTagPromptHintIdentify => 'Your answer helps 小蜗 recognize this voice next time.';
 
   @override
   String get speakerTagPromptHintOwner => 'Your answer labels only the played excerpt.';
@@ -11883,7 +11883,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speakerTagPromptSavedAsYou => 'Saved as you';
 
   @override
-  String get speakerTagPromptIgnoredNote => 'Omi won\'t ask about this voice again';
+  String get speakerTagPromptIgnoredNote => '小蜗 won\'t ask about this voice again';
 
   @override
   String speakerTagPromptLabeledToast(String name) {
@@ -11940,7 +11940,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Turn on Omi in Shortcuts → Siri. Say “$askPhrase” or “$questionPhrase,” then speak your question.';
+    return 'Turn on 小蜗 in Shortcuts → Siri. Say “$askPhrase” or “$questionPhrase,” then speak your question.';
   }
 
   @override
@@ -11952,17 +11952,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateAvailableTitle => 'Update available';
 
   @override
-  String get updateAvailableMessage => 'A new version of Omi is ready, with fixes and improvements.';
+  String get updateAvailableMessage => 'A new version of 小蜗 is ready, with fixes and improvements.';
 
   @override
   String get updateRequiredTitle => 'Update required';
 
   @override
   String get updateRequiredMessage =>
-      'This version of Omi is no longer supported. Update to keep recording and syncing.';
+      'This version of 小蜗 is no longer supported. Update to keep recording and syncing.';
 
   @override
-  String get exportingAllData => 'Exporting your data… Keep Omi open; large accounts can take several minutes.';
+  String get exportingAllData => 'Exporting your data… Keep 小蜗 open; large accounts can take several minutes.';
 
   @override
   String transcriptSpeakerCount(int count) {
@@ -12018,10 +12018,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       state,
       {
-        'learned': 'Omi will recognize $name next time.',
+        'learned': '小蜗 will recognize $name next time.',
         'pending': 'This takes a few seconds.',
-        'disabled': 'Turn on saving voices in Settings so Omi can recognize $name.',
-        'other': 'Omi needs more clear speech from $name and will keep trying.',
+        'disabled': 'Turn on saving voices in Settings so 小蜗 can recognize $name.',
+        'other': '小蜗 needs more clear speech from $name and will keep trying.',
       },
     );
     return '$_temp0';
@@ -12047,7 +12047,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'soundsLike': 'Sounds like $name',
         'notPerson': 'Not $name',
         'alsoTitle': 'Is this also $name?',
-        'alsoBody': 'Omi found the same voice in earlier conversations.',
+        'alsoBody': '小蜗 found the same voice in earlier conversations.',
         'confirmed': 'You confirmed this label',
         'other': 'Review',
       },
@@ -12061,7 +12061,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Omi Found';
+  String get findDeviceNoneTitle => 'No 小蜗 Found';
 
   @override
   String get findDeviceNoneMessage => 'Turn it on and hold it near your phone.';
@@ -12155,7 +12155,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readChatRepliesAloudDescription => 'Only speaks when Voice response allows it.';
 
   @override
-  String get voicePreviewSample => 'Hi, I\'m Omi. This is my voice.';
+  String get voicePreviewSample => 'Hi, I\'m 小蜗. This is my voice.';
 
   @override
   String get peopleStatsIncomplete => 'Counts may be incomplete.';
@@ -12203,7 +12203,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unresolvedSpeakersMessage =>
-      'Omi could not tell the other voices apart across the recordings. Tap a speaker label to name who is speaking.';
+      '小蜗 could not tell the other voices apart across the recordings. Tap a speaker label to name who is speaking.';
 
   @override
   String get nameSpeakerTitle => 'Name Speaker';
@@ -12234,10 +12234,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This account is being deleted. Sign in with another account, or wait a few minutes and try again.';
 
   @override
-  String get onboardingSetupTitle => 'Setting up your Omi';
+  String get onboardingSetupTitle => 'Setting up your 小蜗';
 
   @override
-  String get onboardingSetupSubtitle => 'Give Omi a moment to personalize';
+  String get onboardingSetupSubtitle => 'Give 小蜗 a moment to personalize';
 
   @override
   String get onboardingSetupStepWorkspace => 'Preparing your workspace';
@@ -12255,7 +12255,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingSetupStepPersonalize => 'Personalizing your experience';
 
   @override
-  String get onboardingRatingPromptTitle => 'Are you enjoying Omi?';
+  String get onboardingRatingPromptTitle => 'Are you enjoying 小蜗?';
 
   @override
   String get onboardingRatingPromptYes => 'Yes';
@@ -12394,7 +12394,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewCaughtUpTitle => 'Nothing to answer';
 
   @override
-  String get reviewCaughtUpBody => 'Omi will ask here only when it needs you.';
+  String get reviewCaughtUpBody => '小蜗 will ask here only when it needs you.';
 
   @override
   String get reviewRecentChanges => 'Recent Changes';
@@ -12409,10 +12409,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewChangeRemoved => 'Removed from the active list';
 
   @override
-  String get reviewChangesIntro => 'What Omi changed on its own in the last 30 days. Undo anything that looks wrong.';
+  String get reviewChangesIntro => 'What 小蜗 changed on its own in the last 30 days. Undo anything that looks wrong.';
 
   @override
-  String get reviewChangeUndone => 'Undone. Omi won’t redo this on its own.';
+  String get reviewChangeUndone => 'Undone. 小蜗 won’t redo this on its own.';
 
   @override
   String get reviewChangeFailed => 'Couldn’t update this change. Try again.';
@@ -12424,7 +12424,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewNoChangesTitle => 'No changes yet';
 
   @override
-  String get reviewNoChangesBody => 'When Omi tidies your notes, the changes appear here.';
+  String get reviewNoChangesBody => 'When 小蜗 tidies your notes, the changes appear here.';
 
   @override
   String get reviewChangesSectionTerms => 'Names and terms';
@@ -12450,7 +12450,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewShowMore => 'Show More';
 
   @override
-  String get entityKeptCurrent => 'Kept current by Omi';
+  String get entityKeptCurrent => 'Kept current by 小蜗';
 
   @override
   String get entityNotRight => 'Not right?';
@@ -12459,10 +12459,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get entityCorrectionTitle => 'What’s not right?';
 
   @override
-  String get entityCorrectionHint => 'Tell Omi what to fix';
+  String get entityCorrectionHint => 'Tell 小蜗 what to fix';
 
   @override
-  String get entityCorrectionSaved => 'Thanks. Omi will fix it.';
+  String get entityCorrectionSaved => 'Thanks. 小蜗 will fix it.';
 
   @override
   String get entityCorrectionFailed => 'Couldn’t send your correction. Try again.';
@@ -12496,7 +12496,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get entityWhatOmiKnows => 'What Omi knows';
+  String get entityWhatOmiKnows => 'What 小蜗 knows';
 
   @override
   String get entityRecentConversations => 'Recent conversations';
@@ -12623,7 +12623,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chatAppsReadOnlyBanner(String app) {
-    return 'Read-only. Reply to Omi in $app.';
+    return 'Read-only. Reply to 小蜗 in $app.';
   }
 
   @override
@@ -12655,7 +12655,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chatAppsConnectTelegramMessage => 'Omi will open Telegram with a private link that\'s only for you.';
+  String get chatAppsConnectTelegramMessage => '小蜗 will open Telegram with a private link that\'s only for you.';
 
   @override
   String get chatAppsOpenMessages => 'Open Messages';
@@ -12670,15 +12670,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatAppsConnectIMessageMessage =>
-      'Send Omi one message from the number you want to use. The code in it links that number to your account.';
+      'Send 小蜗 one message from the number you want to use. The code in it links that number to your account.';
 
   @override
   String get chatAppsWhatsAppMessage =>
-      'We\'re working on bringing Omi to WhatsApp. It will show up here when it\'s ready.';
+      'We\'re working on bringing 小蜗 to WhatsApp. It will show up here when it\'s ready.';
 
   @override
   String chatAppsNoChatsMessage(String app) {
-    return 'Chats you have with Omi in $app show up here.';
+    return 'Chats you have with 小蜗 in $app show up here.';
   }
 
   @override
@@ -12686,7 +12686,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chatAppsDisconnectMessage(String app) {
-    return 'Omi will stop replying in $app and delete the chat history it keeps for it. Messages already in $app stay there.';
+    return '小蜗 will stop replying in $app and delete the chat history it keeps for it. Messages already in $app stay there.';
   }
 
   @override
@@ -12695,10 +12695,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chatAppsAddToContacts => 'Add Omi to Contacts';
+  String get chatAppsAddToContacts => 'Add 小蜗 to Contacts';
 
   @override
-  String get chatAppsProPerkContext => 'Omi remembers context across every app';
+  String get chatAppsProPerkContext => '小蜗 remembers context across every app';
 
   @override
   String get chatAppsWhatsAppMeantime => 'Telegram and iMessage work today, with the same memories and tasks.';
@@ -12724,7 +12724,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatAppsLoadFailedTitle => 'Couldn\'t load chat apps';
 
   @override
-  String get chatAppsInsights => 'Insights from Omi';
+  String get chatAppsInsights => 'Insights from 小蜗';
 
   @override
   String chatAppsShowInAppOff(String app) {
@@ -12732,10 +12732,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chatAppsProPerkText => 'Text Omi from Telegram and iMessage';
+  String get chatAppsProPerkText => 'Text 小蜗 from Telegram and iMessage';
 
   @override
-  String get chatAppsVoiceNotesSubtitle => 'Send a voice note and Omi will answer it.';
+  String get chatAppsVoiceNotesSubtitle => 'Send a voice note and 小蜗 will answer it.';
 
   @override
   String get chatAppsPartOfPro => 'Chat apps are part of Omi Pro';
@@ -12748,7 +12748,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatAppsHeroMessage =>
-      'Ask about your day, save memories, and manage tasks from Telegram or iMessage. Your chats stay in the app you use, and Omi remembers what you talked about everywhere.';
+      'Ask about your day, save memories, and manage tasks from Telegram or iMessage. Your chats stay in the app you use, and 小蜗 remembers what you talked about everywhere.';
 
   @override
   String get chatAppsTryRemind => 'Remind me to call Mom on Sunday';
@@ -12778,13 +12778,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatAppsTelegramPrivacyNote =>
-      'Your chats with Omi are also stored by Telegram. Omi only answers you, never other people, and you can disconnect anytime.';
+      'Your chats with 小蜗 are also stored by Telegram. 小蜗 only answers you, never other people, and you can disconnect anytime.';
 
   @override
   String get chatAppsProblemOffline => 'You\'re offline. Check your connection and try again.';
 
   @override
-  String get chatAppsIMessageSubtitle => 'Text Omi from your phone number';
+  String get chatAppsIMessageSubtitle => 'Text 小蜗 from your phone number';
 
   @override
   String get chatAppsPrivateMemories => 'Keep private memories in the app';
@@ -12793,13 +12793,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatAppsConnectTelegramTitle => 'Connect Telegram';
 
   @override
-  String get chatAppsInsightsSubtitle => 'Let Omi send you a recap or an insight here.';
+  String get chatAppsInsightsSubtitle => 'Let 小蜗 send you a recap or an insight here.';
 
   @override
   String get chatAppsTelegramWaiting => 'Waiting for you to tap Start in Telegram…';
 
   @override
-  String get chatAppsEntrySubtitle => 'Talk to Omi from the apps you already use every day.';
+  String get chatAppsEntrySubtitle => 'Talk to 小蜗 from the apps you already use every day.';
 
   @override
   String chatAppsConnectedAs(String handle) {
@@ -12810,13 +12810,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatAppsProPerkSave => 'Save memories and manage tasks right from the chat';
 
   @override
-  String get chatAppsConnectIMessageTitle => 'Text Omi to connect';
+  String get chatAppsConnectIMessageTitle => 'Text 小蜗 to connect';
 
   @override
-  String get chatAppsWaitingMessage => 'Send the message in Messages. This screen updates as soon as Omi gets it.';
+  String get chatAppsWaitingMessage => 'Send the message in Messages. This screen updates as soon as 小蜗 gets it.';
 
   @override
-  String get chatAppsShowInApp => 'Show these chats in the Omi app';
+  String get chatAppsShowInApp => 'Show these chats in the 小蜗 app';
 
   @override
   String get chatAppsCodeExpiredMessage => 'Get a new code and send it from Messages.';
@@ -12825,7 +12825,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatAppsNoMessages => 'No messages';
 
   @override
-  String get chatAppsHeroTitle => 'Chat with Omi where you already chat';
+  String get chatAppsHeroTitle => 'Chat with 小蜗 where you already chat';
 
   @override
   String get chatAppsEntryRowSubtitle => 'Telegram, iMessage, and more';
@@ -12839,16 +12839,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatAppsNotConnectedMessage => 'This chat app was disconnected.';
 
   @override
-  String get chatAppsRepliesOnlyNote => 'Omi only replies to you. It never texts first.';
+  String get chatAppsRepliesOnlyNote => '小蜗 only replies to you. It never texts first.';
 
   @override
   String chatAppsDisconnectFooter(String app) {
-    return 'Disconnecting deletes the history Omi keeps for $app.';
+    return 'Disconnecting deletes the history 小蜗 keeps for $app.';
   }
 
   @override
   String chatAppsReplyThereAnytime(String app) {
-    return 'Message Omi in $app anytime.';
+    return 'Message 小蜗 in $app anytime.';
   }
 
   @override
@@ -12865,7 +12865,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chatAppsChannelFooter(String app) {
-    return 'Your $app chats stay in $app. Omi still knows what you talked about in the app and your other chat apps.';
+    return 'Your $app chats stay in $app. 小蜗 still knows what you talked about in the app and your other chat apps.';
   }
 
   @override
@@ -12878,7 +12878,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatAppsProblemUnavailable => 'Chat apps aren\'t available for your account yet.';
 
   @override
-  String get chatAppsWhatOmiDoes => 'What Omi does in chat apps';
+  String get chatAppsWhatOmiDoes => 'What 小蜗 does in chat apps';
 
   @override
   String get chatAppsVoiceNotes => 'Voice notes';
@@ -12898,13 +12898,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatAppsWaitingTitle => 'Waiting for your text';
 
   @override
-  String get chatAppsEntryTitle => 'Chat with Omi';
+  String get chatAppsEntryTitle => 'Chat with 小蜗';
 
   @override
   String get chatAppsTelegramStepOpen => 'Tap Open Telegram below';
 
   @override
-  String get chatAppsShowInAppOn => 'On: they appear in the Omi app as read-only chats.';
+  String get chatAppsShowInAppOn => 'On: they appear in the 小蜗 app as read-only chats.';
 
   @override
   String chatAppsDisconnectChannel(String app) {
@@ -12912,14 +12912,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chatAppsTelegramStepStart => 'Tap Start in your chat with Omi';
+  String get chatAppsTelegramStepStart => 'Tap Start in your chat with 小蜗';
 
   @override
   String get chatAppsLocked => 'Requires Omi Pro';
 
   @override
   String chatAppsIMessageBody(String code) {
-    return 'Hi Omi, link code $code';
+    return 'Hi 小蜗, link code $code';
   }
 
   @override
@@ -12958,7 +12958,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chatAppsIMessageTo(String address) {
-    return 'To: Omi · $address';
+    return 'To: 小蜗 · $address';
   }
 
   @override
@@ -13054,7 +13054,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an Omi';
+  String get firstCaptureOmi => 'I Have an 小蜗';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13063,23 +13063,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Omi';
+  String get firstCaptureConnectTitle => 'Connect your 小蜗';
 
   @override
-  String get firstCaptureConnectDescription => 'Pair your Omi and it captures your conversations hands-free, all day.';
+  String get firstCaptureConnectDescription => 'Pair your 小蜗 and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Connect my Omi';
+  String get firstCaptureConnect => 'Connect my 小蜗';
 
   @override
-  String get firstCaptureNoDevice => 'I don\'t have an Omi yet';
+  String get firstCaptureNoDevice => 'I don\'t have an 小蜗 yet';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
 
   @override
   String get firstCapturePrompt =>
-      'Tell Omi what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
+      'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
 
   @override
   String get firstCaptureKeepGoing => 'Keep going… 30 seconds is ideal.';
@@ -13109,48 +13109,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get watchCaptureTitle => 'Record from your Apple Watch';
 
   @override
-  String get watchCaptureOpen => 'Open Omi on your Apple Watch.';
+  String get watchCaptureOpen => 'Open 小蜗 on your Apple Watch.';
 
   @override
   String get watchCaptureRecord => 'Tap Record. Allow microphone access if asked.';
 
   @override
-  String get watchCaptureSync => 'Your recording syncs to Omi on this phone.';
+  String get watchCaptureSync => 'Your recording syncs to 小蜗 on this phone.';
 
   @override
   String get pairingBluetoothOff => 'Turn on Bluetooth on your phone, then try again.';
 
   @override
-  String get pairingBluetoothPermission => 'Allow Bluetooth access for Omi in Settings, then try again.';
+  String get pairingBluetoothPermission => 'Allow Bluetooth access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingNearbyPermission => 'Allow Nearby devices access for Omi in Settings, then try again.';
+  String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
   String get pairingLocationPermission =>
-      'Allow location access for Omi in Settings so this phone can find your device, then try again.';
+      'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your Omi. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget Omi in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
 
   @override
   String get firstCaptureWatchInstructions =>
-      'Open Omi on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to Omi on this phone.';
+      'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
 
   @override
   String get firstCaptureWatchInstall =>
-      'In the Watch app on your iPhone, install Omi on your Apple Watch. Then open Omi on your watch and tap Record.';
+      'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
 
   @override
   String get firstCaptureWatchPair =>
-      'Pair your Apple Watch with this iPhone using the Watch app, then install and open Omi on your watch.';
+      'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
 
   @override
   String get firstCaptureUnavailable =>
@@ -13167,17 +13167,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstCaptureShortTitle => 'Finish This Recording?';
 
   @override
-  String get firstCaptureShortWarning => 'A few more sentences help Omi understand you. About 30 seconds is ideal.';
+  String get firstCaptureShortWarning => 'A few more sentences help 小蜗 understand you. About 30 seconds is ideal.';
 
   @override
   String get firstCaptureCancelTitle => 'Leave This Recording?';
 
   @override
   String get firstCaptureCancelWarning =>
-      'Going back stops this recording. Keep talking to give Omi a few more sentences.';
+      'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable Omi in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
   String get paywallOutlineHeadline => 'Never miss a word again.';
@@ -13286,7 +13286,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallTrialProofLabel => 'What people say';
 
   @override
-  String get paywallTrialFeatureAsk => 'Unlimited Ask Omi';
+  String get paywallTrialFeatureAsk => 'Unlimited Ask 小蜗';
 
   @override
   String get paywallTrialBilledMonthly => 'Billed monthly';
@@ -13340,7 +13340,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String syncStepDownloadingAmount(String done, String total) {
-    return 'Downloading from your Omi · $done of $total';
+    return 'Downloading from your 小蜗 · $done of $total';
   }
 
   @override
@@ -13360,13 +13360,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncDetailsRightNow => 'Right now';
 
   @override
-  String get syncDetailsYourOmi => 'Your Omi';
+  String get syncDetailsYourOmi => 'Your 小蜗';
 
   @override
   String get syncDetailsTransferSpeed => 'Transfer speed';
 
   @override
-  String get syncDetailsWaitingOnOmi => 'Waiting on your Omi';
+  String get syncDetailsWaitingOnOmi => 'Waiting on your 小蜗';
 
   @override
   String get syncDetailsWaitingOnPhone => 'Waiting on this phone';
@@ -13419,10 +13419,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingActDemoTitle => 'Lunch with Sam';
 
   @override
-  String get onboardingActDictateBody => 'Say it your way. Omi handles the rest.';
+  String get onboardingActDictateBody => 'Say it your way. 小蜗 handles the rest.';
 
   @override
-  String get onboardingActDictateBodyOmi => 'Just talk. Your Omi is listening.';
+  String get onboardingActDictateBodyOmi => 'Just talk. Your 小蜗 is listening.';
 
   @override
   String get onboardingActDictateExample =>
@@ -13432,10 +13432,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingActDictateHint => 'Tap the check when you\'re done';
 
   @override
-  String get onboardingActDictateTitle => 'Tell Omi about your day';
+  String get onboardingActDictateTitle => 'Tell 小蜗 about your day';
 
   @override
-  String get onboardingActIntro => 'Let\'s try Omi.';
+  String get onboardingActIntro => 'Let\'s try 小蜗.';
 
   @override
   String get onboardingActJustNow => 'Just now';
@@ -13444,16 +13444,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingActMicAllow => 'Allow Microphone';
 
   @override
-  String get onboardingActMicBody => 'So Omi can hear you when you talk to it.';
+  String get onboardingActMicBody => 'So 小蜗 can hear you when you talk to it.';
 
   @override
-  String get onboardingActMicFallbackBody => 'Your Omi isn\'t sending audio yet. Use your phone for now.';
+  String get onboardingActMicFallbackBody => 'Your 小蜗 isn\'t sending audio yet. Use your phone for now.';
 
   @override
-  String get onboardingActMicTitle => 'Omi needs your microphone';
+  String get onboardingActMicTitle => '小蜗 needs your microphone';
 
   @override
-  String get onboardingActNoAudioOmi => 'Can\'t hear your Omi. Make sure it\'s on and close by.';
+  String get onboardingActNoAudioOmi => 'Can\'t hear your 小蜗. Make sure it\'s on and close by.';
 
   @override
   String get onboardingActNoAudioPhone => 'Can\'t hear you yet. Try speaking a little louder.';
@@ -13465,16 +13465,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingActPhoneMic => 'Phone microphone';
 
   @override
-  String get onboardingActRateTitle => 'Enjoying Omi so far?';
+  String get onboardingActRateTitle => 'Enjoying 小蜗 so far?';
 
   @override
-  String get onboardingActRemembers => 'Omi remembers so you don\'t have to';
+  String get onboardingActRemembers => '小蜗 remembers so you don\'t have to';
 
   @override
   String get onboardingActSavedToTasks => 'Saved to your tasks';
 
   @override
-  String get onboardingActTasksLabel => 'Omi caught your to-dos';
+  String get onboardingActTasksLabel => '小蜗 caught your to-dos';
 
   @override
   String get onboardingActWriting => 'Summarizing…';
@@ -13483,13 +13483,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingActYourWords => 'Here\'s what you said';
 
   @override
-  String get onboardingConnectOmi => 'Connect Omi';
+  String get onboardingConnectOmi => 'Connect 小蜗';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your Omi to connect.';
+  String get onboardingConnectTapToConnect => 'Tap your 小蜗 to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'Don\'t have your Omi yet?';
+  String get onboardingNoOmiYet => 'Don\'t have your 小蜗 yet?';
 
   @override
   String get onboardingOmiNotOrdered => 'Not ordered yet';
@@ -13565,7 +13565,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityAttentionSemantics => 'Activity, needs attention';
 
   @override
-  String get connectAgentHeadline => 'Use your Omi memory in ChatGPT and your AI agents';
+  String get connectAgentHeadline => 'Use your 小蜗 memory in ChatGPT and your AI agents';
 
   @override
   String get connectAgentIntro => 'Connect once. Then ask them about your conversations, memories, and tasks.';
@@ -13578,7 +13578,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectAgentComputerAgentsSubtitle =>
-      'Copy one prompt. Omi makes a key just for that agent and sends it securely.';
+      'Copy one prompt. 小蜗 makes a key just for that agent and sends it securely.';
 
   @override
   String get connectAgentOtherAgent => 'Other Agent';
@@ -13608,19 +13608,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Takes about 30 seconds. You approve it inside ChatGPT, and it works on your phone and computer.';
 
   @override
-  String get connectChatGptStepOpen => 'We open Omi in ChatGPT';
+  String get connectChatGptStepOpen => 'We open 小蜗 in ChatGPT';
 
   @override
-  String get connectChatGptStepOpenBody => 'ChatGPT opens straight to the Omi app page.';
+  String get connectChatGptStepOpenBody => 'ChatGPT opens straight to the 小蜗 app page.';
 
   @override
-  String get connectChatGptStepApprove => 'Tap Connect, then sign in to Omi';
+  String get connectChatGptStepApprove => 'Tap Connect, then sign in to 小蜗';
 
   @override
   String get connectChatGptStepApproveBody => 'Use the same account you use here.';
 
   @override
-  String get connectChatGptStepReturn => 'Come back to Omi';
+  String get connectChatGptStepReturn => 'Come back to 小蜗';
 
   @override
   String get connectChatGptStepReturnBody => 'We check the connection automatically.';
@@ -13641,10 +13641,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatGptExampleMeetings => 'What did I agree to in yesterday\'s meetings?';
 
   @override
-  String get chatGptExampleTasks => 'Turn my open Omi tasks into a plan for this week.';
+  String get chatGptExampleTasks => 'Turn my open 小蜗 tasks into a plan for this week.';
 
   @override
-  String get chatGptExampleGoals => 'What does Omi know about my goals?';
+  String get chatGptExampleGoals => 'What does 小蜗 know about my goals?';
 
   @override
   String get disconnectChatGpt => 'Disconnect ChatGPT';
@@ -13654,7 +13654,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disconnectChatGptMessage =>
-      'ChatGPT will no longer be able to read your Omi memories, conversations, or tasks.';
+      'ChatGPT will no longer be able to read your 小蜗 memories, conversations, or tasks.';
 
   @override
   String connectAgentNamed(String name) {
@@ -13663,11 +13663,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String connectAgentPromptSubtitle(String name) {
-    return 'Paste one prompt. $name sets up Omi on its own computer.';
+    return 'Paste one prompt. $name sets up 小蜗 on its own computer.';
   }
 
   @override
-  String get connectAgentGenericPromptSubtitle => 'Paste one prompt. Your agent sets up Omi on its own computer.';
+  String get connectAgentGenericPromptSubtitle => 'Paste one prompt. Your agent sets up 小蜗 on its own computer.';
 
   @override
   String connectAgentKeyCreated(String name) {
@@ -13697,7 +13697,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String connectAgentActiveBody(String name) {
-    return '$name holds an Omi key. Revoke it to cut off access. You can connect again anytime.';
+    return '$name holds an 小蜗 key. Revoke it to cut off access. You can connect again anytime.';
   }
 
   @override
@@ -13707,7 +13707,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String revokeAgentKeyMessage(String name) {
-    return '$name loses access to your Omi memory right away.';
+    return '$name loses access to your 小蜗 memory right away.';
   }
 
   @override
@@ -13715,7 +13715,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askAboutConversationSubtitle =>
-      'Opens ChatGPT with your question ready. It looks the conversation up through Omi, so you don\'t paste the transcript.';
+      'Opens ChatGPT with your question ready. It looks the conversation up through 小蜗, so you don\'t paste the transcript.';
 
   @override
   String get askYourQuestion => 'Your question';
@@ -13756,10 +13756,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryNotSummarizedYet => 'Not summarized yet';
 
   @override
-  String get summaryEmptyStateBody => 'Omi can turn this conversation into an overview, key points and action items.';
+  String get summaryEmptyStateBody => '小蜗 can turn this conversation into an overview, key points and action items.';
 
   @override
-  String get summaryWithOmi => 'Summarize with Omi';
+  String get summaryWithOmi => 'Summarize with 小蜗';
 
   @override
   String summaryWithTemplate(String name) {
@@ -13797,7 +13797,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryUseForNewConversations => 'Make this my default';
 
   @override
-  String get summaryTemplatesLoadFailed => 'Couldn\'t load your templates. Omi still works.';
+  String get summaryTemplatesLoadFailed => 'Couldn\'t load your templates. 小蜗 still works.';
 
   @override
   String get summaryNoTemplatesYet => 'You haven\'t added any templates yet. Browse a few or make your own.';
@@ -13816,14 +13816,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryTemplateFailedBody => 'The template didn\'t return a summary for this conversation.';
 
   @override
-  String get summaryWithOmiInstead => 'Summarize with Omi Instead';
+  String get summaryWithOmiInstead => 'Summarize with 小蜗 Instead';
 
   @override
   String get summaryBusyTitle => 'Still processing';
 
   @override
   String get summaryBusyBody =>
-      'Omi is already working on this conversation. The summary will appear here when it finishes.';
+      '小蜗 is already working on this conversation. The summary will appear here when it finishes.';
 
   @override
   String get summaryTranscriptionPendingTitle => 'Not transcribed yet';
@@ -13865,7 +13865,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onDeviceAtCapTitle => 'You\'ve reached this month\'s limit';
 
   @override
-  String get onDeviceAtCapBody => 'Omi is still recording. Choose how the rest of this month gets transcribed.';
+  String get onDeviceAtCapBody => '小蜗 is still recording. Choose how the rest of this month gets transcribed.';
 
   @override
   String onDeviceLiveHoursReturn(String date) {
@@ -13894,7 +13894,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onDeviceSetupBody =>
-      'Omi downloads a speech model once. After that, your recordings are turned into text right here, without counting toward your usage.';
+      '小蜗 downloads a speech model once. After that, your recordings are turned into text right here, without counting toward your usage.';
 
   @override
   String get onDeviceSpeechModel => 'Speech model';
@@ -13952,7 +13952,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onDeviceScheduleTitle => 'When to Transcribe';
 
   @override
-  String get onDeviceScheduleHeadline => 'When should Omi transcribe?';
+  String get onDeviceScheduleHeadline => 'When should 小蜗 transcribe?';
 
   @override
   String get onDeviceScheduleBody => 'You can change this anytime.';
@@ -13982,7 +13982,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onDeviceScheduleLive => 'As you talk';
 
   @override
-  String get onDeviceScheduleLiveBody => 'Transcribes regularly while Omi is open.';
+  String get onDeviceScheduleLiveBody => 'Transcribes regularly while 小蜗 is open.';
 
   @override
   String onDeviceBatteryPerHour(int percent) {
@@ -13999,7 +13999,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'They\'ll be ready after you plug in your phone. Recording continues as normal.';
 
   @override
-  String get onDeviceQueueHoursBody => 'Omi catches up every few hours. Recording continues as normal.';
+  String get onDeviceQueueHoursBody => '小蜗 catches up every few hours. Recording continues as normal.';
 
   @override
   String get onDeviceQueueLowBatteryBody =>
@@ -14039,7 +14039,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onDeviceWhyPhoneTitle => 'Why this was done on your phone';
 
   @override
-  String get onDeviceWhyLiveHoursUsed => 'You reached this month\'s limit, so Omi transcribed this on your phone.';
+  String get onDeviceWhyLiveHoursUsed => 'You reached this month\'s limit, so 小蜗 transcribed this on your phone.';
 
   @override
   String get onDeviceWhySavingLiveHours => 'You chose to transcribe on this phone to save your usage.';
@@ -14055,11 +14055,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onDeviceWhyCloudIphone =>
-      'This iPhone can\'t summarize on its own (that needs an iPhone 15 Pro or later). The transcript was made on your phone, and only its text was sent to Omi to summarize. It doesn\'t count toward your usage.';
+      'This iPhone can\'t summarize on its own (that needs an iPhone 15 Pro or later). The transcript was made on your phone, and only its text was sent to 小蜗 to summarize. It doesn\'t count toward your usage.';
 
   @override
   String get onDeviceWhyCloudPhone =>
-      'This phone can\'t summarize on its own. The transcript was made on your phone, and only its text was sent to Omi to summarize. It doesn\'t count toward your usage.';
+      'This phone can\'t summarize on its own. The transcript was made on your phone, and only its text was sent to 小蜗 to summarize. It doesn\'t count toward your usage.';
 
   @override
   String get onDeviceRedoWithCloud => 'Redo with Omi Cloud';
@@ -14118,7 +14118,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onDeviceFinishSetupBody =>
-      'You\'ve reached this month\'s limit. Omi is still recording and saving audio on your phone. Download the speech model and it will catch up.';
+      'You\'ve reached this month\'s limit. 小蜗 is still recording and saving audio on your phone. Download the speech model and it will catch up.';
 
   @override
   String onDeviceDownloadSize(String size) {
@@ -14174,7 +14174,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get heldAudioLiveTitle => 'Cloud transcription paused';
 
   @override
-  String get heldAudioLiveBody => 'You\'ve reached this month\'s limit. Omi keeps recording.';
+  String get heldAudioLiveBody => 'You\'ve reached this month\'s limit. 小蜗 keeps recording.';
 
   @override
   String heldAudioRecordedSinceLimit(int minutes) {
@@ -14265,7 +14265,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get activityAttentionLinkStalledSubtitle => 'Still recording on your Omi';
+  String get activityAttentionLinkStalledSubtitle => 'Still recording on your 小蜗';
 
   @override
   String get episodeNow => 'Now';
@@ -14329,7 +14329,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get episodeWrapUpNow => 'Wrap up now';
 
   @override
-  String get episodeWrapsUpHint => 'Omi wraps this up when you move on';
+  String get episodeWrapsUpHint => '小蜗 wraps this up when you move on';
 
   @override
   String episodeTaskCaptured(String text) {
@@ -14348,7 +14348,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String episodeAddingFromOmi(String duration) {
-    return 'adding $duration from your Omi';
+    return 'adding $duration from your 小蜗';
   }
 
   @override
@@ -14385,7 +14385,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingPressButtonTitle => 'Press the button on your Omi';
+  String get deviceOnboardingPressButtonTitle => 'Press the button on your 小蜗';
 
   @override
   String get deviceOnboardingPressButtonSubtitle => 'One short press. Then ask anything.';
@@ -14394,7 +14394,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceOnboardingAskNowTitle => 'Ask your question';
 
   @override
-  String get deviceOnboardingAskNowSubtitle => 'Say it out loud. Omi is listening.';
+  String get deviceOnboardingAskNowSubtitle => 'Say it out loud. 小蜗 is listening.';
 
   @override
   String get deviceOnboardingPressAgainHint => 'Done? Press the button again to send.';
@@ -14423,14 +14423,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pairingPowerOnTitle => 'Power on your Omi';
+  String get pairingPowerOnTitle => 'Power on your 小蜗';
 
   @override
   String get pairingPowerOnSubtitle => 'Press the button once and keep it near your phone.';
 
   @override
   String get walkthroughBackgroundRecordingNote =>
-      'That\'s it. Omi will keep recording your conversations in the background.';
+      'That\'s it. 小蜗 will keep recording your conversations in the background.';
 
   @override
   String get noThanks => 'No thanks';
@@ -14555,7 +14555,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteConfirmGraceSubtitle => 'Review what happens to your data before you leave.';
 
   @override
-  String get deletePauseConfirmation => 'Omi is paused. Resume recording anytime.';
+  String get deletePauseConfirmation => '小蜗 is paused. Resume recording anytime.';
 
   @override
   String deleteProcessingKept(int count, int days) {
@@ -14638,18 +14638,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncHealthAlerts => 'Sync Health Alerts';
 
   @override
-  String get syncHealthAlertsDescription => 'Alert if Omi hasn\'t synced recordings for over a day';
+  String get syncHealthAlertsDescription => 'Alert if 小蜗 hasn\'t synced recordings for over a day';
 
   @override
-  String get syncStallAlertTitle => 'Omi Not Syncing';
+  String get syncStallAlertTitle => '小蜗 Not Syncing';
 
   @override
   String syncStallAlertBody(int hours) {
-    return 'No recordings have synced from your Omi in over $hours hours. Open Omi to check your device connection.';
+    return 'No recordings have synced from your 小蜗 in over $hours hours. Open 小蜗 to check your device connection.';
   }
 
   @override
-  String get activityAttentionSyncStalledTitle => 'Omi isn\'t syncing';
+  String get activityAttentionSyncStalledTitle => '小蜗 isn\'t syncing';
 
   @override
   String activityAttentionSyncStalledSubtitle(int hours) {
@@ -14711,7 +14711,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chatAppsWaitingMessageIn(String app) {
-    return 'Send the message in $app. This screen updates as soon as Omi gets it.';
+    return 'Send the message in $app. This screen updates as soon as 小蜗 gets it.';
   }
 
   @override
@@ -14803,7 +14803,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dreamReportFeedback => 'Reported to the Omi team';
+  String get dreamReportFeedback => 'Reported to the 小蜗 team';
 
   @override
   String dreamReportPasses(int count, int limit) {
@@ -14845,7 +14845,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncStepLabelDownload => 'Omi → phone';
+  String get syncStepLabelDownload => '小蜗 → phone';
 
   @override
   String get syncStepLabelUpload => 'Upload';
@@ -14942,7 +14942,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'At Omi, we are committed to protecting your privacy. This page allows you to control how your data is stored and used.';
+      'At 小蜗, we are committed to protecting your privacy. This page allows you to control how your data is stored and used.';
 
   @override
   String get dataProtectionDesc =>
@@ -15012,7 +15012,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeToOmiDescription =>
-      'Welcome to Omi! Your AI companion is ready to assist you with conversations, tasks, and more.';
+      'Welcome to 小蜗! Your AI companion is ready to assist you with conversations, tasks, and more.';
 
   @override
   String get conversationsProcessedAutomatically => 'Conversations are processed automatically';
@@ -15039,10 +15039,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setAllMemoriesToPublic => 'Set all memories to public visibility';
 
   @override
-  String get selectPreferredLanguageForBestExperience => 'Select your preferred language for the best Omi experience';
+  String get selectPreferredLanguageForBestExperience => 'Select your preferred language for the best 小蜗 experience';
 
   @override
-  String get enableFeaturesForBestExperience => 'Enable features for the best Omi experience on your device.';
+  String get enableFeaturesForBestExperience => 'Enable features for the best 小蜗 experience on your device.';
 
   @override
   String get deliveryTimeDescription => 'When to receive your daily summary';
@@ -15065,30 +15065,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get e2eeDescription =>
-      'End-to-end encryption is the gold standard for privacy. When enabled, your data is encrypted on your device before it\'s sent to our servers. This means no one, not even Omi, can access your content.';
+      'End-to-end encryption is the gold standard for privacy. When enabled, your data is encrypted on your device before it\'s sent to our servers. This means no one, not even 小蜗, can access your content.';
 
   @override
   String get secureEncryptionDescription =>
-      'Your data is encrypted with a key unique to you on our servers, hosted on Google Cloud. This means your raw content is inaccessible to anyone, including Omi staff or Google, directly from the database.';
+      'Your data is encrypted with a key unique to you on our servers, hosted on Google Cloud. This means your raw content is inaccessible to anyone, including 小蜗 staff or Google, directly from the database.';
 
   @override
   String get e2eeCardDescription =>
       'Enable for maximum security where only you can access your data. Tap to learn more.';
 
   @override
-  String get yourOmiUnleashed => 'Your Omi, unleashed. Go unlimited for endless possibilities.';
+  String get yourOmiUnleashed => 'Your 小蜗, unleashed. Go unlimited for endless possibilities.';
 
   @override
   String get privacyIntroText =>
-      'At Omi, we take your privacy very seriously. We want to be transparent about the data we collect and how we use it to improve our product for you. Here\'s what you need to know:';
+      'At 小蜗, we take your privacy very seriously. We want to be transparent about the data we collect and how we use it to improve our product for you. Here\'s what you need to know:';
 
   @override
   String get commitmentText =>
-      'We are committed to using the data we collect only to make Omi a better product for you. Your privacy and trust are paramount to us.';
+      'We are committed to using the data we collect only to make 小蜗 a better product for you. Your privacy and trust are paramount to us.';
 
   @override
   String get thankYouText =>
-      'Thank you for being a valued user of Omi. If you have any questions or concerns, feel free to reach out to us to team@basedhardware.com.';
+      'Thank you for being a valued user of 小蜗. If you have any questions or concerns, feel free to reach out to us to team@basedhardware.com.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15096,7 +15096,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howPeopleWorks =>
-      'Once a person is created, you can go to a conversation transcript, and assign them their corresponding segments, that way Omi will be able to recognize their speech too!';
+      'Once a person is created, you can go to a conversation transcript, and assign them their corresponding segments, that way 小蜗 will be able to recognize their speech too!';
 
   @override
   String get buildAndShareYourCustomApp => 'Build and share your custom app';
@@ -15115,10 +15115,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get omisStorageDesc =>
-      'When your Omi is not connected to your phone, it stores audio locally on its built-in memory. You never lose a recording.';
+      'When your 小蜗 is not connected to your phone, it stores audio locally on its built-in memory. You never lose a recording.';
 
   @override
-  String get permissionsSetupDescription => 'Enable a few permissions so Omi can work its magic.';
+  String get permissionsSetupDescription => 'Enable a few permissions so 小蜗 can work its magic.';
 
   @override
   String get architectSubtitle => 'Power-user AI — thousands of chats + agentic automations';
@@ -15132,7 +15132,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newestFirst => 'Newest first';
 
   @override
-  String get backgroundModeNote => 'Works with Omi devices only for now, and is being improved continuously.';
+  String get backgroundModeNote => 'Works with 小蜗 devices only for now, and is being improved continuously.';
 
   @override
   String conversationsNotCapturedCount(int count) {
@@ -15148,14 +15148,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get captureRecoveryBanner => 'Omi isn\'t sending audio — tap to reconnect';
+  String get captureRecoveryBanner => '小蜗 isn\'t sending audio — tap to reconnect';
 
   @override
   String get capturePendantDisconnectedDetail =>
-      'Your pendant lost its connection to this phone. Omi reconnects on its own when the pendant is on and nearby. Everything recorded before this is safe.';
+      'Your pendant lost its connection to this phone. 小蜗 reconnects on its own when the pendant is on and nearby. Everything recorded before this is safe.';
 
   @override
-  String get capturePendantDisconnectedShort => 'Omi reconnects on its own';
+  String get capturePendantDisconnectedShort => '小蜗 reconnects on its own';
 
   @override
   String pinPersonSubtitle(String name) {
@@ -15163,7 +15163,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pinPersonHonestLine => 'Omi asks before matching close voices.';
+  String get pinPersonHonestLine => '小蜗 asks before matching close voices.';
 
   @override
   String speakerTagPromptHintConfirm(String name) {
@@ -15221,7 +15221,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get referralCampaignTerms =>
-      'Friends get 10% off Omi hardware. Your first 2 friends who purchase unlock 2 months of Pro. The next 3 unlock 3 more. Up to 5 friends and 5 months total.';
+      'Friends get 10% off 小蜗 hardware. Your first 2 friends who purchase unlock 2 months of Pro. The next 3 unlock 3 more. Up to 5 friends and 5 months total.';
 
   @override
   String referralMilestone(int months, int count, int target) {
@@ -15240,10 +15240,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get referralRewardPending => 'Your reward is saved until your paid subscription ends.';
 
   @override
-  String get referralCampaignTitle => 'Refer Omi. Get free Pro.';
+  String get referralCampaignTitle => 'Refer 小蜗. Get free Pro.';
 
   @override
-  String get referralCampaignSubtitle => '10% off Omi for them. Up to 5 months of Pro for you.';
+  String get referralCampaignSubtitle => '10% off 小蜗 for them. Up to 5 months of Pro for you.';
 
   @override
   String get referralShareInvite => 'Share invite';
@@ -15255,7 +15255,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get referralRewardFirstTitle => '2 months of Pro';
 
   @override
-  String get referralRewardFirstDetail => 'When 2 friends buy Omi';
+  String get referralRewardFirstDetail => 'When 2 friends buy 小蜗';
 
   @override
   String get referralRewardSecondTitle => '3 more months';
@@ -15337,7 +15337,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncTooOldExplanation =>
-      'This recording is older than Omi\'s sync window, so Omi can\'t transcribe it. Download the audio to keep it, then delete it here.';
+      'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
@@ -15366,7 +15366,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get freeCapBody => 'Omi is still recording. Choose how to keep transcribing.';
+  String get freeCapBody => '小蜗 is still recording. Choose how to keep transcribing.';
 
   @override
   String get omiProPlanName => 'Omi Pro';
@@ -15396,7 +15396,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transcribeWith => 'Transcribe with';
 
   @override
-  String get omiCloud => 'Omi cloud';
+  String get omiCloud => '小蜗 cloud';
 
   @override
   String get thisPhone => 'This phone';
@@ -15521,10 +15521,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotRefreshConversations => 'Couldn\'t refresh.';
 
   @override
-  String get connectDeviceForOfflineSync => 'Connect your Omi to sync.';
+  String get connectDeviceForOfflineSync => 'Connect your 小蜗 to sync.';
 
   @override
-  String get useDifferentAccountMessage => 'You\'ll be signed out, and this phone\'s Omi settings will be reset.';
+  String get useDifferentAccountMessage => 'You\'ll be signed out, and this phone\'s 小蜗 settings will be reset.';
 
   @override
   String get rayBanMetaNotFoundAfterSetup => 'Glasses not found. Are they on?';
@@ -15550,7 +15550,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotLoadNotificationSettings => 'Couldn\'t load your settings.';
 
   @override
-  String get waitForOmiToFinish => 'Wait for Omi to finish.';
+  String get waitForOmiToFinish => 'Wait for 小蜗 to finish.';
 
   @override
   String get voiceNoteTooShort => 'Too short. Hold to record.';
@@ -15614,13 +15614,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get firmwareUpdateAppRequired =>
-      'This firmware update needs a newer Omi app. Update the app from your app store, then check again.';
+      'This firmware update needs a newer 小蜗 app. Update the app from your app store, then check again.';
 
   @override
   String get quietPayerTitle => 'No recordings in 5 days';
 
   @override
-  String get quietPayerMessage => 'Check your Omi.';
+  String get quietPayerMessage => 'Check your 小蜗.';
 
   @override
   String get quietPayerCheck => 'Check';
@@ -15635,7 +15635,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playPurchasePending => 'Your payment is pending. Omi Pro starts as soon as Google Play confirms it.';
 
   @override
-  String get playPurchaseOtherAccount => 'This Google Play purchase belongs to another Omi account.';
+  String get playPurchaseOtherAccount => 'This Google Play purchase belongs to another 小蜗 account.';
 
   @override
   String get playPurchaseNotConfirmed => 'We couldn\'t confirm your purchase yet. We\'ll try again automatically.';
@@ -15712,7 +15712,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteFromServerMessage =>
-      'This recording is uploaded but not transcribed yet. Deleting it also permanently erases the copy on Omi\'s servers, so it will never be transcribed. This can\'t be undone.';
+      'This recording is uploaded but not transcribed yet. Deleting it also permanently erases the copy on 小蜗\'s servers, so it will never be transcribed. This can\'t be undone.';
 
   @override
   String get deletedRecordingAlreadyTranscribed => 'Already transcribed. Delete its conversation to remove it.';
@@ -15726,7 +15726,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Deleting here removes the phone copy. Conversations for recordings that have already been transcribed will stay.';
 
   @override
-  String get batteryRestartToRefresh => 'Restart Omi to refresh';
+  String get batteryRestartToRefresh => 'Restart 小蜗 to refresh';
 
   @override
   String onTheWayAllowanceHeldTitle(String date) {
@@ -15820,7 +15820,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String storageClearOmiUnreachable(String duration) {
-    return '$duration is still on your Omi. Connect it and try again.';
+    return '$duration is still on your 小蜗. Connect it and try again.';
   }
 
   @override
@@ -15836,7 +15836,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentPromiseEncrypted => 'Encrypted in transit and at rest.';
 
   @override
-  String get consentPromiseOpenSource => 'Omi is open source, so anyone can check what it does.';
+  String get consentPromiseOpenSource => '小蜗 is open source, so anyone can check what it does.';
 
   @override
   String get consentPromiseDeleteAnytime => 'Delete any conversation, or all your data, anytime.';
@@ -15852,7 +15852,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionPrimingNotificationsBody =>
-      'Omi sends conversation summaries, task reminders, and replies from your apps. You can change this anytime in Settings.';
+      '小蜗 sends conversation summaries, task reminders, and replies from your apps. You can change this anytime in Settings.';
 
   @override
   String get permissionPrimingNotificationsCta => 'Allow notifications';
@@ -15865,7 +15865,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionPrimingLocationBody =>
-      'Omi notes where each conversation happened, so you can find it later by place. You can change this anytime in Settings.';
+      '小蜗 notes where each conversation happened, so you can find it later by place. You can change this anytime in Settings.';
 
   @override
   String get permissionPrimingLocationCta => 'Allow location';
@@ -15874,16 +15874,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permissionPrimingLocationSample => 'Coffee with Sam · Downtown';
 
   @override
-  String get permissionPrimingBackgroundTitle => 'Keep Omi working in the background';
+  String get permissionPrimingBackgroundTitle => 'Keep 小蜗 working in the background';
 
   @override
   String get pairingHavingTrouble => 'Having trouble?';
 
   @override
-  String get pairingHoldCloseTitle => 'Hold Omi close to your phone';
+  String get pairingHoldCloseTitle => 'Hold 小蜗 close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'Looking for your Omi…';
+  String get pairingLookingForOmi => 'Looking for your 小蜗…';
 
   @override
   String get pairingConnecting => 'Connecting…';
@@ -15895,31 +15895,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairingPickerClosed => 'The pairing window was closed.';
 
   @override
-  String get pairingReadyTitle => 'Your Omi is ready';
+  String get pairingReadyTitle => 'Your 小蜗 is ready';
 
   @override
-  String get firstMemoryListeningDevice => 'Listening through your Omi';
+  String get firstMemoryListeningDevice => 'Listening through your 小蜗';
 
   @override
   String get firstMemoryListeningPhone => 'Listening through your phone';
 
   @override
-  String get firstMemoryMicrophoneNeeded => 'Omi needs your microphone to hear you.';
+  String get firstMemoryMicrophoneNeeded => '小蜗 needs your microphone to hear you.';
 
   @override
   String get firstMemoryAllowMicrophone => 'Allow microphone';
 
   @override
-  String get firstMemoryCouldNotStart => 'Omi couldn\'t start listening. You can skip this for now.';
+  String get firstMemoryCouldNotStart => '小蜗 couldn\'t start listening. You can skip this for now.';
 
   @override
-  String get firstMemoryFreeTalkTitle => 'Tell Omi about your week';
+  String get firstMemoryFreeTalkTitle => 'Tell 小蜗 about your week';
 
   @override
-  String get firstMemoryFreeTalkDevice => 'Just talk. Your Omi is already listening, no buttons needed.';
+  String get firstMemoryFreeTalkDevice => 'Just talk. Your 小蜗 is already listening, no buttons needed.';
 
   @override
-  String get firstMemoryFreeTalkPhone => 'Just talk. For now Omi listens through your phone.';
+  String get firstMemoryFreeTalkPhone => 'Just talk. For now 小蜗 listens through your phone.';
 
   @override
   String get firstMemoryFreeTalkHints =>
@@ -15955,7 +15955,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceProfileRecordingInProgress =>
-      'Omi is recording a conversation right now. Finish it first, then come back to teach Omi your voice.';
+      '小蜗 is recording a conversation right now. Finish it first, then come back to teach 小蜗 your voice.';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -15986,7 +15986,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get deviceCatchUpFromOmi => 'from your Omi';
+  String get deviceCatchUpFromOmi => 'from your 小蜗';
 
   @override
   String get deviceNotUploading => 'Not uploading';
@@ -16000,7 +16000,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get onTheWayMovingFromOmi => 'Moving audio from your Omi to this phone. Conversations fill in as it lands.';
+  String get onTheWayMovingFromOmi => 'Moving audio from your 小蜗 to this phone. Conversations fill in as it lands.';
 
   @override
   String get uploadsNotGoingThrough => 'Uploads aren\'t going through';
@@ -16010,8 +16010,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count recordings are safe on this phone. Omi keeps trying on its own.',
-      one: '1 recording is safe on this phone. Omi keeps trying on its own.',
+      other: '$count recordings are safe on this phone. 小蜗 keeps trying on its own.',
+      one: '1 recording is safe on this phone. 小蜗 keeps trying on its own.',
     );
     return '$_temp0';
   }
@@ -16035,7 +16035,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncCardNoNewRecordings => 'No new recordings to sync';
 
   @override
-  String get deviceAlsoCatchingUp => 'catching up from your Omi';
+  String get deviceAlsoCatchingUp => 'catching up from your 小蜗';
 
   @override
   String localAudioKeepDays(int days) {
@@ -16053,7 +16053,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localAudioKeepRecentConfirmMessage =>
-      'Audio older than 7 days will be removed from this phone. Your conversations stay, and any audio Omi keeps in the cloud stays there.';
+      'Audio older than 7 days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Remove older audio';
@@ -16110,7 +16110,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeRecordingCouldNotSend => 'A recording couldn\'t be sent';
 
   @override
-  String get cancelCheckMyOmi => 'Check My Omi';
+  String get cancelCheckMyOmi => 'Check My 小蜗';
 
   @override
   String get firstMemoryKeepTalking => 'Keep talking…';
@@ -16135,7 +16135,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Mute / unmute';
 
   @override
-  String get pairingWakeStepPress => 'Press the button until Omi vibrates.';
+  String get pairingWakeStepPress => 'Press the button until 小蜗 vibrates.';
 
   @override
   String get pairingWakeStepLight =>
@@ -16176,7 +16176,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairingHelpPowerTitle => 'Turning it on and off';
 
   @override
-  String get pairingHelpTurnOn => 'Turn on: press the button until Omi vibrates.';
+  String get pairingHelpTurnOn => 'Turn on: press the button until 小蜗 vibrates.';
 
   @override
   String get pairingHelpTurnOff => 'Turn off: hold the button for 3 seconds.';
@@ -16188,10 +16188,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairingHelpStillTitle => 'Still not connecting?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep Omi right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Keep 小蜗 right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Turn Omi off and on again, then try again.';
+  String get pairingHelpRestart => 'Turn 小蜗 off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => 'Using another device? See all supported devices';
@@ -16204,10 +16204,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectClaudeSubtitle =>
-      'Takes about a minute. You add Omi once in Claude, and it works on your phone and computer.';
+      'Takes about a minute. You add 小蜗 once in Claude, and it works on your phone and computer.';
 
   @override
-  String get connectClaudeStepCopy => 'We copy Omi\'s server link';
+  String get connectClaudeStepCopy => 'We copy 小蜗\'s server link';
 
   @override
   String get connectClaudeStepCopyBody => 'It\'s on your clipboard when Claude opens.';
@@ -16216,10 +16216,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectClaudeStepAdd => 'Paste it into a custom connector';
 
   @override
-  String get connectClaudeStepAddBody => 'Claude opens to Add custom connector. Name it Omi and paste the link.';
+  String get connectClaudeStepAddBody => 'Claude opens to Add custom connector. Name it 小蜗 and paste the link.';
 
   @override
-  String get connectClaudeStepApprove => 'Tap Add, then Connect, and sign in to Omi';
+  String get connectClaudeStepApprove => 'Tap Add, then Connect, and sign in to 小蜗';
 
   @override
   String get connectClaudeStepApproveBody =>
@@ -16236,10 +16236,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disconnectClaudeMessage =>
-      'Claude will no longer be able to read your Omi memories, conversations, or tasks.';
+      'Claude will no longer be able to read your 小蜗 memories, conversations, or tasks.';
 
   @override
-  String get connectAiPromptTitle => 'Bring Omi into the AI you already use';
+  String get connectAiPromptTitle => 'Bring 小蜗 into the AI you already use';
 
   @override
   String get connectAiPromptSubtitle => 'Connect once, then ask about your conversations, memories, and tasks.';
@@ -16274,7 +16274,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recapNotifyBody =>
-      'Omi recaps your day: the highlights, decisions, and tasks. Turn on notifications to get each recap the moment it\'s ready.';
+      '小蜗 recaps your day: the highlights, decisions, and tasks. Turn on notifications to get each recap the moment it\'s ready.';
 
   @override
   String get recapNotifyAllow => 'Turn On Notifications';
@@ -16291,7 +16291,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storageDeleteFromPhone => 'Delete from this phone';
 
   @override
-  String get storageDeleteFromOmi => 'Delete from your Omi';
+  String get storageDeleteFromOmi => 'Delete from your 小蜗';
 
   @override
   String storageDeletePhoneTitle(String duration) {
@@ -16300,7 +16300,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String storageDeleteOmiTitle(String duration) {
-    return 'Delete $duration from your Omi?';
+    return 'Delete $duration from your 小蜗?';
   }
 
   @override
@@ -16328,11 +16328,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairingDeviceOptions => 'Device options';
 
   @override
-  String get pairingRemoveDevice => 'Remove From Omi';
+  String get pairingRemoveDevice => 'Remove From 小蜗';
 
   @override
   String get pairingRemoveDeviceFailed =>
-      'Couldn\'t remove this device. Try again, or remove it in Settings > Omi > Accessories.';
+      'Couldn\'t remove this device. Try again, or remove it in Settings > 小蜗 > Accessories.';
 
   @override
   String get pairingPairNewDevice => 'Pair a New Device';
@@ -16342,7 +16342,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not listed? Turn it on, hold it close to your phone, then pair it as a new device.';
 
   @override
-  String get voiceSetupTitle => 'Teach Omi to recognize voices';
+  String get voiceSetupTitle => 'Teach 小蜗 to recognize voices';
 
   @override
   String voiceSetupProgress(int done, int total) {
@@ -16354,45 +16354,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String voiceSetupReadyCount(int count, int total) {
-    return 'Voices Omi recognizes: $count/$total';
+    return 'Voices 小蜗 recognizes: $count/$total';
   }
 
   @override
   String get voiceSetupOwnVoice => 'Your voice';
 
   @override
-  String get voiceSetupOwnVoiceDone => 'Omi knows your voice';
+  String get voiceSetupOwnVoiceDone => '小蜗 knows your voice';
 
   @override
-  String get voiceSetupOwnVoiceTodo => 'So Omi never mistakes you for someone else';
+  String get voiceSetupOwnVoiceTodo => 'So 小蜗 never mistakes you for someone else';
 
   @override
   String get voiceSetupCloudAudio => 'Cloud audio';
 
   @override
-  String get voiceSetupCloudAudioDone => 'Recordings are saved, so Omi can learn from them';
+  String get voiceSetupCloudAudioDone => 'Recordings are saved, so 小蜗 can learn from them';
 
   @override
-  String get voiceSetupCloudAudioTodo => 'Omi learns each voice from saved recordings';
+  String get voiceSetupCloudAudioTodo => '小蜗 learns each voice from saved recordings';
 
   @override
   String get voiceSetupRemember => 'Remember voices you name';
 
   @override
-  String get voiceSetupRememberDone => 'Omi keeps a short sample of each person you name';
+  String get voiceSetupRememberDone => '小蜗 keeps a short sample of each person you name';
 
   @override
-  String get voiceSetupRememberTodo => 'Omi keeps a short sample when you name someone';
+  String get voiceSetupRememberTodo => '小蜗 keeps a short sample when you name someone';
 
   @override
   String get voiceSetupTurnOn => 'Turn On';
 
   @override
-  String get voiceSetupTeach => 'Teach Omi';
+  String get voiceSetupTeach => 'Teach 小蜗';
 
   @override
   String voiceBlockerRememberDetail(String name) {
-    return 'Turn it on so Omi can recognize $name next time.';
+    return 'Turn it on so 小蜗 can recognize $name next time.';
   }
 
   @override
@@ -16400,7 +16400,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String voiceBlockerCloudDetail(String name) {
-    return 'Omi learns voices from saved recordings. Turn on cloud audio so it can recognize $name.';
+    return '小蜗 learns voices from saved recordings. Turn on cloud audio so it can recognize $name.';
   }
 
   @override
@@ -16411,7 +16411,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String personVoiceRecognized(String name) {
-    return 'Omi recognizes $name\'s voice';
+    return '小蜗 recognizes $name\'s voice';
   }
 
   @override
@@ -16424,7 +16424,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String personVoiceNoSampleDetail(String name) {
-    return 'Label $name in a conversation and Omi will keep a short voice sample.';
+    return 'Label $name in a conversation and 小蜗 will keep a short voice sample.';
   }
 
   @override
@@ -16434,12 +16434,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confidenceNextVoiceSetup(String name) {
-    return 'Omi also needs a voice sample of $name. Finish voice setup in People first.';
+    return '小蜗 also needs a voice sample of $name. Finish voice setup in People first.';
   }
 
   @override
   String confidenceNextVoiceLabel(String name) {
-    return 'Omi also needs a voice sample of $name. Label them in a conversation.';
+    return '小蜗 also needs a voice sample of $name. Label them in a conversation.';
   }
 
   @override
@@ -16449,7 +16449,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceProfileEndToTeach =>
-      'Omi is recording a conversation right now. End it and Omi saves it as usual, then listens for your voice.';
+      '小蜗 is recording a conversation right now. End it and 小蜗 saves it as usual, then listens for your voice.';
 
   @override
   String get voiceProfileEndAndTeach => 'End Conversation and Teach';
@@ -16458,17 +16458,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceProfileCouldNotEnd => 'Couldn\'t end the conversation. Try again.';
 
   @override
-  String get voiceSetupReadyEmpty => 'Name someone in a conversation and Omi will learn their voice';
+  String get voiceSetupReadyEmpty => 'Name someone in a conversation and 小蜗 will learn their voice';
 
   @override
   String get storageOnThisPhone => 'On this phone';
 
   @override
-  String get storageOnYourOmi => 'On your Omi';
+  String get storageOnYourOmi => 'On your 小蜗';
 
   @override
   String storageOnPhoneAndOmi(String phone, String device) {
-    return 'On this phone $phone · On your Omi $device';
+    return 'On this phone $phone · On your 小蜗 $device';
   }
 
   @override
@@ -16607,7 +16607,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onDeviceModelSwitch => 'Switch';
 
   @override
-  String get firmwareBatteryNeedsCharger => 'Put Omi on its charger to update. Its battery reading may be out of date.';
+  String get firmwareBatteryNeedsCharger => 'Put 小蜗 on its charger to update. Its battery reading may be out of date.';
 
   @override
   String get providerCards => 'Provider cards';
@@ -16795,10 +16795,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get microphoneAccessDescription =>
-      'Omi needs microphone access to record your conversations and provide transcriptions.';
+      '小蜗 needs microphone access to record your conversations and provide transcriptions.';
 
   @override
-  String get deviceOnboardingTranscriptionTitle => 'Speak Into Your Omi';
+  String get deviceOnboardingTranscriptionTitle => 'Speak Into Your 小蜗';
 
   @override
   String get deviceOnboardingTranscriptionSubtitle => 'Say a few words and watch them appear in real-time';
@@ -16843,9 +16843,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       part,
       {
-        'title': 'Let Omi get to know you',
+        'title': 'Let 小蜗 get to know you',
         'intro':
-            'Finish four short sentences out loud. This helps Omi recognize your voice and remember what matters to you. Share only what you want.',
+            'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
         'hint': 'Say the whole sentence and finish it in your own words.',
         'name': 'My name is ___, and I spend most of my time ___.',
         'work': 'Right now, I am working on ___.',
@@ -16873,7 +16873,7 @@ class AppLocalizationsEn extends AppLocalizations {
         'uploadError': 'Your voice profile could not be saved. Retry with the same recording, or set it up later.',
         'memoryError': 'Some answers could not be saved. Saved items are safe; retry to save the rest.',
         'transcriptionError': 'We could not transcribe that answer. Try again, keep speaking, or skip this question.',
-        'noMemories': 'You can tell Omi more about yourself whenever you like.',
+        'noMemories': 'You can tell 小蜗 more about yourself whenever you like.',
         'voiceOnlyHint': 'You can skip any personal prompt and talk about something else.',
         'goalPrompt': 'Right now my number one goal is to ___.',
         'savedGoal': 'Your goal is saved',

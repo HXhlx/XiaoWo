@@ -2,7 +2,7 @@
     "@@locale": "be",
     "sessionExpiredSignInAgain": "Сеанс скончыўся — увайдзіце зноў.",
     "@@last_modified": "2024-12-26",
-    "appTitle": "Omi",
+    "appTitle": "小蜗",
     "@appTitle": {
         "description": "The app title displayed in various places"
     },
@@ -158,7 +158,7 @@
     "@editPerson": {
         "description": "Title for edit person dialog"
     },
-    "createPersonHint": "Стварыце новую асобу і навучыце Omi распазнаваць яе голас!",
+    "createPersonHint": "Стварыце новую асобу і навучыце 小蜗 распазнаваць яе голас!",
     "@createPersonHint": {
         "description": "Hint text for creating a person"
     },
@@ -212,9 +212,9 @@
     "@couldNotAccessFile": {
         "description": "Error when file access fails"
     },
-    "askOmi": "Запытаць Omi",
+    "askOmi": "Запытаць 小蜗",
     "@askOmi": {
-        "description": "Shortcut to ask Omi a question"
+        "description": "Shortcut to ask 小蜗 a question"
     },
     "done": "Готава",
     "@done": {
@@ -350,7 +350,7 @@
     "@noMessagesYet": {
         "description": "Empty chat state message"
     },
-    "deletingMessages": "Выданне вашых паведамленняў з памяці Omi…",
+    "deletingMessages": "Выданне вашых паведамленняў з памяці 小蜗…",
     "@deletingMessages": {
         "description": "Loading text when clearing chat"
     },
@@ -390,7 +390,7 @@
     "@maxFilesLimit": {
         "description": "Max files upload warning"
     },
-    "chatWithOmi": "Чатаваць з Omi",
+    "chatWithOmi": "Чатаваць з 小蜗",
     "@chatWithOmi": {
         "description": "Chat share subject"
     },
@@ -426,7 +426,7 @@
     "@unableToFetchApps": {
         "description": "Error when apps fail to load"
     },
-    "aboutOmi": "Пра Omi",
+    "aboutOmi": "Пра 小蜗",
     "@aboutOmi": {
         "description": "About page title"
     },
@@ -549,7 +549,7 @@
     "offlineSync": "Аўтаномная сінхранізацыя",
     "autoSync": "Аўтасінхранізацыя",
     "autoSyncDescription": "Аўтаматычна сінхранізаваць офлайн-запісы пры падключэнні прылады",
-    "omiButtonActions": "Дзеянні кнопкі Omi",
+    "omiButtonActions": "Дзеянні кнопкі 小蜗",
     "@offlineSync": {
         "description": "Page title for offline sync"
     },
@@ -573,7 +573,7 @@
     "@developerSettings": {
         "description": "Title for developer settings page"
     },
-    "getOmiForMac": "Атрымаць Omi для Mac",
+    "getOmiForMac": "Атрымаць 小蜗 для Mac",
     "@getOmiForMac": {
         "description": "Mac app download link"
     },
@@ -681,7 +681,7 @@
     "@unpairAndForget": {
         "description": "Unpair and forget device button"
     },
-    "deviceDisconnectedMessage": "Ваш Omi быў адключаны 😔",
+    "deviceDisconnectedMessage": "Ваш 小蜗 быў адключаны 😔",
     "@deviceDisconnectedMessage": {
         "description": "Message shown when device is disconnected"
     },
@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "Падключыце вашу прыладу Omi, каб атрымаць доступ\nдаа параметраў прылады і персанолізацыі",
+    "connectDeviceMessage": "Падключыце вашу прыладу 小蜗, каб атрымаць доступ\nдаа параметраў прылады і персанолізацыі",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -721,7 +721,7 @@
     "@v2Undetected": {
         "description": "V2 device undeteced dialog title"
     },
-    "v2UndetectedMessage": "Для афлайн-сінхранізацыі патрабуецца падключаная прылада Omi з SD-картай памяці. Ваша бягучая прылада гэта не падтрымлівае.",
+    "v2UndetectedMessage": "Для афлайн-сінхранізацыі патрабуецца падключаная прылада 小蜗 з SD-картай памяці. Ваша бягучая прылада гэта не падтрымлівае.",
     "@v2UndetectedMessage": {
         "description": "V2 device undeteced dialog message"
     },
@@ -833,7 +833,7 @@
     "@conversationTimeout": {
         "description": "Conversation timeout feature name"
     },
-    "conversationTimeoutConfig": "Колькі часу Omi чакае ў цішыні, перш чым завяршыць размову",
+    "conversationTimeoutConfig": "Колькі часу 小蜗 чакае ў цішыні, перш чым завяршыць размову",
     "@conversationTimeoutConfig": {
         "description": "Conversation timeout configuration subtitle"
     },
@@ -865,7 +865,7 @@
     "@docs": {
         "description": "Documentation button text"
     },
-    "yourOmiInsights": "Вашы ўсвідомленні Omi",
+    "yourOmiInsights": "Вашы ўсвідомленні 小蜗",
     "@yourOmiInsights": {
         "description": "Usage page title"
     },
@@ -889,7 +889,7 @@
     "@noActivityYet": {
         "description": "Empty state title"
     },
-    "startConversationToSeeInsights": "Пачніце размову з Omi\nкаб убачыць вашыя ўсвідомленні выкарыстання тут.",
+    "startConversationToSeeInsights": "Пачніце размову з 小蜗\nкаб убачыць вашыя ўсвідомленні выкарыстання тут.",
     "@startConversationToSeeInsights": {
         "description": "Empty state description"
     },
@@ -897,7 +897,7 @@
     "@listening": {
         "description": "Listening stat title"
     },
-    "listeningSubtitle": "Усяго часу Omi актыўна слуша.",
+    "listeningSubtitle": "Усяго часу 小蜗 актыўна слуша.",
     "@listeningSubtitle": {
         "description": "Listening stat subtitle"
     },
@@ -971,23 +971,23 @@
             }
         }
     },
-    "shareStatsMessage": "Раздзеляюся мая статыстыкай Omi! (omi.me - ваш заўсёды ўключаны AI ассістэнт)",
+    "shareStatsMessage": "Раздзеляюся мая статыстыкай 小蜗! (omi.me - ваш заўсёды ўключаны AI ассістэнт)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
-    "sharePeriodToday": "Сёння, Omi:",
+    "sharePeriodToday": "Сёння, 小蜗:",
     "@sharePeriodToday": {
         "description": "Share stats period: Today"
     },
-    "sharePeriodMonth": "Гэты месяц, Omi:",
+    "sharePeriodMonth": "Гэты месяц, 小蜗:",
     "@sharePeriodMonth": {
         "description": "Share stats period: Month"
     },
-    "sharePeriodYear": "Гэты год, Omi:",
+    "sharePeriodYear": "Гэты год, 小蜗:",
     "@sharePeriodYear": {
         "description": "Share stats period: Year"
     },
-    "sharePeriodAllTime": "Да гэтага пункта, Omi:",
+    "sharePeriodAllTime": "Да гэтага пункта, 小蜗:",
     "@sharePeriodAllTime": {
         "description": "Share stats period: All Time"
     },
@@ -1034,7 +1034,7 @@
     "debugLogs": "Лагі адладкі",
     "debugLogsAutoDelete": "Аўтаматычна выдаляюцца пасля 3 дзён.",
     "noLogFilesFound": "Файлы логаў не знойдзены.",
-    "omiDebugLog": "Лог адладкі Omi",
+    "omiDebugLog": "Лог адладкі 小蜗",
     "logShared": "Лог раздзелены",
     "selectLogFile": "Выберыце файл логу",
     "shareLogs": "Раздзеліцеся логамі",
@@ -1042,7 +1042,7 @@
     "exportStarted": "Экспорт пачаўся. Гэта можа заняць нешто секунд…",
     "exportAllData": "Экспартаваць усе дадзеныя",
     "exportDataDesc": "Экспартаваць размовы ў JSON файл",
-    "exportedConversations": "Экспартаваныя размовы з Omi",
+    "exportedConversations": "Экспартаваныя размовы з 小蜗",
     "exportShared": "Экспорт раздзелены",
     "deleteKnowledgeGraphTitle": "Выдаліць граф ведаў?",
     "knowledgeGraphDeleted": "Граф ведаў выдалены",
@@ -1139,7 +1139,7 @@
     "customVocabularyTitle": "Дапаўніты слоўнік",
     "addWords": "Дадаць словы",
     "addWordsDesc": "Імёны, тэрміны або не звычайныя словы",
-    "vocabularyHint": "Omi, Callie, OpenAI",
+    "vocabularyHint": "小蜗, Callie, OpenAI",
     "connect": "Падключыць",
     "comingSoon": "Па-скорасцінаў",
     "integrationsFooter": "Падключыце вашы дадатыі, каб праглядаць дадзеныя і метрыкі ў чаце.",
@@ -1185,7 +1185,7 @@
             }
         }
     },
-    "authAccessMessage": "Вам потрабіцца аўтарызаваць Omi, каб атрымаць доступ да вашых дадзеных {appName}. Гэта адкрые ваш браўзер для аўтэнтыфікацыі.",
+    "authAccessMessage": "Вам потрабіцца аўтарызаваць 小蜗, каб атрымаць доступ да вашых дадзеных {appName}. Гэта адкрые ваш браўзер для аўтэнтыфікацыі.",
     "@authAccessMessage": {
         "placeholders": {
             "appName": {
@@ -1221,7 +1221,7 @@
     "permissionRevokedMessage": "Хочаце, каб мы выдалілі ўсе вашы існуючыя запісы?",
     "yes": "Так",
     "editName": "Змяніць імя",
-    "howShouldOmiCallYou": "Як Omi павінна вас называць?",
+    "howShouldOmiCallYou": "Як 小蜗 павінна вас называць?",
     "enterYourName": "Уведзіце ваше імя",
     "nameCannotBeEmpty": "Імя не можа быць пустым",
     "nameUpdatedSuccessfully": "Імя паспяхова абноўлена!",
@@ -1276,7 +1276,7 @@
         }
     },
     "tellUsPrimaryLanguage": "Скажыце нам вашу асноўную мову",
-    "languageForTranscription": "Omi выкарыстоўвае гэту мову для расшыфроўкі, рэзюме і ўспамінаў.",
+    "languageForTranscription": "小蜗 выкарыстоўвае гэту мову для расшыфроўкі, рэзюме і ўспамінаў.",
     "singleLanguageModeInfo": "Адзінмоўны рэжым уключаны. Пераклад адключаны для больш высокай дакладнасці.",
     "searchLanguageHint": "Пошук мовы па імі ці коду",
     "noLanguagesFound": "Мовы не знойдзены",
@@ -1406,7 +1406,7 @@
             }
         }
     },
-    "authorizeOmiForTasks": "Вам трэба авторызаваць Omi для стварэння задач ў вашым ліку {appName}. Гэта адкрые ваш браўзер для аўтэнтыфікацыі.",
+    "authorizeOmiForTasks": "Вам трэба авторызаваць 小蜗 для стварэння задач ў вашым ліку {appName}. Гэта адкрые ваш браўзер для аўтэнтыфікацыі.",
     "@authorizeOmiForTasks": {
         "placeholders": {
             "appName": {
@@ -1437,9 +1437,9 @@
     "importConfiguration": "Імпартаваць канфігурацыю",
     "exportConfiguration": "Экспартаваць канфігурацыю",
     "bringYourOwn": "Прынясіце ваше",
-    "payYourSttProvider": "У Omi гэта бясплатна. Вы плаціце свайму пастаўшчыку транскрыпцыі напрамую.",
+    "payYourSttProvider": "У 小蜗 гэта бясплатна. Вы плаціце свайму пастаўшчыку транскрыпцыі напрамую.",
     "freeMinutesMonth": "300 свабодных мінут/месяц уключана. Неабмежавана з ",
-    "omiUnlimited": "Omi Unlimited",
+    "omiUnlimited": "小蜗 Unlimited",
     "hostRequired": "Хост абавязаны",
     "validPortRequired": "Абавязаны сапраўдны порт",
     "validWebsocketUrlRequired": "Абавязаны сапраўдны URL WebSocket (wss://)",
@@ -1497,7 +1497,7 @@
     "logs": "Логі",
     "logsCopied": "Логі скапіяваны",
     "noLogsYet": "Журналаў пакуль няма. Запішыце што-небудзь, каб убачыць запыты да вашага пастаўшчыка транскрыпцыі.",
-    "deviceUsesCodec": "{device} запісвае ў фармаце, які гэты пастаўшчык не можа прачытаць ({reason}), таму будзе выкарыстана транскрыпцыя Omi.",
+    "deviceUsesCodec": "{device} запісвае ў фармаце, які гэты пастаўшчык не можа прачытаць ({reason}), таму будзе выкарыстана транскрыпцыя 小蜗.",
     "@deviceUsesCodec": {
         "description": "Warning about device codec compatibility",
         "placeholders": {
@@ -1509,7 +1509,7 @@
             }
         }
     },
-    "omiTranscription": "Расшыфроўка Omi",
+    "omiTranscription": "Расшыфроўка 小蜗",
     "instantSpeakerLabels": "Імгненныя метакі дыктарай",
     "languageTranslation": "Пераклад более чем 100 моў",
     "autoLanguageDetection": "Аўтаматычнае вызначэнне мовы",
@@ -1587,7 +1587,7 @@
     "@enableBluetooth": {
         "description": "Title for dialog prompting user to enable Bluetooth"
     },
-    "bluetoothNeeded": "Omi трэба Bluetooth для падлучэння да вашага нашпігальнага прыстроя. Калі ласка, уключыце Bluetooth і спробуйце яшчэ раз.",
+    "bluetoothNeeded": "小蜗 трэба Bluetooth для падлучэння да вашага нашпігальнага прыстроя. Калі ласка, уключыце Bluetooth і спробуйце яшчэ раз.",
     "@bluetoothNeeded": {
         "description": "Explanation text for why Bluetooth is required"
     },
@@ -1607,7 +1607,7 @@
     "@backgroundActivity": {
         "description": "Title for background activity permission"
     },
-    "backgroundActivityDesc": "Каб Omi працягваў запіс, калі экран выключаны або вы пераключаецеся на іншую праграму.",
+    "backgroundActivityDesc": "Каб 小蜗 працягваў запіс, калі экран выключаны або вы пераключаецеся на іншую праграму.",
     "@backgroundActivityDesc": {
         "description": "Description for background activity permission"
     },
@@ -1615,7 +1615,7 @@
     "@locationAccess": {
         "description": "Title for location access permission"
     },
-    "locationAccessDesc": "Каб Omi мог адзначаць, дзе адбываліся вашы размовы.",
+    "locationAccessDesc": "Каб 小蜗 мог адзначаць, дзе адбываліся вашы размовы.",
     "@locationAccessDesc": {
         "description": "Description for location access permission"
     },
@@ -1623,7 +1623,7 @@
     "@notifications": {
         "description": "AppBar title for notifications settings page"
     },
-    "notificationsDesc": "Каб Omi мог дасылаць вам зводкі размоў, напаміны пра задачы і адказы ад вашых праграм.",
+    "notificationsDesc": "Каб 小蜗 мог дасылаць вам зводкі размоў, напаміны пра задачы і адказы ад вашых праграм.",
     "@notificationsDesc": {
         "description": "Description for notifications permission"
     },
@@ -1646,7 +1646,7 @@
     "@backgroundLocationDeniedDesc": {
         "description": "Instructions to grant background location permission"
     },
-    "lovingOmi": "Нравіцца вам Omi?",
+    "lovingOmi": "Нравіцца вам 小蜗?",
     "@lovingOmi": {
         "description": "Title for the app review prompt"
     },
@@ -1654,7 +1654,7 @@
     "@maybeLater": {
         "description": "Button text to defer action"
     },
-    "speechProfileIntro": "Omi трэба вывучыць вашы мэты і ваш голас. Вы зможаце яго змяніць пазней.",
+    "speechProfileIntro": "小蜗 трэба вывучыць вашы мэты і ваш голас. Вы зможаце яго змяніць пазней.",
     "@speechProfileIntro": {
         "description": "Introduction text for speech profile setup"
     },
@@ -1719,7 +1719,7 @@
     "@tryAgain": {
         "description": "Button text to retry an action"
     },
-    "connectOmiOmiGlass": "Падключыце Omi / OmiGlass",
+    "connectOmiOmiGlass": "Падключыце 小蜗 / OmiGlass",
     "@connectOmiOmiGlass": {
         "description": "Button text to connect specific device models"
     },
@@ -1766,11 +1766,11 @@
     "@termsOfUse": {
         "description": "Link text for Terms of Use"
     },
-    "omiYourAiCompanion": "Omi – вашы AI помочнік",
+    "omiYourAiCompanion": "小蜗 – вашы AI помочнік",
     "@omiYourAiCompanion": {
         "description": "App title or branding on onboarding screen"
     },
-    "captureEveryMoment": "Omi запісвае вашыя размовы і\nсклада для вас рэзюме і спіс спраў.",
+    "captureEveryMoment": "小蜗 запісвае вашыя размовы і\nсклада для вас рэзюме і спіс спраў.",
     "@captureEveryMoment": {
         "description": "App value proposition or description"
     },
@@ -1786,7 +1786,7 @@
     "@microphonePermission": {
         "description": "Title for microphone permission section"
     },
-    "permissionGrantedNow": "Дазвол дадзены! Зараз:\n\nАдкрыйце прыкладанне Omi на вашым гадзінніку і дакніце \"Прадоўжыць\" ніжэй",
+    "permissionGrantedNow": "Дазвол дадзены! Зараз:\n\nАдкрыйце прыкладанне 小蜗 на вашым гадзінніку і дакніце \"Прадоўжыць\" ніжэй",
     "@permissionGrantedNow": {
         "description": "Instructions after permission is granted"
     },
@@ -1802,7 +1802,7 @@
     "@needHelp": {
         "description": "Link to help dialog"
     },
-    "troubleshootingSteps": "Развязанне праблем:\n\n1. Пераканайцеся, што Omi ўстаноўлена на вашым гадзінніку\n2. Адкрыйце прыкладанне Omi на вашым гадзінніку\n3. Поўкайце спливаючае акно дазвола\n4. Дакніце \"Дазволіць\" пры запыте\n5. Прыкладанне на гадзінніку затворыцца - адкрыйце яго\n6. Вярніцеся і дакніце \"Прадоўжыць\" на вашым iPhone",
+    "troubleshootingSteps": "Развязанне праблем:\n\n1. Пераканайцеся, што 小蜗 ўстаноўлена на вашым гадзінніку\n2. Адкрыйце прыкладанне 小蜗 на вашым гадзінніку\n3. Поўкайце спливаючае акно дазвола\n4. Дакніце \"Дазволіць\" пры запыте\n5. Прыкладанне на гадзінніку затворыцца - адкрыйце яго\n6. Вярніцеся і дакніце \"Прадоўжыць\" на вашым iPhone",
     "@troubleshootingSteps": {
         "description": "Troubleshooting instructions for watch setup"
     },
@@ -1839,7 +1839,7 @@
     "@selectPrimaryLanguage": {
         "description": "Title for language selection dialog"
     },
-    "languageBenefits": "Omi выкарыстоўвае гэту мову для расшыфроўкі, рэзюме і ўспамінаў.",
+    "languageBenefits": "小蜗 выкарыстоўвае гэту мову для расшыфроўкі, рэзюме і ўспамінаў.",
     "@languageBenefits": {
         "description": "Explanation of why language selection matters"
     },
@@ -2031,7 +2031,7 @@
     "@addFirstMemory": {
         "description": "Button to add first memory"
     },
-    "clearMemoryTitle": "Вычысціць памяць Omi",
+    "clearMemoryTitle": "Вычысціць памяць 小蜗",
     "@clearMemoryTitle": {
         "description": "Dialog title for clearing memory"
     },
@@ -2043,7 +2043,7 @@
     "@clearMemoryButton": {
         "description": "Button text to confirm clearing all memories"
     },
-    "memoryClearedSuccess": "Памяць Omi аб вас вычышчана",
+    "memoryClearedSuccess": "Памяць 小蜗 аб вас вычышчана",
     "@memoryClearedSuccess": {
         "description": "Snackbar success message"
     },
@@ -2240,7 +2240,7 @@
     "@translationNotice": {
         "description": "Title for dialog explaining that conversations are translated"
     },
-    "translationNoticeMessage": "Omi перакладае разговоры на вашу асноўную мову. Абнавіце яе ў любы час у Наладах → Профілі.",
+    "translationNoticeMessage": "小蜗 перакладае разговоры на вашу асноўную мову. Абнавіце яе ў любы час у Наладах → Профілі.",
     "@translationNoticeMessage": {
         "description": "Message explaining how translation works and where to change language settings"
     },
@@ -2486,9 +2486,9 @@
     "@privacyPolicyTitle": {
         "description": "Title for privacy policy page"
     },
-    "omiSttProvider": "Omi",
+    "omiSttProvider": "小蜗",
     "@omiSttProvider": {
-        "description": "Label for default Omi STT provider"
+        "description": "Label for default 小蜗 STT provider"
     },
     "labelCopied": "{label} скапіраван",
     "@labelCopied": {
@@ -2507,7 +2507,7 @@
     "@createKeyToGetStarted": {
         "description": "Hint to create first API key"
     },
-    "setWhenConversationsAutoEnd": "Колькі часу Omi чакае ў цішыні, перш чым завяршыць размову",
+    "setWhenConversationsAutoEnd": "Колькі часу 小蜗 чакае ў цішыні, перш чым завяршыць размову",
     "@setWhenConversationsAutoEnd": {
         "description": "Description for conversation timeout setting"
     },
@@ -2753,7 +2753,7 @@
     "@checksForAudioFiles": {
         "description": "Step 1: Checking for audio files"
     },
-    "omiSyncsAudioFiles": "Omi затым сінхранізуе аўдыёфайлы з сервером",
+    "omiSyncsAudioFiles": "小蜗 затым сінхранізуе аўдыёфайлы з сервером",
     "@omiSyncsAudioFiles": {
         "description": "Step 2: Syncing audio files"
     },
@@ -2765,7 +2765,7 @@
     "@youreAllSet": {
         "description": "Completion message when onboarding is finished"
     },
-    "startUsingOmi": "Пачаць выкарыстоўваць Omi",
+    "startUsingOmi": "Пачаць выкарыстоўваць 小蜗",
     "@startUsingOmi": {
         "description": "Button to complete onboarding and start using the app"
     },
@@ -2882,7 +2882,7 @@
     "@showAll": {
         "description": "Button text to show all items"
     },
-    "noTasksForToday": "Памежаў на сёння няма.\nПапросіце Omi для дапамогаў або стварыце ручна.",
+    "noTasksForToday": "Памежаў на сёння няма.\nПапросіце 小蜗 для дапамогаў або стварыце ручна.",
     "@noTasksForToday": {
         "description": "Message shown when there are no tasks due today"
     },
@@ -3077,7 +3077,7 @@
     "@createNewApp": {
         "description": "Title for the create new app page"
     },
-    "buildSubmitCustomOmiApp": "Збудуйце і падайце ваш другасны Omi прыбор",
+    "buildSubmitCustomOmiApp": "Збудуйце і падайце ваш другасны 小蜗 прыбор",
     "@buildSubmitCustomOmiApp": {
         "description": "Subtitle describing the purpose of the create app page"
     },
@@ -3137,7 +3137,7 @@
     "@makeMyAppPublic": {
         "description": "Checkbox label for making app publicly available"
     },
-    "submitAppTermsAgreement": "Адпраўляючы гэты прыбор, я пагаджаюся з Тэрмінамі абслугоўвання Omi AI і Палітыкай прыватнасці",
+    "submitAppTermsAgreement": "Адпраўляючы гэты прыбор, я пагаджаюся з Тэрмінамі абслугоўвання 小蜗 AI і Палітыкай прыватнасці",
     "@submitAppTermsAgreement": {
         "description": "Terms and conditions agreement checkbox text"
     },
@@ -3193,7 +3193,7 @@
     "@dataAccessNotice": {
         "description": "Dialog title warning about app data access"
     },
-    "dataAccessWarning": "Гэты прыбор будзе мець доступ да вашых дадзеных. Omi AI не адказны за тое, як вашыя дадзеныя выкарыстоўваюцца, змяняюцца ці выдаляюцца гэтым прыбором",
+    "dataAccessWarning": "Гэты прыбор будзе мець доступ да вашых дадзеных. 小蜗 AI не адказны за тое, як вашыя дадзеныя выкарыстоўваюцца, змяняюцца ці выдаляюцца гэтым прыбором",
     "@dataAccessWarning": {
         "description": "Warning message about app data access in confirmation dialog"
     },
@@ -3657,7 +3657,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "Атрымаць прыбор Omi",
+    "getOmiDevice": "Атрымаць прыбор 小蜗",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -3744,7 +3744,7 @@
     "@makeAllMemoriesPublic": {
         "description": "Action to make all memories public"
     },
-    "permanentlyRemoveAllMemories": "Назаўсёды выдаліць усе памяткі з Omi",
+    "permanentlyRemoveAllMemories": "Назаўсёды выдаліць усе памяткі з 小蜗",
     "@permanentlyRemoveAllMemories": {
         "description": "Description for deleting all memories"
     },
@@ -3756,7 +3756,7 @@
     "@allMemoriesAreNowPublic": {
         "description": "Success message after making all memories public"
     },
-    "clearOmisMemory": "Очыстіць памяць Omi",
+    "clearOmisMemory": "Очыстіць памяць 小蜗",
     "@clearOmisMemory": {
         "description": "Confirmation dialog title for clearing all memories"
     },
@@ -3769,11 +3769,11 @@
             }
         }
     },
-    "omisMemoryCleared": "Памяць Omi аб вас была очышчана",
+    "omisMemoryCleared": "Памяць 小蜗 аб вас была очышчана",
     "@omisMemoryCleared": {
         "description": "Success message after clearing all memories"
     },
-    "welcomeToOmi": "Вітаем у Omi",
+    "welcomeToOmi": "Вітаем у 小蜗",
     "@welcomeToOmi": {
         "description": "Welcome message on auth screen"
     },
@@ -3832,7 +3832,7 @@
     "tryDifferentSearchTerm": "Спрабуйце іншы тэрмін пошуку",
     "pleaseEnterYourName": "Пажалуйста, увядзіце ваше імя",
     "nameMustBeAtLeast2Characters": "Імя павінна быць не менш за 2 сімвалы",
-    "tellUsHowYouWouldLikeToBeAddressed": "Скажыце нам, як вас завяць. Гэта дапамагае персаналізаваць ваш вопыт Omi.",
+    "tellUsHowYouWouldLikeToBeAddressed": "Скажыце нам, як вас завяць. Гэта дапамагае персаналізаваць ваш вопыт 小蜗.",
     "charactersCount": "{count} сімвалаў",
     "@charactersCount": {
         "placeholders": {
@@ -3845,10 +3845,10 @@
     "recordAudioConversations": "Запісваць аўдыёразмовы",
     "screenRecording": "Запіс экрана",
     "captureSystemAudioFromMeetings": "Захопіць сістэмны аўдыё з сустрэч",
-    "screenRecordingDescription": "Omi патрабуе дазвол на запіс экрана для захопу сістэмнага аўдыё з вашых веб-сустрэч.",
+    "screenRecordingDescription": "小蜗 патрабуе дазвол на запіс экрана для захопу сістэмнага аўдыё з вашых веб-сустрэч.",
     "accessibility": "Доступнасць",
     "detectBrowserBasedMeetings": "Выявіць веб-сустрэчы",
-    "accessibilityDescription": "Omi патрабуе дазвол на доступнасць для выявлення, калі вы ўдзельнічаеце ў сустрэчах Zoom, Meet або Teams у вашым браўзеры.",
+    "accessibilityDescription": "小蜗 патрабуе дазвол на доступнасць для выявлення, калі вы ўдзельнічаеце ў сустрэчах Zoom, Meet або Teams у вашым браўзеры.",
     "pleaseWait": "Пачакайце…",
     "joinTheCommunity": "Приєднайцеся да суполкі!",
     "loadingProfile": "Загрузка профіля…",
@@ -3859,12 +3859,12 @@
     "setYourName": "Ўстаноўце ваше імя",
     "changeYourName": "Змяніце ваше імя",
     "voiceAndPeople": "Голас і людзі",
-    "teachOmiYourVoice": "Навучыце Omi вашему голасу",
-    "tellOmiWhoSaidIt": "Скажыце Omi, хто гэта сказаў 🗣️",
+    "teachOmiYourVoice": "Навучыце 小蜗 вашему голасу",
+    "tellOmiWhoSaidIt": "Скажыце 小蜗, хто гэта сказаў 🗣️",
     "payment": "Плата",
     "addOrChangeYourPaymentMethod": "Дадайце або змяніце спосаб платы",
     "preferences": "Адпавіды",
-    "helpImproveOmiBySharing": "Дапамажыце палепшыць Omi, дзяліўшыся анонімнымі дадзенымі аналітыкі",
+    "helpImproveOmiBySharing": "Дапамажыце палепшыць 小蜗, дзяліўшыся анонімнымі дадзенымі аналітыкі",
     "deleteAccount": "Выдаліць акаўнт",
     "deleteYourAccountAndAllData": "Выдаліце ваш акаўнт і ўсе даныя",
     "clearLogs": "Очысціць журналы",
@@ -3872,7 +3872,7 @@
     "exportConversations": "Экспартаваць размовы",
     "exportAllConversationsToJson": "Экспартуйце ўсе вашы размовы ў JSON файл.",
     "conversationsExportStarted": "Экспарт размаў пачаўся. Гэта можа заняць некалькі секунд, пачакайце.",
-    "mcpDescription": "Для злучэння Omi з іншымі прыкладаннямі для чытання, пошуку і кіравання вашымі спогадамі і размовамі. Создайте ключ для пачатку.",
+    "mcpDescription": "Для злучэння 小蜗 з іншымі прыкладаннямі для чытання, пошуку і кіравання вашымі спогадамі і размовамі. Создайте ключ для пачатку.",
     "apiKeys": "API ключы",
     "errorLabel": "Памылка: {error}",
     "@errorLabel": {
@@ -3890,7 +3890,7 @@
     "triggersWhenAudioBytesReceived": "Спрацёўвае, калі атрыманы байты аўдыё.",
     "everyXSeconds": "Кожныя х секунд",
     "triggersWhenDaySummaryGenerated": "Спрацёўвае, калі генеруецца зводка дня.",
-    "tryLatestExperimentalFeatures": "Спрабуйце найноўшыя эксперыментальныя функцыі ад каманды Omi.",
+    "tryLatestExperimentalFeatures": "Спрабуйце найноўшыя эксперыментальныя функцыі ад каманды 小蜗.",
     "transcriptionServiceDiagnosticStatus": "Статус дыягностыкі сервісу транскрыпцыі",
     "enableDetailedDiagnosticMessages": "Ўключыце дэталёвыя дыягностычныя паведамленні з сервісу транскрыпцыі",
     "autoCreateAndTagNewSpeakers": "Аўтаматычна стварыць і пазначыць новых дыктараў",
@@ -3926,7 +3926,7 @@
             }
         }
     },
-    "letOmiChooseAutomatically": "Дозвольце Omi выбраць най­лепшае прыкладанне аўтаматычна",
+    "letOmiChooseAutomatically": "Дозвольце 小蜗 выбраць най­лепшае прыкладанне аўтаматычна",
     "deleteConversationConfirmation": "Выдаліць гэту размову? Гэта нельзя адмяніць.",
     "conversationDeleted": "Размова выдалена",
     "generatingLink": "Генеруецца спасылка…",
@@ -4061,7 +4061,7 @@
             }
         }
     },
-    "translatedByOmi": "перавязана Omi",
+    "translatedByOmi": "перавязана 小蜗",
     "@translatedByOmi": {
         "description": "Credit line for translations"
     },
@@ -4177,7 +4177,7 @@
     "@customVocabularyHeader": {
         "description": "Custom vocabulary section header"
     },
-    "addWordsDescription": "Дадайце словы, якія Omi павінна распазнаць падчас транскрыпцыі.",
+    "addWordsDescription": "Дадайце словы, якія 小蜗 павінна распазнаць падчас транскрыпцыі.",
     "@addWordsDescription": {
         "description": "Custom vocabulary description"
     },
@@ -4230,7 +4230,7 @@
     "exportConversationsDescription": "Экспартуйце размовы ў JSON",
     "exportingConversations": "Экспарт размаў…",
     "deleteKnowledgeGraphQuestion": "Выдаліць граф ведаў?",
-    "connectOmiWithAI": "Злучыце Omi з помацнікамі ШІ",
+    "connectOmiWithAI": "Злучыце 小蜗 з помацнікамі ШІ",
     "noAPIKeys": "Адсутнічаюць API ключы. Создайте адзін для пачатку.",
     "autoCreateWhenDetected": "Аўтаматычна стварыць, калі выявлена імя",
     "trackPersonalGoals": "Сачыць персанальныя мэты на хатняй старонцы",
@@ -4250,7 +4250,7 @@
     "@holdOnPreparingForm": {
         "description": "Loading message while preparing form"
     },
-    "bySubmittingYouAgreeToOmi": "Адправляючы, вы пагаджаецеся з Omi ",
+    "bySubmittingYouAgreeToOmi": "Адправляючы, вы пагаджаецеся з 小蜗 ",
     "@bySubmittingYouAgreeToOmi": {
         "description": "Text before Terms & Privacy Policy link"
     },
@@ -4458,7 +4458,7 @@
     "@issueActivatingApp": {
         "description": "Dialog description for activation error"
     },
-    "dataAccessNoticeDescription": "Гэта прыкладанне будзе мець доступ да вашых даных. Omi AI не адказвае за тое, як ваша прыкладанне выкарыстоўвае, змяняе або выдаляе вашы даныя",
+    "dataAccessNoticeDescription": "Гэта прыкладанне будзе мець доступ да вашых даных. 小蜗 AI не адказвае за тое, як ваша прыкладанне выкарыстоўвае, змяняе або выдаляе вашы даныя",
     "@dataAccessNoticeDescription": {
         "description": "Description for data access notice dialog"
     },
@@ -4590,15 +4590,15 @@
             }
         }
     },
-    "omiApiKeys": "API ключы Omi",
+    "omiApiKeys": "API ключы 小蜗",
     "@omiApiKeys": {
         "description": "Dialog title for API keys info"
     },
-    "apiKeysDescription": "API ключы выкарыстоўваюцца для аўтэнтыфікацыі, калі ваша прыкладанне зносіцца з сервером Omi. Яны дазваляюць вашаму прыкладанню стварыць спогады і бяспечна атрымаць доступ да іншых сервісаў Omi.",
+    "apiKeysDescription": "API ключы выкарыстоўваюцца для аўтэнтыфікацыі, калі ваша прыкладанне зносіцца з сервером 小蜗. Яны дазваляюць вашаму прыкладанню стварыць спогады і бяспечна атрымаць доступ да іншых сервісаў 小蜗.",
     "@apiKeysDescription": {
         "description": "Description of what API keys are used for"
     },
-    "aboutOmiApiKeys": "Аб API ключах Omi",
+    "aboutOmiApiKeys": "Аб API ключах 小蜗",
     "@aboutOmiApiKeys": {
         "description": "Tooltip for API keys info button"
     },
@@ -4929,9 +4929,9 @@
             }
         }
     },
-    "omiTraining": "Omi обучение",
+    "omiTraining": "小蜗 обучение",
     "@omiTraining": {
-        "description": "Title for the Omi Training page/section"
+        "description": "Title for the 小蜗 Training page/section"
     },
     "trainingDataProgram": "Праграма даных навучання",
     "@trainingDataProgram": {
@@ -4939,7 +4939,7 @@
     },
     "getOmiUnlimitedFree": "Атрымайце Omi Pro бясплатна, удзельнічаючы ў даных для навучання мадэляў ШІ.",
     "@getOmiUnlimitedFree": {
-        "description": "Description for getting Omi Unlimited free by contributing data"
+        "description": "Description for getting 小蜗 Unlimited free by contributing data"
     },
     "trainingDataBullets": "• Вашы даныя дапамагаюць паляпшаць мадэлі ШІ\n• Дзяляцца толькі неканфідэнцыйнымі данымі",
     "@trainingDataBullets": {
@@ -5092,9 +5092,9 @@
     "@unlimitedConversations": {
         "description": "Feature: unlimited conversations"
     },
-    "askOmiAnything": "Запытайцеся у Omi ўсё аб вашым жыцці",
+    "askOmiAnything": "Запытайцеся у 小蜗 ўсё аб вашым жыцці",
     "@askOmiAnything": {
-        "description": "Feature: ask Omi anything"
+        "description": "Feature: ask 小蜗 anything"
     },
     "unlockOmiInfiniteMemory": "Неабмежаваныя ўспаміны",
     "@unlockOmiInfiniteMemory": {
@@ -5305,7 +5305,7 @@
     "@minutes": {
         "description": "Unit label for minutes"
     },
-    "omiHas": "Omi мае:",
+    "omiHas": "小蜗 мае:",
     "@omiHas": {
         "description": "Fallback text for share stats when period is unknown"
     },
@@ -5488,7 +5488,7 @@
     "@on": {
         "description": "Toggle state label when enabled"
     },
-    "storeAudioDescription": "Апошнія размовы імгненна прайграваюцца з тэлефона. Omi захоўвае запісы за апошнія 7 дзён (да 2 ГБ) і заўсёды захоўвае аўдыя, якое яшчэ не загружана. Выберыце «Заўсёды», каб захоўваць усё.",
+    "storeAudioDescription": "Апошнія размовы імгненна прайграваюцца з тэлефона. 小蜗 захоўвае запісы за апошнія 7 дзён (да 2 ГБ) і заўсёды захоўвае аўдыя, якое яшчэ не загружана. Выберыце «Заўсёды», каб захоўваць усё.",
     "@storeAudioDescription": {
         "description": "storeAudioDescription label"
     },
@@ -5791,9 +5791,9 @@
     "@enableApps": {
         "description": "Menu item text to navigate to apps page and enable more chat apps"
     },
-    "omiAppName": "Omi",
+    "omiAppName": "小蜗",
     "@omiAppName": {
-        "description": "The Omi app/assistant name shown in chat app selection"
+        "description": "The 小蜗 app/assistant name shown in chat app selection"
     },
     "showMore": "Паказаць больш ↓",
     "@showMore": {
@@ -5823,21 +5823,21 @@
     "@checkingAppleWatch": {
         "description": "Loading text while checking Apple Watch status"
     },
-    "installOmiOnAppleWatch": "Ўстаноўьце Omi на ваш\nApple Watch",
+    "installOmiOnAppleWatch": "Ўстаноўьце 小蜗 на ваш\nApple Watch",
     "@installOmiOnAppleWatch": {
-        "description": "Title prompting user to install Omi on Apple Watch"
+        "description": "Title prompting user to install 小蜗 on Apple Watch"
     },
-    "installOmiOnAppleWatchDescription": "Каб выкарыстоўваць ваш Apple Watch з Omi, вам трэба спачатку ўсталяваць прыложэнне Omi на вашы гадзінкі.",
+    "installOmiOnAppleWatchDescription": "Каб выкарыстоўваць ваш Apple Watch з 小蜗, вам трэба спачатку ўсталяваць прыложэнне 小蜗 на вашы гадзінкі.",
     "@installOmiOnAppleWatchDescription": {
-        "description": "Description explaining need to install Omi app on watch"
+        "description": "Description explaining need to install 小蜗 app on watch"
     },
-    "openOmiOnAppleWatch": "Адкрыйце Omi на ваш\nApple Watch",
+    "openOmiOnAppleWatch": "Адкрыйце 小蜗 на ваш\nApple Watch",
     "@openOmiOnAppleWatch": {
-        "description": "Title prompting user to open Omi on Apple Watch"
+        "description": "Title prompting user to open 小蜗 on Apple Watch"
     },
-    "openOmiOnAppleWatchDescription": "Прыложэнне Omi ўстаноўлена на вашым Apple Watch. Адкрыйце яго і тапніце Пачаць, каб пачаць.",
+    "openOmiOnAppleWatchDescription": "Прыложэнне 小蜗 ўстаноўлена на вашым Apple Watch. Адкрыйце яго і тапніце Пачаць, каб пачаць.",
     "@openOmiOnAppleWatchDescription": {
-        "description": "Description explaining Omi is installed and user should open it"
+        "description": "Description explaining 小蜗 is installed and user should open it"
     },
     "openWatchApp": "Адкрыць Прыложэнне Watch",
     "@openWatchApp": {
@@ -5847,7 +5847,7 @@
     "@iveInstalledAndOpenedTheApp": {
         "description": "Button text confirming user has installed and opened the app"
     },
-    "unableToOpenWatchApp": "Не ўдалося адкрыць прыложэнне Apple Watch. Калі ласка, ручнічна адкрыйце прыложэнне Watch на вашым Apple Watch і ўсталяйце Omi з секкіі \"Даступныя Прыложэнні\".",
+    "unableToOpenWatchApp": "Не ўдалося адкрыць прыложэнне Apple Watch. Калі ласка, ручнічна адкрыйце прыложэнне Watch на вашым Apple Watch і ўсталяйце 小蜗 з секкіі \"Даступныя Прыложэнні\".",
     "@unableToOpenWatchApp": {
         "description": "Error message when Watch app cannot be opened automatically"
     },
@@ -5855,7 +5855,7 @@
     "@appleWatchConnectedSuccessfully": {
         "description": "Success message when Apple Watch connects"
     },
-    "appleWatchNotReachable": "Apple Watch яшчэ недаступна. Калі ласка, пераканайцеся, што прыложэнне Omi адкрыто на вашых гадзінках.",
+    "appleWatchNotReachable": "Apple Watch яшчэ недаступна. Калі ласка, пераканайцеся, што прыложэнне 小蜗 адкрыто на вашых гадзінках.",
     "@appleWatchNotReachable": {
         "description": "Error message when Apple Watch is not reachable"
     },
@@ -5969,9 +5969,9 @@
     "@noSummary": {
         "description": "Message when no summary is available"
     },
-    "updateOmiFirmware": "Абнавіць прашыўку Omi",
+    "updateOmiFirmware": "Абнавіць прашыўку 小蜗",
     "@updateOmiFirmware": {
-        "description": "Button text to update Omi device firmware"
+        "description": "Button text to update 小蜗 device firmware"
     },
     "anErrorOccurredTryAgain": "Здарылася ошибка. Калі ласка, спробуйце яшчэ раз.",
     "@anErrorOccurredTryAgain": {
@@ -5981,7 +5981,7 @@
     "@welcomeBackSimple": {
         "description": "Simple welcome message without user name"
     },
-    "addVocabularyDescription": "Дадайце словы, якія Omi павінен распазнаваць падчас транскрыпцыі.",
+    "addVocabularyDescription": "Дадайце словы, якія 小蜗 павінен распазнаваць падчас транскрыпцыі.",
     "@addVocabularyDescription": {
         "description": "Description for custom vocabulary section"
     },
@@ -6214,7 +6214,7 @@
     "@wrappedNoDataAvailable": {
         "description": "Shown when wrapped result is null"
     },
-    "wrappedOmiLifeRecap": "Omi Жыццё Резюмэ",
+    "wrappedOmiLifeRecap": "小蜗 Жыццё Резюмэ",
     "@wrappedOmiLifeRecap": {
         "description": "Subtitle on the intro card"
     },
@@ -6222,7 +6222,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "Мая 2025, запамінана Omi ✨ omi.me/wrapped",
+    "wrappedShareText": "Мая 2025, запамінана 小蜗 ✨ omi.me/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -6250,7 +6250,7 @@
     "@wrappedMy2025": {
         "description": "Title text for shareable image"
     },
-    "wrappedRememberedByOmi": "запамінана Omi",
+    "wrappedRememberedByOmi": "запамінана 小蜗",
     "@wrappedRememberedByOmi": {
         "description": "Subtitle text for shareable image"
     },
@@ -6534,7 +6534,7 @@
     "@notificationFrequency": {
         "description": "Section header for notification frequency settings"
     },
-    "controlNotificationFrequency": "Кантраліруйце, як часта Omi адпраўляе вам прааактыўныя апавяшчэнні.",
+    "controlNotificationFrequency": "Кантраліруйце, як часта 小蜗 адпраўляе вам прааактыўныя апавяшчэнні.",
     "@controlNotificationFrequency": {
         "description": "Description for notification frequency control"
     },
@@ -6566,7 +6566,7 @@
     "@dailyScoreExplanation": {
         "description": "Explanation of how daily score is calculated"
     },
-    "notificationFrequencyDescription": "Кантраліруйце, як часта Omi адпраўляе вам прааактыўныя апавяшчэнні і напамінаўі.",
+    "notificationFrequencyDescription": "Кантраліруйце, як часта 小蜗 адпраўляе вам прааактыўныя апавяшчэнні і напамінаўі.",
     "@notificationFrequencyDescription": {
         "description": "Description text for notification frequency section"
     },
@@ -6836,7 +6836,7 @@
     "@noRecordings": {
         "description": "Empty state title when there are no recordings"
     },
-    "audioFromOmiWillAppearHere": "Аудыё з вашага прыбора Omi будзе пацвяршана тут",
+    "audioFromOmiWillAppearHere": "Аудыё з вашага прыбора 小蜗 будзе пацвяршана тут",
     "@audioFromOmiWillAppearHere": {
         "description": "Empty state description for recordings"
     },
@@ -7243,9 +7243,9 @@
             }
         }
     },
-    "omiTranscriptionOptimized": "Жывая расшыфроўка Omi створана для размоў у рэальным часе і пазначае, хто што сказаў.",
+    "omiTranscriptionOptimized": "Жывая расшыфроўка 小蜗 створана для размоў у рэальным часе і пазначае, хто што сказаў.",
     "@omiTranscriptionOptimized": {
-        "description": "Description of Omi transcription features"
+        "description": "Description of 小蜗 transcription features"
     },
     "reset": "Скінуць",
     "@reset": {
@@ -7365,7 +7365,7 @@
     "@writeReviewOptional": {
         "description": "Hint text for review input field"
     },
-    "setupQuestionsIntro": "Дапамажыце нам палепшыць Omi, адпавядаючы на некалькі пытанняў. 🫶 💜",
+    "setupQuestionsIntro": "Дапамажыце нам палепшыць 小蜗, адпавядаючы на некалькі пытанняў. 🫶 💜",
     "@setupQuestionsIntro": {
         "description": "Intro text for setup questions page"
     },
@@ -7373,9 +7373,9 @@
     "@setupQuestionProfession": {
         "description": "Question about profession"
     },
-    "setupQuestionUsage": "2. Дзе вы плануеце выкарыстоўваць сваю Omi?",
+    "setupQuestionUsage": "2. Дзе вы плануеце выкарыстоўваць сваю 小蜗?",
     "@setupQuestionUsage": {
-        "description": "Question about Omi usage location"
+        "description": "Question about 小蜗 usage location"
     },
     "setupQuestionAge": "3. Якой ваш ўзрост?",
     "@setupQuestionAge": {
@@ -7842,7 +7842,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -7852,7 +7852,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -8019,8 +8019,8 @@
         "description": "Title for low battery notification"
     },
     "lowBatteryAlertBody": "Ваша батарэя на {level}%. Час пазарадзіць! 🔋",
-    "batteryFullyChargedTitle": "Omi поўнасцю зараджаны",
-    "batteryFullyChargedBody": "Ваш прылада Omi поўнасцю зараджана. Можаце адключыць!",
+    "batteryFullyChargedTitle": "小蜗 поўнасцю зараджаны",
+    "batteryFullyChargedBody": "Ваш прылада 小蜗 поўнасцю зараджана. Можаце адключыць!",
     "@lowBatteryAlertBody": {
         "description": "Body text for low battery notification",
         "placeholders": {
@@ -8029,11 +8029,11 @@
             }
         }
     },
-    "deviceDisconnectedNotificationTitle": "Ваша прыстасаванне Omi адключылося",
+    "deviceDisconnectedNotificationTitle": "Ваша прыстасаванне 小蜗 адключылося",
     "@deviceDisconnectedNotificationTitle": {
         "description": "Title for device disconnected notification"
     },
-    "deviceDisconnectedNotificationBody": "Калі ласка, перазлучыцеся, каб пацягнуць Omi.",
+    "deviceDisconnectedNotificationBody": "Калі ласка, перазлучыцеся, каб пацягнуць 小蜗.",
     "@deviceDisconnectedNotificationBody": {
         "description": "Body text for device disconnected notification"
     },
@@ -8041,7 +8041,7 @@
     "@firmwareUpdateAvailable": {
         "description": "Title for firmware update available dialog"
     },
-    "firmwareUpdateAvailableDescription": "Новае абнаўленне прашывак ({version}) даступнае для вашага прыстасавання Omi. Ці хочаце вы абнавіць прямо зараз?",
+    "firmwareUpdateAvailableDescription": "Новае абнаўленне прашывак ({version}) даступнае для вашага прыстасавання 小蜗. Ці хочаце вы абнавіць прямо зараз?",
     "@firmwareUpdateAvailableDescription": {
         "description": "Description for firmware update dialog with version parameter",
         "placeholders": {
@@ -8096,9 +8096,9 @@
     "@almostDone": {
         "description": "Migration is almost complete"
     },
-    "omiSays": "Omi кажа",
+    "omiSays": "小蜗 кажа",
     "@omiSays": {
-        "description": "Notification title for omi app messages"
+        "description": "Notification title for 小蜗 app messages"
     },
     "analyzingYourData": "Аналіз вашых даных…",
     "@analyzingYourData": {
@@ -8435,9 +8435,9 @@
     "@nextButton": {
         "description": "Button text to proceed to next step"
     },
-    "connectOmiDevice": "Падключыць прыстасаванне Omi",
+    "connectOmiDevice": "Падключыць прыстасаванне 小蜗",
     "@connectOmiDevice": {
-        "description": "Button text to connect Omi device"
+        "description": "Button text to connect 小蜗 device"
     },
     "planSwitchingDescriptionWithTitle": "Вы мяняеце ваш план Unlimited на {title}.",
     "@planSwitchingDescriptionWithTitle": {
@@ -8476,9 +8476,9 @@
     "@transcriptionJsonPlaceholder": {
         "description": "JSON configuration placeholder hint text in transcription settings"
     },
-    "transcriptionSourceOmi": "Omi",
+    "transcriptionSourceOmi": "小蜗",
     "@transcriptionSourceOmi": {
-        "description": "Tab title for Omi transcription source option"
+        "description": "Tab title for 小蜗 transcription source option"
     },
     "pricePlaceholder": "0.00",
     "@pricePlaceholder": {
@@ -8518,7 +8518,7 @@
             }
         }
     },
-    "actionItemReminderTitle": "Нагадаванне Omi",
+    "actionItemReminderTitle": "Нагадаванне 小蜗",
     "@actionItemReminderTitle": {
         "description": "Title for action item reminder notifications"
     },
@@ -8528,7 +8528,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -8538,7 +8538,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -8562,7 +8562,7 @@
     "@onboardingComplete": {
         "description": "Onboarding step title for completion"
     },
-    "onboardingWelcomeToOmi": "Вітаем у Omi",
+    "onboardingWelcomeToOmi": "Вітаем у 小蜗",
     "@onboardingWelcomeToOmi": {
         "description": "Onboarding step description for sign in"
     },
@@ -8701,9 +8701,9 @@
     },
     "accountSignInMethods": "Спосабы ўваходу",
     "accountAddSignInMethod": "Дадаць спосаб уваходу",
-    "accountAddSignInMethodDetails": "Дадайце спосаб уваходу ў гэты ўліковы запіс Omi. Ваш тарыфны план, запісы і інтэграцыі застануцца ў гэтым уліковым запісе.",
+    "accountAddSignInMethodDetails": "Дадайце спосаб уваходу ў гэты ўліковы запіс 小蜗. Ваш тарыфны план, запісы і інтэграцыі застануцца ў гэтым уліковым запісе.",
     "accountSignInConflictTitle": "Гэты спосаб уваходу звязаны з іншым уліковым запісам",
-    "accountSignInConflictDetails": "Вы па-ранейшаму ўвайшлі ў гэты ўліковы запіс. Кожны ўліковы запіс Omi захоўвае свой тарыфны план, запісы і інтэграцыі.",
+    "accountSignInConflictDetails": "Вы па-ранейшаму ўвайшлі ў гэты ўліковы запіс. Кожны ўліковы запіс 小蜗 захоўвае свой тарыфны план, запісы і інтэграцыі.",
     "accountSignInMethodAdded": "Спосаб уваходу дададзены",
     "authFailedToLinkGoogle": "Не вдалося звязаць з Google, спрабуйце яшчэ раз.",
     "@authFailedToLinkGoogle": {
@@ -9338,21 +9338,21 @@
     "pairNewDevice": "Спарыць новае прыстасаванне",
     "dontSeeYourDevice": "Не бачыце свайго прыстасавання?",
     "reportAnIssue": "Паведаміць аб праблеме",
-    "pairingTitleOmi": "Уключыце Omi",
+    "pairingTitleOmi": "Уключыце 小蜗",
     "@pairingTitleOmi": {
-        "description": "Pairing title for Omi device"
+        "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "Націсніце кнопку, пакуль Omi не завібруе. Чырвонае святло азначае, што прылада ўключана і гатовая да спалучэння.",
+    "pairingDescOmi": "Націсніце кнопку, пакуль 小蜗 не завібруе. Чырвонае святло азначае, што прылада ўключана і гатовая да спалучэння.",
     "@pairingDescOmi": {
-        "description": "Pairing description for Omi device"
+        "description": "Pairing description for 小蜗 device"
     },
-    "pairingTitleOmiDevkit": "Пакладзіце Omi DevKit у рэжым спарыпання",
+    "pairingTitleOmiDevkit": "Пакладзіце 小蜗 DevKit у рэжым спарыпання",
     "@pairingTitleOmiDevkit": {
-        "description": "Pairing title for Omi DevKit"
+        "description": "Pairing title for 小蜗 DevKit"
     },
     "pairingDescOmiDevkit": "Натысніце кнопку адзін раз для ўключэння. Калі рэжым спарыпання актыўны, LED мігацьме фіялетавым.",
     "@pairingDescOmiDevkit": {
-        "description": "Pairing description for Omi DevKit"
+        "description": "Pairing description for 小蜗 DevKit"
     },
     "pairingTitleOmiGlass": "Уключыце Omi Glass",
     "@pairingTitleOmiGlass": {
@@ -9406,7 +9406,7 @@
     "@pairingTitleAppleWatch": {
         "description": "Pairing title for Apple Watch"
     },
-    "pairingDescAppleWatch": "Устанавіце і адкрыйце прыкладанне Omi на сваім Apple Watch, потым натысніце Connect у прыкладанні.",
+    "pairingDescAppleWatch": "Устанавіце і адкрыйце прыкладанне 小蜗 на сваім Apple Watch, потым натысніце Connect у прыкладанні.",
     "@pairingDescAppleWatch": {
         "description": "Pairing description for Apple Watch"
     },
@@ -9500,7 +9500,7 @@
     "@onboardingWhatIKnowAboutYouTitle": {
         "description": "Title for onboarding step that previews the memory graph"
     },
-    "onboardingWhatIKnowAboutYouDescription": "Гэта карта абнаўляецца, калі Omi вучыцца з вашых размоў.",
+    "onboardingWhatIKnowAboutYouDescription": "Гэта карта абнаўляецца, калі 小蜗 вучыцца з вашых размоў.",
     "@onboardingWhatIKnowAboutYouDescription": {
         "description": "Description for onboarding memory graph preview step"
     },
@@ -9554,7 +9554,7 @@
         "description": "Confirmation dialog message for cleaning today task deadlines"
     },
     "tasksOverdue": "Прострочаныя",
-    "phoneCallsWithOmi": "Тэлефонныя вызовы з Omi",
+    "phoneCallsWithOmi": "Тэлефонныя вызовы з 小蜗",
     "phoneCallsSubtitle": "Делайце вызовы з трансляцыяй у рэжыме рэальнага часу",
     "phoneSetupStep1Title": "Параўнайце свой тэлефонны нумар",
     "phoneSetupStep1Subtitle": "Мы вам пазвоним, каб растацьь яго",
@@ -9659,11 +9659,11 @@
     "@showTasksOnHomepage": {
         "description": "Description for show tasks toggle in developer settings"
     },
-    "phoneCallsUnlimitedOnly": "Тэлефонныя вызовы праз Omi",
+    "phoneCallsUnlimitedOnly": "Тэлефонныя вызовы праз 小蜗",
     "@phoneCallsUnlimitedOnly": {
         "description": "Title for the phone calls upsell sheet shown to non-unlimited users"
     },
-    "phoneCallsUpsellSubtitle": "Звяжэцца праз Omi і атрымайце трансляцыю у рэжыме рэальнага часу, аўтаматычныя аніяцыі і іншае. Даступна толькі для падпісчыкаў плана Unlimited.",
+    "phoneCallsUpsellSubtitle": "Звяжэцца праз 小蜗 і атрымайце трансляцыю у рэжыме рэальнага часу, аўтаматычныя аніяцыі і іншае. Даступна толькі для падпісчыкаў плана Unlimited.",
     "@phoneCallsUpsellSubtitle": {
         "description": "Subtitle explaining phone calls feature on upsell sheet"
     },
@@ -9732,7 +9732,7 @@
     "fairUse3Day": "3-дневны прокат",
     "fairUseWeekly": "Еженедельны прокат",
     "fairUseAboutTitle": "Аб справядлівым ўжыванні",
-    "fairUseAboutBody": "Omi створаны для асабістых размоў, сустрэч і жывых узаемадзеянняў. Выкарыстанне вымяраецца часам мовы, а не часам злучэння. Калі ваша выкарыстанне значна перавышае звычайнае асабістае, вы спачатку атрымаеце папярэджанне. Працяглае інтэнсіўнае выкарыстанне можа запаволіць або абмежаваць расшыфроўку.",
+    "fairUseAboutBody": "小蜗 створаны для асабістых размоў, сустрэч і жывых узаемадзеянняў. Выкарыстанне вымяраецца часам мовы, а не часам злучэння. Калі ваша выкарыстанне значна перавышае звычайнае асабістае, вы спачатку атрымаеце папярэджанне. Працяглае інтэнсіўнае выкарыстанне можа запаволіць або абмежаваць расшыфроўку.",
     "fairUseCaseRefCopied": "{caseRef} скапіравана",
     "@fairUseCaseRefCopied": {
         "description": "Snackbar message when case reference is copied to clipboard",
@@ -9774,7 +9774,7 @@
         }
     },
     "improveConnectionTitle": "Палепшыць злучэнне",
-    "improveConnectionContent": "Мы палепшылі, як Omi астается злучаным з вашым прыстасаваннем. Каб актывіраваць гэта, перайдзіце на старонку Device Info, натысніце \"Адключыць прыстасаванне\", а потым яшчэ раз спарыце свая прыстасаванне.",
+    "improveConnectionContent": "Мы палепшылі, як 小蜗 астается злучаным з вашым прыстасаваннем. Каб актывіраваць гэта, перайдзіце на старонку Device Info, натысніце \"Адключыць прыстасаванне\", а потым яшчэ раз спарыце свая прыстасаванне.",
     "improveConnectionAction": "Зразумелі",
     "clockSkewWarning": "Годзiнник вашага прыстасавання збіты прыблізна на {minutes} мін. Праверьце параметры даты і часу.",
     "@clockSkewWarning": {
@@ -9784,7 +9784,7 @@
             }
         }
     },
-    "omisStorage": "Сховішча Omi",
+    "omisStorage": "Сховішча 小蜗",
     "@omisStorage": {
         "description": "Label for device storage tier in sync pipeline"
     },
@@ -9837,7 +9837,7 @@
     "@cancelSyncQuestion": {
         "description": "Title for cancel sync confirmation dialog"
     },
-    "phoneStorageDesc": "Калі Omi яшчэ раз злучаюцца, запісы аўтаматычна переносяцца на вашы тэлефон як часовае адзінаў да загрузкі.",
+    "phoneStorageDesc": "Калі 小蜗 яшчэ раз злучаюцца, запісы аўтаматычна переносяцца на вашы тэлефон як часовае адзінаў да загрузкі.",
     "@phoneStorageDesc": {
         "description": "Description of phone storage in sync info sheet"
     },
@@ -9873,11 +9873,11 @@
     "@permissionEnable": {
         "description": "Action text to enable a permission"
     },
-    "permissionsPageDescription": "Omi выкарыстоўвае гэтыя дазволы, каб падключацца да прылады, запісваць гук, працаваць у фоне, адпраўляць напаміны і адзначаць, дзе адбываліся размовы.",
+    "permissionsPageDescription": "小蜗 выкарыстоўвае гэтыя дазволы, каб падключацца да прылады, запісваць гук, працаваць у фоне, адпраўляць напаміны і адзначаць, дзе адбываліся размовы.",
     "@permissionsPageDescription": {
         "description": "Description text shown at the bottom of the permissions page"
     },
-    "permissionsRequiredDescription": "Omi патрабуе некалькі дазволаў для нармальнай работы. Калі ласка, дайце іх, каб прадолжыць.",
+    "permissionsRequiredDescription": "小蜗 патрабуе некалькі дазволаў для нармальнай работы. Калі ласка, дайце іх, каб прадолжыць.",
     "@permissionsRequiredDescription": {
         "description": "Description for the permissions interstitial screen"
     },
@@ -10002,7 +10002,7 @@
     "@feedbackTitleFoundAlternative": {
         "description": "Feedback title when cancel reason is found alternative"
     },
-    "feedbackTitleNotUsing": "Што б зрабіў Omi больш карыснаю?",
+    "feedbackTitleNotUsing": "Што б зрабіў 小蜗 больш карыснаю?",
     "@feedbackTitleNotUsing": {
         "description": "Feedback title when cancel reason is not using enough"
     },
@@ -10026,7 +10026,7 @@
     "@feedbackSubtitleFoundAlternative": {
         "description": "Feedback subtitle for found alternative"
     },
-    "feedbackSubtitleNotUsing": "Мы хочам зрабіць Omi больш карыснаю для вас.",
+    "feedbackSubtitleNotUsing": "Мы хочам зрабіць 小蜗 больш карыснаю для вас.",
     "@feedbackSubtitleNotUsing": {
         "description": "Feedback subtitle for not using enough"
     },
@@ -10143,20 +10143,20 @@
     "tasksSelectAll": "Выбраць усё",
     "tasksDeleteSelected": "Выдаліць {count} задачу(і)",
     "tasksMarkComplete": "Адзначана як выкананае",
-    "appleHealthManageNote": "Omi атрымлівае доступ да Apple Health праз фрэймворк HealthKit ад Apple. Вы можаце адклікаць доступ у любы час у Наладах iOS.",
+    "appleHealthManageNote": "小蜗 атрымлівае доступ да Apple Health праз фрэймворк HealthKit ад Apple. Вы можаце адклікаць доступ у любы час у Наладах iOS.",
     "appleHealthConnectCta": "Падключыць Apple Health",
     "appleHealthDisconnectCta": "Адключыць Apple Health",
     "appleHealthConnectedBadge": "Падключана",
     "appleHealthFeatureChatTitle": "Размаўляйце пра здароўе",
-    "appleHealthFeatureChatDesc": "Пытайцеся ў Omi пра крокі, сон, пульс і трэніроўкі.",
+    "appleHealthFeatureChatDesc": "Пытайцеся ў 小蜗 пра крокі, сон, пульс і трэніроўкі.",
     "appleHealthFeatureReadOnlyTitle": "Толькі для чытання",
-    "appleHealthFeatureReadOnlyDesc": "Omi ніколі не піша ў Apple Health і не змяняе вашы даныя.",
+    "appleHealthFeatureReadOnlyDesc": "小蜗 ніколі не піша ў Apple Health і не змяняе вашы даныя.",
     "appleHealthFeatureSecureTitle": "Бяспечная сінхранізацыя",
-    "appleHealthFeatureSecureDesc": "Даныя Apple Health прыватна сінхранізуюцца з акаўнтам Omi.",
+    "appleHealthFeatureSecureDesc": "Даныя Apple Health прыватна сінхранізуюцца з акаўнтам 小蜗.",
     "appleHealthDeniedTitle": "Доступ да Apple Health адхілены",
-    "appleHealthDeniedBody": "У Omi няма дазволу на чытанне даных Apple Health. Уключыце яго ў Налады iOS → Прыватнасць і бяспека → Health → Omi.",
+    "appleHealthDeniedBody": "У 小蜗 няма дазволу на чытанне даных Apple Health. Уключыце яго ў Налады iOS → Прыватнасць і бяспека → Health → 小蜗.",
     "deleteFlowReasonTitle": "Чаму вы сыходзіце?",
-    "deleteFlowReasonSubtitle": "Ваш водгук дапамагае нам зрабіць Omi лепшым для ўсіх.",
+    "deleteFlowReasonSubtitle": "Ваш водгук дапамагае нам зрабіць 小蜗 лепшым для ўсіх.",
     "deleteReasonPrivacy": "Праблемы з прыватнасцю",
     "deleteReasonNotUsing": "Карыстаюся недастаткова часта",
     "deleteReasonMissingFeatures": "Не хапае патрэбных функцый",
@@ -10164,15 +10164,15 @@
     "deleteReasonFoundAlternative": "Карыстаюся нечым іншым",
     "deleteReasonTakingBreak": "Проста раблю перапынак",
     "deleteReasonOther": "Іншае",
-    "deletePauseInsteadTitle": "Прыпыніць Omi замест выдалення?",
+    "deletePauseInsteadTitle": "Прыпыніць 小蜗 замест выдалення?",
     "deletePauseInsteadSubtitle": "Спыніце запіс і захавайце ўсё. Вяртайцеся ў любы час.",
     "deletePauseRecordingLine": "Запіс спыніцца. Пакуль вас няма, новыя запісы не будуць стварацца.",
     "deletePauseKeepLine": "Вашы ўспаміны, размовы і праграмы застануцца без змен.",
     "deletePauseReturnLine": "Вы застаняцеся ў сістэме. Аднавіць запіс можна ў любы час. Ваша падпіска працягнецца без змен.",
-    "pauseOmiButton": "Прыпыніць Omi",
+    "pauseOmiButton": "Прыпыніць 小蜗",
     "continueDeletingButton": "Працягнуць выдаленне",
     "deleteFlowFeedbackTitle": "Раскажыце падрабязней",
-    "deleteFlowFeedbackSubtitle": "Што прымусіла б Omi працаваць для вас?",
+    "deleteFlowFeedbackSubtitle": "Што прымусіла б 小蜗 працаваць для вас?",
     "deleteFlowFeedbackHint": "Неабавязкова — вашы думкі дапамагаюць нам ствараць лепшы прадукт.",
     "deleteFlowConfirmTitle": "Выдаліць ваш уліковы запіс?",
     "deleteFlowConfirmSubtitle": "Гэта нельга адмяніць, нават службе падтрымкі.",
@@ -10221,13 +10221,13 @@
     "chatUsageCostNoLimit": "Чат: {used} выкарыстана ў гэтым месяцы",
     "chatUsageMessages": "Чат: {used} / {limit} паведамленняў у гэтым месяцы",
     "chatUsageMessagesNoLimit": "Чат: {used} паведамленняў у гэтым месяцы",
-    "chatQuotaSubtitle": "AI chat messages used with Omi this month.",
-    "chatQuotaExceededReply": "Вы дасягнулі свайго месячнага ліміту. Абнавіце, каб працягваць размаўляць з Omi без абмежаванняў.",
+    "chatQuotaSubtitle": "AI chat messages used with 小蜗 this month.",
+    "chatQuotaExceededReply": "Вы дасягнулі свайго месячнага ліміту. Абнавіце, каб працягваць размаўляць з 小蜗 без абмежаванняў.",
     "batteryHistory": "Батарэя",
     "day": "Дзень",
     "noBatteryDataYet": "Даных пра батарэю яшчэ няма",
     "week": "Тыдзень",
-    "voiceResponseAudio": "Чытаць адказ Omi уголас",
+    "voiceResponseAudio": "Чытаць адказ 小蜗 уголас",
     "voiceResponseMode": "Галасавы адказ",
     "voiceResponseModeTitle": "Калі агучваць адказы",
     "voiceResponseOff": "Выкл",
@@ -10273,28 +10273,28 @@
     "syncStatusWaiting": "Чакае сінхранізацыі",
     "syncStatusRetrying": "Не атрымалася апрацаваць — паўтор",
     "syncStatusFailed": "Памылка — націсніце «Паўтарыць»",
-    "syncStatusTooOld": "Занадта старое для сінхранізацыі — Omi не можа яго прыняць",
+    "syncStatusTooOld": "Занадта старое для сінхранізацыі — 小蜗 не можа яго прыняць",
     "syncStatusFileUnavailable": "Файл недаступны",
-    "syncStatusUploaded": "Запампавана · апрацоўка ў Omi",
+    "syncStatusUploaded": "Запампавана · апрацоўка ў 小蜗",
     "noRecordingsYet": "Запісаў пакуль няма",
     "syncInProgress": "Сінхранізацыя выконваецца",
     "deleteWhileProcessingTitle": "Усё яшчэ апрацоўваецца",
-    "deleteWhileProcessingMessage": "Гэты запіс ужо запампаваны, і Omi яго апрацоўвае. Выдаленне тут прыбірае копію на тэлефоне. Калі апрацоўка не атрымаецца, Omi не зможа паўтарыць спробу з гэтага тэлефона.",
+    "deleteWhileProcessingMessage": "Гэты запіс ужо запампаваны, і 小蜗 яго апрацоўвае. Выдаленне тут прыбірае копію на тэлефоне. Калі апрацоўка не атрымаецца, 小蜗 не зможа паўтарыць спробу з гэтага тэлефона.",
     "syncCardAllBackedUp": "Усе запісы сінхранізаваны",
     "syncCardReadyCount": "{count, plural, one{1 запіс гатовы да сінхранізацыі} few{{count} запісы гатовыя да сінхранізацыі} many{{count} запісаў гатовыя да сінхранізацыі} other{{count} запісу гатовыя да сінхранізацыі}}",
-    "syncCardProcessing": "Апрацоўка ў Omi…",
+    "syncCardProcessing": "Апрацоўка ў 小蜗…",
     "syncCardWaitingInternet": "Чаканне інтэрнэту",
     "syncCardNeedsAttention": "{count, plural, one{{count} запіс патрабуе ўвагі} few{{count} запісы патрабуюць увагі} many{{count} запісаў патрабуюць увагі} other{{count} запісу патрабуе ўвагі}}",
-    "syncFlowIntro": "Запісы перадаюцца з вашага прыбора на гэты тэлефон і захоўваюцца лакальна, а потым загружаюцца на сервер Omi, дзе яны транскрыбуюцца і ператвараюцца ў размовы.",
+    "syncFlowIntro": "Запісы перадаюцца з вашага прыбора на гэты тэлефон і захоўваюцца лакальна, а потым загружаюцца на сервер 小蜗, дзе яны транскрыбуюцца і ператвараюцца ў размовы.",
     "syncStepUpload": "Сінхранізацыя",
-    "syncStepUploadDesc": "Ваш запіс адпраўляецца на сервер Omi",
+    "syncStepUploadDesc": "Ваш запіс адпраўляецца на сервер 小蜗",
     "syncStepProcess": "Транскрыпцыя",
-    "syncStepProcessDesc": "Omi ператварае аўдыя ў размову",
+    "syncStepProcessDesc": "小蜗 ператварае аўдыя ў размову",
     "syncStepBackedUp": "Размова гатовая",
     "syncStepBackedUpDesc": "Знайдзіце яе ў раздзеле «Разнамовы»",
     "syncFailureFootnote": "Калі апрацоўка не атрымаецца, запіс будзе аўтаматычна паўторны падчас наступнай сінхранізацыі.",
     "syncStatusConversationCreated": "Размова створана",
-    "syncCardUploadingTitle": "Запампоўка ў Omi",
+    "syncCardUploadingTitle": "Запампоўка ў 小蜗",
     "syncCardDownloadingTitle": "Загрузка з вашага прыбора",
     "syncStatusOnDevice": "На вашым прыборы",
     "syncStatusDownloadingFromDevice": "Загрузка з вашага прыбора",
@@ -10306,7 +10306,7 @@
     "syncProcessingBackgroundHint": "Працэс працягваецца ў фонавым рэжыме — вы можаце пакінуць гэты экран.",
     "syncCardRateLimited": "Дасягнуты ліміт сумленнага выкарыстання — сінхранізацыя адновіцца аўтаматычна",
     "syncCardThrottlePaused": "Сінхранізацыя ненадоўга прыпынена — яна адновіцца аўтаматычна",
-    "syncCardBackendBusy": "Серверы Omi загружаныя — вашы запісы сінхранізуюцца, калі з'явіцца магчымасць",
+    "syncCardBackendBusy": "Серверы 小蜗 загружаныя — вашы запісы сінхранізуюцца, калі з'явіцца магчымасць",
     "unableToDetermineFirmwareVersion": "Не ўдалося вызначыць бягучую версію прашыўкі",
     "applyCodeToCurrentPlan": "Ужыць да бягучага плана",
     "subscriptionCodeResult": "{result, select, applied{Код ужыты да вашага бягучага плана.} refused{Немагчыма ўжыць код. Праверце код і патрэбны план.} conflict{Код ужо выкарыстаны або план ужо мае зніжку.} rateLimited{Зашмат спроб. Пачакайце і паспрабуйце пазней.} other{Не ўдалося ўжыць код. Паспрабуйце яшчэ раз.}}",
@@ -10314,21 +10314,21 @@
     "enterPromoCode": "Увядзіце промакод",
     "invalidPromotionCode": "Няправільны промакод.",
     "backgroundModeTitle": "Фонавы рэжым",
-    "backgroundModeDescription": "Працягвайце запіс Omi, нават калі праграма цалкам закрыта.",
+    "backgroundModeDescription": "Працягвайце запіс 小蜗, нават калі праграма цалкам закрыта.",
     "regenerateRecap": "Згенераваць рэзюмэ паўторна",
     "recapRegeneratedSnackbar": "Рэзюмэ перагенеравана",
     "recapRegenerateFailed": "Не атрымалася перагенераваць рэзюмэ. Паспрабуйце пазней.",
     "recapRegenerateCooldown": "Калі ласка, пачакайце некалькі секунд перад паўторнай генерацыяй.",
     "recapRegenerateNoConversations": "Няма размоў для рэзюмавання гэтага дня.",
-    "syncCustomSttWarningTitle": "Сінхранізацыя выкарыстоўвае транскрыпцыю Omi",
-    "syncCustomSttWarningMessage": "Вы карыстаецеся ўласным сэрвісам транскрыпцыі. Сінхранізацыя гэтых запісаў транскрыбуе іх на серверах Omi, і яны залічацца ў ліміт транскрыпцыі вашага тарыфу.",
+    "syncCustomSttWarningTitle": "Сінхранізацыя выкарыстоўвае транскрыпцыю 小蜗",
+    "syncCustomSttWarningMessage": "Вы карыстаецеся ўласным сэрвісам транскрыпцыі. Сінхранізацыя гэтых запісаў транскрыбуе іх на серверах 小蜗, і яны залічацца ў ліміт транскрыпцыі вашага тарыфу.",
     "chestCameraTitle": "Нагрудная камера",
     "chestCameraDescription": "Падчас запісу — адна ціхая фотаздымка кожныя 30 секунд задняй камерай для апісання сцэны ШІ",
     "chestCameraVideoTitle": "Рэжым відэа",
     "chestCameraVideoDescription": "Замля нерухомых здымкаў — па адным 30-секундным відэа; першы кадр ідзе як ключавы з дакладнай адзнакай часу для выраўноўвання сказаў",
     "transcribeLaterTitle": "Транскрыпцыя пазней",
     "transcribeLaterDescription": "Запісвайце зараз, расшыфроўвайце, калі захочаце. Да таго часу аўдыя застаецца на тэлефоне.",
-    "transcribeLaterNote": "Працуе з мікрафонам тэлефона, прыладамі Omi і Limitless. Аўдыя застаецца на тэлефоне, пакуль вы самі не вырашыце яго загрузіць.",
+    "transcribeLaterNote": "Працуе з мікрафонам тэлефона, прыладамі 小蜗 і Limitless. Аўдыя застаецца на тэлефоне, пакуль вы самі не вырашыце яго загрузіць.",
     "transcribeLaterStorageFull": "На тэлефоне мала вольнага месца, таму запіс прыпынены. Вызваліце месца ці загрузіце свае запісы — і ён аднавіцца аўтаматычна.",
     "unmute": "Уключыць гук",
     "newRecording": "Новы запіс",
@@ -10337,15 +10337,15 @@
     "captureModeLater": "Пазней",
     "captureModeLiveDescription": "Транскрыбаванне ў рэальным часе падчас размовы.",
     "captureModeLaterDescription": "Захавайце аўдыя зараз і транскрыбуйце калі заўгодна.",
-    "backgroundModeUnavailable": "Фонавы рэжым недаступны, бо не падключана сумяшчальная прылада. Падключыце Omi, OpenGlass або Friend Pendant, каб выкарыстоўваць гэту функцыю.",
+    "backgroundModeUnavailable": "Фонавы рэжым недаступны, бо не падключана сумяшчальная прылада. Падключыце 小蜗, OpenGlass або Friend Pendant, каб выкарыстоўваць гэту функцыю.",
     "memoryThisDevice": "Гэта прылада",
     "memoryThisIphone": "Гэты iPhone",
     "memoryThisPhone": "Гэты тэлефон",
     "memoryProvenanceMac": "Mac",
     "memoryProvenanceIphone": "iPhone",
     "memoryProvenanceAndroid": "Android",
-    "deviceTutorial": "Як карыстацца Omi",
-    "deviceOnboardingAskQuestionTitle": "Задайце Omi пытанне",
+    "deviceTutorial": "Як карыстацца 小蜗",
+    "deviceOnboardingAskQuestionTitle": "Задайце 小蜗 пытанне",
     "deviceOnboardingAskQuestionSubtitle": "Націсніце кнопку адзін раз, задайце пытанне, а пасля скончыўшы націсніце зноў",
     "deviceOnboardingProcessingQuestion": "Апрацоўка вашага пытання…",
     "deviceOnboardingListening": "Слухаю…",
@@ -10366,10 +10366,10 @@
     "deviceOnboardingStarConversation": "Пазначыць бягучую размову",
     "deviceOnboardingStarConversationDesc": "Пазначыць размову як важную",
     "deviceOnboardingSingleTapHint": "Гэта быў адзіночны націск — паспрабуйце націснуць двойчы хутка!",
-    "deviceOnboardingTryDoubleTap": "Паспрабуйце цяпер! Двойчы націсніце свой Omi",
+    "deviceOnboardingTryDoubleTap": "Паспрабуйце цяпер! Двойчы націсніце свой 小蜗",
     "deviceOnboardingContinue": "Працягнуць",
     "deviceOnboardingFinish": "Гатова",
-    "deviceOnboardingIntroTitle": "Пазнаёмцеся з Omi",
+    "deviceOnboardingIntroTitle": "Пазнаёмцеся з 小蜗",
     "deviceOnboardingIntroSubtitle": "Кароткае практычнае знаёмства.",
     "deviceOnboardingIntroDuration": "Каля 2 хвілін",
     "quoteJumpToTime": "Перайсці да {duration}",
@@ -10390,15 +10390,15 @@
     },
     "pendantStorageAlmostFull": "Памяць кулона амаль запоўнена — трымайце праграму адкрытай для сінхранізацыі.",
     "connectRayBanMeta": "Падключыць Ray-Ban Meta",
-    "raybanMetaSetupDescription": "Выкарыстоўвайце свае акуляры Ray-Ban Meta ў якасці прылады захопу Omi для размоў і візуальнага кантэксту. Omi адкрые праграму Meta AI, каб звязаць вашы акуляры.",
+    "raybanMetaSetupDescription": "Выкарыстоўвайце свае акуляры Ray-Ban Meta ў якасці прылады захопу 小蜗 для размоў і візуальнага кантэксту. 小蜗 адкрые праграму Meta AI, каб звязаць вашы акуляры.",
     "raybanMetaOpenMetaAI": "Падключыцца праз Meta AI",
     "raybanMetaWaitingForMetaAI": "Завяршыце падключэнне ў праграме Meta AI, а потым вярніцеся сюды.",
     "raybanMetaCheckAgain": "Праверыць зноў",
     "raybanMetaAllowCamera": "Дазволіць камеру на акулярах",
-    "raybanMetaCameraExplanation": "Omi выкарыстоўвае камеру вашых акуляраў, каб дадаваць фота ў вашы размовы. Вы можаце прапусціць гэта і выкарыстоўваць толькі гук.",
+    "raybanMetaCameraExplanation": "小蜗 выкарыстоўвае камеру вашых акуляраў, каб дадаваць фота ў вашы размовы. Вы можаце прапусціць гэта і выкарыстоўваць толькі гук.",
     "raybanMetaSkipForNow": "Прапусціць пакуль",
     "raybanMetaAudioOnlyTitle": "Рэжым толькі гук для Ray-Ban Meta",
-    "raybanMetaAudioOnlyExplanation": "Гэтая версія Omi можа выкарыстоўваць мікрафон вашых акуляраў праз Bluetooth. Захоп фота патрабуе версіі распрацоўшчыка Omi ад Meta.",
+    "raybanMetaAudioOnlyExplanation": "Гэтая версія 小蜗 можа выкарыстоўваць мікрафон вашых акуляраў праз Bluetooth. Захоп фота патрабуе версіі распрацоўшчыка 小蜗 ад Meta.",
     "raybanMetaMusicPauseNote": "Музыка на вашым тэлефоне прыпыняецца, пакуль выкарыстоўваецца мікрафон акуляраў.",
     "raybanMetaContinue": "Працягнуць",
     "raybanMetaCapturePhoto": "Зрабіць фота",
@@ -10423,7 +10423,7 @@
     "phoneMicOfflineFallbackMessage": "Няма злучэння — запіс вядзецца лакальна. Транскрыпцыя адбудзецца, калі вы зноў будзеце ў сетцы.",
     "dataEncryptedBanner": "Вашы даныя па змаўчанні абаронены моцным шыфраваннем, і вы кантралюеце, як яны захоўваюцца і выкарыстоўваюцца.",
     "rayBanMetaMicPickerTitle": "Выберыце мікрафон Ray-Ban Meta",
-    "rayBanMetaMicPickerDescription": "Выберыце Bluetooth-мікрафон акуляраў. Музыка прыпыніцца, пакуль Omi яго выкарыстоўвае.",
+    "rayBanMetaMicPickerDescription": "Выберыце Bluetooth-мікрафон акуляраў. Музыка прыпыніцца, пакуль 小蜗 яго выкарыстоўвае.",
     "rayBanMetaMicPickerEmpty": "Bluetooth-мікрафоны не знойдзены. Падключыце акуляры ў наладах iPhone і паўтарыце спробу.",
     "rayBanMetaMicPickerLoadError": "Не ўдалося загрузіць Bluetooth-мікрафоны. Праверце, ці ўключаны Bluetooth, і паўтарыце спробу.",
     "rayBanMetaMicPickerConnectError": "Не ўдалося падключыцца да гэтага мікрафона. Праверце, ці падключаны ён у наладах iPhone.",
@@ -10483,7 +10483,7 @@
     "noDesktopAccess": "Не працуе на камп'ютары",
     "annualBillingSummary": "{months} мес. / {price}",
     "monthsFreeBadge": "{count, plural, one{{count} месяц бясплатна} few{{count} месяцы бясплатна} many{{count} месяцаў бясплатна} other{{count} месяца бясплатна}}",
-    "freemiumLimitsIntro": "Omi бясплатны, але бясплатная версія мае абмежаванні, якія ўплываюць на ваш вопыт:",
+    "freemiumLimitsIntro": "小蜗 бясплатны, але бясплатная версія мае абмежаванні, якія ўплываюць на ваш вопыт:",
     "downgradeLimitDelayNotRealTime": "Затрымка 5-7 секунд (не ў рэальным часе)",
     "downgradeToFreemiumAction": "Перайсці на бясплатны план",
     "getFreeUnlimitedAccess": "Атрымайце Omi Pro бясплатна",
@@ -10493,20 +10493,20 @@
     "unpinAsBaseline": "Адмацаваць ад базавага",
     "baselineMemory": "Базавая памяць",
     "accountCutoverUpdateRequiredTitle": "Требуется обновление",
-    "accountCutoverUpdateRequiredMessage": "Установите последнее приложение Omi, чтобы продолжить после миграции аккаунта.",
+    "accountCutoverUpdateRequiredMessage": "Установите последнее приложение 小蜗, чтобы продолжить после миграции аккаунта.",
     "accountCutoverMigrationInProgressTitle": "Идёт миграция",
     "accountCutoverMigrationInProgressMessage": "Ваш аккаунт мигрирует. Функции продукта приостановлены до завершения миграции.",
     "accountCutoverMigrationRollbackMessage": "Ваш аккаунт на обслуживании после отката миграции. Часть более новых данных может быть изолирована.",
     "accountCutoverOpenStore": "Открыть магазин",
     "chatScopeAbout": "Пра: {title}",
     "askAboutThisConversation": "Спытаць пра гэта",
-    "sendRawAudioToOmi": "Адпраўляць неапрацаванае аўдыя ў Omi",
-    "sendRawAudioToOmiDescription": "Выключыце, каб не адпраўляць у Omi неапрацаванае аўдыя. Расшыфроўкі і даныя, патрэбныя воблачным функцыям, усё яшчэ могуць адпраўляцца ў Omi.",
+    "sendRawAudioToOmi": "Адпраўляць неапрацаванае аўдыя ў 小蜗",
+    "sendRawAudioToOmiDescription": "Выключыце, каб не адпраўляць у 小蜗 неапрацаванае аўдыя. Расшыфроўкі і даныя, патрэбныя воблачным функцыям, усё яшчэ могуць адпраўляцца ў 小蜗.",
     "findDevice": "Знайсці",
     "diagnosticsShareFailed": "Не ўдалося падзяліцца дыягностыкай. Паспрабуйце яшчэ раз.",
     "appDisabledTitle": "Гэта праграма адключана, і яе нельга ўсталяваць.",
     "appDisabledWebhookFailures": "Яе endpoint не працаваў 72 гадзіны запар, таму дастаўка спынена.",
-    "appDisabledGeneric": "Яе адключыла Omi.",
+    "appDisabledGeneric": "Яе адключыла 小蜗.",
     "appDisabledOwnerHint": "Спачатку выправіце endpoint — паўторнае ўключэнне зноў правярае кожны наладжаны URL.",
     "appReEnable": "Уключыць зноў",
     "appReEnableFailedTitle": "Не ўдалося ўключыць зноў",
@@ -10546,7 +10546,7 @@
         "description": "Filter option for retained memory history"
     },
     "tapPlusToStartRecording": "Націсніце кнопку запісу, каб пачаць запіс",
-    "speechProfileEnrollmentPrompt": "Каб Omi ведаў, які голас ваш, гаварыце пра што заўгодна каля 5 секунд.",
+    "speechProfileEnrollmentPrompt": "Каб 小蜗 ведаў, які голас ваш, гаварыце пра што заўгодна каля 5 секунд.",
     "home": "Галоўная",
     "failedToUpdateBaselineStatus": "Не атрымалася абнавіць гэты ўспамін. Паспрабуйце яшчэ раз.",
     "unstarConversation": "Зняць зорку з размовы",
@@ -10645,15 +10645,15 @@
     "phoneContactsAccessTitle": "Дазволіць доступ да кантактаў",
     "phoneSelectCountryTitle": "Выберыце краіну",
     "phoneNoVerifiedNumbersTitle": "Няма пацверджаных нумароў",
-    "phoneNoVerifiedNumbersMessage": "Пацвердзіце свой нумар, каб тэлефанаваць праз Omi.",
+    "phoneNoVerifiedNumbersMessage": "Пацвердзіце свой нумар, каб тэлефанаваць праз 小蜗.",
     "phoneDeleteNumberFailed": "Не ўдалося выдаліць гэты нумар",
     "forgetDeviceConfirmTitle": "Забыць прыладу?",
-    "forgetDeviceConfirmMessage": "Omi перастане падключацца да гэтай прылады.",
+    "forgetDeviceConfirmMessage": "小蜗 перастане падключацца да гэтай прылады.",
     "deviceForgottenMessage": "Прылада забыта",
     "unpairDeviceConfirmTitle": "Разарваць спалучэнне з прыладай?",
     "rollBack": "Адкаціць",
     "dataRateKbps": "{rate} кбіт/с",
-    "diagnosticsExportTitle": "Дыягностыка прылады Omi",
+    "diagnosticsExportTitle": "Дыягностыка прылады 小蜗",
     "diagnosticsFailBadge": "Збой",
     "diagnosticsReconnectedIn": "перападключана за {duration}",
     "timeCompactDays": "{count}д",
@@ -10682,7 +10682,7 @@
     "flashCustomFirmware": "Усталяваць уласную прашыўку",
     "flashCustomFirmwareDescription": "Усталёўвайце ўласныя зборкі прашыўкі",
     "selectFirmwareZip": "Выберыце ZIP-файл прашыўкі",
-    "customFirmwareWarning": "Уласная прашыўка можа вывесці прыладу са строю. Пераканайцеся, што гэта сапраўдная зборка прашыўкі Omi, і не адключайце прыладу падчас абнаўлення.",
+    "customFirmwareWarning": "Уласная прашыўка можа вывесці прыладу са строю. Пераканайцеся, што гэта сапраўдная зборка прашыўкі 小蜗, і не адключайце прыладу падчас абнаўлення.",
     "firmwareFlashed": "Прашыўка ўсталявана",
     "deviceWillRestart": "Прылада перазапусціцца.",
     "exportFailedTryAgain": "Не ўдалося экспартаваць. Паспрабуйце яшчэ раз.",
@@ -10697,7 +10697,7 @@
     "permissionBlockedHint": "Выключана ў Наладах. Дазвольце гэта там, каб карыстацца.",
     "useDifferentAccount": "Выкарыстаць іншы ўліковы запіс",
     "onboardingStepOf": "Крок {current} з {total}",
-    "onboardingCompleteMessage": "Пакіньце Omi працаваць некалькі дзён. Вашы размовы, успаміны і справы пачнуць запаўняцца.",
+    "onboardingCompleteMessage": "Пакіньце 小蜗 працаваць некалькі дзён. Вашы размовы, успаміны і справы пачнуць запаўняцца.",
     "cantFindDeviceHint": "Не можаце знайсці прыладу? Пераканайцеся, што яна ўключана і побач з тэлефонам, і пашукайце зноў.",
     "scanAgain": "Шукаць зноў",
     "howToPair": "Як спалучыць",
@@ -10731,15 +10731,15 @@
     "showPassword": "Паказаць пароль",
     "hidePassword": "Схаваць пароль",
     "appNotFoundOrRemoved": "Гэта праграма больш недаступная",
-    "startupFailedTitle": "Не ўдалося запусціць Omi",
-    "startupFailedMessage": "Падчас запуску Omi нешта пайшло не так. Праверце злучэнне і паспрабуйце яшчэ раз.",
-    "startupFailedConfigMessage": "У гэтай зборцы Omi ёсць праблема з канфігурацыяй. Гэта не праблема з вашай прыладай. Звярніцеся ў падтрымку і дадайце дадзеныя ніжэй.",
+    "startupFailedTitle": "Не ўдалося запусціць 小蜗",
+    "startupFailedMessage": "Падчас запуску 小蜗 нешта пайшло не так. Праверце злучэнне і паспрабуйце яшчэ раз.",
+    "startupFailedConfigMessage": "У гэтай зборцы 小蜗 ёсць праблема з канфігурацыяй. Гэта не праблема з вашай прыладай. Звярніцеся ў падтрымку і дадайце дадзеныя ніжэй.",
     "discardRecordingTitle": "Адхіліць запіс?",
     "discardRecordingMessage": "Ваш узор голасу яшчэ не захаваны. Калі вы выйдзеце зараз, ён будзе адхілены.",
     "keepRecording": "Працягнуць запіс",
     "view": "Прагляд",
     "appDataAccessTitle": "Дазволіць доступ {appName}?",
-    "appDataAccessMessage": "{appName} атрымае вашы размовы, успаміны і запісы на сервер свайго распрацоўшчыка. Omi не адказвае за тое, як там выкарыстоўваюцца гэтыя даныя.",
+    "appDataAccessMessage": "{appName} атрымае вашы размовы, успаміны і запісы на сервер свайго распрацоўшчыка. 小蜗 не адказвае за тое, як там выкарыстоўваюцца гэтыя даныя.",
     "appDisabledNamed": "{appName} адключана",
     "appRatingCount": "{count, plural, =1{1 ацэнка} other{Ацэнак: {count}}}",
     "previewImageLabel": "Здымак экрана {index} з {total}",
@@ -10752,7 +10752,7 @@
     "removeAttachment": "Выдаліць укладанне",
     "chatRemoveSelectedText": "Выдаліць цытату",
     "chatOfflineHint": "Вы па-за сеткай. Падключыцеся, каб адпраўляць паведамленні.",
-    "chatReplyFailed": "Omi не змог адказаць. Праверце злучэнне і паспрабуйце яшчэ раз.",
+    "chatReplyFailed": "小蜗 не змог адказаць. Праверце злучэнне і паспрабуйце яшчэ раз.",
     "disableAppNamed": "Адключыць {appName}",
     "whatWentWrong": "Што пайшло не так?",
     "selectAReason": "Выберыце прычыну",
@@ -10818,7 +10818,7 @@
     "recordingAndTranscription": "Запіс і транскрыпцыя",
     "notificationsAndDisplay": "Паведамленні і адлюстраванне",
     "helpAndAbout": "Дапамога і пра праграму",
-    "speakerTagPromptTitle": "Дапамажыце Omi распазнаваць галасы",
+    "speakerTagPromptTitle": "Дапамажыце 小蜗 распазнаваць галасы",
     "speakerTagPromptIsThisYou": "Гэта былі вы?",
     "speakerTagPromptIsThisPerson": "Гэта {name}?",
     "speakerTagPromptWhoIsThis": "Хто гэта?",
@@ -10829,14 +10829,14 @@
     "speakerTagPromptNotSure": "Не ўпэўнены",
     "speakerTagPromptPlayClip": "Прайграць фрагмент",
     "speakerTagPromptSaveVoicesTitle": "Запамінаць галасы людзей, якіх вы назвалі",
-    "speakerTagPromptSaveVoicesBody": "Omi захоўвае кароткі ўзор голасу, каб пазнаць іх наступным разам. Гэта можна змяніць у любы час у Наладах.",
-    "speakerTagPromptThanks": "Дзякуй! Omi будзе лепш распазнаваць галасы.",
+    "speakerTagPromptSaveVoicesBody": "小蜗 захоўвае кароткі ўзор голасу, каб пазнаць іх наступным разам. Гэта можна змяніць у любы час у Наладах.",
+    "speakerTagPromptThanks": "Дзякуй! 小蜗 будзе лепш распазнаваць галасы.",
     "speakerTagPromptNameHint": "Імя",
     "speakerTagPromptClipUnavailable": "Не ўдалося прайграць гэты фрагмент",
     "speakerTagPromptAnswerFailed": "Не ўдалося захаваць. Паспрабуйце яшчэ раз.",
     "voiceSettingsAskToTag": "Прасіць мяне пазначаць галасы",
-    "voiceSettingsAskToTagSubtitle": "Час ад часу Omi пытаецца, хто гаварыў у вашых нядаўніх размовах",
-    "voiceSettingsSaveOthersSubtitle": "Калі вы называеце кагосьці, Omi захоўвае кароткі ўзор голасу, каб пазнаць яго наступным разам",
+    "voiceSettingsAskToTagSubtitle": "Час ад часу 小蜗 пытаецца, хто гаварыў у вашых нядаўніх размовах",
+    "voiceSettingsSaveOthersSubtitle": "Калі вы называеце кагосьці, 小蜗 захоўвае кароткі ўзор голасу, каб пазнаць яго наступным разам",
     "leaveBlank": "Пакіньце пустым",
     "mcpOAuthSetup": "На claude.ai дадайце карыстальніцкі каннектар і ўстаўце URL сервера. Калі Claude запытае пашыраны OAuth Client ID, выкарыстайце значэнне ніжэй і пакіньце сакрэт пустым — ніколі не выкарыстоўвайце свой ключ MCP API як сакрэт OAuth.",
     "claudeCode": "Claude Code",
@@ -10851,7 +10851,7 @@
     "finish": "Завяршыць",
     "pendantPausedResumesWhenYouFinish": "Кулон на паўзе · працягне пасля завяршэння",
     "pendantIsListeningTitle": "Ваш кулон слухае",
-    "oneSourceAtATime": "Omi запісвае толькі з адной крыніцы за раз.",
+    "oneSourceAtATime": "小蜗 запісвае толькі з адной крыніцы за раз.",
     "recordWithPhoneInstead": "Запісаць тэлефонам замест кулона",
     "pendantPausesUntilYouFinish": "Кулон на паўзе да завяршэння запісу",
     "pendantPausesDuringCall": "Кулон на паўзе падчас званка",
@@ -10859,32 +10859,32 @@
     "recordWith": "Запісаць праз",
     "moreWaysToRecord": "Іншыя спосабы запісу",
     "openCall": "Адкрыць званок",
-    "captureRecoveryBannerTitle": "Omi не перадае гук",
+    "captureRecoveryBannerTitle": "小蜗 не перадае гук",
     "phoneRecordingBlockedByPendantBatch": "Спыніце Transcribe Later на падвесцы перад запісам на тэлефоне.",
     "captureNotTranscribing": "Няма транскрыпцыі",
     "captureAudioSavedTranscribesLater": "Аўдыя захавана, транскрыпцыя пазней",
     "captureBannerTryReconnect": "Спробаваць падключыць зноў",
     "captureBannerRetrySync": "Паўтарыць сінхранізацыю",
-    "captureWedgeBleExplanation": "Спынілася Bluetooth-злучэнне з вашым Omi, таму гук не трапляе ў праграму. Omi працягвае запіс на прыладзе і сінхранізуецца, калі злучэнне адновіцца. Паўтор спрабыў зноў падлучыць злучэнне; калі гэта працягвае не працаваць, праверце прыладу ў Налады > Прылада.",
+    "captureWedgeBleExplanation": "Спынілася Bluetooth-злучэнне з вашым 小蜗, таму гук не трапляе ў праграму. 小蜗 працягвае запіс на прыладзе і сінхранізуецца, калі злучэнне адновіцца. Паўтор спрабыў зноў падлучыць злучэнне; калі гэта працягвае не працаваць, праверце прыладу ў Налады > Прылада.",
     "captureConnecting": "Злучэнне…",
     "captureNoAudioDetail": "Кулон падлучаны, але гук не паступае на ваш тэлефон",
-    "captureIngressNeedsReconnect": "Аўдыё не даходзіць да праграмы — перападлучыце Omi",
-    "captureIngressNeedsReconnectExplanation": "Праграма больш не прымае аўдыё з прылады Omi і не змагла аднавіць сувязь аўтаматычна. Адлучыце і зноў падлучыце прыладу — у наладах прылады або выключыўшы і ўключыўшы яе. Аўдыё, якое захавана на прыладзе, сінхранізуецца пазней.",
+    "captureIngressNeedsReconnect": "Аўдыё не даходзіць да праграмы — перападлучыце 小蜗",
+    "captureIngressNeedsReconnectExplanation": "Праграма больш не прымае аўдыё з прылады 小蜗 і не змагла аднавіць сувязь аўтаматычна. Адлучыце і зноў падлучыце прыладу — у наладах прылады або выключыўшы і ўключыўшы яе. Аўдыё, якое захавана на прыладзе, сінхранізуецца пазней.",
     "captureStillRecording": "Запіс працягваецца",
     "captureMicInUseElsewhere": "Мікрафон заняты іншай праграмай",
-    "captureMicInterruptedDetail": "Званок або іншая праграма заняла мікрафон, таму Omi зараз не чуе. Omi адновіць запіс сам, калі мікрафон вызваліцца. Усё, што запісана да гэтага, захавана.",
-    "captureCustomSttUnreachableDetail": "Ваш уласны сэрвіс распазнавання маўлення недаступны. Omi захоўвае аўдыя на гэтым тэлефоне і адправіць яго, калі сэрвіс вернецца. Нічога не страціцца.",
+    "captureMicInterruptedDetail": "Званок або іншая праграма заняла мікрафон, таму 小蜗 зараз не чуе. 小蜗 адновіць запіс сам, калі мікрафон вызваліцца. Усё, што запісана да гэтага, захавана.",
+    "captureCustomSttUnreachableDetail": "Ваш уласны сэрвіс распазнавання маўлення недаступны. 小蜗 захоўвае аўдыя на гэтым тэлефоне і адправіць яго, калі сэрвіс вернецца. Нічога не страціцца.",
     "captureStarting": "Запуск…",
     "capturePhoneStorageFull": "Памяць тэлефона запоўнена",
     "captureStorageAlmostFull": "Памяць амаль запоўнена",
     "participantsSummaryUncounted": "{name} і іншыя",
-    "deviceOnboardingVoiceReplyTitle": "Слухайце адказы Omi",
+    "deviceOnboardingVoiceReplyTitle": "Слухайце адказы 小蜗",
     "deviceOnboardingVoiceReplySample": "Гатова. Ваша наступная сустрэча пачнецца праз дваццаць хвілін.",
     "deviceOnboardingAllSetTitle": "Усё гатова",
     "deviceOnboardingAllSetSubtitle": "Націсніце на радок, каб праглядзець або змяніць яго.",
     "deviceOnboardingAllSetSinglePressBadge": "1×",
     "deviceOnboardingAllSetDoublePressBadge": "2×",
-    "deviceOnboardingVoiceReplySubtitle": "Калі вы пытаецеся з дапамогай кнопкі, Omi можа прачытаць свой адказ услых.",
+    "deviceOnboardingVoiceReplySubtitle": "Калі вы пытаецеся з дапамогай кнопкі, 小蜗 можа прачытаць свой адказ услых.",
     "deviceOnboardingVoiceReplyPreviewIdle": "Слухайце свой апошні адказ",
     "deviceOnboardingVoiceReplyPreviewPlaying": "Прайграванне вашага апошняга адказу...",
     "deviceOnboardingVoiceReplyPreviewThroughDevice": "Праз {device}",
@@ -10893,9 +10893,9 @@
     "deviceOnboardingVoiceReplyOffDescription": "Адказы застаюцца на экране. Нічога не гавораць.",
     "deviceOnboardingVoiceReplyHeadphonesDescription": "Прыватны. Размаўляе толькі праз AirPods, Bluetooth або праз правадныя навушнікі.",
     "deviceOnboardingVoiceReplyAlwaysDescription": "Выкарыстоўвае дынамік тэлефона, калі навушнікі не падключаны.",
-    "deviceOnboardingVoiceReplyStatusOff": "Omi будзе маўчаць. Адказы па-ранейшаму з'яўляюцца ў праграме.",
-    "deviceOnboardingVoiceReplyStatusHeadphonesConnected": "{device} падлучаны. Тут будзе гаварыць Omi.",
-    "deviceOnboardingVoiceReplyStatusHeadphonesDisconnected": "Навушнікі не падключаны. Omi маўчыць, пакуль вы не падключыце некаторыя.",
+    "deviceOnboardingVoiceReplyStatusOff": "小蜗 будзе маўчаць. Адказы па-ранейшаму з'яўляюцца ў праграме.",
+    "deviceOnboardingVoiceReplyStatusHeadphonesConnected": "{device} падлучаны. Тут будзе гаварыць 小蜗.",
+    "deviceOnboardingVoiceReplyStatusHeadphonesDisconnected": "Навушнікі не падключаны. 小蜗 маўчыць, пакуль вы не падключыце некаторыя.",
     "deviceOnboardingVoiceReplyStatusAlwaysHeadphones": "Гуляе праз {device}.",
     "deviceOnboardingVoiceReplyStatusAlwaysSpeaker": "Прайграванне ўслых праз дынамік тэлефона.",
     "deviceOnboardingVoiceReplySettingsHint": "Вы можаце змяніць гэта ў любы час у {settings} › {voiceResponse}",
@@ -10922,7 +10922,7 @@
     "appearanceDark": "Цёмны",
     "chatDiscardRecording": "Адхіліць",
     "voiceQuestionNoSpeech": "Не ўдалося распазнаць — паспрабуйце яшчэ раз",
-    "siriIndexSetting": "Use Omi with Siri & Apple Intelligence",
+    "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
     "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
     "sendToSupport": "Send to support",
     "deviceDiagnosticsUploadDescription": "Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.",
@@ -10970,15 +10970,15 @@
     "whatDoYouWantToKnow": "Што вы хочаце даведацца?",
     "askSuggestDecide": "Што я вырашыў сёння?",
     "askSuggestOwe": "Што я яшчэ павінен людзям?",
-    "askSuggestNotice": "Што заўважыў Omi?",
+    "askSuggestNotice": "Што заўважыў 小蜗?",
     "pastChats": "Мінулыя чаты",
     "newChat": "Новы чат",
     "startFresh": "Пачаць нанова",
-    "noPastChats": "Вашы чаты з Omi з'явяцца тут.",
+    "noPastChats": "Вашы чаты з 小蜗 з'явяцца тут.",
     "deleteChatQuestion": "Выдаліць гэты чат?",
     "deleteChatMessage": "Ён знікне з мінулых чатаў назаўсёды.",
     "deleteChat": "Выдаліць чат",
-    "appsAskWith": "Пытайцеся ў Omi з",
+    "appsAskWith": "Пытайцеся ў 小蜗 з",
     "conversationsTodayCount": "{count, plural, =0{Сёння размоў няма.} =1{1 размова сёння.} other{{count} размоў сёння.}}",
     "meetingScreenshotsTitle": "Што было на экране",
     "meetingScreenshotFallbackCaption": "Здымак экрана з гэтай сустрэчы",
@@ -11006,9 +11006,9 @@
     "confidenceReasonNeedsVoice": "голасавага ўзору пакуль няма",
     "confidenceReasonNotHeard": "пакуль не чуваць",
     "confidenceSheetTitle": "Упэўненасць",
-    "confidenceSummaryConfirmed": "Omi распазнае голас {name}, і вы гэта пацвердзілі.",
-    "confidenceSummaryLikely": "Omi звычайна распазнае голас {name}, але вы пацвердзілі гэта толькі некалькі разоў.",
-    "confidenceSummaryUnverified": "Вы яшчэ не пазначылі і не пацвердзілі {name}, таму Omi не ўпэўнены, што ведае яго голас.",
+    "confidenceSummaryConfirmed": "小蜗 распазнае голас {name}, і вы гэта пацвердзілі.",
+    "confidenceSummaryLikely": "小蜗 звычайна распазнае голас {name}, але вы пацвердзілі гэта толькі некалькі разоў.",
+    "confidenceSummaryUnverified": "Вы яшчэ не пазначылі і не пацвердзілі {name}, таму 小蜗 не ўпэўнены, што ведае яго голас.",
     "confidenceEvidenceHeader": "Доказы",
     "evidenceManualLabels": "{count, plural, =1{Вы назвалі ў 1 размове} other{Вы назвалі ў размовах: {count}}}",
     "evidenceCardConfirms": "{count, plural, =1{«Так» у 1 падказцы} other{«Так» у падказках: {count}}}",
@@ -11027,7 +11027,7 @@
     "effectCountsAgainst": "Шкодзіць",
     "effectNeeded": "Патрэбна для «Пацверджана»",
     "confidenceToReachConfirmed": "Як дасягнуць «Пацверджана»",
-    "confidenceNextVoice": "Omi патрэбны яшчэ ўзор голасу {name}. Назавіце чалавека пры ўключаным «Запамінаць галасы».",
+    "confidenceNextVoice": "小蜗 патрэбны яшчэ ўзор голасу {name}. Назавіце чалавека пры ўключаным «Запамінаць галасы».",
     "confidenceIsConfirmed": "{name}: Пацверджана. Нічога больш рабіць не трэба.",
     "confidenceFootnote": "Вашыя пазнакі і пацвярджэнні маюць найбольшую вагу. Аўтаматычныя пазнакі маюць мала значэння, пакуль вы іх не пацвердзіце.",
     "personWhyConfidence": "Чаму?",
@@ -11038,25 +11038,25 @@
     "personUnpinnedToast": "Замацаванне знята: {name}",
     "whyConfidenceMenu": "Чаму {level}?",
     "deletePersonNamedTitle": "Выдаліць {name}?",
-    "deletePinnedPersonMessage": "Замацавана: {name}. Узоры голасу будуць выдалены, Omi перастане распазнаваць гэтага чалавека, а ў ранейшых расшыфроўках ён будзе безымянным спікерам. Гэта нельга адрабіць.",
+    "deletePinnedPersonMessage": "Замацавана: {name}. Узоры голасу будуць выдалены, 小蜗 перастане распазнаваць гэтага чалавека, а ў ранейшых расшыфроўках ён будзе безымянным спікерам. Гэта нельга адрабіць.",
     "deleteNamedPerson": "Выдаліць {name}",
-    "cleanUpUnsureCount": "{count, plural, =1{1 чалавек, у якім Omi не ўпэўнены} other{Людзей, у якіх Omi не ўпэўнены: {count}}}",
+    "cleanUpUnsureCount": "{count, plural, =1{1 чалавек, у якім 小蜗 не ўпэўнены} other{Людзей, у якіх 小蜗 не ўпэўнены: {count}}}",
     "cleanUpBannerBody": "Часцей за ўсё гэта няправільна пачутыя імёны. Праглядзіце іх і выдаліце несапраўдныя.",
     "reviewAction": "Праглядзець",
     "cleanUpTitle": "Ачыстка",
-    "cleanUpLead": "{count, plural, =1{Omi не ўпэўнены ў гэтым чалавеку. Здыміце адзнаку, каб пакінуць.} other{Omi не ўпэўнены ў гэтых людзях: {count}. Большасць — імёны, памылкова пачутыя ў расшыфроўках. Здыміце адзнаку з тых, каго хочаце пакінуць.}}",
+    "cleanUpLead": "{count, plural, =1{小蜗 не ўпэўнены ў гэтым чалавеку. Здыміце адзнаку, каб пакінуць.} other{小蜗 не ўпэўнены ў гэтых людзях: {count}. Большасць — імёны, памылкова пачутыя ў расшыфроўках. Здыміце адзнаку з тых, каго хочаце пакінуць.}}",
     "cleanUpPinnedNote": "Замацаваныя людзі ніколі не трапляюць у ачыстку.",
     "deletePeopleCountAction": "{count, plural, =1{Выдаліць 1 чалавека} other{Выдаліць людзей: {count}}}",
     "peopleDeletedToast": "{count, plural, =1{Выдалены 1 чалавек} other{Выдалена людзей: {count}}}",
     "cleanUpNothingTitle": "Няма чаго ачышчаць",
-    "cleanUpNothingMessage": "Цяпер Omi ва ўсіх упэўнены.",
+    "cleanUpNothingMessage": "Цяпер 小蜗 ва ўсіх упэўнены.",
     "selectAllSkipsPinned": "«Выбраць усё» прапускае замацаваных людзей. Выдаляйце іх па адным на іх старонках.",
     "pinnedNotSelectable": "Замацаваны, выбраць нельга",
     "ignoredVoicesTitle": "Ігнараваныя галасы",
     "ignoredVoicesSubtitle": "Тэлевізар, падкасты і іншыя галасы, пазначаныя «Не чалавек»",
     "ignoredVoicesEmpty": "Няма ігнараваных галасоў",
     "restoreAction": "Аднавіць",
-    "voiceRestoredToast": "Omi можа зноў спытаць пра гэты голас",
+    "voiceRestoredToast": "小蜗 можа зноў спытаць пра гэты голас",
     "speakerTagPromptSomeoneElse": "Хтосьці іншы…",
     "speakerTagPromptNotAPerson": "Не чалавек",
     "speakerTagPromptNotSureAction": "Не ведаю",
@@ -11067,11 +11067,11 @@
     "voiceMatchPossible": "Магчымае супадзенне",
     "voiceMatchWeak": "Слабое супадзенне",
     "voiceMatchMeterLabel": "Супадзенне голасу: {level}",
-    "speakerTagPromptHintIdentify": "Ваш адказ дапаможа Omi распазнаваць гэты голас наступным разам.",
+    "speakerTagPromptHintIdentify": "Ваш адказ дапаможа 小蜗 распазнаваць гэты голас наступным разам.",
     "speakerTagPromptHintOwner": "Ваш адказ пазначае толькі праслуханы ўрывак.",
     "speakerTagPromptSavedAs": "Захавана як {name}",
     "speakerTagPromptSavedAsYou": "Захавана як вы",
-    "speakerTagPromptIgnoredNote": "Omi больш не будзе пытацца пра гэты голас",
+    "speakerTagPromptIgnoredNote": "小蜗 больш не будзе пытацца пра гэты голас",
     "speakerTagPromptLabeledToast": "Пазначана як {name}",
     "speakerTagPromptLabeledYouToast": "Пазначана як вы",
     "speakerTagPromptNotAPersonToast": "Пазначана як не чалавек",
@@ -11085,24 +11085,24 @@
     "collapseAction": "Згарнуць",
     "speakerTagPromptNotMeAction": "Не я",
     "confidenceNextLabels": "{count, plural, =1{Пазначце яго яшчэ ў 1 размове.} other{Пазначце яго яшчэ ў {count} размовах.}}",
-    "siriShortcutsSetupHint": "Уключыце Omi ў Камандах → Siri. Скажыце «{askPhrase}» або «{questionPhrase}», а затым задайце сваё пытанне.",
+    "siriShortcutsSetupHint": "Уключыце 小蜗 ў Камандах → Siri. Скажыце «{askPhrase}» або «{questionPhrase}», а затым задайце сваё пытанне.",
     "siriShortcutsSearchHint": " Также можно сказать «{searchPhrase} for what I did today».",
     "updateAvailableTitle": "Даступнае абнаўленне",
-    "updateAvailableMessage": "Новая версія Omi гатовая: з выпраўленнямі і паляпшэннямі.",
+    "updateAvailableMessage": "Новая версія 小蜗 гатовая: з выпраўленнямі і паляпшэннямі.",
     "updateRequiredTitle": "Патрабуецца абнаўленне",
-    "updateRequiredMessage": "Гэтая версія Omi больш не падтрымліваецца. Абнавіце, каб працягваць запіс і сінхранізацыю.",
-    "exportingAllData": "Экспарт вашых даных… Не закрывайце Omi; вялікія ўліковыя запісы могуць патрабаваць некалькі хвілін.",
+    "updateRequiredMessage": "Гэтая версія 小蜗 больш не падтрымліваецца. Абнавіце, каб працягваць запіс і сінхранізацыю.",
+    "exportingAllData": "Экспарт вашых даных… Не закрывайце 小蜗; вялікія ўліковыя запісы могуць патрабаваць некалькі хвілін.",
     "transcriptSpeakerCount": "{count, plural, =1{1 удзельнік} other{Удзельнікаў: {count}}}",
     "autoRemoveSyncedCopiesTitle": "Аўтаматычна выдаляць сінхранізаваныя копіі",
     "autoRemoveSyncedCopiesDays": "Сінхранізаваныя копіі выдаляюцца праз {days} дзён",
     "autoRemoveSyncedCopiesDescription": "Выдаляе лакальныя копіі праз {days} дзён пасля сінхранізацыі. Воблачныя копіі захоўваюцца.",
     "speakerLabelLinesLabeled": "{count, plural, =1{Пазначаны 1 радок} other{Пазначана радкоў: {count}}}",
     "speakerLabelVoiceStatus": "{state, select, learned{Голас запомнены} pending{Вывучэнне голасу…} disabled{Захаванне голасу выключана} other{Голас яшчэ не вывучаны}}",
-    "speakerLabelVoiceDetail": "{state, select, learned{Omi пазнае {name} наступным разам.} pending{Гэта зойме некалькі секунд.} disabled{Уключыце захаванне галасоў у Наладах, каб Omi мог пазнаваць {name}.} other{Omi патрэбна больш выразнай мовы ад {name}, і ён будзе працягваць спробы.}}",
+    "speakerLabelVoiceDetail": "{state, select, learned{小蜗 пазнае {name} наступным разам.} pending{Гэта зойме некалькі секунд.} disabled{Уключыце захаванне галасоў у Наладах, каб 小蜗 мог пазнаваць {name}.} other{小蜗 патрэбна больш выразнай мовы ад {name}, і ён будзе працягваць спробы.}}",
     "speakerLabelEarlierMatches": "{count, plural, =1{Ёсць у 1 ранейшай размове} other{Ёсць у ранейшых размовах: {count}}}",
-    "speakerLabelText": "{part, select, likely{Магчыма} soundsLike{Падобна на {name}} notPerson{Не {name}} alsoTitle{Гэта таксама {name}?} alsoBody{Omi знайшоў такі ж голас у ранейшых размовах.} confirmed{Вы пацвердзілі гэту пазнаку} other{Праглядзець}}",
+    "speakerLabelText": "{part, select, likely{Магчыма} soundsLike{Падобна на {name}} notPerson{Не {name}} alsoTitle{Гэта таксама {name}?} alsoBody{小蜗 знайшоў такі ж голас у ранейшых размовах.} confirmed{Вы пацвердзілі гэту пазнаку} other{Праглядзець}}",
     "speakerLabelTalkTime": "{duration} гэтага голасу",
-    "findDeviceNoneTitle": "Omi не знойдзены",
+    "findDeviceNoneTitle": "小蜗 не знойдзены",
     "findDeviceNoneMessage": "Уключыце яго і трымайце побач з тэлефонам.",
     "startupFailedDetails": "Падрабязнасці",
     "couldNotLoadApiKeys": "Не ўдалося загрузіць ключы API.",
@@ -11130,7 +11130,7 @@
     "voiceSharedAcrossDevices": "Выбраны вамі голас выкарыстоўваецца на мабільнай прыладзе і на камп'ютары.",
     "readChatRepliesAloud": "Чытаць адказы ў чаце ўголас",
     "readChatRepliesAloudDescription": "Агучвае толькі тады, калі гэта дазваляе «Галасавы адказ».",
-    "voicePreviewSample": "Прывітанне, я Omi. Гэта мой голас.",
+    "voicePreviewSample": "Прывітанне, я 小蜗. Гэта мой голас.",
     "peopleStatsIncomplete": "Колькасць можа быць няпоўнай.",
     "previousDay": "Папярэдні дзень",
     "nextDay": "Наступны дзень",
@@ -11145,7 +11145,7 @@
     "unnamedSpeakerLabel": "Дыктар",
     "unresolvedSpeakersNotice": "Пазнакі спікераў могуць не супадаць у розных запісах гэтай размовы.",
     "unresolvedSpeakersTitle": "Пра пазнакі спікераў",
-    "unresolvedSpeakersMessage": "Omi не змогла адрозніць іншыя галасы паміж запісамі. Націсніце пазнаку спікера, каб назваць таго, хто гаворыць.",
+    "unresolvedSpeakersMessage": "小蜗 не змогла адрозніць іншыя галасы паміж запісамі. Націсніце пазнаку спікера, каб назваць таго, хто гаворыць.",
     "nameSpeakerTitle": "Назваць дыктара",
     "playbackPreparingAudio": "Падрыхтоўка аўдыё…",
     "playbackBackToCurrent": "Назад да бягучага",
@@ -11157,14 +11157,14 @@
     "syncCardDownloadPercentSpeed": "{percent}% · {speed} KB/s",
     "showOnLockScreen": "Паказваць на экране блакіроўкі",
     "accountDeletionInProgressSignInAgain": "Гэты ўліковы запіс выдаляецца. Увайдзіце з іншым уліковым запісам або пачакайце некалькі хвілін і паспрабуйце зноў.",
-    "onboardingSetupTitle": "Налада вашага Omi",
-    "onboardingSetupSubtitle": "Дайце Omi хвілінку, каб наладзіцца пад вас",
+    "onboardingSetupTitle": "Налада вашага 小蜗",
+    "onboardingSetupSubtitle": "Дайце 小蜗 хвілінку, каб наладзіцца пад вас",
     "onboardingSetupStepWorkspace": "Падрыхтоўка вашай працоўнай прасторы",
     "onboardingSetupStepLanguage": "Налада транскрыпцыі пад вашу мову",
     "onboardingSetupStepMemory": "Налада вашай памяці",
     "onboardingSetupStepDevices": "Падключэнне вашых прылад",
     "onboardingSetupStepPersonalize": "Персаналізацыя вашага вопыту",
-    "onboardingRatingPromptTitle": "Вам падабаецца Omi?",
+    "onboardingRatingPromptTitle": "Вам падабаецца 小蜗?",
     "onboardingRatingPromptYes": "Так",
     "onboardingRatingPromptNo": "Не",
     "partialRecording": "Частковы запіс",
@@ -11207,17 +11207,17 @@
     "reviewSpellingCustom": "Увесці ўручную",
     "reviewLoadFailed": "Не ўдалося загрузіць вашы пытанні.",
     "reviewCaughtUpTitle": "Няма пытанняў",
-    "reviewCaughtUpBody": "Omi пакажа пытанне тут, толькі калі спатрэбіцца ваша дапамога.",
+    "reviewCaughtUpBody": "小蜗 пакажа пытанне тут, толькі калі спатрэбіцца ваша дапамога.",
     "reviewRecentChanges": "Нядаўнія змены",
     "reviewChangeAfter": "Пасля",
     "reviewChangeBefore": "Да",
     "reviewChangeRemoved": "Выдалена з актыўнага спісу",
-    "reviewChangesIntro": "Што Omi змяніў сам за апошнія 30 дзён. Скасуйце ўсё, што выглядае няправільна.",
-    "reviewChangeUndone": "Скасавана. Omi не будзе паўтараць гэта сам.",
+    "reviewChangesIntro": "Што 小蜗 змяніў сам за апошнія 30 дзён. Скасуйце ўсё, што выглядае няправільна.",
+    "reviewChangeUndone": "Скасавана. 小蜗 не будзе паўтараць гэта сам.",
     "reviewChangeFailed": "Не ўдалося абнавіць гэту змену. Паспрабуйце яшчэ раз.",
     "reviewChangesLoadFailed": "Не ўдалося загрузіць нядаўнія змены.",
     "reviewNoChangesTitle": "Змен пакуль няма",
-    "reviewNoChangesBody": "Калі Omi наведзе парадак у нататках, змены з’явяцца тут.",
+    "reviewNoChangesBody": "Калі 小蜗 наведзе парадак у нататках, змены з’явяцца тут.",
     "reviewChangesSectionTerms": "Імёны і тэрміны",
     "reviewChangesSectionTitles": "Назвы і зводкі",
     "reviewChangesSectionOther": "Іншыя змены",
@@ -11225,11 +11225,11 @@
     "reviewChangeViewConversation": "Адкрыць размову",
     "reviewChangesUndoPartial": "Не ўдалося адрабіць {failed} з {total}. Паспрабуйце яшчэ раз.",
     "reviewShowMore": "Паказаць больш",
-    "entityKeptCurrent": "Актуальнасць падтрымлівае Omi",
+    "entityKeptCurrent": "Актуальнасць падтрымлівае 小蜗",
     "entityNotRight": "Не так?",
     "entityCorrectionTitle": "Што няправільна?",
-    "entityCorrectionHint": "Скажыце Omi, што выправіць",
-    "entityCorrectionSaved": "Дзякуй. Omi гэта выправіць.",
+    "entityCorrectionHint": "Скажыце 小蜗, што выправіць",
+    "entityCorrectionSaved": "Дзякуй. 小蜗 гэта выправіць.",
     "entityCorrectionFailed": "Не ўдалося адправіць выпраўленне. Паспрабуйце яшчэ раз.",
     "entityLoadFailed": "Не ўдалося загрузіць гэту старонку.",
     "entityProject": "Праект",
@@ -11239,7 +11239,7 @@
     "entityOpenThreads": "Адкрытыя пытанні",
     "entityWaitingOn": "Чакаем адказу ад: {name}",
     "entityDue": "Тэрмін: {date}",
-    "entityWhatOmiKnows": "Што ведае Omi",
+    "entityWhatOmiKnows": "Што ведае 小蜗",
     "entityRecentConversations": "Нядаўнія размовы",
     "tasksNoProject": "Без праекта",
     "tasksGroupByProject": "Групаваць па праектах",
@@ -11272,7 +11272,7 @@
     "chatAppsProblemFailed": "Нешта пайшло не так. Паспрабуй яшчэ раз.",
     "chatAppsIsConnected": "{app} падключаны",
     "chatAppsRefreshFailed": "Не атрымалася абнавіць. Паказваем апошнія даныя.",
-    "chatAppsReadOnlyBanner": "Толькі для чытання. Адказвай Omi у {app}.",
+    "chatAppsReadOnlyBanner": "Толькі для чытання. Адказвай 小蜗 у {app}.",
     "chatAppsWaitlistConfirmed": "Дзякуй. WhatsApp пакажацца тут, калі будзе гатовы.",
     "chatAppsUseTelegramForNow": "Выкарыстоўваць Telegram пакуль",
     "chatAppsCouldNotOpen": "Не атрымалася адкрыць {app}. Пераканайся, што праграма ўсталявана, і паспрабуй яшчэ раз.",
@@ -11281,18 +11281,18 @@
     "chatAppsOnTheList": "У спісе",
     "chatAppsNoChatsTitle": "Чатаў пакуль няма",
     "chatAppsInChannel": "У {app}",
-    "chatAppsConnectTelegramMessage": "Omi адкрые Telegram з прыватнай спасылкай, якая толькі для цябе.",
+    "chatAppsConnectTelegramMessage": "小蜗 адкрые Telegram з прыватнай спасылкай, якая толькі для цябе.",
     "chatAppsOpenMessages": "Адкрыць Паведамленні",
     "chatAppsDisconnectTitle": "Адключыць {app}?",
     "chatAppsPrivateMemoriesSubtitle": "Здароўе, грошы і ўсё, што ты пазначыў прыватным, не трапляе ў чат-праграмы.",
-    "chatAppsConnectIMessageMessage": "Адпраў Omi адно паведамленне з нумара, які хочаш выкарыстоўваць. Код у ім прывяжа гэты нумар да твайго акаўнта.",
-    "chatAppsWhatsAppMessage": "Мы працуем над тым, каб Omi з'явіўся ў WhatsApp. Ён пакажацца тут, калі будзе гатовы.",
-    "chatAppsNoChatsMessage": "Чаты з Omi у {app} з'явяцца тут.",
+    "chatAppsConnectIMessageMessage": "Адпраў 小蜗 адно паведамленне з нумара, які хочаш выкарыстоўваць. Код у ім прывяжа гэты нумар да твайго акаўнта.",
+    "chatAppsWhatsAppMessage": "Мы працуем над тым, каб 小蜗 з'явіўся ў WhatsApp. Ён пакажацца тут, калі будзе гатовы.",
+    "chatAppsNoChatsMessage": "Чаты з 小蜗 у {app} з'явяцца тут.",
     "chatAppsViewChats": "Паказаць чаты",
-    "chatAppsDisconnectMessage": "Omi перастане адказваць у {app} і выдаліць гісторыю чата, якую захоўвае для яго. Паведамленні, якія ўжо ёсць у {app}, там і застануцца.",
+    "chatAppsDisconnectMessage": "小蜗 перастане адказваць у {app} і выдаліць гісторыю чата, якую захоўвае для яго. Паведамленні, якія ўжо ёсць у {app}, там і застануцца.",
     "chatAppsReadOnlyFooter": "Тут гэтыя чаты толькі для чытання. Адказвай у {app}.",
-    "chatAppsAddToContacts": "Дадаць Omi ў Кантакты",
-    "chatAppsProPerkContext": "Omi памятае кантэкст ва ўсіх праграмах",
+    "chatAppsAddToContacts": "Дадаць 小蜗 ў Кантакты",
+    "chatAppsProPerkContext": "小蜗 памятае кантэкст ва ўсіх праграмах",
     "chatAppsWhatsAppMeantime": "Telegram і iMessage працуюць ужо сёння, з тымі ж памяцямі і задачамі.",
     "chatAppsComingLater": "Пазней",
     "chatAppsProblemRateLimited": "Занадта шмат спроб. Пачакай хвіліну і паспрабуй яшчэ раз.",
@@ -11300,14 +11300,14 @@
     "chatAppsOpenApp": "Адкрыць {app}",
     "chatAppsTelegramSubtitle": "Наладжваецца за два націсканні",
     "chatAppsLoadFailedTitle": "Не атрымалася загрузіць чат-праграмы",
-    "chatAppsInsights": "Ідэі ад Omi",
+    "chatAppsInsights": "Ідэі ад 小蜗",
     "chatAppsShowInAppOff": "Выключана: ты бачыш іх толькі ў {app}.",
-    "chatAppsProPerkText": "Пішы Omi з Telegram і iMessage",
-    "chatAppsVoiceNotesSubtitle": "Адпраў галасавое паведамленне, і Omi адкажа на яго.",
+    "chatAppsProPerkText": "Пішы 小蜗 з Telegram і iMessage",
+    "chatAppsVoiceNotesSubtitle": "Адпраў галасавое паведамленне, і 小蜗 адкажа на яго.",
     "chatAppsPartOfPro": "Чат-праграмы ўваходзяць у Omi Pro",
     "chatAppsMessagesApp": "Паведамленні",
     "chatAppsTelegramOtherDevice": "Telegram на іншай прыладзе?",
-    "chatAppsHeroMessage": "Пытайся пра свой дзень, захоўвай памяці і кіруй задачамі з Telegram або iMessage. Твае чаты застаюцца ў праграме, якой ты карыстаешся, а Omi памятае, пра што вы размаўлялі, усюды.",
+    "chatAppsHeroMessage": "Пытайся пра свой дзень, захоўвай памяці і кіруй задачамі з Telegram або iMessage. Твае чаты застаюцца ў праграме, якой ты карыстаешся, а 小蜗 памятае, пра што вы размаўлялі, усюды.",
     "chatAppsTryRemind": "Нагадай патэлефанаваць маме ў нядзелю",
     "chatAppsChannelsTitle": "Чат-праграмы",
     "chatAppsDoesAnswer": "Адказвае на пытанні пра твае размовы і памяці",
@@ -11316,49 +11316,49 @@
     "chatAppsLink": "Спасылка",
     "chatAppsNeverMessagesOthers": "Ніколі не піша іншым людзям ад твайго імя",
     "chatAppsNotConnectedTitle": "Не падключана",
-    "chatAppsTelegramPrivacyNote": "Твае чаты з Omi таксама захоўвае Telegram. Omi адказвае толькі табе, ніколі іншым людзям, і ты можаш адключыць яго ў любы момант.",
+    "chatAppsTelegramPrivacyNote": "Твае чаты з 小蜗 таксама захоўвае Telegram. 小蜗 адказвае толькі табе, ніколі іншым людзям, і ты можаш адключыць яго ў любы момант.",
     "chatAppsProblemOffline": "Няма злучэння. Праверь інтэрнэт і паспрабуй яшчэ раз.",
-    "chatAppsIMessageSubtitle": "Пішы Omi са свайго нумара тэлефона",
+    "chatAppsIMessageSubtitle": "Пішы 小蜗 са свайго нумара тэлефона",
     "chatAppsPrivateMemories": "Трымаць прыватныя памяці ў праграме",
     "chatAppsConnectTelegramTitle": "Падключыць Telegram",
-    "chatAppsInsightsSubtitle": "Дазволь Omi дасылаць табе тут рэзюмэ або ідэю.",
+    "chatAppsInsightsSubtitle": "Дазволь 小蜗 дасылаць табе тут рэзюмэ або ідэю.",
     "chatAppsTelegramWaiting": "Чакаем, пакуль ты націснеш «Пачаць» у Telegram…",
-    "chatAppsEntrySubtitle": "Размаўляй з Omi у праграмах, якімі карыстаешся штодня.",
+    "chatAppsEntrySubtitle": "Размаўляй з 小蜗 у праграмах, якімі карыстаешся штодня.",
     "chatAppsConnectedAs": "Падключана: {handle}",
     "chatAppsProPerkSave": "Захоўвай памяці і кіруй задачамі проста з чата",
-    "chatAppsConnectIMessageTitle": "Напішы Omi, каб падключыць",
-    "chatAppsWaitingMessage": "Адпраў паведамленне ў Паведамленнях. Гэты экран абновіцца, як толькі Omi яго атрымае.",
-    "chatAppsShowInApp": "Паказваць гэтыя чаты ў праграме Omi",
+    "chatAppsConnectIMessageTitle": "Напішы 小蜗, каб падключыць",
+    "chatAppsWaitingMessage": "Адпраў паведамленне ў Паведамленнях. Гэты экран абновіцца, як толькі 小蜗 яго атрымае.",
+    "chatAppsShowInApp": "Паказваць гэтыя чаты ў праграме 小蜗",
     "chatAppsCodeExpiredMessage": "Атрымай новы код і адпраў яго з Паведамленняў.",
     "chatAppsNoMessages": "Няма паведамленняў",
-    "chatAppsHeroTitle": "Чат з Omi там, дзе ты ўжо перапісваешся",
+    "chatAppsHeroTitle": "Чат з 小蜗 там, дзе ты ўжо перапісваешся",
     "chatAppsEntryRowSubtitle": "Telegram, iMessage і не толькі",
     "chatAppsCodeExpiresIn": "Код дзейнічае яшчэ {time}",
     "chatAppsNotConnectedMessage": "Гэта чат-праграма была адключана.",
-    "chatAppsRepliesOnlyNote": "Omi адказвае толькі табе. Ён ніколі не піша першым.",
-    "chatAppsDisconnectFooter": "Пры адключэнні выдаляецца гісторыя, якую Omi захоўвае для {app}.",
-    "chatAppsReplyThereAnytime": "Пішы Omi у {app} у любы час.",
+    "chatAppsRepliesOnlyNote": "小蜗 адказвае толькі табе. Ён ніколі не піша першым.",
+    "chatAppsDisconnectFooter": "Пры адключэнні выдаляецца гісторыя, якую 小蜗 захоўвае для {app}.",
+    "chatAppsReplyThereAnytime": "Пішы 小蜗 у {app} у любы час.",
     "chatAppsTryAsking": "Паспрабуй спытаць",
     "chatAppsTelegramStepReturn": "Вярніся сюды. Мы пацвердзім, што ўсё атрымалася.",
     "chatAppsDoesFiles": "Адпраўляе і атрымлівае файлы, фота і галасавыя паведамленні",
     "chatAppsTryWeek": "Падсумуй мой тыдзень у трох радках",
-    "chatAppsChannelFooter": "Твае чаты ў {app} застаюцца ў {app}. Omi ўсё роўна ведае, пра што вы размаўлялі ў праграме і ў іншых чат-праграмах.",
+    "chatAppsChannelFooter": "Твае чаты ў {app} застаюцца ў {app}. 小蜗 ўсё роўна ведае, пра што вы размаўлялі ў праграме і ў іншых чат-праграмах.",
     "chatAppsWhatsAppTitle": "WhatsApp хутка будзе",
     "chatAppsCodeExpiredTitle": "Тэрмін дзеяння кода скончыўся",
     "chatAppsProblemUnavailable": "Чат-праграмы пакуль недаступныя для твайго акаўнта.",
-    "chatAppsWhatOmiDoes": "Што Omi робіць у чат-праграмах",
+    "chatAppsWhatOmiDoes": "Што 小蜗 робіць у чат-праграмах",
     "chatAppsVoiceNotes": "Галасавыя паведамленні",
     "chatAppsNotAvailableYet": "Пакуль недаступна",
     "chatAppsOpenMessagesAgain": "Адкрыць Паведамленні яшчэ раз",
     "chatAppsConnectedOn": "Падключана {date}",
     "chatAppsWaitingTitle": "Чакаем тваё паведамленне",
-    "chatAppsEntryTitle": "Чат з Omi",
+    "chatAppsEntryTitle": "Чат з 小蜗",
     "chatAppsTelegramStepOpen": "Націсні «Адкрыць Telegram» ніжэй",
-    "chatAppsShowInAppOn": "Уключана: яны паказваюцца ў праграме Omi як чаты толькі для чытання.",
+    "chatAppsShowInAppOn": "Уключана: яны паказваюцца ў праграме 小蜗 як чаты толькі для чытання.",
     "chatAppsDisconnectChannel": "Адключыць {app}",
-    "chatAppsTelegramStepStart": "Націсні «Пачаць» у чаце з Omi",
+    "chatAppsTelegramStepStart": "Націсні «Пачаць» у чаце з 小蜗",
     "chatAppsLocked": "Патрабуецца Omi Pro",
-    "chatAppsIMessageBody": "Прывітанне, Omi, код прывязкі {code}",
+    "chatAppsIMessageBody": "Прывітанне, 小蜗, код прывязкі {code}",
     "chatAppsChatIn": "Чат у {app}",
     "chatAppsContactsApp": "Кантакты",
     "chatAppsCodeNote": "Код дзейнічае адзін раз і заканчваецца праз 10 хвілін.",
@@ -11369,7 +11369,7 @@
     "chatAppsPrefilled": "Запоўнена",
     "chatAppsTextThisTo": "Не адкрылася? Адпраў гэта на {address}",
     "chatAppsLinkExpired": "Тэрмін дзеяння спасылкі скончыўся. Націсні «Адкрыць Telegram», каб атрымаць новую.",
-    "chatAppsIMessageTo": "Каму: Omi · {address}",
+    "chatAppsIMessageTo": "Каму: 小蜗 · {address}",
     "chatAppsOmiPro": "OMI PRO",
     "reviewProposalCloseTask": "Пазначыць «{task}» як выкананае?",
     "reviewProposalRetireTask": "Выдаліць задачу «{task}»?",
@@ -11395,15 +11395,15 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an Omi",
+    "firstCaptureOmi": "I Have an 小蜗",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "Падключыце свой Omi",
-    "firstCaptureConnectDescription": "Спалучыце свой Omi, і ён будзе запісваць размовы без рук увесь дзень.",
-    "firstCaptureConnect": "Падключыць мой Omi",
-    "firstCaptureNoDevice": "У мяне яшчэ няма Omi",
+    "firstCaptureConnectTitle": "Падключыце свой 小蜗",
+    "firstCaptureConnectDescription": "Спалучыце свой 小蜗, і ён будзе запісваць размовы без рук увесь дзень.",
+    "firstCaptureConnect": "Падключыць мой 小蜗",
+    "firstCaptureNoDevice": "У мяне яшчэ няма 小蜗",
     "firstCaptureSkip": "Skip for Now",
-    "firstCapturePrompt": "Tell Omi what you're working on today, or what's on your mind. Talk for about 30 seconds.",
+    "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
     "firstCaptureReady": "You can finish now, or keep talking.",
     "firstCaptureStart": "Start Recording",
@@ -11413,27 +11413,27 @@
     "firstCaptureResult": "Your first conversation",
     "firstCaptureEmpty": "I didn't catch enough speech, try again with a few sentences",
     "watchCaptureTitle": "Record from your Apple Watch",
-    "watchCaptureOpen": "Open Omi on your Apple Watch.",
+    "watchCaptureOpen": "Open 小蜗 on your Apple Watch.",
     "watchCaptureRecord": "Tap Record. Allow microphone access if asked.",
-    "watchCaptureSync": "Your recording syncs to Omi on this phone.",
+    "watchCaptureSync": "Your recording syncs to 小蜗 on this phone.",
     "pairingBluetoothOff": "Turn on Bluetooth on your phone, then try again.",
-    "pairingBluetoothPermission": "Allow Bluetooth access for Omi in Settings, then try again.",
-    "pairingNearbyPermission": "Allow Nearby devices access for Omi in Settings, then try again.",
-    "pairingLocationPermission": "Allow location access for Omi in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your Omi. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget Omi in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
+    "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
+    "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
+    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
-    "firstCaptureWatchInstructions": "Open Omi on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to Omi on this phone.",
-    "firstCaptureWatchInstall": "In the Watch app on your iPhone, install Omi on your Apple Watch. Then open Omi on your watch and tap Record.",
-    "firstCaptureWatchPair": "Pair your Apple Watch with this iPhone using the Watch app, then install and open Omi on your watch.",
+    "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
+    "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
+    "firstCaptureWatchPair": "Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.",
     "firstCaptureUnavailable": "Recording could not start. Check microphone access and your connection, then try again.",
     "firstCaptureDelayed": "Your recording is taking longer to process. You can check your conversations on Home or try again.",
     "firstCaptureEmptyTitle": "Let's try that again",
     "firstCaptureShortTitle": "Finish This Recording?",
-    "firstCaptureShortWarning": "A few more sentences help Omi understand you. About 30 seconds is ideal.",
+    "firstCaptureShortWarning": "A few more sentences help 小蜗 understand you. About 30 seconds is ideal.",
     "firstCaptureCancelTitle": "Leave This Recording?",
-    "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give Omi a few more sentences.",
-    "firstCaptureSiriTip": "Tip: Enable Omi in Shortcuts → Siri.",
+    "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
+    "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
     "paywallOutlineHeadline": "Больш не прапусціце ніводнага слова.",
     "billingRecurringPrice": "{price}{interval, select, year{/год} other{/месяц}}",
     "billingTrialPrice": "{days} дзён бясплатна, потым {price}{interval, select, year{/год} other{/месяц}}",
@@ -11461,7 +11461,7 @@
     "paywallTrialEndsBody": "Пробны перыяд заканчваецца. З вас будзе спагнана плата, калі вы не адменіце падпіску.",
     "paywallTrialFeatureModels": "Найноўшыя мадэлі штучнага інтэлекту",
     "paywallTrialProofLabel": "Што кажуць людзі",
-    "paywallTrialFeatureAsk": "Неабмежаваны Ask Omi",
+    "paywallTrialFeatureAsk": "Неабмежаваны Ask 小蜗",
     "paywallTrialBilledMonthly": "Аплата штомесяц",
     "paywallTrialBilledYearly": "Аплата штогод",
     "paywallTrialCta": "Пачаць за {price}",
@@ -11476,14 +11476,14 @@
     "connectAnAgentSubtitle": "Атрымайце падказку для наладкі Claude, ChatGPT, Codex або любога агента",
     "syncCardSyncingAmount": "Сінхранізацыя {amount} аўдыё",
     "syncCardSyncingTitle": "Сінхранізацыя запісаў",
-    "syncStepDownloadingAmount": "Спампоўка з Omi · {done} з {total}",
+    "syncStepDownloadingAmount": "Спампоўка з 小蜗 · {done} з {total}",
     "syncStepUploadingAmount": "Загрузка на сервер · {done} з {total}",
     "syncCardReadyAmount": "{amount} гатова да сінхранізацыі",
     "syncDetailsTitle": "Дэталі сінхранізацыі",
     "syncDetailsRightNow": "Цяпер",
-    "syncDetailsYourOmi": "Ваш Omi",
+    "syncDetailsYourOmi": "Ваш 小蜗",
     "syncDetailsTransferSpeed": "Хуткасць перадачы",
-    "syncDetailsWaitingOnOmi": "Чакае на Omi",
+    "syncDetailsWaitingOnOmi": "Чакае на 小蜗",
     "syncDetailsWaitingOnPhone": "Чакае на гэтым тэлефоне",
     "syncDetailsTranscribing": "Пераўтварэнне ў тэкст",
     "syncDetailsAudioFiles": "Аўдыяфайлы",
@@ -11499,30 +11499,30 @@
     "onboardingActDemoTask1": "Адправіць прэзентацыю камандзе да пятніцы",
     "onboardingActDemoTask2": "Купіць малако па дарозе дадому",
     "onboardingActDemoTitle": "Абед з Сэм",
-    "onboardingActDictateBody": "Кажыце па-свойму. Астатняе зробіць Omi.",
-    "onboardingActDictateBodyOmi": "Проста гаварыце. Omi слухае.",
+    "onboardingActDictateBody": "Кажыце па-свойму. Астатняе зробіць 小蜗.",
+    "onboardingActDictateBodyOmi": "Проста гаварыце. 小蜗 слухае.",
     "onboardingActDictateExample": "Толькі што паабедаў з Сэм, яна пераязджае ў Лісабон у чэрвені! Нагадай мне адправіць прэзентацыю камандзе да пятніцы і купіць малако па дарозе дадому.",
     "onboardingActDictateHint": "Націсніце галачку, калі скончыце",
-    "onboardingActDictateTitle": "Раскажыце Omi пра свой дзень",
-    "onboardingActIntro": "Паспрабуем Omi.",
+    "onboardingActDictateTitle": "Раскажыце 小蜗 пра свой дзень",
+    "onboardingActIntro": "Паспрабуем 小蜗.",
     "onboardingActJustNow": "Толькі што",
     "onboardingActMicAllow": "Дазволіць мікрафон",
-    "onboardingActMicBody": "Каб Omi чуў вас, калі вы з ім размаўляеце.",
-    "onboardingActMicFallbackBody": "Omi яшчэ не перадае гук. Пакуль скарыстайцеся тэлефонам.",
-    "onboardingActMicTitle": "Omi патрэбны мікрафон",
-    "onboardingActNoAudioOmi": "Не чуваць Omi. Пераканайцеся, што ён уключаны і побач.",
+    "onboardingActMicBody": "Каб 小蜗 чуў вас, калі вы з ім размаўляеце.",
+    "onboardingActMicFallbackBody": "小蜗 яшчэ не перадае гук. Пакуль скарыстайцеся тэлефонам.",
+    "onboardingActMicTitle": "小蜗 патрэбны мікрафон",
+    "onboardingActNoAudioOmi": "Не чуваць 小蜗. Пераканайцеся, што ён уключаны і побач.",
     "onboardingActNoAudioPhone": "Пакуль вас не чуваць. Паспрабуйце гаварыць крыху гучней.",
     "onboardingActNotesLabel": "Ваш дзень коратка",
     "onboardingActPhoneMic": "Мікрафон тэлефона",
-    "onboardingActRateTitle": "Як вам Omi?",
-    "onboardingActRemembers": "Omi памятае, каб вам не трэба было",
+    "onboardingActRateTitle": "Як вам 小蜗?",
+    "onboardingActRemembers": "小蜗 памятае, каб вам не трэба было",
     "onboardingActSavedToTasks": "Захавана ў вашыя справы",
-    "onboardingActTasksLabel": "Omi заўважыў вашы справы",
+    "onboardingActTasksLabel": "小蜗 заўважыў вашы справы",
     "onboardingActWriting": "Падсумоўваем…",
     "onboardingActYourWords": "Вось што вы сказалі",
-    "onboardingConnectOmi": "Падключыце Omi",
-    "onboardingConnectTapToConnect": "Націсніце на Omi, каб падключыць.",
-    "onboardingNoOmiYet": "Яшчэ няма Omi?",
+    "onboardingConnectOmi": "Падключыце 小蜗",
+    "onboardingConnectTapToConnect": "Націсніце на 小蜗, каб падключыць.",
+    "onboardingNoOmiYet": "Яшчэ няма 小蜗?",
     "onboardingOmiNotOrdered": "Яшчэ не замовіў",
     "onboardingOmiOrdered": "Я ўжо замовіў",
     "onboardingPermissionTapToFix": "Націсніце, каб выправіць",
@@ -11542,11 +11542,11 @@
     "attentionRerunNotes": "Стварыць нататкі зноў",
     "attentionSummaryFailed": "Не ўдалося падсумаваць гэту размову",
     "activityAttentionSemantics": "Актыўнасць, патрабуе ўвагі",
-    "connectAgentHeadline": "Выкарыстоўвайце памяць Omi у ChatGPT і сваіх ІІ-агентах",
+    "connectAgentHeadline": "Выкарыстоўвайце памяць 小蜗 у ChatGPT і сваіх ІІ-агентах",
     "connectAgentIntro": "Падключыцеся адзін раз. Потым пытайцеся ў іх пра свае размовы, успаміны і задачы.",
     "connectAgentOneTap": "Адным націскам",
     "connectAgentComputerAgents": "Агенты з уласным камп'ютарам",
-    "connectAgentComputerAgentsSubtitle": "Скапіруйце адзін запыт. Omi стварае ключ спецыяльна для гэтага агента і бяспечна яго адпраўляе.",
+    "connectAgentComputerAgentsSubtitle": "Скапіруйце адзін запыт. 小蜗 стварае ключ спецыяльна для гэтага агента і бяспечна яго адпраўляе.",
     "connectAgentOtherAgent": "Іншы агент",
     "connectAgentKeyActive": "Ключ актыўны",
     "connectAgentLastUsed": "Апошняе выкарыстанне: {time}",
@@ -11555,25 +11555,25 @@
     "connectAgentActionFailed": "Нешта пайшло не так. Паспрабуйце яшчэ раз.",
     "connectChatGptTitle": "Падключыць ChatGPT",
     "connectChatGptSubtitle": "Займае каля 30 секунд. Вы пацвярджаеце гэта ў ChatGPT, і ўсё працуе на тэлефоне і камп'ютары.",
-    "connectChatGptStepOpen": "Мы адкрываем Omi у ChatGPT",
-    "connectChatGptStepOpenBody": "ChatGPT адкрываецца адразу на старонцы праграмы Omi.",
-    "connectChatGptStepApprove": "Націсніце «Падключыць», потым увайдзіце ў Omi",
+    "connectChatGptStepOpen": "Мы адкрываем 小蜗 у ChatGPT",
+    "connectChatGptStepOpenBody": "ChatGPT адкрываецца адразу на старонцы праграмы 小蜗.",
+    "connectChatGptStepApprove": "Націсніце «Падключыць», потым увайдзіце ў 小蜗",
     "connectChatGptStepApproveBody": "Выкарыстоўвайце той жа ўліковы запіс, што і тут.",
-    "connectChatGptStepReturn": "Вярніцеся ў Omi",
+    "connectChatGptStepReturn": "Вярніцеся ў 小蜗",
     "connectChatGptStepReturnBody": "Мы аўтаматычна праверым падключэнне.",
     "openChatGpt": "Адкрыць ChatGPT",
     "chatGptConnectedEverywhere": "Падключана на тэлефоне і камп'ютары",
     "tryAskingChatGpt": "Паспрабуйце спытаць у ChatGPT",
     "tryAskingChatGptFooter": "Націсніце на пытанне, каб адкрыць ChatGPT з ім.",
     "chatGptExampleMeetings": "На што я пагадзіўся на ўчорашніх сустрэчах?",
-    "chatGptExampleTasks": "Ператвары мае адкрытыя задачы ў Omi ў план на гэты тыдзень.",
-    "chatGptExampleGoals": "Што Omi ведае пра мае мэты?",
+    "chatGptExampleTasks": "Ператвары мае адкрытыя задачы ў 小蜗 ў план на гэты тыдзень.",
+    "chatGptExampleGoals": "Што 小蜗 ведае пра мае мэты?",
     "disconnectChatGpt": "Адключыць ChatGPT",
     "disconnectChatGptQuestion": "Адключыць ChatGPT?",
-    "disconnectChatGptMessage": "ChatGPT больш не зможа чытаць вашы ўспаміны, размовы і задачы ў Omi.",
+    "disconnectChatGptMessage": "ChatGPT больш не зможа чытаць вашы ўспаміны, размовы і задачы ў 小蜗.",
     "connectAgentNamed": "Падключыць {name}",
-    "connectAgentPromptSubtitle": "Устаўце адзін запыт. {name} наладзіць Omi на сваім камп'ютары.",
-    "connectAgentGenericPromptSubtitle": "Устаўце адзін запыт. Ваш агент наладзіць Omi на сваім камп'ютары.",
+    "connectAgentPromptSubtitle": "Устаўце адзін запыт. {name} наладзіць 小蜗 на сваім камп'ютары.",
+    "connectAgentGenericPromptSubtitle": "Устаўце адзін запыт. Ваш агент наладзіць 小蜗 на сваім камп'ютары.",
     "connectAgentKeyCreated": "Ключ «{name}» створаны",
     "connectAgentKeyCreatedBody": "Запыт змяшчае аднаразовую спасылку, а не сам ключ. Яна адкрываецца адзін раз і перастае дзейнічаць праз 1 гадзіну. Адклікаць ключ можна тут у любы час.",
     "connectAgentPreparing": "Ствараем ключ і бяспечную спасылку…",
@@ -11581,11 +11581,11 @@
     "copyPrompt": "Скапіраваць запыт",
     "connectAgentNewLink": "Спасылка састарэла? Стварыце новую",
     "connectAgentActiveTitle": "{name} падключаны",
-    "connectAgentActiveBody": "{name} мае ключ Omi. Адклічце яго, каб спыніць доступ. Падключыцца зноў можна ў любы час.",
+    "connectAgentActiveBody": "{name} мае ключ 小蜗. Адклічце яго, каб спыніць доступ. Падключыцца зноў можна ў любы час.",
     "revokeAgentKeyQuestion": "Адклікаць ключ {name}?",
-    "revokeAgentKeyMessage": "{name} адразу страціць доступ да вашай памяці Omi.",
+    "revokeAgentKeyMessage": "{name} адразу страціць доступ да вашай памяці 小蜗.",
     "askAboutConversation": "Спытаць пра гэту размову",
-    "askAboutConversationSubtitle": "Адкрывае ChatGPT з гатовым пытаннем. Ён знойдзе размову праз Omi, таму расшыфроўку ўстаўляць не трэба.",
+    "askAboutConversationSubtitle": "Адкрывае ChatGPT з гатовым пытаннем. Ён знойдзе размову праз 小蜗, таму расшыфроўку ўстаўляць не трэба.",
     "askYourQuestion": "Ваша пытанне",
     "askSuggestFollowUp": "Падрыхтуй ліст з вынікамі гэтай размовы.",
     "askSuggestCommitments": "Што я паабяцаў у гэтай размове?",
@@ -11598,8 +11598,8 @@
     "connectAgentWaiting": "Чакаем, пакуль агент выкарыстае свой ключ",
     "connectAgentWaitingTitle": "{name} яшчэ не падключаўся",
     "summaryNotSummarizedYet": "Яшчэ не падсумавана",
-    "summaryEmptyStateBody": "Omi можа ператварыць гэту размову ў агляд, ключавыя моманты і задачы.",
-    "summaryWithOmi": "Падсумаваць з Omi",
+    "summaryEmptyStateBody": "小蜗 можа ператварыць гэту размову ў агляд, ключавыя моманты і задачы.",
+    "summaryWithOmi": "Падсумаваць з 小蜗",
     "summaryWithTemplate": "Падсумаваць з {name}",
     "summaryUseDifferentTemplate": "Выкарыстаць іншы шаблон",
     "summaryFromTheTranscript": "З транскрыпцыі",
@@ -11611,14 +11611,14 @@
     "summaryBrowseTemplates": "Праглядзець шаблоны",
     "summaryCreateYourOwn": "Стварыць свой",
     "summaryUseForNewConversations": "Зрабіць гэта прадвызначаным",
-    "summaryTemplatesLoadFailed": "Не ўдалося загрузіць вашы шаблоны. Omi усё яшчэ працуе.",
+    "summaryTemplatesLoadFailed": "Не ўдалося загрузіць вашы шаблоны. 小蜗 усё яшчэ працуе.",
     "summaryNoTemplatesYet": "Вы яшчэ не дадалі ніводнага шаблону. Праглядзіце некалькі або стварыце свой.",
     "summarySummarizingWith": "Падсумоўванне з {name}…",
     "summaryTemplateFailedTitle": "{name} не ўдалося завяршыць",
     "summaryTemplateFailedBody": "Шаблон не вярнуў падсумавання для гэтай размовы.",
-    "summaryWithOmiInstead": "Падсумаваць з Omi замест гэтага",
+    "summaryWithOmiInstead": "Падсумаваць з 小蜗 замест гэтага",
     "summaryBusyTitle": "Усё яшчэ апрацоўваецца",
-    "summaryBusyBody": "Omi ужо працуе над гэтай размовай. Падсумаванне з'явіцца тут, калі будзе гатова.",
+    "summaryBusyBody": "小蜗 ужо працуе над гэтай размовай. Падсумаванне з'явіцца тут, калі будзе гатова.",
     "summaryTranscriptionPendingTitle": "Яшчэ не транскрыбавана",
     "summaryTranscriptionPendingBody": "Падсумаванне з'явіцца, калі будзе гатовая транскрыпцыя.",
     "summaryCheckAgain": "Праверыць зноў",
@@ -11635,7 +11635,7 @@
     },
     "processingTakingLonger": "Яшчэ апрацоўваецца — гэта доўжыцца даўжэй, чым звычайна.",
     "onDeviceAtCapTitle": "Вы дасягнулі ліміту гэтага месяца",
-    "onDeviceAtCapBody": "Omi працягвае запіс. Выберыце, як будзе транскрыбавацца рэшта месяца.",
+    "onDeviceAtCapBody": "小蜗 працягвае запіс. Выберыце, як будзе транскрыбавацца рэшта месяца.",
     "onDeviceLiveHoursReturn": "Вашае выкарыстанне скідаецца {date}.",
     "onDeviceTranscribeOnPhone": "Транскрыбаваць на гэтым тэлефоне",
     "onDeviceIncluded": "Уключана",
@@ -11643,7 +11643,7 @@
     "onDeviceUpgradeBody": "Перайдзіце на Omi Pro для падзелу суразмоўцаў і большай дакладнасці",
     "onDeviceAtCapFooter": "У любым выпадку нічога не страціцца. Гэта можна змяніць у Параметры › Транскрыпцыя.",
     "onDeviceStepOf": "Крок {step} з {total}",
-    "onDeviceSetupBody": "Omi аднойчы спампоўвае маўленчую мадэль. Пасля гэтага вашы запісы ператвараюцца ў тэкст прама тут і не ўлічваюцца ў выкарыстанне.",
+    "onDeviceSetupBody": "小蜗 аднойчы спампоўвае маўленчую мадэль. Пасля гэтага вашы запісы ператвараюцца ў тэкст прама тут і не ўлічваюцца ў выкарыстанне.",
     "onDeviceSpeechModel": "Маўленчая мадэль",
     "onDeviceMegabytes": "{size} МБ",
     "onDeviceDownloadingWifi": "Спампоўванне праз Wi-Fi · {percent}%",
@@ -11659,7 +11659,7 @@
     "onDeviceWifiOnly": "Спампоўваць толькі праз Wi-Fi",
     "onDeviceDownloadModel": "Спампаваць маўленчую мадэль",
     "onDeviceScheduleTitle": "Калі транскрыбаваць",
-    "onDeviceScheduleHeadline": "Калі Omi транскрыбаваць?",
+    "onDeviceScheduleHeadline": "Калі 小蜗 транскрыбаваць?",
     "onDeviceScheduleBody": "Вы можаце змяніць гэта ў любы час.",
     "onDeviceScheduleCharging": "Падчас зарадкі",
     "onDeviceScheduleChargingBody": "Стэнаграмы з'яўляюцца пасля падключэння да зарадкі, звычайна за ноч.",
@@ -11668,11 +11668,11 @@
     "onDeviceScheduleHoursBody": "Даганяе кароткімі сеансамі ад батарэі, таму стэнаграмы рэдка адстаюць больш чым на некалькі гадзін.",
     "onDeviceBatteryPerDay": "Батарэя: каля {percent}% у дзень",
     "onDeviceScheduleLive": "Падчас размовы",
-    "onDeviceScheduleLiveBody": "Рэгулярна расшыфроўвае, пакуль Omi адкрыта.",
+    "onDeviceScheduleLiveBody": "Рэгулярна расшыфроўвае, пакуль 小蜗 адкрыта.",
     "onDeviceBatteryPerHour": "Батарэя: каля {percent}% за гадзіну размовы",
     "onDeviceQueueWaiting": "{duration} чакае транскрыпцыі",
     "onDeviceQueueChargingBody": "Яны будуць гатовыя, калі вы падключыце тэлефон да зарадкі. Запіс працягваецца як звычайна.",
-    "onDeviceQueueHoursBody": "Omi даганяе кожныя некалькі гадзін. Запіс працягваецца як звычайна.",
+    "onDeviceQueueHoursBody": "小蜗 даганяе кожныя некалькі гадзін. Запіс працягваецца як звычайна.",
     "onDeviceQueueLowBatteryBody": "Чакаецца зарадка, бо батарэя разраджаецца. Запіс працягваецца як звычайна.",
     "onDeviceTranscribeNow": "Транскрыбаваць зараз",
     "onDeviceUsesBattery": "Расходуе батарэю",
@@ -11685,13 +11685,13 @@
     "onDeviceTranscribedSummarizedOnIphone": "Транскрыбавана і абагульнена на гэтым iPhone",
     "onDeviceSummarizedByCloud": "Зводку зрабіў Omi Cloud",
     "onDeviceWhyPhoneTitle": "Чаму гэта зроблена на вашым тэлефоне",
-    "onDeviceWhyLiveHoursUsed": "Вы дасягнулі ліміту гэтага месяца, таму Omi транскрыбаваў гэта на вашым тэлефоне.",
+    "onDeviceWhyLiveHoursUsed": "Вы дасягнулі ліміту гэтага месяца, таму 小蜗 транскрыбаваў гэта на вашым тэлефоне.",
     "onDeviceWhySavingLiveHours": "Вы абралі транскрыбаваць на гэтым тэлефоне, каб зэканоміць выкарыстанне.",
     "onDeviceWhySummaryOnPhone": "Зводка таксама створана на гэтым iPhone.",
     "onDeviceWhyNoSummary": "Вы захоўваеце ўсё на гэтым тэлефоне, таму зводкі няма.",
     "onDeviceWhyCloudTitle": "Чаму гэту зводку напісаў Omi Cloud",
-    "onDeviceWhyCloudIphone": "Гэты iPhone не можа сам ствараць зводкі (для гэтага патрэбны iPhone 15 Pro або навейшы). Стэнаграма створана на вашым тэлефоне, і ў Omi для зводкі адпраўлены толькі яе тэкст. Гэта не ўлічваецца ў ваша выкарыстанне.",
-    "onDeviceWhyCloudPhone": "Гэты тэлефон не можа сам ствараць зводкі. Стэнаграма створана на вашым тэлефоне, і ў Omi для зводкі адпраўлены толькі яе тэкст. Гэта не ўлічваецца ў ваша выкарыстанне.",
+    "onDeviceWhyCloudIphone": "Гэты iPhone не можа сам ствараць зводкі (для гэтага патрэбны iPhone 15 Pro або навейшы). Стэнаграма створана на вашым тэлефоне, і ў 小蜗 для зводкі адпраўлены толькі яе тэкст. Гэта не ўлічваецца ў ваша выкарыстанне.",
+    "onDeviceWhyCloudPhone": "Гэты тэлефон не можа сам ствараць зводкі. Стэнаграма створана на вашым тэлефоне, і ў 小蜗 для зводкі адпраўлены толькі яе тэкст. Гэта не ўлічваецца ў ваша выкарыстанне.",
     "onDeviceRedoWithCloud": "Перарабіць у Omi Cloud",
     "onDeviceRedoHint": "Перайдзіце на Omi Pro для падзелу суразмоўцаў і большай дакладнасці",
     "onDeviceKeepEverything": "Захоўваць усё на гэтым тэлефоне",
@@ -11710,7 +11710,7 @@
     "onDeviceRemoveModelMessage": "Запісы будуць чакаць на гэтым тэлефоне, пакуль вы не спампуеце яго зноў або не скінецца выкарыстанне.",
     "onDeviceRemove": "Выдаліць",
     "onDeviceFinishSetupTitle": "Завяршыце наладжванне, каб убачыць стэнаграмы",
-    "onDeviceFinishSetupBody": "Вы дасягнулі ліміту гэтага месяца. Omi працягвае запісваць і захоўваць аўдыя на вашым тэлефоне. Спампуйце маўленчую мадэль, і яна наздожа.",
+    "onDeviceFinishSetupBody": "Вы дасягнулі ліміту гэтага месяца. 小蜗 працягвае запісваць і захоўваць аўдыя на вашым тэлефоне. Спампуйце маўленчую мадэль, і яна наздожа.",
     "onDeviceDownloadSize": "Спампоўка {size}",
     "onDeviceUnsupportedBody": "Гэты тэлефон пакуль не можа запускаць маўленчую мадэль. Аўдыя застаецца захаваным, пакуль не скінецца выкарыстанне або вы не абновіце план.",
     "onDeviceEntrySubtitle": "Калі дасягнеце ліміту, транскрыбуйце на гэтым тэлефоне",
@@ -11723,7 +11723,7 @@
     "heldAudioRecordingTitle": "Запіс, {time}",
     "heldAudioRecordingSubtitle": "{duration} · Чакае расшыфроўкі",
     "heldAudioLiveTitle": "Воблачная расшыфроўка прыпынена",
-    "heldAudioLiveBody": "Вы дасягнулі ліміту гэтага месяца. Omi працягвае запіс.",
+    "heldAudioLiveBody": "Вы дасягнулі ліміту гэтага месяца. 小蜗 працягвае запіс.",
     "heldAudioRecordedSinceLimit": "{minutes} хв запісана пасля ліміту",
     "heldAudioTranscribesOn": "Расшыфроўка пасля скіду ліміту {date}",
     "heldAudioWaiting": "{duration} у чаканні",
@@ -11742,7 +11742,7 @@
     "processingDeferred": "Чакае апрацоўкі",
     "processingCount": "{count, plural, =1{1 размова ў чаканні} other{{count} размоў у чаканні}}",
     "playbackPartialAudioSaved": "Захавана {saved} з {total} аўдыя",
-    "activityAttentionLinkStalledSubtitle": "Omi працягвае запіс",
+    "activityAttentionLinkStalledSubtitle": "小蜗 працягвае запіс",
     "episodeNow": "Зараз",
     "episodeLiveFor": "Наўпрост · {duration}",
     "episodeMomentsCount": "{count, plural, =1{1 момант} other{{count} момантаў}}",
@@ -11758,11 +11758,11 @@
     "captureChunksPending": "Чакаюць фрагменты: {pending}",
     "episodeNotesSoon": "Нататкі з’явяцца пасля першых хвілін размовы.",
     "episodeWrapUpNow": "Завяршыць зараз",
-    "episodeWrapsUpHint": "Omi завершыць гэта, калі вы пяройдзеце да іншага",
+    "episodeWrapsUpHint": "小蜗 завершыць гэта, калі вы пяройдзеце да іншага",
     "episodeTaskCaptured": "Задача заўважана: {text}",
     "episodeReminderCaptured": "Напамін заўважаны: {text}",
     "episodeTaskSaved": "Задача захавана: {text}",
-    "episodeAddingFromOmi": "дадаецца {duration} з вашага Omi",
+    "episodeAddingFromOmi": "дадаецца {duration} з вашага 小蜗",
     "episodeListeningNow": "Слухае зараз",
     "deviceHeardToday": "Пачута сёння",
     "deviceToSync": "чакае сінхранізацыі",
@@ -11772,19 +11772,19 @@
     "deviceCatchingUpProgress": "{done} з {total} хв",
     "deviceControls": "Кіраванне",
     "homeBackgroundLine": "Таксама: {items}",
-    "deviceOnboardingPressButtonTitle": "Націсніце кнопку на Omi",
+    "deviceOnboardingPressButtonTitle": "Націсніце кнопку на 小蜗",
     "deviceOnboardingPressButtonSubtitle": "Адзін кароткі націск. Потым спытайце што заўгодна.",
     "deviceOnboardingAskNowTitle": "Задайце пытанне",
-    "deviceOnboardingAskNowSubtitle": "Скажыце ўслых. Omi слухае.",
+    "deviceOnboardingAskNowSubtitle": "Скажыце ўслых. 小蜗 слухае.",
     "deviceOnboardingPressAgainHint": "Гатова? Націсніце кнопку яшчэ раз, каб адправіць.",
     "trialUpsellTitle": "Паспрабуйце Omi Pro бясплатна {days} дзён",
     "trialUpsellCardNote": "Каб пачаць, дадайце картку. Сёння вы нічога не плаціце.",
     "trialUpsellRenewalTerms": "Праз {days} дзён пачнецца платны план па цане ніжэй, калі вы не адменіце раней. Адмяніць можна ў «Параметры > План і выкарыстанне».",
     "trialUpsellClaim": "Атрымаць {days} дзён пробна",
     "settingsUpgradeTrialSubtitle": "Пачніце бясплатны перыяд на {days} дзён",
-    "pairingPowerOnTitle": "Уключыце Omi",
+    "pairingPowerOnTitle": "Уключыце 小蜗",
     "pairingPowerOnSubtitle": "Націсніце кнопку адзін раз і трымайце побач з тэлефонам.",
-    "walkthroughBackgroundRecordingNote": "Гатова. Omi будзе запісваць вашы размовы ў фоне.",
+    "walkthroughBackgroundRecordingNote": "Гатова. 小蜗 будзе запісваць вашы размовы ў фоне.",
     "noThanks": "Не, дзякуй",
     "recapInTheBackground": "У фоне",
     "retentionOfferAccept": "Застацца са зніжкай {percent}%",
@@ -11818,7 +11818,7 @@
     "onTheWayFootnote": "Запісы, якія не ўдалося загрузіць, працягнуць спробы ў фонавым рэжыме. Пра ўсё, што мы не зможам пераўтварыць у тэкст, нам паведамяць аўтаматычна.",
     "deleteLocalRecordingsWarning": "{count, plural, =1{Адзін запіс яшчэ не загружаны. Калі выдаліць яго цяпер, ён будзе страчаны — пакіньце праграму адкрытай, каб завяршыць загрузку.} other{{count} запісаў яшчэ не загружаны. Калі выдаліць іх цяпер, яны будуць страчаны — пакіньце праграму адкрытай, каб завяршыць загрузку.}}",
     "deleteConfirmGraceSubtitle": "Перш чым сысці, даведайцеся, што будзе з вашымі данымі.",
-    "deletePauseConfirmation": "Omi прыпынены. Аднавіць запіс можна ў любы час.",
+    "deletePauseConfirmation": "小蜗 прыпынены. Аднавіць запіс можна ў любы час.",
     "deleteProcessingKept": "{count, plural, =1{1 запіс яшчэ апрацоўваецца. Ён будзе захоўвацца ў вашым акаўнце яшчэ } other{{count} запісаў яшчэ апрацоўваюцца. Яны будуць захоўвацца ў вашым акаўнце яшчэ }}{days, plural, =1{1 дзень.} other{{days} дзён.}}",
     "deleteDataErasedAfterDays": "{days, plural, =1{Вашы ўспаміны і размовы будуць выдалены праз 1 дзень.} other{Вашы ўспаміны і размовы будуць выдалены праз {days} дзён.}}",
     "deleteAppsDisconnectImmediately": "Вашы праграмы і інтэграцыі будуць адключаны адразу.",
@@ -11835,10 +11835,10 @@
     "deleteRestoreLessThanDayRemaining": "У вас засталося менш за дзень, каб аднавіць ваш рахунак.",
     "deleteFinishNowTitle": "Выдаліць ваш рахунак?",
     "syncHealthAlerts": "Апавяшчэнні пра стан сінхранізацыі",
-    "syncHealthAlertsDescription": "Апавяшчаць, калі запісы Omi не сінхранізуюцца больш за суткі",
-    "syncStallAlertTitle": "Omi не сінхранізуецца",
-    "syncStallAlertBody": "Запісы з вашага Omi не сінхранізаваліся больш за {hours} гадзін. Адкрыйце Omi, каб праверыць падключэнне прылады.",
-    "activityAttentionSyncStalledTitle": "Omi не сінхранізуецца",
+    "syncHealthAlertsDescription": "Апавяшчаць, калі запісы 小蜗 не сінхранізуюцца больш за суткі",
+    "syncStallAlertTitle": "小蜗 не сінхранізуецца",
+    "syncStallAlertBody": "Запісы з вашага 小蜗 не сінхранізаваліся больш за {hours} гадзін. Адкрыйце 小蜗, каб праверыць падключэнне прылады.",
+    "activityAttentionSyncStalledTitle": "小蜗 не сінхранізуецца",
     "activityAttentionSyncStalledSubtitle": "Запісы не сінхранізаваліся больш за {hours} гадзін",
     "yearlySwitchTitle": "Перайсці на гадавы",
     "yearlySwitchRowSavings": "Зэканомце {amount} за год",
@@ -11855,7 +11855,7 @@
     "yearlySwitchUnavailable": "Гадавая аплата зараз недаступная для вашага плана.",
     "yearlySwitchDoneTitle": "Цяпер у вас гадавая аплата",
     "yearlySwitchDoneBody": "Сёння спісана {amount}. Падаўжэнне {date}.",
-    "chatAppsWaitingMessageIn": "Адпраў паведамленне ў праграме {app}. Гэты экран абновіцца, як толькі Omi яго атрымае.",
+    "chatAppsWaitingMessageIn": "Адпраў паведамленне ў праграме {app}. Гэты экран абновіцца, як толькі 小蜗 яго атрымае.",
     "chatAppsCodeExpiredMessageIn": "Атрымай новы код і адпраў яго з праграмы {app}.",
     "episodeWritingNotes": "Пішам нататкі…",
     "homeStepTranscribing": "Расшыфроўваем…",
@@ -11873,12 +11873,12 @@
     "reviewChangeViewTask": "Адкрыць задачу",
     "dreamReportShadowBanner": "Рэжым папярэдняга прагляду: Dream паказвае, што б змяніў, але ў вашым акаўнце пакуль нічога не мяняецца.",
     "dreamReportStats": "Прачытана элементаў: {records} · токенаў: {tokens}",
-    "dreamReportFeedback": "Адпраўлена камандзе Omi",
+    "dreamReportFeedback": "Адпраўлена камандзе 小蜗",
     "dreamReportPasses": "{count} з {limit} запускаў сёння",
     "dreamReportQueued": "{count, plural, =0{Няма змен у чаканні} =1{1 змена чакае} other{{count} змены чакаюць}}",
     "dreamReportDropped": "{count, plural, =1{1 больш старая змена прапушчана} other{{count} больш старыя змены прапушчаны}}",
     "dreamReportPrivacyHeld": "{count, plural, =1{1 справаздача затрымана з меркаванняў прыватнасці} other{{count} справаздачы затрыманы з меркаванняў прыватнасці}}",
-    "syncStepLabelDownload": "Omi → тэлефон",
+    "syncStepLabelDownload": "小蜗 → тэлефон",
     "syncStepLabelUpload": "Загрузка",
     "syncStepLabelTranscribe": "Расшыфроўка",
     "syncDetailsForSupport": "Для падтрымкі",
@@ -11902,7 +11902,7 @@
     "@membersAndCounting": {
         "description": "Discord member count"
     },
-    "privacyIntro": "У Omi мы адданы абаронцы вашай прыватнасці. Гэта старонка дазваляе вам кантраляваць, як вашы дадзеныя захоўваюцца і выкарыстоўваюцца.",
+    "privacyIntro": "У 小蜗 мы адданы абаронцы вашай прыватнасці. Гэта старонка дазваляе вам кантраляваць, як вашы дадзеныя захоўваюцца і выкарыстоўваюцца.",
     "@privacyIntro": {
         "description": "Data privacy page introduction"
     },
@@ -11940,7 +11940,7 @@
     },
     "personalGrowthJourney": "Ваш персаніфічны шлях росту з AI, які слухае кожнае вашае слова.",
     "@personalGrowthJourney": {
-        "description": "Subtitle describing Omi on auth screen"
+        "description": "Subtitle describing 小蜗 on auth screen"
     },
     "firmwareBatteryAbove15": "Батарэя вышэй за 15%",
     "@firmwareBatteryAbove15": {
@@ -11957,7 +11957,7 @@
     "@clearAllNodesAndConnections": {
         "description": "Description for delete knowledge graph"
     },
-    "welcomeToOmiDescription": "Вітаем у Omi! Ваш AI асістэнт готаў дапамагаць вам з разнамовамі, задачамі і многім іншым.",
+    "welcomeToOmiDescription": "Вітаем у 小蜗! Ваш AI асістэнт готаў дапамагаць вам з разнамовамі, задачамі і многім іншым.",
     "@welcomeToOmiDescription": {
         "description": "Welcome message on completion screen"
     },
@@ -11993,8 +11993,8 @@
     "@setAllMemoriesToPublic": {
         "description": "Description for making all memories public"
     },
-    "selectPreferredLanguageForBestExperience": "Выберыце вашу аддаленую мову для лепшага вопыту Omi",
-    "enableFeaturesForBestExperience": "Ўключыце функцыі для лепшага вопыту Omi на вашым прыладзе.",
+    "selectPreferredLanguageForBestExperience": "Выберыце вашу аддаленую мову для лепшага вопыту 小蜗",
+    "enableFeaturesForBestExperience": "Ўключыце функцыі для лепшага вопыту 小蜗 на вашым прыладзе.",
     "deliveryTimeDescription": "Когда атрымаць вашу щодзённую зводку",
     "@deliveryTimeDescription": {
         "description": "Delivery time description"
@@ -12007,11 +12007,11 @@
     "@createAndShareYourApp": {
         "description": "Subtitle for create app option"
     },
-    "e2eeDescription": "Шыфраванне ад канца да канца - гэта золаты стандарт для прыватнасці. Калі ўключана, вашы даныя шыфруюцца на вашым прыладзе да адпраўкі на нашы серверы. Гэта азначае, што ніхто, нават Omi, не можа атрымаць доступ да вашага змесціва.",
+    "e2eeDescription": "Шыфраванне ад канца да канца - гэта золаты стандарт для прыватнасці. Калі ўключана, вашы даныя шыфруюцца на вашым прыладзе да адпраўкі на нашы серверы. Гэта азначае, што ніхто, нават 小蜗, не можа атрымаць доступ да вашага змесціва.",
     "@e2eeDescription": {
         "description": "Description of E2EE encryption explaining its benefits"
     },
-    "secureEncryptionDescription": "Вашы даныя шыфруюцца з ключом, адзінкавым для вас на нашых серверах, размешчаны на Google Cloud. Гэта азначае, што ваше сыра змесціва недаступна ніхто, уключаючы персонал Omi або Google, непасрэдна з базы даных.",
+    "secureEncryptionDescription": "Вашы даныя шыфруюцца з ключом, адзінкавым для вас на нашых серверах, размешчаны на Google Cloud. Гэта азначае, што ваше сыра змесціва недаступна ніхто, уключаючы персонал 小蜗 або Google, непасрэдна з базы даных.",
     "@secureEncryptionDescription": {
         "description": "Description of secure encryption explaining how data is protected"
     },
@@ -12019,19 +12019,19 @@
     "@e2eeCardDescription": {
         "description": "Description for E2EE card explaining its benefit"
     },
-    "yourOmiUnleashed": "Ваш Omi, далі. Прайсцяце неабмежавана для бясконцых магчымасцей.",
+    "yourOmiUnleashed": "Ваш 小蜗, далі. Прайсцяце неабмежавана для бясконцых магчымасцей.",
     "@yourOmiUnleashed": {
         "description": "Marketing text for unlimited plan"
     },
-    "privacyIntroText": "У Omi мы вельмі цэнім вашу прыватнасць. Мы хочам быць прозрыстымі адносна дадзеных, якія мы збіраем, і як мы іх выкарыстоўваем для палепшэння нашага прадукту для вас. Вось што вам трэба ведаць:",
+    "privacyIntroText": "У 小蜗 мы вельмі цэнім вашу прыватнасць. Мы хочам быць прозрыстымі адносна дадзеных, якія мы збіраем, і як мы іх выкарыстоўваем для палепшэння нашага прадукту для вас. Вось што вам трэба ведаць:",
     "@privacyIntroText": {
         "description": "Privacy page - privacyIntroText"
     },
-    "commitmentText": "Мы зацвёрджаны выкарыстоўваць дадзеныя, якія мы збіраем, толькі для палепшэння Omi. Ваша прыватнасць і даверыгу нам вельмі важныя.",
+    "commitmentText": "Мы зацвёрджаны выкарыстоўваць дадзеныя, якія мы збіраем, толькі для палепшэння 小蜗. Ваша прыватнасць і даверыгу нам вельмі важныя.",
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "Дзякуем, што вы каристальнік Omi. Калі ў вас ёсць якія-либо пытанні або ўзнікаюць праблемы, не вагайцеся звяртацца да нас team@basedhardware.com.",
+    "thankYouText": "Дзякуем, што вы каристальнік 小蜗. Калі ў вас ёсць якія-либо пытанні або ўзнікаюць праблемы, не вагайцеся звяртацца да нас team@basedhardware.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12039,7 +12039,7 @@
     "@knowledgeGraphDeleteDescription": {
         "description": "Developer settings - knowledgeGraphDeleteDescription"
     },
-    "howPeopleWorks": "Як толькі чалавек створаны, вы можаце перайсці да транскрыпцыі разговора і прызначыць яму іх адпаведныя сегменты, гэта дозваліт Omi распазнаваць іх мову!",
+    "howPeopleWorks": "Як толькі чалавек створаны, вы можаце перайсці да транскрыпцыі разговора і прызначыць яму іх адпаведныя сегменты, гэта дозваліт 小蜗 распазнаваць іх мову!",
     "@howPeopleWorks": {
         "description": "Explanation of how people/speech recognition works"
     },
@@ -12074,31 +12074,31 @@
     "@phoneCallsUpsellFeature4": {
         "description": "Phone calls upsell feature 4"
     },
-    "omisStorageDesc": "Калі вашы Omi не злучаны з вашым тэлефонам, ён захоўвае аўдыё адзінаў у абрана пам'яці прыстасавання. Вы ніколі не страчаеце запіс.",
+    "omisStorageDesc": "Калі вашы 小蜗 не злучаны з вашым тэлефонам, ён захоўвае аўдыё адзінаў у абрана пам'яці прыстасавання. Вы ніколі не страчаеце запіс.",
     "@omisStorageDesc": {
         "description": "Description of device storage in sync info sheet"
     },
-    "permissionsSetupDescription": "Уключыце некалькі дазволаў, каб Omi мог адкрыць свайна магію.",
+    "permissionsSetupDescription": "Уключыце некалькі дазволаў, каб 小蜗 мог адкрыць свайна магію.",
     "@permissionsSetupDescription": {
         "description": "Subtitle for the permissions interstitial screen"
     },
     "architectSubtitle": "AI для прафесіяналаў — тысячы чатаў + агентная аўтаматызацыя",
     "syncCardProgressOf": "{current} з {total}",
     "newestFirst": "Спачатку новыя",
-    "backgroundModeNote": "Пакуль працуе толькі з прыладамі Omi і пастаянна ўдасканальваецца.",
+    "backgroundModeNote": "Пакуль працуе толькі з прыладамі 小蜗 і пастаянна ўдасканальваецца.",
     "alwaysInContext": "Заўсёды ў кантэксце",
     "conversationsNotCapturedCount": "Не запісана ({count})",
     "memoryAllowUse": "Дазволіць выкарыстанне",
     "memoryDontUse": "Не выкарыстоўваць",
     "speakerTagPromptSubtitle": "Хуткая праверка галасоў за апошнія два дні",
     "transcriptionsPendingCount": "Транскрыпцый у чаканні {count}",
-    "captureRecoveryBanner": "Omi не перадае гук — націсніце, каб падключыцца зноў",
-    "capturePendantDisconnectedDetail": "Кулон страціў сувязь з гэтым тэлефонам. Omi перападключыцца сам, калі кулон уключаны і побач. Усё, што запісана да гэтага, захавана.",
+    "captureRecoveryBanner": "小蜗 не перадае гук — націсніце, каб падключыцца зноў",
+    "capturePendantDisconnectedDetail": "Кулон страціў сувязь з гэтым тэлефонам. 小蜗 перападключыцца сам, калі кулон уключаны і побач. Усё, што запісана да гэтага, захавана.",
     "pinPersonSubtitle": "Захаваць {name} і чакаць у вашых размовах",
-    "pinPersonHonestLine": "Omi пытаецца, перш чым супаставіць падобныя галасы.",
+    "pinPersonHonestLine": "小蜗 пытаецца, перш чым супаставіць падобныя галасы.",
     "speakerTagPromptHintConfirm": "«Так» павышае ўпэўненасць у {name}.",
     "localCopiesSection": "Лакальныя копіі",
-    "capturePendantDisconnectedShort": "Omi перападключыцца сам",
+    "capturePendantDisconnectedShort": "小蜗 перападключыцца сам",
     "forYou": "Для вас",
     "stopThese": "Спыніць гэта",
     "addToTasks": "Дадаць у задачы",
@@ -12113,17 +12113,17 @@
     "completedStatus": "Завершана",
     "notCompletedStatus": "Чакаючыя",
     "referralAffiliate": "Партнёрская праграма",
-    "referralCampaignTerms": "Сябры атрымліваюць зніжку 10% на прылады Omi. Пакупкі першых 2 розных сяброў адкрываюць 2 месяцы Pro, пакупкі наступных 3 розных сяброў — яшчэ 3. Да 5 сяброў і 5 месяцаў.",
+    "referralCampaignTerms": "Сябры атрымліваюць зніжку 10% на прылады 小蜗. Пакупкі першых 2 розных сяброў адкрываюць 2 месяцы Pro, пакупкі наступных 3 розных сяброў — яшчэ 3. Да 5 сяброў і 5 месяцаў.",
     "referralMilestone": "{months} мес. Pro · {count}/{target} пакупак",
     "referralClaim": "Атрымаць узнагароду",
     "referralClaimed": "Атрымана {months} мес. Pro",
     "referralRewardPending": "Узнагарода захоўваецца да заканчэння платнай падпіскі.",
-    "referralCampaignTitle": "Запрашайце ў Omi. Атрымлівайце Pro бясплатна.",
-    "referralCampaignSubtitle": "Ім зніжка 10% на Omi. Вам да 5 месяцаў Pro.",
+    "referralCampaignTitle": "Запрашайце ў 小蜗. Атрымлівайце Pro бясплатна.",
+    "referralCampaignSubtitle": "Ім зніжка 10% на 小蜗. Вам да 5 месяцаў Pro.",
     "referralShareInvite": "Падзяліцца запрашэннем",
     "referralYourRewards": "Вашы ўзнагароды",
     "referralRewardFirstTitle": "2 месяцы Pro",
-    "referralRewardFirstDetail": "Калі 2 сябры купяць Omi",
+    "referralRewardFirstDetail": "Калі 2 сябры купяць 小蜗",
     "referralRewardSecondTitle": "Яшчэ 3 месяцы",
     "referralRewardSecondDetail": "Калі яшчэ 3 сябры купяць",
     "referralClaimShort": "Атрымаць",
@@ -12145,11 +12145,11 @@
     "monthlySwitchDoneTitle": "Цяпер у вас штомесячная аплата",
     "monthlySwitchDoneBody": "Сёння аплачана {price}. Падаўжаецца штомесяц.",
     "processingDeleteScopeChanged": "Спіс апрацоўкі змяніўся. Праверце яго і паспрабуйце зноў.",
-    "syncTooOldExplanation": "This recording is older than Omi's sync window, so Omi can't transcribe it. Download the audio to keep it, then delete it here.",
+    "syncTooOldExplanation": "This recording is older than 小蜗's sync window, so 小蜗 can't transcribe it. Download the audio to keep it, then delete it here.",
     "freeMinutesUsedTitle": "Выкарыстана {used} з {limit, plural, one{{limit} бясплатнай хвіліны} other{{limit} бясплатных хвілін}}",
     "freeMinutesResets": "Скід: {date}",
     "freeCapTitle": "Вы выкарысталі {minutes} хвілін гэтага месяца",
-    "freeCapBody": "Omi працягвае запіс. Выберыце, як працягнуць транскрыпцыю.",
+    "freeCapBody": "小蜗 працягвае запіс. Выберыце, як працягнуць транскрыпцыю.",
     "omiProPlanName": "Omi Pro",
     "freeCapProUnlimited": "Неабмежаваная воблачная транскрыпцыя",
     "freeCapProAccuracy": "Найлепшая дакладнасць",
@@ -12159,7 +12159,7 @@
     "getPro": "Атрымаць Pro",
     "unlock": "Разблакаваць",
     "transcribeWith": "Транскрыбаваць праз",
-    "omiCloud": "Воблака Omi",
+    "omiCloud": "Воблака 小蜗",
     "thisPhone": "Гэты тэлефон",
     "onDeviceReady": "Гатова",
     "cloudMinutesLeft": "Засталося {left} з {limit} хв · абнаўленне {date}",
@@ -12198,14 +12198,14 @@
     "missingTargetTask": "Гэта задача знікла.",
     "missingTargetConversation": "Не ўдалося адкрыць гэту размову.",
     "couldNotRefreshConversations": "Не ўдалося абнавіць.",
-    "connectDeviceForOfflineSync": "Падключыце свой Omi для сінхранення.",
-    "useDifferentAccountMessage": "Вы выйдзеце з акаўнта, а налады Omi на гэтым тэлефоне будуць скінуты.",
+    "connectDeviceForOfflineSync": "Падключыце свой 小蜗 для сінхранення.",
+    "useDifferentAccountMessage": "Вы выйдзеце з акаўнта, а налады 小蜗 на гэтым тэлефоне будуць скінуты.",
     "rayBanMetaNotFoundAfterSetup": "Акуляры не знойдзены. Ці яны ўключаны?",
     "couldNotMoveTask": "Не ўдалося перамясціць задачу.",
     "lockedTasksKept": "{count, plural, =1{Выдалена. Пакінута адна заблакаваная задача.} other{Выдалена. Пакінута заблакаваных задач: {count}.}}",
     "settingNotSaved": "Не ўдалося захаваць гэта змяненне.",
     "couldNotLoadNotificationSettings": "Не ўдалося загрузіць вашы налады.",
-    "waitForOmiToFinish": "Пачакайце, пакуль Omi скончыць.",
+    "waitForOmiToFinish": "Пачакайце, пакуль 小蜗 скончыць.",
     "voiceNoteTooShort": "Занадта каротка. Зацісніце для запісу.",
     "submitAppMissingFields": "Каб адправіць, дадайце назву, апісанне, выяву, катэгорыю і магчымасць.",
     "appSetupNotFinished": "Наладка яшчэ не скончана.",
@@ -12225,14 +12225,14 @@
     "stillWorkingOnIt": "Усё яшчэ працуем над гэтым.",
     "deviceReadyToUse": "Гатова да выкарыстання",
     "firmwareUpdateFirmwareTooOld": "Прашыўка вашай прылады занадта старая для гэтага абнаўлення. Звярніцеся ў службу падтрымкі па дапамогу з абнаўленнем прылады.",
-    "firmwareUpdateAppRequired": "Для гэтага абнаўлення прашыўкі патрэбна навейшая версія праграмы Omi. Абнавіце праграму ў краме праграм, затым праверце яшчэ раз.",
+    "firmwareUpdateAppRequired": "Для гэтага абнаўлення прашыўкі патрэбна навейшая версія праграмы 小蜗. Абнавіце праграму ў краме праграм, затым праверце яшчэ раз.",
     "quietPayerTitle": "Няма запісаў 5 дзён",
-    "quietPayerMessage": "Праверце свой Omi.",
+    "quietPayerMessage": "Праверце свой 小蜗.",
     "quietPayerCheck": "Праверыць",
     "playManageSubscription": "Кіраваць падпіскай",
     "playBilledByGoogle": "Аплата праз Google Play",
     "playPurchasePending": "Аплата ў чаканні. Omi Pro пачнецца, калі Google Play яе пацвердзіць.",
-    "playPurchaseOtherAccount": "Гэтая пакупка ў Google Play належыць іншаму акаўнту Omi.",
+    "playPurchaseOtherAccount": "Гэтая пакупка ў Google Play належыць іншаму акаўнту 小蜗.",
     "playPurchaseNotConfirmed": "Не ўдалося пацвердзіць пакупку. Мы паспрабуем зноў аўтаматычна.",
     "playRenewalTerms": "Аўтаматычна падаўжаецца па паказаным кошце, пакуль вы не скасуеце. Кіраваць ці скасаваць можна ў любы час у Google Play.",
     "playPaidAppUnavailable": "Недаступна на Android",
@@ -12251,11 +12251,11 @@
     "firmwareSyncRecordingsFirstTitle": "Спачатку сінхранізуйце свае запісы",
     "firmwareSyncRecordingsFirstMessage": "Некаторыя запісы ўсё яшчэ на вашай прыладзе. Дайце ім завяршыць сінхранізацыю на тэлефон, а потым пачніце абнаўленне.",
     "deleteFromServerTitle": "Выдаліць усюды?",
-    "deleteFromServerMessage": "Гэты запіс загружаны, але яшчэ не расшыфраваны. Выдаленне таксама назаўсёды сатрэ копію на серверах Omi, таму ён ніколі не будзе расшыфраваны. Гэта нельга адмяніць.",
+    "deleteFromServerMessage": "Гэты запіс загружаны, але яшчэ не расшыфраваны. Выдаленне таксама назаўсёды сатрэ копію на серверах 小蜗, таму ён ніколі не будзе расшыфраваны. Гэта нельга адмяніць.",
     "deletedRecordingAlreadyTranscribed": "Ужо расшыфравана. Выдаліце размову, каб прыбраць запіс.",
     "deletedRecordingWillBeProcessed": "Апрацоўка гэтага запісу працягнецца. Вы зможаце выдаліць размову, калі яна з’явіцца.",
     "deleteRecordingKeepsConversation": "Выдаленне тут прыбірае копію з тэлефона. Размовы для ўжо транскрыбаваных запісаў застаюцца.",
-    "batteryRestartToRefresh": "Перазагрузіце Omi, каб абнавіць паказанне",
+    "batteryRestartToRefresh": "Перазагрузіце 小蜗, каб абнавіць паказанне",
     "onTheWayAllowanceHeldTitle": "Будуць апрацаваны {date}, калі абновяцца вашыя хвіліны",
     "onTheWayAllowanceHeldUpgrade": "Або апрацуйце іх адразу з абнаўленнем плана",
     "onTheWayDayProcessesOn": "Будуць апрацаваны {date}",
@@ -12280,7 +12280,7 @@
     "storageClearVerifying": "Праверка таго, што засталося…",
     "storageClearDone": "Выдалена {duration}",
     "storageClearPartial": "Выдалена {deleted}. Не атрымалася выдаліць {remaining}.",
-    "storageClearOmiUnreachable": "{duration} ўсё яшчэ на вашым Omi. Падключыце яго і паспрабуйце яшчэ раз.",
+    "storageClearOmiUnreachable": "{duration} ўсё яшчэ на вашым 小蜗. Падключыце яго і паспрабуйце яшчэ раз.",
     "storageClearFailed": "Не атрымалася выдаліць. Паспрабуйце яшчэ раз.",
     "syncDetailsBeingChecked": "Рэзервовыя копіі захаваных размоў",
     "homeLockedTitle": "{count, plural, =1{1 запіс чакае} other{{count} запісаў чакаюць}}",
@@ -12294,7 +12294,7 @@
     "homeRowCouldNotFinish": "Не ўдалося завяршыць «{title}»",
     "homeRowCouldNotFinishUntitled": "Не ўдалося завяршыць размову",
     "homeRecordingCouldNotSend": "Не ўдалося адправіць запіс",
-    "cancelCheckMyOmi": "Праверыць мой Omi",
+    "cancelCheckMyOmi": "Праверыць мой 小蜗",
     "playbackSkipBack": "Назад на {seconds} секунд",
     "pairingHavingTrouble": "Праблемы?",
     "deviceNotUploading": "Не загружаецца",
@@ -12302,9 +12302,9 @@
     "localAudioKeepRecent": "Апошнія 7 дзён",
     "permissionPrimingLocationCta": "Дазволіць доступ да месцазнаходжання",
     "pairingConnecting": "Падключэнне…",
-    "pairingLookingForOmi": "Пошук Omi…",
-    "uploadsSafeOnPhone": "{count, plural, =1{1 запіс захоўваецца на гэтым тэлефоне. Omi працягвае спробы аўтаматычна.} other{Запісы ў бяспецы на гэтым тэлефоне. Колькасць: {count}. Omi працягвае спробы аўтаматычна.}}",
-    "firstMemoryCouldNotStart": "Omi не змог пачаць слухаць. Пакуль гэта можна прапусціць.",
+    "pairingLookingForOmi": "Пошук 小蜗…",
+    "uploadsSafeOnPhone": "{count, plural, =1{1 запіс захоўваецца на гэтым тэлефоне. 小蜗 працягвае спробы аўтаматычна.} other{Запісы ў бяспецы на гэтым тэлефоне. Колькасць: {count}. 小蜗 працягвае спробы аўтаматычна.}}",
+    "firstMemoryCouldNotStart": "小蜗 не змог пачаць слухаць. Пакуль гэта можна прапусціць.",
     "playbackSpeedChange": "Змяніць хуткасць на {speed}",
     "localAudioKeepAlways": "Заўсёды",
     "deviceOnboardingDoubleTapMute": "Мікрафон укл./выкл.",
@@ -12316,59 +12316,59 @@
     "syncCardNoNewRecordings": "Няма новых запісаў для сінхранізацыі",
     "localAudioKeepRecentConfirmTitle": "Захоўваць толькі апошнія 7 дзён?",
     "pairingSetupFailed": "Не ўдалося завяршыць наладжванне. Трымайце прыладу побач з тэлефонам і паспрабуйце яшчэ раз.",
-    "consentPromiseOpenSource": "Omi мае адкрыты зыходны код, таму кожны можа праверыць, як ён працуе.",
-    "deviceCatchUpFromOmi": "з вашага Omi",
+    "consentPromiseOpenSource": "小蜗 мае адкрыты зыходны код, таму кожны можа праверыць, як ён працуе.",
+    "deviceCatchUpFromOmi": "з вашага 小蜗",
     "paywallTrialSavePercent": "Зэканомце {percent}%",
     "localAudioKeepDays": "{days} дзён",
     "permissionPrimingNotificationsSample": "Ваша размова з Sam: 3 напаміны, якія трэба адправіць",
-    "firstMemoryListeningDevice": "Слухае праз ваш Omi",
-    "permissionPrimingBackgroundTitle": "Пакіньце Omi працаваць у фонавым рэжыме",
-    "deviceAlsoCatchingUp": "таксама пераносіцца з вашага Omi",
+    "firstMemoryListeningDevice": "Слухае праз ваш 小蜗",
+    "permissionPrimingBackgroundTitle": "Пакіньце 小蜗 працаваць у фонавым рэжыме",
+    "deviceAlsoCatchingUp": "таксама пераносіцца з вашага 小蜗",
     "localAudioKeepCurrentSubtitle": "Вашы бягучыя налады. Выберыце ніжэй, каб змяніць іх.",
-    "firstMemoryFreeTalkDevice": "Проста гаварыце. Ваш Omi ужо слухае, кнопкі не патрэбныя.",
+    "firstMemoryFreeTalkDevice": "Проста гаварыце. Ваш 小蜗 ужо слухае, кнопкі не патрэбныя.",
     "deviceOnboardingSkipStep": "Прапусціць гэты крок",
     "consentPromiseNoTraining": "Нашы партнёры ў галіне ШІ не навучаюць свае мадэлі на вашых размовах.",
     "speakerTalkTime": "Час маўлення {duration}",
     "deviceSafeOnPhone": "захоўваецца на гэтым тэлефоне",
     "firstMemoryFreeTalkHints": "Напрыклад: над чым вы працуеце, чым любіце займацца або каго ўбачыце на гэтым тыдні.",
-    "pairingReadyTitle": "Ваш Omi гатовы",
+    "pairingReadyTitle": "Ваш 小蜗 гатовы",
     "uploadsNotGoingThrough": "Не ўдаецца загрузіць",
     "pairingAddDeviceHint": "Уключыце прыладу і трымайце яе побач з тэлефонам, затым націсніце «Дадаць прыладу».",
     "pairingAddDevice": "Дадаць прыладу",
-    "localAudioKeepRecentConfirmMessage": "Аўдыя, старэйшае за 7 дзён, будзе выдалена з гэтага тэлефона. Вашы размовы застануцца, як і ўсе копіі ў воблаку, якія захоўвае Omi.",
+    "localAudioKeepRecentConfirmMessage": "Аўдыя, старэйшае за 7 дзён, будзе выдалена з гэтага тэлефона. Вашы размовы застануцца, як і ўсе копіі ў воблаку, якія захоўвае 小蜗.",
     "speakerClipPlay": "Прайграць фрагмент з {time}",
     "syncDetailsCouldNotUpload": "Не ўдалося загрузіць",
-    "firstMemoryFreeTalkPhone": "Проста гаварыце. Пакуль Omi слухае праз ваш тэлефон.",
+    "firstMemoryFreeTalkPhone": "Проста гаварыце. Пакуль 小蜗 слухае праз ваш тэлефон.",
     "consentPromiseEncrypted": "Шыфруюцца пры перадачы і захоўванні.",
     "deviceUploadingQueue": "Загружаецца {duration}",
-    "voiceProfileRecordingInProgress": "Omi зараз запісвае размову. Спачатку завяршыце яе, а потым вярніцеся, каб навучыць Omi вашаму голасу.",
+    "voiceProfileRecordingInProgress": "小蜗 зараз запісвае размову. Спачатку завяршыце яе, а потым вярніцеся, каб навучыць 小蜗 вашаму голасу.",
     "speakerClipStop": "Спыніць фрагмент",
     "localAudioKeepAlwaysSubtitle": "Усе запісы застаюцца на гэтым тэлефоне.",
     "firstMemoryTranscriptPlaceholder": "Вашы словы будуць з'яўляцца тут, пакуль вы гаворыце.",
     "pairingPickerUnavailable": "Не ўдалося адкрыць акно спалучэння. Паспрабуйце яшчэ раз праз хвіліну.",
     "pairingLookingForDevice": "Пошук вашай прылады…",
     "localAudioKeepRecentConfirmAction": "Выдаліць старэйшае аўдыя",
-    "firstMemoryMicrophoneNeeded": "Omi патрэбны мікрафон, каб вас чуць.",
+    "firstMemoryMicrophoneNeeded": "小蜗 патрэбны мікрафон, каб вас чуць.",
     "firstMemoryAllowMicrophone": "Дазволіць доступ да мікрафона",
     "permissionPrimingLocationSample": "Кава з Sam · Цэнтр горада",
     "firstMemoryListeningPhone": "Слухае праз ваш тэлефон",
     "permissionPrimingLocationTitle": "Памятайце, дзе што адбывалася",
-    "firstMemoryFreeTalkTitle": "Раскажыце Omi пра свой тыдзень",
-    "onTheWayMovingFromOmi": "Пераносім аўдыя з вашага Omi на гэты тэлефон. Размовы з'явяцца па меры пераносу.",
+    "firstMemoryFreeTalkTitle": "Раскажыце 小蜗 пра свой тыдзень",
+    "onTheWayMovingFromOmi": "Пераносім аўдыя з вашага 小蜗 на гэты тэлефон. Размовы з'явяцца па меры пераносу.",
     "pairingConnectFailed": "Не ўдалося падключыцца. Праверце, ці гарыць чырвонае святло і ці знаходзіцца прылада побач з тэлефонам, або выберыце іншую прыладу.",
-    "permissionPrimingLocationBody": "Omi адзначае, дзе адбылася кожная размова, каб потым вы маглі знайсці яе па месцы. Гэта можна змяніць у наладах у любы час.",
+    "permissionPrimingLocationBody": "小蜗 адзначае, дзе адбылася кожная размова, каб потым вы маглі знайсці яе па месцы. Гэта можна змяніць у наладах у любы час.",
     "deviceOnboardingEndConversationSaved": "Захавана. Пачалася новая размова.",
     "permissionPrimingNotificationsCta": "Дазволіць апавяшчэнні",
     "localAudioKeepUntilDeleted": "Пакуль вы не выдаліце",
-    "pairingHoldCloseTitle": "Трымайце Omi побач з тэлефонам",
+    "pairingHoldCloseTitle": "Трымайце 小蜗 побач з тэлефонам",
     "consentPromiseDeleteAnytime": "Выдаляйце любую размову або ўсе свае даныя ў любы час.",
     "permissionPrimingNotificationsTitle": "Атрымлівайце напаміны адразу, як яны будуць гатовыя",
     "pairingConnected": "Падключана",
     "localAudioKeepRecentSubtitle": "Апошнія размовы прайграваюцца імгненна. Да 2 ГБ.",
     "playbackSkipForward": "Наперад на {seconds} секунд",
     "voiceProfileNotesOnTheWay": "Вашы нататкі ўжо адпраўляюцца на галоўную",
-    "permissionPrimingNotificationsBody": "Omi дасылае зводкі размоў, напаміны пра задачы і адказы з вашых праграм. Гэта можна змяніць у наладах у любы час.",
-    "pairingWakeStepPress": "Націсніце кнопку, пакуль Omi не завібруе.",
+    "permissionPrimingNotificationsBody": "小蜗 дасылае зводкі размоў, напаміны пра задачы і адказы з вашых праграм. Гэта можна змяніць у наладах у любы час.",
+    "pairingWakeStepPress": "Націсніце кнопку, пакуль 小蜗 не завібруе.",
     "pairingWakeStepLight": "Знайдзіце чырвонае святло — яно можа гарэць пастаянна або міргаць. Чырвонае святло азначае, што прылада ўключана і гатовая да спалучэння. Святло ўжо чырвонае? Усё гатова.",
     "pairingWakeStepClose": "Трымайце прыладу побач з тэлефонам, затым націсніце «Працягнуць».",
     "pairingChooseDifferentDevice": "Выберыце іншую прыладу",
@@ -12381,27 +12381,27 @@
     "pairingHelpLightBlue": "Сіняе: прылада падключана да тэлефона",
     "pairingHelpLightOff": "Святла няма: прылада выключана або разрадзілася. Пастаўце яе на зарадку на некалькі хвілін.",
     "pairingHelpPowerTitle": "Як уключыць і выключыць",
-    "pairingHelpTurnOn": "Каб уключыць: націсніце кнопку, пакуль Omi не завібруе.",
+    "pairingHelpTurnOn": "Каб уключыць: націсніце кнопку, пакуль 小蜗 не завібруе.",
     "pairingHelpTurnOff": "Каб выключыць: утрымлівайце кнопку 3 секунды.",
     "pairingHelpWaitAfterOff": "Толькі што выключылі? Пачакайце некалькі секунд, перш чым уключыць зноў.",
     "pairingHelpStillTitle": "Усё яшчэ не падключаецца?",
-    "pairingHelpKeepClose": "Трымайце Omi зусім побач з тэлефонам і ўключыце Bluetooth.",
-    "pairingHelpRestart": "Выключыце і зноў уключыце Omi, а затым паспрабуйце яшчэ раз.",
+    "pairingHelpKeepClose": "Трымайце 小蜗 зусім побач з тэлефонам і ўключыце Bluetooth.",
+    "pairingHelpRestart": "Выключыце і зноў уключыце 小蜗, а затым паспрабуйце яшчэ раз.",
     "pairingHelpOtherDevices": "Карыстаецеся іншай прыладай? Паглядзіце ўсе прылады з падтрымкай",
     "connectAgentChatApps": "Чат-праграмы",
     "connectClaudeTitle": "Падключыць Claude",
-    "connectClaudeSubtitle": "Гэта зойме каля хвіліны. Дадайце Omi ў Claude адзін раз, і ён будзе працаваць на тэлефоне і камп’ютары.",
-    "connectClaudeStepCopy": "Скапіруем спасылку на сервер Omi",
+    "connectClaudeSubtitle": "Гэта зойме каля хвіліны. Дадайце 小蜗 ў Claude адзін раз, і ён будзе працаваць на тэлефоне і камп’ютары.",
+    "connectClaudeStepCopy": "Скапіруем спасылку на сервер 小蜗",
     "connectClaudeStepCopyBody": "Спасылка будзе ў буферы абмену, калі адкрыецца Claude.",
     "connectClaudeStepAdd": "Устаўце яе ў карыстальніцкі канектар",
-    "connectClaudeStepAddBody": "Claude адкрые форму «Дадаць карыстальніцкі канектар». Назавіце яго Omi і ўстаўце спасылку.",
-    "connectClaudeStepApprove": "Націсніце «Дадаць», потым «Падключыць» і ўвайдзіце ў Omi",
+    "connectClaudeStepAddBody": "Claude адкрые форму «Дадаць карыстальніцкі канектар». Назавіце яго 小蜗 і ўстаўце спасылку.",
+    "connectClaudeStepApprove": "Націсніце «Дадаць», потым «Падключыць» і ўвайдзіце ў 小蜗",
     "connectClaudeStepApproveBody": "Выкарыстайце той жа ўліковы запіс, што і тут, а потым вярніцеся. Мы аўтаматычна праверым падключэнне.",
     "connectClaudeOpen": "Скапіяваць спасылку і адкрыць Claude",
     "disconnectClaude": "Адключыць Claude",
     "disconnectClaudeQuestion": "Адключыць Claude?",
-    "disconnectClaudeMessage": "Claude больш не зможа чытаць вашы ўспаміны, размовы і задачы ў Omi.",
-    "connectAiPromptTitle": "Падключыце Omi да ШІ, якім вы ўжо карыстаецеся",
+    "disconnectClaudeMessage": "Claude больш не зможа чытаць вашы ўспаміны, размовы і задачы ў 小蜗.",
+    "connectAiPromptTitle": "Падключыце 小蜗 да ШІ, якім вы ўжо карыстаецеся",
     "connectAiPromptSubtitle": "Падключыце адзін раз, а потым задавайце пытанні пра размовы, успаміны і задачы.",
     "connectAiPromptChatGptDetail": "Адзін дотык",
     "connectAiPromptClaudeDetail": "Каля хвіліны",
@@ -12411,14 +12411,14 @@
     "connectAgentOtherAgentDetail": "Claude Code, Codex, Cursor і іншыя",
     "connectAiPromptGearHint": "Падключыце ChatGPT, Claude або сваіх агентаў у любы час у наладах.",
     "recapNotifyTitle": "Ваш штодзённы агляд гатовы",
-    "recapNotifyBody": "Omi падсумоўвае ваш дзень: галоўныя моманты, рашэнні і задачы. Уключыце апавяшчэнні, каб атрымліваць кожную зводку адразу, як толькі яна будзе гатовая.",
+    "recapNotifyBody": "小蜗 падсумоўвае ваш дзень: галоўныя моманты, рашэнні і задачы. Уключыце апавяшчэнні, каб атрымліваць кожную зводку адразу, як толькі яна будзе гатовая.",
     "recapNotifyAllow": "Уключыць апавяшчэнні",
     "livePreviewLiveTextReason": "Глядзіце, як вашы словы з'яўляюцца падчас размовы.",
     "paywallTrialFirstChargeOn": "Калі пачаць сёння, першае спісанне каля {date}",
     "storageDeleteFromPhone": "Выдаліць з гэтага тэлефона",
-    "storageDeleteFromOmi": "Выдаліць з вашага Omi",
+    "storageDeleteFromOmi": "Выдаліць з вашага 小蜗",
     "storageDeletePhoneTitle": "Выдаліць {duration} з гэтага тэлефона?",
-    "storageDeleteOmiTitle": "Выдаліць {duration} з вашага Omi?",
+    "storageDeleteOmiTitle": "Выдаліць {duration} з вашага 小蜗?",
     "pairingYourDevices": "Вашы прылады",
     "pairingYourDevicesHint": "Націсніце на прыладу, якую хочаце падключыць.",
     "pairingDeviceNearby": "Паблізу",
@@ -12427,45 +12427,45 @@
     "pairingDeviceCurrent": "Бягучая прылада",
     "pairingDeviceCouldNotConnect": "Не ўдалося падключыцца",
     "pairingDeviceOptions": "Параметры прылады",
-    "pairingRemoveDevice": "Выдаліць з Omi",
-    "pairingRemoveDeviceFailed": "Не ўдалося выдаліць гэту прыладу. Паспрабуйце яшчэ раз або выдаліце яе ў Параметрах > Omi > Аксесуары.",
+    "pairingRemoveDevice": "Выдаліць з 小蜗",
+    "pairingRemoveDeviceFailed": "Не ўдалося выдаліць гэту прыладу. Паспрабуйце яшчэ раз або выдаліце яе ў Параметрах > 小蜗 > Аксесуары.",
     "pairingPairNewDevice": "Спалучыць новую прыладу",
     "pairingNewDeviceHint": "Не бачыце ў спісе? Уключыце яе, паднясіце бліжэй да тэлефона, а потым спалучыце як новую прыладу.",
-    "voiceSetupTitle": "Навучыце Omi распазнаваць галасы",
+    "voiceSetupTitle": "Навучыце 小蜗 распазнаваць галасы",
     "voiceSetupProgress": "Выканана: {done}/{total}",
     "voiceSetupReadyTitle": "Распазнаванне голасу ўключана",
-    "voiceSetupReadyCount": "Галасы, якія распазнае Omi: {count}/{total}",
+    "voiceSetupReadyCount": "Галасы, якія распазнае 小蜗: {count}/{total}",
     "voiceSetupOwnVoice": "Ваш голас",
-    "voiceSetupOwnVoiceDone": "Omi ведае ваш голас",
-    "voiceSetupOwnVoiceTodo": "Каб Omi не блытаў вас з кімсьці іншым",
+    "voiceSetupOwnVoiceDone": "小蜗 ведае ваш голас",
+    "voiceSetupOwnVoiceTodo": "Каб 小蜗 не блытаў вас з кімсьці іншым",
     "voiceSetupCloudAudio": "Аўдыя ў воблаку",
-    "voiceSetupCloudAudioDone": "Запісы захоўваюцца, каб Omi мог вучыцца на іх",
-    "voiceSetupCloudAudioTodo": "Omi вывучае кожны голас па захаваных запісах",
+    "voiceSetupCloudAudioDone": "Запісы захоўваюцца, каб 小蜗 мог вучыцца на іх",
+    "voiceSetupCloudAudioTodo": "小蜗 вывучае кожны голас па захаваных запісах",
     "voiceSetupRemember": "Запамінаць названыя вамі галасы",
-    "voiceSetupRememberDone": "Omi захоўвае кароткі ўзор голасу кожнага названага вамі чалавека",
-    "voiceSetupRememberTodo": "Omi захоўвае кароткі ўзор голасу, калі вы называеце чалавека",
+    "voiceSetupRememberDone": "小蜗 захоўвае кароткі ўзор голасу кожнага названага вамі чалавека",
+    "voiceSetupRememberTodo": "小蜗 захоўвае кароткі ўзор голасу, калі вы называеце чалавека",
     "voiceSetupTurnOn": "Уключыць",
-    "voiceSetupTeach": "Навучыць Omi",
-    "voiceBlockerRememberDetail": "Уключыце, каб Omi распазнаў {name} наступным разам.",
+    "voiceSetupTeach": "Навучыць 小蜗",
+    "voiceBlockerRememberDetail": "Уключыце, каб 小蜗 распазнаў {name} наступным разам.",
     "voiceBlockerCloudTitle": "Аўдыя ў воблаку выключана",
-    "voiceBlockerCloudDetail": "Omi вывучае галасы па захаваных запісах. Уключыце аўдыя ў воблаку, каб Omi распазнаў {name}.",
+    "voiceBlockerCloudDetail": "小蜗 вывучае галасы па захаваных запісах. Уключыце аўдыя ў воблаку, каб 小蜗 распазнаў {name}.",
     "voiceNotSaved": "Голас не захаваны",
     "personVoiceSection": "Голас",
-    "personVoiceRecognized": "Omi распазнае голас {name}",
-    "personVoiceLearning": "Omi вывучае голас {name}…",
+    "personVoiceRecognized": "小蜗 распазнае голас {name}",
+    "personVoiceLearning": "小蜗 вывучае голас {name}…",
     "personVoiceNoSample": "Узору голасу пакуль няма",
-    "personVoiceNoSampleDetail": "Пазначце {name} у размове, і Omi захавае кароткі ўзор голасу.",
-    "personVoiceNeedsSeconds": "Яшчэ каля {seconds} s выразнай гаворкі ад {name} — і Omi вывучыць голас.",
-    "confidenceNextVoiceSetup": "Omi таксама патрэбны ўзор голасу {name}. Спачатку скончыце наладжванне голасу ў раздзеле «Людзі».",
-    "confidenceNextVoiceLabel": "Omi таксама патрэбны ўзор голасу {name}. Пазначце гэтага чалавека ў размове.",
+    "personVoiceNoSampleDetail": "Пазначце {name} у размове, і 小蜗 захавае кароткі ўзор голасу.",
+    "personVoiceNeedsSeconds": "Яшчэ каля {seconds} s выразнай гаворкі ад {name} — і 小蜗 вывучыць голас.",
+    "confidenceNextVoiceSetup": "小蜗 таксама патрэбны ўзор голасу {name}. Спачатку скончыце наладжванне голасу ў раздзеле «Людзі».",
+    "confidenceNextVoiceLabel": "小蜗 таксама патрэбны ўзор голасу {name}. Пазначце гэтага чалавека ў размове.",
     "peopleDeletePartial": "Не ўдалося выдаліць усіх: выдалена {deleted}/{total}. Паспрабуйце яшчэ раз выдаліць астатніх.",
-    "voiceProfileEndToTeach": "Omi зараз запісвае размову. Завяршыце яе: Omi захавае запіс як звычайна, а потым пачне слухаць ваш голас.",
+    "voiceProfileEndToTeach": "小蜗 зараз запісвае размову. Завяршыце яе: 小蜗 захавае запіс як звычайна, а потым пачне слухаць ваш голас.",
     "voiceProfileEndAndTeach": "Завяршыць размову і навучыць",
     "voiceProfileCouldNotEnd": "Не ўдалося завяршыць размову. Паспрабуйце яшчэ раз.",
-    "voiceSetupReadyEmpty": "Назавіце кагосьці ў размове, і Omi вывучыць голас",
+    "voiceSetupReadyEmpty": "Назавіце кагосьці ў размове, і 小蜗 вывучыць голас",
     "storageOnThisPhone": "На гэтым тэлефоне",
-    "storageOnYourOmi": "На вашым Omi",
-    "storageOnPhoneAndOmi": "На гэтым тэлефоне {phone} · На вашым Omi {device}",
+    "storageOnYourOmi": "На вашым 小蜗",
+    "storageOnPhoneAndOmi": "На гэтым тэлефоне {phone} · На вашым 小蜗 {device}",
     "storageDeletePendingTitle": "Выдаліць {duration} аўдыё?",
     "phoneKeptAudioTitle": "{duration} на вашым тэлефоне",
     "phoneKeptAudioSubtitle": "Гэты запіс перавышае ваш ліміт хвілін у воблаку за гэты месяц. Тэлефон бясплатна расшыфруе яго падчас зарадкі.",
@@ -12502,7 +12502,7 @@
     "onDeviceModelSwitchTitle": "Пераключыць мадэль распазнавання маўлення?",
     "onDeviceModelSwitchMessage": "Бягучая мадэль будзе выдалена з гэтага тэлефона, а {model} ({size}) будзе спампавана.",
     "onDeviceModelSwitch": "Пераключыць",
-    "firmwareBatteryNeedsCharger": "Пакладзіце Omi на зарадную прыладу для абнаўлення. Паказанне батарэі можа быць неактуальным.",
+    "firmwareBatteryNeedsCharger": "Пакладзіце 小蜗 на зарадную прыладу для абнаўлення. Паказанне батарэі можа быць неактуальным.",
     "providerCards": "Provider cards",
     "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
     "providerUnifiedChannel": "Unified channel",
@@ -12562,12 +12562,12 @@
     "consentDataMessageLocal": "XiaoWo працуе на гэтым прыладзе. Размовы, запісы і асабістая інфармацыя па змаўчанні застаюцца на гэтым прыладзе. Даныя перадаюцца трэцяй асобе толькі тады, калі вы актывуеце хмарнага правайдэра для гэтай паслугі ў картках правайдэраў.",
     "myGoal": "Моя мета",
     "recordingPaused": "Запіс паўзаваны",
-    "microphoneAccessDescription": "Omi патрабуе доступ да мікрофона для запісу вашых размаў і прадастаўлення транскрыпцый.",
-    "deviceOnboardingTranscriptionTitle": "Скажыце нешта свайму Omi",
+    "microphoneAccessDescription": "小蜗 патрабуе доступ да мікрофона для запісу вашых размаў і прадастаўлення транскрыпцый.",
+    "deviceOnboardingTranscriptionTitle": "Скажыце нешта свайму 小蜗",
     "deviceOnboardingTranscriptionSubtitle": "Скажыце некалькі слоў і паглядзіце, як яны з'яўляюцца ў рэальным часе",
     "deviceOnboardingGoodJob": "Выдатна!",
     "guidedVoiceExperience": "{part, select, unavailable{Voice transcription is unavailable right now. Type your answer instead.} type{Type Your Answer Instead} typing{Your answer} heard{Here's what I heard} transcribing{Got it, transcribing…} confirm{Use This Answer} answer{Save Answer} retry{Try Speaking Again} title{Here's what I'll remember} question{What should I focus on this week?} fallback{I’ll use these to help you.} thinking{Thinking about your answers…} failed{We couldn't transcribe that answer. You can type it instead or try speaking again.} engine{The microphone couldn't start. Try again or type your answer instead.} retryTranscription{Retry transcription} namePrompt{My name is ___, and I usually ___.} other{}}",
     "speakerTagPromptProgress": "{current} з {total}",
-    "voiceIntroduction": "{part, select, title{Let Omi get to know you} intro{Finish four short sentences out loud. This helps Omi recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell Omi more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
+    "voiceIntroduction": "{part, select, title{Let 小蜗 get to know you} intro{Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell 小蜗 more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
     "phoneMicRecording": "Запіс з мікрафона тэлефона"
 }

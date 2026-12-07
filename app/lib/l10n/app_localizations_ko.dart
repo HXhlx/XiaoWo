@@ -12,7 +12,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sessionExpiredSignInAgain => '세션이 만료되었습니다. 다시 로그인하세요.';
 
   @override
-  String get appTitle => 'Omi';
+  String get appTitle => '小蜗';
 
   @override
   String get conversationTab => '대화';
@@ -356,7 +356,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get unableToFetchApps => '앱을 가져올 수 없습니다 :(\n\n인터넷 연결을 확인하고 다시 시도해 주세요.';
 
   @override
-  String get aboutOmi => 'Omi 소개';
+  String get aboutOmi => '小蜗 소개';
 
   @override
   String get privacyPolicy => '개인정보 처리방침';
@@ -455,7 +455,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get autoSyncDescription => '기기가 연결되면 오프라인 녹음을 자동으로 동기화합니다';
 
   @override
-  String get omiButtonActions => 'Omi 버튼 동작';
+  String get omiButtonActions => '小蜗 버튼 동작';
 
   @override
   String get deviceSettings => '기기 설정';
@@ -473,7 +473,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get developerSettings => '개발자 설정';
 
   @override
-  String get getOmiForMac => 'Mac용 Omi 다운로드';
+  String get getOmiForMac => 'Mac용 小蜗 다운로드';
 
   @override
   String get referralProgram => '추천 프로그램';
@@ -554,7 +554,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get unpairAndForget => '기기 페어링 해제 및 삭제';
 
   @override
-  String get deviceDisconnectedMessage => 'Omi 기기의 연결이 해제되었습니다 😔';
+  String get deviceDisconnectedMessage => '小蜗 기기의 연결이 해제되었습니다 😔';
 
   @override
   String get deviceUnpairedMessage => '기기 페어링이 해제되었습니다. 설정 > Bluetooth로 이동하여 기기를 삭제하면 페어링 해제가 완료됩니다.';
@@ -569,7 +569,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deviceNotConnected => '기기가 연결되지 않음';
 
   @override
-  String get connectDeviceMessage => 'Omi 기기를 연결하여\n기기 설정 및 사용자 지정에 접근하세요';
+  String get connectDeviceMessage => '小蜗 기기를 연결하여\n기기 설정 및 사용자 지정에 접근하세요';
 
   @override
   String get deviceInfoSection => '기기 정보';
@@ -584,7 +584,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get v2Undetected => '오프라인 동기화를 사용할 수 없음';
 
   @override
-  String get v2UndetectedMessage => '오프라인 동기화를 사용하려면 SD 카드 저장소가 있는 연결된 Omi 기기가 필요합니다. 현재 기기는 이를 지원하지 않습니다.';
+  String get v2UndetectedMessage => '오프라인 동기화를 사용하려면 SD 카드 저장소가 있는 연결된 小蜗 기기가 필요합니다. 현재 기기는 이를 지원하지 않습니다.';
 
   @override
   String get endConversation => '대화 종료';
@@ -692,7 +692,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get docs => '문서';
 
   @override
-  String get yourOmiInsights => 'Omi 인사이트';
+  String get yourOmiInsights => '小蜗 인사이트';
 
   @override
   String get today => '오늘';
@@ -761,7 +761,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get shareStatsMessage => '내 Omi 통계를 공유합니다! (omi.me - 항상 켜져 있는 AI 어시스턴트)';
+  String get shareStatsMessage => '내 小蜗 통계를 공유합니다! (omi.me - 항상 켜져 있는 AI 어시스턴트)';
 
   @override
   String get sharePeriodToday => '오늘 Omi는:';
@@ -805,7 +805,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noLogFilesFound => '로그 파일을 찾을 수 없습니다.';
 
   @override
-  String get omiDebugLog => 'Omi 디버그 로그';
+  String get omiDebugLog => '小蜗 디버그 로그';
 
   @override
   String get logShared => '로그가 공유되었습니다';
@@ -995,7 +995,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get addWordsDesc => '이름, 용어 또는 일반적이지 않은 단어';
 
   @override
-  String get vocabularyHint => 'Omi, Callie, OpenAI';
+  String get vocabularyHint => '小蜗, Callie, OpenAI';
 
   @override
   String get connect => '연결';
@@ -1442,7 +1442,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get freeMinutesMonth => '월 300분 무료 포함. ';
 
   @override
-  String get omiUnlimited => 'Omi Unlimited';
+  String get omiUnlimited => '小蜗 Unlimited';
 
   @override
   String get hostRequired => '호스트가 필요합니다';
@@ -1564,7 +1564,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get omiTranscription => 'Omi 음성 변환';
+  String get omiTranscription => '小蜗 음성 변환';
 
   @override
   String get instantSpeakerLabels => '즉시 화자 레이블 지정';
@@ -1796,7 +1796,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tryAgain => '다시 시도';
 
   @override
-  String get connectOmiOmiGlass => 'Omi / OmiGlass 연결';
+  String get connectOmiOmiGlass => '小蜗 / OmiGlass 연결';
 
   @override
   String get continueWithoutDevice => '기기 없이 계속';
@@ -1829,7 +1829,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get termsOfUse => '이용약관';
 
   @override
-  String get omiYourAiCompanion => 'Omi – 당신의 AI 동반자';
+  String get omiYourAiCompanion => '小蜗 – 당신의 AI 동반자';
 
   @override
   String get captureEveryMoment => 'Omi가 대화를 기록하고 요약과 할 일을\n대신 작성해 드려요.';
@@ -1844,7 +1844,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get microphonePermission => '마이크 권한';
 
   @override
-  String get permissionGrantedNow => '권한이 부여되었습니다! 이제:\n\n워치에서 Omi 앱을 열고 아래의 \"계속\"을 탭하세요';
+  String get permissionGrantedNow => '권한이 부여되었습니다! 이제:\n\n워치에서 小蜗 앱을 열고 아래의 \"계속\"을 탭하세요';
 
   @override
   String get needMicrophonePermission =>
@@ -1858,7 +1858,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get troubleshootingSteps =>
-      '문제 해결:\n\n1. 워치에 Omi가 설치되어 있는지 확인\n2. 워치에서 Omi 앱 열기\n3. 권한 팝업 찾기\n4. 메시지가 나타나면 \"허용\" 탭\n5. 워치의 앱이 닫힙니다 - 다시 열기\n6. 돌아와서 iPhone에서 \"계속\" 탭';
+      '문제 해결:\n\n1. 워치에 Omi가 설치되어 있는지 확인\n2. 워치에서 小蜗 앱 열기\n3. 권한 팝업 찾기\n4. 메시지가 나타나면 \"허용\" 탭\n5. 워치의 앱이 닫힙니다 - 다시 열기\n6. 돌아와서 iPhone에서 \"계속\" 탭';
 
   @override
   String get recordingStartedSuccessfully => '녹음이 성공적으로 시작되었습니다!';
@@ -2367,7 +2367,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get privacyPolicyTitle => '개인정보 보호정책';
 
   @override
-  String get omiSttProvider => 'Omi';
+  String get omiSttProvider => '小蜗';
 
   @override
   String labelCopied(String label) {
@@ -2503,7 +2503,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get youreAllSet => '준비 완료!';
 
   @override
-  String get startUsingOmi => 'Omi 사용 시작';
+  String get startUsingOmi => '小蜗 사용 시작';
 
   @override
   String get back => '뒤로';
@@ -2729,7 +2729,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get createNewApp => '새 앱 만들기';
 
   @override
-  String get buildSubmitCustomOmiApp => '사용자 정의 Omi 앱을 빌드하고 제출하세요';
+  String get buildSubmitCustomOmiApp => '사용자 정의 小蜗 앱을 빌드하고 제출하세요';
 
   @override
   String get submittingYourApp => '앱을 제출하는 중…';
@@ -2774,7 +2774,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get makeMyAppPublic => '내 앱을 공개로 만들기';
 
   @override
-  String get submitAppTermsAgreement => '이 앱을 제출함으로써 Omi AI의 서비스 약관 및 개인정보 보호정책에 동의합니다';
+  String get submitAppTermsAgreement => '이 앱을 제출함으로써 小蜗 AI의 서비스 약관 및 개인정보 보호정책에 동의합니다';
 
   @override
   String get submitApp => '앱 제출';
@@ -2816,7 +2816,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dataAccessNotice => '데이터 접근 알림';
 
   @override
-  String get dataAccessWarning => '이 앱은 귀하의 데이터에 접근합니다. Omi AI는 이 앱이 귀하의 데이터를 사용, 수정 또는 삭제하는 방법에 대해 책임지지 않습니다';
+  String get dataAccessWarning => '이 앱은 귀하의 데이터에 접근합니다. 小蜗 AI는 이 앱이 귀하의 데이터를 사용, 수정 또는 삭제하는 방법에 대해 책임지지 않습니다';
 
   @override
   String get installApp => '앱 설치';
@@ -3153,7 +3153,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro로 업그레이드';
 
   @override
-  String get getOmiDevice => 'Omi 장치 받기';
+  String get getOmiDevice => '小蜗 장치 받기';
 
   @override
   String get loadingMemories => '추억 로드 중…';
@@ -3287,7 +3287,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nameMustBeAtLeast2Characters => '이름은 최소 2자 이상이어야 합니다';
 
   @override
-  String get tellUsHowYouWouldLikeToBeAddressed => '어떻게 불리기를 원하시는지 알려주세요. 이는 Omi 경험을 개인화하는 데 도움이 됩니다.';
+  String get tellUsHowYouWouldLikeToBeAddressed => '어떻게 불리기를 원하시는지 알려주세요. 이는 小蜗 경험을 개인화하는 데 도움이 됩니다.';
 
   @override
   String charactersCount(int count) {
@@ -3364,7 +3364,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get preferences => '환경설정';
 
   @override
-  String get helpImproveOmiBySharing => '익명화된 분석 데이터를 공유하여 Omi 개선 돕기';
+  String get helpImproveOmiBySharing => '익명화된 분석 데이터를 공유하여 小蜗 개선 돕기';
 
   @override
   String get deleteAccount => '계정 삭제';
@@ -3423,7 +3423,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get triggersWhenDaySummaryGenerated => '일일 요약이 생성되면 트리거됩니다.';
 
   @override
-  String get tryLatestExperimentalFeatures => 'Omi 팀의 최신 실험적 기능을 사용해 보세요.';
+  String get tryLatestExperimentalFeatures => '小蜗 팀의 최신 실험적 기능을 사용해 보세요.';
 
   @override
   String get transcriptionServiceDiagnosticStatus => '녹취 서비스 진단 상태';
@@ -3780,7 +3780,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get holdOnPreparingForm => '잠시만요, 양식을 준비하고 있습니다';
 
   @override
-  String get bySubmittingYouAgreeToOmi => '제출하면 Omi ';
+  String get bySubmittingYouAgreeToOmi => '제출하면 小蜗 ';
 
   @override
   String get termsAndPrivacyPolicy => '이용약관 및 개인정보 처리방침';
@@ -3933,7 +3933,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get issueActivatingApp => '이 앱을 활성화하는 데 문제가 발생했습니다. 다시 시도해 주세요.';
 
   @override
-  String get dataAccessNoticeDescription => '이 앱은 귀하의 데이터에 액세스합니다. Omi AI는 이 앱에 의한 데이터 사용, 수정 또는 삭제에 대해 책임지지 않습니다';
+  String get dataAccessNoticeDescription => '이 앱은 귀하의 데이터에 액세스합니다. 小蜗 AI는 이 앱에 의한 데이터 사용, 수정 또는 삭제에 대해 책임지지 않습니다';
 
   @override
   String get copyUrl => 'URL 복사';
@@ -4018,14 +4018,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get omiApiKeys => 'Omi API 키';
+  String get omiApiKeys => '小蜗 API 키';
 
   @override
-  String get apiKeysDescription =>
-      'API 키는 앱이 Omi 서버와 통신할 때 인증에 사용됩니다. 애플리케이션이 메모리를 생성하고 다른 Omi 서비스에 안전하게 접근할 수 있게 합니다.';
+  String get apiKeysDescription => 'API 키는 앱이 小蜗 서버와 통신할 때 인증에 사용됩니다. 애플리케이션이 메모리를 생성하고 다른 小蜗 서비스에 안전하게 접근할 수 있게 합니다.';
 
   @override
-  String get aboutOmiApiKeys => 'Omi API 키 정보';
+  String get aboutOmiApiKeys => '小蜗 API 키 정보';
 
   @override
   String get yourNewKey => '새 키:';
@@ -4243,7 +4242,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get omiTraining => 'Omi 훈련';
+  String get omiTraining => '小蜗 훈련';
 
   @override
   String get trainingDataProgram => '훈련 데이터 프로그램';
@@ -4518,7 +4517,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get minutes => '분';
 
   @override
-  String get omiHas => 'Omi:';
+  String get omiHas => '小蜗:';
 
   @override
   String get premiumMinutesUsed => '프리미엄 분 사용됨.';
@@ -4874,7 +4873,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get enableApps => '앱 활성화';
 
   @override
-  String get omiAppName => 'Omi';
+  String get omiAppName => '小蜗';
 
   @override
   String get showMore => '더 보기 ↓';
@@ -4898,16 +4897,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get checkingAppleWatch => 'Apple Watch 확인 중…';
 
   @override
-  String get installOmiOnAppleWatch => 'Apple Watch에\nOmi 설치';
+  String get installOmiOnAppleWatch => 'Apple Watch에\n小蜗 설치';
 
   @override
-  String get installOmiOnAppleWatchDescription => 'Omi와 함께 Apple Watch를 사용하려면 먼저 시계에 Omi 앱을 설치해야 합니다.';
+  String get installOmiOnAppleWatchDescription => 'Omi와 함께 Apple Watch를 사용하려면 먼저 시계에 小蜗 앱을 설치해야 합니다.';
 
   @override
-  String get openOmiOnAppleWatch => 'Apple Watch에서\nOmi 열기';
+  String get openOmiOnAppleWatch => 'Apple Watch에서\n小蜗 열기';
 
   @override
-  String get openOmiOnAppleWatchDescription => 'Omi 앱이 Apple Watch에 설치되어 있습니다. 앱을 열고 시작을 탭하세요.';
+  String get openOmiOnAppleWatchDescription => '小蜗 앱이 Apple Watch에 설치되어 있습니다. 앱을 열고 시작을 탭하세요.';
 
   @override
   String get openWatchApp => 'Watch 앱 열기';
@@ -4923,7 +4922,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appleWatchConnectedSuccessfully => 'Apple Watch가 성공적으로 연결되었습니다!';
 
   @override
-  String get appleWatchNotReachable => 'Apple Watch에 아직 연결할 수 없습니다. 시계에서 Omi 앱이 열려 있는지 확인하세요.';
+  String get appleWatchNotReachable => 'Apple Watch에 아직 연결할 수 없습니다. 시계에서 小蜗 앱이 열려 있는지 확인하세요.';
 
   @override
   String errorCheckingConnection(String error) {
@@ -4998,7 +4997,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noSummary => '요약 없음';
 
   @override
-  String get updateOmiFirmware => 'Omi 펌웨어 업데이트';
+  String get updateOmiFirmware => '小蜗 펌웨어 업데이트';
 
   @override
   String get anErrorOccurredTryAgain => '오류가 발생했습니다. 다시 시도해 주세요.';
@@ -5168,7 +5167,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wrappedNoDataAvailable => '데이터가 없습니다';
 
   @override
-  String get wrappedOmiLifeRecap => 'Omi 라이프 요약';
+  String get wrappedOmiLifeRecap => '小蜗 라이프 요약';
 
   @override
   String get wrappedSwipeUpToBegin => '위로 스와이프하여 시작';
@@ -5625,7 +5624,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noRecordings => '녹음 없음';
 
   @override
-  String get audioFromOmiWillAppearHere => 'Omi 장치의 오디오가 여기에 표시됩니다';
+  String get audioFromOmiWillAppearHere => '小蜗 장치의 오디오가 여기에 표시됩니다';
 
   @override
   String get deleteProcessed => '처리된 항목 삭제';
@@ -5895,7 +5894,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get omiTranscriptionOptimized => 'Omi 실시간 전사는 실시간 대화를 위해 만들어졌으며 누가 무엇을 말했는지 표시합니다.';
+  String get omiTranscriptionOptimized => '小蜗 실시간 전사는 실시간 대화를 위해 만들어졌으며 누가 무엇을 말했는지 표시합니다.';
 
   @override
   String get reset => '초기화';
@@ -5983,7 +5982,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get writeReviewOptional => '리뷰 작성 (선택사항)';
 
   @override
-  String get setupQuestionsIntro => '몇 가지 질문에 답변하여 Omi 개선을 도와주세요. 🫶 💜';
+  String get setupQuestionsIntro => '몇 가지 질문에 답변하여 小蜗 개선을 도와주세요. 🫶 💜';
 
   @override
   String get setupQuestionProfession => '1. 직업이 무엇인가요?';
@@ -6503,10 +6502,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get batteryFullyChargedTitle => 'Omi가 완전히 충전되었습니다';
 
   @override
-  String get batteryFullyChargedBody => 'Omi 기기가 완전히 충전되었습니다. 이제 플러그를 뽑으셔도 됩니다!';
+  String get batteryFullyChargedBody => '小蜗 기기가 완전히 충전되었습니다. 이제 플러그를 뽑으셔도 됩니다!';
 
   @override
-  String get deviceDisconnectedNotificationTitle => 'Omi 기기가 연결 해제되었습니다';
+  String get deviceDisconnectedNotificationTitle => '小蜗 기기가 연결 해제되었습니다';
 
   @override
   String get deviceDisconnectedNotificationBody => 'Omi를 계속 사용하려면 다시 연결해 주세요.';
@@ -6516,7 +6515,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String firmwareUpdateAvailableDescription(String version) {
-    return 'Omi 기기에 새 펌웨어 업데이트($version)를 사용할 수 있습니다. 지금 업데이트하시겠습니까?';
+    return '小蜗 기기에 새 펌웨어 업데이트($version)를 사용할 수 있습니다. 지금 업데이트하시겠습니까?';
   }
 
   @override
@@ -6791,7 +6790,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nextButton => '다음';
 
   @override
-  String get connectOmiDevice => 'Omi 장치 연결';
+  String get connectOmiDevice => '小蜗 장치 연결';
 
   @override
   String planSwitchingDescriptionWithTitle(String title) {
@@ -6820,7 +6819,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get transcriptionJsonPlaceholder => 'JSON 구성을 여기에 붙여넣으세요…';
 
   @override
-  String get transcriptionSourceOmi => 'Omi';
+  String get transcriptionSourceOmi => '小蜗';
 
   @override
   String get pricePlaceholder => '0.00';
@@ -6844,7 +6843,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get actionItemReminderTitle => 'Omi 알림';
+  String get actionItemReminderTitle => '小蜗 알림';
 
   @override
   String deviceDisconnectedTitle(String deviceName) {
@@ -6979,13 +6978,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get accountAddSignInMethod => '로그인 방법 추가';
 
   @override
-  String get accountAddSignInMethodDetails => '이 Omi 계정에 로그인할 방법을 추가하세요. 요금제, 녹음, 연동은 이 계정에 그대로 유지됩니다.';
+  String get accountAddSignInMethodDetails => '이 小蜗 계정에 로그인할 방법을 추가하세요. 요금제, 녹음, 연동은 이 계정에 그대로 유지됩니다.';
 
   @override
   String get accountSignInConflictTitle => '이 로그인 방법은 다른 계정에 연결되어 있습니다';
 
   @override
-  String get accountSignInConflictDetails => '현재 계정에 로그인된 상태입니다. 요금제, 녹음, 연동은 각 Omi 계정에 그대로 유지됩니다.';
+  String get accountSignInConflictDetails => '현재 계정에 로그인된 상태입니다. 요금제, 녹음, 연동은 각 小蜗 계정에 그대로 유지됩니다.';
 
   @override
   String get accountSignInMethodAdded => '로그인 방법이 추가되었습니다';
@@ -7614,13 +7613,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportAnIssue => '문제 신고';
 
   @override
-  String get pairingTitleOmi => 'Omi 전원 켜기';
+  String get pairingTitleOmi => '小蜗 전원 켜기';
 
   @override
   String get pairingDescOmi => 'Omi가 진동할 때까지 버튼을 누르세요. 빨간 불은 전원이 켜져 페어링할 준비가 됐다는 뜻입니다.';
 
   @override
-  String get pairingTitleOmiDevkit => 'Omi DevKit를 페어링 모드로 전환';
+  String get pairingTitleOmiDevkit => '小蜗 DevKit를 페어링 모드로 전환';
 
   @override
   String get pairingDescOmiDevkit => '버튼을 한 번 눌러 전원을 켜세요. 페어링 모드에서 LED가 보라색으로 깜빡입니다.';
@@ -7665,7 +7664,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingTitleAppleWatch => 'Apple Watch 연결';
 
   @override
-  String get pairingDescAppleWatch => 'Apple Watch에 Omi 앱을 설치하고 열어서 앱에서 연결을 탭하세요.';
+  String get pairingDescAppleWatch => 'Apple Watch에 小蜗 앱을 설치하고 열어서 앱에서 연결을 탭하세요.';
 
   @override
   String get pairingTitleNeoOne => 'Neo One를 페어링 모드로 전환';
@@ -8142,7 +8141,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get omisStorage => 'Omi 저장소';
+  String get omisStorage => '小蜗 저장소';
 
   @override
   String get phoneStorage => '휴대폰 저장소';
@@ -8572,7 +8571,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appleHealthFeatureSecureTitle => '보안 동기화';
 
   @override
-  String get appleHealthFeatureSecureDesc => 'Apple Health 데이터는 비공개로 Omi 계정과 동기화됩니다.';
+  String get appleHealthFeatureSecureDesc => 'Apple Health 데이터는 비공개로 小蜗 계정과 동기화됩니다.';
 
   @override
   String get appleHealthDeniedTitle => 'Apple Health 접근이 거부됨';
@@ -8623,7 +8622,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deletePauseReturnLine => '로그인 상태가 유지됩니다. 언제든 녹음을 다시 시작할 수 있습니다. 구독은 변경 없이 계속됩니다.';
 
   @override
-  String get pauseOmiButton => 'Omi 일시 중지';
+  String get pauseOmiButton => '小蜗 일시 중지';
 
   @override
   String get continueDeletingButton => '삭제 계속하기';
@@ -8794,7 +8793,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get chatQuotaSubtitle => 'AI chat messages used with Omi this month.';
+  String get chatQuotaSubtitle => 'AI chat messages used with 小蜗 this month.';
 
   @override
   String get chatQuotaExceededReply => '월간 한도에 도달했습니다. 제한 없이 Omi와 계속 채팅하려면 업그레이드하세요.';
@@ -8989,7 +8988,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get syncStepUpload => '동기화';
 
   @override
-  String get syncStepUploadDesc => '녹음이 Omi 서버로 전송됩니다';
+  String get syncStepUploadDesc => '녹음이 小蜗 서버로 전송됩니다';
 
   @override
   String get syncStepProcess => '전사';
@@ -9047,7 +9046,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get syncCardThrottlePaused => '동기화가 잠시 일시 중지되었습니다 — 자동으로 다시 시작됩니다';
 
   @override
-  String get syncCardBackendBusy => 'Omi 서버가 혼잡합니다 — 용량이 확보되는 대로 녹음이 동기화됩니다';
+  String get syncCardBackendBusy => '小蜗 서버가 혼잡합니다 — 용량이 확보되는 대로 녹음이 동기화됩니다';
 
   @override
   String get unableToDetermineFirmwareVersion => '현재 펌웨어 버전을 확인할 수 없습니다';
@@ -9083,11 +9082,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backgroundModeTitle => '백그라운드 모드';
 
   @override
-  String get backgroundModeDescription => '앱을 완전히 닫아도 Omi 녹음을 계속 유지합니다.';
+  String get backgroundModeDescription => '앱을 완전히 닫아도 小蜗 녹음을 계속 유지합니다.';
 
   @override
   String get backgroundModeUnavailable =>
-      '호환되는 기기가 연결되어 있지 않아 백그라운드 모드를 사용할 수 없습니다. 이 기능을 사용하려면 Omi, OpenGlass 또는 Friend Pendant 기기를 연결하세요.';
+      '호환되는 기기가 연결되어 있지 않아 백그라운드 모드를 사용할 수 없습니다. 이 기능을 사용하려면 小蜗, OpenGlass 또는 Friend Pendant 기기를 연결하세요.';
 
   @override
   String get regenerateRecap => '요약 재생성';
@@ -9105,10 +9104,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recapRegenerateNoConversations => '이 날짜에 요약할 대화가 없습니다.';
 
   @override
-  String get syncCustomSttWarningTitle => '동기화는 Omi 전사를 사용합니다';
+  String get syncCustomSttWarningTitle => '동기화는 小蜗 전사를 사용합니다';
 
   @override
-  String get syncCustomSttWarningMessage => '직접 설정한 전사 제공자를 사용 중입니다. 이 녹음을 동기화하면 Omi 서버에서 전사되며 요금제의 전사 한도에 포함됩니다.';
+  String get syncCustomSttWarningMessage => '직접 설정한 전사 제공자를 사용 중입니다. 이 녹음을 동기화하면 小蜗 서버에서 전사되며 요금제의 전사 한도에 포함됩니다.';
 
   @override
   String get chestCameraTitle => '체스트 카메라';
@@ -9130,7 +9129,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get transcribeLaterDescription => '지금 녹음하고 원할 때 전사하세요. 그때까지 오디오는 휴대폰에 보관됩니다.';
 
   @override
-  String get transcribeLaterNote => '휴대폰 마이크, Omi 및 Limitless 기기에서 사용할 수 있습니다. 직접 업로드하기 전까지 오디오는 휴대폰에만 보관됩니다.';
+  String get transcribeLaterNote => '휴대폰 마이크, 小蜗 및 Limitless 기기에서 사용할 수 있습니다. 직접 업로드하기 전까지 오디오는 휴대폰에만 보관됩니다.';
 
   @override
   String get transcribeLaterStorageFull => '휴대폰 저장 공간이 부족해 녹음이 일시 중지되었습니다. 공간을 확보하거나 녹음을 업로드하면 자동으로 다시 시작됩니다.';
@@ -9175,7 +9174,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get memoryProvenanceAndroid => 'Android';
 
   @override
-  String get deviceTutorial => 'Omi 사용법';
+  String get deviceTutorial => '小蜗 사용법';
 
   @override
   String get deviceOnboardingAskQuestionTitle => 'Omi에게 질문하기';
@@ -9250,7 +9249,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deviceOnboardingFinish => '완료';
 
   @override
-  String get deviceOnboardingIntroTitle => 'Omi 알아보기';
+  String get deviceOnboardingIntroTitle => '小蜗 알아보기';
 
   @override
   String get deviceOnboardingIntroSubtitle => '간단한 체험 안내입니다.';
@@ -9297,7 +9296,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get raybanMetaSetupDescription =>
-      'Ray-Ban Meta 안경을 대화 및 시각적 컨텍스트를 위한 Omi 캡처 기기로 사용하세요. Omi가 Meta AI 앱을 열어 안경을 연결합니다.';
+      'Ray-Ban Meta 안경을 대화 및 시각적 컨텍스트를 위한 小蜗 캡처 기기로 사용하세요. Omi가 Meta AI 앱을 열어 안경을 연결합니다.';
 
   @override
   String get raybanMetaOpenMetaAI => 'Meta AI를 통해 연결';
@@ -9600,7 +9599,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get accountCutoverUpdateRequiredTitle => '업데이트가 필요합니다';
 
   @override
-  String get accountCutoverUpdateRequiredMessage => '계정 마이그레이션 이후에도 계속하려면 최신 Omi 앱을 설치하세요.';
+  String get accountCutoverUpdateRequiredMessage => '계정 마이그레이션 이후에도 계속하려면 최신 小蜗 앱을 설치하세요.';
 
   @override
   String get accountCutoverMigrationInProgressTitle => '마이그레이션 진행 중';
@@ -10163,7 +10162,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get diagnosticsExportTitle => 'Omi 기기 진단';
+  String get diagnosticsExportTitle => '小蜗 기기 진단';
 
   @override
   String get diagnosticsFailBadge => '실패';
@@ -10276,8 +10275,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get selectFirmwareZip => '펌웨어 ZIP 파일 선택';
 
   @override
-  String get customFirmwareWarning =>
-      '사용자 지정 펌웨어를 설치하면 기기가 작동하지 않을 수 있습니다. 올바른 Omi 펌웨어 빌드인지 확인하고, 업데이트 중에는 연결을 끊지 마세요.';
+  String get customFirmwareWarning => '사용자 지정 펌웨어를 설치하면 기기가 작동하지 않을 수 있습니다. 올바른 小蜗 펌웨어 빌드인지 확인하고, 업데이트 중에는 연결을 끊지 마세요.';
 
   @override
   String get firmwareFlashed => '펌웨어 설치 완료';
@@ -10449,7 +10447,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get startupFailedMessage => 'Omi를 시작하는 동안 문제가 발생했습니다. 연결 상태를 확인한 후 다시 시도하세요.';
 
   @override
-  String get startupFailedConfigMessage => '이 Omi 빌드에 구성 문제가 있습니다. 기기 문제가 아닙니다. 아래 세부 정보를 포함하여 지원팀에 문의하세요.';
+  String get startupFailedConfigMessage => '이 小蜗 빌드에 구성 문제가 있습니다. 기기 문제가 아닙니다. 아래 세부 정보를 포함하여 지원팀에 문의하세요.';
 
   @override
   String get discardRecordingTitle => '녹음을 삭제할까요?';
@@ -10925,7 +10923,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get captureIngressNeedsReconnectExplanation =>
-      '앱이 더 이상 Omi 기기에서 오디오를 받지 못하며 자동으로 연결을 복구하지 못했습니다. 기기의 연결을 해제한 후 다시 연결하세요 — 기기 설정에서 또는 전원을 껐다 켜서. 기기에 저장된 오디오는 나중에 동기화됩니다.';
+      '앱이 더 이상 小蜗 기기에서 오디오를 받지 못하며 자동으로 연결을 복구하지 못했습니다. 기기의 연결을 해제한 후 다시 연결하세요 — 기기 설정에서 또는 전원을 껐다 켜서. 기기에 저장된 오디오는 나중에 동기화됩니다.';
 
   @override
   String get captureStillRecording => '녹음 계속 중';
@@ -11098,7 +11096,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get voiceQuestionNoSpeech => '잘 듣지 못했어요 — 다시 시도해 주세요';
 
   @override
-  String get siriIndexSetting => 'Siri 및 Apple Intelligence와 함께 Omi 사용';
+  String get siriIndexSetting => 'Siri 및 Apple Intelligence와 함께 小蜗 사용';
 
   @override
   String get siriIndexSettingDescription => 'Siri가 이 기기에서 대화, 기억, 작업을 찾도록 허용합니다. 끄면 Apple 검색에서 삭제됩니다.';
@@ -12071,7 +12069,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get accountDeletionInProgressSignInAgain => '이 계정은 삭제 중입니다. 다른 계정으로 로그인하거나 몇 분 후 다시 시도해 주세요.';
 
   @override
-  String get onboardingSetupTitle => 'Omi 설정 중';
+  String get onboardingSetupTitle => '小蜗 설정 중';
 
   @override
   String get onboardingSetupSubtitle => 'Omi가 맞춤 설정을 하는 동안 잠시만 기다려 주세요';
@@ -12650,7 +12648,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatAppsWaitingMessage => '메시지 앱에서 메시지를 보내세요. Omi가 받는 즉시 이 화면이 업데이트됩니다.';
 
   @override
-  String get chatAppsShowInApp => '이 채팅을 Omi 앱에 표시';
+  String get chatAppsShowInApp => '이 채팅을 小蜗 앱에 표시';
 
   @override
   String get chatAppsCodeExpiredMessage => '새 코드를 받아 메시지 앱에서 보내세요.';
@@ -12738,7 +12736,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatAppsTelegramStepOpen => '아래의 Telegram 열기를 탭하세요';
 
   @override
-  String get chatAppsShowInAppOn => '켜짐: Omi 앱에 읽기 전용 채팅으로 표시됩니다.';
+  String get chatAppsShowInAppOn => '켜짐: 小蜗 앱에 읽기 전용 채팅으로 표시됩니다.';
 
   @override
   String chatAppsDisconnectChannel(String app) {
@@ -12753,7 +12751,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String chatAppsIMessageBody(String code) {
-    return '안녕 Omi, 연결 코드 $code';
+    return '안녕 小蜗, 연결 코드 $code';
   }
 
   @override
@@ -12792,7 +12790,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String chatAppsIMessageTo(String address) {
-    return '받는 사람: Omi · $address';
+    return '받는 사람: 小蜗 · $address';
   }
 
   @override
@@ -12888,7 +12886,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an Omi';
+  String get firstCaptureOmi => 'I Have an 小蜗';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -12897,13 +12895,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Omi 연결하기';
+  String get firstCaptureConnectTitle => '小蜗 연결하기';
 
   @override
   String get firstCaptureConnectDescription => 'Omi를 페어링하면 하루 종일 핸즈프리로 대화를 녹음합니다.';
 
   @override
-  String get firstCaptureConnect => '내 Omi 연결하기';
+  String get firstCaptureConnect => '내 小蜗 연결하기';
 
   @override
   String get firstCaptureNoDevice => '아직 Omi가 없어요';
@@ -12913,7 +12911,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get firstCapturePrompt =>
-      'Tell Omi what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
+      'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
 
   @override
   String get firstCaptureKeepGoing => 'Keep going… 30 seconds is ideal.';
@@ -12943,48 +12941,48 @@ class AppLocalizationsKo extends AppLocalizations {
   String get watchCaptureTitle => 'Record from your Apple Watch';
 
   @override
-  String get watchCaptureOpen => 'Open Omi on your Apple Watch.';
+  String get watchCaptureOpen => 'Open 小蜗 on your Apple Watch.';
 
   @override
   String get watchCaptureRecord => 'Tap Record. Allow microphone access if asked.';
 
   @override
-  String get watchCaptureSync => 'Your recording syncs to Omi on this phone.';
+  String get watchCaptureSync => 'Your recording syncs to 小蜗 on this phone.';
 
   @override
   String get pairingBluetoothOff => 'Turn on Bluetooth on your phone, then try again.';
 
   @override
-  String get pairingBluetoothPermission => 'Allow Bluetooth access for Omi in Settings, then try again.';
+  String get pairingBluetoothPermission => 'Allow Bluetooth access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingNearbyPermission => 'Allow Nearby devices access for Omi in Settings, then try again.';
+  String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
   String get pairingLocationPermission =>
-      'Allow location access for Omi in Settings so this phone can find your device, then try again.';
+      'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your Omi. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget Omi in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
 
   @override
   String get firstCaptureWatchInstructions =>
-      'Open Omi on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to Omi on this phone.';
+      'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
 
   @override
   String get firstCaptureWatchInstall =>
-      'In the Watch app on your iPhone, install Omi on your Apple Watch. Then open Omi on your watch and tap Record.';
+      'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
 
   @override
   String get firstCaptureWatchPair =>
-      'Pair your Apple Watch with this iPhone using the Watch app, then install and open Omi on your watch.';
+      'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
 
   @override
   String get firstCaptureUnavailable =>
@@ -13001,17 +12999,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstCaptureShortTitle => 'Finish This Recording?';
 
   @override
-  String get firstCaptureShortWarning => 'A few more sentences help Omi understand you. About 30 seconds is ideal.';
+  String get firstCaptureShortWarning => 'A few more sentences help 小蜗 understand you. About 30 seconds is ideal.';
 
   @override
   String get firstCaptureCancelTitle => 'Leave This Recording?';
 
   @override
   String get firstCaptureCancelWarning =>
-      'Going back stops this recording. Keep talking to give Omi a few more sentences.';
+      'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable Omi in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
   String get paywallOutlineHeadline => '이제 단 한마디도 놓치지 마세요.';
@@ -13119,7 +13117,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get paywallTrialProofLabel => '사용자 후기';
 
   @override
-  String get paywallTrialFeatureAsk => 'Unlimited Ask Omi';
+  String get paywallTrialFeatureAsk => 'Unlimited Ask 小蜗';
 
   @override
   String get paywallTrialBilledMonthly => '월별 청구';
@@ -13193,7 +13191,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get syncDetailsRightNow => '현재';
 
   @override
-  String get syncDetailsYourOmi => '내 Omi';
+  String get syncDetailsYourOmi => '내 小蜗';
 
   @override
   String get syncDetailsTransferSpeed => '전송 속도';
@@ -13285,7 +13283,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingActMicTitle => 'Omi에 마이크 권한이 필요해요';
 
   @override
-  String get onboardingActNoAudioOmi => 'Omi 소리가 들리지 않아요. 켜져 있고 가까이 있는지 확인하세요.';
+  String get onboardingActNoAudioOmi => '小蜗 소리가 들리지 않아요. 켜져 있고 가까이 있는지 확인하세요.';
 
   @override
   String get onboardingActNoAudioPhone => '아직 목소리가 들리지 않아요. 조금 더 크게 말해 보세요.';
@@ -13297,7 +13295,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingActPhoneMic => '휴대폰 마이크';
 
   @override
-  String get onboardingActRateTitle => 'Omi 마음에 드시나요?';
+  String get onboardingActRateTitle => '小蜗 마음에 드시나요?';
 
   @override
   String get onboardingActRemembers => '기억은 Omi가 대신해요';
@@ -13315,7 +13313,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingActYourWords => '이렇게 말했어요';
 
   @override
-  String get onboardingConnectOmi => 'Omi 연결';
+  String get onboardingConnectOmi => '小蜗 연결';
 
   @override
   String get onboardingConnectTapToConnect => 'Omi를 탭해서 연결하세요.';
@@ -13397,7 +13395,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get activityAttentionSemantics => '활동, 주의 필요';
 
   @override
-  String get connectAgentHeadline => 'ChatGPT와 AI 에이전트에서 Omi 메모리를 사용하세요';
+  String get connectAgentHeadline => 'ChatGPT와 AI 에이전트에서 小蜗 메모리를 사용하세요';
 
   @override
   String get connectAgentIntro => '한 번만 연결하세요. 그다음 대화, 추억, 작업에 대해 물어보세요.';
@@ -13441,7 +13439,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get connectChatGptStepOpen => 'ChatGPT에서 Omi를 엽니다';
 
   @override
-  String get connectChatGptStepOpenBody => 'ChatGPT가 Omi 앱 페이지로 바로 열립니다.';
+  String get connectChatGptStepOpenBody => 'ChatGPT가 小蜗 앱 페이지로 바로 열립니다.';
 
   @override
   String get connectChatGptStepApprove => '\'연결\'을 탭한 다음 Omi에 로그인하세요';
@@ -13526,7 +13524,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String connectAgentActiveBody(String name) {
-    return '$name에 Omi 키가 있습니다. 접근을 차단하려면 키를 취소하세요. 언제든지 다시 연결할 수 있습니다.';
+    return '$name에 小蜗 키가 있습니다. 접근을 차단하려면 키를 취소하세요. 언제든지 다시 연결할 수 있습니다.';
   }
 
   @override
@@ -13536,7 +13534,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String revokeAgentKeyMessage(String name) {
-    return '$name은(는) 즉시 Omi 메모리에 접근할 수 없게 됩니다.';
+    return '$name은(는) 즉시 小蜗 메모리에 접근할 수 없게 됩니다.';
   }
 
   @override
@@ -14202,7 +14200,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingPressButtonTitle => 'Omi 버튼을 누르세요';
+  String get deviceOnboardingPressButtonTitle => '小蜗 버튼을 누르세요';
 
   @override
   String get deviceOnboardingPressButtonSubtitle => '짧게 한 번 누르세요. 그다음 무엇이든 물어보세요.';
@@ -14240,7 +14238,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get pairingPowerOnTitle => 'Omi 전원을 켜세요';
+  String get pairingPowerOnTitle => '小蜗 전원을 켜세요';
 
   @override
   String get pairingPowerOnSubtitle => '버튼을 한 번 누르고 휴대폰 가까이에 두세요.';
@@ -14612,7 +14610,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get dreamReportFeedback => 'Omi 팀에 보고됨';
+  String get dreamReportFeedback => '小蜗 팀에 보고됨';
 
   @override
   String dreamReportPasses(int count, int limit) {
@@ -14654,7 +14652,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get syncStepLabelDownload => 'Omi → 휴대폰';
+  String get syncStepLabelDownload => '小蜗 → 휴대폰';
 
   @override
   String get syncStepLabelUpload => '업로드';
@@ -14843,10 +14841,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get setAllMemoriesToPublic => '모든 메모리를 공개로 설정';
 
   @override
-  String get selectPreferredLanguageForBestExperience => '최고의 Omi 경험을 위해 선호하는 언어를 선택하세요';
+  String get selectPreferredLanguageForBestExperience => '최고의 小蜗 경험을 위해 선호하는 언어를 선택하세요';
 
   @override
-  String get enableFeaturesForBestExperience => '기기에서 최고의 Omi 경험을 위해 기능을 활성화하세요.';
+  String get enableFeaturesForBestExperience => '기기에서 최고의 小蜗 경험을 위해 기능을 활성화하세요.';
 
   @override
   String get deliveryTimeDescription => '일일 요약을 받을 시간';
@@ -14872,13 +14870,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get secureEncryptionDescription =>
-      '귀하의 데이터는 Google Cloud에서 호스팅되는 당사 서버에서 귀하만의 고유한 키로 암호화됩니다. 이는 Omi 직원이나 Google을 포함한 누구도 데이터베이스에서 직접 귀하의 원시 콘텐츠에 접근할 수 없음을 의미합니다.';
+      '귀하의 데이터는 Google Cloud에서 호스팅되는 당사 서버에서 귀하만의 고유한 키로 암호화됩니다. 이는 小蜗 직원이나 Google을 포함한 누구도 데이터베이스에서 직접 귀하의 원시 콘텐츠에 접근할 수 없음을 의미합니다.';
 
   @override
   String get e2eeCardDescription => '최대 보안을 위해 활성화하면 본인만 데이터에 접근할 수 있습니다. 자세히 알아보려면 탭하세요.';
 
   @override
-  String get yourOmiUnleashed => '당신의 Omi, 해방되다. 무한한 가능성을 위해 Unlimited로.';
+  String get yourOmiUnleashed => '당신의 小蜗, 해방되다. 무한한 가능성을 위해 Unlimited로.';
 
   @override
   String get privacyIntroText =>
@@ -14930,7 +14928,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get newestFirst => '최신순';
 
   @override
-  String get backgroundModeNote => '현재는 Omi 기기에서만 작동하며 지속적으로 개선되고 있습니다.';
+  String get backgroundModeNote => '현재는 小蜗 기기에서만 작동하며 지속적으로 개선되고 있습니다.';
 
   @override
   String conversationsNotCapturedCount(int count) {
@@ -15018,7 +15016,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get referralAffiliate => '제휴 프로그램';
 
   @override
-  String get referralCampaignTerms => '친구는 Omi 기기를 10% 할인받아요. 첫 2명의 구매로 Pro 2개월, 다음 3명으로 3개월을 더 받아요. 최대 5명, 총 5개월이에요.';
+  String get referralCampaignTerms => '친구는 小蜗 기기를 10% 할인받아요. 첫 2명의 구매로 Pro 2개월, 다음 3명으로 3개월을 더 받아요. 최대 5명, 총 5개월이에요.';
 
   @override
   String referralMilestone(int months, int count, int target) {
@@ -15040,7 +15038,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get referralCampaignTitle => 'Omi를 추천하고 Pro를 무료로 받으세요.';
 
   @override
-  String get referralCampaignSubtitle => '친구는 Omi 10% 할인. 나는 최대 5개월 Pro.';
+  String get referralCampaignSubtitle => '친구는 小蜗 10% 할인. 나는 최대 5개월 Pro.';
 
   @override
   String get referralShareInvite => '초대 공유';
@@ -15134,7 +15132,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get syncTooOldExplanation =>
-      'This recording is older than Omi\'s sync window, so Omi can\'t transcribe it. Download the audio to keep it, then delete it here.';
+      'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
@@ -15193,7 +15191,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get transcribeWith => '전사 방식';
 
   @override
-  String get omiCloud => 'Omi 클라우드';
+  String get omiCloud => '小蜗 클라우드';
 
   @override
   String get thisPhone => '이 휴대폰';
@@ -15321,7 +15319,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get connectDeviceForOfflineSync => '동기화하려면 Omi를 연결하세요.';
 
   @override
-  String get useDifferentAccountMessage => '로그아웃되며 이 휴대전화의 Omi 설정이 초기화됩니다.';
+  String get useDifferentAccountMessage => '로그아웃되며 이 휴대전화의 小蜗 설정이 초기화됩니다.';
 
   @override
   String get rayBanMetaNotFoundAfterSetup => '안경을 찾을 수 없습니다. 전원이 켜져 있나요?';
@@ -15409,7 +15407,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firmwareUpdateFirmwareTooOld => '기기의 펌웨어가 너무 오래되어 이 업데이트를 설치할 수 없습니다. 기기 업데이트에 도움이 필요하면 지원팀에 문의하세요.';
 
   @override
-  String get firmwareUpdateAppRequired => '이 펌웨어 업데이트에는 더 최신 버전의 Omi 앱이 필요합니다. 앱 스토어에서 앱을 업데이트한 후 다시 확인하세요.';
+  String get firmwareUpdateAppRequired => '이 펌웨어 업데이트에는 더 최신 버전의 小蜗 앱이 필요합니다. 앱 스토어에서 앱을 업데이트한 후 다시 확인하세요.';
 
   @override
   String get quietPayerTitle => '5일 동안 녹음이 없어요';
@@ -15430,7 +15428,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get playPurchasePending => '결제가 대기 중입니다. Google Play에서 확인되면 Omi Pro가 시작됩니다.';
 
   @override
-  String get playPurchaseOtherAccount => '이 Google Play 구매는 다른 Omi 계정에 속해 있습니다.';
+  String get playPurchaseOtherAccount => '이 Google Play 구매는 다른 小蜗 계정에 속해 있습니다.';
 
   @override
   String get playPurchaseNotConfirmed => '아직 구매를 확인하지 못했습니다. 자동으로 다시 시도합니다.';
@@ -15505,7 +15503,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deleteFromServerMessage =>
-      '이 녹음은 업로드되었지만 아직 텍스트로 변환되지 않았습니다. 삭제하면 Omi 서버에 있는 사본도 영구적으로 지워지므로 텍스트로 변환되지 않습니다. 이 작업은 되돌릴 수 없습니다.';
+      '이 녹음은 업로드되었지만 아직 텍스트로 변환되지 않았습니다. 삭제하면 小蜗 서버에 있는 사본도 영구적으로 지워지므로 텍스트로 변환되지 않습니다. 이 작업은 되돌릴 수 없습니다.';
 
   @override
   String get deletedRecordingAlreadyTranscribed => '이미 텍스트로 변환되었습니다. 제거하려면 해당 대화를 삭제하세요.';
@@ -15894,7 +15892,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeRecordingCouldNotSend => '녹음을 전송하지 못했습니다';
 
   @override
-  String get cancelCheckMyOmi => '내 Omi 확인';
+  String get cancelCheckMyOmi => '내 小蜗 확인';
 
   @override
   String get firstMemoryKeepTalking => '계속 말씀해 주세요…';
@@ -15989,7 +15987,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get connectClaudeSubtitle => '약 1분이면 됩니다. Claude에 Omi를 한 번 추가하면 휴대폰과 컴퓨터에서 모두 사용할 수 있습니다.';
 
   @override
-  String get connectClaudeStepCopy => 'Omi 서버 링크를 복사합니다';
+  String get connectClaudeStepCopy => '小蜗 서버 링크를 복사합니다';
 
   @override
   String get connectClaudeStepCopyBody => 'Claude가 열릴 때 링크가 클립보드에 복사되어 있습니다.';
@@ -16019,7 +16017,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get disconnectClaudeMessage => 'Claude에서 더 이상 Omi의 기억, 대화, 작업을 읽을 수 없습니다.';
 
   @override
-  String get connectAiPromptTitle => '이미 사용 중인 AI에 Omi 연결하기';
+  String get connectAiPromptTitle => '이미 사용 중인 AI에 小蜗 연결하기';
 
   @override
   String get connectAiPromptSubtitle => '한 번 연결하면 대화, 기억, 작업에 대해 물어볼 수 있습니다.';
@@ -16110,7 +16108,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingRemoveDevice => 'Omi에서 제거';
 
   @override
-  String get pairingRemoveDeviceFailed => '이 기기를 제거하지 못했습니다. 다시 시도하거나 설정 > Omi > 액세서리에서 제거하세요.';
+  String get pairingRemoveDeviceFailed => '이 기기를 제거하지 못했습니다. 다시 시도하거나 설정 > 小蜗 > 액세서리에서 제거하세요.';
 
   @override
   String get pairingPairNewDevice => '새 기기 페어링';
@@ -16614,9 +16612,9 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       part,
       {
-        'title': 'Let Omi get to know you',
+        'title': 'Let 小蜗 get to know you',
         'intro':
-            'Finish four short sentences out loud. This helps Omi recognize your voice and remember what matters to you. Share only what you want.',
+            'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
         'hint': 'Say the whole sentence and finish it in your own words.',
         'name': 'My name is ___, and I spend most of my time ___.',
         'work': 'Right now, I am working on ___.',
@@ -16644,7 +16642,7 @@ class AppLocalizationsKo extends AppLocalizations {
         'uploadError': 'Your voice profile could not be saved. Retry with the same recording, or set it up later.',
         'memoryError': 'Some answers could not be saved. Saved items are safe; retry to save the rest.',
         'transcriptionError': 'We could not transcribe that answer. Try again, keep speaking, or skip this question.',
-        'noMemories': 'You can tell Omi more about yourself whenever you like.',
+        'noMemories': 'You can tell 小蜗 more about yourself whenever you like.',
         'voiceOnlyHint': 'You can skip any personal prompt and talk about something else.',
         'goalPrompt': 'Right now my number one goal is to ___.',
         'savedGoal': 'Your goal is saved',

@@ -198,7 +198,7 @@ abstract class AppLocalizations {
   /// The app title displayed in various places
   ///
   /// In en, this message translates to:
-  /// **'Omi'**
+  /// **'小蜗'**
   String get appTitle;
 
   /// Tab label for conversation summary
@@ -432,7 +432,7 @@ abstract class AppLocalizations {
   /// Hint text for creating a person
   ///
   /// In en, this message translates to:
-  /// **'Create a new person and train Omi to recognize their speech too!'**
+  /// **'Create a new person and train 小蜗 to recognize their speech too!'**
   String get createPersonHint;
 
   /// Speech profile setting
@@ -501,10 +501,10 @@ abstract class AppLocalizations {
   /// **'Could not access the selected file'**
   String get couldNotAccessFile;
 
-  /// Shortcut to ask Omi a question
+  /// Shortcut to ask 小蜗 a question
   ///
   /// In en, this message translates to:
-  /// **'Ask Omi'**
+  /// **'Ask 小蜗'**
   String get askOmi;
 
   /// Status when download is done
@@ -597,7 +597,7 @@ abstract class AppLocalizations {
   /// **'Tap Sync to start'**
   String get tapSyncToStart;
 
-  /// Title of a one-time survey for someone who stopped wearing their Omi pendant. A pendant is the wearable device.
+  /// Title of a one-time survey for someone who stopped wearing their 小蜗 pendant. A pendant is the wearable device.
   ///
   /// In en, this message translates to:
   /// **'Why did you stop wearing your pendant?'**
@@ -756,7 +756,7 @@ abstract class AppLocalizations {
   /// Loading text when clearing chat
   ///
   /// In en, this message translates to:
-  /// **'Deleting your messages from Omi\'s memory…'**
+  /// **'Deleting your messages from 小蜗\'s memory…'**
   String get deletingMessages;
 
   /// Snackbar message for copied text
@@ -816,7 +816,7 @@ abstract class AppLocalizations {
   /// Chat share subject
   ///
   /// In en, this message translates to:
-  /// **'Chat with Omi'**
+  /// **'Chat with 小蜗'**
   String get chatWithOmi;
 
   /// Navigation label for apps page
@@ -870,7 +870,7 @@ abstract class AppLocalizations {
   /// About page title
   ///
   /// In en, this message translates to:
-  /// **'About Omi'**
+  /// **'About 小蜗'**
   String get aboutOmi;
 
   /// Link text for Privacy Policy
@@ -1065,10 +1065,10 @@ abstract class AppLocalizations {
   /// **'Automatically sync offline recordings when your device connects'**
   String get autoSyncDescription;
 
-  /// Toggle in device settings that controls whether the mobile app responds to Omi button actions
+  /// Toggle in device settings that controls whether the mobile app responds to 小蜗 button actions
   ///
   /// In en, this message translates to:
-  /// **'Omi Button Actions'**
+  /// **'小蜗 Button Actions'**
   String get omiButtonActions;
 
   /// Device settings menu item
@@ -1104,7 +1104,7 @@ abstract class AppLocalizations {
   /// Mac app download link
   ///
   /// In en, this message translates to:
-  /// **'Get Omi for Mac'**
+  /// **'Get 小蜗 for Mac'**
   String get getOmiForMac;
 
   /// Referral program menu item
@@ -1266,7 +1266,7 @@ abstract class AppLocalizations {
   /// Message shown when device is disconnected
   ///
   /// In en, this message translates to:
-  /// **'Your Omi has been disconnected 😔'**
+  /// **'Your 小蜗 has been disconnected 😔'**
   String get deviceDisconnectedMessage;
 
   /// Message shown after device is unpaired
@@ -1296,7 +1296,7 @@ abstract class AppLocalizations {
   /// Message encouraging user to connect device
   ///
   /// In en, this message translates to:
-  /// **'Connect your Omi device to access\ndevice settings and customization'**
+  /// **'Connect your 小蜗 device to access\ndevice settings and customization'**
   String get connectDeviceMessage;
 
   /// Device information section header
@@ -1326,7 +1326,7 @@ abstract class AppLocalizations {
   /// Dialog message when the connected device has no SD-card offline sync
   ///
   /// In en, this message translates to:
-  /// **'Offline Sync needs a connected Omi device with SD-card storage. Your current device doesn\'t support it.'**
+  /// **'Offline Sync needs a connected 小蜗 device with SD-card storage. Your current device doesn\'t support it.'**
   String get v2UndetectedMessage;
 
   /// End conversation action
@@ -1494,7 +1494,7 @@ abstract class AppLocalizations {
   /// Conversation timeout configuration subtitle
   ///
   /// In en, this message translates to:
-  /// **'How long Omi waits in silence before ending a conversation'**
+  /// **'How long 小蜗 waits in silence before ending a conversation'**
   String get conversationTimeoutConfig;
 
   /// Import data feature name
@@ -1542,7 +1542,7 @@ abstract class AppLocalizations {
   /// Usage page title
   ///
   /// In en, this message translates to:
-  /// **'Your Omi Insights'**
+  /// **'Your 小蜗 Insights'**
   String get yourOmiInsights;
 
   /// Label for today date
@@ -1578,7 +1578,7 @@ abstract class AppLocalizations {
   /// Empty state description
   ///
   /// In en, this message translates to:
-  /// **'Start a conversation with Omi\nto see your usage insights here.'**
+  /// **'Start a conversation with 小蜗\nto see your usage insights here.'**
   String get startConversationToSeeInsights;
 
   /// Listening stat title
@@ -1590,7 +1590,7 @@ abstract class AppLocalizations {
   /// Listening stat subtitle
   ///
   /// In en, this message translates to:
-  /// **'Total time Omi has actively listened.'**
+  /// **'Total time 小蜗 has actively listened.'**
   String get listeningSubtitle;
 
   /// Understanding stat title
@@ -1668,31 +1668,31 @@ abstract class AppLocalizations {
   /// Share stats base message
   ///
   /// In en, this message translates to:
-  /// **'Sharing my Omi stats! (omi.me - your always-on AI assistant)'**
+  /// **'Sharing my 小蜗 stats! (omi.me - your always-on AI assistant)'**
   String get shareStatsMessage;
 
   /// Share stats period: Today
   ///
   /// In en, this message translates to:
-  /// **'Today, Omi has:'**
+  /// **'Today, 小蜗 has:'**
   String get sharePeriodToday;
 
   /// Share stats period: Month
   ///
   /// In en, this message translates to:
-  /// **'This month, Omi has:'**
+  /// **'This month, 小蜗 has:'**
   String get sharePeriodMonth;
 
   /// Share stats period: Year
   ///
   /// In en, this message translates to:
-  /// **'This year, Omi has:'**
+  /// **'This year, 小蜗 has:'**
   String get sharePeriodYear;
 
   /// Share stats period: All Time
   ///
   /// In en, this message translates to:
-  /// **'So far, Omi has:'**
+  /// **'So far, 小蜗 has:'**
   String get sharePeriodAllTime;
 
   /// Share stats: listened
@@ -1740,7 +1740,7 @@ abstract class AppLocalizations {
   /// No description provided for @omiDebugLog.
   ///
   /// In en, this message translates to:
-  /// **'Omi debug log'**
+  /// **'小蜗 debug log'**
   String get omiDebugLog;
 
   /// No description provided for @logShared.
@@ -1788,7 +1788,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportedConversations.
   ///
   /// In en, this message translates to:
-  /// **'Exported Conversations from Omi'**
+  /// **'Exported Conversations from 小蜗'**
   String get exportedConversations;
 
   /// No description provided for @exportShared.
@@ -2100,7 +2100,7 @@ abstract class AppLocalizations {
   /// No description provided for @vocabularyHint.
   ///
   /// In en, this message translates to:
-  /// **'Omi, Callie, OpenAI'**
+  /// **'小蜗, Callie, OpenAI'**
   String get vocabularyHint;
 
   /// Title for device connection page
@@ -2166,7 +2166,7 @@ abstract class AppLocalizations {
   /// No description provided for @authAccessMessage.
   ///
   /// In en, this message translates to:
-  /// **'You\'ll need to authorize Omi to access your {appName} data. This will open your browser for authentication.'**
+  /// **'You\'ll need to authorize 小蜗 to access your {appName} data. This will open your browser for authentication.'**
   String authAccessMessage(String appName);
 
   /// No description provided for @continueAction.
@@ -2340,7 +2340,7 @@ abstract class AppLocalizations {
   /// No description provided for @howShouldOmiCallYou.
   ///
   /// In en, this message translates to:
-  /// **'How should Omi call you?'**
+  /// **'How should 小蜗 call you?'**
   String get howShouldOmiCallYou;
 
   /// Hint text for name input field
@@ -2586,7 +2586,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageForTranscription.
   ///
   /// In en, this message translates to:
-  /// **'Omi uses this language for transcription, summaries, and memories.'**
+  /// **'小蜗 uses this language for transcription, summaries, and memories.'**
   String get languageForTranscription;
 
   /// No description provided for @singleLanguageModeInfo.
@@ -2820,7 +2820,7 @@ abstract class AppLocalizations {
   /// No description provided for @authorizeOmiForTasks.
   ///
   /// In en, this message translates to:
-  /// **'You\'ll need to authorize Omi to create tasks in your {appName} account. This will open your browser for authentication.'**
+  /// **'You\'ll need to authorize 小蜗 to create tasks in your {appName} account. This will open your browser for authentication.'**
   String authorizeOmiForTasks(String appName);
 
   /// Continue button label
@@ -2880,7 +2880,7 @@ abstract class AppLocalizations {
   /// No description provided for @payYourSttProvider.
   ///
   /// In en, this message translates to:
-  /// **'Free in Omi. You pay your transcription provider directly.'**
+  /// **'Free in 小蜗. You pay your transcription provider directly.'**
   String get payYourSttProvider;
 
   /// No description provided for @freeMinutesMonth.
@@ -2892,7 +2892,7 @@ abstract class AppLocalizations {
   /// No description provided for @omiUnlimited.
   ///
   /// In en, this message translates to:
-  /// **'Omi Unlimited'**
+  /// **'小蜗 Unlimited'**
   String get omiUnlimited;
 
   /// No description provided for @hostRequired.
@@ -3114,13 +3114,13 @@ abstract class AppLocalizations {
   /// Warning about device codec compatibility
   ///
   /// In en, this message translates to:
-  /// **'{device} records in a format this provider can\'t read ({reason}), so Omi\'s transcription will be used instead.'**
+  /// **'{device} records in a format this provider can\'t read ({reason}), so 小蜗\'s transcription will be used instead.'**
   String deviceUsesCodec(String device, String reason);
 
   /// No description provided for @omiTranscription.
   ///
   /// In en, this message translates to:
-  /// **'Omi Transcription'**
+  /// **'小蜗 Transcription'**
   String get omiTranscription;
 
   /// No description provided for @instantSpeakerLabels.
@@ -3378,7 +3378,7 @@ abstract class AppLocalizations {
   /// Explanation text for why Bluetooth is required
   ///
   /// In en, this message translates to:
-  /// **'Omi needs Bluetooth to connect to your wearable. Please enable Bluetooth and try again.'**
+  /// **'小蜗 needs Bluetooth to connect to your wearable. Please enable Bluetooth and try again.'**
   String get bluetoothNeeded;
 
   /// Link text to contact support
@@ -3408,7 +3408,7 @@ abstract class AppLocalizations {
   /// Description for background activity permission
   ///
   /// In en, this message translates to:
-  /// **'So Omi keeps capturing when the screen is off or you switch apps.'**
+  /// **'So 小蜗 keeps capturing when the screen is off or you switch apps.'**
   String get backgroundActivityDesc;
 
   /// Title for location access permission
@@ -3420,7 +3420,7 @@ abstract class AppLocalizations {
   /// Description for location access permission
   ///
   /// In en, this message translates to:
-  /// **'So Omi can note where your conversations happened.'**
+  /// **'So 小蜗 can note where your conversations happened.'**
   String get locationAccessDesc;
 
   /// AppBar title for notifications settings page
@@ -3432,7 +3432,7 @@ abstract class AppLocalizations {
   /// Description for notifications permission
   ///
   /// In en, this message translates to:
-  /// **'So Omi can send you conversation summaries, task reminders and replies from your apps.'**
+  /// **'So 小蜗 can send you conversation summaries, task reminders and replies from your apps.'**
   String get notificationsDesc;
 
   /// Title for dialog when location services are off
@@ -3462,7 +3462,7 @@ abstract class AppLocalizations {
   /// Title for the app review prompt
   ///
   /// In en, this message translates to:
-  /// **'Loving Omi?'**
+  /// **'Loving 小蜗?'**
   String get lovingOmi;
 
   /// Button text to defer action
@@ -3576,7 +3576,7 @@ abstract class AppLocalizations {
   /// Button text to connect specific device models
   ///
   /// In en, this message translates to:
-  /// **'Connect Omi / OmiGlass'**
+  /// **'Connect 小蜗 / OmiGlass'**
   String get connectOmiOmiGlass;
 
   /// Button text to proceed without connecting a hardware device
@@ -3642,13 +3642,13 @@ abstract class AppLocalizations {
   /// App title or branding on onboarding screen
   ///
   /// In en, this message translates to:
-  /// **'Omi – Your AI Companion'**
+  /// **'小蜗 – Your AI Companion'**
   String get omiYourAiCompanion;
 
   /// App value proposition or description
   ///
   /// In en, this message translates to:
-  /// **'Omi records your conversations and writes\nthe summary and to-dos for you.'**
+  /// **'小蜗 records your conversations and writes\nthe summary and to-dos for you.'**
   String get captureEveryMoment;
 
   /// Title for Apple Watch setup page
@@ -3672,7 +3672,7 @@ abstract class AppLocalizations {
   /// Instructions after permission is granted
   ///
   /// In en, this message translates to:
-  /// **'Permission granted! Now:\n\nOpen the Omi app on your watch and tap \"Continue\" below'**
+  /// **'Permission granted! Now:\n\nOpen the 小蜗 app on your watch and tap \"Continue\" below'**
   String get permissionGrantedNow;
 
   /// Instructions for granting microphone permission
@@ -3696,7 +3696,7 @@ abstract class AppLocalizations {
   /// Troubleshooting instructions for watch setup
   ///
   /// In en, this message translates to:
-  /// **'Troubleshooting:\n\n1. Ensure Omi is installed on your watch\n2. Open the Omi app on your watch\n3. Look for the permission popup\n4. Tap \"Allow\" when prompted\n5. App on your watch will close - reopen it\n6. Come back and tap \"Continue\" on your iPhone'**
+  /// **'Troubleshooting:\n\n1. Ensure 小蜗 is installed on your watch\n2. Open the 小蜗 app on your watch\n3. Look for the permission popup\n4. Tap \"Allow\" when prompted\n5. App on your watch will close - reopen it\n6. Come back and tap \"Continue\" on your iPhone'**
   String get troubleshootingSteps;
 
   /// Success message
@@ -3732,7 +3732,7 @@ abstract class AppLocalizations {
   /// Explanation of why language selection matters
   ///
   /// In en, this message translates to:
-  /// **'Omi uses this language for transcription, summaries, and memories.'**
+  /// **'小蜗 uses this language for transcription, summaries, and memories.'**
   String get languageBenefits;
 
   /// Question asking for primary language
@@ -3996,7 +3996,7 @@ abstract class AppLocalizations {
   /// Dialog title for clearing memory
   ///
   /// In en, this message translates to:
-  /// **'Clear Omi\'s Memory'**
+  /// **'Clear 小蜗\'s Memory'**
   String get clearMemoryTitle;
 
   /// Dialog content for clearing memory
@@ -4014,7 +4014,7 @@ abstract class AppLocalizations {
   /// Snackbar success message
   ///
   /// In en, this message translates to:
-  /// **'Omi\'s memory about you has been cleared'**
+  /// **'小蜗\'s memory about you has been cleared'**
   String get memoryClearedSuccess;
 
   /// Info message when there are no memories to delete
@@ -4320,7 +4320,7 @@ abstract class AppLocalizations {
   /// Message explaining how translation works and where to change language settings
   ///
   /// In en, this message translates to:
-  /// **'Omi translates conversations into your primary language. Update it anytime in Settings → Profiles.'**
+  /// **'小蜗 translates conversations into your primary language. Update it anytime in Settings → Profiles.'**
   String get translationNoticeMessage;
 
   /// Error message shown when network request fails
@@ -4665,10 +4665,10 @@ abstract class AppLocalizations {
   /// **'Privacy Policy'**
   String get privacyPolicyTitle;
 
-  /// Label for default Omi STT provider
+  /// Label for default 小蜗 STT provider
   ///
   /// In en, this message translates to:
-  /// **'Omi'**
+  /// **'小蜗'**
   String get omiSttProvider;
 
   /// Message shown when a value is copied
@@ -4692,7 +4692,7 @@ abstract class AppLocalizations {
   /// Description for conversation timeout setting
   ///
   /// In en, this message translates to:
-  /// **'How long Omi waits in silence before ending a conversation'**
+  /// **'How long 小蜗 waits in silence before ending a conversation'**
   String get setWhenConversationsAutoEnd;
 
   /// Description for import data feature
@@ -4914,7 +4914,7 @@ abstract class AppLocalizations {
   /// Step 2: Syncing audio files
   ///
   /// In en, this message translates to:
-  /// **'Omi then syncs the audio files with the server'**
+  /// **'小蜗 then syncs the audio files with the server'**
   String get omiSyncsAudioFiles;
 
   /// Step 3: Server processing
@@ -4932,7 +4932,7 @@ abstract class AppLocalizations {
   /// Button to complete onboarding and start using the app
   ///
   /// In en, this message translates to:
-  /// **'Start Using Omi'**
+  /// **'Start Using 小蜗'**
   String get startUsingOmi;
 
   /// Back button text
@@ -5088,7 +5088,7 @@ abstract class AppLocalizations {
   /// Message shown when there are no tasks due today
   ///
   /// In en, this message translates to:
-  /// **'No tasks for today.\nAsk Omi for more tasks or create manually.'**
+  /// **'No tasks for today.\nAsk 小蜗 for more tasks or create manually.'**
   String get noTasksForToday;
 
   /// Header for daily score widget
@@ -5376,7 +5376,7 @@ abstract class AppLocalizations {
   /// Subtitle describing the purpose of the create app page
   ///
   /// In en, this message translates to:
-  /// **'Build and submit your custom Omi app'**
+  /// **'Build and submit your custom 小蜗 app'**
   String get buildSubmitCustomOmiApp;
 
   /// Loading message shown while app is being submitted
@@ -5466,7 +5466,7 @@ abstract class AppLocalizations {
   /// Terms and conditions agreement checkbox text
   ///
   /// In en, this message translates to:
-  /// **'By submitting this app, I agree to the Omi AI Terms of Service and Privacy Policy'**
+  /// **'By submitting this app, I agree to the 小蜗 AI Terms of Service and Privacy Policy'**
   String get submitAppTermsAgreement;
 
   /// Button text to submit the app
@@ -5550,7 +5550,7 @@ abstract class AppLocalizations {
   /// Warning message about app data access in confirmation dialog
   ///
   /// In en, this message translates to:
-  /// **'This app will access your data. Omi AI is not responsible for how your data is used, modified, or deleted by this app'**
+  /// **'This app will access your data. 小蜗 AI is not responsible for how your data is used, modified, or deleted by this app'**
   String get dataAccessWarning;
 
   /// Button label to install an app
@@ -6204,7 +6204,7 @@ abstract class AppLocalizations {
   /// Widget title for device promotion
   ///
   /// In en, this message translates to:
-  /// **'Get Omi Device'**
+  /// **'Get 小蜗 Device'**
   String get getOmiDevice;
 
   /// Loading overlay message when reloading memories
@@ -6312,7 +6312,7 @@ abstract class AppLocalizations {
   /// Description for deleting all memories
   ///
   /// In en, this message translates to:
-  /// **'Permanently remove all memories from Omi'**
+  /// **'Permanently remove all memories from 小蜗'**
   String get permanentlyRemoveAllMemories;
 
   /// Success message after making all memories private
@@ -6330,7 +6330,7 @@ abstract class AppLocalizations {
   /// Confirmation dialog title for clearing all memories
   ///
   /// In en, this message translates to:
-  /// **'Clear Omi\'s Memory'**
+  /// **'Clear 小蜗\'s Memory'**
   String get clearOmisMemory;
 
   /// Confirmation message for clearing all memories
@@ -6342,13 +6342,13 @@ abstract class AppLocalizations {
   /// Success message after clearing all memories
   ///
   /// In en, this message translates to:
-  /// **'Omi\'s memory about you has been cleared'**
+  /// **'小蜗\'s memory about you has been cleared'**
   String get omisMemoryCleared;
 
   /// Welcome message on auth screen
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Omi'**
+  /// **'Welcome to 小蜗'**
   String get welcomeToOmi;
 
   /// Button to sign in with Apple
@@ -6468,7 +6468,7 @@ abstract class AppLocalizations {
   /// No description provided for @tellUsHowYouWouldLikeToBeAddressed.
   ///
   /// In en, this message translates to:
-  /// **'Tell us how you\'d like to be addressed. This helps personalize your Omi experience.'**
+  /// **'Tell us how you\'d like to be addressed. This helps personalize your 小蜗 experience.'**
   String get tellUsHowYouWouldLikeToBeAddressed;
 
   /// No description provided for @charactersCount.
@@ -6504,7 +6504,7 @@ abstract class AppLocalizations {
   /// No description provided for @screenRecordingDescription.
   ///
   /// In en, this message translates to:
-  /// **'Omi needs screen recording permission to capture system audio from your browser-based meetings.'**
+  /// **'小蜗 needs screen recording permission to capture system audio from your browser-based meetings.'**
   String get screenRecordingDescription;
 
   /// No description provided for @accessibility.
@@ -6522,7 +6522,7 @@ abstract class AppLocalizations {
   /// No description provided for @accessibilityDescription.
   ///
   /// In en, this message translates to:
-  /// **'Omi needs accessibility permission to detect when you join Zoom, Meet, or Teams meetings in your browser.'**
+  /// **'小蜗 needs accessibility permission to detect when you join Zoom, Meet, or Teams meetings in your browser.'**
   String get accessibilityDescription;
 
   /// No description provided for @pleaseWait.
@@ -6588,13 +6588,13 @@ abstract class AppLocalizations {
   /// No description provided for @teachOmiYourVoice.
   ///
   /// In en, this message translates to:
-  /// **'Teach Omi your voice'**
+  /// **'Teach 小蜗 your voice'**
   String get teachOmiYourVoice;
 
   /// No description provided for @tellOmiWhoSaidIt.
   ///
   /// In en, this message translates to:
-  /// **'Tell Omi who said it 🗣️'**
+  /// **'Tell 小蜗 who said it 🗣️'**
   String get tellOmiWhoSaidIt;
 
   /// No description provided for @payment.
@@ -6618,7 +6618,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpImproveOmiBySharing.
   ///
   /// In en, this message translates to:
-  /// **'Help improve Omi by sharing anonymized analytics data'**
+  /// **'Help improve 小蜗 by sharing anonymized analytics data'**
   String get helpImproveOmiBySharing;
 
   /// Delete account button
@@ -6666,7 +6666,7 @@ abstract class AppLocalizations {
   /// No description provided for @mcpDescription.
   ///
   /// In en, this message translates to:
-  /// **'To connect Omi with other applications to read, search, and manage your memories and conversations. Create a key to get started.'**
+  /// **'To connect 小蜗 with other applications to read, search, and manage your memories and conversations. Create a key to get started.'**
   String get mcpDescription;
 
   /// No description provided for @apiKeys.
@@ -6732,7 +6732,7 @@ abstract class AppLocalizations {
   /// No description provided for @tryLatestExperimentalFeatures.
   ///
   /// In en, this message translates to:
-  /// **'Try the latest experimental features from Omi Team.'**
+  /// **'Try the latest experimental features from 小蜗 Team.'**
   String get tryLatestExperimentalFeatures;
 
   /// No description provided for @transcriptionServiceDiagnosticStatus.
@@ -6864,7 +6864,7 @@ abstract class AppLocalizations {
   /// No description provided for @letOmiChooseAutomatically.
   ///
   /// In en, this message translates to:
-  /// **'Let Omi choose the best app automatically'**
+  /// **'Let 小蜗 choose the best app automatically'**
   String get letOmiChooseAutomatically;
 
   /// No description provided for @deleteConversationConfirmation.
@@ -7092,7 +7092,7 @@ abstract class AppLocalizations {
   /// Credit line for translations
   ///
   /// In en, this message translates to:
-  /// **'translated by Omi'**
+  /// **'translated by 小蜗'**
   String get translatedByOmi;
 
   /// Back button text
@@ -7206,7 +7206,7 @@ abstract class AppLocalizations {
   /// Custom vocabulary description
   ///
   /// In en, this message translates to:
-  /// **'Add words that Omi should recognize during transcription.'**
+  /// **'Add words that 小蜗 should recognize during transcription.'**
   String get addWordsDescription;
 
   /// Text field hint for vocabulary input
@@ -7344,7 +7344,7 @@ abstract class AppLocalizations {
   /// No description provided for @connectOmiWithAI.
   ///
   /// In en, this message translates to:
-  /// **'Connect Omi with AI assistants'**
+  /// **'Connect 小蜗 with AI assistants'**
   String get connectOmiWithAI;
 
   /// No description provided for @noAPIKeys.
@@ -7410,7 +7410,7 @@ abstract class AppLocalizations {
   /// Text before Terms & Privacy Policy link
   ///
   /// In en, this message translates to:
-  /// **'By submitting, you agree to Omi '**
+  /// **'By submitting, you agree to 小蜗 '**
   String get bySubmittingYouAgreeToOmi;
 
   /// Terms and Privacy Policy link text
@@ -7704,7 +7704,7 @@ abstract class AppLocalizations {
   /// Description for data access notice dialog
   ///
   /// In en, this message translates to:
-  /// **'This app will access your data. Omi AI is not responsible for how your data is used, modified, or deleted by this app'**
+  /// **'This app will access your data. 小蜗 AI is not responsible for how your data is used, modified, or deleted by this app'**
   String get dataAccessNoticeDescription;
 
   /// Button to copy conversation URL to clipboard
@@ -7842,19 +7842,19 @@ abstract class AppLocalizations {
   /// Dialog title for API keys info
   ///
   /// In en, this message translates to:
-  /// **'Omi API Keys'**
+  /// **'小蜗 API Keys'**
   String get omiApiKeys;
 
   /// Description of what API keys are used for
   ///
   /// In en, this message translates to:
-  /// **'API Keys are used for authentication when your app communicates with the Omi server. They allow your application to create memories and access other Omi services securely.'**
+  /// **'API Keys are used for authentication when your app communicates with the 小蜗 server. They allow your application to create memories and access other 小蜗 services securely.'**
   String get apiKeysDescription;
 
   /// Tooltip for API keys info button
   ///
   /// In en, this message translates to:
-  /// **'About Omi API Keys'**
+  /// **'About 小蜗 API Keys'**
   String get aboutOmiApiKeys;
 
   /// Label shown above newly created API key
@@ -8235,10 +8235,10 @@ abstract class AppLocalizations {
   /// **'Error: {error}'**
   String errorWithMessage(String error);
 
-  /// Title for the Omi Training page/section
+  /// Title for the 小蜗 Training page/section
   ///
   /// In en, this message translates to:
-  /// **'Omi Training'**
+  /// **'小蜗 Training'**
   String get omiTraining;
 
   /// Label for training data program
@@ -8457,10 +8457,10 @@ abstract class AppLocalizations {
   /// **'Unlimited conversations'**
   String get unlimitedConversations;
 
-  /// Feature: ask Omi anything
+  /// Feature: ask 小蜗 anything
   ///
   /// In en, this message translates to:
-  /// **'Ask Omi anything about your life'**
+  /// **'Ask 小蜗 anything about your life'**
   String get askOmiAnything;
 
   /// Feature: unlock infinite memory
@@ -8736,7 +8736,7 @@ abstract class AppLocalizations {
   /// Fallback text for share stats when period is unknown
   ///
   /// In en, this message translates to:
-  /// **'Omi has:'**
+  /// **'小蜗 has:'**
   String get omiHas;
 
   /// Message shown when all premium minutes are used
@@ -8964,7 +8964,7 @@ abstract class AppLocalizations {
   /// Footer under the two 'Keep audio on phone' choices, explaining what each keeps.
   ///
   /// In en, this message translates to:
-  /// **'Recent conversations play instantly from your phone. Omi keeps the last 7 days, up to 2 GB, and always keeps audio that hasn\'t uploaded yet. Choose Always to keep everything.'**
+  /// **'Recent conversations play instantly from your phone. 小蜗 keeps the last 7 days, up to 2 GB, and always keeps audio that hasn\'t uploaded yet. Choose Always to keep everything.'**
   String get storeAudioDescription;
 
   /// cloudStorageEnabled label
@@ -9405,10 +9405,10 @@ abstract class AppLocalizations {
   /// **'Enable Apps'**
   String get enableApps;
 
-  /// The Omi app/assistant name shown in chat app selection
+  /// The 小蜗 app/assistant name shown in chat app selection
   ///
   /// In en, this message translates to:
-  /// **'Omi'**
+  /// **'小蜗'**
   String get omiAppName;
 
   /// Text shown to expand collapsed content, with down arrow
@@ -9453,28 +9453,28 @@ abstract class AppLocalizations {
   /// **'Checking Apple Watch…'**
   String get checkingAppleWatch;
 
-  /// Title prompting user to install Omi on Apple Watch
+  /// Title prompting user to install 小蜗 on Apple Watch
   ///
   /// In en, this message translates to:
-  /// **'Install Omi on your\nApple Watch'**
+  /// **'Install 小蜗 on your\nApple Watch'**
   String get installOmiOnAppleWatch;
 
-  /// Description explaining need to install Omi app on watch
+  /// Description explaining need to install 小蜗 app on watch
   ///
   /// In en, this message translates to:
-  /// **'To use your Apple Watch with Omi, you need to install the Omi app on your watch first.'**
+  /// **'To use your Apple Watch with 小蜗, you need to install the 小蜗 app on your watch first.'**
   String get installOmiOnAppleWatchDescription;
 
-  /// Title prompting user to open Omi on Apple Watch
+  /// Title prompting user to open 小蜗 on Apple Watch
   ///
   /// In en, this message translates to:
-  /// **'Open Omi on your\nApple Watch'**
+  /// **'Open 小蜗 on your\nApple Watch'**
   String get openOmiOnAppleWatch;
 
-  /// Description explaining Omi is installed and user should open it
+  /// Description explaining 小蜗 is installed and user should open it
   ///
   /// In en, this message translates to:
-  /// **'The Omi app is installed on your Apple Watch. Open it and tap Start to begin.'**
+  /// **'The 小蜗 app is installed on your Apple Watch. Open it and tap Start to begin.'**
   String get openOmiOnAppleWatchDescription;
 
   /// Button text to open Watch app on iPhone
@@ -9492,7 +9492,7 @@ abstract class AppLocalizations {
   /// Error message when Watch app cannot be opened automatically
   ///
   /// In en, this message translates to:
-  /// **'Unable to open Apple Watch app. Please manually open the Watch app on your Apple Watch and install Omi from the \"Available Apps\" section.'**
+  /// **'Unable to open Apple Watch app. Please manually open the Watch app on your Apple Watch and install 小蜗 from the \"Available Apps\" section.'**
   String get unableToOpenWatchApp;
 
   /// Success message when Apple Watch connects
@@ -9504,7 +9504,7 @@ abstract class AppLocalizations {
   /// Error message when Apple Watch is not reachable
   ///
   /// In en, this message translates to:
-  /// **'Apple Watch still not reachable. Please make sure the Omi app is open on your watch.'**
+  /// **'Apple Watch still not reachable. Please make sure the 小蜗 app is open on your watch.'**
   String get appleWatchNotReachable;
 
   /// Error message with error details when connection check fails
@@ -9639,10 +9639,10 @@ abstract class AppLocalizations {
   /// **'No summary'**
   String get noSummary;
 
-  /// Button text to update Omi device firmware
+  /// Button text to update 小蜗 device firmware
   ///
   /// In en, this message translates to:
-  /// **'Update Omi firmware'**
+  /// **'Update 小蜗 firmware'**
   String get updateOmiFirmware;
 
   /// Generic error message asking user to try again
@@ -9660,7 +9660,7 @@ abstract class AppLocalizations {
   /// Description for custom vocabulary section
   ///
   /// In en, this message translates to:
-  /// **'Add words that Omi should recognize during transcription.'**
+  /// **'Add words that 小蜗 should recognize during transcription.'**
   String get addVocabularyDescription;
 
   /// Placeholder hint for vocabulary input field
@@ -9966,7 +9966,7 @@ abstract class AppLocalizations {
   /// Subtitle on the intro card
   ///
   /// In en, this message translates to:
-  /// **'Omi Life Recap'**
+  /// **'小蜗 Life Recap'**
   String get wrappedOmiLifeRecap;
 
   /// Instruction text on intro card
@@ -9978,7 +9978,7 @@ abstract class AppLocalizations {
   /// Text shared when sharing wrapped images
   ///
   /// In en, this message translates to:
-  /// **'My 2025, remembered by Omi ✨ omi.me/wrapped'**
+  /// **'My 2025, remembered by 小蜗 ✨ omi.me/wrapped'**
   String get wrappedShareText;
 
   /// Error message when sharing fails
@@ -10020,7 +10020,7 @@ abstract class AppLocalizations {
   /// Subtitle text for shareable image
   ///
   /// In en, this message translates to:
-  /// **'remembered by Omi'**
+  /// **'remembered by 小蜗'**
   String get wrappedRememberedByOmi;
 
   /// Label for the most fun day in memorable days
@@ -10446,7 +10446,7 @@ abstract class AppLocalizations {
   /// Description for notification frequency control
   ///
   /// In en, this message translates to:
-  /// **'Control how often Omi sends you proactive notifications.'**
+  /// **'Control how often 小蜗 sends you proactive notifications.'**
   String get controlNotificationFrequency;
 
   /// Label for your score button
@@ -10494,7 +10494,7 @@ abstract class AppLocalizations {
   /// Description text for notification frequency section
   ///
   /// In en, this message translates to:
-  /// **'Control how often Omi sends you proactive notifications and reminders.'**
+  /// **'Control how often 小蜗 sends you proactive notifications and reminders.'**
   String get notificationFrequencyDescription;
 
   /// Label for slider minimum value
@@ -10854,7 +10854,7 @@ abstract class AppLocalizations {
   /// Empty state description for recordings
   ///
   /// In en, this message translates to:
-  /// **'Audio from your Omi device will appear here'**
+  /// **'Audio from your 小蜗 device will appear here'**
   String get audioFromOmiWillAppearHere;
 
   /// Menu item to delete processed files
@@ -11331,10 +11331,10 @@ abstract class AppLocalizations {
   /// **'Available Space: {space}'**
   String availableSpaceWithValue(String space);
 
-  /// Description of Omi transcription features
+  /// Description of 小蜗 transcription features
   ///
   /// In en, this message translates to:
-  /// **'Omi\'s live transcription is built for real-time conversations and labels who said what.'**
+  /// **'小蜗\'s live transcription is built for real-time conversations and labels who said what.'**
   String get omiTranscriptionOptimized;
 
   /// Reset button label
@@ -11502,7 +11502,7 @@ abstract class AppLocalizations {
   /// Intro text for setup questions page
   ///
   /// In en, this message translates to:
-  /// **'Help us improve Omi by answering a few questions.  🫶 💜'**
+  /// **'Help us improve 小蜗 by answering a few questions.  🫶 💜'**
   String get setupQuestionsIntro;
 
   /// Question about profession
@@ -11511,10 +11511,10 @@ abstract class AppLocalizations {
   /// **'1. What do you do?'**
   String get setupQuestionProfession;
 
-  /// Question about Omi usage location
+  /// Question about 小蜗 usage location
   ///
   /// In en, this message translates to:
-  /// **'2. Where do you plan to use your Omi?'**
+  /// **'2. Where do you plan to use your 小蜗?'**
   String get setupQuestionUsage;
 
   /// Question about age range
@@ -12456,25 +12456,25 @@ abstract class AppLocalizations {
   /// No description provided for @batteryFullyChargedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Omi is fully charged'**
+  /// **'小蜗 is fully charged'**
   String get batteryFullyChargedTitle;
 
   /// No description provided for @batteryFullyChargedBody.
   ///
   /// In en, this message translates to:
-  /// **'Your Omi device is fully charged. Feel free to unplug!'**
+  /// **'Your 小蜗 device is fully charged. Feel free to unplug!'**
   String get batteryFullyChargedBody;
 
   /// Title for device disconnected notification
   ///
   /// In en, this message translates to:
-  /// **'Your Omi Device Disconnected'**
+  /// **'Your 小蜗 Device Disconnected'**
   String get deviceDisconnectedNotificationTitle;
 
   /// Body text for device disconnected notification
   ///
   /// In en, this message translates to:
-  /// **'Please reconnect to continue using your Omi.'**
+  /// **'Please reconnect to continue using your 小蜗.'**
   String get deviceDisconnectedNotificationBody;
 
   /// Title for firmware update available dialog
@@ -12486,7 +12486,7 @@ abstract class AppLocalizations {
   /// Description for firmware update dialog with version parameter
   ///
   /// In en, this message translates to:
-  /// **'A new firmware update ({version}) is available for your Omi device. Would you like to update now?'**
+  /// **'A new firmware update ({version}) is available for your 小蜗 device. Would you like to update now?'**
   String firmwareUpdateAvailableDescription(String version);
 
   /// Button text to postpone an action
@@ -12549,10 +12549,10 @@ abstract class AppLocalizations {
   /// **'Almost done…'**
   String get almostDone;
 
-  /// Notification title for omi app messages
+  /// Notification title for 小蜗 app messages
   ///
   /// In en, this message translates to:
-  /// **'Omi says'**
+  /// **'小蜗 says'**
   String get omiSays;
 
   /// Migration start message when analyzing data
@@ -12999,10 +12999,10 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get nextButton;
 
-  /// Button text to connect Omi device
+  /// Button text to connect 小蜗 device
   ///
   /// In en, this message translates to:
-  /// **'Connect Omi Device'**
+  /// **'Connect 小蜗 Device'**
   String get connectOmiDevice;
 
   /// Dialog description when switching from unlimited plan
@@ -13053,10 +13053,10 @@ abstract class AppLocalizations {
   /// **'Paste your JSON configuration here…'**
   String get transcriptionJsonPlaceholder;
 
-  /// Tab title for Omi transcription source option
+  /// Tab title for 小蜗 transcription source option
   ///
   /// In en, this message translates to:
-  /// **'Omi'**
+  /// **'小蜗'**
   String get transcriptionSourceOmi;
 
   /// Placeholder text for the price input field showing a sample price format
@@ -13092,7 +13092,7 @@ abstract class AppLocalizations {
   /// Title for action item reminder notifications
   ///
   /// In en, this message translates to:
-  /// **'Omi Reminder'**
+  /// **'小蜗 Reminder'**
   String get actionItemReminderTitle;
 
   /// Notification title when a device disconnects
@@ -13140,7 +13140,7 @@ abstract class AppLocalizations {
   /// Onboarding step description for sign in
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Omi'**
+  /// **'Welcome to 小蜗'**
   String get onboardingWelcomeToOmi;
 
   /// Onboarding step description for name entry
@@ -13350,7 +13350,7 @@ abstract class AppLocalizations {
   /// Explains what adding a sign-in method to the current account will do.
   ///
   /// In en, this message translates to:
-  /// **'Add a way to sign in to this Omi account. Your plan, recordings and integrations stay with this account.'**
+  /// **'Add a way to sign in to this 小蜗 account. Your plan, recordings and integrations stay with this account.'**
   String get accountAddSignInMethodDetails;
 
   /// Title shown when a sign-in method is already bound to a different account.
@@ -13362,7 +13362,7 @@ abstract class AppLocalizations {
   /// Explains a rejected provider link and how to open the separate account.
   ///
   /// In en, this message translates to:
-  /// **'You’re still signed in here. Each Omi account keeps its plan, recordings and integrations.'**
+  /// **'You’re still signed in here. Each 小蜗 account keeps its plan, recordings and integrations.'**
   String get accountSignInConflictDetails;
 
   /// Confirmation after adding a new sign-in method to the current account.
@@ -14469,25 +14469,25 @@ abstract class AppLocalizations {
   /// **'Report an Issue'**
   String get reportAnIssue;
 
-  /// Pairing title for Omi device
+  /// Pairing title for 小蜗 device
   ///
   /// In en, this message translates to:
-  /// **'Turn on Omi'**
+  /// **'Turn on 小蜗'**
   String get pairingTitleOmi;
 
-  /// Instructions for turning on the Omi pendant, in the connection guide.
+  /// Instructions for turning on the 小蜗 pendant, in the connection guide.
   ///
   /// In en, this message translates to:
-  /// **'Press the button until Omi vibrates. A red light means it\'s on and ready to pair.'**
+  /// **'Press the button until 小蜗 vibrates. A red light means it\'s on and ready to pair.'**
   String get pairingDescOmi;
 
-  /// Pairing title for Omi DevKit
+  /// Pairing title for 小蜗 DevKit
   ///
   /// In en, this message translates to:
-  /// **'Put Omi DevKit in pairing mode'**
+  /// **'Put 小蜗 DevKit in pairing mode'**
   String get pairingTitleOmiDevkit;
 
-  /// Pairing description for Omi DevKit
+  /// Pairing description for 小蜗 DevKit
   ///
   /// In en, this message translates to:
   /// **'Press the button once to turn on. The LED will blink purple when in pairing mode.'**
@@ -14574,7 +14574,7 @@ abstract class AppLocalizations {
   /// Pairing description for Apple Watch
   ///
   /// In en, this message translates to:
-  /// **'Install and open the Omi app on your Apple Watch, then tap Connect in the app.'**
+  /// **'Install and open the 小蜗 app on your Apple Watch, then tap Connect in the app.'**
   String get pairingDescAppleWatch;
 
   /// Pairing title for Neo One device
@@ -14742,7 +14742,7 @@ abstract class AppLocalizations {
   /// Description for onboarding memory graph preview step
   ///
   /// In en, this message translates to:
-  /// **'This map updates as Omi learns from your conversations.'**
+  /// **'This map updates as 小蜗 learns from your conversations.'**
   String get onboardingWhatIKnowAboutYouDescription;
 
   /// Title for the API environment switcher in developer settings
@@ -14838,7 +14838,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneCallsWithOmi.
   ///
   /// In en, this message translates to:
-  /// **'Phone Calls with Omi'**
+  /// **'Phone Calls with 小蜗'**
   String get phoneCallsWithOmi;
 
   /// No description provided for @phoneCallsSubtitle.
@@ -15222,13 +15222,13 @@ abstract class AppLocalizations {
   /// Title for the phone calls upsell sheet shown to non-unlimited users
   ///
   /// In en, this message translates to:
-  /// **'Phone Calls via Omi'**
+  /// **'Phone Calls via 小蜗'**
   String get phoneCallsUnlimitedOnly;
 
   /// Subtitle explaining phone calls feature on upsell sheet
   ///
   /// In en, this message translates to:
-  /// **'Make calls through Omi and get real-time transcription, automatic summaries, and more. Available exclusively for Unlimited plan subscribers.'**
+  /// **'Make calls through 小蜗 and get real-time transcription, automatic summaries, and more. Available exclusively for Unlimited plan subscribers.'**
   String get phoneCallsUpsellSubtitle;
 
   /// Phone calls upsell feature 1
@@ -15378,7 +15378,7 @@ abstract class AppLocalizations {
   /// No description provided for @fairUseAboutBody.
   ///
   /// In en, this message translates to:
-  /// **'Omi is designed for personal conversations, meetings, and live interactions. Usage is measured by time spent speaking, not time connected. If your usage is far above normal personal use, you\'ll get a warning first. Continued heavy use can slow down or limit transcription.'**
+  /// **'小蜗 is designed for personal conversations, meetings, and live interactions. Usage is measured by time spent speaking, not time connected. If your usage is far above normal personal use, you\'ll get a warning first. Continued heavy use can slow down or limit transcription.'**
   String get fairUseAboutBody;
 
   /// Snackbar message when case reference is copied to clipboard
@@ -15438,7 +15438,7 @@ abstract class AppLocalizations {
   /// No description provided for @improveConnectionContent.
   ///
   /// In en, this message translates to:
-  /// **'We\'ve improved how Omi stays connected to your device. To activate this, please go to the Device Info page, tap \"Disconnect Device\", and then pair your device again.'**
+  /// **'We\'ve improved how 小蜗 stays connected to your device. To activate this, please go to the Device Info page, tap \"Disconnect Device\", and then pair your device again.'**
   String get improveConnectionContent;
 
   /// No description provided for @improveConnectionAction.
@@ -15456,7 +15456,7 @@ abstract class AppLocalizations {
   /// Label for device storage tier in sync pipeline
   ///
   /// In en, this message translates to:
-  /// **'Omi\'s Storage'**
+  /// **'小蜗\'s Storage'**
   String get omisStorage;
 
   /// Label for phone storage tier in sync pipeline
@@ -15528,7 +15528,7 @@ abstract class AppLocalizations {
   /// Description of phone storage in sync info sheet
   ///
   /// In en, this message translates to:
-  /// **'When Omi reconnects, recordings are automatically transferred to your phone as a temporary holding area before uploading.'**
+  /// **'When 小蜗 reconnects, recordings are automatically transferred to your phone as a temporary holding area before uploading.'**
   String get phoneStorageDesc;
 
   /// Description of cloud storage in sync info sheet
@@ -15582,13 +15582,13 @@ abstract class AppLocalizations {
   /// Description text shown at the bottom of the permissions page
   ///
   /// In en, this message translates to:
-  /// **'Omi uses these to connect to your device, record audio, keep working in the background, send reminders, and note where conversations happened.'**
+  /// **'小蜗 uses these to connect to your device, record audio, keep working in the background, send reminders, and note where conversations happened.'**
   String get permissionsPageDescription;
 
   /// Description for the permissions interstitial screen
   ///
   /// In en, this message translates to:
-  /// **'Omi needs a few permissions to work properly. Please grant them to continue.'**
+  /// **'小蜗 needs a few permissions to work properly. Please grant them to continue.'**
   String get permissionsRequiredDescription;
 
   /// Title for the permissions interstitial screen
@@ -15768,7 +15768,7 @@ abstract class AppLocalizations {
   /// Feedback title when cancel reason is not using enough
   ///
   /// In en, this message translates to:
-  /// **'What would make you use Omi more?'**
+  /// **'What would make you use 小蜗 more?'**
   String get feedbackTitleNotUsing;
 
   /// Feedback subtitle for too expensive
@@ -15804,7 +15804,7 @@ abstract class AppLocalizations {
   /// Feedback subtitle for not using enough
   ///
   /// In en, this message translates to:
-  /// **'We want to make Omi more useful for you.'**
+  /// **'We want to make 小蜗 more useful for you.'**
   String get feedbackSubtitleNotUsing;
 
   /// No description provided for @deviceDiagnostics.
@@ -16200,7 +16200,7 @@ abstract class AppLocalizations {
   /// No description provided for @appleHealthManageNote.
   ///
   /// In en, this message translates to:
-  /// **'Omi accesses Apple Health through Apple\'s HealthKit framework. You can revoke access anytime in iOS Settings.'**
+  /// **'小蜗 accesses Apple Health through Apple\'s HealthKit framework. You can revoke access anytime in iOS Settings.'**
   String get appleHealthManageNote;
 
   /// No description provided for @appleHealthConnectCta.
@@ -16230,7 +16230,7 @@ abstract class AppLocalizations {
   /// No description provided for @appleHealthFeatureChatDesc.
   ///
   /// In en, this message translates to:
-  /// **'Ask Omi about your steps, sleep, heart rate, and workouts.'**
+  /// **'Ask 小蜗 about your steps, sleep, heart rate, and workouts.'**
   String get appleHealthFeatureChatDesc;
 
   /// No description provided for @appleHealthFeatureReadOnlyTitle.
@@ -16242,7 +16242,7 @@ abstract class AppLocalizations {
   /// No description provided for @appleHealthFeatureReadOnlyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Omi never writes to Apple Health or modifies your data.'**
+  /// **'小蜗 never writes to Apple Health or modifies your data.'**
   String get appleHealthFeatureReadOnlyDesc;
 
   /// No description provided for @appleHealthFeatureSecureTitle.
@@ -16254,7 +16254,7 @@ abstract class AppLocalizations {
   /// No description provided for @appleHealthFeatureSecureDesc.
   ///
   /// In en, this message translates to:
-  /// **'Your Apple Health data syncs privately to your Omi account.'**
+  /// **'Your Apple Health data syncs privately to your 小蜗 account.'**
   String get appleHealthFeatureSecureDesc;
 
   /// No description provided for @appleHealthDeniedTitle.
@@ -16266,7 +16266,7 @@ abstract class AppLocalizations {
   /// No description provided for @appleHealthDeniedBody.
   ///
   /// In en, this message translates to:
-  /// **'Omi doesn\'t have permission to read your Apple Health data. Enable it in iOS Settings → Privacy & Security → Health → Omi.'**
+  /// **'小蜗 doesn\'t have permission to read your Apple Health data. Enable it in iOS Settings → Privacy & Security → Health → 小蜗.'**
   String get appleHealthDeniedBody;
 
   /// Title on delete-account flow reason step
@@ -16278,7 +16278,7 @@ abstract class AppLocalizations {
   /// Subtitle on delete-account flow reason step
   ///
   /// In en, this message translates to:
-  /// **'Your feedback helps us improve Omi for everyone.'**
+  /// **'Your feedback helps us improve 小蜗 for everyone.'**
   String get deleteFlowReasonSubtitle;
 
   /// Delete reason option
@@ -16326,7 +16326,7 @@ abstract class AppLocalizations {
   /// Interstitial offered when the delete reason is taking a break or technical issues
   ///
   /// In en, this message translates to:
-  /// **'Pause Omi Instead?'**
+  /// **'Pause 小蜗 Instead?'**
   String get deletePauseInsteadTitle;
 
   /// Subtitle of the pause-instead interstitial
@@ -16356,7 +16356,7 @@ abstract class AppLocalizations {
   /// Primary action of the pause-instead interstitial
   ///
   /// In en, this message translates to:
-  /// **'Pause Omi'**
+  /// **'Pause 小蜗'**
   String get pauseOmiButton;
 
   /// Secondary action of the pause-instead interstitial; continues the delete flow
@@ -16374,7 +16374,7 @@ abstract class AppLocalizations {
   /// Subtitle on delete-account flow feedback step
   ///
   /// In en, this message translates to:
-  /// **'What would have made Omi work for you?'**
+  /// **'What would have made 小蜗 work for you?'**
   String get deleteFlowFeedbackSubtitle;
 
   /// TextField hint on delete feedback step
@@ -16614,19 +16614,19 @@ abstract class AppLocalizations {
   /// No description provided for @chatQuotaSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'AI chat messages used with Omi this month.'**
+  /// **'AI chat messages used with 小蜗 this month.'**
   String get chatQuotaSubtitle;
 
   /// AI reply message shown when user exceeds chat quota
   ///
   /// In en, this message translates to:
-  /// **'You\'ve hit your monthly limit. Upgrade to keep chatting with Omi without restrictions.'**
+  /// **'You\'ve hit your monthly limit. Upgrade to keep chatting with 小蜗 without restrictions.'**
   String get chatQuotaExceededReply;
 
   /// Voice response audio feature title
   ///
   /// In en, this message translates to:
-  /// **'Speak Omi responses aloud'**
+  /// **'Speak 小蜗 responses aloud'**
   String get voiceResponseAudio;
 
   /// Voice response mode setting row title
@@ -16692,7 +16692,7 @@ abstract class AppLocalizations {
   /// iOS home screen quick action: opens chat page
   ///
   /// In en, this message translates to:
-  /// **'Ask Omi Anything'**
+  /// **'Ask 小蜗 Anything'**
   String get quickActionAskOmi;
 
   /// Label for the Record button on the home page app bar
@@ -16902,7 +16902,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncStatusUploaded.
   ///
   /// In en, this message translates to:
-  /// **'Uploaded · processing on Omi'**
+  /// **'Uploaded · processing on 小蜗'**
   String get syncStatusUploaded;
 
   /// No description provided for @deleteWhileProcessingTitle.
@@ -16914,7 +16914,7 @@ abstract class AppLocalizations {
   /// Delete confirmation for an uploaded recording whose server job has not finished, shown only while the server's owner-cancel switch is off (otherwise deleteFromServerMessage applies). Deleting removes the phone copy; the server keeps processing for now, and if that job fails the app has no local file to re-upload from.
   ///
   /// In en, this message translates to:
-  /// **'This recording is already uploaded and Omi is processing it. Deleting it here removes the phone\'s copy. If processing fails, Omi can\'t retry from this phone.'**
+  /// **'This recording is already uploaded and 小蜗 is processing it. Deleting it here removes the phone\'s copy. If processing fails, 小蜗 can\'t retry from this phone.'**
   String get deleteWhileProcessingMessage;
 
   /// No description provided for @syncCardAllBackedUp.
@@ -16932,7 +16932,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncCardProcessing.
   ///
   /// In en, this message translates to:
-  /// **'Processing on Omi…'**
+  /// **'Processing on 小蜗…'**
   String get syncCardProcessing;
 
   /// No description provided for @syncCardWaitingInternet.
@@ -16950,7 +16950,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncFlowIntro.
   ///
   /// In en, this message translates to:
-  /// **'Recordings are transferred from your device to this phone and stored locally, then uploaded to Omi\'s server where they\'re transcribed and turned into conversations.'**
+  /// **'Recordings are transferred from your device to this phone and stored locally, then uploaded to 小蜗\'s server where they\'re transcribed and turned into conversations.'**
   String get syncFlowIntro;
 
   /// No description provided for @syncStepUpload.
@@ -16962,7 +16962,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncStepUploadDesc.
   ///
   /// In en, this message translates to:
-  /// **'Your recording is sent to Omi\'s server'**
+  /// **'Your recording is sent to 小蜗\'s server'**
   String get syncStepUploadDesc;
 
   /// No description provided for @syncStepProcess.
@@ -16974,7 +16974,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncStepProcessDesc.
   ///
   /// In en, this message translates to:
-  /// **'Omi turns the audio into a conversation'**
+  /// **'小蜗 turns the audio into a conversation'**
   String get syncStepProcessDesc;
 
   /// No description provided for @syncStepBackedUp.
@@ -17001,13 +17001,13 @@ abstract class AppLocalizations {
   /// **'Conversation created'**
   String get syncStatusConversationCreated;
 
-  /// Top status card: phase title when uploading audio batches to Omi (sub-line shows X of Y)
+  /// Top status card: phase title when uploading audio batches to 小蜗 (sub-line shows X of Y)
   ///
   /// In en, this message translates to:
-  /// **'Uploading to Omi'**
+  /// **'Uploading to 小蜗'**
   String get syncCardUploadingTitle;
 
-  /// Top status card: phase title when downloading recordings from the Omi device over BLE/Wi-Fi
+  /// Top status card: phase title when downloading recordings from the 小蜗 device over BLE/Wi-Fi
   ///
   /// In en, this message translates to:
   /// **'Downloading from your device'**
@@ -17025,13 +17025,13 @@ abstract class AppLocalizations {
   /// **'{percent}% · {speed} KB/s'**
   String syncCardDownloadPercentSpeed(int percent, String speed);
 
-  /// Row subtitle for a recording still on the Omi device (SD-card or flash page) that has not been downloaded to the phone yet.
+  /// Row subtitle for a recording still on the 小蜗 device (SD-card or flash page) that has not been downloaded to the phone yet.
   ///
   /// In en, this message translates to:
   /// **'On your device'**
   String get syncStatusOnDevice;
 
-  /// Row subtitle for a recording currently being transferred from the Omi device to the phone.
+  /// Row subtitle for a recording currently being transferred from the 小蜗 device to the phone.
   ///
   /// In en, this message translates to:
   /// **'Downloading from your device'**
@@ -17070,7 +17070,7 @@ abstract class AppLocalizations {
   /// Status card line when the backend stale-guard has flagged queued jobs (i.e. workers are saturated, not the user being rate-limited). Distinct from the 429 fair-use case.
   ///
   /// In en, this message translates to:
-  /// **'Omi servers are busy — your recordings will sync once capacity returns'**
+  /// **'小蜗 servers are busy — your recordings will sync once capacity returns'**
   String get syncCardBackendBusy;
 
   /// Shown when the device firmware revision cannot be read over BLE, so an OTA update offer would be unreliable.
@@ -17118,13 +17118,13 @@ abstract class AppLocalizations {
   /// Subtitle explaining the background mode toggle
   ///
   /// In en, this message translates to:
-  /// **'Keep your Omi recording even when the app is fully closed.'**
+  /// **'Keep your 小蜗 recording even when the app is fully closed.'**
   String get backgroundModeDescription;
 
   /// Warning shown in Background Mode sheet when no device with a native BLE audio route is connected
   ///
   /// In en, this message translates to:
-  /// **'Background Mode is not available because no compatible device is connected. Connect an Omi, OpenGlass, or Friend Pendant device to use this feature.'**
+  /// **'Background Mode is not available because no compatible device is connected. Connect an 小蜗, OpenGlass, or Friend Pendant device to use this feature.'**
   String get backgroundModeUnavailable;
 
   /// No description provided for @regenerateRecap.
@@ -17160,13 +17160,13 @@ abstract class AppLocalizations {
   /// Title of the dialog shown when a third-party (custom) STT user manually syncs offline recordings
   ///
   /// In en, this message translates to:
-  /// **'Sync uses Omi transcription'**
+  /// **'Sync uses 小蜗 transcription'**
   String get syncCustomSttWarningTitle;
 
-  /// Body warning that syncing transcribes on Omi servers and counts toward the plan limit
+  /// Body warning that syncing transcribes on 小蜗 servers and counts toward the plan limit
   ///
   /// In en, this message translates to:
-  /// **'You use your own transcription provider. Syncing these recordings transcribes them on Omi\'s servers instead, and they count toward your plan\'s transcription limit.'**
+  /// **'You use your own transcription provider. Syncing these recordings transcribes them on 小蜗\'s servers instead, and they count toward your plan\'s transcription limit.'**
   String get syncCustomSttWarningMessage;
 
   /// Chest-mount periodic photo capture toggle
@@ -17208,7 +17208,7 @@ abstract class AppLocalizations {
   /// Caveat note shown in the Transcribe Later sheet
   ///
   /// In en, this message translates to:
-  /// **'Works with the phone microphone and Omi or Limitless wearables. Audio stays on your phone until you choose to upload it.'**
+  /// **'Works with the phone microphone and 小蜗 or Limitless wearables. Audio stays on your phone until you choose to upload it.'**
   String get transcribeLaterNote;
 
   /// Warning shown when storage is too low to keep recording in Transcribe Later mode
@@ -17295,16 +17295,16 @@ abstract class AppLocalizations {
   /// **'Android'**
   String get memoryProvenanceAndroid;
 
-  /// Row label that opens the interactive Omi device tutorial (Settings and the connected-device page)
+  /// Row label that opens the interactive 小蜗 device tutorial (Settings and the connected-device page)
   ///
   /// In en, this message translates to:
-  /// **'How to Use Your Omi'**
+  /// **'How to Use Your 小蜗'**
   String get deviceTutorial;
 
-  /// Tutorial step 2 title — prompts the user to ask Omi a voice question with a single button press
+  /// Tutorial step 2 title — prompts the user to ask 小蜗 a voice question with a single button press
   ///
   /// In en, this message translates to:
-  /// **'Ask Omi a question'**
+  /// **'Ask 小蜗 a question'**
   String get deviceOnboardingAskQuestionTitle;
 
   /// Tutorial step 2 subtitle — instructions for the single-press ask-a-question flow
@@ -17319,7 +17319,7 @@ abstract class AppLocalizations {
   /// **'Processing your question…'**
   String get deviceOnboardingProcessingQuestion;
 
-  /// Tutorial step 2 status chip while Omi is actively listening to the question
+  /// Tutorial step 2 status chip while 小蜗 is actively listening to the question
   ///
   /// In en, this message translates to:
   /// **'Listening…'**
@@ -17391,7 +17391,7 @@ abstract class AppLocalizations {
   /// **'End conversation'**
   String get deviceOnboardingEndConversation;
 
-  /// Description under the 'End conversation' option on the device tour's double-tap screen: what double-tapping the Omi does when this option is chosen.
+  /// Description under the 'End conversation' option on the device tour's double-tap screen: what double-tapping the 小蜗 does when this option is chosen.
   ///
   /// In en, this message translates to:
   /// **'Saves this conversation and starts a new one'**
@@ -17430,7 +17430,7 @@ abstract class AppLocalizations {
   /// Tutorial step 4 prompt encouraging the user to double-tap the device
   ///
   /// In en, this message translates to:
-  /// **'Try it now! Double tap your Omi'**
+  /// **'Try it now! Double tap your 小蜗'**
   String get deviceOnboardingTryDoubleTap;
 
   /// Onboarding tutorial primary button label to advance to the next step
@@ -17448,16 +17448,16 @@ abstract class AppLocalizations {
   /// Onboarding intro screen title shown before the device tutorial steps
   ///
   /// In en, this message translates to:
-  /// **'Get to know your Omi'**
+  /// **'Get to know your 小蜗'**
   String get deviceOnboardingIntroTitle;
 
-  /// Subtitle on the first screen of the Omi device tour, under the title 'Get to know your Omi'. The tour shows how to ask a question with the button, set the double-tap shortcut, and turn the device off and on.
+  /// Subtitle on the first screen of the 小蜗 device tour, under the title 'Get to know your 小蜗'. The tour shows how to ask a question with the button, set the double-tap shortcut, and turn the device off and on.
   ///
   /// In en, this message translates to:
   /// **'A quick hands-on tour.'**
   String get deviceOnboardingIntroSubtitle;
 
-  /// Small duration note under the subtitle on the first screen of the Omi device tour: how long the tour takes.
+  /// Small duration note under the subtitle on the first screen of the 小蜗 device tour: how long the tour takes.
   ///
   /// In en, this message translates to:
   /// **'About 2 minutes'**
@@ -17532,7 +17532,7 @@ abstract class AppLocalizations {
   /// No description provided for @raybanMetaSetupDescription.
   ///
   /// In en, this message translates to:
-  /// **'Use your Ray-Ban Meta glasses as your Omi capture device for conversations and visual context. Omi will open the Meta AI app to link your glasses.'**
+  /// **'Use your Ray-Ban Meta glasses as your 小蜗 capture device for conversations and visual context. 小蜗 will open the Meta AI app to link your glasses.'**
   String get raybanMetaSetupDescription;
 
   /// No description provided for @raybanMetaOpenMetaAI.
@@ -17562,7 +17562,7 @@ abstract class AppLocalizations {
   /// No description provided for @raybanMetaCameraExplanation.
   ///
   /// In en, this message translates to:
-  /// **'Omi uses your glasses camera to add photos to your conversations. You can skip this and use audio only.'**
+  /// **'小蜗 uses your glasses camera to add photos to your conversations. You can skip this and use audio only.'**
   String get raybanMetaCameraExplanation;
 
   /// No description provided for @raybanMetaSkipForNow.
@@ -17580,7 +17580,7 @@ abstract class AppLocalizations {
   /// No description provided for @raybanMetaAudioOnlyExplanation.
   ///
   /// In en, this message translates to:
-  /// **'This version of Omi can use your glasses microphone over Bluetooth. Photo capture needs the Meta developer build of Omi.'**
+  /// **'This version of 小蜗 can use your glasses microphone over Bluetooth. Photo capture needs the Meta developer build of 小蜗.'**
   String get raybanMetaAudioOnlyExplanation;
 
   /// No description provided for @raybanMetaMusicPauseNote.
@@ -17982,7 +17982,7 @@ abstract class AppLocalizations {
   /// Explains how to choose the glasses microphone and the Bluetooth HFP music tradeoff
   ///
   /// In en, this message translates to:
-  /// **'Select the Bluetooth microphone for your glasses. Music pauses while Omi uses it.'**
+  /// **'Select the Bluetooth microphone for your glasses. Music pauses while 小蜗 uses it.'**
   String get rayBanMetaMicPickerDescription;
 
   /// Empty state when iOS reports no Bluetooth HFP microphone inputs
@@ -18006,7 +18006,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncStatusTooOld.
   ///
   /// In en, this message translates to:
-  /// **'Too old to sync — Omi can\'t accept it'**
+  /// **'Too old to sync — 小蜗 can\'t accept it'**
   String get syncStatusTooOld;
 
   /// Plans sheet subtitle prompting a free user to pick a paid plan
@@ -18015,7 +18015,7 @@ abstract class AppLocalizations {
   /// **'Choose the plan that fits you.'**
   String get planSheetChooseYourPlan;
 
-  /// Plans sheet highlight: which platforms Omi runs on
+  /// Plans sheet highlight: which platforms 小蜗 runs on
   ///
   /// In en, this message translates to:
   /// **'Available on Mac, mobile, and web'**
@@ -18054,7 +18054,7 @@ abstract class AppLocalizations {
   /// Intro line above the list of free-tier limitations
   ///
   /// In en, this message translates to:
-  /// **'Omi is free, but freemium has limits that affect your experience:'**
+  /// **'小蜗 is free, but freemium has limits that affect your experience:'**
   String get freemiumLimitsIntro;
 
   /// Free-tier limitation: transcription is delayed rather than live
@@ -18096,7 +18096,7 @@ abstract class AppLocalizations {
   /// Body for account cutover force-upgrade blocking screen
   ///
   /// In en, this message translates to:
-  /// **'Install the latest Omi app to continue after account migration.'**
+  /// **'Install the latest 小蜗 app to continue after account migration.'**
   String get accountCutoverUpdateRequiredMessage;
 
   /// Title for account cutover migration-maintenance blocking screen
@@ -18135,19 +18135,19 @@ abstract class AppLocalizations {
   /// **'Ask about this'**
   String get askAboutThisConversation;
 
-  /// Toggle label controlling whether Custom STT raw audio is also sent to Omi
+  /// Toggle label controlling whether Custom STT raw audio is also sent to 小蜗
   ///
   /// In en, this message translates to:
-  /// **'Send raw audio to Omi'**
+  /// **'Send raw audio to 小蜗'**
   String get sendRawAudioToOmi;
 
   /// Explains that disabling raw audio forwarding preserves transcript-based cloud features
   ///
   /// In en, this message translates to:
-  /// **'Turn off to prevent raw audio from being sent to Omi. Transcripts and data needed by cloud features may still be sent to Omi.'**
+  /// **'Turn off to prevent raw audio from being sent to 小蜗. Transcripts and data needed by cloud features may still be sent to 小蜗.'**
   String get sendRawAudioToOmiDescription;
 
-  /// Action that makes a nearby connected Omi pendant vibrate so the user can locate it
+  /// Action that makes a nearby connected 小蜗 pendant vibrate so the user can locate it
   ///
   /// In en, this message translates to:
   /// **'Find'**
@@ -18174,7 +18174,7 @@ abstract class AppLocalizations {
   /// Explains that an app was disabled for a reason other than webhook failures
   ///
   /// In en, this message translates to:
-  /// **'It was disabled by Omi.'**
+  /// **'It was disabled by 小蜗.'**
   String get appDisabledGeneric;
 
   /// Hint telling the app owner to repair their endpoint before re-enabling the app
@@ -18381,10 +18381,10 @@ abstract class AppLocalizations {
   /// **'Speech-to-text isn\'t available right now. Check your internet connection and your device\'s speech recognition settings, then try again.'**
   String get speechToTextUnavailableDesc;
 
-  /// First-run onboarding instruction: why Omi needs a short voice sample and the approximate duration.
+  /// First-run onboarding instruction: why 小蜗 needs a short voice sample and the approximate duration.
   ///
   /// In en, this message translates to:
-  /// **'So Omi knows which voice is yours — talk for about 5 seconds about anything.'**
+  /// **'So 小蜗 knows which voice is yours — talk for about 5 seconds about anything.'**
   String get speechProfileEnrollmentPrompt;
 
   /// Screen-reader label for the Home tab in the bottom navigation bar.
@@ -18633,7 +18633,7 @@ abstract class AppLocalizations {
   /// **'Memory Graph'**
   String get memoryGraphTitle;
 
-  /// Heading of the card listing memories Omi learned today
+  /// Heading of the card listing memories 小蜗 learned today
   ///
   /// In en, this message translates to:
   /// **'Things I learned today'**
@@ -18918,7 +18918,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneNoVerifiedNumbersMessage.
   ///
   /// In en, this message translates to:
-  /// **'Verify your number to make calls through Omi.'**
+  /// **'Verify your number to make calls through 小蜗.'**
   String get phoneNoVerifiedNumbersMessage;
 
   /// No description provided for @phoneDeleteNumberFailed.
@@ -18936,7 +18936,7 @@ abstract class AppLocalizations {
   /// Consequence of forgetting a paired device
   ///
   /// In en, this message translates to:
-  /// **'Omi will stop connecting to this device.'**
+  /// **'小蜗 will stop connecting to this device.'**
   String get forgetDeviceConfirmMessage;
 
   /// Toast after the device was forgotten
@@ -18966,7 +18966,7 @@ abstract class AppLocalizations {
   /// Title and subject of the shared device diagnostics file
   ///
   /// In en, this message translates to:
-  /// **'Omi Device Diagnostics'**
+  /// **'小蜗 Device Diagnostics'**
   String get diagnosticsExportTitle;
 
   /// Badge on a device diagnostics event where the device failed to connect
@@ -19140,7 +19140,7 @@ abstract class AppLocalizations {
   /// No description provided for @customFirmwareWarning.
   ///
   /// In en, this message translates to:
-  /// **'Flashing custom firmware can brick your device. Make sure this is a valid Omi firmware build. Do not disconnect during the update.'**
+  /// **'Flashing custom firmware can brick your device. Make sure this is a valid 小蜗 firmware build. Do not disconnect during the update.'**
   String get customFirmwareWarning;
 
   /// No description provided for @firmwareFlashed.
@@ -19230,7 +19230,7 @@ abstract class AppLocalizations {
   /// Completion screen at the end of first-run onboarding
   ///
   /// In en, this message translates to:
-  /// **'Keep Omi running for a couple of days. Your conversations, memories, and to-dos will start filling in.'**
+  /// **'Keep 小蜗 running for a couple of days. Your conversations, memories, and to-dos will start filling in.'**
   String get onboardingCompleteMessage;
 
   /// Shown when no device was found after scanning for a while
@@ -19434,19 +19434,19 @@ abstract class AppLocalizations {
   /// Title of the screen shown when the app fails to launch
   ///
   /// In en, this message translates to:
-  /// **'Omi couldn’t start'**
+  /// **'小蜗 couldn’t start'**
   String get startupFailedTitle;
 
   /// Launch failure screen, runtime failure
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while Omi was starting. Check your connection, then try again.'**
+  /// **'Something went wrong while 小蜗 was starting. Check your connection, then try again.'**
   String get startupFailedMessage;
 
   /// Launch failure screen, rejected build configuration
   ///
   /// In en, this message translates to:
-  /// **'This build of Omi has a configuration problem. It is not a problem with your device. Contact support and include the details below.'**
+  /// **'This build of 小蜗 has a configuration problem. It is not a problem with your device. Contact support and include the details below.'**
   String get startupFailedConfigMessage;
 
   /// Dialog title when leaving the voice-sample recording mid-recording
@@ -19473,16 +19473,16 @@ abstract class AppLocalizations {
   /// **'View'**
   String get view;
 
-  /// Title of the consent dialog before enabling an app that works outside Omi
+  /// Title of the consent dialog before enabling an app that works outside 小蜗
   ///
   /// In en, this message translates to:
   /// **'Allow {appName} Access?'**
   String appDataAccessTitle(String appName);
 
-  /// Body of the consent dialog before enabling an app that works outside Omi: what leaves Omi and where it goes
+  /// Body of the consent dialog before enabling an app that works outside 小蜗: what leaves 小蜗 and where it goes
   ///
   /// In en, this message translates to:
-  /// **'{appName} will receive your conversations, memories and recordings on its developer\'s server. Omi isn\'t responsible for how that data is used there.'**
+  /// **'{appName} will receive your conversations, memories and recordings on its developer\'s server. 小蜗 isn\'t responsible for how that data is used there.'**
   String appDataAccessMessage(String appName);
 
   /// Undo toast after disabling an app
@@ -19560,7 +19560,7 @@ abstract class AppLocalizations {
   /// Shown in place of a chat reply that failed, next to Try Again
   ///
   /// In en, this message translates to:
-  /// **'Omi couldn\'t reply. Check your connection and try again.'**
+  /// **'小蜗 couldn\'t reply. Check your connection and try again.'**
   String get chatReplyFailed;
 
   /// Screen-reader label and tooltip of the control in the chat apps drawer that disables an app
@@ -19647,7 +19647,7 @@ abstract class AppLocalizations {
   /// **'Can you teach me something new?'**
   String get chatStarterTeachMe;
 
-  /// Shown while Omi prepares a chat reply, before it names a step
+  /// Shown while 小蜗 prepares a chat reply, before it names a step
   ///
   /// In en, this message translates to:
   /// **'Thinking'**
@@ -19713,7 +19713,7 @@ abstract class AppLocalizations {
   /// **'{count}+ users'**
   String appUsersCount(int count);
 
-  /// Eyebrow label of a chat card that shows something Omi discovered
+  /// Eyebrow label of a chat card that shows something 小蜗 discovered
   ///
   /// In en, this message translates to:
   /// **'Discovery'**
@@ -19893,7 +19893,7 @@ abstract class AppLocalizations {
   /// **'Recorded by {devices}'**
   String captureRecordedBy(String devices);
 
-  /// The Omi desktop app as the device that recorded a conversation
+  /// The 小蜗 desktop app as the device that recorded a conversation
   ///
   /// In en, this message translates to:
   /// **'Desktop'**
@@ -19911,7 +19911,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 recording} other{{count} recordings}}'**
   String captureRecordingsCount(int count);
 
-  /// Name of the Omi wearable pendant as a capture source (which device recorded a conversation)
+  /// Name of the 小蜗 wearable pendant as a capture source (which device recorded a conversation)
   ///
   /// In en, this message translates to:
   /// **'Pendant'**
@@ -19956,7 +19956,7 @@ abstract class AppLocalizations {
   /// Card title asking the user to label speakers from recent conversations
   ///
   /// In en, this message translates to:
-  /// **'Help Omi recognize voices'**
+  /// **'Help 小蜗 recognize voices'**
   String get speakerTagPromptTitle;
 
   /// Question shown under a short audio clip of a speaker
@@ -20022,13 +20022,13 @@ abstract class AppLocalizations {
   /// Explanation under the remember-voices switch
   ///
   /// In en, this message translates to:
-  /// **'Omi keeps a short voice sample so it can recognize them next time. You can change this anytime in Settings.'**
+  /// **'小蜗 keeps a short voice sample so it can recognize them next time. You can change this anytime in Settings.'**
   String get speakerTagPromptSaveVoicesBody;
 
   /// Shown after answering all speaker questions
   ///
   /// In en, this message translates to:
-  /// **'Thanks! Omi will get better at recognizing voices.'**
+  /// **'Thanks! 小蜗 will get better at recognizing voices.'**
   String get speakerTagPromptThanks;
 
   /// Placeholder text in a name input field
@@ -20058,13 +20058,13 @@ abstract class AppLocalizations {
   /// Settings switch explanation for periodic speaker tagging prompts
   ///
   /// In en, this message translates to:
-  /// **'Once in a while, Omi asks who was speaking in your recent conversations'**
+  /// **'Once in a while, 小蜗 asks who was speaking in your recent conversations'**
   String get voiceSettingsAskToTagSubtitle;
 
   /// Settings switch explanation for remembering voices of people the user names
   ///
   /// In en, this message translates to:
-  /// **'When you name someone, Omi keeps a short voice sample so it can recognize them next time'**
+  /// **'When you name someone, 小蜗 keeps a short voice sample so it can recognize them next time'**
   String get voiceSettingsSaveOthersSubtitle;
 
   /// Hint for an intentionally empty field (e.g. OAuth client secret)
@@ -20109,7 +20109,7 @@ abstract class AppLocalizations {
   /// **'Transcriptions pending {pending}/{total}'**
   String transcriptionsPendingFraction(int pending, int total);
 
-  /// Capture source label when an Omi phone call is being recorded, on the live card (e.g. 'Call · Listening · 3:10'). A noun.
+  /// Capture source label when an 小蜗 phone call is being recorded, on the live card (e.g. 'Call · Listening · 3:10'). A noun.
   ///
   /// In en, this message translates to:
   /// **'Call'**
@@ -20154,7 +20154,7 @@ abstract class AppLocalizations {
   /// Explanation line under the 'Your pendant is listening' sheet title.
   ///
   /// In en, this message translates to:
-  /// **'Omi records from one source at a time.'**
+  /// **'小蜗 records from one source at a time.'**
   String get oneSourceAtATime;
 
   /// Option in the 'Your pendant is listening' sheet that switches recording to the phone microphone.
@@ -20202,7 +20202,7 @@ abstract class AppLocalizations {
   /// Capture banner title: the pendant's audio stopped reaching the app; the Reconnect button sits below
   ///
   /// In en, this message translates to:
-  /// **'Omi isn\'t sending audio'**
+  /// **'小蜗 isn\'t sending audio'**
   String get captureRecoveryBannerTitle;
 
   /// No description provided for @phoneRecordingBlockedByPendantBatch.
@@ -20238,7 +20238,7 @@ abstract class AppLocalizations {
   /// Details sheet body for a BLE-health capture recovery episode: what stalled, that audio is safe, and what retry does.
   ///
   /// In en, this message translates to:
-  /// **'The Bluetooth link to your Omi stalled, so audio isn\'t reaching the app. Omi keeps recording on the device and will sync once the link recovers. Retrying reconnects the link; if it keeps failing, check your device in Settings > Device.'**
+  /// **'The Bluetooth link to your 小蜗 stalled, so audio isn\'t reaching the app. 小蜗 keeps recording on the device and will sync once the link recovers. Retrying reconnects the link; if it keeps failing, check your device in Settings > Device.'**
   String get captureWedgeBleExplanation;
 
   /// Capture status while a pendant link is being verified: no Listening claim and no timer until the subscription is confirmed (CaptureIngressHealth).
@@ -20256,13 +20256,13 @@ abstract class AppLocalizations {
   /// Capture recovery banner title for an ingress_recovery_failed episode: automatic recovery is exhausted, so the reader must manually reconnect the device. Not a retry affordance and not an in-progress claim.
   ///
   /// In en, this message translates to:
-  /// **'Audio isn\'t reaching the app — reconnect your Omi'**
+  /// **'Audio isn\'t reaching the app — reconnect your 小蜗'**
   String get captureIngressNeedsReconnect;
 
   /// Details sheet body for an ingress_recovery_failed capture episode: automatic recovery is exhausted; the manual fix is disconnect/reconnect. Sync-later wording is scoped to audio actually saved on the device.
   ///
   /// In en, this message translates to:
-  /// **'The app stopped receiving audio from your Omi and could not restore the connection automatically. Disconnect and reconnect the device — from device settings, or by powering it off and on. Any audio saved on the device will sync later.'**
+  /// **'The app stopped receiving audio from your 小蜗 and could not restore the connection automatically. Disconnect and reconnect the device — from device settings, or by powering it off and on. Any audio saved on the device will sync later.'**
   String get captureIngressNeedsReconnectExplanation;
 
   /// Home live capture card, line 2 after the timer while the transcription connection is being restored: recording has not stopped.
@@ -20280,13 +20280,13 @@ abstract class AppLocalizations {
   /// Details sheet opened from the Home live capture card when a call or another app took the microphone. Explains the pause and that it resumes by itself.
   ///
   /// In en, this message translates to:
-  /// **'A call or another app took the microphone, so Omi can\'t hear right now. Omi resumes on its own when the microphone is free. Everything recorded before this is safe.'**
+  /// **'A call or another app took the microphone, so 小蜗 can\'t hear right now. 小蜗 resumes on its own when the microphone is free. Everything recorded before this is safe.'**
   String get captureMicInterruptedDetail;
 
   /// Details sheet opened from the Home live capture card when the user's custom speech-to-text endpoint cannot be reached; audio is buffered on the phone.
   ///
   /// In en, this message translates to:
-  /// **'Your custom speech-to-text service can\'t be reached. Omi keeps your audio on this phone and sends it when the service is back. Nothing is lost.'**
+  /// **'Your custom speech-to-text service can\'t be reached. 小蜗 keeps your audio on this phone and sends it when the service is back. Nothing is lost.'**
   String get captureCustomSttUnreachableDetail;
 
   /// Home live capture card, line 1: the phone microphone recording is starting and audio is not flowing yet.
@@ -20316,7 +20316,7 @@ abstract class AppLocalizations {
   /// No description provided for @deviceOnboardingVoiceReplyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Hear Omi\'s answers'**
+  /// **'Hear 小蜗\'s answers'**
   String get deviceOnboardingVoiceReplyTitle;
 
   /// No description provided for @deviceOnboardingVoiceReplySample.
@@ -20352,7 +20352,7 @@ abstract class AppLocalizations {
   /// Teaching subtitle for the voice reply onboarding step
   ///
   /// In en, this message translates to:
-  /// **'When you ask with the button, Omi can read its answer out loud.'**
+  /// **'When you ask with the button, 小蜗 can read its answer out loud.'**
   String get deviceOnboardingVoiceReplySubtitle;
 
   /// Title of the idle voice answer preview card
@@ -20406,19 +20406,19 @@ abstract class AppLocalizations {
   /// Output consequence when voice responses are off
   ///
   /// In en, this message translates to:
-  /// **'Omi will stay silent. Answers still appear in the app.'**
+  /// **'小蜗 will stay silent. Answers still appear in the app.'**
   String get deviceOnboardingVoiceReplyStatusOff;
 
   /// Output consequence for Headphones only mode with connected headphones
   ///
   /// In en, this message translates to:
-  /// **'{device} connected. Omi will speak here.'**
+  /// **'{device} connected. 小蜗 will speak here.'**
   String deviceOnboardingVoiceReplyStatusHeadphonesConnected(String device);
 
   /// Output consequence for Headphones only mode without connected headphones
   ///
   /// In en, this message translates to:
-  /// **'No headphones connected. Omi stays silent until you connect some.'**
+  /// **'No headphones connected. 小蜗 stays silent until you connect some.'**
   String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected;
 
   /// Output consequence for Always mode with connected headphones
@@ -20580,7 +20580,7 @@ abstract class AppLocalizations {
   /// No description provided for @siriIndexSetting.
   ///
   /// In en, this message translates to:
-  /// **'Use Omi with Siri & Apple Intelligence'**
+  /// **'Use 小蜗 with Siri & Apple Intelligence'**
   String get siriIndexSetting;
 
   /// No description provided for @siriIndexSettingDescription.
@@ -20721,7 +20721,7 @@ abstract class AppLocalizations {
   /// **'Hi {name}, ask anything'**
   String chatGreeting(String name);
 
-  /// Title of the sheet listing the steps Omi took to answer a chat message
+  /// Title of the sheet listing the steps 小蜗 took to answer a chat message
   ///
   /// In en, this message translates to:
   /// **'Activity'**
@@ -20793,7 +20793,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Delete 1 Person?} other{Delete {count} People?}}'**
   String deletePeopleTitle(int count);
 
-  /// Filter chip on the People list: people whose voice Omi has not learned yet
+  /// Filter chip on the People list: people whose voice 小蜗 has not learned yet
   ///
   /// In en, this message translates to:
   /// **'Needs Voice'**
@@ -20868,7 +20868,7 @@ abstract class AppLocalizations {
   /// Ask suggestion
   ///
   /// In en, this message translates to:
-  /// **'What did Omi notice?'**
+  /// **'What did 小蜗 notice?'**
   String get askSuggestNotice;
 
   /// Ask: the history page title and button
@@ -20892,7 +20892,7 @@ abstract class AppLocalizations {
   /// Ask: Past chats when there are none
   ///
   /// In en, this message translates to:
-  /// **'Your chats with Omi show up here.'**
+  /// **'Your chats with 小蜗 show up here.'**
   String get noPastChats;
 
   /// Ask: confirm before deleting a past chat
@@ -20916,7 +20916,7 @@ abstract class AppLocalizations {
   /// Apps: group of chat apps
   ///
   /// In en, this message translates to:
-  /// **'Ask Omi with'**
+  /// **'Ask 小蜗 with'**
   String get appsAskWith;
 
   /// Chat greeting: number of non-discarded conversations created today.
@@ -20979,7 +20979,7 @@ abstract class AppLocalizations {
   /// **'{count} since pairing'**
   String diagnosticsCountSincePairing(int count);
 
-  /// Filter chip over the People list: people Omi is unsure about (Title Case).
+  /// Filter chip over the People list: people 小蜗 is unsure about (Title Case).
   ///
   /// In en, this message translates to:
   /// **'Low Confidence'**
@@ -21039,7 +21039,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{You confirmed 1 automatic label} other{You confirmed {count} automatic labels}}'**
   String confidenceReasonAutoConfirmed(int count);
 
-  /// Reason line under a person's name: Omi matched this voice automatically but the user never confirmed it.
+  /// Reason line under a person's name: 小蜗 matched this voice automatically but the user never confirmed it.
   ///
   /// In en, this message translates to:
   /// **'Labeled automatically, not confirmed yet'**
@@ -21057,13 +21057,13 @@ abstract class AppLocalizations {
   /// **'You corrected its match'**
   String get confidenceReasonCorrected;
 
-  /// Second half of a reason line, after a middle dot: Omi has a voice sample for this person. Lowercase because it follows a separator.
+  /// Second half of a reason line, after a middle dot: 小蜗 has a voice sample for this person. Lowercase because it follows a separator.
   ///
   /// In en, this message translates to:
   /// **'voice saved'**
   String get confidenceReasonVoiceReady;
 
-  /// Second half of a reason line, after a middle dot: Omi has no voice sample for this person yet. Lowercase.
+  /// Second half of a reason line, after a middle dot: 小蜗 has no voice sample for this person yet. Lowercase.
   ///
   /// In en, this message translates to:
   /// **'no voice sample yet'**
@@ -21075,7 +21075,7 @@ abstract class AppLocalizations {
   /// **'not heard yet'**
   String get confidenceReasonNotHeard;
 
-  /// Title of the sheet that explains how sure Omi is about a person's voice (Title Case).
+  /// Title of the sheet that explains how sure 小蜗 is about a person's voice (Title Case).
   ///
   /// In en, this message translates to:
   /// **'Confidence'**
@@ -21084,22 +21084,22 @@ abstract class AppLocalizations {
   /// Sheet summary for a Confirmed person.
   ///
   /// In en, this message translates to:
-  /// **'Omi recognizes {name}\'s voice, and you\'ve confirmed it.'**
+  /// **'小蜗 recognizes {name}\'s voice, and you\'ve confirmed it.'**
   String confidenceSummaryConfirmed(String name);
 
   /// Sheet summary for a Likely person.
   ///
   /// In en, this message translates to:
-  /// **'Omi usually recognizes {name}\'s voice, but you\'ve only confirmed it a few times.'**
+  /// **'小蜗 usually recognizes {name}\'s voice, but you\'ve only confirmed it a few times.'**
   String confidenceSummaryLikely(String name);
 
   /// Sheet summary for an Unverified person: the user never labeled or confirmed them.
   ///
   /// In en, this message translates to:
-  /// **'You haven\'t labeled or confirmed {name} yet, so Omi isn\'t sure it knows their voice.'**
+  /// **'You haven\'t labeled or confirmed {name} yet, so 小蜗 isn\'t sure it knows their voice.'**
   String confidenceSummaryUnverified(String name);
 
-  /// Section header in the confidence sheet listing what Omi's confidence is based on (Title Case).
+  /// Section header in the confidence sheet listing what 小蜗's confidence is based on (Title Case).
   ///
   /// In en, this message translates to:
   /// **'Evidence'**
@@ -21135,19 +21135,19 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{You changed 1 automatic label to someone else} other{You changed {count} automatic labels to someone else}}'**
   String evidenceAutoCorrected(int count);
 
-  /// Evidence row: conversations where Omi matched this person automatically and nobody confirmed it.
+  /// Evidence row: conversations where 小蜗 matched this person automatically and nobody confirmed it.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 automatic label not confirmed yet} other{{count} automatic labels not confirmed yet}}'**
   String evidenceAutoUnconfirmed(int count);
 
-  /// Evidence row: Omi has a usable voice sample for this person.
+  /// Evidence row: 小蜗 has a usable voice sample for this person.
   ///
   /// In en, this message translates to:
   /// **'Voice sample ready'**
   String get evidenceVoiceReady;
 
-  /// Evidence row: Omi has no usable voice sample for this person.
+  /// Evidence row: 小蜗 has no usable voice sample for this person.
   ///
   /// In en, this message translates to:
   /// **'No voice sample yet'**
@@ -21210,7 +21210,7 @@ abstract class AppLocalizations {
   /// What the user can do to reach Confirmed when a voice sample is missing. 'Remember voices' refers to the setting 'Remember voices of people you name'.
   ///
   /// In en, this message translates to:
-  /// **'Omi also needs a voice sample of {name}. Label them with Remember voices on.'**
+  /// **'小蜗 also needs a voice sample of {name}. Label them with Remember voices on.'**
   String confidenceNextVoice(String name);
 
   /// Shown in the confidence sheet for a Confirmed person instead of next steps.
@@ -21276,7 +21276,7 @@ abstract class AppLocalizations {
   /// Dialog message when deleting a pinned person.
   ///
   /// In en, this message translates to:
-  /// **'{name} is pinned. Their voice samples are removed, Omi stops recognizing them, and past transcripts show them as an unnamed speaker. This can\'t be undone.'**
+  /// **'{name} is pinned. Their voice samples are removed, 小蜗 stops recognizing them, and past transcripts show them as an unnamed speaker. This can\'t be undone.'**
   String deletePinnedPersonMessage(String name);
 
   /// Destructive dialog button that names the person being deleted (Title Case).
@@ -21288,7 +21288,7 @@ abstract class AppLocalizations {
   /// Banner title and menu subtitle: how many people have Unverified confidence.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 person Omi is unsure about} other{{count} people Omi is unsure about}}'**
+  /// **'{count, plural, =1{1 person 小蜗 is unsure about} other{{count} people 小蜗 is unsure about}}'**
   String cleanUpUnsureCount(int count);
 
   /// Banner body on the People list offering to clean up unsure people.
@@ -21312,7 +21312,7 @@ abstract class AppLocalizations {
   /// Explanation at the top of the clean-up review.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Omi is unsure about this person. Untick them to keep them.} other{Omi is unsure about these {count} people. Most are names misheard from transcripts. Untick anyone you want to keep.}}'**
+  /// **'{count, plural, =1{小蜗 is unsure about this person. Untick them to keep them.} other{小蜗 is unsure about these {count} people. Most are names misheard from transcripts. Untick anyone you want to keep.}}'**
   String cleanUpLead(int count);
 
   /// Footnote under the clean-up review list.
@@ -21342,7 +21342,7 @@ abstract class AppLocalizations {
   /// Empty state message when no one is unsure.
   ///
   /// In en, this message translates to:
-  /// **'Omi isn\'t unsure about anyone right now.'**
+  /// **'小蜗 isn\'t unsure about anyone right now.'**
   String get cleanUpNothingMessage;
 
   /// Footnote in select mode under the Pinned group.
@@ -21375,7 +21375,7 @@ abstract class AppLocalizations {
   /// **'No ignored voices'**
   String get ignoredVoicesEmpty;
 
-  /// Button that undoes Not a Person for a voice so Omi may ask about it again (Title Case).
+  /// Button that undoes Not a Person for a voice so 小蜗 may ask about it again (Title Case).
   ///
   /// In en, this message translates to:
   /// **'Restore'**
@@ -21384,7 +21384,7 @@ abstract class AppLocalizations {
   /// Toast after restoring an ignored voice.
   ///
   /// In en, this message translates to:
-  /// **'Omi may ask about this voice again'**
+  /// **'小蜗 may ask about this voice again'**
   String get voiceRestoredToast;
 
   /// Answer chip on the voice suggestion card that opens a picker to choose who it is (Title Case, one-character ellipsis).
@@ -21417,7 +21417,7 @@ abstract class AppLocalizations {
   /// **'Closest voices'**
   String get speakerTagPromptClosestVoices;
 
-  /// Label above suggested people when Omi has no voice comparison.
+  /// Label above suggested people when 小蜗 has no voice comparison.
   ///
   /// In en, this message translates to:
   /// **'People you talked to recently'**
@@ -21450,7 +21450,7 @@ abstract class AppLocalizations {
   /// Hint at the bottom of the 'Who is this?' card.
   ///
   /// In en, this message translates to:
-  /// **'Your answer helps Omi recognize this voice next time.'**
+  /// **'Your answer helps 小蜗 recognize this voice next time.'**
   String get speakerTagPromptHintIdentify;
 
   /// Hint at the bottom of the 'Is this you?' card.
@@ -21474,7 +21474,7 @@ abstract class AppLocalizations {
   /// Answered state after Not a Person.
   ///
   /// In en, this message translates to:
-  /// **'Omi won\'t ask about this voice again'**
+  /// **'小蜗 won\'t ask about this voice again'**
   String get speakerTagPromptIgnoredNote;
 
   /// Undo toast after answering the voice card with a person.
@@ -21555,10 +21555,10 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Label them in 1 more conversation.} other{Label them in {count} more conversations.}}'**
   String confidenceNextLabels(int count);
 
-  /// Guidance for enabling Ask Omi in the iOS Shortcuts app; askPhrase/questionPhrase are literal English Siri phrases
+  /// Guidance for enabling Ask 小蜗 in the iOS Shortcuts app; askPhrase/questionPhrase are literal English Siri phrases
   ///
   /// In en, this message translates to:
-  /// **'Turn on Omi in Shortcuts → Siri. Say “{askPhrase}” or “{questionPhrase},” then speak your question.'**
+  /// **'Turn on 小蜗 in Shortcuts → Siri. Say “{askPhrase}” or “{questionPhrase},” then speak your question.'**
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase);
 
   /// Optional iOS 27 search phrase guidance appended to the Shortcuts setup hint; searchPhrase is a literal English Siri phrase
@@ -21576,7 +21576,7 @@ abstract class AppLocalizations {
   /// Message of the pop-up that offers a newer version of the app
   ///
   /// In en, this message translates to:
-  /// **'A new version of Omi is ready, with fixes and improvements.'**
+  /// **'A new version of 小蜗 is ready, with fixes and improvements.'**
   String get updateAvailableMessage;
 
   /// Title of the pop-up when this app version is no longer supported and must be updated
@@ -21588,13 +21588,13 @@ abstract class AppLocalizations {
   /// Message of the pop-up when this app version is no longer supported and must be updated
   ///
   /// In en, this message translates to:
-  /// **'This version of Omi is no longer supported. Update to keep recording and syncing.'**
+  /// **'This version of 小蜗 is no longer supported. Update to keep recording and syncing.'**
   String get updateRequiredMessage;
 
   /// Data export progress sheet - status text while the account export downloads
   ///
   /// In en, this message translates to:
-  /// **'Exporting your data… Keep Omi open; large accounts can take several minutes.'**
+  /// **'Exporting your data… Keep 小蜗 open; large accounts can take several minutes.'**
   String get exportingAllData;
 
   /// How many people spoke, after the length in the transcript's heading: Transcript · 14 min · 2 speakers
@@ -21627,7 +21627,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Labeled 1 line} other{Labeled {count} lines}}'**
   String speakerLabelLinesLabeled(int count);
 
-  /// After tagging a person: whether Omi has learned to recognize their voice (server voice_learning_state)
+  /// After tagging a person: whether 小蜗 has learned to recognize their voice (server voice_learning_state)
   ///
   /// In en, this message translates to:
   /// **'{state, select, learned{Voice learned} pending{Learning voice…} disabled{Voice saving is off} other{Voice not learned yet}}'**
@@ -21636,7 +21636,7 @@ abstract class AppLocalizations {
   /// One sentence under speakerLabelVoiceStatus; name is the tagged person
   ///
   /// In en, this message translates to:
-  /// **'{state, select, learned{Omi will recognize {name} next time.} pending{This takes a few seconds.} disabled{Turn on saving voices in Settings so Omi can recognize {name}.} other{Omi needs more clear speech from {name} and will keep trying.}}'**
+  /// **'{state, select, learned{小蜗 will recognize {name} next time.} pending{This takes a few seconds.} disabled{Turn on saving voices in Settings so 小蜗 can recognize {name}.} other{小蜗 needs more clear speech from {name} and will keep trying.}}'**
   String speakerLabelVoiceDetail(String state, String name);
 
   /// The tagged person's voice was found, unnamed, in this many earlier conversations
@@ -21648,7 +21648,7 @@ abstract class AppLocalizations {
   /// Short speaker-label texts: likely badge, sounds-like question, reject button, earlier-voice card title and body, confirmed check label, and the Review button (other)
   ///
   /// In en, this message translates to:
-  /// **'{part, select, likely{Likely} soundsLike{Sounds like {name}} notPerson{Not {name}} alsoTitle{Is this also {name}?} alsoBody{Omi found the same voice in earlier conversations.} confirmed{You confirmed this label} other{Review}}'**
+  /// **'{part, select, likely{Likely} soundsLike{Sounds like {name}} notPerson{Not {name}} alsoTitle{Is this also {name}?} alsoBody{小蜗 found the same voice in earlier conversations.} confirmed{You confirmed this label} other{Review}}'**
   String speakerLabelText(String part, String name);
 
   /// How long an unnamed voice spoke in an earlier conversation; duration is already formatted (14m)
@@ -21660,10 +21660,10 @@ abstract class AppLocalizations {
   /// Title of the find-device screen after a scan ended with nothing found (Title Case).
   ///
   /// In en, this message translates to:
-  /// **'No Omi Found'**
+  /// **'No 小蜗 Found'**
   String get findDeviceNoneTitle;
 
-  /// One-line hint under 'No Omi Found' on the find-device screen.
+  /// One-line hint under 'No 小蜗 Found' on the find-device screen.
   ///
   /// In en, this message translates to:
   /// **'Turn it on and hold it near your phone.'**
@@ -21828,7 +21828,7 @@ abstract class AppLocalizations {
   /// Sample text synthesized when previewing an assistant voice
   ///
   /// In en, this message translates to:
-  /// **'Hi, I\'m Omi. This is my voice.'**
+  /// **'Hi, I\'m 小蜗. This is my voice.'**
   String get voicePreviewSample;
 
   /// No description provided for @peopleStatsIncomplete.
@@ -21918,7 +21918,7 @@ abstract class AppLocalizations {
   /// Body of the About Speaker Labels sheet
   ///
   /// In en, this message translates to:
-  /// **'Omi could not tell the other voices apart across the recordings. Tap a speaker label to name who is speaking.'**
+  /// **'小蜗 could not tell the other voices apart across the recordings. Tap a speaker label to name who is speaking.'**
   String get unresolvedSpeakersMessage;
 
   /// Title of the name-speaker sheet when the speaker has no resolvable number
@@ -21978,13 +21978,13 @@ abstract class AppLocalizations {
   /// Onboarding setup page title
   ///
   /// In en, this message translates to:
-  /// **'Setting up your Omi'**
+  /// **'Setting up your 小蜗'**
   String get onboardingSetupTitle;
 
   /// Onboarding setup page subtitle
   ///
   /// In en, this message translates to:
-  /// **'Give Omi a moment to personalize'**
+  /// **'Give 小蜗 a moment to personalize'**
   String get onboardingSetupSubtitle;
 
   /// Onboarding setup checklist step
@@ -22020,7 +22020,7 @@ abstract class AppLocalizations {
   /// Store rating pre-prompt title shown on the onboarding setup page
   ///
   /// In en, this message translates to:
-  /// **'Are you enjoying Omi?'**
+  /// **'Are you enjoying 小蜗?'**
   String get onboardingRatingPromptTitle;
 
   /// Store rating pre-prompt: open the store review sheet
@@ -22278,7 +22278,7 @@ abstract class AppLocalizations {
   /// Empty state body
   ///
   /// In en, this message translates to:
-  /// **'Omi will ask here only when it needs you.'**
+  /// **'小蜗 will ask here only when it needs you.'**
   String get reviewCaughtUpBody;
 
   /// Link and page title: changes the app made on its own (Title Case)
@@ -22308,13 +22308,13 @@ abstract class AppLocalizations {
   /// Intro line on Recent Changes
   ///
   /// In en, this message translates to:
-  /// **'What Omi changed on its own in the last 30 days. Undo anything that looks wrong.'**
+  /// **'What 小蜗 changed on its own in the last 30 days. Undo anything that looks wrong.'**
   String get reviewChangesIntro;
 
   /// Shown under a change the user undid
   ///
   /// In en, this message translates to:
-  /// **'Undone. Omi won’t redo this on its own.'**
+  /// **'Undone. 小蜗 won’t redo this on its own.'**
   String get reviewChangeUndone;
 
   /// Error toast
@@ -22338,7 +22338,7 @@ abstract class AppLocalizations {
   /// Empty state body
   ///
   /// In en, this message translates to:
-  /// **'When Omi tidies your notes, the changes appear here.'**
+  /// **'When 小蜗 tidies your notes, the changes appear here.'**
   String get reviewNoChangesBody;
 
   /// Recent changes section: spelling fixes to names and terms
@@ -22386,7 +22386,7 @@ abstract class AppLocalizations {
   /// Footnote under a summary the app maintains
   ///
   /// In en, this message translates to:
-  /// **'Kept current by Omi'**
+  /// **'Kept current by 小蜗'**
   String get entityKeptCurrent;
 
   /// Button that opens a correction form
@@ -22404,13 +22404,13 @@ abstract class AppLocalizations {
   /// Text field hint
   ///
   /// In en, this message translates to:
-  /// **'Tell Omi what to fix'**
+  /// **'Tell 小蜗 what to fix'**
   String get entityCorrectionHint;
 
   /// Confirmation toast
   ///
   /// In en, this message translates to:
-  /// **'Thanks. Omi will fix it.'**
+  /// **'Thanks. 小蜗 will fix it.'**
   String get entityCorrectionSaved;
 
   /// Error toast
@@ -22470,7 +22470,7 @@ abstract class AppLocalizations {
   /// Section label: facts with their sources
   ///
   /// In en, this message translates to:
-  /// **'What Omi knows'**
+  /// **'What 小蜗 knows'**
   String get entityWhatOmiKnows;
 
   /// Section label
@@ -22668,7 +22668,7 @@ abstract class AppLocalizations {
   /// Banner above a chat app transcript
   ///
   /// In en, this message translates to:
-  /// **'Read-only. Reply to Omi in {app}.'**
+  /// **'Read-only. Reply to 小蜗 in {app}.'**
   String chatAppsReadOnlyBanner(String app);
 
   /// Confirmation after tapping Notify Me
@@ -22689,7 +22689,7 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open {app}. Make sure it\'s installed and try again.'**
   String chatAppsCouldNotOpen(String app);
 
-  /// Example question to send Omi; Sam is a person's name
+  /// Example question to send 小蜗; Sam is a person's name
   ///
   /// In en, this message translates to:
   /// **'What did I promise Sam yesterday?'**
@@ -22722,7 +22722,7 @@ abstract class AppLocalizations {
   /// Description on the Telegram connect sheet
   ///
   /// In en, this message translates to:
-  /// **'Omi will open Telegram with a private link that\'s only for you.'**
+  /// **'小蜗 will open Telegram with a private link that\'s only for you.'**
   String get chatAppsConnectTelegramMessage;
 
   /// Button that opens Apple's Messages app
@@ -22746,19 +22746,19 @@ abstract class AppLocalizations {
   /// Description on the iMessage connect sheet
   ///
   /// In en, this message translates to:
-  /// **'Send Omi one message from the number you want to use. The code in it links that number to your account.'**
+  /// **'Send 小蜗 one message from the number you want to use. The code in it links that number to your account.'**
   String get chatAppsConnectIMessageMessage;
 
   /// Description on the WhatsApp sheet
   ///
   /// In en, this message translates to:
-  /// **'We\'re working on bringing Omi to WhatsApp. It will show up here when it\'s ready.'**
+  /// **'We\'re working on bringing 小蜗 to WhatsApp. It will show up here when it\'s ready.'**
   String get chatAppsWhatsAppMessage;
 
   /// Empty state message
   ///
   /// In en, this message translates to:
-  /// **'Chats you have with Omi in {app} show up here.'**
+  /// **'Chats you have with 小蜗 in {app} show up here.'**
   String chatAppsNoChatsMessage(String app);
 
   /// Row that opens the list of this chat app's chats
@@ -22770,7 +22770,7 @@ abstract class AppLocalizations {
   /// Confirmation dialog message
   ///
   /// In en, this message translates to:
-  /// **'Omi will stop replying in {app} and delete the chat history it keeps for it. Messages already in {app} stay there.'**
+  /// **'小蜗 will stop replying in {app} and delete the chat history it keeps for it. Messages already in {app} stay there.'**
   String chatAppsDisconnectMessage(String app);
 
   /// Footer under the chat list
@@ -22779,16 +22779,16 @@ abstract class AppLocalizations {
   /// **'These chats are read-only here. Reply in {app}.'**
   String chatAppsReadOnlyFooter(String app);
 
-  /// Button that opens the system new-contact form for Omi's number
+  /// Button that opens the system new-contact form for 小蜗's number
   ///
   /// In en, this message translates to:
-  /// **'Add Omi to Contacts'**
+  /// **'Add 小蜗 to Contacts'**
   String get chatAppsAddToContacts;
 
   /// Pro benefit bullet
   ///
   /// In en, this message translates to:
-  /// **'Omi remembers context across every app'**
+  /// **'小蜗 remembers context across every app'**
   String get chatAppsProPerkContext;
 
   /// Tip on the WhatsApp sheet
@@ -22836,7 +22836,7 @@ abstract class AppLocalizations {
   /// Setting title
   ///
   /// In en, this message translates to:
-  /// **'Insights from Omi'**
+  /// **'Insights from 小蜗'**
   String get chatAppsInsights;
 
   /// Switch subtitle when off
@@ -22848,13 +22848,13 @@ abstract class AppLocalizations {
   /// Pro benefit bullet
   ///
   /// In en, this message translates to:
-  /// **'Text Omi from Telegram and iMessage'**
+  /// **'Text 小蜗 from Telegram and iMessage'**
   String get chatAppsProPerkText;
 
   /// Setting subtitle
   ///
   /// In en, this message translates to:
-  /// **'Send a voice note and Omi will answer it.'**
+  /// **'Send a voice note and 小蜗 will answer it.'**
   String get chatAppsVoiceNotesSubtitle;
 
   /// Heading of the upgrade card for free users
@@ -22878,16 +22878,16 @@ abstract class AppLocalizations {
   /// Description under the Chat apps heading
   ///
   /// In en, this message translates to:
-  /// **'Ask about your day, save memories, and manage tasks from Telegram or iMessage. Your chats stay in the app you use, and Omi remembers what you talked about everywhere.'**
+  /// **'Ask about your day, save memories, and manage tasks from Telegram or iMessage. Your chats stay in the app you use, and 小蜗 remembers what you talked about everywhere.'**
   String get chatAppsHeroMessage;
 
-  /// Example request to send Omi
+  /// Example request to send 小蜗
   ///
   /// In en, this message translates to:
   /// **'Remind me to call Mom on Sunday'**
   String get chatAppsTryRemind;
 
-  /// Title of the Chat apps section and page, where people connect Telegram or iMessage to chat with Omi
+  /// Title of the Chat apps section and page, where people connect Telegram or iMessage to chat with 小蜗
   ///
   /// In en, this message translates to:
   /// **'Chat apps'**
@@ -22917,7 +22917,7 @@ abstract class AppLocalizations {
   /// **'Link'**
   String get chatAppsLink;
 
-  /// Capability bullet with a cross: something Omi never does
+  /// Capability bullet with a cross: something 小蜗 never does
   ///
   /// In en, this message translates to:
   /// **'Never messages other people for you'**
@@ -22932,7 +22932,7 @@ abstract class AppLocalizations {
   /// Privacy note on the Telegram connect sheet
   ///
   /// In en, this message translates to:
-  /// **'Your chats with Omi are also stored by Telegram. Omi only answers you, never other people, and you can disconnect anytime.'**
+  /// **'Your chats with 小蜗 are also stored by Telegram. 小蜗 only answers you, never other people, and you can disconnect anytime.'**
   String get chatAppsTelegramPrivacyNote;
 
   /// Error shown when there is no internet connection
@@ -22944,7 +22944,7 @@ abstract class AppLocalizations {
   /// iMessage row subtitle before connecting
   ///
   /// In en, this message translates to:
-  /// **'Text Omi from your phone number'**
+  /// **'Text 小蜗 from your phone number'**
   String get chatAppsIMessageSubtitle;
 
   /// Setting title
@@ -22962,7 +22962,7 @@ abstract class AppLocalizations {
   /// Setting subtitle
   ///
   /// In en, this message translates to:
-  /// **'Let Omi send you a recap or an insight here.'**
+  /// **'Let 小蜗 send you a recap or an insight here.'**
   String get chatAppsInsightsSubtitle;
 
   /// Status line while waiting for the link to complete
@@ -22974,7 +22974,7 @@ abstract class AppLocalizations {
   /// Subtitle under the Chat apps section header on Integrations
   ///
   /// In en, this message translates to:
-  /// **'Talk to Omi from the apps you already use every day.'**
+  /// **'Talk to 小蜗 from the apps you already use every day.'**
   String get chatAppsEntrySubtitle;
 
   /// Row subtitle for a connected chat app; handle is a Telegram username or phone number
@@ -22992,19 +22992,19 @@ abstract class AppLocalizations {
   /// Heading of the iMessage connect sheet
   ///
   /// In en, this message translates to:
-  /// **'Text Omi to connect'**
+  /// **'Text 小蜗 to connect'**
   String get chatAppsConnectIMessageTitle;
 
   /// Description while waiting
   ///
   /// In en, this message translates to:
-  /// **'Send the message in Messages. This screen updates as soon as Omi gets it.'**
+  /// **'Send the message in Messages. This screen updates as soon as 小蜗 gets it.'**
   String get chatAppsWaitingMessage;
 
   /// Switch title
   ///
   /// In en, this message translates to:
-  /// **'Show these chats in the Omi app'**
+  /// **'Show these chats in the 小蜗 app'**
   String get chatAppsShowInApp;
 
   /// Description when the code expired
@@ -23022,7 +23022,7 @@ abstract class AppLocalizations {
   /// Large heading on the Chat apps page
   ///
   /// In en, this message translates to:
-  /// **'Chat with Omi where you already chat'**
+  /// **'Chat with 小蜗 where you already chat'**
   String get chatAppsHeroTitle;
 
   /// Row subtitle listing chat apps (brand names stay as-is)
@@ -23043,25 +23043,25 @@ abstract class AppLocalizations {
   /// **'This chat app was disconnected.'**
   String get chatAppsNotConnectedMessage;
 
-  /// Note that Omi does not start conversations
+  /// Note that 小蜗 does not start conversations
   ///
   /// In en, this message translates to:
-  /// **'Omi only replies to you. It never texts first.'**
+  /// **'小蜗 only replies to you. It never texts first.'**
   String get chatAppsRepliesOnlyNote;
 
   /// Footer under the disconnect row
   ///
   /// In en, this message translates to:
-  /// **'Disconnecting deletes the history Omi keeps for {app}.'**
+  /// **'Disconnecting deletes the history 小蜗 keeps for {app}.'**
   String chatAppsDisconnectFooter(String app);
 
   /// Success banner subtitle; app is Telegram or Messages
   ///
   /// In en, this message translates to:
-  /// **'Message Omi in {app} anytime.'**
+  /// **'Message 小蜗 in {app} anytime.'**
   String chatAppsReplyThereAnytime(String app);
 
-  /// Section header above example questions to send Omi
+  /// Section header above example questions to send 小蜗
   ///
   /// In en, this message translates to:
   /// **'Try asking'**
@@ -23079,7 +23079,7 @@ abstract class AppLocalizations {
   /// **'Sends and receives files, photos, and voice notes'**
   String get chatAppsDoesFiles;
 
-  /// Example request to send Omi
+  /// Example request to send 小蜗
   ///
   /// In en, this message translates to:
   /// **'Summarize my week in three lines'**
@@ -23088,7 +23088,7 @@ abstract class AppLocalizations {
   /// Footer under a chat app's settings
   ///
   /// In en, this message translates to:
-  /// **'Your {app} chats stay in {app}. Omi still knows what you talked about in the app and your other chat apps.'**
+  /// **'Your {app} chats stay in {app}. 小蜗 still knows what you talked about in the app and your other chat apps.'**
   String chatAppsChannelFooter(String app);
 
   /// Heading of the WhatsApp sheet
@@ -23109,10 +23109,10 @@ abstract class AppLocalizations {
   /// **'Chat apps aren\'t available for your account yet.'**
   String get chatAppsProblemUnavailable;
 
-  /// Heading of a card listing what Omi can do in chat apps
+  /// Heading of a card listing what 小蜗 can do in chat apps
   ///
   /// In en, this message translates to:
-  /// **'What Omi does in chat apps'**
+  /// **'What 小蜗 does in chat apps'**
   String get chatAppsWhatOmiDoes;
 
   /// Setting title
@@ -23148,7 +23148,7 @@ abstract class AppLocalizations {
   /// Row title on Integrations that opens the Chat apps page
   ///
   /// In en, this message translates to:
-  /// **'Chat with Omi'**
+  /// **'Chat with 小蜗'**
   String get chatAppsEntryTitle;
 
   /// Step 1; 'Open Telegram' refers to the button label
@@ -23160,7 +23160,7 @@ abstract class AppLocalizations {
   /// Switch subtitle when on
   ///
   /// In en, this message translates to:
-  /// **'On: they appear in the Omi app as read-only chats.'**
+  /// **'On: they appear in the 小蜗 app as read-only chats.'**
   String get chatAppsShowInAppOn;
 
   /// Destructive row title
@@ -23172,7 +23172,7 @@ abstract class AppLocalizations {
   /// Step 2; 'Start' is Telegram's own button label
   ///
   /// In en, this message translates to:
-  /// **'Tap Start in your chat with Omi'**
+  /// **'Tap Start in your chat with 小蜗'**
   String get chatAppsTelegramStepStart;
 
   /// Accessibility label for the lock icon on a chat app row for free users
@@ -23181,10 +23181,10 @@ abstract class AppLocalizations {
   /// **'Requires Omi Pro'**
   String get chatAppsLocked;
 
-  /// The text message the person sends to Omi. Keep {code} exactly; it is a one-time code
+  /// The text message the person sends to 小蜗. Keep {code} exactly; it is a one-time code
   ///
   /// In en, this message translates to:
-  /// **'Hi Omi, link code {code}'**
+  /// **'Hi 小蜗, link code {code}'**
   String chatAppsIMessageBody(String code);
 
   /// Fallback title for an untitled chat
@@ -23235,7 +23235,7 @@ abstract class AppLocalizations {
   /// **'Prefilled'**
   String get chatAppsPrefilled;
 
-  /// Label above the code; address is Omi's phone number
+  /// Label above the code; address is 小蜗's phone number
   ///
   /// In en, this message translates to:
   /// **'Didn\'t open? Text this to {address}'**
@@ -23247,10 +23247,10 @@ abstract class AppLocalizations {
   /// **'That link expired. Tap Open Telegram for a new one.'**
   String get chatAppsLinkExpired;
 
-  /// Recipient line of the message preview; address is Omi's phone number
+  /// Recipient line of the message preview; address is 小蜗's phone number
   ///
   /// In en, this message translates to:
-  /// **'To: Omi · {address}'**
+  /// **'To: 小蜗 · {address}'**
   String chatAppsIMessageTo(String address);
 
   /// Small all-caps plan tag
@@ -23325,7 +23325,7 @@ abstract class AppLocalizations {
   /// **'This changed since Dream suggested it, so nothing was applied.'**
   String get reviewProposalConflict;
 
-  /// Title of the sheet that lists the items an Omi link points at (conversations, tasks, memories)
+  /// Title of the sheet that lists the items an 小蜗 link points at (conversations, tasks, memories)
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =0{No Items} =1{1 Item} other{{count} Items}}'**
@@ -23406,7 +23406,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstCaptureOmi.
   ///
   /// In en, this message translates to:
-  /// **'I Have an Omi'**
+  /// **'I Have an 小蜗'**
   String get firstCaptureOmi;
 
   /// No description provided for @firstCapturePhone.
@@ -23424,25 +23424,25 @@ abstract class AppLocalizations {
   /// Onboarding device step title
   ///
   /// In en, this message translates to:
-  /// **'Connect your Omi'**
+  /// **'Connect your 小蜗'**
   String get firstCaptureConnectTitle;
 
   /// Onboarding device step description
   ///
   /// In en, this message translates to:
-  /// **'Pair your Omi and it captures your conversations hands-free, all day.'**
+  /// **'Pair your 小蜗 and it captures your conversations hands-free, all day.'**
   String get firstCaptureConnectDescription;
 
   /// Onboarding device step primary button
   ///
   /// In en, this message translates to:
-  /// **'Connect my Omi'**
+  /// **'Connect my 小蜗'**
   String get firstCaptureConnect;
 
   /// Onboarding device step secondary button, opens the store
   ///
   /// In en, this message translates to:
-  /// **'I don\'t have an Omi yet'**
+  /// **'I don\'t have an 小蜗 yet'**
   String get firstCaptureNoDevice;
 
   /// No description provided for @firstCaptureSkip.
@@ -23454,7 +23454,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstCapturePrompt.
   ///
   /// In en, this message translates to:
-  /// **'Tell Omi what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.'**
+  /// **'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.'**
   String get firstCapturePrompt;
 
   /// No description provided for @firstCaptureKeepGoing.
@@ -23514,7 +23514,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchCaptureOpen.
   ///
   /// In en, this message translates to:
-  /// **'Open Omi on your Apple Watch.'**
+  /// **'Open 小蜗 on your Apple Watch.'**
   String get watchCaptureOpen;
 
   /// No description provided for @watchCaptureRecord.
@@ -23526,7 +23526,7 @@ abstract class AppLocalizations {
   /// No description provided for @watchCaptureSync.
   ///
   /// In en, this message translates to:
-  /// **'Your recording syncs to Omi on this phone.'**
+  /// **'Your recording syncs to 小蜗 on this phone.'**
   String get watchCaptureSync;
 
   /// No description provided for @pairingBluetoothOff.
@@ -23538,31 +23538,31 @@ abstract class AppLocalizations {
   /// No description provided for @pairingBluetoothPermission.
   ///
   /// In en, this message translates to:
-  /// **'Allow Bluetooth access for Omi in Settings, then try again.'**
+  /// **'Allow Bluetooth access for 小蜗 in Settings, then try again.'**
   String get pairingBluetoothPermission;
 
   /// No description provided for @pairingNearbyPermission.
   ///
   /// In en, this message translates to:
-  /// **'Allow Nearby devices access for Omi in Settings, then try again.'**
+  /// **'Allow Nearby devices access for 小蜗 in Settings, then try again.'**
   String get pairingNearbyPermission;
 
   /// No description provided for @pairingLocationPermission.
   ///
   /// In en, this message translates to:
-  /// **'Allow location access for Omi in Settings so this phone can find your device, then try again.'**
+  /// **'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.'**
   String get pairingLocationPermission;
 
   /// No description provided for @pairingNotFoundOrDropped.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reach your Omi. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.'**
+  /// **'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.'**
   String get pairingNotFoundOrDropped;
 
   /// No description provided for @pairingBondRecovery.
   ///
   /// In en, this message translates to:
-  /// **'Forget Omi in your phone’s Bluetooth settings, then try pairing again.'**
+  /// **'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.'**
   String get pairingBondRecovery;
 
   /// No description provided for @pairingHowTo.
@@ -23574,19 +23574,19 @@ abstract class AppLocalizations {
   /// No description provided for @firstCaptureWatchInstructions.
   ///
   /// In en, this message translates to:
-  /// **'Open Omi on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to Omi on this phone.'**
+  /// **'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.'**
   String get firstCaptureWatchInstructions;
 
   /// No description provided for @firstCaptureWatchInstall.
   ///
   /// In en, this message translates to:
-  /// **'In the Watch app on your iPhone, install Omi on your Apple Watch. Then open Omi on your watch and tap Record.'**
+  /// **'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.'**
   String get firstCaptureWatchInstall;
 
   /// No description provided for @firstCaptureWatchPair.
   ///
   /// In en, this message translates to:
-  /// **'Pair your Apple Watch with this iPhone using the Watch app, then install and open Omi on your watch.'**
+  /// **'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.'**
   String get firstCaptureWatchPair;
 
   /// No description provided for @firstCaptureUnavailable.
@@ -23616,7 +23616,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstCaptureShortWarning.
   ///
   /// In en, this message translates to:
-  /// **'A few more sentences help Omi understand you. About 30 seconds is ideal.'**
+  /// **'A few more sentences help 小蜗 understand you. About 30 seconds is ideal.'**
   String get firstCaptureShortWarning;
 
   /// No description provided for @firstCaptureCancelTitle.
@@ -23628,13 +23628,13 @@ abstract class AppLocalizations {
   /// No description provided for @firstCaptureCancelWarning.
   ///
   /// In en, this message translates to:
-  /// **'Going back stops this recording. Keep talking to give Omi a few more sentences.'**
+  /// **'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.'**
   String get firstCaptureCancelWarning;
 
   /// No description provided for @firstCaptureSiriTip.
   ///
   /// In en, this message translates to:
-  /// **'Tip: Enable Omi in Shortcuts → Siri.'**
+  /// **'Tip: Enable 小蜗 in Shortcuts → Siri.'**
   String get firstCaptureSiriTip;
 
   /// Headline of the Outline paywall variant (mobile paywall A/B test)
@@ -23802,7 +23802,7 @@ abstract class AppLocalizations {
   /// Paywall feature row
   ///
   /// In en, this message translates to:
-  /// **'Unlimited Ask Omi'**
+  /// **'Unlimited Ask 小蜗'**
   String get paywallTrialFeatureAsk;
 
   /// Paywall plan card footnote
@@ -23889,13 +23889,13 @@ abstract class AppLocalizations {
   /// **'Syncing your recordings'**
   String get syncCardSyncingTitle;
 
-  /// Offline Sync status card subtitle: audio moved from the Omi device to the phone so far, as compact lengths.
+  /// Offline Sync status card subtitle: audio moved from the 小蜗 device to the phone so far, as compact lengths.
   ///
   /// In en, this message translates to:
-  /// **'Downloading from your Omi · {done} of {total}'**
+  /// **'Downloading from your 小蜗 · {done} of {total}'**
   String syncStepDownloadingAmount(String done, String total);
 
-  /// Offline Sync status card subtitle: audio uploaded from the phone to Omi so far, as compact lengths.
+  /// Offline Sync status card subtitle: audio uploaded from the phone to 小蜗 so far, as compact lengths.
   ///
   /// In en, this message translates to:
   /// **'Uploading · {done} of {total}'**
@@ -23919,10 +23919,10 @@ abstract class AppLocalizations {
   /// **'Right now'**
   String get syncDetailsRightNow;
 
-  /// Sync details row label for the Omi device; the value is Connected or Disconnected.
+  /// Sync details row label for the 小蜗 device; the value is Connected or Disconnected.
   ///
   /// In en, this message translates to:
-  /// **'Your Omi'**
+  /// **'Your 小蜗'**
   String get syncDetailsYourOmi;
 
   /// Sync details row label for the Bluetooth transfer speed, e.g. 50 KB/s.
@@ -23931,10 +23931,10 @@ abstract class AppLocalizations {
   /// **'Transfer speed'**
   String get syncDetailsTransferSpeed;
 
-  /// Sync details row label: audio still stored on the Omi device.
+  /// Sync details row label: audio still stored on the 小蜗 device.
   ///
   /// In en, this message translates to:
-  /// **'Waiting on your Omi'**
+  /// **'Waiting on your 小蜗'**
   String get syncDetailsWaitingOnOmi;
 
   /// Sync details row label: audio on the phone that has not been uploaded yet.
@@ -24030,16 +24030,16 @@ abstract class AppLocalizations {
   /// Activation: line under the dictation title
   ///
   /// In en, this message translates to:
-  /// **'Say it your way. Omi handles the rest.'**
+  /// **'Say it your way. 小蜗 handles the rest.'**
   String get onboardingActDictateBody;
 
-  /// Onboarding dictation subtitle when the words come from the connected Omi
+  /// Onboarding dictation subtitle when the words come from the connected 小蜗
   ///
   /// In en, this message translates to:
-  /// **'Just talk. Your Omi is listening.'**
+  /// **'Just talk. Your 小蜗 is listening.'**
   String get onboardingActDictateBodyOmi;
 
-  /// Activation: faded example in the dictation card (casual tone; keep 'Remind me' so Omi keeps it; Sam and Lisbon are example names)
+  /// Activation: faded example in the dictation card (casual tone; keep 'Remind me' so 小蜗 keeps it; Sam and Lisbon are example names)
   ///
   /// In en, this message translates to:
   /// **'Just had lunch with Sam, she\'s moving to Lisbon in June! Remind me to send the deck to my team by Friday, and to grab milk on the way home.'**
@@ -24054,16 +24054,16 @@ abstract class AppLocalizations {
   /// Activation: dictation step title
   ///
   /// In en, this message translates to:
-  /// **'Tell Omi about your day'**
+  /// **'Tell 小蜗 about your day'**
   String get onboardingActDictateTitle;
 
   /// Activation: animated line before the demo slides
   ///
   /// In en, this message translates to:
-  /// **'Let\'s try Omi.'**
+  /// **'Let\'s try 小蜗.'**
   String get onboardingActIntro;
 
-  /// Time label on the first note Omi wrote in onboarding
+  /// Time label on the first note 小蜗 wrote in onboarding
   ///
   /// In en, this message translates to:
   /// **'Just now'**
@@ -24078,25 +24078,25 @@ abstract class AppLocalizations {
   /// Activation: why the microphone is needed
   ///
   /// In en, this message translates to:
-  /// **'So Omi can hear you when you talk to it.'**
+  /// **'So 小蜗 can hear you when you talk to it.'**
   String get onboardingActMicBody;
 
-  /// Onboarding microphone ask when the connected Omi is not streaming
+  /// Onboarding microphone ask when the connected 小蜗 is not streaming
   ///
   /// In en, this message translates to:
-  /// **'Your Omi isn\'t sending audio yet. Use your phone for now.'**
+  /// **'Your 小蜗 isn\'t sending audio yet. Use your phone for now.'**
   String get onboardingActMicFallbackBody;
 
   /// Activation: microphone pre-permission title (phone users)
   ///
   /// In en, this message translates to:
-  /// **'Omi needs your microphone'**
+  /// **'小蜗 needs your microphone'**
   String get onboardingActMicTitle;
 
-  /// Onboarding dictation hint after a while with no words from the Omi
+  /// Onboarding dictation hint after a while with no words from the 小蜗
   ///
   /// In en, this message translates to:
-  /// **'Can\'t hear your Omi. Make sure it\'s on and close by.'**
+  /// **'Can\'t hear your 小蜗. Make sure it\'s on and close by.'**
   String get onboardingActNoAudioOmi;
 
   /// Onboarding dictation hint after a while with no words from the phone microphone
@@ -24120,16 +24120,16 @@ abstract class AppLocalizations {
   /// Activation: rating ask on the congratulations screen
   ///
   /// In en, this message translates to:
-  /// **'Enjoying Omi so far?'**
+  /// **'Enjoying 小蜗 so far?'**
   String get onboardingActRateTitle;
 
   /// Line above the summary title at the end of the onboarding dictation
   ///
   /// In en, this message translates to:
-  /// **'Omi remembers so you don\'t have to'**
+  /// **'小蜗 remembers so you don\'t have to'**
   String get onboardingActRemembers;
 
-  /// Confirmation under the to-dos Omi found in onboarding
+  /// Confirmation under the to-dos 小蜗 found in onboarding
   ///
   /// In en, this message translates to:
   /// **'Saved to your tasks'**
@@ -24138,10 +24138,10 @@ abstract class AppLocalizations {
   /// Activation: small label above the generated tasks
   ///
   /// In en, this message translates to:
-  /// **'Omi caught your to-dos'**
+  /// **'小蜗 caught your to-dos'**
   String get onboardingActTasksLabel;
 
-  /// Activation: shown while Omi processes the dictation
+  /// Activation: shown while 小蜗 processes the dictation
   ///
   /// In en, this message translates to:
   /// **'Summarizing…'**
@@ -24153,31 +24153,31 @@ abstract class AppLocalizations {
   /// **'Here\'s what you said'**
   String get onboardingActYourWords;
 
-  /// Onboarding connect step title; Omi is the brand name of the wearable
+  /// Onboarding connect step title; 小蜗 is the brand name of the wearable
   ///
   /// In en, this message translates to:
-  /// **'Connect Omi'**
+  /// **'Connect 小蜗'**
   String get onboardingConnectOmi;
 
-  /// Connect Omi onboarding step, under the title once an Omi is found nearby
+  /// Connect 小蜗 onboarding step, under the title once an 小蜗 is found nearby
   ///
   /// In en, this message translates to:
-  /// **'Tap your Omi to connect.'**
+  /// **'Tap your 小蜗 to connect.'**
   String get onboardingConnectTapToConnect;
 
-  /// Onboarding connect step: small prompt for people without their Omi device
+  /// Onboarding connect step: small prompt for people without their 小蜗 device
   ///
   /// In en, this message translates to:
-  /// **'Don\'t have your Omi yet?'**
+  /// **'Don\'t have your 小蜗 yet?'**
   String get onboardingNoOmiYet;
 
-  /// Onboarding connect step: choice for people who have not ordered an Omi device
+  /// Onboarding connect step: choice for people who have not ordered an 小蜗 device
   ///
   /// In en, this message translates to:
   /// **'Not ordered yet'**
   String get onboardingOmiNotOrdered;
 
-  /// Onboarding connect step: choice for people whose Omi device is on its way
+  /// Onboarding connect step: choice for people whose 小蜗 device is on its way
   ///
   /// In en, this message translates to:
   /// **'I\'ve ordered mine'**
@@ -24288,7 +24288,7 @@ abstract class AppLocalizations {
   /// Headline at the top of the Connect an Agent screen
   ///
   /// In en, this message translates to:
-  /// **'Use your Omi memory in ChatGPT and your AI agents'**
+  /// **'Use your 小蜗 memory in ChatGPT and your AI agents'**
   String get connectAgentHeadline;
 
   /// Intro under the Connect an Agent headline
@@ -24312,7 +24312,7 @@ abstract class AppLocalizations {
   /// Explains how agents with their own computer are connected
   ///
   /// In en, this message translates to:
-  /// **'Copy one prompt. Omi makes a key just for that agent and sends it securely.'**
+  /// **'Copy one prompt. 小蜗 makes a key just for that agent and sends it securely.'**
   String get connectAgentComputerAgentsSubtitle;
 
   /// Row for any other AI agent not listed by name
@@ -24321,13 +24321,13 @@ abstract class AppLocalizations {
   /// **'Other Agent'**
   String get connectAgentOtherAgent;
 
-  /// Status under an agent that holds an Omi key
+  /// Status under an agent that holds an 小蜗 key
   ///
   /// In en, this message translates to:
   /// **'Key active'**
   String get connectAgentKeyActive;
 
-  /// When an agent last used its Omi key; time is a localized timestamp
+  /// When an agent last used its 小蜗 key; time is a localized timestamp
   ///
   /// In en, this message translates to:
   /// **'Last used {time}'**
@@ -24351,7 +24351,7 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Try again.'**
   String get connectAgentActionFailed;
 
-  /// Title of the sheet that connects ChatGPT to Omi
+  /// Title of the sheet that connects ChatGPT to 小蜗
   ///
   /// In en, this message translates to:
   /// **'Connect ChatGPT'**
@@ -24366,19 +24366,19 @@ abstract class AppLocalizations {
   /// Step 1 title in the Connect ChatGPT sheet
   ///
   /// In en, this message translates to:
-  /// **'We open Omi in ChatGPT'**
+  /// **'We open 小蜗 in ChatGPT'**
   String get connectChatGptStepOpen;
 
   /// Step 1 detail in the Connect ChatGPT sheet
   ///
   /// In en, this message translates to:
-  /// **'ChatGPT opens straight to the Omi app page.'**
+  /// **'ChatGPT opens straight to the 小蜗 app page.'**
   String get connectChatGptStepOpenBody;
 
   /// Step 2 title in the Connect ChatGPT sheet
   ///
   /// In en, this message translates to:
-  /// **'Tap Connect, then sign in to Omi'**
+  /// **'Tap Connect, then sign in to 小蜗'**
   String get connectChatGptStepApprove;
 
   /// Step 2 detail in the Connect ChatGPT sheet
@@ -24390,7 +24390,7 @@ abstract class AppLocalizations {
   /// Step 3 title in the Connect ChatGPT sheet
   ///
   /// In en, this message translates to:
-  /// **'Come back to Omi'**
+  /// **'Come back to 小蜗'**
   String get connectChatGptStepReturn;
 
   /// Step 3 detail in the Connect ChatGPT sheet
@@ -24423,25 +24423,25 @@ abstract class AppLocalizations {
   /// **'Tap one to open ChatGPT with it filled in.'**
   String get tryAskingChatGptFooter;
 
-  /// Example question a person can ask ChatGPT about their Omi data
+  /// Example question a person can ask ChatGPT about their 小蜗 data
   ///
   /// In en, this message translates to:
   /// **'What did I agree to in yesterday\'s meetings?'**
   String get chatGptExampleMeetings;
 
-  /// Example question a person can ask ChatGPT about their Omi data
+  /// Example question a person can ask ChatGPT about their 小蜗 data
   ///
   /// In en, this message translates to:
-  /// **'Turn my open Omi tasks into a plan for this week.'**
+  /// **'Turn my open 小蜗 tasks into a plan for this week.'**
   String get chatGptExampleTasks;
 
-  /// Example question a person can ask ChatGPT about their Omi data
+  /// Example question a person can ask ChatGPT about their 小蜗 data
   ///
   /// In en, this message translates to:
-  /// **'What does Omi know about my goals?'**
+  /// **'What does 小蜗 know about my goals?'**
   String get chatGptExampleGoals;
 
-  /// Destructive button that removes ChatGPT's access to Omi
+  /// Destructive button that removes ChatGPT's access to 小蜗
   ///
   /// In en, this message translates to:
   /// **'Disconnect ChatGPT'**
@@ -24456,7 +24456,7 @@ abstract class AppLocalizations {
   /// Confirm dialog message before removing ChatGPT's access
   ///
   /// In en, this message translates to:
-  /// **'ChatGPT will no longer be able to read your Omi memories, conversations, or tasks.'**
+  /// **'ChatGPT will no longer be able to read your 小蜗 memories, conversations, or tasks.'**
   String get disconnectChatGptMessage;
 
   /// Sheet title for connecting a named AI agent; name is a product name such as Muse
@@ -24468,16 +24468,16 @@ abstract class AppLocalizations {
   /// Subtitle of the sheet that connects an AI agent; name is the agent's product name
   ///
   /// In en, this message translates to:
-  /// **'Paste one prompt. {name} sets up Omi on its own computer.'**
+  /// **'Paste one prompt. {name} sets up 小蜗 on its own computer.'**
   String connectAgentPromptSubtitle(String name);
 
   /// Subtitle of the sheet that connects an unnamed AI agent
   ///
   /// In en, this message translates to:
-  /// **'Paste one prompt. Your agent sets up Omi on its own computer.'**
+  /// **'Paste one prompt. Your agent sets up 小蜗 on its own computer.'**
   String get connectAgentGenericPromptSubtitle;
 
-  /// Notice that an Omi key was created for an agent; name is the key's name
+  /// Notice that an 小蜗 key was created for an agent; name is the key's name
   ///
   /// In en, this message translates to:
   /// **'Key “{name}” created'**
@@ -24513,7 +24513,7 @@ abstract class AppLocalizations {
   /// **'Link Expired? Make a New One'**
   String get connectAgentNewLink;
 
-  /// Sheet title for an agent that holds an Omi key; name is the agent's product name
+  /// Sheet title for an agent that holds an 小蜗 key; name is the agent's product name
   ///
   /// In en, this message translates to:
   /// **'{name} Is Connected'**
@@ -24522,19 +24522,19 @@ abstract class AppLocalizations {
   /// Explains an agent's active key and how to remove it
   ///
   /// In en, this message translates to:
-  /// **'{name} holds an Omi key. Revoke it to cut off access. You can connect again anytime.'**
+  /// **'{name} holds an 小蜗 key. Revoke it to cut off access. You can connect again anytime.'**
   String connectAgentActiveBody(String name);
 
-  /// Confirm dialog title before deleting an agent's Omi key
+  /// Confirm dialog title before deleting an agent's 小蜗 key
   ///
   /// In en, this message translates to:
   /// **'Revoke {name}\'s Key?'**
   String revokeAgentKeyQuestion(String name);
 
-  /// Confirm dialog message before deleting an agent's Omi key
+  /// Confirm dialog message before deleting an agent's 小蜗 key
   ///
   /// In en, this message translates to:
-  /// **'{name} loses access to your Omi memory right away.'**
+  /// **'{name} loses access to your 小蜗 memory right away.'**
   String revokeAgentKeyMessage(String name);
 
   /// Menu item and sheet title for asking ChatGPT about a conversation
@@ -24546,7 +24546,7 @@ abstract class AppLocalizations {
   /// Explains the ask-about-this-conversation sheet
   ///
   /// In en, this message translates to:
-  /// **'Opens ChatGPT with your question ready. It looks the conversation up through Omi, so you don\'t paste the transcript.'**
+  /// **'Opens ChatGPT with your question ready. It looks the conversation up through 小蜗, so you don\'t paste the transcript.'**
   String get askAboutConversationSubtitle;
 
   /// Label of the question field in the ask sheet
@@ -24597,19 +24597,19 @@ abstract class AppLocalizations {
   /// **'Reconnect'**
   String get reconnect;
 
-  /// Status under ChatGPT when it is connected but was approved without access to some Omi data
+  /// Status under ChatGPT when it is connected but was approved without access to some 小蜗 data
   ///
   /// In en, this message translates to:
   /// **'Needs more access. Reconnect to fix.'**
   String get chatGptNeedsReconnect;
 
-  /// Status under an AI agent whose Omi key was made but has not been used yet (the prompt was not pasted or not run)
+  /// Status under an AI agent whose 小蜗 key was made but has not been used yet (the prompt was not pasted or not run)
   ///
   /// In en, this message translates to:
   /// **'Waiting for the agent to use its key'**
   String get connectAgentWaiting;
 
-  /// Sheet title for an agent whose Omi key has never been used; name is the agent's product name such as Muse
+  /// Sheet title for an agent whose 小蜗 key has never been used; name is the agent's product name such as Muse
   ///
   /// In en, this message translates to:
   /// **'{name} Hasn\'t Connected Yet'**
@@ -24621,16 +24621,16 @@ abstract class AppLocalizations {
   /// **'Not summarized yet'**
   String get summaryNotSummarizedYet;
 
-  /// Body of the card shown on a conversation that has no summary yet. Omi is the product name; keep it untranslated.
+  /// Body of the card shown on a conversation that has no summary yet. 小蜗 is the product name; keep it untranslated.
   ///
   /// In en, this message translates to:
-  /// **'Omi can turn this conversation into an overview, key points and action items.'**
+  /// **'小蜗 can turn this conversation into an overview, key points and action items.'**
   String get summaryEmptyStateBody;
 
-  /// Button that summarizes the conversation with Omi's built-in summary. Omi is the product name.
+  /// Button that summarizes the conversation with 小蜗's built-in summary. 小蜗 is the product name.
   ///
   /// In en, this message translates to:
-  /// **'Summarize with Omi'**
+  /// **'Summarize with 小蜗'**
   String get summaryWithOmi;
 
   /// Button that summarizes the conversation with the named summary template.
@@ -24657,13 +24657,13 @@ abstract class AppLocalizations {
   /// **'Read Full Transcript'**
   String get summaryReadFullTranscript;
 
-  /// Title of the sheet that lists the ways (Omi, templates) to summarize a conversation; the rows below complete the phrase.
+  /// Title of the sheet that lists the ways (小蜗, templates) to summarize a conversation; the rows below complete the phrase.
   ///
   /// In en, this message translates to:
   /// **'Summarize with'**
   String get summarySheetTitle;
 
-  /// Subtitle of the built-in Omi summary row, describing what it produces.
+  /// Subtitle of the built-in 小蜗 summary row, describing what it produces.
   ///
   /// In en, this message translates to:
   /// **'Overview, key points and action items'**
@@ -24693,16 +24693,16 @@ abstract class AppLocalizations {
   /// **'Create Your Own'**
   String get summaryCreateYourOwn;
 
-  /// Checkbox label in the summary template sheet: remember the chosen template (or Omi) as the default this device offers first.
+  /// Checkbox label in the summary template sheet: remember the chosen template (or 小蜗) as the default this device offers first.
   ///
   /// In en, this message translates to:
   /// **'Make this my default'**
   String get summaryUseForNewConversations;
 
-  /// Inline message when the user's summary templates could not be loaded; the built-in Omi summary still works.
+  /// Inline message when the user's summary templates could not be loaded; the built-in 小蜗 summary still works.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t load your templates. Omi still works.'**
+  /// **'Couldn\'t load your templates. 小蜗 still works.'**
   String get summaryTemplatesLoadFailed;
 
   /// Inline message when the user has no summary templates.
@@ -24711,7 +24711,7 @@ abstract class AppLocalizations {
   /// **'You haven\'t added any templates yet. Browse a few or make your own.'**
   String get summaryNoTemplatesYet;
 
-  /// Progress label while the conversation is being summarized with Omi or the named template. Keep the single ellipsis character.
+  /// Progress label while the conversation is being summarized with 小蜗 or the named template. Keep the single ellipsis character.
   ///
   /// In en, this message translates to:
   /// **'Summarizing with {name}…'**
@@ -24729,10 +24729,10 @@ abstract class AppLocalizations {
   /// **'The template didn\'t return a summary for this conversation.'**
   String get summaryTemplateFailedBody;
 
-  /// Button that falls back to Omi's built-in summary after a template failed. Omi is the product name.
+  /// Button that falls back to 小蜗's built-in summary after a template failed. 小蜗 is the product name.
   ///
   /// In en, this message translates to:
-  /// **'Summarize with Omi Instead'**
+  /// **'Summarize with 小蜗 Instead'**
   String get summaryWithOmiInstead;
 
   /// Heading when the conversation is already being processed and a new summary cannot start.
@@ -24741,10 +24741,10 @@ abstract class AppLocalizations {
   /// **'Still processing'**
   String get summaryBusyTitle;
 
-  /// Body when the conversation is already being processed. Omi is the product name.
+  /// Body when the conversation is already being processed. 小蜗 is the product name.
   ///
   /// In en, this message translates to:
-  /// **'Omi is already working on this conversation. The summary will appear here when it finishes.'**
+  /// **'小蜗 is already working on this conversation. The summary will appear here when it finishes.'**
   String get summaryBusyBody;
 
   /// Status shown in place of a summary when the recording has no transcript yet.
@@ -24828,7 +24828,7 @@ abstract class AppLocalizations {
   /// Body of the live-hours-used sheet
   ///
   /// In en, this message translates to:
-  /// **'Omi is still recording. Choose how the rest of this month gets transcribed.'**
+  /// **'小蜗 is still recording. Choose how the rest of this month gets transcribed.'**
   String get onDeviceAtCapBody;
 
   /// Sentence saying when monthly usage resets; date is a formatted date like 'Nov 1'
@@ -24876,7 +24876,7 @@ abstract class AppLocalizations {
   /// Explains the one-time speech model download and that on-phone transcription does not count toward usage
   ///
   /// In en, this message translates to:
-  /// **'Omi downloads a speech model once. After that, your recordings are turned into text right here, without counting toward your usage.'**
+  /// **'小蜗 downloads a speech model once. After that, your recordings are turned into text right here, without counting toward your usage.'**
   String get onDeviceSetupBody;
 
   /// Label for the downloadable on-device speech recognition model
@@ -24972,7 +24972,7 @@ abstract class AppLocalizations {
   /// Heading of the schedule screen
   ///
   /// In en, this message translates to:
-  /// **'When should Omi transcribe?'**
+  /// **'When should 小蜗 transcribe?'**
   String get onDeviceScheduleHeadline;
 
   /// Short note that the transcription schedule can be changed anytime
@@ -25026,7 +25026,7 @@ abstract class AppLocalizations {
   /// Explains the as-you-talk option
   ///
   /// In en, this message translates to:
-  /// **'Transcribes regularly while Omi is open.'**
+  /// **'Transcribes regularly while 小蜗 is open.'**
   String get onDeviceScheduleLiveBody;
 
   /// Battery cost per hour of recorded conversation
@@ -25050,7 +25050,7 @@ abstract class AppLocalizations {
   /// Banner text for the every-few-hours schedule
   ///
   /// In en, this message translates to:
-  /// **'Omi catches up every few hours. Recording continues as normal.'**
+  /// **'小蜗 catches up every few hours. Recording continues as normal.'**
   String get onDeviceQueueHoursBody;
 
   /// Banner text when the phone battery is too low
@@ -25113,7 +25113,7 @@ abstract class AppLocalizations {
   /// **'Transcribed and summarized on this iPhone'**
   String get onDeviceTranscribedSummarizedOnIphone;
 
-  /// Provenance label: the summary was written by Omi's cloud service
+  /// Provenance label: the summary was written by 小蜗's cloud service
   ///
   /// In en, this message translates to:
   /// **'Summarized by Omi Cloud'**
@@ -25128,7 +25128,7 @@ abstract class AppLocalizations {
   /// Why a conversation was transcribed on the phone after the usage limit was reached
   ///
   /// In en, this message translates to:
-  /// **'You reached this month\'s limit, so Omi transcribed this on your phone.'**
+  /// **'You reached this month\'s limit, so 小蜗 transcribed this on your phone.'**
   String get onDeviceWhyLiveHoursUsed;
 
   /// Why a conversation was transcribed on the phone to save usage
@@ -25158,16 +25158,16 @@ abstract class AppLocalizations {
   /// Why a summary used the cloud on an iPhone that cannot summarize on device; it does not count toward usage
   ///
   /// In en, this message translates to:
-  /// **'This iPhone can\'t summarize on its own (that needs an iPhone 15 Pro or later). The transcript was made on your phone, and only its text was sent to Omi to summarize. It doesn\'t count toward your usage.'**
+  /// **'This iPhone can\'t summarize on its own (that needs an iPhone 15 Pro or later). The transcript was made on your phone, and only its text was sent to 小蜗 to summarize. It doesn\'t count toward your usage.'**
   String get onDeviceWhyCloudIphone;
 
   /// Why a summary used the cloud on a phone that cannot summarize on device; it does not count toward usage
   ///
   /// In en, this message translates to:
-  /// **'This phone can\'t summarize on its own. The transcript was made on your phone, and only its text was sent to Omi to summarize. It doesn\'t count toward your usage.'**
+  /// **'This phone can\'t summarize on its own. The transcript was made on your phone, and only its text was sent to 小蜗 to summarize. It doesn\'t count toward your usage.'**
   String get onDeviceWhyCloudPhone;
 
-  /// Button: transcribe and summarize this conversation again in Omi's cloud
+  /// Button: transcribe and summarize this conversation again in 小蜗's cloud
   ///
   /// In en, this message translates to:
   /// **'Redo with Omi Cloud'**
@@ -25215,7 +25215,7 @@ abstract class AppLocalizations {
   /// **'On this iPhone'**
   String get onDeviceSummariesOnIphone;
 
-  /// Value: summaries are made by Omi's cloud
+  /// Value: summaries are made by 小蜗's cloud
   ///
   /// In en, this message translates to:
   /// **'By Omi Cloud'**
@@ -25278,7 +25278,7 @@ abstract class AppLocalizations {
   /// Explains recordings are waiting because the usage limit was reached
   ///
   /// In en, this message translates to:
-  /// **'You\'ve reached this month\'s limit. Omi is still recording and saving audio on your phone. Download the speech model and it will catch up.'**
+  /// **'You\'ve reached this month\'s limit. 小蜗 is still recording and saving audio on your phone. Download the speech model and it will catch up.'**
   String get onDeviceFinishSetupBody;
 
   /// Download size, e.g. '600 MB download'
@@ -25356,7 +25356,7 @@ abstract class AppLocalizations {
   /// Body of the live-recording banner after the monthly limit.
   ///
   /// In en, this message translates to:
-  /// **'You\'ve reached this month\'s limit. Omi keeps recording.'**
+  /// **'You\'ve reached this month\'s limit. 小蜗 keeps recording.'**
   String get heldAudioLiveBody;
 
   /// Placeholder line in the live transcript. minutes is a whole number of minutes recorded since the limit.
@@ -25467,10 +25467,10 @@ abstract class AppLocalizations {
   /// **'{saved} of {total} audio saved'**
   String playbackPartialAudioSaved(String saved, String total);
 
-  /// Activity > Needs attention row subtitle when the Omi pendant's audio link stalled; the pendant keeps recording to its own storage
+  /// Activity > Needs attention row subtitle when the 小蜗 pendant's audio link stalled; the pendant keeps recording to its own storage
   ///
   /// In en, this message translates to:
-  /// **'Still recording on your Omi'**
+  /// **'Still recording on your 小蜗'**
   String get activityAttentionLinkStalledSubtitle;
 
   /// Marks the moment of a live episode that is happening now, and starts a live row subtitle (Now · 24m).
@@ -25566,40 +25566,40 @@ abstract class AppLocalizations {
   /// Above the Wrap Up Now button: the episode also ends by itself when the user moves on.
   ///
   /// In en, this message translates to:
-  /// **'Omi wraps this up when you move on'**
+  /// **'小蜗 wraps this up when you move on'**
   String get episodeWrapsUpHint;
 
-  /// Inline in a live transcript: Omi heard a possible task. It is not in Tasks yet; Undo removes it.
+  /// Inline in a live transcript: 小蜗 heard a possible task. It is not in Tasks yet; Undo removes it.
   ///
   /// In en, this message translates to:
   /// **'Task captured: {text}'**
   String episodeTaskCaptured(String text);
 
-  /// Inline in a live transcript: Omi heard a possible reminder. It is not saved yet; Undo removes it.
+  /// Inline in a live transcript: 小蜗 heard a possible reminder. It is not saved yet; Undo removes it.
   ///
   /// In en, this message translates to:
   /// **'Reminder captured: {text}'**
   String episodeReminderCaptured(String text);
 
-  /// Inline in a live transcript: a task Omi heard is now saved in Tasks.
+  /// Inline in a live transcript: a task 小蜗 heard is now saved in Tasks.
   ///
   /// In en, this message translates to:
   /// **'Task saved: {text}'**
   String episodeTaskSaved(String text);
 
-  /// Subtitle of a conversation row that offline sync is still filling in: how much audio from the Omi device is being added.
+  /// Subtitle of a conversation row that offline sync is still filling in: how much audio from the 小蜗 device is being added.
   ///
   /// In en, this message translates to:
-  /// **'adding {duration} from your Omi'**
+  /// **'adding {duration} from your 小蜗'**
   String episodeAddingFromOmi(String duration);
 
-  /// Title of a live episode before Omi has named its topic.
+  /// Title of a live episode before 小蜗 has named its topic.
   ///
   /// In en, this message translates to:
   /// **'Listening now'**
   String get episodeListeningNow;
 
-  /// Device page stat: how much speech the Omi heard today.
+  /// Device page stat: how much speech the 小蜗 heard today.
   ///
   /// In en, this message translates to:
   /// **'Heard today'**
@@ -25611,7 +25611,7 @@ abstract class AppLocalizations {
   /// **'to sync'**
   String get deviceToSync;
 
-  /// Device page section: what the Omi is doing right now.
+  /// Device page section: what the 小蜗 is doing right now.
   ///
   /// In en, this message translates to:
   /// **'Right now'**
@@ -25623,7 +25623,7 @@ abstract class AppLocalizations {
   /// **'Live episode · {duration}'**
   String deviceLiveEpisode(String duration);
 
-  /// Device page: audio saved on the Omi while the phone was away is being synced.
+  /// Device page: audio saved on the 小蜗 while the phone was away is being synced.
   ///
   /// In en, this message translates to:
   /// **'Catching up'**
@@ -25647,31 +25647,31 @@ abstract class AppLocalizations {
   /// **'Also: {items}'**
   String homeBackgroundLine(String items);
 
-  /// Device walkthrough, Ask Omi step: PressButtonTitle
+  /// Device walkthrough, Ask 小蜗 step: PressButtonTitle
   ///
   /// In en, this message translates to:
-  /// **'Press the button on your Omi'**
+  /// **'Press the button on your 小蜗'**
   String get deviceOnboardingPressButtonTitle;
 
-  /// Device walkthrough, Ask Omi step: PressButtonSubtitle
+  /// Device walkthrough, Ask 小蜗 step: PressButtonSubtitle
   ///
   /// In en, this message translates to:
   /// **'One short press. Then ask anything.'**
   String get deviceOnboardingPressButtonSubtitle;
 
-  /// Device walkthrough, Ask Omi step: AskNowTitle
+  /// Device walkthrough, Ask 小蜗 step: AskNowTitle
   ///
   /// In en, this message translates to:
   /// **'Ask your question'**
   String get deviceOnboardingAskNowTitle;
 
-  /// Device walkthrough, Ask Omi step: AskNowSubtitle
+  /// Device walkthrough, Ask 小蜗 step: AskNowSubtitle
   ///
   /// In en, this message translates to:
-  /// **'Say it out loud. Omi is listening.'**
+  /// **'Say it out loud. 小蜗 is listening.'**
   String get deviceOnboardingAskNowSubtitle;
 
-  /// Device walkthrough, Ask Omi step: PressAgainHint
+  /// Device walkthrough, Ask 小蜗 step: PressAgainHint
   ///
   /// In en, this message translates to:
   /// **'Done? Press the button again to send.'**
@@ -25710,7 +25710,7 @@ abstract class AppLocalizations {
   /// Pocket onboarding arm: pairingPowerOnTitle
   ///
   /// In en, this message translates to:
-  /// **'Power on your Omi'**
+  /// **'Power on your 小蜗'**
   String get pairingPowerOnTitle;
 
   /// Pocket onboarding arm: pairingPowerOnSubtitle
@@ -25722,7 +25722,7 @@ abstract class AppLocalizations {
   /// Pocket onboarding arm: walkthroughBackgroundRecordingNote
   ///
   /// In en, this message translates to:
-  /// **'That\'s it. Omi will keep recording your conversations in the background.'**
+  /// **'That\'s it. 小蜗 will keep recording your conversations in the background.'**
   String get walkthroughBackgroundRecordingNote;
 
   /// Pocket onboarding arm: noThanks
@@ -25905,7 +25905,7 @@ abstract class AppLocalizations {
   /// **'No date'**
   String get onTheWayNoDate;
 
-  /// Footnote under the list of days on the On the Way page. 'We/us' is the Omi team.
+  /// Footnote under the list of days on the On the Way page. 'We/us' is the 小蜗 team.
   ///
   /// In en, this message translates to:
   /// **'Recordings that fail keep retrying in the background. Anything we can\'t transcribe is reported to us automatically.'**
@@ -25926,7 +25926,7 @@ abstract class AppLocalizations {
   /// Brief confirmation after capture pause succeeds
   ///
   /// In en, this message translates to:
-  /// **'Omi is paused. Resume recording anytime.'**
+  /// **'小蜗 is paused. Resume recording anytime.'**
   String get deletePauseConfirmation;
 
   /// Server-held recordings survive the server-reported grace window. Two consecutive plurals: count controls recordings/pronoun; days controls day/days. Preserve the space between clauses and every selector/placeholder position. A one-day backend policy must say 1 day, not 1 days.
@@ -26028,25 +26028,25 @@ abstract class AppLocalizations {
   /// Device Settings toggle subtitle under Sync Health Alerts
   ///
   /// In en, this message translates to:
-  /// **'Alert if Omi hasn\'t synced recordings for over a day'**
+  /// **'Alert if 小蜗 hasn\'t synced recordings for over a day'**
   String get syncHealthAlertsDescription;
 
   /// Local notification title when the sync stall alert fires
   ///
   /// In en, this message translates to:
-  /// **'Omi Not Syncing'**
+  /// **'小蜗 Not Syncing'**
   String get syncStallAlertTitle;
 
   /// Local notification body when the sync stall alert fires
   ///
   /// In en, this message translates to:
-  /// **'No recordings have synced from your Omi in over {hours} hours. Open Omi to check your device connection.'**
+  /// **'No recordings have synced from your 小蜗 in over {hours} hours. Open 小蜗 to check your device connection.'**
   String syncStallAlertBody(int hours);
 
   /// Needs attention row title: no sync activity at all for the stall threshold
   ///
   /// In en, this message translates to:
-  /// **'Omi isn\'t syncing'**
+  /// **'小蜗 isn\'t syncing'**
   String get activityAttentionSyncStalledTitle;
 
   /// Needs attention row subtitle: how long the pipeline has been silent
@@ -26148,7 +26148,7 @@ abstract class AppLocalizations {
   /// Waiting step after opening a chat app with the link code. app is a brand name such as WhatsApp.
   ///
   /// In en, this message translates to:
-  /// **'Send the message in {app}. This screen updates as soon as Omi gets it.'**
+  /// **'Send the message in {app}. This screen updates as soon as 小蜗 gets it.'**
   String chatAppsWaitingMessageIn(String app);
 
   /// The link code expired. app is a brand name such as WhatsApp.
@@ -26253,10 +26253,10 @@ abstract class AppLocalizations {
   /// **'Read {records} items · {tokens} tokens'**
   String dreamReportStats(int records, int tokens);
 
-  /// Section label for anonymous diagnostics sent to developers. 'Omi' is a product name.
+  /// Section label for anonymous diagnostics sent to developers. '小蜗' is a product name.
   ///
   /// In en, this message translates to:
-  /// **'Reported to the Omi team'**
+  /// **'Reported to the 小蜗 team'**
   String get dreamReportFeedback;
 
   /// How many scheduled agent passes ran today out of the daily limit.
@@ -26283,13 +26283,13 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 report held back for privacy} other{{count} reports held back for privacy}}'**
   String dreamReportPrivacyHeld(int count);
 
-  /// Tiny label under the first of three Offline Sync progress segments: moving audio from the Omi device to the phone.
+  /// Tiny label under the first of three Offline Sync progress segments: moving audio from the 小蜗 device to the phone.
   ///
   /// In en, this message translates to:
-  /// **'Omi → phone'**
+  /// **'小蜗 → phone'**
   String get syncStepLabelDownload;
 
-  /// Tiny label under the second of three Offline Sync progress segments: uploading to Omi.
+  /// Tiny label under the second of three Offline Sync progress segments: uploading to 小蜗.
   ///
   /// In en, this message translates to:
   /// **'Upload'**
@@ -26331,7 +26331,7 @@ abstract class AppLocalizations {
   /// **'Details for support'**
   String get onTheWayDetailsForSupport;
 
-  /// Quiet line at the end of a day on the Home list: how many very short or noise-only recordings Omi folded away from that day. {count} is a whole number.
+  /// Quiet line at the end of a day on the Home list: how many very short or noise-only recordings 小蜗 folded away from that day. {count} is a whole number.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 short clip hidden} other{{count} short clips hidden}}'**
@@ -26394,7 +26394,7 @@ abstract class AppLocalizations {
   /// Data privacy page introduction
   ///
   /// In en, this message translates to:
-  /// **'At Omi, we are committed to protecting your privacy. This page allows you to control how your data is stored and used.'**
+  /// **'At 小蜗, we are committed to protecting your privacy. This page allows you to control how your data is stored and used.'**
   String get privacyIntro;
 
   /// Data protection section description
@@ -26481,7 +26481,7 @@ abstract class AppLocalizations {
   /// **'Keep going, you are doing great'**
   String get keepGoing;
 
-  /// Subtitle describing Omi on auth screen
+  /// Subtitle describing 小蜗 on auth screen
   ///
   /// In en, this message translates to:
   /// **'Your personal growth journey with AI that listens to your every word.'**
@@ -26526,7 +26526,7 @@ abstract class AppLocalizations {
   /// Welcome message on completion screen
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Omi! Your AI companion is ready to assist you with conversations, tasks, and more.'**
+  /// **'Welcome to 小蜗! Your AI companion is ready to assist you with conversations, tasks, and more.'**
   String get welcomeToOmiDescription;
 
   /// Tip about automatic conversation processing
@@ -26580,13 +26580,13 @@ abstract class AppLocalizations {
   /// No description provided for @selectPreferredLanguageForBestExperience.
   ///
   /// In en, this message translates to:
-  /// **'Select your preferred language for the best Omi experience'**
+  /// **'Select your preferred language for the best 小蜗 experience'**
   String get selectPreferredLanguageForBestExperience;
 
   /// No description provided for @enableFeaturesForBestExperience.
   ///
   /// In en, this message translates to:
-  /// **'Enable features for the best Omi experience on your device.'**
+  /// **'Enable features for the best 小蜗 experience on your device.'**
   String get enableFeaturesForBestExperience;
 
   /// Delivery time description
@@ -26628,13 +26628,13 @@ abstract class AppLocalizations {
   /// Description of E2EE encryption explaining its benefits
   ///
   /// In en, this message translates to:
-  /// **'End-to-end encryption is the gold standard for privacy. When enabled, your data is encrypted on your device before it\'s sent to our servers. This means no one, not even Omi, can access your content.'**
+  /// **'End-to-end encryption is the gold standard for privacy. When enabled, your data is encrypted on your device before it\'s sent to our servers. This means no one, not even 小蜗, can access your content.'**
   String get e2eeDescription;
 
   /// Description of secure encryption explaining how data is protected
   ///
   /// In en, this message translates to:
-  /// **'Your data is encrypted with a key unique to you on our servers, hosted on Google Cloud. This means your raw content is inaccessible to anyone, including Omi staff or Google, directly from the database.'**
+  /// **'Your data is encrypted with a key unique to you on our servers, hosted on Google Cloud. This means your raw content is inaccessible to anyone, including 小蜗 staff or Google, directly from the database.'**
   String get secureEncryptionDescription;
 
   /// Description for E2EE card explaining its benefit
@@ -26646,25 +26646,25 @@ abstract class AppLocalizations {
   /// Marketing text for unlimited plan
   ///
   /// In en, this message translates to:
-  /// **'Your Omi, unleashed. Go unlimited for endless possibilities.'**
+  /// **'Your 小蜗, unleashed. Go unlimited for endless possibilities.'**
   String get yourOmiUnleashed;
 
   /// Privacy page - privacyIntroText
   ///
   /// In en, this message translates to:
-  /// **'At Omi, we take your privacy very seriously. We want to be transparent about the data we collect and how we use it to improve our product for you. Here\'s what you need to know:'**
+  /// **'At 小蜗, we take your privacy very seriously. We want to be transparent about the data we collect and how we use it to improve our product for you. Here\'s what you need to know:'**
   String get privacyIntroText;
 
   /// Privacy page - commitmentText
   ///
   /// In en, this message translates to:
-  /// **'We are committed to using the data we collect only to make Omi a better product for you. Your privacy and trust are paramount to us.'**
+  /// **'We are committed to using the data we collect only to make 小蜗 a better product for you. Your privacy and trust are paramount to us.'**
   String get commitmentText;
 
   /// Privacy page - thankYouText
   ///
   /// In en, this message translates to:
-  /// **'Thank you for being a valued user of Omi. If you have any questions or concerns, feel free to reach out to us to team@basedhardware.com.'**
+  /// **'Thank you for being a valued user of 小蜗. If you have any questions or concerns, feel free to reach out to us to team@basedhardware.com.'**
   String get thankYouText;
 
   /// Developer settings - knowledgeGraphDeleteDescription
@@ -26676,7 +26676,7 @@ abstract class AppLocalizations {
   /// Explanation of how people/speech recognition works
   ///
   /// In en, this message translates to:
-  /// **'Once a person is created, you can go to a conversation transcript, and assign them their corresponding segments, that way Omi will be able to recognize their speech too!'**
+  /// **'Once a person is created, you can go to a conversation transcript, and assign them their corresponding segments, that way 小蜗 will be able to recognize their speech too!'**
   String get howPeopleWorks;
 
   /// Subtitle for create app button
@@ -26712,13 +26712,13 @@ abstract class AppLocalizations {
   /// Description of device storage in sync info sheet
   ///
   /// In en, this message translates to:
-  /// **'When your Omi is not connected to your phone, it stores audio locally on its built-in memory. You never lose a recording.'**
+  /// **'When your 小蜗 is not connected to your phone, it stores audio locally on its built-in memory. You never lose a recording.'**
   String get omisStorageDesc;
 
   /// Subtitle for the permissions interstitial screen
   ///
   /// In en, this message translates to:
-  /// **'Enable a few permissions so Omi can work its magic.'**
+  /// **'Enable a few permissions so 小蜗 can work its magic.'**
   String get permissionsSetupDescription;
 
   /// No description provided for @architectSubtitle.
@@ -26742,7 +26742,7 @@ abstract class AppLocalizations {
   /// Caveat note shown in the Background Mode sheet
   ///
   /// In en, this message translates to:
-  /// **'Works with Omi devices only for now, and is being improved continuously.'**
+  /// **'Works with 小蜗 devices only for now, and is being improved continuously.'**
   String get backgroundModeNote;
 
   /// Header for the calendar capture-gap group in the conversations list
@@ -26766,19 +26766,19 @@ abstract class AppLocalizations {
   /// Reconnect banner shown after automatic BLE recovery has not restored pendant audio; tapping opens device settings
   ///
   /// In en, this message translates to:
-  /// **'Omi isn\'t sending audio — tap to reconnect'**
+  /// **'小蜗 isn\'t sending audio — tap to reconnect'**
   String get captureRecoveryBanner;
 
   /// Details sheet from the Home live capture card when the pendant disconnected in the middle of a capture.
   ///
   /// In en, this message translates to:
-  /// **'Your pendant lost its connection to this phone. Omi reconnects on its own when the pendant is on and nearby. Everything recorded before this is safe.'**
+  /// **'Your pendant lost its connection to this phone. 小蜗 reconnects on its own when the pendant is on and nearby. Everything recorded before this is safe.'**
   String get capturePendantDisconnectedDetail;
 
   /// Listening pill, after the status, when the pendant dropped and is not reconnecting yet: the one-line reassurance. The details sheet has the full explanation.
   ///
   /// In en, this message translates to:
-  /// **'Omi reconnects on its own'**
+  /// **'小蜗 reconnects on its own'**
   String get capturePendantDisconnectedShort;
 
   /// What pinning a person means, under the Pin switch.
@@ -26787,10 +26787,10 @@ abstract class AppLocalizations {
   /// **'Keep {name}, and expect them in your conversations'**
   String pinPersonSubtitle(String name);
 
-  /// Footer under the Pin switch: pinning makes Omi ask about near matches rather than label them.
+  /// Footer under the Pin switch: pinning makes 小蜗 ask about near matches rather than label them.
   ///
   /// In en, this message translates to:
-  /// **'Omi asks before matching close voices.'**
+  /// **'小蜗 asks before matching close voices.'**
   String get pinPersonHonestLine;
 
   /// Hint at the bottom of the 'Is this <name>?' card.
@@ -26892,7 +26892,7 @@ abstract class AppLocalizations {
   /// No description provided for @referralCampaignTerms.
   ///
   /// In en, this message translates to:
-  /// **'Friends get 10% off Omi hardware. Your first 2 friends who purchase unlock 2 months of Pro. The next 3 unlock 3 more. Up to 5 friends and 5 months total.'**
+  /// **'Friends get 10% off 小蜗 hardware. Your first 2 friends who purchase unlock 2 months of Pro. The next 3 unlock 3 more. Up to 5 friends and 5 months total.'**
   String get referralCampaignTerms;
 
   /// No description provided for @referralMilestone.
@@ -26922,13 +26922,13 @@ abstract class AppLocalizations {
   /// No description provided for @referralCampaignTitle.
   ///
   /// In en, this message translates to:
-  /// **'Refer Omi. Get free Pro.'**
+  /// **'Refer 小蜗. Get free Pro.'**
   String get referralCampaignTitle;
 
   /// Referral page subtitle under the title
   ///
   /// In en, this message translates to:
-  /// **'10% off Omi for them. Up to 5 months of Pro for you.'**
+  /// **'10% off 小蜗 for them. Up to 5 months of Pro for you.'**
   String get referralCampaignSubtitle;
 
   /// Primary button that opens the share sheet with the referral link
@@ -26952,7 +26952,7 @@ abstract class AppLocalizations {
   /// First referral reward row condition
   ///
   /// In en, this message translates to:
-  /// **'When 2 friends buy Omi'**
+  /// **'When 2 friends buy 小蜗'**
   String get referralRewardFirstDetail;
 
   /// Second referral reward row title, months of Pro
@@ -27084,7 +27084,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncTooOldExplanation.
   ///
   /// In en, this message translates to:
-  /// **'This recording is older than Omi\'s sync window, so Omi can\'t transcribe it. Download the audio to keep it, then delete it here.'**
+  /// **'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.'**
   String get syncTooOldExplanation;
 
   /// Home row title for a free plan past half of this month's cloud transcription minutes: whole minutes used, of the month's whole free minutes. The noun agrees with limit.
@@ -27108,7 +27108,7 @@ abstract class AppLocalizations {
   /// Body of the free-plan cap sheet
   ///
   /// In en, this message translates to:
-  /// **'Omi is still recording. Choose how to keep transcribing.'**
+  /// **'小蜗 is still recording. Choose how to keep transcribing.'**
   String get freeCapBody;
 
   /// Product name of the paid plan; keep the brand name
@@ -27165,10 +27165,10 @@ abstract class AppLocalizations {
   /// **'Transcribe with'**
   String get transcribeWith;
 
-  /// Transcription source: Omi's cloud service; keep 'Omi'
+  /// Transcription source: 小蜗's cloud service; keep '小蜗'
   ///
   /// In en, this message translates to:
-  /// **'Omi cloud'**
+  /// **'小蜗 cloud'**
   String get omiCloud;
 
   /// Transcription source: on this phone
@@ -27195,7 +27195,7 @@ abstract class AppLocalizations {
   /// **'{minutes} cloud minutes available'**
   String cloudMinutesAvailable(int minutes);
 
-  /// Button: switch transcription back to Omi's cloud
+  /// Button: switch transcription back to 小蜗's cloud
   ///
   /// In en, this message translates to:
   /// **'Switch Back'**
@@ -27279,7 +27279,7 @@ abstract class AppLocalizations {
   /// **'Uploads waiting on the server'**
   String get deviceUploadsWaitingOnServer;
 
-  /// Subtitle under 'Uploads waiting on the server' in Device Settings: reassures that the recorded audio is still stored on the Omi device or the phone, so nothing is lost while the server catches up.
+  /// Subtitle under 'Uploads waiting on the server' in Device Settings: reassures that the recorded audio is still stored on the 小蜗 device or the phone, so nothing is lost while the server catches up.
   ///
   /// In en, this message translates to:
   /// **'Your audio is safe on your device or phone'**
@@ -27402,13 +27402,13 @@ abstract class AppLocalizations {
   /// Toast when the user taps Offline Sync while their wearable device is disconnected.
   ///
   /// In en, this message translates to:
-  /// **'Connect your Omi to sync.'**
+  /// **'Connect your 小蜗 to sync.'**
   String get connectDeviceForOfflineSync;
 
   /// Confirmation dialog message before 'Use a Different Account' during onboarding signs the user out and clears local settings.
   ///
   /// In en, this message translates to:
-  /// **'You\'ll be signed out, and this phone\'s Omi settings will be reset.'**
+  /// **'You\'ll be signed out, and this phone\'s 小蜗 settings will be reset.'**
   String get useDifferentAccountMessage;
 
   /// Error toast when Ray-Ban Meta glasses setup completed but a rescan did not find the glasses. Shown with a Try Again button.
@@ -27441,10 +27441,10 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load your settings.'**
   String get couldNotLoadNotificationSettings;
 
-  /// Toast when the user tries to clear the chat or switch chat persona while Omi is still answering.
+  /// Toast when the user tries to clear the chat or switch chat persona while 小蜗 is still answering.
   ///
   /// In en, this message translates to:
-  /// **'Wait for Omi to finish.'**
+  /// **'Wait for 小蜗 to finish.'**
   String get waitForOmiToFinish;
 
   /// Toast when a chat voice note was shorter than half a second and was not sent.
@@ -27549,7 +27549,7 @@ abstract class AppLocalizations {
   /// **'Still working on it.'**
   String get stillWorkingOnIt;
 
-  /// Status under the device name after successful Omi pairing. Refers to connection readiness, not to battery level.
+  /// Status under the device name after successful 小蜗 pairing. Refers to connection readiness, not to battery level.
   ///
   /// In en, this message translates to:
   /// **'Ready to use'**
@@ -27561,13 +27561,13 @@ abstract class AppLocalizations {
   /// **'Your device\'s firmware is too old for this update. Contact support for help updating your device.'**
   String get firmwareUpdateFirmwareTooOld;
 
-  /// Firmware update unavailable because the installed Omi app does not meet the release app version or build requirement.
+  /// Firmware update unavailable because the installed 小蜗 app does not meet the release app version or build requirement.
   ///
   /// In en, this message translates to:
-  /// **'This firmware update needs a newer Omi app. Update the app from your app store, then check again.'**
+  /// **'This firmware update needs a newer 小蜗 app. Update the app from your app store, then check again.'**
   String get firmwareUpdateAppRequired;
 
-  /// Home row title for a paying monthly subscriber whose Omi has recorded nothing for 5 days
+  /// Home row title for a paying monthly subscriber whose 小蜗 has recorded nothing for 5 days
   ///
   /// In en, this message translates to:
   /// **'No recordings in 5 days'**
@@ -27576,10 +27576,10 @@ abstract class AppLocalizations {
   /// Home row line under quietPayerTitle
   ///
   /// In en, this message translates to:
-  /// **'Check your Omi.'**
+  /// **'Check your 小蜗.'**
   String get quietPayerMessage;
 
-  /// Button on the quiet Home row; opens the Omi device page
+  /// Button on the quiet Home row; opens the 小蜗 device page
   ///
   /// In en, this message translates to:
   /// **'Check'**
@@ -27606,7 +27606,7 @@ abstract class AppLocalizations {
   /// Google Play Billing (Android): playPurchaseOtherAccount
   ///
   /// In en, this message translates to:
-  /// **'This Google Play purchase belongs to another Omi account.'**
+  /// **'This Google Play purchase belongs to another 小蜗 account.'**
   String get playPurchaseOtherAccount;
 
   /// Google Play Billing (Android): playPurchaseNotConfirmed
@@ -27717,10 +27717,10 @@ abstract class AppLocalizations {
   /// **'Delete Everywhere?'**
   String get deleteFromServerTitle;
 
-  /// Confirmation body: deleting an uploaded, untranscribed recording also permanently erases it from Omi's servers
+  /// Confirmation body: deleting an uploaded, untranscribed recording also permanently erases it from 小蜗's servers
   ///
   /// In en, this message translates to:
-  /// **'This recording is uploaded but not transcribed yet. Deleting it also permanently erases the copy on Omi\'s servers, so it will never be transcribed. This can\'t be undone.'**
+  /// **'This recording is uploaded but not transcribed yet. Deleting it also permanently erases the copy on 小蜗\'s servers, so it will never be transcribed. This can\'t be undone.'**
   String get deleteFromServerMessage;
 
   /// Shown after deleting a recording the server had already transcribed; the conversation must be deleted separately
@@ -27741,10 +27741,10 @@ abstract class AppLocalizations {
   /// **'Deleting here removes the phone copy. Conversations for recordings that have already been transcribed will stay.'**
   String get deleteRecordingKeepsConversation;
 
-  /// Short caption under the Battery value (shown as a dash) in Omi device settings when the pendant's near-empty battery reading looks stuck after charging. Tells the user that restarting the Omi pendant refreshes the reading. Omi is the product name; keep it untranslated.
+  /// Short caption under the Battery value (shown as a dash) in 小蜗 device settings when the pendant's near-empty battery reading looks stuck after charging. Tells the user that restarting the 小蜗 pendant refreshes the reading. 小蜗 is the product name; keep it untranslated.
   ///
   /// In en, this message translates to:
-  /// **'Restart Omi to refresh'**
+  /// **'Restart 小蜗 to refresh'**
   String get batteryRestartToRefresh;
 
   /// On the Way row title: uploaded recordings are waiting for the monthly transcription minutes to renew on the given short date (for example 'Dec 1'). Says when, never what the user cannot do.
@@ -27783,7 +27783,7 @@ abstract class AppLocalizations {
   /// **'Try the new design before it\'s released.'**
   String get experimentalDesignDescription;
 
-  /// Short label of the button that ends the conversation in progress, in a bar beside Pause and Ask Omi; keep it to one short word
+  /// Short label of the button that ends the conversation in progress, in a bar beside Pause and Ask 小蜗; keep it to one short word
   ///
   /// In en, this message translates to:
   /// **'End'**
@@ -27807,7 +27807,7 @@ abstract class AppLocalizations {
   /// **'Free up space'**
   String get storageFreeUpSpace;
 
-  /// Manage Storage sheet: row title for audio that has not been uploaded to Omi's servers yet (on the phone or still on the Omi wearable).
+  /// Manage Storage sheet: row title for audio that has not been uploaded to 小蜗's servers yet (on the phone or still on the 小蜗 wearable).
   ///
   /// In en, this message translates to:
   /// **'Not uploaded yet'**
@@ -27861,7 +27861,7 @@ abstract class AppLocalizations {
   /// **'Removes every recording kept on this phone. Your conversations stay.'**
   String get storageDeleteAllUploadedMessage;
 
-  /// Progress sheet while Manage Storage stops uploads and the Omi transfer before deleting.
+  /// Progress sheet while Manage Storage stops uploads and the 小蜗 transfer before deleting.
   ///
   /// In en, this message translates to:
   /// **'Stopping sync…'**
@@ -27873,7 +27873,7 @@ abstract class AppLocalizations {
   /// **'Deleting… {progress}'**
   String storageClearDeleting(String progress);
 
-  /// Progress sheet after deleting, while the app re-reads phone and Omi storage to confirm.
+  /// Progress sheet after deleting, while the app re-reads phone and 小蜗 storage to confirm.
   ///
   /// In en, this message translates to:
   /// **'Checking what\'s left…'**
@@ -27891,10 +27891,10 @@ abstract class AppLocalizations {
   /// **'Deleted {deleted}. {remaining} couldn\'t be deleted.'**
   String storageClearPartial(String deleted, String remaining);
 
-  /// Error toast when audio on the Omi wearable could not be deleted because it was not connected or did not confirm. {duration} is like '11h'.
+  /// Error toast when audio on the 小蜗 wearable could not be deleted because it was not connected or did not confirm. {duration} is like '11h'.
   ///
   /// In en, this message translates to:
-  /// **'{duration} is still on your Omi. Connect it and try again.'**
+  /// **'{duration} is still on your 小蜗. Connect it and try again.'**
   String storageClearOmiUnreachable(String duration);
 
   /// Error toast when nothing could be deleted.
@@ -27924,7 +27924,7 @@ abstract class AppLocalizations {
   /// Privacy promise on the consent step: the app's code is public.
   ///
   /// In en, this message translates to:
-  /// **'Omi is open source, so anyone can check what it does.'**
+  /// **'小蜗 is open source, so anyone can check what it does.'**
   String get consentPromiseOpenSource;
 
   /// Privacy promise on the consent step: the user can delete conversations or all their data from the app.
@@ -27951,10 +27951,10 @@ abstract class AppLocalizations {
   /// **'Get your follow-ups the moment they\'re ready'**
   String get permissionPrimingNotificationsTitle;
 
-  /// Body of the first-run notifications permission screen: what notifications Omi sends.
+  /// Body of the first-run notifications permission screen: what notifications 小蜗 sends.
   ///
   /// In en, this message translates to:
-  /// **'Omi sends conversation summaries, task reminders, and replies from your apps. You can change this anytime in Settings.'**
+  /// **'小蜗 sends conversation summaries, task reminders, and replies from your apps. You can change this anytime in Settings.'**
   String get permissionPrimingNotificationsBody;
 
   /// Button on the first-run notifications screen that opens the system permission prompt.
@@ -27975,10 +27975,10 @@ abstract class AppLocalizations {
   /// **'Remember where things happened'**
   String get permissionPrimingLocationTitle;
 
-  /// Body of the first-run location permission screen: why Omi uses location.
+  /// Body of the first-run location permission screen: why 小蜗 uses location.
   ///
   /// In en, this message translates to:
-  /// **'Omi notes where each conversation happened, so you can find it later by place. You can change this anytime in Settings.'**
+  /// **'小蜗 notes where each conversation happened, so you can find it later by place. You can change this anytime in Settings.'**
   String get permissionPrimingLocationBody;
 
   /// Button on the first-run location screen that opens the system permission prompt.
@@ -27996,7 +27996,7 @@ abstract class AppLocalizations {
   /// Title of the first-run Android screen that asks to allow background activity.
   ///
   /// In en, this message translates to:
-  /// **'Keep Omi working in the background'**
+  /// **'Keep 小蜗 working in the background'**
   String get permissionPrimingBackgroundTitle;
 
   /// Button on the pairing screens that opens the connection guide.
@@ -28005,25 +28005,25 @@ abstract class AppLocalizations {
   /// **'Having trouble?'**
   String get pairingHavingTrouble;
 
-  /// Title of the pairing screen while the phone looks for the Omi device.
+  /// Title of the pairing screen while the phone looks for the 小蜗 device.
   ///
   /// In en, this message translates to:
-  /// **'Hold Omi close to your phone'**
+  /// **'Hold 小蜗 close to your phone'**
   String get pairingHoldCloseTitle;
 
   /// Status on the pairing screen while the system accessory picker is opening.
   ///
   /// In en, this message translates to:
-  /// **'Looking for your Omi…'**
+  /// **'Looking for your 小蜗…'**
   String get pairingLookingForOmi;
 
-  /// Status on the pairing screen after the user picked their Omi, while it connects.
+  /// Status on the pairing screen after the user picked their 小蜗, while it connects.
   ///
   /// In en, this message translates to:
   /// **'Connecting…'**
   String get pairingConnecting;
 
-  /// Status on the pairing screen once the Omi is connected.
+  /// Status on the pairing screen once the 小蜗 is connected.
   ///
   /// In en, this message translates to:
   /// **'Connected'**
@@ -28035,16 +28035,16 @@ abstract class AppLocalizations {
   /// **'The pairing window was closed.'**
   String get pairingPickerClosed;
 
-  /// Title on the pairing screen once the Omi device is connected.
+  /// Title on the pairing screen once the 小蜗 device is connected.
   ///
   /// In en, this message translates to:
-  /// **'Your Omi is ready'**
+  /// **'Your 小蜗 is ready'**
   String get pairingReadyTitle;
 
-  /// Status pill on the first-run recording step when audio comes from the Omi wearable.
+  /// Status pill on the first-run recording step when audio comes from the 小蜗 wearable.
   ///
   /// In en, this message translates to:
-  /// **'Listening through your Omi'**
+  /// **'Listening through your 小蜗'**
   String get firstMemoryListeningDevice;
 
   /// Status pill on the first-run recording step when audio comes from the phone microphone.
@@ -28056,7 +28056,7 @@ abstract class AppLocalizations {
   /// Message on the first-run recording step when microphone access is not allowed yet.
   ///
   /// In en, this message translates to:
-  /// **'Omi needs your microphone to hear you.'**
+  /// **'小蜗 needs your microphone to hear you.'**
   String get firstMemoryMicrophoneNeeded;
 
   /// Button on the first-run recording step that asks for microphone access.
@@ -28068,25 +28068,25 @@ abstract class AppLocalizations {
   /// Message on the first-run recording step when recording could not start.
   ///
   /// In en, this message translates to:
-  /// **'Omi couldn\'t start listening. You can skip this for now.'**
+  /// **'小蜗 couldn\'t start listening. You can skip this for now.'**
   String get firstMemoryCouldNotStart;
 
-  /// Title of the first-run step where the user talks freely to Omi for the first time.
+  /// Title of the first-run step where the user talks freely to 小蜗 for the first time.
   ///
   /// In en, this message translates to:
-  /// **'Tell Omi about your week'**
+  /// **'Tell 小蜗 about your week'**
   String get firstMemoryFreeTalkTitle;
 
-  /// Instruction on the first-run talking step when audio comes from the Omi wearable.
+  /// Instruction on the first-run talking step when audio comes from the 小蜗 wearable.
   ///
   /// In en, this message translates to:
-  /// **'Just talk. Your Omi is already listening, no buttons needed.'**
+  /// **'Just talk. Your 小蜗 is already listening, no buttons needed.'**
   String get firstMemoryFreeTalkDevice;
 
   /// Instruction on the first-run talking step when audio comes from the phone microphone (no wearable).
   ///
   /// In en, this message translates to:
-  /// **'Just talk. For now Omi listens through your phone.'**
+  /// **'Just talk. For now 小蜗 listens through your phone.'**
   String get firstMemoryFreeTalkPhone;
 
   /// Small grey example topics under the instruction on the first-run talking step.
@@ -28137,22 +28137,22 @@ abstract class AppLocalizations {
   /// **'Setup didn\'t finish. Keep your device close to your phone and try again.'**
   String get pairingSetupFailed;
 
-  /// Small button on a step of the device tutorial (ask Omi a question) that moves on without completing the step, e.g. when no reply comes.
+  /// Small button on a step of the device tutorial (ask 小蜗 a question) that moves on without completing the step, e.g. when no reply comes.
   ///
   /// In en, this message translates to:
   /// **'Skip this step'**
   String get deviceOnboardingSkipStep;
 
-  /// Toast after the reader finishes the Teach Omi your voice page (opened from Home or Settings): what they said is being turned into a conversation that will appear on the Home screen.
+  /// Toast after the reader finishes the Teach 小蜗 your voice page (opened from Home or Settings): what they said is being turned into a conversation that will appear on the Home screen.
   ///
   /// In en, this message translates to:
   /// **'Your notes are on their way to Home'**
   String get voiceProfileNotesOnTheWay;
 
-  /// Notice on the Teach Omi your voice page (opened from Home or Settings) when the user already has a recording running, for example a meeting. The page does not start so that recording is not interrupted.
+  /// Notice on the Teach 小蜗 your voice page (opened from Home or Settings) when the user already has a recording running, for example a meeting. The page does not start so that recording is not interrupted.
   ///
   /// In en, this message translates to:
-  /// **'Omi is recording a conversation right now. Finish it first, then come back to teach Omi your voice.'**
+  /// **'小蜗 is recording a conversation right now. Finish it first, then come back to teach 小蜗 your voice.'**
   String get voiceProfileRecordingInProgress;
 
   /// Screen-reader name and tooltip of the audio player's button that jumps back in the recording. {seconds} is a number such as 15.
@@ -28191,10 +28191,10 @@ abstract class AppLocalizations {
   /// **'Change speed to {speed}'**
   String playbackSpeedChange(String speed);
 
-  /// Device page stat tile caption under 'Catching up' and a duration: the audio is moving from the Omi pendant to this phone right now.
+  /// Device page stat tile caption under 'Catching up' and a duration: the audio is moving from the 小蜗 pendant to this phone right now.
   ///
   /// In en, this message translates to:
-  /// **'from your Omi'**
+  /// **'from your 小蜗'**
   String get deviceCatchUpFromOmi;
 
   /// Device page stat tile label when uploads keep failing because of a server or account error. Shown above a duration of audio that has not uploaded.
@@ -28215,10 +28215,10 @@ abstract class AppLocalizations {
   /// **'{duration} uploading'**
   String deviceUploadingQueue(String duration);
 
-  /// On the Way page header while audio is transferring from the Omi pendant to the phone.
+  /// On the Way page header while audio is transferring from the 小蜗 pendant to the phone.
   ///
   /// In en, this message translates to:
-  /// **'Moving audio from your Omi to this phone. Conversations fill in as it lands.'**
+  /// **'Moving audio from your 小蜗 to this phone. Conversations fill in as it lands.'**
   String get onTheWayMovingFromOmi;
 
   /// Title shown on On the Way, Offline Sync and Activity when uploads keep failing because of a server or account error (not the user's fault).
@@ -28230,7 +28230,7 @@ abstract class AppLocalizations {
   /// Subtitle under 'Uploads aren't going through': how many recordings are kept on the phone while uploads fail, and that the app retries automatically.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 recording is safe on this phone. Omi keeps trying on its own.} other{{count} recordings are safe on this phone. Omi keeps trying on its own.}}'**
+  /// **'{count, plural, =1{1 recording is safe on this phone. 小蜗 keeps trying on its own.} other{{count} recordings are safe on this phone. 小蜗 keeps trying on its own.}}'**
   String uploadsSafeOnPhone(int count);
 
   /// Sync details sheet row label for phone audio that could not upload because uploads keep failing. Followed by a duration.
@@ -28269,10 +28269,10 @@ abstract class AppLocalizations {
   /// **'No new recordings to sync'**
   String get syncCardNoNewRecordings;
 
-  /// Device page stat tile second caption, after 'Not uploading · {duration} · safe on this phone': audio is also moving from the Omi pendant to the phone right now.
+  /// Device page stat tile second caption, after 'Not uploading · {duration} · safe on this phone': audio is also moving from the 小蜗 pendant to the phone right now.
   ///
   /// In en, this message translates to:
-  /// **'catching up from your Omi'**
+  /// **'catching up from your 小蜗'**
   String get deviceAlsoCatchingUp;
 
   /// 'Keep audio on phone' row value and current-setting label for an older install that removes synced audio after a number of days. {days} is a whole number like 30.
@@ -28302,7 +28302,7 @@ abstract class AppLocalizations {
   /// Confirmation dialog message before switching to 'Last 7 days': older audio leaves the phone; conversations and cloud copies are kept.
   ///
   /// In en, this message translates to:
-  /// **'Audio older than 7 days will be removed from this phone. Your conversations stay, and any audio Omi keeps in the cloud stays there.'**
+  /// **'Audio older than 7 days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.'**
   String get localAudioKeepRecentConfirmMessage;
 
   /// Destructive confirm button in the 'Keep only the last 7 days?' dialog.
@@ -28347,7 +28347,7 @@ abstract class AppLocalizations {
   /// **'On this phone'**
   String get activityOnThisPhone;
 
-  /// Line under the 'On this phone' header in Activity: how many recordings exist only on this phone (the audio has not reached Omi's servers yet). {count} is how many.
+  /// Line under the 'On this phone' header in Activity: how many recordings exist only on this phone (the audio has not reached 小蜗's servers yet). {count} is how many.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 recording, kept only on this phone} other{{count} recordings, kept only on this phone}}'**
@@ -28377,19 +28377,19 @@ abstract class AppLocalizations {
   /// **'A recording couldn\'t be sent'**
   String get homeRecordingCouldNotSend;
 
-  /// Optional link on the cancel subscription feedback step (reasons: not using enough, audio quality). Opens the Omi device page.
+  /// Optional link on the cancel subscription feedback step (reasons: not using enough, audio quality). Opens the 小蜗 device page.
   ///
   /// In en, this message translates to:
-  /// **'Check My Omi'**
+  /// **'Check My 小蜗'**
   String get cancelCheckMyOmi;
 
-  /// Small label beside the progress bar on the onboarding voice step while Omi is still learning the speaker's voice. Encourages them to keep speaking.
+  /// Small label beside the progress bar on the onboarding voice step while 小蜗 is still learning the speaker's voice. Encourages them to keep speaking.
   ///
   /// In en, this message translates to:
   /// **'Keep talking…'**
   String get firstMemoryKeepTalking;
 
-  /// Label with a check mark beside the full progress bar on the onboarding voice step: Omi has heard enough to learn the speaker's voice. The step then moves on by itself.
+  /// Label with a check mark beside the full progress bar on the onboarding voice step: 小蜗 has heard enough to learn the speaker's voice. The step then moves on by itself.
   ///
   /// In en, this message translates to:
   /// **'Got your voice'**
@@ -28407,31 +28407,31 @@ abstract class AppLocalizations {
   /// **'Save {percent}%'**
   String paywallTrialSavePercent(int percent);
 
-  /// Shown for a moment in the device tour after the user double-taps their Omi with 'End conversation' chosen: the current conversation was saved and a new one began. Must fit one line.
+  /// Shown for a moment in the device tour after the user double-taps their 小蜗 with 'End conversation' chosen: the current conversation was saved and a new one began. Must fit one line.
   ///
   /// In en, this message translates to:
   /// **'Saved. New conversation started.'**
   String get deviceOnboardingEndConversationSaved;
 
-  /// Option on the device tour's double-tap screen and its summary: double-tapping the Omi mutes or unmutes the microphone.
+  /// Option on the device tour's double-tap screen and its summary: double-tapping the 小蜗 mutes or unmutes the microphone.
   ///
   /// In en, this message translates to:
   /// **'Mute / unmute'**
   String get deviceOnboardingDoubleTapMute;
 
-  /// Step 1 of 3 on the 'Turn on Omi' onboarding screen, before pairing: how to switch the Omi pendant on.
+  /// Step 1 of 3 on the 'Turn on 小蜗' onboarding screen, before pairing: how to switch the 小蜗 pendant on.
   ///
   /// In en, this message translates to:
-  /// **'Press the button until Omi vibrates.'**
+  /// **'Press the button until 小蜗 vibrates.'**
   String get pairingWakeStepPress;
 
-  /// Step 2 of 3 on the 'Turn on Omi' screen: the pendant's light turns red when it is on but not yet connected to a phone. Reassures users that red is expected, not an error.
+  /// Step 2 of 3 on the 'Turn on 小蜗' screen: the pendant's light turns red when it is on but not yet connected to a phone. Reassures users that red is expected, not an error.
   ///
   /// In en, this message translates to:
   /// **'Look for a red light, steady or blinking. Red means it\'s on and ready to pair. Already red? You\'re set.'**
   String get pairingWakeStepLight;
 
-  /// Step 3 of 3 on the 'Turn on Omi' screen. 'Continue' is the button below.
+  /// Step 3 of 3 on the 'Turn on 小蜗' screen. 'Continue' is the button below.
   ///
   /// In en, this message translates to:
   /// **'Keep it next to your phone, then tap Continue.'**
@@ -28443,7 +28443,7 @@ abstract class AppLocalizations {
   /// **'Choose a different device'**
   String get pairingChooseDifferentDevice;
 
-  /// Status line on the pairing screen when connecting to the picked Omi takes longer than about 20 seconds.
+  /// Status line on the pairing screen when connecting to the picked 小蜗 takes longer than about 20 seconds.
   ///
   /// In en, this message translates to:
   /// **'Still connecting… Check that its light is red and it\'s right next to your phone.'**
@@ -28455,7 +28455,7 @@ abstract class AppLocalizations {
   /// **'Stopping this device…'**
   String get pairingSwitchingDevice;
 
-  /// Title of the troubleshooting sheet opened from 'Having trouble?' while pairing an Omi pendant.
+  /// Title of the troubleshooting sheet opened from 'Having trouble?' while pairing an 小蜗 pendant.
   ///
   /// In en, this message translates to:
   /// **'Pairing help'**
@@ -28500,7 +28500,7 @@ abstract class AppLocalizations {
   /// Pairing help: how to switch the pendant on.
   ///
   /// In en, this message translates to:
-  /// **'Turn on: press the button until Omi vibrates.'**
+  /// **'Turn on: press the button until 小蜗 vibrates.'**
   String get pairingHelpTurnOn;
 
   /// Pairing help: how to switch the pendant off.
@@ -28524,16 +28524,16 @@ abstract class AppLocalizations {
   /// Pairing help tip.
   ///
   /// In en, this message translates to:
-  /// **'Keep Omi right next to your phone, with Bluetooth on.'**
+  /// **'Keep 小蜗 right next to your phone, with Bluetooth on.'**
   String get pairingHelpKeepClose;
 
   /// Pairing help tip.
   ///
   /// In en, this message translates to:
-  /// **'Turn Omi off and on again, then try again.'**
+  /// **'Turn 小蜗 off and on again, then try again.'**
   String get pairingHelpRestart;
 
-  /// Link at the bottom of the Omi pairing help sheet that opens the list of every supported wearable (other brands).
+  /// Link at the bottom of the 小蜗 pairing help sheet that opens the list of every supported wearable (other brands).
   ///
   /// In en, this message translates to:
   /// **'Using another device? See all supported devices'**
@@ -28545,7 +28545,7 @@ abstract class AppLocalizations {
   /// **'Chat Apps'**
   String get connectAgentChatApps;
 
-  /// Title of the sheet that walks the user through adding Omi to Claude (the AI assistant).
+  /// Title of the sheet that walks the user through adding 小蜗 to Claude (the AI assistant).
   ///
   /// In en, this message translates to:
   /// **'Connect Claude'**
@@ -28554,13 +28554,13 @@ abstract class AppLocalizations {
   /// Subtitle under 'Connect Claude' in the setup sheet.
   ///
   /// In en, this message translates to:
-  /// **'Takes about a minute. You add Omi once in Claude, and it works on your phone and computer.'**
+  /// **'Takes about a minute. You add 小蜗 once in Claude, and it works on your phone and computer.'**
   String get connectClaudeSubtitle;
 
-  /// Claude setup sheet, step 1 title: the app copies Omi's MCP server URL to the clipboard.
+  /// Claude setup sheet, step 1 title: the app copies 小蜗's MCP server URL to the clipboard.
   ///
   /// In en, this message translates to:
-  /// **'We copy Omi\'s server link'**
+  /// **'We copy 小蜗\'s server link'**
   String get connectClaudeStepCopy;
 
   /// Claude setup sheet, step 1 body.
@@ -28578,13 +28578,13 @@ abstract class AppLocalizations {
   /// Claude setup sheet, step 2 body. 'Add custom connector' is the name of Claude's own form.
   ///
   /// In en, this message translates to:
-  /// **'Claude opens to Add custom connector. Name it Omi and paste the link.'**
+  /// **'Claude opens to Add custom connector. Name it 小蜗 and paste the link.'**
   String get connectClaudeStepAddBody;
 
   /// Claude setup sheet, step 3 title. 'Add' and 'Connect' are Claude's button labels.
   ///
   /// In en, this message translates to:
-  /// **'Tap Add, then Connect, and sign in to Omi'**
+  /// **'Tap Add, then Connect, and sign in to 小蜗'**
   String get connectClaudeStepApprove;
 
   /// Claude setup sheet, step 3 body.
@@ -28614,16 +28614,16 @@ abstract class AppLocalizations {
   /// Body of the confirmation before disconnecting Claude.
   ///
   /// In en, this message translates to:
-  /// **'Claude will no longer be able to read your Omi memories, conversations, or tasks.'**
+  /// **'Claude will no longer be able to read your 小蜗 memories, conversations, or tasks.'**
   String get disconnectClaudeMessage;
 
-  /// Title of a one-time full-screen page shown on Home after the first day, inviting the user to connect Omi to ChatGPT, Claude or another AI agent.
+  /// Title of a one-time full-screen page shown on Home after the first day, inviting the user to connect 小蜗 to ChatGPT, Claude or another AI agent.
   ///
   /// In en, this message translates to:
-  /// **'Bring Omi into the AI you already use'**
+  /// **'Bring 小蜗 into the AI you already use'**
   String get connectAiPromptTitle;
 
-  /// Subtitle under 'Bring Omi into the AI you already use'.
+  /// Subtitle under 'Bring 小蜗 into the AI you already use'.
   ///
   /// In en, this message translates to:
   /// **'Connect once, then ask about your conversations, memories, and tasks.'**
@@ -28680,7 +28680,7 @@ abstract class AppLocalizations {
   /// Body of the daily recap notification sheet: explains what the daily recap is and why to turn on notifications. The recap time is user-configurable, so no time of day is named. Use the same informal second person as the app's other strings.
   ///
   /// In en, this message translates to:
-  /// **'Omi recaps your day: the highlights, decisions, and tasks. Turn on notifications to get each recap the moment it\'s ready.'**
+  /// **'小蜗 recaps your day: the highlights, decisions, and tasks. Turn on notifications to get each recap the moment it\'s ready.'**
   String get recapNotifyBody;
 
   /// Primary button on the daily recap sheet; shows the system notification permission prompt.
@@ -28689,7 +28689,7 @@ abstract class AppLocalizations {
   /// **'Turn On Notifications'**
   String get recapNotifyAllow;
 
-  /// Live conversation page: one sentence under 'Turn on live text' when iOS Speech Recognition is turned off for Omi.
+  /// Live conversation page: one sentence under 'Turn on live text' when iOS Speech Recognition is turned off for 小蜗.
   ///
   /// In en, this message translates to:
   /// **'See your words appear as you talk.'**
@@ -28701,16 +28701,16 @@ abstract class AppLocalizations {
   /// **'If you start today, first charge around {date}'**
   String paywallTrialFirstChargeOn(String date);
 
-  /// Manage Storage sheet, under 'Not uploaded yet': destructive row that deletes only the not-yet-uploaded audio stored on this phone (not the audio still on the Omi pendant).
+  /// Manage Storage sheet, under 'Not uploaded yet': destructive row that deletes only the not-yet-uploaded audio stored on this phone (not the audio still on the 小蜗 pendant).
   ///
   /// In en, this message translates to:
   /// **'Delete from this phone'**
   String get storageDeleteFromPhone;
 
-  /// Manage Storage sheet, under 'Not uploaded yet': destructive row that deletes only the not-yet-uploaded audio still stored on the user's Omi pendant (wearable device), not the audio on the phone.
+  /// Manage Storage sheet, under 'Not uploaded yet': destructive row that deletes only the not-yet-uploaded audio still stored on the user's 小蜗 pendant (wearable device), not the audio on the phone.
   ///
   /// In en, this message translates to:
-  /// **'Delete from your Omi'**
+  /// **'Delete from your 小蜗'**
   String get storageDeleteFromOmi;
 
   /// Confirm dialog title before deleting not-yet-uploaded audio stored on this phone. {duration} is an amount of audio like '24h' or '53m'.
@@ -28719,10 +28719,10 @@ abstract class AppLocalizations {
   /// **'Delete {duration} from this phone?'**
   String storageDeletePhoneTitle(String duration);
 
-  /// Confirm dialog title before deleting not-yet-uploaded audio still on the user's Omi pendant (wearable device). {duration} is an amount of audio like '24h' or '53m'.
+  /// Confirm dialog title before deleting not-yet-uploaded audio still on the user's 小蜗 pendant (wearable device). {duration} is an amount of audio like '24h' or '53m'.
   ///
   /// In en, this message translates to:
-  /// **'Delete {duration} from your Omi?'**
+  /// **'Delete {duration} from your 小蜗?'**
   String storageDeleteOmiTitle(String duration);
 
   /// Connect page: heading over the list of devices already set up for this app
@@ -28776,13 +28776,13 @@ abstract class AppLocalizations {
   /// Menu action (Title Case verb): remove this device from the app's accessories
   ///
   /// In en, this message translates to:
-  /// **'Remove From Omi'**
+  /// **'Remove From 小蜗'**
   String get pairingRemoveDevice;
 
   /// Error toast when removing a device fails
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t remove this device. Try again, or remove it in Settings > Omi > Accessories.'**
+  /// **'Couldn\'t remove this device. Try again, or remove it in Settings > 小蜗 > Accessories.'**
   String get pairingRemoveDeviceFailed;
 
   /// Button: open Apple's accessory picker for a device not set up yet
@@ -28797,82 +28797,82 @@ abstract class AppLocalizations {
   /// **'Not listed? Turn it on, hold it close to your phone, then pair it as a new device.'**
   String get pairingNewDeviceHint;
 
-  /// People page, top card 'Teach Omi to recognize voices': title shown while one of the three setup steps is still missing
+  /// People page, top card 'Teach 小蜗 to recognize voices': title shown while one of the three setup steps is still missing
   ///
   /// In en, this message translates to:
-  /// **'Teach Omi to recognize voices'**
+  /// **'Teach 小蜗 to recognize voices'**
   String get voiceSetupTitle;
 
-  /// People page, top card 'Teach Omi to recognize voices': subtitle under the title, e.g. '2/3 done' = two of the three setup steps are done. Written as a bare count pair so no translation inflects a noun around a number; keep the digits form '{done}/{total}' exactly, done first.
+  /// People page, top card 'Teach 小蜗 to recognize voices': subtitle under the title, e.g. '2/3 done' = two of the three setup steps are done. Written as a bare count pair so no translation inflects a noun around a number; keep the digits form '{done}/{total}' exactly, done first.
   ///
   /// In en, this message translates to:
   /// **'{done}/{total} done'**
   String voiceSetupProgress(int done, int total);
 
-  /// People page, top card 'Teach Omi to recognize voices': title once every setup step is done
+  /// People page, top card 'Teach 小蜗 to recognize voices': title once every setup step is done
   ///
   /// In en, this message translates to:
   /// **'Voice recognition is on'**
   String get voiceSetupReadyTitle;
 
-  /// People page, top card once voice setup is done: count = people whose voice Omi knows, total = all people, e.g. 'Voices Omi recognizes: 1/3'. Written as a bare count pair so no translation inflects a noun around a number; keep the digits form '{count}/{total}' exactly, count first.
+  /// People page, top card once voice setup is done: count = people whose voice 小蜗 knows, total = all people, e.g. 'Voices 小蜗 recognizes: 1/3'. Written as a bare count pair so no translation inflects a noun around a number; keep the digits form '{count}/{total}' exactly, count first.
   ///
   /// In en, this message translates to:
-  /// **'Voices Omi recognizes: {count}/{total}'**
+  /// **'Voices 小蜗 recognizes: {count}/{total}'**
   String voiceSetupReadyCount(int count, int total);
 
-  /// People page, top card 'Teach Omi to recognize voices': setup step: Omi knows the user's own voice
+  /// People page, top card 'Teach 小蜗 to recognize voices': setup step: 小蜗 knows the user's own voice
   ///
   /// In en, this message translates to:
   /// **'Your voice'**
   String get voiceSetupOwnVoice;
 
-  /// People page, top card 'Teach Omi to recognize voices': detail under 'Your voice' when done
+  /// People page, top card 'Teach 小蜗 to recognize voices': detail under 'Your voice' when done
   ///
   /// In en, this message translates to:
-  /// **'Omi knows your voice'**
+  /// **'小蜗 knows your voice'**
   String get voiceSetupOwnVoiceDone;
 
-  /// People page, top card 'Teach Omi to recognize voices': detail under 'Your voice' when not done yet
+  /// People page, top card 'Teach 小蜗 to recognize voices': detail under 'Your voice' when not done yet
   ///
   /// In en, this message translates to:
-  /// **'So Omi never mistakes you for someone else'**
+  /// **'So 小蜗 never mistakes you for someone else'**
   String get voiceSetupOwnVoiceTodo;
 
-  /// People page, top card 'Teach Omi to recognize voices': setup step: recordings are kept in the user's private cloud storage
+  /// People page, top card 'Teach 小蜗 to recognize voices': setup step: recordings are kept in the user's private cloud storage
   ///
   /// In en, this message translates to:
   /// **'Cloud audio'**
   String get voiceSetupCloudAudio;
 
-  /// People page, top card 'Teach Omi to recognize voices': detail under 'Cloud audio' when on
+  /// People page, top card 'Teach 小蜗 to recognize voices': detail under 'Cloud audio' when on
   ///
   /// In en, this message translates to:
-  /// **'Recordings are saved, so Omi can learn from them'**
+  /// **'Recordings are saved, so 小蜗 can learn from them'**
   String get voiceSetupCloudAudioDone;
 
-  /// People page, top card 'Teach Omi to recognize voices': detail under 'Cloud audio' when off
+  /// People page, top card 'Teach 小蜗 to recognize voices': detail under 'Cloud audio' when off
   ///
   /// In en, this message translates to:
-  /// **'Omi learns each voice from saved recordings'**
+  /// **'小蜗 learns each voice from saved recordings'**
   String get voiceSetupCloudAudioTodo;
 
-  /// People page, top card 'Teach Omi to recognize voices': setup step: the setting that keeps a voice sample of people the user names
+  /// People page, top card 'Teach 小蜗 to recognize voices': setup step: the setting that keeps a voice sample of people the user names
   ///
   /// In en, this message translates to:
   /// **'Remember voices you name'**
   String get voiceSetupRemember;
 
-  /// People page, top card 'Teach Omi to recognize voices': detail under 'Remember voices you name' when on
+  /// People page, top card 'Teach 小蜗 to recognize voices': detail under 'Remember voices you name' when on
   ///
   /// In en, this message translates to:
-  /// **'Omi keeps a short sample of each person you name'**
+  /// **'小蜗 keeps a short sample of each person you name'**
   String get voiceSetupRememberDone;
 
-  /// People page, top card 'Teach Omi to recognize voices': detail under 'Remember voices you name' when off
+  /// People page, top card 'Teach 小蜗 to recognize voices': detail under 'Remember voices you name' when off
   ///
   /// In en, this message translates to:
-  /// **'Omi keeps a short sample when you name someone'**
+  /// **'小蜗 keeps a short sample when you name someone'**
   String get voiceSetupRememberTodo;
 
   /// Button (Title Case) that switches a voice setup step on
@@ -28884,13 +28884,13 @@ abstract class AppLocalizations {
   /// Button (Title Case) that opens the flow where the user records their own voice
   ///
   /// In en, this message translates to:
-  /// **'Teach Omi'**
+  /// **'Teach 小蜗'**
   String get voiceSetupTeach;
 
   /// Shown under 'Voice saving is off' after tagging a person; name is that person
   ///
   /// In en, this message translates to:
-  /// **'Turn it on so Omi can recognize {name} next time.'**
+  /// **'Turn it on so 小蜗 can recognize {name} next time.'**
   String voiceBlockerRememberDetail(String name);
 
   /// After tagging a person: the voice was not learned because recordings are not saved to the cloud
@@ -28902,10 +28902,10 @@ abstract class AppLocalizations {
   /// Under 'Cloud audio is off'; name is the tagged person
   ///
   /// In en, this message translates to:
-  /// **'Omi learns voices from saved recordings. Turn on cloud audio so it can recognize {name}.'**
+  /// **'小蜗 learns voices from saved recordings. Turn on cloud audio so it can recognize {name}.'**
   String voiceBlockerCloudDetail(String name);
 
-  /// After tagging a person, briefly, while Omi checks why the voice was not learned
+  /// After tagging a person, briefly, while 小蜗 checks why the voice was not learned
   ///
   /// In en, this message translates to:
   /// **'Voice not saved'**
@@ -28920,7 +28920,7 @@ abstract class AppLocalizations {
   /// Person page, Voice section: the voice is learned; name is the person
   ///
   /// In en, this message translates to:
-  /// **'Omi recognizes {name}\'s voice'**
+  /// **'小蜗 recognizes {name}\'s voice'**
   String personVoiceRecognized(String name);
 
   /// Person page, Voice section: the voice is being learned right now
@@ -28929,7 +28929,7 @@ abstract class AppLocalizations {
   /// **'Learning {name}\'s voice…'**
   String personVoiceLearning(String name);
 
-  /// Person page, Voice section: Omi has never heard a usable sample of this person
+  /// Person page, Voice section: 小蜗 has never heard a usable sample of this person
   ///
   /// In en, this message translates to:
   /// **'No voice sample yet'**
@@ -28938,10 +28938,10 @@ abstract class AppLocalizations {
   /// Under 'No voice sample yet'; name is the person
   ///
   /// In en, this message translates to:
-  /// **'Label {name} in a conversation and Omi will keep a short voice sample.'**
+  /// **'Label {name} in a conversation and 小蜗 will keep a short voice sample.'**
   String personVoiceNoSampleDetail(String name);
 
-  /// Person page, Voice section: how much more clear speech Omi needs to learn the voice of {name} (a person's name). {seconds} is a number of seconds written with the unit symbol 's' so no noun is inflected; keep 's' (or the locale's standard seconds symbol) right after the number.
+  /// Person page, Voice section: how much more clear speech 小蜗 needs to learn the voice of {name} (a person's name). {seconds} is a number of seconds written with the unit symbol 's' so no noun is inflected; keep 's' (or the locale's standard seconds symbol) right after the number.
   ///
   /// In en, this message translates to:
   /// **'About {seconds} s more of clear speech from {name} will do it.'**
@@ -28950,13 +28950,13 @@ abstract class AppLocalizations {
   /// Confidence sheet, how to reach Confirmed: voice setup (People page) is incomplete
   ///
   /// In en, this message translates to:
-  /// **'Omi also needs a voice sample of {name}. Finish voice setup in People first.'**
+  /// **'小蜗 also needs a voice sample of {name}. Finish voice setup in People first.'**
   String confidenceNextVoiceSetup(String name);
 
   /// Confidence sheet, how to reach Confirmed: a voice sample is missing and setup is complete
   ///
   /// In en, this message translates to:
-  /// **'Omi also needs a voice sample of {name}. Label them in a conversation.'**
+  /// **'小蜗 also needs a voice sample of {name}. Label them in a conversation.'**
   String confidenceNextVoiceLabel(String name);
 
   /// People page: error toast when a bulk delete removed only some of the selected people; '{deleted}/{total}' is a bare count pair, deleted first, e.g. '2/3'.
@@ -28965,19 +28965,19 @@ abstract class AppLocalizations {
   /// **'Couldn\'t delete everyone: {deleted}/{total} deleted. Try again for the rest.'**
   String peopleDeletePartial(int deleted, int total);
 
-  /// Teach Omi your voice page: notice shown when an Omi conversation is still being recorded; the button below ends and saves it, then starts listening
+  /// Teach 小蜗 your voice page: notice shown when an 小蜗 conversation is still being recorded; the button below ends and saves it, then starts listening
   ///
   /// In en, this message translates to:
-  /// **'Omi is recording a conversation right now. End it and Omi saves it as usual, then listens for your voice.'**
+  /// **'小蜗 is recording a conversation right now. End it and 小蜗 saves it as usual, then listens for your voice.'**
   String get voiceProfileEndToTeach;
 
-  /// Teach Omi your voice page: primary button that ends and saves the conversation being recorded, then starts teaching Omi the user's voice
+  /// Teach 小蜗 your voice page: primary button that ends and saves the conversation being recorded, then starts teaching 小蜗 the user's voice
   ///
   /// In en, this message translates to:
   /// **'End Conversation and Teach'**
   String get voiceProfileEndAndTeach;
 
-  /// Teach Omi your voice page: error toast when ending the running conversation failed
+  /// Teach 小蜗 your voice page: error toast when ending the running conversation failed
   ///
   /// In en, this message translates to:
   /// **'Couldn\'t end the conversation. Try again.'**
@@ -28986,7 +28986,7 @@ abstract class AppLocalizations {
   /// People page, top card once voice setup is done but the user has no people yet. Gender-neutral 'their'.
   ///
   /// In en, this message translates to:
-  /// **'Name someone in a conversation and Omi will learn their voice'**
+  /// **'Name someone in a conversation and 小蜗 will learn their voice'**
   String get voiceSetupReadyEmpty;
 
   /// Manage Storage sheet: where not-yet-uploaded audio is stored, when all of it is on the phone.
@@ -28995,16 +28995,16 @@ abstract class AppLocalizations {
   /// **'On this phone'**
   String get storageOnThisPhone;
 
-  /// Manage Storage sheet: where not-yet-uploaded audio is stored, when all of it is still on the Omi wearable device. 'Omi' is the product name.
+  /// Manage Storage sheet: where not-yet-uploaded audio is stored, when all of it is still on the 小蜗 wearable device. '小蜗' is the product name.
   ///
   /// In en, this message translates to:
-  /// **'On your Omi'**
+  /// **'On your 小蜗'**
   String get storageOnYourOmi;
 
-  /// Manage Storage sheet: split of not-yet-uploaded audio by location. {phone} and {device} are durations like '71h' or '11h'. 'Omi' is the wearable's product name.
+  /// Manage Storage sheet: split of not-yet-uploaded audio by location. {phone} and {device} are durations like '71h' or '11h'. '小蜗' is the wearable's product name.
   ///
   /// In en, this message translates to:
-  /// **'On this phone {phone} · On your Omi {device}'**
+  /// **'On this phone {phone} · On your 小蜗 {device}'**
   String storageOnPhoneAndOmi(String phone, String device);
 
   /// Confirm dialog title before deleting audio that has not been uploaded. {duration} is like '82h'.
@@ -29226,7 +29226,7 @@ abstract class AppLocalizations {
   /// Firmware update blocked: the pendant's low battery reading is not believable (stuck or unconfirmed), so the app asks the user to charge it instead of quoting the number.
   ///
   /// In en, this message translates to:
-  /// **'Put Omi on its charger to update. Its battery reading may be out of date.'**
+  /// **'Put 小蜗 on its charger to update. Its battery reading may be out of date.'**
   String get firmwareBatteryNeedsCharger;
 
   /// Settings row and page title for the provider cards page
@@ -29586,13 +29586,13 @@ abstract class AppLocalizations {
   /// No description provided for @microphoneAccessDescription.
   ///
   /// In en, this message translates to:
-  /// **'Omi needs microphone access to record your conversations and provide transcriptions.'**
+  /// **'小蜗 needs microphone access to record your conversations and provide transcriptions.'**
   String get microphoneAccessDescription;
 
-  /// Tutorial step 1 title — prompts the user to speak into the Omi device for the live-transcription demo
+  /// Tutorial step 1 title — prompts the user to speak into the 小蜗 device for the live-transcription demo
   ///
   /// In en, this message translates to:
-  /// **'Speak Into Your Omi'**
+  /// **'Speak Into Your 小蜗'**
   String get deviceOnboardingTranscriptionTitle;
 
   /// Tutorial step 1 subtitle — explains that spoken words appear in real time
@@ -29622,7 +29622,7 @@ abstract class AppLocalizations {
   /// Guided voice introduction copy. English source fallback pending translation review.
   ///
   /// In en, this message translates to:
-  /// **'{part, select, title{Let Omi get to know you} intro{Finish four short sentences out loud. This helps Omi recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don\'t want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell Omi more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}'**
+  /// **'{part, select, title{Let 小蜗 get to know you} intro{Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don\'t want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell 小蜗 more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}'**
   String voiceIntroduction(String part);
 
   /// LOCAL ADAPT (local fork): Settings toggle title - the phone microphone records into the local batch pipeline
