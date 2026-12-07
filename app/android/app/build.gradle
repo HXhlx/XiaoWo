@@ -101,8 +101,8 @@ android {
     productFlavors {
         prod {
             dimension "flavor-type"
-            applicationId "com.friend.ios"
-            resValue "string", "app_name", "小蜗"
+            applicationId "icu.xiaowozhushou.app"
+            resValue "string", "app_name", "小蜗助手"
         }
         dev {
             dimension "flavor-type"
@@ -161,7 +161,7 @@ android {
     defaultConfig {
         buildConfigField "String", "POSTHOG_FLUTTER_VERSION", "\"${posthogFlutterVersion}\""
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.friend.ios"
+        applicationId "icu.xiaowozhushou.app"
         minSdkVersion 29
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
