@@ -7,15 +7,17 @@ WORKFLOW = Path(".github/workflows/desktop_promote_prod.yml")
 
 # Stable CAS inputs are workflow-owned and the requested release must already
 # be the exact current Beta pointer target.
+#
+# This fork ships no separately deployed backend (see root AGENTS.md), so the
+# upstream "verify live desktop-backend chat compatibility / report backend
+# drift" gate step and its check_desktop_backend_drift.py guard were removed
+# from desktop_promote_prod.yml while serving_backends stays in the promote
+# payload. Do not re-add the removed fragments without restoring the step.
 REQUIRED = (
     "on:\n  workflow_dispatch:",
     "confirm:",
     "promote-stable",
     "environment: prod",
-    "Verify live desktop-backend chat compatibility",
-    '.chat_contract_version == "1"',
-    "Report backend drift",
-    "check_desktop_backend_drift.py",
     "serving_backends",
     "Validate stable promotion request",
     "Fetch exact retained Beta manifest",
@@ -31,7 +33,6 @@ REQUIRED = (
     "desktop_release_manifests/$ENCODED_RELEASE_TAG",
     "Publish immutable stable repair installer",
     "Advance explicit stable pointer",
-    "Bridge stable for legacy desktop clients",
     "Publish latest stable repair route",
     "Verify exact pointer, hashes, and stable feed",
     "https://api.omi.me/v2/desktop/channels/promote",
@@ -41,14 +42,11 @@ REQUIRED = (
 )
 
 ORDERED_STEPS = (
-    "Verify live desktop-backend chat compatibility",
-    "Report backend drift",
     "Validate stable promotion request",
     "Fetch exact retained Beta manifest",
     "Read current pointers and capture workflow-owned CAS inputs",
     "Publish immutable stable repair installer",
     "Advance explicit stable pointer",
-    "Bridge stable for legacy desktop clients",
     "Publish latest stable repair route",
     "Verify exact pointer, hashes, and stable feed",
 )
