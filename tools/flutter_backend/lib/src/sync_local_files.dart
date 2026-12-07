@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:ffi';
+import 'dart:io' show Platform;
 import 'dart:isolate';
 import 'dart:typed_data';
 
@@ -106,11 +108,38 @@ typedef OpusFrameDecoder = Uint8List Function(Uint8List frame);
 /// Builds a fresh stateful decoder; one per audio stream.
 typedef OpusFrameDecoderFactory = OpusFrameDecoder Function();
 
+/// Loads the platform's native libopus. opus_dart's binding is per-isolate,
+/// so whoever first touches the decoder must initialize it: the Android app
+/// ships the same `libopus.so` its opus_flutter plugin opens, iOS links it
+/// into the process, and a Linux host test reads the system package. Dynamic:
+/// opus_dart's `initOpus` is typed against a conditional-import
+/// `DynamicLibrary`, so the platform handle is cast at the call.
+dynamic _openOpusLibrary() {
+  if (Platform.isIOS) return DynamicLibrary.process();
+  return DynamicLibrary.open(Platform.isAndroid ? 'libopus.so' : 'libopus.so.0');
+}
+
+bool _opusInitialized = false;
+
+void _ensureOpusInitialized() {
+  if (_opusInitialized) return;
+  // opus_dart's `initOpus` resolves its parameter through a wasm/ffi
+  // conditional import, so the analyzer types it against wasm_ffi's
+  // DynamicLibrary; at runtime it is dart:ffi's, which fits. strict-casts
+  // cannot name the wasm type, hence the ignore.
+  // ignore: argument_type_not_assignable
+  opus_dart.initOpus(_openOpusLibrary());
+  _opusInitialized = true;
+}
+
 /// Default decoder backed by opus_dart's `SimpleOpusDecoder` (16k mono,
 /// matching the app's encoder). Constructing it touches the native opus
 /// library, so it is only ever built lazily inside this factory — pure-Dart
 /// tests inject a fake instead of ever calling this.
 OpusFrameDecoder defaultOpusFrameDecoderFactory() {
+  // The WAL decode runs in an Isolate.run worker with its own opus_dart
+  // binding; initialize there before the decoder touches it.
+  _ensureOpusInitialized();
   final decoder = opus_dart.SimpleOpusDecoder(sampleRate: 16000, channels: 1);
   // shortcut: asUint8List relies on little-endian hosts, when any LE target arrives
   return (frame) {
