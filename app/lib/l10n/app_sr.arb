@@ -2,7 +2,7 @@
     "@@locale": "sr",
     "sessionExpiredSignInAgain": "Сесија је истекла — пријавите се поново.",
     "@@last_modified": "2024-12-26",
-    "appTitle": "Omi",
+    "appTitle": "小蜗",
     "@appTitle": {
         "description": "The app title displayed in various places"
     },
@@ -158,7 +158,7 @@
     "@editPerson": {
         "description": "Title for edit person dialog"
     },
-    "createPersonHint": "Направи нову особу и обучи Omi да препознаје њихов глас!",
+    "createPersonHint": "Направи нову особу и обучи 小蜗 да препознаје њихов глас!",
     "@createPersonHint": {
         "description": "Hint text for creating a person"
     },
@@ -212,9 +212,9 @@
     "@couldNotAccessFile": {
         "description": "Error when file access fails"
     },
-    "askOmi": "Питај Omi",
+    "askOmi": "Питај 小蜗",
     "@askOmi": {
-        "description": "Shortcut to ask Omi a question"
+        "description": "Shortcut to ask 小蜗 a question"
     },
     "done": "Готово",
     "@done": {
@@ -350,7 +350,7 @@
     "@noMessagesYet": {
         "description": "Empty chat state message"
     },
-    "deletingMessages": "Брисање твоих порука из Omi-јеве меморије…",
+    "deletingMessages": "Брисање твоих порука из 小蜗-јеве меморије…",
     "@deletingMessages": {
         "description": "Loading text when clearing chat"
     },
@@ -390,7 +390,7 @@
     "@maxFilesLimit": {
         "description": "Max files upload warning"
     },
-    "chatWithOmi": "Разговарај са Omi",
+    "chatWithOmi": "Разговарај са 小蜗",
     "@chatWithOmi": {
         "description": "Chat share subject"
     },
@@ -426,7 +426,7 @@
     "@unableToFetchApps": {
         "description": "Error when apps fail to load"
     },
-    "aboutOmi": "О Omi",
+    "aboutOmi": "О 小蜗",
     "@aboutOmi": {
         "description": "About page title"
     },
@@ -549,7 +549,7 @@
     "offlineSync": "Синхронизовање без интернета",
     "autoSync": "Аутоматска синхронизација",
     "autoSyncDescription": "Аутоматски синхронизуј офлајн снимке када се уређај повеже",
-    "omiButtonActions": "Радње Omi дугмета",
+    "omiButtonActions": "Радње 小蜗 дугмета",
     "@offlineSync": {
         "description": "Page title for offline sync"
     },
@@ -573,7 +573,7 @@
     "@developerSettings": {
         "description": "Title for developer settings page"
     },
-    "getOmiForMac": "Преузмите Omi за Mac",
+    "getOmiForMac": "Преузмите 小蜗 за Mac",
     "@getOmiForMac": {
         "description": "Mac app download link"
     },
@@ -681,7 +681,7 @@
     "@unpairAndForget": {
         "description": "Unpair and forget device button"
     },
-    "deviceDisconnectedMessage": "Ваш Omi је прекинут 😔",
+    "deviceDisconnectedMessage": "Ваш 小蜗 је прекинут 😔",
     "@deviceDisconnectedMessage": {
         "description": "Message shown when device is disconnected"
     },
@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "Повежи свој Omi уређај да приступиш\nподешавањима уређаја и прилагођавању",
+    "connectDeviceMessage": "Повежи свој 小蜗 уређај да приступиш\nподешавањима уређаја и прилагођавању",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -721,7 +721,7 @@
     "@v2Undetected": {
         "description": "V2 device undeteced dialog title"
     },
-    "v2UndetectedMessage": "Offline синхронизација захтева повезан Omi уређај са SD картицом. Ваш тренутни уређај га не подржава.",
+    "v2UndetectedMessage": "Offline синхронизација захтева повезан 小蜗 уређај са SD картицом. Ваш тренутни уређај га не подржава.",
     "@v2UndetectedMessage": {
         "description": "V2 device undeteced dialog message"
     },
@@ -833,7 +833,7 @@
     "@conversationTimeout": {
         "description": "Conversation timeout feature name"
     },
-    "conversationTimeoutConfig": "Колико дуго Omi чека у тишини пре него што заврши разговор",
+    "conversationTimeoutConfig": "Колико дуго 小蜗 чека у тишини пре него што заврши разговор",
     "@conversationTimeoutConfig": {
         "description": "Conversation timeout configuration subtitle"
     },
@@ -865,7 +865,7 @@
     "@docs": {
         "description": "Documentation button text"
     },
-    "yourOmiInsights": "Твоји Omi увиди",
+    "yourOmiInsights": "Твоји 小蜗 увиди",
     "@yourOmiInsights": {
         "description": "Usage page title"
     },
@@ -889,7 +889,7 @@
     "@noActivityYet": {
         "description": "Empty state title"
     },
-    "startConversationToSeeInsights": "Почни разговор са Omi\nда видиш своје увиде у употреби овде.",
+    "startConversationToSeeInsights": "Почни разговор са 小蜗\nда видиш своје увиде у употреби овде.",
     "@startConversationToSeeInsights": {
         "description": "Empty state description"
     },
@@ -897,7 +897,7 @@
     "@listening": {
         "description": "Listening stat title"
     },
-    "listeningSubtitle": "Укупно време Omi је активно слушао.",
+    "listeningSubtitle": "Укупно време 小蜗 је активно слушао.",
     "@listeningSubtitle": {
         "description": "Listening stat subtitle"
     },
@@ -971,23 +971,23 @@
             }
         }
     },
-    "shareStatsMessage": "Делим своје Omi статистике! (omi.me - твој алати-укључени AI асистент)",
+    "shareStatsMessage": "Делим своје 小蜗 статистике! (omi.me - твој алати-укључени AI асистент)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
-    "sharePeriodToday": "Данас, Omi има:",
+    "sharePeriodToday": "Данас, 小蜗 има:",
     "@sharePeriodToday": {
         "description": "Share stats period: Today"
     },
-    "sharePeriodMonth": "Овог месеца, Omi има:",
+    "sharePeriodMonth": "Овог месеца, 小蜗 има:",
     "@sharePeriodMonth": {
         "description": "Share stats period: Month"
     },
-    "sharePeriodYear": "Ове године, Omi има:",
+    "sharePeriodYear": "Ове године, 小蜗 има:",
     "@sharePeriodYear": {
         "description": "Share stats period: Year"
     },
-    "sharePeriodAllTime": "До сада, Omi има:",
+    "sharePeriodAllTime": "До сада, 小蜗 има:",
     "@sharePeriodAllTime": {
         "description": "Share stats period: All Time"
     },
@@ -1034,7 +1034,7 @@
     "debugLogs": "Дебаг логови",
     "debugLogsAutoDelete": "Аутоматски бриши после 3 дана.",
     "noLogFilesFound": "Нема пронађених лог датотека.",
-    "omiDebugLog": "Omi дебаг лог",
+    "omiDebugLog": "小蜗 дебаг лог",
     "logShared": "Лог дељен",
     "selectLogFile": "Изабери лог датотеку",
     "shareLogs": "Дели логове",
@@ -1042,7 +1042,7 @@
     "exportStarted": "Извоз почет. Ово може потрајати неколико секунди…",
     "exportAllData": "Извези све податке",
     "exportDataDesc": "Извези разговоре у JSON датотеку",
-    "exportedConversations": "Извезени разговори из Omi",
+    "exportedConversations": "Извезени разговори из 小蜗",
     "exportShared": "Извоз дељен",
     "deleteKnowledgeGraphTitle": "Обриши граф знања?",
     "knowledgeGraphDeleted": "Граф знања обрисан",
@@ -1139,7 +1139,7 @@
     "customVocabularyTitle": "Прилагођени вокабулар",
     "addWords": "Додај речи",
     "addWordsDesc": "Имена, термини или необични речи",
-    "vocabularyHint": "Omi, Callie, OpenAI",
+    "vocabularyHint": "小蜗, Callie, OpenAI",
     "connect": "Повежи",
     "comingSoon": "Скоро доступно",
     "integrationsFooter": "Повежи своје апликације да видиш податке и метрике у разговору.",
@@ -1185,7 +1185,7 @@
             }
         }
     },
-    "authAccessMessage": "Требаћеш да овластиш Omi да приступи твоим {appName} подацима. Ово ће отворити твој прегледач за аутентификацију.",
+    "authAccessMessage": "Требаћеш да овластиш 小蜗 да приступи твоим {appName} подацима. Ово ће отворити твој прегледач за аутентификацију.",
     "@authAccessMessage": {
         "placeholders": {
             "appName": {
@@ -1221,7 +1221,7 @@
     "permissionRevokedMessage": "Да ли желите да избришемо све ваше постојеће снимке?",
     "yes": "Да",
     "editName": "Уреди име",
-    "howShouldOmiCallYou": "Како да те Omi зове?",
+    "howShouldOmiCallYou": "Како да те 小蜗 зове?",
     "enterYourName": "Унеси своје име",
     "nameCannotBeEmpty": "Име не може бити празно",
     "nameUpdatedSuccessfully": "Име је успешно ажурирано!",
@@ -1276,7 +1276,7 @@
         }
     },
     "tellUsPrimaryLanguage": "Реци нам свој примарни језик",
-    "languageForTranscription": "Omi користи овај језик за транскрипцију, резимее и успомене.",
+    "languageForTranscription": "小蜗 користи овај језик за транскрипцију, резимее и успомене.",
     "singleLanguageModeInfo": "Режим једног језика је омогућен. Превођење је онемогућено за већу тачност.",
     "searchLanguageHint": "Претражи језик по имену или коду",
     "noLanguagesFound": "Нису пронађени језици",
@@ -1406,7 +1406,7 @@
             }
         }
     },
-    "authorizeOmiForTasks": "Требаћете да аутентификујете Omi да креира задатке у вашем {appName} налогу. Ово ће отворити браузер за аутентификацију.",
+    "authorizeOmiForTasks": "Требаћете да аутентификујете 小蜗 да креира задатке у вашем {appName} налогу. Ово ће отворити браузер за аутентификацију.",
     "@authorizeOmiForTasks": {
         "placeholders": {
             "appName": {
@@ -1437,9 +1437,9 @@
     "importConfiguration": "Увоз конфигурације",
     "exportConfiguration": "Извоз конфигурације",
     "bringYourOwn": "Донесите своју",
-    "payYourSttProvider": "Бесплатно у апликацији Omi. Плаћате директно свом добављачу транскрипције.",
+    "payYourSttProvider": "Бесплатно у апликацији 小蜗. Плаћате директно свом добављачу транскрипције.",
     "freeMinutesMonth": "300 слободних минута/месец укључено. Неограничено са ",
-    "omiUnlimited": "Omi Unlimited",
+    "omiUnlimited": "小蜗 Unlimited",
     "hostRequired": "Хост је обавезан",
     "validPortRequired": "Важећи порт је обавезан",
     "validWebsocketUrlRequired": "Важећи WebSocket URL је обавезан (wss://)",
@@ -1497,7 +1497,7 @@
     "logs": "Дневници",
     "logsCopied": "Дневници су копирани",
     "noLogsYet": "Још нема евиденција. Снимите нешто да видите захтеве вашем добављачу транскрипције.",
-    "deviceUsesCodec": "{device} снима у формату који овај добављач не може да чита ({reason}), па ће уместо тога бити коришћена Omi транскрипција.",
+    "deviceUsesCodec": "{device} снима у формату који овај добављач не може да чита ({reason}), па ће уместо тога бити коришћена 小蜗 транскрипција.",
     "@deviceUsesCodec": {
         "description": "Warning about device codec compatibility",
         "placeholders": {
@@ -1509,7 +1509,7 @@
             }
         }
     },
-    "omiTranscription": "Omi препознавање говора",
+    "omiTranscription": "小蜗 препознавање говора",
     "instantSpeakerLabels": "Тренутне ознаке говорника",
     "languageTranslation": "Превод на 100+ језика",
     "autoLanguageDetection": "Аутоматска детекција језика",
@@ -1587,7 +1587,7 @@
     "@enableBluetooth": {
         "description": "Title for dialog prompting user to enable Bluetooth"
     },
-    "bluetoothNeeded": "Omi треба Bluetooth да би се повезао на вашу носиву. Омогућите Bluetooth и покушајте поново.",
+    "bluetoothNeeded": "小蜗 треба Bluetooth да би се повезао на вашу носиву. Омогућите Bluetooth и покушајте поново.",
     "@bluetoothNeeded": {
         "description": "Explanation text for why Bluetooth is required"
     },
@@ -1607,7 +1607,7 @@
     "@backgroundActivity": {
         "description": "Title for background activity permission"
     },
-    "backgroundActivityDesc": "Да Omi настави да снима када је екран искључен или промените апликацију.",
+    "backgroundActivityDesc": "Да 小蜗 настави да снима када је екран искључен или промените апликацију.",
     "@backgroundActivityDesc": {
         "description": "Description for background activity permission"
     },
@@ -1615,7 +1615,7 @@
     "@locationAccess": {
         "description": "Title for location access permission"
     },
-    "locationAccessDesc": "Да би Omi могао да забележи где су се ваши разговори одвијали.",
+    "locationAccessDesc": "Да би 小蜗 могао да забележи где су се ваши разговори одвијали.",
     "@locationAccessDesc": {
         "description": "Description for location access permission"
     },
@@ -1623,7 +1623,7 @@
     "@notifications": {
         "description": "AppBar title for notifications settings page"
     },
-    "notificationsDesc": "Да би вам Omi могао да шаље сажетке разговора, подсетнике за задатке и одговоре из ваших апликација.",
+    "notificationsDesc": "Да би вам 小蜗 могао да шаље сажетке разговора, подсетнике за задатке и одговоре из ваших апликација.",
     "@notificationsDesc": {
         "description": "Description for notifications permission"
     },
@@ -1646,7 +1646,7 @@
     "@backgroundLocationDeniedDesc": {
         "description": "Instructions to grant background location permission"
     },
-    "lovingOmi": "Волиш ли Omi?",
+    "lovingOmi": "Волиш ли 小蜗?",
     "@lovingOmi": {
         "description": "Title for the app review prompt"
     },
@@ -1654,7 +1654,7 @@
     "@maybeLater": {
         "description": "Button text to defer action"
     },
-    "speechProfileIntro": "Omi треба да научи твоје циљеве и твој глас. Касније ћеш моћи да га мењаш.",
+    "speechProfileIntro": "小蜗 треба да научи твоје циљеве и твој глас. Касније ћеш моћи да га мењаш.",
     "@speechProfileIntro": {
         "description": "Introduction text for speech profile setup"
     },
@@ -1719,7 +1719,7 @@
     "@tryAgain": {
         "description": "Button text to retry an action"
     },
-    "connectOmiOmiGlass": "Повежи Omi / OmiGlass",
+    "connectOmiOmiGlass": "Повежи 小蜗 / OmiGlass",
     "@connectOmiOmiGlass": {
         "description": "Button text to connect specific device models"
     },
@@ -1766,11 +1766,11 @@
     "@termsOfUse": {
         "description": "Link text for Terms of Use"
     },
-    "omiYourAiCompanion": "Omi – Твој AI пратилац",
+    "omiYourAiCompanion": "小蜗 – Твој AI пратилац",
     "@omiYourAiCompanion": {
         "description": "App title or branding on onboarding screen"
     },
-    "captureEveryMoment": "Omi бележи ваше разговоре и уместо вас\nпише резиме и задатке.",
+    "captureEveryMoment": "小蜗 бележи ваше разговоре и уместо вас\nпише резиме и задатке.",
     "@captureEveryMoment": {
         "description": "App value proposition or description"
     },
@@ -1786,7 +1786,7 @@
     "@microphonePermission": {
         "description": "Title for microphone permission section"
     },
-    "permissionGrantedNow": "Дозвола је додељена! Сада:\n\nОтвори Omi апликацију на часовнику и нажми на \"Настави\" испод",
+    "permissionGrantedNow": "Дозвола је додељена! Сада:\n\nОтвори 小蜗 апликацију на часовнику и нажми на \"Настави\" испод",
     "@permissionGrantedNow": {
         "description": "Instructions after permission is granted"
     },
@@ -1802,7 +1802,7 @@
     "@needHelp": {
         "description": "Link to help dialog"
     },
-    "troubleshootingSteps": "Отклањање проблема:\n\n1. Уверите се да је Omi инсталиран на часовнику\n2. Отвори Omi апликацију на часовнику\n3. Потражи поп-ап дозволе\n4. Нажми \"Дозволи\" када је упитан\n5. Апликација на часовнику ће се затворити - поново је отвори\n6. Врати се и нажми \"Настави\" на iPhone-у",
+    "troubleshootingSteps": "Отклањање проблема:\n\n1. Уверите се да је 小蜗 инсталиран на часовнику\n2. Отвори 小蜗 апликацију на часовнику\n3. Потражи поп-ап дозволе\n4. Нажми \"Дозволи\" када је упитан\n5. Апликација на часовнику ће се затворити - поново је отвори\n6. Врати се и нажми \"Настави\" на iPhone-у",
     "@troubleshootingSteps": {
         "description": "Troubleshooting instructions for watch setup"
     },
@@ -1839,7 +1839,7 @@
     "@selectPrimaryLanguage": {
         "description": "Title for language selection dialog"
     },
-    "languageBenefits": "Omi користи овај језик за транскрипцију, резимее и успомене.",
+    "languageBenefits": "小蜗 користи овај језик за транскрипцију, резимее и успомене.",
     "@languageBenefits": {
         "description": "Explanation of why language selection matters"
     },
@@ -2031,7 +2031,7 @@
     "@addFirstMemory": {
         "description": "Button to add first memory"
     },
-    "clearMemoryTitle": "Очисти Omi-јево сећање",
+    "clearMemoryTitle": "Очисти 小蜗-јево сећање",
     "@clearMemoryTitle": {
         "description": "Dialog title for clearing memory"
     },
@@ -2043,7 +2043,7 @@
     "@clearMemoryButton": {
         "description": "Button text to confirm clearing all memories"
     },
-    "memoryClearedSuccess": "Omi-јево сећање о теби је очишћено",
+    "memoryClearedSuccess": "小蜗-јево сећање о теби је очишћено",
     "@memoryClearedSuccess": {
         "description": "Snackbar success message"
     },
@@ -2240,7 +2240,7 @@
     "@translationNotice": {
         "description": "Title for dialog explaining that conversations are translated"
     },
-    "translationNoticeMessage": "Omi преводи разговоре на твој примарни језик. Ажурирај га у било које време у Подешавањима → Профили.",
+    "translationNoticeMessage": "小蜗 преводи разговоре на твој примарни језик. Ажурирај га у било које време у Подешавањима → Профили.",
     "@translationNoticeMessage": {
         "description": "Message explaining how translation works and where to change language settings"
     },
@@ -2486,9 +2486,9 @@
     "@privacyPolicyTitle": {
         "description": "Title for privacy policy page"
     },
-    "omiSttProvider": "Omi",
+    "omiSttProvider": "小蜗",
     "@omiSttProvider": {
-        "description": "Label for default Omi STT provider"
+        "description": "Label for default 小蜗 STT provider"
     },
     "labelCopied": "{label} копиран",
     "@labelCopied": {
@@ -2507,7 +2507,7 @@
     "@createKeyToGetStarted": {
         "description": "Hint to create first API key"
     },
-    "setWhenConversationsAutoEnd": "Колико дуго Omi чека у тишини пре него што заврши разговор",
+    "setWhenConversationsAutoEnd": "Колико дуго 小蜗 чека у тишини пре него што заврши разговор",
     "@setWhenConversationsAutoEnd": {
         "description": "Description for conversation timeout setting"
     },
@@ -2753,7 +2753,7 @@
     "@checksForAudioFiles": {
         "description": "Step 1: Checking for audio files"
     },
-    "omiSyncsAudioFiles": "Omi затим синхронизује звучне датотеке са сервером",
+    "omiSyncsAudioFiles": "小蜗 затим синхронизује звучне датотеке са сервером",
     "@omiSyncsAudioFiles": {
         "description": "Step 2: Syncing audio files"
     },
@@ -2765,7 +2765,7 @@
     "@youreAllSet": {
         "description": "Completion message when onboarding is finished"
     },
-    "startUsingOmi": "Почни користити Omi",
+    "startUsingOmi": "Почни користити 小蜗",
     "@startUsingOmi": {
         "description": "Button to complete onboarding and start using the app"
     },
@@ -2882,7 +2882,7 @@
     "@showAll": {
         "description": "Button text to show all items"
     },
-    "noTasksForToday": "Нема задатака за данас.\nПитај Omi за више задатака или направи ручно.",
+    "noTasksForToday": "Нема задатака за данас.\nПитај 小蜗 за више задатака или направи ручно.",
     "@noTasksForToday": {
         "description": "Message shown when there are no tasks due today"
     },
@@ -3077,7 +3077,7 @@
     "@createNewApp": {
         "description": "Title for the create new app page"
     },
-    "buildSubmitCustomOmiApp": "Направи и пошаљи своју прилагођену Omi апликацију",
+    "buildSubmitCustomOmiApp": "Направи и пошаљи своју прилагођену 小蜗 апликацију",
     "@buildSubmitCustomOmiApp": {
         "description": "Subtitle describing the purpose of the create app page"
     },
@@ -3137,7 +3137,7 @@
     "@makeMyAppPublic": {
         "description": "Checkbox label for making app publicly available"
     },
-    "submitAppTermsAgreement": "Слањем ове апликације, слажем се са Omi AI условима коришћења и политиком приватности",
+    "submitAppTermsAgreement": "Слањем ове апликације, слажем се са 小蜗 AI условима коришћења и политиком приватности",
     "@submitAppTermsAgreement": {
         "description": "Terms and conditions agreement checkbox text"
     },
@@ -3193,7 +3193,7 @@
     "@dataAccessNotice": {
         "description": "Dialog title warning about app data access"
     },
-    "dataAccessWarning": "Ова апликација ће приступити твоим подаципма. Omi AI није одговоран за начин на који твоји подаци буду коришћени, модификовани или обрисани од стране ове апликације",
+    "dataAccessWarning": "Ова апликација ће приступити твоим подаципма. 小蜗 AI није одговоран за начин на који твоји подаци буду коришћени, модификовани или обрисани од стране ове апликације",
     "@dataAccessWarning": {
         "description": "Warning message about app data access in confirmation dialog"
     },
@@ -3657,7 +3657,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "Добави Omi уређај",
+    "getOmiDevice": "Добави 小蜗 уређај",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -3744,7 +3744,7 @@
     "@makeAllMemoriesPublic": {
         "description": "Action to make all memories public"
     },
-    "permanentlyRemoveAllMemories": "Трајно уклони све меморије из Omi",
+    "permanentlyRemoveAllMemories": "Трајно уклони све меморије из 小蜗",
     "@permanentlyRemoveAllMemories": {
         "description": "Description for deleting all memories"
     },
@@ -3756,7 +3756,7 @@
     "@allMemoriesAreNowPublic": {
         "description": "Success message after making all memories public"
     },
-    "clearOmisMemory": "Очисти Omi-јеву меморију",
+    "clearOmisMemory": "Очисти 小蜗-јеву меморију",
     "@clearOmisMemory": {
         "description": "Confirmation dialog title for clearing all memories"
     },
@@ -3769,11 +3769,11 @@
             }
         }
     },
-    "omisMemoryCleared": "Omi-јева меморија о теби је очишћена",
+    "omisMemoryCleared": "小蜗-јева меморија о теби је очишћена",
     "@omisMemoryCleared": {
         "description": "Success message after clearing all memories"
     },
-    "welcomeToOmi": "Добродошли у Omi",
+    "welcomeToOmi": "Добродошли у 小蜗",
     "@welcomeToOmi": {
         "description": "Welcome message on auth screen"
     },
@@ -3832,7 +3832,7 @@
     "tryDifferentSearchTerm": "Покушајте други термин претраге",
     "pleaseEnterYourName": "Молимо унесите своје име",
     "nameMustBeAtLeast2Characters": "Име мора имати најмање 2 карактера",
-    "tellUsHowYouWouldLikeToBeAddressed": "Скажите нам како бисте желели да будете названи. Ово помаже да персонализујемо ваше Omi искуство.",
+    "tellUsHowYouWouldLikeToBeAddressed": "Скажите нам како бисте желели да будете названи. Ово помаже да персонализујемо ваше 小蜗 искуство.",
     "charactersCount": "{count} карактера",
     "@charactersCount": {
         "placeholders": {
@@ -3845,10 +3845,10 @@
     "recordAudioConversations": "Снимајте аудио разговоре",
     "screenRecording": "Снимање екрана",
     "captureSystemAudioFromMeetings": "Хватајте системски звук са састанака",
-    "screenRecordingDescription": "Omi треба дозвола за снимање екрана да би хватио системски звук са ваших веб-базираних састанака.",
+    "screenRecordingDescription": "小蜗 треба дозвола за снимање екрана да би хватио системски звук са ваших веб-базираних састанака.",
     "accessibility": "Приступачност",
     "detectBrowserBasedMeetings": "Откријте веб-базиране састанке",
-    "accessibilityDescription": "Omi треба дозвола за приступачност да би открио када се прикључите Zoom, Meet или Teams sastancima у вашем прегледачу.",
+    "accessibilityDescription": "小蜗 треба дозвола за приступачност да би открио када се прикључите Zoom, Meet или Teams sastancima у вашем прегледачу.",
     "pleaseWait": "Молимо чекајте…",
     "joinTheCommunity": "Придружите се заједници!",
     "loadingProfile": "Учитавање профила…",
@@ -3859,12 +3859,12 @@
     "setYourName": "Поставите своје име",
     "changeYourName": "Промените своје име",
     "voiceAndPeople": "Глас и људи",
-    "teachOmiYourVoice": "Научите Omi вашем гласу",
-    "tellOmiWhoSaidIt": "Скажите Omi ко је то рекао 🗣️",
+    "teachOmiYourVoice": "Научите 小蜗 вашем гласу",
+    "tellOmiWhoSaidIt": "Скажите 小蜗 ко је то рекао 🗣️",
     "payment": "Плаћање",
     "addOrChangeYourPaymentMethod": "Додајте или промените своју методу плаћања",
     "preferences": "Преференце",
-    "helpImproveOmiBySharing": "Помогните да се Omi побољша дељењем анонимизованих аналитичких podataka",
+    "helpImproveOmiBySharing": "Помогните да се 小蜗 побољша дељењем анонимизованих аналитичких podataka",
     "deleteAccount": "Обришите налог",
     "deleteYourAccountAndAllData": "Обришите свој налог и све podatke",
     "clearLogs": "Очистите дневнике",
@@ -3872,7 +3872,7 @@
     "exportConversations": "Извезите разговоре",
     "exportAllConversationsToJson": "Извезите све своје разговоре у JSON датотеку.",
     "conversationsExportStarted": "Извоз разговора почео. Ово може потрајати неколико секунди, молимо чекајте.",
-    "mcpDescription": "Повежите Omi са другим апликацијама да читате, претражите и управљате својим успоменама и разговорима. Направите кључ да почнете.",
+    "mcpDescription": "Повежите 小蜗 са другим апликацијама да читате, претражите и управљате својим успоменама и разговорима. Направите кључ да почнете.",
     "apiKeys": "API кључеви",
     "errorLabel": "Грешка: {error}",
     "@errorLabel": {
@@ -3890,7 +3890,7 @@
     "triggersWhenAudioBytesReceived": "Активира се када се примају аудио бајтови.",
     "everyXSeconds": "Свих x секунди",
     "triggersWhenDaySummaryGenerated": "Активира се када се генерише дневни резиме.",
-    "tryLatestExperimentalFeatures": "Пробајте најновије експерименталне функције од Omi тима.",
+    "tryLatestExperimentalFeatures": "Пробајте најновије експерименталне функције од 小蜗 тима.",
     "transcriptionServiceDiagnosticStatus": "Статус дијагнозе услуге транскрипције",
     "enableDetailedDiagnosticMessages": "Омогућите детаљне дијагностичке поруке од услуге транскрипције",
     "autoCreateAndTagNewSpeakers": "Аутоматски направите и означите нове говорнике",
@@ -3926,7 +3926,7 @@
             }
         }
     },
-    "letOmiChooseAutomatically": "Дозволи Omi да аутоматски изабере најбољу апликацију",
+    "letOmiChooseAutomatically": "Дозволи 小蜗 да аутоматски изабере најбољу апликацију",
     "deleteConversationConfirmation": "Обрисати овај разговор? Ово не може бити опозвано.",
     "conversationDeleted": "Разговор обрисан",
     "generatingLink": "Генерисање веће…",
@@ -4061,7 +4061,7 @@
             }
         }
     },
-    "translatedByOmi": "преведено од стране Omi",
+    "translatedByOmi": "преведено од стране 小蜗",
     "@translatedByOmi": {
         "description": "Credit line for translations"
     },
@@ -4177,7 +4177,7 @@
     "@customVocabularyHeader": {
         "description": "Custom vocabulary section header"
     },
-    "addWordsDescription": "Додајте речи које Omi требо да препозна при транскрипцији.",
+    "addWordsDescription": "Додајте речи које 小蜗 требо да препозна при транскрипцији.",
     "@addWordsDescription": {
         "description": "Custom vocabulary description"
     },
@@ -4230,7 +4230,7 @@
     "exportConversationsDescription": "Извезите разговоре у JSON",
     "exportingConversations": "Извоз разговора…",
     "deleteKnowledgeGraphQuestion": "Обришите граф знања?",
-    "connectOmiWithAI": "Повежите Omi са AI асистентима",
+    "connectOmiWithAI": "Повежите 小蜗 са AI асистентима",
     "noAPIKeys": "Нема API кључева. Направите један да почнете.",
     "autoCreateWhenDetected": "Аутоматски направи када је име открито",
     "trackPersonalGoals": "Пратите личне циљеве на почетној страни",
@@ -4250,7 +4250,7 @@
     "@holdOnPreparingForm": {
         "description": "Loading message while preparing form"
     },
-    "bySubmittingYouAgreeToOmi": "Слањем се слажете са Omi ",
+    "bySubmittingYouAgreeToOmi": "Слањем се слажете са 小蜗 ",
     "@bySubmittingYouAgreeToOmi": {
         "description": "Text before Terms & Privacy Policy link"
     },
@@ -4458,7 +4458,7 @@
     "@issueActivatingApp": {
         "description": "Dialog description for activation error"
     },
-    "dataAccessNoticeDescription": "Ова апликација ће приступити вашим подацима. Omi AI није одговоран за то како ваши подаци буду коришћени, измењени или избрисани од стране ове апликације",
+    "dataAccessNoticeDescription": "Ова апликација ће приступити вашим подацима. 小蜗 AI није одговоран за то како ваши подаци буду коришћени, измењени или избрисани од стране ове апликације",
     "@dataAccessNoticeDescription": {
         "description": "Description for data access notice dialog"
     },
@@ -4590,15 +4590,15 @@
             }
         }
     },
-    "omiApiKeys": "Omi API кључеви",
+    "omiApiKeys": "小蜗 API кључеви",
     "@omiApiKeys": {
         "description": "Dialog title for API keys info"
     },
-    "apiKeysDescription": "API кључеви се користе за аутентификацију када ваша апликација комуницира са Omi серверу. Дозвољавају вашој апликацији да прави успомене и безбедно приступа другим Omi услугама.",
+    "apiKeysDescription": "API кључеви се користе за аутентификацију када ваша апликација комуницира са 小蜗 серверу. Дозвољавају вашој апликацији да прави успомене и безбедно приступа другим 小蜗 услугама.",
     "@apiKeysDescription": {
         "description": "Description of what API keys are used for"
     },
-    "aboutOmiApiKeys": "О Omi API кључевима",
+    "aboutOmiApiKeys": "О 小蜗 API кључевима",
     "@aboutOmiApiKeys": {
         "description": "Tooltip for API keys info button"
     },
@@ -4929,9 +4929,9 @@
             }
         }
     },
-    "omiTraining": "Omi обука",
+    "omiTraining": "小蜗 обука",
     "@omiTraining": {
-        "description": "Title for the Omi Training page/section"
+        "description": "Title for the 小蜗 Training page/section"
     },
     "trainingDataProgram": "Програм обучних podataka",
     "@trainingDataProgram": {
@@ -4939,7 +4939,7 @@
     },
     "getOmiUnlimitedFree": "Добијте Omi Pro бесплатно доприносећи своје податке за обуку AI модела.",
     "@getOmiUnlimitedFree": {
-        "description": "Description for getting Omi Unlimited free by contributing data"
+        "description": "Description for getting 小蜗 Unlimited free by contributing data"
     },
     "trainingDataBullets": "• Ваши подаци помажу да се побољшају AI модели\n• Само неосетљиви подаци се деле",
     "@trainingDataBullets": {
@@ -5092,9 +5092,9 @@
     "@unlimitedConversations": {
         "description": "Feature: unlimited conversations"
     },
-    "askOmiAnything": "Питај Omi било шта о својој животу",
+    "askOmiAnything": "Питај 小蜗 било шта о својој животу",
     "@askOmiAnything": {
-        "description": "Feature: ask Omi anything"
+        "description": "Feature: ask 小蜗 anything"
     },
     "unlockOmiInfiniteMemory": "Неограничене успомене",
     "@unlockOmiInfiniteMemory": {
@@ -5305,7 +5305,7 @@
     "@minutes": {
         "description": "Unit label for minutes"
     },
-    "omiHas": "Omi има:",
+    "omiHas": "小蜗 има:",
     "@omiHas": {
         "description": "Fallback text for share stats when period is unknown"
     },
@@ -5791,9 +5791,9 @@
     "@enableApps": {
         "description": "Menu item text to navigate to apps page and enable more chat apps"
     },
-    "omiAppName": "Omi",
+    "omiAppName": "小蜗",
     "@omiAppName": {
-        "description": "The Omi app/assistant name shown in chat app selection"
+        "description": "The 小蜗 app/assistant name shown in chat app selection"
     },
     "showMore": "прикажи више ↓",
     "@showMore": {
@@ -5823,21 +5823,21 @@
     "@checkingAppleWatch": {
         "description": "Loading text while checking Apple Watch status"
     },
-    "installOmiOnAppleWatch": "Инсталирај Omi на твој\nApple Watch",
+    "installOmiOnAppleWatch": "Инсталирај 小蜗 на твој\nApple Watch",
     "@installOmiOnAppleWatch": {
-        "description": "Title prompting user to install Omi on Apple Watch"
+        "description": "Title prompting user to install 小蜗 on Apple Watch"
     },
-    "installOmiOnAppleWatchDescription": "Да користиш Apple Watch са Omi, прво мораш да инсталираш Omi апликацију на твом часовнику.",
+    "installOmiOnAppleWatchDescription": "Да користиш Apple Watch са 小蜗, прво мораш да инсталираш 小蜗 апликацију на твом часовнику.",
     "@installOmiOnAppleWatchDescription": {
-        "description": "Description explaining need to install Omi app on watch"
+        "description": "Description explaining need to install 小蜗 app on watch"
     },
-    "openOmiOnAppleWatch": "Отвори Omi на твој\nApple Watch",
+    "openOmiOnAppleWatch": "Отвори 小蜗 на твој\nApple Watch",
     "@openOmiOnAppleWatch": {
-        "description": "Title prompting user to open Omi on Apple Watch"
+        "description": "Title prompting user to open 小蜗 on Apple Watch"
     },
-    "openOmiOnAppleWatchDescription": "Omi апликација је инсталирана на твом Apple Watch. Отвори је и гаски Почни да почнеш.",
+    "openOmiOnAppleWatchDescription": "小蜗 апликација је инсталирана на твом Apple Watch. Отвори је и гаски Почни да почнеш.",
     "@openOmiOnAppleWatchDescription": {
-        "description": "Description explaining Omi is installed and user should open it"
+        "description": "Description explaining 小蜗 is installed and user should open it"
     },
     "openWatchApp": "Отвори Watch апликацију",
     "@openWatchApp": {
@@ -5847,7 +5847,7 @@
     "@iveInstalledAndOpenedTheApp": {
         "description": "Button text confirming user has installed and opened the app"
     },
-    "unableToOpenWatchApp": "Не могу да отворим Apple Watch апликацију. Молим вас, ручно отворите Watch апликацију на вашем Apple Watch и инсталирајте Omi из одељка \"Доступне апликације\".",
+    "unableToOpenWatchApp": "Не могу да отворим Apple Watch апликацију. Молим вас, ручно отворите Watch апликацију на вашем Apple Watch и инсталирајте 小蜗 из одељка \"Доступне апликације\".",
     "@unableToOpenWatchApp": {
         "description": "Error message when Watch app cannot be opened automatically"
     },
@@ -5855,7 +5855,7 @@
     "@appleWatchConnectedSuccessfully": {
         "description": "Success message when Apple Watch connects"
     },
-    "appleWatchNotReachable": "Apple Watch је и даље недостижан. Молим вас, пажите да је Omi апликација отворена на твом часовнику.",
+    "appleWatchNotReachable": "Apple Watch је и даље недостижан. Молим вас, пажите да је 小蜗 апликација отворена на твом часовнику.",
     "@appleWatchNotReachable": {
         "description": "Error message when Apple Watch is not reachable"
     },
@@ -5969,9 +5969,9 @@
     "@noSummary": {
         "description": "Message when no summary is available"
     },
-    "updateOmiFirmware": "Ажурирај Omi firmware",
+    "updateOmiFirmware": "Ажурирај 小蜗 firmware",
     "@updateOmiFirmware": {
-        "description": "Button text to update Omi device firmware"
+        "description": "Button text to update 小蜗 device firmware"
     },
     "anErrorOccurredTryAgain": "Дошло је до грешке. Молим вас, покушајте поново.",
     "@anErrorOccurredTryAgain": {
@@ -5981,7 +5981,7 @@
     "@welcomeBackSimple": {
         "description": "Simple welcome message without user name"
     },
-    "addVocabularyDescription": "Додај речи које Omi треба да препозна durante транскрипције.",
+    "addVocabularyDescription": "Додај речи које 小蜗 треба да препозна durante транскрипције.",
     "@addVocabularyDescription": {
         "description": "Description for custom vocabulary section"
     },
@@ -6214,7 +6214,7 @@
     "@wrappedNoDataAvailable": {
         "description": "Shown when wrapped result is null"
     },
-    "wrappedOmiLifeRecap": "Omi животни преглед",
+    "wrappedOmiLifeRecap": "小蜗 животни преглед",
     "@wrappedOmiLifeRecap": {
         "description": "Subtitle on the intro card"
     },
@@ -6222,7 +6222,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "Мој 2025, запамћен од Omi ✨ omi.me/wrapped",
+    "wrappedShareText": "Мој 2025, запамћен од 小蜗 ✨ omi.me/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -6250,7 +6250,7 @@
     "@wrappedMy2025": {
         "description": "Title text for shareable image"
     },
-    "wrappedRememberedByOmi": "запамћено од Omi",
+    "wrappedRememberedByOmi": "запамћено од 小蜗",
     "@wrappedRememberedByOmi": {
         "description": "Subtitle text for shareable image"
     },
@@ -6534,7 +6534,7 @@
     "@notificationFrequency": {
         "description": "Section header for notification frequency settings"
     },
-    "controlNotificationFrequency": "Контролишите колико често Omi шаље активна обавештења.",
+    "controlNotificationFrequency": "Контролишите колико често 小蜗 шаље активна обавештења.",
     "@controlNotificationFrequency": {
         "description": "Description for notification frequency control"
     },
@@ -6566,7 +6566,7 @@
     "@dailyScoreExplanation": {
         "description": "Explanation of how daily score is calculated"
     },
-    "notificationFrequencyDescription": "Контролишите колико често Omi шаље активна обавештења и подсетнике.",
+    "notificationFrequencyDescription": "Контролишите колико често 小蜗 шаље активна обавештења и подсетнике.",
     "@notificationFrequencyDescription": {
         "description": "Description text for notification frequency section"
     },
@@ -6836,7 +6836,7 @@
     "@noRecordings": {
         "description": "Empty state title when there are no recordings"
     },
-    "audioFromOmiWillAppearHere": "Аудио са вашег Omi уређаја ће се појавити овде",
+    "audioFromOmiWillAppearHere": "Аудио са вашег 小蜗 уређаја ће се појавити овде",
     "@audioFromOmiWillAppearHere": {
         "description": "Empty state description for recordings"
     },
@@ -7243,9 +7243,9 @@
             }
         }
     },
-    "omiTranscriptionOptimized": "Omi транскрипција уживо направљена је за разговоре у реалном времену и означава ко је шта рекао.",
+    "omiTranscriptionOptimized": "小蜗 транскрипција уживо направљена је за разговоре у реалном времену и означава ко је шта рекао.",
     "@omiTranscriptionOptimized": {
-        "description": "Description of Omi transcription features"
+        "description": "Description of 小蜗 transcription features"
     },
     "reset": "Ресетуј",
     "@reset": {
@@ -7365,7 +7365,7 @@
     "@writeReviewOptional": {
         "description": "Hint text for review input field"
     },
-    "setupQuestionsIntro": "Помогните нам да побољшамо Omi одговарањем на неколико питања. 🫶 💜",
+    "setupQuestionsIntro": "Помогните нам да побољшамо 小蜗 одговарањем на неколико питања. 🫶 💜",
     "@setupQuestionsIntro": {
         "description": "Intro text for setup questions page"
     },
@@ -7373,9 +7373,9 @@
     "@setupQuestionProfession": {
         "description": "Question about profession"
     },
-    "setupQuestionUsage": "2. Где планирате да користите своју Omi?",
+    "setupQuestionUsage": "2. Где планирате да користите своју 小蜗?",
     "@setupQuestionUsage": {
-        "description": "Question about Omi usage location"
+        "description": "Question about 小蜗 usage location"
     },
     "setupQuestionAge": "3. Који је ваш узрастни опсег?",
     "@setupQuestionAge": {
@@ -7842,7 +7842,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -7852,7 +7852,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -8019,8 +8019,8 @@
         "description": "Title for low battery notification"
     },
     "lowBatteryAlertBody": "Батерија вам је на {level}%. Време је за пуњење! 🔋",
-    "batteryFullyChargedTitle": "Omi је потпуно напуњен",
-    "batteryFullyChargedBody": "Ваш Omi уређај је потпуно напуњен. Можете га искључити!",
+    "batteryFullyChargedTitle": "小蜗 је потпуно напуњен",
+    "batteryFullyChargedBody": "Ваш 小蜗 уређај је потпуно напуњен. Можете га искључити!",
     "@lowBatteryAlertBody": {
         "description": "Body text for low battery notification",
         "placeholders": {
@@ -8029,11 +8029,11 @@
             }
         }
     },
-    "deviceDisconnectedNotificationTitle": "Ваш Omi уређај је одсоединут",
+    "deviceDisconnectedNotificationTitle": "Ваш 小蜗 уређај је одсоединут",
     "@deviceDisconnectedNotificationTitle": {
         "description": "Title for device disconnected notification"
     },
-    "deviceDisconnectedNotificationBody": "Поново се повезујте да бисте наставили да користите Omi.",
+    "deviceDisconnectedNotificationBody": "Поново се повезујте да бисте наставили да користите 小蜗.",
     "@deviceDisconnectedNotificationBody": {
         "description": "Body text for device disconnected notification"
     },
@@ -8041,7 +8041,7 @@
     "@firmwareUpdateAvailable": {
         "description": "Title for firmware update available dialog"
     },
-    "firmwareUpdateAvailableDescription": "Ново ажурирање фирмвера ({version}) је доступно за ваш Omi уређај. Да ли желите да ажурирате сада?",
+    "firmwareUpdateAvailableDescription": "Ново ажурирање фирмвера ({version}) је доступно за ваш 小蜗 уређај. Да ли желите да ажурирате сада?",
     "@firmwareUpdateAvailableDescription": {
         "description": "Description for firmware update dialog with version parameter",
         "placeholders": {
@@ -8096,9 +8096,9 @@
     "@almostDone": {
         "description": "Migration is almost complete"
     },
-    "omiSays": "Omi каже",
+    "omiSays": "小蜗 каже",
     "@omiSays": {
-        "description": "Notification title for omi app messages"
+        "description": "Notification title for 小蜗 app messages"
     },
     "analyzingYourData": "Анализирам ваше податке…",
     "@analyzingYourData": {
@@ -8435,9 +8435,9 @@
     "@nextButton": {
         "description": "Button text to proceed to next step"
     },
-    "connectOmiDevice": "Повежи Omi уређај",
+    "connectOmiDevice": "Повежи 小蜗 уређај",
     "@connectOmiDevice": {
-        "description": "Button text to connect Omi device"
+        "description": "Button text to connect 小蜗 device"
     },
     "planSwitchingDescriptionWithTitle": "Прелазите са Неограниченог плана на {title}.",
     "@planSwitchingDescriptionWithTitle": {
@@ -8476,9 +8476,9 @@
     "@transcriptionJsonPlaceholder": {
         "description": "JSON configuration placeholder hint text in transcription settings"
     },
-    "transcriptionSourceOmi": "Omi",
+    "transcriptionSourceOmi": "小蜗",
     "@transcriptionSourceOmi": {
-        "description": "Tab title for Omi transcription source option"
+        "description": "Tab title for 小蜗 transcription source option"
     },
     "pricePlaceholder": "0.00",
     "@pricePlaceholder": {
@@ -8518,7 +8518,7 @@
             }
         }
     },
-    "actionItemReminderTitle": "Omi подсетник",
+    "actionItemReminderTitle": "小蜗 подсетник",
     "@actionItemReminderTitle": {
         "description": "Title for action item reminder notifications"
     },
@@ -8528,7 +8528,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -8538,7 +8538,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -8562,7 +8562,7 @@
     "@onboardingComplete": {
         "description": "Onboarding step title for completion"
     },
-    "onboardingWelcomeToOmi": "Добро дошли у Omi",
+    "onboardingWelcomeToOmi": "Добро дошли у 小蜗",
     "@onboardingWelcomeToOmi": {
         "description": "Onboarding step description for sign in"
     },
@@ -8701,9 +8701,9 @@
     },
     "accountSignInMethods": "Начини пријављивања",
     "accountAddSignInMethod": "Додај начин пријављивања",
-    "accountAddSignInMethodDetails": "Додајте начин пријављивања на овај Omi налог. Ваш пакет, снимци и интеграције остају на овом налогу.",
+    "accountAddSignInMethodDetails": "Додајте начин пријављивања на овај 小蜗 налог. Ваш пакет, снимци и интеграције остају на овом налогу.",
     "accountSignInConflictTitle": "Овај начин пријављивања припада другом налогу",
-    "accountSignInConflictDetails": "И даље сте на овом налогу. Сваки Omi налог задржава свој пакет, снимке и интеграције.",
+    "accountSignInConflictDetails": "И даље сте на овом налогу. Сваки 小蜗 налог задржава свој пакет, снимке и интеграције.",
     "accountSignInMethodAdded": "Начин пријављивања је додат",
     "authFailedToLinkGoogle": "Неуспешна повезивање са Google, молим покушајте поново.",
     "@authFailedToLinkGoogle": {
@@ -9338,21 +9338,21 @@
     "pairNewDevice": "Упари нов уређај",
     "dontSeeYourDevice": "Не видиш свој уређај?",
     "reportAnIssue": "Пријави проблем",
-    "pairingTitleOmi": "Укључи Omi",
+    "pairingTitleOmi": "Укључи 小蜗",
     "@pairingTitleOmi": {
-        "description": "Pairing title for Omi device"
+        "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "Притисните дугме и држите га док Omi не завибрира. Црвено светло значи да је уређај укључен и спреман за упаривање.",
+    "pairingDescOmi": "Притисните дугме и држите га док 小蜗 не завибрира. Црвено светло значи да је уређај укључен и спреман за упаривање.",
     "@pairingDescOmi": {
-        "description": "Pairing description for Omi device"
+        "description": "Pairing description for 小蜗 device"
     },
-    "pairingTitleOmiDevkit": "Постави Omi DevKit у режим паривања",
+    "pairingTitleOmiDevkit": "Постави 小蜗 DevKit у режим паривања",
     "@pairingTitleOmiDevkit": {
-        "description": "Pairing title for Omi DevKit"
+        "description": "Pairing title for 小蜗 DevKit"
     },
     "pairingDescOmiDevkit": "Притисни дугме једном да укључиш. LED ће трептати наранџасто када је у режиму паривања.",
     "@pairingDescOmiDevkit": {
-        "description": "Pairing description for Omi DevKit"
+        "description": "Pairing description for 小蜗 DevKit"
     },
     "pairingTitleOmiGlass": "Укључи Omi Glass",
     "@pairingTitleOmiGlass": {
@@ -9406,7 +9406,7 @@
     "@pairingTitleAppleWatch": {
         "description": "Pairing title for Apple Watch"
     },
-    "pairingDescAppleWatch": "Инсталирај и отвори Omi апликацију на Apple Watch, затим притисни \"Повежи\" у апликацији.",
+    "pairingDescAppleWatch": "Инсталирај и отвори 小蜗 апликацију на Apple Watch, затим притисни \"Повежи\" у апликацији.",
     "@pairingDescAppleWatch": {
         "description": "Pairing description for Apple Watch"
     },
@@ -9500,7 +9500,7 @@
     "@onboardingWhatIKnowAboutYouTitle": {
         "description": "Title for onboarding step that previews the memory graph"
     },
-    "onboardingWhatIKnowAboutYouDescription": "Ова мапа се ажурира док Omi учи из твојих разговора.",
+    "onboardingWhatIKnowAboutYouDescription": "Ова мапа се ажурира док 小蜗 учи из твојих разговора.",
     "@onboardingWhatIKnowAboutYouDescription": {
         "description": "Description for onboarding memory graph preview step"
     },
@@ -9554,7 +9554,7 @@
         "description": "Confirmation dialog message for cleaning today task deadlines"
     },
     "tasksOverdue": "Просрочени",
-    "phoneCallsWithOmi": "Телефонски позиви са Omi",
+    "phoneCallsWithOmi": "Телефонски позиви са 小蜗",
     "phoneCallsSubtitle": "Направи позиве са трансцирпцијом у реално време",
     "phoneSetupStep1Title": "Потврди твој телефонски број",
     "phoneSetupStep1Subtitle": "Позваћемо те да потврдимо да је твој",
@@ -9659,11 +9659,11 @@
     "@showTasksOnHomepage": {
         "description": "Description for show tasks toggle in developer settings"
     },
-    "phoneCallsUnlimitedOnly": "Телефонски позиви преко Omi",
+    "phoneCallsUnlimitedOnly": "Телефонски позиви преко 小蜗",
     "@phoneCallsUnlimitedOnly": {
         "description": "Title for the phone calls upsell sheet shown to non-unlimited users"
     },
-    "phoneCallsUpsellSubtitle": "Направи позиве преко Omi и добиј трансцирпцију у реално време, аутоматске резиме и више. Доступно искључиво за Unlimited план кориснике.",
+    "phoneCallsUpsellSubtitle": "Направи позиве преко 小蜗 и добиј трансцирпцију у реално време, аутоматске резиме и више. Доступно искључиво за Unlimited план кориснике.",
     "@phoneCallsUpsellSubtitle": {
         "description": "Subtitle explaining phone calls feature on upsell sheet"
     },
@@ -9732,7 +9732,7 @@
     "fairUse3Day": "3-дневно кољење",
     "fairUseWeekly": "Недељно кољење",
     "fairUseAboutTitle": "О честитој употреби",
-    "fairUseAboutBody": "Omi је направљен за личне разговоре, састанке и живе интеракције. Употреба се мери временом у којем говорите, а не временом повезивања. Ако је ваша употреба знатно већа од уобичајене личне употребе, прво ћете добити упозорење. Настављена интензивна употреба може успорити или ограничити транскрипцију.",
+    "fairUseAboutBody": "小蜗 је направљен за личне разговоре, састанке и живе интеракције. Употреба се мери временом у којем говорите, а не временом повезивања. Ако је ваша употреба знатно већа од уобичајене личне употребе, прво ћете добити упозорење. Настављена интензивна употреба може успорити или ограничити транскрипцију.",
     "fairUseCaseRefCopied": "{caseRef} копиран",
     "@fairUseCaseRefCopied": {
         "description": "Snackbar message when case reference is copied to clipboard",
@@ -9774,7 +9774,7 @@
         }
     },
     "improveConnectionTitle": "Побољшај повезивање",
-    "improveConnectionContent": "Побољшали смо како Omi остаје повезан са твојим уређајем. Да би активирао ово, молимо отиди на страницу Информације о уређају, притисни \"Одвежи уређај\" и затим поново упари твој уређај.",
+    "improveConnectionContent": "Побољшали смо како 小蜗 остаје повезан са твојим уређајем. Да би активирао ово, молимо отиди на страницу Информације о уређају, притисни \"Одвежи уређај\" и затим поново упари твој уређај.",
     "improveConnectionAction": "Разумем",
     "clockSkewWarning": "Сат твог уређаја је разликован за ~{minutes} мин. Провери подешавања датума и времена.",
     "@clockSkewWarning": {
@@ -9784,7 +9784,7 @@
             }
         }
     },
-    "omisStorage": "Omi складиште",
+    "omisStorage": "小蜗 складиште",
     "@omisStorage": {
         "description": "Label for device storage tier in sync pipeline"
     },
@@ -9837,7 +9837,7 @@
     "@cancelSyncQuestion": {
         "description": "Title for cancel sync confirmation dialog"
     },
-    "phoneStorageDesc": "Када се Omi поново повезује, снимци се аутоматски преносе на твој телефон као привремена складишна подручја пре слања.",
+    "phoneStorageDesc": "Када се 小蜗 поново повезује, снимци се аутоматски преносе на твој телефон као привремена складишна подручја пре слања.",
     "@phoneStorageDesc": {
         "description": "Description of phone storage in sync info sheet"
     },
@@ -9873,11 +9873,11 @@
     "@permissionEnable": {
         "description": "Action text to enable a permission"
     },
-    "permissionsPageDescription": "Omi користи ове дозволе да се повеже са уређајем, снима звук, ради у позадини, шаље подсетнике и бележи где су се разговори одвијали.",
+    "permissionsPageDescription": "小蜗 користи ове дозволе да се повеже са уређајем, снима звук, ради у позадини, шаље подсетнике и бележи где су се разговори одвијали.",
     "@permissionsPageDescription": {
         "description": "Description text shown at the bottom of the permissions page"
     },
-    "permissionsRequiredDescription": "Omi затреба неколико дозвола да функционише правилно. Молимо их допусти да наставиш.",
+    "permissionsRequiredDescription": "小蜗 затреба неколико дозвола да функционише правилно. Молимо их допусти да наставиш.",
     "@permissionsRequiredDescription": {
         "description": "Description for the permissions interstitial screen"
     },
@@ -10002,7 +10002,7 @@
     "@feedbackTitleFoundAlternative": {
         "description": "Feedback title when cancel reason is found alternative"
     },
-    "feedbackTitleNotUsing": "Шта би те учинило да више користиш Omi?",
+    "feedbackTitleNotUsing": "Шта би те учинило да више користиш 小蜗?",
     "@feedbackTitleNotUsing": {
         "description": "Feedback title when cancel reason is not using enough"
     },
@@ -10026,7 +10026,7 @@
     "@feedbackSubtitleFoundAlternative": {
         "description": "Feedback subtitle for found alternative"
     },
-    "feedbackSubtitleNotUsing": "Желимо да направимо Omi кориснијим за тебе.",
+    "feedbackSubtitleNotUsing": "Желимо да направимо 小蜗 кориснијим за тебе.",
     "@feedbackSubtitleNotUsing": {
         "description": "Feedback subtitle for not using enough"
     },
@@ -10143,20 +10143,20 @@
     "tasksSelectAll": "Изабери све",
     "tasksDeleteSelected": "Обриши {count} задатак(е)",
     "tasksMarkComplete": "Означено као завршено",
-    "appleHealthManageNote": "Omi приступа Apple Health-у преко Apple-овог HealthKit оквира. Приступ можете опозвати у било ком тренутку у подешавањима iOS-а.",
+    "appleHealthManageNote": "小蜗 приступа Apple Health-у преко Apple-овог HealthKit оквира. Приступ можете опозвати у било ком тренутку у подешавањима iOS-а.",
     "appleHealthConnectCta": "Повежи са Apple Health",
     "appleHealthDisconnectCta": "Прекини везу са Apple Health",
     "appleHealthConnectedBadge": "Повезано",
     "appleHealthFeatureChatTitle": "Разговарајте о свом здрављу",
-    "appleHealthFeatureChatDesc": "Питајте Omi о корацима, сну, откуцајима срца и тренинзима.",
+    "appleHealthFeatureChatDesc": "Питајте 小蜗 о корацима, сну, откуцајима срца и тренинзима.",
     "appleHealthFeatureReadOnlyTitle": "Приступ само за читање",
-    "appleHealthFeatureReadOnlyDesc": "Omi никада не уписује у Apple Health и не мења ваше податке.",
+    "appleHealthFeatureReadOnlyDesc": "小蜗 никада не уписује у Apple Health и не мења ваше податке.",
     "appleHealthFeatureSecureTitle": "Безбедна синхронизација",
-    "appleHealthFeatureSecureDesc": "Ваши Apple Health подаци се приватно синхронизују са Omi налогом.",
+    "appleHealthFeatureSecureDesc": "Ваши Apple Health подаци се приватно синхронизују са 小蜗 налогом.",
     "appleHealthDeniedTitle": "Приступ Apple Health-у одбијен",
-    "appleHealthDeniedBody": "Omi нема дозволу да чита ваше Apple Health податке. Омогућите га у iOS Подешавања → Приватност и безбедност → Health → Omi.",
+    "appleHealthDeniedBody": "小蜗 нема дозволу да чита ваше Apple Health податке. Омогућите га у iOS Подешавања → Приватност и безбедност → Health → 小蜗.",
     "deleteFlowReasonTitle": "Зашто одлазите?",
-    "deleteFlowReasonSubtitle": "Ваше повратне информације помажу нам да побољшамо Omi за све.",
+    "deleteFlowReasonSubtitle": "Ваше повратне информације помажу нам да побољшамо 小蜗 за све.",
     "deleteReasonPrivacy": "Бриге о приватности",
     "deleteReasonNotUsing": "Не користим довољно често",
     "deleteReasonMissingFeatures": "Недостају функције које су ми потребне",
@@ -10164,15 +10164,15 @@
     "deleteReasonFoundAlternative": "Користим нешто друго",
     "deleteReasonTakingBreak": "Само правим паузу",
     "deleteReasonOther": "Остало",
-    "deletePauseInsteadTitle": "Паузирати Omi уместо брисања?",
+    "deletePauseInsteadTitle": "Паузирати 小蜗 уместо брисања?",
     "deletePauseInsteadSubtitle": "Зауставите снимање и сачувајте све. Вратите се кад год пожелите.",
     "deletePauseRecordingLine": "Снимање се зауставља. Док сте одсутни, ништа ново се не снима.",
     "deletePauseKeepLine": "Ваше успомене, разговори и апликације остају онакви какви јесу.",
     "deletePauseReturnLine": "Остајете пријављени. Наставите снимање кад год пожелите. Ваша претплата остаје непромењена.",
-    "pauseOmiButton": "Паузирај Omi",
+    "pauseOmiButton": "Паузирај 小蜗",
     "continueDeletingButton": "Настави брисање",
     "deleteFlowFeedbackTitle": "Реците нам више",
-    "deleteFlowFeedbackSubtitle": "Шта би учинило да Omi ради за вас?",
+    "deleteFlowFeedbackSubtitle": "Шта би учинило да 小蜗 ради за вас?",
     "deleteFlowFeedbackHint": "Опционо — ваше мисли нам помажу да направимо бољи производ.",
     "deleteFlowConfirmTitle": "Избрисати ваш налог?",
     "deleteFlowConfirmSubtitle": "Ово не може да се поништи, чак ни уз помоћ подршке.",
@@ -10221,13 +10221,13 @@
     "chatUsageCostNoLimit": "Ћаскање: {used} искоришћено овог месеца",
     "chatUsageMessages": "Ћаскање: {used} / {limit} порука овог месеца",
     "chatUsageMessagesNoLimit": "Ћаскање: {used} порука овог месеца",
-    "chatQuotaSubtitle": "AI chat messages used with Omi this month.",
-    "chatQuotaExceededReply": "Достигли сте свој месечни лимит. Надоградите да наставите да разговарате са Omi без ограничења.",
+    "chatQuotaSubtitle": "AI chat messages used with 小蜗 this month.",
+    "chatQuotaExceededReply": "Достигли сте свој месечни лимит. Надоградите да наставите да разговарате са 小蜗 без ограничења.",
     "batteryHistory": "Батерија",
     "day": "Дан",
     "noBatteryDataYet": "Још нема података о батерији",
     "week": "Недеља",
-    "voiceResponseAudio": "Прочитај Omi одговор наглас",
+    "voiceResponseAudio": "Прочитај 小蜗 одговор наглас",
     "voiceResponseMode": "Гласовни одговор",
     "voiceResponseModeTitle": "Када изговарати одговоре",
     "voiceResponseOff": "Искључено",
@@ -10239,7 +10239,7 @@
         "description": "Section header for memory knowledge graph on home page"
     },
     "voiceMode": "Гласовни режим",
-    "quickActionAskOmi": "Питајте Omi bilo što",
+    "quickActionAskOmi": "Питајте 小蜗 bilo što",
     "record": "Сними",
     "stop": "Заустави",
     "recordWithPhoneMic": "Снимај микрофоном телефона",
@@ -10273,28 +10273,28 @@
     "syncStatusWaiting": "Чека синхронизацију",
     "syncStatusRetrying": "Обрада није успела — нови покушај",
     "syncStatusFailed": "Неуспело — додирните Покушај поново",
-    "syncStatusTooOld": "Превише стара за синхронизацију — Omi не може да је прихвати",
+    "syncStatusTooOld": "Превише стара за синхронизацију — 小蜗 не може да је прихвати",
     "syncStatusFileUnavailable": "Датотека није доступна",
-    "syncStatusUploaded": "Отпремљено · обрада на Omi",
+    "syncStatusUploaded": "Отпремљено · обрада на 小蜗",
     "noRecordingsYet": "Још нема снимака",
     "syncInProgress": "Синхронизација у току",
     "deleteWhileProcessingTitle": "Још се обрађује",
-    "deleteWhileProcessingMessage": "Овај снимак је већ отпремљен и Omi га обрађује. Брисање овде уклања копију са телефона. Ако обрада не успе, Omi неће моћи поново да покуша са овог телефона.",
+    "deleteWhileProcessingMessage": "Овај снимак је већ отпремљен и 小蜗 га обрађује. Брисање овде уклања копију са телефона. Ако обрада не успе, 小蜗 неће моћи поново да покуша са овог телефона.",
     "syncCardAllBackedUp": "Сви снимци синхронизовани",
     "syncCardReadyCount": "{count, plural, one{1 снимак спреман за синхронизацију} few{{count} снимка спремна за синхронизацију} other{{count} снимака спремно за синхронизацију}}",
-    "syncCardProcessing": "Обрада у Omi…",
+    "syncCardProcessing": "Обрада у 小蜗…",
     "syncCardWaitingInternet": "Чекање интернета",
     "syncCardNeedsAttention": "{count, plural, one{{count} снимак захтева пажњу} few{{count} снимка захтевају пажњу} other{{count} снимака захтева пажњу}}",
-    "syncFlowIntro": "Снимци се преносе са вашег уређаја на овај телефон и чувају локално, а затим отпремају на Omi сервер где се транскрибују и претварају у разговоре.",
+    "syncFlowIntro": "Снимци се преносе са вашег уређаја на овај телефон и чувају локално, а затим отпремају на 小蜗 сервер где се транскрибују и претварају у разговоре.",
     "syncStepUpload": "Синхронизација",
-    "syncStepUploadDesc": "Ваш снимак се шаље на Omi сервер",
+    "syncStepUploadDesc": "Ваш снимак се шаље на 小蜗 сервер",
     "syncStepProcess": "Транскрипција",
-    "syncStepProcessDesc": "Omi претвара звук у разговор",
+    "syncStepProcessDesc": "小蜗 претвара звук у разговор",
     "syncStepBackedUp": "Разговор је спреман",
     "syncStepBackedUpDesc": "Пронађи га у Разговори",
     "syncFailureFootnote": "Ако обрада не успе, снимак се аутоматски понавља при следећој синхронизацији.",
     "syncStatusConversationCreated": "Разговор је направљен",
-    "syncCardUploadingTitle": "Отпремање на Omi",
+    "syncCardUploadingTitle": "Отпремање на 小蜗",
     "syncCardDownloadingTitle": "Преузимање са вашег уређаја",
     "syncStatusOnDevice": "На вашем уређају",
     "syncStatusDownloadingFromDevice": "Преузимање са вашег уређаја",
@@ -10306,7 +10306,7 @@
     "syncProcessingBackgroundHint": "Ово се наставља у позадини — можете напустити овај екран.",
     "syncCardRateLimited": "Достигнут је лимит фер коришћења — синхронизација ће се аутоматски наставити",
     "syncCardThrottlePaused": "Синхронизација је накратко паузирана — наставиће се аутоматски",
-    "syncCardBackendBusy": "Omi сервери су заузети — ваши снимци ће се синхронизовати чим се ослободи капацитет",
+    "syncCardBackendBusy": "小蜗 сервери су заузети — ваши снимци ће се синхронизовати чим се ослободи капацитет",
     "unableToDetermineFirmwareVersion": "Није могуће одредити тренутну верзију фирмвера",
     "applyCodeToCurrentPlan": "Примени на тренутни план",
     "subscriptionCodeResult": "{result, select, applied{Код је примењен на ваш тренутни план.} refused{Овај код није могуће применити. Проверите код и потребан план.} conflict{Код је већ искоришћен или ваш план већ има попуст.} rateLimited{Превише покушаја. Сачекајте и покушајте касније.} other{Код није примењен. Покушајте поново.}}",
@@ -10314,21 +10314,21 @@
     "enterPromoCode": "Унесите промо код",
     "invalidPromotionCode": "Неважећи промо код.",
     "backgroundModeTitle": "Позадински режим",
-    "backgroundModeDescription": "Задржите Omi снимање чак и када је апликација потпуно затворена.",
+    "backgroundModeDescription": "Задржите 小蜗 снимање чак и када је апликација потпуно затворена.",
     "regenerateRecap": "Поново генериши резиме",
     "recapRegeneratedSnackbar": "Резиме је поново генерисан",
     "recapRegenerateFailed": "Није могуће поново генерисати резиме. Покушајте поново касније.",
     "recapRegenerateCooldown": "Сачекајте неколико секунди пре поновног генерисања.",
     "recapRegenerateNoConversations": "Нема разговора за сумирање за овај дан.",
-    "syncCustomSttWarningTitle": "Синхронизација користи Omi транскрипцију",
-    "syncCustomSttWarningMessage": "Користите сопственог пружаоца транскрипције. Синхронизација ових снимака их транскрибује на Omi серверима и рачунају се у лимит транскрипције вашег плана.",
+    "syncCustomSttWarningTitle": "Синхронизација користи 小蜗 транскрипцију",
+    "syncCustomSttWarningMessage": "Користите сопственог пружаоца транскрипције. Синхронизација ових снимака их транскрибује на 小蜗 серверима и рачунају се у лимит транскрипције вашег плана.",
     "chestCameraTitle": "Нагрудна камера",
     "chestCameraDescription": "Током снимања, на сваких 30 секунди тихо узима једну фотографију задњом камером за АИ опис сцене",
     "chestCameraVideoTitle": "Видео режим",
     "chestCameraVideoDescription": "Уместо статичних фотографија, сваки пут снима клип од 30 секунди; први кадар се шаље као кључни кадар са прецизним временским жигом за поравнање реченица",
     "transcribeLaterTitle": "Transkripcija kasnije",
     "transcribeLaterDescription": "Снимајте сада, транскрибујте када желите. До тада звук остаје на вашем телефону.",
-    "transcribeLaterNote": "Radi sa mikrofonom telefona i sa Omi i Limitless uređajima. Zvuk ostaje na vašem telefonu dok ne odlučite da ga otpremite.",
+    "transcribeLaterNote": "Radi sa mikrofonom telefona i sa 小蜗 i Limitless uređajima. Zvuk ostaje na vašem telefonu dok ne odlučite da ga otpremite.",
     "transcribeLaterStorageFull": "Na telefonu je ostalo malo prostora, pa je snimanje pauzirano. Oslobodite prostor ili otpremite snimke i automatski će se nastaviti.",
     "unmute": "Uključi zvuk",
     "newRecording": "Novi snimak",
@@ -10337,15 +10337,15 @@
     "captureModeLater": "Касније",
     "captureModeLiveDescription": "Транскрибујте у реалном времену док говорите.",
     "captureModeLaterDescription": "Сачувајте звук сада и транскрибујте кад год желите.",
-    "backgroundModeUnavailable": "Режим у позадини није доступан јер није повезан компатибилан уређај. Повежите Omi, OpenGlass или Friend Pendant уређај да бисте користили ову функцију.",
+    "backgroundModeUnavailable": "Режим у позадини није доступан јер није повезан компатибилан уређај. Повежите 小蜗, OpenGlass или Friend Pendant уређај да бисте користили ову функцију.",
     "memoryThisDevice": "Овај уређај",
     "memoryThisIphone": "Овај iPhone",
     "memoryThisPhone": "Овај телефон",
     "memoryProvenanceMac": "Mac",
     "memoryProvenanceIphone": "iPhone",
     "memoryProvenanceAndroid": "Android",
-    "deviceTutorial": "Како да користите Omi",
-    "deviceOnboardingAskQuestionTitle": "Поставите Omi-ју питање",
+    "deviceTutorial": "Како да користите 小蜗",
+    "deviceOnboardingAskQuestionTitle": "Поставите 小蜗-ју питање",
     "deviceOnboardingAskQuestionSubtitle": "Притисните дугме једном, изговорите питање, па притисните поново када завршите",
     "deviceOnboardingProcessingQuestion": "Обрада вашег питања…",
     "deviceOnboardingListening": "Слушам…",
@@ -10366,10 +10366,10 @@
     "deviceOnboardingStarConversation": "Означи звездицом текући разговор",
     "deviceOnboardingStarConversationDesc": "Означите разговор као важан",
     "deviceOnboardingSingleTapHint": "То је био један додир — покушајте да брзо додирнете двапут!",
-    "deviceOnboardingTryDoubleTap": "Покушајте сада! Двапут додирните свој Omi",
+    "deviceOnboardingTryDoubleTap": "Покушајте сада! Двапут додирните свој 小蜗",
     "deviceOnboardingContinue": "Настави",
     "deviceOnboardingFinish": "Заврши",
-    "deviceOnboardingIntroTitle": "Упознајте свој Omi",
+    "deviceOnboardingIntroTitle": "Упознајте свој 小蜗",
     "deviceOnboardingIntroSubtitle": "Кратак практични водич.",
     "deviceOnboardingIntroDuration": "Око 2 минута",
     "quoteJumpToTime": "Иди на {duration}",
@@ -10390,15 +10390,15 @@
     },
     "pendantStorageAlmostFull": "Memorija priveska je skoro puna — držite aplikaciju otvorenom radi sinhronizacije.",
     "connectRayBanMeta": "Повежи Ray-Ban Meta",
-    "raybanMetaSetupDescription": "Користите Ray-Ban Meta наочаре као Omi уређај за снимање разговора и визуелног контекста. Omi ће отворити Meta AI апликацију да повеже ваше наочаре.",
+    "raybanMetaSetupDescription": "Користите Ray-Ban Meta наочаре као 小蜗 уређај за снимање разговора и визуелног контекста. 小蜗 ће отворити Meta AI апликацију да повеже ваше наочаре.",
     "raybanMetaOpenMetaAI": "Повежи преко Meta AI",
     "raybanMetaWaitingForMetaAI": "Завршите повезивање у Meta AI апликацији, а затим се вратите овде.",
     "raybanMetaCheckAgain": "Провери поново",
     "raybanMetaAllowCamera": "Дозволи камеру на наочарима",
-    "raybanMetaCameraExplanation": "Omi користи камеру ваших наочара да дода фотографије вашим разговорима. Ово можете прескочити и користити само звук.",
+    "raybanMetaCameraExplanation": "小蜗 користи камеру ваших наочара да дода фотографије вашим разговорима. Ово можете прескочити и користити само звук.",
     "raybanMetaSkipForNow": "Прескочи за сада",
     "raybanMetaAudioOnlyTitle": "Ray-Ban Meta режим само за звук",
-    "raybanMetaAudioOnlyExplanation": "Ова верзија Omi може да користи микрофон ваших наочара преко Bluetooth. Снимање фотографија захтева Meta програмерску верзију Omi.",
+    "raybanMetaAudioOnlyExplanation": "Ова верзија 小蜗 може да користи микрофон ваших наочара преко Bluetooth. Снимање фотографија захтева Meta програмерску верзију 小蜗.",
     "raybanMetaMusicPauseNote": "Музика на вашем телефону се паузира док се микрофон наочара користи.",
     "raybanMetaContinue": "Настави",
     "raybanMetaCapturePhoto": "Направи фотографију",
@@ -10423,7 +10423,7 @@
     "phoneMicOfflineFallbackMessage": "Nema veze — snima se lokalno. Biće transkribovano kada ponovo budete na mreži.",
     "dataEncryptedBanner": "Ваши подаци су подразумевано заштићени јаким шифровањем, а ви контролишете како се чувају и користе.",
     "rayBanMetaMicPickerTitle": "Изаберите микрофон Ray-Ban Meta",
-    "rayBanMetaMicPickerDescription": "Изаберите Bluetooth микрофон наочара. Музика се паузира док га Omi користи.",
+    "rayBanMetaMicPickerDescription": "Изаберите Bluetooth микрофон наочара. Музика се паузира док га 小蜗 користи.",
     "rayBanMetaMicPickerEmpty": "Није пронађен ниједан Bluetooth микрофон. Повежите наочаре у подешавањима iPhone-а и покушајте поново.",
     "rayBanMetaMicPickerLoadError": "Bluetooth микрофони нису могли да се учитају. Проверите да ли је Bluetooth укључен и покушајте поново.",
     "rayBanMetaMicPickerConnectError": "Повезивање са тим микрофоном није успело. Проверите да ли је повезан у подешавањима iPhone-а.",
@@ -10483,7 +10483,7 @@
     "noDesktopAccess": "Не ради на рачунару",
     "annualBillingSummary": "{months} месеци / {price}",
     "monthsFreeBadge": "{count, plural, one{{count} месец бесплатно} few{{count} месеца бесплатно} other{{count} месеци бесплатно}}",
-    "freemiumLimitsIntro": "Omi је бесплатан, али бесплатна верзија има ограничења која утичу на ваше искуство:",
+    "freemiumLimitsIntro": "小蜗 је бесплатан, али бесплатна верзија има ограничења која утичу на ваше искуство:",
     "downgradeLimitDelayNotRealTime": "Кашњење од 5-7 секунди (није у реалном времену)",
     "downgradeToFreemiumAction": "Пређите на бесплатну верзију",
     "getFreeUnlimitedAccess": "Добијте Omi Pro бесплатно",
@@ -10493,20 +10493,20 @@
     "unpinAsBaseline": "Откачи са основе",
     "baselineMemory": "Основна меморија",
     "accountCutoverUpdateRequiredTitle": "Je vyžadována aktualizace",
-    "accountCutoverUpdateRequiredMessage": "Nainstalujte nejnovější aplikaci Omi, abyste mohli pokračovat po migraci účtu.",
+    "accountCutoverUpdateRequiredMessage": "Nainstalujte nejnovější aplikaci 小蜗, abyste mohli pokračovat po migraci účtu.",
     "accountCutoverMigrationInProgressTitle": "Probíhá migrace",
     "accountCutoverMigrationInProgressMessage": "Váš účet se migrací. Produktové funkce jsou pozastaveny až do dokončení migrace.",
     "accountCutoverMigrationRollbackMessage": "Váš účet je po vrácení migrace v režimu údržby. Novější data mohou být izolována.",
     "accountCutoverOpenStore": "Otevřít obchod",
     "chatScopeAbout": "О: {title}",
     "askAboutThisConversation": "Питај о овоме",
-    "sendRawAudioToOmi": "Шаљи необрађени звук у Omi",
-    "sendRawAudioToOmiDescription": "Искључите да бисте спречили слање необрађеног звука у Omi. Транскрипти и подаци потребни за функције у облаку и даље се могу слати у Omi.",
+    "sendRawAudioToOmi": "Шаљи необрађени звук у 小蜗",
+    "sendRawAudioToOmiDescription": "Искључите да бисте спречили слање необрађеног звука у 小蜗. Транскрипти и подаци потребни за функције у облаку и даље се могу слати у 小蜗.",
     "findDevice": "Пронађи",
     "diagnosticsShareFailed": "Dijagnostiku nije bilo moguće podeliti. Pokušaj ponovo.",
     "appDisabledTitle": "Ova aplikacija je onemogućena i ne može da se instalira.",
     "appDisabledWebhookFailures": "Njena krajnja tačka nije radila 72 sata zaredom, pa je isporuka zaustavljena.",
-    "appDisabledGeneric": "Onemogućila ju je Omi.",
+    "appDisabledGeneric": "Onemogućila ju je 小蜗.",
     "appDisabledOwnerHint": "Prvo popravi krajnju tačku — ponovno omogućavanje iznova proverava svaki podešeni URL.",
     "appReEnable": "Ponovo omogući",
     "appReEnableFailedTitle": "Ponovno omogućavanje nije uspelo",
@@ -10546,7 +10546,7 @@
         "description": "Filter option for retained memory history"
     },
     "tapPlusToStartRecording": "Додирните дугме за снимање да започнете снимање",
-    "speechProfileEnrollmentPrompt": "Да би Omi знао који је глас ваш — причајте о било чему око 5 секунди.",
+    "speechProfileEnrollmentPrompt": "Да би 小蜗 знао који је глас ваш — причајте о било чему око 5 секунди.",
     "home": "Почетна",
     "failedToUpdateBaselineStatus": "Није могуће ажурирати ову успомену. Пробајте поново.",
     "unstarConversation": "Уклони звездицу са разговора",
@@ -10645,15 +10645,15 @@
     "phoneContactsAccessTitle": "Дозволи приступ контактима",
     "phoneSelectCountryTitle": "Изабери државу",
     "phoneNoVerifiedNumbersTitle": "Нема потврђених бројева",
-    "phoneNoVerifiedNumbersMessage": "Потврдите свој број да бисте звали преко Omi.",
+    "phoneNoVerifiedNumbersMessage": "Потврдите свој број да бисте звали преко 小蜗.",
     "phoneDeleteNumberFailed": "Није могуће избрисати овај број",
     "forgetDeviceConfirmTitle": "Заборавити уређај?",
-    "forgetDeviceConfirmMessage": "Omi више неће повезивати овај уређај.",
+    "forgetDeviceConfirmMessage": "小蜗 више неће повезивати овај уређај.",
     "deviceForgottenMessage": "Уређај је заборављен",
     "unpairDeviceConfirmTitle": "Раскинути упаривање уређаја?",
     "rollBack": "Врати",
     "dataRateKbps": "{rate} kbps",
-    "diagnosticsExportTitle": "Дијагностика Omi уређаја",
+    "diagnosticsExportTitle": "Дијагностика 小蜗 уређаја",
     "diagnosticsFailBadge": "Неуспешно",
     "diagnosticsReconnectedIn": "поново повезано за {duration}",
     "timeCompactDays": "{count}д",
@@ -10682,7 +10682,7 @@
     "flashCustomFirmware": "Инсталирај прилагођени фирмвер",
     "flashCustomFirmwareDescription": "Инсталирајте прилагођене верзије фирмвера",
     "selectFirmwareZip": "Изаберите ZIP датотеку фирмвера",
-    "customFirmwareWarning": "Прилагођени фирмвер може трајно да оштети уређај. Проверите да ли је ово исправна верзија Omi фирмвера и не прекидајте везу током ажурирања.",
+    "customFirmwareWarning": "Прилагођени фирмвер може трајно да оштети уређај. Проверите да ли је ово исправна верзија 小蜗 фирмвера и не прекидајте везу током ажурирања.",
     "firmwareFlashed": "Фирмвер је инсталиран",
     "deviceWillRestart": "Уређај ће се поново покренути.",
     "exportFailedTryAgain": "Извоз није успео. Покушајте поново.",
@@ -10697,7 +10697,7 @@
     "permissionBlockedHint": "Искључено у Подешавањима. Дозволите то тамо да бисте ово користили.",
     "useDifferentAccount": "Користи други налог",
     "onboardingStepOf": "Корак {current} од {total}",
-    "onboardingCompleteMessage": "Оставите Omi да ради неколико дана. Ваши разговори, успомене и задаци почеће да се попуњавају.",
+    "onboardingCompleteMessage": "Оставите 小蜗 да ради неколико дана. Ваши разговори, успомене и задаци почеће да се попуњавају.",
     "cantFindDeviceHint": "Не можете да пронађете уређај? Проверите да ли је укључен и близу телефона, па поново претражите.",
     "scanAgain": "Претражи поново",
     "howToPair": "Како упарити",
@@ -10731,15 +10731,15 @@
     "showPassword": "Прикажи лозинку",
     "hidePassword": "Сакриј лозинку",
     "appNotFoundOrRemoved": "Ова апликација више није доступна",
-    "startupFailedTitle": "Omi није успео да се покрене",
-    "startupFailedMessage": "Нешто је пошло по злу током покретања Omi-ја. Проверите везу, а затим покушајте поново.",
-    "startupFailedConfigMessage": "Ова верзија Omi-ја има проблем са конфигурацијом. Није у питању проблем са вашим уређајем. Контактирајте подршку и приложите детаље испод.",
+    "startupFailedTitle": "小蜗 није успео да се покрене",
+    "startupFailedMessage": "Нешто је пошло по злу током покретања 小蜗-ја. Проверите везу, а затим покушајте поново.",
+    "startupFailedConfigMessage": "Ова верзија 小蜗-ја има проблем са конфигурацијом. Није у питању проблем са вашим уређајем. Контактирајте подршку и приложите детаље испод.",
     "discardRecordingTitle": "Одбацити снимање?",
     "discardRecordingMessage": "Ваш узорак гласа још није сачуван. Ако сада изађете, биће одбачен.",
     "keepRecording": "Настави снимање",
     "view": "Прикажи",
     "appDataAccessTitle": "Дозволити приступ апликацији {appName}?",
-    "appDataAccessMessage": "{appName} ће примати ваше разговоре, успомене и снимке на серверу свог програмера. Omi није одговоран за то како се ти подаци тамо користе.",
+    "appDataAccessMessage": "{appName} ће примати ваше разговоре, успомене и снимке на серверу свог програмера. 小蜗 није одговоран за то како се ти подаци тамо користе.",
     "appDisabledNamed": "{appName} је онемогућена",
     "appRatingCount": "{count, plural, =1{1 оцена} other{{count} оцена}}",
     "previewImageLabel": "Снимак екрана {index} од {total}",
@@ -10752,7 +10752,7 @@
     "removeAttachment": "Уклони прилог",
     "chatRemoveSelectedText": "Уклони цитирани текст",
     "chatOfflineHint": "Нисте на мрежи. Поново се повежите да бисте слали поруке.",
-    "chatReplyFailed": "Omi није могао да одговори. Проверите везу и покушајте поново.",
+    "chatReplyFailed": "小蜗 није могао да одговори. Проверите везу и покушајте поново.",
     "disableAppNamed": "Онемогући {appName}",
     "whatWentWrong": "Шта није у реду?",
     "selectAReason": "Изаберите разлог",
@@ -10818,7 +10818,7 @@
     "recordingAndTranscription": "Снимање и препис",
     "notificationsAndDisplay": "Обавештења и приказ",
     "helpAndAbout": "Помоћ и о апликацији",
-    "speakerTagPromptTitle": "Помозите Omi-ју да препознаје гласове",
+    "speakerTagPromptTitle": "Помозите 小蜗-ју да препознаје гласове",
     "speakerTagPromptIsThisYou": "Да ли сте то били ви?",
     "speakerTagPromptIsThisPerson": "Да ли је ово {name}?",
     "speakerTagPromptWhoIsThis": "Ко је ово?",
@@ -10829,14 +10829,14 @@
     "speakerTagPromptNotSure": "Нисам сигуран",
     "speakerTagPromptPlayClip": "Пусти исечак",
     "speakerTagPromptSaveVoicesTitle": "Запамти гласове особа које именујеш",
-    "speakerTagPromptSaveVoicesBody": "Omi чува кратак узорак гласа да би их следећи пут препознао. Ово можете променити било када у Подешавањима.",
-    "speakerTagPromptThanks": "Хвала! Omi ће све боље препознавати гласове.",
+    "speakerTagPromptSaveVoicesBody": "小蜗 чува кратак узорак гласа да би их следећи пут препознао. Ово можете променити било када у Подешавањима.",
+    "speakerTagPromptThanks": "Хвала! 小蜗 ће све боље препознавати гласове.",
     "speakerTagPromptNameHint": "Име особе",
     "speakerTagPromptClipUnavailable": "Није могуће пустити овај исечак",
     "speakerTagPromptAnswerFailed": "Чување није успело. Покушајте поново.",
     "voiceSettingsAskToTag": "Тражи од мене да означим гласове",
-    "voiceSettingsAskToTagSubtitle": "Повремено Omi пита ко је говорио у вашим недавним разговорима",
-    "voiceSettingsSaveOthersSubtitle": "Када некога именујете, Omi чува кратак узорак гласа да би га следећи пут препознао",
+    "voiceSettingsAskToTagSubtitle": "Повремено 小蜗 пита ко је говорио у вашим недавним разговорима",
+    "voiceSettingsSaveOthersSubtitle": "Када некога именујете, 小蜗 чува кратак узорак гласа да би га следећи пут препознао",
     "leaveBlank": "Оставите празно",
     "mcpOAuthSetup": "На claude.ai додајте прилагођени конектор и налепите URL сервера. Ако Claude тражи напредни OAuth Client ID, користите вредност испод и оставите тајну празном — никада не користите свој MCP API кључ као OAuth тајну.",
     "claudeCode": "Claude Code",
@@ -10851,7 +10851,7 @@
     "finish": "Заврши",
     "pendantPausedResumesWhenYouFinish": "Привезак паузиран · наставља када завршите",
     "pendantIsListeningTitle": "Ваш привезак слуша",
-    "oneSourceAtATime": "Omi снима само из једног извора истовремено.",
+    "oneSourceAtATime": "小蜗 снима само из једног извора истовремено.",
     "recordWithPhoneInstead": "Уместо тога снимај телефоном",
     "pendantPausesUntilYouFinish": "Привезак је паузиран док не завршите",
     "pendantPausesDuringCall": "Привезак је паузиран током позива",
@@ -10859,32 +10859,32 @@
     "recordWith": "Снимај помоћу",
     "moreWaysToRecord": "Више начина снимања",
     "openCall": "Отвори позив",
-    "captureRecoveryBannerTitle": "Omi не шаље звук",
+    "captureRecoveryBannerTitle": "小蜗 не шаље звук",
     "phoneRecordingBlockedByPendantBatch": "Zaustavite Transcribe Later na privesku pre snimanja telefonom.",
     "captureNotTranscribing": "Нема транскрипције",
     "captureAudioSavedTranscribesLater": "Звук је сачуван, транскрипција касније",
     "captureBannerTryReconnect": "Покушај поново да повежеш",
     "captureBannerRetrySync": "Понови синхронизацију",
-    "captureWedgeBleExplanation": "Bluetooth веза са вашим Omi је стала, па звук не стиже до апликације. Omi наставља да снима на уређају и синхронизоваће се када се веза опорави. Поновни покушај поново успоставља везу; ако и даље не успева, проверите уређај у Подешавања > Уређај.",
+    "captureWedgeBleExplanation": "Bluetooth веза са вашим 小蜗 је стала, па звук не стиже до апликације. 小蜗 наставља да снима на уређају и синхронизоваће се када се веза опорави. Поновни покушај поново успоставља везу; ако и даље не успева, проверите уређај у Подешавања > Уређај.",
     "captureConnecting": "Повезивање…",
     "captureNoAudioDetail": "Привезак је повезан, али звук не стиже до вашег телефона",
-    "captureIngressNeedsReconnect": "Аудио не стиже до апликације — поново повежите Omi",
-    "captureIngressNeedsReconnectExplanation": "Апликација више не може да прима аудио са Omi уређаја и није успела аутоматски да поврати везу. Искључите и поново повежите уређај — у подешавањима уређаја или га искључите и укључите. Аудио сачуван на уређају синхронизоваће се касније.",
+    "captureIngressNeedsReconnect": "Аудио не стиже до апликације — поново повежите 小蜗",
+    "captureIngressNeedsReconnectExplanation": "Апликација више не може да прима аудио са 小蜗 уређаја и није успела аутоматски да поврати везу. Искључите и поново повежите уређај — у подешавањима уређаја или га искључите и укључите. Аудио сачуван на уређају синхронизоваће се касније.",
     "captureStillRecording": "Снимање се наставља",
     "captureMicInUseElsewhere": "Микрофон користи друга апликација",
-    "captureMicInterruptedDetail": "Позив или друга апликација преузела је микрофон, па Omi тренутно не чује. Omi ће сам наставити кад микрофон буде слободан. Све снимљено до сада је безбедно.",
-    "captureCustomSttUnreachableDetail": "Ваша прилагођена услуга претварања говора у текст није доступна. Omi чува звук на овом телефону и послаће га кад се услуга врати. Ништа се не губи.",
+    "captureMicInterruptedDetail": "Позив или друга апликација преузела је микрофон, па 小蜗 тренутно не чује. 小蜗 ће сам наставити кад микрофон буде слободан. Све снимљено до сада је безбедно.",
+    "captureCustomSttUnreachableDetail": "Ваша прилагођена услуга претварања говора у текст није доступна. 小蜗 чува звук на овом телефону и послаће га кад се услуга врати. Ништа се не губи.",
     "captureStarting": "Покретање…",
     "capturePhoneStorageFull": "Меморија телефона је пуна",
     "captureStorageAlmostFull": "Меморија је скоро пуна",
     "participantsSummaryUncounted": "{name} и други",
-    "deviceOnboardingVoiceReplyTitle": "Чујте Omi одговоре",
+    "deviceOnboardingVoiceReplyTitle": "Чујте 小蜗 одговоре",
     "deviceOnboardingVoiceReplySample": "Разумем. Ваш следећи састанак почиње за двадесет минута.",
     "deviceOnboardingAllSetTitle": "Све је спремно",
     "deviceOnboardingAllSetSubtitle": "Додирните ред да бисте га прегледали или променили.",
     "deviceOnboardingAllSetSinglePressBadge": "1×",
     "deviceOnboardingAllSetDoublePressBadge": "2×",
-    "deviceOnboardingVoiceReplySubtitle": "Када питате помоћу дугмета, Omi може да прочита свој одговор наглас.",
+    "deviceOnboardingVoiceReplySubtitle": "Када питате помоћу дугмета, 小蜗 може да прочита свој одговор наглас.",
     "deviceOnboardingVoiceReplyPreviewIdle": "Чуј свој последњи одговор",
     "deviceOnboardingVoiceReplyPreviewPlaying": "Пуштање вашег последњег одговора...",
     "deviceOnboardingVoiceReplyPreviewThroughDevice": "Преко {device}",
@@ -10893,9 +10893,9 @@
     "deviceOnboardingVoiceReplyOffDescription": "Одговори остају на екрану. Ништа се не говори.",
     "deviceOnboardingVoiceReplyHeadphonesDescription": "Приватно. Говори само преко AirPods, Bluetooth или жичаних слушалица.",
     "deviceOnboardingVoiceReplyAlwaysDescription": "Користи звучник телефона када нису повезане слушалице.",
-    "deviceOnboardingVoiceReplyStatusOff": "Omi ће ћутати. Одговори се и даље појављују у апликацији.",
-    "deviceOnboardingVoiceReplyStatusHeadphonesConnected": "{device} повезан. Omi ће говорити овде.",
-    "deviceOnboardingVoiceReplyStatusHeadphonesDisconnected": "Нису повезане слушалице. Omi ћути док не повежете неке.",
+    "deviceOnboardingVoiceReplyStatusOff": "小蜗 ће ћутати. Одговори се и даље појављују у апликацији.",
+    "deviceOnboardingVoiceReplyStatusHeadphonesConnected": "{device} повезан. 小蜗 ће говорити овде.",
+    "deviceOnboardingVoiceReplyStatusHeadphonesDisconnected": "Нису повезане слушалице. 小蜗 ћути док не повежете неке.",
     "deviceOnboardingVoiceReplyStatusAlwaysHeadphones": "Репродуцира преко {device}.",
     "deviceOnboardingVoiceReplyStatusAlwaysSpeaker": "Свира наглас преко звучника телефона.",
     "deviceOnboardingVoiceReplySettingsHint": "Ово можете променити било када у {settings} › {voiceResponse}",
@@ -10922,7 +10922,7 @@
     "appearanceDark": "Tamno",
     "chatDiscardRecording": "Одбаци",
     "voiceQuestionNoSpeech": "Нисам разумео — покушајте поново",
-    "siriIndexSetting": "Use Omi with Siri & Apple Intelligence",
+    "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
     "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
     "sendToSupport": "Send to support",
     "deviceDiagnosticsUploadDescription": "Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.",
@@ -10970,15 +10970,15 @@
     "whatDoYouWantToKnow": "Šta želite da znate?",
     "askSuggestDecide": "Šta sam danas odlučio?",
     "askSuggestOwe": "Šta još dugujem ljudima?",
-    "askSuggestNotice": "Šta je Omi primetio?",
+    "askSuggestNotice": "Šta je 小蜗 primetio?",
     "pastChats": "Prethodni razgovori",
     "newChat": "Novi razgovor",
     "startFresh": "Počni ispočetka",
-    "noPastChats": "Vaši razgovori sa Omijem pojavljuju se ovde.",
+    "noPastChats": "Vaši razgovori sa 小蜗jem pojavljuju se ovde.",
     "deleteChatQuestion": "Izbrisati ovaj razgovor?",
     "deleteChatMessage": "Trajno nestaje iz prethodnih razgovora.",
     "deleteChat": "Izbriši razgovor",
-    "appsAskWith": "Pitaj Omi uz",
+    "appsAskWith": "Pitaj 小蜗 uz",
     "conversationsTodayCount": "{count, plural, =0{Danas nema razgovora.} =1{1 razgovor danas.} other{{count} razgovora danas.}}",
     "meetingScreenshotsTitle": "Шта је било на екрану",
     "meetingScreenshotFallbackCaption": "Снимак екрана са овог састанка",
@@ -11006,9 +11006,9 @@
     "confidenceReasonNeedsVoice": "још нема узорка гласа",
     "confidenceReasonNotHeard": "још није чут",
     "confidenceSheetTitle": "Поузданост",
-    "confidenceSummaryConfirmed": "Omi препознаје глас особе {name}, а ви сте то потврдили.",
-    "confidenceSummaryLikely": "Omi обично препознаје глас особе {name}, али сте га потврдили тек неколико пута.",
-    "confidenceSummaryUnverified": "Још нисте означили нити потврдили {name}, па Omi није сигуран да препознаје глас те особе.",
+    "confidenceSummaryConfirmed": "小蜗 препознаје глас особе {name}, а ви сте то потврдили.",
+    "confidenceSummaryLikely": "小蜗 обично препознаје глас особе {name}, али сте га потврдили тек неколико пута.",
+    "confidenceSummaryUnverified": "Још нисте означили нити потврдили {name}, па 小蜗 није сигуран да препознаје глас те особе.",
     "confidenceEvidenceHeader": "Докази",
     "evidenceManualLabels": "{count, plural, =1{Означили сте у 1 разговору} other{Означили сте у разговорима: {count}}}",
     "evidenceCardConfirms": "{count, plural, =1{Да на 1 предлог} other{Да на предлоге: {count}}}",
@@ -11027,7 +11027,7 @@
     "effectCountsAgainst": "Штети",
     "effectNeeded": "Потребно за ниво Потврђено",
     "confidenceToReachConfirmed": "За ниво Потврђено",
-    "confidenceNextVoice": "Omi треба и гласовни узорак особе {name}. Означите је уз укључено Запамти гласове.",
+    "confidenceNextVoice": "小蜗 треба и гласовни узорак особе {name}. Означите је уз укључено Запамти гласове.",
     "confidenceIsConfirmed": "{name}: Потврђено. Не треба вам ништа друго.",
     "confidenceFootnote": "Ваше ознаке и потврде највише значе. Аутоматске ознаке значе мало док их не потврдите.",
     "personWhyConfidence": "Зашто?",
@@ -11038,25 +11038,25 @@
     "personUnpinnedToast": "Особа {name} је откачена",
     "whyConfidenceMenu": "Зашто: {level}?",
     "deletePersonNamedTitle": "Обрисати особу {name}?",
-    "deletePinnedPersonMessage": "Особа {name} је закачена. Њени гласовни узорци се уклањају, Omi је више не препознаје, а прошли транскрипти је приказују као неименованог говорника. Ово се не може опозвати.",
+    "deletePinnedPersonMessage": "Особа {name} је закачена. Њени гласовни узорци се уклањају, 小蜗 је више не препознаје, а прошли транскрипти је приказују као неименованог говорника. Ово се не може опозвати.",
     "deleteNamedPerson": "Обриши особу {name}",
-    "cleanUpUnsureCount": "{count, plural, =1{1 особа у коју Omi није сигуран} other{Особа у које Omi није сигуран: {count}}}",
+    "cleanUpUnsureCount": "{count, plural, =1{1 особа у коју 小蜗 није сигуран} other{Особа у које 小蜗 није сигуран: {count}}}",
     "cleanUpBannerBody": "Углавном погрешно чута имена. Прегледајте их и уклоните она која нису стварна.",
     "reviewAction": "Прегледај",
     "cleanUpTitle": "Почисти",
-    "cleanUpLead": "{count, plural, =1{Omi није сигуран у ову особу. Скините ознаку ако желите да је задржите.} other{Omi није сигуран у ове особе ({count}). Углавном су то погрешно чута имена из транскрипата. Скините ознаку са свих које желите да задржите.}}",
+    "cleanUpLead": "{count, plural, =1{小蜗 није сигуран у ову особу. Скините ознаку ако желите да је задржите.} other{小蜗 није сигуран у ове особе ({count}). Углавном су то погрешно чута имена из транскрипата. Скините ознаку са свих које желите да задржите.}}",
     "cleanUpPinnedNote": "Закачене особе се никад не укључују у чишћење.",
     "deletePeopleCountAction": "{count, plural, =1{Обриши 1 особу} other{Обриши особе: {count}}}",
     "peopleDeletedToast": "{count, plural, =1{1 особа обрисана} other{Обрисаних особа: {count}}}",
     "cleanUpNothingTitle": "Нема шта да се почисти",
-    "cleanUpNothingMessage": "Omi тренутно није несигуран ни у кога.",
+    "cleanUpNothingMessage": "小蜗 тренутно није несигуран ни у кога.",
     "selectAllSkipsPinned": "Избор свих прескаче закачене особе. Бришите их једну по једну са њихове странице.",
     "pinnedNotSelectable": "Закачено, не може се изабрати",
     "ignoredVoicesTitle": "Игнорисани гласови",
     "ignoredVoicesSubtitle": "ТВ, подкасти и други гласови које сте означили као Није особа",
     "ignoredVoicesEmpty": "Нема игнорисаних гласова",
     "restoreAction": "Врати",
-    "voiceRestoredToast": "Omi вас можда поново пита за овај глас",
+    "voiceRestoredToast": "小蜗 вас можда поново пита за овај глас",
     "speakerTagPromptSomeoneElse": "Неко други…",
     "speakerTagPromptNotAPerson": "Није особа",
     "speakerTagPromptNotSureAction": "Нисам сигуран",
@@ -11067,11 +11067,11 @@
     "voiceMatchPossible": "Могуће подударање",
     "voiceMatchWeak": "Слабо подударање",
     "voiceMatchMeterLabel": "Подударање гласа: {level}",
-    "speakerTagPromptHintIdentify": "Ваш одговор помаже Omi да следећи пут препозна овај глас.",
+    "speakerTagPromptHintIdentify": "Ваш одговор помаже 小蜗 да следећи пут препозна овај глас.",
     "speakerTagPromptHintOwner": "Ваш одговор означава само пуштени исечак.",
     "speakerTagPromptSavedAs": "Сачувано као {name}",
     "speakerTagPromptSavedAsYou": "Сачувано као ви",
-    "speakerTagPromptIgnoredNote": "Omi вас више неће питати за овај глас",
+    "speakerTagPromptIgnoredNote": "小蜗 вас више неће питати за овај глас",
     "speakerTagPromptLabeledToast": "Означено као {name}",
     "speakerTagPromptLabeledYouToast": "Означено као ви",
     "speakerTagPromptNotAPersonToast": "Означено као није особа",
@@ -11085,24 +11085,24 @@
     "collapseAction": "Скупи",
     "speakerTagPromptNotMeAction": "Нисам ја",
     "confidenceNextLabels": "{count, plural, =1{Означите их у још 1 разговору.} other{Означите их у још {count} разговора.}}",
-    "siriShortcutsSetupHint": "Укључите Omi у Пречицама → Siri. Реците „{askPhrase}“ или „{questionPhrase}“, а затим поставите своје питање.",
+    "siriShortcutsSetupHint": "Укључите 小蜗 у Пречицама → Siri. Реците „{askPhrase}“ или „{questionPhrase}“, а затим поставите своје питање.",
     "siriShortcutsSearchHint": " Можете рећи и „{searchPhrase} for what I did today“.",
     "updateAvailableTitle": "Доступно је ажурирање",
-    "updateAvailableMessage": "Нова верзија Omi-ја је спремна, са исправкама и побољшањима.",
+    "updateAvailableMessage": "Нова верзија 小蜗-ја је спремна, са исправкама и побољшањима.",
     "updateRequiredTitle": "Потребно је ажурирање",
-    "updateRequiredMessage": "Ова верзија Omi-ја више није подржана. Ажурирајте да бисте наставили снимање и синхронизацију.",
-    "exportingAllData": "Извоз ваших података… Држите Omi отвореним; велики налози могу потрајати неколико минута.",
+    "updateRequiredMessage": "Ова верзија 小蜗-ја више није подржана. Ажурирајте да бисте наставили снимање и синхронизацију.",
+    "exportingAllData": "Извоз ваших података… Држите 小蜗 отвореним; велики налози могу потрајати неколико минута.",
     "transcriptSpeakerCount": "{count, plural, =1{1 govornik} other{Govornika: {count}}}",
     "autoRemoveSyncedCopiesTitle": "Аутоматски уклони синхронизоване копије",
     "autoRemoveSyncedCopiesDays": "Синхронизоване копије се бришу после {days} дана",
     "autoRemoveSyncedCopiesDescription": "Брише локалне копије {days} дана после синхронизације. Облачне копије се задржавају.",
     "speakerLabelLinesLabeled": "{count, plural, =1{Означен 1 ред} other{Означено редова: {count}}}",
     "speakerLabelVoiceStatus": "{state, select, learned{Глас је научен} pending{Учење гласа…} disabled{Чување гласа је искључено} other{Глас још није научен}}",
-    "speakerLabelVoiceDetail": "{state, select, learned{Omi ће препознати особу {name} следећи пут.} pending{Ово траје неколико секунди.} disabled{Укључите чување гласова у подешавањима да би Omi могао да препозна особу {name}.} other{Omi треба више јасног говора особе {name} и наставиће да покушава.}}",
+    "speakerLabelVoiceDetail": "{state, select, learned{小蜗 ће препознати особу {name} следећи пут.} pending{Ово траје неколико секунди.} disabled{Укључите чување гласова у подешавањима да би 小蜗 могао да препозна особу {name}.} other{小蜗 треба више јасног говора особе {name} и наставиће да покушава.}}",
     "speakerLabelEarlierMatches": "{count, plural, =1{Пронађен у 1 ранијем разговору} other{Пронађен у ранијим разговорима: {count}}}",
-    "speakerLabelText": "{part, select, likely{Вероватно} soundsLike{Звучи као {name}} notPerson{Није {name}} alsoTitle{Да ли је ово такође {name}?} alsoBody{Omi је пронашао исти глас у ранијим разговорима.} confirmed{Потврдили сте ову ознаку} other{Прегледај}}",
+    "speakerLabelText": "{part, select, likely{Вероватно} soundsLike{Звучи као {name}} notPerson{Није {name}} alsoTitle{Да ли је ово такође {name}?} alsoBody{小蜗 је пронашао исти глас у ранијим разговорима.} confirmed{Потврдили сте ову ознаку} other{Прегледај}}",
     "speakerLabelTalkTime": "{duration} овог гласа",
-    "findDeviceNoneTitle": "Omi nije pronađen",
+    "findDeviceNoneTitle": "小蜗 nije pronađen",
     "findDeviceNoneMessage": "Uključite ga i držite blizu telefona.",
     "startupFailedDetails": "Детаљи",
     "couldNotLoadApiKeys": "Учитавање API кључева није успело.",
@@ -11130,7 +11130,7 @@
     "voiceSharedAcrossDevices": "Ваш избор гласа дели се између мобилне и десктоп апликације.",
     "readChatRepliesAloud": "Читај одговоре из ћаскања наглас",
     "readChatRepliesAloudDescription": "Говори само када то дозволи \"Гласовни одговор\".",
-    "voicePreviewSample": "Ћао, ја сам Omi. Ово је мој глас.",
+    "voicePreviewSample": "Ћао, ја сам 小蜗. Ово је мој глас.",
     "peopleStatsIncomplete": "Бројеви можда нису потпуни.",
     "previousDay": "Претходни дан",
     "nextDay": "Следећи дан",
@@ -11145,7 +11145,7 @@
     "unnamedSpeakerLabel": "Говорник",
     "unresolvedSpeakersNotice": "Ознаке говорника можда се не поклапају између снимака у овом разговору.",
     "unresolvedSpeakersTitle": "О ознакама говорника",
-    "unresolvedSpeakersMessage": "Omi није могао да разликује остале гласове кроз снимке. Додирните ознаку говорника да именујете ко говори.",
+    "unresolvedSpeakersMessage": "小蜗 није могао да разликује остале гласове кроз снимке. Додирните ознаку говорника да именујете ко говори.",
     "nameSpeakerTitle": "Именуј говорника",
     "playbackPreparingAudio": "Priprema zvuka…",
     "playbackBackToCurrent": "Nazad na trenutno",
@@ -11157,14 +11157,14 @@
     "syncCardDownloadPercentSpeed": "{percent}% · {speed} KB/s",
     "showOnLockScreen": "Прикажи на закључаном екрану",
     "accountDeletionInProgressSignInAgain": "Овај налог се брише. Пријавите се другим налогом или сачекајте неколико минута и покушајте поново.",
-    "onboardingSetupTitle": "Подешавамо ваш Omi",
-    "onboardingSetupSubtitle": "Дајте Omi-ју тренутак да се прилагоди",
+    "onboardingSetupTitle": "Подешавамо ваш 小蜗",
+    "onboardingSetupSubtitle": "Дајте 小蜗-ју тренутак да се прилагоди",
     "onboardingSetupStepWorkspace": "Припремамо ваш радни простор",
     "onboardingSetupStepLanguage": "Прилагођавамо транскрипцију вашем језику",
     "onboardingSetupStepMemory": "Подешавамо вашу меморију",
     "onboardingSetupStepDevices": "Повезујемо ваше уређаје",
     "onboardingSetupStepPersonalize": "Персонализујемо ваше искуство",
-    "onboardingRatingPromptTitle": "Да ли уживате у Omi?",
+    "onboardingRatingPromptTitle": "Да ли уживате у 小蜗?",
     "onboardingRatingPromptYes": "Да",
     "onboardingRatingPromptNo": "Не",
     "partialRecording": "Делимичан снимак",
@@ -11207,17 +11207,17 @@
     "reviewSpellingCustom": "Унесите",
     "reviewLoadFailed": "Ваша питања нису могла да се учитају.",
     "reviewCaughtUpTitle": "Нема на шта да одговорите",
-    "reviewCaughtUpBody": "Omi ће овде питати само када вас буде требало.",
+    "reviewCaughtUpBody": "小蜗 ће овде питати само када вас буде требало.",
     "reviewRecentChanges": "Скорашње измене",
     "reviewChangeAfter": "После",
     "reviewChangeBefore": "Пре",
     "reviewChangeRemoved": "Уклоњено са активне листе",
-    "reviewChangesIntro": "Шта је Omi сам променио у последњих 30 дана. Поништите све што изгледа погрешно.",
-    "reviewChangeUndone": "Поништено. Omi ово неће поновити сам.",
+    "reviewChangesIntro": "Шта је 小蜗 сам променио у последњих 30 дана. Поништите све што изгледа погрешно.",
+    "reviewChangeUndone": "Поништено. 小蜗 ово неће поновити сам.",
     "reviewChangeFailed": "Ова измена није могла да се ажурира. Покушајте поново.",
     "reviewChangesLoadFailed": "Скорашње измене нису могле да се учитају.",
     "reviewNoChangesTitle": "Још нема измена",
-    "reviewNoChangesBody": "Када Omi среди ваше белешке, измене ће се појавити овде.",
+    "reviewNoChangesBody": "Када 小蜗 среди ваше белешке, измене ће се појавити овде.",
     "reviewChangesSectionTerms": "Имена и појмови",
     "reviewChangesSectionTitles": "Наслови и сажеци",
     "reviewChangesSectionOther": "Друге промене",
@@ -11225,11 +11225,11 @@
     "reviewChangeViewConversation": "Прикажи разговор",
     "reviewChangesUndoPartial": "Није успело поништавање {failed} од {total}. Покушајте поново.",
     "reviewShowMore": "Прикажи више",
-    "entityKeptCurrent": "Omi одржава ажурним",
+    "entityKeptCurrent": "小蜗 одржава ажурним",
     "entityNotRight": "Није тачно?",
     "entityCorrectionTitle": "Шта није тачно?",
-    "entityCorrectionHint": "Реците Omi-ју шта да исправи",
-    "entityCorrectionSaved": "Хвала. Omi ће то исправити.",
+    "entityCorrectionHint": "Реците 小蜗-ју шта да исправи",
+    "entityCorrectionSaved": "Хвала. 小蜗 ће то исправити.",
     "entityCorrectionFailed": "Исправка није могла да се пошаље. Покушајте поново.",
     "entityLoadFailed": "Ова страница није могла да се учита.",
     "entityProject": "Пројекат",
@@ -11239,7 +11239,7 @@
     "entityOpenThreads": "Отворене теме",
     "entityWaitingOn": "Чека се {name}",
     "entityDue": "Рок: {date}",
-    "entityWhatOmiKnows": "Шта Omi зна",
+    "entityWhatOmiKnows": "Шта 小蜗 зна",
     "entityRecentConversations": "Скорашњи разговори",
     "tasksNoProject": "Без пројекта",
     "tasksGroupByProject": "Групиши по пројекту",
@@ -11272,7 +11272,7 @@
     "chatAppsProblemFailed": "Нешто је пошло наопако. Покушајте поново.",
     "chatAppsIsConnected": "{app} је повезан",
     "chatAppsRefreshFailed": "Освежавање није успело. Приказујемо последње познато стање.",
-    "chatAppsReadOnlyBanner": "Само за читање. Одговорите Omi-ју у апликацији {app}.",
+    "chatAppsReadOnlyBanner": "Само за читање. Одговорите 小蜗-ју у апликацији {app}.",
     "chatAppsWaitlistConfirmed": "Хвала. WhatsApp ће се појавити овде када буде спреман.",
     "chatAppsUseTelegramForNow": "За сада користи Telegram",
     "chatAppsCouldNotOpen": "Није могуће отворити {app}. Проверите да ли је инсталиран и покушајте поново.",
@@ -11281,18 +11281,18 @@
     "chatAppsOnTheList": "На листи",
     "chatAppsNoChatsTitle": "Још нема разговора",
     "chatAppsInChannel": "У апликацији {app}",
-    "chatAppsConnectTelegramMessage": "Omi ће отворити Telegram са приватном везом која је само за вас.",
+    "chatAppsConnectTelegramMessage": "小蜗 ће отворити Telegram са приватном везом која је само за вас.",
     "chatAppsOpenMessages": "Отвори Поруке",
     "chatAppsDisconnectTitle": "Прекинути везу са {app}?",
     "chatAppsPrivateMemoriesSubtitle": "Здравље, новац и све што сте означили као приватно остаје ван апликација за ћаскање.",
-    "chatAppsConnectIMessageMessage": "Пошаљите Omi једну поруку са броја који желите да користите. Код у њој повезује тај број са вашим налогом.",
-    "chatAppsWhatsAppMessage": "Радимо на томе да Omi стигне на WhatsApp. Појавиће се овде када буде спреман.",
-    "chatAppsNoChatsMessage": "Разговори које водите са Omi у апликацији {app} појављују се овде.",
+    "chatAppsConnectIMessageMessage": "Пошаљите 小蜗 једну поруку са броја који желите да користите. Код у њој повезује тај број са вашим налогом.",
+    "chatAppsWhatsAppMessage": "Радимо на томе да 小蜗 стигне на WhatsApp. Појавиће се овде када буде спреман.",
+    "chatAppsNoChatsMessage": "Разговори које водите са 小蜗 у апликацији {app} појављују се овде.",
     "chatAppsViewChats": "Прикажи разговоре",
-    "chatAppsDisconnectMessage": "Omi ће престати да одговара у апликацији {app} и обрисаће историју разговора коју чува за њу. Поруке које су већ у апликацији {app} остају тамо.",
+    "chatAppsDisconnectMessage": "小蜗 ће престати да одговара у апликацији {app} и обрисаће историју разговора коју чува за њу. Поруке које су већ у апликацији {app} остају тамо.",
     "chatAppsReadOnlyFooter": "Ови разговори су овде само за читање. Одговорите у апликацији {app}.",
-    "chatAppsAddToContacts": "Додај Omi у контакте",
-    "chatAppsProPerkContext": "Omi памти контекст у свакој апликацији",
+    "chatAppsAddToContacts": "Додај 小蜗 у контакте",
+    "chatAppsProPerkContext": "小蜗 памти контекст у свакој апликацији",
     "chatAppsWhatsAppMeantime": "Telegram и iMessage већ раде, са истим сећањима и задацима.",
     "chatAppsComingLater": "Стиже касније",
     "chatAppsProblemRateLimited": "Превише покушаја. Сачекајте минут и покушајте поново.",
@@ -11300,14 +11300,14 @@
     "chatAppsOpenApp": "Отвори {app}",
     "chatAppsTelegramSubtitle": "Подесите са два додира",
     "chatAppsLoadFailedTitle": "Није могуће учитати апликације за ћаскање",
-    "chatAppsInsights": "Увиди од Omi-ја",
+    "chatAppsInsights": "Увиди од 小蜗-ја",
     "chatAppsShowInAppOff": "Искључено: виде се само у апликацији {app}.",
-    "chatAppsProPerkText": "Пишите Omi из Telegram-а и iMessage-а",
-    "chatAppsVoiceNotesSubtitle": "Пошаљите гласовну белешку и Omi ће одговорити.",
+    "chatAppsProPerkText": "Пишите 小蜗 из Telegram-а и iMessage-а",
+    "chatAppsVoiceNotesSubtitle": "Пошаљите гласовну белешку и 小蜗 ће одговорити.",
     "chatAppsPartOfPro": "Апликације за ћаскање су део плана Omi Pro",
     "chatAppsMessagesApp": "Поруке",
     "chatAppsTelegramOtherDevice": "Telegram на другом уређају?",
-    "chatAppsHeroMessage": "Питајте о свом дану, чувајте сећања и управљајте задацима из Telegram-а или iMessage-а. Ваши разговори остају у апликацији коју користите, а Omi памти о чему сте причали свуда.",
+    "chatAppsHeroMessage": "Питајте о свом дану, чувајте сећања и управљајте задацима из Telegram-а или iMessage-а. Ваши разговори остају у апликацији коју користите, а 小蜗 памти о чему сте причали свуда.",
     "chatAppsTryRemind": "Подсети ме да у недељу назовем маму",
     "chatAppsChannelsTitle": "Апликације за ћаскање",
     "chatAppsDoesAnswer": "Одговара на питања о вашим разговорима и сећањима",
@@ -11316,49 +11316,49 @@
     "chatAppsLink": "Веза",
     "chatAppsNeverMessagesOthers": "Никада не пише другима уместо вас",
     "chatAppsNotConnectedTitle": "Није повезано",
-    "chatAppsTelegramPrivacyNote": "Ваше разговоре са Omi чува и Telegram. Omi одговара само вама, никада другима, а везу можете прекинути кад год желите.",
+    "chatAppsTelegramPrivacyNote": "Ваше разговоре са 小蜗 чува и Telegram. 小蜗 одговара само вама, никада другима, а везу можете прекинути кад год желите.",
     "chatAppsProblemOffline": "Нисте на мрежи. Проверите везу и покушајте поново.",
-    "chatAppsIMessageSubtitle": "Пишите Omi са свог броја телефона",
+    "chatAppsIMessageSubtitle": "Пишите 小蜗 са свог броја телефона",
     "chatAppsPrivateMemories": "Задржи приватна сећања у апликацији",
     "chatAppsConnectTelegramTitle": "Повежи Telegram",
-    "chatAppsInsightsSubtitle": "Дозволите да вам Omi овде пошаље резиме или увид.",
+    "chatAppsInsightsSubtitle": "Дозволите да вам 小蜗 овде пошаље резиме или увид.",
     "chatAppsTelegramWaiting": "Чекамо да у Telegram-у додирнете Покрени…",
-    "chatAppsEntrySubtitle": "Разговарајте са Omi у апликацијама које већ користите сваког дана.",
+    "chatAppsEntrySubtitle": "Разговарајте са 小蜗 у апликацијама које већ користите сваког дана.",
     "chatAppsConnectedAs": "Повезано као {handle}",
     "chatAppsProPerkSave": "Чувајте сећања и управљајте задацима директно из ћаскања",
-    "chatAppsConnectIMessageTitle": "Пошаљите поруку Omi да се повежете",
-    "chatAppsWaitingMessage": "Пошаљите поруку у апликацији Поруке. Овај екран се ажурира чим је Omi прими.",
-    "chatAppsShowInApp": "Прикажи ове разговоре у апликацији Omi",
+    "chatAppsConnectIMessageTitle": "Пошаљите поруку 小蜗 да се повежете",
+    "chatAppsWaitingMessage": "Пошаљите поруку у апликацији Поруке. Овај екран се ажурира чим је 小蜗 прими.",
+    "chatAppsShowInApp": "Прикажи ове разговоре у апликацији 小蜗",
     "chatAppsCodeExpiredMessage": "Затражите нови код и пошаљите га из апликације Поруке.",
     "chatAppsNoMessages": "Нема порука",
-    "chatAppsHeroTitle": "Ћаскајте са Omi тамо где већ ћаскате",
+    "chatAppsHeroTitle": "Ћаскајте са 小蜗 тамо где већ ћаскате",
     "chatAppsEntryRowSubtitle": "Telegram, iMessage и још",
     "chatAppsCodeExpiresIn": "Код истиче за {time}",
     "chatAppsNotConnectedMessage": "Веза са овом апликацијом за ћаскање је прекинута.",
-    "chatAppsRepliesOnlyNote": "Omi одговара само вама. Никада не пише први.",
-    "chatAppsDisconnectFooter": "Прекидом везе брише се историја коју Omi чува за {app}.",
-    "chatAppsReplyThereAnytime": "Пишите Omi у апликацији {app} било када.",
+    "chatAppsRepliesOnlyNote": "小蜗 одговара само вама. Никада не пише први.",
+    "chatAppsDisconnectFooter": "Прекидом везе брише се историја коју 小蜗 чува за {app}.",
+    "chatAppsReplyThereAnytime": "Пишите 小蜗 у апликацији {app} било када.",
     "chatAppsTryAsking": "Покушајте да питате",
     "chatAppsTelegramStepReturn": "Вратите се овде. Потврдићемо да је успело.",
     "chatAppsDoesFiles": "Шаље и прима фајлове, фотографије и гласовне белешке",
     "chatAppsTryWeek": "Резимирај ми недељу у три реда",
-    "chatAppsChannelFooter": "Ваши разговори у апликацији {app} остају у апликацији {app}. Omi и даље зна о чему сте причали у апликацији и у другим апликацијама за ћаскање.",
+    "chatAppsChannelFooter": "Ваши разговори у апликацији {app} остају у апликацији {app}. 小蜗 и даље зна о чему сте причали у апликацији и у другим апликацијама за ћаскање.",
     "chatAppsWhatsAppTitle": "WhatsApp стиже",
     "chatAppsCodeExpiredTitle": "Овај код је истекао",
     "chatAppsProblemUnavailable": "Апликације за ћаскање још нису доступне за ваш налог.",
-    "chatAppsWhatOmiDoes": "Шта Omi ради у апликацијама за ћаскање",
+    "chatAppsWhatOmiDoes": "Шта 小蜗 ради у апликацијама за ћаскање",
     "chatAppsVoiceNotes": "Гласовне белешке",
     "chatAppsNotAvailableYet": "Још није доступно",
     "chatAppsOpenMessagesAgain": "Поново отвори Поруке",
     "chatAppsConnectedOn": "Повезано {date}",
     "chatAppsWaitingTitle": "Чекамо вашу поруку",
-    "chatAppsEntryTitle": "Ћаскајте са Omi",
+    "chatAppsEntryTitle": "Ћаскајте са 小蜗",
     "chatAppsTelegramStepOpen": "Испод додирните Отвори Telegram",
-    "chatAppsShowInAppOn": "Укључено: појављују се у апликацији Omi као разговори само за читање.",
+    "chatAppsShowInAppOn": "Укључено: појављују се у апликацији 小蜗 као разговори само за читање.",
     "chatAppsDisconnectChannel": "Прекини везу са {app}",
-    "chatAppsTelegramStepStart": "У ћаскању са Omi додирните Покрени",
+    "chatAppsTelegramStepStart": "У ћаскању са 小蜗 додирните Покрени",
     "chatAppsLocked": "Потребан је Omi Pro",
-    "chatAppsIMessageBody": "Здраво Omi, код за повезивање {code}",
+    "chatAppsIMessageBody": "Здраво 小蜗, код за повезивање {code}",
     "chatAppsChatIn": "Ћаскање у апликацији {app}",
     "chatAppsContactsApp": "Контакти",
     "chatAppsCodeNote": "Код важи једном и истиче за 10 минута.",
@@ -11369,7 +11369,7 @@
     "chatAppsPrefilled": "Унапред попуњено",
     "chatAppsTextThisTo": "Није се отворило? Пошаљите ово на {address}",
     "chatAppsLinkExpired": "Та веза је истекла. Додирните Отвори Telegram за нову.",
-    "chatAppsIMessageTo": "За: Omi · {address}",
+    "chatAppsIMessageTo": "За: 小蜗 · {address}",
     "chatAppsOmiPro": "OMI PRO",
     "reviewProposalCloseTask": "Označiti „{task}“ kao završeno?",
     "reviewProposalRetireTask": "Ukloniti zadatak „{task}“?",
@@ -11395,15 +11395,15 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an Omi",
+    "firstCaptureOmi": "I Have an 小蜗",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "Povežite svoj Omi",
-    "firstCaptureConnectDescription": "Uparite svoj Omi i snimajte razgovore slobodnih ruku, ceo dan.",
-    "firstCaptureConnect": "Poveži moj Omi",
-    "firstCaptureNoDevice": "Još nemam Omi",
+    "firstCaptureConnectTitle": "Povežite svoj 小蜗",
+    "firstCaptureConnectDescription": "Uparite svoj 小蜗 i snimajte razgovore slobodnih ruku, ceo dan.",
+    "firstCaptureConnect": "Poveži moj 小蜗",
+    "firstCaptureNoDevice": "Još nemam 小蜗",
     "firstCaptureSkip": "Skip for Now",
-    "firstCapturePrompt": "Tell Omi what you're working on today, or what's on your mind. Talk for about 30 seconds.",
+    "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
     "firstCaptureReady": "You can finish now, or keep talking.",
     "firstCaptureStart": "Start Recording",
@@ -11413,27 +11413,27 @@
     "firstCaptureResult": "Your first conversation",
     "firstCaptureEmpty": "I didn't catch enough speech, try again with a few sentences",
     "watchCaptureTitle": "Record from your Apple Watch",
-    "watchCaptureOpen": "Open Omi on your Apple Watch.",
+    "watchCaptureOpen": "Open 小蜗 on your Apple Watch.",
     "watchCaptureRecord": "Tap Record. Allow microphone access if asked.",
-    "watchCaptureSync": "Your recording syncs to Omi on this phone.",
+    "watchCaptureSync": "Your recording syncs to 小蜗 on this phone.",
     "pairingBluetoothOff": "Turn on Bluetooth on your phone, then try again.",
-    "pairingBluetoothPermission": "Allow Bluetooth access for Omi in Settings, then try again.",
-    "pairingNearbyPermission": "Allow Nearby devices access for Omi in Settings, then try again.",
-    "pairingLocationPermission": "Allow location access for Omi in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your Omi. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget Omi in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
+    "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
+    "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
+    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
-    "firstCaptureWatchInstructions": "Open Omi on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to Omi on this phone.",
-    "firstCaptureWatchInstall": "In the Watch app on your iPhone, install Omi on your Apple Watch. Then open Omi on your watch and tap Record.",
-    "firstCaptureWatchPair": "Pair your Apple Watch with this iPhone using the Watch app, then install and open Omi on your watch.",
+    "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
+    "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
+    "firstCaptureWatchPair": "Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.",
     "firstCaptureUnavailable": "Recording could not start. Check microphone access and your connection, then try again.",
     "firstCaptureDelayed": "Your recording is taking longer to process. You can check your conversations on Home or try again.",
     "firstCaptureEmptyTitle": "Let's try that again",
     "firstCaptureShortTitle": "Finish This Recording?",
-    "firstCaptureShortWarning": "A few more sentences help Omi understand you. About 30 seconds is ideal.",
+    "firstCaptureShortWarning": "A few more sentences help 小蜗 understand you. About 30 seconds is ideal.",
     "firstCaptureCancelTitle": "Leave This Recording?",
-    "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give Omi a few more sentences.",
-    "firstCaptureSiriTip": "Tip: Enable Omi in Shortcuts → Siri.",
+    "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
+    "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
     "paywallOutlineHeadline": "Никада више не пропустите ни реч.",
     "billingRecurringPrice": "{price}{interval, select, year{/година} other{/месец}}",
     "billingTrialPrice": "{days} дана бесплатно, затим {price}{interval, select, year{/година} other{/месец}}",
@@ -11461,7 +11461,7 @@
     "paywallTrialEndsBody": "Proba se završava. Biće vam naplaćeno osim ako ne otkažete.",
     "paywallTrialFeatureModels": "Najnoviji AI modeli",
     "paywallTrialProofLabel": "Šta ljudi kažu",
-    "paywallTrialFeatureAsk": "Unlimited Ask Omi",
+    "paywallTrialFeatureAsk": "Unlimited Ask 小蜗",
     "paywallTrialBilledMonthly": "Naplaćuje se mesečno",
     "paywallTrialBilledYearly": "Naplaćuje se godišnje",
     "paywallTrialCta": "Započnite za {price}",
@@ -11476,14 +11476,14 @@
     "connectAnAgentSubtitle": "Преузмите упутство за подешавање за Claude, ChatGPT, Codex или било ког агента",
     "syncCardSyncingAmount": "Синхронизација {amount} звука",
     "syncCardSyncingTitle": "Синхронизација снимака",
-    "syncStepDownloadingAmount": "Преузимање са уређаја Omi · {done} од {total}",
+    "syncStepDownloadingAmount": "Преузимање са уређаја 小蜗 · {done} од {total}",
     "syncStepUploadingAmount": "Слање · {done} од {total}",
     "syncCardReadyAmount": "{amount} спремно за синхронизацију",
     "syncDetailsTitle": "Детаљи синхронизације",
     "syncDetailsRightNow": "Тренутно",
-    "syncDetailsYourOmi": "Ваш Omi",
+    "syncDetailsYourOmi": "Ваш 小蜗",
     "syncDetailsTransferSpeed": "Брзина преноса",
-    "syncDetailsWaitingOnOmi": "Чека на Omi",
+    "syncDetailsWaitingOnOmi": "Чека на 小蜗",
     "syncDetailsWaitingOnPhone": "Чека на овом телефону",
     "syncDetailsTranscribing": "Транскрибовање",
     "syncDetailsAudioFiles": "Аудио датотеке",
@@ -11499,30 +11499,30 @@
     "onboardingActDemoTask1": "Послати презентацију тиму до петка",
     "onboardingActDemoTask2": "Купити млеко на путу кући",
     "onboardingActDemoTitle": "Ручак са Сем",
-    "onboardingActDictateBody": "Реците то на свој начин. Omi ће се побринути за остало.",
-    "onboardingActDictateBodyOmi": "Само причајте. Ваш Omi слуша.",
+    "onboardingActDictateBody": "Реците то на свој начин. 小蜗 ће се побринути за остало.",
+    "onboardingActDictateBodyOmi": "Само причајте. Ваш 小蜗 слуша.",
     "onboardingActDictateExample": "Управо сам ручао са Сем, у јуну се сели у Лисабон! Подсети ме да пошаљем презентацију тиму до петка и да купим млеко на путу кући.",
     "onboardingActDictateHint": "Додирните квачицу када завршите",
-    "onboardingActDictateTitle": "Испричајте Omi-ју свој дан",
-    "onboardingActIntro": "Испробајмо Omi.",
+    "onboardingActDictateTitle": "Испричајте 小蜗-ју свој дан",
+    "onboardingActIntro": "Испробајмо 小蜗.",
     "onboardingActJustNow": "Управо сада",
     "onboardingActMicAllow": "Дозволи микрофон",
-    "onboardingActMicBody": "Да вас Omi чује када му се обратите.",
-    "onboardingActMicFallbackBody": "Omi још не шаље звук. За сада користите телефон.",
-    "onboardingActMicTitle": "Omi-ју треба микрофон",
-    "onboardingActNoAudioOmi": "Не чујемо Omi. Проверите да ли је укључен и близу.",
+    "onboardingActMicBody": "Да вас 小蜗 чује када му се обратите.",
+    "onboardingActMicFallbackBody": "小蜗 још не шаље звук. За сада користите телефон.",
+    "onboardingActMicTitle": "小蜗-ју треба микрофон",
+    "onboardingActNoAudioOmi": "Не чујемо 小蜗. Проверите да ли је укључен и близу.",
     "onboardingActNoAudioPhone": "Још вас не чујемо. Покушајте да говорите мало гласније.",
     "onboardingActNotesLabel": "Ваш дан, укратко",
     "onboardingActPhoneMic": "Микрофон телефона",
-    "onboardingActRateTitle": "Да ли вам се Omi допада?",
-    "onboardingActRemembers": "Omi памти уместо вас",
+    "onboardingActRateTitle": "Да ли вам се 小蜗 допада?",
+    "onboardingActRemembers": "小蜗 памти уместо вас",
     "onboardingActSavedToTasks": "Сачувано у ваше задатке",
-    "onboardingActTasksLabel": "Omi је ухватио ваше задатке",
+    "onboardingActTasksLabel": "小蜗 је ухватио ваше задатке",
     "onboardingActWriting": "Сажимамо…",
     "onboardingActYourWords": "Ево шта сте рекли",
-    "onboardingConnectOmi": "Повежите Omi",
-    "onboardingConnectTapToConnect": "Додирните свој Omi да бисте се повезали.",
-    "onboardingNoOmiYet": "Још немате Omi?",
+    "onboardingConnectOmi": "Повежите 小蜗",
+    "onboardingConnectTapToConnect": "Додирните свој 小蜗 да бисте се повезали.",
+    "onboardingNoOmiYet": "Још немате 小蜗?",
     "onboardingOmiNotOrdered": "Још нисам наручио/ла",
     "onboardingOmiOrdered": "Наручио/ла сам га",
     "onboardingPermissionTapToFix": "Додирните да поправите",
@@ -11542,11 +11542,11 @@
     "attentionRerunNotes": "Поново генериши белешке",
     "attentionSummaryFailed": "Овај разговор није могуће сажети",
     "activityAttentionSemantics": "Активност, захтева пажњу",
-    "connectAgentHeadline": "Користите своју Omi меморију у ChatGPT-у и својим AI агентима",
+    "connectAgentHeadline": "Користите своју 小蜗 меморију у ChatGPT-у и својим AI агентима",
     "connectAgentIntro": "Повежите се једном. Затим их питајте о својим разговорима, успоменама и задацима.",
     "connectAgentOneTap": "Једним додиром",
     "connectAgentComputerAgents": "Агенти са сопственим рачунаром",
-    "connectAgentComputerAgentsSubtitle": "Копирајте један промпт. Omi прави кључ само за тог агента и безбедно га шаље.",
+    "connectAgentComputerAgentsSubtitle": "Копирајте један промпт. 小蜗 прави кључ само за тог агента и безбедно га шаље.",
     "connectAgentOtherAgent": "Други агент",
     "connectAgentKeyActive": "Кључ је активан",
     "connectAgentLastUsed": "Последња употреба: {time}",
@@ -11555,25 +11555,25 @@
     "connectAgentActionFailed": "Нешто није у реду. Покушајте поново.",
     "connectChatGptTitle": "Повежи ChatGPT",
     "connectChatGptSubtitle": "Траје око 30 секунди. Одобравате то у ChatGPT-у и ради на вашем телефону и рачунару.",
-    "connectChatGptStepOpen": "Отварамо Omi у ChatGPT-у",
-    "connectChatGptStepOpenBody": "ChatGPT се отвара директно на страници апликације Omi.",
-    "connectChatGptStepApprove": "Додирните „Повежи“, затим се пријавите у Omi",
+    "connectChatGptStepOpen": "Отварамо 小蜗 у ChatGPT-у",
+    "connectChatGptStepOpenBody": "ChatGPT се отвара директно на страници апликације 小蜗.",
+    "connectChatGptStepApprove": "Додирните „Повежи“, затим се пријавите у 小蜗",
     "connectChatGptStepApproveBody": "Користите исти налог који користите овде.",
-    "connectChatGptStepReturn": "Вратите се у Omi",
+    "connectChatGptStepReturn": "Вратите се у 小蜗",
     "connectChatGptStepReturnBody": "Везу проверавамо аутоматски.",
     "openChatGpt": "Отвори ChatGPT",
     "chatGptConnectedEverywhere": "Повезано на телефону и рачунару",
     "tryAskingChatGpt": "Покушајте да питате ChatGPT",
     "tryAskingChatGptFooter": "Додирните једно да отворите ChatGPT са већ уписаним питањем.",
     "chatGptExampleMeetings": "На шта сам пристао на јучерашњим састанцима?",
-    "chatGptExampleTasks": "Претвори моје отворене Omi задатке у план за ову недељу.",
-    "chatGptExampleGoals": "Шта Omi зна о мојим циљевима?",
+    "chatGptExampleTasks": "Претвори моје отворене 小蜗 задатке у план за ову недељу.",
+    "chatGptExampleGoals": "Шта 小蜗 зна о мојим циљевима?",
     "disconnectChatGpt": "Прекини везу са ChatGPT-ом",
     "disconnectChatGptQuestion": "Прекинути везу са ChatGPT-ом?",
-    "disconnectChatGptMessage": "ChatGPT више неће моћи да чита ваше Omi успомене, разговоре ни задатке.",
+    "disconnectChatGptMessage": "ChatGPT више неће моћи да чита ваше 小蜗 успомене, разговоре ни задатке.",
     "connectAgentNamed": "Повежи {name}",
-    "connectAgentPromptSubtitle": "Налепите један промпт. {name} подешава Omi на свом рачунару.",
-    "connectAgentGenericPromptSubtitle": "Налепите један промпт. Ваш агент подешава Omi на свом рачунару.",
+    "connectAgentPromptSubtitle": "Налепите један промпт. {name} подешава 小蜗 на свом рачунару.",
+    "connectAgentGenericPromptSubtitle": "Налепите један промпт. Ваш агент подешава 小蜗 на свом рачунару.",
     "connectAgentKeyCreated": "Кључ „{name}“ је направљен",
     "connectAgentKeyCreatedBody": "Промпт садржи једнократни линк, а не сам кључ. Отвара се једном и истиче за 1 сат. Кључ можете опозвати овде у било ком тренутку.",
     "connectAgentPreparing": "Правимо кључ и безбедан линк…",
@@ -11581,11 +11581,11 @@
     "copyPrompt": "Копирај промпт",
     "connectAgentNewLink": "Линк је истекао? Направите нови",
     "connectAgentActiveTitle": "{name} је повезан",
-    "connectAgentActiveBody": "{name} има Omi кључ. Опозовите га да бисте прекинули приступ. Можете се поново повезати у било ком тренутку.",
+    "connectAgentActiveBody": "{name} има 小蜗 кључ. Опозовите га да бисте прекинули приступ. Можете се поново повезати у било ком тренутку.",
     "revokeAgentKeyQuestion": "Опозвати кључ за {name}?",
-    "revokeAgentKeyMessage": "{name} одмах губи приступ вашој Omi меморији.",
+    "revokeAgentKeyMessage": "{name} одмах губи приступ вашој 小蜗 меморији.",
     "askAboutConversation": "Питај о овом разговору",
-    "askAboutConversationSubtitle": "Отвара ChatGPT са спремним питањем. Разговор проналази преко Omi-ја, па не морате да лепите транскрипт.",
+    "askAboutConversationSubtitle": "Отвара ChatGPT са спремним питањем. Разговор проналази преко 小蜗-ја, па не морате да лепите транскрипт.",
     "askYourQuestion": "Ваше питање",
     "askSuggestFollowUp": "Напиши нацрт имејла за праћење на основу овог разговора.",
     "askSuggestCommitments": "Шта сам обећао у овом разговору?",
@@ -11598,8 +11598,8 @@
     "connectAgentWaiting": "Чека се да агент употреби свој кључ",
     "connectAgentWaitingTitle": "{name} још није повезан",
     "summaryNotSummarizedYet": "Још није сажето",
-    "summaryEmptyStateBody": "Omi може да претвори овај разговор у преглед, кључне тачке и задатке.",
-    "summaryWithOmi": "Сажми помоћу Omi",
+    "summaryEmptyStateBody": "小蜗 може да претвори овај разговор у преглед, кључне тачке и задатке.",
+    "summaryWithOmi": "Сажми помоћу 小蜗",
     "summaryWithTemplate": "Сажми помоћу {name}",
     "summaryUseDifferentTemplate": "Користи други шаблон",
     "summaryFromTheTranscript": "Из транскрипта",
@@ -11611,14 +11611,14 @@
     "summaryBrowseTemplates": "Прегледај шаблоне",
     "summaryCreateYourOwn": "Направи сопствени",
     "summaryUseForNewConversations": "Постави као подразумевано",
-    "summaryTemplatesLoadFailed": "Није могуће учитати ваше шаблоне. Omi и даље ради.",
+    "summaryTemplatesLoadFailed": "Није могуће учитати ваше шаблоне. 小蜗 и даље ради.",
     "summaryNoTemplatesYet": "Још нисте додали ниједан шаблон. Прегледајте неке или направите сопствени.",
     "summarySummarizingWith": "Сажимање помоћу {name}…",
     "summaryTemplateFailedTitle": "{name} није успео да заврши",
     "summaryTemplateFailedBody": "Шаблон није вратио сажетак за овај разговор.",
-    "summaryWithOmiInstead": "Ипак сажми помоћу Omi",
+    "summaryWithOmiInstead": "Ипак сажми помоћу 小蜗",
     "summaryBusyTitle": "Обрада је још у току",
-    "summaryBusyBody": "Omi већ ради на овом разговору. Сажетак ће се појавити овде када буде готов.",
+    "summaryBusyBody": "小蜗 већ ради на овом разговору. Сажетак ће се појавити овде када буде готов.",
     "summaryTranscriptionPendingTitle": "Још није транскрибовано",
     "summaryTranscriptionPendingBody": "Сажетак ће се појавити када транскрипт буде спреман.",
     "summaryCheckAgain": "Провери поново",
@@ -11635,7 +11635,7 @@
     },
     "processingTakingLonger": "Još traje — ovo traje duže nego inače.",
     "onDeviceAtCapTitle": "Достигли сте ограничење за овај месец",
-    "onDeviceAtCapBody": "Omi и даље снима. Изаберите како ће остатак месеца бити преписан.",
+    "onDeviceAtCapBody": "小蜗 и даље снима. Изаберите како ће остатак месеца бити преписан.",
     "onDeviceLiveHoursReturn": "Ваше коришћење се ресетује {date}.",
     "onDeviceTranscribeOnPhone": "Препиши на овом телефону",
     "onDeviceIncluded": "Укључено",
@@ -11643,7 +11643,7 @@
     "onDeviceUpgradeBody": "Надоградите на Omi Pro за раздвајање говорника и већу прецизност",
     "onDeviceAtCapFooter": "Ништа се не губи. Ово можете променити у Подешавања › Препис.",
     "onDeviceStepOf": "Корак {step} од {total}",
-    "onDeviceSetupBody": "Omi једном преузима говорни модел. После тога се ваши снимци претварају у текст управо овде, без урачунавања у коришћење.",
+    "onDeviceSetupBody": "小蜗 једном преузима говорни модел. После тога се ваши снимци претварају у текст управо овде, без урачунавања у коришћење.",
     "onDeviceSpeechModel": "Говорни модел",
     "onDeviceMegabytes": "{size} МБ",
     "onDeviceDownloadingWifi": "Преузимање преко Wi-Fi мреже · {percent}%",
@@ -11659,7 +11659,7 @@
     "onDeviceWifiOnly": "Преузимај само преко Wi-Fi мреже",
     "onDeviceDownloadModel": "Преузми говорни модел",
     "onDeviceScheduleTitle": "Када преписивати",
-    "onDeviceScheduleHeadline": "Када Omi треба да преписује?",
+    "onDeviceScheduleHeadline": "Када 小蜗 треба да преписује?",
     "onDeviceScheduleBody": "Ово можете променити било када.",
     "onDeviceScheduleCharging": "Током пуњења",
     "onDeviceScheduleChargingBody": "Преписи се појављују када прикључите пуњач, обично преко ноћи.",
@@ -11668,11 +11668,11 @@
     "onDeviceScheduleHoursBody": "Сустиже у кратким налетима на батерији, па преписи ретко касне више од неколико сати.",
     "onDeviceBatteryPerDay": "Батерија: око {percent}% дневно",
     "onDeviceScheduleLive": "Док причате",
-    "onDeviceScheduleLiveBody": "Редовно транскрибује док је Omi отворен.",
+    "onDeviceScheduleLiveBody": "Редовно транскрибује док је 小蜗 отворен.",
     "onDeviceBatteryPerHour": "Батерија: око {percent}% по сату разговора",
     "onDeviceQueueWaiting": "{duration} чека на препис",
     "onDeviceQueueChargingBody": "Биће спремни када прикључите телефон на пуњач. Снимање се наставља нормално.",
-    "onDeviceQueueHoursBody": "Omi сустиже на сваких неколико сати. Снимање се наставља нормално.",
+    "onDeviceQueueHoursBody": "小蜗 сустиже на сваких неколико сати. Снимање се наставља нормално.",
     "onDeviceQueueLowBatteryBody": "Чека се пуњач јер је батерија при крају. Снимање се наставља нормално.",
     "onDeviceTranscribeNow": "Препиши сада",
     "onDeviceUsesBattery": "Троши батерију",
@@ -11685,13 +11685,13 @@
     "onDeviceTranscribedSummarizedOnIphone": "Преписано и сажето на овом iPhone уређају",
     "onDeviceSummarizedByCloud": "Сажео Omi Cloud",
     "onDeviceWhyPhoneTitle": "Зашто је ово урађено на вашем телефону",
-    "onDeviceWhyLiveHoursUsed": "Достигли сте ограничење за овај месец, па је Omi ово транскрибовао на вашем телефону.",
+    "onDeviceWhyLiveHoursUsed": "Достигли сте ограничење за овај месец, па је 小蜗 ово транскрибовао на вашем телефону.",
     "onDeviceWhySavingLiveHours": "Изабрали сте транскрипцију на овом телефону да бисте уштедели коришћење.",
     "onDeviceWhySummaryOnPhone": "И резиме је написан на овом iPhone уређају.",
     "onDeviceWhyNoSummary": "Све чувате на овом телефону, па резимеа нема.",
     "onDeviceWhyCloudTitle": "Зашто је Omi Cloud написао овај резиме",
-    "onDeviceWhyCloudIphone": "Овај iPhone не може сам да прави резиме (за то је потребан iPhone 15 Pro или новији). Препис је направљен на вашем телефону, а Omi-ју је ради резимеа послат само његов текст. Не урачунава се у ваше коришћење.",
-    "onDeviceWhyCloudPhone": "Овај телефон не може сам да прави резиме. Препис је направљен на вашем телефону, а Omi-ју је ради резимеа послат само његов текст. Не урачунава се у ваше коришћење.",
+    "onDeviceWhyCloudIphone": "Овај iPhone не може сам да прави резиме (за то је потребан iPhone 15 Pro или новији). Препис је направљен на вашем телефону, а 小蜗-ју је ради резимеа послат само његов текст. Не урачунава се у ваше коришћење.",
+    "onDeviceWhyCloudPhone": "Овај телефон не може сам да прави резиме. Препис је направљен на вашем телефону, а 小蜗-ју је ради резимеа послат само његов текст. Не урачунава се у ваше коришћење.",
     "onDeviceRedoWithCloud": "Понови помоћу Omi Cloud",
     "onDeviceRedoHint": "Надоградите на Omi Pro за раздвајање говорника и већу прецизност",
     "onDeviceKeepEverything": "Чувај све на овом телефону",
@@ -11710,7 +11710,7 @@
     "onDeviceRemoveModelMessage": "Снимци ће чекати на овом телефону док га поново не преузмете или се коришћење не ресетује.",
     "onDeviceRemove": "Уклони",
     "onDeviceFinishSetupTitle": "Довршите подешавање да бисте видели преписе",
-    "onDeviceFinishSetupBody": "Достигли сте ограничење за овај месец. Omi и даље снима и чува звук на вашем телефону. Преузмите говорни модел и сустићи ће.",
+    "onDeviceFinishSetupBody": "Достигли сте ограничење за овај месец. 小蜗 и даље снима и чува звук на вашем телефону. Преузмите говорни модел и сустићи ће.",
     "onDeviceDownloadSize": "Преузимање од {size}",
     "onDeviceUnsupportedBody": "Овај телефон још не може да покрене говорни модел. Звук остаје сачуван док се коришћење не ресетује или не надоградите.",
     "onDeviceEntrySubtitle": "Када достигнете ограничење, транскрибујте на овом телефону",
@@ -11723,7 +11723,7 @@
     "heldAudioRecordingTitle": "Snimak, {time}",
     "heldAudioRecordingSubtitle": "{duration} · Čeka transkripciju",
     "heldAudioLiveTitle": "Transkripcija u oblaku je pauzirana",
-    "heldAudioLiveBody": "Dostigli ste limit za ovaj mesec. Omi nastavlja snimanje.",
+    "heldAudioLiveBody": "Dostigli ste limit za ovaj mesec. 小蜗 nastavlja snimanje.",
     "heldAudioRecordedSinceLimit": "{minutes} min snimljeno nakon limita",
     "heldAudioTranscribesOn": "Transkribuje se nakon što se limit resetuje {date}",
     "heldAudioWaiting": "{duration} na čekanju",
@@ -11742,7 +11742,7 @@
     "processingDeferred": "Чека обраду",
     "processingCount": "{count, plural, =1{1 разговор на чекању} other{{count} разговора на чекању}}",
     "playbackPartialAudioSaved": "Сачувано {saved} од {total} аудија",
-    "activityAttentionLinkStalledSubtitle": "Omi i dalje snima",
+    "activityAttentionLinkStalledSubtitle": "小蜗 i dalje snima",
     "episodeNow": "Сада",
     "episodeLiveFor": "Уживо · {duration}",
     "episodeMomentsCount": "{count, plural, =1{1 тренутак} other{{count} тренутака}}",
@@ -11758,11 +11758,11 @@
     "captureChunksPending": "Делови на чекању: {pending}",
     "episodeNotesSoon": "Белешке се појављују после првих минута разговора.",
     "episodeWrapUpNow": "Заврши сада",
-    "episodeWrapsUpHint": "Omi ово завршава када пређете на нешто друго",
+    "episodeWrapsUpHint": "小蜗 ово завршава када пређете на нешто друго",
     "episodeTaskCaptured": "Забележен задатак: {text}",
     "episodeReminderCaptured": "Забележен подсетник: {text}",
     "episodeTaskSaved": "Задатак сачуван: {text}",
-    "episodeAddingFromOmi": "додаје се {duration} са вашег Omi-ja",
+    "episodeAddingFromOmi": "додаје се {duration} са вашег 小蜗-ja",
     "episodeListeningNow": "Слуша сада",
     "deviceHeardToday": "Чуто данас",
     "deviceToSync": "за синхронизацију",
@@ -11772,19 +11772,19 @@
     "deviceCatchingUpProgress": "{done} од {total} мин",
     "deviceControls": "Контроле",
     "homeBackgroundLine": "Такође: {items}",
-    "deviceOnboardingPressButtonTitle": "Pritisnite dugme na Omiju",
+    "deviceOnboardingPressButtonTitle": "Pritisnite dugme na 小蜗ju",
     "deviceOnboardingPressButtonSubtitle": "Jedan kratak pritisak. Zatim pitajte bilo šta.",
     "deviceOnboardingAskNowTitle": "Postavite pitanje",
-    "deviceOnboardingAskNowSubtitle": "Recite naglas. Omi sluša.",
+    "deviceOnboardingAskNowSubtitle": "Recite naglas. 小蜗 sluša.",
     "deviceOnboardingPressAgainHint": "Gotovo? Pritisnite dugme ponovo da pošaljete.",
     "trialUpsellTitle": "Isprobajte Omi Pro besplatno {days} dana",
     "trialUpsellCardNote": "Dodajte karticu da biste počeli. Danas ne plaćate ništa.",
     "trialUpsellRenewalTerms": "Posle {days} dana počinje plaćeni plan po ceni ispod, osim ako ranije ne otkažete. Otkažite u „Подешавања > План и употреба“.",
     "trialUpsellClaim": "Preuzmi probu od {days} dana",
     "settingsUpgradeTrialSubtitle": "Započnite besplatnu probu od {days} dana",
-    "pairingPowerOnTitle": "Uključite svoj Omi",
+    "pairingPowerOnTitle": "Uključite svoj 小蜗",
     "pairingPowerOnSubtitle": "Pritisnite dugme jednom i držite ga blizu telefona.",
-    "walkthroughBackgroundRecordingNote": "To je to. Omi će nastaviti da snima vaše razgovore u pozadini.",
+    "walkthroughBackgroundRecordingNote": "To je to. 小蜗 će nastaviti da snima vaše razgovore u pozadini.",
     "noThanks": "Ne, hvala",
     "recapInTheBackground": "У позадини",
     "retentionOfferAccept": "Остани уз {percent}% попуста",
@@ -11818,7 +11818,7 @@
     "onTheWayFootnote": "Снимци који не успеју наставиће покушаје у позадини. Све што не можемо да транскрибуемо биће нам аутоматски пријављено.",
     "deleteLocalRecordingsWarning": "{count, plural, =1{1 снимак још није отпремљен. Ако га сада обришете, изгубићете га — оставите апликацију отворену да се отпремање заврши.} other{{count} снимака још није отпремљено. Њиховим брисањем сада биће изгубљени — оставите апликацију отворену да се отпремање заврши.}}",
     "deleteConfirmGraceSubtitle": "Погледајте шта ће се десити са вашим подацима пре него што одете.",
-    "deletePauseConfirmation": "Omi је паузиран. Можете наставити снимање кад год пожелите.",
+    "deletePauseConfirmation": "小蜗 је паузиран. Можете наставити снимање кад год пожелите.",
     "deleteProcessingKept": "{count, plural, =1{1 снимак се још обрађује. Остаће сачуван на вашем налогу још } other{Још се обрађује {count} снимака. Они ће остати сачувани на вашем налогу још }}{days, plural, =1{1 дан.} other{{days} дана.}}",
     "deleteDataErasedAfterDays": "{days, plural, =1{Ваше успомене и разговори биће обрисани након 1 дана.} other{Ваше успомене и разговори биће обрисани након {days} дана.}}",
     "deleteAppsDisconnectImmediately": "Ваше апликације и интеграције биће одмах искључене.",
@@ -11835,10 +11835,10 @@
     "deleteRestoreLessThanDayRemaining": "Преостаје вам мање од једног дана за опоравак налога.",
     "deleteFinishNowTitle": "Обрисати налог?",
     "syncHealthAlerts": "Обавештења о стању синхронизације",
-    "syncHealthAlertsDescription": "Обавести ме ако Omi није синхронизовао снимке дуже од једног дана",
-    "syncStallAlertTitle": "Omi се не синхронизује",
-    "syncStallAlertBody": "Снимци са вашег Omija нису синхронизовани дуже од {hours} сати. Отворите Omi да проверите везу уређаја.",
-    "activityAttentionSyncStalledTitle": "Omi се не синхронизује",
+    "syncHealthAlertsDescription": "Обавести ме ако 小蜗 није синхронизовао снимке дуже од једног дана",
+    "syncStallAlertTitle": "小蜗 се не синхронизује",
+    "syncStallAlertBody": "Снимци са вашег 小蜗ja нису синхронизовани дуже од {hours} сати. Отворите 小蜗 да проверите везу уређаја.",
+    "activityAttentionSyncStalledTitle": "小蜗 се не синхронизује",
     "activityAttentionSyncStalledSubtitle": "Ниједан снимак није синхронизован дуже од {hours} сати",
     "yearlySwitchTitle": "Пређите на годишње",
     "yearlySwitchRowSavings": "Уштедите {amount} годишње",
@@ -11855,7 +11855,7 @@
     "yearlySwitchUnavailable": "Годишње плаћање тренутно није доступно за ваш план.",
     "yearlySwitchDoneTitle": "Сада плаћате годишње",
     "yearlySwitchDoneBody": "Данас наплаћено {amount}. Обнавља се {date}.",
-    "chatAppsWaitingMessageIn": "Пошаљите поруку у апликацији {app}. Овај екран се ажурира чим је Omi прими.",
+    "chatAppsWaitingMessageIn": "Пошаљите поруку у апликацији {app}. Овај екран се ажурира чим је 小蜗 прими.",
     "chatAppsCodeExpiredMessageIn": "Затражите нови код и пошаљите га из апликације {app}.",
     "episodeWritingNotes": "Пишемо белешке…",
     "homeStepTranscribing": "Транскрибујемо…",
@@ -11873,12 +11873,12 @@
     "reviewChangeViewTask": "Прикажи задатак",
     "dreamReportShadowBanner": "Режим прегледа: Dream приказује шта би променио, али се у вашем налогу засад ништа не мења.",
     "dreamReportStats": "Прочитано ставки: {records} · токена: {tokens}",
-    "dreamReportFeedback": "Пријављено Omi тиму",
+    "dreamReportFeedback": "Пријављено 小蜗 тиму",
     "dreamReportPasses": "Данас {count} од {limit} проласка",
     "dreamReportQueued": "{count, plural, =0{Нема промена на чекању} =1{1 промена чека} other{{count} промена чека}}",
     "dreamReportDropped": "{count, plural, =1{1 старија промена прескочена} other{{count} старијих промена прескочено}}",
     "dreamReportPrivacyHeld": "{count, plural, =1{1 извештај задржан због приватности} other{{count} извештаја задржано због приватности}}",
-    "syncStepLabelDownload": "Omi → телефон",
+    "syncStepLabelDownload": "小蜗 → телефон",
     "syncStepLabelUpload": "Слање",
     "syncStepLabelTranscribe": "Транскрипција",
     "syncDetailsForSupport": "За подршку",
@@ -11902,7 +11902,7 @@
     "@membersAndCounting": {
         "description": "Discord member count"
     },
-    "privacyIntro": "На Omi, посвећени смо заштити ваше приватности. Ова страница вам омогућава да контролишете како се ваши подаци чувају и користе.",
+    "privacyIntro": "На 小蜗, посвећени смо заштити ваше приватности. Ова страница вам омогућава да контролишете како се ваши подаци чувају и користе.",
     "@privacyIntro": {
         "description": "Data privacy page introduction"
     },
@@ -11940,7 +11940,7 @@
     },
     "personalGrowthJourney": "Твој путь личног развоја са AI који слуша сваку твоју реч.",
     "@personalGrowthJourney": {
-        "description": "Subtitle describing Omi on auth screen"
+        "description": "Subtitle describing 小蜗 on auth screen"
     },
     "firmwareBatteryAbove15": "Батерија изнад 15%",
     "@firmwareBatteryAbove15": {
@@ -11957,7 +11957,7 @@
     "@clearAllNodesAndConnections": {
         "description": "Description for delete knowledge graph"
     },
-    "welcomeToOmiDescription": "Добродошли у Omi! Твој AI пратилац је спреман да те помогне са разговорима, задацима и још много чега.",
+    "welcomeToOmiDescription": "Добродошли у 小蜗! Твој AI пратилац је спреман да те помогне са разговорима, задацима и још много чега.",
     "@welcomeToOmiDescription": {
         "description": "Welcome message on completion screen"
     },
@@ -11993,8 +11993,8 @@
     "@setAllMemoriesToPublic": {
         "description": "Description for making all memories public"
     },
-    "selectPreferredLanguageForBestExperience": "Изаберите префериран језик за најбољи Omi искуство",
-    "enableFeaturesForBestExperience": "Омогућите функције за најбоље Omi искуство на вашем уређају.",
+    "selectPreferredLanguageForBestExperience": "Изаберите префериран језик за најбољи 小蜗 искуство",
+    "enableFeaturesForBestExperience": "Омогућите функције за најбоље 小蜗 искуство на вашем уређају.",
     "deliveryTimeDescription": "Када желите да примите ваш дневни резиме",
     "@deliveryTimeDescription": {
         "description": "Delivery time description"
@@ -12007,11 +12007,11 @@
     "@createAndShareYourApp": {
         "description": "Subtitle for create app option"
     },
-    "e2eeDescription": "Криптировање од краја до краја је золни стандард за приватност. Када је омогућено, ваши подаци су криптовани на вашем уређају пре него што буду послати нашим серверима. То значи да нико, чак ни Omi, не може приступити вашем садржају.",
+    "e2eeDescription": "Криптировање од краја до краја је золни стандард за приватност. Када је омогућено, ваши подаци су криптовани на вашем уређају пре него што буду послати нашим серверима. То значи да нико, чак ни 小蜗, не може приступити вашем садржају.",
     "@e2eeDescription": {
         "description": "Description of E2EE encryption explaining its benefits"
     },
-    "secureEncryptionDescription": "Ваши подаци су криптовани са кључем јединственим за вас на нашим серверима, смештеним на Google Cloud. То значи да ваш сирови садржај није приступачан никоме, укључујући Omi особље или Google, директно из базе podataka.",
+    "secureEncryptionDescription": "Ваши подаци су криптовани са кључем јединственим за вас на нашим серверима, смештеним на Google Cloud. То значи да ваш сирови садржај није приступачан никоме, укључујући 小蜗 особље или Google, директно из базе podataka.",
     "@secureEncryptionDescription": {
         "description": "Description of secure encryption explaining how data is protected"
     },
@@ -12019,19 +12019,19 @@
     "@e2eeCardDescription": {
         "description": "Description for E2EE card explaining its benefit"
     },
-    "yourOmiUnleashed": "Твој Omi, ослобођен. Иди без ограничења за бесконачне могућности.",
+    "yourOmiUnleashed": "Твој 小蜗, ослобођен. Иди без ограничења за бесконачне могућности.",
     "@yourOmiUnleashed": {
         "description": "Marketing text for unlimited plan"
     },
-    "privacyIntroText": "У Omi, озбиљно узимамо вашу приватност. Желимо да будемо транспарентни у вези са подаците које скупљамо и како их користимо да унапредимо наш производ за вас. Ево шта требате знати:",
+    "privacyIntroText": "У 小蜗, озбиљно узимамо вашу приватност. Желимо да будемо транспарентни у вези са подаците које скупљамо и како их користимо да унапредимо наш производ за вас. Ево шта требате знати:",
     "@privacyIntroText": {
         "description": "Privacy page - privacyIntroText"
     },
-    "commitmentText": "Обавезани смо да користимо податке које скупљамо само да направимо Omi бољи производ за вас. Ваша приватност и поверење су од крајње важности за нас.",
+    "commitmentText": "Обавезани смо да користимо податке које скупљамо само да направимо 小蜗 бољи производ за вас. Ваша приватност и поверење су од крајње важности за нас.",
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "Хвала вам што сте драгоцени корисник Omi. Ако имате неке питање или забринутости, слободно нас контактирајте на team@basedhardware.com.",
+    "thankYouText": "Хвала вам што сте драгоцени корисник 小蜗. Ако имате неке питање или забринутости, слободно нас контактирајте на team@basedhardware.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12039,7 +12039,7 @@
     "@knowledgeGraphDeleteDescription": {
         "description": "Developer settings - knowledgeGraphDeleteDescription"
     },
-    "howPeopleWorks": "Када се особа направи, можете да идете на транскрипцију разговора и доделите јој одговарајуће сегменте, на тај начин Omi ће бити способна да препозна и њихов говор!",
+    "howPeopleWorks": "Када се особа направи, можете да идете на транскрипцију разговора и доделите јој одговарајуће сегменте, на тај начин 小蜗 ће бити способна да препозна и њихов говор!",
     "@howPeopleWorks": {
         "description": "Explanation of how people/speech recognition works"
     },
@@ -12074,31 +12074,31 @@
     "@phoneCallsUpsellFeature4": {
         "description": "Phone calls upsell feature 4"
     },
-    "omisStorageDesc": "Када твој Omi није повезан са твојим телефоном, снимци аудио се чувају локално на уграђеној меморији. Никада не губиш снимак.",
+    "omisStorageDesc": "Када твој 小蜗 није повезан са твојим телефоном, снимци аудио се чувају локално на уграђеној меморији. Никада не губиш снимак.",
     "@omisStorageDesc": {
         "description": "Description of device storage in sync info sheet"
     },
-    "permissionsSetupDescription": "Омогући неколико дозвола да Omi может радити своју магију.",
+    "permissionsSetupDescription": "Омогући неколико дозвола да 小蜗 может радити своју магију.",
     "@permissionsSetupDescription": {
         "description": "Subtitle for the permissions interstitial screen"
     },
     "architectSubtitle": "Напредни AI — хиљаде разговора + агентна аутоматизација",
     "syncCardProgressOf": "{current} од {total}",
     "newestFirst": "Прво најновије",
-    "backgroundModeNote": "Засад ради само са Omi уређајима и непрекидно се побољшава.",
+    "backgroundModeNote": "Засад ради само са 小蜗 уређајима и непрекидно се побољшава.",
     "alwaysInContext": "Увек у контексту",
     "conversationsNotCapturedCount": "Није снимљено ({count})",
     "memoryAllowUse": "Дозволи употребу",
     "memoryDontUse": "Не користи",
     "speakerTagPromptSubtitle": "Брза провера гласова из последња два дана",
     "transcriptionsPendingCount": "Транскрипције на чекању {count}",
-    "captureRecoveryBanner": "Omi не шаље звук — додирните за поновно повезивање",
-    "capturePendantDisconnectedDetail": "Привезак је изгубио везу са овим телефоном. Omi ће се сам поново повезати кад је привезак укључен и у близини. Све снимљено до сада је безбедно.",
+    "captureRecoveryBanner": "小蜗 не шаље звук — додирните за поновно повезивање",
+    "capturePendantDisconnectedDetail": "Привезак је изгубио везу са овим телефоном. 小蜗 ће се сам поново повезати кад је привезак укључен и у близини. Све снимљено до сада је безбедно.",
     "pinPersonSubtitle": "Задржи особу {name} и очекуј је у својим разговорима",
-    "pinPersonHonestLine": "Omi пита пре него што упари сличне гласове.",
+    "pinPersonHonestLine": "小蜗 пита пре него што упари сличне гласове.",
     "speakerTagPromptHintConfirm": "Да повећава поузданост особе {name}.",
     "localCopiesSection": "Локалне копије",
-    "capturePendantDisconnectedShort": "Omi ће се сам поново повезати",
+    "capturePendantDisconnectedShort": "小蜗 ће се сам поново повезати",
     "forYou": "За вас",
     "stopThese": "Заустави ово",
     "addToTasks": "Додај у задатке",
@@ -12113,17 +12113,17 @@
     "completedStatus": "Завршено",
     "notCompletedStatus": "На чекању",
     "referralAffiliate": "Партнерски програм",
-    "referralCampaignTerms": "Пријатељи добијају 10% попуста на Omi уређаје. Куповине прва 2 различита пријатеља откључавају 2 месеца Pro, куповине следећа 3 различита пријатеља још 3. До 5 пријатеља и укупно 5 месеци.",
+    "referralCampaignTerms": "Пријатељи добијају 10% попуста на 小蜗 уређаје. Куповине прва 2 различита пријатеља откључавају 2 месеца Pro, куповине следећа 3 различита пријатеља још 3. До 5 пријатеља и укупно 5 месеци.",
     "referralMilestone": "{months} месеци Pro · {count}/{target} куповина",
     "referralClaim": "Преузми награду",
     "referralClaimed": "Преузето {months} месеци Pro",
     "referralRewardPending": "Награда се чува до краја плаћене претплате.",
-    "referralCampaignTitle": "Препоручите Omi. Добијте Pro бесплатно.",
-    "referralCampaignSubtitle": "Њима 10% попуста на Omi. Теби до 5 месеци Pro.",
+    "referralCampaignTitle": "Препоручите 小蜗. Добијте Pro бесплатно.",
+    "referralCampaignSubtitle": "Њима 10% попуста на 小蜗. Теби до 5 месеци Pro.",
     "referralShareInvite": "Подели позивницу",
     "referralYourRewards": "Твоје награде",
     "referralRewardFirstTitle": "2 месеца Pro",
-    "referralRewardFirstDetail": "Када 2 пријатеља купе Omi",
+    "referralRewardFirstDetail": "Када 2 пријатеља купе 小蜗",
     "referralRewardSecondTitle": "Још 3 месеца",
     "referralRewardSecondDetail": "Када још 3 пријатеља купе",
     "referralClaimShort": "Преузми",
@@ -12145,11 +12145,11 @@
     "monthlySwitchDoneTitle": "Сада плаћате месечно",
     "monthlySwitchDoneBody": "Данас плаћено {price}. Обнавља се месечно.",
     "processingDeleteScopeChanged": "Листа обраде се променила. Прегледајте је и покушајте поново.",
-    "syncTooOldExplanation": "This recording is older than Omi's sync window, so Omi can't transcribe it. Download the audio to keep it, then delete it here.",
+    "syncTooOldExplanation": "This recording is older than 小蜗's sync window, so 小蜗 can't transcribe it. Download the audio to keep it, then delete it here.",
     "freeMinutesUsedTitle": "Искоришћено {used} од {limit, plural, one{{limit} бесплатног минута} other{{limit} бесплатних минута}}",
     "freeMinutesResets": "Обнавља се {date}",
     "freeCapTitle": "Искористили сте {minutes} минута за овај месец",
-    "freeCapBody": "Omi и даље снима. Изаберите како да наставите са транскрипцијом.",
+    "freeCapBody": "小蜗 и даље снима. Изаберите како да наставите са транскрипцијом.",
     "omiProPlanName": "Omi Pro",
     "freeCapProUnlimited": "Неограничена транскрипција у облаку",
     "freeCapProAccuracy": "Најбоља тачност",
@@ -12159,7 +12159,7 @@
     "getPro": "Узмите Pro",
     "unlock": "Откључај",
     "transcribeWith": "Транскрибуј помоћу",
-    "omiCloud": "Omi облак",
+    "omiCloud": "小蜗 облак",
     "thisPhone": "Овај телефон",
     "onDeviceReady": "Спремно",
     "cloudMinutesLeft": "Преостало {left} од {limit} мин · обнавља се {date}",
@@ -12198,14 +12198,14 @@
     "missingTargetTask": "Тај задатак више не постоји.",
     "missingTargetConversation": "Овај разговор није могао да се отвори.",
     "couldNotRefreshConversations": "Освежавање није успело.",
-    "connectDeviceForOfflineSync": "За синхронизацију повежите свој Omi.",
-    "useDifferentAccountMessage": "Бићете одјављени, а подешавања Omi на овом телефону биће ресетована.",
+    "connectDeviceForOfflineSync": "За синхронизацију повежите свој 小蜗.",
+    "useDifferentAccountMessage": "Бићете одјављени, а подешавања 小蜗 на овом телефону биће ресетована.",
     "rayBanMetaNotFoundAfterSetup": "Наочаре нису пронађене. Да ли су укључене?",
     "couldNotMoveTask": "Задатак није могао да се помери.",
     "lockedTasksKept": "{count, plural, =1{Обрисано. Задржан је 1 закључани задатак.} other{Обрисано. Задржани закључани задаци: {count}.}}",
     "settingNotSaved": "Та промена није могла да се сачува.",
     "couldNotLoadNotificationSettings": "Ваша подешавања нису могла да се учитају.",
-    "waitForOmiToFinish": "Сачекајте да Omi заврши.",
+    "waitForOmiToFinish": "Сачекајте да 小蜗 заврши.",
     "voiceNoteTooShort": "Прекратко. Држите притиснуто за снимање.",
     "submitAppMissingFields": "Да бисте послали, додайте назив, опис, слику, категорију и могућност.",
     "appSetupNotFinished": "Подешавање још није завршено.",
@@ -12225,14 +12225,14 @@
     "stillWorkingOnIt": "Још увек радимо на томе.",
     "deviceReadyToUse": "Спремно за употребу",
     "firmwareUpdateFirmwareTooOld": "Фирмвер вашег уређаја је престар за ово ажурирање. Обратите се подршци за помоћ при ажурирању уређаја.",
-    "firmwareUpdateAppRequired": "Ово ажурирање фирмвера захтева новију апликацију Omi. Ажурирајте апликацију у продавници апликација, па проверите поново.",
+    "firmwareUpdateAppRequired": "Ово ажурирање фирмвера захтева новију апликацију 小蜗. Ажурирајте апликацију у продавници апликација, па проверите поново.",
     "quietPayerTitle": "Нема снимака 5 дана",
-    "quietPayerMessage": "Проверите свој Omi.",
+    "quietPayerMessage": "Проверите свој 小蜗.",
     "quietPayerCheck": "Провери",
     "playManageSubscription": "Управљај претплатом",
     "playBilledByGoogle": "Наплаћује се преко Google Play-а",
     "playPurchasePending": "Плаћање је на чекању. Omi Pro почиње када га Google Play потврди.",
-    "playPurchaseOtherAccount": "Ова куповина на Google Play-у припада другом Omi налогу.",
+    "playPurchaseOtherAccount": "Ова куповина на Google Play-у припада другом 小蜗 налогу.",
     "playPurchaseNotConfirmed": "Куповину још нисмо могли да потврдимо. Покушаћемо поново аутоматски.",
     "playRenewalTerms": "Аутоматски се обнавља по приказаној цени док не откажете. Управљајте или откажите било када на Google Play-у.",
     "playPaidAppUnavailable": "Није доступно на Android-у",
@@ -12251,11 +12251,11 @@
     "firmwareSyncRecordingsFirstTitle": "Прво синхронизујте снимке",
     "firmwareSyncRecordingsFirstMessage": "Неки снимци се још увек налазе на вашем уређају. Сачекајте да заврше синхронизовање са телефоном, а затим покрените ажурирање.",
     "deleteFromServerTitle": "Обрисати свуда?",
-    "deleteFromServerMessage": "Овај снимак је отпремљен, али још није транскрибован. Брисањем се трајно брише и копија на Omi серверима, па никада неће бити транскрибован. Ово се не може опозвати.",
+    "deleteFromServerMessage": "Овај снимак је отпремљен, али још није транскрибован. Брисањем се трајно брише и копија на 小蜗 серверима, па никада неће бити транскрибован. Ово се не може опозвати.",
     "deletedRecordingAlreadyTranscribed": "Већ је транскрибован. Обришите његов разговор да бисте га уклонили.",
     "deletedRecordingWillBeProcessed": "Обрада овог снимка ће се наставити. Разговор можеш да избришеш кад се појави.",
     "deleteRecordingKeepsConversation": "Брисањем овде уклањаш копију са телефона. Разговори из већ транскрибованих снимака остају.",
-    "batteryRestartToRefresh": "Поново покрените Omi да освежите податке",
+    "batteryRestartToRefresh": "Поново покрените 小蜗 да освежите податке",
     "onTheWayAllowanceHeldTitle": "Обрадиће се {date} када се обнове ваши минути",
     "onTheWayAllowanceHeldUpgrade": "Или их одмах обрадите уз надоградњу плана",
     "onTheWayDayProcessesOn": "Обрадиће се {date}",
@@ -12280,7 +12280,7 @@
     "storageClearVerifying": "Проверава се шта је остало…",
     "storageClearDone": "Обрисано {duration}",
     "storageClearPartial": "Обрисано {deleted}. {remaining} није могло да се обрише.",
-    "storageClearOmiUnreachable": "{duration} је још увек на вашем Omi. Повежите га и покушајте поново.",
+    "storageClearOmiUnreachable": "{duration} је још увек на вашем 小蜗. Повежите га и покушајте поново.",
     "storageClearFailed": "Није могуће обрисати. Покушајте поново.",
     "syncDetailsBeingChecked": "Резервне копије сачуваних разговора",
     "homeLockedTitle": "{count, plural, =1{1 снимак на чекању} other{Снимци на чекању: {count}}}",
@@ -12294,7 +12294,7 @@
     "homeRowCouldNotFinish": "Није било могуће завршити „{title}“",
     "homeRowCouldNotFinishUntitled": "Није било могуће завршити разговор",
     "homeRecordingCouldNotSend": "Није било могуће послати снимак",
-    "cancelCheckMyOmi": "Провери мој Omi",
+    "cancelCheckMyOmi": "Провери мој 小蜗",
     "playbackSkipBack": "Уназад {seconds} секунди",
     "pairingHavingTrouble": "Имате проблема?",
     "deviceNotUploading": "Не отпрема се",
@@ -12368,7 +12368,7 @@
     "playbackSkipForward": "Напред {seconds} секунди",
     "voiceProfileNotesOnTheWay": "Ваше белешке стижу на почетни екран",
     "permissionPrimingNotificationsBody": "Оми шаље сажетке разговора, подсетнике за задатке и одговоре из ваших апликација. Ово можете да промените у подешавањима у било ком тренутку.",
-    "pairingWakeStepPress": "Притисните дугме и држите га док Omi не завибрира.",
+    "pairingWakeStepPress": "Притисните дугме и држите га док 小蜗 не завибрира.",
     "pairingWakeStepLight": "Потражите црвено светло, које непрекидно светли или трепће. Црвено значи да је уређај укључен и спреман за упаривање. Већ светли црвено? Спремни сте.",
     "pairingWakeStepClose": "Држите га поред телефона, па додирните Настави.",
     "pairingChooseDifferentDevice": "Изаберите други уређај",
@@ -12381,27 +12381,27 @@
     "pairingHelpLightBlue": "Плаво: повезан са телефоном",
     "pairingHelpLightOff": "Нема светла: уређај је искључен или је батерија празна. Пуните га неколико минута.",
     "pairingHelpPowerTitle": "Укључивање и искључивање",
-    "pairingHelpTurnOn": "Укључивање: притисните дугме и држите га док Omi не завибрира.",
+    "pairingHelpTurnOn": "Укључивање: притисните дугме и држите га док 小蜗 не завибрира.",
     "pairingHelpTurnOff": "Искључивање: држите дугме 3 секунде.",
     "pairingHelpWaitAfterOff": "Управо сте га искључили? Сачекајте неколико секунди пре него што га поново укључите.",
     "pairingHelpStillTitle": "Још увек се не повезује?",
-    "pairingHelpKeepClose": "Држите Omi тик уз телефон, а Bluetooth нека буде укључен.",
-    "pairingHelpRestart": "Искључите и поново укључите Omi, па покушајте поново.",
+    "pairingHelpKeepClose": "Држите 小蜗 тик уз телефон, а Bluetooth нека буде укључен.",
+    "pairingHelpRestart": "Искључите и поново укључите 小蜗, па покушајте поново.",
     "pairingHelpOtherDevices": "Користите други уређај? Погледајте све подржане уређаје",
     "connectAgentChatApps": "Апликације за ћаскање",
     "connectClaudeTitle": "Повежи Claude",
-    "connectClaudeSubtitle": "Траје око минут. Додајеш Omi у Claude једном, а затим ради на телефону и рачунару.",
-    "connectClaudeStepCopy": "Копирамо везу до Omi сервера",
+    "connectClaudeSubtitle": "Траје око минут. Додајеш 小蜗 у Claude једном, а затим ради на телефону и рачунару.",
+    "connectClaudeStepCopy": "Копирамо везу до 小蜗 сервера",
     "connectClaudeStepCopyBody": "Веза ће бити у клипборду када се Claude отвори.",
     "connectClaudeStepAdd": "Налепи је у прилагођени конектор",
-    "connectClaudeStepAddBody": "Claude отвара образац „Додај прилагођени конектор“. Назови га Omi и налепи везу.",
-    "connectClaudeStepApprove": "Додирни Додај, затим Повежи и пријави се на Omi",
+    "connectClaudeStepAddBody": "Claude отвара образац „Додај прилагођени конектор“. Назови га 小蜗 и налепи везу.",
+    "connectClaudeStepApprove": "Додирни Додај, затим Повежи и пријави се на 小蜗",
     "connectClaudeStepApproveBody": "Користи исти налог као овде, па се врати. Аутоматски ћемо проверити везу.",
     "connectClaudeOpen": "Копирај везу и отвори Claude",
     "disconnectClaude": "Прекини везу са Claude-ом",
     "disconnectClaudeQuestion": "Прекинути везу са Claude-ом?",
-    "disconnectClaudeMessage": "Claude више неће моћи да приступа твојим Omi успоменама, разговорима или задацима.",
-    "connectAiPromptTitle": "Користи Omi са AI-јем који већ користиш",
+    "disconnectClaudeMessage": "Claude више неће моћи да приступа твојим 小蜗 успоменама, разговорима или задацима.",
+    "connectAiPromptTitle": "Користи 小蜗 са AI-јем који већ користиш",
     "connectAiPromptSubtitle": "Повежи једном, па питај о својим разговорима, успоменама и задацима.",
     "connectAiPromptChatGptDetail": "Један додир",
     "connectAiPromptClaudeDetail": "Око минут",
@@ -12411,14 +12411,14 @@
     "connectAgentOtherAgentDetail": "Claude Code, Codex, Cursor и други",
     "connectAiPromptGearHint": "Повежи ChatGPT, Claude или своје агенте било када у Подешавањима.",
     "recapNotifyTitle": "Твој дневни преглед је спреман",
-    "recapNotifyBody": "Omi даје резиме твог дана: најважнији тренуци, одлуке и задаци. Укључи обавештења да би добио сваки резиме чим буде спреман.",
+    "recapNotifyBody": "小蜗 даје резиме твог дана: најважнији тренуци, одлуке и задаци. Укључи обавештења да би добио сваки резиме чим буде спреман.",
     "recapNotifyAllow": "Укључи обавештења",
     "livePreviewLiveTextReason": "Гледајте како се ваше речи појављују док говорите.",
     "paywallTrialFirstChargeOn": "Ако почнете данас, прва наплата око {date}",
     "storageDeleteFromPhone": "Обриши са овог телефона",
-    "storageDeleteFromOmi": "Обриши са вашег Omi",
+    "storageDeleteFromOmi": "Обриши са вашег 小蜗",
     "storageDeletePhoneTitle": "Обрисати {duration} са овог телефона?",
-    "storageDeleteOmiTitle": "Обрисати {duration} са вашег Omi?",
+    "storageDeleteOmiTitle": "Обрисати {duration} са вашег 小蜗?",
     "pairingYourDevices": "Ваши уређаји",
     "pairingYourDevicesHint": "Додирните уређај који желите да повежете.",
     "pairingDeviceNearby": "У близини",
@@ -12427,45 +12427,45 @@
     "pairingDeviceCurrent": "Тренутни уређај",
     "pairingDeviceCouldNotConnect": "Повезивање није успело",
     "pairingDeviceOptions": "Опције уређаја",
-    "pairingRemoveDevice": "Уклони из Omi",
-    "pairingRemoveDeviceFailed": "Није могуће уклонити овај уређај. Покушајте поново или га уклоните у Подешавања > Omi > Додатна опрема.",
+    "pairingRemoveDevice": "Уклони из 小蜗",
+    "pairingRemoveDeviceFailed": "Није могуће уклонити овај уређај. Покушајте поново или га уклоните у Подешавања > 小蜗 > Додатна опрема.",
     "pairingPairNewDevice": "Упари нови уређај",
     "pairingNewDeviceHint": "Није на списку? Укључите га, држите га близу телефона, па га упарите као нови уређај.",
-    "voiceSetupTitle": "Научите Omi да препознаје гласове",
+    "voiceSetupTitle": "Научите 小蜗 да препознаје гласове",
     "voiceSetupProgress": "{done}/{total} завршено",
     "voiceSetupReadyTitle": "Препознавање гласа је укључено",
-    "voiceSetupReadyCount": "Гласови које Omi препознаје: {count}/{total}",
+    "voiceSetupReadyCount": "Гласови које 小蜗 препознаје: {count}/{total}",
     "voiceSetupOwnVoice": "Ваш глас",
-    "voiceSetupOwnVoiceDone": "Omi препознаје ваш глас",
-    "voiceSetupOwnVoiceTodo": "Тако вас Omi никада неће помешати с неким другим",
+    "voiceSetupOwnVoiceDone": "小蜗 препознаје ваш глас",
+    "voiceSetupOwnVoiceTodo": "Тако вас 小蜗 никада неће помешати с неким другим",
     "voiceSetupCloudAudio": "Аудио у облаку",
-    "voiceSetupCloudAudioDone": "Снимци се чувају како би Omi могла да учи из њих",
-    "voiceSetupCloudAudioTodo": "Omi учи гласове из сачуваних снимака",
+    "voiceSetupCloudAudioDone": "Снимци се чувају како би 小蜗 могла да учи из њих",
+    "voiceSetupCloudAudioTodo": "小蜗 учи гласове из сачуваних снимака",
     "voiceSetupRemember": "Запамтите гласове особа које означите",
-    "voiceSetupRememberDone": "Omi чува кратак узорак гласа сваке особе коју означите",
-    "voiceSetupRememberTodo": "Omi чува кратак узорак гласа када некога означите",
+    "voiceSetupRememberDone": "小蜗 чува кратак узорак гласа сваке особе коју означите",
+    "voiceSetupRememberTodo": "小蜗 чува кратак узорак гласа када некога означите",
     "voiceSetupTurnOn": "Укључите",
-    "voiceSetupTeach": "Научите Omi",
-    "voiceBlockerRememberDetail": "Укључите чување гласова како би Omi следећи пут препознала особу {name}.",
+    "voiceSetupTeach": "Научите 小蜗",
+    "voiceBlockerRememberDetail": "Укључите чување гласова како би 小蜗 следећи пут препознала особу {name}.",
     "voiceBlockerCloudTitle": "Аудио у облаку је искључен",
-    "voiceBlockerCloudDetail": "Omi учи гласове из сачуваних снимака. Укључите аудио у облаку како би Omi препознала особу {name}.",
+    "voiceBlockerCloudDetail": "小蜗 учи гласове из сачуваних снимака. Укључите аудио у облаку како би 小蜗 препознала особу {name}.",
     "voiceNotSaved": "Глас није сачуван",
     "personVoiceSection": "Глас",
-    "personVoiceRecognized": "Omi препознаје глас особе {name}",
-    "personVoiceLearning": "Omi учи глас особе {name}…",
+    "personVoiceRecognized": "小蜗 препознаје глас особе {name}",
+    "personVoiceLearning": "小蜗 учи глас особе {name}…",
     "personVoiceNoSample": "Још нема узорка гласа",
-    "personVoiceNoSampleDetail": "Означите особу {name} у разговору и Omi ће сачувати кратак узорак њеног гласа.",
+    "personVoiceNoSampleDetail": "Означите особу {name} у разговору и 小蜗 ће сачувати кратак узорак њеног гласа.",
     "personVoiceNeedsSeconds": "Још око {seconds} с јасног говора од {name} биће довољно.",
-    "confidenceNextVoiceSetup": "Omi је потребан и узорак гласа особе {name}. Прво довршите подешавање гласа у одељку Особе.",
-    "confidenceNextVoiceLabel": "Omi је потребан и узорак гласа особе {name}. Означите је у разговору.",
+    "confidenceNextVoiceSetup": "小蜗 је потребан и узорак гласа особе {name}. Прво довршите подешавање гласа у одељку Особе.",
+    "confidenceNextVoiceLabel": "小蜗 је потребан и узорак гласа особе {name}. Означите је у разговору.",
     "peopleDeletePartial": "Није могуће обрисати све: обрисано {deleted}/{total}. Покушајте поново за остатак.",
-    "voiceProfileEndToTeach": "Omi тренутно снима разговор. Завршите га, па ће га Omi сачувати као и обично, а затим слушати ваш глас.",
-    "voiceProfileEndAndTeach": "Завршите разговор и научите Omi",
+    "voiceProfileEndToTeach": "小蜗 тренутно снима разговор. Завршите га, па ће га 小蜗 сачувати као и обично, а затим слушати ваш глас.",
+    "voiceProfileEndAndTeach": "Завршите разговор и научите 小蜗",
     "voiceProfileCouldNotEnd": "Није могуће завршити разговор. Покушајте поново.",
-    "voiceSetupReadyEmpty": "Изговорите нечије име током разговора и Omi ће научити да препознаје глас те особе",
+    "voiceSetupReadyEmpty": "Изговорите нечије име током разговора и 小蜗 ће научити да препознаје глас те особе",
     "storageOnThisPhone": "На овом телефону",
-    "storageOnYourOmi": "На вашем Omi",
-    "storageOnPhoneAndOmi": "На овом телефону {phone} · На вашем Omi {device}",
+    "storageOnYourOmi": "На вашем 小蜗",
+    "storageOnPhoneAndOmi": "На овом телефону {phone} · На вашем 小蜗 {device}",
     "storageDeletePendingTitle": "Обрисати {duration} аудио записа?",
     "phoneKeptAudioTitle": "{duration} на телефону",
     "phoneKeptAudioSubtitle": "Прекорачен је месечни лимит минута у облаку. Телефон бесплатно транскрибује снимке док се пуни.",
@@ -12502,7 +12502,7 @@
     "onDeviceModelSwitchTitle": "Променити модел за препознавање говора?",
     "onDeviceModelSwitchMessage": "Тренутни модел ће бити обрисан са овог телефона, а {model} ({size}) ће бити преузет.",
     "onDeviceModelSwitch": "Промени",
-    "firmwareBatteryNeedsCharger": "Ставите Omi на пуњач за ажурирање. Очитавање батерије можда је застарело.",
+    "firmwareBatteryNeedsCharger": "Ставите 小蜗 на пуњач за ажурирање. Очитавање батерије можда је застарело.",
     "providerCards": "Provider cards",
     "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
     "providerUnifiedChannel": "Unified channel",
@@ -12562,12 +12562,12 @@
     "consentDataMessageLocal": "XiaoWo ради на овом уређају. Разговори, снимци и лични подаци по подразумеваном остају на овом уређају. Подаци се шаљу трећој страни само када у картицама провајдера активирате провајдера у облаку за ту услугу.",
     "myGoal": "Мој циљ",
     "recordingPaused": "Снимање паузирано",
-    "microphoneAccessDescription": "Omi треба приступ микрофону да би снимио ваше разговоре и пружио транскрипције.",
-    "deviceOnboardingTranscriptionTitle": "Говорите у свој Omi",
+    "microphoneAccessDescription": "小蜗 треба приступ микрофону да би снимио ваше разговоре и пружио транскрипције.",
+    "deviceOnboardingTranscriptionTitle": "Говорите у свој 小蜗",
     "deviceOnboardingTranscriptionSubtitle": "Изговорите неколико речи и гледајте како се појављују у реалном времену",
     "deviceOnboardingGoodJob": "Браво!",
     "guidedVoiceExperience": "{part, select, unavailable{Voice transcription is unavailable right now. Type your answer instead.} type{Type Your Answer Instead} typing{Your answer} heard{Here's what I heard} transcribing{Got it, transcribing…} confirm{Use This Answer} answer{Save Answer} retry{Try Speaking Again} title{Here's what I'll remember} question{What should I focus on this week?} fallback{I’ll use these to help you.} thinking{Thinking about your answers…} failed{We couldn't transcribe that answer. You can type it instead or try speaking again.} engine{The microphone couldn't start. Try again or type your answer instead.} retryTranscription{Retry transcription} namePrompt{My name is ___, and I usually ___.} other{}}",
     "speakerTagPromptProgress": "{current} од {total}",
-    "voiceIntroduction": "{part, select, title{Let Omi get to know you} intro{Finish four short sentences out loud. This helps Omi recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell Omi more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
+    "voiceIntroduction": "{part, select, title{Let 小蜗 get to know you} intro{Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell 小蜗 more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
     "phoneMicRecording": "Snimanje mikrofonom telefona"
 }

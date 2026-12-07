@@ -12,7 +12,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get sessionExpiredSignInAgain => 'Сеанс скончыўся — увайдзіце зноў.';
 
   @override
-  String get appTitle => 'Omi';
+  String get appTitle => '小蜗';
 
   @override
   String get conversationTab => 'Размова';
@@ -131,7 +131,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get editPerson => 'Рэдагаваць асобу';
 
   @override
-  String get createPersonHint => 'Стварыце новую асобу і навучыце Omi распазнаваць яе голас!';
+  String get createPersonHint => 'Стварыце новую асобу і навучыце 小蜗 распазнаваць яе голас!';
 
   @override
   String get speechProfile => 'Галасавы профіль';
@@ -169,7 +169,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get couldNotAccessFile => 'Не атрымалася атрымаць доступ да выбранага файла';
 
   @override
-  String get askOmi => 'Запытаць Omi';
+  String get askOmi => 'Запытаць 小蜗';
 
   @override
   String get done => 'Готава';
@@ -299,7 +299,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get noMessagesYet => 'Пакі нета паведамленняў!\nЧаму б вам не пачаць размову?';
 
   @override
-  String get deletingMessages => 'Выданне вашых паведамленняў з памяці Omi…';
+  String get deletingMessages => 'Выданне вашых паведамленняў з памяці 小蜗…';
 
   @override
   String get messageCopied => '✨ Паведамленне скапіяванае ў буфер абмену';
@@ -329,7 +329,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get maxFilesLimit => 'Вы можаце загрузіць толькі 4 файлы адначасова';
 
   @override
-  String get chatWithOmi => 'Чатаваць з Omi';
+  String get chatWithOmi => 'Чатаваць з 小蜗';
 
   @override
   String get apps => 'Дадатыі';
@@ -357,7 +357,7 @@ class AppLocalizationsBe extends AppLocalizations {
       'Не атрымалася загрузіць дадатыі :(\n\nПрацяніце вашае падключэнне да інтэрнету і спрабуйце яшчэ раз.';
 
   @override
-  String get aboutOmi => 'Пра Omi';
+  String get aboutOmi => 'Пра 小蜗';
 
   @override
   String get privacyPolicy => 'Палітыка прыватнасці';
@@ -460,7 +460,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get autoSyncDescription => 'Аўтаматычна сінхранізаваць офлайн-запісы пры падключэнні прылады';
 
   @override
-  String get omiButtonActions => 'Дзеянні кнопкі Omi';
+  String get omiButtonActions => 'Дзеянні кнопкі 小蜗';
 
   @override
   String get deviceSettings => 'Параметры прылады';
@@ -478,7 +478,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get developerSettings => 'Параметры распрацоўніка';
 
   @override
-  String get getOmiForMac => 'Атрымаць Omi для Mac';
+  String get getOmiForMac => 'Атрымаць 小蜗 для Mac';
 
   @override
   String get referralProgram => 'Праграма рэферальнага маркетынгу';
@@ -560,7 +560,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get unpairAndForget => 'Адключыць і забыць прыладу';
 
   @override
-  String get deviceDisconnectedMessage => 'Ваш Omi быў адключаны 😔';
+  String get deviceDisconnectedMessage => 'Ваш 小蜗 быў адключаны 😔';
 
   @override
   String get deviceUnpairedMessage =>
@@ -578,7 +578,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Падключыце вашу прыладу Omi, каб атрымаць доступ\nдаа параметраў прылады і персанолізацыі';
+      'Падключыце вашу прыладу 小蜗, каб атрымаць доступ\nдаа параметраў прылады і персанолізацыі';
 
   @override
   String get deviceInfoSection => 'Інфармацыя пра прыладу';
@@ -594,7 +594,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get v2UndetectedMessage =>
-      'Для афлайн-сінхранізацыі патрабуецца падключаная прылада Omi з SD-картай памяці. Ваша бягучая прылада гэта не падтрымлівае.';
+      'Для афлайн-сінхранізацыі патрабуецца падключаная прылада 小蜗 з SD-картай памяці. Ваша бягучая прылада гэта не падтрымлівае.';
 
   @override
   String get endConversation => 'Завяршыць размову';
@@ -678,7 +678,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get conversationTimeout => 'Тайм-аут размовы';
 
   @override
-  String get conversationTimeoutConfig => 'Колькі часу Omi чакае ў цішыні, перш чым завяршыць размову';
+  String get conversationTimeoutConfig => 'Колькі часу 小蜗 чакае ў цішыні, перш чым завяршыць размову';
 
   @override
   String get importData => 'Імпартаваць дадзеныя';
@@ -702,7 +702,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get docs => 'Дакументацыя';
 
   @override
-  String get yourOmiInsights => 'Вашы ўсвідомленні Omi';
+  String get yourOmiInsights => 'Вашы ўсвідомленні 小蜗';
 
   @override
   String get today => 'Сёння';
@@ -720,14 +720,13 @@ class AppLocalizationsBe extends AppLocalizations {
   String get noActivityYet => 'Пакі няма дзеяння';
 
   @override
-  String get startConversationToSeeInsights =>
-      'Пачніце размову з Omi\nкаб убачыць вашыя ўсвідомленні выкарыстання тут.';
+  String get startConversationToSeeInsights => 'Пачніце размову з 小蜗\nкаб убачыць вашыя ўсвідомленні выкарыстання тут.';
 
   @override
   String get listening => 'Слуханне';
 
   @override
-  String get listeningSubtitle => 'Усяго часу Omi актыўна слуша.';
+  String get listeningSubtitle => 'Усяго часу 小蜗 актыўна слуша.';
 
   @override
   String get understanding => 'Разуменне';
@@ -772,19 +771,19 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get shareStatsMessage => 'Раздзеляюся мая статыстыкай Omi! (omi.me - ваш заўсёды ўключаны AI ассістэнт)';
+  String get shareStatsMessage => 'Раздзеляюся мая статыстыкай 小蜗! (omi.me - ваш заўсёды ўключаны AI ассістэнт)';
 
   @override
-  String get sharePeriodToday => 'Сёння, Omi:';
+  String get sharePeriodToday => 'Сёння, 小蜗:';
 
   @override
-  String get sharePeriodMonth => 'Гэты месяц, Omi:';
+  String get sharePeriodMonth => 'Гэты месяц, 小蜗:';
 
   @override
-  String get sharePeriodYear => 'Гэты год, Omi:';
+  String get sharePeriodYear => 'Гэты год, 小蜗:';
 
   @override
-  String get sharePeriodAllTime => 'Да гэтага пункта, Omi:';
+  String get sharePeriodAllTime => 'Да гэтага пункта, 小蜗:';
 
   @override
   String shareStatsListened(String minutes) {
@@ -816,7 +815,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get noLogFilesFound => 'Файлы логаў не знойдзены.';
 
   @override
-  String get omiDebugLog => 'Лог адладкі Omi';
+  String get omiDebugLog => 'Лог адладкі 小蜗';
 
   @override
   String get logShared => 'Лог раздзелены';
@@ -840,7 +839,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get exportDataDesc => 'Экспартаваць размовы ў JSON файл';
 
   @override
-  String get exportedConversations => 'Экспартаваныя размовы з Omi';
+  String get exportedConversations => 'Экспартаваныя размовы з 小蜗';
 
   @override
   String get exportShared => 'Экспорт раздзелены';
@@ -1007,7 +1006,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get addWordsDesc => 'Імёны, тэрміны або не звычайныя словы';
 
   @override
-  String get vocabularyHint => 'Omi, Callie, OpenAI';
+  String get vocabularyHint => '小蜗, Callie, OpenAI';
 
   @override
   String get connect => 'Падключыць';
@@ -1051,7 +1050,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String authAccessMessage(String appName) {
-    return 'Вам потрабіцца аўтарызаваць Omi, каб атрымаць доступ да вашых дадзеных $appName. Гэта адкрые ваш браўзер для аўтэнтыфікацыі.';
+    return 'Вам потрабіцца аўтарызаваць 小蜗, каб атрымаць доступ да вашых дадзеных $appName. Гэта адкрые ваш браўзер для аўтэнтыфікацыі.';
   }
 
   @override
@@ -1143,7 +1142,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get editName => 'Змяніць імя';
 
   @override
-  String get howShouldOmiCallYou => 'Як Omi павінна вас называць?';
+  String get howShouldOmiCallYou => 'Як 小蜗 павінна вас называць?';
 
   @override
   String get enterYourName => 'Уведзіце ваше імя';
@@ -1273,7 +1272,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get tellUsPrimaryLanguage => 'Скажыце нам вашу асноўную мову';
 
   @override
-  String get languageForTranscription => 'Omi выкарыстоўвае гэту мову для расшыфроўкі, рэзюме і ўспамінаў.';
+  String get languageForTranscription => '小蜗 выкарыстоўвае гэту мову для расшыфроўкі, рэзюме і ўспамінаў.';
 
   @override
   String get singleLanguageModeInfo => 'Адзінмоўны рэжым уключаны. Пераклад адключаны для больш высокай дакладнасці.';
@@ -1419,7 +1418,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String authorizeOmiForTasks(String appName) {
-    return 'Вам трэба авторызаваць Omi для стварэння задач ў вашым ліку $appName. Гэта адкрые ваш браўзер для аўтэнтыфікацыі.';
+    return 'Вам трэба авторызаваць 小蜗 для стварэння задач ў вашым ліку $appName. Гэта адкрые ваш браўзер для аўтэнтыфікацыі.';
   }
 
   @override
@@ -1454,13 +1453,13 @@ class AppLocalizationsBe extends AppLocalizations {
   String get bringYourOwn => 'Прынясіце ваше';
 
   @override
-  String get payYourSttProvider => 'У Omi гэта бясплатна. Вы плаціце свайму пастаўшчыку транскрыпцыі напрамую.';
+  String get payYourSttProvider => 'У 小蜗 гэта бясплатна. Вы плаціце свайму пастаўшчыку транскрыпцыі напрамую.';
 
   @override
   String get freeMinutesMonth => '300 свабодных мінут/месяц уключана. Неабмежавана з ';
 
   @override
-  String get omiUnlimited => 'Omi Unlimited';
+  String get omiUnlimited => '小蜗 Unlimited';
 
   @override
   String get hostRequired => 'Хост абавязаны';
@@ -1580,11 +1579,11 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String deviceUsesCodec(String device, String reason) {
-    return '$device запісвае ў фармаце, які гэты пастаўшчык не можа прачытаць ($reason), таму будзе выкарыстана транскрыпцыя Omi.';
+    return '$device запісвае ў фармаце, які гэты пастаўшчык не можа прачытаць ($reason), таму будзе выкарыстана транскрыпцыя 小蜗.';
   }
 
   @override
-  String get omiTranscription => 'Расшыфроўка Omi';
+  String get omiTranscription => 'Расшыфроўка 小蜗';
 
   @override
   String get instantSpeakerLabels => 'Імгненныя метакі дыктарай';
@@ -1724,7 +1723,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get bluetoothNeeded =>
-      'Omi трэба Bluetooth для падлучэння да вашага нашпігальнага прыстроя. Калі ласка, уключыце Bluetooth і спробуйце яшчэ раз.';
+      '小蜗 трэба Bluetooth для падлучэння да вашага нашпігальнага прыстроя. Калі ласка, уключыце Bluetooth і спробуйце яшчэ раз.';
 
   @override
   String get contactSupport => 'Звярнуцца ў тэхподтрымку?';
@@ -1740,20 +1739,20 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get backgroundActivityDesc =>
-      'Каб Omi працягваў запіс, калі экран выключаны або вы пераключаецеся на іншую праграму.';
+      'Каб 小蜗 працягваў запіс, калі экран выключаны або вы пераключаецеся на іншую праграму.';
 
   @override
   String get locationAccess => 'Доступ да месцазнаходжання';
 
   @override
-  String get locationAccessDesc => 'Каб Omi мог адзначаць, дзе адбываліся вашы размовы.';
+  String get locationAccessDesc => 'Каб 小蜗 мог адзначаць, дзе адбываліся вашы размовы.';
 
   @override
   String get notifications => 'Паведамленні';
 
   @override
   String get notificationsDesc =>
-      'Каб Omi мог дасылаць вам зводкі размоў, напаміны пра задачы і адказы ад вашых праграм.';
+      'Каб 小蜗 мог дасылаць вам зводкі размоў, напаміны пра задачы і адказы ад вашых праграм.';
 
   @override
   String get locationServiceDisabled => 'Сервіс месцазнаходжання адключаны';
@@ -1769,13 +1768,13 @@ class AppLocalizationsBe extends AppLocalizations {
       'Калі ласка, перайдзіце ў налады прыстроя і ўстаноўце дазвол месцазнаходжання на \"Всегда разрешить\"';
 
   @override
-  String get lovingOmi => 'Нравіцца вам Omi?';
+  String get lovingOmi => 'Нравіцца вам 小蜗?';
 
   @override
   String get maybeLater => 'Магчыма пазней';
 
   @override
-  String get speechProfileIntro => 'Omi трэба вывучыць вашы мэты і ваш голас. Вы зможаце яго змяніць пазней.';
+  String get speechProfileIntro => '小蜗 трэба вывучыць вашы мэты і ваш голас. Вы зможаце яго змяніць пазней.';
 
   @override
   String get getStarted => 'Пачаць';
@@ -1830,7 +1829,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get tryAgain => 'Спробуйце яшчэ раз';
 
   @override
-  String get connectOmiOmiGlass => 'Падключыце Omi / OmiGlass';
+  String get connectOmiOmiGlass => 'Падключыце 小蜗 / OmiGlass';
 
   @override
   String get continueWithoutDevice => 'Прадоўжыць без прыстроя';
@@ -1864,10 +1863,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get termsOfUse => 'Усім ўмовам выкарыстання';
 
   @override
-  String get omiYourAiCompanion => 'Omi – вашы AI помочнік';
+  String get omiYourAiCompanion => '小蜗 – вашы AI помочнік';
 
   @override
-  String get captureEveryMoment => 'Omi запісвае вашыя размовы і\nсклада для вас рэзюме і спіс спраў.';
+  String get captureEveryMoment => '小蜗 запісвае вашыя размовы і\nсклада для вас рэзюме і спіс спраў.';
 
   @override
   String get appleWatchSetup => 'Налада Apple Watch';
@@ -1880,7 +1879,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get permissionGrantedNow =>
-      'Дазвол дадзены! Зараз:\n\nАдкрыйце прыкладанне Omi на вашым гадзінніку і дакніце \"Прадоўжыць\" ніжэй';
+      'Дазвол дадзены! Зараз:\n\nАдкрыйце прыкладанне 小蜗 на вашым гадзінніку і дакніце \"Прадоўжыць\" ніжэй';
 
   @override
   String get needMicrophonePermission =>
@@ -1894,7 +1893,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get troubleshootingSteps =>
-      'Развязанне праблем:\n\n1. Пераканайцеся, што Omi ўстаноўлена на вашым гадзінніку\n2. Адкрыйце прыкладанне Omi на вашым гадзінніку\n3. Поўкайце спливаючае акно дазвола\n4. Дакніце \"Дазволіць\" пры запыте\n5. Прыкладанне на гадзінніку затворыцца - адкрыйце яго\n6. Вярніцеся і дакніце \"Прадоўжыць\" на вашым iPhone';
+      'Развязанне праблем:\n\n1. Пераканайцеся, што 小蜗 ўстаноўлена на вашым гадзінніку\n2. Адкрыйце прыкладанне 小蜗 на вашым гадзінніку\n3. Поўкайце спливаючае акно дазвола\n4. Дакніце \"Дазволіць\" пры запыте\n5. Прыкладанне на гадзінніку затворыцца - адкрыйце яго\n6. Вярніцеся і дакніце \"Прадоўжыць\" на вашым iPhone';
 
   @override
   String get recordingStartedSuccessfully => 'Запіс пачаўся паспяхова!';
@@ -1917,7 +1916,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get selectPrimaryLanguage => 'Выберыце вашу асноўную мову';
 
   @override
-  String get languageBenefits => 'Omi выкарыстоўвае гэту мову для расшыфроўкі, рэзюме і ўспамінаў.';
+  String get languageBenefits => '小蜗 выкарыстоўвае гэту мову для расшыфроўкі, рэзюме і ўспамінаў.';
 
   @override
   String get whatsYourPrimaryLanguage => 'Якая вашая асноўная мова?';
@@ -2058,7 +2057,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get addFirstMemory => 'Дадайце ваш першы спамін';
 
   @override
-  String get clearMemoryTitle => 'Вычысціць памяць Omi';
+  String get clearMemoryTitle => 'Вычысціць памяць 小蜗';
 
   @override
   String get clearMemoryMessage => 'Усе вашы ўспаміны будуць выдалены. Гэта нельзя адмяніць.';
@@ -2067,7 +2066,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get clearMemoryButton => 'Вычысціць памяць';
 
   @override
-  String get memoryClearedSuccess => 'Памяць Omi аб вас вычышчана';
+  String get memoryClearedSuccess => 'Памяць 小蜗 аб вас вычышчана';
 
   @override
   String get noMemoriesToDelete => 'Спамінаў для выдалення нету';
@@ -2224,7 +2223,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get translationNoticeMessage =>
-      'Omi перакладае разговоры на вашу асноўную мову. Абнавіце яе ў любы час у Наладах → Профілі.';
+      '小蜗 перакладае разговоры на вашу асноўную мову. Абнавіце яе ў любы час у Наладах → Профілі.';
 
   @override
   String get pleaseCheckInternetConnection => 'Калі ласка, праверыце вашу інтэрнэт-злучэнне і спробуйце яшчэ раз';
@@ -2415,7 +2414,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get privacyPolicyTitle => 'Палітыка прыватнасці';
 
   @override
-  String get omiSttProvider => 'Omi';
+  String get omiSttProvider => '小蜗';
 
   @override
   String labelCopied(String label) {
@@ -2429,7 +2428,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get createKeyToGetStarted => 'Стварыце ключ, каб пачаць';
 
   @override
-  String get setWhenConversationsAutoEnd => 'Колькі часу Omi чакае ў цішыні, перш чым завяршыць размову';
+  String get setWhenConversationsAutoEnd => 'Колькі часу 小蜗 чакае ў цішыні, перш чым завяршыць размову';
 
   @override
   String get importDataFromOtherSources => 'Імпартаваць дадзеныя з іншых крыніц';
@@ -2542,7 +2541,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get checksForAudioFiles => 'Праверыць аўдыёфайлы на SD Card';
 
   @override
-  String get omiSyncsAudioFiles => 'Omi затым сінхранізуе аўдыёфайлы з сервером';
+  String get omiSyncsAudioFiles => '小蜗 затым сінхранізуе аўдыёфайлы з сервером';
 
   @override
   String get serverProcessesAudio => 'Сервер апрацоўвае аўдыёфайлы і ствварае памяткі';
@@ -2551,7 +2550,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get youreAllSet => 'Вы рэды!';
 
   @override
-  String get startUsingOmi => 'Пачаць выкарыстоўваць Omi';
+  String get startUsingOmi => 'Пачаць выкарыстоўваць 小蜗';
 
   @override
   String get back => 'Назад';
@@ -2633,7 +2632,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get showAll => 'Паказаць ўсё';
 
   @override
-  String get noTasksForToday => 'Памежаў на сёння няма.\nПапросіце Omi для дапамогаў або стварыце ручна.';
+  String get noTasksForToday => 'Памежаў на сёння няма.\nПапросіце 小蜗 для дапамогаў або стварыце ручна.';
 
   @override
   String get dailyScore => 'ЕЖЕДНЕВНАЯ ОЦЕНКА';
@@ -2778,7 +2777,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get createNewApp => 'Ствараць новы прыбор';
 
   @override
-  String get buildSubmitCustomOmiApp => 'Збудуйце і падайце ваш другасны Omi прыбор';
+  String get buildSubmitCustomOmiApp => 'Збудуйце і падайце ваш другасны 小蜗 прыбор';
 
   @override
   String get submittingYourApp => 'Адпраўка вашага прыбора…';
@@ -2825,7 +2824,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get submitAppTermsAgreement =>
-      'Адпраўляючы гэты прыбор, я пагаджаюся з Тэрмінамі абслугоўвання Omi AI і Палітыкай прыватнасці';
+      'Адпраўляючы гэты прыбор, я пагаджаюся з Тэрмінамі абслугоўвання 小蜗 AI і Палітыкай прыватнасці';
 
   @override
   String get submitApp => 'Адправіць прыбор';
@@ -2870,7 +2869,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'Гэты прыбор будзе мець доступ да вашых дадзеных. Omi AI не адказны за тое, як вашыя дадзеныя выкарыстоўваюцца, змяняюцца ці выдаляюцца гэтым прыбором';
+      'Гэты прыбор будзе мець доступ да вашых дадзеных. 小蜗 AI не адказны за тое, як вашыя дадзеныя выкарыстоўваюцца, змяняюцца ці выдаляюцца гэтым прыбором';
 
   @override
   String get installApp => 'Ўстанавіць прыбор';
@@ -3210,7 +3209,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get upgradeToPro => 'Абнавіць да Omi Pro';
 
   @override
-  String get getOmiDevice => 'Атрымаць прыбор Omi';
+  String get getOmiDevice => 'Атрымаць прыбор 小蜗';
 
   @override
   String get loadingMemories => 'Загрузка памятак…';
@@ -3264,7 +3263,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get makeAllMemoriesPublic => 'Ўчыніць усе памяткі публічнымі';
 
   @override
-  String get permanentlyRemoveAllMemories => 'Назаўсёды выдаліць усе памяткі з Omi';
+  String get permanentlyRemoveAllMemories => 'Назаўсёды выдаліць усе памяткі з 小蜗';
 
   @override
   String get allMemoriesAreNowPrivate => 'Усе памяткі цяпер прыватныя';
@@ -3273,7 +3272,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get allMemoriesAreNowPublic => 'Усе памяткі цяпер публічныя';
 
   @override
-  String get clearOmisMemory => 'Очыстіць памяць Omi';
+  String get clearOmisMemory => 'Очыстіць памяць 小蜗';
 
   @override
   String clearMemoryConfirmation(int count) {
@@ -3281,10 +3280,10 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get omisMemoryCleared => 'Памяць Omi аб вас была очышчана';
+  String get omisMemoryCleared => 'Памяць 小蜗 аб вас была очышчана';
 
   @override
-  String get welcomeToOmi => 'Вітаем у Omi';
+  String get welcomeToOmi => 'Вітаем у 小蜗';
 
   @override
   String get continueWithApple => 'Прадоўжыць з Apple';
@@ -3346,7 +3345,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get tellUsHowYouWouldLikeToBeAddressed =>
-      'Скажыце нам, як вас завяць. Гэта дапамагае персаналізаваць ваш вопыт Omi.';
+      'Скажыце нам, як вас завяць. Гэта дапамагае персаналізаваць ваш вопыт 小蜗.';
 
   @override
   String charactersCount(int count) {
@@ -3367,7 +3366,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get screenRecordingDescription =>
-      'Omi патрабуе дазвол на запіс экрана для захопу сістэмнага аўдыё з вашых веб-сустрэч.';
+      '小蜗 патрабуе дазвол на запіс экрана для захопу сістэмнага аўдыё з вашых веб-сустрэч.';
 
   @override
   String get accessibility => 'Доступнасць';
@@ -3377,7 +3376,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get accessibilityDescription =>
-      'Omi патрабуе дазвол на доступнасць для выявлення, калі вы ўдзельнічаеце ў сустрэчах Zoom, Meet або Teams у вашым браўзеры.';
+      '小蜗 патрабуе дазвол на доступнасць для выявлення, калі вы ўдзельнічаеце ў сустрэчах Zoom, Meet або Teams у вашым браўзеры.';
 
   @override
   String get pleaseWait => 'Пачакайце…';
@@ -3410,10 +3409,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get voiceAndPeople => 'Голас і людзі';
 
   @override
-  String get teachOmiYourVoice => 'Навучыце Omi вашему голасу';
+  String get teachOmiYourVoice => 'Навучыце 小蜗 вашему голасу';
 
   @override
-  String get tellOmiWhoSaidIt => 'Скажыце Omi, хто гэта сказаў 🗣️';
+  String get tellOmiWhoSaidIt => 'Скажыце 小蜗, хто гэта сказаў 🗣️';
 
   @override
   String get payment => 'Плата';
@@ -3425,7 +3424,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get preferences => 'Адпавіды';
 
   @override
-  String get helpImproveOmiBySharing => 'Дапамажыце палепшыць Omi, дзяліўшыся анонімнымі дадзенымі аналітыкі';
+  String get helpImproveOmiBySharing => 'Дапамажыце палепшыць 小蜗, дзяліўшыся анонімнымі дадзенымі аналітыкі';
 
   @override
   String get deleteAccount => 'Выдаліць акаўнт';
@@ -3450,7 +3449,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mcpDescription =>
-      'Для злучэння Omi з іншымі прыкладаннямі для чытання, пошуку і кіравання вашымі спогадамі і размовамі. Создайте ключ для пачатку.';
+      'Для злучэння 小蜗 з іншымі прыкладаннямі для чытання, пошуку і кіравання вашымі спогадамі і размовамі. Создайте ключ для пачатку.';
 
   @override
   String get apiKeys => 'API ключы';
@@ -3485,7 +3484,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get triggersWhenDaySummaryGenerated => 'Спрацёўвае, калі генеруецца зводка дня.';
 
   @override
-  String get tryLatestExperimentalFeatures => 'Спрабуйце найноўшыя эксперыментальныя функцыі ад каманды Omi.';
+  String get tryLatestExperimentalFeatures => 'Спрабуйце найноўшыя эксперыментальныя функцыі ад каманды 小蜗.';
 
   @override
   String get transcriptionServiceDiagnosticStatus => 'Статус дыягностыкі сервісу транскрыпцыі';
@@ -3556,7 +3555,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get letOmiChooseAutomatically => 'Дозвольце Omi выбраць най­лепшае прыкладанне аўтаматычна';
+  String get letOmiChooseAutomatically => 'Дозвольце 小蜗 выбраць най­лепшае прыкладанне аўтаматычна';
 
   @override
   String get deleteConversationConfirmation => 'Выдаліць гэту размову? Гэта нельзя адмяніць.';
@@ -3680,7 +3679,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get translatedByOmi => 'перавязана Omi';
+  String get translatedByOmi => 'перавязана 小蜗';
 
   @override
   String get backToConversations => 'Вяртаюцца да размаў';
@@ -3742,7 +3741,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get customVocabularyHeader => 'АДВОЛЬНЫ СЛОЎНІК';
 
   @override
-  String get addWordsDescription => 'Дадайце словы, якія Omi павінна распазнаць падчас транскрыпцыі.';
+  String get addWordsDescription => 'Дадайце словы, якія 小蜗 павінна распазнаць падчас транскрыпцыі.';
 
   @override
   String get enterWordsHint => 'Увядзіце словы (адокремлены коскамі)';
@@ -3812,7 +3811,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get deleteKnowledgeGraphQuestion => 'Выдаліць граф ведаў?';
 
   @override
-  String get connectOmiWithAI => 'Злучыце Omi з помацнікамі ШІ';
+  String get connectOmiWithAI => 'Злучыце 小蜗 з помацнікамі ШІ';
 
   @override
   String get noAPIKeys => 'Адсутнічаюць API ключы. Создайте адзін для пачатку.';
@@ -3845,7 +3844,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get holdOnPreparingForm => 'Зачакайце, мы падрыхтоўваем форму для вас';
 
   @override
-  String get bySubmittingYouAgreeToOmi => 'Адправляючы, вы пагаджаецеся з Omi ';
+  String get bySubmittingYouAgreeToOmi => 'Адправляючы, вы пагаджаецеся з 小蜗 ';
 
   @override
   String get termsAndPrivacyPolicy => 'Умовамі і палітыкай прыватнасці';
@@ -4003,7 +4002,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get dataAccessNoticeDescription =>
-      'Гэта прыкладанне будзе мець доступ да вашых даных. Omi AI не адказвае за тое, як ваша прыкладанне выкарыстоўвае, змяняе або выдаляе вашы даныя';
+      'Гэта прыкладанне будзе мець доступ да вашых даных. 小蜗 AI не адказвае за тое, як ваша прыкладанне выкарыстоўвае, змяняе або выдаляе вашы даныя';
 
   @override
   String get copyUrl => 'Скапіяваць URL';
@@ -4088,14 +4087,14 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get omiApiKeys => 'API ключы Omi';
+  String get omiApiKeys => 'API ключы 小蜗';
 
   @override
   String get apiKeysDescription =>
-      'API ключы выкарыстоўваюцца для аўтэнтыфікацыі, калі ваша прыкладанне зносіцца з сервером Omi. Яны дазваляюць вашаму прыкладанню стварыць спогады і бяспечна атрымаць доступ да іншых сервісаў Omi.';
+      'API ключы выкарыстоўваюцца для аўтэнтыфікацыі, калі ваша прыкладанне зносіцца з сервером 小蜗. Яны дазваляюць вашаму прыкладанню стварыць спогады і бяспечна атрымаць доступ да іншых сервісаў 小蜗.';
 
   @override
-  String get aboutOmiApiKeys => 'Аб API ключах Omi';
+  String get aboutOmiApiKeys => 'Аб API ключах 小蜗';
 
   @override
   String get yourNewKey => 'Ваш новы ключ:';
@@ -4318,7 +4317,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get omiTraining => 'Omi обучение';
+  String get omiTraining => '小蜗 обучение';
 
   @override
   String get trainingDataProgram => 'Праграма даных навучання';
@@ -4446,7 +4445,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get unlimitedConversations => 'Неабмежаваныя разговоры';
 
   @override
-  String get askOmiAnything => 'Запытайцеся у Omi ўсё аб вашым жыцці';
+  String get askOmiAnything => 'Запытайцеся у 小蜗 ўсё аб вашым жыцці';
 
   @override
   String get unlockOmiInfiniteMemory => 'Неабмежаваныя ўспаміны';
@@ -4597,7 +4596,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get minutes => 'хвіліны';
 
   @override
-  String get omiHas => 'Omi мае:';
+  String get omiHas => '小蜗 мае:';
 
   @override
   String get premiumMinutesUsed => 'Прэміум хвіліны выкарыстаны.';
@@ -4726,7 +4725,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Апошнія размовы імгненна прайграваюцца з тэлефона. Omi захоўвае запісы за апошнія 7 дзён (да 2 ГБ) і заўсёды захоўвае аўдыя, якое яшчэ не загружана. Выберыце «Заўсёды», каб захоўваць усё.';
+      'Апошнія размовы імгненна прайграваюцца з тэлефона. 小蜗 захоўвае запісы за апошнія 7 дзён (да 2 ГБ) і заўсёды захоўвае аўдыя, якое яшчэ не загружана. Выберыце «Заўсёды», каб захоўваць усё.';
 
   @override
   String get cloudStorageEnabled => 'Облачнае сховіще ўключана';
@@ -4962,7 +4961,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get enableApps => 'Уключыць Прыложэнні';
 
   @override
-  String get omiAppName => 'Omi';
+  String get omiAppName => '小蜗';
 
   @override
   String get showMore => 'Паказаць больш ↓';
@@ -4986,18 +4985,18 @@ class AppLocalizationsBe extends AppLocalizations {
   String get checkingAppleWatch => 'Праверка Apple Watch…';
 
   @override
-  String get installOmiOnAppleWatch => 'Ўстаноўьце Omi на ваш\nApple Watch';
+  String get installOmiOnAppleWatch => 'Ўстаноўьце 小蜗 на ваш\nApple Watch';
 
   @override
   String get installOmiOnAppleWatchDescription =>
-      'Каб выкарыстоўваць ваш Apple Watch з Omi, вам трэба спачатку ўсталяваць прыложэнне Omi на вашы гадзінкі.';
+      'Каб выкарыстоўваць ваш Apple Watch з 小蜗, вам трэба спачатку ўсталяваць прыложэнне 小蜗 на вашы гадзінкі.';
 
   @override
-  String get openOmiOnAppleWatch => 'Адкрыйце Omi на ваш\nApple Watch';
+  String get openOmiOnAppleWatch => 'Адкрыйце 小蜗 на ваш\nApple Watch';
 
   @override
   String get openOmiOnAppleWatchDescription =>
-      'Прыложэнне Omi ўстаноўлена на вашым Apple Watch. Адкрыйце яго і тапніце Пачаць, каб пачаць.';
+      'Прыложэнне 小蜗 ўстаноўлена на вашым Apple Watch. Адкрыйце яго і тапніце Пачаць, каб пачаць.';
 
   @override
   String get openWatchApp => 'Адкрыць Прыложэнне Watch';
@@ -5007,14 +5006,14 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get unableToOpenWatchApp =>
-      'Не ўдалося адкрыць прыложэнне Apple Watch. Калі ласка, ручнічна адкрыйце прыложэнне Watch на вашым Apple Watch і ўсталяйце Omi з секкіі \"Даступныя Прыложэнні\".';
+      'Не ўдалося адкрыць прыложэнне Apple Watch. Калі ласка, ручнічна адкрыйце прыложэнне Watch на вашым Apple Watch і ўсталяйце 小蜗 з секкіі \"Даступныя Прыложэнні\".';
 
   @override
   String get appleWatchConnectedSuccessfully => 'Apple Watch Успешна Падлучана!';
 
   @override
   String get appleWatchNotReachable =>
-      'Apple Watch яшчэ недаступна. Калі ласка, пераканайцеся, што прыложэнне Omi адкрыто на вашых гадзінках.';
+      'Apple Watch яшчэ недаступна. Калі ласка, пераканайцеся, што прыложэнне 小蜗 адкрыто на вашых гадзінках.';
 
   @override
   String errorCheckingConnection(String error) {
@@ -5089,7 +5088,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get noSummary => 'Нема рэзюмэ';
 
   @override
-  String get updateOmiFirmware => 'Абнавіць прашыўку Omi';
+  String get updateOmiFirmware => 'Абнавіць прашыўку 小蜗';
 
   @override
   String get anErrorOccurredTryAgain => 'Здарылася ошибка. Калі ласка, спробуйце яшчэ раз.';
@@ -5098,7 +5097,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get welcomeBackSimple => 'Дабро Пажаловаць Назад';
 
   @override
-  String get addVocabularyDescription => 'Дадайце словы, якія Omi павінен распазнаваць падчас транскрыпцыі.';
+  String get addVocabularyDescription => 'Дадайце словы, якія 小蜗 павінен распазнаваць падчас транскрыпцыі.';
 
   @override
   String get enterWordsCommaSeparated => 'Уведзіце словы (падзелены коміст)';
@@ -5259,13 +5258,13 @@ class AppLocalizationsBe extends AppLocalizations {
   String get wrappedNoDataAvailable => 'Нема даступных дадзеных';
 
   @override
-  String get wrappedOmiLifeRecap => 'Omi Жыццё Резюмэ';
+  String get wrappedOmiLifeRecap => '小蜗 Жыццё Резюмэ';
 
   @override
   String get wrappedSwipeUpToBegin => 'Пракруціце, каб пачаць';
 
   @override
-  String get wrappedShareText => 'Мая 2025, запамінана Omi ✨ omi.me/wrapped';
+  String get wrappedShareText => 'Мая 2025, запамінана 小蜗 ✨ omi.me/wrapped';
 
   @override
   String get wrappedFailedToShare => 'Не ўдалось дзелік. Калі ласка, спробуйце яшчэ раз.';
@@ -5286,7 +5285,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get wrappedMy2025 => 'Мая 2025';
 
   @override
-  String get wrappedRememberedByOmi => 'запамінана Omi';
+  String get wrappedRememberedByOmi => 'запамінана 小蜗';
 
   @override
   String get wrappedMostFunDay => 'Найбольш Забавны';
@@ -5503,7 +5502,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get notificationFrequency => 'Частата апавяшчэнняў';
 
   @override
-  String get controlNotificationFrequency => 'Кантраліруйце, як часта Omi адпраўляе вам прааактыўныя апавяшчэнні.';
+  String get controlNotificationFrequency => 'Кантраліруйце, як часта 小蜗 адпраўляе вам прааактыўныя апавяшчэнні.';
 
   @override
   String get yourScore => 'Ваш бал';
@@ -5529,7 +5528,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get notificationFrequencyDescription =>
-      'Кантраліруйце, як часта Omi адпраўляе вам прааактыўныя апавяшчэнні і напамінаўі.';
+      'Кантраліруйце, як часта 小蜗 адпраўляе вам прааактыўныя апавяшчэнні і напамінаўі.';
 
   @override
   String get sliderOff => 'Выкл.';
@@ -5723,7 +5722,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get noRecordings => 'Няма запісаў';
 
   @override
-  String get audioFromOmiWillAppearHere => 'Аудыё з вашага прыбора Omi будзе пацвяршана тут';
+  String get audioFromOmiWillAppearHere => 'Аудыё з вашага прыбора 小蜗 будзе пацвяршана тут';
 
   @override
   String get deleteProcessed => 'Выдаліць апрацаваныя';
@@ -6004,7 +6003,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get omiTranscriptionOptimized =>
-      'Жывая расшыфроўка Omi створана для размоў у рэальным часе і пазначае, хто што сказаў.';
+      'Жывая расшыфроўка 小蜗 створана для размоў у рэальным часе і пазначае, хто што сказаў.';
 
   @override
   String get reset => 'Скінуць';
@@ -6092,13 +6091,13 @@ class AppLocalizationsBe extends AppLocalizations {
   String get writeReviewOptional => 'Напісаць адгук (неабавязаельна)';
 
   @override
-  String get setupQuestionsIntro => 'Дапамажыце нам палепшыць Omi, адпавядаючы на некалькі пытанняў. 🫶 💜';
+  String get setupQuestionsIntro => 'Дапамажыце нам палепшыць 小蜗, адпавядаючы на некалькі пытанняў. 🫶 💜';
 
   @override
   String get setupQuestionProfession => '1. Што вы робіце?';
 
   @override
-  String get setupQuestionUsage => '2. Дзе вы плануеце выкарыстоўваць сваю Omi?';
+  String get setupQuestionUsage => '2. Дзе вы плануеце выкарыстоўваць сваю 小蜗?';
 
   @override
   String get setupQuestionAge => '3. Якой ваш ўзрост?';
@@ -6613,23 +6612,23 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get batteryFullyChargedTitle => 'Omi поўнасцю зараджаны';
+  String get batteryFullyChargedTitle => '小蜗 поўнасцю зараджаны';
 
   @override
-  String get batteryFullyChargedBody => 'Ваш прылада Omi поўнасцю зараджана. Можаце адключыць!';
+  String get batteryFullyChargedBody => 'Ваш прылада 小蜗 поўнасцю зараджана. Можаце адключыць!';
 
   @override
-  String get deviceDisconnectedNotificationTitle => 'Ваша прыстасаванне Omi адключылося';
+  String get deviceDisconnectedNotificationTitle => 'Ваша прыстасаванне 小蜗 адключылося';
 
   @override
-  String get deviceDisconnectedNotificationBody => 'Калі ласка, перазлучыцеся, каб пацягнуць Omi.';
+  String get deviceDisconnectedNotificationBody => 'Калі ласка, перазлучыцеся, каб пацягнуць 小蜗.';
 
   @override
   String get firmwareUpdateAvailable => 'Абнаўленне прашывак даступнае';
 
   @override
   String firmwareUpdateAvailableDescription(String version) {
-    return 'Новае абнаўленне прашывак ($version) даступнае для вашага прыстасавання Omi. Ці хочаце вы абнавіць прямо зараз?';
+    return 'Новае абнаўленне прашывак ($version) даступнае для вашага прыстасавання 小蜗. Ці хочаце вы абнавіць прямо зараз?';
   }
 
   @override
@@ -6666,7 +6665,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get almostDone => 'Амаль скончана…';
 
   @override
-  String get omiSays => 'Omi кажа';
+  String get omiSays => '小蜗 кажа';
 
   @override
   String get analyzingYourData => 'Аналіз вашых даных…';
@@ -6908,7 +6907,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get nextButton => 'Далей';
 
   @override
-  String get connectOmiDevice => 'Падключыць прыстасаванне Omi';
+  String get connectOmiDevice => 'Падключыць прыстасаванне 小蜗';
 
   @override
   String planSwitchingDescriptionWithTitle(String title) {
@@ -6939,7 +6938,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get transcriptionJsonPlaceholder => 'Вставіце вашу кагфіўрацыю JSON тут…';
 
   @override
-  String get transcriptionSourceOmi => 'Omi';
+  String get transcriptionSourceOmi => '小蜗';
 
   @override
   String get pricePlaceholder => '0.00';
@@ -6963,7 +6962,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get actionItemReminderTitle => 'Нагадаванне Omi';
+  String get actionItemReminderTitle => 'Нагадаванне 小蜗';
 
   @override
   String deviceDisconnectedTitle(String deviceName) {
@@ -6991,7 +6990,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onboardingComplete => 'Завяршыць';
 
   @override
-  String get onboardingWelcomeToOmi => 'Вітаем у Omi';
+  String get onboardingWelcomeToOmi => 'Вітаем у 小蜗';
 
   @override
   String get onboardingTellUsAboutYourself => 'Расказыце нам пра сябе';
@@ -7100,14 +7099,14 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get accountAddSignInMethodDetails =>
-      'Дадайце спосаб уваходу ў гэты ўліковы запіс Omi. Ваш тарыфны план, запісы і інтэграцыі застануцца ў гэтым уліковым запісе.';
+      'Дадайце спосаб уваходу ў гэты ўліковы запіс 小蜗. Ваш тарыфны план, запісы і інтэграцыі застануцца ў гэтым уліковым запісе.';
 
   @override
   String get accountSignInConflictTitle => 'Гэты спосаб уваходу звязаны з іншым уліковым запісам';
 
   @override
   String get accountSignInConflictDetails =>
-      'Вы па-ранейшаму ўвайшлі ў гэты ўліковы запіс. Кожны ўліковы запіс Omi захоўвае свой тарыфны план, запісы і інтэграцыі.';
+      'Вы па-ранейшаму ўвайшлі ў гэты ўліковы запіс. Кожны ўліковы запіс 小蜗 захоўвае свой тарыфны план, запісы і інтэграцыі.';
 
   @override
   String get accountSignInMethodAdded => 'Спосаб уваходу дададзены';
@@ -7744,14 +7743,14 @@ class AppLocalizationsBe extends AppLocalizations {
   String get reportAnIssue => 'Паведаміць аб праблеме';
 
   @override
-  String get pairingTitleOmi => 'Уключыце Omi';
+  String get pairingTitleOmi => 'Уключыце 小蜗';
 
   @override
   String get pairingDescOmi =>
-      'Націсніце кнопку, пакуль Omi не завібруе. Чырвонае святло азначае, што прылада ўключана і гатовая да спалучэння.';
+      'Націсніце кнопку, пакуль 小蜗 не завібруе. Чырвонае святло азначае, што прылада ўключана і гатовая да спалучэння.';
 
   @override
-  String get pairingTitleOmiDevkit => 'Пакладзіце Omi DevKit у рэжым спарыпання';
+  String get pairingTitleOmiDevkit => 'Пакладзіце 小蜗 DevKit у рэжым спарыпання';
 
   @override
   String get pairingDescOmiDevkit =>
@@ -7801,7 +7800,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get pairingDescAppleWatch =>
-      'Устанавіце і адкрыйце прыкладанне Omi на сваім Apple Watch, потым натысніце Connect у прыкладанні.';
+      'Устанавіце і адкрыйце прыкладанне 小蜗 на сваім Apple Watch, потым натысніце Connect у прыкладанні.';
 
   @override
   String get pairingTitleNeoOne => 'Пакладзіце Neo One у рэжым спарыпання';
@@ -7897,7 +7896,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onboardingWhatIKnowAboutYouTitle => 'Вось што я пра вас ведаю';
 
   @override
-  String get onboardingWhatIKnowAboutYouDescription => 'Гэта карта абнаўляецца, калі Omi вучыцца з вашых размоў.';
+  String get onboardingWhatIKnowAboutYouDescription => 'Гэта карта абнаўляецца, калі 小蜗 вучыцца з вашых размоў.';
 
   @override
   String get apiEnvironment => 'Окружэнне API';
@@ -7948,7 +7947,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get tasksOverdue => 'Прострочаныя';
 
   @override
-  String get phoneCallsWithOmi => 'Тэлефонныя вызовы з Omi';
+  String get phoneCallsWithOmi => 'Тэлефонныя вызовы з 小蜗';
 
   @override
   String get phoneCallsSubtitle => 'Делайце вызовы з трансляцыяй у рэжыме рэальнага часу';
@@ -8150,11 +8149,11 @@ class AppLocalizationsBe extends AppLocalizations {
   String get showTasksOnHomepage => 'Паказаць задачы на хаме';
 
   @override
-  String get phoneCallsUnlimitedOnly => 'Тэлефонныя вызовы праз Omi';
+  String get phoneCallsUnlimitedOnly => 'Тэлефонныя вызовы праз 小蜗';
 
   @override
   String get phoneCallsUpsellSubtitle =>
-      'Звяжэцца праз Omi і атрымайце трансляцыю у рэжыме рэальнага часу, аўтаматычныя аніяцыі і іншае. Даступна толькі для падпісчыкаў плана Unlimited.';
+      'Звяжэцца праз 小蜗 і атрымайце трансляцыю у рэжыме рэальнага часу, аўтаматычныя аніяцыі і іншае. Даступна толькі для падпісчыкаў плана Unlimited.';
 
   @override
   String get phoneCallsUpsellFeature1 => 'Трансляцыя кожнага вызова у рэжыме рэальнага часу';
@@ -8232,7 +8231,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get fairUseAboutBody =>
-      'Omi створаны для асабістых размоў, сустрэч і жывых узаемадзеянняў. Выкарыстанне вымяраецца часам мовы, а не часам злучэння. Калі ваша выкарыстанне значна перавышае звычайнае асабістае, вы спачатку атрымаеце папярэджанне. Працяглае інтэнсіўнае выкарыстанне можа запаволіць або абмежаваць расшыфроўку.';
+      '小蜗 створаны для асабістых размоў, сустрэч і жывых узаемадзеянняў. Выкарыстанне вымяраецца часам мовы, а не часам злучэння. Калі ваша выкарыстанне значна перавышае звычайнае асабістае, вы спачатку атрымаеце папярэджанне. Працяглае інтэнсіўнае выкарыстанне можа запаволіць або абмежаваць расшыфроўку.';
 
   @override
   String fairUseCaseRefCopied(String caseRef) {
@@ -8271,7 +8270,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get improveConnectionContent =>
-      'Мы палепшылі, як Omi астается злучаным з вашым прыстасаваннем. Каб актывіраваць гэта, перайдзіце на старонку Device Info, натысніце \"Адключыць прыстасаванне\", а потым яшчэ раз спарыце свая прыстасаванне.';
+      'Мы палепшылі, як 小蜗 астается злучаным з вашым прыстасаваннем. Каб актывіраваць гэта, перайдзіце на старонку Device Info, натысніце \"Адключыць прыстасаванне\", а потым яшчэ раз спарыце свая прыстасаванне.';
 
   @override
   String get improveConnectionAction => 'Зразумелі';
@@ -8282,7 +8281,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get omisStorage => 'Сховішча Omi';
+  String get omisStorage => 'Сховішча 小蜗';
 
   @override
   String get phoneStorage => 'Сховішча тэлефона';
@@ -8327,7 +8326,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get phoneStorageDesc =>
-      'Калі Omi яшчэ раз злучаюцца, запісы аўтаматычна переносяцца на вашы тэлефон як часовае адзінаў да загрузкі.';
+      'Калі 小蜗 яшчэ раз злучаюцца, запісы аўтаматычна переносяцца на вашы тэлефон як часовае адзінаў да загрузкі.';
 
   @override
   String get cloudStorageDesc =>
@@ -8356,11 +8355,11 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get permissionsPageDescription =>
-      'Omi выкарыстоўвае гэтыя дазволы, каб падключацца да прылады, запісваць гук, працаваць у фоне, адпраўляць напаміны і адзначаць, дзе адбываліся размовы.';
+      '小蜗 выкарыстоўвае гэтыя дазволы, каб падключацца да прылады, запісваць гук, працаваць у фоне, адпраўляць напаміны і адзначаць, дзе адбываліся размовы.';
 
   @override
   String get permissionsRequiredDescription =>
-      'Omi патрабуе некалькі дазволаў для нармальнай работы. Калі ласка, дайце іх, каб прадолжыць.';
+      '小蜗 патрабуе некалькі дазволаў для нармальнай работы. Калі ласка, дайце іх, каб прадолжыць.';
 
   @override
   String get permissionsSetupTitle => 'Атрымайце найлепшыя адносіны';
@@ -8454,7 +8453,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get feedbackTitleFoundAlternative => 'На што вы пераходзіце?';
 
   @override
-  String get feedbackTitleNotUsing => 'Што б зрабіў Omi больш карыснаю?';
+  String get feedbackTitleNotUsing => 'Што б зрабіў 小蜗 больш карыснаю?';
 
   @override
   String get feedbackSubtitleTooExpensive => 'Ваш адгук дапамагае нам знайсці правільнае баланс.';
@@ -8472,7 +8471,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get feedbackSubtitleFoundAlternative => 'Мы б хацелі даведацца, якая рашэнне прыцягнула вашу ўвагу.';
 
   @override
-  String get feedbackSubtitleNotUsing => 'Мы хочам зрабіць Omi больш карыснаю для вас.';
+  String get feedbackSubtitleNotUsing => 'Мы хочам зрабіць 小蜗 больш карыснаю для вас.';
 
   @override
   String get deviceDiagnostics => 'Дыягностыка прыстасавання';
@@ -8693,7 +8692,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get appleHealthManageNote =>
-      'Omi атрымлівае доступ да Apple Health праз фрэймворк HealthKit ад Apple. Вы можаце адклікаць доступ у любы час у Наладах iOS.';
+      '小蜗 атрымлівае доступ да Apple Health праз фрэймворк HealthKit ад Apple. Вы можаце адклікаць доступ у любы час у Наладах iOS.';
 
   @override
   String get appleHealthConnectCta => 'Падключыць Apple Health';
@@ -8708,32 +8707,32 @@ class AppLocalizationsBe extends AppLocalizations {
   String get appleHealthFeatureChatTitle => 'Размаўляйце пра здароўе';
 
   @override
-  String get appleHealthFeatureChatDesc => 'Пытайцеся ў Omi пра крокі, сон, пульс і трэніроўкі.';
+  String get appleHealthFeatureChatDesc => 'Пытайцеся ў 小蜗 пра крокі, сон, пульс і трэніроўкі.';
 
   @override
   String get appleHealthFeatureReadOnlyTitle => 'Толькі для чытання';
 
   @override
-  String get appleHealthFeatureReadOnlyDesc => 'Omi ніколі не піша ў Apple Health і не змяняе вашы даныя.';
+  String get appleHealthFeatureReadOnlyDesc => '小蜗 ніколі не піша ў Apple Health і не змяняе вашы даныя.';
 
   @override
   String get appleHealthFeatureSecureTitle => 'Бяспечная сінхранізацыя';
 
   @override
-  String get appleHealthFeatureSecureDesc => 'Даныя Apple Health прыватна сінхранізуюцца з акаўнтам Omi.';
+  String get appleHealthFeatureSecureDesc => 'Даныя Apple Health прыватна сінхранізуюцца з акаўнтам 小蜗.';
 
   @override
   String get appleHealthDeniedTitle => 'Доступ да Apple Health адхілены';
 
   @override
   String get appleHealthDeniedBody =>
-      'У Omi няма дазволу на чытанне даных Apple Health. Уключыце яго ў Налады iOS → Прыватнасць і бяспека → Health → Omi.';
+      'У 小蜗 няма дазволу на чытанне даных Apple Health. Уключыце яго ў Налады iOS → Прыватнасць і бяспека → Health → 小蜗.';
 
   @override
   String get deleteFlowReasonTitle => 'Чаму вы сыходзіце?';
 
   @override
-  String get deleteFlowReasonSubtitle => 'Ваш водгук дапамагае нам зрабіць Omi лепшым для ўсіх.';
+  String get deleteFlowReasonSubtitle => 'Ваш водгук дапамагае нам зрабіць 小蜗 лепшым для ўсіх.';
 
   @override
   String get deleteReasonPrivacy => 'Праблемы з прыватнасцю';
@@ -8757,7 +8756,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get deleteReasonOther => 'Іншае';
 
   @override
-  String get deletePauseInsteadTitle => 'Прыпыніць Omi замест выдалення?';
+  String get deletePauseInsteadTitle => 'Прыпыніць 小蜗 замест выдалення?';
 
   @override
   String get deletePauseInsteadSubtitle => 'Спыніце запіс і захавайце ўсё. Вяртайцеся ў любы час.';
@@ -8773,7 +8772,7 @@ class AppLocalizationsBe extends AppLocalizations {
       'Вы застаняцеся ў сістэме. Аднавіць запіс можна ў любы час. Ваша падпіска працягнецца без змен.';
 
   @override
-  String get pauseOmiButton => 'Прыпыніць Omi';
+  String get pauseOmiButton => 'Прыпыніць 小蜗';
 
   @override
   String get continueDeletingButton => 'Працягнуць выдаленне';
@@ -8782,7 +8781,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get deleteFlowFeedbackTitle => 'Раскажыце падрабязней';
 
   @override
-  String get deleteFlowFeedbackSubtitle => 'Што прымусіла б Omi працаваць для вас?';
+  String get deleteFlowFeedbackSubtitle => 'Што прымусіла б 小蜗 працаваць для вас?';
 
   @override
   String get deleteFlowFeedbackHint => 'Неабавязкова — вашы думкі дапамагаюць нам ствараць лепшы прадукт.';
@@ -8944,14 +8943,14 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get chatQuotaSubtitle => 'AI chat messages used with Omi this month.';
+  String get chatQuotaSubtitle => 'AI chat messages used with 小蜗 this month.';
 
   @override
   String get chatQuotaExceededReply =>
-      'Вы дасягнулі свайго месячнага ліміту. Абнавіце, каб працягваць размаўляць з Omi без абмежаванняў.';
+      'Вы дасягнулі свайго месячнага ліміту. Абнавіце, каб працягваць размаўляць з 小蜗 без абмежаванняў.';
 
   @override
-  String get voiceResponseAudio => 'Чытаць адказ Omi уголас';
+  String get voiceResponseAudio => 'Чытаць адказ 小蜗 уголас';
 
   @override
   String get voiceResponseMode => 'Галасавы адказ';
@@ -9096,14 +9095,14 @@ class AppLocalizationsBe extends AppLocalizations {
   String get syncInProgress => 'Сінхранізацыя выконваецца';
 
   @override
-  String get syncStatusUploaded => 'Запампавана · апрацоўка ў Omi';
+  String get syncStatusUploaded => 'Запампавана · апрацоўка ў 小蜗';
 
   @override
   String get deleteWhileProcessingTitle => 'Усё яшчэ апрацоўваецца';
 
   @override
   String get deleteWhileProcessingMessage =>
-      'Гэты запіс ужо запампаваны, і Omi яго апрацоўвае. Выдаленне тут прыбірае копію на тэлефоне. Калі апрацоўка не атрымаецца, Omi не зможа паўтарыць спробу з гэтага тэлефона.';
+      'Гэты запіс ужо запампаваны, і 小蜗 яго апрацоўвае. Выдаленне тут прыбірае копію на тэлефоне. Калі апрацоўка не атрымаецца, 小蜗 не зможа паўтарыць спробу з гэтага тэлефона.';
 
   @override
   String get syncCardAllBackedUp => 'Усе запісы сінхранізаваны';
@@ -9122,7 +9121,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get syncCardProcessing => 'Апрацоўка ў Omi…';
+  String get syncCardProcessing => 'Апрацоўка ў 小蜗…';
 
   @override
   String get syncCardWaitingInternet => 'Чаканне інтэрнэту';
@@ -9142,19 +9141,19 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get syncFlowIntro =>
-      'Запісы перадаюцца з вашага прыбора на гэты тэлефон і захоўваюцца лакальна, а потым загружаюцца на сервер Omi, дзе яны транскрыбуюцца і ператвараюцца ў размовы.';
+      'Запісы перадаюцца з вашага прыбора на гэты тэлефон і захоўваюцца лакальна, а потым загружаюцца на сервер 小蜗, дзе яны транскрыбуюцца і ператвараюцца ў размовы.';
 
   @override
   String get syncStepUpload => 'Сінхранізацыя';
 
   @override
-  String get syncStepUploadDesc => 'Ваш запіс адпраўляецца на сервер Omi';
+  String get syncStepUploadDesc => 'Ваш запіс адпраўляецца на сервер 小蜗';
 
   @override
   String get syncStepProcess => 'Транскрыпцыя';
 
   @override
-  String get syncStepProcessDesc => 'Omi ператварае аўдыя ў размову';
+  String get syncStepProcessDesc => '小蜗 ператварае аўдыя ў размову';
 
   @override
   String get syncStepBackedUp => 'Размова гатовая';
@@ -9170,7 +9169,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get syncStatusConversationCreated => 'Размова створана';
 
   @override
-  String get syncCardUploadingTitle => 'Запампоўка ў Omi';
+  String get syncCardUploadingTitle => 'Запампоўка ў 小蜗';
 
   @override
   String get syncCardDownloadingTitle => 'Загрузка з вашага прыбора';
@@ -9207,7 +9206,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get syncCardThrottlePaused => 'Сінхранізацыя ненадоўга прыпынена — яна адновіцца аўтаматычна';
 
   @override
-  String get syncCardBackendBusy => 'Серверы Omi загружаныя — вашы запісы сінхранізуюцца, калі з\'явіцца магчымасць';
+  String get syncCardBackendBusy => 'Серверы 小蜗 загружаныя — вашы запісы сінхранізуюцца, калі з\'явіцца магчымасць';
 
   @override
   String get unableToDetermineFirmwareVersion => 'Не ўдалося вызначыць бягучую версію прашыўкі';
@@ -9243,11 +9242,11 @@ class AppLocalizationsBe extends AppLocalizations {
   String get backgroundModeTitle => 'Фонавы рэжым';
 
   @override
-  String get backgroundModeDescription => 'Працягвайце запіс Omi, нават калі праграма цалкам закрыта.';
+  String get backgroundModeDescription => 'Працягвайце запіс 小蜗, нават калі праграма цалкам закрыта.';
 
   @override
   String get backgroundModeUnavailable =>
-      'Фонавы рэжым недаступны, бо не падключана сумяшчальная прылада. Падключыце Omi, OpenGlass або Friend Pendant, каб выкарыстоўваць гэту функцыю.';
+      'Фонавы рэжым недаступны, бо не падключана сумяшчальная прылада. Падключыце 小蜗, OpenGlass або Friend Pendant, каб выкарыстоўваць гэту функцыю.';
 
   @override
   String get regenerateRecap => 'Згенераваць рэзюмэ паўторна';
@@ -9265,11 +9264,11 @@ class AppLocalizationsBe extends AppLocalizations {
   String get recapRegenerateNoConversations => 'Няма размоў для рэзюмавання гэтага дня.';
 
   @override
-  String get syncCustomSttWarningTitle => 'Сінхранізацыя выкарыстоўвае транскрыпцыю Omi';
+  String get syncCustomSttWarningTitle => 'Сінхранізацыя выкарыстоўвае транскрыпцыю 小蜗';
 
   @override
   String get syncCustomSttWarningMessage =>
-      'Вы карыстаецеся ўласным сэрвісам транскрыпцыі. Сінхранізацыя гэтых запісаў транскрыбуе іх на серверах Omi, і яны залічацца ў ліміт транскрыпцыі вашага тарыфу.';
+      'Вы карыстаецеся ўласным сэрвісам транскрыпцыі. Сінхранізацыя гэтых запісаў транскрыбуе іх на серверах 小蜗, і яны залічацца ў ліміт транскрыпцыі вашага тарыфу.';
 
   @override
   String get chestCameraTitle => 'Нагрудная камера';
@@ -9294,7 +9293,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get transcribeLaterNote =>
-      'Працуе з мікрафонам тэлефона, прыладамі Omi і Limitless. Аўдыя застаецца на тэлефоне, пакуль вы самі не вырашыце яго загрузіць.';
+      'Працуе з мікрафонам тэлефона, прыладамі 小蜗 і Limitless. Аўдыя застаецца на тэлефоне, пакуль вы самі не вырашыце яго загрузіць.';
 
   @override
   String get transcribeLaterStorageFull =>
@@ -9340,10 +9339,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get memoryProvenanceAndroid => 'Android';
 
   @override
-  String get deviceTutorial => 'Як карыстацца Omi';
+  String get deviceTutorial => 'Як карыстацца 小蜗';
 
   @override
-  String get deviceOnboardingAskQuestionTitle => 'Задайце Omi пытанне';
+  String get deviceOnboardingAskQuestionTitle => 'Задайце 小蜗 пытанне';
 
   @override
   String get deviceOnboardingAskQuestionSubtitle =>
@@ -9407,7 +9406,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get deviceOnboardingSingleTapHint => 'Гэта быў адзіночны націск — паспрабуйце націснуць двойчы хутка!';
 
   @override
-  String get deviceOnboardingTryDoubleTap => 'Паспрабуйце цяпер! Двойчы націсніце свой Omi';
+  String get deviceOnboardingTryDoubleTap => 'Паспрабуйце цяпер! Двойчы націсніце свой 小蜗';
 
   @override
   String get deviceOnboardingContinue => 'Працягнуць';
@@ -9416,7 +9415,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get deviceOnboardingFinish => 'Гатова';
 
   @override
-  String get deviceOnboardingIntroTitle => 'Пазнаёмцеся з Omi';
+  String get deviceOnboardingIntroTitle => 'Пазнаёмцеся з 小蜗';
 
   @override
   String get deviceOnboardingIntroSubtitle => 'Кароткае практычнае знаёмства.';
@@ -9465,7 +9464,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get raybanMetaSetupDescription =>
-      'Выкарыстоўвайце свае акуляры Ray-Ban Meta ў якасці прылады захопу Omi для размоў і візуальнага кантэксту. Omi адкрые праграму Meta AI, каб звязаць вашы акуляры.';
+      'Выкарыстоўвайце свае акуляры Ray-Ban Meta ў якасці прылады захопу 小蜗 для размоў і візуальнага кантэксту. 小蜗 адкрые праграму Meta AI, каб звязаць вашы акуляры.';
 
   @override
   String get raybanMetaOpenMetaAI => 'Падключыцца праз Meta AI';
@@ -9481,7 +9480,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get raybanMetaCameraExplanation =>
-      'Omi выкарыстоўвае камеру вашых акуляраў, каб дадаваць фота ў вашы размовы. Вы можаце прапусціць гэта і выкарыстоўваць толькі гук.';
+      '小蜗 выкарыстоўвае камеру вашых акуляраў, каб дадаваць фота ў вашы размовы. Вы можаце прапусціць гэта і выкарыстоўваць толькі гук.';
 
   @override
   String get raybanMetaSkipForNow => 'Прапусціць пакуль';
@@ -9491,7 +9490,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get raybanMetaAudioOnlyExplanation =>
-      'Гэтая версія Omi можа выкарыстоўваць мікрафон вашых акуляраў праз Bluetooth. Захоп фота патрабуе версіі распрацоўшчыка Omi ад Meta.';
+      'Гэтая версія 小蜗 можа выкарыстоўваць мікрафон вашых акуляраў праз Bluetooth. Захоп фота патрабуе версіі распрацоўшчыка 小蜗 ад Meta.';
 
   @override
   String get raybanMetaMusicPauseNote =>
@@ -9706,7 +9705,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get rayBanMetaMicPickerDescription =>
-      'Выберыце Bluetooth-мікрафон акуляраў. Музыка прыпыніцца, пакуль Omi яго выкарыстоўвае.';
+      'Выберыце Bluetooth-мікрафон акуляраў. Музыка прыпыніцца, пакуль 小蜗 яго выкарыстоўвае.';
 
   @override
   String get rayBanMetaMicPickerEmpty =>
@@ -9721,7 +9720,7 @@ class AppLocalizationsBe extends AppLocalizations {
       'Не ўдалося падключыцца да гэтага мікрафона. Праверце, ці падключаны ён у наладах iPhone.';
 
   @override
-  String get syncStatusTooOld => 'Занадта старое для сінхранізацыі — Omi не можа яго прыняць';
+  String get syncStatusTooOld => 'Занадта старое для сінхранізацыі — 小蜗 не можа яго прыняць';
 
   @override
   String get planSheetChooseYourPlan => 'Выберыце план, які вам падыходзіць.';
@@ -9757,8 +9756,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get freemiumLimitsIntro =>
-      'Omi бясплатны, але бясплатная версія мае абмежаванні, якія ўплываюць на ваш вопыт:';
+  String get freemiumLimitsIntro => '小蜗 бясплатны, але бясплатная версія мае абмежаванні, якія ўплываюць на ваш вопыт:';
 
   @override
   String get downgradeLimitDelayNotRealTime => 'Затрымка 5-7 секунд (не ў рэальным часе)';
@@ -9780,7 +9778,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get accountCutoverUpdateRequiredMessage =>
-      'Установите последнее приложение Omi, чтобы продолжить после миграции аккаунта.';
+      'Установите последнее приложение 小蜗, чтобы продолжить после миграции аккаунта.';
 
   @override
   String get accountCutoverMigrationInProgressTitle => 'Идёт миграция';
@@ -9805,11 +9803,11 @@ class AppLocalizationsBe extends AppLocalizations {
   String get askAboutThisConversation => 'Спытаць пра гэта';
 
   @override
-  String get sendRawAudioToOmi => 'Адпраўляць неапрацаванае аўдыя ў Omi';
+  String get sendRawAudioToOmi => 'Адпраўляць неапрацаванае аўдыя ў 小蜗';
 
   @override
   String get sendRawAudioToOmiDescription =>
-      'Выключыце, каб не адпраўляць у Omi неапрацаванае аўдыя. Расшыфроўкі і даныя, патрэбныя воблачным функцыям, усё яшчэ могуць адпраўляцца ў Omi.';
+      'Выключыце, каб не адпраўляць у 小蜗 неапрацаванае аўдыя. Расшыфроўкі і даныя, патрэбныя воблачным функцыям, усё яшчэ могуць адпраўляцца ў 小蜗.';
 
   @override
   String get findDevice => 'Знайсці';
@@ -9824,7 +9822,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get appDisabledWebhookFailures => 'Яе endpoint не працаваў 72 гадзіны запар, таму дастаўка спынена.';
 
   @override
-  String get appDisabledGeneric => 'Яе адключыла Omi.';
+  String get appDisabledGeneric => 'Яе адключыла 小蜗.';
 
   @override
   String get appDisabledOwnerHint =>
@@ -9939,7 +9937,7 @@ class AppLocalizationsBe extends AppLocalizations {
       'Пераўтварэнне маўлення ў тэкст зараз недаступнае. Праверце падключэнне да інтэрнэту і налады распазнавання маўлення на прыладзе, затым паспрабуйце яшчэ раз.';
 
   @override
-  String get speechProfileEnrollmentPrompt => 'Каб Omi ведаў, які голас ваш, гаварыце пра што заўгодна каля 5 секунд.';
+  String get speechProfileEnrollmentPrompt => 'Каб 小蜗 ведаў, які голас ваш, гаварыце пра што заўгодна каля 5 секунд.';
 
   @override
   String get home => 'Галоўная';
@@ -10323,7 +10321,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get phoneNoVerifiedNumbersTitle => 'Няма пацверджаных нумароў';
 
   @override
-  String get phoneNoVerifiedNumbersMessage => 'Пацвердзіце свой нумар, каб тэлефанаваць праз Omi.';
+  String get phoneNoVerifiedNumbersMessage => 'Пацвердзіце свой нумар, каб тэлефанаваць праз 小蜗.';
 
   @override
   String get phoneDeleteNumberFailed => 'Не ўдалося выдаліць гэты нумар';
@@ -10332,7 +10330,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get forgetDeviceConfirmTitle => 'Забыць прыладу?';
 
   @override
-  String get forgetDeviceConfirmMessage => 'Omi перастане падключацца да гэтай прылады.';
+  String get forgetDeviceConfirmMessage => '小蜗 перастане падключацца да гэтай прылады.';
 
   @override
   String get deviceForgottenMessage => 'Прылада забыта';
@@ -10349,7 +10347,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get diagnosticsExportTitle => 'Дыягностыка прылады Omi';
+  String get diagnosticsExportTitle => 'Дыягностыка прылады 小蜗';
 
   @override
   String get diagnosticsFailBadge => 'Збой';
@@ -10463,7 +10461,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get customFirmwareWarning =>
-      'Уласная прашыўка можа вывесці прыладу са строю. Пераканайцеся, што гэта сапраўдная зборка прашыўкі Omi, і не адключайце прыладу падчас абнаўлення.';
+      'Уласная прашыўка можа вывесці прыладу са строю. Пераканайцеся, што гэта сапраўдная зборка прашыўкі 小蜗, і не адключайце прыладу падчас абнаўлення.';
 
   @override
   String get firmwareFlashed => 'Прашыўка ўсталявана';
@@ -10515,7 +10513,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get onboardingCompleteMessage =>
-      'Пакіньце Omi працаваць некалькі дзён. Вашы размовы, успаміны і справы пачнуць запаўняцца.';
+      'Пакіньце 小蜗 працаваць некалькі дзён. Вашы размовы, успаміны і справы пачнуць запаўняцца.';
 
   @override
   String get cantFindDeviceHint =>
@@ -10633,15 +10631,14 @@ class AppLocalizationsBe extends AppLocalizations {
   String get appNotFoundOrRemoved => 'Гэта праграма больш недаступная';
 
   @override
-  String get startupFailedTitle => 'Не ўдалося запусціць Omi';
+  String get startupFailedTitle => 'Не ўдалося запусціць 小蜗';
 
   @override
-  String get startupFailedMessage =>
-      'Падчас запуску Omi нешта пайшло не так. Праверце злучэнне і паспрабуйце яшчэ раз.';
+  String get startupFailedMessage => 'Падчас запуску 小蜗 нешта пайшло не так. Праверце злучэнне і паспрабуйце яшчэ раз.';
 
   @override
   String get startupFailedConfigMessage =>
-      'У гэтай зборцы Omi ёсць праблема з канфігурацыяй. Гэта не праблема з вашай прыладай. Звярніцеся ў падтрымку і дадайце дадзеныя ніжэй.';
+      'У гэтай зборцы 小蜗 ёсць праблема з канфігурацыяй. Гэта не праблема з вашай прыладай. Звярніцеся ў падтрымку і дадайце дадзеныя ніжэй.';
 
   @override
   String get discardRecordingTitle => 'Адхіліць запіс?';
@@ -10662,7 +10659,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String appDataAccessMessage(String appName) {
-    return '$appName атрымае вашы размовы, успаміны і запісы на сервер свайго распрацоўшчыка. Omi не адказвае за тое, як там выкарыстоўваюцца гэтыя даныя.';
+    return '$appName атрымае вашы размовы, успаміны і запісы на сервер свайго распрацоўшчыка. 小蜗 не адказвае за тое, як там выкарыстоўваюцца гэтыя даныя.';
   }
 
   @override
@@ -10718,7 +10715,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chatOfflineHint => 'Вы па-за сеткай. Падключыцеся, каб адпраўляць паведамленні.';
 
   @override
-  String get chatReplyFailed => 'Omi не змог адказаць. Праверце злучэнне і паспрабуйце яшчэ раз.';
+  String get chatReplyFailed => '小蜗 не змог адказаць. Праверце злучэнне і паспрабуйце яшчэ раз.';
 
   @override
   String disableAppNamed(String appName) {
@@ -10955,7 +10952,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get helpAndAbout => 'Дапамога і пра праграму';
 
   @override
-  String get speakerTagPromptTitle => 'Дапамажыце Omi распазнаваць галасы';
+  String get speakerTagPromptTitle => 'Дапамажыце 小蜗 распазнаваць галасы';
 
   @override
   String get speakerTagPromptIsThisYou => 'Гэта былі вы?';
@@ -10991,10 +10988,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get speakerTagPromptSaveVoicesBody =>
-      'Omi захоўвае кароткі ўзор голасу, каб пазнаць іх наступным разам. Гэта можна змяніць у любы час у Наладах.';
+      '小蜗 захоўвае кароткі ўзор голасу, каб пазнаць іх наступным разам. Гэта можна змяніць у любы час у Наладах.';
 
   @override
-  String get speakerTagPromptThanks => 'Дзякуй! Omi будзе лепш распазнаваць галасы.';
+  String get speakerTagPromptThanks => 'Дзякуй! 小蜗 будзе лепш распазнаваць галасы.';
 
   @override
   String get speakerTagPromptNameHint => 'Імя';
@@ -11009,11 +11006,11 @@ class AppLocalizationsBe extends AppLocalizations {
   String get voiceSettingsAskToTag => 'Прасіць мяне пазначаць галасы';
 
   @override
-  String get voiceSettingsAskToTagSubtitle => 'Час ад часу Omi пытаецца, хто гаварыў у вашых нядаўніх размовах';
+  String get voiceSettingsAskToTagSubtitle => 'Час ад часу 小蜗 пытаецца, хто гаварыў у вашых нядаўніх размовах';
 
   @override
   String get voiceSettingsSaveOthersSubtitle =>
-      'Калі вы называеце кагосьці, Omi захоўвае кароткі ўзор голасу, каб пазнаць яго наступным разам';
+      'Калі вы называеце кагосьці, 小蜗 захоўвае кароткі ўзор голасу, каб пазнаць яго наступным разам';
 
   @override
   String get leaveBlank => 'Пакіньце пустым';
@@ -11065,7 +11062,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get pendantIsListeningTitle => 'Ваш кулон слухае';
 
   @override
-  String get oneSourceAtATime => 'Omi запісвае толькі з адной крыніцы за раз.';
+  String get oneSourceAtATime => '小蜗 запісвае толькі з адной крыніцы за раз.';
 
   @override
   String get recordWithPhoneInstead => 'Запісаць тэлефонам замест кулона';
@@ -11089,7 +11086,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get openCall => 'Адкрыць званок';
 
   @override
-  String get captureRecoveryBannerTitle => 'Omi не перадае гук';
+  String get captureRecoveryBannerTitle => '小蜗 не перадае гук';
 
   @override
   String get phoneRecordingBlockedByPendantBatch => 'Спыніце Transcribe Later на падвесцы перад запісам на тэлефоне.';
@@ -11108,7 +11105,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get captureWedgeBleExplanation =>
-      'Спынілася Bluetooth-злучэнне з вашым Omi, таму гук не трапляе ў праграму. Omi працягвае запіс на прыладзе і сінхранізуецца, калі злучэнне адновіцца. Паўтор спрабыў зноў падлучыць злучэнне; калі гэта працягвае не працаваць, праверце прыладу ў Налады > Прылада.';
+      'Спынілася Bluetooth-злучэнне з вашым 小蜗, таму гук не трапляе ў праграму. 小蜗 працягвае запіс на прыладзе і сінхранізуецца, калі злучэнне адновіцца. Паўтор спрабыў зноў падлучыць злучэнне; калі гэта працягвае не працаваць, праверце прыладу ў Налады > Прылада.';
 
   @override
   String get captureConnecting => 'Злучэнне…';
@@ -11117,11 +11114,11 @@ class AppLocalizationsBe extends AppLocalizations {
   String get captureNoAudioDetail => 'Кулон падлучаны, але гук не паступае на ваш тэлефон';
 
   @override
-  String get captureIngressNeedsReconnect => 'Аўдыё не даходзіць да праграмы — перападлучыце Omi';
+  String get captureIngressNeedsReconnect => 'Аўдыё не даходзіць да праграмы — перападлучыце 小蜗';
 
   @override
   String get captureIngressNeedsReconnectExplanation =>
-      'Праграма больш не прымае аўдыё з прылады Omi і не змагла аднавіць сувязь аўтаматычна. Адлучыце і зноў падлучыце прыладу — у наладах прылады або выключыўшы і ўключыўшы яе. Аўдыё, якое захавана на прыладзе, сінхранізуецца пазней.';
+      'Праграма больш не прымае аўдыё з прылады 小蜗 і не змагла аднавіць сувязь аўтаматычна. Адлучыце і зноў падлучыце прыладу — у наладах прылады або выключыўшы і ўключыўшы яе. Аўдыё, якое захавана на прыладзе, сінхранізуецца пазней.';
 
   @override
   String get captureStillRecording => 'Запіс працягваецца';
@@ -11131,11 +11128,11 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get captureMicInterruptedDetail =>
-      'Званок або іншая праграма заняла мікрафон, таму Omi зараз не чуе. Omi адновіць запіс сам, калі мікрафон вызваліцца. Усё, што запісана да гэтага, захавана.';
+      'Званок або іншая праграма заняла мікрафон, таму 小蜗 зараз не чуе. 小蜗 адновіць запіс сам, калі мікрафон вызваліцца. Усё, што запісана да гэтага, захавана.';
 
   @override
   String get captureCustomSttUnreachableDetail =>
-      'Ваш уласны сэрвіс распазнавання маўлення недаступны. Omi захоўвае аўдыя на гэтым тэлефоне і адправіць яго, калі сэрвіс вернецца. Нічога не страціцца.';
+      'Ваш уласны сэрвіс распазнавання маўлення недаступны. 小蜗 захоўвае аўдыя на гэтым тэлефоне і адправіць яго, калі сэрвіс вернецца. Нічога не страціцца.';
 
   @override
   String get captureStarting => 'Запуск…';
@@ -11152,7 +11149,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingVoiceReplyTitle => 'Слухайце адказы Omi';
+  String get deviceOnboardingVoiceReplyTitle => 'Слухайце адказы 小蜗';
 
   @override
   String get deviceOnboardingVoiceReplySample => 'Гатова. Ваша наступная сустрэча пачнецца праз дваццаць хвілін.';
@@ -11171,7 +11168,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get deviceOnboardingVoiceReplySubtitle =>
-      'Калі вы пытаецеся з дапамогай кнопкі, Omi можа прачытаць свой адказ услых.';
+      'Калі вы пытаецеся з дапамогай кнопкі, 小蜗 можа прачытаць свой адказ услых.';
 
   @override
   String get deviceOnboardingVoiceReplyPreviewIdle => 'Слухайце свой апошні адказ';
@@ -11202,16 +11199,16 @@ class AppLocalizationsBe extends AppLocalizations {
       'Выкарыстоўвае дынамік тэлефона, калі навушнікі не падключаны.';
 
   @override
-  String get deviceOnboardingVoiceReplyStatusOff => 'Omi будзе маўчаць. Адказы па-ранейшаму з\'яўляюцца ў праграме.';
+  String get deviceOnboardingVoiceReplyStatusOff => '小蜗 будзе маўчаць. Адказы па-ранейшаму з\'яўляюцца ў праграме.';
 
   @override
   String deviceOnboardingVoiceReplyStatusHeadphonesConnected(String device) {
-    return '$device падлучаны. Тут будзе гаварыць Omi.';
+    return '$device падлучаны. Тут будзе гаварыць 小蜗.';
   }
 
   @override
   String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected =>
-      'Навушнікі не падключаны. Omi маўчыць, пакуль вы не падключыце некаторыя.';
+      'Навушнікі не падключаны. 小蜗 маўчыць, пакуль вы не падключыце некаторыя.';
 
   @override
   String deviceOnboardingVoiceReplyStatusAlwaysHeadphones(String device) {
@@ -11298,7 +11295,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'Не ўдалося распазнаць — паспрабуйце яшчэ раз';
 
   @override
-  String get siriIndexSetting => 'Use Omi with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
@@ -11469,7 +11466,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get askSuggestOwe => 'Што я яшчэ павінен людзям?';
 
   @override
-  String get askSuggestNotice => 'Што заўважыў Omi?';
+  String get askSuggestNotice => 'Што заўважыў 小蜗?';
 
   @override
   String get pastChats => 'Мінулыя чаты';
@@ -11481,7 +11478,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get startFresh => 'Пачаць нанова';
 
   @override
-  String get noPastChats => 'Вашы чаты з Omi з\'явяцца тут.';
+  String get noPastChats => 'Вашы чаты з 小蜗 з\'явяцца тут.';
 
   @override
   String get deleteChatQuestion => 'Выдаліць гэты чат?';
@@ -11493,7 +11490,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get deleteChat => 'Выдаліць чат';
 
   @override
-  String get appsAskWith => 'Пытайцеся ў Omi з';
+  String get appsAskWith => 'Пытайцеся ў 小蜗 з';
 
   @override
   String conversationsTodayCount(int count) {
@@ -11624,17 +11621,17 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String confidenceSummaryConfirmed(String name) {
-    return 'Omi распазнае голас $name, і вы гэта пацвердзілі.';
+    return '小蜗 распазнае голас $name, і вы гэта пацвердзілі.';
   }
 
   @override
   String confidenceSummaryLikely(String name) {
-    return 'Omi звычайна распазнае голас $name, але вы пацвердзілі гэта толькі некалькі разоў.';
+    return '小蜗 звычайна распазнае голас $name, але вы пацвердзілі гэта толькі некалькі разоў.';
   }
 
   @override
   String confidenceSummaryUnverified(String name) {
-    return 'Вы яшчэ не пазначылі і не пацвердзілі $name, таму Omi не ўпэўнены, што ведае яго голас.';
+    return 'Вы яшчэ не пазначылі і не пацвердзілі $name, таму 小蜗 не ўпэўнены, што ведае яго голас.';
   }
 
   @override
@@ -11741,7 +11738,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String confidenceNextVoice(String name) {
-    return 'Omi патрэбны яшчэ ўзор голасу $name. Назавіце чалавека пры ўключаным «Запамінаць галасы».';
+    return '小蜗 патрэбны яшчэ ўзор голасу $name. Назавіце чалавека пры ўключаным «Запамінаць галасы».';
   }
 
   @override
@@ -11789,7 +11786,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String deletePinnedPersonMessage(String name) {
-    return 'Замацавана: $name. Узоры голасу будуць выдалены, Omi перастане распазнаваць гэтага чалавека, а ў ранейшых расшыфроўках ён будзе безымянным спікерам. Гэта нельга адрабіць.';
+    return 'Замацавана: $name. Узоры голасу будуць выдалены, 小蜗 перастане распазнаваць гэтага чалавека, а ў ранейшых расшыфроўках ён будзе безымянным спікерам. Гэта нельга адрабіць.';
   }
 
   @override
@@ -11802,8 +11799,8 @@ class AppLocalizationsBe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Людзей, у якіх Omi не ўпэўнены: $count',
-      one: '1 чалавек, у якім Omi не ўпэўнены',
+      other: 'Людзей, у якіх 小蜗 не ўпэўнены: $count',
+      one: '1 чалавек, у якім 小蜗 не ўпэўнены',
     );
     return '$_temp0';
   }
@@ -11824,8 +11821,8 @@ class AppLocalizationsBe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Omi не ўпэўнены ў гэтых людзях: $count. Большасць — імёны, памылкова пачутыя ў расшыфроўках. Здыміце адзнаку з тых, каго хочаце пакінуць.',
-      one: 'Omi не ўпэўнены ў гэтым чалавеку. Здыміце адзнаку, каб пакінуць.',
+          '小蜗 не ўпэўнены ў гэтых людзях: $count. Большасць — імёны, памылкова пачутыя ў расшыфроўках. Здыміце адзнаку з тых, каго хочаце пакінуць.',
+      one: '小蜗 не ўпэўнены ў гэтым чалавеку. Здыміце адзнаку, каб пакінуць.',
     );
     return '$_temp0';
   }
@@ -11859,7 +11856,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get cleanUpNothingTitle => 'Няма чаго ачышчаць';
 
   @override
-  String get cleanUpNothingMessage => 'Цяпер Omi ва ўсіх упэўнены.';
+  String get cleanUpNothingMessage => 'Цяпер 小蜗 ва ўсіх упэўнены.';
 
   @override
   String get selectAllSkipsPinned =>
@@ -11881,7 +11878,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get restoreAction => 'Аднавіць';
 
   @override
-  String get voiceRestoredToast => 'Omi можа зноў спытаць пра гэты голас';
+  String get voiceRestoredToast => '小蜗 можа зноў спытаць пра гэты голас';
 
   @override
   String get speakerTagPromptSomeoneElse => 'Хтосьці іншы…';
@@ -11916,7 +11913,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get speakerTagPromptHintIdentify => 'Ваш адказ дапаможа Omi распазнаваць гэты голас наступным разам.';
+  String get speakerTagPromptHintIdentify => 'Ваш адказ дапаможа 小蜗 распазнаваць гэты голас наступным разам.';
 
   @override
   String get speakerTagPromptHintOwner => 'Ваш адказ пазначае толькі праслуханы ўрывак.';
@@ -11930,7 +11927,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get speakerTagPromptSavedAsYou => 'Захавана як вы';
 
   @override
-  String get speakerTagPromptIgnoredNote => 'Omi больш не будзе пытацца пра гэты голас';
+  String get speakerTagPromptIgnoredNote => '小蜗 больш не будзе пытацца пра гэты голас';
 
   @override
   String speakerTagPromptLabeledToast(String name) {
@@ -11987,7 +11984,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Уключыце Omi ў Камандах → Siri. Скажыце «$askPhrase» або «$questionPhrase», а затым задайце сваё пытанне.';
+    return 'Уключыце 小蜗 ў Камандах → Siri. Скажыце «$askPhrase» або «$questionPhrase», а затым задайце сваё пытанне.';
   }
 
   @override
@@ -11999,18 +11996,18 @@ class AppLocalizationsBe extends AppLocalizations {
   String get updateAvailableTitle => 'Даступнае абнаўленне';
 
   @override
-  String get updateAvailableMessage => 'Новая версія Omi гатовая: з выпраўленнямі і паляпшэннямі.';
+  String get updateAvailableMessage => 'Новая версія 小蜗 гатовая: з выпраўленнямі і паляпшэннямі.';
 
   @override
   String get updateRequiredTitle => 'Патрабуецца абнаўленне';
 
   @override
   String get updateRequiredMessage =>
-      'Гэтая версія Omi больш не падтрымліваецца. Абнавіце, каб працягваць запіс і сінхранізацыю.';
+      'Гэтая версія 小蜗 больш не падтрымліваецца. Абнавіце, каб працягваць запіс і сінхранізацыю.';
 
   @override
   String get exportingAllData =>
-      'Экспарт вашых даных… Не закрывайце Omi; вялікія ўліковыя запісы могуць патрабаваць некалькі хвілін.';
+      'Экспарт вашых даных… Не закрывайце 小蜗; вялікія ўліковыя запісы могуць патрабаваць некалькі хвілін.';
 
   @override
   String transcriptSpeakerCount(int count) {
@@ -12066,10 +12063,10 @@ class AppLocalizationsBe extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       state,
       {
-        'learned': 'Omi пазнае $name наступным разам.',
+        'learned': '小蜗 пазнае $name наступным разам.',
         'pending': 'Гэта зойме некалькі секунд.',
-        'disabled': 'Уключыце захаванне галасоў у Наладах, каб Omi мог пазнаваць $name.',
-        'other': 'Omi патрэбна больш выразнай мовы ад $name, і ён будзе працягваць спробы.',
+        'disabled': 'Уключыце захаванне галасоў у Наладах, каб 小蜗 мог пазнаваць $name.',
+        'other': '小蜗 патрэбна больш выразнай мовы ад $name, і ён будзе працягваць спробы.',
       },
     );
     return '$_temp0';
@@ -12095,7 +12092,7 @@ class AppLocalizationsBe extends AppLocalizations {
         'soundsLike': 'Падобна на $name',
         'notPerson': 'Не $name',
         'alsoTitle': 'Гэта таксама $name?',
-        'alsoBody': 'Omi знайшоў такі ж голас у ранейшых размовах.',
+        'alsoBody': '小蜗 знайшоў такі ж голас у ранейшых размовах.',
         'confirmed': 'Вы пацвердзілі гэту пазнаку',
         'other': 'Праглядзець',
       },
@@ -12109,7 +12106,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Omi не знойдзены';
+  String get findDeviceNoneTitle => '小蜗 не знойдзены';
 
   @override
   String get findDeviceNoneMessage => 'Уключыце яго і трымайце побач з тэлефонам.';
@@ -12203,7 +12200,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get readChatRepliesAloudDescription => 'Агучвае толькі тады, калі гэта дазваляе «Галасавы адказ».';
 
   @override
-  String get voicePreviewSample => 'Прывітанне, я Omi. Гэта мой голас.';
+  String get voicePreviewSample => 'Прывітанне, я 小蜗. Гэта мой голас.';
 
   @override
   String get peopleStatsIncomplete => 'Колькасць можа быць няпоўнай.';
@@ -12251,7 +12248,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get unresolvedSpeakersMessage =>
-      'Omi не змогла адрозніць іншыя галасы паміж запісамі. Націсніце пазнаку спікера, каб назваць таго, хто гаворыць.';
+      '小蜗 не змогла адрозніць іншыя галасы паміж запісамі. Націсніце пазнаку спікера, каб назваць таго, хто гаворыць.';
 
   @override
   String get nameSpeakerTitle => 'Назваць дыктара';
@@ -12282,10 +12279,10 @@ class AppLocalizationsBe extends AppLocalizations {
       'Гэты ўліковы запіс выдаляецца. Увайдзіце з іншым уліковым запісам або пачакайце некалькі хвілін і паспрабуйце зноў.';
 
   @override
-  String get onboardingSetupTitle => 'Налада вашага Omi';
+  String get onboardingSetupTitle => 'Налада вашага 小蜗';
 
   @override
-  String get onboardingSetupSubtitle => 'Дайце Omi хвілінку, каб наладзіцца пад вас';
+  String get onboardingSetupSubtitle => 'Дайце 小蜗 хвілінку, каб наладзіцца пад вас';
 
   @override
   String get onboardingSetupStepWorkspace => 'Падрыхтоўка вашай працоўнай прасторы';
@@ -12303,7 +12300,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onboardingSetupStepPersonalize => 'Персаналізацыя вашага вопыту';
 
   @override
-  String get onboardingRatingPromptTitle => 'Вам падабаецца Omi?';
+  String get onboardingRatingPromptTitle => 'Вам падабаецца 小蜗?';
 
   @override
   String get onboardingRatingPromptYes => 'Так';
@@ -12442,7 +12439,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get reviewCaughtUpTitle => 'Няма пытанняў';
 
   @override
-  String get reviewCaughtUpBody => 'Omi пакажа пытанне тут, толькі калі спатрэбіцца ваша дапамога.';
+  String get reviewCaughtUpBody => '小蜗 пакажа пытанне тут, толькі калі спатрэбіцца ваша дапамога.';
 
   @override
   String get reviewRecentChanges => 'Нядаўнія змены';
@@ -12457,10 +12454,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get reviewChangeRemoved => 'Выдалена з актыўнага спісу';
 
   @override
-  String get reviewChangesIntro => 'Што Omi змяніў сам за апошнія 30 дзён. Скасуйце ўсё, што выглядае няправільна.';
+  String get reviewChangesIntro => 'Што 小蜗 змяніў сам за апошнія 30 дзён. Скасуйце ўсё, што выглядае няправільна.';
 
   @override
-  String get reviewChangeUndone => 'Скасавана. Omi не будзе паўтараць гэта сам.';
+  String get reviewChangeUndone => 'Скасавана. 小蜗 не будзе паўтараць гэта сам.';
 
   @override
   String get reviewChangeFailed => 'Не ўдалося абнавіць гэту змену. Паспрабуйце яшчэ раз.';
@@ -12472,7 +12469,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get reviewNoChangesTitle => 'Змен пакуль няма';
 
   @override
-  String get reviewNoChangesBody => 'Калі Omi наведзе парадак у нататках, змены з’явяцца тут.';
+  String get reviewNoChangesBody => 'Калі 小蜗 наведзе парадак у нататках, змены з’явяцца тут.';
 
   @override
   String get reviewChangesSectionTerms => 'Імёны і тэрміны';
@@ -12498,7 +12495,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get reviewShowMore => 'Паказаць больш';
 
   @override
-  String get entityKeptCurrent => 'Актуальнасць падтрымлівае Omi';
+  String get entityKeptCurrent => 'Актуальнасць падтрымлівае 小蜗';
 
   @override
   String get entityNotRight => 'Не так?';
@@ -12507,10 +12504,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get entityCorrectionTitle => 'Што няправільна?';
 
   @override
-  String get entityCorrectionHint => 'Скажыце Omi, што выправіць';
+  String get entityCorrectionHint => 'Скажыце 小蜗, што выправіць';
 
   @override
-  String get entityCorrectionSaved => 'Дзякуй. Omi гэта выправіць.';
+  String get entityCorrectionSaved => 'Дзякуй. 小蜗 гэта выправіць.';
 
   @override
   String get entityCorrectionFailed => 'Не ўдалося адправіць выпраўленне. Паспрабуйце яшчэ раз.';
@@ -12544,7 +12541,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get entityWhatOmiKnows => 'Што ведае Omi';
+  String get entityWhatOmiKnows => 'Што ведае 小蜗';
 
   @override
   String get entityRecentConversations => 'Нядаўнія размовы';
@@ -12672,7 +12669,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String chatAppsReadOnlyBanner(String app) {
-    return 'Толькі для чытання. Адказвай Omi у $app.';
+    return 'Толькі для чытання. Адказвай 小蜗 у $app.';
   }
 
   @override
@@ -12704,7 +12701,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get chatAppsConnectTelegramMessage => 'Omi адкрые Telegram з прыватнай спасылкай, якая толькі для цябе.';
+  String get chatAppsConnectTelegramMessage => '小蜗 адкрые Telegram з прыватнай спасылкай, якая толькі для цябе.';
 
   @override
   String get chatAppsOpenMessages => 'Адкрыць Паведамленні';
@@ -12720,15 +12717,15 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get chatAppsConnectIMessageMessage =>
-      'Адпраў Omi адно паведамленне з нумара, які хочаш выкарыстоўваць. Код у ім прывяжа гэты нумар да твайго акаўнта.';
+      'Адпраў 小蜗 адно паведамленне з нумара, які хочаш выкарыстоўваць. Код у ім прывяжа гэты нумар да твайго акаўнта.';
 
   @override
   String get chatAppsWhatsAppMessage =>
-      'Мы працуем над тым, каб Omi з\'явіўся ў WhatsApp. Ён пакажацца тут, калі будзе гатовы.';
+      'Мы працуем над тым, каб 小蜗 з\'явіўся ў WhatsApp. Ён пакажацца тут, калі будзе гатовы.';
 
   @override
   String chatAppsNoChatsMessage(String app) {
-    return 'Чаты з Omi у $app з\'явяцца тут.';
+    return 'Чаты з 小蜗 у $app з\'явяцца тут.';
   }
 
   @override
@@ -12736,7 +12733,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String chatAppsDisconnectMessage(String app) {
-    return 'Omi перастане адказваць у $app і выдаліць гісторыю чата, якую захоўвае для яго. Паведамленні, якія ўжо ёсць у $app, там і застануцца.';
+    return '小蜗 перастане адказваць у $app і выдаліць гісторыю чата, якую захоўвае для яго. Паведамленні, якія ўжо ёсць у $app, там і застануцца.';
   }
 
   @override
@@ -12745,10 +12742,10 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get chatAppsAddToContacts => 'Дадаць Omi ў Кантакты';
+  String get chatAppsAddToContacts => 'Дадаць 小蜗 ў Кантакты';
 
   @override
-  String get chatAppsProPerkContext => 'Omi памятае кантэкст ва ўсіх праграмах';
+  String get chatAppsProPerkContext => '小蜗 памятае кантэкст ва ўсіх праграмах';
 
   @override
   String get chatAppsWhatsAppMeantime => 'Telegram і iMessage працуюць ужо сёння, з тымі ж памяцямі і задачамі.';
@@ -12774,7 +12771,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chatAppsLoadFailedTitle => 'Не атрымалася загрузіць чат-праграмы';
 
   @override
-  String get chatAppsInsights => 'Ідэі ад Omi';
+  String get chatAppsInsights => 'Ідэі ад 小蜗';
 
   @override
   String chatAppsShowInAppOff(String app) {
@@ -12782,10 +12779,10 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get chatAppsProPerkText => 'Пішы Omi з Telegram і iMessage';
+  String get chatAppsProPerkText => 'Пішы 小蜗 з Telegram і iMessage';
 
   @override
-  String get chatAppsVoiceNotesSubtitle => 'Адпраў галасавое паведамленне, і Omi адкажа на яго.';
+  String get chatAppsVoiceNotesSubtitle => 'Адпраў галасавое паведамленне, і 小蜗 адкажа на яго.';
 
   @override
   String get chatAppsPartOfPro => 'Чат-праграмы ўваходзяць у Omi Pro';
@@ -12798,7 +12795,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get chatAppsHeroMessage =>
-      'Пытайся пра свой дзень, захоўвай памяці і кіруй задачамі з Telegram або iMessage. Твае чаты застаюцца ў праграме, якой ты карыстаешся, а Omi памятае, пра што вы размаўлялі, усюды.';
+      'Пытайся пра свой дзень, захоўвай памяці і кіруй задачамі з Telegram або iMessage. Твае чаты застаюцца ў праграме, якой ты карыстаешся, а 小蜗 памятае, пра што вы размаўлялі, усюды.';
 
   @override
   String get chatAppsTryRemind => 'Нагадай патэлефанаваць маме ў нядзелю';
@@ -12828,13 +12825,13 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get chatAppsTelegramPrivacyNote =>
-      'Твае чаты з Omi таксама захоўвае Telegram. Omi адказвае толькі табе, ніколі іншым людзям, і ты можаш адключыць яго ў любы момант.';
+      'Твае чаты з 小蜗 таксама захоўвае Telegram. 小蜗 адказвае толькі табе, ніколі іншым людзям, і ты можаш адключыць яго ў любы момант.';
 
   @override
   String get chatAppsProblemOffline => 'Няма злучэння. Праверь інтэрнэт і паспрабуй яшчэ раз.';
 
   @override
-  String get chatAppsIMessageSubtitle => 'Пішы Omi са свайго нумара тэлефона';
+  String get chatAppsIMessageSubtitle => 'Пішы 小蜗 са свайго нумара тэлефона';
 
   @override
   String get chatAppsPrivateMemories => 'Трымаць прыватныя памяці ў праграме';
@@ -12843,13 +12840,13 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chatAppsConnectTelegramTitle => 'Падключыць Telegram';
 
   @override
-  String get chatAppsInsightsSubtitle => 'Дазволь Omi дасылаць табе тут рэзюмэ або ідэю.';
+  String get chatAppsInsightsSubtitle => 'Дазволь 小蜗 дасылаць табе тут рэзюмэ або ідэю.';
 
   @override
   String get chatAppsTelegramWaiting => 'Чакаем, пакуль ты націснеш «Пачаць» у Telegram…';
 
   @override
-  String get chatAppsEntrySubtitle => 'Размаўляй з Omi у праграмах, якімі карыстаешся штодня.';
+  String get chatAppsEntrySubtitle => 'Размаўляй з 小蜗 у праграмах, якімі карыстаешся штодня.';
 
   @override
   String chatAppsConnectedAs(String handle) {
@@ -12860,14 +12857,14 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chatAppsProPerkSave => 'Захоўвай памяці і кіруй задачамі проста з чата';
 
   @override
-  String get chatAppsConnectIMessageTitle => 'Напішы Omi, каб падключыць';
+  String get chatAppsConnectIMessageTitle => 'Напішы 小蜗, каб падключыць';
 
   @override
   String get chatAppsWaitingMessage =>
-      'Адпраў паведамленне ў Паведамленнях. Гэты экран абновіцца, як толькі Omi яго атрымае.';
+      'Адпраў паведамленне ў Паведамленнях. Гэты экран абновіцца, як толькі 小蜗 яго атрымае.';
 
   @override
-  String get chatAppsShowInApp => 'Паказваць гэтыя чаты ў праграме Omi';
+  String get chatAppsShowInApp => 'Паказваць гэтыя чаты ў праграме 小蜗';
 
   @override
   String get chatAppsCodeExpiredMessage => 'Атрымай новы код і адпраў яго з Паведамленняў.';
@@ -12876,7 +12873,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chatAppsNoMessages => 'Няма паведамленняў';
 
   @override
-  String get chatAppsHeroTitle => 'Чат з Omi там, дзе ты ўжо перапісваешся';
+  String get chatAppsHeroTitle => 'Чат з 小蜗 там, дзе ты ўжо перапісваешся';
 
   @override
   String get chatAppsEntryRowSubtitle => 'Telegram, iMessage і не толькі';
@@ -12890,16 +12887,16 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chatAppsNotConnectedMessage => 'Гэта чат-праграма была адключана.';
 
   @override
-  String get chatAppsRepliesOnlyNote => 'Omi адказвае толькі табе. Ён ніколі не піша першым.';
+  String get chatAppsRepliesOnlyNote => '小蜗 адказвае толькі табе. Ён ніколі не піша першым.';
 
   @override
   String chatAppsDisconnectFooter(String app) {
-    return 'Пры адключэнні выдаляецца гісторыя, якую Omi захоўвае для $app.';
+    return 'Пры адключэнні выдаляецца гісторыя, якую 小蜗 захоўвае для $app.';
   }
 
   @override
   String chatAppsReplyThereAnytime(String app) {
-    return 'Пішы Omi у $app у любы час.';
+    return 'Пішы 小蜗 у $app у любы час.';
   }
 
   @override
@@ -12916,7 +12913,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String chatAppsChannelFooter(String app) {
-    return 'Твае чаты ў $app застаюцца ў $app. Omi ўсё роўна ведае, пра што вы размаўлялі ў праграме і ў іншых чат-праграмах.';
+    return 'Твае чаты ў $app застаюцца ў $app. 小蜗 ўсё роўна ведае, пра што вы размаўлялі ў праграме і ў іншых чат-праграмах.';
   }
 
   @override
@@ -12929,7 +12926,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chatAppsProblemUnavailable => 'Чат-праграмы пакуль недаступныя для твайго акаўнта.';
 
   @override
-  String get chatAppsWhatOmiDoes => 'Што Omi робіць у чат-праграмах';
+  String get chatAppsWhatOmiDoes => 'Што 小蜗 робіць у чат-праграмах';
 
   @override
   String get chatAppsVoiceNotes => 'Галасавыя паведамленні';
@@ -12949,13 +12946,13 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chatAppsWaitingTitle => 'Чакаем тваё паведамленне';
 
   @override
-  String get chatAppsEntryTitle => 'Чат з Omi';
+  String get chatAppsEntryTitle => 'Чат з 小蜗';
 
   @override
   String get chatAppsTelegramStepOpen => 'Націсні «Адкрыць Telegram» ніжэй';
 
   @override
-  String get chatAppsShowInAppOn => 'Уключана: яны паказваюцца ў праграме Omi як чаты толькі для чытання.';
+  String get chatAppsShowInAppOn => 'Уключана: яны паказваюцца ў праграме 小蜗 як чаты толькі для чытання.';
 
   @override
   String chatAppsDisconnectChannel(String app) {
@@ -12963,14 +12960,14 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get chatAppsTelegramStepStart => 'Націсні «Пачаць» у чаце з Omi';
+  String get chatAppsTelegramStepStart => 'Націсні «Пачаць» у чаце з 小蜗';
 
   @override
   String get chatAppsLocked => 'Патрабуецца Omi Pro';
 
   @override
   String chatAppsIMessageBody(String code) {
-    return 'Прывітанне, Omi, код прывязкі $code';
+    return 'Прывітанне, 小蜗, код прывязкі $code';
   }
 
   @override
@@ -13010,7 +13007,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String chatAppsIMessageTo(String address) {
-    return 'Каму: Omi · $address';
+    return 'Каму: 小蜗 · $address';
   }
 
   @override
@@ -13106,7 +13103,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an Omi';
+  String get firstCaptureOmi => 'I Have an 小蜗';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13115,23 +13112,23 @@ class AppLocalizationsBe extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Падключыце свой Omi';
+  String get firstCaptureConnectTitle => 'Падключыце свой 小蜗';
 
   @override
-  String get firstCaptureConnectDescription => 'Спалучыце свой Omi, і ён будзе запісваць размовы без рук увесь дзень.';
+  String get firstCaptureConnectDescription => 'Спалучыце свой 小蜗, і ён будзе запісваць размовы без рук увесь дзень.';
 
   @override
-  String get firstCaptureConnect => 'Падключыць мой Omi';
+  String get firstCaptureConnect => 'Падключыць мой 小蜗';
 
   @override
-  String get firstCaptureNoDevice => 'У мяне яшчэ няма Omi';
+  String get firstCaptureNoDevice => 'У мяне яшчэ няма 小蜗';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
 
   @override
   String get firstCapturePrompt =>
-      'Tell Omi what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
+      'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
 
   @override
   String get firstCaptureKeepGoing => 'Keep going… 30 seconds is ideal.';
@@ -13161,48 +13158,48 @@ class AppLocalizationsBe extends AppLocalizations {
   String get watchCaptureTitle => 'Record from your Apple Watch';
 
   @override
-  String get watchCaptureOpen => 'Open Omi on your Apple Watch.';
+  String get watchCaptureOpen => 'Open 小蜗 on your Apple Watch.';
 
   @override
   String get watchCaptureRecord => 'Tap Record. Allow microphone access if asked.';
 
   @override
-  String get watchCaptureSync => 'Your recording syncs to Omi on this phone.';
+  String get watchCaptureSync => 'Your recording syncs to 小蜗 on this phone.';
 
   @override
   String get pairingBluetoothOff => 'Turn on Bluetooth on your phone, then try again.';
 
   @override
-  String get pairingBluetoothPermission => 'Allow Bluetooth access for Omi in Settings, then try again.';
+  String get pairingBluetoothPermission => 'Allow Bluetooth access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingNearbyPermission => 'Allow Nearby devices access for Omi in Settings, then try again.';
+  String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
   String get pairingLocationPermission =>
-      'Allow location access for Omi in Settings so this phone can find your device, then try again.';
+      'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your Omi. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget Omi in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
 
   @override
   String get firstCaptureWatchInstructions =>
-      'Open Omi on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to Omi on this phone.';
+      'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
 
   @override
   String get firstCaptureWatchInstall =>
-      'In the Watch app on your iPhone, install Omi on your Apple Watch. Then open Omi on your watch and tap Record.';
+      'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
 
   @override
   String get firstCaptureWatchPair =>
-      'Pair your Apple Watch with this iPhone using the Watch app, then install and open Omi on your watch.';
+      'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
 
   @override
   String get firstCaptureUnavailable =>
@@ -13219,17 +13216,17 @@ class AppLocalizationsBe extends AppLocalizations {
   String get firstCaptureShortTitle => 'Finish This Recording?';
 
   @override
-  String get firstCaptureShortWarning => 'A few more sentences help Omi understand you. About 30 seconds is ideal.';
+  String get firstCaptureShortWarning => 'A few more sentences help 小蜗 understand you. About 30 seconds is ideal.';
 
   @override
   String get firstCaptureCancelTitle => 'Leave This Recording?';
 
   @override
   String get firstCaptureCancelWarning =>
-      'Going back stops this recording. Keep talking to give Omi a few more sentences.';
+      'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable Omi in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
   String get paywallOutlineHeadline => 'Больш не прапусціце ніводнага слова.';
@@ -13339,7 +13336,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get paywallTrialProofLabel => 'Што кажуць людзі';
 
   @override
-  String get paywallTrialFeatureAsk => 'Неабмежаваны Ask Omi';
+  String get paywallTrialFeatureAsk => 'Неабмежаваны Ask 小蜗';
 
   @override
   String get paywallTrialBilledMonthly => 'Аплата штомесяц';
@@ -13393,7 +13390,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String syncStepDownloadingAmount(String done, String total) {
-    return 'Спампоўка з Omi · $done з $total';
+    return 'Спампоўка з 小蜗 · $done з $total';
   }
 
   @override
@@ -13413,13 +13410,13 @@ class AppLocalizationsBe extends AppLocalizations {
   String get syncDetailsRightNow => 'Цяпер';
 
   @override
-  String get syncDetailsYourOmi => 'Ваш Omi';
+  String get syncDetailsYourOmi => 'Ваш 小蜗';
 
   @override
   String get syncDetailsTransferSpeed => 'Хуткасць перадачы';
 
   @override
-  String get syncDetailsWaitingOnOmi => 'Чакае на Omi';
+  String get syncDetailsWaitingOnOmi => 'Чакае на 小蜗';
 
   @override
   String get syncDetailsWaitingOnPhone => 'Чакае на гэтым тэлефоне';
@@ -13472,10 +13469,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onboardingActDemoTitle => 'Абед з Сэм';
 
   @override
-  String get onboardingActDictateBody => 'Кажыце па-свойму. Астатняе зробіць Omi.';
+  String get onboardingActDictateBody => 'Кажыце па-свойму. Астатняе зробіць 小蜗.';
 
   @override
-  String get onboardingActDictateBodyOmi => 'Проста гаварыце. Omi слухае.';
+  String get onboardingActDictateBodyOmi => 'Проста гаварыце. 小蜗 слухае.';
 
   @override
   String get onboardingActDictateExample =>
@@ -13485,10 +13482,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onboardingActDictateHint => 'Націсніце галачку, калі скончыце';
 
   @override
-  String get onboardingActDictateTitle => 'Раскажыце Omi пра свой дзень';
+  String get onboardingActDictateTitle => 'Раскажыце 小蜗 пра свой дзень';
 
   @override
-  String get onboardingActIntro => 'Паспрабуем Omi.';
+  String get onboardingActIntro => 'Паспрабуем 小蜗.';
 
   @override
   String get onboardingActJustNow => 'Толькі што';
@@ -13497,16 +13494,16 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onboardingActMicAllow => 'Дазволіць мікрафон';
 
   @override
-  String get onboardingActMicBody => 'Каб Omi чуў вас, калі вы з ім размаўляеце.';
+  String get onboardingActMicBody => 'Каб 小蜗 чуў вас, калі вы з ім размаўляеце.';
 
   @override
-  String get onboardingActMicFallbackBody => 'Omi яшчэ не перадае гук. Пакуль скарыстайцеся тэлефонам.';
+  String get onboardingActMicFallbackBody => '小蜗 яшчэ не перадае гук. Пакуль скарыстайцеся тэлефонам.';
 
   @override
-  String get onboardingActMicTitle => 'Omi патрэбны мікрафон';
+  String get onboardingActMicTitle => '小蜗 патрэбны мікрафон';
 
   @override
-  String get onboardingActNoAudioOmi => 'Не чуваць Omi. Пераканайцеся, што ён уключаны і побач.';
+  String get onboardingActNoAudioOmi => 'Не чуваць 小蜗. Пераканайцеся, што ён уключаны і побач.';
 
   @override
   String get onboardingActNoAudioPhone => 'Пакуль вас не чуваць. Паспрабуйце гаварыць крыху гучней.';
@@ -13518,16 +13515,16 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onboardingActPhoneMic => 'Мікрафон тэлефона';
 
   @override
-  String get onboardingActRateTitle => 'Як вам Omi?';
+  String get onboardingActRateTitle => 'Як вам 小蜗?';
 
   @override
-  String get onboardingActRemembers => 'Omi памятае, каб вам не трэба было';
+  String get onboardingActRemembers => '小蜗 памятае, каб вам не трэба было';
 
   @override
   String get onboardingActSavedToTasks => 'Захавана ў вашыя справы';
 
   @override
-  String get onboardingActTasksLabel => 'Omi заўважыў вашы справы';
+  String get onboardingActTasksLabel => '小蜗 заўважыў вашы справы';
 
   @override
   String get onboardingActWriting => 'Падсумоўваем…';
@@ -13536,13 +13533,13 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onboardingActYourWords => 'Вось што вы сказалі';
 
   @override
-  String get onboardingConnectOmi => 'Падключыце Omi';
+  String get onboardingConnectOmi => 'Падключыце 小蜗';
 
   @override
-  String get onboardingConnectTapToConnect => 'Націсніце на Omi, каб падключыць.';
+  String get onboardingConnectTapToConnect => 'Націсніце на 小蜗, каб падключыць.';
 
   @override
-  String get onboardingNoOmiYet => 'Яшчэ няма Omi?';
+  String get onboardingNoOmiYet => 'Яшчэ няма 小蜗?';
 
   @override
   String get onboardingOmiNotOrdered => 'Яшчэ не замовіў';
@@ -13618,7 +13615,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get activityAttentionSemantics => 'Актыўнасць, патрабуе ўвагі';
 
   @override
-  String get connectAgentHeadline => 'Выкарыстоўвайце памяць Omi у ChatGPT і сваіх ІІ-агентах';
+  String get connectAgentHeadline => 'Выкарыстоўвайце памяць 小蜗 у ChatGPT і сваіх ІІ-агентах';
 
   @override
   String get connectAgentIntro => 'Падключыцеся адзін раз. Потым пытайцеся ў іх пра свае размовы, успаміны і задачы.';
@@ -13631,7 +13628,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get connectAgentComputerAgentsSubtitle =>
-      'Скапіруйце адзін запыт. Omi стварае ключ спецыяльна для гэтага агента і бяспечна яго адпраўляе.';
+      'Скапіруйце адзін запыт. 小蜗 стварае ключ спецыяльна для гэтага агента і бяспечна яго адпраўляе.';
 
   @override
   String get connectAgentOtherAgent => 'Іншы агент';
@@ -13661,19 +13658,19 @@ class AppLocalizationsBe extends AppLocalizations {
       'Займае каля 30 секунд. Вы пацвярджаеце гэта ў ChatGPT, і ўсё працуе на тэлефоне і камп\'ютары.';
 
   @override
-  String get connectChatGptStepOpen => 'Мы адкрываем Omi у ChatGPT';
+  String get connectChatGptStepOpen => 'Мы адкрываем 小蜗 у ChatGPT';
 
   @override
-  String get connectChatGptStepOpenBody => 'ChatGPT адкрываецца адразу на старонцы праграмы Omi.';
+  String get connectChatGptStepOpenBody => 'ChatGPT адкрываецца адразу на старонцы праграмы 小蜗.';
 
   @override
-  String get connectChatGptStepApprove => 'Націсніце «Падключыць», потым увайдзіце ў Omi';
+  String get connectChatGptStepApprove => 'Націсніце «Падключыць», потым увайдзіце ў 小蜗';
 
   @override
   String get connectChatGptStepApproveBody => 'Выкарыстоўвайце той жа ўліковы запіс, што і тут.';
 
   @override
-  String get connectChatGptStepReturn => 'Вярніцеся ў Omi';
+  String get connectChatGptStepReturn => 'Вярніцеся ў 小蜗';
 
   @override
   String get connectChatGptStepReturnBody => 'Мы аўтаматычна праверым падключэнне.';
@@ -13694,10 +13691,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get chatGptExampleMeetings => 'На што я пагадзіўся на ўчорашніх сустрэчах?';
 
   @override
-  String get chatGptExampleTasks => 'Ператвары мае адкрытыя задачы ў Omi ў план на гэты тыдзень.';
+  String get chatGptExampleTasks => 'Ператвары мае адкрытыя задачы ў 小蜗 ў план на гэты тыдзень.';
 
   @override
-  String get chatGptExampleGoals => 'Што Omi ведае пра мае мэты?';
+  String get chatGptExampleGoals => 'Што 小蜗 ведае пра мае мэты?';
 
   @override
   String get disconnectChatGpt => 'Адключыць ChatGPT';
@@ -13706,7 +13703,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get disconnectChatGptQuestion => 'Адключыць ChatGPT?';
 
   @override
-  String get disconnectChatGptMessage => 'ChatGPT больш не зможа чытаць вашы ўспаміны, размовы і задачы ў Omi.';
+  String get disconnectChatGptMessage => 'ChatGPT больш не зможа чытаць вашы ўспаміны, размовы і задачы ў 小蜗.';
 
   @override
   String connectAgentNamed(String name) {
@@ -13715,11 +13712,11 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String connectAgentPromptSubtitle(String name) {
-    return 'Устаўце адзін запыт. $name наладзіць Omi на сваім камп\'ютары.';
+    return 'Устаўце адзін запыт. $name наладзіць 小蜗 на сваім камп\'ютары.';
   }
 
   @override
-  String get connectAgentGenericPromptSubtitle => 'Устаўце адзін запыт. Ваш агент наладзіць Omi на сваім камп\'ютары.';
+  String get connectAgentGenericPromptSubtitle => 'Устаўце адзін запыт. Ваш агент наладзіць 小蜗 на сваім камп\'ютары.';
 
   @override
   String connectAgentKeyCreated(String name) {
@@ -13749,7 +13746,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String connectAgentActiveBody(String name) {
-    return '$name мае ключ Omi. Адклічце яго, каб спыніць доступ. Падключыцца зноў можна ў любы час.';
+    return '$name мае ключ 小蜗. Адклічце яго, каб спыніць доступ. Падключыцца зноў можна ў любы час.';
   }
 
   @override
@@ -13759,7 +13756,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String revokeAgentKeyMessage(String name) {
-    return '$name адразу страціць доступ да вашай памяці Omi.';
+    return '$name адразу страціць доступ да вашай памяці 小蜗.';
   }
 
   @override
@@ -13767,7 +13764,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get askAboutConversationSubtitle =>
-      'Адкрывае ChatGPT з гатовым пытаннем. Ён знойдзе размову праз Omi, таму расшыфроўку ўстаўляць не трэба.';
+      'Адкрывае ChatGPT з гатовым пытаннем. Ён знойдзе размову праз 小蜗, таму расшыфроўку ўстаўляць не трэба.';
 
   @override
   String get askYourQuestion => 'Ваша пытанне';
@@ -13808,10 +13805,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get summaryNotSummarizedYet => 'Яшчэ не падсумавана';
 
   @override
-  String get summaryEmptyStateBody => 'Omi можа ператварыць гэту размову ў агляд, ключавыя моманты і задачы.';
+  String get summaryEmptyStateBody => '小蜗 можа ператварыць гэту размову ў агляд, ключавыя моманты і задачы.';
 
   @override
-  String get summaryWithOmi => 'Падсумаваць з Omi';
+  String get summaryWithOmi => 'Падсумаваць з 小蜗';
 
   @override
   String summaryWithTemplate(String name) {
@@ -13849,7 +13846,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get summaryUseForNewConversations => 'Зрабіць гэта прадвызначаным';
 
   @override
-  String get summaryTemplatesLoadFailed => 'Не ўдалося загрузіць вашы шаблоны. Omi усё яшчэ працуе.';
+  String get summaryTemplatesLoadFailed => 'Не ўдалося загрузіць вашы шаблоны. 小蜗 усё яшчэ працуе.';
 
   @override
   String get summaryNoTemplatesYet => 'Вы яшчэ не дадалі ніводнага шаблону. Праглядзіце некалькі або стварыце свой.';
@@ -13868,13 +13865,13 @@ class AppLocalizationsBe extends AppLocalizations {
   String get summaryTemplateFailedBody => 'Шаблон не вярнуў падсумавання для гэтай размовы.';
 
   @override
-  String get summaryWithOmiInstead => 'Падсумаваць з Omi замест гэтага';
+  String get summaryWithOmiInstead => 'Падсумаваць з 小蜗 замест гэтага';
 
   @override
   String get summaryBusyTitle => 'Усё яшчэ апрацоўваецца';
 
   @override
-  String get summaryBusyBody => 'Omi ужо працуе над гэтай размовай. Падсумаванне з\'явіцца тут, калі будзе гатова.';
+  String get summaryBusyBody => '小蜗 ужо працуе над гэтай размовай. Падсумаванне з\'явіцца тут, калі будзе гатова.';
 
   @override
   String get summaryTranscriptionPendingTitle => 'Яшчэ не транскрыбавана';
@@ -13916,7 +13913,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onDeviceAtCapTitle => 'Вы дасягнулі ліміту гэтага месяца';
 
   @override
-  String get onDeviceAtCapBody => 'Omi працягвае запіс. Выберыце, як будзе транскрыбавацца рэшта месяца.';
+  String get onDeviceAtCapBody => '小蜗 працягвае запіс. Выберыце, як будзе транскрыбавацца рэшта месяца.';
 
   @override
   String onDeviceLiveHoursReturn(String date) {
@@ -13946,7 +13943,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get onDeviceSetupBody =>
-      'Omi аднойчы спампоўвае маўленчую мадэль. Пасля гэтага вашы запісы ператвараюцца ў тэкст прама тут і не ўлічваюцца ў выкарыстанне.';
+      '小蜗 аднойчы спампоўвае маўленчую мадэль. Пасля гэтага вашы запісы ператвараюцца ў тэкст прама тут і не ўлічваюцца ў выкарыстанне.';
 
   @override
   String get onDeviceSpeechModel => 'Маўленчая мадэль';
@@ -14004,7 +14001,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onDeviceScheduleTitle => 'Калі транскрыбаваць';
 
   @override
-  String get onDeviceScheduleHeadline => 'Калі Omi транскрыбаваць?';
+  String get onDeviceScheduleHeadline => 'Калі 小蜗 транскрыбаваць?';
 
   @override
   String get onDeviceScheduleBody => 'Вы можаце змяніць гэта ў любы час.';
@@ -14034,7 +14031,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onDeviceScheduleLive => 'Падчас размовы';
 
   @override
-  String get onDeviceScheduleLiveBody => 'Рэгулярна расшыфроўвае, пакуль Omi адкрыта.';
+  String get onDeviceScheduleLiveBody => 'Рэгулярна расшыфроўвае, пакуль 小蜗 адкрыта.';
 
   @override
   String onDeviceBatteryPerHour(int percent) {
@@ -14051,7 +14048,7 @@ class AppLocalizationsBe extends AppLocalizations {
       'Яны будуць гатовыя, калі вы падключыце тэлефон да зарадкі. Запіс працягваецца як звычайна.';
 
   @override
-  String get onDeviceQueueHoursBody => 'Omi даганяе кожныя некалькі гадзін. Запіс працягваецца як звычайна.';
+  String get onDeviceQueueHoursBody => '小蜗 даганяе кожныя некалькі гадзін. Запіс працягваецца як звычайна.';
 
   @override
   String get onDeviceQueueLowBatteryBody =>
@@ -14092,7 +14089,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get onDeviceWhyLiveHoursUsed =>
-      'Вы дасягнулі ліміту гэтага месяца, таму Omi транскрыбаваў гэта на вашым тэлефоне.';
+      'Вы дасягнулі ліміту гэтага месяца, таму 小蜗 транскрыбаваў гэта на вашым тэлефоне.';
 
   @override
   String get onDeviceWhySavingLiveHours => 'Вы абралі транскрыбаваць на гэтым тэлефоне, каб зэканоміць выкарыстанне.';
@@ -14108,11 +14105,11 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get onDeviceWhyCloudIphone =>
-      'Гэты iPhone не можа сам ствараць зводкі (для гэтага патрэбны iPhone 15 Pro або навейшы). Стэнаграма створана на вашым тэлефоне, і ў Omi для зводкі адпраўлены толькі яе тэкст. Гэта не ўлічваецца ў ваша выкарыстанне.';
+      'Гэты iPhone не можа сам ствараць зводкі (для гэтага патрэбны iPhone 15 Pro або навейшы). Стэнаграма створана на вашым тэлефоне, і ў 小蜗 для зводкі адпраўлены толькі яе тэкст. Гэта не ўлічваецца ў ваша выкарыстанне.';
 
   @override
   String get onDeviceWhyCloudPhone =>
-      'Гэты тэлефон не можа сам ствараць зводкі. Стэнаграма створана на вашым тэлефоне, і ў Omi для зводкі адпраўлены толькі яе тэкст. Гэта не ўлічваецца ў ваша выкарыстанне.';
+      'Гэты тэлефон не можа сам ствараць зводкі. Стэнаграма створана на вашым тэлефоне, і ў 小蜗 для зводкі адпраўлены толькі яе тэкст. Гэта не ўлічваецца ў ваша выкарыстанне.';
 
   @override
   String get onDeviceRedoWithCloud => 'Перарабіць у Omi Cloud';
@@ -14171,7 +14168,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get onDeviceFinishSetupBody =>
-      'Вы дасягнулі ліміту гэтага месяца. Omi працягвае запісваць і захоўваць аўдыя на вашым тэлефоне. Спампуйце маўленчую мадэль, і яна наздожа.';
+      'Вы дасягнулі ліміту гэтага месяца. 小蜗 працягвае запісваць і захоўваць аўдыя на вашым тэлефоне. Спампуйце маўленчую мадэль, і яна наздожа.';
 
   @override
   String onDeviceDownloadSize(String size) {
@@ -14227,7 +14224,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get heldAudioLiveTitle => 'Воблачная расшыфроўка прыпынена';
 
   @override
-  String get heldAudioLiveBody => 'Вы дасягнулі ліміту гэтага месяца. Omi працягвае запіс.';
+  String get heldAudioLiveBody => 'Вы дасягнулі ліміту гэтага месяца. 小蜗 працягвае запіс.';
 
   @override
   String heldAudioRecordedSinceLimit(int minutes) {
@@ -14318,7 +14315,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get activityAttentionLinkStalledSubtitle => 'Omi працягвае запіс';
+  String get activityAttentionLinkStalledSubtitle => '小蜗 працягвае запіс';
 
   @override
   String get episodeNow => 'Зараз';
@@ -14382,7 +14379,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get episodeWrapUpNow => 'Завяршыць зараз';
 
   @override
-  String get episodeWrapsUpHint => 'Omi завершыць гэта, калі вы пяройдзеце да іншага';
+  String get episodeWrapsUpHint => '小蜗 завершыць гэта, калі вы пяройдзеце да іншага';
 
   @override
   String episodeTaskCaptured(String text) {
@@ -14401,7 +14398,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String episodeAddingFromOmi(String duration) {
-    return 'дадаецца $duration з вашага Omi';
+    return 'дадаецца $duration з вашага 小蜗';
   }
 
   @override
@@ -14438,7 +14435,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingPressButtonTitle => 'Націсніце кнопку на Omi';
+  String get deviceOnboardingPressButtonTitle => 'Націсніце кнопку на 小蜗';
 
   @override
   String get deviceOnboardingPressButtonSubtitle => 'Адзін кароткі націск. Потым спытайце што заўгодна.';
@@ -14447,7 +14444,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get deviceOnboardingAskNowTitle => 'Задайце пытанне';
 
   @override
-  String get deviceOnboardingAskNowSubtitle => 'Скажыце ўслых. Omi слухае.';
+  String get deviceOnboardingAskNowSubtitle => 'Скажыце ўслых. 小蜗 слухае.';
 
   @override
   String get deviceOnboardingPressAgainHint => 'Гатова? Націсніце кнопку яшчэ раз, каб адправіць.';
@@ -14476,13 +14473,13 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get pairingPowerOnTitle => 'Уключыце Omi';
+  String get pairingPowerOnTitle => 'Уключыце 小蜗';
 
   @override
   String get pairingPowerOnSubtitle => 'Націсніце кнопку адзін раз і трымайце побач з тэлефонам.';
 
   @override
-  String get walkthroughBackgroundRecordingNote => 'Гатова. Omi будзе запісваць вашы размовы ў фоне.';
+  String get walkthroughBackgroundRecordingNote => 'Гатова. 小蜗 будзе запісваць вашы размовы ў фоне.';
 
   @override
   String get noThanks => 'Не, дзякуй';
@@ -14608,7 +14605,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get deleteConfirmGraceSubtitle => 'Перш чым сысці, даведайцеся, што будзе з вашымі данымі.';
 
   @override
-  String get deletePauseConfirmation => 'Omi прыпынены. Аднавіць запіс можна ў любы час.';
+  String get deletePauseConfirmation => '小蜗 прыпынены. Аднавіць запіс можна ў любы час.';
 
   @override
   String deleteProcessingKept(int count, int days) {
@@ -14691,18 +14688,18 @@ class AppLocalizationsBe extends AppLocalizations {
   String get syncHealthAlerts => 'Апавяшчэнні пра стан сінхранізацыі';
 
   @override
-  String get syncHealthAlertsDescription => 'Апавяшчаць, калі запісы Omi не сінхранізуюцца больш за суткі';
+  String get syncHealthAlertsDescription => 'Апавяшчаць, калі запісы 小蜗 не сінхранізуюцца больш за суткі';
 
   @override
-  String get syncStallAlertTitle => 'Omi не сінхранізуецца';
+  String get syncStallAlertTitle => '小蜗 не сінхранізуецца';
 
   @override
   String syncStallAlertBody(int hours) {
-    return 'Запісы з вашага Omi не сінхранізаваліся больш за $hours гадзін. Адкрыйце Omi, каб праверыць падключэнне прылады.';
+    return 'Запісы з вашага 小蜗 не сінхранізаваліся больш за $hours гадзін. Адкрыйце 小蜗, каб праверыць падключэнне прылады.';
   }
 
   @override
-  String get activityAttentionSyncStalledTitle => 'Omi не сінхранізуецца';
+  String get activityAttentionSyncStalledTitle => '小蜗 не сінхранізуецца';
 
   @override
   String activityAttentionSyncStalledSubtitle(int hours) {
@@ -14764,7 +14761,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String chatAppsWaitingMessageIn(String app) {
-    return 'Адпраў паведамленне ў праграме $app. Гэты экран абновіцца, як толькі Omi яго атрымае.';
+    return 'Адпраў паведамленне ў праграме $app. Гэты экран абновіцца, як толькі 小蜗 яго атрымае.';
   }
 
   @override
@@ -14858,7 +14855,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get dreamReportFeedback => 'Адпраўлена камандзе Omi';
+  String get dreamReportFeedback => 'Адпраўлена камандзе 小蜗';
 
   @override
   String dreamReportPasses(int count, int limit) {
@@ -14900,7 +14897,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get syncStepLabelDownload => 'Omi → тэлефон';
+  String get syncStepLabelDownload => '小蜗 → тэлефон';
 
   @override
   String get syncStepLabelUpload => 'Загрузка';
@@ -14997,7 +14994,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'У Omi мы адданы абаронцы вашай прыватнасці. Гэта старонка дазваляе вам кантраляваць, як вашы дадзеныя захоўваюцца і выкарыстоўваюцца.';
+      'У 小蜗 мы адданы абаронцы вашай прыватнасці. Гэта старонка дазваляе вам кантраляваць, як вашы дадзеныя захоўваюцца і выкарыстоўваюцца.';
 
   @override
   String get dataProtectionDesc =>
@@ -15067,7 +15064,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get welcomeToOmiDescription =>
-      'Вітаем у Omi! Ваш AI асістэнт готаў дапамагаць вам з разнамовамі, задачамі і многім іншым.';
+      'Вітаем у 小蜗! Ваш AI асістэнт готаў дапамагаць вам з разнамовамі, задачамі і многім іншым.';
 
   @override
   String get conversationsProcessedAutomatically => 'Разнамовы апрацоўваюцца аўтаматычна';
@@ -15094,10 +15091,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get setAllMemoriesToPublic => 'Установіць усе памяткі на публічны доступ';
 
   @override
-  String get selectPreferredLanguageForBestExperience => 'Выберыце вашу аддаленую мову для лепшага вопыту Omi';
+  String get selectPreferredLanguageForBestExperience => 'Выберыце вашу аддаленую мову для лепшага вопыту 小蜗';
 
   @override
-  String get enableFeaturesForBestExperience => 'Ўключыце функцыі для лепшага вопыту Omi на вашым прыладзе.';
+  String get enableFeaturesForBestExperience => 'Ўключыце функцыі для лепшага вопыту 小蜗 на вашым прыладзе.';
 
   @override
   String get deliveryTimeDescription => 'Когда атрымаць вашу щодзённую зводку';
@@ -15120,30 +15117,30 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get e2eeDescription =>
-      'Шыфраванне ад канца да канца - гэта золаты стандарт для прыватнасці. Калі ўключана, вашы даныя шыфруюцца на вашым прыладзе да адпраўкі на нашы серверы. Гэта азначае, што ніхто, нават Omi, не можа атрымаць доступ да вашага змесціва.';
+      'Шыфраванне ад канца да канца - гэта золаты стандарт для прыватнасці. Калі ўключана, вашы даныя шыфруюцца на вашым прыладзе да адпраўкі на нашы серверы. Гэта азначае, што ніхто, нават 小蜗, не можа атрымаць доступ да вашага змесціва.';
 
   @override
   String get secureEncryptionDescription =>
-      'Вашы даныя шыфруюцца з ключом, адзінкавым для вас на нашых серверах, размешчаны на Google Cloud. Гэта азначае, што ваше сыра змесціва недаступна ніхто, уключаючы персонал Omi або Google, непасрэдна з базы даных.';
+      'Вашы даныя шыфруюцца з ключом, адзінкавым для вас на нашых серверах, размешчаны на Google Cloud. Гэта азначае, што ваше сыра змесціва недаступна ніхто, уключаючы персонал 小蜗 або Google, непасрэдна з базы даных.';
 
   @override
   String get e2eeCardDescription =>
       'Ўключыце для максімальнай бяспекі, дзе толькі вы можаце мець доступ да вашых даных. Клацніце для больш дэталяў.';
 
   @override
-  String get yourOmiUnleashed => 'Ваш Omi, далі. Прайсцяце неабмежавана для бясконцых магчымасцей.';
+  String get yourOmiUnleashed => 'Ваш 小蜗, далі. Прайсцяце неабмежавана для бясконцых магчымасцей.';
 
   @override
   String get privacyIntroText =>
-      'У Omi мы вельмі цэнім вашу прыватнасць. Мы хочам быць прозрыстымі адносна дадзеных, якія мы збіраем, і як мы іх выкарыстоўваем для палепшэння нашага прадукту для вас. Вось што вам трэба ведаць:';
+      'У 小蜗 мы вельмі цэнім вашу прыватнасць. Мы хочам быць прозрыстымі адносна дадзеных, якія мы збіраем, і як мы іх выкарыстоўваем для палепшэння нашага прадукту для вас. Вось што вам трэба ведаць:';
 
   @override
   String get commitmentText =>
-      'Мы зацвёрджаны выкарыстоўваць дадзеныя, якія мы збіраем, толькі для палепшэння Omi. Ваша прыватнасць і даверыгу нам вельмі важныя.';
+      'Мы зацвёрджаны выкарыстоўваць дадзеныя, якія мы збіраем, толькі для палепшэння 小蜗. Ваша прыватнасць і даверыгу нам вельмі важныя.';
 
   @override
   String get thankYouText =>
-      'Дзякуем, што вы каристальнік Omi. Калі ў вас ёсць якія-либо пытанні або ўзнікаюць праблемы, не вагайцеся звяртацца да нас team@basedhardware.com.';
+      'Дзякуем, што вы каристальнік 小蜗. Калі ў вас ёсць якія-либо пытанні або ўзнікаюць праблемы, не вагайцеся звяртацца да нас team@basedhardware.com.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15151,7 +15148,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get howPeopleWorks =>
-      'Як толькі чалавек створаны, вы можаце перайсці да транскрыпцыі разговора і прызначыць яму іх адпаведныя сегменты, гэта дозваліт Omi распазнаваць іх мову!';
+      'Як толькі чалавек створаны, вы можаце перайсці да транскрыпцыі разговора і прызначыць яму іх адпаведныя сегменты, гэта дозваліт 小蜗 распазнаваць іх мову!';
 
   @override
   String get buildAndShareYourCustomApp => 'Постаў і дзелісь сваім адмысловым прыкладаннем';
@@ -15170,10 +15167,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get omisStorageDesc =>
-      'Калі вашы Omi не злучаны з вашым тэлефонам, ён захоўвае аўдыё адзінаў у абрана пам\'яці прыстасавання. Вы ніколі не страчаеце запіс.';
+      'Калі вашы 小蜗 не злучаны з вашым тэлефонам, ён захоўвае аўдыё адзінаў у абрана пам\'яці прыстасавання. Вы ніколі не страчаеце запіс.';
 
   @override
-  String get permissionsSetupDescription => 'Уключыце некалькі дазволаў, каб Omi мог адкрыць свайна магію.';
+  String get permissionsSetupDescription => 'Уключыце некалькі дазволаў, каб 小蜗 мог адкрыць свайна магію.';
 
   @override
   String get architectSubtitle => 'AI для прафесіяналаў — тысячы чатаў + агентная аўтаматызацыя';
@@ -15187,7 +15184,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get newestFirst => 'Спачатку новыя';
 
   @override
-  String get backgroundModeNote => 'Пакуль працуе толькі з прыладамі Omi і пастаянна ўдасканальваецца.';
+  String get backgroundModeNote => 'Пакуль працуе толькі з прыладамі 小蜗 і пастаянна ўдасканальваецца.';
 
   @override
   String conversationsNotCapturedCount(int count) {
@@ -15203,14 +15200,14 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get captureRecoveryBanner => 'Omi не перадае гук — націсніце, каб падключыцца зноў';
+  String get captureRecoveryBanner => '小蜗 не перадае гук — націсніце, каб падключыцца зноў';
 
   @override
   String get capturePendantDisconnectedDetail =>
-      'Кулон страціў сувязь з гэтым тэлефонам. Omi перападключыцца сам, калі кулон уключаны і побач. Усё, што запісана да гэтага, захавана.';
+      'Кулон страціў сувязь з гэтым тэлефонам. 小蜗 перападключыцца сам, калі кулон уключаны і побач. Усё, што запісана да гэтага, захавана.';
 
   @override
-  String get capturePendantDisconnectedShort => 'Omi перападключыцца сам';
+  String get capturePendantDisconnectedShort => '小蜗 перападключыцца сам';
 
   @override
   String pinPersonSubtitle(String name) {
@@ -15218,7 +15215,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get pinPersonHonestLine => 'Omi пытаецца, перш чым супаставіць падобныя галасы.';
+  String get pinPersonHonestLine => '小蜗 пытаецца, перш чым супаставіць падобныя галасы.';
 
   @override
   String speakerTagPromptHintConfirm(String name) {
@@ -15276,7 +15273,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get referralCampaignTerms =>
-      'Сябры атрымліваюць зніжку 10% на прылады Omi. Пакупкі першых 2 розных сяброў адкрываюць 2 месяцы Pro, пакупкі наступных 3 розных сяброў — яшчэ 3. Да 5 сяброў і 5 месяцаў.';
+      'Сябры атрымліваюць зніжку 10% на прылады 小蜗. Пакупкі першых 2 розных сяброў адкрываюць 2 месяцы Pro, пакупкі наступных 3 розных сяброў — яшчэ 3. Да 5 сяброў і 5 месяцаў.';
 
   @override
   String referralMilestone(int months, int count, int target) {
@@ -15295,10 +15292,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get referralRewardPending => 'Узнагарода захоўваецца да заканчэння платнай падпіскі.';
 
   @override
-  String get referralCampaignTitle => 'Запрашайце ў Omi. Атрымлівайце Pro бясплатна.';
+  String get referralCampaignTitle => 'Запрашайце ў 小蜗. Атрымлівайце Pro бясплатна.';
 
   @override
-  String get referralCampaignSubtitle => 'Ім зніжка 10% на Omi. Вам да 5 месяцаў Pro.';
+  String get referralCampaignSubtitle => 'Ім зніжка 10% на 小蜗. Вам да 5 месяцаў Pro.';
 
   @override
   String get referralShareInvite => 'Падзяліцца запрашэннем';
@@ -15310,7 +15307,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get referralRewardFirstTitle => '2 месяцы Pro';
 
   @override
-  String get referralRewardFirstDetail => 'Калі 2 сябры купяць Omi';
+  String get referralRewardFirstDetail => 'Калі 2 сябры купяць 小蜗';
 
   @override
   String get referralRewardSecondTitle => 'Яшчэ 3 месяцы';
@@ -15392,7 +15389,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get syncTooOldExplanation =>
-      'This recording is older than Omi\'s sync window, so Omi can\'t transcribe it. Download the audio to keep it, then delete it here.';
+      'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
@@ -15421,7 +15418,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get freeCapBody => 'Omi працягвае запіс. Выберыце, як працягнуць транскрыпцыю.';
+  String get freeCapBody => '小蜗 працягвае запіс. Выберыце, як працягнуць транскрыпцыю.';
 
   @override
   String get omiProPlanName => 'Omi Pro';
@@ -15451,7 +15448,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get transcribeWith => 'Транскрыбаваць праз';
 
   @override
-  String get omiCloud => 'Воблака Omi';
+  String get omiCloud => 'Воблака 小蜗';
 
   @override
   String get thisPhone => 'Гэты тэлефон';
@@ -15576,10 +15573,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get couldNotRefreshConversations => 'Не ўдалося абнавіць.';
 
   @override
-  String get connectDeviceForOfflineSync => 'Падключыце свой Omi для сінхранення.';
+  String get connectDeviceForOfflineSync => 'Падключыце свой 小蜗 для сінхранення.';
 
   @override
-  String get useDifferentAccountMessage => 'Вы выйдзеце з акаўнта, а налады Omi на гэтым тэлефоне будуць скінуты.';
+  String get useDifferentAccountMessage => 'Вы выйдзеце з акаўнта, а налады 小蜗 на гэтым тэлефоне будуць скінуты.';
 
   @override
   String get rayBanMetaNotFoundAfterSetup => 'Акуляры не знойдзены. Ці яны ўключаны?';
@@ -15605,7 +15602,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get couldNotLoadNotificationSettings => 'Не ўдалося загрузіць вашы налады.';
 
   @override
-  String get waitForOmiToFinish => 'Пачакайце, пакуль Omi скончыць.';
+  String get waitForOmiToFinish => 'Пачакайце, пакуль 小蜗 скончыць.';
 
   @override
   String get voiceNoteTooShort => 'Занадта каротка. Зацісніце для запісу.';
@@ -15669,13 +15666,13 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get firmwareUpdateAppRequired =>
-      'Для гэтага абнаўлення прашыўкі патрэбна навейшая версія праграмы Omi. Абнавіце праграму ў краме праграм, затым праверце яшчэ раз.';
+      'Для гэтага абнаўлення прашыўкі патрэбна навейшая версія праграмы 小蜗. Абнавіце праграму ў краме праграм, затым праверце яшчэ раз.';
 
   @override
   String get quietPayerTitle => 'Няма запісаў 5 дзён';
 
   @override
-  String get quietPayerMessage => 'Праверце свой Omi.';
+  String get quietPayerMessage => 'Праверце свой 小蜗.';
 
   @override
   String get quietPayerCheck => 'Праверыць';
@@ -15690,7 +15687,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get playPurchasePending => 'Аплата ў чаканні. Omi Pro пачнецца, калі Google Play яе пацвердзіць.';
 
   @override
-  String get playPurchaseOtherAccount => 'Гэтая пакупка ў Google Play належыць іншаму акаўнту Omi.';
+  String get playPurchaseOtherAccount => 'Гэтая пакупка ў Google Play належыць іншаму акаўнту 小蜗.';
 
   @override
   String get playPurchaseNotConfirmed => 'Не ўдалося пацвердзіць пакупку. Мы паспрабуем зноў аўтаматычна.';
@@ -15767,7 +15764,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get deleteFromServerMessage =>
-      'Гэты запіс загружаны, але яшчэ не расшыфраваны. Выдаленне таксама назаўсёды сатрэ копію на серверах Omi, таму ён ніколі не будзе расшыфраваны. Гэта нельга адмяніць.';
+      'Гэты запіс загружаны, але яшчэ не расшыфраваны. Выдаленне таксама назаўсёды сатрэ копію на серверах 小蜗, таму ён ніколі не будзе расшыфраваны. Гэта нельга адмяніць.';
 
   @override
   String get deletedRecordingAlreadyTranscribed => 'Ужо расшыфравана. Выдаліце размову, каб прыбраць запіс.';
@@ -15781,7 +15778,7 @@ class AppLocalizationsBe extends AppLocalizations {
       'Выдаленне тут прыбірае копію з тэлефона. Размовы для ўжо транскрыбаваных запісаў застаюцца.';
 
   @override
-  String get batteryRestartToRefresh => 'Перазагрузіце Omi, каб абнавіць паказанне';
+  String get batteryRestartToRefresh => 'Перазагрузіце 小蜗, каб абнавіць паказанне';
 
   @override
   String onTheWayAllowanceHeldTitle(String date) {
@@ -15876,7 +15873,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String storageClearOmiUnreachable(String duration) {
-    return '$duration ўсё яшчэ на вашым Omi. Падключыце яго і паспрабуйце яшчэ раз.';
+    return '$duration ўсё яшчэ на вашым 小蜗. Падключыце яго і паспрабуйце яшчэ раз.';
   }
 
   @override
@@ -15892,7 +15889,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get consentPromiseEncrypted => 'Шыфруюцца пры перадачы і захоўванні.';
 
   @override
-  String get consentPromiseOpenSource => 'Omi мае адкрыты зыходны код, таму кожны можа праверыць, як ён працуе.';
+  String get consentPromiseOpenSource => '小蜗 мае адкрыты зыходны код, таму кожны можа праверыць, як ён працуе.';
 
   @override
   String get consentPromiseDeleteAnytime => 'Выдаляйце любую размову або ўсе свае даныя ў любы час.';
@@ -15908,7 +15905,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get permissionPrimingNotificationsBody =>
-      'Omi дасылае зводкі размоў, напаміны пра задачы і адказы з вашых праграм. Гэта можна змяніць у наладах у любы час.';
+      '小蜗 дасылае зводкі размоў, напаміны пра задачы і адказы з вашых праграм. Гэта можна змяніць у наладах у любы час.';
 
   @override
   String get permissionPrimingNotificationsCta => 'Дазволіць апавяшчэнні';
@@ -15921,7 +15918,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get permissionPrimingLocationBody =>
-      'Omi адзначае, дзе адбылася кожная размова, каб потым вы маглі знайсці яе па месцы. Гэта можна змяніць у наладах у любы час.';
+      '小蜗 адзначае, дзе адбылася кожная размова, каб потым вы маглі знайсці яе па месцы. Гэта можна змяніць у наладах у любы час.';
 
   @override
   String get permissionPrimingLocationCta => 'Дазволіць доступ да месцазнаходжання';
@@ -15930,16 +15927,16 @@ class AppLocalizationsBe extends AppLocalizations {
   String get permissionPrimingLocationSample => 'Кава з Sam · Цэнтр горада';
 
   @override
-  String get permissionPrimingBackgroundTitle => 'Пакіньце Omi працаваць у фонавым рэжыме';
+  String get permissionPrimingBackgroundTitle => 'Пакіньце 小蜗 працаваць у фонавым рэжыме';
 
   @override
   String get pairingHavingTrouble => 'Праблемы?';
 
   @override
-  String get pairingHoldCloseTitle => 'Трымайце Omi побач з тэлефонам';
+  String get pairingHoldCloseTitle => 'Трымайце 小蜗 побач з тэлефонам';
 
   @override
-  String get pairingLookingForOmi => 'Пошук Omi…';
+  String get pairingLookingForOmi => 'Пошук 小蜗…';
 
   @override
   String get pairingConnecting => 'Падключэнне…';
@@ -15951,31 +15948,31 @@ class AppLocalizationsBe extends AppLocalizations {
   String get pairingPickerClosed => 'Акно спалучэння закрыта.';
 
   @override
-  String get pairingReadyTitle => 'Ваш Omi гатовы';
+  String get pairingReadyTitle => 'Ваш 小蜗 гатовы';
 
   @override
-  String get firstMemoryListeningDevice => 'Слухае праз ваш Omi';
+  String get firstMemoryListeningDevice => 'Слухае праз ваш 小蜗';
 
   @override
   String get firstMemoryListeningPhone => 'Слухае праз ваш тэлефон';
 
   @override
-  String get firstMemoryMicrophoneNeeded => 'Omi патрэбны мікрафон, каб вас чуць.';
+  String get firstMemoryMicrophoneNeeded => '小蜗 патрэбны мікрафон, каб вас чуць.';
 
   @override
   String get firstMemoryAllowMicrophone => 'Дазволіць доступ да мікрафона';
 
   @override
-  String get firstMemoryCouldNotStart => 'Omi не змог пачаць слухаць. Пакуль гэта можна прапусціць.';
+  String get firstMemoryCouldNotStart => '小蜗 не змог пачаць слухаць. Пакуль гэта можна прапусціць.';
 
   @override
-  String get firstMemoryFreeTalkTitle => 'Раскажыце Omi пра свой тыдзень';
+  String get firstMemoryFreeTalkTitle => 'Раскажыце 小蜗 пра свой тыдзень';
 
   @override
-  String get firstMemoryFreeTalkDevice => 'Проста гаварыце. Ваш Omi ужо слухае, кнопкі не патрэбныя.';
+  String get firstMemoryFreeTalkDevice => 'Проста гаварыце. Ваш 小蜗 ужо слухае, кнопкі не патрэбныя.';
 
   @override
-  String get firstMemoryFreeTalkPhone => 'Проста гаварыце. Пакуль Omi слухае праз ваш тэлефон.';
+  String get firstMemoryFreeTalkPhone => 'Проста гаварыце. Пакуль 小蜗 слухае праз ваш тэлефон.';
 
   @override
   String get firstMemoryFreeTalkHints =>
@@ -16013,7 +16010,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get voiceProfileRecordingInProgress =>
-      'Omi зараз запісвае размову. Спачатку завяршыце яе, а потым вярніцеся, каб навучыць Omi вашаму голасу.';
+      '小蜗 зараз запісвае размову. Спачатку завяршыце яе, а потым вярніцеся, каб навучыць 小蜗 вашаму голасу.';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -16044,7 +16041,7 @@ class AppLocalizationsBe extends AppLocalizations {
   }
 
   @override
-  String get deviceCatchUpFromOmi => 'з вашага Omi';
+  String get deviceCatchUpFromOmi => 'з вашага 小蜗';
 
   @override
   String get deviceNotUploading => 'Не загружаецца';
@@ -16059,7 +16056,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get onTheWayMovingFromOmi =>
-      'Пераносім аўдыя з вашага Omi на гэты тэлефон. Размовы з\'явяцца па меры пераносу.';
+      'Пераносім аўдыя з вашага 小蜗 на гэты тэлефон. Размовы з\'явяцца па меры пераносу.';
 
   @override
   String get uploadsNotGoingThrough => 'Не ўдаецца загрузіць';
@@ -16069,8 +16066,8 @@ class AppLocalizationsBe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Запісы ў бяспецы на гэтым тэлефоне. Колькасць: $count. Omi працягвае спробы аўтаматычна.',
-      one: '1 запіс захоўваецца на гэтым тэлефоне. Omi працягвае спробы аўтаматычна.',
+      other: 'Запісы ў бяспецы на гэтым тэлефоне. Колькасць: $count. 小蜗 працягвае спробы аўтаматычна.',
+      one: '1 запіс захоўваецца на гэтым тэлефоне. 小蜗 працягвае спробы аўтаматычна.',
     );
     return '$_temp0';
   }
@@ -16094,7 +16091,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get syncCardNoNewRecordings => 'Няма новых запісаў для сінхранізацыі';
 
   @override
-  String get deviceAlsoCatchingUp => 'таксама пераносіцца з вашага Omi';
+  String get deviceAlsoCatchingUp => 'таксама пераносіцца з вашага 小蜗';
 
   @override
   String localAudioKeepDays(int days) {
@@ -16112,7 +16109,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get localAudioKeepRecentConfirmMessage =>
-      'Аўдыя, старэйшае за 7 дзён, будзе выдалена з гэтага тэлефона. Вашы размовы застануцца, як і ўсе копіі ў воблаку, якія захоўвае Omi.';
+      'Аўдыя, старэйшае за 7 дзён, будзе выдалена з гэтага тэлефона. Вашы размовы застануцца, як і ўсе копіі ў воблаку, якія захоўвае 小蜗.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Выдаліць старэйшае аўдыя';
@@ -16169,7 +16166,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get homeRecordingCouldNotSend => 'Не ўдалося адправіць запіс';
 
   @override
-  String get cancelCheckMyOmi => 'Праверыць мой Omi';
+  String get cancelCheckMyOmi => 'Праверыць мой 小蜗';
 
   @override
   String get firstMemoryKeepTalking => 'Працягвайце гаварыць…';
@@ -16194,7 +16191,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Мікрафон укл./выкл.';
 
   @override
-  String get pairingWakeStepPress => 'Націсніце кнопку, пакуль Omi не завібруе.';
+  String get pairingWakeStepPress => 'Націсніце кнопку, пакуль 小蜗 не завібруе.';
 
   @override
   String get pairingWakeStepLight =>
@@ -16237,7 +16234,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get pairingHelpPowerTitle => 'Як уключыць і выключыць';
 
   @override
-  String get pairingHelpTurnOn => 'Каб уключыць: націсніце кнопку, пакуль Omi не завібруе.';
+  String get pairingHelpTurnOn => 'Каб уключыць: націсніце кнопку, пакуль 小蜗 не завібруе.';
 
   @override
   String get pairingHelpTurnOff => 'Каб выключыць: утрымлівайце кнопку 3 секунды.';
@@ -16249,10 +16246,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get pairingHelpStillTitle => 'Усё яшчэ не падключаецца?';
 
   @override
-  String get pairingHelpKeepClose => 'Трымайце Omi зусім побач з тэлефонам і ўключыце Bluetooth.';
+  String get pairingHelpKeepClose => 'Трымайце 小蜗 зусім побач з тэлефонам і ўключыце Bluetooth.';
 
   @override
-  String get pairingHelpRestart => 'Выключыце і зноў уключыце Omi, а затым паспрабуйце яшчэ раз.';
+  String get pairingHelpRestart => 'Выключыце і зноў уключыце 小蜗, а затым паспрабуйце яшчэ раз.';
 
   @override
   String get pairingHelpOtherDevices => 'Карыстаецеся іншай прыладай? Паглядзіце ўсе прылады з падтрымкай';
@@ -16265,10 +16262,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get connectClaudeSubtitle =>
-      'Гэта зойме каля хвіліны. Дадайце Omi ў Claude адзін раз, і ён будзе працаваць на тэлефоне і камп’ютары.';
+      'Гэта зойме каля хвіліны. Дадайце 小蜗 ў Claude адзін раз, і ён будзе працаваць на тэлефоне і камп’ютары.';
 
   @override
-  String get connectClaudeStepCopy => 'Скапіруем спасылку на сервер Omi';
+  String get connectClaudeStepCopy => 'Скапіруем спасылку на сервер 小蜗';
 
   @override
   String get connectClaudeStepCopyBody => 'Спасылка будзе ў буферы абмену, калі адкрыецца Claude.';
@@ -16278,10 +16275,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get connectClaudeStepAddBody =>
-      'Claude адкрые форму «Дадаць карыстальніцкі канектар». Назавіце яго Omi і ўстаўце спасылку.';
+      'Claude адкрые форму «Дадаць карыстальніцкі канектар». Назавіце яго 小蜗 і ўстаўце спасылку.';
 
   @override
-  String get connectClaudeStepApprove => 'Націсніце «Дадаць», потым «Падключыць» і ўвайдзіце ў Omi';
+  String get connectClaudeStepApprove => 'Націсніце «Дадаць», потым «Падключыць» і ўвайдзіце ў 小蜗';
 
   @override
   String get connectClaudeStepApproveBody =>
@@ -16297,10 +16294,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get disconnectClaudeQuestion => 'Адключыць Claude?';
 
   @override
-  String get disconnectClaudeMessage => 'Claude больш не зможа чытаць вашы ўспаміны, размовы і задачы ў Omi.';
+  String get disconnectClaudeMessage => 'Claude больш не зможа чытаць вашы ўспаміны, размовы і задачы ў 小蜗.';
 
   @override
-  String get connectAiPromptTitle => 'Падключыце Omi да ШІ, якім вы ўжо карыстаецеся';
+  String get connectAiPromptTitle => 'Падключыце 小蜗 да ШІ, якім вы ўжо карыстаецеся';
 
   @override
   String get connectAiPromptSubtitle =>
@@ -16336,7 +16333,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get recapNotifyBody =>
-      'Omi падсумоўвае ваш дзень: галоўныя моманты, рашэнні і задачы. Уключыце апавяшчэнні, каб атрымліваць кожную зводку адразу, як толькі яна будзе гатовая.';
+      '小蜗 падсумоўвае ваш дзень: галоўныя моманты, рашэнні і задачы. Уключыце апавяшчэнні, каб атрымліваць кожную зводку адразу, як толькі яна будзе гатовая.';
 
   @override
   String get recapNotifyAllow => 'Уключыць апавяшчэнні';
@@ -16353,7 +16350,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get storageDeleteFromPhone => 'Выдаліць з гэтага тэлефона';
 
   @override
-  String get storageDeleteFromOmi => 'Выдаліць з вашага Omi';
+  String get storageDeleteFromOmi => 'Выдаліць з вашага 小蜗';
 
   @override
   String storageDeletePhoneTitle(String duration) {
@@ -16362,7 +16359,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String storageDeleteOmiTitle(String duration) {
-    return 'Выдаліць $duration з вашага Omi?';
+    return 'Выдаліць $duration з вашага 小蜗?';
   }
 
   @override
@@ -16390,11 +16387,11 @@ class AppLocalizationsBe extends AppLocalizations {
   String get pairingDeviceOptions => 'Параметры прылады';
 
   @override
-  String get pairingRemoveDevice => 'Выдаліць з Omi';
+  String get pairingRemoveDevice => 'Выдаліць з 小蜗';
 
   @override
   String get pairingRemoveDeviceFailed =>
-      'Не ўдалося выдаліць гэту прыладу. Паспрабуйце яшчэ раз або выдаліце яе ў Параметрах > Omi > Аксесуары.';
+      'Не ўдалося выдаліць гэту прыладу. Паспрабуйце яшчэ раз або выдаліце яе ў Параметрах > 小蜗 > Аксесуары.';
 
   @override
   String get pairingPairNewDevice => 'Спалучыць новую прыладу';
@@ -16404,7 +16401,7 @@ class AppLocalizationsBe extends AppLocalizations {
       'Не бачыце ў спісе? Уключыце яе, паднясіце бліжэй да тэлефона, а потым спалучыце як новую прыладу.';
 
   @override
-  String get voiceSetupTitle => 'Навучыце Omi распазнаваць галасы';
+  String get voiceSetupTitle => 'Навучыце 小蜗 распазнаваць галасы';
 
   @override
   String voiceSetupProgress(int done, int total) {
@@ -16416,45 +16413,45 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String voiceSetupReadyCount(int count, int total) {
-    return 'Галасы, якія распазнае Omi: $count/$total';
+    return 'Галасы, якія распазнае 小蜗: $count/$total';
   }
 
   @override
   String get voiceSetupOwnVoice => 'Ваш голас';
 
   @override
-  String get voiceSetupOwnVoiceDone => 'Omi ведае ваш голас';
+  String get voiceSetupOwnVoiceDone => '小蜗 ведае ваш голас';
 
   @override
-  String get voiceSetupOwnVoiceTodo => 'Каб Omi не блытаў вас з кімсьці іншым';
+  String get voiceSetupOwnVoiceTodo => 'Каб 小蜗 не блытаў вас з кімсьці іншым';
 
   @override
   String get voiceSetupCloudAudio => 'Аўдыя ў воблаку';
 
   @override
-  String get voiceSetupCloudAudioDone => 'Запісы захоўваюцца, каб Omi мог вучыцца на іх';
+  String get voiceSetupCloudAudioDone => 'Запісы захоўваюцца, каб 小蜗 мог вучыцца на іх';
 
   @override
-  String get voiceSetupCloudAudioTodo => 'Omi вывучае кожны голас па захаваных запісах';
+  String get voiceSetupCloudAudioTodo => '小蜗 вывучае кожны голас па захаваных запісах';
 
   @override
   String get voiceSetupRemember => 'Запамінаць названыя вамі галасы';
 
   @override
-  String get voiceSetupRememberDone => 'Omi захоўвае кароткі ўзор голасу кожнага названага вамі чалавека';
+  String get voiceSetupRememberDone => '小蜗 захоўвае кароткі ўзор голасу кожнага названага вамі чалавека';
 
   @override
-  String get voiceSetupRememberTodo => 'Omi захоўвае кароткі ўзор голасу, калі вы называеце чалавека';
+  String get voiceSetupRememberTodo => '小蜗 захоўвае кароткі ўзор голасу, калі вы называеце чалавека';
 
   @override
   String get voiceSetupTurnOn => 'Уключыць';
 
   @override
-  String get voiceSetupTeach => 'Навучыць Omi';
+  String get voiceSetupTeach => 'Навучыць 小蜗';
 
   @override
   String voiceBlockerRememberDetail(String name) {
-    return 'Уключыце, каб Omi распазнаў $name наступным разам.';
+    return 'Уключыце, каб 小蜗 распазнаў $name наступным разам.';
   }
 
   @override
@@ -16462,7 +16459,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String voiceBlockerCloudDetail(String name) {
-    return 'Omi вывучае галасы па захаваных запісах. Уключыце аўдыя ў воблаку, каб Omi распазнаў $name.';
+    return '小蜗 вывучае галасы па захаваных запісах. Уключыце аўдыя ў воблаку, каб 小蜗 распазнаў $name.';
   }
 
   @override
@@ -16473,12 +16470,12 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String personVoiceRecognized(String name) {
-    return 'Omi распазнае голас $name';
+    return '小蜗 распазнае голас $name';
   }
 
   @override
   String personVoiceLearning(String name) {
-    return 'Omi вывучае голас $name…';
+    return '小蜗 вывучае голас $name…';
   }
 
   @override
@@ -16486,22 +16483,22 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String personVoiceNoSampleDetail(String name) {
-    return 'Пазначце $name у размове, і Omi захавае кароткі ўзор голасу.';
+    return 'Пазначце $name у размове, і 小蜗 захавае кароткі ўзор голасу.';
   }
 
   @override
   String personVoiceNeedsSeconds(int seconds, String name) {
-    return 'Яшчэ каля $seconds s выразнай гаворкі ад $name — і Omi вывучыць голас.';
+    return 'Яшчэ каля $seconds s выразнай гаворкі ад $name — і 小蜗 вывучыць голас.';
   }
 
   @override
   String confidenceNextVoiceSetup(String name) {
-    return 'Omi таксама патрэбны ўзор голасу $name. Спачатку скончыце наладжванне голасу ў раздзеле «Людзі».';
+    return '小蜗 таксама патрэбны ўзор голасу $name. Спачатку скончыце наладжванне голасу ў раздзеле «Людзі».';
   }
 
   @override
   String confidenceNextVoiceLabel(String name) {
-    return 'Omi таксама патрэбны ўзор голасу $name. Пазначце гэтага чалавека ў размове.';
+    return '小蜗 таксама патрэбны ўзор голасу $name. Пазначце гэтага чалавека ў размове.';
   }
 
   @override
@@ -16511,7 +16508,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get voiceProfileEndToTeach =>
-      'Omi зараз запісвае размову. Завяршыце яе: Omi захавае запіс як звычайна, а потым пачне слухаць ваш голас.';
+      '小蜗 зараз запісвае размову. Завяршыце яе: 小蜗 захавае запіс як звычайна, а потым пачне слухаць ваш голас.';
 
   @override
   String get voiceProfileEndAndTeach => 'Завяршыць размову і навучыць';
@@ -16520,17 +16517,17 @@ class AppLocalizationsBe extends AppLocalizations {
   String get voiceProfileCouldNotEnd => 'Не ўдалося завяршыць размову. Паспрабуйце яшчэ раз.';
 
   @override
-  String get voiceSetupReadyEmpty => 'Назавіце кагосьці ў размове, і Omi вывучыць голас';
+  String get voiceSetupReadyEmpty => 'Назавіце кагосьці ў размове, і 小蜗 вывучыць голас';
 
   @override
   String get storageOnThisPhone => 'На гэтым тэлефоне';
 
   @override
-  String get storageOnYourOmi => 'На вашым Omi';
+  String get storageOnYourOmi => 'На вашым 小蜗';
 
   @override
   String storageOnPhoneAndOmi(String phone, String device) {
-    return 'На гэтым тэлефоне $phone · На вашым Omi $device';
+    return 'На гэтым тэлефоне $phone · На вашым 小蜗 $device';
   }
 
   @override
@@ -16674,7 +16671,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get firmwareBatteryNeedsCharger =>
-      'Пакладзіце Omi на зарадную прыладу для абнаўлення. Паказанне батарэі можа быць неактуальным.';
+      'Пакладзіце 小蜗 на зарадную прыладу для абнаўлення. Паказанне батарэі можа быць неактуальным.';
 
   @override
   String get providerCards => 'Provider cards';
@@ -16862,10 +16859,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get microphoneAccessDescription =>
-      'Omi патрабуе доступ да мікрофона для запісу вашых размаў і прадастаўлення транскрыпцый.';
+      '小蜗 патрабуе доступ да мікрофона для запісу вашых размаў і прадастаўлення транскрыпцый.';
 
   @override
-  String get deviceOnboardingTranscriptionTitle => 'Скажыце нешта свайму Omi';
+  String get deviceOnboardingTranscriptionTitle => 'Скажыце нешта свайму 小蜗';
 
   @override
   String get deviceOnboardingTranscriptionSubtitle =>
@@ -16911,9 +16908,9 @@ class AppLocalizationsBe extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       part,
       {
-        'title': 'Let Omi get to know you',
+        'title': 'Let 小蜗 get to know you',
         'intro':
-            'Finish four short sentences out loud. This helps Omi recognize your voice and remember what matters to you. Share only what you want.',
+            'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
         'hint': 'Say the whole sentence and finish it in your own words.',
         'name': 'My name is ___, and I spend most of my time ___.',
         'work': 'Right now, I am working on ___.',
@@ -16941,7 +16938,7 @@ class AppLocalizationsBe extends AppLocalizations {
         'uploadError': 'Your voice profile could not be saved. Retry with the same recording, or set it up later.',
         'memoryError': 'Some answers could not be saved. Saved items are safe; retry to save the rest.',
         'transcriptionError': 'We could not transcribe that answer. Try again, keep speaking, or skip this question.',
-        'noMemories': 'You can tell Omi more about yourself whenever you like.',
+        'noMemories': 'You can tell 小蜗 more about yourself whenever you like.',
         'voiceOnlyHint': 'You can skip any personal prompt and talk about something else.',
         'goalPrompt': 'Right now my number one goal is to ___.',
         'savedGoal': 'Your goal is saved',

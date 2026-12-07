@@ -12,7 +12,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sessionExpiredSignInAgain => 'Istunto on vanhentunut — kirjaudu uudelleen.';
 
   @override
-  String get appTitle => 'Omi';
+  String get appTitle => '小蜗';
 
   @override
   String get conversationTab => 'Keskustelu';
@@ -131,7 +131,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get editPerson => 'Muokkaa henkilöä';
 
   @override
-  String get createPersonHint => 'Luo uusi henkilö ja opeta Omi tunnistamaan hänen puheensa!';
+  String get createPersonHint => 'Luo uusi henkilö ja opeta 小蜗 tunnistamaan hänen puheensa!';
 
   @override
   String get speechProfile => 'Ääniprofiili';
@@ -169,7 +169,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get couldNotAccessFile => 'Valittua tiedostoa ei voitu käyttää';
 
   @override
-  String get askOmi => 'Kysy Omilta';
+  String get askOmi => 'Kysy 小蜗lta';
 
   @override
   String get done => 'Valmis';
@@ -299,7 +299,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noMessagesYet => 'Ei vielä viestejä!\nMikset aloittaisi keskustelua?';
 
   @override
-  String get deletingMessages => 'Poistetaan viestejäsi Omin muistista…';
+  String get deletingMessages => 'Poistetaan viestejäsi 小蜗n muistista…';
 
   @override
   String get messageCopied => '✨ Viesti kopioitu leikepöydälle';
@@ -329,7 +329,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get maxFilesLimit => 'Voit ladata vain 4 tiedostoa kerrallaan';
 
   @override
-  String get chatWithOmi => 'Keskustele Omin kanssa';
+  String get chatWithOmi => 'Keskustele 小蜗n kanssa';
 
   @override
   String get apps => 'Sovellukset';
@@ -356,7 +356,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get unableToFetchApps => 'Sovellusten haku epäonnistui :(\n\nTarkista internet-yhteytesi ja yritä uudelleen.';
 
   @override
-  String get aboutOmi => 'Tietoja Omista';
+  String get aboutOmi => 'Tietoja 小蜗sta';
 
   @override
   String get privacyPolicy => 'Tietosuojakäytäntö';
@@ -459,7 +459,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get autoSyncDescription => 'Synkronoi offline-tallenteet automaattisesti, kun laitteesi yhdistetään';
 
   @override
-  String get omiButtonActions => 'Omi-painikkeen toiminnot';
+  String get omiButtonActions => '小蜗-painikkeen toiminnot';
 
   @override
   String get deviceSettings => 'Laitteen asetukset';
@@ -477,7 +477,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get developerSettings => 'Kehittäjäasetukset';
 
   @override
-  String get getOmiForMac => 'Hanki Omi Macille';
+  String get getOmiForMac => 'Hanki 小蜗 Macille';
 
   @override
   String get referralProgram => 'Suositteluohjelma';
@@ -559,7 +559,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get unpairAndForget => 'Pura laitepari ja unohda laite';
 
   @override
-  String get deviceDisconnectedMessage => 'Omin yhteys on katkaistu 😔';
+  String get deviceDisconnectedMessage => '小蜗n yhteys on katkaistu 😔';
 
   @override
   String get deviceUnpairedMessage =>
@@ -576,7 +576,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deviceNotConnected => 'Laitetta ei ole yhdistetty';
 
   @override
-  String get connectDeviceMessage => 'Yhdistä Omi-laite käyttääksesi\nlaiteasetuksia ja mukautusta';
+  String get connectDeviceMessage => 'Yhdistä 小蜗-laite käyttääksesi\nlaiteasetuksia ja mukautusta';
 
   @override
   String get deviceInfoSection => 'Laitteen tiedot';
@@ -592,7 +592,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get v2UndetectedMessage =>
-      'Offline-synkronointi tarvitsee yhdistetyn Omi-laitteen, jossa on SD-korttitallennustila. Nykyinen laitteesi ei tue sitä.';
+      'Offline-synkronointi tarvitsee yhdistetyn 小蜗-laitteen, jossa on SD-korttitallennustila. Nykyinen laitteesi ei tue sitä.';
 
   @override
   String get endConversation => 'Lopeta keskustelu';
@@ -676,7 +676,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get conversationTimeout => 'Keskustelun aikakatkaisu';
 
   @override
-  String get conversationTimeoutConfig => 'Kuinka kauan Omi odottaa hiljaisuudessa ennen keskustelun päättämistä';
+  String get conversationTimeoutConfig => 'Kuinka kauan 小蜗 odottaa hiljaisuudessa ennen keskustelun päättämistä';
 
   @override
   String get importData => 'Tuo tietoja';
@@ -700,7 +700,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get docs => 'Dokumentaatio';
 
   @override
-  String get yourOmiInsights => 'Omi-näkemyksesi';
+  String get yourOmiInsights => '小蜗-näkemyksesi';
 
   @override
   String get today => 'Tänään';
@@ -718,13 +718,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noActivityYet => 'Ei vielä toimintaa';
 
   @override
-  String get startConversationToSeeInsights => 'Aloita keskustelu Omin kanssa\nnähdäksesi käyttötietosi täällä.';
+  String get startConversationToSeeInsights => 'Aloita keskustelu 小蜗n kanssa\nnähdäksesi käyttötietosi täällä.';
 
   @override
   String get listening => 'Kuunteleminen';
 
   @override
-  String get listeningSubtitle => 'Kokonaisaika, jonka Omi on aktiivisesti kuunnellut.';
+  String get listeningSubtitle => 'Kokonaisaika, jonka 小蜗 on aktiivisesti kuunnellut.';
 
   @override
   String get understanding => 'Ymmärtäminen';
@@ -769,19 +769,19 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get shareStatsMessage => 'Jaan Omi-tilastoni! (omi.me - aina päällä oleva tekoälyavustajasi)';
+  String get shareStatsMessage => 'Jaan 小蜗-tilastoni! (omi.me - aina päällä oleva tekoälyavustajasi)';
 
   @override
-  String get sharePeriodToday => 'Tänään Omi on:';
+  String get sharePeriodToday => 'Tänään 小蜗 on:';
 
   @override
-  String get sharePeriodMonth => 'Tässä kuussa Omi on:';
+  String get sharePeriodMonth => 'Tässä kuussa 小蜗 on:';
 
   @override
-  String get sharePeriodYear => 'Tänä vuonna Omi on:';
+  String get sharePeriodYear => 'Tänä vuonna 小蜗 on:';
 
   @override
-  String get sharePeriodAllTime => 'Tähän mennessä Omi on:';
+  String get sharePeriodAllTime => 'Tähän mennessä 小蜗 on:';
 
   @override
   String shareStatsListened(String minutes) {
@@ -813,7 +813,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noLogFilesFound => 'Lokitiedostoja ei löytynyt.';
 
   @override
-  String get omiDebugLog => 'Omin vianjäljitysloki';
+  String get omiDebugLog => '小蜗n vianjäljitysloki';
 
   @override
   String get logShared => 'Loki jaettu';
@@ -837,7 +837,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get exportDataDesc => 'Vie keskustelut JSON-tiedostoon';
 
   @override
-  String get exportedConversations => 'Viedyt keskustelut Omista';
+  String get exportedConversations => 'Viedyt keskustelut 小蜗sta';
 
   @override
   String get exportShared => 'Vienti jaettu';
@@ -1004,7 +1004,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get addWordsDesc => 'Nimiä, termejä tai harvinaisia sanoja';
 
   @override
-  String get vocabularyHint => 'Omi, Callie, OpenAI';
+  String get vocabularyHint => '小蜗, Callie, OpenAI';
 
   @override
   String get connect => 'Yhdistä';
@@ -1048,7 +1048,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String authAccessMessage(String appName) {
-    return 'Sinun on valtuutettava Omi käyttämään $appName-tietojasi. Tämä avaa selaimesi todennusta varten.';
+    return 'Sinun on valtuutettava 小蜗 käyttämään $appName-tietojasi. Tämä avaa selaimesi todennusta varten.';
   }
 
   @override
@@ -1140,7 +1140,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get editName => 'Muokkaa nimeä';
 
   @override
-  String get howShouldOmiCallYou => 'Miten Omin pitäisi kutsua sinua?';
+  String get howShouldOmiCallYou => 'Miten 小蜗n pitäisi kutsua sinua?';
 
   @override
   String get enterYourName => 'Syötä nimesi';
@@ -1271,7 +1271,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tellUsPrimaryLanguage => 'Kerro meille ensisijainen kielesi';
 
   @override
-  String get languageForTranscription => 'Omi käyttää tätä kieltä litterointiin, yhteenvetoihin ja muistoihin.';
+  String get languageForTranscription => '小蜗 käyttää tätä kieltä litterointiin, yhteenvetoihin ja muistoihin.';
 
   @override
   String get singleLanguageModeInfo =>
@@ -1417,7 +1417,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String authorizeOmiForTasks(String appName) {
-    return 'Sinun on valtuutettava Omi luomaan tehtäviä $appName-tilillesi. Tämä avaa selaimesi todennusta varten.';
+    return 'Sinun on valtuutettava 小蜗 luomaan tehtäviä $appName-tilillesi. Tämä avaa selaimesi todennusta varten.';
   }
 
   @override
@@ -1452,13 +1452,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get bringYourOwn => 'Tuo omasi';
 
   @override
-  String get payYourSttProvider => 'Omi on ilmainen. Maksat transkriptiopalvelun tarjoajalle suoraan.';
+  String get payYourSttProvider => '小蜗 on ilmainen. Maksat transkriptiopalvelun tarjoajalle suoraan.';
 
   @override
   String get freeMinutesMonth => '300 ilmaisminuuttia kuukaudessa mukana. Rajoittamaton ';
 
   @override
-  String get omiUnlimited => 'Omi Unlimited';
+  String get omiUnlimited => '小蜗 Unlimited';
 
   @override
   String get hostRequired => 'Isäntä vaaditaan';
@@ -1578,11 +1578,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String deviceUsesCodec(String device, String reason) {
-    return '$device nauhoittaa muodossa, jota tämä palveluntarjoaja ei pysty lukemaan ($reason), joten sen sijaan käytetään Omin litterointia.';
+    return '$device nauhoittaa muodossa, jota tämä palveluntarjoaja ei pysty lukemaan ($reason), joten sen sijaan käytetään 小蜗n litterointia.';
   }
 
   @override
-  String get omiTranscription => 'Omi-litterointi';
+  String get omiTranscription => '小蜗-litterointi';
 
   @override
   String get instantSpeakerLabels => 'Välittömät puhujatunnisteet';
@@ -1627,7 +1627,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get processing => 'Käsitellään';
 
   @override
-  String get features => 'Ominaisuudet';
+  String get features => '小蜗naisuudet';
 
   @override
   String get creatingYourApp => 'Luodaan sovellustasi…';
@@ -1722,7 +1722,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get bluetoothNeeded =>
-      'Omi tarvitsee Bluetoothin yhdistääkseen puettavaan laitteeseesi. Ota Bluetooth käyttöön ja yritä uudelleen.';
+      '小蜗 tarvitsee Bluetoothin yhdistääkseen puettavaan laitteeseesi. Ota Bluetooth käyttöön ja yritä uudelleen.';
 
   @override
   String get contactSupport => 'Ota yhteyttä tukeen?';
@@ -1737,21 +1737,20 @@ class AppLocalizationsFi extends AppLocalizations {
   String get backgroundActivity => 'Taustatoiminta';
 
   @override
-  String get backgroundActivityDesc =>
-      'Jotta Omi jatkaa tallennusta, kun näyttö on pois päältä tai vaihdat sovellusta.';
+  String get backgroundActivityDesc => 'Jotta 小蜗 jatkaa tallennusta, kun näyttö on pois päältä tai vaihdat sovellusta.';
 
   @override
   String get locationAccess => 'Sijaintipääsy';
 
   @override
-  String get locationAccessDesc => 'Jotta Omi voi merkitä, missä keskustelusi käytiin.';
+  String get locationAccessDesc => 'Jotta 小蜗 voi merkitä, missä keskustelusi käytiin.';
 
   @override
   String get notifications => 'Ilmoitukset';
 
   @override
   String get notificationsDesc =>
-      'Jotta Omi voi lähettää sinulle keskustelujen yhteenvedot, tehtävämuistutukset ja vastaukset sovelluksistasi.';
+      'Jotta 小蜗 voi lähettää sinulle keskustelujen yhteenvedot, tehtävämuistutukset ja vastaukset sovelluksistasi.';
 
   @override
   String get locationServiceDisabled => 'Sijaintipalvelu poistettu käytöstä';
@@ -1768,13 +1767,13 @@ class AppLocalizationsFi extends AppLocalizations {
       'Siirry laitteen asetuksiin ja aseta sijaintioikeus asentoon \"Salli aina\"';
 
   @override
-  String get lovingOmi => 'Pidätkö Omista?';
+  String get lovingOmi => 'Pidätkö 小蜗sta?';
 
   @override
   String get maybeLater => 'Ehkä myöhemmin';
 
   @override
-  String get speechProfileIntro => 'Omin täytyy oppia tavoitteesi ja äänesi. Voit muokata sitä myöhemmin.';
+  String get speechProfileIntro => '小蜗n täytyy oppia tavoitteesi ja äänesi. Voit muokata sitä myöhemmin.';
 
   @override
   String get getStarted => 'Aloita';
@@ -1827,7 +1826,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tryAgain => 'Yritä uudelleen';
 
   @override
-  String get connectOmiOmiGlass => 'Yhdistä Omi / OmiGlass';
+  String get connectOmiOmiGlass => 'Yhdistä 小蜗 / OmiGlass';
 
   @override
   String get continueWithoutDevice => 'Jatka ilman laitetta';
@@ -1861,10 +1860,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get termsOfUse => 'Käyttöehdot';
 
   @override
-  String get omiYourAiCompanion => 'Omi – tekoälykumppanisi';
+  String get omiYourAiCompanion => '小蜗 – tekoälykumppanisi';
 
   @override
-  String get captureEveryMoment => 'Omi nauhoittaa keskustelusi ja kirjoittaa\nsinulle yhteenvedon ja tehtävät.';
+  String get captureEveryMoment => '小蜗 nauhoittaa keskustelusi ja kirjoittaa\nsinulle yhteenvedon ja tehtävät.';
 
   @override
   String get appleWatchSetup => 'Apple Watch -asennus';
@@ -1877,7 +1876,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get permissionGrantedNow =>
-      'Käyttöoikeus myönnetty! Nyt:\n\nAvaa Omi-sovellus kellossasi ja napauta \"Jatka\" alla';
+      'Käyttöoikeus myönnetty! Nyt:\n\nAvaa 小蜗-sovellus kellossasi ja napauta \"Jatka\" alla';
 
   @override
   String get needMicrophonePermission =>
@@ -1891,7 +1890,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get troubleshootingSteps =>
-      'Vianmääritys:\n\n1. Varmista, että Omi on asennettu kelloosi\n2. Avaa Omi-sovellus kellossasi\n3. Etsi käyttöoikeuspyyntö\n4. Napauta \"Salli\" kehotettaessa\n5. Kello-sovellus sulkeutuu - avaa se uudelleen\n6. Palaa ja napauta \"Jatka\" iPhonessasi';
+      'Vianmääritys:\n\n1. Varmista, että 小蜗 on asennettu kelloosi\n2. Avaa 小蜗-sovellus kellossasi\n3. Etsi käyttöoikeuspyyntö\n4. Napauta \"Salli\" kehotettaessa\n5. Kello-sovellus sulkeutuu - avaa se uudelleen\n6. Palaa ja napauta \"Jatka\" iPhonessasi';
 
   @override
   String get recordingStartedSuccessfully => 'Nauhoitus aloitettu onnistuneesti!';
@@ -1914,7 +1913,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get selectPrimaryLanguage => 'Valitse ensisijainen kielesi';
 
   @override
-  String get languageBenefits => 'Omi käyttää tätä kieltä litterointiin, yhteenvetoihin ja muistoihin.';
+  String get languageBenefits => '小蜗 käyttää tätä kieltä litterointiin, yhteenvetoihin ja muistoihin.';
 
   @override
   String get whatsYourPrimaryLanguage => 'Mikä on ensisijainen kielesi?';
@@ -2056,7 +2055,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get addFirstMemory => 'Lisää ensimmäinen muistosi';
 
   @override
-  String get clearMemoryTitle => 'Tyhjennä Omin muisti';
+  String get clearMemoryTitle => 'Tyhjennä 小蜗n muisti';
 
   @override
   String get clearMemoryMessage => 'Kaikki muistosi poistetaan. Tätä ei voi perua.';
@@ -2065,7 +2064,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get clearMemoryButton => 'Tyhjennä muisti';
 
   @override
-  String get memoryClearedSuccess => 'Omin muisti sinusta on tyhjennetty';
+  String get memoryClearedSuccess => '小蜗n muisti sinusta on tyhjennetty';
 
   @override
   String get noMemoriesToDelete => 'Ei poistettavia muistoja';
@@ -2222,7 +2221,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get translationNoticeMessage =>
-      'Omi kääntää keskustelut ensisijaiselle kielellesi. Päivitä se milloin tahansa kohdassa Asetukset → Profiilit.';
+      '小蜗 kääntää keskustelut ensisijaiselle kielellesi. Päivitä se milloin tahansa kohdassa Asetukset → Profiilit.';
 
   @override
   String get pleaseCheckInternetConnection => 'Tarkista internet-yhteytesi ja yritä uudelleen';
@@ -2405,7 +2404,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get privacyPolicyTitle => 'Tietosuojakäytäntö';
 
   @override
-  String get omiSttProvider => 'Omi';
+  String get omiSttProvider => '小蜗';
 
   @override
   String labelCopied(String label) {
@@ -2419,7 +2418,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get createKeyToGetStarted => 'Luo avain aloittaaksesi';
 
   @override
-  String get setWhenConversationsAutoEnd => 'Kuinka kauan Omi odottaa hiljaisuudessa ennen keskustelun päättämistä';
+  String get setWhenConversationsAutoEnd => 'Kuinka kauan 小蜗 odottaa hiljaisuudessa ennen keskustelun päättämistä';
 
   @override
   String get importDataFromOtherSources => 'Tuo tietoja muista lähteistä';
@@ -2532,7 +2531,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get checksForAudioFiles => 'Tarkistaa äänitiedostot SD-kortilla';
 
   @override
-  String get omiSyncsAudioFiles => 'Omi synkronoi sitten äänitiedostot palvelimen kanssa';
+  String get omiSyncsAudioFiles => '小蜗 synkronoi sitten äänitiedostot palvelimen kanssa';
 
   @override
   String get serverProcessesAudio => 'Palvelin käsittelee äänitiedostot ja luo muistoja';
@@ -2541,7 +2540,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get youreAllSet => 'Olet valmis!';
 
   @override
-  String get startUsingOmi => 'Aloita Omin käyttö';
+  String get startUsingOmi => 'Aloita 小蜗n käyttö';
 
   @override
   String get back => 'Takaisin';
@@ -2623,7 +2622,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get showAll => 'Näytä kaikki →';
 
   @override
-  String get noTasksForToday => 'Ei tehtäviä tänään.\nKysy Omilta lisää tehtäviä tai luo ne manuaalisesti.';
+  String get noTasksForToday => 'Ei tehtäviä tänään.\nKysy 小蜗lta lisää tehtäviä tai luo ne manuaalisesti.';
 
   @override
   String get dailyScore => 'PÄIVITTÄINEN PISTEMÄÄRÄ';
@@ -2768,7 +2767,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get createNewApp => 'Luo uusi sovellus';
 
   @override
-  String get buildSubmitCustomOmiApp => 'Rakenna ja lähetä mukautettu Omi-sovelluksesi';
+  String get buildSubmitCustomOmiApp => 'Rakenna ja lähetä mukautettu 小蜗-sovelluksesi';
 
   @override
   String get submittingYourApp => 'Lähetetään sovellustasi…';
@@ -2815,7 +2814,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get submitAppTermsAgreement =>
-      'Lähettämällä tämän sovelluksen hyväksyn Omi AI:n käyttöehdot ja tietosuojakäytännön';
+      'Lähettämällä tämän sovelluksen hyväksyn 小蜗 AI:n käyttöehdot ja tietosuojakäytännön';
 
   @override
   String get submitApp => 'Lähetä sovellus';
@@ -2861,7 +2860,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'Tämä sovellus käyttää tietojasi. Omi AI ei ole vastuussa siitä, miten tietojasi käytetään, muokataan tai poistetaan tällä sovelluksella';
+      'Tämä sovellus käyttää tietojasi. 小蜗 AI ei ole vastuussa siitä, miten tietojasi käytetään, muokataan tai poistetaan tällä sovelluksella';
 
   @override
   String get installApp => 'Asenna sovellus';
@@ -2993,7 +2992,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get filterRating => 'Arvostelu';
 
   @override
-  String get filterCapabilities => 'Ominaisuudet';
+  String get filterCapabilities => '小蜗naisuudet';
 
   @override
   String get noNotificationScopesAvailable => 'Ilmoitusalueita ei ole saatavilla';
@@ -3203,7 +3202,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get upgradeToPro => 'Päivitä Omi Pro-versioon';
 
   @override
-  String get getOmiDevice => 'Hanki Omi-laite';
+  String get getOmiDevice => 'Hanki 小蜗-laite';
 
   @override
   String get loadingMemories => 'Ladataan muistoja…';
@@ -3257,7 +3256,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get makeAllMemoriesPublic => 'Tee kaikki muistot julkisiksi';
 
   @override
-  String get permanentlyRemoveAllMemories => 'Poista pysyvästi kaikki muistot Omista';
+  String get permanentlyRemoveAllMemories => 'Poista pysyvästi kaikki muistot 小蜗sta';
 
   @override
   String get allMemoriesAreNowPrivate => 'Kaikki muistot ovat nyt yksityisiä';
@@ -3266,7 +3265,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get allMemoriesAreNowPublic => 'Kaikki muistot ovat nyt julkisia';
 
   @override
-  String get clearOmisMemory => 'Tyhjennä Omin muisti';
+  String get clearOmisMemory => 'Tyhjennä 小蜗n muisti';
 
   @override
   String clearMemoryConfirmation(int count) {
@@ -3274,10 +3273,10 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get omisMemoryCleared => 'Omin muisti sinusta on tyhjennetty';
+  String get omisMemoryCleared => '小蜗n muisti sinusta on tyhjennetty';
 
   @override
-  String get welcomeToOmi => 'Tervetuloa Omi';
+  String get welcomeToOmi => 'Tervetuloa 小蜗';
 
   @override
   String get continueWithApple => 'Jatka Applella';
@@ -3339,7 +3338,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get tellUsHowYouWouldLikeToBeAddressed =>
-      'Kerro meille, miten haluaisit, että sinut puhutellaan. Tämä auttaa personoimaan Omi-kokemuksesi.';
+      'Kerro meille, miten haluaisit, että sinut puhutellaan. Tämä auttaa personoimaan 小蜗-kokemuksesi.';
 
   @override
   String charactersCount(int count) {
@@ -3360,7 +3359,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get screenRecordingDescription =>
-      'Omi tarvitsee näytön tallennusluvan tallentaakseen järjestelmän ääntä selainpohjaisista kokouksistasi.';
+      '小蜗 tarvitsee näytön tallennusluvan tallentaakseen järjestelmän ääntä selainpohjaisista kokouksistasi.';
 
   @override
   String get accessibility => 'Esteettömyys';
@@ -3370,7 +3369,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get accessibilityDescription =>
-      'Omi tarvitsee esteettömyysluvan tunnistaakseen, milloin liityt Zoom-, Meet- tai Teams-kokouksiin selaimessasi.';
+      '小蜗 tarvitsee esteettömyysluvan tunnistaakseen, milloin liityt Zoom-, Meet- tai Teams-kokouksiin selaimessasi.';
 
   @override
   String get pleaseWait => 'Odota…';
@@ -3403,10 +3402,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get voiceAndPeople => 'Ääni ja Ihmiset';
 
   @override
-  String get teachOmiYourVoice => 'Opeta Omi äänesi';
+  String get teachOmiYourVoice => 'Opeta 小蜗 äänesi';
 
   @override
-  String get tellOmiWhoSaidIt => 'Kerro Omi:lle, kuka sen sanoi 🗣️';
+  String get tellOmiWhoSaidIt => 'Kerro 小蜗:lle, kuka sen sanoi 🗣️';
 
   @override
   String get payment => 'Maksu';
@@ -3418,7 +3417,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get preferences => 'Asetukset';
 
   @override
-  String get helpImproveOmiBySharing => 'Auta parantamaan Omi:ta jakamalla anonymisoituja analytiikkatietoja';
+  String get helpImproveOmiBySharing => 'Auta parantamaan 小蜗:ta jakamalla anonymisoituja analytiikkatietoja';
 
   @override
   String get deleteAccount => 'Poista Tili';
@@ -3443,7 +3442,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mcpDescription =>
-      'Yhdistääksesi Omin muihin sovelluksiin lukeaksesi, etsiäksesi ja hallitaksesi muistojasi ja keskustelujasi. Luo avain aloittaaksesi.';
+      'Yhdistääksesi 小蜗n muihin sovelluksiin lukeaksesi, etsiäksesi ja hallitaksesi muistojasi ja keskustelujasi. Luo avain aloittaaksesi.';
 
   @override
   String get apiKeys => 'API-avaimet';
@@ -3478,7 +3477,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get triggersWhenDaySummaryGenerated => 'Käynnistyy, kun päivän yhteenveto luodaan.';
 
   @override
-  String get tryLatestExperimentalFeatures => 'Kokeile Omi-tiimin uusimpia kokeellisia ominaisuuksia.';
+  String get tryLatestExperimentalFeatures => 'Kokeile 小蜗-tiimin uusimpia kokeellisia ominaisuuksia.';
 
   @override
   String get transcriptionServiceDiagnosticStatus => 'Litterointipalvelun diagnostiikkatila';
@@ -3550,7 +3549,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get letOmiChooseAutomatically => 'Anna Omin valita paras sovellus automaattisesti';
+  String get letOmiChooseAutomatically => 'Anna 小蜗n valita paras sovellus automaattisesti';
 
   @override
   String get deleteConversationConfirmation => 'Poistetaanko tämä keskustelu? Tätä ei voi perua.';
@@ -3674,7 +3673,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get translatedByOmi => 'kääntänyt Omi';
+  String get translatedByOmi => 'kääntänyt 小蜗';
 
   @override
   String get backToConversations => 'Takaisin keskusteluihin';
@@ -3736,7 +3735,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get customVocabularyHeader => 'MUKAUTETTU SANASTO';
 
   @override
-  String get addWordsDescription => 'Lisää sanoja, jotka Omin tulisi tunnistaa transkription aikana.';
+  String get addWordsDescription => 'Lisää sanoja, jotka 小蜗n tulisi tunnistaa transkription aikana.';
 
   @override
   String get enterWordsHint => 'Syötä sanat (pilkulla eroteltuina)';
@@ -3805,7 +3804,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deleteKnowledgeGraphQuestion => 'Poistetaanko tietograafi?';
 
   @override
-  String get connectOmiWithAI => 'Yhdistä Omi AI-avustajiin';
+  String get connectOmiWithAI => 'Yhdistä 小蜗 AI-avustajiin';
 
   @override
   String get noAPIKeys => 'Ei API-avaimia. Luo yksi aloittaaksesi.';
@@ -3829,7 +3828,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get userInformation => 'Käyttäjätiedot';
 
   @override
-  String get capabilities => 'Ominaisuudet';
+  String get capabilities => '小蜗naisuudet';
 
   @override
   String get previewScreenshots => 'Kuvakaappausten esikatselu';
@@ -3838,7 +3837,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get holdOnPreparingForm => 'Odota hetki, valmistelemme lomaketta sinulle';
 
   @override
-  String get bySubmittingYouAgreeToOmi => 'Lähettämällä hyväksyt Omin ';
+  String get bySubmittingYouAgreeToOmi => 'Lähettämällä hyväksyt 小蜗n ';
 
   @override
   String get termsAndPrivacyPolicy => 'Ehdot ja Tietosuojakäytäntö';
@@ -3996,7 +3995,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get dataAccessNoticeDescription =>
-      'Tämä sovellus käyttää tietojasi. Omi AI ei ole vastuussa siitä, miten tietojasi käytetään, muokataan tai poistetaan tässä sovelluksessa';
+      'Tämä sovellus käyttää tietojasi. 小蜗 AI ei ole vastuussa siitä, miten tietojasi käytetään, muokataan tai poistetaan tässä sovelluksessa';
 
   @override
   String get copyUrl => 'Kopioi URL';
@@ -4081,14 +4080,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get omiApiKeys => 'Omi API-avaimet';
+  String get omiApiKeys => '小蜗 API-avaimet';
 
   @override
   String get apiKeysDescription =>
-      'API-avaimia käytetään todentamiseen, kun sovelluksesi kommunikoi Omi-palvelimen kanssa. Ne mahdollistavat sovelluksesi luoda muistoja ja käyttää muita Omi-palveluita turvallisesti.';
+      'API-avaimia käytetään todentamiseen, kun sovelluksesi kommunikoi 小蜗-palvelimen kanssa. Ne mahdollistavat sovelluksesi luoda muistoja ja käyttää muita 小蜗-palveluita turvallisesti.';
 
   @override
-  String get aboutOmiApiKeys => 'Tietoja Omi API-avaimista';
+  String get aboutOmiApiKeys => 'Tietoja 小蜗 API-avaimista';
 
   @override
   String get yourNewKey => 'Uusi avaimesi:';
@@ -4309,7 +4308,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get omiTraining => 'Omi-koulutus';
+  String get omiTraining => '小蜗-koulutus';
 
   @override
   String get trainingDataProgram => 'Koulutustietojen ohjelma';
@@ -4437,7 +4436,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get unlimitedConversations => 'Rajoittamattomat keskustelut';
 
   @override
-  String get askOmiAnything => 'Kysy Omilta mitä tahansa elämästäsi';
+  String get askOmiAnything => 'Kysy 小蜗lta mitä tahansa elämästäsi';
 
   @override
   String get unlockOmiInfiniteMemory => 'Rajattomasti muistoja';
@@ -4589,7 +4588,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get minutes => 'minuuttia';
 
   @override
-  String get omiHas => 'Omilla on:';
+  String get omiHas => '小蜗lla on:';
 
   @override
   String get premiumMinutesUsed => 'Premium-minuutit käytetty.';
@@ -4717,7 +4716,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Viimeisimmät keskustelut toistuvat heti puhelimestasi. Omi säilyttää viimeisten 7 päivän tallenteet, enintään 2 Gt, ja keskeneräiset lataukset aina. Valitse Aina, jos haluat säilyttää kaiken.';
+      'Viimeisimmät keskustelut toistuvat heti puhelimestasi. 小蜗 säilyttää viimeisten 7 päivän tallenteet, enintään 2 Gt, ja keskeneräiset lataukset aina. Valitse Aina, jos haluat säilyttää kaiken.';
 
   @override
   String get cloudStorageEnabled => 'Pilvitallennustila käytössä';
@@ -4952,7 +4951,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get enableApps => 'Ota sovellukset käyttöön';
 
   @override
-  String get omiAppName => 'Omi';
+  String get omiAppName => '小蜗';
 
   @override
   String get showMore => 'näytä lisää ↓';
@@ -4976,18 +4975,18 @@ class AppLocalizationsFi extends AppLocalizations {
   String get checkingAppleWatch => 'Tarkistetaan Apple Watchia…';
 
   @override
-  String get installOmiOnAppleWatch => 'Asenna Omi\nApple Watchiin';
+  String get installOmiOnAppleWatch => 'Asenna 小蜗\nApple Watchiin';
 
   @override
   String get installOmiOnAppleWatchDescription =>
-      'Käyttääksesi Apple Watchia Omin kanssa, sinun on ensin asennettava Omi-sovellus kelloosi.';
+      'Käyttääksesi Apple Watchia 小蜗n kanssa, sinun on ensin asennettava 小蜗-sovellus kelloosi.';
 
   @override
-  String get openOmiOnAppleWatch => 'Avaa Omi\nApple Watchissa';
+  String get openOmiOnAppleWatch => 'Avaa 小蜗\nApple Watchissa';
 
   @override
   String get openOmiOnAppleWatchDescription =>
-      'Omi-sovellus on asennettu Apple Watchiin. Avaa se ja napauta Aloita aloittaaksesi.';
+      '小蜗-sovellus on asennettu Apple Watchiin. Avaa se ja napauta Aloita aloittaaksesi.';
 
   @override
   String get openWatchApp => 'Avaa Watch-sovellus';
@@ -4997,14 +4996,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get unableToOpenWatchApp =>
-      'Apple Watch -sovellusta ei voi avata. Avaa Watch-sovellus manuaalisesti Apple Watchissa ja asenna Omi \"Saatavilla olevat sovellukset\" -osiosta.';
+      'Apple Watch -sovellusta ei voi avata. Avaa Watch-sovellus manuaalisesti Apple Watchissa ja asenna 小蜗 \"Saatavilla olevat sovellukset\" -osiosta.';
 
   @override
   String get appleWatchConnectedSuccessfully => 'Apple Watch yhdistetty!';
 
   @override
   String get appleWatchNotReachable =>
-      'Apple Watch ei ole vielä tavoitettavissa. Varmista, että Omi-sovellus on auki kellossasi.';
+      'Apple Watch ei ole vielä tavoitettavissa. Varmista, että 小蜗-sovellus on auki kellossasi.';
 
   @override
   String errorCheckingConnection(String error) {
@@ -5088,7 +5087,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get welcomeBackSimple => 'Tervetuloa takaisin';
 
   @override
-  String get addVocabularyDescription => 'Lisää sanoja, jotka Omin tulisi tunnistaa litteroinnin aikana.';
+  String get addVocabularyDescription => 'Lisää sanoja, jotka 小蜗n tulisi tunnistaa litteroinnin aikana.';
 
   @override
   String get enterWordsCommaSeparated => 'Syötä sanat (pilkulla erotettuna)';
@@ -5249,13 +5248,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get wrappedNoDataAvailable => 'Ei tietoja saatavilla';
 
   @override
-  String get wrappedOmiLifeRecap => 'Omi elämän yhteenveto';
+  String get wrappedOmiLifeRecap => '小蜗 elämän yhteenveto';
 
   @override
   String get wrappedSwipeUpToBegin => 'Pyyhkäise ylös aloittaaksesi';
 
   @override
-  String get wrappedShareText => 'Vuoteni 2025, tallentanut Omi ✨ omi.me/wrapped';
+  String get wrappedShareText => 'Vuoteni 2025, tallentanut 小蜗 ✨ omi.me/wrapped';
 
   @override
   String get wrappedFailedToShare => 'Jakaminen epäonnistui. Yritä uudelleen.';
@@ -5276,7 +5275,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get wrappedMy2025 => 'Vuoteni 2025';
 
   @override
-  String get wrappedRememberedByOmi => 'tallentanut Omi';
+  String get wrappedRememberedByOmi => 'tallentanut 小蜗';
 
   @override
   String get wrappedMostFunDay => 'Hauskin';
@@ -5491,7 +5490,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get notificationFrequency => 'Ilmoitusten tiheys';
 
   @override
-  String get controlNotificationFrequency => 'Hallitse kuinka usein Omi lähettää sinulle ennakoivia ilmoituksia.';
+  String get controlNotificationFrequency => 'Hallitse kuinka usein 小蜗 lähettää sinulle ennakoivia ilmoituksia.';
 
   @override
   String get yourScore => 'Pistemääräsi';
@@ -5517,7 +5516,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get notificationFrequencyDescription =>
-      'Hallitse kuinka usein Omi lähettää sinulle proaktiivisia ilmoituksia ja muistutuksia.';
+      'Hallitse kuinka usein 小蜗 lähettää sinulle proaktiivisia ilmoituksia ja muistutuksia.';
 
   @override
   String get sliderOff => 'Pois';
@@ -5710,7 +5709,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noRecordings => 'Ei nauhoituksia';
 
   @override
-  String get audioFromOmiWillAppearHere => 'Omi-laitteesi ääni näkyy täällä';
+  String get audioFromOmiWillAppearHere => '小蜗-laitteesi ääni näkyy täällä';
 
   @override
   String get deleteProcessed => 'Poista käsitellyt';
@@ -5989,7 +5988,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get omiTranscriptionOptimized =>
-      'Omin reaaliaikainen litterointi on tehty reaaliaikaisiin keskusteluihin ja merkitsee, kuka sanoi mitäkin.';
+      '小蜗n reaaliaikainen litterointi on tehty reaaliaikaisiin keskusteluihin ja merkitsee, kuka sanoi mitäkin.';
 
   @override
   String get reset => 'Nollaa';
@@ -6077,13 +6076,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get writeReviewOptional => 'Kirjoita arvostelu (valinnainen)';
 
   @override
-  String get setupQuestionsIntro => 'Auta meitä parantamaan Omia vastaamalla muutamaan kysymykseen. 🫶 💜';
+  String get setupQuestionsIntro => 'Auta meitä parantamaan 小蜗a vastaamalla muutamaan kysymykseen. 🫶 💜';
 
   @override
   String get setupQuestionProfession => '1. Mikä on ammattisi?';
 
   @override
-  String get setupQuestionUsage => '2. Missä aiot käyttää Omi-laitetta?';
+  String get setupQuestionUsage => '2. Missä aiot käyttää 小蜗-laitetta?';
 
   @override
   String get setupQuestionAge => '3. Minkä ikäinen olet?';
@@ -6598,23 +6597,23 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get batteryFullyChargedTitle => 'Omi on ladattu täyteen';
+  String get batteryFullyChargedTitle => '小蜗 on ladattu täyteen';
 
   @override
-  String get batteryFullyChargedBody => 'Omi-laitteesi on ladattu täyteen. Voit irrottaa sen nyt!';
+  String get batteryFullyChargedBody => '小蜗-laitteesi on ladattu täyteen. Voit irrottaa sen nyt!';
 
   @override
-  String get deviceDisconnectedNotificationTitle => 'Omi-laitteesi yhteys katkesi';
+  String get deviceDisconnectedNotificationTitle => '小蜗-laitteesi yhteys katkesi';
 
   @override
-  String get deviceDisconnectedNotificationBody => 'Yhdistä uudelleen jatkaaksesi Omin käyttöä.';
+  String get deviceDisconnectedNotificationBody => 'Yhdistä uudelleen jatkaaksesi 小蜗n käyttöä.';
 
   @override
   String get firmwareUpdateAvailable => 'Laiteohjelmistopäivitys saatavilla';
 
   @override
   String firmwareUpdateAvailableDescription(String version) {
-    return 'Uusi laiteohjelmistopäivitys ($version) on saatavilla Omi-laitteellesi. Haluatko päivittää nyt?';
+    return 'Uusi laiteohjelmistopäivitys ($version) on saatavilla 小蜗-laitteellesi. Haluatko päivittää nyt?';
   }
 
   @override
@@ -6652,7 +6651,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get almostDone => 'Melkein valmis…';
 
   @override
-  String get omiSays => 'Omi says';
+  String get omiSays => '小蜗 says';
 
   @override
   String get analyzingYourData => 'Analysoidaan tietojasi…';
@@ -6891,7 +6890,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get nextButton => 'Seuraava';
 
   @override
-  String get connectOmiDevice => 'Yhdistä Omi-laite';
+  String get connectOmiDevice => 'Yhdistä 小蜗-laite';
 
   @override
   String planSwitchingDescriptionWithTitle(String title) {
@@ -6922,7 +6921,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get transcriptionJsonPlaceholder => 'Liitä JSON-asetukset tähän…';
 
   @override
-  String get transcriptionSourceOmi => 'Omi';
+  String get transcriptionSourceOmi => '小蜗';
 
   @override
   String get pricePlaceholder => '0.00';
@@ -6946,7 +6945,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get actionItemReminderTitle => 'Omi-muistutus';
+  String get actionItemReminderTitle => '小蜗-muistutus';
 
   @override
   String deviceDisconnectedTitle(String deviceName) {
@@ -6974,7 +6973,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingComplete => 'Valmis';
 
   @override
-  String get onboardingWelcomeToOmi => 'Tervetuloa Omiin';
+  String get onboardingWelcomeToOmi => 'Tervetuloa 小蜗in';
 
   @override
   String get onboardingTellUsAboutYourself => 'Kerro meille itsestäsi';
@@ -7083,14 +7082,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get accountAddSignInMethodDetails =>
-      'Lisää tälle Omi-tilille kirjautumistapa. Tilauksesi, tallenteesi ja integraatiosi säilyvät tällä tilillä.';
+      'Lisää tälle 小蜗-tilille kirjautumistapa. Tilauksesi, tallenteesi ja integraatiosi säilyvät tällä tilillä.';
 
   @override
   String get accountSignInConflictTitle => 'Tämä kirjautumistapa on liitetty toiseen tiliin';
 
   @override
   String get accountSignInConflictDetails =>
-      'Olet yhä kirjautuneena tälle tilille. Jokaisella Omi-tilillä on oma tilauksensa, tallenteensa ja integraationsa.';
+      'Olet yhä kirjautuneena tälle tilille. Jokaisella 小蜗-tilillä on oma tilauksensa, tallenteensa ja integraationsa.';
 
   @override
   String get accountSignInMethodAdded => 'Kirjautumistapa lisätty';
@@ -7723,14 +7722,14 @@ class AppLocalizationsFi extends AppLocalizations {
   String get reportAnIssue => 'Ilmoita ongelmasta';
 
   @override
-  String get pairingTitleOmi => 'Käynnistä Omi';
+  String get pairingTitleOmi => 'Käynnistä 小蜗';
 
   @override
   String get pairingDescOmi =>
-      'Pidä painiketta painettuna, kunnes Omi värisee. Punainen valo tarkoittaa, että laite on päällä ja valmis pariliitokseen.';
+      'Pidä painiketta painettuna, kunnes 小蜗 värisee. Punainen valo tarkoittaa, että laite on päällä ja valmis pariliitokseen.';
 
   @override
-  String get pairingTitleOmiDevkit => 'Aseta Omi DevKit pariliitostilaan';
+  String get pairingTitleOmiDevkit => 'Aseta 小蜗 DevKit pariliitostilaan';
 
   @override
   String get pairingDescOmiDevkit =>
@@ -7780,7 +7779,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get pairingDescAppleWatch =>
-      'Asenna ja avaa Omi-sovellus Apple Watchissasi, napauta sitten Yhdistä sovelluksessa.';
+      'Asenna ja avaa 小蜗-sovellus Apple Watchissasi, napauta sitten Yhdistä sovelluksessa.';
 
   @override
   String get pairingTitleNeoOne => 'Aseta Neo One pariliitostilaan';
@@ -7874,7 +7873,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingWhatIKnowAboutYouTitle => 'Tässä on mitä tiedän sinusta';
 
   @override
-  String get onboardingWhatIKnowAboutYouDescription => 'Tämä kartta päivittyy, kun Omi oppii keskusteluistasi.';
+  String get onboardingWhatIKnowAboutYouDescription => 'Tämä kartta päivittyy, kun 小蜗 oppii keskusteluistasi.';
 
   @override
   String get apiEnvironment => 'API-ympäristö';
@@ -7926,7 +7925,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tasksOverdue => 'Myöhässä';
 
   @override
-  String get phoneCallsWithOmi => 'Puhelut Omin kanssa';
+  String get phoneCallsWithOmi => 'Puhelut 小蜗n kanssa';
 
   @override
   String get phoneCallsSubtitle => 'Soita reaaliaikaisella litteroinnilla';
@@ -8128,11 +8127,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get showTasksOnHomepage => 'Näytä tehtävät etusivulla';
 
   @override
-  String get phoneCallsUnlimitedOnly => 'Puhelut Omin kautta';
+  String get phoneCallsUnlimitedOnly => 'Puhelut 小蜗n kautta';
 
   @override
   String get phoneCallsUpsellSubtitle =>
-      'Soita puheluita Omin kautta ja saa reaaliaikainen litterointi, automaattiset yhteenvedot ja paljon muuta.';
+      'Soita puheluita 小蜗n kautta ja saa reaaliaikainen litterointi, automaattiset yhteenvedot ja paljon muuta.';
 
   @override
   String get phoneCallsUpsellFeature1 => 'Jokaisen puhelun reaaliaikainen litterointi';
@@ -8210,7 +8209,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get fairUseAboutBody =>
-      'Omi on suunniteltu henkilökohtaisiin keskusteluihin, kokouksiin ja live-vuorovaikutukseen. Käyttöä mitataan puhumiseen käytetyllä ajalla, ei yhteysajalla. Jos käyttösi on selvästi tavanomaisen henkilökohtaisen käytön yläpuolella, saat ensin varoituksen. Jatkuva raskas käyttö voi hidastaa litterointia tai rajoittaa sitä.';
+      '小蜗 on suunniteltu henkilökohtaisiin keskusteluihin, kokouksiin ja live-vuorovaikutukseen. Käyttöä mitataan puhumiseen käytetyllä ajalla, ei yhteysajalla. Jos käyttösi on selvästi tavanomaisen henkilökohtaisen käytön yläpuolella, saat ensin varoituksen. Jatkuva raskas käyttö voi hidastaa litterointia tai rajoittaa sitä.';
 
   @override
   String fairUseCaseRefCopied(String caseRef) {
@@ -8249,7 +8248,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get improveConnectionContent =>
-      'Olemme parantaneet Omin yhteydenpitoa laitteeseesi. Aktivoidaksesi tämän, siirry Laitteen tiedot -sivulle, napauta \"Katkaise laitteen yhteys\" ja yhdistä laitteesi uudelleen.';
+      'Olemme parantaneet 小蜗n yhteydenpitoa laitteeseesi. Aktivoidaksesi tämän, siirry Laitteen tiedot -sivulle, napauta \"Katkaise laitteen yhteys\" ja yhdistä laitteesi uudelleen.';
 
   @override
   String get improveConnectionAction => 'Selvä';
@@ -8260,7 +8259,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get omisStorage => 'Omin tallennustila';
+  String get omisStorage => '小蜗n tallennustila';
 
   @override
   String get phoneStorage => 'Puhelimen tallennustila';
@@ -8305,7 +8304,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get phoneStorageDesc =>
-      'Kun Omi yhdistyy uudelleen, nauhoitukset siirretään automaattisesti puhelimeesi ennen palvelimelle lataamista.';
+      'Kun 小蜗 yhdistyy uudelleen, nauhoitukset siirretään automaattisesti puhelimeesi ennen palvelimelle lataamista.';
 
   @override
   String get cloudStorageDesc =>
@@ -8334,11 +8333,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get permissionsPageDescription =>
-      'Omi käyttää näitä yhdistääkseen laitteeseesi, nauhoittaakseen ääntä, toimiakseen taustalla, lähettääkseen muistutuksia ja merkitäkseen, missä keskustelut käytiin.';
+      '小蜗 käyttää näitä yhdistääkseen laitteeseesi, nauhoittaakseen ääntä, toimiakseen taustalla, lähettääkseen muistutuksia ja merkitäkseen, missä keskustelut käytiin.';
 
   @override
   String get permissionsRequiredDescription =>
-      'Omi tarvitsee muutamia käyttöoikeuksia toimiakseen oikein. Myönnä ne jatkaaksesi.';
+      '小蜗 tarvitsee muutamia käyttöoikeuksia toimiakseen oikein. Myönnä ne jatkaaksesi.';
 
   @override
   String get permissionsSetupTitle => 'Saat parhaan kokemuksen';
@@ -8431,7 +8430,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get feedbackTitleFoundAlternative => 'Mihin vaihdat?';
 
   @override
-  String get feedbackTitleNotUsing => 'Mikä saisi sinut käyttämään Omia enemmän?';
+  String get feedbackTitleNotUsing => 'Mikä saisi sinut käyttämään 小蜗a enemmän?';
 
   @override
   String get feedbackSubtitleTooExpensive => 'Palautteesi auttaa meitä löytämään oikean tasapainon.';
@@ -8449,7 +8448,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get feedbackSubtitleFoundAlternative => 'Haluaisimme tietää, mikä kiinnitti huomiosi.';
 
   @override
-  String get feedbackSubtitleNotUsing => 'Haluamme tehdä Omista hyödyllisemmän sinulle.';
+  String get feedbackSubtitleNotUsing => 'Haluamme tehdä 小蜗sta hyödyllisemmän sinulle.';
 
   @override
   String get deviceDiagnostics => 'Laitediagnostiikka';
@@ -8669,7 +8668,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get appleHealthManageNote =>
-      'Omi käyttää Apple Healthia Applen HealthKit-kehyksen kautta. Voit perua käyttöoikeuden milloin tahansa iOS-asetuksista.';
+      '小蜗 käyttää Apple Healthia Applen HealthKit-kehyksen kautta. Voit perua käyttöoikeuden milloin tahansa iOS-asetuksista.';
 
   @override
   String get appleHealthConnectCta => 'Yhdistä Apple Healthiin';
@@ -8684,32 +8683,32 @@ class AppLocalizationsFi extends AppLocalizations {
   String get appleHealthFeatureChatTitle => 'Keskustele terveydestäsi';
 
   @override
-  String get appleHealthFeatureChatDesc => 'Kysy Omilta askelista, unesta, sykkeestä ja harjoituksista.';
+  String get appleHealthFeatureChatDesc => 'Kysy 小蜗lta askelista, unesta, sykkeestä ja harjoituksista.';
 
   @override
   String get appleHealthFeatureReadOnlyTitle => 'Vain lukuoikeus';
 
   @override
-  String get appleHealthFeatureReadOnlyDesc => 'Omi ei koskaan kirjoita Apple Healthiin tai muuta tietojasi.';
+  String get appleHealthFeatureReadOnlyDesc => '小蜗 ei koskaan kirjoita Apple Healthiin tai muuta tietojasi.';
 
   @override
   String get appleHealthFeatureSecureTitle => 'Turvallinen synkronointi';
 
   @override
-  String get appleHealthFeatureSecureDesc => 'Apple Health -tietosi synkronoidaan yksityisesti Omi-tilillesi.';
+  String get appleHealthFeatureSecureDesc => 'Apple Health -tietosi synkronoidaan yksityisesti 小蜗-tilillesi.';
 
   @override
   String get appleHealthDeniedTitle => 'Apple Health -käyttöoikeus evätty';
 
   @override
   String get appleHealthDeniedBody =>
-      'Omilla ei ole oikeutta lukea Apple Health -tietojasi. Ota se käyttöön: iOS-asetukset → Yksityisyys ja turvallisuus → Health → Omi.';
+      '小蜗lla ei ole oikeutta lukea Apple Health -tietojasi. Ota se käyttöön: iOS-asetukset → Yksityisyys ja turvallisuus → Health → 小蜗.';
 
   @override
   String get deleteFlowReasonTitle => 'Miksi lähdet?';
 
   @override
-  String get deleteFlowReasonSubtitle => 'Palautteesi auttaa meitä parantamaan Omia kaikille.';
+  String get deleteFlowReasonSubtitle => 'Palautteesi auttaa meitä parantamaan 小蜗a kaikille.';
 
   @override
   String get deleteReasonPrivacy => 'Yksityisyyteen liittyvät huolet';
@@ -8733,7 +8732,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deleteReasonOther => 'Muu';
 
   @override
-  String get deletePauseInsteadTitle => 'Keskeytetäänkö Omi sen sijaan?';
+  String get deletePauseInsteadTitle => 'Keskeytetäänkö 小蜗 sen sijaan?';
 
   @override
   String get deletePauseInsteadSubtitle => 'Pysäytä tallennus ja säilytä kaikki. Voit palata milloin tahansa.';
@@ -8749,7 +8748,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Pysyt kirjautuneena. Voit jatkaa tallennusta milloin tahansa. Tilauksesi jatkuu ennallaan.';
 
   @override
-  String get pauseOmiButton => 'Keskeytä Omi';
+  String get pauseOmiButton => 'Keskeytä 小蜗';
 
   @override
   String get continueDeletingButton => 'Jatka poistamista';
@@ -8758,7 +8757,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deleteFlowFeedbackTitle => 'Kerro lisää';
 
   @override
-  String get deleteFlowFeedbackSubtitle => 'Mikä olisi saanut Omin toimimaan sinulle?';
+  String get deleteFlowFeedbackSubtitle => 'Mikä olisi saanut 小蜗n toimimaan sinulle?';
 
   @override
   String get deleteFlowFeedbackHint => 'Valinnainen — ajatuksesi auttavat meitä rakentamaan parempaa tuotetta.';
@@ -8920,14 +8919,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get chatQuotaSubtitle => 'AI chat messages used with Omi this month.';
+  String get chatQuotaSubtitle => 'AI chat messages used with 小蜗 this month.';
 
   @override
   String get chatQuotaExceededReply =>
-      'Olet saavuttanut kuukausittaisen rajasi. Päivitä jatkaaksesi keskustelua Omin kanssa ilman rajoituksia.';
+      'Olet saavuttanut kuukausittaisen rajasi. Päivitä jatkaaksesi keskustelua 小蜗n kanssa ilman rajoituksia.';
 
   @override
-  String get voiceResponseAudio => 'Lue Omin vastaus ääneen';
+  String get voiceResponseAudio => 'Lue 小蜗n vastaus ääneen';
 
   @override
   String get voiceResponseMode => 'Äänivastaus';
@@ -8960,7 +8959,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get voiceMode => 'Äänitila';
 
   @override
-  String get quickActionAskOmi => 'Kysy Omilta mitä tahansa';
+  String get quickActionAskOmi => 'Kysy 小蜗lta mitä tahansa';
 
   @override
   String get record => 'Tallenna';
@@ -9072,14 +9071,14 @@ class AppLocalizationsFi extends AppLocalizations {
   String get syncInProgress => 'Synkronointi käynnissä';
 
   @override
-  String get syncStatusUploaded => 'Ladattu · käsitellään Omissa';
+  String get syncStatusUploaded => 'Ladattu · käsitellään 小蜗ssa';
 
   @override
   String get deleteWhileProcessingTitle => 'Käsitellään yhä';
 
   @override
   String get deleteWhileProcessingMessage =>
-      'Tämä tallenne on jo lähetetty, ja Omi käsittelee sitä. Poistaminen tässä poistaa puhelimen kopion. Jos käsittely epäonnistuu, Omi ei voi yrittää uudelleen tästä puhelimesta.';
+      'Tämä tallenne on jo lähetetty, ja 小蜗 käsittelee sitä. Poistaminen tässä poistaa puhelimen kopion. Jos käsittely epäonnistuu, 小蜗 ei voi yrittää uudelleen tästä puhelimesta.';
 
   @override
   String get syncCardAllBackedUp => 'Kaikki tallenteet synkronoitu';
@@ -9096,7 +9095,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get syncCardProcessing => 'Käsitellään Omissa…';
+  String get syncCardProcessing => 'Käsitellään 小蜗ssa…';
 
   @override
   String get syncCardWaitingInternet => 'Odottaa verkkoyhteyttä';
@@ -9114,19 +9113,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get syncFlowIntro =>
-      'Tallenteet siirretään laitteeltasi tähän puhelimeen ja tallennetaan paikallisesti, minkä jälkeen ne ladataan Omin palvelimelle, jossa ne litteroidaan ja muunnetaan keskusteluiksi.';
+      'Tallenteet siirretään laitteeltasi tähän puhelimeen ja tallennetaan paikallisesti, minkä jälkeen ne ladataan 小蜗n palvelimelle, jossa ne litteroidaan ja muunnetaan keskusteluiksi.';
 
   @override
   String get syncStepUpload => 'Synkronoi';
 
   @override
-  String get syncStepUploadDesc => 'Tallenteesi lähetetään Omin palvelimelle';
+  String get syncStepUploadDesc => 'Tallenteesi lähetetään 小蜗n palvelimelle';
 
   @override
   String get syncStepProcess => 'Litterointi';
 
   @override
-  String get syncStepProcessDesc => 'Omi muuttaa äänen keskusteluksi';
+  String get syncStepProcessDesc => '小蜗 muuttaa äänen keskusteluksi';
 
   @override
   String get syncStepBackedUp => 'Keskustelu valmis';
@@ -9142,7 +9141,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get syncStatusConversationCreated => 'Keskustelu luotu';
 
   @override
-  String get syncCardUploadingTitle => 'Lähetetään Omiin';
+  String get syncCardUploadingTitle => 'Lähetetään 小蜗in';
 
   @override
   String get syncCardDownloadingTitle => 'Ladataan laitteeltasi';
@@ -9180,7 +9179,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get syncCardBackendBusy =>
-      'Omin palvelimet ovat ruuhkautuneet — tallenteesi synkronoidaan, kun kapasiteettia vapautuu';
+      '小蜗n palvelimet ovat ruuhkautuneet — tallenteesi synkronoidaan, kun kapasiteettia vapautuu';
 
   @override
   String get unableToDetermineFirmwareVersion => 'Nykyistä laiteohjelmistoversiota ei voida määrittää';
@@ -9216,11 +9215,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get backgroundModeTitle => 'Taustatila';
 
   @override
-  String get backgroundModeDescription => 'Pidä Omi tallentamassa, vaikka sovellus olisi kokonaan suljettu.';
+  String get backgroundModeDescription => 'Pidä 小蜗 tallentamassa, vaikka sovellus olisi kokonaan suljettu.';
 
   @override
   String get backgroundModeUnavailable =>
-      'Taustatila ei ole käytettävissä, koska yhteensopivaa laitetta ei ole yhdistetty. Yhdistä Omi-, OpenGlass- tai Friend Pendant -laite käyttääksesi tätä ominaisuutta.';
+      'Taustatila ei ole käytettävissä, koska yhteensopivaa laitetta ei ole yhdistetty. Yhdistä 小蜗-, OpenGlass- tai Friend Pendant -laite käyttääksesi tätä ominaisuutta.';
 
   @override
   String get regenerateRecap => 'Luo yhteenveto uudelleen';
@@ -9238,11 +9237,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get recapRegenerateNoConversations => 'Tänä päivänä ei ole keskusteluja yhteenvedettäväksi.';
 
   @override
-  String get syncCustomSttWarningTitle => 'Synkronointi käyttää Omin litterointia';
+  String get syncCustomSttWarningTitle => 'Synkronointi käyttää 小蜗n litterointia';
 
   @override
   String get syncCustomSttWarningMessage =>
-      'Käytät omaa litterointipalveluasi. Näiden tallenteiden synkronointi litteroi ne Omin palvelimilla, ja ne lasketaan tilauksesi litterointirajaan.';
+      'Käytät omaa litterointipalveluasi. Näiden tallenteiden synkronointi litteroi ne 小蜗n palvelimilla, ja ne lasketaan tilauksesi litterointirajaan.';
 
   @override
   String get chestCameraTitle => 'Rintakamera';
@@ -9267,7 +9266,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get transcribeLaterNote =>
-      'Toimii puhelimen mikrofonin sekä Omi- ja Limitless-laitteiden kanssa. Ääni säilyy puhelimessasi, kunnes päätät ladata sen.';
+      'Toimii puhelimen mikrofonin sekä 小蜗- ja Limitless-laitteiden kanssa. Ääni säilyy puhelimessasi, kunnes päätät ladata sen.';
 
   @override
   String get transcribeLaterStorageFull =>
@@ -9313,10 +9312,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get memoryProvenanceAndroid => 'Android';
 
   @override
-  String get deviceTutorial => 'Näin käytät Omia';
+  String get deviceTutorial => 'Näin käytät 小蜗a';
 
   @override
-  String get deviceOnboardingAskQuestionTitle => 'Esitä Omille kysymys';
+  String get deviceOnboardingAskQuestionTitle => 'Esitä 小蜗lle kysymys';
 
   @override
   String get deviceOnboardingAskQuestionSubtitle =>
@@ -9380,7 +9379,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deviceOnboardingSingleTapHint => 'Tuo oli yksittäisnapautus – yritä napauttaa kahdesti nopeasti!';
 
   @override
-  String get deviceOnboardingTryDoubleTap => 'Kokeile nyt! Kaksoisnapauta Omi-laitettasi';
+  String get deviceOnboardingTryDoubleTap => 'Kokeile nyt! Kaksoisnapauta 小蜗-laitettasi';
 
   @override
   String get deviceOnboardingContinue => 'Jatka';
@@ -9389,7 +9388,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deviceOnboardingFinish => 'Valmis';
 
   @override
-  String get deviceOnboardingIntroTitle => 'Tutustu Omiisi';
+  String get deviceOnboardingIntroTitle => 'Tutustu 小蜗isi';
 
   @override
   String get deviceOnboardingIntroSubtitle => 'Lyhyt käytännön esittely.';
@@ -9438,7 +9437,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get raybanMetaSetupDescription =>
-      'Käytä Ray-Ban Meta -laseja Omi-tallennuslaitteena keskusteluihin ja visuaaliseen kontekstiin. Omi avaa Meta AI -sovelluksen lasien yhdistämistä varten.';
+      'Käytä Ray-Ban Meta -laseja 小蜗-tallennuslaitteena keskusteluihin ja visuaaliseen kontekstiin. 小蜗 avaa Meta AI -sovelluksen lasien yhdistämistä varten.';
 
   @override
   String get raybanMetaOpenMetaAI => 'Yhdistä Meta AI:n kautta';
@@ -9454,7 +9453,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get raybanMetaCameraExplanation =>
-      'Omi käyttää lasiesi kameraa lisätäkseen valokuvia keskusteluihisi. Voit ohittaa tämän ja käyttää vain ääntä.';
+      '小蜗 käyttää lasiesi kameraa lisätäkseen valokuvia keskusteluihisi. Voit ohittaa tämän ja käyttää vain ääntä.';
 
   @override
   String get raybanMetaSkipForNow => 'Ohita toistaiseksi';
@@ -9464,7 +9463,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get raybanMetaAudioOnlyExplanation =>
-      'Tämä Omi-versio voi käyttää lasiesi mikrofonia Bluetoothin kautta. Valokuvien ottaminen vaatii Omin Meta-kehittäjäversion.';
+      'Tämä 小蜗-versio voi käyttää lasiesi mikrofonia Bluetoothin kautta. Valokuvien ottaminen vaatii 小蜗n Meta-kehittäjäversion.';
 
   @override
   String get raybanMetaMusicPauseNote => 'Puhelimesi musiikki keskeytyy, kun lasien mikrofoni on käytössä.';
@@ -9679,7 +9678,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get rayBanMetaMicPickerDescription =>
-      'Valitse lasiesi Bluetooth-mikrofoni. Musiikki keskeytyy, kun Omi käyttää sitä.';
+      'Valitse lasiesi Bluetooth-mikrofoni. Musiikki keskeytyy, kun 小蜗 käyttää sitä.';
 
   @override
   String get rayBanMetaMicPickerEmpty =>
@@ -9694,7 +9693,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Mikrofoniin ei voitu muodostaa yhteyttä. Varmista, että se on yhdistetty iPhonen asetuksissa.';
 
   @override
-  String get syncStatusTooOld => 'Liian vanha synkronoitavaksi — Omi ei voi hyväksyä sitä';
+  String get syncStatusTooOld => 'Liian vanha synkronoitavaksi — 小蜗 ei voi hyväksyä sitä';
 
   @override
   String get planSheetChooseYourPlan => 'Valitse sinulle sopiva tilaus.';
@@ -9729,7 +9728,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get freemiumLimitsIntro =>
-      'Omi on ilmainen, mutta ilmaisversiossa on rajoituksia, jotka vaikuttavat kokemukseesi:';
+      '小蜗 on ilmainen, mutta ilmaisversiossa on rajoituksia, jotka vaikuttavat kokemukseesi:';
 
   @override
   String get downgradeLimitDelayNotRealTime => '5–7 sekunnin viive (ei reaaliaikainen)';
@@ -9750,7 +9749,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get accountCutoverUpdateRequiredTitle => 'Päivitys vaaditaan';
 
   @override
-  String get accountCutoverUpdateRequiredMessage => 'Asenna uusin Omi-sovellus jatkaaksesi tilin siirron jälkeen.';
+  String get accountCutoverUpdateRequiredMessage => 'Asenna uusin 小蜗-sovellus jatkaaksesi tilin siirron jälkeen.';
 
   @override
   String get accountCutoverMigrationInProgressTitle => 'Siirto käynnissä';
@@ -9775,11 +9774,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get askAboutThisConversation => 'Kysy tästä';
 
   @override
-  String get sendRawAudioToOmi => 'Lähetä käsittelemätön ääni Omille';
+  String get sendRawAudioToOmi => 'Lähetä käsittelemätön ääni 小蜗lle';
 
   @override
   String get sendRawAudioToOmiDescription =>
-      'Poista käytöstä, jotta käsittelemätöntä ääntä ei lähetetä Omille. Litterointeja ja pilviominaisuuksien tarvitsemia tietoja voidaan silti lähettää Omille.';
+      'Poista käytöstä, jotta käsittelemätöntä ääntä ei lähetetä 小蜗lle. Litterointeja ja pilviominaisuuksien tarvitsemia tietoja voidaan silti lähettää 小蜗lle.';
 
   @override
   String get findDevice => 'Etsi';
@@ -9795,7 +9794,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Sen päätepiste epäonnistui 72 tuntia peräkkäin, joten toimitukset pysäytettiin.';
 
   @override
-  String get appDisabledGeneric => 'Omi poisti sen käytöstä.';
+  String get appDisabledGeneric => '小蜗 poisti sen käytöstä.';
 
   @override
   String get appDisabledOwnerHint =>
@@ -9911,7 +9910,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get speechProfileEnrollmentPrompt =>
-      'Jotta Omi tietää, mikä ääni on sinun — puhu mistä tahansa noin 5 sekuntia.';
+      'Jotta 小蜗 tietää, mikä ääni on sinun — puhu mistä tahansa noin 5 sekuntia.';
 
   @override
   String get home => 'Koti';
@@ -10294,7 +10293,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get phoneNoVerifiedNumbersTitle => 'Ei vahvistettuja numeroita';
 
   @override
-  String get phoneNoVerifiedNumbersMessage => 'Vahvista numerosi soittaaksesi Omin kautta.';
+  String get phoneNoVerifiedNumbersMessage => 'Vahvista numerosi soittaaksesi 小蜗n kautta.';
 
   @override
   String get phoneDeleteNumberFailed => 'Numeron poistaminen epäonnistui';
@@ -10303,7 +10302,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get forgetDeviceConfirmTitle => 'Unohdetaanko laite?';
 
   @override
-  String get forgetDeviceConfirmMessage => 'Omi lopettaa yhteyden muodostamisen tähän laitteeseen.';
+  String get forgetDeviceConfirmMessage => '小蜗 lopettaa yhteyden muodostamisen tähän laitteeseen.';
 
   @override
   String get deviceForgottenMessage => 'Laite unohdettu';
@@ -10320,7 +10319,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get diagnosticsExportTitle => 'Omi-laitediagnostiikka';
+  String get diagnosticsExportTitle => '小蜗-laitediagnostiikka';
 
   @override
   String get diagnosticsFailBadge => 'Epäonnistui';
@@ -10434,7 +10433,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get customFirmwareWarning =>
-      'Mukautettu laiteohjelmisto voi rikkoa laitteesi. Varmista, että kyseessä on kelvollinen Omi-laiteohjelmistoversio, äläkä katkaise yhteyttä päivityksen aikana.';
+      'Mukautettu laiteohjelmisto voi rikkoa laitteesi. Varmista, että kyseessä on kelvollinen 小蜗-laiteohjelmistoversio, äläkä katkaise yhteyttä päivityksen aikana.';
 
   @override
   String get firmwareFlashed => 'Laiteohjelmisto asennettu';
@@ -10486,7 +10485,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onboardingCompleteMessage =>
-      'Pidä Omi käynnissä pari päivää. Keskustelusi, muistosi ja tehtäväsi alkavat täyttyä.';
+      'Pidä 小蜗 käynnissä pari päivää. Keskustelusi, muistosi ja tehtäväsi alkavat täyttyä.';
 
   @override
   String get cantFindDeviceHint =>
@@ -10604,15 +10603,15 @@ class AppLocalizationsFi extends AppLocalizations {
   String get appNotFoundOrRemoved => 'Tämä sovellus ei ole enää saatavilla';
 
   @override
-  String get startupFailedTitle => 'Omi ei voinut käynnistyä';
+  String get startupFailedTitle => '小蜗 ei voinut käynnistyä';
 
   @override
   String get startupFailedMessage =>
-      'Jokin meni pieleen Omin käynnistyessä. Tarkista yhteytesi ja yritä sitten uudelleen.';
+      'Jokin meni pieleen 小蜗n käynnistyessä. Tarkista yhteytesi ja yritä sitten uudelleen.';
 
   @override
   String get startupFailedConfigMessage =>
-      'Tässä Omin versiossa on määritysongelma. Kyse ei ole laitteestasi. Ota yhteyttä tukeen ja liitä alla olevat tiedot mukaan.';
+      'Tässä 小蜗n versiossa on määritysongelma. Kyse ei ole laitteestasi. Ota yhteyttä tukeen ja liitä alla olevat tiedot mukaan.';
 
   @override
   String get discardRecordingTitle => 'Hylätäänkö nauhoitus?';
@@ -10633,7 +10632,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String appDataAccessMessage(String appName) {
-    return '$appName vastaanottaa keskustelusi, muistosi ja tallenteesi kehittäjänsä palvelimelle. Omi ei vastaa siitä, miten tietoja siellä käytetään.';
+    return '$appName vastaanottaa keskustelusi, muistosi ja tallenteesi kehittäjänsä palvelimelle. 小蜗 ei vastaa siitä, miten tietoja siellä käytetään.';
   }
 
   @override
@@ -10689,7 +10688,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get chatOfflineHint => 'Olet offline-tilassa. Muodosta yhteys lähettääksesi viestejä.';
 
   @override
-  String get chatReplyFailed => 'Omi ei voinut vastata. Tarkista yhteys ja yritä uudelleen.';
+  String get chatReplyFailed => '小蜗 ei voinut vastata. Tarkista yhteys ja yritä uudelleen.';
 
   @override
   String disableAppNamed(String appName) {
@@ -10926,7 +10925,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get helpAndAbout => 'Ohje ja tietoja';
 
   @override
-  String get speakerTagPromptTitle => 'Auta Omia tunnistamaan äänet';
+  String get speakerTagPromptTitle => 'Auta 小蜗a tunnistamaan äänet';
 
   @override
   String get speakerTagPromptIsThisYou => 'Olitko tämä sinä?';
@@ -10962,10 +10961,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get speakerTagPromptSaveVoicesBody =>
-      'Omi tallentaa lyhyen ääninäytteen tunnistaakseen heidät ensi kerralla. Voit muuttaa tätä milloin tahansa asetuksista.';
+      '小蜗 tallentaa lyhyen ääninäytteen tunnistaakseen heidät ensi kerralla. Voit muuttaa tätä milloin tahansa asetuksista.';
 
   @override
-  String get speakerTagPromptThanks => 'Kiitos! Omi oppii tunnistamaan äänet paremmin.';
+  String get speakerTagPromptThanks => 'Kiitos! 小蜗 oppii tunnistamaan äänet paremmin.';
 
   @override
   String get speakerTagPromptNameHint => 'Nimi';
@@ -10980,11 +10979,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get voiceSettingsAskToTag => 'Pyydä minua merkitsemään äänet';
 
   @override
-  String get voiceSettingsAskToTagSubtitle => 'Silloin tällöin Omi kysyy, kuka puhui viimeaikaisissa keskusteluissasi';
+  String get voiceSettingsAskToTagSubtitle => 'Silloin tällöin 小蜗 kysyy, kuka puhui viimeaikaisissa keskusteluissasi';
 
   @override
   String get voiceSettingsSaveOthersSubtitle =>
-      'Kun nimeät jonkun, Omi tallentaa lyhyen ääninäytteen tunnistaakseen hänet ensi kerralla';
+      'Kun nimeät jonkun, 小蜗 tallentaa lyhyen ääninäytteen tunnistaakseen hänet ensi kerralla';
 
   @override
   String get leaveBlank => 'Jätä tyhjäksi';
@@ -11036,7 +11035,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pendantIsListeningTitle => 'Riipuksesi kuuntelee';
 
   @override
-  String get oneSourceAtATime => 'Omi tallentaa vain yhdestä lähteestä kerrallaan.';
+  String get oneSourceAtATime => '小蜗 tallentaa vain yhdestä lähteestä kerrallaan.';
 
   @override
   String get recordWithPhoneInstead => 'Tallenna sen sijaan puhelimella';
@@ -11060,7 +11059,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get openCall => 'Avaa puhelu';
 
   @override
-  String get captureRecoveryBannerTitle => 'Omi ei lähetä ääntä';
+  String get captureRecoveryBannerTitle => '小蜗 ei lähetä ääntä';
 
   @override
   String get phoneRecordingBlockedByPendantBatch =>
@@ -11080,7 +11079,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get captureWedgeBleExplanation =>
-      'Omi-laitteeseen muodostettu Bluetooth-yhteys on pysähtynyt, joten ääni ei päädy sovellukseen. Omi jatkaa tallentamista laitteella ja synkronoi, kun yhteys palaa. Uudelleenyrittäminen yhdistää linkin uudelleen; jos se epäonnistuu jatkuvasti, tarkista laittesi kohdasta Asetukset > Laite.';
+      '小蜗-laitteeseen muodostettu Bluetooth-yhteys on pysähtynyt, joten ääni ei päädy sovellukseen. 小蜗 jatkaa tallentamista laitteella ja synkronoi, kun yhteys palaa. Uudelleenyrittäminen yhdistää linkin uudelleen; jos se epäonnistuu jatkuvasti, tarkista laittesi kohdasta Asetukset > Laite.';
 
   @override
   String get captureConnecting => 'Yhdistetään…';
@@ -11089,11 +11088,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get captureNoAudioDetail => 'Riipus on yhdistetty, mutta mikään ääni ei ala puhelimeesi';
 
   @override
-  String get captureIngressNeedsReconnect => 'Ääni ei tavoita sovellusta — yhdistä Omi uudelleen';
+  String get captureIngressNeedsReconnect => 'Ääni ei tavoita sovellusta — yhdistä 小蜗 uudelleen';
 
   @override
   String get captureIngressNeedsReconnectExplanation =>
-      'Sovellus ei enää saa ääntä Omi-laitteesta eikä onnistunut palauttamaan yhteyttä automaattisesti. Irrota ja yhdistä laite uudelleen — laiteasetuksista tai sammuttamalla ja käynnistämällä se. Laitteeseen tallennettu ääni synkronoidaan myöhemmin.';
+      'Sovellus ei enää saa ääntä 小蜗-laitteesta eikä onnistunut palauttamaan yhteyttä automaattisesti. Irrota ja yhdistä laite uudelleen — laiteasetuksista tai sammuttamalla ja käynnistämällä se. Laitteeseen tallennettu ääni synkronoidaan myöhemmin.';
 
   @override
   String get captureStillRecording => 'Tallennus jatkuu';
@@ -11103,11 +11102,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get captureMicInterruptedDetail =>
-      'Puhelu tai toinen sovellus otti mikrofonin, joten Omi ei kuule juuri nyt. Omi jatkaa itsestään, kun mikrofoni vapautuu. Kaikki tätä ennen tallennettu on tallessa.';
+      'Puhelu tai toinen sovellus otti mikrofonin, joten 小蜗 ei kuule juuri nyt. 小蜗 jatkaa itsestään, kun mikrofoni vapautuu. Kaikki tätä ennen tallennettu on tallessa.';
 
   @override
   String get captureCustomSttUnreachableDetail =>
-      'Omaa puheentunnistuspalveluasi ei tavoiteta. Omi säilyttää äänen tässä puhelimessa ja lähettää sen, kun palvelu palaa. Mitään ei menetetä.';
+      'Omaa puheentunnistuspalveluasi ei tavoiteta. 小蜗 säilyttää äänen tässä puhelimessa ja lähettää sen, kun palvelu palaa. Mitään ei menetetä.';
 
   @override
   String get captureStarting => 'Käynnistetään…';
@@ -11124,7 +11123,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingVoiceReplyTitle => 'Kuuntele Omin vastaukset';
+  String get deviceOnboardingVoiceReplyTitle => 'Kuuntele 小蜗n vastaukset';
 
   @override
   String get deviceOnboardingVoiceReplySample => 'Selvä. Seuraava kokouksesi alkaa kahdenkymmenen minuutin kuluttua.';
@@ -11142,7 +11141,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deviceOnboardingAllSetDoublePressBadge => '2×';
 
   @override
-  String get deviceOnboardingVoiceReplySubtitle => 'Kun kysyt painikkeella, Omi voi lukea vastauksensa ääneen.';
+  String get deviceOnboardingVoiceReplySubtitle => 'Kun kysyt painikkeella, 小蜗 voi lukea vastauksensa ääneen.';
 
   @override
   String get deviceOnboardingVoiceReplyPreviewIdle => 'Kuuntele viimeinen vastauksesi';
@@ -11173,16 +11172,16 @@ class AppLocalizationsFi extends AppLocalizations {
       'Käyttää puhelimen kaiutinta, kun kuulokkeita ei ole kytketty.';
 
   @override
-  String get deviceOnboardingVoiceReplyStatusOff => 'Omi pysyy hiljaa. Vastaukset näkyvät edelleen sovelluksessa.';
+  String get deviceOnboardingVoiceReplyStatusOff => '小蜗 pysyy hiljaa. Vastaukset näkyvät edelleen sovelluksessa.';
 
   @override
   String deviceOnboardingVoiceReplyStatusHeadphonesConnected(String device) {
-    return '$device yhdistetty. Omi puhuu täällä.';
+    return '$device yhdistetty. 小蜗 puhuu täällä.';
   }
 
   @override
   String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected =>
-      'Kuulokkeita ei ole kytketty. Omi pysyy äänettömänä, kunnes yhdistät osan.';
+      'Kuulokkeita ei ole kytketty. 小蜗 pysyy äänettömänä, kunnes yhdistät osan.';
 
   @override
   String deviceOnboardingVoiceReplyStatusAlwaysHeadphones(String device) {
@@ -11269,7 +11268,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'En saanut selvää — yritä uudelleen';
 
   @override
-  String get siriIndexSetting => 'Use Omi with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
@@ -11440,7 +11439,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get askSuggestOwe => 'Mitä olen vielä velkaa muille?';
 
   @override
-  String get askSuggestNotice => 'Mitä Omi huomasi?';
+  String get askSuggestNotice => 'Mitä 小蜗 huomasi?';
 
   @override
   String get pastChats => 'Aiemmat keskustelut';
@@ -11452,7 +11451,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get startFresh => 'Aloita alusta';
 
   @override
-  String get noPastChats => 'Keskustelusi Omin kanssa näkyvät täällä.';
+  String get noPastChats => 'Keskustelusi 小蜗n kanssa näkyvät täällä.';
 
   @override
   String get deleteChatQuestion => 'Poistetaanko tämä keskustelu?';
@@ -11464,7 +11463,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deleteChat => 'Poista keskustelu';
 
   @override
-  String get appsAskWith => 'Kysy Omilta käyttäen';
+  String get appsAskWith => 'Kysy 小蜗lta käyttäen';
 
   @override
   String conversationsTodayCount(int count) {
@@ -11595,17 +11594,17 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String confidenceSummaryConfirmed(String name) {
-    return 'Omi tunnistaa henkilön $name äänen, ja olet vahvistanut sen.';
+    return '小蜗 tunnistaa henkilön $name äänen, ja olet vahvistanut sen.';
   }
 
   @override
   String confidenceSummaryLikely(String name) {
-    return 'Omi tunnistaa yleensä henkilön $name äänen, mutta olet vahvistanut sen vasta muutaman kerran.';
+    return '小蜗 tunnistaa yleensä henkilön $name äänen, mutta olet vahvistanut sen vasta muutaman kerran.';
   }
 
   @override
   String confidenceSummaryUnverified(String name) {
-    return 'Et ole vielä merkinnyt tai vahvistanut henkilöä $name, joten Omi ei ole varma, tunteeko se hänen äänensä.';
+    return 'Et ole vielä merkinnyt tai vahvistanut henkilöä $name, joten 小蜗 ei ole varma, tunteeko se hänen äänensä.';
   }
 
   @override
@@ -11712,7 +11711,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String confidenceNextVoice(String name) {
-    return 'Omi tarvitsee myös henkilön $name ääninäytteen. Nimeä hänet, kun Muista äänet on päällä.';
+    return '小蜗 tarvitsee myös henkilön $name ääninäytteen. Nimeä hänet, kun Muista äänet on päällä.';
   }
 
   @override
@@ -11760,7 +11759,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String deletePinnedPersonMessage(String name) {
-    return '$name on kiinnitetty. Hänen ääninäytteensä poistetaan, Omi ei enää tunnista häntä ja aiemmissa litteroinneissa hän näkyy nimettömänä puhujana. Tätä ei voi perua.';
+    return '$name on kiinnitetty. Hänen ääninäytteensä poistetaan, 小蜗 ei enää tunnista häntä ja aiemmissa litteroinneissa hän näkyy nimettömänä puhujana. Tätä ei voi perua.';
   }
 
   @override
@@ -11773,8 +11772,8 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count henkilöä, joista Omi ei ole varma',
-      one: '1 henkilö, josta Omi ei ole varma',
+      other: '$count henkilöä, joista 小蜗 ei ole varma',
+      one: '1 henkilö, josta 小蜗 ei ole varma',
     );
     return '$_temp0';
   }
@@ -11795,8 +11794,8 @@ class AppLocalizationsFi extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Omi ei ole varma näistä $count henkilöstä. Useimmat ovat litteroinneista väärin kuultuja nimiä. Poista valinta niiltä, jotka haluat pitää.',
-      one: 'Omi ei ole varma tästä henkilöstä. Poista valinta, jos haluat pitää hänet.',
+          '小蜗 ei ole varma näistä $count henkilöstä. Useimmat ovat litteroinneista väärin kuultuja nimiä. Poista valinta niiltä, jotka haluat pitää.',
+      one: '小蜗 ei ole varma tästä henkilöstä. Poista valinta, jos haluat pitää hänet.',
     );
     return '$_temp0';
   }
@@ -11830,7 +11829,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get cleanUpNothingTitle => 'Ei siivottavaa';
 
   @override
-  String get cleanUpNothingMessage => 'Omi ei ole tällä hetkellä epävarma kenestäkään.';
+  String get cleanUpNothingMessage => '小蜗 ei ole tällä hetkellä epävarma kenestäkään.';
 
   @override
   String get selectAllSkipsPinned =>
@@ -11852,7 +11851,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get restoreAction => 'Palauta';
 
   @override
-  String get voiceRestoredToast => 'Omi saattaa kysyä tästä äänestä uudelleen';
+  String get voiceRestoredToast => '小蜗 saattaa kysyä tästä äänestä uudelleen';
 
   @override
   String get speakerTagPromptSomeoneElse => 'Joku muu…';
@@ -11887,7 +11886,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get speakerTagPromptHintIdentify => 'Vastauksesi auttaa Omia tunnistamaan tämän äänen seuraavalla kerralla.';
+  String get speakerTagPromptHintIdentify => 'Vastauksesi auttaa 小蜗a tunnistamaan tämän äänen seuraavalla kerralla.';
 
   @override
   String get speakerTagPromptHintOwner => 'Vastauksesi merkitsee vain toistetun katkelman.';
@@ -11901,7 +11900,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get speakerTagPromptSavedAsYou => 'Tallennettu sinuksi';
 
   @override
-  String get speakerTagPromptIgnoredNote => 'Omi ei kysy tästä äänestä enää';
+  String get speakerTagPromptIgnoredNote => '小蜗 ei kysy tästä äänestä enää';
 
   @override
   String speakerTagPromptLabeledToast(String name) {
@@ -11958,7 +11957,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Ota Omi käyttöön Pikakomennot → Siri -kohdasta. Sano “$askPhrase” tai “$questionPhrase” ja esitä sitten kysymyksesi.';
+    return 'Ota 小蜗 käyttöön Pikakomennot → Siri -kohdasta. Sano “$askPhrase” tai “$questionPhrase” ja esitä sitten kysymyksesi.';
   }
 
   @override
@@ -11970,17 +11969,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get updateAvailableTitle => 'Päivitys saatavilla';
 
   @override
-  String get updateAvailableMessage => 'Omin uusi versio on valmis, ja siinä on korjauksia ja parannuksia.';
+  String get updateAvailableMessage => '小蜗n uusi versio on valmis, ja siinä on korjauksia ja parannuksia.';
 
   @override
   String get updateRequiredTitle => 'Päivitys vaaditaan';
 
   @override
   String get updateRequiredMessage =>
-      'Tätä Omin versiota ei enää tueta. Päivitä, jotta voit jatkaa tallentamista ja synkronointia.';
+      'Tätä 小蜗n versiota ei enää tueta. Päivitä, jotta voit jatkaa tallentamista ja synkronointia.';
 
   @override
-  String get exportingAllData => 'Tietojasi viedään… Pidä Omi auki; suuret tilit voivat viedä useita minuutteja.';
+  String get exportingAllData => 'Tietojasi viedään… Pidä 小蜗 auki; suuret tilit voivat viedä useita minuutteja.';
 
   @override
   String transcriptSpeakerCount(int count) {
@@ -12036,10 +12035,10 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       state,
       {
-        'learned': 'Omi tunnistaa henkilön $name ensi kerralla.',
+        'learned': '小蜗 tunnistaa henkilön $name ensi kerralla.',
         'pending': 'Tämä kestää muutaman sekunnin.',
-        'disabled': 'Ota äänten tallennus käyttöön asetuksissa, jotta Omi voi tunnistaa henkilön $name.',
-        'other': 'Omi tarvitsee lisää selkeää puhetta henkilöltä $name ja yrittää edelleen.',
+        'disabled': 'Ota äänten tallennus käyttöön asetuksissa, jotta 小蜗 voi tunnistaa henkilön $name.',
+        'other': '小蜗 tarvitsee lisää selkeää puhetta henkilöltä $name ja yrittää edelleen.',
       },
     );
     return '$_temp0';
@@ -12065,7 +12064,7 @@ class AppLocalizationsFi extends AppLocalizations {
         'soundsLike': 'Kuulostaa henkilöltä $name',
         'notPerson': 'Ei $name',
         'alsoTitle': 'Onko tämä myös $name?',
-        'alsoBody': 'Omi löysi saman äänen aiemmista keskusteluista.',
+        'alsoBody': '小蜗 löysi saman äänen aiemmista keskusteluista.',
         'confirmed': 'Vahvistit tämän nimen',
         'other': 'Tarkista',
       },
@@ -12079,7 +12078,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Omia ei löytynyt';
+  String get findDeviceNoneTitle => '小蜗a ei löytynyt';
 
   @override
   String get findDeviceNoneMessage => 'Kytke se päälle ja pidä sitä puhelimesi lähellä.';
@@ -12173,7 +12172,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get readChatRepliesAloudDescription => 'Puhuu vain, kun Äänivastaus sen sallii.';
 
   @override
-  String get voicePreviewSample => 'Hei, olen Omi. Tämä on ääneni.';
+  String get voicePreviewSample => 'Hei, olen 小蜗. Tämä on ääneni.';
 
   @override
   String get peopleStatsIncomplete => 'Määrät voivat olla puutteellisia.';
@@ -12221,7 +12220,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get unresolvedSpeakersMessage =>
-      'Omi ei pystynyt erottamaan muita ääniä äänitteiden välillä. Napauta puhujamerkintää nimetäksesi, kuka puhuu.';
+      '小蜗 ei pystynyt erottamaan muita ääniä äänitteiden välillä. Napauta puhujamerkintää nimetäksesi, kuka puhuu.';
 
   @override
   String get nameSpeakerTitle => 'Nimeä puhuja';
@@ -12252,10 +12251,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tätä tiliä poistetaan. Kirjaudu sisään toisella tilillä tai odota muutama minuutti ja yritä uudelleen.';
 
   @override
-  String get onboardingSetupTitle => 'Omia otetaan käyttöön';
+  String get onboardingSetupTitle => '小蜗a otetaan käyttöön';
 
   @override
-  String get onboardingSetupSubtitle => 'Anna Omille hetki mukautua';
+  String get onboardingSetupSubtitle => 'Anna 小蜗lle hetki mukautua';
 
   @override
   String get onboardingSetupStepWorkspace => 'Työtilaasi valmistellaan';
@@ -12273,7 +12272,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingSetupStepPersonalize => 'Kokemustasi personoidaan';
 
   @override
-  String get onboardingRatingPromptTitle => 'Pidätkö Omista?';
+  String get onboardingRatingPromptTitle => 'Pidätkö 小蜗sta?';
 
   @override
   String get onboardingRatingPromptYes => 'Kyllä';
@@ -12412,7 +12411,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get reviewCaughtUpTitle => 'Ei vastattavaa';
 
   @override
-  String get reviewCaughtUpBody => 'Omi kysyy täällä vain, kun se tarvitsee sinua.';
+  String get reviewCaughtUpBody => '小蜗 kysyy täällä vain, kun se tarvitsee sinua.';
 
   @override
   String get reviewRecentChanges => 'Viimeaikaiset muutokset';
@@ -12428,10 +12427,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get reviewChangesIntro =>
-      'Mitä Omi on muuttanut itse viimeisen 30 päivän aikana. Kumoa kaikki, mikä näyttää väärältä.';
+      'Mitä 小蜗 on muuttanut itse viimeisen 30 päivän aikana. Kumoa kaikki, mikä näyttää väärältä.';
 
   @override
-  String get reviewChangeUndone => 'Kumottu. Omi ei toista tätä itse.';
+  String get reviewChangeUndone => 'Kumottu. 小蜗 ei toista tätä itse.';
 
   @override
   String get reviewChangeFailed => 'Muutosta ei voitu päivittää. Yritä uudelleen.';
@@ -12443,7 +12442,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get reviewNoChangesTitle => 'Ei vielä muutoksia';
 
   @override
-  String get reviewNoChangesBody => 'Kun Omi siistii muistiinpanojasi, muutokset näkyvät täällä.';
+  String get reviewNoChangesBody => 'Kun 小蜗 siistii muistiinpanojasi, muutokset näkyvät täällä.';
 
   @override
   String get reviewChangesSectionTerms => 'Nimet ja termit';
@@ -12469,7 +12468,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get reviewShowMore => 'Näytä lisää';
 
   @override
-  String get entityKeptCurrent => 'Omin ajan tasalla pitämä';
+  String get entityKeptCurrent => '小蜗n ajan tasalla pitämä';
 
   @override
   String get entityNotRight => 'Eikö oikein?';
@@ -12478,10 +12477,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get entityCorrectionTitle => 'Mikä ei ole oikein?';
 
   @override
-  String get entityCorrectionHint => 'Kerro Omille, mitä korjataan';
+  String get entityCorrectionHint => 'Kerro 小蜗lle, mitä korjataan';
 
   @override
-  String get entityCorrectionSaved => 'Kiitos. Omi korjaa sen.';
+  String get entityCorrectionSaved => 'Kiitos. 小蜗 korjaa sen.';
 
   @override
   String get entityCorrectionFailed => 'Korjausta ei voitu lähettää. Yritä uudelleen.';
@@ -12515,7 +12514,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get entityWhatOmiKnows => 'Mitä Omi tietää';
+  String get entityWhatOmiKnows => 'Mitä 小蜗 tietää';
 
   @override
   String get entityRecentConversations => 'Viimeisimmät keskustelut';
@@ -12642,7 +12641,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String chatAppsReadOnlyBanner(String app) {
-    return 'Vain luku. Vastaa Omille sovelluksessa $app.';
+    return 'Vain luku. Vastaa 小蜗lle sovelluksessa $app.';
   }
 
   @override
@@ -12675,7 +12674,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get chatAppsConnectTelegramMessage =>
-      'Omi avaa Telegramin yksityisellä linkillä, joka on tarkoitettu vain sinulle.';
+      '小蜗 avaa Telegramin yksityisellä linkillä, joka on tarkoitettu vain sinulle.';
 
   @override
   String get chatAppsOpenMessages => 'Avaa Viestit';
@@ -12691,14 +12690,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get chatAppsConnectIMessageMessage =>
-      'Lähetä Omille yksi viesti numerosta, jota haluat käyttää. Viestin koodi liittää numeron tiliisi.';
+      'Lähetä 小蜗lle yksi viesti numerosta, jota haluat käyttää. Viestin koodi liittää numeron tiliisi.';
 
   @override
-  String get chatAppsWhatsAppMessage => 'Työstämme Omin tuomista WhatsAppiin. Se ilmestyy tänne, kun se on valmis.';
+  String get chatAppsWhatsAppMessage => 'Työstämme 小蜗n tuomista WhatsAppiin. Se ilmestyy tänne, kun se on valmis.';
 
   @override
   String chatAppsNoChatsMessage(String app) {
-    return 'Omin kanssa sovelluksessa $app käymäsi keskustelut näkyvät täällä.';
+    return '小蜗n kanssa sovelluksessa $app käymäsi keskustelut näkyvät täällä.';
   }
 
   @override
@@ -12706,7 +12705,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String chatAppsDisconnectMessage(String app) {
-    return 'Omi lakkaa vastaamasta sovelluksessa $app ja poistaa sille tallennetun keskusteluhistorian. Sovelluksessa $app jo olevat viestit säilyvät siellä.';
+    return '小蜗 lakkaa vastaamasta sovelluksessa $app ja poistaa sille tallennetun keskusteluhistorian. Sovelluksessa $app jo olevat viestit säilyvät siellä.';
   }
 
   @override
@@ -12715,10 +12714,10 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get chatAppsAddToContacts => 'Lisää Omi yhteystietoihin';
+  String get chatAppsAddToContacts => 'Lisää 小蜗 yhteystietoihin';
 
   @override
-  String get chatAppsProPerkContext => 'Omi muistaa asiayhteyden kaikissa sovelluksissa';
+  String get chatAppsProPerkContext => '小蜗 muistaa asiayhteyden kaikissa sovelluksissa';
 
   @override
   String get chatAppsWhatsAppMeantime => 'Telegram ja iMessage toimivat jo nyt samoilla muistoilla ja tehtävillä.';
@@ -12744,7 +12743,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get chatAppsLoadFailedTitle => 'Chat-sovellusten lataus epäonnistui';
 
   @override
-  String get chatAppsInsights => 'Omin oivallukset';
+  String get chatAppsInsights => '小蜗n oivallukset';
 
   @override
   String chatAppsShowInAppOff(String app) {
@@ -12752,10 +12751,10 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get chatAppsProPerkText => 'Lähetä Omille viestejä Telegramista ja iMessagesta';
+  String get chatAppsProPerkText => 'Lähetä 小蜗lle viestejä Telegramista ja iMessagesta';
 
   @override
-  String get chatAppsVoiceNotesSubtitle => 'Lähetä ääniviesti, niin Omi vastaa siihen.';
+  String get chatAppsVoiceNotesSubtitle => 'Lähetä ääniviesti, niin 小蜗 vastaa siihen.';
 
   @override
   String get chatAppsPartOfPro => 'Chat-sovellukset kuuluvat Omi Pro-tilaukseen';
@@ -12768,7 +12767,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get chatAppsHeroMessage =>
-      'Kysy päivästäsi, tallenna muistoja ja hallitse tehtäviä Telegramista tai iMessagesta. Keskustelusi pysyvät käyttämässäsi sovelluksessa, ja Omi muistaa kaiken, mistä olette puhuneet, kaikkialla.';
+      'Kysy päivästäsi, tallenna muistoja ja hallitse tehtäviä Telegramista tai iMessagesta. Keskustelusi pysyvät käyttämässäsi sovelluksessa, ja 小蜗 muistaa kaiken, mistä olette puhuneet, kaikkialla.';
 
   @override
   String get chatAppsTryRemind => 'Muistuta minua soittamaan äidille sunnuntaina';
@@ -12798,13 +12797,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get chatAppsTelegramPrivacyNote =>
-      'Omin kanssa käymäsi keskustelut tallentaa myös Telegram. Omi vastaa vain sinulle, ei koskaan muille, ja voit katkaista yhteyden milloin tahansa.';
+      '小蜗n kanssa käymäsi keskustelut tallentaa myös Telegram. 小蜗 vastaa vain sinulle, ei koskaan muille, ja voit katkaista yhteyden milloin tahansa.';
 
   @override
   String get chatAppsProblemOffline => 'Olet offline-tilassa. Tarkista yhteytesi ja yritä uudelleen.';
 
   @override
-  String get chatAppsIMessageSubtitle => 'Lähetä Omille viesti puhelinnumerostasi';
+  String get chatAppsIMessageSubtitle => 'Lähetä 小蜗lle viesti puhelinnumerostasi';
 
   @override
   String get chatAppsPrivateMemories => 'Pidä yksityiset muistot sovelluksessa';
@@ -12813,13 +12812,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get chatAppsConnectTelegramTitle => 'Yhdistä Telegram';
 
   @override
-  String get chatAppsInsightsSubtitle => 'Anna Omin lähettää sinulle yhteenveto tai oivallus tänne.';
+  String get chatAppsInsightsSubtitle => 'Anna 小蜗n lähettää sinulle yhteenveto tai oivallus tänne.';
 
   @override
   String get chatAppsTelegramWaiting => 'Odotetaan, että napautat Aloita Telegramissa…';
 
   @override
-  String get chatAppsEntrySubtitle => 'Keskustele Omin kanssa sovelluksissa, joita käytät joka päivä.';
+  String get chatAppsEntrySubtitle => 'Keskustele 小蜗n kanssa sovelluksissa, joita käytät joka päivä.';
 
   @override
   String chatAppsConnectedAs(String handle) {
@@ -12830,14 +12829,14 @@ class AppLocalizationsFi extends AppLocalizations {
   String get chatAppsProPerkSave => 'Tallenna muistoja ja hallitse tehtäviä suoraan chatista';
 
   @override
-  String get chatAppsConnectIMessageTitle => 'Yhdistä lähettämällä Omille viesti';
+  String get chatAppsConnectIMessageTitle => 'Yhdistä lähettämällä 小蜗lle viesti';
 
   @override
   String get chatAppsWaitingMessage =>
-      'Lähetä viesti Viestit-sovelluksessa. Tämä näkymä päivittyy heti, kun Omi saa sen.';
+      'Lähetä viesti Viestit-sovelluksessa. Tämä näkymä päivittyy heti, kun 小蜗 saa sen.';
 
   @override
-  String get chatAppsShowInApp => 'Näytä nämä keskustelut Omi-sovelluksessa';
+  String get chatAppsShowInApp => 'Näytä nämä keskustelut 小蜗-sovelluksessa';
 
   @override
   String get chatAppsCodeExpiredMessage => 'Hae uusi koodi ja lähetä se Viestit-sovelluksesta.';
@@ -12846,7 +12845,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get chatAppsNoMessages => 'Ei viestejä';
 
   @override
-  String get chatAppsHeroTitle => 'Keskustele Omin kanssa siellä, missä muutenkin keskustelet';
+  String get chatAppsHeroTitle => 'Keskustele 小蜗n kanssa siellä, missä muutenkin keskustelet';
 
   @override
   String get chatAppsEntryRowSubtitle => 'Telegram, iMessage ja muut';
@@ -12860,16 +12859,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get chatAppsNotConnectedMessage => 'Tämän chat-sovelluksen yhteys katkaistiin.';
 
   @override
-  String get chatAppsRepliesOnlyNote => 'Omi vastaa vain sinulle. Se ei koskaan lähetä viestiä ensin.';
+  String get chatAppsRepliesOnlyNote => '小蜗 vastaa vain sinulle. Se ei koskaan lähetä viestiä ensin.';
 
   @override
   String chatAppsDisconnectFooter(String app) {
-    return 'Yhteyden katkaisu poistaa historian, jonka Omi säilyttää sovellukselle $app.';
+    return 'Yhteyden katkaisu poistaa historian, jonka 小蜗 säilyttää sovellukselle $app.';
   }
 
   @override
   String chatAppsReplyThereAnytime(String app) {
-    return 'Voit lähettää Omille viestin sovelluksessa $app milloin tahansa.';
+    return 'Voit lähettää 小蜗lle viestin sovelluksessa $app milloin tahansa.';
   }
 
   @override
@@ -12886,7 +12885,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String chatAppsChannelFooter(String app) {
-    return '$app-keskustelusi pysyvät sovelluksessa $app. Omi tietää silti, mistä olette puhuneet sovelluksessa ja muissa chat-sovelluksissasi.';
+    return '$app-keskustelusi pysyvät sovelluksessa $app. 小蜗 tietää silti, mistä olette puhuneet sovelluksessa ja muissa chat-sovelluksissasi.';
   }
 
   @override
@@ -12899,7 +12898,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get chatAppsProblemUnavailable => 'Chat-sovellukset eivät ole vielä käytettävissä tililläsi.';
 
   @override
-  String get chatAppsWhatOmiDoes => 'Mitä Omi tekee chat-sovelluksissa';
+  String get chatAppsWhatOmiDoes => 'Mitä 小蜗 tekee chat-sovelluksissa';
 
   @override
   String get chatAppsVoiceNotes => 'Ääniviestit';
@@ -12919,13 +12918,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get chatAppsWaitingTitle => 'Odotetaan viestiäsi';
 
   @override
-  String get chatAppsEntryTitle => 'Keskustele Omin kanssa';
+  String get chatAppsEntryTitle => 'Keskustele 小蜗n kanssa';
 
   @override
   String get chatAppsTelegramStepOpen => 'Napauta alla Avaa Telegram';
 
   @override
-  String get chatAppsShowInAppOn => 'Päällä: ne näkyvät Omi-sovelluksessa vain luku -keskusteluina.';
+  String get chatAppsShowInAppOn => 'Päällä: ne näkyvät 小蜗-sovelluksessa vain luku -keskusteluina.';
 
   @override
   String chatAppsDisconnectChannel(String app) {
@@ -12933,14 +12932,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get chatAppsTelegramStepStart => 'Napauta Aloita keskustelussasi Omin kanssa';
+  String get chatAppsTelegramStepStart => 'Napauta Aloita keskustelussasi 小蜗n kanssa';
 
   @override
   String get chatAppsLocked => 'Vaatii Omi Pron';
 
   @override
   String chatAppsIMessageBody(String code) {
-    return 'Hei Omi, linkityskoodi $code';
+    return 'Hei 小蜗, linkityskoodi $code';
   }
 
   @override
@@ -12979,7 +12978,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String chatAppsIMessageTo(String address) {
-    return 'Vastaanottaja: Omi · $address';
+    return 'Vastaanottaja: 小蜗 · $address';
   }
 
   @override
@@ -13075,7 +13074,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an Omi';
+  String get firstCaptureOmi => 'I Have an 小蜗';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13084,23 +13083,23 @@ class AppLocalizationsFi extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Yhdistä Omi';
+  String get firstCaptureConnectTitle => 'Yhdistä 小蜗';
 
   @override
-  String get firstCaptureConnectDescription => 'Yhdistä Omi, niin se tallentaa keskustelusi hands-free koko päivän.';
+  String get firstCaptureConnectDescription => 'Yhdistä 小蜗, niin se tallentaa keskustelusi hands-free koko päivän.';
 
   @override
-  String get firstCaptureConnect => 'Yhdistä Omi';
+  String get firstCaptureConnect => 'Yhdistä 小蜗';
 
   @override
-  String get firstCaptureNoDevice => 'Minulla ei ole vielä Omia';
+  String get firstCaptureNoDevice => 'Minulla ei ole vielä 小蜗a';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
 
   @override
   String get firstCapturePrompt =>
-      'Tell Omi what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
+      'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
 
   @override
   String get firstCaptureKeepGoing => 'Keep going… 30 seconds is ideal.';
@@ -13130,48 +13129,48 @@ class AppLocalizationsFi extends AppLocalizations {
   String get watchCaptureTitle => 'Record from your Apple Watch';
 
   @override
-  String get watchCaptureOpen => 'Open Omi on your Apple Watch.';
+  String get watchCaptureOpen => 'Open 小蜗 on your Apple Watch.';
 
   @override
   String get watchCaptureRecord => 'Tap Record. Allow microphone access if asked.';
 
   @override
-  String get watchCaptureSync => 'Your recording syncs to Omi on this phone.';
+  String get watchCaptureSync => 'Your recording syncs to 小蜗 on this phone.';
 
   @override
   String get pairingBluetoothOff => 'Turn on Bluetooth on your phone, then try again.';
 
   @override
-  String get pairingBluetoothPermission => 'Allow Bluetooth access for Omi in Settings, then try again.';
+  String get pairingBluetoothPermission => 'Allow Bluetooth access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingNearbyPermission => 'Allow Nearby devices access for Omi in Settings, then try again.';
+  String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
   String get pairingLocationPermission =>
-      'Allow location access for Omi in Settings so this phone can find your device, then try again.';
+      'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your Omi. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget Omi in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
 
   @override
   String get firstCaptureWatchInstructions =>
-      'Open Omi on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to Omi on this phone.';
+      'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
 
   @override
   String get firstCaptureWatchInstall =>
-      'In the Watch app on your iPhone, install Omi on your Apple Watch. Then open Omi on your watch and tap Record.';
+      'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
 
   @override
   String get firstCaptureWatchPair =>
-      'Pair your Apple Watch with this iPhone using the Watch app, then install and open Omi on your watch.';
+      'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
 
   @override
   String get firstCaptureUnavailable =>
@@ -13188,17 +13187,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get firstCaptureShortTitle => 'Finish This Recording?';
 
   @override
-  String get firstCaptureShortWarning => 'A few more sentences help Omi understand you. About 30 seconds is ideal.';
+  String get firstCaptureShortWarning => 'A few more sentences help 小蜗 understand you. About 30 seconds is ideal.';
 
   @override
   String get firstCaptureCancelTitle => 'Leave This Recording?';
 
   @override
   String get firstCaptureCancelWarning =>
-      'Going back stops this recording. Keep talking to give Omi a few more sentences.';
+      'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable Omi in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
   String get paywallOutlineHeadline => 'Älä enää koskaan missaa sanaakaan.';
@@ -13307,7 +13306,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get paywallTrialProofLabel => 'Mitä ihmiset sanovat';
 
   @override
-  String get paywallTrialFeatureAsk => 'Rajoittamaton Ask Omi';
+  String get paywallTrialFeatureAsk => 'Rajoittamaton Ask 小蜗';
 
   @override
   String get paywallTrialBilledMonthly => 'Laskutetaan kuukausittain';
@@ -13361,7 +13360,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String syncStepDownloadingAmount(String done, String total) {
-    return 'Ladataan Omista · $done / $total';
+    return 'Ladataan 小蜗sta · $done / $total';
   }
 
   @override
@@ -13381,13 +13380,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get syncDetailsRightNow => 'Juuri nyt';
 
   @override
-  String get syncDetailsYourOmi => 'Omi-laitteesi';
+  String get syncDetailsYourOmi => '小蜗-laitteesi';
 
   @override
   String get syncDetailsTransferSpeed => 'Siirtonopeus';
 
   @override
-  String get syncDetailsWaitingOnOmi => 'Odottaa Omia';
+  String get syncDetailsWaitingOnOmi => 'Odottaa 小蜗a';
 
   @override
   String get syncDetailsWaitingOnPhone => 'Odottaa tässä puhelimessa';
@@ -13440,10 +13439,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingActDemoTitle => 'Lounas Samin kanssa';
 
   @override
-  String get onboardingActDictateBody => 'Sano omin sanoin. Omi hoitaa loput.';
+  String get onboardingActDictateBody => 'Sano omin sanoin. 小蜗 hoitaa loput.';
 
   @override
-  String get onboardingActDictateBodyOmi => 'Puhu vain. Omisi kuuntelee.';
+  String get onboardingActDictateBodyOmi => 'Puhu vain. 小蜗si kuuntelee.';
 
   @override
   String get onboardingActDictateExample =>
@@ -13453,10 +13452,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingActDictateHint => 'Napauta valintamerkkiä, kun olet valmis';
 
   @override
-  String get onboardingActDictateTitle => 'Kerro Omille päivästäsi';
+  String get onboardingActDictateTitle => 'Kerro 小蜗lle päivästäsi';
 
   @override
-  String get onboardingActIntro => 'Kokeillaan Omia.';
+  String get onboardingActIntro => 'Kokeillaan 小蜗a.';
 
   @override
   String get onboardingActJustNow => 'Juuri nyt';
@@ -13465,16 +13464,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingActMicAllow => 'Salli mikrofoni';
 
   @override
-  String get onboardingActMicBody => 'Jotta Omi kuulee sinut, kun puhut sille.';
+  String get onboardingActMicBody => 'Jotta 小蜗 kuulee sinut, kun puhut sille.';
 
   @override
-  String get onboardingActMicFallbackBody => 'Omi ei vielä lähetä ääntä. Käytä toistaiseksi puhelinta.';
+  String get onboardingActMicFallbackBody => '小蜗 ei vielä lähetä ääntä. Käytä toistaiseksi puhelinta.';
 
   @override
-  String get onboardingActMicTitle => 'Omi tarvitsee mikrofonisi';
+  String get onboardingActMicTitle => '小蜗 tarvitsee mikrofonisi';
 
   @override
-  String get onboardingActNoAudioOmi => 'Omia ei kuulu. Varmista, että se on päällä ja lähellä.';
+  String get onboardingActNoAudioOmi => '小蜗a ei kuulu. Varmista, että se on päällä ja lähellä.';
 
   @override
   String get onboardingActNoAudioPhone => 'Emme kuule sinua vielä. Kokeile puhua vähän kovempaa.';
@@ -13486,16 +13485,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingActPhoneMic => 'Puhelimen mikrofoni';
 
   @override
-  String get onboardingActRateTitle => 'Pidätkö Omista tähän mennessä?';
+  String get onboardingActRateTitle => 'Pidätkö 小蜗sta tähän mennessä?';
 
   @override
-  String get onboardingActRemembers => 'Omi muistaa, ettei sinun tarvitse';
+  String get onboardingActRemembers => '小蜗 muistaa, ettei sinun tarvitse';
 
   @override
   String get onboardingActSavedToTasks => 'Tallennettu tehtäviisi';
 
   @override
-  String get onboardingActTasksLabel => 'Omi poimi tehtäväsi';
+  String get onboardingActTasksLabel => '小蜗 poimi tehtäväsi';
 
   @override
   String get onboardingActWriting => 'Tiivistetään…';
@@ -13504,13 +13503,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingActYourWords => 'Tämän sanoit';
 
   @override
-  String get onboardingConnectOmi => 'Yhdistä Omi';
+  String get onboardingConnectOmi => 'Yhdistä 小蜗';
 
   @override
-  String get onboardingConnectTapToConnect => 'Yhdistä napauttamalla Omiasi.';
+  String get onboardingConnectTapToConnect => 'Yhdistä napauttamalla 小蜗asi.';
 
   @override
-  String get onboardingNoOmiYet => 'Eikö Omi ole vielä saapunut?';
+  String get onboardingNoOmiYet => 'Eikö 小蜗 ole vielä saapunut?';
 
   @override
   String get onboardingOmiNotOrdered => 'En ole vielä tilannut';
@@ -13586,7 +13585,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get activityAttentionSemantics => 'Aktiviteetti, vaatii huomiota';
 
   @override
-  String get connectAgentHeadline => 'Käytä Omi-muistiasi ChatGPT:ssä ja tekoälyagenteissasi';
+  String get connectAgentHeadline => 'Käytä 小蜗-muistiasi ChatGPT:ssä ja tekoälyagenteissasi';
 
   @override
   String get connectAgentIntro => 'Yhdistä kerran. Kysy niiltä sitten keskusteluistasi, muistoistasi ja tehtävistäsi.';
@@ -13599,7 +13598,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get connectAgentComputerAgentsSubtitle =>
-      'Kopioi yksi kehote. Omi luo avaimen vain tälle agentille ja lähettää sen turvallisesti.';
+      'Kopioi yksi kehote. 小蜗 luo avaimen vain tälle agentille ja lähettää sen turvallisesti.';
 
   @override
   String get connectAgentOtherAgent => 'Muu agentti';
@@ -13629,19 +13628,19 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kestää noin 30 sekuntia. Hyväksyt sen ChatGPT:ssä, ja se toimii puhelimessa ja tietokoneella.';
 
   @override
-  String get connectChatGptStepOpen => 'Avaamme Omin ChatGPT:ssä';
+  String get connectChatGptStepOpen => 'Avaamme 小蜗n ChatGPT:ssä';
 
   @override
-  String get connectChatGptStepOpenBody => 'ChatGPT avautuu suoraan Omi-sovelluksen sivulle.';
+  String get connectChatGptStepOpenBody => 'ChatGPT avautuu suoraan 小蜗-sovelluksen sivulle.';
 
   @override
-  String get connectChatGptStepApprove => 'Napauta ”Yhdistä” ja kirjaudu sitten Omiin';
+  String get connectChatGptStepApprove => 'Napauta ”Yhdistä” ja kirjaudu sitten 小蜗in';
 
   @override
   String get connectChatGptStepApproveBody => 'Käytä samaa tiliä kuin täällä.';
 
   @override
-  String get connectChatGptStepReturn => 'Palaa Omiin';
+  String get connectChatGptStepReturn => 'Palaa 小蜗in';
 
   @override
   String get connectChatGptStepReturnBody => 'Tarkistamme yhteyden automaattisesti.';
@@ -13662,10 +13661,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get chatGptExampleMeetings => 'Mistä sovin eilisissä kokouksissa?';
 
   @override
-  String get chatGptExampleTasks => 'Tee avoimista Omi-tehtävistäni suunnitelma tälle viikolle.';
+  String get chatGptExampleTasks => 'Tee avoimista 小蜗-tehtävistäni suunnitelma tälle viikolle.';
 
   @override
-  String get chatGptExampleGoals => 'Mitä Omi tietää tavoitteistani?';
+  String get chatGptExampleGoals => 'Mitä 小蜗 tietää tavoitteistani?';
 
   @override
   String get disconnectChatGpt => 'Katkaise ChatGPT-yhteys';
@@ -13674,7 +13673,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get disconnectChatGptQuestion => 'Katkaistaanko ChatGPT-yhteys?';
 
   @override
-  String get disconnectChatGptMessage => 'ChatGPT ei voi enää lukea Omi-muistojasi, -keskustelujasi tai -tehtäviäsi.';
+  String get disconnectChatGptMessage => 'ChatGPT ei voi enää lukea 小蜗-muistojasi, -keskustelujasi tai -tehtäviäsi.';
 
   @override
   String connectAgentNamed(String name) {
@@ -13683,12 +13682,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String connectAgentPromptSubtitle(String name) {
-    return 'Liitä yksi kehote. $name ottaa Omin käyttöön omalla tietokoneellaan.';
+    return 'Liitä yksi kehote. $name ottaa 小蜗n käyttöön omalla tietokoneellaan.';
   }
 
   @override
   String get connectAgentGenericPromptSubtitle =>
-      'Liitä yksi kehote. Agenttisi ottaa Omin käyttöön omalla tietokoneellaan.';
+      'Liitä yksi kehote. Agenttisi ottaa 小蜗n käyttöön omalla tietokoneellaan.';
 
   @override
   String connectAgentKeyCreated(String name) {
@@ -13718,7 +13717,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String connectAgentActiveBody(String name) {
-    return '$name käyttää Omi-avainta. Peruuta se katkaistaksesi pääsyn. Voit yhdistää uudelleen milloin tahansa.';
+    return '$name käyttää 小蜗-avainta. Peruuta se katkaistaksesi pääsyn. Voit yhdistää uudelleen milloin tahansa.';
   }
 
   @override
@@ -13728,7 +13727,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String revokeAgentKeyMessage(String name) {
-    return '$name menettää heti pääsyn Omi-muistiisi.';
+    return '$name menettää heti pääsyn 小蜗-muistiisi.';
   }
 
   @override
@@ -13736,7 +13735,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get askAboutConversationSubtitle =>
-      'Avaa ChatGPT:n kysymyksesi valmiina. Se hakee keskustelun Omin kautta, joten litteraattia ei tarvitse liittää.';
+      'Avaa ChatGPT:n kysymyksesi valmiina. Se hakee keskustelun 小蜗n kautta, joten litteraattia ei tarvitse liittää.';
 
   @override
   String get askYourQuestion => 'Kysymyksesi';
@@ -13777,10 +13776,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get summaryNotSummarizedYet => 'Ei vielä tiivistetty';
 
   @override
-  String get summaryEmptyStateBody => 'Omi voi muuttaa tämän keskustelun yleiskatsaukseksi, pääkohdiksi ja tehtäviksi.';
+  String get summaryEmptyStateBody => '小蜗 voi muuttaa tämän keskustelun yleiskatsaukseksi, pääkohdiksi ja tehtäviksi.';
 
   @override
-  String get summaryWithOmi => 'Tiivistä Omilla';
+  String get summaryWithOmi => 'Tiivistä 小蜗lla';
 
   @override
   String summaryWithTemplate(String name) {
@@ -13818,7 +13817,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get summaryUseForNewConversations => 'Tee tästä oletukseni';
 
   @override
-  String get summaryTemplatesLoadFailed => 'Mallejasi ei voitu ladata. Omi toimii edelleen.';
+  String get summaryTemplatesLoadFailed => 'Mallejasi ei voitu ladata. 小蜗 toimii edelleen.';
 
   @override
   String get summaryNoTemplatesYet => 'Et ole vielä lisännyt malleja. Selaa muutamia tai tee oma.';
@@ -13837,13 +13836,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get summaryTemplateFailedBody => 'Malli ei palauttanut tiivistelmää tästä keskustelusta.';
 
   @override
-  String get summaryWithOmiInstead => 'Tiivistä sen sijaan Omilla';
+  String get summaryWithOmiInstead => 'Tiivistä sen sijaan 小蜗lla';
 
   @override
   String get summaryBusyTitle => 'Käsittely on yhä kesken';
 
   @override
-  String get summaryBusyBody => 'Omi käsittelee jo tätä keskustelua. Tiivistelmä näkyy tässä, kun se on valmis.';
+  String get summaryBusyBody => '小蜗 käsittelee jo tätä keskustelua. Tiivistelmä näkyy tässä, kun se on valmis.';
 
   @override
   String get summaryTranscriptionPendingTitle => 'Ei vielä litteroitu';
@@ -13886,7 +13885,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onDeviceAtCapTitle => 'Olet saavuttanut tämän kuun rajan';
 
   @override
-  String get onDeviceAtCapBody => 'Omi tallentaa edelleen. Valitse, miten loppukuun tallenteet litteroidaan.';
+  String get onDeviceAtCapBody => '小蜗 tallentaa edelleen. Valitse, miten loppukuun tallenteet litteroidaan.';
 
   @override
   String onDeviceLiveHoursReturn(String date) {
@@ -13916,7 +13915,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onDeviceSetupBody =>
-      'Omi lataa puhemallin kerran. Sen jälkeen tallenteesi muutetaan tekstiksi täällä, eikä se laske käyttöösi.';
+      '小蜗 lataa puhemallin kerran. Sen jälkeen tallenteesi muutetaan tekstiksi täällä, eikä se laske käyttöösi.';
 
   @override
   String get onDeviceSpeechModel => 'Puhemalli';
@@ -13974,7 +13973,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onDeviceScheduleTitle => 'Litterointiajankohta';
 
   @override
-  String get onDeviceScheduleHeadline => 'Milloin Omin pitäisi litteroida?';
+  String get onDeviceScheduleHeadline => 'Milloin 小蜗n pitäisi litteroida?';
 
   @override
   String get onDeviceScheduleBody => 'Voit muuttaa tätä milloin tahansa.';
@@ -14004,7 +14003,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onDeviceScheduleLive => 'Puhuessasi';
 
   @override
-  String get onDeviceScheduleLiveBody => 'Litteroi säännöllisesti, kun Omi on avoinna.';
+  String get onDeviceScheduleLiveBody => 'Litteroi säännöllisesti, kun 小蜗 on avoinna.';
 
   @override
   String onDeviceBatteryPerHour(int percent) {
@@ -14021,7 +14020,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Ne ovat valmiina, kun kytket puhelimen laturiin. Tallennus jatkuu normaalisti.';
 
   @override
-  String get onDeviceQueueHoursBody => 'Omi kuroo eroa kiinni muutaman tunnin välein. Tallennus jatkuu normaalisti.';
+  String get onDeviceQueueHoursBody => '小蜗 kuroo eroa kiinni muutaman tunnin välein. Tallennus jatkuu normaalisti.';
 
   @override
   String get onDeviceQueueLowBatteryBody => 'Odotetaan laturia, koska akku on vähissä. Tallennus jatkuu normaalisti.';
@@ -14060,7 +14059,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onDeviceWhyPhoneTitle => 'Miksi tämä tehtiin puhelimellasi';
 
   @override
-  String get onDeviceWhyLiveHoursUsed => 'Saavutit tämän kuun rajan, joten Omi litteroi tämän puhelimellasi.';
+  String get onDeviceWhyLiveHoursUsed => 'Saavutit tämän kuun rajan, joten 小蜗 litteroi tämän puhelimellasi.';
 
   @override
   String get onDeviceWhySavingLiveHours => 'Valitsit litteroinnin tällä puhelimella säästääksesi käyttöä.';
@@ -14076,11 +14075,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onDeviceWhyCloudIphone =>
-      'Tämä iPhone ei pysty tekemään yhteenvetoja itse (se vaatii iPhone 15 Pron tai uudemman). Litterointi tehtiin puhelimellasi, ja vain sen teksti lähetettiin Omille yhteenvetoa varten. Se ei laske käyttöösi.';
+      'Tämä iPhone ei pysty tekemään yhteenvetoja itse (se vaatii iPhone 15 Pron tai uudemman). Litterointi tehtiin puhelimellasi, ja vain sen teksti lähetettiin 小蜗lle yhteenvetoa varten. Se ei laske käyttöösi.';
 
   @override
   String get onDeviceWhyCloudPhone =>
-      'Tämä puhelin ei pysty tekemään yhteenvetoja itse. Litterointi tehtiin puhelimellasi, ja vain sen teksti lähetettiin Omille yhteenvetoa varten. Se ei laske käyttöösi.';
+      'Tämä puhelin ei pysty tekemään yhteenvetoja itse. Litterointi tehtiin puhelimellasi, ja vain sen teksti lähetettiin 小蜗lle yhteenvetoa varten. Se ei laske käyttöösi.';
 
   @override
   String get onDeviceRedoWithCloud => 'Tee uudelleen Omi Cloudissa';
@@ -14139,7 +14138,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onDeviceFinishSetupBody =>
-      'Olet saavuttanut tämän kuun rajan. Omi tallentaa yhä ääntä puhelimeesi. Lataa puhemalli, niin se kirii kiinni.';
+      'Olet saavuttanut tämän kuun rajan. 小蜗 tallentaa yhä ääntä puhelimeesi. Lataa puhemalli, niin se kirii kiinni.';
 
   @override
   String onDeviceDownloadSize(String size) {
@@ -14195,7 +14194,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get heldAudioLiveTitle => 'Pilvilitterointi on keskeytetty';
 
   @override
-  String get heldAudioLiveBody => 'Olet saavuttanut tämän kuun rajan. Omi jatkaa tallentamista.';
+  String get heldAudioLiveBody => 'Olet saavuttanut tämän kuun rajan. 小蜗 jatkaa tallentamista.';
 
   @override
   String heldAudioRecordedSinceLimit(int minutes) {
@@ -14286,7 +14285,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get activityAttentionLinkStalledSubtitle => 'Omi tallentaa edelleen';
+  String get activityAttentionLinkStalledSubtitle => '小蜗 tallentaa edelleen';
 
   @override
   String get episodeNow => 'Nyt';
@@ -14350,7 +14349,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get episodeWrapUpNow => 'Päätä nyt';
 
   @override
-  String get episodeWrapsUpHint => 'Omi päättää tämän, kun siirryt eteenpäin';
+  String get episodeWrapsUpHint => '小蜗 päättää tämän, kun siirryt eteenpäin';
 
   @override
   String episodeTaskCaptured(String text) {
@@ -14369,7 +14368,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String episodeAddingFromOmi(String duration) {
-    return 'lisätään $duration Omistasi';
+    return 'lisätään $duration 小蜗stasi';
   }
 
   @override
@@ -14406,7 +14405,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingPressButtonTitle => 'Paina Omin painiketta';
+  String get deviceOnboardingPressButtonTitle => 'Paina 小蜗n painiketta';
 
   @override
   String get deviceOnboardingPressButtonSubtitle => 'Yksi lyhyt painallus. Kysy sitten mitä tahansa.';
@@ -14415,7 +14414,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deviceOnboardingAskNowTitle => 'Esitä kysymyksesi';
 
   @override
-  String get deviceOnboardingAskNowSubtitle => 'Sano se ääneen. Omi kuuntelee.';
+  String get deviceOnboardingAskNowSubtitle => 'Sano se ääneen. 小蜗 kuuntelee.';
 
   @override
   String get deviceOnboardingPressAgainHint => 'Valmis? Paina painiketta uudelleen lähettääksesi.';
@@ -14444,13 +14443,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get pairingPowerOnTitle => 'Käynnistä Omi';
+  String get pairingPowerOnTitle => 'Käynnistä 小蜗';
 
   @override
   String get pairingPowerOnSubtitle => 'Paina painiketta kerran ja pidä se lähellä puhelinta.';
 
   @override
-  String get walkthroughBackgroundRecordingNote => 'Siinä kaikki. Omi jatkaa keskustelujesi tallentamista taustalla.';
+  String get walkthroughBackgroundRecordingNote => 'Siinä kaikki. 小蜗 jatkaa keskustelujesi tallentamista taustalla.';
 
   @override
   String get noThanks => 'Ei kiitos';
@@ -14577,7 +14576,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deleteConfirmGraceSubtitle => 'Tarkista, mitä tiedoillesi tapahtuu, ennen kuin lähdet.';
 
   @override
-  String get deletePauseConfirmation => 'Omi on keskeytetty. Voit jatkaa tallennusta milloin tahansa.';
+  String get deletePauseConfirmation => '小蜗 on keskeytetty. Voit jatkaa tallennusta milloin tahansa.';
 
   @override
   String deleteProcessingKept(int count, int days) {
@@ -14659,18 +14658,18 @@ class AppLocalizationsFi extends AppLocalizations {
   String get syncHealthAlerts => 'Synkronoinnin tila-ilmoitukset';
 
   @override
-  String get syncHealthAlertsDescription => 'Ilmoita, jos Omi ei ole synkronoinut tallenteita yli vuorokauteen';
+  String get syncHealthAlertsDescription => 'Ilmoita, jos 小蜗 ei ole synkronoinut tallenteita yli vuorokauteen';
 
   @override
-  String get syncStallAlertTitle => 'Omi ei synkronoi';
+  String get syncStallAlertTitle => '小蜗 ei synkronoi';
 
   @override
   String syncStallAlertBody(int hours) {
-    return 'Omistasi ei ole synkronoitu tallenteita yli $hours tuntiin. Avaa Omi ja tarkista laitteen yhteys.';
+    return '小蜗stasi ei ole synkronoitu tallenteita yli $hours tuntiin. Avaa 小蜗 ja tarkista laitteen yhteys.';
   }
 
   @override
-  String get activityAttentionSyncStalledTitle => 'Omi ei synkronoi';
+  String get activityAttentionSyncStalledTitle => '小蜗 ei synkronoi';
 
   @override
   String activityAttentionSyncStalledSubtitle(int hours) {
@@ -14732,7 +14731,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String chatAppsWaitingMessageIn(String app) {
-    return 'Lähetä viesti $app-sovelluksessa. Tämä näkymä päivittyy heti, kun Omi saa sen.';
+    return 'Lähetä viesti $app-sovelluksessa. Tämä näkymä päivittyy heti, kun 小蜗 saa sen.';
   }
 
   @override
@@ -14824,7 +14823,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get dreamReportFeedback => 'Ilmoitettu Omi-tiimille';
+  String get dreamReportFeedback => 'Ilmoitettu 小蜗-tiimille';
 
   @override
   String dreamReportPasses(int count, int limit) {
@@ -14866,7 +14865,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get syncStepLabelDownload => 'Omi → puhelin';
+  String get syncStepLabelDownload => '小蜗 → puhelin';
 
   @override
   String get syncStepLabelUpload => 'Lähetys';
@@ -14963,7 +14962,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Omissa olemme sitoutuneet suojaamaan yksityisyyttäsi. Tämä sivu antaa sinulle mahdollisuuden hallita, miten tietojasi tallennetaan ja käytetään.';
+      '小蜗ssa olemme sitoutuneet suojaamaan yksityisyyttäsi. Tämä sivu antaa sinulle mahdollisuuden hallita, miten tietojasi tallennetaan ja käytetään.';
 
   @override
   String get dataProtectionDesc =>
@@ -15033,7 +15032,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get welcomeToOmiDescription =>
-      'Tervetuloa Omiin! AI-kumppanisi on valmis auttamaan sinua keskusteluissa, tehtävissä ja muussa.';
+      'Tervetuloa 小蜗in! AI-kumppanisi on valmis auttamaan sinua keskusteluissa, tehtävissä ja muussa.';
 
   @override
   String get conversationsProcessedAutomatically => 'Keskustelut käsitellään automaattisesti';
@@ -15060,11 +15059,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get setAllMemoriesToPublic => 'Aseta kaikki muistot julkisiksi';
 
   @override
-  String get selectPreferredLanguageForBestExperience => 'Valitse suosikkikielesi parhaan Omi-kokemuksen saamiseksi';
+  String get selectPreferredLanguageForBestExperience => 'Valitse suosikkikielesi parhaan 小蜗-kokemuksen saamiseksi';
 
   @override
   String get enableFeaturesForBestExperience =>
-      'Ota käyttöön ominaisuudet parhaan Omi-kokemuksen saamiseksi laitteellasi.';
+      'Ota käyttöön ominaisuudet parhaan 小蜗-kokemuksen saamiseksi laitteellasi.';
 
   @override
   String get deliveryTimeDescription => 'Milloin vastaanottaa päivittäinen yhteenveto';
@@ -15087,30 +15086,30 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get e2eeDescription =>
-      'Päästä päähän -salaus on yksityisyyden kultastandardi. Kun se on käytössä, tietosi salataan laitteellasi ennen kuin ne lähetetään palvelimillemme. Tämä tarkoittaa, että kukaan, ei edes Omi, pääse käsiksi sisältöösi.';
+      'Päästä päähän -salaus on yksityisyyden kultastandardi. Kun se on käytössä, tietosi salataan laitteellasi ennen kuin ne lähetetään palvelimillemme. Tämä tarkoittaa, että kukaan, ei edes 小蜗, pääse käsiksi sisältöösi.';
 
   @override
   String get secureEncryptionDescription =>
-      'Tietosi salataan sinulle yksilöllisellä avaimella palvelimillamme, jotka ovat Google Cloudissa. Tämä tarkoittaa, että raakatietosi eivät ole kenenkään, mukaan lukien Omin henkilöstön tai Googlen, saatavilla suoraan tietokannasta.';
+      'Tietosi salataan sinulle yksilöllisellä avaimella palvelimillamme, jotka ovat Google Cloudissa. Tämä tarkoittaa, että raakatietosi eivät ole kenenkään, mukaan lukien 小蜗n henkilöstön tai Googlen, saatavilla suoraan tietokannasta.';
 
   @override
   String get e2eeCardDescription =>
       'Ota käyttöön maksimaalinen turvallisuus, jossa vain sinä pääset käsiksi tietoihisi. Napauta saadaksesi lisätietoja.';
 
   @override
-  String get yourOmiUnleashed => 'Omi vapaana. Siirry rajoittamattomaan loputtomien mahdollisuuksien saavuttamiseksi.';
+  String get yourOmiUnleashed => '小蜗 vapaana. Siirry rajoittamattomaan loputtomien mahdollisuuksien saavuttamiseksi.';
 
   @override
   String get privacyIntroText =>
-      'Omissa otamme yksityisyytesi erittäin vakavasti. Haluamme olla läpinäkyviä keräämistämme tiedoista ja niiden käytöstä. Tässä on mitä sinun tulee tietää:';
+      '小蜗ssa otamme yksityisyytesi erittäin vakavasti. Haluamme olla läpinäkyviä keräämistämme tiedoista ja niiden käytöstä. Tässä on mitä sinun tulee tietää:';
 
   @override
   String get commitmentText =>
-      'Olemme sitoutuneet käyttämään keräämiämme tietoja vain Omin parantamiseen sinulle. Yksityisyytesi ja luottamuksesi ovat meille ensiarvoisen tärkeitä.';
+      'Olemme sitoutuneet käyttämään keräämiämme tietoja vain 小蜗n parantamiseen sinulle. Yksityisyytesi ja luottamuksesi ovat meille ensiarvoisen tärkeitä.';
 
   @override
   String get thankYouText =>
-      'Kiitos, että olet arvokas Omin käyttäjä. Jos sinulla on kysyttävää tai huolenaiheita, ota rohkeasti yhteyttä osoitteeseen team@basedhardware.com.';
+      'Kiitos, että olet arvokas 小蜗n käyttäjä. Jos sinulla on kysyttävää tai huolenaiheita, ota rohkeasti yhteyttä osoitteeseen team@basedhardware.com.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15118,7 +15117,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get howPeopleWorks =>
-      'Kun henkilö on luotu, voit mennä keskustelun transkriptioon ja määrittää heille vastaavat segmentit, näin Omi voi tunnistaa myös heidän puheensa!';
+      'Kun henkilö on luotu, voit mennä keskustelun transkriptioon ja määrittää heille vastaavat segmentit, näin 小蜗 voi tunnistaa myös heidän puheensa!';
 
   @override
   String get buildAndShareYourCustomApp => 'Rakenna ja jaa mukautettu sovelluksesi';
@@ -15137,10 +15136,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get omisStorageDesc =>
-      'Kun Omi ei ole yhdistetty puhelimeesi, se tallentaa äänen paikallisesti sisäiseen muistiinsa. Et koskaan menetä nauhoitusta.';
+      'Kun 小蜗 ei ole yhdistetty puhelimeesi, se tallentaa äänen paikallisesti sisäiseen muistiinsa. Et koskaan menetä nauhoitusta.';
 
   @override
-  String get permissionsSetupDescription => 'Ota käyttöön muutama lupa, jotta Omi voi tehdä taikojaan.';
+  String get permissionsSetupDescription => 'Ota käyttöön muutama lupa, jotta 小蜗 voi tehdä taikojaan.';
 
   @override
   String get architectSubtitle => 'Tehokäyttäjän AI — tuhansia keskusteluja + agenttiautomatisointi';
@@ -15154,7 +15153,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get newestFirst => 'Uusimmat ensin';
 
   @override
-  String get backgroundModeNote => 'Toimii toistaiseksi vain Omi-laitteiden kanssa ja sitä kehitetään jatkuvasti.';
+  String get backgroundModeNote => 'Toimii toistaiseksi vain 小蜗-laitteiden kanssa ja sitä kehitetään jatkuvasti.';
 
   @override
   String conversationsNotCapturedCount(int count) {
@@ -15170,14 +15169,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get captureRecoveryBanner => 'Omi ei lähetä ääntä — yhdistä uudelleen napauttamalla';
+  String get captureRecoveryBanner => '小蜗 ei lähetä ääntä — yhdistä uudelleen napauttamalla';
 
   @override
   String get capturePendantDisconnectedDetail =>
-      'Riipus menetti yhteyden tähän puhelimeen. Omi yhdistää itsestään uudelleen, kun riipus on päällä ja lähellä. Kaikki tätä ennen tallennettu on tallessa.';
+      'Riipus menetti yhteyden tähän puhelimeen. 小蜗 yhdistää itsestään uudelleen, kun riipus on päällä ja lähellä. Kaikki tätä ennen tallennettu on tallessa.';
 
   @override
-  String get capturePendantDisconnectedShort => 'Omi yhdistää itsestään uudelleen';
+  String get capturePendantDisconnectedShort => '小蜗 yhdistää itsestään uudelleen';
 
   @override
   String pinPersonSubtitle(String name) {
@@ -15185,7 +15184,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get pinPersonHonestLine => 'Omi kysyy ennen samankaltaisten äänten yhdistämistä.';
+  String get pinPersonHonestLine => '小蜗 kysyy ennen samankaltaisten äänten yhdistämistä.';
 
   @override
   String speakerTagPromptHintConfirm(String name) {
@@ -15243,7 +15242,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get referralCampaignTerms =>
-      'Ystävät saavat 10 % alennusta Omi-laitteista. Ensimmäisten 2 eri ystävän ostot avaavat 2 kuukautta Prota, seuraavien 3 eri ystävän ostot vielä 3. Enintään 5 ystävää ja yhteensä 5 kuukautta.';
+      'Ystävät saavat 10 % alennusta 小蜗-laitteista. Ensimmäisten 2 eri ystävän ostot avaavat 2 kuukautta Prota, seuraavien 3 eri ystävän ostot vielä 3. Enintään 5 ystävää ja yhteensä 5 kuukautta.';
 
   @override
   String referralMilestone(int months, int count, int target) {
@@ -15262,10 +15261,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get referralRewardPending => 'Palkinto säilyy maksullisen tilauksesi päättymiseen asti.';
 
   @override
-  String get referralCampaignTitle => 'Suosittele Omia. Saat Pron ilmaiseksi.';
+  String get referralCampaignTitle => 'Suosittele 小蜗a. Saat Pron ilmaiseksi.';
 
   @override
-  String get referralCampaignSubtitle => 'Heille 10 % alennus Omista. Sinulle jopa 5 kuukautta Prota.';
+  String get referralCampaignSubtitle => 'Heille 10 % alennus 小蜗sta. Sinulle jopa 5 kuukautta Prota.';
 
   @override
   String get referralShareInvite => 'Jaa kutsu';
@@ -15277,7 +15276,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get referralRewardFirstTitle => '2 kuukautta Prota';
 
   @override
-  String get referralRewardFirstDetail => 'Kun 2 ystävää ostaa Omin';
+  String get referralRewardFirstDetail => 'Kun 2 ystävää ostaa 小蜗n';
 
   @override
   String get referralRewardSecondTitle => '3 kuukautta lisää';
@@ -15359,7 +15358,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get syncTooOldExplanation =>
-      'This recording is older than Omi\'s sync window, so Omi can\'t transcribe it. Download the audio to keep it, then delete it here.';
+      'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
@@ -15388,7 +15387,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get freeCapBody => 'Omi tallentaa yhä. Valitse, miten litterointi jatkuu.';
+  String get freeCapBody => '小蜗 tallentaa yhä. Valitse, miten litterointi jatkuu.';
 
   @override
   String get omiProPlanName => 'Omi Pro';
@@ -15418,7 +15417,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get transcribeWith => 'Litteroi käyttäen';
 
   @override
-  String get omiCloud => 'Omi-pilvi';
+  String get omiCloud => '小蜗-pilvi';
 
   @override
   String get thisPhone => 'Tämä puhelin';
@@ -15543,10 +15542,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get couldNotRefreshConversations => 'Päivitys ei onnistunut.';
 
   @override
-  String get connectDeviceForOfflineSync => 'Yhdistä Omi synkronointia varten.';
+  String get connectDeviceForOfflineSync => 'Yhdistä 小蜗 synkronointia varten.';
 
   @override
-  String get useDifferentAccountMessage => 'Sinut kirjataan ulos ja tämän puhelimen Omi-asetukset nollataan.';
+  String get useDifferentAccountMessage => 'Sinut kirjataan ulos ja tämän puhelimen 小蜗-asetukset nollataan.';
 
   @override
   String get rayBanMetaNotFoundAfterSetup => 'Laseja ei löytynyt. Ovatko ne päällä?';
@@ -15572,7 +15571,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get couldNotLoadNotificationSettings => 'Asetuksiasi ei voitu ladata.';
 
   @override
-  String get waitForOmiToFinish => 'Odota, että Omi valmistuu.';
+  String get waitForOmiToFinish => 'Odota, että 小蜗 valmistuu.';
 
   @override
   String get voiceNoteTooShort => 'Liian lyhyt. Pidä pohjassa tallentaaksesi.';
@@ -15637,13 +15636,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get firmwareUpdateAppRequired =>
-      'Tämä laiteohjelmistopäivitys tarvitsee Omi-sovelluksen uudemman version. Päivitä sovellus sovelluskaupastasi ja tarkista sitten uudelleen.';
+      'Tämä laiteohjelmistopäivitys tarvitsee 小蜗-sovelluksen uudemman version. Päivitä sovellus sovelluskaupastasi ja tarkista sitten uudelleen.';
 
   @override
   String get quietPayerTitle => 'Ei tallenteita 5 päivään';
 
   @override
-  String get quietPayerMessage => 'Tarkista Omisi.';
+  String get quietPayerMessage => 'Tarkista 小蜗si.';
 
   @override
   String get quietPayerCheck => 'Tarkista';
@@ -15658,7 +15657,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get playPurchasePending => 'Maksusi odottaa. Omi Pro alkaa, kun Google Play vahvistaa sen.';
 
   @override
-  String get playPurchaseOtherAccount => 'Tämä Google Play -osto kuuluu toiselle Omi-tilille.';
+  String get playPurchaseOtherAccount => 'Tämä Google Play -osto kuuluu toiselle 小蜗-tilille.';
 
   @override
   String get playPurchaseNotConfirmed => 'Ostoa ei voitu vielä vahvistaa. Yritämme automaattisesti uudelleen.';
@@ -15735,7 +15734,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get deleteFromServerMessage =>
-      'Tämä tallenne on ladattu, mutta sitä ei ole vielä litteroitu. Poistaminen poistaa pysyvästi myös kopion Omin palvelimilta, joten sitä ei koskaan litteroida. Tätä ei voi kumota.';
+      'Tämä tallenne on ladattu, mutta sitä ei ole vielä litteroitu. Poistaminen poistaa pysyvästi myös kopion 小蜗n palvelimilta, joten sitä ei koskaan litteroida. Tätä ei voi kumota.';
 
   @override
   String get deletedRecordingAlreadyTranscribed => 'Jo litteroitu. Poista sen keskustelu poistaaksesi sen.';
@@ -15749,7 +15748,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Poistaminen tässä poistaa kopion puhelimesta. Jo litteroitujen tallenteiden keskustelut säilyvät.';
 
   @override
-  String get batteryRestartToRefresh => 'Käynnistä Omi uudelleen päivittämiseksi';
+  String get batteryRestartToRefresh => 'Käynnistä 小蜗 uudelleen päivittämiseksi';
 
   @override
   String onTheWayAllowanceHeldTitle(String date) {
@@ -15843,7 +15842,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String storageClearOmiUnreachable(String duration) {
-    return '$duration on vielä Omi-laitteessasi. Yhdistä se ja yritä uudelleen.';
+    return '$duration on vielä 小蜗-laitteessasi. Yhdistä se ja yritä uudelleen.';
   }
 
   @override
@@ -15860,7 +15859,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get consentPromiseOpenSource =>
-      'Omi on avoimen lähdekoodin sovellus, joten kuka tahansa voi tarkistaa, mitä se tekee.';
+      '小蜗 on avoimen lähdekoodin sovellus, joten kuka tahansa voi tarkistaa, mitä se tekee.';
 
   @override
   String get consentPromiseDeleteAnytime =>
@@ -15878,7 +15877,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get permissionPrimingNotificationsBody =>
-      'Omi lähettää keskusteluyhteenvetoja, tehtävämuistutuksia ja vastauksia sovelluksistasi. Voit muuttaa tätä milloin tahansa asetuksissa.';
+      '小蜗 lähettää keskusteluyhteenvetoja, tehtävämuistutuksia ja vastauksia sovelluksistasi. Voit muuttaa tätä milloin tahansa asetuksissa.';
 
   @override
   String get permissionPrimingNotificationsCta => 'Salli ilmoitukset';
@@ -15891,7 +15890,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get permissionPrimingLocationBody =>
-      'Omi merkitsee jokaisen keskustelun paikan, jotta löydät sen myöhemmin sijainnin perusteella. Voit muuttaa tätä milloin tahansa asetuksissa.';
+      '小蜗 merkitsee jokaisen keskustelun paikan, jotta löydät sen myöhemmin sijainnin perusteella. Voit muuttaa tätä milloin tahansa asetuksissa.';
 
   @override
   String get permissionPrimingLocationCta => 'Salli sijainti';
@@ -15900,16 +15899,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get permissionPrimingLocationSample => 'Kahvilla Samin kanssa · Keskusta';
 
   @override
-  String get permissionPrimingBackgroundTitle => 'Pidä Omi käynnissä taustalla';
+  String get permissionPrimingBackgroundTitle => 'Pidä 小蜗 käynnissä taustalla';
 
   @override
   String get pairingHavingTrouble => 'Onko ongelmia?';
 
   @override
-  String get pairingHoldCloseTitle => 'Pidä Omi lähellä puhelintasi';
+  String get pairingHoldCloseTitle => 'Pidä 小蜗 lähellä puhelintasi';
 
   @override
-  String get pairingLookingForOmi => 'Etsitään Omi-laitetta…';
+  String get pairingLookingForOmi => 'Etsitään 小蜗-laitetta…';
 
   @override
   String get pairingConnecting => 'Yhdistetään…';
@@ -15921,31 +15920,31 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pairingPickerClosed => 'Laiteparin muodostusikkuna suljettiin.';
 
   @override
-  String get pairingReadyTitle => 'Omi on valmis';
+  String get pairingReadyTitle => '小蜗 on valmis';
 
   @override
-  String get firstMemoryListeningDevice => 'Kuunnellaan Omin kautta';
+  String get firstMemoryListeningDevice => 'Kuunnellaan 小蜗n kautta';
 
   @override
   String get firstMemoryListeningPhone => 'Kuunnellaan puhelimesi kautta';
 
   @override
-  String get firstMemoryMicrophoneNeeded => 'Omi tarvitsee mikrofonin kuullakseen sinut.';
+  String get firstMemoryMicrophoneNeeded => '小蜗 tarvitsee mikrofonin kuullakseen sinut.';
 
   @override
   String get firstMemoryAllowMicrophone => 'Salli mikrofonin käyttö';
 
   @override
-  String get firstMemoryCouldNotStart => 'Omi ei voinut aloittaa kuuntelua. Voit ohittaa tämän nyt.';
+  String get firstMemoryCouldNotStart => '小蜗 ei voinut aloittaa kuuntelua. Voit ohittaa tämän nyt.';
 
   @override
-  String get firstMemoryFreeTalkTitle => 'Kerro Omille viikostasi';
+  String get firstMemoryFreeTalkTitle => 'Kerro 小蜗lle viikostasi';
 
   @override
-  String get firstMemoryFreeTalkDevice => 'Puhu vain. Omi kuuntelee jo, eikä painikkeita tarvita.';
+  String get firstMemoryFreeTalkDevice => 'Puhu vain. 小蜗 kuuntelee jo, eikä painikkeita tarvita.';
 
   @override
-  String get firstMemoryFreeTalkPhone => 'Puhu vain. Omi kuuntelee toistaiseksi puhelimesi kautta.';
+  String get firstMemoryFreeTalkPhone => 'Puhu vain. 小蜗 kuuntelee toistaiseksi puhelimesi kautta.';
 
   @override
   String get firstMemoryFreeTalkHints =>
@@ -15981,7 +15980,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get voiceProfileRecordingInProgress =>
-      'Omi tallentaa parhaillaan keskustelua. Lopeta se ensin ja palaa sitten opettamaan Omille äänesi.';
+      '小蜗 tallentaa parhaillaan keskustelua. Lopeta se ensin ja palaa sitten opettamaan 小蜗lle äänesi.';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -16012,7 +16011,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get deviceCatchUpFromOmi => 'Omi-laitteestasi';
+  String get deviceCatchUpFromOmi => '小蜗-laitteestasi';
 
   @override
   String get deviceNotUploading => 'Ei lataudu';
@@ -16027,7 +16026,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onTheWayMovingFromOmi =>
-      'Ääni siirtyy Omistasi tähän puhelimeen. Keskustelut täydentyvät siirron edetessä.';
+      'Ääni siirtyy 小蜗stasi tähän puhelimeen. Keskustelut täydentyvät siirron edetessä.';
 
   @override
   String get uploadsNotGoingThrough => 'Lataukset eivät onnistu';
@@ -16037,8 +16036,8 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count tallennetta on turvassa tällä puhelimella. Omi yrittää uudelleen automaattisesti.',
-      one: '1 tallenne on turvassa tällä puhelimella. Omi yrittää uudelleen automaattisesti.',
+      other: '$count tallennetta on turvassa tällä puhelimella. 小蜗 yrittää uudelleen automaattisesti.',
+      one: '1 tallenne on turvassa tällä puhelimella. 小蜗 yrittää uudelleen automaattisesti.',
     );
     return '$_temp0';
   }
@@ -16062,7 +16061,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get syncCardNoNewRecordings => 'Ei uusia tallenteita synkronoitavaksi';
 
   @override
-  String get deviceAlsoCatchingUp => 'siirretään Omistasi';
+  String get deviceAlsoCatchingUp => 'siirretään 小蜗stasi';
 
   @override
   String localAudioKeepDays(int days) {
@@ -16080,7 +16079,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get localAudioKeepRecentConfirmMessage =>
-      'Yli 7 päivää vanha ääni poistetaan tästä puhelimesta. Keskustelusi säilyvät, samoin kaikki ääni, jonka Omi säilyttää pilvessä.';
+      'Yli 7 päivää vanha ääni poistetaan tästä puhelimesta. Keskustelusi säilyvät, samoin kaikki ääni, jonka 小蜗 säilyttää pilvessä.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Poista vanhemmat äänitallenteet';
@@ -16137,7 +16136,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get homeRecordingCouldNotSend => 'Nauhoitusta ei voitu lähettää';
 
   @override
-  String get cancelCheckMyOmi => 'Tarkista Omini';
+  String get cancelCheckMyOmi => 'Tarkista 小蜗ni';
 
   @override
   String get firstMemoryKeepTalking => 'Jatka puhumista…';
@@ -16162,7 +16161,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Mykistä / poista mykistys';
 
   @override
-  String get pairingWakeStepPress => 'Pidä painiketta painettuna, kunnes Omi värisee.';
+  String get pairingWakeStepPress => 'Pidä painiketta painettuna, kunnes 小蜗 värisee.';
 
   @override
   String get pairingWakeStepLight =>
@@ -16203,7 +16202,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pairingHelpPowerTitle => 'Virran kytkeminen ja katkaiseminen';
 
   @override
-  String get pairingHelpTurnOn => 'Kytke päälle: pidä painiketta painettuna, kunnes Omi värisee.';
+  String get pairingHelpTurnOn => 'Kytke päälle: pidä painiketta painettuna, kunnes 小蜗 värisee.';
 
   @override
   String get pairingHelpTurnOff => 'Katkaise virta: pidä painiketta painettuna 3 sekuntia.';
@@ -16216,10 +16215,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pairingHelpStillTitle => 'Eikö yhteys vieläkään toimi?';
 
   @override
-  String get pairingHelpKeepClose => 'Pidä Omi aivan puhelimen vieressä ja Bluetooth päällä.';
+  String get pairingHelpKeepClose => 'Pidä 小蜗 aivan puhelimen vieressä ja Bluetooth päällä.';
 
   @override
-  String get pairingHelpRestart => 'Sammuta Omi ja käynnistä se uudelleen. Yritä sitten uudestaan.';
+  String get pairingHelpRestart => 'Sammuta 小蜗 ja käynnistä se uudelleen. Yritä sitten uudestaan.';
 
   @override
   String get pairingHelpOtherDevices => 'Käytätkö toista laitetta? Katso kaikki tuetut laitteet';
@@ -16232,10 +16231,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get connectClaudeSubtitle =>
-      'Tämä vie noin minuutin. Lisäät Omin kerran Claudeen, minkä jälkeen se toimii puhelimessasi ja tietokoneellasi.';
+      'Tämä vie noin minuutin. Lisäät 小蜗n kerran Claudeen, minkä jälkeen se toimii puhelimessasi ja tietokoneellasi.';
 
   @override
-  String get connectClaudeStepCopy => 'Kopioimme Omin palvelinlinkin';
+  String get connectClaudeStepCopy => 'Kopioimme 小蜗n palvelinlinkin';
 
   @override
   String get connectClaudeStepCopyBody => 'Linkki on leikepöydällä, kun Claude avautuu.';
@@ -16245,10 +16244,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get connectClaudeStepAddBody =>
-      'Claude avautuu Lisää mukautettu liitin -näkymään. Anna sille nimeksi Omi ja liitä linkki.';
+      'Claude avautuu Lisää mukautettu liitin -näkymään. Anna sille nimeksi 小蜗 ja liitä linkki.';
 
   @override
-  String get connectClaudeStepApprove => 'Napauta Lisää ja sitten Yhdistä ja kirjaudu Omiin';
+  String get connectClaudeStepApprove => 'Napauta Lisää ja sitten Yhdistä ja kirjaudu 小蜗in';
 
   @override
   String get connectClaudeStepApproveBody =>
@@ -16264,10 +16263,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get disconnectClaudeQuestion => 'Katkaistaanko yhteys Claudeen?';
 
   @override
-  String get disconnectClaudeMessage => 'Claude ei voi enää lukea Omi-muistojasi, keskustelujasi tai tehtäviäsi.';
+  String get disconnectClaudeMessage => 'Claude ei voi enää lukea 小蜗-muistojasi, keskustelujasi tai tehtäviäsi.';
 
   @override
-  String get connectAiPromptTitle => 'Tuo Omi käyttämääsi tekoälyyn';
+  String get connectAiPromptTitle => 'Tuo 小蜗 käyttämääsi tekoälyyn';
 
   @override
   String get connectAiPromptSubtitle => 'Yhdistä kerran ja kysy sitten keskusteluistasi, muistoistasi ja tehtävistäsi.';
@@ -16302,7 +16301,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get recapNotifyBody =>
-      'Omi kokoaa päivästäsi yhteenvedon: kohokohdat, päätökset ja tehtävät. Ota ilmoitukset käyttöön, niin saat jokaisen yhteenvedon heti, kun se on valmis.';
+      '小蜗 kokoaa päivästäsi yhteenvedon: kohokohdat, päätökset ja tehtävät. Ota ilmoitukset käyttöön, niin saat jokaisen yhteenvedon heti, kun se on valmis.';
 
   @override
   String get recapNotifyAllow => 'Ota ilmoitukset käyttöön';
@@ -16319,7 +16318,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get storageDeleteFromPhone => 'Poista tästä puhelimesta';
 
   @override
-  String get storageDeleteFromOmi => 'Poista Omi-laitteeltasi';
+  String get storageDeleteFromOmi => 'Poista 小蜗-laitteeltasi';
 
   @override
   String storageDeletePhoneTitle(String duration) {
@@ -16328,7 +16327,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String storageDeleteOmiTitle(String duration) {
-    return 'Poista $duration Omi-laitteeltasi?';
+    return 'Poista $duration 小蜗-laitteeltasi?';
   }
 
   @override
@@ -16356,11 +16355,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pairingDeviceOptions => 'Laitteen valinnat';
 
   @override
-  String get pairingRemoveDevice => 'Poista Omi-sovelluksesta';
+  String get pairingRemoveDevice => 'Poista 小蜗-sovelluksesta';
 
   @override
   String get pairingRemoveDeviceFailed =>
-      'Laitteen poistaminen epäonnistui. Yritä uudelleen tai poista se kohdassa Asetukset > Omi > Lisälaitteet.';
+      'Laitteen poistaminen epäonnistui. Yritä uudelleen tai poista se kohdassa Asetukset > 小蜗 > Lisälaitteet.';
 
   @override
   String get pairingPairNewDevice => 'Parita uusi laite';
@@ -16370,7 +16369,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Eikö laite näy luettelossa? Käynnistä se, pidä sitä lähellä puhelinta ja parita se uutena laitteena.';
 
   @override
-  String get voiceSetupTitle => 'Opeta Omi tunnistamaan äänet';
+  String get voiceSetupTitle => 'Opeta 小蜗 tunnistamaan äänet';
 
   @override
   String voiceSetupProgress(int done, int total) {
@@ -16382,45 +16381,45 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String voiceSetupReadyCount(int count, int total) {
-    return 'Äänet, jotka Omi tunnistaa: $count/$total';
+    return 'Äänet, jotka 小蜗 tunnistaa: $count/$total';
   }
 
   @override
   String get voiceSetupOwnVoice => 'Oma ääni';
 
   @override
-  String get voiceSetupOwnVoiceDone => 'Omi tunnistaa äänesi';
+  String get voiceSetupOwnVoiceDone => '小蜗 tunnistaa äänesi';
 
   @override
-  String get voiceSetupOwnVoiceTodo => 'Näin Omi ei sekoita sinua muihin';
+  String get voiceSetupOwnVoiceTodo => 'Näin 小蜗 ei sekoita sinua muihin';
 
   @override
   String get voiceSetupCloudAudio => 'Äänen tallennus pilveen';
 
   @override
-  String get voiceSetupCloudAudioDone => 'Tallenteet tallennetaan, jotta Omi voi oppia niistä';
+  String get voiceSetupCloudAudioDone => 'Tallenteet tallennetaan, jotta 小蜗 voi oppia niistä';
 
   @override
-  String get voiceSetupCloudAudioTodo => 'Omi oppii jokaisen äänen tallennetuista keskusteluista';
+  String get voiceSetupCloudAudioTodo => '小蜗 oppii jokaisen äänen tallennetuista keskusteluista';
 
   @override
   String get voiceSetupRemember => 'Muista nimeämäsi äänet';
 
   @override
-  String get voiceSetupRememberDone => 'Omi säilyttää lyhyen näytteen jokaisen nimeämäsi henkilön äänestä';
+  String get voiceSetupRememberDone => '小蜗 säilyttää lyhyen näytteen jokaisen nimeämäsi henkilön äänestä';
 
   @override
-  String get voiceSetupRememberTodo => 'Omi säilyttää lyhyen näytteen, kun nimeät jonkun';
+  String get voiceSetupRememberTodo => '小蜗 säilyttää lyhyen näytteen, kun nimeät jonkun';
 
   @override
   String get voiceSetupTurnOn => 'Ota käyttöön';
 
   @override
-  String get voiceSetupTeach => 'Opeta Omi';
+  String get voiceSetupTeach => 'Opeta 小蜗';
 
   @override
   String voiceBlockerRememberDetail(String name) {
-    return 'Ota tämä käyttöön, jotta Omi tunnistaa henkilön $name ensi kerralla.';
+    return 'Ota tämä käyttöön, jotta 小蜗 tunnistaa henkilön $name ensi kerralla.';
   }
 
   @override
@@ -16428,7 +16427,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String voiceBlockerCloudDetail(String name) {
-    return 'Omi oppii äänet tallennetuista keskusteluista. Ota äänen tallennus pilveen käyttöön, jotta se tunnistaa henkilön $name.';
+    return '小蜗 oppii äänet tallennetuista keskusteluista. Ota äänen tallennus pilveen käyttöön, jotta se tunnistaa henkilön $name.';
   }
 
   @override
@@ -16439,12 +16438,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String personVoiceRecognized(String name) {
-    return 'Omi tunnistaa henkilön $name äänen';
+    return '小蜗 tunnistaa henkilön $name äänen';
   }
 
   @override
   String personVoiceLearning(String name) {
-    return 'Omi oppii parhaillaan henkilön $name ääntä…';
+    return '小蜗 oppii parhaillaan henkilön $name ääntä…';
   }
 
   @override
@@ -16452,7 +16451,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String personVoiceNoSampleDetail(String name) {
-    return 'Nimeä $name keskustelussa, niin Omi tallentaa lyhyen ääninäytteen.';
+    return 'Nimeä $name keskustelussa, niin 小蜗 tallentaa lyhyen ääninäytteen.';
   }
 
   @override
@@ -16462,12 +16461,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String confidenceNextVoiceSetup(String name) {
-    return 'Omi tarvitsee myös ääninäytteen henkilöltä $name. Viimeistele ensin äänen määritys Ihmiset-sivulla.';
+    return '小蜗 tarvitsee myös ääninäytteen henkilöltä $name. Viimeistele ensin äänen määritys Ihmiset-sivulla.';
   }
 
   @override
   String confidenceNextVoiceLabel(String name) {
-    return 'Omi tarvitsee myös ääninäytteen henkilöltä $name. Nimeä hänet keskustelussa.';
+    return '小蜗 tarvitsee myös ääninäytteen henkilöltä $name. Nimeä hänet keskustelussa.';
   }
 
   @override
@@ -16477,7 +16476,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get voiceProfileEndToTeach =>
-      'Omi tallentaa parhaillaan keskustelua. Lopeta se, niin Omi tallentaa sen tavalliseen tapaan ja kuuntelee sitten ääntäsi.';
+      '小蜗 tallentaa parhaillaan keskustelua. Lopeta se, niin 小蜗 tallentaa sen tavalliseen tapaan ja kuuntelee sitten ääntäsi.';
 
   @override
   String get voiceProfileEndAndTeach => 'Lopeta keskustelu ja opeta';
@@ -16486,17 +16485,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get voiceProfileCouldNotEnd => 'Keskustelua ei voitu lopettaa. Yritä uudelleen.';
 
   @override
-  String get voiceSetupReadyEmpty => 'Mainitse jonkun nimi keskustelussa, niin Omi oppii tunnistamaan hänen äänensä';
+  String get voiceSetupReadyEmpty => 'Mainitse jonkun nimi keskustelussa, niin 小蜗 oppii tunnistamaan hänen äänensä';
 
   @override
   String get storageOnThisPhone => 'Tässä puhelimessa';
 
   @override
-  String get storageOnYourOmi => 'Omi-laitteessasi';
+  String get storageOnYourOmi => '小蜗-laitteessasi';
 
   @override
   String storageOnPhoneAndOmi(String phone, String device) {
-    return 'Tässä puhelimessa $phone · Omi-laitteessasi $device';
+    return 'Tässä puhelimessa $phone · 小蜗-laitteessasi $device';
   }
 
   @override
@@ -16636,7 +16635,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onDeviceModelSwitch => 'Vaihda';
 
   @override
-  String get firmwareBatteryNeedsCharger => 'Aseta Omi laturiin päivitystä varten. Akun lukema voi olla vanhentunut.';
+  String get firmwareBatteryNeedsCharger => 'Aseta 小蜗 laturiin päivitystä varten. Akun lukema voi olla vanhentunut.';
 
   @override
   String get providerCards => 'Provider cards';
@@ -16824,10 +16823,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get microphoneAccessDescription =>
-      'Omi tarvitsee mikrofonin käyttöoikeuden tallentaakseen keskustelusi ja tarjotakseen transkriptioita.';
+      '小蜗 tarvitsee mikrofonin käyttöoikeuden tallentaakseen keskustelusi ja tarjotakseen transkriptioita.';
 
   @override
-  String get deviceOnboardingTranscriptionTitle => 'Puhu Omi-laitteeseesi';
+  String get deviceOnboardingTranscriptionTitle => 'Puhu 小蜗-laitteeseesi';
 
   @override
   String get deviceOnboardingTranscriptionSubtitle => 'Sano muutama sana ja katso, miten ne ilmestyvät reaaliajassa';
@@ -16872,9 +16871,9 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       part,
       {
-        'title': 'Let Omi get to know you',
+        'title': 'Let 小蜗 get to know you',
         'intro':
-            'Finish four short sentences out loud. This helps Omi recognize your voice and remember what matters to you. Share only what you want.',
+            'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
         'hint': 'Say the whole sentence and finish it in your own words.',
         'name': 'My name is ___, and I spend most of my time ___.',
         'work': 'Right now, I am working on ___.',
@@ -16902,7 +16901,7 @@ class AppLocalizationsFi extends AppLocalizations {
         'uploadError': 'Your voice profile could not be saved. Retry with the same recording, or set it up later.',
         'memoryError': 'Some answers could not be saved. Saved items are safe; retry to save the rest.',
         'transcriptionError': 'We could not transcribe that answer. Try again, keep speaking, or skip this question.',
-        'noMemories': 'You can tell Omi more about yourself whenever you like.',
+        'noMemories': 'You can tell 小蜗 more about yourself whenever you like.',
         'voiceOnlyHint': 'You can skip any personal prompt and talk about something else.',
         'goalPrompt': 'Right now my number one goal is to ___.',
         'savedGoal': 'Your goal is saved',

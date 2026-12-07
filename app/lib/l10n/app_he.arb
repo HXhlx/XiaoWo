@@ -2,7 +2,7 @@
     "@@locale": "he",
     "sessionExpiredSignInAgain": "ההפעלה פגה — יש להתחבר שוב.",
     "@@last_modified": "2024-12-26",
-    "appTitle": "Omi",
+    "appTitle": "小蜗",
     "@appTitle": {
         "description": "The app title displayed in various places"
     },
@@ -158,7 +158,7 @@
     "@editPerson": {
         "description": "Title for edit person dialog"
     },
-    "createPersonHint": "צור אדם חדש והדרך את Omi להכיר את קולם!",
+    "createPersonHint": "צור אדם חדש והדרך את 小蜗 להכיר את קולם!",
     "@createPersonHint": {
         "description": "Hint text for creating a person"
     },
@@ -212,9 +212,9 @@
     "@couldNotAccessFile": {
         "description": "Error when file access fails"
     },
-    "askOmi": "שאל את Omi",
+    "askOmi": "שאל את 小蜗",
     "@askOmi": {
-        "description": "Shortcut to ask Omi a question"
+        "description": "Shortcut to ask 小蜗 a question"
     },
     "done": "בוצע",
     "@done": {
@@ -350,7 +350,7 @@
     "@noMessagesYet": {
         "description": "Empty chat state message"
     },
-    "deletingMessages": "מוחק את ההודעות שלך מהזיכרון של Omi…",
+    "deletingMessages": "מוחק את ההודעות שלך מהזיכרון של 小蜗…",
     "@deletingMessages": {
         "description": "Loading text when clearing chat"
     },
@@ -390,7 +390,7 @@
     "@maxFilesLimit": {
         "description": "Max files upload warning"
     },
-    "chatWithOmi": "צ'ט עם Omi",
+    "chatWithOmi": "צ'ט עם 小蜗",
     "@chatWithOmi": {
         "description": "Chat share subject"
     },
@@ -426,7 +426,7 @@
     "@unableToFetchApps": {
         "description": "Error when apps fail to load"
     },
-    "aboutOmi": "על Omi",
+    "aboutOmi": "על 小蜗",
     "@aboutOmi": {
         "description": "About page title"
     },
@@ -549,7 +549,7 @@
     "offlineSync": "סינכרון במצב לא מחובר",
     "autoSync": "סנכרון אוטומטי",
     "autoSyncDescription": "סנכרן אוטומטית הקלטות לא מקוונות כשהמכשיר שלך מתחבר",
-    "omiButtonActions": "פעולות כפתור Omi",
+    "omiButtonActions": "פעולות כפתור 小蜗",
     "@offlineSync": {
         "description": "Page title for offline sync"
     },
@@ -573,7 +573,7 @@
     "@developerSettings": {
         "description": "Title for developer settings page"
     },
-    "getOmiForMac": "קבל Omi ל-Mac",
+    "getOmiForMac": "קבל 小蜗 ל-Mac",
     "@getOmiForMac": {
         "description": "Mac app download link"
     },
@@ -681,7 +681,7 @@
     "@unpairAndForget": {
         "description": "Unpair and forget device button"
     },
-    "deviceDisconnectedMessage": "ה-Omi שלך נותק 😔",
+    "deviceDisconnectedMessage": "ה-小蜗 שלך נותק 😔",
     "@deviceDisconnectedMessage": {
         "description": "Message shown when device is disconnected"
     },
@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "התחבר לעצמך Omi כדי לגשת\nלהגדרות מכשיר וקילוף",
+    "connectDeviceMessage": "התחבר לעצמך 小蜗 כדי לגשת\nלהגדרות מכשיר וקילוף",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -721,7 +721,7 @@
     "@v2Undetected": {
         "description": "V2 device undeteced dialog title"
     },
-    "v2UndetectedMessage": "סנכרון לא מקוון דורש מכשיר Omi מחובר עם אחסון בכרטיס SD. המכשיר הנוכחי שלך אינו תומך בכך.",
+    "v2UndetectedMessage": "סנכרון לא מקוון דורש מכשיר 小蜗 מחובר עם אחסון בכרטיס SD. המכשיר הנוכחי שלך אינו תומך בכך.",
     "@v2UndetectedMessage": {
         "description": "V2 device undeteced dialog message"
     },
@@ -833,7 +833,7 @@
     "@conversationTimeout": {
         "description": "Conversation timeout feature name"
     },
-    "conversationTimeoutConfig": "כמה זמן Omi ממתין בשקט לפני שהוא מסיים שיחה",
+    "conversationTimeoutConfig": "כמה זמן 小蜗 ממתין בשקט לפני שהוא מסיים שיחה",
     "@conversationTimeoutConfig": {
         "description": "Conversation timeout configuration subtitle"
     },
@@ -865,7 +865,7 @@
     "@docs": {
         "description": "Documentation button text"
     },
-    "yourOmiInsights": "ההשקפות שלך של Omi",
+    "yourOmiInsights": "ההשקפות שלך של 小蜗",
     "@yourOmiInsights": {
         "description": "Usage page title"
     },
@@ -889,7 +889,7 @@
     "@noActivityYet": {
         "description": "Empty state title"
     },
-    "startConversationToSeeInsights": "התחל שיחה עם Omi\nכדי לראות את תובנות השימוש שלך כאן.",
+    "startConversationToSeeInsights": "התחל שיחה עם 小蜗\nכדי לראות את תובנות השימוש שלך כאן.",
     "@startConversationToSeeInsights": {
         "description": "Empty state description"
     },
@@ -897,7 +897,7 @@
     "@listening": {
         "description": "Listening stat title"
     },
-    "listeningSubtitle": "סך הזמן ש-Omi האזין בפעילות.",
+    "listeningSubtitle": "סך הזמן ש-小蜗 האזין בפעילות.",
     "@listeningSubtitle": {
         "description": "Listening stat subtitle"
     },
@@ -971,23 +971,23 @@
             }
         }
     },
-    "shareStatsMessage": "שיתוף הסטטיסטיקה שלי של Omi! (omi.me - העוזר AI שלך שתמיד פועל)",
+    "shareStatsMessage": "שיתוף הסטטיסטיקה שלי של 小蜗! (omi.me - העוזר AI שלך שתמיד פועל)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
-    "sharePeriodToday": "היום, Omi עשה:",
+    "sharePeriodToday": "היום, 小蜗 עשה:",
     "@sharePeriodToday": {
         "description": "Share stats period: Today"
     },
-    "sharePeriodMonth": "חודש זה, Omi עשה:",
+    "sharePeriodMonth": "חודש זה, 小蜗 עשה:",
     "@sharePeriodMonth": {
         "description": "Share stats period: Month"
     },
-    "sharePeriodYear": "השנה, Omi עשה:",
+    "sharePeriodYear": "השנה, 小蜗 עשה:",
     "@sharePeriodYear": {
         "description": "Share stats period: Year"
     },
-    "sharePeriodAllTime": "עד כה, Omi עשה:",
+    "sharePeriodAllTime": "עד כה, 小蜗 עשה:",
     "@sharePeriodAllTime": {
         "description": "Share stats period: All Time"
     },
@@ -1034,7 +1034,7 @@
     "debugLogs": "יומני ניפוי באגים",
     "debugLogsAutoDelete": "מוחק באופן אוטומטי לאחר 3 ימים.",
     "noLogFilesFound": "לא נמצאו קבצי יומן.",
-    "omiDebugLog": "יומן ניפוי באגים של Omi",
+    "omiDebugLog": "יומן ניפוי באגים של 小蜗",
     "logShared": "יומן שותף",
     "selectLogFile": "בחר קובץ יומן",
     "shareLogs": "שתף יומנים",
@@ -1042,7 +1042,7 @@
     "exportStarted": "ייצוא התחיל. זה אולי ייקח כמה שניות…",
     "exportAllData": "ייצא את כל הנתונים",
     "exportDataDesc": "ייצא שיחות לקובץ JSON",
-    "exportedConversations": "שיחות מיוצאות מ-Omi",
+    "exportedConversations": "שיחות מיוצאות מ-小蜗",
     "exportShared": "ייצוא שותף",
     "deleteKnowledgeGraphTitle": "מחיקת גרף ידע?",
     "knowledgeGraphDeleted": "גרף ידע נמחק",
@@ -1139,7 +1139,7 @@
     "customVocabularyTitle": "אוצר מילים מותאם",
     "addWords": "הוסף מילים",
     "addWordsDesc": "שמות, מונחים, או מילים נדירות",
-    "vocabularyHint": "Omi, Callie, OpenAI",
+    "vocabularyHint": "小蜗, Callie, OpenAI",
     "connect": "התחבר",
     "comingSoon": "בקרוב",
     "integrationsFooter": "חבר את האפליקציות שלך כדי לצפות בנתונים ובמדדים בצ'ט.",
@@ -1185,7 +1185,7 @@
             }
         }
     },
-    "authAccessMessage": "תצטרך להרשות ל-Omi לגשת לנתונים {appName} שלך. זה יפתח את הדפדפן שלך לאימות.",
+    "authAccessMessage": "תצטרך להרשות ל-小蜗 לגשת לנתונים {appName} שלך. זה יפתח את הדפדפן שלך לאימות.",
     "@authAccessMessage": {
         "placeholders": {
             "appName": {
@@ -1276,7 +1276,7 @@
         }
     },
     "tellUsPrimaryLanguage": "ספר לנו מהי שפתך העיקרית",
-    "languageForTranscription": "Omi משתמש בשפה הזו לתמלולים, לסיכומים ולזיכרונות.",
+    "languageForTranscription": "小蜗 משתמש בשפה הזו לתמלולים, לסיכומים ולזיכרונות.",
     "singleLanguageModeInfo": "מצב שפה יחידה מופעל. תרגום מבוטל לדיוק גבוה יותר.",
     "searchLanguageHint": "חפש שפה לפי שם או קוד",
     "noLanguagesFound": "לא נמצאו שפות",
@@ -1406,7 +1406,7 @@
             }
         }
     },
-    "authorizeOmiForTasks": "יהיה עליך להרשות ל-Omi ליצור משימות בחשבון {appName} שלך. זה יפתח את הדפדפן שלך לאימות.",
+    "authorizeOmiForTasks": "יהיה עליך להרשות ל-小蜗 ליצור משימות בחשבון {appName} שלך. זה יפתח את הדפדפן שלך לאימות.",
     "@authorizeOmiForTasks": {
         "placeholders": {
             "appName": {
@@ -1437,9 +1437,9 @@
     "importConfiguration": "ייבא תצורה",
     "exportConfiguration": "ייצא תצורה",
     "bringYourOwn": "הביא שלך",
-    "payYourSttProvider": "חינם ב-Omi. אתה משלם ישירות לספק התמלול שלך.",
+    "payYourSttProvider": "חינם ב-小蜗. אתה משלם ישירות לספק התמלול שלך.",
     "freeMinutesMonth": "300 דקות חינם לחודש כלולות. בלתי מוגבל עם ",
-    "omiUnlimited": "Omi Unlimited",
+    "omiUnlimited": "小蜗 Unlimited",
     "hostRequired": "דרוש Host",
     "validPortRequired": "דרוש Port תקף",
     "validWebsocketUrlRequired": "דרוש WebSocket URL תקף (wss://)",
@@ -1497,7 +1497,7 @@
     "logs": "יומנים",
     "logsCopied": "יומנים הועתקו",
     "noLogsYet": "אין עדיין יומנים. הקלט משהו כדי לראות בקשות לספק התמלול שלך.",
-    "deviceUsesCodec": "{device} מקליט בפורמט שהספק הזה לא יכול לקרוא ({reason}), לכן תיעשה במקום זאת תמלול של Omi.",
+    "deviceUsesCodec": "{device} מקליט בפורמט שהספק הזה לא יכול לקרוא ({reason}), לכן תיעשה במקום זאת תמלול של 小蜗.",
     "@deviceUsesCodec": {
         "description": "Warning about device codec compatibility",
         "placeholders": {
@@ -1509,7 +1509,7 @@
             }
         }
     },
-    "omiTranscription": "תמלול Omi",
+    "omiTranscription": "תמלול 小蜗",
     "instantSpeakerLabels": "תוויות דובר מיידיות",
     "languageTranslation": "תרגום 100+ שפות",
     "autoLanguageDetection": "זיהוי שפה אוטומטי",
@@ -1587,7 +1587,7 @@
     "@enableBluetooth": {
         "description": "Title for dialog prompting user to enable Bluetooth"
     },
-    "bluetoothNeeded": "Omi זקוק ל-Bluetooth כדי להתחבר לציוד הלביש שלך. בבקשה הפעל Bluetooth ונסה שנית.",
+    "bluetoothNeeded": "小蜗 זקוק ל-Bluetooth כדי להתחבר לציוד הלביש שלך. בבקשה הפעל Bluetooth ונסה שנית.",
     "@bluetoothNeeded": {
         "description": "Explanation text for why Bluetooth is required"
     },
@@ -1607,7 +1607,7 @@
     "@backgroundActivity": {
         "description": "Title for background activity permission"
     },
-    "backgroundActivityDesc": "כדי ש-Omi ימשיך להקליט כשהמסך כבוי או כשעוברים לאפליקציה אחרת.",
+    "backgroundActivityDesc": "כדי ש-小蜗 ימשיך להקליט כשהמסך כבוי או כשעוברים לאפליקציה אחרת.",
     "@backgroundActivityDesc": {
         "description": "Description for background activity permission"
     },
@@ -1615,7 +1615,7 @@
     "@locationAccess": {
         "description": "Title for location access permission"
     },
-    "locationAccessDesc": "כדי ש-Omi יוכל לציין איפה התקיימו השיחות שלך.",
+    "locationAccessDesc": "כדי ש-小蜗 יוכל לציין איפה התקיימו השיחות שלך.",
     "@locationAccessDesc": {
         "description": "Description for location access permission"
     },
@@ -1623,7 +1623,7 @@
     "@notifications": {
         "description": "AppBar title for notifications settings page"
     },
-    "notificationsDesc": "כדי ש-Omi יוכל לשלוח לך סיכומי שיחות, תזכורות למשימות ותשובות מהאפליקציות שלך.",
+    "notificationsDesc": "כדי ש-小蜗 יוכל לשלוח לך סיכומי שיחות, תזכורות למשימות ותשובות מהאפליקציות שלך.",
     "@notificationsDesc": {
         "description": "Description for notifications permission"
     },
@@ -1646,7 +1646,7 @@
     "@backgroundLocationDeniedDesc": {
         "description": "Instructions to grant background location permission"
     },
-    "lovingOmi": "אוהב את Omi?",
+    "lovingOmi": "אוהב את 小蜗?",
     "@lovingOmi": {
         "description": "Title for the app review prompt"
     },
@@ -1654,7 +1654,7 @@
     "@maybeLater": {
         "description": "Button text to defer action"
     },
-    "speechProfileIntro": "Omi צריך ללמוד את המטרות שלך ואת הקול שלך. תוכל לשנות את זה מאוחר יותר.",
+    "speechProfileIntro": "小蜗 צריך ללמוד את המטרות שלך ואת הקול שלך. תוכל לשנות את זה מאוחר יותר.",
     "@speechProfileIntro": {
         "description": "Introduction text for speech profile setup"
     },
@@ -1719,7 +1719,7 @@
     "@tryAgain": {
         "description": "Button text to retry an action"
     },
-    "connectOmiOmiGlass": "התחבר ל-Omi / OmiGlass",
+    "connectOmiOmiGlass": "התחבר ל-小蜗 / OmiGlass",
     "@connectOmiOmiGlass": {
         "description": "Button text to connect specific device models"
     },
@@ -1766,11 +1766,11 @@
     "@termsOfUse": {
         "description": "Link text for Terms of Use"
     },
-    "omiYourAiCompanion": "Omi – בן הלוויה בינה מלאכותית שלך",
+    "omiYourAiCompanion": "小蜗 – בן הלוויה בינה מלאכותית שלך",
     "@omiYourAiCompanion": {
         "description": "App title or branding on onboarding screen"
     },
-    "captureEveryMoment": "Omi מקליט את השיחות שלך וכותב\nעבורך את הסיכום והמשימות.",
+    "captureEveryMoment": "小蜗 מקליט את השיחות שלך וכותב\nעבורך את הסיכום והמשימות.",
     "@captureEveryMoment": {
         "description": "App value proposition or description"
     },
@@ -1786,7 +1786,7 @@
     "@microphonePermission": {
         "description": "Title for microphone permission section"
     },
-    "permissionGrantedNow": "הרשאה ניתנה! עכשיו:\n\nפתח את אפליקציית Omi בשעון שלך וטפוק \"המשך\" למטה",
+    "permissionGrantedNow": "הרשאה ניתנה! עכשיו:\n\nפתח את אפליקציית 小蜗 בשעון שלך וטפוק \"המשך\" למטה",
     "@permissionGrantedNow": {
         "description": "Instructions after permission is granted"
     },
@@ -1802,7 +1802,7 @@
     "@needHelp": {
         "description": "Link to help dialog"
     },
-    "troubleshootingSteps": "פתרון בעיות:\n\n1. ודא שOmi מותקן בשעון שלך\n2. פתח את אפליקציית Omi בשעון שלך\n3. חפש את חלון ההרשאה\n4. טפוק \"אפשר\" כשתתבקש\n5. אפליקציה בשעון שלך תיסגר - פתח מחדש\n6. חזור וטפוק \"המשך\" באייפון שלך",
+    "troubleshootingSteps": "פתרון בעיות:\n\n1. ודא שOmi מותקן בשעון שלך\n2. פתח את אפליקציית 小蜗 בשעון שלך\n3. חפש את חלון ההרשאה\n4. טפוק \"אפשר\" כשתתבקש\n5. אפליקציה בשעון שלך תיסגר - פתח מחדש\n6. חזור וטפוק \"המשך\" באייפון שלך",
     "@troubleshootingSteps": {
         "description": "Troubleshooting instructions for watch setup"
     },
@@ -1839,7 +1839,7 @@
     "@selectPrimaryLanguage": {
         "description": "Title for language selection dialog"
     },
-    "languageBenefits": "Omi משתמש בשפה הזו לתמלולים, לסיכומים ולזיכרונות.",
+    "languageBenefits": "小蜗 משתמש בשפה הזו לתמלולים, לסיכומים ולזיכרונות.",
     "@languageBenefits": {
         "description": "Explanation of why language selection matters"
     },
@@ -2031,7 +2031,7 @@
     "@addFirstMemory": {
         "description": "Button to add first memory"
     },
-    "clearMemoryTitle": "נקה את הזיכרון של Omi",
+    "clearMemoryTitle": "נקה את הזיכרון של 小蜗",
     "@clearMemoryTitle": {
         "description": "Dialog title for clearing memory"
     },
@@ -2043,7 +2043,7 @@
     "@clearMemoryButton": {
         "description": "Button text to confirm clearing all memories"
     },
-    "memoryClearedSuccess": "הזיכרון של Omi עליך נוקה",
+    "memoryClearedSuccess": "הזיכרון של 小蜗 עליך נוקה",
     "@memoryClearedSuccess": {
         "description": "Snackbar success message"
     },
@@ -2240,7 +2240,7 @@
     "@translationNotice": {
         "description": "Title for dialog explaining that conversations are translated"
     },
-    "translationNoticeMessage": "Omi תורגם שיחות לשפתך העיקרית. עדכן זאת בכל עת בהגדרות → פרופילים.",
+    "translationNoticeMessage": "小蜗 תורגם שיחות לשפתך העיקרית. עדכן זאת בכל עת בהגדרות → פרופילים.",
     "@translationNoticeMessage": {
         "description": "Message explaining how translation works and where to change language settings"
     },
@@ -2486,9 +2486,9 @@
     "@privacyPolicyTitle": {
         "description": "Title for privacy policy page"
     },
-    "omiSttProvider": "Omi",
+    "omiSttProvider": "小蜗",
     "@omiSttProvider": {
-        "description": "Label for default Omi STT provider"
+        "description": "Label for default 小蜗 STT provider"
     },
     "labelCopied": "{label} הועתק",
     "@labelCopied": {
@@ -2507,7 +2507,7 @@
     "@createKeyToGetStarted": {
         "description": "Hint to create first API key"
     },
-    "setWhenConversationsAutoEnd": "כמה זמן Omi ממתין בשקט לפני שהוא מסיים שיחה",
+    "setWhenConversationsAutoEnd": "כמה זמן 小蜗 ממתין בשקט לפני שהוא מסיים שיחה",
     "@setWhenConversationsAutoEnd": {
         "description": "Description for conversation timeout setting"
     },
@@ -2753,7 +2753,7 @@
     "@checksForAudioFiles": {
         "description": "Step 1: Checking for audio files"
     },
-    "omiSyncsAudioFiles": "לאחר מכן Omi מסנכרן את קבצי השמע עם השרת",
+    "omiSyncsAudioFiles": "לאחר מכן 小蜗 מסנכרן את קבצי השמע עם השרת",
     "@omiSyncsAudioFiles": {
         "description": "Step 2: Syncing audio files"
     },
@@ -2765,7 +2765,7 @@
     "@youreAllSet": {
         "description": "Completion message when onboarding is finished"
     },
-    "startUsingOmi": "התחל להשתמש ב-Omi",
+    "startUsingOmi": "התחל להשתמש ב-小蜗",
     "@startUsingOmi": {
         "description": "Button to complete onboarding and start using the app"
     },
@@ -2882,7 +2882,7 @@
     "@showAll": {
         "description": "Button text to show all items"
     },
-    "noTasksForToday": "אין משימות להיום.\nבקש מ-Omi משימות נוספות או צור באופן ידני.",
+    "noTasksForToday": "אין משימות להיום.\nבקש מ-小蜗 משימות נוספות או צור באופן ידני.",
     "@noTasksForToday": {
         "description": "Message shown when there are no tasks due today"
     },
@@ -3077,7 +3077,7 @@
     "@createNewApp": {
         "description": "Title for the create new app page"
     },
-    "buildSubmitCustomOmiApp": "בנה והגש את אפליקציית Omi המותאמת שלך",
+    "buildSubmitCustomOmiApp": "בנה והגש את אפליקציית 小蜗 המותאמת שלך",
     "@buildSubmitCustomOmiApp": {
         "description": "Subtitle describing the purpose of the create app page"
     },
@@ -3137,7 +3137,7 @@
     "@makeMyAppPublic": {
         "description": "Checkbox label for making app publicly available"
     },
-    "submitAppTermsAgreement": "בהגשת אפליקציה זו, אני מסכים לתנאי השירות ולמדיניות הפרטיות של Omi AI",
+    "submitAppTermsAgreement": "בהגשת אפליקציה זו, אני מסכים לתנאי השירות ולמדיניות הפרטיות של 小蜗 AI",
     "@submitAppTermsAgreement": {
         "description": "Terms and conditions agreement checkbox text"
     },
@@ -3193,7 +3193,7 @@
     "@dataAccessNotice": {
         "description": "Dialog title warning about app data access"
     },
-    "dataAccessWarning": "אפליקציה זו תוכל לגשת לנתונים שלך. Omi AI אינה אחראית לאופן שבו הנתונים שלך משמשים, משתנים או נמחקים על ידי אפליקציה זו",
+    "dataAccessWarning": "אפליקציה זו תוכל לגשת לנתונים שלך. 小蜗 AI אינה אחראית לאופן שבו הנתונים שלך משמשים, משתנים או נמחקים על ידי אפליקציה זו",
     "@dataAccessWarning": {
         "description": "Warning message about app data access in confirmation dialog"
     },
@@ -3657,7 +3657,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "קנה מכשיר Omi",
+    "getOmiDevice": "קנה מכשיר 小蜗",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -3744,7 +3744,7 @@
     "@makeAllMemoriesPublic": {
         "description": "Action to make all memories public"
     },
-    "permanentlyRemoveAllMemories": "הסר באופן קבוע את כל הזיכרונות מ-Omi",
+    "permanentlyRemoveAllMemories": "הסר באופן קבוע את כל הזיכרונות מ-小蜗",
     "@permanentlyRemoveAllMemories": {
         "description": "Description for deleting all memories"
     },
@@ -3756,7 +3756,7 @@
     "@allMemoriesAreNowPublic": {
         "description": "Success message after making all memories public"
     },
-    "clearOmisMemory": "נקה את הזיכרון של Omi",
+    "clearOmisMemory": "נקה את הזיכרון של 小蜗",
     "@clearOmisMemory": {
         "description": "Confirmation dialog title for clearing all memories"
     },
@@ -3769,11 +3769,11 @@
             }
         }
     },
-    "omisMemoryCleared": "הזיכרון של Omi עליך נוקה",
+    "omisMemoryCleared": "הזיכרון של 小蜗 עליך נוקה",
     "@omisMemoryCleared": {
         "description": "Success message after clearing all memories"
     },
-    "welcomeToOmi": "ברוכים הבאים ל-Omi",
+    "welcomeToOmi": "ברוכים הבאים ל-小蜗",
     "@welcomeToOmi": {
         "description": "Welcome message on auth screen"
     },
@@ -3832,7 +3832,7 @@
     "tryDifferentSearchTerm": "נסה מונח חיפוש אחר",
     "pleaseEnterYourName": "אנא הזן את שמך",
     "nameMustBeAtLeast2Characters": "השם חייב להיות לפחות 2 תווים",
-    "tellUsHowYouWouldLikeToBeAddressed": "ספר לנו איך היית רוצה להיקרא. זה עוזר להתאים אישית את חוויית Omi שלך.",
+    "tellUsHowYouWouldLikeToBeAddressed": "ספר לנו איך היית רוצה להיקרא. זה עוזר להתאים אישית את חוויית 小蜗 שלך.",
     "charactersCount": "{count} תווים",
     "@charactersCount": {
         "placeholders": {
@@ -3845,10 +3845,10 @@
     "recordAudioConversations": "הקלט שיחות אודיו",
     "screenRecording": "הקלטת מסך",
     "captureSystemAudioFromMeetings": "תפוס אודיו מערכת מפגישות",
-    "screenRecordingDescription": "Omi זקוקה להרשאת הקלטת מסך כדי לתפוס אודיו מערכת מהפגישות בדפדפן שלך.",
+    "screenRecordingDescription": "小蜗 זקוקה להרשאת הקלטת מסך כדי לתפוס אודיו מערכת מהפגישות בדפדפן שלך.",
     "accessibility": "נגישות",
     "detectBrowserBasedMeetings": "זהה פגישות מבוססות דפדפן",
-    "accessibilityDescription": "Omi זקוקה להרשאת נגישות כדי לזהות כאשר אתה משתתף בפגישות Zoom, Meet או Teams בדפדפן שלך.",
+    "accessibilityDescription": "小蜗 זקוקה להרשאת נגישות כדי לזהות כאשר אתה משתתף בפגישות Zoom, Meet או Teams בדפדפן שלך.",
     "pleaseWait": "אנא המתן…",
     "joinTheCommunity": "הצטרף לקהילה!",
     "loadingProfile": "טוען פרופיל…",
@@ -3859,12 +3859,12 @@
     "setYourName": "קבע את שמך",
     "changeYourName": "שנה את שמך",
     "voiceAndPeople": "קול ואנשים",
-    "teachOmiYourVoice": "לימד את Omi את קולך",
-    "tellOmiWhoSaidIt": "ספר ל-Omi מי אמר זאת 🗣️",
+    "teachOmiYourVoice": "לימד את 小蜗 את קולך",
+    "tellOmiWhoSaidIt": "ספר ל-小蜗 מי אמר זאת 🗣️",
     "payment": "תשלום",
     "addOrChangeYourPaymentMethod": "הוסף או שנה את שיטת התשלום שלך",
     "preferences": "העדפות",
-    "helpImproveOmiBySharing": "עזור לשפר את Omi בשיתוף נתוני ניתוח מאומתות",
+    "helpImproveOmiBySharing": "עזור לשפר את 小蜗 בשיתוף נתוני ניתוח מאומתות",
     "deleteAccount": "מחק חשבון",
     "deleteYourAccountAndAllData": "מחק את חשבונך וכל הנתונים שלך",
     "clearLogs": "נקה יומנים",
@@ -3872,7 +3872,7 @@
     "exportConversations": "ייצא שיחות",
     "exportAllConversationsToJson": "ייצא את כל השיחות שלך לקובץ JSON.",
     "conversationsExportStarted": "ייצוא שיחות החל. זה עשוי לקחת כמה שניות, אנא המתן.",
-    "mcpDescription": "כדי לחבר את Omi עם יישומים אחרים כדי לקרוא, לחפוש ולנהל את הזיכרונות והשיחות שלך. צור מפתח כדי להתחיל.",
+    "mcpDescription": "כדי לחבר את 小蜗 עם יישומים אחרים כדי לקרוא, לחפוש ולנהל את הזיכרונות והשיחות שלך. צור מפתח כדי להתחיל.",
     "apiKeys": "מפתחות API",
     "errorLabel": "שגיאה: {error}",
     "@errorLabel": {
@@ -3890,7 +3890,7 @@
     "triggersWhenAudioBytesReceived": "מופעל כאשר מתקבלים בתים אודיו.",
     "everyXSeconds": "כל x שניות",
     "triggersWhenDaySummaryGenerated": "מופעל כאשר מתבצע סיכום יום.",
-    "tryLatestExperimentalFeatures": "נסה את התכונות הניסיוניות העדכניות מקבוצת Omi.",
+    "tryLatestExperimentalFeatures": "נסה את התכונות הניסיוניות העדכניות מקבוצת 小蜗.",
     "transcriptionServiceDiagnosticStatus": "מצב אבחון של שירות תמלול",
     "enableDetailedDiagnosticMessages": "הפעל הודעות אבחון מפורטות משירות התמלול",
     "autoCreateAndTagNewSpeakers": "צור וציין בעלי קול חדשים באופן אוטומטי",
@@ -4061,7 +4061,7 @@
             }
         }
     },
-    "translatedByOmi": "תורגם על ידי Omi",
+    "translatedByOmi": "תורגם על ידי 小蜗",
     "@translatedByOmi": {
         "description": "Credit line for translations"
     },
@@ -4230,7 +4230,7 @@
     "exportConversationsDescription": "ייצא שיחות ל-JSON",
     "exportingConversations": "ייצוא שיחות…",
     "deleteKnowledgeGraphQuestion": "מחק גרף ידע?",
-    "connectOmiWithAI": "חבר את Omi עם עוזרים AI",
+    "connectOmiWithAI": "חבר את 小蜗 עם עוזרים AI",
     "noAPIKeys": "אין מפתחות API. צור אחד כדי להתחיל.",
     "autoCreateWhenDetected": "צור באופן אוטומטי כאשר שם מזוהה",
     "trackPersonalGoals": "עקוב אחר יעדים אישיים בדף הבית",
@@ -4250,7 +4250,7 @@
     "@holdOnPreparingForm": {
         "description": "Loading message while preparing form"
     },
-    "bySubmittingYouAgreeToOmi": "בהגשה, אתה מסכים ל-Omi",
+    "bySubmittingYouAgreeToOmi": "בהגשה, אתה מסכים ל-小蜗",
     "@bySubmittingYouAgreeToOmi": {
         "description": "Text before Terms & Privacy Policy link"
     },
@@ -4458,7 +4458,7 @@
     "@issueActivatingApp": {
         "description": "Dialog description for activation error"
     },
-    "dataAccessNoticeDescription": "אפליקציה זו תגיע לגישה לנתונים שלך. Omi AI אינה אחראית לאופן השימוש, השינוי או המחיקה של הנתונים שלך על ידי אפליקציה זו.",
+    "dataAccessNoticeDescription": "אפליקציה זו תגיע לגישה לנתונים שלך. 小蜗 AI אינה אחראית לאופן השימוש, השינוי או המחיקה של הנתונים שלך על ידי אפליקציה זו.",
     "@dataAccessNoticeDescription": {
         "description": "Description for data access notice dialog"
     },
@@ -4590,15 +4590,15 @@
             }
         }
     },
-    "omiApiKeys": "מפתחות API של Omi",
+    "omiApiKeys": "מפתחות API של 小蜗",
     "@omiApiKeys": {
         "description": "Dialog title for API keys info"
     },
-    "apiKeysDescription": "מפתחות API משמשים לאימות כאשר האפליקציה שלך תקשרת עם שרת Omi. הם מאפשרים לאפליקציה שלך ליצור זיכרונות ולגשת לשירותי Omi אחרים בצורה מאובטחת.",
+    "apiKeysDescription": "מפתחות API משמשים לאימות כאשר האפליקציה שלך תקשרת עם שרת 小蜗. הם מאפשרים לאפליקציה שלך ליצור זיכרונות ולגשת לשירותי 小蜗 אחרים בצורה מאובטחת.",
     "@apiKeysDescription": {
         "description": "Description of what API keys are used for"
     },
-    "aboutOmiApiKeys": "אודות מפתחות API של Omi",
+    "aboutOmiApiKeys": "אודות מפתחות API של 小蜗",
     "@aboutOmiApiKeys": {
         "description": "Tooltip for API keys info button"
     },
@@ -4929,9 +4929,9 @@
             }
         }
     },
-    "omiTraining": "הדרכה של Omi",
+    "omiTraining": "הדרכה של 小蜗",
     "@omiTraining": {
-        "description": "Title for the Omi Training page/section"
+        "description": "Title for the 小蜗 Training page/section"
     },
     "trainingDataProgram": "תוכנית נתוני הדרכה",
     "@trainingDataProgram": {
@@ -4939,7 +4939,7 @@
     },
     "getOmiUnlimitedFree": "קבל Omi Pro בחינם על ידי תרומת הנתונים שלך לאימון מודלי AI.",
     "@getOmiUnlimitedFree": {
-        "description": "Description for getting Omi Unlimited free by contributing data"
+        "description": "Description for getting 小蜗 Unlimited free by contributing data"
     },
     "trainingDataBullets": "• הנתונים שלך עוזרים לשפר את מודלי ה-AI\n• רק נתונים לא רגישים משותפים",
     "@trainingDataBullets": {
@@ -5092,9 +5092,9 @@
     "@unlimitedConversations": {
         "description": "Feature: unlimited conversations"
     },
-    "askOmiAnything": "שאל את Omi כל דבר על חייך",
+    "askOmiAnything": "שאל את 小蜗 כל דבר על חייך",
     "@askOmiAnything": {
-        "description": "Feature: ask Omi anything"
+        "description": "Feature: ask 小蜗 anything"
     },
     "unlockOmiInfiniteMemory": "זיכרונות ללא הגבלה",
     "@unlockOmiInfiniteMemory": {
@@ -5305,7 +5305,7 @@
     "@minutes": {
         "description": "Unit label for minutes"
     },
-    "omiHas": "ל-Omi יש:",
+    "omiHas": "ל-小蜗 יש:",
     "@omiHas": {
         "description": "Fallback text for share stats when period is unknown"
     },
@@ -5488,7 +5488,7 @@
     "@on": {
         "description": "Toggle state label when enabled"
     },
-    "storeAudioDescription": "אפשר להפעיל שיחות אחרונות מיד מהטלפון. Omi שומר את ההקלטות מ-7 הימים האחרונים, עד 2 GB, ותמיד שומר שמע שעדיין לא הועלה. בחרו תמיד כדי לשמור הכול.",
+    "storeAudioDescription": "אפשר להפעיל שיחות אחרונות מיד מהטלפון. 小蜗 שומר את ההקלטות מ-7 הימים האחרונים, עד 2 GB, ותמיד שומר שמע שעדיין לא הועלה. בחרו תמיד כדי לשמור הכול.",
     "@storeAudioDescription": {
         "description": "storeAudioDescription label"
     },
@@ -5791,9 +5791,9 @@
     "@enableApps": {
         "description": "Menu item text to navigate to apps page and enable more chat apps"
     },
-    "omiAppName": "Omi",
+    "omiAppName": "小蜗",
     "@omiAppName": {
-        "description": "The Omi app/assistant name shown in chat app selection"
+        "description": "The 小蜗 app/assistant name shown in chat app selection"
     },
     "showMore": "הצג עוד ↓",
     "@showMore": {
@@ -5823,21 +5823,21 @@
     "@checkingAppleWatch": {
         "description": "Loading text while checking Apple Watch status"
     },
-    "installOmiOnAppleWatch": "התקן Omi ב-\nApple Watch",
+    "installOmiOnAppleWatch": "התקן 小蜗 ב-\nApple Watch",
     "@installOmiOnAppleWatch": {
-        "description": "Title prompting user to install Omi on Apple Watch"
+        "description": "Title prompting user to install 小蜗 on Apple Watch"
     },
-    "installOmiOnAppleWatchDescription": "כדי להשתמש ב-Apple Watch שלך עם Omi, תחילה עליך להתקין את אפליקציית Omi בשעון שלך.",
+    "installOmiOnAppleWatchDescription": "כדי להשתמש ב-Apple Watch שלך עם 小蜗, תחילה עליך להתקין את אפליקציית 小蜗 בשעון שלך.",
     "@installOmiOnAppleWatchDescription": {
-        "description": "Description explaining need to install Omi app on watch"
+        "description": "Description explaining need to install 小蜗 app on watch"
     },
-    "openOmiOnAppleWatch": "פתח Omi ב-\nApple Watch",
+    "openOmiOnAppleWatch": "פתח 小蜗 ב-\nApple Watch",
     "@openOmiOnAppleWatch": {
-        "description": "Title prompting user to open Omi on Apple Watch"
+        "description": "Title prompting user to open 小蜗 on Apple Watch"
     },
-    "openOmiOnAppleWatchDescription": "אפליקציית Omi מותקנת ב-Apple Watch שלך. פתח אותה והקש Start כדי להתחיל.",
+    "openOmiOnAppleWatchDescription": "אפליקציית 小蜗 מותקנת ב-Apple Watch שלך. פתח אותה והקש Start כדי להתחיל.",
     "@openOmiOnAppleWatchDescription": {
-        "description": "Description explaining Omi is installed and user should open it"
+        "description": "Description explaining 小蜗 is installed and user should open it"
     },
     "openWatchApp": "פתח אפליקציית Watch",
     "@openWatchApp": {
@@ -5847,7 +5847,7 @@
     "@iveInstalledAndOpenedTheApp": {
         "description": "Button text confirming user has installed and opened the app"
     },
-    "unableToOpenWatchApp": "לא ניתן לפתוח אפליקציית Apple Watch. אנא פתח ידנית את אפליקציית Watch בשעון Apple Watch שלך והתקן את Omi מסעיף \"Available Apps\".",
+    "unableToOpenWatchApp": "לא ניתן לפתוח אפליקציית Apple Watch. אנא פתח ידנית את אפליקציית Watch בשעון Apple Watch שלך והתקן את 小蜗 מסעיף \"Available Apps\".",
     "@unableToOpenWatchApp": {
         "description": "Error message when Watch app cannot be opened automatically"
     },
@@ -5855,7 +5855,7 @@
     "@appleWatchConnectedSuccessfully": {
         "description": "Success message when Apple Watch connects"
     },
-    "appleWatchNotReachable": "Apple Watch עדיין לא זמין. אנא ודא שאפליקציית Omi פתוחה בשעון שלך.",
+    "appleWatchNotReachable": "Apple Watch עדיין לא זמין. אנא ודא שאפליקציית 小蜗 פתוחה בשעון שלך.",
     "@appleWatchNotReachable": {
         "description": "Error message when Apple Watch is not reachable"
     },
@@ -5969,9 +5969,9 @@
     "@noSummary": {
         "description": "Message when no summary is available"
     },
-    "updateOmiFirmware": "עדכן firmware של Omi",
+    "updateOmiFirmware": "עדכן firmware של 小蜗",
     "@updateOmiFirmware": {
-        "description": "Button text to update Omi device firmware"
+        "description": "Button text to update 小蜗 device firmware"
     },
     "anErrorOccurredTryAgain": "ארעה שגיאה. אנא נסה שוב.",
     "@anErrorOccurredTryAgain": {
@@ -6214,7 +6214,7 @@
     "@wrappedNoDataAvailable": {
         "description": "Shown when wrapped result is null"
     },
-    "wrappedOmiLifeRecap": "סיכום החיים של Omi",
+    "wrappedOmiLifeRecap": "סיכום החיים של 小蜗",
     "@wrappedOmiLifeRecap": {
         "description": "Subtitle on the intro card"
     },
@@ -6222,7 +6222,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "ה-2025 שלי, זכור על ידי Omi ✨ omi.me/wrapped",
+    "wrappedShareText": "ה-2025 שלי, זכור על ידי 小蜗 ✨ omi.me/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -6250,7 +6250,7 @@
     "@wrappedMy2025": {
         "description": "Title text for shareable image"
     },
-    "wrappedRememberedByOmi": "זכור על ידי Omi",
+    "wrappedRememberedByOmi": "זכור על ידי 小蜗",
     "@wrappedRememberedByOmi": {
         "description": "Subtitle text for shareable image"
     },
@@ -6534,7 +6534,7 @@
     "@notificationFrequency": {
         "description": "Section header for notification frequency settings"
     },
-    "controlNotificationFrequency": "שלוט בתדירות של הודעות Omi פרואקטיביות שלך.",
+    "controlNotificationFrequency": "שלוט בתדירות של הודעות 小蜗 פרואקטיביות שלך.",
     "@controlNotificationFrequency": {
         "description": "Description for notification frequency control"
     },
@@ -6566,7 +6566,7 @@
     "@dailyScoreExplanation": {
         "description": "Explanation of how daily score is calculated"
     },
-    "notificationFrequencyDescription": "שלוט בתדירות של הודעות ותזכורות פרואקטיביות של Omi.",
+    "notificationFrequencyDescription": "שלוט בתדירות של הודעות ותזכורות פרואקטיביות של 小蜗.",
     "@notificationFrequencyDescription": {
         "description": "Description text for notification frequency section"
     },
@@ -6836,7 +6836,7 @@
     "@noRecordings": {
         "description": "Empty state title when there are no recordings"
     },
-    "audioFromOmiWillAppearHere": "אודיו מהמכשיר Omi שלך יופיע כאן",
+    "audioFromOmiWillAppearHere": "אודיו מהמכשיר 小蜗 שלך יופיע כאן",
     "@audioFromOmiWillAppearHere": {
         "description": "Empty state description for recordings"
     },
@@ -7243,9 +7243,9 @@
             }
         }
     },
-    "omiTranscriptionOptimized": "התמלול החי של Omi בנוי לשיחות בזמן אמת ומציין מי אמר מה.",
+    "omiTranscriptionOptimized": "התמלול החי של 小蜗 בנוי לשיחות בזמן אמת ומציין מי אמר מה.",
     "@omiTranscriptionOptimized": {
-        "description": "Description of Omi transcription features"
+        "description": "Description of 小蜗 transcription features"
     },
     "reset": "איפוס",
     "@reset": {
@@ -7365,7 +7365,7 @@
     "@writeReviewOptional": {
         "description": "Hint text for review input field"
     },
-    "setupQuestionsIntro": "עזור לנו לשפר את Omi על ידי מענה לכמה שאלות. 🫶 💜",
+    "setupQuestionsIntro": "עזור לנו לשפר את 小蜗 על ידי מענה לכמה שאלות. 🫶 💜",
     "@setupQuestionsIntro": {
         "description": "Intro text for setup questions page"
     },
@@ -7373,9 +7373,9 @@
     "@setupQuestionProfession": {
         "description": "Question about profession"
     },
-    "setupQuestionUsage": "2. איפה אתה מתכנן להשתמש ב-Omi שלך?",
+    "setupQuestionUsage": "2. איפה אתה מתכנן להשתמש ב-小蜗 שלך?",
     "@setupQuestionUsage": {
-        "description": "Question about Omi usage location"
+        "description": "Question about 小蜗 usage location"
     },
     "setupQuestionAge": "3. מה טווח הגיל שלך?",
     "@setupQuestionAge": {
@@ -7842,7 +7842,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -7852,7 +7852,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -8019,8 +8019,8 @@
         "description": "Title for low battery notification"
     },
     "lowBatteryAlertBody": "הסוללה שלך ב-{level}%. הגיע הזמן לטעון! 🔋",
-    "batteryFullyChargedTitle": "Omi טעון לגמרי",
-    "batteryFullyChargedBody": "מכשיר Omi שלך טעון לגמרי. אפשר לנתק אותו!",
+    "batteryFullyChargedTitle": "小蜗 טעון לגמרי",
+    "batteryFullyChargedBody": "מכשיר 小蜗 שלך טעון לגמרי. אפשר לנתק אותו!",
     "@lowBatteryAlertBody": {
         "description": "Body text for low battery notification",
         "placeholders": {
@@ -8029,11 +8029,11 @@
             }
         }
     },
-    "deviceDisconnectedNotificationTitle": "התקן Omi שלך התנתק",
+    "deviceDisconnectedNotificationTitle": "התקן 小蜗 שלך התנתק",
     "@deviceDisconnectedNotificationTitle": {
         "description": "Title for device disconnected notification"
     },
-    "deviceDisconnectedNotificationBody": "אנא התחבר מחדש כדי להמשיך להשתמש ב-Omi שלך.",
+    "deviceDisconnectedNotificationBody": "אנא התחבר מחדש כדי להמשיך להשתמש ב-小蜗 שלך.",
     "@deviceDisconnectedNotificationBody": {
         "description": "Body text for device disconnected notification"
     },
@@ -8041,7 +8041,7 @@
     "@firmwareUpdateAvailable": {
         "description": "Title for firmware update available dialog"
     },
-    "firmwareUpdateAvailableDescription": "עדכון קושחה חדש ({version}) זמין להתקן Omi שלך. האם תרצה לעדכן כעת?",
+    "firmwareUpdateAvailableDescription": "עדכון קושחה חדש ({version}) זמין להתקן 小蜗 שלך. האם תרצה לעדכן כעת?",
     "@firmwareUpdateAvailableDescription": {
         "description": "Description for firmware update dialog with version parameter",
         "placeholders": {
@@ -8096,9 +8096,9 @@
     "@almostDone": {
         "description": "Migration is almost complete"
     },
-    "omiSays": "Omi אומר",
+    "omiSays": "小蜗 אומר",
     "@omiSays": {
-        "description": "Notification title for omi app messages"
+        "description": "Notification title for 小蜗 app messages"
     },
     "analyzingYourData": "ניתוח הנתונים שלך…",
     "@analyzingYourData": {
@@ -8435,9 +8435,9 @@
     "@nextButton": {
         "description": "Button text to proceed to next step"
     },
-    "connectOmiDevice": "חבר התקן Omi",
+    "connectOmiDevice": "חבר התקן 小蜗",
     "@connectOmiDevice": {
-        "description": "Button text to connect Omi device"
+        "description": "Button text to connect 小蜗 device"
     },
     "planSwitchingDescriptionWithTitle": "אתה עובר מתוכנית Unlimited ל-{title}.",
     "@planSwitchingDescriptionWithTitle": {
@@ -8476,9 +8476,9 @@
     "@transcriptionJsonPlaceholder": {
         "description": "JSON configuration placeholder hint text in transcription settings"
     },
-    "transcriptionSourceOmi": "Omi",
+    "transcriptionSourceOmi": "小蜗",
     "@transcriptionSourceOmi": {
-        "description": "Tab title for Omi transcription source option"
+        "description": "Tab title for 小蜗 transcription source option"
     },
     "pricePlaceholder": "0.00",
     "@pricePlaceholder": {
@@ -8518,7 +8518,7 @@
             }
         }
     },
-    "actionItemReminderTitle": "תזכורת Omi",
+    "actionItemReminderTitle": "תזכורת 小蜗",
     "@actionItemReminderTitle": {
         "description": "Title for action item reminder notifications"
     },
@@ -8528,7 +8528,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -8538,7 +8538,7 @@
         "placeholders": {
             "deviceName": {
                 "type": "String",
-                "example": "Omi"
+                "example": "小蜗"
             }
         }
     },
@@ -8562,7 +8562,7 @@
     "@onboardingComplete": {
         "description": "Onboarding step title for completion"
     },
-    "onboardingWelcomeToOmi": "ברוכים הבאים ל-Omi",
+    "onboardingWelcomeToOmi": "ברוכים הבאים ל-小蜗",
     "@onboardingWelcomeToOmi": {
         "description": "Onboarding step description for sign in"
     },
@@ -8701,9 +8701,9 @@
     },
     "accountSignInMethods": "דרכי כניסה",
     "accountAddSignInMethod": "הוספת דרך כניסה",
-    "accountAddSignInMethodDetails": "אפשר להוסיף דרך כניסה לחשבון Omi הזה. התוכנית, ההקלטות והאינטגרציות יישארו בחשבון הזה.",
+    "accountAddSignInMethodDetails": "אפשר להוסיף דרך כניסה לחשבון 小蜗 הזה. התוכנית, ההקלטות והאינטגרציות יישארו בחשבון הזה.",
     "accountSignInConflictTitle": "דרך הכניסה הזו משויכת לחשבון אחר",
-    "accountSignInConflictDetails": "החיבור לחשבון הזה נשאר פעיל. כל חשבון Omi שומר על התוכנית, ההקלטות והאינטגרציות שלו.",
+    "accountSignInConflictDetails": "החיבור לחשבון הזה נשאר פעיל. כל חשבון 小蜗 שומר על התוכנית, ההקלטות והאינטגרציות שלו.",
     "accountSignInMethodAdded": "דרך הכניסה נוספה",
     "authFailedToLinkGoogle": "כישלון בקישור עם Google, אנא נסה שוב.",
     "@authFailedToLinkGoogle": {
@@ -9317,7 +9317,7 @@
     },
     "mcpConnectionFailed": "חיבור לשרת MCP נכשל",
     "authorizingMcpServer": "מאשר…",
-    "whereDidYouHearAboutOmi": "איך גילית את Omi?",
+    "whereDidYouHearAboutOmi": "איך גילית את 小蜗?",
     "tiktok": "TikTok",
     "youtube": "YouTube",
     "instagram": "Instagram",
@@ -9338,21 +9338,21 @@
     "pairNewDevice": "חבר התקן חדש",
     "dontSeeYourDevice": "לא רואה את ההתקן שלך?",
     "reportAnIssue": "דווח על בעיה",
-    "pairingTitleOmi": "הפעל את Omi",
+    "pairingTitleOmi": "הפעל את 小蜗",
     "@pairingTitleOmi": {
-        "description": "Pairing title for Omi device"
+        "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "לחץ על הכפתור עד ש-Omi ירטוט. נורה אדומה פירושה שהמכשיר מופעל ומוכן לצימוד.",
+    "pairingDescOmi": "לחץ על הכפתור עד ש-小蜗 ירטוט. נורה אדומה פירושה שהמכשיר מופעל ומוכן לצימוד.",
     "@pairingDescOmi": {
-        "description": "Pairing description for Omi device"
+        "description": "Pairing description for 小蜗 device"
     },
-    "pairingTitleOmiDevkit": "הכנס את Omi DevKit למצב זיווג",
+    "pairingTitleOmiDevkit": "הכנס את 小蜗 DevKit למצב זיווג",
     "@pairingTitleOmiDevkit": {
-        "description": "Pairing title for Omi DevKit"
+        "description": "Pairing title for 小蜗 DevKit"
     },
     "pairingDescOmiDevkit": "לחץ על הכפתור פעם אחת כדי להפעיל. ה-LED יהבהב בסגול כשהוא במצב זיווג.",
     "@pairingDescOmiDevkit": {
-        "description": "Pairing description for Omi DevKit"
+        "description": "Pairing description for 小蜗 DevKit"
     },
     "pairingTitleOmiGlass": "הפעל את Omi Glass",
     "@pairingTitleOmiGlass": {
@@ -9406,7 +9406,7 @@
     "@pairingTitleAppleWatch": {
         "description": "Pairing title for Apple Watch"
     },
-    "pairingDescAppleWatch": "התקן ופתח את אפליקציית Omi ב-Apple Watch שלך, לאחר מכן הקש על חיבור באפליקציה.",
+    "pairingDescAppleWatch": "התקן ופתח את אפליקציית 小蜗 ב-Apple Watch שלך, לאחר מכן הקש על חיבור באפליקציה.",
     "@pairingDescAppleWatch": {
         "description": "Pairing description for Apple Watch"
     },
@@ -9500,7 +9500,7 @@
     "@onboardingWhatIKnowAboutYouTitle": {
         "description": "Title for onboarding step that previews the memory graph"
     },
-    "onboardingWhatIKnowAboutYouDescription": "מפה זו מתעדכנת כש-Omi לומד מהשיחות שלך.",
+    "onboardingWhatIKnowAboutYouDescription": "מפה זו מתעדכנת כש-小蜗 לומד מהשיחות שלך.",
     "@onboardingWhatIKnowAboutYouDescription": {
         "description": "Description for onboarding memory graph preview step"
     },
@@ -9554,7 +9554,7 @@
         "description": "Confirmation dialog message for cleaning today task deadlines"
     },
     "tasksOverdue": "逾期",
-    "phoneCallsWithOmi": "שיחות טלפון עם Omi",
+    "phoneCallsWithOmi": "שיחות טלפון עם 小蜗",
     "phoneCallsSubtitle": "השתמש בשיחות עם תמלול בזמן אמת",
     "phoneSetupStep1Title": "אמת את מספר הטלפון שלך",
     "phoneSetupStep1Subtitle": "נתקשר אליך כדי לאשר שזה שלך",
@@ -9659,11 +9659,11 @@
     "@showTasksOnHomepage": {
         "description": "Description for show tasks toggle in developer settings"
     },
-    "phoneCallsUnlimitedOnly": "שיחות טלפון דרך Omi",
+    "phoneCallsUnlimitedOnly": "שיחות טלפון דרך 小蜗",
     "@phoneCallsUnlimitedOnly": {
         "description": "Title for the phone calls upsell sheet shown to non-unlimited users"
     },
-    "phoneCallsUpsellSubtitle": "בצע שיחות דרך Omi וקבל תמלול בזמן אמת, סיכומים אוטומטיים ועוד. זמין אך ורק למנויי תוכנית Unlimited.",
+    "phoneCallsUpsellSubtitle": "בצע שיחות דרך 小蜗 וקבל תמלול בזמן אמת, סיכומים אוטומטיים ועוד. זמין אך ורק למנויי תוכנית Unlimited.",
     "@phoneCallsUpsellSubtitle": {
         "description": "Subtitle explaining phone calls feature on upsell sheet"
     },
@@ -9732,7 +9732,7 @@
     "fairUse3Day": "3 ימים מתגלגל",
     "fairUseWeekly": "שבוע מתגלגל",
     "fairUseAboutTitle": "אודות שימוש הוגן",
-    "fairUseAboutBody": "Omi נבנה לשיחות אישיות, פגישות ואינטראקציות חיות. השימוש נמדד לפי זמן הדיבור, לא לפי זמן החיבור. אם השימוש שלך גבוה בהרבה משימוש אישי רגיל, תקבל קודם אזהרה. שימוש כבד ומתמשך עלול להאט או להגביל את התמלול.",
+    "fairUseAboutBody": "小蜗 נבנה לשיחות אישיות, פגישות ואינטראקציות חיות. השימוש נמדד לפי זמן הדיבור, לא לפי זמן החיבור. אם השימוש שלך גבוה בהרבה משימוש אישי רגיל, תקבל קודם אזהרה. שימוש כבד ומתמשך עלול להאט או להגביל את התמלול.",
     "fairUseCaseRefCopied": "{caseRef} הועתק",
     "@fairUseCaseRefCopied": {
         "description": "Snackbar message when case reference is copied to clipboard",
@@ -9774,7 +9774,7 @@
         }
     },
     "improveConnectionTitle": "שפר חיבור",
-    "improveConnectionContent": "שיפרנו את אופן החיבור של Omi להתקן שלך. כדי להפעיל זאת, אנא עבור לעמוד פרטי ההתקן, הקש על \"ניתוק התקן\", ואז חבר את ההתקן שלך שוב.",
+    "improveConnectionContent": "שיפרנו את אופן החיבור של 小蜗 להתקן שלך. כדי להפעיל זאת, אנא עבור לעמוד פרטי ההתקן, הקש על \"ניתוק התקן\", ואז חבר את ההתקן שלך שוב.",
     "improveConnectionAction": "הבנתי",
     "clockSkewWarning": "שעון ההתקן שלך מופקע ב-~{minutes} דקות. בדוק את הגדרות התאריך והשעה שלך.",
     "@clockSkewWarning": {
@@ -9784,7 +9784,7 @@
             }
         }
     },
-    "omisStorage": "אחסון של Omi",
+    "omisStorage": "אחסון של 小蜗",
     "@omisStorage": {
         "description": "Label for device storage tier in sync pipeline"
     },
@@ -9837,7 +9837,7 @@
     "@cancelSyncQuestion": {
         "description": "Title for cancel sync confirmation dialog"
     },
-    "phoneStorageDesc": "כאשר Omi מתחבר מחדש, הקלטות מועברות באופן אוטומטי לטלפון שלך כאזור החזקה זמני לפני העלאה.",
+    "phoneStorageDesc": "כאשר 小蜗 מתחבר מחדש, הקלטות מועברות באופן אוטומטי לטלפון שלך כאזור החזקה זמני לפני העלאה.",
     "@phoneStorageDesc": {
         "description": "Description of phone storage in sync info sheet"
     },
@@ -9873,11 +9873,11 @@
     "@permissionEnable": {
         "description": "Action text to enable a permission"
     },
-    "permissionsPageDescription": "Omi משתמש בהרשאות אלה כדי להתחבר למכשיר שלך, להקליט שמע, להמשיך לפעול ברקע, לשלוח תזכורות ולרשום איפה התקיימו השיחות.",
+    "permissionsPageDescription": "小蜗 משתמש בהרשאות אלה כדי להתחבר למכשיר שלך, להקליט שמע, להמשיך לפעול ברקע, לשלוח תזכורות ולרשום איפה התקיימו השיחות.",
     "@permissionsPageDescription": {
         "description": "Description text shown at the bottom of the permissions page"
     },
-    "permissionsRequiredDescription": "Omi זקוק לכמה הרשאות כדי לפעול כראוי. אנא הענק אותן כדי להמשיך.",
+    "permissionsRequiredDescription": "小蜗 זקוק לכמה הרשאות כדי לפעול כראוי. אנא הענק אותן כדי להמשיך.",
     "@permissionsRequiredDescription": {
         "description": "Description for the permissions interstitial screen"
     },
@@ -10002,7 +10002,7 @@
     "@feedbackTitleFoundAlternative": {
         "description": "Feedback title when cancel reason is found alternative"
     },
-    "feedbackTitleNotUsing": "מה יגרום לך להשתמש ב-Omi יותר?",
+    "feedbackTitleNotUsing": "מה יגרום לך להשתמש ב-小蜗 יותר?",
     "@feedbackTitleNotUsing": {
         "description": "Feedback title when cancel reason is not using enough"
     },
@@ -10026,7 +10026,7 @@
     "@feedbackSubtitleFoundAlternative": {
         "description": "Feedback subtitle for found alternative"
     },
-    "feedbackSubtitleNotUsing": "אנחנו רוצים להפוך את Omi לשימושי יותר עבורך.",
+    "feedbackSubtitleNotUsing": "אנחנו רוצים להפוך את 小蜗 לשימושי יותר עבורך.",
     "@feedbackSubtitleNotUsing": {
         "description": "Feedback subtitle for not using enough"
     },
@@ -10143,20 +10143,20 @@
     "tasksSelectAll": "בחר הכל",
     "tasksDeleteSelected": "מחק {count} משימה(ות)",
     "tasksMarkComplete": "סומן כהושלם",
-    "appleHealthManageNote": "Omi ניגש ל-Apple Health דרך מסגרת העבודה HealthKit של Apple. ניתן לבטל את הגישה בכל עת בהגדרות iOS.",
+    "appleHealthManageNote": "小蜗 ניגש ל-Apple Health דרך מסגרת העבודה HealthKit של Apple. ניתן לבטל את הגישה בכל עת בהגדרות iOS.",
     "appleHealthConnectCta": "התחבר ל-Apple Health",
     "appleHealthDisconnectCta": "נתק את Apple Health",
     "appleHealthConnectedBadge": "מחובר",
     "appleHealthFeatureChatTitle": "צ'אט על הבריאות שלך",
-    "appleHealthFeatureChatDesc": "שאל את Omi על הצעדים, השינה, הדופק והאימונים שלך.",
+    "appleHealthFeatureChatDesc": "שאל את 小蜗 על הצעדים, השינה, הדופק והאימונים שלך.",
     "appleHealthFeatureReadOnlyTitle": "גישת קריאה בלבד",
-    "appleHealthFeatureReadOnlyDesc": "Omi לעולם לא כותב ל-Apple Health ולא משנה את הנתונים שלך.",
+    "appleHealthFeatureReadOnlyDesc": "小蜗 לעולם לא כותב ל-Apple Health ולא משנה את הנתונים שלך.",
     "appleHealthFeatureSecureTitle": "סנכרון מאובטח",
-    "appleHealthFeatureSecureDesc": "נתוני Apple Health שלך מסונכרנים באופן פרטי לחשבון Omi.",
+    "appleHealthFeatureSecureDesc": "נתוני Apple Health שלך מסונכרנים באופן פרטי לחשבון 小蜗.",
     "appleHealthDeniedTitle": "הגישה ל-Apple Health נדחתה",
-    "appleHealthDeniedBody": "ל-Omi אין הרשאה לקרוא את נתוני Apple Health שלך. הפעל אותה בהגדרות iOS ← פרטיות ואבטחה ← Health ← Omi.",
+    "appleHealthDeniedBody": "ל-小蜗 אין הרשאה לקרוא את נתוני Apple Health שלך. הפעל אותה בהגדרות iOS ← פרטיות ואבטחה ← Health ← 小蜗.",
     "deleteFlowReasonTitle": "למה אתה עוזב?",
-    "deleteFlowReasonSubtitle": "המשוב שלך עוזר לנו לשפר את Omi עבור כולם.",
+    "deleteFlowReasonSubtitle": "המשוב שלך עוזר לנו לשפר את 小蜗 עבור כולם.",
     "deleteReasonPrivacy": "חששות פרטיות",
     "deleteReasonNotUsing": "לא משתמש בו מספיק",
     "deleteReasonMissingFeatures": "חסרות תכונות שאני צריך",
@@ -10164,15 +10164,15 @@
     "deleteReasonFoundAlternative": "משתמש במשהו אחר",
     "deleteReasonTakingBreak": "סתם לוקח הפסקה",
     "deleteReasonOther": "אחר",
-    "deletePauseInsteadTitle": "להשהות את Omi במקום למחוק?",
+    "deletePauseInsteadTitle": "להשהות את 小蜗 במקום למחוק?",
     "deletePauseInsteadSubtitle": "הפסיקו את ההקלטה ושמרו הכול. אפשר לחזור בכל עת.",
     "deletePauseRecordingLine": "ההקלטה תיפסק. בזמן היעדרכם לא יוקלט דבר חדש.",
     "deletePauseKeepLine": "הזיכרונות, השיחות והאפליקציות שלכם יישארו בדיוק כפי שהם.",
     "deletePauseReturnLine": "תישארו מחוברים. תוכלו לחדש את ההקלטה בכל עת. המינוי שלכם ימשיך ללא שינוי.",
-    "pauseOmiButton": "השהיית Omi",
+    "pauseOmiButton": "השהיית 小蜗",
     "continueDeletingButton": "המשך המחיקה",
     "deleteFlowFeedbackTitle": "ספר לנו עוד",
-    "deleteFlowFeedbackSubtitle": "מה היה גורם ל-Omi לעבוד עבורך?",
+    "deleteFlowFeedbackSubtitle": "מה היה גורם ל-小蜗 לעבוד עבורך?",
     "deleteFlowFeedbackHint": "אופציונלי — המחשבות שלך עוזרות לנו לבנות מוצר טוב יותר.",
     "deleteFlowConfirmTitle": "למחוק את החשבון שלך?",
     "deleteFlowConfirmSubtitle": "לא ניתן לבטל פעולה זו, גם לא על ידי התמיכה.",
@@ -10221,13 +10221,13 @@
     "chatUsageCostNoLimit": "צ'אט: {used} נוצל החודש",
     "chatUsageMessages": "צ'אט: {used} / {limit} הודעות החודש",
     "chatUsageMessagesNoLimit": "צ'אט: {used} הודעות החודש",
-    "chatQuotaSubtitle": "AI chat messages used with Omi this month.",
-    "chatQuotaExceededReply": "הגעת למגבלה החודשית שלך. שדרג כדי להמשיך לשוחח עם Omi ללא הגבלות.",
+    "chatQuotaSubtitle": "AI chat messages used with 小蜗 this month.",
+    "chatQuotaExceededReply": "הגעת למגבלה החודשית שלך. שדרג כדי להמשיך לשוחח עם 小蜗 ללא הגבלות.",
     "batteryHistory": "סוללה",
     "day": "יום",
     "noBatteryDataYet": "אין עדיין נתוני סוללה",
     "week": "שבוע",
-    "voiceResponseAudio": "קרא את תגובת Omi בקול",
+    "voiceResponseAudio": "קרא את תגובת 小蜗 בקול",
     "voiceResponseMode": "תגובה קולית",
     "voiceResponseModeTitle": "מתי לקרוא תשובות",
     "voiceResponseOff": "כבוי",
@@ -10239,7 +10239,7 @@
         "description": "Section header for memory knowledge graph on home page"
     },
     "voiceMode": "מצב קולי",
-    "quickActionAskOmi": "שאל את Omi כל דבר",
+    "quickActionAskOmi": "שאל את 小蜗 כל דבר",
     "record": "הקלט",
     "stop": "עצור",
     "recordWithPhoneMic": "הקלט עם מיקרופון הטלפון",
@@ -10273,28 +10273,28 @@
     "syncStatusWaiting": "ממתין לסנכרון",
     "syncStatusRetrying": "העיבוד נכשל — מנסה שוב",
     "syncStatusFailed": "נכשל — הקש על נסה שוב",
-    "syncStatusTooOld": "ישן מדי לסנכרון — Omi לא יכול לקבל אותו",
+    "syncStatusTooOld": "ישן מדי לסנכרון — 小蜗 לא יכול לקבל אותו",
     "syncStatusFileUnavailable": "הקובץ אינו זמין",
-    "syncStatusUploaded": "הועלה · בעיבוד ב-Omi",
+    "syncStatusUploaded": "הועלה · בעיבוד ב-小蜗",
     "noRecordingsYet": "אין הקלטות עדיין",
     "syncInProgress": "מתבצע סנכרון",
     "deleteWhileProcessingTitle": "עדיין בעיבוד",
-    "deleteWhileProcessingMessage": "ההקלטה הזו כבר הועלתה ו-Omi מעבד אותה. מחיקה כאן מסירה את העותק שבטלפון. אם העיבוד ייכשל, Omi לא יוכל לנסות שוב מהטלפון הזה.",
+    "deleteWhileProcessingMessage": "ההקלטה הזו כבר הועלתה ו-小蜗 מעבד אותה. מחיקה כאן מסירה את העותק שבטלפון. אם העיבוד ייכשל, 小蜗 לא יוכל לנסות שוב מהטלפון הזה.",
     "syncCardAllBackedUp": "כל ההקלטות סונכרנו",
     "syncCardReadyCount": "{count, plural, one{הקלטה אחת מוכנה לסנכרון} two{2 הקלטות מוכנות לסנכרון} many{{count} הקלטות מוכנות לסנכרון} other{{count} הקלטות מוכנות לסנכרון}}",
-    "syncCardProcessing": "בעיבוד ב-Omi…",
+    "syncCardProcessing": "בעיבוד ב-小蜗…",
     "syncCardWaitingInternet": "ממתין לאינטרנט",
     "syncCardNeedsAttention": "{count, plural, one{הקלטה אחת דורשת תשומת לב} two{2 הקלטות דורשות תשומת לב} many{{count} הקלטות דורשות תשומת לב} other{{count} הקלטות דורשות תשומת לב}}",
-    "syncFlowIntro": "ההקלטות מועברות מהמכשיר שלך לטלפון הזה ונשמרות מקומית, ולאחר מכן מועלות לשרת של Omi, שם הן מתומללות והופכות לשיחות.",
+    "syncFlowIntro": "ההקלטות מועברות מהמכשיר שלך לטלפון הזה ונשמרות מקומית, ולאחר מכן מועלות לשרת של 小蜗, שם הן מתומללות והופכות לשיחות.",
     "syncStepUpload": "סנכרון",
-    "syncStepUploadDesc": "ההקלטה שלך נשלחת לשרת של Omi",
+    "syncStepUploadDesc": "ההקלטה שלך נשלחת לשרת של 小蜗",
     "syncStepProcess": "תמלול",
-    "syncStepProcessDesc": "Omi הופך את האודיו לשיחה",
+    "syncStepProcessDesc": "小蜗 הופך את האודיו לשיחה",
     "syncStepBackedUp": "השיחה מוכנה",
     "syncStepBackedUpDesc": "תמצא אותה תחת שיחות",
     "syncFailureFootnote": "אם העיבוד נכשל, ההקלטה תנוסה שוב באופן אוטומטי בסנכרון הבא.",
     "syncStatusConversationCreated": "השיחה נוצרה",
-    "syncCardUploadingTitle": "מעלה ל-Omi",
+    "syncCardUploadingTitle": "מעלה ל-小蜗",
     "syncCardDownloadingTitle": "מוריד מהמכשיר שלך",
     "syncStatusOnDevice": "במכשיר שלך",
     "syncStatusDownloadingFromDevice": "מוריד מהמכשיר שלך",
@@ -10306,7 +10306,7 @@
     "syncProcessingBackgroundHint": "התהליך נמשך ברקע — אפשר לצאת מהמסך הזה.",
     "syncCardRateLimited": "הגעת למגבלת השימוש ההוגן — הסנכרון יתחדש באופן אוטומטי",
     "syncCardThrottlePaused": "הסנכרון הושהה לזמן קצר — הוא יתחדש אוטומטית",
-    "syncCardBackendBusy": "השרתים של Omi עמוסים — ההקלטות שלך יסונכרנו ברגע שתתפנה תפוסה",
+    "syncCardBackendBusy": "השרתים של 小蜗 עמוסים — ההקלטות שלך יסונכרנו ברגע שתתפנה תפוסה",
     "unableToDetermineFirmwareVersion": "לא ניתן לקבוע את גרסת הקושחה הנוכחית",
     "applyCodeToCurrentPlan": "החל על התוכנית הנוכחית",
     "subscriptionCodeResult": "{result, select, applied{הקוד הוחל על התוכנית הנוכחית שלך.} refused{לא ניתן להחיל קוד זה. בדוק את הקוד ואת התוכנית הנדרשת.} conflict{הקוד כבר נוצל או שכבר יש הנחה בתוכנית שלך.} rateLimited{יותר מדי ניסיונות. המתן ונסה שוב מאוחר יותר.} other{לא ניתן היה להחיל את הקוד. נסה שוב.}}",
@@ -10314,21 +10314,21 @@
     "enterPromoCode": "הזינו קוד קידום",
     "invalidPromotionCode": "קוד קידום לא תקין.",
     "backgroundModeTitle": "מצב רקע",
-    "backgroundModeDescription": "השאירו את ה-Omi מקליט גם כשהאפליקציה סגורה לחלוטין.",
+    "backgroundModeDescription": "השאירו את ה-小蜗 מקליט גם כשהאפליקציה סגורה לחלוטין.",
     "regenerateRecap": "צור סיכום מחדש",
     "recapRegeneratedSnackbar": "הסיכום נוצר מחדש",
     "recapRegenerateFailed": "לא ניתן ליצור מחדש את הסיכום. נסה שוב מאוחר יותר.",
     "recapRegenerateCooldown": "אנא המתן מספר שניות לפני יצירה מחודשת.",
     "recapRegenerateNoConversations": "אין שיחות לסיכום עבור היום הזה.",
-    "syncCustomSttWarningTitle": "הסנכרון משתמש בתמלול של Omi",
-    "syncCustomSttWarningMessage": "אתה משתמש בספק תמלול משלך. סנכרון ההקלטות האלה יתמלל אותן בשרתי Omi והן ייכללו במגבלת התמלול של התוכנית שלך.",
+    "syncCustomSttWarningTitle": "הסנכרון משתמש בתמלול של 小蜗",
+    "syncCustomSttWarningMessage": "אתה משתמש בספק תמלול משלך. סנכרון ההקלטות האלה יתמלל אותן בשרתי 小蜗 והן ייכללו במגבלת התמלול של התוכנית שלך.",
     "chestCameraTitle": "מצלמת חזה",
     "chestCameraDescription": "במהלך ההקלטה, מצלם בשקט תמונה אחת כל 30 שניות במצלמה האחורית לתיאורי סצנה של AI",
     "chestCameraVideoTitle": "מצב וידאו",
     "chestCameraVideoDescription": "במקום תמונות סטילס, מקליט קליפ של 30 שניות בכל פעם; הפריים הראשון נשלח כפריים מפתח עם חותמת זמן מדויקת ליישור משפטים",
     "transcribeLaterTitle": "תמלול מאוחר יותר",
     "transcribeLaterDescription": "הקליטו עכשיו ותמללו מתי שתרצו. עד אז האודיו נשאר בטלפון שלכם.",
-    "transcribeLaterNote": "פועל עם מיקרופון הטלפון ועם מכשירי Omi ו-Limitless. האודיו נשאר בטלפון שלך עד שתבחר להעלות אותו.",
+    "transcribeLaterNote": "פועל עם מיקרופון הטלפון ועם מכשירי 小蜗 ו-Limitless. האודיו נשאר בטלפון שלך עד שתבחר להעלות אותו.",
     "transcribeLaterStorageFull": "האחסון בטלפון שלך כמעט מלא, ולכן ההקלטה הושהתה. פנה מקום או העלה את ההקלטות, וההקלטה תתחדש אוטומטית.",
     "unmute": "בטל השתקה",
     "newRecording": "הקלטה חדשה",
@@ -10337,15 +10337,15 @@
     "captureModeLater": "מאוחר יותר",
     "captureModeLiveDescription": "תמלול בזמן אמת תוך כדי דיבור.",
     "captureModeLaterDescription": "שמרו את האודיו עכשיו ותמללו מתי שתרצו.",
-    "backgroundModeUnavailable": "מצב רקע אינו זמין כי לא מחובר מכשיר תואם. חבר מכשיר Omi, OpenGlass או Friend Pendant כדי להשתמש בתכונה הזו.",
+    "backgroundModeUnavailable": "מצב רקע אינו זמין כי לא מחובר מכשיר תואם. חבר מכשיר 小蜗, OpenGlass או Friend Pendant כדי להשתמש בתכונה הזו.",
     "memoryThisDevice": "המכשיר הזה",
     "memoryThisIphone": "ה-iPhone הזה",
     "memoryThisPhone": "הטלפון הזה",
     "memoryProvenanceMac": "Mac",
     "memoryProvenanceIphone": "iPhone",
     "memoryProvenanceAndroid": "Android",
-    "deviceTutorial": "איך להשתמש ב-Omi",
-    "deviceOnboardingAskQuestionTitle": "שאלו את Omi שאלה",
+    "deviceTutorial": "איך להשתמש ב-小蜗",
+    "deviceOnboardingAskQuestionTitle": "שאלו את 小蜗 שאלה",
     "deviceOnboardingAskQuestionSubtitle": "לחצו על הכפתור פעם אחת, אמרו את השאלה, ואז לחצו שוב כשתסיימו",
     "deviceOnboardingProcessingQuestion": "מעבד את השאלה שלכם…",
     "deviceOnboardingListening": "מאזין…",
@@ -10366,10 +10366,10 @@
     "deviceOnboardingStarConversation": "סימון שיחה פעילה בכוכב",
     "deviceOnboardingStarConversationDesc": "סימון השיחה כחשובה",
     "deviceOnboardingSingleTapHint": "זו הייתה הקשה אחת — נסו להקיש פעמיים במהירות!",
-    "deviceOnboardingTryDoubleTap": "נסו עכשיו! הקישו פעמיים על ה-Omi שלכם",
+    "deviceOnboardingTryDoubleTap": "נסו עכשיו! הקישו פעמיים על ה-小蜗 שלכם",
     "deviceOnboardingContinue": "המשך",
     "deviceOnboardingFinish": "סיום",
-    "deviceOnboardingIntroTitle": "הכירו את ה-Omi שלכם",
+    "deviceOnboardingIntroTitle": "הכירו את ה-小蜗 שלכם",
     "deviceOnboardingIntroSubtitle": "סיור מעשי קצר.",
     "deviceOnboardingIntroDuration": "כ-2 דקות",
     "quoteJumpToTime": "מעבר אל {duration}",
@@ -10390,15 +10390,15 @@
     },
     "pendantStorageAlmostFull": "אחסון התליון כמעט מלא — השאר את האפליקציה פתוחה כדי לסנכרן.",
     "connectRayBanMeta": "חבר את Ray-Ban Meta",
-    "raybanMetaSetupDescription": "השתמש במשקפי Ray-Ban Meta שלך כמכשיר הלכידה של Omi עבור שיחות והקשר חזותי. Omi יפתח את אפליקציית Meta AI כדי לקשר את המשקפיים שלך.",
+    "raybanMetaSetupDescription": "השתמש במשקפי Ray-Ban Meta שלך כמכשיר הלכידה של 小蜗 עבור שיחות והקשר חזותי. 小蜗 יפתח את אפליקציית Meta AI כדי לקשר את המשקפיים שלך.",
     "raybanMetaOpenMetaAI": "התחבר דרך Meta AI",
     "raybanMetaWaitingForMetaAI": "סיים את ההתחברות באפליקציית Meta AI, ואז חזור לכאן.",
     "raybanMetaCheckAgain": "בדוק שוב",
     "raybanMetaAllowCamera": "אפשר מצלמה במשקפיים",
-    "raybanMetaCameraExplanation": "Omi משתמש במצלמת המשקפיים שלך כדי להוסיף תמונות לשיחות שלך. אפשר לדלג על כך ולהשתמש בשמע בלבד.",
+    "raybanMetaCameraExplanation": "小蜗 משתמש במצלמת המשקפיים שלך כדי להוסיף תמונות לשיחות שלך. אפשר לדלג על כך ולהשתמש בשמע בלבד.",
     "raybanMetaSkipForNow": "דלג לעת עתה",
     "raybanMetaAudioOnlyTitle": "מצב שמע בלבד של Ray-Ban Meta",
-    "raybanMetaAudioOnlyExplanation": "גרסה זו של Omi יכולה להשתמש במיקרופון המשקפיים שלך באמצעות Bluetooth. לכידת תמונות דורשת את גרסת המפתחים של Meta עבור Omi.",
+    "raybanMetaAudioOnlyExplanation": "גרסה זו של 小蜗 יכולה להשתמש במיקרופון המשקפיים שלך באמצעות Bluetooth. לכידת תמונות דורשת את גרסת המפתחים של Meta עבור 小蜗.",
     "raybanMetaMusicPauseNote": "המוזיקה בטלפון שלך מושהית בזמן השימוש במיקרופון המשקפיים.",
     "raybanMetaContinue": "המשך",
     "raybanMetaCapturePhoto": "צלם תמונה",
@@ -10423,7 +10423,7 @@
     "phoneMicOfflineFallbackMessage": "אין חיבור — מקליטים מקומית. התמלול יתבצע כשתחזור לרשת.",
     "dataEncryptedBanner": "הנתונים שלך מאובטחים כברירת מחדל בהצפנה חזקה, ואתה שולט באופן שבו הם נשמרים ומשמשים.",
     "rayBanMetaMicPickerTitle": "בחירת המיקרופון של Ray-Ban Meta",
-    "rayBanMetaMicPickerDescription": "בחרו את מיקרופון ה-Bluetooth של המשקפיים. המוזיקה מושהית בזמן ש-Omi משתמש בו.",
+    "rayBanMetaMicPickerDescription": "בחרו את מיקרופון ה-Bluetooth של המשקפיים. המוזיקה מושהית בזמן ש-小蜗 משתמש בו.",
     "rayBanMetaMicPickerEmpty": "לא נמצאו מיקרופוני Bluetooth. חברו את המשקפיים בהגדרות ה-iPhone ונסו שוב.",
     "rayBanMetaMicPickerLoadError": "לא ניתן היה לטעון את מיקרופוני ה-Bluetooth. ודאו ש-Bluetooth מופעל ונסו שוב.",
     "rayBanMetaMicPickerConnectError": "לא ניתן היה להתחבר למיקרופון הזה. ודאו שהוא מחובר בהגדרות ה-iPhone.",
@@ -10483,7 +10483,7 @@
     "noDesktopAccess": "לא עובד במחשב",
     "annualBillingSummary": "{months} חודשים / {price}",
     "monthsFreeBadge": "{count, plural, =1{חודש אחד חינם} other{{count} חודשים חינם}}",
-    "freemiumLimitsIntro": "Omi בחינם, אבל לגרסה החינמית יש מגבלות שמשפיעות על החוויה שלכם:",
+    "freemiumLimitsIntro": "小蜗 בחינם, אבל לגרסה החינמית יש מגבלות שמשפיעות על החוויה שלכם:",
     "downgradeLimitDelayNotRealTime": "עיכוב של 5-7 שניות (לא בזמן אמת)",
     "downgradeToFreemiumAction": "מעבר לגרסה החינמית",
     "getFreeUnlimitedAccess": "קבלו את Omi Pro בחינם",
@@ -10493,20 +10493,20 @@
     "unpinAsBaseline": "ביטול הצמדה מהבסיס",
     "baselineMemory": "זיכרון בסיס",
     "accountCutoverUpdateRequiredTitle": "נדרש עדכון",
-    "accountCutoverUpdateRequiredMessage": "התקינו את אפליקציית Omi העדכנית כדי להמשיך לאחר העברת החשבון.",
+    "accountCutoverUpdateRequiredMessage": "התקינו את אפליקציית 小蜗 העדכנית כדי להמשיך לאחר העברת החשבון.",
     "accountCutoverMigrationInProgressTitle": "העברה בתהליך",
     "accountCutoverMigrationInProgressMessage": "החשבון שלכם בהעברה. תכונות המוצר מושהות עד לסיום ההעברה.",
     "accountCutoverMigrationRollbackMessage": "החשבון שלכם בתחזוקה לאחר ביטול העברה. ייתכן שנתונים חדשים יותר נותרו מבודדים.",
     "accountCutoverOpenStore": "פתחו חנות",
     "chatScopeAbout": "אודות: {title}",
     "askAboutThisConversation": "שאל על זה",
-    "sendRawAudioToOmi": "שליחת שמע גולמי ל-Omi",
-    "sendRawAudioToOmiDescription": "כבו כדי למנוע שליחת שמע גולמי ל-Omi. תמלילים ונתונים הדרושים לתכונות הענן עדיין עשויים להישלח ל-Omi.",
+    "sendRawAudioToOmi": "שליחת שמע גולמי ל-小蜗",
+    "sendRawAudioToOmiDescription": "כבו כדי למנוע שליחת שמע גולמי ל-小蜗. תמלילים ונתונים הדרושים לתכונות הענן עדיין עשויים להישלח ל-小蜗.",
     "findDevice": "איתור",
     "diagnosticsShareFailed": "לא ניתן היה לשתף את האבחון. נסה שוב.",
     "appDisabledTitle": "האפליקציה הזו מושבתת ולא ניתן להתקין אותה.",
     "appDisabledWebhookFailures": "נקודת הקצה שלה נכשלה 72 שעות ברציפות, ולכן המשלוחים הופסקו.",
-    "appDisabledGeneric": "היא הושבתה על ידי Omi.",
+    "appDisabledGeneric": "היא הושבתה על ידי 小蜗.",
     "appDisabledOwnerHint": "תקן קודם את נקודת הקצה — הפעלה מחדש בודקת שוב כל כתובת URL מוגדרת.",
     "appReEnable": "הפעל מחדש",
     "appReEnableFailedTitle": "ההפעלה מחדש נכשלה",
@@ -10546,7 +10546,7 @@
         "description": "Filter option for retained memory history"
     },
     "tapPlusToStartRecording": "הקישו על כפתור ההקלטה כדי להתחיל להקליט",
-    "speechProfileEnrollmentPrompt": "כדי ש-Omi יידע איזה קול הוא שלך — יש לדבר על כל נושא במשך כ-5 שניות.",
+    "speechProfileEnrollmentPrompt": "כדי ש-小蜗 יידע איזה קול הוא שלך — יש לדבר על כל נושא במשך כ-5 שניות.",
     "home": "בית",
     "failedToUpdateBaselineStatus": "לא ניתן לעדכן את הזיכרון הזה. נסה שוב.",
     "unstarConversation": "הסרת כוכב מהשיחה",
@@ -10645,15 +10645,15 @@
     "phoneContactsAccessTitle": "אפשר גישה לאנשי קשר",
     "phoneSelectCountryTitle": "בחירת מדינה",
     "phoneNoVerifiedNumbersTitle": "אין מספרים מאומתים",
-    "phoneNoVerifiedNumbersMessage": "אמת את המספר שלך כדי להתקשר דרך Omi.",
+    "phoneNoVerifiedNumbersMessage": "אמת את המספר שלך כדי להתקשר דרך 小蜗.",
     "phoneDeleteNumberFailed": "לא ניתן למחוק את המספר",
     "forgetDeviceConfirmTitle": "לשכוח את המכשיר?",
-    "forgetDeviceConfirmMessage": "Omi יפסיק להתחבר למכשיר הזה.",
+    "forgetDeviceConfirmMessage": "小蜗 יפסיק להתחבר למכשיר הזה.",
     "deviceForgottenMessage": "המכשיר נשכח",
     "unpairDeviceConfirmTitle": "לבטל את צימוד המכשיר?",
     "rollBack": "שחזור לגרסה קודמת",
     "dataRateKbps": "{rate} קילוביט/ש׳",
-    "diagnosticsExportTitle": "אבחון התקן Omi",
+    "diagnosticsExportTitle": "אבחון התקן 小蜗",
     "diagnosticsFailBadge": "נכשל",
     "diagnosticsReconnectedIn": "חובר מחדש תוך {duration}",
     "timeCompactDays": "{count}d",
@@ -10682,7 +10682,7 @@
     "flashCustomFirmware": "צריבת קושחה מותאמת",
     "flashCustomFirmwareDescription": "צריבת גרסאות קושחה מותאמות",
     "selectFirmwareZip": "בחר קובץ ZIP של קושחה",
-    "customFirmwareWarning": "צריבת קושחה מותאמת עלולה להשבית את המכשיר. ודא שזו גרסת קושחה תקינה של Omi ואל תנתק במהלך העדכון.",
+    "customFirmwareWarning": "צריבת קושחה מותאמת עלולה להשבית את המכשיר. ודא שזו גרסת קושחה תקינה של 小蜗 ואל תנתק במהלך העדכון.",
     "firmwareFlashed": "הקושחה נצרבה",
     "deviceWillRestart": "המכשיר יופעל מחדש.",
     "exportFailedTryAgain": "הייצוא נכשל. נסה שוב.",
@@ -10697,7 +10697,7 @@
     "permissionBlockedHint": "כבוי בהגדרות. יש לאפשר זאת שם כדי להשתמש בזה.",
     "useDifferentAccount": "שימוש בחשבון אחר",
     "onboardingStepOf": "שלב {current} מתוך {total}",
-    "onboardingCompleteMessage": "השאר את Omi פועל כמה ימים. השיחות, הזיכרונות והמשימות שלך יתחילו להתמלא.",
+    "onboardingCompleteMessage": "השאר את 小蜗 פועל כמה ימים. השיחות, הזיכרונות והמשימות שלך יתחילו להתמלא.",
     "cantFindDeviceHint": "לא מוצאים את המכשיר? ודאו שהוא דלוק וקרוב לטלפון, ואז חפשו שוב.",
     "scanAgain": "חיפוש מחדש",
     "howToPair": "איך לבצע צימוד",
@@ -10731,15 +10731,15 @@
     "showPassword": "הצגת הסיסמה",
     "hidePassword": "הסתרת הסיסמה",
     "appNotFoundOrRemoved": "האפליקציה הזו כבר לא זמינה",
-    "startupFailedTitle": "לא ניתן היה להפעיל את Omi",
-    "startupFailedMessage": "משהו השתבש בזמן הפעלת Omi. בדוק את החיבור שלך ונסה שוב.",
-    "startupFailedConfigMessage": "לגרסת ה-Omi הזו יש בעיית תצורה. זו לא בעיה במכשיר שלך. פנה לתמיכה וצרף את הפרטים שלמטה.",
+    "startupFailedTitle": "לא ניתן היה להפעיל את 小蜗",
+    "startupFailedMessage": "משהו השתבש בזמן הפעלת 小蜗. בדוק את החיבור שלך ונסה שוב.",
+    "startupFailedConfigMessage": "לגרסת ה-小蜗 הזו יש בעיית תצורה. זו לא בעיה במכשיר שלך. פנה לתמיכה וצרף את הפרטים שלמטה.",
     "discardRecordingTitle": "לבטל את ההקלטה?",
     "discardRecordingMessage": "דגימת הקול שלך עדיין לא נשמרה. אם תצא עכשיו, היא תימחק.",
     "keepRecording": "המשך הקלטה",
     "view": "הצג",
     "appDataAccessTitle": "לאפשר גישה ל-{appName}?",
-    "appDataAccessMessage": "{appName} יקבל את השיחות, הזיכרונות וההקלטות שלך בשרת של המפתח שלו. Omi אינה אחראית לאופן השימוש בנתונים האלה שם.",
+    "appDataAccessMessage": "{appName} יקבל את השיחות, הזיכרונות וההקלטות שלך בשרת של המפתח שלו. 小蜗 אינה אחראית לאופן השימוש בנתונים האלה שם.",
     "appDisabledNamed": "{appName} הושבתה",
     "appRatingCount": "{count, plural, =1{דירוג אחד} other{{count} דירוגים}}",
     "previewImageLabel": "צילום מסך {index} מתוך {total}",
@@ -10752,7 +10752,7 @@
     "removeAttachment": "הסרת הקובץ המצורף",
     "chatRemoveSelectedText": "הסרת הטקסט המצוטט",
     "chatOfflineHint": "אין חיבור. התחבר מחדש כדי לשלוח הודעות.",
-    "chatReplyFailed": "Omi לא הצליחה להשיב. בדוק את החיבור ונסה שוב.",
+    "chatReplyFailed": "小蜗 לא הצליחה להשיב. בדוק את החיבור ונסה שוב.",
     "disableAppNamed": "השבתת {appName}",
     "whatWentWrong": "מה השתבש?",
     "selectAReason": "בחר סיבה",
@@ -10818,7 +10818,7 @@
     "recordingAndTranscription": "הקלטה ותמלול",
     "notificationsAndDisplay": "התראות ותצוגה",
     "helpAndAbout": "עזרה ואודות",
-    "speakerTagPromptTitle": "עזרו ל-Omi לזהות קולות",
+    "speakerTagPromptTitle": "עזרו ל-小蜗 לזהות קולות",
     "speakerTagPromptIsThisYou": "זה היה הקול שלך?",
     "speakerTagPromptIsThisPerson": "זה {name}?",
     "speakerTagPromptWhoIsThis": "מי זה?",
@@ -10829,14 +10829,14 @@
     "speakerTagPromptNotSure": "לא בטוח",
     "speakerTagPromptPlayClip": "הפעלת הקטע",
     "speakerTagPromptSaveVoicesTitle": "לזכור את הקולות של אנשים שתתנו להם שם",
-    "speakerTagPromptSaveVoicesBody": "Omi שומר דגימת קול קצרה כדי לזהות אותם בפעם הבאה. אפשר לשנות זאת בכל עת בהגדרות.",
-    "speakerTagPromptThanks": "תודה! Omi ישתפר בזיהוי קולות.",
+    "speakerTagPromptSaveVoicesBody": "小蜗 שומר דגימת קול קצרה כדי לזהות אותם בפעם הבאה. אפשר לשנות זאת בכל עת בהגדרות.",
+    "speakerTagPromptThanks": "תודה! 小蜗 ישתפר בזיהוי קולות.",
     "speakerTagPromptNameHint": "השם שלו/שלה",
     "speakerTagPromptClipUnavailable": "לא ניתן להפעיל את הקטע",
     "speakerTagPromptAnswerFailed": "לא ניתן לשמור. נסו שוב.",
     "voiceSettingsAskToTag": "בקשו ממני לתייג קולות",
-    "voiceSettingsAskToTagSubtitle": "מדי פעם Omi ישאל מי דיבר בשיחות האחרונות שלכם",
-    "voiceSettingsSaveOthersSubtitle": "כשאתם נותנים שם למישהו, Omi שומר דגימת קול קצרה כדי לזהות אותו בפעם הבאה",
+    "voiceSettingsAskToTagSubtitle": "מדי פעם 小蜗 ישאל מי דיבר בשיחות האחרונות שלכם",
+    "voiceSettingsSaveOthersSubtitle": "כשאתם נותנים שם למישהו, 小蜗 שומר דגימת קול קצרה כדי לזהות אותו בפעם הבאה",
     "leaveBlank": "השאר ריק",
     "mcpOAuthSetup": "ב-claude.ai הוסף מחבר מותאם אישית והדבק את כתובת השרת. אם Claude מבקש Client ID מתקדם של OAuth, השתמש בערך שלמטה והשאיר את הסוד ריק — לעולם אל תשתמש במפתח ה-API של MCP שלך כסוד OAuth.",
     "claudeCode": "Claude Code",
@@ -10851,7 +10851,7 @@
     "finish": "סיום",
     "pendantPausedResumesWhenYouFinish": "התליון מושהה · ימשיך כשתסיימו",
     "pendantIsListeningTitle": "התליון שלכם מאזין",
-    "oneSourceAtATime": "Omi מקליט ממקור אחד בכל פעם.",
+    "oneSourceAtATime": "小蜗 מקליט ממקור אחד בכל פעם.",
     "recordWithPhoneInstead": "הקלטה בטלפון במקום",
     "pendantPausesUntilYouFinish": "התליון מושהה עד שתסיימו",
     "pendantPausesDuringCall": "התליון מושהה במהלך השיחה",
@@ -10859,32 +10859,32 @@
     "recordWith": "הקלטה באמצעות",
     "moreWaysToRecord": "דרכים נוספות להקליט",
     "openCall": "פתיחת השיחה",
-    "captureRecoveryBannerTitle": "Omi לא שולח שמע",
+    "captureRecoveryBannerTitle": "小蜗 לא שולח שמע",
     "phoneRecordingBlockedByPendantBatch": "עצרו את Transcribe Later בקולייה לפני ההקלטה בטלפון.",
     "captureNotTranscribing": "אין תמלול",
     "captureAudioSavedTranscribesLater": "השמע נשמר, יתומלל מאוחר יותר",
     "captureBannerTryReconnect": "נסה להתחבר מחדש",
     "captureBannerRetrySync": "נסה שוב לסנכרן",
-    "captureWedgeBleExplanation": "חיבור ה-Bluetooth ל-Omi שלך נקטע, לכן השמע לא מגיע לאפליקציה. Omi ממשיך להקליט במכשיר ויסתנכרן ברגע שהחיבור יחזור. ניסיון חוזר מחבר מחדש את הקישור; אם זה ממשיך להיכשל, בדוק את המכשיר בהגדרות > מכשיר.",
+    "captureWedgeBleExplanation": "חיבור ה-Bluetooth ל-小蜗 שלך נקטע, לכן השמע לא מגיע לאפליקציה. 小蜗 ממשיך להקליט במכשיר ויסתנכרן ברגע שהחיבור יחזור. ניסיון חוזר מחבר מחדש את הקישור; אם זה ממשיך להיכשל, בדוק את המכשיר בהגדרות > מכשיר.",
     "captureConnecting": "מתחבר…",
     "captureNoAudioDetail": "התליון מחובר, אבל שמע לא מגיע לטלפון שלך",
-    "captureIngressNeedsReconnect": "האודיו לא מגיע לאפליקציה — חבר מחדש את ה-Omi",
-    "captureIngressNeedsReconnectExplanation": "האפליקציה כבר לא מצליחה לקבל אודיו ממכשיר ה-Omi ולא הצליחה לשחזר את החיבור אוטומטית. נתק וחבר מחדש את המכשיר — מהגדרות המכשיר או על ידי כיבוי והדלקה. אודיו שנשמר במכשיר יסונכרן מאוחר יותר.",
+    "captureIngressNeedsReconnect": "האודיו לא מגיע לאפליקציה — חבר מחדש את ה-小蜗",
+    "captureIngressNeedsReconnectExplanation": "האפליקציה כבר לא מצליחה לקבל אודיו ממכשיר ה-小蜗 ולא הצליחה לשחזר את החיבור אוטומטית. נתק וחבר מחדש את המכשיר — מהגדרות המכשיר או על ידי כיבוי והדלקה. אודיו שנשמר במכשיר יסונכרן מאוחר יותר.",
     "captureStillRecording": "עדיין מקליט",
     "captureMicInUseElsewhere": "המיקרופון בשימוש של אפליקציה אחרת",
-    "captureMicInterruptedDetail": "שיחה או אפליקציה אחרת תפסו את המיקרופון, ולכן Omi לא שומע כרגע. Omi ימשיך מעצמו כשהמיקרופון יתפנה. כל מה שהוקלט עד עכשיו שמור.",
-    "captureCustomSttUnreachableDetail": "אין גישה לשירות המרת הדיבור לטקסט המותאם שלך. Omi שומר את השמע בטלפון הזה וישלח אותו כשהשירות יחזור. שום דבר לא הולך לאיבוד.",
+    "captureMicInterruptedDetail": "שיחה או אפליקציה אחרת תפסו את המיקרופון, ולכן 小蜗 לא שומע כרגע. 小蜗 ימשיך מעצמו כשהמיקרופון יתפנה. כל מה שהוקלט עד עכשיו שמור.",
+    "captureCustomSttUnreachableDetail": "אין גישה לשירות המרת הדיבור לטקסט המותאם שלך. 小蜗 שומר את השמע בטלפון הזה וישלח אותו כשהשירות יחזור. שום דבר לא הולך לאיבוד.",
     "captureStarting": "מתחיל…",
     "capturePhoneStorageFull": "אחסון הטלפון מלא",
     "captureStorageAlmostFull": "האחסון כמעט מלא",
     "participantsSummaryUncounted": "{name} ואחרים",
-    "deviceOnboardingVoiceReplyTitle": "האזינו לתשובות של Omi",
+    "deviceOnboardingVoiceReplyTitle": "האזינו לתשובות של 小蜗",
     "deviceOnboardingVoiceReplySample": "הבנתי. הפגישה הבאה שלך מתחילה בעוד עשרים דקות.",
     "deviceOnboardingAllSetTitle": "הכול מוכן",
     "deviceOnboardingAllSetSubtitle": "יש להקיש על שורה כדי לבדוק או לשנות אותה.",
     "deviceOnboardingAllSetSinglePressBadge": "1×",
     "deviceOnboardingAllSetDoublePressBadge": "2×",
-    "deviceOnboardingVoiceReplySubtitle": "כאשר אתה שואל באמצעות הכפתור, Omi יכול לקרוא את התשובה שלו בקול רם.",
+    "deviceOnboardingVoiceReplySubtitle": "כאשר אתה שואל באמצעות הכפתור, 小蜗 יכול לקרוא את התשובה שלו בקול רם.",
     "deviceOnboardingVoiceReplyPreviewIdle": "שמע את תשובתך האחרונה",
     "deviceOnboardingVoiceReplyPreviewPlaying": "מנגן את התשובה האחרונה שלך...",
     "deviceOnboardingVoiceReplyPreviewThroughDevice": "דרך {device}",
@@ -10893,9 +10893,9 @@
     "deviceOnboardingVoiceReplyOffDescription": "התשובות נשארות על המסך. שום דבר לא נאמר.",
     "deviceOnboardingVoiceReplyHeadphonesDescription": "פרטי. מדבר רק דרך AirPods, Bluetooth או אוזניות קוויות.",
     "deviceOnboardingVoiceReplyAlwaysDescription": "משתמש ברמקול הטלפון כאשר אין אוזניות מחוברות.",
-    "deviceOnboardingVoiceReplyStatusOff": "Omi ישתוק. התשובות עדיין מופיעות באפליקציה.",
-    "deviceOnboardingVoiceReplyStatusHeadphonesConnected": "{device} מחובר. Omi ידבר כאן.",
-    "deviceOnboardingVoiceReplyStatusHeadphonesDisconnected": "לא מחוברות אוזניות. Omi נשאר שקט עד שתחבר כמה.",
+    "deviceOnboardingVoiceReplyStatusOff": "小蜗 ישתוק. התשובות עדיין מופיעות באפליקציה.",
+    "deviceOnboardingVoiceReplyStatusHeadphonesConnected": "{device} מחובר. 小蜗 ידבר כאן.",
+    "deviceOnboardingVoiceReplyStatusHeadphonesDisconnected": "לא מחוברות אוזניות. 小蜗 נשאר שקט עד שתחבר כמה.",
     "deviceOnboardingVoiceReplyStatusAlwaysHeadphones": "מנגן דרך {device}.",
     "deviceOnboardingVoiceReplyStatusAlwaysSpeaker": "מתנגן בקול רם דרך רמקול הטלפון.",
     "deviceOnboardingVoiceReplySettingsHint": "אתה יכול לשנות זאת בכל עת בטלפון {settings} › {voiceResponse}",
@@ -10922,7 +10922,7 @@
     "appearanceDark": "כהה",
     "chatDiscardRecording": "מחיקה",
     "voiceQuestionNoSpeech": "לא הבנתי — נסה שוב",
-    "siriIndexSetting": "Use Omi with Siri & Apple Intelligence",
+    "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
     "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
     "sendToSupport": "Send to support",
     "deviceDiagnosticsUploadDescription": "Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.",
@@ -10970,15 +10970,15 @@
     "whatDoYouWantToKnow": "מה תרצה לדעת?",
     "askSuggestDecide": "מה החלטתי היום?",
     "askSuggestOwe": "מה אני עדיין חייב לאנשים?",
-    "askSuggestNotice": "מה Omi שם לב?",
+    "askSuggestNotice": "מה 小蜗 שם לב?",
     "pastChats": "צ'אטים קודמים",
     "newChat": "צ'אט חדש",
     "startFresh": "להתחיל מחדש",
-    "noPastChats": "הצ'אטים שלכם עם Omi יופיעו כאן.",
+    "noPastChats": "הצ'אטים שלכם עם 小蜗 יופיעו כאן.",
     "deleteChatQuestion": "למחוק את הצ'אט הזה?",
     "deleteChatMessage": "הוא ייעלם מהצ'אטים הקודמים לתמיד.",
     "deleteChat": "מחיקת הצ'אט",
-    "appsAskWith": "לשאול את Omi עם",
+    "appsAskWith": "לשאול את 小蜗 עם",
     "conversationsTodayCount": "{count, plural, =0{אין שיחות היום.} =1{שיחה אחת היום.} other{{count} שיחות היום.}}",
     "meetingScreenshotsTitle": "מה היה על המסך",
     "meetingScreenshotFallbackCaption": "צילום מסך מהפגישה הזו",
@@ -11006,9 +11006,9 @@
     "confidenceReasonNeedsVoice": "עדיין אין דגימת קול",
     "confidenceReasonNotHeard": "עוד לא נשמע",
     "confidenceSheetTitle": "רמת ביטחון",
-    "confidenceSummaryConfirmed": "Omi מזהה את הקול של {name}, ואישרת אותו.",
-    "confidenceSummaryLikely": "Omi בדרך כלל מזהה את הקול של {name}, אבל אישרת אותו רק כמה פעמים.",
-    "confidenceSummaryUnverified": "עדיין לא תייגת או אישרת את {name}, לכן Omi לא בטוח שהוא מכיר את הקול שלו.",
+    "confidenceSummaryConfirmed": "小蜗 מזהה את הקול של {name}, ואישרת אותו.",
+    "confidenceSummaryLikely": "小蜗 בדרך כלל מזהה את הקול של {name}, אבל אישרת אותו רק כמה פעמים.",
+    "confidenceSummaryUnverified": "עדיין לא תייגת או אישרת את {name}, לכן 小蜗 לא בטוח שהוא מכיר את הקול שלו.",
     "confidenceEvidenceHeader": "ראיות",
     "evidenceManualLabels": "{count, plural, =1{תויג על ידך בשיחה אחת} other{תויג על ידך ב-{count} שיחות}}",
     "evidenceCardConfirms": "{count, plural, =1{כן בהצעה אחת} other{כן ב-{count} הצעות}}",
@@ -11027,7 +11027,7 @@
     "effectCountsAgainst": "מזיק",
     "effectNeeded": "נדרש כדי להיות מאושר",
     "confidenceToReachConfirmed": "כדי להגיע למאושר",
-    "confidenceNextVoice": "Omi צריך גם דגימת קול של {name}. תייג אותו כשהאפשרות \"זכירת קולות\" פעילה.",
+    "confidenceNextVoice": "小蜗 צריך גם דגימת קול של {name}. תייג אותו כשהאפשרות \"זכירת קולות\" פעילה.",
     "confidenceIsConfirmed": "{name}: מאושר. אין צורך לעשות שום דבר נוסף.",
     "confidenceFootnote": "התיוגים והאישורים שלך הם החשובים ביותר. תיוגים אוטומטיים לא נחשבים הרבה עד שתאשר אותם.",
     "personWhyConfidence": "למה?",
@@ -11038,25 +11038,25 @@
     "personUnpinnedToast": "הצמדה הוסרה: {name}",
     "whyConfidenceMenu": "למה {level}?",
     "deletePersonNamedTitle": "למחוק את {name}?",
-    "deletePinnedPersonMessage": "{name} מוצמד. דגימות הקול שלו יימחקו, Omi יפסיק לזהות אותו, ובתמלולים קודמים הוא יופיע כדובר ללא שם. אי אפשר לבטל פעולה זו.",
+    "deletePinnedPersonMessage": "{name} מוצמד. דגימות הקול שלו יימחקו, 小蜗 יפסיק לזהות אותו, ובתמלולים קודמים הוא יופיע כדובר ללא שם. אי אפשר לבטל פעולה זו.",
     "deleteNamedPerson": "מחק את {name}",
-    "cleanUpUnsureCount": "{count, plural, =1{אדם אחד ש-Omi לא בטוח לגביו} other{{count} אנשים ש-Omi לא בטוח לגביהם}}",
+    "cleanUpUnsureCount": "{count, plural, =1{אדם אחד ש-小蜗 לא בטוח לגביו} other{{count} אנשים ש-小蜗 לא בטוח לגביהם}}",
     "cleanUpBannerBody": "ברובם שמות ששמעו לא נכון. עבור עליהם ומחק את אלה שאינם אמיתיים.",
     "reviewAction": "סקירה",
     "cleanUpTitle": "ניקוי",
-    "cleanUpLead": "{count, plural, =1{Omi לא בטוח לגבי האדם הזה. בטל את הסימון כדי לשמור אותו.} other{Omi לא בטוח לגבי {count} האנשים האלה. רובם שמות ששמעו לא נכון בתמלולים. בטל את הסימון של מי שאתה רוצה לשמור.}}",
+    "cleanUpLead": "{count, plural, =1{小蜗 לא בטוח לגבי האדם הזה. בטל את הסימון כדי לשמור אותו.} other{小蜗 לא בטוח לגבי {count} האנשים האלה. רובם שמות ששמעו לא נכון בתמלולים. בטל את הסימון של מי שאתה רוצה לשמור.}}",
     "cleanUpPinnedNote": "אנשים מוצמדים לעולם לא נכללים בניקוי.",
     "deletePeopleCountAction": "{count, plural, =1{מחק אדם אחד} other{מחק {count} אנשים}}",
     "peopleDeletedToast": "{count, plural, =1{אדם אחד נמחק} other{{count} אנשים נמחקו}}",
     "cleanUpNothingTitle": "אין מה לנקות",
-    "cleanUpNothingMessage": "כרגע Omi בטוח לגבי כולם.",
+    "cleanUpNothingMessage": "כרגע 小蜗 בטוח לגבי כולם.",
     "selectAllSkipsPinned": "\"בחר הכול\" מדלג על אנשים מוצמדים. מחק אותם אחד־אחד מהדף שלהם.",
     "pinnedNotSelectable": "מוצמד, לא ניתן לבחירה",
     "ignoredVoicesTitle": "קולות שהתעלמו מהם",
     "ignoredVoicesSubtitle": "טלוויזיה, פודקאסטים וקולות אחרים שסימנת \"לא אדם\"",
     "ignoredVoicesEmpty": "אין קולות שהתעלמו מהם",
     "restoreAction": "שחזור",
-    "voiceRestoredToast": "ייתכן ש-Omi ישאל שוב על הקול הזה",
+    "voiceRestoredToast": "ייתכן ש-小蜗 ישאל שוב על הקול הזה",
     "speakerTagPromptSomeoneElse": "מישהו אחר…",
     "speakerTagPromptNotAPerson": "לא אדם",
     "speakerTagPromptNotSureAction": "לא בטוח",
@@ -11067,11 +11067,11 @@
     "voiceMatchPossible": "התאמה אפשרית",
     "voiceMatchWeak": "התאמה חלשה",
     "voiceMatchMeterLabel": "התאמת קול: {level}",
-    "speakerTagPromptHintIdentify": "התשובה שלך עוזרת ל-Omi לזהות את הקול הזה בפעם הבאה.",
+    "speakerTagPromptHintIdentify": "התשובה שלך עוזרת ל-小蜗 לזהות את הקול הזה בפעם הבאה.",
     "speakerTagPromptHintOwner": "התשובה שלך מתייגת רק את הקטע שהושמע.",
     "speakerTagPromptSavedAs": "נשמר בשם {name}",
     "speakerTagPromptSavedAsYou": "נשמר כקול שלך",
-    "speakerTagPromptIgnoredNote": "Omi לא ישאל שוב על הקול הזה",
+    "speakerTagPromptIgnoredNote": "小蜗 לא ישאל שוב על הקול הזה",
     "speakerTagPromptLabeledToast": "תויג כ-{name}",
     "speakerTagPromptLabeledYouToast": "תויג כקול שלך",
     "speakerTagPromptNotAPersonToast": "סומן כ\"לא אדם\"",
@@ -11085,24 +11085,24 @@
     "collapseAction": "כווץ",
     "speakerTagPromptNotMeAction": "לא אני",
     "confidenceNextLabels": "{count, plural, =1{תייגו אותם בעוד שיחה 1.} other{תייגו אותם בעוד {count} שיחות.}}",
-    "siriShortcutsSetupHint": "הפעילו את Omi בקיצורי דרך ← Siri. אמרו “{askPhrase}” או “{questionPhrase}” ואז שאלו את השאלה.",
+    "siriShortcutsSetupHint": "הפעילו את 小蜗 בקיצורי דרך ← Siri. אמרו “{askPhrase}” או “{questionPhrase}” ואז שאלו את השאלה.",
     "siriShortcutsSearchHint": " ואפשר גם לומר “{searchPhrase} for what I did today”.",
     "updateAvailableTitle": "יש עדכון זמין",
-    "updateAvailableMessage": "גרסה חדשה של Omi מוכנה, עם תיקונים ושיפורים.",
+    "updateAvailableMessage": "גרסה חדשה של 小蜗 מוכנה, עם תיקונים ושיפורים.",
     "updateRequiredTitle": "נדרש עדכון",
-    "updateRequiredMessage": "הגרסה הזו של Omi כבר לא נתמכת. יש לעדכן כדי להמשיך להקליט ולסנכרן.",
-    "exportingAllData": "מייצא את הנתונים שלך… השאירו את Omi פתוח; חשבונות גדולים עשויים לקחת מספר דקות.",
+    "updateRequiredMessage": "הגרסה הזו של 小蜗 כבר לא נתמכת. יש לעדכן כדי להמשיך להקליט ולסנכרן.",
+    "exportingAllData": "מייצא את הנתונים שלך… השאירו את 小蜗 פתוח; חשבונות גדולים עשויים לקחת מספר דקות.",
     "transcriptSpeakerCount": "{count, plural, =1{דובר אחד} other{{count} דוברים}}",
     "autoRemoveSyncedCopiesTitle": "הסרה אוטומטית של עותקים מסונכרנים",
     "autoRemoveSyncedCopiesDays": "עותקים מסונכרנים נמחקים לאחר {days} ימים",
     "autoRemoveSyncedCopiesDescription": "מוחק עותקים מקומיים {days} ימים לאחר הסנכרון. עותקי הענן נשמרים.",
     "speakerLabelLinesLabeled": "{count, plural, =1{סומנה שורה אחת} other{סומנו {count} שורות}}",
     "speakerLabelVoiceStatus": "{state, select, learned{הקול נלמד} pending{לומד את הקול…} disabled{שמירת קול כבויה} other{הקול עדיין לא נלמד}}",
-    "speakerLabelVoiceDetail": "{state, select, learned{Omi יזהה את {name} בפעם הבאה.} pending{זה לוקח כמה שניות.} disabled{הפעילו שמירת קולות בהגדרות כדי ש-Omi יוכל לזהות את {name}.} other{Omi צריך עוד דיבור ברור של {name} וימשיך לנסות.}}",
+    "speakerLabelVoiceDetail": "{state, select, learned{小蜗 יזהה את {name} בפעם הבאה.} pending{זה לוקח כמה שניות.} disabled{הפעילו שמירת קולות בהגדרות כדי ש-小蜗 יוכל לזהות את {name}.} other{小蜗 צריך עוד דיבור ברור של {name} וימשיך לנסות.}}",
     "speakerLabelEarlierMatches": "{count, plural, =1{נמצא בשיחה קודמת אחת} other{נמצא ב-{count} שיחות קודמות}}",
-    "speakerLabelText": "{part, select, likely{סביר} soundsLike{נשמע כמו {name}} notPerson{לא {name}} alsoTitle{האם זה גם {name}?} alsoBody{Omi מצא את אותו קול בשיחות קודמות.} confirmed{אישרת את התווית הזו} other{סקירה}}",
+    "speakerLabelText": "{part, select, likely{סביר} soundsLike{נשמע כמו {name}} notPerson{לא {name}} alsoTitle{האם זה גם {name}?} alsoBody{小蜗 מצא את אותו קול בשיחות קודמות.} confirmed{אישרת את התווית הזו} other{סקירה}}",
     "speakerLabelTalkTime": "{duration} מהקול הזה",
-    "findDeviceNoneTitle": "לא נמצא Omi",
+    "findDeviceNoneTitle": "לא נמצא 小蜗",
     "findDeviceNoneMessage": "הפעילו אותו והחזיקו אותו ליד הטלפון.",
     "startupFailedDetails": "פרטים",
     "couldNotLoadApiKeys": "לא ניתן לטעון את מפתחות ה-API.",
@@ -11130,7 +11130,7 @@
     "voiceSharedAcrossDevices": "בחירת הקול שלך משותפת בין הנייד לשולחן העבודה.",
     "readChatRepliesAloud": "קריאת תשובות צ'אט בקול",
     "readChatRepliesAloudDescription": "מדבר רק כאשר \"תגובה קולית\" מאפשרת זאת.",
-    "voicePreviewSample": "היי, אני Omi. זה הקול שלי.",
+    "voicePreviewSample": "היי, אני 小蜗. זה הקול שלי.",
     "peopleStatsIncomplete": "הספירות עשויות להיות חלקיות.",
     "previousDay": "היום הקודם",
     "nextDay": "היום הבא",
@@ -11145,7 +11145,7 @@
     "unnamedSpeakerLabel": "דובר",
     "unresolvedSpeakersNotice": "תוויות הדוברים עשויות לא להתאים בין ההקלטות בשיחה הזו.",
     "unresolvedSpeakersTitle": "על תוויות הדוברים",
-    "unresolvedSpeakersMessage": "Omi לא הצליח להבדיל בין הקולות האחרים בין ההקלטות. הקשו על תווית דובר כדי לתת שם למי שמדבר.",
+    "unresolvedSpeakersMessage": "小蜗 לא הצליח להבדיל בין הקולות האחרים בין ההקלטות. הקשו על תווית דובר כדי לתת שם למי שמדבר.",
     "nameSpeakerTitle": "תן שם לדובר",
     "playbackPreparingAudio": "מכין אודיו…",
     "playbackBackToCurrent": "חזרה לנוכחי",
@@ -11157,14 +11157,14 @@
     "syncCardDownloadPercentSpeed": "{percent}% · {speed} KB/s",
     "showOnLockScreen": "הצגה במסך הנעילה",
     "accountDeletionInProgressSignInAgain": "החשבון הזה נמחק כעת. היכנסו עם חשבון אחר, או המתינו כמה דקות ונסו שוב.",
-    "onboardingSetupTitle": "מגדירים את ה-Omi שלך",
-    "onboardingSetupSubtitle": "תנו ל-Omi רגע להתאים את עצמו אליכם",
+    "onboardingSetupTitle": "מגדירים את ה-小蜗 שלך",
+    "onboardingSetupSubtitle": "תנו ל-小蜗 רגע להתאים את עצמו אליכם",
     "onboardingSetupStepWorkspace": "מכינים את סביבת העבודה שלך",
     "onboardingSetupStepLanguage": "מכוונים את התמלול לשפה שלך",
     "onboardingSetupStepMemory": "מגדירים את הזיכרון שלך",
     "onboardingSetupStepDevices": "מחברים את המכשירים שלך",
     "onboardingSetupStepPersonalize": "מתאימים אישית את החוויה שלך",
-    "onboardingRatingPromptTitle": "נהנים מ-Omi?",
+    "onboardingRatingPromptTitle": "נהנים מ-小蜗?",
     "onboardingRatingPromptYes": "כן",
     "onboardingRatingPromptNo": "לא",
     "partialRecording": "הקלטה חלקית",
@@ -11207,17 +11207,17 @@
     "reviewSpellingCustom": "הקלד",
     "reviewLoadFailed": "לא ניתן היה לטעון את השאלות שלך.",
     "reviewCaughtUpTitle": "אין מה לענות",
-    "reviewCaughtUpBody": "Omi ישאל כאן רק כשהוא צריך אותך.",
+    "reviewCaughtUpBody": "小蜗 ישאל כאן רק כשהוא צריך אותך.",
     "reviewRecentChanges": "שינויים אחרונים",
     "reviewChangeAfter": "אחרי",
     "reviewChangeBefore": "לפני",
     "reviewChangeRemoved": "הוסר מהרשימה הפעילה",
-    "reviewChangesIntro": "מה ש-Omi שינה בעצמו ב-30 הימים האחרונים. בטל כל דבר שנראה שגוי.",
-    "reviewChangeUndone": "בוטל. Omi לא יחזור על זה בעצמו.",
+    "reviewChangesIntro": "מה ש-小蜗 שינה בעצמו ב-30 הימים האחרונים. בטל כל דבר שנראה שגוי.",
+    "reviewChangeUndone": "בוטל. 小蜗 לא יחזור על זה בעצמו.",
     "reviewChangeFailed": "לא ניתן היה לעדכן שינוי זה. נסה שוב.",
     "reviewChangesLoadFailed": "לא ניתן היה לטעון את השינויים האחרונים.",
     "reviewNoChangesTitle": "עדיין אין שינויים",
-    "reviewNoChangesBody": "כש-Omi מסדר את ההערות שלך, השינויים יופיעו כאן.",
+    "reviewNoChangesBody": "כש-小蜗 מסדר את ההערות שלך, השינויים יופיעו כאן.",
     "reviewChangesSectionTerms": "שמות ומונחים",
     "reviewChangesSectionTitles": "כותרות וסיכומים",
     "reviewChangesSectionOther": "שינויים אחרים",
@@ -11225,11 +11225,11 @@
     "reviewChangeViewConversation": "הצג שיחה",
     "reviewChangesUndoPartial": "לא ניתן לבטל {failed} מתוך {total}. נסו שוב.",
     "reviewShowMore": "הצג עוד",
-    "entityKeptCurrent": "מעודכן על ידי Omi",
+    "entityKeptCurrent": "מעודכן על ידי 小蜗",
     "entityNotRight": "לא נכון?",
     "entityCorrectionTitle": "מה לא נכון?",
-    "entityCorrectionHint": "ספר ל-Omi מה לתקן",
-    "entityCorrectionSaved": "תודה. Omi יתקן את זה.",
+    "entityCorrectionHint": "ספר ל-小蜗 מה לתקן",
+    "entityCorrectionSaved": "תודה. 小蜗 יתקן את זה.",
     "entityCorrectionFailed": "לא ניתן היה לשלוח את התיקון. נסה שוב.",
     "entityLoadFailed": "לא ניתן היה לטעון את הדף הזה.",
     "entityProject": "פרויקט",
@@ -11239,7 +11239,7 @@
     "entityOpenThreads": "נושאים פתוחים",
     "entityWaitingOn": "ממתין ל-{name}",
     "entityDue": "יעד: {date}",
-    "entityWhatOmiKnows": "מה ש-Omi יודע",
+    "entityWhatOmiKnows": "מה ש-小蜗 יודע",
     "entityRecentConversations": "שיחות אחרונות",
     "tasksNoProject": "ללא פרויקט",
     "tasksGroupByProject": "קבץ לפי פרויקט",
@@ -11272,7 +11272,7 @@
     "chatAppsProblemFailed": "משהו השתבש. נסו שוב.",
     "chatAppsIsConnected": "{app} מחובר",
     "chatAppsRefreshFailed": "לא ניתן לרענן. מוצג המידע האחרון שנשמר.",
-    "chatAppsReadOnlyBanner": "לקריאה בלבד. השיבו ל-Omi ב-{app}.",
+    "chatAppsReadOnlyBanner": "לקריאה בלבד. השיבו ל-小蜗 ב-{app}.",
     "chatAppsWaitlistConfirmed": "תודה. WhatsApp יופיע כאן כשיהיה מוכן.",
     "chatAppsUseTelegramForNow": "השתמש ב-Telegram בינתיים",
     "chatAppsCouldNotOpen": "לא ניתן לפתוח את {app}. ודאו שהיא מותקנת ונסו שוב.",
@@ -11281,18 +11281,18 @@
     "chatAppsOnTheList": "ברשימה",
     "chatAppsNoChatsTitle": "עדיין אין צ'אטים",
     "chatAppsInChannel": "ב-{app}",
-    "chatAppsConnectTelegramMessage": "Omi יפתח את Telegram עם קישור פרטי שמיועד רק לכם.",
+    "chatAppsConnectTelegramMessage": "小蜗 יפתח את Telegram עם קישור פרטי שמיועד רק לכם.",
     "chatAppsOpenMessages": "פתח את הודעות",
     "chatAppsDisconnectTitle": "לנתק את {app}?",
     "chatAppsPrivateMemoriesSubtitle": "בריאות, כסף וכל דבר שסימנתם כפרטי נשארים מחוץ לאפליקציות הצ'אט.",
-    "chatAppsConnectIMessageMessage": "שלחו ל-Omi הודעה אחת מהמספר שבו אתם רוצים להשתמש. הקוד שבה מקשר את המספר לחשבון שלכם.",
-    "chatAppsWhatsAppMessage": "אנחנו עובדים על הבאת Omi ל-WhatsApp. הוא יופיע כאן כשיהיה מוכן.",
-    "chatAppsNoChatsMessage": "צ'אטים שלכם עם Omi ב-{app} מופיעים כאן.",
+    "chatAppsConnectIMessageMessage": "שלחו ל-小蜗 הודעה אחת מהמספר שבו אתם רוצים להשתמש. הקוד שבה מקשר את המספר לחשבון שלכם.",
+    "chatAppsWhatsAppMessage": "אנחנו עובדים על הבאת 小蜗 ל-WhatsApp. הוא יופיע כאן כשיהיה מוכן.",
+    "chatAppsNoChatsMessage": "צ'אטים שלכם עם 小蜗 ב-{app} מופיעים כאן.",
     "chatAppsViewChats": "הצג צ'אטים",
-    "chatAppsDisconnectMessage": "Omi יפסיק לענות ב-{app} וימחק את היסטוריית הצ'אט ששמר עבורה. הודעות שכבר נמצאות ב-{app} יישארו שם.",
+    "chatAppsDisconnectMessage": "小蜗 יפסיק לענות ב-{app} וימחק את היסטוריית הצ'אט ששמר עבורה. הודעות שכבר נמצאות ב-{app} יישארו שם.",
     "chatAppsReadOnlyFooter": "הצ'אטים האלה הם לקריאה בלבד כאן. השיבו ב-{app}.",
-    "chatAppsAddToContacts": "הוסף את Omi לאנשי קשר",
-    "chatAppsProPerkContext": "Omi זוכר הקשר בכל אפליקציה",
+    "chatAppsAddToContacts": "הוסף את 小蜗 לאנשי קשר",
+    "chatAppsProPerkContext": "小蜗 זוכר הקשר בכל אפליקציה",
     "chatAppsWhatsAppMeantime": "Telegram ו-iMessage עובדים כבר היום, עם אותם זכרונות ומשימות.",
     "chatAppsComingLater": "יגיע בהמשך",
     "chatAppsProblemRateLimited": "יותר מדי ניסיונות. המתינו דקה ונסו שוב.",
@@ -11300,14 +11300,14 @@
     "chatAppsOpenApp": "פתח את {app}",
     "chatAppsTelegramSubtitle": "הגדרה בשתי הקשות",
     "chatAppsLoadFailedTitle": "לא ניתן לטעון את אפליקציות הצ'אט",
-    "chatAppsInsights": "תובנות מ-Omi",
+    "chatAppsInsights": "תובנות מ-小蜗",
     "chatAppsShowInAppOff": "כבוי: תראו אותם רק ב-{app}.",
-    "chatAppsProPerkText": "שלחו הודעות ל-Omi מ-Telegram ומ-iMessage",
-    "chatAppsVoiceNotesSubtitle": "שלחו הודעה קולית ו-Omi יענה עליה.",
+    "chatAppsProPerkText": "שלחו הודעות ל-小蜗 מ-Telegram ומ-iMessage",
+    "chatAppsVoiceNotesSubtitle": "שלחו הודעה קולית ו-小蜗 יענה עליה.",
     "chatAppsPartOfPro": "אפליקציות צ'אט הן חלק מ-Omi Pro",
     "chatAppsMessagesApp": "הודעות",
     "chatAppsTelegramOtherDevice": "Telegram במכשיר אחר?",
-    "chatAppsHeroMessage": "שאלו על היום שלכם, שמרו זכרונות ונהלו משימות מ-Telegram או מ-iMessage. הצ'אטים שלכם נשארים באפליקציה שבה אתם משתמשים, ו-Omi זוכר על מה דיברתם בכל מקום.",
+    "chatAppsHeroMessage": "שאלו על היום שלכם, שמרו זכרונות ונהלו משימות מ-Telegram או מ-iMessage. הצ'אטים שלכם נשארים באפליקציה שבה אתם משתמשים, ו-小蜗 זוכר על מה דיברתם בכל מקום.",
     "chatAppsTryRemind": "תזכיר לי להתקשר לאמא ביום ראשון",
     "chatAppsChannelsTitle": "אפליקציות צ'אט",
     "chatAppsDoesAnswer": "עונה על שאלות לגבי השיחות והזכרונות שלכם",
@@ -11316,49 +11316,49 @@
     "chatAppsLink": "קישור",
     "chatAppsNeverMessagesOthers": "אף פעם לא שולח הודעות לאנשים אחרים בשמכם",
     "chatAppsNotConnectedTitle": "לא מחובר",
-    "chatAppsTelegramPrivacyNote": "הצ'אטים שלכם עם Omi נשמרים גם ב-Telegram. Omi עונה רק לכם, אף פעם לא לאנשים אחרים, ואפשר לנתק בכל זמן.",
+    "chatAppsTelegramPrivacyNote": "הצ'אטים שלכם עם 小蜗 נשמרים גם ב-Telegram. 小蜗 עונה רק לכם, אף פעם לא לאנשים אחרים, ואפשר לנתק בכל זמן.",
     "chatAppsProblemOffline": "אתם במצב לא מקוון. בדקו את החיבור ונסו שוב.",
-    "chatAppsIMessageSubtitle": "שלחו הודעה ל-Omi ממספר הטלפון שלכם",
+    "chatAppsIMessageSubtitle": "שלחו הודעה ל-小蜗 ממספר הטלפון שלכם",
     "chatAppsPrivateMemories": "שמור זכרונות פרטיים באפליקציה",
     "chatAppsConnectTelegramTitle": "חיבור Telegram",
-    "chatAppsInsightsSubtitle": "אפשרו ל-Omi לשלוח לכם כאן סיכום או תובנה.",
+    "chatAppsInsightsSubtitle": "אפשרו ל-小蜗 לשלוח לכם כאן סיכום או תובנה.",
     "chatAppsTelegramWaiting": "ממתין שתקישו על התחל ב-Telegram…",
-    "chatAppsEntrySubtitle": "דברו עם Omi מהאפליקציות שאתם משתמשים בהן כל יום.",
+    "chatAppsEntrySubtitle": "דברו עם 小蜗 מהאפליקציות שאתם משתמשים בהן כל יום.",
     "chatAppsConnectedAs": "מחובר בתור {handle}",
     "chatAppsProPerkSave": "שמרו זכרונות ונהלו משימות ישירות מהצ'אט",
-    "chatAppsConnectIMessageTitle": "שלחו הודעה ל-Omi כדי להתחבר",
-    "chatAppsWaitingMessage": "שלחו את ההודעה באפליקציית הודעות. המסך הזה יתעדכן ברגע ש-Omi יקבל אותה.",
-    "chatAppsShowInApp": "הצג את הצ'אטים האלה באפליקציית Omi",
+    "chatAppsConnectIMessageTitle": "שלחו הודעה ל-小蜗 כדי להתחבר",
+    "chatAppsWaitingMessage": "שלחו את ההודעה באפליקציית הודעות. המסך הזה יתעדכן ברגע ש-小蜗 יקבל אותה.",
+    "chatAppsShowInApp": "הצג את הצ'אטים האלה באפליקציית 小蜗",
     "chatAppsCodeExpiredMessage": "קבלו קוד חדש ושלחו אותו מהודעות.",
     "chatAppsNoMessages": "אין הודעות",
-    "chatAppsHeroTitle": "שוחחו עם Omi איפה שאתם כבר משוחחים",
+    "chatAppsHeroTitle": "שוחחו עם 小蜗 איפה שאתם כבר משוחחים",
     "chatAppsEntryRowSubtitle": "Telegram, iMessage ועוד",
     "chatAppsCodeExpiresIn": "הקוד יפוג בעוד {time}",
     "chatAppsNotConnectedMessage": "אפליקציית הצ'אט הזו נותקה.",
-    "chatAppsRepliesOnlyNote": "Omi עונה רק לכם. הוא אף פעם לא כותב ראשון.",
-    "chatAppsDisconnectFooter": "ניתוק מוחק את ההיסטוריה ש-Omi שומר עבור {app}.",
-    "chatAppsReplyThereAnytime": "שלחו הודעה ל-Omi ב-{app} בכל זמן.",
+    "chatAppsRepliesOnlyNote": "小蜗 עונה רק לכם. הוא אף פעם לא כותב ראשון.",
+    "chatAppsDisconnectFooter": "ניתוק מוחק את ההיסטוריה ש-小蜗 שומר עבור {app}.",
+    "chatAppsReplyThereAnytime": "שלחו הודעה ל-小蜗 ב-{app} בכל זמן.",
     "chatAppsTryAsking": "נסו לשאול",
     "chatAppsTelegramStepReturn": "חזרו לכאן. נאשר שהכול עבד.",
     "chatAppsDoesFiles": "שולח ומקבל קבצים, תמונות והודעות קוליות",
     "chatAppsTryWeek": "סכם את השבוע שלי בשלוש שורות",
-    "chatAppsChannelFooter": "הצ'אטים שלכם ב-{app} נשארים ב-{app}. Omi עדיין יודע על מה דיברתם באפליקציה ובאפליקציות הצ'אט האחרות שלכם.",
+    "chatAppsChannelFooter": "הצ'אטים שלכם ב-{app} נשארים ב-{app}. 小蜗 עדיין יודע על מה דיברתם באפליקציה ובאפליקציות הצ'אט האחרות שלכם.",
     "chatAppsWhatsAppTitle": "WhatsApp בדרך",
     "chatAppsCodeExpiredTitle": "פג תוקף הקוד",
     "chatAppsProblemUnavailable": "אפליקציות צ'אט עדיין לא זמינות בחשבון שלכם.",
-    "chatAppsWhatOmiDoes": "מה Omi עושה באפליקציות צ'אט",
+    "chatAppsWhatOmiDoes": "מה 小蜗 עושה באפליקציות צ'אט",
     "chatAppsVoiceNotes": "הודעות קוליות",
     "chatAppsNotAvailableYet": "עדיין לא זמין",
     "chatAppsOpenMessagesAgain": "פתח שוב את הודעות",
     "chatAppsConnectedOn": "מחובר מאז {date}",
     "chatAppsWaitingTitle": "ממתין להודעה שלכם",
-    "chatAppsEntryTitle": "צ'אט עם Omi",
+    "chatAppsEntryTitle": "צ'אט עם 小蜗",
     "chatAppsTelegramStepOpen": "הקישו למטה על פתח את Telegram",
-    "chatAppsShowInAppOn": "פועל: הם יופיעו באפליקציית Omi כצ'אטים לקריאה בלבד.",
+    "chatAppsShowInAppOn": "פועל: הם יופיעו באפליקציית 小蜗 כצ'אטים לקריאה בלבד.",
     "chatAppsDisconnectChannel": "נתק את {app}",
-    "chatAppsTelegramStepStart": "הקישו על התחל בצ'אט שלכם עם Omi",
+    "chatAppsTelegramStepStart": "הקישו על התחל בצ'אט שלכם עם 小蜗",
     "chatAppsLocked": "דורש Omi Pro",
-    "chatAppsIMessageBody": "היי Omi, קוד קישור {code}",
+    "chatAppsIMessageBody": "היי 小蜗, קוד קישור {code}",
     "chatAppsChatIn": "צ'אט ב-{app}",
     "chatAppsContactsApp": "אנשי קשר",
     "chatAppsCodeNote": "הקוד תקף לשימוש חד-פעמי ופג תוקף בעוד 10 דקות.",
@@ -11369,7 +11369,7 @@
     "chatAppsPrefilled": "מולא מראש",
     "chatAppsTextThisTo": "לא נפתח? שלחו את זה אל {address}",
     "chatAppsLinkExpired": "הקישור פג תוקף. הקישו על פתח את Telegram כדי לקבל קישור חדש.",
-    "chatAppsIMessageTo": "אל: Omi · {address}",
+    "chatAppsIMessageTo": "אל: 小蜗 · {address}",
     "chatAppsOmiPro": "OMI PRO",
     "reviewProposalCloseTask": "לסמן את “{task}” כבוצעה?",
     "reviewProposalRetireTask": "להסיר את המשימה “{task}”?",
@@ -11395,15 +11395,15 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an Omi",
+    "firstCaptureOmi": "I Have an 小蜗",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "חבר את Omi שלך",
-    "firstCaptureConnectDescription": "חבר את Omi כדי לתעד שיחות ללא ידיים, כל היום.",
-    "firstCaptureConnect": "חבר את Omi שלי",
-    "firstCaptureNoDevice": "אין לי Omi עדיין",
+    "firstCaptureConnectTitle": "חבר את 小蜗 שלך",
+    "firstCaptureConnectDescription": "חבר את 小蜗 כדי לתעד שיחות ללא ידיים, כל היום.",
+    "firstCaptureConnect": "חבר את 小蜗 שלי",
+    "firstCaptureNoDevice": "אין לי 小蜗 עדיין",
     "firstCaptureSkip": "Skip for Now",
-    "firstCapturePrompt": "Tell Omi what you're working on today, or what's on your mind. Talk for about 30 seconds.",
+    "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
     "firstCaptureReady": "You can finish now, or keep talking.",
     "firstCaptureStart": "Start Recording",
@@ -11413,27 +11413,27 @@
     "firstCaptureResult": "Your first conversation",
     "firstCaptureEmpty": "I didn't catch enough speech, try again with a few sentences",
     "watchCaptureTitle": "Record from your Apple Watch",
-    "watchCaptureOpen": "Open Omi on your Apple Watch.",
+    "watchCaptureOpen": "Open 小蜗 on your Apple Watch.",
     "watchCaptureRecord": "Tap Record. Allow microphone access if asked.",
-    "watchCaptureSync": "Your recording syncs to Omi on this phone.",
+    "watchCaptureSync": "Your recording syncs to 小蜗 on this phone.",
     "pairingBluetoothOff": "Turn on Bluetooth on your phone, then try again.",
-    "pairingBluetoothPermission": "Allow Bluetooth access for Omi in Settings, then try again.",
-    "pairingNearbyPermission": "Allow Nearby devices access for Omi in Settings, then try again.",
-    "pairingLocationPermission": "Allow location access for Omi in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your Omi. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget Omi in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
+    "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
+    "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
+    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
-    "firstCaptureWatchInstructions": "Open Omi on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to Omi on this phone.",
-    "firstCaptureWatchInstall": "In the Watch app on your iPhone, install Omi on your Apple Watch. Then open Omi on your watch and tap Record.",
-    "firstCaptureWatchPair": "Pair your Apple Watch with this iPhone using the Watch app, then install and open Omi on your watch.",
+    "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
+    "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
+    "firstCaptureWatchPair": "Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.",
     "firstCaptureUnavailable": "Recording could not start. Check microphone access and your connection, then try again.",
     "firstCaptureDelayed": "Your recording is taking longer to process. You can check your conversations on Home or try again.",
     "firstCaptureEmptyTitle": "Let's try that again",
     "firstCaptureShortTitle": "Finish This Recording?",
-    "firstCaptureShortWarning": "A few more sentences help Omi understand you. About 30 seconds is ideal.",
+    "firstCaptureShortWarning": "A few more sentences help 小蜗 understand you. About 30 seconds is ideal.",
     "firstCaptureCancelTitle": "Leave This Recording?",
-    "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give Omi a few more sentences.",
-    "firstCaptureSiriTip": "Tip: Enable Omi in Shortcuts → Siri.",
+    "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
+    "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
     "paywallOutlineHeadline": "אל תפספסו אף מילה יותר.",
     "billingRecurringPrice": "{price}{interval, select, year{/שנה} other{/חודש}}",
     "billingTrialPrice": "{days} ימים בחינם, לאחר מכן {price}{interval, select, year{/שנה} other{/חודש}}",
@@ -11461,7 +11461,7 @@
     "paywallTrialEndsBody": "הניסיון מסתיים. תחויב אלא אם תבטל.",
     "paywallTrialFeatureModels": "מודלי ה-AI העדכניים ביותר",
     "paywallTrialProofLabel": "מה אנשים אומרים",
-    "paywallTrialFeatureAsk": "Unlimited Ask Omi",
+    "paywallTrialFeatureAsk": "Unlimited Ask 小蜗",
     "paywallTrialBilledMonthly": "חיוב חודשי",
     "paywallTrialBilledYearly": "חיוב שנתי",
     "paywallTrialCta": "התחל ב-{price}",
@@ -11476,14 +11476,14 @@
     "connectAnAgentSubtitle": "קבלו הנחיית הגדרה עבור Claude, ‏ChatGPT, ‏Codex או כל סוכן",
     "syncCardSyncingAmount": "מסנכרן {amount} של אודיו",
     "syncCardSyncingTitle": "מסנכרן את ההקלטות שלך",
-    "syncStepDownloadingAmount": "מוריד מה-Omi שלך · {done} מתוך {total}",
+    "syncStepDownloadingAmount": "מוריד מה-小蜗 שלך · {done} מתוך {total}",
     "syncStepUploadingAmount": "מעלה · {done} מתוך {total}",
     "syncCardReadyAmount": "{amount} מוכנים לסנכרון",
     "syncDetailsTitle": "פרטי הסנכרון",
     "syncDetailsRightNow": "כרגע",
-    "syncDetailsYourOmi": "ה-Omi שלך",
+    "syncDetailsYourOmi": "ה-小蜗 שלך",
     "syncDetailsTransferSpeed": "מהירות העברה",
-    "syncDetailsWaitingOnOmi": "ממתין ל-Omi שלך",
+    "syncDetailsWaitingOnOmi": "ממתין ל-小蜗 שלך",
     "syncDetailsWaitingOnPhone": "ממתין בטלפון זה",
     "syncDetailsTranscribing": "מתמלל",
     "syncDetailsAudioFiles": "קובצי אודיו",
@@ -11499,30 +11499,30 @@
     "onboardingActDemoTask1": "לשלוח את המצגת לצוות עד שישי",
     "onboardingActDemoTask2": "לקנות חלב בדרך הביתה",
     "onboardingActDemoTitle": "צהריים עם סאם",
-    "onboardingActDictateBody": "תגידו את זה בדרך שלכם. Omi ידאג לשאר.",
-    "onboardingActDictateBodyOmi": "פשוט דבר. ה-Omi שלך מקשיב.",
+    "onboardingActDictateBody": "תגידו את זה בדרך שלכם. 小蜗 ידאג לשאר.",
+    "onboardingActDictateBodyOmi": "פשוט דבר. ה-小蜗 שלך מקשיב.",
     "onboardingActDictateExample": "הרגע אכלתי צהריים עם סאם, היא עוברת לליסבון ביוני! תזכיר לי לשלוח את המצגת לצוות עד שישי, ולקנות חלב בדרך הביתה.",
     "onboardingActDictateHint": "הקישו על ה-V כשתסיימו",
-    "onboardingActDictateTitle": "ספרו ל-Omi על היום שלכם",
-    "onboardingActIntro": "בואו ננסה את Omi.",
+    "onboardingActDictateTitle": "ספרו ל-小蜗 על היום שלכם",
+    "onboardingActIntro": "בואו ננסה את 小蜗.",
     "onboardingActJustNow": "עכשיו",
     "onboardingActMicAllow": "אפשר מיקרופון",
-    "onboardingActMicBody": "כדי ש-Omi ישמע אתכם כשאתם מדברים אליו.",
-    "onboardingActMicFallbackBody": "ה-Omi עדיין לא שולח שמע. בינתיים השתמש בטלפון.",
-    "onboardingActMicTitle": "Omi צריך את המיקרופון",
-    "onboardingActNoAudioOmi": "לא שומעים את ה-Omi. ודא שהוא דולק וקרוב.",
+    "onboardingActMicBody": "כדי ש-小蜗 ישמע אתכם כשאתם מדברים אליו.",
+    "onboardingActMicFallbackBody": "ה-小蜗 עדיין לא שולח שמע. בינתיים השתמש בטלפון.",
+    "onboardingActMicTitle": "小蜗 צריך את המיקרופון",
+    "onboardingActNoAudioOmi": "לא שומעים את ה-小蜗. ודא שהוא דולק וקרוב.",
     "onboardingActNoAudioPhone": "עדיין לא שומעים אותך. נסה לדבר קצת יותר חזק.",
     "onboardingActNotesLabel": "היום שלך, בתמצית",
     "onboardingActPhoneMic": "מיקרופון הטלפון",
-    "onboardingActRateTitle": "נהנים מ-Omi עד עכשיו?",
-    "onboardingActRemembers": "Omi זוכר, כדי שאתם לא תצטרכו",
+    "onboardingActRateTitle": "נהנים מ-小蜗 עד עכשיו?",
+    "onboardingActRemembers": "小蜗 זוכר, כדי שאתם לא תצטרכו",
     "onboardingActSavedToTasks": "נשמר במשימות שלך",
-    "onboardingActTasksLabel": "Omi תפס את המשימות שלך",
+    "onboardingActTasksLabel": "小蜗 תפס את המשימות שלך",
     "onboardingActWriting": "מסכם…",
     "onboardingActYourWords": "זה מה שאמרת",
-    "onboardingConnectOmi": "חיבור Omi",
-    "onboardingConnectTapToConnect": "הקש על ה-Omi שלך כדי להתחבר.",
-    "onboardingNoOmiYet": "עדיין אין לכם Omi?",
+    "onboardingConnectOmi": "חיבור 小蜗",
+    "onboardingConnectTapToConnect": "הקש על ה-小蜗 שלך כדי להתחבר.",
+    "onboardingNoOmiYet": "עדיין אין לכם 小蜗?",
     "onboardingOmiNotOrdered": "עוד לא הזמנתי",
     "onboardingOmiOrdered": "הזמנתי",
     "onboardingPermissionTapToFix": "הקישו לתיקון",
@@ -11542,11 +11542,11 @@
     "attentionRerunNotes": "יצירת הערות מחדש",
     "attentionSummaryFailed": "לא ניתן היה לסכם את השיחה הזו",
     "activityAttentionSemantics": "פעילות, דורש תשומת לב",
-    "connectAgentHeadline": "השתמשו בזיכרון של Omi ב-ChatGPT ובסוכני ה-AI שלכם",
+    "connectAgentHeadline": "השתמשו בזיכרון של 小蜗 ב-ChatGPT ובסוכני ה-AI שלכם",
     "connectAgentIntro": "מתחברים פעם אחת. אחר כך אפשר לשאול אותם על השיחות, הזיכרונות והמשימות שלכם.",
     "connectAgentOneTap": "בהקשה אחת",
     "connectAgentComputerAgents": "סוכנים עם מחשב משלהם",
-    "connectAgentComputerAgentsSubtitle": "מעתיקים הנחיה אחת. Omi יוצר מפתח רק עבור הסוכן הזה ושולח אותו בצורה מאובטחת.",
+    "connectAgentComputerAgentsSubtitle": "מעתיקים הנחיה אחת. 小蜗 יוצר מפתח רק עבור הסוכן הזה ושולח אותו בצורה מאובטחת.",
     "connectAgentOtherAgent": "סוכן אחר",
     "connectAgentKeyActive": "המפתח פעיל",
     "connectAgentLastUsed": "שימוש אחרון: {time}",
@@ -11555,25 +11555,25 @@
     "connectAgentActionFailed": "משהו השתבש. נסו שוב.",
     "connectChatGptTitle": "חיבור ChatGPT",
     "connectChatGptSubtitle": "לוקח כ-30 שניות. מאשרים בתוך ChatGPT, וזה עובד בטלפון ובמחשב.",
-    "connectChatGptStepOpen": "אנחנו פותחים את Omi ב-ChatGPT",
-    "connectChatGptStepOpenBody": "ChatGPT נפתח ישירות בדף האפליקציה של Omi.",
-    "connectChatGptStepApprove": "הקישו על \"התחבר\" ואז התחברו ל-Omi",
+    "connectChatGptStepOpen": "אנחנו פותחים את 小蜗 ב-ChatGPT",
+    "connectChatGptStepOpenBody": "ChatGPT נפתח ישירות בדף האפליקציה של 小蜗.",
+    "connectChatGptStepApprove": "הקישו על \"התחבר\" ואז התחברו ל-小蜗",
     "connectChatGptStepApproveBody": "השתמשו באותו חשבון שבו אתם משתמשים כאן.",
-    "connectChatGptStepReturn": "חזרו ל-Omi",
+    "connectChatGptStepReturn": "חזרו ל-小蜗",
     "connectChatGptStepReturnBody": "אנחנו בודקים את החיבור באופן אוטומטי.",
     "openChatGpt": "פתיחת ChatGPT",
     "chatGptConnectedEverywhere": "מחובר בטלפון ובמחשב",
     "tryAskingChatGpt": "נסו לשאול את ChatGPT",
     "tryAskingChatGptFooter": "הקישו על אחת כדי לפתוח את ChatGPT כשהיא כבר כתובה.",
     "chatGptExampleMeetings": "על מה הסכמתי בפגישות של אתמול?",
-    "chatGptExampleTasks": "הפוך את המשימות הפתוחות שלי ב-Omi לתוכנית לשבוע הזה.",
-    "chatGptExampleGoals": "מה Omi יודע על המטרות שלי?",
+    "chatGptExampleTasks": "הפוך את המשימות הפתוחות שלי ב-小蜗 לתוכנית לשבוע הזה.",
+    "chatGptExampleGoals": "מה 小蜗 יודע על המטרות שלי?",
     "disconnectChatGpt": "ניתוק ChatGPT",
     "disconnectChatGptQuestion": "לנתק את ChatGPT?",
-    "disconnectChatGptMessage": "ChatGPT לא יוכל עוד לקרוא את הזיכרונות, השיחות או המשימות שלכם ב-Omi.",
+    "disconnectChatGptMessage": "ChatGPT לא יוכל עוד לקרוא את הזיכרונות, השיחות או המשימות שלכם ב-小蜗.",
     "connectAgentNamed": "חיבור {name}",
-    "connectAgentPromptSubtitle": "מדביקים הנחיה אחת. {name} מגדיר את Omi במחשב שלו.",
-    "connectAgentGenericPromptSubtitle": "מדביקים הנחיה אחת. הסוכן שלכם מגדיר את Omi במחשב שלו.",
+    "connectAgentPromptSubtitle": "מדביקים הנחיה אחת. {name} מגדיר את 小蜗 במחשב שלו.",
+    "connectAgentGenericPromptSubtitle": "מדביקים הנחיה אחת. הסוכן שלכם מגדיר את 小蜗 במחשב שלו.",
     "connectAgentKeyCreated": "המפתח „{name}” נוצר",
     "connectAgentKeyCreatedBody": "ההנחיה כוללת קישור חד-פעמי, לא את המפתח עצמו. הוא נפתח פעם אחת ותוקפו פג תוך שעה. אפשר לבטל את המפתח כאן בכל עת.",
     "connectAgentPreparing": "יוצרים מפתח וקישור מאובטח…",
@@ -11581,11 +11581,11 @@
     "copyPrompt": "העתקת ההנחיה",
     "connectAgentNewLink": "פג תוקף הקישור? צרו חדש",
     "connectAgentActiveTitle": "{name} מחובר",
-    "connectAgentActiveBody": "ל-{name} יש מפתח Omi. בטלו אותו כדי לחסום את הגישה. אפשר להתחבר מחדש בכל עת.",
+    "connectAgentActiveBody": "ל-{name} יש מפתח 小蜗. בטלו אותו כדי לחסום את הגישה. אפשר להתחבר מחדש בכל עת.",
     "revokeAgentKeyQuestion": "לבטל את המפתח של {name}?",
-    "revokeAgentKeyMessage": "{name} יאבד מיד את הגישה לזיכרון שלכם ב-Omi.",
+    "revokeAgentKeyMessage": "{name} יאבד מיד את הגישה לזיכרון שלכם ב-小蜗.",
     "askAboutConversation": "שאלו על השיחה הזו",
-    "askAboutConversationSubtitle": "פותח את ChatGPT עם השאלה מוכנה. הוא מאתר את השיחה דרך Omi, כך שאין צורך להדביק את התמליל.",
+    "askAboutConversationSubtitle": "פותח את ChatGPT עם השאלה מוכנה. הוא מאתר את השיחה דרך 小蜗, כך שאין צורך להדביק את התמליל.",
     "askYourQuestion": "השאלה שלכם",
     "askSuggestFollowUp": "נסח מייל המשך על סמך השיחה הזו.",
     "askSuggestCommitments": "למה התחייבתי בשיחה הזו?",
@@ -11598,8 +11598,8 @@
     "connectAgentWaiting": "ממתין לכך שהסוכן ישתמש במפתח שלו",
     "connectAgentWaitingTitle": "{name} עדיין לא מחובר",
     "summaryNotSummarizedYet": "עדיין לא סוכם",
-    "summaryEmptyStateBody": "Omi יכול להפוך את השיחה הזו לסקירה כללית, נקודות עיקריות ומשימות.",
-    "summaryWithOmi": "סיכום עם Omi",
+    "summaryEmptyStateBody": "小蜗 יכול להפוך את השיחה הזו לסקירה כללית, נקודות עיקריות ומשימות.",
+    "summaryWithOmi": "סיכום עם 小蜗",
     "summaryWithTemplate": "סיכום עם {name}",
     "summaryUseDifferentTemplate": "שימוש בתבנית אחרת",
     "summaryFromTheTranscript": "מתוך התמלול",
@@ -11611,14 +11611,14 @@
     "summaryBrowseTemplates": "עיון בתבניות",
     "summaryCreateYourOwn": "יצירת תבנית משלך",
     "summaryUseForNewConversations": "הגדר כברירת המחדל שלי",
-    "summaryTemplatesLoadFailed": "לא ניתן היה לטעון את התבניות שלך. Omi עדיין עובד.",
+    "summaryTemplatesLoadFailed": "לא ניתן היה לטעון את התבניות שלך. 小蜗 עדיין עובד.",
     "summaryNoTemplatesYet": "עדיין לא הוספת תבניות. אפשר לעיין בכמה או ליצור תבנית משלך.",
     "summarySummarizingWith": "מסכם עם {name}…",
     "summaryTemplateFailedTitle": "{name} לא הצליח לסיים",
     "summaryTemplateFailedBody": "התבנית לא החזירה סיכום לשיחה הזו.",
-    "summaryWithOmiInstead": "סיכום עם Omi במקום",
+    "summaryWithOmiInstead": "סיכום עם 小蜗 במקום",
     "summaryBusyTitle": "העיבוד עדיין מתבצע",
-    "summaryBusyBody": "Omi כבר עובד על השיחה הזו. הסיכום יופיע כאן כשהוא יסתיים.",
+    "summaryBusyBody": "小蜗 כבר עובד על השיחה הזו. הסיכום יופיע כאן כשהוא יסתיים.",
     "summaryTranscriptionPendingTitle": "עדיין לא תומלל",
     "summaryTranscriptionPendingBody": "הסיכום יופיע כשהתמלול יהיה מוכן.",
     "summaryCheckAgain": "בדיקה חוזרת",
@@ -11635,7 +11635,7 @@
     },
     "processingTakingLonger": "עדיין בעבודה — זה לוקח יותר זמן מהרגיל.",
     "onDeviceAtCapTitle": "הגעת למכסה של החודש",
-    "onDeviceAtCapBody": "Omi עדיין מקליט. בחר איך לתמלל את שאר החודש.",
+    "onDeviceAtCapBody": "小蜗 עדיין מקליט. בחר איך לתמלל את שאר החודש.",
     "onDeviceLiveHoursReturn": "השימוש שלך מתאפס ב-{date}.",
     "onDeviceTranscribeOnPhone": "תמלול בטלפון הזה",
     "onDeviceIncluded": "כלול",
@@ -11643,7 +11643,7 @@
     "onDeviceUpgradeBody": "שדרגו ל-Omi Pro להפרדה בין דוברים ולדיוק גבוה יותר",
     "onDeviceAtCapFooter": "שום דבר לא הולך לאיבוד בכל מקרה. אפשר לשנות זאת בהגדרות › תמלול.",
     "onDeviceStepOf": "שלב {step} מתוך {total}",
-    "onDeviceSetupBody": "Omi מוריד מודל דיבור פעם אחת. אחר כך ההקלטות שלך הופכות לטקסט ממש כאן, בלי להיכלל בשימוש שלך.",
+    "onDeviceSetupBody": "小蜗 מוריד מודל דיבור פעם אחת. אחר כך ההקלטות שלך הופכות לטקסט ממש כאן, בלי להיכלל בשימוש שלך.",
     "onDeviceSpeechModel": "מודל דיבור",
     "onDeviceMegabytes": "{size} MB",
     "onDeviceDownloadingWifi": "מוריד ב-Wi-Fi · {percent}%",
@@ -11659,7 +11659,7 @@
     "onDeviceWifiOnly": "הורדה ב-Wi-Fi בלבד",
     "onDeviceDownloadModel": "הורדת מודל הדיבור",
     "onDeviceScheduleTitle": "מתי לתמלל",
-    "onDeviceScheduleHeadline": "מתי Omi צריך לתמלל?",
+    "onDeviceScheduleHeadline": "מתי 小蜗 צריך לתמלל?",
     "onDeviceScheduleBody": "אפשר לשנות את זה בכל עת.",
     "onDeviceScheduleCharging": "בזמן טעינה",
     "onDeviceScheduleChargingBody": "התמלולים מופיעים אחרי שמחברים לטעינה, בדרך כלל במהלך הלילה.",
@@ -11668,11 +11668,11 @@
     "onDeviceScheduleHoursBody": "משלים את הפער בפרצים קצרים על סוללה, כך שהתמלולים כמעט אף פעם לא מפגרים ביותר מכמה שעות.",
     "onDeviceBatteryPerDay": "סוללה: כ-{percent}% ביום",
     "onDeviceScheduleLive": "תוך כדי דיבור",
-    "onDeviceScheduleLiveBody": "מתמלל באופן קבוע כל עוד Omi פתוח.",
+    "onDeviceScheduleLiveBody": "מתמלל באופן קבוע כל עוד 小蜗 פתוח.",
     "onDeviceBatteryPerHour": "סוללה: כ-{percent}% לשעת שיחה",
     "onDeviceQueueWaiting": "{duration} של הקלטות ממתינות לתמלול",
     "onDeviceQueueChargingBody": "הן יהיו מוכנות אחרי שתחבר את הטלפון לטעינה. ההקלטה ממשיכה כרגיל.",
-    "onDeviceQueueHoursBody": "Omi משלים את הפער כל כמה שעות. ההקלטה ממשיכה כרגיל.",
+    "onDeviceQueueHoursBody": "小蜗 משלים את הפער כל כמה שעות. ההקלטה ממשיכה כרגיל.",
     "onDeviceQueueLowBatteryBody": "ממתין למטען כי הסוללה חלשה. ההקלטה ממשיכה כרגיל.",
     "onDeviceTranscribeNow": "תמלול עכשיו",
     "onDeviceUsesBattery": "צורך סוללה",
@@ -11685,13 +11685,13 @@
     "onDeviceTranscribedSummarizedOnIphone": "תומלל וסוכם ב-iPhone הזה",
     "onDeviceSummarizedByCloud": "סוכם על ידי Omi Cloud",
     "onDeviceWhyPhoneTitle": "למה זה נעשה בטלפון שלך",
-    "onDeviceWhyLiveHoursUsed": "הגעת למכסה של החודש, ולכן Omi תמלל את זה בטלפון שלך.",
+    "onDeviceWhyLiveHoursUsed": "הגעת למכסה של החודש, ולכן 小蜗 תמלל את זה בטלפון שלך.",
     "onDeviceWhySavingLiveHours": "בחרת לתמלל בטלפון הזה כדי לחסוך שימוש.",
     "onDeviceWhySummaryOnPhone": "גם הסיכום נכתב ב-iPhone הזה.",
     "onDeviceWhyNoSummary": "אתה שומר הכול בטלפון הזה, ולכן אין סיכום.",
     "onDeviceWhyCloudTitle": "למה Omi Cloud כתב את הסיכום הזה",
-    "onDeviceWhyCloudIphone": "ה-iPhone הזה לא יכול לסכם בעצמו (נדרש iPhone 15 Pro ואילך). התמלול נעשה בטלפון שלך, ורק הטקסט שלו נשלח ל-Omi לסיכום. זה לא נכלל בשימוש שלך.",
-    "onDeviceWhyCloudPhone": "הטלפון הזה לא יכול לסכם בעצמו. התמלול נעשה בטלפון שלך, ורק הטקסט שלו נשלח ל-Omi לסיכום. זה לא נכלל בשימוש שלך.",
+    "onDeviceWhyCloudIphone": "ה-iPhone הזה לא יכול לסכם בעצמו (נדרש iPhone 15 Pro ואילך). התמלול נעשה בטלפון שלך, ורק הטקסט שלו נשלח ל-小蜗 לסיכום. זה לא נכלל בשימוש שלך.",
+    "onDeviceWhyCloudPhone": "הטלפון הזה לא יכול לסכם בעצמו. התמלול נעשה בטלפון שלך, ורק הטקסט שלו נשלח ל-小蜗 לסיכום. זה לא נכלל בשימוש שלך.",
     "onDeviceRedoWithCloud": "ביצוע מחדש עם Omi Cloud",
     "onDeviceRedoHint": "שדרגו ל-Omi Pro להפרדה בין דוברים ולדיוק גבוה יותר",
     "onDeviceKeepEverything": "לשמור הכול בטלפון הזה",
@@ -11710,7 +11710,7 @@
     "onDeviceRemoveModelMessage": "ההקלטות ימתינו בטלפון הזה עד שתורידו אותו שוב או עד שהשימוש יתאפס.",
     "onDeviceRemove": "הסרה",
     "onDeviceFinishSetupTitle": "סיים את ההגדרה כדי לראות את התמלולים",
-    "onDeviceFinishSetupBody": "הגעת למכסה של החודש. Omi עדיין מקליט ושומר שמע בטלפון שלך. הורידו את מודל הדיבור והוא ישלים את הפער.",
+    "onDeviceFinishSetupBody": "הגעת למכסה של החודש. 小蜗 עדיין מקליט ושומר שמע בטלפון שלך. הורידו את מודל הדיבור והוא ישלים את הפער.",
     "onDeviceDownloadSize": "הורדה של {size}",
     "onDeviceUnsupportedBody": "הטלפון הזה עדיין לא יכול להריץ את מודל הדיבור. השמע נשאר שמור עד שהשימוש יתאפס או שתשדרגו.",
     "onDeviceEntrySubtitle": "כשמגיעים למכסה, תמלל בטלפון הזה",
@@ -11723,7 +11723,7 @@
     "heldAudioRecordingTitle": "הקלטה, {time}",
     "heldAudioRecordingSubtitle": "{duration} · ממתין לתמלול",
     "heldAudioLiveTitle": "התמלול בענן מושהה",
-    "heldAudioLiveBody": "הגעת למכסה של החודש. Omi ממשיך להקליט.",
+    "heldAudioLiveBody": "הגעת למכסה של החודש. 小蜗 ממשיך להקליט.",
     "heldAudioRecordedSinceLimit": "{minutes} דק הוקלטו מאז המכסה",
     "heldAudioTranscribesOn": "מתומלל אחרי שהמכסה תתאפס ב-{date}",
     "heldAudioWaiting": "{duration} בהמתנה",
@@ -11742,7 +11742,7 @@
     "processingDeferred": "ממתין לעיבוד",
     "processingCount": "{count, plural, =1{שיחה אחת בהמתנה} other{{count} שיחות בהמתנה}}",
     "playbackPartialAudioSaved": "נשמרו {saved} מתוך {total} של אודיו",
-    "activityAttentionLinkStalledSubtitle": "Omi ממשיך להקליט",
+    "activityAttentionLinkStalledSubtitle": "小蜗 ממשיך להקליט",
     "episodeNow": "עכשיו",
     "episodeLiveFor": "בשידור חי · {duration}",
     "episodeMomentsCount": "{count, plural, =1{רגע אחד} other{{count} רגעים}}",
@@ -11758,11 +11758,11 @@
     "captureChunksPending": "מקטעים ממתינים: {pending}",
     "episodeNotesSoon": "ההערות יופיעו אחרי הדקות הראשונות של השיחה.",
     "episodeWrapUpNow": "סכם עכשיו",
-    "episodeWrapsUpHint": "Omi יסכם את זה כשתעבור הלאה",
+    "episodeWrapsUpHint": "小蜗 יסכם את זה כשתעבור הלאה",
     "episodeTaskCaptured": "משימה זוהתה: {text}",
     "episodeReminderCaptured": "תזכורת זוהתה: {text}",
     "episodeTaskSaved": "המשימה נשמרה: {text}",
-    "episodeAddingFromOmi": "מוסיף {duration} מה-Omi שלך",
+    "episodeAddingFromOmi": "מוסיף {duration} מה-小蜗 שלך",
     "episodeListeningNow": "מאזין עכשיו",
     "deviceHeardToday": "נשמע היום",
     "deviceToSync": "לסנכרון",
@@ -11772,19 +11772,19 @@
     "deviceCatchingUpProgress": "{done} מתוך {total} דק׳",
     "deviceControls": "פקדים",
     "homeBackgroundLine": "גם: {items}",
-    "deviceOnboardingPressButtonTitle": "לחץ על הכפתור ב‑Omi",
+    "deviceOnboardingPressButtonTitle": "לחץ על הכפתור ב‑小蜗",
     "deviceOnboardingPressButtonSubtitle": "לחיצה קצרה אחת. ואז שאל מה שתרצה.",
     "deviceOnboardingAskNowTitle": "שאל את השאלה שלך",
-    "deviceOnboardingAskNowSubtitle": "אמור זאת בקול. Omi מקשיב.",
+    "deviceOnboardingAskNowSubtitle": "אמור זאת בקול. 小蜗 מקשיב.",
     "deviceOnboardingPressAgainHint": "סיימת? לחץ שוב על הכפתור כדי לשלוח.",
     "trialUpsellTitle": "נסו את Omi Pro בחינם ל‑{days} ימים",
     "trialUpsellCardNote": "כדי להתחיל, הוסיפו כרטיס. היום לא תשלמו כלום.",
     "trialUpsellRenewalTerms": "אחרי {days} ימים התוכנית בתשלום מתחילה במחיר שלמטה, אלא אם תבטלו לפני כן. ביטול דרך הגדרות, ואז תוכנית ושימוש.",
     "trialUpsellClaim": "קבל ניסיון של {days} ימים",
     "settingsUpgradeTrialSubtitle": "התחל ניסיון חינם של {days} ימים",
-    "pairingPowerOnTitle": "הפעל את ה‑Omi",
+    "pairingPowerOnTitle": "הפעל את ה‑小蜗",
     "pairingPowerOnSubtitle": "לחץ פעם אחת על הכפתור והשאר אותו קרוב לטלפון.",
-    "walkthroughBackgroundRecordingNote": "זהו. Omi ימשיך להקליט את השיחות שלך ברקע.",
+    "walkthroughBackgroundRecordingNote": "זהו. 小蜗 ימשיך להקליט את השיחות שלך ברקע.",
     "noThanks": "לא, תודה",
     "recapInTheBackground": "ברקע",
     "retentionOfferAccept": "הישארו עם {percent}% הנחה",
@@ -11818,7 +11818,7 @@
     "onTheWayFootnote": "הקלטות שנכשלות ממשיכות לנסות שוב ברקע. כל מה שלא ניתן לתמלול מדווח לנו אוטומטית.",
     "deleteLocalRecordingsWarning": "{count, plural, =1{הקלטה אחת עדיין לא הועלתה. מחיקה עכשיו תגרום לאובדנה — השאירו את האפליקציה פתוחה עד לסיום ההעלאה.} other{{count} הקלטות עדיין לא הועלו. מחיקה עכשיו תגרום לאובדן שלהן — השאירו את האפליקציה פתוחה עד לסיום ההעלאה.}}",
     "deleteConfirmGraceSubtitle": "בדקו מה יקרה לנתונים שלכם לפני שתעזבו.",
-    "deletePauseConfirmation": "Omi מושהה. תוכלו לחדש את ההקלטה בכל עת.",
+    "deletePauseConfirmation": "小蜗 מושהה. תוכלו לחדש את ההקלטה בכל עת.",
     "deleteProcessingKept": "{count, plural, =1{הקלטה אחת עדיין בעיבוד. היא נשמרת בחשבונך למשך } other{{count} הקלטות עדיין בעיבוד. הן נשמרות בחשבונך למשך }}{days, plural, =1{יום אחד.} other{{days} ימים.}}",
     "deleteDataErasedAfterDays": "{days, plural, =1{הזיכרונות והשיחות שלכם יימחקו לאחר יום אחד.} other{הזיכרונות והשיחות שלכם יימחקו לאחר {days} ימים.}}",
     "deleteAppsDisconnectImmediately": "החיבור לאפליקציות ולאינטגרציות שלכם ינותק מיד.",
@@ -11835,10 +11835,10 @@
     "deleteRestoreLessThanDayRemaining": "נותר לך פחות מיום לשחזר את החשבון שלך.",
     "deleteFinishNowTitle": "למחוק את החשבון שלך?",
     "syncHealthAlerts": "התראות תקינות סנכרון",
-    "syncHealthAlertsDescription": "התראה אם Omi לא סנכרן הקלטות במשך יותר מיממה",
-    "syncStallAlertTitle": "Omi לא מסתנכרן",
-    "syncStallAlertBody": "לא סונכרנו הקלטות מה-Omi שלך במשך יותר מ-{hours} שעות. פתח את Omi כדי לבדוק את חיבור המכשיר.",
-    "activityAttentionSyncStalledTitle": "Omi לא מסתנכרן",
+    "syncHealthAlertsDescription": "התראה אם 小蜗 לא סנכרן הקלטות במשך יותר מיממה",
+    "syncStallAlertTitle": "小蜗 לא מסתנכרן",
+    "syncStallAlertBody": "לא סונכרנו הקלטות מה-小蜗 שלך במשך יותר מ-{hours} שעות. פתח את 小蜗 כדי לבדוק את חיבור המכשיר.",
+    "activityAttentionSyncStalledTitle": "小蜗 לא מסתנכרן",
     "activityAttentionSyncStalledSubtitle": "לא סונכרנו הקלטות במשך יותר מ-{hours} שעות",
     "yearlySwitchTitle": "מעבר לתשלום שנתי",
     "yearlySwitchRowSavings": "חסכו {amount} בשנה",
@@ -11855,7 +11855,7 @@
     "yearlySwitchUnavailable": "תשלום שנתי אינו זמין כרגע לתוכנית שלך.",
     "yearlySwitchDoneTitle": "עברת לתשלום שנתי",
     "yearlySwitchDoneBody": "חויבו היום {amount}. מתחדש ב-{date}.",
-    "chatAppsWaitingMessageIn": "שלחו את ההודעה באפליקציית {app}. המסך הזה יתעדכן ברגע ש-Omi יקבל אותה.",
+    "chatAppsWaitingMessageIn": "שלחו את ההודעה באפליקציית {app}. המסך הזה יתעדכן ברגע ש-小蜗 יקבל אותה.",
     "chatAppsCodeExpiredMessageIn": "קבלו קוד חדש ושלחו אותו מ{app}.",
     "episodeWritingNotes": "כותבים הערות…",
     "homeStepTranscribing": "מתמללים…",
@@ -11873,12 +11873,12 @@
     "reviewChangeViewTask": "הצג משימה",
     "dreamReportShadowBanner": "מצב תצוגה מקדימה: Dream מראה מה היה משנה, אבל שום דבר בחשבון שלך לא משתנה בינתיים.",
     "dreamReportStats": "נקראו {records} פריטים · {tokens} אסימונים",
-    "dreamReportFeedback": "דווח לצוות Omi",
+    "dreamReportFeedback": "דווח לצוות 小蜗",
     "dreamReportPasses": "{count} מתוך {limit} הרצות היום",
     "dreamReportQueued": "{count, plural, =0{אין שינויים ממתינים} =1{שינוי אחד ממתין} other{{count} שינויים ממתינים}}",
     "dreamReportDropped": "{count, plural, =1{שינוי ישן אחד דולג} other{{count} שינויים ישנים יותר דולגו}}",
     "dreamReportPrivacyHeld": "{count, plural, =1{דוח אחד נעצר מטעמי פרטיות} other{{count} דוחות נעצרו מטעמי פרטיות}}",
-    "syncStepLabelDownload": "Omi → טלפון",
+    "syncStepLabelDownload": "小蜗 → טלפון",
     "syncStepLabelUpload": "העלאה",
     "syncStepLabelTranscribe": "תמלול",
     "syncDetailsForSupport": "לתמיכה",
@@ -11902,7 +11902,7 @@
     "@membersAndCounting": {
         "description": "Discord member count"
     },
-    "privacyIntro": "ב-Omi, אנחנו מתחייבים להגן על הפרטיות שלך. דף זה מאפשר לך לשלוט בכיצד הנתונים שלך מאוחסנים ומשומשים.",
+    "privacyIntro": "ב-小蜗, אנחנו מתחייבים להגן על הפרטיות שלך. דף זה מאפשר לך לשלוט בכיצד הנתונים שלך מאוחסנים ומשומשים.",
     "@privacyIntro": {
         "description": "Data privacy page introduction"
     },
@@ -11940,7 +11940,7 @@
     },
     "personalGrowthJourney": "מסע הצמיחה האישי שלך עם בינה מלאכותית שמקשיבה לכל מילה שלך.",
     "@personalGrowthJourney": {
-        "description": "Subtitle describing Omi on auth screen"
+        "description": "Subtitle describing 小蜗 on auth screen"
     },
     "firmwareBatteryAbove15": "סוללה מעל 15%",
     "@firmwareBatteryAbove15": {
@@ -11957,7 +11957,7 @@
     "@clearAllNodesAndConnections": {
         "description": "Description for delete knowledge graph"
     },
-    "welcomeToOmiDescription": "ברוכים הבאים ל-Omi! עוזר ה-AI שלך מוכן לסייע לך בשיחות, משימות ועוד.",
+    "welcomeToOmiDescription": "ברוכים הבאים ל-小蜗! עוזר ה-AI שלך מוכן לסייע לך בשיחות, משימות ועוד.",
     "@welcomeToOmiDescription": {
         "description": "Welcome message on completion screen"
     },
@@ -11993,8 +11993,8 @@
     "@setAllMemoriesToPublic": {
         "description": "Description for making all memories public"
     },
-    "selectPreferredLanguageForBestExperience": "בחר את השפה המועדפת עליך לחוויית Omi הטובה ביותר",
-    "enableFeaturesForBestExperience": "הפעל תכונות לחוויית Omi הטובה ביותר בהתקנה שלך.",
+    "selectPreferredLanguageForBestExperience": "בחר את השפה המועדפת עליך לחוויית 小蜗 הטובה ביותר",
+    "enableFeaturesForBestExperience": "הפעל תכונות לחוויית 小蜗 הטובה ביותר בהתקנה שלך.",
     "deliveryTimeDescription": "כמתי תקבל את הסיכום היומי שלך",
     "@deliveryTimeDescription": {
         "description": "Delivery time description"
@@ -12007,11 +12007,11 @@
     "@createAndShareYourApp": {
         "description": "Subtitle for create app option"
     },
-    "e2eeDescription": "הצפנה מקצה לקצה היא התקן הזהב לפרטיות. כאשר זה מופעל, הנתונים שלך מוצפנים בהתקן שלך לפני שהם נשלחים לשרתים שלנו. זה אומר שאף אחד, אפילו Omi, לא יכול לגשת לתוכן שלך.",
+    "e2eeDescription": "הצפנה מקצה לקצה היא התקן הזהב לפרטיות. כאשר זה מופעל, הנתונים שלך מוצפנים בהתקן שלך לפני שהם נשלחים לשרתים שלנו. זה אומר שאף אחד, אפילו 小蜗, לא יכול לגשת לתוכן שלך.",
     "@e2eeDescription": {
         "description": "Description of E2EE encryption explaining its benefits"
     },
-    "secureEncryptionDescription": "הנתונים שלך מוצפנים עם מפתח ייחודי לך בשרתים שלנו, מתוחזקים על Google Cloud. זה אומר שהתוכן הגולמי שלך לא נגיש לאף אחד, כולל צוות Omi או Google, ישירות מ-DB.",
+    "secureEncryptionDescription": "הנתונים שלך מוצפנים עם מפתח ייחודי לך בשרתים שלנו, מתוחזקים על Google Cloud. זה אומר שהתוכן הגולמי שלך לא נגיש לאף אחד, כולל צוות 小蜗 או Google, ישירות מ-DB.",
     "@secureEncryptionDescription": {
         "description": "Description of secure encryption explaining how data is protected"
     },
@@ -12019,19 +12019,19 @@
     "@e2eeCardDescription": {
         "description": "Description for E2EE card explaining its benefit"
     },
-    "yourOmiUnleashed": "ה-Omi שלך, משוחרר. עברו ללימיטציה עבור אפשרויות אינסופיות.",
+    "yourOmiUnleashed": "ה-小蜗 שלך, משוחרר. עברו ללימיטציה עבור אפשרויות אינסופיות.",
     "@yourOmiUnleashed": {
         "description": "Marketing text for unlimited plan"
     },
-    "privacyIntroText": "ב-Omi, אנחנו לוקחים את הפרטיות שלך ברצינות רבה. אנחנו רוצים להיות שקופים לגבי הנתונים שאנחנו אוספים וכיצד אנחנו משתמשים בהם כדי לשפר את המוצר שלך. הנה מה שאתה צריך לדעת:",
+    "privacyIntroText": "ב-小蜗, אנחנו לוקחים את הפרטיות שלך ברצינות רבה. אנחנו רוצים להיות שקופים לגבי הנתונים שאנחנו אוספים וכיצד אנחנו משתמשים בהם כדי לשפר את המוצר שלך. הנה מה שאתה צריך לדעת:",
     "@privacyIntroText": {
         "description": "Privacy page - privacyIntroText"
     },
-    "commitmentText": "אנחנו מחויבים להשתמש בנתונים שאנחנו אוספים רק כדי לעשות את Omi למוצר טוב יותר בשבילך. הפרטיות והאמון שלך הם חיוניים לנו.",
+    "commitmentText": "אנחנו מחויבים להשתמש בנתונים שאנחנו אוספים רק כדי לעשות את 小蜗 למוצר טוב יותר בשבילך. הפרטיות והאמון שלך הם חיוניים לנו.",
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "תודה על היותך משתמש מוערך של Omi. אם יש לך שאלות או חששות, אתה מוזמן לפנות אלינו ל-team@basedhardware.com.",
+    "thankYouText": "תודה על היותך משתמש מוערך של 小蜗. אם יש לך שאלות או חששות, אתה מוזמן לפנות אלינו ל-team@basedhardware.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12039,7 +12039,7 @@
     "@knowledgeGraphDeleteDescription": {
         "description": "Developer settings - knowledgeGraphDeleteDescription"
     },
-    "howPeopleWorks": "ברגע שנוצרת אדם, אתה יכול ללכת לתמלול שיחה, ולהקצות להם את הקטעים המתאימים שלהם, בדרך זו Omi יוכל גם לזהות את הדיבור שלהם!",
+    "howPeopleWorks": "ברגע שנוצרת אדם, אתה יכול ללכת לתמלול שיחה, ולהקצות להם את הקטעים המתאימים שלהם, בדרך זו 小蜗 יוכל גם לזהות את הדיבור שלהם!",
     "@howPeopleWorks": {
         "description": "Explanation of how people/speech recognition works"
     },
@@ -12074,31 +12074,31 @@
     "@phoneCallsUpsellFeature4": {
         "description": "Phone calls upsell feature 4"
     },
-    "omisStorageDesc": "כאשר ה-Omi שלך לא מחובר לטלפון, הוא מאחסן אודיו מקומית בזיכרון המובנה שלו. אתה לעולם לא מאבד הקלטה.",
+    "omisStorageDesc": "כאשר ה-小蜗 שלך לא מחובר לטלפון, הוא מאחסן אודיו מקומית בזיכרון המובנה שלו. אתה לעולם לא מאבד הקלטה.",
     "@omisStorageDesc": {
         "description": "Description of device storage in sync info sheet"
     },
-    "permissionsSetupDescription": "הפעל כמה הרשאות כדי ש-Omi יוכל לעשות הקסם שלו.",
+    "permissionsSetupDescription": "הפעל כמה הרשאות כדי ש-小蜗 יוכל לעשות הקסם שלו.",
     "@permissionsSetupDescription": {
         "description": "Subtitle for the permissions interstitial screen"
     },
     "architectSubtitle": "AI למשתמשים מתקדמים — אלפי שיחות + אוטומציה חכמה",
     "syncCardProgressOf": "{current} מתוך {total}",
     "newestFirst": "החדשות ביותר תחילה",
-    "backgroundModeNote": "כרגע עובד רק עם מכשירי Omi ומשתפר באופן מתמיד.",
+    "backgroundModeNote": "כרגע עובד רק עם מכשירי 小蜗 ומשתפר באופן מתמיד.",
     "alwaysInContext": "תמיד בהקשר",
     "conversationsNotCapturedCount": "לא הוקלט ({count})",
     "memoryAllowUse": "אפשר שימוש",
     "memoryDontUse": "אל תשתמש",
     "speakerTagPromptSubtitle": "בדיקה מהירה של קולות מהיומיים האחרונים",
     "transcriptionsPendingCount": "תמלילים ממתינים {count}",
-    "captureRecoveryBanner": "Omi לא שולח שמע — הקישו כדי להתחבר מחדש",
-    "capturePendantDisconnectedDetail": "התליון איבד את החיבור לטלפון הזה. Omi יתחבר מחדש מעצמו כשהתליון דלוק וקרוב. כל מה שהוקלט עד עכשיו שמור.",
+    "captureRecoveryBanner": "小蜗 לא שולח שמע — הקישו כדי להתחבר מחדש",
+    "capturePendantDisconnectedDetail": "התליון איבד את החיבור לטלפון הזה. 小蜗 יתחבר מחדש מעצמו כשהתליון דלוק וקרוב. כל מה שהוקלט עד עכשיו שמור.",
     "pinPersonSubtitle": "השאר את {name} בראש הרשימה וצפה לו בשיחות שלך",
-    "pinPersonHonestLine": "Omi שואל לפני התאמת קולות דומים.",
+    "pinPersonHonestLine": "小蜗 שואל לפני התאמת קולות דומים.",
     "speakerTagPromptHintConfirm": "\"כן\" מעלה את רמת הביטחון ב-{name}.",
     "localCopiesSection": "עותקים מקומיים",
-    "capturePendantDisconnectedShort": "Omi יתחבר מחדש מעצמו",
+    "capturePendantDisconnectedShort": "小蜗 יתחבר מחדש מעצמו",
     "forYou": "בשבילך",
     "stopThese": "הפסקת אלה",
     "addToTasks": "הוספה למשימות",
@@ -12113,17 +12113,17 @@
     "completedStatus": "הושלם",
     "notCompletedStatus": "בהמתנה",
     "referralAffiliate": "תוכנית שותפים",
-    "referralCampaignTerms": "חברים מקבלים 10% הנחה על מכשירי Omi. הרכישות של 2 החברים השונים הראשונים פותחות 2 חודשי Pro, והרכישות של 3 החברים השונים הבאים עוד 3. עד 5 חברים ו-5 חודשים בסך הכול.",
+    "referralCampaignTerms": "חברים מקבלים 10% הנחה על מכשירי 小蜗. הרכישות של 2 החברים השונים הראשונים פותחות 2 חודשי Pro, והרכישות של 3 החברים השונים הבאים עוד 3. עד 5 חברים ו-5 חודשים בסך הכול.",
     "referralMilestone": "{months} חודשי Pro · {count}/{target} רכישות",
     "referralClaim": "קבלת פרס",
     "referralClaimed": "התקבלו {months} חודשי Pro",
     "referralRewardPending": "הפרס נשמר עד לסיום המנוי בתשלום.",
-    "referralCampaignTitle": "המליצו על Omi. קבלו Pro בחינם.",
-    "referralCampaignSubtitle": "10% הנחה על Omi בשבילם. עד 5 חודשי Pro בשבילך.",
+    "referralCampaignTitle": "המליצו על 小蜗. קבלו Pro בחינם.",
+    "referralCampaignSubtitle": "10% הנחה על 小蜗 בשבילם. עד 5 חודשי Pro בשבילך.",
     "referralShareInvite": "שיתוף הזמנה",
     "referralYourRewards": "התגמולים שלך",
     "referralRewardFirstTitle": "חודשיים של Pro",
-    "referralRewardFirstDetail": "כש-2 חברים קונים Omi",
+    "referralRewardFirstDetail": "כש-2 חברים קונים 小蜗",
     "referralRewardSecondTitle": "עוד 3 חודשים",
     "referralRewardSecondDetail": "כשעוד 3 חברים קונים",
     "referralClaimShort": "קבלה",
@@ -12145,11 +12145,11 @@
     "monthlySwitchDoneTitle": "עברת לתשלום חודשי",
     "monthlySwitchDoneBody": "{price} שולמו היום. מתחדש מדי חודש.",
     "processingDeleteScopeChanged": "רשימת העיבוד השתנתה. יש לבדוק את הרשימה ולנסות שוב.",
-    "syncTooOldExplanation": "This recording is older than Omi's sync window, so Omi can't transcribe it. Download the audio to keep it, then delete it here.",
+    "syncTooOldExplanation": "This recording is older than 小蜗's sync window, so 小蜗 can't transcribe it. Download the audio to keep it, then delete it here.",
     "freeMinutesUsedTitle": "נוצלו {used} מתוך {limit, plural, one{דקת חינם {limit}} other{{limit} דקות חינם}}",
     "freeMinutesResets": "מתאפס ב-{date}",
     "freeCapTitle": "ניצלת את {minutes} הדקות של החודש",
-    "freeCapBody": "Omi ממשיך להקליט. בחרו איך להמשיך בתמלול.",
+    "freeCapBody": "小蜗 ממשיך להקליט. בחרו איך להמשיך בתמלול.",
     "omiProPlanName": "Omi Pro",
     "freeCapProUnlimited": "תמלול בענן ללא הגבלה",
     "freeCapProAccuracy": "הדיוק הטוב ביותר",
@@ -12159,7 +12159,7 @@
     "getPro": "קבלו Pro",
     "unlock": "ביטול נעילה",
     "transcribeWith": "תמלול באמצעות",
-    "omiCloud": "הענן של Omi",
+    "omiCloud": "הענן של 小蜗",
     "thisPhone": "הטלפון הזה",
     "onDeviceReady": "מוכן",
     "cloudMinutesLeft": "נותרו {left} מתוך {limit} דק׳ · מתאפס ב-{date}",
@@ -12198,14 +12198,14 @@
     "missingTargetTask": "המשימה הזו לא נמצאה.",
     "missingTargetConversation": "לא הצלחנו לפתוח את השיחה הזו.",
     "couldNotRefreshConversations": "לא הצלחנו לרענן.",
-    "connectDeviceForOfflineSync": "יש לחבר את ה-Omi כדי לסנכרן.",
-    "useDifferentAccountMessage": "תיצא מהחשבון, והגדרות ה-Omi בטלפון הזה יאופסו.",
+    "connectDeviceForOfflineSync": "יש לחבר את ה-小蜗 כדי לסנכרן.",
+    "useDifferentAccountMessage": "תיצא מהחשבון, והגדרות ה-小蜗 בטלפון הזה יאופסו.",
     "rayBanMetaNotFoundAfterSetup": "המשקפיים לא נמצאו. האם הן דלוקות?",
     "couldNotMoveTask": "לא הצלחנו להעביר את המשימה.",
     "lockedTasksKept": "{count, plural, =1{נמחקו. משימה נעולה אחת נשמרה.} other{נמחקו. {count} משימות נעולות נשמרו.}}",
     "settingNotSaved": "לא הצלחנו לשמור את השינוי.",
     "couldNotLoadNotificationSettings": "לא הצלחנו לטעון את ההגדרות שלך.",
-    "waitForOmiToFinish": "המתן עד ש-Omi יסיים.",
+    "waitForOmiToFinish": "המתן עד ש-小蜗 יסיים.",
     "voiceNoteTooShort": "קצר מדי. החזק כדי להקליט.",
     "submitAppMissingFields": "הוסף שם, תיאור, תמונה, קטגוריה ויכולת כדי לשלוח.",
     "appSetupNotFinished": "ההגדרה עדיין לא הושלמה.",
@@ -12225,14 +12225,14 @@
     "stillWorkingOnIt": "עדיין עובדים על זה.",
     "deviceReadyToUse": "מוכן לשימוש",
     "firmwareUpdateFirmwareTooOld": "הקושחה של המכשיר שלך ישנה מדי לעדכון הזה. יש לפנות לתמיכה לקבלת עזרה בעדכון המכשיר.",
-    "firmwareUpdateAppRequired": "עדכון הקושחה הזה דורש גרסה חדשה יותר של אפליקציית Omi. יש לעדכן את האפליקציה מחנות האפליקציות שלך, ואז לבדוק שוב.",
+    "firmwareUpdateAppRequired": "עדכון הקושחה הזה דורש גרסה חדשה יותר של אפליקציית 小蜗. יש לעדכן את האפליקציה מחנות האפליקציות שלך, ואז לבדוק שוב.",
     "quietPayerTitle": "אין הקלטות כבר 5 ימים",
-    "quietPayerMessage": "בדקו את ה-Omi שלכם.",
+    "quietPayerMessage": "בדקו את ה-小蜗 שלכם.",
     "quietPayerCheck": "בדיקה",
     "playManageSubscription": "ניהול המינוי",
     "playBilledByGoogle": "החיוב דרך Google Play",
     "playPurchasePending": "התשלום ממתין. Omi Pro יתחיל ברגע ש-Google Play יאשר אותו.",
-    "playPurchaseOtherAccount": "הרכישה הזו ב-Google Play שייכת לחשבון Omi אחר.",
+    "playPurchaseOtherAccount": "הרכישה הזו ב-Google Play שייכת לחשבון 小蜗 אחר.",
     "playPurchaseNotConfirmed": "עדיין לא הצלחנו לאשר את הרכישה. ננסה שוב אוטומטית.",
     "playRenewalTerms": "מתחדש אוטומטית במחיר המוצג עד שתבטלו. ניתן לנהל או לבטל בכל עת ב-Google Play.",
     "playPaidAppUnavailable": "לא זמין ב-Android",
@@ -12251,11 +12251,11 @@
     "firmwareSyncRecordingsFirstTitle": "סנכרן תחילה את ההקלטות שלך",
     "firmwareSyncRecordingsFirstMessage": "חלק מההקלטות עדיין נמצאות במכשיר שלך. תן להן להשלים את הסינכרון לטלפון, ואז התחל את העדכון.",
     "deleteFromServerTitle": "למחוק מכל מקום?",
-    "deleteFromServerMessage": "ההקלטה הזו הועלתה אך עדיין לא תומללה. מחיקתה מוחקת לצמיתות גם את העותק בשרתים של Omi, כך שלעולם לא תתומלל. לא ניתן לבטל פעולה זו.",
+    "deleteFromServerMessage": "ההקלטה הזו הועלתה אך עדיין לא תומללה. מחיקתה מוחקת לצמיתות גם את העותק בשרתים של 小蜗, כך שלעולם לא תתומלל. לא ניתן לבטל פעולה זו.",
     "deletedRecordingAlreadyTranscribed": "כבר תומללה. מחקו את השיחה שלה כדי להסיר אותה.",
     "deletedRecordingWillBeProcessed": "עיבוד ההקלטה יימשך. אפשר למחוק את השיחה כשתופיע.",
     "deleteRecordingKeepsConversation": "המחיקה כאן מסירה את העותק מהטלפון. שיחות מהקלטות שכבר תומללו נשארות.",
-    "batteryRestartToRefresh": "הפעל מחדש את Omi כדי לרענן",
+    "batteryRestartToRefresh": "הפעל מחדש את 小蜗 כדי לרענן",
     "onTheWayAllowanceHeldTitle": "ייעבדו ב-{date} כשהדקות שלך יתחדשו",
     "onTheWayAllowanceHeldUpgrade": "או עבד אותן מיד עם שדרוג תוכנית",
     "onTheWayDayProcessesOn": "ייעבדו ב-{date}",
@@ -12280,7 +12280,7 @@
     "storageClearVerifying": "בודק מה נשאר…",
     "storageClearDone": "נמחקו {duration}",
     "storageClearPartial": "נמחקו {deleted}. לא ניתן היה למחוק {remaining}.",
-    "storageClearOmiUnreachable": "{duration} עדיין נמצא ב-Omi שלך. חבר אותו ונסה שוב.",
+    "storageClearOmiUnreachable": "{duration} עדיין נמצא ב-小蜗 שלך. חבר אותו ונסה שוב.",
     "storageClearFailed": "המחיקה נכשלה. נסה שוב.",
     "syncDetailsBeingChecked": "עותקי גיבוי של שיחות שנשמרו",
     "homeLockedTitle": "{count, plural, =1{הקלטה אחת ממתינה} other{{count} הקלטות ממתינות}}",
@@ -12294,7 +12294,7 @@
     "homeRowCouldNotFinish": "לא ניתן היה לסיים את “{title}”",
     "homeRowCouldNotFinishUntitled": "לא ניתן היה לסיים שיחה",
     "homeRecordingCouldNotSend": "לא ניתן היה לשלוח הקלטה",
-    "cancelCheckMyOmi": "בדיקת ה-Omi שלי",
+    "cancelCheckMyOmi": "בדיקת ה-小蜗 שלי",
     "playbackSkipBack": "{seconds} שניות אחורה",
     "pairingHavingTrouble": "נתקלתם בבעיה?",
     "deviceNotUploading": "לא מועלה",
@@ -12302,9 +12302,9 @@
     "localAudioKeepRecent": "7 הימים האחרונים",
     "permissionPrimingLocationCta": "אישור גישה למיקום",
     "pairingConnecting": "מתחבר…",
-    "pairingLookingForOmi": "מחפש את Omi שלכם…",
-    "uploadsSafeOnPhone": "{count, plural, =1{הקלטה אחת בטוחה בטלפון הזה. Omi ממשיך לנסות אוטומטית.} other{{count} הקלטות בטוחות בטלפון הזה. Omi ממשיך לנסות אוטומטית.}}",
-    "firstMemoryCouldNotStart": "Omi לא הצליח להתחיל להקשיב. אפשר לדלג על כך כרגע.",
+    "pairingLookingForOmi": "מחפש את 小蜗 שלכם…",
+    "uploadsSafeOnPhone": "{count, plural, =1{הקלטה אחת בטוחה בטלפון הזה. 小蜗 ממשיך לנסות אוטומטית.} other{{count} הקלטות בטוחות בטלפון הזה. 小蜗 ממשיך לנסות אוטומטית.}}",
+    "firstMemoryCouldNotStart": "小蜗 לא הצליח להתחיל להקשיב. אפשר לדלג על כך כרגע.",
     "playbackSpeedChange": "שינוי המהירות ל־{speed}",
     "localAudioKeepAlways": "תמיד",
     "deviceOnboardingDoubleTapMute": "השתקה / ביטול השתקה",
@@ -12316,59 +12316,59 @@
     "syncCardNoNewRecordings": "אין הקלטות חדשות לסנכרון",
     "localAudioKeepRecentConfirmTitle": "לשמור רק את 7 הימים האחרונים?",
     "pairingSetupFailed": "ההגדרה לא הושלמה. השאירו את המכשיר קרוב לטלפון ונסו שוב.",
-    "consentPromiseOpenSource": "Omi הוא בקוד פתוח, כך שכל אחד יכול לבדוק מה הוא עושה.",
-    "deviceCatchUpFromOmi": "מה-Omi שלכם",
+    "consentPromiseOpenSource": "小蜗 הוא בקוד פתוח, כך שכל אחד יכול לבדוק מה הוא עושה.",
+    "deviceCatchUpFromOmi": "מה-小蜗 שלכם",
     "paywallTrialSavePercent": "חיסכון של {percent}%",
     "localAudioKeepDays": "{days} ימים",
     "permissionPrimingNotificationsSample": "השיחה שלכם עם Sam: 3 פעולות המשך לשליחה",
-    "firstMemoryListeningDevice": "מקשיב דרך Omi",
-    "permissionPrimingBackgroundTitle": "השאירו את Omi פעיל ברקע",
-    "deviceAlsoCatchingUp": "מועבר מה-Omi שלכם",
+    "firstMemoryListeningDevice": "מקשיב דרך 小蜗",
+    "permissionPrimingBackgroundTitle": "השאירו את 小蜗 פעיל ברקע",
+    "deviceAlsoCatchingUp": "מועבר מה-小蜗 שלכם",
     "localAudioKeepCurrentSubtitle": "זו ההגדרה הנוכחית שלכם. בחרו אפשרות למטה כדי לשנות אותה.",
-    "firstMemoryFreeTalkDevice": "פשוט דברו. Omi כבר מקשיב, בלי צורך ללחוץ על כפתורים.",
+    "firstMemoryFreeTalkDevice": "פשוט דברו. 小蜗 כבר מקשיב, בלי צורך ללחוץ על כפתורים.",
     "deviceOnboardingSkipStep": "דילוג על השלב",
     "consentPromiseNoTraining": "שותפי הבינה המלאכותית שלנו לא מאמנים את המודלים שלהם על השיחות שלכם.",
     "speakerTalkTime": "זמן דיבור {duration}",
     "deviceSafeOnPhone": "בטוח בטלפון הזה",
     "firstMemoryFreeTalkHints": "לדוגמה: על מה אתם עובדים, מה אתם אוהבים לעשות או את מי תפגשו השבוע.",
-    "pairingReadyTitle": "ה-Omi שלכם מוכן",
+    "pairingReadyTitle": "ה-小蜗 שלכם מוכן",
     "uploadsNotGoingThrough": "ההעלאות לא מצליחות",
     "pairingAddDeviceHint": "הפעילו את המכשיר והחזיקו אותו קרוב לטלפון, ואז הקישו על הוספת מכשיר.",
     "pairingAddDevice": "הוספת מכשיר",
-    "localAudioKeepRecentConfirmMessage": "שמע שגילו יותר מ-7 ימים יוסר מהטלפון הזה. השיחות שלכם יישארו, וגם כל שמע ש-Omi שומר בענן יישאר שם.",
+    "localAudioKeepRecentConfirmMessage": "שמע שגילו יותר מ-7 ימים יוסר מהטלפון הזה. השיחות שלכם יישארו, וגם כל שמע ש-小蜗 שומר בענן יישאר שם.",
     "speakerClipPlay": "הפעלת הקטע ב־{time}",
     "syncDetailsCouldNotUpload": "לא ניתן להעלות",
-    "firstMemoryFreeTalkPhone": "פשוט דברו. כרגע Omi מקשיב דרך הטלפון.",
+    "firstMemoryFreeTalkPhone": "פשוט דברו. כרגע 小蜗 מקשיב דרך הטלפון.",
     "consentPromiseEncrypted": "המידע מוצפן בזמן העברה ובזמן אחסון.",
     "deviceUploadingQueue": "{duration} בהעלאה",
-    "voiceProfileRecordingInProgress": "Omi מקליט שיחה כרגע. סיימו אותה קודם, ואז חזרו ללמד את Omi את הקול שלכם.",
+    "voiceProfileRecordingInProgress": "小蜗 מקליט שיחה כרגע. סיימו אותה קודם, ואז חזרו ללמד את 小蜗 את הקול שלכם.",
     "speakerClipStop": "עצירת הקטע",
     "localAudioKeepAlwaysSubtitle": "כל ההקלטות נשארות בטלפון הזה.",
     "firstMemoryTranscriptPlaceholder": "המילים שלכם יופיעו כאן בזמן שתדברו.",
     "pairingPickerUnavailable": "לא ניתן לפתוח את חלון הצימוד. נסו שוב בעוד רגע.",
     "pairingLookingForDevice": "מחפש את המכשיר…",
     "localAudioKeepRecentConfirmAction": "הסרת שמע ישן",
-    "firstMemoryMicrophoneNeeded": "Omi זקוק למיקרופון כדי לשמוע אתכם.",
+    "firstMemoryMicrophoneNeeded": "小蜗 זקוק למיקרופון כדי לשמוע אתכם.",
     "firstMemoryAllowMicrophone": "אישור גישה למיקרופון",
     "permissionPrimingLocationSample": "קפה עם Sam · מרכז העיר",
     "firstMemoryListeningPhone": "מקשיב דרך הטלפון",
     "permissionPrimingLocationTitle": "זכרו איפה הדברים קרו",
-    "firstMemoryFreeTalkTitle": "ספרו ל-Omi על השבוע שלכם",
-    "onTheWayMovingFromOmi": "מעביר את השמע מה-Omi שלכם לטלפון הזה. השיחות מתמלאות כשהשמע מגיע.",
+    "firstMemoryFreeTalkTitle": "ספרו ל-小蜗 על השבוע שלכם",
+    "onTheWayMovingFromOmi": "מעביר את השמע מה-小蜗 שלכם לטלפון הזה. השיחות מתמלאות כשהשמע מגיע.",
     "pairingConnectFailed": "החיבור נכשל. בדוק שהנורה אדומה ושהמכשיר ליד הטלפון שלך, או בחר מכשיר אחר.",
-    "permissionPrimingLocationBody": "Omi מתעד איפה כל שיחה התקיימה, כדי שתוכלו למצוא אותה בהמשך לפי המקום. אפשר לשנות זאת בכל עת בהגדרות.",
+    "permissionPrimingLocationBody": "小蜗 מתעד איפה כל שיחה התקיימה, כדי שתוכלו למצוא אותה בהמשך לפי המקום. אפשר לשנות זאת בכל עת בהגדרות.",
     "deviceOnboardingEndConversationSaved": "נשמר. שיחה חדשה התחילה.",
     "permissionPrimingNotificationsCta": "אישור התראות",
     "localAudioKeepUntilDeleted": "עד שתמחקו אותו",
-    "pairingHoldCloseTitle": "החזיקו את Omi קרוב לטלפון",
+    "pairingHoldCloseTitle": "החזיקו את 小蜗 קרוב לטלפון",
     "consentPromiseDeleteAnytime": "אפשר למחוק כל שיחה או את כל הנתונים שלכם בכל עת.",
     "permissionPrimingNotificationsTitle": "קבלו את העדכונים שלכם מיד כשהם מוכנים",
     "pairingConnected": "מחובר",
     "localAudioKeepRecentSubtitle": "שיחות אחרונות מופעלות מיד. עד 2 GB.",
     "playbackSkipForward": "{seconds} שניות קדימה",
     "voiceProfileNotesOnTheWay": "ההערות שלכם בדרך למסך הבית",
-    "permissionPrimingNotificationsBody": "Omi שולח סיכומי שיחות, תזכורות למשימות ותשובות מהאפליקציות שלכם. אפשר לשנות זאת בכל עת בהגדרות.",
-    "pairingWakeStepPress": "לחץ על הכפתור עד ש-Omi ירטוט.",
+    "permissionPrimingNotificationsBody": "小蜗 שולח סיכומי שיחות, תזכורות למשימות ותשובות מהאפליקציות שלכם. אפשר לשנות זאת בכל עת בהגדרות.",
+    "pairingWakeStepPress": "לחץ על הכפתור עד ש-小蜗 ירטוט.",
     "pairingWakeStepLight": "חפש נורה אדומה, קבועה או מהבהבת. אדום פירושו שהמכשיר מופעל ומוכן לצימוד. הנורה כבר אדומה? אפשר להמשיך.",
     "pairingWakeStepClose": "החזק אותו ליד הטלפון שלך ואז הקש על המשך.",
     "pairingChooseDifferentDevice": "בחירת מכשיר אחר",
@@ -12381,27 +12381,27 @@
     "pairingHelpLightBlue": "כחול: מחובר לטלפון שלך",
     "pairingHelpLightOff": "אין אור: המכשיר כבוי או שהסוללה התרוקנה. טען אותו במשך כמה דקות.",
     "pairingHelpPowerTitle": "הפעלה וכיבוי",
-    "pairingHelpTurnOn": "הפעלה: לחץ על הכפתור עד ש-Omi ירטוט.",
+    "pairingHelpTurnOn": "הפעלה: לחץ על הכפתור עד ש-小蜗 ירטוט.",
     "pairingHelpTurnOff": "כיבוי: לחץ לחיצה ממושכת על הכפתור במשך 3 שניות.",
     "pairingHelpWaitAfterOff": "כיבית אותו עכשיו? המתן כמה שניות לפני שתפעיל אותו שוב.",
     "pairingHelpStillTitle": "עדיין לא מתחבר?",
-    "pairingHelpKeepClose": "החזק את Omi ממש ליד הטלפון שלך, כשה-Bluetooth מופעל.",
-    "pairingHelpRestart": "כבה את Omi והפעל אותו שוב, ואז נסה שוב.",
+    "pairingHelpKeepClose": "החזק את 小蜗 ממש ליד הטלפון שלך, כשה-Bluetooth מופעל.",
+    "pairingHelpRestart": "כבה את 小蜗 והפעל אותו שוב, ואז נסה שוב.",
     "pairingHelpOtherDevices": "משתמש במכשיר אחר? הצג את כל המכשירים הנתמכים",
     "connectAgentChatApps": "אפליקציות צ'אט",
     "connectClaudeTitle": "חיבור ל-Claude",
-    "connectClaudeSubtitle": "זה לוקח בערך דקה. מוסיפים את Omi פעם אחת ב-Claude, והוא יעבוד בטלפון ובמחשב שלך.",
-    "connectClaudeStepCopy": "אנחנו מעתיקים את קישור השרת של Omi",
+    "connectClaudeSubtitle": "זה לוקח בערך דקה. מוסיפים את 小蜗 פעם אחת ב-Claude, והוא יעבוד בטלפון ובמחשב שלך.",
+    "connectClaudeStepCopy": "אנחנו מעתיקים את קישור השרת של 小蜗",
     "connectClaudeStepCopyBody": "הקישור ימתין בלוח ההעתקה שלך כש-Claude ייפתח.",
     "connectClaudeStepAdd": "הדבק אותו במחבר מותאם אישית",
-    "connectClaudeStepAddBody": "Claude ייפתח בטופס „הוספת מחבר מותאם אישית“. תן לו את השם Omi והדבק את הקישור.",
-    "connectClaudeStepApprove": "יש ללחוץ על „הוספה“, ואז על „חיבור“, ולהיכנס ל-Omi",
+    "connectClaudeStepAddBody": "Claude ייפתח בטופס „הוספת מחבר מותאם אישית“. תן לו את השם 小蜗 והדבק את הקישור.",
+    "connectClaudeStepApprove": "יש ללחוץ על „הוספה“, ואז על „חיבור“, ולהיכנס ל-小蜗",
     "connectClaudeStepApproveBody": "השתמש באותו חשבון שבו אתה משתמש כאן, ואז חזור. נבדוק את החיבור באופן אוטומטי.",
     "connectClaudeOpen": "העתקת הקישור ופתיחת Claude",
     "disconnectClaude": "ניתוק Claude",
     "disconnectClaudeQuestion": "לנתק את Claude?",
-    "disconnectClaudeMessage": "Claude לא יוכל יותר לקרוא את הזיכרונות, השיחות או המשימות שלך ב-Omi.",
-    "connectAiPromptTitle": "הוסף את Omi לכלי ה-AI שאתה כבר משתמש בו",
+    "disconnectClaudeMessage": "Claude לא יוכל יותר לקרוא את הזיכרונות, השיחות או המשימות שלך ב-小蜗.",
+    "connectAiPromptTitle": "הוסף את 小蜗 לכלי ה-AI שאתה כבר משתמש בו",
     "connectAiPromptSubtitle": "התחבר פעם אחת, ואז שאל על השיחות, הזיכרונות והמשימות שלך.",
     "connectAiPromptChatGptDetail": "בלחיצה אחת",
     "connectAiPromptClaudeDetail": "כדקה",
@@ -12411,14 +12411,14 @@
     "connectAgentOtherAgentDetail": "Claude Code, Codex, Cursor ועוד",
     "connectAiPromptGearHint": "אפשר לחבר את ChatGPT, את Claude או את הסוכנים שלך בכל עת דרך ההגדרות.",
     "recapNotifyTitle": "הסיכום היומי שלך מוכן",
-    "recapNotifyBody": "Omi מסכם את היום שלך: הרגעים הבולטים, ההחלטות והמשימות. הפעל התראות כדי לקבל כל סיכום ברגע שהוא מוכן.",
+    "recapNotifyBody": "小蜗 מסכם את היום שלך: הרגעים הבולטים, ההחלטות והמשימות. הפעל התראות כדי לקבל כל סיכום ברגע שהוא מוכן.",
     "recapNotifyAllow": "הפעלת התראות",
     "livePreviewLiveTextReason": "ראה את המילים שלך מופיעות תוך כדי דיבור.",
     "paywallTrialFirstChargeOn": "אם תתחילו היום, החיוב הראשון בסביבות {date}",
     "storageDeleteFromPhone": "מחק מהטלפון הזה",
-    "storageDeleteFromOmi": "מחק מה-Omi שלך",
+    "storageDeleteFromOmi": "מחק מה-小蜗 שלך",
     "storageDeletePhoneTitle": "למחוק {duration} מהטלפון הזה?",
-    "storageDeleteOmiTitle": "למחוק {duration} מה-Omi שלך?",
+    "storageDeleteOmiTitle": "למחוק {duration} מה-小蜗 שלך?",
     "pairingYourDevices": "המכשירים שלך",
     "pairingYourDevicesHint": "יש להקיש על המכשיר שברצונך לחבר.",
     "pairingDeviceNearby": "בקרבת מקום",
@@ -12427,45 +12427,45 @@
     "pairingDeviceCurrent": "המכשיר הנוכחי",
     "pairingDeviceCouldNotConnect": "לא ניתן להתחבר",
     "pairingDeviceOptions": "אפשרויות המכשיר",
-    "pairingRemoveDevice": "הסרה מ-Omi",
-    "pairingRemoveDeviceFailed": "לא ניתן להסיר את המכשיר. אפשר לנסות שוב או להסיר אותו דרך הגדרות > Omi > אביזרים.",
+    "pairingRemoveDevice": "הסרה מ-小蜗",
+    "pairingRemoveDeviceFailed": "לא ניתן להסיר את המכשיר. אפשר לנסות שוב או להסיר אותו דרך הגדרות > 小蜗 > אביזרים.",
     "pairingPairNewDevice": "צימוד מכשיר חדש",
     "pairingNewDeviceHint": "המכשיר לא מופיע ברשימה? יש להפעיל אותו, להחזיק אותו קרוב לטלפון ואז לצמד אותו כמכשיר חדש.",
-    "voiceSetupTitle": "למדו את Omi לזהות קולות",
+    "voiceSetupTitle": "למדו את 小蜗 לזהות קולות",
     "voiceSetupProgress": "{done}/{total} הושלמו",
     "voiceSetupReadyTitle": "זיהוי קולות מופעל",
-    "voiceSetupReadyCount": "קולות ש-Omi מזהה: {count}/{total}",
+    "voiceSetupReadyCount": "קולות ש-小蜗 מזהה: {count}/{total}",
     "voiceSetupOwnVoice": "הקול שלך",
-    "voiceSetupOwnVoiceDone": "Omi מזהה את הקול שלך",
-    "voiceSetupOwnVoiceTodo": "כדי ש-Omi לא יבלבל בינך לבין מישהו אחר",
+    "voiceSetupOwnVoiceDone": "小蜗 מזהה את הקול שלך",
+    "voiceSetupOwnVoiceTodo": "כדי ש-小蜗 לא יבלבל בינך לבין מישהו אחר",
     "voiceSetupCloudAudio": "אודיו בענן",
-    "voiceSetupCloudAudioDone": "ההקלטות נשמרות כדי ש-Omi יוכל ללמוד מהן",
-    "voiceSetupCloudAudioTodo": "Omi לומד כל קול מההקלטות השמורות",
+    "voiceSetupCloudAudioDone": "ההקלטות נשמרות כדי ש-小蜗 יוכל ללמוד מהן",
+    "voiceSetupCloudAudioTodo": "小蜗 לומד כל קול מההקלטות השמורות",
     "voiceSetupRemember": "לזכור את הקולות שאתם נותנים להם שם",
-    "voiceSetupRememberDone": "Omi שומר דגימת קול קצרה של כל אדם שאתם נותנים לו שם",
-    "voiceSetupRememberTodo": "Omi שומר דגימה קצרה כשאתם נותנים למישהו שם",
+    "voiceSetupRememberDone": "小蜗 שומר דגימת קול קצרה של כל אדם שאתם נותנים לו שם",
+    "voiceSetupRememberTodo": "小蜗 שומר דגימה קצרה כשאתם נותנים למישהו שם",
     "voiceSetupTurnOn": "הפעלה",
-    "voiceSetupTeach": "ללמד את Omi",
-    "voiceBlockerRememberDetail": "הפעילו את האפשרות כדי ש-Omi יזהה את {name} בפעם הבאה.",
+    "voiceSetupTeach": "ללמד את 小蜗",
+    "voiceBlockerRememberDetail": "הפעילו את האפשרות כדי ש-小蜗 יזהה את {name} בפעם הבאה.",
     "voiceBlockerCloudTitle": "האודיו בענן כבוי",
-    "voiceBlockerCloudDetail": "Omi לומד קולות מהקלטות שמורות. הפעילו אודיו בענן כדי ש-Omi יזהה את {name}.",
+    "voiceBlockerCloudDetail": "小蜗 לומד קולות מהקלטות שמורות. הפעילו אודיו בענן כדי ש-小蜗 יזהה את {name}.",
     "voiceNotSaved": "הקול לא נשמר",
     "personVoiceSection": "קול",
-    "personVoiceRecognized": "Omi מזהה את הקול של {name}",
-    "personVoiceLearning": "Omi לומד עכשיו את הקול של {name}…",
+    "personVoiceRecognized": "小蜗 מזהה את הקול של {name}",
+    "personVoiceLearning": "小蜗 לומד עכשיו את הקול של {name}…",
     "personVoiceNoSample": "עדיין אין דגימת קול",
-    "personVoiceNoSampleDetail": "תנו שם ל-{name} בשיחה ו-Omi ישמור דגימת קול קצרה.",
+    "personVoiceNoSampleDetail": "תנו שם ל-{name} בשיחה ו-小蜗 ישמור דגימת קול קצרה.",
     "personVoiceNeedsSeconds": "עוד כ-{seconds} s של דיבור ברור מ-{name} יספיקו.",
-    "confidenceNextVoiceSetup": "Omi צריך גם דגימת קול של {name}. השלימו קודם את הגדרת הקול במסך אנשים.",
-    "confidenceNextVoiceLabel": "Omi צריך גם דגימת קול של {name}. תייגו אותו בשיחה.",
+    "confidenceNextVoiceSetup": "小蜗 צריך גם דגימת קול של {name}. השלימו קודם את הגדרת הקול במסך אנשים.",
+    "confidenceNextVoiceLabel": "小蜗 צריך גם דגימת קול של {name}. תייגו אותו בשיחה.",
     "peopleDeletePartial": "לא ניתן למחוק את כולם: {deleted}/{total} נמחקו. נסו שוב עבור השאר.",
-    "voiceProfileEndToTeach": "Omi מקליט שיחה כרגע. סיימו אותה ו-Omi ישמור אותה כרגיל, ואז יקשיב לקול שלכם.",
+    "voiceProfileEndToTeach": "小蜗 מקליט שיחה כרגע. סיימו אותה ו-小蜗 ישמור אותה כרגיל, ואז יקשיב לקול שלכם.",
     "voiceProfileEndAndTeach": "סיום השיחה ולימוד",
     "voiceProfileCouldNotEnd": "לא ניתן לסיים את השיחה. נסו שוב.",
-    "voiceSetupReadyEmpty": "ציינו שם של אדם בשיחה, ו-Omi ילמד לזהות את הקול",
+    "voiceSetupReadyEmpty": "ציינו שם של אדם בשיחה, ו-小蜗 ילמד לזהות את הקול",
     "storageOnThisPhone": "בטלפון הזה",
-    "storageOnYourOmi": "ב-Omi שלך",
-    "storageOnPhoneAndOmi": "בטלפון הזה {phone} · ב-Omi שלך {device}",
+    "storageOnYourOmi": "ב-小蜗 שלך",
+    "storageOnPhoneAndOmi": "בטלפון הזה {phone} · ב-小蜗 שלך {device}",
     "storageDeletePendingTitle": "מחיקת {duration} של אודיו?",
     "phoneKeptAudioTitle": "{duration} בטלפון שלך",
     "phoneKeptAudioSubtitle": "מעבר למכסת הדקות בענן החודש. הטלפון שלך מתמלל את ההקלטה בחינם בזמן הטעינה.",
@@ -12502,7 +12502,7 @@
     "onDeviceModelSwitchTitle": "להחליף מודל דיבור?",
     "onDeviceModelSwitchMessage": "המודל הנוכחי יימחק מהמכשיר הזה, ו־{model} ({size}) יורד למכשיר.",
     "onDeviceModelSwitch": "החלפה",
-    "firmwareBatteryNeedsCharger": "כדי לעדכן, מקם את Omi על המטען שלו. ייתכן שקריאת הסוללה אינה עדכנית.",
+    "firmwareBatteryNeedsCharger": "כדי לעדכן, מקם את 小蜗 על המטען שלו. ייתכן שקריאת הסוללה אינה עדכנית.",
     "providerCards": "Provider cards",
     "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
     "providerUnifiedChannel": "Unified channel",
@@ -12562,12 +12562,12 @@
     "consentDataMessageLocal": "XiaoWo פועל במכשיר הזה. שיחות, הקלטות ומידע אישי נשארים במכשיר הזה כברירת מחדל. נתונים נשלחים לצד שלישי רק כאשר אתה מפעיל ספק ענן עבור השירות הזה בכרטיסי הספק.",
     "myGoal": "היעד שלי",
     "recordingPaused": "הקלטה מושהה",
-    "microphoneAccessDescription": "Omi צריכה גישה למיקרופון כדי להקליט את השיחות שלך ולספק עתודות.",
-    "deviceOnboardingTranscriptionTitle": "דברו אל ה-Omi שלכם",
+    "microphoneAccessDescription": "小蜗 צריכה גישה למיקרופון כדי להקליט את השיחות שלך ולספק עתודות.",
+    "deviceOnboardingTranscriptionTitle": "דברו אל ה-小蜗 שלכם",
     "deviceOnboardingTranscriptionSubtitle": "אמרו כמה מילים וצפו בהן מופיעות בזמן אמת",
     "deviceOnboardingGoodJob": "כל הכבוד!",
     "guidedVoiceExperience": "{part, select, unavailable{Voice transcription is unavailable right now. Type your answer instead.} type{Type Your Answer Instead} typing{Your answer} heard{Here's what I heard} transcribing{Got it, transcribing…} confirm{Use This Answer} answer{Save Answer} retry{Try Speaking Again} title{Here's what I'll remember} question{What should I focus on this week?} fallback{I’ll use these to help you.} thinking{Thinking about your answers…} failed{We couldn't transcribe that answer. You can type it instead or try speaking again.} engine{The microphone couldn't start. Try again or type your answer instead.} retryTranscription{Retry transcription} namePrompt{My name is ___, and I usually ___.} other{}}",
     "speakerTagPromptProgress": "{current} מתוך {total}",
-    "voiceIntroduction": "{part, select, title{Let Omi get to know you} intro{Finish four short sentences out loud. This helps Omi recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell Omi more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
+    "voiceIntroduction": "{part, select, title{Let 小蜗 get to know you} intro{Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell 小蜗 more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
     "phoneMicRecording": "הקלטה עם המיקרופון של הטלפון"
 }
