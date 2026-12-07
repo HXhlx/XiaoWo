@@ -1,0 +1,7 @@
+# Tests that are expected to fail in the 小蜗 lane for a known, non-test cause.
+# One path per line, relative to app/, then "# <TAG> <short reason>". The tag is
+# DEFECT-<n> for a product defect recorded in the phase report, or ENV for a
+# host/toolchain cause outside the test's control. The 小蜗-lane runner
+# (app/tool/test_fork_lane.sh) subtracts these; a path that starts passing is a
+# signal to remove its line, not to add a skip.
+test/local_backend/objectbox_vector_index_test.dart  # ENV libobjectbox.so missing on the test host (no native ObjectBox lib; not downloaded)
