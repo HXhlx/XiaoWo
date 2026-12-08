@@ -28293,11 +28293,23 @@ abstract class AppLocalizations {
   /// **'Your current setting. Choose one below to change it.'**
   String get localAudioKeepCurrentSubtitle;
 
+  /// Confirmation dialog title before switching 'Keep audio on phone' to a shorter day window, which removes older audio from the phone. {days} is a whole number 1-30.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep only the last {days} days?'**
+  String localAudioKeepDaysConfirmTitle(int days);
+
   /// Confirmation dialog title before switching 'Keep audio on phone' to 'Last 7 days', which removes older audio from the phone.
   ///
   /// In en, this message translates to:
   /// **'Keep only the last 7 days?'**
   String get localAudioKeepRecentConfirmTitle;
+
+  /// Confirmation dialog message before switching to a shorter day window: older audio leaves the phone; conversations and cloud copies are kept. {days} is a whole number 1-30.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio older than {days} days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.'**
+  String localAudioKeepDaysConfirmMessage(int days);
 
   /// Confirmation dialog message before switching to 'Last 7 days': older audio leaves the phone; conversations and cloud copies are kept.
   ///

@@ -16121,7 +16121,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Текущая настройка. Чтобы изменить её, выберите вариант ниже.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Оставить только записи за последние $days дней?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Оставить только записи за последние 7 дней?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Аудио старше $days дней будет удалено с этого телефона. Разговоры останутся, а аудио, которое 小蜗 хранит в облаке, останется там.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

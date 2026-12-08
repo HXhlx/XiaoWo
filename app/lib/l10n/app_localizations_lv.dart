@@ -16103,7 +16103,17 @@ class AppLocalizationsLv extends AppLocalizations {
       'Pašreizējais iestatījums. Izvēlieties kādu no tālāk norādītajām opcijām, lai to mainītu.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Saglabāt tikai pēdējās $days dienas?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Saglabāt tikai pēdējās 7 dienas?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Audio, kas ir vecāks par $days dienām, tiks noņemts no šī tālruņa. Sarunas paliks, un arī 小蜗 mākonī saglabātais audio paliks tur.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

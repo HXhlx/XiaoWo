@@ -16081,7 +16081,17 @@ class AppLocalizationsUr extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'آپ کی موجودہ سیٹنگ۔ اسے تبدیل کرنے کے لیے نیچے ایک انتخاب کریں۔';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'صرف گزشتہ $days دن رکھیں؟';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'صرف گزشتہ 7 دن رکھیں؟';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return '$days دن سے پرانا آڈیو اس فون سے ہٹا دیا جائے گا۔ آپ کی گفتگوئیں برقرار رہیں گی، اور 小蜗 کے کلاؤڈ میں محفوظ آڈیو بھی وہیں رہے گا۔';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

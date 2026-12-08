@@ -15947,7 +15947,17 @@ class AppLocalizationsHe extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'זו ההגדרה הנוכחית שלכם. בחרו אפשרות למטה כדי לשנות אותה.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'לשמור רק את $days הימים האחרונים?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'לשמור רק את 7 הימים האחרונים?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'שמע שגילו יותר מ-$days ימים יוסר מהטלפון הזה. השיחות שלכם יישארו, וגם כל שמע ש-小蜗 שומר בענן יישאר שם.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

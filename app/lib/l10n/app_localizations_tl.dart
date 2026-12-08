@@ -16202,7 +16202,17 @@ class AppLocalizationsTl extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Kasalukuyan mong setting ito. Pumili sa ibaba para baguhin.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Huling $days araw lang ang itago?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Huling 7 araw lang ang itago?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Aalisin sa phone na ito ang audio na mas luma sa $days araw. Mananatili ang mga pag-uusap mo pati ang audio na itinatago ng 小蜗 sa cloud.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

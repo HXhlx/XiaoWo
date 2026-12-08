@@ -16104,7 +16104,17 @@ class AppLocalizationsMs extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Tetapan semasa anda. Pilih salah satu di bawah untuk mengubahnya.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Simpan $days hari terakhir sahaja?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Simpan 7 hari terakhir sahaja?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Audio yang lebih lama daripada $days hari akan dialih keluar daripada telefon ini. Perbualan anda akan kekal, begitu juga audio yang disimpan 小蜗 dalam awan.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

@@ -16070,7 +16070,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Cài đặt hiện tại của bạn. Chọn một tùy chọn bên dưới để thay đổi.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Chỉ giữ $days ngày gần nhất?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Chỉ giữ 7 ngày gần nhất?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Âm thanh cũ hơn $days ngày sẽ bị xóa khỏi điện thoại này. Các cuộc trò chuyện vẫn còn, cùng với âm thanh 小蜗 lưu trên đám mây.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

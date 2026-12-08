@@ -16153,7 +16153,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa è l\'impostazione attuale. Scegli un\'opzione qui sotto per modificarla.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Conservare solo gli ultimi $days giorni?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Conservare solo gli ultimi 7 giorni?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'L\'audio più vecchio di $days giorni verrà rimosso da questo telefono. Le tue conversazioni resteranno e anche l\'audio che 小蜗 conserva nel cloud rimarrà lì.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

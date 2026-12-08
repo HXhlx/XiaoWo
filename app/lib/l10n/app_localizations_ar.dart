@@ -15975,7 +15975,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'إعدادك الحالي. اختر أحد الخيارات أدناه لتغييره.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'الاحتفاظ بآخر $days أيام فقط؟';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'الاحتفاظ بآخر 7 أيام فقط؟';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'ستُحذف من هذا الهاتف التسجيلات الصوتية الأقدم من $days أيام. ستبقى محادثاتك، وكذلك أي صوت يحتفظ به 小蜗 في السحابة.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

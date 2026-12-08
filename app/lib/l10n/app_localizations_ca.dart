@@ -16151,7 +16151,17 @@ class AppLocalizationsCa extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'La teva configuració actual. Tria\'n una a continuació per canviar-la.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Conservar només els últims $days dies?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Conservar només els últims 7 dies?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'S\'eliminarà d\'aquest telèfon l\'àudio de fa més de $days dies. Les converses es conservaran, igual que qualsevol àudio que 小蜗 guardi al núvol.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

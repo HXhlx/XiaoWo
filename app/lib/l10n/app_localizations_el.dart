@@ -16181,7 +16181,17 @@ class AppLocalizationsEl extends AppLocalizations {
       'Η τρέχουσα ρύθμισή σου. Επίλεξε μία από τις παρακάτω επιλογές για να την αλλάξεις.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Να διατηρηθούν μόνο οι τελευταίες $days ημέρες;';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Να διατηρηθούν μόνο οι τελευταίες 7 ημέρες;';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Ο ήχος που είναι παλαιότερος από $days ημέρες θα αφαιρεθεί από αυτό το τηλέφωνο. Οι συνομιλίες σου θα παραμείνουν, όπως και κάθε ήχος που διατηρεί το 小蜗 στο cloud.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

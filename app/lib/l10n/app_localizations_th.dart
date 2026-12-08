@@ -15990,7 +15990,17 @@ class AppLocalizationsTh extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'การตั้งค่าปัจจุบันของคุณ เลือกตัวเลือกด้านล่างเพื่อเปลี่ยน';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'เก็บไว้เฉพาะ $days วันล่าสุดหรือไม่?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'เก็บไว้เฉพาะ 7 วันล่าสุดหรือไม่?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'เสียงที่เก่ากว่า $days วันจะถูกนำออกจากโทรศัพท์เครื่องนี้ บทสนทนาของคุณจะยังอยู่ และเสียงที่ 小蜗 เก็บไว้ในคลาวด์ก็ยังอยู่';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

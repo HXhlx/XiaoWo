@@ -16135,7 +16135,17 @@ class AppLocalizationsMk extends AppLocalizations {
       'Вашата тековна поставка. Изберете една од опциите подолу за да ја промените.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Да се зачуваат само последните $days дена?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Да се зачуваат само последните 7 дена?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Аудиото постаро од $days дена ќе биде отстрането од овој телефон. Разговорите ќе останат, а аудиото што 小蜗 го чува во облакот ќе остане таму.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>
