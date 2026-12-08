@@ -36,7 +36,9 @@ def clean_env() -> dict[str, str]:
 
 
 def git(cwd: Path, *args: str) -> str:
-    return subprocess.check_output(["git", "-C", str(cwd), *args], text=True, env=clean_env()).strip()
+    # Drop any global core.hooksPath; this fixture repo has no scripts/ for it.
+    isolated = ["-C", str(cwd), "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false"]
+    return subprocess.check_output(["git", *isolated, *args], text=True, env=clean_env()).strip()
 
 
 class ResolveDesktopChangelogSyncTests(unittest.TestCase):

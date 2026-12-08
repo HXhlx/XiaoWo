@@ -140,6 +140,7 @@ ChatSessionsApi _sessionsApi() => ChatSessionsApi(
               },
             ]),
             200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
           );
         }
         final rows = [
@@ -159,6 +160,7 @@ ChatSessionsApi _sessionsApi() => ChatSessionsApi(
               {'id': id, 'created_at': '2026-10-10T18:0${id[1]}:00Z', 'text': text, 'sender': sender, 'type': 'text'},
           ]),
           200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
         );
       },
     );

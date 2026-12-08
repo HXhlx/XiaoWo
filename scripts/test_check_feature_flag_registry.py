@@ -647,7 +647,16 @@ class RegistryFixture(unittest.TestCase):
             self.yaml([flag(), flag(key="SPARSE_MOBILE_GATE", surfaces=["mobile"])]),
         )
         env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-        identity = ["-c", "user.email=flags@example.test", "-c", "user.name=Flag Tests"]
+        identity = [
+            "-c",
+            "user.email=flags@example.test",
+            "-c",
+            "user.name=Flag Tests",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "-c",
+            "commit.gpgsign=false",
+        ]
         subprocess.run(["git", "-C", str(self.root), *identity, "add", "-A"], check=True, env=env)
         subprocess.run(["git", "-C", str(self.root), *identity, "commit", "-qm", "fixture"], check=True, env=env)
         (self.root / "app/lib/services/experiments/gate.dart").unlink()
@@ -1667,6 +1676,10 @@ class RegistryFixture(unittest.TestCase):
             "user.email=flags@example.test",
             "-c",
             "user.name=Flag Tests",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "-c",
+            "commit.gpgsign=false",
         ]
         subprocess.run(["git", "-C", str(self.root), *commit_env_identity, "add", "-A"], check=True, env=env)
         subprocess.run(

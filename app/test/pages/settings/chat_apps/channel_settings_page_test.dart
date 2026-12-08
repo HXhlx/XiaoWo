@@ -192,7 +192,13 @@ void main() {
           send: (ApiRequest request) async {
             final uri = Uri.parse(request.url);
             if (status != 200) return http.Response('{}', status);
-            if (uri.path == '/v2/chat-sessions') return http.Response(jsonEncode(sessions), 200);
+            if (uri.path == '/v2/chat-sessions') {
+              return http.Response(
+                jsonEncode(sessions),
+                200,
+                headers: {'content-type': 'application/json; charset=utf-8'},
+              );
+            }
             if (uri.path == '/v2/messages') {
               return http.Response(
                 jsonEncode([
