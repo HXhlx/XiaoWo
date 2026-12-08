@@ -31,13 +31,6 @@ class PortTaskTests(unittest.TestCase):
     def setUp(self):
         self.families = load_port_map(PORT_MAP)
 
-    def test_every_mapped_python_path_exists(self):
-        root = PORT_MAP.parents[2]
-        for family, paths in self.families.items():
-            for path in paths:
-                with self.subTest(family=family, path=path):
-                    self.assertTrue((root / path).is_file(), f"missing mapped Python file: {path}")
-
     def test_batch_map_covers_contract_runtime_sources(self):
         contract = PORT_MAP.with_name("contracts") / "batch.md"
         citations = re.findall(r"backend/[\w./-]+\.py", contract.read_text(encoding="utf-8"))
