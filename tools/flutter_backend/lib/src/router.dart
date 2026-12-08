@@ -532,7 +532,13 @@ class Api {
     // ---- provider cards / routes ----
     if (path == 'v1/provider/catalog' && method == 'GET') {
       return _json({
-        'channels': [for (final d in kProviderCatalog) d.toJson()],
+        'channels': [
+          for (final d in kProviderCatalog)
+            if (d.id == 'local-tts' && _providers.localTts.containsKey('local-tts'))
+              {...d.toJson(), 'label': '系统语音'}
+            else
+              d.toJson(),
+        ],
       });
     }
     if (path == 'v1/provider/settings' && method == 'GET') {
