@@ -1,6 +1,6 @@
 <div align="center">
 
-# **小蜗 (XiaoWo)**
+# **小蜗助手 (XiaoWo)**
 
 本项目基于 [omi](https://github.com/BasedHardware/omi)(BasedHardware,MIT)二次开发。
 
@@ -136,6 +136,15 @@ Everything for builders lives at **[docs.omi.me](https://docs.omi.me)**: apps an
 Contributions are welcome: bug reports with reproductions, apps and integrations built on the platform, community ports, and core PRs. Read the [contribution guide](https://docs.omi.me/doc/developer/Contribution) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first; [`PRODUCT.md`](PRODUCT.md) describes the product direction and invariants. Paid, team-posted [bounties](https://docs.omi.me/doc/contribute/bounties) appear on issues labeled "Paid Bounty 💰".
 
 Community: [Code of Conduct](CODE_OF_CONDUCT.md). User support: [help.omi.me](https://help.omi.me). Business and legal: (小蜗渠道待定).
+
+## 联系我们
+
+| 方式 | 号码 |
+|---|---|
+| QQ 群（答疑群） | 1139394677 |
+| QQ | 1367557521 |
+| 微信 | hxhlx743 |
+| 视频 | [抖音](https://www.iesdouyin.com/share/user/334711722090071?sec_uid=MS4wLjABAAAA17thD57ZeUVuIlvCfCOZRQjz2zeFmeFqq4pr8la6zVM)、[快手](https://www.kuaishou.com/profile/3xtnice66x3pxsg)、[B 站](https://space.bilibili.com/24053411) |
 
 ## License
 
