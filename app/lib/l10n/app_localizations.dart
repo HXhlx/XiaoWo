@@ -28239,29 +28239,11 @@ abstract class AppLocalizations {
   /// **'Couldn\'t upload'**
   String get syncDetailsCouldNotUpload;
 
-  /// 'Keep audio on phone' choice and row value: keep the last 7 days of recordings on this phone (up to 2 GB).
-  ///
-  /// In en, this message translates to:
-  /// **'Last 7 days'**
-  String get localAudioKeepRecent;
-
-  /// 'Keep audio on phone' choice and row value: keep every recording on this phone.
-  ///
-  /// In en, this message translates to:
-  /// **'Always'**
-  String get localAudioKeepAlways;
-
   /// Subtitle under the 'Last 7 days' choice for keeping audio on the phone.
   ///
   /// In en, this message translates to:
   /// **'Recent conversations play instantly. Up to 2 GB.'**
   String get localAudioKeepRecentSubtitle;
-
-  /// Subtitle under the 'Always' choice for keeping audio on the phone.
-  ///
-  /// In en, this message translates to:
-  /// **'Every recording stays on this phone.'**
-  String get localAudioKeepAlwaysSubtitle;
 
   /// Offline Sync status card title when the only recordings left on the phone are backup copies of conversations that are already saved: calm, with no claim that everything has uploaded.
   ///
@@ -28281,41 +28263,17 @@ abstract class AppLocalizations {
   /// **'{days} days'**
   String localAudioKeepDays(int days);
 
-  /// 'Keep audio on phone' row value and current-setting label for an older install that keeps synced audio on the phone until the user deletes it.
-  ///
-  /// In en, this message translates to:
-  /// **'Until you delete it'**
-  String get localAudioKeepUntilDeleted;
-
-  /// Subtitle under the read-only current-setting row on the 'Keep audio on phone' page, above the two choices.
-  ///
-  /// In en, this message translates to:
-  /// **'Your current setting. Choose one below to change it.'**
-  String get localAudioKeepCurrentSubtitle;
-
   /// Confirmation dialog title before switching 'Keep audio on phone' to a shorter day window, which removes older audio from the phone. {days} is a whole number 1-30.
   ///
   /// In en, this message translates to:
   /// **'Keep only the last {days} days?'**
   String localAudioKeepDaysConfirmTitle(int days);
 
-  /// Confirmation dialog title before switching 'Keep audio on phone' to 'Last 7 days', which removes older audio from the phone.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep only the last 7 days?'**
-  String get localAudioKeepRecentConfirmTitle;
-
   /// Confirmation dialog message before switching to a shorter day window: older audio leaves the phone; conversations and cloud copies are kept. {days} is a whole number 1-30.
   ///
   /// In en, this message translates to:
   /// **'Audio older than {days} days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.'**
   String localAudioKeepDaysConfirmMessage(int days);
-
-  /// Confirmation dialog message before switching to 'Last 7 days': older audio leaves the phone; conversations and cloud copies are kept.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio older than 7 days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.'**
-  String get localAudioKeepRecentConfirmMessage;
 
   /// Destructive confirm button in the 'Keep only the last 7 days?' dialog.
   ///

@@ -16089,16 +16089,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ';
 
   @override
-  String get localAudioKeepRecent => 'ಕಳೆದ 7 ದಿನಗಳು';
-
-  @override
-  String get localAudioKeepAlways => 'ಯಾವಾಗಲೂ';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'ಇತ್ತೀಚಿನ ಸಂಭಾಷಣೆಗಳನ್ನು ತಕ್ಷಣ ಪ್ಲೇ ಮಾಡಬಹುದು. 2 GB ವರೆಗೆ.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'ಎಲ್ಲಾ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.';
 
   @override
   String get syncCardNoNewRecordings => 'ಸಿಂಕ್ ಮಾಡಲು ಹೊಸ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಲ್ಲ';
@@ -16112,27 +16103,14 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'ನೀವು ಅಳಿಸುವವರೆಗೆ';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸೆಟ್ಟಿಂಗ್. ಬದಲಾಯಿಸಲು ಕೆಳಗಿನ ಆಯ್ಕೆಯೊಂದನ್ನು ಆರಿಸಿ.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'ಕಳೆದ $days ದಿನಗಳನ್ನು ಮಾತ್ರ ಇರಿಸಬೇಕೇ?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'ಕಳೆದ 7 ದಿನಗಳನ್ನು ಮಾತ್ರ ಇರಿಸಬೇಕೇ?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return '$days ದಿನಗಳಿಗಿಂತ ಹಳೆಯ ಆಡಿಯೊವನ್ನು ಈ ಫೋನ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಸಂಭಾಷಣೆಗಳು ಉಳಿಯುತ್ತವೆ ಮತ್ತು 小蜗 ಕ್ಲೌಡ್‌ನಲ್ಲಿ ಇಟ್ಟಿರುವ ಆಡಿಯೊವೂ ಅಲ್ಲಿಯೇ ಉಳಿಯುತ್ತದೆ.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      '7 ದಿನಗಳಿಗಿಂತ ಹಳೆಯ ಆಡಿಯೊವನ್ನು ಈ ಫೋನ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಸಂಭಾಷಣೆಗಳು ಉಳಿಯುತ್ತವೆ ಮತ್ತು 小蜗 ಕ್ಲೌಡ್‌ನಲ್ಲಿ ಇಟ್ಟಿರುವ ಆಡಿಯೊವೂ ಅಲ್ಲಿಯೇ ಉಳಿಯುತ್ತದೆ.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'ಹಳೆಯ ಆಡಿಯೊ ತೆಗೆದುಹಾಕಿ';

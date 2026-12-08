@@ -19743,21 +19743,9 @@
     "@syncDetailsCouldNotUpload": {
         "description": "Sync details sheet row label for phone audio that could not upload because uploads keep failing. Followed by a duration."
     },
-    "localAudioKeepRecent": "Last 7 days",
-    "@localAudioKeepRecent": {
-        "description": "'Keep audio on phone' choice and row value: keep the last 7 days of recordings on this phone (up to 2 GB)."
-    },
-    "localAudioKeepAlways": "Always",
-    "@localAudioKeepAlways": {
-        "description": "'Keep audio on phone' choice and row value: keep every recording on this phone."
-    },
     "localAudioKeepRecentSubtitle": "Recent conversations play instantly. Up to 2 GB.",
     "@localAudioKeepRecentSubtitle": {
         "description": "Subtitle under the 'Last 7 days' choice for keeping audio on the phone."
-    },
-    "localAudioKeepAlwaysSubtitle": "Every recording stays on this phone.",
-    "@localAudioKeepAlwaysSubtitle": {
-        "description": "Subtitle under the 'Always' choice for keeping audio on the phone."
     },
     "syncCardNoNewRecordings": "No new recordings to sync",
     "@syncCardNoNewRecordings": {
@@ -19776,14 +19764,6 @@
             }
         }
     },
-    "localAudioKeepUntilDeleted": "Until you delete it",
-    "@localAudioKeepUntilDeleted": {
-        "description": "'Keep audio on phone' row value and current-setting label for an older install that keeps synced audio on the phone until the user deletes it."
-    },
-    "localAudioKeepCurrentSubtitle": "Your current setting. Choose one below to change it.",
-    "@localAudioKeepCurrentSubtitle": {
-        "description": "Subtitle under the read-only current-setting row on the 'Keep audio on phone' page, above the two choices."
-    },
     "localAudioKeepDaysConfirmTitle": "Keep only the last {days} days?",
     "@localAudioKeepDaysConfirmTitle": {
         "description": "Confirmation dialog title before switching 'Keep audio on phone' to a shorter day window, which removes older audio from the phone. {days} is a whole number 1-30.",
@@ -19793,10 +19773,6 @@
             }
         }
     },
-    "localAudioKeepRecentConfirmTitle": "Keep only the last 7 days?",
-    "@localAudioKeepRecentConfirmTitle": {
-        "description": "Confirmation dialog title before switching 'Keep audio on phone' to 'Last 7 days', which removes older audio from the phone."
-    },
     "localAudioKeepDaysConfirmMessage": "Audio older than {days} days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.",
     "@localAudioKeepDaysConfirmMessage": {
         "description": "Confirmation dialog message before switching to a shorter day window: older audio leaves the phone; conversations and cloud copies are kept. {days} is a whole number 1-30.",
@@ -19805,10 +19781,6 @@
                 "type": "int"
             }
         }
-    },
-    "localAudioKeepRecentConfirmMessage": "Audio older than 7 days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.",
-    "@localAudioKeepRecentConfirmMessage": {
-        "description": "Confirmation dialog message before switching to 'Last 7 days': older audio leaves the phone; conversations and cloud copies are kept."
     },
     "localAudioKeepRecentConfirmAction": "Remove older audio",
     "@localAudioKeepRecentConfirmAction": {

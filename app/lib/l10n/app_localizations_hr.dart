@@ -16077,16 +16077,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Prijenos nije uspio';
 
   @override
-  String get localAudioKeepRecent => 'Posljednjih 7 dana';
-
-  @override
-  String get localAudioKeepAlways => 'Uvijek';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Nedavni razgovori odmah se reproduciraju. Do 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Sve snimke ostaju na ovom telefonu.';
 
   @override
   String get syncCardNoNewRecordings => 'Nema novih snimki za sinkronizaciju';
@@ -16100,28 +16091,14 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Dok ih ne obrišete';
-
-  @override
-  String get localAudioKeepCurrentSubtitle =>
-      'Vaša trenutačna postavka. Odaberite jednu od opcija u nastavku da biste je promijenili.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Zadržati samo posljednjih $days dana?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Zadržati samo posljednjih 7 dana?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Audio stariji od $days dana bit će uklonjen s ovog telefona. Vaši razgovori ostaju, kao i audio koji 小蜗 čuva u oblaku.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Audio stariji od 7 dana bit će uklonjen s ovog telefona. Vaši razgovori ostaju, kao i audio koji 小蜗 čuva u oblaku.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Ukloni stariji audio';

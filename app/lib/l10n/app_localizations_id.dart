@@ -16052,16 +16052,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Tidak dapat diunggah';
 
   @override
-  String get localAudioKeepRecent => '7 hari terakhir';
-
-  @override
-  String get localAudioKeepAlways => 'Selalu';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Percakapan terbaru langsung diputar. Hingga 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Semua rekaman tersimpan di ponsel ini.';
 
   @override
   String get syncCardNoNewRecordings => 'Tidak ada rekaman baru untuk disinkronkan';
@@ -16075,28 +16066,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Sampai Anda menghapusnya';
-
-  @override
-  String get localAudioKeepCurrentSubtitle =>
-      'Setelan Anda saat ini. Pilih salah satu opsi di bawah untuk mengubahnya.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Simpan hanya $days hari terakhir?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Simpan hanya 7 hari terakhir?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Audio yang berusia lebih dari $days hari akan dihapus dari ponsel ini. Percakapan Anda tetap ada, begitu juga audio yang disimpan 小蜗 di cloud.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Audio yang berusia lebih dari 7 hari akan dihapus dari ponsel ini. Percakapan Anda tetap ada, begitu juga audio yang disimpan 小蜗 di cloud.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Hapus audio lama';

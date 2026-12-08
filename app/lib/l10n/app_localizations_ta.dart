@@ -16154,16 +16154,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'பதிவேற்ற முடியவில்லை';
 
   @override
-  String get localAudioKeepRecent => 'கடந்த 7 நாட்கள்';
-
-  @override
-  String get localAudioKeepAlways => 'எப்போதும்';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'சமீபத்திய உரையாடல்கள் உடனடியாக இயங்கும். 2 GB வரை.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'ஒவ்வொரு பதிவும் இந்த ஃபோனில் இருக்கும்.';
 
   @override
   String get syncCardNoNewRecordings => 'ஒத்திசைக்க புதிய பதிவுகள் இல்லை';
@@ -16177,27 +16168,14 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'நீங்கள் நீக்கும் வரை';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'உங்கள் தற்போதைய அமைப்பு. மாற்ற, கீழே ஒன்றைத் தேர்ந்தெடுக்கவும்.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'கடந்த $days நாட்களை மட்டும் வைத்திருக்கவா?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'கடந்த 7 நாட்களை மட்டும் வைத்திருக்கவா?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return '$days நாட்களுக்கும் பழைய ஆடியோ இந்த ஃபோனிலிருந்து அகற்றப்படும். உங்கள் உரையாடல்களும் 小蜗 கிளவுடில் வைத்திருக்கும் ஆடியோவும் அப்படியே இருக்கும்.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      '7 நாட்களுக்கும் பழைய ஆடியோ இந்த ஃபோனிலிருந்து அகற்றப்படும். உங்கள் உரையாடல்களும் 小蜗 கிளவுடில் வைத்திருக்கும் ஆடியோவும் அப்படியே இருக்கும்.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'பழைய ஆடியோவை அகற்று';

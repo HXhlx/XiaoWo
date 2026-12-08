@@ -16094,16 +16094,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Неуспешно качване';
 
   @override
-  String get localAudioKeepRecent => 'Последните 7 дни';
-
-  @override
-  String get localAudioKeepAlways => 'Винаги';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Последните разговори се възпроизвеждат веднага. До 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Всеки запис остава на този телефон.';
 
   @override
   String get syncCardNoNewRecordings => 'Няма нови записи за синхронизиране';
@@ -16117,28 +16108,14 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Докато не го изтриете';
-
-  @override
-  String get localAudioKeepCurrentSubtitle =>
-      'Текущата ви настройка. Изберете една от опциите по-долу, за да я промените.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Да запазим само последните $days дни?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Да запазим само последните 7 дни?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Аудиото, по-старо от $days дни, ще бъде премахнато от този телефон. Разговорите ви ще останат, както и аудиото, което 小蜗 съхранява в облака.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Аудиото, по-старо от 7 дни, ще бъде премахнато от този телефон. Разговорите ви ще останат, както и аудиото, което 小蜗 съхранява в облака.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Премахване на старото аудио';

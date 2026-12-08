@@ -16046,16 +16046,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Lataus epäonnistui';
 
   @override
-  String get localAudioKeepRecent => 'Viimeiset 7 päivää';
-
-  @override
-  String get localAudioKeepAlways => 'Aina';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Viimeisimmät keskustelut toistuvat heti. Enintään 2 Gt.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Kaikki tallenteet säilyvät tässä puhelimessa.';
 
   @override
   String get syncCardNoNewRecordings => 'Ei uusia tallenteita synkronoitavaksi';
@@ -16069,27 +16060,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Kunnes poistat sen';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Nykyinen asetuksesi. Muuta sitä valitsemalla jokin vaihtoehto alta.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Säilytetäänkö vain viimeiset $days päivää?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Säilytetäänkö vain viimeiset 7 päivää?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Yli $days päivää vanha ääni poistetaan tästä puhelimesta. Keskustelusi säilyvät, samoin kaikki ääni, jonka 小蜗 säilyttää pilvessä.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Yli 7 päivää vanha ääni poistetaan tästä puhelimesta. Keskustelusi säilyvät, samoin kaikki ääni, jonka 小蜗 säilyttää pilvessä.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Poista vanhemmat äänitallenteet';
