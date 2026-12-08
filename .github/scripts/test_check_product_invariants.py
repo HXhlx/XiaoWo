@@ -376,7 +376,16 @@ class RegistryAuditTests(unittest.TestCase):
             (root / "guards").mkdir()
             (root / "guards" / "present.py").write_text("", encoding="utf-8")
             env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-            identity = ["-c", "user.email=invariants@example.test", "-c", "user.name=Invariant Tests"]
+            identity = [
+                "-c",
+                "user.email=invariants@example.test",
+                "-c",
+                "user.name=Invariant Tests",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "-c",
+                "commit.gpgsign=false",
+            ]
             subprocess.run(["git", "-C", str(root), "init", "-q"], check=True, env=env)
             subprocess.run(["git", "-C", str(root), *identity, "add", "-A"], check=True, env=env)
             subprocess.run(["git", "-C", str(root), *identity, "commit", "-qm", "fixture"], check=True, env=env)

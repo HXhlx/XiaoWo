@@ -6,13 +6,11 @@
   "canonical_prevention": "Single-rule prepare, apply, rollback, and readback use the legacy /api/v1/provisioning/alert-rules API. Regression tests exercise the legacy-only client and enforce captured preimage/provenance, pre-write drift checks, exact inverse, and post-write readback. A read-only production probe confirms both the collection and target GET before the protected workflow is dispatched; the uploaded preimage is pinned to source SHA and run ID.",
   "canonical_prevention_artifact": [
     "backend/scripts/restore_soniox_alert.py",
-    "backend/tests/unit/test_restore_soniox_alert.py",
     "backend/docs/runbooks/grafana-soniox-alert.md"
   ],
   "evidence_prs": [],
   "scope_hints": [
     "backend/scripts/restore_soniox_alert.py",
-    "backend/tests/unit/test_restore_soniox_alert.py",
     "backend/docs/runbooks/grafana-soniox-alert.md"
   ],
   "status": "open"

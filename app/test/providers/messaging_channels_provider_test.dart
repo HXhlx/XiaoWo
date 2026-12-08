@@ -390,7 +390,7 @@ void main() {
             body: 'Hi 小蜗, link code AB12',
             platform: TargetPlatform.iOS,
           ).toString(),
-          'sms:+15550100100&body=Hi%20Omi%2C%20link%20code%20AB12',
+          'sms:+15550100100&body=Hi%20%E5%B0%8F%E8%9C%97%2C%20link%20code%20AB12',
         );
         expect(
           chatAppUri(
@@ -409,7 +409,7 @@ void main() {
       expect(
         chatAppUri(ChatChannel.whatsapp, endpoint, body: 'Hi 小蜗, link code AB12', platform: TargetPlatform.iOS)
             .toString(),
-        'https://wa.me/15550100100?text=Hi%20Omi%2C%20link%20code%20AB12',
+        'https://wa.me/15550100100?text=Hi%20%E5%B0%8F%E8%9C%97%2C%20link%20code%20AB12',
       );
       expect(
         chatAppProofUri(

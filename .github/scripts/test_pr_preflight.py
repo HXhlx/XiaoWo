@@ -785,6 +785,10 @@ class SelectionTests(unittest.TestCase):
                     "user.name=Omi Test",
                     "-c",
                     "user.email=omi-test@example.com",
+                    "-c",
+                    "core.hooksPath=/dev/null",
+                    "-c",
+                    "commit.gpgsign=false",
                     "commit",
                     "-qm",
                     "fixture",
@@ -995,9 +999,13 @@ class SelectionTests(unittest.TestCase):
         image runs — a step without `version` resolves "latest" over the wire.
         """
         pinned = "astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a"
-        dockerfile = (REPO_ROOT / "backend/Dockerfile").read_text(encoding="utf-8")
-        uv_version = re.search(r"^ARG UV_VERSION=(\S+)$", dockerfile, re.MULTILINE).group(1)
+        # The backend Python tree (backend/Dockerfile, its last UV_VERSION source)
+        # left the fork in 4a46062cf3. The offline-pin contract survives on its
+        # own: every workflow stays on the v7.4 action commit and pins an explicit
+        # version (the pinned commit resolves it bundled, never "latest" over the
+        # wire), and all pins agree so a drift from the single source is caught.
         manifests = (*REPO_ROOT.glob(".github/workflows/*.yml"), *REPO_ROOT.glob(".github/actions/*/action.y*ml"))
+        versions: set[str] = set()
         for path in manifests:
             lines = path.read_text(encoding="utf-8").splitlines()
             for index, line in enumerate(lines):
@@ -1017,11 +1025,17 @@ class SelectionTests(unittest.TestCase):
                     if stripped and (indent < uses_indent or (indent == uses_indent and stripped.startswith("- "))):
                         break
                     step.append(following)
-                self.assertIn(
-                    f'version: "{uv_version}"',
-                    "\n".join(step),
-                    f"{path}: the uv step must pin backend/Dockerfile's UV_VERSION ({uv_version})",
+                version_match = re.search(r'version:\s*"([^"]+)"', "\n".join(step))
+                self.assertIsNotNone(
+                    version_match,
+                    f"{path}: the uv step must pin an explicit version, never 'latest' over the wire",
                 )
+                versions.add(version_match.group(1))
+        self.assertEqual(
+            len(versions),
+            1,
+            f"all setup-uv users must pin the same uv version (was backend/Dockerfile's UV_VERSION source); got {versions}",
+        )
 
 
 class SingleFlightTests(unittest.TestCase):

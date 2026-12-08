@@ -53,7 +53,7 @@ void main() {
       );
       final devices = (doc['devices'] as List).cast<Map<String, Object?>>();
       expect(devices, hasLength(1));
-      expect(devices.single['name'], 'Omi', reason: 'an unnamed pendant still has a name');
+      expect(devices.single['name'], '小蜗', reason: 'an unnamed pendant still has a name');
       expect(devices.single['connected'], false);
       expect(devices.single['battery'], -1);
     });
