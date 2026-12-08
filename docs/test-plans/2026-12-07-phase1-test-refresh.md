@@ -40,7 +40,16 @@
 | 真机 | adb 脚本驱动，见第 6 节 | 必跑，两台 |
 | 不跑 | `desktop/**`、`app/ios`、`app/integration_test`、`app/e2e`、`app/.maestro`、`backend-go/**` | 保留不动 |
 
-Flutter 由 mise 管理，本轮用它当前的 3.50.2（Dart 3.14.2）。仓库钩子和 CI 钉 3.44.5，但 3.44.5 带的 Dart 3.12.2 解不了 fork 的 `pubspec.lock`（要求 Dart ≥3.13）。提交用 `xw-commit`：先用 3.50.2 的 `dart format --line-length 120` 格式化暂存的 `app/` Dart 文件，再用钩子自带的 `OMI_SKIP_DART_FORMAT=1` 提交。
+Flutter 由 mise 管理，本轮用 3.47.9（Dart 3.13.7），机主自己构建 APK 用的也是它。
+
+| 版本 | Dart | 能解 lock | 能编安卓 |
+|---|---|---|---|
+| 3.44.5（仓库钉的） | 3.12.2 | 否（lock 要 ≥3.13） | 是 |
+| 3.47.9 | 3.13.7 | 是 | 是 |
+| 3.50.2（mise 默认） | 3.14.2 | 是 | 否（要 Gradle ≥9.3.1、AGP 9；仓库是 8.14.2、8.11.1） |
+
+mise 已把 3.47.9 排进删除队列（2026-12-08 15:20），但被跟踪的配置还在用的版本不会删；`~/xw-test-refresh/mise.toml` 选了 3.47.9。
+机主已决定改仓库钉的版本：V 阶段在本地分支 `chore/flutter-3.47.9` 上改好（并在仓库根目录加 `mise.toml` 选 3.47.9）。fork 的 pre-push 钩子在未改动的 `origin/xiaowo-main` 上就是红的，单独推送被拦下；A3 修好那几项测试后，Z 把这个分支合进本分支，一起开一个 PR。在那之前本分支用 `xw-commit` 提交（先用 3.47.9 的 `dart format --line-length 120` 格式化暂存的 `app/` Dart 文件，再用钩子自带的 `OMI_SKIP_DART_FORMAT=1`）；合入后，Z 先把 `origin/xiaowo-main` 合进本分支。
 
 本 fork 没有 `origin/main`，preflight 用 `python3 .github/scripts/pr_preflight.py --lane local --base origin/xiaowo-main`。
 
@@ -110,7 +119,11 @@ Flutter 由 mise 管理，本轮用它当前的 3.50.2（Dart 3.14.2）。仓库
 
 | 阶段 | 执行者 | 内容 | 关卡 |
 |---|---|---|---|
-| P0 | Claude Code | 核对 mise 的 Flutter 3.50.2，建两个工作树，装依赖，记设备基线 | — |
+| P0 | Claude Code | 核对 mise 的 Flutter，建两个工作树，装依赖，记设备基线 | — |
+| V | Claude Code | 仓库钉的 Flutter 改为 3.47.9，加 `mise.toml`（本地分支，未推送；由 Z 合进本分支） | — |
+| F | Claude Code | 修 R-01（WAL 解码 worker 没初始化 opus），先写会红的回归测试（本地分支 `fix/sync-opus-worker`，由 Z 合进本分支） | — |
+| B2 | opencode | F 之后真机复测 B1 里因 R-01 失败或测不了的用例 | 机主已允许用小蜗签名编复测包 |
+| G | Claude Code | 理顺 `config/feature-flags.yaml`：14 个既在用又退役的 flag，按代码读不读决定去留，不改运行行为（本地分支 `fix/flag-registry-dedup`，由 Z 合进本分支） | — |
 | A1 | Claude Code | 基线：L1–L6 全跑，只记录不改 | — |
 | A2 | Claude Code | 按第 4 节打标，出分类表 | **规划者审核后才进 A3** |
 | A3 | Claude Code | 按标修改、删除，分类提交，复跑 | — |
@@ -130,8 +143,113 @@ Flutter 由 mise 管理，本轮用它当前的 3.50.2（Dart 3.14.2）。仓库
 2. 手机麦克风批次通路（`POST /v2/sync-local-files`）不写 `conversation_audio`，手机单机会话可能无法「再听一遍」。D5 给出真机结论。
 3. `backend-go/`、`backend/` 里的非测试残留代码及 `backend-go-checks.yml` 是否整体删除。
 4. fork 的 GitHub 移动端检查全红（PR #9 七项失败），本轮不修 CI。
-5. Flutter 版本冲突：仓库钩子和 CI 钉 3.44.5（Dart 3.12.2），fork 的 `pubspec.lock` 要 Dart ≥3.13。本机用 mise 的 3.50.2。是否改钉的版本待定。
+5. （2026-12-07 已决）Flutter 版本冲突：仓库钩子和 CI 钉 3.44.5（Dart 3.12.2），fork 的 `pubspec.lock` 要 Dart ≥3.13；mise 默认的 3.50.2 编不了安卓。改为钉 3.47.9，随本 PR 合入。
+6. mise 默认是 3.50.2，编不了本仓库的安卓。仓库根目录的 `mise.toml` 合入后，在仓库里会自动用 3.47.9。
+7. （2026-12-07 已决）R-01：手机录音上传后，后端在 worker isolate 里解码时 opus 没初始化，对话生成不了。机主决定修，随本 PR 合入（F 阶段）。
+8. fork 的 pre-push 钩子本来就红（全局 hooksPath 干扰临时仓库、测试读已删的 `backend/Dockerfile`、依赖被改写掉的上游提交）。由 A3 修，修好前任何推送都会被拦。
 
 ## 10. 结果
 
-（Z 阶段填写）
+> 执行 2026-12-07 至 2026-12-08，两条真机：phone（Redmi K40，`${PHONE_USB_SERIAL}`，Android 13）、tablet（REDMI Pad 2 Pro，`${TABLET_USB_SERIAL}`，Android 16）。Flutter 3.47.9 / Dart 3.13.7。下列平台序列号一律用占位符；证据目录 `runs/`、`evidence/` 见各阶段报告。
+
+### 10.1 通道前后对比
+
+分类计数来自 A2：387 条，KEEP 0 / FIX-BRAND 7 / FIX-FORK 0 / UPSTREAM-ONLY 36 / DELETE-REMOVED 329 / DEFECT 0 / ENV 15 / OUT-OF-SCOPE 0。A1 是基线（未改），A3 是修改后，A4 新增用例，H 删除后端残留与修 pre-push。
+
+| 通道 | A1 基线 | 修改后（A3/A4/H 合入、删除后端后） | 变化 |
+|---|---|---|---|
+| L1 默认（Dart） | exit 1；11954 例，11927 过 / **17 败** / 10 skip；8 个失败文件 | exit 1；11940 过 / **4 败** / 10 skip；仅 `objectbox_vector_index_test.dart`（ENV，本机缺 `libobjectbox.so`，登记为 known-red） | 17→4，全部 ENV known-red |
+| L2 小蜗通道 | exit 1；11680 过 / **264 败** / 10 skip；48 文件 | `bash app/tool/test_fork_lane.sh`（A4 运行器）exit 0；1151 文件（共 1188，排除 37）；11227 过 / 10 skip / **4 败**（全 objectbox known-red） | 264→4，全部 ENV known-red |
+| L3 Android JVM | exit 0；198 过 | exit 0；198 过 | 持平 |
+| L4 端侧后端 | exit 0；203 过 | exit 0；**205 过**（A4 新增 2 条留存用例；F 的回归测试亦在内） | +2 |
+| L5 仓库工具 | exit 1；1583 过 / **394 败**（336 为 go_port 子用例）+ 16 收集错误 | exit 1；1584 过 / **336 败**（go_port，OUT-OF-SCOPE）+ 8 skip + 8 收集错误（spine）；A3 的 58 个真实失败清零；H 再删 `test_every_mapped_python_path_exists` 后 go_port 336 亦清零 | 58 真实失败 →0；go_port 由 336 →0（H 删测试） |
+| L6 静态 | `flutter analyze` 0 error / 92 info；l10n pass | 同 A1（0 error / 92 info；l10n 49 locales / 4907 keys pass） | 持平 |
+
+L5 的 16→8 收集错误是 A3 删除后端残留测试的直接结果；剩余 8 个 `scripts/dev-harness/tests/spine` 是 `contracts/spine/files.json` 的 append-only 注册条目（`dev_harness` 包随后端删除而报 `ModuleNotFoundError`），与基线一致，未强删以免新增 `protected file missing`，列为待决（需独立 spine lifecycle PR）。
+
+### 10.2 删除与修改计数
+
+- **删除（A3 `a574456f60`）**：598 个测试/夹具文件，621 文件改动、179652 行删除。按顶层目录：`backend` 574（`backend/tests/unit` 260、`backend/tests/integration` 22、`backend/testing/**` 多为 pipeline_lab 分组、`backend/scripts` 7 等）、`web` 11、`.github/scripts` 7、`omi` 3、`plugins` 2、`sdks` 1。
+- **删除（H `d6e2836e22`）**：上游同步带回的 Python 后端残留 540 个 tracked 文件（`backend-go/` 298 个文件零改动，见待决）。
+- **删除（H `d2b3a3e167` / A3 `a574456f60`）**：go-port 存在性测试 `test_every_mapped_python_path_exists`（断言 336 条已删 `backend/**` 路径存在）。
+- **修改（A3 `da60f3e280`）**：7 个 FIX-BRAND 文件（说话人标签、短信 URI、挂坠默认名、`Get Omi Device Clicked` wire name、两处 UTF-8 夹具头）。
+- **修改（A3 `2ed45f3a72`、`800e274619`）**：11 个 ENV 钩子类文件 + 1 个 pre-push 夹具，隔离全局 `core.hooksPath`；`test_setup_uv_pin` 改判 DELETE-REMOVED，重写为不依赖已删 `backend/Dockerfile` 的断言。
+- **修改（A3 `1196485da2` / A4 `5e10e1f360` 相关）**：`app/test/fork_lane_exclude.txt`（37 条 UPSTREAM-ONLY）与 `fork_lane_known_red.txt`（1 条 ENV）。
+- **引用清理（A3）**：20 个 failure-class JSON 去掉指向已删文件的 `canonical_prevention_artifact`/`scope_hint`；`.github/agent-docs/mobile-release-process.md` 去掉死指针；`check_agents_md_lean.py` 补 `backend-go/AGENTS.md` 预算（见 10.5 取舍 a）；changelog `{"kind":"none"}` 片段。这些类现无 guard，保持 `status: open`，交规划者决定是否另行 lifecycle PR。
+
+**Feature-flag 登记（G、H）结论**：`config/feature-flags.yaml` 的重复 key 与 fork 缺 `origin/main` 的登记检查已理顺，两种写法 `python3 scripts/check_feature_flag_registry.py` 与 `PRE_PUSH_BASE_BRANCH=xiaowo-main python3 scripts/check_feature_flag_registry.py` 均 exit 0。
+
+- G（`b446df5a4c`）按代码读不读判定 14 个重复 key：`clients_refactor` 保留（`client_refactor_flags.dart:17` 读）；其余 13 个退役（`onboarding-variant`、`clients_boundary_evidence`、`clients_from_segments_chunks`、`custody_capture_committed_release`、`desktop-contextual-upsells`、`desktop-plan-storefront`、`mobile-chat-apps`、`mobile-contextual-upsells`、`mobile-on-device-overflow`、`mobile-plan-storefront`、`paywall-variant`、`screen_activity_lossless_sync`、`summary-generation-v2`，全仓无读取）。纯删登记行，不改运行行为。
+- H（`635579485f` 等）：`OPS_KILL_DEFAULT_OFF_ALLOWLIST` 清空（`PARAKEET_*` 属已删后端、无读取），`test_dec_btr_001` 改用虚构 allowlist、两条断言保留；`clients_refactor` 的 Dart 端 `serving` 固定 `false`（与 macOS `ClientRefactorFlags.swift` 一致，执行 2026-11-30 退役记录，fork 无 PostHog key 本就是 false）；`mobile-session-replay` 加 extension 到 2026-12-09；9 个只被已删 Python 后端读的 key 移到 `retired:`；9 个被 `ac6cdbdbff` 误删、但 `reliability_flags.dart` 仍读的 key 从 `7a93090c0d` 原样恢复到 `flags:`。登记文档用 `render_feature_flag_registry.py --as-of 2026-11-30` 重生成，未手改。
+- 登记检查基线（`6e2668c82b`）：fork 无 `origin/main`，改为依次取 `origin/$PRE_PUSH_BASE_BRANCH`、`origin/main`、`origin/HEAD`；上游有 `origin/main` 时行为不变。
+
+### 10.3 新增用例（A4）
+
+| 文件 | 内容 | L1 | L2 |
+|---|---|---|---|
+| `app/test/unit/phase1_vision_frozen_test.dart` | 全新偏好 `chestCameraEnabled == false`，getter 跟随存储值 | 4/4 | 4/4 |
+| `app/test/unit/phase1_brand_guard_test.dart` | 只读解析 zh/en ARB，`\bOmi\b` 命中 ⊆ 技术白名单 ∪ 24 项待改名登记；dev/prod `app_name` 为「小蜗 Dev」「小蜗助手」 | 同上 | 同上 |
+| `tools/flutter_backend/test/phase1_audio_retention_test.dart` | 31 天前的 `conversation_audio` 被 `sweepConversationAudio(30d)` 清理、29 天保留、留存会话 `audio_files` 非空 | — | L4 205/205 |
+| `app/tool/test_fork_lane.sh` + `app/test/shell/test_fork_lane_test.sh` | 小蜗通道运行器：读排除/known-red 清单，清单外失败退出 1，缺理由退出 2；shell 自测 19 条断言全过 | — | exit 0 |
+| `app/tool/real_device/phase1/`（README + `wal-report.sh`，Z `1a826cab8f`） | 真机脚本入库，序列号作参数，不含硬编码 | — | — |
+
+24 项待改名品牌文案全部是用户可见的 Omi Pro / Omi Cloud / Omi Glass（技术用法白名单为空），逐项登记在 `phase1_brand_guard_test.dart` 的 `pending` 映射，本轮不改 ARB。
+
+### 10.4 真机结果
+
+B1（R-01 修复前）：两台 D3 均 **Fail**，`LateInitializationError: Field 'opus' has not been initialized`，无对话；D5/D8/D9 因解码失败不可归因。B2（F 修复 `fix/sync-opus-worker` 合入后，用小蜗签名覆盖安装，数据保留）：R-01 确认修复。
+
+**phone（K40）**
+
+| 用例 | B2 结果 | 说明 |
+|---|---|---|
+| D3 录音 → 对话 | **Pass（转写差，R-04）** | POST 202 → job 全部 completed；120 条 WAL 全 synced；14 个对话，详情页有 `transcript_segments` |
+| D5 再听一遍 | **Pass** | 详情页「从这里播放」可播（来自本地保留音频）；后端 `audio_files=[]`、`conversation_audio=[]` |
+| D8 上传期间不丢音 | **Pass（部分等价）** | 881 s / 21 条 WAL 首尾相接，最大缝 0 s；期间单次 POST 94 s，录音未断 |
+| D9 静音 2 分钟 | **Fail** | 新增 1 个对话 `*shrieking* *shrieking*`（whisper 环境噪声幻觉，R-05）；同窗口多数 job `skipped_silence=1` |
+| D6 总管问答 | Blocked | 仍无激活 LLM（`{"llm":[]}`），不填密钥 |
+| D10/D11 | — / Pass | D10 未复测（B1 已 Pass）；D11 `install -r` Success，inode/firstInstallTime 不变 |
+
+**tablet（Pad 2 Pro）**
+
+| 用例 | B2 结果 | 说明 |
+|---|---|---|
+| D3 录音 → 对话 | **Pass（转写差，R-04）** | POST 202、job completed；2 个对话，详情有 `transcript_segments` |
+| D5 再听一遍 | **Fail（平板）** | 详情页「音频不可用」；logcat `Audio playback failed …: unavailable`；后端 `audio_files=[]`（R-06） |
+| D9 静音 2 分钟 | Pass | 保持 2 个对话，无新增 |
+| D11 | Pass | `install -r` Success，数据保留 |
+
+B1 已覆盖的其余项（手机与平板）：D0/D1/D2/D4/D7/D12 Pass；D10 重启自恢复 Pass；D11 覆盖安装保数据 Pass。F1（开关文案本地化）已修；F2 部分（渠道名仍有英文）；F8（内嵌后端端口随引擎重建变化）复现，应用正常。
+
+### 10.5 两处需要留意的取舍（原文）
+
+a. `.github/scripts/check_agents_md_lean.py` 给 `backend-go/AGENTS.md` 加了预算条目（文件随上游同步进来、一直没有预算；`backend-go` 待决，决定后连同条目一起删）。
+
+b. `test_check_release_process_guards.py` 删掉了依赖上游提交 `4e391ee7`、`11ac6d9e` 的历史父版本探针（这两个提交在 fork 改写历史时已不存在；`git cat-file -e` 均 `fatal: could not get object info`）；当前守卫的拒绝行为仍有测试（`test_exact_contract_rejects_*` 保留）。这是覆盖损失：无法复活被重写掉的上游提交，「父版本曾放行 bypass」的回归证明不再有。
+
+### 10.6 缺陷清单（现象、证据、怀疑位置）
+
+- **R-04 端侧 whisper 转写质量与语种判定不可用 · 中**：`ggml-tiny.bin` + `Auto-detect` 下中文被识别成日/泰/韩或乱码（如 `おちにじゅうきのガミを置いてるな…`、`收集 麥克和路音 色石…`）。证据 `phone-conversations.json`、`tablet-conversations.json`。怀疑 `app/lib/local_backend/on_device_surfaces.dart` 的 `OnDeviceWhisperSttSurface`（multi 自动语种）与 `on_device_models.dart`（仅 tiny）。
+- **R-05 静音/噪声仍造幻觉对话 · 中**：手机 2 分钟静音窗口新增 `sync-216df3a151ec18f0`（`*shrieking* *shrieking*`）。怀疑 `tools/flutter_backend/lib/src/router.dart` 的静音门槛 `isSilentEnergy` 只按能量、未过滤 whisper 幻觉标记。
+- **R-06 手机麦批次对话无法「再听一遍」（平板实测）· 中**：平板详情「音频不可用」，logcat `Audio playback failed …: unavailable`；两台 `GET /v1/conversations/<id>` 均 `audio_files=[]`/`conversation_audio=[]`。对应 PLAN §9.2：`POST /v2/sync-local-files` 不写 `conversation_audio`。怀疑 `tools/flutter_backend/lib/src/sync_local_files.dart` 落库段。
+- **R-03 平板 Flutter 语义不向 uiautomator 暴露文本（可测性）· 低**：平板 `uiautomator dump` 所有节点 `text=""`（同 APK 在手机正常）。平板断言改用截图 + 后端 JSON。非产品功能缺陷。
+- **R-02 adb 守护脚本误拒 `input swipe` · 低（测试工具）**：`kit/bin/adb` 的 `shell-danger` 正则 `wipe` 无词边界，`input swipe` 被拒（退出码 97）。本轮改用 `input motionevent`。建议改 `(^|[^[:alnum:]_])wipe`。
+- **F2 通知渠道名仍有英文 · 低**：`NotificationChannel omi_sync_transfer_channel mName=小蜗 Recording Sync`，含英文但无 "Omi"。
+
+R-01（手机麦批次全部解码失败，opus 未在 worker isolate 初始化）已由 F 修复：`tools/flutter_backend/lib/src/sync_local_files.dart` 在 `defaultOpusFrameDecoderFactory()` 前按 isolate 调 `_ensureOpusInitialized()`；引入提交 `9fd6841a71`；回归测试 `test/sync_local_files_worker_test.dart` 用真 opus 帧走真 `Isolate.run`，先红后绿；B2 真机确认修复。
+
+### 10.7 未验证项
+
+- D6 总管问答：无 LLM 路由（两台 `{"llm":[]}`），Blocked，不填密钥。
+- 平板 uiautomator 不暴露文本（R-03）：平板断言以截图 + 后端 JSON 为准。
+- 真人近距离说话：仍为外放拾音；>4 min 单段连续上传、低电量/省电、挂坠 BLE 并发未测。
+- iOS / 桌面 / `backend-go/**` / `backend-go-checks.yml`：不在范围，保留不动。
+- 首次装包后一次同意页/声纹引导（B1 观察项）：再 `install -r` 不再出现，inode/firstInstallTime 未变，未确认是既有状态还是引导状态。
+
+### 10.8 待决（除 §9 外，Z 追加）
+
+a. 登记里来自上游的 review、ramp 期限从 2026-12-15 起陆续过期（最早 `custody_durable_audio_release`），之后触发该检查的推送会再次失败，需机主定 fork 怎么处理这些期限。
+b. `backend-go`：`backend-go/docs/port-map.yaml` 还列着 340 条已删后端路径；`.github/workflows/backend-go-checks.yml` 的 `paths` 还含 `backend/**/*.py`。
+c. `product/failure-classes.md` 等文档还提到已删的后端路径。
+d. 20 个 failure-class 因守卫文件被删而现无 artifact（保持 `status: open`），文档未定义「因守卫被删而退役」流程，待决定是否走 lifecycle PR。
+e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFoundError`（append-only 契约保护），需独立 lifecycle PR。
