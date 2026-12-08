@@ -158,23 +158,26 @@ mise 已把 3.47.9 排进删除队列（2026-12-08 15:20），但被跟踪的配
 
 | 通道 | A1 基线 | 修改后（A3/A4/H 合入、删除后端后） | 变化 |
 |---|---|---|---|
-| L1 默认（Dart） | exit 1；11954 例，11927 过 / **17 败** / 10 skip；8 个失败文件 | exit 1；11940 过 / **4 败** / 10 skip；仅 `objectbox_vector_index_test.dart`（ENV，本机缺 `libobjectbox.so`，登记为 known-red） | 17→4，全部 ENV known-red |
-| L2 小蜗通道 | exit 1；11680 过 / **264 败** / 10 skip；48 文件 | `bash app/tool/test_fork_lane.sh`（A4 运行器）exit 0；1151 文件（共 1188，排除 37）；11227 过 / 10 skip / **4 败**（全 objectbox known-red） | 264→4，全部 ENV known-red |
+| L1 默认（Dart） | exit 1；11954 例，11927 过 / **17 败** / 10 skip；8 个失败文件 | exit 1；11944 过 / **4 败** / 10 skip；仅 `objectbox_vector_index_test.dart`（ENV，本机缺 `libobjectbox.so`，登记为 known-red） | 17→4，全部 ENV known-red |
+| L2 小蜗通道 | exit 1；11680 过 / **264 败** / 10 skip；48 文件 | `bash app/tool/test_fork_lane.sh`（A4 运行器）exit 0；11227 过 / 10 skip / **4 败**（全 objectbox known-red） | 264→4，全部 ENV known-red |
 | L3 Android JVM | exit 0；198 过 | exit 0；198 过 | 持平 |
 | L4 端侧后端 | exit 0；203 过 | exit 0；**205 过**（A4 新增 2 条留存用例；F 的回归测试亦在内） | +2 |
 | L5 仓库工具 | exit 1；1583 过 / **394 败**（336 为 go_port 子用例）+ 16 收集错误 | exit 1；1584 过 / **336 败**（go_port，OUT-OF-SCOPE）+ 8 skip + 8 收集错误（spine）；A3 的 58 个真实失败清零；H 再删 `test_every_mapped_python_path_exists` 后 go_port 336 亦清零 | 58 真实失败 →0；go_port 由 336 →0（H 删测试） |
-| L6 静态 | `flutter analyze` 0 error / 92 info；l10n pass | 同 A1（0 error / 92 info；l10n 49 locales / 4907 keys pass） | 持平 |
+| L6 静态 | `flutter analyze` 0 error / 92 info；l10n pass | `flutter analyze --no-fatal-infos --no-fatal-warnings` 0 error / 15 warning / 77 info（92 issues，均非 fatal）；`python3 app/scripts/l10n.py check` 49 locales / 4907 keys pass | 持平 |
 
 L5 的 16→8 收集错误是 A3 删除后端残留测试的直接结果；剩余 8 个 `scripts/dev-harness/tests/spine` 是 `contracts/spine/files.json` 的 append-only 注册条目（`dev_harness` 包随后端删除而报 `ModuleNotFoundError`），与基线一致，未强删以免新增 `protected file missing`，列为待决（需独立 spine lifecycle PR）。
+
+**Z 阶段最终复跑（合入全部改动后）**：L1 exit 1（仅 objectbox known-red）、`bash app/tool/test_fork_lane.sh` exit 0（仅 objectbox known-red）、L3 `BUILD SUCCESSFUL`、L4 206 过、L5 1610 过 / 8 skip / 8 spine 收集错误、L6 analyze 0 error / 15 warning / 77 info + l10n 49/4907 pass。此处复跑还暴露并修复了一个 A3/H 遗漏的引用：`app/test/unit/local_currency_price_test.dart` 的一个子测试读 H 随后端删除的 `backend/config/checkout_currency_format.json`（H 只跑了 L5，没跑 app Dart 测试，故漏网）；按 DELETE-REMOVED 删掉该子测试，保留另外两个自足断言与 region 测试（`b4c2b591dd`）。
 
 ### 10.2 删除与修改计数
 
 - **删除（A3 `a574456f60`）**：598 个测试/夹具文件，621 文件改动、179652 行删除。按顶层目录：`backend` 574（`backend/tests/unit` 260、`backend/tests/integration` 22、`backend/testing/**` 多为 pipeline_lab 分组、`backend/scripts` 7 等）、`web` 11、`.github/scripts` 7、`omi` 3、`plugins` 2、`sdks` 1。
-- **删除（H `d6e2836e22`）**：上游同步带回的 Python 后端残留 540 个 tracked 文件（`backend-go/` 298 个文件零改动，见待决）。
+- **删除（H `d6e2836e22`）**：上游同步带回的 Python 后端残留 540 个 tracked 文件（含 `backend/config/checkout_currency_format.json` 与生成脚本，`backend-go/` 298 个文件零改动，见待决）。
 - **删除（H `d2b3a3e167` / A3 `a574456f60`）**：go-port 存在性测试 `test_every_mapped_python_path_exists`（断言 336 条已删 `backend/**` 路径存在）。
 - **修改（A3 `da60f3e280`）**：7 个 FIX-BRAND 文件（说话人标签、短信 URI、挂坠默认名、`Get Omi Device Clicked` wire name、两处 UTF-8 夹具头）。
 - **修改（A3 `2ed45f3a72`、`800e274619`）**：11 个 ENV 钩子类文件 + 1 个 pre-push 夹具，隔离全局 `core.hooksPath`；`test_setup_uv_pin` 改判 DELETE-REMOVED，重写为不依赖已删 `backend/Dockerfile` 的断言。
 - **修改（A3 `1196485da2` / A4 `5e10e1f360` 相关）**：`app/test/fork_lane_exclude.txt`（37 条 UPSTREAM-ONLY）与 `fork_lane_known_red.txt`（1 条 ENV）。
+- **修改（Z `b4c2b591dd`）**：删 `app/test/unit/local_currency_price_test.dart` 里读已删 `backend/config/checkout_currency_format.json` 的子测试（DELETE-REMOVED 遗漏），保留两个自足断言与 region 测试。
 - **引用清理（A3）**：20 个 failure-class JSON 去掉指向已删文件的 `canonical_prevention_artifact`/`scope_hint`；`.github/agent-docs/mobile-release-process.md` 去掉死指针；`check_agents_md_lean.py` 补 `backend-go/AGENTS.md` 预算（见 10.5 取舍 a）；changelog `{"kind":"none"}` 片段。这些类现无 guard，保持 `status: open`，交规划者决定是否另行 lifecycle PR。
 
 **Feature-flag 登记（G、H）结论**：`config/feature-flags.yaml` 的重复 key 与 fork 缺 `origin/main` 的登记检查已理顺，两种写法 `python3 scripts/check_feature_flag_registry.py` 与 `PRE_PUSH_BASE_BRANCH=xiaowo-main python3 scripts/check_feature_flag_registry.py` 均 exit 0。
