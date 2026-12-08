@@ -469,6 +469,32 @@ class RegistryFixture(unittest.TestCase):
         self.assertIn("WARNING: registry diff rules and owner backlog gate skipped", "\n".join(warnings))
         self.assertIn("merge-base with origin/main", "\n".join(warnings))
 
+    def test_base_ref_uses_origin_main_when_present(self) -> None:
+        (self.root / "config/feature-flags.yaml").unlink()
+        base = self.commit_fixture()
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", base], cwd=self.root, check=True)
+        self.write_flags([flag()])
+        _, warnings = check(self.root, check_render=False, as_of=date(2026, 10, 1))
+        self.assertIn("merge-base with origin/main", "\n".join(warnings))
+
+    def test_base_ref_falls_back_to_origin_head_without_origin_main(self) -> None:
+        (self.root / "config/feature-flags.yaml").unlink()
+        base = self.commit_fixture()
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/HEAD", base], cwd=self.root, check=True)
+        self.write_flags([flag()])
+        _, warnings = check(self.root, check_render=False, as_of=date(2026, 10, 1))
+        self.assertIn("merge-base with origin/HEAD", "\n".join(warnings))
+
+    def test_base_ref_prefers_pre_push_base_branch(self) -> None:
+        (self.root / "config/feature-flags.yaml").unlink()
+        base = self.commit_fixture()
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", base], cwd=self.root, check=True)
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/xiaowo-main", base], cwd=self.root, check=True)
+        self.write_flags([flag()])
+        with mock.patch.dict(os.environ, {"PRE_PUSH_BASE_BRANCH": "xiaowo-main"}, clear=False):
+            _, warnings = check(self.root, check_render=False, as_of=date(2026, 10, 1))
+        self.assertIn("merge-base with origin/xiaowo-main", "\n".join(warnings))
+
     def test_missing_registry_at_base_warns_and_skips_gate(self) -> None:
         (self.root / "config/feature-flags.yaml").unlink()
         base = self.commit_fixture()
@@ -1130,18 +1156,24 @@ class RegistryFixture(unittest.TestCase):
             self.assertEqual([], validate_registry(registry, root=self.root))
 
     def test_dec_btr_001_ops_kill_controls_remain_valid_after_november_29(self) -> None:
+        # DEC-BTR-001's two Parakeet allocation controls retired with the Python
+        # backend (rebrand plan, line 39), so this test now exercises the same
+        # contract against a fictitious allowlist entry: a fail-closed ops_kill
+        # row that IS allowlisted passes, and relabelling it config_switch (which
+        # stops feeding default_off_ops) surfaces it as a stale allowlist entry.
+        allowlist = {"EXAMPLE_KILL_PERCENT"}
         rows = [
-            flag(key, lifecycle="ops_kill", decision="keep", fail="closed")
-            for key in ("PARAKEET_STREAM_ALLOCATION_PERCENT", "PARAKEET_WINDOW_ALLOCATION_PERCENT")
+            flag("EXAMPLE_KILL_PERCENT", lifecycle="ops_kill", decision="keep", fail="closed")
         ]
-        for row in rows:
-            row.pop("review_by")
+        rows[0].pop("review_by")
         registry = {"flags": rows, "ignore": [], "retired": []}
-        with mock.patch("feature_flag_registry.ROOT", self.root):
+        with mock.patch("feature_flag_registry.OPS_KILL_DEFAULT_OFF_ALLOWLIST", allowlist), mock.patch(
+            "feature_flag_registry.ROOT", self.root
+        ):
             self.assertEqual([], validate_registry(registry, root=self.root, as_of=date(2026, 11, 30)))
             rows[0]["lifecycle"] = "config_switch"
             self.assertIn(
-                "remove stale ops_kill default-off allowlist entries: PARAKEET_STREAM_ALLOCATION_PERCENT",
+                "remove stale ops_kill default-off allowlist entries: EXAMPLE_KILL_PERCENT",
                 validate_registry(registry, root=self.root, as_of=date(2026, 11, 30)),
             )
 

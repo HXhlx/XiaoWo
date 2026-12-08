@@ -14,7 +14,7 @@ prints a scorecard with count ranges and timing variance. `PERF_SCORECARD_DIR`
 selects an **empty** artifact directory; otherwise each invocation creates one.
 `PERF_GATE_REPEATS=1` is useful while developing; acceptance needs three clean
 consecutive runs. No device, credentials, Firebase service, or production data
-is used. Pinned SDK: Flutter 3.44.5. Missing generated inputs are a setup error,
+is used. Pinned SDK: Flutter 3.47.9. Missing generated inputs are a setup error,
 never a green result. The measured command duration excludes one-time setup.
 
 `app/test/perf/production_shell_gate_test.dart` runs the same eight scenarios in
