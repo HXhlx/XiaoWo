@@ -19784,9 +19784,27 @@
     "@localAudioKeepCurrentSubtitle": {
         "description": "Subtitle under the read-only current-setting row on the 'Keep audio on phone' page, above the two choices."
     },
+    "localAudioKeepDaysConfirmTitle": "Keep only the last {days} days?",
+    "@localAudioKeepDaysConfirmTitle": {
+        "description": "Confirmation dialog title before switching 'Keep audio on phone' to a shorter day window, which removes older audio from the phone. {days} is a whole number 1-30.",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
     "localAudioKeepRecentConfirmTitle": "Keep only the last 7 days?",
     "@localAudioKeepRecentConfirmTitle": {
         "description": "Confirmation dialog title before switching 'Keep audio on phone' to 'Last 7 days', which removes older audio from the phone."
+    },
+    "localAudioKeepDaysConfirmMessage": "Audio older than {days} days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.",
+    "@localAudioKeepDaysConfirmMessage": {
+        "description": "Confirmation dialog message before switching to a shorter day window: older audio leaves the phone; conversations and cloud copies are kept. {days} is a whole number 1-30.",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
     },
     "localAudioKeepRecentConfirmMessage": "Audio older than 7 days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.",
     "@localAudioKeepRecentConfirmMessage": {

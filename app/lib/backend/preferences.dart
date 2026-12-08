@@ -1127,81 +1127,53 @@ class SharedPreferencesUtil {
 
   set permissionStoreRecordingsEnabled(bool value) => saveBool('permissionStoreRecordingsEnabled', value);
 
-  bool get unlimitedLocalStorageEnabled => getBool('unlimitedLocalStorageEnabled');
+  /// How many days original audio stays, on this phone and in the on-device
+  /// backend. The owner's 2026-12-08 decision: 7 days by default, the user
+  /// picks 1–30 days in Settings; 30 is the longest. Values outside 1–30 read
+  /// as the nearest bound, so a corrupted store can never keep audio forever.
+  static const localAudioRetentionDaysDefault = 7;
+  static const localAudioRetentionDaysMin = 1;
+  static const localAudioRetentionDaysMax = 30;
 
-  /// Auto-remove synced phone-local recording copies after [autoRemoveSyncedCopiesDays].
-  /// Default ON for new users (no stored value): cloud storage keeps the data, the
-  /// local file is only a safety copy. Existing installs are pinned OFF once by
-  /// [migrateAutoRemoveSyncedCopiesDefault] so upgrading users keep today's
-  /// keep-everything behaviour until they opt in.
-  bool get autoRemoveSyncedCopies => getBool('autoRemoveSyncedCopies', defaultValue: true);
+  int get localAudioRetentionDays =>
+      clampLocalAudioRetentionDays(getInt('localAudioRetentionDays', defaultValue: localAudioRetentionDaysDefault));
 
-  set autoRemoveSyncedCopies(bool value) => saveBool('autoRemoveSyncedCopies', value);
+  set localAudioRetentionDays(int value) => saveInt('localAudioRetentionDays', clampLocalAudioRetentionDays(value));
 
-  /// One-time split of the auto-remove default, decided on the FIRST launch
-  /// that runs this build. `onboardingCompleted == true` can only mean "an
-  /// existing install upgraded" on that first launch — on any later launch it
-  /// equally describes a fresh install that onboarded since, which must keep
-  /// the getter's ON default. So:
-  /// - already onboarded → existing user: pin OFF once (key first, marker
-  ///   second, so a crash mid-migration re-runs instead of half-applying);
-  /// - not yet onboarded → mark the install immediately so later launches
-  ///   never mistake it for an upgrade; the ON default governs it until the
-  ///   user toggles.
-  Future<void> migrateAutoRemoveSyncedCopiesDefault() async {
-    const markerKey = 'autoRemoveSyncedCopiesDefaultMigrated';
+  static int clampLocalAudioRetentionDays(int days) =>
+      days.clamp(localAudioRetentionDaysMin, localAudioRetentionDaysMax);
+
+  /// One-time move from the two settings this replaces (2026-12-08). "Always"
+  /// would exceed the 30-day ceiling, so an install that chose it moves to 30
+  /// days (the decision's stated upgrade rule); a "Last 7 days" install stays
+  /// on 7; an upgraded install keeps the day count its Auto-Remove setting
+  /// already gave it, clamped to 1–30, and "Until you delete it" becomes 30.
+  /// Runs once: the marker makes a later change the user's to keep.
+  Future<void> migrateLocalAudioRetentionDays() async {
+    const markerKey = 'localAudioRetentionDaysMigrated';
     final prefs = _preferences;
     if (prefs == null) return;
     if (prefs.getBool(markerKey) ?? false) return;
-    if (!(prefs.getBool('onboardingCompleted') ?? false)) {
-      await prefs.setBool(markerKey, true);
-      return;
-    }
-    final alreadySet = prefs.containsKey('autoRemoveSyncedCopies');
-    final pinned = await prefs.setBool(
-      'autoRemoveSyncedCopies',
-      alreadySet ? prefs.getBool('autoRemoveSyncedCopies') ?? true : false,
-    );
-    // Only commit the marker after the pin write succeeded, so a failed write
-    // retries on the next launch instead of leaving an existing install on the
-    // ON default with the migration reported complete.
-    if (pinned) {
-      await prefs.setBool(markerKey, true);
-    }
-  }
-
-  /// The on-phone audio policy (ruling David 2026-11-29). [localAudioRecent] keeps the last 7 days
-  /// of confirmed audio, up to 2 GB, so recent conversations play from the phone. Empty is the
-  /// legacy behaviour (Auto-Remove Synced Copies) that upgraded installs keep. "Always" is
-  /// [unlimitedLocalStorageEnabled], under either policy.
-  static const localAudioRecent = 'recent';
-  String get localAudioRetention => getString('localAudioRetention');
-  set localAudioRetention(String value) => saveString('localAudioRetention', value);
-
-  /// The 7-day / 2 GB policy governs this install's confirmed audio ("Always" is off).
-  bool get localAudioRecentPolicy => localAudioRetention == localAudioRecent && !unlimitedLocalStorageEnabled;
-
-  /// New installs only: decided on the first launch that runs this build, like
-  /// [migrateAutoRemoveSyncedCopiesDefault]. Not yet onboarded means a new install, which gets the
-  /// 7-day policy; an onboarded install is an upgrade and keeps its current behaviour.
-  Future<void> migrateLocalAudioRetentionDefault() async {
-    const markerKey = 'localAudioRetentionDefaultMigrated';
-    final prefs = _preferences;
-    if (prefs == null) return;
-    if (prefs.getBool(markerKey) ?? false) return;
-    if (!(prefs.getBool('onboardingCompleted') ?? false)) {
-      // Policy first, marker second, so a crash re-runs instead of half-applying.
-      if (!await prefs.setString('localAudioRetention', localAudioRecent)) return;
+    if (!prefs.containsKey('localAudioRetentionDays')) {
+      final int days;
+      if (!(prefs.getBool('onboardingCompleted') ?? false)) {
+        // Not yet onboarded means a fresh install: it starts on the 7-day default.
+        days = localAudioRetentionDaysDefault;
+      } else if (prefs.getBool('unlimitedLocalStorageEnabled') ?? false) {
+        days = localAudioRetentionDaysMax;
+      } else if (prefs.getString('localAudioRetention') == 'recent') {
+        days = localAudioRetentionDaysDefault;
+      } else if (prefs.getBool('autoRemoveSyncedCopies') ?? false) {
+        days = prefs.getInt('autoRemoveSyncedCopiesDays') ?? localAudioRetentionDaysDefault;
+      } else {
+        // An upgraded install with Auto-Remove off kept synced audio until the
+        // user deleted it; that behaviour sat outside 1–30, so it becomes 30.
+        days = localAudioRetentionDaysMax;
+      }
+      if (!await prefs.setInt('localAudioRetentionDays', clampLocalAudioRetentionDays(days))) return;
     }
     await prefs.setBool(markerKey, true);
   }
-
-  /// Retention window, in days, for synced phone-local copies.
-  int get autoRemoveSyncedCopiesDays => getInt('autoRemoveSyncedCopiesDays', defaultValue: 30);
-
-  set autoRemoveSyncedCopiesDays(int value) => saveInt('autoRemoveSyncedCopiesDays', value);
-
-  set unlimitedLocalStorageEnabled(bool value) => saveBool('unlimitedLocalStorageEnabled', value);
 
   // Whether connected device supports new multi-file storage sync (persisted so it works when disconnected)
   bool get deviceSupportsMultiFileSync => getBool('deviceSupportsMultiFileSync');

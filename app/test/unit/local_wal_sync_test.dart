@@ -275,7 +275,6 @@ void main() {
     });
 
     test('capture root and ordinal survive WAL serialization', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       sync.onFrameCaptured(
         WalFrame(payload: [1], syncKey: FrameSyncKey([1])),
         captureRoot: 'root-a',
@@ -302,7 +301,6 @@ void main() {
 
     test('socket and WAL receive the same allocated unit after reload', () async {
       const root = '12345678-1234-4234-8234-123456789abc';
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final first = sync.onFrameCaptured(
         WalFrame(payload: [1], syncKey: FrameSyncKey([1])),
         captureRoot: root,
@@ -929,7 +927,7 @@ void main() {
         );
 
     test('removes synced disk copies past the retention window and keeps the rest', () async {
-      SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+      SharedPreferencesUtil().localAudioRetentionDays = 30;
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
       final old = syncedCopy(syncedAt: now - 31 * Duration.secondsPerDay);
       final fresh = syncedCopy(syncedAt: now - 3600);
@@ -943,7 +941,7 @@ void main() {
     });
 
     test('never removes synced copies with an unknown sync time (syncedAt == 0)', () async {
-      SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+      SharedPreferencesUtil().localAudioRetentionDays = 30;
       final legacy = Wal(
         timerStart: DateTime.now().millisecondsSinceEpoch ~/ 1000 - 400 * Duration.secondsPerDay,
         codec: BleAudioCodec.opus,
@@ -960,20 +958,20 @@ void main() {
       expect(sync.testWals, hasLength(1));
     });
 
-    test('removes nothing when the preference is off', () async {
-      SharedPreferencesUtil().autoRemoveSyncedCopies = false;
+    test('no setting keeps confirmed audio forever: even 30 days ages an old copy out', () async {
+      SharedPreferencesUtil().localAudioRetentionDays = 30;
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
       final old = syncedCopy(syncedAt: now - 400 * Duration.secondsPerDay);
       sync.testWals = [old];
 
       final removed = await sync.enforceSyncedCopyRetentionForTesting();
 
-      expect(removed, 0);
-      expect(sync.testWals, hasLength(1));
+      expect(removed, 1, reason: '30 days is the longest window; an older copy cannot stay');
+      expect(sync.testWals, isEmpty);
     });
 
     test('only ever touches synced disk WALs', () async {
-      SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+      SharedPreferencesUtil().localAudioRetentionDays = 30;
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
       final oldSyncedMem = syncedCopy(syncedAt: now - 400 * Duration.secondsPerDay, storage: WalStorage.mem);
       final oldPending = syncedCopy(syncedAt: now - 400 * Duration.secondsPerDay, status: WalStatus.miss);
@@ -986,7 +984,7 @@ void main() {
     });
 
     test('never touches synced sdcard or pendant flash copies however old', () async {
-      SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+      SharedPreferencesUtil().localAudioRetentionDays = 30;
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
       final oldSd = syncedCopy(syncedAt: now - 400 * Duration.secondsPerDay, storage: WalStorage.sdcard);
       final oldFlash = syncedCopy(syncedAt: now - 400 * Duration.secondsPerDay, storage: WalStorage.flashPage);
@@ -999,8 +997,7 @@ void main() {
     });
 
     test('honors a non-default retention window', () async {
-      SharedPreferencesUtil().autoRemoveSyncedCopies = true;
-      SharedPreferencesUtil().autoRemoveSyncedCopiesDays = 7;
+      SharedPreferencesUtil().localAudioRetentionDays = 7;
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
       final eightDaysOld = syncedCopy(syncedAt: now - 8 * Duration.secondsPerDay);
       final fiveDaysOld = syncedCopy(syncedAt: now - 5 * Duration.secondsPerDay);
@@ -1012,20 +1009,16 @@ void main() {
       expect(sync.testWals, [fiveDaysOld]);
     });
 
-    test('streamed WALs born synced (all frames acked) carry syncedAt == 0', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
+    test('a stream whose frames are all acked stores no local row (owner decision 2026-12-08)', () async {
       final key = FrameSyncKey([0x77]);
       sync.onFrameCaptured(WalFrame(payload: [1], syncKey: key));
       sync.markFrameSynced(key);
       await sync.finalizeCurrentSession();
 
-      final wal = sync.testWals.single;
-      expect(wal.status, WalStatus.synced);
-      // Socket-send bookkeeping is transport, not server confirmation, so the
-      // retention clock must NOT start: only server-confirmed transitions
-      // (upload fast-path / reconciler) stamp syncedAt. The transcript
-      // acknowledgement flow owns this copy's lifecycle instead.
-      expect(wal.syncedAt, 0);
+      // "Always" used to keep a copy of a fully acked stream. With it gone, a
+      // fully confirmed stream has no phone copy to hold, so no row is written
+      // and no retention clock can start on one.
+      expect(sync.testWals, isEmpty);
     });
   });
 
@@ -1116,7 +1109,6 @@ void main() {
     });
 
     test('each finalized WAL owns an independent location snapshot', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final location = Geolocation(
         latitude: 40.7128,
         longitude: -74.006,
@@ -1141,7 +1133,6 @@ void main() {
     });
 
     test('a finalized safety WAL carries the active recording session id', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       sync.setActiveRecordingSessionId('  recording-live  ');
       sync.onFrameCaptured(WalFrame(payload: [1], syncKey: FrameSyncKey([1])));
 
@@ -2256,7 +2247,7 @@ void main() {
       const nameB = 'dup_b.bin';
       File('${directory.path}/$nameA').writeAsBytesSync([1]);
       File('${directory.path}/$nameB').writeAsBytesSync([2]);
-      SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+      SharedPreferencesUtil().localAudioRetentionDays = 30;
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
       final local = build();
       final expired = stamped(
@@ -2280,7 +2271,7 @@ void main() {
     test('a generation roll during path resolution cannot remove the WAL', () async {
       const name = 'fenced_audio.bin';
       File('${directory.path}/$name').writeAsBytesSync([1, 2, 3]);
-      SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+      SharedPreferencesUtil().localAudioRetentionDays = 30;
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
       late LocalWalSyncImpl local;
       var persisted = <Wal>[];
@@ -3179,7 +3170,6 @@ void main() {
 
     test('a periodic chunk splits at a root rotation without losing rooted runs', () async {
       const timerStart = 1700000000;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final local = LocalWalSyncImpl(
         _MockListener(),
         now: () => DateTime.fromMillisecondsSinceEpoch(timerStart * 1000),
@@ -3211,7 +3201,6 @@ void main() {
     });
 
     test('the session tail stores each contiguous run as its own WAL', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       feed(10, root: rootA);
       feed(10);
       feed(10, root: rootB);
@@ -3235,7 +3224,6 @@ void main() {
     });
 
     test('the pendant tail drain stores each contiguous run as its own WAL', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       sync.setDeviceInfo('dev', 'Omi');
       FrameSyncKey bleKey(int i) => FrameSyncKey([i & 0xFF, (i >> 8) & 0xFF, 0]);
       feed(10, root: rootA, keyOf: bleKey);
@@ -3254,7 +3242,6 @@ void main() {
     });
 
     test('an ordinal gap inside one root splits the run', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       WalFrame positioned(int position) => WalFrame(
             payload: [position & 0xFF],
             syncKey: FrameSyncKey.fromIndex(position),
@@ -3276,7 +3263,6 @@ void main() {
 
     test('a same-second chunk with a different root becomes a distinct WAL', () async {
       const timerStart = 1700000000;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final oldWal = Wal(
         timerStart: timerStart,
         codec: BleAudioCodec.opus,
@@ -3347,7 +3333,6 @@ void main() {
 
     test('a same-second entirely legacy chunk extends the in-memory WAL exactly as before', () async {
       const timerStart = 1700000000;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final oldWal = Wal(
         timerStart: timerStart,
         codec: BleAudioCodec.opus,
@@ -3413,7 +3398,6 @@ void main() {
 
     test('a rooted chunk with an unsupported codec keeps the original single-WAL path', () async {
       const timerStart = 1700000000;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final local = LocalWalSyncImpl(
         _MockListener(),
         periodic: scheduler.periodic,
@@ -3516,29 +3500,27 @@ void main() {
     }
 
     test('a contiguous extension never marks unconfirmed prior frames synced', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final prior = rootedMemWal(30);
-      final local = await extendOnce(prior, syncedCount: 1600);
+      // One unconfirmed tail frame keeps the chunk on disk (owner decision
+      // 2026-12-08 removed "Always"; a fully confirmed run is not duplicated).
+      final local = await extendOnce(prior, syncedCount: 1599);
 
       expect(local.testWals, hasLength(1));
-      expect((prior.captureRoot, prior.sourceFrameStart, prior.totalFrames), (rootA, 0, 160));
+      expect((prior.captureRoot, prior.sourceFrameStart), (rootA, 0));
       expect(prior.syncedFrameOffset, 30, reason: 'the unconfirmed prefix never advances');
       expect(prior.status, WalStatus.miss);
     });
 
-    test('a confirmed prior prefix plus a confirmed run marks the whole WAL synced', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
+    test('an all-confirmed run is not duplicated on the phone (owner decision 2026-12-08)', () async {
       final prior = rootedMemWal(60, status: WalStatus.synced);
       final local = await extendOnce(prior, syncedCount: 1600);
 
-      expect(local.testWals, hasLength(1));
-      expect((prior.captureRoot, prior.sourceFrameStart, prior.totalFrames), (rootA, 0, 160));
-      expect(prior.syncedFrameOffset, 160);
+      expect(local.testWals, hasLength(1), reason: 'nothing new is stored when every frame is confirmed');
+      expect(prior.totalFrames, 60);
       expect(prior.status, WalStatus.synced);
     });
 
     test('a confirmed prior prefix plus a partially confirmed run advances exactly', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final prior = rootedMemWal(60, status: WalStatus.synced);
       final local = await extendOnce(prior, syncedCount: 50);
 
@@ -3550,7 +3532,6 @@ void main() {
 
     test('a mismatching same-second sibling neither clears claims nor steals the extension', () async {
       const timerStart = 1700000000;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final walA = Wal(
         timerStart: timerStart,
         codec: BleAudioCodec.opus,
@@ -3620,7 +3601,6 @@ void main() {
 
     test('a subsecond rooted split keeps fractional names and fractional upload bounds', () async {
       const timerStart = 1735689600;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final bounds = <(List<String>, double?, double?)>[];
       final local = LocalWalSyncImpl(
         _MockListener(),
@@ -3729,7 +3709,6 @@ void main() {
 
     test('a claimable filename collision inserts the discriminator before the timestamp token', () async {
       const timerStart = 1735689600;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final uploaded = <(List<String>, String?)>[];
       final local = LocalWalSyncImpl(
         _MockListener(),
@@ -3862,7 +3841,6 @@ void main() {
 
     test('a precise session end keeps subsecond run starts in names and bounds', () async {
       const t = 1735689600;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final bounds = <(List<String>, double?, double?)>[];
       final local = boundsSync(bounds, () => DateTime.fromMillisecondsSinceEpoch(t * 1000 + 1200));
       addTearDown(local.stop);
@@ -3880,7 +3858,6 @@ void main() {
 
     test('a precise chunk end keeps subsecond run starts through the delayed boundary', () async {
       const t = 1735689600;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final bounds = <(List<String>, double?, double?)>[];
       final local = boundsSync(bounds, () => DateTime.fromMillisecondsSinceEpoch(t * 1000 + 16200));
 
@@ -3904,7 +3881,6 @@ void main() {
 
     test('a precise pendant drain keeps subsecond run starts in names and bounds', () async {
       const t = 1735689600;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       final bounds = <(List<String>, double?, double?)>[];
       final local = boundsSync(bounds, () => DateTime.fromMillisecondsSinceEpoch(t * 1000 + 1200));
       local.start();

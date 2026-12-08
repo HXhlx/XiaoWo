@@ -127,30 +127,30 @@ snapshot (`on_device_prepared_upload`) is rejected once with `continuation_disab
 dropped, the audio file stays, and no speech model or upload runs. Guard:
 `unit/on_device_runner_test.dart` prepared-snapshot test.
 
-## Synced retention policy (new installs)
+## Synced retention policy (one user setting)
 
-Confirmed audio stays on the phone after release so recent conversations play locally. Which
-retention applies (ruling David 2026-11-29):
+Confirmed audio stays on the phone after release so recent conversations play locally. One user
+setting decides how long (owner decision 2026-12-08):
 
-- **"Always"** (`unlimitedLocalStorageEnabled`): nothing confirmed is deleted automatically, under
-  either policy.
-- **New installs** (`localAudioRetention == recent`, set on the first launch of a not-yet-onboarded
-  install): `LocalAudioRetention` deletes confirmed audio (`synced`, `syncedAt > 0`) once its
-  recording ended more than 7 days ago and it was confirmed more than 24 hours ago. Then the oldest
-  go until retained audio fits 2 GB, and below 2 GB free the oldest go until 2.5 GB is free. A
-  PostHog payload `local_audio_retention` (`days` 1–30, `cap_mb` 256–10240) tunes it.
-- **Upgraded installs** keep the legacy Auto-Remove sweep (`autoRemoveSyncedCopiesDays` after
-  `syncedAt`), unchanged except below.
-- **Kill switch** `local_audio_retention_v2_off` (only `true`) puts new installs back on the 30-day
-  sweep after confirmation. The payload's `low_disk: false` turns off low-disk eviction. Values are
-  clamped, and anything malformed keeps the defaults.
+- **`localAudioRetentionDays`** (Settings → Keep audio on phone): 7 days by default, 1–30 selectable,
+  30 the longest. The same setting drives the on-device backend's kept capture
+  (`conversation_audio`). Values outside 1–30 read as the nearest bound, so a corrupted store can
+  never keep audio forever. 小蜗 has no PostHog, so no remote payload or kill switch changes the day
+  count.
+- `LocalAudioRetention` deletes confirmed audio (`synced`, `syncedAt > 0`) once its recording ended
+  more than `days` ago and it was confirmed more than 24 hours ago. Then the oldest go until
+  retained audio fits 2 GB, and below 2 GB free the oldest go until 2.5 GB is free.
+- The Auto-Remove sweep and its day count were folded into this setting: an upgraded install keeps
+  the day count it already had, clamped to 1–30. An install that had chosen "Always" (or kept audio
+  until deleted) has no window above 30 days, so it moves to 30 on upgrade
+  (`migrateLocalAudioRetentionDays`).
 - **Cost.** Retention runs after the ready gate, never before it. Sizes come from the index
   (`storageTotalBytes`, else the codec rate). A file is statted only when the cap or low disk is in
   play, and then only for rows the age rule keeps. Deletes run in one batch: one reference census,
   concurrent batches of 32 with a yield between them, one list rebuild and one index save. 20k rows
   take a few seconds of file I/O (`local_audio_retention_test`).
-- **Playback copies** age out after 7 days under every policy, "Always" and the kill switch
-  included. A copy whose file is missing is dropped at the next sweep.
+- **Playback copies** age out with the setting. A copy whose file is missing is dropped at the next
+  sweep.
 
 Under every policy, retention never deletes:
 - custody (waiting, uploading, failed, refused, `syncedAt == 0`);
@@ -164,8 +164,8 @@ Deletion still goes through `_deleteWal`. Guard: `test/unit/local_audio_retentio
 
 ## Pendant playback copies
 
-Ruling David 2026-11-29 amends rule 2. On installs with the 7-day policy, live pendant frames the
-socket delivered are no longer dropped at once. `pendant_playback_copy.dart` appends them to rolling
+Ruling David 2026-11-29 amends rule 2. Live pendant frames the socket delivered are no longer
+dropped at once; the owner's 2026-12-08 decision keeps this behaviour under the single setting. `pendant_playback_copy.dart` appends them to rolling
 5-minute files in the app cache (`omi_playback/`, outside Documents), indexed as `playbackCopy`
 rows (`synced`, `syncedAt == 0`, id `playback_<device>_<start>`).
 
@@ -183,8 +183,8 @@ INV-CAP-1: the writer runs after acceptance and delivery, off the capture queue.
 failure drops the copy, never a frame. It never takes an admission reservation and never sets
 `_pendantBlockedByStorage`. A new file needs the 512 MiB custody reserve plus 1.5 GiB free.
 
-No copies are made while frames are already kept: "Always", local STT and on-device routes, or
-phone-only sessions. Phone mic and Watch already keep live safety copies.
+No copies are made while frames are already kept: local STT and on-device routes, or phone-only
+sessions. Phone mic and Watch already keep live safety copies.
 
 Kill switch: PostHog `pendant_playback_copy_off` (only `true` stops new copies).
 Guard: `test/unit/pendant_playback_copy_test.dart`.

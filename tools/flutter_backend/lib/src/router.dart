@@ -488,7 +488,7 @@ class Api {
     } catch (_) {
       // Diarization is an enhancement: never block the pipeline.
     }
-    _conversations.sweepConversationAudio(ConversationStore.conversationAudioRetention);
+    _conversations.sweepConversationAudioNow();
   }
 
   /// `/v2/voice-message/transcribe-stream`: one-shot PTT stream; hand back the
@@ -651,6 +651,22 @@ class Api {
       final denoise = body['audio_denoise'];
       if (denoise is bool) _providers.setAudioDenoise(denoise);
       return _json(_providers.flags());
+    }
+
+    // ---- retained audio window ----
+    // One setting decides how long kept capture stays (owner decision 2026-12-08):
+    // 7 days by default, 1–30 accepted, anything else clamped to the nearest bound.
+    if (path == 'v1/users/audio-retention' && method == 'GET') {
+      return _json({'days': _conversations.audioRetentionDays});
+    }
+    if (path == 'v1/users/audio-retention' && (method == 'PUT' || method == 'POST')) {
+      final body = await _body(req);
+      final days = body['days'];
+      if (days is num) {
+        _conversations.setAudioRetentionDays(days.toInt());
+        _conversations.sweepConversationAudioNow();
+      }
+      return _json({'days': _conversations.audioRetentionDays});
     }
 
     // ---- health ----

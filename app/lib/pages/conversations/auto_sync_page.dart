@@ -4,7 +4,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
 import 'package:omi/pages/conversations/wal_server_delete_copy.dart';
-import 'package:omi/backend/preferences.dart';
 import 'package:omi/models/sync_state.dart';
 import 'package:omi/pages/conversations/local_storage_page.dart';
 import 'package:omi/pages/conversations/sync_cooldown_copy.dart';
@@ -384,13 +383,9 @@ class _AutoSyncPageState extends State<AutoSyncPage> {
 
   Widget _buildStorageSettings(UserProvider userProvider, SyncProvider syncProvider) {
     final isCloudOn = userProvider.privateCloudSyncEnabled;
-    final autoRemoveOn = SharedPreferencesUtil().autoRemoveSyncedCopies;
-    final autoRemoveDays = SharedPreferencesUtil().autoRemoveSyncedCopiesDays;
-    final recentPolicy = SharedPreferencesUtil().localAudioRetention == SharedPreferencesUtil.localAudioRecent;
 
-    // One group for every storage choice. Auto-remove used to be its own
-    // "Local Copies" section, and Manage Storage hid behind an app bar menu
-    // that only appeared when something could be cleared.
+    // One group for every storage choice; the phone day window lives on the
+    // "Keep audio on phone" page and now covers the synced copies too.
     return OmiSettingsGroup(
       header: context.l10n.storageSection,
       children: [
@@ -406,23 +401,6 @@ class _AutoSyncPageState extends State<AutoSyncPage> {
           value: isCloudOn ? context.l10n.on : context.l10n.off,
           onTap: () => routeToPage(context, const PrivateCloudSyncPage()),
         ),
-        // The 7-day policy replaces Auto-Remove; upgraded installs keep their legacy toggle.
-        if (!recentPolicy)
-          OmiSettingsRow.toggle(
-            leading: const Icon(Icons.auto_delete),
-            title: context.l10n.autoRemoveSyncedCopiesTitle,
-            subtitle: context.l10n.autoRemoveSyncedCopiesDays(autoRemoveDays),
-            value: autoRemoveOn,
-            onChanged: (value) async {
-              SharedPreferencesUtil().autoRemoveSyncedCopies = value;
-              if (value) {
-                // Apply immediately: expired copies should not wait for the
-                // next sync pass or app restart.
-                await context.read<SyncProvider>().applySyncedCopyRetention();
-              }
-              if (context.mounted) setState(() {});
-            },
-          ),
         if (syncProvider.storageAmounts.allCount > 0)
           OmiSettingsRow(
             leading: const FaIcon(FontAwesomeIcons.trashCan),
@@ -1068,20 +1046,6 @@ class _AutoSyncPageState extends State<AutoSyncPage> {
         onDeletePendingOnPhone: () => clear(sheetContext, StorageClearScope.notUploadedPhone),
         onDeletePendingOnOmi: () => clear(sheetContext, StorageClearScope.notUploadedOmi),
         onDeleteAll: () => clear(sheetContext, StorageClearScope.all),
-        footer: SharedPreferencesUtil().localAudioRetention == SharedPreferencesUtil.localAudioRecent
-            ? null
-            : _AutoRemoveRow(
-                initialValue: SharedPreferencesUtil().autoRemoveSyncedCopies,
-                onChanged: (value) async {
-                  SharedPreferencesUtil().autoRemoveSyncedCopies = value;
-                  if (value) {
-                    // Apply immediately: expired copies should not wait for the next
-                    // sync pass or app restart.
-                    await provider.applySyncedCopyRetention();
-                  }
-                  if (mounted) setState(() {});
-                },
-              ),
       ),
     );
   }
@@ -1102,44 +1066,6 @@ class _AutoSyncPageState extends State<AutoSyncPage> {
     if (confirmed) {
       syncProvider.cancelSync();
     }
-  }
-}
-
-/// The auto-remove preference, surfaced beside the clear actions it governs so
-/// the two ways of reclaiming synced-copy space read as one set. Persists
-/// through [SharedPreferencesUtil.autoRemoveSyncedCopies]; both this sheet and
-/// the Offline Sync settings page write the same key, and each rereads it on
-/// build so neither can drift from the stored value. The row holds the tapped
-/// value itself: the sheet around it is stateless and does not rebuild when
-/// only the switch flips, so without local state the knob would snap back
-/// while the stored preference had already changed.
-class _AutoRemoveRow extends StatefulWidget {
-  final bool initialValue;
-  final ValueChanged<bool> onChanged;
-
-  const _AutoRemoveRow({required this.initialValue, required this.onChanged});
-
-  @override
-  State<_AutoRemoveRow> createState() => _AutoRemoveRowState();
-}
-
-class _AutoRemoveRowState extends State<_AutoRemoveRow> {
-  late bool _value = widget.initialValue;
-
-  @override
-  Widget build(BuildContext context) {
-    final days = SharedPreferencesUtil().autoRemoveSyncedCopiesDays;
-    // Drawn inside the uploaded-audio group, which owns the background.
-    return OmiSettingsRow.toggle(
-      leading: const Icon(Icons.auto_delete_outlined),
-      title: context.l10n.autoRemoveSyncedCopiesTitle,
-      subtitle: context.l10n.autoRemoveSyncedCopiesDays(days),
-      value: _value,
-      onChanged: (value) {
-        setState(() => _value = value);
-        widget.onChanged(value);
-      },
-    );
   }
 }
 

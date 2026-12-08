@@ -216,9 +216,28 @@ class ConversationStore {
 
   // ---- conversation audio (diarization + retained capture) ----
 
-  /// How long a kept capture outlives its finalize. Mirrors the app's
-  /// 30-day local audio retention; deletion is by age, never by use.
-  static const conversationAudioRetention = Duration(days: 30);
+  /// How long kept capture outlives its finalize. The app's one retention setting
+  /// (owner decision 2026-12-08): 7 days by default, 1–30 allowed, 30 the longest.
+  /// A standalone backend that never receives the setting also uses 7.
+  static const defaultAudioRetentionDays = 7;
+  static const maxAudioRetentionDays = 30;
+  static const _audioRetentionDaysKey = 'audio_retention_days';
+
+  /// The setting the app pushed, clamped to 1–30 so a bad value can never keep
+  /// audio forever or delete it the moment it lands.
+  int get audioRetentionDays {
+    final stored = int.tryParse(_db.getSetting(_audioRetentionDaysKey) ?? '');
+    return (stored ?? defaultAudioRetentionDays).clamp(1, maxAudioRetentionDays);
+  }
+
+  void setAudioRetentionDays(int days) =>
+      _db.setSetting(_audioRetentionDaysKey, '${days.clamp(1, maxAudioRetentionDays)}');
+
+  Duration get conversationAudioRetention => Duration(days: audioRetentionDays);
+
+  /// Sweeps kept capture past the current retention setting. Returns the number
+  /// of rows removed.
+  int sweepConversationAudioNow() => sweepConversationAudio(conversationAudioRetention);
 
   /// Appends one PCM16 chunk of a live capture. Rows accumulate in arrival
   /// order; [conversationAudio] concatenates them by `id`.

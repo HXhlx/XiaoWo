@@ -4,11 +4,12 @@ import 'package:flutter_backend/src/db.dart';
 import 'package:flutter_backend/src/store.dart';
 import 'package:test/test.dart';
 
-/// Phase-one kept-audio retention: `conversation_audio` rows past the 30-day
-/// window are swept, fresher rows survive, and a surviving capture still
-/// offers the non-empty `audio_files` playback entry. The sweep mechanism is
-/// exercised generically in diarization_test.dart; this file pins the 30-day
-/// constant and the playback wire after a sweep.
+/// Phase-one kept-audio retention: one user setting decides the window (owner
+/// decision 2026-12-08). 7 days by default, 1–30 selectable, 30 the ceiling;
+/// `conversation_audio` rows past it are swept, fresher rows survive, and a
+/// surviving capture still offers the non-empty `audio_files` playback entry.
+/// The sweep mechanism is exercised generically in diarization_test.dart; this
+/// file pins the default, the per-setting window and the clamp.
 void main() {
   late LocalDb db;
   late ConversationStore store;
@@ -31,25 +32,51 @@ void main() {
     ]);
   }
 
-  test('sweep drops captures older than 30 days and keeps the rest', () {
+  test('with no setting at all the window is 7 days', () {
+    expect(store.audioRetentionDays, ConversationStore.defaultAudioRetentionDays);
+    expect(store.conversationAudioRetention, const Duration(days: 7));
+  });
+
+  test('the sweep follows the setting: 3 days drops a 4-day-old row and keeps a 2-day-old one', () {
+    store.setAudioRetentionDays(3);
     final now = DateTime.now();
-    appendAt('expired', now.subtract(const Duration(days: 31)));
-    appendAt('kept', now.subtract(const Duration(days: 29)));
+    appendAt('expired', now.subtract(const Duration(days: 4)));
+    appendAt('kept', now.subtract(const Duration(days: 2)));
 
-    final removed = store.sweepConversationAudio(ConversationStore.conversationAudioRetention);
+    final removed = store.sweepConversationAudioNow();
 
-    expect(removed, 1, reason: 'exactly the 31-day-old row is past the window');
+    expect(removed, 1, reason: 'exactly the 4-day-old row is past a 3-day window');
     expect(store.hasConversationAudio('expired'), isFalse);
     expect(store.hasConversationAudio('kept'), isTrue);
   });
 
-  test('a retained capture still yields a non-empty audio_files entry', () {
+  test('a value over 30 clamps to the 30-day ceiling', () {
+    store.setAudioRetentionDays(90);
+    expect(store.audioRetentionDays, 30);
+
     final now = DateTime.now();
-    appendAt('kept', now.subtract(const Duration(days: 29)));
+    appendAt('inside', now.subtract(const Duration(days: 29)));
+    appendAt('past', now.subtract(const Duration(days: 31)));
+    final removed = store.sweepConversationAudioNow();
 
-    store.sweepConversationAudio(ConversationStore.conversationAudioRetention);
+    expect(removed, 1, reason: '29 days stays under the clamped 30-day window, 31 does not');
+    expect(store.hasConversationAudio('inside'), isTrue);
+    expect(store.hasConversationAudio('past'), isFalse);
+  });
 
-    final wire = store.conversationAudioWire('kept', now.subtract(const Duration(days: 29)));
+  test('a value under 1 clamps to 1 day', () {
+    store.setAudioRetentionDays(0);
+    expect(store.audioRetentionDays, 1);
+  });
+
+  test('a retained capture still yields a non-empty audio_files entry', () {
+    store.setAudioRetentionDays(7);
+    final now = DateTime.now();
+    appendAt('kept', now.subtract(const Duration(days: 2)));
+
+    store.sweepConversationAudioNow();
+
+    final wire = store.conversationAudioWire('kept', now.subtract(const Duration(days: 2)));
     expect(wire, isNotNull);
     final file = wire!.audioFile;
     expect(file, isNotEmpty, reason: 'audio_files must turn the player on');

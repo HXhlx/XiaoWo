@@ -133,14 +133,6 @@ void main() {
             onDeletePendingOnPhone: () {},
             onDeletePendingOnOmi: () {},
             onDeleteAll: () {},
-            // As on the Auto Sync page.
-            footer: OmiSettingsRow.toggle(
-              leading: const Icon(Icons.auto_delete_outlined),
-              title: AppLocalizations.of(context).autoRemoveSyncedCopiesTitle,
-              subtitle: AppLocalizations.of(context).autoRemoveSyncedCopiesDays(7),
-              value: true,
-              onChanged: (_) {},
-            ),
           ),
         ),
         title: 'Manage Storage',

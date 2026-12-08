@@ -1,10 +1,9 @@
-import 'dart:convert';
-
 import 'package:omi/backend/schema/bt_device/bt_device.dart' show BleAudioCodec;
 import 'package:omi/services/wals/wal.dart';
 
-/// The 7-day / 2 GB on-phone audio policy for new installs (ruling David 2026-11-29). Pure: it
-/// decides which retained recordings may go and in what order; `LocalWalSyncImpl` deletes them.
+/// The days / 2 GB on-phone audio policy (owner decision 2026-12-08). Pure: it decides which
+/// retained recordings may go and in what order; `LocalWalSyncImpl` deletes them. The user picks
+/// 1–30 days in Settings (default 7); the 2 GB cap and the low-disk path are fixed.
 ///
 /// Only two kinds of file are ever deletable here: pendant playback copies (never custody; they go
 /// first) and confirmed, retained audio (`synced` with `syncedAt > 0`), never the only copy of a
@@ -29,46 +28,17 @@ class LocalAudioRetention {
   /// backlog that just uploaded is not deleted on the same day.
   static const confirmationGraceSeconds = 86400;
 
-  /// PostHog payload that tunes the policy remotely: `{"days": 7, "cap_mb": 2048, "low_disk": true}`.
-  static const remoteFlag = 'local_audio_retention';
-
-  /// Kill switch: only an explicit `true` restores the legacy 30-day sweep for new installs.
-  static const killSwitchFlag = 'local_audio_retention_v2_off';
-
   final int days;
   final int capBytes;
 
-  /// Whether low disk frees retained audio before its time (the payload can turn this off).
+  /// Whether low disk frees retained audio before its time.
   final bool lowDiskEnabled;
 
+  /// The user's setting decides the day count; anything outside 1–30 reads as the nearest bound.
+  /// 小蜗 has no PostHog, so no remote payload or kill switch can change it.
+  static LocalAudioRetention forDays(int days) => LocalAudioRetention(days: days.clamp(1, 30));
+
   /// Reads a remote payload defensively: days 1–30 and cap 256 MB–10 GB (whole numbers, ints or
-  /// integral doubles), `low_disk` a boolean. Any other value, type or shape keeps that default.
-  static LocalAudioRetention fromPayload(Object? payload) {
-    Object? data = payload;
-    if (data is String) {
-      try {
-        data = jsonDecode(data);
-      } catch (_) {
-        return const LocalAudioRetention();
-      }
-    }
-    if (data is! Map) return const LocalAudioRetention();
-    int? whole(Object? value) {
-      if (value is int) return value;
-      if (value is double && value.isFinite && value == value.truncateToDouble()) return value.toInt();
-      return null;
-    }
-
-    final days = whole(data['days']);
-    final capMb = whole(data['cap_mb']);
-    final lowDisk = data['low_disk'];
-    return LocalAudioRetention(
-      days: days != null && days >= 1 && days <= 30 ? days : defaultDays,
-      capBytes: capMb != null && capMb >= 256 && capMb <= 10240 ? capMb * 1024 * 1024 : defaultCapBytes,
-      lowDiskEnabled: lowDisk is bool ? lowDisk : true,
-    );
-  }
-
   /// A file's size from the index alone, without touching the disk: the recorded byte count when
   /// the producer stored one, else the codec's rate. Opus WALs run about 4.4 KB/s with framing
   /// (32 kbps VBR, DESIGN §2.1); PCM16 is exact.
