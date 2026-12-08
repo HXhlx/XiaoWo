@@ -261,6 +261,23 @@ void main() {
       expect(ids, containsAll(['local-stt', 'local-sensevoice', 'local-tts', 'local-llm']));
     });
 
+    test('standalone backend keeps the local-tts speaches label', () async {
+      final r = await call('GET', '/v1/provider/catalog');
+      final channel = (r['body']['channels'] as List).firstWhere((c) => c['id'] == 'local-tts') as Map;
+      expect(channel['label'], '本地 TTS (speaches)');
+    });
+
+    test('embedded phone labels local-tts as the system voice', () async {
+      // The embedded build injects the phone's system-engine surface for
+      // local-tts; the card then shows 系统语音 (owner decision 2026-12-08).
+      final phone = Api(db, providers: ProviderRouter(db, localTts: {'local-tts': _FakeTts()})).handler;
+      final req = Request('GET', Uri.parse('http://localhost/v1/provider/catalog'));
+      final res = await phone(req);
+      final body = jsonDecode(await res.readAsString()) as Map<String, dynamic>;
+      final channel = (body['channels'] as List).firstWhere((c) => c['id'] == 'local-tts') as Map;
+      expect(channel['label'], '系统语音');
+    });
+
     test('settings PUT round-trips and GET reflects it', () async {
       final put = await call(
         'PUT',
