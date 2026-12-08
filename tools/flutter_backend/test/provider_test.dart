@@ -67,9 +67,14 @@ void main() {
   });
 
   group('settings round-trip', () {
-    test('defaults: local primaries, domestic free-tier fallbacks', () {
+    test('defaults: SenseVoice ASR primary, whisper fallback, domestic free-tier LLM', () {
       final s = ProviderSettings.defaults();
-      expect(s.routing.asr.primary, 'local-stt');
+      // Owner decision 2026-12-08: a fresh phone transcribes with SenseVoice
+      // first; whisper stays as the on-device fallback when its model is the
+      // only one downloaded.
+      expect(s.routing.asr.primary, 'local-sensevoice');
+      expect(s.routing.asr.chain.take(2), ['local-sensevoice', 'local-whisper']);
+      expect(s.routing.asr.chain, contains('local-stt'));
       expect(s.routing.tts.primary, 'local-tts');
       // On-device LLM is opt-in; cloud cards are the default chat path.
       expect(s.routing.llm.primary, isEmpty);
@@ -79,7 +84,7 @@ void main() {
       // chains: a key-less card is skipped, the first key the user fills
       // becomes the working route.
       expect(s.routing.llm.fallbacks, ['modelscope', 'siliconflow', 'unisound', 'xfyun']);
-      expect(s.routing.asr.fallbacks, ['siliconflow', 'unisound']);
+      expect(s.routing.asr.chain, containsAll(['siliconflow', 'unisound']));
       expect(s.routing.embed!.primary, 'local-embed');
       expect(s.routing.embed!.fallbacks, ['siliconflow']);
     });
@@ -118,6 +123,30 @@ void main() {
     test('unknown version falls back to defaults', () {
       final back = ProviderSettings.decode('{"version": 99, "accounts": []}');
       expect(back.routing.llm.primary, isEmpty);
+    });
+
+    test('an untouched legacy ASR chain migrates to the SenseVoice default', () {
+      // A stored routing equal to the old default (local-stt + the two cloud
+      // fallbacks) means the reader never changed ASR: move it to SenseVoice.
+      const legacy = '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-stt","fallbacks":["siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final migrated = ProviderSettings.decode(legacy);
+      expect(migrated.routing.asr.primary, 'local-sensevoice');
+    });
+
+    test('an explicit ASR choice is preserved on upgrade', () {
+      // Any chain that is not the legacy default is a reader's own pick.
+      const explicit = '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"siliconflow","fallbacks":["unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final kept = ProviderSettings.decode(explicit);
+      expect(kept.routing.asr.primary, 'siliconflow');
+      expect(kept.routing.asr.fallbacks, ['unisound']);
     });
   });
 
@@ -175,6 +204,29 @@ void main() {
       // Newest by version, per the "default selects the latest" rule.
       expect(newest, 'XingChenAGI/XingChenASR-V3.2-Ultra');
       expect(acct.effectiveModel(ProviderCapability.asr), newest);
+    });
+
+    test('fresh install ranks SenseVoice ahead of whisper in the ASR chain', () {
+      // Owner decision 2026-12-08: the embedded phone build transcribes with
+      // SenseVoice by default; whisper stays reachable as a fallback so a phone
+      // that downloaded only whisper keeps working. resolve() filters by
+      // activation (models missing on a fresh install), so assert the order of
+      // the configured chain itself.
+      final chain = router.settings.routing.asr.chain;
+      expect(chain, containsAllInOrder(['local-sensevoice', 'local-whisper']));
+      expect(chain.indexOf('local-sensevoice'), lessThan(chain.indexOf('local-stt')));
+      expect(chain.indexOf('local-sensevoice'), lessThan(chain.indexOf('siliconflow')));
+    });
+
+    test('SenseVoice model missing but whisper downloaded: the chain uses whisper', () {
+      // The fallback that keeps an already-working phone transcribing: with no
+      // SenseVoice model row, local-sensevoice is inactive and the chain lands
+      // on the whisper card whose model is on disk.
+      router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 77691713);
+      final ids = router.resolve(ProviderCapability.asr).map((c) => c.id).toList();
+      expect(ids, isNot(contains('local-sensevoice')));
+      expect(ids, contains('local-whisper'));
+      expect(ids.first, 'local-whisper');
     });
   });
 
