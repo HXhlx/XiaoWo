@@ -17,22 +17,19 @@ void main() {
   final seen = <_Seen>[];
 
   ProviderSettings settingsFor(String asr) => ProviderSettings.decode(
-        jsonEncode({
-          'version': 1,
-          'accounts': [
-            {
-              'id': 'siliconflow',
-              'baseUrl': 'http://127.0.0.1:${server.port}/v1',
-            },
-          ],
-          'routing': {
-            'asr': {'primary': asr, 'fallbacks': <String>[]},
-            'tts': {'primary': 'local-tts', 'fallbacks': <String>[]},
-            'realtime': {'primary': '', 'fallbacks': <String>[]},
-            'llm': {'primary': '', 'fallbacks': <String>[]},
-          },
-        }),
-      );
+    jsonEncode({
+      'version': 1,
+      'accounts': [
+        {'id': 'siliconflow', 'baseUrl': 'http://127.0.0.1:${server.port}/v1'},
+      ],
+      'routing': {
+        'asr': {'primary': asr, 'fallbacks': <String>[]},
+        'tts': {'primary': 'local-tts', 'fallbacks': <String>[]},
+        'realtime': {'primary': '', 'fallbacks': <String>[]},
+        'llm': {'primary': '', 'fallbacks': <String>[]},
+      },
+    }),
+  );
 
   setUp(() async {
     db = LocalDb.inMemory();
@@ -41,12 +38,14 @@ void main() {
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     server.listen((req) async {
       final body = await req.fold<List<int>>(<int>[], (a, b) => a..addAll(b));
-      seen.add(_Seen(
-        method: req.method,
-        path: req.uri.path,
-        authorization: req.headers.value('authorization'),
-        body: String.fromCharCodes(body),
-      ));
+      seen.add(
+        _Seen(
+          method: req.method,
+          path: req.uri.path,
+          authorization: req.headers.value('authorization'),
+          body: String.fromCharCodes(body),
+        ),
+      );
       req.response
         ..statusCode = 200
         ..headers.contentType = ContentType.json
