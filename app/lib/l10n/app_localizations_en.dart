@@ -16049,7 +16049,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Your current setting. Choose one below to change it.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Keep only the last $days days?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Keep only the last 7 days?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Audio older than $days days will be removed from this phone. Your conversations stay, and any audio 小蜗 keeps in the cloud stays there.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

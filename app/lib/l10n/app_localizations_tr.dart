@@ -16079,7 +16079,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Mevcut ayarınız. Değiştirmek için aşağıdan birini seçin.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Yalnızca son $days gün saklansın mı?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Yalnızca son 7 gün saklansın mı?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return '$days günden eski sesler bu telefondan kaldırılacak. Konuşmalarınız ve 小蜗\'nin bulutta tuttuğu sesler kalacak.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

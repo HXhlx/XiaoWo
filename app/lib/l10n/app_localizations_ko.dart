@@ -15831,7 +15831,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => '현재 설정입니다. 변경하려면 아래에서 하나를 선택하세요.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return '최근 $days일만 보관할까요?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => '최근 7일만 보관할까요?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return '$days일이 지난 오디오는 이 휴대폰에서 삭제됩니다. 대화는 그대로 남고, Omi가 클라우드에 보관하는 오디오도 계속 유지됩니다.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

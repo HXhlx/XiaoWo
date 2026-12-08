@@ -16124,7 +16124,17 @@ class AppLocalizationsBg extends AppLocalizations {
       'Текущата ви настройка. Изберете една от опциите по-долу, за да я промените.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Да запазим само последните $days дни?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Да запазим само последните 7 дни?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Аудиото, по-старо от $days дни, ще бъде премахнато от този телефон. Разговорите ви ще останат, както и аудиото, което 小蜗 съхранява в облака.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

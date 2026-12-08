@@ -16097,7 +16097,17 @@ class AppLocalizationsLt extends AppLocalizations {
       'Dabartinis nustatymas. Pasirinkite vieną iš parinkčių, kad jį pakeistumėte.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Palikti tik paskutinių $days dienų įrašus?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Palikti tik paskutinių 7 dienų įrašus?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Senesni nei $days dienų garso įrašai bus pašalinti iš šio telefono. Pokalbiai liks, o 小蜗 debesyje saugomi garso įrašai taip pat liks ten.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

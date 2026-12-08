@@ -16078,7 +16078,17 @@ class AppLocalizationsSr extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Ваша тренутна поставка. Изаберите опцију испод да бисте је променили.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Задржати само последњих $days дана?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Задржати само последњих 7 дана?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Звук старији од $days дана биће уклоњен са овог телефона. Разговори остају, као и звук који Оми чува у облаку.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

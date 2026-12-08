@@ -16075,7 +16075,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Nykyinen asetuksesi. Muuta sitä valitsemalla jokin vaihtoehto alta.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Säilytetäänkö vain viimeiset $days päivää?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Säilytetäänkö vain viimeiset 7 päivää?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Yli $days päivää vanha ääni poistetaan tästä puhelimesta. Keskustelusi säilyvät, samoin kaikki ääni, jonka 小蜗 säilyttää pilvessä.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

@@ -16113,7 +16113,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Je huidige instelling. Kies hieronder een optie om deze te wijzigen.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Alleen de afgelopen $days dagen bewaren?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Alleen de afgelopen 7 dagen bewaren?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Audio ouder dan $days dagen wordt van deze telefoon verwijderd. Je gesprekken blijven bewaard en audio die 小蜗 in de cloud bewaart, blijft daar staan.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

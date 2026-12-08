@@ -16107,7 +16107,17 @@ class AppLocalizationsHr extends AppLocalizations {
       'Vaša trenutačna postavka. Odaberite jednu od opcija u nastavku da biste je promijenili.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Zadržati samo posljednjih $days dana?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Zadržati samo posljednjih 7 dana?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Audio stariji od $days dana bit će uklonjen s ovog telefona. Vaši razgovori ostaju, kao i audio koji 小蜗 čuva u oblaku.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

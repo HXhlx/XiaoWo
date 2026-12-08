@@ -16060,7 +16060,17 @@ class AppLocalizationsEt extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Sinu praegune seade. Selle muutmiseks vali allpool üks valik.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Kas säilitada ainult viimased $days päeva?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Kas säilitada ainult viimased 7 päeva?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Üle $days päeva vanad helifailid eemaldatakse sellest telefonist. Vestlused jäävad alles, nagu ka heli, mida 小蜗 pilves säilitab.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

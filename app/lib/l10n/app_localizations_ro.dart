@@ -16139,7 +16139,17 @@ class AppLocalizationsRo extends AppLocalizations {
       'Setarea ta actuală. Alege una dintre opțiunile de mai jos pentru a o schimba.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Păstrezi doar ultimele $days zile?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Păstrezi doar ultimele 7 zile?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Audio-ul mai vechi de $days zile va fi eliminat de pe acest telefon. Conversațiile tale rămân, iar audio-ul păstrat de 小蜗 în cloud rămâne acolo.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

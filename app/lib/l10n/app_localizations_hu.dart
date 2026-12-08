@@ -16123,7 +16123,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Ez a jelenlegi beállításod. Módosításhoz válassz egy lehetőséget alább.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Csak az elmúlt $days napot tartsuk meg?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Csak az elmúlt 7 napot tartsuk meg?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'A $days napnál régebbi hangfelvételek törlődnek erről a telefonról. A beszélgetéseid megmaradnak, és az 小蜗 felhőben tárolt hangjai is ott maradnak.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

@@ -16067,7 +16067,17 @@ class AppLocalizationsCs extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Vaše aktuální nastavení. Změníte ho výběrem možnosti níže.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Uchovávat jen posledních $days dní?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Uchovávat jen posledních 7 dní?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Zvuk starší než $days dní bude z tohoto telefonu odstraněn. Vaše konverzace zůstanou a zůstanou i kopie zvuku, které 小蜗 uchovává v cloudu.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

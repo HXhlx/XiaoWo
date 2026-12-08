@@ -16070,7 +16070,17 @@ class AppLocalizationsNo extends AppLocalizations {
   String get localAudioKeepCurrentSubtitle => 'Din nåværende innstilling. Velg et alternativ nedenfor for å endre den.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Beholde bare de siste $days dagene?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Beholde bare de siste 7 dagene?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Lyd som er eldre enn $days dager, fjernes fra denne telefonen. Samtalene dine blir værende, og lyd 小蜗 oppbevarer i skyen, blir også der.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>

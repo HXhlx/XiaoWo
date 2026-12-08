@@ -16082,7 +16082,17 @@ class AppLocalizationsId extends AppLocalizations {
       'Setelan Anda saat ini. Pilih salah satu opsi di bawah untuk mengubahnya.';
 
   @override
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Simpan hanya $days hari terakhir?';
+  }
+
+  @override
   String get localAudioKeepRecentConfirmTitle => 'Simpan hanya 7 hari terakhir?';
+
+  @override
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Audio yang berusia lebih dari $days hari akan dihapus dari ponsel ini. Percakapan Anda tetap ada, begitu juga audio yang disimpan 小蜗 di cloud.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmMessage =>
