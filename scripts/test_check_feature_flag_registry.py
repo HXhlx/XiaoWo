@@ -1157,7 +1157,7 @@ class RegistryFixture(unittest.TestCase):
 
     def test_dec_btr_001_ops_kill_controls_remain_valid_after_november_29(self) -> None:
         # DEC-BTR-001's two Parakeet allocation controls retired with the Python
-        # backend (REBRAND-TODO.md line 39), so this test now exercises the same
+        # backend (rebrand plan, line 39), so this test now exercises the same
         # contract against a fictitious allowlist entry: a fail-closed ops_kill
         # row that IS allowlisted passes, and relabelling it config_switch (which
         # stops feeding default_off_ops) surfaces it as a stale allowlist entry.
