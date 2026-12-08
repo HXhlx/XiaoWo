@@ -289,11 +289,29 @@ LlmClient _llmClientFor(ResolvedChannel c) {
 String _stripChat(String raw) => raw.replaceAll(RegExp(r'/chat/completions/*$'), '');
 
 SttClient _sttClientFor(ResolvedChannel c) {
+  final style = _sttEndpointStyleFor(c.id);
   final upstream = c.endpoint?.trim().isNotEmpty == true ? _stripTranscribe(c.endpoint!) : c.base;
   if (upstream.trim().isEmpty) {
     throw ProviderUnsupported('${c.id}: no STT base/endpoint');
   }
-  return SttClient(upstream: upstream.trim().replaceAll(RegExp(r'/+$'), ''));
+  return SttClient(
+    upstream: upstream.trim().replaceAll(RegExp(r'/+$'), ''),
+    style: style,
+    apiKey: c.key,
+    model: c.model,
+  );
+}
+
+/// Which wire shape a cloud card's ASR speaks (R-07).
+///
+/// siliconflow and any custom card that enabled ASR speak the OpenAI
+/// transcription API (`POST <base>/audio/transcriptions`); every other local
+/// worker card (`local-stt`/`local-whisper`/`local-sensevoice`) speaks
+/// `POST <base>/v1/transcribe`. minimax, qwen, unisound and doubao declare
+/// ASR but their own protocols are not wired here — the chain skips them.
+SttEndpointStyle _sttEndpointStyleFor(String id) {
+  if (id == 'siliconflow' || id == 'custom') return SttEndpointStyle.openAi;
+  return SttEndpointStyle.local;
 }
 
 String _stripTranscribe(String raw) => raw.replaceAll(RegExp(r'/(v2/voice-message/|v1/stt/)?transcribe/*$'), '');
