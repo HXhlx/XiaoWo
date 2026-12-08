@@ -232,8 +232,9 @@ b. `test_check_release_process_guards.py` 删掉了依赖上游提交 `4e391ee7`
 
 ### 10.6 缺陷清单（现象、证据、怀疑位置）
 
-- **R-04 端侧 whisper 转写质量与语种判定不可用 · 中**：`ggml-tiny.bin` + `Auto-detect` 下中文被识别成日/泰/韩或乱码（如 `おちにじゅうきのガミを置いてるな…`、`收集 麥克和路音 色石…`）。证据 `phone-conversations.json`、`tablet-conversations.json`。怀疑 `app/lib/local_backend/on_device_surfaces.dart` 的 `OnDeviceWhisperSttSurface`（multi 自动语种）与 `on_device_models.dart`（仅 tiny）。
-- **R-05 静音/噪声仍造幻觉对话 · 中**：手机 2 分钟静音窗口新增 `sync-216df3a151ec18f0`（`*shrieking* *shrieking*`）。怀疑 `tools/flutter_backend/lib/src/router.dart` 的静音门槛 `isSilentEnergy` 只按能量、未过滤 whisper 幻觉标记。
+- **R-04 端侧 whisper 转写质量与语种判定不可用 · 中**：`ggml-tiny.bin` + `Auto-detect` 下中文被识别成日/泰/韩或乱码（如 `おちにじゅうきのガミを置いてるな…`、`收集 麥克和路音 色石…`）。证据 `phone-conversations.json`、`tablet-conversations.json`。怀疑 `app/lib/local_backend/on_device_surfaces.dart` 的 `OnDeviceWhisperSttSurface`（multi 自动语种）与 `on_device_models.dart`（仅 tiny）。**手机默认改用 SenseVoice 后缓解**（`9acfaebff2`）：新装走 SenseVoice，whisper 仅在 SenseVoice 模型缺失时兜底；过滤规则未改。
+- **R-05 静音/噪声仍造幻觉对话 · 中**：手机 2 分钟静音窗口新增 `sync-216df3a151ec18f0`（`*shrieking* *shrieking*`）。怀疑 `tools/flutter_backend/lib/src/router.dart` 的静音门槛 `isSilentEnergy` 只按能量、未过滤 whisper 幻觉标记。**手机默认改用 SenseVoice 后缓解**（`9acfaebff2`）：S 阶段实测 SenseVoice 对底噪多数回 `。` 被 `isHallucinationShaped` 过滤；过滤规则与门槛未改（机主未选「加 VAD 和规则修幻听」）。
+- **R-07 硅基流动语音识别 404 · 中（已修 `03f099ca37`）**：siliconflow 卡片的 ASR 走 `<base>/v1/transcribe`，base 已含 `/v1` → `/v1/v1/transcribe` 404。改为 OpenAI 风格 `<base>/audio/transcriptions`（multipart `file`+`model`、Bearer），`local-stt` 行为不变。红证据 `runs/K/red.txt`，实测 `runs/K/smoke.txt`。
 - **R-06 手机麦批次对话无法「再听一遍」（平板实测）· 中**：平板详情「音频不可用」，logcat `Audio playback failed …: unavailable`；两台 `GET /v1/conversations/<id>` 均 `audio_files=[]`/`conversation_audio=[]`。对应 PLAN §9.2：`POST /v2/sync-local-files` 不写 `conversation_audio`。怀疑 `tools/flutter_backend/lib/src/sync_local_files.dart` 落库段。
 - **R-03 平板 Flutter 语义不向 uiautomator 暴露文本（可测性）· 低**：平板 `uiautomator dump` 所有节点 `text=""`（同 APK 在手机正常）。平板断言改用截图 + 后端 JSON。非产品功能缺陷。
 - **R-02 adb 守护脚本误拒 `input swipe` · 低（测试工具）**：`kit/bin/adb` 的 `shell-danger` 正则 `wipe` 无词边界，`input swipe` 被拒（退出码 97）。本轮改用 `input motionevent`。建议改 `(^|[^[:alnum:]_])wipe`。
@@ -264,3 +265,13 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 - **mobile-session-replay 不保留**：删除 `session_replay.dart`、`session_replay_gate.dart`、`session_replay_test.dart` 与对应 changelog；`main.dart`、`production_shell.dart` 去掉 `SessionReplayScope`；`posthog_adapter.dart` 改为固定 `config.sessionReplay = false`；`mobile-session-replay` 移入 `retired:`（2026-12-08，原因「机主 2026-12-08 决定不保留：小蜗不做录屏回放，代码已删除」）；登记文档用渲染脚本重生成，`check_feature_flag_registry.py`（含 prepush 模式）exit 0。
 - **backend-go 去掉**：整目录 298 个 tracked 文件 + `backend-go-checks.yml`、`go_port_tasks.py`、`test_go_port_tasks.py` 删除；`ci-budget.yaml` 清掉三条 job 与 workflow、`check_agents_md_lean.py` 去掉 `backend-go/AGENTS.md` 预算条目。
 - **原声保留**：一个设置 `localAudioRetentionDays` 决定手机原声与端侧后端原声的清理天数，默认 7、设置页给 1、3、7、14、30，最长 30。端侧后端经 `LocalBackendServer.start(audioRetentionDays:)` 与 `POST /v1/users/audio-retention` 拿到同一设置，独立运行时默认 7，越界 clamp 到边界。去掉「始终保留」与「自动删除已同步副本 N 天」，「始终保留」升级后按 30 天；2 GB 上限与「没上传、没确认的音频不删」不变。相关 invariant `INV-CAP-1`（`product/invariants/pendant-audio-retention.md`）未改变本轮的捕获/保留边界，PR 正文引用它。
+
+### 10.10 机主 2026-12-08 的后续决定（K 阶段落实）
+
+机主 2026-12-08 原话（在 J 的三个决定之外）：「修硅基流动转写接口」「手机默认改用 SenseVoice」「只把卡名改成系统语音」。
+
+- **R-07 修复（`03f099ca37`）**：硅基流动卡片的语音识别原来发给本地 worker 的 `POST <base>/v1/transcribe`，因 base 已是 `.../v1` 变成 `/v1/v1/transcribe` → 404。新增 OpenAI 风格客户端 `POST <base>/audio/transcriptions`（multipart `file` + `model`、`Bearer`），PCM 先包成 16 kHz 单声道 wav；siliconflow 卡与开启了语音识别的 `custom` 卡走它，`local-stt` 仍走 `/v1/transcribe`。minimax/qwen/unisound/doubao 各自协议的 ASR 仍未接入，链会跳过它们。真实冒烟 1 次请求，返回中文转写（`runs/K/smoke.txt`）。
+- **SenseVoice 默认（`9acfaebff2`、`8afa070462`）**：端侧后端的 ASR 默认链改为 `local-sensevoice` → `local-whisper` / `local-stt` → siliconflow / unisound。新装手机在引导后台下载 SenseVoice 模型（约 240 MB），whisper 仍可在设置选；SenseVoice 未下载、whisper 已下载时用 whisper；用户明确改过的链原样保留，未改的旧默认链升级时迁移到新默认。设置里的「此手机」（whisper.cpp live）沿用原引擎未动，见 `app/lib/services/on_device/README.md`；R-04/R-05 因默认改用 SenseVoice 而缓解（S 阶段实测 SenseVoice 中文大致对、底噪多数被过滤），过滤规则未改。
+- **朗读卡改名（`233497e946`）**：手机版（内嵌后端给 `local-tts` 注入 `OnDeviceTtsSurface`）朗读卡显示「系统语音」，默认引擎为小米 `com.xiaomi.mibrain.speech`，系统无音色可选、默认女声；单独运行的后端（真连 speaches）保持原名。只改名，音色列表、默认地址、行为不变。
+- **通道数字**：L1 11933 过 / 10 skip / 4 败（仅 objectbox known-red）；L2 见 `runs/K/report.md`；L4 217 过（J 209 + R-07 2 + 默认 2 + 迁移 2 + 卡名 2）。R-01 之外本轮无新增已知失败。
+- **缺陷清单**：R-07 标为**已修**（`03f099ca37`）；R-04、R-05 记为「手机默认改用 SenseVoice 后缓解，过滤规则未改」。
