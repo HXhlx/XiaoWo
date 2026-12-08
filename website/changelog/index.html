@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>更新日志 · 小蜗</title>
-  <meta name="description" content="小蜗每次发布的新功能、改进和修复。你的反馈改了什么，都记在这里。">
+  <title>更新日志 · 小蜗助手</title>
+  <meta name="description" content="小蜗助手每次发布的新功能、改进和修复。你的反馈改了什么，都记在这里。">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -13,12 +13,30 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30">小蜗</a>
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30">小蜗助手</a>
     <nav aria-label="主导航">
       <ul>
         <li><a href="../">主页</a></li>
-        <li><a href="../docs/">使用说明</a></li>
-        <li><a href="../community/">社区</a></li>
+        <li class="has-menu">
+          <details class="menu">
+            <summary>文档</summary>
+            <div class="menu-panel">
+              <div>
+                <p class="menu-head">使用与帮助</p>
+                <ul>
+                  <li><a href="../docs/"><b>使用说明</b><small>怎么装、怎么用</small></a></li>
+                  <li><a href="../docs/faq/"><b>常见问题</b><small>大家常问的事</small></a></li>
+                  <li><a href="../docs/help/"><b>找人帮忙</b><small>QQ 群、QQ、微信</small></a></li>
+                  <li><a href="../docs/legal/"><b>隐私和协议</b><small>隐私政策、用户协议</small></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="menu-head">参与开发</p>
+                <a class="menu-card" href="../developers/"><b>开发者</b><small>项目结构、从源码构建、贡献流程</small><span class="go">去看看 →</span></a>
+              </div>
+            </div>
+          </details>
+        </li>
         <li><a href="./" aria-current="page">更新日志</a></li>
       </ul>
     </nav>
@@ -31,11 +49,13 @@
 
 <main id="main" class="wrap" style="padding:4rem 1.5rem 5rem">
   <p class="eyebrow">更新日志</p>
-  <h1>小蜗变了什么</h1>
+  <h1>小蜗助手变了什么</h1>
   <p class="lead">每次更新，加了什么、改好了什么，都写在这里。你说的问题改好了，会写上“感谢你”。</p>
-  <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="../community/#users">说说哪里不好</a></p>
+  <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="../docs/help/">说说哪里不好</a></p>
 
-  <!-- 新版本写在最上面。格式：
+  <!-- 只写能做的和计划做的（见 README“文案口径”）。
+       计划写在最上面的“接下来”（id="next"）；做好了，从那里删掉，写进新版本的“新增”。
+       新版本写在“接下来”下面、旧版本上面。格式：
        <article class="release" id="v版本号">
          <header><h2>v版本号</h2><time datetime="YYYY-MM-DD">YYYY-MM-DD</time></header>
          <h3><span class="tag tag-new">新增</span></h3><ul><li>…</li></ul>
@@ -44,6 +64,19 @@
        </article> -->
 
   <div class="releases">
+    <article class="release next" id="next">
+      <header>
+        <h2>接下来</h2>
+        <span class="tag tag-wip">计划中</span>
+      </header>
+      <ul>
+        <li>用相机拍下眼前的画面，和聊天一起记下来。</li>
+        <li>第一次设置更简单。</li>
+        <li>回答更快。</li>
+        <li>配合更多耳蜗、助听器的蓝牙型号。</li>
+      </ul>
+    </article>
+
     <article class="release" id="v0.1.0">
       <header>
         <h2>v0.1.0 <span class="tag tag-wip">预览版</span></h2>
@@ -53,17 +86,11 @@
       <ul>
         <li>一部安卓手机就能用，不用注册。</li>
         <li>帮你记下聊天，聊完问它：刚才说了什么、我要做什么。</li>
+        <li>没听清，再放一遍：打开记录就能听原声，点哪一句就从哪一句放。</li>
         <li>可以选“本地”，不联网也能用。</li>
         <li>第一次打开，有三步设置。</li>
         <li>说“小蜗助手”，就能叫醒它。</li>
         <li>能配合人工耳蜗的颈环用。</li>
-      </ul>
-      <h3><span class="tag">还没做好</span></h3>
-      <ul>
-        <li>不能一边说一边出字幕。</li>
-        <li>回答要等一会儿。</li>
-        <li>“没听清，再放一遍”还在做。</li>
-        <li>苹果手机暂时不能用。</li>
       </ul>
     </article>
   </div>
@@ -74,13 +101,14 @@
 <footer>
   <div class="wrap cols">
     <div>
-      <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="26" height="26">小蜗</a>
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="26" height="26">小蜗助手</a>
       <p>全民参与，全民共有。<br>免费开放，大家都能用、都能改。</p>
     </div>
-    <div><h5>使用</h5><ul><li><a href="../docs/#quickstart">怎么装</a></li><li><a href="../docs/#faq">常见问题</a></li><li><a href="./">更新日志</a></li></ul></div>
-    <div><h5>社区</h5><ul><li><a href="../community/#users">用户社区</a></li><li><a href="../community/#help">找人帮忙</a></li><li><a href="../community/#support">支持小蜗</a></li></ul></div>
-    <div><h5>开发者</h5><ul><li><a href="../developers/">开发者文档</a></li><li><a href="../community/#dev">开发者社区</a></li><li><a href="https://github.com/HXhlx/XiaoWo">源代码</a></li></ul></div>
+    <div><h5>文档</h5><ul><li><a href="../docs/">使用说明</a></li><li><a href="../docs/faq/">常见问题</a></li><li><a href="../docs/help/">找人帮忙</a></li></ul></div>
+    <div><h5>联系我们</h5><ul><li>QQ 群：1139394677</li><li>QQ：1367557521</li><li>微信：hxhlx743</li></ul></div>
+    <div><h5>开发者</h5><ul><li><a href="../developers/">开发者文档</a></li><li><a href="https://github.com/HXhlx/XiaoWo">源代码</a></li></ul></div>
   </div>
+  <div class="wrap legal-links"><a href="../privacy/">隐私政策</a><a href="../terms/">用户协议</a></div>
   <div class="wrap beian"><!-- beian --></div>
 </footer>
 <script src="../assets/site.js"></script>

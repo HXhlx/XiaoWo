@@ -42,6 +42,13 @@
     }
   });
 
+  // 视频账号链接：手机上换成 data-phone-href。那是 App 认领的网址：浏览器肯交给 App 时（Chrome），
+  // 装了 App 就直接打开 App；不肯的浏览器（小米浏览器）打开平台的手机网页，上面有“打开 App”按钮。
+  // 电脑上、关掉 JS 时用 href。不用 intent:// 加计时跳网页：小米浏览器的“是否打开”框页面察觉不到，会被计时冲掉
+  const ua = navigator.userAgent;
+  const isPhone = /Android|iPhone|iPad|iPod|HarmonyOS/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (isPhone) document.querySelectorAll("a[data-phone-href]").forEach((a) => { a.href = a.dataset.phoneHref; });
+
   // 标签页（社区页）：方向键切换，符合 WAI-ARIA tabs 模式
   document.querySelectorAll("[role=tablist]").forEach((list) => {
     const tabs = [...list.querySelectorAll("[role=tab]")];
@@ -67,19 +74,74 @@
     window.addEventListener("hashchange", () => { const t = fromHash(); if (t) select(t, false); });
   });
 
-  // 文档：目录筛选 + 滚动高亮
+  // 顶栏“文档”下拉：<details> 自己管开合；这里补上点外面、按 Esc、焦点移出时收起
+  document.querySelectorAll(".nav details.menu").forEach((menu) => {
+    const summary = menu.querySelector("summary");
+    document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) { menu.open = false; summary.focus(); }
+    });
+    menu.addEventListener("focusout", (e) => {
+      if (menu.open && e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+    });
+  });
+
+  // 文档目录：电脑上展开，手机上收起；手机上点了目录里的链接就收起
+  const toc = document.querySelector(".docs aside .toc");
+  if (toc) {
+    const narrow = window.matchMedia("(max-width: 860px)");
+    const sync = () => { toc.open = !narrow.matches; };
+    sync();
+    narrow.addEventListener("change", sync);
+    toc.addEventListener("click", (e) => { if (narrow.matches && e.target.closest("a")) toc.open = false; });
+  }
+
+  // 文档侧栏：有下级的一级目录加箭头，可收起；当前文档所在的那一级默认展开。没有 JS 时全部展开
+  const tree = document.querySelector(".docs .tree");
+  const nodes = tree ? [...tree.querySelectorAll(":scope > li.node")].filter((n) => n.querySelector(":scope > ul")) : [];
+  const setOpen = (node, open) => {
+    node.classList.toggle("collapsed", !open);
+    const b = node.querySelector(":scope > .node-row > .caret");
+    if (b) b.setAttribute("aria-expanded", String(open));
+  };
+  const holdsCurrent = (node) => !!node.querySelector('a[aria-current="page"]');
+  nodes.forEach((node) => {
+    const row = node.querySelector(":scope > .node-row");
+    const list = node.querySelector(":scope > ul");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "caret";
+    b.setAttribute("aria-label", row.textContent.trim() + "：下级目录");
+    if (list.id) b.setAttribute("aria-controls", list.id);
+    b.addEventListener("click", () => setOpen(node, node.classList.contains("collapsed")));
+    row.append(b);
+    setOpen(node, holdsCurrent(node));
+  });
+
+  // 文档侧栏：筛选。命中的条目和它的上级留下，有命中的一级自动展开；清空后复原
   const filter = document.getElementById("doc-filter");
-  if (filter) {
-    const links = [...document.querySelectorAll(".docs aside a")];
+  if (filter && tree) {
+    const items = [...tree.querySelectorAll("li")];
     filter.addEventListener("input", () => {
       const q = filter.value.trim().toLowerCase();
-      links.forEach((a) => { a.parentElement.hidden = q && !a.textContent.toLowerCase().includes(q); });
+      items.forEach((li) => { li.hidden = !!q && !li.textContent.toLowerCase().includes(q); });
+      nodes.forEach((node) => setOpen(node, q ? !node.hidden : holdsCurrent(node)));
     });
-    const targets = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  }
+
+  // 文档侧栏：滚动时高亮本页正在看的小标题（只管指向本页的链接）
+  if (tree && "IntersectionObserver" in window) {
+    const norm = (p) => p.replace(/index\.html$/, "");
+    const onThisPage = [...tree.querySelectorAll("a")].filter((a) => {
+      const u = new URL(a.href);
+      return u.hash && norm(u.pathname) === norm(location.pathname);
+    });
+    const idOf = (a) => decodeURIComponent(new URL(a.href).hash.slice(1));
+    const targets = onThisPage.map((a) => document.getElementById(idOf(a))).filter(Boolean);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+        onThisPage.forEach((a) => a.classList.toggle("active", idOf(a) === en.target.id));
       });
     }, { rootMargin: "-80px 0px -70% 0px" });
     targets.forEach((t) => io.observe(t));

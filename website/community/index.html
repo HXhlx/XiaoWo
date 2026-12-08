@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>社区 · 小蜗</title>
-  <meta name="description" content="小蜗社区：找人帮忙、用户社区、开发者社区、支持小蜗、社区守则。全民参与，全民共有。">
+  <title>社区 · 小蜗助手</title>
+  <meta name="description" content="小蜗助手社区：找人帮忙、用户社区、开发者社区、支持小蜗助手、社区守则。全民参与，全民共有。">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -13,11 +13,30 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30">小蜗</a>
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30">小蜗助手</a>
     <nav aria-label="主导航">
       <ul>
         <li><a href="../">主页</a></li>
-        <li><a href="../docs/">使用说明</a></li>
+        <li class="has-menu">
+          <details class="menu">
+            <summary>文档</summary>
+            <div class="menu-panel">
+              <div>
+                <p class="menu-head">使用与帮助</p>
+                <ul>
+                  <li><a href="../docs/"><b>使用说明</b><small>怎么装、怎么用</small></a></li>
+                  <li><a href="../docs/faq/"><b>常见问题</b><small>大家常问的事</small></a></li>
+                  <li><a href="../docs/help/"><b>找人帮忙</b><small>QQ 群、QQ、微信</small></a></li>
+                  <li><a href="../docs/legal/"><b>隐私和协议</b><small>隐私政策、用户协议</small></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="menu-head">参与开发</p>
+                <a class="menu-card" href="../developers/"><b>开发者</b><small>项目结构、从源码构建、贡献流程</small><span class="go">去看看 →</span></a>
+              </div>
+            </div>
+          </details>
+        </li>
         <li><a href="./" aria-current="page">社区</a></li>
         <li><a href="../changelog/">更新日志</a></li>
       </ul>
@@ -34,13 +53,13 @@
     <div class="wrap">
       <p class="eyebrow">社区</p>
       <h1>全民参与，全民共有。</h1>
-      <p class="lead">小蜗是大家一起做的。你可以只是用一用，也可以多帮一点忙。</p>
+      <p class="lead">小蜗助手是大家一起做的。你可以只是用一用，也可以多帮一点忙。</p>
 
       <div class="tabs" role="tablist" aria-label="社区分区">
         <button role="tab" id="t-help" aria-controls="help" data-hash="help" type="button">找人帮忙</button>
         <button role="tab" id="t-users" aria-controls="users" data-hash="users" type="button">用户社区</button>
         <button role="tab" id="t-dev" aria-controls="dev" data-hash="dev" type="button">开发者社区</button>
-        <button role="tab" id="t-support" aria-controls="support" data-hash="support" type="button">支持小蜗</button>
+        <button role="tab" id="t-support" aria-controls="support" data-hash="support" type="button">支持小蜗助手</button>
         <button role="tab" id="t-guide" aria-controls="guide" data-hash="guide" type="button">社区守则</button>
       </div>
     </div>
@@ -53,7 +72,7 @@
       <div class="grid grid-3" style="margin-top:1.5rem">
         <div class="card channel"><div class="ic" aria-hidden="true">群</div><div><h3>答疑群</h3><p>有人陪你一步步弄。</p><span class="tag tag-wip" style="margin-top:0.9rem">群号即将公布</span></div></div>
         <div class="card channel"><div class="ic" aria-hidden="true">信</div><div><h3>写邮件</h3><p>说说哪里卡住了，我们回信。</p><span class="tag tag-wip" style="margin-top:0.9rem">邮箱即将公布</span></div></div>
-        <div class="card channel"><div class="ic" aria-hidden="true">评</div><div><h3>视频下留言</h3><p>在抖音、快手、B 站的小蜗视频下面问。</p></div></div>
+        <div class="card channel"><div class="ic" aria-hidden="true">评</div><div><h3>视频下留言</h3><p>在抖音、快手、B 站的小蜗助手视频下面问。</p></div></div>
       </div>
       <h3 style="margin-top:2.5rem">问问题时，说清三件事</h3>
       <ol class="muted">
@@ -67,12 +86,12 @@
     <!-- 用户社区 -->
     <div class="panel" role="tabpanel" id="users" aria-labelledby="t-users" tabindex="0">
       <h2>用户社区</h2>
-      <p class="lead">用了小蜗，有话想说？好的、不好的，都告诉我们。改好了，会写进<a href="../changelog/">更新日志</a>。</p>
+      <p class="lead">用了小蜗助手，有话想说？好的、不好的，都告诉我们。改好了，会写进<a href="../changelog/">更新日志</a>。</p>
       <div class="grid grid-2" style="margin-top:1.5rem">
         <div class="card channel"><div class="ic" aria-hidden="true">讲</div><div><h3>讲讲你在哪用</h3><p>在哪里用、跟谁聊、哪一步不顺。讲得越细，越好改。</p></div></div>
-        <div class="card channel"><div class="ic" aria-hidden="true">耳</div><div><h3>戴耳蜗、助听器的朋友</h3><p>告诉我们你的型号，连上小蜗好不好用。</p></div></div>
+        <div class="card channel"><div class="ic" aria-hidden="true">耳</div><div><h3>戴耳蜗、助听器的朋友</h3><p>告诉我们你的型号，连上小蜗助手好不好用。</p></div></div>
         <div class="card channel"><div class="ic" aria-hidden="true">帮</div><div><h3>帮帮新来的人</h3><p>你会用了，就在群里帮帮刚来的人。</p></div></div>
-        <div class="card channel"><div class="ic" aria-hidden="true">传</div><div><h3>告诉身边的人</h3><p>家里人、朋友用得上，就把小蜗介绍给他们。</p></div></div>
+        <div class="card channel"><div class="ic" aria-hidden="true">传</div><div><h3>告诉身边的人</h3><p>家里人、朋友用得上，就把小蜗助手介绍给他们。</p></div></div>
       </div>
       <p class="muted" style="margin-top:1.5rem">反馈可以发在答疑群、邮件或视频评论里。会用 GitHub 的话，也可以<a href="https://github.com/HXhlx/XiaoWo/issues/new">在 GitHub 提交</a>。</p>
 
@@ -87,7 +106,7 @@
     <!-- 开发者社区 -->
     <div class="panel" role="tabpanel" id="dev" aria-labelledby="t-dev" tabindex="0">
       <h2>开发者社区</h2>
-      <p class="lead">小蜗最需要开发者。这不是一个人能做完的事。</p>
+      <p class="lead">小蜗助手最需要开发者。这不是一个人能做完的事。</p>
       <div class="grid grid-3" style="margin-top:1.5rem">
         <div class="card"><h3>从一个 issue 开始</h3><p>挑一个标着“新手友好”的 issue，留言认领。</p>
           <a class="more" href="https://github.com/HXhlx/XiaoWo/issues?q=is%3Aopen+label%3A%22good+first+issue%22">新手友好 →</a></div>
@@ -111,26 +130,26 @@
       <p class="muted" style="margin-top:2rem">比起 star，我们更盼着你的第二个 PR。</p>
     </div>
 
-    <!-- 支持小蜗 -->
+    <!-- 支持小蜗助手 -->
     <div class="panel" role="tabpanel" id="support" aria-labelledby="t-support" tabindex="0">
-      <h2>支持小蜗</h2>
+      <h2>支持小蜗助手</h2>
       <p class="lead">不强求。用一用、说说哪里不好、告诉身边的人，都是支持。</p>
       <div class="grid grid-3" style="margin-top:1.5rem">
-        <div class="card"><h3>给视频充电</h3><p>在抖音、快手、B 站给小蜗的视频充电。</p><span class="tag tag-wip" style="margin-top:0.9rem">账号即将公布</span></div>
+        <div class="card"><h3>给视频充电</h3><p>在抖音、快手、B 站给小蜗助手的视频充电。</p><span class="tag tag-wip" style="margin-top:0.9rem">账号即将公布</span></div>
         <div class="card"><h3>转发视频</h3><p>特别是转给会写程序的朋友。</p></div>
-        <div class="card"><h3>资助</h3><p>想资助小蜗，请先写信给我们。</p><span class="tag tag-wip" style="margin-top:0.9rem">邮箱即将公布</span></div>
+        <div class="card"><h3>资助</h3><p>想资助小蜗助手，请先写信给我们。</p><span class="tag tag-wip" style="margin-top:0.9rem">邮箱即将公布</span></div>
       </div>
-      <p class="note" style="margin-top:1.5rem">小蜗不拉投资，赚的钱也不分给个人。按法律，个人不能公开募捐。以后要公开筹款，会交给正规的慈善组织来办。</p>
+      <p class="note" style="margin-top:1.5rem">小蜗助手不拉投资，赚的钱也不分给个人。按法律，个人不能公开募捐。以后要公开筹款，会交给正规的慈善组织来办。</p>
     </div>
 
     <!-- 社区守则 -->
     <div class="panel" role="tabpanel" id="guide" aria-labelledby="t-guide" tabindex="0">
       <h2>社区守则</h2>
       <ol>
-        <li><strong>尊重每个人。</strong>听力不好的朋友和大家一样，是一起做小蜗的人。</li>
+        <li><strong>尊重每个人。</strong>听力不好的朋友和大家一样，是一起做小蜗助手的人。</li>
         <li><strong>不要别人的密码。</strong>谁都不该要密码、验证码、录音或“密钥”。</li>
         <li><strong>保护别人的隐私。</strong>录之前先问对方；反馈里不发别人的声音和私事。</li>
-        <li><strong>说实话。</strong>不夸大小蜗能做的事，不说它能治病。</li>
+        <li><strong>说实话。</strong>不夸大小蜗助手能做的事，不说它能治病。</li>
         <li><strong>互相帮一把。</strong>看到别人卡住，能帮就帮。</li>
       </ol>
       <p class="muted">完整内容见 <a href="https://github.com/HXhlx/XiaoWo/blob/xiaowo-main/CODE_OF_CONDUCT.md">行为准则</a>。</p>
@@ -141,13 +160,14 @@
 <footer>
   <div class="wrap cols">
     <div>
-      <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="26" height="26">小蜗</a>
+      <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="26" height="26">小蜗助手</a>
       <p>全民参与，全民共有。<br>免费开放，大家都能用、都能改。</p>
     </div>
-    <div><h5>使用</h5><ul><li><a href="../docs/#quickstart">怎么装</a></li><li><a href="../docs/#faq">常见问题</a></li><li><a href="../changelog/">更新日志</a></li></ul></div>
-    <div><h5>社区</h5><ul><li><a href="#users">用户社区</a></li><li><a href="#help">找人帮忙</a></li><li><a href="#support">支持小蜗</a></li></ul></div>
+    <div><h5>文档</h5><ul><li><a href="../docs/">使用说明</a></li><li><a href="../docs/faq/">常见问题</a></li><li><a href="../docs/help/">找人帮忙</a></li></ul></div>
+    <div><h5>社区</h5><ul><li><a href="#users">用户社区</a></li><li><a href="#help">找人帮忙</a></li><li><a href="#support">支持小蜗助手</a></li></ul></div>
     <div><h5>开发者</h5><ul><li><a href="../developers/">开发者文档</a></li><li><a href="#dev">开发者社区</a></li><li><a href="https://github.com/HXhlx/XiaoWo">源代码</a></li></ul></div>
   </div>
+  <div class="wrap legal-links"><a href="../privacy/">隐私政策</a><a href="../terms/">用户协议</a></div>
   <div class="wrap beian"><!-- beian --></div>
 </footer>
 <script src="../assets/site.js"></script>
