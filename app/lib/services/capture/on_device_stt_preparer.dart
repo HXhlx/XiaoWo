@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 
+import 'package:omi/backend/preferences.dart';
+import 'package:omi/local_backend/on_device_models.dart' as models;
+import 'package:omi/local_backend/on_device_surfaces.dart' show findWhisperModel;
 import 'package:omi/models/transcription_allowance.dart';
 import 'package:omi/services/capture/stt_mode_resolver.dart';
 import 'package:omi/services/freemium_transcription_service.dart';
@@ -52,12 +55,26 @@ abstract final class OnDeviceSttPreparer {
         final readiness = await OnDeviceAppleProvider.readiness(lang);
         Logger.debug('[OnDevicePrep] iOS speech ${readiness.engine}: ${readiness.status}');
       } else if (Platform.isAndroid) {
-        final model = WhisperOnDeviceModel();
-        await model.refresh();
-        if (model.status.phase != OnDeviceModelPhase.installed) {
-          await model.download(wifiOnly: true);
+        // Default is the shared SenseVoice model (owner decision 2026-12-09),
+        // unless the reader picked a whisper size or whisper is already on disk.
+        // Background preparation waits for Wi-Fi (as the whisper path did);
+        // Settings' "Download now" is the unrestricted entry.
+        if (!(await Connectivity().checkConnectivity()).contains(ConnectivityResult.wifi)) return;
+        final picked = SharedPreferencesUtil().customSttConfig.model?.trim() ?? '';
+        final explicitlyPicked = picked.isNotEmpty && picked != 'tiny';
+        final senseVoice = await models.isOnDeviceModelDownloaded('local-sensevoice');
+        final whisper = await findWhisperModel(await models.modelsRoot()) != null;
+        if (!explicitlyPicked && !whisper) {
+          if (!senseVoice) await models.downloadOnDeviceModel('local-sensevoice', onProgress: (_) {});
+          Logger.debug('[OnDevicePrep] Android sensevoice: ${senseVoice ? 'installed' : 'downloaded'}');
+        } else {
+          final model = WhisperOnDeviceModel();
+          await model.refresh();
+          if (model.status.phase != OnDeviceModelPhase.installed) {
+            await model.download(wifiOnly: true);
+          }
+          Logger.debug('[OnDevicePrep] Android whisper: ${model.status.phase.name}');
         }
-        Logger.debug('[OnDevicePrep] Android whisper: ${model.status.phase.name}');
       } else {
         return;
       }

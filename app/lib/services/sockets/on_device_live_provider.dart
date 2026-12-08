@@ -1,0 +1,209 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+
+import 'package:omi/backend/preferences.dart';
+import 'package:omi/local_backend/on_device_models.dart';
+import 'package:omi/local_backend/on_device_surfaces.dart' show findWhisperModel;
+import 'package:omi/local_backend/sensevoice_stt_surface.dart';
+import 'package:omi/models/stt_result.dart';
+import 'package:omi/services/sockets/local_stt_failure.dart';
+import 'package:omi/services/sockets/on_device_whisper_provider.dart';
+import 'package:omi/services/sockets/pure_polling.dart';
+import 'package:omi/utils/audio/whisper_pcm.dart';
+
+/// The live on-device engine for Settings › Transcription › This phone, chosen
+/// per flush window.
+///
+/// Owner decision 2026-12-09: default to SenseVoice (shared with the embedded
+/// backend's recognizer and model); keep an explicitly picked whisper size; fall
+/// back to whisper when SenseVoice is not downloaded but a whisper model is, or
+/// on a low-memory phone (whisper.cpp is the lighter live engine). iOS is not
+/// covered here — it uses Apple's recognizer.
+enum LiveAsrEngine { senseVoice, whisper }
+
+/// Live on-device state the engine choice depends on.
+@immutable
+class LiveAsrState {
+  const LiveAsrState({
+    required this.pickedWhisperSize,
+    required this.senseVoiceDownloaded,
+    this.whisperModelPath,
+    this.lowMemory = false,
+  });
+
+  /// The persisted on-device whisper size ('' or 'tiny' means not explicitly picked).
+  final String pickedWhisperSize;
+  final bool senseVoiceDownloaded;
+  final String? whisperModelPath;
+  final bool lowMemory;
+}
+
+/// Decides which engine "This phone" uses for the next flush window.
+///
+/// Order: an explicitly picked whisper size always keeps whisper; a low-memory
+/// phone falls back to whisper; otherwise SenseVoice when downloaded, whisper
+/// when only whisper is present, and SenseVoice as the default to set up.
+@visibleForTesting
+LiveAsrEngine chooseLiveEngine(LiveAsrState state) {
+  final explicitlyPicked = state.pickedWhisperSize.isNotEmpty && state.pickedWhisperSize != 'tiny';
+  if (explicitlyPicked) return LiveAsrEngine.whisper;
+  if (state.lowMemory) return LiveAsrEngine.whisper;
+  if (state.senseVoiceDownloaded) return LiveAsrEngine.senseVoice;
+  if (state.whisperModelPath != null) return LiveAsrEngine.whisper;
+  return LiveAsrEngine.senseVoice;
+}
+
+/// The whisper size the reader persisted for this phone, or '' when unpicked.
+String _pickedWhisperSize(SharedPreferencesUtil prefs) {
+  final config = prefs.customSttConfig;
+  return config.model?.trim() ?? '';
+}
+
+Future<LiveAsrState> _defaultResolveState() async {
+  final sv = await isOnDeviceModelDownloaded('local-sensevoice');
+  final whisper = await findWhisperModel(await modelsRoot());
+  return LiveAsrState(
+    pickedWhisperSize: _pickedWhisperSize(SharedPreferencesUtil()),
+    senseVoiceDownloaded: sv,
+    whisperModelPath: whisper,
+    lowMemory: await _isLowMemory(),
+  );
+}
+
+/// SenseVoice is a ~228 MiB model plus its working set; on a phone below the
+/// live-path low-spec bar (the same <3.5 GB threshold Settings › Transcription
+/// warns on before switching to on-device) whisper.cpp is the lighter live
+/// engine.
+Future<bool> _isLowMemory() async {
+  try {
+    final memInfo = await File('/proc/meminfo').readAsString();
+    final line = memInfo.split('\n').firstWhere((l) => l.startsWith('MemTotal:'), orElse: () => '');
+    if (line.isEmpty) return false;
+    final parts = line.split(RegExp(r'\s+'));
+    if (parts.length < 2) return false;
+    final kb = int.tryParse(parts[1]);
+    if (kb == null) return false;
+    return (kb / 1024 / 1024) < 3.5;
+  } catch (_) {
+    return false;
+  }
+}
+
+/// Live "This phone" STT provider. Each ~5 s polling window is transcribed as a
+/// whole by the chosen engine: SenseVoice through the process-wide
+/// [SenseVoiceDecoder] (the same worker isolate the embedded backend uses, so
+/// only one recognizer loads) or whisper.cpp via [OnDeviceWhisperProvider].
+///
+/// SenseVoice often returns only a punctuation mark for a window with no
+/// speech; such a result is treated as empty (nothing is emitted, but the audio
+/// clock still advances). Model presence is resolved per window, so a model that
+/// downloads mid-session is picked up on the next flush.
+class OnDeviceLiveProvider implements ISttProvider, RecoverableLocalSttProvider {
+  OnDeviceLiveProvider({
+    this.language,
+    Future<LiveAsrState> Function()? resolveState,
+    LiveAsrEngine Function(LiveAsrState state)? choose,
+  })  : _resolveState = resolveState ?? _defaultResolveState,
+        _choose = choose ?? chooseLiveEngine;
+
+  /// Language for the whisper fallback ('' / 'multi' lets whisper auto-detect).
+  final String? language;
+  final Future<LiveAsrState> Function() _resolveState;
+  final LiveAsrEngine Function(LiveAsrState state) _choose;
+
+  OnDeviceWhisperProvider? _whisper;
+  String? _whisperPath;
+
+  @override
+  Future<SttTranscriptionResult?> transcribe(Uint8List audioData, {double audioOffsetSeconds = 0}) async {
+    final state = await _resolveState();
+    switch (_choose(state)) {
+      case LiveAsrEngine.senseVoice:
+        return _transcribeSenseVoice(audioData, audioOffsetSeconds);
+      case LiveAsrEngine.whisper:
+        final whisper = await _ensureWhisper(state.whisperModelPath);
+        if (whisper == null) throw const LocalSttFailure('model_missing');
+        return whisper.transcribe(audioData, audioOffsetSeconds: audioOffsetSeconds, language: _whisperLanguage());
+    }
+  }
+
+  String _whisperLanguage() {
+    final lang = language?.trim() ?? '';
+    if (lang.isEmpty || lang == 'multi') return '';
+    return lang;
+  }
+
+  Future<OnDeviceWhisperProvider?> _ensureWhisper(String? path) async {
+    if (path == null) return null;
+    if (_whisper != null && _whisperPath == path) return _whisper;
+    final provider = OnDeviceWhisperProvider(modelPath: path, language: 'multi');
+    _whisper = provider;
+    _whisperPath = path;
+    return provider;
+  }
+
+  Future<SttTranscriptionResult?> _transcribeSenseVoice(Uint8List audio, double offset) async {
+    final root = await modelsRoot();
+    // The polling transcoder always hands over a WAV container; normalize it to
+    // SenseVoice's 16 kHz mono PCM (resampling an 8 kHz source) and drop the header.
+    final normalized = WhisperPcm.normalize(audio);
+    final pcm = stripWavHeader(normalized.wav);
+    final text = await SenseVoiceDecoder.instance.transcribe(
+      pcm16: pcm,
+      sampleRate: 16000,
+      modelRoot: root,
+      punctuate: await isOnDeviceModelDownloaded('local-punct'),
+    );
+    final cleaned = text.trim();
+    final duration = normalized.duration;
+    // Only punctuation or whitespace is the same as no content: advance the
+    // clock but emit nothing.
+    if (cleaned.isEmpty || cleaned.replaceAll(RegExp(r'[\p{P}\s]+', unicode: true), '').isEmpty) {
+      return SttTranscriptionResult(audioEndSeconds: offset + duration);
+    }
+    return SttTranscriptionResult(
+      segments: [
+        SttSegment(
+            text: cleaned, start: offset, end: offset + duration, speakerId: 0, sttProvider: 'on_device:sense_voice'),
+      ],
+      rawText: cleaned,
+      audioEndSeconds: offset + duration,
+    );
+  }
+
+  @override
+  Future<bool> isReadyToRetry() async {
+    final state = await _resolveState();
+    return chooseLiveEngine(state) == LiveAsrEngine.whisper
+        ? state.whisperModelPath != null
+        : state.senseVoiceDownloaded;
+  }
+
+  @override
+  void dispose() {
+    _whisper?.dispose();
+    _whisper = null;
+    _whisperPath = null;
+    // The SenseVoice recognizer is process-wide and shared with the embedded
+    // backend (SenseVoiceDecoder.instance); one live socket must not tear it
+    // down out from under the other.
+  }
+}
+
+/// Strips a canonical 44-byte RIFF WAV header when present, leaving raw PCM.
+@visibleForTesting
+Uint8List stripWavHeader(Uint8List bytes) {
+  if (bytes.length >= 44 &&
+      bytes[0] == 0x52 &&
+      bytes[1] == 0x49 &&
+      bytes[2] == 0x46 &&
+      bytes[3] == 0x46 &&
+      bytes[8] == 0x57 &&
+      bytes[9] == 0x41 &&
+      bytes[10] == 0x56 &&
+      bytes[11] == 0x45) {
+    return Uint8List.sublistView(bytes, 44);
+  }
+  return bytes;
+}

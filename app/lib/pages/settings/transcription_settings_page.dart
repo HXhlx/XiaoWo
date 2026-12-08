@@ -31,6 +31,7 @@ import 'package:omi/pages/settings/transcription/transcription_phone_setup.dart'
 import 'package:omi/pages/settings/transcription/transcription_dialogs.dart';
 import 'package:omi/pages/settings/transcription/transcription_fields.dart';
 import 'package:omi/pages/settings/transcription/transcription_sections.dart';
+import 'package:omi/local_backend/on_device_models.dart';
 import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/home_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
@@ -160,11 +161,15 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
 
   void _updateModelPresence() {
     final path = _urlController.text;
-    if (path.isEmpty) {
-      if (_isModelFilePresent) setState(() => _isModelFilePresent = false);
-      return;
+    Future<bool> present() async {
+      // "This phone" is ready if the shared SenseVoice model is on disk (the
+      // new default, owner decision 2026-12-09) or a whisper model is.
+      if (await isOnDeviceModelDownloaded('local-sensevoice')) return true;
+      if (path.isEmpty) return false;
+      return File(path).exists();
     }
-    File(path).exists().then((exists) {
+
+    present().then((exists) {
       if (mounted && _isModelFilePresent != exists) {
         setState(() => _isModelFilePresent = exists);
       }
@@ -294,9 +299,14 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
   }
 
   Future<void> _checkLocalModel() async {
+    // The default engine is SenseVoice; only an explicitly picked whisper size
+    // looks for a ggml model to persist as the URL.
+    if (!(_currentModel.isNotEmpty && _currentModel != WhisperOnDeviceModel.modelName)) {
+      return _updateModelPresence();
+    }
     try {
       final appDir = await getApplicationSupportDirectory();
-      final modelName = _currentModel.isEmpty ? 'tiny' : _currentModel;
+      final modelName = _currentModel;
       final filePath = '${appDir.path}/models/ggml-$modelName.bin';
       if (await File(filePath).exists()) {
         if (mounted) {
@@ -571,9 +581,10 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     // Keep edits to the provider being left, as Save always did.
     await _saveCurrentProviderConfig();
     if (_currentMode == TranscriptionMode.onDevice) {
-      // Android needs its Whisper model first; the download persists the choice when it lands.
+      // Android needs a model first (SenseVoice default or whisper); the download
+      // persists the choice when it lands.
       final needsModel = defaultTargetPlatform != TargetPlatform.iOS;
-      if (needsModel && !(_urlController.text.isNotEmpty && await File(_urlController.text).exists())) return;
+      if (needsModel && !await _phoneModelPresent()) return;
       await _persistOnDevice(_buildCurrentConfig());
     } else {
       await PhoneTranscriptionChoice.release(prefs);
@@ -597,9 +608,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
 
     // Validate On-Device model presence
     if (_useCustomStt && _selectedProvider == SttProvider.onDeviceWhisper && !Platform.isIOS) {
-      final modelPath = _urlController.text;
-      final hasModel = modelPath.isNotEmpty && await File(modelPath).exists();
-      if (!hasModel) {
+      if (!await _phoneModelPresent()) {
         if (!mounted) return;
         await showOmiAlert(context, title: context.l10n.modelRequired, message: context.l10n.downloadWhisperModel);
         return;
@@ -1319,21 +1328,24 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     }
 
     final waiting = !_isModelFilePresent && !_isDownloadingModel;
+    // The default phone model is SenseVoice (shared with the embedded backend),
+    // unless the reader explicitly picked a whisper size.
+    final explicitWhisper = _currentModel.isNotEmpty && _currentModel != WhisperOnDeviceModel.modelName;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (waiting)
           PhoneModelSetupGroup(
-            megabytes: _estimatedModelMegabytes(_currentModel).round(),
+            megabytes:
+                explicitWhisper ? _estimatedModelMegabytes(_currentModel).round() : _estimatedSenseVoiceMegabytes,
             waitingForWifi: SharedPreferencesUtil().phoneModelOnWifiPending.isNotEmpty,
             onDownloadNow: () => _downloadModel(confirm: false),
             // The background download fetches the default model only; another model downloads now.
-            onWifiLater:
-                _currentModel.isEmpty || _currentModel == WhisperOnDeviceModel.modelName ? _downloadOnWifiLater : null,
+            onWifiLater: explicitWhisper ? null : _downloadOnWifiLater,
           )
         else
           WhisperModelStatus(
-            modelFile: 'ggml-${_currentModel.isEmpty ? 'tiny' : _currentModel}.bin',
+            modelFile: explicitWhisper ? 'ggml-$_currentModel.bin' : 'SenseVoice',
             hasModel: _isModelFilePresent,
             isDownloading: _isDownloadingModel,
             progress: _downloadProgress,
@@ -1349,6 +1361,14 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     );
   }
 
+  /// The default phone model is SenseVoice (shared with the embedded backend),
+  /// unless the reader explicitly picked a whisper size.
+  Future<bool> _phoneModelPresent() async {
+    if (await isOnDeviceModelDownloaded('local-sensevoice')) return true;
+    final path = _urlController.text;
+    return path.isNotEmpty && await File(path).exists();
+  }
+
   /// Android "On Wi-Fi later": the background preparer downloads the model on the next Wi-Fi and
   /// then persists this choice ([UsageProvider] runs it on every subscription refresh).
   Future<void> _downloadOnWifiLater() async {
@@ -1356,6 +1376,10 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     setState(() {});
     unawaited(context.read<UsageProvider>().fetchSubscription());
   }
+
+  /// SenseVoice's download size, from the same catalog the embedded backend uses.
+  static int get _estimatedSenseVoiceMegabytes =>
+      ((kOnDeviceModelSizeBytes['local-sensevoice'] ?? 0) / (1024 * 1024)).round();
 
   static double _estimatedModelMegabytes(String model) => switch (model.isEmpty ? 'tiny' : model) {
         'tiny' => 75,
@@ -1371,6 +1395,11 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
 
   /// [confirm] false skips the size dialog when the size was already shown and there is room.
   Future<void> _downloadModel({bool confirm = true}) async {
+    // The default uses the shared SenseVoice model (owner decision 2026-12-09);
+    // only an explicitly picked whisper size downloads a ggml model.
+    final explicitWhisper = _currentModel.isNotEmpty && _currentModel != WhisperOnDeviceModel.modelName;
+    if (!explicitWhisper) return _downloadSenseVoice(confirm: confirm);
+
     final modelName = _currentModel.isEmpty ? 'tiny' : _currentModel;
     final estimatedSizeMB = _estimatedModelMegabytes(modelName);
 
@@ -1495,6 +1524,75 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     } finally {
       _downloadClient?.close();
       _downloadClient = null;
+    }
+  }
+
+  /// Downloads the shared SenseVoice model (the default "This phone" engine,
+  /// owner decision 2026-12-09) through the same catalog the embedded backend
+  /// uses, so both read one copy.
+  Future<void> _downloadSenseVoice({bool confirm = true}) async {
+    final estimatedSizeMB = _estimatedSenseVoiceMegabytes;
+    final appDir = await getApplicationSupportDirectory();
+    double? freeSpaceMB = await DiskSpace.getFreeDiskSpaceForPath(appDir.path);
+
+    if (!mounted) return;
+    final roomy = freeSpaceMB == null || freeSpaceMB > estimatedSizeMB * 1.2;
+    final confirmed = (!confirm && roomy) ||
+        await confirmModelDownload(
+          context,
+          modelName: 'SenseVoice',
+          estimatedSizeMB: estimatedSizeMB.toDouble(),
+          freeSpaceMB: freeSpaceMB,
+        );
+
+    if (!confirmed || !mounted) return;
+    SharedPreferencesUtil().phoneModelOnWifiPending = '';
+
+    setState(() {
+      _isDownloadingModel = true;
+      _downloadProgress = 0.0;
+      _modelDownloadStatus = context.l10n.preparingModel('SenseVoice');
+    });
+
+    try {
+      await downloadOnDeviceModel(
+        'local-sensevoice',
+        onProgress: (p) {
+          if (mounted) {
+            setState(() {
+              _downloadProgress = p.fraction;
+              _modelDownloadStatus = context.l10n.downloadingModelProgress(
+                'SenseVoice',
+                (p.fraction * estimatedSizeMB).toStringAsFixed(1),
+                estimatedSizeMB.toString(),
+              );
+            });
+          }
+        },
+      );
+      if (mounted) {
+        setState(() {
+          _isDownloadingModel = false;
+          _modelDownloadStatus = context.l10n.done;
+          _isModelFilePresent = true;
+        });
+      }
+      await _persistOnDevice(_buildCurrentConfig());
+      if (!mounted) return;
+      await Provider.of<CaptureProvider>(context, listen: false).onTranscriptionSettingsChanged();
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isDownloadingModel = false;
+          _modelDownloadStatus = context.l10n.errorWithMessage(readableError(e));
+        });
+        OmiFeedback.error(
+          context,
+          context.l10n.downloadErrorWithMessage(readableError(e)),
+          actionLabel: context.l10n.tryAgain,
+          onAction: _downloadModel,
+        );
+      }
     }
   }
 
