@@ -142,6 +142,23 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
     requiresKey: false,
     requiresModel: true,
   ),
+  // Phone system speech recognizer (Android SpeechRecognizer; on MIUI the
+  // recognition service is the 小爱 voice engine). Key-free and no model
+  // download, so it is activated by default on every platform: on a host
+  // without a recognizer (non-Android, below API 33, no recognition service)
+  // the call throws SttException and ProviderRouter falls to the next card —
+  // expected behaviour, not a defect. The static entry is a placeholder: the
+  // recognizer itself is the "model", so the card's dropdown has one row.
+  ProviderDescriptor(
+    id: 'local-asr-system',
+    label: '系统语音识别',
+    capabilities: {ProviderCapability.asr},
+    staticModels: {
+      'asr': ['system'],
+    },
+    discoverable: false,
+    requiresKey: false,
+  ),
   ProviderDescriptor(
     id: 'local-tts',
     label: '本地 TTS (speaches)',
@@ -213,11 +230,7 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
     staticModels: {
       // [0] default: bge-base-zh-v1.5 int8, 102MB, dim 768, ~10ms/句 on
       // SD865. C-MTEB 2023 but still the zh quality/size sweet spot.
-      'embed': [
-        'bge-base-zh-v1.5',
-        'bge-small-zh-v1.5',
-        'qwen3-embedding-0.6b',
-      ],
+      'embed': ['bge-base-zh-v1.5', 'bge-small-zh-v1.5', 'qwen3-embedding-0.6b'],
     },
     discoverable: false,
     requiresKey: false,
@@ -543,12 +556,7 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
       'embed': ['xop3qwen8bembedding'],
     },
     freeModels: {
-      'llm': [
-        'spark-x2.6-4b',
-        'spark-x2.6-1.7b',
-        'spark-x2.5-4b',
-        'spark-x2.5-1.7b',
-      ],
+      'llm': ['spark-x2.6-4b', 'spark-x2.6-1.7b', 'spark-x2.5-4b', 'spark-x2.5-1.7b'],
       'embed': ['xop3qwen8bembedding'],
     },
     validatesKey: true,

@@ -57,6 +57,10 @@ Never run `flutterfire configure` — it overwrites prod credentials. Config fil
 
 On-device speech deadlines and cleanup: [contract](../.github/agent-docs/on-device-speech.md).
 
+### MethodChannel (Phone accessibility & system ASR)
+- `com.omi/accessibility` + EventChannel `com.omi/accessibility/events` (Android screen reading): Dart `lib/services/accessibility/accessibility_reader_service.dart`, Kotlin `android/app/src/main/kotlin/com/friend/ios/a11y/`; methods: isServiceEnabled, snapshotScreen, openAccessibilitySettings, tapNode, setNodeText, globalAction
+- `com.omi/system_asr` (one-shot system recognizer, `local-asr-system` card): Dart `lib/local_backend/system_asr_surface.dart`, Kotlin `SystemAsrPlugin.kt` in the same Kotlin dir; method: recognize
+
 ### MethodChannel (On-device tool surface)
 - `com.omi.device_tools` (`lib/services/device_tools/device_tool_surface.dart`, iOS `DeviceToolsService.swift`): `search_contacts`, `propose_message`, `request_permission`. iOS verb is **propose** — the compose sheet is the approval; cancelled ≠ delivered. Rides `device_tools` on `POST /v2/messages` + `tool:` SSE frames, never surfaced to chat UI. Contract: `desktop/macos/docs/device-tool-surface.md`.
 

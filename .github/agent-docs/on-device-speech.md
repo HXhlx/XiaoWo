@@ -2,6 +2,7 @@
 
 - `app/ios/Runner/SpeechDeadline.swift` owns deadlines for SpeechAnalyzer availability and recognition. A timeout may leave a shared model download running, but must finish recognition cleanup before replying to Dart. Native speech results and timeout callbacks use the main queue for one-shot completion.
 - `PurePollingSocket` keeps one provider operation in flight. Do not wrap it in `Future.timeout`: that cannot cancel native/HTTP work and permits duplicate transcription. Providers own timeouts and throw failures so retained audio can be retried; an empty successful result means no speech.
+- Android `SystemAsrPlugin.kt` (`com.omi/system_asr`, the `local-asr-system` card) is one-shot: each `recognize` writes the whole clip to its pipe then closes it, and the timeout scales with the audio — `max(10s, 2×duration)` — rather than a fixed constant. Concurrent calls are safe: each owns its recognizer, pipe and timeout callback, nothing is shared, and cleanup (pipe closed from the writer thread, recognizer destroyed) runs per call before the reply reaches Dart.
 - Native deadline regression: `ruby app/ios/test/speech_deadline_test.rb` (local/CI manifest). Dart regressions (from `app/`): `flutter test test/unit/pure_polling_test.dart test/unit/on_device_transcription_upgrade_test.dart`.
 
 ## Usage count

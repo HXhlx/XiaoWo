@@ -135,9 +135,12 @@ Ownership:
 
 `SendMessageRequest.device_tools` names what this client can actually run. The
 model is offered nothing else, so it cannot propose a message on an iPad with no
-messaging service or on Android, where the surface has no implementation. The
-capability set depends on the device in hand, so it is sent per request rather
-than stored.
+messaging service. Android is no longer empty: its surface offers
+`read_screen` and `open_accessibility_settings` through the accessibility node
+tree (`com.omi/accessibility`), with the read-only snapshot shipping first —
+`tapNode`/`setNodeText` exist in the bridge contract but are not yet exposed to
+the model, so the surface stays read-only. The capability set depends on the
+device in hand, so it is sent per request rather than stored.
 
 ### Why Redis polling and not an in-process future
 

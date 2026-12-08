@@ -118,7 +118,7 @@ class ResolvedChannel {
 
 class ProviderRouter {
   /// [localStt] maps on-device card ids to in-process surfaces:
-  /// `local-stt` (whisper fallback), `local-whisper`, `local-sensevoice`.
+  /// `local-stt`, `local-whisper`, `local-sensevoice`, `local-asr-system`.
   /// An absent id (or an empty map, the standalone harness) keeps that card
   /// on its HTTP worker port.
   ProviderRouter(

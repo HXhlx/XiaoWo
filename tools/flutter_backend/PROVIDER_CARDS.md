@@ -18,6 +18,7 @@ chain, so what the settings page shows is what a request actually uses.
 | `local-stt` | 本地 STT (FunASR) | speech to text | none | — |
 | `local-whisper` | 本地 ASR (Whisper) | speech to text | none | required |
 | `local-sensevoice` | 本地 ASR (SenseVoice) | speech to text | none | required |
+| `local-asr-system` | 系统语音识别 | speech to text | none | — |
 | `local-tts` | 本地 TTS (speaches) | text to speech | none | — |
 | `local-tts-sherpa` | 本地 TTS (Melo) | text to speech | none | required |
 | `local-llm` | 本地 LLM (llama.cpp) | language model | none | required |
