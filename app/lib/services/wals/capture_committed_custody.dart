@@ -100,7 +100,7 @@ extension CaptureCommittedCustody on LocalWalSyncImpl {
       (wal.status == WalStatus.miss || wal.status == WalStatus.synced && wal.syncedAt == 0);
 
   /// Judges each stamped WAL of [conversationId] against the saved transcript: a covered WAL moves
-  /// into synced retention (the `autoRemoveSyncedCopies` lifecycle) and is not uploaded — the saved
+  /// into synced retention (the day-window sweep) and is not uploaded — the saved
   /// text suppresses the repair upload, never deletes the copy; an uncovered WAL stays `miss`,
   /// marked `keptForTranscriptRecovery`, and uploads for repair. Without [transcriptSpans], or with
   /// an explicit [failClosedReason], every eligible stamped WAL fails closed into repair.

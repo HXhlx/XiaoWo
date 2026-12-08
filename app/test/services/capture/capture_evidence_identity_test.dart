@@ -130,7 +130,6 @@ void main() {
     });
 
     test('deleting WALs never reissues a tuple inside one process', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       await startRunning();
       await captureSeconds(1, frameCursor: 0);
       final onlineRecords = evidenceRecords();
@@ -183,7 +182,6 @@ void main() {
     });
 
     test('fresh install with no surviving WALs allocates a new root', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       await startRunning();
       await captureSeconds(1, frameCursor: 0);
       final rootBefore = singleRoot(evidenceRecords());
@@ -263,7 +261,6 @@ void main() {
     });
 
     test('a mid-buffer root rotation stores and uploads one claim per run', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       SharedPreferencesUtil().uid = 'account-a';
       await startRunning();
       await captureSeconds(1, frameCursor: 0);
@@ -303,7 +300,6 @@ void main() {
     });
 
     test('a pendant opus_fs320 stream claims with the normalized opus codec', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       await world.dispose();
       world = await CaptureReplayWorld.boot(tempDir: tempDir, pendantCodec: BleAudioCodec.opusFS320);
       final link = ScriptedDeviceConnection();
@@ -341,7 +337,6 @@ void main() {
     });
 
     test('a reconnect keeps the claim namespace and uploads the recovered WAL claims', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
       await startRunning();
       await captureSeconds(1, frameCursor: 0);
       final root = singleRoot(evidenceRecords());
