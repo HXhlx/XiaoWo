@@ -275,3 +275,15 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 - **朗读卡改名（`233497e946`）**：手机版（内嵌后端给 `local-tts` 注入 `OnDeviceTtsSurface`）朗读卡显示「系统语音」，默认引擎为小米 `com.xiaomi.mibrain.speech`，系统无音色可选、默认女声；单独运行的后端（真连 speaches）保持原名。只改名，音色列表、默认地址、行为不变。
 - **通道数字**：L1 11933 过 / 10 skip / 4 败（仅 objectbox known-red）；L2 见 `runs/K/report.md`；L4 217 过（J 209 + R-07 2 + 默认 2 + 迁移 2 + 卡名 2）。R-01 之外本轮无新增已知失败。
 - **缺陷清单**：R-07 标为**已修**（`03f099ca37`）；R-04、R-05 记为「手机默认改用 SenseVoice 后缓解，过滤规则未改」。
+
+### 10.11 机主 2026-12-09 的决定（L 阶段落实）
+
+机主 2026-12-09 原话：「此手机也改用 SenseVoice」「下载不限网络，保持现状」。
+
+- **「此手机」默认改用 SenseVoice（Path A，whisper.cpp live）**：设置 › 录音与转录 › 转录 › 此手机 在安卓上原用 whisper.cpp（`SttProvider.onDeviceWhisper` → `OnDeviceWhisperProvider`，5 秒窗口 `PurePollingSocket`），现新增 `OnDeviceLiveProvider`（`app/lib/services/sockets/on_device_live_provider.dart`）作为安卓 live 识别器：每窗口整段经进程级 `SenseVoiceDecoder`（与内嵌后端同一 worker isolate、同一 `local-sensevoice` 模型，只加载一份）转写；语言自动识别、开 ITN。只有标点/空白的结果当作没有内容，沿用空结果处理（不吐字但推进音频时钟）。
+- **引擎选择规则（`chooseLiveEngine`）**：设置里明确选过某 whisper 尺寸（非 tiny/非空）的 → 保留 whisper；内存不足（<3.5 GB，复用设置页的低配门槛）→ 回退 whisper；否则 SenseVoice 已下载 → SenseVoice，SenseVoice 未下载但 whisper 已下载 → whisper，都没下 → 默认 SenseVoice 待下载。whisper 仍可在设置里选。
+- **共用一份模型与识别器**：`FreemiumTranscriptionService` 就绪判断、`OnDeviceSttPreparer`、设置页「此手机」下载入口与共享模型检测都改用 `local-sensevoice`（与内嵌后端同一文件树 `<app support>/models/`），已下载的 SenseVoice 不重复下载；live 路径不释放 SenseVoice worker（进程级、后端也在用）。
+- **设置页下载**：默认下载 SenseVoice（约 240 MB，`kOnDeviceModelSizeBytes['local-sensevoice']`），不再下载 whisper tiny 75 MB；whisper 尺寸仍在模型选择里可见、选了才下 ggml。
+- **网络**：与 K 一致不限网络（`ModelBootstrap` / `downloadOnDeviceModel` 不判 Wi-Fi；背景准备 `OnDeviceSttPreparer` 仍守 Wi-Fi）。
+- **iOS 不改**（用 Apple 识别）。
+- **通道数字**：见 `runs/L/report.md`。
