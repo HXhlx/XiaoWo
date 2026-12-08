@@ -1,15 +1,60 @@
-# 小蜗官网（静态站）
+# 小蜗助手官网（静态站）
 
 纯 HTML/CSS/JS，无构建、无依赖。关掉 JS 也能读。
 
 | 页面 | 文件 | 读者 |
 |---|---|---|
 | 主页 | `index.html` | 用户 |
-| 使用说明 | `docs/index.html` | 用户 |
-| 社区（找人帮忙 / 用户 / 开发者 / 支持 / 守则） | `community/index.html` | 用户为主 |
+| 文档 › 使用说明 | `docs/index.html` | 用户 |
+| 文档 › 常见问题 | `docs/faq/index.html` | 用户 |
+| 文档 › 找人帮忙 | `docs/help/index.html` | 用户 |
+| 文档 › 隐私和协议（入口） | `docs/legal/index.html` | 用户 |
+| 文档 › 隐私和协议 › 隐私政策（正式文本） | `privacy/index.html` | 用户 |
+| 文档 › 隐私和协议 › 用户协议（正式文本） | `terms/index.html` | 用户 |
+| 文档 › 开发者 | `developers/index.html` | 开发者 |
 | 更新日志 | `changelog/index.html` | 用户 |
-| 开发者文档 | `developers/index.html` | 开发者 |
+| 社区（找人帮忙 / 用户 / 开发者 / 支持 / 守则），**暂时屏蔽** | `community/index.html` | 用户为主 |
 | 共用样式、脚本、标志 | `assets/` | — |
+
+联系方式：QQ 群 1139394677（答疑群）、QQ 1367557521、微信 hxhlx743、邮箱 1367557521@qq.com。写在“找人帮忙”（`docs/help/`）、每页页脚和两份正式文本的“联系我们”，改的时候几处一起改；仓库根目录的 `README.md`“联系我们”也有一份。
+
+视频账号（都叫 HXhlx）：页面上只放主页链接，不写号码。链接放在主页“视频”那段和“找人帮忙”的“视频评论”一行；仓库根目录的 `README.md`“联系我们”也有一份，改的时候一起改。
+
+| 平台 | 主页链接 |
+|---|---|
+| 抖音 | `https://www.iesdouyin.com/share/user/334711722090071?sec_uid=MS4wLjABAAAA17thD57ZeUVuIlvCfCOZRQjz2zeFmeFqq4pr8la6zVM` |
+| 快手（电脑） | `https://www.kuaishou.com/profile/3xtnice66x3pxsg` |
+| 快手（手机） | `https://v.m.chenzhongtech.com/fw/user/3xtnice66x3pxsg` |
+| B 站 | `https://space.bilibili.com/24053411` |
+
+手机上能不能直接打开 App，看浏览器（2026-12-08 在红米 K80 Pro 上点过）：
+
+| | Chrome | 小米浏览器 |
+|---|---|---|
+| 抖音 | 打开 App 里的主页 | 抖音手机网页，上面有“打开抖音”按钮 |
+| 快手 | 打开 App 里的主页 | 快手手机网页（可能先要拖滑块） |
+| B 站 | B 站手机网页，上面有“APP内打开”按钮 | 同左 |
+
+- 抖音这条是 App 认领的网址（Android 的 App Link），电脑上也是网页主页，所以只写一条。
+- 快手分两条：网页地址写在 `href`，手机地址写在 `data-phone-href`，`assets/site.js` 在手机上换过去。快手网页地址在手机上会跳到下载页；手机地址是 App 认领的网址，但在电脑上会弹滑块验证。
+- B 站 App 没有认领任何网址，网页链接都不会直接打开 App。`intent://space/24053411#Intent;scheme=bilibili;package=tv.danmaku.bili;S.browser_fallback_url=…;end` 在 Chrome 里能打开 App、没装时也会退回网页；但在小米浏览器里，没装 App 时点了没反应，所以没用。
+- 不要用“`intent://` 先试 App、过两秒再跳网页”：小米浏览器会先弹“是否打开”，网页察觉不到，两秒一到就把这个框冲掉了。
+
+### 导航和文档目录（参照 WorkBuddy）
+
+- 顶栏：主页 / 文档 / 更新日志。点“文档”展开下拉：左栏“使用与帮助”（使用说明、常见问题、找人帮忙、隐私和协议），右栏“参与开发”（开发者）。
+- 文档页左侧是同一棵目录树：一级是文档，二级是它的小标题（使用说明、开发者）或下级文档（隐私和协议 › 隐私政策、用户协议）；隐私政策和用户协议页里，再往下列出各条。当前文档那一级展开，别的收起（`assets/site.js`）。
+- **顶栏下拉和目录树在每页里各写了一份**（没有构建步骤）。增删文档或小标题时，下面几页一起改：`index.html`、`changelog/`、`community/`（只有顶栏）；`docs/`、`docs/faq/`、`docs/help/`、`docs/legal/`、`developers/`、`privacy/`、`terms/`（顶栏和目录树）。链接是相对路径，各页的 `../` 层数不同。
+
+### 社区暂时屏蔽
+
+`community/` 还在仓库里，但不上线：`deploy/deploy.ps1` 打包时跳过它，别的页面也不再链接它。原来指向社区的链接，反馈和找人帮忙改到了 `docs/help/`，“新手友好”和开 issue 改成开发者文档“贡献流程”里的 GitHub 链接。
+
+恢复时：
+
+1. 从 `deploy/deploy.ps1` 第 1 步的排除名单里去掉 `'community'`。
+2. 各页导航加回“社区”，页脚的链接按需加回。
+3. 社区页里的“群号即将公布”“账号即将公布”换成上面的联系方式和视频账号，导航和页脚跟别的页面对齐。
 
 本地预览：
 
@@ -19,11 +64,33 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 
 ## 文案口径
 
-见 `developers/index.html#copy`。要点：用户页面用白话，不出现 API、PR、MIT、供应商；不说实时字幕、秒回、医疗效果；隐私核验通过前不说“数据不出手机”；视觉功能不上站。
+改官网文字前，对一遍（这份只放仓库里，不上线）：
+
+- **正式名称：小蜗助手**（App 备案名称，也是项目正式名称，2026-12-07 定）。页面标题、导航、页脚、正文、两份协议都用全称“小蜗助手”。首页标题里的“小蜗小站”是网站名，不改。唤醒词也是“小蜗助手”。批量替换时当心变成“小蜗助手助手”“小蜗助手小站”。
+- **只写能做的、计划要做的。** 做不到的、还没做好的、缺点，都不写。
+- **隐私去向、联网费用、防骗提醒、免责，写进《隐私政策》《用户协议》，用正式语言**；介绍页和使用说明只放链接（`docs/legal/`、页脚）。
+- 计划写在两处，保持一致：主页“接下来要做”、更新日志最上面的“接下来”（`changelog/#next`）。做好了，从“接下来”删掉，写进新版本的“新增”。
+- 计划只写有依据的：开放共同体战略、开发路线、发起人定了的。没定的（比如苹果版）不写。
+- 2026-12-07 发起人定：“没听清，再放一遍”已做好，写进“现在就能用”；相机画面（拍照、录像）写进“接下来要做”（胸前相机在 `windows-zh-adapt` 分支，还没合入 `xiaowo-main`）。
+- 面向用户的页面用白话，不出现 API、PR、MIT、供应商等词（两份正式文本除外）。
+- 不说“实时字幕”“秒回”，不说医疗效果，不说“人人都能轻松上手”“适合老人、孩子”。和助听器、耳蜗的关系，写成“和你的助听器、耳蜗一起用”。
+- 隐私核验通过前，不说“数据不出手机”。
+- 不接受投资；支持以视频充电为主。
+
+### 排版：断行
+
+中文照常逐字换行，文字铺满页面宽度。不要给导语（`.lead`）这类文字设固定宽度。长的英文、数字、路径放不下时自动折行，页面不会左右滑。小标签（`.tag`）、表格行标题、顶栏的字不折行。
+
+### 改两份正式文本时
+
+- 先核对 App 的真实行为，再改文字；改完把“更新日期”改成当天。重大变化在官网显著提示。
+- 免除或限制责任的条款要加粗（《民法典》第 496 条的提示义务）。
+- 隐私政策写的事实和出处：原声默认留 7 天、最多 2 GB（`app/lib/backend/preferences.dart` `localAudioRecent`）；模型下载站点（`app/lib/local_backend/on_device_models.dart`）；权限（`app/android/app/src/main/AndroidManifest.xml`）；官网日志留约 11 天（主机 `/etc/logrotate.d/nginx`：每天轮换、留 10 份）；App 首启隐私说明（`consentDataMessageLocal`）。这些一变，隐私政策跟着改。
+- 运营者名称：现在写的是“小蜗助手项目”。个人信息保护法要求写明处理者的名称或姓名，备案时请换成备案主体的名称。
 
 ## 部署到腾讯云主机
 
-### 现在的状态（2026-12-05）
+### 现在的状态（2026-12-07）
 
 | 项 | 值 |
 |---|---|
@@ -33,7 +100,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 | nginx | 1.29.8，站点设置 `/etc/nginx/conf.d/xiaowo.conf` = `deploy/nginx-xiaowo.conf` |
 | 证书 | Let's Encrypt，`/etc/letsencrypt/live/xiaowozhushou.icu/`；`certbot-renew.timer` 每天两次检查，到期前自动续，续完 reload nginx |
 | 端口 | 安全组开了 80、443；主机 firewalld 开了 http、https |
-| 备案 | **还没有**。腾讯云会拦下没备案的域名：https 现在就打不开，http 随时可能被拦 |
+| 备案 | **还没有**。腾讯云已经拦下域名：http 跳到拦截页，https 连不上。现在只能用 http://124.223.94.248 打开 |
 
 备案拿到号以后：
 1. 重新部署，带上 `-Beian '你的ICP备案号'`，页脚就有备案号了。
@@ -75,6 +142,6 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 
 - 真实截图：放进 `assets/screens/`，替换主页 `.shot-frame` 为 `<img>`。
 - 一分钟演示视频：替换主页 `.video-frame`。
-- 答疑群号、联系邮箱、抖音 / 快手 / B 站账号（标着“即将公布”）。
 - 安装包下载地址（使用说明“怎么装”第 1 步）。
-- “再放一遍”上线后，去掉“还在做”标签，并写进更新日志。
+- 相机画面合入主分支、能用以后：从主页“接下来要做”和更新日志“接下来”删掉，写进新版本的“新增”和使用说明。
+- App 设置里“数据与隐私”的隐私链接还指向 omi 官网（`app/lib/pages/settings/data_privacy_page.dart`），域名能打开后改成 `https://xiaowozhushou.icu/privacy/`。
