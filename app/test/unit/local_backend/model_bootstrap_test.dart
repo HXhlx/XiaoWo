@@ -55,4 +55,31 @@ void main() {
     );
     expect(pending, isEmpty);
   });
+
+  test('fresh install (SenseVoice-first ASR) downloads SenseVoice, not whisper', () {
+    // Owner decision 2026-12-08: the backend's default ASR chain leads with
+    // local-sensevoice, so the onboarding/settings bootstrap must fetch the
+    // SenseVoice model (~240 MB) on a fresh install.
+    final catalog = [
+      _channel('local-sensevoice', requiresModel: true, caps: ['asr']),
+      _channel('local-whisper', requiresModel: true, caps: ['asr']),
+      _channel('local-stt', requiresModel: false, caps: ['asr']),
+    ];
+    final settings = ProviderSettings(
+      version: 1,
+      accounts: [_account('local-sensevoice'), _account('local-whisper')],
+      routing: const {
+        'asr': RouteChain(primary: 'local-sensevoice', fallbacks: ['local-whisper', 'local-stt']),
+      },
+    );
+    final pending = requiredModelChannels(
+      settings: settings,
+      catalog: catalog,
+      ready: const {},
+      includeVoiceWake: false,
+    );
+    expect(pending, contains('local-sensevoice'));
+    // local-stt is key-free (no model), so it is never a download.
+    expect(pending, isNot(contains('local-stt')));
+  });
 }
