@@ -1,0 +1,4 @@
+# Keep the local Flutter in sync with the version CI pins:
+# .github/workflows/repo-checks.yml and mobile-app-checks.yml.
+[tools]
+flutter = "3.47.9"

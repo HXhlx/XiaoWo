@@ -35,12 +35,9 @@ SHADOW_EXPIRY_GRACE_DAYS = 7
 SHADOW_KEY = re.compile(r"_MODE$")
 SHADOW_METRIC = re.compile(r"^[A-Za-z_][A-Za-z0-9_:.]*$")
 SHADOW_EXPIRY_PATH = "backend/config/shadow_expiry.py"
-# DEC-BTR-001 keeps these two fail-closed allocation controls as permanent
-# ops_kill flags: production declares 100 explicitly and zero withdraws the leg.
-OPS_KILL_DEFAULT_OFF_ALLOWLIST = frozenset({
-    "PARAKEET_STREAM_ALLOCATION_PERCENT",
-    "PARAKEET_WINDOW_ALLOCATION_PERCENT",
-})
+# DEC-BTR-001 kept two fail-closed Parakeet allocation controls as permanent
+# ops_kill flags; both retired with the Python backend (rebrand plan, line 39).
+OPS_KILL_DEFAULT_OFF_ALLOWLIST = frozenset()
 
 
 POSTHOG_ROLES = {"enable", "kill", "exposure", "payload"}
