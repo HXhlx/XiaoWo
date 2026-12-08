@@ -144,6 +144,7 @@ Community: [Code of Conduct](CODE_OF_CONDUCT.md). User support: [help.omi.me](ht
 | QQ 群（答疑群） | 1139394677 |
 | QQ | 1367557521 |
 | 微信 | hxhlx743 |
+| 邮箱 | [1367557521@qq.com](mailto:1367557521@qq.com) |
 | 视频 | [抖音](https://www.iesdouyin.com/share/user/334711722090071?sec_uid=MS4wLjABAAAA17thD57ZeUVuIlvCfCOZRQjz2zeFmeFqq4pr8la6zVM)、[快手](https://www.kuaishou.com/profile/3xtnice66x3pxsg)、[B 站](https://space.bilibili.com/24053411) |
 
 ## License
