@@ -163,8 +163,12 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     final path = _urlController.text;
     Future<bool> present() async {
       // "This phone" is ready if the shared SenseVoice model is on disk (the
-      // new default, owner decision 2026-12-09) or a whisper model is.
-      if (await isOnDeviceModelDownloaded('local-sensevoice')) return true;
+      // new default, owner decision 2026-12-09) or a whisper model is. A
+      // platform channel without path_provider (host/widget tests) reads as
+      // "not present" instead of throwing.
+      try {
+        if (await isOnDeviceModelDownloaded('local-sensevoice')) return true;
+      } catch (_) {}
       if (path.isEmpty) return false;
       return File(path).exists();
     }
@@ -1364,7 +1368,9 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
   /// The default phone model is SenseVoice (shared with the embedded backend),
   /// unless the reader explicitly picked a whisper size.
   Future<bool> _phoneModelPresent() async {
-    if (await isOnDeviceModelDownloaded('local-sensevoice')) return true;
+    try {
+      if (await isOnDeviceModelDownloaded('local-sensevoice')) return true;
+    } catch (_) {}
     final path = _urlController.text;
     return path.isNotEmpty && await File(path).exists();
   }
