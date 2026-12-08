@@ -17,7 +17,7 @@
 | 只支持安卓手机 | 本轮只跑 Android 相关：Flutter 单测、Android JVM 单测、端侧后端测试、两台真机。iOS、macOS、Windows 测试保留不动，不跑。 |
 | 去账号（`OMI_LOCAL_FORK=true`） | 新增「小蜗通道」：用发布用的 define 跑全量 Flutter 单测，减去排除清单。登录、订阅、推荐等上游用例只留在默认通道。 |
 | 后端端侧化；已删 Python 后端、web、插件、SDK、固件 | `tools/flutter_backend` 测试纳入必跑。已删目录里残留的测试文件删除，并清理指向它们的引用。 |
-| `backend-go/`（上游同步带进来的 Go 服务） | 不在已决删除清单里。本轮不跑、不删，列为待决。 |
+| `backend-go/`（上游同步带进来的 Go 服务） | 不在已决删除清单里。本轮不跑、不删，列为待决 → **已决定（2026-12-08）**：机主决定去掉，已整目录删除。 |
 | 模型本地化、供应商国产化 | 端侧 STT/TTS/LLM 路由测试纳入必跑；真机核对本地模型路径。 |
 | 品牌 omi → 小蜗 | 修正还在断言旧品牌文案的用例；新增品牌守卫：中英 ARB 的用户可见文案不含 "Omi"（白名单除外）。 |
 | 后台为主，前台是总管 | 真机：后台、熄屏持续记录；聊天能答「刚才说了什么」「要我做什么」，慢可以接受。 |
@@ -139,9 +139,9 @@ mise 已把 3.47.9 排进删除队列（2026-12-08 15:20），但被跟踪的配
 
 ## 9. 待决（不阻塞本轮）
 
-1. 原声保留天数：App 新装默认 7 天（`LocalAudioRetention.defaultDays`），端侧后端 30 天（`conversationAudioRetention`），需求文档写 1 小时到 7 天。
+1. 原声保留天数 → **已决定（2026-12-08）**：机主定为默认 7 天、可在设置里改、最长 30 天。一个用户设置（`localAudioRetentionDays`）同时决定手机上的原声和端侧后端存的原声；设置页给 1、3、7、14、30 天几档；去掉「始终保留」与「自动删除已同步副本 N 天」，两者合入这一个设置；之前选了「始终保留」的安装升级后按 30 天处理。原声保留的 2 GB 上限与「没上传、没确认的音频不删」保持不变。
 2. 手机麦克风批次通路（`POST /v2/sync-local-files`）不写 `conversation_audio`，手机单机会话可能无法「再听一遍」。D5 给出真机结论。
-3. `backend-go/`、`backend/` 里的非测试残留代码及 `backend-go-checks.yml` 是否整体删除。
+3. `backend-go/`、`backend/` 里的非测试残留代码及 `backend-go-checks.yml` 是否整体删除 → **已决定（2026-12-08）**：去掉 backend-go，整目录连同只为它服务的 workflow、测试脚本、ci-budget 与 AGENTS.md 预算条目一并删除；`backend/` 残留此前已由 H 删除。
 4. fork 的 GitHub 移动端检查全红（PR #9 七项失败），本轮不修 CI。
 5. （2026-12-07 已决）Flutter 版本冲突：仓库钩子和 CI 钉 3.44.5（Dart 3.12.2），fork 的 `pubspec.lock` 要 Dart ≥3.13；mise 默认的 3.50.2 编不了安卓。改为钉 3.47.9，随本 PR 合入。
 6. mise 默认是 3.50.2，编不了本仓库的安卓。仓库根目录的 `mise.toml` 合入后，在仓库里会自动用 3.47.9。
@@ -183,7 +183,7 @@ L5 的 16→8 收集错误是 A3 删除后端残留测试的直接结果；剩�
 **Feature-flag 登记（G、H）结论**：`config/feature-flags.yaml` 的重复 key 与 fork 缺 `origin/main` 的登记检查已理顺，两种写法 `python3 scripts/check_feature_flag_registry.py` 与 `PRE_PUSH_BASE_BRANCH=xiaowo-main python3 scripts/check_feature_flag_registry.py` 均 exit 0。
 
 - G（`b446df5a4c`）按代码读不读判定 14 个重复 key：`clients_refactor` 保留（`client_refactor_flags.dart:17` 读）；其余 13 个退役（`onboarding-variant`、`clients_boundary_evidence`、`clients_from_segments_chunks`、`custody_capture_committed_release`、`desktop-contextual-upsells`、`desktop-plan-storefront`、`mobile-chat-apps`、`mobile-contextual-upsells`、`mobile-on-device-overflow`、`mobile-plan-storefront`、`paywall-variant`、`screen_activity_lossless_sync`、`summary-generation-v2`，全仓无读取）。纯删登记行，不改运行行为。
-- H（`635579485f` 等）：`OPS_KILL_DEFAULT_OFF_ALLOWLIST` 清空（`PARAKEET_*` 属已删后端、无读取），`test_dec_btr_001` 改用虚构 allowlist、两条断言保留；`clients_refactor` 的 Dart 端 `serving` 固定 `false`（与 macOS `ClientRefactorFlags.swift` 一致，执行 2026-11-30 退役记录，fork 无 PostHog key 本就是 false）；`mobile-session-replay` 加 extension 到 2026-12-09；9 个只被已删 Python 后端读的 key 移到 `retired:`；9 个被 `ac6cdbdbff` 误删、但 `reliability_flags.dart` 仍读的 key 从 `7a93090c0d` 原样恢复到 `flags:`。登记文档用 `render_feature_flag_registry.py --as-of 2026-11-30` 重生成，未手改。
+- H（`635579485f` 等）：`OPS_KILL_DEFAULT_OFF_ALLOWLIST` 清空（`PARAKEET_*` 属已删后端、无读取），`test_dec_btr_001` 改用虚构 allowlist、两条断言保留；`clients_refactor` 的 Dart 端 `serving` 固定 `false`（与 macOS `ClientRefactorFlags.swift` 一致，执行 2026-11-30 退役记录，fork 无 PostHog key 本就是 false）；`mobile-session-replay` 当时加 extension 到 2026-12-09，**2026-12-08 机主决定不保留**（见 §10.9，已退役删除）；9 个只被已删 Python 后端读的 key 移到 `retired:`；9 个被 `ac6cdbdbff` 误删、但 `reliability_flags.dart` 仍读的 key 从 `7a93090c0d` 原样恢复到 `flags:`。登记文档用 `render_feature_flag_registry.py --as-of 2026-11-30` 重生成，未手改。
 - 登记检查基线（`6e2668c82b`）：fork 无 `origin/main`，改为依次取 `origin/$PRE_PUSH_BASE_BRANCH`、`origin/main`、`origin/HEAD`；上游有 `origin/main` 时行为不变。
 
 ### 10.3 新增用例（A4）
@@ -246,13 +246,21 @@ R-01（手机麦批次全部解码失败，opus 未在 worker isolate 初始化�
 - D6 总管问答：无 LLM 路由（两台 `{"llm":[]}`），Blocked，不填密钥。
 - 平板 uiautomator 不暴露文本（R-03）：平板断言以截图 + 后端 JSON 为准。
 - 真人近距离说话：仍为外放拾音；>4 min 单段连续上传、低电量/省电、挂坠 BLE 并发未测。
-- iOS / 桌面 / `backend-go/**` / `backend-go-checks.yml`：不在范围，保留不动。
+- iOS / 桌面：不在范围，保留不动。`backend-go/` 与 `backend-go-checks.yml` 已由机主 2026-12-08 决定删除。
 - 首次装包后一次同意页/声纹引导（B1 观察项）：再 `install -r` 不再出现，inode/firstInstallTime 未变，未确认是既有状态还是引导状态。
 
 ### 10.8 待决（除 §9 外，Z 追加）
 
 a. 登记里来自上游的 review、ramp 期限从 2026-12-15 起陆续过期（最早 `custody_durable_audio_release`），之后触发该检查的推送会再次失败，需机主定 fork 怎么处理这些期限。
-b. `backend-go`：`backend-go/docs/port-map.yaml` 还列着 340 条已删后端路径；`.github/workflows/backend-go-checks.yml` 的 `paths` 还含 `backend/**/*.py`。
+b. ~~`backend-go`~~ **已决定（2026-12-08）**：整目录删除，`backend-go-checks.yml`、`go_port_tasks.py` 与其测试一并删除，`ci-budget.yaml` 的三条 job 与该 workflow 条目、`check_agents_md_lean.py` 的预算条目同时移除，问题随之消失。
 c. `product/failure-classes.md` 等文档还提到已删的后端路径。
 d. 20 个 failure-class 因守卫文件被删而现无 artifact（保持 `status: open`），文档未定义「因守卫被删而退役」流程，待决定是否走 lifecycle PR。
 e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFoundError`（append-only 契约保护），需独立 lifecycle PR。
+
+### 10.9 机主 2026-12-08 的三个决定（J 阶段落实）
+
+机主 2026-12-08 原话：「原声默认7天，可在设置中配置，最长30天。backend-go去掉。mobile-session-replay不保留。」
+
+- **mobile-session-replay 不保留**：删除 `session_replay.dart`、`session_replay_gate.dart`、`session_replay_test.dart` 与对应 changelog；`main.dart`、`production_shell.dart` 去掉 `SessionReplayScope`；`posthog_adapter.dart` 改为固定 `config.sessionReplay = false`；`mobile-session-replay` 移入 `retired:`（2026-12-08，原因「机主 2026-12-08 决定不保留：小蜗不做录屏回放，代码已删除」）；登记文档用渲染脚本重生成，`check_feature_flag_registry.py`（含 prepush 模式）exit 0。
+- **backend-go 去掉**：整目录 298 个 tracked 文件 + `backend-go-checks.yml`、`go_port_tasks.py`、`test_go_port_tasks.py` 删除；`ci-budget.yaml` 清掉三条 job 与 workflow、`check_agents_md_lean.py` 去掉 `backend-go/AGENTS.md` 预算条目。
+- **原声保留**：一个设置 `localAudioRetentionDays` 决定手机原声与端侧后端原声的清理天数，默认 7、设置页给 1、3、7、14、30，最长 30。端侧后端经 `LocalBackendServer.start(audioRetentionDays:)` 与 `POST /v1/users/audio-retention` 拿到同一设置，独立运行时默认 7，越界 clamp 到边界。去掉「始终保留」与「自动删除已同步副本 N 天」，「始终保留」升级后按 30 天；2 GB 上限与「没上传、没确认的音频不删」不变。相关 invariant `INV-CAP-1`（`product/invariants/pendant-audio-retention.md`）未改变本轮的捕获/保留边界，PR 正文引用它。
