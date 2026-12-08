@@ -18,7 +18,7 @@ void main() {
   group('catalog', () {
     test('local channels are key-free and first in the list', () {
       final ids = kProviderCatalog.map((d) => d.id).toList();
-      expect(ids.take(4), ['local-stt', 'local-whisper', 'local-sensevoice', 'local-tts']);
+      expect(ids.take(4), ['local-stt', 'local-whisper', 'local-sensevoice', 'local-asr-system']);
       for (final id in ids.take(4)) {
         expect(descriptorOf(id)!.requiresKey, isFalse);
       }
@@ -166,19 +166,24 @@ void main() {
 
     test('fresh install activates exactly the key-free channels', () {
       // local-llm needs its model downloaded first: chat stays cloud-only
-      // until a key is added or the model lands.
+      // until a key is added or the model lands. local-asr-system is key-free
+      // with requiresModel=false, so it activates everywhere; on a host
+      // without a recognizer the call throws and the chain moves on.
       expect(router.activatedFor(ProviderCapability.llm), isEmpty);
       expect(router.activatedFor(ProviderCapability.vision), isEmpty);
-      expect(router.activatedFor(ProviderCapability.asr), ['local-stt']);
+      expect(router.activatedFor(ProviderCapability.asr), ['local-stt', 'local-asr-system']);
       expect(router.activatedFor(ProviderCapability.tts), ['local-tts', 'edge']);
       expect(router.activatedFor(ProviderCapability.realtime), isEmpty);
     });
 
     test('adding a key activates a cloud card in the unified picker', () {
       router.save(router.settings.withAccount(ProviderAccount(id: 'siliconflow')));
-      expect(router.activatedFor(ProviderCapability.asr), ['local-stt']);
+      expect(router.activatedFor(ProviderCapability.asr), ['local-stt', 'local-asr-system']);
       router.keys.setKey('siliconflow', 'sk-test');
-      expect(router.activatedFor(ProviderCapability.asr), containsAll(['local-stt', 'siliconflow']));
+      expect(
+        router.activatedFor(ProviderCapability.asr),
+        containsAll(['local-stt', 'local-asr-system', 'siliconflow']),
+      );
     });
 
     test('resolve follows primary then fallbacks and skips unactivated', () {

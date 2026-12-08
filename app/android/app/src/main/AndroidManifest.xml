@@ -240,5 +240,21 @@
             android:stopWithTask="false"
             android:exported="false" />
 
+        <!-- XiaoWo screen awareness — reads the node tree on demand for chat
+             Q&A and accessible read-out. Enabled only by the user in system
+             settings; never speaks, never grabs focus, TalkBack coexists. -->
+        <service
+            android:name="com.friend.ios.a11y.XwAccessibilityService"
+            android:exported="true"
+            android:label="@string/xiaowo_accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/xiaowo_accessibility_service" />
+        </service>
+
     </application>
 </manifest>

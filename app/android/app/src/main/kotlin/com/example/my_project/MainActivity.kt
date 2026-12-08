@@ -50,6 +50,10 @@ class MainActivity: FlutterActivity() {
         com.friend.ios.ondevice.PhoneBatteryChannel.register(this, flutterEngine)
         // On-device live preview for local-preview listen sessions (display only).
         com.friend.ios.livepreview.LivePreviewPlugin.register(this, flutterEngine)
+        // Screen-awareness accessibility bridge (service enabled by user in system settings).
+        com.friend.ios.a11y.XwAccessibilityPlugin.register(this, flutterEngine)
+        // One-shot system recognizer for the embedded backend's local-asr-system card.
+        com.friend.ios.a11y.SystemAsrPlugin.register(this, flutterEngine)
 
         // Register Phone Calls Plugin
         PhoneCallsPlugin.registerWith(flutterEngine, this)
