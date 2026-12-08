@@ -37,11 +37,6 @@ BUDGETS: dict[str, tuple[int, int]] = {
     # desktop/macos/docs/ owners; budget lowered to the trimmed size + headroom.
     "desktop/macos/AGENTS.md": (380, 32_000),
     "desktop/windows/AGENTS.md": (127, 6_950),
-    # Present since the upstream sync but never budgeted; surfaced when the
-    # phase-one test refresh deleted backend/testing/pipeline_lab/AGENTS.md and
-    # selected this check. Size at fix time; the pending backend-go decision
-    # (PLAN §9.3) will remove the file and then the entry.
-    "backend-go/AGENTS.md": (54, 3_689),
 }
 
 SKIP_PARTS = {"node_modules", ".build", ".git"}
