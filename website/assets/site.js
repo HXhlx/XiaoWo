@@ -6,16 +6,19 @@
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 隐私模式 */ } },
   };
 
-  // 字号：标准 → 大 → 特大
+  // 字号：标准、大、特大。A− 调小一档，A+ 调大一档，到头就停：那个按钮变灰，点了不动。
+  // 用 aria-disabled 而不用 disabled：焦点留在按钮上，键盘用户不会跳回页面开头
   const sizes = ["", "lg", "xl"];
-  const sizeLabel = { "": "字号 标准", lg: "字号 大", xl: "字号 特大" };
+  const sizeName = { "": "标准", lg: "大", xl: "特大" };
   const applySize = (s) => {
     if (s) root.dataset.size = s; else delete root.dataset.size;
-    document.querySelectorAll("[data-action=size]").forEach((b) => {
-      b.setAttribute("aria-label", sizeLabel[s] + "，点按切换");
-    });
+    const i = sizes.indexOf(s);
+    document.querySelectorAll(".size-btns").forEach((g) => g.setAttribute("aria-label", "字号：" + sizeName[s]));
+    document.querySelectorAll("[data-action=size-down]").forEach((b) => b.setAttribute("aria-disabled", String(i === 0)));
+    document.querySelectorAll("[data-action=size-up]").forEach((b) => b.setAttribute("aria-disabled", String(i === sizes.length - 1)));
   };
-  applySize(store.get("xw-size") || "");
+  const savedSize = store.get("xw-size");
+  applySize(sizes.includes(savedSize) ? savedSize : "");
 
   // 主题：跟随系统 → 深色 → 浅色
   const themes = ["", "dark", "light"];
@@ -32,8 +35,10 @@
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-action]");
     if (!btn) return;
-    if (btn.dataset.action === "size") {
-      const next = sizes[(sizes.indexOf(root.dataset.size || "") + 1) % sizes.length];
+    if (btn.dataset.action === "size-up" || btn.dataset.action === "size-down") {
+      if (btn.getAttribute("aria-disabled") === "true") return;
+      const next = sizes[sizes.indexOf(root.dataset.size || "") + (btn.dataset.action === "size-up" ? 1 : -1)];
+      if (next === undefined) return;
       store.set("xw-size", next); applySize(next);
     }
     if (btn.dataset.action === "theme") {

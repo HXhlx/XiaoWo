@@ -42,7 +42,10 @@
       </ul>
     </nav>
     <div class="tools">
-      <button class="icon-btn" data-action="size" type="button" aria-label="字号 标准，点按切换">A<span aria-hidden="true">+</span></button>
+      <div class="size-btns" role="group" aria-label="字号">
+        <button class="icon-btn" data-action="size-down" type="button" aria-label="字号调小" title="字号调小">A<span aria-hidden="true">−</span></button>
+        <button class="icon-btn" data-action="size-up" type="button" aria-label="字号调大" title="字号调大">A<span aria-hidden="true">+</span></button>
+      </div>
       <button class="icon-btn" data-action="theme" type="button">跟随系统</button>
     </div>
   </div>

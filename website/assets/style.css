@@ -133,13 +133,22 @@ pre code { background: none; padding: 0; }
 .menu-card { display: block; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
 .menu-card:hover { border-color: var(--text-3); color: inherit; }
 .menu-card .go { display: inline-block; margin-top: 0.6rem; font-size: 0.85rem; color: var(--text-2); }
-.nav .tools { margin-left: auto; display: flex; gap: 0.4rem; align-items: center; }
+/* 顶栏按钮的大小固定，不跟着字号变：调大以后 A− 还在原处，顶栏也不会多挤出一行 */
+.nav .tools { margin-left: auto; display: flex; gap: 7px; align-items: center; }
 .icon-btn {
-  min-width: 44px; height: 44px; padding: 0 0.7rem;
+  min-width: 44px; height: 44px; padding: 0 12px;
   border: 1px solid var(--border); background: transparent; color: var(--text-2);
-  border-radius: 999px; font: inherit; font-size: 0.85rem; cursor: pointer;
+  border-radius: 999px; font: inherit; font-size: 14.5px; cursor: pointer;
 }
 .icon-btn:hover { color: var(--text); border-color: var(--text-3); }
+/* 字号：A− 和 A+ 连成一个胶囊；到头的那个变灰、不响应 */
+.size-btns { display: inline-flex; }
+.size-btns .icon-btn { position: relative; padding: 0 8px; } /* 两个各 44px 宽，比原来只多一个按钮 */
+.size-btns .icon-btn:first-child { border-radius: 999px 0 0 999px; }
+.size-btns .icon-btn:last-child { border-radius: 0 999px 999px 0; margin-left: -1px; }
+.size-btns .icon-btn:hover, .size-btns .icon-btn:focus-visible { z-index: 1; }
+.icon-btn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.icon-btn[aria-disabled="true"]:hover { color: var(--text-2); border-color: var(--border); }
 /* 顶栏的字和按钮上的字不折行 */
 .brand, .nav nav > ul > li > a, .nav details.menu > summary, .icon-btn { white-space: nowrap; }
 @media (max-width: 760px) {
