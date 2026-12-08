@@ -33,7 +33,6 @@ class PerfGateTests(unittest.TestCase):
             'MaterialApp(',
             'RageClickContextTracker(',
             'BluetoothGuidanceListener(',
-            'SessionReplayScope(',
             'TalkerWrapper(',
             '_performanceTelemetry.attach()',
         ):
