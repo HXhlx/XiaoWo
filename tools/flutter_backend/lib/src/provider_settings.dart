@@ -188,8 +188,14 @@ class ProviderRouting {
   /// Local defaults so a fresh install keeps the single-channel behaviour.
   /// The on-device LLM stays opt-in: cloud cards are the default chat path,
   /// and users explicitly select local-llm for offline or private use.
+  ///
+  /// ASR leads with `local-sensevoice` (sherpa-onnx int8): the owner chose
+  /// SenseVoice as the phone's default on-device recognizer (2026-12-08), and
+  /// it beats whisper on Chinese speech and room noise. `local-whisper` and
+  /// `local-stt` follow as the fallback: both are whisper surfaces, so a phone
+  /// that has only whisper downloaded still transcribes instead of failing.
   factory ProviderRouting.localDefaults() => ProviderRouting(
-    asr: RouteChain(primary: 'local-stt', fallbacks: ['siliconflow', 'unisound']),
+    asr: RouteChain(primary: 'local-sensevoice', fallbacks: ['local-whisper', 'local-stt', 'siliconflow', 'unisound']),
     tts: RouteChain(primary: 'local-tts', fallbacks: ['local-tts-sherpa', 'unisound']),
     realtime: RouteChain(),
     llm: RouteChain(primary: '', fallbacks: ['modelscope', 'siliconflow', 'unisound', 'xfyun']),
@@ -336,10 +342,29 @@ class ProviderSettings {
       return ProviderSettings.defaults();
     }
     try {
-      return ProviderSettings.fromJson(jsonDecode(text));
+      return _migrateAsrDefault(ProviderSettings.fromJson(jsonDecode(text)));
     } catch (_) {
       return ProviderSettings.defaults();
     }
+  }
+
+  /// The ASR chain the pre-2026-12-08 build persisted by default:
+  /// `local-stt` primary with exactly `[siliconflow, unisound]` fallbacks. An
+  /// untouched routing still looks like this, so an upgrade to the SenseVoice
+  /// default can move it without overruling a choice the reader made.
+  static const _legacyAsrChain = ['local-stt', 'siliconflow', 'unisound'];
+
+  /// Applies the owner's 2026-12-08 "default on-device transcription to
+  /// SenseVoice" to an install that never changed its ASR chain. A routing
+  /// that differs from the legacy default is an explicit choice and is left
+  /// alone (fresh installs already decode to the new default).
+  static ProviderSettings _migrateAsrDefault(ProviderSettings settings) {
+    final chain = settings.routing.asr.chain;
+    if (chain.length != _legacyAsrChain.length) return settings;
+    for (var i = 0; i < chain.length; i++) {
+      if (chain[i] != _legacyAsrChain[i]) return settings;
+    }
+    return settings.copyWith(routing: ProviderRouting.localDefaults());
   }
 }
 
