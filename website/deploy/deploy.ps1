@@ -4,7 +4,7 @@
   把小蜗官网传到云主机（如腾讯云），换上新版本。
 
 .DESCRIPTION
-  1. 打包 website/（不含 deploy/ 和 README.md），把页脚的 <!-- beian --> 换成备案号。
+  1. 打包 website/（不含 deploy/、README.md 和暂时屏蔽的 community/），把页脚的 <!-- beian --> 换成备案号。
   2. 用 scp 传到主机，解到 <WebRoot>/releases/<时间>/。
   3. 把 <WebRoot>/current 指到新版本，只留最近 5 版。
   主机上 <WebRoot>/current 若是普通目录（比如原有网站），第 3 步会停下，不覆盖。
@@ -58,8 +58,9 @@ $site  = Join-Path $stage 'site'
 $utf8  = [Text.UTF8Encoding]::new($false)
 
 # ---- 1. 复制网站 ----
+# community/：社区暂时屏蔽，不上线。恢复的步骤见 website/README.md。
 New-Item -ItemType Directory -Force $site | Out-Null
-Get-ChildItem $src -Force | Where-Object Name -notin 'deploy', 'README.md' |
+Get-ChildItem $src -Force | Where-Object Name -notin 'deploy', 'README.md', 'community' |
     Copy-Item -Destination $site -Recurse
 
 # ---- 2. 填备案号（工信部要求放在首页底部中间，链接到备案系统） ----
