@@ -36,7 +36,7 @@ SHADOW_KEY = re.compile(r"_MODE$")
 SHADOW_METRIC = re.compile(r"^[A-Za-z_][A-Za-z0-9_:.]*$")
 SHADOW_EXPIRY_PATH = "backend/config/shadow_expiry.py"
 # DEC-BTR-001 kept two fail-closed Parakeet allocation controls as permanent
-# ops_kill flags; both retired with the Python backend (REBRAND-TODO.md line 39).
+# ops_kill flags; both retired with the Python backend (rebrand plan, line 39).
 OPS_KILL_DEFAULT_OFF_ALLOWLIST = frozenset()
 
 
