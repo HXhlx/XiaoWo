@@ -1,6 +1,6 @@
 # Referral widget configurations
 
-Use the repository-pinned Flutter 3.44.5 from `app/`:
+Use the repository-pinned Flutter 3.47.9 from `app/`:
 
 ```sh
 flutter test test/widgets/referral/referral_page_test.dart

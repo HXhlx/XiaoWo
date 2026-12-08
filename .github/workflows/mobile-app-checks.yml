@@ -113,7 +113,7 @@ jobs:
           channel: stable
           # Match repo-checks.yml so dependency resolution cannot drift when
           # the stable channel advances beyond the repository's lockfile.
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
 
       # flutter-action already caches the SDK and ~/.pub-cache. build_runner's
@@ -192,7 +192,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
 
       - name: Cache build_runner state
@@ -334,7 +334,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
 
       - name: Resolve Flutter dependencies
@@ -415,7 +415,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
 
       - name: Cache build_runner state
@@ -554,7 +554,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
 
       - name: Cache build_runner state
@@ -664,7 +664,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
       - uses: gradle/actions/setup-gradle@v6
         with:
@@ -822,7 +822,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
 
       - name: Cache build_runner state
@@ -957,7 +957,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
 
       - name: Cache build_runner state
@@ -1017,7 +1017,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
 
       - name: Cache build_runner state

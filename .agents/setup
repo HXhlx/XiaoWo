@@ -102,7 +102,7 @@ run_install mcp mcp/uv.lock mcp/pyproject.toml -- mcp/.venv/bin/python \
   bash -c 'cd mcp && uv sync --frozen'
 
 # Flutter is not in the orb base image; install the CI-pinned stable build.
-FLUTTER_VERSION="3.44.5"
+FLUTTER_VERSION="3.47.9"
 FLUTTER_ROOT="/opt/flutter"
 # /opt is root-owned in the orb; stage extraction with sudo when needed.
 FLUTTER_PARENT="/opt"
