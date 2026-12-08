@@ -168,7 +168,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
       // "not present" instead of throwing.
       try {
         if (await isOnDeviceModelDownloaded('local-sensevoice')) return true;
-      } catch (_) {}
+      } catch (_) {} // omi-ux-allow: silent-catch -- a missing path channel means "no model", not a reader-facing failure
       if (path.isEmpty) return false;
       return File(path).exists();
     }
@@ -1370,7 +1370,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
   Future<bool> _phoneModelPresent() async {
     try {
       if (await isOnDeviceModelDownloaded('local-sensevoice')) return true;
-    } catch (_) {}
+    } catch (_) {} // omi-ux-allow: silent-catch -- a missing path channel means "no model", not a reader-facing failure
     final path = _urlController.text;
     return path.isNotEmpty && await File(path).exists();
   }
