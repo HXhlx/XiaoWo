@@ -77,16 +77,17 @@ void main() {
     String conversationId,
     int index,
     (double, double) span,
-  ) => TranscriptSegment(
-    id: '$conversationId-s$index',
-    text: 'words',
-    speaker: 'SPEAKER_00',
-    isUser: false,
-    personId: null,
-    start: span.$1,
-    end: span.$2,
-    translations: [],
-  );
+  ) =>
+      TranscriptSegment(
+        id: '$conversationId-s$index',
+        text: 'words',
+        speaker: 'SPEAKER_00',
+        isUser: false,
+        personId: null,
+        start: span.$1,
+        end: span.$2,
+        translations: [],
+      );
 
   /// A conversation whose saved transcript has one segment per [spans] entry, in seconds from [startedAt].
   ServerConversation conversation(
@@ -95,15 +96,16 @@ void main() {
     List<(double, double)> spans, {
     DateTime? createdAt,
     bool hasStart = true,
-  }) => ServerConversation(
-    id: id,
-    createdAt: createdAt ?? startedAt,
-    startedAt: hasStart ? startedAt : null,
-    structured: Structured('fixture', 'fixture'),
-    transcriptSegments: [
-      for (final (i, span) in spans.indexed) segment(id, i, span),
-    ],
-  );
+  }) =>
+      ServerConversation(
+        id: id,
+        createdAt: createdAt ?? startedAt,
+        startedAt: hasStart ? startedAt : null,
+        structured: Structured('fixture', 'fixture'),
+        transcriptSegments: [
+          for (final (i, span) in spans.indexed) segment(id, i, span),
+        ],
+      );
 
   /// Streams the pendant for [seconds] while the server sends [spans] as live segments of conversation
   /// [id], each two seconds after it ends, as transcription does. When [anchorEstimates] is given it
@@ -138,8 +140,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 15));
       final wals = await world.wal.syncs.phone.getAllWals();
       final now = [
-        for (final wal in wals)
-          '${wal.id}:${wal.status.name}:${wal.conversationId}',
+        for (final wal in wals) '${wal.id}:${wal.status.name}:${wal.conversationId}',
         'uploads=${world.uploads.attempts.length}',
       ].join(',');
       if (now == last && i >= 3) return;
@@ -163,8 +164,7 @@ void main() {
     }
     final wals = await world.wal.syncs.phone.getAllWals();
     final state = [
-      for (final wal in wals)
-        '${wal.timerStart}+${wal.seconds}s ${wal.status.name} conv=${wal.conversationId}',
+      for (final wal in wals) '${wal.timerStart}+${wal.seconds}s ${wal.status.name} conv=${wal.conversationId}',
     ];
     fail('WALs never reached "$expectation": ${state.join('; ')}');
   }
@@ -206,15 +206,14 @@ void main() {
 
   /// Names of the audio files physically on disk.
   Set<String> audioFilesOnDisk() => {
-    for (final entity in directory.listSync())
-      if (entity is File && entity.path.endsWith('.bin'))
-        entity.uri.pathSegments.last,
-  };
+        for (final entity in directory.listSync())
+          if (entity is File && entity.path.endsWith('.bin')) entity.uri.pathSegments.last,
+      };
 
   /// WAL statuses persisted in the durable index, by WAL id.
   Future<Map<String, WalStatus>> persistedStatuses() async => {
-    for (final wal in await WalFileManager.loadWals()) wal.id: wal.status,
-  };
+        for (final wal in await WalFileManager.loadWals()) wal.id: wal.status,
+      };
 
   /// Waits until every stamped WAL is judged, then splits them: covered copies
   /// retained-synced vs uncovered copies still miss and marked for repair.
@@ -225,9 +224,7 @@ void main() {
           wals.isNotEmpty &&
           wals.every(
             (wal) =>
-                (wal.status == WalStatus.synced &&
-                    wal.syncedAt > 0 &&
-                    !wal.keptForTranscriptRecovery) ||
+                (wal.status == WalStatus.synced && wal.syncedAt > 0 && !wal.keptForTranscriptRecovery) ||
                 (wal.status == WalStatus.miss && wal.keptForTranscriptRecovery),
           ),
     );
@@ -262,12 +259,8 @@ void main() {
     final expectedIds = expected.map((wal) => wal.id).toSet();
     await walsReach(
       'uploaded copies synced and markers cleared in the saved index',
-      (wals) => wals
-          .where((wal) => expectedIds.contains(wal.id))
-          .every(
-            (wal) =>
-                wal.status == WalStatus.synced &&
-                !wal.keptForTranscriptRecovery,
+      (wals) => wals.where((wal) => expectedIds.contains(wal.id)).every(
+            (wal) => wal.status == WalStatus.synced && !wal.keptForTranscriptRecovery,
           ),
     );
     final attempts = world.uploads.attempts.length;
@@ -301,8 +294,7 @@ void main() {
       (sum, wal) => sum + walAudioSeconds(wal),
     );
     await telemetryReaches(
-      () =>
-          world.coverageEvents.any((event) => event['phase'] == 'confirmation'),
+      () => world.coverageEvents.any((event) => event['phase'] == 'confirmation'),
     );
     final confirmation = world.coverageEvents.lastWhere(
       (event) => event['phase'] == 'confirmation',
@@ -312,16 +304,13 @@ void main() {
     expect(confirmation['kept_count'], hole.length);
     expect(confirmation['kept_seconds'], holeSeconds);
     expect(confirmation['kept_uploaded_count'], 0);
-    if (failClosedReason != null)
-      expect(confirmation['fail_closed_reason'], failClosedReason);
+    if (failClosedReason != null) expect(confirmation['fail_closed_reason'], failClosedReason);
 
     await expectRecoveryUploads(convId, hole);
     await telemetryReaches(
       () => world.coverageEvents.any((event) => event['phase'] == 'upload'),
     );
-    final uploadedCount = world.coverageEvents
-        .where((event) => event['phase'] == 'upload')
-        .fold<int>(
+    final uploadedCount = world.coverageEvents.where((event) => event['phase'] == 'upload').fold<int>(
           0,
           (sum, event) => sum + (event['kept_uploaded_count'] as int),
         );
@@ -384,9 +373,7 @@ void main() {
         origin.add(serverSkew),
         fullSpans,
         hasStart: hasStart,
-        createdAt: hasStart
-            ? null
-            : origin.subtract(const Duration(minutes: 10)),
+        createdAt: hasStart ? null : origin.subtract(const Duration(minutes: 10)),
       ),
     );
     final (covered, hole) = await judgedWals();
@@ -429,9 +416,7 @@ void main() {
         origin.add(serverSkew),
         spans,
         hasStart: hasStart,
-        createdAt: hasStart
-            ? null
-            : origin.subtract(const Duration(minutes: 10)),
+        createdAt: hasStart ? null : origin.subtract(const Duration(minutes: 10)),
       ),
     );
     final (covered, hole) = await judgedWals();
@@ -482,9 +467,7 @@ void main() {
           expect(world.uploads.attempts, isEmpty);
           expect(audioFilesOnDisk(), containsAll(before));
           expect(
-            (await persistedStatuses()).values
-                .where((s) => s == WalStatus.synced)
-                .length,
+            (await persistedStatuses()).values.where((s) => s == WalStatus.synced).length,
             covered.length,
           );
         },
@@ -510,11 +493,11 @@ void main() {
       const CustomSttConfig(provider: SttProvider.omi),
     );
     world.processOutcome = () async => InProgressProcessOutcome(
-      response: CreateConversationResponse(
-        messages: [],
-        conversation: conversation('processed', origin, [(0, 60)]),
-      ),
-    );
+          response: CreateConversationResponse(
+            messages: [],
+            conversation: conversation('processed', origin, [(0, 60)]),
+          ),
+        );
     await world.controller.forceProcessingCurrentConversation();
     final (covered, kept) = await judgedWals();
     expect(covered, isNotEmpty);
@@ -566,12 +549,14 @@ void main() {
     );
     await expectRecoveryUploads('c1', hole);
     expect(audioFilesOnDisk(), retainedNames);
-    expect(await persistedStatuses(), {
-      for (final wal in [...covered, ...hole]) wal.id: WalStatus.synced,
-    }, reason: 'the durable index agrees every judged copy is synced');
+    expect(
+        await persistedStatuses(),
+        {
+          for (final wal in [...covered, ...hole]) wal.id: WalStatus.synced,
+        },
+        reason: 'the durable index agrees every judged copy is synced');
     await telemetryReaches(
-      () =>
-          world.coverageEvents.any((event) => event['phase'] == 'confirmation'),
+      () => world.coverageEvents.any((event) => event['phase'] == 'confirmation'),
     );
     final confirmation = world.coverageEvents.lastWhere(
       (event) => event['phase'] == 'confirmation',
@@ -590,14 +575,17 @@ void main() {
     );
     // The 86..131 hole keeps chunks 90–120 miss; chunks fully inside the 60..78
     // and 139..164 silences also stay miss (no overlap), tolerated only at edges.
-    expect(offsetsOf(hole, origin), [
-      70,
-      90,
-      100,
-      110,
-      120,
-      150,
-    ], reason: 'the 10s chunks with no transcript overlap stay miss');
+    expect(
+        offsetsOf(hole, origin),
+        [
+          70,
+          90,
+          100,
+          110,
+          120,
+          150,
+        ],
+        reason: 'the 10s chunks with no transcript overlap stay miss');
     expect(offsetsOf(covered, origin), [
       for (var t = 0; t <= 200; t += 10)
         if (t != 70 && (t < 90 || t > 120) && t != 150) t,
@@ -608,9 +596,12 @@ void main() {
       reason: 'covered copies are retained, not deleted; hole copies stay for repair',
     );
     await expectRecoveryUploads('c1', hole);
-    expect(await persistedStatuses(), {
-      for (final wal in [...covered, ...hole]) wal.id: WalStatus.synced,
-    }, reason: 'the durable index agrees');
+    expect(
+        await persistedStatuses(),
+        {
+          for (final wal in [...covered, ...hole]) wal.id: WalStatus.synced,
+        },
+        reason: 'the durable index agrees');
   });
 
   test('pendant: a transcript missing the opening keeps the opening and uploads it', () async {
@@ -639,18 +630,21 @@ void main() {
         176,
         fullSpans.where((span) => span.$2 <= 86).toList(),
       );
-      expect(offsetsOf(hole, origin), [
-        70,
-        90,
-        100,
-        110,
-        120,
-        130,
-        140,
-        150,
-        160,
-        170,
-      ], reason: 'the tail chunks and the silence-only chunk at 60 stay miss');
+      expect(
+          offsetsOf(hole, origin),
+          [
+            70,
+            90,
+            100,
+            110,
+            120,
+            130,
+            140,
+            150,
+            160,
+            170,
+          ],
+          reason: 'the tail chunks and the silence-only chunk at 60 stay miss');
       expect(offsetsOf(covered, origin), [
         for (var t = 0; t <= 80; t += 10)
           if (t != 70) t,
@@ -700,9 +694,7 @@ void main() {
       final talkStartSeconds = talkStart.millisecondsSinceEpoch ~/ 1000;
       expect(
         hole.every(
-          (wal) =>
-              wal.timerStart < talkStartSeconds ||
-              wal.timerStart + wal.seconds > talkStartSeconds,
+          (wal) => wal.timerStart < talkStartSeconds || wal.timerStart + wal.seconds > talkStartSeconds,
         ),
         isTrue,
         reason: 'the pre-start copies and the boundary-straddling copy fail closed — no silence is inferred',
@@ -728,9 +720,12 @@ void main() {
       [0, 10, 20],
       reason: 'the chunks overlapping the saved 20s (anchored via server start) are covered',
     );
-    expect(offsetsOf(hole, origin), [
-      for (var t = 30; t <= 190; t += 10) t,
-    ], reason: 'everything after the saved text fails closed');
+    expect(
+        offsetsOf(hole, origin),
+        [
+          for (var t = 30; t <= 190; t += 10) t,
+        ],
+        reason: 'everything after the saved text fails closed');
     await expectRecoveryUploads('c1', hole);
   });
 
@@ -777,9 +772,12 @@ void main() {
   test('pendant: a conversation with no live arrivals and no start time still covers via the session start', () async {
     // An old row without started_at and no live anchor; the session-start fallback anchors the
     // spans, and their five-second pauses fall inside the tolerance.
-    final (_, covered, hole) = await plainJudgedReplay(140, [
-      for (var t = 1.0; t < 130; t += 20) (t, t + 15),
-    ], hasStart: false);
+    final (_, covered, hole) = await plainJudgedReplay(
+        140,
+        [
+          for (var t = 1.0; t < 130; t += 20) (t, t + 15),
+        ],
+        hasStart: false);
     expect(hole, isEmpty);
     expect(covered, isNotEmpty);
     await expectRecoveryUploads('c1', hole);
@@ -788,9 +786,12 @@ void main() {
   test('pendant: no live arrivals falls back to the server start and keeps what it cannot cover', () async {
     // The server's clock runs five minutes ahead and no segment arrived live, so the
     // started_at fallback anchors every span outside the audio: all kept for repair.
-    await plainTranscriptKeepsAll(200, const [
-      (1, 20),
-    ], serverSkew: const Duration(minutes: 5));
+    await plainTranscriptKeepsAll(
+        200,
+        const [
+          (1, 20),
+        ],
+        serverSkew: const Duration(minutes: 5));
   });
 
   test(
@@ -908,12 +909,12 @@ void main() {
     );
   });
 
-  test('pendant: retained-covered copies age out under auto-remove', () async {
-    SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+  test('pendant: retained-covered copies age out under the setting', () async {
+    SharedPreferencesUtil().localAudioRetentionDays = 30;
     final (_, covered, hole) = await fullyCoveredReplay();
     expect(audioFilesOnDisk(), hasLength(covered.length + hole.length));
 
-    // Nothing is old yet, then jump straight past the 30-day retention window — no timers needed.
+    // Nothing is old yet, then jump straight past the 30-day window — no timers needed.
     expect(await world.wal.syncs.phone.applySyncedCopyRetention(), 0);
     expect(audioFilesOnDisk(), hasLength(covered.length + hole.length));
     world.clock.advanceTo(world.clock.now().add(const Duration(days: 31)));
@@ -921,7 +922,7 @@ void main() {
     await settleFiles();
 
     expect(removed, covered.length);
-    // The fail-closed silence copies were never synced, so auto-remove leaves
+    // The fail-closed silence copies were never synced, so the sweep leaves
     // them pending on disk and in the index.
     expect(audioFilesOnDisk(), hasLength(hole.length));
     expect(await world.wal.syncs.phone.getAllWals(), hasLength(hole.length));
@@ -933,13 +934,13 @@ void main() {
   });
 
   test(
-    'pendant: retained-covered copies stay when auto-remove is off',
+    'pendant: retained-covered copies stay inside the window',
     () async {
-      SharedPreferencesUtil().autoRemoveSyncedCopies = false;
+      // Seven days is the default: copies 31 days old are past it, copies
+      // confirmed moments ago are not. Nothing is old yet here.
       final (_, covered, hole) = await fullyCoveredReplay();
       expect(audioFilesOnDisk(), hasLength(covered.length + hole.length));
 
-      world.clock.advanceTo(world.clock.now().add(const Duration(days: 31)));
       final removed = await world.wal.syncs.phone.applySyncedCopyRetention();
       await settleFiles();
 
