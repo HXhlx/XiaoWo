@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter_backend/embedded.dart';
+import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import 'package:omi/backend/preferences.dart';
@@ -73,6 +76,7 @@ class EmbeddedLocalBackend {
     _vectorIndex = vectorIndex;
     final server = await LocalBackendServer.start(
       dbPath: '${support.path}/omi_local.db',
+      audioRetentionDays: SharedPreferencesUtil().localAudioRetentionDays,
       vectorIndex: vectorIndex,
       localStt: onDevice?.sttByCard,
       localLlm: onDevice?.llmByCard,
@@ -91,6 +95,23 @@ class EmbeddedLocalBackend {
   }
 
   static const String kLocalDevUid = 'local-dev-user';
+
+  /// Applies a changed retention window to the in-process backend at once, so
+  /// kept capture follows the same setting as the phone without a restart.
+  /// A remote backend (embedded off) has no such route; it is a no-op there.
+  static Future<void> applyAudioRetentionDays(int days) async {
+    final base = _baseUrl;
+    if (base == null) return;
+    try {
+      await http.put(
+        Uri.parse('${base}v1/users/audio-retention'),
+        headers: const {'content-type': 'application/json'},
+        body: jsonEncode({'days': days}),
+      );
+    } catch (_) {
+      // The next app start pushes the setting again through LocalBackendServer.start.
+    }
+  }
 
   /// Releases the listener. The listening socket is closed synchronously
   /// before this returns a Future, so a caller that cannot await it — the

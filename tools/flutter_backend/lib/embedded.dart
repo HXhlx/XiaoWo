@@ -45,6 +45,8 @@ class LocalBackendServer {
   static Future<LocalBackendServer> start({
     required String dbPath,
     int port = 0,
+    // The app's retention setting, in days; null keeps the stored value (7 when none).
+    int? audioRetentionDays,
     Map<String, SttSurface>? localStt,
     Map<String, LlmSurface>? localLlm,
     Map<String, TtsSurface>? localTts,
@@ -59,9 +61,13 @@ class LocalBackendServer {
     final db = LocalDb.open(dbPath);
     await db.migrate();
     db.setSetting('booted', DateTime.now().toIso8601String());
-    // Kept capture follows the 30-day local audio retention; finalize no
-    // longer drops it. The boot sweep only clears rows past that age.
-    ConversationStore(db).sweepConversationAudio(ConversationStore.conversationAudioRetention);
+    // Kept capture follows the app's retention setting ([audioRetentionDays]);
+    // a standalone backend with no setting uses 7. The boot sweep only clears
+    // rows past that age. An explicit [audioRetentionDays] replaces the stored
+    // one first, which is how the embedded app applies the setting at startup.
+    final store = ConversationStore(db);
+    if (audioRetentionDays != null) store.setAudioRetentionDays(audioRetentionDays);
+    store.sweepConversationAudioNow();
 
     final server = await shelf_io.serve(
       _handler(

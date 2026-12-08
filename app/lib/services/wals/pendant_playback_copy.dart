@@ -24,7 +24,6 @@ extension _PendantPlaybackCopy on LocalWalSyncImpl {
   bool get _playbackCopyEnabled {
     final override = _playbackCopyEnabledOverride;
     if (override != null) return override();
-    if (!SharedPreferencesUtil().localAudioRecentPolicy) return false;
     if (_pendingPhoneOnly || LocalSttCustody.keepsPhoneAudio) return false;
     try {
       return !AnalyticsManager().isBooleanFeatureEnabledCached(offFlag);

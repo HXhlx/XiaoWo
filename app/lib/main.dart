@@ -378,10 +378,9 @@ Future _init() async {
     _serviceManagerInitialized = true;
   }
   await PhysicalQualification.startupStage(
-    'autoremove_default',
+    'audio_retention_migration',
     () async {
-      await SharedPreferencesUtil().migrateAutoRemoveSyncedCopiesDefault();
-      await SharedPreferencesUtil().migrateLocalAudioRetentionDefault();
+      await SharedPreferencesUtil().migrateLocalAudioRetentionDays();
     },
   );
   OnboardingSyncRuntime.initialize();
