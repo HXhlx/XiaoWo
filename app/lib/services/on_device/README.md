@@ -28,7 +28,11 @@ default (leaving Wi-Fi or unplugging pauses it, keeping partial files), per-file
 HTTP range resume, SHA-256 check, retry; changing the choice deletes the other
 model. When the language moves to a model that is not installed, its audio stays
 pending and the status offers that download. The live on-device STT setting (Settings ›
-Transcription) still uses whisper.cpp. iOS Parakeet v2 is approximately 443 MiB;
+Transcription) still uses whisper.cpp. The embedded local backend's provider
+router (the 小蜗 phone build's default ASR path, which transcribes the phone-mic
+batch uploads) leads its chain with `local-sensevoice` (owner decision
+2026-12-08) and falls back to whisper (`local-whisper`/`local-stt`) when the
+SenseVoice model is not on disk. iOS Parakeet v2 is approximately 443 MiB;
 there is no 小蜗 package download for Apple speech.
 Wi-Fi-only setup checks connectivity and cancels native setup if Wi-Fi leaves.
 Apple ultimately manages its asset lifetime; there is no remove-model button
