@@ -2,6 +2,12 @@
 
 本清单汇总 omi → 小蜗 品牌迁移中全部「渠道/域名/档位等待决策」与文档-代码同步遗留。待定项在仓库文档中以「(小蜗渠道待定)」等标记出现,决策后按标记逐处回填。上游归属链接(github.com/BasedHardware/omi、docs.omi.me、help.omi.me、api.omi.me 等)按 MIT 义务与「基于 omi 二次开发」语境保留为上游参考,不属于待定范围。技术标识符(OMI_* 环境变量、omi_dev_/omi_mcp_ 前缀、包名、bundle id、路由、X-Omi-* 头等)按白名单保留,不改。
 
+## 正式名称(已决)
+
+- 2026-12-07 定:项目正式名称、App 备案名称均为「小蜗助手」;「小蜗」是简称。唤醒词也是「小蜗助手」。
+- 备案要求 App 图标下显示的名称与备案名称一致。需按此改名的地方:Android `app_name`(`app/android/app/build.gradle`)、iOS `BUNDLE_DISPLAY_NAME`(`app/ios/Flutter/*.xcconfig`)、App 内中文文案、桌面端显示名。
+- 官网(`website/`)已统一用全称;首页标题中的「小蜗小站」是网站名,不改。批量替换时注意不要产生「小蜗助手助手」。
+
 ## 渠道域名
 
 - API 主机:代码内示例中的 `api.omi.me` 与 `api.omiapi.com`(上游生产 API)保留为上游示例;小蜗 API 域名确定后回填(原 docs 站点示例已随 docs/ 目录删除)。
