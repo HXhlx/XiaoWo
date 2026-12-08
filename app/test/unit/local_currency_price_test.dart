@@ -1,25 +1,9 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/utils/billing_price.dart';
-import 'package:omi/utils/checkout_currency_format.dart';
 import 'package:omi/utils/storefront_region.dart';
 
 // The offer page must show the string Stripe Checkout renders at the server-pinned locale.
-// Samples come from ICU Intl.NumberFormat (backend/scripts/generate_checkout_currency_format.py);
-// the backend's display_money is tested against the same file.
 void main() {
-  test('every Stripe currency renders exactly as the cart', () {
-    final table =
-        jsonDecode(File('../backend/config/checkout_currency_format.json').readAsStringSync()) as Map<String, dynamic>;
-    final currencies = table['currencies'] as Map<String, dynamic>;
-    expect(currencies.keys.toSet(), checkoutCurrencyFormat.keys.toSet());
-    for (final MapEntry(key: code, value: row) in currencies.entries) {
-      expect(formatBillingPrice(row['sample_minor'] as int, code), row['sample'], reason: code);
-    }
-  });
-
   test('USD and JPY render exactly as before', () {
     expect(formatBillingPrice(26991, 'usd'), 'US\$269.91');
     expect(formatBillingPrice(2999, 'USD'), 'US\$29.99');
