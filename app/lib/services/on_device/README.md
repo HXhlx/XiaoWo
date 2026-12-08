@@ -28,7 +28,11 @@ default (leaving Wi-Fi or unplugging pauses it, keeping partial files), per-file
 HTTP range resume, SHA-256 check, retry; changing the choice deletes the other
 model. When the language moves to a model that is not installed, its audio stays
 pending and the status offers that download. The live on-device STT setting (Settings ›
-Transcription) still uses whisper.cpp. The embedded local backend's provider
+Transcription) on Android now leads with SenseVoice (owner decision 2026-12-09): each ~5 s
+polling window is transcribed whole by the process's shared `SenseVoiceDecoder`,
+falling back to whisper.cpp (`OnDeviceWhisperProvider`) only for an explicitly
+picked whisper size, a low-memory phone (<3.5 GB), or when a whisper model is on
+disk but SenseVoice is not. iOS keeps Apple's recognizer. The embedded local backend's provider
 router (the 小蜗 phone build's default ASR path, which transcribes the phone-mic
 batch uploads) leads its chain with `local-sensevoice` (owner decision
 2026-12-08) and falls back to whisper (`local-whisper`/`local-stt`) when the
