@@ -16072,16 +16072,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Não foi possível carregar';
 
   @override
-  String get localAudioKeepRecent => 'Últimos 7 dias';
-
-  @override
-  String get localAudioKeepAlways => 'Sempre';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'As conversas recentes são reproduzidas de imediato. Até 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Todas as gravações ficam neste telemóvel.';
 
   @override
   String get syncCardNoNewRecordings => 'Não há novas gravações para sincronizar';
@@ -16095,27 +16086,14 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Até apagar';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'A sua definição atual. Escolha uma opção abaixo para a alterar.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Manter apenas os últimos $days dias?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Manter apenas os últimos 7 dias?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'O áudio com mais de $days dias será removido deste telemóvel. As suas conversas ficam guardadas e o áudio que o 小蜗 guarda na nuvem também permanece lá.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'O áudio com mais de 7 dias será removido deste telemóvel. As suas conversas ficam guardadas e o áudio que o 小蜗 guarda na nuvem também permanece lá.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Remover áudio antigo';

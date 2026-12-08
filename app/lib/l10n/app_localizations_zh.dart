@@ -15771,16 +15771,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get syncDetailsCouldNotUpload => '无法上传';
 
   @override
-  String get localAudioKeepRecent => '最近 7 天';
-
-  @override
-  String get localAudioKeepAlways => '始终';
-
-  @override
   String get localAudioKeepRecentSubtitle => '近期对话可即时播放。最多 2 GB。';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => '所有录音都会保留在这部手机上。';
 
   @override
   String get syncCardNoNewRecordings => '没有需要同步的新录音';
@@ -15794,26 +15785,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => '直到您删除';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => '当前设置。选择下方选项即可更改。';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return '只保留最近 $days 天的音频？';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => '只保留最近 7 天的音频？';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return '这部手机上超过 $days 天的音频将被移除。您的对话仍会保留，小蜗 保存在云端的音频也会保留。';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage => '这部手机上超过 7 天的音频将被移除。您的对话仍会保留，小蜗 保存在云端的音频也会保留。';
 
   @override
   String get localAudioKeepRecentConfirmAction => '移除较早的音频';

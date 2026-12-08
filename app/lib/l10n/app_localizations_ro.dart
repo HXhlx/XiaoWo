@@ -16109,16 +16109,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Nu s-a putut încărca';
 
   @override
-  String get localAudioKeepRecent => 'Ultimele 7 zile';
-
-  @override
-  String get localAudioKeepAlways => 'Întotdeauna';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Conversațiile recente se redau imediat. Până la 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Fiecare înregistrare rămâne pe acest telefon.';
 
   @override
   String get syncCardNoNewRecordings => 'Nu există înregistrări noi de sincronizat';
@@ -16132,28 +16123,14 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Până când o ștergi';
-
-  @override
-  String get localAudioKeepCurrentSubtitle =>
-      'Setarea ta actuală. Alege una dintre opțiunile de mai jos pentru a o schimba.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Păstrezi doar ultimele $days zile?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Păstrezi doar ultimele 7 zile?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Audio-ul mai vechi de $days zile va fi eliminat de pe acest telefon. Conversațiile tale rămân, iar audio-ul păstrat de 小蜗 în cloud rămâne acolo.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Audio-ul mai vechi de 7 zile va fi eliminat de pe acest telefon. Conversațiile tale rămân, iar audio-ul păstrat de 小蜗 în cloud rămâne acolo.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Elimină audio-ul mai vechi';

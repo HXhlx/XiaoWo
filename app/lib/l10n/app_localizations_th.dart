@@ -15961,16 +15961,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'อัปโหลดไม่ได้';
 
   @override
-  String get localAudioKeepRecent => '7 วันล่าสุด';
-
-  @override
-  String get localAudioKeepAlways => 'ตลอดไป';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'เล่นบทสนทนาล่าสุดได้ทันที สูงสุด 2 GB';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'การบันทึกทุกรายการจะอยู่ในโทรศัพท์เครื่องนี้';
 
   @override
   String get syncCardNoNewRecordings => 'ไม่มีการบันทึกใหม่ให้ซิงค์';
@@ -15984,27 +15975,14 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'จนกว่าคุณจะลบ';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'การตั้งค่าปัจจุบันของคุณ เลือกตัวเลือกด้านล่างเพื่อเปลี่ยน';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'เก็บไว้เฉพาะ $days วันล่าสุดหรือไม่?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'เก็บไว้เฉพาะ 7 วันล่าสุดหรือไม่?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'เสียงที่เก่ากว่า $days วันจะถูกนำออกจากโทรศัพท์เครื่องนี้ บทสนทนาของคุณจะยังอยู่ และเสียงที่ 小蜗 เก็บไว้ในคลาวด์ก็ยังอยู่';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'เสียงที่เก่ากว่า 7 วันจะถูกนำออกจากโทรศัพท์เครื่องนี้ บทสนทนาของคุณจะยังอยู่ และเสียงที่ 小蜗 เก็บไว้ในคลาวด์ก็ยังอยู่';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'นำเสียงเก่าออก';

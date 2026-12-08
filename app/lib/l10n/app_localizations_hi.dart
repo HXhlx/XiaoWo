@@ -16019,16 +16019,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'अपलोड नहीं हो सका';
 
   @override
-  String get localAudioKeepRecent => 'पिछले 7 दिन';
-
-  @override
-  String get localAudioKeepAlways => 'हमेशा';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'हाल की बातचीत तुरंत चलती है। अधिकतम 2 GB।';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'हर रिकॉर्डिंग इस फ़ोन पर रहती है।';
 
   @override
   String get syncCardNoNewRecordings => 'सिंक करने के लिए कोई नई रिकॉर्डिंग नहीं';
@@ -16042,27 +16033,14 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'जब तक आप इसे हटाएँ';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'आपकी मौजूदा सेटिंग। इसे बदलने के लिए नीचे कोई विकल्प चुनें।';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'सिर्फ़ पिछले $days दिन रखें?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'सिर्फ़ पिछले 7 दिन रखें?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return '$days दिन से पुराना ऑडियो इस फ़ोन से हटा दिया जाएगा। आपकी बातचीत बनी रहेगी और 小蜗 के क्लाउड में रखा ऑडियो भी वहीं रहेगा।';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      '7 दिन से पुराना ऑडियो इस फ़ोन से हटा दिया जाएगा। आपकी बातचीत बनी रहेगी और 小蜗 के क्लाउड में रखा ऑडियो भी वहीं रहेगा।';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'पुराना ऑडियो हटाएँ';

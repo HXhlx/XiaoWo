@@ -16084,16 +16084,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Kon niet uploaden';
 
   @override
-  String get localAudioKeepRecent => 'Afgelopen 7 dagen';
-
-  @override
-  String get localAudioKeepAlways => 'Altijd';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Recente gesprekken worden meteen afgespeeld. Tot 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Elke opname blijft op deze telefoon staan.';
 
   @override
   String get syncCardNoNewRecordings => 'Geen nieuwe opnamen om te synchroniseren';
@@ -16107,27 +16098,14 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Tot je het verwijdert';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Je huidige instelling. Kies hieronder een optie om deze te wijzigen.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Alleen de afgelopen $days dagen bewaren?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Alleen de afgelopen 7 dagen bewaren?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Audio ouder dan $days dagen wordt van deze telefoon verwijderd. Je gesprekken blijven bewaard en audio die 小蜗 in de cloud bewaart, blijft daar staan.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Audio ouder dan 7 dagen wordt van deze telefoon verwijderd. Je gesprekken blijven bewaard en audio die 小蜗 in de cloud bewaart, blijft daar staan.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Oudere audio verwijderen';

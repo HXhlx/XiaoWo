@@ -16092,16 +16092,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Не удалось загрузить';
 
   @override
-  String get localAudioKeepRecent => 'Последние 7 дней';
-
-  @override
-  String get localAudioKeepAlways => 'Всегда';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Недавние разговоры сразу воспроизводятся. До 2 ГБ.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Все записи остаются на этом телефоне.';
 
   @override
   String get syncCardNoNewRecordings => 'Нет новых записей для синхронизации';
@@ -16115,27 +16106,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Пока вы не удалите';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Текущая настройка. Чтобы изменить её, выберите вариант ниже.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Оставить только записи за последние $days дней?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Оставить только записи за последние 7 дней?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Аудио старше $days дней будет удалено с этого телефона. Разговоры останутся, а аудио, которое 小蜗 хранит в облаке, останется там.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Аудио старше 7 дней будет удалено с этого телефона. Разговоры останутся, а аудио, которое 小蜗 хранит в облаке, останется там.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Удалить старое аудио';

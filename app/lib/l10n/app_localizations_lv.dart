@@ -16073,16 +16073,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Neizdevās augšupielādēt';
 
   @override
-  String get localAudioKeepRecent => 'Pēdējās 7 dienas';
-
-  @override
-  String get localAudioKeepAlways => 'Vienmēr';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Nesenās sarunas var atskaņot uzreiz. Līdz 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Visi ieraksti paliek šajā tālrunī.';
 
   @override
   String get syncCardNoNewRecordings => 'Nav jaunu ierakstu, ko sinhronizēt';
@@ -16096,28 +16087,14 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Līdz izdzēšanai';
-
-  @override
-  String get localAudioKeepCurrentSubtitle =>
-      'Pašreizējais iestatījums. Izvēlieties kādu no tālāk norādītajām opcijām, lai to mainītu.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Saglabāt tikai pēdējās $days dienas?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Saglabāt tikai pēdējās 7 dienas?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Audio, kas ir vecāks par $days dienām, tiks noņemts no šī tālruņa. Sarunas paliks, un arī 小蜗 mākonī saglabātais audio paliks tur.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Audio, kas ir vecāks par 7 dienām, tiks noņemts no šī tālruņa. Sarunas paliks, un arī 小蜗 mākonī saglabātais audio paliks tur.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Noņemt vecāko audio';

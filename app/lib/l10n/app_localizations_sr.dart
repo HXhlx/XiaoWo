@@ -16049,16 +16049,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Није отпремљено';
 
   @override
-  String get localAudioKeepRecent => 'Последњих 7 дана';
-
-  @override
-  String get localAudioKeepAlways => 'Увек';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Недавни разговори се одмах пуштају. До 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Сви снимци остају на овом телефону.';
 
   @override
   String get syncCardNoNewRecordings => 'Нема нових снимака за синхронизацију';
@@ -16072,27 +16063,14 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Док их не обришете';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Ваша тренутна поставка. Изаберите опцију испод да бисте је променили.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Задржати само последњих $days дана?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Задржати само последњих 7 дана?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Звук старији од $days дана биће уклоњен са овог телефона. Разговори остају, као и звук који Оми чува у облаку.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Звук старији од 7 дана биће уклоњен са овог телефона. Разговори остају, као и звук који Оми чува у облаку.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Уклони старији звук';

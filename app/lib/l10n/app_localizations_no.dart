@@ -16041,16 +16041,7 @@ class AppLocalizationsNo extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Kunne ikke laste opp';
 
   @override
-  String get localAudioKeepRecent => 'Siste 7 dager';
-
-  @override
-  String get localAudioKeepAlways => 'Alltid';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Nylige samtaler spilles av umiddelbart. Opptil 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Alle opptak blir værende på denne telefonen.';
 
   @override
   String get syncCardNoNewRecordings => 'Ingen nye opptak å synkronisere';
@@ -16064,27 +16055,14 @@ class AppLocalizationsNo extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Til du sletter det';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Din nåværende innstilling. Velg et alternativ nedenfor for å endre den.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Beholde bare de siste $days dagene?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Beholde bare de siste 7 dagene?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Lyd som er eldre enn $days dager, fjernes fra denne telefonen. Samtalene dine blir værende, og lyd 小蜗 oppbevarer i skyen, blir også der.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Lyd som er eldre enn 7 dager, fjernes fra denne telefonen. Samtalene dine blir værende, og lyd 小蜗 oppbevarer i skyen, blir også der.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Fjern eldre lyd';

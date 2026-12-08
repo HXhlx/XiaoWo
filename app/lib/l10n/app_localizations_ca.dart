@@ -16122,16 +16122,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'No s\'ha pogut pujar';
 
   @override
-  String get localAudioKeepRecent => 'Últims 7 dies';
-
-  @override
-  String get localAudioKeepAlways => 'Sempre';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Les converses recents es reprodueixen a l\'instant. Fins a 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Tots els enregistraments es conserven en aquest telèfon.';
 
   @override
   String get syncCardNoNewRecordings => 'No hi ha enregistraments nous per sincronitzar';
@@ -16145,27 +16136,14 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Fins que l\'eliminis';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'La teva configuració actual. Tria\'n una a continuació per canviar-la.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Conservar només els últims $days dies?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Conservar només els últims 7 dies?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'S\'eliminarà d\'aquest telèfon l\'àudio de fa més de $days dies. Les converses es conservaran, igual que qualsevol àudio que 小蜗 guardi al núvol.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'S\'eliminarà d\'aquest telèfon l\'àudio de fa més de 7 dies. Les converses es conservaran, igual que qualsevol àudio que 小蜗 guardi al núvol.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Elimina l\'àudio antic';

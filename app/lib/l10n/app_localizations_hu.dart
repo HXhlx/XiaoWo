@@ -16094,16 +16094,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Nem sikerült feltölteni';
 
   @override
-  String get localAudioKeepRecent => 'Elmúlt 7 nap';
-
-  @override
-  String get localAudioKeepAlways => 'Mindig';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'A legutóbbi beszélgetések azonnal lejátszhatók. Legfeljebb 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Minden felvétel ezen a telefonon marad.';
 
   @override
   String get syncCardNoNewRecordings => 'Nincs új szinkronizálandó felvétel';
@@ -16117,27 +16108,14 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Törlésig';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Ez a jelenlegi beállításod. Módosításhoz válassz egy lehetőséget alább.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Csak az elmúlt $days napot tartsuk meg?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Csak az elmúlt 7 napot tartsuk meg?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'A $days napnál régebbi hangfelvételek törlődnek erről a telefonról. A beszélgetéseid megmaradnak, és az 小蜗 felhőben tárolt hangjai is ott maradnak.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'A 7 napnál régebbi hangfelvételek törlődnek erről a telefonról. A beszélgetéseid megmaradnak, és az 小蜗 felhőben tárolt hangjai is ott maradnak.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Régebbi hangfelvételek törlése';

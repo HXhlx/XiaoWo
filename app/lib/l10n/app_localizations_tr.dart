@@ -16050,16 +16050,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Yüklenemedi';
 
   @override
-  String get localAudioKeepRecent => 'Son 7 gün';
-
-  @override
-  String get localAudioKeepAlways => 'Her zaman';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Son konuşmalar anında oynatılır. En fazla 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Her kayıt bu telefonda kalır.';
 
   @override
   String get syncCardNoNewRecordings => 'Senkronize edilecek yeni kayıt yok';
@@ -16073,27 +16064,14 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Siz silene kadar';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Mevcut ayarınız. Değiştirmek için aşağıdan birini seçin.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Yalnızca son $days gün saklansın mı?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Yalnızca son 7 gün saklansın mı?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return '$days günden eski sesler bu telefondan kaldırılacak. Konuşmalarınız ve 小蜗\'nin bulutta tuttuğu sesler kalacak.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      '7 günden eski sesler bu telefondan kaldırılacak. Konuşmalarınız ve 小蜗\'nin bulutta tuttuğu sesler kalacak.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Eski sesleri kaldır';

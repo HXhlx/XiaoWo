@@ -16151,16 +16151,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Δεν ήταν δυνατή η μεταφόρτωση';
 
   @override
-  String get localAudioKeepRecent => 'Τελευταίες 7 ημέρες';
-
-  @override
-  String get localAudioKeepAlways => 'Πάντα';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Οι πρόσφατες συνομιλίες αναπαράγονται αμέσως. Έως 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Κάθε ηχογράφηση παραμένει σε αυτό το τηλέφωνο.';
 
   @override
   String get syncCardNoNewRecordings => 'Δεν υπάρχουν νέες ηχογραφήσεις για συγχρονισμό';
@@ -16174,28 +16165,14 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Μέχρι να το διαγράψεις';
-
-  @override
-  String get localAudioKeepCurrentSubtitle =>
-      'Η τρέχουσα ρύθμισή σου. Επίλεξε μία από τις παρακάτω επιλογές για να την αλλάξεις.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Να διατηρηθούν μόνο οι τελευταίες $days ημέρες;';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Να διατηρηθούν μόνο οι τελευταίες 7 ημέρες;';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Ο ήχος που είναι παλαιότερος από $days ημέρες θα αφαιρεθεί από αυτό το τηλέφωνο. Οι συνομιλίες σου θα παραμείνουν, όπως και κάθε ήχος που διατηρεί το 小蜗 στο cloud.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Ο ήχος που είναι παλαιότερος από 7 ημέρες θα αφαιρεθεί από αυτό το τηλέφωνο. Οι συνομιλίες σου θα παραμείνουν, όπως και κάθε ήχος που διατηρεί το 小蜗 στο cloud.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Αφαίρεση παλιότερου ήχου';

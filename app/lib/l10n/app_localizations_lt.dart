@@ -16067,16 +16067,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Nepavyko įkelti';
 
   @override
-  String get localAudioKeepRecent => 'Paskutinės 7 dienos';
-
-  @override
-  String get localAudioKeepAlways => 'Visada';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Naujausių pokalbių galite klausytis iškart. Iki 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Visi įrašai lieka šiame telefone.';
 
   @override
   String get syncCardNoNewRecordings => 'Nėra naujų įrašų, kuriuos reikėtų sinchronizuoti';
@@ -16090,28 +16081,14 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Kol ištrinsite';
-
-  @override
-  String get localAudioKeepCurrentSubtitle =>
-      'Dabartinis nustatymas. Pasirinkite vieną iš parinkčių, kad jį pakeistumėte.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Palikti tik paskutinių $days dienų įrašus?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Palikti tik paskutinių 7 dienų įrašus?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Senesni nei $days dienų garso įrašai bus pašalinti iš šio telefono. Pokalbiai liks, o 小蜗 debesyje saugomi garso įrašai taip pat liks ten.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Senesni nei 7 dienų garso įrašai bus pašalinti iš šio telefono. Pokalbiai liks, o 小蜗 debesyje saugomi garso įrašai taip pat liks ten.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Pašalinti senesnius garso įrašus';

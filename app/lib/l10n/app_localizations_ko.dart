@@ -15802,16 +15802,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get syncDetailsCouldNotUpload => '업로드하지 못함';
 
   @override
-  String get localAudioKeepRecent => '최근 7일';
-
-  @override
-  String get localAudioKeepAlways => '항상 보관';
-
-  @override
   String get localAudioKeepRecentSubtitle => '최근 대화를 바로 재생할 수 있습니다. 최대 2GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => '모든 녹음이 이 휴대폰에 보관됩니다.';
 
   @override
   String get syncCardNoNewRecordings => '동기화할 새 녹음이 없습니다';
@@ -15825,27 +15816,14 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => '삭제할 때까지';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => '현재 설정입니다. 변경하려면 아래에서 하나를 선택하세요.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return '최근 $days일만 보관할까요?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => '최근 7일만 보관할까요?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return '$days일이 지난 오디오는 이 휴대폰에서 삭제됩니다. 대화는 그대로 남고, Omi가 클라우드에 보관하는 오디오도 계속 유지됩니다.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      '7일이 지난 오디오는 이 휴대폰에서 삭제됩니다. 대화는 그대로 남고, Omi가 클라우드에 보관하는 오디오도 계속 유지됩니다.';
 
   @override
   String get localAudioKeepRecentConfirmAction => '오래된 오디오 삭제';

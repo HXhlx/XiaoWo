@@ -16031,16 +16031,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Üleslaadimine ebaõnnestus';
 
   @override
-  String get localAudioKeepRecent => 'Viimased 7 päeva';
-
-  @override
-  String get localAudioKeepAlways => 'Alati';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Hiljutised vestlused esitatakse kohe. Kuni 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Iga salvestis jääb sellesse telefoni.';
 
   @override
   String get syncCardNoNewRecordings => 'Sünkroonimiseks pole uusi salvestisi';
@@ -16054,27 +16045,14 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Kuni selle kustutad';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Sinu praegune seade. Selle muutmiseks vali allpool üks valik.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Kas säilitada ainult viimased $days päeva?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Kas säilitada ainult viimased 7 päeva?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Üle $days päeva vanad helifailid eemaldatakse sellest telefonist. Vestlused jäävad alles, nagu ka heli, mida 小蜗 pilves säilitab.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Üle 7 päeva vanad helifailid eemaldatakse sellest telefonist. Vestlused jäävad alles, nagu ka heli, mida 小蜗 pilves säilitab.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Eemalda vanem heli';

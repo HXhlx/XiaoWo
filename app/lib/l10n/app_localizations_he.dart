@@ -15918,16 +15918,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'לא ניתן להעלות';
 
   @override
-  String get localAudioKeepRecent => '7 הימים האחרונים';
-
-  @override
-  String get localAudioKeepAlways => 'תמיד';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'שיחות אחרונות מופעלות מיד. עד 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'כל ההקלטות נשארות בטלפון הזה.';
 
   @override
   String get syncCardNoNewRecordings => 'אין הקלטות חדשות לסנכרון';
@@ -15941,27 +15932,14 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'עד שתמחקו אותו';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'זו ההגדרה הנוכחית שלכם. בחרו אפשרות למטה כדי לשנות אותה.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'לשמור רק את $days הימים האחרונים?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'לשמור רק את 7 הימים האחרונים?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'שמע שגילו יותר מ-$days ימים יוסר מהטלפון הזה. השיחות שלכם יישארו, וגם כל שמע ש-小蜗 שומר בענן יישאר שם.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'שמע שגילו יותר מ-7 ימים יוסר מהטלפון הזה. השיחות שלכם יישארו, וגם כל שמע ש-小蜗 שומר בענן יישאר שם.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'הסרת שמע ישן';

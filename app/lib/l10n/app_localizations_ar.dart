@@ -15946,16 +15946,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'تعذّر الرفع';
 
   @override
-  String get localAudioKeepRecent => 'آخر 7 أيام';
-
-  @override
-  String get localAudioKeepAlways => 'دائمًا';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'تُشغَّل المحادثات الأخيرة فورًا. حتى 2 غيغابايت.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'يبقى كل تسجيل على هذا الهاتف.';
 
   @override
   String get syncCardNoNewRecordings => 'لا توجد تسجيلات جديدة للمزامنة';
@@ -15969,27 +15960,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'حتى تحذفه';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'إعدادك الحالي. اختر أحد الخيارات أدناه لتغييره.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'الاحتفاظ بآخر $days أيام فقط؟';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'الاحتفاظ بآخر 7 أيام فقط؟';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'ستُحذف من هذا الهاتف التسجيلات الصوتية الأقدم من $days أيام. ستبقى محادثاتك، وكذلك أي صوت يحتفظ به 小蜗 في السحابة.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'ستُحذف من هذا الهاتف التسجيلات الصوتية الأقدم من 7 أيام. ستبقى محادثاتك، وكذلك أي صوت يحتفظ به 小蜗 في السحابة.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'إزالة التسجيلات الأقدم';

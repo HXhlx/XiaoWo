@@ -16038,16 +16038,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Nepodařilo se nahrát';
 
   @override
-  String get localAudioKeepRecent => 'Posledních 7 dní';
-
-  @override
-  String get localAudioKeepAlways => 'Vždy';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Nedávné konverzace se přehrávají okamžitě. Až 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Každá nahrávka zůstane v tomto telefonu.';
 
   @override
   String get syncCardNoNewRecordings => 'Žádné nové nahrávky k synchronizaci';
@@ -16061,27 +16052,14 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Do smazání';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Vaše aktuální nastavení. Změníte ho výběrem možnosti níže.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Uchovávat jen posledních $days dní?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Uchovávat jen posledních 7 dní?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Zvuk starší než $days dní bude z tohoto telefonu odstraněn. Vaše konverzace zůstanou a zůstanou i kopie zvuku, které 小蜗 uchovává v cloudu.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Zvuk starší než 7 dní bude z tohoto telefonu odstraněn. Vaše konverzace zůstanou a zůstanou i kopie zvuku, které 小蜗 uchovává v cloudu.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Odstranit starší zvuk';

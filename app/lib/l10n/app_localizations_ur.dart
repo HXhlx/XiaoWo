@@ -16052,16 +16052,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'اپ لوڈ نہیں ہو سکا';
 
   @override
-  String get localAudioKeepRecent => 'گزشتہ 7 دن';
-
-  @override
-  String get localAudioKeepAlways => 'ہمیشہ';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'حالیہ گفتگوئیں فوراً چلتی ہیں۔ 2 GB تک۔';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'ہر ریکارڈنگ اس فون پر رہتی ہے۔';
 
   @override
   String get syncCardNoNewRecordings => 'سنک کرنے کے لیے کوئی نئی ریکارڈنگ نہیں';
@@ -16075,27 +16066,14 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'جب تک آپ حذف نہ کریں';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'آپ کی موجودہ سیٹنگ۔ اسے تبدیل کرنے کے لیے نیچے ایک انتخاب کریں۔';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'صرف گزشتہ $days دن رکھیں؟';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'صرف گزشتہ 7 دن رکھیں؟';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return '$days دن سے پرانا آڈیو اس فون سے ہٹا دیا جائے گا۔ آپ کی گفتگوئیں برقرار رہیں گی، اور 小蜗 کے کلاؤڈ میں محفوظ آڈیو بھی وہیں رہے گا۔';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      '7 دن سے پرانا آڈیو اس فون سے ہٹا دیا جائے گا۔ آپ کی گفتگوئیں برقرار رہیں گی، اور 小蜗 کے کلاؤڈ میں محفوظ آڈیو بھی وہیں رہے گا۔';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'پرانا آڈیو ہٹائیں';

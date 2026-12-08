@@ -16074,16 +16074,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Не вдалося завантажити';
 
   @override
-  String get localAudioKeepRecent => 'Останні 7 днів';
-
-  @override
-  String get localAudioKeepAlways => 'Завжди';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Нещодавні розмови відтворюються миттєво. До 2 ГБ.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Усі записи залишаються на цьому телефоні.';
 
   @override
   String get syncCardNoNewRecordings => 'Немає нових записів для синхронізації';
@@ -16097,27 +16088,14 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Поки ви не видалите';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Ваше поточне налаштування. Виберіть варіант нижче, щоб змінити його.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Зберігати лише записи за останні $days днів?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Зберігати лише записи за останні 7 днів?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Аудіо старше за $days днів буде видалено з цього телефона. Ваші розмови залишаться, як і аудіо, яке 小蜗 зберігає у хмарі.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Аудіо старше за 7 днів буде видалено з цього телефона. Ваші розмови залишаться, як і аудіо, яке 小蜗 зберігає у хмарі.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Видалити старі аудіозаписи';

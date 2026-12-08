@@ -16173,16 +16173,7 @@ class AppLocalizationsTl extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Hindi na-upload';
 
   @override
-  String get localAudioKeepRecent => 'Huling 7 araw';
-
-  @override
-  String get localAudioKeepAlways => 'Palagi';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Agad na mapapatugtog ang mga kamakailang pag-uusap. Hanggang 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Nananatili sa phone na ito ang bawat recording.';
 
   @override
   String get syncCardNoNewRecordings => 'Walang bagong recording na isi-sync';
@@ -16196,27 +16187,14 @@ class AppLocalizationsTl extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Hanggang burahin mo';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Kasalukuyan mong setting ito. Pumili sa ibaba para baguhin.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Huling $days araw lang ang itago?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Huling 7 araw lang ang itago?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Aalisin sa phone na ito ang audio na mas luma sa $days araw. Mananatili ang mga pag-uusap mo pati ang audio na itinatago ng 小蜗 sa cloud.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Aalisin sa phone na ito ang audio na mas luma sa 7 araw. Mananatili ang mga pag-uusap mo pati ang audio na itinatago ng 小蜗 sa cloud.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Alisin ang lumang audio';

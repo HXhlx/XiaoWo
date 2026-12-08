@@ -16163,16 +16163,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Upload nicht möglich';
 
   @override
-  String get localAudioKeepRecent => 'Letzte 7 Tage';
-
-  @override
-  String get localAudioKeepAlways => 'Immer';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Neuere Unterhaltungen werden sofort abgespielt. Bis zu 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Jede Aufnahme bleibt auf diesem Smartphone.';
 
   @override
   String get syncCardNoNewRecordings => 'Keine neuen Aufnahmen zum Synchronisieren';
@@ -16186,27 +16177,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Bis du es löschst';
-
-  @override
-  String get localAudioKeepCurrentSubtitle => 'Deine aktuelle Einstellung. Wähle unten eine Option, um sie zu ändern.';
-
-  @override
   String localAudioKeepDaysConfirmTitle(int days) {
     return 'Nur die letzten $days Tage behalten?';
   }
 
   @override
-  String get localAudioKeepRecentConfirmTitle => 'Nur die letzten 7 Tage behalten?';
-
-  @override
   String localAudioKeepDaysConfirmMessage(int days) {
     return 'Audio, das älter als $days Tage ist, wird von diesem Smartphone entfernt. Deine Unterhaltungen bleiben erhalten, ebenso alle Audiokopien, die 小蜗 in der Cloud speichert.';
   }
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Audio, das älter als 7 Tage ist, wird von diesem Smartphone entfernt. Deine Unterhaltungen bleiben erhalten, ebenso alle Audiokopien, die 小蜗 in der Cloud speichert.';
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Älteres Audio entfernen';
