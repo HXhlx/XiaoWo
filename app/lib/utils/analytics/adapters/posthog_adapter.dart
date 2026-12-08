@@ -6,7 +6,6 @@ import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/utils/analytics/analytics_adapter.dart';
-import 'package:omi/utils/analytics/session_replay.dart';
 import 'package:omi/utils/platform/platform_service.dart';
 
 /// One flag answered by 小蜗's own flag store (`GET /v1/flags`).
@@ -108,9 +107,10 @@ class PostHogAnalyticsAdapter
     config.preloadFeatureFlags = false;
     // 小蜗 has no PosthogObserver / survey surface; keep native survey UI off too.
     config.surveys = false;
-    SessionReplay.configure(config);
+    // 小蜗 does not record sessions: replay stays off and no flag can turn it on.
+    config.sessionReplay = false;
     // Own native transport before the Flutter bridge initializes. Native setup is
-    // idempotent; the bridge still initializes Dart replay and event callbacks.
+    // idempotent; the bridge still initializes the event callbacks.
     // preloadFeatureFlags alone does not suppress identify/reset SDK requests.
     if (PlatformService.isMobile) {
       await const MethodChannel('com.omi/posthog_setup').invokeMethod<void>('setup', {

@@ -1,4 +1,4 @@
-<!-- feature-flag-registry as-of: 2026-11-30 -->
+<!-- feature-flag-registry as-of: 2026-12-08 -->
 
 # Feature-flag authority registry
 
@@ -121,7 +121,11 @@ entries are exempt: they are queued for removal, not running.
 
 ## Overdue for a decision
 
-None as of 2026-11-30.
+These rollout/experiment entries passed their effective review due date.
+The checker warns during the seven-day grace, then gates touched keys. Ramp, retire,
+or use the row's one bounded extension; decided rows must retire the code path.
+
+- `custody_durable_audio_release` — review_by 2026-12-07 (mobile-custody)
 
 ## Flags
 
@@ -154,7 +158,6 @@ and an explicit empty literal renders as `''`.
 | `mobile-batch-file-cap-smaller` | Phone batch files written by the mobile Standard batch route seal at 15 seconds instead of 60; false or absent keeps the 60-second cap | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-08 | Goal: Pipeline |
 | `mobile-batch-upload-hold` | Hold sealed mobile Standard batch audio for up to 300 seconds in the background or with live preview, and 60 seconds in the foreground without live preview | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-09 | Goal: Margin |
 | `mobile-experimental-design` | Mobile experimental design: frosted floating controls with a soft shadow at the bottom of Home and of the conversation page (the page-coloured block under them left out or softened), conversation rows without a card, with a larger icon tile, title and subtitle; top-bar buttons grouped on the same frosted surface; and on the conversation page capsule tabs, a header that scrolls with the content, a transparent top bar, and a press-and-hold menu on transcript lines (Select, Name Speaker, Copy) in place of the heading chip. Default off; also a Developer Settings toggle (Experimental Design) that turns it on for one phone | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-11 | Nizarius |
-| `mobile-session-replay` | Mobile PostHog session replay, unmasked (frames show the screen as the user sees it); Omi-store boolean in new clients, proposed 5% plus internal UID list, default off. Never records with product analytics off, in App Review (subscription UI hidden; sandbox-receipt installs wait for that answer) or in the background | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-11-25 | nik |
 | `no_live_player` | The conversation page of a conversation still in progress shows no audio player: its bar is Ask Omi and, where it applies, End Conversation; a tap on a transcript line does not seek and no audio is loaded. The player returns when the conversation ends. Absent or false: the Transcript tab shows the player over the audio saved so far. | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-10 | Goal: Pipeline |
 | `receipt_finished_note` | With receipt_long_poll. A finished upload job leaves a note in Redis for an hour, written before its wake, and the receipts wait reads job state only for a job a note or a wake names; an expired wait answers without reading anything. The app status-polls a job the wait covers once a minute as a backstop. Absent or false: every start, wake and expiry of a wait re-reads every listed job. | mobile, backend | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-09 | Goal: Pipeline |
 | `receipt_long_poll` | While foregrounded the app holds one waiting request (POST /v2/sync-local-files/receipts/wait) that reports finished upload jobs, and those jobs leave per-job status polling; a finished job publishes a wake. Absent or false: status polling only and the path is a 404. | mobile, backend | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-09 | Goal: Pipeline |
@@ -212,7 +215,6 @@ and an explicit empty literal renders as `''`.
 | `mobile-batch-file-cap-smaller` | internal devices → 1% → 10% → 50% → 100% | Batch units per captured audio hour and Firestore reads and writes per unit stay within the expected rise for the cohort; sync upload refusal share and the phone's stale-file reports (Local WAL Stuck) do not rise; capture end to transcript written into the conversation does not regress. | Goal: Pipeline owner | 2026-12-08 |
 | `mobile-batch-upload-hold` | iOS 0% → iOS 5% (2 h with the SCA-3891 guard clean) → iOS 100% → Android joins at 100% after its Play build receipt (David 2026-11-28 01:40Z) | SCA-3891 cut guard. Roll back if p90 transcript lateness exceeds the hold window plus five minutes in any state, or on any lost-audio or custody alarm. | Release owner with Margin GO | 2026-12-09 |
 | `mobile-experimental-design` | internal accounts (allow list) → 5% → 25% → 100% | No rise in slow frames on Home and the conversation page (lag recorder) or in rage taps on the footer controls in the cohort; crash-free rate unchanged | Nizarius | 2026-12-11 |
-| `mobile-session-replay` | internal test identities → 20% of new device owners during onboarding → 50% of new device owners | Stored frames match the device screen in sampled recordings; no rise in slow frames (lag recorder) or crash-free rate in the cohort; recording volume within the PostHog replay budget | nik | 2026-11-25 |
 | `no_live_player` | internal accounts (allow list) → 5% → 25% → 100% | No rise in conversation page errors on admitted accounts; playback starts on ended conversations as before | Goal: Pipeline owner | 2026-12-10 |
 | `orphan_audio_reclaim_off` | David device → whole fleet within one week | Census unreferenced count falls by exactly deleted count; missing-recording reports do not rise | mobile custody lead | 2026-11-24 |
 | `receipt_finished_note` | internal accounts (allow list) → 5% → 25% → 100% | Job-status reads per receipts wait and per upload job on admitted accounts against status polling, upload finished to receipt seen seconds, share of finished uploads found by the backstop poll instead of the wait | Goal: Pipeline owner | 2026-12-09 |
@@ -557,3 +559,4 @@ admission.
 | `STOREFRONT_LOCAL_CURRENCY` | 2026-12-08 | 只被已删除的 Python 后端读取（REBRAND-TODO 2026-11）。 |
 | `STOREFRONT_LOCAL_CURRENCY_TABLE` | 2026-12-08 | 只被已删除的 Python 后端读取（REBRAND-TODO 2026-11）。 |
 | `maintenance_notice` | 2026-12-08 | 只被已删除的 Python 后端读取（REBRAND-TODO 2026-11）。 |
+| `mobile-session-replay` | 2026-12-08 | 机主 2026-12-08 决定不保留：小蜗不做录屏回放，代码已删除 |

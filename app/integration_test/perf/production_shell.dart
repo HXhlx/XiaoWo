@@ -1,5 +1,5 @@
 // Derived by python3 tool/perf_shell.py from main.dart. Do not hand edit.
-// Extracted shell SHA256 (imports, telemetry field, builder chain): d89e553c2bfd437a0734f95dec06af570064566cb21bf0b4040affa4dd84d944
+// Extracted shell SHA256 (imports, telemetry field, builder chain): c10c77560e2959b99086306d5725be23970b3372f334573cc39c57a9ffe5b17c
 // ignore_for_file: unused_import, unnecessary_import
 import 'package:omi/services/live_preview/live_preview_setup.dart';
 import 'package:omi/services/on_device/on_device_background.dart';
@@ -121,7 +121,6 @@ import 'package:omi/utils/debug_log_manager.dart';
 import 'package:omi/utils/debugging/crashlytics_manager.dart';
 import 'package:omi/utils/environment_detector.dart';
 import 'package:omi/utils/analytics/rage_click_context_tracker.dart';
-import 'package:omi/utils/analytics/session_replay.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/platform/platform_service.dart';
@@ -139,6 +138,7 @@ class PerfProductionShell extends StatefulWidget {
   @override
   State<PerfProductionShell> createState() => _PerfProductionShellState();
 }
+
 class _PerfProductionShellState extends State<PerfProductionShell> {
   late final MobilePerformanceTelemetry _performanceTelemetry = MobilePerformanceTelemetry(
     emit: (name, properties) {
@@ -154,64 +154,62 @@ class _PerfProductionShellState extends State<PerfProductionShell> {
     super.initState();
     _performanceTelemetry.attach();
   }
+
   @override
   void dispose() {
     _performanceTelemetry.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) => MultiProvider(
-    providers: [
-      ChangeNotifierProvider(create: (_) => AppearanceProvider()),
-      ChangeNotifierProvider(create: (_) => LocaleProvider()),
-    ],
-    builder: (context, child) {
-        final mode = context.watch<AppearanceProvider>().mode;
-        final platformBrightness = WidgetsBinding.instance.platformDispatcher.platformBrightness;
-        final brightness = resolveAppearanceBrightness(mode, platformBrightness);
-        OmiColors.active = OmiColors.forBrightness(brightness);
-        return WithForegroundTask(
-          child: MaterialApp(
-            debugShowCheckedModeBanner: F.env == Environment.dev,
-            title: F.title,
-            navigatorKey: MyApp.navigatorKey,
-            navigatorObservers: [if (!PhysicalQualification.enabled) _performanceTelemetry],
-            locale: context.watch<LocaleProvider>().locale,
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-            theme: buildOmiTheme(brightness: Brightness.light),
-            darkTheme: buildOmiTheme(brightness: Brightness.dark),
-            themeMode: mode,
-            builder: (context, child) {
-              syncIntlDefaultLocale(Localizations.localeOf(context));
-              ErrorWidget.builder = (errorDetails) {
-                return CustomErrorWidget(errorMessage: errorDetails.exceptionAsString());
-              };
-              final content = AnnotatedRegion<SystemUiOverlayStyle>(
-                value: brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
-                child: KeyedSubtree(key: ValueKey(brightness), child: child!),
-              );
-              final guidedContent = BluetoothGuidanceListener(child: content);
-              return ExperimentalDesignScope(
-                child: SessionReplayScope(
-                  child: widget.iosAnalytics
-                      ? RageClickContextTracker(child: guidedContent)
-                      : guidedContent,
-                ),
-              );
-            },
-            home: TalkerWrapper(
-              talker: Logger.instance.talker,
-              options: const TalkerWrapperOptions(enableErrorAlerts: false, enableExceptionAlerts: false),
-              child: widget.page,
+        providers: [
+          ChangeNotifierProvider(create: (_) => AppearanceProvider()),
+          ChangeNotifierProvider(create: (_) => LocaleProvider()),
+        ],
+        builder: (context, child) {
+          final mode = context.watch<AppearanceProvider>().mode;
+          final platformBrightness = WidgetsBinding.instance.platformDispatcher.platformBrightness;
+          final brightness = resolveAppearanceBrightness(mode, platformBrightness);
+          OmiColors.active = OmiColors.forBrightness(brightness);
+          return WithForegroundTask(
+            child: MaterialApp(
+              debugShowCheckedModeBanner: F.env == Environment.dev,
+              title: F.title,
+              navigatorKey: MyApp.navigatorKey,
+              navigatorObservers: [if (!PhysicalQualification.enabled) _performanceTelemetry],
+              locale: context.watch<LocaleProvider>().locale,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              theme: buildOmiTheme(brightness: Brightness.light),
+              darkTheme: buildOmiTheme(brightness: Brightness.dark),
+              themeMode: mode,
+              builder: (context, child) {
+                syncIntlDefaultLocale(Localizations.localeOf(context));
+                ErrorWidget.builder = (errorDetails) {
+                  return CustomErrorWidget(errorMessage: errorDetails.exceptionAsString());
+                };
+                final content = AnnotatedRegion<SystemUiOverlayStyle>(
+                  value: brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+                  child: KeyedSubtree(key: ValueKey(brightness), child: child!),
+                );
+                final guidedContent = BluetoothGuidanceListener(child: content);
+                return ExperimentalDesignScope(
+                  child: widget.iosAnalytics ? RageClickContextTracker(child: guidedContent) : guidedContent,
+                );
+              },
+              home: TalkerWrapper(
+                talker: Logger.instance.talker,
+                options: const TalkerWrapperOptions(enableErrorAlerts: false, enableExceptionAlerts: false),
+                child: widget.page,
+              ),
             ),
-          ),
-        );
-      },
-  );
+          );
+        },
+      );
 }
