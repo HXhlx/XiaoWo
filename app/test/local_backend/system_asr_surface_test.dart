@@ -139,4 +139,27 @@ void main() {
       throwsA(isA<SttException>().having((e) => e.message, 'message', contains('no reply'))),
     );
   });
+
+  test('available() reflects the native recognizer flag', () async {
+    // The native side answers the `available` probe true on Android 13+ with a
+    // recognition service; any other answer reads false.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return call.method == 'available' ? true : null;
+    });
+    expect(await SystemAsrSurface().available(), isTrue);
+    expect(calls.single.method, 'available');
+
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async => call.method == 'available' ? false : null);
+    expect(await SystemAsrSurface().available(), isFalse);
+  });
+
+  test('available() is false when the channel is unregistered or fails', () async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
+    expect(await SystemAsrSurface().available(), isFalse);
+
+    throwChannelError = true;
+    expect(await SystemAsrSurface().available(), isFalse);
+  });
 }

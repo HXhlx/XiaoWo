@@ -51,12 +51,19 @@ class SystemAsrPlugin private constructor(private val context: Context) : Method
     private val main = Handler(Looper.getMainLooper())
     private val writer: ExecutorService = Executors.newSingleThreadExecutor { Thread(it, "omi-system-asr-pcm") }
 
+    private fun recognizerAvailable(): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && SpeechRecognizer.isRecognitionAvailable(context)
+
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        if (call.method == "available") {
+            result.success(recognizerAvailable())
+            return
+        }
         if (call.method != "recognize") {
             result.notImplemented()
             return
         }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !SpeechRecognizer.isRecognitionAvailable(context)) {
+        if (!recognizerAvailable()) {
             result.success(mapOf("ok" to false, "reason" to "unavailable"))
             return
         }

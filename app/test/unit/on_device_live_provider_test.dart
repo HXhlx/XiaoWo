@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,6 +34,24 @@ class _FakeSenseVoice implements SenseVoiceDecoder {
   void dispose() {}
 }
 
+/// A fake `com.omi/system_asr` channel: records methods and answers `recognize`
+/// with [text] (null → an ok:false reply, i.e. the recognizer could not finish).
+class _RecordingChannel extends MethodChannel {
+  _RecordingChannel(this.text) : super('com.omi/system_asr');
+
+  final String? text;
+  final methods = <String>[];
+
+  @override
+  Future<T?> invokeMethod<T>(String method, [dynamic arguments]) async {
+    methods.add(method);
+    if (method == 'recognize') {
+      return (text == null ? {'ok': false, 'reason': 'error_7'} : {'ok': true, 'text': text}) as T;
+    }
+    return super.invokeMethod<T>(method, arguments);
+  }
+}
+
 void main() {
   late Directory root;
 
@@ -62,12 +81,14 @@ void main() {
     bool senseVoice = false,
     String? whisper,
     bool lowMemory = false,
+    bool system = false,
   }) =>
       LiveAsrState(
         pickedWhisperSize: picked,
         senseVoiceDownloaded: senseVoice,
         whisperModelPath: whisper,
         lowMemory: lowMemory,
+        systemAvailable: system,
       );
 
   group('chooseLiveEngine', () {
@@ -98,6 +119,33 @@ void main() {
           LiveAsrEngine.whisper);
       // Low memory with no whisper model still lands whisper (setup), not SenseVoice.
       expect(chooseLiveEngine(state(senseVoice: true, lowMemory: true)), LiveAsrEngine.whisper);
+    });
+
+    test('preferSystem picks the system recognizer for a whole clip', () {
+      // A whole clip with the phone recognizer available uses it before any
+      // model, regardless of what is downloaded.
+      expect(chooseLiveEngine(state(senseVoice: true, system: true), preferSystem: true), LiveAsrEngine.system);
+      expect(chooseLiveEngine(state(system: true), preferSystem: true), LiveAsrEngine.system);
+    });
+
+    test('without preferSystem the system recognizer is never chosen (live window)', () {
+      // The ~5 s live window passes preferSystem false: the system recognizer is
+      // skipped even when available, because it restarts too slowly per window.
+      expect(chooseLiveEngine(state(senseVoice: true, system: true)), LiveAsrEngine.senseVoice);
+      expect(chooseLiveEngine(state(whisper: '/m/ggml-base.bin', system: true)), LiveAsrEngine.whisper);
+    });
+
+    test('preferSystem but no system recognizer falls to the local model', () {
+      // No recognizer / no permission / below Android 13: systemAvailable false,
+      // the chain moves to the local models exactly as without preferSystem.
+      expect(chooseLiveEngine(state(senseVoice: true), preferSystem: true), LiveAsrEngine.senseVoice);
+      expect(chooseLiveEngine(state(whisper: '/m/ggml-base.bin'), preferSystem: true), LiveAsrEngine.whisper);
+    });
+
+    test('an explicitly picked whisper size still wins over the system recognizer', () {
+      // The reader's own pick is honoured before the system-first default.
+      expect(chooseLiveEngine(state(picked: 'base', whisper: '/m/ggml-base.bin', system: true), preferSystem: true),
+          LiveAsrEngine.whisper);
     });
   });
 
@@ -151,6 +199,42 @@ void main() {
 
       expect(result!.isEmpty, isTrue);
       expect(result.audioEndSeconds, closeTo(2, 0.001));
+      provider.dispose();
+    });
+
+    test('a whole clip with the system recognizer uses it and emits its text', () async {
+      // preferSystem (phone-mic 此手机 path) with the recognizer available: no
+      // model is touched, the system text becomes one segment.
+      final channel = _RecordingChannel('系统识别结果');
+      final provider = OnDeviceLiveProvider(
+        resolveState: () async => state(senseVoice: true, system: true),
+        preferSystem: true,
+        systemChannel: channel,
+      );
+
+      final result = await provider
+          .transcribe(WavBytes.fromPcm(Uint8List(16000 * 2 * 3), sampleRate: 16000, numChannels: 1).asBytes());
+
+      expect(channel.methods, ['recognize']);
+      expect(result!.segments.single.text, '系统识别结果');
+      expect(result.segments.single.sttProvider, 'on_device:system');
+      provider.dispose();
+    });
+
+    test('a partial / failed system result throws so the chain falls to the next step', () async {
+      // The recognizer reports ok:false (a window it could not finish): the
+      // SystemAsrSurface throws SttException, the runner records the failure and
+      // the next engine re-runs the same clip.
+      final provider = OnDeviceLiveProvider(
+        resolveState: () async => state(senseVoice: true, system: true),
+        preferSystem: true,
+        systemChannel: _RecordingChannel(null),
+      );
+
+      await expectLater(
+        provider.transcribe(WavBytes.fromPcm(Uint8List(16000 * 2), sampleRate: 16000, numChannels: 1).asBytes()),
+        throwsA(anything),
+      );
       provider.dispose();
     });
   });
