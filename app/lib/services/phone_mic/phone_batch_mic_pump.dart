@@ -55,6 +55,30 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
   int _sessionId = 0;
   String? _recordingSessionId;
 
+  /// Serializes start()/stop(). The settings switch fires stop() without
+  /// awaiting it, so turning it off and straight back on used to run the two
+  /// bodies concurrently: the older stop's tail (encoder destroy, recording id
+  /// clear) could land after the newer start had set up its session, leaving
+  /// `_running` true with nothing routed — frames reached onAudioFrame but
+  /// every one was dropped, and no WAL was written until a cold restart. One
+  /// chain makes each call run to completion before the next begins, so the
+  /// newer start always wins and the older stop can never touch its state.
+  Future<void> _lifecycle = Future.value();
+
+  /// Runs [op] after every previously queued lifecycle call. Never errors the
+  /// chain: an op's failure goes to its own future, not to later ops.
+  Future<T> _serial<T>(Future<T> Function() op) {
+    final completer = Completer<T>();
+    _lifecycle = _lifecycle.then((_) async {
+      try {
+        completer.complete(await op());
+      } catch (error, stack) {
+        completer.completeError(error, stack);
+      }
+    });
+    return completer.future;
+  }
+
   /// Encoded frames the lane refused, oldest first, waiting for it to take
   /// frames again. Bounded: past [_maxHeldFrames] the oldest go.
   final List<Uint8List> _held = <Uint8List>[];
@@ -99,7 +123,9 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
 
   /// iOS has no native module for this lane; returns false there and when the
   /// microphone permission or native start fails.
-  Future<bool> start() async {
+  Future<bool> start() => _serial(() => _start());
+
+  Future<bool> _start() async {
     if (!_isAndroidPlatform() || _running) return _running;
     if (!await _microphonePermission()) {
       Logger.debug('[PhoneBatchMic] microphone permission denied');
@@ -128,7 +154,9 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
     return true;
   }
 
-  Future<void> stop() async {
+  Future<void> stop() => _serial(() => _stop());
+
+  Future<void> _stop() async {
     if (!_running) return;
     _running = false;
     try {
