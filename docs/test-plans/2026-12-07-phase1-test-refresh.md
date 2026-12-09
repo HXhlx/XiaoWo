@@ -287,3 +287,17 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 - **网络**：与 K 一致不限网络（`ModelBootstrap` / `downloadOnDeviceModel` 不判 Wi-Fi；背景准备 `OnDeviceSttPreparer` 仍守 Wi-Fi）。
 - **iOS 不改**（用 Apple 识别）。
 - **通道数字**：见 `runs/L/report.md`。
+
+### 10.12 机主 2026-12-09 B4 之后的决定（M 阶段落实）
+
+机主 2026-12-09 上午原话：「按建议修，删 B3/B4 测试对话」（删对话由 C 阶段在手机上做）。本阶段在 `test/phase1-refresh` 修 B4/B3 发现的七项缺陷。
+
+- **D-B4-1（高，此手机手机麦克风录音不转写）**：手机麦克风批量泵（`PhoneBatchMicPump`）在「此手机」下把 WAL 打 `onDeviceOnly`（`mobile_batch_buffer` 新增 `phoneOnly`，`mobile_standard_batch.route` 透传，泵与批量车道按 `onDeviceSttSelected` 判定），端侧转写器 runner 收下并转写：`home/page.dart` 在选「此手机」时也建 runner；runner 新增 `phoneMicTranscriber` 注入点，手机麦群短路 sherpa（不触发 sherpa SenseVoice 二次下载）、`onlyPhoneMic` 时忽略充电/调度立即转写、跳过 iOS 摘要并始终把文字交给内嵌后端（`keepEverythingOnDevice` 为真也算）。转写引擎用 L 阶段的 `OnDeviceLiveProvider`/`chooseLiveEngine`（默认 SenseVoice，whisper 回退同 L），共用 `SenseVoiceDecoder.instance` 与 `models/asr/`。
+- **D-B4-4（低，换转录方式后积压不动）**：`CaptureController._transcriptionSettingsChangedBody` 在转录方式切换时同时唤醒上传协调器（`WakeTrigger.foregrounded`，普通 WAL 立即补传）与端侧 runner（`transcribeNow`，打了 `onDeviceOnly` 的立刻转写），不用切前后台。打了 `onDeviceOnly` 的 WAL 仍不因换回「小蜗云端」而上传——照 CUSTODY 的 `onDeviceOnly` 规则保留在手机等转写。
+- **D-B4-2（中，只有标点的结果也建对话）**：后端 `_syncLocalFilesUpload`（`router.dart`）与 runner `_process` 在 `text.isEmpty` 外新增「去掉标点/空白后为空」判断（`hasNoWords`/`hasVisibleWords`，与 `on_device_live_provider` 第 162 行同正则）。后端走 `skipped_silence`，runner 全丢弃时走 `OnDeviceNoSpeech`。
+- **D-B3-1（中，升级后 SenseVoice 下完前被 whisper 兜底）**：新增 `SenseVoiceDownload.inProgress`。三个 SenseVoice 下载入口（`ModelBootstrap.ensure`、`OnDeviceSttPreparer._prepare`、设置页 `_downloadModel`）在下载前/后置位；`SyncProvider` 的 `autoUploadEnabled` 在 `inProgress` 时关掉自动上传，等待 WAL 排队、下完自动续（手动 Sync 仍上传）。五段空档覆盖升级启动时自动同步与 SenseVoice 下载几乎同时开始的情况。
+- **D-B4-3（低，此手机页模型框和就绪行对不上）**：SenseVoice 生效时「模型」框改名为「whisper 备用模型」，框下一行新 key 说明「选 tiny 以外的尺寸，会改用 whisper 转写」。新 key `whisperBackupModelLabel`/`whisperBackupModelHint`，49 语言配齐。
+- **D-B3-4（低，原声说明旧规则）**：`storeAudioDescription` 改为写实：保留天数在设置里选（1、3、7、14、30 天，默认 7）、上限 2 GB、尚未上传的音频不删。去掉「始终」。
+- **D-B3-6（低，无用 key）**：`chestCameraVideoTitle` 全仓无引用，删除（ARB 4903→4901 keys）。
+
+只记录不修三项：D-B3-2（平板收音问题，B4 V4 已判定为拾音/音量）、D-B3-3（总管问答不参考近期对话，后端缺检索，另行设计）、D-B3-5（API 换识别主卡后 SenseVoice 退出链，存储模型固有）。通道数字见 `runs/M/report.md`。
