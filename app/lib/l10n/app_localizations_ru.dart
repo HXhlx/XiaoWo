@@ -16963,4 +16963,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Запись с микрофона телефона';
+
+  @override
+  String get whisperBackupModelLabel => 'Резервная модель Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'Выберите размер, отличный от tiny, чтобы транскрибировать через whisper.';
 }

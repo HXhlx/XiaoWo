@@ -16920,4 +16920,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Telefon mikrofonuyla kayıt';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper yedek modeli';
+
+  @override
+  String get whisperBackupModelHint => 'whisper ile yazıya dökmek için tiny dışında bir boyut seçin.';
 }

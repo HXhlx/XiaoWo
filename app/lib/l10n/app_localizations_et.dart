@@ -16897,4 +16897,10 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Salvestamine telefoni mikrofoniga';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisperi varumudel';
+
+  @override
+  String get whisperBackupModelHint => 'Valige muu suurus kui tiny, et transkribeerida whisperiga.';
 }

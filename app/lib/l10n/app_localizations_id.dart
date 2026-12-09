@@ -16921,4 +16921,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Rekaman dengan mikrofon ponsel';
+
+  @override
+  String get whisperBackupModelLabel => 'Model cadangan Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'Pilih ukuran selain tiny untuk mentranskripsi dengan Whisper.';
 }

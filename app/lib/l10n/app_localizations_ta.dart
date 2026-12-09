@@ -17030,4 +17030,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'போன் மைக்கில் பதிவு';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper காப்பு மாதிரி';
+
+  @override
+  String get whisperBackupModelHint => 'whisper மூலம் எழுத்தாக்க tiny தவிர வேறு அளவைத் தேர்ந்தெடுக்கவும்.';
 }

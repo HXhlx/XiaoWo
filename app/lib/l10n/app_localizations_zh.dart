@@ -16616,4 +16616,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get phoneMicRecording => '手机麦克风录音';
+
+  @override
+  String get whisperBackupModelLabel => 'whisper 备用模型';
+
+  @override
+  String get whisperBackupModelHint => '选 tiny 以外的尺寸，会改用 whisper 转写。';
 }

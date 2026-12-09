@@ -29594,6 +29594,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Phone Mic Recording'**
   String get phoneMicRecording;
+
+  /// No description provided for @whisperBackupModelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Whisper backup model'**
+  String get whisperBackupModelLabel;
+
+  /// No description provided for @whisperBackupModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a size other than tiny to transcribe with whisper instead.'**
+  String get whisperBackupModelHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -16948,4 +16948,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Запіс з мікрафона тэлефона';
+
+  @override
+  String get whisperBackupModelLabel => 'Рэзервовая мадэль Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'Выберыце памер, акрамя tiny, каб транскрыбіраваць праз whisper.';
 }

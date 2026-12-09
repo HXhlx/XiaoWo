@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/l10n/app_localizations.dart';
+import 'package:omi/l10n/app_localizations_en.dart';
 import 'package:omi/local_backend/on_device_models.dart';
 import 'package:omi/models/subscription.dart';
 import 'package:omi/pages/settings/transcription_settings_page.dart';
@@ -87,5 +88,11 @@ void main() {
     expect(find.text('$megabytes MB download'), findsOneWidget);
     expect(find.text('75 MB download'), findsNothing);
     expect(find.byKey(const Key('transcription_phone_download_now')), findsOneWidget);
+    // SenseVoice is the active default, so the size picker below is the whisper
+    // backup (not a plain "Model" that could be read as the active engine). This
+    // renders in the download state too, so no model needs to be on disk.
+    final l10n = AppLocalizationsEn();
+    expect(find.text(l10n.whisperBackupModelLabel), findsOneWidget);
+    expect(find.text(l10n.whisperBackupModelHint), findsOneWidget);
   });
 }

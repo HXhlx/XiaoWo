@@ -16980,4 +16980,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Înregistrare cu microfonul telefonului';
+
+  @override
+  String get whisperBackupModelLabel => 'Model Whisper de rezervă';
+
+  @override
+  String get whisperBackupModelHint => 'Alege o dimensiune diferită de tiny pentru a transcrie cu Whisper.';
 }

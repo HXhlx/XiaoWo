@@ -16904,4 +16904,10 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Nahrávání mikrofonem telefonu';
+
+  @override
+  String get whisperBackupModelLabel => 'Záložní model Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'Zvolte velikost jinou než tiny pro přepis pomocí whisper.';
 }

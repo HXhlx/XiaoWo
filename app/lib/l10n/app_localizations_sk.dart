@@ -16908,4 +16908,10 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Nahrávanie mikrofónom telefónu';
+
+  @override
+  String get whisperBackupModelLabel => 'Záložný model Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'Vyberte veľkosť inú ako tiny na prepis pomocou whisper.';
 }

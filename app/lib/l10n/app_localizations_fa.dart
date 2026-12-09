@@ -16899,4 +16899,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'ضبط با میکروفون گوشی';
+
+  @override
+  String get whisperBackupModelLabel => 'مدل پشتیبان Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'برای رونویسی با whisper اندازه‌ای جز tiny انتخاب کنید.';
 }

@@ -16911,4 +16911,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Nauhoitus puhelimen mikrofonilla';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper-varamalli';
+
+  @override
+  String get whisperBackupModelHint => 'Valitse muu koko kuin tiny, jos haluat litteroida whisperillä.';
 }

@@ -16776,4 +16776,10 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'הקלטה עם המיקרופון של הטלפון';
+
+  @override
+  String get whisperBackupModelLabel => 'מודל Whisper לגיבוי';
+
+  @override
+  String get whisperBackupModelHint => 'בחרו גודל שאינו tiny כדי לתמלל באמצעות Whisper.';
 }

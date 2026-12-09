@@ -1166,10 +1166,10 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     );
   }
 
-  Widget _buildModelSelector() {
+  Widget _buildModelSelector({String? label}) {
     return TranscriptionAutocompleteField(
       key: ValueKey('${_selectedProvider.name}_model_$_configSyncVersion'),
-      label: context.l10n.modelLabel,
+      label: label ?? context.l10n.modelLabel,
       hint: _currentConfig.defaultModel,
       value: _currentModel,
       suggestions: _currentConfig.supportedModels,
@@ -1358,7 +1358,11 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
             onCancel: _cancelDownload,
           ),
         const SizedBox(height: OmiSpacing.lg),
-        _buildModelSelector(),
+        _buildModelSelector(label: explicitWhisper ? null : context.l10n.whisperBackupModelLabel),
+        if (!explicitWhisper) ...[
+          const SizedBox(height: OmiSpacing.xxs),
+          TranscriptionHelpText(context.l10n.whisperBackupModelHint),
+        ],
         const SizedBox(height: OmiSpacing.lg),
         _buildLanguageSelector(),
       ],

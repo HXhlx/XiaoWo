@@ -16970,4 +16970,10 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'ఫోన్ మైక్‌తో రికార్డింగ్';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper బ్యాకప్ మోడల్';
+
+  @override
+  String get whisperBackupModelHint => 'whisper తో ట్రాన్స్‌క్రైబ్ చేయడానికి tiny కాకుండా పరిమాణాన్ని ఎంచుకోండి.';
 }

@@ -17044,4 +17044,10 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Pag-record gamit ang mikropono ng telepono';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper backup na modelo';
+
+  @override
+  String get whisperBackupModelHint => 'Pumili ng sukat maliban sa tiny para i-transcribe gamit ang Whisper.';
 }

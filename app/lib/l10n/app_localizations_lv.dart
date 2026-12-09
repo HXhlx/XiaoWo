@@ -16944,4 +16944,10 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Ierakstīšana ar tālruņa mikrofonu';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper rezerves modelis';
+
+  @override
+  String get whisperBackupModelHint => 'Izvēlieties citu izmēru, nevis tiny, lai pārrakstītu ar whisper.';
 }

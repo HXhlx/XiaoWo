@@ -16965,4 +16965,10 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Запис с микрофона на телефона';
+
+  @override
+  String get whisperBackupModelLabel => 'Резервен модел Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'Изберете размер, различен от tiny, за да транскрибирате с whisper.';
 }

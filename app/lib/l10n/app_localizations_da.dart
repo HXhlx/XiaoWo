@@ -16898,4 +16898,10 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Optagelse med telefonens mikrofon';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper-reservemodel';
+
+  @override
+  String get whisperBackupModelHint => 'Vælg en anden størrelse end tiny for at transskribere med whisper.';
 }

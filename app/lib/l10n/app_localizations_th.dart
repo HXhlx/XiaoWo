@@ -16818,4 +16818,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'บันทึกเสียงด้วยไมโครโฟนของโทรศัพท์';
+
+  @override
+  String get whisperBackupModelLabel => 'โมเดลสำรอง Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'เลือกขนาดอื่นที่ไม่ใช่ tiny เพื่อถอดเสียงด้วย whisper';
 }
