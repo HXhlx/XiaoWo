@@ -311,3 +311,17 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 - **修法**：`PhoneBatchMicPump` 加一条 `_lifecycle` 串行链，`start()`/`stop()` 都经 `_serial` 排队，前一个跑到完成再跑下一个。新 `start()` 一定最后跑、且跑在旧 `stop()` 全部收尾之后，旧的尾巴再清不到新会话的状态。冷启动路径（boot 只调一次 `start()`）、「此手机」与「小蜗云端」两种方式都照旧。
 - **测试**：`phone_batch_mic_pump_test.dart` 新增两例——(1) 用一个「原生 stop 被闸住」的假通道，证明 start 在 stop 中途落地时帧照样写 WAL、会话 id 是新的一枚；(2) 反复关开四轮，每一轮 on 都封出独立录音、无需重启。两例在未修版本上均失败、修复后通过（red→green 已验证）。原生 Kotlin 侧缺陷不在这一段（Dart 串行化后原生排队重启不再被触发），未加 Kotlin 用例。
 - **验证**：见 `runs/M2/report.md` 通道表，与 `runs/M/report.md` 的 M 通道一致，只允许 M 已说明的已知失败（objectbox 4 个；本机全局 `core.hooksPath` 造成的 shell 检查中断）。
+
+### 10.14 机主 2026-12-09 晚的决定（Q 阶段落实：按意思搜、给说话人起名、每日总结）
+
+机主 2026-12-09 晚决定：三个新功能都做，照默认做法**新开一个 PR**（base `test/phase1-refresh`，接在 PR #11 后面），移除外部 SDK 排在其后（X 阶段）。工作分支 `feature/recall-speakers-recap`，工作树 `$XW_ROOT/wt-q`，不合并、不改 PR #11 / PR #15、不碰手机。
+
+**改前 / 改后的数据流**（细节见 `runs/Q/report.md`）：
+
+- **按意思搜聊天**：改前 `v1/conversations/search` 只比对标题、只看最近 50 条，且返回裸列表（应用解码器要 `{items,current_page,per_page,total_pages}` 信封，故整类搜索静默失败）；总管工具 `conversations/search`、`search-chunks` 也只做关键词。改后：每段对话拆成标题/概要/约 30 秒转写块，用本机 bge 算向量存进 `conversation_chunks`（签名不变则不重算）；有向量时按余弦排序并带 `match_snippets`，无向量时退回关键词（标题+转写，不再限 50 条）；删对话即删索引；后台补算按块可中断、下次接着做。`action-items/search`、`daily-summaries/search` 在有向量时也按意思重排。
+- **给说话的人起名、下次认出来**：改前 `segments/assign-bulk`、`recording-speakers` 是空实现，`voice-matches` 恒空，`speech-samples` 不存。改后：分配落 `transcript_segments(person_id/is_user/speaker_label_source)`，改名/删人后对话显示跟着变；给某人起名时从保留期内的原声切段算 campplus 声纹（EMA 合并，只存本机），新对话按余弦三档（很像自动标名、有点像出确认提示、不像保持 `SPEAKER_xx`）；`speech-samples`、`voice-matches` 返回真数据。主人声纹在应用侧，不进人物声纹库。
+- **每日总结**：改前 `buildDailySummary` 只列当天对话标题、点开才生成。改后：有大模型卡时用它把当天转写写成概要/要点/待办/决定/学到的/没解决的问题（字数上限、失败重试一次，再失败退回标题列表）；每天第一次拉取回顾列表时给前一天生成一次，已有则不重复生成。
+
+**隐私**：每日总结只把转写文字发给用户自己配的大模型卡；声纹和向量只落本机 SQLite，不上传。
+
+**通道数字**（最终 HEAD，对比 `runs/M2/report.md`）：见 `runs/Q/report.md` 通道表；只允许 M2 已说明的已知失败（objectbox 4 个；本机全局 `core.hooksPath` 造成的 shell 检查中断）。真机测试由后续阶段补上。
