@@ -212,6 +212,7 @@ class MobileBatchBuffer {
     BatchLiveContext? liveContext,
     int? Function()? observeLiveOrdinal,
     bool preserveAccountChangeFrames = false,
+    bool phoneOnly = false,
   }) {
     final enforceBudget = !preserveAccountChangeFrames || _pendingRescans == 0;
     bool fileLimitReached() => _files >= _fileLimit;
@@ -255,6 +256,8 @@ class MobileBatchBuffer {
           ownerUid: uid,
           geolocation: geolocation,
           recordingSessionId: recordingSessionId,
+          onDeviceOnly: phoneOnly,
+          capturedOnDeviceOnly: phoneOnly ? true : null,
         );
         _journal = File('${directory.path}/$name.batch-journal');
         _journal!.writeAsStringSync(jsonEncode(wal.toJson()), flush: true);

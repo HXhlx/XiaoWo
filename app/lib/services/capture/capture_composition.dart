@@ -338,6 +338,9 @@ Future<void> _installMobileStandardBatch(CaptureProvider provider) async {
       visibility: ListenClientState.instance,
       ownerUid: () => SharedPreferencesUtil().uid,
       now: DateTime.now,
+      // Owner decision 2026-12-09: choosing 此手机 keeps the phone mic's audio on
+      // the phone, stamped onDeviceOnly for the on-device runner (no cloud upload).
+      keepsPhoneAudio: () => SharedPreferencesUtil().onDeviceSttSelected,
     );
     final reporter = CaptureEndReporter(
       post: (signal, {required pendingWals, required sentAt}) async => switch (await postSyncCaptureEnd(
