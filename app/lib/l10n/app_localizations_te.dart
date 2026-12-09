@@ -16976,4 +16976,8 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper తో ట్రాన్స్‌క్రైబ్ చేయడానికి tiny కాకుండా పరిమాణాన్ని ఎంచుకోండి.';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

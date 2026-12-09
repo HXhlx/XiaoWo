@@ -16917,4 +16917,8 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Valitse muu koko kuin tiny, jos haluat litteroida whisperillä.';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

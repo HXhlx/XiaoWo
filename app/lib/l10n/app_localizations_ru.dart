@@ -16969,4 +16969,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Выберите размер, отличный от tiny, чтобы транскрибировать через whisper.';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

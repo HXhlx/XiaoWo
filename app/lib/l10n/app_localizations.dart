@@ -29606,6 +29606,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a size other than tiny to transcribe with whisper instead.'**
   String get whisperBackupModelHint;
+
+  /// Shown when chat search falls back to keywords because the local-embed model is not installed
+  ///
+  /// In en, this message translates to:
+  /// **'Semantic search needs the on-device embedding model. Download it in Provider Cards.'**
+  String get searchSemanticModelMissing;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

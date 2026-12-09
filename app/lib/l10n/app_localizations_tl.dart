@@ -17050,4 +17050,8 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Pumili ng sukat maliban sa tiny para i-transcribe gamit ang Whisper.';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

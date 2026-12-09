@@ -16905,4 +16905,8 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'برای رونویسی با whisper اندازه‌ای جز tiny انتخاب کنید.';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }
