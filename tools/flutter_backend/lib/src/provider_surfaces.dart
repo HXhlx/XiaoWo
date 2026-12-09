@@ -49,6 +49,14 @@ abstract class DiarSurface {
   Future<List<DiarSpan>> diarize(Uint8List pcm16, {int sampleRate = 16000});
 }
 
+/// Speaker voiceprint extraction over one PCM16 mono slice: the same sherpa
+/// campplus model the diarizer already bundles. Only the vector leaves this
+/// surface; the audio stays with the caller (and on the device). Null means the
+/// slice had no usable speech.
+abstract class VoiceprintSurface {
+  Future<List<double>?> embed(Uint8List pcm16, {int sampleRate = 16000});
+}
+
 /// Streaming speech denoiser for the `local-denoise` card. One session per
 /// live capture; [create] is synchronous so a stream batch stays synchronous
 /// up to its transcription call — an async gap there let end-of-capture

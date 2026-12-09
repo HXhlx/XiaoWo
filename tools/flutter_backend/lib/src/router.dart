@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show stderr;
+import 'dart:math' show sqrt;
 import 'dart:typed_data';
 
 import 'package:shelf/shelf.dart';
@@ -25,12 +26,14 @@ import 'provider_router.dart';
 import 'provider_settings.dart';
 import 'provider_surfaces.dart';
 import 'scene_vision.dart';
+import 'semantic_index.dart';
 import 'store.dart';
 import 'stt_client.dart';
 import 'sync_local_files.dart';
 import 'tts.dart';
 import 'tts_client.dart';
 import 'user_store.dart';
+import 'voiceprints.dart';
 
 const _uuid = Uuid();
 
@@ -107,7 +110,8 @@ class Api {
   }) : _conversations = ConversationStore(_db),
        _chat = ChatStore(_db),
        _knowledge = KnowledgeStore(_db, vectorIndex: vectorIndex),
-       _users = UserStore(_db),
+       _semanticIndex = ConversationSemanticIndex(_db),
+       _voiceprints = VoiceprintStore(_db),
        _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
        _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
        _injectedOpusDecoder = opusDecoderFactory != null {
@@ -135,11 +139,16 @@ class Api {
       llm: _llm,
       embed: _providers.embedSurface(),
     );
+    _users = UserStore(_db, llm: llm ?? router.llmSurface());
     _extra = ExtraRoutes(
       conversations: _conversations,
       knowledge: _knowledge,
       users: _users,
       llm: _llm,
+      embed: _providers.embedSurface(),
+      semanticIndex: _semanticIndex,
+      voiceprints: _voiceprints,
+      voiceprintSurface: _providers.localVoiceprint,
       mcpConnector: mcpConnector,
     );
   }
@@ -148,7 +157,9 @@ class Api {
   final ConversationStore _conversations;
   final ChatStore _chat;
   final KnowledgeStore _knowledge;
-  final UserStore _users;
+  final ConversationSemanticIndex _semanticIndex;
+  final VoiceprintStore _voiceprints;
+  late final UserStore _users;
   late final TtsSurface _tts;
   late final SttSurface _stt;
   late final LlmSurface _llm;
@@ -491,6 +502,128 @@ class Api {
     _conversations.sweepConversationAudioNow();
   }
 
+  /// Semantic index for one conversation: embeds its title/overview/transcript
+  /// when the on-device engine is present and the content changed. Never throws
+  /// — no model leaves the conversation unindexed and search falls back to
+  /// keyword. Called after any write that can change the searchable text.
+  Future<void> _indexConversation(String conversationId) async {
+    try {
+      final conv = _conversations.get(conversationId);
+      if (conv == null) return;
+      final text = _conversationText(conv);
+      await _semanticIndex.reindex(text, embed: _embedOrNull());
+    } catch (_) {
+      // Best-effort: keyword search still reaches the conversation.
+    }
+  }
+
+  /// The embed surface, or null when no embed channel is activated (so the
+  /// semantic pass stores text without vectors instead of firing a doomed call).
+  EmbedSurface? _embedOrNull() {
+    try {
+      final chain = _providers.resolve(ProviderCapability.embed);
+      return chain.isEmpty ? null : _providers.embedSurface();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  ConversationText _conversationText(Conversation c) => ConversationText(
+    id: c.id,
+    title: c.title ?? '',
+    overview: (_structuredOverview(c)) ?? '',
+    segments: [
+      for (final s in c.transcript ?? const <TranscriptSegment>[])
+        IndexedSegment(text: s.text, start: s.start, end: s.end, speaker: s.speaker),
+    ],
+  );
+
+  static String? _structuredOverview(Conversation c) {
+    final v = c.structured?['overview'];
+    return v is String && v.trim().isNotEmpty ? v : null;
+  }
+
+  /// Auto-labels unnamed speakers by voiceprint after a conversation's speakers
+  /// are known: a confident voice match is stamped `auto` (the app shows its
+  /// "Likely" badge), and every cluster's print is cached for the person page's
+  /// earlier-matches list. The owner's voiceprint is never written here — the
+  /// owner voiceprint stays app-side and is never mixed in.
+  Future<void> _autoLabelSpeakers(String conversationId) async {
+    final surface = _providers.localVoiceprint;
+    final audio = _conversations.conversationAudio(conversationId);
+    if (surface == null || audio == null) return;
+    try {
+      final segments = _conversations.segments(conversationId);
+      final bySpeaker = <String, List<TranscriptSegment>>{};
+      for (final s in segments) {
+        if (s.isUser) continue;
+        (bySpeaker[s.speaker] ??= []).add(s);
+      }
+      final prints = _voiceprints.allVoiceprints();
+      for (final entry in bySpeaker.entries) {
+        final lines = entry.value;
+        final vector = await _speakerPrint(surface, audio, lines);
+        if (vector == null) continue;
+        final start = lines.first.start;
+        final end = lines.last.end;
+        final talk = lines.fold<double>(0, (a, s) => a + (s.end - s.start));
+        _voiceprints.saveClusterPrint(conversationId, entry.key, vector, start: start, end: end, talkSeconds: talk);
+        final result = _voiceprints.classify(vector, prints);
+        if (result.personId == null || result.tier == VoiceMatchTier.none) continue;
+        final ids = [
+          for (final s in lines)
+            if (s.id != null) s.id!,
+        ];
+        _conversations.applyAutoLabel(
+          conversationId,
+          ids,
+          personId: result.personId!,
+          isUser: false,
+          source: result.tier == VoiceMatchTier.match ? 'auto' : 'auto',
+        );
+      }
+    } catch (_) {
+      // Voiceprint matching is an enhancement; never block finalize.
+    }
+  }
+
+  Future<List<double>?> _speakerPrint(
+    VoiceprintSurface surface,
+    ({Uint8List pcm, int sampleRate}) audio,
+    List<TranscriptSegment> lines,
+  ) async {
+    final embeddings = <List<double>>[];
+    for (final s in lines) {
+      final start = ((s.start * audio.sampleRate * 2 / 2).round() * 2).clamp(0, audio.pcm.length);
+      final end = ((s.end * audio.sampleRate * 2 / 2).round() * 2).clamp(start, audio.pcm.length);
+      if (end <= start) continue;
+      final slice = Uint8List.fromList(Uint8List.sublistView(audio.pcm, start, end));
+      try {
+        final v = await surface.embed(slice, sampleRate: audio.sampleRate);
+        if (v != null && v.isNotEmpty) embeddings.add(v);
+      } catch (_) {
+        // skip a bad slice
+      }
+    }
+    if (embeddings.isEmpty) return null;
+    final dim = embeddings.first.length;
+    if (embeddings.any((v) => v.length != dim)) return null;
+    final out = List<double>.filled(dim, 0);
+    for (final v in embeddings) {
+      for (var i = 0; i < dim; i++) {
+        out[i] += v[i];
+      }
+    }
+    var norm = 0.0;
+    for (var i = 0; i < dim; i++) {
+      out[i] /= embeddings.length;
+      norm += out[i] * out[i];
+    }
+    if (norm <= 0) return null;
+    final inv = 1.0 / sqrt(norm);
+    return [for (final x in out) x * inv];
+  }
+
   /// `/v2/voice-message/transcribe-stream`: one-shot PTT stream; hand back the
   /// transcript as segment arrays after each bounded batch (no conversation).
   Future<Response> _transcribeStreamSocket(Request req) async {
@@ -780,22 +913,32 @@ class Api {
       }
     }
     if (path == 'v1/users/people') {
-      if (method == 'GET') return _json(_users.listPeople());
+      if (method == 'GET') return _json(_peopleWire(req.requestedUri));
       if (method == 'POST') {
         final body = await _body(req);
         final id = _uuid.v4();
         _users.upsertPerson(id, body['name'] as String? ?? '');
-        return _json({'id': id, 'name': body['name']});
+        return _json(_personWire(id, req.requestedUri));
       }
     }
     final personId = _match(path, 'v1/users/people/');
+    if (personId != null && !personId.contains('/') && method == 'GET') {
+      final p = _personWire(personId, req.requestedUri);
+      return p == null ? _json({'detail': 'Person not found'}, status: 404) : _json(p);
+    }
     if (personId != null && !personId.contains('/') && method == 'DELETE') {
       _users.deletePerson(personId);
+      _conversations.clearPerson(personId);
+      _voiceprints.deleteVoiceprint(personId);
+      _voiceprints.deleteAllSpeechSamples(personId);
       return Response(204);
     }
     if (path == 'v1/users/daily-summaries') {
       if (method == 'GET') {
         final q = req.url.queryParameters;
+        // First recap-list fetch of the day generates yesterday's recap once
+        // (the app's Home opens once per day; existing ones are not rebuilt).
+        await _users.ensureYesterdayRecap();
         return _json({
           'summaries': _users.listDailySummaries(
             limit: int.tryParse(q['limit'] ?? '') ?? 30,
@@ -806,14 +949,23 @@ class Api {
       if (method == 'POST') {
         final body = await _body(req);
         final date = body['date'] as String? ?? '${DateTime.now()}'.substring(0, 10);
-        final summary = _users.buildDailySummary(date);
+        final summary = await _users.buildDailySummary(date);
         _users.upsertDailySummary(summary);
         return _json(summary);
       }
     }
     if (path.startsWith('v1/users/daily-summaries/') && method == 'GET') {
-      final date = path.substring('v1/users/daily-summaries/'.length);
-      final summary = _users.buildDailySummary(date);
+      final key = path.substring('v1/users/daily-summaries/'.length);
+      // A date names the build-on-demand path (stored first if present); any
+      // other id is a stored summary the list page produced ("summary-YYYY-MM-DD").
+      Map<String, dynamic>? summary;
+      if (RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(key)) {
+        summary = _users.storedDailySummary(key) ?? await _users.buildDailySummary(key);
+      } else {
+        final rows = _db.db.select('SELECT content FROM daily_summaries WHERE id = ?', [key]);
+        summary = rows.isEmpty ? null : jsonDecode(rows.first['content'] as String) as Map<String, dynamic>;
+      }
+      if (summary == null) return _json({'detail': 'Not Found'}, status: 404);
       return _json(summary);
     }
     if (path == 'v1/flags' && method == 'GET') {
@@ -1424,7 +1576,9 @@ class Api {
       if (id == null) return _json({'detail': 'Not Found'}, status: 404);
       if (_conversations.get(id) == null) _conversations.mintKeptConversation(id);
       await _applyDiarization(id);
+      await _autoLabelSpeakers(id);
       final result = await _pipeline.process(id);
+      await _indexConversation(id);
       return _json({
         'messages': <Object>[],
         'conversation': {
@@ -1466,6 +1620,7 @@ class Api {
       } else {
         _conversations.appendSegments(id, segs);
       }
+      await _indexConversation(id);
       return _json({'id': id, 'status': 'completed', 'discarded': false});
     }
 
@@ -1484,6 +1639,9 @@ class Api {
         if (method == 'DELETE') {
           final cascade = req.url.queryParameters['cascade'] == 'true';
           _conversations.delete(id, cascade: cascade);
+          _semanticIndex.remove(id);
+          _voiceprints.clearClusterPrints(id);
+          _db.db.execute('DELETE FROM speech_samples WHERE conversation_id = ?', [id]);
           return Response(204);
         }
       }
@@ -1492,7 +1650,9 @@ class Api {
         if (c == null) return _json({'detail': 'Conversation not found'}, status: 404);
         // Speaker labels first: the pipeline's notes read the transcript.
         await _applyDiarization(id);
+        await _autoLabelSpeakers(id);
         final result = await _pipeline.process(id);
+        await _indexConversation(id);
         return _json({
           ..._conversations.toWire(id),
           'pipeline': {'processed': result.processed, 'memories': result.memories, 'action_items': result.actionItems},
@@ -1532,6 +1692,7 @@ class Api {
             discarded: c.discarded,
           ),
         );
+        await _indexConversation(id);
         return _json({'status': 'ok', 'title': title});
       }
       if (tail == 'visibility' && method == 'PATCH') {
@@ -2097,6 +2258,47 @@ class Api {
   }
 
   /// Gemini `generateContent` reply: `{candidates:[{content:{parts:[{text}]}}]}`.
+  List<Map<String, dynamic>> _peopleWire(Uri origin) {
+    final out = <Map<String, dynamic>>[];
+    for (final p in _users.listPeople()) {
+      out.add(_personWith(p['id'] as String, p, origin));
+    }
+    return out;
+  }
+
+  Map<String, dynamic>? _personWire(String id, Uri origin) {
+    final p = _users.getPerson(id);
+    return p == null ? null : _personWith(id, p, origin);
+  }
+
+  Map<String, dynamic> _personWith(String id, Map<String, dynamic> base, Uri origin) {
+    final samples = _voiceprints.speechSamples(id);
+    final seconds = _voiceprints.speechSeconds(id);
+    final learned = _voiceprints.voiceprint(id) != null;
+    return {
+      ...base,
+      'speech_samples': [for (var i = 0; i < samples.length; i++) _sampleUrl(origin, id, i)],
+      'speech_sample_transcripts': [
+        for (final s in samples)
+          _conversations
+              .segments(s.conversationId)
+              .where((seg) => seg.start >= s.start && seg.end <= s.end + 0.5)
+              .map((seg) => seg.text)
+              .join(' '),
+      ],
+      'talk_seconds': seconds,
+      'voice_speech_seconds': seconds,
+      'voice_needed_seconds': 30,
+      'voice_learning_state': learned ? 'learned' : (seconds > 0 ? 'pending' : 'unknown'),
+      'voice_readiness': learned ? 'learned' : 'unknown',
+      'confidence_reasons': const <Object>[],
+    };
+  }
+
+  static String _sampleUrl(Uri origin, String personId, int index) =>
+      '${origin.replace(path: '', query: '', fragment: '')}'
+      'v1/users/people/${Uri.encodeComponent(personId)}/speech-samples/$index';
+
   static Map<String, dynamic> _geminiContentReply(String text) => {
     'candidates': [
       {

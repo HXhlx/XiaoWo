@@ -53,6 +53,7 @@ class LocalBackendServer {
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
+    VoiceprintSurface? localVoiceprint,
     Future<String> Function(String modelId, Uint8List jpeg, String prompt)? localScene,
     MemoryVectorIndex? vectorIndex,
   }) async {
@@ -78,6 +79,7 @@ class LocalBackendServer {
         localEmbed: localEmbed,
         localDiar: localDiar,
         localDenoise: localDenoise,
+        localVoiceprint: localVoiceprint,
         localScene: localScene,
         vectorIndex: vectorIndex,
       ),
@@ -95,6 +97,7 @@ class LocalBackendServer {
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
+    VoiceprintSurface? localVoiceprint,
     Future<String> Function(String modelId, Uint8List jpeg, String prompt)? localScene,
     MemoryVectorIndex? vectorIndex,
   }) => const Pipeline()
@@ -111,6 +114,7 @@ class LocalBackendServer {
             localEmbed: localEmbed,
             localDiar: localDiar,
             localDenoise: localDenoise,
+            localVoiceprint: localVoiceprint,
             localScene: localScene,
             onFallback: (from, to, error) => print('llm fallback: $from -> $to ($error)'),
           ),

@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:math' show sqrt;
+import 'dart:typed_data';
 
 import 'package:shelf/shelf.dart';
 import 'package:uuid/uuid.dart';
@@ -8,9 +10,11 @@ import 'knowledge.dart';
 import 'llm_client.dart';
 import 'mcp_client.dart';
 import 'provider_surfaces.dart';
+import 'semantic_index.dart';
 import 'stt_client.dart';
 import 'store.dart';
 import 'user_store.dart';
+import 'voiceprints.dart';
 
 const _uuid = Uuid();
 
@@ -26,17 +30,29 @@ class ExtraRoutes {
     required KnowledgeStore knowledge,
     required UserStore users,
     required LlmSurface llm,
+    required EmbedSurface embed,
+    ConversationSemanticIndex? semanticIndex,
+    VoiceprintStore? voiceprints,
+    VoiceprintSurface? voiceprintSurface,
     McpConnector? mcpConnector,
   }) : _conversations = conversations,
        _knowledge = knowledge,
        _users = users,
        _llm = llm,
+       _embed = embed,
+       _semanticIndex = semanticIndex ?? ConversationSemanticIndex(conversations.db),
+       _voiceprints = voiceprints ?? VoiceprintStore(conversations.db),
+       _voiceprint = voiceprintSurface,
        _mcpConnector = mcpConnector ?? McpSession.connect;
 
   final ConversationStore _conversations;
   final KnowledgeStore _knowledge;
   final UserStore _users;
   final LlmSurface _llm;
+  final EmbedSurface _embed;
+  final ConversationSemanticIndex _semanticIndex;
+  final VoiceprintStore _voiceprints;
+  final VoiceprintSurface? _voiceprint;
 
   /// Opens an external MCP server. Defaults to the real client; tests inject a
   /// fake that returns scripted tools and calls.
@@ -141,13 +157,18 @@ class ExtraRoutes {
     }
     if (path == 'v1/conversations/search' && m == 'POST') {
       final body = await readBody();
-      final needle = (body['query'] ?? body['text'] ?? '').toString().toLowerCase();
-      final hits = _conversations
-          .list(limit: 50)
-          .where((c) => (c.title ?? '').toLowerCase().contains(needle))
-          .map((c) => c.toJson())
-          .toList();
-      return _json(hits);
+      final query = (body['query'] ?? body['text'] ?? '').toString();
+      final page = int.tryParse('${body['page'] ?? 1}') ?? 1;
+      final perPage = int.tryParse('${body['per_page'] ?? 10}') ?? 10;
+      final includeDiscarded = body['include_discarded'] is bool ? body['include_discarded'] as bool : true;
+      final hits = await _searchConversations(query, limit: perPage, includeDiscarded: includeDiscarded);
+      final total = _conversations.list().length;
+      return _json({
+        'items': hits,
+        'current_page': page,
+        'per_page': perPage,
+        'total_pages': ((total + perPage - 1) ~/ perPage).clamp(1, 1),
+      });
     }
     if (path == 'v1/conversations/merge' && m == 'POST') {
       return _json({'status': 'ok', 'merged': 0});
@@ -200,8 +221,12 @@ class ExtraRoutes {
         case 'transcripts':
           return _json(_conversations.segments(id).map((s) => s.toJson()).toList());
         case 'segments/assign-bulk':
+          if (m == 'PATCH') return await _assignBulk(id, req, readBody);
+          return _json({'status': 'ok'});
         case 'recording-speakers':
-          return _json({'status': 'ok', 'speakers': <Object>[]});
+          if (m == 'GET') return _recordingSpeakersGET(id);
+          if (m == 'PATCH') return await _assignRecordingSpeakers(id, req, readBody);
+          return _json({'status': 'ok'});
         case 'folder':
           return _json({'status': 'ok'});
         case 'analysis':
@@ -323,14 +348,10 @@ class ExtraRoutes {
       return _json({'status': 'ok'});
     }
     if (path == 'v1/action-items/search' && m == 'GET') {
-      final needle = (q['query'] ?? '').toLowerCase();
-      return _json({
-        'action_items': _knowledge
-            .listActionItems()
-            .where((a) => a.description.toLowerCase().contains(needle))
-            .map((a) => a.toWire())
-            .toList(),
-      });
+      final query = (q['query'] ?? '').toString();
+      final limit = int.tryParse(q['limit'] ?? '') ?? 20;
+      final hits = await _searchActionItems(query, limit: limit);
+      return _json({'action_items': hits});
     }
     if (path == 'v1/action-items/share' && m == 'POST') {
       return _json({'share_token': 'local-share', 'status': 'ok'});
@@ -640,18 +661,15 @@ class ExtraRoutes {
       return _json({'status': 'ok'});
     }
     if (path == 'v1/users/daily-summaries/search' && m == 'GET') {
-      final needle = (q['query'] ?? '').toLowerCase();
-      return _json({
-        'summaries': _users
-            .listDailySummaries()
-            .where((s) => (s['overview'] ?? '').toString().toLowerCase().contains(needle))
-            .toList(),
-      });
+      final query = (q['query'] ?? '').toString();
+      final limit = int.tryParse(q['limit'] ?? '') ?? 10;
+      final hits = await _searchDailySummaries(query, limit: limit);
+      return _json({'summaries': hits});
     }
     final dsSub = _sub(path, 'v1/users/daily-summaries/');
     if (dsSub != null && dsSub.$2.isNotEmpty) {
       if (dsSub.$2 == 'regenerate') {
-        final s = _users.buildDailySummary(dsSub.$1);
+        final s = await _users.buildDailySummary(dsSub.$1);
         _users.upsertDailySummary(s);
         return _json(s);
       }
@@ -660,14 +678,21 @@ class ExtraRoutes {
     final personSub = _sub(path, 'v1/users/people/');
     if (personSub != null && personSub.$2.isNotEmpty) {
       final tail = personSub.$2;
+      final personId = personSub.$1;
       if (tail == 'name' && m == 'PATCH') {
         final body = await readBody();
-        _users.upsertPerson(personSub.$1, body['name'] as String? ?? '');
+        _users.upsertPerson(personId, body['name'] as String? ?? '');
         return _json({'status': 'ok'});
       }
       if (tail == 'pinned') return _json({'status': 'ok'});
-      if (tail == 'voice-matches') return _json({'matches': <Object>[]});
-      if (tail.startsWith('speech-samples')) return _json({'status': 'ok'});
+      if (tail == 'voice-matches' && m == 'GET') return _json({'matches': _voiceMatches(personId)});
+      if (tail.startsWith('speech-samples')) {
+        if (m == 'DELETE') {
+          final index = int.tryParse(tail.split('/').last);
+          if (index != null) _voiceprints.deleteSpeechSample(personId, index);
+        }
+        return _json({'status': 'ok'});
+      }
       return _json({'status': 'ok'});
     }
     if (path == 'v1/users/export' && m == 'GET') {
@@ -921,6 +946,332 @@ class ExtraRoutes {
     return slash < 0 ? (rest, '') : (rest.substring(0, slash), rest.substring(slash + 1));
   }
 
+  // ---- semantic conversation search ----
+
+  /// The best chunk per conversation for [query]: semantic when the embed
+  /// engine is installed, else keyword over the indexed chunk text. Null-free:
+  /// an empty result is an empty list.
+  Future<List<({String conversationId, String? title, String text, double? start, double? end})>>
+  _semanticConversationChunks(String query, {int limit = 20}) async {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return const [];
+    List<ChunkMatch>? ranked;
+    try {
+      final vector = (await _embed.embed([trimmed])).first;
+      ranked = _semanticIndex.searchVector(vector, limit: limit);
+    } catch (_) {
+      // No embed engine (model not downloaded): fall through to keyword.
+    }
+    ranked ??= _semanticIndex.keywordChunks(trimmed, limit: limit);
+    return [
+      for (final m in ranked)
+        (
+          conversationId: m.conversationId,
+          title: _conversations.get(m.conversationId)?.title,
+          text: m.text,
+          start: m.start,
+          end: m.end,
+        ),
+    ];
+  }
+
+  /// Full conversation wire items for [query], each carrying `match_snippets`
+  /// so the app's search page can show the matched line and seek to it.
+  Future<List<Map<String, dynamic>>> _searchConversations(
+    String query, {
+    int limit = 10,
+    bool includeDiscarded = true,
+  }) async {
+    final chunks = await _semanticConversationChunks(query, limit: limit);
+    final out = <Map<String, dynamic>>[];
+    for (final h in chunks) {
+      final c = _conversations.get(h.conversationId);
+      if (c == null) continue;
+      if (!includeDiscarded && c.discarded) continue;
+      out.add(_withMatchSnippets(c.toJson(), h.text, h.start, h.end));
+    }
+    return out;
+  }
+
+  /// [Conversation] models for the agent tool, ranked like the search page.
+  Future<List<Conversation>> _searchConversationModels(String query, {int limit = 20}) async {
+    final chunks = await _semanticConversationChunks(query, limit: limit);
+    final out = <Conversation>[];
+    for (final h in chunks) {
+      final c = _conversations.get(h.conversationId);
+      if (c != null) out.add(c);
+    }
+    return out;
+  }
+
+  static Map<String, dynamic> _withMatchSnippets(Map<String, dynamic> wire, String text, double? start, double? end) =>
+      {
+        ...wire,
+        'match_snippets': [
+          {'text': text, 'start': start, 'end': end},
+        ],
+      };
+
+  /// Action-item search: keyword over text, then semantic re-rank when an embed
+  /// engine is present (items do not carry stored vectors, so the few candidates
+  /// are embedded in one batch and scored against the query).
+  Future<List<Map<String, dynamic>>> _searchActionItems(String query, {int limit = 20}) async {
+    final trimmed = query.trim();
+    final items = _knowledge.listActionItems();
+    if (trimmed.isEmpty) return [for (final a in items.take(limit)) a.toWire()];
+    final keyword = [
+      for (final a in items)
+        if (a.description.toLowerCase().contains(trimmed.toLowerCase())) a,
+    ];
+    final pool = keyword.isNotEmpty ? keyword : items;
+    final ranked = await _rerank(pool.map((a) => (a, a.description)).toList(), trimmed);
+    return [for (final a in ranked.take(limit)) a.toWire()];
+  }
+
+  /// Daily-summary search: keyword over headline/overview, semantic re-rank when
+  /// an embed engine is present.
+  Future<List<Map<String, dynamic>>> _searchDailySummaries(String query, {int limit = 10}) async {
+    final trimmed = query.trim();
+    final items = _users.listDailySummaries();
+    Map<String, dynamic> text(Map<String, dynamic> s) => s;
+    final keyword = [
+      for (final s in items)
+        if (((s['headline'] ?? '') as String).toLowerCase().contains(trimmed.toLowerCase()) ||
+            ((s['overview'] ?? '') as String).toLowerCase().contains(trimmed.toLowerCase()))
+          s,
+    ];
+    final pool = keyword.isNotEmpty ? keyword : items;
+    final ranked = await _rerank([
+      for (final s in pool) (s, '${s['headline'] ?? ''} ${s['overview'] ?? ''}'.trim()),
+    ], trimmed);
+    return ranked.take(limit).map(text).toList();
+  }
+
+  /// Orders [candidates] by cosine to [query] when the embed engine is present;
+  /// falls back to input order on any error (no model, dimension mismatch).
+  Future<List<T>> _rerank<T>(List<(T, String)> candidates, String query) async {
+    if (candidates.isEmpty) return const [];
+    try {
+      final vectors = await _embed.embed([query, for (final c in candidates) c.$2]);
+      if (vectors.length != candidates.length + 1) return [for (final c in candidates) c.$1];
+      final q = _normalizeVec(vectors.first);
+      if (q == null) return [for (final c in candidates) c.$1];
+      final scored = <(T, double)>[];
+      for (var i = 0; i < candidates.length; i++) {
+        final v = _normalizeVec(vectors[i + 1]);
+        if (v == null || v.length != q.length) {
+          scored.add((candidates[i].$1, -2));
+          continue;
+        }
+        var dot = 0.0;
+        for (var j = 0; j < v.length; j++) {
+          dot += v[j] * q[j];
+        }
+        scored.add((candidates[i].$1, dot));
+      }
+      scored.sort((a, b) => b.$2.compareTo(a.$2));
+      return [for (final s in scored) s.$1];
+    } catch (_) {
+      return [for (final c in candidates) c.$1];
+    }
+  }
+
+  static List<double>? _normalizeVec(List<double> v) {
+    var norm = 0.0;
+    for (final x in v) {
+      norm += x * x;
+    }
+    if (norm <= 0 || !norm.isFinite) return null;
+    final inv = 1.0 / sqrt(norm);
+    return [for (final x in v) x * inv];
+  }
+
+  // ---- speaker assignment persistence ----
+
+  Future<Response> _assignBulk(
+    String conversationId,
+    Request req,
+    Future<Map<String, dynamic>> Function() readBody,
+  ) async {
+    final body = await readBody();
+    final ids = (body['segment_ids'] as List? ?? const []).map((e) => e.toString()).toList();
+    final assignType = (body['assign_type'] ?? 'person_id').toString();
+    final value = body['value']?.toString();
+    final changed = _conversations.applyBulk(conversationId, ids, assignType: assignType, value: value);
+    // Learn a voiceprint for the person from the segments just named, if audio
+    // is kept; expired audio simply leaves the name persisted without a print.
+    if (assignType == 'person_id' && value != null && value.isNotEmpty) {
+      await _learnVoiceprint(conversationId, value, ids);
+    }
+    return _json({'status': 'ok', 'applied': changed});
+  }
+
+  /// The recording-speakers GET: one member (the whole capture, offset 0) with
+  /// every segment's identity/label provenance in the wire shape the app reads.
+  Response _recordingSpeakersGET(String conversationId) {
+    final conv = _conversations.get(conversationId);
+    if (conv == null) return _json({'detail': 'Conversation not found'}, status: 404);
+    final segments = _conversations.segments(conversationId);
+    return _json({
+      'enabled': true,
+      'coverage': 'complete',
+      'conversations': [
+        {
+          'id': conversationId,
+          'recording_offset_seconds': 0,
+          'transcript_segments': [
+            for (final s in segments) {...s.toJson(), 'stream_speaker': s.speaker},
+          ],
+        },
+      ],
+    });
+  }
+
+  /// The recording-speakers PATCH: assign each selection's segments to the
+  /// body's person (or the owner), persisting through `segment_ids`. Returns the
+  /// per-conversation outcome shape the app's decoder enforces.
+  Future<Response> _assignRecordingSpeakers(
+    String conversationId,
+    Request req,
+    Future<Map<String, dynamic>> Function() readBody,
+  ) async {
+    final body = await readBody();
+    final personId = body['person_id'] as String?;
+    final isUser = body['is_user'] == true || personId == 'user';
+    final selections = (body['selections'] as List? ?? const [])
+        .whereType<Map>()
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
+    final outcomes = <Map<String, dynamic>>[];
+    var applied = 0;
+    for (final sel in selections) {
+      final target = (sel['conversation_id'] ?? conversationId).toString();
+      final ids = (sel['segment_ids'] as List? ?? const []).map((e) => e.toString()).toList();
+      final changed = _conversations.applyBulk(
+        target,
+        ids,
+        assignType: isUser ? 'is_user' : 'person_id',
+        value: isUser ? null : personId,
+      );
+      applied += changed;
+      outcomes.add({'conversation_id': target, 'applied_count': changed, 'error': null});
+      if (!isUser && personId != null && personId.isNotEmpty) {
+        await _learnVoiceprint(target, personId, ids);
+      }
+    }
+    return _json({
+      'enabled': true,
+      'coverage': 'complete',
+      'applied_count': applied,
+      'conversations': outcomes.isEmpty
+          ? [
+              {'conversation_id': conversationId, 'applied_count': 0, 'error': null},
+            ]
+          : outcomes,
+    });
+  }
+
+  /// Computes and merges a person's voiceprint from the segments just named,
+  /// slicing the conversation's kept capture. No kept audio (expired) or no
+  /// voiceprint engine is a no-op — the name still persists.
+  Future<void> _learnVoiceprint(String conversationId, String personId, List<String> segmentIds) async {
+    final surface = _voiceprintSurface();
+    if (surface == null) return;
+    final audio = _conversations.conversationAudio(conversationId);
+    if (audio == null) return;
+    final segments = _conversations.segments(conversationId);
+    final wanted = <int>{
+      for (final id in segmentIds)
+        if (int.tryParse(id) != null) int.parse(id),
+    };
+    final embeddings = <List<double>>[];
+    final taught = <(double, double)>[];
+    for (final s in segments) {
+      final rowId = int.tryParse(s.id ?? '');
+      if (rowId == null || !wanted.contains(rowId)) continue;
+      final slice = _slicePcm(audio.pcm, s.start, s.end, audio.sampleRate);
+      if (slice.isEmpty) continue;
+      try {
+        final v = await surface.embed(slice, sampleRate: audio.sampleRate);
+        if (v != null && v.isNotEmpty) {
+          embeddings.add(v);
+          taught.add((s.start, s.end));
+        }
+      } catch (_) {
+        // One unusable slice does not drop the others.
+      }
+    }
+    if (embeddings.isEmpty) return;
+    final averaged = _averageVectors(embeddings);
+    if (averaged == null) return;
+    _voiceprints.mergeVoiceprint(personId, averaged);
+    // One sample row per taught slice keeps "N samples" honest and lets the
+    // person page play each one back individually.
+    for (final span in taught) {
+      _voiceprints.addSpeechSample(personId, conversationId, span.$1, span.$2);
+    }
+  }
+
+  VoiceprintSurface? _voiceprintSurface() => _voiceprint;
+
+  /// PCM slice in the byte domain, sample-aligned so a 16-bit sample is never
+  /// split. Seconds are clamped to the buffer.
+  static Uint8List _slicePcm(Uint8List pcm, double startSec, double endSec, int sampleRate) {
+    final bytesPerSec = sampleRate * 2;
+    final start = ((startSec * bytesPerSec / 2).round() * 2).clamp(0, pcm.length);
+    final end = ((endSec * bytesPerSec / 2).round() * 2).clamp(start, pcm.length);
+    return Uint8List.fromList(Uint8List.sublistView(pcm, start, end));
+  }
+
+  static List<double>? _averageVectors(List<List<double>> vectors) {
+    if (vectors.isEmpty) return null;
+    final dim = vectors.first.length;
+    if (vectors.any((v) => v.length != dim)) return null;
+    final out = List<double>.filled(dim, 0);
+    for (final v in vectors) {
+      for (var i = 0; i < dim; i++) {
+        out[i] += v[i];
+      }
+    }
+    for (var i = 0; i < dim; i++) {
+      out[i] /= vectors.length;
+    }
+    final norm = _normalizeVec(out);
+    return norm ?? out;
+  }
+
+  /// A person's `voice-matches`: unnamed voices in earlier conversations whose
+  /// stored cluster print sounds like this person's learned voice.
+  List<Map<String, dynamic>> _voiceMatches(String personId) {
+    final conv = _conversations;
+    return [
+      for (final m in _voiceprints.voiceMatches(personId))
+        {
+          'conversation_id': m.conversationId,
+          'speaker_id': _speakerIdOf(m.speaker),
+          'started_at': (conv.get(m.conversationId)?.startedAt ?? DateTime.fromMillisecondsSinceEpoch(0))
+              .toUtc()
+              .toIso8601String(),
+          'title': conv.get(m.conversationId)?.title ?? '',
+          'segment_ids': _segmentIdsFor(conv, m.conversationId, m.speaker),
+          'clip_start': m.start,
+          'clip_end': m.end,
+          'talk_seconds': m.talkSeconds,
+          'match_level': m.score >= VoiceprintStore.matchThreshold ? 'match' : 'likely',
+        },
+    ];
+  }
+
+  static int _speakerIdOf(String speaker) {
+    final m = RegExp(r'SPEAKER_(\d+)').firstMatch(speaker);
+    return m == null ? 0 : int.tryParse(m.group(1)!) ?? 0;
+  }
+
+  static List<String> _segmentIdsFor(ConversationStore store, String conversationId, String speaker) => [
+    for (final s in store.segments(conversationId))
+      if (s.speaker == speaker && s.id != null) s.id!,
+  ];
+
   // ---- agent tools (/v1/tools/* + /v1/agent/*) ----
 
   /// Dispatches `/v1/tools/*` into the shared tool handlers. Every answer is
@@ -957,30 +1308,23 @@ class ExtraRoutes {
     }
     if (m == 'POST' && tail == 'conversations/search') {
       final body = await readBody();
-      final needle = (body['query'] ?? '').toString().toLowerCase();
-      final items = _conversations
-          .list(limit: 50)
-          .where((c) => (c.title ?? '').toLowerCase().contains(needle))
-          .toList();
-      return _toolEnvelope('search_conversations', _formatConversations(items), sources: _conversationSources(items));
+      final query = (body['query'] ?? '').toString();
+      final hits = await _searchConversationModels(query, limit: limit);
+      return _toolEnvelope('search_conversations', _formatConversations(hits), sources: _conversationSources(hits));
     }
     if (m == 'POST' && tail == 'conversations/search-chunks') {
       final body = await readBody();
-      final needle = (body['query'] ?? '').toString().toLowerCase();
-      final lines = <String>[];
-      for (final c in _conversations.list(limit: 50)) {
-        for (final s in c.transcript ?? const <TranscriptSegment>[]) {
-          if (s.text.toLowerCase().contains(needle)) {
-            final at = Duration(milliseconds: (s.start * 1000).round());
-            lines.add(
-              '${c.title ?? c.startedAt.toIso8601String()} [${at.inMinutes}:${(at.inSeconds % 60).toString().padLeft(2, '0')}] ${s.text}',
-            );
-          }
-        }
-      }
+      final query = (body['query'] ?? '').toString();
+      final chunks = await _semanticConversationChunks(query, limit: limit);
+      final lines = [
+        for (final h in chunks)
+          '${h.title ?? h.conversationId}'
+              '${h.start != null ? ' [${Duration(milliseconds: (h.start! * 1000).round()).inMinutes}:${(Duration(milliseconds: (h.start! * 1000).round()).inSeconds % 60).toString().padLeft(2, '0')}]' : ''}'
+              ' ${h.text}',
+      ];
       return _toolEnvelope(
         'search_conversation_chunks',
-        lines.isEmpty ? '没有找到包含 "$needle" 的片段。' : lines.take(limit).map((l) => '· $l').join('\n'),
+        lines.isEmpty ? '没有找到与 "$query" 相关的片段。' : lines.take(limit).map((l) => '· $l').join('\n'),
       );
     }
     if (m == 'GET' && tail == 'action-items') {

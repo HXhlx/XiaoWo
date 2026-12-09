@@ -41,7 +41,11 @@ class LocalDb {
       text TEXT,
       start REAL,
       end REAL,
-      speaker TEXT
+      speaker TEXT,
+      person_id TEXT,
+      is_user INTEGER,
+      speaker_id_scope TEXT,
+      speaker_label_source TEXT
     );
     CREATE TABLE IF NOT EXISTS chat_messages (
       id TEXT PRIMARY KEY,
@@ -140,6 +144,66 @@ class LocalDb {
       sample_rate INTEGER DEFAULT 16000,
       created_at TEXT
     );
+    -- Semantic conversation index: one row per chunk (title, overview, or a
+    -- ~sentences/30s transcript block) with its bge vector as JSON. Cosine is
+    -- computed in Dart exactly like `memories.embedding`; the app's search
+    -- page reads the ranked conversations this table backs.
+    -- `conversation_index_state` tracks the content signature a conversation
+    -- was indexed at, so a transcript/title change reindexes it and a sweep can
+    -- resume where it stopped.
+    CREATE TABLE IF NOT EXISTS conversation_chunks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      conversation_id TEXT,
+      kind TEXT,
+      chunk_index INTEGER,
+      text TEXT,
+      start REAL,
+      end REAL,
+      embedding TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_conversation_chunks_conv ON conversation_chunks(conversation_id);
+    CREATE TABLE IF NOT EXISTS conversation_index_state (
+      conversation_id TEXT PRIMARY KEY,
+      signature TEXT,
+      chunk_count INTEGER DEFAULT 0,
+      indexed_at TEXT
+    );
+    -- Per-person speaker voiceprint (campplus vector, JSON). Only ever written
+    -- from kept capture audio on this device; never uploaded. `hits` is the
+    -- number of samples merged (EMA observation count).
+    CREATE TABLE IF NOT EXISTS person_voiceprints (
+      person_id TEXT PRIMARY KEY,
+      embedding TEXT,
+      dim INTEGER,
+      hits INTEGER DEFAULT 0,
+      updated_at TEXT
+    );
+    -- Speech samples a person was taught from, for the person page's sample
+    -- list. Each row is the wall-clock slice inside one kept capture; the
+    -- bytes are read back from conversation_audio only while retained.
+    CREATE TABLE IF NOT EXISTS speech_samples (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      person_id TEXT,
+      conversation_id TEXT,
+      start REAL,
+      end REAL,
+      created_at TEXT
+    );
+    -- Per-conversation speaker-cluster voiceprints computed at finalize, so a
+    -- person's page can show which unnamed voices in earlier conversations
+    -- sound like them (the `voice-matches` list) and a corrected label can be
+    -- matched elsewhere without recomputing every old capture. Local only.
+    CREATE TABLE IF NOT EXISTS speaker_cluster_voiceprints (
+      conversation_id TEXT,
+      speaker TEXT,
+      embedding TEXT,
+      dim INTEGER,
+      start REAL,
+      end REAL,
+      talk_seconds REAL,
+      updated_at TEXT,
+      PRIMARY KEY (conversation_id, speaker)
+    );
   ''';
 
   Future<void> migrate() async {
@@ -149,6 +213,18 @@ class LocalDb {
     // pair. Added after the table shipped, so existing stores need the ALTER.
     final cols = _db.select('PRAGMA table_info(apps)').map((r) => r['name'] as String).toSet();
     if (!cols.contains('card')) _db.execute('ALTER TABLE apps ADD COLUMN card TEXT');
+    // Speaker identity + label provenance on transcript segments (naming a
+    // speaker writes these; the wire carries them back to the clients).
+    final segCols = _db.select('PRAGMA table_info(transcript_segments)').map((r) => r['name'] as String).toSet();
+    for (final col in const [
+      'person_id TEXT',
+      'is_user INTEGER',
+      'speaker_id_scope TEXT',
+      'speaker_label_source TEXT',
+    ]) {
+      final name = col.split(' ').first;
+      if (!segCols.contains(name)) _db.execute('ALTER TABLE transcript_segments ADD COLUMN $col');
+    }
   }
 
   void close() => _db.close();
