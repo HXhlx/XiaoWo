@@ -1561,6 +1561,8 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
     });
 
     try {
+      // Hold waiting uploads until the shared model lands (B3 D-B3-1).
+      SenseVoiceDownload.inProgress = true;
       await downloadOnDeviceModel(
         'local-sensevoice',
         onProgress: (p) {
@@ -1576,6 +1578,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
           }
         },
       );
+      SenseVoiceDownload.inProgress = false;
       if (mounted) {
         setState(() {
           _isDownloadingModel = false;
@@ -1587,6 +1590,7 @@ class _TranscriptionSettingsPageState extends State<TranscriptionSettingsPage> {
       if (!mounted) return;
       await Provider.of<CaptureProvider>(context, listen: false).onTranscriptionSettingsChanged();
     } catch (e) {
+      SenseVoiceDownload.inProgress = false;
       if (mounted) {
         setState(() {
           _isDownloadingModel = false;
