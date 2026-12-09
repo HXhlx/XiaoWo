@@ -1018,7 +1018,8 @@ class _SemanticSearchHintState extends State<_SemanticSearchHint> {
     try {
       await downloadOnDeviceModel('local-embed', onProgress: (_) {});
     } catch (_) {
-      // A failed download leaves the hint in place; the user can retry.
+      // Tell the user where they are looking; the hint stays for a retry.
+      if (mounted) OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
     }
     if (mounted) {
       setState(() => _downloading = false);
