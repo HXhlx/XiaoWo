@@ -4740,7 +4740,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Les converses recents es reprodueixen a l\'instant des del telèfon. 小蜗 conserva els últims 7 dies, fins a 2 GB, i sempre conserva l\'àudio que encara no s\'ha pujat. Tria «Sempre» per conservar-ho tot.';
+      'Les converses recents es reprodueixen a l\'instant des del telèfon. Tria a la configuració quants dies conservar (1, 3, 7, 14 o 30; 7 per defecte), amb un límit de 2 GB. L\'àudio que encara no s\'ha pujat no s\'esborra mai.';
 
   @override
   String get cloudStorageEnabled => 'Emmagatzematge al núvol activat';

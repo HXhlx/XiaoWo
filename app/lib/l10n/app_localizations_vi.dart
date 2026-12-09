@@ -4724,7 +4724,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Các cuộc trò chuyện gần đây phát ngay từ điện thoại. 小蜗 giữ âm thanh trong 7 ngày gần nhất, tối đa 2 GB, và luôn giữ âm thanh chưa tải lên. Chọn Luôn luôn để giữ mọi thứ.';
+      'Các cuộc trò chuyện gần đây phát ngay từ điện thoại. Chọn trong Cài đặt số ngày cần giữ (1, 3, 7, 14 hoặc 30; mặc định 7), trong giới hạn 2 GB. Âm thanh chưa được tải lên sẽ không bao giờ bị xóa.';
 
   @override
   String get cloudStorageEnabled => 'Đã bật bộ nhớ đám mây';

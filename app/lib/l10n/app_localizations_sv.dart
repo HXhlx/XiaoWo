@@ -4717,7 +4717,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Nyligen hållna konversationer spelas upp direkt från telefonen. 小蜗 sparar de senaste 7 dagarna, upp till 2 GB, och behåller alltid ljud som inte har laddats upp än. Välj Alltid för att spara allt.';
+      'Nyligen hållna konversationer spelas upp direkt från telefonen. Välj i inställningarna hur många dagar som ska sparas (1, 3, 7, 14 eller 30; 7 som standard), inom en gräns på 2 GB. Ljud som inte har laddats upp än raderas aldrig.';
 
   @override
   String get cloudStorageEnabled => 'Molnlagring aktiverad';

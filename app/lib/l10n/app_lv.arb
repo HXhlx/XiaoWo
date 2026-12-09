@@ -1436,7 +1436,7 @@
     "enable": "Iespējot",
     "storeAudioOnPhone": "Saglabāt audio tālrunī",
     "on": "Ieslēgts",
-    "storeAudioDescription": "Nesenās sarunas tālrunī var atskaņot uzreiz. 小蜗 saglabā pēdējo 7 dienu ierakstus (līdz 2 GB) un vienmēr patur vēl neaugšupielādēto audio. Izvēlieties “Vienmēr”, lai saglabātu visu.",
+    "storeAudioDescription": "Nesenās sarunas tālrunī var atskaņot uzreiz. Iestatījumos izvēlieties, cik dienas saglabāt (1, 3, 7, 14 vai 30; pēc noklusējuma 7), 2 GB ietvaros. Audio, kas vēl nav augšupielādēts, nekad netiek dzēsts.",
     "cloudStorageEnabled": "Mākoņkrātuve iespējota",
     "cloudStorageDisabled": "Mākoņkrātuve atspējota",
     "enableCloudStorage": "Iespējot mākoņkrātuvi",

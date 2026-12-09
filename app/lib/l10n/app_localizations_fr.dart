@@ -4757,7 +4757,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Les conversations récentes sont lues instantanément depuis votre téléphone. 小蜗 conserve les 7 derniers jours, jusqu\'à 2 Go, et garde toujours les fichiers audio qui n\'ont pas encore été envoyés. Choisissez Toujours pour tout conserver.';
+      'Les conversations récentes sont lues instantanément depuis votre téléphone. Choisissez dans les réglages le nombre de jours à conserver (1, 3, 7, 14 ou 30 ; 7 par défaut), dans une limite de 2 Go. Les fichiers audio qui n\'ont pas encore été envoyés ne sont jamais supprimés.';
 
   @override
   String get cloudStorageEnabled => 'Stockage cloud activé';

@@ -4644,7 +4644,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      '最近の会話はスマートフォンからすぐに再生できます。Omiは過去7日分、最大2 GBの録音を保存し、未アップロードの音声も常に保存します。すべて保存するには「常に」を選択してください。';
+      '最近の会話はスマートフォンからすぐに再生できます。設定で保存する日数を選べます（1、3、7、14、30 日。初期値は 7 日）。上限は 2 GB で、未アップロードの音声は決して削除しません。';
 
   @override
   String get cloudStorageEnabled => 'クラウドストレージが有効';

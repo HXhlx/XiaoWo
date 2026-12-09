@@ -4721,7 +4721,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Nedavni pogovori se takoj predvajajo iz telefona. 小蜗 hrani zadnjih 7 dni, do 2 GB, in vedno hrani zvok, ki še ni bil naložen. Izberite »Vedno«, da hranite vse.';
+      'Nedavni pogovori se takoj predvajajo iz telefona. V nastavitvah izberite, koliko dni hraniti (1, 3, 7, 14 ali 30; privzeto 7), v okviru omejitve 2 GB. Zvok, ki še ni bil naložen, se nikoli ne izbriše.';
 
   @override
   String get cloudStorageEnabled => 'Oblačno shranjevanje je omogočeno';

@@ -4716,7 +4716,7 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Nylige samtaler spilles av umiddelbart fra telefonen. 小蜗 beholder opptak fra de siste 7 dagene, opptil 2 GB, og beholder alltid lyd som ikke er lastet opp ennå. Velg «Alltid» for å beholde alt.';
+      'Nylige samtaler spilles av umiddelbart fra telefonen. Velg i innstillingene hvor mange dager som skal beholdes (1, 3, 7, 14 eller 30; 7 som standard), innenfor en grense på 2 GB. Lyd som ikke er lastet opp ennå, slettes aldri.';
 
   @override
   String get cloudStorageEnabled => 'Skylagring aktivert';

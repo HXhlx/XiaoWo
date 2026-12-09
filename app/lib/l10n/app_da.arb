@@ -1436,7 +1436,7 @@
     "enable": "Aktiver",
     "storeAudioOnPhone": "Gem lyd på telefonen",
     "on": "Til",
-    "storeAudioDescription": "Seneste samtaler afspilles med det samme fra din telefon. 小蜗 gemmer de seneste 7 dage, op til 2 GB, og gemmer altid lyd, der endnu ikke er uploadet. Vælg Altid for at gemme alt.",
+    "storeAudioDescription": "Seneste samtaler afspilles med det samme fra din telefon. Vælg i indstillingerne, hvor mange dage der skal gemmes (1, 3, 7, 14 eller 30; 7 som standard), inden for en grænse på 2 GB. Lyd, der endnu ikke er uploadet, slettes aldrig.",
     "cloudStorageEnabled": "Cloud-lagring aktiveret",
     "cloudStorageDisabled": "Cloud-lagring deaktiveret",
     "enableCloudStorage": "Aktiver cloud-lagring",

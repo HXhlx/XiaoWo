@@ -4730,7 +4730,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Nedavni razgovori odmah se reproduciraju s telefona. 小蜗 čuva snimke za posljednjih 7 dana, do 2 GB, i uvijek čuva audio koji još nije prenesen. Odaberite Uvijek da biste sačuvali sve.';
+      'Nedavni razgovori odmah se reproduciraju s telefona. U postavkama odaberite koliko dana čuvati (1, 3, 7, 14 ili 30; 7 prema zadanim postavkama), uz ograničenje od 2 GB. Zvuk koji još nije prenesen nikada se ne briše.';
 
   @override
   String get cloudStorageEnabled => 'Pohrana u oblaku je omogućena';

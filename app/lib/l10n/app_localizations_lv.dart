@@ -4723,7 +4723,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Nesenās sarunas tālrunī var atskaņot uzreiz. 小蜗 saglabā pēdējo 7 dienu ierakstus (līdz 2 GB) un vienmēr patur vēl neaugšupielādēto audio. Izvēlieties “Vienmēr”, lai saglabātu visu.';
+      'Nesenās sarunas tālrunī var atskaņot uzreiz. Iestatījumos izvēlieties, cik dienas saglabāt (1, 3, 7, 14 vai 30; pēc noklusējuma 7), 2 GB ietvaros. Audio, kas vēl nav augšupielādēts, nekad netiek dzēsts.';
 
   @override
   String get cloudStorageEnabled => 'Mākoņkrātuve iespējota';

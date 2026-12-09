@@ -4639,7 +4639,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get on => '开启';
 
   @override
-  String get storeAudioDescription => '近期对话可直接从手机即时播放。小蜗 会保留最近 7 天的音频，最多 2 GB，并始终保留尚未上传的音频。选择“始终”即可保留所有音频。';
+  String get storeAudioDescription => '近期对话可直接从手机即时播放。保留天数在设置里选（1、3、7、14、30 天，默认 7 天），音频最多 2 GB；尚未上传的音频不会被删除。';
 
   @override
   String get cloudStorageEnabled => '云存储已启用';

@@ -4706,7 +4706,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'As conversas recentes são reproduzidas de imediato no telemóvel. O 小蜗 guarda as gravações dos últimos 7 dias, até 2 GB, e mantém sempre o áudio que ainda não foi carregado. Escolha “Sempre” para guardar tudo.';
+      'As conversas recentes são reproduzidas de imediato no telemóvel. Escolha nas definições quantos dias guardar (1, 3, 7, 14 ou 30; 7 por defeito), dentro de um limite de 2 GB. O áudio que ainda não foi carregado nunca é eliminado.';
 
   @override
   String get cloudStorageEnabled => 'Armazenamento em nuvem ativado';

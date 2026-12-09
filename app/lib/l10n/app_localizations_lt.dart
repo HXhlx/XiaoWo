@@ -4714,7 +4714,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Naujausių pokalbių galite klausytis iškart telefone. 小蜗 išsaugo paskutinių 7 dienų įrašus (iki 2 GB) ir visada saugo dar neįkeltą garsą. Pasirinkite „Visada“, kad išsaugotumėte viską.';
+      'Naujausių pokalbių galite klausytis iškart telefone. Nustatymuose pasirinkite, kiek dienų saugoti (1, 3, 7, 14 arba 30; pagal numatytuosius 7), neviršijant 2 GB. Dar neįkeltas garsas niekada netrinamas.';
 
   @override
   String get cloudStorageEnabled => 'Debesų saugykla įjungta';

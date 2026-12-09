@@ -4738,7 +4738,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Conversațiile recente se redau imediat de pe telefon. 小蜗 păstrează înregistrările din ultimele 7 zile, până la 2 GB, și păstrează întotdeauna audio-ul care nu a fost încărcat. Alege „Întotdeauna” pentru a păstra totul.';
+      'Conversațiile recente se redau imediat de pe telefon. Alege în setări câte zile să păstrezi (1, 3, 7, 14 sau 30; 7 implicit), în limita a 2 GB. Audio-ul care nu a fost încă încărcat nu este niciodată șters.';
 
   @override
   String get cloudStorageEnabled => 'Stocare în cloud activată';

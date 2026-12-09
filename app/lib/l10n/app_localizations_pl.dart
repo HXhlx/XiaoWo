@@ -4723,7 +4723,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Najnowszych rozmów możesz słuchać od razu na telefonie. 小蜗 przechowuje nagrania z ostatnich 7 dni, do 2 GB, i zawsze zachowuje dźwięk, który nie został jeszcze przesłany. Wybierz „Zawsze”, aby zachować wszystko.';
+      'Najnowszych rozmów możesz słuchać od razu na telefonie. W ustawieniach wybierz, ile dni przechowywać (1, 3, 7, 14 lub 30; domyślnie 7), w limicie 2 GB. Dźwięk, który nie został jeszcze przesłany, nigdy nie jest usuwany.';
 
   @override
   String get cloudStorageEnabled => 'Pamięć w chmurze włączona';
