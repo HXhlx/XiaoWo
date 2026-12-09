@@ -315,3 +315,12 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 - **读屏**：无障碍服务开着就用；没开或没权限时 `read_screen` 返回 `accessibility_disabled` 并带 `next_tool: open_accessibility_settings`（已有测试覆盖，未改）。
 - **界面文字**：`onDeviceSetupAudioStays`（此手机设置/引导的隐私行）由「音频会保留在你的手机上，直到转录完成」改为「录音在你的手机上转成文字：先用手机系统的语音识别（可能联网），再用手机上的本地模型」，49 语言配齐。
 - **通道数字**：见 `runs/N/results.json`。
+### 10.14 机主 2026-12-09 晚的决定（M2 阶段落实：修 D-B5-1）
+
+机主 2026-12-09 晚原话：「D-B5-1 也修进 PR #11」。B5 真机（`runs/B5/report.md` §7）复测 M 的五项修复全部按预期生效，只留 D-B5-1：**设置页把「手机麦克风录音」关掉再打开后，看不到 `[PhoneBatchMic] state …`，不新增 `audio_omimobilebatch*.bin`/`.batch-journal`，`wals.json` 不变**，持续十多分钟；强制停止再冷启动（boot 路径 `_installPhoneBatchMicPump`→`pump.start()`）后立即恢复。
+
+- **根因**：开关走 `settings_groups.dart` 的 `_setPhoneMicBatch`——关用 `pump.stop()`（未 await），开用 `pump.start()`。`PhoneBatchMicPump.start/stop` 原本是两个各自 `async` 的函数，没有串行化。关后立刻再开时，旧的 `stop()` 还没跑完（它在 `_hostApi.stop()` 之后还要 `await` 一次留帧排空），新的 `start()` 已在它的等待窗口里设好了新会话的 `_encoder`/`_recordingSessionId`/`_running=true`。随后旧 `stop()` 的尾巴继续执行：销毁 `_encoder`、把 `_recordingSessionId` 置 null。结果泵 `_running` 仍为 true，原生也在跑，但 `onAudioFrame` 过了会话闸后进 `_routeFrame` 时 `_recordingSessionId == null` 直接返回——每一帧都被丢，既不写 WAL 也不打 state 日志，直到冷启动重建整个实例才恢复。正是 B5 的现象。
+- **是 PR #11 改出来的，还是 fork 原有**：fork 原有。开关与泵的并发竞态自 `4c9aed7d26`（fork 的 phone-mic 帧泵首次提交）就在；PR #11 的 M 提交 `c4c7721bde`（打 `onDeviceOnly`）、`fd24e62b00`（runner 转写）、`1ea8696a38`（切转录方式唤醒）都没碰 `settings_groups.dart` 或泵的 start/stop 并发。`PhoneMicFlutterApi.setUp` 只在本进程 `_installPhoneBatchMicPump`（boot）设一次、dispose 时清，没有被反复覆盖/注销。原生 `PhoneMicController` 的 stop-drain 排队重启（`stopDrainInFlight`/`restartModeAfterStop`）本身是对的；缺陷纯在 Dart 侧。
+- **修法**：`PhoneBatchMicPump` 加一条 `_lifecycle` 串行链，`start()`/`stop()` 都经 `_serial` 排队，前一个跑到完成再跑下一个。新 `start()` 一定最后跑、且跑在旧 `stop()` 全部收尾之后，旧的尾巴再清不到新会话的状态。冷启动路径（boot 只调一次 `start()`）、「此手机」与「小蜗云端」两种方式都照旧。
+- **测试**：`phone_batch_mic_pump_test.dart` 新增两例——(1) 用一个「原生 stop 被闸住」的假通道，证明 start 在 stop 中途落地时帧照样写 WAL、会话 id 是新的一枚；(2) 反复关开四轮，每一轮 on 都封出独立录音、无需重启。两例在未修版本上均失败、修复后通过（red→green 已验证）。原生 Kotlin 侧缺陷不在这一段（Dart 串行化后原生排队重启不再被触发），未加 Kotlin 用例。
+- **验证**：见 `runs/M2/report.md` 通道表，与 `runs/M/report.md` 的 M 通道一致，只允许 M 已说明的已知失败（objectbox 4 个；本机全局 `core.hooksPath` 造成的 shell 检查中断）。
