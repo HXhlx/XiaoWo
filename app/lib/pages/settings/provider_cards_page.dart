@@ -287,9 +287,14 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     if (draft == null) return;
     final routes = Map<String, api.RouteChain>.of(draft.routing);
     final existing = routes[cap] ?? const api.RouteChain();
+    // Picking a new primary must not drop the other steps of the chain
+    // (D-B3-5): keep the old primary, then the old fallbacks, minus the new one.
     routes[cap] = api.RouteChain(
       primary: channelId,
-      fallbacks: existing.fallbacks.where((f) => f != channelId).toList(),
+      fallbacks: [
+        if (existing.primary.isNotEmpty && existing.primary != channelId) existing.primary,
+        ...existing.fallbacks,
+      ].where((f) => f != channelId).toList(),
     );
     setState(() => _draft = api.ProviderSettings(
           version: draft.version,
