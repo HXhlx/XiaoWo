@@ -1,0 +1,488 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter_backend/src/conversation.dart';
+import 'package:flutter_backend/src/db.dart';
+import 'package:flutter_backend/src/llm_client.dart';
+import 'package:flutter_backend/src/provider_router.dart';
+import 'package:flutter_backend/src/provider_surfaces.dart';
+import 'package:flutter_backend/src/router.dart';
+import 'package:flutter_backend/src/semantic_index.dart';
+import 'package:flutter_backend/src/store.dart';
+import 'package:flutter_backend/src/user_store.dart';
+import 'package:flutter_backend/src/voiceprints.dart';
+import 'package:shelf/shelf.dart';
+import 'package:test/test.dart';
+
+void main() {
+  late LocalDb db;
+  late Handler handler;
+  late _FakeEmbed embed;
+  late _FakeLlm llm;
+  late _FakeVoiceprint voiceprint;
+
+  Future<Map<String, dynamic>> send(String method, String path, {Object? body}) async {
+    final req = Request(
+      method,
+      Uri.parse('http://localhost$path'),
+      body: body == null ? null : jsonEncode(body),
+      headers: {'content-type': 'application/json'},
+    );
+    final res = await handler(req);
+    final text = await res.readAsString();
+    return {'status': res.statusCode, 'body': text.isEmpty ? null : _tryJson(text)};
+  }
+
+  Future<Map<String, dynamic>> get(String p) => send('GET', p);
+  Future<Map<String, dynamic>> post(String p, {Object? body}) => send('POST', p, body: body);
+  Future<Map<String, dynamic>> patch(String p, {Object? body}) => send('PATCH', p, body: body);
+  Future<Map<String, dynamic>> del(String p) => send('DELETE', p);
+
+  setUp(() async {
+    db = LocalDb.inMemory();
+    await db.migrate();
+    embed = _FakeEmbed();
+    embed.vectorsByText = {
+      '电影': [1.0, 0.0],
+      '星际': [1.0, 0.0],
+      '一起去看星际穿越': [1.0, 0.0],
+      '今天买了两张电影票': [0.96, 0.01],
+      '周末做了红烧肉': [-0.9, 0.2],
+    };
+    llm = _FakeLlm();
+    voiceprint = _FakeVoiceprint();
+    // Activate the local-embed card so writes embed at index time (a real
+    // device reports the bge model downloaded; the test fakes an engine).
+    ProviderKeyStore(db).setModelState('local-embed', model: 'bge', sizeBytes: 1);
+    handler = Api(
+      db,
+      providers: ProviderRouter(db, localEmbed: embed, localLlm: {'local-llm': llm}, localVoiceprint: voiceprint),
+    ).handler;
+  });
+
+  tearDown(() => db.close());
+
+  ConversationSemanticIndex indexStore() => ConversationSemanticIndex(db);
+  VoiceprintStore voiceprints() => VoiceprintStore(db);
+
+  List<Map<String, dynamic>> segmentsOf(String id) => [for (final s in ConversationStore(db).segments(id)) s.toJson()];
+
+  // ---- 1. semantic conversation search ----
+
+  group('semantic conversation search', () {
+    test('keyword fallback covers title + transcript beyond the recent 50', () async {
+      // No embed engine: use a handler whose local-embed card is not activated,
+      // so search must fall back to keyword over the stored chunk text.
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      for (var i = 0; i < 52; i++) {
+        await post(
+          '/v1/conversations/from-segments',
+          body: {
+            'client_session_id': 'c$i',
+            'title': '对话 $i',
+            'transcript_segments': [
+              {'text': i == 51 ? '特别相关的句子' : '普通的句子', 'is_user': true, 'start': 0, 'end': 2},
+            ],
+          },
+        );
+      }
+      final r = await post('/v1/conversations/search', body: {'query': '特别相关'});
+      expect(r['status'], 200);
+      final items = (r['body'] as Map)['items'] as List;
+      expect(items, isNotEmpty);
+      expect((items.first as Map)['id'], 'c51');
+      // The wire envelope the app decoder requires.
+      expect((r['body'] as Map).containsKey('current_page'), isTrue);
+      expect((r['body'] as Map).containsKey('total_pages'), isTrue);
+    });
+
+    test('semantic ranking orders by cosine and carries a snippet', () async {
+      final texts = ['一起去看星际穿越', '今天买了两张电影票', '周末做了红烧肉'];
+      for (var i = 0; i < texts.length; i++) {
+        await post(
+          '/v1/conversations/from-segments',
+          body: {
+            'client_session_id': 'movie$i',
+            'title': '对话$i',
+            'transcript_segments': [
+              {'text': texts[i], 'is_user': true, 'start': 0, 'end': 2},
+            ],
+          },
+        );
+      }
+      final r = await post('/v1/conversations/search', body: {'query': '电影', 'per_page': 10});
+      final items = (r['body'] as Map)['items'] as List;
+      expect((items.first as Map)['id'], 'movie0');
+      final slices = (items.first as Map)['match_snippets'] as List;
+      expect((slices.first as Map)['text'], '一起去看星际穿越');
+    });
+
+    test('deleting a conversation removes its index', () async {
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'gone',
+          'title': '要删的对话',
+          'transcript_segments': [
+            {'text': '里面有个秘密', 'is_user': true, 'start': 0, 'end': 2},
+          ],
+        },
+      );
+      expect(indexStore().chunkCount, greaterThan(0));
+      await del('/v1/conversations/gone?cascade=true');
+      expect(indexStore().chunkCount, 0);
+      final r = await post('/v1/conversations/search', body: {'query': '秘密'});
+      expect((r['body'] as Map)['items'] as List, isEmpty);
+    });
+
+    test('resumable backfill skips already-indexed, embeds the stale', () async {
+      // Seed two conversations; force one stale by clearing its state only.
+      for (final id in ['b1', 'b2']) {
+        await post(
+          '/v1/conversations/from-segments',
+          body: {
+            'client_session_id': id,
+            'title': '标题-$id',
+            'transcript_segments': [
+              {'text': '内容 $id', 'is_user': true, 'start': 0, 'end': 2},
+            ],
+          },
+        );
+      }
+      db.db.execute("DELETE FROM conversation_index_state WHERE conversation_id = 'b2'");
+      final store = ConversationStore(db);
+      // The signature a resweep would compute for every conversation, from the
+      // full conversation (list() carries no transcript).
+      final current = <String, String>{};
+      for (final c in store.list()) {
+        final full = store.get(c.id)!;
+        current[c.id] = ConversationSemanticIndex.signatureOf(
+          ConversationText(
+            id: full.id,
+            title: full.title ?? '',
+            segments: [
+              for (final s in full.transcript ?? const <TranscriptSegment>[])
+                IndexedSegment(text: s.text, start: s.start, end: s.end, speaker: s.speaker),
+            ],
+          ),
+        );
+      }
+      final staleBefore = indexStore().staleConversationIds(current);
+      expect(staleBefore, contains('b2'));
+      expect(staleBefore, isNot(contains('b1')), reason: 'b1 already indexed');
+      // Running it "again" after processing b2 leaves nothing stale (resume).
+      await indexStore().reindex(
+        ConversationText(
+          id: 'b2',
+          title: '标题-b2',
+          segments: [IndexedSegment(text: '内容 b2', start: 0, end: 2)],
+        ),
+        embed: embed,
+      );
+      expect(indexStore().staleConversationIds(current), isNot(contains('b2')));
+      expect(store.get('b2'), isNotNull);
+    });
+  });
+
+  group('agent-tool search', () {
+    test('search_conversations ranks semantically; search-chunks returns a line', () async {
+      embed.vectorsByText = {
+        '电影': [1.0, 0.0],
+        '星际': [1.0, 0.0],
+        '一起去看星际穿越': [1.0, 0.0],
+      };
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'a1',
+          'title': '观影',
+          'transcript_segments': [
+            {'text': '一起去看星际穿越', 'is_user': true, 'start': 0, 'end': 2},
+          ],
+        },
+      );
+      final search = await post('/v1/tools/conversations/search', body: {'query': '电影'});
+      expect((search['body'] as Map)['tool_name'], 'search_conversations');
+      final chunks = await post('/v1/tools/conversations/search-chunks', body: {'query': '星际'});
+      expect((chunks['body'] as Map)['result_text'] as String, contains('一起去看星际穿越'));
+    });
+
+    test('action-items and daily-summaries search still answer', () async {
+      await post(
+        '/v1/action-items/batch',
+        body: {
+          'action_items': [
+            {'description': '给妈妈打电话'},
+            {'description': '买菜'},
+          ],
+        },
+      );
+      final a = await get('/v1/action-items/search?query=妈妈');
+      expect((a['body'] as Map)['action_items'] as List, isNotEmpty);
+      final d = await get('/v1/users/daily-summaries/search?query=x');
+      expect((d['body'] as Map).containsKey('summaries'), isTrue);
+    });
+  });
+
+  // ---- 2. speaker assignment + voiceprints ----
+
+  group('speaker assignment', () {
+    Future<String> seed(String id) async {
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': id,
+          'title': '多人对话',
+          'transcript_segments': [
+            for (var i = 0; i < 4; i++)
+              {'text': '第$i句', 'is_user': i.isEven, 'start': (i * 2).toDouble(), 'end': (i * 2 + 2).toDouble()},
+          ],
+        },
+      );
+      return id;
+    }
+
+    test('assign-bulk persists person on listed segments', () async {
+      final id = await seed('sp1');
+      // Segment ids are the DB rowids 1..4; assign ids 2,3 (indices 1,2).
+      final r = await patch(
+        '/v1/conversations/$id/segments/assign-bulk',
+        body: {
+          'segment_ids': ['2', '3'],
+          'assign_type': 'person_id',
+          'value': 'p-alice',
+        },
+      );
+      expect(r['status'], 200);
+      final segs = segmentsOf(id);
+      expect(segs[1]['person_id'], 'p-alice');
+      expect(segs[2]['person_id'], 'p-alice');
+      expect(segs[0]['person_id'], isNull);
+    });
+
+    test('recording-speakers PATCH persists; GET returns identity + stream_speaker', () async {
+      final id = await seed('sp2');
+      final set = await patch(
+        '/v1/conversations/$id/recording-speakers',
+        body: {
+          'person_id': 'p-bob',
+          'is_user': false,
+          'selections': [
+            {
+              'conversation_id': id,
+              'segment_ids': ['2'],
+              'speaker_id': 1,
+            },
+          ],
+        },
+      );
+      expect((set['body'] as Map)['applied_count'], greaterThan(0));
+      final got = await get('/v1/conversations/$id/recording-speakers');
+      final segs = (((got['body'] as Map)['conversations'] as List).first as Map)['transcript_segments'] as List;
+      expect((segs[1] as Map)['person_id'], 'p-bob');
+      expect(((segs[1] as Map)['stream_speaker'] as String), startsWith('SPEAKER_'));
+    });
+
+    test('delete person clears segments, voiceprint and samples', () async {
+      final id = await seed('sp3');
+      await patch(
+        '/v1/conversations/$id/segments/assign-bulk',
+        body: {
+          'segment_ids': ['2'],
+          'assign_type': 'person_id',
+          'value': 'p-dave',
+        },
+      );
+      voiceprints().saveVoiceprint('p-dave', [0.9, 0.1]);
+      voiceprints().addSpeechSample('p-dave', id, 0, 2);
+      await del('/v1/users/people/p-dave');
+      expect(segmentsOf(id)[1]['person_id'], isNull);
+      expect(voiceprints().voiceprint('p-dave'), isNull);
+      expect(voiceprints().speechSamples('p-dave'), isEmpty);
+    });
+
+    test('owner assignment keeps is_user and writes no person voiceprint', () async {
+      final id = await seed('sp4');
+      await patch(
+        '/v1/conversations/$id/segments/assign-bulk',
+        body: {
+          'segment_ids': ['2'],
+          'assign_type': 'is_user',
+          'value': 'true',
+        },
+      );
+      final segs = segmentsOf(id);
+      expect(segs[1]['is_user'], isTrue);
+      expect(segs[1]['person_id'], isNull);
+      expect(voiceprints().allVoiceprints(), isEmpty, reason: 'owner is not a person voiceprint');
+    });
+
+    test('expired audio: assignment persists a name without a voiceprint', () async {
+      final id = await seed('sp5');
+      // No conversation_audio rows exist => nothing to learn from.
+      final r = await patch(
+        '/v1/conversations/$id/segments/assign-bulk',
+        body: {
+          'segment_ids': ['2'],
+          'assign_type': 'person_id',
+          'value': 'p-flo',
+        },
+      );
+      expect(r['status'], 200);
+      expect(segmentsOf(id)[1]['person_id'], 'p-flo');
+      expect(voiceprints().voiceprint('p-flo'), isNull);
+    });
+  });
+
+  group('voiceprint matching', () {
+    test('three tiers: match / suggest / none', () {
+      final store = VoiceprintStore(db);
+      store.saveVoiceprint('a', [1.0, 0.0]);
+      store.saveVoiceprint('b', [-1.0, 0.0]);
+      final match = store.classify([1.0, 0.0], store.allVoiceprints());
+      expect(match.tier, VoiceMatchTier.match);
+      expect(match.personId, 'a');
+
+      store.saveVoiceprint('near1', [0.75, 0.25]);
+      store.saveVoiceprint('near2', [0.7, 0.3]);
+      final suggest = store.classify([0.72, 0.28], store.allVoiceprints());
+      expect(suggest.tier, VoiceMatchTier.suggest);
+
+      final none = store.classify([0.0, 1.0], store.allVoiceprints());
+      expect(none.tier, VoiceMatchTier.none);
+    });
+
+    test('correction/repeat merges via EMA and raises hits', () {
+      final store = VoiceprintStore(db);
+      store.saveVoiceprint('e', [1.0, 0.0]);
+      store.mergeVoiceprint('e', [0.0, 1.0]);
+      final v = store.voiceprint('e')!;
+      expect(v[1], greaterThan(0.15));
+      expect(store.hits('e'), 2);
+    });
+
+    test('voice-matches lists unnamed earlier speakers that sound like the person', () {
+      final store = VoiceprintStore(db);
+      store.saveVoiceprint('me', [1.0, 0.0]);
+      store.saveClusterPrint('c-old', 'SPEAKER_01', [1.0, 0.1], start: 0, end: 3, talkSeconds: 3);
+      final matches = store.voiceMatches('me');
+      expect(matches, isNotEmpty);
+      expect(matches.first.conversationId, 'c-old');
+      expect(matches.first.speaker, 'SPEAKER_01');
+    });
+
+    test('speech samples list per slice and delete by index', () {
+      final store = VoiceprintStore(db);
+      store.addSpeechSample('p', 'c1', 0, 2);
+      store.addSpeechSample('p', 'c1', 2, 5);
+      expect(store.speechSamples('p').length, 2);
+      expect(store.deleteSpeechSample('p', 0), isTrue);
+      expect(store.speechSamples('p').length, 1);
+    });
+  });
+
+  // ---- 3. daily summary ----
+
+  group('daily summary', () {
+    Future<void> seedDay(String id, String date) async {
+      db.db.execute(
+        'INSERT INTO conversations (id, started_at, title, finished_at, status, discarded) '
+        'VALUES (?, ?, ?, ?, ?, 0)',
+        [id, '${date}T10:00:00', '标题$id', '${date}T10:05:00', 'completed'],
+      );
+      db.db.execute('INSERT INTO transcript_segments (conversation_id, text, start, end, speaker) VALUES (?,?,?,?,?)', [
+        id,
+        '这是 $id 的转写',
+        0,
+        3,
+        'SPEAKER_00',
+      ]);
+    }
+
+    test('no LLM: valid wire shape from titles (highlights are objects)', () async {
+      await seedDay('d1', '2026-11-25');
+      final s = await UserStore(db).buildDailySummary('2026-11-25');
+      expect(s['headline'], isNotEmpty);
+      final h = (s['highlights'] as List).first as Map;
+      expect(h['topic'], isNotEmpty);
+      expect((h['conversation_ids'] as List).single, 'd1');
+      expect(s['stats'], isA<Map>());
+    });
+
+    test('LLM fills fields', () async {
+      await seedDay('d2', '2026-11-26');
+      llm.reply = '{"headline":"今日主题","overview":"一段概述","highlights":[],"action_items":[{"description":"写报告","priority":"high"}],"decisions_made":[{"decision":"定了A"}],"knowledge_nuggets":[{"insight":"学到B"}],"unresolved_questions":[{"question":"C怎么做"}]}';
+      final s = await UserStore(db, llm: llm).buildDailySummary('2026-11-26');
+      expect(s['headline'], '今日主题');
+      expect((s['action_items'] as List).first['description'], '写报告');
+      expect((s['decisions_made'] as List).first['decision'], '定了A');
+    });
+
+    test('LLM failure retries once, then falls back to titles', () async {
+      await seedDay('d3', '2026-11-27');
+      llm.failures = 2;
+      final s = await UserStore(db, llm: llm).buildDailySummary('2026-11-27');
+      expect(s['overview'] as String, contains('标题d3'));
+      expect(llm.completeCalls, greaterThanOrEqualTo(2));
+    });
+
+    test('auto-generate for yesterday runs once (guard)', () async {
+      final y = DateTime.now().subtract(const Duration(days: 1)).toIso8601String().substring(0, 10);
+      await seedDay('d4', y);
+      llm.reply = '{"headline":"昨日","overview":"昨天，"}';
+      final store = UserStore(db, llm: llm);
+      final first = await store.ensureYesterdayRecap();
+      expect(first, isNotNull);
+      expect(store.storedDailySummary(y), isNotNull);
+      expect(await store.ensureYesterdayRecap(), isNull, reason: '生成过一次就不再生成');
+    });
+  });
+}
+
+dynamic _tryJson(String s) {
+  try {
+    return jsonDecode(s);
+  } catch (_) {
+    return null;
+  }
+}
+
+class _FakeEmbed implements EmbedSurface {
+  Map<String, List<double>> vectorsByText = {};
+  int calls = 0;
+
+  @override
+  Future<List<List<double>>> embed(List<String> texts) async {
+    calls++;
+    return [
+      for (final t in texts) vectorsByText[t] ?? const [0.05, 0.95],
+    ];
+  }
+}
+
+class _FakeLlm implements LlmSurface {
+  String reply = '';
+  int failures = 0;
+  int completeCalls = 0;
+
+  @override
+  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
+    completeCalls++;
+    if (failures > 0) {
+      failures--;
+      throw LlmException('boom');
+    }
+    return LlmReply(content: reply, model: model);
+  }
+
+  @override
+  Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) async* {
+    yield reply;
+  }
+}
+
+class _FakeVoiceprint implements VoiceprintSurface {
+  @override
+  Future<List<double>?> embed(Uint8List pcm16, {int sampleRate = 16000}) async => [1.0, 0.0];
+}

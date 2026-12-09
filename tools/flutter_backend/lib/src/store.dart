@@ -11,6 +11,10 @@ class ConversationStore {
 
   final LocalDb _db;
 
+  /// The underlying store, for sibling services that share one SQLite file
+  /// (semantic index, voiceprints).
+  LocalDb get db => _db;
+
   /// App card catalog, seeded by `Api` at startup. Drives the wire
   /// `suggested_summarization_apps` list and the pipeline's app runs.
   List<Map<String, dynamic>> appCatalog = const [];
@@ -43,12 +47,26 @@ class ConversationStore {
   void replaceSegments(String conversationId, List<TranscriptSegment> segs) {
     _db.db.execute('DELETE FROM transcript_segments WHERE conversation_id = ?', [conversationId]);
     for (final s in segs) {
-      _db.db.execute(
-        'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker) '
-        'VALUES (?, ?, ?, ?, ?)',
-        [conversationId, s.text, s.start, s.end, s.speaker],
-      );
+      _insertSegment(conversationId, s);
     }
+  }
+
+  void _insertSegment(String conversationId, TranscriptSegment s) {
+    _db.db.execute(
+      'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker, person_id, is_user, speaker_id_scope, speaker_label_source) '
+      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [
+        conversationId,
+        s.text,
+        s.start,
+        s.end,
+        s.speaker,
+        s.personId,
+        s.isUser ? 1 : 0,
+        s.speakerIdScope,
+        s.speakerLabelSource,
+      ],
+    );
   }
 
   /// Rewrites `transcript_segments.speaker` for [conversationId] from a
@@ -66,18 +84,22 @@ class ConversationStore {
 
   List<TranscriptSegment> segments(String conversationId) {
     final rows = _db.db.select(
-      'SELECT text, start, end, speaker FROM transcript_segments '
-      'WHERE conversation_id = ? ORDER BY start ASC',
+      'SELECT id, text, start, end, speaker, person_id, is_user, speaker_id_scope, speaker_label_source '
+      'FROM transcript_segments WHERE conversation_id = ? ORDER BY start ASC',
       [conversationId],
     );
     return rows
         .map(
           (r) => TranscriptSegment(
+            id: '${r['id'] as int}',
             text: r['text'] as String,
-            isUser: _isUserSpeaker(r['speaker'] as String?),
+            isUser: _isUserSpeaker(r['speaker'] as String?) || (r['is_user'] as int? ?? 0) == 1,
             start: (r['start'] as num).toDouble(),
             end: (r['end'] as num).toDouble(),
             speaker: r['speaker'] as String? ?? 'SPEAKER_00',
+            personId: r['person_id'] as String?,
+            speakerIdScope: r['speaker_id_scope'] as String?,
+            speakerLabelSource: r['speaker_label_source'] as String?,
           ),
         )
         .toList();
@@ -173,6 +195,103 @@ class ConversationStore {
   }
 
   int count() => _db.db.select('SELECT COUNT(*) AS n FROM conversations').first['n'] as int;
+
+  // ---- speaker assignment ----
+
+  /// Applies a bulk speaker assignment to [segmentIds] of [conversationId].
+  /// [assignType] is `is_user` (owner) or `person_id` ([value] is the person
+  /// id, or null to clear). Rows already carrying a manual label are still
+  /// rewritten — the user's latest decision wins. Returns how many rows changed.
+  /// Segments not in [segmentIds] keep their labels.
+  int applyBulk(String conversationId, List<String> segmentIds, {required String assignType, String? value}) {
+    final ids = <int>{};
+    for (final raw in segmentIds) {
+      final n = int.tryParse(raw);
+      if (n != null) ids.add(n);
+    }
+    if (ids.isEmpty) return 0;
+    final marks = List.filled(ids.length, '?').join(',');
+    final args = ids.toList();
+    switch (assignType) {
+      case 'is_user':
+        _db.db.execute(
+          'UPDATE transcript_segments SET is_user = 1, person_id = NULL, speaker_label_source = ? '
+          'WHERE conversation_id = ? AND id IN ($marks)',
+          ['manual', conversationId, ...args],
+        );
+      case 'person_id':
+        _db.db.execute(
+          'UPDATE transcript_segments SET is_user = 0, person_id = ?, speaker_label_source = ? '
+          'WHERE conversation_id = ? AND id IN ($marks)',
+          [value, 'manual', conversationId, ...args],
+        );
+      case 'not_a_person':
+        _db.db.execute(
+          'UPDATE transcript_segments SET is_user = 0, person_id = NULL, speaker_label_source = ? '
+          'WHERE conversation_id = ? AND id IN ($marks)',
+          ['manual', conversationId, ...args],
+        );
+      default:
+        return 0;
+    }
+    return _db.db.updatedRows;
+  }
+
+  /// Rewrites every segment the user named with a voice in [conversationId]
+  /// (the "apply to the whole voice" path). Matches on the capture speaker
+  /// label; returns rows changed.
+  int applyBySpeakerLabel(String conversationId, {required String speaker, required String assignType, String? value}) {
+    if (speaker.isEmpty) return 0;
+    final personId = assignType == 'person_id' ? value : null;
+    final isUser = assignType == 'is_user' ? 1 : 0;
+    _db.db.execute(
+      'UPDATE transcript_segments SET is_user = ?, person_id = ?, speaker_label_source = ? '
+      'WHERE conversation_id = ? AND speaker = ?',
+      [isUser, personId, 'manual', conversationId, speaker],
+    );
+    return _db.db.updatedRows;
+  }
+
+  /// Applies an automatic (voiceprint) label to segments the user has not
+  /// already decided. Returns rows changed. `source` is `auto` for a confident
+  /// match or `carried` for an unconfirmed near-match.
+  int applyAutoLabel(
+    String conversationId,
+    List<String> segmentIds, {
+    required String personId,
+    required bool isUser,
+    required String source,
+  }) {
+    final ids = <int>{};
+    for (final raw in segmentIds) {
+      final n = int.tryParse(raw);
+      if (n != null) ids.add(n);
+    }
+    if (ids.isEmpty) return 0;
+    final marks = List.filled(ids.length, '?').join(',');
+    _db.db.execute(
+      'UPDATE transcript_segments SET is_user = ?, person_id = ?, speaker_label_source = ? '
+      'WHERE conversation_id = ? AND id IN ($marks) AND (speaker_label_source IS NULL OR speaker_label_source != ?)',
+      [isUser ? 1 : 0, isUser ? null : personId, source, conversationId, ...ids, 'manual'],
+    );
+    return _db.db.updatedRows;
+  }
+
+  /// Reassigns every segment of a deleted person to unnamed (no person, no
+  /// owner flag) so the transcript never shows a name that no longer exists.
+  int clearPerson(String personId) {
+    _db.db.execute(
+      'UPDATE transcript_segments SET person_id = NULL, is_user = 0 '
+      'WHERE person_id = ?',
+      [personId],
+    );
+    return _db.db.updatedRows;
+  }
+
+  /// One conversation's speaker-labelled segments for the recording-speakers
+  /// wire (a single member: the whole capture, offset 0). Empty when the
+  /// conversation is missing.
+  List<TranscriptSegment> recordingLines(String conversationId) => segments(conversationId);
 
   void delete(String id, {bool cascade = false}) {
     _db.db.execute('DELETE FROM conversations WHERE id = ?', [id]);
@@ -286,10 +405,7 @@ class ConversationStore {
   /// shape `from-segments` uses for chunked uploads under a stable id.
   void appendSegments(String conversationId, List<TranscriptSegment> segs) {
     for (final s in segs) {
-      _db.db.execute(
-        'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker) VALUES (?, ?, ?, ?, ?)',
-        [conversationId, s.text, s.start, s.end, s.speaker],
-      );
+      _insertSegment(conversationId, s);
     }
   }
 
