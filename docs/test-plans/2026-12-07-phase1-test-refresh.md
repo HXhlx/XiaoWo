@@ -324,3 +324,14 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 - **修法**：`PhoneBatchMicPump` 加一条 `_lifecycle` 串行链，`start()`/`stop()` 都经 `_serial` 排队，前一个跑到完成再跑下一个。新 `start()` 一定最后跑、且跑在旧 `stop()` 全部收尾之后，旧的尾巴再清不到新会话的状态。冷启动路径（boot 只调一次 `start()`）、「此手机」与「小蜗云端」两种方式都照旧。
 - **测试**：`phone_batch_mic_pump_test.dart` 新增两例——(1) 用一个「原生 stop 被闸住」的假通道，证明 start 在 stop 中途落地时帧照样写 WAL、会话 id 是新的一枚；(2) 反复关开四轮，每一轮 on 都封出独立录音、无需重启。两例在未修版本上均失败、修复后通过（red→green 已验证）。原生 Kotlin 侧缺陷不在这一段（Dart 串行化后原生排队重启不再被触发），未加 Kotlin 用例。
 - **验证**：见 `runs/M2/report.md` 通道表，与 `runs/M/report.md` 的 M 通道一致，只允许 M 已说明的已知失败（objectbox 4 个；本机全局 `core.hooksPath` 造成的 shell 检查中断）。
+
+### 10.15 机主 2026-12-09 晚的决定（R 阶段：颈环当耳麦、朗读默认本地、修 D-B5-2）
+
+机主 2026-12-09 晚：Edge TTS 音质太差，不作手机默认朗读；颈环（Artone 3，经典蓝牙 A2DP+HFP）默认当耳麦用，而不只是耳机。R 阶段在本分支合并 PR #11 最新代码（M2 的 D-B5-1 修复），另修 B5 遗留 D-B5-2。
+
+- **B5 结果（依据 `runs/B5/report.md`）**：M 的五项修复真机全部生效（此手机 1 分钟内出对话、不建静音对话、标点不建对话、原声说明正确），只留 D-B5-2（换转录方式后积压 WAL 停在 `miss`）；颈环已 A2DP+HFP 连接，播放走 A2DP、录音仍用手机麦且不切 SCO。B5 存储的朗读链主卡实为 `local-tts`（系统语音），回退 `local-tts-sherpa`（Melo）+ `unisound`（云端）；`edge` 只是 key-free 可选卡，并非主卡。
+- **D-B5-2 修复**：手机麦 WAL 打 `onDeviceOnly` 后，runner 转出对话时仍停在 `miss`（其 `originalStorage` 为 null，`serverConfirmed` 为假），静音段抛 `OnDeviceNoSpeech` 进 30 分钟~1 天退避、永不终结。`persistOnDeviceConversation` 新增 `phoneMic` 参数（转出对话即置 `synced`），新增 `markPhoneMicNoSpeech`（确认无人声置 `synced`、保留音频），runner 对 `NoSpeech && 手机麦` 组终结处理；音频按原声保留规则不受影响。新增 3 例测试。
+- **朗读默认**：`ProviderRouting.localDefaults().tts` 由 `local-tts → local-tts-sherpa → unisound` 改为 `local-tts → local-tts-sherpa`（只在用户自选时才用云端）。新增 `_migrateTtsDefault`：仍等于旧默认（带 `unisound` 或更早 `local-tts → unisound`）的未改动链迁到新默认，用户改过（含把云端设为主卡）保留；`_migrateAsrDefault` 改为只替换 ASR、不再连带覆盖 TTS。新增 3 例迁移测试。
+- **颈环当耳麦**：`此手机` 手机麦录音默认改用 HFP 耳麦的麦克风。`HeadsetMicPolicy`（JVM 纯策略）在「设置开 + 有带麦耳麦 + SCO 路由就绪」时选 `HeadsetSco`，否则手机麦；`PhoneMicController` 在起引擎前进 SCO 路由（Android 12+ `setCommunicationDevice(TYPE_BLUETOOTH_SCO)`，更早 `startBluetoothSco`），引擎用 `AudioSource.VOICE_COMMUNICATION` 并 `setPreferredDevice(SCO)`；建不起来/中途断开/蓝牙关自动退回手机麦、录音不断；`teardownEngine` 退出 SCO 恢复 A2DP。Pigeon `start` 加 `useHeadsetMic` 参数；设置加「用蓝牙耳麦录音」开关（`useHeadsetMicRecording`，49 语言），`useHeadsetMic` 默认开。Kotlin `HeadsetMicPolicyTest` 6 例、Dart 泵测试 1 例覆盖。
+- **朗读输出**：系统语音、Melo、云端朗读都经原生 `TtsPcmPlayerPlugin`（`USAGE_ASSISTANT` + `CONTENT_TYPE_SPEECH`）与 `flutter_tts` 回退；不录音走 A2DP，录音占通话通道时 SCO 双向可听到。未改 usage。
+- **通道数字**：见 `runs/R/results.json`。
