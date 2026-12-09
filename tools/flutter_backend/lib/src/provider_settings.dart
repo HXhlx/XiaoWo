@@ -24,9 +24,7 @@ class ProviderAccount {
     this.defaultVoice = '',
   }) : endpointOverrides = Map.unmodifiable(endpointOverrides ?? const {}),
        selectedModels = Map.unmodifiable(selectedModels ?? const {}),
-       discoveredModels = Map.unmodifiable(
-         discoveredModels ?? const <String, List<String>>{},
-       ),
+       discoveredModels = Map.unmodifiable(discoveredModels ?? const <String, List<String>>{}),
        capabilities = Set.unmodifiable(capabilities ?? const {});
 
   final String id;
@@ -68,9 +66,7 @@ class ProviderAccount {
     'baseUrl': baseUrl,
     'endpointOverrides': Map.of(endpointOverrides),
     'selectedModels': Map.of(selectedModels),
-    'discoveredModels': {
-      for (final e in discoveredModels.entries) e.key: List.of(e.value),
-    },
+    'discoveredModels': {for (final e in discoveredModels.entries) e.key: List.of(e.value)},
     'capabilities': capabilities.toList()..sort(),
     'defaultVoice': defaultVoice,
   };
@@ -101,9 +97,7 @@ class ProviderAccount {
       selectedModels: select,
       discoveredModels: discover,
       capabilities: _stringSet(json['capabilities']),
-      defaultVoice: json['defaultVoice'] is String
-          ? json['defaultVoice'] as String
-          : '',
+      defaultVoice: json['defaultVoice'] is String ? json['defaultVoice'] as String : '',
     );
   }
 
@@ -114,11 +108,7 @@ class ProviderAccount {
     final discovered = discoveredModels[cap.name] ?? const <String>[];
     final staticList = d?.staticModels[cap.name] ?? const <String>[];
     final manual = selectedModels[cap.name] ?? '';
-    final pool = <String>[
-      ...discovered,
-      ...staticList,
-      if (manual.isNotEmpty) manual,
-    ];
+    final pool = <String>[...discovered, ...staticList, if (manual.isNotEmpty) manual];
     return sortModels(pool, staticOrder: staticList);
   }
 
@@ -150,15 +140,10 @@ class RouteChain {
   /// Primary + fallbacks, in attempt order.
   List<String> get chain => [if (primary.isNotEmpty) primary, ...fallbacks];
 
-  RouteChain copyWith({String? primary, List<String>? fallbacks}) => RouteChain(
-    primary: primary ?? this.primary,
-    fallbacks: fallbacks ?? this.fallbacks,
-  );
+  RouteChain copyWith({String? primary, List<String>? fallbacks}) =>
+      RouteChain(primary: primary ?? this.primary, fallbacks: fallbacks ?? this.fallbacks);
 
-  Map<String, Object?> toJson() => {
-    'primary': primary,
-    'fallbacks': List.of(fallbacks),
-  };
+  Map<String, Object?> toJson() => {'primary': primary, 'fallbacks': List.of(fallbacks)};
 
   factory RouteChain.fromJson(Object? json) {
     if (json is! Map) return RouteChain();
@@ -197,12 +182,8 @@ class ProviderRouting {
   /// Embedding chain: empty until the local-embed card's model is installed.
   final RouteChain? embed;
 
-  factory ProviderRouting.empty() => ProviderRouting(
-    asr: RouteChain(),
-    tts: RouteChain(),
-    realtime: RouteChain(),
-    llm: RouteChain(),
-  );
+  factory ProviderRouting.empty() =>
+      ProviderRouting(asr: RouteChain(), tts: RouteChain(), realtime: RouteChain(), llm: RouteChain());
 
   /// Local defaults so a fresh install keeps the single-channel behaviour.
   /// The on-device LLM stays opt-in: cloud cards are the default chat path,
@@ -222,20 +203,11 @@ class ProviderRouting {
   factory ProviderRouting.localDefaults() => ProviderRouting(
     asr: RouteChain(
       primary: 'local-asr-system',
-      fallbacks: [
-        'local-sensevoice',
-        'local-whisper',
-        'local-stt',
-        'siliconflow',
-        'unisound',
-      ],
+      fallbacks: ['local-sensevoice', 'local-whisper', 'local-stt', 'siliconflow', 'unisound'],
     ),
     tts: RouteChain(primary: 'local-tts', fallbacks: ['local-tts-sherpa']),
     realtime: RouteChain(),
-    llm: RouteChain(
-      primary: '',
-      fallbacks: ['modelscope', 'siliconflow', 'unisound', 'xfyun'],
-    ),
+    llm: RouteChain(primary: '', fallbacks: ['modelscope', 'siliconflow', 'unisound', 'xfyun']),
     embed: RouteChain(primary: 'local-embed', fallbacks: ['siliconflow']),
   );
 
@@ -287,9 +259,7 @@ class ProviderRouting {
       tts: RouteChain.fromJson(json['tts']),
       realtime: RouteChain.fromJson(json['realtime']),
       llm: RouteChain.fromJson(json['llm']),
-      vision: json['vision'] == null
-          ? null
-          : RouteChain.fromJson(json['vision']),
+      vision: json['vision'] == null ? null : RouteChain.fromJson(json['vision']),
       video: json['video'] == null ? null : RouteChain.fromJson(json['video']),
       embed: json['embed'] == null ? null : RouteChain.fromJson(json['embed']),
     );
@@ -298,11 +268,8 @@ class ProviderRouting {
 
 /// Top-level provider settings.
 class ProviderSettings {
-  ProviderSettings({
-    required this.version,
-    required List<ProviderAccount> accounts,
-    required this.routing,
-  }) : accounts = List.unmodifiable(accounts);
+  ProviderSettings({required this.version, required List<ProviderAccount> accounts, required this.routing})
+    : accounts = List.unmodifiable(accounts);
 
   static const int currentVersion = 1;
 
@@ -310,11 +277,8 @@ class ProviderSettings {
   final List<ProviderAccount> accounts;
   final ProviderRouting routing;
 
-  factory ProviderSettings.empty() => ProviderSettings(
-    version: currentVersion,
-    accounts: const [],
-    routing: ProviderRouting.localDefaults(),
-  );
+  factory ProviderSettings.empty() =>
+      ProviderSettings(version: currentVersion, accounts: const [], routing: ProviderRouting.localDefaults());
 
   /// Fresh install: one card per key-free channel (the local trio + Edge),
   /// routes pointing at the local trio.
@@ -334,14 +298,8 @@ class ProviderSettings {
     return null;
   }
 
-  ProviderSettings copyWith({
-    List<ProviderAccount>? accounts,
-    ProviderRouting? routing,
-  }) => ProviderSettings(
-    version: version,
-    accounts: accounts ?? this.accounts,
-    routing: routing ?? this.routing,
-  );
+  ProviderSettings copyWith({List<ProviderAccount>? accounts, ProviderRouting? routing}) =>
+      ProviderSettings(version: version, accounts: accounts ?? this.accounts, routing: routing ?? this.routing);
 
   /// Upsert a card by id, preserving list order (or appending).
   ProviderSettings withAccount(ProviderAccount account) {
@@ -393,9 +351,7 @@ class ProviderSettings {
       return ProviderSettings.defaults();
     }
     try {
-      return _migrateTtsDefault(
-        _migrateAsrDefault(ProviderSettings.fromJson(jsonDecode(text))),
-      );
+      return _migrateTtsDefault(_migrateAsrDefault(ProviderSettings.fromJson(jsonDecode(text))));
     } catch (_) {
       return ProviderSettings.defaults();
     }
@@ -409,13 +365,7 @@ class ProviderSettings {
   ///   two domestic cloud cards.
   /// - pre-2026-12-08 default: `local-stt` first with the same cloud fallbacks.
   static const _legacyAsrChains = [
-    [
-      'local-sensevoice',
-      'local-whisper',
-      'local-stt',
-      'siliconflow',
-      'unisound',
-    ],
+    ['local-sensevoice', 'local-whisper', 'local-stt', 'siliconflow', 'unisound'],
     ['local-stt', 'siliconflow', 'unisound'],
   ];
 
@@ -435,9 +385,7 @@ class ProviderSettings {
     if (!untouched) return settings;
     // Only ASR moves: a reader may have set TTS/LLM/etc. while leaving ASR at a default.
     final defaults = ProviderRouting.localDefaults();
-    return settings.copyWith(
-      routing: settings.routing.copyWith(asr: defaults.asr),
-    );
+    return settings.copyWith(routing: settings.routing.copyWith(asr: defaults.asr));
   }
 
   /// The TTS chains an older build persisted by default. `unisound` was the cloud
@@ -461,9 +409,7 @@ class ProviderSettings {
     if (!untouched) return settings;
     // Only TTS moves: a reader may have set ASR/LLM/etc. while leaving TTS at a default.
     final defaults = ProviderRouting.localDefaults();
-    return settings.copyWith(
-      routing: settings.routing.copyWith(tts: defaults.tts),
-    );
+    return settings.copyWith(routing: settings.routing.copyWith(tts: defaults.tts));
   }
 }
 
