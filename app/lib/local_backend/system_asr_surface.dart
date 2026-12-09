@@ -17,6 +17,19 @@ class SystemAsrSurface implements SttSurface {
   /// Injectable so tests mock the channel without a device.
   final MethodChannel channel;
 
+  /// Whether this host can recognize at all: the native plugin registered its
+  /// channel and reports Android 13+ with a recognition service. False on any
+  /// other platform or a missing channel, so the caller can skip the card.
+  Future<bool> available() async {
+    try {
+      return await channel.invokeMethod<bool>('available') ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) {
     final wav = WavBytes.fromPcm(pcm16, sampleRate: sampleRate, numChannels: channels).asBytes();
