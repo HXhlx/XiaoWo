@@ -217,13 +217,15 @@ void main() {
     // No key yet, so the card must not list models.
     expect(find.byKey(const ValueKey('provider_model_minimax_asr')), findsNothing);
 
-    // The picked local engine becomes the ASR primary route on save.
+    // The picked local engine becomes the ASR primary route on save, and the
+    // previous primary stays as a fallback rather than being dropped (D-B3-5).
     await tester.ensureVisible(find.byKey(const ValueKey('provider_cards_save')));
     await tester.tap(find.byKey(const ValueKey('provider_cards_save')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     final saved = jsonDecode(savedBody!) as Map<String, dynamic>;
     expect((saved['routing'] as Map)['asr']['primary'], 'local-sensevoice');
+    expect((saved['routing'] as Map)['asr']['fallbacks'], contains('local-whisper'));
     expect((saved['routing'] as Map).containsKey('tts'), isFalse, reason: '清除选择 removes the route');
   });
 }
