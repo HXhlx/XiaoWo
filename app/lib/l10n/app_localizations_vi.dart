@@ -16914,4 +16914,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Chọn kích thước khác tiny để chuyển giọng bằng Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Ghi âm bằng tai nghe Bluetooth';
 }

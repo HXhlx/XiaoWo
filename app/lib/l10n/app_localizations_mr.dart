@@ -16916,4 +16916,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper ने ट्रान्सक्राइब करण्यासाठी tiny सोडून आकार निवडा.';
+
+  @override
+  String get useHeadsetMicRecording => 'ब्लूटूथ हेडसेटने रेकॉर्ड करा';
 }

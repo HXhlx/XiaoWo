@@ -16951,4 +16951,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Виберіть розмір, відмінний від tiny, щоб транскрибувати через whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Запис через Bluetooth-гарнітуру';
 }

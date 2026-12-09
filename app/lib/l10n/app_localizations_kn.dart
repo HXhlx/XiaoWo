@@ -16964,4 +16964,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper ನಿಂದ ಟ್ರಾನ್ಸ್‌ಕ್ರೈಬ್ ಮಾಡಲು tiny ಹೊರತುಪಡಿಸಿ ಗಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String get useHeadsetMicRecording => 'ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಸೆಟ್‌ನಿಂದ ರೆಕಾರ್ಡ್ ಮಾಡಿ';
 }

@@ -16918,4 +16918,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Valitse muu koko kuin tiny, jos haluat litteroida whisperillä.';
+
+  @override
+  String get useHeadsetMicRecording => 'Tallenna Bluetooth-kuulokkeilla';
 }

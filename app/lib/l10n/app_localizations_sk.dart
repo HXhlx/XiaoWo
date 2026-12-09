@@ -16915,4 +16915,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Vyberte veľkosť inú ako tiny na prepis pomocou whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Nahrávať cez Bluetooth headset';
 }

@@ -16783,4 +16783,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'בחרו גודל שאינו tiny כדי לתמלל באמצעות Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'הקלטה באמצעות אוזניות בלוטות\'';
 }

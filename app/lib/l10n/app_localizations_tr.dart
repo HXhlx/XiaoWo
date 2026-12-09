@@ -16927,4 +16927,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper ile yazıya dökmek için tiny dışında bir boyut seçin.';
+
+  @override
+  String get useHeadsetMicRecording => 'Bluetooth kulaklıkla kaydet';
 }

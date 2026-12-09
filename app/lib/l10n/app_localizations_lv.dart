@@ -16951,4 +16951,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Izvēlieties citu izmēru, nevis tiny, lai pārrakstītu ar whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Ierakstīt ar Bluetooth austiņām';
 }

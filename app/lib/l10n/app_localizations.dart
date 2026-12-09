@@ -29606,6 +29606,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a size other than tiny to transcribe with whisper instead.'**
   String get whisperBackupModelHint;
+
+  /// No description provided for @useHeadsetMicRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Record with Bluetooth headset'**
+  String get useHeadsetMicRecording;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

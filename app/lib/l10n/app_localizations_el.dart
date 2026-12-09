@@ -17033,4 +17033,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Διάλεξε μέγεθος εκτός από tiny για μεταγραφή με whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Εγγραφή με ακουστικά Bluetooth';
 }

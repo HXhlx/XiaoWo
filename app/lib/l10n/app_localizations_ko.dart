@@ -16658,4 +16658,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper로 전사하려면 tiny 이외의 크기를 선택하세요.';
+
+  @override
+  String get useHeadsetMicRecording => '블루투스 헤드셋으로 녹음';
 }
