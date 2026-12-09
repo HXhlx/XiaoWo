@@ -13953,7 +13953,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Během stahování klidně nahrávejte dál. Nic na to nečeká.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Zvuk zůstane ve vašem telefonu, dokud nebude přepsán.';
+  String get onDeviceSetupAudioStays =>
+      'Zvuk se přepisuje na vašem telefonu: nejprve systémový hlasový vstup (může vyžadovat internet), poté model v zařízení.';
 
   @override
   String get onDeviceWifiOnly => 'Stahovat jen přes Wi-Fi';

@@ -4378,7 +4378,7 @@
     "onDeviceModelInstalled": "Telepítve · {size}",
     "onDeviceModelUnsupported": "Ezen a telefonon még nem érhető el",
     "onDeviceSetupKeepRecording": "A letöltés alatt is folytathatod a rögzítést. Semmi sem vár erre.",
-    "onDeviceSetupAudioStays": "A hang a telefonodon marad, amíg át nem írják.",
+    "onDeviceSetupAudioStays": "A hang a telefonodon íródik át szöveggé: először a rendszer hangbemenete (amely internetet használhat), majd egy eszközön futó modell.",
     "onDeviceWifiOnly": "Letöltés csak Wi-Fin",
     "onDeviceDownloadModel": "Beszédmodell letöltése",
     "onDeviceScheduleTitle": "Átírás ideje",

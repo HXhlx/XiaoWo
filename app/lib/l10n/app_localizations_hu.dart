@@ -14004,7 +14004,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'A letöltés alatt is folytathatod a rögzítést. Semmi sem vár erre.';
 
   @override
-  String get onDeviceSetupAudioStays => 'A hang a telefonodon marad, amíg át nem írják.';
+  String get onDeviceSetupAudioStays =>
+      'A hang a telefonodon íródik át szöveggé: először a rendszer hangbemenete (amely internetet használhat), majd egy eszközön futó modell.';
 
   @override
   String get onDeviceWifiOnly => 'Letöltés csak Wi-Fin';

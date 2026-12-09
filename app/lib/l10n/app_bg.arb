@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Инсталиран · {size}",
     "onDeviceModelUnsupported": "Все още не е наличен за този телефон",
     "onDeviceSetupKeepRecording": "Продължавайте да записвате, докато се изтегля. Нищо не чака това.",
-    "onDeviceSetupAudioStays": "Аудиото остава на телефона ви, докато не бъде транскрибирано.",
+    "onDeviceSetupAudioStays": "Аудиото се разпознава на телефона ви: първо системното гласово въвеждане (може да използва интернет), след това модел на устройството.",
     "onDeviceWifiOnly": "Изтегляне само през Wi-Fi",
     "onDeviceDownloadModel": "Изтегли гласовия модел",
     "onDeviceScheduleTitle": "Кога да се транскрибира",

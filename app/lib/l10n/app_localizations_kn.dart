@@ -13995,7 +13995,8 @@ class AppLocalizationsKn extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'ಡೌನ್‌ಲೋಡ್ ಆಗುವಾಗಲೂ ರೆಕಾರ್ಡಿಂಗ್ ಮುಂದುವರಿಸಿ. ಯಾವುದೂ ಇದಕ್ಕಾಗಿ ಕಾಯುವುದಿಲ್ಲ.';
 
   @override
-  String get onDeviceSetupAudioStays => 'ಪ್ರತಿಲೇಖನ ಆಗುವವರೆಗೆ ಆಡಿಯೋ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.';
+  String get onDeviceSetupAudioStays =>
+      'ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಆಡಿಯೊ ಪಠ್ಯವಾಗುತ್ತದೆ: ಮೊದಲು ಸಿಸ್ಟಂ ಧ್ವನಿ ಇನ್‌ಪುಟ್ (ಇಂಟರ್ನೆಟ್ ಬಳಸಬಹುದು), ನಂತರ ಸಾಧನದಲ್ಲಿನ ಮಾಡೆಲ್.';
 
   @override
   String get onDeviceWifiOnly => 'Wi-Fi ನಲ್ಲಿ ಮಾತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ';

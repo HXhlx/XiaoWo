@@ -4317,7 +4317,7 @@
     "onDeviceModelInstalled": "Terpasang · {size}",
     "onDeviceModelUnsupported": "Belum tersedia di ponsel ini",
     "onDeviceSetupKeepRecording": "Tetap merekam selama pengunduhan. Tidak ada yang perlu menunggu.",
-    "onDeviceSetupAudioStays": "Audio tetap di ponsel Anda sampai ditranskripsi.",
+    "onDeviceSetupAudioStays": "Audio ditranskripsikan di ponsel Anda: masukan suara sistem lebih dulu (mungkin memakai internet), lalu model di perangkat.",
     "onDeviceWifiOnly": "Unduh hanya lewat Wi-Fi",
     "onDeviceDownloadModel": "Unduh Model Suara",
     "onDeviceScheduleTitle": "Waktu Transkripsi",

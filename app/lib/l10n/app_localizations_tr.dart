@@ -13969,7 +13969,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'İndirilirken kayda devam edin. Hiçbir şey bunu beklemez.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Ses, yazıya dökülene kadar telefonunuzda kalır.';
+  String get onDeviceSetupAudioStays =>
+      'Ses, telefonunuzda metne dönüştürülür: önce sistemin ses girişi (internete bağlanabilir), sonra cihazdaki model.';
 
   @override
   String get onDeviceWifiOnly => 'Yalnızca Wi-Fi ile indir';

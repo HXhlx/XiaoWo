@@ -13951,7 +13951,8 @@ class AppLocalizationsSk extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Pokračujte v nahrávaní, kým sa sťahuje. Nič na to nečaká.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Zvuk zostáva v telefóne, kým sa neprepíše.';
+  String get onDeviceSetupAudioStays =>
+      'Zvuk sa prepisuje na vašom telefóne: najprv systémový hlasový vstup (môže vyžadovať internet), potom model v zariadení.';
 
   @override
   String get onDeviceWifiOnly => 'Sťahovať iba cez Wi-Fi';

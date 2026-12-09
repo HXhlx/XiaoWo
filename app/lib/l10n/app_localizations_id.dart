@@ -13963,7 +13963,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Tetap merekam selama pengunduhan. Tidak ada yang perlu menunggu.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Audio tetap di ponsel Anda sampai ditranskripsi.';
+  String get onDeviceSetupAudioStays =>
+      'Audio ditranskripsikan di ponsel Anda: masukan suara sistem lebih dulu (mungkin memakai internet), lalu model di perangkat.';
 
   @override
   String get onDeviceWifiOnly => 'Unduh hanya lewat Wi-Fi';

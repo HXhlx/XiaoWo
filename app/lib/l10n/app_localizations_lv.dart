@@ -13987,7 +13987,8 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Turpiniet ierakstīt, kamēr notiek lejupielāde. Nekas uz to negaida.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Audio paliek jūsu tālrunī, līdz tas tiek transkribēts.';
+  String get onDeviceSetupAudioStays =>
+      'Audio tiek pārrakstīts jūsu tālrunī: vispirms sistēmas balss ievade (var izmantot internetu), pēc tam ierīcē esošais modelis.';
 
   @override
   String get onDeviceWifiOnly => 'Lejupielādēt tikai ar Wi-Fi';

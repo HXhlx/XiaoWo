@@ -13949,7 +13949,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'ডাউনলোডের সময়ও রেকর্ডিং চালিয়ে যান। কিছুই এর জন্য অপেক্ষা করে না।';
 
   @override
-  String get onDeviceSetupAudioStays => 'ট্রান্সক্রাইব না হওয়া পর্যন্ত অডিও আপনার ফোনেই থাকে।';
+  String get onDeviceSetupAudioStays =>
+      'আপনার ফোনেই অডিও লেখায় রূপান্তরিত হয়: প্রথমে সিস্টেমের ভয়েস ইনপুট (ইন্টারনেট ব্যবহার হতে পারে), তারপর ডিভাইসে থাকা মডেল।';
 
   @override
   String get onDeviceWifiOnly => 'শুধু Wi-Fi-তে ডাউনলোড করুন';

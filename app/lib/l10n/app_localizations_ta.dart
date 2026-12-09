@@ -14052,7 +14052,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'பதிவிறக்கம் நடக்கும்போதும் பதிவுசெய்யலாம். இதற்காக எதுவும் காத்திருக்காது.';
 
   @override
-  String get onDeviceSetupAudioStays => 'உரையாக்கப்படும் வரை ஆடியோ உங்கள் ஃபோனிலேயே இருக்கும்.';
+  String get onDeviceSetupAudioStays =>
+      'உங்கள் ஃபோனிலேயே ஒலி உரையாக மாற்றப்படும்: முதலில் கணினியின் குரல் உள்ளீடு (இணையத்தைப் பயன்படுத்தலாம்), பிறகு சாதனத்தில் உள்ள மாதிரி.';
 
   @override
   String get onDeviceWifiOnly => 'Wi-Fi-இல் மட்டும் பதிவிறக்கு';

@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Instalēts · {size}",
     "onDeviceModelUnsupported": "Šajā tālrunī vēl nav pieejams",
     "onDeviceSetupKeepRecording": "Turpiniet ierakstīt, kamēr notiek lejupielāde. Nekas uz to negaida.",
-    "onDeviceSetupAudioStays": "Audio paliek jūsu tālrunī, līdz tas tiek transkribēts.",
+    "onDeviceSetupAudioStays": "Audio tiek pārrakstīts jūsu tālrunī: vispirms sistēmas balss ievade (var izmantot internetu), pēc tam ierīcē esošais modelis.",
     "onDeviceWifiOnly": "Lejupielādēt tikai ar Wi-Fi",
     "onDeviceDownloadModel": "Lejupielādēt runas modeli",
     "onDeviceScheduleTitle": "Kad transkribēt",

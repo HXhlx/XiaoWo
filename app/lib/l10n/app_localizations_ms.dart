@@ -13982,7 +13982,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Teruskan merakam semasa ia dimuat turun. Tiada apa yang perlu menunggu.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Audio kekal pada telefon anda sehingga ditranskripsikan.';
+  String get onDeviceSetupAudioStays =>
+      'Audio ditranskripsi pada telefon anda: input suara sistem dahulu (mungkin menggunakan internet), kemudian model pada peranti.';
 
   @override
   String get onDeviceWifiOnly => 'Muat turun melalui Wi-Fi sahaja';

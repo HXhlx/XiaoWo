@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "Усталявана · {size}",
     "onDeviceModelUnsupported": "Пакуль недаступна на гэтым тэлефоне",
     "onDeviceSetupKeepRecording": "Працягвайце запіс, пакуль ідзе спампоўванне. Нішто гэтага не чакае.",
-    "onDeviceSetupAudioStays": "Аўдыя застаецца на вашым тэлефоне, пакуль не будзе транскрыбавана.",
+    "onDeviceSetupAudioStays": "Аўдыя пераўтвараецца ў тэкст на вашым тэлефоне: спачатку сістэмнае галасавое ўвядзенне (можа патрабаваць інтэрнэту), затым мадэль на прыладзе.",
     "onDeviceWifiOnly": "Спампоўваць толькі праз Wi-Fi",
     "onDeviceDownloadModel": "Спампаваць маўленчую мадэль",
     "onDeviceScheduleTitle": "Калі транскрыбаваць",

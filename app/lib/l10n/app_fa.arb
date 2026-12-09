@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "نصب‌شده · {size}",
     "onDeviceModelUnsupported": "هنوز روی این گوشی در دسترس نیست",
     "onDeviceSetupKeepRecording": "در حین دانلود به ضبط ادامه دهید. هیچ چیز منتظر آن نمی‌ماند.",
-    "onDeviceSetupAudioStays": "صدا تا زمان رونویسی روی گوشی شما می‌ماند.",
+    "onDeviceSetupAudioStays": "صدا روی گوشی شما به متن تبدیل می‌شود: ابتدا ورودی صوتی سیستم (که ممکن است به اینترنت وصل شود)، سپس یک مدل روی دستگاه.",
     "onDeviceWifiOnly": "دانلود فقط با Wi-Fi",
     "onDeviceDownloadModel": "دانلود مدل گفتار",
     "onDeviceScheduleTitle": "زمان رونویسی",

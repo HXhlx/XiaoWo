@@ -13980,7 +13980,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Med prenosom lahko še naprej snemate. Nič ne čaka na to.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Zvok ostane na vašem telefonu, dokler ni prepisan.';
+  String get onDeviceSetupAudioStays =>
+      'Zvok se prepisuje na vašem telefonu: najprej sistemski glasovni vnos (lahko uporablja internet), nato model v napravi.';
 
   @override
   String get onDeviceWifiOnly => 'Prenašaj samo prek Wi-Fi';

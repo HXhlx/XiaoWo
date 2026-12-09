@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Instalat · {size}",
     "onDeviceModelUnsupported": "Încă indisponibil pe acest telefon",
     "onDeviceSetupKeepRecording": "Continuă să înregistrezi în timpul descărcării. Nimic nu așteaptă după asta.",
-    "onDeviceSetupAudioStays": "Audio rămâne pe telefon până este transcris.",
+    "onDeviceSetupAudioStays": "Audio este transcris pe telefon: mai întâi intrarea vocală a sistemului (care poate folosi internetul), apoi un model pe dispozitiv.",
     "onDeviceWifiOnly": "Descarcă doar prin Wi-Fi",
     "onDeviceDownloadModel": "Descarcă modelul de vorbire",
     "onDeviceScheduleTitle": "Când să transcrie",

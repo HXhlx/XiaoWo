@@ -17015,7 +17015,7 @@
     "@onDeviceSetupKeepRecording": {
         "description": "Reassurance during model download"
     },
-    "onDeviceSetupAudioStays": "Audio stays on your phone until it's transcribed.",
+    "onDeviceSetupAudioStays": "Audio is transcribed on your phone: the system voice input first (which may go online), then a model on the device.",
     "@onDeviceSetupAudioStays": {
         "description": "Privacy note during setup"
     },

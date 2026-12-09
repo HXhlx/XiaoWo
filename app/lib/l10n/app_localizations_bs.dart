@@ -13979,7 +13979,8 @@ class AppLocalizationsBs extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Nastavite snimati dok se preuzima. Ništa ne čeka na ovo.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Zvuk ostaje na vašem telefonu dok se ne prepiše.';
+  String get onDeviceSetupAudioStays =>
+      'Zvuk se pretvara u tekst na vašem telefonu: prvo sistemski glasovni unos (može koristiti internet), zatim model na uređaju.';
 
   @override
   String get onDeviceWifiOnly => 'Preuzimaj samo putem Wi-Fi mreže';

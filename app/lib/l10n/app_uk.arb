@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Встановлено · {size}",
     "onDeviceModelUnsupported": "Поки недоступно на цьому телефоні",
     "onDeviceSetupKeepRecording": "Записуйте далі, поки триває завантаження. Ніщо на це не чекає.",
-    "onDeviceSetupAudioStays": "Аудіо залишається на телефоні, доки його не транскрибовано.",
+    "onDeviceSetupAudioStays": "Аудіо розпізнається на вашому телефоні: спочатку системне голосове введення (може використовувати інтернет), потім модель на пристрої.",
     "onDeviceWifiOnly": "Завантажувати лише через Wi-Fi",
     "onDeviceDownloadModel": "Завантажити мовну модель",
     "onDeviceScheduleTitle": "Коли транскрибувати",

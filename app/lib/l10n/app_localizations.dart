@@ -24942,7 +24942,7 @@ abstract class AppLocalizations {
   /// Privacy note during setup
   ///
   /// In en, this message translates to:
-  /// **'Audio stays on your phone until it\'s transcribed.'**
+  /// **'Audio is transcribed on your phone: the system voice input first (which may go online), then a model on the device.'**
   String get onDeviceSetupAudioStays;
 
   /// Setting: only download the model on Wi-Fi

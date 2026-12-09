@@ -13941,7 +13941,8 @@ class AppLocalizationsDa extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Bliv ved med at optage, mens den downloader. Intet venter på det.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Lyden bliver på din telefon, indtil den er transskriberet.';
+  String get onDeviceSetupAudioStays =>
+      'Lyden transskriberes på din telefon: først systemets stemmeinput (kan gå online), derefter en model på enheden.';
 
   @override
   String get onDeviceWifiOnly => 'Download kun via Wi-Fi';

@@ -13952,7 +13952,8 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'در حین دانلود به ضبط ادامه دهید. هیچ چیز منتظر آن نمی‌ماند.';
 
   @override
-  String get onDeviceSetupAudioStays => 'صدا تا زمان رونویسی روی گوشی شما می‌ماند.';
+  String get onDeviceSetupAudioStays =>
+      'صدا روی گوشی شما به متن تبدیل می‌شود: ابتدا ورودی صوتی سیستم (که ممکن است به اینترنت وصل شود)، سپس یک مدل روی دستگاه.';
 
   @override
   String get onDeviceWifiOnly => 'دانلود فقط با Wi-Fi';

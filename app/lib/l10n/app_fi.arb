@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Asennettu · {size}",
     "onDeviceModelUnsupported": "Ei vielä saatavilla tälle puhelimelle",
     "onDeviceSetupKeepRecording": "Voit jatkaa tallentamista latauksen aikana. Mikään ei odota tätä.",
-    "onDeviceSetupAudioStays": "Ääni pysyy puhelimessasi, kunnes se on litteroitu.",
+    "onDeviceSetupAudioStays": "Ääni litteroidaan puhelimessasi: ensin järjestelmän puhesyöte (voi käyttää verkkoa), sitten laitteessa oleva malli.",
     "onDeviceWifiOnly": "Lataa vain Wi-Fi-yhteydellä",
     "onDeviceDownloadModel": "Lataa puhemalli",
     "onDeviceScheduleTitle": "Litterointiajankohta",

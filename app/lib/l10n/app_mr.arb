@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "इंस्टॉल केलेले · {size}",
     "onDeviceModelUnsupported": "या फोनवर अद्याप उपलब्ध नाही",
     "onDeviceSetupKeepRecording": "डाउनलोड होत असताना रेकॉर्डिंग सुरू ठेवा. यासाठी काहीही थांबत नाही.",
-    "onDeviceSetupAudioStays": "ट्रान्सक्राइब होईपर्यंत ऑडिओ तुमच्या फोनवरच राहतो.",
+    "onDeviceSetupAudioStays": "ऑडिओ तुमच्या फोनवर मजकुरात रूपांतरित होतो: आधी सिस्टमचे व्हॉइस इनपुट (इंटरनेट वापरू शकते), नंतर डिव्हाइसवरील मॉडेल.",
     "onDeviceWifiOnly": "फक्त Wi-Fi वर डाउनलोड करा",
     "onDeviceDownloadModel": "स्पीच मॉडेल डाउनलोड करा",
     "onDeviceScheduleTitle": "केव्हा ट्रान्सक्राइब करायचे",

@@ -4324,7 +4324,7 @@
     "onDeviceModelInstalled": "Installeret · {size}",
     "onDeviceModelUnsupported": "Endnu ikke tilgængelig på denne telefon",
     "onDeviceSetupKeepRecording": "Bliv ved med at optage, mens den downloader. Intet venter på det.",
-    "onDeviceSetupAudioStays": "Lyden bliver på din telefon, indtil den er transskriberet.",
+    "onDeviceSetupAudioStays": "Lyden transskriberes på din telefon: først systemets stemmeinput (kan gå online), derefter en model på enheden.",
     "onDeviceWifiOnly": "Download kun via Wi-Fi",
     "onDeviceDownloadModel": "Download talemodel",
     "onDeviceScheduleTitle": "Hvornår der transskriberes",

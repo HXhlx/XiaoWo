@@ -4317,7 +4317,7 @@
     "onDeviceModelInstalled": "Yüklü · {size}",
     "onDeviceModelUnsupported": "Bu telefonda henüz kullanılamıyor",
     "onDeviceSetupKeepRecording": "İndirilirken kayda devam edin. Hiçbir şey bunu beklemez.",
-    "onDeviceSetupAudioStays": "Ses, yazıya dökülene kadar telefonunuzda kalır.",
+    "onDeviceSetupAudioStays": "Ses, telefonunuzda metne dönüştürülür: önce sistemin ses girişi (internete bağlanabilir), sonra cihazdaki model.",
     "onDeviceWifiOnly": "Yalnızca Wi-Fi ile indir",
     "onDeviceDownloadModel": "Konuşma Modelini İndir",
     "onDeviceScheduleTitle": "Ne Zaman Yazıya Dökülsün",

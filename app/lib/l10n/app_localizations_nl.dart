@@ -13991,7 +13991,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Blijf gewoon opnemen tijdens het downloaden. Niets wacht hierop.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Audio blijft op je telefoon tot het is getranscribeerd.';
+  String get onDeviceSetupAudioStays =>
+      'Audio wordt op je telefoon getranscribeerd: eerst de spraakinvoer van het systeem (kan online gaan), dan een model op het apparaat.';
 
   @override
   String get onDeviceWifiOnly => 'Alleen downloaden via Wi-Fi';

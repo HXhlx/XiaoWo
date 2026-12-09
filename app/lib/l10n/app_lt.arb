@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Įdiegta · {size}",
     "onDeviceModelUnsupported": "Šiame telefone dar nepasiekiama",
     "onDeviceSetupKeepRecording": "Įrašinėkite toliau, kol vyksta atsisiuntimas. Niekas nelaukia.",
-    "onDeviceSetupAudioStays": "Garsas lieka telefone, kol bus transkribuotas.",
+    "onDeviceSetupAudioStays": "Garsas transkribuojamas jūsų telefone: pirmiausia sistemos balso įvestis (gali naudoti internetą), tada įrenginyje esantis modelis.",
     "onDeviceWifiOnly": "Atsisiųsti tik per Wi-Fi",
     "onDeviceDownloadModel": "Atsisiųsti kalbos modelį",
     "onDeviceScheduleTitle": "Kada transkribuoti",

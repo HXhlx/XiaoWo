@@ -4317,7 +4317,7 @@
     "onDeviceModelInstalled": "Установлена · {size}",
     "onDeviceModelUnsupported": "Пока недоступна на этом телефоне",
     "onDeviceSetupKeepRecording": "Продолжайте запись во время загрузки. Ничего не ждёт её завершения.",
-    "onDeviceSetupAudioStays": "Аудио хранится на телефоне, пока не будет расшифровано.",
+    "onDeviceSetupAudioStays": "Аудио распознаётся на вашем телефоне: сначала системный голосовой ввод (может использовать интернет), затем модель на устройстве.",
     "onDeviceWifiOnly": "Загружать только по Wi-Fi",
     "onDeviceDownloadModel": "Загрузить речевую модель",
     "onDeviceScheduleTitle": "Когда расшифровывать",

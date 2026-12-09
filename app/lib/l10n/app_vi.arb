@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Đã cài đặt · {size}",
     "onDeviceModelUnsupported": "Chưa hỗ trợ trên điện thoại này",
     "onDeviceSetupKeepRecording": "Cứ tiếp tục ghi âm trong lúc tải. Không có gì phải chờ.",
-    "onDeviceSetupAudioStays": "Âm thanh được giữ trên điện thoại cho đến khi phiên âm xong.",
+    "onDeviceSetupAudioStays": "Âm thanh được chuyển thành văn bản ngay trên điện thoại: trước tiên là nhập giọng nói của hệ thống (có thể dùng internet), sau đó là mô hình trên thiết bị.",
     "onDeviceWifiOnly": "Chỉ tải qua Wi-Fi",
     "onDeviceDownloadModel": "Tải mô hình giọng nói",
     "onDeviceScheduleTitle": "Thời điểm phiên âm",

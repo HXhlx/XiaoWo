@@ -13978,7 +13978,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Įrašinėkite toliau, kol vyksta atsisiuntimas. Niekas nelaukia.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Garsas lieka telefone, kol bus transkribuotas.';
+  String get onDeviceSetupAudioStays =>
+      'Garsas transkribuojamas jūsų telefone: pirmiausia sistemos balso įvestis (gali naudoti internetą), tada įrenginyje esantis modelis.';
 
   @override
   String get onDeviceWifiOnly => 'Atsisiųsti tik per Wi-Fi';

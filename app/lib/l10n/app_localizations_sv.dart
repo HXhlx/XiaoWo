@@ -13962,7 +13962,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Fortsätt spela in medan den laddas ner. Inget väntar på detta.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Ljudet stannar på telefonen tills det har transkriberats.';
+  String get onDeviceSetupAudioStays =>
+      'Ljudet transkriberas på din telefon: först systemets röstinmatning (som kan använda internet), sedan en modell på enheten.';
 
   @override
   String get onDeviceWifiOnly => 'Ladda bara ner via Wi-Fi';

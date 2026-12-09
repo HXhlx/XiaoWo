@@ -14001,7 +14001,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Продължавайте да записвате, докато се изтегля. Нищо не чака това.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Аудиото остава на телефона ви, докато не бъде транскрибирано.';
+  String get onDeviceSetupAudioStays =>
+      'Аудиото се разпознава на телефона ви: първо системното гласово въвеждане (може да използва интернет), след това модел на устройството.';
 
   @override
   String get onDeviceWifiOnly => 'Изтегляне само през Wi-Fi';

@@ -14046,7 +14046,8 @@ class AppLocalizationsEl extends AppLocalizations {
       'Συνεχίστε την ηχογράφηση όσο γίνεται η λήψη. Τίποτα δεν περιμένει γι\' αυτό.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Ο ήχος μένει στο τηλέφωνό σας μέχρι να μεταγραφεί.';
+  String get onDeviceSetupAudioStays =>
+      'Ο ήχος μεταγράφεται στο τηλέφωνό σας: πρώτα η φωνητική εισαγωγή του συστήματος (μπορεί να χρησιμοποιεί διαδίκτυο), μετά ένα μοντέλο στη συσκευή.';
 
   @override
   String get onDeviceWifiOnly => 'Λήψη μόνο μέσω Wi-Fi';

@@ -13984,7 +13984,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Записуйте далі, поки триває завантаження. Ніщо на це не чекає.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Аудіо залишається на телефоні, доки його не транскрибовано.';
+  String get onDeviceSetupAudioStays =>
+      'Аудіо розпізнається на вашому телефоні: спочатку системне голосове введення (може використовувати інтернет), потім модель на пристрої.';
 
   @override
   String get onDeviceWifiOnly => 'Завантажувати лише через Wi-Fi';

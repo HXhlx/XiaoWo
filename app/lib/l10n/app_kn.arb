@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "ಸ್ಥಾಪಿಸಲಾಗಿದೆ · {size}",
     "onDeviceModelUnsupported": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ",
     "onDeviceSetupKeepRecording": "ಡೌನ್‌ಲೋಡ್ ಆಗುವಾಗಲೂ ರೆಕಾರ್ಡಿಂಗ್ ಮುಂದುವರಿಸಿ. ಯಾವುದೂ ಇದಕ್ಕಾಗಿ ಕಾಯುವುದಿಲ್ಲ.",
-    "onDeviceSetupAudioStays": "ಪ್ರತಿಲೇಖನ ಆಗುವವರೆಗೆ ಆಡಿಯೋ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.",
+    "onDeviceSetupAudioStays": "ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಆಡಿಯೊ ಪಠ್ಯವಾಗುತ್ತದೆ: ಮೊದಲು ಸಿಸ್ಟಂ ಧ್ವನಿ ಇನ್‌ಪುಟ್ (ಇಂಟರ್ನೆಟ್ ಬಳಸಬಹುದು), ನಂತರ ಸಾಧನದಲ್ಲಿನ ಮಾಡೆಲ್.",
     "onDeviceWifiOnly": "Wi-Fi ನಲ್ಲಿ ಮಾತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     "onDeviceDownloadModel": "ಸ್ಪೀಚ್ ಮಾದರಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     "onDeviceScheduleTitle": "ಯಾವಾಗ ಪ್ರತಿಲೇಖಿಸಬೇಕು",

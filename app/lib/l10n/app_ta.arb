@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "நிறுவப்பட்டது · {size}",
     "onDeviceModelUnsupported": "இந்த ஃபோனில் இன்னும் கிடைக்கவில்லை",
     "onDeviceSetupKeepRecording": "பதிவிறக்கம் நடக்கும்போதும் பதிவுசெய்யலாம். இதற்காக எதுவும் காத்திருக்காது.",
-    "onDeviceSetupAudioStays": "உரையாக்கப்படும் வரை ஆடியோ உங்கள் ஃபோனிலேயே இருக்கும்.",
+    "onDeviceSetupAudioStays": "உங்கள் ஃபோனிலேயே ஒலி உரையாக மாற்றப்படும்: முதலில் கணினியின் குரல் உள்ளீடு (இணையத்தைப் பயன்படுத்தலாம்), பிறகு சாதனத்தில் உள்ள மாதிரி.",
     "onDeviceWifiOnly": "Wi-Fi-இல் மட்டும் பதிவிறக்கு",
     "onDeviceDownloadModel": "பேச்சு மாதிரியைப் பதிவிறக்கு",
     "onDeviceScheduleTitle": "எப்போது உரையாக்குவது",

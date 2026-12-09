@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "ติดตั้งแล้ว · {size}",
     "onDeviceModelUnsupported": "ยังไม่พร้อมใช้งานบนโทรศัพท์เครื่องนี้",
     "onDeviceSetupKeepRecording": "บันทึกต่อได้ระหว่างดาวน์โหลด ไม่มีอะไรต้องรอ",
-    "onDeviceSetupAudioStays": "เสียงจะอยู่บนโทรศัพท์ของคุณจนกว่าจะถอดเสียงเสร็จ",
+    "onDeviceSetupAudioStays": "เสียงจะถูกถอดเป็นข้อความบนโทรศัพท์ของคุณ: ใช้อินพุตเสียงของระบบก่อน (อาจใช้อินเทอร์เน็ต) จากนั้นจึงใช้โมเดลบนเครื่อง",
     "onDeviceWifiOnly": "ดาวน์โหลดผ่าน Wi-Fi เท่านั้น",
     "onDeviceDownloadModel": "ดาวน์โหลดโมเดลเสียงพูด",
     "onDeviceScheduleTitle": "เวลาถอดเสียง",
