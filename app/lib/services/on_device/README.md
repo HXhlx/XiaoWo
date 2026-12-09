@@ -42,6 +42,27 @@ Wi-Fi-only setup checks connectivity and cancels native setup if Wi-Fi leaves.
 Apple ultimately manages its asset lifetime; there is no remove-model button
 for OS-managed engines.
 
+The phone mic in 此手机 (Android): the `PhoneBatchMicPump` journals opus frames
+into the Standard batch lane. Choosing 此手机 stamps those sealed WALs
+`onDeviceOnly` at creation (`MobileStandardBatch.route(phoneOnly:)` →
+`MobileBatchBuffer.append`), so no cloud drain touches them. The on-device runner
+transcribes them through `phoneMicTranscriber`, which reuses the same live
+recognizer as the live route (`OnDeviceLiveProvider`/`chooseLiveEngine`: SenseVoice
+by default, whisper fallback) — never the sherpa model, so no second SenseVoice
+copy downloads and no charger is required. When the whole queue is phone-mic the
+runner runs on seal without waiting for the schedule; it posts the text to the
+embedded backend (from-segments) and never uploads audio.
+
+While the shared SenseVoice model downloads (`SenseVoiceDownload.inProgress`, set
+around every download entry point), `SyncProvider` holds automatic uploads: the
+backend ASR chain would otherwise fall past the missing model to whisper and mint
+hallucinated conversations (B3 D-B3-1). Waiting WALs drain once it lands; a manual
+Sync still uploads. Switching the transcription mode wakes both the upload
+coordinator and the on-device runner, so a backlog starts within a minute with no
+foreground flip (D-B4-4). A transcript that is only punctuation or whitespace is
+no content: the backend skips it (`hasNoWords`) and the runner throws
+`OnDeviceNoSpeech` (D-B4-2).
+
 The default policy runs while charging. The existing UIDevice / BatteryManager
 channel supplies power. Foreground checks run every 30 seconds, and Transcribe
 Now runs the same pipeline. iOS BGProcessingTask requests external power for
