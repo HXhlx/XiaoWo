@@ -237,6 +237,13 @@ bool isHallucinationShaped(String text) {
 bool isNoiseHallucination(Pcm16Energy energy, String text) =>
     isHallucinationShaped(text) && energy.meanAbs < kNoiseFloorMeanAbs;
 
+/// Whether a transcript carries no words at all: nothing but punctuation and
+/// whitespace. Same rule the on-device live provider applies (a `.`-only result
+/// from a silent window is not content). Independent of level, so a punctuated
+/// nothing over loud audio still never mints a conversation.
+bool hasNoWords(String text) =>
+    text.replaceAll(RegExp(r'[\p{P}\s]+', unicode: true), '').isEmpty;
+
 const _fillerLatin = {
   'yeah',
   'the',
