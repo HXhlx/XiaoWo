@@ -60,11 +60,10 @@ void main() {
     directory = await Directory.systemTemp.createTemp('omi-overflow-test-');
     SharedPreferences.setMockInitialValues({});
     await SharedPreferencesUtil.init();
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('plugins.flutter.io/path_provider'),
-          (_) async => directory.path,
-        );
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/path_provider'),
+      (_) async => directory.path,
+    );
   });
   tearDown(() async {
     AnalyticsManager.resetForTesting();
@@ -76,12 +75,13 @@ void main() {
       int version, {
       bool supported = true,
       bool english = true,
-    }) => selectOnDeviceEngine(
-      ios: true,
-      iosMajor: version,
-      appleLocaleSupported: supported,
-      english: english,
-    );
+    }) =>
+        selectOnDeviceEngine(
+          ios: true,
+          iosMajor: version,
+          appleLocaleSupported: supported,
+          english: english,
+        );
     expect(select(26), OnDeviceEngine.speechAnalyzer);
     expect(select(25), OnDeviceEngine.parakeetV2);
     expect(select(17), OnDeviceEngine.parakeetV2);
@@ -109,8 +109,7 @@ void main() {
       builder.add(Uint8List(320));
     }
     if (truncated) builder.add([5, 0]);
-    return File('${directory.path}/synthetic.bin')
-      ..writeAsBytesSync(builder.takeBytes());
+    return File('${directory.path}/synthetic.bin')..writeAsBytesSync(builder.takeBytes());
   }
 
   test('WAL read is bounded at 30s and rejects truncated custody', () async {
@@ -211,6 +210,59 @@ void main() {
     expect(calls, 3);
     expect(rows, hasLength(1));
     expect(usage, hasLength(1));
+    runner.dispose();
+    controller.dispose();
+  });
+
+  test('a punctuation-only transcript publishes nothing and mints no conversation', () async {
+    await recording();
+    final wal = Wal(
+      timerStart: 1700000000,
+      codec: BleAudioCodec.pcm16,
+      seconds: 61,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      onDeviceOnly: true,
+    );
+    final persisted = <Map<String, dynamic>>[];
+    final sync = LocalWalSyncImpl(
+      _Listener(),
+      persistWals: (wals) async {
+        persisted.add(wals.first.toJson());
+      },
+    );
+    sync.testWals = [wal];
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
+    controller.debugActivate(
+      settings: const OnDeviceSettings(
+        enabled: true,
+        keepEverythingOnDevice: true,
+      ),
+    );
+    final rows = <ServerConversation>[];
+    final runner = OnDeviceRunner(
+      sync: sync,
+      controller: controller,
+      publish: rows.add,
+      transcribeChunk: (bytes, language) async {
+        final duration = (bytes.length - 44) / 32000;
+        // Every word is punctuation: no content, so nothing may be published.
+        return OnDeviceBatchResult(
+          engine: 'synthetic',
+          text: '。',
+          words: [OnDeviceWord('。', 0, duration)],
+        );
+      },
+    );
+    await runner.run(transcribeNow: true);
+    expect(runner.lastError, 'OnDeviceNoSpeech');
+    expect(rows, isEmpty);
+    expect(persisted, isEmpty);
+    expect((await sync.getAllWals()).single.onDeviceConversation, isNull);
     runner.dispose();
     controller.dispose();
   });
@@ -472,8 +524,7 @@ void main() {
   });
 
   test('v5 digest binds attribution and canonical UTF8 fields', () {
-    TranscriptSegment segment(String text, {bool user = false}) =>
-        TranscriptSegment(
+    TranscriptSegment segment(String text, {bool user = false}) => TranscriptSegment(
           id: '1',
           text: text,
           speaker: 'SPEAKER_00',
@@ -564,38 +615,32 @@ void main() {
   });
   group('Android model follows the transcription language', () {
     AsrModelSpec spec(AsrModelId id) => AsrModelSpec(
-      id: id,
-      engine: 'test_${id.name}',
-      displayName: id.name,
-      repo: 'repo-${id.name}',
-      revision: '1111111111111111111111111111111111111111',
-      files: const [AsrModelFile('tokens.txt', 8, '00')],
-      languages: const {},
-      needsLargeRam: false,
-    );
+          id: id,
+          engine: 'test_${id.name}',
+          displayName: id.name,
+          repo: 'repo-${id.name}',
+          revision: '1111111111111111111111111111111111111111',
+          files: const [AsrModelFile('tokens.txt', 8, '00')],
+          languages: const {},
+          needsLargeRam: false,
+        );
 
-    Future<({SherpaOnDeviceModel model, Directory root})>
-    parakeetInstalled() async {
+    Future<({SherpaOnDeviceModel model, Directory root})> parakeetInstalled() async {
       final root = Directory('${directory.path}/models');
-      final dir = Directory('${root.path}/parakeetV3')
-        ..createSync(recursive: true);
+      final dir = Directory('${root.path}/parakeetV3')..createSync(recursive: true);
       File('${dir.path}/tokens.txt').writeAsBytesSync(List.filled(8, 65));
-      File('${dir.path}/$installedMarker')
-          .writeAsStringSync('1111111111111111111111111111111111111111');
+      File('${dir.path}/$installedMarker').writeAsStringSync('1111111111111111111111111111111111111111');
       final model = SherpaOnDeviceModel(
         readDevice: () async => const AsrDevice(arm64: true, ramMiB: 8000),
         readSettings: () => const OnDeviceSettings(),
         root: () async => root,
-        choose: ({required language, required picked, required device}) =>
-            AsrChoice(
-              spec(
-                language == 'ja'
-                    ? AsrModelId.senseVoice
-                    : AsrModelId.parakeetV3,
-              ),
-              AsrChoiceReason.auto,
-              language: language,
-            ),
+        choose: ({required language, required picked, required device}) => AsrChoice(
+          spec(
+            language == 'ja' ? AsrModelId.senseVoice : AsrModelId.parakeetV3,
+          ),
+          AsrChoiceReason.auto,
+          language: language,
+        ),
       );
       return (model: model, root: root);
     }
