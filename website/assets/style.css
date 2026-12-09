@@ -243,9 +243,14 @@ h3 { font-size: 1.15rem; margin: 0 0 0.4rem; }
   position: absolute; top: 1.2rem; left: 1.5rem;
   font-weight: 700; color: var(--accent);
 }
-.ladder { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 1.5rem 0; padding: 0; list-style: none; }
-.ladder li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.9rem; }
-.ladder li:not(:last-child)::after { content: "→"; margin-left: 0.8rem; color: var(--text-3); }
+/* 一串步骤（记下 → 理清 → …）：箭头画在两个胶囊之间的空里，读屏不念箭头；放不下就折到下一行 */
+.ladder { display: flex; flex-wrap: wrap; gap: 0.6rem 1.9rem; align-items: center; margin: 1.5rem 0; padding: 0; list-style: none; }
+.ladder li { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 1rem; font-weight: 600; white-space: nowrap; }
+.ladder li:not(:last-child)::after {
+  content: "→"; content: "→" / "";
+  position: absolute; left: 100%; top: 50%; width: 1.9rem; transform: translateY(-50%);
+  text-align: center; font-weight: 400; color: var(--text-3);
+}
 .ladder li:last-child { border-color: var(--accent); color: var(--accent); }
 
 table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
