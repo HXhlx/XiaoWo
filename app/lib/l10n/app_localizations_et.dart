@@ -16904,4 +16904,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Valige muu suurus kui tiny, et transkribeerida whisperiga.';
+
+  @override
+  String get useHeadsetMicRecording => 'Salvesta Bluetooth-kõrvaklappidega';
 }

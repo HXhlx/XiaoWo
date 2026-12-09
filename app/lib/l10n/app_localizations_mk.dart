@@ -16983,4 +16983,7 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Изберете големина освен tiny за транскрипција со whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Снимање со Bluetooth слушалки';
 }

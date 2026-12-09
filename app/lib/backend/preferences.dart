@@ -1093,6 +1093,11 @@ class SharedPreferencesUtil {
   bool get phoneMicBatchEnabled => getBool('phoneMicBatchEnabled');
   set phoneMicBatchEnabled(bool value) => saveBool('phoneMicBatchEnabled', value);
 
+  // LOCAL ADAPT (local fork): record through the connected Bluetooth headset's
+  // microphone by default (owner decision 2026-12-09; a neckloop is such a headset).
+  bool get useHeadsetMic => getBool('useHeadsetMic', defaultValue: true);
+  set useHeadsetMic(bool value) => saveBool('useHeadsetMic', value);
+
   bool get aiConsentGiven => getBool('aiConsentGiven');
 
   set aiConsentGiven(bool value) => saveBool('aiConsentGiven', value);

@@ -25,6 +25,7 @@ import android.util.Log
 class PhoneMicCaptureEngine(
     private val onChunk: (ByteArray) -> Unit,
     private val onReadError: (Int) -> Unit,
+    private val audioSource: Int = MediaRecorder.AudioSource.MIC,
 ) {
     companion object {
         private const val TAG = "PhoneMic"
@@ -63,7 +64,7 @@ class PhoneMicCaptureEngine(
      * [IllegalStateException] on any bring-up failure; the controller maps a throw
      * to `engine_start_failed`.
      */
-    fun start() {
+    fun start(preferredInputDevice: android.media.AudioDeviceInfo? = null) {
         val minBuf = AudioRecord.getMinBufferSize(
             SAMPLE_RATE,
             AudioFormat.CHANNEL_IN_MONO,
@@ -85,7 +86,7 @@ class PhoneMicCaptureEngine(
         // would pause the user's music/podcast. The iOS analog is AVAudioSession's
         // .mixWithOthers; on Android "mix with others" is simply never requesting focus.
         val record = AudioRecord.Builder()
-            .setAudioSource(MediaRecorder.AudioSource.MIC)
+            .setAudioSource(audioSource)
             .setAudioFormat(
                 AudioFormat.Builder()
                     .setSampleRate(SAMPLE_RATE)
@@ -106,6 +107,17 @@ class PhoneMicCaptureEngine(
 
         this.record = record
         this.audioSessionId = record.audioSessionId
+        // Headset SCO route: pin the input to the headset's SCO mic. A null device
+        // (no headset, or the route dropped before start) leaves the default input.
+        if (preferredInputDevice != null) {
+            try {
+                if (!record.setPreferredDevice(preferredInputDevice)) {
+                    Log.w(TAG, "setPreferredDevice refused; using the default input")
+                }
+            } catch (t: Throwable) {
+                Log.w(TAG, "setPreferredDevice failed: ${t.message}")
+            }
+        }
         // Baseline the liveness timestamp before the first read so the controller
         // heartbeat has a valid reference during bring-up; without it a fresh engine
         // (lastDataUptimeMs == 0) would read as instantly stalled.

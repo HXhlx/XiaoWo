@@ -1,5 +1,11 @@
 package com.friend.ios.phonemic
 
+import android.annotation.SuppressLint
+import android.content.Context
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
+import android.os.Build
+
 /**
  * Narrow execution/environment ports for the phone-mic controller policy
  * (SCA-491 / C5).
@@ -79,7 +85,22 @@ class PhoneMicControllerPorts internal constructor(
     val setRecordingConfigListener: (((List<PhoneMicRecordingConfig>) -> Unit)?) -> Unit,
     val startForegroundService: () -> Boolean,
     val stopForegroundService: () -> Unit,
-    val makeEngine: (onChunk: (ByteArray) -> Unit, onReadError: (Int) -> Unit) -> PhoneMicEngineHandle,
+    /** True when a connected headset (A2DP+HFP) exposes a SCO input device. */
+    val headsetMicAvailable: () -> Boolean,
+    /** Enter the call/SCO route so the headset mic carries the input. Returns routed. */
+    val enterScoRoute: () -> Boolean,
+    /** Leave the SCO route (restore A2DP / MODE_NORMAL). Idempotent. */
+    val exitScoRoute: () -> Unit,
+    /** Whether the SCO communication route is currently up. */
+    val scoRouteReady: () -> Boolean,
+    /** The SCO input device for the current headset route (null when not routed). */
+    val scoInputDevice: () -> android.media.AudioDeviceInfo?,
+    val makeEngine: (
+        audioSource: Int,
+        preferredInputDevice: android.media.AudioDeviceInfo?,
+        onChunk: (ByteArray) -> Unit,
+        onReadError: (Int) -> Unit,
+    ) -> PhoneMicEngineHandle,
     val log: (level: PhoneMicLogLevel, tag: String, message: String, error: Throwable?) -> Unit,
 ) {
     companion object {
@@ -145,10 +166,25 @@ class PhoneMicControllerPorts internal constructor(
                 },
                 startForegroundService = { PhoneMicForegroundService.start(application) },
                 stopForegroundService = { PhoneMicForegroundService.stop(application) },
-                makeEngine = { onChunk, onReadError ->
-                    val engine = PhoneMicCaptureEngine(onChunk = onChunk, onReadError = onReadError)
+                headsetMicAvailable = {
+                    val sco = availableScoInput(audioManager)
+                    if (sco != null) {
+                        android.util.Log.i("PhoneMic.Route", "headset mic available: input=${sco.productName}")
+                        true
+                    } else {
+                        false
+                    }
+                },
+                enterScoRoute = { enterSco(audioManager) },
+                exitScoRoute = { exitSco(audioManager) },
+                scoRouteReady = { scoReady(audioManager) },
+                scoInputDevice = { availableScoInput(audioManager) },
+                makeEngine = { audioSource, preferredInput, onChunk, onReadError ->
+                    val engine =
+                        PhoneMicCaptureEngine(onChunk = onChunk, onReadError = onReadError, audioSource = audioSource)
+                    val pinInput = preferredInput
                     object : PhoneMicEngineHandle {
-                        override fun start() = engine.start()
+                        override fun start() = engine.start(pinInput)
 
                         override fun teardown() = engine.teardown()
 
@@ -186,5 +222,62 @@ class PhoneMicFlutterApiEventSink(private val api: PhoneMicFlutterApi) : PhoneMi
 
     override fun onBatchProgress(capturedSeconds: Double, sessionId: Long) {
         api.onBatchProgress(capturedSeconds, sessionId) {}
+    }
+}
+
+// SCO conversation-route helpers, ported from the owner's cochlearimplant_flutter
+// BluetoothHeadsetLayer (read-only reference) but owning the AudioManager only, not
+// audio focus or the SCO broadcast: capture never requests focus (the phone-mic
+// engine never does), and abandoning focus in [exitSco] is what hands A2DP back.
+@SuppressLint("MissingPermission")
+private fun availableScoInput(am: AudioManager): AudioDeviceInfo? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null // needs setCommunicationDevice
+    return am.availableCommunicationDevices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO }
+}
+
+private fun scoReady(am: AudioManager): Boolean {
+    val sco = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        am.communicationDevice?.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+    } else {
+        false
+    }
+    return sco || (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && am.isBluetoothScoOn)
+}
+
+private fun enterSco(am: AudioManager): Boolean {
+    val sco = availableScoInput(am)
+    if (sco == null) return false
+    return try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            am.mode = AudioManager.MODE_IN_COMMUNICATION
+            am.setCommunicationDevice(sco)
+            am.communicationDevice?.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+        } else {
+            am.startBluetoothSco()
+            am.isBluetoothScoOn = true
+            am.mode = AudioManager.MODE_IN_COMMUNICATION
+            am.isBluetoothScoOn
+        }
+    } catch (t: Throwable) {
+        android.util.Log.w("PhoneMic.Route", "enterSco failed: ${t.message}")
+        try {
+            am.mode = AudioManager.MODE_NORMAL
+        } catch (_: Throwable) {}
+        false
+    }
+}
+
+private fun exitSco(am: AudioManager) {
+    try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            am.clearCommunicationDevice()
+        }
+        if (am.isBluetoothScoOn) {
+            am.stopBluetoothSco()
+            am.isBluetoothScoOn = false
+        }
+        am.mode = AudioManager.MODE_NORMAL
+    } catch (t: Throwable) {
+        android.util.Log.w("PhoneMic.Route", "exitSco failed: ${t.message}")
     }
 }

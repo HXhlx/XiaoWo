@@ -16922,4 +16922,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Välj en annan storlek än tiny för att transkribera med Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Spela in med Bluetooth-headset';
 }

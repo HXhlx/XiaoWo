@@ -193,6 +193,18 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
     }
   }
 
+  // LOCAL ADAPT (local fork): default on — record through the Bluetooth headset's
+  // microphone when one with a SCO input is connected (owner decision 2026-12-09).
+  Future<void> _setUseHeadsetMic(bool value) async {
+    _prefs.useHeadsetMic = value;
+    if (mounted) setState(() {});
+    final pump = PhoneBatchMicPump.instance;
+    if (pump == null) return;
+    // Re-arm the capture so the new route takes effect without leaving the lane.
+    await pump.stop();
+    await pump.start();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -221,6 +233,16 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
                 title: l10n.phoneMicRecording,
                 value: _prefs.phoneMicBatchEnabled,
                 onChanged: _setPhoneMicBatch,
+              ),
+            // LOCAL ADAPT (local fork, Android): record through a Bluetooth headset's
+            // microphone by default when one is connected (2026-12-09 owner decision).
+            if (env.localFork && PlatformService.isAndroid)
+              OmiSettingsRow.toggle(
+                key: const ValueKey('settings_row_useHeadsetMic'),
+                leading: const FaIcon(FontAwesomeIcons.headphones),
+                title: l10n.useHeadsetMicRecording,
+                value: _prefs.useHeadsetMic,
+                onChanged: _setUseHeadsetMic,
               ),
             row(SettingsDestination.language, icon: FontAwesomeIcons.globe, title: l10n.language),
             row(SettingsDestination.customVocabulary, icon: FontAwesomeIcons.book, title: l10n.customVocabulary),

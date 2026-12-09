@@ -16972,4 +16972,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Válassz a tiny-től eltérő méretet a whisperes átíráshoz.';
+
+  @override
+  String get useHeadsetMicRecording => 'Felvétel Bluetooth-fejhallgatóval';
 }

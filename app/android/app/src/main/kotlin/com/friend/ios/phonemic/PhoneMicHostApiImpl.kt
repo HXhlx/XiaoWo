@@ -6,8 +6,12 @@ package com.friend.ios.phonemic
  * callbacks itself (the Kotlin peer of iOS `PhoneMicHostApiImpl`).
  */
 class PhoneMicHostApiImpl(private val controller: PhoneMicController) : PhoneMicHostApi {
-    override fun start(mode: PhoneMicCaptureMode, sessionId: Long, callback: (Result<Unit>) -> Unit) =
-        controller.start(mode, sessionId, callback)
+    override fun start(
+        mode: PhoneMicCaptureMode,
+        sessionId: Long,
+        useHeadsetMic: Boolean,
+        callback: (Result<Unit>) -> Unit,
+    ) = controller.start(mode, sessionId, useHeadsetMic, callback)
 
     override fun stop(callback: (Result<Unit>) -> Unit) =
         controller.stop(callback)

@@ -16961,4 +16961,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Kies een andere grootte dan tiny om met Whisper te transcriberen.';
+
+  @override
+  String get useHeadsetMicRecording => 'Opnemen met Bluetooth-headset';
 }

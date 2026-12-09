@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/gen/phone_mic_pigeon.g.dart';
 import 'package:omi/services/wals/mobile_standard_batch.dart';
@@ -138,7 +139,7 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
     final encoder =
         _encodeFrame == null ? SimpleOpusEncoder(sampleRate: 16000, channels: 1, application: Application.audio) : null;
     try {
-      await _hostApi.start(PhoneMicCaptureMode.stream, _sessionId);
+      await _hostApi.start(PhoneMicCaptureMode.stream, _sessionId, SharedPreferencesUtil().useHeadsetMic);
     } catch (e) {
       encoder?.destroy();
       Logger.error('[PhoneBatchMic] native start failed: $e');

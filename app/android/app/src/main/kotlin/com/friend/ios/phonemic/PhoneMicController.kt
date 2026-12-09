@@ -62,6 +62,11 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
     // ── Control state (MAIN loop only) ──
     private var state: PhoneMicCaptureState = PhoneMicCaptureState.IDLE
     private var mode: PhoneMicCaptureMode = PhoneMicCaptureMode.STREAM
+    // 2026-12-09 owner decision: record through the connected Bluetooth headset's
+    // microphone when it can (a neckloop is one such headset). Off when the reader
+    // turned it off, no headset is connected, or the SCO route cannot come up.
+    /** 2026-12-09: record through the connected Bluetooth headset's mic when it can. */
+    private var useHeadsetMic = false
     // Dart-minted identity for the live session (main only). Every emitted event
     // carries it; a start() onto a live session adopts the new id so future
     // events converge to that caller's Dart session.
@@ -140,9 +145,11 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
     }
 
 
-    fun start(mode: PhoneMicCaptureMode, sessionId: Long, callback: (Result<Unit>) -> Unit) = runOnMain {
-        handleStart(mode, sessionId, callback)
-    }
+    fun start(mode: PhoneMicCaptureMode, sessionId: Long, useHeadsetMic: Boolean, callback: (Result<Unit>) -> Unit) =
+        runOnMain {
+            this.useHeadsetMic = useHeadsetMic
+            handleStart(mode, sessionId, callback)
+        }
 
     fun stop(callback: (Result<Unit>) -> Unit) = runOnMain {
         handleStop(callback)
@@ -293,7 +300,22 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
         // Capture the session id alongside the epoch: a frame belongs to the session
         // that was current when this engine (its epoch) was built.
         val sid = currentSessionId
+        // Headset route (owner decision 2026-12-09): if the reader wants the headset mic
+        // and a headset with a SCO input is connected, enter the SCO route and pin the
+        // engine to that input. Any failure falls back to the phone mic — capture never
+        // fails just because the headset is gone or the route refused.
+        val headsetRoute = if (useHeadsetMic && ports.headsetMicAvailable()) {
+            ports.enterScoRoute() && ports.scoRouteReady()
+        } else {
+            false
+        }
+        val audioSource = HeadsetMicPolicy.audioSourceFor(
+            if (headsetRoute) HeadsetMicPolicy.Route.HeadsetSco else HeadsetMicPolicy.Route.PhoneMic,
+        )
+        val preferredInput = if (headsetRoute) headsetScoInput() else null
         val newEngine = ports.makeEngine(
+            audioSource,
+            preferredInput,
             { chunk -> audioQueue.execute { handleChunkOnAudio(chunk, epoch, sid) } },
             { code -> main.post { handleReadError(code) } },
         )
@@ -634,6 +656,8 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
         emitter.generation.invalidate()
         engine?.teardown()
         engine = null
+        // Leave the SCO route so A2DP resumes after recording stops. Idempotent.
+        if (useHeadsetMic) ports.exitScoRoute()
     }
 
     // MARK: - Pending completion fan-out (main)
@@ -662,6 +686,9 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
     private fun runOnMain(block: () -> Unit) {
         if (main.isCurrent) block() else main.post { block() }
     }
+
+    /** SCO input device for the current headset route (null when not routed). */
+    private fun headsetScoInput(): android.media.AudioDeviceInfo? = ports.scoInputDevice()
 
     private fun info(message: String) = ports.log(PhoneMicLogLevel.INFO, TAG, message, null)
 

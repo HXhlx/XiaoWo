@@ -16906,4 +16906,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'برای رونویسی با whisper اندازه‌ای جز tiny انتخاب کنید.';
+
+  @override
+  String get useHeadsetMicRecording => 'ضبط با هدست بلوتوث';
 }

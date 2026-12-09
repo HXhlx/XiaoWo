@@ -16622,4 +16622,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => '选 tiny 以外的尺寸，会改用 whisper 转写。';
+
+  @override
+  String get useHeadsetMicRecording => '用蓝牙耳麦录音';
 }

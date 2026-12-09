@@ -17051,4 +17051,7 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Pumili ng sukat maliban sa tiny para i-transcribe gamit ang Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Mag-record gamit ang Bluetooth headset';
 }

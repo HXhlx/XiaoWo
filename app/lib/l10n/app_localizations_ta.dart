@@ -17037,4 +17037,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper மூலம் எழுத்தாக்க tiny தவிர வேறு அளவைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get useHeadsetMicRecording => 'புளூடூத் ஹெட்செட் மூலம் பதிவு செய்';
 }

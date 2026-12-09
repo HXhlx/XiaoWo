@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/gen/phone_mic_pigeon.g.dart';
 import 'package:omi/services/phone_mic/phone_batch_mic_pump.dart';
@@ -10,6 +11,7 @@ import 'package:omi/services/sockets/listen_client_state.dart';
 import 'package:omi/services/wals/mobile_batch_buffer.dart';
 import 'package:omi/services/wals/mobile_batch_vad.dart';
 import 'package:omi/services/wals/mobile_standard_batch.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:omi/services/wals/wal.dart';
 
 class FakeVad implements MobileBatchVad {
@@ -22,9 +24,13 @@ class FakeVad implements MobileBatchVad {
 
 class RecordingHostApi extends PhoneMicHostApi {
   final List<PhoneMicCaptureMode> modes = [];
+  final List<bool> headsetFlags = [];
 
   @override
-  Future<void> start(PhoneMicCaptureMode mode, int sessionId) async => modes.add(mode);
+  Future<void> start(PhoneMicCaptureMode mode, int sessionId, bool useHeadsetMic) async {
+    modes.add(mode);
+    headsetFlags.add(useHeadsetMic);
+  }
 
   @override
   Future<void> stop() async {}
@@ -66,6 +72,8 @@ void main() {
   final state = ListenClientState.instance;
 
   setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await SharedPreferencesUtil.init();
     directory = await Directory.systemTemp.createTemp('phone_batch_mic_pump_');
     published = [];
     buffer = MobileBatchBuffer(directory: directory, publish: (wal) async => published.add(wal));
@@ -130,6 +138,7 @@ void main() {
 
     expect(await pump.start(), isTrue);
     expect(host.modes, [PhoneMicCaptureMode.stream], reason: 'plain recording streams PCM to Dart');
+    expect(host.headsetFlags, [isTrue], reason: 'the default records through a connected Bluetooth headset mic');
     expect(pump.isRunning, isTrue);
     // Uneven native chunk sizes: 700 samples then 300 samples = 1000 samples.
     pump.onAudioFrame(Uint8List.fromList(List.filled(1400, 1)), 1);

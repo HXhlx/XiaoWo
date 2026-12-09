@@ -16943,4 +16943,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Pasirinkite kitą nei tiny dydį, kad transkribuotumėte su whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Įrašyti naudojant Bluetooth ausines';
 }

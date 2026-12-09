@@ -16651,4 +16651,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper で文字起こしするには tiny 以外のサイズを選んでください。';
+
+  @override
+  String get useHeadsetMicRecording => 'Bluetoothヘッドセットで録音';
 }

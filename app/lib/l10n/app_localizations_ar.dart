@@ -16810,4 +16810,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'اختر حجمًا غير tiny للنسخ باستخدام whisper بدلاً من ذلك.';
+
+  @override
+  String get useHeadsetMicRecording => 'التسجيل باستخدام سماعة البلوتوث';
 }

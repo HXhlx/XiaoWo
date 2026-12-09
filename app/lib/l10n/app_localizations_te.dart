@@ -16977,4 +16977,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper తో ట్రాన్స్‌క్రైబ్ చేయడానికి tiny కాకుండా పరిమాణాన్ని ఎంచుకోండి.';
+
+  @override
+  String get useHeadsetMicRecording => 'బ్లూటూత్ హెడ్‌సెట్‌తో రికార్డ్ చేయి';
 }
