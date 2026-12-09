@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -30,6 +31,18 @@ class RecordingHostApi extends PhoneMicHostApi {
 
   @override
   Future<bool> isRecording() async => false;
+}
+
+/// Native whose stop() is held open until the test releases it, so a newer
+/// start() can land while the previous stop() is still in flight — the shape of
+/// the settings switch being turned off and straight back on.
+class GatedStopHostApi extends RecordingHostApi {
+  final Completer<void> _stopGate = Completer<void>();
+
+  void releaseStop() => _stopGate.complete();
+
+  @override
+  Future<void> stop() => _stopGate.future;
 }
 
 List<List<int>> readFrames(File file) {
@@ -246,5 +259,88 @@ void main() {
     await rig.lane.close();
     expect(rig.pump.isRunning, isFalse);
     expect(framesOf(rig.published), isEmpty);
+  });
+
+  test('D-B5-1: frames keep flowing when the switch is turned off and back on mid-stop', () async {
+    // The settings path fires pump.stop() without awaiting it, so the native
+    // stop is still draining when a fresh toggle-on calls start(). Serializing
+    // the pump lifecycle on one chain guarantees the newer start is served
+    // last, so the tail of the older stop can never clear the newer session's
+    // encoder/recording id.
+    final host = GatedStopHostApi();
+    final ended = <String?>[];
+    var encodeCalls = 0;
+    final pump = newPump(
+      encodeFrame: (samples) => Uint8List.fromList([++encodeCalls]),
+      onCaptureEnded: ended.add,
+      hostApi: host,
+    );
+
+    expect(await pump.start(), isTrue);
+    final firstSession = pump.recordingSessionId;
+    expect(firstSession, isNotNull);
+    // Off (fire-and-forget), then on while the native stop is still draining.
+    final stopFuture = pump.stop();
+    final second = pump.start();
+    await Future<void>.delayed(Duration.zero);
+    expect(pump.isRunning, isFalse, reason: 'the off is in flight; the on is queued behind it');
+
+    // The native stop drains; the queued on becomes the live session.
+    host.releaseStop();
+    await stopFuture;
+    expect(await second, isTrue);
+    expect(pump.isRunning, isTrue);
+    final liveSession = pump.recordingSessionId;
+    expect(liveSession, isNotNull);
+    expect(liveSession, isNot(firstSession), reason: 'a fresh recording id, not the dead one');
+
+    // The second native start minted session id 2; its frames route and journal.
+    pump.onAudioFrame(Uint8List.fromList(List.filled(640, 1)), 2);
+    await pump.pendingDrain;
+    await pump.stop();
+    expect(ended, contains(liveSession), reason: 'the on recording end is announced');
+    await buffer.pending;
+    expect(published, hasLength(1), reason: 'only the on recording wrote frames');
+    expect(published.single.recordingSessionId, liveSession);
+    expect(readFrames(File('${directory.path}/${published.single.filePath}')), [
+      [1],
+    ]);
+  });
+
+  test('D-B5-1: every on after repeated off/on toggles journals, without a restart', () async {
+    // The real switch can be flipped off and on many times. Each on must come
+    // up as a working session that routes frames to the journal; no cycle may
+    // leave the pump "running" with a dead recording id.
+    final ended = <String?>[];
+    var encodeCalls = 0;
+    final pump = newPump(
+      encodeFrame: (samples) => Uint8List.fromList([++encodeCalls]),
+      onCaptureEnded: ended.add,
+    );
+
+    for (var cycle = 0; cycle < 4; cycle++) {
+      expect(await pump.start(), isTrue, reason: 'cycle $cycle on starts');
+      expect(pump.isRunning, isTrue);
+      final recordingSessionId = pump.recordingSessionId;
+      expect(recordingSessionId, isNotNull, reason: 'cycle $cycle has a recording id');
+      // Native session id increments per start(), starting at 1.
+      pump.onAudioFrame(Uint8List.fromList(List.filled(640, cycle + 1)), cycle + 1);
+      await pump.pendingDrain;
+      await pump.stop();
+      expect(pump.isRunning, isFalse);
+      expect(pump.recordingSessionId, isNull);
+      expect(ended, contains(recordingSessionId), reason: 'cycle $cycle end is announced');
+    }
+
+    await buffer.pending;
+    expect(published, hasLength(4), reason: 'one sealed recording per on cycle');
+    for (var cycle = 0; cycle < 4; cycle++) {
+      expect(
+          readFrames(File('${directory.path}/${published[cycle].filePath}')),
+          [
+            [cycle + 1]
+          ],
+          reason: 'cycle $cycle journaled its frame');
+    }
   });
 }
