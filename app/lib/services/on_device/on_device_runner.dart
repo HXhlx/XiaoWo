@@ -112,6 +112,7 @@ class OnDeviceRunner with WidgetsBindingObserver {
       required this.controller,
       required this.publish,
       this.transcribeChunk,
+      this.phoneMicTranscriber,
       this.send,
       this.cloudBaseUrl,
       this.emitUsage});
@@ -119,6 +120,13 @@ class OnDeviceRunner with WidgetsBindingObserver {
   final OnDeviceTranscriptionController controller;
   final void Function(ServerConversation) publish;
   final Future<OnDeviceBatchResult> Function(Uint8List, String)? transcribeChunk;
+
+  /// 此手机 phone-mic audio: one WAV chunk → words, through the same recognizer the
+  /// live route uses (SenseVoice by default, whisper fallback — the caller wires
+  /// `chooseLiveEngine`). Lets the runner transcribe phone-mic WALs without the
+  /// sherpa model (a second SenseVoice copy would otherwise download) and without a
+  /// charger wait. Null leaves phone-mic groups on the sherpa path (tests).
+  final Future<OnDeviceBatchResult> Function(Uint8List, String)? phoneMicTranscriber;
   final ApiSend? send;
   final String? cloudBaseUrl;
   final void Function(RegisteredEvent event)? emitUsage;
@@ -139,6 +147,9 @@ class OnDeviceRunner with WidgetsBindingObserver {
   static bool _drainedDevice(Wal wal) =>
       wal.capturedOnDeviceOnly == true &&
       (wal.originalStorage == WalStorage.sdcard || wal.originalStorage == WalStorage.flashPage);
+  // Phone-mic WALs the batch lane stamped onDeviceOnly in 此手机 mode (device is
+  // `omimobilebatch<token>`; never sdcard/flashPage, so it stays miss, no upload).
+  static bool _phoneMicWal(Wal wal) => wal.device.startsWith('omimobilebatch');
   DateTime Function() now = DateTime.now;
   static const channel = MethodChannel('com.omi/on_device');
 
@@ -234,13 +245,18 @@ class OnDeviceRunner with WidgetsBindingObserver {
       // a transcript, so it needs no opt-in.
       final work = <Wal>[];
       for (final wal in pending) {
-        if (!controller.settings.enabled && !_drainedDevice(wal) && !wal.keptForAllowance) continue;
+        // Phone-mic 此手机 recordings carry their consent from capture time (stamped
+        // onDeviceOnly by the batch lane), like drained pendant audio. They keep
+        // transcribing after a mode switch, independent of the reader's settings.
+        if (!controller.settings.enabled && !_drainedDevice(wal) && !_phoneMicWal(wal) && !wal.keptForAllowance) {
+          continue;
+        }
         final path = await Wal.getFilePath(wal.filePath);
         // A missing file is skipped, never a reason to stall its neighbours.
         if (path != null && await File(path).exists()) work.add(wal);
       }
       if (work.isEmpty) return;
-      final drainedWork = work.any(_drainedDevice);
+      final drainedWork = work.any(_drainedDevice) || work.any(_phoneMicWal);
       // A prepared continuation snapshot only came from a build with the retired continuation
       // upload. Its transcript is discarded and the WAL is rejected; the audio stays on the phone.
       if (pending.any((w) => w.onDevicePreparedUpload != null)) {
@@ -250,15 +266,22 @@ class OnDeviceRunner with WidgetsBindingObserver {
         throw PreparedContinuationDisabled();
       }
       // Android's model follows the transcription language, which can change while the app runs:
-      // re-check which model that needs and whether it is on disk (cheap; no network).
+      // re-check which model that needs and whether it is on disk (cheap; no network). Phone-mic
+      // 此手机 groups transcribe through the live recognizer ([phoneMicTranscriber]) and never
+      // need the sherpa model, so their pending audio is not held by a missing sherpa download.
       final model = controller.model;
       if (model is SherpaOnDeviceModel) await model.refresh();
       final hasModel = controller.model.status.isInstalled;
-      if (!hasModel && work.any((w) => w.keptForAllowance)) _setUpModelForKeptAudio();
-      if (!hasModel) return;
+      final needsModel = work.any((w) => !_phoneMicWal(w));
+      if (!hasModel && work.any((w) => !_phoneMicWal(w) && w.keptForAllowance)) _setUpModelForKeptAudio();
+      if (needsModel && !hasModel) return;
+      // 此手机 phone-mic recordings start within a minute of sealing, with no charging
+      // requirement (owner decision 2026-12-09): when the whole queue is phone-mic, run now
+      // regardless of schedule/battery. Mixed queues keep the ordinary policy.
+      final onlyPhoneMic = work.isNotEmpty && work.every(_phoneMicWal);
       final decision = await controller.evaluate(
           pendingAudio: Duration(seconds: pendingSeconds),
-          transcribeNow: transcribeNow,
+          transcribeNow: transcribeNow || onlyPhoneMic,
           foreground: drainedWork && WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed);
       if (!decision.shouldRun) return;
       controller.markRunFailure(false);
@@ -327,6 +350,11 @@ class OnDeviceRunner with WidgetsBindingObserver {
   /// (see [groupOnDeviceWork]).
   Future<void> _process(List<Wal> group, int generation) async {
     final wal = group.first;
+    final phoneMic = _phoneMicWal(wal);
+    // A 此手机 phone-mic group transcribes on the phone with no charging requirement and no
+    // sherpa model download (owner decision 2026-12-09): it uses the live-recognizer wire
+    // (`phoneMicTranscriber`), never the sherpa/summary path, and always posts locally.
+    final phoneMicRunner = phoneMic ? phoneMicTranscriber : null;
     final paths = <String>[];
     for (final member in group) {
       final path = await Wal.getFilePath(member.filePath);
@@ -336,16 +364,18 @@ class OnDeviceRunner with WidgetsBindingObserver {
     final single = group.length == 1;
     final totalSeconds = group.fold<int>(0, (sum, member) => sum + member.seconds);
     if (_cancelled || generation != sync.sessionGeneration) return;
-    final source = wal.device.contains('phone')
+    final source = phoneMic
         ? ConversationSource.phone
-        : wal.device.contains('limitless')
-            ? ConversationSource.limitless
-            : ConversationSource.omi;
+        : wal.device.contains('phone')
+            ? ConversationSource.phone
+            : wal.device.contains('limitless')
+                ? ConversationSource.limitless
+                : ConversationSource.omi;
     final language = SharedPreferencesUtil().userPrimaryLanguage;
     final apple = AppleBatchEngine();
     // Android: one sherpa-onnx recognizer (the model chosen for this language) for the whole group.
     SherpaBatchEngine? sherpa;
-    if (!Platform.isIOS && transcribeChunk == null) {
+    if (!Platform.isIOS && transcribeChunk == null && phoneMicRunner == null) {
       final model = controller.model;
       if (model is! SherpaOnDeviceModel) throw StateError('Speech model unavailable');
       sherpa = await model.openEngine(language: language);
@@ -368,11 +398,13 @@ class OnDeviceRunner with WidgetsBindingObserver {
           if (_cancelled || generation != sync.sessionGeneration) return;
           final wav = transcoder.transcodeFrames(frames);
           final duration = frames.length / wal.codec.getFramesPerSecond();
-          final result = transcribeChunk != null
-              ? await transcribeChunk!(wav, language)
-              : sherpa != null
-                  ? await sherpa.transcribe(wav, language: language)
-                  : await apple.transcribe(wav, language: language.isEmpty ? 'en' : language);
+          final result = phoneMicRunner != null
+              ? await phoneMicRunner(wav, language)
+              : transcribeChunk != null
+                  ? await transcribeChunk!(wav, language)
+                  : sherpa != null
+                      ? await sherpa.transcribe(wav, language: language)
+                      : await apple.transcribe(wav, language: language.isEmpty ? 'en' : language);
           engine = result.engine;
           final words = result.words.isNotEmpty ? result.words : [OnDeviceWord(result.text, 0, duration)];
           // Phrase groups bound endpoint segment count. Every native word's times are retained
@@ -410,7 +442,8 @@ class OnDeviceRunner with WidgetsBindingObserver {
     final title = String.fromCharCodes(text.split(' ').take(8).join(' ').runes.take(100));
     var structure = Structured(title, '');
     // "Keep everything" explicitly means transcripts only, even on AFM devices.
-    if (!controller.settings.keepEverythingOnDevice && Platform.isIOS && await apple.canSummarize()) {
+    // 此手机 phone-mic audio keeps its transcript on the phone: no cloud summary.
+    if (!phoneMic && !controller.settings.keepEverythingOnDevice && Platform.isIOS && await apple.canSummarize()) {
       try {
         final generated = await apple.summarize(text);
         generated['title'] = structure.title;
@@ -437,7 +470,7 @@ class OnDeviceRunner with WidgetsBindingObserver {
     if (group.any((member) => !member.onDeviceOnly)) return;
     var id = single ? 'ondevice-${wal.id}' : 'ondevice-${wal.id}-n${group.length}';
     ServerConversation? server;
-    if (!controller.settings.keepEverythingOnDevice) {
+    if (!controller.settings.keepEverythingOnDevice || phoneMic) {
       final baseUrl = cloudBaseUrl ?? Env.apiBaseUrl;
       if (baseUrl == null || baseUrl.isEmpty) throw StateError('Cloud endpoint unavailable');
       id = await uploadOnDeviceSegments(
