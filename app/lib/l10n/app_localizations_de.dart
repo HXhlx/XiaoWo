@@ -17037,4 +17037,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Aufnahme mit Telefonmikrofon';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper-Ersatzmodell';
+
+  @override
+  String get whisperBackupModelHint =>
+      'Wähle eine andere Größe als tiny, um stattdessen mit Whisper zu transkribieren.';
 }

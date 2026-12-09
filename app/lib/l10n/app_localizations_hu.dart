@@ -16965,4 +16965,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Rögzítés a telefon mikrofonjával';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper tartalékmodell';
+
+  @override
+  String get whisperBackupModelHint => 'Válassz a tiny-től eltérő méretet a whisperes átíráshoz.';
 }

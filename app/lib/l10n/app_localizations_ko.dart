@@ -16652,4 +16652,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get phoneMicRecording => '휴대폰 마이크로 녹음';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper 백업 모델';
+
+  @override
+  String get whisperBackupModelHint => 'whisper로 전사하려면 tiny 이외의 크기를 선택하세요.';
 }

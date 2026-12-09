@@ -20763,5 +20763,7 @@
     "phoneMicRecording": "Phone Mic Recording",
     "@phoneMicRecording": {
         "description": "LOCAL ADAPT (local fork): Settings toggle title - the phone microphone records into the local batch pipeline"
-    }
+    },
+    "whisperBackupModelLabel": "Whisper backup model",
+    "whisperBackupModelHint": "Pick a size other than tiny to transcribe with whisper instead."
 }

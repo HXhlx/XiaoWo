@@ -16907,4 +16907,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Ghi âm bằng micrô điện thoại';
+
+  @override
+  String get whisperBackupModelLabel => 'Mô hình Whisper dự phòng';
+
+  @override
+  String get whisperBackupModelHint => 'Chọn kích thước khác tiny để chuyển giọng bằng Whisper.';
 }

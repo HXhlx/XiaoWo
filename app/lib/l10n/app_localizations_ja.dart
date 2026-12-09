@@ -16645,4 +16645,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'スマートフォンのマイクで録音';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper 予備モデル';
+
+  @override
+  String get whisperBackupModelHint => 'whisper で文字起こしするには tiny 以外のサイズを選んでください。';
 }

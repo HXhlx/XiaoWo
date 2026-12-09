@@ -16909,4 +16909,10 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'फोन माइकने रेकॉर्डिंग';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper बॅकअप मॉडेल';
+
+  @override
+  String get whisperBackupModelHint => 'whisper ने ट्रान्सक्राइब करण्यासाठी tiny सोडून आकार निवडा.';
 }

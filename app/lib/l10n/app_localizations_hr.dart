@@ -16946,4 +16946,10 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Snimanje mikrofonom telefona';
+
+  @override
+  String get whisperBackupModelLabel => 'Rezervni Whisper model';
+
+  @override
+  String get whisperBackupModelHint => 'Odaberite veličinu osim tiny za transkripciju putem whisper.';
 }

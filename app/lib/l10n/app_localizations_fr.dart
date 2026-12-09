@@ -17048,4 +17048,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Enregistrement avec le micro du téléphone';
+
+  @override
+  String get whisperBackupModelLabel => 'Modèle Whisper de secours';
+
+  @override
+  String get whisperBackupModelHint => 'Choisissez une taille autre que tiny pour transcrire avec Whisper.';
 }

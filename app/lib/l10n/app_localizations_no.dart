@@ -16907,4 +16907,10 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Opptak med telefonens mikrofon';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper-reservemodell';
+
+  @override
+  String get whisperBackupModelHint => 'Velg en annen størrelse enn tiny for å transkribere med Whisper.';
 }

@@ -16944,4 +16944,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Запис з мікрофона телефону';
+
+  @override
+  String get whisperBackupModelLabel => 'Резервна модель Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'Виберіть розмір, відмінний від tiny, щоб транскрибувати через whisper.';
 }

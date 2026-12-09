@@ -16936,4 +16936,10 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Įrašymas telefono mikrofonu';
+
+  @override
+  String get whisperBackupModelLabel => 'Atsarginis Whisper modelis';
+
+  @override
+  String get whisperBackupModelHint => 'Pasirinkite kitą nei tiny dydį, kad transkribuotumėte su whisper.';
 }

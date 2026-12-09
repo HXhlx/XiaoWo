@@ -16919,4 +16919,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'فون مائیک سے ریکارڈنگ';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper بیک اپ ماڈل';
+
+  @override
+  String get whisperBackupModelHint => 'whisper سے ٹرانسکرائب کرنے کے لیے tiny کے علاوہ کوئی سائز منتخب کریں۔';
 }

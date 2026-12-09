@@ -16954,4 +16954,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Opname met telefoonmicrofoon';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper-reservemodel';
+
+  @override
+  String get whisperBackupModelHint => 'Kies een andere grootte dan tiny om met Whisper te transcriberen.';
 }

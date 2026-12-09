@@ -16957,4 +16957,10 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'ಫೋನ್ ಮೈಕ್‌ನೊಂದಿಗೆ ರೆಕಾರ್ಡಿಂಗ್';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper ಬ್ಯಾಕಪ್ ಮಾಡೆಲ್';
+
+  @override
+  String get whisperBackupModelHint => 'whisper ನಿಂದ ಟ್ರಾನ್ಸ್‌ಕ್ರೈಬ್ ಮಾಡಲು tiny ಹೊರತುಪಡಿಸಿ ಗಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
 }
