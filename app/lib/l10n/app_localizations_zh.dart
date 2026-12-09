@@ -13736,7 +13736,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDeviceSetupKeepRecording => '下载期间可继续录音，不会耽误任何事情。';
 
   @override
-  String get onDeviceSetupAudioStays => '音频会保留在你的手机上，直到转录完成。';
+  String get onDeviceSetupAudioStays => '录音在你的手机上转成文字：先用手机系统的语音识别（可能联网），再用手机上的本地模型。';
 
   @override
   String get onDeviceWifiOnly => '仅通过 Wi-Fi 下载';

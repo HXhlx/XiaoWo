@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "Naka-install · {size}",
     "onDeviceModelUnsupported": "Hindi pa available sa phone na ito",
     "onDeviceSetupKeepRecording": "Patuloy na mag-record habang nagda-download. Walang naghihintay dito.",
-    "onDeviceSetupAudioStays": "Mananatili ang audio sa phone mo hanggang ma-transcribe ito.",
+    "onDeviceSetupAudioStays": "Naitranscribe ang audio sa iyong telepono: una ang voice input ng system (maaaring gumamit ng internet), pagkatapos ang model sa device.",
     "onDeviceWifiOnly": "Mag-download lang sa Wi-Fi",
     "onDeviceDownloadModel": "I-download ang Speech Model",
     "onDeviceScheduleTitle": "Kailan Ita-transcribe",

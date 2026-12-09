@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "מותקן · {size}",
     "onDeviceModelUnsupported": "עדיין לא זמין בטלפון הזה",
     "onDeviceSetupKeepRecording": "אפשר להמשיך להקליט בזמן ההורדה. שום דבר לא מחכה לזה.",
-    "onDeviceSetupAudioStays": "האודיו נשאר בטלפון שלך עד שהוא מתומלל.",
+    "onDeviceSetupAudioStays": "האודיו מתעתק בטלפון שלך: תחילה קלט הקול של המערכת (שעשוי להשתמש באינטרנט), ואחר כך מודל במכשיר.",
     "onDeviceWifiOnly": "הורדה ב-Wi-Fi בלבד",
     "onDeviceDownloadModel": "הורדת מודל הדיבור",
     "onDeviceScheduleTitle": "מתי לתמלל",

@@ -13761,7 +13761,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onDeviceSetupKeepRecording => '다운로드 중에도 계속 녹음하세요. 기다릴 필요가 없어요.';
 
   @override
-  String get onDeviceSetupAudioStays => '오디오는 변환될 때까지 휴대폰에 보관돼요.';
+  String get onDeviceSetupAudioStays => '오디오는 휴대폰에서 텍스트로 변환됩니다. 먼저 시스템 음성 입력(인터넷을 사용할 수 있음)을, 다음으로 기기 내 모델을 사용합니다.';
 
   @override
   String get onDeviceWifiOnly => 'Wi-Fi에서만 다운로드';

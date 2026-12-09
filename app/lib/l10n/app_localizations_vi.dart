@@ -13953,7 +13953,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Cứ tiếp tục ghi âm trong lúc tải. Không có gì phải chờ.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Âm thanh được giữ trên điện thoại cho đến khi phiên âm xong.';
+  String get onDeviceSetupAudioStays =>
+      'Âm thanh được chuyển thành văn bản ngay trên điện thoại: trước tiên là nhập giọng nói của hệ thống (có thể dùng internet), sau đó là mô hình trên thiết bị.';
 
   @override
   String get onDeviceWifiOnly => 'Chỉ tải qua Wi-Fi';

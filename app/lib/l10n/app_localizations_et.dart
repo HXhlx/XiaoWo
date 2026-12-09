@@ -13946,7 +13946,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Salvestage allalaadimise ajal edasi. Miski ei oota selle järel.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Heli jääb teie telefoni, kuni see on transkribeeritud.';
+  String get onDeviceSetupAudioStays =>
+      'Heli transkribeeritakse sinu telefonis: esmalt süsteemi häälsisestus (võib vajada internetti), seejärel seadmes olev mudel.';
 
   @override
   String get onDeviceWifiOnly => 'Laadi alla ainult Wi-Fi kaudu';

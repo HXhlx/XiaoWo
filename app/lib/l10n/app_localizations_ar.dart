@@ -13874,7 +13874,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'واصل التسجيل أثناء التنزيل. لا شيء ينتظر اكتماله.';
 
   @override
-  String get onDeviceSetupAudioStays => 'يبقى الصوت على هاتفك حتى يتم نسخه.';
+  String get onDeviceSetupAudioStays =>
+      'يُنسخ صوتك إلى نص على هاتفك: أولاً إدخال الصوت في النظام (قد يتصل بالإنترنت)، ثم نموذج على الجهاز.';
 
   @override
   String get onDeviceWifiOnly => 'التنزيل عبر Wi-Fi فقط';

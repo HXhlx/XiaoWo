@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Installert · {size}",
     "onDeviceModelUnsupported": "Ikke tilgjengelig på denne telefonen ennå",
     "onDeviceSetupKeepRecording": "Fortsett å ta opp mens den lastes ned. Ingenting venter på dette.",
-    "onDeviceSetupAudioStays": "Lyden blir værende på telefonen til den er transkribert.",
+    "onDeviceSetupAudioStays": "Lyden transkriberes på telefonen din: først systemets taleinndata (kan gå på nett), deretter en modell på enheten.",
     "onDeviceWifiOnly": "Last ned bare via Wi-Fi",
     "onDeviceDownloadModel": "Last ned talemodell",
     "onDeviceScheduleTitle": "Når skal det transkriberes",

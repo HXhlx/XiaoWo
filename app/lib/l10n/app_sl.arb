@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "Nameščeno · {size}",
     "onDeviceModelUnsupported": "Na tem telefonu še ni na voljo",
     "onDeviceSetupKeepRecording": "Med prenosom lahko še naprej snemate. Nič ne čaka na to.",
-    "onDeviceSetupAudioStays": "Zvok ostane na vašem telefonu, dokler ni prepisan.",
+    "onDeviceSetupAudioStays": "Zvok se prepisuje na vašem telefonu: najprej sistemski glasovni vnos (lahko uporablja internet), nato model v napravi.",
     "onDeviceWifiOnly": "Prenašaj samo prek Wi-Fi",
     "onDeviceDownloadModel": "Prenesi govorni model",
     "onDeviceScheduleTitle": "Kdaj prepisovati",

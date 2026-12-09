@@ -14065,7 +14065,8 @@ class AppLocalizationsTl extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Patuloy na mag-record habang nagda-download. Walang naghihintay dito.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Mananatili ang audio sa phone mo hanggang ma-transcribe ito.';
+  String get onDeviceSetupAudioStays =>
+      'Naitranscribe ang audio sa iyong telepono: una ang voice input ng system (maaaring gumamit ng internet), pagkatapos ang model sa device.';
 
   @override
   String get onDeviceWifiOnly => 'Mag-download lang sa Wi-Fi';

@@ -14014,7 +14014,8 @@ class AppLocalizationsMk extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Продолжете да снимате додека се презема. Ништо не чека на ова.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Аудиото останува на телефонот додека не се транскрибира.';
+  String get onDeviceSetupAudioStays =>
+      'Аудиото се препишува на вашиот телефон: прво системскиот гласовен внес (може да користи интернет), потоа модел на уредот.';
 
   @override
   String get onDeviceWifiOnly => 'Преземај само преку Wi-Fi';

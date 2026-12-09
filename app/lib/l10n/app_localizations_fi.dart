@@ -13958,7 +13958,8 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Voit jatkaa tallentamista latauksen aikana. Mikään ei odota tätä.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Ääni pysyy puhelimessasi, kunnes se on litteroitu.';
+  String get onDeviceSetupAudioStays =>
+      'Ääni litteroidaan puhelimessasi: ensin järjestelmän puhesyöte (voi käyttää verkkoa), sitten laitteessa oleva malli.';
 
   @override
   String get onDeviceWifiOnly => 'Lataa vain Wi-Fi-yhteydellä';

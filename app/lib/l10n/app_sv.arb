@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Installerad · {size}",
     "onDeviceModelUnsupported": "Inte tillgänglig på den här telefonen än",
     "onDeviceSetupKeepRecording": "Fortsätt spela in medan den laddas ner. Inget väntar på detta.",
-    "onDeviceSetupAudioStays": "Ljudet stannar på telefonen tills det har transkriberats.",
+    "onDeviceSetupAudioStays": "Ljudet transkriberas på din telefon: först systemets röstinmatning (som kan använda internet), sedan en modell på enheten.",
     "onDeviceWifiOnly": "Ladda bara ner via Wi-Fi",
     "onDeviceDownloadModel": "Ladda ner talmodell",
     "onDeviceScheduleTitle": "När transkribering sker",

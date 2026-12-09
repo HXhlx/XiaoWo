@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "ఇన్‌స్టాల్ అయింది · {size}",
     "onDeviceModelUnsupported": "ఈ ఫోన్‌లో ఇంకా అందుబాటులో లేదు",
     "onDeviceSetupKeepRecording": "డౌన్‌లోడ్ అవుతున్నప్పుడు రికార్డ్ చేస్తూనే ఉండండి. దీని కోసం ఏదీ ఆగదు.",
-    "onDeviceSetupAudioStays": "ట్రాన్‌స్క్రైబ్ అయ్యే వరకు ఆడియో మీ ఫోన్‌లోనే ఉంటుంది.",
+    "onDeviceSetupAudioStays": "మీ ఫోన్‌లోనే ఆడియో టెక్స్ట్‌గా మారుతుంది: ముందుగా సిస్టమ్ వాయిస్ ఇన్‌పుట్ (ఇంటర్నెట్ ఉపయోగించవచ్చు), తర్వాత పరికరంలోని మోడల్.",
     "onDeviceWifiOnly": "Wi-Fiలో మాత్రమే డౌన్‌లోడ్ చేయండి",
     "onDeviceDownloadModel": "స్పీచ్ మోడల్‌ను డౌన్‌లోడ్ చేయండి",
     "onDeviceScheduleTitle": "ఎప్పుడు ట్రాన్‌స్క్రైబ్ చేయాలి",

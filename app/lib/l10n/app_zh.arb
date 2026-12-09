@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "已安装 · {size}",
     "onDeviceModelUnsupported": "本机暂不支持",
     "onDeviceSetupKeepRecording": "下载期间可继续录音，不会耽误任何事情。",
-    "onDeviceSetupAudioStays": "音频会保留在你的手机上，直到转录完成。",
+    "onDeviceSetupAudioStays": "录音在你的手机上转成文字：先用手机系统的语音识别（可能联网），再用手机上的本地模型。",
     "onDeviceWifiOnly": "仅通过 Wi-Fi 下载",
     "onDeviceDownloadModel": "下载语音模型",
     "onDeviceScheduleTitle": "转录时间",

@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Instal·lat · {size}",
     "onDeviceModelUnsupported": "Encara no disponible en aquest telèfon",
     "onDeviceSetupKeepRecording": "Continueu enregistrant mentre es baixa. Res no n'ha d'esperar.",
-    "onDeviceSetupAudioStays": "L'àudio es queda al vostre telèfon fins que es transcriu.",
+    "onDeviceSetupAudioStays": "L'àudio es transcriu al teu telèfon: primer l'entrada de veu del sistema (pot fer servir internet) i després un model al dispositiu.",
     "onDeviceWifiOnly": "Baixa només amb Wi-Fi",
     "onDeviceDownloadModel": "Baixa el model de veu",
     "onDeviceScheduleTitle": "Quan transcriure",

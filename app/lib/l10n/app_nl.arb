@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Geïnstalleerd · {size}",
     "onDeviceModelUnsupported": "Nog niet beschikbaar op deze telefoon",
     "onDeviceSetupKeepRecording": "Blijf gewoon opnemen tijdens het downloaden. Niets wacht hierop.",
-    "onDeviceSetupAudioStays": "Audio blijft op je telefoon tot het is getranscribeerd.",
+    "onDeviceSetupAudioStays": "Audio wordt op je telefoon getranscribeerd: eerst de spraakinvoer van het systeem (kan online gaan), dan een model op het apparaat.",
     "onDeviceWifiOnly": "Alleen downloaden via Wi-Fi",
     "onDeviceDownloadModel": "Spraakmodel downloaden",
     "onDeviceScheduleTitle": "Wanneer transcriberen",

@@ -13986,7 +13986,8 @@ class AppLocalizationsBe extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Працягвайце запіс, пакуль ідзе спампоўванне. Нішто гэтага не чакае.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Аўдыя застаецца на вашым тэлефоне, пакуль не будзе транскрыбавана.';
+  String get onDeviceSetupAudioStays =>
+      'Аўдыя пераўтвараецца ў тэкст на вашым тэлефоне: спачатку сістэмнае галасавое ўвядзенне (можа патрабаваць інтэрнэту), затым мадэль на прыладзе.';
 
   @override
   String get onDeviceWifiOnly => 'Спампоўваць толькі праз Wi-Fi';

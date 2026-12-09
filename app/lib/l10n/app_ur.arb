@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "انسٹال شدہ · {size}",
     "onDeviceModelUnsupported": "اس فون پر ابھی دستیاب نہیں",
     "onDeviceSetupKeepRecording": "ڈاؤن لوڈ کے دوران ریکارڈنگ جاری رکھیں۔ کچھ بھی اس کا انتظار نہیں کرتا۔",
-    "onDeviceSetupAudioStays": "ٹرانسکرائب ہونے تک آڈیو آپ کے فون پر ہی رہتی ہے۔",
+    "onDeviceSetupAudioStays": "آپ کے فون پر آڈیو متن میں تبدیل ہوتی ہے: پہلے سسٹم کا صوتی ان پٹ (جو انٹرنیٹ استعمال کر سکتا ہے)، پھر آلے پر موجود ماڈل۔",
     "onDeviceWifiOnly": "صرف Wi-Fi پر ڈاؤن لوڈ کریں",
     "onDeviceDownloadModel": "اسپیچ ماڈل ڈاؤن لوڈ کریں",
     "onDeviceScheduleTitle": "کب ٹرانسکرائب کریں",

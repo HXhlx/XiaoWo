@@ -13979,7 +13979,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Continue gravando enquanto baixa. Nada depende disso.';
 
   @override
-  String get onDeviceSetupAudioStays => 'O áudio fica no seu telefone até ser transcrito.';
+  String get onDeviceSetupAudioStays =>
+      'O áudio é transcrito no seu telefone: primeiro a entrada de voz do sistema (que pode usar a internet) e depois um modelo no dispositivo.';
 
   @override
   String get onDeviceWifiOnly => 'Baixar só via Wi-Fi';

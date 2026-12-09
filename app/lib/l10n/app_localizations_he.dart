@@ -13853,7 +13853,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'אפשר להמשיך להקליט בזמן ההורדה. שום דבר לא מחכה לזה.';
 
   @override
-  String get onDeviceSetupAudioStays => 'האודיו נשאר בטלפון שלך עד שהוא מתומלל.';
+  String get onDeviceSetupAudioStays =>
+      'האודיו מתעתק בטלפון שלך: תחילה קלט הקול של המערכת (שעשוי להשתמש באינטרנט), ואחר כך מודל במכשיר.';
 
   @override
   String get onDeviceWifiOnly => 'הורדה ב-Wi-Fi בלבד';

@@ -14064,7 +14064,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Continuez à enregistrer pendant le téléchargement. Rien n\'en dépend.';
 
   @override
-  String get onDeviceSetupAudioStays => 'L\'audio reste sur votre téléphone jusqu\'à sa transcription.';
+  String get onDeviceSetupAudioStays =>
+      'L\'audio est transcrit sur votre téléphone : d\'abord la saisie vocale du système (qui peut passer par internet), puis un modèle sur l\'appareil.';
 
   @override
   String get onDeviceWifiOnly => 'Télécharger uniquement en Wi-Fi';

@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Εγκαταστάθηκε · {size}",
     "onDeviceModelUnsupported": "Δεν είναι ακόμη διαθέσιμο σε αυτό το τηλέφωνο",
     "onDeviceSetupKeepRecording": "Συνεχίστε την ηχογράφηση όσο γίνεται η λήψη. Τίποτα δεν περιμένει γι' αυτό.",
-    "onDeviceSetupAudioStays": "Ο ήχος μένει στο τηλέφωνό σας μέχρι να μεταγραφεί.",
+    "onDeviceSetupAudioStays": "Ο ήχος μεταγράφεται στο τηλέφωνό σας: πρώτα η φωνητική εισαγωγή του συστήματος (μπορεί να χρησιμοποιεί διαδίκτυο), μετά ένα μοντέλο στη συσκευή.",
     "onDeviceWifiOnly": "Λήψη μόνο μέσω Wi-Fi",
     "onDeviceDownloadModel": "Λήψη μοντέλου ομιλίας",
     "onDeviceScheduleTitle": "Πότε γίνεται η μεταγραφή",

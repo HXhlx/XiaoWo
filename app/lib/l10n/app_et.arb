@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Installitud · {size}",
     "onDeviceModelUnsupported": "Selles telefonis veel pole saadaval",
     "onDeviceSetupKeepRecording": "Salvestage allalaadimise ajal edasi. Miski ei oota selle järel.",
-    "onDeviceSetupAudioStays": "Heli jääb teie telefoni, kuni see on transkribeeritud.",
+    "onDeviceSetupAudioStays": "Heli transkribeeritakse sinu telefonis: esmalt süsteemi häälsisestus (võib vajada internetti), seejärel seadmes olev mudel.",
     "onDeviceWifiOnly": "Laadi alla ainult Wi-Fi kaudu",
     "onDeviceDownloadModel": "Laadi kõnemudel alla",
     "onDeviceScheduleTitle": "Millal transkribeerida",

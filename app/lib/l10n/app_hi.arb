@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "इंस्टॉल है · {size}",
     "onDeviceModelUnsupported": "इस फ़ोन पर अभी उपलब्ध नहीं",
     "onDeviceSetupKeepRecording": "डाउनलोड के दौरान रिकॉर्डिंग जारी रखें। किसी चीज़ को इसका इंतज़ार नहीं करना पड़ता।",
-    "onDeviceSetupAudioStays": "ट्रांसक्राइब होने तक ऑडियो आपके फ़ोन पर ही रहता है।",
+    "onDeviceSetupAudioStays": "ऑडियो आपके फ़ोन पर ट्रांसक्राइब होता है: पहले सिस्टम का वॉइस इनपुट (जो इंटरनेट का उपयोग कर सकता है), फिर डिवाइस पर मौजूद मॉडल।",
     "onDeviceWifiOnly": "सिर्फ़ Wi-Fi पर डाउनलोड करें",
     "onDeviceDownloadModel": "स्पीच मॉडल डाउनलोड करें",
     "onDeviceScheduleTitle": "कब ट्रांसक्राइब करें",

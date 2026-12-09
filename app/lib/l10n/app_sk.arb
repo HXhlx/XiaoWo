@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Nainštalované · {size}",
     "onDeviceModelUnsupported": "V tomto telefóne zatiaľ nie je k dispozícii",
     "onDeviceSetupKeepRecording": "Pokračujte v nahrávaní, kým sa sťahuje. Nič na to nečaká.",
-    "onDeviceSetupAudioStays": "Zvuk zostáva v telefóne, kým sa neprepíše.",
+    "onDeviceSetupAudioStays": "Zvuk sa prepisuje na vašom telefóne: najprv systémový hlasový vstup (môže vyžadovať internet), potom model v zariadení.",
     "onDeviceWifiOnly": "Sťahovať iba cez Wi-Fi",
     "onDeviceDownloadModel": "Stiahnuť rečový model",
     "onDeviceScheduleTitle": "Kedy prepisovať",

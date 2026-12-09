@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "مثبَّت · {size}",
     "onDeviceModelUnsupported": "غير متاح على هذا الهاتف بعد",
     "onDeviceSetupKeepRecording": "واصل التسجيل أثناء التنزيل. لا شيء ينتظر اكتماله.",
-    "onDeviceSetupAudioStays": "يبقى الصوت على هاتفك حتى يتم نسخه.",
+    "onDeviceSetupAudioStays": "يُنسخ صوتك إلى نص على هاتفك: أولاً إدخال الصوت في النظام (قد يتصل بالإنترنت)، ثم نموذج على الجهاز.",
     "onDeviceWifiOnly": "التنزيل عبر Wi-Fi فقط",
     "onDeviceDownloadModel": "تنزيل نموذج الكلام",
     "onDeviceScheduleTitle": "وقت النسخ",

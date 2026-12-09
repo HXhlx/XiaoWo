@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "Инсталиран · {size}",
     "onDeviceModelUnsupported": "Сè уште не е достапен на овој телефон",
     "onDeviceSetupKeepRecording": "Продолжете да снимате додека се презема. Ништо не чека на ова.",
-    "onDeviceSetupAudioStays": "Аудиото останува на телефонот додека не се транскрибира.",
+    "onDeviceSetupAudioStays": "Аудиото се препишува на вашиот телефон: прво системскиот гласовен внес (може да користи интернет), потоа модел на уредот.",
     "onDeviceWifiOnly": "Преземај само преку Wi-Fi",
     "onDeviceDownloadModel": "Преземи говорен модел",
     "onDeviceScheduleTitle": "Кога да се транскрибира",

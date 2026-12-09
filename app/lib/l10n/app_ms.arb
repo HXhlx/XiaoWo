@@ -4282,7 +4282,7 @@
     "onDeviceModelInstalled": "Dipasang · {size}",
     "onDeviceModelUnsupported": "Belum tersedia pada telefon ini",
     "onDeviceSetupKeepRecording": "Teruskan merakam semasa ia dimuat turun. Tiada apa yang perlu menunggu.",
-    "onDeviceSetupAudioStays": "Audio kekal pada telefon anda sehingga ditranskripsikan.",
+    "onDeviceSetupAudioStays": "Audio ditranskripsi pada telefon anda: input suara sistem dahulu (mungkin menggunakan internet), kemudian model pada peranti.",
     "onDeviceWifiOnly": "Muat turun melalui Wi-Fi sahaja",
     "onDeviceDownloadModel": "Muat turun model pertuturan",
     "onDeviceScheduleTitle": "Masa transkripsi",

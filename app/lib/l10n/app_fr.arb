@@ -4317,7 +4317,7 @@
     "onDeviceModelInstalled": "Installé · {size}",
     "onDeviceModelUnsupported": "Pas encore disponible sur ce téléphone",
     "onDeviceSetupKeepRecording": "Continuez à enregistrer pendant le téléchargement. Rien n'en dépend.",
-    "onDeviceSetupAudioStays": "L'audio reste sur votre téléphone jusqu'à sa transcription.",
+    "onDeviceSetupAudioStays": "L'audio est transcrit sur votre téléphone : d'abord la saisie vocale du système (qui peut passer par internet), puis un modèle sur l'appareil.",
     "onDeviceWifiOnly": "Télécharger uniquement en Wi-Fi",
     "onDeviceDownloadModel": "Télécharger le modèle vocal",
     "onDeviceScheduleTitle": "Quand transcrire",

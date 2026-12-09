@@ -14010,7 +14010,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'డౌన్‌లోడ్ అవుతున్నప్పుడు రికార్డ్ చేస్తూనే ఉండండి. దీని కోసం ఏదీ ఆగదు.';
 
   @override
-  String get onDeviceSetupAudioStays => 'ట్రాన్‌స్క్రైబ్ అయ్యే వరకు ఆడియో మీ ఫోన్‌లోనే ఉంటుంది.';
+  String get onDeviceSetupAudioStays =>
+      'మీ ఫోన్‌లోనే ఆడియో టెక్స్ట్‌గా మారుతుంది: ముందుగా సిస్టమ్ వాయిస్ ఇన్‌పుట్ (ఇంటర్నెట్ ఉపయోగించవచ్చు), తర్వాత పరికరంలోని మోడల్.';
 
   @override
   String get onDeviceWifiOnly => 'Wi-Fiలో మాత్రమే డౌన్‌లోడ్ చేయండి';

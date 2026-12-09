@@ -11654,7 +11654,7 @@
     "onDeviceModelInstalled": "Instalirano · {size}",
     "onDeviceModelUnsupported": "Još nije dostupno na ovom telefonu",
     "onDeviceSetupKeepRecording": "Nastavite snimati dok se preuzima. Ništa ne čeka na ovo.",
-    "onDeviceSetupAudioStays": "Zvuk ostaje na vašem telefonu dok se ne transkribira.",
+    "onDeviceSetupAudioStays": "Zvuk se prepisuje na vašem telefonu: najprije sustavni glasovni unos (koji se može povezati s internetom), zatim model na uređaju.",
     "onDeviceWifiOnly": "Preuzimaj samo putem Wi-Fi mreže",
     "onDeviceDownloadModel": "Preuzmi govorni model",
     "onDeviceScheduleTitle": "Kada transkribirati",

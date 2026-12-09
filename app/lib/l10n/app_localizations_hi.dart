@@ -13933,7 +13933,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'डाउनलोड के दौरान रिकॉर्डिंग जारी रखें। किसी चीज़ को इसका इंतज़ार नहीं करना पड़ता।';
 
   @override
-  String get onDeviceSetupAudioStays => 'ट्रांसक्राइब होने तक ऑडियो आपके फ़ोन पर ही रहता है।';
+  String get onDeviceSetupAudioStays =>
+      'ऑडियो आपके फ़ोन पर ट्रांसक्राइब होता है: पहले सिस्टम का वॉइस इनपुट (जो इंटरनेट का उपयोग कर सकता है), फिर डिवाइस पर मौजूद मॉडल।';
 
   @override
   String get onDeviceWifiOnly => 'सिर्फ़ Wi-Fi पर डाउनलोड करें';
