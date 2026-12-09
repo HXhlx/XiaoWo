@@ -62,6 +62,11 @@ class OnDeviceNoSpeech implements Exception {
   const OnDeviceNoSpeech();
 }
 
+/// Whether a recognized chunk holds actual words: not just punctuation or
+/// whitespace. Same rule the live provider applies — a `.`-only result from a
+/// silent window is not content, so it never becomes a segment or a conversation.
+bool hasVisibleWords(String text) => text.replaceAll(RegExp(r'[\p{P}\s]+', unicode: true), '').isNotEmpty;
+
 /// Drained pendant audio arrives as 60 s chunks. Contiguous chunks from one device (gaps up to
 /// [maxGapSeconds], spans up to [maxSpanSeconds]) are one conversation and one from-segments
 /// upload. Everything else stays one WAL per conversation. Groups run newest first.
@@ -373,7 +378,7 @@ class OnDeviceRunner with WidgetsBindingObserver {
           // Phrase groups bound endpoint segment count. Every native word's times are retained
           // within the chunk and group ends always come from recognized audio, not invented speakers.
           for (var i = 0; i < words.length; i += 30) {
-            final group = words.skip(i).take(30).where((w) => w.text.trim().isNotEmpty).toList();
+            final group = words.skip(i).take(30).where((w) => hasVisibleWords(w.text)).toList();
             if (group.isEmpty) continue;
             segments.add(TranscriptSegment(
                 id: '${segments.length}',
