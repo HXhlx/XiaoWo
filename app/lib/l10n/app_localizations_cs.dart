@@ -4708,7 +4708,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Nedávné konverzace se okamžitě přehrávají z telefonu. 小蜗 uchovává posledních 7 dní, až 2 GB, a vždy uchová zvuk, který ještě nebyl nahrán. Pokud chcete uchovávat vše, vyberte „Vždy“.';
+      'Nedávné konverzace se okamžitě přehrávají z telefonu. V nastavení zvolte, kolik dní uchovávat (1, 3, 7, 14 nebo 30; výchozích 7), s limitem 2 GB. Zvuk, který ještě nebyl nahrán, se nikdy neodstraňuje.';
 
   @override
   String get cloudStorageEnabled => 'Cloudové úložiště povoleno';

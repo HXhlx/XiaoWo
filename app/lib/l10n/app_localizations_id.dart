@@ -4721,7 +4721,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Percakapan terbaru langsung diputar dari ponsel Anda. 小蜗 menyimpan rekaman 7 hari terakhir, hingga 2 GB, dan selalu menyimpan audio yang belum diunggah. Pilih Selalu untuk menyimpan semuanya.';
+      'Percakapan terbaru langsung diputar dari ponsel Anda. Pilih di Pengaturan berapa hari untuk disimpan (1, 3, 7, 14, atau 30; default 7), dalam batas 2 GB. Audio yang belum diunggah tidak pernah dihapus.';
 
   @override
   String get cloudStorageEnabled => 'Penyimpanan cloud diaktifkan';

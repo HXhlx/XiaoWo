@@ -4728,7 +4728,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Perbualan terkini boleh dimainkan serta-merta daripada telefon anda. 小蜗 menyimpan rakaman 7 hari terakhir, sehingga 2 GB, dan sentiasa menyimpan audio yang belum dimuat naik. Pilih “Sentiasa” untuk menyimpan semuanya.';
+      'Perbualan terkini boleh dimainkan serta-merta daripada telefon anda. Pilih dalam Tetapan berapa hari untuk disimpan (1, 3, 7, 14 atau 30; lalai 7), dalam had 2 GB. Audio yang belum dimuat naik tidak pernah dipadam.';
 
   @override
   String get cloudStorageEnabled => 'Storan awan diaktifkan';

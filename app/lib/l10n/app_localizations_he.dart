@@ -4682,7 +4682,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'אפשר להפעיל שיחות אחרונות מיד מהטלפון. 小蜗 שומר את ההקלטות מ-7 הימים האחרונים, עד 2 GB, ותמיד שומר שמע שעדיין לא הועלה. בחרו תמיד כדי לשמור הכול.';
+      'אפשר להפעיל שיחות אחרונות מיד מהטלפון. בחרו בהגדרות כמה ימים לשמור (1, 3, 7, 14 או 30; 7 כברירת מחדל), במגבלה של 2 GB. שמע שעדיין לא הועלה לעולם לא נמחק.';
 
   @override
   String get cloudStorageEnabled => 'אחסון ענן מופעל';

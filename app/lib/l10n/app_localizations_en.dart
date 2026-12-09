@@ -4716,7 +4716,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Recent conversations play instantly from your phone. 小蜗 keeps the last 7 days, up to 2 GB, and always keeps audio that hasn\'t uploaded yet. Choose Always to keep everything.';
+      'Recent conversations play instantly from your phone. Choose how many days to keep in Settings (1, 3, 7, 14 or 30; 7 by default), up to a 2 GB cap. Audio you haven\'t uploaded yet is never deleted.';
 
   @override
   String get cloudStorageEnabled => 'Cloud storage enabled';

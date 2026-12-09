@@ -4752,7 +4752,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Neuere Unterhaltungen werden sofort von deinem Smartphone abgespielt. 小蜗 behält die letzten 7 Tage mit bis zu 2 GB und speichert Audio, das noch nicht hochgeladen wurde, immer. Wähle „Immer“, um alles zu behalten.';
+      'Neuere Unterhaltungen werden sofort von deinem Smartphone abgespielt. Wähle in den Einstellungen, wie viele Tage behalten werden (1, 3, 7, 14 oder 30; standardmäßig 7), bis zu 2 GB. Audio, das noch nicht hochgeladen wurde, wird nie gelöscht.';
 
   @override
   String get cloudStorageEnabled => 'Cloud-Speicher aktiviert';

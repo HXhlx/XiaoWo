@@ -4716,7 +4716,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Viimeisimmät keskustelut toistuvat heti puhelimestasi. 小蜗 säilyttää viimeisten 7 päivän tallenteet, enintään 2 Gt, ja keskeneräiset lataukset aina. Valitse Aina, jos haluat säilyttää kaiken.';
+      'Viimeisimmät keskustelut toistuvat heti puhelimestasi. Valitse asetuksista, kuinka monta päivää säilytetään (1, 3, 7, 14 tai 30; oletuksena 7), enintään 2 Gt. Ääntä, jota ei ole vielä ladattu, ei koskaan poisteta.';
 
   @override
   String get cloudStorageEnabled => 'Pilvitallennustila käytössä';

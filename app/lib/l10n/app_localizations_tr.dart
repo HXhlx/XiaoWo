@@ -4725,7 +4725,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Son konuşmalar telefonunuzdan anında oynatılır. 小蜗 son 7 günü, en fazla 2 GB\'ı tutar ve henüz yüklenmemiş sesleri her zaman saklar. Her şeyi saklamak için Her Zaman\'ı seçin.';
+      'Son konuşmalar telefonunuzdan anında oynatılır. Ayarlar\'da kaç gün saklanacağını seçin (1, 3, 7, 14 veya 30; varsayılan 7), 2 GB sınırı içinde. Henüz yüklenmemiş ses hiçbir zaman silinmez.';
 
   @override
   String get cloudStorageEnabled => 'Bulut depolama etkinleştirildi';

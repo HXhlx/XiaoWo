@@ -1439,7 +1439,7 @@
     "enable": "启用",
     "storeAudioOnPhone": "在手机上保留音频",
     "on": "开启",
-    "storeAudioDescription": "近期对话可直接从手机即时播放。小蜗 会保留最近 7 天的音频，最多 2 GB，并始终保留尚未上传的音频。选择“始终”即可保留所有音频。",
+    "storeAudioDescription": "近期对话可直接从手机即时播放。保留天数在设置里选（1、3、7、14、30 天，默认 7 天），音频最多 2 GB；尚未上传的音频不会被删除。",
     "cloudStorageEnabled": "云存储已启用",
     "cloudStorageDisabled": "云存储已禁用",
     "enableCloudStorage": "启用云存储",

@@ -4743,7 +4743,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Le conversazioni recenti vengono riprodotte subito dal telefono. 小蜗 conserva le registrazioni degli ultimi 7 giorni, fino a 2 GB, e mantiene sempre l\'audio non ancora caricato. Scegli Sempre per conservare tutto.';
+      'Le conversazioni recenti vengono riprodotte subito dal telefono. Scegli nelle impostazioni quanti giorni conservare (1, 3, 7, 14 o 30; 7 per impostazione predefinita), entro un limite di 2 GB. L\'audio non ancora caricato non viene mai eliminato.';
 
   @override
   String get cloudStorageEnabled => 'Archiviazione cloud abilitata';

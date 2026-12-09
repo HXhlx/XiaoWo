@@ -4711,7 +4711,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Hiljutised vestlused esitatakse kohe telefonist. 小蜗 säilitab viimase 7 päeva heli kuni 2 GB ulatuses ja hoiab alati alles heli, mida pole veel üles laaditud. Kõige säilitamiseks vali „Alati“.';
+      'Hiljutised vestlused esitatakse kohe telefonist. Valige seadetes, mitu päeva säilitada (1, 3, 7, 14 või 30; vaikimisi 7), kuni 2 GB piires. Heli, mida pole veel üles laaditud, ei kustutata kunagi.';
 
   @override
   String get cloudStorageEnabled => 'Pilvesalvestus lubatud';

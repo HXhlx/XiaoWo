@@ -4704,7 +4704,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Seneste samtaler afspilles med det samme fra din telefon. 小蜗 gemmer de seneste 7 dage, op til 2 GB, og gemmer altid lyd, der endnu ikke er uploadet. Vælg Altid for at gemme alt.';
+      'Seneste samtaler afspilles med det samme fra din telefon. Vælg i indstillingerne, hvor mange dage der skal gemmes (1, 3, 7, 14 eller 30; 7 som standard), inden for en grænse på 2 GB. Lyd, der endnu ikke er uploadet, slettes aldrig.';
 
   @override
   String get cloudStorageEnabled => 'Cloud-lagring aktiveret';

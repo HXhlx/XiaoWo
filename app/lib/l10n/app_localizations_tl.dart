@@ -4754,7 +4754,7 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Agad na mapapatugtog sa phone mo ang mga kamakailang pag-uusap. Itinatago ng 小蜗 ang huling 7 araw, hanggang 2 GB, at palaging itinatago ang audio na hindi pa naa-upload. Piliin ang Palagi para itago ang lahat.';
+      'Agad na mapapatugtog sa phone mo ang mga kamakailang pag-uusap. Piliin sa Mga Setting kung ilang araw ang itatago (1, 3, 7, 14 o 30; 7 bilang default), sa loob ng 2 GB na limit. Ang audio na hindi pa naa-upload ay hindi kailanman binubura.';
 
   @override
   String get cloudStorageEnabled => 'Cloud storage enabled';

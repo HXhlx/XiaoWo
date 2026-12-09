@@ -4739,7 +4739,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'A legutóbbi beszélgetéseket azonnal lejátszhatod a telefonodról. Az 小蜗 az elmúlt 7 nap felvételeit tartja meg, legfeljebb 2 GB-ig, a még fel nem töltött hangot pedig mindig megőrzi. Válaszd a Mindig lehetőséget, ha mindent meg szeretnél tartani.';
+      'A legutóbbi beszélgetéseket azonnal lejátszhatod a telefonodról. A beállításokban válaszd ki, hány napot őrizzen meg (1, 3, 7, 14 vagy 30; alapértelmezés szerint 7), legfeljebb 2 GB-ig. A még fel nem töltött hangot soha nem törli.';
 
   @override
   String get cloudStorageEnabled => 'Felhőtárhely engedélyezve';

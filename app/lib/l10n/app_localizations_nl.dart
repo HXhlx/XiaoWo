@@ -4727,7 +4727,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Recente gesprekken worden meteen vanaf je telefoon afgespeeld. 小蜗 bewaart de opnamen van de afgelopen 7 dagen, tot 2 GB, en bewaart audio die nog niet is geüpload altijd. Kies ‘Altijd’ om alles te bewaren.';
+      'Recente gesprekken worden meteen vanaf je telefoon afgespeeld. Kies in Instellingen hoeveel dagen bewaard blijven (1, 3, 7, 14 of 30; standaard 7), binnen een limiet van 2 GB. Audio die nog niet is geüpload, wordt nooit verwijderd.';
 
   @override
   String get cloudStorageEnabled => 'Cloudopslag ingeschakeld';
