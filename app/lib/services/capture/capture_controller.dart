@@ -1552,6 +1552,12 @@ class CaptureController extends ChangeNotifier
 
   Future<void> _transcriptionSettingsChangedBody() async {
     Logger.debug("Transcription settings changed, refreshing socket connection...");
+    // A transcription-mode switch must start draining the backlog within a minute, with no
+    // foreground/background flip (owner decision 2026-12-09): wake the upload coordinator for the
+    // ordinary WALs and the on-device runner for the phone-only ones. Each side ignores the other's
+    // WALs, so this is safe both ways. Before the socket path so a paused pendant session cannot skip it.
+    unawaited(RecordingTransferCoordinator.instance.wake(WakeTrigger.foregrounded));
+    OnDeviceTranscriptionController.instance.transcribeNow();
     _refreshLimitlessCustomLiveWatch();
     await _reconcileNativeBackgroundStreamingPolicy();
 
