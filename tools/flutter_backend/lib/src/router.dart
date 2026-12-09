@@ -128,6 +128,12 @@ class Api {
     _providers = router;
     _tts = tts ?? router.ttsSurface();
     _stt = stt ?? router.sttSurface();
+    // The live routes (`/v4/listen` ~6 s flushes, `/v2/voice-message/
+    // transcribe-stream` ~4 s batches) restart a recognizer per short clip;
+    // the phone's one-shot system recognizer is too slow to start for that
+    // cadence, so they skip `local-asr-system` and start at the local models.
+    // An injected [stt] (tests) serves every route unchanged.
+    _liveStt = stt ?? router.sttSurfaceNoSystem();
     _llm = llm ?? router.llmSurface();
     _pipeline = ConversationPipeline(
       conversations: _conversations,
@@ -151,6 +157,9 @@ class Api {
   final UserStore _users;
   late final TtsSurface _tts;
   late final SttSurface _stt;
+
+  /// STT for the short-clip live flush routes, which skip `local-asr-system`.
+  late final SttSurface _liveStt;
   late final LlmSurface _llm;
   late final ProviderRouter _providers;
   late final ConversationPipeline _pipeline;
@@ -263,7 +272,7 @@ class Api {
         final clean = denoise(bytes);
         keepForDiarization(clean);
         try {
-          final result = await _stt.transcribePcm(clean, sampleRate: sampleRate, language: language);
+          final result = await _liveStt.transcribePcm(clean, sampleRate: sampleRate, language: language);
           final segs = <Map<String, dynamic>>[];
           for (final s in result.segments) {
             segs.add({
@@ -505,7 +514,7 @@ class Api {
           if (pcm.length >= sampleRate * 2 * 4) {
             final bytes = pcm.takeBytes();
             try {
-              final result = await _stt.transcribePcm(bytes, sampleRate: sampleRate, language: q['language']);
+              final result = await _liveStt.transcribePcm(bytes, sampleRate: sampleRate, language: q['language']);
               channel.sink.add(
                 jsonEncode([
                   for (final s in result.segments)

@@ -67,13 +67,13 @@ void main() {
   });
 
   group('settings round-trip', () {
-    test('defaults: SenseVoice ASR primary, whisper fallback, domestic free-tier LLM', () {
+    test('defaults: system recognizer ASR primary, SenseVoice then whisper, domestic free-tier LLM', () {
       final s = ProviderSettings.defaults();
-      // Owner decision 2026-12-08: a fresh phone transcribes with SenseVoice
-      // first; whisper stays as the on-device fallback when its model is the
-      // only one downloaded.
-      expect(s.routing.asr.primary, 'local-sensevoice');
-      expect(s.routing.asr.chain.take(2), ['local-sensevoice', 'local-whisper']);
+      // 2026-12-09: the phone's own recognizer leads (no download, falls through
+      // on a host without one); the local models follow (SenseVoice default
+      // 2026-12-08, whisper fallback), then the cloud cards.
+      expect(s.routing.asr.primary, 'local-asr-system');
+      expect(s.routing.asr.chain.take(3), ['local-asr-system', 'local-sensevoice', 'local-whisper']);
       expect(s.routing.asr.chain, contains('local-stt'));
       expect(s.routing.tts.primary, 'local-tts');
       // On-device LLM is opt-in; cloud cards are the default chat path.
@@ -125,9 +125,18 @@ void main() {
       expect(back.routing.llm.primary, isEmpty);
     });
 
-    test('an untouched legacy ASR chain migrates to the SenseVoice default', () {
-      // A stored routing equal to the old default (local-stt + the two cloud
-      // fallbacks) means the reader never changed ASR: move it to SenseVoice.
+    test('an untouched legacy ASR chain migrates to the system-recognizer default', () {
+      // A stored routing equal to an old default (either the 2026-12-08
+      // SenseVoice-first chain or the earlier local-stt chain) means the reader
+      // never changed ASR: move it to the current default.
+      const legacySenseVoice =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-sensevoice","fallbacks":["local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      expect(ProviderSettings.decode(legacySenseVoice).routing.asr.primary, 'local-asr-system');
+      // The pre-2026-12-08 default (local-stt + the two cloud fallbacks).
       const legacy =
           '{"version":1,"accounts":[],"routing":{'
           '"asr":{"primary":"local-stt","fallbacks":["siliconflow","unisound"]},'
@@ -135,7 +144,7 @@ void main() {
           '"realtime":{"primary":"","fallbacks":[]},'
           '"llm":{"primary":"","fallbacks":[]}}}';
       final migrated = ProviderSettings.decode(legacy);
-      expect(migrated.routing.asr.primary, 'local-sensevoice');
+      expect(migrated.routing.asr.primary, 'local-asr-system');
     });
 
     test('an explicit ASR choice is preserved on upgrade', () {
@@ -213,13 +222,11 @@ void main() {
       expect(acct.effectiveModel(ProviderCapability.asr), newest);
     });
 
-    test('fresh install ranks SenseVoice ahead of whisper in the ASR chain', () {
-      // Owner decision 2026-12-08: the embedded phone build transcribes with
-      // SenseVoice by default; whisper stays reachable as a fallback so a phone
-      // that downloaded only whisper keeps working. resolve() filters by
-      // activation (models missing on a fresh install), so assert the order of
-      // the configured chain itself.
+    test('fresh install ranks the system recognizer first, then SenseVoice, then whisper', () {
+      // 2026-12-09: the phone's own recognizer leads, the local models follow.
+      // resolve() filters by activation, so assert the configured chain order.
       final chain = router.settings.routing.asr.chain;
+      expect(chain.first, 'local-asr-system');
       expect(chain, containsAllInOrder(['local-sensevoice', 'local-whisper']));
       expect(chain.indexOf('local-sensevoice'), lessThan(chain.indexOf('local-stt')));
       expect(chain.indexOf('local-sensevoice'), lessThan(chain.indexOf('siliconflow')));
@@ -227,13 +234,13 @@ void main() {
 
     test('SenseVoice model missing but whisper downloaded: the chain uses whisper', () {
       // The fallback that keeps an already-working phone transcribing: with no
-      // SenseVoice model row, local-sensevoice is inactive and the chain lands
-      // on the whisper card whose model is on disk.
+      // SenseVoice model row, local-sensevoice is inactive. The system card is
+      // key-free so it still resolves first; the first *local model* is whisper.
       router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 77691713);
       final ids = router.resolve(ProviderCapability.asr).map((c) => c.id).toList();
       expect(ids, isNot(contains('local-sensevoice')));
       expect(ids, contains('local-whisper'));
-      expect(ids.first, 'local-whisper');
+      expect(ids.firstWhere((id) => id != 'local-asr-system'), 'local-whisper');
     });
   });
 
@@ -359,6 +366,29 @@ void main() {
       } on EmbedException catch (e) {
         expect(e.toString(), contains('no usable embed channel'));
       }
+    });
+
+    test('sttSurfaceNoSystem skips the system card; sttSurface keeps it first', () async {
+      // Whole-clip routes (voice message, batch, on-device runner) use
+      // sttSurface → system recognizer first. The live window uses
+      // sttSurfaceNoSystem → the system card is skipped, the local model serves.
+      final systemCalls = <List<Object?>>[];
+      final whisperCalls = <List<Object?>>[];
+      final router = ProviderRouter(db, localStt: {
+        'local-asr-system': _FakeStt(systemCalls),
+        'local-whisper': _FakeStt(whisperCalls),
+      });
+      router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 1);
+
+      final whole = await router.sttSurface().transcribePcm(Uint8List.fromList([1, 2]), sampleRate: 16000);
+      expect(whole.text, 'fake transcription');
+      expect(systemCalls, hasLength(1), reason: 'whole clip tries the system recognizer first');
+      expect(whisperCalls, isEmpty);
+
+      final live = await router.sttSurfaceNoSystem().transcribePcm(Uint8List.fromList([3, 4]), sampleRate: 16000);
+      expect(live.text, 'fake transcription');
+      expect(systemCalls, hasLength(1), reason: 'live window never calls the system recognizer');
+      expect(whisperCalls, hasLength(1));
     });
 
     test('local-stt card routes to the injected in-process surface, not HTTP', () async {
@@ -571,8 +601,9 @@ void main() {
       expect(router.localStt, isEmpty);
       expect(router.localLlm, isEmpty);
       expect(router.localTts, isEmpty);
-      // Resolution itself is unchanged: the local cards still come first.
-      expect(router.resolve(ProviderCapability.asr).first.id, 'local-stt');
+      // Resolution itself is unchanged: the key-free local cards still come
+      // first (the system recognizer, then the whisper surface for local-stt).
+      expect(router.resolve(ProviderCapability.asr).first.id, 'local-asr-system');
       expect(router.resolve(ProviderCapability.tts).first.id, 'local-tts');
     });
   });

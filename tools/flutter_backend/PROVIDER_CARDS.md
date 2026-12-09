@@ -118,9 +118,19 @@ One route per service, each a primary card plus ordered fallbacks
 (`provider_settings.dart` → `RouteChain`). The unified-channel section on the
 settings page edits them and only lists activated cards for that service.
 
-A fresh install routes speech to text → `local-stt`, text to speech → `local-tts`,
-and language model → the first activated cloud card in the fallback chain. The on-device `local-llm`
-card stays available but opt-in for offline or private use.
+A fresh install routes speech to text → `local-asr-system` (the phone's own
+speech recognizer; nothing to download, falls through on a host without one),
+then the local models `local-sensevoice` → `local-whisper` → `local-stt`, then
+the cloud cards `siliconflow` and `unisound`. Text to speech → `local-tts`, and
+language model → the first activated cloud card in the fallback chain. The
+on-device `local-llm` card stays available but opt-in for offline or private
+use.
+
+The `/v4/listen` live window and `/v2/voice-message/transcribe-stream` flush a
+short clip per recognizer start, which the one-shot system recognizer cannot
+serve (it would restart every few seconds); those routes skip `local-asr-system`
+and start at the local models. Whole-clip routes (`/v2/voice-message/transcribe`,
+`/v2/sync-local-files`, the on-device runner) keep the system-first chain.
 
 Resolution (`provider_router.dart` → `ProviderRouter.resolve`) walks the chain,
 skips a card that no longer supports the service or lost its key, and hands the
