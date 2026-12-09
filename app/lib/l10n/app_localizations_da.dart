@@ -16904,4 +16904,8 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Vælg en anden størrelse end tiny for at transskribere med whisper.';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

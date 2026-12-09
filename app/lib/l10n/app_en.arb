@@ -20765,5 +20765,9 @@
         "description": "LOCAL ADAPT (local fork): Settings toggle title - the phone microphone records into the local batch pipeline"
     },
     "whisperBackupModelLabel": "Whisper backup model",
-    "whisperBackupModelHint": "Pick a size other than tiny to transcribe with whisper instead."
+    "whisperBackupModelHint": "Pick a size other than tiny to transcribe with whisper instead.",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards.",
+    "@searchSemanticModelMissing": {
+        "description": "Shown when chat search falls back to keywords because the local-embed model is not installed"
+    }
 }

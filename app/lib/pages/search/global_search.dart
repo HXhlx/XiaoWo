@@ -27,6 +27,7 @@ import 'package:omi/pages/conversations/widgets/daily_summaries_list.dart';
 import 'package:omi/pages/memories/page.dart';
 import 'package:omi/pages/settings/daily_summary_detail_page.dart';
 import 'package:omi/pages/settings/widgets/people_list.dart';
+import 'package:omi/local_backend/on_device_models.dart' show isOnDeviceModelDownloaded, downloadOnDeviceModel;
 import 'package:omi/pages/conversations/day_conversations_page.dart';
 import 'package:omi/pages/conversations/conversations_with_tasks_page.dart';
 import 'package:omi/providers/conversation_provider.dart';
@@ -797,6 +798,7 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
       children: [
         if (_searching) const LinearProgressIndicator(minHeight: 1),
         if (r.partial) OmiPartialNotice(onRetry: _run),
+        const _SemanticSearchHint(),
         if (r.recaps.isNotEmpty) ...[
           _SectionLabel(l10n.recaps),
           for (final recap in r.recaps)
@@ -978,6 +980,83 @@ class _SearchTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SemanticSearchHint extends StatefulWidget {
+  const _SemanticSearchHint();
+
+  @override
+  State<_SemanticSearchHint> createState() => _SemanticSearchHintState();
+}
+
+class _SemanticSearchHintState extends State<_SemanticSearchHint> {
+  bool _missing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _check();
+  }
+
+  Future<void> _check() async {
+    final ready = await isOnDeviceModelDownloaded('local-embed').catchError((_) => true);
+    if (mounted && ready != _missing) setState(() => _missing = !ready);
+  }
+
+  bool _downloading = false;
+
+  Future<void> _openDownload() async {
+    if (_downloading) return;
+    setState(() => _downloading = true);
+    try {
+      await downloadOnDeviceModel('local-embed', onProgress: (_) {});
+    } catch (_) {
+      // A failed download leaves the hint in place; the user can retry.
+    }
+    if (mounted) {
+      setState(() => _downloading = false);
+      await _check();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_missing) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(OmiSpacing.md, OmiSpacing.sm, OmiSpacing.md, 0),
+      child: Semantics(
+        container: true,
+        child: Container(
+          key: const Key('search_semantic_hint_card'),
+          padding: const EdgeInsets.all(OmiSpacing.md),
+          decoration: BoxDecoration(
+            color: OmiColors.surface1,
+            borderRadius: OmiRadius.mdAll,
+            border: Border.all(color: OmiColors.border),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.download_for_offline_outlined, size: 18, color: OmiColors.textSecondary),
+              const SizedBox(width: OmiSpacing.sm),
+              Expanded(
+                child: Text(
+                  l10n.searchSemanticModelMissing,
+                  style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
+                ),
+              ),
+              const SizedBox(width: OmiSpacing.sm),
+              OmiButton.secondary(
+                key: const Key('search_semantic_hint_download'),
+                label: l10n.download,
+                onPressed: _openDownload,
               ),
             ],
           ),

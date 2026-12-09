@@ -16913,4 +16913,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Chọn kích thước khác tiny để chuyển giọng bằng Whisper.';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

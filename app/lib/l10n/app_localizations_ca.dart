@@ -16997,4 +16997,8 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Tria una mida diferent de tiny per transcriure amb whisper.';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

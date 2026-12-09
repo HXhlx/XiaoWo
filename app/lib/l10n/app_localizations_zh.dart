@@ -16622,4 +16622,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => '选 tiny 以外的尺寸，会改用 whisper 转写。';
+
+  @override
+  String get searchSemanticModelMissing => '没装语义搜索模型，聊天只能按关键词搜。请在「供应商卡片」下载「嵌入模型」。';
 }
