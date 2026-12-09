@@ -2964,7 +2964,6 @@
     "syncCustomSttWarningMessage": "Folosești propriul furnizor de transcriere. Sincronizarea acestor înregistrări le transcrie pe serverele 小蜗 și se iau în calcul pentru limita de transcriere a planului tău.",
     "chestCameraTitle": "Cameră de piept",
     "chestCameraDescription": "În timpul înregistrării, face discret o poză la fiecare 30 de secunde cu camera din spate pentru descrieri de scenă prin AI",
-    "chestCameraVideoTitle": "Mod video",
     "chestCameraVideoDescription": "În loc de fotografii fixe, înregistrează un clip de 30 de secunde de fiecare dată; primul cadru este trimis ca cadru-cheie cu un marcaj temporal exact pentru alinierea frazelor",
     "transcribeLaterTitle": "Transcrie mai târziu",
     "transcribeLaterDescription": "Înregistrează acum, transcrie când vrei. Până atunci, audio rămâne pe telefonul tău.",

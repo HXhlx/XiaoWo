@@ -2964,7 +2964,6 @@
     "syncCustomSttWarningMessage": "Du använder din egen transkriberingsleverantör. Att synkronisera dessa inspelningar transkriberar dem på 小蜗s servrar i stället, och de räknas mot din plans transkriberingsgräns.",
     "chestCameraTitle": "Bröstkamera",
     "chestCameraDescription": "Tar tyst ett foto var 30:e sekund med bakkameran under inspelning för AI-beskrivningar av scenen",
-    "chestCameraVideoTitle": "Videoläge",
     "chestCameraVideoDescription": "Spelar in en 30-sekunders videoklipp varje varv istället för stillbilder; första bilden skickas som nyckelbild med exakt tidsstämpel för meningsjustering",
     "transcribeLaterTitle": "Transkribera senare",
     "transcribeLaterDescription": "Spela in nu och transkribera när du vill. Tills dess stannar ljudet på telefonen.",

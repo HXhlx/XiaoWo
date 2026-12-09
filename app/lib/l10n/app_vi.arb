@@ -2964,7 +2964,6 @@
     "syncCustomSttWarningMessage": "Bạn đang dùng nhà cung cấp phiên âm riêng. Đồng bộ các bản ghi này sẽ phiên âm chúng trên máy chủ của 小蜗 và được tính vào giới hạn phiên âm của gói của bạn.",
     "chestCameraTitle": "Camera ngực",
     "chestCameraDescription": "Trong khi ghi âm, chụp lặng lẽ một ảnh mỗi 30 giây bằng camera sau để AI mô tả cảnh",
-    "chestCameraVideoTitle": "Chế độ video",
     "chestCameraVideoDescription": "Thay vì ảnh tĩnh, ghi một đoạn video 30 giây mỗi lần; khung hình đầu tiên được gửi làm khung hình chính với dấu thời gian chính xác để căn chỉnh câu",
     "transcribeLaterTitle": "Phiên âm sau",
     "transcribeLaterDescription": "Ghi âm ngay, phiên âm khi bạn muốn. Đến lúc đó, âm thanh vẫn ở trên điện thoại của bạn.",

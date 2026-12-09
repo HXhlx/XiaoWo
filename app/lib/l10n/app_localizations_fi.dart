@@ -9251,9 +9251,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Ottaa tallennuksen aikana hiljaisesti kuvan 30 sekunnin välein takakameralla tekoälyn kohtausten kuvausten avuksi';
 
   @override
-  String get chestCameraVideoTitle => 'Videotila';
-
-  @override
   String get chestCameraVideoDescription =>
       'Kiinteiden kuvien sijaan tallentaa 30 sekunnin videoleikkeen joka kerran; ensimmäinen kehys lähetetään avainkehyksenä tarkalla aikaleimalla lauseiden tasaamiseksi';
 

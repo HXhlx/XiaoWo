@@ -9329,9 +9329,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nimmt während der Aufnahme alle 30 Sekunden automatisch ein Foto mit der Rückkamera für KI-Szenenbeschreibungen';
 
   @override
-  String get chestCameraVideoTitle => 'Videomodus';
-
-  @override
   String get chestCameraVideoDescription =>
       'Nimmt statt Standbildern alle 30 Sekunden einen Videoclip auf; das erste Frame geht als Keyframe mit exaktem Zeitstempel für die Satzausrichtung';
 
