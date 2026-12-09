@@ -377,6 +377,32 @@ void main() {
     expect((loudPoll['result'] as Map)['new_memories'], hasLength(1));
   });
 
+  test('punctuation-only transcript is skipped even over speech-level audio', () async {
+    // Speech-level (0x55 = 21845 > the filler floor), but SenseVoice returned
+    // only a period for a silent window: no words means no conversation.
+    stt.text = '。';
+    stt.segments = [SttSegment(text: '。', start: 0.0, end: 1.0)];
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'punct-only.bin',
+          bytes: walFrames([
+            [0x55],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    final poll =
+        (await sendJson('GET', '/v2/sync-local-files/${((res['body'] as Map)['job_id'])}', null))['body'] as Map;
+    expect(poll['skipped_silence'], 1);
+    expect((poll['result'] as Map)['new_memories'], isEmpty);
+    expect(stt.seenPcm, hasLength(1), reason: 'STT ran (not silence); the words gate drops the result');
+    expect((await sendJson('GET', '/v1/conversations', null))['body'], isEmpty);
+  });
+
   test('a re-sent file is recognised by name and skipped, never duplicated', () async {
     final file = walFrames([
       [0x33],

@@ -1641,7 +1641,7 @@ class Api {
         }
         final result = await _stt.transcribePcm(audio.pcm16, sampleRate: 16000, channels: 1, language: q['language']);
         final text = result.text.trim();
-        if (text.isEmpty || isNoiseHallucination(audio.energy, text)) {
+        if (text.isEmpty || hasNoWords(text) || isNoiseHallucination(audio.energy, text)) {
           skippedSilence++;
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
