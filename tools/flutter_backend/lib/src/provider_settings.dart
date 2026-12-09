@@ -189,13 +189,18 @@ class ProviderRouting {
   /// The on-device LLM stays opt-in: cloud cards are the default chat path,
   /// and users explicitly select local-llm for offline or private use.
   ///
-  /// ASR leads with `local-sensevoice` (sherpa-onnx int8): the owner chose
-  /// SenseVoice as the phone's default on-device recognizer (2026-12-08), and
-  /// it beats whisper on Chinese speech and room noise. `local-whisper` and
-  /// `local-stt` follow as the fallback: both are whisper surfaces, so a phone
-  /// that has only whisper downloaded still transcribes instead of failing.
+  /// ASR leads with the phone's own speech recognizer (`local-asr-system`,
+  /// 2026-12-09): no download and it is the system capability the app reuses
+  /// first, falling through on a host without one (the call throws). Then the
+  /// local models: `local-sensevoice` (owner default 2026-12-08, beats whisper
+  /// on Chinese speech and room noise), and the whisper surfaces `local-whisper`
+  /// / `local-stt`. Cloud cards (`siliconflow`, `unisound`) close the chain: a
+  /// phone with no model downloaded but a filled key still transcribes.
   factory ProviderRouting.localDefaults() => ProviderRouting(
-    asr: RouteChain(primary: 'local-sensevoice', fallbacks: ['local-whisper', 'local-stt', 'siliconflow', 'unisound']),
+    asr: RouteChain(
+      primary: 'local-asr-system',
+      fallbacks: ['local-sensevoice', 'local-whisper', 'local-stt', 'siliconflow', 'unisound'],
+    ),
     tts: RouteChain(primary: 'local-tts', fallbacks: ['local-tts-sherpa', 'unisound']),
     realtime: RouteChain(),
     llm: RouteChain(primary: '', fallbacks: ['modelscope', 'siliconflow', 'unisound', 'xfyun']),
@@ -348,22 +353,32 @@ class ProviderSettings {
     }
   }
 
-  /// The ASR chain the pre-2026-12-08 build persisted by default:
-  /// `local-stt` primary with exactly `[siliconflow, unisound]` fallbacks. An
-  /// untouched routing still looks like this, so an upgrade to the SenseVoice
-  /// default can move it without overruling a choice the reader made.
-  static const _legacyAsrChain = ['local-stt', 'siliconflow', 'unisound'];
+  /// The ASR chains an older build persisted by default, newest first. An
+  /// untouched routing still looks like one of these, so an upgrade can move it
+  /// to the current default without overruling a choice the reader made.
+  ///
+  /// - 2026-12-08 default: `local-sensevoice` first, whisper fallback, then the
+  ///   two domestic cloud cards.
+  /// - pre-2026-12-08 default: `local-stt` first with the same cloud fallbacks.
+  static const _legacyAsrChains = [
+    ['local-sensevoice', 'local-whisper', 'local-stt', 'siliconflow', 'unisound'],
+    ['local-stt', 'siliconflow', 'unisound'],
+  ];
 
-  /// Applies the owner's 2026-12-08 "default on-device transcription to
-  /// SenseVoice" to an install that never changed its ASR chain. A routing
-  /// that differs from the legacy default is an explicit choice and is left
-  /// alone (fresh installs already decode to the new default).
+  /// Applies the 2026-12-09 "reuse the phone's system capability first" default
+  /// to an install whose ASR chain is still a stored default (either legacy
+  /// shape). Any other chain is an explicit choice and is left alone (fresh
+  /// installs already decode to the new default).
   static ProviderSettings _migrateAsrDefault(ProviderSettings settings) {
     final chain = settings.routing.asr.chain;
-    if (chain.length != _legacyAsrChain.length) return settings;
-    for (var i = 0; i < chain.length; i++) {
-      if (chain[i] != _legacyAsrChain[i]) return settings;
-    }
+    final untouched = _legacyAsrChains.any((legacy) {
+      if (chain.length != legacy.length) return false;
+      for (var i = 0; i < chain.length; i++) {
+        if (chain[i] != legacy[i]) return false;
+      }
+      return true;
+    });
+    if (!untouched) return settings;
     return settings.copyWith(routing: ProviderRouting.localDefaults());
   }
 }
