@@ -374,10 +374,10 @@ void main() {
       // sttSurfaceNoSystem → the system card is skipped, the local model serves.
       final systemCalls = <List<Object?>>[];
       final whisperCalls = <List<Object?>>[];
-      final router = ProviderRouter(db, localStt: {
-        'local-asr-system': _FakeStt(systemCalls),
-        'local-whisper': _FakeStt(whisperCalls),
-      });
+      final router = ProviderRouter(
+        db,
+        localStt: {'local-asr-system': _FakeStt(systemCalls), 'local-whisper': _FakeStt(whisperCalls)},
+      );
       router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 1);
 
       final whole = await router.sttSurface().transcribePcm(Uint8List.fromList([1, 2]), sampleRate: 16000);
