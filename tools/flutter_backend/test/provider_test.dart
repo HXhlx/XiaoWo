@@ -76,6 +76,10 @@ void main() {
       expect(s.routing.asr.chain.take(3), ['local-asr-system', 'local-sensevoice', 'local-whisper']);
       expect(s.routing.asr.chain, contains('local-stt'));
       expect(s.routing.tts.primary, 'local-tts');
+      // TTS is local only by default: the system voice, then Melo. A cloud voice is never default.
+      expect(s.routing.tts.chain, ['local-tts', 'local-tts-sherpa']);
+      expect(s.routing.tts.chain, isNot(contains('unisound')));
+      expect(s.routing.tts.chain, isNot(contains('edge')));
       // On-device LLM is opt-in; cloud cards are the default chat path.
       expect(s.routing.llm.primary, isEmpty);
       expect(s.routing.llm.chain, isNot(contains('local-llm')));
@@ -158,6 +162,45 @@ void main() {
       final kept = ProviderSettings.decode(explicit);
       expect(kept.routing.asr.primary, 'siliconflow');
       expect(kept.routing.asr.fallbacks, ['unisound']);
+    });
+
+    test('an untouched legacy TTS chain (with a cloud fallback) migrates off the cloud voice', () {
+      // The pre-2026-12-09 stored default put `unisound` after the local voices.
+      const legacy =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-sensevoice","fallbacks":["local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":["local-tts-sherpa","unisound"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final migrated = ProviderSettings.decode(legacy);
+      expect(migrated.routing.tts.chain, ['local-tts', 'local-tts-sherpa']);
+      expect(migrated.routing.tts.chain, isNot(contains('unisound')));
+    });
+
+    test('an explicit TTS choice (including the cloud card as primary) is preserved on upgrade', () {
+      const explicit =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-sensevoice","fallbacks":["local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"edge","fallbacks":["local-tts"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final kept = ProviderSettings.decode(explicit);
+      // A reader who made a cloud voice the primary keeps it; only untouched defaults move.
+      expect(kept.routing.tts.primary, 'edge');
+      expect(kept.routing.tts.chain, ['edge', 'local-tts']);
+    });
+
+    test('an untouched TTS default migrates while a separate explicit ASR choice stays', () {
+      const mixed =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"siliconflow","fallbacks":["unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":["local-tts-sherpa","unisound"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final kept = ProviderSettings.decode(mixed);
+      expect(kept.routing.asr.primary, 'siliconflow', reason: 'an explicit ASR pick is untouched');
+      expect(kept.routing.tts.chain, ['local-tts', 'local-tts-sherpa'],
+          reason: 'an untouched TTS default loses the cloud fallback');
     });
   });
 

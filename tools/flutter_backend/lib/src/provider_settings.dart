@@ -196,12 +196,16 @@ class ProviderRouting {
   /// on Chinese speech and room noise), and the whisper surfaces `local-whisper`
   /// / `local-stt`. Cloud cards (`siliconflow`, `unisound`) close the chain: a
   /// phone with no model downloaded but a filled key still transcribes.
+  ///
+  /// TTS is local only by default (owner decision 2026-12-09 evening): the system
+  /// voice, then the on-device Melo voice once its model is downloaded. A cloud
+  /// TTS card is used only when the reader makes it the primary — never by default.
   factory ProviderRouting.localDefaults() => ProviderRouting(
     asr: RouteChain(
       primary: 'local-asr-system',
       fallbacks: ['local-sensevoice', 'local-whisper', 'local-stt', 'siliconflow', 'unisound'],
     ),
-    tts: RouteChain(primary: 'local-tts', fallbacks: ['local-tts-sherpa', 'unisound']),
+    tts: RouteChain(primary: 'local-tts', fallbacks: ['local-tts-sherpa']),
     realtime: RouteChain(),
     llm: RouteChain(primary: '', fallbacks: ['modelscope', 'siliconflow', 'unisound', 'xfyun']),
     embed: RouteChain(primary: 'local-embed', fallbacks: ['siliconflow']),
@@ -347,7 +351,7 @@ class ProviderSettings {
       return ProviderSettings.defaults();
     }
     try {
-      return _migrateAsrDefault(ProviderSettings.fromJson(jsonDecode(text)));
+      return _migrateTtsDefault(_migrateAsrDefault(ProviderSettings.fromJson(jsonDecode(text))));
     } catch (_) {
       return ProviderSettings.defaults();
     }
@@ -379,7 +383,33 @@ class ProviderSettings {
       return true;
     });
     if (!untouched) return settings;
-    return settings.copyWith(routing: ProviderRouting.localDefaults());
+    // Only ASR moves: a reader may have set TTS/LLM/etc. while leaving ASR at a default.
+    final defaults = ProviderRouting.localDefaults();
+    return settings.copyWith(routing: settings.routing.copyWith(asr: defaults.asr));
+  }
+
+  /// The TTS chains an older build persisted by default. `unisound` was the cloud
+  /// TTS fallback until the 2026-12-09 owner decision that a cloud voice is never
+  /// the phone's default: an untouched routing drops them. Any other chain — a
+  /// reader's own choice, or one that already put local voices first — is left alone.
+  static const _legacyTtsChains = [
+    ['local-tts', 'local-tts-sherpa', 'unisound'],
+    ['local-tts', 'unisound'],
+  ];
+
+  static ProviderSettings _migrateTtsDefault(ProviderSettings settings) {
+    final chain = settings.routing.tts.chain;
+    final untouched = _legacyTtsChains.any((legacy) {
+      if (chain.length != legacy.length) return false;
+      for (var i = 0; i < chain.length; i++) {
+        if (chain[i] != legacy[i]) return false;
+      }
+      return true;
+    });
+    if (!untouched) return settings;
+    // Only TTS moves: a reader may have set ASR/LLM/etc. while leaving TTS at a default.
+    final defaults = ProviderRouting.localDefaults();
+    return settings.copyWith(routing: settings.routing.copyWith(tts: defaults.tts));
   }
 }
 
