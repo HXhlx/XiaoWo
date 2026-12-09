@@ -249,7 +249,7 @@ class PhoneMicFlutterApi(private val binaryMessenger: BinaryMessenger, private v
         }
       } else {
         callback(Result.failure(PhoneMicPigeonPigeonUtils.createConnectionError(channelName)))
-      } 
+      }
     }
   }
   fun onStateChanged(stateArg: PhoneMicCaptureState, sessionIdArg: Long, callback: (Result<Unit>) -> Unit)
@@ -266,7 +266,7 @@ class PhoneMicFlutterApi(private val binaryMessenger: BinaryMessenger, private v
         }
       } else {
         callback(Result.failure(PhoneMicPigeonPigeonUtils.createConnectionError(channelName)))
-      } 
+      }
     }
   }
   /**
@@ -287,7 +287,7 @@ class PhoneMicFlutterApi(private val binaryMessenger: BinaryMessenger, private v
         }
       } else {
         callback(Result.failure(PhoneMicPigeonPigeonUtils.createConnectionError(channelName)))
-      } 
+      }
     }
   }
   /**
@@ -311,7 +311,7 @@ class PhoneMicFlutterApi(private val binaryMessenger: BinaryMessenger, private v
         }
       } else {
         callback(Result.failure(PhoneMicPigeonPigeonUtils.createConnectionError(channelName)))
-      } 
+      }
     }
   }
 }
