@@ -10,6 +10,7 @@ import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/services/experiments/experimental_design.dart';
 import 'package:omi/services/on_device/on_device_runner.dart';
 import 'package:omi/services/on_device/on_device_transcription_controller.dart';
+import 'package:omi/services/sockets/on_device_live_provider.dart';
 import 'package:omi/services/services.dart';
 import 'package:omi/services/wals/local_wal_sync.dart';
 
@@ -1058,13 +1059,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Ticker
         updateEntitlement();
         unawaited(usage.refreshIfCloudHeldMissed());
         // Phone-first: audio the server kept on this phone needs the runner even for readers who
-        // never chose on-device transcription.
-        if (!onDevice.isActive && !onDevice.phoneFirstActive) return;
+        // never chose on-device transcription. 此手机 phone-mic audio (onDeviceOnly WALs stamped by
+        // the batch lane) has no other path to a transcript, so the runner runs for it too.
+        if (!onDevice.isActive && !onDevice.phoneFirstActive && !SharedPreferencesUtil().onDeviceSttSelected) return;
         final sync = ServiceManager.instance().wal.getSyncs().phone;
         if (sync is LocalWalSyncImpl) {
           _onDeviceRunner = OnDeviceRunner(
             sync: sync,
             controller: onDevice,
+            // 此手机 phone-mic audio uses the live recognizer (SenseVoice by default,
+            // whisper fallback — chooseLiveEngine), so no second model downloads.
+            phoneMicTranscriber: (wav, language) =>
+                transcribePhoneMicWav(OnDeviceLiveProvider(language: language), wav, language),
             publish: (row) {
               if (!mounted) return;
               context.read<ConversationProvider>().upsertConversation(row);

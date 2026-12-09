@@ -7,6 +7,7 @@ import 'package:omi/local_backend/on_device_models.dart';
 import 'package:omi/local_backend/on_device_surfaces.dart' show findWhisperModel;
 import 'package:omi/local_backend/sensevoice_stt_surface.dart';
 import 'package:omi/models/stt_result.dart';
+import 'package:omi/services/on_device/on_device_engine.dart' show OnDeviceBatchResult, OnDeviceWord;
 import 'package:omi/services/sockets/local_stt_failure.dart';
 import 'package:omi/services/sockets/on_device_whisper_provider.dart';
 import 'package:omi/services/sockets/pure_polling.dart';
@@ -189,6 +190,28 @@ class OnDeviceLiveProvider implements ISttProvider, RecoverableLocalSttProvider 
     // backend (SenseVoiceDecoder.instance); one live socket must not tear it
     // down out from under the other.
   }
+}
+
+/// One WAV chunk → words for the on-device runner's 此手机 phone-mic path. Reuses
+/// the exact engine choice the live route makes ([chooseLiveEngine]: SenseVoice by
+/// default, whisper when explicitly picked / low memory / SenseVoice missing), so
+/// the runner never opens a second recognizer or downloads a sherpa SenseVoice copy.
+/// Segments become words at their own times so the conversation timeline is kept.
+Future<OnDeviceBatchResult> transcribePhoneMicWav(
+  OnDeviceLiveProvider provider,
+  Uint8List wav,
+  String language,
+) async {
+  final result = await provider.transcribe(wav);
+  final segments = result?.segments ?? const <SttSegment>[];
+  final words = [
+    for (final s in segments)
+      if (s.text.replaceAll(RegExp(r'[\p{P}\s]+', unicode: true), '').isNotEmpty)
+        OnDeviceWord(s.text.trim(), s.start, s.end),
+  ];
+  final engine = segments.isNotEmpty ? segments.first.sttProvider : null;
+  return OnDeviceBatchResult(
+      engine: engine?.replaceFirst('on_device:', '') ?? 'on_device', text: result?.rawText ?? '', words: words);
 }
 
 /// Strips a canonical 44-byte RIFF WAV header when present, leaving raw PCM.

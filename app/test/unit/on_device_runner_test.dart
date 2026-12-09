@@ -267,6 +267,65 @@ void main() {
     controller.dispose();
   });
 
+  test('a 此手机 phone-mic WAL transcribes on the live recognizer with no charger and no sherpa model', () async {
+    await recording();
+    final wal = Wal(
+      timerStart: 1700000000,
+      codec: BleAudioCodec.pcm16,
+      seconds: 61,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      device: 'omimobilebatchdeadbeef',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+    );
+    final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {});
+    sync.testWals = [wal];
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
+    // Overflow opt-in OFF and never charged: only the phone-mic consent lets it run.
+    controller.debugActivate(settings: const OnDeviceSettings(enabled: false, keepEverythingOnDevice: true));
+    final rows = <ServerConversation>[];
+    var phoneMicCalls = 0;
+    var sherpaOrChunkCalls = 0;
+    final runner = OnDeviceRunner(
+      sync: sync,
+      controller: controller,
+      publish: rows.add,
+      cloudBaseUrl: 'http://127.0.0.1:1/',
+      phoneMicTranscriber: (bytes, language) async {
+        phoneMicCalls++;
+        final duration = (bytes.length - 44) / 32000;
+        return OnDeviceBatchResult(
+            engine: 'sense_voice', text: '电话麦克风测试。', words: [OnDeviceWord('电话麦克风测试。', 0, duration)]);
+      },
+      transcribeChunk: (bytes, language) async {
+        sherpaOrChunkCalls++;
+        return const OnDeviceBatchResult(engine: 'x', text: 'x', words: [OnDeviceWord('x', 0, 1)]);
+      },
+      send: (request) async {
+        if (request.method == 'POST') {
+          return http.Response(jsonEncode({'id': 'ondevice-phone-mic'}), 200);
+        }
+        final id = Uri.parse(request.url.toString()).pathSegments.last;
+        return http.Response(
+            jsonEncode(
+                ServerConversation(id: id, createdAt: DateTime.utc(2026), structured: Structured('t', 'o')).toJson()),
+            200);
+      },
+    );
+    await runner.run(); // Not "transcribeNow", not charging: only phone-mic consent triggers it.
+    expect(phoneMicCalls, greaterThan(0));
+    expect(sherpaOrChunkCalls, 0, reason: 'phone-mic never uses the shared transcribeChunk/sherpa path');
+    expect(rows, hasLength(1));
+    expect(wal.onDeviceConversation, isNotNull);
+    runner.dispose();
+    controller.dispose();
+  });
+
   test('account change during inference cannot commit or publish', () async {
     await recording(frames: 100);
     final wal = Wal(
