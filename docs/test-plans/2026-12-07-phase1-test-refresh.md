@@ -301,3 +301,17 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 - **D-B3-6（低，无用 key）**：`chestCameraVideoTitle` 全仓无引用，删除（ARB 4903→4901 keys）。
 
 只记录不修三项：D-B3-2（平板收音问题，B4 V4 已判定为拾音/音量）、D-B3-3（总管问答不参考近期对话，后端缺检索，另行设计）、D-B3-5（API 换识别主卡后 SenseVoice 退出链，存储模型固有）。通道数字见 `runs/M/report.md`。
+
+### 10.13 机主 2026-12-09 下午的决定（N 阶段落实：系统优先 → 本地 → 云端）
+
+机主 2026-12-09 下午的决定：「复用手机上能复用的辅助设施和无障碍功能」，「此手机」也可用会联网的系统语音识别。链条：无障碍（系统能力）为主 → 无障碍不可用或没给权限优先本地模型 → 本地模型没下载或用户指定云端 API key 用云端。新分支 `feature/phone-a11y-chain`（接在 PR #11 后），另开 PR，不含手机真机测试（由后续 B6 阶段补）。
+
+- **拿来机主提交**：`cfe88dda4c`（`XwAccessibilityService` 读屏桥、`read_screen`/`open_accessibility_settings` 设备工具、`local-asr-system` 系统识别卡）cherry-pick 为 `1c9903dfd0`，无冲突，保留作者与说明。
+- **转写链（后端）**：默认 ASR 路由由 `local-sensevoice → …` 改为 `local-asr-system → local-sensevoice → local-whisper → local-stt → siliconflow → unisound`；`ProviderSettings.decode` 把仍是任一旧默认（2026-12-08 的 SenseVoice 链、更早的 local-stt 链）的 untouched 设置迁到新默认，读者改过的不动。逐步在抛 `SttException` 时退下一步。
+- **短窗入口跳过系统识别**：`/v4/listen`（约 6 秒一窗）与 `/v2/voice-message/transcribe-stream`（约 4 秒一批）每段重启识别器，一次性系统识别启动太慢，改用 `sttSurfaceNoSystem()` 从本地模型起。整段入口（`/v2/voice-message/transcribe`、`/v2/sync-local-files`、runner）保留系统优先。
+- **此手机整段（runner）**：`OnDeviceLiveProvider` 新增 `preferSystem`；手机麦整段（`transcribePhoneMicWav` 由 `home/page.dart` 以 `preferSystem: true` 构造）走系统识别（`local-asr-system`）；5 秒实时窗口不传，仍从 SenseVoice/whisper 起。系统识别只在 Android 13+、有识别服务、有录音权限时可用（`SystemAsrPlugin.available`）。
+- **读者自选优先**：显式选过 whisper 尺寸 → whisper 胜过系统步；把云端卡设成主卡 → 云端胜过本地模型（`_setRoute` 保留其余步为 fallback，修 D-B3-5：换主卡不再丢 SenseVoice 等步骤）。
+- **朗读链核对**：现默认 `local-tts`（系统引擎）→ `local-tts-sherpa`（Melo）→ `unisound`，与「系统 → Melo → 云端」一致，未改。
+- **读屏**：无障碍服务开着就用；没开或没权限时 `read_screen` 返回 `accessibility_disabled` 并带 `next_tool: open_accessibility_settings`（已有测试覆盖，未改）。
+- **界面文字**：`onDeviceSetupAudioStays`（此手机设置/引导的隐私行）由「音频会保留在你的手机上，直到转录完成」改为「录音在你的手机上转成文字：先用手机系统的语音识别（可能联网），再用手机上的本地模型」，49 语言配齐。
+- **通道数字**：见 `runs/N/results.json`。
