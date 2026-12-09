@@ -72,6 +72,9 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 - 计划写在两处，保持一致：主页“接下来要做”、更新日志最上面的“接下来”（`changelog/#next`）。做好了，从“接下来”删掉，写进新版本的“新增”。
 - 计划只写有依据的：开放共同体战略、开发路线、发起人定了的。没定的（比如苹果版）不写。
 - 2026-12-07 发起人定：“没听清，再放一遍”已做好，写进“现在就能用”；相机画面（拍照、录像）写进“接下来要做”（胸前相机在 `windows-zh-adapt` 分支，还没合入 `xiaowo-main`）。
+- 2026-12-09 对着代码核对后写进页面（还没在手机上点过）：每次聊完自动写标题（不超过 20 字）、两句话的概述、要做的事（`tools/flutter_backend/lib/src/pipeline.dart`；要做的事存进“任务”，App 首页最上面是“首页 / 任务”两个字）；回忆（同一文件从聊天里抽喜好、人物关系、长期计划，App 在“设置”→“回忆”，能改能删）。主页“现在就能用”和更新日志最新版本的“新增”保持一致。
+- 还没做好、先不写：按意思搜聊天（现在只比对标题里的字）、给说话的人起名并记住（`extra_routes.dart` 里还是空壳）、每日总结（只列出当天的聊天标题，手机上没看过）。做好了再加。
+- 借鉴 omi 只借思路和结构：“记下 → 理清 → 记住 → 找回 → 去做”这条线、聊完以后它做什么、隐私政策“要点”里写明不拿来训练和你能做什么。用自己的话写。omi.me、帮助中心和 omi 的隐私政策不是 MIT 许可，不抄原文；不用 omi 的名字、标志、图片、用户评价和用户数；小蜗助手没有的（挂件、续航、付费套餐、“25 种以上语言”）不写。
 - 面向用户的页面用白话，不出现 API、PR、MIT、供应商等词（两份正式文本除外）。
 - 不说“实时字幕”“秒回”，不说医疗效果，不说“人人都能轻松上手”“适合老人、孩子”。和助听器、耳蜗的关系，写成“和你的助听器、耳蜗一起用”。
 - 隐私核验通过前，不说“数据不出手机”。
@@ -85,7 +88,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 
 - 先核对 App 的真实行为，再改文字；改完把“更新日期”改成当天。重大变化在官网显著提示。
 - 免除或限制责任的条款要加粗（《民法典》第 496 条的提示义务）。
-- 隐私政策写的事实和出处：原声默认留 7 天、最多 2 GB（`app/lib/backend/preferences.dart` `localAudioRecent`）；模型下载站点（`app/lib/local_backend/on_device_models.dart`）；权限（`app/android/app/src/main/AndroidManifest.xml`）；官网日志留约 11 天（主机 `/etc/logrotate.d/nginx`：每天轮换、留 10 份）；App 首启隐私说明（`consentDataMessageLocal`）。这些一变，隐私政策跟着改。
+- 隐私政策写的事实和出处：原声默认留 7 天、最多 2 GB（`app/lib/backend/preferences.dart` `localAudioRecent`）；模型下载站点（`app/lib/local_backend/on_device_models.dart`）；权限（`app/android/app/src/main/AndroidManifest.xml`）；官网日志留约 11 天（主机 `/etc/logrotate.d/nginx`：每天轮换、留 10 份）；App 首启隐私说明（`consentDataMessageLocal`）；不拿来训练模型（要点、第二条）：我们没有接收这些信息的服务器，App 里从上游带来的“训练数据计划”只连本机后端，本地后端对 `v1/users/training-data-opt-in` 只回 `opted_in: false`（`tools/flutter_backend/lib/src/extra_routes.dart`）。这些一变，隐私政策跟着改。
 - 运营者名称：现在写的是“小蜗助手项目”。个人信息保护法要求写明处理者的名称或姓名，备案时请换成备案主体的名称。
 
 ## 部署到腾讯云主机
