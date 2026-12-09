@@ -326,6 +326,124 @@ void main() {
     controller.dispose();
   });
 
+  test('a 此手机 phone-mic WAL leaves miss once processed, and no-speech is terminal', () async {
+    await recording(frames: 100);
+    final spoke = Wal(
+      timerStart: 1700000100,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      device: 'omimobilebatchaaaa',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+    );
+    final silent = Wal(
+      timerStart: 1700000200,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      device: 'omimobilebatchbbbb',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+    );
+    final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {});
+    sync.testWals = [spoke, silent];
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
+    controller.debugActivate(settings: const OnDeviceSettings(enabled: false, keepEverythingOnDevice: true));
+    final rows = <ServerConversation>[];
+    var micCalls = 0;
+    final runner = OnDeviceRunner(
+      sync: sync,
+      controller: controller,
+      publish: rows.add,
+      cloudBaseUrl: 'http://127.0.0.1:1/',
+      // Groups run newest first: `silent` (later timerStart) first, then `spoke`. The first
+      // call returns punctuation only (no speech); the second returns a real sentence.
+      phoneMicTranscriber: (bytes, language) async {
+        final duration = (bytes.length - 44) / 32000;
+        final first = micCalls++ == 0;
+        return first
+            ? const OnDeviceBatchResult(engine: 'sense_voice', text: '。', words: [OnDeviceWord('。', 0, 1)])
+            : OnDeviceBatchResult(engine: 'sense_voice', text: '电话测试。', words: [OnDeviceWord('电话测试。', 0, duration)]);
+      },
+      send: (request) async {
+        if (request.method == 'POST') {
+          return http.Response(jsonEncode({'id': 'ondevice-phone-mic'}), 200);
+        }
+        final id = Uri.parse(request.url.toString()).pathSegments.last;
+        return http.Response(
+            jsonEncode(
+                ServerConversation(id: id, createdAt: DateTime.utc(2026), structured: Structured('t', 'o')).toJson()),
+            200);
+      },
+    );
+    addTearDown(runner.dispose);
+    addTearDown(controller.dispose);
+    await runner.run();
+    // D-B5-2: no phone-mic WAL stays `miss` after the runner saw it.
+    expect(sync.testWals.every((w) => w.status != WalStatus.miss), isTrue,
+        reason: 'processed phone-mic WALs leave the miss sweep');
+    // Speech produced a conversation; the silent clip left none, but both are closed.
+    final withConversation = sync.testWals.where((w) => w.onDeviceConversation != null).toList();
+    final noConversation = sync.testWals.where((w) => w.onDeviceConversation == null).toList();
+    expect(withConversation, hasLength(1));
+    expect(withConversation.single.status, WalStatus.synced);
+    expect(noConversation, hasLength(1));
+    expect(noConversation.single.status, WalStatus.synced);
+    // Audio is never deleted by this state change.
+    expect(await File('${directory.path}/synthetic.bin').exists(), isTrue);
+    // A second run finds nothing pending and does not re-publish.
+    final publishedSoFar = rows.length;
+    await runner.run();
+    expect(rows.length, publishedSoFar);
+  });
+
+  test('an un-transcribable phone-mic WAL keeps retrying (not terminal) across runs', () async {
+    await recording(frames: 100);
+    final wal = Wal(
+      timerStart: 1700000300,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      device: 'omimobilebatchcccc',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+    );
+    final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {});
+    sync.testWals = [wal];
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
+    controller.debugActivate(settings: const OnDeviceSettings(enabled: false, keepEverythingOnDevice: true));
+    var calls = 0;
+    final runner = OnDeviceRunner(
+      sync: sync,
+      controller: controller,
+      publish: (_) {},
+      // The recognizer itself fails (unavailable), not "no speech": the WAL must stay pending.
+      phoneMicTranscriber: (_, __) async {
+        calls++;
+        throw const FormatException('unreadable audio');
+      },
+    );
+    addTearDown(runner.dispose);
+    addTearDown(controller.dispose);
+    await runner.run();
+    expect(calls, greaterThan(0));
+    expect(wal.status, WalStatus.miss, reason: 'a real failure is not the same as confirmed silence');
+    expect(wal.onDeviceConversation, isNull);
+  });
+
   test('account change during inference cannot commit or publish', () async {
     await recording(frames: 100);
     final wal = Wal(

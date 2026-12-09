@@ -298,6 +298,17 @@ class OnDeviceRunner with WidgetsBindingObserver {
           _groupFailures.remove(key);
           _groupRetryAt.remove(key);
         } on Exception catch (error) {
+          // A phone-mic 此手机 group confirmed to hold no speech is terminal: mark it
+          // processed (audio kept for the original-sound window) so it never retries and
+          // never lingers as `miss`. Other retryable audio keeps the backoff below.
+          if (error is OnDeviceNoSpeech && group.every(_phoneMicWal)) {
+            for (final member in group) {
+              await sync.markPhoneMicNoSpeech(member, generation);
+            }
+            _groupFailures.remove(key);
+            _groupRetryAt.remove(key);
+            continue;
+          }
           // A group whose own audio cannot be transcribed (no speech, unreadable or missing bytes)
           // never blocks the rest: it waits 30 min, doubling to a day, with its audio untouched.
           // Anything else (network, server, cancellation) ends the run as before.
@@ -530,7 +541,7 @@ class OnDeviceRunner with WidgetsBindingObserver {
     // audio enters synced retention in the same save, and the auto-remove policy deletes its bytes.
     final confirmed = server != null && source != ConversationSource.phone;
     if (!await sync.persistOnDeviceConversation(wal, json, generation,
-        serverConfirmed: confirmed, alsoFor: group.sublist(1))) {
+        serverConfirmed: confirmed, phoneMic: phoneMic, alsoFor: group.sublist(1))) {
       return;
     }
     OnDeviceUsageTracker(route: OnDeviceUsageRoute.offlineBatch, emit: emitUsage)
