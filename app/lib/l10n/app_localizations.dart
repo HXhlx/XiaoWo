@@ -17181,12 +17181,6 @@ abstract class AppLocalizations {
   /// **'While recording, silently take one photo every 30 seconds with the rear camera for AI scene descriptions'**
   String get chestCameraDescription;
 
-  /// Chest-camera video toggle
-  ///
-  /// In en, this message translates to:
-  /// **'Video Mode'**
-  String get chestCameraVideoTitle;
-
   /// Chest-camera video subtitle
   ///
   /// In en, this message translates to:

@@ -10324,7 +10324,6 @@
     "syncCustomSttWarningMessage": "Koristite vlastiti provajder transkripcije. Sinkronizacija ovih snimaka transkribuje ih na 小蜗 serverima i broje se u limit transkripcije vašeg plana.",
     "chestCameraTitle": "Kamera za prsa",
     "chestCameraDescription": "Tokom snimanja, svakih 30 sekundi tiho uslikaj jednu fotografiju zadnjom kamerom za AI opis scene",
-    "chestCameraVideoTitle": "Video režim",
     "chestCameraVideoDescription": "Umjesto fotografija, snimi klip od 30 sekundi svaki put; prvi kadar ide kao ključni okvir s preciznom vremenskom oznakom za poravnanje rečenica",
     "transcribeLaterTitle": "Transkripcija kasnije",
     "transcribeLaterDescription": "Snimajte sada, transkribujte kada želite. Do tada zvuk ostaje na vašem telefonu.",
