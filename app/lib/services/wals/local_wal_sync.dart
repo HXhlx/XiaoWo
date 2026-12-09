@@ -2655,7 +2655,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
   /// other chunks of a grouped conversation, written in the same save so a crash never leaves
   /// part of a group to be transcribed again.
   Future<bool> persistOnDeviceConversation(Wal wal, Map<String, dynamic> conversation, int generation,
-      {bool serverConfirmed = false, List<Wal> alsoFor = const []}) async {
+      {bool serverConfirmed = false, bool phoneMic = false, List<Wal> alsoFor = const []}) async {
     final members = [wal, ...alsoFor];
     if (!_isCurrent(generation) || members.any((member) => !_wals.contains(member) || !member.onDeviceOnly)) {
       return false;
@@ -2665,12 +2665,33 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
       member.onDeviceConversation = conversation;
       member.onDevicePreparedUpload = null;
       member.conversationId = conversation['id'] as String?;
-      if (serverConfirmed &&
+      // A 此手机 phone-mic WAL the runner transcribed is processed even though its
+      // audio never uploads: the transcript exists, so `miss` (not-yet-uploaded)
+      // would leave it in the pending sweep forever. Audio is kept — the retention
+      // sweep only deletes synced copies whose [onDeviceConversation] is null.
+      if (phoneMic) {
+        member.status = WalStatus.synced;
+        if (member.syncedAt == 0) member.syncedAt = syncedAt;
+      } else if (serverConfirmed &&
           (member.originalStorage == WalStorage.sdcard || member.originalStorage == WalStorage.flashPage)) {
         member.status = WalStatus.synced;
         if (member.syncedAt == 0) member.syncedAt = syncedAt;
       }
     }
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return true;
+  }
+
+  /// A 此手机 phone-mic WAL the runner confirmed holds no human speech is processed
+  /// without a conversation. `miss` would retry it on every drain (and its 30-minute
+  /// failure backoff never reaches a terminal state); `synced` closes it while the
+  /// audio stays for the original-sound retention window.
+  Future<bool> markPhoneMicNoSpeech(Wal wal, int generation) async {
+    if (!_isCurrent(generation) || !_wals.contains(wal) || !wal.onDeviceOnly) return false;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    wal.status = WalStatus.synced;
+    if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
     await _saveWalsToFile(generation);
     _notifyUpdated(generation);
     return true;
