@@ -65,7 +65,16 @@ abstract final class OnDeviceSttPreparer {
         final senseVoice = await models.isOnDeviceModelDownloaded('local-sensevoice');
         final whisper = await findWhisperModel(await models.modelsRoot()) != null;
         if (!explicitlyPicked && !whisper) {
-          if (!senseVoice) await models.downloadOnDeviceModel('local-sensevoice', onProgress: (_) {});
+          if (!senseVoice) {
+            // Set before the fetch so the uploader queues from the moment the download is
+            // decided (B3 D-B3-1: no whisper-fallback hallucination while it lands).
+            models.SenseVoiceDownload.inProgress = true;
+            try {
+              await models.downloadOnDeviceModel('local-sensevoice', onProgress: (_) {});
+            } finally {
+              models.SenseVoiceDownload.inProgress = false;
+            }
+          }
           Logger.debug('[OnDevicePrep] Android sensevoice: ${senseVoice ? 'installed' : 'downloaded'}');
         } else {
           final model = WhisperOnDeviceModel();

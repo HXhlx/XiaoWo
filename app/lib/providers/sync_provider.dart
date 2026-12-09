@@ -9,6 +9,7 @@
 import 'package:omi/utils/sync/offline_sync_amounts.dart';
 import 'package:omi/utils/analytics/lag_work_registry.dart';
 import 'dart:async';
+import 'package:omi/local_backend/on_device_models.dart' show SenseVoiceDownload;
 import 'package:omi/services/wals/wal_derived_views.dart';
 
 import 'package:omi/services/wals/periodic_recording_sync.dart';
@@ -564,8 +565,14 @@ class SyncProvider extends ChangeNotifier implements IWalServiceListener, IWalSy
         refreshPending: () => _refreshWals(_admittedWorkGeneration),
         drain: _drainEligibleWals,
         drainLiveCapture: _drainLiveCaptureWals,
+        // Auto-upload waits while the shared SenseVoice model downloads (B3 D-B3-1): the
+        // backend ASR chain would otherwise fall past the missing model to whisper and mint
+        // hallucinated conversations. Waiting WALs queue and drain once it lands. A manual
+        // Sync (userRetry) still uploads on demand.
         autoUploadEnabled: () =>
-            !SharedPreferencesUtil().useCustomStt && SharedPreferencesUtil().autoSyncOfflineRecordings,
+            !SharedPreferencesUtil().useCustomStt &&
+            SharedPreferencesUtil().autoSyncOfflineRecordings &&
+            !SenseVoiceDownload.inProgress,
         connectivityChanges: ConnectivityService().onConnectionChange,
         initiallyConnected: ConnectivityService().isConnected,
         onTransferAdmitted: () => _admittedWorkGeneration = _isDisposed ? -1 : _sessionGeneration,
