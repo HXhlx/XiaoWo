@@ -84,6 +84,7 @@ class EmbeddedLocalBackend {
       localEmbed: onDevice?.embed,
       localDiar: onDevice?.diar,
       localDenoise: onDevice?.denoise,
+      localVoiceprint: onDevice?.voiceprint,
       localScene: onDevice?.describeImage,
     );
 
