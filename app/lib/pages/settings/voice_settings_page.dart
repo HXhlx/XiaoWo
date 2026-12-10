@@ -166,14 +166,23 @@ class _VoiceSettingsPageState extends State<VoiceSettingsPage> {
             );
     try {
       await preview(voiceId);
-    } catch (_) {
+    } catch (error) {
       if (mounted && epoch == _previewEpoch && !_ownerChanged) {
-        OmiFeedback.error(context, context.l10n.somethingWentWrong);
+        // Show the real reason (decoder, transport, missing synthesis) rather
+        // than a generic "something went wrong" (real-device defect D-B6-6).
+        OmiFeedback.error(context, context.l10n.voicePreviewPlaybackFailed(_previewReason(error)));
       }
     }
     if (mounted && epoch == _previewEpoch) {
       _previewing.value = null;
     }
+  }
+
+  /// A human-readable reason for a failed preview: the exception's own message
+  /// when it carries one, else its runtime type.
+  String _previewReason(Object error) {
+    final message = error.toString();
+    return message.isNotEmpty ? message : error.runtimeType.toString();
   }
 
   Future<void> _saveVoice(String voiceId) async {
