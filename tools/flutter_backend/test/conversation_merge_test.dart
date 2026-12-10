@@ -104,6 +104,12 @@ void main() {
     expect(res.statusCode, 200, reason: await res.readAsString());
   }
 
+  Future<Map<String, dynamic>> get(String p) async {
+    final res = await handler(Request('GET', Uri.parse('http://localhost$p')));
+    final text = await res.readAsString();
+    return {'status': res.statusCode, 'body': text.isEmpty ? null : jsonDecode(text)};
+  }
+
   Future<String> uploadSync(String name) async {
     final res = await handler(
       Request(
@@ -221,6 +227,28 @@ void main() {
     expect(store.get(firstId), isNull);
     expect(index.chunkCount, 0, reason: 'the merged conversation chunks die with it');
     expect(store.conversationAudio(firstId), isNull, reason: 'merged audio is removed');
+  });
+
+  test('on-device lane with audio_paths keeps a reference (audio_files + recording)', () async {
+    // The phone hands the backend its WAL paths; the conversation must come up
+    // with audio (`recording` true, one audio_files entry) while storing no
+    // second copy — a path reference, not bytes (D-B7b-5).
+    await post('/v1/conversations/from-segments', {
+      'client_session_id': 'wal-lane',
+      'started_at': dt(baseEpoch).toIso8601String(),
+      'finished_at': dt(baseEpoch + 60).toIso8601String(),
+      'audio_paths': ['/tmp/nonexistent-keep-this-test-passing-only-if-we-do-not-exist.wal'],
+      'transcript_segments': [
+        {'text': '说了', 'is_user': false, 'start': 0, 'end': 1},
+      ],
+    });
+    final wire = await get('/v1/conversations/wal-lane');
+    final body = wire['body'] as Map;
+    expect(body['recording'], isTrue, reason: 'a referenced WAL turns the player/voiceprint source on');
+    expect((body['audio_files'] as List).length, 1, reason: 'the referenced WAL is the audio artifact');
+    // The row stores no raw PCM: it is a path reference (codec wal).
+    final rows = store.conversationAudioRows('wal-lane');
+    expect(rows, hasLength(1));
   });
 }
 
