@@ -97,6 +97,7 @@ class PhoneMicControllerPorts internal constructor(
     val scoInputDevice: () -> android.media.AudioDeviceInfo?,
     val makeEngine: (
         audioSource: Int,
+        inputGain: Int,
         preferredInputDevice: android.media.AudioDeviceInfo?,
         onChunk: (ByteArray) -> Unit,
         onReadError: (Int) -> Unit,
@@ -179,9 +180,13 @@ class PhoneMicControllerPorts internal constructor(
                 exitScoRoute = { exitSco(audioManager) },
                 scoRouteReady = { scoReady(audioManager) },
                 scoInputDevice = { availableScoInput(audioManager) },
-                makeEngine = { audioSource, preferredInput, onChunk, onReadError ->
-                    val engine =
-                        PhoneMicCaptureEngine(onChunk = onChunk, onReadError = onReadError, audioSource = audioSource)
+                makeEngine = { audioSource, inputGain, preferredInput, onChunk, onReadError ->
+                    val engine = PhoneMicCaptureEngine(
+                        onChunk = onChunk,
+                        onReadError = onReadError,
+                        audioSource = audioSource,
+                        inputGain = inputGain,
+                    )
                     val pinInput = preferredInput
                     object : PhoneMicEngineHandle {
                         override fun start() = engine.start(pinInput)

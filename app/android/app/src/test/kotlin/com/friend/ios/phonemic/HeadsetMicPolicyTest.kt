@@ -60,4 +60,12 @@ class HeadsetMicPolicyTest {
         assertEquals(6, HeadsetMicPolicy.audioSourceFor(HeadsetMicPolicy.Route.HeadsetSco))
         assertEquals(1, HeadsetMicPolicy.audioSourceFor(HeadsetMicPolicy.Route.PhoneMic))
     }
+
+    @Test
+    fun `only the headset route lifts the input, and by the measured factor`() {
+        // D-B6-3: the SCO capture was ~140x below the phone mic, so the locked
+        // silence gate dropped every recording. x32 clears the gate with margin.
+        assertEquals(32, HeadsetMicPolicy.inputGainFor(HeadsetMicPolicy.Route.HeadsetSco))
+        assertEquals(1, HeadsetMicPolicy.inputGainFor(HeadsetMicPolicy.Route.PhoneMic))
+    }
 }
