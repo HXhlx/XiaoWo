@@ -1,9 +1,12 @@
 import 'dart:convert';
+import 'dart:io' show File;
 import 'dart:typed_data';
 
 import 'conversation.dart';
 import 'conversation_merge.dart' show MergeCandidate;
 import 'db.dart';
+import 'kept_audio.dart';
+import 'sync_local_files.dart' show parseWalFrames, decodeWalFramesToPcm, defaultOpusFrameDecoderFactory;
 
 /// Conversation persistence over [LocalDb]. Wire keys map to columns; the
 /// `structured` column stays opaque JSON (notes/action-item payload).
@@ -388,33 +391,92 @@ class ConversationStore {
   /// of rows removed.
   int sweepConversationAudioNow() => sweepConversationAudio(conversationAudioRetention);
 
-  /// Appends one PCM16 chunk of a live capture. Rows accumulate in arrival
-  /// order; [conversationAudio] concatenates them by `id`.
-  void appendConversationAudio(String conversationId, Uint8List pcm, {int sampleRate = 16000}) {
+  /// Appends one chunk of a live capture. Rows accumulate in arrival order;
+  /// [conversationAudio] concatenates them by `id`. [codec] is `pcm16` (raw) or
+  /// `opus` (WAL-framed, ~8× smaller); [sourcePath] is set for a row that
+  /// references the app's retained WAL instead of storing a second copy.
+  void appendConversationAudio(
+    String conversationId,
+    Uint8List audio, {
+    int sampleRate = 16000,
+    String codec = 'pcm16',
+    String? sourcePath,
+  }) {
     _db.db.execute(
-      'INSERT INTO conversation_audio (conversation_id, pcm, sample_rate, created_at) '
-      'VALUES (?, ?, ?, ?)',
-      [conversationId, pcm, sampleRate, DateTime.now().toIso8601String()],
+      'INSERT INTO conversation_audio (conversation_id, pcm, sample_rate, created_at, codec, source_path) '
+      'VALUES (?, ?, ?, ?, ?, ?)',
+      [
+        conversationId,
+        // `pcm` holds the stored bytes whatever the codec: raw PCM16 or the
+        // WAL-framed opus blob; a source_path row stores none.
+        sourcePath == null ? audio : null,
+        sampleRate,
+        DateTime.now().toIso8601String(),
+        codec,
+        sourcePath,
+      ],
     );
+  }
+
+  /// Appends [pcm16] encoded as WAL-framed Opus, falling back to raw PCM when
+  /// the encoder is unavailable. ~8× smaller than PCM; the retention sweep and
+  /// every reader handle both.
+  void appendConversationAudioCompressed(String conversationId, Uint8List pcm16, {int sampleRate = 16000}) {
+    Uint8List? opus;
+    try {
+      opus = encodeKeptAudio(pcm16);
+    } catch (_) {
+      opus = null;
+    }
+    appendConversationAudio(conversationId, opus ?? pcm16, sampleRate: sampleRate, codec: opus == null ? 'pcm16' : 'opus');
   }
 
   /// The whole capture stored for [conversationId], or null when no audio
   /// was kept (diarization off, desktop `from-segments`, already expired).
   /// The sample rate is the first row's — the capture's primary rate, so the
   /// WAV header and the spans math agree (a mid-capture rate change would
-  /// already produce a broken concatenation).
+  /// already produce a broken concatenation). Each row is decoded from its
+  /// stored [codec] so an opus chunk and a raw chunk concatenate into one PCM
+  /// stream.
   ({Uint8List pcm, int sampleRate})? conversationAudio(String conversationId) {
     final rows = _db.db.select(
-      'SELECT pcm, sample_rate FROM conversation_audio WHERE conversation_id = ? ORDER BY id ASC',
+      'SELECT pcm, sample_rate, codec, source_path FROM conversation_audio WHERE conversation_id = ? ORDER BY id ASC',
       [conversationId],
     );
     if (rows.isEmpty) return null;
     final sampleRate = rows.first['sample_rate'] as int? ?? 16000;
     final builder = BytesBuilder(copy: false);
     for (final r in rows) {
-      builder.add(r['pcm'] as Uint8List);
+      builder.add(_decodeAudioRow(r));
     }
     return (pcm: builder.takeBytes(), sampleRate: sampleRate);
+  }
+
+  /// Decodes one stored audio row to PCM16. A `source_path` row reads the WAL
+  /// file the app retained (no copy); an `opus` row decodes its framed packets;
+  /// everything else is raw PCM. Any failure returns the raw bytes so audio is
+  /// never silently lost — a corrupt opus blob degrades to noise, not silence.
+  Uint8List _decodeAudioRow(Map<String, Object?> row) {
+    final sourcePath = row['source_path'] as String?;
+    if (sourcePath != null && sourcePath.isNotEmpty) {
+      try {
+        final file = File(sourcePath);
+        if (file.existsSync()) {
+          final frames = parseWalFrames(file.readAsBytesSync());
+          final decoded = decodeWalFramesToPcm(frames, defaultOpusFrameDecoderFactory());
+          return decoded.pcm16;
+        }
+      } catch (_) {
+        // fall through to stored bytes (usually none)
+      }
+    }
+    final codec = row['codec'] as String? ?? 'pcm16';
+    final bytes = (row['pcm'] as Uint8List?) ?? Uint8List(0);
+    if (codec == 'opus') {
+      final pcm = decodeKeptAudio(bytes);
+      if (pcm != null) return pcm;
+    }
+    return bytes;
   }
 
   /// Moves the kept audio when the client id arrives after audio already
@@ -494,12 +556,15 @@ class ConversationStore {
   /// its bytes ended, anchoring that row on the conversation's timeline.
   List<({int bytes, int sampleRate, DateTime createdAt})> conversationAudioRows(String conversationId) => [
     for (final r in _db.db.select(
-      'SELECT pcm, sample_rate, created_at FROM conversation_audio '
+      'SELECT pcm, sample_rate, created_at, codec, source_path FROM conversation_audio '
       'WHERE conversation_id = ? ORDER BY id ASC',
       [conversationId],
     ))
       (
-        bytes: (r['pcm'] as Uint8List).length,
+        // Byte count of the *decoded* PCM (the playback spans index the PCM
+        // stream), so an opus/source row reports its true duration, not the
+        // compressed size.
+        bytes: _decodeAudioRow(r).length,
         sampleRate: r['sample_rate'] as int? ?? 16000,
         createdAt: DateTime.parse(r['created_at'] as String),
       ),

@@ -1685,6 +1685,17 @@ class Api {
       } else {
         _conversations.appendSegments(targetId, segs);
       }
+      // D-B7b-5: the on-device phone lane now hands us the WAL files it
+      // transcribed. Reference them (no second copy) so the conversation has
+      // audio for `audio_files`/`recording`, diarization and voiceprints while
+      // the app keeps the WAL under its own retention; the row is dropped when
+      // the file is gone. A path-less upload (desktop) keeps no audio, as before.
+      final audioPaths = (body['audio_paths'] as List? ?? const []).whereType<String>().where((p) => p.isNotEmpty);
+      for (final p in audioPaths) {
+        _conversations.appendConversationAudio(targetId, Uint8List(0), sampleRate: 16000, codec: 'wal', sourcePath: p);
+      }
+      await _applyDiarization(targetId);
+      await _autoLabelSpeakers(targetId);
       await _indexConversation(targetId);
       return _json({'id': targetId, 'status': 'completed', 'discarded': false});
     }
@@ -1885,10 +1896,13 @@ class Api {
         _rememberSyncFile(ledgerId, mergeTargetId, jobId);
         // Keep the capture so the conversation's audio_files/recording come
         // true and the speakers can be diarized + voiceprinted from the real
-        // audio (Q features). The batch also streams it live, but the raw
-        // PCM this lane decoded is the phone's kept copy, bounded by the app's
-        // 7/30-day retention sweep.
-        _conversations.appendConversationAudio(mergeTargetId, audio.pcm16, sampleRate: 16000);
+        // audio (Q features). Stored as WAL-framed Opus (~8× smaller) instead of
+        // a second raw PCM copy — the retention sweep and every reader decode
+        // it, and the app already keeps the WAL only if this build never saw it.
+        // Falls back to raw PCM when libopus is absent.
+        if (audio.pcm16.isNotEmpty) {
+          _conversations.appendConversationAudioCompressed(mergeTargetId, audio.pcm16, sampleRate: 16000);
+        }
         // Joining an existing conversation continues after its last segment,
         // mirroring the `/v4/listen` batch-offset timeline.
         final existing = _conversations.segments(mergeTargetId);
