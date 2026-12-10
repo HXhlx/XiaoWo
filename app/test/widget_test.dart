@@ -1,6 +1,6 @@
 // Minimal smoke test that verifies the test harness works without codegen.
 // The original Flutter template test constructed MyApp() directly, which requires
-// all codegen files (envied, firebase_options) to exist. This test avoids that
+// all codegen files (envied) to exist. This test avoids that
 // dependency so `flutter test` works in a fresh checkout.
 
 import 'package:flutter/material.dart';

@@ -12,7 +12,6 @@ import 'package:omi/models/user_usage.dart';
 import 'package:omi/pages/activity/needs_attention_section.dart';
 import 'package:omi/pages/home/widgets/home_tab_switcher.dart';
 import 'package:omi/pages/onboarding/ai_consent_widget.dart';
-import 'package:omi/pages/onboarding/auth.dart';
 import 'package:omi/pages/settings/usage_page.dart';
 import 'package:omi/providers/auth_provider.dart';
 import 'package:omi/providers/home_provider.dart';
@@ -59,29 +58,6 @@ void _expectLabelPadded(WidgetTester tester, Finder button, String label) {
   expect(outer.bottom - text.bottom, greaterThanOrEqualTo(8), reason: '"$label" touches the bottom of its button');
 }
 
-Future<void> _pumpSignIn(WidgetTester tester, Size size, {required bool apple}) async {
-  _usePhone(tester, size);
-  final auth = _StoreAuth();
-  addTearDown(auth.dispose);
-  await tester.pumpWidget(_app(
-    Scaffold(body: AuthComponent(onSignIn: () {}, debugShowAppleSignIn: apple)),
-    providers: [ChangeNotifierProvider<AuthenticationProvider>.value(value: auth)],
-  ));
-  await tester.pump();
-  expect(tester.takeException(), isNull);
-  if (apple) _expectOnScreen(tester, find.widgetWithText(ElevatedButton, 'Sign in with Apple'), size);
-  _expectOnScreen(tester, find.widgetWithText(ElevatedButton, 'Sign in with Google'), size);
-  _expectOnScreen(
-      tester, find.byWidgetPredicate((w) => w is RichText && w.text.toPlainText().contains('Terms of Use')), size);
-}
-
-class _StoreAuth extends AuthenticationProvider {
-  _StoreAuth() : super(initializeListeners: false);
-
-  @override
-  bool get isLocalDevProfile => false;
-}
-
 AttentionItem _item(String id) => AttentionItem(
       id: id,
       kind: 'conversation_summary_failed',
@@ -92,28 +68,6 @@ AttentionItem _item(String id) => AttentionItem(
     );
 
 void main() {
-  testWidgets('sign-in: the sign-in button is on screen without scrolling', (tester) async {
-    _usePhone(tester);
-    final auth = _StoreAuth();
-    addTearDown(auth.dispose);
-    await tester.pumpWidget(_app(
-      Scaffold(body: AuthComponent(onSignIn: () {})),
-      providers: [ChangeNotifierProvider<AuthenticationProvider>.value(value: auth)],
-    ));
-    await tester.pump();
-    expect(tester.takeException(), isNull);
-    _expectOnScreen(tester, find.widgetWithText(ElevatedButton, 'Sign in with Google'));
-  });
-
-  testWidgets('sign-in on an iPhone SE: Apple, Google and the legal line all fit', (tester) async {
-    await _pumpSignIn(tester, const Size(375, 667), apple: true);
-    _expectLabelPadded(tester, find.widgetWithText(ElevatedButton, 'Sign in with Apple'), 'Sign in with Apple');
-  });
-
-  testWidgets('sign-in on an Android-size phone: Google and the legal line fit', (tester) async {
-    await _pumpSignIn(tester, const Size(360, 800), apple: false);
-  });
-
   testWidgets('consent: both button labels wrap instead of cutting off, on screen', (tester) async {
     _usePhone(tester);
     final auth = AuthenticationProvider(initializeListeners: false);
