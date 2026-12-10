@@ -208,11 +208,7 @@ class ConversationStore {
   /// under a merge window: rows whose `finished_at >= start - window` and whose
   /// `started_at <= end + window`. The [MergeCandidate] shape keeps the merge
   /// rule (`selectMergeTarget`) independent of the wire model (D-B7-6).
-  List<MergeCandidate> mergeCandidates(
-    DateTime start,
-    DateTime end, {
-    Duration window = const Duration(seconds: 120),
-  }) {
+  List<MergeCandidate> mergeCandidates(DateTime start, DateTime end, {Duration window = const Duration(seconds: 120)}) {
     final rows = _db.db.select(
       'SELECT * FROM conversations WHERE (finished_at IS NULL OR finished_at >= ?) AND started_at <= ? '
       'ORDER BY started_at DESC',
@@ -428,7 +424,12 @@ class ConversationStore {
     } catch (_) {
       opus = null;
     }
-    appendConversationAudio(conversationId, opus ?? pcm16, sampleRate: sampleRate, codec: opus == null ? 'pcm16' : 'opus');
+    appendConversationAudio(
+      conversationId,
+      opus ?? pcm16,
+      sampleRate: sampleRate,
+      codec: opus == null ? 'pcm16' : 'opus',
+    );
   }
 
   /// The whole capture stored for [conversationId], or null when no audio

@@ -53,7 +53,10 @@ class _FakeStt implements SttSurface {
   }) async => SttResult(
     text: '甲乙',
     language: 'zh',
-    segments: [SttSegment(text: '甲', start: 0.0, end: 1.0), SttSegment(text: '乙', start: 1.0, end: 2.0)],
+    segments: [
+      SttSegment(text: '甲', start: 0.0, end: 1.0),
+      SttSegment(text: '乙', start: 1.0, end: 2.0),
+    ],
   );
   @override
   Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async => throw SttException('none');
@@ -61,8 +64,10 @@ class _FakeStt implements SttSurface {
 
 class _FakeDiar implements DiarSurface {
   @override
-  Future<List<DiarSpan>> diarize(Uint8List pcm16, {int sampleRate = 16000}) async =>
-      const [DiarSpan(start: 0, end: 1, speaker: 0), DiarSpan(start: 1, end: 2, speaker: 1)];
+  Future<List<DiarSpan>> diarize(Uint8List pcm16, {int sampleRate = 16000}) async => const [
+    DiarSpan(start: 0, end: 1, speaker: 0),
+    DiarSpan(start: 1, end: 2, speaker: 1),
+  ];
 }
 
 class _OwnerVoice implements VoiceprintSurface {
@@ -74,7 +79,9 @@ class _OwnerVoice implements VoiceprintSurface {
 
 class _FakeEmbed implements EmbedSurface {
   @override
-  Future<List<List<double>>> embed(List<String> texts) async => [for (final _ in texts) [1.0, 0.5]];
+  Future<List<List<double>>> embed(List<String> texts) async => [
+    for (final _ in texts) [1.0, 0.5],
+  ];
 }
 
 void main() {
@@ -109,15 +116,18 @@ void main() {
       Request(
         'POST',
         Uri.parse('http://localhost/v2/sync-local-files'),
-        body: _multipart(name, _walFrames([for (var i = 0; i < 100; i++) [0xAB + i]])),
+        body: _multipart(
+          name,
+          _walFrames([
+            for (var i = 0; i < 100; i++) [0xAB + i],
+          ]),
+        ),
         headers: {'content-type': 'multipart/form-data; boundary=owner-boundary'},
       ),
     );
     final job = jsonDecode(await res.readAsString()) as Map;
     await Future<void>.delayed(const Duration(milliseconds: 80));
-    final poll = await handler(
-      Request('GET', Uri.parse('http://localhost/v2/sync-local-files/${job['job_id']}')),
-    );
+    final poll = await handler(Request('GET', Uri.parse('http://localhost/v2/sync-local-files/${job['job_id']}')));
     final result = (jsonDecode(await poll.readAsString()) as Map)['result'] as Map;
     final newList = result['new_memories'] as List;
     expect(newList, isNotEmpty);
@@ -154,14 +164,16 @@ void main() {
 
   test('store reads the is_user column as authoritative over SPEAKER_00', () async {
     boot(ownerVoiceprint: null);
-    store.upsert(Conversation(
-      id: 'c',
-      startedAt: DateTime.now().subtract(const Duration(seconds: 5)),
-      finishedAt: DateTime.now(),
-      status: 'completed',
-      source: 'phone',
-      language: 'zh',
-    ));
+    store.upsert(
+      Conversation(
+        id: 'c',
+        startedAt: DateTime.now().subtract(const Duration(seconds: 5)),
+        finishedAt: DateTime.now(),
+        status: 'completed',
+        source: 'phone',
+        language: 'zh',
+      ),
+    );
     store.replaceSegments('c', [
       TranscriptSegment(text: 'line', isUser: false, start: 0, end: 1, speaker: 'SPEAKER_00'),
     ]);
@@ -172,14 +184,16 @@ void main() {
   test('migration backfills NULL is_user from the SPEAKER_00 convention', () async {
     // Insert a legacy row manually with a NULL column (pre-migration), mirroring
     // a row that only the convention tagged owner.
-    store.upsert(Conversation(
-      id: 'legacy',
-      startedAt: DateTime.now().subtract(const Duration(seconds: 5)),
-      finishedAt: DateTime.now(),
-      status: 'completed',
-      source: 'phone',
-      language: 'zh',
-    ));
+    store.upsert(
+      Conversation(
+        id: 'legacy',
+        startedAt: DateTime.now().subtract(const Duration(seconds: 5)),
+        finishedAt: DateTime.now(),
+        status: 'completed',
+        source: 'phone',
+        language: 'zh',
+      ),
+    );
     db.db.execute(
       "INSERT INTO transcript_segments (conversation_id, text, start, end, speaker, person_id, is_user) "
       "VALUES ('legacy', 'old', 0, 1, 'SPEAKER_00', NULL, NULL)",
