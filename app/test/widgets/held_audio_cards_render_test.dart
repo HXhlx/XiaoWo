@@ -275,7 +275,6 @@ void main() {
     expect(find.text('1h 35m on your phone'), findsOneWidget);
     expect(find.text('Process on Phone Now'), findsOneWidget);
     expect(find.text("Use This Month's Minutes"), findsNothing);
-    expect(find.text('Upgrade'), findsOneWidget);
     await _shot(tester, '03-phone-kept-no-minutes');
   });
 
@@ -319,7 +318,7 @@ void main() {
       expect(find.text('Processes free after your minutes renew on Jan 1'), findsOneWidget);
       expect(find.text("Process now uses this month's minutes, newest first."), findsNothing);
       expect(find.byKey(const Key('cloud_held_process')), findsNothing);
-      expect(find.byKey(const Key('cloud_held_upgrade')), findsOneWidget);
+      expect(find.byKey(const Key('cloud_held_upgrade')), findsNothing);
       await _shot(tester, '07-cloud-held-no-minutes');
 
       final running = _usage(_subscription(held: _held.copyWith(processing: true)));
@@ -351,8 +350,8 @@ void main() {
       await _pump(tester, HeldAudioSection(controller: controller),
           sync: _FakeSync([_kept(DateTime(2026, 12, 2, 8), 50 * 60)]), usage: usage, height: 1400);
       for (final (card, lastButton) in [
-        (const Key('phone_kept_audio_card'), const Key('phone_kept_upgrade')),
-        (const Key('cloud_held_audio_card'), const Key('cloud_held_upgrade')),
+        (const Key('phone_kept_audio_card'), const Key('phone_kept_use_minutes')),
+        (const Key('cloud_held_audio_card'), const Key('cloud_held_process')),
       ]) {
         final below = tester.getBottomLeft(find.byKey(card)).dy - tester.getBottomLeft(find.byKey(lastButton)).dy;
         expect(below, lessThanOrEqualTo(OmiSpacing.md + 1), reason: '$card ends right below its buttons');

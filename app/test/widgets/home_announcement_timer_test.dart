@@ -350,7 +350,6 @@ void _stubPlugins() {
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   const channels = [
     'flutter_foreground_task/methods',
-    'flutter.baseflow.com/geolocator',
     'flutter.baseflow.com/permissions/methods',
     'dev.fluttercommunity.plus/connectivity',
     'dev.fluttercommunity.plus/connectivity_status',

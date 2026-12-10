@@ -743,9 +743,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remembering => 'Запоминание';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Управление тарифом';
 
   @override
@@ -763,14 +760,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get upgrade => 'Повысить тариф';
-
-  @override
-  String get upgradeToUnlimited => 'Обновить до Omi Pro';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Ваш тариф включает $limit бесплатных минут в месяц. Перейдите на безлимитный тариф.';
-  }
 
   @override
   String get shareStatsMessage => 'Делюсь статистикой 小蜗! (omi.me - ваш постоянный AI-помощник)';
@@ -4406,9 +4395,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Ваше обновление до годового плана уже запланировано';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Вы на плане Безлимитный.';
-
-  @override
   String planEndedOn(String date) {
     return 'Ваш план закончился $date.\nПодпишитесь снова - с вас сразу спишется оплата за новый расчетный период.';
   }
@@ -4442,9 +4428,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Неограниченные разговоры';
-
-  @override
   String get askOmiAnything => 'Спросите 小蜗 о чём угодно о своей жизни';
 
   @override
@@ -4461,9 +4444,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Проверьте подключение и повторите попытку.';
-
-  @override
-  String get useFreePlan => 'Использовать бесплатный план';
 
   @override
   String get continueText => 'Продолжить';
@@ -13046,28 +13026,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paywallRecommended => 'Рекомендуем';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Все тарифы';
-
-  @override
-  String get paywallComparePlans => 'Посмотреть тарифы';
-
-  @override
-  String get paywallYourPlan => 'Ваш тариф';
-
-  @override
   String get paywallNotNow => 'Не сейчас';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13205,9 +13164,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Больше не упускайте ни слова.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13218,137 +13174,6 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/год',
-        'other': '/месяц',
-      },
-    );
-    return '$days дней бесплатно, затем $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Вот как работает ваша бесплатная пробная версия.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Безлимитные сводки, хранятся вечно';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Каждый разговор превращается в четкую сводку с дальнейшими шагами, чтобы ничего не упустить.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Лучшая в своем классе транскрипция';
-
-  @override
-  String get paywallTrialChipDetails => 'Улавливает больше деталей';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Различает говорящих';
-
-  @override
-  String get paywallTrialChipNoise => 'Работает в шумных помещениях';
-
-  @override
-  String get paywallTrialChipAccents => 'Распознает акценты';
-
-  @override
-  String get paywallTrialChipJargon => 'Знает ваш жаргон и имена';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Имена говорящих, определяются автоматически';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Безлимитные вопросы в каждом разговоре';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Напишите письмо с итогами этой встречи.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Есть ли противоречия с тем, что сказал Джон во вторник?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Найдите все, что может нас замедлить.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Работает с вашими любимыми приложениями';
-
-  @override
-  String get paywallTrialTodayTitle => 'Сегодня';
-
-  @override
-  String get paywallTrialTodayBody => 'Всё в Pro разблокировано.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days дней бесплатно';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days дней Omi Pro за наш счёт.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return 'Через $days дней';
-  }
-
-  @override
-  String get paywallTrialEndsBody =>
-      'Пробный период заканчивается. С вас будет списана плата, если вы не отмените подписку.';
-
-  @override
-  String get paywallTrialFeatureModels => 'Новейшие модели ИИ';
-
-  @override
-  String get paywallTrialProofLabel => 'Что говорят люди';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Безлимитный Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Оплата ежемесячно';
-
-  @override
-  String get paywallTrialBilledYearly => 'Оплата ежегодно';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Начать за $price';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Есть код Omi Pro? Введите его на следующем экране.';
-
-  @override
-  String get paywallTrialCancelNote => 'Отменить в любое время. Без комиссий и штрафов.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Пока не готовы на целый год?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Начните с месячного плана. Те же $days дней бесплатно, затем $price в месяц. Отменить можно в любой момент.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Попробовать месячный бесплатно';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Ваша $days-дневная бесплатная пробная версия Omi Pro началась.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Отмена в любой момент.';
 
   @override
   String get connectAnAgent => 'Подключить агента';
@@ -14428,29 +14253,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Готово? Нажмите кнопку ещё раз, чтобы отправить.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Попробуйте Omi Pro бесплатно $days дней';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Чтобы начать, добавьте карту. Сегодня вы ничего не платите.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return 'Через $days дней начнётся платный тариф по цене ниже, если вы не отмените раньше. Отменить можно в «Настройки > Тариф и использование».';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Получить $days дней пробно';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Начните бесплатный период на $days дней';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Включите 小蜗';
 
   @override
@@ -14458,9 +14260,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get walkthroughBackgroundRecordingNote => 'Готово. 小蜗 продолжит записывать ваши разговоры в фоне.';
-
-  @override
-  String get noThanks => 'Нет, спасибо';
 
   @override
   String get recapInTheBackground => 'На фоне';
@@ -15518,9 +15317,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get couldNotStartRecording => 'Не удалось начать запись.';
 
   @override
-  String get restorePurchasesFailed => 'Не удалось проверить ваш тарифный план.';
-
-  @override
   String get firmwareCheckFailed => 'Не удалось проверить обновления.';
 
   @override
@@ -15656,26 +15452,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Проверить';
-
-  @override
-  String get playManageSubscription => 'Управлять подпиской';
-
-  @override
-  String get playBilledByGoogle => 'Оплата через Google Play';
-
-  @override
-  String get playPurchasePending =>
-      'Платёж ожидает подтверждения. Omi Pro начнётся, как только Google Play его подтвердит.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Эта покупка в Google Play принадлежит другому аккаунту 小蜗.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'Пока не удалось подтвердить покупку. Мы попробуем снова автоматически.';
-
-  @override
-  String get playRenewalTerms =>
-      'Продлевается автоматически по указанной цене, пока вы не отмените. Управляйте подпиской или отменяйте её в Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'Недоступно на Android';
@@ -16146,16 +15922,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get firstMemoryGotYourVoice => 'Голос распознан';
 
   @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/мес.';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Экономия $percent%';
-  }
-
-  @override
   String get deviceOnboardingEndConversationSaved => 'Сохранено. Начат новый разговор.';
 
   @override
@@ -16311,11 +16077,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Смотрите, как ваши слова появляются во время разговора.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Если начать сегодня, первое списание около $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Удалить с этого телефона';

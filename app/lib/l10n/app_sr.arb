@@ -917,10 +917,6 @@
     "@remembering": {
         "description": "Remembering stat title"
     },
-    "unlimitedPlan": "Omi Pro",
-    "@unlimitedPlan": {
-        "description": "Unlimited plan name"
-    },
     "managePlan": "Управљај планом",
     "@managePlan": {
         "description": "Manage plan button"
@@ -956,20 +952,6 @@
     "upgrade": "Надогради",
     "@upgrade": {
         "description": "Upgrade button"
-    },
-    "upgradeToUnlimited": "Напредуј на Omi Pro",
-    "@upgradeToUnlimited": {
-        "description": "Message shown on locked memory items"
-    },
-    "basicPlanDesc": "Твој план укључује {limit} бесплатних минута месечно. Надогради да иде неограничено.",
-    "@basicPlanDesc": {
-        "description": "Basic plan description",
-        "placeholders": {
-            "limit": {
-                "type": "int",
-                "example": "60"
-            }
-        }
     },
     "shareStatsMessage": "Делим своје 小蜗 статистике! (omi.me - твој алати-укључени AI асистент)",
     "@shareStatsMessage": {
@@ -5047,10 +5029,6 @@
     "@upgradeAlreadyScheduled": {
         "description": "Message when upgrade is already scheduled"
     },
-    "youAreOnUnlimitedPlan": "Налазите се на плану Без ограничења.",
-    "@youAreOnUnlimitedPlan": {
-        "description": "Message showing user is on unlimited plan"
-    },
     "planEndedOn": "Ваш план је завршио дана {date}.\nПретплатите се поново - одмах ћемо вас наплатити за нов период наплате.",
     "@planEndedOn": {
         "description": "Message when plan has ended",
@@ -5088,10 +5066,6 @@
             }
         }
     },
-    "unlimitedConversations": "Неограничене разговоре",
-    "@unlimitedConversations": {
-        "description": "Feature: unlimited conversations"
-    },
     "askOmiAnything": "Питај 小蜗 било шта о својој животу",
     "@askOmiAnything": {
         "description": "Feature: ask 小蜗 anything"
@@ -5115,10 +5089,6 @@
     "checkConnectionTryAgain": "Проверите везу и покушајте поново.",
     "@checkConnectionTryAgain": {
         "description": "Message to check connection"
-    },
-    "useFreePlan": "Користи бесплатни план",
-    "@useFreePlan": {
-        "description": "Button to use free plan"
     },
     "continueText": "Настави",
     "@continueText": {
@@ -11373,14 +11343,7 @@
     "reviewProposalConflict": "Ovo se promenilo otkako je Dream to predložio, pa ništa nije primenjeno.",
     "itemLinkListTitle": "{count, plural, =0{Нема ставки} =1{1 ставка} other{{count} ставки}}",
     "paywallRecommended": "Препоручено",
-    "paywallNoPlans": "Plans aren't available right now. Try again in a minute.",
-    "paywallOtherPlans": "Погледајте све планове",
-    "paywallComparePlans": "Погледај планове",
-    "paywallYourPlan": "Ваш план",
     "paywallNotNow": "Не сада",
-    "paywallTryAgain": "Try again",
-    "paywallManageBilling": "Manage billing",
-    "paywallLoadError": "Couldn't load plans. Check your connection and try again.",
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
@@ -11423,44 +11386,7 @@
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
     "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
-    "paywallOutlineHeadline": "Никада више не пропустите ни реч.",
     "billingRecurringPrice": "{price}{interval, select, year{/година} other{/месец}}",
-    "billingTrialPrice": "{days} дана бесплатно, затим {price}{interval, select, year{/година} other{/месец}}",
-    "paywallTrialBrand": "Omi Pro",
-    "paywallTrialHeadline": "Evo kako funkcioniše vaša besplatna proba.",
-    "paywallTrialSlideSummariesTitle": "Unlimited rezimea, zauvek sačuvani",
-    "paywallTrialSlideSummariesBody": "Svaki razgovor postaje jasan rezime sa sledećim koracima, tako da ništa ne promakne.",
-    "paywallTrialSlideTranscriptionTitle": "Vrhunska transkripcija",
-    "paywallTrialChipDetails": "Hvata više detalja",
-    "paywallTrialChipSpeakers": "Razlikuje govornike",
-    "paywallTrialChipNoise": "Radi u bučnim prostorijama",
-    "paywallTrialChipAccents": "Prepoznaje akcente",
-    "paywallTrialChipJargon": "Poznaje vaš žargon i imena",
-    "paywallTrialSlideSpeakersTitle": "Imena govornika, automatski detektovana",
-    "paywallTrialSlideAskTitle": "Unlimited pitanja, u svakom razgovoru",
-    "paywallTrialBubbleFollowUp": "Sastavite prateći imejl sa ovog sastanka.",
-    "paywallTrialBubbleConflicts": "Ima li neslaganja sa onim što je Džon rekao u utorak?",
-    "paywallTrialBubbleBlockers": "Pronađite sve što bi nas moglo usporiti.",
-    "paywallTrialSlideAppsTitle": "Radi sa vašim omiljenim aplikacijama",
-    "paywallTrialTodayTitle": "Danas",
-    "paywallTrialTodayBody": "Sve u Pro je otključano.",
-    "paywallTrialFreeDaysTitle": "+ {days} dana besplatno",
-    "paywallTrialFreeDaysBody": "{days} dana Omi Pro, na naš račun.",
-    "paywallTrialInDaysTitle": "Za {days} dana",
-    "paywallTrialEndsBody": "Proba se završava. Biće vam naplaćeno osim ako ne otkažete.",
-    "paywallTrialFeatureModels": "Najnoviji AI modeli",
-    "paywallTrialProofLabel": "Šta ljudi kažu",
-    "paywallTrialFeatureAsk": "Unlimited Ask 小蜗",
-    "paywallTrialBilledMonthly": "Naplaćuje se mesečno",
-    "paywallTrialBilledYearly": "Naplaćuje se godišnje",
-    "paywallTrialCta": "Započnite za {price}",
-    "paywallTrialCodeHint": "Имате Omi Pro код? Унесите га на следећем екрану.",
-    "paywallTrialCancelNote": "Otkažite bilo kada. Bez naknada, bez penala.",
-    "paywallMonthlyFallbackTitle": "Још нисте спремни за целу годину?",
-    "paywallMonthlyFallbackTrialBody": "Почните са месечним планом. Истих {days} дана бесплатно, затим {price} месечно. Откажите било када.",
-    "paywallMonthlyFallbackTrialCta": "Испробајте месечни бесплатно",
-    "paywallTrialStarted": "Vaša {days}-dnevna besplatna proba Omi Pro je počela.",
-    "paywallCancelAnytime": "Откажите било када.",
     "connectAnAgent": "Повежите агента",
     "connectAnAgentSubtitle": "Преузмите упутство за подешавање за Claude, ChatGPT, Codex или било ког агента",
     "syncCardSyncingAmount": "Синхронизација {amount} звука",
@@ -11766,15 +11692,9 @@
     "deviceOnboardingAskNowTitle": "Postavite pitanje",
     "deviceOnboardingAskNowSubtitle": "Recite naglas. 小蜗 sluša.",
     "deviceOnboardingPressAgainHint": "Gotovo? Pritisnite dugme ponovo da pošaljete.",
-    "trialUpsellTitle": "Isprobajte Omi Pro besplatno {days} dana",
-    "trialUpsellCardNote": "Dodajte karticu da biste počeli. Danas ne plaćate ništa.",
-    "trialUpsellRenewalTerms": "Posle {days} dana počinje plaćeni plan po ceni ispod, osim ako ranije ne otkažete. Otkažite u „Подешавања > План и употреба“.",
-    "trialUpsellClaim": "Preuzmi probu od {days} dana",
-    "settingsUpgradeTrialSubtitle": "Započnite besplatnu probu od {days} dana",
     "pairingPowerOnTitle": "Uključite svoj 小蜗",
     "pairingPowerOnSubtitle": "Pritisnite dugme jednom i držite ga blizu telefona.",
     "walkthroughBackgroundRecordingNote": "To je to. 小蜗 će nastaviti da snima vaše razgovore u pozadini.",
-    "noThanks": "Ne, hvala",
     "recapInTheBackground": "У позадини",
     "retentionOfferAccept": "Остани уз {percent}% попуста",
     "retentionOfferBody": "Остани и плаћај {price} месечно наредних {months} месеца.",
@@ -12176,7 +12096,6 @@
     "finishFailed": "Није успело. Ваш звук је безбедан.",
     "micBlockedCannotRecord": "За снимање дозволите приступ микрофону.",
     "couldNotStartRecording": "Снимање није могло да почне.",
-    "restorePurchasesFailed": "Ваш план није могао да се провери.",
     "firmwareCheckFailed": "Провера ажурирања није успела.",
     "conversationStillPublic": "Још увек је дељен линком.",
     "goalSaveFailed": "Циљ није могао да се сачува.",
@@ -12218,12 +12137,6 @@
     "quietPayerTitle": "Нема снимака 5 дана",
     "quietPayerMessage": "Проверите свој 小蜗.",
     "quietPayerCheck": "Провери",
-    "playManageSubscription": "Управљај претплатом",
-    "playBilledByGoogle": "Наплаћује се преко Google Play-а",
-    "playPurchasePending": "Плаћање је на чекању. Omi Pro почиње када га Google Play потврди.",
-    "playPurchaseOtherAccount": "Ова куповина на Google Play-у припада другом 小蜗 налогу.",
-    "playPurchaseNotConfirmed": "Куповину још нисмо могли да потврдимо. Покушаћемо поново аутоматски.",
-    "playRenewalTerms": "Аутоматски се обнавља по приказаној цени док не откажете. Управљајте или откажите било када на Google Play-у.",
     "playPaidAppUnavailable": "Није доступно на Android-у",
     "pageNotAvailableInApp": "Ова страница није доступна у апликацији.",
     "shopOrderPlacedCheckEmail": "Поруџбина је послата. Потврду потражите у е-пошти.",
@@ -12297,7 +12210,6 @@
     "deviceOnboardingDoubleTapMute": "Искључи / Укључи звук",
     "consentPromisesTitle": "Ваши разговори остају ваши",
     "firstMemoryGotYourVoice": "Глас је препознат",
-    "paywallTrialPerMonth": "{price}/мес.",
     "firstMemoryKeepTalking": "Наставите да говорите…",
     "pairingPickerClosed": "Прозор за упаривање је затворен.",
     "syncCardNoNewRecordings": "Нема нових снимака за синхронизацију",
@@ -12305,7 +12217,6 @@
     "pairingSetupFailed": "Подешавање није завршено. Држите уређај близу телефона и покушајте поново.",
     "consentPromiseOpenSource": "Оми је отвореног кода, па свако може да провери шта ради.",
     "deviceCatchUpFromOmi": "са вашег Омија",
-    "paywallTrialSavePercent": "Уштедите {percent}%",
     "localAudioKeepDays": "{days} дана",
     "permissionPrimingNotificationsSample": "Ваш разговор са Семом: 3 подсетника за слање",
     "firstMemoryListeningDevice": "Слушање преко уређаја Оми",
@@ -12398,7 +12309,6 @@
     "recapNotifyBody": "小蜗 даје резиме твог дана: најважнији тренуци, одлуке и задаци. Укључи обавештења да би добио сваки резиме чим буде спреман.",
     "recapNotifyAllow": "Укључи обавештења",
     "livePreviewLiveTextReason": "Гледајте како се ваше речи појављују док говорите.",
-    "paywallTrialFirstChargeOn": "Ако почнете данас, прва наплата око {date}",
     "storageDeleteFromPhone": "Обриши са овог телефона",
     "storageDeleteFromOmi": "Обриши са вашег 小蜗",
     "storageDeletePhoneTitle": "Обрисати {duration} са овог телефона?",

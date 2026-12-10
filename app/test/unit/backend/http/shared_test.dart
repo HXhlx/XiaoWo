@@ -56,52 +56,15 @@ void main() {
   });
 
   group('storefront region header', () {
-    tearDown(resetPlayStorefrontRegion);
-
-    test('Android sends Play\'s billing country once read', () async {
-      debugUsesPlayRegion = true;
-      await loadPlayStorefrontRegion(read: () async => 'gb');
-      final headers = await buildHeaders(requireAuthCheck: false);
-      expect(headers[storefrontRegionHeader], 'GB');
+    test('the region is the device locale region, an ISO country code or none', () {
+      expect(deviceStorefrontRegion('us'), 'US');
+      expect(deviceStorefrontRegion('jp'), 'JP');
+      expect(deviceStorefrontRegion(''), isNull);
+      expect(deviceStorefrontRegion('USA'), isNull);
+      expect(storefrontRegion(), deviceStorefrontRegion());
     });
 
-    test('Android sends no region, never the locale, while Play has not answered, and retries', () async {
-      debugUsesPlayRegion = true;
-      var reads = 0;
-      await loadPlayStorefrontRegion(read: () async {
-        reads++;
-        throw StateError('no Play');
-      });
-      expect((await buildHeaders(requireAuthCheck: false)).containsKey(storefrontRegionHeader), isFalse);
-      await loadPlayStorefrontRegion(read: () async {
-        reads++;
-        return '';
-      });
-      expect(storefrontRegion(), isNull);
-      await loadPlayStorefrontRegion(read: () async {
-        reads++;
-        return 'JP';
-      });
-      expect(reads, 3);
-      expect(storefrontRegion(), 'JP');
-    });
-
-    test('Android reads Play once after a success', () async {
-      debugUsesPlayRegion = true;
-      var reads = 0;
-      Future<String> read() async {
-        reads++;
-        return 'DE';
-      }
-
-      await loadPlayStorefrontRegion(read: read);
-      await loadPlayStorefrontRegion(read: read);
-      expect(reads, 1);
-    });
-
-    test('other platforms send the locale region and never ask Play', () async {
-      debugUsesPlayRegion = false;
-      await loadPlayStorefrontRegion(read: () async => fail('Play must not be read'));
+    test('the header carries the device locale region, and is absent when it names none', () async {
       final headers = await buildHeaders(requireAuthCheck: false);
       expect(headers[storefrontRegionHeader], deviceStorefrontRegion());
     });

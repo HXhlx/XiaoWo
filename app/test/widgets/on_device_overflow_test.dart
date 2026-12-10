@@ -30,7 +30,7 @@ import 'package:omi/services/on_device/on_device_transcription_controller.dart';
 import 'package:omi/services/on_device/phone_power_source.dart';
 
 import '../support/on_device_fakes.dart';
-import 'storefront_plans_content_test.dart' as renders;
+import '../support/sheet_render.dart' as renders;
 
 final l10n = lookupAppLocalizations(const Locale('en'));
 

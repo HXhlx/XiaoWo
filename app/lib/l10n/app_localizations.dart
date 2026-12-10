@@ -1617,12 +1617,6 @@ abstract class AppLocalizations {
   /// **'Remembering'**
   String get remembering;
 
-  /// Plan name shown after a successful purchase; Omi Pro is a product name and is not translated
-  ///
-  /// In en, this message translates to:
-  /// **'Omi Pro'**
-  String get unlimitedPlan;
-
   /// Manage plan button
   ///
   /// In en, this message translates to:
@@ -1652,18 +1646,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upgrade'**
   String get upgrade;
-
-  /// Message shown on locked memory items
-  ///
-  /// In en, this message translates to:
-  /// **'Upgrade to Omi Pro'**
-  String get upgradeToUnlimited;
-
-  /// Basic plan description
-  ///
-  /// In en, this message translates to:
-  /// **'Your plan includes {limit} free minutes per month. Upgrade to go unlimited.'**
-  String basicPlanDesc(int limit);
 
   /// Share stats base message
   ///
@@ -8403,12 +8385,6 @@ abstract class AppLocalizations {
   /// **'Your upgrade to the annual plan is already scheduled'**
   String get upgradeAlreadyScheduled;
 
-  /// Message showing user is on unlimited plan
-  ///
-  /// In en, this message translates to:
-  /// **'You are on the Unlimited Plan.'**
-  String get youAreOnUnlimitedPlan;
-
   /// Message when plan has ended
   ///
   /// In en, this message translates to:
@@ -8451,12 +8427,6 @@ abstract class AppLocalizations {
   /// **'Your plan renews on {date}.'**
   String planRenewsOn(String date);
 
-  /// Feature: unlimited conversations
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited conversations'**
-  String get unlimitedConversations;
-
   /// Feature: ask 小蜗 anything
   ///
   /// In en, this message translates to:
@@ -8492,12 +8462,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again.'**
   String get checkConnectionTryAgain;
-
-  /// Button to use free plan
-  ///
-  /// In en, this message translates to:
-  /// **'Use Free Plan'**
-  String get useFreePlan;
 
   /// Continue button text
   ///
@@ -23271,53 +23235,11 @@ abstract class AppLocalizations {
   /// **'Recommended'**
   String get paywallRecommended;
 
-  /// Empty state when the plans list has no tiers.
-  ///
-  /// In en, this message translates to:
-  /// **'Plans aren\'t available right now. Try again in a minute.'**
-  String get paywallNoPlans;
-
-  /// Collapsed section that reveals the rest of the plan ladder.
-  ///
-  /// In en, this message translates to:
-  /// **'See all plans'**
-  String get paywallOtherPlans;
-
-  /// Primary button on the usage banner.
-  ///
-  /// In en, this message translates to:
-  /// **'See plans'**
-  String get paywallComparePlans;
-
-  /// Badge on the tier card for the plan the person already has.
-  ///
-  /// In en, this message translates to:
-  /// **'Your plan'**
-  String get paywallYourPlan;
-
   /// Secondary button on the usage banner.
   ///
   /// In en, this message translates to:
   /// **'Not now'**
   String get paywallNotNow;
-
-  /// Retry button when the plans sheet fails to load.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get paywallTryAgain;
-
-  /// Button that opens billing management.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage billing'**
-  String get paywallManageBilling;
-
-  /// Plans sheet error copy. The retry button is separate.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t load plans. Check your connection and try again.'**
-  String get paywallLoadError;
 
   /// Title of the new plans sheet. The previous sheet keeps Plans & Billing.
   ///
@@ -23571,233 +23493,11 @@ abstract class AppLocalizations {
   /// **'Tip: Enable 小蜗 in Shortcuts → Siri.'**
   String get firstCaptureSiriTip;
 
-  /// Headline of the Outline paywall variant (mobile paywall A/B test)
-  ///
-  /// In en, this message translates to:
-  /// **'Never miss a word again.'**
-  String get paywallOutlineHeadline;
-
   /// Recurring catalog total with an unambiguous formatted currency amount; interval is month or year
   ///
   /// In en, this message translates to:
   /// **'{price}{interval, select, year{/year} other{/month}}'**
   String billingRecurringPrice(String price, String interval);
-
-  /// Trial disclosure showing the exact recurring catalog total and billing interval after the trial
-  ///
-  /// In en, this message translates to:
-  /// **'{days} days free, then {price}{interval, select, year{/year} other{/month}}'**
-  String billingTrialPrice(int days, String price, String interval);
-
-  /// Paywall header: plan name
-  ///
-  /// In en, this message translates to:
-  /// **'Omi Pro'**
-  String get paywallTrialBrand;
-
-  /// Paywall headline
-  ///
-  /// In en, this message translates to:
-  /// **'Here\'s how your free trial works.'**
-  String get paywallTrialHeadline;
-
-  /// Paywall carousel caption
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited summaries, kept forever'**
-  String get paywallTrialSlideSummariesTitle;
-
-  /// Paywall carousel card body
-  ///
-  /// In en, this message translates to:
-  /// **'Every conversation becomes a clean summary with next steps, so nothing slips.'**
-  String get paywallTrialSlideSummariesBody;
-
-  /// Paywall carousel caption
-  ///
-  /// In en, this message translates to:
-  /// **'Best-in-class transcription'**
-  String get paywallTrialSlideTranscriptionTitle;
-
-  /// Paywall chip
-  ///
-  /// In en, this message translates to:
-  /// **'Catches more details'**
-  String get paywallTrialChipDetails;
-
-  /// Paywall chip
-  ///
-  /// In en, this message translates to:
-  /// **'Tells speakers apart'**
-  String get paywallTrialChipSpeakers;
-
-  /// Paywall chip
-  ///
-  /// In en, this message translates to:
-  /// **'Works in noisy rooms'**
-  String get paywallTrialChipNoise;
-
-  /// Paywall chip
-  ///
-  /// In en, this message translates to:
-  /// **'Handles accents'**
-  String get paywallTrialChipAccents;
-
-  /// Paywall chip
-  ///
-  /// In en, this message translates to:
-  /// **'Knows your jargon and names'**
-  String get paywallTrialChipJargon;
-
-  /// Paywall carousel caption
-  ///
-  /// In en, this message translates to:
-  /// **'Speaker names, detected automatically'**
-  String get paywallTrialSlideSpeakersTitle;
-
-  /// Paywall carousel caption
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited questions, across every conversation'**
-  String get paywallTrialSlideAskTitle;
-
-  /// Paywall example question
-  ///
-  /// In en, this message translates to:
-  /// **'Draft a follow-up email from this meeting.'**
-  String get paywallTrialBubbleFollowUp;
-
-  /// Paywall example question
-  ///
-  /// In en, this message translates to:
-  /// **'Any conflicts with what John said on Tuesday?'**
-  String get paywallTrialBubbleConflicts;
-
-  /// Paywall example question
-  ///
-  /// In en, this message translates to:
-  /// **'Find anything that could slow us down.'**
-  String get paywallTrialBubbleBlockers;
-
-  /// Paywall carousel caption
-  ///
-  /// In en, this message translates to:
-  /// **'Works with your favorite apps'**
-  String get paywallTrialSlideAppsTitle;
-
-  /// Paywall timeline row title
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get paywallTrialTodayTitle;
-
-  /// Paywall timeline row body
-  ///
-  /// In en, this message translates to:
-  /// **'Everything in Pro is unlocked.'**
-  String get paywallTrialTodayBody;
-
-  /// Paywall timeline row title
-  ///
-  /// In en, this message translates to:
-  /// **'+ {days} days free'**
-  String paywallTrialFreeDaysTitle(int days);
-
-  /// Paywall timeline row body
-  ///
-  /// In en, this message translates to:
-  /// **'{days} days of Omi Pro, on us.'**
-  String paywallTrialFreeDaysBody(int days);
-
-  /// Paywall timeline row title
-  ///
-  /// In en, this message translates to:
-  /// **'In {days} days'**
-  String paywallTrialInDaysTitle(int days);
-
-  /// Paywall timeline row body
-  ///
-  /// In en, this message translates to:
-  /// **'Trial ends. You\'ll be charged unless you cancel.'**
-  String get paywallTrialEndsBody;
-
-  /// Paywall feature row
-  ///
-  /// In en, this message translates to:
-  /// **'The latest AI models'**
-  String get paywallTrialFeatureModels;
-
-  /// Small label above two published customer quotes on the free-trial paywall. The quotes themselves stay in English.
-  ///
-  /// In en, this message translates to:
-  /// **'What people say'**
-  String get paywallTrialProofLabel;
-
-  /// Paywall feature row
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited Ask 小蜗'**
-  String get paywallTrialFeatureAsk;
-
-  /// Paywall plan card footnote
-  ///
-  /// In en, this message translates to:
-  /// **'Billed monthly'**
-  String get paywallTrialBilledMonthly;
-
-  /// Paywall plan card footnote
-  ///
-  /// In en, this message translates to:
-  /// **'Billed yearly'**
-  String get paywallTrialBilledYearly;
-
-  /// Paywall primary button; price is a currency-safe formatted zero amount supplied by the catalog formatter
-  ///
-  /// In en, this message translates to:
-  /// **'Try for {price}'**
-  String paywallTrialCta(String price);
-
-  /// Trial paywall line under the Try button: a prepaid or promo code is entered on the Stripe checkout screen that opens next
-  ///
-  /// In en, this message translates to:
-  /// **'Have an Omi Pro code? Add it on the next screen.'**
-  String get paywallTrialCodeHint;
-
-  /// Paywall footnote
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel anytime. No fees, no penalties.'**
-  String get paywallTrialCancelNote;
-
-  /// Title of the sheet shown on the trial paywall after the reader left the yearly checkout without buying.
-  ///
-  /// In en, this message translates to:
-  /// **'Not ready for a year?'**
-  String get paywallMonthlyFallbackTitle;
-
-  /// Body of that sheet when the reader can still get the free trial. days is the trial length, price is the monthly price with currency, e.g. US$29.99.
-  ///
-  /// In en, this message translates to:
-  /// **'Start monthly instead. Same {days} days free, then {price} a month. Cancel anytime.'**
-  String paywallMonthlyFallbackTrialBody(int days, String price);
-
-  /// Button on that sheet: opens the monthly checkout with the free trial.
-  ///
-  /// In en, this message translates to:
-  /// **'Try monthly free'**
-  String get paywallMonthlyFallbackTrialCta;
-
-  /// Toast after a trial checkout completes; days is the trial length
-  ///
-  /// In en, this message translates to:
-  /// **'Your {days}-day free trial of Omi Pro has started.'**
-  String paywallTrialStarted(int days);
-
-  /// Caption under the upgrade button on the Outline paywall variant
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel anytime.'**
-  String get paywallCancelAnytime;
 
   /// Settings row that opens the web developer home, where users get copy-paste setup prompts and keys for AI agents (Claude, ChatGPT, Codex, ...)
   ///
@@ -25611,36 +25311,6 @@ abstract class AppLocalizations {
   /// **'Done? Press the button again to send.'**
   String get deviceOnboardingPressAgainHint;
 
-  /// Pocket onboarding arm: trialUpsellTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Try Omi Pro free for {days} days'**
-  String trialUpsellTitle(int days);
-
-  /// 30-day trial offer sheet: card needed, nothing charged today. Scrolls with the title.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a card to start. You pay nothing today.'**
-  String get trialUpsellCardNote;
-
-  /// 30-day trial offer sheet: automatic paid renewal and where to cancel. Pinned directly above the price line and Claim button.
-  ///
-  /// In en, this message translates to:
-  /// **'After {days} days, your paid plan starts at the price below unless you cancel first. Cancel in Settings > Plan & Usage.'**
-  String trialUpsellRenewalTerms(int days);
-
-  /// Pocket onboarding arm: trialUpsellClaim
-  ///
-  /// In en, this message translates to:
-  /// **'Claim my {days}-day trial'**
-  String trialUpsellClaim(int days);
-
-  /// Pocket onboarding arm: settingsUpgradeTrialSubtitle
-  ///
-  /// In en, this message translates to:
-  /// **'Start your {days}-day free trial'**
-  String settingsUpgradeTrialSubtitle(int days);
-
   /// Pocket onboarding arm: pairingPowerOnTitle
   ///
   /// In en, this message translates to:
@@ -25658,12 +25328,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That\'s it. 小蜗 will keep recording your conversations in the background.'**
   String get walkthroughBackgroundRecordingNote;
-
-  /// Pocket onboarding arm: noThanks
-  ///
-  /// In en, this message translates to:
-  /// **'No thanks'**
-  String get noThanks;
 
   /// Daily recap section listing the day's background conversations, which Home no longer shows
   ///
@@ -27267,12 +26931,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t start recording.'**
   String get couldNotStartRecording;
 
-  /// Error toast after Restore Purchases when the app could not reach the server to read the plan. Shown with a Try Again button. Must never imply the user is on the free plan.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t check your plan.'**
-  String get restorePurchasesFailed;
-
   /// Error state on the device firmware page when the update check got no answer (offline, server error). Shown with a Try Again button, instead of 'up to date'.
   ///
   /// In en, this message translates to:
@@ -27518,42 +27176,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check'**
   String get quietPayerCheck;
-
-  /// Google Play Billing (Android): playManageSubscription
-  ///
-  /// In en, this message translates to:
-  /// **'Manage subscription'**
-  String get playManageSubscription;
-
-  /// Google Play Billing (Android): playBilledByGoogle
-  ///
-  /// In en, this message translates to:
-  /// **'Billed by Google Play'**
-  String get playBilledByGoogle;
-
-  /// Google Play Billing (Android): playPurchasePending
-  ///
-  /// In en, this message translates to:
-  /// **'Your payment is pending. Omi Pro starts as soon as Google Play confirms it.'**
-  String get playPurchasePending;
-
-  /// Google Play Billing (Android): playPurchaseOtherAccount
-  ///
-  /// In en, this message translates to:
-  /// **'This Google Play purchase belongs to another 小蜗 account.'**
-  String get playPurchaseOtherAccount;
-
-  /// Google Play Billing (Android): playPurchaseNotConfirmed
-  ///
-  /// In en, this message translates to:
-  /// **'We couldn\'t confirm your purchase yet. We\'ll try again automatically.'**
-  String get playPurchaseNotConfirmed;
-
-  /// Google Play Billing (Android): auto-renewal and where to cancel, under the Play purchase button
-  ///
-  /// In en, this message translates to:
-  /// **'Renews automatically at the price shown until you cancel. Manage or cancel anytime in Google Play.'**
-  String get playRenewalTerms;
 
   /// Disabled action on a paid Marketplace app for a reader who buys through Google Play: it cannot be bought in the Android app
   ///
@@ -28299,18 +27921,6 @@ abstract class AppLocalizations {
   /// **'Got your voice'**
   String get firstMemoryGotYourVoice;
 
-  /// Big price on a paywall plan card, as a per-month amount. {price} is a formatted amount like 'US$22.49'. Keep it short; it sits in a half-width card.
-  ///
-  /// In en, this message translates to:
-  /// **'{price}/mo'**
-  String paywallTrialPerMonth(String price);
-
-  /// Green note on the yearly plan card: how much cheaper yearly is than paying monthly. {percent} is a whole number like 25.
-  ///
-  /// In en, this message translates to:
-  /// **'Save {percent}%'**
-  String paywallTrialSavePercent(int percent);
-
   /// Shown for a moment in the device tour after the user double-taps their 小蜗 with 'End conversation' chosen: the current conversation was saved and a new one began. Must fit one line.
   ///
   /// In en, this message translates to:
@@ -28598,12 +28208,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See your words appear as you talk.'**
   String get livePreviewLiveTextReason;
-
-  /// Trial paywall, beside Start Free Trial at the largest text sizes: an estimate of the first charge date if the reader starts the free trial today, in the reader's locale
-  ///
-  /// In en, this message translates to:
-  /// **'If you start today, first charge around {date}'**
-  String paywallTrialFirstChargeOn(String date);
 
   /// Manage Storage sheet, under 'Not uploaded yet': destructive row that deletes only the not-yet-uploaded audio stored on this phone (not the audio still on the 小蜗 pendant).
   ///

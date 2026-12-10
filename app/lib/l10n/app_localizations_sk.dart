@@ -744,9 +744,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get remembering => 'Pamätanie';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Spravovať plán';
 
   @override
@@ -764,14 +761,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get upgrade => 'Upgradovať';
-
-  @override
-  String get upgradeToUnlimited => 'Upgrade na Omi Pro';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Váš plán zahŕňa $limit bezplatných minút mesačne. Upgradujte na neobmedzený.';
-  }
 
   @override
   String get shareStatsMessage => 'Zdieľam svoje štatistiky 小蜗! (omi.me - váš AI asistent vždy po ruke)';
@@ -4393,9 +4382,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Váš upgrade na ročný plán je už naplánovaný';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Ste na pláne Unlimited.';
-
-  @override
   String planEndedOn(String date) {
     return 'Váš plán skončil $date.\nZnova sa prihláste teraz - budete okamžite účtovaní za nové fakturačné obdobie.';
   }
@@ -4429,9 +4415,6 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Neobmedzené konverzácie';
-
-  @override
   String get askOmiAnything => 'Opýtajte sa 小蜗 čokoľvek o svojom živote';
 
   @override
@@ -4448,9 +4431,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Skontrolujte pripojenie a skúste to znova.';
-
-  @override
-  String get useFreePlan => 'Použiť bezplatný plán';
 
   @override
   String get continueText => 'Pokračovať';
@@ -13001,28 +12981,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get paywallRecommended => 'Odporúčané';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Zobraziť všetky plány';
-
-  @override
-  String get paywallComparePlans => 'Zobraziť programy';
-
-  @override
-  String get paywallYourPlan => 'Váš plán';
-
-  @override
   String get paywallNotNow => 'Teraz nie';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13161,9 +13120,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Už vám neunikne ani slovo.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13174,136 +13130,6 @@ class AppLocalizationsSk extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/rok',
-        'other': '/mesiac',
-      },
-    );
-    return '$days dní zadarmo, potom $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Takto funguje vaša bezplatná skúšobná verzia.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Neobmedzené súhrny, uchované navždy';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Každá konverzácia sa premení na prehľadný súhrn s ďalšími krokmi, takže nič neunikne.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Najlepšia transkripcia vo svojej triede';
-
-  @override
-  String get paywallTrialChipDetails => 'Zachytí viac detailov';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Rozlišuje rečníkov';
-
-  @override
-  String get paywallTrialChipNoise => 'Funguje v hlučných miestnostiach';
-
-  @override
-  String get paywallTrialChipAccents => 'Zvláda prízvuky';
-
-  @override
-  String get paywallTrialChipJargon => 'Pozná váš žargón a mená';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Mená rečníkov, detekované automaticky';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Neobmedzené otázky, naprieč každou konverzáciou';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Navrhnite následný e-mail z tohto stretnutia.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Nejaké rozpory s tým, čo povedal John v utorok?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Nájdite čokoľvek, čo by nás mohlo spomaliť.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Funguje s vašimi obľúbenými aplikáciami';
-
-  @override
-  String get paywallTrialTodayTitle => 'Dnes';
-
-  @override
-  String get paywallTrialTodayBody => 'Všetko v Pro je odomknuté.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days dní zadarmo';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days dní Omi Pro, na nás.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return 'Za $days dní';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'Skúšobná verzia končí. Budete spoplatnení, pokiaľ nezrušíte.';
-
-  @override
-  String get paywallTrialFeatureModels => 'Najnovšie modely AI';
-
-  @override
-  String get paywallTrialProofLabel => 'Čo hovoria ľudia';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Neobmedzené Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Účtované mesačne';
-
-  @override
-  String get paywallTrialBilledYearly => 'Účtované ročne';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Začnite za $price';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Máte kód Omi Pro? Zadajte ho na ďalšej obrazovke.';
-
-  @override
-  String get paywallTrialCancelNote => 'Zrušiť kedykoľvek. Žiadne poplatky, žiadne pokuty.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Celý rok je zatiaľ priveľa?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Začnite mesačným plánom. Rovnakých $days dní zadarmo, potom $price mesačne. Zrušte kedykoľvek.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Vyskúšať mesačný zadarmo';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Vaša $days-dňová bezplatná skúška Omi Pro sa začala.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Zrušte kedykoľvek.';
 
   @override
   String get connectAnAgent => 'Pripojiť agenta';
@@ -14381,29 +14207,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Hotovo? Stlačte tlačidlo znova na odoslanie.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Vyskúšajte Omi Pro zadarmo na $days dní';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Na začiatok pridajte kartu. Dnes nič neplatíte.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return 'Po $days dňoch sa začne platený plán za cenu nižšie, ak predtým nezrušíte. Zrušiť môžete v „Nastavenia > Plán a využitie“.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Chcem skúšobné obdobie $days dní';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Začnite skúšobné obdobie $days dní zadarmo';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Zapnite 小蜗';
 
   @override
@@ -14411,9 +14214,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get walkthroughBackgroundRecordingNote => 'To je všetko. 小蜗 bude ďalej nahrávať vaše rozhovory na pozadí.';
-
-  @override
-  String get noThanks => 'Nie, ďakujem';
 
   @override
   String get recapInTheBackground => 'V pozadí';
@@ -15470,9 +15270,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get couldNotStartRecording => 'Nahrávanie sa nepodarilo spustiť.';
 
   @override
-  String get restorePurchasesFailed => 'Nepodarilo sa skontrolovať váš plán.';
-
-  @override
   String get firmwareCheckFailed => 'Nepodarilo sa skontrolovať aktualizácie.';
 
   @override
@@ -15606,25 +15403,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Skontrolovať';
-
-  @override
-  String get playManageSubscription => 'Spravovať predplatné';
-
-  @override
-  String get playBilledByGoogle => 'Účtované cez Google Play';
-
-  @override
-  String get playPurchasePending => 'Platba čaká. Omi Pro začne, keď ju Google Play potvrdí.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Tento nákup v Google Play patrí inému účtu 小蜗.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'Nákup sa zatiaľ nepodarilo potvrdiť. Skúsime to znova automaticky.';
-
-  @override
-  String get playRenewalTerms =>
-      'Automaticky sa obnovuje za uvedenú cenu, kým ho nezrušíte. Spravovať alebo zrušiť ho môžete kedykoľvek v Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'Na Androide nie je k dispozícii';
@@ -16094,16 +15872,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get firstMemoryGotYourVoice => 'Váš hlas je rozpoznaný';
 
   @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/mes.';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Ušetríte $percent%';
-  }
-
-  @override
   String get deviceOnboardingEndConversationSaved => 'Uložené. Začala sa nová konverzácia.';
 
   @override
@@ -16258,11 +16026,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Pozerajte, ako sa vaše slová objavujú počas rozprávania.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Ak začnete dnes, prvá platba okolo $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Odstrániť z tohto telefónu';

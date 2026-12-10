@@ -39,9 +39,6 @@ void main() {
     // still ships. Registered here and listed in the phase report; the ARB is
     // not edited in this phase. Format: '<locale>:<key>' -> current value.
     const pending = <String, String>{
-      'zh:playPurchasePending': '付款待处理。Google Play 确认后 Omi Pro 即会开始。',
-      'en:unlimitedPlan': 'Omi Pro',
-      'en:upgradeToUnlimited': 'Upgrade to Omi Pro',
       'en:upgradeToPro': 'Upgrade to Omi Pro',
       'en:getOmiUnlimitedFree': 'Get Omi Pro for free by contributing your data to train AI models.',
       'en:considerOmiCloud': 'Consider using Omi Cloud for better performance.',
@@ -49,10 +46,6 @@ void main() {
       'en:getFreeUnlimitedAccess': 'Get Omi Pro Free',
       'en:chatAppsPartOfPro': 'Chat apps are part of Omi Pro',
       'en:chatAppsLocked': 'Requires Omi Pro',
-      'en:paywallTrialBrand': 'Omi Pro',
-      'en:paywallTrialFreeDaysBody': '{days} days of Omi Pro, on us.',
-      'en:paywallTrialCodeHint': 'Have an Omi Pro code? Add it on the next screen.',
-      'en:paywallTrialStarted': 'Your {days}-day free trial of Omi Pro has started.',
       'en:chatAppsChannelPlanRequired': 'Available on Omi Pro',
       'en:onDeviceUpgradeBody': 'Upgrade to Omi Pro for speaker separation and higher accuracy',
       'en:onDeviceSummarizedByCloud': 'Summarized by Omi Cloud',
@@ -60,9 +53,7 @@ void main() {
       'en:onDeviceRedoWithCloud': 'Redo with Omi Cloud',
       'en:onDeviceRedoHint': 'Upgrade to Omi Pro for speaker separation and higher accuracy',
       'en:onDeviceSummariesCloud': 'By Omi Cloud',
-      'en:trialUpsellTitle': 'Try Omi Pro free for {days} days',
       'en:omiProPlanName': 'Omi Pro',
-      'en:playPurchasePending': 'Your payment is pending. Omi Pro starts as soon as Google Play confirms it.',
     };
 
     final currentHits = {
