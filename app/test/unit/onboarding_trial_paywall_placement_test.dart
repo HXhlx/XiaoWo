@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -36,6 +35,25 @@ Future<void> _turns([int count = 20]) async {
 String _uidIn(String arm, {int from = 0}) {
   for (var i = from;; i++) {
     if (OnboardingTrialPaywallPlacement.armFor('reader-$i') == arm) return 'reader-$i';
+  }
+}
+
+/// Records what the analytics manager flushes through the delivery/identity seam,
+/// standing in for the removed PostHog MethodChannel (owner's 2026-12-09 decision).
+class _RecordingTrialAdapter extends LocalLogAnalyticsAdapter {
+  _RecordingTrialAdapter(this.delivered, this.superProps, {super.omiFlags, super.exposedFlags});
+  final List<Map> delivered;
+  final Map<String, Object> superProps;
+  @override
+  Future<void> deliver({required String eventName, required Map<String, Object> properties}) async {
+    delivered.add({'eventName': eventName, 'properties': Map.of(properties)});
+    return super.deliver(eventName: eventName, properties: properties);
+  }
+
+  @override
+  void registerSuperProperties(Map<String, Object> properties) {
+    superProps.addAll(properties);
+    super.registerSuperProperties(properties);
   }
 }
 
@@ -370,33 +388,26 @@ void main() {
   // The real adapter and the flag store's answer shape: every registered key comes back for the
   // account, with `enabled: false` for an inactive rule and for an account the rule leaves out.
   group('through the real flag adapter', () {
-    late List<MethodCall> calls;
+    late List<Map> calls;
+    late Map<String, Object> superProps;
     Map<String, OmiFlag>? store;
     var refreshes = 0;
 
     Future<void> signIn(String uid) async {
       calls = [];
+      superProps = {};
       refreshes = 0;
-      String? distinctId;
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
-        const MethodChannel('posthog_flutter'),
-        (call) async {
-          calls.add(call);
-          if (call.method == 'identify') distinctId = (call.arguments as Map)['userId'] as String?;
-          if (call.method == 'reset') distinctId = null;
-          if (call.method == 'distinctId') return distinctId ?? 'anonymous';
-          return null;
-        },
-      );
+      // PostHog was removed with the external SDKs (owner's 2026-12-09
+      // decision). The local adapter delivers every event through the same
+      // delivery seam, so `calls` records the flushed event properties instead
+      // of a PostHog MethodChannel.
       AnalyticsManager.resetForTesting();
       PackageInfo.setMockInitialValues(
           appName: 'Test', packageName: 'test', version: '1', buildNumber: '1', buildSignature: '');
-      AnalyticsManager.configure(LocalLogAnalyticsAdapter(
-          omiFlags: () async {
-            refreshes++;
-            return store;
-          },
-          exposedFlags: const {_flag}));
+      AnalyticsManager.configure(_RecordingTrialAdapter(calls, superProps, omiFlags: () async {
+        refreshes++;
+        return store;
+      }, exposedFlags: const {_flag}));
       await AnalyticsManager.init();
       AnalyticsManager().bindIdentity(uid);
       for (var i = 0; i < 50 && AnalyticsManager.settledIdentity.value != uid; i++) {
@@ -405,10 +416,7 @@ void main() {
       expect(AnalyticsManager.settledIdentity.value, uid);
     }
 
-    List<Map> captures() => [
-          for (final call in calls)
-            if (call.method == 'capture') call.arguments as Map,
-        ];
+    List<Map> captures() => calls;
 
     /// The app's own lookup, with nothing injected; returns once the store was asked and answered.
     Future<void> lookUp(String uid) async {
@@ -424,11 +432,7 @@ void main() {
     const on = (enabled: true, variant: null, payloadJson: null);
     const off = (enabled: false, variant: null, payloadJson: null);
 
-    tearDown(() {
-      AnalyticsManager.resetForTesting();
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(const MethodChannel('posthog_flutter'), null);
-    });
+    tearDown(AnalyticsManager.resetForTesting);
 
     test('a fresh answer from an active rule enrolls the account in its half', () async {
       for (final arm in [SignupOffers.afterConnect, SignupOffers.atSignup]) {
@@ -522,11 +526,7 @@ void main() {
       final properties = exposure['properties'] as Map;
       expect(properties[r'$feature_flag'], _flag);
       expect(properties[r'$feature_flag_response'], 'after_connect');
-      final registered = {
-        for (final call in calls)
-          if (call.method == 'register') (call.arguments as Map)['key']: (call.arguments as Map)['value'],
-      };
-      expect(registered['\$feature/$_flag'], 'after_connect');
+      expect(superProps['\$feature/$_flag'], 'after_connect');
     });
 
     test('an exposure from before the identity settled is sent after, as that account, with its own time', () async {
