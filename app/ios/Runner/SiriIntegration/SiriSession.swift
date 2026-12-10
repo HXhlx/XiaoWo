@@ -1,8 +1,6 @@
 #if compiler(>=6.4)
 import Foundation
 import Security
-import FirebaseAuth
-import FirebaseCore
 import UIKit
 
 /// A short-lived mirror lets an intent run before the Flutter engine exists.
@@ -110,46 +108,36 @@ final class SiriSession {
         return SecItemCopyMatching(query as CFDictionary, nil) == errSecSuccess
     }
 
-    /// Pinned FirebaseAuth 11.10.0, Auth.swift:1671-1705, enqueues saved-user
-    /// Keychain hydration on kAuthGlobalWorkQueue. Auth.swift:174-178 makes
-    /// currentUser synchronize on that same queue, so this read waits
-    /// for the initial hydration attempt. A locked Keychain is the exception:
-    /// Firebase retries after protected data becomes available, and Siri must
-    /// deny temporarily without destroying the signed-in account's index.
-    func requireFirebaseOwner(_ uid: String) throws -> User? {
+    /// Whether the Siri session's owner is still the one mirrored in the shared
+    /// defaults. Firebase Auth was removed with the external SDKs; the mirrored
+    /// config (written by the Flutter engine on the same local principal) is the
+    /// only ownership authority left. A missing config or a different uid denies
+    /// the request; a matching one authorizes it.
+    private func requireOwner(_ uid: String) throws {
         #if OMI_SIRI_PROBE
-        // The legacy loopback probe deliberately uses synthetic UIDs. The
-        // separate Auth-emulator probe exercises this real authorization gate.
         if ProcessInfo.processInfo.arguments.contains("-omi-siri-probe") ||
-           SiriDebugProbe.spotlightModeActive { return nil }
+           SiriDebugProbe.spotlightModeActive { return }
         #endif
-        if FirebaseApp.app() == nil { FirebaseApp.configure() }
-        let user = Auth.auth().currentUser
-        guard let user, user.uid == uid else {
-            if user == nil && !UIApplication.shared.isProtectedDataAvailable {
-                SiriSnapshotStore.shared.setAuthResolutionPending(true)
-            } else {
-                SiriSnapshotStore.shared.prepareForSignOut()
-            }
+        let current = currentConfig()?.uid
+            ?? SiriSnapshotStore.shared.owner
+        guard current == uid else {
+            SiriSnapshotStore.shared.prepareForSignOut()
             throw Failure.auth
         }
         SiriSnapshotStore.shared.setAuthResolutionPending(false)
-        return user
     }
 
-    /// A pure check for callers already holding the snapshot lock. The public
-    /// request/read entry points run requireFirebaseOwner first to fence a
-    /// definitive mismatch outside that lock.
-    func hasCurrentFirebaseOwner(_ uid: String) -> Bool {
+    /// A pure check for callers already holding the snapshot lock.
+    func hasCurrentOwner(_ uid: String) -> Bool {
         #if OMI_SIRI_PROBE
         if ProcessInfo.processInfo.arguments.contains("-omi-siri-probe") ||
            SiriDebugProbe.spotlightModeActive { return true }
         #endif
-        return FirebaseApp.app() != nil && Auth.auth().currentUser?.uid == uid
+        return (currentConfig()?.uid ?? SiriSnapshotStore.shared.owner) == uid
     }
 
     func validateOwner(_ config: Config) throws {
-        _ = try requireFirebaseOwner(config.uid)
+        try requireOwner(config.uid)
         guard hasMirroredToken(), let current = currentConfig(), current.uid == config.uid,
               (current.generation ?? 0) == (config.generation ?? 0),
               SiriSnapshotStore.shared.generationForOwner(config.uid) == (config.generation ?? 0)
@@ -161,19 +149,9 @@ final class SiriSession {
         beforeTokenLookup?()
         #endif
         try validateOwner(config)
-        let user = try requireFirebaseOwner(config.uid)
-        // The mirror is only a token fallback for this same native Firebase
-        // user, never an alternative source of account authorization.
-        #if OMI_SIRI_PROBE
-        let skipFirebaseToken = simulateFirebaseTokenFailure
-        #else
-        let skipFirebaseToken = false
-        #endif
-        if !skipFirebaseToken, let user,
-           let fresh = try? await user.getIDToken(), !fresh.isEmpty {
-            try validateOwner(config)
-            return fresh
-        }
+        try requireOwner(config.uid)
+        // The mirrored Bearer in the Keychain is the only token source now;
+        // there is no native Firebase user to mint a fresh one from.
         guard let expiry = config.expiresAtMs,
               expiry > (CheckedIntegerConversion.epochMs()) + 60_000 else {
             throw Failure.auth

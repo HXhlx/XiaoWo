@@ -55,7 +55,7 @@ unset OMI_SKIP_BACKEND OMI_PYTHON_API_URL OMI_DESKTOP_API_URL OMI_APP_TEST_API_B
 
 prepare() {
   local missing=0
-  for file in lib/firebase_options_dev.dart lib/firebase_options_prod.dart lib/env/dev_env.g.dart lib/env/prod_env.g.dart; do
+  for file in lib/env/dev_env.g.dart lib/env/prod_env.g.dart; do
     [[ -f "$app_dir/$file" ]] || missing=1
   done
   if [[ ! -f "$app_dir/.dev.env" ]]; then
@@ -67,17 +67,6 @@ prepare() {
   echo "Preparing dev flavor files"
   (
     cd "$app_dir"
-    mkdir -p android/app/src/dev/ android/app/src/prod/ ios/Config/Dev/ ios/Config/Prod/ ios/Runner/ macos/ macos/Config/Dev/ macos/Config/Prod
-    cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-    cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
-    cp setup/prebuilt/google-services-local.json android/app/src/dev/google-services.json
-    cp setup/prebuilt/google-services-local.json android/app/src/prod/google-services.json
-    cp setup/prebuilt/GoogleService-Info-Local.plist ios/Config/Dev/GoogleService-Info.plist
-    cp setup/prebuilt/GoogleService-Info-Local.plist ios/Config/Prod/GoogleService-Info.plist
-    cp setup/prebuilt/GoogleService-Info-Local.plist ios/Runner/GoogleService-Info.plist
-    cp setup/prebuilt/GoogleService-Info-Local.plist macos/GoogleService-Info.plist
-    cp setup/prebuilt/GoogleService-Info-Local.plist macos/Config/Dev/GoogleService-Info.plist
-    cp setup/prebuilt/GoogleService-Info-Local.plist macos/Config/Prod/GoogleService-Info.plist
     printf 'API_BASE_URL=\nUSE_WEB_AUTH=true\nUSE_AUTH_CUSTOM_TOKEN=true\n' > .dev.env
     flutter pub get
     flutter pub run build_runner build --delete-conflicting-outputs
