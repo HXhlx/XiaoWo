@@ -12243,36 +12243,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tài khoản này đang được xóa. Hãy đăng nhập bằng tài khoản khác, hoặc chờ vài phút rồi thử lại.';
 
   @override
-  String get onboardingSetupTitle => 'Đang thiết lập 小蜗 của bạn';
-
-  @override
-  String get onboardingSetupSubtitle => 'Hãy cho 小蜗 một chút thời gian để cá nhân hóa';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Đang chuẩn bị không gian làm việc của bạn';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Đang tinh chỉnh phiên âm theo ngôn ngữ của bạn';
-
-  @override
-  String get onboardingSetupStepMemory => 'Đang thiết lập bộ nhớ của bạn';
-
-  @override
-  String get onboardingSetupStepDevices => 'Đang kết nối các thiết bị của bạn';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Đang cá nhân hóa trải nghiệm của bạn';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Bạn có thích 小蜗 không?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Có';
-
-  @override
-  String get onboardingRatingPromptNo => 'Không';
-
-  @override
   String get partialRecording => 'Bản ghi một phần';
 
   @override

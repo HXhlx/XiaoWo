@@ -12310,36 +12310,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo account è in fase di eliminazione. Accedi con un altro account oppure attendi qualche minuto e riprova.';
 
   @override
-  String get onboardingSetupTitle => 'Configurazione del tuo 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dai a 小蜗 un momento per personalizzarsi';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Preparazione del tuo spazio di lavoro';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ottimizzazione della trascrizione per la tua lingua';
-
-  @override
-  String get onboardingSetupStepMemory => 'Configurazione della tua memoria';
-
-  @override
-  String get onboardingSetupStepDevices => 'Connessione dei tuoi dispositivi';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalizzazione della tua esperienza';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Ti piace 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Sì';
-
-  @override
-  String get onboardingRatingPromptNo => 'No';
-
-  @override
   String get partialRecording => 'Registrazione parziale';
 
   @override

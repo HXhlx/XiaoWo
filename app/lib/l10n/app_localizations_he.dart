@@ -12153,36 +12153,6 @@ class AppLocalizationsHe extends AppLocalizations {
       'החשבון הזה נמחק כעת. היכנסו עם חשבון אחר, או המתינו כמה דקות ונסו שוב.';
 
   @override
-  String get onboardingSetupTitle => 'מגדירים את ה-小蜗 שלך';
-
-  @override
-  String get onboardingSetupSubtitle => 'תנו ל-小蜗 רגע להתאים את עצמו אליכם';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'מכינים את סביבת העבודה שלך';
-
-  @override
-  String get onboardingSetupStepLanguage => 'מכוונים את התמלול לשפה שלך';
-
-  @override
-  String get onboardingSetupStepMemory => 'מגדירים את הזיכרון שלך';
-
-  @override
-  String get onboardingSetupStepDevices => 'מחברים את המכשירים שלך';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'מתאימים אישית את החוויה שלך';
-
-  @override
-  String get onboardingRatingPromptTitle => 'נהנים מ-小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'כן';
-
-  @override
-  String get onboardingRatingPromptNo => 'לא';
-
-  @override
   String get partialRecording => 'הקלטה חלקית';
 
   @override

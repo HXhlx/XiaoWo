@@ -12241,36 +12241,6 @@ class AppLocalizationsSk extends AppLocalizations {
       'Tento účet sa odstraňuje. Prihláste sa iným účtom alebo počkajte niekoľko minút a skúste to znova.';
 
   @override
-  String get onboardingSetupTitle => 'Nastavujeme váš 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dajte 小蜗 chvíľu na prispôsobenie';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Pripravujeme váš pracovný priestor';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ladíme prepis na váš jazyk';
-
-  @override
-  String get onboardingSetupStepMemory => 'Nastavujeme vašu pamäť';
-
-  @override
-  String get onboardingSetupStepDevices => 'Pripájame vaše zariadenia';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Prispôsobujeme váš zážitok';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Páči sa vám 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Áno';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nie';
-
-  @override
   String get partialRecording => 'Čiastočná nahrávka';
 
   @override

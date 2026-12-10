@@ -12295,36 +12295,6 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఈ ఖాతా తొలగించబడుతోంది. మరో ఖాతాతో సైన్ ఇన్ చేయండి, లేదా కొన్ని నిమిషాలు వేచి ఉండి మళ్లీ ప్రయత్నించండి.';
 
   @override
-  String get onboardingSetupTitle => 'మీ 小蜗 సెటప్ అవుతోంది';
-
-  @override
-  String get onboardingSetupSubtitle => 'వ్యక్తిగతీకరించడానికి 小蜗 కి కొంచెం సమయం ఇవ్వండి';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'మీ వర్క్‌స్పేస్ సిద్ధమవుతోంది';
-
-  @override
-  String get onboardingSetupStepLanguage => 'మీ భాషకు అనుగుణంగా ట్రాన్స్‌క్రిప్షన్ ట్యూన్ అవుతోంది';
-
-  @override
-  String get onboardingSetupStepMemory => 'మీ మెమరీ సెటప్ అవుతోంది';
-
-  @override
-  String get onboardingSetupStepDevices => 'మీ పరికరాలు కనెక్ట్ అవుతున్నాయి';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'మీ అనుభవం వ్యక్తిగతీకరించబడుతోంది';
-
-  @override
-  String get onboardingRatingPromptTitle => 'మీకు 小蜗 నచ్చుతోందా?';
-
-  @override
-  String get onboardingRatingPromptYes => 'అవును';
-
-  @override
-  String get onboardingRatingPromptNo => 'కాదు';
-
-  @override
   String get partialRecording => 'పాక్షిక రికార్డింగ్';
 
   @override

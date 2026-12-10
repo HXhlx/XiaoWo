@@ -12248,36 +12248,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tätä tiliä poistetaan. Kirjaudu sisään toisella tilillä tai odota muutama minuutti ja yritä uudelleen.';
 
   @override
-  String get onboardingSetupTitle => '小蜗a otetaan käyttöön';
-
-  @override
-  String get onboardingSetupSubtitle => 'Anna 小蜗lle hetki mukautua';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Työtilaasi valmistellaan';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Tekstitystä mukautetaan kielellesi';
-
-  @override
-  String get onboardingSetupStepMemory => 'Muistiasi otetaan käyttöön';
-
-  @override
-  String get onboardingSetupStepDevices => 'Laitteitasi yhdistetään';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Kokemustasi personoidaan';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Pidätkö 小蜗sta?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Kyllä';
-
-  @override
-  String get onboardingRatingPromptNo => 'Ei';
-
-  @override
   String get partialRecording => 'Osittainen tallenne';
 
   @override

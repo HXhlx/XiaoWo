@@ -12272,36 +12272,6 @@ class AppLocalizationsUk extends AppLocalizations {
       'Цей обліковий запис видаляється. Увійдіть з іншим обліковим записом або зачекайте кілька хвилин і спробуйте знову.';
 
   @override
-  String get onboardingSetupTitle => 'Налаштовуємо ваш 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Дайте 小蜗 хвилинку, щоб підлаштуватися під вас';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Готуємо ваш робочий простір';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Налаштовуємо транскрипцію під вашу мову';
-
-  @override
-  String get onboardingSetupStepMemory => 'Налаштовуємо вашу пам\'ять';
-
-  @override
-  String get onboardingSetupStepDevices => 'Підключаємо ваші пристрої';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Персоналізуємо ваш досвід';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Вам подобається 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Так';
-
-  @override
-  String get onboardingRatingPromptNo => 'Ні';
-
-  @override
   String get partialRecording => 'Частковий запис';
 
   @override

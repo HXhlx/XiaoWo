@@ -12181,36 +12181,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'บัญชีนี้กำลังถูกลบ ลงชื่อเข้าใช้ด้วยบัญชีอื่น หรือรอสักครู่แล้วลองอีกครั้ง';
 
   @override
-  String get onboardingSetupTitle => 'กำลังตั้งค่า 小蜗 ของคุณ';
-
-  @override
-  String get onboardingSetupSubtitle => 'ขอเวลา 小蜗 สักครู่เพื่อปรับให้เหมาะกับคุณ';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'กำลังเตรียมพื้นที่ทำงานของคุณ';
-
-  @override
-  String get onboardingSetupStepLanguage => 'กำลังปรับการถอดเสียงให้เข้ากับภาษาของคุณ';
-
-  @override
-  String get onboardingSetupStepMemory => 'กำลังตั้งค่าความจำของคุณ';
-
-  @override
-  String get onboardingSetupStepDevices => 'กำลังเชื่อมต่ออุปกรณ์ของคุณ';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'กำลังปรับแต่งประสบการณ์ของคุณ';
-
-  @override
-  String get onboardingRatingPromptTitle => 'คุณชอบ 小蜗 ไหม?';
-
-  @override
-  String get onboardingRatingPromptYes => 'ใช่';
-
-  @override
-  String get onboardingRatingPromptNo => 'ไม่';
-
-  @override
   String get partialRecording => 'การบันทึกบางส่วน';
 
   @override

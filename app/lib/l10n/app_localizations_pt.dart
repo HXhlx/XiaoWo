@@ -12265,36 +12265,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Esta conta está sendo excluída. Entre com outra conta ou aguarde alguns minutos e tente novamente.';
 
   @override
-  String get onboardingSetupTitle => 'Configurando seu 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dê um momento ao 小蜗 para personalizar';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Preparando seu espaço de trabalho';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ajustando a transcrição ao seu idioma';
-
-  @override
-  String get onboardingSetupStepMemory => 'Configurando sua memória';
-
-  @override
-  String get onboardingSetupStepDevices => 'Conectando seus dispositivos';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalizando sua experiência';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Você está gostando do 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Sim';
-
-  @override
-  String get onboardingRatingPromptNo => 'Não';
-
-  @override
   String get partialRecording => 'Gravação parcial';
 
   @override

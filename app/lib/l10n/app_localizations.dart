@@ -21969,66 +21969,6 @@ abstract class AppLocalizations {
   /// **'This account is being deleted. Sign in with another account, or wait a few minutes and try again.'**
   String get accountDeletionInProgressSignInAgain;
 
-  /// Onboarding setup page title
-  ///
-  /// In en, this message translates to:
-  /// **'Setting up your 小蜗'**
-  String get onboardingSetupTitle;
-
-  /// Onboarding setup page subtitle
-  ///
-  /// In en, this message translates to:
-  /// **'Give 小蜗 a moment to personalize'**
-  String get onboardingSetupSubtitle;
-
-  /// Onboarding setup checklist step
-  ///
-  /// In en, this message translates to:
-  /// **'Preparing your workspace'**
-  String get onboardingSetupStepWorkspace;
-
-  /// Onboarding setup checklist step
-  ///
-  /// In en, this message translates to:
-  /// **'Tuning transcription to your language'**
-  String get onboardingSetupStepLanguage;
-
-  /// Onboarding setup checklist step
-  ///
-  /// In en, this message translates to:
-  /// **'Setting up your memory'**
-  String get onboardingSetupStepMemory;
-
-  /// Onboarding setup checklist step
-  ///
-  /// In en, this message translates to:
-  /// **'Connecting your devices'**
-  String get onboardingSetupStepDevices;
-
-  /// Onboarding setup checklist step
-  ///
-  /// In en, this message translates to:
-  /// **'Personalizing your experience'**
-  String get onboardingSetupStepPersonalize;
-
-  /// Store rating pre-prompt title shown on the onboarding setup page
-  ///
-  /// In en, this message translates to:
-  /// **'Are you enjoying 小蜗?'**
-  String get onboardingRatingPromptTitle;
-
-  /// Store rating pre-prompt: open the store review sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Yes'**
-  String get onboardingRatingPromptYes;
-
-  /// Store rating pre-prompt: decline
-  ///
-  /// In en, this message translates to:
-  /// **'No'**
-  String get onboardingRatingPromptNo;
-
   /// Conversation detail badge shown when capture evidence says the recording is incomplete.
   ///
   /// In en, this message translates to:

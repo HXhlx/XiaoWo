@@ -12225,36 +12225,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह खाता हटाया जा रहा है। किसी दूसरे खाते से साइन इन करें, या कुछ मिनट रुककर फिर से कोशिश करें।';
 
   @override
-  String get onboardingSetupTitle => 'आपका 小蜗 सेट हो रहा है';
-
-  @override
-  String get onboardingSetupSubtitle => '小蜗 को पर्सनलाइज़ होने के लिए थोड़ा समय दें';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'आपका वर्कस्पेस तैयार हो रहा है';
-
-  @override
-  String get onboardingSetupStepLanguage => 'आपकी भाषा के लिए ट्रांसक्रिप्शन ट्यून हो रहा है';
-
-  @override
-  String get onboardingSetupStepMemory => 'आपकी मेमोरी सेट हो रही है';
-
-  @override
-  String get onboardingSetupStepDevices => 'आपके डिवाइस कनेक्ट हो रहे हैं';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'आपका अनुभव पर्सनलाइज़ हो रहा है';
-
-  @override
-  String get onboardingRatingPromptTitle => 'क्या आपको 小蜗 पसंद आ रहा है?';
-
-  @override
-  String get onboardingRatingPromptYes => 'हाँ';
-
-  @override
-  String get onboardingRatingPromptNo => 'नहीं';
-
-  @override
   String get partialRecording => 'आंशिक रिकॉर्डिंग';
 
   @override

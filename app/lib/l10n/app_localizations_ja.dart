@@ -12064,36 +12064,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get accountDeletionInProgressSignInAgain => 'このアカウントは削除処理中です。別のアカウントでサインインするか、数分待ってからもう一度お試しください。';
 
   @override
-  String get onboardingSetupTitle => 'Omiをセットアップ中';
-
-  @override
-  String get onboardingSetupSubtitle => 'Omiがあなた向けに調整するまで少々お待ちください';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'ワークスペースを準備中';
-
-  @override
-  String get onboardingSetupStepLanguage => '文字起こしをあなたの言語に最適化中';
-
-  @override
-  String get onboardingSetupStepMemory => 'メモリーをセットアップ中';
-
-  @override
-  String get onboardingSetupStepDevices => 'デバイスを接続中';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'あなた向けにカスタマイズ中';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Omiを楽しんでいますか？';
-
-  @override
-  String get onboardingRatingPromptYes => 'はい';
-
-  @override
-  String get onboardingRatingPromptNo => 'いいえ';
-
-  @override
   String get partialRecording => '一部のみの録音';
 
   @override

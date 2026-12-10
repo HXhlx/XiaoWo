@@ -12244,36 +12244,6 @@ class AppLocalizationsNo extends AppLocalizations {
       'Denne kontoen slettes. Logg inn med en annen konto, eller vent noen minutter og prøv igjen.';
 
   @override
-  String get onboardingSetupTitle => 'Setter opp 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Gi 小蜗 et øyeblikk til å tilpasse seg';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Forbereder arbeidsområdet ditt';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Tilpasser transkripsjonen til språket ditt';
-
-  @override
-  String get onboardingSetupStepMemory => 'Setter opp minnet ditt';
-
-  @override
-  String get onboardingSetupStepDevices => 'Kobler til enhetene dine';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Tilpasser opplevelsen din';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Liker du 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ja';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nei';
-
-  @override
   String get partialRecording => 'Delvis opptak';
 
   @override

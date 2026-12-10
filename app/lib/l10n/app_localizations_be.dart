@@ -12276,36 +12276,6 @@ class AppLocalizationsBe extends AppLocalizations {
       'Гэты ўліковы запіс выдаляецца. Увайдзіце з іншым уліковым запісам або пачакайце некалькі хвілін і паспрабуйце зноў.';
 
   @override
-  String get onboardingSetupTitle => 'Налада вашага 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Дайце 小蜗 хвілінку, каб наладзіцца пад вас';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Падрыхтоўка вашай працоўнай прасторы';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Налада транскрыпцыі пад вашу мову';
-
-  @override
-  String get onboardingSetupStepMemory => 'Налада вашай памяці';
-
-  @override
-  String get onboardingSetupStepDevices => 'Падключэнне вашых прылад';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Персаналізацыя вашага вопыту';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Вам падабаецца 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Так';
-
-  @override
-  String get onboardingRatingPromptNo => 'Не';
-
-  @override
   String get partialRecording => 'Частковы запіс';
 
   @override

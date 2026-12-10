@@ -12300,36 +12300,6 @@ class AppLocalizationsRo extends AppLocalizations {
       'Acest cont este în curs de ștergere. Conectează-te cu alt cont sau așteaptă câteva minute și încearcă din nou.';
 
   @override
-  String get onboardingSetupTitle => 'Se configurează 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dă-i lui 小蜗 un moment să se personalizeze';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Se pregătește spațiul tău de lucru';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Se ajustează transcrierea pentru limba ta';
-
-  @override
-  String get onboardingSetupStepMemory => 'Se configurează memoria ta';
-
-  @override
-  String get onboardingSetupStepDevices => 'Se conectează dispozitivele tale';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Se personalizează experiența ta';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Îți place 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Da';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nu';
-
-  @override
   String get partialRecording => 'Înregistrare parțială';
 
   @override

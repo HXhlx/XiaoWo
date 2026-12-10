@@ -12344,36 +12344,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce compte est en cours de suppression. Connectez-vous avec un autre compte, ou patientez quelques minutes et réessayez.';
 
   @override
-  String get onboardingSetupTitle => 'Configuration de votre 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Laissez un instant à 小蜗 pour se personnaliser';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Préparation de votre espace de travail';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Réglage de la transcription pour votre langue';
-
-  @override
-  String get onboardingSetupStepMemory => 'Configuration de votre mémoire';
-
-  @override
-  String get onboardingSetupStepDevices => 'Connexion de vos appareils';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personnalisation de votre expérience';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Vous aimez 小蜗 ?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Oui';
-
-  @override
-  String get onboardingRatingPromptNo => 'Non';
-
-  @override
   String get partialRecording => 'Enregistrement partiel';
 
   @override

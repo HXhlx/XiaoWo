@@ -12245,36 +12245,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Tento účet se maže. Přihlaste se jiným účtem, nebo počkejte několik minut a zkuste to znovu.';
 
   @override
-  String get onboardingSetupTitle => 'Nastavujeme váš 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dejte 小蜗 chvilku na přizpůsobení';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Připravujeme váš pracovní prostor';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ladíme přepis na váš jazyk';
-
-  @override
-  String get onboardingSetupStepMemory => 'Nastavujeme vaši paměť';
-
-  @override
-  String get onboardingSetupStepDevices => 'Připojujeme vaše zařízení';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Přizpůsobujeme váš zážitek';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Líbí se vám 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ano';
-
-  @override
-  String get onboardingRatingPromptNo => 'Ne';
-
-  @override
   String get partialRecording => 'Částečná nahrávka';
 
   @override

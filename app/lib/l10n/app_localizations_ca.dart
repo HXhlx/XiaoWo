@@ -12309,36 +12309,6 @@ class AppLocalizationsCa extends AppLocalizations {
       'Aquest compte s\'està suprimint. Inicia la sessió amb un altre compte o espera uns minuts i torna-ho a provar.';
 
   @override
-  String get onboardingSetupTitle => 'Configurant el teu 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dona un moment a 小蜗 per personalitzar-se';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Preparant el teu espai de treball';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ajustant la transcripció al teu idioma';
-
-  @override
-  String get onboardingSetupStepMemory => 'Configurant la teva memòria';
-
-  @override
-  String get onboardingSetupStepDevices => 'Connectant els teus dispositius';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalitzant la teva experiència';
-
-  @override
-  String get onboardingRatingPromptTitle => 'T\'agrada 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Sí';
-
-  @override
-  String get onboardingRatingPromptNo => 'No';
-
-  @override
   String get partialRecording => 'Enregistrament parcial';
 
   @override

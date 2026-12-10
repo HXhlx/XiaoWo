@@ -12259,36 +12259,6 @@ class AppLocalizationsUr extends AppLocalizations {
       'یہ اکاؤنٹ حذف کیا جا رہا ہے۔ کسی دوسرے اکاؤنٹ سے سائن ان کریں، یا چند منٹ انتظار کر کے دوبارہ کوشش کریں۔';
 
   @override
-  String get onboardingSetupTitle => 'آپ کا 小蜗 سیٹ اپ ہو رہا ہے';
-
-  @override
-  String get onboardingSetupSubtitle => '小蜗 کو ذاتی بنانے کے لیے ذرا سا وقت دیں';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'آپ کا ورک اسپیس تیار کیا جا رہا ہے';
-
-  @override
-  String get onboardingSetupStepLanguage => 'ٹرانسکرپشن کو آپ کی زبان کے مطابق بنایا جا رہا ہے';
-
-  @override
-  String get onboardingSetupStepMemory => 'آپ کی میموری سیٹ اپ ہو رہی ہے';
-
-  @override
-  String get onboardingSetupStepDevices => 'آپ کے آلات کنیکٹ کیے جا رہے ہیں';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'آپ کے تجربے کو ذاتی بنایا جا رہا ہے';
-
-  @override
-  String get onboardingRatingPromptTitle => 'کیا آپ 小蜗 سے لطف اندوز ہو رہے ہیں؟';
-
-  @override
-  String get onboardingRatingPromptYes => 'ہاں';
-
-  @override
-  String get onboardingRatingPromptNo => 'نہیں';
-
-  @override
   String get partialRecording => 'جزوی ریکارڈنگ';
 
   @override

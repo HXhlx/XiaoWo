@@ -12045,36 +12045,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountDeletionInProgressSignInAgain => '此账号正在删除中。请使用其他账号登录，或等待几分钟后重试。';
 
   @override
-  String get onboardingSetupTitle => '正在设置你的小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => '请稍等片刻，小蜗正在为你个性化设置';
-
-  @override
-  String get onboardingSetupStepWorkspace => '正在准备你的工作区';
-
-  @override
-  String get onboardingSetupStepLanguage => '正在根据你的语言优化转写';
-
-  @override
-  String get onboardingSetupStepMemory => '正在设置你的记忆';
-
-  @override
-  String get onboardingSetupStepDevices => '正在连接你的设备';
-
-  @override
-  String get onboardingSetupStepPersonalize => '正在个性化你的体验';
-
-  @override
-  String get onboardingRatingPromptTitle => '你喜欢小蜗吗？';
-
-  @override
-  String get onboardingRatingPromptYes => '是';
-
-  @override
-  String get onboardingRatingPromptNo => '否';
-
-  @override
   String get partialRecording => '部分录音';
 
   @override

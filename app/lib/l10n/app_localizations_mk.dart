@@ -12303,36 +12303,6 @@ class AppLocalizationsMk extends AppLocalizations {
       'Оваа сметка се брише. Најавете се со друга сметка или почекајте неколку минути и обидете се повторно.';
 
   @override
-  String get onboardingSetupTitle => 'Го подесуваме вашиот 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Дајте му на 小蜗 момент да се прилагоди';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Го подготвуваме вашиот работен простор';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ја прилагодуваме транскрипцијата на вашиот јазик';
-
-  @override
-  String get onboardingSetupStepMemory => 'Ја подесуваме вашата меморија';
-
-  @override
-  String get onboardingSetupStepDevices => 'Ги поврзуваме вашите уреди';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Го персонализираме вашето искуство';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Дали уживате во 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Да';
-
-  @override
-  String get onboardingRatingPromptNo => 'Не';
-
-  @override
   String get partialRecording => 'Делумна снимка';
 
   @override

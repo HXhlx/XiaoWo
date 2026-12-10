@@ -12238,36 +12238,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Seda kontot kustutatakse. Logi sisse teise kontoga või oota paar minutit ja proovi uuesti.';
 
   @override
-  String get onboardingSetupTitle => 'Sinu 小蜗 seadistamine';
-
-  @override
-  String get onboardingSetupSubtitle => 'Anna 小蜗le hetk kohandamiseks';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Sinu tööruumi ettevalmistamine';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Transkriptsiooni häälestamine sinu keelele';
-
-  @override
-  String get onboardingSetupStepMemory => 'Sinu mälu seadistamine';
-
-  @override
-  String get onboardingSetupStepDevices => 'Sinu seadmete ühendamine';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Sinu kogemuse isikupärastamine';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Kas 小蜗 meeldib sulle?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Jah';
-
-  @override
-  String get onboardingRatingPromptNo => 'Ei';
-
-  @override
   String get partialRecording => 'Osaline salvestus';
 
   @override

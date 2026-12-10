@@ -12274,36 +12274,6 @@ class AppLocalizationsLv extends AppLocalizations {
       'Šis konts tiek dzēsts. Pierakstieties ar citu kontu vai uzgaidiet dažas minūtes un mēģiniet vēlreiz.';
 
   @override
-  String get onboardingSetupTitle => 'Tiek iestatīts jūsu 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dodiet 小蜗 brīdi, lai personalizētos';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Tiek sagatavota jūsu darbvieta';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Transkripcija tiek pielāgota jūsu valodai';
-
-  @override
-  String get onboardingSetupStepMemory => 'Tiek iestatīta jūsu atmiņa';
-
-  @override
-  String get onboardingSetupStepDevices => 'Tiek savienotas jūsu ierīces';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Tiek personalizēta jūsu pieredze';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Vai jums patīk 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Jā';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nē';
-
-  @override
   String get partialRecording => 'Daļējs ieraksts';
 
   @override

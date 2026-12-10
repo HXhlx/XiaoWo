@@ -12326,36 +12326,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Αυτός ο λογαριασμός διαγράφεται. Συνδεθείτε με άλλον λογαριασμό ή περιμένετε λίγα λεπτά και δοκιμάστε ξανά.';
 
   @override
-  String get onboardingSetupTitle => 'Ρύθμιση του 小蜗 σας';
-
-  @override
-  String get onboardingSetupSubtitle => 'Δώστε στο 小蜗 λίγο χρόνο για να προσαρμοστεί';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Προετοιμασία του χώρου εργασίας σας';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Προσαρμογή της μεταγραφής στη γλώσσα σας';
-
-  @override
-  String get onboardingSetupStepMemory => 'Ρύθμιση της μνήμης σας';
-
-  @override
-  String get onboardingSetupStepDevices => 'Σύνδεση των συσκευών σας';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Προσαρμογή της εμπειρίας σας';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Σας αρέσει το 小蜗;';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ναι';
-
-  @override
-  String get onboardingRatingPromptNo => 'Όχι';
-
-  @override
   String get partialRecording => 'Μερική ηχογράφηση';
 
   @override
