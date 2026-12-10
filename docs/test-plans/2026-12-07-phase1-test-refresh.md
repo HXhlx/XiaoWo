@@ -341,4 +341,19 @@ B7 在 K40 上跑 PR #22（本三功能）时发现「三个功能在手机上�
 
 **每日总结**：确认手机路对话进当天总结（`buildDailySummary` 只按 `started_at` 取，手机路都设了 `started_at`、`discarded=0`）；`GET /v1/users/daily-summaries` 触发 `ensureYesterdayRecap`，应用在对话列表/活动页/搜索都会拉到。无代码缺口，仅补测试。
 
+### 10.16 B7b 在真机发现的问题（Q3 阶段落实）
+
+B7b 在两台手机上复测 PR #22 head `ea8a15ee03`（`runs/B7b/report.md`）。按意思搜、起名/改名/删人、有大模型的每日总结通过；以下没过，Q3 逐条核修（分支 `feature/recall-speakers-recap`）。
+
+**机主 2026-12-10 晚决定（Q3-notes）**：一段录音切多段（D-B7-6）照上游 omi 合并录音规则修，不再「本阶段不改」。
+
+- **D-B7b-1**：下次认不出人。手机麦录到的多是别人（小蜗给听障机主看旁人说话），两条手机路却把每段都标 `is_user=1`，且 `store.dart` 把 `SPEAKER_00` 当机主，`_autoLabelSpeakers`（`router.dart` `if (s.isUser) continue`）整簇跳过。修：手机路一律写 `is_user=0`；`is_user` 列权成（`SPEAKER_00` 约定只在列 NULL 时兜底，DB 迁移一次性回填），把机主声纹（`voiceprint/owner.json`）穿进后端，标名时余弦 ≥ matchThreshold(0.85) 的簇才算机主、绝不并入人物库；无机主声纹则无人是机主。其余说话人照 Q 的阈值比对声纹、自动标名或给「可能是」。`d62bdd57f9`。
+- **D-B7b-2**：总管问「说过看牙医的事吗」答没找到。总管 `search_conversations` 工具只按标题关键词，未命名对话搜不到；聊天路 `device_tool_catalog` 又无对话搜索工具。修：agent 的 `search_conversations` 改走 Q 语义索引（标题+转写，无向量退回关键词），新增 `search_conversation_chunks`；聊天 `/v2/messages` 常备并端侧运行这些 server 工具。`67fa1efa5a`。
+- **D-B7b-5 + 原声占用**：「此手机」路对话无原声（`audio_files=[]`）；「小蜗云端」路原声是未压缩 PCM（1.92 MB/min），和 WAL 存两份。修：sync 路把解码原声存成 WAL-framed Opus（~0.105 MB/min，约 18×）；on-device 路 `from-segments` 传 WAL 路径，后端引用不复制（app 仍按 7/30 天保留，WAL 删除后该路自然无原声）。保留规则不变，原声不上传。`4b6118686f`。
+- **D-B7b-3**：应用解码每日总结报 `FormatException: Missing required field: list item`（logcat 29 次）。旧 buildDailySummary 把 highlights 等存成字符串列表，生成的解码器只接受对象列表。修：解码前把存量字符串列表行强制成对象形状，新行原样通过。`62a03cf9a9`。
+- **D-B7b-4**：接口删对话后首页还显示。核实：界面内删除 `deleteConversationsWithUndo → provider.deleteConversationLocally`（移除行 + notifyListeners）首页即刷；B7b 走的是 REST DELETE，app 缓存未收到通知。界面删会刷，按 brief 只写报告不改。
+- **D-B7-6**：一条录音切多段。照上游 omi 规则：录音按起止时间找前后 ±120 s 内已有对话并入（最新优先、最近边界优先；已删/v3_derived 不并），找不到才新建；SYNC + 端上两条路由都走，用 WAL 录音时间；并入后整段重做原声/索引/分离/标名/标题/总结，批内一次；已有对话不改。`6ea4128e82`。
+
+**真机复测由后续阶段补上**：方法与通道数字见 `runs/Q3/report.md`。
+
 **通道数字**（Q2 最终 HEAD）：**L1** Dart 全量 11952 过 / 10 skip / 4 败（4 败全 objectbox known-red，失败集同 Q）；**L4** 端侧后端 `dart test` 242 过（Q 237 + 新 5）；**L2** fork lane 11231 过 / 10 skip / 4 败（仅 objectbox）；应用侧新增：`conversation_search_projection_decode_test`（+2）、`model_bootstrap_test`（+1）、`global_search_semantic_hint_q2_test`（+1）、搜索页 25 过、`flutter analyze` 相关区无新问题。已推送 `feature/recall-speakers-recap`（HEAD `16d4a5140d`），PR #22 正文更新、未合并。真机复测由后续阶段补上（方法见 `runs/Q2/report.md`）。
