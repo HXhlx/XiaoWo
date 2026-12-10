@@ -65,8 +65,12 @@ class _FakeStt implements SttSurface {
   ];
 
   @override
-  Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async =>
-      SttResult(text: segments.map((s) => s.text).join(), language: 'zh', segments: segments);
+  Future<SttResult> transcribePcm(
+    Uint8List pcm16, {
+    int sampleRate = 16000,
+    int channels = 1,
+    String? language,
+  }) async => SttResult(text: segments.map((s) => s.text).join(), language: 'zh', segments: segments);
 
   @override
   Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async => throw SttException('not used');
@@ -90,8 +94,9 @@ class _FakeVoiceprint implements VoiceprintSurface {
 
 class _FakeEmbed implements EmbedSurface {
   @override
-  Future<List<List<double>>> embed(List<String> texts) async =>
-      [for (final _ in texts) const [1.0, 0.0]];
+  Future<List<List<double>>> embed(List<String> texts) async => [
+    for (final _ in texts) const [1.0, 0.0],
+  ];
 }
 
 void main() {
