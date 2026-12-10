@@ -295,6 +295,34 @@ void main() {
     expect(store.conversationAudio(firstId), isNull, reason: 'merged audio is removed');
   });
 
+  test('on-device lane: a continuing chunk is offset, not duplicated/overlapped', () async {
+    // D-B7c-6: the B7c run saw duplicate lines with overlapping times (a second
+    // `The.`/`I.` round sitting on the first chunk's [0..60]). Same dialog split
+    // into two 60 s groups merges into one conversation; the second group's
+    // segments arrive timed relative to ITS OWN chunk, so they must be offset by
+    // the first chunk's last end — not replayed verbatim on top of it.
+    await seedOnDevice('dlg', baseEpoch, baseEpoch + 60);
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    await post('/v1/conversations/from-segments', {
+      'client_session_id': 'dlg-2',
+      'started_at': dt(baseEpoch + 61).toIso8601String(),
+      'finished_at': dt(baseEpoch + 121).toIso8601String(),
+      'transcript_segments': [
+        {'text': '第二句', 'is_user': false, 'start': 0, 'end': 10},
+      ],
+    });
+    final segs = store.segments('dlg');
+    // Both groups merged into one conversation (the second starts 1 s after the
+    // first ends, inside the window).
+    expect(store.get('dlg-2'), isNull, reason: 'g2 merges into g1, not a second conversation');
+    expect(segs, hasLength(2));
+    final firstEnd = segs.first.end;
+    final second = segs.last;
+    expect(second.start, firstEnd, reason: 'the later chunk is offset by the prior end, not replayed at 0');
+    expect(second.start, isNot(firstEnd - firstEnd), reason: 'not a duplicate at 0.0');
+    expect(second.end, firstEnd + 10);
+  });
+
   test('on-device lane with audio_paths keeps a reference (audio_files + recording)', () async {
     // The phone hands the backend its WAL paths; the conversation must come up
     // with audio (`recording` true, one audio_files entry) while storing no
