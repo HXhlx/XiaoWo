@@ -183,6 +183,32 @@ void main() {
       expect(indexStore().staleConversationIds(current), isNot(contains('b2')));
       expect(store.get('b2'), isNotNull);
     });
+
+    test('C5: a long fused segment splits into pieces so its topic owns a chunk', () {
+      // B7c: one ASR segment fused "单车链条" + "装修/家具" into a single long
+      // line. chunk() used to keep it whole (diluting the bge vector so a pure
+      // 家具 conversation won); now an over-480-char segment splits, giving the
+      // 单车链条-leading piece its own chunk/embedding.
+      final fused =
+          '时候链条总是卡住还会发出很响的嘎吱声上坡尤其明显师傅把链条换了一条新的还给上了油。'
+          '${'我觉得新房装修电器家具厨房台面橱柜漏水都要重新弄一下合同清单列清楚。' * 20}';
+      final chunks = ConversationSemanticIndex.chunk(
+        ConversationText(
+          id: 'fused',
+          segments: [IndexedSegment(text: fused, start: 0, end: 60)],
+        ),
+      );
+      final transcriptChunks = chunks.where((c) => c.kind == 'transcript').toList();
+      expect(transcriptChunks.length, greaterThan(1), reason: 'the long segment is split');
+      expect(transcriptChunks.first.text, contains('链条'), reason: 'the chain sentence survives in its own leading chunk');
+      // Every piece respects the char budget.
+      for (final c in transcriptChunks) {
+        expect(c.text.length, lessThanOrEqualTo(480));
+      }
+      // Spans are distributed within the segment's [0,60] window.
+      expect(transcriptChunks.first.start, 0);
+      expect(transcriptChunks.last.end, closeTo(60, 0.001));
+    });
   });
 
   group('agent-tool search', () {
@@ -440,6 +466,37 @@ void main() {
       expect((s['decisions_made'] as List).first['decision'], '定了A');
     });
 
+    test('C7: a recap object inside prose + extra JSON still fills the fields', () async {
+      // B7c: with an LLM card active the regenerated recap came back as the
+      // titles fallback (overview "未命名对话；…", empty summaries,
+      // summarized_conversations 0). The LLM reply was not ONE clean JSON
+      // object — a translation-style model interleaves prose and more than one
+      // `{…}`. The old first-{..last-} parse then failed and every field was
+      // lost. Now the recap-shaped object is found inside the reply.
+      await seedDay('c7', '2026-12-11');
+      llm.reply = '好的，以下是总结：\n{"headline":"今日回顾","overview":"去看牙医",'
+          '"day_emoji":"🦷","highlights":[{"topic":"牙科","emoji":"🦷","summary":"检查牙齿"}],'
+          '"action_items":[{"description":"复诊","priority":"high"}],'
+          '"decisions_made":[],"knowledge_nuggets":[],"unresolved_questions":[]}';
+      final s = await UserStore(db, llm: llm).buildDailySummary('2026-12-11');
+      expect(s['headline'], '今日回顾');
+      expect(s['overview'], '去看牙医');
+      expect(((s['highlights'] as List).first as Map)['summary'], '检查牙齿');
+      expect((s['stats'] as Map)['summarized_conversations'], 1);
+      expect(llm.completeCalls, 1, reason: 'one clean parse, no retry needed');
+    });
+
+    test('C7: two JSON snippets before the recap object still parse (translation model)', () async {
+      // Evidence shape: a leading example object and a later recap object.
+      // First-{..last-} is invalid JSON; the richer recap object must win.
+      await seedDay('c7b', '2026-12-11');
+      llm.reply = '示例 {"headline":"示例"} 实际 {"headline":"今日","overview":"牙","highlights":[],'
+          '"action_items":[],"decisions_made":[],"knowledge_nuggets":[],"unresolved_questions":[]}';
+      final s = await UserStore(db, llm: llm).buildDailySummary('2026-12-11');
+      expect(s['headline'], '今日');
+      expect((s['stats'] as Map)['summarized_conversations'], 1);
+    });
+
     test('LLM failure retries once, then falls back to titles', () async {
       await seedDay('d3', '2026-11-27');
       llm.failures = 2;
@@ -481,7 +538,6 @@ class _FakeEmbed implements EmbedSurface {
     ];
   }
 }
-
 class _FakeLlm implements LlmSurface {
   String reply = '';
   int failures = 0;

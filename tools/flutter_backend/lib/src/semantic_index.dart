@@ -106,6 +106,13 @@ class ConversationSemanticIndex {
 
   /// Chunks the conversation text into [kind,text,start,end] tuples in order:
   /// title, overview, then transcript blocks of [transcriptChunkSeconds].
+  ///
+  /// A single segment longer than [_maxChunkChars] is split mid-text: B7c real
+  /// transcripts fused a whole ~60 s line into one long ASR segment, and
+  /// keeping it as one chunk let the dominant topic (e.g. 装修/家具) dilute the
+  /// bge mean-pooled vector so a genuinely relevant topic (单车链条) could not
+  /// rank — the wrong conversation came first (C5). Splitting keeps each topic
+  /// its own embedding, so the matching chunk wins.
   static List<({String kind, String text, double? start, double? end})> chunk(ConversationText c) {
     final out = <({String kind, String text, double? start, double? end})>[];
     if (c.title.trim().isNotEmpty) out.add((kind: 'title', text: c.title.trim(), start: null, end: null));
@@ -122,6 +129,22 @@ class ConversationSemanticIndex {
     }
 
     for (final s in c.segments) {
+      final text = s.text.trim();
+      if (text.isEmpty) continue;
+      if (text.length > _maxChunkChars) {
+        // An over-long single segment: flush what is buffered, then emit its
+        // pieces with the segment's [start,end] split proportionally by chars.
+        flush();
+        final span = s.end - s.start;
+        var consumed = 0;
+        for (final piece in _splitText(text, _maxChunkChars)) {
+          final pieceStart = s.start + span * (consumed / text.length);
+          consumed += piece.length;
+          final pieceEnd = s.start + span * (consumed / text.length);
+          out.add((kind: 'transcript', text: piece, start: pieceStart, end: pieceEnd));
+        }
+        continue;
+      }
       if (buf.isEmpty) {
         blockStart = s.start;
       } else if (s.end - blockStart > transcriptChunkSeconds || buf.length > _maxChunkChars) {
@@ -129,11 +152,39 @@ class ConversationSemanticIndex {
         blockStart = s.start;
       }
       if (buf.isNotEmpty) buf.write(' ');
-      buf.write(s.text.trim());
+      buf.write(text);
       blockEnd = s.end;
     }
     flush();
     return out;
+  }
+
+  /// Splits [text] into pieces of at most [maxChars], preferring punctuation
+  /// boundaries (Chinese and ASCII) so a topic is not cut mid-sentence.
+  static List<String> _splitText(String text, int maxChars) {
+    final pieces = <String>[];
+    var start = 0;
+    while (start < text.length) {
+      final end = start + maxChars;
+      if (end >= text.length) {
+        final tail = text.substring(start).trim();
+        if (tail.isNotEmpty) pieces.add(tail);
+        break;
+      }
+      final floor = start + maxChars ~/ 4;
+      var cut = -1;
+      for (var i = end; i > floor; i--) {
+        if ('。！？；，、.!?; '.contains(text[i - 1])) {
+          cut = i;
+          break;
+        }
+      }
+      if (cut < 0) cut = end;
+      final piece = text.substring(start, cut).trim();
+      if (piece.isNotEmpty) pieces.add(piece);
+      start = cut;
+    }
+    return pieces;
   }
 
   static String _clip(String text) => text.length <= _maxChunkChars ? text : text.substring(0, _maxChunkChars);

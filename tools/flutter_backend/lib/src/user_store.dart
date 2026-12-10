@@ -501,9 +501,47 @@ class UserStore {
     ];
   }
 
-  /// Tolerates fenced code blocks and surrounding prose: takes the outermost
-  /// `{...}`.
+  /// Tolerates fenced code blocks, surrounding prose, and a reply that holds
+  /// SEVERAL JSON objects (a translation-style model interleaves prose and more
+  /// than one `{…}` snippet). The old first-`{`..last-`}` span is invalid JSON
+  /// as soon as two objects appear, so every recap field was lost and the day
+  /// silently fell back to titles (C7 / B7c D-B7c-6). Prefer the first balanced
+  /// object that carries a recap key; then any balanced object; then the
+  /// outermost span as a last resort.
   static Map<String, dynamic> _extractJsonObject(String content) {
+    const recapKeys = {
+      'headline',
+      'overview',
+      'day_emoji',
+      'highlights',
+      'action_items',
+      'decisions_made',
+      'knowledge_nuggets',
+      'unresolved_questions',
+    };
+    Map<String, dynamic>? firstAny;
+    Map<String, dynamic>? best;
+    var bestScore = 0;
+    for (final block in _balancedObjects(content)) {
+      final dynamic decoded;
+      try {
+        decoded = jsonDecode(block);
+      } catch (_) {
+        continue;
+      }
+      if (decoded is! Map<String, dynamic>) continue;
+      firstAny ??= decoded;
+      final score = decoded.keys.where(recapKeys.contains).length;
+      // The real recap carries many recap keys; a stray example snippet has one
+      // or two. Prefer the richest object, tie-break by first appearance.
+      if (score > bestScore) {
+        bestScore = score;
+        best = decoded;
+      }
+    }
+    if (best != null) return best;
+    if (firstAny != null) return firstAny;
+    // Outermost span fallback (single-object reply wrapped in prose).
     final start = content.indexOf('{');
     final end = content.lastIndexOf('}');
     if (start < 0 || end <= start) return const {};
@@ -512,6 +550,47 @@ class UserStore {
       return decoded is Map<String, dynamic> ? decoded : const {};
     } catch (_) {
       return const {};
+    }
+  }
+
+  /// Every balanced `{…}` substring in [content], in order, ignoring braces
+  /// inside JSON strings. Mirrors the device tool parser's brace matcher.
+  static Iterable<String> _balancedObjects(String content) sync* {
+    var i = 0;
+    while (i < content.length) {
+      final start = content.indexOf('{', i);
+      if (start < 0) break;
+      var depth = 0;
+      var inString = false;
+      var escaped = false;
+      var closed = -1;
+      for (var j = start; j < content.length; j++) {
+        final ch = content[j];
+        if (inString) {
+          if (escaped) {
+            escaped = false;
+          } else if (ch == r'\') {
+            escaped = true;
+          } else if (ch == '"') {
+            inString = false;
+          }
+          continue;
+        }
+        if (ch == '"') {
+          inString = true;
+        } else if (ch == '{') {
+          depth++;
+        } else if (ch == '}') {
+          depth--;
+          if (depth == 0) {
+            closed = j;
+            break;
+          }
+        }
+      }
+      if (closed < 0) break;
+      yield content.substring(start, closed + 1);
+      i = closed + 1;
     }
   }
 
