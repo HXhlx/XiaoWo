@@ -1849,9 +1849,7 @@ Future<ConversationSearchResult> searchConversationsServerResult(
   if (response.statusCode == 200) {
     try {
       final json = jsonDecode(response.body) as Map<String, dynamic>;
-      // No strict generated pre-parse: a null `structured.title` on one row
-      // used to throw `Null field: title` and fail the whole search. The decode
-      // helper parses each item through the tolerant ServerConversation adapter.
+      // Tolerant per-item decode: a null structured.title must not fail search.
       return decodeConversationSearchResponse(json, statusCode: response.statusCode);
     } catch (e) {
       Logger.debug('searchConversationsServer parse error: $e');
