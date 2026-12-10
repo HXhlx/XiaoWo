@@ -246,9 +246,8 @@ class _ActivationFlowState extends State<ActivationFlow> {
 }
 
 /// Every titled activation screen. The title has one size and one height throughout, so moving from
-/// step to step only changes what is under it. [bottomHeight] fixes the area under the body (so the
-/// body sits in the same place on screens that share it); [bodyAtTop] puts the body right under
-/// the title instead of in the middle.
+/// step to step only changes what is under it. [bottomHeight] fixes the area under the body so the
+/// body sits in the same place on screens that share it.
 class _Stage extends StatelessWidget {
   const _Stage({
     super.key,
@@ -260,7 +259,6 @@ class _Stage extends StatelessWidget {
     this.bottom,
     this.topRight,
     this.bottomHeight,
-    this.bodyAtTop = false,
   });
 
   final String title;
@@ -275,7 +273,6 @@ class _Stage extends StatelessWidget {
   final Widget? bottom;
   final Widget? topRight;
   final double? bottomHeight;
-  final bool bodyAtTop;
 
   @override
   Widget build(BuildContext context) {
@@ -313,19 +310,14 @@ class _Stage extends StatelessWidget {
               ),
             ],
             Expanded(
-              child: bodyAtTop
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: OmiSpacing.md),
-                      child: Align(alignment: Alignment.topCenter, child: body),
-                    )
-                  : LayoutBuilder(
-                      builder: (context, constraints) => SingleChildScrollView(
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                          child: Center(child: body),
-                        ),
-                      ),
-                    ),
+              child: LayoutBuilder(
+                builder: (context, constraints) => SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                    child: Center(child: body),
+                  ),
+                ),
+              ),
             ),
             if (bottom != null)
               bottomHeight == null

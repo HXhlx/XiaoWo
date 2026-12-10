@@ -5,7 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/utils/analytics/analytics_adapter.dart';
 import 'package:omi/utils/debug_log_manager.dart';
-import 'package:omi/utils/platform/platform_service.dart';
 
 /// One flag answered by 小蜗's own flag store (`GET /v1/flags`).
 typedef OmiFlag = ({bool enabled, String? variant, String? payloadJson});
