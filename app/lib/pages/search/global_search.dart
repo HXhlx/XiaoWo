@@ -1048,15 +1048,14 @@ class _SemanticSearchHintState extends State<_SemanticSearchHint> {
       );
       // The backend only routes local-embed once it records the model as
       // downloaded. Without this the search chain stays on the doomed path
-      // until the app restarts. Mirrors ModelBootstrap.
-      try {
-        await const ProviderApi().reportModelDownloaded(
-          'local-embed',
-          bytes > 0 ? bytes : (kOnDeviceModelSizeBytes['local-embed'] ?? 0),
-        );
-      } catch (_) {
-        // Activation is retried on the next search; the bytes are on disk.
-      }
+      // until the app restarts. Mirrors ModelBootstrap. A failed report is
+      // retried on the next search: the bytes are already on disk.
+      await const ProviderApi()
+          .reportModelDownloaded(
+            'local-embed',
+            bytes > 0 ? bytes : (kOnDeviceModelSizeBytes['local-embed'] ?? 0),
+          )
+          .catchError((_) => false);
     } catch (e) {
       // Surface why (mirror refused, no space, ...) rather than a bare failure.
       if (mounted) OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
