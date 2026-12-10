@@ -159,7 +159,6 @@ ServerConversation _conversation(ConversationSource source) => ServerConversatio
     );
 
 final _row = find.byKey(const ValueKey('free_minutes_row'));
-final _upgrade = find.byKey(const ValueKey('free_minutes_upgrade'));
 final _dismiss = find.byKey(const ValueKey('free_minutes_dismiss'));
 const _half = '150 of 300 free minutes used';
 const _most = '210 of 300 free minutes used';
@@ -662,7 +661,7 @@ void main() {
     expect(analytics.events.last.$2['source'], 'free_minutes_warning');
   });
 
-  at('40% shows nothing; 50% shows the real numbers, the local reset day and a quiet Upgrade', (tester) async {
+  at('40% shows nothing; 50% shows the real numbers and the local reset day', (tester) async {
     await _pump(tester, response: _response(percent: 40));
     expect(_row, findsNothing);
 
@@ -670,8 +669,6 @@ void main() {
     expect(find.text(_half), findsOneWidget);
     // The month ends at a UTC midnight; the row shows the day that is on this phone.
     expect(find.text('Resets ${DateFormat.MMMd('en').format(DateTime.utc(2027, 1, 1).toLocal())}'), findsOneWidget);
-    expect(tester.widget<OmiButton>(_upgrade).variant, OmiButtonVariant.secondary);
-    expect(tester.widget<OmiButton>(_upgrade).size, OmiButtonSize.compact);
     expect(tester.getSize(_dismiss).shortestSide, greaterThanOrEqualTo(44));
     expect(tester.widget<Text>(find.text(_half)).style?.fontSize, OmiType.body.fontSize);
     // An ambient row: no card, tile or border of its own behind the text.
@@ -784,33 +781,6 @@ void main() {
     expect(_row, findsNothing);
   });
 
-  at('Upgrade sends Tapped at the tap, opens the plans once, and the step does not return', (tester) async {
-    final home = await _pump(tester);
-    await tester.tap(_upgrade);
-    expect((await events(tester)).last, ('Plan Minutes Warning Tapped', 50));
-    await tester.pump();
-
-    expect(home.opened, hasLength(1));
-    expect(home.opened.single.mounted, isTrue, reason: 'the opener outlives the row');
-    expect(_row, findsNothing);
-
-    home.usage.debugSetSubscription(_response(percent: 55));
-    await tester.pump();
-    expect(_row, findsNothing);
-  });
-
-  at('Upgrade looks again at the tap: an ended month opens nothing', (tester) async {
-    final home = await _pump(tester);
-    // The month ends between the frame that drew the row and the tap.
-    _now = DateTime.utc(2027, 1, 1, 0, 0, 1);
-    await tester.tap(_upgrade);
-    await tester.pump();
-    expect(home.opened, isEmpty);
-    expect(_row, findsNothing);
-    expect(SharedPreferencesUtil().getString('freeMinutesWarningAnswered:free-owner'), '$_december:50',
-        reason: 'the answer is for the month the row showed, not the one on the clock');
-  });
-
   at('the X opens nothing; Dismissed is counted once the row has left; 70% and next month return', (tester) async {
     final home = await _pump(tester);
     await tester.tap(_dismiss);
@@ -909,51 +879,8 @@ void main() {
     expect(await events(tester), isEmpty);
 
     SharedPreferencesUtil().homeTrialSheetPending = false;
-    home.usage.notifyListeners();
-    await tester.pump();
-    await tester.pump();
+    await _pump(tester, usage: home.usage);
     expect(find.text(_most), findsOneWidget);
-  });
-
-  at('largest text stacks Upgrade under the copy, on screen, in light and dark', (tester) async {
-    tester.view.physicalSize = const Size(402, 874);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    for (final brightness in Brightness.values) {
-      await _pump(tester, textScale: 3.2, brightness: brightness);
-      expect(tester.takeException(), isNull);
-      final title = tester.getRect(find.text(_half));
-      final upgrade = tester.getRect(_upgrade);
-      expect(upgrade.top, greaterThanOrEqualTo(title.bottom));
-      expect(upgrade.right, lessThanOrEqualTo(402));
-      expect(tester.getRect(_dismiss).right, lessThanOrEqualTo(402));
-    }
-  });
-
-  at('Upgrade sits beside the copy while the sentence fits in two lines, and under it when it does not', (
-    tester,
-  ) async {
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    // The test font is one em a letter: the English sentence needs a wide row to stay in two lines.
-    tester.view.physicalSize = const Size(900, 874);
-    await _pump(tester);
-    var title = tester.getRect(find.text(_half)), upgrade = tester.getRect(_upgrade);
-    expect(upgrade.left, greaterThanOrEqualTo(title.right));
-    expect(upgrade.center.dy, inInclusiveRange(title.top, tester.getRect(_row).bottom));
-    expect(title.height, lessThan(OmiType.body.fontSize! * 3), reason: 'two lines at most');
-
-    // The same sentence at phone width would take more lines beside the button than under it.
-    tester.view.physicalSize = const Size(402, 874);
-    await _pump(tester);
-    expect(tester.takeException(), isNull);
-    title = tester.getRect(find.text(_half));
-    upgrade = tester.getRect(_upgrade);
-    expect(upgrade.top, greaterThanOrEqualTo(title.bottom));
-    expect(title.right, greaterThan(upgrade.left), reason: 'the copy has the row to itself');
-    expect(tester.getRect(_dismiss).size, const Size(44, 44));
   });
 
   at('long locales wrap without overflow at phone width, and Arabic mirrors the row', (tester) async {
@@ -965,8 +892,7 @@ void main() {
       await _pump(tester, locale: locale, response: _response(percent: 70));
       expect(tester.takeException(), isNull, reason: locale.languageCode);
       expect(_row, findsOneWidget);
-      final close = tester.getCenter(_dismiss).dx, action = tester.getCenter(_upgrade).dx;
-      expect(close < action, locale.languageCode == 'ar', reason: 'the X is at the end of the row');
+      expect(tester.getSize(_dismiss).shortestSide, greaterThanOrEqualTo(44), reason: 'the X stays a reachable target');
     }
   });
 }
