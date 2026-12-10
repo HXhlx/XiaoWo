@@ -1150,10 +1150,14 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
 
   void _chunk(int generation) {
     if (!_isCurrent(generation)) return;
-    if (_frames.isEmpty) {
-      Logger.debug("Frames are empty");
-      return;
-    }
+    // An empty buffer at the chunk boundary is ordinary, not lost frames: the
+    // 10 s phone-tail drain (and the pendant's own seals) already hand every
+    // captured frame to a WAL, so this periodic seal finds nothing left to
+    // chunk. It used to log "Frames are empty" here, which spammed once per
+    // 75 s tick during phone-mic batch recording while the WALs still sealed
+    // and uploaded normally (real-device defect D-B6b-3). A genuinely empty
+    // boundary has no work to do, so it returns silently.
+    if (_frames.isEmpty) return;
 
     final now = _now();
     var timerEnd = now.millisecondsSinceEpoch ~/ 1000 - newFrameSyncDelaySeconds;
