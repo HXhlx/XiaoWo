@@ -335,3 +335,16 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 - **颈环当耳麦**：`此手机` 手机麦录音默认改用 HFP 耳麦的麦克风。`HeadsetMicPolicy`（JVM 纯策略）在「设置开 + 有带麦耳麦 + SCO 路由就绪」时选 `HeadsetSco`，否则手机麦；`PhoneMicController` 在起引擎前进 SCO 路由（Android 12+ `setCommunicationDevice(TYPE_BLUETOOTH_SCO)`，更早 `startBluetoothSco`），引擎用 `AudioSource.VOICE_COMMUNICATION` 并 `setPreferredDevice(SCO)`；建不起来/中途断开/蓝牙关自动退回手机麦、录音不断；`teardownEngine` 退出 SCO 恢复 A2DP。Pigeon `start` 加 `useHeadsetMic` 参数；设置加「用蓝牙耳麦录音」开关（`useHeadsetMicRecording`，49 语言），`useHeadsetMic` 默认开。Kotlin `HeadsetMicPolicyTest` 6 例、Dart 泵测试 1 例覆盖。
 - **朗读输出**：系统语音、Melo、云端朗读都经原生 `TtsPcmPlayerPlugin`（`USAGE_ASSISTANT` + `CONTENT_TYPE_SPEECH`）与 `flutter_tts` 回退；不录音走 A2DP，录音占通话通道时 SCO 双向可听到。未改 usage。
 - **通道数字**：见 `runs/R/results.json`。
+
+### 10.16 机主 2026-12-10 的决定（R2 阶段：修 B6 在真机发现的 8 个缺陷）
+
+B6 在两台真机测 PR #15（`86b451863b`）后，除四项改动生效外，发现 8 个缺陷（`runs/B6/report.md` 第 4、6 节）。R2 在本分支逐一核对根因、修复并加测试，不碰手机；真机复测由后续阶段补上。通道数字见 `runs/R2/results.json`，每个缺陷的根因 file:line、修法与测试见 PR #15 正文「B6 之后（R2 阶段）」。
+
+- **D-B6-1（中）升级后系统识别从不被调用**：N 的迁移只改 ASR 链，不补 accounts；新卡 `local-asr-system` 无 account 行，`resolve()` 跳过它。`ProviderSettings.decode` 现在补种缺失的 key-free 卡（只补缺、不动路由与用户已改的卡）。
+- **D-B6-2（高）`read_screen` 永远到不了模型**：端侧后端 `deviceToolCatalog` 只有 search/propose。目录补上 `read_screen` / `open_accessibility_settings`（名字/参数与 `device_tool_surface.dart` 一致），模型能拿到工具、应用能应答 `accessibility_disabled → next_tool`。
+- **D-B6-3（中）小蜗云端 + 蓝牙耳麦全被判静音**：真机 SCO WAL 解码 mean 13 / 峰值 435 / loudest 26，比手机麦低约 140×，锁定的 `isSilentEnergy` 门槛将其全扔。门槛不许动，改为 SCO 路由在采集侧施加固定 ×32 PCM16 增益（`HeadsetMicPolicy.inputGainFor`），把实测捕获抬到 mean ~416 越过门槛；手机麦路径增益 1（零拷贝）；软削波防波形翻转。
+- **D-B6-4（低）升级后新进程第一次开手机麦不送帧**：首个 `start` 与 `PhoneMicFlutterApi` handler 注册竞态，最早帧被丢。`_start()` 先让出一个事件循环 turn 再起原生。
+- **D-B6-5（中）关掉手机麦克风录音后仍在写 WAL**：OFF 的 `stop()` 未 await，后到的 start（耳麦 re-arm/启动/原生重试）把原生救了回来。泵加 off 闩（`disable/enable`），OFF 同步置位、`_start()` 在 disabled 时直接 no-op。
+- **D-B6-6（中）试听不发声、▶ 误设当前语音**：本地 TTS 返回 WAV 而播放链只喂 MP3 解码器 → 0 帧无音轨；试听错误被笼统成「出错了」。`ProgressiveTtsPcmPlayer` 按 contentType 分流，WAV 直接解析 PCM16 喂同一原生播放器；试听失败显示真实原因（新 l10n key `voicePreviewPlaybackFailed`）；`OmiSettingsRow` 有交互 trailing 时不再整个合并成一个语义按钮，▶ 保留独立语义动作。
+- **D-B6-7（低）卡片页换主卡不持久化**：`_setRoute` 只改本地 draft，PUT 只在底部保存按钮。换主卡即持久化（复用 `_save` 模式），D-B3-5 的旧主卡回退保留不变。
+- **D-B6-8（低）音频已丢失的 WAL 永远 `miss`**：runner 对缺失文件静默跳过。`markAudioMissing` 把仅 on-device-only 的缺失 WAL 置 `corrupted`、记 `on_device_upload_failure='audio_missing'`、`syncedAt`，不删任何东西，音频仍在的 WAL 不受影响。
