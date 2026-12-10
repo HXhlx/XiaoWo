@@ -405,6 +405,73 @@ void main() {
     expect(rows.length, publishedSoFar);
   });
 
+  test('a phone-mic WAL whose audio file is gone leaves miss as corrupted (D-B6-8)', () async {
+    // Only the second WAL has a file on disk; the first points at a name
+    // nothing ever wrote. Before the fix the runner skipped the missing one
+    // silently, so it stayed `miss` forever with retry_count 0.
+    await recording(frames: 100);
+    final gone = Wal(
+      timerStart: 1700000400,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'never-written.bin',
+      device: 'omimobilebatchdddd',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+    );
+    final intact = Wal(
+      timerStart: 1700000500,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      device: 'omimobilebatcheeee',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+    );
+    final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {});
+    sync.testWals = [gone, intact];
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
+    controller.debugActivate(settings: const OnDeviceSettings(enabled: false, keepEverythingOnDevice: true));
+    final runner = OnDeviceRunner(
+      sync: sync,
+      controller: controller,
+      publish: (_) {},
+      cloudBaseUrl: 'http://127.0.0.1:1/',
+      phoneMicTranscriber: (bytes, language) async =>
+          const OnDeviceBatchResult(engine: 'sense_voice', text: '电话测试。', words: [OnDeviceWord('电话测试。', 0, 1)]),
+      send: (request) async {
+        if (request.method == 'POST') {
+          return http.Response(jsonEncode({'id': 'ondevice-phone-mic'}), 200);
+        }
+        final id = Uri.parse(request.url.toString()).pathSegments.last;
+        return http.Response(
+            jsonEncode(
+                ServerConversation(id: id, createdAt: DateTime.utc(2026), structured: Structured('t', 'o')).toJson()),
+            200);
+      },
+    );
+    addTearDown(runner.dispose);
+    addTearDown(controller.dispose);
+    await runner.run();
+
+    // The missing file is terminal and says why; nothing is deleted.
+    expect(gone.status, WalStatus.corrupted, reason: 'a missing audio file is terminal, not pending');
+    expect(gone.onDeviceUploadFailure, 'audio_missing');
+    expect(sync.testWals, contains(gone), reason: 'the row is kept');
+    // The intact WAL transcribes and is closed as synced, not corrupted.
+    expect(intact.status, WalStatus.synced);
+    expect(intact.onDeviceUploadFailure, isNull);
+    // The intact file stays on disk; the missing one was never written.
+    expect(await File('${directory.path}/synthetic.bin').exists(), isTrue);
+  });
+
   test('an un-transcribable phone-mic WAL keeps retrying (not terminal) across runs', () async {
     await recording(frames: 100);
     final wal = Wal(

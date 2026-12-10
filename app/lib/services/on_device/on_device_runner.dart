@@ -252,8 +252,15 @@ class OnDeviceRunner with WidgetsBindingObserver {
           continue;
         }
         final path = await Wal.getFilePath(wal.filePath);
-        // A missing file is skipped, never a reason to stall its neighbours.
-        if (path != null && await File(path).exists()) work.add(wal);
+        // A missing file is terminal, not pending: skip transcribing it, and
+        // close it as corrupted so it stops sitting in `miss` and surfacing in
+        // every pending count (real-device defect D-B6-8). Only on-device WALs
+        // reach this branch; an intact file is untouched.
+        if (path == null || !await File(path).exists()) {
+          if (wal.onDeviceOnly) await sync.markAudioMissing(wal, generation);
+          continue;
+        }
+        work.add(wal);
       }
       if (work.isEmpty) return;
       final drainedWork = work.any(_drainedDevice) || work.any(_phoneMicWal);
