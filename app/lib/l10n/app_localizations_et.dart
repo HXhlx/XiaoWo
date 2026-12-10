@@ -154,7 +154,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deleting => 'Kustutamine…';
 
   @override
-  String get pleaseCompleteAuthentication => 'Palun lõpetage autentimine oma brauseris. Kui olete valmis, naasake rakendusse.';
+  String get pleaseCompleteAuthentication =>
+      'Palun lõpetage autentimine oma brauseris. Kui olete valmis, naasake rakendusse.';
 
   @override
   String get failedToStartAuthentication => 'Autentimise alustamine ebaõnnestus';
@@ -353,7 +354,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get installedApps => 'Paigaldatud rakendused';
 
   @override
-  String get unableToFetchApps => 'Rakenduste laadimine ebaõnnestus :(\n\nPalun kontrollige oma internetiühendust ja proovige uuesti.';
+  String get unableToFetchApps =>
+      'Rakenduste laadimine ebaõnnestus :(\n\nPalun kontrollige oma internetiühendust ja proovige uuesti.';
 
   @override
   String get aboutOmi => '小蜗 kohta';
@@ -386,16 +388,19 @@ class AppLocalizationsEt extends AppLocalizations {
   String get appsDisconnected => 'Sinu rakendused ja integratsioonid ühendatakse lahti.';
 
   @override
-  String get exportBeforeDelete => 'Saate oma andmed enne konto kustutamist eksportida, kuid pärast kustutamist ei saa neid taastada.';
+  String get exportBeforeDelete =>
+      'Saate oma andmed enne konto kustutamist eksportida, kuid pärast kustutamist ei saa neid taastada.';
 
   @override
-  String get deleteAccountCheckbox => 'Mõistan, et minu konto kustutamine on püsiv ja kõik andmed, sealhulgas mälestused ja vestlused, lähevad kaotsi ega ole taastatavad.';
+  String get deleteAccountCheckbox =>
+      'Mõistan, et minu konto kustutamine on püsiv ja kõik andmed, sealhulgas mälestused ja vestlused, lähevad kaotsi ega ole taastatavad.';
 
   @override
   String get areYouSure => 'Kas olete kindel?';
 
   @override
-  String get deleteAccountFinal => 'See toiming on pöördumatu ja kustutab jäädavalt teie konto ja kõik sellega seotud andmed. Kas olete kindel, et soovite jätkata?';
+  String get deleteAccountFinal =>
+      'See toiming on pöördumatu ja kustutab jäädavalt teie konto ja kõik sellega seotud andmed. Kas olete kindel, et soovite jätkata?';
 
   @override
   String get deleteNow => 'Kustuta kohe';
@@ -404,7 +409,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get goBack => 'Mine tagasi';
 
   @override
-  String get checkBoxToConfirm => 'Märkige ruut, et kinnitada, et mõistate, et teie konto kustutamine on püsiv ja pöördumatu.';
+  String get checkBoxToConfirm =>
+      'Märkige ruut, et kinnitada, et mõistate, et teie konto kustutamine on püsiv ja pöördumatu.';
 
   @override
   String get profile => 'Profiil';
@@ -500,7 +506,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get appAccess => 'Rakenduse juurdepääs';
 
   @override
-  String get appAccessDesc => 'Järgmised rakendused pääsevad juurde teie andmetele. Puudutage rakendust selle õiguste haldamiseks.';
+  String get appAccessDesc =>
+      'Järgmised rakendused pääsevad juurde teie andmetele. Puudutage rakendust selle õiguste haldamiseks.';
 
   @override
   String get noAppsExternalAccess => 'Ühelgi paigaldatud rakendusel pole välise juurdepääsu teie andmetele.';
@@ -557,13 +564,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deviceDisconnectedMessage => 'Teie 小蜗 on ühendus katkestatud 😔';
 
   @override
-  String get deviceUnpairedMessage => 'Seadme sidumine tühistatud. Minge Seaded > Bluetooth ja unustage seade sidumise tühistamise lõpetamiseks.';
+  String get deviceUnpairedMessage =>
+      'Seadme sidumine tühistatud. Minge Seaded > Bluetooth ja unustage seade sidumise tühistamise lõpetamiseks.';
 
   @override
   String get unpairDialogTitle => 'Tühista seadme sidumine';
 
   @override
-  String get unpairDialogMessage => 'See tühistab seadme sidumise, et seda saaks ühendada teise telefoniga. Protsessi lõpetamiseks peate minema Seaded > Bluetooth ja unustama seadme.';
+  String get unpairDialogMessage =>
+      'See tühistab seadme sidumise, et seda saaks ühendada teise telefoniga. Protsessi lõpetamiseks peate minema Seaded > Bluetooth ja unustama seadme.';
 
   @override
   String get deviceNotConnected => 'Seade pole ühendatud';
@@ -584,7 +593,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get v2Undetected => 'Võrguühenduseta sünkroonimine pole saadaval';
 
   @override
-  String get v2UndetectedMessage => 'Võrguühenduseta sünkroonimine vajab SD-kaardi salvestusruumiga ühendatud 小蜗 seadet. Teie praegune seade seda ei toeta.';
+  String get v2UndetectedMessage =>
+      'Võrguühenduseta sünkroonimine vajab SD-kaardi salvestusruumiga ühendatud 小蜗 seadet. Teie praegune seade seda ei toeta.';
 
   @override
   String get endConversation => 'Lõpeta vestlus';
@@ -1067,7 +1077,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get needYourPermission => 'Vajame teie luba';
 
   @override
-  String get alreadyGavePermission => 'Olete juba andnud meile loa teie salvestiste salvestamiseks. Siin on meeldetuletus, miks me seda vajame:';
+  String get alreadyGavePermission =>
+      'Olete juba andnud meile loa teie salvestiste salvestamiseks. Siin on meeldetuletus, miks me seda vajame:';
 
   @override
   String get wouldLikePermission => 'Sooviksime teie luba teie helisalvestiste salvestamiseks. Siin on põhjus:';
@@ -1076,19 +1087,22 @@ class AppLocalizationsEt extends AppLocalizations {
   String get improveSpeechProfile => 'Parandage oma kõneprofiili';
 
   @override
-  String get improveSpeechProfileDesc => 'Kasutame salvestisi, et edasi treenida ja parandada teie isiklikku kõneprofiili.';
+  String get improveSpeechProfileDesc =>
+      'Kasutame salvestisi, et edasi treenida ja parandada teie isiklikku kõneprofiili.';
 
   @override
   String get trainFamilyProfiles => 'Treenige profiile sõprade ja pere jaoks';
 
   @override
-  String get trainFamilyProfilesDesc => 'Teie salvestised aitavad meil ära tunda ja luua profiile teie sõprade ja pere jaoks.';
+  String get trainFamilyProfilesDesc =>
+      'Teie salvestised aitavad meil ära tunda ja luua profiile teie sõprade ja pere jaoks.';
 
   @override
   String get enhanceTranscriptAccuracy => 'Parandage transkriptsiooni täpsust';
 
   @override
-  String get legalNotice => 'Õiguslik teade: Häälsalvestuste salvestamise ja salvestamise seaduslikkus võib sõltuvalt teie asukohast ja selle funktsiooni kasutamisest erineda. Teie kohustus on tagada kohalike seaduste ja määruste järgimine.';
+  String get legalNotice =>
+      'Õiguslik teade: Häälsalvestuste salvestamise ja salvestamise seaduslikkus võib sõltuvalt teie asukohast ja selle funktsiooni kasutamisest erineda. Teie kohustus on tagada kohalike seaduste ja määruste järgimine.';
 
   @override
   String get alreadyAuthorized => 'Juba autoriseeritud';
@@ -1339,7 +1353,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get defaultRepository => 'Vaikimisi hoidla';
 
   @override
-  String get selectDefaultRepoDesc => 'Valige vaikimisi hoidla probleemide loomiseks. Probleemide loomisel saate siiski määrata teise hoidla.';
+  String get selectDefaultRepoDesc =>
+      'Valige vaikimisi hoidla probleemide loomiseks. Probleemide loomisel saate siiski määrata teise hoidla.';
 
   @override
   String get noReposFound => 'Hoidlaid ei leitud';
@@ -1522,7 +1537,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get enterApiKey => 'Sisestage oma API võti';
 
   @override
-  String get storedLocallyNeverShared => 'Salvestatud sellesse telefoni. Saadetakse ainult sinu transkriptsiooniteenuse pakkujale.';
+  String get storedLocallyNeverShared =>
+      'Salvestatud sellesse telefoni. Saadetakse ainult sinu transkriptsiooniteenuse pakkujale.';
 
   @override
   String get host => 'Host';
@@ -1702,7 +1718,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get enableBluetooth => 'Luba Bluetooth';
 
   @override
-  String get bluetoothNeeded => '小蜗 vajab Bluetoothi, et ühenduda teie kantava seadmega. Palun lubage Bluetooth ja proovige uuesti.';
+  String get bluetoothNeeded =>
+      '小蜗 vajab Bluetoothi, et ühenduda teie kantava seadmega. Palun lubage Bluetooth ja proovige uuesti.';
 
   @override
   String get contactSupport => 'Võta ühendust toega?';
@@ -1717,7 +1734,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get backgroundActivity => 'Taustegevus';
 
   @override
-  String get backgroundActivityDesc => 'Et 小蜗 jätkaks salvestamist ka siis, kui ekraan on väljas või vahetad rakendust.';
+  String get backgroundActivityDesc =>
+      'Et 小蜗 jätkaks salvestamist ka siis, kui ekraan on väljas või vahetad rakendust.';
 
   @override
   String get locationAccess => 'Asukoha juurdepääs';
@@ -1729,19 +1747,22 @@ class AppLocalizationsEt extends AppLocalizations {
   String get notifications => 'Teavitused';
 
   @override
-  String get notificationsDesc => 'Et 小蜗 saaks saata sulle vestluste kokkuvõtteid, ülesannete meeldetuletusi ja vastuseid sinu rakendustest.';
+  String get notificationsDesc =>
+      'Et 小蜗 saaks saata sulle vestluste kokkuvõtteid, ülesannete meeldetuletusi ja vastuseid sinu rakendustest.';
 
   @override
   String get locationServiceDisabled => 'Asukohateenused keelatud';
 
   @override
-  String get locationServiceDisabledDesc => 'Asukohateenused on selles seadmes välja lülitatud. Lülita need seadetes sisse.';
+  String get locationServiceDisabledDesc =>
+      'Asukohateenused on selles seadmes välja lülitatud. Lülita need seadetes sisse.';
 
   @override
   String get backgroundLocationDenied => 'Tausta asukoha juurdepääs keelatud';
 
   @override
-  String get backgroundLocationDeniedDesc => 'Palun minge seadme seadetesse ja määrake asukoha luba väärtusele \"Luba alati\"';
+  String get backgroundLocationDeniedDesc =>
+      'Palun minge seadme seadetesse ja määrake asukoha luba väärtusele \"Luba alati\"';
 
   @override
   String get lovingOmi => 'Meeldib 小蜗?';
@@ -1768,13 +1789,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get connectionError => 'Ühenduse viga';
 
   @override
-  String get connectionErrorDesc => 'Serveriga ühendamine ebaõnnestus. Palun kontrollige oma internetiühendust ja proovige uuesti.';
+  String get connectionErrorDesc =>
+      'Serveriga ühendamine ebaõnnestus. Palun kontrollige oma internetiühendust ja proovige uuesti.';
 
   @override
   String get invalidRecordingMultipleSpeakers => 'Vigane salvestis tuvastatud';
 
   @override
-  String get multipleSpeakersDesc => 'Tundub, et salvestises on mitu kõnelejat. Palun veenduge, et olete vaikses kohas ja proovige uuesti.';
+  String get multipleSpeakersDesc =>
+      'Tundub, et salvestises on mitu kõnelejat. Palun veenduge, et olete vaikses kohas ja proovige uuesti.';
 
   @override
   String get discardedOnlyRecording => 'That recording was too short or empty to keep.';
@@ -1789,7 +1812,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get areYouThere => 'Kas olete seal?';
 
   @override
-  String get noSpeechDesc => 'Me ei suutnud kõnet tuvastada. Palun veenduge, et räägite vähemalt 10 sekundit ja mitte rohkem kui 3 minutit.';
+  String get noSpeechDesc =>
+      'Me ei suutnud kõnet tuvastada. Palun veenduge, et räägite vähemalt 10 sekundit ja mitte rohkem kui 3 minutit.';
 
   @override
   String get connectionLost => 'Ühendus kadus';
@@ -1810,7 +1834,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get permissionsRequired => 'Õigused nõutavad';
 
   @override
-  String get permissionsRequiredDesc => 'See rakendus vajab nõuetekohaseks toimimiseks Bluetoothi ja asukoha lube. Palun lubage need seadetes.';
+  String get permissionsRequiredDesc =>
+      'See rakendus vajab nõuetekohaseks toimimiseks Bluetoothi ja asukoha lube. Palun lubage need seadetes.';
 
   @override
   String get openSettings => 'Ava seaded';
@@ -1852,7 +1877,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get permissionGrantedNow => 'Luba antud! Nüüd:\n\nAvage 小蜗 rakendus oma kellal ja puudutage allpool \"Jätka\"';
 
   @override
-  String get needMicrophonePermission => 'Vajame mikrofoni luba.\n\n1. Puudutage \"Anna luba\"\n2. Lubage oma iPhone\'is\n3. Kella rakendus sulgub\n4. Avage uuesti ja puudutage \"Jätka\"';
+  String get needMicrophonePermission =>
+      'Vajame mikrofoni luba.\n\n1. Puudutage \"Anna luba\"\n2. Lubage oma iPhone\'is\n3. Kella rakendus sulgub\n4. Avage uuesti ja puudutage \"Jätka\"';
 
   @override
   String get grantPermissionButton => 'Anna luba';
@@ -1861,13 +1887,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get needHelp => 'Vajate abi?';
 
   @override
-  String get troubleshootingSteps => 'Tõrkeotsing:\n\n1. Veenduge, et 小蜗 on teie kellale installitud\n2. Avage 小蜗 rakendus oma kellal\n3. Otsige loa hüpikakent\n4. Puudutage \"Luba\", kui küsitakse\n5. Rakendus teie kellal sulgub - avage see uuesti\n6. Tulge tagasi ja puudutage \"Jätka\" oma iPhone\'is';
+  String get troubleshootingSteps =>
+      'Tõrkeotsing:\n\n1. Veenduge, et 小蜗 on teie kellale installitud\n2. Avage 小蜗 rakendus oma kellal\n3. Otsige loa hüpikakent\n4. Puudutage \"Luba\", kui küsitakse\n5. Rakendus teie kellal sulgub - avage see uuesti\n6. Tulge tagasi ja puudutage \"Jätka\" oma iPhone\'is';
 
   @override
   String get recordingStartedSuccessfully => 'Salvestamine algas edukalt!';
 
   @override
-  String get permissionNotGrantedYet => 'Luba pole veel antud. Palun veenduge, et lubate mikrofoni juurdepääsu ja avasid rakenduse oma kellal uuesti.';
+  String get permissionNotGrantedYet =>
+      'Luba pole veel antud. Palun veenduge, et lubate mikrofoni juurdepääsu ja avasid rakenduse oma kellal uuesti.';
 
   @override
   String errorRequestingPermission(String error) {
@@ -1961,7 +1989,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get welcomeActionItemsTitle => 'Valmis ülesanneteks';
 
   @override
-  String get welcomeActionItemsDescription => 'Teie AI eraldab teie vestlustest automaatselt ülesanded. Need ilmuvad siia, kui need luuakse.';
+  String get welcomeActionItemsDescription =>
+      'Teie AI eraldab teie vestlustest automaatselt ülesanded. Need ilmuvad siia, kui need luuakse.';
 
   @override
   String get autoExtractionFeature => 'Automaatselt vestlustest eraldatud';
@@ -2181,13 +2210,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get speechTranscriptionSectionTitle => 'Kõne ja transkriptsioon';
 
   @override
-  String get languageSettingsHelperText => 'Rakenduse keel muudab menüüsid ja nuppe. Põhikeel mõjutab, kuidas teie salvestisi transkribeeritakse.';
+  String get languageSettingsHelperText =>
+      'Rakenduse keel muudab menüüsid ja nuppe. Põhikeel mõjutab, kuidas teie salvestisi transkribeeritakse.';
 
   @override
   String get translationNotice => 'Tõlke teatis';
 
   @override
-  String get translationNoticeMessage => '小蜗 tõlgib vestlused teie põhikeelde. Värskendage seda igal ajal jaotises Seaded → Profiilid.';
+  String get translationNoticeMessage =>
+      '小蜗 tõlgib vestlused teie põhikeelde. Värskendage seda igal ajal jaotises Seaded → Profiilid.';
 
   @override
   String get pleaseCheckInternetConnection => 'Palun kontrollige oma internetiühendust ja proovige uuesti';
@@ -2342,7 +2373,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get unpairDeviceDialogTitle => 'Tühista seadme sidumine';
 
   @override
-  String get unpairDeviceDialogMessage => 'See tühistab seadme sidumise, et seda saaks ühendada teise telefoniga. Peate minema Seaded > Bluetooth ja unustama seadme protsessi lõpetamiseks.';
+  String get unpairDeviceDialogMessage =>
+      'See tühistab seadme sidumise, et seda saaks ühendada teise telefoniga. Peate minema Seaded > Bluetooth ja unustama seadme protsessi lõpetamiseks.';
 
   @override
   String get unpair => 'Tühista sidumine';
@@ -2626,7 +2658,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get noTasksYet => 'Ülesandeid pole veel';
 
   @override
-  String get tasksFromConversationsWillAppear => 'Teie vestlustest pärit ülesanded ilmuvad siia.\nKlõpsake ülesande käsitsi lisamiseks nuppu Loo.';
+  String get tasksFromConversationsWillAppear =>
+      'Teie vestlustest pärit ülesanded ilmuvad siia.\nKlõpsake ülesande käsitsi lisamiseks nuppu Loo.';
 
   @override
   String get monthJan => 'Jaan';
@@ -2758,13 +2791,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get chatPrompt => 'Vestluse viip';
 
   @override
-  String get chatPromptPlaceholder => 'Sa oled suurepärane rakendus, sinu töö on vastata kasutajate küsimustele ja panna nad end hästi tundma…';
+  String get chatPromptPlaceholder =>
+      'Sa oled suurepärane rakendus, sinu töö on vastata kasutajate küsimustele ja panna nad end hästi tundma…';
 
   @override
   String get conversationPrompt => 'Vestluse viip';
 
   @override
-  String get conversationPromptPlaceholder => 'Sa oled suurepärane rakendus, sulle antakse vestluse transkriptsioon ja kokkuvõte…';
+  String get conversationPromptPlaceholder =>
+      'Sa oled suurepärane rakendus, sulle antakse vestluse transkriptsioon ja kokkuvõte…';
 
   @override
   String get notificationScopes => 'Teavituste ulatused';
@@ -2776,7 +2811,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get makeMyAppPublic => 'Tee minu rakendus avalikuks';
 
   @override
-  String get submitAppTermsAgreement => 'Selle rakenduse esitamisega nõustun 小蜗 AI teenuse tingimuste ja privaatsuspoliitikaga';
+  String get submitAppTermsAgreement =>
+      'Selle rakenduse esitamisega nõustun 小蜗 AI teenuse tingimuste ja privaatsuspoliitikaga';
 
   @override
   String get submitApp => 'Esita rakendus';
@@ -2791,10 +2827,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get submitAppQuestion => 'Esita rakendus?';
 
   @override
-  String get submitAppPublicDescription => 'Sinu rakendust vaadatakse üle ja tehakse avalikuks. Võid seda kohe kasutada, isegi ülevaatuse ajal!';
+  String get submitAppPublicDescription =>
+      'Sinu rakendust vaadatakse üle ja tehakse avalikuks. Võid seda kohe kasutada, isegi ülevaatuse ajal!';
 
   @override
-  String get submitAppPrivateDescription => 'Sinu rakendust vaadatakse üle ja tehakse sulle privaatselt kättesaadavaks. Võid seda kohe kasutada, isegi ülevaatuse ajal!';
+  String get submitAppPrivateDescription =>
+      'Sinu rakendust vaadatakse üle ja tehakse sulle privaatselt kättesaadavaks. Võid seda kohe kasutada, isegi ülevaatuse ajal!';
 
   @override
   String get startEarning => 'Alusta teenimist! 💰';
@@ -2818,19 +2856,23 @@ class AppLocalizationsEt extends AppLocalizations {
   String get dataAccessNotice => 'Andmetele juurdepääsu teatis';
 
   @override
-  String get dataAccessWarning => 'See rakendus pääseb ligi teie andmetele. 小蜗 AI ei vastuta selle eest, kuidas see rakendus teie andmeid kasutab, muudab või kustutab';
+  String get dataAccessWarning =>
+      'See rakendus pääseb ligi teie andmetele. 小蜗 AI ei vastuta selle eest, kuidas see rakendus teie andmeid kasutab, muudab või kustutab';
 
   @override
   String get installApp => 'Installi rakendus';
 
   @override
-  String get betaTesterNotice => 'Olete selle rakenduse beeta-testija. See ei ole veel avalik. See muutub avalikuks pärast kinnitamist.';
+  String get betaTesterNotice =>
+      'Olete selle rakenduse beeta-testija. See ei ole veel avalik. See muutub avalikuks pärast kinnitamist.';
 
   @override
-  String get appUnderReviewOwner => 'Teie rakendus on ülevaatamisel ja nähtav ainult teile. See muutub avalikuks pärast kinnitamist.';
+  String get appUnderReviewOwner =>
+      'Teie rakendus on ülevaatamisel ja nähtav ainult teile. See muutub avalikuks pärast kinnitamist.';
 
   @override
-  String get appRejectedNotice => 'Teie rakendus on tagasi lükatud. Palun värskendage rakenduse üksikasju ja esitage see uuesti ülevaatamiseks.';
+  String get appRejectedNotice =>
+      'Teie rakendus on tagasi lükatud. Palun värskendage rakenduse üksikasju ja esitage see uuesti ülevaatamiseks.';
 
   @override
   String get setupSteps => 'Seadistamise sammud';
@@ -2892,7 +2934,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get descriptionLabel => 'Kirjeldus';
 
   @override
-  String get appDescriptionPlaceholder => 'Minu suurepärane rakendus on suurepärane rakendus, mis teeb hämmastav asju. See on parim rakendus!';
+  String get appDescriptionPlaceholder =>
+      'Minu suurepärane rakendus on suurepärane rakendus, mis teeb hämmastav asju. See on parim rakendus!';
 
   @override
   String get pleaseProvideValidDescription => 'Palun esitage kehtiv kirjeldus';
@@ -3041,7 +3084,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get microphonePermissionRequired => 'Helisalvestuse jaoks on vajalik mikrofoni luba.';
 
   @override
-  String get microphonePermissionDenied => 'Mikrofoni luba keelatud. Palun andke luba Süsteemieelistused > Privaatsus ja turvalisus > Mikrofon.';
+  String get microphonePermissionDenied =>
+      'Mikrofoni luba keelatud. Palun andke luba Süsteemieelistused > Privaatsus ja turvalisus > Mikrofon.';
 
   @override
   String failedToCheckMicrophonePermission(String error) {
@@ -3259,7 +3303,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get whatWeCollect => 'Mida me kogume';
 
   @override
-  String get dataCollectionMessage => 'Jätkates salvestatakse teie vestlused, salvestused ja isikuandmed turvaliselt meie serveritesse, et pakkuda AI-põhiseid ülevaateid ja võimaldada kõiki rakenduse funktsioone.';
+  String get dataCollectionMessage =>
+      'Jätkates salvestatakse teie vestlused, salvestused ja isikuandmed turvaliselt meie serveritesse, et pakkuda AI-põhiseid ülevaateid ja võimaldada kõiki rakenduse funktsioone.';
 
   @override
   String get dataProtection => 'Andmekaitse';
@@ -3289,7 +3334,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get nameMustBeAtLeast2Characters => 'Nimi peab olema vähemalt 2 tähemärki';
 
   @override
-  String get tellUsHowYouWouldLikeToBeAddressed => 'Öelge meile, kuidas te soovite, et teid pöördutaks. See aitab isikupärastada teie 小蜗 kogemust.';
+  String get tellUsHowYouWouldLikeToBeAddressed =>
+      'Öelge meile, kuidas te soovite, et teid pöördutaks. See aitab isikupärastada teie 小蜗 kogemust.';
 
   @override
   String charactersCount(int count) {
@@ -3309,7 +3355,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get captureSystemAudioFromMeetings => 'Süsteemiheli jäädvustamine koosolekutest';
 
   @override
-  String get screenRecordingDescription => '小蜗 vajab ekraanisalvestuse luba, et jäädvustada süsteemiheli teie brauseripõhistest koosolekutest.';
+  String get screenRecordingDescription =>
+      '小蜗 vajab ekraanisalvestuse luba, et jäädvustada süsteemiheli teie brauseripõhistest koosolekutest.';
 
   @override
   String get accessibility => 'Juurdepääsetavus';
@@ -3318,7 +3365,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get detectBrowserBasedMeetings => 'Tuvastage brauseripõhised koosolekud';
 
   @override
-  String get accessibilityDescription => '小蜗 vajab juurdepääsetavuse luba, et tuvastada, millal te liitute Zoom, Meet või Teams koosolekutega oma brauseris.';
+  String get accessibilityDescription =>
+      '小蜗 vajab juurdepääsetavuse luba, et tuvastada, millal te liitute Zoom, Meet või Teams koosolekutega oma brauseris.';
 
   @override
   String get pleaseWait => 'Palun oodake…';
@@ -3390,7 +3438,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get conversationsExportStarted => 'Vestluste eksport algas. See võib võtta mõned sekundid, palun oodake.';
 
   @override
-  String get mcpDescription => '小蜗 ühendamiseks teiste rakendustega, et lugeda, otsida ja hallata oma mälestusi ja vestlusi. Alustamiseks looge võti.';
+  String get mcpDescription =>
+      '小蜗 ühendamiseks teiste rakendustega, et lugeda, otsida ja hallata oma mälestusi ja vestlusi. Alustamiseks looge võti.';
 
   @override
   String get apiKeys => 'API võtmed';
@@ -3461,7 +3510,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get auto => 'Automaatne';
 
   @override
-  String get noSummaryForApp => 'Selle rakenduse jaoks pole kokkuvõtet saadaval. Proovi teist rakendust paremate tulemuste saamiseks.';
+  String get noSummaryForApp =>
+      'Selle rakenduse jaoks pole kokkuvõtet saadaval. Proovi teist rakendust paremate tulemuste saamiseks.';
 
   @override
   String get tryAnotherApp => 'Proovi teist rakendust';
@@ -3674,7 +3724,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get signOutQuestion => 'Logi välja?';
 
   @override
-  String get signOutConfirmation => 'Vestluste nägemiseks pead uuesti sisse logima. Seotud seade ja rakenduse eelistused jäävad sellesse telefoni.';
+  String get signOutConfirmation =>
+      'Vestluste nägemiseks pead uuesti sisse logima. Seotud seade ja rakenduse eelistused jäävad sellesse telefoni.';
 
   @override
   String get customVocabularyHeader => 'KOHANDATUD SÕNAVARA';
@@ -3830,7 +3881,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get no => 'Ei';
 
   @override
-  String get subscriptionCancelledSuccessfully => 'Tellimus tühistatud edukalt. See jääb aktiivseks kuni praeguse arveldusperioodi lõpuni.';
+  String get subscriptionCancelledSuccessfully =>
+      'Tellimus tühistatud edukalt. See jääb aktiivseks kuni praeguse arveldusperioodi lõpuni.';
 
   @override
   String get failedToCancelSubscription => 'Tellimuse tühistamine ebaõnnestus. Palun proovi uuesti.';
@@ -3875,13 +3927,16 @@ class AppLocalizationsEt extends AppLocalizations {
   String get cancelling => 'Tühistamine…';
 
   @override
-  String get betaTesterMessage => 'Olete selle rakenduse beetatestija. See ei ole veel avalik. See muutub avalikuks pärast heakskiitu.';
+  String get betaTesterMessage =>
+      'Olete selle rakenduse beetatestija. See ei ole veel avalik. See muutub avalikuks pärast heakskiitu.';
 
   @override
-  String get appUnderReviewMessage => 'Teie rakendus on läbivaatamisel ja nähtav ainult teile. See muutub avalikuks pärast heakskiitu.';
+  String get appUnderReviewMessage =>
+      'Teie rakendus on läbivaatamisel ja nähtav ainult teile. See muutub avalikuks pärast heakskiitu.';
 
   @override
-  String get appRejectedMessage => 'Teie rakendus lükati tagasi. Palun uuendage andmeid ja esitage uuesti läbivaatamiseks.';
+  String get appRejectedMessage =>
+      'Teie rakendus lükati tagasi. Palun uuendage andmeid ja esitage uuesti läbivaatamiseks.';
 
   @override
   String get invalidIntegrationUrl => 'Vigane integratsiooni URL';
@@ -3935,7 +3990,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get issueActivatingApp => 'Selle rakenduse aktiveerimisel tekkis probleem. Palun proovi uuesti.';
 
   @override
-  String get dataAccessNoticeDescription => 'See rakendus pääseb ligi teie andmetele. 小蜗 AI ei vastuta selle eest, kuidas teie andmeid kasutatakse.';
+  String get dataAccessNoticeDescription =>
+      'See rakendus pääseb ligi teie andmetele. 小蜗 AI ei vastuta selle eest, kuidas teie andmeid kasutatakse.';
 
   @override
   String get copyUrl => 'Kopeeri URL';
@@ -4023,7 +4079,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get omiApiKeys => '小蜗 API võtmed';
 
   @override
-  String get apiKeysDescription => 'API võtmeid kasutatakse autentimiseks, kui teie rakendus suhtleb 小蜗 serveriga. Need võimaldavad teie rakendusel luua mälestusi ja turvaliselt juurde pääseda teistele 小蜗 teenustele.';
+  String get apiKeysDescription =>
+      'API võtmeid kasutatakse autentimiseks, kui teie rakendus suhtleb 小蜗 serveriga. Need võimaldavad teie rakendusel luua mälestusi ja turvaliselt juurde pääseda teistele 小蜗 teenustele.';
 
   @override
   String get aboutOmiApiKeys => '小蜗 API võtmete kohta';
@@ -4047,7 +4104,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get revokeApiKeyQuestion => 'Tühistada API võti?';
 
   @override
-  String get revokeApiKeyWarning => 'Seda võtit kasutavad rakendused kaotavad API-juurdepääsu. Seda ei saa tagasi võtta.';
+  String get revokeApiKeyWarning =>
+      'Seda võtit kasutavad rakendused kaotavad API-juurdepääsu. Seda ei saa tagasi võtta.';
 
   @override
   String get revoke => 'Tühista';
@@ -4142,7 +4200,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get externalAppAccess => 'Väliste rakenduste juurdepääs';
 
   @override
-  String get externalAppAccessDescription => 'Järgmistel installitud rakendustel on välised integratsioonid ja need saavad juurdepääsu teie andmetele, nagu vestlused ja mälestused.';
+  String get externalAppAccessDescription =>
+      'Järgmistel installitud rakendustel on välised integratsioonid ja need saavad juurdepääsu teie andmetele, nagu vestlused ja mälestused.';
 
   @override
   String get noExternalAppsHaveAccess => 'Ühelgi välisel rakendusel pole juurdepääsu teie andmetele.';
@@ -4230,7 +4289,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get permissionsLabel => 'ÕIGUSED';
 
   @override
-  String get permissionsInfoNote => 'R = Lugemine, W = Kirjutamine. Vaikimisi ainult lugemine, kui midagi pole valitud.';
+  String get permissionsInfoNote =>
+      'R = Lugemine, W = Kirjutamine. Vaikimisi ainult lugemine, kui midagi pole valitud.';
 
   @override
   String get developerApi => 'Arendaja API';
@@ -4253,7 +4313,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get getOmiUnlimitedFree => 'Saage Omi Pro tasuta, panustades oma andmetega AI mudelite treenimisse.';
 
   @override
-  String get trainingDataBullets => '• Sinu andmed aitavad parandada AI mudeleid\n• Jagatakse ainult mittetundlikke andmeid';
+  String get trainingDataBullets =>
+      '• Sinu andmed aitavad parandada AI mudeleid\n• Jagatakse ainult mittetundlikke andmeid';
 
   @override
   String get learnMoreAtOmiTraining => 'Lisateave omi.me/training';
@@ -4393,7 +4454,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get continueText => 'Jätka';
 
   @override
-  String get checkoutExistingSubscription => 'Sul on juba tellimus. Halda oma praegust tellimust uue alustamise asemel.';
+  String get checkoutExistingSubscription =>
+      'Sul on juba tellimus. Halda oma praegust tellimust uue alustamise asemel.';
 
   @override
   String get resubscribeFirstToChangePlans => 'Paketi muutmiseks tellige esmalt uuesti.';
@@ -4457,7 +4519,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get failedToGenerateSummaryCheckConversations => 'Kokkuvõtte loomine ebaõnnestus. Veenduge, et teil on selle päeva vestlusi.';
+  String get failedToGenerateSummaryCheckConversations =>
+      'Kokkuvõtte loomine ebaõnnestus. Veenduge, et teil on selle päeva vestlusi.';
 
   @override
   String get summaryNotFound => 'Kokkuvõtet ei leitud';
@@ -4554,7 +4617,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deleteAllLimitlessConversations => 'Kustuta kõik Limitless vestlused?';
 
   @override
-  String get deleteAllLimitlessWarning => 'Kõik Limitlessist imporditud vestlused kustutatakse. Seda ei saa tagasi võtta.';
+  String get deleteAllLimitlessWarning =>
+      'Kõik Limitlessist imporditud vestlused kustutatakse. Seda ei saa tagasi võtta.';
 
   @override
   String deletedLimitlessConversations(int count) {
@@ -4633,7 +4697,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get privacyNotice => 'Privaatsusteade';
 
   @override
-  String get recordingsMayCaptureOthers => 'Salvestised võivad jäädvustada teiste inimeste hääli. Enne lubamist veenduge, et teil on kõigi osalejate nõusolek.';
+  String get recordingsMayCaptureOthers =>
+      'Salvestised võivad jäädvustada teiste inimeste hääli. Enne lubamist veenduge, et teil on kõigi osalejate nõusolek.';
 
   @override
   String get enable => 'Luba';
@@ -4645,7 +4710,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get on => 'On';
 
   @override
-  String get storeAudioDescription => 'Hiljutised vestlused esitatakse kohe telefonist. Valige seadetes, mitu päeva säilitada (1, 3, 7, 14 või 30; vaikimisi 7), kuni 2 GB piires. Heli, mida pole veel üles laaditud, ei kustutata kunagi.';
+  String get storeAudioDescription =>
+      'Hiljutised vestlused esitatakse kohe telefonist. Valige seadetes, mitu päeva säilitada (1, 3, 7, 14 või 30; vaikimisi 7), kuni 2 GB piires. Heli, mida pole veel üles laaditud, ei kustutata kunagi.';
 
   @override
   String get cloudStorageEnabled => 'Pilvesalvestus lubatud';
@@ -4660,7 +4726,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get storeAudioOnCloud => 'Salvesta heli pilve';
 
   @override
-  String get cloudStorageDialogMessage => 'Teie reaalajas salvestised salvestatakse privaatsesse pilvesalvestusse, kui räägite.';
+  String get cloudStorageDialogMessage =>
+      'Teie reaalajas salvestised salvestatakse privaatsesse pilvesalvestusse, kui räägite.';
 
   @override
   String get storeAudioCloudDescription => 'Laeb salvestised üles, kui räägid, et saaksid neid hiljem taasesitada.';
@@ -4672,7 +4739,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get installingFirmware => 'Püsivara paigaldamine';
 
   @override
-  String get firmwareUpdateWarning => 'Ärge sulgege rakendust ega lülitage seadet välja. See võib teie seadet kahjustada.';
+  String get firmwareUpdateWarning =>
+      'Ärge sulgege rakendust ega lülitage seadet välja. See võib teie seadet kahjustada.';
 
   @override
   String get firmwareUpdated => 'Püsivara uuendatud';
@@ -4716,7 +4784,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get payments => 'Maksed';
 
   @override
-  String get connectPaymentMethodInfo => 'Ühendage allpool maksemeetod, et alustada oma rakenduste eest maksete saamist.';
+  String get connectPaymentMethodInfo =>
+      'Ühendage allpool maksemeetod, et alustada oma rakenduste eest maksete saamist.';
 
   @override
   String get selectedPaymentMethod => 'Valitud maksemeetod';
@@ -4770,7 +4839,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get connectingYourStripeAccount => 'Teie Stripe konto ühendamine';
 
   @override
-  String get stripeOnboardingInstructions => 'Palun viige Stripe\'i registreerimisprotsess lõpule oma brauseris. See leht värskendatakse automaatselt pärast lõpetamist.';
+  String get stripeOnboardingInstructions =>
+      'Palun viige Stripe\'i registreerimisprotsess lõpule oma brauseris. See leht värskendatakse automaatselt pärast lõpetamist.';
 
   @override
   String get failedTryAgain => 'Ebaõnnestus? Proovi uuesti';
@@ -4782,7 +4852,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get successfullyConnected => 'Edukalt ühendatud!';
 
   @override
-  String get stripeReadyForPayments => 'Teie Stripe konto on nüüd valmis makseid vastu võtma. Saate kohe alustada oma rakenduste müügist teenimist.';
+  String get stripeReadyForPayments =>
+      'Teie Stripe konto on nüüd valmis makseid vastu võtma. Saate kohe alustada oma rakenduste müügist teenimist.';
 
   @override
   String get updateStripeDetails => 'Värskenda Stripe andmeid';
@@ -4800,7 +4871,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get updatePayPalAccountDetails => 'Värskendage oma PayPali konto andmeid';
 
   @override
-  String get connectPayPalToReceivePayments => 'Ühendage oma PayPali konto, et alustada oma rakenduste eest maksete saamist';
+  String get connectPayPalToReceivePayments =>
+      'Ühendage oma PayPali konto, et alustada oma rakenduste eest maksete saamist';
 
   @override
   String get paypalEmail => 'PayPali e-post';
@@ -4809,7 +4881,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get paypalMeLink => 'PayPal.me link';
 
   @override
-  String get stripeRecommendation => 'Kui Stripe on teie riigis saadaval, soovitame tungivalt seda kasutada kiiremate ja lihtsamate väljamaksete jaoks.';
+  String get stripeRecommendation =>
+      'Kui Stripe on teie riigis saadaval, soovitame tungivalt seda kasutada kiiremate ja lihtsamate väljamaksete jaoks.';
 
   @override
   String get updatePayPalDetails => 'Värskenda PayPali andmeid';
@@ -4861,7 +4934,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get additionalSpeechSampleRemoved => 'Lisakõnenäidis eemaldatud';
 
   @override
-  String get consentDataMessage => 'Jätkates salvestatakse teie vestlused, salvestised ja isikuandmed turvaliselt meie serverites. Teie helisalvestisi ja transkriptsioone töötlevad kolmandate osapoolte AI-teenused (sealhulgas Deepgram transkriptsiooni ja OpenAI analüüsi jaoks), et pakkuda teile AI-põhiseid ülevaateid ja võimaldada kõiki rakenduse funktsioone.';
+  String get consentDataMessage =>
+      'Jätkates salvestatakse teie vestlused, salvestised ja isikuandmed turvaliselt meie serverites. Teie helisalvestisi ja transkriptsioone töötlevad kolmandate osapoolte AI-teenused (sealhulgas Deepgram transkriptsiooni ja OpenAI analüüsi jaoks), et pakkuda teile AI-põhiseid ülevaateid ja võimaldada kõiki rakenduse funktsioone.';
 
   @override
   String get tasksEmptyStateMessage => 'Ülesande loomiseks alusta vestlust.';
@@ -4900,13 +4974,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get installOmiOnAppleWatch => 'Installige 小蜗 oma\nApple Watchi';
 
   @override
-  String get installOmiOnAppleWatchDescription => 'Apple Watchi kasutamiseks 小蜗ga peate esmalt installima 小蜗 rakenduse oma kellale.';
+  String get installOmiOnAppleWatchDescription =>
+      'Apple Watchi kasutamiseks 小蜗ga peate esmalt installima 小蜗 rakenduse oma kellale.';
 
   @override
   String get openOmiOnAppleWatch => 'Avage 小蜗 oma\nApple Watchis';
 
   @override
-  String get openOmiOnAppleWatchDescription => '小蜗 rakendus on teie Apple Watchile installitud. Avage see ja puudutage käivitamiseks Start.';
+  String get openOmiOnAppleWatchDescription =>
+      '小蜗 rakendus on teie Apple Watchile installitud. Avage see ja puudutage käivitamiseks Start.';
 
   @override
   String get openWatchApp => 'Ava Watchi rakendus';
@@ -4915,13 +4991,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get iveInstalledAndOpenedTheApp => 'Olen rakenduse installinud ja avanud';
 
   @override
-  String get unableToOpenWatchApp => 'Apple Watchi rakendust ei saa avada. Avage Watchi rakendus käsitsi oma Apple Watchis ja installige 小蜗 jaotisest \"Saadaolevad rakendused\".';
+  String get unableToOpenWatchApp =>
+      'Apple Watchi rakendust ei saa avada. Avage Watchi rakendus käsitsi oma Apple Watchis ja installige 小蜗 jaotisest \"Saadaolevad rakendused\".';
 
   @override
   String get appleWatchConnectedSuccessfully => 'Apple Watch ühendatud!';
 
   @override
-  String get appleWatchNotReachable => 'Apple Watch pole veel kättesaadav. Veenduge, et 小蜗 rakendus oleks teie kellas avatud.';
+  String get appleWatchNotReachable =>
+      'Apple Watch pole veel kättesaadav. Veenduge, et 小蜗 rakendus oleks teie kellas avatud.';
 
   @override
   String errorCheckingConnection(String error) {
@@ -5346,7 +5424,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get multipleSpeakersDetected => 'Tuvastati mitu kõnelejat';
 
   @override
-  String get multipleSpeakersDescription => 'Tundub, et salvestises on mitu kõnelejat. Veenduge, et olete vaikses kohas ja proovige uuesti.';
+  String get multipleSpeakersDescription =>
+      'Tundub, et salvestises on mitu kõnelejat. Veenduge, et olete vaikses kohas ja proovige uuesti.';
 
   @override
   String get invalidRecordingDetected => 'Tuvastati kehtetu salvestis';
@@ -5364,7 +5443,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get howToTakeGoodSample => 'Kuidas teha head proovi?';
 
   @override
-  String get goodSampleInstructions => '1. Veenduge, et olete vaikses kohas.\n2. Rääkige selgelt ja loomulikult.\n3. Veenduge, et teie seade on oma loomulikus asendis kaelal.\n\nKui see on loodud, saate seda alati parandada või uuesti teha.';
+  String get goodSampleInstructions =>
+      '1. Veenduge, et olete vaikses kohas.\n2. Rääkige selgelt ja loomulikult.\n3. Veenduge, et teie seade on oma loomulikus asendis kaelal.\n\nKui see on loodud, saate seda alati parandada või uuesti teha.';
 
   @override
   String get noDeviceConnectedUseMic => 'Ühendatud seadet pole. Kasutatakse telefoni mikrofoni.';
@@ -5427,10 +5507,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get howItWorks => 'Kuidas see töötab';
 
   @override
-  String get dailyScoreExplanation => 'Teie päeva skoor põhineb ülesannete täitmisel. Täitke oma ülesanded skoori parandamiseks!';
+  String get dailyScoreExplanation =>
+      'Teie päeva skoor põhineb ülesannete täitmisel. Täitke oma ülesanded skoori parandamiseks!';
 
   @override
-  String get notificationFrequencyDescription => 'Kontrolli, kui sageli 小蜗 saadab sulle proaktiivseid teavitusi ja meeldetuletusi.';
+  String get notificationFrequencyDescription =>
+      'Kontrolli, kui sageli 小蜗 saadab sulle proaktiivseid teavitusi ja meeldetuletusi.';
 
   @override
   String get sliderOff => 'Väljas';
@@ -5444,7 +5526,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get failedToGenerateSummary => 'Kokkuvõtte genereerimine ebaõnnestus. Veendu, et sul on vestlusi sellel päeval.';
+  String get failedToGenerateSummary =>
+      'Kokkuvõtte genereerimine ebaõnnestus. Veendu, et sul on vestlusi sellel päeval.';
 
   @override
   String get recap => 'Kokkuvõte';
@@ -5520,7 +5603,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get selectApp => 'Vali rakendus';
 
   @override
-  String get noChatAppsEnabled => 'Vestlusrakendusi pole lubatud.\nPuudutage rakenduste lisamiseks \"Luba rakendused\".';
+  String get noChatAppsEnabled =>
+      'Vestlusrakendusi pole lubatud.\nPuudutage rakenduste lisamiseks \"Luba rakendused\".';
 
   @override
   String get disable => 'Keela';
@@ -5769,7 +5853,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get viewUsage => 'Vaata kasutust';
 
   @override
-  String get localProcessingInfo => 'Heli töödeldakse kohapeal. Töötab võrguühenduseta, on privaatsem, kuid kasutab rohkem akut.';
+  String get localProcessingInfo =>
+      'Heli töödeldakse kohapeal. Töötab võrguühenduseta, on privaatsem, kuid kasutab rohkem akut.';
 
   @override
   String get model => 'Mudel';
@@ -5778,13 +5863,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get performanceWarning => 'Jõudluse hoiatus';
 
   @override
-  String get largeModelWarning => 'See mudel on suur ja võib põhjustada rakenduse krahhi või väga aeglase töö mobiilseadmetes.\n\nSoovitatav on kasutada \"small\" või \"base\" mudelit.';
+  String get largeModelWarning =>
+      'See mudel on suur ja võib põhjustada rakenduse krahhi või väga aeglase töö mobiilseadmetes.\n\nSoovitatav on kasutada \"small\" või \"base\" mudelit.';
 
   @override
   String get usingNativeIosSpeech => 'Kasutatakse iOS-i natiivset kõnetuvastust';
 
   @override
-  String get noModelDownloadRequired => 'Kasutatakse teie seadme algset kõnemootorit. Mudeli allalaadimine pole vajalik.';
+  String get noModelDownloadRequired =>
+      'Kasutatakse teie seadme algset kõnemootorit. Mudeli allalaadimine pole vajalik.';
 
   @override
   String get modelReady => 'Mudel on valmis';
@@ -5841,10 +5928,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get batteryDrainSignificantly => 'Aku tühjenemine suureneb märkimisväärselt.';
 
   @override
-  String get premiumMinutesMonth => '300 premium-minutit kuus. Piiramatu tasuta transkriptsiooni jaoks vali „Seadmel“. ';
+  String get premiumMinutesMonth =>
+      '300 premium-minutit kuus. Piiramatu tasuta transkriptsiooni jaoks vali „Seadmel“. ';
 
   @override
-  String get audioProcessedLocally => 'Heli töödeldakse kohapeal. Töötab võrguühenduseta, privaatsem, kuid kasutab rohkem akut.';
+  String get audioProcessedLocally =>
+      'Heli töödeldakse kohapeal. Töötab võrguühenduseta, privaatsem, kuid kasutab rohkem akut.';
 
   @override
   String get languageLabel => 'Keel';
@@ -5853,10 +5942,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get modelLabel => 'Mudel';
 
   @override
-  String get modelTooLargeWarning => 'See mudel on suur ja võib põhjustada rakenduse krahhi või väga aeglase töö mobiilseadmetes.\n\nSoovitatav on small või base.';
+  String get modelTooLargeWarning =>
+      'See mudel on suur ja võib põhjustada rakenduse krahhi või väga aeglase töö mobiilseadmetes.\n\nSoovitatav on small või base.';
 
   @override
-  String get nativeEngineNoDownload => 'Kasutatakse teie seadme natiivset kõnemootorit. Mudeli allalaadimine pole vajalik.';
+  String get nativeEngineNoDownload =>
+      'Kasutatakse teie seadme natiivset kõnemootorit. Mudeli allalaadimine pole vajalik.';
 
   @override
   String modelReadyWithName(String model) {
@@ -5892,7 +5983,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get omiTranscriptionOptimized => '小蜗 reaalajas transkriptsioon on loodud reaalajas vestlusteks ja märgib, kes mida ütles.';
+  String get omiTranscriptionOptimized =>
+      '小蜗 reaalajas transkriptsioon on loodud reaalajas vestlusteks ja märgib, kes mida ütles.';
 
   @override
   String get reset => 'Lähtesta';
@@ -6112,7 +6204,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get buildingKnowledgeGraphFromMemories => 'Teadmisgraafiku loomine mälestustest…';
 
   @override
-  String get knowledgeGraphWillBuildAutomatically => 'Teie teadmisgraafik luuakse automaatselt, kui loote uusi mälestusi.';
+  String get knowledgeGraphWillBuildAutomatically =>
+      'Teie teadmisgraafik luuakse automaatselt, kui loote uusi mälestusi.';
 
   @override
   String get buildGraphButton => 'Loo graafik';
@@ -6348,7 +6441,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get failedToLoadContacts => 'Kontaktide laadimine ebaõnnestus';
 
   @override
-  String get failedToPrepareConversationForSharing => 'Vestluse jagamiseks ettevalmistamine ebaõnnestus. Palun proovige uuesti.';
+  String get failedToPrepareConversationForSharing =>
+      'Vestluse jagamiseks ettevalmistamine ebaõnnestus. Palun proovige uuesti.';
 
   @override
   String get couldNotOpenSmsApp => 'SMS-i rakendust ei saanud avada. Palun proovige uuesti.';
@@ -6403,7 +6497,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get downloadingAudioFromSdCard => 'Heli allalaadimine seadme SD-kaardilt';
 
   @override
-  String get transferRequiredDescription => 'See salvestis on salvestatud teie seadme SD-kaardile. Kandke see oma telefoni, et seda esitada.';
+  String get transferRequiredDescription =>
+      'See salvestis on salvestatud teie seadme SD-kaardile. Kandke see oma telefoni, et seda esitada.';
 
   @override
   String get cancelTransfer => 'Tühista ülekanne';
@@ -6480,7 +6575,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get bleSpeed => '~30 KB/s BLE kaudu';
 
   @override
-  String get bluetoothMethodDescription => 'Kasutab standardset Bluetooth Low Energy ühendust. Aeglasem, kuid ei mõjuta WiFi-ühendust.';
+  String get bluetoothMethodDescription =>
+      'Kasutab standardset Bluetooth Low Energy ühendust. Aeglasem, kuid ei mõjuta WiFi-ühendust.';
 
   @override
   String get selected => 'Valitud';
@@ -6526,10 +6622,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get appDeleteFailed => 'Rakenduse kustutamine ebaõnnestus. Palun proovi hiljem uuesti.';
 
   @override
-  String get appVisibilityChangedSuccessfully => 'Rakenduse nähtavus muudeti edukalt. Muudatuse kajastumine võib võtta mõne minuti.';
+  String get appVisibilityChangedSuccessfully =>
+      'Rakenduse nähtavus muudeti edukalt. Muudatuse kajastumine võib võtta mõne minuti.';
 
   @override
-  String get errorActivatingAppIntegration => 'Viga rakenduse aktiveerimisel. Kui see on integratsioonirakendus, veendu, et seadistus on lõpule viidud.';
+  String get errorActivatingAppIntegration =>
+      'Viga rakenduse aktiveerimisel. Kui see on integratsioonirakendus, veendu, et seadistus on lõpule viidud.';
 
   @override
   String get errorUpdatingAppStatus => 'Rakenduse oleku uuendamisel ilmnes viga.';
@@ -6802,7 +6900,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get couldNotSchedulePlanChange => 'Paketi muutmist ei õnnestunud ajastada. Palun proovige uuesti.';
 
   @override
-  String get subscriptionReactivatedDefault => 'Teie tellimus on taastatud! Praegu tasu ei võeta - arve esitatakse järgmisel arveldusperioodil.';
+  String get subscriptionReactivatedDefault =>
+      'Teie tellimus on taastatud! Praegu tasu ei võeta - arve esitatakse järgmisel arveldusperioodil.';
 
   @override
   String get subscriptionSuccessfulCharged => 'Tellimus õnnestus! Teilt on uue arveldusperioodi eest tasu võetud.';
@@ -6958,7 +7057,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get authFailedToSignInWithApple => 'Apple\'iga sisselogimine ebaõnnestus, palun proovige uuesti.';
 
   @override
-  String get authAppleSignInFailedUseGoogle => 'Apple\'iga sisselogimine ei õnnestunud. Proovi uuesti või jätka Google\'iga.';
+  String get authAppleSignInFailedUseGoogle =>
+      'Apple\'iga sisselogimine ei õnnestunud. Proovi uuesti või jätka Google\'iga.';
 
   @override
   String get authFailedToRetrieveToken => 'Firebase tokeni hankimine ebaõnnestus, palun proovige uuesti.';
@@ -6976,13 +7076,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get accountAddSignInMethod => 'Lisa sisselogimisviis';
 
   @override
-  String get accountAddSignInMethodDetails => 'Lisa sellele 小蜗 kontole sisselogimisviis. Sinu pakett, salvestised ja integratsioonid jäävad sellele kontole.';
+  String get accountAddSignInMethodDetails =>
+      'Lisa sellele 小蜗 kontole sisselogimisviis. Sinu pakett, salvestised ja integratsioonid jäävad sellele kontole.';
 
   @override
   String get accountSignInConflictTitle => 'See sisselogimisviis on seotud teise kontoga';
 
   @override
-  String get accountSignInConflictDetails => 'Oled endiselt sellele kontole sisse logitud. Igal 小蜗 kontol on oma pakett, salvestised ja integratsioonid.';
+  String get accountSignInConflictDetails =>
+      'Oled endiselt sellele kontole sisse logitud. Igal 小蜗 kontol on oma pakett, salvestised ja integratsioonid.';
 
   @override
   String get accountSignInMethodAdded => 'Sisselogimisviis lisatud';
@@ -7010,10 +7112,12 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get onboardingNotificationDeniedSystemPrefs => 'Teavituste luba keelatud. Palun andke luba Süsteemieelistustes.';
+  String get onboardingNotificationDeniedSystemPrefs =>
+      'Teavituste luba keelatud. Palun andke luba Süsteemieelistustes.';
 
   @override
-  String get onboardingNotificationDeniedNotifications => 'Teavituste luba keelatud. Palun andke luba Süsteemieelistused > Teavitused.';
+  String get onboardingNotificationDeniedNotifications =>
+      'Teavituste luba keelatud. Palun andke luba Süsteemieelistused > Teavitused.';
 
   @override
   String onboardingNotificationStatusCheckPrefs(String status) {
@@ -7026,13 +7130,15 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get onboardingLocationGrantInSettings => 'Palun andke asukohaluba Seaded > Privaatsus ja turvalisus > Asukohateenused';
+  String get onboardingLocationGrantInSettings =>
+      'Palun andke asukohaluba Seaded > Privaatsus ja turvalisus > Asukohateenused';
 
   @override
   String get onboardingMicrophoneRequired => 'Salvestamiseks on vajalik mikrofoni luba.';
 
   @override
-  String get onboardingMicrophoneDenied => 'Mikrofoni luba keelatud. Palun andke luba Süsteemieelistused > Privaatsus ja turvalisus > Mikrofon.';
+  String get onboardingMicrophoneDenied =>
+      'Mikrofoni luba keelatud. Palun andke luba Süsteemieelistused > Privaatsus ja turvalisus > Mikrofon.';
 
   @override
   String onboardingMicrophoneStatusCheckPrefs(String status) {
@@ -7048,7 +7154,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onboardingScreenCaptureRequired => 'Süsteemiheli salvestamiseks on vajalik ekraanipildi luba.';
 
   @override
-  String get onboardingScreenCaptureDenied => 'Ekraanipildi luba keelatud. Palun andke luba Süsteemieelistused > Privaatsus ja turvalisus > Ekraani salvestamine.';
+  String get onboardingScreenCaptureDenied =>
+      'Ekraanipildi luba keelatud. Palun andke luba Süsteemieelistused > Privaatsus ja turvalisus > Ekraani salvestamine.';
 
   @override
   String onboardingScreenCaptureStatusCheckPrefs(String status) {
@@ -7614,7 +7721,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingTitleOmi => 'Lülitage 小蜗 sisse';
 
   @override
-  String get pairingDescOmi => 'Vajutage nuppu, kuni 小蜗 vibreerib. Punane tuli tähendab, et seade on sisse lülitatud ja paarimiseks valmis.';
+  String get pairingDescOmi =>
+      'Vajutage nuppu, kuni 小蜗 vibreerib. Punane tuli tähendab, et seade on sisse lülitatud ja paarimiseks valmis.';
 
   @override
   String get pairingTitleOmiDevkit => 'Lülitage 小蜗 DevKit sidumisrežiimi';
@@ -7632,7 +7740,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingTitlePlaudNote => 'Lülitage Plaud Note sidumisrežiimi';
 
   @override
-  String get pairingDescPlaudNote => 'Vajutage ja hoidke külgnuppu 2 sekundit. Punane LED vilgub, kui seade on sidumiseks valmis.';
+  String get pairingDescPlaudNote =>
+      'Vajutage ja hoidke külgnuppu 2 sekundit. Punane LED vilgub, kui seade on sidumiseks valmis.';
 
   @override
   String get pairingTitleBee => 'Lülitage Bee sidumisrežiimi';
@@ -7644,13 +7753,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingTitleLimitless => 'Lülitage Limitless sidumisrežiimi';
 
   @override
-  String get pairingDescLimitless => 'Kui mõni tuli põleb, vajutage üks kord ja seejärel vajutage ja hoidke all, kuni seade näitab roosat valgust, seejärel vabastage.';
+  String get pairingDescLimitless =>
+      'Kui mõni tuli põleb, vajutage üks kord ja seejärel vajutage ja hoidke all, kuni seade näitab roosat valgust, seejärel vabastage.';
 
   @override
   String get pairingTitleFriendPendant => 'Lülitage Friend Pendant sidumisrežiimi';
 
   @override
-  String get pairingDescFriendPendant => 'Vajutage ripatsil olevat nuppu selle sisselülitamiseks. See lülitub automaatselt sidumisrežiimi.';
+  String get pairingDescFriendPendant =>
+      'Vajutage ripatsil olevat nuppu selle sisselülitamiseks. See lülitub automaatselt sidumisrežiimi.';
 
   @override
   String get pairingTitleFieldy => 'Lülitage Fieldy sidumisrežiimi';
@@ -7662,7 +7773,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingTitleAppleWatch => 'Ühendage Apple Watch';
 
   @override
-  String get pairingDescAppleWatch => 'Installige ja avage 小蜗 rakendus oma Apple Watchis, seejärel puudutage rakenduses Ühenda.';
+  String get pairingDescAppleWatch =>
+      'Installige ja avage 小蜗 rakendus oma Apple Watchis, seejärel puudutage rakenduses Ühenda.';
 
   @override
   String get pairingTitleNeoOne => 'Lülitage Neo One sidumisrežiimi';
@@ -7782,7 +7894,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get switchAndRestart => 'Lülita';
 
   @override
-  String get stagingDisclaimer => 'Testkeskkond võib olla ebastabiilne, ebaühtlase jõudlusega ja andmed võivad kaduda. Ainult testimiseks.';
+  String get stagingDisclaimer =>
+      'Testkeskkond võib olla ebastabiilne, ebaühtlase jõudlusega ja andmed võivad kaduda. Ainult testimiseks.';
 
   @override
   String get apiEnvSavedRestartRequired => 'Salvestatud. Sulgege ja avage rakendus uuesti, et muudatused rakenduks.';
@@ -8011,7 +8124,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get phoneCallsUnlimitedOnly => 'Telefonikõned 小蜗 kaudu';
 
   @override
-  String get phoneCallsUpsellSubtitle => 'Tehke kõnesid 小蜗 kaudu ja saage reaalajas transkriptsioon, automaatsed kokkuvõtted ja palju muud.';
+  String get phoneCallsUpsellSubtitle =>
+      'Tehke kõnesid 小蜗 kaudu ja saage reaalajas transkriptsioon, automaatsed kokkuvõtted ja palju muud.';
 
   @override
   String get phoneCallsUpsellFeature1 => 'Iga kõne reaalajas transkriptsioon';
@@ -8088,7 +8202,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get fairUseAboutTitle => 'Õiglase kasutuse kohta';
 
   @override
-  String get fairUseAboutBody => '小蜗 on mõeldud isiklikeks vestlusteks, koosolekuteks ja reaalajas suhtluseks. Kasutust mõõdetakse kõnelemisele kulutatud ajaga, mitte ühendatud ajaga. Kui su kasutus on tavapärasest isiklikust kasutusest oluliselt suurem, saad enne hoiatuse. Pideva tõsise kasutamise korral võib transkriptsioon aeglustuda või piirduda.';
+  String get fairUseAboutBody =>
+      '小蜗 on mõeldud isiklikeks vestlusteks, koosolekuteks ja reaalajas suhtluseks. Kasutust mõõdetakse kõnelemisele kulutatud ajaga, mitte ühendatud ajaga. Kui su kasutus on tavapärasest isiklikust kasutusest oluliselt suurem, saad enne hoiatuse. Pideva tõsise kasutamise korral võib transkriptsioon aeglustuda või piirduda.';
 
   @override
   String fairUseCaseRefCopied(String caseRef) {
@@ -8126,7 +8241,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get improveConnectionTitle => 'Ühenduse parandamine';
 
   @override
-  String get improveConnectionContent => 'Oleme parandanud, kuidas 小蜗 jääb teie seadmega ühendusse. Selle aktiveerimiseks minge seadme teabe lehele, puudutage \"Katkesta seadme ühendus\" ja ühendage seade uuesti.';
+  String get improveConnectionContent =>
+      'Oleme parandanud, kuidas 小蜗 jääb teie seadmega ühendusse. Selle aktiveerimiseks minge seadme teabe lehele, puudutage \"Katkesta seadme ühendus\" ja ühendage seade uuesti.';
 
   @override
   String get improveConnectionAction => 'Selge';
@@ -8181,10 +8297,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get cancelSyncQuestion => 'Tühista sünkroonimine?';
 
   @override
-  String get phoneStorageDesc => 'Kui 小蜗 uuesti ühendub, kantakse salvestised automaatselt teie telefoni enne üleslaadimist.';
+  String get phoneStorageDesc =>
+      'Kui 小蜗 uuesti ühendub, kantakse salvestised automaatselt teie telefoni enne üleslaadimist.';
 
   @override
-  String get cloudStorageDesc => 'Pärast üleslaadimist töödeldakse ja transkribeeritakse teie salvestised. Vestlused on saadaval minuti jooksul.';
+  String get cloudStorageDesc =>
+      'Pärast üleslaadimist töödeldakse ja transkribeeritakse teie salvestised. Vestlused on saadaval minuti jooksul.';
 
   @override
   String get tipKeepPhoneNearby => 'Hoidke telefon lähedal kiiremaks sünkroonimiseks';
@@ -8208,10 +8326,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get permissionEnable => 'Luba';
 
   @override
-  String get permissionsPageDescription => '小蜗 kasutab neid, et ühenduda sinu seadmega, salvestada heli, töötada taustal, saata meeldetuletusi ja märkida, kus vestlused toimusid.';
+  String get permissionsPageDescription =>
+      '小蜗 kasutab neid, et ühenduda sinu seadmega, salvestada heli, töötada taustal, saata meeldetuletusi ja märkida, kus vestlused toimusid.';
 
   @override
-  String get permissionsRequiredDescription => '小蜗 vajab mõningaid õigusi, et korralikult töötada. Palun anna need jätkamiseks.';
+  String get permissionsRequiredDescription =>
+      '小蜗 vajab mõningaid õigusi, et korralikult töötada. Palun anna need jätkamiseks.';
 
   @override
   String get permissionsSetupTitle => 'Saage parim kogemus';
@@ -8475,10 +8595,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get listeningTranscriptWillAppear => 'Kuulan… siia ilmub transkriptsioon.';
 
   @override
-  String get recordingOfflineTranscriptWillCatchUp => 'Salvestamine võrguühenduseta — transkriptsioon jõuab järele, kui oled taas võrgus.';
+  String get recordingOfflineTranscriptWillCatchUp =>
+      'Salvestamine võrguühenduseta — transkriptsioon jõuab järele, kui oled taas võrgus.';
 
   @override
-  String get transcriptionUnavailableRecordingSaved => 'Transkribeerimine pole saadaval — salvestamine jätkub ja sinu heli salvestatakse.';
+  String get transcriptionUnavailableRecordingSaved =>
+      'Transkribeerimine pole saadaval — salvestamine jätkub ja sinu heli salvestatakse.';
 
   @override
   String get captureNoAudioFromPendant => 'Ripatsist ei tule heli';
@@ -8517,7 +8639,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get firmwareWarningTitle => 'Oluline: Lugege enne uuendamist';
 
   @override
-  String get firmwareFormatWarning => 'See püsivara vormindab SD-kaardi. Palun veenduge, et kõik võrguühenduseta andmed on enne uuendamist sünkroniseeritud.\n\nKui näete pärast selle versiooni installimist vilkuvat punast tuld, ärge muretsege. Ühendage seade lihtsalt rakendusega ja see peaks muutuma siniseks. Punane tuli tähendab, et seadme kell pole veel sünkroniseeritud.';
+  String get firmwareFormatWarning =>
+      'See püsivara vormindab SD-kaardi. Palun veenduge, et kõik võrguühenduseta andmed on enne uuendamist sünkroniseeritud.\n\nKui näete pärast selle versiooni installimist vilkuvat punast tuld, ärge muretsege. Ühendage seade lihtsalt rakendusega ja see peaks muutuma siniseks. Punane tuli tähendab, et seadme kell pole veel sünkroniseeritud.';
 
   @override
   String get continueAnyway => 'Jätka';
@@ -8537,7 +8660,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get tasksMarkComplete => 'Märgitud lõpetatuks';
 
   @override
-  String get appleHealthManageNote => '小蜗 kasutab Apple Health\'i juurdepääsuks Apple\'i HealthKit\'i raamistikku. Juurdepääsu saate igal ajal tühistada iOS\'i seadetes.';
+  String get appleHealthManageNote =>
+      '小蜗 kasutab Apple Health\'i juurdepääsuks Apple\'i HealthKit\'i raamistikku. Juurdepääsu saate igal ajal tühistada iOS\'i seadetes.';
 
   @override
   String get appleHealthConnectCta => 'Ühenda Apple Health\'iga';
@@ -8570,7 +8694,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get appleHealthDeniedTitle => 'Apple Health\'i juurdepääs keelatud';
 
   @override
-  String get appleHealthDeniedBody => '小蜗l pole luba teie Apple Health\'i andmete lugemiseks. Lubage see: iOS Seaded → Privaatsus ja turvalisus → Health → 小蜗.';
+  String get appleHealthDeniedBody =>
+      '小蜗l pole luba teie Apple Health\'i andmete lugemiseks. Lubage see: iOS Seaded → Privaatsus ja turvalisus → Health → 小蜗.';
 
   @override
   String get deleteFlowReasonTitle => 'Miks sa lahkud?';
@@ -8612,7 +8737,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deletePauseKeepLine => 'Sinu mälestused, vestlused ja rakendused jäävad täpselt nii, nagu need on.';
 
   @override
-  String get deletePauseReturnLine => 'Jääd sisselogituks. Jätka salvestamist igal ajal. Sinu tellimus jätkub muutumatult.';
+  String get deletePauseReturnLine =>
+      'Jääd sisselogituks. Jätka salvestamist igal ajal. Sinu tellimus jätkub muutumatult.';
 
   @override
   String get pauseOmiButton => 'Peata 小蜗';
@@ -8789,7 +8915,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get chatQuotaSubtitle => 'AI chat messages used with 小蜗 this month.';
 
   @override
-  String get chatQuotaExceededReply => 'Olete saavutanud oma igakuise limiidi. Uuendage, et jätkata 小蜗ga piiranguteta vestlemist.';
+  String get chatQuotaExceededReply =>
+      'Olete saavutanud oma igakuise limiidi. Uuendage, et jätkata 小蜗ga piiranguteta vestlemist.';
 
   @override
   String get voiceResponseAudio => 'Loe 小蜗 vastus ette';
@@ -8900,7 +9027,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deleteRecapConfirmTitle => 'Kustutada see kokkuvõte?';
 
   @override
-  String get deleteRecapConfirmBody => 'Kokkuvõte eemaldatakse jäädavalt. Selle päeva algsed vestlused jäävad puutumata.';
+  String get deleteRecapConfirmBody =>
+      'Kokkuvõte eemaldatakse jäädavalt. Selle päeva algsed vestlused jäävad puutumata.';
 
   @override
   String get deleteRecapAction => 'Kustuta';
@@ -8942,7 +9070,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deleteWhileProcessingTitle => 'Töötlemine veel käib';
 
   @override
-  String get deleteWhileProcessingMessage => 'See salvestis on juba üles laaditud ja 小蜗 töötleb seda. Siin kustutamine eemaldab telefoni koopia. Kui töötlemine ebaõnnestub, ei saa 小蜗 sellest telefonist uuesti proovida.';
+  String get deleteWhileProcessingMessage =>
+      'See salvestis on juba üles laaditud ja 小蜗 töötleb seda. Siin kustutamine eemaldab telefoni koopia. Kui töötlemine ebaõnnestub, ei saa 小蜗 sellest telefonist uuesti proovida.';
 
   @override
   String get syncCardAllBackedUp => 'Kõik salvestused sünkroonitud';
@@ -8976,7 +9105,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get syncFlowIntro => 'Salvestised kantakse sinu seadmest sellesse telefoni ja salvestatakse kohapeal ning seejärel laaditakse üles 小蜗 serverisse, kus need transkribeeritakse ja muudetakse vestlusteks.';
+  String get syncFlowIntro =>
+      'Salvestised kantakse sinu seadmest sellesse telefoni ja salvestatakse kohapeal ning seejärel laaditakse üles 小蜗 serverisse, kus need transkribeeritakse ja muudetakse vestlusteks.';
 
   @override
   String get syncStepUpload => 'Sünkrooni';
@@ -8997,7 +9127,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get syncStepBackedUpDesc => 'Leiad selle jaotisest Vestlused';
 
   @override
-  String get syncFailureFootnote => 'Kui töötlemine ebaõnnestub, proovitakse salvestist järgmise sünkroonimise käigus automaatselt uuesti.';
+  String get syncFailureFootnote =>
+      'Kui töötlemine ebaõnnestub, proovitakse salvestist järgmise sünkroonimise käigus automaatselt uuesti.';
 
   @override
   String get syncStatusConversationCreated => 'Vestlus loodud';
@@ -9079,7 +9210,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get backgroundModeDescription => 'Hoia oma 小蜗 salvestamas ka siis, kui rakendus on täielikult suletud.';
 
   @override
-  String get backgroundModeUnavailable => 'Taustarežiim pole saadaval, sest ühtegi ühilduvat seadet pole ühendatud. Selle funktsiooni kasutamiseks ühenda 小蜗, OpenGlass või Friend Pendant seade.';
+  String get backgroundModeUnavailable =>
+      'Taustarežiim pole saadaval, sest ühtegi ühilduvat seadet pole ühendatud. Selle funktsiooni kasutamiseks ühenda 小蜗, OpenGlass või Friend Pendant seade.';
 
   @override
   String get regenerateRecap => 'Loo kokkuvõte uuesti';
@@ -9100,28 +9232,34 @@ class AppLocalizationsEt extends AppLocalizations {
   String get syncCustomSttWarningTitle => 'Sünkroonimine kasutab 小蜗 transkriptsiooni';
 
   @override
-  String get syncCustomSttWarningMessage => 'Kasutate oma transkriptsiooniteenust. Nende salvestiste sünkroonimine transkribeerib need 小蜗 serverites ja need arvestatakse teie paketi transkriptsioonilimiidi sisse.';
+  String get syncCustomSttWarningMessage =>
+      'Kasutate oma transkriptsiooniteenust. Nende salvestiste sünkroonimine transkribeerib need 小蜗 serverites ja need arvestatakse teie paketi transkriptsioonilimiidi sisse.';
 
   @override
   String get chestCameraTitle => 'Rindkamera';
 
   @override
-  String get chestCameraDescription => 'Salvestamise ajal võtab iga 30 sekundi järel vaikselt ühe pildi tagumise kaameraga tehisintellekti stseenikirjelduse jaoks';
+  String get chestCameraDescription =>
+      'Salvestamise ajal võtab iga 30 sekundi järel vaikselt ühe pildi tagumise kaameraga tehisintellekti stseenikirjelduse jaoks';
 
   @override
-  String get chestCameraVideoDescription => 'Piltide asemel salvestatakse iga kord 30-sekundiline videoklipp; esimene kaader saadetakse võtmekaadrina täpse ajatempliga lausete joondamiseks';
+  String get chestCameraVideoDescription =>
+      'Piltide asemel salvestatakse iga kord 30-sekundiline videoklipp; esimene kaader saadetakse võtmekaadrina täpse ajatempliga lausete joondamiseks';
 
   @override
   String get transcribeLaterTitle => 'Transkribeeri hiljem';
 
   @override
-  String get transcribeLaterDescription => 'Salvesta kohe, transkribeeri siis, kui soovid. Seni jääb heli sinu telefoni.';
+  String get transcribeLaterDescription =>
+      'Salvesta kohe, transkribeeri siis, kui soovid. Seni jääb heli sinu telefoni.';
 
   @override
-  String get transcribeLaterNote => 'Töötab telefoni mikrofoni ning 小蜗 ja Limitless seadmetega. Heli jääb sinu telefoni seni, kuni otsustad selle üles laadida.';
+  String get transcribeLaterNote =>
+      'Töötab telefoni mikrofoni ning 小蜗 ja Limitless seadmetega. Heli jääb sinu telefoni seni, kuni otsustad selle üles laadida.';
 
   @override
-  String get transcribeLaterStorageFull => 'Sinu telefonis on vähe mäluruumi, seega salvestamine on peatatud. Vabasta ruumi või laadi salvestised üles, siis jätkub salvestamine automaatselt.';
+  String get transcribeLaterStorageFull =>
+      'Sinu telefonis on vähe mäluruumi, seega salvestamine on peatatud. Vabasta ruumi või laadi salvestised üles, siis jätkub salvestamine automaatselt.';
 
   @override
   String get recordingMode => 'Salvestusrežiim';
@@ -9169,7 +9307,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deviceOnboardingAskQuestionTitle => 'Esita 小蜗le küsimus';
 
   @override
-  String get deviceOnboardingAskQuestionSubtitle => 'Vajuta nuppu üks kord, esita küsimus ja vajuta lõpetamiseks uuesti';
+  String get deviceOnboardingAskQuestionSubtitle =>
+      'Vajuta nuppu üks kord, esita küsimus ja vajuta lõpetamiseks uuesti';
 
   @override
   String get deviceOnboardingProcessingQuestion => 'Töötlen sinu küsimust…';
@@ -9267,7 +9406,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pendantRecordingTitle => 'Salvestamine ripatsil';
 
   @override
-  String get pendantRecordingNote => 'Sinu ripats salvestab iseseisvalt. Salvestised sünkroonitakse telefoniga, kui rakendus on avatud.';
+  String get pendantRecordingNote =>
+      'Sinu ripats salvestab iseseisvalt. Salvestised sünkroonitakse telefoniga, kui rakendus on avatud.';
 
   @override
   String get pendantSyncingRecordings => 'Ripatsi salvestiste sünkroonimine…';
@@ -9284,7 +9424,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get connectRayBanMeta => 'Ühenda Ray-Ban Meta';
 
   @override
-  String get raybanMetaSetupDescription => 'Kasuta oma Ray-Ban Meta prille 小蜗 jäädvustusseadmena vestluste ja visuaalse konteksti jaoks. 小蜗 avab Meta AI rakenduse, et sinu prillid siduda.';
+  String get raybanMetaSetupDescription =>
+      'Kasuta oma Ray-Ban Meta prille 小蜗 jäädvustusseadmena vestluste ja visuaalse konteksti jaoks. 小蜗 avab Meta AI rakenduse, et sinu prillid siduda.';
 
   @override
   String get raybanMetaOpenMetaAI => 'Ühenda Meta AI kaudu';
@@ -9299,7 +9440,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get raybanMetaAllowCamera => 'Luba prillide kaamera';
 
   @override
-  String get raybanMetaCameraExplanation => '小蜗 kasutab sinu prillide kaamerat, et lisada vestlustele fotosid. Võid selle vahele jätta ja kasutada ainult heli.';
+  String get raybanMetaCameraExplanation =>
+      '小蜗 kasutab sinu prillide kaamerat, et lisada vestlustele fotosid. Võid selle vahele jätta ja kasutada ainult heli.';
 
   @override
   String get raybanMetaSkipForNow => 'Jäta praegu vahele';
@@ -9308,7 +9450,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get raybanMetaAudioOnlyTitle => 'Ray-Ban Meta ainult heli režiim';
 
   @override
-  String get raybanMetaAudioOnlyExplanation => 'See 小蜗 versioon saab kasutada sinu prillide mikrofoni Bluetoothi kaudu. Fotode jäädvustamiseks on vaja 小蜗 Meta arendajaversiooni.';
+  String get raybanMetaAudioOnlyExplanation =>
+      'See 小蜗 versioon saab kasutada sinu prillide mikrofoni Bluetoothi kaudu. Fotode jäädvustamiseks on vaja 小蜗 Meta arendajaversiooni.';
 
   @override
   String get raybanMetaMusicPauseNote => 'Sinu telefoni muusika peatub, kui prillide mikrofon on kasutusel.';
@@ -9361,10 +9504,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deviceStorageNearlyFull => 'Seade on peaaegu täis — sünkroonige ruumi vabastamiseks.';
 
   @override
-  String get phoneMicOfflineFallbackMessage => 'Ühendus puudub – salvestatakse lokaalselt. See transkribeeritakse, kui oled taas võrgus.';
+  String get phoneMicOfflineFallbackMessage =>
+      'Ühendus puudub – salvestatakse lokaalselt. See transkribeeritakse, kui oled taas võrgus.';
 
   @override
-  String get dataEncryptedBanner => 'Sinu andmed on vaikimisi kaitstud tugeva krüptimisega ja sina kontrollid, kuidas neid salvestatakse ja kasutatakse.';
+  String get dataEncryptedBanner =>
+      'Sinu andmed on vaikimisi kaitstud tugeva krüptimisega ja sina kontrollid, kuidas neid salvestatakse ja kasutatakse.';
 
   @override
   String get sttModelAccuracy => 'Täpsus';
@@ -9519,16 +9664,20 @@ class AppLocalizationsEt extends AppLocalizations {
   String get rayBanMetaMicPickerTitle => 'Valige Ray-Ban Meta mikrofon';
 
   @override
-  String get rayBanMetaMicPickerDescription => 'Valige prillide Bluetooth-mikrofon. Muusika peatub, kui 小蜗 seda kasutab.';
+  String get rayBanMetaMicPickerDescription =>
+      'Valige prillide Bluetooth-mikrofon. Muusika peatub, kui 小蜗 seda kasutab.';
 
   @override
-  String get rayBanMetaMicPickerEmpty => 'Bluetooth-mikrofone ei leitud. Ühendage prillid iPhone\'i seadetes ja proovige uuesti.';
+  String get rayBanMetaMicPickerEmpty =>
+      'Bluetooth-mikrofone ei leitud. Ühendage prillid iPhone\'i seadetes ja proovige uuesti.';
 
   @override
-  String get rayBanMetaMicPickerLoadError => 'Bluetooth-mikrofone ei saanud laadida. Kontrollige, kas Bluetooth on sisse lülitatud, ja proovige uuesti.';
+  String get rayBanMetaMicPickerLoadError =>
+      'Bluetooth-mikrofone ei saanud laadida. Kontrollige, kas Bluetooth on sisse lülitatud, ja proovige uuesti.';
 
   @override
-  String get rayBanMetaMicPickerConnectError => 'Selle mikrofoniga ei saanud ühendust luua. Veenduge, et see oleks iPhone\'i seadetes ühendatud.';
+  String get rayBanMetaMicPickerConnectError =>
+      'Selle mikrofoniga ei saanud ühendust luua. Veenduge, et see oleks iPhone\'i seadetes ühendatud.';
 
   @override
   String get syncStatusTooOld => 'Sünkroonimiseks liiga vana — 小蜗 ei saa seda vastu võtta';
@@ -9592,10 +9741,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get accountCutoverMigrationInProgressTitle => 'Siirto käynnissä';
 
   @override
-  String get accountCutoverMigrationInProgressMessage => 'Tiliäsi siirretään. Tuoteominaisuudet on keskeytetty, kunnes siirto valmistuu.';
+  String get accountCutoverMigrationInProgressMessage =>
+      'Tiliäsi siirretään. Tuoteominaisuudet on keskeytetty, kunnes siirto valmistuu.';
 
   @override
-  String get accountCutoverMigrationRollbackMessage => 'Tilisi on huollossa siirron peruutuksen jälkeen. Uudempaa dataa voi olla eristettynä.';
+  String get accountCutoverMigrationRollbackMessage =>
+      'Tilisi on huollossa siirron peruutuksen jälkeen. Uudempaa dataa voi olla eristettynä.';
 
   @override
   String get accountCutoverOpenStore => 'Avaa kauppa';
@@ -9612,7 +9763,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sendRawAudioToOmi => 'Saada töötlemata heli 小蜗sse';
 
   @override
-  String get sendRawAudioToOmiDescription => 'Lülita välja, et töötlemata heli 小蜗sse ei saadetaks. Transkriptsioone ja pilvefunktsioonide jaoks vajalikke andmeid võidakse endiselt 小蜗sse saata.';
+  String get sendRawAudioToOmiDescription =>
+      'Lülita välja, et töötlemata heli 小蜗sse ei saadetaks. Transkriptsioone ja pilvefunktsioonide jaoks vajalikke andmeid võidakse endiselt 小蜗sse saata.';
 
   @override
   String get findDevice => 'Leia';
@@ -9630,7 +9782,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get appDisabledGeneric => '小蜗 lülitas selle välja.';
 
   @override
-  String get appDisabledOwnerHint => 'Paranda kõigepealt lõpp-punkt — uuesti sisselülitamisel kontrollitakse iga seadistatud URL uuesti.';
+  String get appDisabledOwnerHint =>
+      'Paranda kõigepealt lõpp-punkt — uuesti sisselülitamisel kontrollitakse iga seadistatud URL uuesti.';
 
   @override
   String get appReEnable => 'Lülita uuesti sisse';
@@ -9655,10 +9808,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get prerecordedTranscript => 'Eelsalvestatud';
 
   @override
-  String get pendantRecordingSyncBlocked => 'Pendant salvestab endiselt, seega salvestatud heli ei saa üle kanda. Salvestamise peatamiseks vajuta Pendanti nuppu ja sünkrooni uuesti.';
+  String get pendantRecordingSyncBlocked =>
+      'Pendant salvestab endiselt, seega salvestatud heli ei saa üle kanda. Salvestamise peatamiseks vajuta Pendanti nuppu ja sünkrooni uuesti.';
 
   @override
-  String get pendantFullSyncBlocked => 'Pendanti mälu on täis ja see on endiselt salvestusrežiimis, seega salvestatud heli ei saa üle kanda. Salvestamise peatamiseks vajuta Pendanti nuppu ja seejärel sünkrooni uuesti.';
+  String get pendantFullSyncBlocked =>
+      'Pendanti mälu on täis ja see on endiselt salvestusrežiimis, seega salvestatud heli ei saa üle kanda. Salvestamise peatamiseks vajuta Pendanti nuppu ja seejärel sünkrooni uuesti.';
 
   @override
   String speechProfileOwnerTitle(String name) {
@@ -9735,10 +9890,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get couldNotLoadKnowledgeGraph => 'Teadmiste graafi ei õnnestunud laadida';
 
   @override
-  String get speechToTextUnavailableDesc => 'Kõne tekstiks teisendamine pole praegu saadaval. Kontrolli internetiühendust ja seadme kõnetuvastuse seadeid ning proovi uuesti.';
+  String get speechToTextUnavailableDesc =>
+      'Kõne tekstiks teisendamine pole praegu saadaval. Kontrolli internetiühendust ja seadme kõnetuvastuse seadeid ning proovi uuesti.';
 
   @override
-  String get speechProfileEnrollmentPrompt => 'Et 小蜗 teaks, milline hääl on sinu oma — räägi ükskõik millest umbes 5 sekundit.';
+  String get speechProfileEnrollmentPrompt =>
+      'Et 小蜗 teaks, milline hääl on sinu oma — räägi ükskõik millest umbes 5 sekundit.';
 
   @override
   String get home => 'Avaleht';
@@ -9868,7 +10025,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get noConversationsHeroMessage => 'Siin kuvatakse salvestatud vestlused. Esimese salvestamiseks puuduta avalehel salvestusnuppu.';
+  String get noConversationsHeroMessage =>
+      'Siin kuvatakse salvestatud vestlused. Esimese salvestamiseks puuduta avalehel salvestusnuppu.';
 
   @override
   String get conversationMap => 'Vestluste kaart';
@@ -9964,7 +10122,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get goalDeleted => 'Eesmärk kustutatud';
 
   @override
-  String get sharedTasksAcceptFailed => 'Neid ülesandeid ei saanud vastu võtta. Võib-olla oled selle jagamise juba vastu võtnud.';
+  String get sharedTasksAcceptFailed =>
+      'Neid ülesandeid ei saanud vastu võtta. Võib-olla oled selle jagamise juba vastu võtnud.';
 
   @override
   String get pausePlayback => 'Paus';
@@ -10259,7 +10418,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get selectFirmwareZip => 'Vali püsivara ZIP-fail';
 
   @override
-  String get customFirmwareWarning => 'Kohandatud püsivara võib seadme kasutuskõlbmatuks muuta. Veendu, et see on kehtiv 小蜗 püsivara järk, ja ära katkesta ühendust uuendamise ajal.';
+  String get customFirmwareWarning =>
+      'Kohandatud püsivara võib seadme kasutuskõlbmatuks muuta. Veendu, et see on kehtiv 小蜗 püsivara järk, ja ära katkesta ühendust uuendamise ajal.';
 
   @override
   String get firmwareFlashed => 'Püsivara paigaldatud';
@@ -10310,10 +10470,12 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get onboardingCompleteMessage => 'Lase 小蜗l mõned päevad töötada. Sinu vestlused, mälestused ja ülesanded hakkavad täienema.';
+  String get onboardingCompleteMessage =>
+      'Lase 小蜗l mõned päevad töötada. Sinu vestlused, mälestused ja ülesanded hakkavad täienema.';
 
   @override
-  String get cantFindDeviceHint => 'Ei leia seadet? Veendu, et see on sisse lülitatud ja telefoni lähedal, ning otsi uuesti.';
+  String get cantFindDeviceHint =>
+      'Ei leia seadet? Veendu, et see on sisse lülitatud ja telefoni lähedal, ning otsi uuesti.';
 
   @override
   String get scanAgain => 'Otsi uuesti';
@@ -10347,13 +10509,16 @@ class AppLocalizationsEt extends AppLocalizations {
   String get firmwareUpdateFailedTitle => 'Värskendamine ebaõnnestus';
 
   @override
-  String get firmwareUpdateFailedMessage => 'Värskendus ei lõppenud. Seadmel on endiselt praegune püsivara ja seda on ohutu kasutada. Hoia see laetuna ja telefoni lähedal ning proovi uuesti.';
+  String get firmwareUpdateFailedMessage =>
+      'Värskendus ei lõppenud. Seadmel on endiselt praegune püsivara ja seda on ohutu kasutada. Hoia see laetuna ja telefoni lähedal ning proovi uuesti.';
 
   @override
-  String get firmwareDownloadFailedMessage => 'Värskendust ei õnnestunud alla laadida ja seadet ei muudetud. Kontrolli internetiühendust ja proovi uuesti.';
+  String get firmwareDownloadFailedMessage =>
+      'Värskendust ei õnnestunud alla laadida ja seadet ei muudetud. Kontrolli internetiühendust ja proovi uuesti.';
 
   @override
-  String get firmwareBatteryUnavailable => 'Aku laetuse tase pole veel saadaval. Oota veidi ja ühenda seade uuesti, kui see ei muutu.';
+  String get firmwareBatteryUnavailable =>
+      'Aku laetuse tase pole veel saadaval. Oota veidi ja ühenda seade uuesti, kui see ei muutu.';
 
   @override
   String firmwareBatteryTooLow(int level) {
@@ -10378,7 +10543,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get otaStarting => 'Värskenduse alustamine…';
 
   @override
-  String get otaStartFailed => 'Värskendust ei õnnestunud alustada. Kontrolli Wi-Fi nime ja parooli ning proovi uuesti.';
+  String get otaStartFailed =>
+      'Värskendust ei õnnestunud alustada. Kontrolli Wi-Fi nime ja parooli ning proovi uuesti.';
 
   @override
   String otaRebooting(String deviceName) {
@@ -10427,10 +10593,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get startupFailedTitle => '小蜗 käivitamine ebaõnnestus';
 
   @override
-  String get startupFailedMessage => '小蜗 käivitamisel läks midagi valesti. Kontrolli oma ühendust ja proovi seejärel uuesti.';
+  String get startupFailedMessage =>
+      '小蜗 käivitamisel läks midagi valesti. Kontrolli oma ühendust ja proovi seejärel uuesti.';
 
   @override
-  String get startupFailedConfigMessage => 'Selles 小蜗 versioonis on seadistusprobleem. See ei ole sinu seadme viga. Võta ühendust toega ja lisa allolevad üksikasjad.';
+  String get startupFailedConfigMessage =>
+      'Selles 小蜗 versioonis on seadistusprobleem. See ei ole sinu seadme viga. Võta ühendust toega ja lisa allolevad üksikasjad.';
 
   @override
   String get discardRecordingTitle => 'Kas loobuda salvestusest?';
@@ -10718,7 +10886,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get conversationDeveloperTools => 'Arendaja tööriistad vestlustes';
 
   @override
-  String get conversationDeveloperToolsDescription => 'Näita vestluse menüüs valikuid Kopeeri vestluse ID ja Testi viipa';
+  String get conversationDeveloperToolsDescription =>
+      'Näita vestluse menüüs valikuid Kopeeri vestluse ID ja Testi viipa';
 
   @override
   String participantsSummary(String name, int count) {
@@ -10778,7 +10947,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get speakerTagPromptSaveVoicesTitle => 'Jäta meelde nende inimeste hääled, kellele nime annad';
 
   @override
-  String get speakerTagPromptSaveVoicesBody => '小蜗 hoiab alles lühikese häälenäidise, et neid järgmine kord ära tunda. Saad seda igal ajal seadetes muuta.';
+  String get speakerTagPromptSaveVoicesBody =>
+      '小蜗 hoiab alles lühikese häälenäidise, et neid järgmine kord ära tunda. Saad seda igal ajal seadetes muuta.';
 
   @override
   String get speakerTagPromptThanks => 'Aitäh! 小蜗 tunneb hääli nüüd paremini ära.';
@@ -10799,13 +10969,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get voiceSettingsAskToTagSubtitle => 'Aeg-ajalt küsib 小蜗, kes sinu hiljutistes vestlustes rääkis';
 
   @override
-  String get voiceSettingsSaveOthersSubtitle => 'Kui annad kellelegi nime, hoiab 小蜗 alles lühikese häälenäidise, et teda järgmine kord ära tunda';
+  String get voiceSettingsSaveOthersSubtitle =>
+      'Kui annad kellelegi nime, hoiab 小蜗 alles lühikese häälenäidise, et teda järgmine kord ära tunda';
 
   @override
   String get leaveBlank => 'Jäta tühjaks';
 
   @override
-  String get mcpOAuthSetup => 'Lehel claude.ai lisa kohandatud konnektor ja kleebi serveri URL. Kui Claude küsib täiustatud OAuth Client ID-d, kasuta allolevat väärtust ja jäta saladus tühjaks — ära kunagi kasuta oma MCP API võtit OAuth saladusena.';
+  String get mcpOAuthSetup =>
+      'Lehel claude.ai lisa kohandatud konnektor ja kleebi serveri URL. Kui Claude küsib täiustatud OAuth Client ID-d, kasuta allolevat väärtust ja jäta saladus tühjaks — ära kunagi kasuta oma MCP API võtit OAuth saladusena.';
 
   @override
   String get claudeCode => 'Claude Code';
@@ -10814,10 +10986,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get addToClaudeCodeConfig => 'Lisa faili ~/.claude.json';
 
   @override
-  String get claudeDesktopConnectorSetup => 'Lehel Claude Desktop → Settings → Connectors lisa kohandatud konnektor ja kleebi serveri URL. Kui Claude küsib täiustatud OAuth Client ID-d, kasuta allolevat väärtust ja jäta saladus tühjaks — ära kunagi kasuta oma MCP API võtit OAuth saladusena.';
+  String get claudeDesktopConnectorSetup =>
+      'Lehel Claude Desktop → Settings → Connectors lisa kohandatud konnektor ja kleebi serveri URL. Kui Claude küsib täiustatud OAuth Client ID-d, kasuta allolevat väärtust ja jäta saladus tühjaks — ära kunagi kasuta oma MCP API võtit OAuth saladusena.';
 
   @override
-  String get transcriptionUnavailableRecordingContinues => 'Transkriptsioonid pole saadaval, salvestamine jätkub seadmel ja töödeldakse hiljem';
+  String get transcriptionUnavailableRecordingContinues =>
+      'Transkriptsioonid pole saadaval, salvestamine jätkub seadmel ja töödeldakse hiljem';
 
   @override
   String transcriptionsPendingFraction(int pending, int total) {
@@ -10875,7 +11049,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get captureRecoveryBannerTitle => '小蜗 ei saada heli';
 
   @override
-  String get phoneRecordingBlockedByPendantBatch => 'Peata ripatsi režiim Transcribe Later enne telefoniga salvestamist.';
+  String get phoneRecordingBlockedByPendantBatch =>
+      'Peata ripatsi režiim Transcribe Later enne telefoniga salvestamist.';
 
   @override
   String get captureNotTranscribing => 'Transkriptsioon puudub';
@@ -10890,7 +11065,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get captureBannerRetrySync => 'Proovi sünkroonimist uuesti';
 
   @override
-  String get captureWedgeBleExplanation => 'Bluetooth-ühendus sinu 小蜗ga on seiskunud, seega ei jõua heli rakendusse. 小蜗 jätkab salvestamist seadmes ja sünkroonib, kui ühendus taastub. Uuesti proovimine ühendab lingi uuesti; kui see ikka ebaõnnestub, kontrolli seadet jaotises Seaded > Seade.';
+  String get captureWedgeBleExplanation =>
+      'Bluetooth-ühendus sinu 小蜗ga on seiskunud, seega ei jõua heli rakendusse. 小蜗 jätkab salvestamist seadmes ja sünkroonib, kui ühendus taastub. Uuesti proovimine ühendab lingi uuesti; kui see ikka ebaõnnestub, kontrolli seadet jaotises Seaded > Seade.';
 
   @override
   String get captureConnecting => 'Ühendamine…';
@@ -10902,7 +11078,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get captureIngressNeedsReconnect => 'Heli ei jõua rakendusse — ühenda 小蜗 uuesti';
 
   @override
-  String get captureIngressNeedsReconnectExplanation => 'Rakendus ei saa enam 小蜗 seadmelt heli kätte ega suutnud ühendust automaatselt taastada. Ühenda seade lahti ja tagasi — seadete kaudu või välja ja sisse lülitades. Seadmesse salvestatud heli sünkroniseeritakse hiljem.';
+  String get captureIngressNeedsReconnectExplanation =>
+      'Rakendus ei saa enam 小蜗 seadmelt heli kätte ega suutnud ühendust automaatselt taastada. Ühenda seade lahti ja tagasi — seadete kaudu või välja ja sisse lülitades. Seadmesse salvestatud heli sünkroniseeritakse hiljem.';
 
   @override
   String get captureStillRecording => 'Salvestamine jätkub';
@@ -10911,10 +11088,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get captureMicInUseElsewhere => 'Mikrofoni kasutab teine rakendus';
 
   @override
-  String get captureMicInterruptedDetail => 'Kõne või mõni teine rakendus võttis mikrofoni, seega 小蜗 praegu ei kuule. 小蜗 jätkab ise, kui mikrofon vabaneb. Kõik varem salvestatu on alles.';
+  String get captureMicInterruptedDetail =>
+      'Kõne või mõni teine rakendus võttis mikrofoni, seega 小蜗 praegu ei kuule. 小蜗 jätkab ise, kui mikrofon vabaneb. Kõik varem salvestatu on alles.';
 
   @override
-  String get captureCustomSttUnreachableDetail => 'Sinu kohandatud kõnetuvastusteenus pole kättesaadav. 小蜗 hoiab heli selles telefonis ja saadab selle, kui teenus taastub. Midagi ei lähe kaduma.';
+  String get captureCustomSttUnreachableDetail =>
+      'Sinu kohandatud kõnetuvastusteenus pole kättesaadav. 小蜗 hoiab heli selles telefonis ja saadab selle, kui teenus taastub. Midagi ei lähe kaduma.';
 
   @override
   String get captureStarting => 'Käivitamine…';
@@ -10972,7 +11151,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deviceOnboardingVoiceReplyOffDescription => 'Vastused jäävad ekraanile. Midagi ei räägita.';
 
   @override
-  String get deviceOnboardingVoiceReplyHeadphonesDescription => 'Privaatne. Räägib ainult AirPods, Bluetooth või juhtmega kõrvaklappide kaudu.';
+  String get deviceOnboardingVoiceReplyHeadphonesDescription =>
+      'Privaatne. Räägib ainult AirPods, Bluetooth või juhtmega kõrvaklappide kaudu.';
 
   @override
   String get deviceOnboardingVoiceReplyAlwaysDescription => 'Kasutab telefoni kõlarit, kui kõrvaklappe pole ühendatud.';
@@ -10986,7 +11166,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected => 'Kõrvaklappe pole ühendatud. 小蜗 vaikib, kuni ühendate mõne.';
+  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected =>
+      'Kõrvaklappe pole ühendatud. 小蜗 vaikib, kuni ühendate mõne.';
 
   @override
   String deviceOnboardingVoiceReplyStatusAlwaysHeadphones(String device) {
@@ -11076,13 +11257,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
-  String get siriIndexSettingDescription => 'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+  String get siriIndexSettingDescription =>
+      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
 
   @override
   String get sendToSupport => 'Send to support';
 
   @override
-  String get deviceDiagnosticsUploadDescription => 'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
+  String get deviceDiagnosticsUploadDescription =>
+      'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
 
   @override
   String get deviceDiagnosticsTicket => 'Support ticket code';
@@ -11175,7 +11358,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get peopleRecent => 'Hiljutised';
 
   @override
-  String get deletePeopleMessage => 'See eemaldab nende häälenäidised ja seda ei saa tagasi võtta. Nende read varasemates vestlustes muutuvad nimetuteks kõnelejateks.';
+  String get deletePeopleMessage =>
+      'See eemaldab nende häälenäidised ja seda ei saa tagasi võtta. Nende read varasemates vestlustes muutuvad nimetuteks kõnelejateks.';
 
   @override
   String get personTalkTime => 'Rääkimisaeg';
@@ -11289,7 +11473,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deleteMeetingScreenshotTitle => 'Kas kustutada ekraanipilt?';
 
   @override
-  String get deleteMeetingScreenshotMessage => 'See eemaldab ekraanipildi selle koosoleku märkmest. Seda ei saa tagasi võtta.';
+  String get deleteMeetingScreenshotMessage =>
+      'See eemaldab ekraanipildi selle koosoleku märkmest. Seda ei saa tagasi võtta.';
 
   @override
   String get conversationSummaryFailed => 'Kokkuvõtte loomine ebaõnnestus';
@@ -11521,7 +11706,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get confidenceFootnote => 'Kõige rohkem loevad sinu märgistused ja kinnitused. Automaatsed märgistused loevad vähe, kuni sa need kinnitad.';
+  String get confidenceFootnote =>
+      'Kõige rohkem loevad sinu märgistused ja kinnitused. Automaatsed märgistused loevad vähe, kuni sa need kinnitad.';
 
   @override
   String get personWhyConfidence => 'Miks?';
@@ -11592,7 +11778,8 @@ class AppLocalizationsEt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '小蜗 ei ole nende $count inimese suhtes kindel. Enamik on ärakirjadest valesti kuuldud nimed. Eemalda märge nendelt, keda soovid alles hoida.',
+      other:
+          '小蜗 ei ole nende $count inimese suhtes kindel. Enamik on ärakirjadest valesti kuuldud nimed. Eemalda märge nendelt, keda soovid alles hoida.',
       one: '小蜗 ei ole selle inimese suhtes kindel. Eemalda märge, et ta alles hoida.',
     );
     return '$_temp0';
@@ -11630,7 +11817,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get cleanUpNothingMessage => '小蜗 ei ole praegu kellegi suhtes kahtlev.';
 
   @override
-  String get selectAllSkipsPinned => '„Vali kõik“ jätab esile tõstetud inimesed vahele. Kustuta nad ükshaaval nende lehelt.';
+  String get selectAllSkipsPinned =>
+      '„Vali kõik“ jätab esile tõstetud inimesed vahele. Kustuta nad ükshaaval nende lehelt.';
 
   @override
   String get pinnedNotSelectable => 'Esile tõstetud, ei saa valida';
@@ -11772,10 +11960,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get updateRequiredTitle => 'Värskendus on vajalik';
 
   @override
-  String get updateRequiredMessage => 'Seda 小蜗 versiooni enam ei toetata. Värskenda, et jätkata salvestamist ja sünkroonimist.';
+  String get updateRequiredMessage =>
+      'Seda 小蜗 versiooni enam ei toetata. Värskenda, et jätkata salvestamist ja sünkroonimist.';
 
   @override
-  String get exportingAllData => 'Teie andmete eksportimine… Hoidke 小蜗 avatud; suurte kontode puhul võib see võtta mitu minutit.';
+  String get exportingAllData =>
+      'Teie andmete eksportimine… Hoidke 小蜗 avatud; suurte kontode puhul võib see võtta mitu minutit.';
 
   @override
   String transcriptSpeakerCount(int count) {
@@ -12009,13 +12199,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get unnamedSpeakerLabel => 'Kõneleja';
 
   @override
-  String get unresolvedSpeakersNotice => 'Kõnelejate märgised ei pruugi selles vestluses olevate salvestiste vahel kokku sobida.';
+  String get unresolvedSpeakersNotice =>
+      'Kõnelejate märgised ei pruugi selles vestluses olevate salvestiste vahel kokku sobida.';
 
   @override
   String get unresolvedSpeakersTitle => 'Kõnelejate siltidest';
 
   @override
-  String get unresolvedSpeakersMessage => '小蜗 ei suutnud teisi hääli salvestuste vahel eristada. Puudutage kõneleja silti, et nimetada, kes räägib.';
+  String get unresolvedSpeakersMessage =>
+      '小蜗 ei suutnud teisi hääli salvestuste vahel eristada. Puudutage kõneleja silti, et nimetada, kes räägib.';
 
   @override
   String get nameSpeakerTitle => 'Nimeta kõneleja';
@@ -12042,7 +12234,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get showOnLockScreen => 'Kuva lukustuskuval';
 
   @override
-  String get accountDeletionInProgressSignInAgain => 'Seda kontot kustutatakse. Logi sisse teise kontoga või oota paar minutit ja proovi uuesti.';
+  String get accountDeletionInProgressSignInAgain =>
+      'Seda kontot kustutatakse. Logi sisse teise kontoga või oota paar minutit ja proovi uuesti.';
 
   @override
   String get partialRecording => 'Osaline salvestus';
@@ -12190,7 +12383,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get reviewChangeRemoved => 'Aktiivsest loendist eemaldatud';
 
   @override
-  String get reviewChangesIntro => 'Mida 小蜗 on viimase 30 päeva jooksul ise muutnud. Võta tagasi kõik, mis tundub vale.';
+  String get reviewChangesIntro =>
+      'Mida 小蜗 on viimase 30 päeva jooksul ise muutnud. Võta tagasi kõik, mis tundub vale.';
 
   @override
   String get reviewChangeUndone => 'Tagasi võetud. 小蜗 ei tee seda ise uuesti.';
@@ -12295,7 +12489,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get dreamReportTitle => 'Dreami aruanne';
 
   @override
-  String get dreamReportLiveBanner => 'Dream rakendab need muudatused ise. Võta need tagasi jaotises Hiljutised muudatused.';
+  String get dreamReportLiveBanner =>
+      'Dream rakendab need muudatused ise. Võta need tagasi jaotises Hiljutised muudatused.';
 
   @override
   String get dreamReportRunNow => 'Käivita kohe';
@@ -12388,7 +12583,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get speakerTagPromptExcerptSaved => 'Vastus on selle lõigu jaoks salvestatud.';
 
   @override
-  String get pinPersonDescription => 'Esile tõstetud inimesed jäävad sinu Inimeste loendi ülaossa ega ole Puhastamisega eemaldatavad.';
+  String get pinPersonDescription =>
+      'Esile tõstetud inimesed jäävad sinu Inimeste loendi ülaossa ega ole Puhastamisega eemaldatavad.';
 
   @override
   String get chatAppsProblemFailed => 'Midagi läks valesti. Proovi uuesti.';
@@ -12446,10 +12642,12 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get chatAppsPrivateMemoriesSubtitle => 'Tervis, raha ja kõik, mille oled privaatseks märkinud, jääb vestlusrakendustest välja.';
+  String get chatAppsPrivateMemoriesSubtitle =>
+      'Tervis, raha ja kõik, mille oled privaatseks märkinud, jääb vestlusrakendustest välja.';
 
   @override
-  String get chatAppsConnectIMessageMessage => 'Saada 小蜗le üks sõnum numbrilt, mida soovid kasutada. Selles olev kood seob selle numbri sinu kontoga.';
+  String get chatAppsConnectIMessageMessage =>
+      'Saada 小蜗le üks sõnum numbrilt, mida soovid kasutada. Selles olev kood seob selle numbri sinu kontoga.';
 
   @override
   String get chatAppsWhatsAppMessage => 'Töötame selle nimel, et 小蜗 jõuaks WhatsAppi. See ilmub siia, kui on valmis.';
@@ -12525,7 +12723,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get chatAppsTelegramOtherDevice => 'Telegram teises seadmes?';
 
   @override
-  String get chatAppsHeroMessage => 'Küsi oma päeva kohta, salvesta mälestusi ja halda ülesandeid Telegramist või iMessage\'ist. Sinu vestlused jäävad rakendusse, mida kasutad, ja 小蜗 mäletab kõikjal, millest te rääkisite.';
+  String get chatAppsHeroMessage =>
+      'Küsi oma päeva kohta, salvesta mälestusi ja halda ülesandeid Telegramist või iMessage\'ist. Sinu vestlused jäävad rakendusse, mida kasutad, ja 小蜗 mäletab kõikjal, millest te rääkisite.';
 
   @override
   String get chatAppsTryRemind => 'Tuleta mulle pühapäeval meelde emale helistada';
@@ -12554,7 +12753,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get chatAppsNotConnectedTitle => 'Pole ühendatud';
 
   @override
-  String get chatAppsTelegramPrivacyNote => 'Telegram salvestab ka sinu vestlused 小蜗ga. 小蜗 vastab ainult sulle, mitte kunagi teistele, ja saad ühenduse igal ajal katkestada.';
+  String get chatAppsTelegramPrivacyNote =>
+      'Telegram salvestab ka sinu vestlused 小蜗ga. 小蜗 vastab ainult sulle, mitte kunagi teistele, ja saad ühenduse igal ajal katkestada.';
 
   @override
   String get chatAppsProblemOffline => 'Oled võrguühenduseta. Kontrolli ühendust ja proovi uuesti.';
@@ -12854,7 +13054,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get firstCaptureSkip => 'Skip for Now';
 
   @override
-  String get firstCapturePrompt => 'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
+  String get firstCapturePrompt =>
+      'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
 
   @override
   String get firstCaptureKeepGoing => 'Keep going… 30 seconds is ideal.';
@@ -12902,10 +13103,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingLocationPermission => 'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
+  String get pairingLocationPermission =>
+      'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
-  String get pairingNotFoundOrDropped => 'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+  String get pairingNotFoundOrDropped =>
+      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
   String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
@@ -12914,19 +13117,24 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingHowTo => 'How to pair';
 
   @override
-  String get firstCaptureWatchInstructions => 'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
+  String get firstCaptureWatchInstructions =>
+      'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
 
   @override
-  String get firstCaptureWatchInstall => 'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
+  String get firstCaptureWatchInstall =>
+      'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
 
   @override
-  String get firstCaptureWatchPair => 'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
+  String get firstCaptureWatchPair =>
+      'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
 
   @override
-  String get firstCaptureUnavailable => 'Recording could not start. Check microphone access and your connection, then try again.';
+  String get firstCaptureUnavailable =>
+      'Recording could not start. Check microphone access and your connection, then try again.';
 
   @override
-  String get firstCaptureDelayed => 'Your recording is taking longer to process. You can check your conversations on Home or try again.';
+  String get firstCaptureDelayed =>
+      'Your recording is taking longer to process. You can check your conversations on Home or try again.';
 
   @override
   String get firstCaptureEmptyTitle => 'Let\'s try that again';
@@ -12941,7 +13149,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get firstCaptureCancelTitle => 'Leave This Recording?';
 
   @override
-  String get firstCaptureCancelWarning => 'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
+  String get firstCaptureCancelWarning =>
+      'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
@@ -12983,7 +13192,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get paywallTrialSlideSummariesTitle => 'Piiramatult kokkuvõtteid, hoitud igavesti';
 
   @override
-  String get paywallTrialSlideSummariesBody => 'Iga vestlusest saab selge kokkuvõte koos järgmiste sammudega, et midagi ei ununeks.';
+  String get paywallTrialSlideSummariesBody =>
+      'Iga vestlusest saab selge kokkuvõte koos järgmiste sammudega, et midagi ei ununeks.';
 
   @override
   String get paywallTrialSlideTranscriptionTitle => 'Parim transkriptsioon';
@@ -13172,7 +13382,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get onboardingActDemoSummary => 'Lõuna Samiga, kes kolib juunis Lissaboni. Tahad reedeks esitluse meeskonnale saata ja koduteel piima osta.';
+  String get onboardingActDemoSummary =>
+      'Lõuna Samiga, kes kolib juunis Lissaboni. Tahad reedeks esitluse meeskonnale saata ja koduteel piima osta.';
 
   @override
   String get onboardingActDemoTask1 => 'Saata esitlus reedeks tiimile';
@@ -13190,7 +13401,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onboardingActDictateBodyOmi => 'Lihtsalt räägi. Sinu 小蜗 kuulab.';
 
   @override
-  String get onboardingActDictateExample => 'Sõin just Samiga lõunat, ta kolib juunis Lissaboni! Tuleta mulle meelde saata esitlus reedeks tiimile ja osta koduteel piima.';
+  String get onboardingActDictateExample =>
+      'Sõin just Samiga lõunat, ta kolib juunis Lissaboni! Tuleta mulle meelde saata esitlus reedeks tiimile ja osta koduteel piima.';
 
   @override
   String get onboardingActDictateHint => 'Kui oled valmis, puuduta linnukest';
@@ -13341,7 +13553,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get connectAgentComputerAgents => 'Oma arvutiga agendid';
 
   @override
-  String get connectAgentComputerAgentsSubtitle => 'Kopeeri üks viip. 小蜗 loob võtme ainult sellele agendile ja saadab selle turvaliselt.';
+  String get connectAgentComputerAgentsSubtitle =>
+      'Kopeeri üks viip. 小蜗 loob võtme ainult sellele agendile ja saadab selle turvaliselt.';
 
   @override
   String get connectAgentOtherAgent => 'Muu agent';
@@ -13367,7 +13580,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get connectChatGptTitle => 'Ühenda ChatGPT';
 
   @override
-  String get connectChatGptSubtitle => 'Võtab umbes 30 sekundit. Kinnitad selle ChatGPT-s ja see töötab nii telefonis kui ka arvutis.';
+  String get connectChatGptSubtitle =>
+      'Võtab umbes 30 sekundit. Kinnitad selle ChatGPT-s ja see töötab nii telefonis kui ka arvutis.';
 
   @override
   String get connectChatGptStepOpen => 'Avame 小蜗 ChatGPT-s';
@@ -13436,7 +13650,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get connectAgentKeyCreatedBody => 'Viip sisaldab ühekordset linki, mitte võtit ennast. See avaneb üks kord ja aegub 1 tunni pärast. Võtme saad siin igal ajal tühistada.';
+  String get connectAgentKeyCreatedBody =>
+      'Viip sisaldab ühekordset linki, mitte võtit ennast. See avaneb üks kord ja aegub 1 tunni pärast. Võtme saad siin igal ajal tühistada.';
 
   @override
   String get connectAgentPreparing => 'Loome võtit ja turvalist linki…';
@@ -13474,7 +13689,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get askAboutConversation => 'Küsi selle vestluse kohta';
 
   @override
-  String get askAboutConversationSubtitle => 'Avab ChatGPT valmis küsimusega. See leiab vestluse 小蜗 kaudu, nii et transkriptsiooni pole vaja kleepida.';
+  String get askAboutConversationSubtitle =>
+      'Avab ChatGPT valmis küsimusega. See leiab vestluse 小蜗 kaudu, nii et transkriptsiooni pole vaja kleepida.';
 
   @override
   String get askYourQuestion => 'Sinu küsimus';
@@ -13605,7 +13821,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get summaryProviderQuota => 'Lisa oma tehisintellekti teenusepakkuja kontole krediiti või kontrolli kvooti.';
 
   @override
-  String get summaryProviderRateLimit => 'Sinu tehisintellekti teenusepakkuja piirab päringute sagedust. Proovi hiljem uuesti.';
+  String get summaryProviderRateLimit =>
+      'Sinu tehisintellekti teenusepakkuja piirab päringute sagedust. Proovi hiljem uuesti.';
 
   @override
   String get summaryProviderInvalidKey => 'Uuenda seadetes oma tehisintellekti teenusepakkuja API-võtit.';
@@ -13643,7 +13860,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceUpgradeBody => 'Mine üle Omi Pro-le kõnelejate eristamiseks ja suurema täpsuse saamiseks';
 
   @override
-  String get onDeviceAtCapFooter => 'Mõlemal juhul ei lähe midagi kaduma. Saate seda muuta jaotises Seaded › Transkriptsioon.';
+  String get onDeviceAtCapFooter =>
+      'Mõlemal juhul ei lähe midagi kaduma. Saate seda muuta jaotises Seaded › Transkriptsioon.';
 
   @override
   String onDeviceStepOf(int step, int total) {
@@ -13651,7 +13869,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get onDeviceSetupBody => '小蜗 laadib kõnemudeli alla ühe korra. Pärast seda muudetakse sinu salvestused siinsamas tekstiks, ilma et need kasutuse hulka läheksid.';
+  String get onDeviceSetupBody =>
+      '小蜗 laadib kõnemudeli alla ühe korra. Pärast seda muudetakse sinu salvestused siinsamas tekstiks, ilma et need kasutuse hulka läheksid.';
 
   @override
   String get onDeviceSpeechModel => 'Kõnemudel';
@@ -13718,7 +13937,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceScheduleCharging => 'Laadimise ajal';
 
   @override
-  String get onDeviceScheduleChargingBody => 'Transkriptsioonid ilmuvad pärast laadijasse ühendamist, tavaliselt üleöö.';
+  String get onDeviceScheduleChargingBody =>
+      'Transkriptsioonid ilmuvad pärast laadijasse ühendamist, tavaliselt üleöö.';
 
   @override
   String get onDeviceBatteryAlmostNone => 'Aku: peaaegu ei kulu';
@@ -13727,7 +13947,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceScheduleHours => 'Iga paari tunni järel';
 
   @override
-  String get onDeviceScheduleHoursBody => 'Teeb akutoitel lühikeste hoogudega järele, nii et transkriptsioonid jäävad harva rohkem kui paar tundi maha.';
+  String get onDeviceScheduleHoursBody =>
+      'Teeb akutoitel lühikeste hoogudega järele, nii et transkriptsioonid jäävad harva rohkem kui paar tundi maha.';
 
   @override
   String onDeviceBatteryPerDay(int percent) {
@@ -13751,7 +13972,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get onDeviceQueueChargingBody => 'Need on valmis pärast telefoni laadijasse ühendamist. Salvestamine jätkub tavapäraselt.';
+  String get onDeviceQueueChargingBody =>
+      'Need on valmis pärast telefoni laadijasse ühendamist. Salvestamine jätkub tavapäraselt.';
 
   @override
   String get onDeviceQueueHoursBody => '小蜗 teeb iga paari tunni järel järele. Salvestamine jätkub tavapäraselt.';
@@ -13808,10 +14030,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceWhyCloudTitle => 'Miks Omi Cloud selle kokkuvõtte koostas';
 
   @override
-  String get onDeviceWhyCloudIphone => 'See iPhone ei suuda ise kokkuvõtteid teha (selleks on vaja iPhone 15 Pro või uuemat). Transkriptsioon tehti teie telefonis ja kokkuvõtte jaoks saadeti 小蜗le ainult selle tekst. See ei lähe sinu kasutuse hulka.';
+  String get onDeviceWhyCloudIphone =>
+      'See iPhone ei suuda ise kokkuvõtteid teha (selleks on vaja iPhone 15 Pro või uuemat). Transkriptsioon tehti teie telefonis ja kokkuvõtte jaoks saadeti 小蜗le ainult selle tekst. See ei lähe sinu kasutuse hulka.';
 
   @override
-  String get onDeviceWhyCloudPhone => 'See telefon ei suuda ise kokkuvõtteid teha. Transkriptsioon tehti teie telefonis ja kokkuvõtte jaoks saadeti 小蜗le ainult selle tekst. See ei lähe sinu kasutuse hulka.';
+  String get onDeviceWhyCloudPhone =>
+      'See telefon ei suuda ise kokkuvõtteid teha. Transkriptsioon tehti teie telefonis ja kokkuvõtte jaoks saadeti 小蜗le ainult selle tekst. See ei lähe sinu kasutuse hulka.';
 
   @override
   String get onDeviceRedoWithCloud => 'Tee uuesti Omi Cloudiga';
@@ -13859,7 +14083,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceRemoveModelTitle => 'Kas eemaldada kõnemudel?';
 
   @override
-  String get onDeviceRemoveModelMessage => 'Salvestused ootavad selles telefonis, kuni laed selle uuesti alla või sinu kasutus lähtestatakse.';
+  String get onDeviceRemoveModelMessage =>
+      'Salvestused ootavad selles telefonis, kuni laed selle uuesti alla või sinu kasutus lähtestatakse.';
 
   @override
   String get onDeviceRemove => 'Eemalda';
@@ -13868,7 +14093,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceFinishSetupTitle => 'Transkriptsioonide nägemiseks lõpetage seadistamine';
 
   @override
-  String get onDeviceFinishSetupBody => 'Oled jõudnud selle kuu limiidini. 小蜗 salvestab heli endiselt sinu telefoni. Laadi kõnemudel alla ja see jõuab järele.';
+  String get onDeviceFinishSetupBody =>
+      'Oled jõudnud selle kuu limiidini. 小蜗 salvestab heli endiselt sinu telefoni. Laadi kõnemudel alla ja see jõuab järele.';
 
   @override
   String onDeviceDownloadSize(String size) {
@@ -13876,7 +14102,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get onDeviceUnsupportedBody => 'See telefon ei saa kõnemudelit veel käitada. Heli jääb salvestatuks, kuni sinu kasutus lähtestatakse või täiendad.';
+  String get onDeviceUnsupportedBody =>
+      'See telefon ei saa kõnemudelit veel käitada. Heli jääb salvestatuks, kuni sinu kasutus lähtestatakse või täiendad.';
 
   @override
   String get onDeviceEntrySubtitle => 'Kui jõuad limiidini, transkribeeri selles telefonis';
@@ -13968,7 +14195,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get processingPaused => 'Töötlus on peatatud. Oled jõudnud selle kuu piiranguni.';
 
   @override
-  String get processingStored => 'Sinu salvestised ja transkriptsioonid on salvestatud. Ootel salvestised jäävad ootele, kuni valid nende töötlemise.';
+  String get processingStored =>
+      'Sinu salvestised ja transkriptsioonid on salvestatud. Ootel salvestised jäävad ootele, kuni valid nende töötlemise.';
 
   @override
   String processingWaiting(String duration, String percent) {
@@ -13981,7 +14209,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get processingNewestFirst => 'Töötleme esmalt uusimad salvestised saadaoleva mahu piires. Ülejäänud jäävad ootele.';
+  String get processingNewestFirst =>
+      'Töötleme esmalt uusimad salvestised saadaoleva mahu piires. Ülejäänud jäävad ootele.';
 
   @override
   String get processingAction => 'Töötle ootel salvestisi';
@@ -14266,7 +14495,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onTheWayUploadsByItself => 'Laadib ise üles. Vestlused täituvad, kui see kohale jõuab.';
 
   @override
-  String get onTheWayUploadsWhenOnline => 'Laadib ise üles, kui olete taas võrgus. Vestlused täituvad, kui see kohale jõuab.';
+  String get onTheWayUploadsWhenOnline =>
+      'Laadib ise üles, kui olete taas võrgus. Vestlused täituvad, kui see kohale jõuab.';
 
   @override
   String get onTheWayDayUploading => 'Laadib üles';
@@ -14281,15 +14511,18 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onTheWayNoDate => 'Kuupäeveta';
 
   @override
-  String get onTheWayFootnote => 'Salvestised, mis ei õnnestu, proovitakse taustal pidevalt uuesti. Kõik, mida me ei suuda transkribeerida, raporteeritakse meile automaatselt.';
+  String get onTheWayFootnote =>
+      'Salvestised, mis ei õnnestu, proovitakse taustal pidevalt uuesti. Kõik, mida me ei suuda transkribeerida, raporteeritakse meile automaatselt.';
 
   @override
   String deleteLocalRecordingsWarning(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count salvestist pole veel üles laaditud. Kustutamisel kaotad need — jäta rakendus avatuks, et üleslaadimine lõpule viia.',
-      one: '1 salvestis pole veel üles laaditud. Kustutamisel kaotad selle — jäta rakendus avatuks, et üleslaadimine lõpule viia.',
+      other:
+          '$count salvestist pole veel üles laaditud. Kustutamisel kaotad need — jäta rakendus avatuks, et üleslaadimine lõpule viia.',
+      one:
+          '1 salvestis pole veel üles laaditud. Kustutamisel kaotad selle — jäta rakendus avatuks, et üleslaadimine lõpule viia.',
     );
     return '$_temp0';
   }
@@ -14344,7 +14577,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deleteRestoreKeepData => 'Taasta oma mälestused ja vestlused.';
 
   @override
-  String get deleteRestoreBillingNotice => 'Sinu tellimus jääb tühistatuks. Ühenda rakendused ja integratsioonid pärast taastamist uuesti.';
+  String get deleteRestoreBillingNotice =>
+      'Sinu tellimus jääb tühistatuks. Ühenda rakendused ja integratsioonid pärast taastamist uuesti.';
 
   @override
   String deleteRestoreDaysRemaining(int days) {
@@ -14367,7 +14601,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deleteFinishNowButton => 'Kustuta minu konto kohe';
 
   @override
-  String get deleteFinishNowWarning => 'See lõpetab konto taastamise võimaluse. Sinu konto ja selle salvestised kustutatakse jäädavalt.';
+  String get deleteFinishNowWarning =>
+      'See lõpetab konto taastamise võimaluse. Sinu konto ja selle salvestised kustutatakse jäädavalt.';
 
   @override
   String get deleteRestoreLessThanDayRemaining => 'Teil on vähem kui üks päev aega oma konto taastamiseks.';
@@ -14535,7 +14770,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get reviewChangeViewTask => 'Vaata ülesannet';
 
   @override
-  String get dreamReportShadowBanner => 'Eelvaate režiim: Dream näitab, mida see muudaks, kuid sinu kontol ei muutu veel midagi.';
+  String get dreamReportShadowBanner =>
+      'Eelvaate režiim: Dream näitab, mida see muudaks, kuid sinu kontol ei muutu veel midagi.';
 
   @override
   String dreamReportStats(int records, int tokens) {
@@ -14597,7 +14833,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get syncDetailsForSupport => 'Klienditoele';
 
   @override
-  String get episodeOnDeviceNotesFootnote => 'Koostatakse teie telefonis, samal ajal kui räägite. Täielikud märkmed saabuvad koos lõpliku transkriptsiooniga.';
+  String get episodeOnDeviceNotesFootnote =>
+      'Koostatakse teie telefonis, samal ajal kui räägite. Täielikud märkmed saabuvad koos lõpliku transkriptsiooniga.';
 
   @override
   String get episodeOnThisPhone => 'Selles telefonis';
@@ -14680,10 +14917,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get membersAndCounting => '8000+ liiget ja arv kasvab.';
 
   @override
-  String get privacyIntro => '小蜗-s oleme pühendunud teie privaatsuse kaitsmisele. See leht võimaldab teil kontrollida, kuidas teie andmeid säilitatakse ja kasutatakse.';
+  String get privacyIntro =>
+      '小蜗-s oleme pühendunud teie privaatsuse kaitsmisele. See leht võimaldab teil kontrollida, kuidas teie andmeid säilitatakse ja kasutatakse.';
 
   @override
-  String get dataProtectionDesc => 'Teie andmed on vaikimisi kaitstud tugeva krüpteerimisega. Vaadake allpool oma seadeid ja tulevasi privaatsusvalikuid.';
+  String get dataProtectionDesc =>
+      'Teie andmed on vaikimisi kaitstud tugeva krüpteerimisega. Vaadake allpool oma seadeid ja tulevasi privaatsusvalikuid.';
 
   @override
   String get transcriptionConfig => 'Seadistage STT pakkuja';
@@ -14701,13 +14940,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get debugLogsDesc => 'Aitab diagnoosida probleeme';
 
   @override
-  String get deleteKnowledgeGraphMessage => 'See kustutab kõik tuletatud teadmiste graafi andmed (sõlmed ja ühendused). Teie algsed mälestused jäävad turvaliseks. Graaf taastatakse aja jooksul või järgmise päringu korral.';
+  String get deleteKnowledgeGraphMessage =>
+      'See kustutab kõik tuletatud teadmiste graafi andmed (sõlmed ja ühendused). Teie algsed mälestused jäävad turvaliseks. Graaf taastatakse aja jooksul või järgmise päringu korral.';
 
   @override
   String get deleteKnowledgeGraphDesc => 'Tühjenda kõik sõlmed ja ühendused';
 
   @override
-  String get enhanceTranscriptAccuracyDesc => 'Kui meie mudel paraneb, saame pakkuda teie salvestiste jaoks paremaid transkriptsioone.';
+  String get enhanceTranscriptAccuracyDesc =>
+      'Kui meie mudel paraneb, saame pakkuda teie salvestiste jaoks paremaid transkriptsioone.';
 
   @override
   String get bestInClassTranscription => 'Parim oma klassis transkriptsioon nullseadistusega';
@@ -14746,7 +14987,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get clearAllNodesAndConnections => 'Kustuta kõik sõlmed ja ühendused';
 
   @override
-  String get welcomeToOmiDescription => 'Tere tulemast 小蜗 juurde! Teie AI kaaslane on valmis aitama vestluste, ülesannete ja muuga.';
+  String get welcomeToOmiDescription =>
+      'Tere tulemast 小蜗 juurde! Teie AI kaaslane on valmis aitama vestluste, ülesannete ja muuga.';
 
   @override
   String get conversationsProcessedAutomatically => 'Vestlusi töödeldakse automaatselt';
@@ -14791,37 +15033,46 @@ class AppLocalizationsEt extends AppLocalizations {
   String get clearNodesDescription => 'Kustuta kõik sõlmed ja ühendused';
 
   @override
-  String get deleteKnowledgeGraphWarning => 'See kustutab kõik tuletatud teadmiste graafiku andmed. Teie algse mälestused jäävad turvaliseks.';
+  String get deleteKnowledgeGraphWarning =>
+      'See kustutab kõik tuletatud teadmiste graafiku andmed. Teie algse mälestused jäävad turvaliseks.';
 
   @override
   String get createAndShareYourApp => 'Loo ja jaga oma rakendust';
 
   @override
-  String get e2eeDescription => 'Otsast otsani krüpteerimine on privaatsuse kuldstandard. Kui see on lubatud, krüpteeritakse teie andmed teie seadmes enne nende saatmist meie serveritesse. See tähendab, et keegi, isegi mitte 小蜗, ei saa teie sisule juurde pääseda.';
+  String get e2eeDescription =>
+      'Otsast otsani krüpteerimine on privaatsuse kuldstandard. Kui see on lubatud, krüpteeritakse teie andmed teie seadmes enne nende saatmist meie serveritesse. See tähendab, et keegi, isegi mitte 小蜗, ei saa teie sisule juurde pääseda.';
 
   @override
-  String get secureEncryptionDescription => 'Teie andmed on krüpteeritud teile ainulaadse võtmega meie serverites, mis asuvad Google Cloudis. See tähendab, et teie toorandmed pole kellelegi kättesaadavad, sealhulgas 小蜗 töötajatele või Google\'ile, otse andmebaasist.';
+  String get secureEncryptionDescription =>
+      'Teie andmed on krüpteeritud teile ainulaadse võtmega meie serverites, mis asuvad Google Cloudis. See tähendab, et teie toorandmed pole kellelegi kättesaadavad, sealhulgas 小蜗 töötajatele või Google\'ile, otse andmebaasist.';
 
   @override
-  String get e2eeCardDescription => 'Lubab maksimaalse turvalisuse, kus ainult teie saate oma andmetele juurde pääseda. Puudutage, et rohkem teada saada.';
+  String get e2eeCardDescription =>
+      'Lubab maksimaalse turvalisuse, kus ainult teie saate oma andmetele juurde pääseda. Puudutage, et rohkem teada saada.';
 
   @override
   String get yourOmiUnleashed => 'Teie 小蜗, vabastatud. Minge piiramatu juurde lõputute võimaluste jaoks.';
 
   @override
-  String get privacyIntroText => '小蜗s võtame teie privaatsust väga tõsiselt. Tahame olla läbipaistvad andmete osas, mida kogume ja kuidas neid kasutame. Siin on see, mida peate teadma:';
+  String get privacyIntroText =>
+      '小蜗s võtame teie privaatsust väga tõsiselt. Tahame olla läbipaistvad andmete osas, mida kogume ja kuidas neid kasutame. Siin on see, mida peate teadma:';
 
   @override
-  String get commitmentText => 'Oleme pühendunud kasutama kogutud andmeid ainult 小蜗 paremaks muutmiseks. Teie privaatsus ja usaldus on meile ülimalt olulised.';
+  String get commitmentText =>
+      'Oleme pühendunud kasutama kogutud andmeid ainult 小蜗 paremaks muutmiseks. Teie privaatsus ja usaldus on meile ülimalt olulised.';
 
   @override
-  String get thankYouText => 'Täname, et olete 小蜗 väärtuslik kasutaja. Kui teil on küsimusi või muresid, võtke meiega ühendust aadressil team@basedhardware.com.';
+  String get thankYouText =>
+      'Täname, et olete 小蜗 väärtuslik kasutaja. Kui teil on küsimusi või muresid, võtke meiega ühendust aadressil team@basedhardware.com.';
 
   @override
-  String get knowledgeGraphDeleteDescription => 'See kustutab kõik tuletatud teadmusgraafi andmed (sõlmed ja ühendused). Teie algsed mälestused jäävad turvaliseks. Graaf ehitatakse aja jooksul või järgmise päringu korral uuesti üles.';
+  String get knowledgeGraphDeleteDescription =>
+      'See kustutab kõik tuletatud teadmusgraafi andmed (sõlmed ja ühendused). Teie algsed mälestused jäävad turvaliseks. Graaf ehitatakse aja jooksul või järgmise päringu korral uuesti üles.';
 
   @override
-  String get howPeopleWorks => 'Kui inimene on loodud, võite minna vestluse transkriptsiooni juurde ja määrata talle vastavad segmendid, nii saab 小蜗 ka tema kõnet tuvastada!';
+  String get howPeopleWorks =>
+      'Kui inimene on loodud, võite minna vestluse transkriptsiooni juurde ja määrata talle vastavad segmendid, nii saab 小蜗 ka tema kõnet tuvastada!';
 
   @override
   String get buildAndShareYourCustomApp => 'Ehita ja jaga oma kohandatud rakendust';
@@ -14839,7 +15090,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get phoneCallsUpsellFeature4 => 'Teie kõned jäävad privaatseks ja turvaliseks';
 
   @override
-  String get omisStorageDesc => 'Kui teie 小蜗 pole telefoniga ühendatud, salvestab see heli kohalikult sisseehitatud mällu. Te ei kaota kunagi salvestist.';
+  String get omisStorageDesc =>
+      'Kui teie 小蜗 pole telefoniga ühendatud, salvestab see heli kohalikult sisseehitatud mällu. Te ei kaota kunagi salvestist.';
 
   @override
   String get permissionsSetupDescription => 'Lubage mõned õigused, et 小蜗 saaks oma võlu avaldada.';
@@ -14875,7 +15127,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get captureRecoveryBanner => '小蜗 ei saada heli — puudutage uuesti ühendamiseks';
 
   @override
-  String get capturePendantDisconnectedDetail => 'Ripats kaotas ühenduse selle telefoniga. 小蜗 loob ühenduse ise uuesti, kui ripats on sisse lülitatud ja lähedal. Kõik varem salvestatu on alles.';
+  String get capturePendantDisconnectedDetail =>
+      'Ripats kaotas ühenduse selle telefoniga. 小蜗 loob ühenduse ise uuesti, kui ripats on sisse lülitatud ja lähedal. Kõik varem salvestatu on alles.';
 
   @override
   String get capturePendantDisconnectedShort => '小蜗 loob ühenduse ise uuesti';
@@ -14943,7 +15196,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get referralAffiliate => 'Partnerprogramm';
 
   @override
-  String get referralCampaignTerms => 'Sõbrad saavad 小蜗 seadmetelt 10% soodustust. Esimese 2 erineva sõbra ostud annavad 2 kuud Pro-d, järgmise 3 erineva sõbra ostud veel 3 kuud. Kuni 5 sõpra ja kokku 5 kuud.';
+  String get referralCampaignTerms =>
+      'Sõbrad saavad 小蜗 seadmetelt 10% soodustust. Esimese 2 erineva sõbra ostud annavad 2 kuud Pro-d, järgmise 3 erineva sõbra ostud veel 3 kuud. Kuni 5 sõpra ja kokku 5 kuud.';
 
   @override
   String referralMilestone(int months, int count, int target) {
@@ -15018,7 +15272,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get firmwareUpdateUnconfirmedMessage => 'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
+  String get firmwareUpdateUnconfirmedMessage =>
+      'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
 
   @override
   String get firmwareUpdateUnconfirmedTitle => 'Update Not Confirmed';
@@ -15057,7 +15312,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get processingDeleteScopeChanged => 'Töötlemise loend on muutunud. Vaata see üle ja proovi uuesti.';
 
   @override
-  String get syncTooOldExplanation => 'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
+  String get syncTooOldExplanation =>
+      'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
@@ -15329,10 +15585,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deviceReadyToUse => 'Valmis kasutamiseks';
 
   @override
-  String get firmwareUpdateFirmwareTooOld => 'Teie seadme püsivara on selle värskenduse jaoks liiga vana. Seadme värskendamiseks abi saamiseks võtke ühendust klienditoega.';
+  String get firmwareUpdateFirmwareTooOld =>
+      'Teie seadme püsivara on selle värskenduse jaoks liiga vana. Seadme värskendamiseks abi saamiseks võtke ühendust klienditoega.';
 
   @override
-  String get firmwareUpdateAppRequired => 'See püsivara värskendus vajab 小蜗 rakenduse uuemat versiooni. Värskendage rakendust oma rakenduste poes ja kontrollige seejärel uuesti.';
+  String get firmwareUpdateAppRequired =>
+      'See püsivara värskendus vajab 小蜗 rakenduse uuemat versiooni. Värskendage rakendust oma rakenduste poes ja kontrollige seejärel uuesti.';
 
   @override
   String get quietPayerTitle => '5 päeva pole salvestisi';
@@ -15359,7 +15617,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get playPurchaseNotConfirmed => 'Ostu ei õnnestunud veel kinnitada. Proovime automaatselt uuesti.';
 
   @override
-  String get playRenewalTerms => 'Uueneb automaatselt näidatud hinnaga, kuni tühistad. Halda või tühista igal ajal Google Plays.';
+  String get playRenewalTerms =>
+      'Uueneb automaatselt näidatud hinnaga, kuni tühistad. Halda või tühista igal ajal Google Plays.';
 
   @override
   String get playPaidAppUnavailable => 'Androidis pole saadaval';
@@ -15421,22 +15680,26 @@ class AppLocalizationsEt extends AppLocalizations {
   String get firmwareSyncRecordingsFirstTitle => 'Sünkroonige oma salvestised esmalt';
 
   @override
-  String get firmwareSyncRecordingsFirstMessage => 'Mõned salvestised on veel teie seadmes. Oodake, kuni need on telefonisse sünkroonitud, ja seejärel alustage uuendust.';
+  String get firmwareSyncRecordingsFirstMessage =>
+      'Mõned salvestised on veel teie seadmes. Oodake, kuni need on telefonisse sünkroonitud, ja seejärel alustage uuendust.';
 
   @override
   String get deleteFromServerTitle => 'Kas kustutada kõikjalt?';
 
   @override
-  String get deleteFromServerMessage => 'See salvestis on üles laaditud, kuid veel transkribeerimata. Kustutamine eemaldab jäädavalt ka koopia 小蜗 serveritest, nii et seda ei transkribeerita kunagi. Seda ei saa tagasi võtta.';
+  String get deleteFromServerMessage =>
+      'See salvestis on üles laaditud, kuid veel transkribeerimata. Kustutamine eemaldab jäädavalt ka koopia 小蜗 serveritest, nii et seda ei transkribeerita kunagi. Seda ei saa tagasi võtta.';
 
   @override
   String get deletedRecordingAlreadyTranscribed => 'Juba transkribeeritud. Eemaldamiseks kustuta selle vestlus.';
 
   @override
-  String get deletedRecordingWillBeProcessed => 'Selle salvestise töötlemine jätkub. Saad vestluse kustutada, kui see ilmub.';
+  String get deletedRecordingWillBeProcessed =>
+      'Selle salvestise töötlemine jätkub. Saad vestluse kustutada, kui see ilmub.';
 
   @override
-  String get deleteRecordingKeepsConversation => 'Siin kustutades eemaldad koopia telefonist. Juba transkribeeritud salvestiste vestlused jäävad alles.';
+  String get deleteRecordingKeepsConversation =>
+      'Siin kustutades eemaldad koopia telefonist. Juba transkribeeritud salvestiste vestlused jäävad alles.';
 
   @override
   String get batteryRestartToRefresh => 'Taaskäivitage 小蜗 värskendamiseks';
@@ -15490,10 +15753,12 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get storageFreeUpMessage => 'Eemaldab selle telefoni koopia juba transkribeeritud helist. Teie vestlused jäävad alles.';
+  String get storageFreeUpMessage =>
+      'Eemaldab selle telefoni koopia juba transkribeeritud helist. Teie vestlused jäävad alles.';
 
   @override
-  String get storageDeletePendingMessage => 'Seda heli pole üles laaditud, seega seda ei saa taastada. Sünkroonimine peatub kustutamise ajaks.';
+  String get storageDeletePendingMessage =>
+      'Seda heli pole üles laaditud, seega seda ei saa taastada. Sünkroonimine peatub kustutamise ajaks.';
 
   @override
   String storageDeleteAllTitle(String duration) {
@@ -15506,7 +15771,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get storageDeleteAllUploadedMessage => 'Eemaldab kõik selles telefonis hoitud salvestised. Teie vestlused jäävad alles.';
+  String get storageDeleteAllUploadedMessage =>
+      'Eemaldab kõik selles telefonis hoitud salvestised. Teie vestlused jäävad alles.';
 
   @override
   String get storageClearStopping => 'Sünkroonimise peatamine…';
@@ -15562,7 +15828,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get permissionPrimingNotificationsTitle => 'Saa järelteavitused kohe, kui need on valmis';
 
   @override
-  String get permissionPrimingNotificationsBody => '小蜗 saadab vestluste kokkuvõtteid, ülesannete meeldetuletusi ja vastuseid sinu rakendustest. Saad seda seadetes igal ajal muuta.';
+  String get permissionPrimingNotificationsBody =>
+      '小蜗 saadab vestluste kokkuvõtteid, ülesannete meeldetuletusi ja vastuseid sinu rakendustest. Saad seda seadetes igal ajal muuta.';
 
   @override
   String get permissionPrimingNotificationsCta => 'Luba teavitused';
@@ -15574,7 +15841,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get permissionPrimingLocationTitle => 'Pea meeles, kus miski juhtus';
 
   @override
-  String get permissionPrimingLocationBody => '小蜗 märgib üles, kus iga vestlus toimus, et saaksid selle hiljem asukoha järgi üles leida. Saad seda seadetes igal ajal muuta.';
+  String get permissionPrimingLocationBody =>
+      '小蜗 märgib üles, kus iga vestlus toimus, et saaksid selle hiljem asukoha järgi üles leida. Saad seda seadetes igal ajal muuta.';
 
   @override
   String get permissionPrimingLocationCta => 'Luba asukoht';
@@ -15631,7 +15899,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get firstMemoryFreeTalkPhone => 'Lihtsalt räägi. Praegu kuulab 小蜗 sinu telefoni kaudu.';
 
   @override
-  String get firstMemoryFreeTalkHints => 'Näiteks: millega tegeled, mida sulle vabal ajal teha meeldib või kellega sel nädalal kohtud.';
+  String get firstMemoryFreeTalkHints =>
+      'Näiteks: millega tegeled, mida sulle vabal ajal teha meeldib või kellega sel nädalal kohtud.';
 
   @override
   String get firstMemoryTranscriptPlaceholder => 'Sinu sõnad ilmuvad siia, kui räägid.';
@@ -15640,13 +15909,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingAddDevice => 'Lisa seade';
 
   @override
-  String get pairingAddDeviceHint => 'Lülita seade sisse ja hoia seda telefoni lähedal, seejärel puuduta valikut „Lisa seade“.';
+  String get pairingAddDeviceHint =>
+      'Lülita seade sisse ja hoia seda telefoni lähedal, seejärel puuduta valikut „Lisa seade“.';
 
   @override
   String get pairingLookingForDevice => 'Sinu seadme otsimine…';
 
   @override
-  String get pairingConnectFailed => 'Ühendamine ebaõnnestus. Kontrollige, kas tuli põleb punaselt ja seade on telefoni kõrval, või valige mõni muu seade.';
+  String get pairingConnectFailed =>
+      'Ühendamine ebaõnnestus. Kontrollige, kas tuli põleb punaselt ja seade on telefoni kõrval, või valige mõni muu seade.';
 
   @override
   String get pairingPickerUnavailable => 'Sidumisakent ei saanud avada. Proovi hetke pärast uuesti.';
@@ -15661,7 +15932,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get voiceProfileNotesOnTheWay => 'Sinu märkmed on teel avalehele';
 
   @override
-  String get voiceProfileRecordingInProgress => '小蜗 salvestab praegu vestlust. Lõpeta see esmalt ja tule siis tagasi, et õpetada 小蜗le oma häält.';
+  String get voiceProfileRecordingInProgress =>
+      '小蜗 salvestab praegu vestlust. Lõpeta see esmalt ja tule siis tagasi, et õpetada 小蜗le oma häält.';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -15832,7 +16104,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingWakeStepPress => 'Vajutage nuppu, kuni 小蜗 vibreerib.';
 
   @override
-  String get pairingWakeStepLight => 'Otsige punast tuld, mis põleb ühtlaselt või vilgub. Punane tuli tähendab, et seade on sisse lülitatud ja paarimiseks valmis. Tuli juba põleb punaselt? Kõik on valmis.';
+  String get pairingWakeStepLight =>
+      'Otsige punast tuld, mis põleb ühtlaselt või vilgub. Punane tuli tähendab, et seade on sisse lülitatud ja paarimiseks valmis. Tuli juba põleb punaselt? Kõik on valmis.';
 
   @override
   String get pairingWakeStepClose => 'Hoidke see telefoni kõrval ja puudutage nuppu Jätka.';
@@ -15841,7 +16114,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingChooseDifferentDevice => 'Valige mõni muu seade';
 
   @override
-  String get pairingStillConnecting => 'Ühendamine kestab endiselt… Kontrollige, kas tuli põleb punaselt ja seade on otse telefoni kõrval.';
+  String get pairingStillConnecting =>
+      'Ühendamine kestab endiselt… Kontrollige, kas tuli põleb punaselt ja seade on otse telefoni kõrval.';
 
   @override
   String get pairingSwitchingDevice => 'Seadme ühenduse katkestamine…';
@@ -15874,7 +16148,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingHelpTurnOff => 'Väljalülitamine: hoidke nuppu 3 sekundit all.';
 
   @override
-  String get pairingHelpWaitAfterOff => 'Lülitasite selle just välja? Oodake mõni sekund, enne kui selle uuesti sisse lülitate.';
+  String get pairingHelpWaitAfterOff =>
+      'Lülitasite selle just välja? Oodake mõni sekund, enne kui selle uuesti sisse lülitate.';
 
   @override
   String get pairingHelpStillTitle => 'Ühendus ikka ei toimi?';
@@ -15895,7 +16170,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get connectClaudeTitle => 'Ühenda Claude';
 
   @override
-  String get connectClaudeSubtitle => 'See võtab umbes minuti. Lisa 小蜗 üks kord Claude\'i ja see töötab nii telefonis kui ka arvutis.';
+  String get connectClaudeSubtitle =>
+      'See võtab umbes minuti. Lisa 小蜗 üks kord Claude\'i ja see töötab nii telefonis kui ka arvutis.';
 
   @override
   String get connectClaudeStepCopy => 'Kopeerime 小蜗 serverilingi';
@@ -15907,13 +16183,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get connectClaudeStepAdd => 'Kleebi see kohandatud konnektorisse';
 
   @override
-  String get connectClaudeStepAddBody => 'Claude avaneb vormil „Lisa kohandatud konnektor“. Pane nimeks 小蜗 ja kleebi link.';
+  String get connectClaudeStepAddBody =>
+      'Claude avaneb vormil „Lisa kohandatud konnektor“. Pane nimeks 小蜗 ja kleebi link.';
 
   @override
   String get connectClaudeStepApprove => 'Puuduta „Lisa“, seejärel „Ühenda“ ja logi 小蜗 sisse';
 
   @override
-  String get connectClaudeStepApproveBody => 'Kasuta sama kontot mis siin ja naase siis siia. Kontrollime ühendust automaatselt.';
+  String get connectClaudeStepApproveBody =>
+      'Kasuta sama kontot mis siin ja naase siis siia. Kontrollime ühendust automaatselt.';
 
   @override
   String get connectClaudeOpen => 'Kopeeri link ja ava Claude';
@@ -15931,7 +16209,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get connectAiPromptTitle => 'Too 小蜗 tehisintellekti juurde, mida juba kasutad';
 
   @override
-  String get connectAiPromptSubtitle => 'Ühenda üks kord ja küsi seejärel oma vestluste, mälestuste ja ülesannete kohta.';
+  String get connectAiPromptSubtitle =>
+      'Ühenda üks kord ja küsi seejärel oma vestluste, mälestuste ja ülesannete kohta.';
 
   @override
   String get connectAiPromptChatGptDetail => 'Ühe puudutusega';
@@ -15962,7 +16241,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get recapNotifyTitle => 'Sinu päevaülevaade on valmis';
 
   @override
-  String get recapNotifyBody => '小蜗 teeb sinu päevast kokkuvõtte: olulisemad hetked, otsused ja ülesanded. Lülita teavitused sisse, et saada iga kokkuvõte kohe, kui see on valmis.';
+  String get recapNotifyBody =>
+      '小蜗 teeb sinu päevast kokkuvõtte: olulisemad hetked, otsused ja ülesanded. Lülita teavitused sisse, et saada iga kokkuvõte kohe, kui see on valmis.';
 
   @override
   String get recapNotifyAllow => 'Lülita märguanded sisse';
@@ -16019,13 +16299,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pairingRemoveDevice => 'Eemalda 小蜗 rakendusest';
 
   @override
-  String get pairingRemoveDeviceFailed => 'Seda seadet ei õnnestunud eemaldada. Proovige uuesti või eemaldage see menüüst Seaded > 小蜗 > Tarvikud.';
+  String get pairingRemoveDeviceFailed =>
+      'Seda seadet ei õnnestunud eemaldada. Proovige uuesti või eemaldage see menüüst Seaded > 小蜗 > Tarvikud.';
 
   @override
   String get pairingPairNewDevice => 'Seo uus seade';
 
   @override
-  String get pairingNewDeviceHint => 'Seadet pole loendis? Lülitage see sisse, hoidke telefoni lähedal ja siduge see uue seadmena.';
+  String get pairingNewDeviceHint =>
+      'Seadet pole loendis? Lülitage see sisse, hoidke telefoni lähedal ja siduge see uue seadmena.';
 
   @override
   String get voiceSetupTitle => 'Õpeta 小蜗t hääli ära tundma';
@@ -16134,7 +16416,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get voiceProfileEndToTeach => '小蜗 salvestab praegu vestlust. Lõpeta see ja 小蜗 salvestab selle tavapäraselt, seejärel kuulab sinu häält.';
+  String get voiceProfileEndToTeach =>
+      '小蜗 salvestab praegu vestlust. Lõpeta see ja 小蜗 salvestab selle tavapäraselt, seejärel kuulab sinu häält.';
 
   @override
   String get voiceProfileEndAndTeach => 'Lõpeta vestlus ja õpeta';
@@ -16167,7 +16450,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get phoneKeptAudioSubtitle => 'Ületab selle kuu pilveminutite limiidi. Telefon transkribeerib selle laadimise ajal tasuta.';
+  String get phoneKeptAudioSubtitle =>
+      'Ületab selle kuu pilveminutite limiidi. Telefon transkribeerib selle laadimise ajal tasuta.';
 
   @override
   String get phoneKeptAudioTranscribing => 'Selles telefonis transkribeerimine…';
@@ -16179,7 +16463,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get phoneKeptAudioWaitingForWifi => 'Ühenda Wi-Fi-ga, et seadistada telefonis transkribeerimine';
 
   @override
-  String get phoneKeptAudioUnsupported => 'See telefon ei saa seda transkribeerida. Kasuta selle kuu minuteid või uuenda paketti.';
+  String get phoneKeptAudioUnsupported =>
+      'See telefon ei saa seda transkribeerida. Kasuta selle kuu minuteid või uuenda paketti.';
 
   @override
   String get processOnPhoneNow => 'Transkribeeri telefonis kohe';
@@ -16263,7 +16548,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get onDeviceModelParakeetBody => '25 Euroopa keelt, sealhulgas inglise, hispaania, prantsuse, saksa, itaalia, portugali, poola, hollandi, vene ja ukraina keel.';
+  String get onDeviceModelParakeetBody =>
+      '25 Euroopa keelt, sealhulgas inglise, hispaania, prantsuse, saksa, itaalia, portugali, poola, hollandi, vene ja ukraina keel.';
 
   @override
   String get onDeviceModelSenseVoiceBody => 'Hiina, kantoni, jaapani, korea ja inglise keel.';
@@ -16275,7 +16561,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceModelWhisperBaseBody => 'Peaaegu 100 keelt. Väiksem ja kiirem, kuid vähem täpne.';
 
   @override
-  String get onDeviceModelLowMemory => 'Selles telefonis on vähem kui 6 GB mälu, seega kasutab see suuremate mudelite asemel Whisper base’i.';
+  String get onDeviceModelLowMemory =>
+      'Selles telefonis on vähem kui 6 GB mälu, seega kasutab see suuremate mudelite asemel Whisper base’i.';
 
   @override
   String get onDeviceModelSwitchTitle => 'Kas vahetada kõnemudelit?';
@@ -16295,13 +16582,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle => 'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle =>
+      'Each card lists every service this provider offers. The newest model is chosen by default.';
 
   @override
   String get providerUnifiedChannel => 'Unified channel';
 
   @override
-  String get providerUnifiedChannelSubtitle => 'Pick the provider used for each service. Only activated providers are listed.';
+  String get providerUnifiedChannelSubtitle =>
+      'Pick the provider used for each service. Only activated providers are listed.';
 
   @override
   String get providerAddCard => 'Add a provider card';
@@ -16370,7 +16659,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get ownerVoiceprintTitle => 'Owner voiceprint';
 
   @override
-  String get ownerVoiceprintIntro => 'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
+  String get ownerVoiceprintIntro =>
+      'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
 
   @override
   String get ownerVoiceprintPrompt1 => 'XiaoWo assistant, what day is it today?';
@@ -16411,7 +16701,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get ownerVoiceprintEnableWake => 'Enable voice wake';
 
   @override
-  String get ownerVoiceprintEnableWakeSubtitle => 'Listens for the wake word in the foreground and background with a visible system notification.';
+  String get ownerVoiceprintEnableWakeSubtitle =>
+      'Listens for the wake word in the foreground and background with a visible system notification.';
 
   @override
   String get ownerVoiceprintFinish => 'Finish';
@@ -16462,7 +16753,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get providerCapabilityEmbed => 'Embedding';
 
   @override
-  String get consentDataMessageLocal => 'XiaoWo töötab selles seadmes. Vestlused, salvestused ja isiklik teave jäävad vaikimisi sellesse seadmesse. Andmeid saadetakse kolmandale osapoolele ainult siis, kui aktiveerite selle teenuse jaoks pilveteenusepakkuja teenusepakkuja kaartidel.';
+  String get consentDataMessageLocal =>
+      'XiaoWo töötab selles seadmes. Vestlused, salvestused ja isiklik teave jäävad vaikimisi sellesse seadmesse. Andmeid saadetakse kolmandale osapoolele ainult siis, kui aktiveerite selle teenuse jaoks pilveteenusepakkuja teenusepakkuja kaartidel.';
 
   @override
   String get myGoal => 'Minu eesmärk';
@@ -16471,7 +16763,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get recordingPaused => 'Salvestamine peatatud';
 
   @override
-  String get microphoneAccessDescription => '小蜗 vajab mikrofoni juurdepääsu, et salvestada teie vestlusi ja pakkuda transkriptsioone.';
+  String get microphoneAccessDescription =>
+      '小蜗 vajab mikrofoni juurdepääsu, et salvestada teie vestlusi ja pakkuda transkriptsioone.';
 
   @override
   String get deviceOnboardingTranscriptionTitle => 'Räägi oma 小蜗sse';
@@ -16520,7 +16813,8 @@ class AppLocalizationsEt extends AppLocalizations {
       part,
       {
         'title': 'Let 小蜗 get to know you',
-        'intro': 'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
+        'intro':
+            'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
         'hint': 'Say the whole sentence and finish it in your own words.',
         'name': 'My name is ___, and I spend most of my time ___.',
         'work': 'Right now, I am working on ___.',
@@ -16552,9 +16846,11 @@ class AppLocalizationsEt extends AppLocalizations {
         'voiceOnlyHint': 'You can skip any personal prompt and talk about something else.',
         'goalPrompt': 'Right now my number one goal is to ___.',
         'savedGoal': 'Your goal is saved',
-        'goalError': 'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
+        'goalError':
+            'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
         'goalLong': 'Shorten your goal to 500 characters or fewer, then try again.',
-        'voiceUnavailable': 'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
+        'voiceUnavailable':
+            'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
         'saveFinish': 'Save and Finish',
         'retryRemaining': 'Retry Remaining',
         'saveHint': 'Saves your voice profile and checked answers.',

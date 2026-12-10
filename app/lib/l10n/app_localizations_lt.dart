@@ -265,7 +265,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get noStarredConversations => 'Nėra pokalbių su žvaigždute';
 
   @override
-  String get starConversationHint => 'Norėdami pažymėti pokalbį, atidarykite jį ir paspauskite žvaigždutės piktogramą antraštėje.';
+  String get starConversationHint =>
+      'Norėdami pažymėti pokalbį, atidarykite jį ir paspauskite žvaigždutės piktogramą antraštėje.';
 
   @override
   String get searchConversations => 'Ieškoti pokalbių';
@@ -353,7 +354,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get installedApps => 'Įdiegtos programėlės';
 
   @override
-  String get unableToFetchApps => 'Nepavyko gauti programėlių :(\n\nPatikrinkite interneto ryšį ir bandykite dar kartą.';
+  String get unableToFetchApps =>
+      'Nepavyko gauti programėlių :(\n\nPatikrinkite interneto ryšį ir bandykite dar kartą.';
 
   @override
   String get aboutOmi => 'Apie 小蜗';
@@ -386,16 +388,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get appsDisconnected => 'Jūsų programos ir integracijos bus atjungtos.';
 
   @override
-  String get exportBeforeDelete => 'Prieš ištrindami paskyrą galite eksportuoti duomenis, tačiau ištrynus jų atkurti neįmanoma.';
+  String get exportBeforeDelete =>
+      'Prieš ištrindami paskyrą galite eksportuoti duomenis, tačiau ištrynus jų atkurti neįmanoma.';
 
   @override
-  String get deleteAccountCheckbox => 'Suprantu, kad mano paskyros ištrynimas yra galutinis ir visi duomenys, įskaitant prisiminimus ir pokalbius, bus prarasti ir jų atkurti nebus įmanoma.';
+  String get deleteAccountCheckbox =>
+      'Suprantu, kad mano paskyros ištrynimas yra galutinis ir visi duomenys, įskaitant prisiminimus ir pokalbius, bus prarasti ir jų atkurti nebus įmanoma.';
 
   @override
   String get areYouSure => 'Ar tikrai?';
 
   @override
-  String get deleteAccountFinal => 'Šis veiksmas yra negrįžtamas ir galutinai ištrins jūsų paskyrą ir visus susijusius duomenis. Ar tikrai norite tęsti?';
+  String get deleteAccountFinal =>
+      'Šis veiksmas yra negrįžtamas ir galutinai ištrins jūsų paskyrą ir visus susijusius duomenis. Ar tikrai norite tęsti?';
 
   @override
   String get deleteNow => 'Ištrinti dabar';
@@ -404,7 +409,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get goBack => 'Grįžti atgal';
 
   @override
-  String get checkBoxToConfirm => 'Pažymėkite langelį, kad patvirtintumėte, jog suprantate, kad paskyros ištrynimas yra galutinis ir negrįžtamas.';
+  String get checkBoxToConfirm =>
+      'Pažymėkite langelį, kad patvirtintumėte, jog suprantate, kad paskyros ištrynimas yra galutinis ir negrįžtamas.';
 
   @override
   String get profile => 'Profilis';
@@ -452,7 +458,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get autoSync => 'Automatinis sinchronizavimas';
 
   @override
-  String get autoSyncDescription => 'Automatiškai sinchronizuoti neprisijungus įrašytus įrašus, kai prijungiamas įrenginys';
+  String get autoSyncDescription =>
+      'Automatiškai sinchronizuoti neprisijungus įrašytus įrašus, kai prijungiamas įrenginys';
 
   @override
   String get omiButtonActions => '小蜗 mygtuko veiksmai';
@@ -500,7 +507,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get appAccess => 'Programėlių prieiga';
 
   @override
-  String get appAccessDesc => 'Šios programėlės gali pasiekti jūsų duomenis. Paspauskite programėlę, kad valdytumėte jos leidimus.';
+  String get appAccessDesc =>
+      'Šios programėlės gali pasiekti jūsų duomenis. Paspauskite programėlę, kad valdytumėte jos leidimus.';
 
   @override
   String get noAppsExternalAccess => 'Jokios įdiegtos programėlės neturi išorinės prieigos prie jūsų duomenų.';
@@ -557,13 +565,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deviceDisconnectedMessage => 'Jūsų 小蜗 buvo atjungtas 😔';
 
   @override
-  String get deviceUnpairedMessage => 'Įrenginys atjungtas. Eikite į Nustatymai > Bluetooth ir pamiršite įrenginį, kad užbaigtumėte atsiejimą.';
+  String get deviceUnpairedMessage =>
+      'Įrenginys atjungtas. Eikite į Nustatymai > Bluetooth ir pamiršite įrenginį, kad užbaigtumėte atsiejimą.';
 
   @override
   String get unpairDialogTitle => 'Atjungti įrenginį';
 
   @override
-  String get unpairDialogMessage => 'Taip atjungsite įrenginį, kad jį būtų galima prijungti prie kito telefono. Norėdami užbaigti procesą, turėsite eiti į Nustatymus > „Bluetooth\" ir pamiršti įrenginį.';
+  String get unpairDialogMessage =>
+      'Taip atjungsite įrenginį, kad jį būtų galima prijungti prie kito telefono. Norėdami užbaigti procesą, turėsite eiti į Nustatymus > „Bluetooth\" ir pamiršti įrenginį.';
 
   @override
   String get deviceNotConnected => 'Įrenginys neprijungtas';
@@ -584,7 +594,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get v2Undetected => 'Sinchronizavimas neprisijungus nepasiekiamas';
 
   @override
-  String get v2UndetectedMessage => 'Sinchronizavimui neprisijungus reikalingas prijungtas 小蜗 įrenginys su SD kortelės atmintimi. Jūsų dabartinis įrenginys to nepalaiko.';
+  String get v2UndetectedMessage =>
+      'Sinchronizavimui neprisijungus reikalingas prijungtas 小蜗 įrenginys su SD kortelės atmintimi. Jūsų dabartinis įrenginys to nepalaiko.';
 
   @override
   String get endConversation => 'Baigti pokalbį';
@@ -972,7 +983,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get shortConversationThreshold => 'Trumpo pokalbio riba';
 
   @override
-  String get shortConversationThresholdSubtitle => 'Pokalbiai, trumpesni už šią ribą, bus paslėpti, nebent įjungta aukščiau';
+  String get shortConversationThresholdSubtitle =>
+      'Pokalbiai, trumpesni už šią ribą, bus paslėpti, nebent įjungta aukščiau';
 
   @override
   String get durationThreshold => 'Trukmės riba';
@@ -1076,7 +1088,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get improveSpeechProfile => 'Pagerinti jūsų kalbos profilį';
 
   @override
-  String get improveSpeechProfileDesc => 'Naudojame įrašus tolesniam jūsų asmeninio kalbos profilio mokymui ir tobulinimui.';
+  String get improveSpeechProfileDesc =>
+      'Naudojame įrašus tolesniam jūsų asmeninio kalbos profilio mokymui ir tobulinimui.';
 
   @override
   String get trainFamilyProfiles => 'Mokyti draugų ir šeimos profilius';
@@ -1088,7 +1101,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get enhanceTranscriptAccuracy => 'Pagerinti transkripcijos tikslumą';
 
   @override
-  String get legalNotice => 'Teisinis pranešimas: balso duomenų įrašymo ir saugojimo teisėtumas gali skirtis priklausomai nuo jūsų buvimo vietos ir kaip naudojate šią funkciją. Tai jūsų atsakomybė užtikrinti atitiktį vietiniams įstatymams ir taisyklėms.';
+  String get legalNotice =>
+      'Teisinis pranešimas: balso duomenų įrašymo ir saugojimo teisėtumas gali skirtis priklausomai nuo jūsų buvimo vietos ir kaip naudojate šią funkciją. Tai jūsų atsakomybė užtikrinti atitiktį vietiniams įstatymams ir taisyklėms.';
 
   @override
   String get alreadyAuthorized => 'Jau autorizuota';
@@ -1259,7 +1273,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get languageForTranscription => '小蜗 naudoja šią kalbą transkribavimui, santraukoms ir prisiminimams.';
 
   @override
-  String get singleLanguageModeInfo => 'Įjungtas vienos kalbos režimas. Vertimas išjungtas, kad būtų didesnis tikslumas.';
+  String get singleLanguageModeInfo =>
+      'Įjungtas vienos kalbos režimas. Vertimas išjungtas, kad būtų didesnis tikslumas.';
 
   @override
   String get searchLanguageHint => 'Ieškoti kalbos pagal pavadinimą ar kodą';
@@ -1339,7 +1354,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get defaultRepository => 'Numatytoji saugykla';
 
   @override
-  String get selectDefaultRepoDesc => 'Pasirinkite numatytąją saugyklą problemų kūrimui. Kurdami problemas galite nurodyti kitą saugyklą.';
+  String get selectDefaultRepoDesc =>
+      'Pasirinkite numatytąją saugyklą problemų kūrimui. Kurdami problemas galite nurodyti kitą saugyklą.';
 
   @override
   String get noReposFound => 'Saugyklų nerasta';
@@ -1555,7 +1571,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get logsCopied => 'Žurnalai nukopijuoti';
 
   @override
-  String get noLogsYet => 'Kol kas žurnalų nėra. Įrašykite ką nors, kad matytumėte užklausas jūsų transkribavimo teikėjui.';
+  String get noLogsYet =>
+      'Kol kas žurnalų nėra. Įrašykite ką nors, kad matytumėte užklausas jūsų transkribavimo teikėjui.';
 
   @override
   String deviceUsesCodec(String device, String reason) {
@@ -1702,7 +1719,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get enableBluetooth => 'Įjungti Bluetooth';
 
   @override
-  String get bluetoothNeeded => '小蜗 reikia Bluetooth, kad prisijungtų prie jūsų nešiojamo įrenginio. Įjunkite Bluetooth ir bandykite dar kartą.';
+  String get bluetoothNeeded =>
+      '小蜗 reikia Bluetooth, kad prisijungtų prie jūsų nešiojamo įrenginio. Įjunkite Bluetooth ir bandykite dar kartą.';
 
   @override
   String get contactSupport => 'Susisiekti su palaikymu?';
@@ -1729,7 +1747,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get notifications => 'Pranešimai';
 
   @override
-  String get notificationsDesc => 'Kad 小蜗 galėtų siųsti pokalbių santraukas, užduočių priminimus ir programėlių atsakymus.';
+  String get notificationsDesc =>
+      'Kad 小蜗 galėtų siųsti pokalbių santraukas, užduočių priminimus ir programėlių atsakymus.';
 
   @override
   String get locationServiceDisabled => 'Vietos tarnyba išjungta';
@@ -1741,7 +1760,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get backgroundLocationDenied => 'Foninės vietos prieiga atmesta';
 
   @override
-  String get backgroundLocationDeniedDesc => 'Eikite į įrenginio nustatymus ir nustatykite vietos leidimą į „Visada leisti\"';
+  String get backgroundLocationDeniedDesc =>
+      'Eikite į įrenginio nustatymus ir nustatykite vietos leidimą į „Visada leisti\"';
 
   @override
   String get lovingOmi => 'Patinka 小蜗?';
@@ -1768,13 +1788,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get connectionError => 'Ryšio klaida';
 
   @override
-  String get connectionErrorDesc => 'Nepavyko prisijungti prie serverio. Patikrinkite interneto ryšį ir bandykite dar kartą.';
+  String get connectionErrorDesc =>
+      'Nepavyko prisijungti prie serverio. Patikrinkite interneto ryšį ir bandykite dar kartą.';
 
   @override
   String get invalidRecordingMultipleSpeakers => 'Aptiktas netinkamas įrašas';
 
   @override
-  String get multipleSpeakersDesc => 'Atrodo, kad įraše yra keli kalbėtojai. Įsitikinkite, kad esate tylioje vietoje, ir bandykite dar kartą.';
+  String get multipleSpeakersDesc =>
+      'Atrodo, kad įraše yra keli kalbėtojai. Įsitikinkite, kad esate tylioje vietoje, ir bandykite dar kartą.';
 
   @override
   String get discardedOnlyRecording => 'That recording was too short or empty to keep.';
@@ -1789,7 +1811,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get areYouThere => 'Ar jūs čia?';
 
   @override
-  String get noSpeechDesc => 'Nepavyko aptikti jokios kalbos. Įsitikinkite, kad kalbate bent 10 sekundžių ir ne ilgiau nei 3 minutes.';
+  String get noSpeechDesc =>
+      'Nepavyko aptikti jokios kalbos. Įsitikinkite, kad kalbate bent 10 sekundžių ir ne ilgiau nei 3 minutes.';
 
   @override
   String get connectionLost => 'Ryšys prarastas';
@@ -1810,7 +1833,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get permissionsRequired => 'Reikalingi leidimai';
 
   @override
-  String get permissionsRequiredDesc => 'Šiai programai reikia Bluetooth ir vietos leidimų, kad tinkamai veiktų. Įjunkite juos nustatymuose.';
+  String get permissionsRequiredDesc =>
+      'Šiai programai reikia Bluetooth ir vietos leidimų, kad tinkamai veiktų. Įjunkite juos nustatymuose.';
 
   @override
   String get openSettings => 'Atidaryti nustatymus';
@@ -1849,10 +1873,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get microphonePermission => 'Mikrofono leidimas';
 
   @override
-  String get permissionGrantedNow => 'Leidimas suteiktas! Dabar:\n\nAtidarykite 小蜗 programą savo laikrodyje ir paspauskite „Tęsti\" žemiau';
+  String get permissionGrantedNow =>
+      'Leidimas suteiktas! Dabar:\n\nAtidarykite 小蜗 programą savo laikrodyje ir paspauskite „Tęsti\" žemiau';
 
   @override
-  String get needMicrophonePermission => 'Mums reikia mikrofono leidimo.\n\n1. Paspauskite „Suteikti leidimą\"\n2. Leiskite savo iPhone\n3. Laikrodžio programėlė užsidarys\n4. Atidarykite iš naujo ir paspauskite „Tęsti\"';
+  String get needMicrophonePermission =>
+      'Mums reikia mikrofono leidimo.\n\n1. Paspauskite „Suteikti leidimą\"\n2. Leiskite savo iPhone\n3. Laikrodžio programėlė užsidarys\n4. Atidarykite iš naujo ir paspauskite „Tęsti\"';
 
   @override
   String get grantPermissionButton => 'Suteikti leidimą';
@@ -1861,13 +1887,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get needHelp => 'Reikia pagalbos?';
 
   @override
-  String get troubleshootingSteps => 'Trikčių šalinimas:\n\n1. Įsitikinkite, kad 小蜗 įdiegtas jūsų laikrodyje\n2. Atidarykite 小蜗 programą savo laikrodyje\n3. Ieškokite leidimo iššokančio lango\n4. Paspauskite „Leisti\", kai bus paprašyta\n5. Programėlė jūsų laikrodyje užsidarys – atidarykite ją iš naujo\n6. Grįžkite ir paspauskite „Tęsti\" savo iPhone';
+  String get troubleshootingSteps =>
+      'Trikčių šalinimas:\n\n1. Įsitikinkite, kad 小蜗 įdiegtas jūsų laikrodyje\n2. Atidarykite 小蜗 programą savo laikrodyje\n3. Ieškokite leidimo iššokančio lango\n4. Paspauskite „Leisti\", kai bus paprašyta\n5. Programėlė jūsų laikrodyje užsidarys – atidarykite ją iš naujo\n6. Grįžkite ir paspauskite „Tęsti\" savo iPhone';
 
   @override
   String get recordingStartedSuccessfully => 'Įrašymas pradėtas sėkmingai!';
 
   @override
-  String get permissionNotGrantedYet => 'Leidimas dar nesuteiktas. Įsitikinkite, kad leidote prieigą prie mikrofono ir iš naujo atidarėte programą savo laikrodyje.';
+  String get permissionNotGrantedYet =>
+      'Leidimas dar nesuteiktas. Įsitikinkite, kad leidote prieigą prie mikrofono ir iš naujo atidarėte programą savo laikrodyje.';
 
   @override
   String errorRequestingPermission(String error) {
@@ -1895,7 +1923,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get actionItemsTitle => 'Užduotys';
 
   @override
-  String get actionItemsDescription => 'Bakstelėkite, kad redaguotumėte • Ilgai spauskite, kad pasirinktumėte • Braukite veiksmams';
+  String get actionItemsDescription =>
+      'Bakstelėkite, kad redaguotumėte • Ilgai spauskite, kad pasirinktumėte • Braukite veiksmams';
 
   @override
   String get tabToDo => 'Atlikti';
@@ -1961,7 +1990,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get welcomeActionItemsTitle => 'Pasiruošę užduotims';
 
   @override
-  String get welcomeActionItemsDescription => 'Jūsų DI automatiškai išgaus užduotis iš jūsų pokalbių. Jos atsiras čia, kai bus sukurtos.';
+  String get welcomeActionItemsDescription =>
+      'Jūsų DI automatiškai išgaus užduotis iš jūsų pokalbių. Jos atsiras čia, kai bus sukurtos.';
 
   @override
   String get autoExtractionFeature => 'Automatiškai išgauta iš pokalbių';
@@ -2181,13 +2211,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get speechTranscriptionSectionTitle => 'Kalba ir transkribavimas';
 
   @override
-  String get languageSettingsHelperText => 'Programėlės kalba keičia meniu ir mygtukus. Pagrindinė kalba lemia, kaip transkribuojami jūsų įrašai.';
+  String get languageSettingsHelperText =>
+      'Programėlės kalba keičia meniu ir mygtukus. Pagrindinė kalba lemia, kaip transkribuojami jūsų įrašai.';
 
   @override
   String get translationNotice => 'Vertimo pranešimas';
 
   @override
-  String get translationNoticeMessage => '小蜗 verčia pokalbius į jūsų pagrindinę kalbą. Atnaujinkite bet kada skiltyje Nustatymai → Profiliai.';
+  String get translationNoticeMessage =>
+      '小蜗 verčia pokalbius į jūsų pagrindinę kalbą. Atnaujinkite bet kada skiltyje Nustatymai → Profiliai.';
 
   @override
   String get pleaseCheckInternetConnection => 'Patikrinkite interneto ryšį ir bandykite dar kartą';
@@ -2342,7 +2374,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get unpairDeviceDialogTitle => 'Atjungti įrenginio susiejimą';
 
   @override
-  String get unpairDeviceDialogMessage => 'Tai atjungs įrenginio susiejimą, kad jį būtų galima prijungti prie kito telefono. Turėsite eiti į Nustatymai > Bluetooth ir pamiršti įrenginį, kad užbaigtumėte procesą.';
+  String get unpairDeviceDialogMessage =>
+      'Tai atjungs įrenginio susiejimą, kad jį būtų galima prijungti prie kito telefono. Turėsite eiti į Nustatymai > Bluetooth ir pamiršti įrenginį, kad užbaigtumėte procesą.';
 
   @override
   String get unpair => 'Atjungti susiejimą';
@@ -2490,7 +2523,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get howDoesItWork => 'Kaip tai veikia?';
 
   @override
-  String get sdCardSyncDescription => 'SD kortelės sinchronizavimas importuos jūsų atsiminimus iš SD kortelės į programą';
+  String get sdCardSyncDescription =>
+      'SD kortelės sinchronizavimas importuos jūsų atsiminimus iš SD kortelės į programą';
 
   @override
   String get checksForAudioFiles => 'Patikrina garso failus SD kortelėje';
@@ -2587,7 +2621,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get showAll => 'Rodyti viską →';
 
   @override
-  String get noTasksForToday => 'Šiandien nėra užduočių.\nPaprašykite 小蜗 daugiau užduočių arba sukurkite rankiniu būdu.';
+  String get noTasksForToday =>
+      'Šiandien nėra užduočių.\nPaprašykite 小蜗 daugiau užduočių arba sukurkite rankiniu būdu.';
 
   @override
   String get dailyScore => 'DIENOS BALAS';
@@ -2626,7 +2661,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get noTasksYet => 'Dar nėra užduočių';
 
   @override
-  String get tasksFromConversationsWillAppear => 'Užduotys iš jūsų pokalbių bus rodomos čia.\nSpustelėkite Kurti, kad pridėtumėte vieną rankiniu būdu.';
+  String get tasksFromConversationsWillAppear =>
+      'Užduotys iš jūsų pokalbių bus rodomos čia.\nSpustelėkite Kurti, kad pridėtumėte vieną rankiniu būdu.';
 
   @override
   String get monthJan => 'Saus';
@@ -2758,7 +2794,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get chatPrompt => 'Pokalbio nurodymas';
 
   @override
-  String get chatPromptPlaceholder => 'Jūs esate puiki programėlė, jūsų darbas – atsakyti į vartotojų užklausas ir padaryti, kad jie jaustųsi gerai…';
+  String get chatPromptPlaceholder =>
+      'Jūs esate puiki programėlė, jūsų darbas – atsakyti į vartotojų užklausas ir padaryti, kad jie jaustųsi gerai…';
 
   @override
   String get conversationPrompt => 'Pokalbio raginimas';
@@ -2776,7 +2813,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get makeMyAppPublic => 'Padaryti mano programėlę viešą';
 
   @override
-  String get submitAppTermsAgreement => 'Pateikdamas šią programėlę, sutinku su 小蜗 AI paslaugų teikimo sąlygomis ir privatumo politika';
+  String get submitAppTermsAgreement =>
+      'Pateikdamas šią programėlę, sutinku su 小蜗 AI paslaugų teikimo sąlygomis ir privatumo politika';
 
   @override
   String get submitApp => 'Pateikti programėlę';
@@ -2791,10 +2829,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get submitAppQuestion => 'Pateikti programėlę?';
 
   @override
-  String get submitAppPublicDescription => 'Jūsų programėlė bus peržiūrėta ir padaryta vieša. Galite pradėti ją naudoti iš karto, net peržiūros metu!';
+  String get submitAppPublicDescription =>
+      'Jūsų programėlė bus peržiūrėta ir padaryta vieša. Galite pradėti ją naudoti iš karto, net peržiūros metu!';
 
   @override
-  String get submitAppPrivateDescription => 'Jūsų programėlė bus peržiūrėta ir padaryta prieinama jums privačiai. Galite pradėti ją naudoti iš karto, net peržiūros metu!';
+  String get submitAppPrivateDescription =>
+      'Jūsų programėlė bus peržiūrėta ir padaryta prieinama jums privačiai. Galite pradėti ją naudoti iš karto, net peržiūros metu!';
 
   @override
   String get startEarning => 'Pradėkite uždirbti! 💰';
@@ -2818,7 +2858,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get dataAccessNotice => 'Duomenų prieigos pranešimas';
 
   @override
-  String get dataAccessWarning => 'Ši programa turės prieigą prie jūsų duomenų. 小蜗 AI neatsako už tai, kaip ši programa naudoja, modifikuoja ar ištrina jūsų duomenis';
+  String get dataAccessWarning =>
+      'Ši programa turės prieigą prie jūsų duomenų. 小蜗 AI neatsako už tai, kaip ši programa naudoja, modifikuoja ar ištrina jūsų duomenis';
 
   @override
   String get installApp => 'Įdiegti programą';
@@ -2830,7 +2871,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get appUnderReviewOwner => 'Jūsų programa peržiūrima ir matoma tik jums. Ji taps vieša patvirtinus.';
 
   @override
-  String get appRejectedNotice => 'Jūsų programa buvo atmesta. Atnaujinkite programos informaciją ir pateikite ją iš naujo peržiūrai.';
+  String get appRejectedNotice =>
+      'Jūsų programa buvo atmesta. Atnaujinkite programos informaciją ir pateikite ją iš naujo peržiūrai.';
 
   @override
   String get setupSteps => 'Sąrankos veiksmai';
@@ -2892,7 +2934,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get descriptionLabel => 'Aprašymas';
 
   @override
-  String get appDescriptionPlaceholder => 'Mano nuostabi programa yra puiki programa, kuri daro nuostabius dalykus. Tai geriausia programa!';
+  String get appDescriptionPlaceholder =>
+      'Mano nuostabi programa yra puiki programa, kuri daro nuostabius dalykus. Tai geriausia programa!';
 
   @override
   String get pleaseProvideValidDescription => 'Pateikite tinkamą aprašymą';
@@ -3041,7 +3084,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get microphonePermissionRequired => 'Norint įrašyti balsą, reikalingas mikrofono leidimas.';
 
   @override
-  String get microphonePermissionDenied => 'Mikrofono leidimas atmestas. Suteikite leidimą Sistemos nustatymai > Privatumas ir sauga > Mikrofonas.';
+  String get microphonePermissionDenied =>
+      'Mikrofono leidimas atmestas. Suteikite leidimą Sistemos nustatymai > Privatumas ir sauga > Mikrofonas.';
 
   @override
   String failedToCheckMicrophonePermission(String error) {
@@ -3259,7 +3303,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get whatWeCollect => 'Ką renkame';
 
   @override
-  String get dataCollectionMessage => 'Tęsdami, jūsų pokalbiai, įrašai ir asmeninė informacija bus saugiai saugomi mūsų serveriuose, kad galėtume teikti AI valdomą įžvalgą ir įgalinti visas programos funkcijas.';
+  String get dataCollectionMessage =>
+      'Tęsdami, jūsų pokalbiai, įrašai ir asmeninė informacija bus saugiai saugomi mūsų serveriuose, kad galėtume teikti AI valdomą įžvalgą ir įgalinti visas programos funkcijas.';
 
   @override
   String get dataProtection => 'Duomenų apsauga';
@@ -3289,7 +3334,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get nameMustBeAtLeast2Characters => 'Vardas turi būti bent 2 simbolių';
 
   @override
-  String get tellUsHowYouWouldLikeToBeAddressed => 'Pasakykite mums, kaip norėtumėte būti kreipiamasi. Tai padeda personalizuoti jūsų 小蜗 patirtį.';
+  String get tellUsHowYouWouldLikeToBeAddressed =>
+      'Pasakykite mums, kaip norėtumėte būti kreipiamasi. Tai padeda personalizuoti jūsų 小蜗 patirtį.';
 
   @override
   String charactersCount(int count) {
@@ -3309,7 +3355,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get captureSystemAudioFromMeetings => 'Užfiksuoti sistemos garsą iš susitikimų';
 
   @override
-  String get screenRecordingDescription => '小蜗 reikia ekrano įrašymo leidimo, kad užfiksuotų sistemos garsą iš jūsų naršyklėje vykstančių susitikimų.';
+  String get screenRecordingDescription =>
+      '小蜗 reikia ekrano įrašymo leidimo, kad užfiksuotų sistemos garsą iš jūsų naršyklėje vykstančių susitikimų.';
 
   @override
   String get accessibility => 'Prieinamumas';
@@ -3318,7 +3365,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get detectBrowserBasedMeetings => 'Aptikti naršyklėje vykstančius susitikimus';
 
   @override
-  String get accessibilityDescription => '小蜗 reikia prieinamumo leidimo, kad aptiktų, kada prisijungiate prie Zoom, Meet ar Teams susitikimų naršyklėje.';
+  String get accessibilityDescription =>
+      '小蜗 reikia prieinamumo leidimo, kad aptiktų, kada prisijungiate prie Zoom, Meet ar Teams susitikimų naršyklėje.';
 
   @override
   String get pleaseWait => 'Prašome palaukti…';
@@ -3387,10 +3435,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get exportAllConversationsToJson => 'Eksportuokite visus savo pokalbius į JSON failą.';
 
   @override
-  String get conversationsExportStarted => 'Pokalbių eksportavimas pradėtas. Tai gali užtrukti kelias sekundes, palaukite.';
+  String get conversationsExportStarted =>
+      'Pokalbių eksportavimas pradėtas. Tai gali užtrukti kelias sekundes, palaukite.';
 
   @override
-  String get mcpDescription => 'Norėdami prijungti 小蜗 prie kitų programų, kad skaitytumėte, ieškotumėte ir tvarkytumėte savo prisiminimus ir pokalbius. Sukurkite raktą, kad pradėtumėte.';
+  String get mcpDescription =>
+      'Norėdami prijungti 小蜗 prie kitų programų, kad skaitytumėte, ieškotumėte ir tvarkytumėte savo prisiminimus ir pokalbius. Sukurkite raktą, kad pradėtumėte.';
 
   @override
   String get apiKeys => 'API raktai';
@@ -3437,7 +3487,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get autoCreateAndTagNewSpeakers => 'Automatiškai kurti ir žymėti naujus kalbėtojus';
 
   @override
-  String get automaticallyCreateNewPerson => 'Automatiškai sukurti naują asmenį, kai transkripcijoje aptinkamas vardas.';
+  String get automaticallyCreateNewPerson =>
+      'Automatiškai sukurti naują asmenį, kai transkripcijoje aptinkamas vardas.';
 
   @override
   String get pilotFeatures => 'Bandomosios funkcijos';
@@ -3674,7 +3725,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get signOutQuestion => 'Atsijungti?';
 
   @override
-  String get signOutConfirmation => 'Norėdami matyti pokalbius, turėsite prisijungti iš naujo. Susietas įrenginys ir programėlės nuostatos lieka šiame telefone.';
+  String get signOutConfirmation =>
+      'Norėdami matyti pokalbius, turėsite prisijungti iš naujo. Susietas įrenginys ir programėlės nuostatos lieka šiame telefone.';
 
   @override
   String get customVocabularyHeader => 'PASIRINKTINIS ŽODYNAS';
@@ -3734,7 +3786,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get shortcuts => 'Spartieji klavišai';
 
   @override
-  String get shortcutChangeInstruction => 'Spustelėkite spartųjį klavišą, kad jį pakeistumėte. Paspauskite Escape, kad atšauktumėte.';
+  String get shortcutChangeInstruction =>
+      'Spustelėkite spartųjį klavišą, kad jį pakeistumėte. Paspauskite Escape, kad atšauktumėte.';
 
   @override
   String get importDataDescription => 'Importuoti duomenis iš kitų šaltinių';
@@ -3830,7 +3883,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get no => 'Ne';
 
   @override
-  String get subscriptionCancelledSuccessfully => 'Prenumerata sėkmingai atšaukta. Ji liks aktyvi iki dabartinio atsiskaitymo laikotarpio pabaigos.';
+  String get subscriptionCancelledSuccessfully =>
+      'Prenumerata sėkmingai atšaukta. Ji liks aktyvi iki dabartinio atsiskaitymo laikotarpio pabaigos.';
 
   @override
   String get failedToCancelSubscription => 'Nepavyko atšaukti prenumeratos. Bandykite dar kartą.';
@@ -3875,10 +3929,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get cancelling => 'Atšaukiama…';
 
   @override
-  String get betaTesterMessage => 'Jūs esate šios programėlės beta testuotojas. Ji dar nėra vieša. Ji taps vieša po patvirtinimo.';
+  String get betaTesterMessage =>
+      'Jūs esate šios programėlės beta testuotojas. Ji dar nėra vieša. Ji taps vieša po patvirtinimo.';
 
   @override
-  String get appUnderReviewMessage => 'Jūsų programėlė yra peržiūrima ir matoma tik jums. Ji taps vieša po patvirtinimo.';
+  String get appUnderReviewMessage =>
+      'Jūsų programėlė yra peržiūrima ir matoma tik jums. Ji taps vieša po patvirtinimo.';
 
   @override
   String get appRejectedMessage => 'Jūsų programėlė buvo atmesta. Atnaujinkite informaciją ir pateikite iš naujo.';
@@ -3935,7 +3991,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get issueActivatingApp => 'Aktyvuojant šią programėlę įvyko klaida. Bandykite dar kartą.';
 
   @override
-  String get dataAccessNoticeDescription => 'Ši programėlė turės prieigą prie jūsų duomenų. 小蜗 AI nėra atsakinga už tai, kaip jūsų duomenis naudoja, keičia ar ištrina ši programėlė';
+  String get dataAccessNoticeDescription =>
+      'Ši programėlė turės prieigą prie jūsų duomenų. 小蜗 AI nėra atsakinga už tai, kaip jūsų duomenis naudoja, keičia ar ištrina ši programėlė';
 
   @override
   String get copyUrl => 'Kopijuoti URL';
@@ -4023,7 +4080,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get omiApiKeys => '小蜗 API raktai';
 
   @override
-  String get apiKeysDescription => 'API raktai naudojami autentifikavimui, kai jūsų programa bendrauja su 小蜗 serveriu. Jie leidžia jūsų programai kurti prisiminimus ir saugiai pasiekti kitas 小蜗 paslaugas.';
+  String get apiKeysDescription =>
+      'API raktai naudojami autentifikavimui, kai jūsų programa bendrauja su 小蜗 serveriu. Jie leidžia jūsų programai kurti prisiminimus ir saugiai pasiekti kitas 小蜗 paslaugas.';
 
   @override
   String get aboutOmiApiKeys => 'Apie 小蜗 API raktus';
@@ -4047,7 +4105,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get revokeApiKeyQuestion => 'Atšaukti API raktą?';
 
   @override
-  String get revokeApiKeyWarning => 'Šį raktą naudojančios programos praras prieigą prie API. Šio veiksmo negalima atšaukti.';
+  String get revokeApiKeyWarning =>
+      'Šį raktą naudojančios programos praras prieigą prie API. Šio veiksmo negalima atšaukti.';
 
   @override
   String get revoke => 'Atšaukti';
@@ -4142,7 +4201,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get externalAppAccess => 'Išorinių programų prieiga';
 
   @override
-  String get externalAppAccessDescription => 'Šios įdiegtos programos turi išorines integracijas ir gali pasiekti jūsų duomenis, tokius kaip pokalbiai ir prisiminimai.';
+  String get externalAppAccessDescription =>
+      'Šios įdiegtos programos turi išorines integracijas ir gali pasiekti jūsų duomenis, tokius kaip pokalbiai ir prisiminimai.';
 
   @override
   String get noExternalAppsHaveAccess => 'Jokios išorinės programos neturi prieigos prie jūsų duomenų.';
@@ -4185,7 +4245,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get endToEndEncryption => 'Šifravimas nuo galo iki galo';
 
   @override
-  String get dataAlwaysEncrypted => 'Nepriklausomai nuo lygio, jūsų duomenys visada yra užšifruoti ramybės būsenoje ir perduodami.';
+  String get dataAlwaysEncrypted =>
+      'Nepriklausomai nuo lygio, jūsų duomenys visada yra užšifruoti ramybės būsenoje ir perduodami.';
 
   @override
   String get readOnlyScope => 'Tik skaitymas';
@@ -4253,7 +4314,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get getOmiUnlimitedFree => 'Gaukite Omi Pro nemokamai, prisidėdami savo duomenimis prie AI modelių mokymo.';
 
   @override
-  String get trainingDataBullets => '• Jūsų duomenys padeda tobulinti DI modelius\n• Dalijamasi tik nejautriais duomenimis';
+  String get trainingDataBullets =>
+      '• Jūsų duomenys padeda tobulinti DI modelius\n• Dalijamasi tik nejautriais duomenimis';
 
   @override
   String get learnMoreAtOmiTraining => 'Sužinokite daugiau omi.me/training';
@@ -4303,7 +4365,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get monthlyPlanContinues => 'Jūsų dabartinis mėnesinis planas tęsis iki atsiskaitymo laikotarpio pabaigos';
 
   @override
-  String get paymentMethodCharged => 'Jūsų esamas mokėjimo būdas bus automatiškai apmokestintas, kai baigsis mėnesinis planas';
+  String get paymentMethodCharged =>
+      'Jūsų esamas mokėjimo būdas bus automatiškai apmokestintas, kai baigsis mėnesinis planas';
 
   @override
   String get annualSubscriptionStarts => 'Jūsų 12 mėnesių metinė prenumerata automatiškai prasidės po apmokėjimo';
@@ -4353,7 +4416,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get annualPlanStartsAutomatically => 'Jūsų metinis planas automatiškai prasidės, kai baigsis mėnesinis planas.';
+  String get annualPlanStartsAutomatically =>
+      'Jūsų metinis planas automatiškai prasidės, kai baigsis mėnesinis planas.';
 
   @override
   String yourPlanWillRenewOn(String plan, String date) {
@@ -4393,7 +4457,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get continueText => 'Tęsti';
 
   @override
-  String get checkoutExistingSubscription => 'Jau turite prenumeratą. Užuot pradėję naują, tvarkykite esamą prenumeratą.';
+  String get checkoutExistingSubscription =>
+      'Jau turite prenumeratą. Užuot pradėję naują, tvarkykite esamą prenumeratą.';
 
   @override
   String get resubscribeFirstToChangePlans => 'Norėdami pakeisti planą, pirmiausia užsiprenumeruokite iš naujo.';
@@ -4457,7 +4522,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get failedToGenerateSummaryCheckConversations => 'Nepavyko sukurti santraukos. Įsitikinkite, kad turite pokalbių tai dienai.';
+  String get failedToGenerateSummaryCheckConversations =>
+      'Nepavyko sukurti santraukos. Įsitikinkite, kad turite pokalbių tai dienai.';
 
   @override
   String get summaryNotFound => 'Santrauka nerasta';
@@ -4554,7 +4620,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deleteAllLimitlessConversations => 'Ištrinti visus Limitless pokalbius?';
 
   @override
-  String get deleteAllLimitlessWarning => 'Visi iš Limitless importuoti pokalbiai bus ištrinti. Šio veiksmo negalima atšaukti.';
+  String get deleteAllLimitlessWarning =>
+      'Visi iš Limitless importuoti pokalbiai bus ištrinti. Šio veiksmo negalima atšaukti.';
 
   @override
   String deletedLimitlessConversations(int count) {
@@ -4633,7 +4700,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get privacyNotice => 'Privatumo pranešimas';
 
   @override
-  String get recordingsMayCaptureOthers => 'Įrašai gali užfiksuoti kitų balsus. Prieš įjungdami įsitikinkite, kad turite visų dalyvių sutikimą.';
+  String get recordingsMayCaptureOthers =>
+      'Įrašai gali užfiksuoti kitų balsus. Prieš įjungdami įsitikinkite, kad turite visų dalyvių sutikimą.';
 
   @override
   String get enable => 'Įjungti';
@@ -4645,7 +4713,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get on => 'Įj.';
 
   @override
-  String get storeAudioDescription => 'Naujausių pokalbių galite klausytis iškart telefone. Nustatymuose pasirinkite, kiek dienų saugoti (1, 3, 7, 14 arba 30; pagal numatytuosius 7), neviršijant 2 GB. Dar neįkeltas garsas niekada netrinamas.';
+  String get storeAudioDescription =>
+      'Naujausių pokalbių galite klausytis iškart telefone. Nustatymuose pasirinkite, kiek dienų saugoti (1, 3, 7, 14 arba 30; pagal numatytuosius 7), neviršijant 2 GB. Dar neįkeltas garsas niekada netrinamas.';
 
   @override
   String get cloudStorageEnabled => 'Debesų saugykla įjungta';
@@ -4660,7 +4729,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get storeAudioOnCloud => 'Saugoti garsą debesyje';
 
   @override
-  String get cloudStorageDialogMessage => 'Jūsų įrašai realiuoju laiku bus saugomi privačioje debesų saugykloje, kol kalbate.';
+  String get cloudStorageDialogMessage =>
+      'Jūsų įrašai realiuoju laiku bus saugomi privačioje debesų saugykloje, kol kalbate.';
 
   @override
   String get storeAudioCloudDescription => 'Įkelia jūsų įrašus kalbant, kad vėliau galėtumėte juos atkurti.';
@@ -4672,7 +4742,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get installingFirmware => 'Diegiama programinė įranga';
 
   @override
-  String get firmwareUpdateWarning => 'Neuždarykite programos ir neišjunkite įrenginio. Tai gali sugadinti jūsų įrenginį.';
+  String get firmwareUpdateWarning =>
+      'Neuždarykite programos ir neišjunkite įrenginio. Tai gali sugadinti jūsų įrenginį.';
 
   @override
   String get firmwareUpdated => 'Programinė įranga atnaujinta';
@@ -4716,7 +4787,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get payments => 'Mokėjimai';
 
   @override
-  String get connectPaymentMethodInfo => 'Prijunkite mokėjimo būdą žemiau, kad pradėtumėte gauti išmokas už savo programas.';
+  String get connectPaymentMethodInfo =>
+      'Prijunkite mokėjimo būdą žemiau, kad pradėtumėte gauti išmokas už savo programas.';
 
   @override
   String get selectedPaymentMethod => 'Pasirinktas mokėjimo būdas';
@@ -4743,7 +4815,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get monthlyPayouts => 'Mėnesiniai mokėjimai';
 
   @override
-  String get monthlyPayoutsDescription => 'Gaukite mėnesinius mokėjimus tiesiai į sąskaitą, kai pasiekiate 10 \$ uždarbį';
+  String get monthlyPayoutsDescription =>
+      'Gaukite mėnesinius mokėjimus tiesiai į sąskaitą, kai pasiekiate 10 \$ uždarbį';
 
   @override
   String get secureAndReliable => 'Saugus ir patikimas';
@@ -4770,7 +4843,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get connectingYourStripeAccount => 'Jūsų Stripe paskyros prijungimas';
 
   @override
-  String get stripeOnboardingInstructions => 'Prašome užbaigti Stripe registracijos procesą naršyklėje. Šis puslapis bus automatiškai atnaujintas po užbaigimo.';
+  String get stripeOnboardingInstructions =>
+      'Prašome užbaigti Stripe registracijos procesą naršyklėje. Šis puslapis bus automatiškai atnaujintas po užbaigimo.';
 
   @override
   String get failedTryAgain => 'Nepavyko? Bandykite dar kartą';
@@ -4782,7 +4856,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get successfullyConnected => 'Sėkmingai prisijungta!';
 
   @override
-  String get stripeReadyForPayments => 'Jūsų Stripe paskyra dabar paruošta gauti mokėjimus. Galite iš karto pradėti uždirbti iš programų pardavimų.';
+  String get stripeReadyForPayments =>
+      'Jūsų Stripe paskyra dabar paruošta gauti mokėjimus. Galite iš karto pradėti uždirbti iš programų pardavimų.';
 
   @override
   String get updateStripeDetails => 'Atnaujinti Stripe duomenis';
@@ -4800,7 +4875,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get updatePayPalAccountDetails => 'Atnaujinkite savo PayPal paskyros duomenis';
 
   @override
-  String get connectPayPalToReceivePayments => 'Prijunkite savo PayPal paskyrą, kad pradėtumėte gauti mokėjimus už savo programas';
+  String get connectPayPalToReceivePayments =>
+      'Prijunkite savo PayPal paskyrą, kad pradėtumėte gauti mokėjimus už savo programas';
 
   @override
   String get paypalEmail => 'PayPal el. paštas';
@@ -4809,7 +4885,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get paypalMeLink => 'PayPal.me nuoroda';
 
   @override
-  String get stripeRecommendation => 'Jei Stripe yra prieinamas jūsų šalyje, labai rekomenduojame jį naudoti greitesnėms ir lengvesnėms išmokoms.';
+  String get stripeRecommendation =>
+      'Jei Stripe yra prieinamas jūsų šalyje, labai rekomenduojame jį naudoti greitesnėms ir lengvesnėms išmokoms.';
 
   @override
   String get updatePayPalDetails => 'Atnaujinti PayPal duomenis';
@@ -4861,7 +4938,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get additionalSpeechSampleRemoved => 'Papildomas balso pavyzdys pašalintas';
 
   @override
-  String get consentDataMessage => 'Tęsdami, jūsų pokalbiai, įrašai ir asmeninė informacija bus saugiai saugomi mūsų serveriuose. Jūsų garso įrašai ir transkripcijos apdorojami trečiųjų šalių AI paslaugų (įskaitant Deepgram transkripcijai ir OpenAI analizei), kad suteiktų jums AI paremtas įžvalgas ir įgalintų visas programėlės funkcijas.';
+  String get consentDataMessage =>
+      'Tęsdami, jūsų pokalbiai, įrašai ir asmeninė informacija bus saugiai saugomi mūsų serveriuose. Jūsų garso įrašai ir transkripcijos apdorojami trečiųjų šalių AI paslaugų (įskaitant Deepgram transkripcijai ir OpenAI analizei), kad suteiktų jums AI paremtas įžvalgas ir įgalintų visas programėlės funkcijas.';
 
   @override
   String get tasksEmptyStateMessage => 'Pradėkite pokalbį, kad sukurtumėte užduotį.';
@@ -4900,13 +4978,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get installOmiOnAppleWatch => 'Įdiekite 小蜗 savo\nApple Watch';
 
   @override
-  String get installOmiOnAppleWatchDescription => 'Norėdami naudoti Apple Watch su 小蜗, pirmiausia turite įdiegti 小蜗 programą savo laikrodyje.';
+  String get installOmiOnAppleWatchDescription =>
+      'Norėdami naudoti Apple Watch su 小蜗, pirmiausia turite įdiegti 小蜗 programą savo laikrodyje.';
 
   @override
   String get openOmiOnAppleWatch => 'Atidarykite 小蜗 savo\nApple Watch';
 
   @override
-  String get openOmiOnAppleWatchDescription => '小蜗 programa įdiegta jūsų Apple Watch. Atidarykite ją ir bakstelėkite Pradėti.';
+  String get openOmiOnAppleWatchDescription =>
+      '小蜗 programa įdiegta jūsų Apple Watch. Atidarykite ją ir bakstelėkite Pradėti.';
 
   @override
   String get openWatchApp => 'Atidaryti Watch programą';
@@ -4915,13 +4995,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get iveInstalledAndOpenedTheApp => 'Įdiegiau ir atidariau programą';
 
   @override
-  String get unableToOpenWatchApp => 'Nepavyko atidaryti Apple Watch programos. Rankiniu būdu atidarykite Watch programą savo Apple Watch ir įdiekite 小蜗 iš skyriaus \"Galimos programos\".';
+  String get unableToOpenWatchApp =>
+      'Nepavyko atidaryti Apple Watch programos. Rankiniu būdu atidarykite Watch programą savo Apple Watch ir įdiekite 小蜗 iš skyriaus \"Galimos programos\".';
 
   @override
   String get appleWatchConnectedSuccessfully => 'Apple Watch sėkmingai prijungtas!';
 
   @override
-  String get appleWatchNotReachable => 'Apple Watch vis dar nepasiekiamas. Įsitikinkite, kad 小蜗 programa atidaryta jūsų laikrodyje.';
+  String get appleWatchNotReachable =>
+      'Apple Watch vis dar nepasiekiamas. Įsitikinkite, kad 小蜗 programa atidaryta jūsų laikrodyje.';
 
   @override
   String errorCheckingConnection(String error) {
@@ -5346,7 +5428,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get multipleSpeakersDetected => 'Aptikti keli kalbėtojai';
 
   @override
-  String get multipleSpeakersDescription => 'Atrodo, kad įraše yra keli kalbėtojai. Įsitikinkite, kad esate ramioje vietoje ir bandykite dar kartą.';
+  String get multipleSpeakersDescription =>
+      'Atrodo, kad įraše yra keli kalbėtojai. Įsitikinkite, kad esate ramioje vietoje ir bandykite dar kartą.';
 
   @override
   String get invalidRecordingDetected => 'Aptiktas netinkamas įrašas';
@@ -5364,7 +5447,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get howToTakeGoodSample => 'Kaip padaryti gerą pavyzdį?';
 
   @override
-  String get goodSampleInstructions => '1. Įsitikinkite, kad esate ramioje vietoje.\n2. Kalbėkite aiškiai ir natūraliai.\n3. Įsitikinkite, kad jūsų įrenginys yra natūralioje padėtyje ant kaklo.\n\nSukūrus visada galite patobulinti arba padaryti iš naujo.';
+  String get goodSampleInstructions =>
+      '1. Įsitikinkite, kad esate ramioje vietoje.\n2. Kalbėkite aiškiai ir natūraliai.\n3. Įsitikinkite, kad jūsų įrenginys yra natūralioje padėtyje ant kaklo.\n\nSukūrus visada galite patobulinti arba padaryti iš naujo.';
 
   @override
   String get noDeviceConnectedUseMic => 'Neprijungtas joks įrenginys. Bus naudojamas telefono mikrofonas.';
@@ -5427,10 +5511,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get howItWorks => 'Kaip tai veikia';
 
   @override
-  String get dailyScoreExplanation => 'Jūsų dienos balas pagrįstas užduočių atlikimu. Atlikite užduotis, kad pagerintumėte balą!';
+  String get dailyScoreExplanation =>
+      'Jūsų dienos balas pagrįstas užduočių atlikimu. Atlikite užduotis, kad pagerintumėte balą!';
 
   @override
-  String get notificationFrequencyDescription => 'Valdykite, kaip dažnai 小蜗 siunčia jums aktyvius pranešimus ir priminimus.';
+  String get notificationFrequencyDescription =>
+      'Valdykite, kaip dažnai 小蜗 siunčia jums aktyvius pranešimus ir priminimus.';
 
   @override
   String get sliderOff => 'Išjungta';
@@ -5520,7 +5606,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get selectApp => 'Pasirinkti programą';
 
   @override
-  String get noChatAppsEnabled => 'Nėra įjungtų pokalbių programų.\nBakstelėkite \"Įjungti programas\", kad pridėtumėte.';
+  String get noChatAppsEnabled =>
+      'Nėra įjungtų pokalbių programų.\nBakstelėkite \"Įjungti programas\", kad pridėtumėte.';
 
   @override
   String get disable => 'Išjungti';
@@ -5634,7 +5721,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get recordings => 'Įrašai';
 
   @override
-  String get enableRemindersAccess => 'Norėdami naudoti Apple Priminimus, įgalinkite prieigą prie Priminimų Nustatymuose';
+  String get enableRemindersAccess =>
+      'Norėdami naudoti Apple Priminimus, įgalinkite prieigą prie Priminimų Nustatymuose';
 
   @override
   String todayAtTime(String time) {
@@ -5763,13 +5851,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get cloudProvider => 'Debesies tiekėjas';
 
   @override
-  String get premiumMinutesInfo => '300 premium minučių per mėnesį. Neribotai nemokamai transkripcijai pasirinkite „Įrenginyje“.';
+  String get premiumMinutesInfo =>
+      '300 premium minučių per mėnesį. Neribotai nemokamai transkripcijai pasirinkite „Įrenginyje“.';
 
   @override
   String get viewUsage => 'Peržiūrėti naudojimą';
 
   @override
-  String get localProcessingInfo => 'Garsas apdorojamas vietoje. Veikia neprisijungus, privatiau, bet naudoja daugiau akumuliatoriaus.';
+  String get localProcessingInfo =>
+      'Garsas apdorojamas vietoje. Veikia neprisijungus, privatiau, bet naudoja daugiau akumuliatoriaus.';
 
   @override
   String get model => 'Modelis';
@@ -5778,13 +5868,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get performanceWarning => 'Veikimo įspėjimas';
 
   @override
-  String get largeModelWarning => 'Šis modelis yra didelis ir gali sukelti programos gedimą arba labai lėtą veikimą mobiliuosiuose įrenginiuose.\n\nRekomenduojama \"small\" arba \"base\".';
+  String get largeModelWarning =>
+      'Šis modelis yra didelis ir gali sukelti programos gedimą arba labai lėtą veikimą mobiliuosiuose įrenginiuose.\n\nRekomenduojama \"small\" arba \"base\".';
 
   @override
   String get usingNativeIosSpeech => 'Naudojamas vietinis iOS kalbos atpažinimas';
 
   @override
-  String get noModelDownloadRequired => 'Bus naudojamas jūsų įrenginio kalbos variklis. Modelio atsisiuntimas nereikalingas.';
+  String get noModelDownloadRequired =>
+      'Bus naudojamas jūsų įrenginio kalbos variklis. Modelio atsisiuntimas nereikalingas.';
 
   @override
   String get modelReady => 'Modelis paruoštas';
@@ -5841,10 +5933,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get batteryDrainSignificantly => 'Baterijos išsikrovimas žymiai padidės.';
 
   @override
-  String get premiumMinutesMonth => '300 premium minučių per mėnesį. Neribotai nemokamai transkripcijai pasirinkite „Įrenginyje“. ';
+  String get premiumMinutesMonth =>
+      '300 premium minučių per mėnesį. Neribotai nemokamai transkripcijai pasirinkite „Įrenginyje“. ';
 
   @override
-  String get audioProcessedLocally => 'Garsas apdorojamas vietoje. Veikia neprisijungus, privatiau, bet naudoja daugiau baterijos.';
+  String get audioProcessedLocally =>
+      'Garsas apdorojamas vietoje. Veikia neprisijungus, privatiau, bet naudoja daugiau baterijos.';
 
   @override
   String get languageLabel => 'Kalba';
@@ -5853,10 +5947,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get modelLabel => 'Modelis';
 
   @override
-  String get modelTooLargeWarning => 'Šis modelis yra didelis ir gali sukelti programos užstrigimą arba labai lėtą veikimą mobiliuosiuose įrenginiuose.\n\nRekomenduojama small arba base.';
+  String get modelTooLargeWarning =>
+      'Šis modelis yra didelis ir gali sukelti programos užstrigimą arba labai lėtą veikimą mobiliuosiuose įrenginiuose.\n\nRekomenduojama small arba base.';
 
   @override
-  String get nativeEngineNoDownload => 'Bus naudojamas jūsų įrenginio vietinis kalbos variklis. Modelio atsisiuntimas nereikalingas.';
+  String get nativeEngineNoDownload =>
+      'Bus naudojamas jūsų įrenginio vietinis kalbos variklis. Modelio atsisiuntimas nereikalingas.';
 
   @override
   String modelReadyWithName(String model) {
@@ -5892,7 +5988,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get omiTranscriptionOptimized => '小蜗 tiesioginė transkripcija sukurta realaus laiko pokalbiams ir pažymi, kas ką pasakė.';
+  String get omiTranscriptionOptimized =>
+      '小蜗 tiesioginė transkripcija sukurta realaus laiko pokalbiams ir pažymi, kas ką pasakė.';
 
   @override
   String get reset => 'Atstatyti';
@@ -6112,7 +6209,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get buildingKnowledgeGraphFromMemories => 'Kuriamas žinių grafas iš prisiminimų…';
 
   @override
-  String get knowledgeGraphWillBuildAutomatically => 'Jūsų žinių grafas bus sukurtas automatiškai, kai sukursite naujų prisiminimų.';
+  String get knowledgeGraphWillBuildAutomatically =>
+      'Jūsų žinių grafas bus sukurtas automatiškai, kai sukursite naujų prisiminimų.';
 
   @override
   String get buildGraphButton => 'Sukurti grafą';
@@ -6403,7 +6501,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get downloadingAudioFromSdCard => 'Atsisiunčiamas garsas iš jūsų įrenginio SD kortelės';
 
   @override
-  String get transferRequiredDescription => 'Šis įrašas saugomas jūsų įrenginio SD kortelėje. Perkelkite jį į telefoną, kad galėtumėte paleisti arba bendrinti.';
+  String get transferRequiredDescription =>
+      'Šis įrašas saugomas jūsų įrenginio SD kortelėje. Perkelkite jį į telefoną, kad galėtumėte paleisti arba bendrinti.';
 
   @override
   String get cancelTransfer => 'Atšaukti perkėlimą';
@@ -6480,7 +6579,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get bleSpeed => '~30 KB/s per BLE';
 
   @override
-  String get bluetoothMethodDescription => 'Naudoja standartinį Bluetooth Low Energy ryšį. Lėčiau, bet neturi įtakos WiFi ryšiui.';
+  String get bluetoothMethodDescription =>
+      'Naudoja standartinį Bluetooth Low Energy ryšį. Lėčiau, bet neturi įtakos WiFi ryšiui.';
 
   @override
   String get selected => 'Pasirinkta';
@@ -6526,10 +6626,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get appDeleteFailed => 'Nepavyko ištrinti programos. Bandykite vėliau.';
 
   @override
-  String get appVisibilityChangedSuccessfully => 'Programos matomumas sėkmingai pakeistas. Gali užtrukti kelias minutes.';
+  String get appVisibilityChangedSuccessfully =>
+      'Programos matomumas sėkmingai pakeistas. Gali užtrukti kelias minutes.';
 
   @override
-  String get errorActivatingAppIntegration => 'Klaida aktyvuojant programą. Jei tai integracijos programa, įsitikinkite, kad sąranka užbaigta.';
+  String get errorActivatingAppIntegration =>
+      'Klaida aktyvuojant programą. Jei tai integracijos programa, įsitikinkite, kad sąranka užbaigta.';
 
   @override
   String get errorUpdatingAppStatus => 'Atnaujinant programos būseną įvyko klaida.';
@@ -6597,7 +6699,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get importantConversationTitle => 'Svarbus pokalbis';
 
   @override
-  String get importantConversationBody => 'Ką tik turėjote svarbų pokalbį. Bakstelėkite, kad pasidalintumėte santrauka.';
+  String get importantConversationBody =>
+      'Ką tik turėjote svarbų pokalbį. Bakstelėkite, kad pasidalintumėte santrauka.';
 
   @override
   String get templateName => 'Šablono pavadinimas';
@@ -6609,7 +6712,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get nameMustBeAtLeast3Characters => 'Pavadinimas turi būti bent 3 simbolių';
 
   @override
-  String get conversationPromptHint => 'pvz., Ištraukite užduotis, priimtus sprendimus ir pagrindinius dalykus iš pokalbio.';
+  String get conversationPromptHint =>
+      'pvz., Ištraukite užduotis, priimtus sprendimus ir pagrindinius dalykus iš pokalbio.';
 
   @override
   String get pleaseEnterAppPrompt => 'Įveskite programėlės užuominą';
@@ -6796,16 +6900,19 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get planUpgradeScheduledMessage => 'Atnaujinimas suplanuotas\\! Jūsų mėnesinis planas tęsiasi iki atsiskaitymo laikotarpio pabaigos, tada automatiškai persijungia į metinį.';
+  String get planUpgradeScheduledMessage =>
+      'Atnaujinimas suplanuotas\\! Jūsų mėnesinis planas tęsiasi iki atsiskaitymo laikotarpio pabaigos, tada automatiškai persijungia į metinį.';
 
   @override
   String get couldNotSchedulePlanChange => 'Nepavyko suplanuoti plano pakeitimo. Bandykite dar kartą.';
 
   @override
-  String get subscriptionReactivatedDefault => 'Jūsų prenumerata buvo atnaujinta\\! Dabar mokėjimo nėra – jums bus išrašyta sąskaita jūsų dabartinio laikotarpio pabaigoje.';
+  String get subscriptionReactivatedDefault =>
+      'Jūsų prenumerata buvo atnaujinta\\! Dabar mokėjimo nėra – jums bus išrašyta sąskaita jūsų dabartinio laikotarpio pabaigoje.';
 
   @override
-  String get subscriptionSuccessfulCharged => 'Prenumerata sėkminga\\! Jums buvo nuskaičiuota už naują atsiskaitymo laikotarpį.';
+  String get subscriptionSuccessfulCharged =>
+      'Prenumerata sėkminga\\! Jums buvo nuskaičiuota už naują atsiskaitymo laikotarpį.';
 
   @override
   String get couldNotProcessSubscription => 'Nepavyko apdoroti prenumeratos. Bandykite dar kartą.';
@@ -6958,7 +7065,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get authFailedToSignInWithApple => 'Nepavyko prisijungti su Apple, bandykite dar kartą.';
 
   @override
-  String get authAppleSignInFailedUseGoogle => 'Prisijungti su Apple nepavyko. Bandykite dar kartą arba tęskite su Google.';
+  String get authAppleSignInFailedUseGoogle =>
+      'Prisijungti su Apple nepavyko. Bandykite dar kartą arba tęskite su Google.';
 
   @override
   String get authFailedToRetrieveToken => 'Nepavyko gauti Firebase žetono, bandykite dar kartą.';
@@ -6976,13 +7084,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get accountAddSignInMethod => 'Pridėti prisijungimo būdą';
 
   @override
-  String get accountAddSignInMethodDetails => 'Pridėkite prisijungimo prie šios 小蜗 paskyros būdą. Jūsų planas, įrašai ir integracijos liks šioje paskyroje.';
+  String get accountAddSignInMethodDetails =>
+      'Pridėkite prisijungimo prie šios 小蜗 paskyros būdą. Jūsų planas, įrašai ir integracijos liks šioje paskyroje.';
 
   @override
   String get accountSignInConflictTitle => 'Šis prisijungimo būdas susietas su kita paskyra';
 
   @override
-  String get accountSignInConflictDetails => 'Vis dar esate prisijungę prie šios paskyros. Kiekvienoje 小蜗 paskyroje lieka jos planas, įrašai ir integracijos.';
+  String get accountSignInConflictDetails =>
+      'Vis dar esate prisijungę prie šios paskyros. Kiekvienoje 小蜗 paskyroje lieka jos planas, įrašai ir integracijos.';
 
   @override
   String get accountSignInMethodAdded => 'Prisijungimo būdas pridėtas';
@@ -6997,7 +7107,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onboardingBluetoothRequired => 'Norint prisijungti prie įrenginio, reikalingas Bluetooth leidimas.';
 
   @override
-  String get onboardingBluetoothDeniedSystemPrefs => 'Bluetooth leidimas atmestas. Suteikite leidimą Sistemos nuostatose.';
+  String get onboardingBluetoothDeniedSystemPrefs =>
+      'Bluetooth leidimas atmestas. Suteikite leidimą Sistemos nuostatose.';
 
   @override
   String onboardingBluetoothStatusCheckPrefs(String status) {
@@ -7010,10 +7121,12 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get onboardingNotificationDeniedSystemPrefs => 'Pranešimų leidimas atmestas. Suteikite leidimą Sistemos nuostatose.';
+  String get onboardingNotificationDeniedSystemPrefs =>
+      'Pranešimų leidimas atmestas. Suteikite leidimą Sistemos nuostatose.';
 
   @override
-  String get onboardingNotificationDeniedNotifications => 'Pranešimų leidimas atmestas. Suteikite leidimą Sistemos nuostatos > Pranešimai.';
+  String get onboardingNotificationDeniedNotifications =>
+      'Pranešimų leidimas atmestas. Suteikite leidimą Sistemos nuostatos > Pranešimai.';
 
   @override
   String onboardingNotificationStatusCheckPrefs(String status) {
@@ -7026,13 +7139,15 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get onboardingLocationGrantInSettings => 'Suteikite vietos leidimą Nustatymai > Privatumas ir sauga > Vietos paslaugos';
+  String get onboardingLocationGrantInSettings =>
+      'Suteikite vietos leidimą Nustatymai > Privatumas ir sauga > Vietos paslaugos';
 
   @override
   String get onboardingMicrophoneRequired => 'Įrašymui reikalingas mikrofono leidimas.';
 
   @override
-  String get onboardingMicrophoneDenied => 'Mikrofono leidimas atmestas. Suteikite leidimą Sistemos nuostatos > Privatumas ir sauga > Mikrofonas.';
+  String get onboardingMicrophoneDenied =>
+      'Mikrofono leidimas atmestas. Suteikite leidimą Sistemos nuostatos > Privatumas ir sauga > Mikrofonas.';
 
   @override
   String onboardingMicrophoneStatusCheckPrefs(String status) {
@@ -7048,7 +7163,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onboardingScreenCaptureRequired => 'Sistemos garso įrašymui reikalingas ekrano fiksavimo leidimas.';
 
   @override
-  String get onboardingScreenCaptureDenied => 'Ekrano fiksavimo leidimas atmestas. Suteikite leidimą Sistemos nuostatos > Privatumas ir sauga > Ekrano įrašymas.';
+  String get onboardingScreenCaptureDenied =>
+      'Ekrano fiksavimo leidimas atmestas. Suteikite leidimą Sistemos nuostatos > Privatumas ir sauga > Ekrano įrašymas.';
 
   @override
   String onboardingScreenCaptureStatusCheckPrefs(String status) {
@@ -7101,7 +7217,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get msgPhotosPermissionDenied => 'Nuotraukų leidimas atmestas. Leiskite prieigą prie nuotraukų, kad galėtumėte pasirinkti paveikslėlius';
+  String get msgPhotosPermissionDenied =>
+      'Nuotraukų leidimas atmestas. Leiskite prieigą prie nuotraukų, kad galėtumėte pasirinkti paveikslėlius';
 
   @override
   String get msgSelectImagesGenericError => 'Klaida renkantis paveikslėlius. Bandykite dar kartą.';
@@ -7614,13 +7731,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingTitleOmi => 'Įjunkite 小蜗';
 
   @override
-  String get pairingDescOmi => 'Spauskite mygtuką, kol 小蜗 suvibruos. Raudona lemputė reiškia, kad įrenginys įjungtas ir paruoštas susieti.';
+  String get pairingDescOmi =>
+      'Spauskite mygtuką, kol 小蜗 suvibruos. Raudona lemputė reiškia, kad įrenginys įjungtas ir paruoštas susieti.';
 
   @override
   String get pairingTitleOmiDevkit => 'Įjunkite 小蜗 DevKit susiejimo režimą';
 
   @override
-  String get pairingDescOmiDevkit => 'Paspauskite mygtuką vieną kartą, kad įjungtumėte. LED mirksės violetine spalva susiejimo režimu.';
+  String get pairingDescOmiDevkit =>
+      'Paspauskite mygtuką vieną kartą, kad įjungtumėte. LED mirksės violetine spalva susiejimo režimu.';
 
   @override
   String get pairingTitleOmiGlass => 'Įjunkite Omi Glass';
@@ -7632,7 +7751,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingTitlePlaudNote => 'Įjunkite Plaud Note susiejimo režimą';
 
   @override
-  String get pairingDescPlaudNote => 'Paspauskite ir palaikykite šoninį mygtuką 2 sekundes. Raudonas LED mirksės, kai bus paruoštas susiejimui.';
+  String get pairingDescPlaudNote =>
+      'Paspauskite ir palaikykite šoninį mygtuką 2 sekundes. Raudonas LED mirksės, kai bus paruoštas susiejimui.';
 
   @override
   String get pairingTitleBee => 'Įjunkite Bee susiejimo režimą';
@@ -7644,13 +7764,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingTitleLimitless => 'Įjunkite Limitless susiejimo režimą';
 
   @override
-  String get pairingDescLimitless => 'Kai matoma bet kokia šviesa, paspauskite vieną kartą, tada paspauskite ir palaikykite, kol įrenginys parodys rožinę šviesą, tada atleiskite.';
+  String get pairingDescLimitless =>
+      'Kai matoma bet kokia šviesa, paspauskite vieną kartą, tada paspauskite ir palaikykite, kol įrenginys parodys rožinę šviesą, tada atleiskite.';
 
   @override
   String get pairingTitleFriendPendant => 'Įjunkite Friend Pendant susiejimo režimą';
 
   @override
-  String get pairingDescFriendPendant => 'Paspauskite mygtuką ant pakabuko, kad jį įjungtumėte. Jis automatiškai persijungs į susiejimo režimą.';
+  String get pairingDescFriendPendant =>
+      'Paspauskite mygtuką ant pakabuko, kad jį įjungtumėte. Jis automatiškai persijungs į susiejimo režimą.';
 
   @override
   String get pairingTitleFieldy => 'Įjunkite Fieldy susiejimo režimą';
@@ -7662,13 +7784,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingTitleAppleWatch => 'Prijunkite Apple Watch';
 
   @override
-  String get pairingDescAppleWatch => 'Įdiekite ir atidarykite 小蜗 programėlę savo Apple Watch, tada bakstelėkite Prisijungti programėlėje.';
+  String get pairingDescAppleWatch =>
+      'Įdiekite ir atidarykite 小蜗 programėlę savo Apple Watch, tada bakstelėkite Prisijungti programėlėje.';
 
   @override
   String get pairingTitleNeoOne => 'Įjunkite Neo One susiejimo režimą';
 
   @override
-  String get pairingDescNeoOne => 'Paspauskite ir palaikykite maitinimo mygtuką, kol LED pradės mirksėti. Įrenginys bus aptinkamas.';
+  String get pairingDescNeoOne =>
+      'Paspauskite ir palaikykite maitinimo mygtuką, kol LED pradės mirksėti. Įrenginys bus aptinkamas.';
 
   @override
   String get downloadingFromDevice => 'Atsisiunčiama iš įrenginio';
@@ -7738,7 +7862,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get wifiConfiguration => 'WiFi konfigūracija';
 
   @override
-  String get wifiConfigurationSubtitle => 'Įveskite WiFi prisijungimo duomenis, kad įrenginys galėtų atsisiųsti programinę įrangą.';
+  String get wifiConfigurationSubtitle =>
+      'Įveskite WiFi prisijungimo duomenis, kad įrenginys galėtų atsisiųsti programinę įrangą.';
 
   @override
   String get networkNameSsid => 'Tinklo pavadinimas (SSID)';
@@ -7782,10 +7907,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get switchAndRestart => 'Perjungti';
 
   @override
-  String get stagingDisclaimer => 'Testavimo aplinka gali būti nestabili, turėti nenuoseklų veikimą ir duomenys gali būti prarasti. Tik testavimui.';
+  String get stagingDisclaimer =>
+      'Testavimo aplinka gali būti nestabili, turėti nenuoseklų veikimą ir duomenys gali būti prarasti. Tik testavimui.';
 
   @override
-  String get apiEnvSavedRestartRequired => 'Išsaugota. Uždarykite ir vėl atidarykite programėlę, kad pritaikytumėte pakeitimus.';
+  String get apiEnvSavedRestartRequired =>
+      'Išsaugota. Uždarykite ir vėl atidarykite programėlę, kad pritaikytumėte pakeitimus.';
 
   @override
   String get shared => 'Bendrinamas';
@@ -8011,7 +8138,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get phoneCallsUnlimitedOnly => 'Telefono skambučiai per 小蜗';
 
   @override
-  String get phoneCallsUpsellSubtitle => 'Skambinkite per 小蜗 ir gaukite transkripcijas realiu laiku, automatinius santraukas ir daugiau.';
+  String get phoneCallsUpsellSubtitle =>
+      'Skambinkite per 小蜗 ir gaukite transkripcijas realiu laiku, automatinius santraukas ir daugiau.';
 
   @override
   String get phoneCallsUpsellFeature1 => 'Kiekvieno skambučio transkripcija realiu laiku';
@@ -8088,7 +8216,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get fairUseAboutTitle => 'Apie sąžiningą naudojimą';
 
   @override
-  String get fairUseAboutBody => '小蜗 sukurtas asmeniniams pokalbiams, susitikimams ir tiesioginei sąveikai. Naudojimas matuojamas pagal laiką, praleistą kalbant, o ne prisijungus. Jei jūsų naudojimas gerokai viršija įprastą asmeninį naudojimą, pirmiausia gausite įspėjimą. Nuolatinis intensyvus naudojimas gali sulėtinti arba apriboti transkribavimą.';
+  String get fairUseAboutBody =>
+      '小蜗 sukurtas asmeniniams pokalbiams, susitikimams ir tiesioginei sąveikai. Naudojimas matuojamas pagal laiką, praleistą kalbant, o ne prisijungus. Jei jūsų naudojimas gerokai viršija įprastą asmeninį naudojimą, pirmiausia gausite įspėjimą. Nuolatinis intensyvus naudojimas gali sulėtinti arba apriboti transkribavimą.';
 
   @override
   String fairUseCaseRefCopied(String caseRef) {
@@ -8126,7 +8255,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get improveConnectionTitle => 'Pagerinti ryšį';
 
   @override
-  String get improveConnectionContent => 'Patobulinome, kaip 小蜗 lieka prisijungęs prie jūsų įrenginio. Norėdami tai aktyvuoti, eikite į įrenginio informacijos puslapį, bakstelėkite \"Atjungti įrenginį\" ir vėl susiekite savo įrenginį.';
+  String get improveConnectionContent =>
+      'Patobulinome, kaip 小蜗 lieka prisijungęs prie jūsų įrenginio. Norėdami tai aktyvuoti, eikite į įrenginio informacijos puslapį, bakstelėkite \"Atjungti įrenginį\" ir vėl susiekite savo įrenginį.';
 
   @override
   String get improveConnectionAction => 'Supratau';
@@ -8181,10 +8311,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get cancelSyncQuestion => 'Atšaukti sinchronizavimą?';
 
   @override
-  String get phoneStorageDesc => 'Kai 小蜗 vėl prisijungia, įrašai automatiškai perkeliami į jūsų telefoną prieš įkėlimą.';
+  String get phoneStorageDesc =>
+      'Kai 小蜗 vėl prisijungia, įrašai automatiškai perkeliami į jūsų telefoną prieš įkėlimą.';
 
   @override
-  String get cloudStorageDesc => 'Įkėlus, jūsų įrašai apdorojami ir transkribuojami. Pokalbiai bus prieinami per minutę.';
+  String get cloudStorageDesc =>
+      'Įkėlus, jūsų įrašai apdorojami ir transkribuojami. Pokalbiai bus prieinami per minutę.';
 
   @override
   String get tipKeepPhoneNearby => 'Laikykite telefoną šalia greitesniam sinchronizavimui';
@@ -8208,10 +8340,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get permissionEnable => 'Įjungti';
 
   @override
-  String get permissionsPageDescription => '小蜗 naudoja šiuos leidimus, kad prisijungtų prie įrenginio, įrašytų garsą, veiktų fone, siųstų priminimus ir pažymėtų, kur vyko pokalbiai.';
+  String get permissionsPageDescription =>
+      '小蜗 naudoja šiuos leidimus, kad prisijungtų prie įrenginio, įrašytų garsą, veiktų fone, siųstų priminimus ir pažymėtų, kur vyko pokalbiai.';
 
   @override
-  String get permissionsRequiredDescription => '小蜗 reikia kelių leidimų, kad tinkamai veiktų. Prašome juos suteikti, kad galėtumėte tęsti.';
+  String get permissionsRequiredDescription =>
+      '小蜗 reikia kelių leidimų, kad tinkamai veiktų. Prašome juos suteikti, kad galėtumėte tęsti.';
 
   @override
   String get permissionsSetupTitle => 'Gaukite geriausią patirtį';
@@ -8276,7 +8410,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get cancelConsequenceNoAccess => 'Transkribavimas debesyje ribojamas nemokamo plano mėnesio valandomis.';
 
   @override
-  String get cancelConsequenceBattery => 'Išnaudoję nemokamas debesies valandas, galite transkribuoti palaikomame telefone.';
+  String get cancelConsequenceBattery =>
+      'Išnaudoję nemokamas debesies valandas, galite transkribuoti palaikomame telefone.';
 
   @override
   String get cancelConsequenceSpeakers => 'Negali atpažinti kitų žmonių pagal balsą.';
@@ -8475,10 +8610,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get listeningTranscriptWillAppear => 'Klausomasi… čia atsiras transkripcija.';
 
   @override
-  String get recordingOfflineTranscriptWillCatchUp => 'Įrašoma neprisijungus — transkripcija pasivys, kai vėl prisijungsite.';
+  String get recordingOfflineTranscriptWillCatchUp =>
+      'Įrašoma neprisijungus — transkripcija pasivys, kai vėl prisijungsite.';
 
   @override
-  String get transcriptionUnavailableRecordingSaved => 'Transkripcija nepasiekiama — įrašymas tęsiamas, o jūsų garsas išsaugomas.';
+  String get transcriptionUnavailableRecordingSaved =>
+      'Transkripcija nepasiekiama — įrašymas tęsiamas, o jūsų garsas išsaugomas.';
 
   @override
   String get captureNoAudioFromPendant => 'Iš pakabuko negaunama garso';
@@ -8496,7 +8633,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get enableLocationTitle => 'Įjungti vietą';
 
   @override
-  String get enableLocationDescription => 'Vietos leidimas reikalingas norint rasti netoliese esančius Bluetooth įrenginius.';
+  String get enableLocationDescription =>
+      'Vietos leidimas reikalingas norint rasti netoliese esančius Bluetooth įrenginius.';
 
   @override
   String get voiceRecordingFound => 'Rastas įrašas';
@@ -8517,7 +8655,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get firmwareWarningTitle => 'Svarbu: Perskaitykite prieš atnaujinimą';
 
   @override
-  String get firmwareFormatWarning => 'Ši programinė įranga suformatuos SD kortelę. Prieš atnaujinimą įsitikinkite, kad visi neprisijungus esantys duomenys yra sinchronizuoti.\n\nJei po šios versijos įdiegimo matote mirksintį raudoną šviesą, nesijaudinkite. Tiesiog prijunkite įrenginį prie programėlės ir jis turėtų tapti mėlynas. Raudona šviesa reiškia, kad įrenginio laikrodis dar nebuvo sinchronizuotas.';
+  String get firmwareFormatWarning =>
+      'Ši programinė įranga suformatuos SD kortelę. Prieš atnaujinimą įsitikinkite, kad visi neprisijungus esantys duomenys yra sinchronizuoti.\n\nJei po šios versijos įdiegimo matote mirksintį raudoną šviesą, nesijaudinkite. Tiesiog prijunkite įrenginį prie programėlės ir jis turėtų tapti mėlynas. Raudona šviesa reiškia, kad įrenginio laikrodis dar nebuvo sinchronizuotas.';
 
   @override
   String get continueAnyway => 'Tęsti';
@@ -8537,7 +8676,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get tasksMarkComplete => 'Pažymėta kaip atlikta';
 
   @override
-  String get appleHealthManageNote => '小蜗 pasiekia Apple Health per Apple HealthKit sistemą. Prieigą galite bet kada atšaukti iOS nustatymuose.';
+  String get appleHealthManageNote =>
+      '小蜗 pasiekia Apple Health per Apple HealthKit sistemą. Prieigą galite bet kada atšaukti iOS nustatymuose.';
 
   @override
   String get appleHealthConnectCta => 'Prijungti Apple Health';
@@ -8570,7 +8710,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get appleHealthDeniedTitle => 'Prieiga prie Apple Health atmesta';
 
   @override
-  String get appleHealthDeniedBody => '小蜗 neturi leidimo skaityti jūsų Apple Health duomenis. Įjunkite: iOS Nustatymai → Privatumas ir sauga → Health → 小蜗.';
+  String get appleHealthDeniedBody =>
+      '小蜗 neturi leidimo skaityti jūsų Apple Health duomenis. Įjunkite: iOS Nustatymai → Privatumas ir sauga → Health → 小蜗.';
 
   @override
   String get deleteFlowReasonTitle => 'Kodėl išeini?';
@@ -8789,7 +8930,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get chatQuotaSubtitle => 'AI chat messages used with 小蜗 this month.';
 
   @override
-  String get chatQuotaExceededReply => 'Pasiekėte savo mėnesinį limitą. Atnaujinkite, kad galėtumėte toliau bendrauti su 小蜗 be apribojimų.';
+  String get chatQuotaExceededReply =>
+      'Pasiekėte savo mėnesinį limitą. Atnaujinkite, kad galėtumėte toliau bendrauti su 小蜗 be apribojimų.';
 
   @override
   String get voiceResponseAudio => 'Skaityti 小蜗 atsakymą garsiai';
@@ -8900,7 +9042,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deleteRecapConfirmTitle => 'Ištrinti šią suvestinę?';
 
   @override
-  String get deleteRecapConfirmBody => 'Ši suvestinė bus visam laikui pašalinta. Tos dienos pradinės pokalbiai nebus paveikti.';
+  String get deleteRecapConfirmBody =>
+      'Ši suvestinė bus visam laikui pašalinta. Tos dienos pradinės pokalbiai nebus paveikti.';
 
   @override
   String get deleteRecapAction => 'Ištrinti';
@@ -8942,7 +9085,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deleteWhileProcessingTitle => 'Vis dar apdorojama';
 
   @override
-  String get deleteWhileProcessingMessage => 'Šis įrašas jau įkeltas, ir 小蜗 jį apdoroja. Ištrynus čia pašalinama telefone esanti kopija. Jei apdorojimas nepavyks, 小蜗 negalės bandyti dar kartą iš šio telefono.';
+  String get deleteWhileProcessingMessage =>
+      'Šis įrašas jau įkeltas, ir 小蜗 jį apdoroja. Ištrynus čia pašalinama telefone esanti kopija. Jei apdorojimas nepavyks, 小蜗 negalės bandyti dar kartą iš šio telefono.';
 
   @override
   String get syncCardAllBackedUp => 'Visi įrašai sinchronizuoti';
@@ -8980,7 +9124,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get syncFlowIntro => 'Įrašai perkeliami iš jūsų įrenginio į šį telefoną ir saugomi vietoje, o paskui įkeliami į 小蜗 serverį, kur jie transkribuojami ir paverčiami pokalbiais.';
+  String get syncFlowIntro =>
+      'Įrašai perkeliami iš jūsų įrenginio į šį telefoną ir saugomi vietoje, o paskui įkeliami į 小蜗 serverį, kur jie transkribuojami ir paverčiami pokalbiais.';
 
   @override
   String get syncStepUpload => 'Sinchronizuoti';
@@ -9001,7 +9146,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get syncStepBackedUpDesc => 'Rasite skiltyje Pokalbiai';
 
   @override
-  String get syncFailureFootnote => 'Jei apdorojimas nepavyksta, įrašas automatiškai pakartojamas kitos sinchronizacijos metu.';
+  String get syncFailureFootnote =>
+      'Jei apdorojimas nepavyksta, įrašas automatiškai pakartojamas kitos sinchronizacijos metu.';
 
   @override
   String get syncStatusConversationCreated => 'Pokalbis sukurtas';
@@ -9047,7 +9193,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get syncCardBackendBusy => '小蜗 serveriai užimti — jūsų įrašai bus sinchronizuoti, kai atsilaisvins pajėgumai';
 
   @override
-  String get unableToDetermineFirmwareVersion => 'Nepavyko nustatyti dabartinės programinės aparatinės įrangos versijos';
+  String get unableToDetermineFirmwareVersion =>
+      'Nepavyko nustatyti dabartinės programinės aparatinės įrangos versijos';
 
   @override
   String get applyCodeToCurrentPlan => 'Taikyti dabartiniam planui';
@@ -9083,7 +9230,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get backgroundModeDescription => 'Palikite 小蜗 įrašinėti net kai programėlė visiškai uždaryta.';
 
   @override
-  String get backgroundModeUnavailable => 'Foninis režimas nepasiekiamas, nes neprijungtas suderinamas įrenginys. Prijunkite 小蜗, OpenGlass arba Friend Pendant įrenginį, kad galėtumėte naudoti šią funkciją.';
+  String get backgroundModeUnavailable =>
+      'Foninis režimas nepasiekiamas, nes neprijungtas suderinamas įrenginys. Prijunkite 小蜗, OpenGlass arba Friend Pendant įrenginį, kad galėtumėte naudoti šią funkciją.';
 
   @override
   String get regenerateRecap => 'Sukurti santrauką iš naujo';
@@ -9104,28 +9252,34 @@ class AppLocalizationsLt extends AppLocalizations {
   String get syncCustomSttWarningTitle => 'Sinchronizavimas naudoja 小蜗 transkripciją';
 
   @override
-  String get syncCustomSttWarningMessage => 'Naudojate savo transkripcijos paslaugą. Sinchronizuojant šiuos įrašus jie transkribuojami 小蜗 serveriuose ir įskaičiuojami į jūsų plano transkripcijos limitą.';
+  String get syncCustomSttWarningMessage =>
+      'Naudojate savo transkripcijos paslaugą. Sinchronizuojant šiuos įrašus jie transkribuojami 小蜗 serveriuose ir įskaičiuojami į jūsų plano transkripcijos limitą.';
 
   @override
   String get chestCameraTitle => 'Krūtinės kamera';
 
   @override
-  String get chestCameraDescription => 'Įrašinėjant kas 30 sekundžių tyliai padaro vieną nuotrauką galine kamera AI scenos aprašymams';
+  String get chestCameraDescription =>
+      'Įrašinėjant kas 30 sekundžių tyliai padaro vieną nuotrauką galine kamera AI scenos aprašymams';
 
   @override
-  String get chestCameraVideoDescription => 'Vietoj statinių vaizdų įrašo 30 sekundžių vaizdo įrašo klipą kiekvieną kartą; pirmas kadras siunčiamas kaip raktinis kadras su tikslia laiko žyme sakinio lygiavimui';
+  String get chestCameraVideoDescription =>
+      'Vietoj statinių vaizdų įrašo 30 sekundžių vaizdo įrašo klipą kiekvieną kartą; pirmas kadras siunčiamas kaip raktinis kadras su tikslia laiko žyme sakinio lygiavimui';
 
   @override
   String get transcribeLaterTitle => 'Transkribuoti vėliau';
 
   @override
-  String get transcribeLaterDescription => 'Įrašykite dabar, transkribuokite, kai norėsite. Iki tol garsas lieka jūsų telefone.';
+  String get transcribeLaterDescription =>
+      'Įrašykite dabar, transkribuokite, kai norėsite. Iki tol garsas lieka jūsų telefone.';
 
   @override
-  String get transcribeLaterNote => 'Veikia su telefono mikrofonu bei 小蜗 ir Limitless įrenginiais. Garsas lieka jūsų telefone, kol nuspręsite jį įkelti.';
+  String get transcribeLaterNote =>
+      'Veikia su telefono mikrofonu bei 小蜗 ir Limitless įrenginiais. Garsas lieka jūsų telefone, kol nuspręsite jį įkelti.';
 
   @override
-  String get transcribeLaterStorageFull => 'Telefone trūksta vietos, todėl įrašymas pristabdytas. Atlaisvinkite vietos arba įkelkite įrašus ir įrašymas bus automatiškai atnaujintas.';
+  String get transcribeLaterStorageFull =>
+      'Telefone trūksta vietos, todėl įrašymas pristabdytas. Atlaisvinkite vietos arba įkelkite įrašus ir įrašymas bus automatiškai atnaujintas.';
 
   @override
   String get recordingMode => 'Įrašymo režimas';
@@ -9173,7 +9327,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deviceOnboardingAskQuestionTitle => 'Užduokite 小蜗 klausimą';
 
   @override
-  String get deviceOnboardingAskQuestionSubtitle => 'Vieną kartą paspauskite mygtuką, užduokite klausimą ir baigę paspauskite dar kartą';
+  String get deviceOnboardingAskQuestionSubtitle =>
+      'Vieną kartą paspauskite mygtuką, užduokite klausimą ir baigę paspauskite dar kartą';
 
   @override
   String get deviceOnboardingProcessingQuestion => 'Apdorojamas jūsų klausimas…';
@@ -9230,7 +9385,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deviceOnboardingStarConversationDesc => 'Pažymėti pokalbį kaip svarbų';
 
   @override
-  String get deviceOnboardingSingleTapHint => 'Tai buvo vienas bakstelėjimas — pabandykite greitai bakstelėti du kartus!';
+  String get deviceOnboardingSingleTapHint =>
+      'Tai buvo vienas bakstelėjimas — pabandykite greitai bakstelėti du kartus!';
 
   @override
   String get deviceOnboardingTryDoubleTap => 'Išbandykite dabar! Dukart bakstelėkite 小蜗';
@@ -9271,7 +9427,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pendantRecordingTitle => 'Įrašoma pakabuke';
 
   @override
-  String get pendantRecordingNote => 'Jūsų pakabukas įrašinėja savarankiškai. Įrašai sinchronizuojami su telefonu, kol programa atidaryta.';
+  String get pendantRecordingNote =>
+      'Jūsų pakabukas įrašinėja savarankiškai. Įrašai sinchronizuojami su telefonu, kol programa atidaryta.';
 
   @override
   String get pendantSyncingRecordings => 'Sinchronizuojami įrašai iš jūsų pakabuko…';
@@ -9282,13 +9439,15 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get pendantStorageAlmostFull => 'Pakabuko atmintis beveik pilna — laikykite programą atidarytą, kad vyktų sinchronizavimas.';
+  String get pendantStorageAlmostFull =>
+      'Pakabuko atmintis beveik pilna — laikykite programą atidarytą, kad vyktų sinchronizavimas.';
 
   @override
   String get connectRayBanMeta => 'Prijungti Ray-Ban Meta';
 
   @override
-  String get raybanMetaSetupDescription => 'Naudokite savo Ray-Ban Meta akinius kaip 小蜗 įrašymo įrenginį pokalbiams ir vaizdiniam kontekstui. 小蜗 atidarys Meta AI programėlę, kad susietų jūsų akinius.';
+  String get raybanMetaSetupDescription =>
+      'Naudokite savo Ray-Ban Meta akinius kaip 小蜗 įrašymo įrenginį pokalbiams ir vaizdiniam kontekstui. 小蜗 atidarys Meta AI programėlę, kad susietų jūsų akinius.';
 
   @override
   String get raybanMetaOpenMetaAI => 'Prisijungti per Meta AI';
@@ -9303,7 +9462,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get raybanMetaAllowCamera => 'Leisti naudoti akinių kamerą';
 
   @override
-  String get raybanMetaCameraExplanation => '小蜗 naudoja jūsų akinių kamerą, kad pridėtų nuotraukas prie jūsų pokalbių. Galite tai praleisti ir naudoti tik garsą.';
+  String get raybanMetaCameraExplanation =>
+      '小蜗 naudoja jūsų akinių kamerą, kad pridėtų nuotraukas prie jūsų pokalbių. Galite tai praleisti ir naudoti tik garsą.';
 
   @override
   String get raybanMetaSkipForNow => 'Praleisti kol kas';
@@ -9312,7 +9472,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get raybanMetaAudioOnlyTitle => 'Ray-Ban Meta tik garso režimas';
 
   @override
-  String get raybanMetaAudioOnlyExplanation => 'Ši 小蜗 versija gali naudoti jūsų akinių mikrofoną per Bluetooth. Nuotraukoms fiksuoti reikia Meta kūrėjų 小蜗 versijos.';
+  String get raybanMetaAudioOnlyExplanation =>
+      'Ši 小蜗 versija gali naudoti jūsų akinių mikrofoną per Bluetooth. Nuotraukoms fiksuoti reikia Meta kūrėjų 小蜗 versijos.';
 
   @override
   String get raybanMetaMusicPauseNote => 'Muzika jūsų telefone pristabdoma, kol naudojamas akinių mikrofonas.';
@@ -9365,10 +9526,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deviceStorageNearlyFull => 'Įrenginys beveik pilnas — sinchronizuokite, kad atlaisvintumėte vietos.';
 
   @override
-  String get phoneMicOfflineFallbackMessage => 'Nėra ryšio – įrašoma vietoje. Bus transkribuota, kai vėl būsite prisijungę.';
+  String get phoneMicOfflineFallbackMessage =>
+      'Nėra ryšio – įrašoma vietoje. Bus transkribuota, kai vėl būsite prisijungę.';
 
   @override
-  String get dataEncryptedBanner => 'Jūsų duomenys pagal numatytuosius nustatymus apsaugoti stipriu šifravimu, o jūs valdote, kaip jie saugomi ir naudojami.';
+  String get dataEncryptedBanner =>
+      'Jūsų duomenys pagal numatytuosius nustatymus apsaugoti stipriu šifravimu, o jūs valdote, kaip jie saugomi ir naudojami.';
 
   @override
   String get sttModelAccuracy => 'Tikslumas';
@@ -9497,7 +9660,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get googleCalendarNotConnected => 'Google kalendorius neprijungtas';
 
   @override
-  String get googleCalendarConnectPrompt => 'Prijunkite Google kalendorių, kad galėtumėte susieti pokalbius su kalendoriaus įvykiais.';
+  String get googleCalendarConnectPrompt =>
+      'Prijunkite Google kalendorių, kad galėtumėte susieti pokalbius su kalendoriaus įvykiais.';
 
   @override
   String linkedToEvent(String title) {
@@ -9523,16 +9687,20 @@ class AppLocalizationsLt extends AppLocalizations {
   String get rayBanMetaMicPickerTitle => 'Pasirinkite „Ray-Ban Meta“ mikrofoną';
 
   @override
-  String get rayBanMetaMicPickerDescription => 'Pasirinkite akinių Bluetooth mikrofoną. Kol „小蜗“ jį naudoja, muzika pristabdoma.';
+  String get rayBanMetaMicPickerDescription =>
+      'Pasirinkite akinių Bluetooth mikrofoną. Kol „小蜗“ jį naudoja, muzika pristabdoma.';
 
   @override
-  String get rayBanMetaMicPickerEmpty => 'Bluetooth mikrofonų nerasta. Prijunkite akinius iPhone nustatymuose ir bandykite dar kartą.';
+  String get rayBanMetaMicPickerEmpty =>
+      'Bluetooth mikrofonų nerasta. Prijunkite akinius iPhone nustatymuose ir bandykite dar kartą.';
 
   @override
-  String get rayBanMetaMicPickerLoadError => 'Nepavyko įkelti Bluetooth mikrofonų. Patikrinkite, ar Bluetooth įjungtas, ir bandykite dar kartą.';
+  String get rayBanMetaMicPickerLoadError =>
+      'Nepavyko įkelti Bluetooth mikrofonų. Patikrinkite, ar Bluetooth įjungtas, ir bandykite dar kartą.';
 
   @override
-  String get rayBanMetaMicPickerConnectError => 'Nepavyko prisijungti prie šio mikrofono. Įsitikinkite, kad jis prijungtas iPhone nustatymuose.';
+  String get rayBanMetaMicPickerConnectError =>
+      'Nepavyko prisijungti prie šio mikrofono. Įsitikinkite, kad jis prijungtas iPhone nustatymuose.';
 
   @override
   String get syncStatusTooOld => 'Per senas sinchronizuoti — „小蜗“ negali jo priimti';
@@ -9571,7 +9739,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get freemiumLimitsIntro => '小蜗 yra nemokamas, tačiau nemokama versija turi apribojimų, kurie veikia jūsų patirtį:';
+  String get freemiumLimitsIntro =>
+      '小蜗 yra nemokamas, tačiau nemokama versija turi apribojimų, kurie veikia jūsų patirtį:';
 
   @override
   String get downgradeLimitDelayNotRealTime => '5–7 sekundžių delsa (ne realiuoju laiku)';
@@ -9592,16 +9761,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get accountCutoverUpdateRequiredTitle => 'Wymagana aktualizacja';
 
   @override
-  String get accountCutoverUpdateRequiredMessage => 'Zainstaluj najnowszą aplikację 小蜗, aby kontynuować po migracji konta.';
+  String get accountCutoverUpdateRequiredMessage =>
+      'Zainstaluj najnowszą aplikację 小蜗, aby kontynuować po migracji konta.';
 
   @override
   String get accountCutoverMigrationInProgressTitle => 'Trwa migracja';
 
   @override
-  String get accountCutoverMigrationInProgressMessage => 'Twoje konto jest migrowane. Funkcje produktu są wstrzymane do końca migracji.';
+  String get accountCutoverMigrationInProgressMessage =>
+      'Twoje konto jest migrowane. Funkcje produktu są wstrzymane do końca migracji.';
 
   @override
-  String get accountCutoverMigrationRollbackMessage => 'Twoje konto jest w trybie konserwacji po cofnięciu migracji. Nowsze dane mogą zostać odizolowane.';
+  String get accountCutoverMigrationRollbackMessage =>
+      'Twoje konto jest w trybie konserwacji po cofnięciu migracji. Nowsze dane mogą zostać odizolowane.';
 
   @override
   String get accountCutoverOpenStore => 'Otwórz sklep';
@@ -9618,7 +9790,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get sendRawAudioToOmi => 'Siųsti neapdorotą garsą į 小蜗';
 
   @override
-  String get sendRawAudioToOmiDescription => 'Išjunkite, kad neapdorotas garsas nebūtų siunčiamas į 小蜗. Transkripcijos ir debesies funkcijoms reikalingi duomenys vis tiek gali būti siunčiami į 小蜗.';
+  String get sendRawAudioToOmiDescription =>
+      'Išjunkite, kad neapdorotas garsas nebūtų siunčiamas į 小蜗. Transkripcijos ir debesies funkcijoms reikalingi duomenys vis tiek gali būti siunčiami į 小蜗.';
 
   @override
   String get findDevice => 'Rasti';
@@ -9630,13 +9803,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get appDisabledTitle => 'Ši programėlė išjungta ir jos įdiegti negalima.';
 
   @override
-  String get appDisabledWebhookFailures => 'Jos galinis taškas nepavyko 72 valandas iš eilės, todėl pristatymai buvo sustabdyti.';
+  String get appDisabledWebhookFailures =>
+      'Jos galinis taškas nepavyko 72 valandas iš eilės, todėl pristatymai buvo sustabdyti.';
 
   @override
   String get appDisabledGeneric => 'Ją išjungė „小蜗“.';
 
   @override
-  String get appDisabledOwnerHint => 'Pirmiausia pataisykite galinį tašką — įjungiant iš naujo kiekvienas sukonfigūruotas URL tikrinamas dar kartą.';
+  String get appDisabledOwnerHint =>
+      'Pirmiausia pataisykite galinį tašką — įjungiant iš naujo kiekvienas sukonfigūruotas URL tikrinamas dar kartą.';
 
   @override
   String get appReEnable => 'Įjungti iš naujo';
@@ -9661,10 +9836,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get prerecordedTranscript => 'Išankstinis įrašas';
 
   @override
-  String get pendantRecordingSyncBlocked => 'Pendant vis dar įrašinėja, todėl išsaugoto garso perkelti negalima. Paspauskite Pendant mygtuką, kad sustabdytumėte įrašymą, tada sinchronizuokite dar kartą.';
+  String get pendantRecordingSyncBlocked =>
+      'Pendant vis dar įrašinėja, todėl išsaugoto garso perkelti negalima. Paspauskite Pendant mygtuką, kad sustabdytumėte įrašymą, tada sinchronizuokite dar kartą.';
 
   @override
-  String get pendantFullSyncBlocked => 'Pendant atmintis pilna ir jis vis dar įrašymo režime, todėl išsaugoto garso perkelti negalima. Paspauskite Pendant mygtuką, kad sustabdytumėte įrašymą, tada sinchronizuokite iš naujo.';
+  String get pendantFullSyncBlocked =>
+      'Pendant atmintis pilna ir jis vis dar įrašymo režime, todėl išsaugoto garso perkelti negalima. Paspauskite Pendant mygtuką, kad sustabdytumėte įrašymą, tada sinchronizuokite iš naujo.';
 
   @override
   String speechProfileOwnerTitle(String name) {
@@ -9741,10 +9918,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get couldNotLoadKnowledgeGraph => 'Nepavyko įkelti žinių grafo';
 
   @override
-  String get speechToTextUnavailableDesc => 'Kalbos vertimas tekstu šiuo metu nepasiekiamas. Patikrinkite interneto ryšį ir įrenginio kalbos atpažinimo nustatymus, tada bandykite dar kartą.';
+  String get speechToTextUnavailableDesc =>
+      'Kalbos vertimas tekstu šiuo metu nepasiekiamas. Patikrinkite interneto ryšį ir įrenginio kalbos atpažinimo nustatymus, tada bandykite dar kartą.';
 
   @override
-  String get speechProfileEnrollmentPrompt => 'Kad 小蜗 žinotų, kuris balsas yra jūsų — kalbėkite apie bet ką maždaug 5 sekundes.';
+  String get speechProfileEnrollmentPrompt =>
+      'Kad 小蜗 žinotų, kuris balsas yra jūsų — kalbėkite apie bet ką maždaug 5 sekundes.';
 
   @override
   String get home => 'Pradžia';
@@ -9874,7 +10053,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get noConversationsHeroMessage => 'Čia rodomi įrašyti pokalbiai. Pirmam įrašyti pradžios ekrane bakstelėkite įrašymo mygtuką.';
+  String get noConversationsHeroMessage =>
+      'Čia rodomi įrašyti pokalbiai. Pirmam įrašyti pradžios ekrane bakstelėkite įrašymo mygtuką.';
 
   @override
   String get conversationMap => 'Pokalbių žemėlapis';
@@ -10265,7 +10445,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get selectFirmwareZip => 'Pasirinkite programinės aparatinės įrangos ZIP failą';
 
   @override
-  String get customFirmwareWarning => 'Pasirinktinė programinė aparatinė įranga gali sugadinti įrenginį. Įsitikinkite, kad tai tinkamas 小蜗 leidimas, ir neatjunkite įrenginio atnaujinimo metu.';
+  String get customFirmwareWarning =>
+      'Pasirinktinė programinė aparatinė įranga gali sugadinti įrenginį. Įsitikinkite, kad tai tinkamas 小蜗 leidimas, ir neatjunkite įrenginio atnaujinimo metu.';
 
   @override
   String get firmwareFlashed => 'Programinė aparatinė įranga įdiegta';
@@ -10316,10 +10497,12 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get onboardingCompleteMessage => 'Leiskite 小蜗 veikti kelias dienas. Jūsų pokalbiai, prisiminimai ir darbai pradės kauptis.';
+  String get onboardingCompleteMessage =>
+      'Leiskite 小蜗 veikti kelias dienas. Jūsų pokalbiai, prisiminimai ir darbai pradės kauptis.';
 
   @override
-  String get cantFindDeviceHint => 'Nerandate įrenginio? Įsitikinkite, kad jis įjungtas ir netoli telefono, tada ieškokite dar kartą.';
+  String get cantFindDeviceHint =>
+      'Nerandate įrenginio? Įsitikinkite, kad jis įjungtas ir netoli telefono, tada ieškokite dar kartą.';
 
   @override
   String get scanAgain => 'Ieškoti dar kartą';
@@ -10353,13 +10536,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get firmwareUpdateFailedTitle => 'Atnaujinti nepavyko';
 
   @override
-  String get firmwareUpdateFailedMessage => 'Atnaujinimas nebaigtas. Įrenginyje vis dar yra dabartinė programinė aparatinė įranga, jį saugu naudoti. Įkraukite jį, laikykite prie telefono ir bandykite dar kartą.';
+  String get firmwareUpdateFailedMessage =>
+      'Atnaujinimas nebaigtas. Įrenginyje vis dar yra dabartinė programinė aparatinė įranga, jį saugu naudoti. Įkraukite jį, laikykite prie telefono ir bandykite dar kartą.';
 
   @override
-  String get firmwareDownloadFailedMessage => 'Atnaujinimo atsisiųsti nepavyko, įrenginys nepakeistas. Patikrinkite interneto ryšį ir bandykite dar kartą.';
+  String get firmwareDownloadFailedMessage =>
+      'Atnaujinimo atsisiųsti nepavyko, įrenginys nepakeistas. Patikrinkite interneto ryšį ir bandykite dar kartą.';
 
   @override
-  String get firmwareBatteryUnavailable => 'Akumuliatoriaus įkrovos lygis dar nepasiekiamas. Šiek tiek palaukite ir prisijunkite iš naujo, jei niekas nepasikeis.';
+  String get firmwareBatteryUnavailable =>
+      'Akumuliatoriaus įkrovos lygis dar nepasiekiamas. Šiek tiek palaukite ir prisijunkite iš naujo, jei niekas nepasikeis.';
 
   @override
   String firmwareBatteryTooLow(int level) {
@@ -10384,7 +10570,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get otaStarting => 'Pradedamas atnaujinimas…';
 
   @override
-  String get otaStartFailed => 'Nepavyko pradėti atnaujinimo. Patikrinkite „Wi-Fi“ pavadinimą ir slaptažodį ir bandykite dar kartą.';
+  String get otaStartFailed =>
+      'Nepavyko pradėti atnaujinimo. Patikrinkite „Wi-Fi“ pavadinimą ir slaptažodį ir bandykite dar kartą.';
 
   @override
   String otaRebooting(String deviceName) {
@@ -10410,7 +10597,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get otaWifiFailed => 'Nepavyko prisijungti prie „Wi-Fi“. Patikrinkite tinklo pavadinimą ir slaptažodį.';
 
   @override
-  String get otaDownloadFailed => 'Nepavyko atsisiųsti programinės aparatinės įrangos. Patikrinkite „Wi-Fi“ ryšį ir bandykite dar kartą.';
+  String get otaDownloadFailed =>
+      'Nepavyko atsisiųsti programinės aparatinės įrangos. Patikrinkite „Wi-Fi“ ryšį ir bandykite dar kartą.';
 
   @override
   String get otaInstallFailed => 'Įdiegti nepavyko. Įrenginyje vis dar yra dabartinė programinė aparatinė įranga.';
@@ -10433,10 +10621,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get startupFailedTitle => 'Nepavyko paleisti 小蜗';
 
   @override
-  String get startupFailedMessage => 'Kažkas nutiko ne taip, kai 小蜗 buvo paleidžiama. Patikrink ryšį ir bandyk dar kartą.';
+  String get startupFailedMessage =>
+      'Kažkas nutiko ne taip, kai 小蜗 buvo paleidžiama. Patikrink ryšį ir bandyk dar kartą.';
 
   @override
-  String get startupFailedConfigMessage => 'Šioje 小蜗 versijoje yra konfigūracijos problema. Tai nėra jūsų įrenginio problema. Susisiek su pagalba ir pridėk toliau pateiktą informaciją.';
+  String get startupFailedConfigMessage =>
+      'Šioje 小蜗 versijoje yra konfigūracijos problema. Tai nėra jūsų įrenginio problema. Susisiek su pagalba ir pridėk toliau pateiktą informaciją.';
 
   @override
   String get discardRecordingTitle => 'Atmesti įrašą?';
@@ -10724,7 +10914,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get conversationDeveloperTools => 'Kūrėjo įrankiai pokalbiuose';
 
   @override
-  String get conversationDeveloperToolsDescription => 'Rodyti pokalbio meniu „Kopijuoti pokalbio ID“ ir „Išbandyti raginimą“';
+  String get conversationDeveloperToolsDescription =>
+      'Rodyti pokalbio meniu „Kopijuoti pokalbio ID“ ir „Išbandyti raginimą“';
 
   @override
   String participantsSummary(String name, int count) {
@@ -10784,7 +10975,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get speakerTagPromptSaveVoicesTitle => 'Įsiminti žmonių, kuriuos pavadinate, balsus';
 
   @override
-  String get speakerTagPromptSaveVoicesBody => '小蜗 išsaugo trumpą balso pavyzdį, kad kitą kartą juos atpažintų. Tai galite bet kada pakeisti nustatymuose.';
+  String get speakerTagPromptSaveVoicesBody =>
+      '小蜗 išsaugo trumpą balso pavyzdį, kad kitą kartą juos atpažintų. Tai galite bet kada pakeisti nustatymuose.';
 
   @override
   String get speakerTagPromptThanks => 'Ačiū! 小蜗 geriau atpažins balsus.';
@@ -10805,13 +10997,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get voiceSettingsAskToTagSubtitle => 'Kartais 小蜗 paklaus, kas kalbėjo jūsų naujausiuose pokalbiuose';
 
   @override
-  String get voiceSettingsSaveOthersSubtitle => 'Kai ką nors pavadinate, 小蜗 išsaugo trumpą balso pavyzdį, kad kitą kartą jį atpažintų';
+  String get voiceSettingsSaveOthersSubtitle =>
+      'Kai ką nors pavadinate, 小蜗 išsaugo trumpą balso pavyzdį, kad kitą kartą jį atpažintų';
 
   @override
   String get leaveBlank => 'Palikite tuščią';
 
   @override
-  String get mcpOAuthSetup => 'claude.ai svetainėje pridėkite pasirinktinę jungtį ir įklijuokite serverio URL. Jei Claude paprašys išplėstinio OAuth Client ID, naudokite toliau pateiktą reikšmę ir palikite slaptažodį tuščią — niekada nenaudokite savo MCP API rakto kaip OAuth paslapties.';
+  String get mcpOAuthSetup =>
+      'claude.ai svetainėje pridėkite pasirinktinę jungtį ir įklijuokite serverio URL. Jei Claude paprašys išplėstinio OAuth Client ID, naudokite toliau pateiktą reikšmę ir palikite slaptažodį tuščią — niekada nenaudokite savo MCP API rakto kaip OAuth paslapties.';
 
   @override
   String get claudeCode => 'Claude Code';
@@ -10820,10 +11014,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get addToClaudeCodeConfig => 'Pridėti prie ~/.claude.json';
 
   @override
-  String get claudeDesktopConnectorSetup => 'Claude Desktop → Settings → Connectors svetainėje pridėkite pasirinktinę jungtį ir įklijuokite serverio URL. Jei Claude paprašys išplėstinio OAuth Client ID, naudokite toliau pateiktą reikšmę ir palikite slaptažodį tuščią — niekada nenaudokite savo MCP API rakto kaip OAuth paslapties.';
+  String get claudeDesktopConnectorSetup =>
+      'Claude Desktop → Settings → Connectors svetainėje pridėkite pasirinktinę jungtį ir įklijuokite serverio URL. Jei Claude paprašys išplėstinio OAuth Client ID, naudokite toliau pateiktą reikšmę ir palikite slaptažodį tuščią — niekada nenaudokite savo MCP API rakto kaip OAuth paslapties.';
 
   @override
-  String get transcriptionUnavailableRecordingContinues => 'Transkripcijos neprieinamos, įrašymas tęsiamas įrenginyje ir bus apdorotas vėliau';
+  String get transcriptionUnavailableRecordingContinues =>
+      'Transkripcijos neprieinamos, įrašymas tęsiamas įrenginyje ir bus apdorotas vėliau';
 
   @override
   String transcriptionsPendingFraction(int pending, int total) {
@@ -10881,7 +11077,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get captureRecoveryBannerTitle => '小蜗 nesiunčia garso';
 
   @override
-  String get phoneRecordingBlockedByPendantBatch => 'Prieš įrašinėdami telefonu, sustabdykite „Transcribe Later“ pakabuke.';
+  String get phoneRecordingBlockedByPendantBatch =>
+      'Prieš įrašinėdami telefonu, sustabdykite „Transcribe Later“ pakabuke.';
 
   @override
   String get captureNotTranscribing => 'Neperrašoma';
@@ -10896,7 +11093,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get captureBannerRetrySync => 'Pakartoti sinchronizavimą';
 
   @override
-  String get captureWedgeBleExplanation => 'Bluetooth ryšys su jūsų 小蜗 nutrūko, todėl garsas nepasieka programos. 小蜗 toliau įrašinėja įrenginyje ir sinchronizuos, kai ryšys atsistatys. Bandymas iš naujo vėl užmezga ryšį; jei tai ir toliau nepavyksta, patikrinkite įrenginį skiltyje Nustatymai > Įrenginys.';
+  String get captureWedgeBleExplanation =>
+      'Bluetooth ryšys su jūsų 小蜗 nutrūko, todėl garsas nepasieka programos. 小蜗 toliau įrašinėja įrenginyje ir sinchronizuos, kai ryšys atsistatys. Bandymas iš naujo vėl užmezga ryšį; jei tai ir toliau nepavyksta, patikrinkite įrenginį skiltyje Nustatymai > Įrenginys.';
 
   @override
   String get captureConnecting => 'Jungiamasi…';
@@ -10908,7 +11106,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get captureIngressNeedsReconnect => 'Garsas nepasiekia programos — iš naujo prijunkite 小蜗';
 
   @override
-  String get captureIngressNeedsReconnectExplanation => 'Programa nebegauna gauti garso iš 小蜗 įrenginio ir nepavyko automatiškai atkurti ryšio. Atjunkite ir vėl prijunkite įrenginį — įrenginio nustatymuose arba jį išjungdami ir vėl įjungdami. Įrenginyje išsaugotas garsas bus sinchronizuotas vėliau.';
+  String get captureIngressNeedsReconnectExplanation =>
+      'Programa nebegauna gauti garso iš 小蜗 įrenginio ir nepavyko automatiškai atkurti ryšio. Atjunkite ir vėl prijunkite įrenginį — įrenginio nustatymuose arba jį išjungdami ir vėl įjungdami. Įrenginyje išsaugotas garsas bus sinchronizuotas vėliau.';
 
   @override
   String get captureStillRecording => 'Įrašymas tęsiamas';
@@ -10917,10 +11116,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get captureMicInUseElsewhere => 'Mikrofoną naudoja kita programa';
 
   @override
-  String get captureMicInterruptedDetail => 'Skambutis ar kita programa užėmė mikrofoną, todėl 小蜗 dabar negirdi. 小蜗 tęs pats, kai mikrofonas atsilaisvins. Viskas, kas įrašyta iki šiol, išsaugota.';
+  String get captureMicInterruptedDetail =>
+      'Skambutis ar kita programa užėmė mikrofoną, todėl 小蜗 dabar negirdi. 小蜗 tęs pats, kai mikrofonas atsilaisvins. Viskas, kas įrašyta iki šiol, išsaugota.';
 
   @override
-  String get captureCustomSttUnreachableDetail => 'Jūsų pasirinkta kalbos atpažinimo paslauga nepasiekiama. 小蜗 laiko garsą šiame telefone ir išsiųs jį, kai paslauga vėl veiks. Niekas neprarandama.';
+  String get captureCustomSttUnreachableDetail =>
+      'Jūsų pasirinkta kalbos atpažinimo paslauga nepasiekiama. 小蜗 laiko garsą šiame telefone ir išsiųs jį, kai paslauga vėl veiks. Niekas neprarandama.';
 
   @override
   String get captureStarting => 'Paleidžiama…';
@@ -10978,7 +11179,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deviceOnboardingVoiceReplyOffDescription => 'Atsakymai lieka ekrane. Nieko nekalbama.';
 
   @override
-  String get deviceOnboardingVoiceReplyHeadphonesDescription => 'Privatus. Kalba tik per AirPods, Bluetooth arba laidines ausines.';
+  String get deviceOnboardingVoiceReplyHeadphonesDescription =>
+      'Privatus. Kalba tik per AirPods, Bluetooth arba laidines ausines.';
 
   @override
   String get deviceOnboardingVoiceReplyAlwaysDescription => 'Naudoja telefono garsiakalbį, kai neprijungtos ausinės.';
@@ -10992,7 +11194,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected => 'Neprijungtos ausinės. 小蜗 tyli, kol kai kuriuos prijungiate.';
+  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected =>
+      'Neprijungtos ausinės. 小蜗 tyli, kol kai kuriuos prijungiate.';
 
   @override
   String deviceOnboardingVoiceReplyStatusAlwaysHeadphones(String device) {
@@ -11082,13 +11285,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
-  String get siriIndexSettingDescription => 'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+  String get siriIndexSettingDescription =>
+      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
 
   @override
   String get sendToSupport => 'Send to support';
 
   @override
-  String get deviceDiagnosticsUploadDescription => 'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
+  String get deviceDiagnosticsUploadDescription =>
+      'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
 
   @override
   String get deviceDiagnosticsTicket => 'Support ticket code';
@@ -11181,7 +11386,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get peopleRecent => 'Naujausi';
 
   @override
-  String get deletePeopleMessage => 'Tai pašalins jų balso pavyzdžius ir to atšaukti negalima. Jų replikos ankstesniuose pokalbiuose taps be vardo kalbėtojais.';
+  String get deletePeopleMessage =>
+      'Tai pašalins jų balso pavyzdžius ir to atšaukti negalima. Jų replikos ankstesniuose pokalbiuose taps be vardo kalbėtojais.';
 
   @override
   String get personTalkTime => 'Kalbėjimo laikas';
@@ -11295,7 +11501,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deleteMeetingScreenshotTitle => 'Ištrinti ekrano kopiją?';
 
   @override
-  String get deleteMeetingScreenshotMessage => 'Ekrano kopija bus pašalinta iš šio susitikimo užrašo. Šio veiksmo anuliuoti negalima.';
+  String get deleteMeetingScreenshotMessage =>
+      'Ekrano kopija bus pašalinta iš šio susitikimo užrašo. Šio veiksmo anuliuoti negalima.';
 
   @override
   String get conversationSummaryFailed => 'Santrauka nepavyko';
@@ -11527,7 +11734,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get confidenceFootnote => 'Labiausiai vertinamos jūsų pažymėjimai ir patvirtinimai. Automatiniai pažymėjimai mažai ką reiškia, kol jų nepatvirtinate.';
+  String get confidenceFootnote =>
+      'Labiausiai vertinamos jūsų pažymėjimai ir patvirtinimai. Automatiniai pažymėjimai mažai ką reiškia, kol jų nepatvirtinate.';
 
   @override
   String get personWhyConfidence => 'Kodėl?';
@@ -11585,7 +11793,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get cleanUpBannerBody => 'Dažniausiai neteisingai išgirsti vardai. Peržiūrėkite ir pašalinkite tuos, kurie nėra tikri.';
+  String get cleanUpBannerBody =>
+      'Dažniausiai neteisingai išgirsti vardai. Peržiūrėkite ir pašalinkite tuos, kurie nėra tikri.';
 
   @override
   String get reviewAction => 'Peržiūrėti';
@@ -11598,7 +11807,8 @@ class AppLocalizationsLt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '小蜗 abejoja dėl šių žmonių: $count. Dauguma yra neteisingai išgirsti vardai iš transkripcijų. Nuimkite varnelę prie tų, kuriuos norite palikti.',
+      other:
+          '小蜗 abejoja dėl šių žmonių: $count. Dauguma yra neteisingai išgirsti vardai iš transkripcijų. Nuimkite varnelę prie tų, kuriuos norite palikti.',
       one: '小蜗 abejoja dėl šio asmens. Nuimkite varnelę, jei norite jį palikti.',
     );
     return '$_temp0';
@@ -11636,7 +11846,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get cleanUpNothingMessage => '小蜗 šiuo metu dėl nieko neabejoja.';
 
   @override
-  String get selectAllSkipsPinned => 'Pasirinkus viską, prisegti žmonės praleidžiami. Ištrinkite juos po vieną jų puslapyje.';
+  String get selectAllSkipsPinned =>
+      'Pasirinkus viską, prisegti žmonės praleidžiami. Ištrinkite juos po vieną jų puslapyje.';
 
   @override
   String get pinnedNotSelectable => 'Prisegtas, negalima pasirinkti';
@@ -11778,10 +11989,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get updateRequiredTitle => 'Būtina atnaujinti';
 
   @override
-  String get updateRequiredMessage => 'Ši 小蜗 versija nebepalaikoma. Atnaujinkite, kad galėtumėte toliau įrašyti ir sinchronizuoti.';
+  String get updateRequiredMessage =>
+      'Ši 小蜗 versija nebepalaikoma. Atnaujinkite, kad galėtumėte toliau įrašyti ir sinchronizuoti.';
 
   @override
-  String get exportingAllData => 'Eksportuojami jūsų duomenys… Palikite 小蜗 atvertą; didelėms paskyroms tai gali užtrukti kelias minutes.';
+  String get exportingAllData =>
+      'Eksportuojami jūsų duomenys… Palikite 小蜗 atvertą; didelėms paskyroms tai gali užtrukti kelias minutes.';
 
   @override
   String transcriptSpeakerCount(int count) {
@@ -12021,7 +12234,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get unresolvedSpeakersTitle => 'Apie kalbėtojų žymas';
 
   @override
-  String get unresolvedSpeakersMessage => '小蜗 nepavyko atskirti kitų balsų tarp įrašų. Palieskite kalbėtojo žymą, kad pavadintumėte, kas kalba.';
+  String get unresolvedSpeakersMessage =>
+      '小蜗 nepavyko atskirti kitų balsų tarp įrašų. Palieskite kalbėtojo žymą, kad pavadintumėte, kas kalba.';
 
   @override
   String get nameSpeakerTitle => 'Pavadinti kalbėtoją';
@@ -12048,7 +12262,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get showOnLockScreen => 'Rodyti užrakinimo ekrane';
 
   @override
-  String get accountDeletionInProgressSignInAgain => 'Ši paskyra šalinama. Prisijunkite kita paskyra arba palaukite kelias minutes ir bandykite dar kartą.';
+  String get accountDeletionInProgressSignInAgain =>
+      'Ši paskyra šalinama. Prisijunkite kita paskyra arba palaukite kelias minutes ir bandykite dar kartą.';
 
   @override
   String get partialRecording => 'Dalinis įrašas';
@@ -12196,7 +12411,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get reviewChangeRemoved => 'Pašalinta iš aktyvaus sąrašo';
 
   @override
-  String get reviewChangesIntro => 'Ką 小蜗 pats pakeitė per pastarąsias 30 dienų. Atšaukite viską, kas atrodo neteisinga.';
+  String get reviewChangesIntro =>
+      'Ką 小蜗 pats pakeitė per pastarąsias 30 dienų. Atšaukite viską, kas atrodo neteisinga.';
 
   @override
   String get reviewChangeUndone => 'Atšaukta. 小蜗 to pats nekartos.';
@@ -12301,7 +12517,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get dreamReportTitle => 'Dream ataskaita';
 
   @override
-  String get dreamReportLiveBanner => 'Dream šiuos pakeitimus taiko pats. Bet kurį galite atšaukti skiltyje Naujausi pakeitimai.';
+  String get dreamReportLiveBanner =>
+      'Dream šiuos pakeitimus taiko pats. Bet kurį galite atšaukti skiltyje Naujausi pakeitimai.';
 
   @override
   String get dreamReportRunNow => 'Vykdyti dabar';
@@ -12394,7 +12611,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get speakerTagPromptExcerptSaved => 'Atsakymas išsaugotas šiai ištraukai.';
 
   @override
-  String get pinPersonDescription => 'Prisegtieji žmonės lieka viršuje jūsų Žmonių sąraše ir nėra pašalinami per Sutvarkymą.';
+  String get pinPersonDescription =>
+      'Prisegtieji žmonės lieka viršuje jūsų Žmonių sąraše ir nėra pašalinami per Sutvarkymą.';
 
   @override
   String get chatAppsProblemFailed => 'Kažkas nepavyko. Bandykite dar kartą.';
@@ -12452,10 +12670,12 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get chatAppsPrivateMemoriesSubtitle => 'Sveikata, finansai ir viskas, ką pažymėjote kaip privatų, lieka už pokalbių programų ribų.';
+  String get chatAppsPrivateMemoriesSubtitle =>
+      'Sveikata, finansai ir viskas, ką pažymėjote kaip privatų, lieka už pokalbių programų ribų.';
 
   @override
-  String get chatAppsConnectIMessageMessage => 'Atsiųskite 小蜗 vieną žinutę iš numerio, kurį norite naudoti. Joje esantis kodas susieja tą numerį su jūsų paskyra.';
+  String get chatAppsConnectIMessageMessage =>
+      'Atsiųskite 小蜗 vieną žinutę iš numerio, kurį norite naudoti. Joje esantis kodas susieja tą numerį su jūsų paskyra.';
 
   @override
   String get chatAppsWhatsAppMessage => 'Dirbame, kad 小蜗 atkeliautų į WhatsApp. Kai bus paruošta, ji pasirodys čia.';
@@ -12485,7 +12705,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get chatAppsProPerkContext => '小蜗 prisimena kontekstą visose programose';
 
   @override
-  String get chatAppsWhatsAppMeantime => 'Telegram ir iMessage veikia jau dabar, su tais pačiais prisiminimais ir užduotimis.';
+  String get chatAppsWhatsAppMeantime =>
+      'Telegram ir iMessage veikia jau dabar, su tais pačiais prisiminimais ir užduotimis.';
 
   @override
   String get chatAppsComingLater => 'Netrukus';
@@ -12531,7 +12752,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get chatAppsTelegramOtherDevice => 'Telegram kitame įrenginyje?';
 
   @override
-  String get chatAppsHeroMessage => 'Klauskite apie savo dieną, išsaugokite prisiminimus ir tvarkykite užduotis iš Telegram ar iMessage. Pokalbiai lieka jūsų naudojamoje programoje, o 小蜗 prisimena, apie ką kalbėjote, visur.';
+  String get chatAppsHeroMessage =>
+      'Klauskite apie savo dieną, išsaugokite prisiminimus ir tvarkykite užduotis iš Telegram ar iMessage. Pokalbiai lieka jūsų naudojamoje programoje, o 小蜗 prisimena, apie ką kalbėjote, visur.';
 
   @override
   String get chatAppsTryRemind => 'Priminti paskambinti mamai sekmadienį';
@@ -12560,7 +12782,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get chatAppsNotConnectedTitle => 'Neprijungta';
 
   @override
-  String get chatAppsTelegramPrivacyNote => 'Jūsų pokalbius su 小蜗 taip pat saugo Telegram. 小蜗 atsako tik jums, niekada kitiems žmonėms, o atsijungti galite bet kada.';
+  String get chatAppsTelegramPrivacyNote =>
+      'Jūsų pokalbius su 小蜗 taip pat saugo Telegram. 小蜗 atsako tik jums, niekada kitiems žmonėms, o atsijungti galite bet kada.';
 
   @override
   String get chatAppsProblemOffline => 'Esate neprisijungę. Patikrinkite ryšį ir bandykite dar kartą.';
@@ -12595,7 +12818,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get chatAppsConnectIMessageTitle => 'Parašykite 小蜗, kad prijungtumėte';
 
   @override
-  String get chatAppsWaitingMessage => 'Išsiųskite žinutę programoje Žinutės. Šis ekranas atsinaujins, kai tik 小蜗 ją gaus.';
+  String get chatAppsWaitingMessage =>
+      'Išsiųskite žinutę programoje Žinutės. Šis ekranas atsinaujins, kai tik 小蜗 ją gaus.';
 
   @override
   String get chatAppsShowInApp => 'Rodyti šiuos pokalbius 小蜗 programoje';
@@ -12848,7 +13072,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get firstCaptureConnectTitle => 'Prijunkite savo 小蜗';
 
   @override
-  String get firstCaptureConnectDescription => 'Susiekite savo 小蜗 ir jis fiksuos jūsų pokalbius laisvų rankų režimu, visą dieną.';
+  String get firstCaptureConnectDescription =>
+      'Susiekite savo 小蜗 ir jis fiksuos jūsų pokalbius laisvų rankų režimu, visą dieną.';
 
   @override
   String get firstCaptureConnect => 'Prijungti mano 小蜗';
@@ -12860,7 +13085,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get firstCaptureSkip => 'Skip for Now';
 
   @override
-  String get firstCapturePrompt => 'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
+  String get firstCapturePrompt =>
+      'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
 
   @override
   String get firstCaptureKeepGoing => 'Keep going… 30 seconds is ideal.';
@@ -12908,10 +13134,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingLocationPermission => 'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
+  String get pairingLocationPermission =>
+      'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
-  String get pairingNotFoundOrDropped => 'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+  String get pairingNotFoundOrDropped =>
+      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
   String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
@@ -12920,19 +13148,24 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingHowTo => 'How to pair';
 
   @override
-  String get firstCaptureWatchInstructions => 'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
+  String get firstCaptureWatchInstructions =>
+      'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
 
   @override
-  String get firstCaptureWatchInstall => 'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
+  String get firstCaptureWatchInstall =>
+      'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
 
   @override
-  String get firstCaptureWatchPair => 'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
+  String get firstCaptureWatchPair =>
+      'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
 
   @override
-  String get firstCaptureUnavailable => 'Recording could not start. Check microphone access and your connection, then try again.';
+  String get firstCaptureUnavailable =>
+      'Recording could not start. Check microphone access and your connection, then try again.';
 
   @override
-  String get firstCaptureDelayed => 'Your recording is taking longer to process. You can check your conversations on Home or try again.';
+  String get firstCaptureDelayed =>
+      'Your recording is taking longer to process. You can check your conversations on Home or try again.';
 
   @override
   String get firstCaptureEmptyTitle => 'Let\'s try that again';
@@ -12947,7 +13180,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get firstCaptureCancelTitle => 'Leave This Recording?';
 
   @override
-  String get firstCaptureCancelWarning => 'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
+  String get firstCaptureCancelWarning =>
+      'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
@@ -12989,7 +13223,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get paywallTrialSlideSummariesTitle => 'Neribotos santraukos, saugomos amžinai';
 
   @override
-  String get paywallTrialSlideSummariesBody => 'Kiekvienas pokalbis tampa aiškia santrauka su tolesniais veiksmais, kad niekas nepasimestų.';
+  String get paywallTrialSlideSummariesBody =>
+      'Kiekvienas pokalbis tampa aiškia santrauka su tolesniais veiksmais, kad niekas nepasimestų.';
 
   @override
   String get paywallTrialSlideTranscriptionTitle => 'Geriausia transkripcija';
@@ -13178,7 +13413,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get onboardingActDemoSummary => 'Pietūs su Sem, kuri birželį persikelia į Lisaboną. Iki penktadienio norite išsiųsti komandai pristatymą ir grįžtant nupirkti pieno.';
+  String get onboardingActDemoSummary =>
+      'Pietūs su Sem, kuri birželį persikelia į Lisaboną. Iki penktadienio norite išsiųsti komandai pristatymą ir grįžtant nupirkti pieno.';
 
   @override
   String get onboardingActDemoTask1 => 'Iki penktadienio nusiųsti pristatymą komandai';
@@ -13196,7 +13432,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onboardingActDictateBodyOmi => 'Tiesiog kalbėkite. Jūsų 小蜗 klauso.';
 
   @override
-  String get onboardingActDictateExample => 'Ką tik pietavau su Sem, birželį ji kraustosi į Lisaboną! Primink man iki penktadienio nusiųsti pristatymą komandai ir grįžtant namo nupirkti pieno.';
+  String get onboardingActDictateExample =>
+      'Ką tik pietavau su Sem, birželį ji kraustosi į Lisaboną! Primink man iki penktadienio nusiųsti pristatymą komandai ir grįžtant namo nupirkti pieno.';
 
   @override
   String get onboardingActDictateHint => 'Baigę bakstelėkite varnelę';
@@ -13338,7 +13575,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get connectAgentHeadline => 'Naudokite savo 小蜗 atmintį ChatGPT ir savo DI agentuose';
 
   @override
-  String get connectAgentIntro => 'Prijunkite vieną kartą. Tada klauskite jų apie savo pokalbius, prisiminimus ir užduotis.';
+  String get connectAgentIntro =>
+      'Prijunkite vieną kartą. Tada klauskite jų apie savo pokalbius, prisiminimus ir užduotis.';
 
   @override
   String get connectAgentOneTap => 'Vienu palietimu';
@@ -13347,7 +13585,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get connectAgentComputerAgents => 'Agentai su savo kompiuteriu';
 
   @override
-  String get connectAgentComputerAgentsSubtitle => 'Nukopijuokite vieną užklausą. 小蜗 sukuria raktą tik tam agentui ir saugiai jį išsiunčia.';
+  String get connectAgentComputerAgentsSubtitle =>
+      'Nukopijuokite vieną užklausą. 小蜗 sukuria raktą tik tam agentui ir saugiai jį išsiunčia.';
 
   @override
   String get connectAgentOtherAgent => 'Kitas agentas';
@@ -13373,7 +13612,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get connectChatGptTitle => 'Prijungti ChatGPT';
 
   @override
-  String get connectChatGptSubtitle => 'Užtrunka apie 30 sekundžių. Patvirtinate tai ChatGPT, ir veikia jūsų telefone bei kompiuteryje.';
+  String get connectChatGptSubtitle =>
+      'Užtrunka apie 30 sekundžių. Patvirtinate tai ChatGPT, ir veikia jūsų telefone bei kompiuteryje.';
 
   @override
   String get connectChatGptStepOpen => 'Atidarome 小蜗 ChatGPT';
@@ -13434,7 +13674,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get connectAgentGenericPromptSubtitle => 'Įklijuokite vieną užklausą. Jūsų agentas pats nustato 小蜗 savo kompiuteryje.';
+  String get connectAgentGenericPromptSubtitle =>
+      'Įklijuokite vieną užklausą. Jūsų agentas pats nustato 小蜗 savo kompiuteryje.';
 
   @override
   String connectAgentKeyCreated(String name) {
@@ -13442,7 +13683,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get connectAgentKeyCreatedBody => 'Užklausoje yra vienkartinė nuoroda, o ne pats raktas. Ji atsidaro vieną kartą ir nustoja galioti po 1 valandos. Raktą čia galite atšaukti bet kada.';
+  String get connectAgentKeyCreatedBody =>
+      'Užklausoje yra vienkartinė nuoroda, o ne pats raktas. Ji atsidaro vieną kartą ir nustoja galioti po 1 valandos. Raktą čia galite atšaukti bet kada.';
 
   @override
   String get connectAgentPreparing => 'Kuriamas raktas ir saugi nuoroda…';
@@ -13480,7 +13722,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get askAboutConversation => 'Klausti apie šį pokalbį';
 
   @override
-  String get askAboutConversationSubtitle => 'Atidaro ChatGPT su paruoštu klausimu. Pokalbį jis suranda per 小蜗, todėl nereikia įklijuoti nuorašo.';
+  String get askAboutConversationSubtitle =>
+      'Atidaro ChatGPT su paruoštu klausimu. Pokalbį jis suranda per 小蜗, todėl nereikia įklijuoti nuorašo.';
 
   @override
   String get askYourQuestion => 'Jūsų klausimas';
@@ -13602,7 +13845,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get summaryLimitTitle => 'Pasiektas santraukų limitas';
 
   @override
-  String get summaryLimitBody => 'Per pastarąją valandą kelis kartus iš naujo sugeneravote santraukas. Bandykite vėliau.';
+  String get summaryLimitBody =>
+      'Per pastarąją valandą kelis kartus iš naujo sugeneravote santraukas. Bandykite vėliau.';
 
   @override
   String get summaryFailedTitle => 'Nepavyko apibendrinti';
@@ -13657,7 +13901,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get onDeviceSetupBody => '小蜗 vieną kartą atsisiunčia kalbos modelį. Po to įrašai čia pat virsta tekstu ir neįskaičiuojami į naudojimą.';
+  String get onDeviceSetupBody =>
+      '小蜗 vieną kartą atsisiunčia kalbos modelį. Po to įrašai čia pat virsta tekstu ir neįskaičiuojami į naudojimą.';
 
   @override
   String get onDeviceSpeechModel => 'Kalbos modelis';
@@ -13733,7 +13978,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceScheduleHours => 'Kas kelias valandas';
 
   @override
-  String get onDeviceScheduleHoursBody => 'Trumpais intervalais pasiveja naudodamas bateriją, todėl transkripcijos retai vėluoja daugiau nei kelias valandas.';
+  String get onDeviceScheduleHoursBody =>
+      'Trumpais intervalais pasiveja naudodamas bateriją, todėl transkripcijos retai vėluoja daugiau nei kelias valandas.';
 
   @override
   String onDeviceBatteryPerDay(int percent) {
@@ -13757,7 +14003,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get onDeviceQueueChargingBody => 'Jie bus paruošti, kai prijungsite telefoną prie kroviklio. Įrašymas tęsiamas kaip įprasta.';
+  String get onDeviceQueueChargingBody =>
+      'Jie bus paruošti, kai prijungsite telefoną prie kroviklio. Įrašymas tęsiamas kaip įprasta.';
 
   @override
   String get onDeviceQueueHoursBody => '小蜗 pasiveja kas kelias valandas. Įrašymas tęsiamas kaip įprasta.';
@@ -13814,10 +14061,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceWhyCloudTitle => 'Kodėl šią santrauką parašė Omi Cloud';
 
   @override
-  String get onDeviceWhyCloudIphone => 'Šis iPhone negali pats sukurti santraukos (tam reikia iPhone 15 Pro ar naujesnio). Transkripcija sukurta jūsų telefone, o santraukai sudaryti į 小蜗 išsiųstas tik jos tekstas. Tai neįskaičiuojama į naudojimą.';
+  String get onDeviceWhyCloudIphone =>
+      'Šis iPhone negali pats sukurti santraukos (tam reikia iPhone 15 Pro ar naujesnio). Transkripcija sukurta jūsų telefone, o santraukai sudaryti į 小蜗 išsiųstas tik jos tekstas. Tai neįskaičiuojama į naudojimą.';
 
   @override
-  String get onDeviceWhyCloudPhone => 'Šis telefonas negali pats sukurti santraukos. Transkripcija sukurta jūsų telefone, o santraukai sudaryti į 小蜗 išsiųstas tik jos tekstas. Tai neįskaičiuojama į naudojimą.';
+  String get onDeviceWhyCloudPhone =>
+      'Šis telefonas negali pats sukurti santraukos. Transkripcija sukurta jūsų telefone, o santraukai sudaryti į 小蜗 išsiųstas tik jos tekstas. Tai neįskaičiuojama į naudojimą.';
 
   @override
   String get onDeviceRedoWithCloud => 'Perdaryti su Omi Cloud';
@@ -13865,7 +14114,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceRemoveModelTitle => 'Pašalinti kalbos modelį?';
 
   @override
-  String get onDeviceRemoveModelMessage => 'Įrašai lauks šiame telefone, kol vėl jį atsisiųsite arba naudojimas bus atnaujintas.';
+  String get onDeviceRemoveModelMessage =>
+      'Įrašai lauks šiame telefone, kol vėl jį atsisiųsite arba naudojimas bus atnaujintas.';
 
   @override
   String get onDeviceRemove => 'Pašalinti';
@@ -13874,7 +14124,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceFinishSetupTitle => 'Užbaikite sąranką, kad matytumėte transkripcijas';
 
   @override
-  String get onDeviceFinishSetupBody => 'Pasiekėte šio mėnesio limitą. 小蜗 vis dar įrašinėja ir saugo garsą jūsų telefone. Atsisiųskite kalbos modelį ir jis pasivys.';
+  String get onDeviceFinishSetupBody =>
+      'Pasiekėte šio mėnesio limitą. 小蜗 vis dar įrašinėja ir saugo garsą jūsų telefone. Atsisiųskite kalbos modelį ir jis pasivys.';
 
   @override
   String onDeviceDownloadSize(String size) {
@@ -13882,7 +14133,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get onDeviceUnsupportedBody => 'Šis telefonas dar negali paleisti kalbos modelio. Garsas lieka išsaugotas, kol naudojimas bus atnaujintas arba atnaujinsite planą.';
+  String get onDeviceUnsupportedBody =>
+      'Šis telefonas dar negali paleisti kalbos modelio. Garsas lieka išsaugotas, kol naudojimas bus atnaujintas arba atnaujinsite planą.';
 
   @override
   String get onDeviceEntrySubtitle => 'Pasiekus limitą, transkribuokite šiame telefone';
@@ -13974,7 +14226,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get processingPaused => 'Apdorojimas pristabdytas. Pasiekėte šio mėnesio limitą.';
 
   @override
-  String get processingStored => 'Jūsų įrašai ir išklotinės išsaugoti. Laukiantys įrašai lauks, kol pasirinksite juos apdoroti.';
+  String get processingStored =>
+      'Jūsų įrašai ir išklotinės išsaugoti. Laukiantys įrašai lauks, kol pasirinksite juos apdoroti.';
 
   @override
   String processingWaiting(String duration, String percent) {
@@ -14272,7 +14525,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onTheWayUploadsByItself => 'Įkeliama automatiškai. Pokalbiai atsiras, vos įrašams pasiekus serverį.';
 
   @override
-  String get onTheWayUploadsWhenOnline => 'Įkeliama automatiškai, kai vėl būsite prisijungę. Pokalbiai atsiras, vos įrašams pasiekus serverį.';
+  String get onTheWayUploadsWhenOnline =>
+      'Įkeliama automatiškai, kai vėl būsite prisijungę. Pokalbiai atsiras, vos įrašams pasiekus serverį.';
 
   @override
   String get onTheWayDayUploading => 'Įkeliama';
@@ -14287,15 +14541,18 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onTheWayNoDate => 'Be datos';
 
   @override
-  String get onTheWayFootnote => 'Nepavykę įrašai toliau bandomi fone. Viskas, ko nepavyksta transkribuoti, mums automatiškai pranešama.';
+  String get onTheWayFootnote =>
+      'Nepavykę įrašai toliau bandomi fone. Viskas, ko nepavyksta transkribuoti, mums automatiškai pranešama.';
 
   @override
   String deleteLocalRecordingsWarning(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count įrašų dar neįkelta. Ištrynus dabar jie bus prarasti — palikite programėlę atidarytą, kol įkėlimas bus baigtas.',
-      one: '1 įrašas dar neįkeltas. Ištrynus dabar jis bus prarastas — palikite programėlę atidarytą, kol įkėlimas bus baigtas.',
+      other:
+          '$count įrašų dar neįkelta. Ištrynus dabar jie bus prarasti — palikite programėlę atidarytą, kol įkėlimas bus baigtas.',
+      one:
+          '1 įrašas dar neįkeltas. Ištrynus dabar jis bus prarastas — palikite programėlę atidarytą, kol įkėlimas bus baigtas.',
     );
     return '$_temp0';
   }
@@ -14350,7 +14607,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deleteRestoreKeepData => 'Atkurkite savo prisiminimus ir pokalbius.';
 
   @override
-  String get deleteRestoreBillingNotice => 'Jūsų prenumerata liks atšaukta. Atkūrę paskyrą iš naujo prijunkite programėles ir integracijas.';
+  String get deleteRestoreBillingNotice =>
+      'Jūsų prenumerata liks atšaukta. Atkūrę paskyrą iš naujo prijunkite programėles ir integracijas.';
 
   @override
   String deleteRestoreDaysRemaining(int days) {
@@ -14373,7 +14631,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deleteFinishNowButton => 'Ištrinti mano paskyrą dabar';
 
   @override
-  String get deleteFinishNowWarning => 'Taip baigsis paskyros atkūrimo laikotarpis. Jūsų paskyra ir joje esantys įrašai bus ištrinti visam laikui.';
+  String get deleteFinishNowWarning =>
+      'Taip baigsis paskyros atkūrimo laikotarpis. Jūsų paskyra ir joje esantys įrašai bus ištrinti visam laikui.';
 
   @override
   String get deleteRestoreLessThanDayRemaining => 'Paskyrai atkurti liko mažiau nei viena diena.';
@@ -14543,7 +14802,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get reviewChangeViewTask => 'Peržiūrėti užduotį';
 
   @override
-  String get dreamReportShadowBanner => 'Peržiūros režimas: Dream parodo, ką pakeistų, bet jūsų paskyroje kol kas niekas nesikeičia.';
+  String get dreamReportShadowBanner =>
+      'Peržiūros režimas: Dream parodo, ką pakeistų, bet jūsų paskyroje kol kas niekas nesikeičia.';
 
   @override
   String dreamReportStats(int records, int tokens) {
@@ -14605,7 +14865,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get syncDetailsForSupport => 'Palaikymo komandai';
 
   @override
-  String get episodeOnDeviceNotesFootnote => 'Kuriamos telefone, kol kalbate. Pilnos pastabos atvyks kartu su galutine transkripcija.';
+  String get episodeOnDeviceNotesFootnote =>
+      'Kuriamos telefone, kol kalbate. Pilnos pastabos atvyks kartu su galutine transkripcija.';
 
   @override
   String get episodeOnThisPhone => 'Šiame telefone';
@@ -14688,10 +14949,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get membersAndCounting => '8000+ narių ir skaičius auga.';
 
   @override
-  String get privacyIntro => '小蜗 įsipareigoja saugoti jūsų privatumą. Šis puslapis leidžia kontroliuoti, kaip jūsų duomenys saugomi ir naudojami.';
+  String get privacyIntro =>
+      '小蜗 įsipareigoja saugoti jūsų privatumą. Šis puslapis leidžia kontroliuoti, kaip jūsų duomenys saugomi ir naudojami.';
 
   @override
-  String get dataProtectionDesc => 'Jūsų duomenys pagal numatytuosius nustatymus apsaugoti stipriu šifravimu. Peržiūrėkite savo nustatymus ir būsimas privatumo parinktis žemiau.';
+  String get dataProtectionDesc =>
+      'Jūsų duomenys pagal numatytuosius nustatymus apsaugoti stipriu šifravimu. Peržiūrėkite savo nustatymus ir būsimas privatumo parinktis žemiau.';
 
   @override
   String get transcriptionConfig => 'Konfigūruoti STT teikėją';
@@ -14709,13 +14972,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get debugLogsDesc => 'Padeda diagnozuoti problemas';
 
   @override
-  String get deleteKnowledgeGraphMessage => 'Taip bus ištrinti visi išvesti žinių grafiko duomenys (mazgai ir ryšiai). Jūsų originalūs prisiminimai liks saugūs. Grafikas bus atstatytas laikui bėgant arba pagal kitą užklausą.';
+  String get deleteKnowledgeGraphMessage =>
+      'Taip bus ištrinti visi išvesti žinių grafiko duomenys (mazgai ir ryšiai). Jūsų originalūs prisiminimai liks saugūs. Grafikas bus atstatytas laikui bėgant arba pagal kitą užklausą.';
 
   @override
   String get deleteKnowledgeGraphDesc => 'Išvalyti visus mazgus ir ryšius';
 
   @override
-  String get enhanceTranscriptAccuracyDesc => 'Mūsų modeliui tobulėjant, galime pateikti geresnius transkripcijos rezultatus jūsų įrašams.';
+  String get enhanceTranscriptAccuracyDesc =>
+      'Mūsų modeliui tobulėjant, galime pateikti geresnius transkripcijos rezultatus jūsų įrašams.';
 
   @override
   String get bestInClassTranscription => 'Geriausia klasės transkripcija be jokio nustatymo';
@@ -14754,7 +15019,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get clearAllNodesAndConnections => 'Išvalyti visus mazgus ir ryšius';
 
   @override
-  String get welcomeToOmiDescription => 'Sveiki atvykę į 小蜗! Jūsų AI palydovas pasirengęs padėti jums pokalbių, užduočių ir daugiau.';
+  String get welcomeToOmiDescription =>
+      'Sveiki atvykę į 小蜗! Jūsų AI palydovas pasirengęs padėti jums pokalbių, užduočių ir daugiau.';
 
   @override
   String get conversationsProcessedAutomatically => 'Pokalbiai apdorojami automatiškai';
@@ -14799,37 +15065,46 @@ class AppLocalizationsLt extends AppLocalizations {
   String get clearNodesDescription => 'Išvalyti visus mazgus ir ryšius';
 
   @override
-  String get deleteKnowledgeGraphWarning => 'Tai ištrins visus išvestinius žinių grafiko duomenis. Jūsų originalios atminties išliks saugios.';
+  String get deleteKnowledgeGraphWarning =>
+      'Tai ištrins visus išvestinius žinių grafiko duomenis. Jūsų originalios atminties išliks saugios.';
 
   @override
   String get createAndShareYourApp => 'Sukurkite ir dalinkitės savo programėle';
 
   @override
-  String get e2eeDescription => 'Šifravimas nuo galo iki galo yra privatumo aukso standartas. Kai įjungta, jūsų duomenys užšifruojami jūsų įrenginyje prieš juos siunčiant į mūsų serverius. Tai reiškia, kad niekas, net 小蜗, negali pasiekti jūsų turinio.';
+  String get e2eeDescription =>
+      'Šifravimas nuo galo iki galo yra privatumo aukso standartas. Kai įjungta, jūsų duomenys užšifruojami jūsų įrenginyje prieš juos siunčiant į mūsų serverius. Tai reiškia, kad niekas, net 小蜗, negali pasiekti jūsų turinio.';
 
   @override
-  String get secureEncryptionDescription => 'Jūsų duomenys yra užšifruoti jums unikaliu raktu mūsų serveriuose, prieglobstuose Google Cloud. Tai reiškia, kad jūsų neapdoroti duomenys yra neprieinami niekam, įskaitant 小蜗 darbuotojus ar Google, tiesiogiai iš duomenų bazės.';
+  String get secureEncryptionDescription =>
+      'Jūsų duomenys yra užšifruoti jums unikaliu raktu mūsų serveriuose, prieglobstuose Google Cloud. Tai reiškia, kad jūsų neapdoroti duomenys yra neprieinami niekam, įskaitant 小蜗 darbuotojus ar Google, tiesiogiai iš duomenų bazės.';
 
   @override
-  String get e2eeCardDescription => 'Įgalinkite maksimaliam saugumui, kai tik jūs galite pasiekti savo duomenis. Bakstelėkite, kad sužinotumėte daugiau.';
+  String get e2eeCardDescription =>
+      'Įgalinkite maksimaliam saugumui, kai tik jūs galite pasiekti savo duomenis. Bakstelėkite, kad sužinotumėte daugiau.';
 
   @override
   String get yourOmiUnleashed => 'Jūsų 小蜗, paleistas. Tapkite neribotu dėl begalinių galimybių.';
 
   @override
-  String get privacyIntroText => '小蜗 labai rimtai žiūrime į jūsų privatumą. Norime būti skaidrūs dėl renkamų duomenų ir kaip juos naudojame. Štai ką turite žinoti:';
+  String get privacyIntroText =>
+      '小蜗 labai rimtai žiūrime į jūsų privatumą. Norime būti skaidrūs dėl renkamų duomenų ir kaip juos naudojame. Štai ką turite žinoti:';
 
   @override
-  String get commitmentText => 'Mes įsipareigojame naudoti surinktus duomenis tik tam, kad 小蜗 būtų geresnis produktas jums. Jūsų privatumas ir pasitikėjimas mums yra svarbiausias.';
+  String get commitmentText =>
+      'Mes įsipareigojame naudoti surinktus duomenis tik tam, kad 小蜗 būtų geresnis produktas jums. Jūsų privatumas ir pasitikėjimas mums yra svarbiausias.';
 
   @override
-  String get thankYouText => 'Dėkojame, kad esate vertinamas 小蜗 vartotojas. Jei turite klausimų ar rūpesčių, susisiekite su mumis adresu team@basedhardware.com.';
+  String get thankYouText =>
+      'Dėkojame, kad esate vertinamas 小蜗 vartotojas. Jei turite klausimų ar rūpesčių, susisiekite su mumis adresu team@basedhardware.com.';
 
   @override
-  String get knowledgeGraphDeleteDescription => 'Tai ištrins visus išvestinius žinių grafo duomenis (mazgus ir ryšius). Jūsų originalūs prisiminimai išliks saugūs. Grafas bus atstatytas laikui bėgant arba kitą kartą pateikus užklausą.';
+  String get knowledgeGraphDeleteDescription =>
+      'Tai ištrins visus išvestinius žinių grafo duomenis (mazgus ir ryšius). Jūsų originalūs prisiminimai išliks saugūs. Grafas bus atstatytas laikui bėgant arba kitą kartą pateikus užklausą.';
 
   @override
-  String get howPeopleWorks => 'Kai asmuo sukurtas, galite eiti į pokalbio transkripciją ir priskirti jam atitinkamus segmentus, tokiu būdu 小蜗 galės atpažinti ir jų kalbą!';
+  String get howPeopleWorks =>
+      'Kai asmuo sukurtas, galite eiti į pokalbio transkripciją ir priskirti jam atitinkamus segmentus, tokiu būdu 小蜗 galės atpažinti ir jų kalbą!';
 
   @override
   String get buildAndShareYourCustomApp => 'Sukurkite ir dalinkitės savo pritaikyta programėle';
@@ -14847,7 +15122,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get phoneCallsUpsellFeature4 => 'Jūsų skambučiai lieka privatūs ir saugūs';
 
   @override
-  String get omisStorageDesc => 'Kai jūsų 小蜗 nėra prijungtas prie telefono, jis saugo garsą vietoje savo integruotoje atmintyje. Niekada neprarasite įrašo.';
+  String get omisStorageDesc =>
+      'Kai jūsų 小蜗 nėra prijungtas prie telefono, jis saugo garsą vietoje savo integruotoje atmintyje. Niekada neprarasite įrašo.';
 
   @override
   String get permissionsSetupDescription => 'Įjunkite kelis leidimus, kad 小蜗 galėtų atlikti savo magiją.';
@@ -14883,7 +15159,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get captureRecoveryBanner => '小蜗 nesiunčia garso — palieskite, kad prisijungtumėte iš naujo';
 
   @override
-  String get capturePendantDisconnectedDetail => 'Pakabukas prarado ryšį su šiuo telefonu. 小蜗 pats vėl prisijungs, kai pakabukas bus įjungtas ir netoliese. Viskas, kas įrašyta iki šiol, išsaugota.';
+  String get capturePendantDisconnectedDetail =>
+      'Pakabukas prarado ryšį su šiuo telefonu. 小蜗 pats vėl prisijungs, kai pakabukas bus įjungtas ir netoliese. Viskas, kas įrašyta iki šiol, išsaugota.';
 
   @override
   String get capturePendantDisconnectedShort => '小蜗 pats vėl prisijungs';
@@ -14951,7 +15228,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get referralAffiliate => 'Partnerių programa';
 
   @override
-  String get referralCampaignTerms => 'Draugai gauna 10% nuolaidą 小蜗 įrenginiams. Pirmų 2 skirtingų draugų pirkimai atrakina 2 mėnesius Pro, kitų 3 skirtingų draugų pirkimai dar 3. Iki 5 draugų ir iš viso 5 mėnesių.';
+  String get referralCampaignTerms =>
+      'Draugai gauna 10% nuolaidą 小蜗 įrenginiams. Pirmų 2 skirtingų draugų pirkimai atrakina 2 mėnesius Pro, kitų 3 skirtingų draugų pirkimai dar 3. Iki 5 draugų ir iš viso 5 mėnesių.';
 
   @override
   String referralMilestone(int months, int count, int target) {
@@ -15026,7 +15304,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get firmwareUpdateUnconfirmedMessage => 'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
+  String get firmwareUpdateUnconfirmedMessage =>
+      'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
 
   @override
   String get firmwareUpdateUnconfirmedTitle => 'Update Not Confirmed';
@@ -15065,7 +15344,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get processingDeleteScopeChanged => 'Apdorojimo sąrašas pasikeitė. Peržiūrėkite jį ir bandykite dar kartą.';
 
   @override
-  String get syncTooOldExplanation => 'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
+  String get syncTooOldExplanation =>
+      'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
@@ -15284,7 +15564,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get voiceNoteTooShort => 'Per trumpai. Norėdami įrašyti, laikykite nuspaudę.';
 
   @override
-  String get submitAppMissingFields => 'Norėdami pateikti, pridėkite pavadinimą, aprašymą, paveikslėlį, kategoriją ir gebėjimą.';
+  String get submitAppMissingFields =>
+      'Norėdami pateikti, pridėkite pavadinimą, aprašymą, paveikslėlį, kategoriją ir gebėjimą.';
 
   @override
   String get appSetupNotFinished => 'Sąranka dar neatlikta.';
@@ -15337,10 +15618,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deviceReadyToUse => 'Paruošta naudoti';
 
   @override
-  String get firmwareUpdateFirmwareTooOld => 'Jūsų įrenginio programinė aparatinė įranga per sena šiam naujinimui. Kreipkitės į palaikymo tarnybą, kad padėtų atnaujinti įrenginį.';
+  String get firmwareUpdateFirmwareTooOld =>
+      'Jūsų įrenginio programinė aparatinė įranga per sena šiam naujinimui. Kreipkitės į palaikymo tarnybą, kad padėtų atnaujinti įrenginį.';
 
   @override
-  String get firmwareUpdateAppRequired => 'Šiam programinės aparatinės įrangos naujinimui reikia naujesnės „小蜗“ programėlės versijos. Atnaujinkite programėlę savo programėlių parduotuvėje ir patikrinkite dar kartą.';
+  String get firmwareUpdateAppRequired =>
+      'Šiam programinės aparatinės įrangos naujinimui reikia naujesnės „小蜗“ programėlės versijos. Atnaujinkite programėlę savo programėlių parduotuvėje ir patikrinkite dar kartą.';
 
   @override
   String get quietPayerTitle => '5 dienas nėra įrašų';
@@ -15367,7 +15650,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get playPurchaseNotConfirmed => 'Pirkinio dar nepavyko patvirtinti. Bandysime dar kartą automatiškai.';
 
   @override
-  String get playRenewalTerms => 'Automatiškai atnaujinama nurodyta kaina, kol atšauksite. Tvarkykite ar atšaukite bet kada Google Play.';
+  String get playRenewalTerms =>
+      'Automatiškai atnaujinama nurodyta kaina, kol atšauksite. Tvarkykite ar atšaukite bet kada Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'Android nepasiekiama';
@@ -15423,28 +15707,33 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get firmwareNewestSupportedForDevice => 'Jūsų įrenginyje jau yra naujausia palaikoma aparatinės programinės įrangos versija';
+  String get firmwareNewestSupportedForDevice =>
+      'Jūsų įrenginyje jau yra naujausia palaikoma aparatinės programinės įrangos versija';
 
   @override
   String get firmwareSyncRecordingsFirstTitle => 'Pirmiausia sinchronizuokite savo įrašus';
 
   @override
-  String get firmwareSyncRecordingsFirstMessage => 'Kai kurie įrašai dar yra jūsų įrenginyje. Leiskite jiems užbaigti sinchronizavimą į telefoną, tada pradėkite atnaujinimą.';
+  String get firmwareSyncRecordingsFirstMessage =>
+      'Kai kurie įrašai dar yra jūsų įrenginyje. Leiskite jiems užbaigti sinchronizavimą į telefoną, tada pradėkite atnaujinimą.';
 
   @override
   String get deleteFromServerTitle => 'Ištrinti visur?';
 
   @override
-  String get deleteFromServerMessage => 'Šis įrašas įkeltas, bet dar nepaverstas tekstu. Jį ištrynus visam laikui ištrinama ir kopija 小蜗 serveriuose, todėl jis niekada nebus paverstas tekstu. To negalima atšaukti.';
+  String get deleteFromServerMessage =>
+      'Šis įrašas įkeltas, bet dar nepaverstas tekstu. Jį ištrynus visam laikui ištrinama ir kopija 小蜗 serveriuose, todėl jis niekada nebus paverstas tekstu. To negalima atšaukti.';
 
   @override
   String get deletedRecordingAlreadyTranscribed => 'Jau paverstas tekstu. Norėdami pašalinti, ištrinkite jo pokalbį.';
 
   @override
-  String get deletedRecordingWillBeProcessed => 'Šis įrašas ir toliau bus apdorojamas. Galėsi ištrinti pokalbį, kai jis pasirodys.';
+  String get deletedRecordingWillBeProcessed =>
+      'Šis įrašas ir toliau bus apdorojamas. Galėsi ištrinti pokalbį, kai jis pasirodys.';
 
   @override
-  String get deleteRecordingKeepsConversation => 'Ištrynus čia, kopija pašalinama iš telefono. Jau transkribuotų įrašų pokalbiai išlieka.';
+  String get deleteRecordingKeepsConversation =>
+      'Ištrynus čia, kopija pašalinama iš telefono. Jau transkribuotų įrašų pokalbiai išlieka.';
 
   @override
   String get batteryRestartToRefresh => 'Paleiskite 小蜗 iš naujo, kad atnaujintumėte';
@@ -15501,7 +15790,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get storageFreeUpMessage => 'Pašalina šio telefono kopiją jau transkribuoto garso. Jūsų pokalbiai išlieka.';
 
   @override
-  String get storageDeletePendingMessage => 'Šis garsas nebuvo įkeltas, todėl jo atkurti negalima. Trynimo metu sinchronizacija pristabdoma.';
+  String get storageDeletePendingMessage =>
+      'Šis garsas nebuvo įkeltas, todėl jo atkurti negalima. Trynimo metu sinchronizacija pristabdoma.';
 
   @override
   String storageDeleteAllTitle(String duration) {
@@ -15514,7 +15804,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get storageDeleteAllUploadedMessage => 'Pašalina visus šiame telefone saugomus įrašus. Jūsų pokalbiai išlieka.';
+  String get storageDeleteAllUploadedMessage =>
+      'Pašalina visus šiame telefone saugomus įrašus. Jūsų pokalbiai išlieka.';
 
   @override
   String get storageClearStopping => 'Sustabdoma sinchronizacija…';
@@ -15570,19 +15861,22 @@ class AppLocalizationsLt extends AppLocalizations {
   String get permissionPrimingNotificationsTitle => 'Gaukite priminimus, kai tik jie paruošti';
 
   @override
-  String get permissionPrimingNotificationsBody => '小蜗 siunčia pokalbių santraukas, užduočių priminimus ir atsakymus iš jūsų programų. Tai bet kada galite pakeisti nustatymuose.';
+  String get permissionPrimingNotificationsBody =>
+      '小蜗 siunčia pokalbių santraukas, užduočių priminimus ir atsakymus iš jūsų programų. Tai bet kada galite pakeisti nustatymuose.';
 
   @override
   String get permissionPrimingNotificationsCta => 'Leisti pranešimus';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Jūsų pokalbis su Samu: 3 tolesni veiksmai, kuriuos reikia išsiųsti';
+  String get permissionPrimingNotificationsSample =>
+      'Jūsų pokalbis su Samu: 3 tolesni veiksmai, kuriuos reikia išsiųsti';
 
   @override
   String get permissionPrimingLocationTitle => 'Prisiminkite, kur viskas vyko';
 
   @override
-  String get permissionPrimingLocationBody => '小蜗 pažymi, kur vyko kiekvienas pokalbis, kad vėliau galėtumėte jį rasti pagal vietą. Tai bet kada galite pakeisti nustatymuose.';
+  String get permissionPrimingLocationBody =>
+      '小蜗 pažymi, kur vyko kiekvienas pokalbis, kad vėliau galėtumėte jį rasti pagal vietą. Tai bet kada galite pakeisti nustatymuose.';
 
   @override
   String get permissionPrimingLocationCta => 'Leisti vietovės nustatymą';
@@ -15639,7 +15933,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get firstMemoryFreeTalkPhone => 'Tiesiog kalbėkite. Kol kas 小蜗 klausosi per jūsų telefoną.';
 
   @override
-  String get firstMemoryFreeTalkHints => 'Pavyzdžiui, kuo užsiimate, ką mėgstate veikti laisvalaikiu arba ką šią savaitę sutiksite.';
+  String get firstMemoryFreeTalkHints =>
+      'Pavyzdžiui, kuo užsiimate, ką mėgstate veikti laisvalaikiu arba ką šią savaitę sutiksite.';
 
   @override
   String get firstMemoryTranscriptPlaceholder => 'Jūsų žodžiai bus rodomi čia, kol kalbėsite.';
@@ -15648,19 +15943,22 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingAddDevice => 'Pridėti įrenginį';
 
   @override
-  String get pairingAddDeviceHint => 'Įjunkite įrenginį, laikykite jį šalia telefono ir bakstelėkite „Pridėti įrenginį“.';
+  String get pairingAddDeviceHint =>
+      'Įjunkite įrenginį, laikykite jį šalia telefono ir bakstelėkite „Pridėti įrenginį“.';
 
   @override
   String get pairingLookingForDevice => 'Ieškoma jūsų įrenginio…';
 
   @override
-  String get pairingConnectFailed => 'Nepavyko prisijungti. Patikrinkite, ar lemputė raudona ir įrenginys yra šalia telefono, arba pasirinkite kitą įrenginį.';
+  String get pairingConnectFailed =>
+      'Nepavyko prisijungti. Patikrinkite, ar lemputė raudona ir įrenginys yra šalia telefono, arba pasirinkite kitą įrenginį.';
 
   @override
   String get pairingPickerUnavailable => 'Nepavyko atidaryti susiejimo lango. Po akimirkos bandykite dar kartą.';
 
   @override
-  String get pairingSetupFailed => 'Nepavyko užbaigti sąrankos. Laikykite įrenginį šalia telefono ir bandykite dar kartą.';
+  String get pairingSetupFailed =>
+      'Nepavyko užbaigti sąrankos. Laikykite įrenginį šalia telefono ir bandykite dar kartą.';
 
   @override
   String get deviceOnboardingSkipStep => 'Praleisti šį žingsnį';
@@ -15669,7 +15967,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get voiceProfileNotesOnTheWay => 'Jūsų užrašai jau keliauja į pagrindinį ekraną';
 
   @override
-  String get voiceProfileRecordingInProgress => '小蜗 šiuo metu įrašo pokalbį. Pirmiausia jį užbaikite, tada grįžkite mokyti 小蜗 savo balso.';
+  String get voiceProfileRecordingInProgress =>
+      '小蜗 šiuo metu įrašo pokalbį. Pirmiausia jį užbaikite, tada grįžkite mokyti 小蜗 savo balso.';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -15714,7 +16013,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get onTheWayMovingFromOmi => 'Garso įrašai perkeliami iš jūsų 小蜗 į šį telefoną. Pokalbiai pildomi jiems atkeliaujant.';
+  String get onTheWayMovingFromOmi =>
+      'Garso įrašai perkeliami iš jūsų 小蜗 į šį telefoną. Pokalbiai pildomi jiems atkeliaujant.';
 
   @override
   String get uploadsNotGoingThrough => 'Nepavyksta įkelti';
@@ -15840,7 +16140,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingWakeStepPress => 'Spauskite mygtuką, kol 小蜗 suvibruos.';
 
   @override
-  String get pairingWakeStepLight => 'Ieškokite nuolat šviečiančios arba mirksinčios raudonos lemputės. Raudona reiškia, kad įrenginys įjungtas ir paruoštas susieti. Lemputė jau raudona? Viskas paruošta.';
+  String get pairingWakeStepLight =>
+      'Ieškokite nuolat šviečiančios arba mirksinčios raudonos lemputės. Raudona reiškia, kad įrenginys įjungtas ir paruoštas susieti. Lemputė jau raudona? Viskas paruošta.';
 
   @override
   String get pairingWakeStepClose => 'Laikykite jį šalia telefono, tada bakstelėkite Tęsti.';
@@ -15849,7 +16150,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingChooseDifferentDevice => 'Pasirinkti kitą įrenginį';
 
   @override
-  String get pairingStillConnecting => 'Vis dar jungiama… Patikrinkite, ar lemputė raudona ir įrenginys yra visai šalia telefono.';
+  String get pairingStillConnecting =>
+      'Vis dar jungiama… Patikrinkite, ar lemputė raudona ir įrenginys yra visai šalia telefono.';
 
   @override
   String get pairingSwitchingDevice => 'Atjungiama nuo šio įrenginio…';
@@ -15870,7 +16172,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingHelpLightBlue => 'Mėlyna: prijungta prie telefono';
 
   @override
-  String get pairingHelpLightOff => 'Lemputė nešviečia: įrenginys išjungtas arba išsikrovęs akumuliatorius. Įkraukite kelias minutes.';
+  String get pairingHelpLightOff =>
+      'Lemputė nešviečia: įrenginys išjungtas arba išsikrovęs akumuliatorius. Įkraukite kelias minutes.';
 
   @override
   String get pairingHelpPowerTitle => 'Įjungimas ir išjungimas';
@@ -15903,7 +16206,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get connectClaudeTitle => 'Prijungti Claude';
 
   @override
-  String get connectClaudeSubtitle => 'Tai užtruks apie minutę. Pridėkite 小蜗 prie Claude vieną kartą ir jis veiks telefone bei kompiuteryje.';
+  String get connectClaudeSubtitle =>
+      'Tai užtruks apie minutę. Pridėkite 小蜗 prie Claude vieną kartą ir jis veiks telefone bei kompiuteryje.';
 
   @override
   String get connectClaudeStepCopy => 'Nukopijuosime 小蜗 serverio nuorodą';
@@ -15915,13 +16219,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get connectClaudeStepAdd => 'Įklijuokite ją į tinkintą jungtį';
 
   @override
-  String get connectClaudeStepAddBody => 'Claude atidarys tinkintos jungties pridėjimo formą. Pavadinkite ją 小蜗 ir įklijuokite nuorodą.';
+  String get connectClaudeStepAddBody =>
+      'Claude atidarys tinkintos jungties pridėjimo formą. Pavadinkite ją 小蜗 ir įklijuokite nuorodą.';
 
   @override
   String get connectClaudeStepApprove => 'Palieskite „Pridėti“, tada „Prisijungti“ ir prisijunkite prie 小蜗';
 
   @override
-  String get connectClaudeStepApproveBody => 'Naudokite tą pačią paskyrą kaip čia, tada grįžkite. Ryšį patikrinsime automatiškai.';
+  String get connectClaudeStepApproveBody =>
+      'Naudokite tą pačią paskyrą kaip čia, tada grįžkite. Ryšį patikrinsime automatiškai.';
 
   @override
   String get connectClaudeOpen => 'Kopijuoti nuorodą ir atidaryti Claude';
@@ -15939,7 +16245,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get connectAiPromptTitle => 'Prijunkite 小蜗 prie jau naudojamo DI';
 
   @override
-  String get connectAiPromptSubtitle => 'Prijunkite vieną kartą ir klauskite apie pokalbius, prisiminimus bei užduotis.';
+  String get connectAiPromptSubtitle =>
+      'Prijunkite vieną kartą ir klauskite apie pokalbius, prisiminimus bei užduotis.';
 
   @override
   String get connectAiPromptChatGptDetail => 'Vienas palietimas';
@@ -15970,7 +16277,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get recapNotifyTitle => 'Jūsų dienos apžvalga paruošta';
 
   @override
-  String get recapNotifyBody => '小蜗 apibendrina jūsų dieną: svarbiausi įvykiai, sprendimai ir užduotys. Įjunkite pranešimus, kad kiekvieną suvestinę gautumėte iškart, kai ji paruošta.';
+  String get recapNotifyBody =>
+      '小蜗 apibendrina jūsų dieną: svarbiausi įvykiai, sprendimai ir užduotys. Įjunkite pranešimus, kad kiekvieną suvestinę gautumėte iškart, kai ji paruošta.';
 
   @override
   String get recapNotifyAllow => 'Įjungti pranešimus';
@@ -16027,13 +16335,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get pairingRemoveDevice => 'Pašalinti iš 小蜗';
 
   @override
-  String get pairingRemoveDeviceFailed => 'Nepavyko pašalinti šio įrenginio. Bandykite dar kartą arba pašalinkite jį skiltyje Nustatymai > 小蜗 > Priedai.';
+  String get pairingRemoveDeviceFailed =>
+      'Nepavyko pašalinti šio įrenginio. Bandykite dar kartą arba pašalinkite jį skiltyje Nustatymai > 小蜗 > Priedai.';
 
   @override
   String get pairingPairNewDevice => 'Susieti naują įrenginį';
 
   @override
-  String get pairingNewDeviceHint => 'Nerandate sąraše? Įjunkite įrenginį, laikykite jį šalia telefono ir susiekite kaip naują įrenginį.';
+  String get pairingNewDeviceHint =>
+      'Nerandate sąraše? Įjunkite įrenginį, laikykite jį šalia telefono ir susiekite kaip naują įrenginį.';
 
   @override
   String get voiceSetupTitle => 'Išmokykite 小蜗 atpažinti balsus';
@@ -16142,7 +16452,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get voiceProfileEndToTeach => '小蜗 šiuo metu įrašo pokalbį. Užbaikite jį: 小蜗 išsaugos kaip įprastai, tada klausysis jūsų balso.';
+  String get voiceProfileEndToTeach =>
+      '小蜗 šiuo metu įrašo pokalbį. Užbaikite jį: 小蜗 išsaugos kaip įprastai, tada klausysis jūsų balso.';
 
   @override
   String get voiceProfileEndAndTeach => 'Baigti pokalbį ir mokyti';
@@ -16175,7 +16486,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get phoneKeptAudioSubtitle => 'Viršytas šio mėnesio debesijos minučių limitas. Telefonas nemokamai transkribuos įrašą, kol krausis.';
+  String get phoneKeptAudioSubtitle =>
+      'Viršytas šio mėnesio debesijos minučių limitas. Telefonas nemokamai transkribuos įrašą, kol krausis.';
 
   @override
   String get phoneKeptAudioTranscribing => 'Šiame telefone vyksta transkribavimas…';
@@ -16187,7 +16499,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get phoneKeptAudioWaitingForWifi => 'Prisijunkite prie „Wi-Fi“, kad nustatytumėte transkribavimą telefone';
 
   @override
-  String get phoneKeptAudioUnsupported => 'Šis telefonas negali transkribuoti įrašo. Naudokite šio mėnesio minutes arba atnaujinkite planą.';
+  String get phoneKeptAudioUnsupported =>
+      'Šis telefonas negali transkribuoti įrašo. Naudokite šio mėnesio minutes arba atnaujinkite planą.';
 
   @override
   String get processOnPhoneNow => 'Transkribuoti telefone dabar';
@@ -16255,7 +16568,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceModelChoice => 'Modelis';
 
   @override
-  String get onDeviceModelChoiceBody => 'Kiekvienas modelis palaiko skirtingas kalbas. Atsisiunčiamas tik jūsų naudojamas modelis.';
+  String get onDeviceModelChoiceBody =>
+      'Kiekvienas modelis palaiko skirtingas kalbas. Atsisiunčiamas tik jūsų naudojamas modelis.';
 
   @override
   String get onDeviceModelAuto => 'Automatinis';
@@ -16271,7 +16585,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get onDeviceModelParakeetBody => '25 Europos kalbos, įskaitant anglų, ispanų, prancūzų, vokiečių, italų, portugalų, lenkų, olandų, rusų ir ukrainiečių.';
+  String get onDeviceModelParakeetBody =>
+      '25 Europos kalbos, įskaitant anglų, ispanų, prancūzų, vokiečių, italų, portugalų, lenkų, olandų, rusų ir ukrainiečių.';
 
   @override
   String get onDeviceModelSenseVoiceBody => 'Kinų, kantoniečių, japonų, korėjiečių ir anglų kalbos.';
@@ -16283,7 +16598,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceModelWhisperBaseBody => 'Beveik 100 kalbų. Mažesnis ir greitesnis, bet ne toks tikslus.';
 
   @override
-  String get onDeviceModelLowMemory => 'Šiame telefone yra mažiau nei 6 GB atminties, todėl vietoj didesnių modelių naudojamas Whisper base.';
+  String get onDeviceModelLowMemory =>
+      'Šiame telefone yra mažiau nei 6 GB atminties, todėl vietoj didesnių modelių naudojamas Whisper base.';
 
   @override
   String get onDeviceModelSwitchTitle => 'Perjungti kalbos modelį?';
@@ -16297,19 +16613,22 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceModelSwitch => 'Perjungti';
 
   @override
-  String get firmwareBatteryNeedsCharger => 'Norėdami atnaujinti, padėkite 小蜗 ant įkroviklio. Baterijos rodmenys gali būti neaktualūs.';
+  String get firmwareBatteryNeedsCharger =>
+      'Norėdami atnaujinti, padėkite 小蜗 ant įkroviklio. Baterijos rodmenys gali būti neaktualūs.';
 
   @override
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle => 'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle =>
+      'Each card lists every service this provider offers. The newest model is chosen by default.';
 
   @override
   String get providerUnifiedChannel => 'Unified channel';
 
   @override
-  String get providerUnifiedChannelSubtitle => 'Pick the provider used for each service. Only activated providers are listed.';
+  String get providerUnifiedChannelSubtitle =>
+      'Pick the provider used for each service. Only activated providers are listed.';
 
   @override
   String get providerAddCard => 'Add a provider card';
@@ -16378,7 +16697,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get ownerVoiceprintTitle => 'Owner voiceprint';
 
   @override
-  String get ownerVoiceprintIntro => 'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
+  String get ownerVoiceprintIntro =>
+      'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
 
   @override
   String get ownerVoiceprintPrompt1 => 'XiaoWo assistant, what day is it today?';
@@ -16419,7 +16739,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get ownerVoiceprintEnableWake => 'Enable voice wake';
 
   @override
-  String get ownerVoiceprintEnableWakeSubtitle => 'Listens for the wake word in the foreground and background with a visible system notification.';
+  String get ownerVoiceprintEnableWakeSubtitle =>
+      'Listens for the wake word in the foreground and background with a visible system notification.';
 
   @override
   String get ownerVoiceprintFinish => 'Finish';
@@ -16470,7 +16791,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get providerCapabilityEmbed => 'Embedding';
 
   @override
-  String get consentDataMessageLocal => 'XiaoWo veikia šiame įrenginyje. Pokalbiai, įrašai ir asmeninė informacija pagal numatytuosius nustatymus lieka šiame įrenginyje. Duomenys trečiajai šaliai siunčiami tik tada, kai tiekėjų kortelėse tai paslaugai aktyvuojate debesijos tiekėją.';
+  String get consentDataMessageLocal =>
+      'XiaoWo veikia šiame įrenginyje. Pokalbiai, įrašai ir asmeninė informacija pagal numatytuosius nustatymus lieka šiame įrenginyje. Duomenys trečiajai šaliai siunčiami tik tada, kai tiekėjų kortelėse tai paslaugai aktyvuojate debesijos tiekėją.';
 
   @override
   String get myGoal => 'Mano tikslas';
@@ -16479,13 +16801,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get recordingPaused => 'Įrašymas pristabdytas';
 
   @override
-  String get microphoneAccessDescription => '小蜗 reikia mikrofono prieigos, kad įrašytų jūsų pokalbius ir pateiktų transkripciją.';
+  String get microphoneAccessDescription =>
+      '小蜗 reikia mikrofono prieigos, kad įrašytų jūsų pokalbius ir pateiktų transkripciją.';
 
   @override
   String get deviceOnboardingTranscriptionTitle => 'Kalbėkite į 小蜗';
 
   @override
-  String get deviceOnboardingTranscriptionSubtitle => 'Pasakykite kelis žodžius ir stebėkite, kaip jie atsiranda realiuoju laiku';
+  String get deviceOnboardingTranscriptionSubtitle =>
+      'Pasakykite kelis žodžius ir stebėkite, kaip jie atsiranda realiuoju laiku';
 
   @override
   String get deviceOnboardingGoodJob => 'Šaunu!';
@@ -16528,7 +16852,8 @@ class AppLocalizationsLt extends AppLocalizations {
       part,
       {
         'title': 'Let 小蜗 get to know you',
-        'intro': 'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
+        'intro':
+            'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
         'hint': 'Say the whole sentence and finish it in your own words.',
         'name': 'My name is ___, and I spend most of my time ___.',
         'work': 'Right now, I am working on ___.',
@@ -16560,9 +16885,11 @@ class AppLocalizationsLt extends AppLocalizations {
         'voiceOnlyHint': 'You can skip any personal prompt and talk about something else.',
         'goalPrompt': 'Right now my number one goal is to ___.',
         'savedGoal': 'Your goal is saved',
-        'goalError': 'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
+        'goalError':
+            'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
         'goalLong': 'Shorten your goal to 500 characters or fewer, then try again.',
-        'voiceUnavailable': 'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
+        'voiceUnavailable':
+            'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
         'saveFinish': 'Save and Finish',
         'retryRemaining': 'Retry Remaining',
         'saveHint': 'Saves your voice profile and checked answers.',
