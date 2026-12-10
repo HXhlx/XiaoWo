@@ -2894,6 +2894,11 @@ class AppLocalizationsMr extends AppLocalizations {
   String get integrationInstructions => 'एकीकरण सूचना';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'व्हॉइस पूर्वावलोकन चालवता आले नाही: $error';
+  }
+
+  @override
   String get preview => 'पूर्वावलोकन';
 
   @override

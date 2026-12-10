@@ -864,6 +864,7 @@
     "setupSteps": "Asennusvaiheet",
     "setupInstructions": "Asetusohjeet",
     "integrationInstructions": "Integrointiohjeet",
+    "voicePreviewPlaybackFailed": "Äänen esikatselua ei voitu toistaa: {error}",
     "preview": "Esikatselu",
     "aboutTheApp": "Tietoja sovelluksesta",
     "chatPersonality": "Chat-persoonallisuus",

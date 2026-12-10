@@ -864,6 +864,7 @@
     "setupSteps": "Seadistamise sammud",
     "setupInstructions": "Seadistusjuhised",
     "integrationInstructions": "Integratsiooni juhised",
+    "voicePreviewPlaybackFailed": "Hääle eelvaate esitamine ebaõnnestus: {error}",
     "preview": "Eelvaade",
     "aboutTheApp": "Rakendusest",
     "chatPersonality": "Vestluse isiksus",

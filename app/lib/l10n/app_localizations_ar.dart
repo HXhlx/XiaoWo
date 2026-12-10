@@ -2864,6 +2864,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get integrationInstructions => 'تعليمات التكامل';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'تعذّر تشغيل معاينة الصوت: $error';
+  }
+
+  @override
   String get preview => 'معاينة';
 
   @override

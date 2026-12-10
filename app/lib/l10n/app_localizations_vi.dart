@@ -2894,6 +2894,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get integrationInstructions => 'Hướng dẫn tích hợp';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Không thể phát bản xem trước giọng nói: $error';
+  }
+
+  @override
   String get preview => 'Xem trước';
 
   @override

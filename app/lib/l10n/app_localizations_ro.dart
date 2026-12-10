@@ -2901,6 +2901,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String get integrationInstructions => 'Instrucțiuni de integrare';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Nu s-a putut reda previzualizarea vocii: $error';
+  }
+
+  @override
   String get preview => 'Previzualizare';
 
   @override

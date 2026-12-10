@@ -2889,6 +2889,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get integrationInstructions => 'একীকরণ নির্দেশ';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'ভয়েস প্রিভিউ চালানো যায়নি: $error';
+  }
+
+  @override
   String get preview => 'প্রিভিউ';
 
   @override

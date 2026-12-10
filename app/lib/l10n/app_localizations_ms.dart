@@ -2893,6 +2893,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get integrationInstructions => 'Arahan Integrasi';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Tidak dapat memainkan pratonton suara: $error';
+  }
+
+  @override
   String get preview => 'Pratonton';
 
   @override

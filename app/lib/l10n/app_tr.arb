@@ -864,6 +864,7 @@
     "setupSteps": "Kurulum Adımları",
     "setupInstructions": "Kurulum Talimatları",
     "integrationInstructions": "Entegrasyon Talimatları",
+    "voicePreviewPlaybackFailed": "Ses önizlemesi oynatılamadı: {error}",
     "preview": "Önizleme",
     "aboutTheApp": "Uygulama Hakkında",
     "chatPersonality": "Sohbet Kişiliği",

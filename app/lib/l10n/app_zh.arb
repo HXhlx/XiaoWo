@@ -867,6 +867,7 @@
     "setupSteps": "设置步骤",
     "setupInstructions": "设置说明",
     "integrationInstructions": "集成说明",
+    "voicePreviewPlaybackFailed": "语音试听播放失败：{error}",
     "preview": "预览",
     "aboutTheApp": "关于应用",
     "chatPersonality": "聊天个性",

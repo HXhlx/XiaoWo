@@ -864,6 +864,7 @@
     "setupSteps": "Oppsettstrinn",
     "setupInstructions": "Oppsettsinstruksjoner",
     "integrationInstructions": "Integrasjonsanvisninger",
+    "voicePreviewPlaybackFailed": "Kunne ikke spille av stemmeforhåndsvisningen: {error}",
     "preview": "Forhåndsvisning",
     "aboutTheApp": "Om appen",
     "chatPersonality": "Chat-personlighet",

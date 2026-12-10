@@ -2898,6 +2898,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get integrationInstructions => 'Istruzioni di integrazione';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Impossibile riprodurre l\'anteprima vocale: $error';
+  }
+
+  @override
   String get preview => 'Anteprima';
 
   @override

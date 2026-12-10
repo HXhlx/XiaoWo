@@ -2910,6 +2910,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get integrationInstructions => 'Integrationsanleitung';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Sprachvorschau konnte nicht abgespielt werden: $error';
+  }
+
+  @override
   String get preview => 'Vorschau';
 
   @override

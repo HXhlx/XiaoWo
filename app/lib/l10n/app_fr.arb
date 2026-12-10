@@ -864,6 +864,7 @@
     "setupSteps": "Étapes de configuration",
     "setupInstructions": "Instructions de configuration",
     "integrationInstructions": "Instructions d'intégration",
+    "voicePreviewPlaybackFailed": "Impossible de lire l'aperçu de la voix : {error}",
     "preview": "Aperçu",
     "aboutTheApp": "À propos de l'app",
     "chatPersonality": "Personnalité du chat",

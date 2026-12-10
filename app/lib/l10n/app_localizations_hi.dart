@@ -2862,6 +2862,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get integrationInstructions => 'एकीकरण निर्देश';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'आवाज़ का पूर्वावलोकन चलाया नहीं जा सका: $error';
+  }
+
+  @override
   String get preview => 'पूर्वावलोकन';
 
   @override

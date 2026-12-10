@@ -2889,6 +2889,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get integrationInstructions => 'دستورالعمل‌های یکپارچگی';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'پیش‌نمایش صدا پخش نشد: $error';
+  }
+
+  @override
   String get preview => 'پیش‌نمایش';
 
   @override

@@ -2840,6 +2840,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get integrationInstructions => '統合手順';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return '音声のプレビューを再生できませんでした: $error';
+  }
+
+  @override
   String get preview => 'プレビュー';
 
   @override

@@ -864,6 +864,7 @@
     "setupSteps": "Кроки налаштування",
     "setupInstructions": "Інструкції з налаштування",
     "integrationInstructions": "Інструкції з інтеграції",
+    "voicePreviewPlaybackFailed": "Не вдалося відтворити попередній перегляд голосу: {error}",
     "preview": "Попередній перегляд",
     "aboutTheApp": "Про додаток",
     "chatPersonality": "Особистість чату",

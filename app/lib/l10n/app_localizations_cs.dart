@@ -2885,6 +2885,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get integrationInstructions => 'Pokyny k integraci';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Náhled hlasu se nepodařilo přehrát: $error';
+  }
+
+  @override
   String get preview => 'Náhled';
 
   @override

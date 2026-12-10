@@ -2871,6 +2871,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get integrationInstructions => 'Instruções de integração';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Não foi possível reproduzir a pré-visualização da voz: $error';
+  }
+
+  @override
   String get preview => 'Visualização';
 
   @override

@@ -3225,6 +3225,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "לא ניתן היה להשמיע את תצוגת הקול: {error}",
     "preview": "תצוגה מקדימה",
     "@preview": {
         "description": "Section title for app preview images"

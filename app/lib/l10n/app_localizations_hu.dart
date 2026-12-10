@@ -2904,6 +2904,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get integrationInstructions => 'Integrációs utasítások';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'A hang előnézetét nem sikerült lejátszani: $error';
+  }
+
+  @override
   String get preview => 'Előnézet';
 
   @override

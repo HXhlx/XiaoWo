@@ -2908,6 +2908,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get integrationInstructions => 'Οδηγίες ενσωμάτωσης';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Δεν ήταν δυνατή η αναπαραγωγή της προεπισκόπησης φωνής: $error';
+  }
+
+  @override
   String get preview => 'Προεπισκόπηση';
 
   @override

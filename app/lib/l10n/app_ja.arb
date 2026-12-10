@@ -865,6 +865,7 @@
     "setupSteps": "セットアップ手順",
     "setupInstructions": "セットアップ手順",
     "integrationInstructions": "統合手順",
+    "voicePreviewPlaybackFailed": "音声のプレビューを再生できませんでした: {error}",
     "preview": "プレビュー",
     "aboutTheApp": "アプリについて",
     "chatPersonality": "チャットパーソナリティ",

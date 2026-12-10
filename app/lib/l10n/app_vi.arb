@@ -864,6 +864,7 @@
     "setupSteps": "Các bước thiết lập",
     "setupInstructions": "Hướng dẫn cài đặt",
     "integrationInstructions": "Hướng dẫn tích hợp",
+    "voicePreviewPlaybackFailed": "Không thể phát bản xem trước giọng nói: {error}",
     "preview": "Xem trước",
     "aboutTheApp": "Về ứng dụng",
     "chatPersonality": "Tính cách chat",

@@ -864,6 +864,7 @@
     "setupSteps": "ขั้นตอนการตั้งค่า",
     "setupInstructions": "คำแนะนำการตั้งค่า",
     "integrationInstructions": "คำแนะนำการผสานรวม",
+    "voicePreviewPlaybackFailed": "ไม่สามารถเล่นตัวอย่างเสียงได้: {error}",
     "preview": "ดูตัวอย่าง",
     "aboutTheApp": "เกี่ยวกับแอป",
     "chatPersonality": "บุคลิกแชท",

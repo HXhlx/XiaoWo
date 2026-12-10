@@ -864,6 +864,7 @@
     "setupSteps": "Βήματα εγκατάστασης",
     "setupInstructions": "Οδηγίες ρύθμισης",
     "integrationInstructions": "Οδηγίες ενσωμάτωσης",
+    "voicePreviewPlaybackFailed": "Δεν ήταν δυνατή η αναπαραγωγή της προεπισκόπησης φωνής: {error}",
     "preview": "Προεπισκόπηση",
     "aboutTheApp": "Σχετικά με την εφαρμογή",
     "chatPersonality": "Προσωπικότητα συνομιλίας",

@@ -1543,6 +1543,7 @@
     "pressDoneToCreate": "Paspauskite atlikta, kad sukurtumėte",
     "pressDoneToSave": "Paspauskite atlikta, kad išsaugotumėte",
     "pressKeys": "Paspauskite klavišus…",
+    "voicePreviewPlaybackFailed": "Nepavyko atkurti balso peržiūros: {error}",
     "preview": "Peržiūra",
     "previewAndScreenshots": "Peržiūra ir ekrano kopijos",
     "previewScreenshots": "Ekrano nuotraukų peržiūra",

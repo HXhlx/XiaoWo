@@ -878,6 +878,7 @@
     "setupSteps": "Passos de configuració",
     "setupInstructions": "Instruccions de configuració",
     "integrationInstructions": "Instruccions d'integració",
+    "voicePreviewPlaybackFailed": "No s'ha pogut reproduir la previsualització de la veu: {error}",
     "preview": "Previsualització",
     "aboutTheApp": "Sobre l'app",
     "chatPersonality": "Personalitat del xat",

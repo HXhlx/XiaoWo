@@ -864,6 +864,7 @@
     "setupSteps": "Iestatīšanas soļi",
     "setupInstructions": "Iestatīšanas instrukcijas",
     "integrationInstructions": "Integrācijas instrukcijas",
+    "voicePreviewPlaybackFailed": "Neizdevās atskaņot balss priekšskatījumu: {error}",
     "preview": "Priekšskatījums",
     "aboutTheApp": "Par lietotni",
     "chatPersonality": "Tērzēšanas personība",
