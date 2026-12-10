@@ -85,6 +85,18 @@ abstract interface class AuthTokenGateway {
   Future<void> signOut();
 }
 
+/// A refresh failure the identity plane declares terminal (the session can no
+/// longer be re-established). Carried by a gateway `forceRefresh` throw so
+/// [AuthService] can expire the session without importing any external SDK.
+final class AuthTokenTerminalException implements Exception {
+  const AuthTokenTerminalException(this.code);
+
+  final String code;
+
+  @override
+  String toString() => 'AuthTokenTerminalException($code)';
+}
+
 typedef AuthRefreshDelay = Future<void> Function(Duration duration);
 typedef AuthTelemetryRecorder = void Function(String eventName, Map<String, dynamic> properties);
 typedef AuthTelemetryContextProvider = Map<String, dynamic> Function();

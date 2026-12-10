@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:omi/backend/schema/action_item.dart';
 import 'package:omi/backend/http/api/memories.dart';
 import 'package:omi/backend/http/api_result.dart';
@@ -12,6 +11,7 @@ import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/memory.dart';
 import 'package:omi/backend/schema/structured.dart';
 import 'package:omi/gen/siri_pigeon.g.dart';
+import 'package:omi/services/auth/auth_token_result.dart';
 import 'package:omi/services/siri_integration.dart';
 import 'package:omi/utils/analytics/analytics_manager.dart';
 import 'package:omi/utils/analytics/registry/events.g.dart' as siri_events;
@@ -56,25 +56,6 @@ class RecordingSiriHost extends SiriIndexApi {
     deletedType = type;
     deletedIds = ids;
   }
-}
-
-class _RaceToken implements IdTokenResult {
-  @override
-  String? get token => 'fake-token';
-  @override
-  DateTime? get expirationTime => DateTime.now().add(const Duration(minutes: 5));
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-class _RaceUser implements User {
-  _RaceUser([this.uid = 'owner-race']);
-  @override
-  final String uid;
-  @override
-  Future<IdTokenResult> getIdTokenResult([bool forceRefresh = false]) async => _RaceToken();
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class _RaceHost extends SiriIndexApi {
@@ -519,7 +500,7 @@ void main() {
       time.elapse(const Duration(milliseconds: 20));
       siri.queueDelete('memory', 'old-private');
       time.flushMicrotasks();
-      unawaited(siri.accountChanged(_RaceUser('owner-b')));
+      unawaited(siri.accountChanged(const AuthUserSnapshot(uid: 'owner-b')));
       time.flushMicrotasks();
       time.elapse(const Duration(milliseconds: 130));
       time.flushMicrotasks();
@@ -554,7 +535,7 @@ void main() {
       time.elapse(const Duration(milliseconds: 20));
       siri.queueDelete('memory', 'still-private');
       time.flushMicrotasks();
-      unawaited(siri.accountChanged(_RaceUser('owner-a')));
+      unawaited(siri.accountChanged(const AuthUserSnapshot(uid: 'owner-a')));
       time.flushMicrotasks();
       time.elapse(const Duration(milliseconds: 130));
       time.flushMicrotasks();
@@ -597,7 +578,7 @@ void main() {
       ),
     );
 
-    await siri.accountChanged(_RaceUser());
+    await siri.accountChanged(const AuthUserSnapshot(uid: 'owner-race'));
     expect(host.wipes, 0);
     expect(host.owner, 'owner-race');
     expect(host.publications, 1);
@@ -622,7 +603,7 @@ void main() {
       ),
     );
 
-    await siri.accountChanged(_RaceUser());
+    await siri.accountChanged(const AuthUserSnapshot(uid: 'owner-race'));
     expect(host.wipes, 1);
     expect(host.owner, 'owner-race');
     expect(host.publications, 1);
@@ -712,7 +693,7 @@ void main() {
         tokenExpiresAtMs: token.expirationTime?.millisecondsSinceEpoch,
       ),
     );
-    final signingIn = siri.accountChanged(_RaceUser());
+    final signingIn = siri.accountChanged(const AuthUserSnapshot(uid: 'owner-race'));
     await host.publishStarted.future.timeout(const Duration(seconds: 5));
     final signingOut = siri.accountChanged(null);
     host.releasePublish.complete();
@@ -737,7 +718,7 @@ void main() {
         tokenExpiresAtMs: token.expirationTime?.millisecondsSinceEpoch,
       ),
     );
-    final signingIn = siri.accountChanged(_RaceUser());
+    final signingIn = siri.accountChanged(const AuthUserSnapshot(uid: 'owner-race'));
     await host.publishStarted.future.timeout(const Duration(seconds: 5));
     final preparing = siri.prepareForSignOut();
     await Future<void>.delayed(Duration.zero);

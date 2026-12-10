@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nested/nested.dart';
@@ -191,12 +190,12 @@ class ScriptableGateway implements AuthTokenGateway {
       case AuthTokenSuccess(:final token, :final expirationTime):
         return RefreshedAuthToken(token: token, expirationTime: expirationTime);
       case AuthTokenTerminalFailure(:final code):
-        throw FirebaseAuthException(code: code);
+        throw AuthTokenTerminalException(code);
       case AuthTokenTransientFailure():
         // Non-terminal failures reach AuthService exactly as a real
-        // Firebase network error would: an exception that is not in the
-        // terminal set, classified transient by the production mapper.
-        throw FirebaseAuthException(code: 'network-request-failed');
+        // network error would: an exception that is not terminal, classified
+        // transient by the production mapper.
+        throw StateError('network-request-failed');
       case _:
         return null;
     }

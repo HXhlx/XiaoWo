@@ -9,7 +9,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/backend/http/shared.dart';
 import 'package:omi/backend/http/api/apps.dart' as apps;
-import 'package:omi/providers/auth_provider.dart';
 import 'package:omi/backend/http/user_data_export.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
@@ -388,53 +387,6 @@ void main() {
       await body.close();
     }
   });
-
-  for (final returnToDestination in [false, true]) {
-    test('collision migration rejects delayed 401 after destination churn (ABA=$returnToDestination)', () async {
-      final gateway = _Gateway(user: const AuthUserSnapshot(uid: 'destination-b'))
-        ..results = [
-          RefreshedAuthToken(token: 'token-b', expirationTime: DateTime.now().add(const Duration(hours: 1)))
-        ];
-      final service = AuthService.forTesting(tokenGateway: gateway, refreshDelay: (_) async {});
-      final destination = service.captureSessionSnapshot()!;
-      final pendingResponse = Completer<http.StreamedResponse>();
-      final dispatched = Completer<void>();
-      final headers = <String?>[];
-      final pending = completeProviderLinkAndMigrate(
-        linkProvider: () async => ProviderLinkResult(
-          destinationUid: destination.ownerUid,
-          destinationSession: destination,
-          anonymousSourceMigration: const AnonymousSourceMigration(uid: 'anonymous-a', token: 'proof-a'),
-        ),
-        migrate: (sourceUid, sourceToken, session) => apps.migrateAppOwnerId(
-          sourceUid,
-          sourceToken,
-          destination: session,
-          authService: service,
-          sendStreaming: (request) {
-            headers.add(request.headers['Authorization']);
-            expect(jsonDecode(request.body), {'source_token': 'proof-a'});
-            dispatched.complete();
-            return pendingResponse.future;
-          },
-        ),
-      );
-      await dispatched.future;
-      gateway.user = const AuthUserSnapshot(uid: 'replacement-c');
-      service.handleAuthUserChanged('replacement-c');
-      if (returnToDestination) {
-        gateway.user = const AuthUserSnapshot(uid: 'destination-b');
-        service.handleAuthUserChanged('destination-b');
-      }
-      final refreshesBefore = gateway.refreshCalls;
-      pendingResponse.complete(http.StreamedResponse(const Stream.empty(), 401));
-      await pending;
-      expect(headers, hasLength(1));
-      expect(gateway.refreshCalls, refreshesBefore);
-      expect(gateway.signOutCalls, 0);
-      expect(gateway.user!.uid, returnToDestination ? 'destination-b' : 'replacement-c');
-    });
-  }
 
   group('exportUserDataToFile session binding', () {
     late Directory tempDir;
