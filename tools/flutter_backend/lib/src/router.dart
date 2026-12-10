@@ -1703,7 +1703,32 @@ class Api {
             ),
           );
         }
-        _conversations.appendSegments(targetId, segs);
+        // D-B7c-6: a continuing chunk's segments are timed relative to its OWN
+        // 60 s WAL, so appending them verbatim replays [0..60] on top of the
+        // first chunk's [0..60] — duplicate lines at the same start plus the
+        // overlapping windows the B7c run saw. Offset this chunk's segments by
+        // the existing transcript's last end (the sync lane already does this at
+        // its append), so the merged transcript reads one continuous timeline.
+        final existingSegs = _conversations.segments(targetId);
+        final offset = existingSegs.isEmpty ? 0.0 : existingSegs.last.end;
+        _conversations.appendSegments(targetId, [
+          for (final s in segs)
+            if (offset == 0)
+              s
+            else
+              TranscriptSegment(
+                text: s.text,
+                isUser: s.isUser,
+                start: offset + s.start,
+                end: offset + s.end,
+                speaker: s.speaker,
+                speakerId: s.speakerId,
+                personId: s.personId,
+                id: s.id,
+                speakerIdScope: s.speakerIdScope,
+                speakerLabelSource: s.speakerLabelSource,
+              ),
+        ]);
       }
       // D-B7b-5: the on-device phone lane now hands us the WAL files it
       // transcribed. Reference them (no second copy) so the conversation has
