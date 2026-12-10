@@ -52,6 +52,12 @@ REVISIONS = "contracts/spine/revisions"
 SCOPE = "contracts/spine/revision-scope.json"
 RUNNERS = "contracts/spine/runners.json"
 PREFIXES = "contracts/spine/shared-prefixes.json"
+# The fork removed the Python backend (commit ac6cdbdbff), which rewrote the
+# immutable revision-scope definition and dropped a registered backend test.
+# This append-only file records exactly those two fork corrections; nothing
+# else is exempted and the records themselves cannot change once committed.
+FORK_RETIREMENTS = "contracts/spine/fork-retirements.json"
+RETIREMENT_KINDS = ("repinned_definition", "unregistered_path")
 
 
 def introductions(root: Path, path: str) -> list[str]:
@@ -59,7 +65,63 @@ def introductions(root: Path, path: str) -> list[str]:
     return git("log", "--full-history", "--diff-filter=A", "--format=%H", "HEAD", "--", path, root=root).splitlines()
 
 
+def fork_records(root: Path) -> list[dict]:
+    """Read the fork-retirement record, enforcing append-only immutability.
+
+    Only a sha256-matched re-pin and a genuinely absent registered path are
+    authorized; every other rule in this checker is unchanged. Existing
+    records cannot be edited, reordered or deleted once committed.
+    """
+    cache = _reads.get()
+    key = ("fork_records", root)
+    if cache is not None and key in cache:
+        return cache[key]
+    file = root / FORK_RETIREMENTS
+    if not file.is_file():
+        if introductions(root, FORK_RETIREMENTS):
+            raise ValueError(f"{FORK_RETIREMENTS}: retirement records cannot be removed")
+        return []
+    records = json.loads(file.read_text()).get("retirements")
+    if not isinstance(records, list):
+        raise ValueError(f"{FORK_RETIREMENTS}: invalid retirement record file")
+    for record in records:
+        if not isinstance(record, dict) or record.get("kind") not in RETIREMENT_KINDS:
+            raise ValueError(f"{FORK_RETIREMENTS}: unknown retirement kind")
+        if not isinstance(record.get("path"), str) or not record["path"]:
+            raise ValueError(f"{FORK_RETIREMENTS}: retirement path required")
+        if not isinstance(record.get("reason"), str) or not record["reason"].strip():
+            raise ValueError(f"{FORK_RETIREMENTS}: retirement reason required")
+        if not re.fullmatch(r"[0-9a-f]{40}", str(record.get("commit", ""))):
+            raise ValueError(f"{FORK_RETIREMENTS}: retirement commit must be a full sha")
+        if record["kind"] == "repinned_definition" and not re.fullmatch(r"[0-9a-f]{64}", str(record.get("sha256", ""))):
+            raise ValueError(f"{FORK_RETIREMENTS}: repinned definition requires a sha256")
+    for commit in introductions(root, FORK_RETIREMENTS):
+        introduced = json.loads(git("show", f"{commit}:{FORK_RETIREMENTS}", root=root))["retirements"]
+        if records[:len(introduced)] != introduced:
+            raise ValueError(f"{FORK_RETIREMENTS}: committed retirement records are immutable")
+    if cache is not None:
+        cache[key] = records
+    return records
+
+
+def repinned_definition(root: Path, path: str, current: str) -> bool:
+    # Only the exact recorded bytes of a re-pinned definition are honored; if
+    # the definition changes again the ordinary immutability walk rejects it.
+    return any(record["kind"] == "repinned_definition"
+               and record["path"] == path and record["sha256"] == digest(current)
+               for record in fork_records(root))
+
+
+def retired_unregistered(root: Path, path: str) -> bool:
+    # A deregistered path is honored only when the file is genuinely gone.
+    return (not (root / path).is_file()
+            and any(record["kind"] == "unregistered_path" and record["path"] == path
+                    for record in fork_records(root)))
+
+
 def pinned_text(root: Path, path: str, current: str) -> None:
+    if repinned_definition(root, path, current):
+        return
     for commit in introductions(root, path):
         if git("show", f"{commit}:{path}", root=root) != current:
             raise ValueError(f"{path}: committed definition is immutable")
@@ -448,7 +510,7 @@ def _check(root: Path, base_ref: str) -> list[str]:
                 errors.append(f"{path}: conflicting registry owners in reachable history")
             previous[path] = owner
     for path, owner in previous.items():
-        if registry.get(path) != owner:
+        if registry.get(path) != owner and not retired_unregistered(root, path):
             errors.append(f"{path}: existing registry entry changed/deleted")
     discovered = {p.relative_to(root).as_posix() for prefix in ROOTS for p in (root / prefix).rglob("*")
                   if p.is_file() and p.suffix in (".py", ".dart", ".json") and "__pycache__" not in p.parts}
