@@ -38,7 +38,6 @@ test/widgets/play_billing_plans_sheet_test.dart  # Android Play billing; localFo
 test/widgets/session_expired_reauthentication_test.dart  # session reauth; localFork has no accounts
 test/widgets/settings/settings_structure_test.dart  # settings structure with account/plan rows localFork hides
 test/widgets/settings/settings_upgrade_row_test.dart  # settings upgrade row; localFork hides upgrade
-test/widgets/sign_in_toast_clearance_test.dart  # sign-in toast; localFork has no sign-in
 test/widgets/storefront_checkout_handoff_test.dart  # storefront checkout handoff; localFork has no storefront
 test/widgets/task_delivery_test.dart  # task delivery via integrations; localFork hides integrations
 test/widgets/task_export_destination_test.dart  # task Export button guarded by !localFork
