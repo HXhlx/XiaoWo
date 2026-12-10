@@ -356,4 +356,4 @@ String walName(int epochSeconds) => 'audio_phone_opus_16000_1_fs60_$epochSeconds
 /// after the epoch (B7c evidence), so the sync-merge path is exercised on the
 /// exact names that previously broke it (D-B7c-1).
 String walNameMicro(int epochSeconds, int micro) =>
-    'audio_omimobilebatchcf266998e45444afa5dd9a30a6a60ccb_opus_fs320_16000_1_fs320_${epochSeconds}.$micro.bin';
+    'audio_omimobilebatchcf266998e45444afa5dd9a30a6a60ccb_opus_fs320_16000_1_fs320_$epochSeconds.$micro.bin';
