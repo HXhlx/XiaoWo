@@ -1,10 +1,8 @@
-import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
 import 'package:omi/pages/onboarding/widgets/onboarding_card.dart';
@@ -15,7 +13,8 @@ import 'package:omi/utils/l10n_extensions.dart';
 class AuthComponent extends StatefulWidget {
   final VoidCallback onSignIn;
 
-  /// Host tests cannot set [Platform.isIOS]; this renders the Apple button there.
+  /// Kept for existing call sites; the Apple button it once gated was removed
+  /// with the external SDK.
   @visibleForTesting
   final bool? debugShowAppleSignIn;
 
@@ -97,88 +96,9 @@ class _AuthComponentState extends State<AuthComponent> {
                     SizedBox(key: _buttonsTop, width: double.infinity),
 
                     // Sign in buttons
-                    if (!provider.isLocalDevProfile &&
-                        (widget.debugShowAppleSignIn ?? (Platform.isIOS || Platform.isAndroid))) ...[
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(minWidth: double.infinity, minHeight: 56),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            OmiHaptics.selection();
-                            provider.onAppleSignIn(widget.onSignIn);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: OmiColors.accent,
-                            foregroundColor: OmiColors.onAccent,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-                          ),
-                          child: Padding(
-                            // Wrapped labels keep space above and below; one line still fits in 56 pt.
-                            padding: const EdgeInsets.symmetric(vertical: OmiSpacing.sm),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const FaIcon(FontAwesomeIcons.apple, size: 24),
-                                const SizedBox(width: 8),
-                                Flexible(
-                                  child: Text(
-                                    context.l10n.signInWithApple,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: 'Manrope',
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                    ],
-
-                    // Google sign in button
-                    if (!provider.isLocalDevProfile)
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(minWidth: double.infinity, minHeight: 56),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            OmiHaptics.selection();
-                            provider.onGoogleSignIn(widget.onSignIn);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: OmiColors.accent,
-                            foregroundColor: OmiColors.onAccent,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-                          ),
-                          child: Padding(
-                            // Wrapped labels keep space above and below; one line still fits in 56 pt.
-                            padding: const EdgeInsets.symmetric(vertical: OmiSpacing.sm),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const FaIcon(FontAwesomeIcons.google, size: 20),
-                                const SizedBox(width: 8),
-                                Flexible(
-                                  child: Text(
-                                    context.l10n.signInWithGoogle,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                        fontSize: 18, fontWeight: FontWeight.w600, fontFamily: 'Manrope'),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-
-                    // Local development sign-in. Only rendered for a local_dev
-                    // build: community builds cannot complete a real OAuth flow,
-                    // because provider OAuth clients are bound to the official
-                    // bundle id and a community build is signed with a suffixed
-                    // one. Never shown in a production-family build.
+                    // The external OAuth providers (Apple/Google) were removed
+                    // with the SDK (owner's 2026-12-09 decision). Only the local
+                    // development sign-in remains for a local_dev build.
                     if (provider.isLocalDevProfile) ...[
                       const SizedBox(height: 12),
                       ConstrainedBox(
