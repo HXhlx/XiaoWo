@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:geolocator/geolocator.dart';
 
 import 'package:omi/backend/schema/geolocation.dart';
 import 'package:omi/services/capture/conversation_location_capture.dart';
+import 'package:omi/services/capture/location_types.dart';
 
 void main() {
   test('capture without upload defers the compatibility write', () async {
@@ -152,6 +152,97 @@ void main() {
     expect((await capture.captureAndUpload())?.latitude, 1);
   });
 
+  // The owner's requirement: a missing fix, a refused permission, or a timeout never blocks a
+  // recording. Each case returns null and never throws, so the caller's recording start proceeds.
+  group('never blocks recording', () {
+    test('no position at all returns null without throwing', () async {
+      final capture = ConversationLocationCapture(
+        isLocationServiceEnabled: () async => true,
+        checkPermission: () async => LocationPermission.always,
+        getCurrentPosition: () => Completer<Position>().future,
+        getLastKnownPosition: () async => null,
+        upload: (_) async => true,
+        currentPositionTimeout: const Duration(milliseconds: 1),
+        totalTimeout: const Duration(milliseconds: 10),
+      );
+      expect(await capture.captureAndUpload(), isNull);
+    });
+
+    test('only a stale last-known fix is ignored and returns null', () async {
+      final capture = ConversationLocationCapture(
+        isLocationServiceEnabled: () async => true,
+        checkPermission: () async => LocationPermission.always,
+        getCurrentPosition: () => Completer<Position>().future,
+        getLastKnownPosition: () async => _position(latitude: 1, longitude: 2, timestamp: DateTime.utc(2026, 7, 21)),
+        upload: (_) async => true,
+        currentPositionTimeout: const Duration(milliseconds: 1),
+        totalTimeout: const Duration(milliseconds: 10),
+        now: () => DateTime.utc(2026, 7, 21, 0, 30),
+      );
+      expect(await capture.captureAndUpload(), isNull);
+    });
+
+    test('a fresh last-known fix is used without a current fix', () async {
+      var currentCalls = 0;
+      final capture = ConversationLocationCapture(
+        isLocationServiceEnabled: () async => true,
+        checkPermission: () async => LocationPermission.always,
+        getCurrentPosition: () {
+          currentCalls++;
+          return Completer<Position>().future;
+        },
+        getLastKnownPosition: () async => _position(latitude: 5, longitude: 6, timestamp: DateTime.utc(2026, 7, 21)),
+        upload: (_) async => true,
+        now: () => DateTime.utc(2026, 7, 21, 0, 1),
+      );
+      final result = await capture.captureAndUpload();
+      expect(result?.latitude, 5);
+      expect(result?.captureSource, 'last_known_position');
+      expect(currentCalls, 0);
+    });
+
+    test('a refused permission returns null without prompting or throwing', () async {
+      var requests = 0;
+      final capture = ConversationLocationCapture(
+        isLocationServiceEnabled: () async => true,
+        checkPermission: () async => LocationPermission.deniedForever,
+        requestPermission: () async {
+          requests++;
+          return LocationPermission.denied;
+        },
+        getCurrentPosition: () async => _position(latitude: 1, longitude: 2),
+        getLastKnownPosition: () async => null,
+        upload: (_) async => true,
+      );
+      expect(await capture.captureAndUpload(), isNull);
+      expect(requests, 0);
+    });
+
+    test('a timeout returns null while the recording continues', () async {
+      final capture = ConversationLocationCapture(
+        isLocationServiceEnabled: () async => true,
+        checkPermission: () async => LocationPermission.always,
+        getCurrentPosition: () => Completer<Position>().future,
+        getLastKnownPosition: () async => null,
+        upload: (_) async => true,
+        currentPositionTimeout: const Duration(milliseconds: 5),
+        totalTimeout: const Duration(milliseconds: 10),
+      );
+      expect(await capture.captureAndUpload(), isNull);
+    });
+
+    test('a disabled location service returns null without throwing', () async {
+      final capture = ConversationLocationCapture(
+        isLocationServiceEnabled: () async => false,
+        checkPermission: () async => LocationPermission.always,
+        getCurrentPosition: () async => _position(latitude: 1, longitude: 2),
+        getLastKnownPosition: () async => null,
+        upload: (_) async => true,
+      );
+      expect(await capture.captureAndUpload(), isNull);
+    });
+  });
+
   test('shares one deadline between capture and compatibility upload', () async {
     final uploadStarted = Completer<void>();
     var uploadCompleted = false;
@@ -218,10 +309,5 @@ Position _position({required double latitude, required double longitude, DateTim
     timestamp: timestamp ?? DateTime.utc(2026, 7, 21),
     accuracy: 8,
     altitude: 220,
-    altitudeAccuracy: 2,
-    heading: 0,
-    headingAccuracy: 0,
-    speed: 0,
-    speedAccuracy: 0,
   );
 }

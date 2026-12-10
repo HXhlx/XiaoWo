@@ -354,6 +354,12 @@ final class QuickActionsIconPatcher: NSObject {
           NSLog("[OmiBle] BLE Pigeon APIs registered successfully")
       }
 
+      // Foreground location (CLLocationManager). Foreground-only; replaces the geolocator plugin.
+      do {
+          let locationApi = LocationHostApiImpl()
+          LocationHostApiSetup.setUp(binaryMessenger: messenger, api: locationApi)
+      }
+
       // Apple's accessory picker, migration and removal (iOS 18+; reports unsupported elsewhere).
       accessorySetupPlugin = OmiAccessorySetupPlugin(messenger: messenger)
 
