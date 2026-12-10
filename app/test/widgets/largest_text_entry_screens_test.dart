@@ -179,6 +179,5 @@ void main() {
         .map((box) => box.top)
         .toSet();
     expect(lines, hasLength(1), reason: 'the plan name breaks across lines');
-    expect(find.text('Manage Plan'), findsOneWidget);
   });
 }

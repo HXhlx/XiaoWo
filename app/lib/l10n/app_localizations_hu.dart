@@ -744,9 +744,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get remembering => 'Emlékezés';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Csomag kezelése';
 
   @override
@@ -764,14 +761,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get upgrade => 'Frissítés';
-
-  @override
-  String get upgradeToUnlimited => 'Frissítés Omi Pro-ra';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Csomagod $limit ingyenes percet tartalmaz havonta. Frissíts a korlátlan használathoz.';
-  }
 
   @override
   String get shareStatsMessage =>
@@ -4419,9 +4408,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Az éves csomagra való frissítése már ütemezve van';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Ön a Korlátlan csomagban van.';
-
-  @override
   String planEndedOn(String date) {
     return 'A csomagja $date-án lejárt.\nIratkozzon fel újra most - azonnal felszámítjuk az új számlázási időszakot.';
   }
@@ -4455,9 +4441,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Korlátlan beszélgetések';
-
-  @override
   String get askOmiAnything => 'Kérdezzen 小蜗-tól bármit az életéről';
 
   @override
@@ -4474,9 +4457,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Ellenőrizd a kapcsolatot, és próbáld újra.';
-
-  @override
-  String get useFreePlan => 'Ingyenes csomag használata';
 
   @override
   String get continueText => 'Folytatás';
@@ -13052,28 +13032,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get paywallRecommended => 'Ajánlott';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Összes csomag megtekintése';
-
-  @override
-  String get paywallComparePlans => 'Csomagok megtekintése';
-
-  @override
-  String get paywallYourPlan => 'Az Ön csomagja';
-
-  @override
   String get paywallNotNow => 'Most nem';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13211,9 +13170,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Soha többé ne maradj le egyetlen szóról sem.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13224,136 +13180,6 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/év',
-        'other': '/hónap',
-      },
-    );
-    return '$days nap ingyen, utána $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Így működik az ingyenes próbaidőszakod.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Unlimited összefoglalók, örökre megőrizve';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Minden beszélgetésből tiszta összefoglaló készül a következő lépésekkel, így semmi sem marad ki.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Kategóriájában legjobb átírás';
-
-  @override
-  String get paywallTrialChipDetails => 'Több részletet rögzít';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Megkülönbözteti a beszélőket';
-
-  @override
-  String get paywallTrialChipNoise => 'Zajos szobákban is működik';
-
-  @override
-  String get paywallTrialChipAccents => 'Kezeli az akcentusokat';
-
-  @override
-  String get paywallTrialChipJargon => 'Ismeri a szakzsargont és a neveket';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Beszélők nevei, automatikusan felismerve';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Unlimited kérdések, minden beszélgetésben';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Készíts egy követő e-mailt ebből a megbeszélésből.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Van valami ellentmondás azzal, amit John mondott kedden?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Találj bármit, ami lelassíthat minket.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Működik a kedvenc alkalmazásaiddal';
-
-  @override
-  String get paywallTrialTodayTitle => 'Ma';
-
-  @override
-  String get paywallTrialTodayBody => 'Minden fel van oldva a Pro-ban.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days nap ingyen';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days nap Omi Pro, tőlünk.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return '$days nap múlva';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'A próbaidőszak lejár. Terhelésre kerül a számlád, hacsak nem mondod le.';
-
-  @override
-  String get paywallTrialFeatureModels => 'A legújabb AI modellek';
-
-  @override
-  String get paywallTrialProofLabel => 'Mit mondanak mások';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Unlimited Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Havi számlázás';
-
-  @override
-  String get paywallTrialBilledYearly => 'Éves számlázás';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Kezdd el $price-ért';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Van Omi Pro kódod? Add meg a következő képernyőn.';
-
-  @override
-  String get paywallTrialCancelNote => 'Bármikor lemondható. Nincsenek díjak, nincsenek büntetések.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Még nem állsz készen egy egész évre?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Kezdd inkább havi csomaggal. Ugyanúgy $days nap ingyen, utána havi $price. Bármikor lemondható.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Havi csomag kipróbálása ingyen';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Elindult az Omi Pro $days napos ingyenes próbaverziója.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Bármikor lemondható.';
 
   @override
   String get connectAnAgent => 'Ügynök csatlakoztatása';
@@ -14436,29 +14262,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Kész? Nyomd meg újra a gombot a küldéshez.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Próbáld ki az 小蜗 Prót $days napig ingyen';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Az indításhoz adj meg egy kártyát. Ma nem fizetsz semmit.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return '$days nap után a fizetős előfizetés az alábbi áron indul, hacsak nem mondod le előtte. Lemondás: Beállítások > Előfizetés és használat.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Kérem a $days napos próbát';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Indítsd el a $days napos ingyenes próbát';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Kapcsold be az 小蜗t';
 
   @override
@@ -14466,9 +14269,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get walkthroughBackgroundRecordingNote => 'Ennyi. Az 小蜗 a háttérben tovább rögzíti a beszélgetéseidet.';
-
-  @override
-  String get noThanks => 'Nem, köszönöm';
 
   @override
   String get recapInTheBackground => 'A háttérben';
@@ -15525,9 +15325,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get couldNotStartRecording => 'Nem sikerült elindítani a felvételt.';
 
   @override
-  String get restorePurchasesFailed => 'Nem sikerült ellenőrizni a csomagodat.';
-
-  @override
   String get firmwareCheckFailed => 'Nem sikerült ellenőrizni a frissítéseket.';
 
   @override
@@ -15661,25 +15458,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Megnézem';
-
-  @override
-  String get playManageSubscription => 'Előfizetés kezelése';
-
-  @override
-  String get playBilledByGoogle => 'A számlázás a Google Playen keresztül történik';
-
-  @override
-  String get playPurchasePending => 'A fizetés függőben van. Az Omi Pro akkor indul, amikor a Google Play megerősíti.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Ez a Google Play-vásárlás egy másik 小蜗-fiókhoz tartozik.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'Még nem tudtuk megerősíteni a vásárlást. Automatikusan újrapróbáljuk.';
-
-  @override
-  String get playRenewalTerms =>
-      'Lemondásig automatikusan megújul a feltüntetett áron. Bármikor kezelheted vagy lemondhatod a Google Playen.';
 
   @override
   String get playPaidAppUnavailable => 'Androidon nem érhető el';
@@ -16148,16 +15926,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstMemoryGotYourVoice => 'Felismertük a hangod';
 
   @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/hó';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Takaríts meg $percent%-ot';
-  }
-
-  @override
   String get deviceOnboardingEndConversationSaved => 'Mentve. Új beszélgetés indult.';
 
   @override
@@ -16314,11 +16082,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Nézd, ahogy a szavaid megjelennek beszéd közben.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Ha ma kezded, az első terhelés kb. $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Törlés erről a telefonról';

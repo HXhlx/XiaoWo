@@ -917,10 +917,6 @@
     "@remembering": {
         "description": "Remembering stat title"
     },
-    "unlimitedPlan": "Omi Pro",
-    "@unlimitedPlan": {
-        "description": "Unlimited plan name"
-    },
     "managePlan": "منصوبہ منیج کریں",
     "@managePlan": {
         "description": "Manage plan button"
@@ -956,20 +952,6 @@
     "upgrade": "اپ گریڈ کریں",
     "@upgrade": {
         "description": "Upgrade button"
-    },
-    "upgradeToUnlimited": "Omi Pro میں اپ گریڈ کریں",
-    "@upgradeToUnlimited": {
-        "description": "Message shown on locked memory items"
-    },
-    "basicPlanDesc": "آپ کے منصوبے میں {limit} مفت منٹ فی ماہ شامل ہیں۔ غیر محدود جانے کے لیے اپ گریڈ کریں۔",
-    "@basicPlanDesc": {
-        "description": "Basic plan description",
-        "placeholders": {
-            "limit": {
-                "type": "int",
-                "example": "60"
-            }
-        }
     },
     "shareStatsMessage": "اپنے 小蜗 کے اعدادوشمار شیئر کر رہے ہیں! (omi.me - آپ کا ہمیشہ چالو AI معاون)",
     "@shareStatsMessage": {
@@ -5047,10 +5029,6 @@
     "@upgradeAlreadyScheduled": {
         "description": "Message when upgrade is already scheduled"
     },
-    "youAreOnUnlimitedPlan": "آپ لامحدود منصوبے پر ہیں۔",
-    "@youAreOnUnlimitedPlan": {
-        "description": "Message showing user is on unlimited plan"
-    },
     "planEndedOn": "آپ کا منصوبہ {date} کو ختم ہو گیا۔\nاب دوبارہ رکنیت حاصل کریں - نیا بلنگ مدت کے لیے فوری طور پر چارج کیا جائے گا۔",
     "@planEndedOn": {
         "description": "Message when plan has ended",
@@ -5088,10 +5066,6 @@
             }
         }
     },
-    "unlimitedConversations": "لامحدود گفتگو",
-    "@unlimitedConversations": {
-        "description": "Feature: unlimited conversations"
-    },
     "askOmiAnything": "اپنی زندگی کے بارے میں 小蜗 سے کچھ بھی پوچھیں",
     "@askOmiAnything": {
         "description": "Feature: ask 小蜗 anything"
@@ -5115,10 +5089,6 @@
     "checkConnectionTryAgain": "اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "@checkConnectionTryAgain": {
         "description": "Message to check connection"
-    },
-    "useFreePlan": "مفت منصوبہ استعمال کریں",
-    "@useFreePlan": {
-        "description": "Button to use free plan"
     },
     "continueText": "جاری رکھیں",
     "@continueText": {
@@ -11373,14 +11343,7 @@
     "reviewProposalConflict": "Dream کی تجویز کے بعد یہ بدل گیا، اس لیے کچھ بھی لاگو نہیں کیا گیا۔",
     "itemLinkListTitle": "{count, plural, =0{کوئی آئٹم نہیں} =1{1 آئٹم} other{{count} آئٹمز}}",
     "paywallRecommended": "تجویز کردہ",
-    "paywallNoPlans": "Plans aren't available right now. Try again in a minute.",
-    "paywallOtherPlans": "تمام پلان دیکھیں",
-    "paywallComparePlans": "پلان دیکھیں",
-    "paywallYourPlan": "آپ کا پلان",
     "paywallNotNow": "ابھی نہیں",
-    "paywallTryAgain": "Try again",
-    "paywallManageBilling": "Manage billing",
-    "paywallLoadError": "Couldn't load plans. Check your connection and try again.",
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
@@ -11423,44 +11386,7 @@
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
     "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
-    "paywallOutlineHeadline": "اب ایک لفظ بھی نہ چھوڑیں۔",
     "billingRecurringPrice": "{price}{interval, select, year{/سال} other{/مہینہ}}",
-    "billingTrialPrice": "{days} دن مفت، پھر {price}{interval, select, year{/سال} other{/مہینہ}}",
-    "paywallTrialBrand": "Omi Pro",
-    "paywallTrialHeadline": "آپ کا مفت ٹرائل کیسے کام کرتا ہے یہ یہاں ہے۔",
-    "paywallTrialSlideSummariesTitle": "Unlimited خلاصے، ہمیشہ کے لیے محفوظ",
-    "paywallTrialSlideSummariesBody": "ہر گفتگو اگلے اقدامات کے ساتھ ایک صاف خلاصہ بن جاتی ہے، تاکہ کچھ بھی چھوٹ نہ جائے۔",
-    "paywallTrialSlideTranscriptionTitle": "بہترین ٹرانسکرپشن",
-    "paywallTrialChipDetails": "مزید تفصیلات پکڑتا ہے",
-    "paywallTrialChipSpeakers": "بولنے والوں کی پہچان کرتا ہے",
-    "paywallTrialChipNoise": "شور والے کمروں میں کام کرتا ہے",
-    "paywallTrialChipAccents": "لہجوں کو سنبھالتا ہے",
-    "paywallTrialChipJargon": "آپ کی اصطلاحات اور ناموں کو جانتا ہے",
-    "paywallTrialSlideSpeakersTitle": "بولنے والوں کے نام، خودکار طور پر پتہ لگائے گئے",
-    "paywallTrialSlideAskTitle": "Unlimited سوالات، ہر گفتگو میں",
-    "paywallTrialBubbleFollowUp": "اس میٹنگ سے ایک فالو اپ ای میل کا مسودہ تیار کریں۔",
-    "paywallTrialBubbleConflicts": "کیا منگل کو جان نے جو کہا اس سے کوئی تضاد ہے؟",
-    "paywallTrialBubbleBlockers": "ایسی کوئی بھی چیز تلاش کریں جو ہمیں سست کر سکتی ہے۔",
-    "paywallTrialSlideAppsTitle": "آپ کی پسندیدہ ایپس کے ساتھ کام کرتا ہے",
-    "paywallTrialTodayTitle": "آج",
-    "paywallTrialTodayBody": "Pro میں سب کچھ کھلا ہے۔",
-    "paywallTrialFreeDaysTitle": "+ {days} دن مفت",
-    "paywallTrialFreeDaysBody": "{days} دن Omi Pro، ہماری طرف سے۔",
-    "paywallTrialInDaysTitle": "{days} دنوں میں",
-    "paywallTrialEndsBody": "ٹرائل ختم ہو جائے گا۔ اگر آپ منسوخ نہیں کرتے تو آپ سے چارج کیا جائے گا۔",
-    "paywallTrialFeatureModels": "جدید ترین AI ماڈلز",
-    "paywallTrialProofLabel": "لوگ کیا کہتے ہیں",
-    "paywallTrialFeatureAsk": "Unlimited Ask 小蜗",
-    "paywallTrialBilledMonthly": "ماہانہ بل کیا جائے گا",
-    "paywallTrialBilledYearly": "سالانہ بل کیا جائے گا",
-    "paywallTrialCta": "{price} میں شروع کریں",
-    "paywallTrialCodeHint": "Omi Pro کوڈ ہے؟ اسے اگلی اسکرین پر درج کریں۔",
-    "paywallTrialCancelNote": "کسی بھی وقت منسوخ کریں۔ کوئی فیس نہیں، کوئی جرمانہ نہیں۔",
-    "paywallMonthlyFallbackTitle": "پورے سال کے لیے ابھی تیار نہیں؟",
-    "paywallMonthlyFallbackTrialBody": "اس کے بجائے ماہانہ سے شروع کریں۔ وہی {days} دن مفت، پھر {price} ماہانہ۔ کسی بھی وقت منسوخ کریں۔",
-    "paywallMonthlyFallbackTrialCta": "ماہانہ مفت آزمائیں",
-    "paywallTrialStarted": "Omi Pro کا آپ کا {days} روزہ مفت ٹرائل شروع ہو گیا ہے۔",
-    "paywallCancelAnytime": "کسی بھی وقت منسوخ کریں۔",
     "connectAnAgent": "ایجنٹ کو جوڑیں",
     "connectAnAgentSubtitle": "Claude، ChatGPT، Codex یا کسی بھی ایجنٹ کے لیے سیٹ اپ پرامپٹ حاصل کریں",
     "syncCardSyncingAmount": "{amount} آڈیو سنک ہو رہا ہے",
@@ -11766,15 +11692,9 @@
     "deviceOnboardingAskNowTitle": "اپنا سوال پوچھیں",
     "deviceOnboardingAskNowSubtitle": "بلند آواز میں کہیں۔ 小蜗 سن رہا ہے۔",
     "deviceOnboardingPressAgainHint": "ہو گیا؟ بھیجنے کے لیے بٹن دوبارہ دبائیں۔",
-    "trialUpsellTitle": "Omi Pro کو {days} دن مفت آزمائیں",
-    "trialUpsellCardNote": "شروع کرنے کے لیے کارڈ شامل کریں۔ آج آپ کچھ ادا نہیں کریں گے۔",
-    "trialUpsellRenewalTerms": "{days} دن بعد، اگر آپ پہلے منسوخ نہ کریں تو نیچے دی گئی قیمت پر آپ کا ادا شدہ منصوبہ شروع ہو جائے گا۔ ترتیبات میں، پھر منصوبہ اور استعمال میں منسوخ کریں۔",
-    "trialUpsellClaim": "میرا {days} دن کا ٹرائل لیں",
-    "settingsUpgradeTrialSubtitle": "اپنا {days} دن کا مفت ٹرائل شروع کریں",
     "pairingPowerOnTitle": "اپنا 小蜗 آن کریں",
     "pairingPowerOnSubtitle": "بٹن ایک بار دبائیں اور فون کے قریب رکھیں۔",
     "walkthroughBackgroundRecordingNote": "بس اتنا ہی۔ 小蜗 پس منظر میں آپ کی گفتگو ریکارڈ کرتا رہے گا۔",
-    "noThanks": "نہیں، شکریہ",
     "recapInTheBackground": "پس منظر میں",
     "retentionOfferAccept": "{percent}% رعایت کے ساتھ رہیں",
     "retentionOfferBody": "رہیں اور ہر ماہ {price} ادا کریں، اگلے {months} مہینے۔",
@@ -12176,7 +12096,6 @@
     "finishFailed": "درخواست مکمل نہیں ہو سکی۔ آپ کی آڈیو محفوظ ہے۔",
     "micBlockedCannotRecord": "ریکارڈ کرنے کے لیے مائیکروفون کی اجازت دیں۔",
     "couldNotStartRecording": "ریکارڈنگ شروع نہیں ہو سکی۔",
-    "restorePurchasesFailed": "آپ کے پلان کی تصدیق نہیں ہو سکی۔",
     "firmwareCheckFailed": "اپ ڈیٹ کی جانچ نہیں ہو سکی۔",
     "conversationStillPublic": "یہ ابھی بھی لنک کے ذریعے شیئر ہے۔",
     "goalSaveFailed": "آپ کا ہدف محفوظ نہیں ہو سکا۔",
@@ -12218,12 +12137,6 @@
     "quietPayerTitle": "5 دن سے کوئی ریکارڈنگ نہیں",
     "quietPayerMessage": "اپنا 小蜗 چیک کریں۔",
     "quietPayerCheck": "چیک کریں",
-    "playManageSubscription": "سبسکرپشن کا انتظام کریں",
-    "playBilledByGoogle": "Google Play کے ذریعے بل کیا جاتا ہے",
-    "playPurchasePending": "آپ کی ادائیگی زیر التواء ہے۔ Google Play کی تصدیق ہوتے ہی Omi Pro شروع ہو جائے گا۔",
-    "playPurchaseOtherAccount": "یہ Google Play خریداری کسی دوسرے 小蜗 اکاؤنٹ کی ہے۔",
-    "playPurchaseNotConfirmed": "ہم ابھی آپ کی خریداری کی تصدیق نہیں کر سکے۔ ہم خود بخود دوبارہ کوشش کریں گے۔",
-    "playRenewalTerms": "منسوخ کرنے تک دکھائی گئی قیمت پر خودکار طور پر تجدید ہوتی ہے۔ Google Play میں کسی بھی وقت انتظام یا منسوخ کریں۔",
     "playPaidAppUnavailable": "Android پر دستیاب نہیں",
     "pageNotAvailableInApp": "یہ صفحہ ایپ میں دستیاب نہیں ہے۔",
     "shopOrderPlacedCheckEmail": "آرڈر دے دیا گیا۔ تصدیق کے لیے اپنی ای میل دیکھیں۔",
@@ -12297,7 +12210,6 @@
     "deviceOnboardingDoubleTapMute": "میوٹ / ان میوٹ",
     "consentPromisesTitle": "آپ کی گفتگو آپ ہی کی رہتی ہے",
     "firstMemoryGotYourVoice": "آپ کی آواز پہچان لی گئی",
-    "paywallTrialPerMonth": "{price}/ماہ",
     "firstMemoryKeepTalking": "بات کرتے رہیں…",
     "pairingPickerClosed": "پیئرنگ ونڈو بند کر دی گئی۔",
     "syncCardNoNewRecordings": "سنک کرنے کے لیے کوئی نئی ریکارڈنگ نہیں",
@@ -12305,7 +12217,6 @@
     "pairingSetupFailed": "سیٹ اپ مکمل نہیں ہوا۔ اپنی ڈیوائس کو فون کے قریب رکھیں اور دوبارہ کوشش کریں۔",
     "consentPromiseOpenSource": "小蜗 اوپن سورس ہے، اس لیے کوئی بھی دیکھ سکتا ہے کہ یہ کیا کرتا ہے۔",
     "deviceCatchUpFromOmi": "آپ کے 小蜗 سے",
-    "paywallTrialSavePercent": "{percent}% بچائیں",
     "localAudioKeepDays": "{days} دن",
     "permissionPrimingNotificationsSample": "Sam کے ساتھ آپ کی چیٹ: بھیجنے کے لیے 3 فالو اپس",
     "firstMemoryListeningDevice": "آپ کے 小蜗 کے ذریعے سن رہا ہے",
@@ -12398,7 +12309,6 @@
     "recapNotifyBody": "小蜗 آپ کے دن کا خلاصہ پیش کرتا ہے: اہم لمحات، فیصلے اور کام۔ ہر خلاصہ تیار ہوتے ہی موصول کرنے کے لیے اطلاعات آن کریں۔",
     "recapNotifyAllow": "نوٹیفکیشنز آن کریں",
     "livePreviewLiveTextReason": "جب آپ بولتے ہیں تو اپنے الفاظ کو ظاہر ہوتے دیکھیں۔",
-    "paywallTrialFirstChargeOn": "آج شروع کرنے پر، پہلی ادائیگی تقریباً {date}",
     "storageDeleteFromPhone": "اس فون سے حذف کریں",
     "storageDeleteFromOmi": "اپنے 小蜗 سے حذف کریں",
     "storageDeletePhoneTitle": "اس فون سے {duration} حذف کریں؟",

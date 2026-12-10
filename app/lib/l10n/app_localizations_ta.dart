@@ -745,9 +745,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get remembering => 'நினைவு';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'திட்டத்தை நிர்வகிக்கவும்';
 
   @override
@@ -765,14 +762,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get upgrade => 'மேம்படுத்தவும்';
-
-  @override
-  String get upgradeToUnlimited => 'Omi Pro க்கு மேம்படுத்து';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'உங்கள் திட்டம் மாதத்திற்கு $limit இலவச நிமிடங்களை உள்ளடக்கியுள்ளது. வரம்பற்ற செல்ல மேம்படுத்தவும்.';
-  }
 
   @override
   String get shareStatsMessage => 'என் 小蜗 புள்ளிவிவரங்கள் பகிர்ந்து! (omi.me - உங்கள் எப்போதும் AI সहায়ক)';
@@ -4431,9 +4420,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'ஆண்டு திட்டத்திற்கான உங்கள் அப்கிரேட் ஏற்கனவே திட்டமிடப்பட்டுவிட்டது';
 
   @override
-  String get youAreOnUnlimitedPlan => 'நீங்கள் வரம்பற்ற திட்டத்தில் இருக்கிறீர்கள்.';
-
-  @override
   String planEndedOn(String date) {
     return 'உங்கள் திட்டம் $date இல் முடிந்துவிட்டது।\nअब மீண்டும் சந்தா செய்யவும் - புதிய பணம் செலுத்தும் காலத்திற்கு உடனே கட்டணம் செலுத்தப்படும்.';
   }
@@ -4467,9 +4453,6 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'வரம்பிலா உரையாடல்கள்';
-
-  @override
   String get askOmiAnything => 'உங்கள் வாழ்க்கையைப் பற்றி 小蜗-ஐ எதையும் கேளுங்கள்';
 
   @override
@@ -4486,9 +4469,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
-
-  @override
-  String get useFreePlan => 'இலவச திட்டத்தைப் பயன்படுத்தவும்';
 
   @override
   String get continueText => 'தொடரவும்';
@@ -13093,28 +13073,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get paywallRecommended => 'பரிந்துரைக்கப்பட்டது';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'அனைத்து திட்டங்களையும் காண்க';
-
-  @override
-  String get paywallComparePlans => 'திட்டங்களைப் பார்';
-
-  @override
-  String get paywallYourPlan => 'உங்கள் திட்டம்';
-
-  @override
   String get paywallNotNow => 'இப்போது வேண்டாம்';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13253,9 +13212,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'இனி ஒரு வார்த்தையையும் தவறவிடாதீர்கள்.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13266,136 +13222,6 @@ class AppLocalizationsTa extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/ஆண்டு',
-        'other': '/மாதம்',
-      },
-    );
-    return '$days நாட்கள் இலவசம், பின்னர் $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'உங்கள் இலவசச் சோதனை இப்படித்தான் செயல்படுகிறது.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'வரம்பற்ற சுருக்கங்கள், நிரந்தரமாகச் சேமிக்கப்படும்';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'ஒவ்வொரு உரையாடலும் அடுத்த படிகளுடன் ஒரு தெளிவான சுருக்கமாக மாறும், எனவே எதுவும் தவறவிடப்படாது.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'சிறந்த தரமான டிரான்ஸ்கிரிப்ஷன்';
-
-  @override
-  String get paywallTrialChipDetails => 'அதிக விவரங்களைப் பிடிக்கும்';
-
-  @override
-  String get paywallTrialChipSpeakers => 'பேசுபவர்களை வேறுபடுத்திக் காட்டும்';
-
-  @override
-  String get paywallTrialChipNoise => 'சத்தமான அறைகளிலும் செயல்படும்';
-
-  @override
-  String get paywallTrialChipAccents => 'உச்சரிப்புகளைக் கையாளும்';
-
-  @override
-  String get paywallTrialChipJargon => 'உங்கள் கலைச்சொற்களையும் பெயர்களையும் அறியும்';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'பேசுபவர்களின் பெயர்கள், தானாகவே கண்டறியப்படும்';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'வரம்பற்ற கேள்விகள், ஒவ்வொரு உரையாடலிலும்';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'இந்த சந்திப்பிலிருந்து ஒரு பின்தொடர் மின்னஞ்சலை உருவாக்கவும்.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'செவ்வாயன்று ஜான் சொன்னவற்றுடன் ஏதேனும் முரண்பாடுகள் உள்ளதா?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'நம்மை மெதுவாக்கும் எதையும் கண்டறியவும்.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'உங்களுக்குப் பிடித்த பயன்பாடுகளுடன் செயல்படும்';
-
-  @override
-  String get paywallTrialTodayTitle => 'இன்று';
-
-  @override
-  String get paywallTrialTodayBody => 'Pro-வில் உள்ள அனைத்தும் திறக்கப்பட்டுள்ளன.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days நாட்கள் இலவசம்';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days நாட்கள் Omi Pro, எங்கள் செலவில்.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return '$days நாட்களில்';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'சோதனை முடிவடைகிறது. நீங்கள் ரத்து செய்யாவிட்டால் கட்டணம் வசூலிக்கப்படும்.';
-
-  @override
-  String get paywallTrialFeatureModels => 'சமீபத்திய AI மாதிரிகள்';
-
-  @override
-  String get paywallTrialProofLabel => 'மக்கள் என்ன சொல்கிறார்கள்';
-
-  @override
-  String get paywallTrialFeatureAsk => 'வரம்பற்ற Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'மாதாந்திர கட்டணம்';
-
-  @override
-  String get paywallTrialBilledYearly => 'ஆண்டுதோறும் கட்டணம்';
-
-  @override
-  String paywallTrialCta(String price) {
-    return '$priceக்குத் தொடங்கவும்';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Omi Pro குறியீடு உள்ளதா? அடுத்த திரையில் அதை உள்ளிடவும்.';
-
-  @override
-  String get paywallTrialCancelNote => 'எந்த நேரத்திலும் ரத்து செய்யவும். கட்டணங்கள் இல்லை, அபராதங்கள் இல்லை.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'முழு ஆண்டுக்கு இன்னும் தயாராக இல்லையா?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'அதற்குப் பதிலாக மாதாந்திரத்துடன் தொடங்குங்கள். அதே $days நாட்கள் இலவசம், பின்னர் மாதத்திற்கு $price. எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'மாதாந்திரத்தை இலவசமாக முயற்சிக்கவும்';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Omi Pro-வின் உங்கள் $days-நாள் இலவச சோதனை தொடங்கிவிட்டது.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்.';
 
   @override
   String get connectAnAgent => 'ஒரு ஏஜென்டை இணைக்கவும்';
@@ -14482,29 +14308,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'முடிந்ததா? அனுப்ப மீண்டும் பொத்தானை அழுத்துங்கள்.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Omi Pro-வை $days நாள் இலவசமாக முயற்சிக்கவும்';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'தொடங்க ஒரு கார்டைச் சேர்க்கவும். இன்று நீங்கள் எதுவும் செலுத்த வேண்டாம்.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return '$days நாட்களுக்குப் பிறகு, முன்பே ரத்து செய்யாவிட்டால் கீழே உள்ள விலையில் கட்டணத் திட்டம் தொடங்கும். அமைப்புகள் > திட்டம் & பயன்பாடு பகுதியில் ரத்து செய்யவும்.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return '$days நாள் சோதனையைப் பெறுங்கள்';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return '$days நாள் இலவச சோதனையைத் தொடங்குங்கள்';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'உங்கள் 小蜗-ஐ ஆன் செய்யுங்கள்';
 
   @override
@@ -14513,9 +14316,6 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get walkthroughBackgroundRecordingNote =>
       'அவ்வளவுதான். 小蜗 பின்னணியில் உங்கள் உரையாடல்களைப் பதிவு செய்து கொண்டே இருக்கும்.';
-
-  @override
-  String get noThanks => 'வேண்டாம், நன்றி';
 
   @override
   String get recapInTheBackground => 'பின்னணியில்';
@@ -15575,9 +15375,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get couldNotStartRecording => 'பதிவைத் தொடங்க முடியவில்லை.';
 
   @override
-  String get restorePurchasesFailed => 'உங்கள் திட்டத்தைச் சரிபார்க்க முடியவில்லை.';
-
-  @override
   String get firmwareCheckFailed => 'புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை.';
 
   @override
@@ -15712,25 +15509,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'சரிபார்';
-
-  @override
-  String get playManageSubscription => 'சந்தாவை நிர்வகி';
-
-  @override
-  String get playBilledByGoogle => 'Google Play மூலம் கட்டணம் வசூலிக்கப்படும்';
-
-  @override
-  String get playPurchasePending => 'உங்கள் கட்டணம் நிலுவையில் உள்ளது. Google Play உறுதிசெய்ததும் Omi Pro தொடங்கும்.';
-
-  @override
-  String get playPurchaseOtherAccount => 'இந்த Google Play வாங்குதல் வேறொரு 小蜗 கணக்கைச் சேர்ந்தது.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'உங்கள் வாங்குதலை இன்னும் உறுதிசெய்ய முடியவில்லை. தானாக மீண்டும் முயல்வோம்.';
-
-  @override
-  String get playRenewalTerms =>
-      'நீங்கள் ரத்து செய்யும் வரை காட்டப்பட்ட விலையில் தானாகப் புதுப்பிக்கப்படும். Google Play இல் எப்போது வேண்டுமானாலும் நிர்வகிக்கலாம் அல்லது ரத்து செய்யலாம்.';
 
   @override
   String get playPaidAppUnavailable => 'Android இல் கிடைக்காது';
@@ -16208,16 +15986,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get firstMemoryGotYourVoice => 'உங்கள் குரல் அடையாளம் காணப்பட்டது';
 
   @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/மாதம்';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return '$percent% சேமியுங்கள்';
-  }
-
-  @override
   String get deviceOnboardingEndConversationSaved => 'சேமிக்கப்பட்டது. புதிய உரையாடல் தொடங்கியது.';
 
   @override
@@ -16376,11 +16144,6 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'பேசும்போது உங்கள் சொற்கள் தோன்றுவதைப் பாருங்கள்.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'இன்று தொடங்கினால், முதல் கட்டணம் சுமார் $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'இந்த மொபைலிலிருந்து நீக்கு';

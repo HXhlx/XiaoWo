@@ -985,10 +985,6 @@
     "@remembering": {
         "description": "Remembering stat title"
     },
-    "unlimitedPlan": "Omi Pro",
-    "@unlimitedPlan": {
-        "description": "Plan name shown after a successful purchase; Omi Pro is a product name and is not translated"
-    },
     "managePlan": "Manage Plan",
     "@managePlan": {
         "description": "Manage plan button"
@@ -1024,20 +1020,6 @@
     "upgrade": "Upgrade",
     "@upgrade": {
         "description": "Upgrade button"
-    },
-    "upgradeToUnlimited": "Upgrade to Omi Pro",
-    "@upgradeToUnlimited": {
-        "description": "Message shown on locked memory items"
-    },
-    "basicPlanDesc": "Your plan includes {limit} free minutes per month. Upgrade to go unlimited.",
-    "@basicPlanDesc": {
-        "description": "Basic plan description",
-        "placeholders": {
-            "limit": {
-                "type": "int",
-                "example": "60"
-            }
-        }
     },
     "shareStatsMessage": "Sharing my 小蜗 stats! (omi.me - your always-on AI assistant)",
     "@shareStatsMessage": {
@@ -5155,10 +5137,6 @@
     "@upgradeAlreadyScheduled": {
         "description": "Message when upgrade is already scheduled"
     },
-    "youAreOnUnlimitedPlan": "You are on the Unlimited Plan.",
-    "@youAreOnUnlimitedPlan": {
-        "description": "Message showing user is on unlimited plan"
-    },
     "planEndedOn": "Your plan ended on {date}.\nResubscribe now - you'll be charged immediately for a new billing period.",
     "@planEndedOn": {
         "description": "Message when plan has ended",
@@ -5231,10 +5209,6 @@
             }
         }
     },
-    "unlimitedConversations": "Unlimited conversations",
-    "@unlimitedConversations": {
-        "description": "Feature: unlimited conversations"
-    },
     "askOmiAnything": "Ask 小蜗 anything about your life",
     "@askOmiAnything": {
         "description": "Feature: ask 小蜗 anything"
@@ -5258,10 +5232,6 @@
     "checkConnectionTryAgain": "Check your connection and try again.",
     "@checkConnectionTryAgain": {
         "description": "Message to check connection"
-    },
-    "useFreePlan": "Use Free Plan",
-    "@useFreePlan": {
-        "description": "Button to use free plan"
     },
     "continueText": "Continue",
     "@continueText": {
@@ -15816,37 +15786,9 @@
     "@paywallRecommended": {
         "description": "Backend recommended tier badge; highlights a recommendation without preselecting checkout."
     },
-    "paywallNoPlans": "Plans aren't available right now. Try again in a minute.",
-    "@paywallNoPlans": {
-        "description": "Empty state when the plans list has no tiers."
-    },
-    "paywallOtherPlans": "See all plans",
-    "@paywallOtherPlans": {
-        "description": "Collapsed section that reveals the rest of the plan ladder."
-    },
-    "paywallComparePlans": "See plans",
-    "@paywallComparePlans": {
-        "description": "Primary button on the usage banner."
-    },
-    "paywallYourPlan": "Your plan",
-    "@paywallYourPlan": {
-        "description": "Badge on the tier card for the plan the person already has."
-    },
     "paywallNotNow": "Not now",
     "@paywallNotNow": {
         "description": "Secondary button on the usage banner."
-    },
-    "paywallTryAgain": "Try again",
-    "@paywallTryAgain": {
-        "description": "Retry button when the plans sheet fails to load."
-    },
-    "paywallManageBilling": "Manage billing",
-    "@paywallManageBilling": {
-        "description": "Button that opens billing management."
-    },
-    "paywallLoadError": "Couldn't load plans. Check your connection and try again.",
-    "@paywallLoadError": {
-        "description": "Plans sheet error copy. The retry button is separate."
     },
     "paywallPlans": "Plans",
     "@paywallPlans": {
@@ -15905,10 +15847,6 @@
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
     "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
-    "paywallOutlineHeadline": "Never miss a word again.",
-    "@paywallOutlineHeadline": {
-        "description": "Headline of the Outline paywall variant (mobile paywall A/B test)"
-    },
     "billingRecurringPrice": "{price}{interval, select, year{/year} other{/month}}",
     "@billingRecurringPrice": {
         "description": "Recurring catalog total with an unambiguous formatted currency amount; interval is month or year",
@@ -15920,194 +15858,6 @@
                 "type": "String"
             }
         }
-    },
-    "billingTrialPrice": "{days} days free, then {price}{interval, select, year{/year} other{/month}}",
-    "@billingTrialPrice": {
-        "description": "Trial disclosure showing the exact recurring catalog total and billing interval after the trial",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            },
-            "price": {
-                "type": "String"
-            },
-            "interval": {
-                "type": "String"
-            }
-        }
-    },
-    "paywallTrialBrand": "Omi Pro",
-    "@paywallTrialBrand": {
-        "description": "Paywall header: plan name"
-    },
-    "paywallTrialHeadline": "Here's how your free trial works.",
-    "@paywallTrialHeadline": {
-        "description": "Paywall headline"
-    },
-    "paywallTrialSlideSummariesTitle": "Unlimited summaries, kept forever",
-    "@paywallTrialSlideSummariesTitle": {
-        "description": "Paywall carousel caption"
-    },
-    "paywallTrialSlideSummariesBody": "Every conversation becomes a clean summary with next steps, so nothing slips.",
-    "@paywallTrialSlideSummariesBody": {
-        "description": "Paywall carousel card body"
-    },
-    "paywallTrialSlideTranscriptionTitle": "Best-in-class transcription",
-    "@paywallTrialSlideTranscriptionTitle": {
-        "description": "Paywall carousel caption"
-    },
-    "paywallTrialChipDetails": "Catches more details",
-    "@paywallTrialChipDetails": {
-        "description": "Paywall chip"
-    },
-    "paywallTrialChipSpeakers": "Tells speakers apart",
-    "@paywallTrialChipSpeakers": {
-        "description": "Paywall chip"
-    },
-    "paywallTrialChipNoise": "Works in noisy rooms",
-    "@paywallTrialChipNoise": {
-        "description": "Paywall chip"
-    },
-    "paywallTrialChipAccents": "Handles accents",
-    "@paywallTrialChipAccents": {
-        "description": "Paywall chip"
-    },
-    "paywallTrialChipJargon": "Knows your jargon and names",
-    "@paywallTrialChipJargon": {
-        "description": "Paywall chip"
-    },
-    "paywallTrialSlideSpeakersTitle": "Speaker names, detected automatically",
-    "@paywallTrialSlideSpeakersTitle": {
-        "description": "Paywall carousel caption"
-    },
-    "paywallTrialSlideAskTitle": "Unlimited questions, across every conversation",
-    "@paywallTrialSlideAskTitle": {
-        "description": "Paywall carousel caption"
-    },
-    "paywallTrialBubbleFollowUp": "Draft a follow-up email from this meeting.",
-    "@paywallTrialBubbleFollowUp": {
-        "description": "Paywall example question"
-    },
-    "paywallTrialBubbleConflicts": "Any conflicts with what John said on Tuesday?",
-    "@paywallTrialBubbleConflicts": {
-        "description": "Paywall example question"
-    },
-    "paywallTrialBubbleBlockers": "Find anything that could slow us down.",
-    "@paywallTrialBubbleBlockers": {
-        "description": "Paywall example question"
-    },
-    "paywallTrialSlideAppsTitle": "Works with your favorite apps",
-    "@paywallTrialSlideAppsTitle": {
-        "description": "Paywall carousel caption"
-    },
-    "paywallTrialTodayTitle": "Today",
-    "@paywallTrialTodayTitle": {
-        "description": "Paywall timeline row title"
-    },
-    "paywallTrialTodayBody": "Everything in Pro is unlocked.",
-    "@paywallTrialTodayBody": {
-        "description": "Paywall timeline row body"
-    },
-    "paywallTrialFreeDaysTitle": "+ {days} days free",
-    "@paywallTrialFreeDaysTitle": {
-        "description": "Paywall timeline row title",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "paywallTrialFreeDaysBody": "{days} days of Omi Pro, on us.",
-    "@paywallTrialFreeDaysBody": {
-        "description": "Paywall timeline row body",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "paywallTrialInDaysTitle": "In {days} days",
-    "@paywallTrialInDaysTitle": {
-        "description": "Paywall timeline row title",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "paywallTrialEndsBody": "Trial ends. You'll be charged unless you cancel.",
-    "@paywallTrialEndsBody": {
-        "description": "Paywall timeline row body"
-    },
-    "paywallTrialFeatureModels": "The latest AI models",
-    "@paywallTrialFeatureModels": {
-        "description": "Paywall feature row"
-    },
-    "paywallTrialProofLabel": "What people say",
-    "@paywallTrialProofLabel": {
-        "description": "Small label above two published customer quotes on the free-trial paywall. The quotes themselves stay in English."
-    },
-    "paywallTrialFeatureAsk": "Unlimited Ask 小蜗",
-    "@paywallTrialFeatureAsk": {
-        "description": "Paywall feature row"
-    },
-    "paywallTrialBilledMonthly": "Billed monthly",
-    "@paywallTrialBilledMonthly": {
-        "description": "Paywall plan card footnote"
-    },
-    "paywallTrialBilledYearly": "Billed yearly",
-    "@paywallTrialBilledYearly": {
-        "description": "Paywall plan card footnote"
-    },
-    "paywallTrialCta": "Try for {price}",
-    "@paywallTrialCta": {
-        "description": "Paywall primary button; price is a currency-safe formatted zero amount supplied by the catalog formatter",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "paywallTrialCodeHint": "Have an Omi Pro code? Add it on the next screen.",
-    "@paywallTrialCodeHint": {
-        "description": "Trial paywall line under the Try button: a prepaid or promo code is entered on the Stripe checkout screen that opens next"
-    },
-    "paywallTrialCancelNote": "Cancel anytime. No fees, no penalties.",
-    "@paywallTrialCancelNote": {
-        "description": "Paywall footnote"
-    },
-    "paywallMonthlyFallbackTitle": "Not ready for a year?",
-    "@paywallMonthlyFallbackTitle": {
-        "description": "Title of the sheet shown on the trial paywall after the reader left the yearly checkout without buying."
-    },
-    "paywallMonthlyFallbackTrialBody": "Start monthly instead. Same {days} days free, then {price} a month. Cancel anytime.",
-    "@paywallMonthlyFallbackTrialBody": {
-        "description": "Body of that sheet when the reader can still get the free trial. days is the trial length, price is the monthly price with currency, e.g. US$29.99.",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            },
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "paywallMonthlyFallbackTrialCta": "Try monthly free",
-    "@paywallMonthlyFallbackTrialCta": {
-        "description": "Button on that sheet: opens the monthly checkout with the free trial."
-    },
-    "paywallTrialStarted": "Your {days}-day free trial of Omi Pro has started.",
-    "@paywallTrialStarted": {
-        "description": "Toast after a trial checkout completes; days is the trial length",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "paywallCancelAnytime": "Cancel anytime.",
-    "@paywallCancelAnytime": {
-        "description": "Caption under the upgrade button on the Outline paywall variant"
     },
     "connectAnAgent": "Connect an Agent",
     "@connectAnAgent": {
@@ -17623,46 +17373,6 @@
     "@deviceOnboardingPressAgainHint": {
         "description": "Device walkthrough, Ask 小蜗 step: PressAgainHint"
     },
-    "trialUpsellTitle": "Try Omi Pro free for {days} days",
-    "@trialUpsellTitle": {
-        "description": "Pocket onboarding arm: trialUpsellTitle",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "trialUpsellCardNote": "Add a card to start. You pay nothing today.",
-    "@trialUpsellCardNote": {
-        "description": "30-day trial offer sheet: card needed, nothing charged today. Scrolls with the title."
-    },
-    "trialUpsellRenewalTerms": "After {days} days, your paid plan starts at the price below unless you cancel first. Cancel in Settings > Plan & Usage.",
-    "@trialUpsellRenewalTerms": {
-        "description": "30-day trial offer sheet: automatic paid renewal and where to cancel. Pinned directly above the price line and Claim button.",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "trialUpsellClaim": "Claim my {days}-day trial",
-    "@trialUpsellClaim": {
-        "description": "Pocket onboarding arm: trialUpsellClaim",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            }
-        }
-    },
-    "settingsUpgradeTrialSubtitle": "Start your {days}-day free trial",
-    "@settingsUpgradeTrialSubtitle": {
-        "description": "Pocket onboarding arm: settingsUpgradeTrialSubtitle",
-        "placeholders": {
-            "days": {
-                "type": "int"
-            }
-        }
-    },
     "pairingPowerOnTitle": "Power on your 小蜗",
     "@pairingPowerOnTitle": {
         "description": "Pocket onboarding arm: pairingPowerOnTitle"
@@ -17674,10 +17384,6 @@
     "walkthroughBackgroundRecordingNote": "That's it. 小蜗 will keep recording your conversations in the background.",
     "@walkthroughBackgroundRecordingNote": {
         "description": "Pocket onboarding arm: walkthroughBackgroundRecordingNote"
-    },
-    "noThanks": "No thanks",
-    "@noThanks": {
-        "description": "Pocket onboarding arm: noThanks"
     },
     "recapInTheBackground": "In the background",
     "@recapInTheBackground": {
@@ -18990,10 +18696,6 @@
     "@couldNotStartRecording": {
         "description": "Error toast when the phone recording failed to start for an unknown reason. Shown with a Try Again button."
     },
-    "restorePurchasesFailed": "Couldn't check your plan.",
-    "@restorePurchasesFailed": {
-        "description": "Error toast after Restore Purchases when the app could not reach the server to read the plan. Shown with a Try Again button. Must never imply the user is on the free plan."
-    },
     "firmwareCheckFailed": "Couldn't check for updates.",
     "@firmwareCheckFailed": {
         "description": "Error state on the device firmware page when the update check got no answer (offline, server error). Shown with a Try Again button, instead of 'up to date'."
@@ -19167,30 +18869,6 @@
     "quietPayerCheck": "Check",
     "@quietPayerCheck": {
         "description": "Button on the quiet Home row; opens the 小蜗 device page"
-    },
-    "playManageSubscription": "Manage subscription",
-    "@playManageSubscription": {
-        "description": "Google Play Billing (Android): playManageSubscription"
-    },
-    "playBilledByGoogle": "Billed by Google Play",
-    "@playBilledByGoogle": {
-        "description": "Google Play Billing (Android): playBilledByGoogle"
-    },
-    "playPurchasePending": "Your payment is pending. Omi Pro starts as soon as Google Play confirms it.",
-    "@playPurchasePending": {
-        "description": "Google Play Billing (Android): playPurchasePending"
-    },
-    "playPurchaseOtherAccount": "This Google Play purchase belongs to another 小蜗 account.",
-    "@playPurchaseOtherAccount": {
-        "description": "Google Play Billing (Android): playPurchaseOtherAccount"
-    },
-    "playPurchaseNotConfirmed": "We couldn't confirm your purchase yet. We'll try again automatically.",
-    "@playPurchaseNotConfirmed": {
-        "description": "Google Play Billing (Android): playPurchaseNotConfirmed"
-    },
-    "playRenewalTerms": "Renews automatically at the price shown until you cancel. Manage or cancel anytime in Google Play.",
-    "@playRenewalTerms": {
-        "description": "Google Play Billing (Android): auto-renewal and where to cancel, under the Play purchase button"
     },
     "playPaidAppUnavailable": "Not available on Android",
     "@playPaidAppUnavailable": {
@@ -19813,24 +19491,6 @@
     "@firstMemoryGotYourVoice": {
         "description": "Label with a check mark beside the full progress bar on the onboarding voice step: 小蜗 has heard enough to learn the speaker's voice. The step then moves on by itself."
     },
-    "paywallTrialPerMonth": "{price}/mo",
-    "@paywallTrialPerMonth": {
-        "description": "Big price on a paywall plan card, as a per-month amount. {price} is a formatted amount like 'US$22.49'. Keep it short; it sits in a half-width card.",
-        "placeholders": {
-            "price": {
-                "type": "String"
-            }
-        }
-    },
-    "paywallTrialSavePercent": "Save {percent}%",
-    "@paywallTrialSavePercent": {
-        "description": "Green note on the yearly plan card: how much cheaper yearly is than paying monthly. {percent} is a whole number like 25.",
-        "placeholders": {
-            "percent": {
-                "type": "int"
-            }
-        }
-    },
     "deviceOnboardingEndConversationSaved": "Saved. New conversation started.",
     "@deviceOnboardingEndConversationSaved": {
         "description": "Shown for a moment in the device tour after the user double-taps their 小蜗 with 'End conversation' chosen: the current conversation was saved and a new one began. Must fit one line."
@@ -20032,15 +19692,6 @@
     "livePreviewLiveTextReason": "See your words appear as you talk.",
     "@livePreviewLiveTextReason": {
         "description": "Live conversation page: one sentence under 'Turn on live text' when iOS Speech Recognition is turned off for 小蜗."
-    },
-    "paywallTrialFirstChargeOn": "If you start today, first charge around {date}",
-    "@paywallTrialFirstChargeOn": {
-        "description": "Trial paywall, beside Start Free Trial at the largest text sizes: an estimate of the first charge date if the reader starts the free trial today, in the reader's locale",
-        "placeholders": {
-            "date": {
-                "type": "String"
-            }
-        }
     },
     "storageDeleteFromPhone": "Delete from this phone",
     "@storageDeleteFromPhone": {

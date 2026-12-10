@@ -43,9 +43,6 @@ dependencies:
   pool: ^1.5.1
   collection: ^1.19.1
   http: ^1.4.0
-  # Android-only Google Play Billing (official in_app_purchase federation); no iOS StoreKit plugin.
-  in_app_purchase_android: 0.5.5
-  in_app_purchase_platform_interface: ^1.4.0
   intl: ^0.20.2
   # In-process local backend (tools/flutter_backend): a shelf handler linked
   # as a path dependency so there is exactly one copy of the source and no
@@ -111,7 +108,6 @@ dependencies:
   cached_network_image: 3.4.1
   map_launcher: ^3.5.0
   internet_connection_checker_plus: ^2.7.2
-  geolocator: 14.0.1
   version: ^3.0.2
   webview_flutter: 4.13.0
   flutter_sound: 9.30.0

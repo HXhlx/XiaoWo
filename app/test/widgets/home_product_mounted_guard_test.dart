@@ -109,7 +109,6 @@ void _stubPlugins({required Duration permissionStatusDelay}) {
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   const channels = [
     'flutter_foreground_task/methods',
-    'flutter.baseflow.com/geolocator',
     'dev.fluttercommunity.plus/connectivity',
     'dev.fluttercommunity.plus/connectivity_status',
     'xyz.luan/audioplayers',

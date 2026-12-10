@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/foundation.dart';
 import 'package:omi/services/capture/capture_ingress_health.dart';
 import 'package:omi/services/bridges/ble_bridge.dart';
-import 'package:geolocator/geolocator.dart';
+import 'package:omi/services/capture/location_types.dart';
 import 'package:omi/backend/http/shared.dart' show accountDeletionWebSocketCloseCode;
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
