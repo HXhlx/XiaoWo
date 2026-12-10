@@ -183,13 +183,19 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
     final pump = PhoneBatchMicPump.instance;
     if (pump == null) return;
     if (value) {
+      pump.enable();
       final running = await pump.start();
       if (!running && mounted) {
         _prefs.phoneMicBatchEnabled = false;
         setState(() {});
       }
     } else {
-      pump.stop();
+      // Latch the switch off synchronously, before the drain-awaiting stop, so
+      // any start queued behind it (headset re-arm, late boot start, native
+      // re-arm) is a no-op — otherwise the native recorder is restarted after
+      // the user turned it off (real-device defect D-B6-5).
+      pump.disable();
+      await pump.stop();
     }
   }
 
@@ -201,6 +207,9 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
     final pump = PhoneBatchMicPump.instance;
     if (pump == null) return;
     // Re-arm the capture so the new route takes effect without leaving the lane.
+    // Nothing to re-arm while the phone-mic switch is off, and the pump's own
+    // off-latch would refuse the start anyway (D-B6-5).
+    if (!_prefs.phoneMicBatchEnabled) return;
     await pump.stop();
     await pump.start();
   }
