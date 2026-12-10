@@ -351,7 +351,7 @@ class ProviderSettings {
       return ProviderSettings.defaults();
     }
     try {
-      return _migrateTtsDefault(_migrateAsrDefault(ProviderSettings.fromJson(jsonDecode(text))));
+      return _migrateAsrAccounts(_migrateTtsDefault(_migrateAsrDefault(ProviderSettings.fromJson(jsonDecode(text)))));
     } catch (_) {
       return ProviderSettings.defaults();
     }
@@ -410,6 +410,29 @@ class ProviderSettings {
     // Only TTS moves: a reader may have set ASR/LLM/etc. while leaving TTS at a default.
     final defaults = ProviderRouting.localDefaults();
     return settings.copyWith(routing: settings.routing.copyWith(tts: defaults.tts));
+  }
+
+  /// Key-free cards every install is expected to hold. Cards a build adds after
+  /// an install's settings JSON was first written are otherwise never seeded:
+  /// `defaults()` only runs on a fresh install, and `fromJson` keeps whatever
+  /// account list the file already had. A chain naming such a card then resolves
+  /// to nothing — `resolve()` skips an id with no account row.
+  ///
+  /// `local-asr-system` is the case that surfaced this (defect D-B6-1): the
+  /// 2026-12-09 default made it the ASR primary, but upgraded phones kept the
+  /// old account list, so the system recognizer was never called and every
+  /// entry fell straight to SenseVoice. Backfill only the key-free cards that
+  /// are missing; a reader's other accounts, and every chain choice, are left
+  /// untouched.
+  static const _seedableKeyFreeCards = ['local-asr-system'];
+
+  static ProviderSettings _migrateAsrAccounts(ProviderSettings settings) {
+    final present = {for (final a in settings.accounts) a.id};
+    final missing = [
+      for (final id in _seedableKeyFreeCards)
+        if (!present.contains(id) && descriptorOf(id)?.requiresKey == false) ProviderAccount(id: id),
+    ];
+    return missing.isEmpty ? settings : settings.copyWith(accounts: [...settings.accounts, ...missing]);
   }
 }
 
