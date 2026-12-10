@@ -595,13 +595,7 @@ class Api {
               for (final s in lines)
                 if (s.id != null) s.id!,
             ];
-            _conversations.applyAutoLabel(
-              conversationId,
-              ids,
-              personId: '',
-              isUser: true,
-              source: 'auto',
-            );
+            _conversations.applyAutoLabel(conversationId, ids, personId: '', isUser: true, source: 'auto');
             continue;
           }
         }
@@ -1650,11 +1644,7 @@ class Api {
       // segments append to it, keeping a long recording the phone split across
       // several WAL groups as one conversation.
       final candidate = body['started_at'] is String
-          ? selectMergeTarget(
-              _conversations.mergeCandidates(startedAt, finishedAt),
-              start: startedAt,
-              end: finishedAt,
-            )
+          ? selectMergeTarget(_conversations.mergeCandidates(startedAt, finishedAt), start: startedAt, end: finishedAt)
           : null;
       final targetId = candidate == null || candidate.id == id ? id : candidate.id;
       if (bodyId == null || bodyId.isEmpty || _conversations.get(targetId) == null) {
@@ -1929,8 +1919,7 @@ class Api {
           // Bounds come from the WAL's capture time (D-B7-6); a name with no
           // parseable epoch falls back to processing time, as before.
           final captureStart = walRecordingStart(file.filename);
-          final startedAt = captureStart ??
-              now.subtract(Duration(milliseconds: (seconds * 1000).round()));
+          final startedAt = captureStart ?? now.subtract(Duration(milliseconds: (seconds * 1000).round()));
           final finishedAt = captureStart == null
               ? now
               : captureStart.add(Duration(milliseconds: (seconds * 1000).round()));
@@ -2283,10 +2272,7 @@ class Api {
             final text = await _extra.runChatTool(name, args);
             messages
               ..add({'role': 'assistant', 'content': full.toString()})
-              ..add({
-                'role': 'user',
-                'content': '工具 $name 返回: $text',
-              });
+              ..add({'role': 'user', 'content': '工具 $name 返回: $text'});
             if (round == _maxDeviceToolRounds - 2) {
               messages.add({'role': 'user', 'content': '工具调用次数已达上限，请直接用自然语言回答。'});
             }

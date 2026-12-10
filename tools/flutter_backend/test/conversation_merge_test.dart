@@ -57,13 +57,12 @@ DateTime dt(int epochSeconds) => DateTime.fromMillisecondsSinceEpoch(epochSecond
 
 class _FakeStt implements SttSurface {
   @override
-  Future<SttResult> transcribePcm(
-    Uint8List pcm16, {
-    int sampleRate = 16000,
-    int channels = 1,
-    String? language,
-  }) async {
-    return SttResult(text: '说了点', language: 'zh', segments: [SttSegment(text: '说了点', start: 0.0, end: 1.0)]);
+  Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
+    return SttResult(
+      text: '说了点',
+      language: 'zh',
+      segments: [SttSegment(text: '说了点', start: 0.0, end: 1.0)],
+    );
   }
 
   @override
@@ -72,7 +71,9 @@ class _FakeStt implements SttSurface {
 
 class _FakeEmbed implements EmbedSurface {
   @override
-  Future<List<List<double>>> embed(List<String> texts) async => [for (final _ in texts) [1.0, 0.0, 0.5]];
+  Future<List<List<double>>> embed(List<String> texts) async => [
+    for (final _ in texts) [1.0, 0.0, 0.5],
+  ];
 }
 
 void main() {
@@ -98,8 +99,12 @@ void main() {
 
   Future<void> post(String path, Object body) async {
     final res = await handler(
-      Request('POST', Uri.parse('http://localhost$path'),
-          body: jsonEncode(body), headers: {'content-type': 'application/json'}),
+      Request(
+        'POST',
+        Uri.parse('http://localhost$path'),
+        body: jsonEncode(body),
+        headers: {'content-type': 'application/json'},
+      ),
     );
     expect(res.statusCode, 200, reason: await res.readAsString());
   }
@@ -161,28 +166,27 @@ void main() {
     });
 
     test('a deleted conversation is never a merge target', () {
-      final deleted = MergeCandidate(
-          id: 'd', startedAt: dt(baseEpoch), finishedAt: dt(baseEpoch + 60), deleted: true);
+      final deleted = MergeCandidate(id: 'd', startedAt: dt(baseEpoch), finishedAt: dt(baseEpoch + 60), deleted: true);
       expect(selectMergeTarget([deleted], start: dt(baseEpoch + 5), end: dt(baseEpoch + 10)), isNull);
     });
   });
 
   test('walRecordingStart parses the epoch-seconds suffix', () {
-    expect(
-      walRecordingStart('audio_phone_opus_16000_1_fs60_1752000000.bin'),
-      dt(baseEpoch),
-    );
+    expect(walRecordingStart('audio_phone_opus_16000_1_fs60_1752000000.bin'), dt(baseEpoch));
     expect(walRecordingStart('audio_none.bin'), isNull);
   });
 
   test('mergeCandidates returns only the passing conversation', () {
-    store.upsert(Conversation(
+    store.upsert(
+      Conversation(
         id: 'c',
         startedAt: dt(baseEpoch),
         finishedAt: dt(baseEpoch + 60),
         status: 'completed',
         source: 'phone',
-        language: 'zh'));
+        language: 'zh',
+      ),
+    );
     final cands = store.mergeCandidates(dt(baseEpoch + 30), dt(baseEpoch + 90));
     expect(cands.single.id, 'c');
   });

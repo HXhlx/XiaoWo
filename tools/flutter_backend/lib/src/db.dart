@@ -240,7 +240,8 @@ class LocalDb {
     // old rows stay PCM16 ('pcm16'), new phone rows may be Opus or reference a
     // WAL path instead of storing a second copy.
     final audioCols = _db.select('PRAGMA table_info(conversation_audio)').map((r) => r['name'] as String).toSet();
-    if (!audioCols.contains('codec')) _db.execute('ALTER TABLE conversation_audio ADD COLUMN codec TEXT DEFAULT \'pcm16\'');
+    if (!audioCols.contains('codec'))
+      _db.execute('ALTER TABLE conversation_audio ADD COLUMN codec TEXT DEFAULT \'pcm16\'');
     if (!audioCols.contains('source_path')) _db.execute('ALTER TABLE conversation_audio ADD COLUMN source_path TEXT');
   }
 
