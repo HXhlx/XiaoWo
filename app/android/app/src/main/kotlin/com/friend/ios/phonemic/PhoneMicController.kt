@@ -90,6 +90,20 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
     private var interruptionCause = Cause.NONE
     private var engine: PhoneMicEngineHandle? = null
 
+    // D-B6b-2: MIUI raises the SCO communication device ~1 s AFTER
+    // setCommunicationDevice, so the old synchronous enterScoRoute()/scoRouteReady()
+    // read-back saw the phone mic and the ×32 headset gain never applied. Batch start
+    // now requests the route, then polls scoRouteReady() (see [awaitScoRoute]) up to
+    // [SCO_WAIT_MAX_MS]; the same fields let the heartbeat switch a running phone-mic
+    // capture onto the headset if the route arrives later (see [maybeSwitchToHeadset]).
+    private var scoWaitStarted = false
+    private var scoWaitStartedMs = 0L
+    private var routeResolved = false
+    private var resolvedRoute = HeadsetMicPolicy.Route.PhoneMic
+    private var engineRoute = HeadsetMicPolicy.Route.PhoneMic
+    private var scoPollArmed = false
+    private val scoPollToken = Any()
+
     /** Set true on main when the mic is silenced; read on the audio queue to drop the
      * zeros a silenced AudioRecord delivers. The one and only cross-thread flag. */
     @Volatile
@@ -207,6 +221,11 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
                 emissionGated = false
                 consecutiveRebuilds = 0
                 interruptionCause = Cause.NONE
+                // D-B6b-2: a new session resolves its route from scratch (with the SCO wait
+                // when the headset mic is wanted).
+                scoWaitStarted = false
+                routeResolved = false
+                engineRoute = HeadsetMicPolicy.Route.PhoneMic
                 pendingStartCallbacks.add(callback)
                 enterState(PhoneMicCaptureState.STARTING)
                 info("starting mode=${if (mode == PhoneMicCaptureMode.BATCH) "batch" else "stream"}")
@@ -275,6 +294,14 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
             failStart("start_aborted", "stop() superseded start()")
             return
         }
+        // D-B6b-2: when the reader wants the headset mic, give the SCO route up to
+        // [SCO_WAIT_MAX_MS] to actually come up before building the engine, then build it
+        // once on the resolved route. Without this the phone-mic engine started while MIUI
+        // was still raising SCO, so capture recorded the phone mic with gain 1.
+        if (useHeadsetMic && !routeResolved) {
+            awaitScoRoute()
+            return
+        }
         val failure = attemptBringUp()
         if (failure == null) {
             enterRunning()
@@ -300,22 +327,28 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
         // Capture the session id alongside the epoch: a frame belongs to the session
         // that was current when this engine (its epoch) was built.
         val sid = currentSessionId
-        // Headset route (owner decision 2026-12-09): if the reader wants the headset mic
-        // and a headset with a SCO input is connected, enter the SCO route and pin the
-        // engine to that input. Any failure falls back to the phone mic — capture never
-        // fails just because the headset is gone or the route refused.
-        val headsetRoute = if (useHeadsetMic && ports.headsetMicAvailable()) {
-            ports.enterScoRoute() && ports.scoRouteReady()
+        // Headset route (owner decision 2026-12-09): the controller resolves the route in
+        // [awaitScoRoute] (D-B6b-2 gives the SCO route time to come up) or falls back to the
+        // phone mic. A change on enter takes the resolved route; a rebuild re-evaluates it.
+        val route = if (routeResolved) resolvedRoute else resolveNow()
+        engineRoute = route
+        // Enter the SCO route so the headset mic carries the input; any failure or a
+        // phone-mic decision makes [resolveNow]/[resolvedRoute] say PhoneMic, and capture
+        // never fails just because the headset is gone or the route refused.
+        val effectiveRoute = if (route == HeadsetMicPolicy.Route.HeadsetSco && ports.scoRouteReady()) {
+            HeadsetMicPolicy.Route.HeadsetSco
         } else {
-            false
+            if (route == HeadsetMicPolicy.Route.HeadsetSco) {
+                // The route we were asked to use fell out from under us between resolve and
+                // build; fall back to the phone mic (gain 1) rather than recording nothing.
+                warn("SCO route dropped before engine build; using the phone mic (gain 1)")
+                engineRoute = HeadsetMicPolicy.Route.PhoneMic
+            }
+            HeadsetMicPolicy.Route.PhoneMic
         }
-        val audioSource = HeadsetMicPolicy.audioSourceFor(
-            if (headsetRoute) HeadsetMicPolicy.Route.HeadsetSco else HeadsetMicPolicy.Route.PhoneMic,
-        )
-        val inputGain = HeadsetMicPolicy.inputGainFor(
-            if (headsetRoute) HeadsetMicPolicy.Route.HeadsetSco else HeadsetMicPolicy.Route.PhoneMic,
-        )
-        val preferredInput = if (headsetRoute) headsetScoInput() else null
+        val audioSource = HeadsetMicPolicy.audioSourceFor(effectiveRoute)
+        val inputGain = HeadsetMicPolicy.inputGainFor(effectiveRoute)
+        val preferredInput = if (effectiveRoute == HeadsetMicPolicy.Route.HeadsetSco) headsetScoInput() else null
         val newEngine = ports.makeEngine(
             audioSource,
             inputGain,
@@ -334,6 +367,84 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
         ensureRecordingCallbackRegistered()
         seedSilenceState() // evaluate silencing against this session's id
         return null
+    }
+
+    /**
+     * Decide the headset/SCO route right now — the synchronous answer the controller
+     * used before D-B6b-2. Used by a rebuild and as the initial decision before any
+     * [awaitScoRoute] wait.
+     */
+    private fun resolveNow(): HeadsetMicPolicy.Route {
+        val sco = if (useHeadsetMic && ports.headsetMicAvailable()) {
+            ports.enterScoRoute() && ports.scoRouteReady()
+        } else {
+            false
+        }
+        val route = if (sco) HeadsetMicPolicy.Route.HeadsetSco else HeadsetMicPolicy.Route.PhoneMic
+        routeResolved = true
+        resolvedRoute = route
+        return route
+    }
+
+    /**
+     * D-B6b-2: give the SCO route up to [SCO_WAIT_MAX_MS] to come up before building the
+     * engine. `setCommunicationDevice` returns before MIUI actually raises SCO (~1 s later),
+     * so the old one-shot enterScoRoute()+scoRouteReady() saw the phone mic. This polls
+     * [PhoneMicControllerPorts.scoRouteReady] at [SCO_POLL_INTERVAL_MS] intervals, waits up to
+     * [SCO_WAIT_MAX_MS], then resolves once for good. A read headset that never comes up falls
+     * back to the phone mic after the wait; capture still starts, never blocked. The wait is
+     * bounded so a missing/broken route cannot stall bring-up.
+     */
+    private fun awaitScoRoute() {
+        if (!scoWaitStarted) {
+            scoWaitStarted = true
+            scoWaitStartedMs = main.uptimeMillis()
+            if (useHeadsetMic && ports.headsetMicAvailable()) {
+                ports.enterScoRoute()
+            }
+        }
+        val elapsed = main.uptimeMillis() - scoWaitStartedMs
+        if (useHeadsetMic && ports.headsetMicAvailable() && !ports.scoRouteReady()) {
+            if (elapsed >= SCO_WAIT_MAX_MS) {
+                warn("SCO route did not come up within ${SCO_WAIT_MAX_MS}ms; recording with the phone mic")
+                routeResolved = true
+                resolvedRoute = HeadsetMicPolicy.Route.PhoneMic
+                performBringUp()
+            } else {
+                main.postDelayed(scoPollToken, SCO_POLL_INTERVAL_MS) { performBringUp() }
+            }
+            return
+        }
+        routeResolved = true
+        resolvedRoute = if (useHeadsetMic && ports.scoRouteReady()) {
+            HeadsetMicPolicy.Route.HeadsetSco
+        } else {
+            HeadsetMicPolicy.Route.PhoneMic
+        }
+        performBringUp()
+    }
+
+    /**
+     * D-B6b-2, late-arrival half: after the engine has been running on the phone mic, the
+     * heartbeat keeps watching for the headset route it asked for to appear; when it does it
+     * rebuilds the engine onto SCO so the ×32 gain applies. Only a start that wanted the
+     * headset mic participates; a user who turned it off, or a reader with no headset, never
+     * switches. The rebuild path is the same one interruptions use, so no captured frame is
+     * lost across the switch.
+     */
+    private fun maybeSwitchToHeadset() {
+        if (state != PhoneMicCaptureState.RUNNING) return
+        if (!useHeadsetMic) return
+        if (engineRoute == HeadsetMicPolicy.Route.HeadsetSco) return
+        if (!ports.headsetMicAvailable()) return
+        if (!ports.scoRouteReady()) {
+            ports.enterScoRoute()
+            if (!ports.scoRouteReady()) return
+        }
+        routeResolved = true
+        resolvedRoute = HeadsetMicPolicy.Route.HeadsetSco
+        info("phone-mic capture switching to the headset SCO route")
+        beginRebuild("headset-route-ready", keepSco = true)
     }
 
     private fun enterRunning() {
@@ -449,6 +560,13 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
         // Rule 2 (resume): a mode-poll interruption whose call mode has cleared -> rebuild.
         if (interruptionCause == Cause.MODE && !inCall(audioMode)) {
             attemptResume()
+        }
+
+        // D-B6b-2: a phone-mic capture that wanted the headset switches over once the SCO
+        // route appears (MIUI raises it ~1 s late). Cheap, idempotent, and only when idle of
+        // a stall/interruption — it rebuilds, so it must not fight the stall rule below.
+        if (state == PhoneMicCaptureState.RUNNING && interruptionCause == Cause.NONE) {
+            maybeSwitchToHeadset()
         }
 
         // Rules 1 & 2 (detect): read the engine FRESH so a resume this same tick is not
@@ -582,12 +700,12 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
 
     /** Self-heal from a RUNNING stall / read error: drop to REBUILDING and rebuild after a
      * short backoff so the HAL can settle before we reacquire the AudioRecord. */
-    private fun beginRebuild(reason: String) {
+    private fun beginRebuild(reason: String, keepSco: Boolean = false) {
         info("rebuilding ($reason)")
         emissionGated = false
         interruptionCause = Cause.NONE
         enterState(PhoneMicCaptureState.REBUILDING)
-        teardownEngine() // invalidate epoch + teardown before the new engine feeds
+        teardownEngine(keepSco = keepSco) // invalidate epoch + teardown before the new engine feeds
         scheduleRebuild()
     }
 
@@ -655,13 +773,15 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
     /**
      * Invalidate the epoch (happens-before the emitter drops in-flight frames) and tear
      * down the engine (stop -> bounded join -> release). No frame crosses a rebuild.
+     * [keepSco] leaves the SCO route up for a rebuild that is switching TO the headset (so
+     * it is not dropped and immediately rewaited); a stop/ordinary rebuild leaves it.
      */
-    private fun teardownEngine() {
+    private fun teardownEngine(keepSco: Boolean = false) {
         emitter.generation.invalidate()
         engine?.teardown()
         engine = null
         // Leave the SCO route so A2DP resumes after recording stops. Idempotent.
-        if (useHeadsetMic) ports.exitScoRoute()
+        if (useHeadsetMic && !keepSco) ports.exitScoRoute()
     }
 
     // MARK: - Pending completion fan-out (main)
@@ -712,6 +832,14 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
         private const val REBUILD_BACKOFF_MS = 200L
         private const val MAX_CONSECUTIVE_REBUILDS = 3
         private const val STALL_THRESHOLD_MS = 2000L
+
+        // D-B6b-2 SCO-wait policy. MIUI reports the SCO communication device ~1 s after
+        // setCommunicationDevice, so wait up to 2 s (2x the observed 1.05 s, headroom for a
+        // slow neckloop/HFP link) before falling back to the phone mic. Poll every 100 ms —
+        // fractional seconds, so bring-up is not delayed more than needed, and still far under
+        // any stall threshold. Bounded so a missing route never stalls capture.
+        private const val SCO_WAIT_MAX_MS = 2000L
+        private const val SCO_POLL_INTERVAL_MS = 100L
 
         private val retryScratch = Any()
 

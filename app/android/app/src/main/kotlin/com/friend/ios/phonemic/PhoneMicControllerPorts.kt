@@ -91,7 +91,13 @@ class PhoneMicControllerPorts internal constructor(
     val enterScoRoute: () -> Boolean,
     /** Leave the SCO route (restore A2DP / MODE_NORMAL). Idempotent. */
     val exitScoRoute: () -> Unit,
-    /** Whether the SCO communication route is currently up. */
+    /**
+     * Whether the SCO communication route is currently up. Notes for the controller's
+     * D-B6b-2 handling: `setCommunicationDevice` returns before MIUI actually raises the
+     * SCO device (~1 s later), so a value read immediately after [enterScoRoute] is usually
+     * false even though the route is on its way. The controller polls this for up to
+     * [PhoneMicController.SCO_WAIT_MAX_MS] before deciding.
+     */
     val scoRouteReady: () -> Boolean,
     /** The SCO input device for the current headset route (null when not routed). */
     val scoInputDevice: () -> android.media.AudioDeviceInfo?,
