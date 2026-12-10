@@ -176,6 +176,21 @@ void main() {
     expect(walRecordingStart('audio_none.bin'), isNull);
   });
 
+  test('walRecordingStart parses the real device name with a fractional micro tail', () {
+    // B7c evidence: real K40 WAL names carry `_<epoch>.<micro>.bin`, e.g.
+    // `..._fs320_1796653026.425291.bin`. The old regex required the epoch to sit
+    // flush against `.bin`, so it returned null and the merge never fired
+    // (D-B7c-1). The epoch is whole seconds; the micro tail is ignored.
+    expect(
+      walRecordingStart('audio_omimobilebatchcf266998e45444afa5dd9a30a6a60ccb_opus_fs320_16000_1_fs320_1796653026.425291.bin'),
+      DateTime.fromMillisecondsSinceEpoch(1796653026 * 1000, isUtc: true),
+    );
+    expect(
+      walRecordingStart('audio_omimobilebatch1b4c9441a3884433849e056fbe9d95d4_opus_fs320_16000_1_fs320_1796653033.14012.bin'),
+      DateTime.fromMillisecondsSinceEpoch(1796653033 * 1000, isUtc: true),
+    );
+  });
+
   test('mergeCandidates returns only the passing conversation', () {
     store.upsert(
       Conversation(
@@ -209,15 +224,62 @@ void main() {
     expect(later, isNot(firstId), reason: 'beyond the ±120 s window -> a new conversation');
   });
 
+  test('sync lane: two real-device WAL names (epoch.micro) within the window merge', () async {
+    // B7c D-B7c-1: the real K40 names carry a `.micro` tail, which the old
+    // epoch regex never matched — captureStart was null, so every file minted
+    // its own conversation and the merge never fired. On the real names the
+    // epoch (whole seconds) must drive the merge: two files ~30 s apart land
+    // in one conversation.
+    final firstId = await uploadSync(walNameMicro(baseEpoch, 425291));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    final second = await uploadSync(walNameMicro(baseEpoch + 90, 14012));
+    expect(second, firstId, reason: 'the later real-device WAL merges into the first conversation');
+    final conv = store.get(firstId)!;
+    expect(conv.transcript?.length, greaterThan(1), reason: 'both files append into one transcript');
+  });
+
   test('on-device lane: groups within the window stay one conversation; far apart two', () async {
     await seedOnDevice('g1', baseEpoch, baseEpoch + 60);
     await seedOnDevice('g2', baseEpoch + 120, baseEpoch + 180); // 60 s after g1's end
     expect(store.list().map((c) => c.id).toList(), ['g1'], reason: 'g2 merges into g1');
     expect(store.segments('g1').length, 2);
+    // D-B7c-2: appending a later group must widen the row's bounds to the union
+    // of both capture spans, or a third group just past the old finished_at
+    // stops being a merge candidate (±120 s window) and the transcript's max
+    // end drifts past finished_at.
+    final merged = store.get('g1')!;
+    expect(merged.finishedAt, dt(baseEpoch + 180), reason: 'finished_at widens to the later group');
+    expect(merged.startedAt, dt(baseEpoch), reason: 'started_at keeps the earlier bound');
 
     await seedOnDevice('far', baseEpoch + 400, baseEpoch + 460); // >120 s after g1's span
     expect(store.get('far'), isNotNull, reason: 'a distant recording mints a new conversation');
     expect(store.segments('g1').length, 2, reason: 'and does not touch g1');
+  });
+
+  test('sync lane: ~110 s recording split across two 60 s WALs is one conversation', () async {
+    // B7c D-B7c-1: a ~110 s recording (evidence: A ≈ 110 s) drains as two
+    // back-to-back 60 s WAL files. On a real device those names carry the epoch
+    // capture time; the second file starts ~60 s after the first, well inside
+    // the ±120 s window, so both must land in ONE conversation. Before the fix
+    // the micro tail made captureStart null → two conversations.
+    final first = await uploadSync(walNameMicro(baseEpoch, 100000));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    final second = await uploadSync(walNameMicro(baseEpoch + 60, 900000));
+    expect(second, first, reason: 'the trailing WAL of one capture joins the head WAL');
+    expect(store.list().length, 1, reason: 'one recording, one conversation');
+    // The joined row's bounds span both files' capture windows.
+    final conv = store.get(first)!;
+    expect(conv.startedAt, dt(baseEpoch), reason: 'starts at the first WAL capture time');
+    expect(conv.finishedAt!.isAfter(dt(baseEpoch + 60)), isTrue, reason: 'finishes at/after the second WAL start');
+  });
+
+  test('sync lane: a 4-minute gap splits into two conversations (real-device names)', () async {
+    // Evidence: C 02:40 → D 02:44 (≈4 min apart) must NOT merge, on the real
+    // epoch.micro names too.
+    final first = await uploadSync(walNameMicro(baseEpoch, 100000));
+    final later = await uploadSync(walNameMicro(baseEpoch + 240, 200000));
+    expect(later, isNot(first), reason: '4 minutes apart is beyond ±120 s -> a new conversation');
+    expect(store.list().length, 2);
   });
 
   test('deleting a merged conversation clears its index and audio', () async {
@@ -257,3 +319,9 @@ void main() {
 }
 
 String walName(int epochSeconds) => 'audio_phone_opus_16000_1_fs60_$epochSeconds.bin';
+
+/// A real-device WAL name with the fractional microsecond tail the K40 emits
+/// after the epoch (B7c evidence), so the sync-merge path is exercised on the
+/// exact names that previously broke it (D-B7c-1).
+String walNameMicro(int epochSeconds, int micro) =>
+    'audio_omimobilebatchcf266998e45444afa5dd9a30a6a60ccb_opus_fs320_16000_1_fs320_${epochSeconds}.$micro.bin';
