@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:connectivity_plus_platform_interface/connectivity_plus_platform_interface.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_core_platform_interface/test.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -93,30 +91,6 @@ class _NoConnectivityPlatform extends ConnectivityPlatform {
 
 BtDevice _device(String id) => BtDevice(id: id, name: 'Omi', type: DeviceType.omi, rssi: -50);
 
-/// Firebase-core mock whose initialize response advertises Crashlytics plugin
-/// constants, satisfying `FirebaseCrashlyticsPlatform.instanceFor`'s assertion.
-class _CrashlyticsCapableFirebaseCore implements TestFirebaseCoreHostApi {
-  @override
-  Future<PigeonInitializeResponse> initializeApp(
-    String appName,
-    PigeonFirebaseOptions initializeAppRequest,
-  ) async {
-    return PigeonInitializeResponse(
-      name: appName,
-      options: initializeAppRequest,
-      pluginConstants: {
-        'plugins.flutter.io/firebase_crashlytics': {'isCrashlyticsCollectionEnabled': true},
-      },
-    );
-  }
-
-  @override
-  Future<List<PigeonInitializeResponse?>> initializeCore() async => [];
-
-  @override
-  Future<PigeonFirebaseOptions> optionsFromResource() async => throw UnimplementedError();
-}
-
 BleDisconnectEvent _persistedEvent({
   required int timestamp,
   String reason = 'connection_timeout',
@@ -143,24 +117,6 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await SharedPreferencesUtil.init();
     ConnectivityPlatform.instance = _NoConnectivityPlatform();
-    // onDeviceDisconnected logs to Crashlytics before tracking; give Firebase
-    // a mock app whose plugin constants satisfy the Crashlytics platform
-    // assertion, and a no-op Crashlytics method channel.
-    TestFirebaseCoreHostApi.setup(_CrashlyticsCapableFirebaseCore());
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('plugins.flutter.io/firebase_crashlytics'),
-      (call) async => null,
-    );
-    if (Firebase.apps.isEmpty) {
-      await Firebase.initializeApp(
-        options: const FirebaseOptions(
-          apiKey: 'fake',
-          appId: '1:1:ios:fake',
-          messagingSenderId: '1',
-          projectId: 'demo-omi-local',
-        ),
-      );
-    }
     try {
       await ServiceManager.init();
     } catch (_) {

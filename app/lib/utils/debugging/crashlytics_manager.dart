@@ -1,15 +1,19 @@
 import 'dart:async';
 
 import 'package:omi/env/physical_qualification.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-
 import 'package:omi/utils/build_provenance.dart';
+import 'package:omi/utils/debug_log_manager.dart';
 import 'package:omi/utils/debugging/non_fatal_reporter.dart';
+import 'package:omi/utils/logger.dart';
 
+/// Local crash/error sink. Firebase Crashlytics was removed with the external
+/// SDKs (owner's 2026-12-09 decision): crashes and non-fatals are recorded in
+/// the on-device debug log and Talker instead of a remote plane, so the
+/// existing local telemetry and triage surfaces keep working. The public API is
+/// deliberately unchanged so the dozens of `crashReporter.*` call sites do not
+/// change.
 class CrashlyticsManager {
   static final CrashlyticsManager _instance = CrashlyticsManager._internal();
   static CrashlyticsManager get instance => _instance;
@@ -22,81 +26,60 @@ class CrashlyticsManager {
 
   static Future<void> init() async {
     if (PhysicalQualification.enabled) return;
-    // Disable Crashlytics collection in debug mode
-    if (kDebugMode) {
-      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(false);
-    } else {
-      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
-    }
-    // Must run after Firebase.initializeApp (main.dart calls this after
-    // _ensureFirebaseApp). applyBuildProvenanceKeys no-ops when no Firebase
-    // app exists so host tests do not throw [core/no-app].
+    // Attach build provenance to the local error log (git SHA / build number).
     await applyBuildProvenanceKeys();
   }
 
-  /// Attach git SHA / build number so a Crashlytics issue resolves to a
-  /// commit. Safe to call only after [Firebase.initializeApp].
+  /// Log git SHA / build number once so a recorded error resolves to a commit.
   static Future<void> applyBuildProvenanceKeys() async {
-    if (!_deliverable) return;
+    if (PhysicalQualification.enabled) return;
     final keys = BuildProvenance.fromEnvironment().asProperties;
     for (final entry in keys.entries) {
-      await FirebaseCrashlytics.instance.setCustomKey(entry.key, entry.value);
+      DebugLogManager.logEvent('build_provenance', {entry.key: entry.value});
     }
   }
 
   void identifyUser(String email, String name, String userId) {
-    if (!_deliverable) return;
-    FirebaseCrashlytics.instance.setUserIdentifier(userId);
-    if (email.isNotEmpty) {
-      FirebaseCrashlytics.instance.setCustomKey('user_email', email);
-    }
-    if (name.isNotEmpty) {
-      FirebaseCrashlytics.instance.setCustomKey('user_name', name);
-    }
+    DebugLogManager.logEvent('crash_identity', {
+      'uid': userId,
+      if (email.isNotEmpty) 'email': email,
+      if (name.isNotEmpty) 'name': name,
+    });
   }
 
   void logInfo(String message) {
     if (PhysicalQualification.enabled) return;
-    FirebaseCrashlytics.instance.log(message);
+    Logger.debug(message);
   }
 
   void logError(String message) {
     if (PhysicalQualification.enabled) return;
-    FirebaseCrashlytics.instance.log('ERROR: $message');
+    Logger.error('ERROR: $message');
   }
 
   void logWarn(String message) {
     if (PhysicalQualification.enabled) return;
-    FirebaseCrashlytics.instance.log('WARN: $message');
+    Logger.debug('WARN: $message');
   }
 
   void logDebug(String message) {
     if (PhysicalQualification.enabled) return;
-    FirebaseCrashlytics.instance.log('DEBUG: $message');
+    Logger.debug('DEBUG: $message');
   }
 
   void logVerbose(String message) {
     if (PhysicalQualification.enabled) return;
-    FirebaseCrashlytics.instance.log('VERBOSE: $message');
+    Logger.debug('VERBOSE: $message');
   }
 
-  /// No Firebase app means there is no Crashlytics to talk to (host test
-  /// lane). Same guard main.dart's zone handler uses; without it the report
-  /// throws [core/no-app] and masks the original error.
-  static bool get _deliverable => !PhysicalQualification.enabled && Firebase.apps.isNotEmpty;
-
   void setUserAttribute(String key, String value) {
-    if (!_deliverable) return;
-    try {
-      unawaited(FirebaseCrashlytics.instance.setCustomKey(key, value).catchError((Object _) {}));
-    } catch (_) {
-      // Diagnostics must not create a recursive uncaught-error report.
-    }
+    if (PhysicalQualification.enabled) return;
+    DebugLogManager.logEvent('crash_attribute', {key: value});
   }
 
   void setEnabled(bool isEnabled) {
-    if (!_deliverable) return;
-    FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(isEnabled && !PhysicalQualification.enabled);
+    // No remote collection to toggle; the local log is already gated by
+    // DebugLogManager's own setting.
   }
 
   Future<void> reportCrash(
@@ -104,13 +87,8 @@ class CrashlyticsManager {
     StackTrace stackTrace, {
     Map<String, String>? userAttributes,
   }) async {
-    if (!_deliverable) return;
-    if (userAttributes != null) {
-      for (final entry in userAttributes.entries) {
-        await FirebaseCrashlytics.instance.setCustomKey(entry.key, entry.value);
-      }
-    }
-    await FirebaseCrashlytics.instance.recordError(exception, stackTrace);
+    if (PhysicalQualification.enabled) return;
+    DebugLogManager.logError(exception, stackTrace, 'Crash');
   }
 
   Future<void> reportNonFatal(
@@ -118,12 +96,12 @@ class CrashlyticsManager {
     StackTrace stackTrace, {
     Map<String, String> userAttributes = const {},
   }) async {
-    if (!_deliverable) return;
+    if (PhysicalQualification.enabled) return;
     await recordNonFatalFailure(
       exception,
       stackTrace,
-      record: (error, stack, {required fatal}) => FirebaseCrashlytics.instance.recordError(error, stack, fatal: fatal),
-      setAttribute: (key, value) => FirebaseCrashlytics.instance.setCustomKey(key, value),
+      record: (error, stack, {required fatal}) => DebugLogManager.logError(error, stack, 'NonFatal'),
+      setAttribute: (key, value) => DebugLogManager.logEvent('crash_attribute', {key: value}),
       attributes: userAttributes,
     );
   }

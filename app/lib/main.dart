@@ -22,11 +22,6 @@ import 'package:flutter/services.dart';
 import 'package:omi/services/dev_controls/semantic_controls.dart';
 import 'package:marionette_flutter/marionette_flutter.dart';
 
-import 'package:awesome_notifications/awesome_notifications.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:omi/gen/pigeon_communicator.g.dart';
 import 'package:omi/services/bridges/ble_bridge.dart';
 import 'package:omi/services/sync_health_watchdog.dart';
@@ -56,12 +51,9 @@ import 'package:omi/env/environment_profile.dart';
 import 'package:omi/env/local_fork.dart';
 import 'package:omi/env/local_fork_auth.dart';
 import 'package:omi/env/prod_env.dart';
-import 'package:omi/firebase_options_local.dart' as local;
-import 'package:omi/firebase_options_prod.dart' as prod;
 import 'package:omi/flavors.dart';
 import 'package:omi/startup_auth.dart';
 import 'package:omi/startup_failure_app.dart';
-import 'package:omi/startup_firebase.dart';
 import 'package:omi/startup_routing.dart';
 import 'package:omi/startup/boot_crash_handlers.dart';
 import 'package:omi/startup/boot_journal.dart';
@@ -113,10 +105,6 @@ import 'package:omi/services/auth_service.dart';
 import 'package:omi/ui/omi_theme.dart';
 import 'package:omi/ui/omi_tokens.dart';
 import 'package:omi/services/notifications.dart';
-import 'package:omi/services/notifications/action_item_notification_handler.dart';
-import 'package:omi/services/notifications/chat_answer_notification_handler.dart';
-import 'package:omi/services/notifications/important_conversation_notification_handler.dart';
-import 'package:omi/services/notifications/merge_notification_handler.dart';
 import 'package:omi/services/devices/connectors/limitless_connection.dart';
 import 'package:omi/services/services.dart';
 import 'package:omi/services/wals.dart';
@@ -136,80 +124,13 @@ import 'package:omi/utils/notification_channel_strings.dart';
 import 'package:omi/services/experiments/experimental_design.dart';
 
 /// Firebase parameters for the current flavor, resolved identically in every engine.
-FirebaseOptions _firebaseOptionsForFlavor() => Env.profile == AppEnvironmentProfile.localDev
-    ? local.DefaultFirebaseOptions.currentPlatform
-    : prod.DefaultFirebaseOptions.currentPlatform;
-
-/// The single Firebase entry point for every Flutter engine in the app.
-///
-/// See [ensureFirebaseApp] for why `Firebase.apps.isEmpty` was never a valid
-/// guard and why `[core/duplicate-app]` must not kill startup.
-Future<FirebaseApp> _ensureFirebaseApp() {
-  // Background engines can enter here without running the foreground startup.
-  F.configureForStartup();
-  final options = _firebaseOptionsForFlavor();
-  return ensureFirebaseApp<FirebaseApp>(
-    existingApp: () => Firebase.apps.isEmpty ? null : Firebase.app(),
-    configuredProjectId: options.projectId,
-    initializeApp: () => Firebase.initializeApp(options: options),
-    projectIdOf: (app) => app.options.projectId,
-    validateProject: (projectId) => Env.validateFirebaseProject(projectId: projectId),
-  );
-}
-
-/// WorkManager's retained entry point uses exactly the UI Firebase profile.
+/// WorkManager's retained entry point. Firebase was removed with the external
+/// SDKs; the on-device capture worker only needs opus loaded, not a remote
+/// identity.
 @pragma('vm:entry-point')
 Future<void> onDeviceOverflowBackground() => runOnDeviceBackground(initialize: () async {
-      await _ensureFirebaseApp();
       initOpus(await opus_flutter.load());
     });
-
-/// Background message handler for FCM data messages
-@pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  // Same path as _init(). This runs in a SEPARATE Flutter engine and used to call
-  // Firebase.initializeApp() with no arguments, so it could bring [DEFAULT] up
-  // from the platform resources with parameters that differ from the ones the UI
-  // engine uses. Now both engines resolve the parameters the same way.
-  await _ensureFirebaseApp();
-  await NotificationChannelStrings.loadAppLocale();
-
-  await AwesomeNotifications().initialize(null, [
-    NotificationChannel(
-      channelKey: 'channel',
-      channelName: NotificationChannelStrings.omiChannelName,
-      channelDescription: NotificationChannelStrings.omiChannelDescription,
-      defaultColor: const Color(0xFF9D50DD),
-      ledColor: Colors.white,
-    ),
-  ]);
-
-  final data = message.data;
-  final messageType = data['type'];
-  const channelKey = 'channel';
-
-  // Handle action item messages
-  if (messageType == 'action_item_reminder') {
-    await ActionItemNotificationHandler.handleReminderMessage(data, channelKey);
-  } else if (messageType == 'action_item_update') {
-    await ActionItemNotificationHandler.handleUpdateMessage(data, channelKey);
-  } else if (messageType == 'action_item_delete') {
-    await ActionItemNotificationHandler.handleDeletionMessage(data);
-  } else if (messageType == 'merge_completed') {
-    await MergeNotificationHandler.handleMergeCompleted(data, channelKey, isAppInForeground: false);
-  } else if (messageType == 'important_conversation') {
-    await ImportantConversationNotificationHandler.handleImportantConversation(
-      data,
-      channelKey,
-      isAppInForeground: false,
-    );
-  } else if (ChatAnswerNotificationHandler.isChatAnswerData(data)) {
-    // Click-to-talk / chat answers: local BigText + navigate_to (#4375).
-    // Must live in this single background entrypoint — do not re-register a
-    // second onBackgroundMessage handler from NotificationService.
-    await ChatAnswerNotificationHandler.handle(data, channelKey, isAppInForeground: false);
-  }
-}
 
 /// Set once [ServiceManager.init] has run: it refuses a second call, and Try Again on the startup
 /// failure screen re-runs [_init].
@@ -234,24 +155,8 @@ Future<void> _reportBootCrash(
   try {
     await BootJournal.instance.record(kind, 'observed', error: error);
     final breadcrumbs = await BootJournal.instance.breadcrumbs();
-    if (Firebase.apps.isEmpty) {
-      debugPrint('Boot diagnostics: $breadcrumbs');
-      return;
-    }
-    final crashlytics = FirebaseCrashlytics.instance;
-    try {
-      await crashlytics.log('boot_stages: $breadcrumbs');
-    } catch (_) {
-      // A breadcrumb transport failure must not suppress the crash report.
-    }
-    if (details != null) {
-      await crashlytics.recordFlutterError(details);
-    } else {
-      try {
-        await crashlytics.setCustomKey('error_origin', errorOrigin);
-      } catch (_) {}
-      await crashlytics.recordError(error, stack, fatal: fatal);
-    }
+    debugPrint('Boot diagnostics: $breadcrumbs');
+    Logger.instance.talker.handle(error, stack);
   } catch (_) {
     // Reporting must not recursively fail startup or the global error handler.
   }
@@ -275,9 +180,6 @@ Future _init() async {
   FlutterForegroundTask.initCommunicationPort();
 
   LimitlessDeviceConnection.realtimeSuppressionPolicy = () => SharedPreferencesUtil().batchModeEnabled;
-
-  // Firebase
-  await PhysicalQualification.startupStage('firebase_init', _ensureFirebaseApp);
 
   if (!PhysicalQualification.enabled) {
     await BootCrashHandlers.install(
@@ -310,21 +212,9 @@ Future _init() async {
     );
   }
 
-  if (Env.profile.usesFirebaseAuthEmulator) {
-    await PhysicalQualification.startupStage(
-      'auth_emulator',
-      () => FirebaseAuth.instance.useAuthEmulator(Env.firebaseAuthEmulatorHost, Env.firebaseAuthEmulatorPort),
-    );
-  }
-
   await PhysicalQualification.startupStage('platform_services', PlatformManager.initializeServices);
   await PhysicalQualification.startupStage('notification_locale', NotificationChannelStrings.loadAppLocale);
   await PhysicalQualification.startupStage('notification_service', NotificationService.instance.initialize);
-
-  // Register FCM background message handler
-  if (PlatformManager().isFCMSupported) {
-    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  }
 
   await PhysicalQualification.startupStage('shared_preferences', SharedPreferencesUtil.init);
   // Before any capture reads it: the retired Transcribe Later opt-in is off from now on.
@@ -342,7 +232,7 @@ Future _init() async {
     localDevBuild: kLocalDevProfileBuild,
     physicalQualification: PhysicalQualification.enabled,
     apiBaseUrl: Env.apiBaseUrl,
-    authEmulatorHost: Env.profile.usesFirebaseAuthEmulator ? Env.firebaseAuthEmulatorHost : null,
+    authEmulatorHost: null,
     authEmulatorPort: Env.firebaseAuthEmulatorPort,
   );
   if (localDevStack.isNotEmpty) {
@@ -397,8 +287,8 @@ Future _init() async {
   }
 
   if (PhysicalQualification.enabled) {
-    final restored = FirebaseAuth.instance.currentUser;
-    if (restored != null && restored.uid != PhysicalQualification.fixtureUid) {
+    final restored = AuthService.instance.currentUser?.uid;
+    if (restored != null && restored != PhysicalQualification.fixtureUid) {
       throw StateError('Physical qualification refuses a different persisted principal.');
     }
     if (restored == null) {
@@ -420,24 +310,18 @@ Future _init() async {
   );
   if (isAuth) {
     OnboardingSyncRuntime.wake();
-    final firebaseUser = FirebaseAuth.instance.currentUser;
-    PlatformManager.instance.analytics.identify(
-      authMethod:
-          firebaseUser == null || firebaseUser.providerData.isEmpty ? null : firebaseUser.providerData.first.providerId,
-      userCreatedAt: firebaseUser?.metadata.creationTime,
-    );
+    final snapshot = AuthService.instance.currentUser;
+    PlatformManager.instance.analytics.identify(authMethod: snapshot?.uid == null ? null : 'local');
     // Restore onboarding state from server if not already set locally
     // This handles the case where cached credentials are used on startup
     if (!SharedPreferencesUtil().onboardingCompleted) {
       await PhysicalQualification.startupStage('restore_onboarding', AuthService.instance.restoreOnboardingState);
     }
-    // Fail-closed cutover gate before product traffic / offline uploads.
-    // Anonymous Firebase sessions are not cutover product owners.
-    final bootstrapUser = FirebaseAuth.instance.currentUser;
-    if (bootstrapUser != null && !bootstrapUser.isAnonymous) {
+    // The local build is a single principal; bind cutover owner when signed in.
+    if (snapshot != null && !snapshot.isAnonymous) {
       await PhysicalQualification.startupStage(
         'bind_owner',
-        () => AccountCutoverRuntime.instance.bindAuthenticatedOwner(bootstrapUser.uid),
+        () => AccountCutoverRuntime.instance.bindAuthenticatedOwner(snapshot.uid),
       );
     }
   }
@@ -462,13 +346,13 @@ Future _init() async {
   }
   if (isAuth) {
     PlatformManager.instance.crashReporter.identifyUser(
-      FirebaseAuth.instance.currentUser?.email ?? '',
+      SharedPreferencesUtil().email,
       SharedPreferencesUtil().fullName,
       SharedPreferencesUtil().uid,
     );
   }
   if (!PhysicalQualification.enabled) {
-    AnalyticsManager().bindIdentity(FirebaseAuth.instance.currentUser?.uid);
+    AnalyticsManager().bindIdentity(SharedPreferencesUtil().uid.isEmpty ? null : SharedPreferencesUtil().uid);
   } else {
     FlutterError.onError = (details) {
       unawaited(PhysicalQualification.runtimeEvent('flutter_error', error: details.exception, stack: details.stack));
@@ -701,7 +585,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     }
     // Apply fresh cutover control before waking WAL recovery so a stale
     // legacy/allow projection cannot admit one offline upload.
-    final resumeUser = FirebaseAuth.instance.currentUser;
+    final resumeUser = AuthService.instance.currentUser;
     final resumeOwner = (resumeUser != null && !resumeUser.isAnonymous) ? resumeUser.uid : null;
     await AccountCutoverRuntime.instance.bindAuthenticatedOwner(resumeOwner);
     SyncReconciler.instance.onForeground();
@@ -879,9 +763,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
               );
               final guidedContent = BluetoothGuidanceListener(child: content);
               return ExperimentalDesignScope(
-                child: PlatformService.isIOS && Env.posthogApiKey != null
-                    ? RageClickContextTracker(child: guidedContent)
-                    : guidedContent,
+                child: PlatformService.isIOS ? RageClickContextTracker(child: guidedContent) : guidedContent,
               );
             },
             home: TalkerWrapper(

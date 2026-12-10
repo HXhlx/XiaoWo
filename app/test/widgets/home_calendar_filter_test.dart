@@ -1,6 +1,4 @@
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_core_platform_interface/test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -104,17 +102,6 @@ Future<void> _disposeHomePage(WidgetTester tester) async {
 
 Future<void> _pumpHomePage(WidgetTester tester) async {
   _stubPlugins();
-  setupFirebaseCoreMocks();
-  if (Firebase.apps.isEmpty) {
-    await Firebase.initializeApp(
-      options: const FirebaseOptions(
-        apiKey: 'fake',
-        appId: '1:1:ios:fake',
-        messagingSenderId: '1',
-        projectId: 'demo-omi-local',
-      ),
-    );
-  }
   await tester.runAsync(() async {
     await JourneyHermeticBoot.start(
       extraPrefs: {'onboardingCompleted': true, 'aiConsentGiven': true},
@@ -175,7 +162,6 @@ void _stubPlugins() {
     'xyz.luan/audioplayers',
     'plugins.flutter.io/path_provider',
     'plugins.flutter.io/shared_preferences',
-    'plugins.flutter.io/firebase_messaging',
     'com.omi/phone_calls',
     'com.omi/phone_calls/events',
   ];
