@@ -37,6 +37,22 @@ var _opusInitialized = false;
 
 void _ensureOpusInitialized() {
   if (_opusInitialized) return;
+  // opus_dart's ApiObject is a per-isolate `late final`, so a second
+  // `initOpus` throws LateInitializationError. The embedded backend shares the
+  // app's UI isolate, which already initialized it (main.dart `initOpus`); a
+  // blind re-init here threw and the caller fell back to raw PCM (D-B7c-3) /
+  // an empty WAL decode (D-B7c-4). Probe the existing binding first: a working
+  // `getOpusVersion()` means it is already initialized on this isolate — keep
+  // it and skip the re-init. Only init when the probe throws (not yet bound).
+  try {
+    opus_dart.getOpusVersion();
+    _opusInitialized = true;
+    return;
+  } on Error {
+    // LateInitializationError before any init: fall through and initialize.
+  } catch (_) {
+    // Any other probe failure (native call) also means "not usable yet".
+  }
   // ignore: argument_type_not_assignable
   opus_dart.initOpus(_openOpusLibrary());
   _opusInitialized = true;

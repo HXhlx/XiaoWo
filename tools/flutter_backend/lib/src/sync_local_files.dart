@@ -123,6 +123,21 @@ bool _opusInitialized = false;
 
 void _ensureOpusInitialized() {
   if (_opusInitialized) return;
+  // opus_dart's ApiObject is a per-isolate `late final`: a second `initOpus`
+  // throws LateInitializationError. The embedded backend shares the app's UI
+  // isolate, which already initialized it (main.dart `initOpus`); the blind
+  // re-init here threw and the from-segments WAL decode came back empty, so
+  // diarization produced no speakers (D-B7c-4). Probe the live binding first;
+  // only init when it is not yet bound on this isolate.
+  try {
+    opus_dart.getOpusVersion();
+    _opusInitialized = true;
+    return;
+  } on Error {
+    // LateInitializationError before any init: fall through and initialize.
+  } catch (_) {
+    // Any other probe failure also means "not initialized yet".
+  }
   // opus_dart's `initOpus` resolves its parameter through a wasm/ffi
   // conditional import, so the analyzer types it against wasm_ffi's
   // DynamicLibrary; at runtime it is dart:ffi's, which fits. strict-casts
