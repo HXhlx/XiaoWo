@@ -2714,6 +2714,38 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     return true;
   }
 
+  /// Pre-upgrade 此手机 WALs that already produced an on-device conversation but
+  /// whose `.bin` is gone sat `miss` forever: the runner's pending queue skipped
+  /// rows carrying a conversation, so [markAudioMissing] never reached them
+  /// (real-device defect D-B6b-8; 22 such rows on the K40). Sweep them apart
+  /// from the pending queue — `onDeviceOnly && status==miss && file missing`, with
+  /// or without a conversation — and close each as `corrupted` with the reason.
+  /// Only the file-existence check decides: a WAL whose audio is still on disk
+  /// (or that is still claimed for transcription) is left untouched, and nothing
+  /// is deleted. Returns how many rows were closed.
+  Future<int> markMissingAudioWal(int generation) async {
+    if (!_isCurrent(generation)) return 0;
+    final missing = <Wal>[];
+    for (final wal in _wals) {
+      if (!wal.onDeviceOnly || wal.status != WalStatus.miss) continue;
+      if (_onDeviceClaims.contains(wal.id)) continue;
+      final path = await Wal.getFilePath(wal.filePath);
+      if (path == null) continue;
+      if (await File(path).exists()) continue;
+      missing.add(wal);
+    }
+    if (missing.isEmpty || !_isCurrent(generation)) return 0;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    for (final wal in missing) {
+      wal.status = WalStatus.corrupted;
+      wal.onDeviceUploadFailure = 'audio_missing';
+      if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    }
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return missing.length;
+  }
+
   /// WALs the on-device runner is transcribing now. A manual cloud Sync never releases them.
   final Set<String> _onDeviceClaims = {};
 

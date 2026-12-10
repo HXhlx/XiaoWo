@@ -217,6 +217,13 @@ class OnDeviceRunner with WidgetsBindingObserver {
         _publishedGeneration = generation;
       }
       await intakeOnDeviceOverflow(sync);
+      // Close on-device WALs whose audio file is gone before the pending queue
+      // filters them out: the pending filter below skips rows that already carry
+      // a conversation, so a pre-upgrade 此手机 WAL with a conversation but no
+      // `.bin` never reached markAudioMissing and sat `miss` forever (real-device
+      // defect D-B6b-8). This sweep is independent of the conversation and of
+      // retry state; it only flips rows whose file is really gone.
+      await sync.markMissingAudioWal(generation);
       final all = await sync.getAllWals();
       for (final wal in all.where((w) => w.onDeviceConversation != null)) {
         if (generation != sync.sessionGeneration || _cancelled) return;
