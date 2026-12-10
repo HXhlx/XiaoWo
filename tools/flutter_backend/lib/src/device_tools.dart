@@ -62,6 +62,32 @@ const List<DeviceToolSpec> deviceToolCatalog = [
       'required': ['type'],
     },
   ),
+  // Android screen reading. Names, arguments and the `accessibility_disabled`
+  // → `open_accessibility_settings` hand-off mirror
+  // `app/lib/services/device_tools/device_tool_surface.dart`; this catalog is
+  // only what the backend offers the model, the app answers the `tool:` frame.
+  // Before 2026-12-10 the catalog held neither, so `_sendChatMessage` dropped
+  // the names the Android client declared and `read_screen` never reached the
+  // model at all (real-device defect D-B6-2).
+  DeviceToolSpec(
+    name: 'read_screen',
+    description:
+        "Read the current screen's visible text and interactive elements as a structured tree. "
+        'Use when the user asks about what is on the screen or about another app.',
+    inputSchema: {
+      'type': 'object',
+      'properties': {
+        'maxNodes': {'type': 'number', 'description': 'Maximum nodes to return (default 400).'},
+      },
+      'required': <String>[],
+    },
+  ),
+  DeviceToolSpec(
+    name: 'open_accessibility_settings',
+    description:
+        'Open the system accessibility settings so the user can enable the XiaoWo screen-reading service.',
+    inputSchema: {'type': 'object', 'properties': <String, dynamic>{}, 'required': <String>[]},
+  ),
 ];
 
 /// The in-flight device tool calls of one backend. Call ids are registered

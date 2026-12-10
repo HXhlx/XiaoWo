@@ -127,6 +127,64 @@ void main() {
     expect((list[1] as Map)['text'], '张三的号码是 13800000000。');
   });
 
+  test('an Android client declaring read_screen gets it in the tool table and answered (D-B6-2)', () async {
+    // Before D-B6-2 the catalog held only search_contacts/propose_message;
+    // `_sendChatMessage` dropped `read_screen`, so the model was never offered
+    // it and never emitted a tool frame — the screen-reading feature was dead
+    // on a real phone. The Android client's declared list is exactly these two.
+    final llm = _ScriptedLlm([
+      '{"tool":"read_screen","arguments":{}}',
+      '屏幕上是微信聊天列表，3 个未读。',
+    ]);
+    final handler = boot(llm);
+    final res = await handler(
+      post('/v2/messages?chat_session_id=s2', {
+        'text': '读一下屏幕',
+        'device_tools': ['read_screen', 'open_accessibility_settings'],
+      }),
+    );
+    expect(res.statusCode, 200);
+
+    final frames = <String>[];
+    var toolFrame = <String, dynamic>{};
+    await for (final line in res.read().cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter())) {
+      if (line.isEmpty) continue;
+      frames.add(line);
+      if (line.startsWith('tool: ')) {
+        toolFrame = jsonDecode(utf8.decode(base64Decode(line.substring('tool: '.length)))) as Map<String, dynamic>;
+        // The accessibility service is off: the app answers as N designed.
+        final callId = toolFrame['call_id'] as String;
+        final r = await handler(
+          post('/v2/messages/device-tool/$callId/result', {
+            'result': {
+              'ok': false,
+              'reason': 'accessibility_disabled',
+              'error': 'not enabled',
+              'next_tool': 'open_accessibility_settings',
+            },
+          }),
+        );
+        expect(r.statusCode, 200, reason: await r.readAsString());
+      }
+    }
+
+    // Both declared tools reached the model's tool protocol.
+    expect(llm.calls.first.first['content'], contains('read_screen'));
+    expect(llm.calls.first.first['content'], contains('open_accessibility_settings'));
+
+    // The model asked to read the screen and the client was handed that call.
+    expect(toolFrame['tool'], 'read_screen');
+
+    // The disabled result was fed back verbatim, so the model can route the
+    // user to the settings page.
+    expect(llm.calls, hasLength(2));
+    final fedBack = llm.calls[1].last;
+    expect(fedBack['role'], 'user');
+    expect(fedBack['content'], contains('工具 read_screen 返回'));
+    expect(fedBack['content'], contains('accessibility_disabled'));
+    expect(fedBack['content'], contains('open_accessibility_settings'));
+  });
+
   test('v2/messages without device_tools keeps the plain single-round stream', () async {
     final llm = _ScriptedLlm(['你好，我是小蜗。']);
     final handler = boot(llm);
