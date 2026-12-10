@@ -352,4 +352,68 @@ void main() {
           reason: 'cycle $cycle journaled its frame');
     }
   });
+
+  test('D-B6-5: a start queued behind an off is a no-op; only an on restarts native', () async {
+    // Turning the switch off latches the pump disabled; a start that was already
+    // queued (a headset re-arm `stop(); start();`, a late boot start) must not
+    // re-arm the native recorder behind the user's off.
+    final host = GatedStopHostApi();
+    final pump = newPump(
+      encodeFrame: (samples) => Uint8List.fromList([samples.length & 0xFF]),
+      onCaptureEnded: (_) {},
+      hostApi: host,
+    );
+
+    expect(await pump.start(), isTrue, reason: 'on enables and starts');
+    final firstModes = host.modes.length;
+
+    // The user flips off: the settings path calls disable() then a draining stop.
+    pump.disable();
+    final stopFuture = pump.stop();
+    // A queued on (headset re-arm or similar) lands while the off is draining.
+    final queuedStart = pump.start();
+    await Future<void>.delayed(Duration.zero);
+    expect(pump.isRunning, isFalse);
+
+    // The native stop settles; the queued start must have been refused.
+    host.releaseStop();
+    await stopFuture;
+    expect(await queuedStart, isFalse, reason: 'an off keeps a queued on from starting');
+    expect(pump.isRunning, isFalse);
+    expect(host.modes.length, firstModes, reason: 'the native recorder was not re-armed');
+
+    // Only a fresh enable turns it back on.
+    pump.enable();
+    expect(await pump.start(), isTrue);
+    expect(pump.isRunning, isTrue);
+    expect(host.modes.length, firstModes + 1);
+  });
+
+  test('D-B6-4: the first start yields to the event loop so incoming handlers settle', () async {
+    // Before the fix, the very first start in a fresh process raced the
+    // PhoneMicFlutterApi message-handler registration: it called _hostApi.start
+    // on the first available turn, and a native frame landing before Dart bound
+    // its handlers was dropped, so the pump never learned it was running. The
+    // fix yields one event-loop turn before the native start.
+    final ended = <String?>[];
+    var encodeCalls = 0;
+    final pump = newPump(
+      encodeFrame: (samples) => Uint8List.fromList([++encodeCalls]),
+      onCaptureEnded: ended.add,
+    );
+
+    expect(await pump.start(), isTrue, reason: 'the first-ever start still starts');
+    // First start mints native session id 1; a frame on that id that would have
+    // raced the handler binding now routes and journals.
+    pump.onAudioFrame(Uint8List.fromList(List.filled(640, 9)), 1);
+    await pump.pendingDrain;
+    final liveSession = pump.recordingSessionId;
+    expect(liveSession, isNotNull);
+    await pump.stop();
+    await buffer.pending;
+    expect(published, hasLength(1));
+    expect(published.single.recordingSessionId, liveSession);
+    expect(readFrames(File('${directory.path}/${published.single.filePath}')), hasLength(1),
+        reason: 'the first-start frame routed and journaled');
+  });
 }
