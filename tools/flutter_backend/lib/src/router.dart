@@ -11,6 +11,7 @@ import 'package:uuid/uuid.dart';
 
 import 'chat.dart';
 import 'conversation.dart';
+import 'conversation_merge.dart';
 import 'db.dart';
 import 'device_tools.dart';
 import 'diarization.dart';
@@ -1603,25 +1604,53 @@ class Api {
       // append to the same conversation instead of minting one per chunk.
       final bodyId = body['client_session_id'] as String?;
       final startedAt = body['started_at'] is String ? DateTime.parse(body['started_at'] as String) : now;
+      final finishedAt = body['finished_at'] is String ? DateTime.parse(body['finished_at'] as String) : now;
       final id = bodyId != null && bodyId.isNotEmpty ? bodyId : _uuid.v4();
-      if (bodyId == null || bodyId.isEmpty || _conversations.get(id) == null) {
+      // D-B7-6: the on-device lane joins a nearby conversation on *capture* time
+      // too. Only when the client sent a real recording start do we merge
+      // (processing-time uploads — no `started_at` — keep minting one row, so
+      // unrelated uploads never fuse just because they arrived together). When
+      // the capture start falls within ±120 s of an existing conversation the
+      // segments append to it, keeping a long recording the phone split across
+      // several WAL groups as one conversation.
+      final candidate = body['started_at'] is String
+          ? selectMergeTarget(
+              _conversations.mergeCandidates(startedAt, finishedAt),
+              start: startedAt,
+              end: finishedAt,
+            )
+          : null;
+      final targetId = candidate == null || candidate.id == id ? id : candidate.id;
+      if (bodyId == null || bodyId.isEmpty || _conversations.get(targetId) == null) {
+        // Where the capture joined an existing conversation, extend (not
+        // replace) its bounds rather than turning the row into two fragments.
+        final target = _conversations.get(targetId);
+        final bounds = target == null
+            ? (startedAt: startedAt, finishedAt: finishedAt)
+            : mergedBounds(
+                existingStart: target.startedAt,
+                existingFinish: target.finishedAt,
+                start: startedAt,
+                end: finishedAt,
+              );
         final c = Conversation(
-          id: id,
-          startedAt: startedAt,
-          finishedAt: now,
+          id: targetId,
+          startedAt: bounds.startedAt,
+          finishedAt: bounds.finishedAt,
           status: 'completed',
           source: body['source'] as String? ?? 'desktop',
           language: body['language'] as String? ?? 'zh',
-          title: body['title'] as String?,
-          transcript: segs,
+          title: target?.title ?? body['title'] as String?,
+          visibility: target?.visibility ?? 'private',
+          transcript: target == null ? segs : [...?target.transcript, ...segs],
         );
         _conversations.upsert(c);
-        _conversations.replaceSegments(id, segs);
+        _conversations.replaceSegments(targetId, [...?target?.transcript, ...segs]);
       } else {
-        _conversations.appendSegments(id, segs);
+        _conversations.appendSegments(targetId, segs);
       }
-      await _indexConversation(id);
-      return _json({'id': id, 'status': 'completed', 'discarded': false});
+      await _indexConversation(targetId);
+      return _json({'id': targetId, 'status': 'completed', 'discarded': false});
     }
 
     final convId = _match(path, 'v1/conversations/');
@@ -1812,15 +1841,21 @@ class Api {
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
         }
+        // D-B7-6: join a nearby conversation on capture time (upstream omi's
+        // ±120s rule). The resolved id overrides this file's per-WAL id so the
+        // batch's later post-pass redoes diar/index/title over the merged spans.
+        final mergedId = await _joinConversationForCapture(conversationId, file.filename, audio.pcm16);
+        final mergeTargetId = mergedId ?? conversationId;
+        _rememberSyncFile(ledgerId, mergeTargetId, jobId);
         // Keep the capture so the conversation's audio_files/recording come
         // true and the speakers can be diarized + voiceprinted from the real
         // audio (Q features). The batch also streams it live, but the raw
         // PCM this lane decoded is the phone's kept copy, bounded by the app's
         // 7/30-day retention sweep.
-        _conversations.appendConversationAudio(conversationId, audio.pcm16, sampleRate: 16000);
+        _conversations.appendConversationAudio(mergeTargetId, audio.pcm16, sampleRate: 16000);
         // Joining an existing conversation continues after its last segment,
         // mirroring the `/v4/listen` batch-offset timeline.
-        final existing = _conversations.segments(conversationId);
+        final existing = _conversations.segments(mergeTargetId);
         final offset = existing.isEmpty ? 0.0 : existing.last.end;
         final seconds = audio.pcm16.length / 32000; // 16k mono PCM16
         final segs = [
@@ -1837,25 +1872,59 @@ class Api {
         ];
         final now = DateTime.now();
         if (existing.isEmpty) {
+          // Bounds come from the WAL's capture time (D-B7-6); a name with no
+          // parseable epoch falls back to processing time, as before.
+          final captureStart = walRecordingStart(file.filename);
+          final startedAt = captureStart ??
+              now.subtract(Duration(milliseconds: (seconds * 1000).round()));
+          final finishedAt = captureStart == null
+              ? now
+              : captureStart.add(Duration(milliseconds: (seconds * 1000).round()));
           _conversations.upsert(
             Conversation(
-              id: conversationId,
-              startedAt: now.subtract(Duration(milliseconds: (seconds * 1000).round())),
-              finishedAt: now,
+              id: mergeTargetId,
+              startedAt: startedAt,
+              finishedAt: finishedAt,
               status: 'completed',
               source: 'phone',
               language: result.language ?? 'zh',
               transcript: segs,
             ),
           );
-          _conversations.replaceSegments(conversationId, segs);
-          newMemories.add(conversationId);
+          _conversations.replaceSegments(mergeTargetId, segs);
+          newMemories.add(mergeTargetId);
         } else {
-          _conversations.appendSegments(conversationId, segs);
-          updatedMemories.add(conversationId);
+          // Extend the joined conversation's bounds to the union so a later
+          // file still finds it under the merge window.
+          final captureStart = walRecordingStart(file.filename);
+          if (captureStart != null) {
+            final existingConv = _conversations.get(mergeTargetId);
+            if (existingConv != null) {
+              final bounds = mergedBounds(
+                existingStart: existingConv.startedAt,
+                existingFinish: existingConv.finishedAt,
+                start: captureStart,
+                end: captureStart.add(Duration(milliseconds: (seconds * 1000).round())),
+              );
+              _conversations.upsert(
+                Conversation(
+                  id: existingConv.id,
+                  startedAt: bounds.startedAt,
+                  finishedAt: bounds.finishedAt,
+                  status: existingConv.status,
+                  source: existingConv.source,
+                  language: existingConv.language,
+                  title: existingConv.title,
+                  visibility: existingConv.visibility,
+                  discarded: existingConv.discarded,
+                ),
+              );
+            }
+          }
+          _conversations.appendSegments(mergeTargetId, segs);
+          updatedMemories.add(mergeTargetId);
         }
-        touched.add(conversationId);
-        _rememberSyncFile(ledgerId, conversationId, jobId);
+        touched.add(mergeTargetId);
         totalSegments += segs.length;
       } on SttException catch (e) {
         failedSegments++;
@@ -1922,6 +1991,45 @@ class Api {
       'total_files': files.length,
       'total_segments': handledSegments + failedSegments,
     }, status: 202);
+  }
+
+  /// Joins an upstream-omi-style "nearby conversation" for a sync upload
+  /// (D-B7-6): the file's capture time comes from its WAL name (`_<timerStart>`
+  /// seconds), the span from its decoded PCM length. When an existing
+  /// conversation's bounds fall within the ±120 s window, this recording joins
+  /// it — the returned id is that conversation's. Otherwise the caller mints a
+  /// new one under [ownId]. Bounds of the joined conversation are widened to the
+  /// union so a later file still finds it; the batch's post-pass then redoes
+  /// diarization/index/title over the whole merged span.
+  Future<String?> _joinConversationForCapture(String ownId, String filename, Uint8List pcm16) async {
+    final start = walRecordingStart(filename);
+    if (start == null) return null; // unknown capture time -> mint, as before
+    final seconds = pcm16.length / 32000;
+    final end = start.add(Duration(milliseconds: (seconds * 1000).round()));
+    final candidate = selectMergeTarget(_conversations.mergeCandidates(start, end), start: start, end: end);
+    if (candidate == null || candidate.id == ownId) return null;
+    final bounds = mergedBounds(
+      existingStart: candidate.startedAt,
+      existingFinish: candidate.finishedAt,
+      start: start,
+      end: end,
+    );
+    final existing = _conversations.get(candidate.id);
+    if (existing == null) return null;
+    _conversations.upsert(
+      Conversation(
+        id: existing.id,
+        startedAt: bounds.startedAt,
+        finishedAt: bounds.finishedAt,
+        status: existing.status,
+        source: existing.source,
+        language: existing.language,
+        title: existing.title,
+        visibility: existing.visibility,
+        discarded: existing.discarded,
+      ),
+    );
+    return candidate.id;
   }
 
   /// Whether a file by this ledger id was already handled — transcribed into a
