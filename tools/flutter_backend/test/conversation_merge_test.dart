@@ -182,11 +182,15 @@ void main() {
     // flush against `.bin`, so it returned null and the merge never fired
     // (D-B7c-1). The epoch is whole seconds; the micro tail is ignored.
     expect(
-      walRecordingStart('audio_omimobilebatchcf266998e45444afa5dd9a30a6a60ccb_opus_fs320_16000_1_fs320_1796653026.425291.bin'),
+      walRecordingStart(
+        'audio_omimobilebatchcf266998e45444afa5dd9a30a6a60ccb_opus_fs320_16000_1_fs320_1796653026.425291.bin',
+      ),
       DateTime.fromMillisecondsSinceEpoch(1796653026 * 1000, isUtc: true),
     );
     expect(
-      walRecordingStart('audio_omimobilebatch1b4c9441a3884433849e056fbe9d95d4_opus_fs320_16000_1_fs320_1796653033.14012.bin'),
+      walRecordingStart(
+        'audio_omimobilebatch1b4c9441a3884433849e056fbe9d95d4_opus_fs320_16000_1_fs320_1796653033.14012.bin',
+      ),
       DateTime.fromMillisecondsSinceEpoch(1796653033 * 1000, isUtc: true),
     );
   });
