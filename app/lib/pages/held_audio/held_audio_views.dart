@@ -89,6 +89,7 @@ class HeldRecordingLockedRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Material(
+            key: Key('held_recording_locked_${recording.id}'),
             color: OmiColors.surface1,
             borderRadius: OmiRadius.lgAll,
             child: Padding(
