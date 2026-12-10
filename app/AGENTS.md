@@ -7,8 +7,8 @@ Speakers: `SpeakerNames`/`DiarizationLabel` (`lib/ui/format/`); `EpisodePresenta
 ## Build Bootstrap
 
 ### Flavors
-- **dev**: Android `com.friend.ios.dev`, iOS `com.friend-app-with-wearable.ios12.development` — uses `.dev.env`, Firebase project `based-hardware-dev`
-- **prod**: Android `com.friend.ios`, iOS `com.friend-app-with-wearable.ios12` — uses `.env`, Firebase project `based-hardware-prod`
+- **dev**: Android `com.friend.ios.dev`, iOS `com.friend-app-with-wearable.ios12.development` — uses `.dev.env`
+- **prod**: Android `com.friend.ios`, iOS `com.friend-app-with-wearable.ios12` — uses `.env`
 - **raybanDat**: camera-capable iOS target with the same iOS development identity; `scripts/rayban_dat.sh` excludes mcumgr only for that transaction, then restores the default graph.
 
 ### Version string
@@ -31,12 +31,6 @@ For physical-device builds, use the wrapper: it owns `dev + local_dev` and `prod
 with the matching `OMI_APP_PROFILE`; release/profile helpers do this too.
 `OMI_MOBILE_BUILD_MODE=profile` installs an AOT build that opens untethered
 (debug builds need `flutter run` attached on a physical iPhone; see README).
-
-### Firebase Config
-Never run `flutterfire configure` — it overwrites prod credentials. Config files:
-- Dev: `android/app/src/dev/`
-- Prod: `android/app/src/prod/`
-- Local emulator: `lib/firebase_options_local.dart`
 
 ## Native Bridge
 
@@ -97,7 +91,7 @@ UI: `bash app/tool/perf_gate.sh` ([guide](integration_test/perf/README.md)); red
 Heavy: `bash app/tool/perf_device_run.sh` ([never-uninstall guide](tool/perf/README.md)).
 
 ### Test Patterns
-- Mock singletons (SharedPreferencesUtil, AuthService, FirebaseAuth) since they aren't injectable
+- Mock singletons (SharedPreferencesUtil, AuthService) since they aren't injectable
 - Capture seams/ownership: [C1 contract](lib/services/capture/OWNERSHIP.md); inject fakes.
 - HTTP result/consumer migration: [C3 contract](lib/backend/http/API_RESULTS.md).
 - Mind Map identity: [contract](docs/memory-graph-identity.md).
@@ -116,13 +110,12 @@ Heavy: `bash app/tool/perf_device_run.sh` ([never-uninstall guide](tool/perf/REA
 
 ### Token Lifecycle
 1. `getAuthHeader()` in `lib/backend/http/shared.dart` checks token expiry (5-minute buffer)
-2. If expired, calls `AuthService.instance.getIdToken()` for Firebase refresh
+2. If expired, calls `AuthService.instance.getIdToken()` to refresh the local token
 3. Token stored via SharedPreferencesUtil in flutter_secure_storage (Keychain / EncryptedSharedPreferences); expiration timestamp stays in SharedPreferences. One-time migrateAuthTokenFromPrefs() runs at SharedPreferencesUtil.init() so existing sessions keep their token.
 4. 401 responses trigger automatic refresh + retry
 
 ### Auth Methods
-- Google `google_sign_in`; Apple `sign_in_with_apple` (nonce+SHA256 PKCE).
-- Firebase Auth; browser flows: [mobile auth](docs/mobile-browser-auth.md).
+- Local identity only: `AuthTokenGateway` (`lib/services/auth/auth_token_result.dart`) with the local principal `local-dev-user`. Google/Apple sign-in and Firebase Auth were removed with the external SDKs (owner's 2026-12-09 decision); see `.github/agent-docs/external-sdk-removal.md`.
 
 ### Request Headers
 Gated features show read-only on TestFlight by default; never money, entitlements or data.

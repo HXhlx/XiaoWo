@@ -31,7 +31,7 @@ class _LocalNotificationService with WidgetsBindingObserver implements Notificat
       channelKey: 'channel',
       channelName: NotificationChannelStrings.omiChannelName,
       channelDescription: NotificationChannelStrings.omiChannelDescription,
-      defaultColor: const Color(0xFF9D50DD),
+      defaultColor: Colors.white,
       ledColor: Colors.white,
     );
     await _initializeAwesomeNotifications();
@@ -46,7 +46,7 @@ class _LocalNotificationService with WidgetsBindingObserver implements Notificat
           channelKey: channel.channelKey,
           channelName: channel.channelName,
           channelDescription: channel.channelDescription,
-          defaultColor: const Color(0xFF9D50DD),
+          defaultColor: Colors.white,
           ledColor: Colors.white,
         ),
       ],

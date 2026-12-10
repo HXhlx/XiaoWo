@@ -563,8 +563,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get unpairDialogTitle => 'デバイスのペアリング解除';
 
   @override
-  String get unpairDialogMessage =>
-      'これにより、デバイスのペアリングが解除され、別の電話に接続できるようになります。プロセスを完了するには、設定 > Bluetoothに移動してデバイスを忘れる必要があります。';
+  String get unpairDialogMessage => 'これにより、デバイスのペアリングが解除され、別の電話に接続できるようになります。プロセスを完了するには、設定 > Bluetoothに移動してデバイスを忘れる必要があります。';
 
   @override
   String get deviceNotConnected => 'デバイスが接続されていません';
@@ -1847,8 +1846,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get permissionGrantedNow => '許可されました！次は：\n\nApple WatchでOmiアプリを開き、下の「続ける」をタップしてください';
 
   @override
-  String get needMicrophonePermission =>
-      'マイクの許可が必要です。\n\n1. 「許可する」をタップ\n2. iPhoneで許可を選択\n3. Watchアプリが閉じます\n4. 再度開いて「続ける」をタップ';
+  String get needMicrophonePermission => 'マイクの許可が必要です。\n\n1. 「許可する」をタップ\n2. iPhoneで許可を選択\n3. Watchアプリが閉じます\n4. 再度開いて「続ける」をタップ';
 
   @override
   String get grantPermissionButton => '許可する';
@@ -1857,8 +1855,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get needHelp => 'ヘルプ';
 
   @override
-  String get troubleshootingSteps =>
-      'トラブルシューティング：\n\n1. WatchにOmiがインストールされているか確認\n2. WatchでOmiアプリを開く\n3. 許可のポップアップを探す\n4. 「許可」をタップ\n5. Watchアプリが閉じたら再度開く\n6. iPhoneに戻り「続ける」をタップ';
+  String get troubleshootingSteps => 'トラブルシューティング：\n\n1. WatchにOmiがインストールされているか確認\n2. WatchでOmiアプリを開く\n3. 許可のポップアップを探す\n4. 「許可」をタップ\n5. Watchアプリが閉じたら再度開く\n6. iPhoneに戻り「続ける」をタップ';
 
   @override
   String get recordingStartedSuccessfully => '録音が正常に開始されました！';
@@ -2339,8 +2336,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get unpairDeviceDialogTitle => 'デバイスのペアリング解除';
 
   @override
-  String get unpairDeviceDialogMessage =>
-      'これにより、デバイスのペアリングが解除され、別の電話に接続できるようになります。設定 > Bluetoothに移動し、デバイスを削除してプロセスを完了する必要があります。';
+  String get unpairDeviceDialogMessage => 'これにより、デバイスのペアリングが解除され、別の電話に接続できるようになります。設定 > Bluetoothに移動し、デバイスを削除してプロセスを完了する必要があります。';
 
   @override
   String get unpair => 'ペアリング解除';
@@ -4643,8 +4639,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get on => 'オン';
 
   @override
-  String get storeAudioDescription =>
-      '最近の会話はスマートフォンからすぐに再生できます。設定で保存する日数を選べます（1、3、7、14、30 日。初期値は 7 日）。上限は 2 GB で、未アップロードの音声は決して削除しません。';
+  String get storeAudioDescription => '最近の会話はスマートフォンからすぐに再生できます。設定で保存する日数を選べます（1、3、7、14、30 日。初期値は 7 日）。上限は 2 GB で、未アップロードの音声は決して削除しません。';
 
   @override
   String get cloudStorageEnabled => 'クラウドストレージが有効';
@@ -4860,8 +4855,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get additionalSpeechSampleRemoved => '追加の音声サンプルを削除しました';
 
   @override
-  String get consentDataMessage =>
-      '続行することで、会話、録音、個人情報は安全に当社のサーバーに保存されます。音声録音と文字起こしは、サードパーティのAIサービス（文字起こし用のDeepgramと分析用のOpenAIを含む）によって処理され、AI駆動のインサイトを提供し、すべてのアプリ機能を有効にします。';
+  String get consentDataMessage => '続行することで、会話、録音、個人情報は安全に当社のサーバーに保存されます。音声録音と文字起こしは、サードパーティのAIサービス（文字起こし用のDeepgramと分析用のOpenAIを含む）によって処理され、AI駆動のインサイトを提供し、すべてのアプリ機能を有効にします。';
 
   @override
   String get tasksEmptyStateMessage => '会話を始めてタスクを作成しましょう。';
@@ -4915,8 +4909,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get iveInstalledAndOpenedTheApp => 'アプリをインストールして開きました';
 
   @override
-  String get unableToOpenWatchApp =>
-      'Apple Watchアプリを開けませんでした。Apple WatchのWatchアプリを手動で開き、「利用可能なApp」セクションからOmiをインストールしてください。';
+  String get unableToOpenWatchApp => 'Apple Watchアプリを開けませんでした。Apple WatchのWatchアプリを手動で開き、「利用可能なApp」セクションからOmiをインストールしてください。';
 
   @override
   String get appleWatchConnectedSuccessfully => 'Apple Watchが正常に接続されました！';
@@ -5365,8 +5358,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get howToTakeGoodSample => '良いサンプルの取り方は？';
 
   @override
-  String get goodSampleInstructions =>
-      '1. 静かな場所にいることを確認してください。\n2. 明確に自然に話してください。\n3. デバイスが首の自然な位置にあることを確認してください。\n\n作成後、いつでも改善したり、やり直したりできます。';
+  String get goodSampleInstructions => '1. 静かな場所にいることを確認してください。\n2. 明確に自然に話してください。\n3. デバイスが首の自然な位置にあることを確認してください。\n\n作成後、いつでも改善したり、やり直したりできます。';
 
   @override
   String get noDeviceConnectedUseMic => '接続されているデバイスがありません。電話のマイクを使用します。';
@@ -8090,8 +8082,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fairUseAboutTitle => 'フェアユースについて';
 
   @override
-  String get fairUseAboutBody =>
-      'Omiは個人的な会話、会議、ライブのやり取りのために設計されています。利用量は接続時間ではなく、話している時間で測定されます。通常の個人利用を大きく上回る場合は、まず警告が表示されます。大量の利用が続くと、文字起こしが遅くなったり制限されたりすることがあります。';
+  String get fairUseAboutBody => 'Omiは個人的な会話、会議、ライブのやり取りのために設計されています。利用量は接続時間ではなく、話している時間で測定されます。通常の個人利用を大きく上回る場合は、まず警告が表示されます。大量の利用が続くと、文字起こしが遅くなったり制限されたりすることがあります。';
 
   @override
   String fairUseCaseRefCopied(String caseRef) {
@@ -8129,8 +8120,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get improveConnectionTitle => '接続を改善';
 
   @override
-  String get improveConnectionContent =>
-      'Omiがデバイスとの接続を維持する方法を改善しました。これを有効にするには、デバイス情報ページに移動し、「デバイスを切断」をタップしてから、デバイスを再度ペアリングしてください。';
+  String get improveConnectionContent => 'Omiがデバイスとの接続を維持する方法を改善しました。これを有効にするには、デバイス情報ページに移動し、「デバイスを切断」をタップしてから、デバイスを再度ペアリングしてください。';
 
   @override
   String get improveConnectionAction => '了解';
@@ -8521,8 +8511,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firmwareWarningTitle => '重要：更新前にお読みください';
 
   @override
-  String get firmwareFormatWarning =>
-      'このファームウェアはSDカードをフォーマットします。アップグレード前にすべてのオフラインデータが同期されていることを確認してください。\n\nこのバージョンのインストール後に赤いライトが点滅しても心配しないでください。デバイスをアプリに接続するだけで青に変わるはずです。赤いライトはデバイスの時計がまだ同期されていないことを意味します。';
+  String get firmwareFormatWarning => 'このファームウェアはSDカードをフォーマットします。アップグレード前にすべてのオフラインデータが同期されていることを確認してください。\n\nこのバージョンのインストール後に赤いライトが点滅しても心配しないでください。デバイスをアプリに接続するだけで青に変わるはずです。赤いライトはデバイスの時計がまだ同期されていないことを意味します。';
 
   @override
   String get continueAnyway => '続行';
@@ -8542,8 +8531,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tasksMarkComplete => '完了としてマーク';
 
   @override
-  String get appleHealthManageNote =>
-      '小蜗 は Apple の HealthKit フレームワークを通じて Apple Health にアクセスします。アクセスはいつでも iOS の設定から取り消せます。';
+  String get appleHealthManageNote => '小蜗 は Apple の HealthKit フレームワークを通じて Apple Health にアクセスします。アクセスはいつでも iOS の設定から取り消せます。';
 
   @override
   String get appleHealthConnectCta => 'Apple Health に接続';
@@ -8576,8 +8564,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appleHealthDeniedTitle => 'Apple Health へのアクセスが拒否されました';
 
   @override
-  String get appleHealthDeniedBody =>
-      '小蜗 は Apple Health データを読み取る権限がありません。iOS の設定 → プライバシーとセキュリティ → ヘルスケア → 小蜗 で有効にしてください。';
+  String get appleHealthDeniedBody => '小蜗 は Apple Health データを読み取る権限がありません。iOS の設定 → プライバシーとセキュリティ → ヘルスケア → 小蜗 で有効にしてください。';
 
   @override
   String get deleteFlowReasonTitle => 'どうして離れるのですか?';
@@ -8949,8 +8936,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deleteWhileProcessingTitle => 'まだ処理中です';
 
   @override
-  String get deleteWhileProcessingMessage =>
-      'この録音はすでにアップロード済みで、小蜗 が処理中です。ここで削除するとスマートフォン上のコピーが消えます。処理に失敗した場合、小蜗 はこのスマートフォンから再試行できません。';
+  String get deleteWhileProcessingMessage => 'この録音はすでにアップロード済みで、小蜗 が処理中です。ここで削除するとスマートフォン上のコピーが消えます。処理に失敗した場合、小蜗 はこのスマートフォンから再試行できません。';
 
   @override
   String get syncCardAllBackedUp => 'すべての録音を同期済み';
@@ -9085,8 +9071,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backgroundModeDescription => 'アプリを完全に閉じても 小蜗 の録音を続けます。';
 
   @override
-  String get backgroundModeUnavailable =>
-      '互換性のあるデバイスが接続されていないため、バックグラウンドモードは利用できません。この機能を使用するには、小蜗、OpenGlass、またはFriend Pendantデバイスを接続してください。';
+  String get backgroundModeUnavailable => '互換性のあるデバイスが接続されていないため、バックグラウンドモードは利用できません。この機能を使用するには、小蜗、OpenGlass、またはFriend Pendantデバイスを接続してください。';
 
   @override
   String get regenerateRecap => '要約を再生成';
@@ -9107,8 +9092,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get syncCustomSttWarningTitle => '同期では 小蜗 の文字起こしを使用します';
 
   @override
-  String get syncCustomSttWarningMessage =>
-      'ご自身の文字起こしプロバイダーを使用しています。これらの録音を同期すると 小蜗 のサーバーで文字起こしされ、プランの文字起こし上限にカウントされます。';
+  String get syncCustomSttWarningMessage => 'ご自身の文字起こしプロバイダーを使用しています。これらの録音を同期すると 小蜗 のサーバーで文字起こしされ、プランの文字起こし上限にカウントされます。';
 
   @override
   String get chestCameraTitle => 'チェストカメラ';
@@ -9292,8 +9276,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get connectRayBanMeta => 'Ray-Ban Meta を接続';
 
   @override
-  String get raybanMetaSetupDescription =>
-      'Ray-Ban Meta グラスを、会話や視覚的なコンテキストのための 小蜗 のキャプチャデバイスとして使用します。小蜗 が Meta AI アプリを開いてグラスをリンクします。';
+  String get raybanMetaSetupDescription => 'Ray-Ban Meta グラスを、会話や視覚的なコンテキストのための 小蜗 のキャプチャデバイスとして使用します。小蜗 が Meta AI アプリを開いてグラスをリンクします。';
 
   @override
   String get raybanMetaOpenMetaAI => 'Meta AI 経由で接続';
@@ -9317,8 +9300,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get raybanMetaAudioOnlyTitle => 'Ray-Ban Meta 音声のみモード';
 
   @override
-  String get raybanMetaAudioOnlyExplanation =>
-      'このバージョンの 小蜗 は Bluetooth 経由でグラスのマイクを使用できます。写真の撮影には 小蜗 の Meta 開発者ビルドが必要です。';
+  String get raybanMetaAudioOnlyExplanation => 'このバージョンの 小蜗 は Bluetooth 経由でグラスのマイクを使用できます。写真の撮影には 小蜗 の Meta 開発者ビルドが必要です。';
 
   @override
   String get raybanMetaMusicPauseNote => 'グラスのマイクの使用中は、スマートフォンの音楽が一時停止します。';
@@ -9668,8 +9650,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pendantRecordingSyncBlocked => 'Pendantはまだ録音中のため、保存された音声を転送できません。Pendantのボタンを押して録音を停止してから、もう一度同期してください。';
 
   @override
-  String get pendantFullSyncBlocked =>
-      'Pendantのストレージが満杯で、まだ録音モードのままのため、保存された音声を転送できません。Pendantのボタンを押して録音を停止してから、もう一度同期してください。';
+  String get pendantFullSyncBlocked => 'Pendantのストレージが満杯で、まだ録音モードのままのため、保存された音声を転送できません。Pendantのボタンを押して録音を停止してから、もう一度同期してください。';
 
   @override
   String speechProfileOwnerTitle(String name) {
@@ -10358,8 +10339,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firmwareUpdateFailedTitle => 'アップデートに失敗しました';
 
   @override
-  String get firmwareUpdateFailedMessage =>
-      'アップデートは完了しませんでした。デバイスは現在のファームウェアのままで、安全に使用できます。充電してスマートフォンの近くに置き、もう一度お試しください。';
+  String get firmwareUpdateFailedMessage => 'アップデートは完了しませんでした。デバイスは現在のファームウェアのままで、安全に使用できます。充電してスマートフォンの近くに置き、もう一度お試しください。';
 
   @override
   String get firmwareDownloadFailedMessage => 'アップデートをダウンロードできませんでした。デバイスは変更されていません。インターネット接続を確認して、もう一度お試しください。';
@@ -10817,8 +10797,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get leaveBlank => '空白のままにする';
 
   @override
-  String get mcpOAuthSetup =>
-      'claude.aiでカスタムコネクタを追加し、サーバーURLを貼り付けてください。Claudeが高度なOAuth Client IDを求めてきた場合は、以下の値を使用し、シークレットは空欄のままにしてください。MCP APIキーをOAuthシークレットとして使用しないでください。';
+  String get mcpOAuthSetup => 'claude.aiでカスタムコネクタを追加し、サーバーURLを貼り付けてください。Claudeが高度なOAuth Client IDを求めてきた場合は、以下の値を使用し、シークレットは空欄のままにしてください。MCP APIキーをOAuthシークレットとして使用しないでください。';
 
   @override
   String get claudeCode => 'Claude Code';
@@ -10827,8 +10806,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get addToClaudeCodeConfig => '~/.claude.jsonに追加';
 
   @override
-  String get claudeDesktopConnectorSetup =>
-      'Claude Desktop → Settings → Connectorsでカスタムコネクタを追加し、サーバーURLを貼り付けてください。Claudeが高度なOAuth Client IDを求めてきた場合は、以下の値を使用し、シークレットは空欄のままにしてください。MCP APIキーをOAuthシークレットとして使用しないでください。';
+  String get claudeDesktopConnectorSetup => 'Claude Desktop → Settings → Connectorsでカスタムコネクタを追加し、サーバーURLを貼り付けてください。Claudeが高度なOAuth Client IDを求めてきた場合は、以下の値を使用し、シークレットは空欄のままにしてください。MCP APIキーをOAuthシークレットとして使用しないでください。';
 
   @override
   String get transcriptionUnavailableRecordingContinues => '文字起こしは利用できません。録音は端末上で続き、後で処理されます';
@@ -10904,8 +10882,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get captureBannerRetrySync => '同期を再試行';
 
   @override
-  String get captureWedgeBleExplanation =>
-      'OmiとのBluetoothリンクが停止したため、音声がアプリに届いていません。Omiはデバイスで録音を続けており、リンクが回復すると同期されます。再試行するとリンクが再接続されます。引き続き失敗する場合は、設定 > デバイスでデバイスを確認してください。';
+  String get captureWedgeBleExplanation => 'OmiとのBluetoothリンクが停止したため、音声がアプリに届いていません。Omiはデバイスで録音を続けており、リンクが回復すると同期されます。再試行するとリンクが再接続されます。引き続き失敗する場合は、設定 > デバイスでデバイスを確認してください。';
 
   @override
   String get captureConnecting => '接続中…';
@@ -10917,8 +10894,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get captureIngressNeedsReconnect => 'オーディオがアプリに届いていません — Omiを再接続してください';
 
   @override
-  String get captureIngressNeedsReconnectExplanation =>
-      'アプリはOmiデバイスからのオーディオを受信できず、接続を自動的に復元できませんでした。デバイスの接続を解除して再接続してください — デバイス設定から、または電源を切って入れ直してください。デバイスに保存されたオーディオは後で同期されます。';
+  String get captureIngressNeedsReconnectExplanation => 'アプリはOmiデバイスからのオーディオを受信できず、接続を自動的に復元できませんでした。デバイスの接続を解除して再接続してください — デバイス設定から、または電源を切って入れ直してください。デバイスに保存されたオーディオは後で同期されます。';
 
   @override
   String get captureStillRecording => '録音は継続中';
@@ -10927,12 +10903,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get captureMicInUseElsewhere => '別のアプリがマイクを使用中';
 
   @override
-  String get captureMicInterruptedDetail =>
-      '通話または別のアプリがマイクを使用しているため、Omiは今は聞き取れません。マイクが空くとOmiは自動で再開します。それまでに録音した内容は保存されています。';
+  String get captureMicInterruptedDetail => '通話または別のアプリがマイクを使用しているため、Omiは今は聞き取れません。マイクが空くとOmiは自動で再開します。それまでに録音した内容は保存されています。';
 
   @override
-  String get captureCustomSttUnreachableDetail =>
-      'カスタムの音声認識サービスに接続できません。Omiは音声をこのスマートフォンに保持し、サービスが復旧したら送信します。何も失われません。';
+  String get captureCustomSttUnreachableDetail => 'カスタムの音声認識サービスに接続できません。Omiは音声をこのスマートフォンに保持し、サービスが復旧したら送信します。何も失われません。';
 
   @override
   String get captureStarting => '開始中…';
@@ -11100,8 +11074,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sendToSupport => 'Send to support';
 
   @override
-  String get deviceDiagnosticsUploadDescription =>
-      'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
+  String get deviceDiagnosticsUploadDescription => 'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
 
   @override
   String get deviceDiagnosticsTicket => 'Support ticket code';
@@ -12544,8 +12517,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatAppsTelegramOtherDevice => '別のデバイスでTelegramを使いますか？';
 
   @override
-  String get chatAppsHeroMessage =>
-      '今日のことを聞いたり、メモリを保存したり、タスクを管理したりできます。TelegramでもiMessageでも使えます。チャットは使っているアプリに残り、Omiは話した内容をどこでも覚えています。';
+  String get chatAppsHeroMessage => '今日のことを聞いたり、メモリを保存したり、タスクを管理したりできます。TelegramでもiMessageでも使えます。チャットは使っているアプリに残り、Omiは話した内容をどこでも覚えています。';
 
   @override
   String get chatAppsTryRemind => '日曜日にお母さんに電話するようリマインドして';
@@ -12874,8 +12846,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstCaptureSkip => 'Skip for Now';
 
   @override
-  String get firstCapturePrompt =>
-      'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
+  String get firstCapturePrompt => 'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
 
   @override
   String get firstCaptureKeepGoing => 'Keep going… 30 seconds is ideal.';
@@ -12923,12 +12894,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingLocationPermission =>
-      'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
+  String get pairingLocationPermission => 'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
-  String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+  String get pairingNotFoundOrDropped => 'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
   String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
@@ -12937,24 +12906,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingHowTo => 'How to pair';
 
   @override
-  String get firstCaptureWatchInstructions =>
-      'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
+  String get firstCaptureWatchInstructions => 'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
 
   @override
-  String get firstCaptureWatchInstall =>
-      'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
+  String get firstCaptureWatchInstall => 'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
 
   @override
-  String get firstCaptureWatchPair =>
-      'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
+  String get firstCaptureWatchPair => 'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
 
   @override
-  String get firstCaptureUnavailable =>
-      'Recording could not start. Check microphone access and your connection, then try again.';
+  String get firstCaptureUnavailable => 'Recording could not start. Check microphone access and your connection, then try again.';
 
   @override
-  String get firstCaptureDelayed =>
-      'Your recording is taking longer to process. You can check your conversations on Home or try again.';
+  String get firstCaptureDelayed => 'Your recording is taking longer to process. You can check your conversations on Home or try again.';
 
   @override
   String get firstCaptureEmptyTitle => 'Let\'s try that again';
@@ -12969,8 +12933,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstCaptureCancelTitle => 'Leave This Recording?';
 
   @override
-  String get firstCaptureCancelWarning =>
-      'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
+  String get firstCaptureCancelWarning => 'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
@@ -13465,8 +13428,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get connectAgentKeyCreatedBody =>
-      'プロンプトに含まれるのはキーそのものではなく、使い切りのリンクです。開けるのは1回だけで、1時間で期限切れになります。キーはここからいつでも取り消せます。';
+  String get connectAgentKeyCreatedBody => 'プロンプトに含まれるのはキーそのものではなく、使い切りのリンクです。開けるのは1回だけで、1時間で期限切れになります。キーはここからいつでも取り消せます。';
 
   @override
   String get connectAgentPreparing => 'キーと安全なリンクを作成中…';
@@ -13838,8 +13800,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onDeviceWhyCloudTitle => 'Omi Cloudが要約を作成した理由';
 
   @override
-  String get onDeviceWhyCloudIphone =>
-      'このiPhoneは単独で要約できません（iPhone 15 Pro以降が必要です）。文字起こしはスマホで行われ、要約のためにテキストのみがOmiに送信されました。使用量には数えません。';
+  String get onDeviceWhyCloudIphone => 'このiPhoneは単独で要約できません（iPhone 15 Pro以降が必要です）。文字起こしはスマホで行われ、要約のためにテキストのみがOmiに送信されました。使用量には数えません。';
 
   @override
   String get onDeviceWhyCloudPhone => 'このスマホは単独で要約できません。文字起こしはスマホで行われ、要約のためにテキストのみがOmiに送信されました。使用量には数えません。';
@@ -14731,8 +14692,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get debugLogsDesc => '問題の診断に役立ちます';
 
   @override
-  String get deleteKnowledgeGraphMessage =>
-      'これにより、派生したすべてのナレッジグラフデータ（ノードと接続）が削除されます。元の記憶は安全なままです。グラフは時間の経過とともに、または次のリクエスト時に再構築されます。';
+  String get deleteKnowledgeGraphMessage => 'これにより、派生したすべてのナレッジグラフデータ（ノードと接続）が削除されます。元の記憶は安全なままです。グラフは時間の経過とともに、または次のリクエスト時に再構築されます。';
 
   @override
   String get deleteKnowledgeGraphDesc => 'すべてのノードと接続を消去';
@@ -14828,12 +14788,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get createAndShareYourApp => 'アプリを作成して共有';
 
   @override
-  String get e2eeDescription =>
-      'エンドツーエンド暗号化はプライバシーの最高基準です。有効にすると、データはサーバーに送信される前にデバイス上で暗号化されます。これは、Omiを含め、誰もあなたのコンテンツにアクセスできないことを意味します。';
+  String get e2eeDescription => 'エンドツーエンド暗号化はプライバシーの最高基準です。有効にすると、データはサーバーに送信される前にデバイス上で暗号化されます。これは、Omiを含め、誰もあなたのコンテンツにアクセスできないことを意味します。';
 
   @override
-  String get secureEncryptionDescription =>
-      'あなたのデータは、Google Cloudでホストされている当社のサーバー上で、あなた固有の鍵で暗号化されています。これは、生のコンテンツがOmiスタッフやGoogleを含む誰にも、データベースから直接アクセスできないことを意味します。';
+  String get secureEncryptionDescription => 'あなたのデータは、Google Cloudでホストされている当社のサーバー上で、あなた固有の鍵で暗号化されています。これは、生のコンテンツがOmiスタッフやGoogleを含む誰にも、データベースから直接アクセスできないことを意味します。';
 
   @override
   String get e2eeCardDescription => '最大のセキュリティを有効にすると、あなただけがデータにアクセスできます。詳しくはタップしてください。';
@@ -14851,8 +14809,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get thankYouText => 'Omiの大切なユーザーであることに感謝します。ご質問やご不明な点がございましたら、team@basedhardware.comまでお気軽にお問い合わせください。';
 
   @override
-  String get knowledgeGraphDeleteDescription =>
-      'これにより、すべての派生ナレッジグラフデータ（ノードと接続）が削除されます。元の記憶は安全に保たれます。グラフは時間の経過とともに、または次のリクエスト時に再構築されます。';
+  String get knowledgeGraphDeleteDescription => 'これにより、すべての派生ナレッジグラフデータ（ノードと接続）が削除されます。元の記憶は安全に保たれます。グラフは時間の経過とともに、または次のリクエスト時に再構築されます。';
 
   @override
   String get howPeopleWorks => '人物を作成したら、会話の文字起こしに移動して対応するセグメントを割り当てることで、Omiがその人の音声も認識できるようになります！';
@@ -14909,8 +14866,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get captureRecoveryBanner => 'Omiが音声を送信していません — タップして再接続';
 
   @override
-  String get capturePendantDisconnectedDetail =>
-      'ペンダントとこのスマートフォンの接続が切れました。ペンダントの電源が入っていて近くにあれば、Omiは自動で再接続します。それまでに録音した内容は保存されています。';
+  String get capturePendantDisconnectedDetail => 'ペンダントとこのスマートフォンの接続が切れました。ペンダントの電源が入っていて近くにあれば、Omiは自動で再接続します。それまでに録音した内容は保存されています。';
 
   @override
   String get capturePendantDisconnectedShort => 'Omiは自動で再接続します';
@@ -15053,8 +15009,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get firmwareUpdateUnconfirmedMessage =>
-      'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
+  String get firmwareUpdateUnconfirmedMessage => 'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
 
   @override
   String get firmwareUpdateUnconfirmedTitle => 'Update Not Confirmed';
@@ -15093,8 +15048,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get processingDeleteScopeChanged => '処理中の一覧が変更されました。一覧を確認してもう一度お試しください。';
 
   @override
-  String get syncTooOldExplanation =>
-      'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
+  String get syncTooOldExplanation => 'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
@@ -15464,8 +15418,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deleteFromServerTitle => 'すべての場所から削除しますか？';
 
   @override
-  String get deleteFromServerMessage =>
-      'この録音はアップロード済みですが、まだ文字起こしされていません。削除すると 小蜗 のサーバー上のコピーも完全に消去され、文字起こしされることはありません。この操作は元に戻せません。';
+  String get deleteFromServerMessage => 'この録音はアップロード済みですが、まだ文字起こしされていません。削除すると 小蜗 のサーバー上のコピーも完全に消去され、文字起こしされることはありません。この操作は元に戻せません。';
 
   @override
   String get deletedRecordingAlreadyTranscribed => 'すでに文字起こし済みです。削除するには、その会話を削除してください。';
@@ -16408,8 +16361,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ownerVoiceprintTitle => 'Owner voiceprint';
 
   @override
-  String get ownerVoiceprintIntro =>
-      'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
+  String get ownerVoiceprintIntro => 'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
 
   @override
   String get ownerVoiceprintPrompt1 => 'XiaoWo assistant, what day is it today?';
@@ -16450,8 +16402,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ownerVoiceprintEnableWake => 'Enable voice wake';
 
   @override
-  String get ownerVoiceprintEnableWakeSubtitle =>
-      'Listens for the wake word in the foreground and background with a visible system notification.';
+  String get ownerVoiceprintEnableWakeSubtitle => 'Listens for the wake word in the foreground and background with a visible system notification.';
 
   @override
   String get ownerVoiceprintFinish => 'Finish';
@@ -16502,8 +16453,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get providerCapabilityEmbed => '埋め込み';
 
   @override
-  String get consentDataMessageLocal =>
-      'XiaoWo はこのデバイス上で動作します。会話、録音、個人情報は既定でこのデバイスに保存されます。データが第三者に送信されるのは、プロバイダーカードでそのサービスにクラウドプロバイダーを有効化した場合のみです。';
+  String get consentDataMessageLocal => 'XiaoWo はこのデバイス上で動作します。会話、録音、個人情報は既定でこのデバイスに保存されます。データが第三者に送信されるのは、プロバイダーカードでそのサービスにクラウドプロバイダーを有効化した場合のみです。';
 
   @override
   String get myGoal => '私の目標';
@@ -16561,8 +16511,7 @@ class AppLocalizationsJa extends AppLocalizations {
       part,
       {
         'title': 'Let 小蜗 get to know you',
-        'intro':
-            'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
+        'intro': 'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
         'hint': 'Say the whole sentence and finish it in your own words.',
         'name': 'My name is ___, and I spend most of my time ___.',
         'work': 'Right now, I am working on ___.',
@@ -16594,11 +16543,9 @@ class AppLocalizationsJa extends AppLocalizations {
         'voiceOnlyHint': 'You can skip any personal prompt and talk about something else.',
         'goalPrompt': 'Right now my number one goal is to ___.',
         'savedGoal': 'Your goal is saved',
-        'goalError':
-            'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
+        'goalError': 'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
         'goalLong': 'Shorten your goal to 500 characters or fewer, then try again.',
-        'voiceUnavailable':
-            'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
+        'voiceUnavailable': 'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
         'saveFinish': 'Save and Finish',
         'retryRemaining': 'Retry Remaining',
         'saveHint': 'Saves your voice profile and checked answers.',
