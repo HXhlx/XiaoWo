@@ -62,6 +62,13 @@ class OnDeviceNoSpeech implements Exception {
   const OnDeviceNoSpeech();
 }
 
+/// A 此手机 phone-mic group reached a process with no recognizer it can use (no
+/// live-recognizer wire and no on-disk sherpa model). Terminal, so the group
+/// stops retrying forever (real-device defect D-B6c-2); audio is kept.
+class PhoneMicNoEngine implements Exception {
+  const PhoneMicNoEngine();
+}
+
 /// Whether a recognized chunk holds actual words: not just punctuation or
 /// whitespace. Same rule the live provider applies — a `.`-only result from a
 /// silent window is not content, so it never becomes a segment or a conversation.
@@ -323,6 +330,16 @@ class OnDeviceRunner with WidgetsBindingObserver {
             _groupRetryAt.remove(key);
             continue;
           }
+          // The phone-mic recognizer ran but found no recognizer it can use in
+          // this process: terminal, never retried (D-B6c-2).
+          if (error is PhoneMicNoEngine && group.every(_phoneMicWal)) {
+            for (final member in group) {
+              await sync.markPhoneMicFailed(member, generation, 'no_recognizer');
+            }
+            _groupFailures.remove(key);
+            _groupRetryAt.remove(key);
+            continue;
+          }
           // A group whose own audio cannot be transcribed (no speech, unreadable or missing bytes)
           // never blocks the rest: it waits 30 min, doubling to a day, with its audio untouched.
           // Anything else (network, server, cancellation) ends the run as before.
@@ -402,11 +419,23 @@ class OnDeviceRunner with WidgetsBindingObserver {
     SherpaBatchEngine? sherpa;
     if (!Platform.isIOS && transcribeChunk == null && phoneMicRunner == null) {
       final model = controller.model;
-      if (model is! SherpaOnDeviceModel) throw StateError('Speech model unavailable');
+      if (model is! SherpaOnDeviceModel) {
+        // A phone-mic group with no wired live recognizer and no sherpa model: this
+        // process (e.g. the background worker builds the runner without a
+        // phoneMicTranscriber) cannot transcribe it at all. That is terminal, not a
+        // silent skip; otherwise it sits `miss` and the worker retries forever
+        // (real-device defect D-B6c-2). Non-phone-mic groups keep the model setup.
+        if (phoneMic) throw const PhoneMicNoEngine();
+        throw StateError('Speech model unavailable');
+      }
       sherpa = await model.openEngine(language: language);
-      // The language now needs a model that is not installed: skip the group, audio untouched and
-      // still pending. The model's status offers the download; the next run after it picks this up.
-      if (sherpa == null) return;
+      if (sherpa == null) {
+        // The language now needs a model that is not installed. A phone-mic group has
+        // no other engine here, so it is terminal; other groups stay pending and the
+        // model's status offers the download (the next run after it picks them up).
+        if (phoneMic) throw const PhoneMicNoEngine();
+        return;
+      }
     }
     final transcoder = wal.codec.isOpusSupported()
         ? OpusToWavTranscoder(sampleRate: wal.sampleRate, channels: wal.channel)

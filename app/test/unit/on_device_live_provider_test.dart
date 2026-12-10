@@ -12,6 +12,7 @@ import 'package:omi/services/sockets/on_device_live_provider.dart';
 import 'package:omi/services/freemium_transcription_service.dart';
 import 'package:omi/models/stt_provider.dart';
 import 'package:omi/utils/audio/wav_bytes.dart';
+import 'package:omi/utils/logger.dart';
 
 /// A fake SenseVoice decoder that records window PCM and returns a fixed text
 /// (the same seam `sensevoice_stt_surface_test.dart` uses).
@@ -221,20 +222,28 @@ void main() {
       provider.dispose();
     });
 
-    test('a partial / failed system result throws so the chain falls to the next step', () async {
-      // The recognizer reports ok:false (a window it could not finish): the
-      // SystemAsrSurface throws SttException, the runner records the failure and
-      // the next engine re-runs the same clip.
+    test('a failed system result falls back to SenseVoice and logs the reason', () async {
+      // The system recognizer reports ok:false (a clip it could not finish, or
+      // the MIUI crash shape of D-B6c-1): the same clip must be re-run on the
+      // local model instead of aborting the group, and the reason must be logged.
+      await writeSenseVoiceFiles();
+      final decoder = _FakeSenseVoice();
+      SenseVoiceDecoder.overrideForTesting(decoder);
       final provider = OnDeviceLiveProvider(
         resolveState: () async => state(senseVoice: true, system: true),
         preferSystem: true,
         systemChannel: _RecordingChannel(null),
       );
 
-      await expectLater(
-        provider.transcribe(WavBytes.fromPcm(Uint8List(16000 * 2), sampleRate: 16000, numChannels: 1).asBytes()),
-        throwsA(anything),
-      );
+      final result = await provider
+          .transcribe(WavBytes.fromPcm(Uint8List(16000 * 2), sampleRate: 16000, numChannels: 1).asBytes());
+
+      expect(decoder.calls, hasLength(1), reason: 'the clip is re-run on SenseVoice');
+      expect(result!.segments.single.text, decoder.text);
+      expect(result.segments.single.sttProvider, 'on_device:sense_voice');
+      final reasons = Logger.instance.talker.history.map((e) => '${e.message}').toList();
+      expect(reasons.any((m) => m.contains('system recognizer failed')), isTrue,
+          reason: 'a fallback names why the system recognizer was skipped');
       provider.dispose();
     });
   });

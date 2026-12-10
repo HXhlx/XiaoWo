@@ -557,6 +557,46 @@ void main() {
     expect(await File('${directory.path}/synthetic.bin').exists(), isTrue);
   });
 
+  test('a phone-mic WAL with no wired recognizer and no sherpa model is terminal (D-B6c-2)', () async {
+    // The background worker used to build the runner without a phone-mic
+    // transcriber; a phone-mic WAL then fell to the sherpa path, whose model is
+    // not on the phone, and `openEngine` returned null — the group was silently
+    // skipped and sat `miss` while the worker retried forever. That is terminal:
+    // the row names why and the audio stays.
+    await recording(frames: 100);
+    final wal = Wal(
+      timerStart: 1700000900,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      device: 'omimobilebatch9999',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+    );
+    final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {});
+    sync.testWals = [wal];
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
+    controller.debugActivate(settings: const OnDeviceSettings(enabled: false, keepEverythingOnDevice: true));
+    final runner = OnDeviceRunner(
+      sync: sync,
+      controller: controller,
+      publish: (_) {},
+      // No phoneMicTranscriber and FakeOnDeviceModel is not sherpa: no engine here.
+    );
+    addTearDown(runner.dispose);
+    addTearDown(controller.dispose);
+    await runner.run();
+    expect(wal.status, WalStatus.unsupportedAudio, reason: 'no engine means terminal, not endless miss');
+    expect(wal.onDeviceUploadFailure, 'no_recognizer');
+    expect(sync.testWals, contains(wal), reason: 'the row and its audio are kept');
+    expect(await File('${directory.path}/synthetic.bin').exists(), isTrue);
+  });
+
   test('an un-transcribable phone-mic WAL keeps retrying (not terminal) across runs', () async {
     await recording(frames: 100);
     final wal = Wal(
