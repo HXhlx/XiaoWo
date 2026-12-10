@@ -341,4 +341,4 @@ B7 在 K40 上跑 PR #22（本三功能）时发现「三个功能在手机上�
 
 **每日总结**：确认手机路对话进当天总结（`buildDailySummary` 只按 `started_at` 取，手机路都设了 `started_at`、`discarded=0`）；`GET /v1/users/daily-summaries` 触发 `ensureYesterdayRecap`，应用在对话列表/活动页/搜索都会拉到。无代码缺口，仅补测试。
 
-**通道数字**（Q2 最终 HEAD）：**L1** Dart 全量 11948 过 / 10 skip / 4 败（仅 objectbox known-red，同 Q）；**L4** 端侧后端 `dart test` 242 过（Q 237 + 新 5）；应用侧新增：`conversation_search_projection_decode_test`（+2）、`model_bootstrap_test`（+1）、`global_search_semantic_hint_q2_test`（+1）、搜索页 25 过、`flutter analyze` 相关区无新问题。真机复测由后续阶段补上（方法见 `runs/Q2/report.md`）。
+**通道数字**（Q2 最终 HEAD）：**L1** Dart 全量 11952 过 / 10 skip / 4 败（4 败全 objectbox known-red，失败集同 Q）；**L4** 端侧后端 `dart test` 242 过（Q 237 + 新 5）；**L2** fork lane 11231 过 / 10 skip / 4 败（仅 objectbox）；应用侧新增：`conversation_search_projection_decode_test`（+2）、`model_bootstrap_test`（+1）、`global_search_semantic_hint_q2_test`（+1）、搜索页 25 过、`flutter analyze` 相关区无新问题。已推送 `feature/recall-speakers-recap`（HEAD `16d4a5140d`），PR #22 正文更新、未合并。真机复测由后续阶段补上（方法见 `runs/Q2/report.md`）。
