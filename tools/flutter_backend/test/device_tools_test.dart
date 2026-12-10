@@ -127,7 +127,10 @@ void main() {
     expect((list[1] as Map)['text'], '张三的号码是 13800000000。');
   });
 
-  test('v2/messages without device_tools keeps the plain single-round stream', () async {
+  test('v2/messages without device_tools still runs one server-side round', () async {
+    // The chat path always offers server-side agent tools (conversation/memory
+    // search), so the plain single-round path is gone; but a natural-language
+    // answer still yields no client `tool:` frame and uses one LLM call.
     final llm = _ScriptedLlm(['你好，我是小蜗。']);
     final handler = boot(llm);
     final res = await handler(post('/v2/messages', {'text': '你好'}));
@@ -137,8 +140,45 @@ void main() {
     expect(text, contains('done: '));
     expect(text, isNot(contains('tool: ')));
     expect(llm.calls, hasLength(1));
-    expect(llm.calls.single.first['role'], 'system');
-    expect(llm.calls.single.first['content'], isNot(contains('设备工具')));
+    expect(llm.calls.single.first['content'], contains('设备工具'));
+  });
+
+  test('v2/messages runs the server-side search_conversations tool (no device tool)', () async {
+    // D-B7b-2: "did I mention X" must reach the semantic index server-side even
+    // when the client declares no device tools. Seed an untitled conversation,
+    // then make the model call search_conversations; assert the result is fed
+    // back and the model answers from it.
+    final llm = _ScriptedLlm([
+      '{"tool":"search_conversations","arguments":{"query":"看牙医"}}',
+      '是的，你在 2026-12-10 说过看牙医的事。',
+    ]);
+    final handler = boot(llm);
+    final seeded = await handler(
+      Request(
+        'POST',
+        Uri.parse('http://localhost/v1/conversations/from-segments'),
+        body: jsonEncode({
+          'client_session_id': 'untitled-chat',
+          'transcript_segments': [
+            {'text': '我之前说过看牙医的事', 'is_user': false, 'start': 0, 'end': 2},
+          ],
+        }),
+        headers: {'content-type': 'application/json'},
+      ),
+    );
+    expect(seeded.statusCode, 200, reason: await seeded.readAsString());
+
+    final res = await handler(post('/v2/messages', {'text': '我说过看牙医吗'}));
+    final text = await res.readAsString();
+    expect(text, contains('data: '));
+    expect(text, contains('看牙医'));
+    // The tool result was fed back to the model as a user turn: an untitled
+    // conversation is listed by its start instant, not the "not found" message.
+    expect(llm.calls, hasLength(2));
+    expect(llm.calls[1].last['role'], 'user');
+    final fedBack = llm.calls[1].last['content']!;
+    expect(fedBack, contains('工具 search_conversations 返回'));
+    expect(fedBack, isNot(contains('没有找到相关对话')));
   });
 
   test('a tool result that never arrives times out and the model still answers', () async {

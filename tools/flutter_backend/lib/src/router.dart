@@ -2026,8 +2026,21 @@ class Api {
     // Server-side MCP tools of enabled registered apps: the model may call
     // these without a client round trip — the backend proxies them.
     final mcpTools = _conversations.enabledMcpTools();
+    // Server-side agent tools (memory + conversation search): the chat path
+    // offers these regardless of what the client device declares, so "did I
+    // ever mention X" reaches the semantic conversation index instead of a
+    // title-only list (D-B7b-2). They run here, never on the device.
+    final serverAgentTools = _extra.chatToolSpecs(const {
+      'search_conversations',
+      'search_conversation_chunks',
+      'get_conversations',
+      'search_memories',
+      'get_memories',
+    });
     final toolSpecs = [
       for (final t in tools) DeviceToolSpec(name: t.name, description: t.description, inputSchema: t.inputSchema),
+      for (final t in serverAgentTools)
+        DeviceToolSpec(name: t.name, description: t.description, inputSchema: t.inputSchema),
       for (final t in mcpTools)
         DeviceToolSpec(
           name: '${t.tool['name']}',
@@ -2041,9 +2054,7 @@ class Api {
     final messages = [
       {
         'role': 'system',
-        'content': tools.isEmpty && mcpTools.isEmpty
-            ? _systemPrompt()
-            : _systemPrompt() + toolProtocolPrompt(toolSpecs),
+        'content': toolSpecs.isEmpty ? _systemPrompt() : _systemPrompt() + toolProtocolPrompt(toolSpecs),
       },
       ..._chat.contextMessages(chatSessionId: sessionId),
     ];
@@ -2094,6 +2105,25 @@ class Api {
               ..add({
                 'role': 'user',
                 'content': '工具 $name 返回: ${jsonEncode({'ok': true, 'content': text})}',
+              });
+            if (round == _maxDeviceToolRounds - 2) {
+              messages.add({'role': 'user', 'content': '工具调用次数已达上限，请直接用自然语言回答。'});
+            }
+            continue;
+          }
+          // A server-side agent tool (conversation/memory search) runs here too
+          // — the model calls it directly and the semantic index answers, so the
+          // client never needs a round trip (D-B7b-2).
+          if (serverAgentTools.any((t) => t.name == name)) {
+            final args = call['arguments'] is Map
+                ? Map<String, dynamic>.from(call['arguments'] as Map)
+                : <String, dynamic>{};
+            final text = await _extra.runChatTool(name, args);
+            messages
+              ..add({'role': 'assistant', 'content': full.toString()})
+              ..add({
+                'role': 'user',
+                'content': '工具 $name 返回: $text',
               });
             if (round == _maxDeviceToolRounds - 2) {
               messages.add({'role': 'user', 'content': '工具调用次数已达上限，请直接用自然语言回答。'});

@@ -145,6 +145,28 @@ class ExtraRoutes {
     }
   }
 
+  /// The server-side tools the chat loop may run without a client round trip —
+  /// the same catalog the MCP surface exposes. Only [names] are returned, in
+  /// catalog order; unknown names are ignored. The chat path merges these with
+  /// the client's declared device tools, so "did I mention X" questions reach
+  /// the semantic conversation index instead of a title-only list (D-B7b-2).
+  List<AgentToolSpec> chatToolSpecs(Iterable<String> names) {
+    final wanted = names.toSet();
+    return [
+      for (final spec in _agentToolSpecs)
+        if (wanted.contains(spec.name)) spec,
+    ];
+  }
+
+  /// Runs one server-side agent tool by name for the chat loop. Returns the
+  /// model-readable text, or null when [name] is not a known agent tool.
+  Future<String?> runChatTool(String name, Map<String, dynamic> arguments) async {
+    for (final spec in _agentToolSpecs) {
+      if (spec.name == name) return spec.execute(this, arguments);
+    }
+    return null;
+  }
+
   Future<Response?> handle(Request req, Future<Map<String, dynamic>> Function() readBody) async {
     final path = req.url.path;
     final m = req.method;
@@ -549,7 +571,7 @@ class ExtraRoutes {
       final body = await readBody();
       final name = body['tool_name'] as String?;
       final params = body['params'];
-      _AgentToolSpec? spec;
+      AgentToolSpec? spec;
       for (final t in _agentToolSpecs) {
         if (t.name == name) spec = t;
       }
@@ -1413,7 +1435,7 @@ class ExtraRoutes {
     }
     if (method == 'tools/call') {
       final name = params['name'] as String?;
-      _AgentToolSpec? spec;
+      AgentToolSpec? spec;
       for (final t in _agentToolSpecs) {
         if (t.name == name) spec = t;
       }
@@ -1567,19 +1589,22 @@ class ExtraRoutes {
 /// One agent-facing tool: the wire shape for `/v1/agent/tools` plus an
 /// executor for `/v1/agent/execute-tool`, reusing the same handlers the
 /// desktop `/v1/tools/*` routes serve.
-class _AgentToolSpec {
-  const _AgentToolSpec(this.name, this.description, this.parameters, this.execute);
+class AgentToolSpec {
+  const AgentToolSpec(this.name, this.description, this.parameters, this.execute);
 
   final String name;
   final String description;
   final Map<String, Object?> parameters;
+
+  /// The argument-schema body the chat loop wraps into a `DeviceToolSpec`.
+  Map<String, Object?> get inputSchema => parameters;
   final Future<String> Function(ExtraRoutes self, Map<String, dynamic> params) execute;
 
   Map<String, Object?> asWire() => {'name': name, 'description': description, 'parameters': parameters};
 }
 
-final List<_AgentToolSpec> _agentToolSpecs = [
-  _AgentToolSpec(
+final List<AgentToolSpec> _agentToolSpecs = [
+  AgentToolSpec(
     'get_memories',
     'List the user\'s saved memories, newest first.',
     {
@@ -1596,7 +1621,7 @@ final List<_AgentToolSpec> _agentToolSpecs = [
       ),
     ),
   ),
-  _AgentToolSpec(
+  AgentToolSpec(
     'search_memories',
     'Search the user\'s memories by keyword.',
     {
@@ -1611,7 +1636,7 @@ final List<_AgentToolSpec> _agentToolSpecs = [
       self._knowledge.searchMemories('${params['query'] ?? ''}', limit: int.tryParse('${params['limit'] ?? 10}') ?? 10),
     ),
   ),
-  _AgentToolSpec(
+  AgentToolSpec(
     'get_conversations',
     'List the user\'s recorded conversations, newest first.',
     {
@@ -1628,7 +1653,7 @@ final List<_AgentToolSpec> _agentToolSpecs = [
       ),
     ),
   ),
-  _AgentToolSpec(
+  AgentToolSpec(
     'search_conversations',
     'Search conversation titles by keyword.',
     {
@@ -1640,15 +1665,44 @@ final List<_AgentToolSpec> _agentToolSpecs = [
       'required': ['query'],
     },
     (self, params) async {
-      final needle = '${params['query'] ?? ''}'.toLowerCase();
-      final items = self._conversations
-          .list(limit: 50)
-          .where((c) => (c.title ?? '').toLowerCase().contains(needle))
-          .toList();
+      // Same semantic index the app's search page uses (Q's recall feature):
+      // titles and transcripts, with a keyword fallback when no vector model is
+      // installed. An untitled conversation is still findable by its words
+      // (D-B7b-2); the old title-only substring match missed every untitled
+      // phone capture.
+      final query = '${params['query'] ?? ''}'.trim();
+      final limit = int.tryParse('${params['limit'] ?? 20}') ?? 20;
+      final items = await self._searchConversationModels(query, limit: limit);
       return self._formatConversations(items);
     },
   ),
-  _AgentToolSpec(
+  AgentToolSpec(
+    'search_conversation_chunks',
+    'Search what was actually said in the user\'s conversations by meaning or '
+        'keyword, returning the matched transcript lines. Use for questions like '
+        '"did I ever mention ..."; each line names its conversation.',
+    {
+      'type': 'object',
+      'properties': {
+        'query': {'type': 'string'},
+        'limit': {'type': 'integer'},
+      },
+      'required': ['query'],
+    },
+    (self, params) async {
+      final query = '${params['query'] ?? ''}'.trim();
+      final limit = int.tryParse('${params['limit'] ?? 20}') ?? 20;
+      final chunks = await self._semanticConversationChunks(query, limit: limit);
+      if (chunks.isEmpty) return '没有找到与 "$query" 相关的片段。';
+      return [
+        for (final h in chunks.take(limit))
+          '· ${h.title ?? h.conversationId}'
+              '${h.start != null ? ' [${(h.start! / 60).floor()}:${(h.start! % 60).floor().toString().padLeft(2, '0')}]' : ''}'
+              ' ${h.text}',
+      ].join('\n');
+    },
+  ),
+  AgentToolSpec(
     'get_action_items',
     'List the user\'s to-do items.',
     {
