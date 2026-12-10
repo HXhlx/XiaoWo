@@ -84,8 +84,7 @@ const List<DeviceToolSpec> deviceToolCatalog = [
   ),
   DeviceToolSpec(
     name: 'open_accessibility_settings',
-    description:
-        'Open the system accessibility settings so the user can enable the XiaoWo screen-reading service.',
+    description: 'Open the system accessibility settings so the user can enable the XiaoWo screen-reading service.',
     inputSchema: {'type': 'object', 'properties': <String, dynamic>{}, 'required': <String>[]},
   ),
 ];
