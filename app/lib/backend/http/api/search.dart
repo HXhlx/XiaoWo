@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/backend/schema/action_item.dart';
 import 'package:omi/backend/schema/daily_summary.dart';
+import 'package:omi/backend/schema/daily_summary_repair.dart';
 import 'package:omi/backend/schema/gen/action_items_folders_wire.g.dart' as action_wire;
 import 'package:omi/backend/schema/gen/search_wire.g.dart' as search_wire;
 import 'package:omi/backend/schema/gen/users_wire.g.dart' as wire;
@@ -78,7 +79,7 @@ Future<ApiResult<List<DailySummary>>> searchDailySummaries(String query, {int li
       ),
       send: send,
       decode: (body) {
-        final response = wire.GeneratedDailySummariesResponse.fromJson(_responseObject(body));
+        final response = wire.GeneratedDailySummariesResponse.fromJson(repairDailySummariesWire(_responseObject(body)));
         return [
           for (final summary in response.summaries ?? const <wire.GeneratedDailySummaryResponse>[])
             DailySummary.fromGenerated(summary),
