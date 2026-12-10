@@ -8,7 +8,6 @@ import 'package:provider/provider.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/models/subscription.dart';
-import 'package:omi/pages/settings/widgets/plans/contextual_plans.dart';
 import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/services/on_device/on_device_transcription_controller.dart';
 import 'package:omi/ui/ui.dart';
@@ -41,10 +40,6 @@ bool heldAudioPhoneEligible(OnDeviceTranscriptionController controller) {
     return false;
   }
   return controller.model.status.isSupported;
-}
-
-void openHeldAudioPlans(BuildContext context) {
-  unawaited(openContextualPlans(context, source: 'held_audio', trigger: 'usage_budget'));
 }
 
 /// The current Basic limit is useful for the Upgrade action on a confirmed hold.
@@ -96,37 +91,25 @@ class HeldRecordingLockedRow extends StatelessWidget {
           Material(
             color: OmiColors.surface1,
             borderRadius: OmiRadius.lgAll,
-            child: InkWell(
-              key: Key('held_recording_locked_${recording.id}'),
-              borderRadius: OmiRadius.lgAll,
-              onTap: onPressed ?? () => openHeldAudioPlans(context),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: OmiSpacing.md, vertical: OmiSpacing.sm),
-                child: Row(
-                  children: [
-                    Icon(Icons.lock_outline, size: 20, color: OmiColors.warning),
-                    const SizedBox(width: OmiSpacing.sm),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(l10n.heldAudioRecordingTitle(OmiDateFormat.of(context).timestamp(started)),
-                              style: OmiType.body),
-                          const SizedBox(height: 2),
-                          Text('${OmiDuration.compact(recording.seconds, l10n)} · ${l10n.saved}',
-                              style: OmiType.footnote.copyWith(color: OmiColors.textSecondary)),
-                        ],
-                      ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: OmiSpacing.md, vertical: OmiSpacing.sm),
+              child: Row(
+                children: [
+                  Icon(Icons.lock_outline, size: 20, color: OmiColors.warning),
+                  const SizedBox(width: OmiSpacing.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.heldAudioRecordingTitle(OmiDateFormat.of(context).timestamp(started)),
+                            style: OmiType.body),
+                        const SizedBox(height: 2),
+                        Text('${OmiDuration.compact(recording.seconds, l10n)} · ${l10n.saved}',
+                            style: OmiType.footnote.copyWith(color: OmiColors.textSecondary)),
+                      ],
                     ),
-                    const SizedBox(width: OmiSpacing.sm),
-                    OmiButton(
-                      key: Key('held_recording_unlock_${recording.id}'),
-                      label: l10n.unlock,
-                      size: OmiButtonSize.compact,
-                      onPressed: onPressed ?? () => openHeldAudioPlans(context),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),

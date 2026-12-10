@@ -30,8 +30,6 @@ import 'package:omi/pages/apps/widgets/capability_apps_page.dart';
 import 'package:omi/pages/chat/chat_scroll_policy.dart';
 import 'package:omi/pages/chat/widgets/ai_message.dart';
 import 'package:omi/pages/chat/widgets/jump_to_latest_button.dart';
-import 'package:omi/pages/paywall/paywall_router.dart';
-import 'package:omi/pages/settings/widgets/plans_sheet.dart';
 import 'package:omi/pages/chat/widgets/user_message.dart';
 import 'package:omi/pages/chat/widgets/voice_recorder_widget.dart';
 import 'package:omi/pages/settings/integrations_page.dart';
@@ -42,7 +40,6 @@ import 'package:omi/providers/integration_provider.dart';
 import 'package:omi/providers/message_provider.dart';
 import 'package:omi/providers/memories_provider.dart';
 import 'package:omi/pages/chat/widgets/chat_starters.dart';
-import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/providers/voice_recorder_provider.dart';
 import 'package:omi/services/integrations/apple_health_service.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -106,7 +103,6 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   String? _selectedContext;
-  bool _quotaSheetShown = false;
   ChatPageContext? _chatScope;
   Timer? _draftSaveTimer;
 
@@ -197,12 +193,6 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   void _onMessageProviderChanged() {
     final provider = context.read<MessageProvider>();
     _observeMessagesForAutoScroll(provider);
-    if (mounted && provider.isChatQuotaExceeded && !_quotaSheetShown) {
-      _quotaSheetShown = true;
-      if (provider.chatAtCap == null) _showPlansSheetOnQuotaExceeded();
-    } else if (!provider.isChatQuotaExceeded) {
-      _quotaSheetShown = false;
-    }
   }
 
   /// Coalesce draft writes; SharedPreferences on every keystroke is wasteful.
@@ -826,8 +816,6 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
     final messageCountBeforeReply = provider.messages.length;
     await provider.sendMessageStreamToServer(text, context: _chatScope);
 
-    // Plans sheet is shown reactively via _onMessageProviderChanged listener
-
     // A newer message may already own the composer if this reply was replaced.
     if (turn != _sendTurn) return;
     provider.clearSelectedFiles();
@@ -857,27 +845,6 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
     provider.setSendingMessage(true);
     _resumeFollowingAndScroll(animated: true);
     await provider.retryFailedReply(failed);
-  }
-
-  Future<void> _showPlansSheetOnQuotaExceeded() async {
-    if (!mounted) return;
-    final usage = context.read<UsageProvider>();
-    // Refresh subscription data so the plans sheet is up-to-date
-    usage.fetchSubscription();
-    if (await PaywallRouter.openVariant(context, source: 'chat_quota_exceeded')) return;
-    if (!mounted) return;
-    PlatformManager.instance.analytics.paywallOpened(
-      'chat_quota_exceeded',
-      currentPlan: usage.subscription?.subscription.plan.wireName ?? 'unknown',
-    );
-    final title = await plansSheetTitle(context);
-    if (!mounted) return;
-    showOmiSheet<void>(
-      context: context,
-      title: title,
-      padding: EdgeInsets.zero,
-      builder: (_) => const _PlansSheetWrapper(analyticsSource: 'chat_quota_exceeded'),
-    );
   }
 
   sendInitialAppMessage(App? app) async {
@@ -1289,53 +1256,6 @@ class _SelectedTextChip extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _PlansSheetWrapper extends StatefulWidget {
-  const _PlansSheetWrapper({this.analyticsSource = 'chat_quota_exceeded'});
-
-  final String analyticsSource;
-
-  @override
-  State<_PlansSheetWrapper> createState() => _PlansSheetWrapperState();
-}
-
-class _PlansSheetWrapperState extends State<_PlansSheetWrapper> with TickerProviderStateMixin {
-  late AnimationController _waveController;
-  late AnimationController _arrowController;
-  late AnimationController _notesController;
-  late Animation<double> _arrowAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _waveController = AnimationController(vsync: this, duration: const Duration(seconds: 2))..repeat();
-    _arrowController = AnimationController(vsync: this, duration: const Duration(milliseconds: 800))..repeat();
-    _notesController = AnimationController(vsync: this, duration: const Duration(seconds: 3))..repeat();
-    _arrowAnimation = Tween<double>(
-      begin: 0,
-      end: 10,
-    ).animate(CurvedAnimation(parent: _arrowController, curve: Curves.easeInOut));
-  }
-
-  @override
-  void dispose() {
-    _waveController.dispose();
-    _arrowController.dispose();
-    _notesController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return PlansSheet(
-      waveController: _waveController,
-      notesController: _notesController,
-      arrowController: _arrowController,
-      arrowAnimation: _arrowAnimation,
-      analyticsSource: widget.analyticsSource,
     );
   }
 }

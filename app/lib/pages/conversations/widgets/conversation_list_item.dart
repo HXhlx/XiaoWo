@@ -28,12 +28,10 @@ import 'package:omi/pages/conversations/widgets/conversation_state_tile.dart';
 import 'package:omi/pages/conversations/widgets/live_running_length.dart';
 import 'package:omi/services/experiments/experimental_design.dart';
 import 'package:omi/pages/on_device/on_device_provenance_section.dart';
-import 'package:omi/pages/paywall/value_moment_paywall.dart';
 import 'package:omi/pages/held_audio/held_audio_views.dart';
 import 'package:omi/pages/held_audio/processing_backlog_view.dart';
 import 'package:omi/providers/conversation_provider.dart';
 import 'package:omi/providers/conversation_task_presence_provider.dart';
-import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/alerts/app_snackbar.dart';
 import 'package:omi/utils/analytics/registry/events.g.dart' show ConversationUntitledRenderedSurface;
@@ -178,7 +176,6 @@ class _ConversationListItemState extends State<ConversationListItem> {
   @override
   void initState() {
     super.initState();
-    _offerAtCapIfLocked();
     TranscriptionPendingConversations.ids.addListener(_onPendingChanged);
   }
 
@@ -188,22 +185,6 @@ class _ConversationListItemState extends State<ConversationListItem> {
   void _onPendingChanged() {
     final pending = TranscriptionPendingConversations.contains(widget.conversation.id);
     if (pending != _pendingShown && mounted) setState(() {});
-  }
-
-  @override
-  void didUpdateWidget(covariant ConversationListItem oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (!oldWidget.conversation.isLocked) _offerAtCapIfLocked();
-  }
-
-  /// The free allowance locked a conversation the reader can see: the cap offer, once.
-  void _offerAtCapIfLocked() {
-    if (!widget.conversation.isLocked) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !widget.conversation.isLocked || ModalRoute.of(context)?.isCurrent == false) return;
-      ValueMomentPaywall.offer(PaywallMoment.freeCap,
-          conversation: widget.conversation, usage: context.read<UsageProvider?>());
-    });
   }
 
   @override
@@ -249,11 +230,6 @@ class _ConversationListItemState extends State<ConversationListItem> {
       );
 
   Future<void> _open(BuildContext context, ConversationProvider provider) async {
-    if (widget.conversation.isLocked) {
-      if (!context.read<UsageProvider>().showSubscriptionUI) return;
-      openHeldAudioPlans(context);
-      return;
-    }
     if (widget.homeEpisode case final episode?) {
       await routeToPage(context, EpisodePage(episode: episode));
       return;
@@ -500,7 +476,7 @@ class _ConversationListItemState extends State<ConversationListItem> {
                                       ? Border.all(color: OmiColors.border, width: 1)
                                       : null,
                             ),
-                            child: ClipRRect(borderRadius: OmiRadius.xlAll, child: _buildCardContent(context, onTap)),
+                            child: ClipRRect(borderRadius: OmiRadius.xlAll, child: _buildCardContent(context)),
                           ),
                         ),
                       ),
@@ -528,16 +504,10 @@ class _ConversationListItemState extends State<ConversationListItem> {
 
   static TextStyle get _metaStyle => HomeRowShell.subtitleStyle;
 
-  Widget _buildCardContent(BuildContext context, Future<void> Function() onTap) {
-    final content = Padding(
+  Widget _buildCardContent(BuildContext context) {
+    return Padding(
       padding: const EdgeInsetsDirectional.symmetric(horizontal: 14, vertical: 14),
       child: _buildMobileLayout(context),
-    );
-    if (!widget.conversation.isLocked) return content;
-    return OmiLockedPreview(
-      label: context.l10n.upgrade,
-      onPressed: onTap,
-      child: content,
     );
   }
 

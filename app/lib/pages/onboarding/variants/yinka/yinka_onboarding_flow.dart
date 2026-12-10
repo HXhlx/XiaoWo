@@ -7,16 +7,13 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/pages/onboarding/interactive_device_onboarding/interactive_device_onboarding_wrapper.dart';
 import 'package:omi/pages/onboarding/variants/yinka/activation/activation_flow.dart';
-import 'package:omi/pages/onboarding/variants/yinka/activation/onboarding_plans_sheet.dart';
 import 'package:omi/pages/onboarding/variants/yinka/connect_omi_step.dart';
 import 'package:omi/pages/onboarding/variants/yinka/name_widget.dart';
 import 'package:omi/pages/onboarding/variants/yinka/permissions_widget.dart';
 import 'package:omi/pages/onboarding/variants/yinka/primary_language_widget.dart';
 import 'package:omi/pages/onboarding/variants/yinka/widgets/onboarding_step_layout.dart';
-import 'package:omi/pages/paywall/paywall_router.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/onboarding_provider.dart';
-import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/device.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -25,16 +22,15 @@ import 'package:omi/utils/platform/platform_manager.dart';
 
 /// Yinka's retained first-run onboarding (PR #21445): Name →
 /// Permissions → Language → Connect 小蜗 → the activation (a first real conversation, its summary
-/// and to-dos, then the paywall). Runs after sign-in and consent, like the web
+/// and to-dos). Runs after sign-in and consent, like the web
 /// onboarding page; the native wrapper still owns completion through [onComplete], which saves,
 /// routes home and answers false when the save failed (the activation then stays, so the reader
 /// can tap again).
 class YinkaOnboardingFlow extends StatefulWidget {
   const YinkaOnboardingFlow({super.key, required this.onComplete});
 
-  /// Saves onboarding as done and opens Home. [paywallShown] says the activation already offered a
-  /// plan, so the end-of-onboarding paywall placement must not show a second one.
-  final Future<bool> Function({required bool paywallShown}) onComplete;
+  /// Saves onboarding as done and opens Home.
+  final Future<bool> Function() onComplete;
 
   @override
   State<YinkaOnboardingFlow> createState() => _YinkaOnboardingFlowState();
@@ -59,7 +55,6 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
 
   late int _index;
   bool _forward = true;
-  bool _paywallShown = false;
   OnboardingDeviceChoice? _deviceChoice;
 
   /// Per-account key so a different account signing in on this phone starts at the Name step.
@@ -140,23 +135,9 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
     );
   }
 
-  /// The paywall inside the activation, after the celebration: the paywall
-  /// experiment's arm when the reader is in one; control keeps the onboarding sheet.
-  Future<void> _showPaywall() async {
-    _paywallShown = true;
-    unawaited(context.read<UsageProvider>().fetchSubscription());
-    if (await PaywallRouter.openVariant(context, source: 'onboarding')) return;
-    if (!mounted) return;
-    await showOmiSheet<void>(
-      context: context,
-      padding: EdgeInsets.zero,
-      builder: (_) => const OnboardingPlansSheet(),
-    );
-  }
-
   Future<bool> _finish() async {
     PlatformManager.instance.analytics.onboardingStepCompleted('Activation');
-    final saved = await widget.onComplete(paywallShown: _paywallShown);
+    final saved = await widget.onComplete();
     if (saved) SharedPreferencesUtil().remove(resumeKey(SharedPreferencesUtil().uid));
     return saved;
   }
@@ -193,7 +174,6 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
       default:
         return ActivationFlow(
           hasDevice: _deviceChoice == OnboardingDeviceChoice.connected || context.read<DeviceProvider>().isConnected,
-          showPaywall: _showPaywall,
           onFinished: _finish,
         );
     }

@@ -10,9 +10,9 @@ import 'package:omi/backend/http/api/payment.dart' as payment_api;
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/backend/schema/gen/payments_wire.g.dart' as wire;
+import 'package:omi/models/subscription.dart';
 import 'package:omi/pages/episodes/episode_presentation.dart';
 import 'package:omi/pages/settings/device_settings.dart';
-import 'package:omi/pages/settings/widgets/yearly_switch.dart';
 import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/conversation_provider.dart';
 import 'package:omi/providers/conversations_v3_provider.dart';
@@ -43,6 +43,15 @@ bool? paidMonthlyFromYearlySwitch(wire.GeneratedYearlySwitchResponse? offer) =>
     offer == null ? null : offer.eligible || _paidMonthlyAnswers.contains(offer.reason);
 
 Future<bool?> _loadMonthlyPayer() async => paidMonthlyFromYearlySwitch(await payment_api.getYearlySwitch());
+
+/// A paid, renewing Stripe subscription the yearly-switch read could answer about; null otherwise.
+String? _yearlySwitchCandidate(UsageProvider? provider) {
+  final sub = provider?.subscription?.subscription;
+  if (provider == null || !provider.showSubscriptionUI || sub == null || !sub.plan.isPaid) return null;
+  if (sub.status != SubscriptionStatus.active || sub.cancelAtPeriodEnd) return null;
+  final id = sub.stripeSubscriptionId;
+  return id == null || id.isEmpty ? null : id;
+}
 
 /// Home's quiet row for a paying monthly reader whose 小蜗 has recorded nothing for 5 days.
 ///
@@ -88,7 +97,7 @@ class _QuietPayerRowState extends State<QuietPayerRow> {
   @override
   Widget build(BuildContext context) {
     final subscriptionId = context.select<UsageProvider?, String?>(
-      (usage) => usage?.subscription?.paymentIssue == null ? yearlySwitchCandidate(usage) : null,
+      (usage) => usage?.subscription?.paymentIssue == null ? _yearlySwitchCandidate(usage) : null,
     );
     final omiOffline = context.select<DeviceProvider?, bool>((device) {
       if (device == null || device.connectedDevice != null || device.isConnecting) return false;
