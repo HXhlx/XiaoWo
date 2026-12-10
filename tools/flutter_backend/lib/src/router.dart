@@ -1780,6 +1780,11 @@ class Api {
       errors.add('upload: ${e.message}');
     }
     final queryConversationId = (q['conversation_id'] ?? '').trim();
+    // Every conversation this batch touched. Its kept capture (when diar is
+    // on), speaker labels and search index are settled once per id after the
+    // whole batch lands, so several WAL files that join one conversation are
+    // diarized as one capture rather than one file at a time.
+    final touched = <String>{};
     for (final file in files) {
       final conversationId = queryConversationId.isNotEmpty
           ? queryConversationId
@@ -1807,6 +1812,12 @@ class Api {
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
         }
+        // Keep the capture so the conversation's audio_files/recording come
+        // true and the speakers can be diarized + voiceprinted from the real
+        // audio (Q features). The batch also streams it live, but the raw
+        // PCM this lane decoded is the phone's kept copy, bounded by the app's
+        // 7/30-day retention sweep.
+        _conversations.appendConversationAudio(conversationId, audio.pcm16, sampleRate: 16000);
         // Joining an existing conversation continues after its last segment,
         // mirroring the `/v4/listen` batch-offset timeline.
         final existing = _conversations.segments(conversationId);
@@ -1843,6 +1854,7 @@ class Api {
           _conversations.appendSegments(conversationId, segs);
           updatedMemories.add(conversationId);
         }
+        touched.add(conversationId);
         _rememberSyncFile(ledgerId, conversationId, jobId);
         totalSegments += segs.length;
       } on SttException catch (e) {
@@ -1897,8 +1909,9 @@ class Api {
     // Title/overview/memories: the notes chain runs after the reply so the
     // upload never waits on the local LLM. The transcript is already durable
     // and readable (`home_step: ready`); a failed run leaves the detail
-    // page's retry.
-    for (final id in {...newMemories, ...updatedMemories}) {
+    // page's retry. `touched` already equals {new ∪ updated} (silence/dedup
+    // files add nothing), and also drives the offline Q pass below.
+    for (final id in touched) {
       unawaited(Future<void>.delayed(Duration.zero, () => _processSyncedConversation(id)));
     }
     return _json({
@@ -1942,7 +1955,16 @@ class Api {
 
   Future<void> _processSyncedConversation(String id) async {
     try {
+      // Speaker labels from the kept capture first: the pipeline's notes read
+      // the transcript, and auto-labeling needs the diarized clusters. Both are
+      // inert without local-diar active or with no kept audio, so this is a
+      // no-op on a plain sync.
+      await _applyDiarization(id);
+      await _autoLabelSpeakers(id);
       await _pipeline.process(id);
+      // Index after the notes land so the title/overview it wrote is searchable
+      // (the from-segments and finalize lanes do the same). Best-effort.
+      await _indexConversation(id);
     } catch (_) {
       // The transcript is durable; notes can be retried from the page.
     }
