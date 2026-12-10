@@ -90,7 +90,7 @@ class SystemAsrPlugin private constructor(private val context: Context) : Method
             return
         }
 
-        var output: OutputStream? = null
+        var pipeHandle: SystemAsrAudioPipe? = null
         var done = false
         var timeoutRunnable: Runnable? = null
         fun finish(reply: Map<String, Any>) {
@@ -99,11 +99,15 @@ class SystemAsrPlugin private constructor(private val context: Context) : Method
             // Remove only this call's timeout: removeCallbacksAndMessages(null)
             // would kill a concurrent second recognize's timeout too.
             timeoutRunnable?.let(main::removeCallbacks)
-            // Close from the writer thread so a write still in flight dies
-            // before the stream is released.
-            val stream = output
-            output = null
-            writer.execute { runCatching { stream?.close() } }
+            // Release the audio pipe only here, when this recognition has ended
+            // (results / error / cancel / timeout). SpeechRecognizer.startListening
+            // is asynchronous: the service serialises the intent (and the file
+            // descriptor) into its parcel only when it services the start message,
+            // which is after startListening returns. Closing the read end any
+            // earlier races that write and aborts startListening with
+            // "Bad file descriptor" (real-device crash D-B6c-1). The write end is
+            // closed from the writer thread so a write still in flight dies first.
+            runCatching { pipeHandle?.closeBoth() }
             runCatching { recognizer.cancel() }
             runCatching { recognizer.destroy() }
             result.success(reply)
@@ -136,42 +140,39 @@ class SystemAsrPlugin private constructor(private val context: Context) : Method
         })
 
         val pipe = ParcelFileDescriptor.createPipe()
-        val read = pipe[0]
-        val write = pipe[1]
+        // read stays open across startListening: the service only writes it into
+        // its parcel when the recognizer handles the queued start message.
+        val output: OutputStream = ParcelFileDescriptor.AutoCloseOutputStream(pipe[1])
+        val audio = SystemAsrAudioPipe(pipe[0], output)
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, language ?: Locale.getDefault().toLanguageTag())
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-            putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, read)
+            putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, audio.read)
             putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, pcm.channels)
             putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
             putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, pcm.sampleRate)
         }
         try {
-            recognizer.startListening(intent)
+            audio.start { recognizer.startListening(intent) }
         } catch (error: Throwable) {
-            // Nothing started: both pipe ends must be released here.
-            runCatching { read.close() }
-            runCatching { write.close() }
+            // start() closed both pipe ends; nothing started, so release the
+            // recognizer and let the chain fall to the next engine.
             runCatching { recognizer.destroy() }
             Log.w(TAG, "startListening failed: ${error.javaClass.simpleName}")
             result.success(mapOf("ok" to false, "reason" to "unavailable"))
             return
         }
-        // The service duplicates the read end; closing ours signals nothing
-        // else will be written to this pipe (same shape as LivePreviewPlugin).
-        runCatching { read.close() }
-        output = ParcelFileDescriptor.AutoCloseOutputStream(write)
-        // Write the whole clip, then close: end of stream = end of audio, the
-        // recognizer answers onResults/onError and finish() destroys it.
+        pipeHandle = audio
+        // Write the whole clip, then close the write end: end of stream = end of
+        // audio, the recognizer answers onResults/onError and finish() runs.
         writer.execute {
-            val stream = output
             try {
-                stream?.write(pcm.bytes)
+                output.write(pcm.bytes)
             } catch (_: Exception) {
                 // The recognizer closed its end; onError/finish handles it.
             } finally {
-                runCatching { stream?.close() }
+                audio.closeWrite()
             }
         }
         // Long clips need proportionally longer than a fixed 10 s before the
@@ -180,6 +181,55 @@ class SystemAsrPlugin private constructor(private val context: Context) : Method
         val timeoutMs = maxOf(MIN_TIMEOUT_MS, 2 * durationMs)
         timeoutRunnable = Runnable { finish(mapOf("ok" to false, "reason" to "timeout")) }
         main.postDelayed(timeoutRunnable, timeoutMs)
+    }
+}
+
+/**
+ * One recognizer audio pipe whose read end must outlive `startListening`.
+ *
+ * `SpeechRecognizer.startListening` only queues a message; the service
+ * serialises the intent — `EXTRA_AUDIO_SOURCE`, this read end — into a Parcel
+ * when it handles that message, after the call has returned. Closing the read
+ * end at start return races that write and kills the app with
+ * `RuntimeException: Bad file descriptor` from `handleStartListening`
+ * (real-device crash D-B6c-1). [closeRead] therefore runs only when the
+ * recognition has ended (results, error, cancel or timeout); [closeWrite] ends
+ * the audio stream. [start] releases both if the start itself throws, so the
+ * caller can answer `unavailable` and the chain falls to the next engine.
+ */
+internal class SystemAsrAudioPipe(
+    val read: ParcelFileDescriptor,
+    val write: java.io.Closeable,
+) {
+    var readOpen = true
+        private set
+    var writeOpen = true
+        private set
+
+    fun start(startListening: () -> Unit) {
+        try {
+            startListening()
+        } catch (error: Throwable) {
+            closeBoth()
+            throw error
+        }
+    }
+
+    fun closeRead() {
+        if (!readOpen) return
+        readOpen = false
+        runCatching { read.close() }
+    }
+
+    fun closeWrite() {
+        if (!writeOpen) return
+        writeOpen = false
+        runCatching { write.close() }
+    }
+
+    fun closeBoth() {
+        closeRead()
+        closeWrite()
     }
 }
 
