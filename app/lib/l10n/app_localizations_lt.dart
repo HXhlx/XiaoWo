@@ -12266,36 +12266,6 @@ class AppLocalizationsLt extends AppLocalizations {
       'Ši paskyra šalinama. Prisijunkite kita paskyra arba palaukite kelias minutes ir bandykite dar kartą.';
 
   @override
-  String get onboardingSetupTitle => 'Ruošiamas jūsų 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Duokite 小蜗 akimirką prisitaikyti';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Ruošiama jūsų darbo erdvė';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Derinama transkripcija jūsų kalbai';
-
-  @override
-  String get onboardingSetupStepMemory => 'Nustatoma jūsų atmintis';
-
-  @override
-  String get onboardingSetupStepDevices => 'Jungiami jūsų įrenginiai';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalizuojama jūsų patirtis';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Ar jums patinka 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Taip';
-
-  @override
-  String get onboardingRatingPromptNo => 'Ne';
-
-  @override
   String get partialRecording => 'Dalinis įrašas';
 
   @override

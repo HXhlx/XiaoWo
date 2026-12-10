@@ -27,7 +27,6 @@ import 'package:omi/services/bridges/ble_bridge.dart';
 import 'package:omi/services/sync_health_watchdog.dart';
 import 'package:omi/utils/first_run_launch.dart';
 import 'package:omi/utils/reliability_experiments.dart';
-import 'package:omi/services/app_review_service.dart';
 import 'package:omi/services/account_cutover/account_cutover_runtime.dart';
 import 'package:omi/widgets/bluetooth_guidance_listener.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
@@ -151,7 +150,6 @@ Future<void> _reportBootCrash(
   String errorOrigin = 'boot',
 }) async {
   if (PhysicalQualification.enabled) return;
-  unawaited(AppReviewService().recordBadExperience(AppReviewBadExperience.fatalError));
   try {
     await BootJournal.instance.record(kind, 'observed', error: error);
     final breadcrumbs = await BootJournal.instance.breadcrumbs();

@@ -12342,36 +12342,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Konto wird gerade gelöscht. Melde dich mit einem anderen Konto an oder warte ein paar Minuten und versuche es erneut.';
 
   @override
-  String get onboardingSetupTitle => 'Dein 小蜗 wird eingerichtet';
-
-  @override
-  String get onboardingSetupSubtitle => 'Gib 小蜗 einen Moment zum Personalisieren';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Dein Arbeitsbereich wird vorbereitet';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Transkription wird auf deine Sprache abgestimmt';
-
-  @override
-  String get onboardingSetupStepMemory => 'Dein Gedächtnis wird eingerichtet';
-
-  @override
-  String get onboardingSetupStepDevices => 'Deine Geräte werden verbunden';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Dein Erlebnis wird personalisiert';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Gefällt dir 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ja';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nein';
-
-  @override
   String get partialRecording => 'Teilweise Aufnahme';
 
   @override

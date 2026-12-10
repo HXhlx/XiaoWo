@@ -10,7 +10,6 @@ import 'package:omi/models/subscription.dart';
 import 'package:omi/pages/paywall/paywall_pacing.dart';
 import 'package:omi/pages/paywall/paywall_router.dart';
 import 'package:omi/providers/usage_provider.dart';
-import 'package:omi/services/app_review_service.dart';
 import 'package:omi/ui/prompts/prompt_queue.dart';
 import 'package:omi/widgets/freemium_switch_dialog.dart';
 
@@ -44,15 +43,14 @@ abstract final class ValueMomentPaywall {
   /// Queues the offer for [moment] about [conversation]. Returns true when it was queued. The
   /// moment is spent only when an offer actually opens, so a paced or not-yet-eligible reader gets
   /// it at the next such moment. With [usage], a reader known not to qualify queues nothing.
-  /// [queue], [open] and [reviewRequested] replace the app queue, the paywall and the store-review
-  /// latch in tests.
+  /// [queue] and [open] replace the app queue and the paywall in tests. The
+  /// store-review latch was removed with the in-app review feature.
   static bool offer(
     PaywallMoment moment, {
     required ServerConversation conversation,
     UsageProvider? usage,
     PromptQueue? queue,
     Future<void> Function(BuildContext context, String source)? open,
-    bool Function()? reviewRequested,
   }) {
     if (_spent(moment) || PaywallPacing.shownRecently() || !ownsOmi(conversation)) return false;
     if (_yieldsToHomeOffer(moment)) return false;
@@ -63,12 +61,7 @@ abstract final class ValueMomentPaywall {
     return (queue ?? PromptQueue.instance).enqueue(
       'value-moment-${moment.source}',
       PromptPriority.low,
-      show: (context) => _show(
-        context,
-        moment,
-        open ?? _open,
-        reviewRequested ?? () => AppReviewService().requestedThisSession,
-      ),
+      show: (context) => _show(context, moment, open ?? _open),
     );
   }
 
@@ -110,13 +103,12 @@ abstract final class ValueMomentPaywall {
     BuildContext context,
     PaywallMoment moment,
     Future<void> Function(BuildContext context, String source) open,
-    bool Function() reviewRequested,
   ) async {
     await Future<void>.delayed(moment.beat);
     if (!context.mounted) return;
     // Another paywall may have opened while this one waited in the queue. A store-review sheet
     // asked for this session (it fires while a summary is read) is never stacked with a paywall.
-    if (_spent(moment) || PaywallPacing.shownRecently() || reviewRequested()) return;
+    if (_spent(moment) || PaywallPacing.shownRecently()) return;
     if (_yieldsToHomeOffer(moment)) return;
     final usage = context.read<UsageProvider>();
     if (usage.subscription == null) {
@@ -129,7 +121,7 @@ abstract final class ValueMomentPaywall {
     // while Home showed its own offer or another paywall opened, so the checks run again here and
     // nothing is awaited between them and the paywall, which holds the screen from this line until
     // it appears. The moment is spent when it appears, not before.
-    if (_spent(moment) || PaywallPacing.shownRecently() || reviewRequested() || _yieldsToHomeOffer(moment)) return;
+    if (_spent(moment) || PaywallPacing.shownRecently() || _yieldsToHomeOffer(moment)) return;
     await PaywallPacing.present(
       () => open(context, moment.source),
       onShown: () => unawaited(SharedPreferencesUtil().saveBool(_spentKey(moment), true)),

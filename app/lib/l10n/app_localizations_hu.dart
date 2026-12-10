@@ -12290,36 +12290,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ez a fiók törlés alatt áll. Jelentkezz be egy másik fiókkal, vagy várj néhány percet, és próbáld újra.';
 
   @override
-  String get onboardingSetupTitle => 'Az 小蜗 beállítása';
-
-  @override
-  String get onboardingSetupSubtitle => 'Adj egy pillanatot az 小蜗nak a testreszabásra';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'A munkaterületed előkészítése';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Az átírás hangolása a nyelvedhez';
-
-  @override
-  String get onboardingSetupStepMemory => 'A memóriád beállítása';
-
-  @override
-  String get onboardingSetupStepDevices => 'Az eszközeid csatlakoztatása';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Az élményed személyre szabása';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Tetszik az 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Igen';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nem';
-
-  @override
   String get partialRecording => 'Részleges felvétel';
 
   @override

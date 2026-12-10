@@ -12283,36 +12283,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'To konto jest usuwane. Zaloguj się na inne konto albo poczekaj kilka minut i spróbuj ponownie.';
 
   @override
-  String get onboardingSetupTitle => 'Konfigurujemy Twoje 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Daj 小蜗 chwilę na personalizację';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Przygotowujemy Twoją przestrzeń roboczą';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Dostrajamy transkrypcję do Twojego języka';
-
-  @override
-  String get onboardingSetupStepMemory => 'Konfigurujemy Twoją pamięć';
-
-  @override
-  String get onboardingSetupStepDevices => 'Łączymy Twoje urządzenia';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalizujemy Twoje doświadczenie';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Podoba Ci się 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Tak';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nie';
-
-  @override
   String get partialRecording => 'Częściowe nagranie';
 
   @override

@@ -12256,36 +12256,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu hesap siliniyor. Başka bir hesapla giriş yapın ya da birkaç dakika bekleyip tekrar deneyin.';
 
   @override
-  String get onboardingSetupTitle => '小蜗\'niz ayarlanıyor';
-
-  @override
-  String get onboardingSetupSubtitle => '小蜗\'ye kişiselleştirmek için biraz zaman tanıyın';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Çalışma alanınız hazırlanıyor';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Transkripsiyon diliniz için ayarlanıyor';
-
-  @override
-  String get onboardingSetupStepMemory => 'Belleğiniz ayarlanıyor';
-
-  @override
-  String get onboardingSetupStepDevices => 'Cihazlarınız bağlanıyor';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Deneyiminiz kişiselleştiriliyor';
-
-  @override
-  String get onboardingRatingPromptTitle => '小蜗\'yi beğeniyor musunuz?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Evet';
-
-  @override
-  String get onboardingRatingPromptNo => 'Hayır';
-
-  @override
   String get partialRecording => 'Kısmi kayıt';
 
   @override

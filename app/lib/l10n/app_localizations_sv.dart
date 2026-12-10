@@ -12252,36 +12252,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'Det här kontot håller på att raderas. Logga in med ett annat konto, eller vänta några minuter och försök igen.';
 
   @override
-  String get onboardingSetupTitle => 'Din 小蜗 ställs in';
-
-  @override
-  String get onboardingSetupSubtitle => 'Ge 小蜗 en stund att anpassa sig';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Din arbetsyta förbereds';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Transkriberingen anpassas till ditt språk';
-
-  @override
-  String get onboardingSetupStepMemory => 'Ditt minne ställs in';
-
-  @override
-  String get onboardingSetupStepDevices => 'Dina enheter ansluts';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Din upplevelse anpassas';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Gillar du 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ja';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nej';
-
-  @override
   String get partialRecording => 'Delvis inspelning';
 
   @override

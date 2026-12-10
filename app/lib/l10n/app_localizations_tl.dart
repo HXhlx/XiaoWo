@@ -12346,36 +12346,6 @@ class AppLocalizationsTl extends AppLocalizations {
       'Binubura ang account na ito. Mag-sign in gamit ang ibang account, o maghintay ng ilang minuto at subukang muli.';
 
   @override
-  String get onboardingSetupTitle => 'Sine-set up ang iyong 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Bigyan ng sandali ang 小蜗 para i-personalize';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Inihahanda ang iyong workspace';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Inaayos ang transcription para sa iyong wika';
-
-  @override
-  String get onboardingSetupStepMemory => 'Sine-set up ang iyong memory';
-
-  @override
-  String get onboardingSetupStepDevices => 'Kinokonekta ang iyong mga device';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Pini-personalize ang iyong karanasan';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Nag-e-enjoy ka ba sa 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Oo';
-
-  @override
-  String get onboardingRatingPromptNo => 'Hindi';
-
-  @override
   String get partialRecording => 'Bahagyang pagrekord';
 
   @override

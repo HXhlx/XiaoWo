@@ -12250,36 +12250,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Akun ini sedang dihapus. Masuk dengan akun lain, atau tunggu beberapa menit lalu coba lagi.';
 
   @override
-  String get onboardingSetupTitle => 'Menyiapkan 小蜗 Anda';
-
-  @override
-  String get onboardingSetupSubtitle => 'Beri 小蜗 waktu sejenak untuk personalisasi';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Menyiapkan ruang kerja Anda';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Menyesuaikan transkripsi dengan bahasa Anda';
-
-  @override
-  String get onboardingSetupStepMemory => 'Menyiapkan memori Anda';
-
-  @override
-  String get onboardingSetupStepDevices => 'Menghubungkan perangkat Anda';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Mempersonalisasi pengalaman Anda';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Apakah kamu menikmati 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ya';
-
-  @override
-  String get onboardingRatingPromptNo => 'Tidak';
-
-  @override
   String get partialRecording => 'Rekaman sebagian';
 
   @override

@@ -12256,36 +12256,6 @@ class AppLocalizationsSr extends AppLocalizations {
       'Овај налог се брише. Пријавите се другим налогом или сачекајте неколико минута и покушајте поново.';
 
   @override
-  String get onboardingSetupTitle => 'Подешавамо ваш 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Дајте 小蜗-ју тренутак да се прилагоди';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Припремамо ваш радни простор';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Прилагођавамо транскрипцију вашем језику';
-
-  @override
-  String get onboardingSetupStepMemory => 'Подешавамо вашу меморију';
-
-  @override
-  String get onboardingSetupStepDevices => 'Повезујемо ваше уређаје';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Персонализујемо ваше искуство';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Да ли уживате у 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Да';
-
-  @override
-  String get onboardingRatingPromptNo => 'Не';
-
-  @override
   String get partialRecording => 'Делимичан снимак';
 
   @override

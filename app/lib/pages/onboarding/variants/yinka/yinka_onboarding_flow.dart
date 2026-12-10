@@ -25,7 +25,7 @@ import 'package:omi/utils/platform/platform_manager.dart';
 
 /// Yinka's retained first-run onboarding (PR #21445): Name →
 /// Permissions → Language → Connect 小蜗 → the activation (a first real conversation, its summary
-/// and to-dos, the paywall, the rating ask). Runs after sign-in and consent, like the web
+/// and to-dos, then the paywall). Runs after sign-in and consent, like the web
 /// onboarding page; the native wrapper still owns completion through [onComplete], which saves,
 /// routes home and answers false when the save failed (the activation then stays, so the reader
 /// can tap again).
@@ -140,7 +140,7 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
     );
   }
 
-  /// The paywall inside the activation, between the celebration and the rating ask: the paywall
+  /// The paywall inside the activation, after the celebration: the paywall
   /// experiment's arm when the reader is in one; control keeps the onboarding sheet.
   Future<void> _showPaywall() async {
     _paywallShown = true;

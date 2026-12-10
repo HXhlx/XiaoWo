@@ -12172,36 +12172,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'يجري حذف هذا الحساب. سجّل الدخول بحساب آخر، أو انتظر بضع دقائق ثم حاول مرة أخرى.';
 
   @override
-  String get onboardingSetupTitle => 'إعداد 小蜗 الخاص بك';
-
-  @override
-  String get onboardingSetupSubtitle => 'امنح 小蜗 لحظة للتخصيص';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'تجهيز مساحة عملك';
-
-  @override
-  String get onboardingSetupStepLanguage => 'ضبط النسخ النصي على لغتك';
-
-  @override
-  String get onboardingSetupStepMemory => 'إعداد ذاكرتك';
-
-  @override
-  String get onboardingSetupStepDevices => 'توصيل أجهزتك';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'تخصيص تجربتك';
-
-  @override
-  String get onboardingRatingPromptTitle => 'هل تستمتع باستخدام 小蜗؟';
-
-  @override
-  String get onboardingRatingPromptYes => 'نعم';
-
-  @override
-  String get onboardingRatingPromptNo => 'لا';
-
-  @override
   String get partialRecording => 'تسجيل جزئي';
 
   @override

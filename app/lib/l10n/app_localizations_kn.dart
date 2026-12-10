@@ -12280,36 +12280,6 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಈ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗುತ್ತಿದೆ. ಬೇರೆ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ, ಅಥವಾ ಕೆಲವು ನಿಮಿಷ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
-  String get onboardingSetupTitle => 'ನಿಮ್ಮ 小蜗 ಅನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ';
-
-  @override
-  String get onboardingSetupSubtitle => 'ವೈಯಕ್ತೀಕರಿಸಲು 小蜗 ಗೆ ಒಂದು ಕ್ಷಣ ನೀಡಿ';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'ನಿಮ್ಮ ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ';
-
-  @override
-  String get onboardingSetupStepLanguage => 'ನಿಮ್ಮ ಭಾಷೆಗೆ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಶನ್ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ';
-
-  @override
-  String get onboardingSetupStepMemory => 'ನಿಮ್ಮ ಮೆಮೊರಿ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ';
-
-  @override
-  String get onboardingSetupStepDevices => 'ನಿಮ್ಮ ಸಾಧನಗಳನ್ನು ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'ನಿಮ್ಮ ಅನುಭವವನ್ನು ವೈಯಕ್ತೀಕರಿಸಲಾಗುತ್ತಿದೆ';
-
-  @override
-  String get onboardingRatingPromptTitle => 'ನೀವು 小蜗 ಅನ್ನು ಆನಂದಿಸುತ್ತಿದ್ದೀರಾ?';
-
-  @override
-  String get onboardingRatingPromptYes => 'ಹೌದು';
-
-  @override
-  String get onboardingRatingPromptNo => 'ಇಲ್ಲ';
-
-  @override
   String get partialRecording => 'ಭಾಗಶಃ ಧ್ವನಿಮುದ್ರಣ';
 
   @override

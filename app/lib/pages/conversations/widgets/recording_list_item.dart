@@ -11,7 +11,6 @@ import 'package:omi/pages/on_device/on_device_queue_banner.dart';
 import 'package:omi/pages/conversations/recording_detail/recording_detail_sheet.dart';
 import 'package:omi/providers/local_recordings_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
-import 'package:omi/services/app_review_service.dart';
 import 'package:omi/services/on_device/on_device_transcription_controller.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -64,10 +63,8 @@ class _RecordingListItemState extends State<RecordingListItem> {
       case LocalUploadOutcome.fairUseLimited:
         OmiFeedback.error(context, context.l10n.fairUseBudgetExhausted);
       case LocalUploadOutcome.backendBusy:
-        AppReviewService().recordBadExperience(AppReviewBadExperience.captureFailure);
         OmiFeedback.error(context, context.l10n.msgUploadFileFailed);
       case LocalUploadOutcome.failed:
-        AppReviewService().recordBadExperience(AppReviewBadExperience.captureFailure);
         OmiFeedback.error(context, context.l10n.anErrorOccurredTryAgain);
       case LocalUploadOutcome.busy || LocalUploadOutcome.started:
         break;

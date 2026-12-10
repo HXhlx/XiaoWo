@@ -12242,36 +12242,6 @@ class AppLocalizationsFa extends AppLocalizations {
       'این حساب در حال حذف است. با حساب دیگری وارد شوید یا چند دقیقه صبر کنید و دوباره امتحان کنید.';
 
   @override
-  String get onboardingSetupTitle => 'در حال راه‌اندازی 小蜗 شما';
-
-  @override
-  String get onboardingSetupSubtitle => 'کمی به 小蜗 فرصت دهید تا شخصی‌سازی شود';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'آماده‌سازی فضای کاری شما';
-
-  @override
-  String get onboardingSetupStepLanguage => 'تنظیم رونویسی برای زبان شما';
-
-  @override
-  String get onboardingSetupStepMemory => 'راه‌اندازی حافظه شما';
-
-  @override
-  String get onboardingSetupStepDevices => 'اتصال دستگاه‌های شما';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'شخصی‌سازی تجربه شما';
-
-  @override
-  String get onboardingRatingPromptTitle => 'آیا از 小蜗 لذت می‌برید؟';
-
-  @override
-  String get onboardingRatingPromptYes => 'بله';
-
-  @override
-  String get onboardingRatingPromptNo => 'خیر';
-
-  @override
   String get partialRecording => 'ضبط ناقص';
 
   @override

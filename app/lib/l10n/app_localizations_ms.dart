@@ -12272,36 +12272,6 @@ class AppLocalizationsMs extends AppLocalizations {
       'Akaun ini sedang dipadamkan. Log masuk dengan akaun lain, atau tunggu beberapa minit dan cuba lagi.';
 
   @override
-  String get onboardingSetupTitle => 'Menyediakan 小蜗 anda';
-
-  @override
-  String get onboardingSetupSubtitle => 'Beri 小蜗 sedikit masa untuk memperibadikan';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Menyediakan ruang kerja anda';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Menala transkripsi mengikut bahasa anda';
-
-  @override
-  String get onboardingSetupStepMemory => 'Menyediakan memori anda';
-
-  @override
-  String get onboardingSetupStepDevices => 'Menyambungkan peranti anda';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Memperibadikan pengalaman anda';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Adakah anda menikmati 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ya';
-
-  @override
-  String get onboardingRatingPromptNo => 'Tidak';
-
-  @override
   String get partialRecording => 'Rakaman separa';
 
   @override

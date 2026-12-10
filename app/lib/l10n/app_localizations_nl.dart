@@ -12280,36 +12280,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Dit account wordt verwijderd. Log in met een ander account, of wacht een paar minuten en probeer het opnieuw.';
 
   @override
-  String get onboardingSetupTitle => 'Je 小蜗 wordt ingesteld';
-
-  @override
-  String get onboardingSetupSubtitle => 'Geef 小蜗 even de tijd om te personaliseren';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Je werkruimte wordt voorbereid';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Transcriptie wordt afgestemd op jouw taal';
-
-  @override
-  String get onboardingSetupStepMemory => 'Je geheugen wordt ingesteld';
-
-  @override
-  String get onboardingSetupStepDevices => 'Je apparaten worden verbonden';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Je ervaring wordt gepersonaliseerd';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Bevalt 小蜗 je?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ja';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nee';
-
-  @override
   String get partialRecording => 'Gedeeltelijke opname';
 
   @override

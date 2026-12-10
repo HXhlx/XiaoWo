@@ -12330,36 +12330,6 @@ class AppLocalizationsTa extends AppLocalizations {
       'இந்தக் கணக்கு நீக்கப்பட்டு வருகிறது. வேறு கணக்கில் உள்நுழையவும், அல்லது சில நிமிடங்கள் காத்திருந்து மீண்டும் முயற்சிக்கவும்.';
 
   @override
-  String get onboardingSetupTitle => 'உங்கள் 小蜗 அமைக்கப்படுகிறது';
-
-  @override
-  String get onboardingSetupSubtitle => 'தனிப்பயனாக்க 小蜗-க்கு சிறிது நேரம் கொடுங்கள்';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'உங்கள் பணியிடம் தயாராகிறது';
-
-  @override
-  String get onboardingSetupStepLanguage => 'உங்கள் மொழிக்கு ஏற்ப டிரான்ஸ்கிரிப்ஷன் சரிசெய்யப்படுகிறது';
-
-  @override
-  String get onboardingSetupStepMemory => 'உங்கள் நினைவகம் அமைக்கப்படுகிறது';
-
-  @override
-  String get onboardingSetupStepDevices => 'உங்கள் சாதனங்கள் இணைக்கப்படுகின்றன';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'உங்கள் அனுபவம் தனிப்பயனாக்கப்படுகிறது';
-
-  @override
-  String get onboardingRatingPromptTitle => 'நீங்கள் 小蜗-ஐ ரசிக்கிறீர்களா?';
-
-  @override
-  String get onboardingRatingPromptYes => 'ஆம்';
-
-  @override
-  String get onboardingRatingPromptNo => 'இல்லை';
-
-  @override
   String get partialRecording => 'பகுதியளவு பதிவு';
 
   @override

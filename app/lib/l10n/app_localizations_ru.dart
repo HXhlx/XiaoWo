@@ -12285,36 +12285,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Этот аккаунт удаляется. Войдите с другим аккаунтом или подождите несколько минут и попробуйте снова.';
 
   @override
-  String get onboardingSetupTitle => 'Настраиваем ваш 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Дайте 小蜗 минутку, чтобы подстроиться под вас';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Подготовка вашего рабочего пространства';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Настройка транскрипции под ваш язык';
-
-  @override
-  String get onboardingSetupStepMemory => 'Настройка вашей памяти';
-
-  @override
-  String get onboardingSetupStepDevices => 'Подключение ваших устройств';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Персонализация вашего опыта';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Вам нравится 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Да';
-
-  @override
-  String get onboardingRatingPromptNo => 'Нет';
-
-  @override
   String get partialRecording => 'Частичная запись';
 
   @override

@@ -12231,36 +12231,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This account is being deleted. Sign in with another account, or wait a few minutes and try again.';
 
   @override
-  String get onboardingSetupTitle => 'Setting up your 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Give 小蜗 a moment to personalize';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Preparing your workspace';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Tuning transcription to your language';
-
-  @override
-  String get onboardingSetupStepMemory => 'Setting up your memory';
-
-  @override
-  String get onboardingSetupStepDevices => 'Connecting your devices';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalizing your experience';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Are you enjoying 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Yes';
-
-  @override
-  String get onboardingRatingPromptNo => 'No';
-
-  @override
   String get partialRecording => 'Partial recording';
 
   @override

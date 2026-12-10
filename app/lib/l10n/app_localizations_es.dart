@@ -12285,36 +12285,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta cuenta se está eliminando. Inicia sesión con otra cuenta o espera unos minutos e inténtalo de nuevo.';
 
   @override
-  String get onboardingSetupTitle => 'Configurando tu 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dale un momento a 小蜗 para personalizarse';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Preparando tu espacio de trabajo';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ajustando la transcripción a tu idioma';
-
-  @override
-  String get onboardingSetupStepMemory => 'Configurando tu memoria';
-
-  @override
-  String get onboardingSetupStepDevices => 'Conectando tus dispositivos';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalizando tu experiencia';
-
-  @override
-  String get onboardingRatingPromptTitle => '¿Te está gustando 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Sí';
-
-  @override
-  String get onboardingRatingPromptNo => 'No';
-
-  @override
   String get partialRecording => 'Grabación parcial';
 
   @override

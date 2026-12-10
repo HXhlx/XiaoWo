@@ -12231,36 +12231,6 @@ class AppLocalizationsDa extends AppLocalizations {
       'Denne konto er ved at blive slettet. Log ind med en anden konto, eller vent et par minutter og prøv igen.';
 
   @override
-  String get onboardingSetupTitle => 'Gør din 小蜗 klar';
-
-  @override
-  String get onboardingSetupSubtitle => 'Giv 小蜗 et øjeblik til at tilpasse sig';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Forbereder dit arbejdsområde';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Tilpasser transskription til dit sprog';
-
-  @override
-  String get onboardingSetupStepMemory => 'Sætter din hukommelse op';
-
-  @override
-  String get onboardingSetupStepDevices => 'Forbinder dine enheder';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Tilpasser din oplevelse';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Kan du lide 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ja';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nej';
-
-  @override
   String get partialRecording => 'Delvis optagelse';
 
   @override
