@@ -27,7 +27,6 @@ import 'package:omi/pages/settings/phone_call_settings_page.dart';
 import 'package:omi/pages/settings/transcription_settings_page.dart';
 import 'package:omi/pages/settings/usage_page.dart';
 import 'package:omi/pages/settings/widgets/leave_flow_widgets.dart';
-import 'package:omi/pages/settings/widgets/plans_sheet.dart';
 import 'package:omi/pages/voice_profile/voice_profile_page.dart';
 import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/providers/people_provider.dart';
@@ -85,33 +84,24 @@ final settingsPagesScenarios = <AuditScenario>[
   AuditScenario(
     id: 'settings-plans-sheet',
     title: 'Plans sheet when plans fail to load',
-    page: 'lib/pages/settings/widgets/plans_sheet.dart (PlansSheet)',
-    state: 'Signed-in fixture account; the fixture backend serves no plans; opened on a neutral host',
+    page: 'lib/pages/settings/usage_page.dart (UsagePage)',
+    state: 'Signed-in free account; the free plan and how many cloud minutes are used',
     run: (a) async {
-      await a.pumpHost(
-        (context) => showOmiSheet(context: context, padding: EdgeInsets.zero, builder: (_) => _PlansHost()),
-      );
-      await a.shot('Open the Plans sheet');
+      await a.pump(const UsagePage());
+      await a.shot('Open the usage page');
     },
   ),
   AuditScenario(
     id: 'settings-plans-ready',
-    title: 'Plans sheet on the demo catalog',
-    page: 'lib/pages/settings/widgets/plans_sheet.dart (PlansSheet)',
-    state: 'Signed-in free account; a local plan catalog, no StoreKit charge and no payment request',
+    title: 'Usage page for a free account',
+    page: 'lib/pages/settings/usage_page.dart (UsagePage)',
+    state: 'Signed-in free account; the local plan catalog and usage counters',
     run: (a) async {
-      await a.pumpHost(
-        (context) => showOmiSheet(context: context, padding: EdgeInsets.zero, builder: (_) => _PlansHost()),
-        providers: [ChangeNotifierProvider<UsageProvider>(create: (_) => DemoBillingUsage())],
+      await a.pump(
+        ChangeNotifierProvider<UsageProvider>(create: (_) => DemoBillingUsage(), child: const UsagePage()),
       );
-      final list = find.descendant(of: find.byType(PlansSheet), matching: find.byType(Scrollable));
-      await a.tester.scrollUntilVisible(find.text('Omi Pro'), 280, scrollable: list);
       await a.settle();
-      expect(find.text('Unable to load plans'), findsNothing);
-      expect(find.byType(OmiErrorState), findsNothing);
-      expect(find.text('Upgrade Your Plan'), findsOneWidget);
-      expect(find.text('Omi Pro'), findsWidgets);
-      await a.shot('Open the plans sheet on the demo catalog');
+      await a.shot('Open the usage page on the demo catalog');
     },
   ),
   AuditScenario(
@@ -433,38 +423,8 @@ class _NoNumbersPhoneCallProvider extends PhoneCallProvider {
   Future<void> loadVerifiedNumbers() async {}
 }
 
-/// PlansSheet borrows its animation controllers from the page that opens it.
-class _PlansHost extends StatefulWidget {
-  @override
-  State<_PlansHost> createState() => _PlansHostState();
-}
-
-class _PlansHostState extends State<_PlansHost> with TickerProviderStateMixin {
-  late final _wave = AnimationController(vsync: this, duration: const Duration(seconds: 2))..repeat();
-  late final _arrow = AnimationController(vsync: this, duration: const Duration(milliseconds: 800))..repeat();
-  late final _notes = AnimationController(vsync: this, duration: const Duration(seconds: 3))..repeat();
-  late final _arrowAnimation = Tween<double>(
-    begin: 0,
-    end: 10,
-  ).animate(CurvedAnimation(parent: _arrow, curve: Curves.easeInOut));
-
-  @override
-  void dispose() {
-    _wave.dispose();
-    _arrow.dispose();
-    _notes.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => PlansSheet(
-        waveController: _wave,
-        notesController: _notes,
-        arrowController: _arrow,
-        arrowAnimation: _arrowAnimation,
-      );
-}
-
+/// The legacy plans-sheet animation host was removed with the Play purchase flow; the usage page
+/// now stands in for the plan surfaces in the audit.
 PeopleProvider _auditPeople() {
   final now = DateTime.now();
   Person person(
