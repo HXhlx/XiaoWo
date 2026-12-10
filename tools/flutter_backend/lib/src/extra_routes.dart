@@ -1672,8 +1672,17 @@ final List<AgentToolSpec> _agentToolSpecs = [
       // phone capture.
       final query = '${params['query'] ?? ''}'.trim();
       final limit = int.tryParse('${params['limit'] ?? 20}') ?? 20;
-      final items = await self._searchConversationModels(query, limit: limit);
-      return self._formatConversations(items);
+      // D-B7c-5: return the matched transcript line too, not just the title/
+      // start instant. Every phone conversation is untitled, so a bare title
+      // list ("1. 2026-12-08T01:42...") gave the model nothing to point at —
+      // it could not say *what* was found. The chunk text lets the final answer
+      // cite the conversation's actual words.
+      final chunks = await self._semanticConversationChunks(query, limit: limit);
+      if (chunks.isEmpty) return '没有找到相关对话。';
+      return [
+        for (var i = 0; i < chunks.length; i++)
+          '${i + 1}. ${chunks[i].title ?? chunks[i].conversationId} (${chunks[i].conversationId}): ${chunks[i].text}',
+      ].join('\n');
     },
   ),
   AgentToolSpec(

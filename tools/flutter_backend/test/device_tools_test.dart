@@ -181,6 +181,41 @@ void main() {
     expect(fedBack, isNot(contains('没有找到相关对话')));
   });
 
+  test('v2/messages: flat-arg search_conversations carries the transcript text (D-B7c-5)', () async {
+    // The real phone model emits flat arguments (query next to tool). With the
+    // nested-only parse the query became {} and the tool returned nothing; the
+    // model cannot point at an untitled conversation from a bare title/start.
+    // After the fix the tool result carries the matched transcript line, so the
+    // final answer can name what was found.
+    final llm = _ScriptedLlm([
+      '{"tool": "search_conversations", "query": "看牙医", "limit": 5}',
+      '你在 2026-12-10 说过看牙医的事。',
+    ]);
+    final handler = boot(llm);
+    final seeded = await handler(
+      Request(
+        'POST',
+        Uri.parse('http://localhost/v1/conversations/from-segments'),
+        body: jsonEncode({
+          'client_session_id': 'flat-arg-chat',
+          'transcript_segments': [
+            {'text': '我之前说过看牙医的事', 'is_user': false, 'start': 0, 'end': 2},
+          ],
+        }),
+        headers: {'content-type': 'application/json'},
+      ),
+    );
+    expect(seeded.statusCode, 200, reason: await seeded.readAsString());
+
+    final res = await handler(post('/v2/messages', {'text': '我说过看牙医吗'}));
+    final text = await res.readAsString();
+    expect(text, contains('说过看牙医的事'), reason: 'the final answer is present');
+    expect(llm.calls, hasLength(2));
+    final fedBack = llm.calls[1].last['content']!;
+    expect(fedBack, isNot(contains('没有找到相关对话')), reason: 'the flat query reached the index');
+    expect(fedBack, contains('我之前说过看牙医的事'), reason: 'the transcript line is fed back to the model');
+  });
+
   test('a tool result that never arrives times out and the model still answers', () async {
     final llm = _ScriptedLlm(['{"tool":"search_contacts","arguments":{"query":"张"}}', '暂时没查到张三的号码。']);
     final handler = boot(llm, timeout: const Duration(milliseconds: 50));
@@ -236,6 +271,17 @@ void main() {
       expect(parseToolCall('{"tool":"search_contacts"}'), {
         'tool': 'search_contacts',
         'arguments': <String, dynamic>{},
+      });
+    });
+
+    test('flat arguments at the top level are read (real on-device shape, D-B7c-5)', () {
+      // B7c evidence: the phone's model emitted the args flat next to `tool`,
+      // e.g. `{"tool": "search_conversations", "query": "看牙医", "limit": 5}`.
+      // The old parser only read `arguments`, dropping the query to {} so the
+      // tool searched for nothing and the answer was "没完全理解".
+      expect(parseToolCall('{"tool": "search_conversations", "query": "看牙医", "limit": 5}'), {
+        'tool': 'search_conversations',
+        'arguments': {'query': '看牙医', 'limit': 5},
       });
     });
 
