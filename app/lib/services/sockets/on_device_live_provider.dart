@@ -15,6 +15,7 @@ import 'package:omi/services/sockets/local_stt_failure.dart';
 import 'package:omi/services/sockets/on_device_whisper_provider.dart';
 import 'package:omi/services/sockets/pure_polling.dart';
 import 'package:omi/utils/audio/whisper_pcm.dart';
+import 'package:omi/utils/logger.dart';
 
 /// The live on-device engine for Settings › Transcription › This phone, chosen
 /// per flush window.
@@ -156,7 +157,15 @@ class OnDeviceLiveProvider implements ISttProvider, RecoverableLocalSttProvider 
     final engine = _choose == chooseLiveEngine ? chooseLiveEngine(state, preferSystem: preferSystem) : _choose(state);
     switch (engine) {
       case LiveAsrEngine.system:
-        return _transcribeSystem(audioData, audioOffsetSeconds);
+        // The system recognizer remains flaky on MIUI (D-B6c-1): a failure there
+        // must never end the group. Log why and re-run the same clip on the next
+        // engine (SenseVoice, then whisper) rather than let SttException abort.
+        try {
+          return await _transcribeSystem(audioData, audioOffsetSeconds);
+        } catch (error) {
+          Logger.warning('system recognizer failed, falling back to the local model: $error');
+          return _transcribeLocal(state, audioData, audioOffsetSeconds);
+        }
       case LiveAsrEngine.senseVoice:
         return _transcribeSenseVoice(audioData, audioOffsetSeconds);
       case LiveAsrEngine.whisper:
@@ -164,6 +173,16 @@ class OnDeviceLiveProvider implements ISttProvider, RecoverableLocalSttProvider 
         if (whisper == null) throw const LocalSttFailure('model_missing');
         return whisper.transcribe(audioData, audioOffsetSeconds: audioOffsetSeconds, language: _whisperLanguage());
     }
+  }
+
+  /// Local fallback after a system-recognizer failure: SenseVoice when its model
+  /// is present, else the whisper model if one is on disk, else rethrow so the
+  /// caller records the miss (no model is the setup state, not a crash).
+  Future<SttTranscriptionResult?> _transcribeLocal(LiveAsrState state, Uint8List audio, double offset) async {
+    if (state.senseVoiceDownloaded) return _transcribeSenseVoice(audio, offset);
+    final whisper = await _ensureWhisper(state.whisperModelPath);
+    if (whisper == null) throw const LocalSttFailure('model_missing');
+    return whisper.transcribe(audio, audioOffsetSeconds: offset, language: _whisperLanguage());
   }
 
   Future<SttTranscriptionResult?> _transcribeSystem(Uint8List audio, double offset) async {

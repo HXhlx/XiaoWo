@@ -2701,6 +2701,21 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     return true;
   }
 
+  /// A 此手机 phone-mic WAL no on-device engine could transcribe in this run (no
+  /// model installed and no wired transcriber): terminal, so it stops sitting in
+  /// `miss` and retrying forever (real-device defect D-B6c-2). The audio is kept
+  /// and the row names why; only its state changes.
+  Future<bool> markPhoneMicFailed(Wal wal, int generation, String reason) async {
+    if (!_isCurrent(generation) || !_wals.contains(wal) || !wal.onDeviceOnly) return false;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    wal.status = WalStatus.unsupportedAudio;
+    wal.onDeviceUploadFailure = reason;
+    if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return true;
+  }
+
   /// An on-device WAL whose audio file no longer exists is terminal work, not
   /// pending work. The runner previously skipped the missing path silently, so
   /// such a WAL sat `miss` forever with `retry_count` 0 and never surfaced
