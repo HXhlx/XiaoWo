@@ -2697,6 +2697,23 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     return true;
   }
 
+  /// An on-device WAL whose audio file no longer exists is terminal work, not
+  /// pending work. The runner previously skipped the missing path silently, so
+  /// such a WAL sat `miss` forever with `retry_count` 0 and never surfaced
+  /// (real-device defect D-B6-8). This closes it as `corrupted` and records the
+  /// reason; the row and any surviving bytes are kept, and a WAL whose file is
+  /// intact is never touched here.
+  Future<bool> markAudioMissing(Wal wal, int generation) async {
+    if (!_isCurrent(generation) || !_wals.contains(wal) || !wal.onDeviceOnly) return false;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    wal.status = WalStatus.corrupted;
+    wal.onDeviceUploadFailure = 'audio_missing';
+    if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return true;
+  }
+
   /// WALs the on-device runner is transcribing now. A manual cloud Sync never releases them.
   final Set<String> _onDeviceClaims = {};
 
