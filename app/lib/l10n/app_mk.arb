@@ -3225,6 +3225,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "Не можеше да се репродуцира прегледот на гласот: {error}",
     "preview": "Преглед",
     "@preview": {
         "description": "Section title for app preview images"

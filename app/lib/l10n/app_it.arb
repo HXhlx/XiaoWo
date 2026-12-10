@@ -864,6 +864,7 @@
     "setupSteps": "Passaggi di configurazione",
     "setupInstructions": "Istruzioni di configurazione",
     "integrationInstructions": "Istruzioni di integrazione",
+    "voicePreviewPlaybackFailed": "Impossibile riprodurre l'anteprima vocale: {error}",
     "preview": "Anteprima",
     "aboutTheApp": "Informazioni sull'app",
     "chatPersonality": "Personalità chat",

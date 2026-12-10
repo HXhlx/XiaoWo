@@ -3333,6 +3333,16 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "Couldn't play the voice preview: {error}",
+    "@voicePreviewPlaybackFailed": {
+        "description": "Shown when the voice preview fails to play; {error} is the real underlying reason",
+        "placeholders": {
+            "error": {
+                "type": "String",
+                "example": "TTS returned an unreadable WAV"
+            }
+        }
+    },
     "preview": "Preview",
     "@preview": {
         "description": "Section title for app preview images"

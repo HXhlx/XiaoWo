@@ -2900,6 +2900,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get integrationInstructions => 'Instruccions d\'integració';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'No s\'ha pogut reproduir la previsualització de la veu: $error';
+  }
+
+  @override
   String get preview => 'Previsualització';
 
   @override

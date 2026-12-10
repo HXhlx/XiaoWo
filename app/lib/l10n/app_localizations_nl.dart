@@ -2892,6 +2892,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get integrationInstructions => 'Integratie-instructies';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Kon de stemvoorbeeld niet afspelen: $error';
+  }
+
+  @override
   String get preview => 'Voorbeeld';
 
   @override

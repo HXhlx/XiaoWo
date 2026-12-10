@@ -2893,6 +2893,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get integrationInstructions => 'انضمام کی ہدایات';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'آواز کا پیش نظارہ چلایا نہیں جا سکا: $error';
+  }
+
+  @override
   String get preview => 'پریویو';
 
   @override

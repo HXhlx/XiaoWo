@@ -864,6 +864,7 @@
     "setupSteps": "Langkah Pengaturan",
     "setupInstructions": "Instruksi Pengaturan",
     "integrationInstructions": "Instruksi Integrasi",
+    "voicePreviewPlaybackFailed": "Tidak dapat memutar pratinjau suara: {error}",
     "preview": "Pratinjau",
     "aboutTheApp": "Tentang Aplikasi",
     "chatPersonality": "Kepribadian Chat",

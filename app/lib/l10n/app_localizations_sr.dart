@@ -2891,6 +2891,11 @@ class AppLocalizationsSr extends AppLocalizations {
   String get integrationInstructions => 'Упутства за интеграцију';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Није могуће репродуковати преглед гласа: $error';
+  }
+
+  @override
   String get preview => 'Преглед';
 
   @override

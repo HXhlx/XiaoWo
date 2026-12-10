@@ -2887,6 +2887,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get integrationInstructions => 'Integrointiohjeet';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Äänen esikatselua ei voitu toistaa: $error';
+  }
+
+  @override
   String get preview => 'Esikatselu';
 
   @override

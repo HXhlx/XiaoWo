@@ -2836,6 +2836,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get integrationInstructions => '集成说明';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return '语音试听播放失败：$error';
+  }
+
+  @override
   String get preview => '预览';
 
   @override

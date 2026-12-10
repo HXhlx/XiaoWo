@@ -2840,6 +2840,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get integrationInstructions => '통합 지침';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return '음성 미리 듣기를 재생할 수 없습니다: $error';
+  }
+
+  @override
   String get preview => '미리보기';
 
   @override

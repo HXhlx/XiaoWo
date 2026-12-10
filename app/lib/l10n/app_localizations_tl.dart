@@ -2912,6 +2912,11 @@ class AppLocalizationsTl extends AppLocalizations {
   String get integrationInstructions => 'Integration Instructions';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Hindi ma-play ang preview ng boses: $error';
+  }
+
+  @override
   String get preview => 'Preview';
 
   @override

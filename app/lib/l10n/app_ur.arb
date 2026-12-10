@@ -3225,6 +3225,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "آواز کا پیش نظارہ چلایا نہیں جا سکا: {error}",
     "preview": "پریویو",
     "@preview": {
         "description": "Section title for app preview images"

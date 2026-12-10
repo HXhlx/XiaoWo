@@ -864,6 +864,7 @@
     "setupSteps": "Installatiestappen",
     "setupInstructions": "Installatie-instructies",
     "integrationInstructions": "Integratie-instructies",
+    "voicePreviewPlaybackFailed": "Kon de stemvoorbeeld niet afspelen: {error}",
     "preview": "Voorbeeld",
     "aboutTheApp": "Over de app",
     "chatPersonality": "Chatpersoonlijkheid",

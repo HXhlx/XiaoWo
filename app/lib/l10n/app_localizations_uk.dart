@@ -2890,6 +2890,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get integrationInstructions => 'Інструкції з інтеграції';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Не вдалося відтворити попередній перегляд голосу: $error';
+  }
+
+  @override
   String get preview => 'Попередній перегляд';
 
   @override

@@ -2900,6 +2900,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get integrationInstructions => 'ಸಂಯೋಜನೆ ಸೂಚನೆಗಳು';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'ಧ್ವನಿ ಮುನ್ನೋಟವನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: $error';
+  }
+
+  @override
   String get preview => 'ಮುನ್ನೋಟ';
 
   @override

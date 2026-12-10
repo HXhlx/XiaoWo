@@ -878,6 +878,7 @@
     "setupSteps": "Стъпки за настройка",
     "setupInstructions": "Инструкции за настройка",
     "integrationInstructions": "Инструкции за интеграция",
+    "voicePreviewPlaybackFailed": "Прегледът на гласа не можа да бъде възпроизведен: {error}",
     "preview": "Преглед",
     "aboutTheApp": "За приложението",
     "chatPersonality": "Личност на чата",

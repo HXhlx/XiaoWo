@@ -2889,6 +2889,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get integrationInstructions => 'Instruksi Integrasi';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Tidak dapat memutar pratinjau suara: $error';
+  }
+
+  @override
   String get preview => 'Pratinjau';
 
   @override

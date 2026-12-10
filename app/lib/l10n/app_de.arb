@@ -864,6 +864,7 @@
     "setupSteps": "Einrichtungsschritte",
     "setupInstructions": "Einrichtungsanweisungen",
     "integrationInstructions": "Integrationsanleitung",
+    "voicePreviewPlaybackFailed": "Sprachvorschau konnte nicht abgespielt werden: {error}",
     "preview": "Vorschau",
     "aboutTheApp": "Über die App",
     "chatPersonality": "Chat-Persönlichkeit",

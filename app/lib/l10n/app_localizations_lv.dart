@@ -2893,6 +2893,11 @@ class AppLocalizationsLv extends AppLocalizations {
   String get integrationInstructions => 'Integrācijas instrukcijas';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Neizdevās atskaņot balss priekšskatījumu: $error';
+  }
+
+  @override
   String get preview => 'Priekšskatījums';
 
   @override

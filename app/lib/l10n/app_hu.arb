@@ -864,6 +864,7 @@
     "setupSteps": "Beállítási lépések",
     "setupInstructions": "Beállítási útmutató",
     "integrationInstructions": "Integrációs utasítások",
+    "voicePreviewPlaybackFailed": "A hang előnézetét nem sikerült lejátszani: {error}",
     "preview": "Előnézet",
     "aboutTheApp": "Az alkalmazásról",
     "chatPersonality": "Chat személyiség",

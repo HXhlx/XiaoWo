@@ -886,6 +886,7 @@
     "setupSteps": "خطوات الإعداد",
     "setupInstructions": "تعليمات الإعداد",
     "integrationInstructions": "تعليمات التكامل",
+    "voicePreviewPlaybackFailed": "تعذّر تشغيل معاينة الصوت: {error}",
     "preview": "معاينة",
     "aboutTheApp": "حول التطبيق",
     "chatPersonality": "شخصية المحادثة",

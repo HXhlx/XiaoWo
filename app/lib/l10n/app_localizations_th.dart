@@ -2867,6 +2867,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get integrationInstructions => 'คำแนะนำการผสานรวม';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'ไม่สามารถเล่นตัวอย่างเสียงได้: $error';
+  }
+
+  @override
   String get preview => 'ดูตัวอย่าง';
 
   @override

@@ -2908,6 +2908,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get integrationInstructions => 'Instructions d\'intégration';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Impossible de lire l\'aperçu de la voix : $error';
+  }
+
+  @override
   String get preview => 'Aperçu';
 
   @override

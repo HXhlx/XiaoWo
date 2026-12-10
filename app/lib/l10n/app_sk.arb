@@ -864,6 +864,7 @@
     "setupSteps": "Kroky nastavenia",
     "setupInstructions": "Pokyny na nastavenie",
     "integrationInstructions": "Pokyny na integráciu",
+    "voicePreviewPlaybackFailed": "Náhľad hlasu sa nepodarilo prehrať: {error}",
     "preview": "Náhľad",
     "aboutTheApp": "O aplikácii",
     "chatPersonality": "Osobnosť chatu",

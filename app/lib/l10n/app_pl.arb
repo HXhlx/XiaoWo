@@ -864,6 +864,7 @@
     "setupSteps": "Kroki konfiguracji",
     "setupInstructions": "Instrukcje konfiguracji",
     "integrationInstructions": "Instrukcje integracji",
+    "voicePreviewPlaybackFailed": "Nie udało się odtworzyć podglądu głosu: {error}",
     "preview": "Podgląd",
     "aboutTheApp": "O aplikacji",
     "chatPersonality": "Osobowość czatu",

@@ -2894,6 +2894,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get integrationInstructions => 'Инструкции по интеграции';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Не удалось воспроизвести предпросмотр голоса: $error';
+  }
+
+  @override
   String get preview => 'Предварительный просмотр';
 
   @override

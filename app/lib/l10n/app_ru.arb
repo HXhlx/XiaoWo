@@ -864,6 +864,7 @@
     "setupSteps": "Шаги настройки",
     "setupInstructions": "Инструкции по настройке",
     "integrationInstructions": "Инструкции по интеграции",
+    "voicePreviewPlaybackFailed": "Не удалось воспроизвести предпросмотр голоса: {error}",
     "preview": "Предварительный просмотр",
     "aboutTheApp": "О приложении",
     "chatPersonality": "Личность чата",

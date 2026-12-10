@@ -2872,6 +2872,11 @@ class AppLocalizationsDa extends AppLocalizations {
   String get integrationInstructions => 'Integrationsinstruktioner';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Stemmeforhåndsvisningen kunne ikke afspilles: $error';
+  }
+
+  @override
   String get preview => 'Forhåndsvisning';
 
   @override

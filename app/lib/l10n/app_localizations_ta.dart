@@ -2911,6 +2911,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get integrationInstructions => 'ஒருங்கிணைப்பு வழிமுறைகள்';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'குரல் முன்னோட்டத்தை இயக்க முடியவில்லை: $error';
+  }
+
+  @override
   String get preview => 'முன்நோக்கு';
 
   @override

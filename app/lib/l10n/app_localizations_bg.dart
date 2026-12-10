@@ -2893,6 +2893,11 @@ class AppLocalizationsBg extends AppLocalizations {
   String get integrationInstructions => 'Инструкции за интеграция';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Прегледът на гласа не можа да бъде възпроизведен: $error';
+  }
+
+  @override
   String get preview => 'Преглед';
 
   @override

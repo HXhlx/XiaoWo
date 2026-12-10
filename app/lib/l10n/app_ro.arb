@@ -864,6 +864,7 @@
     "setupSteps": "Pași de configurare",
     "setupInstructions": "Instrucțiuni de configurare",
     "integrationInstructions": "Instrucțiuni de integrare",
+    "voicePreviewPlaybackFailed": "Nu s-a putut reda previzualizarea vocii: {error}",
     "preview": "Previzualizare",
     "aboutTheApp": "Despre aplicație",
     "chatPersonality": "Personalitate chat",

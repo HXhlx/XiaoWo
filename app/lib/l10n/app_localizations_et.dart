@@ -2884,6 +2884,11 @@ class AppLocalizationsEt extends AppLocalizations {
   String get integrationInstructions => 'Integratsiooni juhised';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Hääle eelvaate esitamine ebaõnnestus: $error';
+  }
+
+  @override
   String get preview => 'Eelvaade';
 
   @override

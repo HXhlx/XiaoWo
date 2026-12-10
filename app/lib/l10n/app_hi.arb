@@ -864,6 +864,7 @@
     "setupSteps": "सेटअप चरण",
     "setupInstructions": "सेटअप निर्देश",
     "integrationInstructions": "एकीकरण निर्देश",
+    "voicePreviewPlaybackFailed": "आवाज़ का पूर्वावलोकन चलाया नहीं जा सका: {error}",
     "preview": "पूर्वावलोकन",
     "aboutTheApp": "ऐप के बारे में",
     "chatPersonality": "चैट व्यक्तित्व",

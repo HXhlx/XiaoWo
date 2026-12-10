@@ -864,6 +864,7 @@
     "setupSteps": "Langkah Persediaan",
     "setupInstructions": "Arahan Persediaan",
     "integrationInstructions": "Arahan Integrasi",
+    "voicePreviewPlaybackFailed": "Tidak dapat memainkan pratonton suara: {error}",
     "preview": "Pratonton",
     "aboutTheApp": "Tentang Aplikasi",
     "chatPersonality": "Personaliti Sembang",

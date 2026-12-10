@@ -864,6 +864,7 @@
     "setupSteps": "설정 단계",
     "setupInstructions": "설정 지침",
     "integrationInstructions": "통합 지침",
+    "voicePreviewPlaybackFailed": "음성 미리 듣기를 재생할 수 없습니다: {error}",
     "preview": "미리보기",
     "aboutTheApp": "앱 정보",
     "chatPersonality": "채팅 성격",

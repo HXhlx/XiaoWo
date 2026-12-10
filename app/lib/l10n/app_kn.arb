@@ -3225,6 +3225,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "ಧ್ವನಿ ಮುನ್ನೋಟವನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {error}",
     "preview": "ಮುನ್ನೋಟ",
     "@preview": {
         "description": "Section title for app preview images"

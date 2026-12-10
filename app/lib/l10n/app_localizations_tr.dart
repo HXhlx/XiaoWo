@@ -2892,6 +2892,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get integrationInstructions => 'Entegrasyon Talimatları';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Ses önizlemesi oynatılamadı: $error';
+  }
+
+  @override
   String get preview => 'Önizleme';
 
   @override

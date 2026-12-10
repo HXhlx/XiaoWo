@@ -878,6 +878,7 @@
     "setupSteps": "Kroky nastavení",
     "setupInstructions": "Pokyny k nastavení",
     "integrationInstructions": "Pokyny k integraci",
+    "voicePreviewPlaybackFailed": "Náhled hlasu se nepodařilo přehrát: {error}",
     "preview": "Náhled",
     "aboutTheApp": "O aplikaci",
     "chatPersonality": "Osobnost chatu",

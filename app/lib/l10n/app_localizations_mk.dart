@@ -2900,6 +2900,11 @@ class AppLocalizationsMk extends AppLocalizations {
   String get integrationInstructions => 'Упатствувања за интеграција';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Не можеше да се репродуцира прегледот на гласот: $error';
+  }
+
+  @override
   String get preview => 'Преглед';
 
   @override

@@ -3225,6 +3225,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "Hindi ma-play ang preview ng boses: {error}",
     "preview": "Preview",
     "@preview": {
         "description": "Section title for app preview images"

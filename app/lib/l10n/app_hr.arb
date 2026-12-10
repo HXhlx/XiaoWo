@@ -3225,6 +3225,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "Nije moguće reproducirati pregled glasa: {error}",
     "preview": "Pregled",
     "@preview": {
         "description": "Section title for app preview images"

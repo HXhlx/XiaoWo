@@ -2884,6 +2884,11 @@ class AppLocalizationsNo extends AppLocalizations {
   String get integrationInstructions => 'Integrasjonsanvisninger';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Kunne ikke spille av stemmeforhåndsvisningen: $error';
+  }
+
+  @override
   String get preview => 'Forhåndsvisning';
 
   @override

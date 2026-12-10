@@ -2904,6 +2904,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get integrationInstructions => 'ఏకీకరణ సూచనలు';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'వాయిస్ ప్రివ్యూను ప్లే చేయలేకపోయాం: $error';
+  }
+
+  @override
   String get preview => 'ప్రివ్యూ';
 
   @override

@@ -2867,6 +2867,11 @@ class AppLocalizationsHe extends AppLocalizations {
   String get integrationInstructions => 'הוראות שילוב';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'לא ניתן היה להשמיע את תצוגת הקול: $error';
+  }
+
+  @override
   String get preview => 'תצוגה מקדימה';
 
   @override

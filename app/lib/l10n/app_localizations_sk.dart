@@ -2890,6 +2890,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get integrationInstructions => 'Pokyny na integráciu';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Náhľad hlasu sa nepodarilo prehrať: $error';
+  }
+
+  @override
   String get preview => 'Náhľad';
 
   @override

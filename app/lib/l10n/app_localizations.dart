@@ -5595,6 +5595,12 @@ abstract class AppLocalizations {
   /// **'Integration Instructions'**
   String get integrationInstructions;
 
+  /// Shown when the voice preview fails to play; {error} is the real underlying reason
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play the voice preview: {error}'**
+  String voicePreviewPlaybackFailed(String error);
+
   /// Section title for app preview images
   ///
   /// In en, this message translates to:

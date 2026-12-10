@@ -2878,6 +2878,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get integrationInstructions => 'Instrucciones de integración';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'No se pudo reproducir la vista previa de la voz: $error';
+  }
+
+  @override
   String get preview => 'Vista previa';
 
   @override
