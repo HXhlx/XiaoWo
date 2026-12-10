@@ -348,3 +348,14 @@ B6 在两台真机测 PR #15（`86b451863b`）后，除四项改动生效外，�
 - **D-B6-6（中）试听不发声、▶ 误设当前语音**：本地 TTS 返回 WAV 而播放链只喂 MP3 解码器 → 0 帧无音轨；试听错误被笼统成「出错了」。`ProgressiveTtsPcmPlayer` 按 contentType 分流，WAV 直接解析 PCM16 喂同一原生播放器；试听失败显示真实原因（新 l10n key `voicePreviewPlaybackFailed`）；`OmiSettingsRow` 有交互 trailing 时不再整个合并成一个语义按钮，▶ 保留独立语义动作。
 - **D-B6-7（低）卡片页换主卡不持久化**：`_setRoute` 只改本地 draft，PUT 只在底部保存按钮。换主卡即持久化（复用 `_save` 模式），D-B3-5 的旧主卡回退保留不变。
 - **D-B6-8（低）音频已丢失的 WAL 永远 `miss`**：runner 对缺失文件静默跳过。`markAudioMissing` 把仅 on-device-only 的缺失 WAL 置 `corrupted`、记 `on_device_upload_failure='audio_missing'`、`syncedAt`，不删任何东西，音频仍在的 WAL 不受影响。
+
+### 10.17 B6b 复测与 R3 阶段（修 B6b 在真机发现的 4 个缺陷）
+
+B6b 在 `6ed896e3ba` 上复测 R2 的修复（`runs/B6b/report.md`）：D-B6-4/5/6/7 通过；另四个未过，R3 在 `wt-a11y` 的 `feature/phone-a11y-chain` 上逐一定位根因、修复并加测试（先红后绿），不碰手机。每个缺陷的根因 file:line、修法与测试见 PR #15 正文「B6b 之后（R3 阶段）」。
+
+- **D-B6b-1（中）系统识别被包可见性挡住**：`targetSdk 36` 下合并 manifest 的 `<queries>` 无 `android.speech.RecognitionService`，AppsFilter 挡住 `com.xiaomi.mibrain.speech`，`isRecognitionAvailable()` 为 false，`local-asr-system` 永远退 SenseVoice。主 manifest `<queries>` 加该 intent（同一查询也覆盖 `LivePreviewPlugin` 的在设备端识别）；测试 `SystemAsrManifestQueryTest`（L3）。
+- **D-B6b-2（中）批量录音 SCO 就绪竞态**：`setCommunicationDevice` 后立刻回读，MIUI 约 1 s 才切到 SCO，判定失败退回手机麦、×32 增益不生效，WAL 近静音被门槛丢弃。起引擎前短间隔轮询 `scoRouteReady()` 最多等 2 s（100 ms 间隔；2 s 为实测 ~1.05 s 的约 2 倍余量且低于 2 s stall 阈值），等到了用耳麦+×32、等不到退回手机麦并记 `warn`；引擎已跑在手机麦时 SCO 晚到由心跳重建到耳麦（不丢帧）。门槛与 ×32 数值不动。测试 `PhoneMicScoRouteTest`（L3，假端口）：晚到→耳麦(gain 32)、不来→手机麦(gain 1)、关机→不请求 SCO、运行中晚到→重建到耳麦、停止后→不再起引擎。
+- **D-B6b-3（低）换 WAL 每 75 s 打 `Frames are empty`**：`_chunk()` 每 75 s（60+15）封口，手机麦 batch 的 10 s `_drainPhoneTail` 已把帧落盘，空缓冲触发正常空轮询；WAL 照常封口上传。空缓冲边界不再打这条。测试 `wal_chunk_empty_log_test.dart`。
+- **D-B6b-8（低）22 条带对话的 legacy miss WAL 永不收敛（R2 D-B6-8 未覆盖）**：R2 的缺失文件分支在 pending 过滤内，pending 要求 `onDeviceConversation == null`，这 22 条都带对话。新增 `LocalWalSyncImpl.markMissingAudioWal`，对 `onDeviceOnly && status==miss` 且文件确实不在的行（带不带对话）统一置 `corrupted` + `audio_missing` + `syncedAt`，runner 在 intake 后调用一次；不删任何东西，音频仍在/正在转写的行不动。测试 `on_device_runner_test.dart`。
+
+通道（最终 HEAD，对比 R2）：L1 12006 过 / 10 skip / 4 败（全 objectbox）；L2 PASS exit 0，11289 / 10 / 4（objectbox）；L3 BUILD SUCCESSFUL（含 4 个新测试类）；L4 端侧后端 225 过；L5 1583 过 / 8 skip / 8 收集错误 / 10 败（codex `core.hooksPath` ENV 伪影，同 R2）；L6 analyze 0 error / 93 issues、l10n 49 locales / 4905 keys；flag/event registry exit 0；preflight 30 通过。数字详见 `runs/R3/results.json`。
