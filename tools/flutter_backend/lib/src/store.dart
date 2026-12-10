@@ -94,7 +94,11 @@ class ConversationStore {
           (r) => TranscriptSegment(
             id: '${r['id'] as int}',
             text: r['text'] as String,
-            isUser: _isUserSpeaker(r['speaker'] as String?) || (r['is_user'] as int? ?? 0) == 1,
+            // The is_user column is authoritative; the `SPEAKER_00 == owner`
+            // convention only fills in rows written before the column existed
+            // (is_user NULL), so a phone mic that marks everyone SPEAKER_00
+            // is no longer wrongly read back as the owner (D-B7b-1).
+            isUser: r['is_user'] == null ? _isUserSpeaker(r['speaker'] as String?) : (r['is_user'] as int? ?? 0) == 1,
             start: (r['start'] as num).toDouble(),
             end: (r['end'] as num).toDouble(),
             speaker: r['speaker'] as String? ?? 'SPEAKER_00',

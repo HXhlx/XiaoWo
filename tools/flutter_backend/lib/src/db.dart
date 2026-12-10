@@ -225,6 +225,15 @@ class LocalDb {
       final name = col.split(' ').first;
       if (!segCols.contains(name)) _db.execute('ALTER TABLE transcript_segments ADD COLUMN $col');
     }
+    // One-time backfill: rows written before `is_user` existed carry NULL there,
+    // and their owner status survives only through the SPEAKER_00 convention.
+    // Stamp that convention into the column once so `is_user` can be read as
+    // authoritative (D-B7b-1) without de-owning legacy conversations. Only NULL
+    // rows are touched, so a later explicit 0 is never overwritten.
+    _db.execute(
+      "UPDATE transcript_segments SET is_user = 1 WHERE is_user IS NULL AND (speaker IS NULL OR speaker = 'SPEAKER_00')",
+    );
+    _db.execute('UPDATE transcript_segments SET is_user = 0 WHERE is_user IS NULL');
   }
 
   void close() => _db.close();
