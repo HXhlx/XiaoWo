@@ -55,9 +55,15 @@ object LivePreviewPolicy {
 
     /**
      * Starts a recognizer on a fresh pipe: [start] receives the read end. On
-     * success the read end is closed (the service holds its own duplicate) and
-     * the write end returned; if [start] throws, BOTH ends are closed and the
-     * error rethrown, so a failed (re)start never leaks descriptors.
+     * success the write end is returned and BOTH ends stay open — the caller
+     * closes the read end when the session ends. The read end must not be closed
+     * here: `SpeechRecognizer.startListening` only queues the start message, and
+     * the service serialises `EXTRA_AUDIO_SOURCE` (this descriptor) into the
+     * parcel when it handles that message, after the call has returned. Closing
+     * at start return races that write and kills the app with
+     * `RuntimeException: Bad file descriptor` (real-device crash D-B6c-1). If
+     * [start] throws, BOTH ends are closed and the error rethrown, so a failed
+     * (re)start never leaks descriptors.
      */
     fun <T : java.io.Closeable> startOnPipe(read: T, write: T, start: (T) -> Unit): T {
         try {
@@ -67,7 +73,6 @@ object LivePreviewPolicy {
             runCatching { write.close() }
             throw error
         }
-        runCatching { read.close() }
         return write
     }
 
