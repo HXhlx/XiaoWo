@@ -208,6 +208,27 @@ void main() {
       expect((chunks['body'] as Map)['result_text'] as String, contains('一起去看星际穿越'));
     });
 
+    test('search_conversations finds an untitled conversation by its words', () async {
+      // No title on the wire: the semantics must still reach it through the
+      // transcript chunk (D-B7b-2), which the old title-only match could not.
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'untitled',
+          'transcript_segments': [
+            {'text': '我之前说过看牙医的事吗', 'is_user': false, 'start': 0, 'end': 2},
+          ],
+        },
+      );
+      final search = await post('/v1/tools/conversations/search', body: {'query': '看牙医'});
+      final items = (search['body'] as Map)['result_text'] as String;
+      expect(items, isNot(contains('没有找到相关对话')), reason: 'the untitled conversation is returned');
+      expect(items, contains('1. '), reason: 'one row is listed');
+
+      final chunks = await post('/v1/tools/conversations/search-chunks', body: {'query': '牙医'});
+      expect((chunks['body'] as Map)['result_text'] as String, contains('看牙医'));
+    });
+
     test('action-items and daily-summaries search still answer', () async {
       await post(
         '/v1/action-items/batch',
