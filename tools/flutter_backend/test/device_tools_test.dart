@@ -132,10 +132,7 @@ void main() {
     // `_sendChatMessage` dropped `read_screen`, so the model was never offered
     // it and never emitted a tool frame — the screen-reading feature was dead
     // on a real phone. The Android client's declared list is exactly these two.
-    final llm = _ScriptedLlm([
-      '{"tool":"read_screen","arguments":{}}',
-      '屏幕上是微信聊天列表，3 个未读。',
-    ]);
+    final llm = _ScriptedLlm(['{"tool":"read_screen","arguments":{}}', '屏幕上是微信聊天列表，3 个未读。']);
     final handler = boot(llm);
     final res = await handler(
       post('/v2/messages?chat_session_id=s2', {
