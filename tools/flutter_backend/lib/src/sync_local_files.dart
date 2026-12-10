@@ -351,6 +351,19 @@ String walConversationId(String filename) {
   return 'sync-${hash.toRadixString(16)}';
 }
 
+/// The WAL recording start (epoch ms), parsed from the file name's trailing
+/// `_<timerStart>` (the app's `getFileNameByTimeStarts`, where timerStart is
+/// epoch seconds). Null when the name carries no parseable epoch — the merge
+/// then has no capture time and mints a new conversation, as an unparseable
+/// upload always could.
+DateTime? walRecordingStart(String filename) {
+  final m = RegExp(r'_(\d{9,13})\.bin$').firstMatch(filename);
+  if (m == null) return null;
+  final seconds = int.tryParse(m.group(1)!);
+  if (seconds == null) return null;
+  return DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
+}
+
 int _indexOf(Uint8List haystack, List<int> needle, int from) {
   if (from >= haystack.length) return -1;
   outer:

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'conversation.dart';
+import 'conversation_merge.dart' show MergeCandidate;
 import 'db.dart';
 
 /// Conversation persistence over [LocalDb]. Wire keys map to columns; the
@@ -195,6 +196,31 @@ class ConversationStore {
   }
 
   int count() => _db.db.select('SELECT COUNT(*) AS n FROM conversations').first['n'] as int;
+
+  /// Conversations whose bounds could absorb a recording of [start]..[end]
+  /// under a merge window: rows whose `finished_at >= start - window` and whose
+  /// `started_at <= end + window`. The [MergeCandidate] shape keeps the merge
+  /// rule (`selectMergeTarget`) independent of the wire model (D-B7-6).
+  List<MergeCandidate> mergeCandidates(
+    DateTime start,
+    DateTime end, {
+    Duration window = const Duration(seconds: 120),
+  }) {
+    final rows = _db.db.select(
+      'SELECT * FROM conversations WHERE (finished_at IS NULL OR finished_at >= ?) AND started_at <= ? '
+      'ORDER BY started_at DESC',
+      [start.subtract(window).toIso8601String(), end.add(window).toIso8601String()],
+    );
+    return [
+      for (final r in rows)
+        MergeCandidate(
+          id: r['id'] as String,
+          startedAt: DateTime.parse(r['started_at'] as String),
+          finishedAt: r['finished_at'] == null ? null : DateTime.parse(r['finished_at'] as String),
+          deleted: (r['discarded'] as int? ?? 0) == 1,
+        ),
+    ];
+  }
 
   // ---- speaker assignment ----
 
