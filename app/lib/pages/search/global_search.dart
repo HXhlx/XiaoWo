@@ -27,7 +27,9 @@ import 'package:omi/pages/conversations/widgets/daily_summaries_list.dart';
 import 'package:omi/pages/memories/page.dart';
 import 'package:omi/pages/settings/daily_summary_detail_page.dart';
 import 'package:omi/pages/settings/widgets/people_list.dart';
-import 'package:omi/local_backend/on_device_models.dart' show isOnDeviceModelDownloaded, downloadOnDeviceModel;
+import 'package:omi/local_backend/on_device_models.dart'
+    show isOnDeviceModelDownloaded, downloadOnDeviceModel, kOnDeviceModelSizeBytes;
+import 'package:omi/backend/http/api/provider_settings.dart' show ProviderApi;
 import 'package:omi/pages/conversations/day_conversations_page.dart';
 import 'package:omi/pages/conversations/conversations_with_tasks_page.dart';
 import 'package:omi/providers/conversation_provider.dart';
@@ -786,10 +788,23 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
       return const Center(child: OmiSpinner());
     }
     if (r.isEmpty && r.partial) {
-      return OmiErrorState(message: l10n.searchPartialFailure, onRetry: _run);
+      return Column(
+        children: [
+          const _SemanticSearchHint(),
+          Expanded(child: OmiErrorState(message: l10n.searchPartialFailure, onRetry: _run)),
+        ],
+      );
     }
     if (r.isEmpty) {
-      return OmiEmptyState(icon: Icons.search_off_rounded, title: l10n.noResultsFound);
+      // Empty is exactly when a missing embed model is most likely (semantic
+      // search needs it): keep the hint reachable instead of hiding it behind
+      // a nonempty result list.
+      return Column(
+        children: [
+          const _SemanticSearchHint(),
+          Expanded(child: OmiEmptyState(icon: Icons.search_off_rounded, title: l10n.noResultsFound)),
+        ],
+      );
     }
     final dates = OmiDateFormat.of(context);
     return ListView(
@@ -1007,18 +1022,43 @@ class _SemanticSearchHintState extends State<_SemanticSearchHint> {
 
   Future<void> _check() async {
     final ready = await isOnDeviceModelDownloaded('local-embed').catchError((_) => true);
-    if (mounted && ready != _missing) setState(() => _missing = !ready);
+    // _missing is the inverse of ready. The old guard compared `ready` to
+    // `_missing` directly, so a model absent on first load (ready=false,
+    // _missing=false) never flipped _missing to true and the hint never
+    // rendered -- the download button was unreachable (B7 D-B7-3).
+    final missing = !ready;
+    if (mounted && missing != _missing) setState(() => _missing = missing);
   }
 
   bool _downloading = false;
+  double _fraction = 0;
 
   Future<void> _openDownload() async {
     if (_downloading) return;
-    setState(() => _downloading = true);
+    setState(() {
+      _downloading = true;
+      _fraction = 0;
+    });
     try {
-      await downloadOnDeviceModel('local-embed', onProgress: (_) {});
-    } catch (_) {
-      // Tell the user where they are looking; the hint stays for a retry.
+      final bytes = await downloadOnDeviceModel(
+        'local-embed',
+        onProgress: (p) {
+          if (mounted) setState(() => _fraction = p.fraction);
+        },
+      );
+      // The backend only routes local-embed once it records the model as
+      // downloaded. Without this the search chain stays on the doomed path
+      // until the app restarts. Mirrors ModelBootstrap.
+      try {
+        await const ProviderApi().reportModelDownloaded(
+          'local-embed',
+          bytes > 0 ? bytes : (kOnDeviceModelSizeBytes['local-embed'] ?? 0),
+        );
+      } catch (_) {
+        // Activation is retried on the next search; the bytes are on disk.
+      }
+    } catch (e) {
+      // Surface why (mirror refused, no space, ...) rather than a bare failure.
       if (mounted) OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
     }
     if (mounted) {
@@ -1054,11 +1094,20 @@ class _SemanticSearchHintState extends State<_SemanticSearchHint> {
                 ),
               ),
               const SizedBox(width: OmiSpacing.sm),
-              OmiButton.secondary(
-                key: const Key('search_semantic_hint_download'),
-                label: l10n.download,
-                onPressed: _openDownload,
-              ),
+              if (_downloading)
+                SizedBox(
+                  width: 96,
+                  child: LinearProgressIndicator(
+                    value: _fraction > 0 ? _fraction : null,
+                    minHeight: 4,
+                  ),
+                )
+              else
+                OmiButton.secondary(
+                  key: const Key('search_semantic_hint_download'),
+                  label: l10n.download,
+                  onPressed: _openDownload,
+                ),
             ],
           ),
         ),
