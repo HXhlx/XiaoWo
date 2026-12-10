@@ -47,12 +47,25 @@ FirebaseAuth，uid 始终是 `local-dev-user`（`app/lib/env/local_fork.dart`）
 ## 验证残留
 
 APK 扫描（`apkanalyzer dex packages --defined-only`）：`io.intercom`、`com.posthog`、
-`com.google.android.play` 已归零。`com.google.android.gms`、`com.google.android.datatransport`、
-`com.google.firebase.encoders` 仍有，但来自仍在用的产品功能依赖——`geolocator` 拉
-`play-services-location`，`in_app_purchase_android` 拉 `com.android.billingclient:billing` →
-`datatransport` + `firebase-encoders`。这些不是被删的 SDK 集成，属机主裁定的范围，未自删。
+`com.google.android.play`、`com.google.android.gms`、`com.google.android.datatransport`、
+`com.google.firebase`、`com.android.billingclient` 已全部归零。剩余 `com.google.*`
+（`com.google.android.material`、`com.google.common`(Guava)、`com.google.crypto.tink`、
+`com.google.code.gson`）是 AndroidX/安全库代码（material+guava 来自
+`awesome_notifications`/`me.carda:AndroidAwnCore`，tink+gson 来自
+`flutter_secure_storage`→`androidx.security:security-crypto`），不发任何外部服务请求。
+
+X2 阶段（2026-12-11 机主决定）把最后两个带进 Google 组件的产品依赖也换掉了：
+- **定位**：`geolocator`（拉 `play-services-location`）改为自写前台 `LocationManager`/`CLLocationManager`
+  Pigeon 通道（`lib/location_interface.dart` + `LocationHostApiImpl`），权限仍走既有 `permission_handler`
+  流程，不加后台定位权限，拿不到位置就返回 null、不挡录音。
+- **计费**：`in_app_purchase_android`（拉 `com.android.billingclient:billing`→`datatransport`+`firebase-encoders`）
+  及整条购买流程（`play_billing.dart`、`pages/paywall/*`、`plans_sheet.dart`、Play 计划页、设置升级入口、
+  Play 区域位、只用它的 66 个 l10n key、只为它写的测试）全部删除。小蜗构建商店本是关的（`showSubscriptionUiFor`
+  对 `localFork` 恒 false）。
 
 ## 本机验不了的项
 
-iOS 构建（本机无 iOS 工具链）、桌面端（`desktop/macos` 仍用 Firebase+PostHog SPM 包、
-`desktop/windows` 仍用 `firebase` npm 包——本阶段只查不改，记录在案）。真机升级测试由后续阶段补。
+iOS 构建（本机无 iOS 工具链）：`app/ios/Runner/Location/LocationHostApiImpl.swift` 与
+`LocationPigeon.g.swift`（CLLocationManager 通道）已生成并接线 `AppDelegate.swift`，但未经 Xcode
+编译/运行验证；`Info.plist` 定位字符串照旧。桌面端（`desktop/macos` 仍用 Firebase+PostHog SPM、
+`desktop/windows` 仍用 `firebase` npm）本阶段只查不改，记录在案。真机升级测试由后续阶段补。
