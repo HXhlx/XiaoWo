@@ -312,9 +312,13 @@ class PhoneMicController private constructor(private val ports: PhoneMicControll
         val audioSource = HeadsetMicPolicy.audioSourceFor(
             if (headsetRoute) HeadsetMicPolicy.Route.HeadsetSco else HeadsetMicPolicy.Route.PhoneMic,
         )
+        val inputGain = HeadsetMicPolicy.inputGainFor(
+            if (headsetRoute) HeadsetMicPolicy.Route.HeadsetSco else HeadsetMicPolicy.Route.PhoneMic,
+        )
         val preferredInput = if (headsetRoute) headsetScoInput() else null
         val newEngine = ports.makeEngine(
             audioSource,
+            inputGain,
             preferredInput,
             { chunk -> audioQueue.execute { handleChunkOnAudio(chunk, epoch, sid) } },
             { code -> main.post { handleReadError(code) } },

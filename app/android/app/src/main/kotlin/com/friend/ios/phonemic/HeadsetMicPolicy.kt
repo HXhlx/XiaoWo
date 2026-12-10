@@ -42,4 +42,23 @@ object HeadsetMicPolicy {
             Route.HeadsetSco -> 6 // MediaRecorder.AudioSource.VOICE_COMMUNICATION
             Route.PhoneMic -> 1 // MediaRecorder.AudioSource.MIC
         }
+
+    /**
+     * Fixed PCM16 gain applied to a SCO headset capture on top of the source.
+     *
+     * A real-device (K40 + Artone 3, HFP/SCO) WAL decoded to meanAbs 13, peak
+     * 435, loudest-second 26 — about 140× below the phone mic's speech level on
+     * the same test audio — so the silence gate (mean<150 && loudest<300) threw
+     * every headset recording away (defect D-B6-3). The gate is owner-locked, so
+     * the recording side is what rises: ×32 lifts that capture to mean ~416 /
+     * loudest ~832, over the gate, while a real SCO voice peaks near full scale
+     * and is soft-clipped (never inverted) rather than destroyed. Room noise
+     * amplified this way still transcribes to punctuation, which the word gate
+     * then drops — gain never mints a conversation on its own.
+     */
+    fun inputGainFor(route: Route): Int =
+        when (route) {
+            Route.HeadsetSco -> 32
+            Route.PhoneMic -> 1
+        }
 }

@@ -26,6 +26,10 @@ class PhoneMicCaptureEngine(
     private val onChunk: (ByteArray) -> Unit,
     private val onReadError: (Int) -> Unit,
     private val audioSource: Int = MediaRecorder.AudioSource.MIC,
+    /** Fixed PCM16 multiplier applied to every delivered chunk (1 = off). The
+     *  headset SCO route carries a very low signal level (defect D-B6-3); the
+     *  controller asks [HeadsetMicPolicy.inputGainFor] how much to lift it. */
+    private val inputGain: Int = 1,
 ) {
     companion object {
         private const val TAG = "PhoneMic"
@@ -154,7 +158,7 @@ class PhoneMicCaptureEngine(
             }
             if (n > 0) {
                 lastDataUptimeMs = SystemClock.uptimeMillis()
-                onChunk(buf.copyOf(n))
+                onChunk(applyGain(buf.copyOf(n)))
                 continue
             }
             // n <= 0: check the stop flag FIRST. AudioRecord.stop() interrupts a blocked
@@ -171,6 +175,17 @@ class PhoneMicCaptureEngine(
             // counter would never trip — it is dead code. Stall detection therefore lives
             // entirely in the controller heartbeat (no fresh lastDataUptimeMs for >= 2s).
         }
+    }
+
+    /**
+     * Multiplies a PCM16 little-endian buffer by [inputGain], soft-clipping to the
+     * int16 range so a loud sample saturates instead of wrapping (which would
+     * invert the waveform). Returns the same array untouched when the gain is 1,
+     * so the phone-mic path allocates nothing extra.
+     */
+    private fun applyGain(pcm: ByteArray): ByteArray {
+        if (inputGain == 1) return pcm
+        return amplifyPcm16(pcm, inputGain)
     }
 
     /**
@@ -204,4 +219,20 @@ class PhoneMicCaptureEngine(
         record = null
         readThread = null
     }
+}
+
+/**
+ * Multiplies a PCM16 little-endian buffer by [gain], soft-clipping to the int16
+ * range so a loud sample saturates instead of wrapping (which would invert the
+ * waveform). Returns the same array untouched when [gain] is 1. A top-level pure
+ * function so the D-B6-3 headset gain is JVM-testable without an AudioRecord.
+ */
+internal fun amplifyPcm16(pcm: ByteArray, gain: Int): ByteArray {
+    if (gain == 1) return pcm
+    val view = java.nio.ByteBuffer.wrap(pcm).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+    for (i in 0 until pcm.size / 2) {
+        val amplified = view.getShort(i * 2).toInt() * gain
+        view.putShort(i * 2, amplified.coerceIn(-32768, 32767).toShort())
+    }
+    return pcm
 }
