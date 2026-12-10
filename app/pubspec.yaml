@@ -140,7 +140,6 @@ dependencies:
   vector_math: ^2.2.0
   marionette_flutter: ^0.3.0
   quick_actions: ^1.0.0
-  in_app_review: ^2.0.12
   cryptography: ^2.9.0
   qr_flutter: ^4.1.0
   sqlite3: ^3.9.2
