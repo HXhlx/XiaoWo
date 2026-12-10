@@ -200,7 +200,11 @@ void main() {
       );
       final transcriptChunks = chunks.where((c) => c.kind == 'transcript').toList();
       expect(transcriptChunks.length, greaterThan(1), reason: 'the long segment is split');
-      expect(transcriptChunks.first.text, contains('链条'), reason: 'the chain sentence survives in its own leading chunk');
+      expect(
+        transcriptChunks.first.text,
+        contains('链条'),
+        reason: 'the chain sentence survives in its own leading chunk',
+      );
       // Every piece respects the char budget.
       for (final c in transcriptChunks) {
         expect(c.text.length, lessThanOrEqualTo(480));
@@ -474,7 +478,8 @@ void main() {
       // `{…}`. The old first-{..last-} parse then failed and every field was
       // lost. Now the recap-shaped object is found inside the reply.
       await seedDay('c7', '2026-12-11');
-      llm.reply = '好的，以下是总结：\n{"headline":"今日回顾","overview":"去看牙医",'
+      llm.reply =
+          '好的，以下是总结：\n{"headline":"今日回顾","overview":"去看牙医",'
           '"day_emoji":"🦷","highlights":[{"topic":"牙科","emoji":"🦷","summary":"检查牙齿"}],'
           '"action_items":[{"description":"复诊","priority":"high"}],'
           '"decisions_made":[],"knowledge_nuggets":[],"unresolved_questions":[]}';
@@ -490,7 +495,8 @@ void main() {
       // Evidence shape: a leading example object and a later recap object.
       // First-{..last-} is invalid JSON; the richer recap object must win.
       await seedDay('c7b', '2026-12-11');
-      llm.reply = '示例 {"headline":"示例"} 实际 {"headline":"今日","overview":"牙","highlights":[],'
+      llm.reply =
+          '示例 {"headline":"示例"} 实际 {"headline":"今日","overview":"牙","highlights":[],'
           '"action_items":[],"decisions_made":[],"knowledge_nuggets":[],"unresolved_questions":[]}';
       final s = await UserStore(db, llm: llm).buildDailySummary('2026-12-11');
       expect(s['headline'], '今日');
@@ -538,6 +544,7 @@ class _FakeEmbed implements EmbedSurface {
     ];
   }
 }
+
 class _FakeLlm implements LlmSurface {
   String reply = '';
   int failures = 0;

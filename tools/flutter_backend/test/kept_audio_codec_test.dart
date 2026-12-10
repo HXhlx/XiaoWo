@@ -84,9 +84,7 @@ void main() {
     addTearDown(db.close);
     await db.migrate();
     final store = ConversationStore(db);
-    store.upsert(
-      Conversation(id: 'wal-test', startedAt: DateTime(2026, 12, 11), status: 'completed', source: 'phone'),
-    );
+    store.upsert(Conversation(id: 'wal-test', startedAt: DateTime(2026, 12, 11), status: 'completed', source: 'phone'));
 
     // Write a real WAL file: WAL-framed opus at the app's 20 ms/320-sample frame.
     final encoder = SimpleOpusEncoder(sampleRate: 16000, channels: 1, application: Application.audio);
