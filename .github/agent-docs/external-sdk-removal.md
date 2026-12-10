@@ -15,8 +15,7 @@ Google/Apple 登录、Intercom、PostHog 与 `in_app_review`（后者会带进 G
 | 统计 | `posthog_flutter` | `posthog-android`（Maven）、`AndroidManifest` 的 `AUTO_INIT` |
 | 应用内评分 | `in_app_review`（带进 Play Core `com.google.android.play`） | — |
 
-随之删除：`app/scripts/install_release_firebase_config.sh` 与它的测试（`app/scripts/install_release_firebase_config_test.sh`）、
-`app/setup/release-firebase/`、`app/setup/prebuilt/` 里的 `firebase_options` / `google-services` / `GoogleService-Info` 配置，以及 `app/test.sh` 里的 Firebase 引导段。
+随之删除：已删的 install_release_firebase_config 脚本与它的测试、`app/setup/release-firebase/`、`app/setup/prebuilt/` 里的 `firebase_options` / `google-services` / `GoogleService-Info` 配置，以及 `app/test.sh` 里的 Firebase 引导段。
 
 ## 改成什么
 
