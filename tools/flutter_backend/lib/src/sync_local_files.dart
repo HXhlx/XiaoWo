@@ -353,11 +353,15 @@ String walConversationId(String filename) {
 
 /// The WAL recording start (epoch ms), parsed from the file name's trailing
 /// `_<timerStart>` (the app's `getFileNameByTimeStarts`, where timerStart is
-/// epoch seconds). Null when the name carries no parseable epoch — the merge
-/// then has no capture time and mints a new conversation, as an unparseable
-/// upload always could.
+/// epoch seconds). The real device names a file `..._<epoch>.<micro>.bin`
+/// (e.g. `..._fs320_1796653026.425291.bin`): the epoch is whole seconds and a
+/// fractional microsecond tail follows before `.bin`. The tail is optional so
+/// older names with a bare integer epoch (`..._1796653026.bin`) still parse.
+/// Null when the name carries no parseable epoch — the merge then has no
+/// capture time and mints a new conversation, as an unparseable upload always
+/// could.
 DateTime? walRecordingStart(String filename) {
-  final m = RegExp(r'_(\d{9,13})\.bin$').firstMatch(filename);
+  final m = RegExp(r'_(\d{9,13})(?:\.\d{1,9})?\.bin$').firstMatch(filename);
   if (m == null) return null;
   final seconds = int.tryParse(m.group(1)!);
   if (seconds == null) return null;

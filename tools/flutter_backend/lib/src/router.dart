@@ -1673,6 +1673,36 @@ class Api {
         _conversations.upsert(c);
         _conversations.replaceSegments(targetId, [...?target?.transcript, ...segs]);
       } else {
+        // D-B7c-2: a later WAL group's segments append to the conversation
+        // found by the merge window, but the row kept the first group's
+        // started_at/finished_at — so finished_at stayed at first-start + one
+        // chunk while the transcript's max(end) had long passed it, pushing
+        // later groups outside the ±120 s window. Widen the bounds to the union
+        // of the existing span and this group's real capture span (only when the
+        // client sent true recording times — processing-time uploads never move
+        // a row's bounds).
+        final existing = _conversations.get(targetId);
+        if (existing != null && body['started_at'] is String) {
+          final bounds = mergedBounds(
+            existingStart: existing.startedAt,
+            existingFinish: existing.finishedAt,
+            start: startedAt,
+            end: finishedAt,
+          );
+          _conversations.upsert(
+            Conversation(
+              id: existing.id,
+              startedAt: bounds.startedAt,
+              finishedAt: bounds.finishedAt,
+              status: existing.status,
+              source: existing.source,
+              language: existing.language,
+              title: existing.title,
+              visibility: existing.visibility,
+              discarded: existing.discarded,
+            ),
+          );
+        }
         _conversations.appendSegments(targetId, segs);
       }
       // D-B7b-5: the on-device phone lane now hands us the WAL files it
