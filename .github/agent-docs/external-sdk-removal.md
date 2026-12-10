@@ -56,7 +56,7 @@ APK 扫描（`apkanalyzer dex packages --defined-only`）：`io.intercom`、`com
 
 X2 阶段（2026-12-11 机主决定）把最后两个带进 Google 组件的产品依赖也换掉了：
 - **定位**：`geolocator`（拉 `play-services-location`）改为自写前台 `LocationManager`/`CLLocationManager`
-  Pigeon 通道（`lib/location_interface.dart` + `LocationHostApiImpl`），权限仍走既有 `permission_handler`
+  Pigeon 通道（`app/lib/location_interface.dart` + `LocationHostApiImpl`），权限仍走既有 `permission_handler`
   流程，不加后台定位权限，拿不到位置就返回 null、不挡录音。
 - **计费**：`in_app_purchase_android`（拉 `com.android.billingclient:billing`→`datatransport`+`firebase-encoders`）
   及整条购买流程（`play_billing.dart`、`pages/paywall/*`、`plans_sheet.dart`、Play 计划页、设置升级入口、
