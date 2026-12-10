@@ -10,7 +10,6 @@ import 'package:flutter_backend/src/router.dart';
 import 'package:flutter_backend/src/semantic_index.dart';
 import 'package:flutter_backend/src/stt_client.dart';
 import 'package:flutter_backend/src/store.dart';
-import 'package:flutter_backend/src/sync_local_files.dart';
 import 'package:flutter_backend/src/user_store.dart';
 import 'package:shelf/shelf.dart';
 import 'package:test/test.dart';
