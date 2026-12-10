@@ -472,6 +472,91 @@ void main() {
     expect(await File('${directory.path}/synthetic.bin').exists(), isTrue);
   });
 
+  test('a legacy miss WAL with a conversation but no audio file is closed as corrupted (D-B6b-8)', () async {
+    // The 22 K40 rows were onDeviceOnly `miss` and never had their `.bin`; their
+    // pending-queue filter (onDeviceConversation == null) skipped them, so they
+    // stayed `miss`. Only the second WAL has a real file; the first points at a
+    // name nothing ever wrote. Both already carry a conversation.
+    await recording(frames: 100);
+    final goneWithConv = Wal(
+      timerStart: 1700000600,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'never-gone-written.bin',
+      device: 'omimobilebatchffff',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+      onDeviceConversation:
+          ServerConversation(id: 'gone', createdAt: DateTime.utc(2026), structured: Structured('t', 'o')).toJson(),
+    );
+    final goneNoConv = Wal(
+      timerStart: 1700000700,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'never-gone2-written.bin',
+      device: 'omimobilebatch1111',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+    );
+    final intactWithConv = Wal(
+      timerStart: 1700000800,
+      codec: BleAudioCodec.pcm16,
+      seconds: 1,
+      status: WalStatus.miss,
+      storage: WalStorage.disk,
+      filePath: 'synthetic.bin',
+      device: 'omimobilebatch2222',
+      onDeviceOnly: true,
+      capturedOnDeviceOnly: true,
+      onDeviceConversation:
+          ServerConversation(id: 'intact', createdAt: DateTime.utc(2026), structured: Structured('t', 'o')).toJson(),
+    );
+    final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {});
+    sync.testWals = [goneWithConv, goneNoConv, intactWithConv];
+    final controller = OnDeviceTranscriptionController(
+      model: FakeOnDeviceModel(),
+      power: FakePhonePowerSource(),
+    );
+    controller.debugActivate(settings: const OnDeviceSettings(enabled: false, keepEverythingOnDevice: true));
+    final rows = <ServerConversation>[];
+    final runner = OnDeviceRunner(
+      sync: sync,
+      controller: controller,
+      publish: rows.add,
+      cloudBaseUrl: 'http://127.0.0.1:1/',
+      phoneMicTranscriber: (bytes, language) async =>
+          const OnDeviceBatchResult(engine: 'sense_voice', text: '电话测试。', words: [OnDeviceWord('电话测试。', 0, 1)]),
+      send: (request) async {
+        if (request.method == 'POST') {
+          return http.Response(jsonEncode({'id': 'ondevice-phone-mic'}), 200);
+        }
+        final id = Uri.parse(request.url.toString()).pathSegments.last;
+        return http.Response(
+            jsonEncode(
+                ServerConversation(id: id, createdAt: DateTime.utc(2026), structured: Structured('t', 'o')).toJson()),
+            200);
+      },
+    );
+    addTearDown(runner.dispose);
+    addTearDown(controller.dispose);
+    await runner.run();
+
+    // The missing-file rows close as corrupted with the reason, conversation or not.
+    expect(goneWithConv.status, WalStatus.corrupted, reason: 'missing audio with a conversation is still terminal');
+    expect(goneWithConv.onDeviceUploadFailure, 'audio_missing');
+    expect(sync.testWals, contains(goneWithConv), reason: 'the row is kept');
+    expect(goneNoConv.status, WalStatus.corrupted);
+    expect(goneNoConv.onDeviceUploadFailure, 'audio_missing');
+    // A WAL whose audio is still on disk is untouched, whatever its conversation state.
+    expect(intactWithConv.status, WalStatus.miss);
+    expect(intactWithConv.onDeviceUploadFailure, isNull);
+    expect(await File('${directory.path}/synthetic.bin').exists(), isTrue);
+  });
+
   test('an un-transcribable phone-mic WAL keeps retrying (not terminal) across runs', () async {
     await recording(frames: 100);
     final wal = Wal(
