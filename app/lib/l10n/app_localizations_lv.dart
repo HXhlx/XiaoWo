@@ -154,8 +154,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deleting => 'Dzēš…';
 
   @override
-  String get pleaseCompleteAuthentication =>
-      'Lūdzu, pabeidziet autentifikāciju savā pārlūkprogrammā. Kad esat pabeidzis, atgriezieties lietotnē.';
+  String get pleaseCompleteAuthentication => 'Lūdzu, pabeidziet autentifikāciju savā pārlūkprogrammā. Kad esat pabeidzis, atgriezieties lietotnē.';
 
   @override
   String get failedToStartAuthentication => 'Neizdevās sākt autentifikāciju';
@@ -266,8 +265,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get noStarredConversations => 'Nav sarunu ar zvaigzni';
 
   @override
-  String get starConversationHint =>
-      'Lai atzīmētu sarunu ar zvaigznīti, atveriet to un piespiediet zvaigznītes ikonu galvenē.';
+  String get starConversationHint => 'Lai atzīmētu sarunu ar zvaigznīti, atveriet to un piespiediet zvaigznītes ikonu galvenē.';
 
   @override
   String get searchConversations => 'Meklēt sarunas';
@@ -355,8 +353,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get installedApps => 'Instalētās lietotnes';
 
   @override
-  String get unableToFetchApps =>
-      'Nevar ielādēt lietotnes :(\n\nLūdzu, pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
+  String get unableToFetchApps => 'Nevar ielādēt lietotnes :(\n\nLūdzu, pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
 
   @override
   String get aboutOmi => 'Par 小蜗';
@@ -389,19 +386,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get appsDisconnected => 'Jūsu lietotnes un integrācijas tiks atvienotas.';
 
   @override
-  String get exportBeforeDelete =>
-      'Jūs varat eksportēt savus datus pirms konta dzēšanas, bet pēc dzēšanas tos vairs nevarēs atjaunot.';
+  String get exportBeforeDelete => 'Jūs varat eksportēt savus datus pirms konta dzēšanas, bet pēc dzēšanas tos vairs nevarēs atjaunot.';
 
   @override
-  String get deleteAccountCheckbox =>
-      'Es saprotu, ka konta dzēšana ir neatgriezeniska un visi dati, tostarp atmiņas un sarunas, tiks zaudēti un tos nevarēs atgūt.';
+  String get deleteAccountCheckbox => 'Es saprotu, ka konta dzēšana ir neatgriezeniska un visi dati, tostarp atmiņas un sarunas, tiks zaudēti un tos nevarēs atgūt.';
 
   @override
   String get areYouSure => 'Vai esat pārliecināts?';
 
   @override
-  String get deleteAccountFinal =>
-      'Šī darbība ir neatgriezeniska un neatgriezeniski izdzēsīs jūsu kontu un visus saistītos datus. Vai tiešām vēlaties turpināt?';
+  String get deleteAccountFinal => 'Šī darbība ir neatgriezeniska un neatgriezeniski izdzēsīs jūsu kontu un visus saistītos datus. Vai tiešām vēlaties turpināt?';
 
   @override
   String get deleteNow => 'Dzēst tagad';
@@ -410,8 +404,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get goBack => 'Atgriezties';
 
   @override
-  String get checkBoxToConfirm =>
-      'Atzīmējiet izvēles rūtiņu, lai apstiprinātu, ka saprotat, ka konta dzēšana ir neatgriezeniska un neatceļama.';
+  String get checkBoxToConfirm => 'Atzīmējiet izvēles rūtiņu, lai apstiprinātu, ka saprotat, ka konta dzēšana ir neatgriezeniska un neatceļama.';
 
   @override
   String get profile => 'Profils';
@@ -507,8 +500,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get appAccess => 'Lietotņu piekļuve';
 
   @override
-  String get appAccessDesc =>
-      'Šādas lietotnes var piekļūt jūsu datiem. Piespiediet uz lietotnes, lai pārvaldītu tās atļaujas.';
+  String get appAccessDesc => 'Šādas lietotnes var piekļūt jūsu datiem. Piespiediet uz lietotnes, lai pārvaldītu tās atļaujas.';
 
   @override
   String get noAppsExternalAccess => 'Nevienai instalētajai lietotnei nav ārējas piekļuves jūsu datiem.';
@@ -565,15 +557,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deviceDisconnectedMessage => 'Jūsu 小蜗 ir atvienots 😔';
 
   @override
-  String get deviceUnpairedMessage =>
-      'Ierīce atvienota. Dodieties uz Iestatījumi > Bluetooth un aizmirstiet ierīci, lai pabeigtu sapārošanas atcelšanu.';
+  String get deviceUnpairedMessage => 'Ierīce atvienota. Dodieties uz Iestatījumi > Bluetooth un aizmirstiet ierīci, lai pabeigtu sapārošanas atcelšanu.';
 
   @override
   String get unpairDialogTitle => 'Atpārošana ierīci';
 
   @override
-  String get unpairDialogMessage =>
-      'Tas atpāros ierīci, lai to varētu savienot ar citu tālruni. Jums būs jādodas uz Iestatījumi > Bluetooth un jāaizmirst ierīce, lai pabeigtu procesu.';
+  String get unpairDialogMessage => 'Tas atpāros ierīci, lai to varētu savienot ar citu tālruni. Jums būs jādodas uz Iestatījumi > Bluetooth un jāaizmirst ierīce, lai pabeigtu procesu.';
 
   @override
   String get deviceNotConnected => 'Ierīce nav savienota';
@@ -594,8 +584,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get v2Undetected => 'Bezsaistes sinhronizācija nav pieejama';
 
   @override
-  String get v2UndetectedMessage =>
-      'Bezsaistes sinhronizācijai ir nepieciešama pievienota 小蜗 ierīce ar SD kartes krātuvi. Jūsu pašreizējā ierīce to neatbalsta.';
+  String get v2UndetectedMessage => 'Bezsaistes sinhronizācijai ir nepieciešama pievienota 小蜗 ierīce ar SD kartes krātuvi. Jūsu pašreizējā ierīce to neatbalsta.';
 
   @override
   String get endConversation => 'Beigt sarunu';
@@ -983,8 +972,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get shortConversationThreshold => 'Īsās sarunas slieksnis';
 
   @override
-  String get shortConversationThresholdSubtitle =>
-      'Sarunas, kas ir īsākas par šo, tiks slēptas, ja vien nav iespējotas iepriekš';
+  String get shortConversationThresholdSubtitle => 'Sarunas, kas ir īsākas par šo, tiks slēptas, ja vien nav iespējotas iepriekš';
 
   @override
   String get durationThreshold => 'Ilguma slieksnis';
@@ -1019,8 +1007,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get integrationsFooter => 'Savienojiet savas lietotnes, lai skatītu datus un metriku tērzēšanā.';
 
   @override
-  String get completeAuthInBrowser =>
-      'Lūdzu, pabeidziet autentifikāciju savā pārlūkprogrammā. Kad esat pabeidzis, atgriezieties lietotnē.';
+  String get completeAuthInBrowser => 'Lūdzu, pabeidziet autentifikāciju savā pārlūkprogrammā. Kad esat pabeidzis, atgriezieties lietotnē.';
 
   @override
   String failedToStartAuth(String appName) {
@@ -1080,8 +1067,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get needYourPermission => 'Mums nepieciešama jūsu atļauja';
 
   @override
-  String get alreadyGavePermission =>
-      'Jūs jau esat devis mums atļauju saglabāt jūsu ierakstus. Šeit ir atgādinājums, kāpēc mums tas ir nepieciešams:';
+  String get alreadyGavePermission => 'Jūs jau esat devis mums atļauju saglabāt jūsu ierakstus. Šeit ir atgādinājums, kāpēc mums tas ir nepieciešams:';
 
   @override
   String get wouldLikePermission => 'Mēs vēlētos jūsu atļauju saglabāt jūsu balss ierakstus. Šeit ir iemesls:';
@@ -1090,22 +1076,19 @@ class AppLocalizationsLv extends AppLocalizations {
   String get improveSpeechProfile => 'Uzlabot jūsu runas profilu';
 
   @override
-  String get improveSpeechProfileDesc =>
-      'Mēs izmantojam ierakstus, lai turpinātu apmācīt un uzlabotu jūsu personīgo runas profilu.';
+  String get improveSpeechProfileDesc => 'Mēs izmantojam ierakstus, lai turpinātu apmācīt un uzlabotu jūsu personīgo runas profilu.';
 
   @override
   String get trainFamilyProfiles => 'Apmācīt profilus draugiem un ģimenei';
 
   @override
-  String get trainFamilyProfilesDesc =>
-      'Jūsu ieraksti palīdz mums atpazīt un izveidot profilus jūsu draugiem un ģimenei.';
+  String get trainFamilyProfilesDesc => 'Jūsu ieraksti palīdz mums atpazīt un izveidot profilus jūsu draugiem un ģimenei.';
 
   @override
   String get enhanceTranscriptAccuracy => 'Uzlabot transkripcijas precizitāti';
 
   @override
-  String get legalNotice =>
-      'Juridisks paziņojums: Balss datu ierakstīšanas un uzglabāšanas likumība var atšķirties atkarībā no jūsu atrašanās vietas un tā, kā izmantojat šo funkciju. Ir jūsu atbildība nodrošināt atbilstību vietējiem likumiem un noteikumiem.';
+  String get legalNotice => 'Juridisks paziņojums: Balss datu ierakstīšanas un uzglabāšanas likumība var atšķirties atkarībā no jūsu atrašanās vietas un tā, kā izmantojat šo funkciju. Ir jūsu atbildība nodrošināt atbilstību vietējiem likumiem un noteikumiem.';
 
   @override
   String get alreadyAuthorized => 'Jau autorizēts';
@@ -1188,8 +1171,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get showEventsNoParticipants => 'Rādīt notikumus bez dalībniekiem';
 
   @override
-  String get showEventsNoParticipantsDesc =>
-      'Ja iespējots, Coming Up rāda notikumus bez dalībniekiem vai video saites.';
+  String get showEventsNoParticipantsDesc => 'Ja iespējots, Coming Up rāda notikumus bez dalībniekiem vai video saites.';
 
   @override
   String get yourMeetings => 'Jūsu sanāksmes';
@@ -1277,8 +1259,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get languageForTranscription => '小蜗 izmanto šo valodu transkribēšanai, kopsavilkumiem un atmiņām.';
 
   @override
-  String get singleLanguageModeInfo =>
-      'Vienas valodas režīms ir iespējots. Tulkošana ir atspējota lielākai precizitātei.';
+  String get singleLanguageModeInfo => 'Vienas valodas režīms ir iespējots. Tulkošana ir atspējota lielākai precizitātei.';
 
   @override
   String get searchLanguageHint => 'Meklēt valodu pēc nosaukuma vai koda';
@@ -1358,8 +1339,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get defaultRepository => 'Noklusējuma repozitorijs';
 
   @override
-  String get selectDefaultRepoDesc =>
-      'Izvēlieties noklusējuma repozitoriju problēmu izveidošanai. Jūs joprojām varat norādīt citu repozitoriju, veidojot problēmas.';
+  String get selectDefaultRepoDesc => 'Izvēlieties noklusējuma repozitoriju problēmu izveidošanai. Jūs joprojām varat norādīt citu repozitoriju, veidojot problēmas.';
 
   @override
   String get noReposFound => 'Repozitoriji nav atrasti';
@@ -1406,8 +1386,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get configureSettings => 'Konfigurēt iestatījumus';
 
   @override
-  String get completeAuthBrowser =>
-      'Lūdzu, pabeidziet autentifikāciju savā pārlūkprogrammā. Kad esat pabeidzis, atgriezieties lietotnē.';
+  String get completeAuthBrowser => 'Lūdzu, pabeidziet autentifikāciju savā pārlūkprogrammā. Kad esat pabeidzis, atgriezieties lietotnē.';
 
   @override
   String failedToStartAppAuth(String appName) {
@@ -1543,8 +1522,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get enterApiKey => 'Ievadiet savu API atslēgu';
 
   @override
-  String get storedLocallyNeverShared =>
-      'Saglabāts šajā tālrunī. Tiek nosūtīts tikai jūsu transkribēšanas pakalpojumu sniedzējam.';
+  String get storedLocallyNeverShared => 'Saglabāts šajā tālrunī. Tiek nosūtīts tikai jūsu transkribēšanas pakalpojumu sniedzējam.';
 
   @override
   String get host => 'Resursdators';
@@ -1577,8 +1555,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get logsCopied => 'Žurnāli nokopēti';
 
   @override
-  String get noLogsYet =>
-      'Žurnālu vēl nav. Ierakstiet kaut ko, lai redzētu pieprasījumus transkribēšanas pakalpojumu sniedzējam.';
+  String get noLogsYet => 'Žurnālu vēl nav. Ierakstiet kaut ko, lai redzētu pieprasījumus transkribēšanas pakalpojumu sniedzējam.';
 
   @override
   String deviceUsesCodec(String device, String reason) {
@@ -1725,8 +1702,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get enableBluetooth => 'Iespējot Bluetooth';
 
   @override
-  String get bluetoothNeeded =>
-      '小蜗 nepieciešams Bluetooth, lai savienotos ar jūsu valkājamo ierīci. Lūdzu, iespējojiet Bluetooth un mēģiniet vēlreiz.';
+  String get bluetoothNeeded => '小蜗 nepieciešams Bluetooth, lai savienotos ar jūsu valkājamo ierīci. Lūdzu, iespējojiet Bluetooth un mēģiniet vēlreiz.';
 
   @override
   String get contactSupport => 'Sazināties ar atbalstu?';
@@ -1753,22 +1729,19 @@ class AppLocalizationsLv extends AppLocalizations {
   String get notifications => 'Paziņojumi';
 
   @override
-  String get notificationsDesc =>
-      'Lai 小蜗 varētu sūtīt sarunu kopsavilkumus, uzdevumu atgādinājumus un atbildes no jūsu lietotnēm.';
+  String get notificationsDesc => 'Lai 小蜗 varētu sūtīt sarunu kopsavilkumus, uzdevumu atgādinājumus un atbildes no jūsu lietotnēm.';
 
   @override
   String get locationServiceDisabled => 'Atrašanās vietas pakalpojums atspējots';
 
   @override
-  String get locationServiceDisabledDesc =>
-      'Atrašanās vietas pakalpojumi šajā ierīcē ir izslēgti. Ieslēdziet tos iestatījumos.';
+  String get locationServiceDisabledDesc => 'Atrašanās vietas pakalpojumi šajā ierīcē ir izslēgti. Ieslēdziet tos iestatījumos.';
 
   @override
   String get backgroundLocationDenied => 'Fona atrašanās vietas piekļuve liegta';
 
   @override
-  String get backgroundLocationDeniedDesc =>
-      'Lūdzu, dodieties uz ierīces iestatījumiem un iestatiet atrašanās vietas atļauju uz \"Vienmēr atļaut\"';
+  String get backgroundLocationDeniedDesc => 'Lūdzu, dodieties uz ierīces iestatījumiem un iestatiet atrašanās vietas atļauju uz \"Vienmēr atļaut\"';
 
   @override
   String get lovingOmi => 'Patīk 小蜗?';
@@ -1795,15 +1768,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectionError => 'Savienojuma kļūda';
 
   @override
-  String get connectionErrorDesc =>
-      'Neizdevās izveidot savienojumu ar serveri. Lūdzu, pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
+  String get connectionErrorDesc => 'Neizdevās izveidot savienojumu ar serveri. Lūdzu, pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
 
   @override
   String get invalidRecordingMultipleSpeakers => 'Atklāts nederīgs ieraksts';
 
   @override
-  String get multipleSpeakersDesc =>
-      'Šķiet, ka ierakstā ir vairāki runātāji. Lūdzu, pārliecinieties, ka atrodaties klusā vietā, un mēģiniet vēlreiz.';
+  String get multipleSpeakersDesc => 'Šķiet, ka ierakstā ir vairāki runātāji. Lūdzu, pārliecinieties, ka atrodaties klusā vietā, un mēģiniet vēlreiz.';
 
   @override
   String get discardedOnlyRecording => 'That recording was too short or empty to keep.';
@@ -1818,15 +1789,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get areYouThere => 'Vai jūs esat tur?';
 
   @override
-  String get noSpeechDesc =>
-      'Mēs nevarējām atklāt nevienu runu. Lūdzu, pārliecinieties, ka runājat vismaz 10 sekundes un ne vairāk kā 3 minūtes.';
+  String get noSpeechDesc => 'Mēs nevarējām atklāt nevienu runu. Lūdzu, pārliecinieties, ka runājat vismaz 10 sekundes un ne vairāk kā 3 minūtes.';
 
   @override
   String get connectionLost => 'Savienojums zaudēts';
 
   @override
-  String get connectionLostDesc =>
-      'Savienojums tika pārtraukts. Lūdzu, pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
+  String get connectionLostDesc => 'Savienojums tika pārtraukts. Lūdzu, pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
 
   @override
   String get tryAgain => 'Mēģināt vēlreiz';
@@ -1841,8 +1810,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get permissionsRequired => 'Nepieciešamas atļaujas';
 
   @override
-  String get permissionsRequiredDesc =>
-      'Šai lietotnei ir nepieciešamas Bluetooth un Atrašanās vietas atļaujas, lai darbotos pareizi. Lūdzu, iespējojiet tās iestatījumos.';
+  String get permissionsRequiredDesc => 'Šai lietotnei ir nepieciešamas Bluetooth un Atrašanās vietas atļaujas, lai darbotos pareizi. Lūdzu, iespējojiet tās iestatījumos.';
 
   @override
   String get openSettings => 'Atvērt iestatījumus';
@@ -1881,12 +1849,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get microphonePermission => 'Mikrofona atļauja';
 
   @override
-  String get permissionGrantedNow =>
-      'Atļauja piešķirta! Tagad:\n\nAtveriet 小蜗 lietotni savā pulkstenī un piespiediet \"Turpināt\" zemāk';
+  String get permissionGrantedNow => 'Atļauja piešķirta! Tagad:\n\nAtveriet 小蜗 lietotni savā pulkstenī un piespiediet \"Turpināt\" zemāk';
 
   @override
-  String get needMicrophonePermission =>
-      'Mums nepieciešama mikrofona atļauja.\n\n1. Piespiediet \"Piešķirt atļauju\"\n2. Atļaut iPhone\n3. Pulksteņa lietotne aizvērsies\n4. Atkārtoti atveriet un piespiediet \"Turpināt\"';
+  String get needMicrophonePermission => 'Mums nepieciešama mikrofona atļauja.\n\n1. Piespiediet \"Piešķirt atļauju\"\n2. Atļaut iPhone\n3. Pulksteņa lietotne aizvērsies\n4. Atkārtoti atveriet un piespiediet \"Turpināt\"';
 
   @override
   String get grantPermissionButton => 'Piešķirt atļauju';
@@ -1895,15 +1861,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get needHelp => 'Nepieciešama palīdzība?';
 
   @override
-  String get troubleshootingSteps =>
-      'Problēmu novēršana:\n\n1. Pārliecinieties, ka 小蜗 ir instalēts jūsu pulkstenī\n2. Atveriet 小蜗 lietotni savā pulkstenī\n3. Meklējiet atļaujas uznirstošo logu\n4. Piespiediet \"Atļaut\", kad tiek piedāvāts\n5. Lietotne jūsu pulkstenī aizvērsies - atkārtoti atveriet to\n6. Atgriezieties un piespiediet \"Turpināt\" savā iPhone';
+  String get troubleshootingSteps => 'Problēmu novēršana:\n\n1. Pārliecinieties, ka 小蜗 ir instalēts jūsu pulkstenī\n2. Atveriet 小蜗 lietotni savā pulkstenī\n3. Meklējiet atļaujas uznirstošo logu\n4. Piespiediet \"Atļaut\", kad tiek piedāvāts\n5. Lietotne jūsu pulkstenī aizvērsies - atkārtoti atveriet to\n6. Atgriezieties un piespiediet \"Turpināt\" savā iPhone';
 
   @override
   String get recordingStartedSuccessfully => 'Ierakstīšana veiksmīgi sākta!';
 
   @override
-  String get permissionNotGrantedYet =>
-      'Atļauja vēl nav piešķirta. Lūdzu, pārliecinieties, ka atļāvāt mikrofona piekļuvi un atkārtoti atvērāt lietotni savā pulkstenī.';
+  String get permissionNotGrantedYet => 'Atļauja vēl nav piešķirta. Lūdzu, pārliecinieties, ka atļāvāt mikrofona piekļuvi un atkārtoti atvērāt lietotni savā pulkstenī.';
 
   @override
   String errorRequestingPermission(String error) {
@@ -1931,8 +1895,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get actionItemsTitle => 'Uzdevumi';
 
   @override
-  String get actionItemsDescription =>
-      'Piespiediet, lai rediģētu • Ilgi turiet, lai atlasītu • Velciet, lai veiktu darbības';
+  String get actionItemsDescription => 'Piespiediet, lai rediģētu • Ilgi turiet, lai atlasītu • Velciet, lai veiktu darbības';
 
   @override
   String get tabToDo => 'Darāms';
@@ -1998,8 +1961,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get welcomeActionItemsTitle => 'Gatavs uzdevumiem';
 
   @override
-  String get welcomeActionItemsDescription =>
-      'Jūsu AI automātiski izvilks uzdevumus no jūsu sarunām. Tie parādīsies šeit, kad tiks izveidoti.';
+  String get welcomeActionItemsDescription => 'Jūsu AI automātiski izvilks uzdevumus no jūsu sarunām. Tie parādīsies šeit, kad tiks izveidoti.';
 
   @override
   String get autoExtractionFeature => 'Automātiski izvilkts no sarunām';
@@ -2219,15 +2181,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get speechTranscriptionSectionTitle => 'Runa un transkripcija';
 
   @override
-  String get languageSettingsHelperText =>
-      'Lietotnes valoda maina izvēlnes un pogas. Primārā valoda ietekmē to, kā tiek transkribēti jūsu ieraksti.';
+  String get languageSettingsHelperText => 'Lietotnes valoda maina izvēlnes un pogas. Primārā valoda ietekmē to, kā tiek transkribēti jūsu ieraksti.';
 
   @override
   String get translationNotice => 'Tulkošanas paziņojums';
 
   @override
-  String get translationNoticeMessage =>
-      '小蜗 tulko sarunas jūsu galvenajā valodā. Atjauniniet to jebkurā laikā sadaļā Iestatījumi → Profili.';
+  String get translationNoticeMessage => '小蜗 tulko sarunas jūsu galvenajā valodā. Atjauniniet to jebkurā laikā sadaļā Iestatījumi → Profili.';
 
   @override
   String get pleaseCheckInternetConnection => 'Lūdzu, pārbaudiet interneta savienojumu un mēģiniet vēlreiz';
@@ -2382,8 +2342,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get unpairDeviceDialogTitle => 'Atvienot ierīces sapārošanu';
 
   @override
-  String get unpairDeviceDialogMessage =>
-      'Tas atvienos ierīces sapārošanu, lai to varētu savienot ar citu tālruni. Jums būs jādodas uz Iestatījumi > Bluetooth un jāaizmirst ierīce, lai pabeigtu procesu.';
+  String get unpairDeviceDialogMessage => 'Tas atvienos ierīces sapārošanu, lai to varētu savienot ar citu tālruni. Jums būs jādodas uz Iestatījumi > Bluetooth un jāaizmirst ierīce, lai pabeigtu procesu.';
 
   @override
   String get unpair => 'Atvienot sapārošanu';
@@ -2667,8 +2626,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get noTasksYet => 'Vēl nav uzdevumu';
 
   @override
-  String get tasksFromConversationsWillAppear =>
-      'Šeit parādīsies uzdevumi no jūsu sarunām.\nNoklikšķiniet uz Izveidot, lai pievienotu vienu manuāli.';
+  String get tasksFromConversationsWillAppear => 'Šeit parādīsies uzdevumi no jūsu sarunām.\nNoklikšķiniet uz Izveidot, lai pievienotu vienu manuāli.';
 
   @override
   String get monthJan => 'Jan';
@@ -2800,15 +2758,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get chatPrompt => 'Tērzēšanas norādījums';
 
   @override
-  String get chatPromptPlaceholder =>
-      'Jūs esat lieliska lietotne, jūsu darbs ir atbildēt uz lietotāju jautājumiem un likt viņiem justies labi…';
+  String get chatPromptPlaceholder => 'Jūs esat lieliska lietotne, jūsu darbs ir atbildēt uz lietotāju jautājumiem un likt viņiem justies labi…';
 
   @override
   String get conversationPrompt => 'Sarunas uzvedne';
 
   @override
-  String get conversationPromptPlaceholder =>
-      'Jūs esat lieliska lietotne, jums tiks sniegta sarunas transkripcija un kopsavilkums…';
+  String get conversationPromptPlaceholder => 'Jūs esat lieliska lietotne, jums tiks sniegta sarunas transkripcija un kopsavilkums…';
 
   @override
   String get notificationScopes => 'Paziņojumu jomas';
@@ -2820,8 +2776,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get makeMyAppPublic => 'Padarīt manu lietotni publisku';
 
   @override
-  String get submitAppTermsAgreement =>
-      'Iesniedzot šo lietotni, es piekrītu 小蜗 AI pakalpojumu sniegšanas noteikumiem un privātuma politikai';
+  String get submitAppTermsAgreement => 'Iesniedzot šo lietotni, es piekrītu 小蜗 AI pakalpojumu sniegšanas noteikumiem un privātuma politikai';
 
   @override
   String get submitApp => 'Iesniegt lietotni';
@@ -2836,12 +2791,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get submitAppQuestion => 'Iesniegt lietotni?';
 
   @override
-  String get submitAppPublicDescription =>
-      'Jūsu lietotne tiks pārskatīta un padarīta publiska. Varat sākt to izmantot uzreiz, pat pārskatīšanas laikā!';
+  String get submitAppPublicDescription => 'Jūsu lietotne tiks pārskatīta un padarīta publiska. Varat sākt to izmantot uzreiz, pat pārskatīšanas laikā!';
 
   @override
-  String get submitAppPrivateDescription =>
-      'Jūsu lietotne tiks pārskatīta un padarīta jums pieejama privāti. Varat sākt to izmantot uzreiz, pat pārskatīšanas laikā!';
+  String get submitAppPrivateDescription => 'Jūsu lietotne tiks pārskatīta un padarīta jums pieejama privāti. Varat sākt to izmantot uzreiz, pat pārskatīšanas laikā!';
 
   @override
   String get startEarning => 'Sāciet pelnīt! 💰';
@@ -2865,23 +2818,19 @@ class AppLocalizationsLv extends AppLocalizations {
   String get dataAccessNotice => 'Datu piekļuves paziņojums';
 
   @override
-  String get dataAccessWarning =>
-      'Šī lietotne piekļūs jūsu datiem. 小蜗 AI nav atbildīgs par to, kā šī lietotne izmanto, modificē vai dzēš jūsu datus';
+  String get dataAccessWarning => 'Šī lietotne piekļūs jūsu datiem. 小蜗 AI nav atbildīgs par to, kā šī lietotne izmanto, modificē vai dzēš jūsu datus';
 
   @override
   String get installApp => 'Instalēt lietotni';
 
   @override
-  String get betaTesterNotice =>
-      'Jūs esat šīs lietotnes beta testētājs. Tā vēl nav publiska. Tā kļūs publiska pēc apstiprināšanas.';
+  String get betaTesterNotice => 'Jūs esat šīs lietotnes beta testētājs. Tā vēl nav publiska. Tā kļūs publiska pēc apstiprināšanas.';
 
   @override
-  String get appUnderReviewOwner =>
-      'Jūsu lietotne tiek pārskatīta un ir redzama tikai jums. Tā kļūs publiska pēc apstiprināšanas.';
+  String get appUnderReviewOwner => 'Jūsu lietotne tiek pārskatīta un ir redzama tikai jums. Tā kļūs publiska pēc apstiprināšanas.';
 
   @override
-  String get appRejectedNotice =>
-      'Jūsu lietotne tika noraidīta. Lūdzu, atjauniniet lietotnes informāciju un atkārtoti iesniedziet to pārskatīšanai.';
+  String get appRejectedNotice => 'Jūsu lietotne tika noraidīta. Lūdzu, atjauniniet lietotnes informāciju un atkārtoti iesniedziet to pārskatīšanai.';
 
   @override
   String get setupSteps => 'Iestatīšanas soļi';
@@ -2943,8 +2892,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get descriptionLabel => 'Apraksts';
 
   @override
-  String get appDescriptionPlaceholder =>
-      'Mana brīnišķīgā lietotne ir lieliska lietotne, kas dara pārsteidzošas lietas. Tā ir labākā lietotne!';
+  String get appDescriptionPlaceholder => 'Mana brīnišķīgā lietotne ir lieliska lietotne, kas dara pārsteidzošas lietas. Tā ir labākā lietotne!';
 
   @override
   String get pleaseProvideValidDescription => 'Lūdzu, norādiet derīgu aprakstu';
@@ -3093,8 +3041,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get microphonePermissionRequired => 'Balss ierakstam nepieciešama mikrofona atļauja.';
 
   @override
-  String get microphonePermissionDenied =>
-      'Mikrofona atļauja liegta. Lūdzu, dodiet atļauju Sistēmas iestatījumi > Privātums un drošība > Mikrofons.';
+  String get microphonePermissionDenied => 'Mikrofona atļauja liegta. Lūdzu, dodiet atļauju Sistēmas iestatījumi > Privātums un drošība > Mikrofons.';
 
   @override
   String failedToCheckMicrophonePermission(String error) {
@@ -3312,8 +3259,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get whatWeCollect => 'Ko mēs vācam';
 
   @override
-  String get dataCollectionMessage =>
-      'Turpinot, jūsu sarunas, ieraksti un personiskā informācija tiks droši glabāta mūsu serveros, lai sniegtu AI vadītu ieskatu un iespējotu visas lietotnes funkcijas.';
+  String get dataCollectionMessage => 'Turpinot, jūsu sarunas, ieraksti un personiskā informācija tiks droši glabāta mūsu serveros, lai sniegtu AI vadītu ieskatu un iespējotu visas lietotnes funkcijas.';
 
   @override
   String get dataProtection => 'Datu aizsardzība';
@@ -3343,8 +3289,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get nameMustBeAtLeast2Characters => 'Vārdam jābūt vismaz 2 rakstzīmes garam';
 
   @override
-  String get tellUsHowYouWouldLikeToBeAddressed =>
-      'Pastāstiet mums, kā jūs vēlētos, lai jūs uzrunātu. Tas palīdz personalizēt jūsu 小蜗 pieredzi.';
+  String get tellUsHowYouWouldLikeToBeAddressed => 'Pastāstiet mums, kā jūs vēlētos, lai jūs uzrunātu. Tas palīdz personalizēt jūsu 小蜗 pieredzi.';
 
   @override
   String charactersCount(int count) {
@@ -3364,8 +3309,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get captureSystemAudioFromMeetings => 'Uzņemt sistēmas audio no sapulcēm';
 
   @override
-  String get screenRecordingDescription =>
-      '小蜗 nepieciešama ekrāna ierakstīšanas atļauja, lai uzņemtu sistēmas audio no jūsu pārlūkprogrammā balstītajām sapulcēm.';
+  String get screenRecordingDescription => '小蜗 nepieciešama ekrāna ierakstīšanas atļauja, lai uzņemtu sistēmas audio no jūsu pārlūkprogrammā balstītajām sapulcēm.';
 
   @override
   String get accessibility => 'Pieejamība';
@@ -3374,8 +3318,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get detectBrowserBasedMeetings => 'Noteikt pārlūkprogrammā balstītas sapulces';
 
   @override
-  String get accessibilityDescription =>
-      '小蜗 nepieciešama pieejamības atļauja, lai noteiktu, kad pievienojaties Zoom, Meet vai Teams sapulcēm savā pārlūkprogrammā.';
+  String get accessibilityDescription => '小蜗 nepieciešama pieejamības atļauja, lai noteiktu, kad pievienojaties Zoom, Meet vai Teams sapulcēm savā pārlūkprogrammā.';
 
   @override
   String get pleaseWait => 'Lūdzu, uzgaidiet…';
@@ -3444,12 +3387,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get exportAllConversationsToJson => 'Eksportējiet visas savas sarunas uz JSON failu.';
 
   @override
-  String get conversationsExportStarted =>
-      'Sarunu eksportēšana sākta. Tas var aizņemt dažas sekundes, lūdzu, uzgaidiet.';
+  String get conversationsExportStarted => 'Sarunu eksportēšana sākta. Tas var aizņemt dažas sekundes, lūdzu, uzgaidiet.';
 
   @override
-  String get mcpDescription =>
-      'Lai savienotu 小蜗 ar citām lietojumprogrammām, lai lasītu, meklētu un pārvaldītu savas atmiņas un sarunas. Izveidojiet atslēgu, lai sāktu.';
+  String get mcpDescription => 'Lai savienotu 小蜗 ar citām lietojumprogrammām, lai lasītu, meklētu un pārvaldītu savas atmiņas un sarunas. Izveidojiet atslēgu, lai sāktu.';
 
   @override
   String get apiKeys => 'API atslēgas';
@@ -3490,8 +3431,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get transcriptionServiceDiagnosticStatus => 'Transkribēšanas pakalpojuma diagnostikas statuss';
 
   @override
-  String get enableDetailedDiagnosticMessages =>
-      'Iespējot detalizētus diagnostikas ziņojumus no transkribēšanas pakalpojuma';
+  String get enableDetailedDiagnosticMessages => 'Iespējot detalizētus diagnostikas ziņojumus no transkribēšanas pakalpojuma';
 
   @override
   String get autoCreateAndTagNewSpeakers => 'Automātiski izveidot un atzīmēt jaunus runātājus';
@@ -3521,8 +3461,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get auto => 'Automātisks';
 
   @override
-  String get noSummaryForApp =>
-      'Šai lietotnei kopsavilkums nav pieejams. Izmēģiniet citu lietotni labākiem rezultātiem.';
+  String get noSummaryForApp => 'Šai lietotnei kopsavilkums nav pieejams. Izmēģiniet citu lietotni labākiem rezultātiem.';
 
   @override
   String get tryAnotherApp => 'Izmēģiniet citu lietotni';
@@ -3735,8 +3674,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get signOutQuestion => 'Izrakstīties?';
 
   @override
-  String get signOutConfirmation =>
-      'Lai redzētu sarunas, būs jāpierakstās vēlreiz. Savienotā ierīce un lietotnes iestatījumi paliek šajā tālrunī.';
+  String get signOutConfirmation => 'Lai redzētu sarunas, būs jāpierakstās vēlreiz. Savienotā ierīce un lietotnes iestatījumi paliek šajā tālrunī.';
 
   @override
   String get customVocabularyHeader => 'PIELĀGOTS VĀRDNĪCA';
@@ -3892,8 +3830,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get no => 'Nē';
 
   @override
-  String get subscriptionCancelledSuccessfully =>
-      'Abonements veiksmīgi atcelts. Tas paliks aktīvs līdz pašreizējā norēķinu perioda beigām.';
+  String get subscriptionCancelledSuccessfully => 'Abonements veiksmīgi atcelts. Tas paliks aktīvs līdz pašreizējā norēķinu perioda beigām.';
 
   @override
   String get failedToCancelSubscription => 'Neizdevās atcelt abonementu. Lūdzu, mēģiniet vēlreiz.';
@@ -3938,16 +3875,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get cancelling => 'Atceļ…';
 
   @override
-  String get betaTesterMessage =>
-      'Jūs esat šīs lietotnes beta testētājs. Tā vēl nav publiska. Tā kļūs publiska pēc apstiprināšanas.';
+  String get betaTesterMessage => 'Jūs esat šīs lietotnes beta testētājs. Tā vēl nav publiska. Tā kļūs publiska pēc apstiprināšanas.';
 
   @override
-  String get appUnderReviewMessage =>
-      'Jūsu lietotne tiek pārskatīta un ir redzama tikai jums. Tā kļūs publiska pēc apstiprināšanas.';
+  String get appUnderReviewMessage => 'Jūsu lietotne tiek pārskatīta un ir redzama tikai jums. Tā kļūs publiska pēc apstiprināšanas.';
 
   @override
-  String get appRejectedMessage =>
-      'Jūsu lietotne tika noraidīta. Lūdzu, atjauniniet informāciju un iesniedziet atkārtoti.';
+  String get appRejectedMessage => 'Jūsu lietotne tika noraidīta. Lūdzu, atjauniniet informāciju un iesniedziet atkārtoti.';
 
   @override
   String get invalidIntegrationUrl => 'Nederīgs integrācijas URL';
@@ -4001,8 +3935,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get issueActivatingApp => 'Aktivizējot šo lietotni, radās problēma. Lūdzu, mēģiniet vēlreiz.';
 
   @override
-  String get dataAccessNoticeDescription =>
-      'Šī lietotne piekļūs jūsu datiem. 小蜗 AI nav atbildīgs par to, kā jūsu datus izmanto, modificē vai dzēš šī lietotne';
+  String get dataAccessNoticeDescription => 'Šī lietotne piekļūs jūsu datiem. 小蜗 AI nav atbildīgs par to, kā jūsu datus izmanto, modificē vai dzēš šī lietotne';
 
   @override
   String get copyUrl => 'Kopēt URL';
@@ -4090,8 +4023,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get omiApiKeys => '小蜗 API atslēgas';
 
   @override
-  String get apiKeysDescription =>
-      'API atslēgas izmanto autentifikācijai, kad jūsu lietotne sazinās ar 小蜗 serveri. Tās ļauj jūsu lietojumprogrammai droši izveidot atmiņas un piekļūt citiem 小蜗 pakalpojumiem.';
+  String get apiKeysDescription => 'API atslēgas izmanto autentifikācijai, kad jūsu lietotne sazinās ar 小蜗 serveri. Tās ļauj jūsu lietojumprogrammai droši izveidot atmiņas un piekļūt citiem 小蜗 pakalpojumiem.';
 
   @override
   String get aboutOmiApiKeys => 'Par 小蜗 API atslēgām';
@@ -4201,8 +4133,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get keyCreated => 'Atslēga izveidota';
 
   @override
-  String get keyCreatedMessage =>
-      'Jūsu jaunā atslēga ir izveidota. Lūdzu, nokopējiet to tagad. Jūs to vairs neredzēsiet.';
+  String get keyCreatedMessage => 'Jūsu jaunā atslēga ir izveidota. Lūdzu, nokopējiet to tagad. Jūs to vairs neredzēsiet.';
 
   @override
   String get keyWord => 'Atslēga';
@@ -4211,8 +4142,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get externalAppAccess => 'Ārējo lietotņu piekļuve';
 
   @override
-  String get externalAppAccessDescription =>
-      'Šīm instalētajām lietotnēm ir ārējās integrācijas, un tās var piekļūt jūsu datiem, piemēram, sarunām un atmiņām.';
+  String get externalAppAccessDescription => 'Šīm instalētajām lietotnēm ir ārējās integrācijas, un tās var piekļūt jūsu datiem, piemēram, sarunām un atmiņām.';
 
   @override
   String get noExternalAppsHaveAccess => 'Nevienai ārējai lietotnei nav piekļuves jūsu datiem.';
@@ -4233,8 +4163,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get featureComingSoon => 'Šī funkcija drīzumā būs pieejama!';
 
   @override
-  String get migrationInProgressMessage =>
-      'Migrācija notiek. Jūs nevarat mainīt aizsardzības līmeni, kamēr tā nav pabeigta.';
+  String get migrationInProgressMessage => 'Migrācija notiek. Jūs nevarat mainīt aizsardzības līmeni, kamēr tā nav pabeigta.';
 
   @override
   String get migrationFailed => 'Migrācija neizdevās';
@@ -4256,8 +4185,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get endToEndEncryption => 'Pilnīga šifrēšana';
 
   @override
-  String get dataAlwaysEncrypted =>
-      'Neatkarīgi no līmeņa, jūsu dati vienmēr ir šifrēti miera stāvoklī un pārsūtīšanas laikā.';
+  String get dataAlwaysEncrypted => 'Neatkarīgi no līmeņa, jūsu dati vienmēr ir šifrēti miera stāvoklī un pārsūtīšanas laikā.';
 
   @override
   String get readOnlyScope => 'Tikai lasīšana';
@@ -4337,8 +4265,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get submitRequest => 'Iesniegt pieprasījumu';
 
   @override
-  String get thankYouRequestUnderReview =>
-      'Paldies! Jūsu pieprasījums tiek izskatīts. Mēs jūs informēsim pēc apstiprināšanas.';
+  String get thankYouRequestUnderReview => 'Paldies! Jūsu pieprasījums tiek izskatīts. Mēs jūs informēsim pēc apstiprināšanas.';
 
   @override
   String planRemainsActiveUntil(String date) {
@@ -4376,8 +4303,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get monthlyPlanContinues => 'Jūsu pašreizējais mēneša plāns turpināsies līdz norēķinu perioda beigām';
 
   @override
-  String get paymentMethodCharged =>
-      'Jūsu esošais maksājuma veids tiks automātiski iekasēts, kad beigsies jūsu mēneša plāns';
+  String get paymentMethodCharged => 'Jūsu esošais maksājuma veids tiks automātiski iekasēts, kad beigsies jūsu mēneša plāns';
 
   @override
   String get annualSubscriptionStarts => 'Jūsu 12 mēnešu gada abonements automātiski sāksies pēc maksājuma';
@@ -4467,8 +4393,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get continueText => 'Turpināt';
 
   @override
-  String get checkoutExistingSubscription =>
-      'Jums jau ir abonements. Pārvaldiet pašreizējo abonementu, nevis sāciet jaunu.';
+  String get checkoutExistingSubscription => 'Jums jau ir abonements. Pārvaldiet pašreizējo abonementu, nevis sāciet jaunu.';
 
   @override
   String get resubscribeFirstToChangePlans => 'Lai mainītu plānu, vispirms abonējiet vēlreiz.';
@@ -4532,8 +4457,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get failedToGenerateSummaryCheckConversations =>
-      'Neizdevās izveidot kopsavilkumu. Pārliecinieties, ka jums ir sarunas par šo dienu.';
+  String get failedToGenerateSummaryCheckConversations => 'Neizdevās izveidot kopsavilkumu. Pārliecinieties, ka jums ir sarunas par šo dienu.';
 
   @override
   String get summaryNotFound => 'Kopsavilkums nav atrasts';
@@ -4709,8 +4633,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get privacyNotice => 'Privātuma paziņojums';
 
   @override
-  String get recordingsMayCaptureOthers =>
-      'Ieraksti var ierakstīt citu cilvēku balsis. Pirms iespējošanas pārliecinieties, ka esat saņēmis visu dalībnieku piekrišanu.';
+  String get recordingsMayCaptureOthers => 'Ieraksti var ierakstīt citu cilvēku balsis. Pirms iespējošanas pārliecinieties, ka esat saņēmis visu dalībnieku piekrišanu.';
 
   @override
   String get enable => 'Iespējot';
@@ -4722,8 +4645,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get on => 'Ieslēgts';
 
   @override
-  String get storeAudioDescription =>
-      'Nesenās sarunas tālrunī var atskaņot uzreiz. Iestatījumos izvēlieties, cik dienas saglabāt (1, 3, 7, 14 vai 30; pēc noklusējuma 7), 2 GB ietvaros. Audio, kas vēl nav augšupielādēts, nekad netiek dzēsts.';
+  String get storeAudioDescription => 'Nesenās sarunas tālrunī var atskaņot uzreiz. Iestatījumos izvēlieties, cik dienas saglabāt (1, 3, 7, 14 vai 30; pēc noklusējuma 7), 2 GB ietvaros. Audio, kas vēl nav augšupielādēts, nekad netiek dzēsts.';
 
   @override
   String get cloudStorageEnabled => 'Mākoņkrātuve iespējota';
@@ -4794,8 +4716,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get payments => 'Maksājumi';
 
   @override
-  String get connectPaymentMethodInfo =>
-      'Pievienojiet maksājuma metodi zemāk, lai sāktu saņemt maksājumus par savām lietotnēm.';
+  String get connectPaymentMethodInfo => 'Pievienojiet maksājuma metodi zemāk, lai sāktu saņemt maksājumus par savām lietotnēm.';
 
   @override
   String get selectedPaymentMethod => 'Izvēlētā maksājuma metode';
@@ -4822,8 +4743,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get monthlyPayouts => 'Ikmēneša maksājumi';
 
   @override
-  String get monthlyPayoutsDescription =>
-      'Saņemiet ikmēneša maksājumus tieši savā kontā, kad sasniedzat \$10 ieņēmumus';
+  String get monthlyPayoutsDescription => 'Saņemiet ikmēneša maksājumus tieši savā kontā, kad sasniedzat \$10 ieņēmumus';
 
   @override
   String get secureAndReliable => 'Drošs un uzticams';
@@ -4850,8 +4770,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectingYourStripeAccount => 'Jūsu Stripe konta savienošana';
 
   @override
-  String get stripeOnboardingInstructions =>
-      'Lūdzu, pabeidziet Stripe reģistrācijas procesu savā pārlūkprogrammā. Šī lapa tiks automātiski atjaunināta pēc pabeigšanas.';
+  String get stripeOnboardingInstructions => 'Lūdzu, pabeidziet Stripe reģistrācijas procesu savā pārlūkprogrammā. Šī lapa tiks automātiski atjaunināta pēc pabeigšanas.';
 
   @override
   String get failedTryAgain => 'Neizdevās? Mēģināt vēlreiz';
@@ -4863,8 +4782,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get successfullyConnected => 'Veiksmīgi savienots!';
 
   @override
-  String get stripeReadyForPayments =>
-      'Jūsu Stripe konts tagad ir gatavs saņemt maksājumus. Jūs varat nekavējoties sākt pelnīt no savu lietotņu pārdošanas.';
+  String get stripeReadyForPayments => 'Jūsu Stripe konts tagad ir gatavs saņemt maksājumus. Jūs varat nekavējoties sākt pelnīt no savu lietotņu pārdošanas.';
 
   @override
   String get updateStripeDetails => 'Atjaunināt Stripe informāciju';
@@ -4882,8 +4800,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get updatePayPalAccountDetails => 'Atjauniniet sava PayPal konta informāciju';
 
   @override
-  String get connectPayPalToReceivePayments =>
-      'Pievienojiet savu PayPal kontu, lai sāktu saņemt maksājumus par savām lietotnēm';
+  String get connectPayPalToReceivePayments => 'Pievienojiet savu PayPal kontu, lai sāktu saņemt maksājumus par savām lietotnēm';
 
   @override
   String get paypalEmail => 'PayPal e-pasts';
@@ -4892,8 +4809,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get paypalMeLink => 'PayPal.me saite';
 
   @override
-  String get stripeRecommendation =>
-      'Ja Stripe ir pieejams jūsu valstī, mēs ļoti iesakām to izmantot ātrākiem un vienkāršākiem maksājumiem.';
+  String get stripeRecommendation => 'Ja Stripe ir pieejams jūsu valstī, mēs ļoti iesakām to izmantot ātrākiem un vienkāršākiem maksājumiem.';
 
   @override
   String get updatePayPalDetails => 'Atjaunināt PayPal informāciju';
@@ -4945,8 +4861,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get additionalSpeechSampleRemoved => 'Papildu balss paraugs noņemts';
 
   @override
-  String get consentDataMessage =>
-      'Turpinot, jūsu sarunas, ieraksti un personiskā informācija tiks droši glabāta mūsu serveros. Jūsu audio ieraksti un transkripcijas tiek apstrādātas ar trešo pušu AI pakalpojumiem (ieskaitot Deepgram transkripcijai un OpenAI analīzei), lai sniegtu jums AI vadītus ieskatus un iespējotu visas lietotnes funkcijas.';
+  String get consentDataMessage => 'Turpinot, jūsu sarunas, ieraksti un personiskā informācija tiks droši glabāta mūsu serveros. Jūsu audio ieraksti un transkripcijas tiek apstrādātas ar trešo pušu AI pakalpojumiem (ieskaitot Deepgram transkripcijai un OpenAI analīzei), lai sniegtu jums AI vadītus ieskatus un iespējotu visas lietotnes funkcijas.';
 
   @override
   String get tasksEmptyStateMessage => 'Sāciet sarunu, lai izveidotu uzdevumu.';
@@ -4985,15 +4900,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get installOmiOnAppleWatch => 'Instalējiet 小蜗 savā\nApple Watch';
 
   @override
-  String get installOmiOnAppleWatchDescription =>
-      'Lai izmantotu Apple Watch ar 小蜗, vispirms jāinstalē 小蜗 lietotne pulkstenī.';
+  String get installOmiOnAppleWatchDescription => 'Lai izmantotu Apple Watch ar 小蜗, vispirms jāinstalē 小蜗 lietotne pulkstenī.';
 
   @override
   String get openOmiOnAppleWatch => 'Atveriet 小蜗 savā\nApple Watch';
 
   @override
-  String get openOmiOnAppleWatchDescription =>
-      '小蜗 lietotne ir instalēta jūsu Apple Watch. Atveriet to un pieskarieties Sākt.';
+  String get openOmiOnAppleWatchDescription => '小蜗 lietotne ir instalēta jūsu Apple Watch. Atveriet to un pieskarieties Sākt.';
 
   @override
   String get openWatchApp => 'Atvērt Watch lietotni';
@@ -5002,15 +4915,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get iveInstalledAndOpenedTheApp => 'Esmu instalējis un atvēris lietotni';
 
   @override
-  String get unableToOpenWatchApp =>
-      'Nevar atvērt Apple Watch lietotni. Lūdzu, manuāli atveriet Watch lietotni savā Apple Watch un instalējiet 小蜗 no sadaļas \"Pieejamās lietotnes\".';
+  String get unableToOpenWatchApp => 'Nevar atvērt Apple Watch lietotni. Lūdzu, manuāli atveriet Watch lietotni savā Apple Watch un instalējiet 小蜗 no sadaļas \"Pieejamās lietotnes\".';
 
   @override
   String get appleWatchConnectedSuccessfully => 'Apple Watch veiksmīgi savienots!';
 
   @override
-  String get appleWatchNotReachable =>
-      'Apple Watch joprojām nav sasniedzams. Lūdzu, pārliecinieties, ka 小蜗 lietotne ir atvērta jūsu pulkstenī.';
+  String get appleWatchNotReachable => 'Apple Watch joprojām nav sasniedzams. Lūdzu, pārliecinieties, ka 小蜗 lietotne ir atvērta jūsu pulkstenī.';
 
   @override
   String errorCheckingConnection(String error) {
@@ -5435,29 +5346,25 @@ class AppLocalizationsLv extends AppLocalizations {
   String get multipleSpeakersDetected => 'Konstatēti vairāki runātāji';
 
   @override
-  String get multipleSpeakersDescription =>
-      'Izskatās, ka ierakstā ir vairāki runātāji. Pārliecinieties, ka atrodaties klusā vietā, un mēģiniet vēlreiz.';
+  String get multipleSpeakersDescription => 'Izskatās, ka ierakstā ir vairāki runātāji. Pārliecinieties, ka atrodaties klusā vietā, un mēģiniet vēlreiz.';
 
   @override
   String get invalidRecordingDetected => 'Konstatēts nederīgs ieraksts';
 
   @override
-  String get notEnoughSpeechDescription =>
-      'Netika konstatēta pietiekama runa. Lūdzu, runājiet vairāk un mēģiniet vēlreiz.';
+  String get notEnoughSpeechDescription => 'Netika konstatēta pietiekama runa. Lūdzu, runājiet vairāk un mēģiniet vēlreiz.';
 
   @override
   String get speechDurationDescription => 'Pārliecinieties, ka runājat vismaz 5 sekundes un ne vairāk kā 90.';
 
   @override
-  String get connectionLostDescription =>
-      'Savienojums tika pārtraukts. Lūdzu, pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
+  String get connectionLostDescription => 'Savienojums tika pārtraukts. Lūdzu, pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
 
   @override
   String get howToTakeGoodSample => 'Kā iegūt labu paraugu?';
 
   @override
-  String get goodSampleInstructions =>
-      '1. Pārliecinieties, ka atrodaties klusā vietā.\n2. Runājiet skaidri un dabiski.\n3. Pārliecinieties, ka ierīce atrodas dabiskā stāvoklī uz kakla.\n\nPēc izveides vienmēr varat to uzlabot vai izveidot no jauna.';
+  String get goodSampleInstructions => '1. Pārliecinieties, ka atrodaties klusā vietā.\n2. Runājiet skaidri un dabiski.\n3. Pārliecinieties, ka ierīce atrodas dabiskā stāvoklī uz kakla.\n\nPēc izveides vienmēr varat to uzlabot vai izveidot no jauna.';
 
   @override
   String get noDeviceConnectedUseMic => 'Nav pievienota neviena ierīce. Tiks izmantots tālruņa mikrofons.';
@@ -5520,12 +5427,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get howItWorks => 'Kā tas darbojas';
 
   @override
-  String get dailyScoreExplanation =>
-      'Jūsu dienas rezultāts balstās uz uzdevumu izpildi. Pabeidziet uzdevumus, lai uzlabotu rezultātu!';
+  String get dailyScoreExplanation => 'Jūsu dienas rezultāts balstās uz uzdevumu izpildi. Pabeidziet uzdevumus, lai uzlabotu rezultātu!';
 
   @override
-  String get notificationFrequencyDescription =>
-      'Kontrolējiet, cik bieži 小蜗 sūta jums proaktīvus paziņojumus un atgādinājumus.';
+  String get notificationFrequencyDescription => 'Kontrolējiet, cik bieži 小蜗 sūta jums proaktīvus paziņojumus un atgādinājumus.';
 
   @override
   String get sliderOff => 'Izslēgts';
@@ -5539,8 +5444,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get failedToGenerateSummary =>
-      'Neizdevās izveidot kopsavilkumu. Pārliecinieties, ka jums ir sarunas par šo dienu.';
+  String get failedToGenerateSummary => 'Neizdevās izveidot kopsavilkumu. Pārliecinieties, ka jums ir sarunas par šo dienu.';
 
   @override
   String get recap => 'Kopsavilkums';
@@ -5616,8 +5520,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get selectApp => 'Izvēlēties lietotni';
 
   @override
-  String get noChatAppsEnabled =>
-      'Nav iespējotas tērzēšanas lietotnes.\nPieskarieties \"Iespējot lietotnes\", lai pievienotu.';
+  String get noChatAppsEnabled => 'Nav iespējotas tērzēšanas lietotnes.\nPieskarieties \"Iespējot lietotnes\", lai pievienotu.';
 
   @override
   String get disable => 'Atspējot';
@@ -5731,8 +5634,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get recordings => 'Ieraksti';
 
   @override
-  String get enableRemindersAccess =>
-      'Lūdzu, iespējojiet piekļuvi atgādinājumiem Iestatījumos, lai izmantotu Apple Atgādinājumus';
+  String get enableRemindersAccess => 'Lūdzu, iespējojiet piekļuvi atgādinājumiem Iestatījumos, lai izmantotu Apple Atgādinājumus';
 
   @override
   String todayAtTime(String time) {
@@ -5787,8 +5689,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get webhookUrlNotSet => 'Webhook URL nav iestatīts';
 
   @override
-  String get setWebhookUrlInSettings =>
-      'Lūdzu, iestatiet webhook URL izstrādātāja iestatījumos, lai izmantotu šo funkciju.';
+  String get setWebhookUrlInSettings => 'Lūdzu, iestatiet webhook URL izstrādātāja iestatījumos, lai izmantotu šo funkciju.';
 
   @override
   String get sendWebUrl => 'Sūtīt tīmekļa URL';
@@ -5862,15 +5763,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get cloudProvider => 'Mākoņa nodrošinātājs';
 
   @override
-  String get premiumMinutesInfo =>
-      '300 premium minūtes mēnesī. Neierobežotai bezmaksas transkripcijai izvēlieties “Ierīcē”.';
+  String get premiumMinutesInfo => '300 premium minūtes mēnesī. Neierobežotai bezmaksas transkripcijai izvēlieties “Ierīcē”.';
 
   @override
   String get viewUsage => 'Skatīt lietojumu';
 
   @override
-  String get localProcessingInfo =>
-      'Audio tiek apstrādāts lokāli. Darbojas bezsaistē, privātāk, bet patērē vairāk akumulatora.';
+  String get localProcessingInfo => 'Audio tiek apstrādāts lokāli. Darbojas bezsaistē, privātāk, bet patērē vairāk akumulatora.';
 
   @override
   String get model => 'Modelis';
@@ -5879,15 +5778,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get performanceWarning => 'Veiktspējas brīdinājums';
 
   @override
-  String get largeModelWarning =>
-      'Šis modelis ir liels un var izraisīt lietotnes avāriju vai ļoti lēnu darbību mobilajās ierīcēs.\n\nIeteicams izvēlēties \"small\" vai \"base\".';
+  String get largeModelWarning => 'Šis modelis ir liels un var izraisīt lietotnes avāriju vai ļoti lēnu darbību mobilajās ierīcēs.\n\nIeteicams izvēlēties \"small\" vai \"base\".';
 
   @override
   String get usingNativeIosSpeech => 'Tiek izmantota vietējā iOS runas atpazīšana';
 
   @override
-  String get noModelDownloadRequired =>
-      'Tiks izmantots jūsu ierīces sākotnējais runas dzinējs. Modeļa lejupielāde nav nepieciešama.';
+  String get noModelDownloadRequired => 'Tiks izmantots jūsu ierīces sākotnējais runas dzinējs. Modeļa lejupielāde nav nepieciešama.';
 
   @override
   String get modelReady => 'Modelis gatavs';
@@ -5944,12 +5841,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get batteryDrainSignificantly => 'Akumulatora izlāde ievērojami palielināsies.';
 
   @override
-  String get premiumMinutesMonth =>
-      '300 premium minūtes mēnesī. Neierobežotai bezmaksas transkripcijai izvēlieties “Ierīcē”. ';
+  String get premiumMinutesMonth => '300 premium minūtes mēnesī. Neierobežotai bezmaksas transkripcijai izvēlieties “Ierīcē”. ';
 
   @override
-  String get audioProcessedLocally =>
-      'Audio tiek apstrādāts lokāli. Darbojas bezsaistē, privātāk, bet patērē vairāk akumulatora.';
+  String get audioProcessedLocally => 'Audio tiek apstrādāts lokāli. Darbojas bezsaistē, privātāk, bet patērē vairāk akumulatora.';
 
   @override
   String get languageLabel => 'Valoda';
@@ -5958,12 +5853,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get modelLabel => 'Modelis';
 
   @override
-  String get modelTooLargeWarning =>
-      'Šis modelis ir liels un var izraisīt lietotnes avāriju vai ļoti lēnu darbību mobilajās ierīcēs.\n\nIeteicams small vai base.';
+  String get modelTooLargeWarning => 'Šis modelis ir liels un var izraisīt lietotnes avāriju vai ļoti lēnu darbību mobilajās ierīcēs.\n\nIeteicams small vai base.';
 
   @override
-  String get nativeEngineNoDownload =>
-      'Tiks izmantots jūsu ierīces vietējais runas dzinējs. Modeļa lejupielāde nav nepieciešama.';
+  String get nativeEngineNoDownload => 'Tiks izmantots jūsu ierīces vietējais runas dzinējs. Modeļa lejupielāde nav nepieciešama.';
 
   @override
   String modelReadyWithName(String model) {
@@ -5999,8 +5892,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get omiTranscriptionOptimized =>
-      '小蜗 tiešraides transkripcija ir veidota reāllaika sarunām un norāda, kurš ko teica.';
+  String get omiTranscriptionOptimized => '小蜗 tiešraides transkripcija ir veidota reāllaika sarunām un norāda, kurš ko teica.';
 
   @override
   String get reset => 'Atiestatīt';
@@ -6220,8 +6112,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get buildingKnowledgeGraphFromMemories => 'Veido zināšanu grafu no atmiņām…';
 
   @override
-  String get knowledgeGraphWillBuildAutomatically =>
-      'Jūsu zināšanu grafs tiks izveidots automātiski, kad veidosiet jaunas atmiņas.';
+  String get knowledgeGraphWillBuildAutomatically => 'Jūsu zināšanu grafs tiks izveidots automātiski, kad veidosiet jaunas atmiņas.';
 
   @override
   String get buildGraphButton => 'Izveidot grafu';
@@ -6457,8 +6348,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get failedToLoadContacts => 'Neizdevās ielādēt kontaktus';
 
   @override
-  String get failedToPrepareConversationForSharing =>
-      'Neizdevās sagatavot sarunu kopīgošanai. Lūdzu, mēģiniet vēlreiz.';
+  String get failedToPrepareConversationForSharing => 'Neizdevās sagatavot sarunu kopīgošanai. Lūdzu, mēģiniet vēlreiz.';
 
   @override
   String get couldNotOpenSmsApp => 'Neizdevās atvērt SMS lietotni. Lūdzu, mēģiniet vēlreiz.';
@@ -6513,8 +6403,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get downloadingAudioFromSdCard => 'Lejupielādē audio no ierīces SD kartes';
 
   @override
-  String get transferRequiredDescription =>
-      'Šis ieraksts ir saglabāts jūsu ierīces SD kartē. Pārsūtiet to uz tālruni, lai atskaņotu vai kopīgotu.';
+  String get transferRequiredDescription => 'Šis ieraksts ir saglabāts jūsu ierīces SD kartē. Pārsūtiet to uz tālruni, lai atskaņotu vai kopīgotu.';
 
   @override
   String get cancelTransfer => 'Atcelt pārsūtīšanu';
@@ -6591,8 +6480,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get bleSpeed => '~30 KB/s caur BLE';
 
   @override
-  String get bluetoothMethodDescription =>
-      'Izmanto standarta Bluetooth Low Energy savienojumu. Lēnāk, bet neietekmē WiFi savienojumu.';
+  String get bluetoothMethodDescription => 'Izmanto standarta Bluetooth Low Energy savienojumu. Lēnāk, bet neietekmē WiFi savienojumu.';
 
   @override
   String get selected => 'Atlasīts';
@@ -6638,12 +6526,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get appDeleteFailed => 'Neizdevās izdzēst lietotni. Lūdzu, mēģiniet vēlāk.';
 
   @override
-  String get appVisibilityChangedSuccessfully =>
-      'Lietotnes redzamība veiksmīgi mainīta. Var paiet dažas minūtes, līdz izmaiņas stājas spēkā.';
+  String get appVisibilityChangedSuccessfully => 'Lietotnes redzamība veiksmīgi mainīta. Var paiet dažas minūtes, līdz izmaiņas stājas spēkā.';
 
   @override
-  String get errorActivatingAppIntegration =>
-      'Kļūda, aktivizējot lietotni. Ja tā ir integrācijas lietotne, pārliecinieties, ka iestatīšana ir pabeigta.';
+  String get errorActivatingAppIntegration => 'Kļūda, aktivizējot lietotni. Ja tā ir integrācijas lietotne, pārliecinieties, ka iestatīšana ir pabeigta.';
 
   @override
   String get errorUpdatingAppStatus => 'Atjauninot lietotnes statusu, radās kļūda.';
@@ -6723,8 +6609,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get nameMustBeAtLeast3Characters => 'Nosaukumam jābūt vismaz 3 rakstzīmēm';
 
   @override
-  String get conversationPromptHint =>
-      'piem., Izvelciet uzdevumus, pieņemtos lēmumus un galvenos secinājumus no sarunas.';
+  String get conversationPromptHint => 'piem., Izvelciet uzdevumus, pieņemtos lēmumus un galvenos secinājumus no sarunas.';
 
   @override
   String get pleaseEnterAppPrompt => 'Lūdzu, ievadiet uzvedni savai lietotnei';
@@ -6911,19 +6796,16 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get planUpgradeScheduledMessage =>
-      'Jaunināšana ieplānota! Jūsu mēneša plāns turpinās līdz norēķinu perioda beigām, pēc tam automātiski pārslēgsies uz gada plānu.';
+  String get planUpgradeScheduledMessage => 'Jaunināšana ieplānota! Jūsu mēneša plāns turpinās līdz norēķinu perioda beigām, pēc tam automātiski pārslēgsies uz gada plānu.';
 
   @override
   String get couldNotSchedulePlanChange => 'Nevarēja ieplānot plāna maiņu. Lūdzu, mēģiniet vēlreiz.';
 
   @override
-  String get subscriptionReactivatedDefault =>
-      'Jūsu abonements ir atkārtoti aktivizēts! Šobrīd maksājuma nav - jums tiks izrakstīts rēķins pašreizējā perioda beigās.';
+  String get subscriptionReactivatedDefault => 'Jūsu abonements ir atkārtoti aktivizēts! Šobrīd maksājuma nav - jums tiks izrakstīts rēķins pašreizējā perioda beigās.';
 
   @override
-  String get subscriptionSuccessfulCharged =>
-      'Abonements veiksmīgs! Jums tika iekasēta maksa par jauno norēķinu periodu.';
+  String get subscriptionSuccessfulCharged => 'Abonements veiksmīgs! Jums tika iekasēta maksa par jauno norēķinu periodu.';
 
   @override
   String get couldNotProcessSubscription => 'Nevarēja apstrādāt abonementu. Lūdzu, mēģiniet vēlreiz.';
@@ -7034,8 +6916,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get successfullyConnectedGoogleTasks => 'Veiksmīgi savienots ar Google Tasks!';
 
   @override
-  String get failedToConnectGoogleTasksRetry =>
-      'Neizdevās izveidot savienojumu ar Google Tasks. Lūdzu, mēģiniet vēlreiz.';
+  String get failedToConnectGoogleTasksRetry => 'Neizdevās izveidot savienojumu ar Google Tasks. Lūdzu, mēģiniet vēlreiz.';
 
   @override
   String get successfullyConnectedClickUp => 'Veiksmīgi savienots ar ClickUp!';
@@ -7077,15 +6958,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get authFailedToSignInWithApple => 'Neizdevās pierakstīties ar Apple, lūdzu, mēģiniet vēlreiz.';
 
   @override
-  String get authAppleSignInFailedUseGoogle =>
-      'Pierakstīšanās ar Apple neizdevās. Mēģiniet vēlreiz vai turpiniet ar Google.';
+  String get authAppleSignInFailedUseGoogle => 'Pierakstīšanās ar Apple neizdevās. Mēģiniet vēlreiz vai turpiniet ar Google.';
 
   @override
   String get authFailedToRetrieveToken => 'Neizdevās iegūt Firebase marķieri, lūdzu, mēģiniet vēlreiz.';
 
   @override
-  String get authUnexpectedErrorFirebase =>
-      'Neparedzēta kļūda pierakstīšanās laikā, Firebase kļūda, lūdzu, mēģiniet vēlreiz.';
+  String get authUnexpectedErrorFirebase => 'Neparedzēta kļūda pierakstīšanās laikā, Firebase kļūda, lūdzu, mēģiniet vēlreiz.';
 
   @override
   String get authUnexpectedError => 'Neparedzēta kļūda pierakstīšanās laikā, lūdzu, mēģiniet vēlreiz';
@@ -7097,15 +6976,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get accountAddSignInMethod => 'Pievienot pierakstīšanās veidu';
 
   @override
-  String get accountAddSignInMethodDetails =>
-      'Pievienojiet jaunu pierakstīšanās veidu šim 小蜗 kontam. Jūsu plāns, ieraksti un integrācijas paliks šajā kontā.';
+  String get accountAddSignInMethodDetails => 'Pievienojiet jaunu pierakstīšanās veidu šim 小蜗 kontam. Jūsu plāns, ieraksti un integrācijas paliks šajā kontā.';
 
   @override
   String get accountSignInConflictTitle => 'Šis pierakstīšanās veids ir saistīts ar citu kontu';
 
   @override
-  String get accountSignInConflictDetails =>
-      'Jūs joprojām esat pierakstījies šajā kontā. Katrs 小蜗 konts saglabā savu plānu, ierakstus un integrācijas.';
+  String get accountSignInConflictDetails => 'Jūs joprojām esat pierakstījies šajā kontā. Katrs 小蜗 konts saglabā savu plānu, ierakstus un integrācijas.';
 
   @override
   String get accountSignInMethodAdded => 'Pierakstīšanās veids pievienots';
@@ -7120,8 +6997,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onboardingBluetoothRequired => 'Bluetooth atļauja ir nepieciešama, lai izveidotu savienojumu ar ierīci.';
 
   @override
-  String get onboardingBluetoothDeniedSystemPrefs =>
-      'Bluetooth atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumos.';
+  String get onboardingBluetoothDeniedSystemPrefs => 'Bluetooth atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumos.';
 
   @override
   String onboardingBluetoothStatusCheckPrefs(String status) {
@@ -7134,12 +7010,10 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onboardingNotificationDeniedSystemPrefs =>
-      'Paziņojumu atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumos.';
+  String get onboardingNotificationDeniedSystemPrefs => 'Paziņojumu atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumos.';
 
   @override
-  String get onboardingNotificationDeniedNotifications =>
-      'Paziņojumu atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumi > Paziņojumi.';
+  String get onboardingNotificationDeniedNotifications => 'Paziņojumu atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumi > Paziņojumi.';
 
   @override
   String onboardingNotificationStatusCheckPrefs(String status) {
@@ -7152,15 +7026,13 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onboardingLocationGrantInSettings =>
-      'Lūdzu, piešķiriet atrašanās vietas atļauju Iestatījumi > Privātums un drošība > Atrašanās vietas pakalpojumi';
+  String get onboardingLocationGrantInSettings => 'Lūdzu, piešķiriet atrašanās vietas atļauju Iestatījumi > Privātums un drošība > Atrašanās vietas pakalpojumi';
 
   @override
   String get onboardingMicrophoneRequired => 'Ierakstīšanai ir nepieciešama mikrofona atļauja.';
 
   @override
-  String get onboardingMicrophoneDenied =>
-      'Mikrofona atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumi > Privātums un drošība > Mikrofons.';
+  String get onboardingMicrophoneDenied => 'Mikrofona atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumi > Privātums un drošība > Mikrofons.';
 
   @override
   String onboardingMicrophoneStatusCheckPrefs(String status) {
@@ -7173,12 +7045,10 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onboardingScreenCaptureRequired =>
-      'Sistēmas audio ierakstīšanai ir nepieciešama ekrāna tveršanas atļauja.';
+  String get onboardingScreenCaptureRequired => 'Sistēmas audio ierakstīšanai ir nepieciešama ekrāna tveršanas atļauja.';
 
   @override
-  String get onboardingScreenCaptureDenied =>
-      'Ekrāna tveršanas atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumi > Privātums un drošība > Ekrāna ierakstīšana.';
+  String get onboardingScreenCaptureDenied => 'Ekrāna tveršanas atļauja noraidīta. Lūdzu, piešķiriet atļauju Sistēmas iestatījumi > Privātums un drošība > Ekrāna ierakstīšana.';
 
   @override
   String onboardingScreenCaptureStatusCheckPrefs(String status) {
@@ -7231,8 +7101,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get msgPhotosPermissionDenied =>
-      'Fotoattēlu atļauja liegta. Lūdzu, atļaujiet piekļuvi fotoattēliem, lai atlasītu attēlus';
+  String get msgPhotosPermissionDenied => 'Fotoattēlu atļauja liegta. Lūdzu, atļaujiet piekļuvi fotoattēliem, lai atlasītu attēlus';
 
   @override
   String get msgSelectImagesGenericError => 'Kļūda atlasot attēlus. Lūdzu, mēģiniet vēlreiz.';
@@ -7745,15 +7614,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingTitleOmi => 'Ieslēdziet 小蜗';
 
   @override
-  String get pairingDescOmi =>
-      'Spiediet pogu, līdz 小蜗 novibrē. Sarkana gaisma nozīmē, ka ierīce ir ieslēgta un gatava savienošanai pārī.';
+  String get pairingDescOmi => 'Spiediet pogu, līdz 小蜗 novibrē. Sarkana gaisma nozīmē, ka ierīce ir ieslēgta un gatava savienošanai pārī.';
 
   @override
   String get pairingTitleOmiDevkit => 'Ieslēdziet 小蜗 DevKit savienošanas režīmā';
 
   @override
-  String get pairingDescOmiDevkit =>
-      'Nospiediet pogu vienu reizi, lai ieslēgtu. LED mirgos violeti savienošanas režīmā.';
+  String get pairingDescOmiDevkit => 'Nospiediet pogu vienu reizi, lai ieslēgtu. LED mirgos violeti savienošanas režīmā.';
 
   @override
   String get pairingTitleOmiGlass => 'Ieslēdziet Omi Glass';
@@ -7765,8 +7632,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingTitlePlaudNote => 'Ieslēdziet Plaud Note savienošanas režīmā';
 
   @override
-  String get pairingDescPlaudNote =>
-      'Nospiediet un turiet sānu pogu 2 sekundes. Sarkanais LED mirgos, kad ierīce ir gatava savienošanai.';
+  String get pairingDescPlaudNote => 'Nospiediet un turiet sānu pogu 2 sekundes. Sarkanais LED mirgos, kad ierīce ir gatava savienošanai.';
 
   @override
   String get pairingTitleBee => 'Ieslēdziet Bee savienošanas režīmā';
@@ -7778,15 +7644,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingTitleLimitless => 'Ieslēdziet Limitless savienošanas režīmā';
 
   @override
-  String get pairingDescLimitless =>
-      'Kad redzama jebkura gaisma, nospiediet vienu reizi, tad nospiediet un turiet, līdz ierīce rāda rozā gaismu, tad atlaidiet.';
+  String get pairingDescLimitless => 'Kad redzama jebkura gaisma, nospiediet vienu reizi, tad nospiediet un turiet, līdz ierīce rāda rozā gaismu, tad atlaidiet.';
 
   @override
   String get pairingTitleFriendPendant => 'Ieslēdziet Friend Pendant savienošanas režīmā';
 
   @override
-  String get pairingDescFriendPendant =>
-      'Nospiediet pogu uz kulona, lai to ieslēgtu. Tas automātiski pārslēgsies savienošanas režīmā.';
+  String get pairingDescFriendPendant => 'Nospiediet pogu uz kulona, lai to ieslēgtu. Tas automātiski pārslēgsies savienošanas režīmā.';
 
   @override
   String get pairingTitleFieldy => 'Ieslēdziet Fieldy savienošanas režīmā';
@@ -7798,8 +7662,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingTitleAppleWatch => 'Pievienojiet Apple Watch';
 
   @override
-  String get pairingDescAppleWatch =>
-      'Instalējiet un atveriet 小蜗 lietotni savā Apple Watch, tad pieskarieties Savienot lietotnē.';
+  String get pairingDescAppleWatch => 'Instalējiet un atveriet 小蜗 lietotni savā Apple Watch, tad pieskarieties Savienot lietotnē.';
 
   @override
   String get pairingTitleNeoOne => 'Ieslēdziet Neo One savienošanas režīmā';
@@ -7875,8 +7738,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get wifiConfiguration => 'WiFi konfigurācija';
 
   @override
-  String get wifiConfigurationSubtitle =>
-      'Ievadiet WiFi akreditācijas datus, lai ierīce varētu lejupielādēt programmaparatūru.';
+  String get wifiConfigurationSubtitle => 'Ievadiet WiFi akreditācijas datus, lai ierīce varētu lejupielādēt programmaparatūru.';
 
   @override
   String get networkNameSsid => 'Tīkla nosaukums (SSID)';
@@ -7920,8 +7782,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get switchAndRestart => 'Pārslēgt';
 
   @override
-  String get stagingDisclaimer =>
-      'Testa vide var būt nestabila, ar nevienmērīgu veiktspēju, un dati var tikt zaudēti. Tikai testēšanai.';
+  String get stagingDisclaimer => 'Testa vide var būt nestabila, ar nevienmērīgu veiktspēju, un dati var tikt zaudēti. Tikai testēšanai.';
 
   @override
   String get apiEnvSavedRestartRequired => 'Saglabāts. Aizveriet un atveriet lietotni vēlreiz, lai piemērotu izmaiņas.';
@@ -8150,8 +8011,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get phoneCallsUnlimitedOnly => 'Tālruņa zvani caur 小蜗';
 
   @override
-  String get phoneCallsUpsellSubtitle =>
-      'Veiciet zvanus caur 小蜗 un saņemiet reāllaika transkripciju, automātiskus kopsavilkumus un daudz ko citu.';
+  String get phoneCallsUpsellSubtitle => 'Veiciet zvanus caur 小蜗 un saņemiet reāllaika transkripciju, automātiskus kopsavilkumus un daudz ko citu.';
 
   @override
   String get phoneCallsUpsellFeature1 => 'Katra zvana reāllaika transkripcija';
@@ -8228,8 +8088,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get fairUseAboutTitle => 'Par godīgu lietošanu';
 
   @override
-  String get fairUseAboutBody =>
-      '小蜗 ir paredzēts personīgām sarunām, sanāksmēm un tiešsaistes mijiedarbībai. Lietojums tiek mērīts pēc runāšanā pavadītā laika, nevis savienojuma laika. Ja jūsu lietojums ir ievērojami augstāks par parastu personīgu lietojumu, vispirms saņemsiet brīdinājumu. Turpinot intensīvu lietošanu, transkribēšana var palēnināties vai tikt ierobežota.';
+  String get fairUseAboutBody => '小蜗 ir paredzēts personīgām sarunām, sanāksmēm un tiešsaistes mijiedarbībai. Lietojums tiek mērīts pēc runāšanā pavadītā laika, nevis savienojuma laika. Ja jūsu lietojums ir ievērojami augstāks par parastu personīgu lietojumu, vispirms saņemsiet brīdinājumu. Turpinot intensīvu lietošanu, transkribēšana var palēnināties vai tikt ierobežota.';
 
   @override
   String fairUseCaseRefCopied(String caseRef) {
@@ -8267,8 +8126,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get improveConnectionTitle => 'Uzlabot savienojumu';
 
   @override
-  String get improveConnectionContent =>
-      'Mēs esam uzlabojuši veidu, kā 小蜗 paliek savienots ar jūsu ierīci. Lai to aktivizētu, dodieties uz ierīces informācijas lapu, pieskarieties \"Atvienot ierīci\" un savienojiet ierīci pārī no jauna.';
+  String get improveConnectionContent => 'Mēs esam uzlabojuši veidu, kā 小蜗 paliek savienots ar jūsu ierīci. Lai to aktivizētu, dodieties uz ierīces informācijas lapu, pieskarieties \"Atvienot ierīci\" un savienojiet ierīci pārī no jauna.';
 
   @override
   String get improveConnectionAction => 'Sapratu';
@@ -8323,12 +8181,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get cancelSyncQuestion => 'Atcelt sinhronizāciju?';
 
   @override
-  String get phoneStorageDesc =>
-      'Kad 小蜗 atkārtoti pieslēdzas, ieraksti automātiski tiek pārsūtīti uz jūsu tālruni pirms augšupielādes.';
+  String get phoneStorageDesc => 'Kad 小蜗 atkārtoti pieslēdzas, ieraksti automātiski tiek pārsūtīti uz jūsu tālruni pirms augšupielādes.';
 
   @override
-  String get cloudStorageDesc =>
-      'Pēc augšupielādes jūsu ieraksti tiek apstrādāti un transkribēti. Sarunas būs pieejamas minūtes laikā.';
+  String get cloudStorageDesc => 'Pēc augšupielādes jūsu ieraksti tiek apstrādāti un transkribēti. Sarunas būs pieejamas minūtes laikā.';
 
   @override
   String get tipKeepPhoneNearby => 'Turiet tālruni tuvumā ātrākai sinhronizācijai';
@@ -8352,12 +8208,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get permissionEnable => 'Iespējot';
 
   @override
-  String get permissionsPageDescription =>
-      '小蜗 izmanto šīs atļaujas, lai savienotos ar jūsu ierīci, ierakstītu audio, turpinātu darbu fonā, sūtītu atgādinājumus un atzīmētu, kur notika sarunas.';
+  String get permissionsPageDescription => '小蜗 izmanto šīs atļaujas, lai savienotos ar jūsu ierīci, ierakstītu audio, turpinātu darbu fonā, sūtītu atgādinājumus un atzīmētu, kur notika sarunas.';
 
   @override
-  String get permissionsRequiredDescription =>
-      '小蜗 ir nepieciešamas dažas atļaujas, lai pareizi darbotos. Lūdzu, piešķiriet tās, lai turpinātu.';
+  String get permissionsRequiredDescription => '小蜗 ir nepieciešamas dažas atļaujas, lai pareizi darbotos. Lūdzu, piešķiriet tās, lai turpinātu.';
 
   @override
   String get permissionsSetupTitle => 'Iegūstiet vislabāko pieredzi';
@@ -8621,12 +8475,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get listeningTranscriptWillAppear => 'Klausos… šeit parādīsies transkripcija.';
 
   @override
-  String get recordingOfflineTranscriptWillCatchUp =>
-      'Ieraksta bezsaistē — transkripcija tiks papildināta, kad atkal būsiet tiešsaistē.';
+  String get recordingOfflineTranscriptWillCatchUp => 'Ieraksta bezsaistē — transkripcija tiks papildināta, kad atkal būsiet tiešsaistē.';
 
   @override
-  String get transcriptionUnavailableRecordingSaved =>
-      'Transkripcija nav pieejama — ierakstīšana turpinās, un jūsu audio tiek saglabāts.';
+  String get transcriptionUnavailableRecordingSaved => 'Transkripcija nav pieejama — ierakstīšana turpinās, un jūsu audio tiek saglabāts.';
 
   @override
   String get captureNoAudioFromPendant => 'No kulona nav audio';
@@ -8644,8 +8496,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get enableLocationTitle => 'Iespējot atrašanās vietu';
 
   @override
-  String get enableLocationDescription =>
-      'Atrašanās vietas atļauja ir nepieciešama, lai atrastu tuvumā esošās Bluetooth ierīces.';
+  String get enableLocationDescription => 'Atrašanās vietas atļauja ir nepieciešama, lai atrastu tuvumā esošās Bluetooth ierīces.';
 
   @override
   String get voiceRecordingFound => 'Ieraksts atrasts';
@@ -8666,8 +8517,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firmwareWarningTitle => 'Svarīgi: Izlasiet pirms atjaunināšanas';
 
   @override
-  String get firmwareFormatWarning =>
-      'Šī programmaparatūra formatēs SD karti. Lūdzu, pārliecinieties, ka visi bezsaistes dati ir sinhronizēti pirms jaunināšanas.\n\nJa pēc šīs versijas instalēšanas redzat mirgojoššu sarkanu gaismu, neuztraucieties. Vienkārši pievienojiet ierīci lietotnei, un tai vajadzētu kļūt zilai. Sarkanā gaisma nozīmē, ka ierīces pulkstenis vēl nav sinhronizēts.';
+  String get firmwareFormatWarning => 'Šī programmaparatūra formatēs SD karti. Lūdzu, pārliecinieties, ka visi bezsaistes dati ir sinhronizēti pirms jaunināšanas.\n\nJa pēc šīs versijas instalēšanas redzat mirgojoššu sarkanu gaismu, neuztraucieties. Vienkārši pievienojiet ierīci lietotnei, un tai vajadzētu kļūt zilai. Sarkanā gaisma nozīmē, ka ierīces pulkstenis vēl nav sinhronizēts.';
 
   @override
   String get continueAnyway => 'Turpināt';
@@ -8687,8 +8537,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get tasksMarkComplete => 'Atzīmēts kā pabeigts';
 
   @override
-  String get appleHealthManageNote =>
-      '小蜗 piekļūst Apple Health, izmantojot Apple HealthKit ietvaru. Piekļuvi varat atsaukt jebkurā laikā iOS iestatījumos.';
+  String get appleHealthManageNote => '小蜗 piekļūst Apple Health, izmantojot Apple HealthKit ietvaru. Piekļuvi varat atsaukt jebkurā laikā iOS iestatījumos.';
 
   @override
   String get appleHealthConnectCta => 'Pievienot Apple Health';
@@ -8721,8 +8570,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get appleHealthDeniedTitle => 'Piekļuve Apple Health liegta';
 
   @override
-  String get appleHealthDeniedBody =>
-      '小蜗 nav atļaujas lasīt jūsu Apple Health datus. Iespējojiet: iOS Iestatījumi → Privātums un drošība → Health → 小蜗.';
+  String get appleHealthDeniedBody => '小蜗 nav atļaujas lasīt jūsu Apple Health datus. Iespējojiet: iOS Iestatījumi → Privātums un drošība → Health → 小蜗.';
 
   @override
   String get deleteFlowReasonTitle => 'Kāpēc tu aizej?';
@@ -8758,15 +8606,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deletePauseInsteadSubtitle => 'Pārtrauciet ierakstīšanu un saglabājiet visu. Atgriezieties jebkurā laikā.';
 
   @override
-  String get deletePauseRecordingLine =>
-      'Ierakstīšana tiks apturēta. Kamēr nebūsiet klāt, nekas jauns netiks ierakstīts.';
+  String get deletePauseRecordingLine => 'Ierakstīšana tiks apturēta. Kamēr nebūsiet klāt, nekas jauns netiks ierakstīts.';
 
   @override
   String get deletePauseKeepLine => 'Jūsu atmiņas, sarunas un lietotnes paliks tieši tādas, kādas tās ir.';
 
   @override
-  String get deletePauseReturnLine =>
-      'Jūs paliksiet pierakstījies. Atsāciet ierakstīšanu jebkurā laikā. Jūsu abonements nemainīsies.';
+  String get deletePauseReturnLine => 'Jūs paliksiet pierakstījies. Atsāciet ierakstīšanu jebkurā laikā. Jūsu abonements nemainīsies.';
 
   @override
   String get pauseOmiButton => 'Pauzēt 小蜗';
@@ -8943,8 +8789,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get chatQuotaSubtitle => 'AI chat messages used with 小蜗 this month.';
 
   @override
-  String get chatQuotaExceededReply =>
-      'Jūs esat sasniedzis savu mēneša limitu. Jauniniet, lai turpinātu tērzēt ar 小蜗 bez ierobežojumiem.';
+  String get chatQuotaExceededReply => 'Jūs esat sasniedzis savu mēneša limitu. Jauniniet, lai turpinātu tērzēt ar 小蜗 bez ierobežojumiem.';
 
   @override
   String get voiceResponseAudio => 'Lasīt 小蜗 atbildi skaļi';
@@ -9055,8 +8900,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deleteRecapConfirmTitle => 'Dzēst šo kopsavilkumu?';
 
   @override
-  String get deleteRecapConfirmBody =>
-      'Šis kopsavilkums tiks neatgriezeniski noņemts. Tās dienas oriģinālās sarunas netiks ietekmētas.';
+  String get deleteRecapConfirmBody => 'Šis kopsavilkums tiks neatgriezeniski noņemts. Tās dienas oriģinālās sarunas netiks ietekmētas.';
 
   @override
   String get deleteRecapAction => 'Dzēst';
@@ -9098,8 +8942,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deleteWhileProcessingTitle => 'Vēl tiek apstrādāts';
 
   @override
-  String get deleteWhileProcessingMessage =>
-      'Šis ieraksts jau ir augšupielādēts, un 小蜗 to apstrādā. Dzēšot šeit, tiek noņemta tālrunī esošā kopija. Ja apstrāde neizdosies, 小蜗 nevarēs mēģināt vēlreiz no šī tālruņa.';
+  String get deleteWhileProcessingMessage => 'Šis ieraksts jau ir augšupielādēts, un 小蜗 to apstrādā. Dzēšot šeit, tiek noņemta tālrunī esošā kopija. Ja apstrāde neizdosies, 小蜗 nevarēs mēģināt vēlreiz no šī tālruņa.';
 
   @override
   String get syncCardAllBackedUp => 'Visi ieraksti sinhronizēti';
@@ -9135,8 +8978,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get syncFlowIntro =>
-      'Ieraksti tiek pārsūtīti no jūsu ierīces uz šo tālruni un saglabāti lokāli, pēc tam augšupielādēti 小蜗 serverī, kur tie tiek transkribēti un pārveidoti par sarunām.';
+  String get syncFlowIntro => 'Ieraksti tiek pārsūtīti no jūsu ierīces uz šo tālruni un saglabāti lokāli, pēc tam augšupielādēti 小蜗 serverī, kur tie tiek transkribēti un pārveidoti par sarunām.';
 
   @override
   String get syncStepUpload => 'Sinhronizēt';
@@ -9157,8 +8999,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get syncStepBackedUpDesc => 'Atrodi to sadaļā Sarunas';
 
   @override
-  String get syncFailureFootnote =>
-      'Ja apstrāde neizdodas, ieraksts tiek automātiski mēģināts vēlreiz nākamajā sinhronizācijā.';
+  String get syncFailureFootnote => 'Ja apstrāde neizdodas, ieraksts tiek automātiski mēģināts vēlreiz nākamajā sinhronizācijā.';
 
   @override
   String get syncStatusConversationCreated => 'Saruna izveidota';
@@ -9195,15 +9036,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get syncProcessingBackgroundHint => 'Tas turpinās fonā — varat pamest šo ekrānu.';
 
   @override
-  String get syncCardRateLimited =>
-      'Sasniegts godīgas lietošanas ierobežojums — sinhronizācija turpināsies automātiski';
+  String get syncCardRateLimited => 'Sasniegts godīgas lietošanas ierobežojums — sinhronizācija turpināsies automātiski';
 
   @override
   String get syncCardThrottlePaused => 'Sinhronizācija īslaicīgi apturēta — tā atsāksies automātiski';
 
   @override
-  String get syncCardBackendBusy =>
-      '小蜗 serveri ir noslogoti — jūsu ieraksti tiks sinhronizēti, tiklīdz atbrīvosies jauda';
+  String get syncCardBackendBusy => '小蜗 serveri ir noslogoti — jūsu ieraksti tiks sinhronizēti, tiklīdz atbrīvosies jauda';
 
   @override
   String get unableToDetermineFirmwareVersion => 'Nevar noteikt pašreizējo programmaparatūras versiju';
@@ -9242,8 +9081,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get backgroundModeDescription => 'Saglabājiet 小蜗 ierakstīšanu pat tad, kad lietotne ir pilnībā aizvērta.';
 
   @override
-  String get backgroundModeUnavailable =>
-      'Fona režīms nav pieejams, jo nav pievienota saderīga ierīce. Pievienojiet 小蜗, OpenGlass vai Friend Pendant ierīci, lai izmantotu šo funkciju.';
+  String get backgroundModeUnavailable => 'Fona režīms nav pieejams, jo nav pievienota saderīga ierīce. Pievienojiet 小蜗, OpenGlass vai Friend Pendant ierīci, lai izmantotu šo funkciju.';
 
   @override
   String get regenerateRecap => 'Atjaunot kopsavilkumu';
@@ -9264,34 +9102,28 @@ class AppLocalizationsLv extends AppLocalizations {
   String get syncCustomSttWarningTitle => 'Sinhronizācija izmanto 小蜗 transkripciju';
 
   @override
-  String get syncCustomSttWarningMessage =>
-      'Jūs izmantojat savu transkripcijas pakalpojumu. Šo ierakstu sinhronizēšana tos transkribē 小蜗 serveros, un tie tiek ieskaitīti jūsu plāna transkripcijas limitā.';
+  String get syncCustomSttWarningMessage => 'Jūs izmantojat savu transkripcijas pakalpojumu. Šo ierakstu sinhronizēšana tos transkribē 小蜗 serveros, un tie tiek ieskaitīti jūsu plāna transkripcijas limitā.';
 
   @override
   String get chestCameraTitle => 'Krūšu kamera';
 
   @override
-  String get chestCameraDescription =>
-      'Ierakstīšanas laikā ik pēc 30 sekundēm klusi uzņem vienu foto ar aizmugurējo kameru AI ainas aprakstiem';
+  String get chestCameraDescription => 'Ierakstīšanas laikā ik pēc 30 sekundēm klusi uzņem vienu foto ar aizmugurējo kameru AI ainas aprakstiem';
 
   @override
-  String get chestCameraVideoDescription =>
-      'Statisko attelu vietā katru reizi ieraksta 30 sekunžu video klipu; pirmais kadrs tiek nosūtīts kā atslēgas kadrs ar precīzu laika zīmogu teikumu līdzināšanai';
+  String get chestCameraVideoDescription => 'Statisko attelu vietā katru reizi ieraksta 30 sekunžu video klipu; pirmais kadrs tiek nosūtīts kā atslēgas kadrs ar precīzu laika zīmogu teikumu līdzināšanai';
 
   @override
   String get transcribeLaterTitle => 'Transkribēt vēlāk';
 
   @override
-  String get transcribeLaterDescription =>
-      'Ierakstiet tagad, transkribējiet, kad vēlaties. Līdz tam audio paliek jūsu tālrunī.';
+  String get transcribeLaterDescription => 'Ierakstiet tagad, transkribējiet, kad vēlaties. Līdz tam audio paliek jūsu tālrunī.';
 
   @override
-  String get transcribeLaterNote =>
-      'Darbojas ar tālruņa mikrofonu un 小蜗 un Limitless ierīcēm. Audio paliek jūsu tālrunī, līdz izvēlaties to augšupielādēt.';
+  String get transcribeLaterNote => 'Darbojas ar tālruņa mikrofonu un 小蜗 un Limitless ierīcēm. Audio paliek jūsu tālrunī, līdz izvēlaties to augšupielādēt.';
 
   @override
-  String get transcribeLaterStorageFull =>
-      'Jūsu tālrunī ir maz brīvas vietas, tāpēc ierakstīšana ir apturēta. Atbrīvojiet vietu vai augšupielādējiet savus ierakstus, un tā automātiski atsāksies.';
+  String get transcribeLaterStorageFull => 'Jūsu tālrunī ir maz brīvas vietas, tāpēc ierakstīšana ir apturēta. Atbrīvojiet vietu vai augšupielādējiet savus ierakstus, un tā automātiski atsāksies.';
 
   @override
   String get recordingMode => 'Ierakstīšanas režīms';
@@ -9339,8 +9171,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deviceOnboardingAskQuestionTitle => 'Uzdod 小蜗 jautājumu';
 
   @override
-  String get deviceOnboardingAskQuestionSubtitle =>
-      'Nospied pogu vienu reizi, uzdod jautājumu un beigās nospied vēlreiz';
+  String get deviceOnboardingAskQuestionSubtitle => 'Nospied pogu vienu reizi, uzdod jautājumu un beigās nospied vēlreiz';
 
   @override
   String get deviceOnboardingProcessingQuestion => 'Apstrādā tavu jautājumu…';
@@ -9438,8 +9269,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pendantRecordingTitle => 'Ierakstīšana kulonā';
 
   @override
-  String get pendantRecordingNote =>
-      'Jūsu kulons ieraksta patstāvīgi. Ieraksti tiek sinhronizēti ar jūsu tālruni, kamēr lietotne ir atvērta.';
+  String get pendantRecordingNote => 'Jūsu kulons ieraksta patstāvīgi. Ieraksti tiek sinhronizēti ar jūsu tālruni, kamēr lietotne ir atvērta.';
 
   @override
   String get pendantSyncingRecordings => 'Notiek ierakstu sinhronizēšana no jūsu kulona…';
@@ -9456,8 +9286,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectRayBanMeta => 'Savienot Ray-Ban Meta';
 
   @override
-  String get raybanMetaSetupDescription =>
-      'Izmantojiet savas Ray-Ban Meta brilles kā 小蜗 tveršanas ierīci sarunām un vizuālajam kontekstam. 小蜗 atvērs Meta AI lietotni, lai savienotu jūsu brilles.';
+  String get raybanMetaSetupDescription => 'Izmantojiet savas Ray-Ban Meta brilles kā 小蜗 tveršanas ierīci sarunām un vizuālajam kontekstam. 小蜗 atvērs Meta AI lietotni, lai savienotu jūsu brilles.';
 
   @override
   String get raybanMetaOpenMetaAI => 'Savienot, izmantojot Meta AI';
@@ -9472,8 +9301,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get raybanMetaAllowCamera => 'Atļaut kameru brillēs';
 
   @override
-  String get raybanMetaCameraExplanation =>
-      '小蜗 izmanto jūsu briļļu kameru, lai pievienotu fotoattēlus jūsu sarunām. Jūs varat to izlaist un izmantot tikai audio.';
+  String get raybanMetaCameraExplanation => '小蜗 izmanto jūsu briļļu kameru, lai pievienotu fotoattēlus jūsu sarunām. Jūs varat to izlaist un izmantot tikai audio.';
 
   @override
   String get raybanMetaSkipForNow => 'Izlaist pagaidām';
@@ -9482,8 +9310,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get raybanMetaAudioOnlyTitle => 'Ray-Ban Meta tikai audio režīms';
 
   @override
-  String get raybanMetaAudioOnlyExplanation =>
-      'Šī 小蜗 versija var izmantot jūsu briļļu mikrofonu, izmantojot Bluetooth. Fotoattēlu tveršanai nepieciešama 小蜗 Meta izstrādātāja versija.';
+  String get raybanMetaAudioOnlyExplanation => 'Šī 小蜗 versija var izmantot jūsu briļļu mikrofonu, izmantojot Bluetooth. Fotoattēlu tveršanai nepieciešama 小蜗 Meta izstrādātāja versija.';
 
   @override
   String get raybanMetaMusicPauseNote => 'Mūzika jūsu tālrunī tiek pauzēta, kamēr tiek izmantots briļļu mikrofons.';
@@ -9536,12 +9363,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deviceStorageNearlyFull => 'Ierīce ir gandrīz pilna — sinhronizējiet, lai atbrīvotu vietu.';
 
   @override
-  String get phoneMicOfflineFallbackMessage =>
-      'Nav savienojuma — ieraksta lokāli. Tas tiks transkribēts, kad atkal būsiet tiešsaistē.';
+  String get phoneMicOfflineFallbackMessage => 'Nav savienojuma — ieraksta lokāli. Tas tiks transkribēts, kad atkal būsiet tiešsaistē.';
 
   @override
-  String get dataEncryptedBanner =>
-      'Jūsu dati pēc noklusējuma ir aizsargāti ar spēcīgu šifrēšanu, un jūs kontrolējat, kā tie tiek glabāti un izmantoti.';
+  String get dataEncryptedBanner => 'Jūsu dati pēc noklusējuma ir aizsargāti ar spēcīgu šifrēšanu, un jūs kontrolējat, kā tie tiek glabāti un izmantoti.';
 
   @override
   String get sttModelAccuracy => 'Precizitāte';
@@ -9670,8 +9495,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get googleCalendarNotConnected => 'Google kalendārs nav savienots';
 
   @override
-  String get googleCalendarConnectPrompt =>
-      'Savienojiet savu Google kalendāru, lai saistītu sarunas ar kalendāra notikumiem.';
+  String get googleCalendarConnectPrompt => 'Savienojiet savu Google kalendāru, lai saistītu sarunas ar kalendāra notikumiem.';
 
   @override
   String linkedToEvent(String title) {
@@ -9697,20 +9521,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get rayBanMetaMicPickerTitle => 'Izvēlieties Ray-Ban Meta mikrofonu';
 
   @override
-  String get rayBanMetaMicPickerDescription =>
-      'Izvēlieties briļļu Bluetooth mikrofonu. Mūzika tiek apturēta, kamēr 小蜗 to izmanto.';
+  String get rayBanMetaMicPickerDescription => 'Izvēlieties briļļu Bluetooth mikrofonu. Mūzika tiek apturēta, kamēr 小蜗 to izmanto.';
 
   @override
-  String get rayBanMetaMicPickerEmpty =>
-      'Bluetooth mikrofoni nav atrasti. Pievienojiet brilles iPhone iestatījumos un mēģiniet vēlreiz.';
+  String get rayBanMetaMicPickerEmpty => 'Bluetooth mikrofoni nav atrasti. Pievienojiet brilles iPhone iestatījumos un mēģiniet vēlreiz.';
 
   @override
-  String get rayBanMetaMicPickerLoadError =>
-      'Bluetooth mikrofonus nevarēja ielādēt. Pārbaudiet, vai Bluetooth ir ieslēgts, un mēģiniet vēlreiz.';
+  String get rayBanMetaMicPickerLoadError => 'Bluetooth mikrofonus nevarēja ielādēt. Pārbaudiet, vai Bluetooth ir ieslēgts, un mēģiniet vēlreiz.';
 
   @override
-  String get rayBanMetaMicPickerConnectError =>
-      'Neizdevās izveidot savienojumu ar šo mikrofonu. Pārliecinieties, ka tas ir pievienots iPhone iestatījumos.';
+  String get rayBanMetaMicPickerConnectError => 'Neizdevās izveidot savienojumu ar šo mikrofonu. Pārliecinieties, ka tas ir pievienots iPhone iestatījumos.';
 
   @override
   String get syncStatusTooOld => 'Pārāk vecs, lai sinhronizētu — 小蜗 to nevar pieņemt';
@@ -9748,8 +9568,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get freemiumLimitsIntro =>
-      '小蜗 ir bez maksas, taču bezmaksas versijai ir ierobežojumi, kas ietekmē jūsu pieredzi:';
+  String get freemiumLimitsIntro => '小蜗 ir bez maksas, taču bezmaksas versijai ir ierobežojumi, kas ietekmē jūsu pieredzi:';
 
   @override
   String get downgradeLimitDelayNotRealTime => '5–7 sekunžu aizkave (nav reāllaikā)';
@@ -9770,19 +9589,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get accountCutoverUpdateRequiredTitle => 'Wymagana aktualizacja';
 
   @override
-  String get accountCutoverUpdateRequiredMessage =>
-      'Zainstaluj najnowszą aplikację 小蜗, aby kontynuować po migracji konta.';
+  String get accountCutoverUpdateRequiredMessage => 'Zainstaluj najnowszą aplikację 小蜗, aby kontynuować po migracji konta.';
 
   @override
   String get accountCutoverMigrationInProgressTitle => 'Trwa migracja';
 
   @override
-  String get accountCutoverMigrationInProgressMessage =>
-      'Twoje konto jest migrowane. Funkcje produktu są wstrzymane do końca migracji.';
+  String get accountCutoverMigrationInProgressMessage => 'Twoje konto jest migrowane. Funkcje produktu są wstrzymane do końca migracji.';
 
   @override
-  String get accountCutoverMigrationRollbackMessage =>
-      'Twoje konto jest w trybie konserwacji po cofnięciu migracji. Nowsze dane mogą zostać odizolowane.';
+  String get accountCutoverMigrationRollbackMessage => 'Twoje konto jest w trybie konserwacji po cofnięciu migracji. Nowsze dane mogą zostać odizolowane.';
 
   @override
   String get accountCutoverOpenStore => 'Otwórz sklep';
@@ -9799,8 +9615,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get sendRawAudioToOmi => 'Sūtīt neapstrādātu audio uz 小蜗';
 
   @override
-  String get sendRawAudioToOmiDescription =>
-      'Izslēdziet, lai neapstrādāts audio netiktu sūtīts uz 小蜗. Transkripcijas un mākoņfunkcijām nepieciešamie dati joprojām var tikt sūtīti uz 小蜗.';
+  String get sendRawAudioToOmiDescription => 'Izslēdziet, lai neapstrādāts audio netiktu sūtīts uz 小蜗. Transkripcijas un mākoņfunkcijām nepieciešamie dati joprojām var tikt sūtīti uz 小蜗.';
 
   @override
   String get findDevice => 'Atrast';
@@ -9812,15 +9627,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get appDisabledTitle => 'Šī lietotne ir atspējota, un to nevar instalēt.';
 
   @override
-  String get appDisabledWebhookFailures =>
-      'Tās galapunkts neizdevās 72 stundas pēc kārtas, tāpēc piegādes tika apturētas.';
+  String get appDisabledWebhookFailures => 'Tās galapunkts neizdevās 72 stundas pēc kārtas, tāpēc piegādes tika apturētas.';
 
   @override
   String get appDisabledGeneric => 'To atspējoja 小蜗.';
 
   @override
-  String get appDisabledOwnerHint =>
-      'Vispirms izlabojiet galapunktu — atkārtoti iespējojot, katrs konfigurētais URL tiek pārbaudīts vēlreiz.';
+  String get appDisabledOwnerHint => 'Vispirms izlabojiet galapunktu — atkārtoti iespējojot, katrs konfigurētais URL tiek pārbaudīts vēlreiz.';
 
   @override
   String get appReEnable => 'Iespējot atkārtoti';
@@ -9845,12 +9658,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get prerecordedTranscript => 'Iepriekš ierakstīts';
 
   @override
-  String get pendantRecordingSyncBlocked =>
-      'Pendant joprojām ieraksta, tāpēc saglabāto audio nevar pārsūtīt. Nospiediet Pendant pogu, lai apturētu ierakstīšanu, un pēc tam sinhronizējiet vēlreiz.';
+  String get pendantRecordingSyncBlocked => 'Pendant joprojām ieraksta, tāpēc saglabāto audio nevar pārsūtīt. Nospiediet Pendant pogu, lai apturētu ierakstīšanu, un pēc tam sinhronizējiet vēlreiz.';
 
   @override
-  String get pendantFullSyncBlocked =>
-      'Pendant atmiņa ir pilna, un tas joprojām ir ierakstīšanas režīmā, tāpēc saglabāto audio nevar pārsūtīt. Nospiediet Pendant pogu, lai apturētu ierakstīšanu, un pēc tam sinhronizējiet vēlreiz.';
+  String get pendantFullSyncBlocked => 'Pendant atmiņa ir pilna, un tas joprojām ir ierakstīšanas režīmā, tāpēc saglabāto audio nevar pārsūtīt. Nospiediet Pendant pogu, lai apturētu ierakstīšanu, un pēc tam sinhronizējiet vēlreiz.';
 
   @override
   String speechProfileOwnerTitle(String name) {
@@ -9927,12 +9738,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get couldNotLoadKnowledgeGraph => 'Neizdevās ielādēt zināšanu grafu';
 
   @override
-  String get speechToTextUnavailableDesc =>
-      'Runas pārvēršana tekstā pašlaik nav pieejama. Pārbaudiet interneta savienojumu un ierīces runas atpazīšanas iestatījumus un mēģiniet vēlreiz.';
+  String get speechToTextUnavailableDesc => 'Runas pārvēršana tekstā pašlaik nav pieejama. Pārbaudiet interneta savienojumu un ierīces runas atpazīšanas iestatījumus un mēģiniet vēlreiz.';
 
   @override
-  String get speechProfileEnrollmentPrompt =>
-      'Lai 小蜗 zinātu, kura balss ir jūsu — runājiet par jebko aptuveni 5 sekundes.';
+  String get speechProfileEnrollmentPrompt => 'Lai 小蜗 zinātu, kura balss ir jūsu — runājiet par jebko aptuveni 5 sekundes.';
 
   @override
   String get home => 'Sākums';
@@ -10062,8 +9871,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get noConversationsHeroMessage =>
-      'Šeit parādās jūsu ierakstītās sarunas. Lai ierakstītu pirmo, sākumlapā pieskarieties ieraksta pogai.';
+  String get noConversationsHeroMessage => 'Šeit parādās jūsu ierakstītās sarunas. Lai ierakstītu pirmo, sākumlapā pieskarieties ieraksta pogai.';
 
   @override
   String get conversationMap => 'Sarunu karte';
@@ -10159,8 +9967,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get goalDeleted => 'Mērķis izdzēsts';
 
   @override
-  String get sharedTasksAcceptFailed =>
-      'Neizdevās pieņemt šos uzdevumus. Iespējams, jūs jau esat pieņēmis šo kopīgojumu.';
+  String get sharedTasksAcceptFailed => 'Neizdevās pieņemt šos uzdevumus. Iespējams, jūs jau esat pieņēmis šo kopīgojumu.';
 
   @override
   String get pausePlayback => 'Pauze';
@@ -10295,8 +10102,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get couldNotLoadCheckout => 'Neizdevās ielādēt maksājuma lapu. Pārbaudiet savienojumu un mēģiniet vēlreiz.';
 
   @override
-  String get phoneFreeCallLimitReached =>
-      'Sasniegts mēneša bezmaksas zvanu limits. Tas tiks atiestatīts nākamajā mēnesī.';
+  String get phoneFreeCallLimitReached => 'Sasniegts mēneša bezmaksas zvanu limits. Tas tiks atiestatīts nākamajā mēnesī.';
 
   @override
   String get couldNotLoadImportHistory => 'Neizdevās ielādēt importēšanas vēsturi';
@@ -10456,8 +10262,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get selectFirmwareZip => 'Izvēlieties programmaparatūras ZIP failu';
 
   @override
-  String get customFirmwareWarning =>
-      'Pielāgota programmaparatūra var sabojāt ierīci. Pārliecinieties, ka tā ir derīga 小蜗 programmaparatūras versija, un neatvienojiet ierīci atjaunināšanas laikā.';
+  String get customFirmwareWarning => 'Pielāgota programmaparatūra var sabojāt ierīci. Pārliecinieties, ka tā ir derīga 小蜗 programmaparatūras versija, un neatvienojiet ierīci atjaunināšanas laikā.';
 
   @override
   String get firmwareFlashed => 'Programmaparatūra instalēta';
@@ -10508,12 +10313,10 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onboardingCompleteMessage =>
-      'Ļaujiet 小蜗 darboties dažas dienas. Jūsu sarunas, atmiņas un uzdevumi sāks aizpildīties.';
+  String get onboardingCompleteMessage => 'Ļaujiet 小蜗 darboties dažas dienas. Jūsu sarunas, atmiņas un uzdevumi sāks aizpildīties.';
 
   @override
-  String get cantFindDeviceHint =>
-      'Nevarat atrast ierīci? Pārliecinieties, ka tā ir ieslēgta un tuvu tālrunim, un meklējiet vēlreiz.';
+  String get cantFindDeviceHint => 'Nevarat atrast ierīci? Pārliecinieties, ka tā ir ieslēgta un tuvu tālrunim, un meklējiet vēlreiz.';
 
   @override
   String get scanAgain => 'Meklēt vēlreiz';
@@ -10547,16 +10350,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firmwareUpdateFailedTitle => 'Atjaunināšana neizdevās';
 
   @override
-  String get firmwareUpdateFailedMessage =>
-      'Atjaunināšana netika pabeigta. Ierīcē joprojām ir pašreizējā programmaparatūra, un to ir droši lietot. Uzlādējiet to, turiet tālruņa tuvumā un mēģiniet vēlreiz.';
+  String get firmwareUpdateFailedMessage => 'Atjaunināšana netika pabeigta. Ierīcē joprojām ir pašreizējā programmaparatūra, un to ir droši lietot. Uzlādējiet to, turiet tālruņa tuvumā un mēģiniet vēlreiz.';
 
   @override
-  String get firmwareDownloadFailedMessage =>
-      'Atjauninājumu neizdevās lejupielādēt, un ierīce netika mainīta. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
+  String get firmwareDownloadFailedMessage => 'Atjauninājumu neizdevās lejupielādēt, un ierīce netika mainīta. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.';
 
   @override
-  String get firmwareBatteryUnavailable =>
-      'Akumulatora uzlādes līmenis vēl nav pieejams. Uzgaidiet brīdi un izveidojiet savienojumu vēlreiz, ja nekas nemainās.';
+  String get firmwareBatteryUnavailable => 'Akumulatora uzlādes līmenis vēl nav pieejams. Uzgaidiet brīdi un izveidojiet savienojumu vēlreiz, ja nekas nemainās.';
 
   @override
   String firmwareBatteryTooLow(int level) {
@@ -10581,8 +10381,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get otaStarting => 'Sāk atjaunināšanu…';
 
   @override
-  String get otaStartFailed =>
-      'Neizdevās sākt atjaunināšanu. Pārbaudiet Wi-Fi nosaukumu un paroli un mēģiniet vēlreiz.';
+  String get otaStartFailed => 'Neizdevās sākt atjaunināšanu. Pārbaudiet Wi-Fi nosaukumu un paroli un mēģiniet vēlreiz.';
 
   @override
   String otaRebooting(String deviceName) {
@@ -10608,8 +10407,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get otaWifiFailed => 'Neizdevās pievienoties Wi-Fi. Pārbaudiet tīkla nosaukumu un paroli.';
 
   @override
-  String get otaDownloadFailed =>
-      'Programmaparatūras lejupielāde neizdevās. Pārbaudiet Wi-Fi savienojumu un mēģiniet vēlreiz.';
+  String get otaDownloadFailed => 'Programmaparatūras lejupielāde neizdevās. Pārbaudiet Wi-Fi savienojumu un mēģiniet vēlreiz.';
 
   @override
   String get otaInstallFailed => 'Instalēšana neizdevās. Ierīcē joprojām ir pašreizējā programmaparatūra.';
@@ -10632,12 +10430,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get startupFailedTitle => '小蜗 neizdevās startēt';
 
   @override
-  String get startupFailedMessage =>
-      'Kaut kas nogāja greizi, kamēr 小蜗 startēja. Pārbaudi savienojumu un mēģini vēlreiz.';
+  String get startupFailedMessage => 'Kaut kas nogāja greizi, kamēr 小蜗 startēja. Pārbaudi savienojumu un mēģini vēlreiz.';
 
   @override
-  String get startupFailedConfigMessage =>
-      'Šai 小蜗 versijai ir konfigurācijas problēma. Tā nav tavas ierīces problēma. Sazinies ar atbalstu un pievieno tālāk norādīto informāciju.';
+  String get startupFailedConfigMessage => 'Šai 小蜗 versijai ir konfigurācijas problēma. Tā nav tavas ierīces problēma. Sazinies ar atbalstu un pievieno tālāk norādīto informāciju.';
 
   @override
   String get discardRecordingTitle => 'Atmest ierakstu?';
@@ -10985,8 +10781,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get speakerTagPromptSaveVoicesTitle => 'Atcerēties to cilvēku balsis, kurus nosaucat';
 
   @override
-  String get speakerTagPromptSaveVoicesBody =>
-      '小蜗 saglabā īsu balss paraugu, lai nākamreiz viņus atpazītu. To var mainīt jebkurā laikā iestatījumos.';
+  String get speakerTagPromptSaveVoicesBody => '小蜗 saglabā īsu balss paraugu, lai nākamreiz viņus atpazītu. To var mainīt jebkurā laikā iestatījumos.';
 
   @override
   String get speakerTagPromptThanks => 'Paldies! 小蜗 labāk atpazīs balsis.';
@@ -11007,15 +10802,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get voiceSettingsAskToTagSubtitle => 'Laiku pa laikam 小蜗 jautās, kurš runāja jūsu nesenajās sarunās';
 
   @override
-  String get voiceSettingsSaveOthersSubtitle =>
-      'Kad kādu nosaucat, 小蜗 saglabā īsu balss paraugu, lai nākamreiz viņu atpazītu';
+  String get voiceSettingsSaveOthersSubtitle => 'Kad kādu nosaucat, 小蜗 saglabā īsu balss paraugu, lai nākamreiz viņu atpazītu';
 
   @override
   String get leaveBlank => 'Atstājiet tukšu';
 
   @override
-  String get mcpOAuthSetup =>
-      'Vietnē claude.ai pievienojiet pielāgotu savienotāju un ielīmējiet servera URL. Ja Claude pieprasa uzlabotu OAuth Client ID, izmantojiet tālāk norādīto vērtību un atstājiet noslēpumu tukšu — nekad neizmantojiet savu MCP API atslēgu kā OAuth noslēpumu.';
+  String get mcpOAuthSetup => 'Vietnē claude.ai pievienojiet pielāgotu savienotāju un ielīmējiet servera URL. Ja Claude pieprasa uzlabotu OAuth Client ID, izmantojiet tālāk norādīto vērtību un atstājiet noslēpumu tukšu — nekad neizmantojiet savu MCP API atslēgu kā OAuth noslēpumu.';
 
   @override
   String get claudeCode => 'Claude Code';
@@ -11024,12 +10817,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get addToClaudeCodeConfig => 'Pievienot ~/.claude.json';
 
   @override
-  String get claudeDesktopConnectorSetup =>
-      'Vietnē Claude Desktop → Settings → Connectors pievienojiet pielāgotu savienotāju un ielīmējiet servera URL. Ja Claude pieprasa uzlabotu OAuth Client ID, izmantojiet tālāk norādīto vērtību un atstājiet noslēpumu tukšu — nekad neizmantojiet savu MCP API atslēgu kā OAuth noslēpumu.';
+  String get claudeDesktopConnectorSetup => 'Vietnē Claude Desktop → Settings → Connectors pievienojiet pielāgotu savienotāju un ielīmējiet servera URL. Ja Claude pieprasa uzlabotu OAuth Client ID, izmantojiet tālāk norādīto vērtību un atstājiet noslēpumu tukšu — nekad neizmantojiet savu MCP API atslēgu kā OAuth noslēpumu.';
 
   @override
-  String get transcriptionUnavailableRecordingContinues =>
-      'Transkripcijas nav pieejamas, ierakstīšana turpinās ierīcē un tiks apstrādāta vēlāk';
+  String get transcriptionUnavailableRecordingContinues => 'Transkripcijas nav pieejamas, ierakstīšana turpinās ierīcē un tiks apstrādāta vēlāk';
 
   @override
   String transcriptionsPendingFraction(int pending, int total) {
@@ -11102,8 +10893,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get captureBannerRetrySync => 'Atkārtot sinhronizāciju';
 
   @override
-  String get captureWedgeBleExplanation =>
-      'Bluetooth savienojums ar jūsu 小蜗 ir apstājies, tāpēc audio nesasniedz lietotni. 小蜗 turpina ierakstīt ierīcē un sinhronizēsies, kad savienojums atjaunosies. Atkārtots mēģinājums atkal izveido savienojumu; ja tas joprojām neizdodas, pārbaudiet ierīci sadaļā Iestatījumi > Ierīce.';
+  String get captureWedgeBleExplanation => 'Bluetooth savienojums ar jūsu 小蜗 ir apstājies, tāpēc audio nesasniedz lietotni. 小蜗 turpina ierakstīt ierīcē un sinhronizēsies, kad savienojums atjaunosies. Atkārtots mēģinājums atkal izveido savienojumu; ja tas joprojām neizdodas, pārbaudiet ierīci sadaļā Iestatījumi > Ierīce.';
 
   @override
   String get captureConnecting => 'Savienojas…';
@@ -11115,8 +10905,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get captureIngressNeedsReconnect => 'Audio nesasniedz lietotni — atkārtoti pievienojiet 小蜗';
 
   @override
-  String get captureIngressNeedsReconnectExplanation =>
-      'Lietotne vairs nespēj saņemt audio no 小蜗 ierīces un nevarēja automātiski atjaunot savienojumu. Atvienojiet un atkārtoti pievienojiet ierīci — ierīces iestatījumos vai to izslēdzot un ieslēdzot. Ierīcē saglabātais audio tiks sinhronizēts vēlāk.';
+  String get captureIngressNeedsReconnectExplanation => 'Lietotne vairs nespēj saņemt audio no 小蜗 ierīces un nevarēja automātiski atjaunot savienojumu. Atvienojiet un atkārtoti pievienojiet ierīci — ierīces iestatījumos vai to izslēdzot un ieslēdzot. Ierīcē saglabātais audio tiks sinhronizēts vēlāk.';
 
   @override
   String get captureStillRecording => 'Ierakstīšana turpinās';
@@ -11125,12 +10914,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get captureMicInUseElsewhere => 'Mikrofonu izmanto cita lietotne';
 
   @override
-  String get captureMicInterruptedDetail =>
-      'Zvans vai cita lietotne aizņēma mikrofonu, tāpēc 小蜗 pašlaik nedzird. 小蜗 turpinās pats, kad mikrofons būs brīvs. Viss, kas ierakstīts līdz šim, ir drošībā.';
+  String get captureMicInterruptedDetail => 'Zvans vai cita lietotne aizņēma mikrofonu, tāpēc 小蜗 pašlaik nedzird. 小蜗 turpinās pats, kad mikrofons būs brīvs. Viss, kas ierakstīts līdz šim, ir drošībā.';
 
   @override
-  String get captureCustomSttUnreachableDetail =>
-      'Jūsu pielāgotais runas pārveides tekstā pakalpojums nav sasniedzams. 小蜗 glabā audio šajā tālrunī un nosūtīs to, kad pakalpojums atjaunosies. Nekas netiek zaudēts.';
+  String get captureCustomSttUnreachableDetail => 'Jūsu pielāgotais runas pārveides tekstā pakalpojums nav sasniedzams. 小蜗 glabā audio šajā tālrunī un nosūtīs to, kad pakalpojums atjaunosies. Nekas netiek zaudēts.';
 
   @override
   String get captureStarting => 'Sāk…';
@@ -11188,8 +10975,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deviceOnboardingVoiceReplyOffDescription => 'Atbildes paliek ekrānā. Nekas netiek runāts.';
 
   @override
-  String get deviceOnboardingVoiceReplyHeadphonesDescription =>
-      'Privāts. Runā tikai pa AirPods, Bluetooth vai vadu austiņām.';
+  String get deviceOnboardingVoiceReplyHeadphonesDescription => 'Privāts. Runā tikai pa AirPods, Bluetooth vai vadu austiņām.';
 
   @override
   String get deviceOnboardingVoiceReplyAlwaysDescription => 'Lieto tālruņa skaļruni, ja nav pievienotas austiņas.';
@@ -11203,8 +10989,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected =>
-      'Nav pievienotas austiņas. 小蜗 klusē, līdz pievienojat dažus.';
+  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected => 'Nav pievienotas austiņas. 小蜗 klusē, līdz pievienojat dažus.';
 
   @override
   String deviceOnboardingVoiceReplyStatusAlwaysHeadphones(String device) {
@@ -11294,15 +11079,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
-  String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+  String get siriIndexSettingDescription => 'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
 
   @override
   String get sendToSupport => 'Send to support';
 
   @override
-  String get deviceDiagnosticsUploadDescription =>
-      'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
+  String get deviceDiagnosticsUploadDescription => 'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
 
   @override
   String get deviceDiagnosticsTicket => 'Support ticket code';
@@ -11395,8 +11178,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get peopleRecent => 'Nesenie';
 
   @override
-  String get deletePeopleMessage =>
-      'Tas noņem viņu balss paraugus, un to nevar atsaukt. Viņu replikas iepriekšējās sarunās kļūs par bezvārda runātājiem.';
+  String get deletePeopleMessage => 'Tas noņem viņu balss paraugus, un to nevar atsaukt. Viņu replikas iepriekšējās sarunās kļūs par bezvārda runātājiem.';
 
   @override
   String get personTalkTime => 'Runas laiks';
@@ -11742,8 +11524,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get confidenceFootnote =>
-      'Visvairāk skaitās jūsu iezīmējumi un apstiprinājumi. Automātiskie iezīmējumi skaitās maz, kamēr jūs tos neapstiprināt.';
+  String get confidenceFootnote => 'Visvairāk skaitās jūsu iezīmējumi un apstiprinājumi. Automātiskie iezīmējumi skaitās maz, kamēr jūs tos neapstiprināt.';
 
   @override
   String get personWhyConfidence => 'Kāpēc?';
@@ -11801,8 +11582,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get cleanUpBannerBody =>
-      'Galvenokārt nepareizi sadzirdēti vārdi. Pārskatiet tos un noņemiet tos, kas nav īsti.';
+  String get cleanUpBannerBody => 'Galvenokārt nepareizi sadzirdēti vārdi. Pārskatiet tos un noņemiet tos, kas nav īsti.';
 
   @override
   String get reviewAction => 'Pārskatīt';
@@ -11815,8 +11595,7 @@ class AppLocalizationsLv extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '小蜗 nav pārliecības par šīm $count personām. Lielākā daļa ir nepareizi sadzirdēti vārdi no transkriptiem. Noņemiet atzīmi tiem, ko vēlaties paturēt.',
+      other: '小蜗 nav pārliecības par šīm $count personām. Lielākā daļa ir nepareizi sadzirdēti vārdi no transkriptiem. Noņemiet atzīmi tiem, ko vēlaties paturēt.',
       one: '小蜗 nav pārliecības par šo personu. Noņemiet atzīmi, lai to paturētu.',
     );
     return '$_temp0';
@@ -11854,8 +11633,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get cleanUpNothingMessage => 'Pašlaik 小蜗 nav šaubu ne par vienu.';
 
   @override
-  String get selectAllSkipsPinned =>
-      'Atlasot visus, piespraustie cilvēki tiek izlaisti. Dzēsiet tos pa vienam no viņu lapas.';
+  String get selectAllSkipsPinned => 'Atlasot visus, piespraustie cilvēki tiek izlaisti. Dzēsiet tos pa vienam no viņu lapas.';
 
   @override
   String get pinnedNotSelectable => 'Piesprausts, nav atlasāms';
@@ -11997,12 +11775,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get updateRequiredTitle => 'Nepieciešams atjauninājums';
 
   @override
-  String get updateRequiredMessage =>
-      'Šī 小蜗 versija vairs netiek atbalstīta. Atjauniniet, lai turpinātu ierakstīt un sinhronizēt.';
+  String get updateRequiredMessage => 'Šī 小蜗 versija vairs netiek atbalstīta. Atjauniniet, lai turpinātu ierakstīt un sinhronizēt.';
 
   @override
-  String get exportingAllData =>
-      'Notiek jūsu datu eksports… Turiet 小蜗 atvērtu; lieliem kontiem tas var ilgt vairākas minūtes.';
+  String get exportingAllData => 'Notiek jūsu datu eksports… Turiet 小蜗 atvērtu; lieliem kontiem tas var ilgt vairākas minūtes.';
 
   @override
   String transcriptSpeakerCount(int count) {
@@ -12242,8 +12018,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get unresolvedSpeakersTitle => 'Par runātāju etiķetēm';
 
   @override
-  String get unresolvedSpeakersMessage =>
-      '小蜗 nevarēja atšķirt pārējās balsis starp ierakstiem. Pieskarieties runātāja etiķetei, lai nosauktu, kas runā.';
+  String get unresolvedSpeakersMessage => '小蜗 nevarēja atšķirt pārējās balsis starp ierakstiem. Pieskarieties runātāja etiķetei, lai nosauktu, kas runā.';
 
   @override
   String get nameSpeakerTitle => 'Nosaukt runātāju';
@@ -12270,8 +12045,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get showOnLockScreen => 'Rādīt bloķēšanas ekrānā';
 
   @override
-  String get accountDeletionInProgressSignInAgain =>
-      'Šis konts tiek dzēsts. Pierakstieties ar citu kontu vai uzgaidiet dažas minūtes un mēģiniet vēlreiz.';
+  String get accountDeletionInProgressSignInAgain => 'Šis konts tiek dzēsts. Pierakstieties ar citu kontu vai uzgaidiet dažas minūtes un mēģiniet vēlreiz.';
 
   @override
   String get partialRecording => 'Daļējs ieraksts';
@@ -12419,8 +12193,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get reviewChangeRemoved => 'Noņemts no aktīvā saraksta';
 
   @override
-  String get reviewChangesIntro =>
-      'Ko 小蜗 pats ir mainījis pēdējo 30 dienu laikā. Atceliet visu, kas izskatās nepareizi.';
+  String get reviewChangesIntro => 'Ko 小蜗 pats ir mainījis pēdējo 30 dienu laikā. Atceliet visu, kas izskatās nepareizi.';
 
   @override
   String get reviewChangeUndone => 'Atcelts. 小蜗 to pats neatkārtos.';
@@ -12618,8 +12391,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get speakerTagPromptExcerptSaved => 'Atbilde saglabāta šim fragmentam.';
 
   @override
-  String get pinPersonDescription =>
-      'Piespraustās personas paliek jūsu Cilvēku saraksta augšā, un Sakopšana tās nenoņem.';
+  String get pinPersonDescription => 'Piespraustās personas paliek jūsu Cilvēku saraksta augšā, un Sakopšana tās nenoņem.';
 
   @override
   String get chatAppsProblemFailed => 'Kaut kas nogāja greizi. Mēģiniet vēlreiz.';
@@ -12677,16 +12449,13 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get chatAppsPrivateMemoriesSubtitle =>
-      'Veselība, nauda un viss, ko atzīmējāt kā privātu, paliek ārpus tērzēšanas lietotnēm.';
+  String get chatAppsPrivateMemoriesSubtitle => 'Veselība, nauda un viss, ko atzīmējāt kā privātu, paliek ārpus tērzēšanas lietotnēm.';
 
   @override
-  String get chatAppsConnectIMessageMessage =>
-      'Nosūtiet 小蜗 vienu ziņu no numura, ko vēlaties izmantot. Tajā esošais kods saista šo numuru ar jūsu kontu.';
+  String get chatAppsConnectIMessageMessage => 'Nosūtiet 小蜗 vienu ziņu no numura, ko vēlaties izmantot. Tajā esošais kods saista šo numuru ar jūsu kontu.';
 
   @override
-  String get chatAppsWhatsAppMessage =>
-      'Mēs strādājam, lai 小蜗 nonāktu WhatsApp. Kad tas būs gatavs, tas parādīsies šeit.';
+  String get chatAppsWhatsAppMessage => 'Mēs strādājam, lai 小蜗 nonāktu WhatsApp. Kad tas būs gatavs, tas parādīsies šeit.';
 
   @override
   String chatAppsNoChatsMessage(String app) {
@@ -12759,8 +12528,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get chatAppsTelegramOtherDevice => 'Telegram citā ierīcē?';
 
   @override
-  String get chatAppsHeroMessage =>
-      'Jautājiet par savu dienu, saglabājiet atmiņas un pārvaldiet uzdevumus no Telegram vai iMessage. Sarunas paliek jūsu izmantotajā lietotnē, un 小蜗 atceras, par ko runājāt, visur.';
+  String get chatAppsHeroMessage => 'Jautājiet par savu dienu, saglabājiet atmiņas un pārvaldiet uzdevumus no Telegram vai iMessage. Sarunas paliek jūsu izmantotajā lietotnē, un 小蜗 atceras, par ko runājāt, visur.';
 
   @override
   String get chatAppsTryRemind => 'Atgādini man svētdien piezvanīt mammai';
@@ -12789,8 +12557,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get chatAppsNotConnectedTitle => 'Nav pievienots';
 
   @override
-  String get chatAppsTelegramPrivacyNote =>
-      'Jūsu sarunas ar 小蜗 glabā arī Telegram. 小蜗 atbild tikai jums, nekad citiem cilvēkiem, un jūs jebkurā laikā varat atvienot.';
+  String get chatAppsTelegramPrivacyNote => 'Jūsu sarunas ar 小蜗 glabā arī Telegram. 小蜗 atbild tikai jums, nekad citiem cilvēkiem, un jūs jebkurā laikā varat atvienot.';
 
   @override
   String get chatAppsProblemOffline => 'Jūs esat bezsaistē. Pārbaudiet savienojumu un mēģiniet vēlreiz.';
@@ -12966,8 +12733,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get chatAppsLinkExpired =>
-      'Šīs saites derīguma termiņš beidzies. Pieskarieties Atvērt Telegram, lai iegūtu jaunu.';
+  String get chatAppsLinkExpired => 'Šīs saites derīguma termiņš beidzies. Pieskarieties Atvērt Telegram, lai iegūtu jaunu.';
 
   @override
   String chatAppsIMessageTo(String address) {
@@ -13079,8 +12845,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firstCaptureConnectTitle => 'Savienot savu 小蜗';
 
   @override
-  String get firstCaptureConnectDescription =>
-      'Savienojiet savu 小蜗, un tas visu dienu brīvroku režīmā tvers jūsu sarunas.';
+  String get firstCaptureConnectDescription => 'Savienojiet savu 小蜗, un tas visu dienu brīvroku režīmā tvers jūsu sarunas.';
 
   @override
   String get firstCaptureConnect => 'Savienot manu 小蜗';
@@ -13092,8 +12857,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firstCaptureSkip => 'Skip for Now';
 
   @override
-  String get firstCapturePrompt =>
-      'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
+  String get firstCapturePrompt => 'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
 
   @override
   String get firstCaptureKeepGoing => 'Keep going… 30 seconds is ideal.';
@@ -13141,12 +12905,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingLocationPermission =>
-      'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
+  String get pairingLocationPermission => 'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
-  String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+  String get pairingNotFoundOrDropped => 'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
   String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
@@ -13155,24 +12917,19 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingHowTo => 'How to pair';
 
   @override
-  String get firstCaptureWatchInstructions =>
-      'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
+  String get firstCaptureWatchInstructions => 'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
 
   @override
-  String get firstCaptureWatchInstall =>
-      'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
+  String get firstCaptureWatchInstall => 'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
 
   @override
-  String get firstCaptureWatchPair =>
-      'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
+  String get firstCaptureWatchPair => 'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
 
   @override
-  String get firstCaptureUnavailable =>
-      'Recording could not start. Check microphone access and your connection, then try again.';
+  String get firstCaptureUnavailable => 'Recording could not start. Check microphone access and your connection, then try again.';
 
   @override
-  String get firstCaptureDelayed =>
-      'Your recording is taking longer to process. You can check your conversations on Home or try again.';
+  String get firstCaptureDelayed => 'Your recording is taking longer to process. You can check your conversations on Home or try again.';
 
   @override
   String get firstCaptureEmptyTitle => 'Let\'s try that again';
@@ -13187,8 +12944,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firstCaptureCancelTitle => 'Leave This Recording?';
 
   @override
-  String get firstCaptureCancelWarning =>
-      'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
+  String get firstCaptureCancelWarning => 'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
@@ -13230,8 +12986,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get paywallTrialSlideSummariesTitle => 'Unlimited kopsavilkumi, saglabāti uz visiem laikiem';
 
   @override
-  String get paywallTrialSlideSummariesBody =>
-      'Katra saruna kļūst par skaidru kopsavilkumu ar nākamajiem soļiem, lai nekas nepazustu.';
+  String get paywallTrialSlideSummariesBody => 'Katra saruna kļūst par skaidru kopsavilkumu ar nākamajiem soļiem, lai nekas nepazustu.';
 
   @override
   String get paywallTrialSlideTranscriptionTitle => 'Labākā transkripcija savā klasē';
@@ -13291,8 +13046,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get paywallTrialEndsBody =>
-      'Izmēģinājuma periods beidzas. Jums tiks iekasēta maksa, ja neatcelsiet abonementu.';
+  String get paywallTrialEndsBody => 'Izmēģinājuma periods beidzas. Jums tiks iekasēta maksa, ja neatcelsiet abonementu.';
 
   @override
   String get paywallTrialFeatureModels => 'Jaunākie AI modeļi';
@@ -13421,8 +13175,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onboardingActDemoSummary =>
-      'Pusdienas ar Semu, kura jūnijā pārceļas uz Lisabonu. Līdz piektdienai jānosūta prezentācija komandai un mājupceļā jānopērk piens.';
+  String get onboardingActDemoSummary => 'Pusdienas ar Semu, kura jūnijā pārceļas uz Lisabonu. Līdz piektdienai jānosūta prezentācija komandai un mājupceļā jānopērk piens.';
 
   @override
   String get onboardingActDemoTask1 => 'Līdz piektdienai nosūtīt prezentāciju komandai';
@@ -13440,8 +13193,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onboardingActDictateBodyOmi => 'Vienkārši runājiet. Jūsu 小蜗 klausās.';
 
   @override
-  String get onboardingActDictateExample =>
-      'Tikko paēdu pusdienas ar Semu, jūnijā viņa pārceļas uz Lisabonu! Atgādini man līdz piektdienai nosūtīt prezentāciju komandai un pa ceļam mājās nopirkt pienu.';
+  String get onboardingActDictateExample => 'Tikko paēdu pusdienas ar Semu, jūnijā viņa pārceļas uz Lisabonu! Atgādini man līdz piektdienai nosūtīt prezentāciju komandai un pa ceļam mājās nopirkt pienu.';
 
   @override
   String get onboardingActDictateHint => 'Kad esat pabeidzis, pieskarieties ķeksītim';
@@ -13583,8 +13335,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectAgentHeadline => 'Izmantojiet savu 小蜗 atmiņu ChatGPT un savos MI aģentos';
 
   @override
-  String get connectAgentIntro =>
-      'Savienojiet vienreiz. Pēc tam jautājiet tiem par savām sarunām, atmiņām un uzdevumiem.';
+  String get connectAgentIntro => 'Savienojiet vienreiz. Pēc tam jautājiet tiem par savām sarunām, atmiņām un uzdevumiem.';
 
   @override
   String get connectAgentOneTap => 'Ar vienu pieskārienu';
@@ -13593,8 +13344,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectAgentComputerAgents => 'Aģenti ar savu datoru';
 
   @override
-  String get connectAgentComputerAgentsSubtitle =>
-      'Nokopējiet vienu uzvedni. 小蜗 izveido atslēgu tikai šim aģentam un droši to nosūta.';
+  String get connectAgentComputerAgentsSubtitle => 'Nokopējiet vienu uzvedni. 小蜗 izveido atslēgu tikai šim aģentam un droši to nosūta.';
 
   @override
   String get connectAgentOtherAgent => 'Cits aģents';
@@ -13620,8 +13370,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectChatGptTitle => 'Savienot ChatGPT';
 
   @override
-  String get connectChatGptSubtitle =>
-      'Aizņem apmēram 30 sekundes. Jūs to apstiprināt ChatGPT, un tas darbojas gan tālrunī, gan datorā.';
+  String get connectChatGptSubtitle => 'Aizņem apmēram 30 sekundes. Jūs to apstiprināt ChatGPT, un tas darbojas gan tālrunī, gan datorā.';
 
   @override
   String get connectChatGptStepOpen => 'Mēs atveram 小蜗 ChatGPT';
@@ -13690,8 +13439,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get connectAgentKeyCreatedBody =>
-      'Uzvednē ir vienreizēja saite, nevis pati atslēga. Tā atveras vienu reizi un zaudē derīgumu pēc 1 stundas. Atslēgu šeit varat atsaukt jebkurā laikā.';
+  String get connectAgentKeyCreatedBody => 'Uzvednē ir vienreizēja saite, nevis pati atslēga. Tā atveras vienu reizi un zaudē derīgumu pēc 1 stundas. Atslēgu šeit varat atsaukt jebkurā laikā.';
 
   @override
   String get connectAgentPreparing => 'Veido atslēgu un drošu saiti…';
@@ -13729,8 +13477,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get askAboutConversation => 'Jautāt par šo sarunu';
 
   @override
-  String get askAboutConversationSubtitle =>
-      'Atver ChatGPT ar jau sagatavotu jautājumu. Tas atrod sarunu caur 小蜗, tāpēc atšifrējums nav jāielīmē.';
+  String get askAboutConversationSubtitle => 'Atver ChatGPT ar jau sagatavotu jautājumu. Tas atrod sarunu caur 小蜗, tāpēc atšifrējums nav jāielīmē.';
 
   @override
   String get askYourQuestion => 'Jūsu jautājums';
@@ -13815,8 +13562,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get summaryTemplatesLoadFailed => 'Neizdevās ielādēt jūsu veidnes. 小蜗 joprojām darbojas.';
 
   @override
-  String get summaryNoTemplatesYet =>
-      'Jūs vēl neesat pievienojis nevienu veidni. Apskatiet dažas vai izveidojiet savu.';
+  String get summaryNoTemplatesYet => 'Jūs vēl neesat pievienojis nevienu veidni. Apskatiet dažas vai izveidojiet savu.';
 
   @override
   String summarySummarizingWith(String name) {
@@ -13853,8 +13599,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get summaryLimitTitle => 'Sasniegts kopsavilkumu limits';
 
   @override
-  String get summaryLimitBody =>
-      'Pēdējās stundas laikā jūs vairākkārt atkārtoti ģenerējāt kopsavilkumus. Mēģiniet vēlāk vēlreiz.';
+  String get summaryLimitBody => 'Pēdējās stundas laikā jūs vairākkārt atkārtoti ģenerējāt kopsavilkumus. Mēģiniet vēlāk vēlreiz.';
 
   @override
   String get summaryFailedTitle => 'Neizdevās apkopot';
@@ -13863,8 +13608,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get summaryProviderQuota => 'Papildiniet sava MI pakalpojumu sniedzēja konta atlikumu vai pārbaudiet kvotu.';
 
   @override
-  String get summaryProviderRateLimit =>
-      'Jūsu MI pakalpojumu sniedzējs ierobežo pieprasījumu biežumu. Mēģiniet vēlreiz vēlāk.';
+  String get summaryProviderRateLimit => 'Jūsu MI pakalpojumu sniedzējs ierobežo pieprasījumu biežumu. Mēģiniet vēlreiz vēlāk.';
 
   @override
   String get summaryProviderInvalidKey => 'Iestatījumos atjauniniet sava MI pakalpojumu sniedzēja API atslēgu.';
@@ -13910,8 +13654,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onDeviceSetupBody =>
-      '小蜗 vienreiz lejupielādē runas modeli. Pēc tam ieraksti tiek pārvērsti tekstā tieši šeit, neieskaitot tos lietojumā.';
+  String get onDeviceSetupBody => '小蜗 vienreiz lejupielādē runas modeli. Pēc tam ieraksti tiek pārvērsti tekstā tieši šeit, neieskaitot tos lietojumā.';
 
   @override
   String get onDeviceSpeechModel => 'Runas modelis';
@@ -13987,8 +13730,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceScheduleHours => 'Ik pēc dažām stundām';
 
   @override
-  String get onDeviceScheduleHoursBody =>
-      'Īsos posmos panāk nokavēto, izmantojot akumulatoru, tāpēc transkripcijas reti kavējas vairāk par dažām stundām.';
+  String get onDeviceScheduleHoursBody => 'Īsos posmos panāk nokavēto, izmantojot akumulatoru, tāpēc transkripcijas reti kavējas vairāk par dažām stundām.';
 
   @override
   String onDeviceBatteryPerDay(int percent) {
@@ -14012,15 +13754,13 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onDeviceQueueChargingBody =>
-      'Tie būs gatavi pēc tālruņa pievienošanas lādētājam. Ierakstīšana turpinās kā parasti.';
+  String get onDeviceQueueChargingBody => 'Tie būs gatavi pēc tālruņa pievienošanas lādētājam. Ierakstīšana turpinās kā parasti.';
 
   @override
   String get onDeviceQueueHoursBody => '小蜗 panāk nokavēto ik pēc dažām stundām. Ierakstīšana turpinās kā parasti.';
 
   @override
-  String get onDeviceQueueLowBatteryBody =>
-      'Gaida lādētāju, jo akumulatora līmenis ir zems. Ierakstīšana turpinās kā parasti.';
+  String get onDeviceQueueLowBatteryBody => 'Gaida lādētāju, jo akumulatora līmenis ir zems. Ierakstīšana turpinās kā parasti.';
 
   @override
   String get onDeviceTranscribeNow => 'Transkribēt tagad';
@@ -14071,12 +13811,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceWhyCloudTitle => 'Kāpēc šo kopsavilkumu uzrakstīja Omi Cloud';
 
   @override
-  String get onDeviceWhyCloudIphone =>
-      'Šis iPhone pats nevar izveidot kopsavilkumu (tam nepieciešams iPhone 15 Pro vai jaunāks). Transkripcija tika izveidota jūsu tālrunī, un uz 小蜗 kopsavilkumam tika nosūtīts tikai tās teksts. Tas netiek ieskaitīts lietojumā.';
+  String get onDeviceWhyCloudIphone => 'Šis iPhone pats nevar izveidot kopsavilkumu (tam nepieciešams iPhone 15 Pro vai jaunāks). Transkripcija tika izveidota jūsu tālrunī, un uz 小蜗 kopsavilkumam tika nosūtīts tikai tās teksts. Tas netiek ieskaitīts lietojumā.';
 
   @override
-  String get onDeviceWhyCloudPhone =>
-      'Šis tālrunis pats nevar izveidot kopsavilkumu. Transkripcija tika izveidota jūsu tālrunī, un uz 小蜗 kopsavilkumam tika nosūtīts tikai tās teksts. Tas netiek ieskaitīts lietojumā.';
+  String get onDeviceWhyCloudPhone => 'Šis tālrunis pats nevar izveidot kopsavilkumu. Transkripcija tika izveidota jūsu tālrunī, un uz 小蜗 kopsavilkumam tika nosūtīts tikai tās teksts. Tas netiek ieskaitīts lietojumā.';
 
   @override
   String get onDeviceRedoWithCloud => 'Pārtaisīt ar Omi Cloud';
@@ -14124,8 +13862,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceRemoveModelTitle => 'Noņemt runas modeli?';
 
   @override
-  String get onDeviceRemoveModelMessage =>
-      'Ieraksti gaidīs šajā tālrunī, līdz to lejupielādēsiet vēlreiz vai lietojums tiks atiestatīts.';
+  String get onDeviceRemoveModelMessage => 'Ieraksti gaidīs šajā tālrunī, līdz to lejupielādēsiet vēlreiz vai lietojums tiks atiestatīts.';
 
   @override
   String get onDeviceRemove => 'Noņemt';
@@ -14134,8 +13871,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceFinishSetupTitle => 'Pabeidziet iestatīšanu, lai redzētu transkripcijas';
 
   @override
-  String get onDeviceFinishSetupBody =>
-      'Jūs esat sasniedzis šī mēneša limitu. 小蜗 joprojām ieraksta un saglabā audio jūsu tālrunī. Lejupielādējiet runas modeli, un tas panāks.';
+  String get onDeviceFinishSetupBody => 'Jūs esat sasniedzis šī mēneša limitu. 小蜗 joprojām ieraksta un saglabā audio jūsu tālrunī. Lejupielādējiet runas modeli, un tas panāks.';
 
   @override
   String onDeviceDownloadSize(String size) {
@@ -14143,8 +13879,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onDeviceUnsupportedBody =>
-      'Šis tālrunis vēl nevar palaist runas modeli. Audio paliek saglabāts, līdz lietojums tiek atiestatīts vai jūs veicat jauninājumu.';
+  String get onDeviceUnsupportedBody => 'Šis tālrunis vēl nevar palaist runas modeli. Audio paliek saglabāts, līdz lietojums tiek atiestatīts vai jūs veicat jauninājumu.';
 
   @override
   String get onDeviceEntrySubtitle => 'Kad sasniedzat limitu, transkribējiet šajā tālrunī';
@@ -14236,8 +13971,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get processingPaused => 'Apstrāde apturēta. Sasniegts šī mēneša limits.';
 
   @override
-  String get processingStored =>
-      'Jūsu ieraksti un atšifrējumi ir saglabāti. Gaidošie ieraksti gaidīs, līdz izvēlēsieties tos apstrādāt.';
+  String get processingStored => 'Jūsu ieraksti un atšifrējumi ir saglabāti. Gaidošie ieraksti gaidīs, līdz izvēlēsieties tos apstrādāt.';
 
   @override
   String processingWaiting(String duration, String percent) {
@@ -14250,8 +13984,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get processingNewestFirst =>
-      'Vispirms apstrādāsim jaunākos ierakstus līdz pieejamajam limitam. Pārējie turpinās gaidīt.';
+  String get processingNewestFirst => 'Vispirms apstrādāsim jaunākos ierakstus līdz pieejamajam limitam. Pārējie turpinās gaidīt.';
 
   @override
   String get processingAction => 'Apstrādāt gaidošos ierakstus';
@@ -14533,12 +14266,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get livePreviewTurnOnLiveText => 'Ieslēgt tiešraides tekstu';
 
   @override
-  String get onTheWayUploadsByItself =>
-      'Augšupielāde notiek automātiski. Sarunas parādīsies, tiklīdz ieraksti būs klāt.';
+  String get onTheWayUploadsByItself => 'Augšupielāde notiek automātiski. Sarunas parādīsies, tiklīdz ieraksti būs klāt.';
 
   @override
-  String get onTheWayUploadsWhenOnline =>
-      'Augšupielāde notiek automātiski, kad atkal būsiet tiešsaistē. Sarunas parādīsies, tiklīdz ieraksti būs klāt.';
+  String get onTheWayUploadsWhenOnline => 'Augšupielāde notiek automātiski, kad atkal būsiet tiešsaistē. Sarunas parādīsies, tiklīdz ieraksti būs klāt.';
 
   @override
   String get onTheWayDayUploading => 'Notiek augšupielāde';
@@ -14553,18 +14284,15 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onTheWayNoDate => 'Bez datuma';
 
   @override
-  String get onTheWayFootnote =>
-      'Ieraksti, kas neizdodas, turpina mēģināt fonā. Viss, ko nevaram transkribēt, mums tiek ziņots automātiski.';
+  String get onTheWayFootnote => 'Ieraksti, kas neizdodas, turpina mēģināt fonā. Viss, ko nevaram transkribēt, mums tiek ziņots automātiski.';
 
   @override
   String deleteLocalRecordingsWarning(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count ieraksti vēl nav augšupielādēti. Dzēšot tagad, tie tiks zaudēti — turiet lietotni atvērtu, līdz augšupielāde ir pabeigta.',
-      one:
-          '1 ieraksts vēl nav augšupielādēts. Dzēšot tagad, tas tiks zaudēts — turiet lietotni atvērtu, līdz augšupielāde ir pabeigta.',
+      other: '$count ieraksti vēl nav augšupielādēti. Dzēšot tagad, tie tiks zaudēti — turiet lietotni atvērtu, līdz augšupielāde ir pabeigta.',
+      one: '1 ieraksts vēl nav augšupielādēts. Dzēšot tagad, tas tiks zaudēts — turiet lietotni atvērtu, līdz augšupielāde ir pabeigta.',
     );
     return '$_temp0';
   }
@@ -14619,8 +14347,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deleteRestoreKeepData => 'Atjaunojiet savas atmiņas un sarunas.';
 
   @override
-  String get deleteRestoreBillingNotice =>
-      'Jūsu abonements paliks atcelts. Pēc konta atjaunošanas no jauna pievienojiet lietotnes un integrācijas.';
+  String get deleteRestoreBillingNotice => 'Jūsu abonements paliks atcelts. Pēc konta atjaunošanas no jauna pievienojiet lietotnes un integrācijas.';
 
   @override
   String deleteRestoreDaysRemaining(int days) {
@@ -14643,8 +14370,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deleteFinishNowButton => 'Dzēst manu kontu tagad';
 
   @override
-  String get deleteFinishNowWarning =>
-      'Tādējādi beigsies konta atjaunošanas periods. Jūsu konts un tajā esošie ieraksti tiks neatgriezeniski dzēsti.';
+  String get deleteFinishNowWarning => 'Tādējādi beigsies konta atjaunošanas periods. Jūsu konts un tajā esošie ieraksti tiks neatgriezeniski dzēsti.';
 
   @override
   String get deleteRestoreLessThanDayRemaining => 'Jums ir atlikusi mazāk nekā diena, lai atjaunotu savu kontu.';
@@ -14813,8 +14539,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get reviewChangeViewTask => 'Skatīt uzdevumu';
 
   @override
-  String get dreamReportShadowBanner =>
-      'Priekšskatījuma režīms: Dream parāda, ko tas mainītu, taču jūsu kontā pagaidām nekas nemainās.';
+  String get dreamReportShadowBanner => 'Priekšskatījuma režīms: Dream parāda, ko tas mainītu, taču jūsu kontā pagaidām nekas nemainās.';
 
   @override
   String dreamReportStats(int records, int tokens) {
@@ -14876,8 +14601,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get syncDetailsForSupport => 'Atbalstam';
 
   @override
-  String get episodeOnDeviceNotesFootnote =>
-      'Tapat jūsu tālrunī, kamēr runājat. Pilnās piezīmes ieradīsies kopā ar galīgo transkripciju.';
+  String get episodeOnDeviceNotesFootnote => 'Tapat jūsu tālrunī, kamēr runājat. Pilnās piezīmes ieradīsies kopā ar galīgo transkripciju.';
 
   @override
   String get episodeOnThisPhone => 'Šajā tālrunī';
@@ -14960,12 +14684,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get membersAndCounting => '8000+ dalībnieki un turpina pieaugt.';
 
   @override
-  String get privacyIntro =>
-      '小蜗 mēs esam apņēmušies aizsargāt jūsu privātumu. Šī lapa ļauj jums kontrolēt, kā jūsu dati tiek uzglabāti un izmantoti.';
+  String get privacyIntro => '小蜗 mēs esam apņēmušies aizsargāt jūsu privātumu. Šī lapa ļauj jums kontrolēt, kā jūsu dati tiek uzglabāti un izmantoti.';
 
   @override
-  String get dataProtectionDesc =>
-      'Jūsu dati pēc noklusējuma ir aizsargāti ar spēcīgu šifrēšanu. Pārskatiet savus iestatījumus un turpmākās privātuma opcijas zemāk.';
+  String get dataProtectionDesc => 'Jūsu dati pēc noklusējuma ir aizsargāti ar spēcīgu šifrēšanu. Pārskatiet savus iestatījumus un turpmākās privātuma opcijas zemāk.';
 
   @override
   String get transcriptionConfig => 'Konfigurēt STT pakalpojumu sniedzēju';
@@ -14983,15 +14705,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get debugLogsDesc => 'Palīdz diagnosticēt problēmas';
 
   @override
-  String get deleteKnowledgeGraphMessage =>
-      'Tas izdzēsīs visus atvasinātos zināšanu grafa datus (mezglus un savienojumus). Jūsu oriģinālās atmiņas paliks drošībā. Grafs tiks atjaunots ar laiku vai pēc nākamā pieprasījuma.';
+  String get deleteKnowledgeGraphMessage => 'Tas izdzēsīs visus atvasinātos zināšanu grafa datus (mezglus un savienojumus). Jūsu oriģinālās atmiņas paliks drošībā. Grafs tiks atjaunots ar laiku vai pēc nākamā pieprasījuma.';
 
   @override
   String get deleteKnowledgeGraphDesc => 'Notīrīt visus mezglus un savienojumus';
 
   @override
-  String get enhanceTranscriptAccuracyDesc =>
-      'Uzlabojoties mūsu modelim, mēs varam sniegt labākus transkripcijas rezultātus jūsu ierakstiem.';
+  String get enhanceTranscriptAccuracyDesc => 'Uzlabojoties mūsu modelim, mēs varam sniegt labākus transkripcijas rezultātus jūsu ierakstiem.';
 
   @override
   String get bestInClassTranscription => 'Labākā klases transkripcija ar nulli iestatījumiem';
@@ -15030,8 +14750,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get clearAllNodesAndConnections => 'Notīrīt visus mezglus un savienojumus';
 
   @override
-  String get welcomeToOmiDescription =>
-      'Laipni lūdzam 小蜗! Jūsu AI kompanjons ir gatavs palīdzēt jums sarunās, uzdevumos un vēl daudz ko.';
+  String get welcomeToOmiDescription => 'Laipni lūdzam 小蜗! Jūsu AI kompanjons ir gatavs palīdzēt jums sarunās, uzdevumos un vēl daudz ko.';
 
   @override
   String get conversationsProcessedAutomatically => 'Sarunas tiek apstrādātas automātiski';
@@ -15076,46 +14795,37 @@ class AppLocalizationsLv extends AppLocalizations {
   String get clearNodesDescription => 'Notīrīt visus mezglus un savienojumus';
 
   @override
-  String get deleteKnowledgeGraphWarning =>
-      'Tas izdzēsīs visus atvasinātos zināšanu grafa datus. Jūsu sākotnējās atmiņas paliks drošībā.';
+  String get deleteKnowledgeGraphWarning => 'Tas izdzēsīs visus atvasinātos zināšanu grafa datus. Jūsu sākotnējās atmiņas paliks drošībā.';
 
   @override
   String get createAndShareYourApp => 'Izveidojiet un dalieties ar savu lietotni';
 
   @override
-  String get e2eeDescription =>
-      'Pilnīga šifrēšana ir privātuma zelta standarts. Kad tā ir iespējota, jūsu dati tiek šifrēti jūsu ierīcē pirms nosūtīšanas uz mūsu serveriem. Tas nozīmē, ka neviens, pat ne 小蜗, nevar piekļūt jūsu saturam.';
+  String get e2eeDescription => 'Pilnīga šifrēšana ir privātuma zelta standarts. Kad tā ir iespējota, jūsu dati tiek šifrēti jūsu ierīcē pirms nosūtīšanas uz mūsu serveriem. Tas nozīmē, ka neviens, pat ne 小蜗, nevar piekļūt jūsu saturam.';
 
   @override
-  String get secureEncryptionDescription =>
-      'Jūsu dati tiek šifrēti ar jums unikālu atslēgu mūsu serveros, kas mitināti Google Cloud. Tas nozīmē, ka jūsu neapstrādātais saturs nav pieejams nevienam, ieskaitot 小蜗 darbiniekus vai Google, tieši no datu bāzes.';
+  String get secureEncryptionDescription => 'Jūsu dati tiek šifrēti ar jums unikālu atslēgu mūsu serveros, kas mitināti Google Cloud. Tas nozīmē, ka jūsu neapstrādātais saturs nav pieejams nevienam, ieskaitot 小蜗 darbiniekus vai Google, tieši no datu bāzes.';
 
   @override
-  String get e2eeCardDescription =>
-      'Iespējojiet maksimālu drošību, kur tikai jūs varat piekļūt saviem datiem. Pieskarieties, lai uzzinātu vairāk.';
+  String get e2eeCardDescription => 'Iespējojiet maksimālu drošību, kur tikai jūs varat piekļūt saviem datiem. Pieskarieties, lai uzzinātu vairāk.';
 
   @override
   String get yourOmiUnleashed => 'Jūsu 小蜗, atbrīvots. Kļūstiet neierobežots bezgalīgām iespējām.';
 
   @override
-  String get privacyIntroText =>
-      '小蜗 mēs ļoti nopietni uztveram jūsu privātumu. Mēs vēlamies būt caurspīdīgi par datiem, ko apkopojam un kā tos izmantojam. Lūk, kas jums jāzina:';
+  String get privacyIntroText => '小蜗 mēs ļoti nopietni uztveram jūsu privātumu. Mēs vēlamies būt caurspīdīgi par datiem, ko apkopojam un kā tos izmantojam. Lūk, kas jums jāzina:';
 
   @override
-  String get commitmentText =>
-      'Mēs esam apņēmušies izmantot apkopotos datus tikai, lai padarītu 小蜗 par labāku produktu jums. Jūsu privātums un uzticība mums ir vissvarīgākā.';
+  String get commitmentText => 'Mēs esam apņēmušies izmantot apkopotos datus tikai, lai padarītu 小蜗 par labāku produktu jums. Jūsu privātums un uzticība mums ir vissvarīgākā.';
 
   @override
-  String get thankYouText =>
-      'Paldies, ka esat vērtīgs 小蜗 lietotājs. Ja jums ir kādi jautājumi vai bažas, sazinieties ar mums pa team@basedhardware.com.';
+  String get thankYouText => 'Paldies, ka esat vērtīgs 小蜗 lietotājs. Ja jums ir kādi jautājumi vai bažas, sazinieties ar mums pa team@basedhardware.com.';
 
   @override
-  String get knowledgeGraphDeleteDescription =>
-      'Tas dzēsīs visus atvasinātos zināšanu grafa datus (mezglus un savienojumus). Jūsu sākotnējās atmiņas paliks drošībā. Grafs tiks atjaunots laika gaitā vai nākamajā pieprasījumā.';
+  String get knowledgeGraphDeleteDescription => 'Tas dzēsīs visus atvasinātos zināšanu grafa datus (mezglus un savienojumus). Jūsu sākotnējās atmiņas paliks drošībā. Grafs tiks atjaunots laika gaitā vai nākamajā pieprasījumā.';
 
   @override
-  String get howPeopleWorks =>
-      'Kad persona ir izveidota, varat doties uz sarunas transkripciju un piešķirt viņiem atbilstošos segmentus, tādā veidā 小蜗 varēs atpazīt arī viņu runu!';
+  String get howPeopleWorks => 'Kad persona ir izveidota, varat doties uz sarunas transkripciju un piešķirt viņiem atbilstošos segmentus, tādā veidā 小蜗 varēs atpazīt arī viņu runu!';
 
   @override
   String get buildAndShareYourCustomApp => 'Izveidojiet un kopīgojiet savu pielāgoto lietotni';
@@ -15133,8 +14843,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get phoneCallsUpsellFeature4 => 'Jūsu zvani paliek privāti un droši';
 
   @override
-  String get omisStorageDesc =>
-      'Kad jūsu 小蜗 nav savienots ar tālruni, tas saglabā audio lokāli iebūvētajā atmiņā. Jūs nekad nezaudēsiet ierakstu.';
+  String get omisStorageDesc => 'Kad jūsu 小蜗 nav savienots ar tālruni, tas saglabā audio lokāli iebūvētajā atmiņā. Jūs nekad nezaudēsiet ierakstu.';
 
   @override
   String get permissionsSetupDescription => 'Iespējojiet dažas atļaujas, lai 小蜗 varētu darīt savu burvību.';
@@ -15170,8 +14879,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get captureRecoveryBanner => '小蜗 nesūta audio — pieskarieties, lai atkārtoti izveidotu savienojumu';
 
   @override
-  String get capturePendantDisconnectedDetail =>
-      'Kulons zaudēja savienojumu ar šo tālruni. 小蜗 pats atjaunos savienojumu, kad kulons būs ieslēgts un tuvumā. Viss, kas ierakstīts līdz šim, ir drošībā.';
+  String get capturePendantDisconnectedDetail => 'Kulons zaudēja savienojumu ar šo tālruni. 小蜗 pats atjaunos savienojumu, kad kulons būs ieslēgts un tuvumā. Viss, kas ierakstīts līdz šim, ir drošībā.';
 
   @override
   String get capturePendantDisconnectedShort => '小蜗 pats atjaunos savienojumu';
@@ -15239,8 +14947,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get referralAffiliate => 'Partneru programma';
 
   @override
-  String get referralCampaignTerms =>
-      'Draugi saņem 10% atlaidi 小蜗 ierīcēm. Pirmo 2 dažādo draugu pirkumi atver 2 Pro mēnešus, nākamo 3 dažādo draugu pirkumi vēl 3. Līdz 5 draugiem un kopā 5 mēnešiem.';
+  String get referralCampaignTerms => 'Draugi saņem 10% atlaidi 小蜗 ierīcēm. Pirmo 2 dažādo draugu pirkumi atver 2 Pro mēnešus, nākamo 3 dažādo draugu pirkumi vēl 3. Līdz 5 draugiem un kopā 5 mēnešiem.';
 
   @override
   String referralMilestone(int months, int count, int target) {
@@ -15315,8 +15022,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get firmwareUpdateUnconfirmedMessage =>
-      'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
+  String get firmwareUpdateUnconfirmedMessage => 'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
 
   @override
   String get firmwareUpdateUnconfirmedTitle => 'Update Not Confirmed';
@@ -15355,8 +15061,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get processingDeleteScopeChanged => 'Apstrādes saraksts ir mainījies. Pārskatiet to un mēģiniet vēlreiz.';
 
   @override
-  String get syncTooOldExplanation =>
-      'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
+  String get syncTooOldExplanation => 'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
@@ -15575,8 +15280,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get voiceNoteTooShort => 'Pārāk īss. Turiet nospiestu, lai ierakstītu.';
 
   @override
-  String get submitAppMissingFields =>
-      'Pievienojiet nosaukumu, aprakstu, attēlu, kategoriju un iespēju, lai iesniegtu.';
+  String get submitAppMissingFields => 'Pievienojiet nosaukumu, aprakstu, attēlu, kategoriju un iespēju, lai iesniegtu.';
 
   @override
   String get appSetupNotFinished => 'Iestatīšana vēl nav pabeigta.';
@@ -15629,12 +15333,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deviceReadyToUse => 'Gatavs lietošanai';
 
   @override
-  String get firmwareUpdateFirmwareTooOld =>
-      'Jūsu ierīces aparātprogrammatūra ir pārāk veca šim atjauninājumam. Sazinieties ar atbalsta dienestu, lai saņemtu palīdzību ierīces atjaunināšanā.';
+  String get firmwareUpdateFirmwareTooOld => 'Jūsu ierīces aparātprogrammatūra ir pārāk veca šim atjauninājumam. Sazinieties ar atbalsta dienestu, lai saņemtu palīdzību ierīces atjaunināšanā.';
 
   @override
-  String get firmwareUpdateAppRequired =>
-      'Šim aparātprogrammatūras atjauninājumam nepieciešama jaunāka 小蜗 lietotnes versija. Atjauniniet lietotni savā lietotņu veikalā un pēc tam pārbaudiet vēlreiz.';
+  String get firmwareUpdateAppRequired => 'Šim aparātprogrammatūras atjauninājumam nepieciešama jaunāka 小蜗 lietotnes versija. Atjauniniet lietotni savā lietotņu veikalā un pēc tam pārbaudiet vēlreiz.';
 
   @override
   String get quietPayerTitle => '5 dienas nav ierakstu';
@@ -15661,8 +15363,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get playPurchaseNotConfirmed => 'Pirkumu vēl neizdevās apstiprināt. Mēģināsim vēlreiz automātiski.';
 
   @override
-  String get playRenewalTerms =>
-      'Automātiski atjaunojas par norādīto cenu, līdz atcelsiet. Pārvaldiet vai atceliet jebkurā laikā Google Play.';
+  String get playRenewalTerms => 'Automātiski atjaunojas par norādīto cenu, līdz atcelsiet. Pārvaldiet vai atceliet jebkurā laikā Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'Nav pieejams Android';
@@ -15724,26 +15425,22 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firmwareSyncRecordingsFirstTitle => 'Vispirms sinhronizējiet savus ierakstus';
 
   @override
-  String get firmwareSyncRecordingsFirstMessage =>
-      'Daži ieraksti vēl atrodas jūsu ierīcē. Ļaujiet tiem pabeigt sinhronizēšanu ar tālruni, pēc tam sāciet atjaunināšanu.';
+  String get firmwareSyncRecordingsFirstMessage => 'Daži ieraksti vēl atrodas jūsu ierīcē. Ļaujiet tiem pabeigt sinhronizēšanu ar tālruni, pēc tam sāciet atjaunināšanu.';
 
   @override
   String get deleteFromServerTitle => 'Dzēst visur?';
 
   @override
-  String get deleteFromServerMessage =>
-      'Šis ieraksts ir augšupielādēts, bet vēl nav transkribēts. Dzēšot to, neatgriezeniski tiek izdzēsta arī kopija 小蜗 serveros, tāpēc tas nekad netiks transkribēts. Šo darbību nevar atsaukt.';
+  String get deleteFromServerMessage => 'Šis ieraksts ir augšupielādēts, bet vēl nav transkribēts. Dzēšot to, neatgriezeniski tiek izdzēsta arī kopija 小蜗 serveros, tāpēc tas nekad netiks transkribēts. Šo darbību nevar atsaukt.';
 
   @override
   String get deletedRecordingAlreadyTranscribed => 'Jau transkribēts. Lai to noņemtu, izdzēsiet tā sarunu.';
 
   @override
-  String get deletedRecordingWillBeProcessed =>
-      'Šī ieraksta apstrāde turpināsies. Kad saruna parādīsies, to varēsi dzēst.';
+  String get deletedRecordingWillBeProcessed => 'Šī ieraksta apstrāde turpināsies. Kad saruna parādīsies, to varēsi dzēst.';
 
   @override
-  String get deleteRecordingKeepsConversation =>
-      'Dzēšot šeit, tiek noņemta kopija no tālruņa. Jau transkribēto ierakstu sarunas saglabājas.';
+  String get deleteRecordingKeepsConversation => 'Dzēšot šeit, tiek noņemta kopija no tālruņa. Jau transkribēto ierakstu sarunas saglabājas.';
 
   @override
   String get batteryRestartToRefresh => 'Restartējiet 小蜗, lai atsvaidzinātu';
@@ -15800,8 +15497,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get storageFreeUpMessage => 'Noņem šī tālruņa jau transkribētā audio kopiju. Jūsu sarunas paliek.';
 
   @override
-  String get storageDeletePendingMessage =>
-      'Šis audio nav augšupielādēts, tāpēc to nevar atjaunot. Dzēšanas laikā sinhronizācija tiek apturēta.';
+  String get storageDeletePendingMessage => 'Šis audio nav augšupielādēts, tāpēc to nevar atjaunot. Dzēšanas laikā sinhronizācija tiek apturēta.';
 
   @override
   String storageDeleteAllTitle(String duration) {
@@ -15870,8 +15566,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get permissionPrimingNotificationsTitle => 'Saņemiet atgādinājumus, tiklīdz tie ir gatavi';
 
   @override
-  String get permissionPrimingNotificationsBody =>
-      '小蜗 sūta sarunu kopsavilkumus, uzdevumu atgādinājumus un atbildes no jūsu lietotnēm. To jebkurā laikā varat mainīt iestatījumos.';
+  String get permissionPrimingNotificationsBody => '小蜗 sūta sarunu kopsavilkumus, uzdevumu atgādinājumus un atbildes no jūsu lietotnēm. To jebkurā laikā varat mainīt iestatījumos.';
 
   @override
   String get permissionPrimingNotificationsCta => 'Atļaut paziņojumus';
@@ -15883,8 +15578,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get permissionPrimingLocationTitle => 'Atcerieties, kur viss notika';
 
   @override
-  String get permissionPrimingLocationBody =>
-      '小蜗 atzīmē, kur notika katra saruna, lai vēlāk to varētu atrast pēc vietas. To jebkurā laikā varat mainīt iestatījumos.';
+  String get permissionPrimingLocationBody => '小蜗 atzīmē, kur notika katra saruna, lai vēlāk to varētu atrast pēc vietas. To jebkurā laikā varat mainīt iestatījumos.';
 
   @override
   String get permissionPrimingLocationCta => 'Atļaut atrašanās vietu';
@@ -15941,8 +15635,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firstMemoryFreeTalkPhone => 'Vienkārši runājiet. Pagaidām 小蜗 klausās caur jūsu tālruni.';
 
   @override
-  String get firstMemoryFreeTalkHints =>
-      'Piemēram, ar ko nodarbojaties, ko darāt brīvajā laikā vai ko šonedēļ satiksiet.';
+  String get firstMemoryFreeTalkHints => 'Piemēram, ar ko nodarbojaties, ko darāt brīvajā laikā vai ko šonedēļ satiksiet.';
 
   @override
   String get firstMemoryTranscriptPlaceholder => 'Jūsu vārdi parādīsies šeit, kamēr runāsiet.';
@@ -15957,8 +15650,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingLookingForDevice => 'Meklē jūsu ierīci…';
 
   @override
-  String get pairingConnectFailed =>
-      'Neizdevās izveidot savienojumu. Pārbaudiet, vai indikators ir sarkans un ierīce atrodas blakus tālrunim, vai izvēlieties citu ierīci.';
+  String get pairingConnectFailed => 'Neizdevās izveidot savienojumu. Pārbaudiet, vai indikators ir sarkans un ierīce atrodas blakus tālrunim, vai izvēlieties citu ierīci.';
 
   @override
   String get pairingPickerUnavailable => 'Neizdevās atvērt savienošanas logu. Pēc brīža mēģiniet vēlreiz.';
@@ -15973,8 +15665,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get voiceProfileNotesOnTheWay => 'Jūsu piezīmes jau ceļā uz sākumlapu';
 
   @override
-  String get voiceProfileRecordingInProgress =>
-      '小蜗 pašlaik ieraksta sarunu. Vispirms pabeidziet to, pēc tam atgriezieties, lai mācītu 小蜗 savu balsi.';
+  String get voiceProfileRecordingInProgress => '小蜗 pašlaik ieraksta sarunu. Vispirms pabeidziet to, pēc tam atgriezieties, lai mācītu 小蜗 savu balsi.';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -16019,8 +15710,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onTheWayMovingFromOmi =>
-      'Audio tiek pārsūtīts no jūsu 小蜗 uz šo tālruni. Sarunas tiek papildinātas, kad audio pienāk.';
+  String get onTheWayMovingFromOmi => 'Audio tiek pārsūtīts no jūsu 小蜗 uz šo tālruni. Sarunas tiek papildinātas, kad audio pienāk.';
 
   @override
   String get uploadsNotGoingThrough => 'Neizdodas augšupielādēt';
@@ -16146,8 +15836,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingWakeStepPress => 'Spiediet pogu, līdz 小蜗 novibrē.';
 
   @override
-  String get pairingWakeStepLight =>
-      'Meklējiet sarkanu gaismu — tā var degt nepārtraukti vai mirgot. Sarkana gaisma nozīmē, ka ierīce ir ieslēgta un gatava savienošanai pārī. Jau deg sarkanā krāsā? Viss gatavs.';
+  String get pairingWakeStepLight => 'Meklējiet sarkanu gaismu — tā var degt nepārtraukti vai mirgot. Sarkana gaisma nozīmē, ka ierīce ir ieslēgta un gatava savienošanai pārī. Jau deg sarkanā krāsā? Viss gatavs.';
 
   @override
   String get pairingWakeStepClose => 'Turiet to blakus tālrunim un pieskarieties Turpināt.';
@@ -16156,8 +15845,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingChooseDifferentDevice => 'Izvēlēties citu ierīci';
 
   @override
-  String get pairingStillConnecting =>
-      'Joprojām savienojas… Pārbaudiet, vai indikators ir sarkans un ierīce atrodas tieši blakus tālrunim.';
+  String get pairingStillConnecting => 'Joprojām savienojas… Pārbaudiet, vai indikators ir sarkans un ierīce atrodas tieši blakus tālrunim.';
 
   @override
   String get pairingSwitchingDevice => 'Tiek pārtraukts savienojums ar šo ierīci…';
@@ -16178,8 +15866,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingHelpLightBlue => 'Zils: savienots ar tālruni';
 
   @override
-  String get pairingHelpLightOff =>
-      'Indikators nedeg: ierīce ir izslēgta vai akumulators ir tukšs. Uzlādējiet dažas minūtes.';
+  String get pairingHelpLightOff => 'Indikators nedeg: ierīce ir izslēgta vai akumulators ir tukšs. Uzlādējiet dažas minūtes.';
 
   @override
   String get pairingHelpPowerTitle => 'Ieslēgšana un izslēgšana';
@@ -16212,8 +15899,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectClaudeTitle => 'Savienot Claude';
 
   @override
-  String get connectClaudeSubtitle =>
-      'Tas aizņem apmēram minūti. Pievienojiet 小蜗 Claude vienu reizi, un tas darbosies gan tālrunī, gan datorā.';
+  String get connectClaudeSubtitle => 'Tas aizņem apmēram minūti. Pievienojiet 小蜗 Claude vienu reizi, un tas darbosies gan tālrunī, gan datorā.';
 
   @override
   String get connectClaudeStepCopy => 'Nokopēsim 小蜗 servera saiti';
@@ -16225,15 +15911,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectClaudeStepAdd => 'Ielīmējiet to pielāgotā savienotājā';
 
   @override
-  String get connectClaudeStepAddBody =>
-      'Claude atvērs pielāgota savienotāja pievienošanas veidlapu. Nosauciet to par 小蜗 un ielīmējiet saiti.';
+  String get connectClaudeStepAddBody => 'Claude atvērs pielāgota savienotāja pievienošanas veidlapu. Nosauciet to par 小蜗 un ielīmējiet saiti.';
 
   @override
   String get connectClaudeStepApprove => 'Pieskarieties pie “Pievienot”, tad “Savienot” un pierakstieties 小蜗';
 
   @override
-  String get connectClaudeStepApproveBody =>
-      'Izmantojiet to pašu kontu, ko lietojat šeit, un pēc tam atgriezieties. Mēs automātiski pārbaudīsim savienojumu.';
+  String get connectClaudeStepApproveBody => 'Izmantojiet to pašu kontu, ko lietojat šeit, un pēc tam atgriezieties. Mēs automātiski pārbaudīsim savienojumu.';
 
   @override
   String get connectClaudeOpen => 'Kopēt saiti un atvērt Claude';
@@ -16251,8 +15935,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectAiPromptTitle => 'Izmantojiet 小蜗 kopā ar savu ierasto MI';
 
   @override
-  String get connectAiPromptSubtitle =>
-      'Savienojiet vienreiz un pēc tam jautājiet par savām sarunām, atmiņām un uzdevumiem.';
+  String get connectAiPromptSubtitle => 'Savienojiet vienreiz un pēc tam jautājiet par savām sarunām, atmiņām un uzdevumiem.';
 
   @override
   String get connectAiPromptChatGptDetail => 'Viens pieskāriens';
@@ -16277,15 +15960,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get connectAgentOtherAgentDetail => 'Claude Code, Codex, Cursor un citi';
 
   @override
-  String get connectAiPromptGearHint =>
-      'Jebkurā laikā savienojiet ChatGPT, Claude vai savus aģentus sadaļā Iestatījumi.';
+  String get connectAiPromptGearHint => 'Jebkurā laikā savienojiet ChatGPT, Claude vai savus aģentus sadaļā Iestatījumi.';
 
   @override
   String get recapNotifyTitle => 'Jūsu dienas kopsavilkums ir gatavs';
 
   @override
-  String get recapNotifyBody =>
-      '小蜗 apkopo jūsu dienu: svarīgākos notikumus, lēmumus un uzdevumus. Ieslēdziet paziņojumus, lai saņemtu katru kopsavilkumu, tiklīdz tas ir gatavs.';
+  String get recapNotifyBody => '小蜗 apkopo jūsu dienu: svarīgākos notikumus, lēmumus un uzdevumus. Ieslēdziet paziņojumus, lai saņemtu katru kopsavilkumu, tiklīdz tas ir gatavs.';
 
   @override
   String get recapNotifyAllow => 'Ieslēgt paziņojumus';
@@ -16342,15 +16023,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingRemoveDevice => 'Noņemt no 小蜗';
 
   @override
-  String get pairingRemoveDeviceFailed =>
-      'Neizdevās noņemt šo ierīci. Mēģiniet vēlreiz vai noņemiet to sadaļā Iestatījumi > 小蜗 > Piederumi.';
+  String get pairingRemoveDeviceFailed => 'Neizdevās noņemt šo ierīci. Mēģiniet vēlreiz vai noņemiet to sadaļā Iestatījumi > 小蜗 > Piederumi.';
 
   @override
   String get pairingPairNewDevice => 'Savienot pārī jaunu ierīci';
 
   @override
-  String get pairingNewDeviceHint =>
-      'Ierīce nav sarakstā? Ieslēdziet to, turiet tālruņa tuvumā un savienojiet pārī kā jaunu ierīci.';
+  String get pairingNewDeviceHint => 'Ierīce nav sarakstā? Ieslēdziet to, turiet tālruņa tuvumā un savienojiet pārī kā jaunu ierīci.';
 
   @override
   String get voiceSetupTitle => 'Iemāciet 小蜗 atpazīt balsis';
@@ -16459,8 +16138,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get voiceProfileEndToTeach =>
-      '小蜗 pašlaik ieraksta sarunu. Beidziet to, un 小蜗 to saglabās kā parasti, pēc tam klausīsies jūsu balsi.';
+  String get voiceProfileEndToTeach => '小蜗 pašlaik ieraksta sarunu. Beidziet to, un 小蜗 to saglabās kā parasti, pēc tam klausīsies jūsu balsi.';
 
   @override
   String get voiceProfileEndAndTeach => 'Beigt sarunu un mācīt';
@@ -16493,8 +16171,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get phoneKeptAudioSubtitle =>
-      'Pārsniegts šī mēneša mākoņa minūšu limits. Tālrunis bez maksas transkribēs ierakstu, kamēr tas lādēsies.';
+  String get phoneKeptAudioSubtitle => 'Pārsniegts šī mēneša mākoņa minūšu limits. Tālrunis bez maksas transkribēs ierakstu, kamēr tas lādēsies.';
 
   @override
   String get phoneKeptAudioTranscribing => 'Transkribēšana šajā tālrunī…';
@@ -16506,8 +16183,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get phoneKeptAudioWaitingForWifi => 'Izveidojiet savienojumu ar Wi-Fi, lai iestatītu transkribēšanu tālrunī';
 
   @override
-  String get phoneKeptAudioUnsupported =>
-      'Šis tālrunis nevar transkribēt ierakstu. Izmantojiet šī mēneša minūtes vai jauniniet plānu.';
+  String get phoneKeptAudioUnsupported => 'Šis tālrunis nevar transkribēt ierakstu. Izmantojiet šī mēneša minūtes vai jauniniet plānu.';
 
   @override
   String get processOnPhoneNow => 'Transkribēt tālrunī tagad';
@@ -16524,8 +16200,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get cloudHeldAudioBody =>
-      'Apstrādājot tagad, tiek izmantotas šī mēneša minūtes, sākot ar jaunākajiem ierakstiem.';
+  String get cloudHeldAudioBody => 'Apstrādājot tagad, tiek izmantotas šī mēneša minūtes, sākot ar jaunākajiem ierakstiem.';
 
   @override
   String get cloudHeldAudioProcessing => 'Apstrāde';
@@ -16576,8 +16251,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceModelChoice => 'Modelis';
 
   @override
-  String get onDeviceModelChoiceBody =>
-      'Katrs modelis atbalsta citas valodas. Tiks lejupielādēts tikai jūsu izmantotais modelis.';
+  String get onDeviceModelChoiceBody => 'Katrs modelis atbalsta citas valodas. Tiks lejupielādēts tikai jūsu izmantotais modelis.';
 
   @override
   String get onDeviceModelAuto => 'Automātiski';
@@ -16593,22 +16267,19 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get onDeviceModelParakeetBody =>
-      '25 Eiropas valodas, tostarp angļu, spāņu, franču, vācu, itāļu, portugāļu, poļu, holandiešu, krievu un ukraiņu.';
+  String get onDeviceModelParakeetBody => '25 Eiropas valodas, tostarp angļu, spāņu, franču, vācu, itāļu, portugāļu, poļu, holandiešu, krievu un ukraiņu.';
 
   @override
   String get onDeviceModelSenseVoiceBody => 'Ķīniešu, kantoniešu, japāņu, korejiešu un angļu valoda.';
 
   @override
-  String get onDeviceModelWhisperSmallBody =>
-      'Gandrīz 100 valodas. Izmantojiet šo modeli, ja pārējie neatbalsta jūsu valodu.';
+  String get onDeviceModelWhisperSmallBody => 'Gandrīz 100 valodas. Izmantojiet šo modeli, ja pārējie neatbalsta jūsu valodu.';
 
   @override
   String get onDeviceModelWhisperBaseBody => 'Gandrīz 100 valodas. Mazāks un ātrāks, bet mazāk precīzs.';
 
   @override
-  String get onDeviceModelLowMemory =>
-      'Šajā tālrunī ir mazāk nekā 6 GB atmiņas, tāpēc lielāko modeļu vietā tiek izmantots Whisper base.';
+  String get onDeviceModelLowMemory => 'Šajā tālrunī ir mazāk nekā 6 GB atmiņas, tāpēc lielāko modeļu vietā tiek izmantots Whisper base.';
 
   @override
   String get onDeviceModelSwitchTitle => 'Pārslēgt runas modeli?';
@@ -16622,22 +16293,19 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceModelSwitch => 'Pārslēgt';
 
   @override
-  String get firmwareBatteryNeedsCharger =>
-      'Lai atjauninātu, novietojiet 小蜗 uz lādētāja. Akumulatora rādījums var būt novecojis.';
+  String get firmwareBatteryNeedsCharger => 'Lai atjauninātu, novietojiet 小蜗 uz lādētāja. Akumulatora rādījums var būt novecojis.';
 
   @override
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Each card lists every service this provider offers. The newest model is chosen by default.';
 
   @override
   String get providerUnifiedChannel => 'Unified channel';
 
   @override
-  String get providerUnifiedChannelSubtitle =>
-      'Pick the provider used for each service. Only activated providers are listed.';
+  String get providerUnifiedChannelSubtitle => 'Pick the provider used for each service. Only activated providers are listed.';
 
   @override
   String get providerAddCard => 'Add a provider card';
@@ -16706,8 +16374,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get ownerVoiceprintTitle => 'Owner voiceprint';
 
   @override
-  String get ownerVoiceprintIntro =>
-      'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
+  String get ownerVoiceprintIntro => 'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
 
   @override
   String get ownerVoiceprintPrompt1 => 'XiaoWo assistant, what day is it today?';
@@ -16748,8 +16415,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get ownerVoiceprintEnableWake => 'Enable voice wake';
 
   @override
-  String get ownerVoiceprintEnableWakeSubtitle =>
-      'Listens for the wake word in the foreground and background with a visible system notification.';
+  String get ownerVoiceprintEnableWakeSubtitle => 'Listens for the wake word in the foreground and background with a visible system notification.';
 
   @override
   String get ownerVoiceprintFinish => 'Finish';
@@ -16800,8 +16466,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get providerCapabilityEmbed => 'Embedding';
 
   @override
-  String get consentDataMessageLocal =>
-      'XiaoWo darbojas šajā ierīcē. Sarunas, ieraksti un personas informācija pēc noklusējuma paliek šajā ierīcē. Dati trešajai pusei tiek sūtīti tikai tad, kad pakalpojumu sniedzēju kartītēs šim pakalpojumam aktivizējat mākoņpakalpojumu sniedzēju.';
+  String get consentDataMessageLocal => 'XiaoWo darbojas šajā ierīcē. Sarunas, ieraksti un personas informācija pēc noklusējuma paliek šajā ierīcē. Dati trešajai pusei tiek sūtīti tikai tad, kad pakalpojumu sniedzēju kartītēs šim pakalpojumam aktivizējat mākoņpakalpojumu sniedzēju.';
 
   @override
   String get myGoal => 'Mans mērķis';
@@ -16810,8 +16475,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get recordingPaused => 'Ieraksts apturēts';
 
   @override
-  String get microphoneAccessDescription =>
-      '小蜗 nepieciešama mikrofona piekļuve, lai ierakstītu jūsu sarunas un nodrošinātu transkripcijas.';
+  String get microphoneAccessDescription => '小蜗 nepieciešama mikrofona piekļuve, lai ierakstītu jūsu sarunas un nodrošinātu transkripcijas.';
 
   @override
   String get deviceOnboardingTranscriptionTitle => 'Runā savā 小蜗';
@@ -16860,8 +16524,7 @@ class AppLocalizationsLv extends AppLocalizations {
       part,
       {
         'title': 'Let 小蜗 get to know you',
-        'intro':
-            'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
+        'intro': 'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
         'hint': 'Say the whole sentence and finish it in your own words.',
         'name': 'My name is ___, and I spend most of my time ___.',
         'work': 'Right now, I am working on ___.',
@@ -16893,11 +16556,9 @@ class AppLocalizationsLv extends AppLocalizations {
         'voiceOnlyHint': 'You can skip any personal prompt and talk about something else.',
         'goalPrompt': 'Right now my number one goal is to ___.',
         'savedGoal': 'Your goal is saved',
-        'goalError':
-            'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
+        'goalError': 'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
         'goalLong': 'Shorten your goal to 500 characters or fewer, then try again.',
-        'voiceUnavailable':
-            'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
+        'voiceUnavailable': 'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
         'saveFinish': 'Save and Finish',
         'retryRemaining': 'Retry Remaining',
         'saveHint': 'Saves your voice profile and checked answers.',

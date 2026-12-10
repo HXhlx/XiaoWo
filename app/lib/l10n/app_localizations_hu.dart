@@ -90,8 +90,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get conversationUrlNotShared => 'A beszélgetés URL-je nem volt megosztható.';
 
   @override
-  String get errorProcessingConversation =>
-      'Hiba történt a beszélgetés feldolgozása során. Kérlek, próbáld újra később.';
+  String get errorProcessingConversation => 'Hiba történt a beszélgetés feldolgozása során. Kérlek, próbáld újra később.';
 
   @override
   String get noInternetConnection => 'Nincs internetkapcsolat';
@@ -155,8 +154,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deleting => 'Törlés…';
 
   @override
-  String get pleaseCompleteAuthentication =>
-      'Kérlek, fejezd be a hitelesítést a böngésződben. Ha kész, térj vissza az alkalmazásba.';
+  String get pleaseCompleteAuthentication => 'Kérlek, fejezd be a hitelesítést a böngésződben. Ha kész, térj vissza az alkalmazásba.';
 
   @override
   String get failedToStartAuthentication => 'A hitelesítés indítása sikertelen';
@@ -267,8 +265,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get noStarredConversations => 'Nincsenek csillagozott beszélgetések';
 
   @override
-  String get starConversationHint =>
-      'Beszélgetés csillagozásához nyisd meg, és érintsd meg a csillag ikont a fejlécben.';
+  String get starConversationHint => 'Beszélgetés csillagozásához nyisd meg, és érintsd meg a csillag ikont a fejlécben.';
 
   @override
   String get searchConversations => 'Beszélgetések keresése';
@@ -356,8 +353,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get installedApps => 'Telepített alkalmazások';
 
   @override
-  String get unableToFetchApps =>
-      'Nem sikerült betölteni az alkalmazásokat :(\n\nKérlek, ellenőrizd az internetkapcsolatot, és próbáld újra.';
+  String get unableToFetchApps => 'Nem sikerült betölteni az alkalmazásokat :(\n\nKérlek, ellenőrizd az internetkapcsolatot, és próbáld újra.';
 
   @override
   String get aboutOmi => 'Az 小蜗-ról';
@@ -390,19 +386,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appsDisconnected => 'Az alkalmazásaid és integrációid leválasztásra kerülnek.';
 
   @override
-  String get exportBeforeDelete =>
-      'Exportálhatod az adataidat a fiók törlése előtt, de törlés után nem állítható vissza.';
+  String get exportBeforeDelete => 'Exportálhatod az adataidat a fiók törlése előtt, de törlés után nem állítható vissza.';
 
   @override
-  String get deleteAccountCheckbox =>
-      'Megértettem, hogy a fiókom törlése végleges, és minden adat, beleértve az emlékeket és beszélgetéseket, elvész és nem állítható vissza.';
+  String get deleteAccountCheckbox => 'Megértettem, hogy a fiókom törlése végleges, és minden adat, beleértve az emlékeket és beszélgetéseket, elvész és nem állítható vissza.';
 
   @override
   String get areYouSure => 'Biztos vagy benne?';
 
   @override
-  String get deleteAccountFinal =>
-      'Ez a művelet visszafordíthatatlan, és véglegesen törli a fiókodat és minden kapcsolódó adatot. Biztosan folytatni szeretnéd?';
+  String get deleteAccountFinal => 'Ez a művelet visszafordíthatatlan, és véglegesen törli a fiókodat és minden kapcsolódó adatot. Biztosan folytatni szeretnéd?';
 
   @override
   String get deleteNow => 'Törlés most';
@@ -411,8 +404,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get goBack => 'Vissza';
 
   @override
-  String get checkBoxToConfirm =>
-      'Jelöld be a négyzetet, hogy megerősítsd, megértetted, hogy a fiókod törlése végleges és visszafordíthatatlan.';
+  String get checkBoxToConfirm => 'Jelöld be a négyzetet, hogy megerősítsd, megértetted, hogy a fiókod törlése végleges és visszafordíthatatlan.';
 
   @override
   String get profile => 'Profil';
@@ -508,8 +500,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appAccess => 'Alkalmazás hozzáférés';
 
   @override
-  String get appAccessDesc =>
-      'A következő alkalmazások férhetnek hozzá az adataidhoz. Érintsd meg az alkalmazást az engedélyek kezeléséhez.';
+  String get appAccessDesc => 'A következő alkalmazások férhetnek hozzá az adataidhoz. Érintsd meg az alkalmazást az engedélyek kezeléséhez.';
 
   @override
   String get noAppsExternalAccess => 'Egyik telepített alkalmazás sem rendelkezik külső hozzáféréssel az adataidhoz.';
@@ -566,15 +557,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceDisconnectedMessage => 'Az 小蜗 leválasztásra került 😔';
 
   @override
-  String get deviceUnpairedMessage =>
-      'Eszköz párosítása megszüntetve. Menjen a Beállítások > Bluetooth menüpontba, és felejtse el az eszközt a párosítás megszüntetésének befejezéséhez.';
+  String get deviceUnpairedMessage => 'Eszköz párosítása megszüntetve. Menjen a Beállítások > Bluetooth menüpontba, és felejtse el az eszközt a párosítás megszüntetésének befejezéséhez.';
 
   @override
   String get unpairDialogTitle => 'Eszköz párosításának megszüntetése';
 
   @override
-  String get unpairDialogMessage =>
-      'Ez megszünteti az eszköz párosítását, így másik telefonhoz csatlakoztatható. Menned kell a Beállítások > Bluetooth menübe, és el kell felejtened az eszközt a folyamat befejezéséhez.';
+  String get unpairDialogMessage => 'Ez megszünteti az eszköz párosítását, így másik telefonhoz csatlakoztatható. Menned kell a Beállítások > Bluetooth menübe, és el kell felejtened az eszközt a folyamat befejezéséhez.';
 
   @override
   String get deviceNotConnected => 'Eszköz nincs csatlakoztatva';
@@ -595,8 +584,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get v2Undetected => 'Az offline szinkronizálás nem érhető el';
 
   @override
-  String get v2UndetectedMessage =>
-      'Az offline szinkronizáláshoz SD-kártyás tárhellyel rendelkező csatlakoztatott 小蜗 eszközre van szükség. A jelenlegi eszközöd ezt nem támogatja.';
+  String get v2UndetectedMessage => 'Az offline szinkronizáláshoz SD-kártyás tárhellyel rendelkező csatlakoztatott 小蜗 eszközre van szükség. A jelenlegi eszközöd ezt nem támogatja.';
 
   @override
   String get endConversation => 'Beszélgetés befejezése';
@@ -722,8 +710,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get noActivityYet => 'Még nincs aktivitás';
 
   @override
-  String get startConversationToSeeInsights =>
-      'Kezdj egy beszélgetést 小蜗-val,\nhogy itt lásd a használati statisztikáidat.';
+  String get startConversationToSeeInsights => 'Kezdj egy beszélgetést 小蜗-val,\nhogy itt lásd a használati statisztikáidat.';
 
   @override
   String get listening => 'Figyelés';
@@ -774,8 +761,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get shareStatsMessage =>
-      'Megosztom az 小蜗 statisztikáimat! (omi.me - mindig rendelkezésre álló AI asszisztensed)';
+  String get shareStatsMessage => 'Megosztom az 小蜗 statisztikáimat! (omi.me - mindig rendelkezésre álló AI asszisztensed)';
 
   @override
   String get sharePeriodToday => 'Ma az 小蜗:';
@@ -986,8 +972,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shortConversationThreshold => 'Rövid beszélgetés küszöbérték';
 
   @override
-  String get shortConversationThresholdSubtitle =>
-      'Ennél rövidebb beszélgetések el lesznek rejtve, ha fent nincs engedélyezve';
+  String get shortConversationThresholdSubtitle => 'Ennél rövidebb beszélgetések el lesznek rejtve, ha fent nincs engedélyezve';
 
   @override
   String get durationThreshold => 'Időtartam küszöbérték';
@@ -1019,12 +1004,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get comingSoon => 'Hamarosan';
 
   @override
-  String get integrationsFooter =>
-      'Csatlakoztasd az alkalmazásaidat az adatok és metrikák megjelenítéséhez a csevegésben.';
+  String get integrationsFooter => 'Csatlakoztasd az alkalmazásaidat az adatok és metrikák megjelenítéséhez a csevegésben.';
 
   @override
-  String get completeAuthInBrowser =>
-      'Kérlek, fejezd be a hitelesítést a böngésződben. Ha kész, térj vissza az alkalmazásba.';
+  String get completeAuthInBrowser => 'Kérlek, fejezd be a hitelesítést a böngésződben. Ha kész, térj vissza az alkalmazásba.';
 
   @override
   String failedToStartAuth(String appName) {
@@ -1084,33 +1067,28 @@ class AppLocalizationsHu extends AppLocalizations {
   String get needYourPermission => 'Szükségünk van az engedélyedre';
 
   @override
-  String get alreadyGavePermission =>
-      'Már engedélyezted a felvételeid mentését. Itt egy emlékeztető, hogy miért van erre szükségünk:';
+  String get alreadyGavePermission => 'Már engedélyezted a felvételeid mentését. Itt egy emlékeztető, hogy miért van erre szükségünk:';
 
   @override
-  String get wouldLikePermission =>
-      'Szeretnénk az engedélyedet kérni a hangfelvételeid mentéséhez. Itt van, hogy miért:';
+  String get wouldLikePermission => 'Szeretnénk az engedélyedet kérni a hangfelvételeid mentéséhez. Itt van, hogy miért:';
 
   @override
   String get improveSpeechProfile => 'Beszédprofil fejlesztése';
 
   @override
-  String get improveSpeechProfileDesc =>
-      'A felvételeket használjuk a személyes beszédprofilod további tanítására és fejlesztésére.';
+  String get improveSpeechProfileDesc => 'A felvételeket használjuk a személyes beszédprofilod további tanítására és fejlesztésére.';
 
   @override
   String get trainFamilyProfiles => 'Profilok tanítása barátoknak és családtagoknak';
 
   @override
-  String get trainFamilyProfilesDesc =>
-      'A felvételeid segítenek felismerni és profilokat létrehozni a barátaidnak és családtagjaidnak.';
+  String get trainFamilyProfilesDesc => 'A felvételeid segítenek felismerni és profilokat létrehozni a barátaidnak és családtagjaidnak.';
 
   @override
   String get enhanceTranscriptAccuracy => 'Átirat pontosságának növelése';
 
   @override
-  String get legalNotice =>
-      'Jogi közlemény: A hangadatok rögzítésének és tárolásának jogszerűsége a tartózkodási helyedtől és a funkció használatától függően változhat. A helyi törvényeknek és szabályozásoknak való megfelelés a te felelősséged.';
+  String get legalNotice => 'Jogi közlemény: A hangadatok rögzítésének és tárolásának jogszerűsége a tartózkodási helyedtől és a funkció használatától függően változhat. A helyi törvényeknek és szabályozásoknak való megfelelés a te felelősséged.';
 
   @override
   String get alreadyAuthorized => 'Már engedélyezve';
@@ -1187,15 +1165,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get showMeetingsMenuBar => 'Közelgő találkozók megjelenítése a menüsorban';
 
   @override
-  String get showMeetingsMenuBarDesc =>
-      'A következő találkozód és a kezdésig hátralévő idő megjelenítése a macOS menüsorban';
+  String get showMeetingsMenuBarDesc => 'A következő találkozód és a kezdésig hátralévő idő megjelenítése a macOS menüsorban';
 
   @override
   String get showEventsNoParticipants => 'Résztvevők nélküli események megjelenítése';
 
   @override
-  String get showEventsNoParticipantsDesc =>
-      'Ha engedélyezve van, a Közelgő események résztvevők vagy videó link nélküli eseményeket is mutat.';
+  String get showEventsNoParticipantsDesc => 'Ha engedélyezve van, a Közelgő események résztvevők vagy videó link nélküli eseményeket is mutat.';
 
   @override
   String get yourMeetings => 'Találkozóid';
@@ -1236,8 +1212,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get noProjectsInWorkspace => 'Nem találhatók projektek ebben a munkaterületen';
 
   @override
-  String get conversationTimeoutDesc =>
-      'Válaszd ki, mennyi ideig várjon csendben a beszélgetés automatikus befejezése előtt:';
+  String get conversationTimeoutDesc => 'Válaszd ki, mennyi ideig várjon csendben a beszélgetés automatikus befejezése előtt:';
 
   @override
   String get timeout2Minutes => '2 perc';
@@ -1284,8 +1259,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get languageForTranscription => 'Az 小蜗 ezt a nyelvet használja az átíráshoz, összefoglalókhoz és emlékekhez.';
 
   @override
-  String get singleLanguageModeInfo =>
-      'Egynyelvű mód engedélyezve. A fordítás ki van kapcsolva a nagyobb pontosság érdekében.';
+  String get singleLanguageModeInfo => 'Egynyelvű mód engedélyezve. A fordítás ki van kapcsolva a nagyobb pontosság érdekében.';
 
   @override
   String get searchLanguageHint => 'Keress nyelvet név vagy kód alapján';
@@ -1365,8 +1339,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get defaultRepository => 'Alapértelmezett tároló';
 
   @override
-  String get selectDefaultRepoDesc =>
-      'Válassz egy alapértelmezett tárolót a problémák létrehozásához. Problémák létrehozásakor továbbra is megadhatsz másik tárolót.';
+  String get selectDefaultRepoDesc => 'Válassz egy alapértelmezett tárolót a problémák létrehozásához. Problémák létrehozásakor továbbra is megadhatsz másik tárolót.';
 
   @override
   String get noReposFound => 'Nem találhatók tárolók';
@@ -1413,8 +1386,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get configureSettings => 'Beállítások konfigurálása';
 
   @override
-  String get completeAuthBrowser =>
-      'Kérlek, fejezd be a hitelesítést a böngésződben. Ha kész, térj vissza az alkalmazásba.';
+  String get completeAuthBrowser => 'Kérlek, fejezd be a hitelesítést a böngésződben. Ha kész, térj vissza az alkalmazásba.';
 
   @override
   String failedToStartAppAuth(String appName) {
@@ -1583,8 +1555,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get logsCopied => 'Naplók másolva';
 
   @override
-  String get noLogsYet =>
-      'Még nincsenek naplók. Rögzíts valamit, hogy lásd az átíró szolgáltatódnak küldött kéréseket.';
+  String get noLogsYet => 'Még nincsenek naplók. Rögzíts valamit, hogy lásd az átíró szolgáltatódnak küldött kéréseket.';
 
   @override
   String deviceUsesCodec(String device, String reason) {
@@ -1731,8 +1702,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get enableBluetooth => 'Bluetooth engedélyezése';
 
   @override
-  String get bluetoothNeeded =>
-      'Az 小蜗-nak Bluetoothra van szüksége a viselhető eszközhöz való csatlakozáshoz. Kérlek, engedélyezd a Bluetooth-t, és próbáld újra.';
+  String get bluetoothNeeded => 'Az 小蜗-nak Bluetoothra van szüksége a viselhető eszközhöz való csatlakozáshoz. Kérlek, engedélyezd a Bluetooth-t, és próbáld újra.';
 
   @override
   String get contactSupport => 'Ügyfélszolgálat elérése?';
@@ -1759,22 +1729,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get notifications => 'Értesítések';
 
   @override
-  String get notificationsDesc =>
-      'Hogy az 小蜗 elküldhesse a beszélgetések összefoglalóit, a feladatemlékeztetőket és az alkalmazásaid válaszait.';
+  String get notificationsDesc => 'Hogy az 小蜗 elküldhesse a beszélgetések összefoglalóit, a feladatemlékeztetőket és az alkalmazásaid válaszait.';
 
   @override
   String get locationServiceDisabled => 'Helymeghatározási szolgáltatás letiltva';
 
   @override
-  String get locationServiceDisabledDesc =>
-      'A helymeghatározás ki van kapcsolva ezen az eszközön. Kapcsold be a Beállításokban.';
+  String get locationServiceDisabledDesc => 'A helymeghatározás ki van kapcsolva ezen az eszközön. Kapcsold be a Beállításokban.';
 
   @override
   String get backgroundLocationDenied => 'Háttérhelymeghatározás megtagadva';
 
   @override
-  String get backgroundLocationDeniedDesc =>
-      'Kérlek, menj az eszköz beállításaihoz, és állítsd a helymeghatározási engedélyt \"Mindig engedélyezés\"-re';
+  String get backgroundLocationDeniedDesc => 'Kérlek, menj az eszköz beállításaihoz, és állítsd a helymeghatározási engedélyt \"Mindig engedélyezés\"-re';
 
   @override
   String get lovingOmi => 'Tetszik az 小蜗?';
@@ -1801,15 +1768,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get connectionError => 'Kapcsolódási hiba';
 
   @override
-  String get connectionErrorDesc =>
-      'Nem sikerült csatlakozni a szerverhez. Kérlek, ellenőrizd az internetkapcsolatot, és próbáld újra.';
+  String get connectionErrorDesc => 'Nem sikerült csatlakozni a szerverhez. Kérlek, ellenőrizd az internetkapcsolatot, és próbáld újra.';
 
   @override
   String get invalidRecordingMultipleSpeakers => 'Érvénytelen felvétel észlelve';
 
   @override
-  String get multipleSpeakersDesc =>
-      'Úgy tűnik, több beszélő van a felvételen. Kérlek, győződj meg róla, hogy csendes helyen vagy, és próbáld újra.';
+  String get multipleSpeakersDesc => 'Úgy tűnik, több beszélő van a felvételen. Kérlek, győződj meg róla, hogy csendes helyen vagy, és próbáld újra.';
 
   @override
   String get discardedOnlyRecording => 'That recording was too short or empty to keep.';
@@ -1818,22 +1783,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tooShortDesc => 'Nem észlelhető elegendő beszéd. Kérlek, beszélj többet, és próbáld újra.';
 
   @override
-  String get invalidRecordingDesc =>
-      'Kérlek, győződj meg róla, hogy legalább 5 másodpercig, de legfeljebb 90 másodpercig beszélsz.';
+  String get invalidRecordingDesc => 'Kérlek, győződj meg róla, hogy legalább 5 másodpercig, de legfeljebb 90 másodpercig beszélsz.';
 
   @override
   String get areYouThere => 'Ott vagy?';
 
   @override
-  String get noSpeechDesc =>
-      'Nem tudtunk beszédet észlelni. Kérlek, győződj meg róla, hogy legalább 10 másodpercig, de legfeljebb 3 percig beszélsz.';
+  String get noSpeechDesc => 'Nem tudtunk beszédet észlelni. Kérlek, győződj meg róla, hogy legalább 10 másodpercig, de legfeljebb 3 percig beszélsz.';
 
   @override
   String get connectionLost => 'Kapcsolat megszakadt';
 
   @override
-  String get connectionLostDesc =>
-      'A kapcsolat megszakadt. Kérlek, ellenőrizd az internetkapcsolatot, és próbáld újra.';
+  String get connectionLostDesc => 'A kapcsolat megszakadt. Kérlek, ellenőrizd az internetkapcsolatot, és próbáld újra.';
 
   @override
   String get tryAgain => 'Próbáld újra';
@@ -1848,8 +1810,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get permissionsRequired => 'Engedélyek szükségesek';
 
   @override
-  String get permissionsRequiredDesc =>
-      'Ez az alkalmazás Bluetooth és helymeghatározási engedélyekre van szüksége a megfelelő működéshez. Kérlek, engedélyezd őket a beállításokban.';
+  String get permissionsRequiredDesc => 'Ez az alkalmazás Bluetooth és helymeghatározási engedélyekre van szüksége a megfelelő működéshez. Kérlek, engedélyezd őket a beállításokban.';
 
   @override
   String get openSettings => 'Beállítások megnyitása';
@@ -1876,8 +1837,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get omiYourAiCompanion => '小蜗 – AI társad';
 
   @override
-  String get captureEveryMoment =>
-      'Az 小蜗 rögzíti a beszélgetéseidet, és elkészíti\nhelyetted az összefoglalót és a teendőket.';
+  String get captureEveryMoment => 'Az 小蜗 rögzíti a beszélgetéseidet, és elkészíti\nhelyetted az összefoglalót és a teendőket.';
 
   @override
   String get appleWatchSetup => 'Apple Watch beállítása';
@@ -1889,12 +1849,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get microphonePermission => 'Mikrofon engedély';
 
   @override
-  String get permissionGrantedNow =>
-      'Engedély megadva! Most:\n\nNyisd meg az 小蜗 alkalmazást az órádon, és érintsd meg a \"Folytatás\" gombot alább';
+  String get permissionGrantedNow => 'Engedély megadva! Most:\n\nNyisd meg az 小蜗 alkalmazást az órádon, és érintsd meg a \"Folytatás\" gombot alább';
 
   @override
-  String get needMicrophonePermission =>
-      'Mikrofon engedélyre van szükségünk.\n\n1. Érintsd meg az \"Engedély megadása\" gombot\n2. Engedélyezd az iPhone-odon\n3. Az óra alkalmazás bezárul\n4. Nyisd meg újra, és érintsd meg a \"Folytatás\" gombot';
+  String get needMicrophonePermission => 'Mikrofon engedélyre van szükségünk.\n\n1. Érintsd meg az \"Engedély megadása\" gombot\n2. Engedélyezd az iPhone-odon\n3. Az óra alkalmazás bezárul\n4. Nyisd meg újra, és érintsd meg a \"Folytatás\" gombot';
 
   @override
   String get grantPermissionButton => 'Engedély megadása';
@@ -1903,15 +1861,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get needHelp => 'Segítség kell?';
 
   @override
-  String get troubleshootingSteps =>
-      'Hibaelhárítás:\n\n1. Győződj meg róla, hogy az 小蜗 telepítve van az órádon\n2. Nyisd meg az 小蜗 alkalmazást az órádon\n3. Keresd az engedély felugró ablakot\n4. Érintsd meg az \"Engedélyezés\" gombot, amikor megjelenik\n5. Az óra alkalmazás bezárul - nyisd meg újra\n6. Térj vissza, és érintsd meg a \"Folytatás\" gombot az iPhone-odon';
+  String get troubleshootingSteps => 'Hibaelhárítás:\n\n1. Győződj meg róla, hogy az 小蜗 telepítve van az órádon\n2. Nyisd meg az 小蜗 alkalmazást az órádon\n3. Keresd az engedély felugró ablakot\n4. Érintsd meg az \"Engedélyezés\" gombot, amikor megjelenik\n5. Az óra alkalmazás bezárul - nyisd meg újra\n6. Térj vissza, és érintsd meg a \"Folytatás\" gombot az iPhone-odon';
 
   @override
   String get recordingStartedSuccessfully => 'Felvétel sikeresen elindult!';
 
   @override
-  String get permissionNotGrantedYet =>
-      'Az engedély még nincs megadva. Kérlek, győződj meg róla, hogy engedélyezted a mikrofon hozzáférést, és újra megnyitottad az alkalmazást az órádon.';
+  String get permissionNotGrantedYet => 'Az engedély még nincs megadva. Kérlek, győződj meg róla, hogy engedélyezted a mikrofon hozzáférést, és újra megnyitottad az alkalmazást az órádon.';
 
   @override
   String errorRequestingPermission(String error) {
@@ -1939,8 +1895,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get actionItemsTitle => 'Feladatok';
 
   @override
-  String get actionItemsDescription =>
-      'Érintsd meg a szerkesztéshez • Hosszan nyomd a kiválasztáshoz • Húzd a műveletekhez';
+  String get actionItemsDescription => 'Érintsd meg a szerkesztéshez • Hosszan nyomd a kiválasztáshoz • Húzd a műveletekhez';
 
   @override
   String get tabToDo => 'Tennivaló';
@@ -2006,8 +1961,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get welcomeActionItemsTitle => 'Készen állsz a feladatokra';
 
   @override
-  String get welcomeActionItemsDescription =>
-      'Az AI automatikusan kinyeri a feladatokat a beszélgetéseidből. Itt jelennek meg, amikor létrejönnek.';
+  String get welcomeActionItemsDescription => 'Az AI automatikusan kinyeri a feladatokat a beszélgetéseidből. Itt jelennek meg, amikor létrejönnek.';
 
   @override
   String get autoExtractionFeature => 'Automatikusan kinyerve a beszélgetésekből';
@@ -2033,8 +1987,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get memoryDeleted => 'Emlék törölve';
 
   @override
-  String get memoryHistoryPartial =>
-      'Az emlékek előzményeinek egy része nem érhető el. Az eddig megkapott előzmények láthatók.';
+  String get memoryHistoryPartial => 'Az emlékek előzményeinek egy része nem érhető el. Az eddig megkapott előzmények láthatók.';
 
   @override
   String get memoryHistory => 'Előzmények';
@@ -2228,15 +2181,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get speechTranscriptionSectionTitle => 'Beszéd és átírás';
 
   @override
-  String get languageSettingsHelperText =>
-      'Az alkalmazás nyelve megváltoztatja a menüket és gombokat. Az elsődleges nyelv befolyásolja, hogyan íródnak át a felvételei.';
+  String get languageSettingsHelperText => 'Az alkalmazás nyelve megváltoztatja a menüket és gombokat. Az elsődleges nyelv befolyásolja, hogyan íródnak át a felvételei.';
 
   @override
   String get translationNotice => 'Fordítási értesítés';
 
   @override
-  String get translationNoticeMessage =>
-      'Az 小蜗 az elsődleges nyelvedre fordítja a beszélgetéseket. Bármikor frissítheted a Beállítások → Profilok menüpontban.';
+  String get translationNoticeMessage => 'Az 小蜗 az elsődleges nyelvedre fordítja a beszélgetéseket. Bármikor frissítheted a Beállítások → Profilok menüpontban.';
 
   @override
   String get pleaseCheckInternetConnection => 'Kérjük, ellenőrizd az internetkapcsolatot, és próbáld újra';
@@ -2391,8 +2342,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get unpairDeviceDialogTitle => 'Eszköz párosítás megszüntetése';
 
   @override
-  String get unpairDeviceDialogMessage =>
-      'Ez megszünteti az eszköz párosítását, hogy egy másik telefonhoz csatlakozhasson. A Beállítások > Bluetooth menüpontba kell mennie, és el kell felejtenie az eszközt a folyamat befejezéséhez.';
+  String get unpairDeviceDialogMessage => 'Ez megszünteti az eszköz párosítását, hogy egy másik telefonhoz csatlakozhasson. A Beállítások > Bluetooth menüpontba kell mennie, és el kell felejtenie az eszközt a folyamat befejezéséhez.';
 
   @override
   String get unpair => 'Párosítás megszüntetése';
@@ -2540,8 +2490,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get howDoesItWork => 'Hogyan működik?';
 
   @override
-  String get sdCardSyncDescription =>
-      'Az SD kártya szinkronizálás importálja az emlékeidet az SD kártyáról az alkalmazásba';
+  String get sdCardSyncDescription => 'Az SD kártya szinkronizálás importálja az emlékeidet az SD kártyáról az alkalmazásba';
 
   @override
   String get checksForAudioFiles => 'Ellenőrzi a hangfájlokat az SD kártyán';
@@ -2677,8 +2626,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get noTasksYet => 'Még nincsenek feladatok';
 
   @override
-  String get tasksFromConversationsWillAppear =>
-      'A beszélgetésekből származó feladatok itt jelennek meg.\nKattintson a Létrehozás gombra egy manuális hozzáadásához.';
+  String get tasksFromConversationsWillAppear => 'A beszélgetésekből származó feladatok itt jelennek meg.\nKattintson a Létrehozás gombra egy manuális hozzáadásához.';
 
   @override
   String get monthJan => 'Jan';
@@ -2810,15 +2758,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chatPrompt => 'Chat utasítás';
 
   @override
-  String get chatPromptPlaceholder =>
-      'Egy fantasztikus alkalmazás vagy, a feladatod, hogy válaszolj a felhasználói kérdésekre és jól éreztess velük…';
+  String get chatPromptPlaceholder => 'Egy fantasztikus alkalmazás vagy, a feladatod, hogy válaszolj a felhasználói kérdésekre és jól éreztess velük…';
 
   @override
   String get conversationPrompt => 'Beszélgetési felszólítás';
 
   @override
-  String get conversationPromptPlaceholder =>
-      'Egy fantasztikus alkalmazás vagy, kapsz egy beszélgetés átírását és összefoglalóját…';
+  String get conversationPromptPlaceholder => 'Egy fantasztikus alkalmazás vagy, kapsz egy beszélgetés átírását és összefoglalóját…';
 
   @override
   String get notificationScopes => 'Értesítési körök';
@@ -2830,8 +2776,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get makeMyAppPublic => 'Tedd nyilvánossá az alkalmazásomat';
 
   @override
-  String get submitAppTermsAgreement =>
-      'Az alkalmazás beküldésével elfogadom az 小蜗 AI Szolgáltatási Feltételeit és Adatvédelmi Irányelveit';
+  String get submitAppTermsAgreement => 'Az alkalmazás beküldésével elfogadom az 小蜗 AI Szolgáltatási Feltételeit és Adatvédelmi Irányelveit';
 
   @override
   String get submitApp => 'Alkalmazás beküldése';
@@ -2846,19 +2791,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get submitAppQuestion => 'Alkalmazás beküldése?';
 
   @override
-  String get submitAppPublicDescription =>
-      'Alkalmazásod felülvizsgálásra kerül és nyilvánossá válik. Azonnal elkezdheted használni, még a felülvizsgálat alatt is!';
+  String get submitAppPublicDescription => 'Alkalmazásod felülvizsgálásra kerül és nyilvánossá válik. Azonnal elkezdheted használni, még a felülvizsgálat alatt is!';
 
   @override
-  String get submitAppPrivateDescription =>
-      'Alkalmazásod felülvizsgálásra kerül és privát módon elérhetővé válik számodra. Azonnal elkezdheted használni, még a felülvizsgálat alatt is!';
+  String get submitAppPrivateDescription => 'Alkalmazásod felülvizsgálásra kerül és privát módon elérhetővé válik számodra. Azonnal elkezdheted használni, még a felülvizsgálat alatt is!';
 
   @override
   String get startEarning => 'Kezdj el keresni! 💰';
 
   @override
-  String get connectStripeOrPayPal =>
-      'Csatlakoztasd a Stripe-ot vagy PayPalt, hogy fizetéseket fogadhass az alkalmazásodért.';
+  String get connectStripeOrPayPal => 'Csatlakoztasd a Stripe-ot vagy PayPalt, hogy fizetéseket fogadhass az alkalmazásodért.';
 
   @override
   String get connectNow => 'Csatlakoztatás most';
@@ -2876,23 +2818,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get dataAccessNotice => 'Adathozzáférési értesítés';
 
   @override
-  String get dataAccessWarning =>
-      'Ez az alkalmazás hozzáfér az adataihoz. Az 小蜗 AI nem felelős azért, hogy ez az alkalmazás hogyan használja, módosítja vagy törli az adatait';
+  String get dataAccessWarning => 'Ez az alkalmazás hozzáfér az adataihoz. Az 小蜗 AI nem felelős azért, hogy ez az alkalmazás hogyan használja, módosítja vagy törli az adatait';
 
   @override
   String get installApp => 'Alkalmazás telepítése';
 
   @override
-  String get betaTesterNotice =>
-      'Ön ennek az alkalmazásnak a béta tesztelője. Még nem nyilvános. Jóváhagyás után nyilvános lesz.';
+  String get betaTesterNotice => 'Ön ennek az alkalmazásnak a béta tesztelője. Még nem nyilvános. Jóváhagyás után nyilvános lesz.';
 
   @override
-  String get appUnderReviewOwner =>
-      'Az alkalmazása felülvizsgálat alatt áll, és csak Ön számára látható. Jóváhagyás után nyilvános lesz.';
+  String get appUnderReviewOwner => 'Az alkalmazása felülvizsgálat alatt áll, és csak Ön számára látható. Jóváhagyás után nyilvános lesz.';
 
   @override
-  String get appRejectedNotice =>
-      'Az alkalmazását elutasították. Kérjük, frissítse az alkalmazás adatait, és küldje be újra felülvizsgálatra.';
+  String get appRejectedNotice => 'Az alkalmazását elutasították. Kérjük, frissítse az alkalmazás adatait, és küldje be újra felülvizsgálatra.';
 
   @override
   String get setupSteps => 'Beállítási lépések';
@@ -2927,8 +2865,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get errorActivatingApp => 'Hiba az alkalmazás aktiválása során';
 
   @override
-  String get integrationSetupRequired =>
-      'Ha ez egy integrációs alkalmazás, győződjön meg róla, hogy a beállítás befejeződött.';
+  String get integrationSetupRequired => 'Ha ez egy integrációs alkalmazás, győződjön meg róla, hogy a beállítás befejeződött.';
 
   @override
   String get installed => 'Telepítve';
@@ -2955,8 +2892,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get descriptionLabel => 'Leírás';
 
   @override
-  String get appDescriptionPlaceholder =>
-      'Nagyszerű alkalmazásom egy remek alkalmazás, amely csodálatos dolgokat tesz. Ez a legjobb alkalmazás!';
+  String get appDescriptionPlaceholder => 'Nagyszerű alkalmazásom egy remek alkalmazás, amely csodálatos dolgokat tesz. Ez a legjobb alkalmazás!';
 
   @override
   String get pleaseProvideValidDescription => 'Kérjük, adjon meg érvényes leírást';
@@ -3105,8 +3041,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get microphonePermissionRequired => 'Mikrofon engedély szükséges a hangfelvételhez.';
 
   @override
-  String get microphonePermissionDenied =>
-      'Mikrofon engedély megtagadva. Kérjük, adjon engedélyt a Rendszerbeállítások > Adatvédelem és biztonság > Mikrofon alatt.';
+  String get microphonePermissionDenied => 'Mikrofon engedély megtagadva. Kérjük, adjon engedélyt a Rendszerbeállítások > Adatvédelem és biztonság > Mikrofon alatt.';
 
   @override
   String failedToCheckMicrophonePermission(String error) {
@@ -3324,8 +3259,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get whatWeCollect => 'Mit gyűjtünk';
 
   @override
-  String get dataCollectionMessage =>
-      'A folytatással beszélgetéseid, felvételeid és személyes adataid biztonságosan tárolódnak szervereiken, hogy AI-alapú betekintéseket nyújtsunk és engedélyezzük az összes app funkciót.';
+  String get dataCollectionMessage => 'A folytatással beszélgetéseid, felvételeid és személyes adataid biztonságosan tárolódnak szervereiken, hogy AI-alapú betekintéseket nyújtsunk és engedélyezzük az összes app funkciót.';
 
   @override
   String get dataProtection => 'Adatvédelem';
@@ -3355,8 +3289,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get nameMustBeAtLeast2Characters => 'A névnek legalább 2 karakterből kell állnia';
 
   @override
-  String get tellUsHowYouWouldLikeToBeAddressed =>
-      'Mondja el nekünk, hogyan szeretné, ha megszólítanánk. Ez segít személyre szabni az 小蜗 élményt.';
+  String get tellUsHowYouWouldLikeToBeAddressed => 'Mondja el nekünk, hogyan szeretné, ha megszólítanánk. Ez segít személyre szabni az 小蜗 élményt.';
 
   @override
   String charactersCount(int count) {
@@ -3376,8 +3309,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get captureSystemAudioFromMeetings => 'Rendszerhang rögzítése találkozókból';
 
   @override
-  String get screenRecordingDescription =>
-      'Az 小蜗-nak képernyőrögzítési engedélyre van szüksége a rendszerhang rögzítéséhez a böngésző alapú találkozókból.';
+  String get screenRecordingDescription => 'Az 小蜗-nak képernyőrögzítési engedélyre van szüksége a rendszerhang rögzítéséhez a böngésző alapú találkozókból.';
 
   @override
   String get accessibility => 'Akadálymentesség';
@@ -3386,8 +3318,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get detectBrowserBasedMeetings => 'Böngésző alapú találkozók észlelése';
 
   @override
-  String get accessibilityDescription =>
-      'Az 小蜗-nak akadálymentesítési engedélyre van szüksége annak észleléséhez, amikor csatlakozik Zoom, Meet vagy Teams találkozókhoz a böngészőjében.';
+  String get accessibilityDescription => 'Az 小蜗-nak akadálymentesítési engedélyre van szüksége annak észleléséhez, amikor csatlakozik Zoom, Meet vagy Teams találkozókhoz a böngészőjében.';
 
   @override
   String get pleaseWait => 'Kérem várjon…';
@@ -3456,12 +3387,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get exportAllConversationsToJson => 'Exportálja az összes beszélgetését JSON fájlba.';
 
   @override
-  String get conversationsExportStarted =>
-      'Beszélgetések exportálása elindult. Ez eltarthat néhány másodpercig, kérem várjon.';
+  String get conversationsExportStarted => 'Beszélgetések exportálása elindult. Ez eltarthat néhány másodpercig, kérem várjon.';
 
   @override
-  String get mcpDescription =>
-      'Az 小蜗 más alkalmazásokhoz való csatlakoztatásához, hogy olvassa, keresse és kezelje az emlékeit és beszélgetéseit. Hozzon létre egy kulcsot az induláshoz.';
+  String get mcpDescription => 'Az 小蜗 más alkalmazásokhoz való csatlakoztatásához, hogy olvassa, keresse és kezelje az emlékeit és beszélgetéseit. Hozzon létre egy kulcsot az induláshoz.';
 
   @override
   String get apiKeys => 'API kulcsok';
@@ -3502,8 +3431,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get transcriptionServiceDiagnosticStatus => 'Átírási szolgáltatás diagnosztikai állapota';
 
   @override
-  String get enableDetailedDiagnosticMessages =>
-      'Részletes diagnosztikai üzenetek engedélyezése az átírási szolgáltatástól';
+  String get enableDetailedDiagnosticMessages => 'Részletes diagnosztikai üzenetek engedélyezése az átírási szolgáltatástól';
 
   @override
   String get autoCreateAndTagNewSpeakers => 'Új beszélők automatikus létrehozása és címkézése';
@@ -3533,8 +3461,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get auto => 'Automatikus';
 
   @override
-  String get noSummaryForApp =>
-      'Nincs elérhető összefoglaló ehhez az alkalmazáshoz. Próbálj ki egy másik alkalmazást a jobb eredmények érdekében.';
+  String get noSummaryForApp => 'Nincs elérhető összefoglaló ehhez az alkalmazáshoz. Próbálj ki egy másik alkalmazást a jobb eredmények érdekében.';
 
   @override
   String get tryAnotherApp => 'Próbáljon ki egy másik alkalmazást';
@@ -3747,8 +3674,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get signOutQuestion => 'Kijelentkezik?';
 
   @override
-  String get signOutConfirmation =>
-      'A beszélgetések megtekintéséhez újra be kell jelentkezned. A párosított eszköz és az alkalmazás beállításai ezen a telefonon maradnak.';
+  String get signOutConfirmation => 'A beszélgetések megtekintéséhez újra be kell jelentkezned. A párosított eszköz és az alkalmazás beállításai ezen a telefonon maradnak.';
 
   @override
   String get customVocabularyHeader => 'EGYÉNI SZÓKINCS';
@@ -3808,8 +3734,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get shortcuts => 'Gyorsbillentyűk';
 
   @override
-  String get shortcutChangeInstruction =>
-      'Kattintson egy gyorsbillentyűre a módosításához. Nyomja meg az Escape gombot a megszakításhoz.';
+  String get shortcutChangeInstruction => 'Kattintson egy gyorsbillentyűre a módosításához. Nyomja meg az Escape gombot a megszakításhoz.';
 
   @override
   String get importDataDescription => 'Adatok importálása más forrásokból';
@@ -3863,8 +3788,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get termsAndPrivacyPolicy => 'Feltételek és Adatvédelmi Irányelvek';
 
   @override
-  String get helpsDiagnoseIssuesAutoDeletes =>
-      'Segít a problémák diagnosztizálásában. 3 nap után automatikusan törlődik.';
+  String get helpsDiagnoseIssuesAutoDeletes => 'Segít a problémák diagnosztizálásában. 3 nap után automatikusan törlődik.';
 
   @override
   String get manageYourApp => 'Alkalmazás kezelése';
@@ -3906,8 +3830,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get no => 'Nem';
 
   @override
-  String get subscriptionCancelledSuccessfully =>
-      'Előfizetés sikeresen lemondva. Az aktuális számlázási időszak végéig aktív marad.';
+  String get subscriptionCancelledSuccessfully => 'Előfizetés sikeresen lemondva. Az aktuális számlázási időszak végéig aktív marad.';
 
   @override
   String get failedToCancelSubscription => 'Az előfizetés lemondása sikertelen. Kérjük, próbálja újra.';
@@ -3952,12 +3875,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cancelling => 'Lemondás…';
 
   @override
-  String get betaTesterMessage =>
-      'Ön ennek az alkalmazásnak a béta tesztelője. Még nem nyilvános. A jóváhagyás után lesz nyilvános.';
+  String get betaTesterMessage => 'Ön ennek az alkalmazásnak a béta tesztelője. Még nem nyilvános. A jóváhagyás után lesz nyilvános.';
 
   @override
-  String get appUnderReviewMessage =>
-      'Az alkalmazása felülvizsgálat alatt áll és csak Ön láthatja. A jóváhagyás után lesz nyilvános.';
+  String get appUnderReviewMessage => 'Az alkalmazása felülvizsgálat alatt áll és csak Ön láthatja. A jóváhagyás után lesz nyilvános.';
 
   @override
   String get appRejectedMessage => 'Az alkalmazása el lett utasítva. Kérjük, frissítse az adatokat és küldje el újra.';
@@ -4014,8 +3935,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get issueActivatingApp => 'Probléma merült fel az alkalmazás aktiválásakor. Kérjük, próbálja újra.';
 
   @override
-  String get dataAccessNoticeDescription =>
-      'Ez az alkalmazás hozzá fog férni az adataidhoz. Az 小蜗 AI nem felelős azért, hogy ez az alkalmazás hogyan használja, módosítja vagy törli az adataidat';
+  String get dataAccessNoticeDescription => 'Ez az alkalmazás hozzá fog férni az adataidhoz. Az 小蜗 AI nem felelős azért, hogy ez az alkalmazás hogyan használja, módosítja vagy törli az adataidat';
 
   @override
   String get copyUrl => 'URL másolása';
@@ -4103,8 +4023,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get omiApiKeys => '小蜗 API-kulcsok';
 
   @override
-  String get apiKeysDescription =>
-      'Az API-kulcsokat hitelesítésre használják, amikor az alkalmazásod kommunikál az 小蜗 szerverrel. Lehetővé teszik az alkalmazásod számára, hogy emlékeket hozzon létre és biztonságosan hozzáférjen más 小蜗 szolgáltatásokhoz.';
+  String get apiKeysDescription => 'Az API-kulcsokat hitelesítésre használják, amikor az alkalmazásod kommunikál az 小蜗 szerverrel. Lehetővé teszik az alkalmazásod számára, hogy emlékeket hozzon létre és biztonságosan hozzáférjen más 小蜗 szolgáltatásokhoz.';
 
   @override
   String get aboutOmiApiKeys => 'Az 小蜗 API-kulcsokról';
@@ -4128,8 +4047,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get revokeApiKeyQuestion => 'API-kulcs visszavonása?';
 
   @override
-  String get revokeApiKeyWarning =>
-      'A kulcsot használó alkalmazások elveszítik az API-hozzáférést. Ez nem vonható vissza.';
+  String get revokeApiKeyWarning => 'A kulcsot használó alkalmazások elveszítik az API-hozzáférést. Ez nem vonható vissza.';
 
   @override
   String get revoke => 'Visszavonás';
@@ -4224,8 +4142,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get externalAppAccess => 'Külső alkalmazás hozzáférés';
 
   @override
-  String get externalAppAccessDescription =>
-      'A következő telepített alkalmazásoknak külső integrációi vannak, és hozzáférhetnek az adataihoz, például beszélgetésekhez és emlékekhez.';
+  String get externalAppAccessDescription => 'A következő telepített alkalmazásoknak külső integrációi vannak, és hozzáférhetnek az adataihoz, például beszélgetésekhez és emlékekhez.';
 
   @override
   String get noExternalAppsHaveAccess => 'Egyetlen külső alkalmazásnak sincs hozzáférése az adataihoz.';
@@ -4246,8 +4163,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get featureComingSoon => 'Ez a funkció hamarosan érkezik!';
 
   @override
-  String get migrationInProgressMessage =>
-      'Migráció folyamatban. A védelmi szintet nem módosíthatja, amíg be nem fejeződik.';
+  String get migrationInProgressMessage => 'Migráció folyamatban. A védelmi szintet nem módosíthatja, amíg be nem fejeződik.';
 
   @override
   String get migrationFailed => 'A migráció sikertelen';
@@ -4269,8 +4185,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get endToEndEncryption => 'Végpontok közötti titkosítás';
 
   @override
-  String get dataAlwaysEncrypted =>
-      'A szinttől függetlenül az adatai mindig titkosítva vannak nyugalmi állapotban és átvitel közben.';
+  String get dataAlwaysEncrypted => 'A szinttől függetlenül az adatai mindig titkosítva vannak nyugalmi állapotban és átvitel közben.';
 
   @override
   String get readOnlyScope => 'Csak olvasható';
@@ -4315,8 +4230,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get permissionsLabel => 'ENGEDÉLYEK';
 
   @override
-  String get permissionsInfoNote =>
-      'R = Olvasás, W = Írás. Alapértelmezés szerint csak olvasható, ha nincs semmi kiválasztva.';
+  String get permissionsInfoNote => 'R = Olvasás, W = Írás. Alapértelmezés szerint csak olvasható, ha nincs semmi kiválasztva.';
 
   @override
   String get developerApi => 'Fejlesztői API';
@@ -4336,12 +4250,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get trainingDataProgram => 'Képzési adatprogram';
 
   @override
-  String get getOmiUnlimitedFree =>
-      'Szerezze meg az Omi Pro-t ingyen, ha hozzájárul adataival az AI modellek képzéséhez.';
+  String get getOmiUnlimitedFree => 'Szerezze meg az Omi Pro-t ingyen, ha hozzájárul adataival az AI modellek képzéséhez.';
 
   @override
-  String get trainingDataBullets =>
-      '• Az adataid segítenek az AI-modellek fejlesztésében\n• Csak a nem érzékeny adatok kerülnek megosztásra';
+  String get trainingDataBullets => '• Az adataid segítenek az AI-modellek fejlesztésében\n• Csak a nem érzékeny adatok kerülnek megosztásra';
 
   @override
   String get learnMoreAtOmiTraining => 'További információ: omi.me/training';
@@ -4391,8 +4303,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get monthlyPlanContinues => 'Jelenlegi havi csomagja a számlázási időszak végéig folytatódik';
 
   @override
-  String get paymentMethodCharged =>
-      'A meglévő fizetési módja automatikusan terhelésre kerül, amikor a havi csomagja lejár';
+  String get paymentMethodCharged => 'A meglévő fizetési módja automatikusan terhelésre kerül, amikor a havi csomagja lejár';
 
   @override
   String get annualSubscriptionStarts => '12 hónapos éves előfizetése automatikusan elindul a terhelés után';
@@ -4482,8 +4393,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get continueText => 'Folytatás';
 
   @override
-  String get checkoutExistingSubscription =>
-      'Már van előfizetésed. Új indítása helyett kezeld a meglévő előfizetésedet.';
+  String get checkoutExistingSubscription => 'Már van előfizetésed. Új indítása helyett kezeld a meglévő előfizetésedet.';
 
   @override
   String get resubscribeFirstToChangePlans => 'Csomagváltáshoz először fizess elő újra.';
@@ -4547,8 +4457,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get failedToGenerateSummaryCheckConversations =>
-      'Nem sikerült létrehozni az összefoglalót. Győződjön meg róla, hogy vannak beszélgetései aznap.';
+  String get failedToGenerateSummaryCheckConversations => 'Nem sikerült létrehozni az összefoglalót. Győződjön meg róla, hogy vannak beszélgetései aznap.';
 
   @override
   String get summaryNotFound => 'Összefoglaló nem található';
@@ -4645,8 +4554,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deleteAllLimitlessConversations => 'Törli az összes Limitless beszélgetést?';
 
   @override
-  String get deleteAllLimitlessWarning =>
-      'A Limitlessből importált összes beszélgetés törlődik. Ez nem vonható vissza.';
+  String get deleteAllLimitlessWarning => 'A Limitlessből importált összes beszélgetés törlődik. Ez nem vonható vissza.';
 
   @override
   String deletedLimitlessConversations(int count) {
@@ -4725,8 +4633,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get privacyNotice => 'Adatvédelmi figyelmeztetés';
 
   @override
-  String get recordingsMayCaptureOthers =>
-      'A felvételek rögzíthetik mások hangját. A bekapcsolás előtt győződjön meg arról, hogy minden résztvevő beleegyezését megkapta.';
+  String get recordingsMayCaptureOthers => 'A felvételek rögzíthetik mások hangját. A bekapcsolás előtt győződjön meg arról, hogy minden résztvevő beleegyezését megkapta.';
 
   @override
   String get enable => 'Engedélyezés';
@@ -4738,8 +4645,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get on => 'Be';
 
   @override
-  String get storeAudioDescription =>
-      'A legutóbbi beszélgetéseket azonnal lejátszhatod a telefonodról. A beállításokban válaszd ki, hány napot őrizzen meg (1, 3, 7, 14 vagy 30; alapértelmezés szerint 7), legfeljebb 2 GB-ig. A még fel nem töltött hangot soha nem törli.';
+  String get storeAudioDescription => 'A legutóbbi beszélgetéseket azonnal lejátszhatod a telefonodról. A beállításokban válaszd ki, hány napot őrizzen meg (1, 3, 7, 14 vagy 30; alapértelmezés szerint 7), legfeljebb 2 GB-ig. A még fel nem töltött hangot soha nem törli.';
 
   @override
   String get cloudStorageEnabled => 'Felhőtárhely engedélyezve';
@@ -4754,8 +4660,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get storeAudioOnCloud => 'Hanganyag tárolása felhőben';
 
   @override
-  String get cloudStorageDialogMessage =>
-      'Valós idejű felvételei a beszéd közben privát felhőtárhelyen kerülnek tárolásra.';
+  String get cloudStorageDialogMessage => 'Valós idejű felvételei a beszéd közben privát felhőtárhelyen kerülnek tárolásra.';
 
   @override
   String get storeAudioCloudDescription => 'Felvételeidet beszéd közben feltölti, hogy később vissza tudd játszani.';
@@ -4767,8 +4672,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get installingFirmware => 'Firmware telepítése';
 
   @override
-  String get firmwareUpdateWarning =>
-      'Ne zárja be az alkalmazást és ne kapcsolja ki az eszközt. Ez károsíthatja az eszközét.';
+  String get firmwareUpdateWarning => 'Ne zárja be az alkalmazást és ne kapcsolja ki az eszközt. Ez károsíthatja az eszközét.';
 
   @override
   String get firmwareUpdated => 'Firmware frissítve';
@@ -4812,8 +4716,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get payments => 'Fizetések';
 
   @override
-  String get connectPaymentMethodInfo =>
-      'Csatlakoztasson alább egy fizetési módot, hogy elkezdhesse fogadni a kifizetéseket az alkalmazásaiért.';
+  String get connectPaymentMethodInfo => 'Csatlakoztasson alább egy fizetési módot, hogy elkezdhesse fogadni a kifizetéseket az alkalmazásaiért.';
 
   @override
   String get selectedPaymentMethod => 'Kiválasztott fizetési mód';
@@ -4840,15 +4743,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get monthlyPayouts => 'Havi kifizetések';
 
   @override
-  String get monthlyPayoutsDescription =>
-      'Kapjon havi kifizetéseket közvetlenül a számlájára, amikor eléri a 10 \$ bevételt';
+  String get monthlyPayoutsDescription => 'Kapjon havi kifizetéseket közvetlenül a számlájára, amikor eléri a 10 \$ bevételt';
 
   @override
   String get secureAndReliable => 'Biztonságos és megbízható';
 
   @override
-  String get stripeSecureDescription =>
-      'A Stripe biztonságos és időben történő átutalásokat biztosít az alkalmazás bevételeihez';
+  String get stripeSecureDescription => 'A Stripe biztonságos és időben történő átutalásokat biztosít az alkalmazás bevételeihez';
 
   @override
   String get selectYourCountry => 'Válassza ki az országát';
@@ -4869,8 +4770,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get connectingYourStripeAccount => 'Stripe fiókjának csatlakoztatása';
 
   @override
-  String get stripeOnboardingInstructions =>
-      'Kérjük, fejezze be a Stripe bevezetési folyamatot a böngészőjében. Ez az oldal automatikusan frissül a befejezés után.';
+  String get stripeOnboardingInstructions => 'Kérjük, fejezze be a Stripe bevezetési folyamatot a böngészőjében. Ez az oldal automatikusan frissül a befejezés után.';
 
   @override
   String get failedTryAgain => 'Sikertelen? Próbálja újra';
@@ -4882,8 +4782,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get successfullyConnected => 'Sikeresen csatlakoztatva!';
 
   @override
-  String get stripeReadyForPayments =>
-      'Stripe-fiókja készen áll a kifizetések fogadására. Azonnal elkezdheti a keresést az alkalmazás-eladásaiból.';
+  String get stripeReadyForPayments => 'Stripe-fiókja készen áll a kifizetések fogadására. Azonnal elkezdheti a keresést az alkalmazás-eladásaiból.';
 
   @override
   String get updateStripeDetails => 'Stripe adatok frissítése';
@@ -4901,8 +4800,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get updatePayPalAccountDetails => 'Frissítse PayPal-fiókja adatait';
 
   @override
-  String get connectPayPalToReceivePayments =>
-      'Csatlakoztassa PayPal-fiókját, hogy elkezdhesse fogadni a kifizetéseket az alkalmazásaiért';
+  String get connectPayPalToReceivePayments => 'Csatlakoztassa PayPal-fiókját, hogy elkezdhesse fogadni a kifizetéseket az alkalmazásaiért';
 
   @override
   String get paypalEmail => 'PayPal e-mail';
@@ -4911,8 +4809,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get paypalMeLink => 'PayPal.me link';
 
   @override
-  String get stripeRecommendation =>
-      'Ha a Stripe elérhető az Ön országában, erősen javasoljuk, hogy használja a gyorsabb és egyszerűbb kifizetésekhez.';
+  String get stripeRecommendation => 'Ha a Stripe elérhető az Ön országában, erősen javasoljuk, hogy használja a gyorsabb és egyszerűbb kifizetésekhez.';
 
   @override
   String get updatePayPalDetails => 'PayPal adatok frissítése';
@@ -4964,8 +4861,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get additionalSpeechSampleRemoved => 'További hangminta eltávolítva';
 
   @override
-  String get consentDataMessage =>
-      'A folytatással beszélgetéseit, felvételeit és személyes adatait biztonságosan tároljuk szervereinken. Hangfelvételeit és átiratait harmadik féltől származó AI szolgáltatások dolgozzák fel (beleértve a Deepgramot az átíráshoz és az OpenAI-t az elemzéshez), hogy AI-alapú betekintéseket nyújtsunk Önnek és az alkalmazás összes funkcióját biztosítsuk.';
+  String get consentDataMessage => 'A folytatással beszélgetéseit, felvételeit és személyes adatait biztonságosan tároljuk szervereinken. Hangfelvételeit és átiratait harmadik féltől származó AI szolgáltatások dolgozzák fel (beleértve a Deepgramot az átíráshoz és az OpenAI-t az elemzéshez), hogy AI-alapú betekintéseket nyújtsunk Önnek és az alkalmazás összes funkcióját biztosítsuk.';
 
   @override
   String get tasksEmptyStateMessage => 'Feladat létrehozásához kezdj beszélgetést.';
@@ -5004,15 +4900,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get installOmiOnAppleWatch => 'Telepítse az 小蜗t az\nApple Watch-ra';
 
   @override
-  String get installOmiOnAppleWatchDescription =>
-      'Az Apple Watch 小蜗val való használatához először telepítenie kell az 小蜗 alkalmazást az órájára.';
+  String get installOmiOnAppleWatchDescription => 'Az Apple Watch 小蜗val való használatához először telepítenie kell az 小蜗 alkalmazást az órájára.';
 
   @override
   String get openOmiOnAppleWatch => 'Nyissa meg az 小蜗t az\nApple Watch-on';
 
   @override
-  String get openOmiOnAppleWatchDescription =>
-      'Az 小蜗 alkalmazás telepítve van az Apple Watch-ra. Nyissa meg és érintse meg a Start gombot.';
+  String get openOmiOnAppleWatchDescription => 'Az 小蜗 alkalmazás telepítve van az Apple Watch-ra. Nyissa meg és érintse meg a Start gombot.';
 
   @override
   String get openWatchApp => 'Watch alkalmazás megnyitása';
@@ -5021,15 +4915,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get iveInstalledAndOpenedTheApp => 'Telepítettem és megnyitottam az alkalmazást';
 
   @override
-  String get unableToOpenWatchApp =>
-      'Nem sikerült megnyitni az Apple Watch alkalmazást. Nyissa meg manuálisan a Watch alkalmazást az Apple Watch-on, és telepítse az 小蜗t az \"Elérhető alkalmazások\" részből.';
+  String get unableToOpenWatchApp => 'Nem sikerült megnyitni az Apple Watch alkalmazást. Nyissa meg manuálisan a Watch alkalmazást az Apple Watch-on, és telepítse az 小蜗t az \"Elérhető alkalmazások\" részből.';
 
   @override
   String get appleWatchConnectedSuccessfully => 'Apple Watch sikeresen csatlakoztatva!';
 
   @override
-  String get appleWatchNotReachable =>
-      'Az Apple Watch még nem érhető el. Győződjön meg róla, hogy az 小蜗 alkalmazás nyitva van az óráján.';
+  String get appleWatchNotReachable => 'Az Apple Watch még nem érhető el. Győződjön meg róla, hogy az 小蜗 alkalmazás nyitva van az óráján.';
 
   @override
   String errorCheckingConnection(String error) {
@@ -5454,8 +5346,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get multipleSpeakersDetected => 'Több beszélő észlelve';
 
   @override
-  String get multipleSpeakersDescription =>
-      'Úgy tűnik, hogy több beszélő van a felvételen. Győződjön meg róla, hogy csendes helyen van, és próbálja újra.';
+  String get multipleSpeakersDescription => 'Úgy tűnik, hogy több beszélő van a felvételen. Győződjön meg róla, hogy csendes helyen van, és próbálja újra.';
 
   @override
   String get invalidRecordingDetected => 'Érvénytelen felvétel észlelve';
@@ -5464,19 +5355,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get notEnoughSpeechDescription => 'Nem észleltünk elég beszédet. Kérjük, beszéljen többet és próbálja újra.';
 
   @override
-  String get speechDurationDescription =>
-      'Győződjön meg róla, hogy legalább 5 másodpercig és legfeljebb 90 másodpercig beszél.';
+  String get speechDurationDescription => 'Győződjön meg róla, hogy legalább 5 másodpercig és legfeljebb 90 másodpercig beszél.';
 
   @override
-  String get connectionLostDescription =>
-      'A kapcsolat megszakadt. Kérjük, ellenőrizze az internetkapcsolatát és próbálja újra.';
+  String get connectionLostDescription => 'A kapcsolat megszakadt. Kérjük, ellenőrizze az internetkapcsolatát és próbálja újra.';
 
   @override
   String get howToTakeGoodSample => 'Hogyan készítsünk jó mintát?';
 
   @override
-  String get goodSampleInstructions =>
-      '1. Győződjön meg róla, hogy csendes helyen van.\n2. Beszéljen tisztán és természetesen.\n3. Győződjön meg róla, hogy készüléke természetes helyzetben van a nyakán.\n\nHa elkészült, mindig javíthatja vagy újra elkészítheti.';
+  String get goodSampleInstructions => '1. Győződjön meg róla, hogy csendes helyen van.\n2. Beszéljen tisztán és természetesen.\n3. Győződjön meg róla, hogy készüléke természetes helyzetben van a nyakán.\n\nHa elkészült, mindig javíthatja vagy újra elkészítheti.';
 
   @override
   String get noDeviceConnectedUseMic => 'Nincs csatlakoztatott eszköz. A telefon mikrofonját használjuk.';
@@ -5539,12 +5427,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get howItWorks => 'Hogyan működik';
 
   @override
-  String get dailyScoreExplanation =>
-      'A napi pontszáma a feladatok befejezésén alapul. Fejezze be feladatait a pontszám javításához!';
+  String get dailyScoreExplanation => 'A napi pontszáma a feladatok befejezésén alapul. Fejezze be feladatait a pontszám javításához!';
 
   @override
-  String get notificationFrequencyDescription =>
-      'Szabályozd, milyen gyakran küld az 小蜗 proaktív értesítéseket és emlékeztetőket.';
+  String get notificationFrequencyDescription => 'Szabályozd, milyen gyakran küld az 小蜗 proaktív értesítéseket és emlékeztetőket.';
 
   @override
   String get sliderOff => 'Ki';
@@ -5558,8 +5444,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get failedToGenerateSummary =>
-      'Nem sikerült összefoglalót generálni. Győződj meg róla, hogy vannak beszélgetések arra a napra.';
+  String get failedToGenerateSummary => 'Nem sikerült összefoglalót generálni. Győződj meg róla, hogy vannak beszélgetések arra a napra.';
 
   @override
   String get recap => 'Összefoglaló';
@@ -5635,8 +5520,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get selectApp => 'Alkalmazás kiválasztása';
 
   @override
-  String get noChatAppsEnabled =>
-      'Nincs engedélyezett chat alkalmazás.\nKoppintson az \"Alkalmazások engedélyezése\" gombra a hozzáadáshoz.';
+  String get noChatAppsEnabled => 'Nincs engedélyezett chat alkalmazás.\nKoppintson az \"Alkalmazások engedélyezése\" gombra a hozzáadáshoz.';
 
   @override
   String get disable => 'Letiltás';
@@ -5750,8 +5634,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get recordings => 'Felvételek';
 
   @override
-  String get enableRemindersAccess =>
-      'Kérjük, engedélyezze az Emlékeztetők hozzáférést a Beállításokban az Apple Emlékeztetők használatához';
+  String get enableRemindersAccess => 'Kérjük, engedélyezze az Emlékeztetők hozzáférést a Beállításokban az Apple Emlékeztetők használatához';
 
   @override
   String todayAtTime(String time) {
@@ -5880,15 +5763,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cloudProvider => 'Felhő szolgáltató';
 
   @override
-  String get premiumMinutesInfo =>
-      'Havi 300 prémium perc. Korlátlan ingyenes átíráshoz válaszd az „Eszközön” lehetőséget.';
+  String get premiumMinutesInfo => 'Havi 300 prémium perc. Korlátlan ingyenes átíráshoz válaszd az „Eszközön” lehetőséget.';
 
   @override
   String get viewUsage => 'Használat megtekintése';
 
   @override
-  String get localProcessingInfo =>
-      'A hang helyben kerül feldolgozásra. Offline működik, több adatvédelmet biztosít, de több akkumulátort fogyaszt.';
+  String get localProcessingInfo => 'A hang helyben kerül feldolgozásra. Offline működik, több adatvédelmet biztosít, de több akkumulátort fogyaszt.';
 
   @override
   String get model => 'Modell';
@@ -5897,15 +5778,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get performanceWarning => 'Teljesítmény figyelmeztetés';
 
   @override
-  String get largeModelWarning =>
-      'Ez a modell nagy méretű, és mobileszközökön összeomolhat az alkalmazás, vagy nagyon lassan futhat.\n\nA \"small\" vagy \"base\" ajánlott.';
+  String get largeModelWarning => 'Ez a modell nagy méretű, és mobileszközökön összeomolhat az alkalmazás, vagy nagyon lassan futhat.\n\nA \"small\" vagy \"base\" ajánlott.';
 
   @override
   String get usingNativeIosSpeech => 'Natív iOS beszédfelismerés használata';
 
   @override
-  String get noModelDownloadRequired =>
-      'Készüléke natív beszédfelismerő motorja lesz használva. Nincs szükség modell letöltésére.';
+  String get noModelDownloadRequired => 'Készüléke natív beszédfelismerő motorja lesz használva. Nincs szükség modell letöltésére.';
 
   @override
   String get modelReady => 'Modell kész';
@@ -5962,12 +5841,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get batteryDrainSignificantly => 'Az akkumulátor-lemerülés jelentősen növekedni fog.';
 
   @override
-  String get premiumMinutesMonth =>
-      'Havi 300 prémium perc. Korlátlan ingyenes átíráshoz válaszd az „Eszközön” lehetőséget. ';
+  String get premiumMinutesMonth => 'Havi 300 prémium perc. Korlátlan ingyenes átíráshoz válaszd az „Eszközön” lehetőséget. ';
 
   @override
-  String get audioProcessedLocally =>
-      'A hang helyileg kerül feldolgozásra. Offline működik, privátabb, de több akkumulátort használ.';
+  String get audioProcessedLocally => 'A hang helyileg kerül feldolgozásra. Offline működik, privátabb, de több akkumulátort használ.';
 
   @override
   String get languageLabel => 'Nyelv';
@@ -5976,12 +5853,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get modelLabel => 'Modell';
 
   @override
-  String get modelTooLargeWarning =>
-      'Ez a modell nagy, és az alkalmazás összeomlását vagy nagyon lassú működését okozhatja mobileszközökön.\n\nA small vagy base ajánlott.';
+  String get modelTooLargeWarning => 'Ez a modell nagy, és az alkalmazás összeomlását vagy nagyon lassú működését okozhatja mobileszközökön.\n\nA small vagy base ajánlott.';
 
   @override
-  String get nativeEngineNoDownload =>
-      'Az eszközöd natív beszédmotorja lesz használva. Nem szükséges modell letöltése.';
+  String get nativeEngineNoDownload => 'Az eszközöd natív beszédmotorja lesz használva. Nem szükséges modell letöltése.';
 
   @override
   String modelReadyWithName(String model) {
@@ -6017,8 +5892,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get omiTranscriptionOptimized =>
-      'Az 小蜗 élő átírása valós idejű beszélgetésekhez készült, és jelöli, ki mit mondott.';
+  String get omiTranscriptionOptimized => 'Az 小蜗 élő átírása valós idejű beszélgetésekhez készült, és jelöli, ki mit mondott.';
 
   @override
   String get reset => 'Visszaállítás';
@@ -6238,8 +6112,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get buildingKnowledgeGraphFromMemories => 'Tudásgráf építése az emlékekből…';
 
   @override
-  String get knowledgeGraphWillBuildAutomatically =>
-      'A tudásgráfja automatikusan felépül, amikor új emlékeket hoz létre.';
+  String get knowledgeGraphWillBuildAutomatically => 'A tudásgráfja automatikusan felépül, amikor új emlékeket hoz létre.';
 
   @override
   String get buildGraphButton => 'Gráf építése';
@@ -6475,8 +6348,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get failedToLoadContacts => 'A névjegyek betöltése sikertelen';
 
   @override
-  String get failedToPrepareConversationForSharing =>
-      'A beszélgetés előkészítése a megosztáshoz sikertelen. Kérjük, próbálja újra.';
+  String get failedToPrepareConversationForSharing => 'A beszélgetés előkészítése a megosztáshoz sikertelen. Kérjük, próbálja újra.';
 
   @override
   String get couldNotOpenSmsApp => 'Az SMS alkalmazás nem nyitható meg. Kérjük, próbálja újra.';
@@ -6531,8 +6403,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get downloadingAudioFromSdCard => 'Hanganyag letöltése az eszközöd SD kártyájáról';
 
   @override
-  String get transferRequiredDescription =>
-      'Ez a felvétel az eszközöd SD kártyáján van tárolva. Vidd át a telefonodra a lejátszáshoz vagy megosztáshoz.';
+  String get transferRequiredDescription => 'Ez a felvétel az eszközöd SD kártyáján van tárolva. Vidd át a telefonodra a lejátszáshoz vagy megosztáshoz.';
 
   @override
   String get cancelTransfer => 'Átvitel megszakítása';
@@ -6609,8 +6480,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bleSpeed => '~30 KB/s BLE-n keresztül';
 
   @override
-  String get bluetoothMethodDescription =>
-      'Szabványos Bluetooth Low Energy kapcsolatot használ. Lassabb, de nem befolyásolja a WiFi kapcsolatot.';
+  String get bluetoothMethodDescription => 'Szabványos Bluetooth Low Energy kapcsolatot használ. Lassabb, de nem befolyásolja a WiFi kapcsolatot.';
 
   @override
   String get selected => 'Kiválasztva';
@@ -6656,12 +6526,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appDeleteFailed => 'Nem sikerült törölni az alkalmazást. Kérjük, próbáld újra később.';
 
   @override
-  String get appVisibilityChangedSuccessfully =>
-      'Az alkalmazás láthatósága sikeresen megváltozott. Néhány percig eltarthat, amíg érvénybe lép.';
+  String get appVisibilityChangedSuccessfully => 'Az alkalmazás láthatósága sikeresen megváltozott. Néhány percig eltarthat, amíg érvénybe lép.';
 
   @override
-  String get errorActivatingAppIntegration =>
-      'Hiba az alkalmazás aktiválásakor. Ha integrációs alkalmazásról van szó, győződj meg róla, hogy a beállítás befejeződött.';
+  String get errorActivatingAppIntegration => 'Hiba az alkalmazás aktiválásakor. Ha integrációs alkalmazásról van szó, győződj meg róla, hogy a beállítás befejeződött.';
 
   @override
   String get errorUpdatingAppStatus => 'Hiba történt az alkalmazás állapotának frissítése közben.';
@@ -6729,8 +6597,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get importantConversationTitle => 'Fontos beszélgetés';
 
   @override
-  String get importantConversationBody =>
-      'Most volt egy fontos beszélgetésed. Érintsd meg az összefoglaló megosztásához.';
+  String get importantConversationBody => 'Most volt egy fontos beszélgetésed. Érintsd meg az összefoglaló megosztásához.';
 
   @override
   String get templateName => 'Sablon neve';
@@ -6929,15 +6796,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get planUpgradeScheduledMessage =>
-      'Frissítés ütemezve! A havi csomagod a számlázási időszak végéig folytatódik, majd automatikusan átvált évesre.';
+  String get planUpgradeScheduledMessage => 'Frissítés ütemezve! A havi csomagod a számlázási időszak végéig folytatódik, majd automatikusan átvált évesre.';
 
   @override
   String get couldNotSchedulePlanChange => 'A csomagváltás ütemezése sikertelen. Kérlek, próbáld újra.';
 
   @override
-  String get subscriptionReactivatedDefault =>
-      'Az előfizetésed újra aktiválva! Most nincs díj - a jelenlegi időszak végén leszel számlázva.';
+  String get subscriptionReactivatedDefault => 'Az előfizetésed újra aktiválva! Most nincs díj - a jelenlegi időszak végén leszel számlázva.';
 
   @override
   String get subscriptionSuccessfulCharged => 'Sikeres előfizetés! A számlázás megtörtént az új számlázási időszakra.';
@@ -7093,8 +6958,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get authFailedToSignInWithApple => 'Nem sikerült bejelentkezni az Apple-lel, kérjük próbálja újra.';
 
   @override
-  String get authAppleSignInFailedUseGoogle =>
-      'Az Apple-bejelentkezés nem sikerült. Próbáld újra, vagy folytasd a Google-lel.';
+  String get authAppleSignInFailedUseGoogle => 'Az Apple-bejelentkezés nem sikerült. Próbáld újra, vagy folytasd a Google-lel.';
 
   @override
   String get authFailedToRetrieveToken => 'Nem sikerült lekérni a Firebase tokent, kérjük próbálja újra.';
@@ -7112,15 +6976,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get accountAddSignInMethod => 'Bejelentkezési mód hozzáadása';
 
   @override
-  String get accountAddSignInMethodDetails =>
-      'Adj hozzá egy bejelentkezési módot ehhez az 小蜗-fiókhoz. A csomagod, a felvételeid és az integrációid továbbra is ehhez a fiókhoz tartoznak.';
+  String get accountAddSignInMethodDetails => 'Adj hozzá egy bejelentkezési módot ehhez az 小蜗-fiókhoz. A csomagod, a felvételeid és az integrációid továbbra is ehhez a fiókhoz tartoznak.';
 
   @override
   String get accountSignInConflictTitle => 'Ez a bejelentkezési mód egy másik fiókhoz tartozik';
 
   @override
-  String get accountSignInConflictDetails =>
-      'Továbbra is ebbe a fiókba vagy bejelentkezve. Minden 小蜗-fiók megőrzi a saját csomagját, felvételeit és integrációit.';
+  String get accountSignInConflictDetails => 'Továbbra is ebbe a fiókba vagy bejelentkezve. Minden 小蜗-fiók megőrzi a saját csomagját, felvételeit és integrációit.';
 
   @override
   String get accountSignInMethodAdded => 'Bejelentkezési mód hozzáadva';
@@ -7135,8 +6997,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onboardingBluetoothRequired => 'Bluetooth-engedély szükséges az eszközhöz való csatlakozáshoz.';
 
   @override
-  String get onboardingBluetoothDeniedSystemPrefs =>
-      'Bluetooth-engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállításokban.';
+  String get onboardingBluetoothDeniedSystemPrefs => 'Bluetooth-engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállításokban.';
 
   @override
   String onboardingBluetoothStatusCheckPrefs(String status) {
@@ -7149,12 +7010,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onboardingNotificationDeniedSystemPrefs =>
-      'Értesítési engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállításokban.';
+  String get onboardingNotificationDeniedSystemPrefs => 'Értesítési engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállításokban.';
 
   @override
-  String get onboardingNotificationDeniedNotifications =>
-      'Értesítési engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállítások > Értesítések menüpontban.';
+  String get onboardingNotificationDeniedNotifications => 'Értesítési engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállítások > Értesítések menüpontban.';
 
   @override
   String onboardingNotificationStatusCheckPrefs(String status) {
@@ -7167,15 +7026,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onboardingLocationGrantInSettings =>
-      'Kérjük, adja meg a helymeghatározási engedélyt a Beállítások > Adatvédelem és biztonság > Helyszolgáltatások menüpontban';
+  String get onboardingLocationGrantInSettings => 'Kérjük, adja meg a helymeghatározási engedélyt a Beállítások > Adatvédelem és biztonság > Helyszolgáltatások menüpontban';
 
   @override
   String get onboardingMicrophoneRequired => 'Mikrofon-engedély szükséges a felvételhez.';
 
   @override
-  String get onboardingMicrophoneDenied =>
-      'Mikrofon-engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállítások > Adatvédelem és biztonság > Mikrofon menüpontban.';
+  String get onboardingMicrophoneDenied => 'Mikrofon-engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállítások > Adatvédelem és biztonság > Mikrofon menüpontban.';
 
   @override
   String onboardingMicrophoneStatusCheckPrefs(String status) {
@@ -7191,8 +7048,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onboardingScreenCaptureRequired => 'Képernyőrögzítési engedély szükséges a rendszerhang rögzítéséhez.';
 
   @override
-  String get onboardingScreenCaptureDenied =>
-      'Képernyőrögzítési engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállítások > Adatvédelem és biztonság > Képernyőfelvétel menüpontban.';
+  String get onboardingScreenCaptureDenied => 'Képernyőrögzítési engedély megtagadva. Kérjük, adja meg az engedélyt a Rendszerbeállítások > Adatvédelem és biztonság > Képernyőfelvétel menüpontban.';
 
   @override
   String onboardingScreenCaptureStatusCheckPrefs(String status) {
@@ -7205,8 +7061,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onboardingAccessibilityRequired =>
-      'Akadálymentesítési engedély szükséges a böngészőtalálkozók észleléséhez.';
+  String get onboardingAccessibilityRequired => 'Akadálymentesítési engedély szükséges a böngészőtalálkozók észleléséhez.';
 
   @override
   String onboardingAccessibilityStatusCheckPrefs(String status) {
@@ -7222,8 +7077,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get msgCameraNotAvailable => 'A kamerarögzítés nem érhető el ezen a platformon';
 
   @override
-  String get msgCameraPermissionDenied =>
-      'Kamera engedély megtagadva. Kérjük, engedélyezze a kamerához való hozzáférést';
+  String get msgCameraPermissionDenied => 'Kamera engedély megtagadva. Kérjük, engedélyezze a kamerához való hozzáférést';
 
   @override
   String msgCameraAccessError(String error) {
@@ -7247,8 +7101,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get msgPhotosPermissionDenied =>
-      'Fényképek engedély megtagadva. Kérjük, engedélyezze a fényképekhez való hozzáférést a képek kiválasztásához';
+  String get msgPhotosPermissionDenied => 'Fényképek engedély megtagadva. Kérjük, engedélyezze a fényképekhez való hozzáférést a képek kiválasztásához';
 
   @override
   String get msgSelectImagesGenericError => 'Hiba a képek kiválasztásakor. Kérjük, próbálja újra.';
@@ -7761,15 +7614,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingTitleOmi => 'Kapcsolja be az 小蜗-t';
 
   @override
-  String get pairingDescOmi =>
-      'Tartsd nyomva a gombot, amíg az 小蜗 rezegni nem kezd. A piros fény azt jelenti, hogy be van kapcsolva és párosításra kész.';
+  String get pairingDescOmi => 'Tartsd nyomva a gombot, amíg az 小蜗 rezegni nem kezd. A piros fény azt jelenti, hogy be van kapcsolva és párosításra kész.';
 
   @override
   String get pairingTitleOmiDevkit => 'Állítsa 小蜗 DevKit-et párosítási módba';
 
   @override
-  String get pairingDescOmiDevkit =>
-      'Nyomja meg a gombot egyszer a bekapcsoláshoz. A LED lilán villog párosítási módban.';
+  String get pairingDescOmiDevkit => 'Nyomja meg a gombot egyszer a bekapcsoláshoz. A LED lilán villog párosítási módban.';
 
   @override
   String get pairingTitleOmiGlass => 'Kapcsolja be az Omi Glass-t';
@@ -7781,8 +7632,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingTitlePlaudNote => 'Állítsa Plaud Note-ot párosítási módba';
 
   @override
-  String get pairingDescPlaudNote =>
-      'Tartsa nyomva az oldalgombot 2 másodpercig. A piros LED villogni kezd, amikor párosításra kész.';
+  String get pairingDescPlaudNote => 'Tartsa nyomva az oldalgombot 2 másodpercig. A piros LED villogni kezd, amikor párosításra kész.';
 
   @override
   String get pairingTitleBee => 'Állítsa Bee-t párosítási módba';
@@ -7794,15 +7644,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingTitleLimitless => 'Állítsa Limitless-t párosítási módba';
 
   @override
-  String get pairingDescLimitless =>
-      'Amikor bármilyen fény látható, nyomja meg egyszer, majd tartsa nyomva, amíg az eszköz rózsaszín fényt nem mutat, majd engedje el.';
+  String get pairingDescLimitless => 'Amikor bármilyen fény látható, nyomja meg egyszer, majd tartsa nyomva, amíg az eszköz rózsaszín fényt nem mutat, majd engedje el.';
 
   @override
   String get pairingTitleFriendPendant => 'Állítsa Friend Pendant-et párosítási módba';
 
   @override
-  String get pairingDescFriendPendant =>
-      'Nyomja meg a gombot a medálon a bekapcsoláshoz. Automatikusan párosítási módba lép.';
+  String get pairingDescFriendPendant => 'Nyomja meg a gombot a medálon a bekapcsoláshoz. Automatikusan párosítási módba lép.';
 
   @override
   String get pairingTitleFieldy => 'Állítsa Fieldy-t párosítási módba';
@@ -7814,15 +7662,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingTitleAppleWatch => 'Apple Watch csatlakoztatása';
 
   @override
-  String get pairingDescAppleWatch =>
-      'Telepítse és nyissa meg az 小蜗 alkalmazást Apple Watch-ján, majd koppintson a Csatlakozás gombra az alkalmazásban.';
+  String get pairingDescAppleWatch => 'Telepítse és nyissa meg az 小蜗 alkalmazást Apple Watch-ján, majd koppintson a Csatlakozás gombra az alkalmazásban.';
 
   @override
   String get pairingTitleNeoOne => 'Állítsa Neo One-t párosítási módba';
 
   @override
-  String get pairingDescNeoOne =>
-      'Tartsa nyomva a bekapcsoló gombot, amíg a LED villogni nem kezd. Az eszköz felfedezhető lesz.';
+  String get pairingDescNeoOne => 'Tartsa nyomva a bekapcsoló gombot, amíg a LED villogni nem kezd. Az eszköz felfedezhető lesz.';
 
   @override
   String get downloadingFromDevice => 'Letöltés az eszközről';
@@ -7936,8 +7782,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get switchAndRestart => 'Váltás';
 
   @override
-  String get stagingDisclaimer =>
-      'A tesztkörnyezet instabil lehet, teljesítménye változó, és az adatok elveszhetnek. Csak tesztelésre.';
+  String get stagingDisclaimer => 'A tesztkörnyezet instabil lehet, teljesítménye változó, és az adatok elveszhetnek. Csak tesztelésre.';
 
   @override
   String get apiEnvSavedRestartRequired => 'Mentve. Zárd be és nyisd újra az alkalmazást a módosítások alkalmazásához.';
@@ -8166,8 +8011,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get phoneCallsUnlimitedOnly => 'Telefonhívások az 小蜗-n keresztül';
 
   @override
-  String get phoneCallsUpsellSubtitle =>
-      'Hívjon az 小蜗-n keresztül, és kapjon valós idejű átírást, automatikus összefoglalókat és még többet.';
+  String get phoneCallsUpsellSubtitle => 'Hívjon az 小蜗-n keresztül, és kapjon valós idejű átírást, automatikus összefoglalókat és még többet.';
 
   @override
   String get phoneCallsUpsellFeature1 => 'Minden hívás valós idejű átírása';
@@ -8244,8 +8088,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get fairUseAboutTitle => 'A méltányos használatról';
 
   @override
-  String get fairUseAboutBody =>
-      'Az 小蜗 személyes beszélgetésekhez, megbeszélésekhez és élő interakciókhoz készült. A használat mérése a beszélgetésben eltöltött idő alapján történik, nem a kapcsolódási idő alapján. Ha a használatod messze meghaladja a szokásos személyes használatot, előbb figyelmeztetést kapsz. A folyamatos, intenzív használat lassíthatja vagy korlátozhatja az átírást.';
+  String get fairUseAboutBody => 'Az 小蜗 személyes beszélgetésekhez, megbeszélésekhez és élő interakciókhoz készült. A használat mérése a beszélgetésben eltöltött idő alapján történik, nem a kapcsolódási idő alapján. Ha a használatod messze meghaladja a szokásos személyes használatot, előbb figyelmeztetést kapsz. A folyamatos, intenzív használat lassíthatja vagy korlátozhatja az átírást.';
 
   @override
   String fairUseCaseRefCopied(String caseRef) {
@@ -8283,8 +8126,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get improveConnectionTitle => 'Kapcsolat javítása';
 
   @override
-  String get improveConnectionContent =>
-      'Javítottuk, hogyan marad az 小蜗 csatlakozva az eszközödhöz. Az aktiváláshoz menj az Eszközinfo oldalra, koppints az \"Eszköz leválasztása\" gombra, majd párosítsd újra az eszközödet.';
+  String get improveConnectionContent => 'Javítottuk, hogyan marad az 小蜗 csatlakozva az eszközödhöz. Az aktiváláshoz menj az Eszközinfo oldalra, koppints az \"Eszköz leválasztása\" gombra, majd párosítsd újra az eszközödet.';
 
   @override
   String get improveConnectionAction => 'Értem';
@@ -8339,12 +8181,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cancelSyncQuestion => 'Szinkronizálás megszakítása?';
 
   @override
-  String get phoneStorageDesc =>
-      'Amikor az 小蜗 újra csatlakozik, a felvételek automatikusan átkerülnek a telefonjára feltöltés előtt.';
+  String get phoneStorageDesc => 'Amikor az 小蜗 újra csatlakozik, a felvételek automatikusan átkerülnek a telefonjára feltöltés előtt.';
 
   @override
-  String get cloudStorageDesc =>
-      'Feltöltés után a felvételei feldolgozásra és átírásra kerülnek. A beszélgetések egy percen belül elérhetők lesznek.';
+  String get cloudStorageDesc => 'Feltöltés után a felvételei feldolgozásra és átírásra kerülnek. A beszélgetések egy percen belül elérhetők lesznek.';
 
   @override
   String get tipKeepPhoneNearby => 'Tartsa a telefonját a közelben a gyorsabb szinkronizáláshoz';
@@ -8368,12 +8208,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get permissionEnable => 'Engedélyezés';
 
   @override
-  String get permissionsPageDescription =>
-      'Az 小蜗 ezekkel csatlakozik az eszközödhöz, rögzít hangot, a háttérben is működik, emlékeztetőket küld, és rögzíti, hol zajlottak a beszélgetések.';
+  String get permissionsPageDescription => 'Az 小蜗 ezekkel csatlakozik az eszközödhöz, rögzít hangot, a háttérben is működik, emlékeztetőket küld, és rögzíti, hol zajlottak a beszélgetések.';
 
   @override
-  String get permissionsRequiredDescription =>
-      'Az 小蜗 néhány engedélyre van szüksége a megfelelő működéshez. Kérjük, add meg őket a folytatáshoz.';
+  String get permissionsRequiredDescription => 'Az 小蜗 néhány engedélyre van szüksége a megfelelő működéshez. Kérjük, add meg őket a folytatáshoz.';
 
   @override
   String get permissionsSetupTitle => 'Szerezd meg a legjobb élményt';
@@ -8424,8 +8262,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get justAMoment => 'Egy pillanat, kérlek';
 
   @override
-  String get cancelConsequencesSubtitle =>
-      'Erősen javasoljuk, hogy a lemondás helyett fedezd fel a többi lehetőségedet.';
+  String get cancelConsequencesSubtitle => 'Erősen javasoljuk, hogy a lemondás helyett fedezd fel a többi lehetőségedet.';
 
   @override
   String cancelBillingPeriodInfo(String date) {
@@ -8641,8 +8478,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get recordingOfflineTranscriptWillCatchUp => 'Offline felvétel — az átirat frissül, amint újra online leszel.';
 
   @override
-  String get transcriptionUnavailableRecordingSaved =>
-      'Az átírás nem érhető el — a felvétel folytatódik, és a hanganyag mentésre kerül.';
+  String get transcriptionUnavailableRecordingSaved => 'Az átírás nem érhető el — a felvétel folytatódik, és a hanganyag mentésre kerül.';
 
   @override
   String get captureNoAudioFromPendant => 'Nincs hang a medálból';
@@ -8660,8 +8496,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get enableLocationTitle => 'Helymeghatározás engedélyezése';
 
   @override
-  String get enableLocationDescription =>
-      'A helymeghatározási engedély szükséges a közeli Bluetooth-eszközök megtalálásához.';
+  String get enableLocationDescription => 'A helymeghatározási engedély szükséges a közeli Bluetooth-eszközök megtalálásához.';
 
   @override
   String get voiceRecordingFound => 'Felvétel találva';
@@ -8682,8 +8517,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firmwareWarningTitle => 'Fontos: Olvassa el a frissítés előtt';
 
   @override
-  String get firmwareFormatWarning =>
-      'Ez a firmware formázni fogja az SD-kártyát. Kérjük, győződjön meg arról, hogy minden offline adat szinkronizálva van a frissítés előtt.\n\nHa a verzió telepítése után villogó piros fényt lát, ne aggódjon. Egyszerűen csatlakoztassa az eszközt az alkalmazáshoz, és kékre kell váltania. A piros fény azt jelenti, hogy az eszköz órája még nem lett szinkronizálva.';
+  String get firmwareFormatWarning => 'Ez a firmware formázni fogja az SD-kártyát. Kérjük, győződjön meg arról, hogy minden offline adat szinkronizálva van a frissítés előtt.\n\nHa a verzió telepítése után villogó piros fényt lát, ne aggódjon. Egyszerűen csatlakoztassa az eszközt az alkalmazáshoz, és kékre kell váltania. A piros fény azt jelenti, hogy az eszköz órája még nem lett szinkronizálva.';
 
   @override
   String get continueAnyway => 'Folytatás';
@@ -8703,8 +8537,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tasksMarkComplete => 'Befejezettként megjelölve';
 
   @override
-  String get appleHealthManageNote =>
-      'Az 小蜗 az Apple HealthKit keretrendszerén keresztül fér hozzá az Apple Healthhez. A hozzáférést bármikor visszavonhatod az iOS beállításaiból.';
+  String get appleHealthManageNote => 'Az 小蜗 az Apple HealthKit keretrendszerén keresztül fér hozzá az Apple Healthhez. A hozzáférést bármikor visszavonhatod az iOS beállításaiból.';
 
   @override
   String get appleHealthConnectCta => 'Csatlakozás az Apple Healthhez';
@@ -8737,8 +8570,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appleHealthDeniedTitle => 'Apple Health-hozzáférés megtagadva';
 
   @override
-  String get appleHealthDeniedBody =>
-      'Az 小蜗nak nincs engedélye az Apple Health-adataid olvasására. Engedélyezd: iOS Beállítások → Adatvédelem és biztonság → Health → 小蜗.';
+  String get appleHealthDeniedBody => 'Az 小蜗nak nincs engedélye az Apple Health-adataid olvasására. Engedélyezd: iOS Beállítások → Adatvédelem és biztonság → Health → 小蜗.';
 
   @override
   String get deleteFlowReasonTitle => 'Miért távozol?';
@@ -8780,8 +8612,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deletePauseKeepLine => 'Emlékeid, beszélgetéseid és alkalmazásaid pontosan úgy maradnak, ahogy vannak.';
 
   @override
-  String get deletePauseReturnLine =>
-      'Bejelentkezve maradsz. Bármikor folytathatod a felvételt. Az előfizetésed változatlanul folytatódik.';
+  String get deletePauseReturnLine => 'Bejelentkezve maradsz. Bármikor folytathatod a felvételt. Az előfizetésed változatlanul folytatódik.';
 
   @override
   String get pauseOmiButton => '小蜗 szüneteltetése';
@@ -8958,8 +8789,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chatQuotaSubtitle => 'AI chat messages used with 小蜗 this month.';
 
   @override
-  String get chatQuotaExceededReply =>
-      'Elérted a havi limitedet. Frissíts, hogy korlátozás nélkül folytasd a csevegést az 小蜗val.';
+  String get chatQuotaExceededReply => 'Elérted a havi limitedet. Frissíts, hogy korlátozás nélkül folytasd a csevegést az 小蜗val.';
 
   @override
   String get voiceResponseAudio => '小蜗 válaszának felolvasása';
@@ -9070,8 +8900,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deleteRecapConfirmTitle => 'Törlöd ezt az összefoglalót?';
 
   @override
-  String get deleteRecapConfirmBody =>
-      'Az összefoglaló véglegesen eltávolításra kerül. Az adott nap eredeti beszélgetései érintetlenek maradnak.';
+  String get deleteRecapConfirmBody => 'Az összefoglaló véglegesen eltávolításra kerül. Az adott nap eredeti beszélgetései érintetlenek maradnak.';
 
   @override
   String get deleteRecapAction => 'Törlés';
@@ -9113,8 +8942,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deleteWhileProcessingTitle => 'Még feldolgozás alatt';
 
   @override
-  String get deleteWhileProcessingMessage =>
-      'Ez a felvétel már fel van töltve, és az 小蜗 feldolgozza. Az itteni törlés eltávolítja a telefonon lévő másolatot. Ha a feldolgozás sikertelen, az 小蜗 erről a telefonról nem tudja újrapróbálni.';
+  String get deleteWhileProcessingMessage => 'Ez a felvétel már fel van töltve, és az 小蜗 feldolgozza. Az itteni törlés eltávolítja a telefonon lévő másolatot. Ha a feldolgozás sikertelen, az 小蜗 erről a telefonról nem tudja újrapróbálni.';
 
   @override
   String get syncCardAllBackedUp => 'Minden felvétel szinkronizálva';
@@ -9148,8 +8976,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get syncFlowIntro =>
-      'A felvételek az eszközödről erre a telefonra kerülnek át, és helyben tárolódnak, majd feltöltődnek az 小蜗 szerverére, ahol leiratot készít belőlük, és beszélgetésekké alakítja őket.';
+  String get syncFlowIntro => 'A felvételek az eszközödről erre a telefonra kerülnek át, és helyben tárolódnak, majd feltöltődnek az 小蜗 szerverére, ahol leiratot készít belőlük, és beszélgetésekké alakítja őket.';
 
   @override
   String get syncStepUpload => 'Szinkronizálás';
@@ -9170,8 +8997,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get syncStepBackedUpDesc => 'A Beszélgetések között találod';
 
   @override
-  String get syncFailureFootnote =>
-      'Ha a feldolgozás sikertelen, a felvételt a következő szinkronizálásnál automatikusan újrapróbáljuk.';
+  String get syncFailureFootnote => 'Ha a feldolgozás sikertelen, a felvételt a következő szinkronizálásnál automatikusan újrapróbáljuk.';
 
   @override
   String get syncStatusConversationCreated => 'Beszélgetés létrehozva';
@@ -9208,15 +9034,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get syncProcessingBackgroundHint => 'Ez a háttérben folytatódik — elhagyhatja ezt a képernyőt.';
 
   @override
-  String get syncCardRateLimited =>
-      'Elérted a méltányos használati korlátot — a szinkronizálás automatikusan folytatódik';
+  String get syncCardRateLimited => 'Elérted a méltányos használati korlátot — a szinkronizálás automatikusan folytatódik';
 
   @override
   String get syncCardThrottlePaused => 'A szinkronizálás rövid időre szünetel — automatikusan folytatódik';
 
   @override
-  String get syncCardBackendBusy =>
-      'Az 小蜗 szerverei leterheltek — a felvételeid szinkronizálódnak, amint felszabadul a kapacitás';
+  String get syncCardBackendBusy => 'Az 小蜗 szerverei leterheltek — a felvételeid szinkronizálódnak, amint felszabadul a kapacitás';
 
   @override
   String get unableToDetermineFirmwareVersion => 'A jelenlegi firmware verziója nem határozható meg';
@@ -9252,12 +9076,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get backgroundModeTitle => 'Háttérmód';
 
   @override
-  String get backgroundModeDescription =>
-      'Tartsd az 小蜗-t felvételen akkor is, amikor az alkalmazás teljesen be van zárva.';
+  String get backgroundModeDescription => 'Tartsd az 小蜗-t felvételen akkor is, amikor az alkalmazás teljesen be van zárva.';
 
   @override
-  String get backgroundModeUnavailable =>
-      'A Háttér mód nem érhető el, mert nincs csatlakoztatva kompatibilis eszköz. A funkció használatához csatlakoztass egy 小蜗, OpenGlass vagy Friend Pendant eszközt.';
+  String get backgroundModeUnavailable => 'A Háttér mód nem érhető el, mert nincs csatlakoztatva kompatibilis eszköz. A funkció használatához csatlakoztass egy 小蜗, OpenGlass vagy Friend Pendant eszközt.';
 
   @override
   String get regenerateRecap => 'Összegzés újragenerálása';
@@ -9278,34 +9100,28 @@ class AppLocalizationsHu extends AppLocalizations {
   String get syncCustomSttWarningTitle => 'A szinkronizálás az 小蜗 átiratát használja';
 
   @override
-  String get syncCustomSttWarningMessage =>
-      'Saját átírási szolgáltatót használsz. Ezek a felvételek szinkronizáláskor az 小蜗 szerverein kerülnek átírásra, és beleszámítanak a csomagod átírási keretébe.';
+  String get syncCustomSttWarningMessage => 'Saját átírási szolgáltatót használsz. Ezek a felvételek szinkronizáláskor az 小蜗 szerverein kerülnek átírásra, és beleszámítanak a csomagod átírási keretébe.';
 
   @override
   String get chestCameraTitle => 'Mellkamera';
 
   @override
-  String get chestCameraDescription =>
-      'Felvétel közben 30 másodpercenként csendben készít egy fotót a hátsó kamerával AI jelenetleírásokhoz';
+  String get chestCameraDescription => 'Felvétel közben 30 másodpercenként csendben készít egy fotót a hátsó kamerával AI jelenetleírásokhoz';
 
   @override
-  String get chestCameraVideoDescription =>
-      'Állóképek helyett minden alkalommal 30 másodperces videoklipet rögzít; az első képkocka kulcsképként megy pontos időbélyeggel a mondatok igazításához';
+  String get chestCameraVideoDescription => 'Állóképek helyett minden alkalommal 30 másodperces videoklipet rögzít; az első képkocka kulcsképként megy pontos időbélyeggel a mondatok igazításához';
 
   @override
   String get transcribeLaterTitle => 'Átírás később';
 
   @override
-  String get transcribeLaterDescription =>
-      'Rögzíts most, és írd át, amikor szeretnéd. Addig a hang a telefonodon marad.';
+  String get transcribeLaterDescription => 'Rögzíts most, és írd át, amikor szeretnéd. Addig a hang a telefonodon marad.';
 
   @override
-  String get transcribeLaterNote =>
-      'A telefon mikrofonjával, valamint 小蜗 és Limitless eszközökkel működik. A hang a telefonodon marad, amíg el nem döntöd, hogy feltöltöd.';
+  String get transcribeLaterNote => 'A telefon mikrofonjával, valamint 小蜗 és Limitless eszközökkel működik. A hang a telefonodon marad, amíg el nem döntöd, hogy feltöltöd.';
 
   @override
-  String get transcribeLaterStorageFull =>
-      'Kevés a szabad hely a telefonodon, ezért a felvétel szünetel. Szabadíts fel helyet, vagy töltsd fel a felvételeidet, és a rögzítés automatikusan folytatódik.';
+  String get transcribeLaterStorageFull => 'Kevés a szabad hely a telefonodon, ezért a felvétel szünetel. Szabadíts fel helyet, vagy töltsd fel a felvételeidet, és a rögzítés automatikusan folytatódik.';
 
   @override
   String get recordingMode => 'Felvételi mód';
@@ -9353,8 +9169,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceOnboardingAskQuestionTitle => 'Tegyél fel kérdést az 小蜗nak';
 
   @override
-  String get deviceOnboardingAskQuestionSubtitle =>
-      'Nyomd meg egyszer a gombot, mondd el a kérdésed, majd nyomd meg újra, ha végeztél';
+  String get deviceOnboardingAskQuestionSubtitle => 'Nyomd meg egyszer a gombot, mondd el a kérdésed, majd nyomd meg újra, ha végeztél';
 
   @override
   String get deviceOnboardingProcessingQuestion => 'Kérdés feldolgozása…';
@@ -9452,8 +9267,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pendantRecordingTitle => 'Felvétel a medálon';
 
   @override
-  String get pendantRecordingNote =>
-      'A medálod önállóan rögzít. A felvételek a telefonodra szinkronizálódnak, amíg az alkalmazás nyitva van.';
+  String get pendantRecordingNote => 'A medálod önállóan rögzít. A felvételek a telefonodra szinkronizálódnak, amíg az alkalmazás nyitva van.';
 
   @override
   String get pendantSyncingRecordings => 'Felvételek szinkronizálása a medálodról…';
@@ -9464,15 +9278,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get pendantStorageAlmostFull =>
-      'A medál tárhelye majdnem megtelt — tartsd nyitva az alkalmazást a szinkronizáláshoz.';
+  String get pendantStorageAlmostFull => 'A medál tárhelye majdnem megtelt — tartsd nyitva az alkalmazást a szinkronizáláshoz.';
 
   @override
   String get connectRayBanMeta => 'Ray-Ban Meta csatlakoztatása';
 
   @override
-  String get raybanMetaSetupDescription =>
-      'Használja a Ray-Ban Meta szemüvegét 小蜗 rögzítőeszközként beszélgetésekhez és vizuális kontextushoz. Az 小蜗 megnyitja a Meta AI alkalmazást a szemüveg összekapcsolásához.';
+  String get raybanMetaSetupDescription => 'Használja a Ray-Ban Meta szemüvegét 小蜗 rögzítőeszközként beszélgetésekhez és vizuális kontextushoz. Az 小蜗 megnyitja a Meta AI alkalmazást a szemüveg összekapcsolásához.';
 
   @override
   String get raybanMetaOpenMetaAI => 'Csatlakozás a Meta AI-n keresztül';
@@ -9487,8 +9299,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get raybanMetaAllowCamera => 'Kamera engedélyezése a szemüvegen';
 
   @override
-  String get raybanMetaCameraExplanation =>
-      'Az 小蜗 a szemüveg kameráját használja fényképek hozzáadásához a beszélgetésekhez. Ezt kihagyhatja, és csak hangot használhat.';
+  String get raybanMetaCameraExplanation => 'Az 小蜗 a szemüveg kameráját használja fényképek hozzáadásához a beszélgetésekhez. Ezt kihagyhatja, és csak hangot használhat.';
 
   @override
   String get raybanMetaSkipForNow => 'Kihagyás egyelőre';
@@ -9497,8 +9308,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get raybanMetaAudioOnlyTitle => 'Ray-Ban Meta csak hang mód';
 
   @override
-  String get raybanMetaAudioOnlyExplanation =>
-      'Az 小蜗 ezen verziója Bluetooth-on keresztül tudja használni a szemüveg mikrofonját. A fényképek rögzítéséhez az 小蜗 Meta fejlesztői változata szükséges.';
+  String get raybanMetaAudioOnlyExplanation => 'Az 小蜗 ezen verziója Bluetooth-on keresztül tudja használni a szemüveg mikrofonját. A fényképek rögzítéséhez az 小蜗 Meta fejlesztői változata szükséges.';
 
   @override
   String get raybanMetaMusicPauseNote => 'A telefonon lévő zene szünetel, amíg a szemüveg mikrofonja használatban van.';
@@ -9554,8 +9364,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get phoneMicOfflineFallbackMessage => 'Nincs kapcsolat – helyben rögzítjük. Átírjuk, amint újra online vagy.';
 
   @override
-  String get dataEncryptedBanner =>
-      'Az adataid alapértelmezés szerint erős titkosítással védettek, és te döntöd el, hogyan tárolják és használják őket.';
+  String get dataEncryptedBanner => 'Az adataid alapértelmezés szerint erős titkosítással védettek, és te döntöd el, hogyan tárolják és használják őket.';
 
   @override
   String get sttModelAccuracy => 'Pontosság';
@@ -9684,8 +9493,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get googleCalendarNotConnected => 'A Google naptár nincs csatlakoztatva';
 
   @override
-  String get googleCalendarConnectPrompt =>
-      'Csatlakoztasd a Google naptáradat, hogy a beszélgetéseket naptáreseményekhez kapcsolhasd.';
+  String get googleCalendarConnectPrompt => 'Csatlakoztasd a Google naptáradat, hogy a beszélgetéseket naptáreseményekhez kapcsolhasd.';
 
   @override
   String linkedToEvent(String title) {
@@ -9711,20 +9519,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get rayBanMetaMicPickerTitle => 'Válaszd ki a Ray-Ban Meta mikrofonját';
 
   @override
-  String get rayBanMetaMicPickerDescription =>
-      'Válaszd ki a szemüveg Bluetooth-mikrofonját. A zene szünetel, amíg az 小蜗 használja.';
+  String get rayBanMetaMicPickerDescription => 'Válaszd ki a szemüveg Bluetooth-mikrofonját. A zene szünetel, amíg az 小蜗 használja.';
 
   @override
-  String get rayBanMetaMicPickerEmpty =>
-      'Nem található Bluetooth-mikrofon. Csatlakoztasd a szemüveget az iPhone Beállításokban, majd próbáld újra.';
+  String get rayBanMetaMicPickerEmpty => 'Nem található Bluetooth-mikrofon. Csatlakoztasd a szemüveget az iPhone Beállításokban, majd próbáld újra.';
 
   @override
-  String get rayBanMetaMicPickerLoadError =>
-      'A Bluetooth-mikrofonokat nem sikerült betölteni. Ellenőrizd, hogy a Bluetooth be van-e kapcsolva, majd próbáld újra.';
+  String get rayBanMetaMicPickerLoadError => 'A Bluetooth-mikrofonokat nem sikerült betölteni. Ellenőrizd, hogy a Bluetooth be van-e kapcsolva, majd próbáld újra.';
 
   @override
-  String get rayBanMetaMicPickerConnectError =>
-      'Nem sikerült csatlakozni ehhez a mikrofonhoz. Ellenőrizd, hogy csatlakoztatva van-e az iPhone Beállításokban.';
+  String get rayBanMetaMicPickerConnectError => 'Nem sikerült csatlakozni ehhez a mikrofonhoz. Ellenőrizd, hogy csatlakoztatva van-e az iPhone Beállításokban.';
 
   @override
   String get syncStatusTooOld => 'Túl régi a szinkronizáláshoz — az 小蜗 nem tudja elfogadni';
@@ -9761,8 +9565,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get freemiumLimitsIntro =>
-      'Az 小蜗 ingyenes, de az ingyenes verziónak vannak korlátai, amelyek befolyásolják az élményt:';
+  String get freemiumLimitsIntro => 'Az 小蜗 ingyenes, de az ingyenes verziónak vannak korlátai, amelyek befolyásolják az élményt:';
 
   @override
   String get downgradeLimitDelayNotRealTime => '5–7 másodperces késleltetés (nem valós idejű)';
@@ -9783,19 +9586,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get accountCutoverUpdateRequiredTitle => 'Frissítés szükséges';
 
   @override
-  String get accountCutoverUpdateRequiredMessage =>
-      'Telepítse a legújabb 小蜗 alkalmazást a fiókmigráció utáni folytatáshoz.';
+  String get accountCutoverUpdateRequiredMessage => 'Telepítse a legújabb 小蜗 alkalmazást a fiókmigráció utáni folytatáshoz.';
 
   @override
   String get accountCutoverMigrationInProgressTitle => 'Migráció folyamatban';
 
   @override
-  String get accountCutoverMigrationInProgressMessage =>
-      'A fiókja migrálás alatt áll. A termékfunkciók szünetelnek a migráció befejezéséig.';
+  String get accountCutoverMigrationInProgressMessage => 'A fiókja migrálás alatt áll. A termékfunkciók szünetelnek a migráció befejezéséig.';
 
   @override
-  String get accountCutoverMigrationRollbackMessage =>
-      'A fiókja karbantartás alatt áll a migráció visszavonása után. Egyes újabb adatok elkülönítve maradhatnak.';
+  String get accountCutoverMigrationRollbackMessage => 'A fiókja karbantartás alatt áll a migráció visszavonása után. Egyes újabb adatok elkülönítve maradhatnak.';
 
   @override
   String get accountCutoverOpenStore => 'Áruház megnyitása';
@@ -9812,8 +9612,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get sendRawAudioToOmi => 'Nyers hang küldése az 小蜗nak';
 
   @override
-  String get sendRawAudioToOmiDescription =>
-      'Kapcsold ki, hogy a nyers hang ne kerüljön az 小蜗hoz. Az átiratok és a felhőfunkciókhoz szükséges adatok továbbra is elküldhetők az 小蜗nak.';
+  String get sendRawAudioToOmiDescription => 'Kapcsold ki, hogy a nyers hang ne kerüljön az 小蜗hoz. Az átiratok és a felhőfunkciókhoz szükséges adatok továbbra is elküldhetők az 小蜗nak.';
 
   @override
   String get findDevice => 'Keresés';
@@ -9825,15 +9624,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appDisabledTitle => 'Ez az alkalmazás le van tiltva, és nem telepíthető.';
 
   @override
-  String get appDisabledWebhookFailures =>
-      'A végpontja 72 órán át folyamatosan hibázott, ezért a kézbesítések leálltak.';
+  String get appDisabledWebhookFailures => 'A végpontja 72 órán át folyamatosan hibázott, ezért a kézbesítések leálltak.';
 
   @override
   String get appDisabledGeneric => 'Az 小蜗 tiltotta le.';
 
   @override
-  String get appDisabledOwnerHint =>
-      'Először javítsd ki a végpontot — az újraengedélyezés minden beállított URL-t újra ellenőriz.';
+  String get appDisabledOwnerHint => 'Először javítsd ki a végpontot — az újraengedélyezés minden beállított URL-t újra ellenőriz.';
 
   @override
   String get appReEnable => 'Újraengedélyezés';
@@ -9858,12 +9655,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get prerecordedTranscript => 'Előre rögzített';
 
   @override
-  String get pendantRecordingSyncBlocked =>
-      'A Pendant még mindig felvételt készít, ezért a tárolt hang nem vihető át. Nyomd meg a Pendant gombját a felvétel leállításához, majd szinkronizálj újra.';
+  String get pendantRecordingSyncBlocked => 'A Pendant még mindig felvételt készít, ezért a tárolt hang nem vihető át. Nyomd meg a Pendant gombját a felvétel leállításához, majd szinkronizálj újra.';
 
   @override
-  String get pendantFullSyncBlocked =>
-      'A Pendant tárhelye megtelt, és még mindig felvételi módban van, ezért a tárolt hang nem vihető át. Nyomja meg a Pendant gombját a felvétel leállításához, majd szinkronizáljon újra.';
+  String get pendantFullSyncBlocked => 'A Pendant tárhelye megtelt, és még mindig felvételi módban van, ezért a tárolt hang nem vihető át. Nyomja meg a Pendant gombját a felvétel leállításához, majd szinkronizáljon újra.';
 
   @override
   String speechProfileOwnerTitle(String name) {
@@ -9940,12 +9735,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get couldNotLoadKnowledgeGraph => 'Nem sikerült betölteni a tudásgráfot';
 
   @override
-  String get speechToTextUnavailableDesc =>
-      'A beszéd szöveggé alakítása jelenleg nem érhető el. Ellenőrizd az internetkapcsolatot és az eszköz beszédfelismerési beállításait, majd próbáld újra.';
+  String get speechToTextUnavailableDesc => 'A beszéd szöveggé alakítása jelenleg nem érhető el. Ellenőrizd az internetkapcsolatot és az eszköz beszédfelismerési beállításait, majd próbáld újra.';
 
   @override
-  String get speechProfileEnrollmentPrompt =>
-      'Hogy az 小蜗 tudja, melyik hang a tiéd — beszélj bármiről körülbelül 5 másodpercig.';
+  String get speechProfileEnrollmentPrompt => 'Hogy az 小蜗 tudja, melyik hang a tiéd — beszélj bármiről körülbelül 5 másodpercig.';
 
   @override
   String get home => 'Kezdőlap';
@@ -10075,8 +9868,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get noConversationsHeroMessage =>
-      'A rögzített beszélgetések itt jelennek meg. Az elsőhöz koppints a felvétel gombra a Kezdőlapon.';
+  String get noConversationsHeroMessage => 'A rögzített beszélgetések itt jelennek meg. Az elsőhöz koppints a felvétel gombra a Kezdőlapon.';
 
   @override
   String get conversationMap => 'Beszélgetéstérkép';
@@ -10172,8 +9964,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get goalDeleted => 'Cél törölve';
 
   @override
-  String get sharedTasksAcceptFailed =>
-      'Nem sikerült elfogadni a feladatokat. Lehet, hogy már elfogadtad ezt a megosztást.';
+  String get sharedTasksAcceptFailed => 'Nem sikerült elfogadni a feladatokat. Lehet, hogy már elfogadtad ezt a megosztást.';
 
   @override
   String get pausePlayback => 'Szünet';
@@ -10305,8 +10096,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get identifySpeaker => 'Beszélő azonosítása';
 
   @override
-  String get couldNotLoadCheckout =>
-      'Nem sikerült betölteni a fizetési oldalt. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get couldNotLoadCheckout => 'Nem sikerült betölteni a fizetési oldalt. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
   String get phoneFreeCallLimitReached => 'Elérted a havi ingyenes hívások korlátját. A jövő hónapban visszaáll.';
@@ -10469,8 +10259,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get selectFirmwareZip => 'Firmware ZIP-fájl kiválasztása';
 
   @override
-  String get customFirmwareWarning =>
-      'Az egyéni firmware használhatatlanná teheti az eszközt. Győződj meg róla, hogy érvényes 小蜗 firmware-verzióról van szó, és ne bontsd a kapcsolatot frissítés közben.';
+  String get customFirmwareWarning => 'Az egyéni firmware használhatatlanná teheti az eszközt. Győződj meg róla, hogy érvényes 小蜗 firmware-verzióról van szó, és ne bontsd a kapcsolatot frissítés közben.';
 
   @override
   String get firmwareFlashed => 'Firmware telepítve';
@@ -10521,12 +10310,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onboardingCompleteMessage =>
-      'Hagyd az 小蜗t pár napig futni. A beszélgetéseid, emlékeid és teendőid kezdenek majd megtelni.';
+  String get onboardingCompleteMessage => 'Hagyd az 小蜗t pár napig futni. A beszélgetéseid, emlékeid és teendőid kezdenek majd megtelni.';
 
   @override
-  String get cantFindDeviceHint =>
-      'Nem találod az eszközt? Ellenőrizd, hogy be van-e kapcsolva és a telefon közelében van-e, majd keress újra.';
+  String get cantFindDeviceHint => 'Nem találod az eszközt? Ellenőrizd, hogy be van-e kapcsolva és a telefon közelében van-e, majd keress újra.';
 
   @override
   String get scanAgain => 'Újrakeresés';
@@ -10560,16 +10347,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firmwareUpdateFailedTitle => 'A frissítés nem sikerült';
 
   @override
-  String get firmwareUpdateFailedMessage =>
-      'A frissítés nem fejeződött be. Az eszközöd továbbra is a jelenlegi firmware-t használja, és biztonságosan használható. Tartsd feltöltve és a telefon közelében, majd próbáld újra.';
+  String get firmwareUpdateFailedMessage => 'A frissítés nem fejeződött be. Az eszközöd továbbra is a jelenlegi firmware-t használja, és biztonságosan használható. Tartsd feltöltve és a telefon közelében, majd próbáld újra.';
 
   @override
-  String get firmwareDownloadFailedMessage =>
-      'A frissítést nem sikerült letölteni, az eszköz nem változott. Ellenőrizd az internetkapcsolatot, majd próbáld újra.';
+  String get firmwareDownloadFailedMessage => 'A frissítést nem sikerült letölteni, az eszköz nem változott. Ellenőrizd az internetkapcsolatot, majd próbáld újra.';
 
   @override
-  String get firmwareBatteryUnavailable =>
-      'Az akkumulátor töltöttsége még nem érhető el. Várj egy kicsit, és csatlakozz újra, ha ez nem változik.';
+  String get firmwareBatteryUnavailable => 'Az akkumulátor töltöttsége még nem érhető el. Várj egy kicsit, és csatlakozz újra, ha ez nem változik.';
 
   @override
   String firmwareBatteryTooLow(int level) {
@@ -10594,8 +10378,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get otaStarting => 'Frissítés indítása…';
 
   @override
-  String get otaStartFailed =>
-      'Nem sikerült elindítani a frissítést. Ellenőrizd a Wi-Fi nevét és jelszavát, majd próbáld újra.';
+  String get otaStartFailed => 'Nem sikerült elindítani a frissítést. Ellenőrizd a Wi-Fi nevét és jelszavát, majd próbáld újra.';
 
   @override
   String otaRebooting(String deviceName) {
@@ -10609,8 +10392,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cancelUpdate => 'Frissítés megszakítása';
 
   @override
-  String get otaKeepNearby =>
-      'A frissítés alatt tartsd bekapcsolva és a közelben az eszközt, és ne zárd be az alkalmazást.';
+  String get otaKeepNearby => 'A frissítés alatt tartsd bekapcsolva és a közelben az eszközt, és ne zárd be az alkalmazást.';
 
   @override
   String get otaWifiConnecting => 'Csatlakozás a Wi-Fi-hez…';
@@ -10648,8 +10430,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get startupFailedMessage => 'Hiba történt az 小蜗 indítása közben. Ellenőrizd a kapcsolatot, majd próbáld újra.';
 
   @override
-  String get startupFailedConfigMessage =>
-      'Az 小蜗 ezen verziójában konfigurációs probléma van. Ez nem az eszközöd hibája. Vedd fel a kapcsolatot az ügyfélszolgálattal, és add meg az alábbi részleteket.';
+  String get startupFailedConfigMessage => 'Az 小蜗 ezen verziójában konfigurációs probléma van. Ez nem az eszközöd hibája. Vedd fel a kapcsolatot az ügyfélszolgálattal, és add meg az alábbi részleteket.';
 
   @override
   String get discardRecordingTitle => 'Elveti a felvételt?';
@@ -10937,8 +10718,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get conversationDeveloperTools => 'Fejlesztői eszközök a beszélgetésekben';
 
   @override
-  String get conversationDeveloperToolsDescription =>
-      'A beszélgetés menüjében jelenjen meg a Beszélgetésazonosító másolása és a Prompt tesztelése';
+  String get conversationDeveloperToolsDescription => 'A beszélgetés menüjében jelenjen meg a Beszélgetésazonosító másolása és a Prompt tesztelése';
 
   @override
   String participantsSummary(String name, int count) {
@@ -10998,8 +10778,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get speakerTagPromptSaveVoicesTitle => 'Az általad megnevezett emberek hangjának megjegyzése';
 
   @override
-  String get speakerTagPromptSaveVoicesBody =>
-      'Az 小蜗 egy rövid hangmintát tárol, hogy legközelebb felismerje őket. Ezt bármikor módosíthatod a Beállításokban.';
+  String get speakerTagPromptSaveVoicesBody => 'Az 小蜗 egy rövid hangmintát tárol, hogy legközelebb felismerje őket. Ezt bármikor módosíthatod a Beállításokban.';
 
   @override
   String get speakerTagPromptThanks => 'Köszönjük! Az 小蜗 egyre jobban fogja felismerni a hangokat.';
@@ -11020,15 +10799,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get voiceSettingsAskToTagSubtitle => 'Az 小蜗 időnként megkérdezi, ki beszélt a legutóbbi beszélgetéseidben';
 
   @override
-  String get voiceSettingsSaveOthersSubtitle =>
-      'Ha megnevezel valakit, az 小蜗 egy rövid hangmintát tárol, hogy legközelebb felismerje';
+  String get voiceSettingsSaveOthersSubtitle => 'Ha megnevezel valakit, az 小蜗 egy rövid hangmintát tárol, hogy legközelebb felismerje';
 
   @override
   String get leaveBlank => 'Hagyd üresen';
 
   @override
-  String get mcpOAuthSetup =>
-      'A claude.ai oldalon adjon hozzá egy egyéni összekötőt, és illessze be a szerver URL-címét. Ha a Claude speciális OAuth Client ID-t kér, használja az alábbi értéket, és hagyja üresen a titkot — soha ne használja az MCP API-kulcsot OAuth-titokként.';
+  String get mcpOAuthSetup => 'A claude.ai oldalon adjon hozzá egy egyéni összekötőt, és illessze be a szerver URL-címét. Ha a Claude speciális OAuth Client ID-t kér, használja az alábbi értéket, és hagyja üresen a titkot — soha ne használja az MCP API-kulcsot OAuth-titokként.';
 
   @override
   String get claudeCode => 'Claude Code';
@@ -11037,12 +10814,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get addToClaudeCodeConfig => 'Hozzáadás a ~/.claude.json fájlhoz';
 
   @override
-  String get claudeDesktopConnectorSetup =>
-      'A Claude Desktop → Settings → Connectors oldalon adjon hozzá egy egyéni összekötőt, és illessze be a szerver URL-címét. Ha a Claude speciális OAuth Client ID-t kér, használja az alábbi értéket, és hagyja üresen a titkot — soha ne használja az MCP API-kulcsot OAuth-titokként.';
+  String get claudeDesktopConnectorSetup => 'A Claude Desktop → Settings → Connectors oldalon adjon hozzá egy egyéni összekötőt, és illessze be a szerver URL-címét. Ha a Claude speciális OAuth Client ID-t kér, használja az alábbi értéket, és hagyja üresen a titkot — soha ne használja az MCP API-kulcsot OAuth-titokként.';
 
   @override
-  String get transcriptionUnavailableRecordingContinues =>
-      'Átiratok nem érhetők el, a felvétel folytatódik az eszközön, és később feldolgozásra kerül';
+  String get transcriptionUnavailableRecordingContinues => 'Átiratok nem érhetők el, a felvétel folytatódik az eszközön, és később feldolgozásra kerül';
 
   @override
   String transcriptionsPendingFraction(int pending, int total) {
@@ -11100,8 +10875,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get captureRecoveryBannerTitle => 'Az 小蜗 nem küld hangot';
 
   @override
-  String get phoneRecordingBlockedByPendantBatch =>
-      'Állítsa le a Transcribe Later módot a medálján, mielőtt telefonnal rögzítene.';
+  String get phoneRecordingBlockedByPendantBatch => 'Állítsa le a Transcribe Later módot a medálján, mielőtt telefonnal rögzítene.';
 
   @override
   String get captureNotTranscribing => 'Nincs átírás';
@@ -11116,8 +10890,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get captureBannerRetrySync => 'Szinkronizálás újrapróbálása';
 
   @override
-  String get captureWedgeBleExplanation =>
-      'Az 小蜗 eszközzel létesített Bluetooth-kapcsolat megakadt, így a hang nem jut el az alkalmazásba. Az 小蜗 tovább rögzít az eszközön, és a kapcsolat helyreállása után szinkronizál. Az újrapróbálás újra létrehozza a kapcsolatot; ha továbbra is sikertelen, ellenőrizze az eszközt a Beállítások > Eszköz alatt.';
+  String get captureWedgeBleExplanation => 'Az 小蜗 eszközzel létesített Bluetooth-kapcsolat megakadt, így a hang nem jut el az alkalmazásba. Az 小蜗 tovább rögzít az eszközön, és a kapcsolat helyreállása után szinkronizál. Az újrapróbálás újra létrehozza a kapcsolatot; ha továbbra is sikertelen, ellenőrizze az eszközt a Beállítások > Eszköz alatt.';
 
   @override
   String get captureConnecting => 'Csatlakozás…';
@@ -11129,8 +10902,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get captureIngressNeedsReconnect => 'A hang nem ér el az appba — csatlakoztasd újra az 小蜗t';
 
   @override
-  String get captureIngressNeedsReconnectExplanation =>
-      'Az app már nem tud hangot fogadni az 小蜗 eszköztől, és nem sikerült automatikusan helyreállítania a kapcsolatot. Válaszd le és csatlakoztasd újra az eszközt — az eszközbeállításokban, vagy kikapcsolással majd bekapcsolással. Az eszközön mentett hang később szinkronizálódik.';
+  String get captureIngressNeedsReconnectExplanation => 'Az app már nem tud hangot fogadni az 小蜗 eszköztől, és nem sikerült automatikusan helyreállítania a kapcsolatot. Válaszd le és csatlakoztasd újra az eszközt — az eszközbeállításokban, vagy kikapcsolással majd bekapcsolással. Az eszközön mentett hang később szinkronizálódik.';
 
   @override
   String get captureStillRecording => 'A felvétel folytatódik';
@@ -11139,12 +10911,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get captureMicInUseElsewhere => 'A mikrofont egy másik app használja';
 
   @override
-  String get captureMicInterruptedDetail =>
-      'Egy hívás vagy egy másik app lefoglalta a mikrofont, ezért az 小蜗 most nem hall. Az 小蜗 magától folytatja, amint a mikrofon felszabadul. Minden, amit eddig rögzített, biztonságban van.';
+  String get captureMicInterruptedDetail => 'Egy hívás vagy egy másik app lefoglalta a mikrofont, ezért az 小蜗 most nem hall. Az 小蜗 magától folytatja, amint a mikrofon felszabadul. Minden, amit eddig rögzített, biztonságban van.';
 
   @override
-  String get captureCustomSttUnreachableDetail =>
-      'Az egyéni beszédfelismerő szolgáltatásod nem érhető el. Az 小蜗 ezen a telefonon tárolja a hangot, és elküldi, amint a szolgáltatás újra elérhető. Semmi nem vész el.';
+  String get captureCustomSttUnreachableDetail => 'Az egyéni beszédfelismerő szolgáltatásod nem érhető el. Az 小蜗 ezen a telefonon tárolja a hangot, és elküldi, amint a szolgáltatás újra elérhető. Semmi nem vész el.';
 
   @override
   String get captureStarting => 'Indítás…';
@@ -11202,16 +10972,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceOnboardingVoiceReplyOffDescription => 'A válaszok a képernyőn maradnak. Semmit sem beszélnek.';
 
   @override
-  String get deviceOnboardingVoiceReplyHeadphonesDescription =>
-      'Privát. Csak a AirPods, Bluetooth vagy vezetékes fejhallgatón keresztül beszél.';
+  String get deviceOnboardingVoiceReplyHeadphonesDescription => 'Privát. Csak a AirPods, Bluetooth vagy vezetékes fejhallgatón keresztül beszél.';
 
   @override
-  String get deviceOnboardingVoiceReplyAlwaysDescription =>
-      'A telefon hangszóróját használja, ha nincs fejhallgató csatlakoztatva.';
+  String get deviceOnboardingVoiceReplyAlwaysDescription => 'A telefon hangszóróját használja, ha nincs fejhallgató csatlakoztatva.';
 
   @override
-  String get deviceOnboardingVoiceReplyStatusOff =>
-      '小蜗 néma marad. A válaszok továbbra is megjelennek az alkalmazásban.';
+  String get deviceOnboardingVoiceReplyStatusOff => '小蜗 néma marad. A válaszok továbbra is megjelennek az alkalmazásban.';
 
   @override
   String deviceOnboardingVoiceReplyStatusHeadphonesConnected(String device) {
@@ -11219,8 +10986,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected =>
-      'Nincs csatlakoztatva fejhallgató. 小蜗 néma marad, amíg nem csatlakoztat néhányat.';
+  String get deviceOnboardingVoiceReplyStatusHeadphonesDisconnected => 'Nincs csatlakoztatva fejhallgató. 小蜗 néma marad, amíg nem csatlakoztat néhányat.';
 
   @override
   String deviceOnboardingVoiceReplyStatusAlwaysHeadphones(String device) {
@@ -11310,15 +11076,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
-  String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+  String get siriIndexSettingDescription => 'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
 
   @override
   String get sendToSupport => 'Send to support';
 
   @override
-  String get deviceDiagnosticsUploadDescription =>
-      'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
+  String get deviceDiagnosticsUploadDescription => 'Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.';
 
   @override
   String get deviceDiagnosticsTicket => 'Support ticket code';
@@ -11411,8 +11175,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get peopleRecent => 'Legutóbbiak';
 
   @override
-  String get deletePeopleMessage =>
-      'Ez eltávolítja a hangmintáikat, és nem vonható vissza. A korábbi beszélgetésekben elhangzott mondataik névtelen beszélőkké válnak.';
+  String get deletePeopleMessage => 'Ez eltávolítja a hangmintáikat, és nem vonható vissza. A korábbi beszélgetésekben elhangzott mondataik névtelen beszélőkké válnak.';
 
   @override
   String get personTalkTime => 'Beszédidő';
@@ -11526,8 +11289,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deleteMeetingScreenshotTitle => 'Törli a képernyőképet?';
 
   @override
-  String get deleteMeetingScreenshotMessage =>
-      'A képernyőkép törlődik a megbeszélés jegyzetéből. Ez nem vonható vissza.';
+  String get deleteMeetingScreenshotMessage => 'A képernyőkép törlődik a megbeszélés jegyzetéből. Ez nem vonható vissza.';
 
   @override
   String get conversationSummaryFailed => 'Az összefoglaló nem sikerült';
@@ -11759,8 +11521,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get confidenceFootnote =>
-      'A címkéid és megerősítéseid számítanak a legtöbbet. Az automatikus címkék keveset érnek, amíg meg nem erősíted őket.';
+  String get confidenceFootnote => 'A címkéid és megerősítéseid számítanak a legtöbbet. Az automatikus címkék keveset érnek, amíg meg nem erősíted őket.';
 
   @override
   String get personWhyConfidence => 'Miért?';
@@ -11831,8 +11592,7 @@ class AppLocalizationsHu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '小蜗 nem biztos ebben a $count személyben. A legtöbb az átiratokból félrehallott név. Vedd ki a pipát annál, akit meg akarsz tartani.',
+      other: '小蜗 nem biztos ebben a $count személyben. A legtöbb az átiratokból félrehallott név. Vedd ki a pipát annál, akit meg akarsz tartani.',
       one: '小蜗 nem biztos ebben a személyben. Vedd ki a pipát, ha meg akarod tartani.',
     );
     return '$_temp0';
@@ -11870,8 +11630,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cleanUpNothingMessage => '小蜗 jelenleg senkiben sem bizonytalan.';
 
   @override
-  String get selectAllSkipsPinned =>
-      'Az Összes kijelölése kihagyja a kitűzött személyeket. Töröld őket egyenként az oldalukról.';
+  String get selectAllSkipsPinned => 'Az Összes kijelölése kihagyja a kitűzött személyeket. Töröld őket egyenként az oldalukról.';
 
   @override
   String get pinnedNotSelectable => 'Kitűzött, nem választható';
@@ -12013,12 +11772,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get updateRequiredTitle => 'Frissítés szükséges';
 
   @override
-  String get updateRequiredMessage =>
-      'Az 小蜗 ezen verziója már nem támogatott. Frissítsen a felvétel és a szinkronizálás folytatásához.';
+  String get updateRequiredMessage => 'Az 小蜗 ezen verziója már nem támogatott. Frissítsen a felvétel és a szinkronizálás folytatásához.';
 
   @override
-  String get exportingAllData =>
-      'Az adatai exportálása folyamatban… Tartsa nyitva az 小蜗-t; a nagy fiókok több percet is igénybe vehetnek.';
+  String get exportingAllData => 'Az adatai exportálása folyamatban… Tartsa nyitva az 小蜗-t; a nagy fiókok több percet is igénybe vehetnek.';
 
   @override
   String transcriptSpeakerCount(int count) {
@@ -12258,8 +12015,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get unresolvedSpeakersTitle => 'A beszélőcímkékről';
 
   @override
-  String get unresolvedSpeakersMessage =>
-      '小蜗 nem tudta elkülöníteni a többi hangot a felvételek között. Koppintson egy beszélőcímkére, hogy megnevezze, ki beszél.';
+  String get unresolvedSpeakersMessage => '小蜗 nem tudta elkülöníteni a többi hangot a felvételek között. Koppintson egy beszélőcímkére, hogy megnevezze, ki beszél.';
 
   @override
   String get nameSpeakerTitle => 'Beszélő elnevezése';
@@ -12286,8 +12042,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get showOnLockScreen => 'Megjelenítés a zárolási képernyőn';
 
   @override
-  String get accountDeletionInProgressSignInAgain =>
-      'Ez a fiók törlés alatt áll. Jelentkezz be egy másik fiókkal, vagy várj néhány percet, és próbáld újra.';
+  String get accountDeletionInProgressSignInAgain => 'Ez a fiók törlés alatt áll. Jelentkezz be egy másik fiókkal, vagy várj néhány percet, és próbáld újra.';
 
   @override
   String get partialRecording => 'Részleges felvétel';
@@ -12296,8 +12051,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get importTranscriptFiles => 'Átiratfájlok';
 
   @override
-  String get importTranscriptFilesDescription =>
-      'Válassz SRT, VTT vagy TXT átiratokat, vagy egy őket tartalmazó ZIP-fájlt';
+  String get importTranscriptFilesDescription => 'Válassz SRT, VTT vagy TXT átiratokat, vagy egy őket tartalmazó ZIP-fájlt';
 
   @override
   String get importTooManyAttempts => 'Jelenleg túl sok az importálás. Próbálja újra később.';
@@ -12541,8 +12295,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get dreamReportTitle => 'Dream-jelentés';
 
   @override
-  String get dreamReportLiveBanner =>
-      'A Dream ezeket a módosításokat magától alkalmazza. Bármelyiket visszavonhatod a Legutóbbi módosítások oldalon.';
+  String get dreamReportLiveBanner => 'A Dream ezeket a módosításokat magától alkalmazza. Bármelyiket visszavonhatod a Legutóbbi módosítások oldalon.';
 
   @override
   String get dreamReportRunNow => 'Futtatás most';
@@ -12635,8 +12388,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get speakerTagPromptExcerptSaved => 'Válasz mentve ehhez a részlethez.';
 
   @override
-  String get pinPersonDescription =>
-      'A kitűzött személyek a Személyek listád tetején maradnak, és a Takarítás nem távolítja el őket.';
+  String get pinPersonDescription => 'A kitűzött személyek a Személyek listád tetején maradnak, és a Takarítás nem távolítja el őket.';
 
   @override
   String get chatAppsProblemFailed => 'Valami hiba történt. Próbáld újra.';
@@ -12694,16 +12446,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get chatAppsPrivateMemoriesSubtitle =>
-      'Az egészség, a pénz és minden, amit privátnak jelöltél, kimarad a csevegőalkalmazásokból.';
+  String get chatAppsPrivateMemoriesSubtitle => 'Az egészség, a pénz és minden, amit privátnak jelöltél, kimarad a csevegőalkalmazásokból.';
 
   @override
-  String get chatAppsConnectIMessageMessage =>
-      'Küldj 小蜗nak egy üzenetet arról a számról, amelyet használni szeretnél. Az abban lévő kód összekapcsolja a számot a fiókoddal.';
+  String get chatAppsConnectIMessageMessage => 'Küldj 小蜗nak egy üzenetet arról a számról, amelyet használni szeretnél. Az abban lévő kód összekapcsolja a számot a fiókoddal.';
 
   @override
-  String get chatAppsWhatsAppMessage =>
-      'Azon dolgozunk, hogy 小蜗 a WhatsAppban is elérhető legyen. Itt jelenik meg, amint elkészül.';
+  String get chatAppsWhatsAppMessage => 'Azon dolgozunk, hogy 小蜗 a WhatsAppban is elérhető legyen. Itt jelenik meg, amint elkészül.';
 
   @override
   String chatAppsNoChatsMessage(String app) {
@@ -12730,8 +12479,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chatAppsProPerkContext => '小蜗 minden alkalmazásban emlékszik a kontextusra';
 
   @override
-  String get chatAppsWhatsAppMeantime =>
-      'A Telegram és az iMessage már most működik, ugyanazokkal az emlékekkel és feladatokkal.';
+  String get chatAppsWhatsAppMeantime => 'A Telegram és az iMessage már most működik, ugyanazokkal az emlékekkel és feladatokkal.';
 
   @override
   String get chatAppsComingLater => 'Később érkezik';
@@ -12777,8 +12525,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chatAppsTelegramOtherDevice => 'Telegram másik eszközön?';
 
   @override
-  String get chatAppsHeroMessage =>
-      'Kérdezz a napodról, mentsd el az emlékeket és kezeld a feladataidat Telegramból vagy iMessage-ből. A csevegéseid abban az alkalmazásban maradnak, amelyet használsz, 小蜗 pedig mindenhol emlékszik, miről beszélgettetek.';
+  String get chatAppsHeroMessage => 'Kérdezz a napodról, mentsd el az emlékeket és kezeld a feladataidat Telegramból vagy iMessage-ből. A csevegéseid abban az alkalmazásban maradnak, amelyet használsz, 小蜗 pedig mindenhol emlékszik, miről beszélgettetek.';
 
   @override
   String get chatAppsTryRemind => 'Emlékeztess, hogy vasárnap felhívjam anyát';
@@ -12807,8 +12554,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chatAppsNotConnectedTitle => 'Nincs csatlakoztatva';
 
   @override
-  String get chatAppsTelegramPrivacyNote =>
-      'Az 小蜗val folytatott csevegéseidet a Telegram is tárolja. 小蜗 csak neked válaszol, soha másoknak, és bármikor leválaszthatod.';
+  String get chatAppsTelegramPrivacyNote => 'Az 小蜗val folytatott csevegéseidet a Telegram is tárolja. 小蜗 csak neked válaszol, soha másoknak, és bármikor leválaszthatod.';
 
   @override
   String get chatAppsProblemOffline => 'Offline vagy. Ellenőrizd a kapcsolatot, és próbáld újra.';
@@ -12843,8 +12589,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chatAppsConnectIMessageTitle => 'Írj 小蜗nak a csatlakozáshoz';
 
   @override
-  String get chatAppsWaitingMessage =>
-      'Küldd el az üzenetet az Üzenetek alkalmazásban. Ez a képernyő azonnal frissül, amint 小蜗 megkapja.';
+  String get chatAppsWaitingMessage => 'Küldd el az üzenetet az Üzenetek alkalmazásban. Ez a képernyő azonnal frissül, amint 小蜗 megkapja.';
 
   @override
   String get chatAppsShowInApp => 'Csevegések megjelenítése az 小蜗 alkalmazásban';
@@ -13109,8 +12854,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstCaptureSkip => 'Skip for Now';
 
   @override
-  String get firstCapturePrompt =>
-      'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
+  String get firstCapturePrompt => 'Tell 小蜗 what you\'re working on today, or what\'s on your mind. Talk for about 30 seconds.';
 
   @override
   String get firstCaptureKeepGoing => 'Keep going… 30 seconds is ideal.';
@@ -13158,12 +12902,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingNearbyPermission => 'Allow Nearby devices access for 小蜗 in Settings, then try again.';
 
   @override
-  String get pairingLocationPermission =>
-      'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
+  String get pairingLocationPermission => 'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
-  String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+  String get pairingNotFoundOrDropped => 'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
 
   @override
   String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
@@ -13172,24 +12914,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingHowTo => 'How to pair';
 
   @override
-  String get firstCaptureWatchInstructions =>
-      'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
+  String get firstCaptureWatchInstructions => 'Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.';
 
   @override
-  String get firstCaptureWatchInstall =>
-      'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
+  String get firstCaptureWatchInstall => 'In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.';
 
   @override
-  String get firstCaptureWatchPair =>
-      'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
+  String get firstCaptureWatchPair => 'Pair your Apple Watch with this iPhone using the Watch app, then install and open 小蜗 on your watch.';
 
   @override
-  String get firstCaptureUnavailable =>
-      'Recording could not start. Check microphone access and your connection, then try again.';
+  String get firstCaptureUnavailable => 'Recording could not start. Check microphone access and your connection, then try again.';
 
   @override
-  String get firstCaptureDelayed =>
-      'Your recording is taking longer to process. You can check your conversations on Home or try again.';
+  String get firstCaptureDelayed => 'Your recording is taking longer to process. You can check your conversations on Home or try again.';
 
   @override
   String get firstCaptureEmptyTitle => 'Let\'s try that again';
@@ -13204,8 +12941,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstCaptureCancelTitle => 'Leave This Recording?';
 
   @override
-  String get firstCaptureCancelWarning =>
-      'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
+  String get firstCaptureCancelWarning => 'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
@@ -13247,8 +12983,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get paywallTrialSlideSummariesTitle => 'Unlimited összefoglalók, örökre megőrizve';
 
   @override
-  String get paywallTrialSlideSummariesBody =>
-      'Minden beszélgetésből tiszta összefoglaló készül a következő lépésekkel, így semmi sem marad ki.';
+  String get paywallTrialSlideSummariesBody => 'Minden beszélgetésből tiszta összefoglaló készül a következő lépésekkel, így semmi sem marad ki.';
 
   @override
   String get paywallTrialSlideTranscriptionTitle => 'Kategóriájában legjobb átírás';
@@ -13437,8 +13172,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onboardingActDemoSummary =>
-      'Ebéd Sammel, aki júniusban Lisszabonba költözik. Péntekig el akarod küldeni a prezentációt a csapatnak, és hazafelé tejet venni.';
+  String get onboardingActDemoSummary => 'Ebéd Sammel, aki júniusban Lisszabonba költözik. Péntekig el akarod küldeni a prezentációt a csapatnak, és hazafelé tejet venni.';
 
   @override
   String get onboardingActDemoTask1 => 'Péntekig elküldeni a prezentációt a csapatnak';
@@ -13456,8 +13190,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onboardingActDictateBodyOmi => 'Csak beszélj. Az 小蜗d figyel.';
 
   @override
-  String get onboardingActDictateExample =>
-      'Most ebédeltem Sammel, júniusban Lisszabonba költözik! Emlékeztess, hogy péntekig küldjem el a prezentációt a csapatnak, és hazafelé vegyek tejet.';
+  String get onboardingActDictateExample => 'Most ebédeltem Sammel, júniusban Lisszabonba költözik! Emlékeztess, hogy péntekig küldjem el a prezentációt a csapatnak, és hazafelé vegyek tejet.';
 
   @override
   String get onboardingActDictateHint => 'Ha végeztél, koppints a pipára';
@@ -13599,8 +13332,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get connectAgentHeadline => 'Használd az 小蜗-memóriádat a ChatGPT-ben és az AI-ügynökeidben';
 
   @override
-  String get connectAgentIntro =>
-      'Csatlakoztasd egyszer. Utána kérdezd őket a beszélgetéseidről, emlékeidről és feladataidról.';
+  String get connectAgentIntro => 'Csatlakoztasd egyszer. Utána kérdezd őket a beszélgetéseidről, emlékeidről és feladataidról.';
 
   @override
   String get connectAgentOneTap => 'Egy koppintással';
@@ -13609,8 +13341,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get connectAgentComputerAgents => 'Saját számítógéppel rendelkező ügynökök';
 
   @override
-  String get connectAgentComputerAgentsSubtitle =>
-      'Másolj ki egy promptot. Az 小蜗 csak annak az ügynöknek készít kulcsot, és biztonságosan elküldi.';
+  String get connectAgentComputerAgentsSubtitle => 'Másolj ki egy promptot. Az 小蜗 csak annak az ügynöknek készít kulcsot, és biztonságosan elküldi.';
 
   @override
   String get connectAgentOtherAgent => 'Másik ügynök';
@@ -13636,8 +13367,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get connectChatGptTitle => 'ChatGPT csatlakoztatása';
 
   @override
-  String get connectChatGptSubtitle =>
-      'Körülbelül 30 másodperc. A ChatGPT-ben hagyod jóvá, és a telefonodon és a számítógépeden is működik.';
+  String get connectChatGptSubtitle => 'Körülbelül 30 másodperc. A ChatGPT-ben hagyod jóvá, és a telefonodon és a számítógépeden is működik.';
 
   @override
   String get connectChatGptStepOpen => 'Megnyitjuk az 小蜗t a ChatGPT-ben';
@@ -13685,8 +13415,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get disconnectChatGptQuestion => 'Leválasztod a ChatGPT-t?';
 
   @override
-  String get disconnectChatGptMessage =>
-      'A ChatGPT többé nem fogja tudni olvasni az 小蜗-emlékeidet, -beszélgetéseidet és -feladataidat.';
+  String get disconnectChatGptMessage => 'A ChatGPT többé nem fogja tudni olvasni az 小蜗-emlékeidet, -beszélgetéseidet és -feladataidat.';
 
   @override
   String connectAgentNamed(String name) {
@@ -13699,8 +13428,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get connectAgentGenericPromptSubtitle =>
-      'Illessz be egy promptot. Az ügynököd beállítja az 小蜗t a saját számítógépén.';
+  String get connectAgentGenericPromptSubtitle => 'Illessz be egy promptot. Az ügynököd beállítja az 小蜗t a saját számítógépén.';
 
   @override
   String connectAgentKeyCreated(String name) {
@@ -13708,15 +13436,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get connectAgentKeyCreatedBody =>
-      'A prompt egy egyszer használatos linket tartalmaz, nem magát a kulcsot. Csak egyszer nyílik meg, és 1 óra múlva lejár. A kulcsot itt bármikor visszavonhatod.';
+  String get connectAgentKeyCreatedBody => 'A prompt egy egyszer használatos linket tartalmaz, nem magát a kulcsot. Csak egyszer nyílik meg, és 1 óra múlva lejár. A kulcsot itt bármikor visszavonhatod.';
 
   @override
   String get connectAgentPreparing => 'Kulcs és biztonságos link készítése…';
 
   @override
-  String get connectAgentPrepareFailed =>
-      'Nem sikerült létrehozni a kulcsot. Ellenőrizd a kapcsolatot, és próbáld újra.';
+  String get connectAgentPrepareFailed => 'Nem sikerült létrehozni a kulcsot. Ellenőrizd a kapcsolatot, és próbáld újra.';
 
   @override
   String get copyPrompt => 'Prompt másolása';
@@ -13748,8 +13474,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get askAboutConversation => 'Kérdezz erről a beszélgetésről';
 
   @override
-  String get askAboutConversationSubtitle =>
-      'Megnyitja a ChatGPT-t a kész kérdéseddel. A beszélgetést az 小蜗n keresztül keresi meg, így nem kell beillesztened az átiratot.';
+  String get askAboutConversationSubtitle => 'Megnyitja a ChatGPT-t a kész kérdéseddel. A beszélgetést az 小蜗n keresztül keresi meg, így nem kell beillesztened az átiratot.';
 
   @override
   String get askYourQuestion => 'A kérdésed';
@@ -13856,8 +13581,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get summaryBusyTitle => 'Feldolgozás folyamatban';
 
   @override
-  String get summaryBusyBody =>
-      'Az 小蜗 már dolgozik ezen a beszélgetésen. Az összefoglaló itt jelenik meg, amikor elkészül.';
+  String get summaryBusyBody => 'Az 小蜗 már dolgozik ezen a beszélgetésen. Az összefoglaló itt jelenik meg, amikor elkészül.';
 
   @override
   String get summaryTranscriptionPendingTitle => 'Még nincs átírva';
@@ -13927,8 +13651,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onDeviceSetupBody =>
-      'Az 小蜗 egyszer tölti le a beszédmodellt. Utána a felvételek itt, a helyszínen válnak szöveggé, anélkül hogy beleszámítanának a használatba.';
+  String get onDeviceSetupBody => 'Az 小蜗 egyszer tölti le a beszédmodellt. Utána a felvételek itt, a helyszínen válnak szöveggé, anélkül hogy beleszámítanának a használatba.';
 
   @override
   String get onDeviceSpeechModel => 'Beszédmodell';
@@ -13995,8 +13718,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceScheduleCharging => 'Töltés közben';
 
   @override
-  String get onDeviceScheduleChargingBody =>
-      'Az átiratok a töltő csatlakoztatása után jelennek meg, általában éjszaka.';
+  String get onDeviceScheduleChargingBody => 'Az átiratok a töltő csatlakoztatása után jelennek meg, általában éjszaka.';
 
   @override
   String get onDeviceBatteryAlmostNone => 'Akkumulátor: szinte semmi';
@@ -14005,8 +13727,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceScheduleHours => 'Néhány óránként';
 
   @override
-  String get onDeviceScheduleHoursBody =>
-      'Rövid szakaszokban, akkumulátorról pótolja a lemaradást, így az átiratok ritkán késnek néhány óránál többet.';
+  String get onDeviceScheduleHoursBody => 'Rövid szakaszokban, akkumulátorról pótolja a lemaradást, így az átiratok ritkán késnek néhány óránál többet.';
 
   @override
   String onDeviceBatteryPerDay(int percent) {
@@ -14030,16 +13751,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onDeviceQueueChargingBody =>
-      'Amint töltőre teszed a telefont, elkészülnek. A rögzítés a szokásos módon folytatódik.';
+  String get onDeviceQueueChargingBody => 'Amint töltőre teszed a telefont, elkészülnek. A rögzítés a szokásos módon folytatódik.';
 
   @override
-  String get onDeviceQueueHoursBody =>
-      'Az 小蜗 néhány óránként pótolja a lemaradást. A rögzítés a szokásos módon folytatódik.';
+  String get onDeviceQueueHoursBody => 'Az 小蜗 néhány óránként pótolja a lemaradást. A rögzítés a szokásos módon folytatódik.';
 
   @override
-  String get onDeviceQueueLowBatteryBody =>
-      'Töltőre vár, mert alacsony az akkumulátor töltöttsége. A rögzítés a szokásos módon folytatódik.';
+  String get onDeviceQueueLowBatteryBody => 'Töltőre vár, mert alacsony az akkumulátor töltöttsége. A rögzítés a szokásos módon folytatódik.';
 
   @override
   String get onDeviceTranscribeNow => 'Átírás most';
@@ -14090,12 +13808,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceWhyCloudTitle => 'Miért az Omi Cloud készítette ezt az összefoglalót';
 
   @override
-  String get onDeviceWhyCloudIphone =>
-      'Ez az iPhone önállóan nem tud összefoglalni (ehhez iPhone 15 Pro vagy újabb kell). Az átirat a telefonodon készült, és csak a szövegét küldtük el az 小蜗nak összefoglalásra. Nem számít bele a használatba.';
+  String get onDeviceWhyCloudIphone => 'Ez az iPhone önállóan nem tud összefoglalni (ehhez iPhone 15 Pro vagy újabb kell). Az átirat a telefonodon készült, és csak a szövegét küldtük el az 小蜗nak összefoglalásra. Nem számít bele a használatba.';
 
   @override
-  String get onDeviceWhyCloudPhone =>
-      'Ez a telefon önállóan nem tud összefoglalni. Az átirat a telefonodon készült, és csak a szövegét küldtük el az 小蜗nak összefoglalásra. Nem számít bele a használatba.';
+  String get onDeviceWhyCloudPhone => 'Ez a telefon önállóan nem tud összefoglalni. Az átirat a telefonodon készült, és csak a szövegét küldtük el az 小蜗nak összefoglalásra. Nem számít bele a használatba.';
 
   @override
   String get onDeviceRedoWithCloud => 'Újra az Omi Clouddal';
@@ -14143,8 +13859,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceRemoveModelTitle => 'Eltávolítod a beszédmodellt?';
 
   @override
-  String get onDeviceRemoveModelMessage =>
-      'A felvételek ezen a telefonon várnak, amíg újra le nem tölti, vagy a használat nullázódik.';
+  String get onDeviceRemoveModelMessage => 'A felvételek ezen a telefonon várnak, amíg újra le nem tölti, vagy a használat nullázódik.';
 
   @override
   String get onDeviceRemove => 'Eltávolítás';
@@ -14153,8 +13868,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceFinishSetupTitle => 'Fejezd be a beállítást az átiratok megtekintéséhez';
 
   @override
-  String get onDeviceFinishSetupBody =>
-      'Elérte a havi keretet. Az 小蜗 továbbra is rögzít és ment hangot a telefonján. Töltse le a beszédmodellt, és behozza a lemaradást.';
+  String get onDeviceFinishSetupBody => 'Elérte a havi keretet. Az 小蜗 továbbra is rögzít és ment hangot a telefonján. Töltse le a beszédmodellt, és behozza a lemaradást.';
 
   @override
   String onDeviceDownloadSize(String size) {
@@ -14162,8 +13876,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onDeviceUnsupportedBody =>
-      'Ez a telefon még nem tudja futtatni a beszédmodellt. A hang mentve marad, amíg a használat nullázódik, vagy amíg nem frissít.';
+  String get onDeviceUnsupportedBody => 'Ez a telefon még nem tudja futtatni a beszédmodellt. A hang mentve marad, amíg a használat nullázódik, vagy amíg nem frissít.';
 
   @override
   String get onDeviceEntrySubtitle => 'Ha eléri a keretét, írja át ezen a telefonon';
@@ -14255,8 +13968,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get processingPaused => 'A feldolgozás szünetel. Elérted az e havi keretet.';
 
   @override
-  String get processingStored =>
-      'A felvételeid és átirataid el vannak mentve. A várakozó felvételek addig várnak, amíg a feldolgozásukat nem választod.';
+  String get processingStored => 'A felvételeid és átirataid el vannak mentve. A várakozó felvételek addig várnak, amíg a feldolgozásukat nem választod.';
 
   @override
   String processingWaiting(String duration, String percent) {
@@ -14269,8 +13981,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get processingNewestFirst =>
-      'Először a legújabb felvételeket dolgozzuk fel a rendelkezésre álló keretig. A többi tovább várakozik.';
+  String get processingNewestFirst => 'Először a legújabb felvételeket dolgozzuk fel a rendelkezésre álló keretig. A többi tovább várakozik.';
 
   @override
   String get processingAction => 'Várakozó felvételek feldolgozása';
@@ -14555,8 +14266,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onTheWayUploadsByItself => 'Önmagától feltöltődik. Ahogy megérkezik, úgy készülnek el a beszélgetések.';
 
   @override
-  String get onTheWayUploadsWhenOnline =>
-      'Önmagától feltöltődik, amint újra online vagy. Ahogy megérkezik, úgy készülnek el a beszélgetések.';
+  String get onTheWayUploadsWhenOnline => 'Önmagától feltöltődik, amint újra online vagy. Ahogy megérkezik, úgy készülnek el a beszélgetések.';
 
   @override
   String get onTheWayDayUploading => 'Feltöltés alatt';
@@ -14571,18 +14281,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onTheWayNoDate => 'Dátum nélkül';
 
   @override
-  String get onTheWayFootnote =>
-      'A sikertelen felvételek a háttérben újra és újra próbálkoznak. Amit nem tudunk átírni, arról automatikusan értesítést kapunk.';
+  String get onTheWayFootnote => 'A sikertelen felvételek a háttérben újra és újra próbálkoznak. Amit nem tudunk átírni, arról automatikusan értesítést kapunk.';
 
   @override
   String deleteLocalRecordingsWarning(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count felvétel még nincs feltöltve. Ha most törlöd őket, elveszíted őket — hagyd nyitva az alkalmazást a feltöltés befejezéséig.',
-      one:
-          '1 felvétel még nincs feltöltve. Ha most törlöd, elveszíted — hagyd nyitva az alkalmazást a feltöltés befejezéséig.',
+      other: '$count felvétel még nincs feltöltve. Ha most törlöd őket, elveszíted őket — hagyd nyitva az alkalmazást a feltöltés befejezéséig.',
+      one: '1 felvétel még nincs feltöltve. Ha most törlöd, elveszíted — hagyd nyitva az alkalmazást a feltöltés befejezéséig.',
     );
     return '$_temp0';
   }
@@ -14637,8 +14344,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deleteRestoreKeepData => 'Állítsd vissza emlékeidet és beszélgetéseidet.';
 
   @override
-  String get deleteRestoreBillingNotice =>
-      'Az előfizetésed továbbra is lemondott marad. A visszaállítás után csatlakoztasd újra az alkalmazásokat és integrációkat.';
+  String get deleteRestoreBillingNotice => 'Az előfizetésed továbbra is lemondott marad. A visszaállítás után csatlakoztasd újra az alkalmazásokat és integrációkat.';
 
   @override
   String deleteRestoreDaysRemaining(int days) {
@@ -14661,8 +14367,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deleteFinishNowButton => 'Fiókom törlése most';
 
   @override
-  String get deleteFinishNowWarning =>
-      'Ezzel véget ér a visszaállítási időszak. Fiókodat és a hozzá tartozó felvételeket véglegesen töröljük.';
+  String get deleteFinishNowWarning => 'Ezzel véget ér a visszaállítási időszak. Fiókodat és a hozzá tartozó felvételeket véglegesen töröljük.';
 
   @override
   String get deleteRestoreLessThanDayRemaining => 'Kevesebb mint egy napod maradt a fiókod visszaállítására.';
@@ -14674,8 +14379,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get syncHealthAlerts => 'Szinkronizálási állapotriasztások';
 
   @override
-  String get syncHealthAlertsDescription =>
-      'Figyelmeztetés, ha az 小蜗 több mint egy napja nem szinkronizált felvételeket';
+  String get syncHealthAlertsDescription => 'Figyelmeztetés, ha az 小蜗 több mint egy napja nem szinkronizált felvételeket';
 
   @override
   String get syncStallAlertTitle => 'Az 小蜗 nem szinkronizál';
@@ -14831,8 +14535,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get reviewChangeViewTask => 'Feladat megtekintése';
 
   @override
-  String get dreamReportShadowBanner =>
-      'Előnézeti mód: a Dream megmutatja, mit módosítana, de a fiókodban még semmi sem változik.';
+  String get dreamReportShadowBanner => 'Előnézeti mód: a Dream megmutatja, mit módosítana, de a fiókodban még semmi sem változik.';
 
   @override
   String dreamReportStats(int records, int tokens) {
@@ -14894,8 +14597,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get syncDetailsForSupport => 'Az ügyfélszolgálatnak';
 
   @override
-  String get episodeOnDeviceNotesFootnote =>
-      'A telefonodon készülnek, miközben beszélsz. A teljes jegyzetek a végleges átirattal együtt érkeznek.';
+  String get episodeOnDeviceNotesFootnote => 'A telefonodon készülnek, miközben beszélsz. A teljes jegyzetek a végleges átirattal együtt érkeznek.';
 
   @override
   String get episodeOnThisPhone => 'Ezen a telefonon';
@@ -14978,12 +14680,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get membersAndCounting => '8000+ tag és számuk folyamatosan nő.';
 
   @override
-  String get privacyIntro =>
-      'Az 小蜗-nál elkötelezettek vagyunk az adatvédelem iránt. Ez az oldal lehetővé teszi az adataid tárolásának és felhasználásának szabályozását.';
+  String get privacyIntro => 'Az 小蜗-nál elkötelezettek vagyunk az adatvédelem iránt. Ez az oldal lehetővé teszi az adataid tárolásának és felhasználásának szabályozását.';
 
   @override
-  String get dataProtectionDesc =>
-      'Az adataid alapértelmezetten erős titkosítással védettek. Tekintsd át a beállításaidat és a jövőbeli adatvédelmi lehetőségeket alább.';
+  String get dataProtectionDesc => 'Az adataid alapértelmezetten erős titkosítással védettek. Tekintsd át a beállításaidat és a jövőbeli adatvédelmi lehetőségeket alább.';
 
   @override
   String get transcriptionConfig => 'STT szolgáltató beállítása';
@@ -15001,15 +14701,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get debugLogsDesc => 'Segít a problémák diagnosztizálásában';
 
   @override
-  String get deleteKnowledgeGraphMessage =>
-      'Ez törli az összes származtatott tudásgráf adatot (csomópontok és kapcsolatok). Az eredeti emlékeid biztonságban maradnak. A gráf idővel vagy a következő kérésre újjáépül.';
+  String get deleteKnowledgeGraphMessage => 'Ez törli az összes származtatott tudásgráf adatot (csomópontok és kapcsolatok). Az eredeti emlékeid biztonságban maradnak. A gráf idővel vagy a következő kérésre újjáépül.';
 
   @override
   String get deleteKnowledgeGraphDesc => 'Összes csomópont és kapcsolat törlése';
 
   @override
-  String get enhanceTranscriptAccuracyDesc =>
-      'Ahogy a modellünk fejlődik, jobb átírási eredményeket tudunk biztosítani a felvételeidhez.';
+  String get enhanceTranscriptAccuracyDesc => 'Ahogy a modellünk fejlődik, jobb átírási eredményeket tudunk biztosítani a felvételeidhez.';
 
   @override
   String get bestInClassTranscription => 'Legjobb átírás a kategóriában, zéró beállítással';
@@ -15048,8 +14746,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get clearAllNodesAndConnections => 'Összes csomópont és kapcsolat törlése';
 
   @override
-  String get welcomeToOmiDescription =>
-      'Üdvözöljük az 小蜗-ban! Az AI társad készen áll, hogy segítsen a beszélgetésekben, feladatokban és még sok másban.';
+  String get welcomeToOmiDescription => 'Üdvözöljük az 小蜗-ban! Az AI társad készen áll, hogy segítsen a beszélgetésekben, feladatokban és még sok másban.';
 
   @override
   String get conversationsProcessedAutomatically => 'A beszélgetések automatikusan feldolgozásra kerülnek';
@@ -15094,46 +14791,37 @@ class AppLocalizationsHu extends AppLocalizations {
   String get clearNodesDescription => 'Összes csomópont és kapcsolat törlése';
 
   @override
-  String get deleteKnowledgeGraphWarning =>
-      'Ez törli az összes származtatott tudásgráf adatot. Az eredeti emlékei biztonságban maradnak.';
+  String get deleteKnowledgeGraphWarning => 'Ez törli az összes származtatott tudásgráf adatot. Az eredeti emlékei biztonságban maradnak.';
 
   @override
   String get createAndShareYourApp => 'Hozza létre és ossza meg alkalmazását';
 
   @override
-  String get e2eeDescription =>
-      'A végpontok közötti titkosítás a magánélet aranystandardja. Ha engedélyezve van, az adatait az eszközén titkosítjuk, mielőtt elküldenénk a szervereinkre. Ez azt jelenti, hogy senki, még az 小蜗 sem férhet hozzá a tartalmához.';
+  String get e2eeDescription => 'A végpontok közötti titkosítás a magánélet aranystandardja. Ha engedélyezve van, az adatait az eszközén titkosítjuk, mielőtt elküldenénk a szervereinkre. Ez azt jelenti, hogy senki, még az 小蜗 sem férhet hozzá a tartalmához.';
 
   @override
-  String get secureEncryptionDescription =>
-      'Az adatait egy Önnek egyedi kulccsal titkosítjuk a szervereink, amelyek a Google Cloudon vannak. Ez azt jelenti, hogy a nyers tartalma senkinek sem hozzáférhető, beleértve az 小蜗 személyzetét vagy a Google-t, közvetlenül az adatbázisból.';
+  String get secureEncryptionDescription => 'Az adatait egy Önnek egyedi kulccsal titkosítjuk a szervereink, amelyek a Google Cloudon vannak. Ez azt jelenti, hogy a nyers tartalma senkinek sem hozzáférhető, beleértve az 小蜗 személyzetét vagy a Google-t, közvetlenül az adatbázisból.';
 
   @override
-  String get e2eeCardDescription =>
-      'Engedélyezze a maximális biztonságot, ahol csak ön férhet hozzá adataihoz. Érintse meg a további információkért.';
+  String get e2eeCardDescription => 'Engedélyezze a maximális biztonságot, ahol csak ön férhet hozzá adataihoz. Érintse meg a további információkért.';
 
   @override
   String get yourOmiUnleashed => 'Az 小蜗-ja, szabadjára engedve. Váljon korlátlanná a végtelen lehetőségekért.';
 
   @override
-  String get privacyIntroText =>
-      'Az 小蜗nál nagyon komolyan vesszük az adatvédelmet. Átláthatóak szeretnénk lenni az általunk gyűjtött adatokról és azok felhasználásáról. Íme, amit tudnia kell:';
+  String get privacyIntroText => 'Az 小蜗nál nagyon komolyan vesszük az adatvédelmet. Átláthatóak szeretnénk lenni az általunk gyűjtött adatokról és azok felhasználásáról. Íme, amit tudnia kell:';
 
   @override
-  String get commitmentText =>
-      'Elkötelezettek vagyunk amellett, hogy az általunk gyűjtött adatokat csak arra használjuk, hogy az 小蜗 jobb termék legyen az Ön számára. Adatainak védelme és bizalma kiemelten fontos számunkra.';
+  String get commitmentText => 'Elkötelezettek vagyunk amellett, hogy az általunk gyűjtött adatokat csak arra használjuk, hogy az 小蜗 jobb termék legyen az Ön számára. Adatainak védelme és bizalma kiemelten fontos számunkra.';
 
   @override
-  String get thankYouText =>
-      'Köszönjük, hogy az 小蜗 értékes felhasználója. Ha kérdése vagy aggálya van, forduljon hozzánk a team@basedhardware.com címen.';
+  String get thankYouText => 'Köszönjük, hogy az 小蜗 értékes felhasználója. Ha kérdése vagy aggálya van, forduljon hozzánk a team@basedhardware.com címen.';
 
   @override
-  String get knowledgeGraphDeleteDescription =>
-      'Ez törli az összes származtatott tudásgráf adatot (csomópontokat és kapcsolatokat). Az eredeti emlékei biztonságban maradnak. A gráf idővel vagy a következő kérésnél újraépül.';
+  String get knowledgeGraphDeleteDescription => 'Ez törli az összes származtatott tudásgráf adatot (csomópontokat és kapcsolatokat). Az eredeti emlékei biztonságban maradnak. A gráf idővel vagy a következő kérésnél újraépül.';
 
   @override
-  String get howPeopleWorks =>
-      'Ha létrehoz egy személyt, elmehet egy beszélgetés átiratához, és hozzárendelheti a megfelelő szegmenseket, így az 小蜗 képes lesz felismerni az ő beszédét is!';
+  String get howPeopleWorks => 'Ha létrehoz egy személyt, elmehet egy beszélgetés átiratához, és hozzárendelheti a megfelelő szegmenseket, így az 小蜗 képes lesz felismerni az ő beszédét is!';
 
   @override
   String get buildAndShareYourCustomApp => 'Építsd és oszd meg egyedi alkalmazásod';
@@ -15151,8 +14839,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get phoneCallsUpsellFeature4 => 'Hívásai privátok és biztonságosak maradnak';
 
   @override
-  String get omisStorageDesc =>
-      'Amikor az 小蜗 nincs csatlakoztatva a telefonjához, a hangot helyileg tárolja a beépített memóriájában. Soha nem veszít el egy felvételt sem.';
+  String get omisStorageDesc => 'Amikor az 小蜗 nincs csatlakoztatva a telefonjához, a hangot helyileg tárolja a beépített memóriájában. Soha nem veszít el egy felvételt sem.';
 
   @override
   String get permissionsSetupDescription => 'Engedélyezz néhány jogosultságot, hogy az 小蜗 varázsolhasson.';
@@ -15188,8 +14875,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get captureRecoveryBanner => 'Az 小蜗 nem küld hangot — koppintson az újracsatlakozáshoz';
 
   @override
-  String get capturePendantDisconnectedDetail =>
-      'A medál elvesztette a kapcsolatot ezzel a telefonnal. Az 小蜗 magától újracsatlakozik, amikor a medál be van kapcsolva és a közelben van. Minden, amit eddig rögzített, biztonságban van.';
+  String get capturePendantDisconnectedDetail => 'A medál elvesztette a kapcsolatot ezzel a telefonnal. Az 小蜗 magától újracsatlakozik, amikor a medál be van kapcsolva és a közelben van. Minden, amit eddig rögzített, biztonságban van.';
 
   @override
   String get capturePendantDisconnectedShort => 'Az 小蜗 magától újracsatlakozik';
@@ -15257,8 +14943,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get referralAffiliate => 'Partnerprogram';
 
   @override
-  String get referralCampaignTerms =>
-      'A barátok 10% kedvezményt kapnak az 小蜗 eszközökre. Az első 2 különböző barát vásárlása 2 hónap Pro-t, a következő 3 különböző barát vásárlása további 3 hónapot ad. Legfeljebb 5 barát, összesen 5 hónap.';
+  String get referralCampaignTerms => 'A barátok 10% kedvezményt kapnak az 小蜗 eszközökre. Az első 2 különböző barát vásárlása 2 hónap Pro-t, a következő 3 különböző barát vásárlása további 3 hónapot ad. Legfeljebb 5 barát, összesen 5 hónap.';
 
   @override
   String referralMilestone(int months, int count, int target) {
@@ -15333,8 +15018,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get firmwareUpdateUnconfirmedMessage =>
-      'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
+  String get firmwareUpdateUnconfirmedMessage => 'Couldn\'t confirm the update. Your pendant hasn\'t reconnected yet. Keep it nearby and check its firmware version before trying again.';
 
   @override
   String get firmwareUpdateUnconfirmedTitle => 'Update Not Confirmed';
@@ -15373,8 +15057,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get processingDeleteScopeChanged => 'A feldolgozási lista megváltozott. Ellenőrizd, és próbáld újra.';
 
   @override
-  String get syncTooOldExplanation =>
-      'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
+  String get syncTooOldExplanation => 'This recording is older than 小蜗\'s sync window, so 小蜗 can\'t transcribe it. Download the audio to keep it, then delete it here.';
 
   @override
   String freeMinutesUsedTitle(int used, int limit) {
@@ -15646,12 +15329,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceReadyToUse => 'Használatra kész';
 
   @override
-  String get firmwareUpdateFirmwareTooOld =>
-      'Az eszköz firmware-e túl régi ehhez a frissítéshez. Az eszköz frissítéséhez kérjen segítséget az ügyfélszolgálattól.';
+  String get firmwareUpdateFirmwareTooOld => 'Az eszköz firmware-e túl régi ehhez a frissítéshez. Az eszköz frissítéséhez kérjen segítséget az ügyfélszolgálattól.';
 
   @override
-  String get firmwareUpdateAppRequired =>
-      'Ehhez a firmware-frissítéshez az 小蜗 alkalmazás újabb verziója szükséges. Frissítse az alkalmazást az alkalmazásboltban, majd ellenőrizze újra.';
+  String get firmwareUpdateAppRequired => 'Ehhez a firmware-frissítéshez az 小蜗 alkalmazás újabb verziója szükséges. Frissítse az alkalmazást az alkalmazásboltban, majd ellenőrizze újra.';
 
   @override
   String get quietPayerTitle => '5 napja nincs felvétel';
@@ -15678,8 +15359,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get playPurchaseNotConfirmed => 'Még nem tudtuk megerősíteni a vásárlást. Automatikusan újrapróbáljuk.';
 
   @override
-  String get playRenewalTerms =>
-      'Lemondásig automatikusan megújul a feltüntetett áron. Bármikor kezelheted vagy lemondhatod a Google Playen.';
+  String get playRenewalTerms => 'Lemondásig automatikusan megújul a feltüntetett áron. Bármikor kezelheted vagy lemondhatod a Google Playen.';
 
   @override
   String get playPaidAppUnavailable => 'Androidon nem érhető el';
@@ -15741,26 +15421,22 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firmwareSyncRecordingsFirstTitle => 'Először szinkronizáld a felvételeidet';
 
   @override
-  String get firmwareSyncRecordingsFirstMessage =>
-      'Néhány felvétel még az eszközödön van. Várd meg, amíg a telefonodra szinkronizálásuk befejeződik, majd indítsd el a frissítést.';
+  String get firmwareSyncRecordingsFirstMessage => 'Néhány felvétel még az eszközödön van. Várd meg, amíg a telefonodra szinkronizálásuk befejeződik, majd indítsd el a frissítést.';
 
   @override
   String get deleteFromServerTitle => 'Törlés mindenhonnan?';
 
   @override
-  String get deleteFromServerMessage =>
-      'Ez a felvétel fel van töltve, de még nincs átírva. A törlés az 小蜗 szerverein lévő példányt is véglegesen eltávolítja, így soha nem lesz átírva. Ez nem vonható vissza.';
+  String get deleteFromServerMessage => 'Ez a felvétel fel van töltve, de még nincs átírva. A törlés az 小蜗 szerverein lévő példányt is véglegesen eltávolítja, így soha nem lesz átírva. Ez nem vonható vissza.';
 
   @override
   String get deletedRecordingAlreadyTranscribed => 'Már át lett írva. Az eltávolításhoz töröld a beszélgetését.';
 
   @override
-  String get deletedRecordingWillBeProcessed =>
-      'A felvétel feldolgozása folytatódik. A beszélgetést törölheted, miután megjelent.';
+  String get deletedRecordingWillBeProcessed => 'A felvétel feldolgozása folytatódik. A beszélgetést törölheted, miután megjelent.';
 
   @override
-  String get deleteRecordingKeepsConversation =>
-      'Az itteni törlés eltávolítja a másolatot a telefonról. A már átírt felvételekhez tartozó beszélgetések megmaradnak.';
+  String get deleteRecordingKeepsConversation => 'Az itteni törlés eltávolítja a másolatot a telefonról. A már átírt felvételekhez tartozó beszélgetések megmaradnak.';
 
   @override
   String get batteryRestartToRefresh => 'Indítsa újra az 小蜗t a frissítéshez';
@@ -15814,12 +15490,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get storageFreeUpMessage =>
-      'Törli a már átírt hanganyag ezen a telefonon tárolt másolatát. A beszélgetéseid megmaradnak.';
+  String get storageFreeUpMessage => 'Törli a már átírt hanganyag ezen a telefonon tárolt másolatát. A beszélgetéseid megmaradnak.';
 
   @override
-  String get storageDeletePendingMessage =>
-      'Ez a hanganyag nincs feltöltve, ezért nem lehet helyreállítani. A törlés alatt a szinkronizálás szünetel.';
+  String get storageDeletePendingMessage => 'Ez a hanganyag nincs feltöltve, ezért nem lehet helyreállítani. A törlés alatt a szinkronizálás szünetel.';
 
   @override
   String storageDeleteAllTitle(String duration) {
@@ -15832,8 +15506,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get storageDeleteAllUploadedMessage =>
-      'Törli az összes, ezen a telefonon tárolt felvételt. A beszélgetéseid megmaradnak.';
+  String get storageDeleteAllUploadedMessage => 'Törli az összes, ezen a telefonon tárolt felvételt. A beszélgetéseid megmaradnak.';
 
   @override
   String get storageClearStopping => 'Szinkronizálás leállítása…';
@@ -15889,8 +15562,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get permissionPrimingNotificationsTitle => 'Értesülj a teendőidről, amint elkészülnek';
 
   @override
-  String get permissionPrimingNotificationsBody =>
-      'Az 小蜗 beszélgetés-összefoglalókat, feladatemlékeztetőket és az alkalmazásaidból érkező válaszokat küld. Ezt bármikor módosíthatod a Beállításokban.';
+  String get permissionPrimingNotificationsBody => 'Az 小蜗 beszélgetés-összefoglalókat, feladatemlékeztetőket és az alkalmazásaidból érkező válaszokat küld. Ezt bármikor módosíthatod a Beállításokban.';
 
   @override
   String get permissionPrimingNotificationsCta => 'Értesítések engedélyezése';
@@ -15902,8 +15574,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get permissionPrimingLocationTitle => 'Jegyezd meg, hol történtek a dolgok';
 
   @override
-  String get permissionPrimingLocationBody =>
-      'Az 小蜗 feljegyzi, hol zajlottak a beszélgetések, így később hely szerint is megtalálhatod őket. Ezt bármikor módosíthatod a Beállításokban.';
+  String get permissionPrimingLocationBody => 'Az 小蜗 feljegyzi, hol zajlottak a beszélgetések, így később hely szerint is megtalálhatod őket. Ezt bármikor módosíthatod a Beállításokban.';
 
   @override
   String get permissionPrimingLocationCta => 'Helyhozzáférés engedélyezése';
@@ -15969,23 +15640,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingAddDevice => 'Eszköz hozzáadása';
 
   @override
-  String get pairingAddDeviceHint =>
-      'Kapcsold be az eszközt, tartsd a telefonod közelében, majd koppints az Eszköz hozzáadása gombra.';
+  String get pairingAddDeviceHint => 'Kapcsold be az eszközt, tartsd a telefonod közelében, majd koppints az Eszköz hozzáadása gombra.';
 
   @override
   String get pairingLookingForDevice => 'Eszköz keresése…';
 
   @override
-  String get pairingConnectFailed =>
-      'Nem sikerült csatlakozni. Ellenőrizd, hogy pirosan világít-e, és a telefonod mellett van-e, vagy válassz másik eszközt.';
+  String get pairingConnectFailed => 'Nem sikerült csatlakozni. Ellenőrizd, hogy pirosan világít-e, és a telefonod mellett van-e, vagy válassz másik eszközt.';
 
   @override
-  String get pairingPickerUnavailable =>
-      'Nem sikerült megnyitni a párosítási ablakot. Próbáld újra egy pillanat múlva.';
+  String get pairingPickerUnavailable => 'Nem sikerült megnyitni a párosítási ablakot. Próbáld újra egy pillanat múlva.';
 
   @override
-  String get pairingSetupFailed =>
-      'A beállítás nem fejeződött be. Tartsd az eszközt a telefonod közelében, és próbáld újra.';
+  String get pairingSetupFailed => 'A beállítás nem fejeződött be. Tartsd az eszközt a telefonod közelében, és próbáld újra.';
 
   @override
   String get deviceOnboardingSkipStep => 'Lépés kihagyása';
@@ -15994,8 +15661,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get voiceProfileNotesOnTheWay => 'A jegyzeteid úton vannak a Főoldalra';
 
   @override
-  String get voiceProfileRecordingInProgress =>
-      'Az 小蜗 éppen beszélgetést rögzít. Fejezd be előbb, majd térj vissza, hogy megtanítsd az 小蜗nek a hangodat.';
+  String get voiceProfileRecordingInProgress => 'Az 小蜗 éppen beszélgetést rögzít. Fejezd be előbb, majd térj vissza, hogy megtanítsd az 小蜗nek a hangodat.';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -16040,8 +15706,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onTheWayMovingFromOmi =>
-      'Hang átvitele az 小蜗dról erre a telefonra. A beszélgetések az átvitel közben egészülnek ki.';
+  String get onTheWayMovingFromOmi => 'Hang átvitele az 小蜗dról erre a telefonra. A beszélgetések az átvitel közben egészülnek ki.';
 
   @override
   String get uploadsNotGoingThrough => 'A feltöltések nem sikerülnek';
@@ -16167,8 +15832,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingWakeStepPress => 'Tartsd nyomva a gombot, amíg az 小蜗 rezegni nem kezd.';
 
   @override
-  String get pairingWakeStepLight =>
-      'Keresd a piros fényt, amely folyamatosan világíthat vagy villoghat. A piros fény azt jelenti, hogy az eszköz be van kapcsolva és párosításra kész. Már pirosan világít? Akkor készen állsz.';
+  String get pairingWakeStepLight => 'Keresd a piros fényt, amely folyamatosan világíthat vagy villoghat. A piros fény azt jelenti, hogy az eszköz be van kapcsolva és párosításra kész. Már pirosan világít? Akkor készen állsz.';
 
   @override
   String get pairingWakeStepClose => 'Tartsd a telefonod mellett, majd koppints a Folytatás gombra.';
@@ -16177,8 +15841,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingChooseDifferentDevice => 'Másik eszköz választása';
 
   @override
-  String get pairingStillConnecting =>
-      'Még mindig csatlakozik… Ellenőrizd, hogy pirosan világít-e, és közvetlenül a telefonod mellett van-e.';
+  String get pairingStillConnecting => 'Még mindig csatlakozik… Ellenőrizd, hogy pirosan világít-e, és közvetlenül a telefonod mellett van-e.';
 
   @override
   String get pairingSwitchingDevice => 'Az eszköz leállítása…';
@@ -16199,8 +15862,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingHelpLightBlue => 'Kék: csatlakoztatva a telefonodhoz';
 
   @override
-  String get pairingHelpLightOff =>
-      'Nem világít: ki van kapcsolva, vagy lemerült az akkumulátor. Töltsd néhány percig.';
+  String get pairingHelpLightOff => 'Nem világít: ki van kapcsolva, vagy lemerült az akkumulátor. Töltsd néhány percig.';
 
   @override
   String get pairingHelpPowerTitle => 'Be- és kikapcsolás';
@@ -16233,8 +15895,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get connectClaudeTitle => 'Claude csatlakoztatása';
 
   @override
-  String get connectClaudeSubtitle =>
-      'Körülbelül egy percet vesz igénybe. Add hozzá egyszer az 小蜗t a Claude-hoz, és működni fog a telefonodon és a számítógépeden.';
+  String get connectClaudeSubtitle => 'Körülbelül egy percet vesz igénybe. Add hozzá egyszer az 小蜗t a Claude-hoz, és működni fog a telefonodon és a számítógépeden.';
 
   @override
   String get connectClaudeStepCopy => 'Lemásoljuk az 小蜗 szerverhivatkozását';
@@ -16246,15 +15907,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get connectClaudeStepAdd => 'Illeszd be egy egyéni csatlakozóba';
 
   @override
-  String get connectClaudeStepAddBody =>
-      'A Claude megnyitja az „Egyéni csatlakozó hozzáadása” űrlapot. Nevezd el 小蜗nak, majd illeszd be a hivatkozást.';
+  String get connectClaudeStepAddBody => 'A Claude megnyitja az „Egyéni csatlakozó hozzáadása” űrlapot. Nevezd el 小蜗nak, majd illeszd be a hivatkozást.';
 
   @override
   String get connectClaudeStepApprove => 'Koppints a Hozzáadás, majd a Csatlakozás gombra, és jelentkezz be az 小蜗ba';
 
   @override
-  String get connectClaudeStepApproveBody =>
-      'Használd ugyanazt a fiókot, mint itt az 小蜗ban, majd térj vissza. A kapcsolatot automatikusan ellenőrizzük.';
+  String get connectClaudeStepApproveBody => 'Használd ugyanazt a fiókot, mint itt az 小蜗ban, majd térj vissza. A kapcsolatot automatikusan ellenőrizzük.';
 
   @override
   String get connectClaudeOpen => 'Hivatkozás másolása és Claude megnyitása';
@@ -16266,15 +15925,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get disconnectClaudeQuestion => 'Leválasztod a Claude-ot?';
 
   @override
-  String get disconnectClaudeMessage =>
-      'A Claude ezután nem fér hozzá az 小蜗-emlékeidhez, beszélgetéseidhez és feladataidhoz.';
+  String get disconnectClaudeMessage => 'A Claude ezután nem fér hozzá az 小蜗-emlékeidhez, beszélgetéseidhez és feladataidhoz.';
 
   @override
   String get connectAiPromptTitle => 'Vidd be az 小蜗t a már használt MI-be';
 
   @override
-  String get connectAiPromptSubtitle =>
-      'Csatlakozz egyszer, aztán kérdezz a beszélgetéseidről, emlékeidről és feladataidról.';
+  String get connectAiPromptSubtitle => 'Csatlakozz egyszer, aztán kérdezz a beszélgetéseidről, emlékeidről és feladataidról.';
 
   @override
   String get connectAiPromptChatGptDetail => 'Egy koppintás';
@@ -16299,15 +15956,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get connectAgentOtherAgentDetail => 'Claude Code, Codex, Cursor és még sok más';
 
   @override
-  String get connectAiPromptGearHint =>
-      'Bármikor csatlakoztasd a ChatGPT-t, a Claude-ot vagy az ügynökeidet a Beállításokban.';
+  String get connectAiPromptGearHint => 'Bármikor csatlakoztasd a ChatGPT-t, a Claude-ot vagy az ügynökeidet a Beállításokban.';
 
   @override
   String get recapNotifyTitle => 'Elkészült a napi összefoglalód';
 
   @override
-  String get recapNotifyBody =>
-      'Az 小蜗 összefoglalja a napodat: a legfontosabb eseményeket, döntéseket és feladatokat. Kapcsold be az értesítéseket, hogy minden összefoglalót azonnal megkapj, amint elkészült.';
+  String get recapNotifyBody => 'Az 小蜗 összefoglalja a napodat: a legfontosabb eseményeket, döntéseket és feladatokat. Kapcsold be az értesítéseket, hogy minden összefoglalót azonnal megkapj, amint elkészült.';
 
   @override
   String get recapNotifyAllow => 'Értesítések bekapcsolása';
@@ -16364,15 +16019,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingRemoveDevice => 'Eltávolítás az 小蜗ból';
 
   @override
-  String get pairingRemoveDeviceFailed =>
-      'Nem sikerült eltávolítani ezt az eszközt. Próbáld újra, vagy távolítsd el itt: Beállítások > 小蜗 > Kiegészítők.';
+  String get pairingRemoveDeviceFailed => 'Nem sikerült eltávolítani ezt az eszközt. Próbáld újra, vagy távolítsd el itt: Beállítások > 小蜗 > Kiegészítők.';
 
   @override
   String get pairingPairNewDevice => 'Új eszköz párosítása';
 
   @override
-  String get pairingNewDeviceHint =>
-      'Nincs a listában? Kapcsold be, tartsd közel a telefonhoz, majd párosítsd új eszközként.';
+  String get pairingNewDeviceHint => 'Nincs a listában? Kapcsold be, tartsd közel a telefonhoz, majd párosítsd új eszközként.';
 
   @override
   String get voiceSetupTitle => 'Tanítsd meg 小蜗nek a hangok felismerését';
@@ -16481,8 +16134,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get voiceProfileEndToTeach =>
-      '小蜗 éppen egy beszélgetést rögzít. Fejezd be, és 小蜗 a szokásos módon menti, majd figyelni kezdi a hangodat.';
+  String get voiceProfileEndToTeach => '小蜗 éppen egy beszélgetést rögzít. Fejezd be, és 小蜗 a szokásos módon menti, majd figyelni kezdi a hangodat.';
 
   @override
   String get voiceProfileEndAndTeach => 'Beszélgetés befejezése és tanítás';
@@ -16515,8 +16167,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get phoneKeptAudioSubtitle =>
-      'Túllépi az e havi felhőperceket. A telefonod töltés közben ingyen leírja a felvételt.';
+  String get phoneKeptAudioSubtitle => 'Túllépi az e havi felhőperceket. A telefonod töltés közben ingyen leírja a felvételt.';
 
   @override
   String get phoneKeptAudioTranscribing => 'Átírás ezen a telefonon…';
@@ -16528,8 +16179,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get phoneKeptAudioWaitingForWifi => 'Csatlakozz Wi-Fi-hez a telefonos átírás beállításához';
 
   @override
-  String get phoneKeptAudioUnsupported =>
-      'Ez a telefon nem tudja átírni. Használd fel az e havi perceket, vagy válts magasabb csomagra.';
+  String get phoneKeptAudioUnsupported => 'Ez a telefon nem tudja átírni. Használd fel az e havi perceket, vagy válts magasabb csomagra.';
 
   @override
   String get processOnPhoneNow => 'Átírás most a telefonon';
@@ -16597,8 +16247,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceModelChoice => 'Modell';
 
   @override
-  String get onDeviceModelChoiceBody =>
-      'A modellek különböző nyelveket támogatnak. Csak a használt modell töltődik le.';
+  String get onDeviceModelChoiceBody => 'A modellek különböző nyelveket támogatnak. Csak a használt modell töltődik le.';
 
   @override
   String get onDeviceModelAuto => 'Automatikus';
@@ -16614,22 +16263,19 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get onDeviceModelParakeetBody =>
-      '25 európai nyelv, köztük az angol, a spanyol, a francia, a német, az olasz, a portugál, a lengyel, a holland, az orosz és az ukrán.';
+  String get onDeviceModelParakeetBody => '25 európai nyelv, köztük az angol, a spanyol, a francia, a német, az olasz, a portugál, a lengyel, a holland, az orosz és az ukrán.';
 
   @override
   String get onDeviceModelSenseVoiceBody => 'Kínai, kantoni, japán, koreai és angol.';
 
   @override
-  String get onDeviceModelWhisperSmallBody =>
-      'Közel 100 nyelv. Akkor használd, ha a többi modell nem támogatja a nyelvedet.';
+  String get onDeviceModelWhisperSmallBody => 'Közel 100 nyelv. Akkor használd, ha a többi modell nem támogatja a nyelvedet.';
 
   @override
   String get onDeviceModelWhisperBaseBody => 'Közel 100 nyelv. Kisebb és gyorsabb, de kevésbé pontos.';
 
   @override
-  String get onDeviceModelLowMemory =>
-      'Ezen a telefonon kevesebb mint 6 GB memória van, ezért a nagyobb modellek helyett a Whisper base modellt használja.';
+  String get onDeviceModelLowMemory => 'Ezen a telefonon kevesebb mint 6 GB memória van, ezért a nagyobb modellek helyett a Whisper base modellt használja.';
 
   @override
   String get onDeviceModelSwitchTitle => 'Beszédmodell váltása?';
@@ -16643,22 +16289,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceModelSwitch => 'Váltás';
 
   @override
-  String get firmwareBatteryNeedsCharger =>
-      'A frissítéshez helyezze az 小蜗 eszközt a töltőjére. Az akkumulátor kijelzett értéke elavult lehet.';
+  String get firmwareBatteryNeedsCharger => 'A frissítéshez helyezze az 小蜗 eszközt a töltőjére. Az akkumulátor kijelzett értéke elavult lehet.';
 
   @override
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Each card lists every service this provider offers. The newest model is chosen by default.';
 
   @override
   String get providerUnifiedChannel => 'Unified channel';
 
   @override
-  String get providerUnifiedChannelSubtitle =>
-      'Pick the provider used for each service. Only activated providers are listed.';
+  String get providerUnifiedChannelSubtitle => 'Pick the provider used for each service. Only activated providers are listed.';
 
   @override
   String get providerAddCard => 'Add a provider card';
@@ -16727,8 +16370,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get ownerVoiceprintTitle => 'Owner voiceprint';
 
   @override
-  String get ownerVoiceprintIntro =>
-      'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
+  String get ownerVoiceprintIntro => 'Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.';
 
   @override
   String get ownerVoiceprintPrompt1 => 'XiaoWo assistant, what day is it today?';
@@ -16769,8 +16411,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get ownerVoiceprintEnableWake => 'Enable voice wake';
 
   @override
-  String get ownerVoiceprintEnableWakeSubtitle =>
-      'Listens for the wake word in the foreground and background with a visible system notification.';
+  String get ownerVoiceprintEnableWakeSubtitle => 'Listens for the wake word in the foreground and background with a visible system notification.';
 
   @override
   String get ownerVoiceprintFinish => 'Finish';
@@ -16821,8 +16462,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get providerCapabilityEmbed => 'Embedding';
 
   @override
-  String get consentDataMessageLocal =>
-      'A XiaoWo ezen az eszközön fut. A beszélgetések, felvételek és személyes adatok alapértelmezés szerint ezen az eszközön maradnak. Adatok csak akkor kerülnek harmadik félhez, ha az adott szolgáltatáshoz a szolgáltatókártyákon felhőszolgáltatót aktiválsz.';
+  String get consentDataMessageLocal => 'A XiaoWo ezen az eszközön fut. A beszélgetések, felvételek és személyes adatok alapértelmezés szerint ezen az eszközön maradnak. Adatok csak akkor kerülnek harmadik félhez, ha az adott szolgáltatáshoz a szolgáltatókártyákon felhőszolgáltatót aktiválsz.';
 
   @override
   String get myGoal => 'Célom';
@@ -16831,8 +16471,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get recordingPaused => 'Felvétel szüneteltetve';
 
   @override
-  String get microphoneAccessDescription =>
-      'Az 小蜗-nak mikrofon hozzáférésre van szüksége a beszélgetések rögzítéséhez és átirat készítéséhez.';
+  String get microphoneAccessDescription => 'Az 小蜗-nak mikrofon hozzáférésre van szüksége a beszélgetések rögzítéséhez és átirat készítéséhez.';
 
   @override
   String get deviceOnboardingTranscriptionTitle => 'Beszélj az 小蜗hoz';
@@ -16881,8 +16520,7 @@ class AppLocalizationsHu extends AppLocalizations {
       part,
       {
         'title': 'Let 小蜗 get to know you',
-        'intro':
-            'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
+        'intro': 'Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.',
         'hint': 'Say the whole sentence and finish it in your own words.',
         'name': 'My name is ___, and I spend most of my time ___.',
         'work': 'Right now, I am working on ___.',
@@ -16914,11 +16552,9 @@ class AppLocalizationsHu extends AppLocalizations {
         'voiceOnlyHint': 'You can skip any personal prompt and talk about something else.',
         'goalPrompt': 'Right now my number one goal is to ___.',
         'savedGoal': 'Your goal is saved',
-        'goalError':
-            'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
+        'goalError': 'Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.',
         'goalLong': 'Shorten your goal to 500 characters or fewer, then try again.',
-        'voiceUnavailable':
-            'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
+        'voiceUnavailable': 'Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.',
         'saveFinish': 'Save and Finish',
         'retryRemaining': 'Retry Remaining',
         'saveHint': 'Saves your voice profile and checked answers.',

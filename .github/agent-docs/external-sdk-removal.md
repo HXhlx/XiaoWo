@@ -15,31 +15,31 @@ Google/Apple 登录、Intercom、PostHog 与 `in_app_review`（后者会带进 G
 | 统计 | `posthog_flutter` | `posthog-android`（Maven）、`AndroidManifest` 的 `AUTO_INIT` |
 | 应用内评分 | `in_app_review`（带进 Play Core `com.google.android.play`） | — |
 
-随之删除：`app/scripts/install_release_firebase_config.sh(.test)`、`setup/release-firebase/*`、
-`setup/prebuilt/{firebase_options,google-services,GoogleService-Info}*`。
+随之删除：`app/scripts/install_release_firebase_config.sh` 与它的测试（`app/scripts/install_release_firebase_config_test.sh`）、
+`app/setup/release-firebase/`、`app/setup/prebuilt/` 里的 `firebase_options` / `google-services` / `GoogleService-Info` 配置，以及 `app/test.sh` 里的 Firebase 引导段。
 
 ## 改成什么
 
-- **崩溃 / 统计**：`CrashlyticsManager` 与 `utils/analytics/adapters/posthog_adapter.dart` 里的
-  `LocalLogAnalyticsAdapter` 只写本机 `DebugLogManager`（事件、身份、flag 全在本机）；接口族
-  `AnalyticsAdapter` / `AnalyticsDeliveryAdapter` / `AnalyticsIdentityAdapter` 不变，调用点不动。
-  现有本地遥测（`ClientTelemetry`）保留。
+- **崩溃 / 统计**：`app/lib/utils/debugging/crashlytics_manager.dart` 的 `CrashlyticsManager` 与
+  `app/lib/utils/analytics/adapters/posthog_adapter.dart` 里的 `LocalLogAnalyticsAdapter` 只写本机
+  `DebugLogManager`（事件、身份、flag 全在本机）；接口族 `AnalyticsAdapter` / `AnalyticsDeliveryAdapter` /
+  `AnalyticsIdentityAdapter` 不变，调用点不动。现有本地遥测（`ClientTelemetry`）保留。
 - **客服**：`IntercomManager` 变空实现，所有 messenger 入口隐藏（不留点了没反应的按钮）。
-- **推送**：FCM 换成 `services/notifications/notification_service_local.dart`（本地通知）。
+- **推送**：FCM 换成 `app/lib/services/notifications/notification_service_local.dart`（本地通知）。
 - **应用内评分**：`AppReviewService`/`ReviewReadingMoment`/`AppReviewPrompt` 及只在评分弹窗用的
   ARB 文字全删；读完对话/日报的评分触发一并删除。
 
 ## 本地身份怎么工作
 
 小蜗构建（`OMI_LOCAL_FORK=true`、`OMI_EMBEDDED_BACKEND=true`）用应用自己的本地身份替掉
-FirebaseAuth，uid 始终是 `local-dev-user`（`lib/env/local_fork.dart`）。
+FirebaseAuth，uid 始终是 `local-dev-user`（`app/lib/env/local_fork.dart`）。
 
-- 接缝 `AuthTokenGateway`（`lib/services/auth/auth_token_result.dart`）：内置后端装上不走网络的
+- 接缝 `AuthTokenGateway`（`app/lib/services/auth/auth_token_result.dart`）：内置后端装上不走网络的
   `_StaticTokenGateway`；普通构建用 `_LocalTokenGateway` 读 `SharedPreferencesUtil().uid` 与
   `authToken`。`AuthTokenTerminalException` 表示刷新终态失败。
-- `AuthService`（`lib/services/auth_service.dart`）公开 API 与 `AuthUserSnapshot` 保持不变，HTTP 层零改动；
-  `signInWithLocalDevToken(uid: 'local-dev-user')` 走本地身份。启动时 `main.dart` 调
-  `ensureLocalForkSignedIn`（`lib/env/local_fork_auth.dart`）绑定这一个principal，再由
+- `AuthService`（`app/lib/services/auth_service.dart`）公开 API 与 `AuthUserSnapshot` 保持不变，HTTP 层零改动；
+  `signInWithLocalDevToken(uid: 'local-dev-user')` 走本地身份。启动时 `app/lib/main.dart` 调
+  `ensureLocalForkSignedIn`（`app/lib/env/local_fork_auth.dart`）绑定这一个 principal，再由
   `resolveStartupAuth` 取 token。
 - `AuthenticationProvider` 读 `AuthService.instance.currentUser`，监听 `sessionGenerationEvents`；
   `SiriIntegration` 用 `AuthUserSnapshot`/`RefreshedAuthToken` 取代 Firebase `User`/`IdTokenResult`。
