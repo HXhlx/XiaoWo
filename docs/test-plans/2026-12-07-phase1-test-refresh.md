@@ -357,3 +357,20 @@ B7b 在两台手机上复测 PR #22 head `ea8a15ee03`（`runs/B7b/report.md`）�
 **真机复测由后续阶段补上**：方法与通道数字见 `runs/Q3/report.md`。
 
 **通道数字**（Q2 最终 HEAD）：**L1** Dart 全量 11952 过 / 10 skip / 4 败（4 败全 objectbox known-red，失败集同 Q）；**L4** 端侧后端 `dart test` 242 过（Q 237 + 新 5）；**L2** fork lane 11231 过 / 10 skip / 4 败（仅 objectbox）；应用侧新增：`conversation_search_projection_decode_test`（+2）、`model_bootstrap_test`（+1）、`global_search_semantic_hint_q2_test`（+1）、搜索页 25 过、`flutter analyze` 相关区无新问题。已推送 `feature/recall-speakers-recap`（HEAD `16d4a5140d`），PR #22 正文更新、未合并。真机复测由后续阶段补上（方法见 `runs/Q2/report.md`）。
+
+### 10.17 B7c 在真机发现的问题（Q4 阶段落实）
+
+B7c 在两台手机复测 PR #22 head `087c98e6e3`（`runs/B7c/report.md`，证据 `evidence/real-device-b7c/`）。通过的：无机主声纹时没人被当成机主、云端起名/自动标名/`voice-matches`、每日总结解码、界面删后首页即刷、「此手机」引用 WAL 原声。以下没过，Q4 逐条核实并修（分支 `feature/recall-speakers-recap`）。
+
+- **D-B7c-1**（高）：真机 WAL 名 `..._<epoch>.<micro>.bin`，`walRecordingStart` 正则只认整数秒 → 取不到录音时间，合并永不触发。修：正则接受可选 `.<micro>` 尾。`4cd45282d0`
+- **D-B7c-2**（高）：from-segments 第二段走 `appendSegments` 不扩起止，`finished_at` 恒为首段 start+60 s。修：并入后按 `mergedBounds` 扩起止（仅当客户端给了真实 started_at）。`4cd45282d0`
+- **D-B7c-3**（中）：云路原声退 PCM。B7c 疑缺 libopus，实为 opus_dart 的 per-isolate `late final opus` 被后端在共享 isolate 二次 `initOpus` → `LateInitializationError` 被 `catch` 吞。修：`_ensureOpusInitialized` 先 `getOpusVersion()` 探活，已初始化就跳过。`3c9ef421cc`
+- **D-B7c-4**（高）：此手机路无说话人分离。根因同 D-B7c-3（WAL 引用在共享 isolate 内联解码同样双 init 抛错解出空 PCM）。修：幂等 init 后 `codec='wal'` 引用解出真实音频。`3c9ef421cc`
+- **D-B7c-5**（中）：聊天一直转圈、答「没完全理解」。修：`parseToolCall` 接受平铺参数（真机模型把 query 放 tool 旁）；`search_conversations` 回命中转写行让模型可指认内容。**碰了 `device_tools.dart`**（PR #15 同改此路径，改动加性）。`8cc80b43a9`
+- **C5**（高）：按意思搜排前不对。新根因：真机 ASR 把一整条融成单个长 segment，`chunk()` 作成单个稀释 chunk，主导话题盖过目标。修：超 480 字单段按标点切多块各成向量。`9a23351d6d`
+- **C7**（中）：有大模型时每日总结空。根因：`_extractJsonObject` 取 first-{..last-}，多对象时非法 JSON → 静默退标题分支。修：扫平衡 `{…}` 选 recap 键最多者。另记独立缺陷：激活写 `account['model']` 而 `ProviderAccount` 只读 `selectedModels`，本阶段只记录不改。`9a23351d6d`
+- **D-B7c-6**（低）：此手机静音出 `The.`/`I.` 分段且重复、时间重叠。重复/重叠真因是拼接：多 60 s WAL 各 0 基 from-segments 上传，追加无偏移。修：追加前按已有 `last.end` 偏移。`The.` 幻觉属门槛/规则问题（机主决定不动），只写报告。`67fafff529`
+
+**真机复测方法**见 `runs/Q4/report.md`「给真机复测的方法」。
+
+**通道数字**（最终 HEAD）：**L4** 端侧后端 `dart test --concurrency=4` **269 过**（Q3 257 + 新 12）；后端 `dart analyze` 仅 1 info（`db.dart:244` 既有，非本轮）。应用侧对比见 `runs/Q4/report.md`，含新增 `daily_summary_repair_test` 等。已推送 `feature/recall-speakers-recap`，PR #22 正文更新、未合并。真机复测由后续阶段补上。
