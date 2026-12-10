@@ -1,3 +1,4 @@
+import 'package:omi/backend/schema/daily_summary_repair.dart';
 import 'package:omi/backend/schema/gen/users_wire.g.dart' as wire;
 import 'package:omi/backend/schema/memory_review.dart';
 // Phase 4.1 — none of these classes typedef to their GeneratedDailySummary* types.
@@ -226,7 +227,7 @@ class DailySummary {
 
   factory DailySummary.fromJson(Map<String, dynamic> json) {
     try {
-      return DailySummary.fromGenerated(wire.GeneratedDailySummaryResponse.fromJson(json));
+      return DailySummary.fromGenerated(wire.GeneratedDailySummaryResponse.fromJson(repairDailySummaryRecord(json)));
     } catch (_) {
       // Degraded fallback: generated parser failed on malformed data.
       // Return a minimal summary with defaults rather than hand-parsing partial JSON.
