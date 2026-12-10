@@ -1047,23 +1047,28 @@ void main() {
   });
 }
 
+/// PostHog was removed with the external SDKs (owner's 2026-12-09 decision). The
+/// local adapter delivers through the same [AnalyticsDeliveryAdapter] seam the
+/// manager flushes into, so this records `deliver` calls instead of a PostHog
+/// MethodChannel.
+class _RecordingLogAdapter extends LocalLogAnalyticsAdapter {
+  _RecordingLogAdapter(this.delivered);
+  final List<Map<String, dynamic>> delivered;
+  @override
+  Future<void> deliver({required String eventName, required Map<String, Object> properties}) async {
+    if (eventName == DeviceHealthTelemetry.eventName) {
+      delivered.add(Map<String, dynamic>.from(properties));
+    }
+    return super.deliver(eventName: eventName, properties: properties);
+  }
+}
+
 Future<List<Map<String, dynamic>>> setupDelivery() async {
   debugDefaultTargetPlatformOverride = TargetPlatform.android;
   final delivered = <Map<String, dynamic>>[];
-  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-      .setMockMethodCallHandler(const MethodChannel('posthog_flutter'), (call) async {
-    if (call.method == 'distinctId') return 'delivery-user';
-    if (call.method == 'capture') {
-      final args = call.arguments as Map;
-      if (args['eventName'] == DeviceHealthTelemetry.eventName) {
-        delivered.add(Map<String, dynamic>.from(args['properties'] as Map));
-      }
-    }
-    return null;
-  });
   PackageInfo.setMockInitialValues(
       appName: 'test', packageName: 'test', version: 'current', buildNumber: '3', buildSignature: '');
-  AnalyticsManager.configure(LocalLogAnalyticsAdapter());
+  AnalyticsManager.configure(_RecordingLogAdapter(delivered));
   AnalyticsManager().bindIdentity('delivery-user');
   await DeviceHealthTelemetry.policySettled;
   await AnalyticsManager.init();
