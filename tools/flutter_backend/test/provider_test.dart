@@ -129,6 +129,59 @@ void main() {
       expect(back.routing.llm.primary, isEmpty);
     });
 
+    test('upgrade seeds a missing local-asr-system account without touching others (D-B6-1)', () {
+      // The B6 phone settings after upgrade: ASR migrated to `local-asr-system`
+      // (system-first chain) but the account list still holds only the old
+      // key-free cards. `resolve()` skips an id with no account row, so the
+      // system recognizer was never called and every entry fell to SenseVoice.
+      final stored =
+          '{'
+          '"version":1,'
+          '"accounts":['
+          '{"id":"local-stt"},{"id":"local-whisper"},{"id":"local-sensevoice"},'
+          '{"id":"local-tts"},{"id":"local-tts-sherpa"},{"id":"local-llm"},{"id":"edge"}'
+          '],'
+          '"routing":{'
+          '"asr":{"primary":"local-asr-system","fallbacks":["local-sensevoice","local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":["local-tts-sherpa"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":["modelscope","siliconflow","unisound","xfyun"]},'
+          '"embed":{"primary":"local-embed","fallbacks":["siliconflow"]}'
+          '}'
+          '}';
+      final decoded = ProviderSettings.decode(stored);
+
+      // The missing key-free card is backfilled; the others keep their place.
+      expect(decoded.accounts.map((a) => a.id), contains('local-asr-system'));
+      expect(decoded.accounts, hasLength(8));
+      expect(decoded.account('local-asr-system'), isNotNull);
+
+      // The routing (already migrated) is preserved, not reset.
+      expect(decoded.routing.asr.primary, 'local-asr-system');
+      expect(decoded.routing.tts.chain, ['local-tts', 'local-tts-sherpa']);
+    });
+
+    test('upgrade leaves an existing local-asr-system account alone', () {
+      // A build backfilled it before, or a fresh file already has it: appended
+      // nothing, however the user changed the rest.
+      const stored =
+          '{'
+          '"version":1,'
+          '"accounts":['
+          '{"id":"local-stt"},{"id":"local-asr-system"},{"id":"edge"}'
+          '],'
+          '"routing":{'
+          '"asr":{"primary":"local-asr-system","fallbacks":["local-sensevoice"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]},'
+          '"embed":{"primary":"local-embed","fallbacks":["siliconflow"]}'
+          '}'
+          '}';
+      final decoded = ProviderSettings.decode(stored);
+      expect(decoded.accounts.map((a) => a.id), ['local-stt', 'local-asr-system', 'edge']);
+    });
+
     test('an untouched legacy ASR chain migrates to the system-recognizer default', () {
       // A stored routing equal to an old default (either the 2026-12-08
       // SenseVoice-first chain or the earlier local-stt chain) means the reader
