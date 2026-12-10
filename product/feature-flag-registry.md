@@ -112,12 +112,7 @@ true, stable is on only when the enable flag is true.
 
 ## Running experiments
 
-Every running experiment links its preregistration doc. `decision: kill`
-entries are exempt: they are queued for removal, not running.
-
-| key | terminal | owner | prereg | review_by |
-| --- | --- | --- | --- | --- |
-| `onboarding-trial-paywall-after-connect` | undecided | Goal: Conversion | [product/experiments/onboarding-trial-paywall-after-connect.md](../../product/experiments/onboarding-trial-paywall-after-connect.md) | 2026-12-16 |
+(none)
 
 ## Overdue for a decision
 
@@ -139,9 +134,7 @@ and an explicit empty literal renders as `''`.
 
 ### experiment
 
-| key | summary | surfaces | kind | fail | _base | dev | prod | PostHog row | decision | terminal | review_by | owner |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `onboarding-trial-paywall-after-connect` | Mobile first-run onboarding experiment, dormant and not ready to enable: the app ignores this rule until a build turns on OnboardingTrialPaywallPlacement.enrollmentBuilt (false today). In a build with it, an account this rule enrolls is split 50/50 on the phone; one half gets the trial paywall and its 30-day downsell when the reader leaves the Connect step, paired or not, the other half keeps them right after sign-up as the measured control. Same page, prices and onboarding source. Default off; absent, inactive or false enrolls nobody and keeps the sign-up order | mobile | posthog | closed | — | — | — | absent (enable) | pending | undecided | 2026-12-16 | Goal: Conversion |
+(none)
 
 ### rollout
 
@@ -560,3 +553,4 @@ admission.
 | `STOREFRONT_LOCAL_CURRENCY_TABLE` | 2026-12-08 | 只被已删除的 Python 后端读取（REBRAND-TODO 2026-11）。 |
 | `maintenance_notice` | 2026-12-08 | 只被已删除的 Python 后端读取（REBRAND-TODO 2026-11）。 |
 | `mobile-session-replay` | 2026-12-08 | 机主 2026-12-08 决定不保留：小蜗不做录屏回放，代码已删除 |
+| `onboarding-trial-paywall-after-connect` | 2026-12-11 | 机主 2026-12-11 决定删掉整条 Play 计费/试用付费墙流程；读取方 app/lib/services/experiments/onboarding_trial_paywall_placement.dart 与 app/lib/pages/onboarding/wrapper.dart 已删 |
