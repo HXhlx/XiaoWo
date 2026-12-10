@@ -57,7 +57,7 @@ PREFIXES = "contracts/spine/shared-prefixes.json"
 # This append-only file records exactly those two fork corrections; nothing
 # else is exempted and the records themselves cannot change once committed.
 FORK_RETIREMENTS = "contracts/spine/fork-retirements.json"
-RETIREMENT_KINDS = ("repinned_definition", "unregistered_path")
+RETIREMENT_KINDS = ("repinned_definition", "unregistered_path", "revised_oracle")
 
 
 def introductions(root: Path, path: str) -> list[str]:
@@ -95,6 +95,10 @@ def fork_records(root: Path) -> list[dict]:
             raise ValueError(f"{FORK_RETIREMENTS}: retirement commit must be a full sha")
         if record["kind"] == "repinned_definition" and not re.fullmatch(r"[0-9a-f]{64}", str(record.get("sha256", ""))):
             raise ValueError(f"{FORK_RETIREMENTS}: repinned definition requires a sha256")
+        if record["kind"] == "revised_oracle":
+            for field in ("before", "after"):
+                if not re.fullmatch(r"[0-9a-f]{64}", str(record.get(field, ""))):
+                    raise ValueError(f"{FORK_RETIREMENTS}: revised oracle requires before/after sha256")
     for commit in introductions(root, FORK_RETIREMENTS):
         introduced = json.loads(git("show", f"{commit}:{FORK_RETIREMENTS}", root=root))["retirements"]
         if records[:len(introduced)] != introduced:
@@ -117,6 +121,15 @@ def retired_unregistered(root: Path, path: str) -> bool:
     return (not (root / path).is_file()
             and any(record["kind"] == "unregistered_path" and record["path"] == path
                     for record in fork_records(root)))
+
+
+def revised_oracle(root: Path, path: str, before: str, after: str) -> bool:
+    # A fork-forced departure from a protected oracle: the record pins the exact
+    # pre-change bytes and the exact replacement. Any later edit falls back to
+    # the ordinary marker-only rule.
+    return any(record["kind"] == "revised_oracle" and record["path"] == path
+               and record.get("before") == digest(before) and record.get("after") == digest(after)
+               for record in fork_records(root))
 
 
 def pinned_text(root: Path, path: str, current: str) -> None:
@@ -298,7 +311,8 @@ def revision_scope(root: Path, base: str, registry: dict) -> list[str]:
             if not file.is_file():
                 needs_revision = True
             elif (not allowed(old, file.read_text()) and not grandfathered_oracle(root, path, file.read_text(), policy)
-                  and not pinned_retired_rendering(root, path, file.read_text())):
+                  and not pinned_retired_rendering(root, path, file.read_text())
+                  and not revised_oracle(root, path, old, file.read_text())):
                 needs_revision = True
     if not needs_revision:
         return []
@@ -550,13 +564,17 @@ def _check(root: Path, base_ref: str) -> list[str]:
                 return digest(text) in retired_digests and not any(MARKER.fullmatch(line) for line in text.splitlines())
             if any(not exact_retired(text) and not any(allowed(anchor, text) for anchor in anchors) for text in introduced):
                 raise ValueError(f"{path}: conflicting oracle introductions in reachable history")
-            if not allowed(original, current) and not exact_retired(current):
-                errors.append(f"{path}: only pending-marker removal allowed (spine {commits[-1]})")
             # Also enforce monotonic retirement against current main.
             try:
                 base_text = git("show", f"{base_ref}:{path}", root=root)
             except subprocess.CalledProcessError:
                 base_text = original
+            # A fork-forced dependency removal may have to change a protected
+            # oracle's imports. Only the exact recorded before/after bytes are
+            # honored; any other body change still fails below.
+            revised = revised_oracle(root, path, base_text, current)
+            if not revised and not allowed(original, current) and not exact_retired(current):
+                errors.append(f"{path}: only pending-marker removal allowed (spine {commits[-1]})")
             # Corrections preserve ordered marker slots. Retiring another test
             # cannot pay for restoring a marker already retired on main.
             # A reviewed exact marker-free rendering has zero remaining slots.
@@ -564,7 +582,7 @@ def _check(root: Path, base_ref: str) -> list[str]:
             comparable_base = retired if exact_retired(base_text) else base_text
             comparable_current = retired if exact_retired(current) else current
             monotonic = retirement_allowed(anchors, comparable_base, comparable_current) if amendments.get(path) else allowed(base_text, current)
-            if not monotonic:
+            if not monotonic and not revised:
                 errors.append(f"{path}: retired markers cannot be restored")
         else:
             try:

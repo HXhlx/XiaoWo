@@ -220,5 +220,83 @@ class SpineForkRetirementTest(unittest.TestCase):
         self.assertIn("immutable", str(ctx.exception))
 
 
+ORACLE_PATH = "app/test/spine/c1_oracle_test.dart"
+ORACLE_BEFORE = "import 'package:flutter_test/flutter_test.dart';\n\nvoid main() {}\n"
+ORACLE_AFTER = "import 'package:flutter_test/flutter_test.dart';\nimport 'package:omi/location_types.dart';\n\nvoid main() {}\n"
+
+
+class SpineRevisedOracleTest(unittest.TestCase):
+    """A fork-forced import rewrite of a protected oracle needs an exact record."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.mkdtemp()
+        self._root = Path(self._tmp)
+        git(self._root, "init", "-q", "-b", "main")
+        git(self._root, "config", "user.email", "spine@example.test")
+        git(self._root, "config", "user.name", "Spine Test")
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self._tmp, ignore_errors=True)
+
+    def _write(self, rel: str, text: str) -> None:
+        path = self._root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def _commit(self, message: str) -> str:
+        git(self._root, "add", "-A")
+        git(self._root, "commit", "-qm", message)
+        return git(self._root, "rev-parse", "HEAD").stdout.strip()
+
+    def _doc(self, *, before: str = ORACLE_BEFORE, after: str = ORACLE_AFTER) -> dict:
+        return {
+            "reason_commit": FULL_SHA,
+            "retirements": [
+                {
+                    "kind": "revised_oracle",
+                    "commit": FULL_SHA,
+                    "path": ORACLE_PATH,
+                    "before": digest(before),
+                    "after": digest(after),
+                    "reason": "dependency removal requires the import rewrite",
+                }
+            ],
+        }
+
+    def _base(self) -> str:
+        self._write(REGISTRY_PATH, json.dumps({ORACLE_PATH: "C1"}) + "\n")
+        self._write(SCOPE_PATH, SCOPE_A)
+        self._write(ORACLE_PATH, ORACLE_BEFORE)
+        return self._commit("base")
+
+    def _revise(self, *, record: dict | None = None) -> None:
+        self._write(ORACLE_PATH, ORACLE_AFTER)
+        if record is not None:
+            self._write(RECORD_PATH, json.dumps(record))
+
+    def test_import_rewrite_without_record_fails(self) -> None:
+        base = self._base()
+        self._revise()
+        problems = MOD.check(root=self._root, base_ref=base)
+        self.assertTrue(any("only pending-marker removal allowed" in p for p in problems), problems)
+
+    def test_exact_record_clears_the_error(self) -> None:
+        base = self._base()
+        self._revise(record=self._doc())
+        self.assertEqual(MOD.check(root=self._root, base_ref=base), [])
+
+    def test_wrong_after_still_fails(self) -> None:
+        base = self._base()
+        self._revise(record=self._doc(after=ORACLE_BEFORE))
+        problems = MOD.check(root=self._root, base_ref=base)
+        self.assertTrue(any("only pending-marker removal allowed" in p for p in problems), problems)
+
+    def test_wrong_before_still_fails(self) -> None:
+        base = self._base()
+        self._revise(record=self._doc(before=ORACLE_AFTER))
+        problems = MOD.check(root=self._root, base_ref=base)
+        self.assertTrue(any("only pending-marker removal allowed" in p for p in problems), problems)
+
+
 if __name__ == "__main__":
     unittest.main()
