@@ -17,7 +17,7 @@ struct SiriStorageNamespace {
     var sessionConfigKey: String { "\(bundleID).siri.session.config" }
     var telemetryKey: String { "\(bundleID).siri.telemetry.pending" }
     var keychainService: String { "com.omi.siri.session.\(bundleID)" }
-    var keychainAccount: String { "firebase-id-token.\(bundleID)" }
+    var keychainAccount: String { "local-id-token.\(bundleID)" }
     func indexName(for uid: String) -> String {
         let digest = SHA256.hash(data: Data(uid.utf8)).prefix(12)
             .map { String(format: "%02x", $0) }.joined()
@@ -194,12 +194,12 @@ final class SiriSnapshotStore {
     private func accountOwnerLocked(allowPendingLateRepair: Bool = false) -> Bool {
         guard let uid = snapshot.ownerUid, !uid.isEmpty else { return false }
         return owner == uid && SiriSession.shared.currentConfig()?.uid == uid &&
-            SiriSession.shared.hasMirroredToken() && SiriSession.shared.hasCurrentFirebaseOwner(uid) &&
+            SiriSession.shared.hasMirroredToken() && SiriSession.shared.hasCurrentOwner(uid) &&
             transitionGeneration == nil && !authResolutionPending &&
             (defaults.stringArray(forKey: pendingWipeOwnersKey) ?? []).isEmpty &&
             (allowPendingLateRepair || !(defaults.stringArray(forKey: pendingLateRepairOwnersKey) ?? []).contains(uid))
     }
-    /// While Firebase waits for protected Keychain data, deny Siri reads and
+    /// While protected Keychain data is unavailable at launch, deny Siri reads and
     /// writes without deleting a possibly valid account's persisted index.
     func setAuthResolutionPending(_ pending: Bool) {
         lock.lock(); defer { lock.unlock() }
@@ -230,7 +230,7 @@ final class SiriSnapshotStore {
     }
     private func requireValidOwner(_ expectedUid: String? = nil, allowPendingLateRepair: Bool = false) throws {
         guard let uid = expectedUid ?? owner else { throw SiriSession.Failure.auth }
-        _ = try SiriSession.shared.requireFirebaseOwner(uid)
+        _ = try SiriSession.shared.requireOwner(uid)
         lock.lock(); defer { lock.unlock() }
         guard validOwnerLocked(allowPendingLateRepair: allowPendingLateRepair),
               expectedUid == nil || snapshot.ownerUid == expectedUid else {
@@ -426,7 +426,7 @@ final class SiriSnapshotStore {
     }
     /// This fast privacy fence bypasses the Spotlight serialization gate.
     /// Each operation runs even if another fails; the queued wipe follows via
-    /// the auth callback. Token absence and the hydrated Firebase owner check
+    /// the auth callback. Token absence and the hydrated owner check
     /// each deny a cold engine-free launch independently of the marker.
     func prepareForSignOut() {
         let tokenRemoved = SiriSession.shared.revokeMirroredTokenForSignOut()
@@ -460,8 +460,8 @@ final class SiriSnapshotStore {
         }
         if !tokenRemoved || !markerPersisted {
             // The process fence is still active. On a future launch, every
-            // Siri read also checks Firebase's persisted currentUser.
-            NSLog("[SiriIndex] Sign-out persistence incomplete; Firebase owner check remains required")
+            // Siri read also checks the mirrored session owner.
+            NSLog("[SiriIndex] Sign-out persistence incomplete; owner check remains required")
         }
     }
     func retryPendingWipe() async throws -> Bool {
@@ -805,7 +805,7 @@ final class SiriSnapshotStore {
         }
     }
     func allowsDonation(uid: String) -> Bool {
-        do { _ = try SiriSession.shared.requireFirebaseOwner(uid) }
+        do { _ = try SiriSession.shared.requireOwner(uid) }
         catch { return false }
         lock.lock(); defer { lock.unlock() }
         return validOwnerLocked() && snapshot.ownerUid == uid
@@ -815,7 +815,7 @@ final class SiriSnapshotStore {
     /// never navigate under a different owner or after leaving index scope.
     func containsCurrentEntity(type: String, id: String) -> Bool {
         guard let uid = owner else { return false }
-        do { _ = try SiriSession.shared.requireFirebaseOwner(uid) }
+        do { _ = try SiriSession.shared.requireOwner(uid) }
         catch { return false }
         lock.lock(); defer { lock.unlock() }
         guard !id.isEmpty, accountOwnerLocked(), transitionGeneration == nil,
@@ -835,7 +835,7 @@ final class SiriSnapshotStore {
     @available(iOS 27.0, *)
     func conversations(ids: [String]?) -> [ConversationEntity] {
         guard let uid = owner else { return [] }
-        do { _ = try SiriSession.shared.requireFirebaseOwner(uid) }
+        do { _ = try SiriSession.shared.requireOwner(uid) }
         catch { return [] }
         lock.lock(); defer { lock.unlock() }
         guard validOwnerLocked() else { return [] }
@@ -850,7 +850,7 @@ final class SiriSnapshotStore {
     @available(iOS 27.0, *)
     func memoryNotes(ids: [String]?) -> [ConversationEntity] {
         guard let uid = owner else { return [] }
-        do { _ = try SiriSession.shared.requireFirebaseOwner(uid) }
+        do { _ = try SiriSession.shared.requireOwner(uid) }
         catch { return [] }
         lock.lock(); defer { lock.unlock() }
         guard validOwnerLocked() else { return [] }
@@ -863,7 +863,7 @@ final class SiriSnapshotStore {
     @available(iOS 27.0, *)
     func memories(ids: [String]?) -> [MemoryEntity] {
         guard let uid = owner else { return [] }
-        do { _ = try SiriSession.shared.requireFirebaseOwner(uid) }
+        do { _ = try SiriSession.shared.requireOwner(uid) }
         catch { return [] }
         lock.lock(); defer { lock.unlock() }
         guard validOwnerLocked() else { return [] }
@@ -875,7 +875,7 @@ final class SiriSnapshotStore {
     @available(iOS 27.0, *)
     func tasks(ids: [String]?) -> [TaskEntity] {
         guard let uid = owner else { return [] }
-        do { _ = try SiriSession.shared.requireFirebaseOwner(uid) }
+        do { _ = try SiriSession.shared.requireOwner(uid) }
         catch { return [] }
         lock.lock(); defer { lock.unlock() }
         guard validOwnerLocked() else { return [] }
