@@ -20,7 +20,10 @@ Set<String> requiredModelChannels({
     if (channel != null && channel.requiresModel && !ready.contains(id)) pending.add(id);
   }
 
-  for (final cap in const ['asr', 'tts', 'llm', 'realtime']) {
+  // `embed` first: semantic search needs local-embed, and leaving it out of
+  // this loop is why the provider-cards page could route local-embed but never
+  // download it (B7 D-B7-3).
+  for (final cap in const ['embed', 'asr', 'tts', 'llm', 'realtime']) {
     final chain = settings.routing[cap];
     if (chain == null) continue;
     addRouted(chain.primary);
