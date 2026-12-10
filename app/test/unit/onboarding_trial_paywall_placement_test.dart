@@ -391,8 +391,7 @@ void main() {
       AnalyticsManager.resetForTesting();
       PackageInfo.setMockInitialValues(
           appName: 'Test', packageName: 'test', version: '1', buildNumber: '1', buildSignature: '');
-      AnalyticsManager.configure(PostHogAnalyticsAdapter(
-          apiKey: 'test',
+      AnalyticsManager.configure(LocalLogAnalyticsAdapter(
           omiFlags: () async {
             refreshes++;
             return store;

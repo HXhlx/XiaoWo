@@ -1063,7 +1063,7 @@ Future<List<Map<String, dynamic>>> setupDelivery() async {
   });
   PackageInfo.setMockInitialValues(
       appName: 'test', packageName: 'test', version: 'current', buildNumber: '3', buildSignature: '');
-  AnalyticsManager.configure(PostHogAnalyticsAdapter(apiKey: 'hermetic'));
+  AnalyticsManager.configure(LocalLogAnalyticsAdapter());
   AnalyticsManager().bindIdentity('delivery-user');
   await DeviceHealthTelemetry.policySettled;
   await AnalyticsManager.init();
