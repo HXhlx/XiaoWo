@@ -325,3 +325,20 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 **隐私**：每日总结只把转写文字发给用户自己配的大模型卡；声纹和向量只落本机 SQLite，不上传。
 
 **通道数字**（最终 HEAD，对比 `runs/M2/report.md`）：见 `runs/Q/report.md` 通道表；只允许 M2 已说明的已知失败（objectbox 4 个；本机全局 `core.hooksPath` 造成的 shell 检查中断）。真机测试由后续阶段补上。
+
+### 10.15 B7 在真机发现的问题（Q2 阶段落实）
+
+B7 在 K40 上跑 PR #22（本三功能）时发现「三个功能在手机上没生效」，未写成报告即停。Q2 阶段逐条核实并修复，本轮分支不变（`feature/recall-speakers-recap`），加了应用侧测试。
+
+**B7 看到的六个问题，核实后**：
+
+- **D-B7-1（部分成立）**：手机录的对话不进按意思搜的索引。核实：只有 `POST /v2/sync-local-files`（小蜗云端同步上传）这条手机路不索引；「此手机」端上转写走 `from-segments`，本来就索引。修 `_processSyncedConversation` 补 `_indexConversation`（同 finalize），`a0aa64191c`。
+- **D-B7-2**：搜索结果解码失败 `FormatException: Null field: title`。搜索项里 `structured.title==null`（对话还没标题），严格生成的 item DTO 不接受。改搜索解码逐项走 tolerant 的 `ServerConversation.fromJson`，空标题等回落空串，`e6a72e46ff`。
+- **D-B7-3**：手机下载不了向量模型（local-embed / bge）。三处叠加——`requiredModelChannels` 漏 `embed`；搜索提示条只在有非空结果时渲染（缺模型偏偏搜索空，下载按钮不可达）；搜索内下载不上报后端、不显示进度。还有 `_SemanticSearchHint._check` 的 `ready != _missing` 守卫反向（模型缺失首载时 hint 永不渲染）。修 bootstrap 加 `embed`、hint 进空/部分结果分支、修正 `_missing`、下载后 `reportModelDownloaded`、按钮显示进度，`8bb374a684`。
+- **D-B7-4**：两个声音的对话没分出说话人。两条手机路都不跑 `_applyDiarization`/`_autoLabelSpeakers`（只在 /v4/listen finalize 跑），且 sync 路不存原声，`_autoLabelSpeakers` 即便调用也因 `conversationAudio` 为空直接返回。sync 路保留原声后先分离再标名（`diarizationActive` 门控，阈值不变），`a0aa64191c`。
+- **D-B7-5**：对话 `audio_files=[]`、`recording=false`，算不了声纹。sync 路把解码 PCM 只喂 STT，从不 `appendConversationAudio`。入对话时保留 16k 原声（受 7/30 天保留清理、不上传），`a0aa64191c`。
+- **D-B7-6（原有设计，不改）**：112 秒两人对话被切成多段。一个录音按 60 秒上限 + 2 秒 VAD 静默封口封成多个 WAL，且 `sync-local-files` 每文件独立 `walConversationId`（按文件名 FNV 哈希，`4c9aed7d26` 2026-12-05）。`git blame` 证明封口阈值（2026-11-18/24）和命名都早于 Q，不是 Q 引入；改对话切分需机主决定，本轮只写报告。
+
+**每日总结**：确认手机路对话进当天总结（`buildDailySummary` 只按 `started_at` 取，手机路都设了 `started_at`、`discarded=0`）；`GET /v1/users/daily-summaries` 触发 `ensureYesterdayRecap`，应用在对话列表/活动页/搜索都会拉到。无代码缺口，仅补测试。
+
+**通道数字**（Q2 最终 HEAD）：**L1** Dart 全量 11948 过 / 10 skip / 4 败（仅 objectbox known-red，同 Q）；**L4** 端侧后端 `dart test` 242 过（Q 237 + 新 5）；应用侧新增：`conversation_search_projection_decode_test`（+2）、`model_bootstrap_test`（+1）、`global_search_semantic_hint_q2_test`（+1）、搜索页 25 过、`flutter analyze` 相关区无新问题。真机复测由后续阶段补上（方法见 `runs/Q2/report.md`）。
