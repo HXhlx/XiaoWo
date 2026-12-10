@@ -8,6 +8,7 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
 import 'package:omi/local_backend/objectbox_vector_index.dart';
 import 'package:omi/local_backend/on_device_surfaces.dart';
+import 'package:omi/local_backend/owner_voiceprint.dart';
 import 'package:omi/services/auth/auth_token_result.dart';
 import 'package:omi/services/auth_service.dart';
 
@@ -86,6 +87,10 @@ class EmbeddedLocalBackend {
       localDenoise: onDevice?.denoise,
       localVoiceprint: onDevice?.voiceprint,
       localScene: onDevice?.describeImage,
+      // The owner's normalized voiceprint, so a phone-mic segment that sounds
+      // like the owner is the owner and everyone else gets a person label
+      // (D-B7b-1). Absent when the app never recorded it — then nobody is.
+      ownerVoiceprint: (await loadOwnerVoiceprint())?.embedding.toList(),
     );
 
     _server = server;

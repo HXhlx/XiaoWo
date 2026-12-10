@@ -108,6 +108,7 @@ class Api {
     Duration? deviceToolTimeout,
     McpConnector? mcpConnector,
     OpusFrameDecoderFactory? opusDecoderFactory,
+    this._ownerVoiceprint,
   }) : _conversations = ConversationStore(_db),
        _chat = ChatStore(_db),
        _knowledge = KnowledgeStore(_db, vectorIndex: vectorIndex),
@@ -172,6 +173,12 @@ class Api {
   /// `/v2/messages` (registration) and `/v2/messages/device-tool/{id}/result`.
   final PendingDeviceTools _pendingTools = PendingDeviceTools();
   final Duration _deviceToolTimeout;
+
+  /// The owner's normalized voiceprint (the app's `voiceprint/owner.json`),
+  /// threaded in at construction. Null when the app never recorded one. Used to
+  /// decide which phone-mic segment is the owner — with no print, nobody is
+  /// (D-B7b-1). It never enters the person voiceprint store.
+  final List<double>? _ownerVoiceprint;
 
   /// Opus->PCM16 seam for the WAL upload lane. The default touches the native
   /// opus library, so it is only constructed inside the factory — never here.
@@ -556,6 +563,10 @@ class Api {
     try {
       final segments = _conversations.segments(conversationId);
       final bySpeaker = <String, List<TranscriptSegment>>{};
+      // The owner rule reuses the confident-match threshold the person
+      // classifier already uses (VoiceprintStore.matchThreshold, 0.85), so the
+      // owner is only claimed on a strong voice match, never a near one.
+      final ownerMatchThreshold = VoiceprintStore.matchThreshold;
       for (final s in segments) {
         if (s.isUser) continue;
         (bySpeaker[s.speaker] ??= []).add(s);
@@ -569,6 +580,31 @@ class Api {
         final end = lines.last.end;
         final talk = lines.fold<double>(0, (a, s) => a + (s.end - s.start));
         _voiceprints.saveClusterPrint(conversationId, entry.key, vector, start: start, end: end, talkSeconds: talk);
+        // With a stored owner print, first check whether this capture's voice is
+        // the owner before naming it a person (D-B7b-1). A cluster that matches
+        // the owner is the owner and stops — it must not be merged into a person
+        // or the owner's identity is lost. No owner print: nobody is the owner.
+        final owner = _ownerVoiceprint;
+        if (owner != null && owner.isNotEmpty && vector.length == owner.length) {
+          var dot = 0.0;
+          for (var i = 0; i < owner.length; i++) {
+            dot += owner[i] * vector[i];
+          }
+          if (dot >= ownerMatchThreshold) {
+            final ids = [
+              for (final s in lines)
+                if (s.id != null) s.id!,
+            ];
+            _conversations.applyAutoLabel(
+              conversationId,
+              ids,
+              personId: '',
+              isUser: true,
+              source: 'auto',
+            );
+            continue;
+          }
+        }
         final result = _voiceprints.classify(vector, prints);
         if (result.personId == null || result.tier == VoiceMatchTier.none) continue;
         final ids = [
@@ -1862,13 +1898,17 @@ class Api {
           for (final s in result.segments)
             TranscriptSegment(
               text: s.text,
-              isUser: true,
+              // Only the owner's voice counts as the owner. With no owner
+              // voiceprint nobody is the owner (D-B7b-1); a phone mic captures
+              // mostly other people, so a blanket `is_user: true` was wrong.
+              // Auto-labeling below assigns each speaker to a person.
+              isUser: false,
               start: offset + s.start,
               end: offset + s.end,
               speaker: (s.speaker == null || s.speaker!.isEmpty) ? 'SPEAKER_00' : s.speaker!,
             ),
           if (result.segments.isEmpty)
-            TranscriptSegment(text: text, isUser: true, start: offset, end: offset + seconds, speaker: 'SPEAKER_00'),
+            TranscriptSegment(text: text, isUser: false, start: offset, end: offset + seconds, speaker: 'SPEAKER_00'),
         ];
         final now = DateTime.now();
         if (existing.isEmpty) {
