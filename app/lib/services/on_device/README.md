@@ -28,11 +28,47 @@ default (leaving Wi-Fi or unplugging pauses it, keeping partial files), per-file
 HTTP range resume, SHA-256 check, retry; changing the choice deletes the other
 model. When the language moves to a model that is not installed, its audio stays
 pending and the status offers that download. The live on-device STT setting (Settings ›
-Transcription) still uses whisper.cpp. iOS Parakeet v2 is approximately 443 MiB;
+Transcription) on Android now leads with SenseVoice (owner decision 2026-12-09): each ~5 s
+polling window is transcribed whole by the process's shared `SenseVoiceDecoder`,
+falling back to whisper.cpp (`OnDeviceWhisperProvider`) only for an explicitly
+picked whisper size, a low-memory phone (<3.5 GB), or when a whisper model is on
+disk but SenseVoice is not. iOS keeps Apple's recognizer. The embedded local backend's provider
+router (the 小蜗 phone build's default ASR path, which transcribes the phone-mic
+batch uploads) leads its chain with `local-sensevoice` (owner decision
+2026-12-08) and falls back to whisper (`local-whisper`/`local-stt`) when the
+SenseVoice model is not on disk. iOS Parakeet v2 is approximately 443 MiB;
 there is no 小蜗 package download for Apple speech.
 Wi-Fi-only setup checks connectivity and cancels native setup if Wi-Fi leaves.
 Apple ultimately manages its asset lifetime; there is no remove-model button
 for OS-managed engines.
+
+The chain (owner decision 2026-12-09) is: the phone's own speech recognizer
+(`local-asr-system`, no download; Android 13+ with a recognition service and the
+mic permission) first for a whole clip, then the local models (SenseVoice
+default, whisper fallback), then a filled-key cloud card. The embedded provider
+router's default ASR route reflects it, and the `/v4/listen` live window skips
+the one-shot system recognizer because it would restart every ~6 s.
+
+The phone mic in 此手机 (Android): the `PhoneBatchMicPump` journals opus frames
+into the Standard batch lane. Choosing 此手机 stamps those sealed WALs
+`onDeviceOnly` at creation (`MobileStandardBatch.route(phoneOnly:)` →
+`MobileBatchBuffer.append`), so no cloud drain touches them. The on-device runner
+transcribes them through `phoneMicTranscriber`, which reuses the same live
+recognizer as the live route (`OnDeviceLiveProvider`/`chooseLiveEngine`: SenseVoice
+by default, whisper fallback) — never the sherpa model, so no second SenseVoice
+copy downloads and no charger is required. When the whole queue is phone-mic the
+runner runs on seal without waiting for the schedule; it posts the text to the
+embedded backend (from-segments) and never uploads audio.
+
+While the shared SenseVoice model downloads (`SenseVoiceDownload.inProgress`, set
+around every download entry point), `SyncProvider` holds automatic uploads: the
+backend ASR chain would otherwise fall past the missing model to whisper and mint
+hallucinated conversations (B3 D-B3-1). Waiting WALs drain once it lands; a manual
+Sync still uploads. Switching the transcription mode wakes both the upload
+coordinator and the on-device runner, so a backlog starts within a minute with no
+foreground flip (D-B4-4). A transcript that is only punctuation or whitespace is
+no content: the backend skips it (`hasNoWords`) and the runner throws
+`OnDeviceNoSpeech` (D-B4-2).
 
 The default policy runs while charging. The existing UIDevice / BatteryManager
 channel supplies power. Foreground checks run every 30 seconds, and Transcribe

@@ -188,9 +188,24 @@ class ProviderRouting {
   /// Local defaults so a fresh install keeps the single-channel behaviour.
   /// The on-device LLM stays opt-in: cloud cards are the default chat path,
   /// and users explicitly select local-llm for offline or private use.
+  ///
+  /// ASR leads with the phone's own speech recognizer (`local-asr-system`,
+  /// 2026-12-09): no download and it is the system capability the app reuses
+  /// first, falling through on a host without one (the call throws). Then the
+  /// local models: `local-sensevoice` (owner default 2026-12-08, beats whisper
+  /// on Chinese speech and room noise), and the whisper surfaces `local-whisper`
+  /// / `local-stt`. Cloud cards (`siliconflow`, `unisound`) close the chain: a
+  /// phone with no model downloaded but a filled key still transcribes.
+  ///
+  /// TTS is local only by default (owner decision 2026-12-09 evening): the system
+  /// voice, then the on-device Melo voice once its model is downloaded. A cloud
+  /// TTS card is used only when the reader makes it the primary — never by default.
   factory ProviderRouting.localDefaults() => ProviderRouting(
-    asr: RouteChain(primary: 'local-stt', fallbacks: ['siliconflow', 'unisound']),
-    tts: RouteChain(primary: 'local-tts', fallbacks: ['local-tts-sherpa', 'unisound']),
+    asr: RouteChain(
+      primary: 'local-asr-system',
+      fallbacks: ['local-sensevoice', 'local-whisper', 'local-stt', 'siliconflow', 'unisound'],
+    ),
+    tts: RouteChain(primary: 'local-tts', fallbacks: ['local-tts-sherpa']),
     realtime: RouteChain(),
     llm: RouteChain(primary: '', fallbacks: ['modelscope', 'siliconflow', 'unisound', 'xfyun']),
     embed: RouteChain(primary: 'local-embed', fallbacks: ['siliconflow']),
@@ -336,10 +351,88 @@ class ProviderSettings {
       return ProviderSettings.defaults();
     }
     try {
-      return ProviderSettings.fromJson(jsonDecode(text));
+      return _migrateAsrAccounts(_migrateTtsDefault(_migrateAsrDefault(ProviderSettings.fromJson(jsonDecode(text)))));
     } catch (_) {
       return ProviderSettings.defaults();
     }
+  }
+
+  /// The ASR chains an older build persisted by default, newest first. An
+  /// untouched routing still looks like one of these, so an upgrade can move it
+  /// to the current default without overruling a choice the reader made.
+  ///
+  /// - 2026-12-08 default: `local-sensevoice` first, whisper fallback, then the
+  ///   two domestic cloud cards.
+  /// - pre-2026-12-08 default: `local-stt` first with the same cloud fallbacks.
+  static const _legacyAsrChains = [
+    ['local-sensevoice', 'local-whisper', 'local-stt', 'siliconflow', 'unisound'],
+    ['local-stt', 'siliconflow', 'unisound'],
+  ];
+
+  /// Applies the 2026-12-09 "reuse the phone's system capability first" default
+  /// to an install whose ASR chain is still a stored default (either legacy
+  /// shape). Any other chain is an explicit choice and is left alone (fresh
+  /// installs already decode to the new default).
+  static ProviderSettings _migrateAsrDefault(ProviderSettings settings) {
+    final chain = settings.routing.asr.chain;
+    final untouched = _legacyAsrChains.any((legacy) {
+      if (chain.length != legacy.length) return false;
+      for (var i = 0; i < chain.length; i++) {
+        if (chain[i] != legacy[i]) return false;
+      }
+      return true;
+    });
+    if (!untouched) return settings;
+    // Only ASR moves: a reader may have set TTS/LLM/etc. while leaving ASR at a default.
+    final defaults = ProviderRouting.localDefaults();
+    return settings.copyWith(routing: settings.routing.copyWith(asr: defaults.asr));
+  }
+
+  /// The TTS chains an older build persisted by default. `unisound` was the cloud
+  /// TTS fallback until the 2026-12-09 owner decision that a cloud voice is never
+  /// the phone's default: an untouched routing drops them. Any other chain — a
+  /// reader's own choice, or one that already put local voices first — is left alone.
+  static const _legacyTtsChains = [
+    ['local-tts', 'local-tts-sherpa', 'unisound'],
+    ['local-tts', 'unisound'],
+  ];
+
+  static ProviderSettings _migrateTtsDefault(ProviderSettings settings) {
+    final chain = settings.routing.tts.chain;
+    final untouched = _legacyTtsChains.any((legacy) {
+      if (chain.length != legacy.length) return false;
+      for (var i = 0; i < chain.length; i++) {
+        if (chain[i] != legacy[i]) return false;
+      }
+      return true;
+    });
+    if (!untouched) return settings;
+    // Only TTS moves: a reader may have set ASR/LLM/etc. while leaving TTS at a default.
+    final defaults = ProviderRouting.localDefaults();
+    return settings.copyWith(routing: settings.routing.copyWith(tts: defaults.tts));
+  }
+
+  /// Key-free cards every install is expected to hold. Cards a build adds after
+  /// an install's settings JSON was first written are otherwise never seeded:
+  /// `defaults()` only runs on a fresh install, and `fromJson` keeps whatever
+  /// account list the file already had. A chain naming such a card then resolves
+  /// to nothing — `resolve()` skips an id with no account row.
+  ///
+  /// `local-asr-system` is the case that surfaced this (defect D-B6-1): the
+  /// 2026-12-09 default made it the ASR primary, but upgraded phones kept the
+  /// old account list, so the system recognizer was never called and every
+  /// entry fell straight to SenseVoice. Backfill only the key-free cards that
+  /// are missing; a reader's other accounts, and every chain choice, are left
+  /// untouched.
+  static const _seedableKeyFreeCards = ['local-asr-system'];
+
+  static ProviderSettings _migrateAsrAccounts(ProviderSettings settings) {
+    final present = {for (final a in settings.accounts) a.id};
+    final missing = [
+      for (final id in _seedableKeyFreeCards)
+        if (!present.contains(id) && descriptorOf(id)?.requiresKey == false) ProviderAccount(id: id),
+    ];
+    return missing.isEmpty ? settings : settings.copyWith(accounts: [...settings.accounts, ...missing]);
   }
 }
 

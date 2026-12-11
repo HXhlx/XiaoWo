@@ -205,6 +205,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('provider_model_download_local-sensevoice')), findsNothing);
 
+    // Picking an ASR engine persists the route immediately (D-B6-7): the PUT
+    // reaches the fake without pressing Save. Before the fix only the button
+    // saved, so leaving the page silently discarded the new primary.
+    expect(savedBody, isNotNull, reason: 'selecting an engine saves the route immediately');
+    final pick = jsonDecode(savedBody!) as Map<String, dynamic>;
+    expect((pick['routing'] as Map)['asr']['primary'], 'local-sensevoice',
+        reason: 'the picked engine is the new primary');
+    expect((pick['routing'] as Map)['asr']['fallbacks'], contains('local-whisper'),
+        reason: 'the old primary stays as a fallback (D-B3-5)');
+
     // The local engine dropdown can be cleared back to "no local engine".
     await tester.tap(find.byKey(const ValueKey('provider_local_tts')));
     await tester.pumpAndSettle();
@@ -217,13 +227,15 @@ void main() {
     // No key yet, so the card must not list models.
     expect(find.byKey(const ValueKey('provider_model_minimax_asr')), findsNothing);
 
-    // The picked local engine becomes the ASR primary route on save.
+    // The picked local engine becomes the ASR primary route on save, and the
+    // previous primary stays as a fallback rather than being dropped (D-B3-5).
     await tester.ensureVisible(find.byKey(const ValueKey('provider_cards_save')));
     await tester.tap(find.byKey(const ValueKey('provider_cards_save')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     final saved = jsonDecode(savedBody!) as Map<String, dynamic>;
     expect((saved['routing'] as Map)['asr']['primary'], 'local-sensevoice');
+    expect((saved['routing'] as Map)['asr']['fallbacks'], contains('local-whisper'));
     expect((saved['routing'] as Map).containsKey('tts'), isFalse, reason: '清除选择 removes the route');
   });
 }

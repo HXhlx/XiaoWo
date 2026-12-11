@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -23,10 +22,6 @@ import 'package:omi/models/subscription.dart';
 import 'package:omi/models/transcription_allowance.dart';
 import 'package:omi/pages/conversations/home/home_prompt_slot.dart';
 import 'package:omi/pages/home/widgets/free_minutes_row.dart';
-import 'package:omi/pages/paywall/paywall_pacing.dart';
-import 'package:omi/pages/paywall/trial_paywall_page.dart';
-import 'package:omi/pages/paywall/value_moment_paywall.dart';
-import 'package:omi/pages/settings/widgets/plans_sheet.dart';
 import 'package:omi/providers/home_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/ui/ui.dart';
@@ -82,7 +77,6 @@ UserSubscriptionResponse _response({
   int? allowanceLeft,
   HeldAudioSummary? held,
   bool prepaidCodeRedeem = false,
-  PlayBillingConfig? playBilling,
 }) {
   final used = usedSeconds ?? limit * percent ~/ 100;
   final sends = !noOffer && (offer != null || (used * 2 >= limit && used < limit));
@@ -98,7 +92,6 @@ UserSubscriptionResponse _response({
     trialEligible: trialEligible,
     heldAudio: held,
     prepaidCodeRedeem: prepaidCodeRedeem,
-    playBilling: playBilling,
     transcriptionAllowance: used >= limit
         ? const TranscriptionAllowanceSnapshot(
             mode: 'on_device', reason: 'plan_allowance_exhausted', remainingSeconds: 0)
@@ -166,7 +159,6 @@ ServerConversation _conversation(ConversationSource source) => ServerConversatio
     );
 
 final _row = find.byKey(const ValueKey('free_minutes_row'));
-final _upgrade = find.byKey(const ValueKey('free_minutes_upgrade'));
 final _dismiss = find.byKey(const ValueKey('free_minutes_dismiss'));
 const _half = '150 of 300 free minutes used';
 const _most = '210 of 300 free minutes used';
@@ -209,29 +201,6 @@ class _Store extends InMemorySharedPreferencesStore {
     }
     return super.setValue(valueType, key, value);
   }
-}
-
-/// A provider whose plans sheet has prices to show without a server.
-class _PlansUsage extends UsageProvider {
-  _PlansUsage({required super.subscriptionRequest}) {
-    debugSetAvailablePlans({
-      'plans': [
-        for (final (interval, amount, price) in [('year', 26991, r'$269.91/yr'), ('month', 2999, r'$29.99/mo')])
-          {
-            'id': 'price_unlimited_v2_$interval',
-            'plan_id': 'unlimited_v2',
-            'title': 'Omi Pro',
-            'interval': interval,
-            'unit_amount': amount,
-            'price_string': price,
-            'is_active': false,
-          },
-      ],
-    });
-  }
-
-  @override
-  Future<void> loadAvailablePlans() async {}
 }
 
 class _Home {
@@ -293,7 +262,6 @@ void main() {
   setUp(() async {
     _now = DateTime.utc(2026, 12, 10, 15);
     FreeMinutesRow.resetSession();
-    PaywallPacing.resetSession();
     AnalyticsManager.resetForTesting();
     SharedPreferences.setMockInitialValues({});
     store = _Store({
@@ -405,28 +373,6 @@ void main() {
       const waiting = CloudHeldAudio(count: 2, seconds: 900);
       expect(_warning(_response(percent: 70).withCloudHeldAudio(waiting)), isNull);
       expect(_warning(_response(percent: 70).withCloudHeldAudio(null)), isNotNull);
-    });
-  });
-
-  // Google Play's plans put the code entry under Subscribe, so the row is not shown on a build that
-  // sells there: its Upgrade never puts a paid button ahead of a code the reader already bought.
-  test('a build that sells through Google Play shows no row; the same answer elsewhere does', () {
-    const play = PlayBillingConfig(
-      productId: 'omi_pro',
-      basePlans: {'monthly': 'month', 'yearly': 'year'},
-      trialOfferId: 'trial-7d',
-      obfuscatedAccountId: 'acct-hash',
-    );
-    withClock(Clock(() => _now), () {
-      debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      try {
-        expect(_warning(_response(percent: 70, playBilling: play)), isNull);
-        expect(_warning(_response(percent: 70)), _step(70), reason: 'Android buying on Stripe');
-        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-        expect(_warning(_response(percent: 70, playBilling: play)), _step(70), reason: 'Play is Android only');
-      } finally {
-        debugDefaultTargetPlatformOverride = null;
-      }
     });
   });
 
@@ -663,28 +609,6 @@ void main() {
       expect(_step(50).due(ownsOmi: true), isTrue);
     });
 
-    test('not within the paywall pacing window', () {
-      PaywallPacing.markShown(now: DateTime.now().subtract(const Duration(hours: 71)));
-      expect(_step(50).due(ownsOmi: true), isFalse);
-      PaywallPacing.markShown(now: DateTime.now().subtract(const Duration(hours: 73)));
-      expect(_step(50).due(ownsOmi: true), isTrue);
-    });
-
-    test('not while another paywall is on its way to the screen', () async {
-      // An automatic offer decided to open; its page has not drawn yet.
-      final page = Completer<void>();
-      final opening = PaywallPacing.present(() => page.future);
-      expect(_step(70).due(ownsOmi: true), isFalse);
-      PaywallPacing.markShown(now: DateTime.now().subtract(const Duration(hours: 73)));
-      expect(_step(70).due(ownsOmi: true), isTrue, reason: 'the paywall recorded itself; this one is long ago');
-      page.complete();
-      await opening;
-
-      // One that ends without ever showing a paywall holds nothing afterwards.
-      await PaywallPacing.present(() async {});
-      expect(_step(70).due(ownsOmi: true), isTrue);
-    });
-
     test('not while the automatic Home trial offer is still waiting for its turn', () {
       SharedPreferencesUtil().homeTrialSheetPending = true;
       expect(_step(70).due(ownsOmi: true), isFalse);
@@ -718,8 +642,6 @@ void main() {
       expect(prefs.btDevice.id, 'CC:DD', reason: 'the other wearable is the selected one');
       expect(FreeMinutesWarning.ownsOmi(null), isTrue);
       expect(_step(50).due(ownsOmi: FreeMinutesWarning.ownsOmi(null)), isTrue);
-      // The first-summary paywall keeps its own audience: the selected wearable.
-      expect(ValueMomentPaywall.pairedOmi(), isFalse);
 
       await prefs.btDeviceForget('AA:BB');
       expect(FreeMinutesWarning.ownsOmi(null), isFalse, reason: 'the 小蜗 was forgotten');
@@ -739,7 +661,7 @@ void main() {
     expect(analytics.events.last.$2['source'], 'free_minutes_warning');
   });
 
-  at('40% shows nothing; 50% shows the real numbers, the local reset day and a quiet Upgrade', (tester) async {
+  at('40% shows nothing; 50% shows the real numbers and the local reset day', (tester) async {
     await _pump(tester, response: _response(percent: 40));
     expect(_row, findsNothing);
 
@@ -747,8 +669,6 @@ void main() {
     expect(find.text(_half), findsOneWidget);
     // The month ends at a UTC midnight; the row shows the day that is on this phone.
     expect(find.text('Resets ${DateFormat.MMMd('en').format(DateTime.utc(2027, 1, 1).toLocal())}'), findsOneWidget);
-    expect(tester.widget<OmiButton>(_upgrade).variant, OmiButtonVariant.secondary);
-    expect(tester.widget<OmiButton>(_upgrade).size, OmiButtonSize.compact);
     expect(tester.getSize(_dismiss).shortestSide, greaterThanOrEqualTo(44));
     expect(tester.widget<Text>(find.text(_half)).style?.fontSize, OmiType.body.fontSize);
     // An ambient row: no card, tile or border of its own behind the text.
@@ -822,13 +742,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
     expect(await events(tester), isEmpty, reason: 'Home is covered');
-    expect(PaywallPacing.homeOfferSeen, isFalse);
 
     navigator.pop();
     await tester.pumpAndSettle();
     expect(find.text(_half), findsOneWidget);
     expect(await events(tester), [('Plan Minutes Warning Shown', 50)]);
-    expect(PaywallPacing.homeOfferSeen, isTrue);
   });
 
   at('Shown waits for Home\'s tab and for the app to be in the foreground', (tester) async {
@@ -862,77 +780,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(_row, findsNothing);
   });
-
-  at('Upgrade sends Tapped at the tap, opens the plans once, and the step does not return', (tester) async {
-    final home = await _pump(tester);
-    await tester.tap(_upgrade);
-    expect((await events(tester)).last, ('Plan Minutes Warning Tapped', 50));
-    await tester.pump();
-
-    expect(home.opened, hasLength(1));
-    expect(home.opened.single.mounted, isTrue, reason: 'the opener outlives the row');
-    expect(_row, findsNothing);
-
-    home.usage.debugSetSubscription(_response(percent: 55));
-    await tester.pump();
-    expect(_row, findsNothing);
-  });
-
-  at('Upgrade looks again at the tap: an ended month or a paywall just shown opens nothing', (tester) async {
-    final home = await _pump(tester);
-    // The month ends between the frame that drew the row and the tap.
-    _now = DateTime.utc(2027, 1, 1, 0, 0, 1);
-    await tester.tap(_upgrade);
-    await tester.pump();
-    expect(home.opened, isEmpty);
-    expect(_row, findsNothing);
-    expect(SharedPreferencesUtil().getString('freeMinutesWarningAnswered:free-owner'), '$_december:50',
-        reason: 'the answer is for the month the row showed, not the one on the clock');
-
-    _now = DateTime.utc(2026, 12, 10, 15);
-    FreeMinutesRow.resetSession();
-    await SharedPreferencesUtil().remove('freeMinutesWarningAnswered:free-owner');
-    await tester.pumpWidget(const SizedBox());
-    final again = await _pump(tester);
-    expect(_row, findsOneWidget);
-    // Another surface showed a paywall and its tick has not rebuilt Home yet.
-    await SharedPreferencesUtil().saveInt('paywallLastShownMs:free-owner', DateTime.now().millisecondsSinceEpoch);
-    await tester.tap(_upgrade);
-    await tester.pump();
-    expect(again.opened, isEmpty);
-    expect(_row, findsNothing);
-  });
-
-  // The trial page is the shipped paywall arm. The row does not go through the arms: a reader whose
-  // 小蜗 came with a year they have not applied must meet a code entry before a paid button.
-  for (final redeem in [true, false]) {
-    at(
-        'the default Upgrade opens the native plans with a code action above the paid button '
-        '(${redeem ? 'no-card redemption' : 'promo code field'})', (tester) async {
-      tester.view.physicalSize = const Size(430, 2400);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final response = _response(prepaidCodeRedeem: redeem);
-      final usage = _PlansUsage(subscriptionRequest: () async => response)..debugSetSubscription(response);
-      addTearDown(usage.dispose);
-      expect(usage.canRedeemPrepaidCode, redeem);
-      await _pump(tester, usage: usage, open: FreeMinutesRow.open);
-
-      await tester.tap(_upgrade);
-      for (var i = 0; i < 20; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(find.byType(TrialPaywallPage), findsNothing);
-      expect(tester.widget<PlansSheet>(find.byType(PlansSheet)).analyticsSource, 'free_minutes_warning');
-      final code = redeem ? find.byKey(const ValueKey('prepaid_code_entry')) : find.text('Promo code');
-      final paid = find.byKey(const ValueKey('plans_sheet_upgrade_button'));
-      expect(code, findsOneWidget);
-      expect(paid, findsOneWidget);
-      expect(tester.getRect(code).bottom, lessThanOrEqualTo(tester.getRect(paid).top));
-      expect(_row, findsNothing);
-    });
-  }
 
   at('the X opens nothing; Dismissed is counted once the row has left; 70% and next month return', (tester) async {
     final home = await _pump(tester);
@@ -1025,76 +872,15 @@ void main() {
     expect(find.text(_half), findsOneWidget);
   });
 
-  at('the row leaves when any paywall appears, and stays away for the pacing window', (tester) async {
-    final home = await _pump(tester);
-    expect(_row, findsOneWidget);
-
-    PaywallPacing.markShown();
-    await tester.pump();
-    expect(_row, findsNothing);
-
-    home.usage.notifyListeners();
-    await tester.pump();
-    expect(_row, findsNothing);
-  });
-
-  at('a waiting automatic Home trial offer goes first: no row, no Shown, until it has had its turn', (tester) async {
+  at('a waiting automatic Home trial offer goes first: no row and no Shown until it has had its turn', (tester) async {
     SharedPreferencesUtil().homeTrialSheetPending = true;
     final home = await _pump(tester, response: _response(percent: 70));
     expect(_row, findsNothing);
     expect(await events(tester), isEmpty);
-    expect(PaywallPacing.homeOfferSeen, isFalse);
 
-    // The trial sheet opens: it records itself like every paywall.
     SharedPreferencesUtil().homeTrialSheetPending = false;
-    PaywallPacing.markShown();
-    await tester.pump();
-    await tester.pump();
-    home.usage.notifyListeners();
-    await tester.pump();
-    expect(_row, findsNothing, reason: 'one paywall prompt this session, and the pacing window after it');
-    expect(await events(tester), isEmpty);
-  });
-
-  at('largest text stacks Upgrade under the copy, on screen, in light and dark', (tester) async {
-    tester.view.physicalSize = const Size(402, 874);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    for (final brightness in Brightness.values) {
-      await _pump(tester, textScale: 3.2, brightness: brightness);
-      expect(tester.takeException(), isNull);
-      final title = tester.getRect(find.text(_half));
-      final upgrade = tester.getRect(_upgrade);
-      expect(upgrade.top, greaterThanOrEqualTo(title.bottom));
-      expect(upgrade.right, lessThanOrEqualTo(402));
-      expect(tester.getRect(_dismiss).right, lessThanOrEqualTo(402));
-    }
-  });
-
-  at('Upgrade sits beside the copy while the sentence fits in two lines, and under it when it does not', (
-    tester,
-  ) async {
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    // The test font is one em a letter: the English sentence needs a wide row to stay in two lines.
-    tester.view.physicalSize = const Size(900, 874);
-    await _pump(tester);
-    var title = tester.getRect(find.text(_half)), upgrade = tester.getRect(_upgrade);
-    expect(upgrade.left, greaterThanOrEqualTo(title.right));
-    expect(upgrade.center.dy, inInclusiveRange(title.top, tester.getRect(_row).bottom));
-    expect(title.height, lessThan(OmiType.body.fontSize! * 3), reason: 'two lines at most');
-
-    // The same sentence at phone width would take more lines beside the button than under it.
-    tester.view.physicalSize = const Size(402, 874);
-    await _pump(tester);
-    expect(tester.takeException(), isNull);
-    title = tester.getRect(find.text(_half));
-    upgrade = tester.getRect(_upgrade);
-    expect(upgrade.top, greaterThanOrEqualTo(title.bottom));
-    expect(title.right, greaterThan(upgrade.left), reason: 'the copy has the row to itself');
-    expect(tester.getRect(_dismiss).size, const Size(44, 44));
+    await _pump(tester, usage: home.usage);
+    expect(find.text(_most), findsOneWidget);
   });
 
   at('long locales wrap without overflow at phone width, and Arabic mirrors the row', (tester) async {
@@ -1106,8 +892,7 @@ void main() {
       await _pump(tester, locale: locale, response: _response(percent: 70));
       expect(tester.takeException(), isNull, reason: locale.languageCode);
       expect(_row, findsOneWidget);
-      final close = tester.getCenter(_dismiss).dx, action = tester.getCenter(_upgrade).dx;
-      expect(close < action, locale.languageCode == 'ar', reason: 'the X is at the end of the row');
+      expect(tester.getSize(_dismiss).shortestSide, greaterThanOrEqualTo(44), reason: 'the X stays a reachable target');
     }
   });
 }

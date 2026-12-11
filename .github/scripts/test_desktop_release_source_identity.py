@@ -72,8 +72,11 @@ class DesktopReleaseSourceIdentityTests(unittest.TestCase):
 
     def _git(self, repository: Path, *args: str) -> str:
         environment = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
+        # A developer machine may carry a global core.hooksPath dispatcher whose
+        # scripts/ does not exist in this fixture repo; commit would exec it.
+        isolated = ["-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false"]
         return subprocess.run(
-            ["git", "-C", str(repository), *args],
+            ["git", "-C", str(repository), *isolated, *args],
             check=True,
             text=True,
             stdout=subprocess.PIPE,

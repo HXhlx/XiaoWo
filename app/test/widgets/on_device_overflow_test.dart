@@ -6,12 +6,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/l10n/app_localizations.dart';
-import 'package:omi/models/subscription.dart';
 import 'package:omi/pages/on_device/on_device_at_cap_sheet.dart';
 import 'package:omi/pages/on_device/on_device_components.dart';
 import 'package:omi/pages/on_device/on_device_provenance_section.dart';
@@ -19,9 +17,7 @@ import 'package:omi/pages/on_device/on_device_queue_banner.dart';
 import 'package:omi/pages/on_device/on_device_schedule_page.dart';
 import 'package:omi/pages/on_device/on_device_settings_page.dart';
 import 'package:omi/pages/on_device/on_device_setup_page.dart';
-import 'package:omi/pages/settings/usage_page.dart';
 import 'package:omi/models/plan_storefront.dart';
-import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/services/on_device/on_device_model.dart';
 import 'package:omi/services/on_device/on_device_provenance.dart';
 import 'package:omi/services/on_device/on_device_schedule_policy.dart';
@@ -30,7 +26,7 @@ import 'package:omi/services/on_device/on_device_transcription_controller.dart';
 import 'package:omi/services/on_device/phone_power_source.dart';
 
 import '../support/on_device_fakes.dart';
-import 'storefront_plans_content_test.dart' as renders;
+import '../support/sheet_render.dart' as renders;
 
 final l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -171,19 +167,16 @@ void main() {
       expect(find.byKey(const Key('on_device_transcribe_now')), findsNothing);
     });
 
-    testWidgets('no model yet: finish setup, with download and upgrade', (tester) async {
+    testWidgets('no model yet: finish setup, with download', (tester) async {
       var setUps = 0;
-      var upgrades = 0;
       await pumpBanner(
         tester,
         _controller(status: const OnDeviceModelStatus(phase: OnDeviceModelPhase.notDownloaded)),
         onSetUp: () => setUps++,
-        onUpgrade: () => upgrades++,
       );
       expect(find.text(l10n.onDeviceFinishSetupTitle), findsOneWidget);
       await tester.tap(find.byKey(const Key('on_device_finish_setup_download')));
-      await tester.tap(find.byKey(const Key('on_device_finish_setup_upgrade')));
-      expect((setUps, upgrades), (1, 1));
+      expect(setUps, 1);
     });
 
     testWidgets('no model and not chosen: only shown once live hours are used', (tester) async {
@@ -377,10 +370,8 @@ void main() {
       return controller;
     }
 
-    testWidgets('shows the meter, schedule, model and waiting audio', (tester) async {
-      await pumpSettings(tester);
-      expect(find.text('80% used · about 3 hours of recording left · resets Nov 1'), findsOneWidget);
-      expect(find.text('Get more usage'), findsOneWidget);
+    testWidgets('shows the schedule, model and waiting audio', (tester) async {
+      final controller = await pumpSettings(tester);
       expect(find.text(l10n.onDeviceScheduleCharging), findsOneWidget);
       expect(find.text(l10n.onDeviceSummariesCloud), findsOneWidget);
       await tester.scrollUntilVisible(find.text(l10n.onDeviceMegabytes('180')), 200);
@@ -432,59 +423,6 @@ void main() {
       expect(find.text(l10n.onDeviceSaveLiveHours), findsOneWidget);
     });
 
-    testWidgets('hides get more usage unless the plans sheet is available', (tester) async {
-      final controller = _controller();
-      await _pump(
-        tester,
-        OnDeviceSettingsView(
-          controller: controller,
-          usage: const StorefrontUsage(
-            kind: 'usage_budget',
-            percent: 80,
-            meterLine: '80% used · resets Nov 1',
-            moreLabel: 'Get more usage',
-          ),
-          plansSheetAvailable: false,
-          showSaveUsage: false,
-          pendingSeconds: 0,
-          pendingBytes: 0,
-          onGetMoreUsage: () => fail('legacy usage page must not open from this row'),
-        ),
-        page: true,
-      );
-      expect(find.byKey(const Key('on_device_settings_more_usage')), findsNothing);
-    });
-
-    testWidgets('get more usage does not open the legacy usage page', (tester) async {
-      final usage = UsageProvider()
-        ..debugSetSubscription(UserSubscriptionResponse(
-          subscription: Subscription(plan: PlanType.unlimited, status: SubscriptionStatus.active),
-          transcriptionSecondsUsed: 0,
-          transcriptionSecondsLimit: 0,
-          wordsTranscribedUsed: 0,
-          wordsTranscribedLimit: 0,
-          insightsGainedUsed: 0,
-          insightsGainedLimit: 0,
-          showSubscriptionUi: false,
-        ));
-      await tester.pumpWidget(ChangeNotifierProvider<UsageProvider>.value(
-        value: usage,
-        child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Builder(
-            builder: (context) => TextButton(
-              onPressed: () => openOnDeviceUsagePlans(context),
-              child: const Text('more'),
-            ),
-          ),
-        ),
-      ));
-      await tester.tap(find.text('more'));
-      await tester.pumpAndSettle();
-      expect(find.byType(UsagePage), findsNothing);
-    });
-
     testWidgets('unknown engine hides model rows and does not open Parakeet setup', (tester) async {
       final model = FakeOnDeviceModel(const OnDeviceModelStatus(phase: OnDeviceModelPhase.notDownloaded), null, false);
       model.beforeRefresh = () async {
@@ -522,34 +460,6 @@ void main() {
       expect(find.byType(OnDeviceSetupPage), findsNothing);
       expect(model.engine, 'speech_analyzer');
       expect(model.downloads, 1);
-    });
-
-    testWidgets('a spanish device shows the backend meter and get more usage', (tester) async {
-      final controller = _controller();
-      await tester.pumpWidget(MaterialApp(
-        locale: const Locale('es'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: OnDeviceSettingsView(
-          controller: controller,
-          usage: const StorefrontUsage(
-            kind: 'usage_budget',
-            percent: 80,
-            resetLabel: 'resets Nov 1',
-            meterLine: '80% used · about 3 hours of recording left · resets Nov 1',
-            hoursLeft: 3,
-            moreLabel: 'Get more usage',
-          ),
-          plansSheetAvailable: true,
-          showSaveUsage: false,
-          pendingSeconds: 0,
-          pendingBytes: 0,
-          onGetMoreUsage: () {},
-        ),
-      ));
-      await tester.pump();
-      expect(find.text('80% used · about 3 hours of recording left · resets Nov 1'), findsOneWidget);
-      expect(find.text('Get more usage'), findsOneWidget);
     });
 
     testWidgets('detection failure offers retry and hides the speech model', (tester) async {
@@ -683,82 +593,6 @@ void main() {
       expect(model.engine, 'parakeet_v2');
       expect(model.detectionFailed, isFalse);
       expect(find.byType(OnDeviceSetupPage), findsOneWidget);
-    });
-  });
-
-  group('queue banner plans sheet', () {
-    test('get more usage stays hidden unless the plans sheet can open', () {
-      expect(
-        onDeviceMoreUsageTitle(
-          plansSheetAvailable: false,
-          moreLabel: 'Get more usage',
-        ),
-        isNull,
-      );
-      expect(
-        onDeviceMoreUsageTitle(
-          plansSheetAvailable: true,
-          moreLabel: 'Get more usage',
-        ),
-        'Get more usage',
-      );
-      expect(
-        onDeviceMoreUsageTitle(
-          plansSheetAvailable: true,
-          moreLabel: 'Obtén más uso',
-        ),
-        'Obtén más uso',
-      );
-    });
-
-    testWidgets('finish setup hides get more usage when the sheet label is withheld', (tester) async {
-      final controller = _controller(status: const OnDeviceModelStatus(phase: OnDeviceModelPhase.notDownloaded));
-      await _pump(
-        tester,
-        OnDeviceQueueBannerView(
-          controller: controller,
-          pendingSeconds: 120,
-          atCap: true,
-          onSetUp: () {},
-          moreLabel: onDeviceMoreUsageTitle(
-            plansSheetAvailable: false,
-            moreLabel: 'Get more usage',
-          ),
-          onGetMoreUsage: () {},
-        ),
-      );
-      expect(find.byKey(const Key('on_device_finish_setup_download')), findsOneWidget);
-      expect(find.byKey(const Key('on_device_finish_setup_upgrade')), findsNothing);
-    });
-
-    testWidgets('upgrade from the banner does not open the legacy usage page', (tester) async {
-      final usage = UsageProvider()
-        ..debugSetSubscription(UserSubscriptionResponse(
-          subscription: Subscription(plan: PlanType.unlimited, status: SubscriptionStatus.active),
-          transcriptionSecondsUsed: 0,
-          transcriptionSecondsLimit: 0,
-          wordsTranscribedUsed: 0,
-          wordsTranscribedLimit: 0,
-          insightsGainedUsed: 0,
-          insightsGainedLimit: 0,
-          showSubscriptionUi: false,
-        ));
-      await tester.pumpWidget(ChangeNotifierProvider<UsageProvider>.value(
-        value: usage,
-        child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Builder(
-            builder: (context) => TextButton(
-              onPressed: () => openOnDeviceUpgrade(context),
-              child: const Text('more'),
-            ),
-          ),
-        ),
-      ));
-      await tester.tap(find.text('more'));
-      await tester.pumpAndSettle();
-      expect(find.byType(UsagePage), findsNothing);
     });
   });
 }

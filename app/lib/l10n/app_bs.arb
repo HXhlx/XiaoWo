@@ -917,10 +917,6 @@
     "@remembering": {
         "description": "Remembering stat title"
     },
-    "unlimitedPlan": "Omi Pro",
-    "@unlimitedPlan": {
-        "description": "Unlimited plan name"
-    },
     "managePlan": "Upravljaj planom",
     "@managePlan": {
         "description": "Manage plan button"
@@ -956,20 +952,6 @@
     "upgrade": "Nadogradi",
     "@upgrade": {
         "description": "Upgrade button"
-    },
-    "upgradeToUnlimited": "Nadogradi na Omi Pro",
-    "@upgradeToUnlimited": {
-        "description": "Message shown on locked memory items"
-    },
-    "basicPlanDesc": "Vaš plan uključuje {limit} besplatnih minuta mesečno. Nadogradite se da postane neograničeno.",
-    "@basicPlanDesc": {
-        "description": "Basic plan description",
-        "placeholders": {
-            "limit": {
-                "type": "int",
-                "example": "60"
-            }
-        }
     },
     "shareStatsMessage": "Dele svoje 小蜗 statistike! (omi.me - vaš AI asistent koji je uvek dostupan)",
     "@shareStatsMessage": {
@@ -3225,6 +3207,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "Nije moguće reproducirati pregled glasa: {error}",
     "preview": "Pregled",
     "@preview": {
         "description": "Section title for app preview images"
@@ -5047,10 +5030,6 @@
     "@upgradeAlreadyScheduled": {
         "description": "Message when upgrade is already scheduled"
     },
-    "youAreOnUnlimitedPlan": "Vi ste na Neograničenom planu.",
-    "@youAreOnUnlimitedPlan": {
-        "description": "Message showing user is on unlimited plan"
-    },
     "planEndedOn": "Vaš plan je završio {date}.\nPonovno se pretplatite sada - bit ćete odmah naplaćeni za novi period naplate.",
     "@planEndedOn": {
         "description": "Message when plan has ended",
@@ -5088,10 +5067,6 @@
             }
         }
     },
-    "unlimitedConversations": "Neograničeni razgovori",
-    "@unlimitedConversations": {
-        "description": "Feature: unlimited conversations"
-    },
     "askOmiAnything": "Pitajte 小蜗ja bilo što o svojoj životu",
     "@askOmiAnything": {
         "description": "Feature: ask 小蜗 anything"
@@ -5115,10 +5090,6 @@
     "checkConnectionTryAgain": "Provjerite vezu i pokušajte ponovo.",
     "@checkConnectionTryAgain": {
         "description": "Message to check connection"
-    },
-    "useFreePlan": "Koristi besplatni plan",
-    "@useFreePlan": {
-        "description": "Button to use free plan"
     },
     "continueText": "Nastavi",
     "@continueText": {
@@ -5488,7 +5459,7 @@
     "@on": {
         "description": "Toggle state label when enabled"
     },
-    "storeAudioDescription": "Nedavni razgovori odmah se puštaju s telefona. 小蜗 čuva posljednjih 7 dana, do 2 GB, i uvijek čuva zvuk koji još nije otpremljen. Izaberite „Uvijek“ da biste čuvali sve.",
+    "storeAudioDescription": "Nedavni razgovori odmah se puštaju s telefona. U postavkama odaberite koliko dana čuvati (1, 3, 7, 14 ili 30; 7 po defaultu), uz ograničenje od 2 GB. Zvuk koji još nije otpremljen nikada se ne briše.",
     "@storeAudioDescription": {
         "description": "storeAudioDescription label"
     },
@@ -10324,7 +10295,6 @@
     "syncCustomSttWarningMessage": "Koristite vlastiti provajder transkripcije. Sinkronizacija ovih snimaka transkribuje ih na 小蜗 serverima i broje se u limit transkripcije vašeg plana.",
     "chestCameraTitle": "Kamera za prsa",
     "chestCameraDescription": "Tokom snimanja, svakih 30 sekundi tiho uslikaj jednu fotografiju zadnjom kamerom za AI opis scene",
-    "chestCameraVideoTitle": "Video režim",
     "chestCameraVideoDescription": "Umjesto fotografija, snimi klip od 30 sekundi svaki put; prvi kadar ide kao ključni okvir s preciznom vremenskom oznakom za poravnanje rečenica",
     "transcribeLaterTitle": "Transkripcija kasnije",
     "transcribeLaterDescription": "Snimajte sada, transkribujte kada želite. Do tada zvuk ostaje na vašem telefonu.",
@@ -11157,16 +11127,6 @@
     "syncCardDownloadPercentSpeed": "{percent}% · {speed} KB/s",
     "showOnLockScreen": "Prikaži na zaključanom ekranu",
     "accountDeletionInProgressSignInAgain": "Ovaj račun se briše. Prijavite se drugim računom ili sačekajte nekoliko minuta i pokušajte ponovo.",
-    "onboardingSetupTitle": "Postavljamo tvoj 小蜗",
-    "onboardingSetupSubtitle": "Daj 小蜗ju trenutak da se prilagodi",
-    "onboardingSetupStepWorkspace": "Pripremamo tvoj radni prostor",
-    "onboardingSetupStepLanguage": "Prilagođavamo transkripciju tvom jeziku",
-    "onboardingSetupStepMemory": "Postavljamo tvoju memoriju",
-    "onboardingSetupStepDevices": "Povezujemo tvoje uređaje",
-    "onboardingSetupStepPersonalize": "Personaliziramo tvoje iskustvo",
-    "onboardingRatingPromptTitle": "Uživate li u 小蜗?",
-    "onboardingRatingPromptYes": "Da",
-    "onboardingRatingPromptNo": "Ne",
     "partialRecording": "Djelimičan snimak",
     "importTranscriptFiles": "Datoteke transkripta",
     "importTranscriptFilesDescription": "Odaberite SRT, VTT ili TXT transkripte ili ZIP s njima",
@@ -11384,14 +11344,7 @@
     "reviewProposalConflict": "Ovo se promijenilo nakon što je Dream to predložio, pa ništa nije primijenjeno.",
     "itemLinkListTitle": "{count, plural, =0{Nema stavki} =1{1 stavka} other{{count} stavki}}",
     "paywallRecommended": "Preporučeno",
-    "paywallNoPlans": "Plans aren't available right now. Try again in a minute.",
-    "paywallOtherPlans": "Pogledaj sve planove",
-    "paywallComparePlans": "Pogledaj planove",
-    "paywallYourPlan": "Vaš plan",
     "paywallNotNow": "Ne sada",
-    "paywallTryAgain": "Try again",
-    "paywallManageBilling": "Manage billing",
-    "paywallLoadError": "Couldn't load plans. Check your connection and try again.",
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
@@ -11434,44 +11387,7 @@
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
     "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
-    "paywallOutlineHeadline": "Nikad više ne propustite nijednu riječ.",
     "billingRecurringPrice": "{price}{interval, select, year{/godina} other{/mjesec}}",
-    "billingTrialPrice": "{days} dana besplatno, zatim {price}{interval, select, year{/godina} other{/mjesec}}",
-    "paywallTrialBrand": "Omi Pro",
-    "paywallTrialHeadline": "Evo kako funkcioniše vaše besplatno probno razdoblje.",
-    "paywallTrialSlideSummariesTitle": "Neograničeni sažeci, zauvijek sačuvani",
-    "paywallTrialSlideSummariesBody": "Svaki razgovor postaje jasan sažetak sa sljedećim koracima, tako da ništa ne propustite.",
-    "paywallTrialSlideTranscriptionTitle": "Najbolja transkripcija u klasi",
-    "paywallTrialChipDetails": "Hvata više detalja",
-    "paywallTrialChipSpeakers": "Razlikuje govornike",
-    "paywallTrialChipNoise": "Radi u bučnim prostorijama",
-    "paywallTrialChipAccents": "Rukuje akcentima",
-    "paywallTrialChipJargon": "Poznaje vaš žargon i imena",
-    "paywallTrialSlideSpeakersTitle": "Imena govornika, automatski detektovana",
-    "paywallTrialSlideAskTitle": "Neograničena pitanja, kroz svaki razgovor",
-    "paywallTrialBubbleFollowUp": "Napišite prateći email sa ovog sastanka.",
-    "paywallTrialBubbleConflicts": "Ima li sukoba sa onim što je John rekao u utorak?",
-    "paywallTrialBubbleBlockers": "Pronađite sve što bi nas moglo usporiti.",
-    "paywallTrialSlideAppsTitle": "Radi sa vašim omiljenim aplikacijama",
-    "paywallTrialTodayTitle": "Danas",
-    "paywallTrialTodayBody": "Sve u Pro je otključano.",
-    "paywallTrialFreeDaysTitle": "+ {days} dana besplatno",
-    "paywallTrialFreeDaysBody": "{days} dana Omi Pro, na naš račun.",
-    "paywallTrialInDaysTitle": "Za {days} dana",
-    "paywallTrialEndsBody": "Probno razdoblje ističe. Bit ćete naplaćeni osim ako ne otkažete.",
-    "paywallTrialFeatureModels": "Najnoviji AI modeli",
-    "paywallTrialProofLabel": "Šta ljudi kažu",
-    "paywallTrialFeatureAsk": "Unlimited Ask 小蜗",
-    "paywallTrialBilledMonthly": "Naplaćuje se mjesečno",
-    "paywallTrialBilledYearly": "Naplaćuje se godišnje",
-    "paywallTrialCta": "Započnite za {price}",
-    "paywallTrialCodeHint": "Imate Omi Pro kod? Unesite ga na sljedećem ekranu.",
-    "paywallTrialCancelNote": "Otkažite bilo kada. Bez naknada, bez kazni.",
-    "paywallMonthlyFallbackTitle": "Još niste spremni za cijelu godinu?",
-    "paywallMonthlyFallbackTrialBody": "Počnite s mjesečnim planom. Istih {days} dana besplatno, zatim {price} mjesečno. Otkažite bilo kada.",
-    "paywallMonthlyFallbackTrialCta": "Isprobajte mjesečni besplatno",
-    "paywallTrialStarted": "Vaša {days}-dnevna besplatna proba Omi Pro je počela.",
-    "paywallCancelAnytime": "Otkažite bilo kada.",
     "connectAnAgent": "Povežite agenta",
     "connectAnAgentSubtitle": "Preuzmite upit za postavljanje za Claude, ChatGPT, Codex ili bilo kojeg agenta",
     "syncCardSyncingAmount": "Sinhronizacija {amount} zvuka",
@@ -11655,7 +11571,7 @@
     "onDeviceModelInstalled": "Instalirano · {size}",
     "onDeviceModelUnsupported": "Još nije dostupno na ovom telefonu",
     "onDeviceSetupKeepRecording": "Nastavite snimati dok se preuzima. Ništa ne čeka na ovo.",
-    "onDeviceSetupAudioStays": "Zvuk ostaje na vašem telefonu dok se ne prepiše.",
+    "onDeviceSetupAudioStays": "Zvuk se pretvara u tekst na vašem telefonu: prvo sistemski glasovni unos (može koristiti internet), zatim model na uređaju.",
     "onDeviceWifiOnly": "Preuzimaj samo putem Wi-Fi mreže",
     "onDeviceDownloadModel": "Preuzmi govorni model",
     "onDeviceScheduleTitle": "Kada prepisivati",
@@ -11777,15 +11693,9 @@
     "deviceOnboardingAskNowTitle": "Postavite pitanje",
     "deviceOnboardingAskNowSubtitle": "Recite naglas. 小蜗 sluša.",
     "deviceOnboardingPressAgainHint": "Gotovi? Pritisnite dugme ponovo da pošaljete.",
-    "trialUpsellTitle": "Isprobajte Omi Pro besplatno {days} dana",
-    "trialUpsellCardNote": "Dodajte karticu da počnete. Danas ne plaćate ništa.",
-    "trialUpsellRenewalTerms": "Nakon {days} dana počinje plaćeni plan po cijeni ispod, osim ako ranije ne otkažete. Otkažite u „Postavke > Plan & Upotreba“.",
-    "trialUpsellClaim": "Preuzmi probu od {days} dana",
-    "settingsUpgradeTrialSubtitle": "Započnite besplatnu probu od {days} dana",
     "pairingPowerOnTitle": "Uključite svoj 小蜗",
     "pairingPowerOnSubtitle": "Pritisnite dugme jednom i držite ga blizu telefona.",
     "walkthroughBackgroundRecordingNote": "To je to. 小蜗 će nastaviti snimati vaše razgovore u pozadini.",
-    "noThanks": "Ne, hvala",
     "recapInTheBackground": "U pozadini",
     "retentionOfferAccept": "Ostani uz {percent}% popusta",
     "retentionOfferBody": "Ostani i plaćaj {price} mjesečno sljedećih {months} mjeseca.",
@@ -12187,7 +12097,6 @@
     "finishFailed": "Nije uspjelo. Vaš audio je siguran.",
     "micBlockedCannotRecord": "Dozvolite mikrofon za snimanje.",
     "couldNotStartRecording": "Pokretanje snimanja nije uspjelo.",
-    "restorePurchasesFailed": "Provjera vašeg plana nije uspjela.",
     "firmwareCheckFailed": "Provjera ažuriranja nije uspjela.",
     "conversationStillPublic": "Još uvijek je dijeljena putem linka.",
     "goalSaveFailed": "Cilj se nije mogao sačuvati.",
@@ -12229,12 +12138,6 @@
     "quietPayerTitle": "Nema snimaka 5 dana",
     "quietPayerMessage": "Provjerite svoj 小蜗.",
     "quietPayerCheck": "Provjeri",
-    "playManageSubscription": "Upravljaj pretplatom",
-    "playBilledByGoogle": "Naplaćuje se putem Google Playa",
-    "playPurchasePending": "Plaćanje je na čekanju. Omi Pro počinje kad ga Google Play potvrdi.",
-    "playPurchaseOtherAccount": "Ova kupovina na Google Playu pripada drugom 小蜗 računu.",
-    "playPurchaseNotConfirmed": "Kupovinu još nismo mogli potvrditi. Pokušat ćemo ponovo automatski.",
-    "playRenewalTerms": "Automatski se obnavlja po prikazanoj cijeni dok ne otkažete. Upravljajte ili otkažite bilo kada na Google Playu.",
     "playPaidAppUnavailable": "Nije dostupno na Androidu",
     "pageNotAvailableInApp": "Ova stranica nije dostupna u aplikaciji.",
     "shopOrderPlacedCheckEmail": "Narudžba je poslana. Potvrdu potražite u e-pošti.",
@@ -12299,32 +12202,27 @@
     "pairingHavingTrouble": "Imate poteškoća?",
     "deviceNotUploading": "Ne otprema se",
     "permissionPrimingBlocked": "Ovo je isključeno u Postavkama. Uključite ga tamo da biste ga koristili.",
-    "localAudioKeepRecent": "Posljednjih 7 dana",
     "permissionPrimingLocationCta": "Dozvoli lokaciju",
     "pairingConnecting": "Povezivanje…",
     "pairingLookingForOmi": "Traženje 小蜗 uređaja…",
     "uploadsSafeOnPhone": "{count, plural, =1{1 snimak je siguran na ovom telefonu. 小蜗 nastavlja pokušavati sam.} other{Snimci su sigurni na ovom telefonu. Broj snimaka: {count}. 小蜗 nastavlja pokušavati sam.}}",
     "firstMemoryCouldNotStart": "小蜗 nije mogao početi slušati. Za sada ovo možete preskočiti.",
     "playbackSpeedChange": "Promijeni brzinu na {speed}",
-    "localAudioKeepAlways": "Uvijek",
     "deviceOnboardingDoubleTapMute": "Isključi / uključi zvuk",
     "consentPromisesTitle": "Vaši razgovori ostaju vaši",
     "firstMemoryGotYourVoice": "Prepoznali smo vaš glas",
-    "paywallTrialPerMonth": "{price}/mj.",
     "firstMemoryKeepTalking": "Nastavite govoriti…",
     "pairingPickerClosed": "Prozor za uparivanje je zatvoren.",
     "syncCardNoNewRecordings": "Nema novih snimaka za sinhronizaciju",
-    "localAudioKeepRecentConfirmTitle": "Zadržati samo posljednjih 7 dana?",
+    "localAudioKeepDaysConfirmTitle": "Zadržati samo posljednjih {days} dana?",
     "pairingSetupFailed": "Postavljanje nije završeno. Držite uređaj blizu telefona i pokušajte ponovo.",
     "consentPromiseOpenSource": "小蜗 je otvorenog koda, pa svako može provjeriti šta radi.",
     "deviceCatchUpFromOmi": "s vašeg 小蜗 uređaja",
-    "paywallTrialSavePercent": "Uštedite {percent}%",
     "localAudioKeepDays": "{days} dana",
     "permissionPrimingNotificationsSample": "Vaš razgovor sa Sam: 3 naknadne poruke za slanje",
     "firstMemoryListeningDevice": "Sluša preko vašeg 小蜗 uređaja",
     "permissionPrimingBackgroundTitle": "Ostavite 小蜗 da radi u pozadini",
     "deviceAlsoCatchingUp": "također stiže s vašeg 小蜗 uređaja",
-    "localAudioKeepCurrentSubtitle": "Vaša trenutna postavka. Izaberite opciju ispod da je promijenite.",
     "firstMemoryFreeTalkDevice": "Samo pričajte. Vaš 小蜗 već sluša, ne trebaju vam dugmad.",
     "deviceOnboardingSkipStep": "Preskoči ovaj korak",
     "consentPromiseNoTraining": "Naši AI partneri ne treniraju svoje modele na vašim razgovorima.",
@@ -12335,7 +12233,7 @@
     "uploadsNotGoingThrough": "Otpremanje ne prolazi",
     "pairingAddDeviceHint": "Uključite uređaj i držite ga blizu telefona, pa dodirnite „Dodaj uređaj“.",
     "pairingAddDevice": "Dodaj uređaj",
-    "localAudioKeepRecentConfirmMessage": "Zvuk stariji od 7 dana bit će uklonjen s ovog telefona. Vaši razgovori ostaju, kao i sav zvuk koji 小蜗 čuva u oblaku.",
+    "localAudioKeepDaysConfirmMessage": "Zvuk stariji od {days} dana bit će uklonjen s ovog telefona. Vaši razgovori ostaju, kao i sav zvuk koji 小蜗 čuva u oblaku.",
     "speakerClipPlay": "Pusti isječak od {time}",
     "syncDetailsCouldNotUpload": "Otpremanje nije uspjelo",
     "firstMemoryFreeTalkPhone": "Samo pričajte. Za sada 小蜗 sluša preko vašeg telefona.",
@@ -12343,7 +12241,6 @@
     "deviceUploadingQueue": "Otprema se {duration}",
     "voiceProfileRecordingInProgress": "小蜗 trenutno snima razgovor. Prvo ga završite, pa se vratite da naučite 小蜗 svom glasu.",
     "speakerClipStop": "Zaustavi isječak",
-    "localAudioKeepAlwaysSubtitle": "Svaki snimak ostaje na ovom telefonu.",
     "firstMemoryTranscriptPlaceholder": "Vaše riječi će se pojavljivati ovdje dok pričate.",
     "pairingPickerUnavailable": "Prozor za uparivanje nije se mogao otvoriti. Pokušajte ponovo za trenutak.",
     "pairingLookingForDevice": "Traženje vašeg uređaja…",
@@ -12359,7 +12256,6 @@
     "permissionPrimingLocationBody": "小蜗 bilježi gdje se svaki razgovor dogodio kako biste ga kasnije mogli pronaći prema mjestu. Ovo možete promijeniti u Postavkama u bilo kojem trenutku.",
     "deviceOnboardingEndConversationSaved": "Sačuvano. Započet je novi razgovor.",
     "permissionPrimingNotificationsCta": "Dozvoli obavještenja",
-    "localAudioKeepUntilDeleted": "Dok ga ne izbrišete",
     "pairingHoldCloseTitle": "Držite 小蜗 blizu telefona",
     "consentPromiseDeleteAnytime": "Izbrišite bilo koji razgovor ili sve svoje podatke u bilo kojem trenutku.",
     "permissionPrimingNotificationsTitle": "Dobijte podsjetnike čim budu spremni",
@@ -12414,7 +12310,6 @@
     "recapNotifyBody": "小蜗 sažima vaš dan: najvažnije trenutke, odluke i zadatke. Uključite obavještenja da biste dobili svaki sažetak čim bude spreman.",
     "recapNotifyAllow": "Uključi obavještenja",
     "livePreviewLiveTextReason": "Gledajte kako se vaše riječi pojavljuju dok govorite.",
-    "paywallTrialFirstChargeOn": "Ako počnete danas, prva naplata oko {date}",
     "storageDeleteFromPhone": "Izbriši s ovog telefona",
     "storageDeleteFromOmi": "Izbriši s vašeg 小蜗",
     "storageDeletePhoneTitle": "Izbrisati {duration} s ovog telefona?",
@@ -12569,5 +12464,9 @@
     "guidedVoiceExperience": "{part, select, unavailable{Voice transcription is unavailable right now. Type your answer instead.} type{Type Your Answer Instead} typing{Your answer} heard{Here's what I heard} transcribing{Got it, transcribing…} confirm{Use This Answer} answer{Save Answer} retry{Try Speaking Again} title{Here's what I'll remember} question{What should I focus on this week?} fallback{I’ll use these to help you.} thinking{Thinking about your answers…} failed{We couldn't transcribe that answer. You can type it instead or try speaking again.} engine{The microphone couldn't start. Try again or type your answer instead.} retryTranscription{Retry transcription} namePrompt{My name is ___, and I usually ___.} other{}}",
     "speakerTagPromptProgress": "{current} od {total}",
     "voiceIntroduction": "{part, select, title{Let 小蜗 get to know you} intro{Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell 小蜗 more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
-    "phoneMicRecording": "Snimanje mikrofonom telefona"
+    "phoneMicRecording": "Snimanje mikrofonom telefona",
+    "whisperBackupModelLabel": "Rezervni Whisper model",
+    "whisperBackupModelHint": "Odaberite veličinu osim tiny da biste transkribirali pomoću whisper.",
+    "useHeadsetMicRecording": "Snimanje putem Bluetooth slušalica",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

@@ -282,20 +282,40 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     setState(() => _draft = _withAccount(draft, next));
   }
 
-  void _setRoute(String cap, String channelId) {
+  Future<void> _setRoute(String cap, String channelId) async {
     final draft = _draft;
     if (draft == null) return;
     final routes = Map<String, api.RouteChain>.of(draft.routing);
     final existing = routes[cap] ?? const api.RouteChain();
+    // Picking a new primary must not drop the other steps of the chain
+    // (D-B3-5): keep the old primary, then the old fallbacks, minus the new one.
     routes[cap] = api.RouteChain(
       primary: channelId,
-      fallbacks: existing.fallbacks.where((f) => f != channelId).toList(),
+      fallbacks: [
+        if (existing.primary.isNotEmpty && existing.primary != channelId) existing.primary,
+        ...existing.fallbacks,
+      ].where((f) => f != channelId).toList(),
     );
     setState(() => _draft = api.ProviderSettings(
           version: draft.version,
           accounts: draft.accounts,
           routing: routes,
         ));
+    // A route change is itself the user's decision: persist it now so leaving
+    // the page (or a system back) cannot silently discard it the way it did
+    // before the D-B6-7 fix. The saved document is written back so a rapid
+    // second pick starts from the persisted state.
+    try {
+      final saved = await _api.saveSettings(_draft!);
+      if (!mounted) return;
+      setState(() => _draft = saved);
+    } catch (_) {
+      // Keep the in-memory choice; the bottom Save button is still the
+      // fallback to persist it. Do not drop the page over a transient save
+      // failure.
+      if (!mounted) return;
+      OmiFeedback.error(context, context.l10n.providerSaveFailed);
+    }
   }
 
   void _clearRoute(String cap) {
@@ -321,7 +341,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
             api.ProviderAccount(id: channelId, defaultVoice: channel?.defaultVoice ?? ''),
           ));
     }
-    _setRoute(cap, channelId);
+    unawaited(_setRoute(cap, channelId));
   }
 
   static api.ProviderSettings _withAccount(api.ProviderSettings settings, api.ProviderAccount account) {
@@ -954,7 +974,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
                   ),
               ],
               onChanged: (v) {
-                if (v != null) _setRoute(cap, v);
+                if (v != null) unawaited(_setRoute(cap, v));
               },
             ),
         ],

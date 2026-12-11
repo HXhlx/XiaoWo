@@ -286,27 +286,27 @@ final conversationsScenarios = <AuditScenario>[
     id: 'conversations-keep-audio-legacy',
     title: 'Keep audio on phone on an upgraded install',
     page: 'lib/pages/conversations/local_storage_page.dart (LocalStoragePage)',
-    state: 'Upgraded install still on Auto-Remove after 30 days; then Last 7 days is tapped',
-    prefs: const {'autoRemoveSyncedCopies': true, 'autoRemoveSyncedCopiesDays': 30},
+    state: 'Upgraded install upgraded to the 30-day ceiling; then 7 days is tapped',
+    prefs: const {'localAudioRetentionDays': 30, 'onboardingCompleted': true},
     run: (a) async {
       await a.pump(const LocalStoragePage(), scaffold: false);
-      expect(find.byKey(const Key('keep_audio_current')), findsOneWidget);
-      await a.shot('The current 30-day setting, read-only, above the two choices');
-      await a.tap(find.byKey(const Key('keep_audio_recent')));
+      expect(find.byKey(const Key('keep_audio_30')), findsOneWidget);
+      await a.shot('The 30-day window chosen among the day choices');
+      await a.tap(find.byKey(const Key('keep_audio_7')));
       expect(find.text('Keep only the last 7 days?'), findsOneWidget);
-      await a.shot('Choosing Last 7 days asks first', step: 'confirm');
+      await a.shot('Shortening the window asks first', step: 'confirm');
     },
   ),
   AuditScenario(
     id: 'conversations-offline-sync-keep-audio',
     title: 'Offline Sync storage on a new install',
     page: 'lib/pages/conversations/auto_sync_page.dart (AutoSyncPage)',
-    state: 'New install on the 7-day policy: Keep audio on phone reads Last 7 days and Auto-Remove is gone',
-    prefs: const {'localAudioRetention': 'recent'},
+    state: 'New install on the 7-day default: Keep audio on phone reads 7 days and Auto-Remove is gone',
+    prefs: const {},
     run: (a) async {
       await a.pump(const AutoSyncPage());
       expect(find.text('Keep audio on phone'), findsOneWidget);
-      expect(find.text('Last 7 days'), findsOneWidget);
+      expect(find.text('7 days'), findsOneWidget);
       expect(find.text('Auto-Remove Synced Copies'), findsNothing);
       await a.shot('Open Offline Sync on a new install');
     },
@@ -315,11 +315,11 @@ final conversationsScenarios = <AuditScenario>[
     id: 'conversations-keep-audio-page',
     title: 'Keep audio on phone',
     page: 'lib/pages/conversations/local_storage_page.dart (LocalStoragePage)',
-    state: 'New install on the 7-day policy',
-    prefs: const {'localAudioRetention': 'recent'},
+    state: 'New install on the 7-day default',
+    prefs: const {},
     run: (a) async {
       await a.pump(const LocalStoragePage(), scaffold: false);
-      expect(find.byKey(const Key('keep_audio_recent')), findsOneWidget);
+      expect(find.byKey(const Key('keep_audio_7')), findsOneWidget);
       await a.shot('Open Keep audio on phone');
     },
   ),

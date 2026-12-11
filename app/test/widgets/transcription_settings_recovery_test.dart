@@ -43,7 +43,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({
       'uid': 'fixture-user',
-      'unlimitedLocalStorageEnabled': true,
+      'localAudioRetentionDays': 30,
       'permissionStoreRecordingsEnabled': true,
       'cachedConversations': <String>['retain-conversation-cache'],
     });
@@ -125,7 +125,7 @@ void main() {
   Future<void> expectDataPreserved() async {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('uid'), 'fixture-user');
-    expect(prefs.getBool('unlimitedLocalStorageEnabled'), isTrue);
+    expect(prefs.getInt('localAudioRetentionDays'), 30);
     expect(prefs.getBool('permissionStoreRecordingsEnabled'), isTrue);
     expect(prefs.getStringList('cachedConversations'), ['retain-conversation-cache']);
   }

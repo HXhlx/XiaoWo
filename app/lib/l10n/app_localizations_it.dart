@@ -746,9 +746,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get remembering => 'Ricordare';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Gestisci Piano';
 
   @override
@@ -766,14 +763,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get upgrade => 'Aggiorna';
-
-  @override
-  String get upgradeToUnlimited => 'Passa a Omi Pro';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Il tuo piano include $limit minuti gratuiti al mese. Aggiorna per passare a illimitato.';
-  }
 
   @override
   String get shareStatsMessage => 'Condivido le mie statistiche 小蜗! (omi.me - il tuo assistente AI sempre attivo)';
@@ -2898,6 +2887,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get integrationInstructions => 'Istruzioni di integrazione';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Impossibile riprodurre l\'anteprima vocale: $error';
+  }
+
+  @override
   String get preview => 'Anteprima';
 
   @override
@@ -4421,9 +4415,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Il tuo aggiornamento al piano annuale è già programmato';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Sei sul piano Illimitato.';
-
-  @override
   String planEndedOn(String date) {
     return 'Il tuo piano è terminato il $date.\nRiabbonati ora - ti verrà addebitato immediatamente per un nuovo periodo di fatturazione.';
   }
@@ -4458,9 +4449,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Conversazioni illimitate';
-
-  @override
   String get askOmiAnything => 'Chiedi a 小蜗 qualsiasi cosa sulla tua vita';
 
   @override
@@ -4478,9 +4466,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Controlla la connessione e riprova.';
-
-  @override
-  String get useFreePlan => 'Usa piano gratuito';
 
   @override
   String get continueText => 'Continua';
@@ -4743,7 +4728,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Le conversazioni recenti vengono riprodotte subito dal telefono. 小蜗 conserva le registrazioni degli ultimi 7 giorni, fino a 2 GB, e mantiene sempre l\'audio non ancora caricato. Scegli Sempre per conservare tutto.';
+      'Le conversazioni recenti vengono riprodotte subito dal telefono. Scegli nelle impostazioni quanti giorni conservare (1, 3, 7, 14 o 30; 7 per impostazione predefinita), entro un limite di 2 GB. L\'audio non ancora caricato non viene mai eliminato.';
 
   @override
   String get cloudStorageEnabled => 'Archiviazione cloud abilitata';
@@ -9302,9 +9287,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Durante la registrazione, scatta in silenzio una foto ogni 30 secondi con la fotocamera posteriore per descrizioni della scena tramite IA';
 
   @override
-  String get chestCameraVideoTitle => 'Modalità video';
-
-  @override
   String get chestCameraVideoDescription =>
       'Invece di foto fisse, registra un clip di 30 secondi ogni volta; il primo fotogramma viene inviato come keyframe con un timestamp esatto per l\'allineamento delle frasi';
 
@@ -12313,36 +12295,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo account è in fase di eliminazione. Accedi con un altro account oppure attendi qualche minuto e riprova.';
 
   @override
-  String get onboardingSetupTitle => 'Configurazione del tuo 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dai a 小蜗 un momento per personalizzarsi';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Preparazione del tuo spazio di lavoro';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ottimizzazione della trascrizione per la tua lingua';
-
-  @override
-  String get onboardingSetupStepMemory => 'Configurazione della tua memoria';
-
-  @override
-  String get onboardingSetupStepDevices => 'Connessione dei tuoi dispositivi';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalizzazione della tua esperienza';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Ti piace 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Sì';
-
-  @override
-  String get onboardingRatingPromptNo => 'No';
-
-  @override
   String get partialRecording => 'Registrazione parziale';
 
   @override
@@ -13106,28 +13058,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get paywallRecommended => 'Consigliato';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Vedi tutti i piani';
-
-  @override
-  String get paywallComparePlans => 'Vedi i piani';
-
-  @override
-  String get paywallYourPlan => 'Il tuo piano';
-
-  @override
   String get paywallNotNow => 'Non ora';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13266,9 +13197,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Non perdere mai più una parola.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13279,136 +13207,6 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/anno',
-        'other': '/mese',
-      },
-    );
-    return '$days giorni gratis, poi $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Ecco come funziona la tua prova gratuita.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Riepiloghi Unlimited, conservati per sempre';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Ogni conversazione diventa un riepilogo chiaro con i prossimi passi, così nulla sfugge.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Trascrizione migliore della categoria';
-
-  @override
-  String get paywallTrialChipDetails => 'Cattura più dettagli';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Distingue gli oratori';
-
-  @override
-  String get paywallTrialChipNoise => 'Funziona in ambienti rumorosi';
-
-  @override
-  String get paywallTrialChipAccents => 'Gestisce gli accenti';
-
-  @override
-  String get paywallTrialChipJargon => 'Conosce il tuo gergo e i nomi';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Nomi degli oratori, rilevati automaticamente';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Domande Unlimited, per ogni conversazione';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Prepara un\'email di follow-up da questa riunione.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Ci sono conflitti con quanto detto da John martedì?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Trova tutto ciò che potrebbe rallentarci.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Funziona con le tue app preferite';
-
-  @override
-  String get paywallTrialTodayTitle => 'Oggi';
-
-  @override
-  String get paywallTrialTodayBody => 'Tutto in Pro è sbloccato.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days giorni gratuiti';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days giorni di Omi Pro, offerti da noi.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return 'Tra $days giorni';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'La prova termina. Ti verrà addebitato l\'importo a meno che tu non annulli.';
-
-  @override
-  String get paywallTrialFeatureModels => 'Gli ultimi modelli di IA';
-
-  @override
-  String get paywallTrialProofLabel => 'Cosa dice la gente';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Ask 小蜗 Unlimited';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Fatturato mensilmente';
-
-  @override
-  String get paywallTrialBilledYearly => 'Fatturato annualmente';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Inizia per $price';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Hai un codice Omi Pro? Inseriscilo nella schermata successiva.';
-
-  @override
-  String get paywallTrialCancelNote => 'Annulla in qualsiasi momento. Nessun costo, nessuna penale.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Non te la senti per un anno intero?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Inizia con il mensile. Gli stessi $days giorni gratis, poi $price al mese. Annulla quando vuoi.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Prova il mensile gratis';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Il tuo periodo di prova gratuito di $days giorni di Omi Pro è iniziato.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Disdici quando vuoi.';
 
   @override
   String get connectAnAgent => 'Collega un agente';
@@ -14030,7 +13828,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Continua a registrare durante il download. Non c\'è niente da aspettare.';
 
   @override
-  String get onDeviceSetupAudioStays => 'L\'audio resta sul telefono finché non viene trascritto.';
+  String get onDeviceSetupAudioStays =>
+      'L\'audio viene trascritto sul tuo telefono: prima l\'input vocale del sistema (che può usare internet), poi un modello sul dispositivo.';
 
   @override
   String get onDeviceWifiOnly => 'Scarica solo con Wi-Fi';
@@ -14492,29 +14291,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Fatto? Premi di nuovo il pulsante per inviare.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Prova Omi Pro gratis per $days giorni';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Aggiungi una carta per iniziare. Oggi non paghi nulla.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return 'Dopo $days giorni parte il piano a pagamento al prezzo qui sotto, a meno che tu non annulli prima. Annulla in Impostazioni > Piano e Utilizzo.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Attiva la prova di $days giorni';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Inizia la prova gratuita di $days giorni';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Accendi il tuo 小蜗';
 
   @override
@@ -14523,9 +14299,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get walkthroughBackgroundRecordingNote =>
       'Fatto. 小蜗 continuerà a registrare le tue conversazioni in background.';
-
-  @override
-  String get noThanks => 'No, grazie';
 
   @override
   String get recapInTheBackground => 'In sottofondo';
@@ -15583,9 +15356,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get couldNotStartRecording => 'Impossibile avviare la registrazione.';
 
   @override
-  String get restorePurchasesFailed => 'Impossibile verificare il tuo piano.';
-
-  @override
   String get firmwareCheckFailed => 'Impossibile verificare la presenza di aggiornamenti.';
 
   @override
@@ -15720,26 +15490,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Controlla';
-
-  @override
-  String get playManageSubscription => 'Gestisci abbonamento';
-
-  @override
-  String get playBilledByGoogle => 'Addebitato tramite Google Play';
-
-  @override
-  String get playPurchasePending => 'Il pagamento è in sospeso. Omi Pro inizia appena Google Play lo conferma.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Questo acquisto su Google Play appartiene a un altro account 小蜗.';
-
-  @override
-  String get playPurchaseNotConfirmed =>
-      'Non è stato ancora possibile confermare l\'acquisto. Riproveremo automaticamente.';
-
-  @override
-  String get playRenewalTerms =>
-      'Si rinnova automaticamente al prezzo indicato finché non disdici. Gestisci o disdici in qualsiasi momento su Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'Non disponibile su Android';
@@ -16123,16 +15873,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Impossibile caricare';
 
   @override
-  String get localAudioKeepRecent => 'Ultimi 7 giorni';
-
-  @override
-  String get localAudioKeepAlways => 'Sempre';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Le conversazioni recenti vengono riprodotte subito. Fino a 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Tutte le registrazioni restano su questo telefono.';
 
   @override
   String get syncCardNoNewRecordings => 'Nessuna nuova registrazione da sincronizzare';
@@ -16146,18 +15887,14 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Finché non lo elimini';
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Conservare solo gli ultimi $days giorni?';
+  }
 
   @override
-  String get localAudioKeepCurrentSubtitle =>
-      'Questa è l\'impostazione attuale. Scegli un\'opzione qui sotto per modificarla.';
-
-  @override
-  String get localAudioKeepRecentConfirmTitle => 'Conservare solo gli ultimi 7 giorni?';
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'L\'audio più vecchio di 7 giorni verrà rimosso da questo telefono. Le tue conversazioni resteranno e anche l\'audio che 小蜗 conserva nel cloud rimarrà lì.';
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'L\'audio più vecchio di $days giorni verrà rimosso da questo telefono. Le tue conversazioni resteranno e anche l\'audio che 小蜗 conserva nel cloud rimarrà lì.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Rimuovi l\'audio più vecchio';
@@ -16221,16 +15958,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get firstMemoryGotYourVoice => 'Voce riconosciuta';
-
-  @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/mese';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Risparmia $percent%';
-  }
 
   @override
   String get deviceOnboardingEndConversationSaved => 'Salvato. Nuova conversazione avviata.';
@@ -16388,11 +16115,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Guarda le tue parole apparire mentre parli.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Se inizi oggi, primo addebito intorno al $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Elimina da questo telefono';
@@ -17010,4 +16732,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Registrazione con il microfono del telefono';
+
+  @override
+  String get whisperBackupModelLabel => 'Modello Whisper di riserva';
+
+  @override
+  String get whisperBackupModelHint => 'Scegli una dimensione diversa da tiny per trascrivere con Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Registra con cuffie Bluetooth';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

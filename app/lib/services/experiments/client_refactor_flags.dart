@@ -1,9 +1,10 @@
 import 'package:omi/utils/analytics/analytics_manager.dart';
 import 'package:omi/utils/logger.dart';
 
-/// PostHog owns the cohort. Unknown values keep the old serving behavior.
+/// The client refactor family was retired at its legacy/off defaults, matching
+/// the macOS client (`ClientRefactorFlags.serving` returns false there too).
 abstract final class ClientRefactorFlags {
-  static bool get serving => AnalyticsManager().refactorClientsEnabled(_ClientProjection.enabledFlag);
+  static bool get serving => false;
   // Data release is an opt-in, never a default-on kill switch.
   static Future<bool> custodyRelease() => AnalyticsManager().isBooleanFeatureEnabled(_CustodyRelease.enabledFlag);
 
@@ -13,10 +14,6 @@ abstract final class ClientRefactorFlags {
 }
 
 // Named enable keys keep the repository flag inventory mechanically discoverable.
-abstract final class _ClientProjection {
-  static const enabledFlag = 'clients_refactor';
-}
-
 abstract final class _CustodyRelease {
   static const enabledFlag = 'custody_durable_audio_release';
 }

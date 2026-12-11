@@ -1,8 +1,6 @@
 #if compiler(>=6.4)
 #if OMI_SIRI_PROBE
 import Foundation
-import FirebaseAuth
-import FirebaseCore
 import AppIntents
 import CoreSpotlight
 import app_links
@@ -216,18 +214,6 @@ enum SiriDebugProbe {
             Task { await runSpotlightProbe() }
             return
         }
-        if ProcessInfo.processInfo.arguments.contains("-omi-siri-probe-auth-seed") {
-            Task { await runAuthFenceProbe(seed: true) }
-            return
-        }
-        if ProcessInfo.processInfo.arguments.contains("-omi-siri-probe-auth-verify") {
-            Task { await runAuthFenceProbe(seed: false) }
-            return
-        }
-        if ProcessInfo.processInfo.arguments.contains("-omi-siri-probe-auth-gate") {
-            Task { await runAuthGateProbe() }
-            return
-        }
         guard ProcessInfo.processInfo.arguments.contains("-omi-siri-probe") else { return }
         Task {
             let support = FileManager.default.temporaryDirectory.appendingPathComponent("siri-storage-probe")
@@ -298,8 +284,7 @@ enum SiriDebugProbe {
             defaults.removeObject(forKey: probeA.ownerKey)
             defaults.removeObject(forKey: probeB.ownerKey)
             NSLog("[SiriProbe] flavorNamespace=%@", isolated ? "PASS" : "FAIL")
-            if FirebaseApp.app() == nil { FirebaseApp.configure() }
-            NSLog("[SiriProbe] engine=absent firebaseUser=%@", Auth.auth().currentUser?.uid ?? "nil")
+            NSLog("[SiriProbe] engine=absent owner=%@", SiriSession.shared.currentConfig()?.uid ?? "nil")
             NSLog("[SiriProbe] classicShortcuts=%@", classicShortcutAvailability() ? "PASS" : "FAIL")
             let backgroundModes = Bundle.main.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String] ?? []
             NSLog("[SiriProbe] backgroundAudioBLEModes=%@",
@@ -960,145 +945,7 @@ enum SiriDebugProbe {
         }
     }
 
-    @available(iOS 26.0, *)
-    private static func runAuthFenceProbe(seed: Bool) async {
-        guard ProcessInfo.processInfo.environment["OMI_SIRI_AUTH_EMULATOR"] == "127.0.0.1:9099" else { return }
-        if FirebaseApp.app() == nil { FirebaseApp.configure() }
-        let auth = Auth.auth()
-        auth.useEmulator(withHost: "127.0.0.1", port: 9099)
-        do {
-            if seed {
-                _ = try? auth.signOut()
-                _ = try await SiriSnapshotStore.shared.wipeForAccountTransition()
-                let user = try await auth.signInAnonymously().user
-                try await SiriSnapshotStore.shared.bind(uid: user.uid)
-                let config = SiriSessionConfig(uid: user.uid,
-                    generation: SiriSnapshotStore.shared.generationForOwner(user.uid) ?? -1,
-                    baseUrl: "http://127.0.0.1:8976", profile: "local_dev",
-                    appVersion: "probe", appBuild: "0", deviceIdHash: "probe-device",
-                    token: "fake-siri-probe-token",
-                    tokenExpiresAtMs: CheckedIntegerConversion.epochMs(Date().addingTimeInterval(300)))
-                try SiriSession.shared.publish(config)
-                NSLog("[SiriProbe] firebaseAuthSeed=%@", SiriSession.shared.hasMirroredToken() ? "PASS" : "FAIL")
-                return
-            }
-            let owner = SiriSnapshotStore.shared.owner
-            let coldSignedInPreserved = owner != nil && auth.currentUser?.uid == owner &&
-                SiriSession.shared.hasMirroredToken() &&
-                (UserDefaults(suiteName: "group.com.friend-app-with-wearable.ios12")?
-                    .stringArray(forKey: SiriStorageNamespace.current.pendingWipeOwnersKey) ?? []).isEmpty
-            NSLog("[SiriProbe] coldFirebaseUserPreserved=%@", coldSignedInPreserved ? "PASS" : "FAIL")
-            try auth.signOut() // No Flutter engine or Pigeon messenger exists in this probe.
-            for _ in 0..<40 {
-                if !SiriSession.shared.hasMirroredToken() &&
-                    !(UserDefaults(suiteName: "group.com.friend-app-with-wearable.ios12")?
-                        .stringArray(forKey: SiriStorageNamespace.current.pendingWipeOwnersKey) ?? []).isEmpty { break }
-                try await Task.sleep(nanoseconds: 50_000_000)
-            }
-            let pending = !(UserDefaults(suiteName: "group.com.friend-app-with-wearable.ios12")?
-                .stringArray(forKey: SiriStorageNamespace.current.pendingWipeOwnersKey) ?? []).isEmpty
-            NSLog("[SiriProbe] firebaseSignOutWithoutPigeon=%@", pending && !SiriSession.shared.hasMirroredToken() ? "PASS" : "FAIL")
-            _ = try await SiriSnapshotStore.shared.wipeForAccountTransition()
-            let next = try await auth.signInAnonymously().user
-            try await SiriSnapshotStore.shared.bind(uid: next.uid)
-            let config = SiriSessionConfig(uid: next.uid,
-                generation: SiriSnapshotStore.shared.generationForOwner(next.uid) ?? -1,
-                baseUrl: "http://127.0.0.1:8976", profile: "local_dev",
-                appVersion: "probe", appBuild: "0", deviceIdHash: "probe-device",
-                token: "fake-siri-probe-token",
-                tokenExpiresAtMs: CheckedIntegerConversion.epochMs(Date().addingTimeInterval(300)))
-            try SiriSession.shared.publish(config)
-            NSLog("[SiriProbe] firebaseReSignInRestoresSiri=%@",
-                  SiriSnapshotStore.shared.generationForOwner(next.uid) != nil &&
-                  SiriSession.shared.hasMirroredToken() ? "PASS" : "FAIL")
-        } catch { NSLog("[SiriProbe] firebaseAuthFenceProbe=FAIL error=%@", String(describing: error)) }
-    }
 
-    /// Exercise the request gate with the asynchronous Auth listener disabled.
-    /// A process can die between Firebase sign-out and that listener callback.
-    @available(iOS 26.0, *)
-    private static func runAuthGateProbe() async {
-        guard ProcessInfo.processInfo.environment["OMI_SIRI_AUTH_EMULATOR"] == "127.0.0.1:9099" else { return }
-        if FirebaseApp.app() == nil { FirebaseApp.configure() }
-        let auth = Auth.auth()
-        auth.useEmulator(withHost: "127.0.0.1", port: 9099)
-        guard let config = SiriSession.shared.currentConfig(),
-              auth.currentUser?.uid == config.uid else {
-            NSLog("[SiriProbe] authGateColdSignedIn=FAIL missing seed")
-            return
-        }
-        let coldAllowed = (try? await SiriSession.shared.token(for: config)) != nil
-        NSLog("[SiriProbe] authGateColdSignedIn=%@", coldAllowed ? "PASS" : "FAIL")
-        SiriSession.shared.simulateFirebaseTokenFailure = true
-        let mirror = try? await SiriSession.shared.token(for: config)
-        SiriSession.shared.simulateFirebaseTokenFailure = false
-        NSLog("[SiriProbe] authGateMatchingUserMirrorFallback=%@",
-              mirror == "fake-siri-probe-token" ? "PASS" : "FAIL")
-        do {
-            try await SiriSnapshotStore.shared.upsert([
-                SiriMemory(id: "auth-gate-private", content: "private", createdAtMs:
-                    CheckedIntegerConversion.epochMs(), expiresAtMs: nil)
-            ], uid: config.uid)
-            try auth.signOut()
-            let refused: Bool
-            do { _ = try await SiriSession.shared.token(for: config); refused = false }
-            catch SiriSession.Failure.auth { refused = true }
-            catch { refused = false }
-            let queriesEmpty: Bool
-            if #available(iOS 27.0, *) {
-                queriesEmpty = SiriSnapshotStore.shared.memories(ids: nil).isEmpty &&
-                    SiriSnapshotStore.shared.tasks(ids: nil).isEmpty
-            } else { queriesEmpty = true }
-            let pending = !(UserDefaults(suiteName: "group.com.friend-app-with-wearable.ios12")?
-                .stringArray(forKey: SiriStorageNamespace.current.pendingWipeOwnersKey) ?? []).isEmpty
-            NSLog("[SiriProbe] authGateNilRefused=%@ queriesEmpty=%@ fenced=%@",
-                  refused ? "PASS" : "FAIL", queriesEmpty ? "PASS" : "FAIL", pending ? "PASS" : "FAIL")
-            _ = try await SiriSnapshotStore.shared.wipeForAccountTransition()
-            let original = try await auth.signInAnonymously().user
-            try await SiriSnapshotStore.shared.bind(uid: original.uid)
-            let rebound = SiriSessionConfig(uid: original.uid,
-                generation: SiriSnapshotStore.shared.generationForOwner(original.uid) ?? -1,
-                baseUrl: "http://127.0.0.1:8976", profile: "local_dev", appVersion: "probe",
-                appBuild: "0", deviceIdHash: "probe-device", token: "fake-siri-probe-token",
-                tokenExpiresAtMs: CheckedIntegerConversion.epochMs(Date().addingTimeInterval(300)))
-            try SiriSession.shared.publish(rebound)
-            guard let oldConfig = SiriSession.shared.currentConfig() else {
-                NSLog("[SiriProbe] authGateDifferentUidRefused=FAIL (missing session config)")
-                return
-            }
-            try auth.signOut()
-            _ = try await auth.signInAnonymously().user
-            let differentRefused: Bool
-            do { _ = try await SiriSession.shared.token(for: oldConfig); differentRefused = false }
-            catch SiriSession.Failure.auth { differentRefused = true }
-            catch { differentRefused = false }
-            NSLog("[SiriProbe] authGateDifferentUidRefused=%@", differentRefused ? "PASS" : "FAIL")
-            _ = try await SiriSnapshotStore.shared.wipeForAccountTransition()
-            guard let currentUid = auth.currentUser?.uid else {
-                NSLog("[SiriProbe] authGateDifferentUidRefused=FAIL (missing Firebase user)")
-                return
-            }
-            try await SiriSnapshotStore.shared.bind(uid: currentUid)
-            let current = SiriSessionConfig(uid: currentUid,
-                generation: SiriSnapshotStore.shared.generationForOwner(currentUid) ?? -1,
-                baseUrl: "http://127.0.0.1:8976", profile: "local_dev", appVersion: "probe",
-                appBuild: "0", deviceIdHash: "probe-device", token: "fake-siri-probe-token",
-                tokenExpiresAtMs: CheckedIntegerConversion.epochMs(Date().addingTimeInterval(300)))
-            try SiriSession.shared.publish(current)
-            SiriSession.shared.simulateKeychainDeleteFailuresRemaining = 2
-            SiriSnapshotStore.shared.simulateMarkerFlushFailureOnce = true
-            SiriSnapshotStore.shared.prepareForSignOut()
-            let missingMarker = (UserDefaults(suiteName: "group.com.friend-app-with-wearable.ios12")?
-                .stringArray(forKey: SiriStorageNamespace.current.pendingWipeOwnersKey) ?? []).isEmpty
-            let queryDenied: Bool
-            if #available(iOS 27.0, *) { queryDenied = SiriSnapshotStore.shared.memories(ids: nil).isEmpty }
-            else { queryDenied = true }
-            let inMemoryDenied = SiriSession.shared.hasMirroredToken() && missingMarker &&
-                SiriSnapshotStore.shared.generationForOwner(currentUid) == nil && queryDenied
-            NSLog("[SiriProbe] authGateAllPersistenceFailedInMemoryFence=%@",
-                  inMemoryDenied ? "PASS" : "FAIL")
-        } catch { NSLog("[SiriProbe] authGateNilRefused=FAIL error=%@", String(describing: error)) }
-    }
 }
 
 /// Holds a system reindex inside the owner queue so the probe can submit a

@@ -7,24 +7,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:omi/backend/http/api/goals.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/schema.dart';
-import 'package:omi/models/subscription.dart';
 import 'package:omi/pages/conversation_detail/share_flow.dart';
 import 'package:omi/pages/episodes/finished_capture_page.dart';
 import 'package:omi/providers/action_items_provider.dart';
 import 'package:omi/providers/goals_provider.dart';
 import 'package:omi/providers/message_provider.dart';
-import 'package:omi/providers/usage_provider.dart';
-
-UserSubscriptionResponse _plan(PlanType plan) => UserSubscriptionResponse(
-      subscription: Subscription(plan: plan, status: SubscriptionStatus.active),
-      transcriptionSecondsUsed: 0,
-      transcriptionSecondsLimit: 0,
-      wordsTranscribedUsed: 0,
-      wordsTranscribedLimit: 0,
-      insightsGainedUsed: 0,
-      insightsGainedLimit: 0,
-      phoneCallQuota: PhoneCallQuota(hasAccess: true, isPaid: plan != PlanType.basic),
-    );
 
 Goal _goal(String id) => Goal(
       id: id,
@@ -88,29 +75,6 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({'uid': 'outcome-user'});
     await SharedPreferencesUtil.init();
-  });
-
-  group('P1 Restore Purchases', () {
-    test('a failed plan read is "failed", never the free plan', () async {
-      final usage = UsageProvider(subscriptionRequest: () async => null);
-      addTearDown(usage.dispose);
-      expect(await usage.restorePurchases(), RestoreOutcome.failed);
-    });
-
-    test('a read that throws is "failed"', () async {
-      final usage = UsageProvider(subscriptionRequest: () async => throw Exception('offline'));
-      addTearDown(usage.dispose);
-      expect(await usage.restorePurchases(), RestoreOutcome.failed);
-    });
-
-    test('a paid plan restores; a free plan says free', () async {
-      final paid = UsageProvider(subscriptionRequest: () async => _plan(PlanType.unlimited));
-      final free = UsageProvider(subscriptionRequest: () async => _plan(PlanType.basic));
-      addTearDown(paid.dispose);
-      addTearDown(free.dispose);
-      expect(await paid.restorePurchases(), RestoreOutcome.paid);
-      expect(await free.restorePurchases(), RestoreOutcome.free);
-    });
   });
 
   group('Goals', () {

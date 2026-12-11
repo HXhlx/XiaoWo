@@ -1,15 +1,18 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:omi/services/accessibility/accessibility_reader_service.dart';
 
 /// The mobile on-device tool surface.
 ///
 /// Tool names and result shapes deliberately mirror the macOS desktop surface
 /// (`search_contacts`, `propose_message`) so one model-facing contract covers
-/// both platforms. What differs is the capability set, and that difference is
+/// all platforms. What differs is the capability set, and that difference is
 /// declared rather than discovered: iOS cannot send a message without the user
 /// confirming it in the system compose sheet, and it cannot read message
-/// history or run scripts at all.
+/// history or run scripts at all. Android has no compose-sheet bridge; its
+/// branch reads the screen through the accessibility service instead
+/// (`read_screen`), with the system settings shortcut for enabling it.
 ///
 /// Every result carries `ok`, and every failure carries `reason`. When the
 /// failure is a missing permission the result also carries `permission` and
@@ -71,26 +74,62 @@ class DeviceToolDescriptor {
 }
 
 class DeviceToolSurface {
-  DeviceToolSurface({MethodChannel? channel, bool? supported})
+  DeviceToolSurface({MethodChannel? channel, MethodChannel? accessibilityChannel, String? platform})
       : _channel = channel ?? const MethodChannel('com.omi.device_tools'),
-        // Injectable so the iOS behaviour is exercised by tests running on a
-        // desktop host, where `Platform.isIOS` would otherwise skip it.
-        isSupported = supported ?? Platform.isIOS;
+        _accessibility = AccessibilityReaderService(
+          channel: accessibilityChannel,
+          // The surface gates on `platform` before the reader is ever reached,
+          // so the reader never re-checks `Platform.isAndroid` — that check
+          // would fail on a desktop test host exercising the Android branch.
+          supported: true,
+        ),
+        // Injectable so both platform branches are exercised by tests running
+        // on a desktop host. Values mirror `Platform.operatingSystem`.
+        platform = platform ?? Platform.operatingSystem;
 
   final MethodChannel _channel;
+  final AccessibilityReaderService _accessibility;
 
   static const String searchContactsTool = 'search_contacts';
   static const String proposeMessageTool = 'propose_message';
   static const String requestPermissionTool = 'request_permission';
+  static const String readScreenTool = 'read_screen';
+  static const String openAccessibilitySettingsTool = 'open_accessibility_settings';
 
   /// iOS is the only mobile platform with a compose-sheet API and a Contacts
-  /// store this surface can reach. Android would need its own implementations,
-  /// so the surface reports empty there rather than advertising tools that
-  /// would fail at call time.
-  final bool isSupported;
+  /// store this surface can reach. Android reads the screen through its
+  /// accessibility node tree instead, so each platform declares only the tools
+  /// it can actually run.
+  final String platform;
+
+  bool get isSupported => platform == 'ios' || platform == 'android';
+
+  bool get _isAndroid => platform == 'android';
 
   List<DeviceToolDescriptor> get tools {
     if (!isSupported) return const [];
+    if (_isAndroid) {
+      return const [
+        DeviceToolDescriptor(
+          name: readScreenTool,
+          description:
+              "Read the current screen's visible text and interactive elements as a structured tree. Use when the user asks about what's on the screen or about another app.",
+          parameters: {
+            'maxNodes': {'type': 'number', 'description': 'Maximum nodes to return (default 400).'},
+          },
+          required: [],
+          requiresUserConfirmation: false,
+        ),
+        DeviceToolDescriptor(
+          name: openAccessibilitySettingsTool,
+          description:
+              'Open the system accessibility settings so the user can enable the XiaoWo screen-reading service.',
+          parameters: {},
+          required: [],
+          requiresUserConfirmation: true,
+        ),
+      ];
+    }
     return const [
       DeviceToolDescriptor(
         name: searchContactsTool,
@@ -143,13 +182,17 @@ class DeviceToolSurface {
   /// in the model's error handling.
   Future<List<DeviceToolDescriptor>> availableTools() async {
     if (!isSupported) return const [];
+    // Android has no capabilities protocol on either bridge: read_screen
+    // reports the accessibility-service state itself at call time, so both
+    // tools are offered unconditionally.
+    if (_isAndroid) return tools;
     final capabilities = await this.capabilities();
     final canSendText = capabilities['can_send_text'] == true;
     return tools.where((tool) => tool.name != proposeMessageTool || canSendText).toList();
   }
 
   Future<Map<String, dynamic>> capabilities() async {
-    if (!isSupported) {
+    if (!isSupported || _isAndroid) {
       return {
         'can_send_text': false,
         'can_read_messages': false,
@@ -168,8 +211,11 @@ class DeviceToolSurface {
     if (!isSupported) {
       return DeviceToolResult.failure(
         'unsupported_platform',
-        'The on-device tool surface is only available on iOS.',
+        'The on-device tool surface is only available on iOS and Android.',
       );
+    }
+    if (_isAndroid) {
+      return _executeAndroid(toolName, arguments);
     }
 
     switch (toolName) {
@@ -207,6 +253,53 @@ class DeviceToolSurface {
           'text': text,
           if (arguments['subject'] != null) 'subject': arguments['subject'],
         });
+
+      default:
+        return DeviceToolResult.failure(
+          'unknown_tool',
+          '$toolName is not available on this device.',
+        );
+    }
+  }
+
+  /// The Android branch: every tool routes through the accessibility reader,
+  /// never through the iOS `com.omi.device_tools` channel.
+  Future<DeviceToolResult> _executeAndroid(String toolName, Map<String, dynamic> arguments) async {
+    switch (toolName) {
+      case readScreenTool:
+        // Clamp the model's budget before the bridge: native clamps again at
+        // 400, so a hallucinated 100000 never reaches the node walk.
+        final rawMaxNodes = arguments['maxNodes'];
+        final maxNodes = rawMaxNodes is num ? rawMaxNodes.toInt().clamp(1, 2000) : null;
+        final snapshot = await _accessibility.snapshotScreen(maxNodes: maxNodes);
+        if (snapshot == null) {
+          return DeviceToolResult.failure(
+            'surface_unavailable',
+            'The accessibility reader is not registered in this build.',
+          );
+        }
+        if (snapshot['ok'] == true) {
+          return DeviceToolResult({
+            'ok': true,
+            'screen': {
+              'package': snapshot['package'],
+              'nodes': snapshot['nodes'] ?? const <dynamic>[],
+              // The native walk caps the tree; the model needs to know the
+              // screen had more than it saw.
+              if (snapshot['truncated'] == true) 'truncated': true,
+            },
+          });
+        }
+        final reason = (snapshot['reason'] as String?) ?? 'read_failed';
+        return DeviceToolResult({
+          'ok': false,
+          'reason': reason,
+          'error': (snapshot['error'] as String?) ?? 'The current screen could not be read.',
+          if (reason == 'accessibility_disabled') 'next_tool': openAccessibilitySettingsTool,
+        });
+
+      case openAccessibilitySettingsTool:
+        return _accessibility.openAccessibilitySettings();
 
       default:
         return DeviceToolResult.failure(

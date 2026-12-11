@@ -1849,8 +1849,8 @@ Future<ConversationSearchResult> searchConversationsServerResult(
   if (response.statusCode == 200) {
     try {
       final json = jsonDecode(response.body) as Map<String, dynamic>;
-      final generated = wire.GeneratedSearchConversationsResponse.fromJson(json);
-      return decodeConversationSearchResponse(json, generated: generated, statusCode: response.statusCode);
+      // Tolerant per-item decode: a null structured.title must not fail search.
+      return decodeConversationSearchResponse(json, statusCode: response.statusCode);
     } catch (e) {
       Logger.debug('searchConversationsServer parse error: $e');
       return ConversationSearchResult.failure(statusCode: response.statusCode);

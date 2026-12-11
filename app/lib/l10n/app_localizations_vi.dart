@@ -744,9 +744,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get remembering => 'Ghi nhớ';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Quản lý gói';
 
   @override
@@ -764,14 +761,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get upgrade => 'Nâng cấp';
-
-  @override
-  String get upgradeToUnlimited => 'Nâng cấp lên Omi Pro';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Gói của bạn bao gồm $limit phút miễn phí mỗi tháng. Nâng cấp để sử dụng không giới hạn.';
-  }
 
   @override
   String get shareStatsMessage => 'Chia sẻ thống kê 小蜗 của tôi! (omi.me - trợ lý AI luôn bên bạn)';
@@ -2894,6 +2883,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get integrationInstructions => 'Hướng dẫn tích hợp';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Không thể phát bản xem trước giọng nói: $error';
+  }
+
+  @override
   String get preview => 'Xem trước';
 
   @override
@@ -4405,9 +4399,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Việc nâng cấp của bạn lên gói năm đã được lên lịch';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Bạn đang sử dụng gói Unlimited.';
-
-  @override
   String planEndedOn(String date) {
     return 'Gói của bạn đã kết thúc vào $date.\nĐăng ký lại ngay - bạn sẽ bị tính phí ngay lập tức cho kỳ thanh toán mới.';
   }
@@ -4441,9 +4432,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Cuộc trò chuyện không giới hạn';
-
-  @override
   String get askOmiAnything => 'Hỏi 小蜗 bất cứ điều gì về cuộc sống của bạn';
 
   @override
@@ -4460,9 +4448,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Kiểm tra kết nối rồi thử lại.';
-
-  @override
-  String get useFreePlan => 'Sử dụng gói miễn phí';
 
   @override
   String get continueText => 'Tiếp tục';
@@ -4724,7 +4709,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Các cuộc trò chuyện gần đây phát ngay từ điện thoại. 小蜗 giữ âm thanh trong 7 ngày gần nhất, tối đa 2 GB, và luôn giữ âm thanh chưa tải lên. Chọn Luôn luôn để giữ mọi thứ.';
+      'Các cuộc trò chuyện gần đây phát ngay từ điện thoại. Chọn trong Cài đặt số ngày cần giữ (1, 3, 7, 14 hoặc 30; mặc định 7), trong giới hạn 2 GB. Âm thanh chưa được tải lên sẽ không bao giờ bị xóa.';
 
   @override
   String get cloudStorageEnabled => 'Đã bật bộ nhớ đám mây';
@@ -9251,9 +9236,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Trong khi ghi âm, chụp lặng lẽ một ảnh mỗi 30 giây bằng camera sau để AI mô tả cảnh';
 
   @override
-  String get chestCameraVideoTitle => 'Chế độ video';
-
-  @override
   String get chestCameraVideoDescription =>
       'Thay vì ảnh tĩnh, ghi một đoạn video 30 giây mỗi lần; khung hình đầu tiên được gửi làm khung hình chính với dấu thời gian chính xác để căn chỉnh câu';
 
@@ -12246,36 +12228,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tài khoản này đang được xóa. Hãy đăng nhập bằng tài khoản khác, hoặc chờ vài phút rồi thử lại.';
 
   @override
-  String get onboardingSetupTitle => 'Đang thiết lập 小蜗 của bạn';
-
-  @override
-  String get onboardingSetupSubtitle => 'Hãy cho 小蜗 một chút thời gian để cá nhân hóa';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Đang chuẩn bị không gian làm việc của bạn';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Đang tinh chỉnh phiên âm theo ngôn ngữ của bạn';
-
-  @override
-  String get onboardingSetupStepMemory => 'Đang thiết lập bộ nhớ của bạn';
-
-  @override
-  String get onboardingSetupStepDevices => 'Đang kết nối các thiết bị của bạn';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Đang cá nhân hóa trải nghiệm của bạn';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Bạn có thích 小蜗 không?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Có';
-
-  @override
-  String get onboardingRatingPromptNo => 'Không';
-
-  @override
   String get partialRecording => 'Bản ghi một phần';
 
   @override
@@ -13034,28 +12986,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get paywallRecommended => 'Đề xuất';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Xem tất cả các gói';
-
-  @override
-  String get paywallComparePlans => 'Xem các gói';
-
-  @override
-  String get paywallYourPlan => 'Gói của bạn';
-
-  @override
   String get paywallNotNow => 'Để sau';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13194,9 +13125,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Không bao giờ bỏ lỡ một lời nào nữa.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13207,136 +13135,6 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/năm',
-        'other': '/tháng',
-      },
-    );
-    return 'Miễn phí $days ngày, sau đó $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Đây là cách dùng thử miễn phí của bạn hoạt động.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Tóm tắt Unlimited, lưu trữ vĩnh viễn';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Mọi cuộc trò chuyện đều được tóm tắt rõ ràng với các bước tiếp theo, không bỏ sót điều gì.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Phiên âm hàng đầu';
-
-  @override
-  String get paywallTrialChipDetails => 'Nắm bắt nhiều chi tiết hơn';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Phân biệt người nói';
-
-  @override
-  String get paywallTrialChipNoise => 'Hoạt động tốt trong phòng ồn ào';
-
-  @override
-  String get paywallTrialChipAccents => 'Xử lý các giọng điệu khác nhau';
-
-  @override
-  String get paywallTrialChipJargon => 'Hiểu thuật ngữ và tên riêng của bạn';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Tên người nói, tự động nhận diện';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Hỏi Unlimited, trong mọi cuộc trò chuyện';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Soạn email theo dõi từ cuộc họp này.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Có mâu thuẫn nào với những gì John nói vào thứ Ba không?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Tìm bất cứ điều gì có thể làm chúng ta chậm lại.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Hoạt động với các ứng dụng yêu thích của bạn';
-
-  @override
-  String get paywallTrialTodayTitle => 'Hôm nay';
-
-  @override
-  String get paywallTrialTodayBody => 'Mọi thứ trong Pro đều được mở khóa.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days ngày miễn phí';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days ngày dùng Omi Pro, miễn phí.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return 'Trong $days ngày';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'Dùng thử kết thúc. Bạn sẽ bị tính phí trừ khi hủy.';
-
-  @override
-  String get paywallTrialFeatureModels => 'Các mô hình AI mới nhất';
-
-  @override
-  String get paywallTrialProofLabel => 'Mọi người nói gì';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Unlimited Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Thanh toán hàng tháng';
-
-  @override
-  String get paywallTrialBilledYearly => 'Thanh toán hàng năm';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Bắt đầu với $price';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Bạn có mã Omi Pro? Hãy nhập ở màn hình tiếp theo.';
-
-  @override
-  String get paywallTrialCancelNote => 'Hủy bất cứ lúc nào. Không phí, không phạt.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Chưa sẵn sàng cho cả năm?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Hãy bắt đầu với gói tháng. Vẫn miễn phí $days ngày, sau đó $price mỗi tháng. Hủy bất cứ lúc nào.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Dùng thử gói tháng miễn phí';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Bản dùng thử miễn phí $days ngày của Omi Pro của bạn đã bắt đầu.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Hủy bất cứ lúc nào.';
 
   @override
   String get connectAnAgent => 'Kết nối tác nhân';
@@ -13956,7 +13754,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Cứ tiếp tục ghi âm trong lúc tải. Không có gì phải chờ.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Âm thanh được giữ trên điện thoại cho đến khi phiên âm xong.';
+  String get onDeviceSetupAudioStays =>
+      'Âm thanh được chuyển thành văn bản ngay trên điện thoại: trước tiên là nhập giọng nói của hệ thống (có thể dùng internet), sau đó là mô hình trên thiết bị.';
 
   @override
   String get onDeviceWifiOnly => 'Chỉ tải qua Wi-Fi';
@@ -14415,29 +14214,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Xong chưa? Nhấn nút lần nữa để gửi.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Dùng thử Omi Pro miễn phí $days ngày';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Thêm thẻ để bắt đầu. Hôm nay bạn không phải trả gì.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return 'Sau $days ngày, gói trả phí sẽ bắt đầu với giá bên dưới, trừ khi bạn hủy trước. Hủy trong Cài đặt > Gói & Mức sử dụng.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Nhận dùng thử $days ngày';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Bắt đầu dùng thử miễn phí $days ngày';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Bật 小蜗 của bạn';
 
   @override
@@ -14446,9 +14222,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get walkthroughBackgroundRecordingNote =>
       'Xong rồi. 小蜗 sẽ tiếp tục ghi lại các cuộc trò chuyện của bạn ở chế độ nền.';
-
-  @override
-  String get noThanks => 'Không, cảm ơn';
 
   @override
   String get recapInTheBackground => 'Trong nền';
@@ -15505,9 +15278,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get couldNotStartRecording => 'Không thể bắt đầu ghi âm.';
 
   @override
-  String get restorePurchasesFailed => 'Không thể kiểm tra gói của bạn.';
-
-  @override
   String get firmwareCheckFailed => 'Không thể kiểm tra bản cập nhật.';
 
   @override
@@ -15641,25 +15411,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Kiểm tra';
-
-  @override
-  String get playManageSubscription => 'Quản lý gói đăng ký';
-
-  @override
-  String get playBilledByGoogle => 'Thanh toán qua Google Play';
-
-  @override
-  String get playPurchasePending => 'Thanh toán đang chờ xử lý. Omi Pro bắt đầu ngay khi Google Play xác nhận.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Giao dịch Google Play này thuộc về một tài khoản 小蜗 khác.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'Chưa thể xác nhận giao dịch. Chúng tôi sẽ tự động thử lại.';
-
-  @override
-  String get playRenewalTerms =>
-      'Tự động gia hạn theo giá hiển thị cho đến khi bạn hủy. Quản lý hoặc hủy bất cứ lúc nào trong Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'Không có trên Android';
@@ -16041,16 +15792,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Không thể tải lên';
 
   @override
-  String get localAudioKeepRecent => '7 ngày gần nhất';
-
-  @override
-  String get localAudioKeepAlways => 'Luôn luôn';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Các cuộc trò chuyện gần đây phát ngay. Tối đa 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Mọi bản ghi âm đều được giữ trên điện thoại này.';
 
   @override
   String get syncCardNoNewRecordings => 'Không có bản ghi âm mới cần đồng bộ';
@@ -16064,17 +15806,14 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Cho đến khi bạn xóa';
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Chỉ giữ $days ngày gần nhất?';
+  }
 
   @override
-  String get localAudioKeepCurrentSubtitle => 'Cài đặt hiện tại của bạn. Chọn một tùy chọn bên dưới để thay đổi.';
-
-  @override
-  String get localAudioKeepRecentConfirmTitle => 'Chỉ giữ 7 ngày gần nhất?';
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Âm thanh cũ hơn 7 ngày sẽ bị xóa khỏi điện thoại này. Các cuộc trò chuyện vẫn còn, cùng với âm thanh 小蜗 lưu trên đám mây.';
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Âm thanh cũ hơn $days ngày sẽ bị xóa khỏi điện thoại này. Các cuộc trò chuyện vẫn còn, cùng với âm thanh 小蜗 lưu trên đám mây.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Xóa âm thanh cũ';
@@ -16138,16 +15877,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get firstMemoryGotYourVoice => 'Đã nhận diện giọng nói của bạn';
-
-  @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/tháng';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Tiết kiệm $percent%';
-  }
 
   @override
   String get deviceOnboardingEndConversationSaved => 'Đã lưu. Đã bắt đầu cuộc trò chuyện mới.';
@@ -16302,11 +16031,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Xem các từ của bạn xuất hiện khi bạn nói.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Nếu bắt đầu hôm nay, thu phí lần đầu khoảng $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Xóa khỏi điện thoại này';
@@ -16922,4 +16646,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Ghi âm bằng micrô điện thoại';
+
+  @override
+  String get whisperBackupModelLabel => 'Mô hình Whisper dự phòng';
+
+  @override
+  String get whisperBackupModelHint => 'Chọn kích thước khác tiny để chuyển giọng bằng Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Ghi âm bằng tai nghe Bluetooth';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

@@ -206,7 +206,7 @@ void main() {
     old.status = WalStatus.synced;
     old.syncedAt = 1;
     await WalFileManager.saveWals([old]);
-    SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+    SharedPreferencesUtil().localAudioRetentionDays = 30;
     final timers = <_TestTimer>[];
     var saves = 0;
     late LocalWalSyncImpl sync;

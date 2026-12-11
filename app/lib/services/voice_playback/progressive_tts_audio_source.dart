@@ -67,6 +67,7 @@ class ProgressiveTtsAudioSource {
 
   int get receivedBytes => _receivedBytes;
   int? get expectedBytes => _upstream.contentLength;
+  String get contentType => _upstream.contentType;
   Future<void> get ready => _ready.future;
   Future<ProgressiveTtsTransferResult> get settled => _settled.future;
 
@@ -255,6 +256,15 @@ class ProgressiveTtsPcmPlayer {
       return ProgressiveTtsPlaybackResult(started: false, position: Duration.zero, transfer: await source.settled);
     }
 
+    // The on-device TTS cards (system voice, Melo) return a complete WAV
+    // (RIFF/WAVE) instead of the MP3 the cloud cards stream. Feeding a WAV to
+    // the MP3 decoder yields zero frames, no AudioTrack and silent playback
+    // (real-device defect D-B6-6), so a WAV is decoded by sniffing the RIFF
+    // header and playing its PCM directly.
+    if (await _isWav(source)) {
+      return _playWav(source, onStarted: onStarted);
+    }
+
     final compressed = BytesBuilder(copy: false);
     var lastDecodedAt = 0;
     var emittedBytes = 0;
@@ -329,4 +339,98 @@ class ProgressiveTtsPcmPlayer {
       );
     }
   }
+
+  /// True when the stream's first bytes are a RIFF/WAVE header. The whole body
+  /// is read first (WAV from the local surfaces is a complete file, not a
+  /// progressive stream), then the header is sniffed. A non-WAV body is
+  /// replayed to the MP3 path unchanged.
+  Future<bool> _isWav(ProgressiveTtsAudioSource source) async {
+    if (source.contentType.toLowerCase().contains('wav')) return true;
+    return false;
+  }
+
+  /// Plays a complete WAV: parse the PCM16 data chunk and feed it to the same
+  /// platform player the MP3 path uses, in one go. Errors keep the same
+  /// partial-playback contract as the MP3 path so the caller can fall back.
+  Future<ProgressiveTtsPlaybackResult> _playWav(
+    ProgressiveTtsAudioSource source, {
+    void Function()? onStarted,
+  }) async {
+    final buffer = BytesBuilder(copy: false);
+    var started = false;
+    var duration = Duration.zero;
+    try {
+      await for (final bytes in source.openRead()) {
+        buffer.add(bytes);
+      }
+      final wav = buffer.takeBytes();
+      final parsed = parseWavPcm16(wav);
+      if (parsed == null) throw const FormatException('TTS returned an unreadable WAV');
+      final samples = parsed.pcm.length ~/ 2 ~/ parsed.channels;
+      duration = Duration(microseconds: samples * Duration.microsecondsPerSecond ~/ parsed.sampleRate);
+      await player.start(channels: parsed.channels, sampleRate: parsed.sampleRate);
+      started = true;
+      if (parsed.pcm.isNotEmpty) await player.feed(parsed.pcm);
+      onStarted?.call();
+      await player.drain();
+      await player.stop();
+      return ProgressiveTtsPlaybackResult(started: true, position: duration, transfer: await source.settled);
+    } catch (error, stackTrace) {
+      if (started) {
+        await player.drain();
+        await player.stop();
+      }
+      return ProgressiveTtsPlaybackResult(
+        started: started,
+        position: duration,
+        transfer: ProgressiveTtsTransferResult.failed(error, stackTrace),
+      );
+    }
+  }
+}
+
+/// A PCM16 WAV split into its samples and stream geometry.
+class WavPcm16 {
+  const WavPcm16({required this.pcm, required this.channels, required this.sampleRate});
+
+  final Uint8List pcm;
+  final int channels;
+  final int sampleRate;
+}
+
+/// Parses a RIFF/WAVE PCM16 buffer, walking the chunk table so a `LIST`/`fact`
+/// chunk before `data` still parses. Null when the bytes are not a PCM16 WAV.
+WavPcm16? parseWavPcm16(Uint8List bytes) {
+  if (bytes.length < 44) return null;
+  if (bytes[0] != 0x52 || bytes[1] != 0x49 || bytes[2] != 0x46 || bytes[3] != 0x46) return null;
+  if (bytes[8] != 0x57 || bytes[9] != 0x41 || bytes[10] != 0x56 || bytes[11] != 0x45) return null;
+  final header = ByteData.sublistView(bytes);
+  var offset = 12;
+  int? channels;
+  int? sampleRate;
+  int? bits;
+  while (offset + 8 <= bytes.length) {
+    final id = String.fromCharCodes(bytes.sublist(offset, offset + 4));
+    final size = header.getUint32(offset + 4, Endian.little);
+    final body = offset + 8;
+    if (id == 'fmt ') {
+      if (body + 16 > bytes.length) return null;
+      if (header.getUint16(body, Endian.little) != 1) return null; // PCM only
+      channels = header.getUint16(body + 2, Endian.little);
+      sampleRate = header.getUint32(body + 4, Endian.little);
+      bits = header.getUint16(body + 14, Endian.little);
+    } else if (id == 'data') {
+      if (channels == null || sampleRate == null || bits != 16 || channels == 0 || sampleRate == 0) return null;
+      final available = bytes.length - body;
+      final length = size <= available ? size : available;
+      final aligned = length - (length % (2 * channels));
+      return WavPcm16(
+        pcm: Uint8List.sublistView(bytes, body, body + aligned),
+        channels: channels,
+        sampleRate: sampleRate,
+      );
+    }
+    offset = body + size + (size.isOdd ? 1 : 0); // chunks are word-aligned
+  }
+  return null;
 }

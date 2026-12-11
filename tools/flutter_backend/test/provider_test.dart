@@ -18,7 +18,7 @@ void main() {
   group('catalog', () {
     test('local channels are key-free and first in the list', () {
       final ids = kProviderCatalog.map((d) => d.id).toList();
-      expect(ids.take(4), ['local-stt', 'local-whisper', 'local-sensevoice', 'local-tts']);
+      expect(ids.take(4), ['local-stt', 'local-whisper', 'local-sensevoice', 'local-asr-system']);
       for (final id in ids.take(4)) {
         expect(descriptorOf(id)!.requiresKey, isFalse);
       }
@@ -67,10 +67,19 @@ void main() {
   });
 
   group('settings round-trip', () {
-    test('defaults: local primaries, domestic free-tier fallbacks', () {
+    test('defaults: system recognizer ASR primary, SenseVoice then whisper, domestic free-tier LLM', () {
       final s = ProviderSettings.defaults();
-      expect(s.routing.asr.primary, 'local-stt');
+      // 2026-12-09: the phone's own recognizer leads (no download, falls through
+      // on a host without one); the local models follow (SenseVoice default
+      // 2026-12-08, whisper fallback), then the cloud cards.
+      expect(s.routing.asr.primary, 'local-asr-system');
+      expect(s.routing.asr.chain.take(3), ['local-asr-system', 'local-sensevoice', 'local-whisper']);
+      expect(s.routing.asr.chain, contains('local-stt'));
       expect(s.routing.tts.primary, 'local-tts');
+      // TTS is local only by default: the system voice, then Melo. A cloud voice is never default.
+      expect(s.routing.tts.chain, ['local-tts', 'local-tts-sherpa']);
+      expect(s.routing.tts.chain, isNot(contains('unisound')));
+      expect(s.routing.tts.chain, isNot(contains('edge')));
       // On-device LLM is opt-in; cloud cards are the default chat path.
       expect(s.routing.llm.primary, isEmpty);
       expect(s.routing.llm.chain, isNot(contains('local-llm')));
@@ -79,7 +88,7 @@ void main() {
       // chains: a key-less card is skipped, the first key the user fills
       // becomes the working route.
       expect(s.routing.llm.fallbacks, ['modelscope', 'siliconflow', 'unisound', 'xfyun']);
-      expect(s.routing.asr.fallbacks, ['siliconflow', 'unisound']);
+      expect(s.routing.asr.chain, containsAll(['siliconflow', 'unisound']));
       expect(s.routing.embed!.primary, 'local-embed');
       expect(s.routing.embed!.fallbacks, ['siliconflow']);
     });
@@ -119,6 +128,135 @@ void main() {
       final back = ProviderSettings.decode('{"version": 99, "accounts": []}');
       expect(back.routing.llm.primary, isEmpty);
     });
+
+    test('upgrade seeds a missing local-asr-system account without touching others (D-B6-1)', () {
+      // The B6 phone settings after upgrade: ASR migrated to `local-asr-system`
+      // (system-first chain) but the account list still holds only the old
+      // key-free cards. `resolve()` skips an id with no account row, so the
+      // system recognizer was never called and every entry fell to SenseVoice.
+      final stored =
+          '{'
+          '"version":1,'
+          '"accounts":['
+          '{"id":"local-stt"},{"id":"local-whisper"},{"id":"local-sensevoice"},'
+          '{"id":"local-tts"},{"id":"local-tts-sherpa"},{"id":"local-llm"},{"id":"edge"}'
+          '],'
+          '"routing":{'
+          '"asr":{"primary":"local-asr-system","fallbacks":["local-sensevoice","local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":["local-tts-sherpa"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":["modelscope","siliconflow","unisound","xfyun"]},'
+          '"embed":{"primary":"local-embed","fallbacks":["siliconflow"]}'
+          '}'
+          '}';
+      final decoded = ProviderSettings.decode(stored);
+
+      // The missing key-free card is backfilled; the others keep their place.
+      expect(decoded.accounts.map((a) => a.id), contains('local-asr-system'));
+      expect(decoded.accounts, hasLength(8));
+      expect(decoded.account('local-asr-system'), isNotNull);
+
+      // The routing (already migrated) is preserved, not reset.
+      expect(decoded.routing.asr.primary, 'local-asr-system');
+      expect(decoded.routing.tts.chain, ['local-tts', 'local-tts-sherpa']);
+    });
+
+    test('upgrade leaves an existing local-asr-system account alone', () {
+      // A build backfilled it before, or a fresh file already has it: appended
+      // nothing, however the user changed the rest.
+      const stored =
+          '{'
+          '"version":1,'
+          '"accounts":['
+          '{"id":"local-stt"},{"id":"local-asr-system"},{"id":"edge"}'
+          '],'
+          '"routing":{'
+          '"asr":{"primary":"local-asr-system","fallbacks":["local-sensevoice"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]},'
+          '"embed":{"primary":"local-embed","fallbacks":["siliconflow"]}'
+          '}'
+          '}';
+      final decoded = ProviderSettings.decode(stored);
+      expect(decoded.accounts.map((a) => a.id), ['local-stt', 'local-asr-system', 'edge']);
+    });
+
+    test('an untouched legacy ASR chain migrates to the system-recognizer default', () {
+      // A stored routing equal to an old default (either the 2026-12-08
+      // SenseVoice-first chain or the earlier local-stt chain) means the reader
+      // never changed ASR: move it to the current default.
+      const legacySenseVoice =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-sensevoice","fallbacks":["local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      expect(ProviderSettings.decode(legacySenseVoice).routing.asr.primary, 'local-asr-system');
+      // The pre-2026-12-08 default (local-stt + the two cloud fallbacks).
+      const legacy =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-stt","fallbacks":["siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final migrated = ProviderSettings.decode(legacy);
+      expect(migrated.routing.asr.primary, 'local-asr-system');
+    });
+
+    test('an explicit ASR choice is preserved on upgrade', () {
+      // Any chain that is not the legacy default is a reader's own pick.
+      const explicit =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"siliconflow","fallbacks":["unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final kept = ProviderSettings.decode(explicit);
+      expect(kept.routing.asr.primary, 'siliconflow');
+      expect(kept.routing.asr.fallbacks, ['unisound']);
+    });
+
+    test('an untouched legacy TTS chain (with a cloud fallback) migrates off the cloud voice', () {
+      // The pre-2026-12-09 stored default put `unisound` after the local voices.
+      const legacy =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-sensevoice","fallbacks":["local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":["local-tts-sherpa","unisound"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final migrated = ProviderSettings.decode(legacy);
+      expect(migrated.routing.tts.chain, ['local-tts', 'local-tts-sherpa']);
+      expect(migrated.routing.tts.chain, isNot(contains('unisound')));
+    });
+
+    test('an explicit TTS choice (including the cloud card as primary) is preserved on upgrade', () {
+      const explicit =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-sensevoice","fallbacks":["local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"edge","fallbacks":["local-tts"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final kept = ProviderSettings.decode(explicit);
+      // A reader who made a cloud voice the primary keeps it; only untouched defaults move.
+      expect(kept.routing.tts.primary, 'edge');
+      expect(kept.routing.tts.chain, ['edge', 'local-tts']);
+    });
+
+    test('an untouched TTS default migrates while a separate explicit ASR choice stays', () {
+      const mixed =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"siliconflow","fallbacks":["unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":["local-tts-sherpa","unisound"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final kept = ProviderSettings.decode(mixed);
+      expect(kept.routing.asr.primary, 'siliconflow', reason: 'an explicit ASR pick is untouched');
+      expect(kept.routing.tts.chain, [
+        'local-tts',
+        'local-tts-sherpa',
+      ], reason: 'an untouched TTS default loses the cloud fallback');
+    });
   });
 
   group('router resolution', () {
@@ -135,19 +273,24 @@ void main() {
 
     test('fresh install activates exactly the key-free channels', () {
       // local-llm needs its model downloaded first: chat stays cloud-only
-      // until a key is added or the model lands.
+      // until a key is added or the model lands. local-asr-system is key-free
+      // with requiresModel=false, so it activates everywhere; on a host
+      // without a recognizer the call throws and the chain moves on.
       expect(router.activatedFor(ProviderCapability.llm), isEmpty);
       expect(router.activatedFor(ProviderCapability.vision), isEmpty);
-      expect(router.activatedFor(ProviderCapability.asr), ['local-stt']);
+      expect(router.activatedFor(ProviderCapability.asr), ['local-stt', 'local-asr-system']);
       expect(router.activatedFor(ProviderCapability.tts), ['local-tts', 'edge']);
       expect(router.activatedFor(ProviderCapability.realtime), isEmpty);
     });
 
     test('adding a key activates a cloud card in the unified picker', () {
       router.save(router.settings.withAccount(ProviderAccount(id: 'siliconflow')));
-      expect(router.activatedFor(ProviderCapability.asr), ['local-stt']);
+      expect(router.activatedFor(ProviderCapability.asr), ['local-stt', 'local-asr-system']);
       router.keys.setKey('siliconflow', 'sk-test');
-      expect(router.activatedFor(ProviderCapability.asr), containsAll(['local-stt', 'siliconflow']));
+      expect(
+        router.activatedFor(ProviderCapability.asr),
+        containsAll(['local-stt', 'local-asr-system', 'siliconflow']),
+      );
     });
 
     test('resolve follows primary then fallbacks and skips unactivated', () {
@@ -175,6 +318,27 @@ void main() {
       // Newest by version, per the "default selects the latest" rule.
       expect(newest, 'XingChenAGI/XingChenASR-V3.2-Ultra');
       expect(acct.effectiveModel(ProviderCapability.asr), newest);
+    });
+
+    test('fresh install ranks the system recognizer first, then SenseVoice, then whisper', () {
+      // 2026-12-09: the phone's own recognizer leads, the local models follow.
+      // resolve() filters by activation, so assert the configured chain order.
+      final chain = router.settings.routing.asr.chain;
+      expect(chain.first, 'local-asr-system');
+      expect(chain, containsAllInOrder(['local-sensevoice', 'local-whisper']));
+      expect(chain.indexOf('local-sensevoice'), lessThan(chain.indexOf('local-stt')));
+      expect(chain.indexOf('local-sensevoice'), lessThan(chain.indexOf('siliconflow')));
+    });
+
+    test('SenseVoice model missing but whisper downloaded: the chain uses whisper', () {
+      // The fallback that keeps an already-working phone transcribing: with no
+      // SenseVoice model row, local-sensevoice is inactive. The system card is
+      // key-free so it still resolves first; the first *local model* is whisper.
+      router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 77691713);
+      final ids = router.resolve(ProviderCapability.asr).map((c) => c.id).toList();
+      expect(ids, isNot(contains('local-sensevoice')));
+      expect(ids, contains('local-whisper'));
+      expect(ids.firstWhere((id) => id != 'local-asr-system'), 'local-whisper');
     });
   });
 
@@ -209,6 +373,23 @@ void main() {
       expect(ids, containsAll(['local-stt', 'local-sensevoice', 'local-tts', 'local-llm']));
     });
 
+    test('standalone backend keeps the local-tts speaches label', () async {
+      final r = await call('GET', '/v1/provider/catalog');
+      final channel = (r['body']['channels'] as List).firstWhere((c) => c['id'] == 'local-tts') as Map;
+      expect(channel['label'], '本地 TTS (speaches)');
+    });
+
+    test('embedded phone labels local-tts as the system voice', () async {
+      // The embedded build injects the phone's system-engine surface for
+      // local-tts; the card then shows 系统语音 (owner decision 2026-12-08).
+      final phone = Api(db, providers: ProviderRouter(db, localTts: {'local-tts': _FakeTts()})).handler;
+      final req = Request('GET', Uri.parse('http://localhost/v1/provider/catalog'));
+      final res = await phone(req);
+      final body = jsonDecode(await res.readAsString()) as Map<String, dynamic>;
+      final channel = (body['channels'] as List).firstWhere((c) => c['id'] == 'local-tts') as Map;
+      expect(channel['label'], '系统语音');
+    });
+
     test('settings PUT round-trips and GET reflects it', () async {
       final put = await call(
         'PUT',
@@ -226,10 +407,7 @@ void main() {
             'asr': {'primary': 'local-stt', 'fallbacks': <String>[]},
             'tts': {'primary': 'local-tts', 'fallbacks': <String>[]},
             'realtime': {'primary': '', 'fallbacks': <String>[]},
-            'llm': {
-              'primary': 'minimax',
-              'fallbacks': <String>[],
-            },
+            'llm': {'primary': 'minimax', 'fallbacks': <String>[]},
           },
         },
       );
@@ -288,12 +466,32 @@ void main() {
       }
     });
 
-    test('local-stt card routes to the injected in-process surface, not HTTP', () async {
-      final calls = <List<Object?>>[];
+    test('sttSurfaceNoSystem skips the system card; sttSurface keeps it first', () async {
+      // Whole-clip routes (voice message, batch, on-device runner) use
+      // sttSurface → system recognizer first. The live window uses
+      // sttSurfaceNoSystem → the system card is skipped, the local model serves.
+      final systemCalls = <List<Object?>>[];
+      final whisperCalls = <List<Object?>>[];
       final router = ProviderRouter(
         db,
-        localStt: {'local-stt': _FakeStt(calls)},
+        localStt: {'local-asr-system': _FakeStt(systemCalls), 'local-whisper': _FakeStt(whisperCalls)},
       );
+      router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 1);
+
+      final whole = await router.sttSurface().transcribePcm(Uint8List.fromList([1, 2]), sampleRate: 16000);
+      expect(whole.text, 'fake transcription');
+      expect(systemCalls, hasLength(1), reason: 'whole clip tries the system recognizer first');
+      expect(whisperCalls, isEmpty);
+
+      final live = await router.sttSurfaceNoSystem().transcribePcm(Uint8List.fromList([3, 4]), sampleRate: 16000);
+      expect(live.text, 'fake transcription');
+      expect(systemCalls, hasLength(1), reason: 'live window never calls the system recognizer');
+      expect(whisperCalls, hasLength(1));
+    });
+
+    test('local-stt card routes to the injected in-process surface, not HTTP', () async {
+      final calls = <List<Object?>>[];
+      final router = ProviderRouter(db, localStt: {'local-stt': _FakeStt(calls)});
       final result = await router.sttSurface().transcribePcm(
         Uint8List.fromList([1, 2, 3, 4]),
         sampleRate: 16000,
@@ -309,24 +507,20 @@ void main() {
 
     test('per-card surfaces: sensevoice card gets its own engine', () async {
       final calls = <List<Object?>>[];
-      final router = ProviderRouter(
-        db,
-        localStt: {'local-sensevoice': _FakeStt(calls)},
-      );
+      final router = ProviderRouter(db, localStt: {'local-sensevoice': _FakeStt(calls)});
       // Mark the model downloaded so the card activates, then route asr to it.
       router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
-      router.save(router.settings.copyWith(
-        routing: ProviderRouting(
-          asr: RouteChain(primary: 'local-sensevoice'),
-          tts: RouteChain(primary: 'local-tts'),
-          realtime: RouteChain(),
-          llm: RouteChain(),
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-sensevoice'),
+            tts: RouteChain(primary: 'local-tts'),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
         ),
-      ));
-      final result = await router.sttSurface().transcribePcm(
-        Uint8List.fromList([5, 6]),
-        sampleRate: 16000,
       );
+      final result = await router.sttSurface().transcribePcm(Uint8List.fromList([5, 6]), sampleRate: 16000);
       expect(result.text, 'fake transcription');
       expect(calls.single, [16000, 1, null]);
     });
@@ -338,19 +532,24 @@ void main() {
     });
 
     test('per-card TTS surfaces: the melo card gets its own engine and voiceId', () async {
-      final router = ProviderRouter(db, localTts: {
-        'local-tts': _FakeTts(),
-        'local-tts-sherpa': _FakeTts(bytes: [7, 7]),
-      });
+      final router = ProviderRouter(
+        db,
+        localTts: {
+          'local-tts': _FakeTts(),
+          'local-tts-sherpa': _FakeTts(bytes: [7, 7]),
+        },
+      );
       router.keys.setModelState('local-tts-sherpa', model: 'vits-melo-tts-zh_en-int8', sizeBytes: 1);
-      router.save(router.settings.copyWith(
-        routing: ProviderRouting(
-          asr: RouteChain(primary: 'local-stt'),
-          tts: RouteChain(primary: 'local-tts-sherpa'),
-          realtime: RouteChain(),
-          llm: RouteChain(),
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-stt'),
+            tts: RouteChain(primary: 'local-tts-sherpa'),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
         ),
-      ));
+      );
       final audio = await router.ttsSurface().synthesize(TtsRequest('你好', voiceId: '2'));
       // The caller's voice id reaches the neural surface (speaker id).
       expect(audio, Uint8List.fromList([7, 7]));
@@ -362,14 +561,16 @@ void main() {
       // has no surface, so the chain moves on to it.
       final router = ProviderRouter(db, localTts: {'local-tts': _FakeTts()});
       router.keys.setModelState('local-tts-sherpa', model: 'vits-melo-tts-zh_en-int8', sizeBytes: 1);
-      router.save(router.settings.copyWith(
-        routing: ProviderRouting(
-          asr: RouteChain(primary: 'local-stt'),
-          tts: RouteChain(primary: 'local-tts-sherpa', fallbacks: ['local-tts']),
-          realtime: RouteChain(),
-          llm: RouteChain(),
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-stt'),
+            tts: RouteChain(primary: 'local-tts-sherpa', fallbacks: ['local-tts']),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
         ),
-      ));
+      );
       final audio = await router.ttsSurface().synthesize(TtsRequest('你好'));
       expect(audio, Uint8List.fromList([9, 9, 9]));
     });
@@ -378,22 +579,24 @@ void main() {
       final seen = <String>[];
       final router = ProviderRouter(db, localLlm: {'local-llm': _FakeLlm(onText: seen.add)});
       router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 435159680);
-      router.save(router.settings.copyWith(
-        routing: ProviderRouting(
-          asr: RouteChain(primary: 'local-stt'),
-          tts: RouteChain(primary: 'local-tts'),
-          realtime: RouteChain(),
-          llm: RouteChain(primary: 'local-llm'),
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-stt'),
+            tts: RouteChain(primary: 'local-tts'),
+            realtime: RouteChain(),
+            llm: RouteChain(primary: 'local-llm'),
+          ),
         ),
-      ));
+      );
       final reply = await router.llmSurface().complete([
-        {'role': 'user', 'content': '你好'}
+        {'role': 'user', 'content': '你好'},
       ]);
       expect(reply.content, 'fake llm reply');
       expect(seen, ['你好']);
 
       final deltas = await router.llmSurface().stream([
-        {'role': 'user', 'content': '讲个故事'}
+        {'role': 'user', 'content': '讲个故事'},
       ]).toList();
       expect(deltas.join(), '半答');
     });
@@ -409,18 +612,20 @@ void main() {
       );
       router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
       router.keys.setKey('custom', 'sk-test');
-      router.save(router.settings
-          .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
-          .copyWith(
-        routing: ProviderRouting(
-          asr: RouteChain(primary: 'local-stt'),
-          tts: RouteChain(primary: 'local-tts'),
-          realtime: RouteChain(),
-          llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
-        ),
-      ));
+      router.save(
+        router.settings
+            .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
+            .copyWith(
+              routing: ProviderRouting(
+                asr: RouteChain(primary: 'local-stt'),
+                tts: RouteChain(primary: 'local-tts'),
+                realtime: RouteChain(),
+                llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
+              ),
+            ),
+      );
       final deltas = await router.llmSurface().stream([
-        {'role': 'user', 'content': 'hi'}
+        {'role': 'user', 'content': 'hi'},
       ]).toList();
       expect(deltas.join(), '半答');
       expect(flaky.streamCalls, 1);
@@ -431,26 +636,25 @@ void main() {
     test('llm stream: error after first token never replays on another channel', () async {
       final flaky = _FakeLlm(afterFirstError: LlmException('died mid-stream'));
       final ok = _FakeLlm();
-      final router = ProviderRouter(
-        db,
-        localLlm: {'local-llm': flaky, 'custom': ok},
-      );
+      final router = ProviderRouter(db, localLlm: {'local-llm': flaky, 'custom': ok});
       router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
       router.keys.setKey('custom', 'sk-test');
-      router.save(router.settings
-          .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
-          .copyWith(
-        routing: ProviderRouting(
-          asr: RouteChain(primary: 'local-stt'),
-          tts: RouteChain(primary: 'local-tts'),
-          realtime: RouteChain(),
-          llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
-        ),
-      ));
+      router.save(
+        router.settings
+            .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
+            .copyWith(
+              routing: ProviderRouting(
+                asr: RouteChain(primary: 'local-stt'),
+                tts: RouteChain(primary: 'local-tts'),
+                realtime: RouteChain(),
+                llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
+              ),
+            ),
+      );
       final received = <String>[];
       try {
         await for (final delta in router.llmSurface().stream([
-          {'role': 'user', 'content': 'hi'}
+          {'role': 'user', 'content': 'hi'},
         ])) {
           received.add(delta);
         }
@@ -468,24 +672,23 @@ void main() {
       db.setSetting('llm_timeout_ms', '20');
       final slow = _FakeLlm(delay: const Duration(seconds: 2));
       final ok = _FakeLlm();
-      final router = ProviderRouter(
-        db,
-        localLlm: {'local-llm': slow, 'custom': ok},
-      );
+      final router = ProviderRouter(db, localLlm: {'local-llm': slow, 'custom': ok});
       router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
       router.keys.setKey('custom', 'sk-test');
-      router.save(router.settings
-          .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
-          .copyWith(
-        routing: ProviderRouting(
-          asr: RouteChain(primary: 'local-stt'),
-          tts: RouteChain(primary: 'local-tts'),
-          realtime: RouteChain(),
-          llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
-        ),
-      ));
+      router.save(
+        router.settings
+            .withAccount(ProviderAccount(id: 'custom', baseUrl: 'http://in-process', capabilities: {'llm'}))
+            .copyWith(
+              routing: ProviderRouting(
+                asr: RouteChain(primary: 'local-stt'),
+                tts: RouteChain(primary: 'local-tts'),
+                realtime: RouteChain(),
+                llm: RouteChain(primary: 'local-llm', fallbacks: ['custom']),
+              ),
+            ),
+      );
       final reply = await router.llmSurface().complete([
-        {'role': 'user', 'content': 'hi'}
+        {'role': 'user', 'content': 'hi'},
       ]);
       expect(reply.content, 'fake llm reply');
       expect(ok.completeCalls, 1, reason: 'slow primary timed out, chain moved on');
@@ -496,8 +699,9 @@ void main() {
       expect(router.localStt, isEmpty);
       expect(router.localLlm, isEmpty);
       expect(router.localTts, isEmpty);
-      // Resolution itself is unchanged: the local cards still come first.
-      expect(router.resolve(ProviderCapability.asr).first.id, 'local-stt');
+      // Resolution itself is unchanged: the key-free local cards still come
+      // first (the system recognizer, then the whisper surface for local-stt).
+      expect(router.resolve(ProviderCapability.asr).first.id, 'local-asr-system');
       expect(router.resolve(ProviderCapability.tts).first.id, 'local-tts');
     });
   });
@@ -510,10 +714,7 @@ class _FakeStt implements SttSurface {
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
     seen.add([sampleRate, channels, language]);
-    return SttResult(
-      text: 'fake transcription',
-      segments: const [],
-    );
+    return SttResult(text: 'fake transcription', segments: const []);
   }
 
   @override
@@ -538,17 +739,13 @@ class _FakeTts implements TtsSurface {
 
 class _FakeEmbed implements EmbedSurface {
   @override
-  Future<List<List<double>>> embed(List<String> texts) async =>
-      [for (final _ in texts) [1.0, 2.0]];
+  Future<List<List<double>>> embed(List<String> texts) async => [
+    for (final _ in texts) [1.0, 2.0],
+  ];
 }
 
 class _FakeLlm implements LlmSurface {
-  _FakeLlm({
-    this.beforeFirstError,
-    this.afterFirstError,
-    this.delay,
-    this.onText,
-  });
+  _FakeLlm({this.beforeFirstError, this.afterFirstError, this.delay, this.onText});
 
   final Object? beforeFirstError;
   final Object? afterFirstError;
@@ -559,8 +756,7 @@ class _FakeLlm implements LlmSurface {
   int streamCalls = 0;
 
   @override
-  Future<LlmReply> complete(List<Map<String, String>> messages,
-      {String? model, double? temperature}) async {
+  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
     completeCalls++;
     onText?.call(messages.where((m) => m['role'] == 'user').first['content'] ?? '');
     if (delay != null) await Future<void>.delayed(delay!);
@@ -568,8 +764,7 @@ class _FakeLlm implements LlmSurface {
   }
 
   @override
-  Stream<String> stream(List<Map<String, String>> messages,
-      {String? model, double? temperature}) async* {
+  Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) async* {
     streamCalls++;
     if (beforeFirstError != null) throw beforeFirstError!;
     yield '半';

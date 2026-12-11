@@ -9,7 +9,7 @@ and temporary paths point at a new fixture-owned directory before any WAL I/O.
 The benchmark never cleans up app audio or changes WAL lifecycle policy.
 
 From the product repository root on an Apple Silicon Mac with the configured
-Flutter 3.44.5 SDK and prepared development signing:
+Flutter 3.47.9 SDK and prepared development signing:
 
 ```bash
 bash app/tool/perf_device_run.sh --accept-baseline

@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/models/custom_stt_config.dart';
 import 'package:omi/models/stt_provider.dart';
 import 'package:omi/utils/logger.dart';
@@ -100,10 +101,13 @@ class FreemiumTranscriptionService extends ChangeNotifier {
       return _readiness;
     }
 
-    // Android/Other: Check if any Whisper model is downloaded
+    // Android/Other: SenseVoice (shared with the embedded backend) or any
+    // downloaded whisper model makes the phone ready. The whisper path is kept
+    // either way (live preview + whisper fallback read it).
     try {
+      final senseVoice = await models.isOnDeviceModelDownloaded('local-sensevoice');
       final modelPath = await _findDownloadedModelPath();
-      if (modelPath != null) {
+      if (senseVoice || modelPath != null) {
         _cachedModelPath = modelPath;
         _readiness = FreemiumReadiness.ready;
         notifyListeners();
@@ -167,7 +171,9 @@ class FreemiumTranscriptionService extends ChangeNotifier {
   /// Get the cached model path (call checkReadiness first)
   String? get cachedModelPath => _cachedModelPath;
 
-  /// Create a CustomSttConfig for on-device STT (iOS uses Apple, others use Whisper)
+  /// Create a CustomSttConfig for on-device STT. iOS uses Apple; Android/other
+  /// leave [CustomSttConfig.model] empty unless a whisper model is picked, so
+  /// the live provider defaults to SenseVoice (owner decision 2026-12-09).
   CustomSttConfig createOnDeviceSttConfig({String? language, String? modelPath}) {
     final userLang = SharedPreferencesUtil().userPrimaryLanguage;
     final effectiveLanguage = language ?? (userLang.isNotEmpty ? userLang : 'multi');
@@ -181,23 +187,15 @@ class FreemiumTranscriptionService extends ChangeNotifier {
       );
     }
 
-    // For Android/other platforms, use the provided or cached model path
+    // For Android/other platforms, a whisper model path is optional: the live
+    // on-device provider resolves SenseVoice (shared) or whisper per window. A
+    // whisper size is only "picked" when the reader chose it in Settings, not
+    // merely because a ggml file happens to exist, so model stays null here.
     final effectiveModelPath = modelPath ?? _cachedModelPath;
-
-    // Extract model name from path (e.g., "ggml-tiny.bin" -> "tiny")
-    String? modelName;
-    if (effectiveModelPath != null) {
-      final fileName = effectiveModelPath.split('/').last;
-      final match = RegExp(r'ggml-(\w+)\.bin').firstMatch(fileName);
-      if (match != null) {
-        modelName = match.group(1);
-      }
-    }
 
     return CustomSttConfig(
       provider: SttProvider.onDeviceWhisper,
       language: effectiveLanguage,
-      model: modelName ?? 'tiny',
       url: effectiveModelPath,
       sendRawAudioToOmi: false,
     );

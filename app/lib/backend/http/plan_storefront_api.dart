@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/env/env.dart';
 import 'package:omi/models/plan_storefront.dart';
-import 'package:omi/utils/storefront_region.dart';
 
 /// Reads the v2 plans presentation. No fixture fallback, client prices, or alternate purchase rail.
 class PlanStorefrontApi {
@@ -16,7 +15,6 @@ class PlanStorefrontApi {
     String trigger = '',
     required String locale,
   }) async {
-    await loadPlayStorefrontRegion();
     return executeApi(
       request: ApiRequest(
         url: '${baseUrl}v2/payments/plans?${Uri(queryParameters: {

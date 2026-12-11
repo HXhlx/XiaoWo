@@ -469,9 +469,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
   DateTime? _lastStaleWalReportAt;
   final Future<int?> Function()? _freeDiskBytesOverride;
   final Future<int?> Function(Wal wal)? _walFileLengthOverride;
-  final Future<Object?> Function()? _retentionPayloadOverride;
   final bool Function()? _playbackCopyEnabledOverride;
-  final bool Function()? _retentionV2OffOverride;
   final Future<String?> Function(String? filePath)? _playbackCopyPathOverride;
   final Future<void> Function(String path, List<int> bytes)? _playbackCopyWriteOverride;
 
@@ -607,9 +605,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     void Function(WalStopDrain)? stopDrainTelemetry,
     Future<int?> Function()? freeDiskBytes,
     Future<int?> Function(Wal wal)? walFileLength,
-    Future<Object?> Function()? retentionPayload,
     bool Function()? playbackCopyEnabled,
-    bool Function()? retentionV2Off,
     Future<String?> Function(String? filePath)? playbackCopyPath,
     Future<void> Function(String path, List<int> bytes)? playbackCopyWrite,
     Future<void> Function(Duration duration)? sleep,
@@ -639,9 +635,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
         _stopDrainTelemetry = stopDrainTelemetry,
         _freeDiskBytesOverride = freeDiskBytes,
         _walFileLengthOverride = walFileLength,
-        _retentionPayloadOverride = retentionPayload,
         _playbackCopyEnabledOverride = playbackCopyEnabled,
-        _retentionV2OffOverride = retentionV2Off,
         _playbackCopyPathOverride = playbackCopyPath,
         _playbackCopyWriteOverride = playbackCopyWrite,
         _sleepOverride = sleep,
@@ -1156,10 +1150,14 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
 
   void _chunk(int generation) {
     if (!_isCurrent(generation)) return;
-    if (_frames.isEmpty) {
-      Logger.debug("Frames are empty");
-      return;
-    }
+    // An empty buffer at the chunk boundary is ordinary, not lost frames: the
+    // 10 s phone-tail drain (and the pendant's own seals) already hand every
+    // captured frame to a WAL, so this periodic seal finds nothing left to
+    // chunk. It used to log "Frames are empty" here, which spammed once per
+    // 75 s tick during phone-mic batch recording while the WALs still sealed
+    // and uploaded normally (real-device defect D-B6b-3). A genuinely empty
+    // boundary has no work to do, so it returns silently.
+    if (_frames.isEmpty) return;
 
     final now = _now();
     var timerEnd = now.millisecondsSinceEpoch ~/ 1000 - newFrameSyncDelaySeconds;
@@ -1192,7 +1190,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     } else {
       final live = _liveEvidenceFor(evidenceFrames);
 
-      bool shouldStored = _keepsLiveSafetyCopy || SharedPreferencesUtil().unlimitedLocalStorageEnabled;
+      bool shouldStored = _keepsLiveSafetyCopy;
       if (!shouldStored) {
         shouldStored = _frameSynced.sublist(low, high).any((synced) => !synced);
       }
@@ -1311,10 +1309,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     for (final run in walEvidenceRunRanges(selection)) {
       final runFrames = selection.sublist(run.start, run.end);
       final runSynced = selectionSynced.sublist(run.start, run.end);
-      final shouldStored = retainUnconfirmed ||
-          _keepsLiveSafetyCopy ||
-          SharedPreferencesUtil().unlimitedLocalStorageEnabled ||
-          runSynced.any((synced) => !synced);
+      final shouldStored = retainUnconfirmed || _keepsLiveSafetyCopy || runSynced.any((synced) => !synced);
       if (!shouldStored) {
         if (_isPendantFrame(runFrames.first)) {
           _keepPlaybackCopy(runFrames, endSeconds: (selectionStartSeconds + run.end / _framesPerSecond).floor());
@@ -1431,8 +1426,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     bool phoneOnly,
   ) {
     if (!fullySent) return (status: WalStatus.miss, held: false);
-    final preferences = SharedPreferencesUtil();
-    if (!retainUnconfirmed || _keepsLiveSafetyCopy || preferences.unlimitedLocalStorageEnabled) {
+    if (!retainUnconfirmed || _keepsLiveSafetyCopy) {
       return (status: WalStatus.synced, held: false);
     }
     // A socket send does not confirm custody. For ordinary pendant capture,
@@ -1476,7 +1470,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     final frames = indices.map((i) => _frames[i]).toList();
     final synced = indices.map((i) => _frameSynced[i]).toList();
 
-    var shouldStore = retainUnconfirmed || SharedPreferencesUtil().unlimitedLocalStorageEnabled;
+    var shouldStore = retainUnconfirmed;
     if (!shouldStore) shouldStore = synced.any((s) => !s);
     if (!shouldStore) {
       _keepPlaybackCopy(frames, endSeconds: _now().millisecondsSinceEpoch ~/ 1000);
@@ -2032,7 +2026,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
   Future<int>? _recentRetentionInFlight;
   DateTime? _lastLowDiskRetentionAt;
 
-  /// The 7-day / 2 GB policy (new installs; [LocalAudioRetention]). One pass at a time.
+  /// The days / 2 GB policy ([LocalAudioRetention]) the user sets in Settings. One pass at a time.
   Future<int> _applyRecentAudioRetention() => _recentRetentionInFlight ??= () async {
         try {
           return await _runRecentAudioRetention();
@@ -2043,14 +2037,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
 
   Future<int> _runRecentAudioRetention() async {
     final generation = _sessionGeneration;
-    Object? payload;
-    try {
-      payload = await (_retentionPayloadOverride?.call() ??
-          AnalyticsManager().getFeatureFlagPayload(LocalAudioRetention.remoteFlag).timeout(const Duration(seconds: 2)));
-    } catch (_) {
-      payload = null; // Unknown tuning keeps the compiled defaults.
-    }
-    final policy = LocalAudioRetention.fromPayload(payload);
+    final policy = LocalAudioRetention.forDays(SharedPreferencesUtil().localAudioRetentionDays);
     if (!_isCurrent(generation)) return 0;
     // All three durable buckets share the phone's storage, as in the legacy sweep. One pass over
     // the rows; no per-row I/O unless the cap or low disk is actually in play.
@@ -2225,21 +2212,9 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     return result.removed;
   }
 
-  /// Kill switch for the 7-day policy: only an explicit `true` restores the 30-day sweep.
-  bool get _retentionV2Off {
-    final override = _retentionV2OffOverride;
-    if (override != null) return override();
-    try {
-      return AnalyticsManager().isBooleanFeatureEnabledCached(LocalAudioRetention.killSwitchFlag);
-    } catch (_) {
-      return false;
-    }
-  }
-
-  /// Low disk under the 7-day policy frees retained audio at once rather than at the next sweep.
+  /// Low disk frees retained audio at once rather than at the next sweep.
   void _maybeFreeRetainedAudio(int? freeBytes) {
     if (freeBytes == null || freeBytes >= LocalAudioRetention.lowDiskFloorBytes) return;
-    if (!SharedPreferencesUtil().localAudioRecentPolicy || _retentionV2Off) return;
     final last = _lastLowDiskRetentionAt;
     final now = _now();
     if (last != null && now.difference(last) < const Duration(minutes: 10)) return;
@@ -2253,41 +2228,10 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
   Future<void> rehydrateForCurrentUser() => _rehydrateForCurrentUser();
 
   Future<int> _removeExpiredSyncedCopies() async {
-    final prefs = SharedPreferencesUtil();
-    var removed = await _prunePlaybackCopies();
-    // "Always" keeps every recording on the phone under either policy.
-    if (prefs.unlimitedLocalStorageEnabled) return removed;
-    final recent = prefs.localAudioRetention == SharedPreferencesUtil.localAudioRecent;
-    if (recent && !_retentionV2Off) return removed + await _applyRecentAudioRetention();
-    // Legacy Auto-Remove; also what the kill switch restores for new installs (30 days after
-    // confirmation, whatever the hidden toggle says).
-    if (!recent && !prefs.autoRemoveSyncedCopies) return removed;
-    final days = recent ? 30 : prefs.autoRemoveSyncedCopiesDays;
-    final generation = _sessionGeneration;
-    final cutoff = _now().millisecondsSinceEpoch ~/ 1000 - days * Duration.secondsPerDay;
-    bool expiredCopy(Wal wal) =>
-        wal.storage == WalStorage.disk &&
-        wal.status == WalStatus.synced &&
-        wal.syncedAt > 0 &&
-        wal.syncedAt <= cutoff &&
-        // An on-device result's audio is its only copy: the server holds text, not audio.
-        wal.onDeviceConversation == null &&
-        !wal.playbackCopy &&
-        !_playbackLeases.containsKey(wal.id);
-    // All three durable buckets: retired (logged-out) and foreign-owner
-    // (parked at load) records occupy the same device storage as the active
-    // account's, so the retention preference applies to them too — matching
-    // the device-wide scope of _enforceRetentionPolicy.
-    final expired = [..._retiredWals, ..._foreignWals, ..._wals].where(expiredCopy).toList();
-    if (expired.isEmpty) return removed;
-    final result = await _deleteRetainedBatch(expired, generation, stillDeletable: expiredCopy);
-    if (result.removed == 0) return removed;
-    DebugLogManager.logEvent('wal_synced_copy_autoremove', {
-      'policy': recent ? 'recent_audio_off' : 'synced_age_days',
-      'days': days,
-      'removed': result.removed,
-    });
-    return removed + result.removed;
+    // Playback copies are never custody: they age out first under every setting.
+    final removed = await _prunePlaybackCopies();
+    // One user setting decides the day count for confirmed audio on this phone.
+    return removed + await _applyRecentAudioRetention();
   }
 
   @visibleForTesting
@@ -2545,8 +2489,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
 
     // Same shouldStored check as _chunk(): one unconfirmed frame is enough to
     // retain the session. A transport send is not transcript confirmation.
-    bool shouldStored =
-        retainUnconfirmed || _keepsLiveSafetyCopy || SharedPreferencesUtil().unlimitedLocalStorageEnabled;
+    bool shouldStored = retainUnconfirmed || _keepsLiveSafetyCopy;
     if (!shouldStored) {
       shouldStored = frameSynced.any((synced) => !synced);
     }
@@ -2716,7 +2659,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
   /// other chunks of a grouped conversation, written in the same save so a crash never leaves
   /// part of a group to be transcribed again.
   Future<bool> persistOnDeviceConversation(Wal wal, Map<String, dynamic> conversation, int generation,
-      {bool serverConfirmed = false, List<Wal> alsoFor = const []}) async {
+      {bool serverConfirmed = false, bool phoneMic = false, List<Wal> alsoFor = const []}) async {
     final members = [wal, ...alsoFor];
     if (!_isCurrent(generation) || members.any((member) => !_wals.contains(member) || !member.onDeviceOnly)) {
       return false;
@@ -2726,7 +2669,14 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
       member.onDeviceConversation = conversation;
       member.onDevicePreparedUpload = null;
       member.conversationId = conversation['id'] as String?;
-      if (serverConfirmed &&
+      // A 此手机 phone-mic WAL the runner transcribed is processed even though its
+      // audio never uploads: the transcript exists, so `miss` (not-yet-uploaded)
+      // would leave it in the pending sweep forever. Audio is kept — the retention
+      // sweep only deletes synced copies whose [onDeviceConversation] is null.
+      if (phoneMic) {
+        member.status = WalStatus.synced;
+        if (member.syncedAt == 0) member.syncedAt = syncedAt;
+      } else if (serverConfirmed &&
           (member.originalStorage == WalStorage.sdcard || member.originalStorage == WalStorage.flashPage)) {
         member.status = WalStatus.synced;
         if (member.syncedAt == 0) member.syncedAt = syncedAt;
@@ -2735,6 +2685,84 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     await _saveWalsToFile(generation);
     _notifyUpdated(generation);
     return true;
+  }
+
+  /// A 此手机 phone-mic WAL the runner confirmed holds no human speech is processed
+  /// without a conversation. `miss` would retry it on every drain (and its 30-minute
+  /// failure backoff never reaches a terminal state); `synced` closes it while the
+  /// audio stays for the original-sound retention window.
+  Future<bool> markPhoneMicNoSpeech(Wal wal, int generation) async {
+    if (!_isCurrent(generation) || !_wals.contains(wal) || !wal.onDeviceOnly) return false;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    wal.status = WalStatus.synced;
+    if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return true;
+  }
+
+  /// A 此手机 phone-mic WAL no on-device engine could transcribe in this run (no
+  /// model installed and no wired transcriber): terminal, so it stops sitting in
+  /// `miss` and retrying forever (real-device defect D-B6c-2). The audio is kept
+  /// and the row names why; only its state changes.
+  Future<bool> markPhoneMicFailed(Wal wal, int generation, String reason) async {
+    if (!_isCurrent(generation) || !_wals.contains(wal) || !wal.onDeviceOnly) return false;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    wal.status = WalStatus.unsupportedAudio;
+    wal.onDeviceUploadFailure = reason;
+    if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return true;
+  }
+
+  /// An on-device WAL whose audio file no longer exists is terminal work, not
+  /// pending work. The runner previously skipped the missing path silently, so
+  /// such a WAL sat `miss` forever with `retry_count` 0 and never surfaced
+  /// (real-device defect D-B6-8). This closes it as `corrupted` and records the
+  /// reason; the row and any surviving bytes are kept, and a WAL whose file is
+  /// intact is never touched here.
+  Future<bool> markAudioMissing(Wal wal, int generation) async {
+    if (!_isCurrent(generation) || !_wals.contains(wal) || !wal.onDeviceOnly) return false;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    wal.status = WalStatus.corrupted;
+    wal.onDeviceUploadFailure = 'audio_missing';
+    if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return true;
+  }
+
+  /// Pre-upgrade 此手机 WALs that already produced an on-device conversation but
+  /// whose `.bin` is gone sat `miss` forever: the runner's pending queue skipped
+  /// rows carrying a conversation, so [markAudioMissing] never reached them
+  /// (real-device defect D-B6b-8; 22 such rows on the K40). Sweep them apart
+  /// from the pending queue — `onDeviceOnly && status==miss && file missing`, with
+  /// or without a conversation — and close each as `corrupted` with the reason.
+  /// Only the file-existence check decides: a WAL whose audio is still on disk
+  /// (or that is still claimed for transcription) is left untouched, and nothing
+  /// is deleted. Returns how many rows were closed.
+  Future<int> markMissingAudioWal(int generation) async {
+    if (!_isCurrent(generation)) return 0;
+    final missing = <Wal>[];
+    for (final wal in _wals) {
+      if (!wal.onDeviceOnly || wal.status != WalStatus.miss) continue;
+      if (_onDeviceClaims.contains(wal.id)) continue;
+      final path = await Wal.getFilePath(wal.filePath);
+      if (path == null) continue;
+      if (await File(path).exists()) continue;
+      missing.add(wal);
+    }
+    if (missing.isEmpty || !_isCurrent(generation)) return 0;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    for (final wal in missing) {
+      wal.status = WalStatus.corrupted;
+      wal.onDeviceUploadFailure = 'audio_missing';
+      if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    }
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return missing.length;
   }
 
   /// WALs the on-device runner is transcribing now. A manual cloud Sync never releases them.

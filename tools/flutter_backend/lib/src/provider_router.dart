@@ -118,7 +118,7 @@ class ResolvedChannel {
 
 class ProviderRouter {
   /// [localStt] maps on-device card ids to in-process surfaces:
-  /// `local-stt` (whisper fallback), `local-whisper`, `local-sensevoice`.
+  /// `local-stt`, `local-whisper`, `local-sensevoice`, `local-asr-system`.
   /// An absent id (or an empty map, the standalone harness) keeps that card
   /// on its HTTP worker port.
   ProviderRouter(
@@ -129,6 +129,7 @@ class ProviderRouter {
     this.localDiar,
     this.localDenoise,
     this.localEmbed,
+    this.localVoiceprint,
     this.localScene,
     this.onFallback,
     this.probeKeys = true,
@@ -169,6 +170,13 @@ class ProviderRouter {
   /// In-process on-device embedding for the `local-embed` card (memory
   /// vector search). Null keeps the zero-vector stub replies.
   final EmbedSurface? localEmbed;
+
+  /// In-process speaker voiceprint extraction for the naming feature: the same
+  /// campplus/diar model computes a per-person print from a kept capture slice.
+  /// Null keeps the person patient, but no print can be learned/matched.
+  final VoiceprintSurface? localVoiceprint;
+
+  VoiceprintSurface? get voiceprintSurface => localVoiceprint;
 
   /// In-process scene describe for a local multimodal model. Null in the
   /// standalone harness: those cards are skipped and the cloud chain runs.
@@ -269,6 +277,12 @@ class ProviderRouter {
 
   LlmSurface llmSurface() => _RoutingLlm(this);
   SttSurface sttSurface() => _RoutingStt(this);
+
+  /// STT without the phone's system recognizer: the `/v4/listen` live window
+  /// flushes short clips and restarts a recognizer per clip, which the one-shot
+  /// system recognizer cannot serve (it would restart every ~6 s). That route
+  /// starts at the local models; every other STT route uses [sttSurface].
+  SttSurface sttSurfaceNoSystem() => _RoutingStt(this, skipSystem: true);
   TtsSurface ttsSurface() => _RoutingTts(this);
   EmbedSurface embedSurface() => _RoutingEmbed(this);
 }
@@ -289,11 +303,29 @@ LlmClient _llmClientFor(ResolvedChannel c) {
 String _stripChat(String raw) => raw.replaceAll(RegExp(r'/chat/completions/*$'), '');
 
 SttClient _sttClientFor(ResolvedChannel c) {
+  final style = _sttEndpointStyleFor(c.id);
   final upstream = c.endpoint?.trim().isNotEmpty == true ? _stripTranscribe(c.endpoint!) : c.base;
   if (upstream.trim().isEmpty) {
     throw ProviderUnsupported('${c.id}: no STT base/endpoint');
   }
-  return SttClient(upstream: upstream.trim().replaceAll(RegExp(r'/+$'), ''));
+  return SttClient(
+    upstream: upstream.trim().replaceAll(RegExp(r'/+$'), ''),
+    style: style,
+    apiKey: c.key,
+    model: c.model,
+  );
+}
+
+/// Which wire shape a cloud card's ASR speaks (R-07).
+///
+/// siliconflow and any custom card that enabled ASR speak the OpenAI
+/// transcription API (`POST <base>/audio/transcriptions`); every other local
+/// worker card (`local-stt`/`local-whisper`/`local-sensevoice`) speaks
+/// `POST <base>/v1/transcribe`. minimax, qwen, unisound and doubao declare
+/// ASR but their own protocols are not wired here — the chain skips them.
+SttEndpointStyle _sttEndpointStyleFor(String id) {
+  if (id == 'siliconflow' || id == 'custom') return SttEndpointStyle.openAi;
+  return SttEndpointStyle.local;
 }
 
 String _stripTranscribe(String raw) => raw.replaceAll(RegExp(r'/(v2/voice-message/|v1/stt/)?transcribe/*$'), '');
@@ -417,18 +449,32 @@ class _RoutingLlm implements LlmSurface {
 }
 
 class _RoutingStt implements SttSurface {
-  _RoutingStt(this._router);
+  _RoutingStt(this._router, {this.skipSystem = false});
   final ProviderRouter _router;
+
+  /// The live window (`/v4/listen`) flushes every ~6 s and starts a recognizer
+  /// per clip; the phone's one-shot system recognizer is too slow to start for
+  /// that cadence, so that route skips `local-asr-system` and begins at the
+  /// local models. Whole-clip routes (voice message, batch upload, the on-device
+  /// runner) keep the system-first chain.
+  final bool skipSystem;
 
   /// On-device cards serve in-process when the host injected a surface for
   /// that channel id. `local-whisper` / `local-sensevoice` have no HTTP base —
   /// without a surface the channel is simply unusable (skipped).
   SttSurface? _surfaceFor(ResolvedChannel c) => _router.localStt[c.id];
 
+  Iterable<ResolvedChannel> get _chain sync* {
+    for (final c in _router.resolve(ProviderCapability.asr)) {
+      if (skipSystem && c.id == 'local-asr-system') continue;
+      yield c;
+    }
+  }
+
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
     Object? lastErr;
-    for (final c in _router.resolve(ProviderCapability.asr)) {
+    for (final c in _chain) {
       try {
         final surface = _surfaceFor(c);
         if (surface != null) {
@@ -450,7 +496,7 @@ class _RoutingStt implements SttSurface {
   @override
   Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async {
     Object? lastErr;
-    for (final c in _router.resolve(ProviderCapability.asr)) {
+    for (final c in _chain) {
       try {
         final surface = _surfaceFor(c);
         if (surface != null) {

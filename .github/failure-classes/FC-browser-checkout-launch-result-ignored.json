@@ -9,7 +9,6 @@
   ],
   "evidence_prs": [],
   "scope_hints": [
-    "web/app/src/components/settings/**",
     "web/app/src/lib/checkoutWindow.ts"
   ],
   "status": "open"

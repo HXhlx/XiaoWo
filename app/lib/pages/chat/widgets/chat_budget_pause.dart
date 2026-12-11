@@ -6,7 +6,6 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/http/plan_storefront_api.dart';
 import 'package:omi/models/plan_storefront.dart';
 import 'package:omi/providers/message_provider.dart';
-import 'package:omi/pages/settings/widgets/plans/contextual_plans.dart';
 import 'package:omi/services/experiments/plan_storefront_gate.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -60,19 +59,13 @@ class _ChatBudgetPauseState extends State<ChatBudgetPause> with WidgetsBindingOb
   Widget build(BuildContext context) {
     final state = context.watch<MessageProvider>().chatAtCap;
     if (state == null) return const SizedBox.shrink();
-    return ChatPauseCard(
-        state: state,
-        onUpgrade: () async {
-          await openContextualPlans(context, source: 'mobile_chat', trigger: 'usage_budget');
-          await _load();
-        });
+    return ChatPauseCard(state: state);
   }
 }
 
 class ChatPauseCard extends StatelessWidget {
-  const ChatPauseCard({super.key, required this.state, required this.onUpgrade});
+  const ChatPauseCard({super.key, required this.state});
   final ChatAtCap state;
-  final VoidCallback onUpgrade;
   @override
   Widget build(BuildContext context) => Container(
         key: const Key('chat_budget_pause'),
@@ -85,10 +78,6 @@ class ChatPauseCard extends StatelessWidget {
           Text(state.body, style: OmiType.footnote.copyWith(color: OmiColors.textSecondary)),
           const SizedBox(height: OmiSpacing.sm),
           Text(state.resetLine, style: OmiType.footnote),
-          if (state.upgradeLabel != null) ...[
-            const SizedBox(height: OmiSpacing.md),
-            OmiButton.secondary(label: state.upgradeLabel!, onPressed: onUpgrade),
-          ],
         ]),
       );
 }

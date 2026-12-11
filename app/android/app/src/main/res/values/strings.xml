@@ -5,4 +5,6 @@
     <string name="phone_mic_notification_channel">Phone recording</string>
     <string name="phone_mic_notification_channel_description">Shown while the phone microphone is recording</string>
     <string name="phone_mic_notification_text">Recording in progress</string>
+    <string name="xiaowo_accessibility_service_label">XiaoWo Screen Awareness</string>
+    <string name="xiaowo_accessibility_service_description">XiaoWo uses this service to read on-screen content for chat answers and accessible read-out. It does not speak, grab focus, or affect TalkBack.</string>
 </resources>

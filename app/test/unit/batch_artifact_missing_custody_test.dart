@@ -28,7 +28,7 @@ void main() {
   late Directory dir;
   final now = DateTime.utc(2026, 11, 2);
   setUp(() async {
-    SharedPreferences.setMockInitialValues({'autoRemoveSyncedCopies': true, 'autoRemoveSyncedCopiesDays': 1});
+    SharedPreferences.setMockInitialValues({'localAudioRetentionDays': 1});
     await SharedPreferencesUtil.init();
     SyncRateLimiter.instance.clear();
     SyncJobPoller.instance.resetForTesting(clock: () => now);

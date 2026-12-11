@@ -741,9 +741,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get remembering => 'Zapamatování';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Spravovat plán';
 
   @override
@@ -761,14 +758,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get upgrade => 'Upgradovat';
-
-  @override
-  String get upgradeToUnlimited => 'Upgrade na Omi Pro';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Váš plán zahrnuje $limit bezplatných minut měsíčně. Upgradujte pro neomezený přístup.';
-  }
 
   @override
   String get shareStatsMessage => 'Sdílím své statistiky 小蜗! (omi.me - váš AI asistent, který je vždy online)';
@@ -2885,6 +2874,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get integrationInstructions => 'Pokyny k integraci';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Náhled hlasu se nepodařilo přehrát: $error';
+  }
+
+  @override
   String get preview => 'Náhled';
 
   @override
@@ -4389,9 +4383,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Váš upgrade na roční plán je již naplánován';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Jste na plánu Unlimited.';
-
-  @override
   String planEndedOn(String date) {
     return 'Váš plán skončil $date.\nZnovu se přihlaste nyní - budete okamžitě účtováni za nové fakturační období.';
   }
@@ -4425,9 +4416,6 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Neomezené konverzace';
-
-  @override
   String get askOmiAnything => 'Zeptejte se 小蜗 na cokoli o svém životě';
 
   @override
@@ -4444,9 +4432,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Zkontrolujte připojení a zkuste to znovu.';
-
-  @override
-  String get useFreePlan => 'Použít bezplatný plán';
 
   @override
   String get continueText => 'Pokračovat';
@@ -4708,7 +4693,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Nedávné konverzace se okamžitě přehrávají z telefonu. 小蜗 uchovává posledních 7 dní, až 2 GB, a vždy uchová zvuk, který ještě nebyl nahrán. Pokud chcete uchovávat vše, vyberte „Vždy“.';
+      'Nedávné konverzace se okamžitě přehrávají z telefonu. V nastavení zvolte, kolik dní uchovávat (1, 3, 7, 14 nebo 30; výchozích 7), s limitem 2 GB. Zvuk, který ještě nebyl nahrán, se nikdy neodstraňuje.';
 
   @override
   String get cloudStorageEnabled => 'Cloudové úložiště povoleno';
@@ -9249,9 +9234,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Při nahrávání pořídí každých 30 sekund tichý snímek zadní kamerou pro popis scény umělou inteligencí';
 
   @override
-  String get chestCameraVideoTitle => 'Režim videa';
-
-  @override
   String get chestCameraVideoDescription =>
       'Místo statických snímků zaznamenává 30sekundový klip pokaždé; první snímek jde jako klíčový s přesným časovým razítkem pro sladění vět';
 
@@ -12248,36 +12230,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Tento účet se maže. Přihlaste se jiným účtem, nebo počkejte několik minut a zkuste to znovu.';
 
   @override
-  String get onboardingSetupTitle => 'Nastavujeme váš 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dejte 小蜗 chvilku na přizpůsobení';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Připravujeme váš pracovní prostor';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ladíme přepis na váš jazyk';
-
-  @override
-  String get onboardingSetupStepMemory => 'Nastavujeme vaši paměť';
-
-  @override
-  String get onboardingSetupStepDevices => 'Připojujeme vaše zařízení';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Přizpůsobujeme váš zážitek';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Líbí se vám 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ano';
-
-  @override
-  String get onboardingRatingPromptNo => 'Ne';
-
-  @override
   String get partialRecording => 'Částečná nahrávka';
 
   @override
@@ -13037,28 +12989,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get paywallRecommended => 'Doporučeno';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Zobrazit všechny plány';
-
-  @override
-  String get paywallComparePlans => 'Zobrazit tarify';
-
-  @override
-  String get paywallYourPlan => 'Váš plán';
-
-  @override
   String get paywallNotNow => 'Teď ne';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13196,9 +13127,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Už vám neunikne ani slovo.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13209,136 +13137,6 @@ class AppLocalizationsCs extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/rok',
-        'other': '/měsíc',
-      },
-    );
-    return '$days dní zdarma, poté $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Takto funguje vaše bezplatná zkušební verze.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Neomezené souhrny, uchované navždy';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Každá konverzace se stane přehledným souhrnem s dalšími kroky, takže nic neunikne.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Nejlepší transkripce ve své třídě';
-
-  @override
-  String get paywallTrialChipDetails => 'Zachytí více detailů';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Rozpozná mluvčí';
-
-  @override
-  String get paywallTrialChipNoise => 'Funguje v hlučných místnostech';
-
-  @override
-  String get paywallTrialChipAccents => 'Zvládá akcenty';
-
-  @override
-  String get paywallTrialChipJargon => 'Zná váš žargon a jména';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Jména mluvčích, detekována automaticky';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Neomezené otázky napříč každou konverzací';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Navrhněte následný e-mail z této schůzky.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Nějaké rozpory s tím, co řekl John v úterý?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Najděte cokoli, co by nás mohlo zpomalit.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Funguje s vašimi oblíbenými aplikacemi';
-
-  @override
-  String get paywallTrialTodayTitle => 'Dnes';
-
-  @override
-  String get paywallTrialTodayBody => 'Vše v Pro je odemčeno.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days dní zdarma';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days dní Omi Pro, na nás.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return 'Za $days dní';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'Zkušební verze končí. Budete účtováni, pokud nezrušíte.';
-
-  @override
-  String get paywallTrialFeatureModels => 'Nejnovější modely AI';
-
-  @override
-  String get paywallTrialProofLabel => 'Co říkají lidé';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Unlimited Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Účtováno měsíčně';
-
-  @override
-  String get paywallTrialBilledYearly => 'Účtováno ročně';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Začněte za $price';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Máte kód Omi Pro? Zadejte ho na další obrazovce.';
-
-  @override
-  String get paywallTrialCancelNote => 'Zrušte kdykoli. Žádné poplatky, žádné sankce.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Celý rok je zatím moc?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Začněte s měsíčním plánem. Stejných $days dní zdarma, poté $price měsíčně. Zrušte kdykoli.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Vyzkoušet měsíční zdarma';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Vaše ${days}denní bezplatná zkušební verze Omi Pro byla spuštěna.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Zrušte kdykoli.';
 
   @override
   String get connectAnAgent => 'Připojit agenta';
@@ -13956,7 +13754,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Během stahování klidně nahrávejte dál. Nic na to nečeká.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Zvuk zůstane ve vašem telefonu, dokud nebude přepsán.';
+  String get onDeviceSetupAudioStays =>
+      'Zvuk se přepisuje na vašem telefonu: nejprve systémový hlasový vstup (může vyžadovat internet), poté model v zařízení.';
 
   @override
   String get onDeviceWifiOnly => 'Stahovat jen přes Wi-Fi';
@@ -14415,29 +14214,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Hotovo? Stiskněte tlačítko znovu pro odeslání.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Vyzkoušejte Omi Pro zdarma na $days dní';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Pro začátek přidejte kartu. Dnes nic neplatíte.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return 'Po $days dnech začne placený plán za cenu níže, pokud předtím nezrušíte. Zrušit můžete v „Nastavení > Plán a využití“.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Chci zkušební období $days dní';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Začněte zkušební období $days dní zdarma';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Zapněte 小蜗';
 
   @override
@@ -14445,9 +14221,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get walkthroughBackgroundRecordingNote => 'To je vše. 小蜗 bude dál nahrávat vaše rozhovory na pozadí.';
-
-  @override
-  String get noThanks => 'Ne, díky';
 
   @override
   String get recapInTheBackground => 'Na pozadí';
@@ -15504,9 +15277,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get couldNotStartRecording => 'Nahrávání se nepodařilo spustit.';
 
   @override
-  String get restorePurchasesFailed => 'Nepodařilo se zkontrolovat váš plán.';
-
-  @override
   String get firmwareCheckFailed => 'Nepodařilo se zkontrolovat aktualizace.';
 
   @override
@@ -15640,25 +15410,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Zkontrolovat';
-
-  @override
-  String get playManageSubscription => 'Spravovat předplatné';
-
-  @override
-  String get playBilledByGoogle => 'Účtováno přes Google Play';
-
-  @override
-  String get playPurchasePending => 'Platba čeká na vyřízení. Omi Pro začne, jakmile ji Google Play potvrdí.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Tento nákup v Google Play patří jinému účtu 小蜗.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'Nákup se zatím nepodařilo potvrdit. Zkusíme to znovu automaticky.';
-
-  @override
-  String get playRenewalTerms =>
-      'Automaticky se obnovuje za uvedenou cenu, dokud ho nezrušíte. Spravovat nebo zrušit ho můžete kdykoli v Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'Na Androidu není k dispozici';
@@ -16038,16 +15789,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Nepodařilo se nahrát';
 
   @override
-  String get localAudioKeepRecent => 'Posledních 7 dní';
-
-  @override
-  String get localAudioKeepAlways => 'Vždy';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Nedávné konverzace se přehrávají okamžitě. Až 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Každá nahrávka zůstane v tomto telefonu.';
 
   @override
   String get syncCardNoNewRecordings => 'Žádné nové nahrávky k synchronizaci';
@@ -16061,17 +15803,14 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Do smazání';
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Uchovávat jen posledních $days dní?';
+  }
 
   @override
-  String get localAudioKeepCurrentSubtitle => 'Vaše aktuální nastavení. Změníte ho výběrem možnosti níže.';
-
-  @override
-  String get localAudioKeepRecentConfirmTitle => 'Uchovávat jen posledních 7 dní?';
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Zvuk starší než 7 dní bude z tohoto telefonu odstraněn. Vaše konverzace zůstanou a zůstanou i kopie zvuku, které 小蜗 uchovává v cloudu.';
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Zvuk starší než $days dní bude z tohoto telefonu odstraněn. Vaše konverzace zůstanou a zůstanou i kopie zvuku, které 小蜗 uchovává v cloudu.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Odstranit starší zvuk';
@@ -16135,16 +15874,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get firstMemoryGotYourVoice => 'Rozpoznali jsme váš hlas';
-
-  @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/měs.';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Ušetřete $percent%';
-  }
 
   @override
   String get deviceOnboardingEndConversationSaved => 'Uloženo. Začala nová konverzace.';
@@ -16299,11 +16028,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Sledujte, jak se vaše slova objevují, když mluvíte.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Pokud začnete dnes, první platba kolem $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Smazat z tohoto telefonu';
@@ -16919,4 +16643,17 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Nahrávání mikrofonem telefonu';
+
+  @override
+  String get whisperBackupModelLabel => 'Záložní model Whisper';
+
+  @override
+  String get whisperBackupModelHint => 'Zvolte velikost jinou než tiny pro přepis pomocí whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Nahrávat přes Bluetooth headset';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

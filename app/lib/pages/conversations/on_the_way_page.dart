@@ -172,7 +172,6 @@ class _OnTheWayPageState extends State<OnTheWayPage> with _PendingWorkListener {
                     title: l.onTheWayCloudHeldTitle,
                     subtitle:
                         l.onTheWayCloudHeldSubtitle(heldFreeDateLabel(dates.localeName, heldFreeProcessingDate(now))),
-                    onTap: () => openHeldAudioPlans(context),
                   ),
                 ]),
                 const SizedBox(height: OmiSpacing.lg),

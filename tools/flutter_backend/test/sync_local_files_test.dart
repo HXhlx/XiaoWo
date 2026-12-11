@@ -78,8 +78,19 @@ void main() {
   late Handler handler;
   late _FakeStt stt;
 
-  Future<Map<String, dynamic>> sendRaw(String method, String path, Uint8List body, String contentType) async {
-    final req = Request(method, Uri.parse('http://localhost$path'), body: body, headers: {'content-type': contentType});
+  Future<Map<String, dynamic>> sendRaw(
+    String method,
+    String path,
+    Uint8List body,
+    String contentType, {
+    Map<String, String> headers = const {},
+  }) async {
+    final req = Request(
+      method,
+      Uri.parse('http://localhost$path'),
+      body: body,
+      headers: {'content-type': contentType, ...headers},
+    );
     final res = await handler(req);
     final text = await res.readAsString();
     return {'status': res.statusCode, 'body': text.isEmpty ? null : jsonDecode(text)};
@@ -377,6 +388,32 @@ void main() {
     expect((loudPoll['result'] as Map)['new_memories'], hasLength(1));
   });
 
+  test('punctuation-only transcript is skipped even over speech-level audio', () async {
+    // Speech-level (0x55 = 21845 > the filler floor), but SenseVoice returned
+    // only a period for a silent window: no words means no conversation.
+    stt.text = '。';
+    stt.segments = [SttSegment(text: '。', start: 0.0, end: 1.0)];
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'punct-only.bin',
+          bytes: walFrames([
+            [0x55],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    final poll =
+        (await sendJson('GET', '/v2/sync-local-files/${((res['body'] as Map)['job_id'])}', null))['body'] as Map;
+    expect(poll['skipped_silence'], 1);
+    expect((poll['result'] as Map)['new_memories'], isEmpty);
+    expect(stt.seenPcm, hasLength(1), reason: 'STT ran (not silence); the words gate drops the result');
+    expect((await sendJson('GET', '/v1/conversations', null))['body'], isEmpty);
+  });
+
   test('a re-sent file is recognised by name and skipped, never duplicated', () async {
     final file = walFrames([
       [0x33],
@@ -511,5 +548,61 @@ void main() {
     final jobId = ((res['body'] as Map)['job_id']) as String;
     final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
     expect((poll['result'] as Map)['new_memories'], ['manifest-conv']);
+  });
+
+  test('the upload geolocation header is stored on the conversation and read back', () async {
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'wal_a.bin',
+          bytes: walFrames([
+            [0xAB],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+      headers: {
+        'x-omi-conversation-geolocation': jsonEncode({
+          'latitude': 30.5728,
+          'longitude': 104.0668,
+          'accuracy': 10,
+          'captured_at': '2026-12-11T10:00:00.000Z',
+          'capture_source': 'current_position',
+        }),
+      },
+    );
+    expect(res['status'], 202);
+    final jobId = ((res['body'] as Map)['job_id']) as String;
+    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    final id = ((poll['result'] as Map)['new_memories'] as List).first;
+    final conv = (await sendJson('GET', '/v1/conversations/$id', null))['body'] as Map;
+    final geo = conv['geolocation'] as Map;
+    expect(geo['latitude'], 30.5728);
+    expect(geo['longitude'], 104.0668);
+    expect(geo['capture_source'], 'current_position');
+  });
+
+  test('an upload without a location stores an empty geolocation', () async {
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'wal_a.bin',
+          bytes: walFrames([
+            [0xCD],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    expect(res['status'], 202);
+    final jobId = ((res['body'] as Map)['job_id']) as String;
+    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    final id = ((poll['result'] as Map)['new_memories'] as List).first;
+    final conv = (await sendJson('GET', '/v1/conversations/$id', null))['body'] as Map;
+    expect(conv['geolocation'], isNull);
   });
 }

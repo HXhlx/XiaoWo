@@ -74,6 +74,7 @@ class ConversationPipeline {
         title: conv.title ?? notes['title'] as String?,
         visibility: conv.visibility,
         discarded: conv.discarded,
+        geolocation: conv.geolocation,
       ),
     );
     _conversations.setStructured(conversationId, {...notes, 'apps_results': appResults});

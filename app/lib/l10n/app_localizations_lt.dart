@@ -742,9 +742,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get remembering => 'Prisiminimas';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Valdyti planą';
 
   @override
@@ -762,14 +759,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get upgrade => 'Atnaujinti';
-
-  @override
-  String get upgradeToUnlimited => 'Atnaujinti į Omi Pro';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Jūsų planas apima $limit nemokamų minučių per mėnesį. Atnaujinkite, kad gautumėte neribotą.';
-  }
 
   @override
   String get shareStatsMessage => 'Dalinu savo 小蜗 statistika! (omi.me – jūsų visada veikiantis DI asistentas)';
@@ -2884,6 +2873,11 @@ class AppLocalizationsLt extends AppLocalizations {
   String get integrationInstructions => 'Integracijos instrukcijos';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Nepavyko atkurti balso peržiūros: $error';
+  }
+
+  @override
   String get preview => 'Peržiūra';
 
   @override
@@ -4393,9 +4387,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Jūsų atnaujinimas į metinį planą jau suplanuotas';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Jūs esate Neribotame plane.';
-
-  @override
   String planEndedOn(String date) {
     return 'Jūsų planas baigėsi $date.\nPersiregistruokite dabar - jums bus nedelsiant apmokestinta už naują atsiskaitymo laikotarpį.';
   }
@@ -4430,9 +4421,6 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Neribotos pokalbiai';
-
-  @override
   String get askOmiAnything => 'Paklauskite 小蜗 bet ko apie savo gyvenimą';
 
   @override
@@ -4449,9 +4437,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Patikrinkite ryšį ir bandykite dar kartą.';
-
-  @override
-  String get useFreePlan => 'Naudoti nemokamą planą';
 
   @override
   String get continueText => 'Tęsti';
@@ -4714,7 +4699,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'Naujausių pokalbių galite klausytis iškart telefone. 小蜗 išsaugo paskutinių 7 dienų įrašus (iki 2 GB) ir visada saugo dar neįkeltą garsą. Pasirinkite „Visada“, kad išsaugotumėte viską.';
+      'Naujausių pokalbių galite klausytis iškart telefone. Nustatymuose pasirinkite, kiek dienų saugoti (1, 3, 7, 14 arba 30; pagal numatytuosius 7), neviršijant 2 GB. Dar neįkeltas garsas niekada netrinamas.';
 
   @override
   String get cloudStorageEnabled => 'Debesų saugykla įjungta';
@@ -9263,9 +9248,6 @@ class AppLocalizationsLt extends AppLocalizations {
       'Įrašinėjant kas 30 sekundžių tyliai padaro vieną nuotrauką galine kamera AI scenos aprašymams';
 
   @override
-  String get chestCameraVideoTitle => 'Vaizdo įrašo režimas';
-
-  @override
   String get chestCameraVideoDescription =>
       'Vietoj statinių vaizdų įrašo 30 sekundžių vaizdo įrašo klipą kiekvieną kartą; pirmas kadras siunčiamas kaip raktinis kadras su tikslia laiko žyme sakinio lygiavimui';
 
@@ -12269,36 +12251,6 @@ class AppLocalizationsLt extends AppLocalizations {
       'Ši paskyra šalinama. Prisijunkite kita paskyra arba palaukite kelias minutes ir bandykite dar kartą.';
 
   @override
-  String get onboardingSetupTitle => 'Ruošiamas jūsų 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Duokite 小蜗 akimirką prisitaikyti';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Ruošiama jūsų darbo erdvė';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Derinama transkripcija jūsų kalbai';
-
-  @override
-  String get onboardingSetupStepMemory => 'Nustatoma jūsų atmintis';
-
-  @override
-  String get onboardingSetupStepDevices => 'Jungiami jūsų įrenginiai';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalizuojama jūsų patirtis';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Ar jums patinka 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Taip';
-
-  @override
-  String get onboardingRatingPromptNo => 'Ne';
-
-  @override
   String get partialRecording => 'Dalinis įrašas';
 
   @override
@@ -13060,28 +13012,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get paywallRecommended => 'Rekomenduojama';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Žiūrėti visus planus';
-
-  @override
-  String get paywallComparePlans => 'Peržiūrėti planus';
-
-  @override
-  String get paywallYourPlan => 'Jūsų planas';
-
-  @override
   String get paywallNotNow => 'Ne dabar';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13220,9 +13151,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Daugiau nepraleiskite nė žodžio.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13233,136 +13161,6 @@ class AppLocalizationsLt extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/metus',
-        'other': '/mėn.',
-      },
-    );
-    return '$days dienų nemokamai, tada $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Štai kaip veikia jūsų nemokama bandomoji versija.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Neribotos santraukos, saugomos amžinai';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Kiekvienas pokalbis tampa aiškia santrauka su tolesniais veiksmais, kad niekas nepasimestų.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Geriausia transkripcija';
-
-  @override
-  String get paywallTrialChipDetails => 'Užfiksuoja daugiau detalių';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Atskirti kalbėtojai';
-
-  @override
-  String get paywallTrialChipNoise => 'Veikia triukšmingose patalpose';
-
-  @override
-  String get paywallTrialChipAccents => 'Supranta akcentus';
-
-  @override
-  String get paywallTrialChipJargon => 'Žino jūsų žargoną ir vardus';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Kalbėtojų vardai, nustatomi automatiškai';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Neriboti klausimai, kiekviename pokalbyje';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Parašykite tolesnį el. laišką po šio susitikimo.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Ar yra kokių nors prieštaravimų tam, ką Jonas sakė antradienį?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Raskite viską, kas galėtų mus sulėtinti.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Veikia su jūsų mėgstamiausiomis programėlėmis';
-
-  @override
-  String get paywallTrialTodayTitle => 'Šiandien';
-
-  @override
-  String get paywallTrialTodayBody => 'Viskas Pro atrakinta.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days dienos nemokamai';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days dienos Omi Pro, mūsų sąskaita.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return 'Po $days dienų';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'Bandomasis laikotarpis baigiasi. Būsite apmokestinti, nebent atšauksite.';
-
-  @override
-  String get paywallTrialFeatureModels => 'Naujausi AI modeliai';
-
-  @override
-  String get paywallTrialProofLabel => 'Ką sako žmonės';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Neribotas Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Apmokestinama kas mėnesį';
-
-  @override
-  String get paywallTrialBilledYearly => 'Apmokestinama kasmet';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Pradėti už $price';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Turite Omi Pro kodą? Įveskite jį kitame ekrane.';
-
-  @override
-  String get paywallTrialCancelNote => 'Atšaukti bet kada. Jokių mokesčių, jokių baudų.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Dar nesiryžtate visiems metams?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Pradėkite nuo mėnesio plano. Tos pačios $days dienos nemokamai, tada $price per mėnesį. Atšaukite bet kada.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Išbandyti mėnesio planą nemokamai';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Jūsų $days dienų nemokamas Omi Pro bandomasis laikotarpis prasidėjo.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Atšaukite bet kada.';
 
   @override
   String get connectAnAgent => 'Prijungti agentą';
@@ -13981,7 +13779,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Įrašinėkite toliau, kol vyksta atsisiuntimas. Niekas nelaukia.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Garsas lieka telefone, kol bus transkribuotas.';
+  String get onDeviceSetupAudioStays =>
+      'Garsas transkribuojamas jūsų telefone: pirmiausia sistemos balso įvestis (gali naudoti internetą), tada įrenginyje esantis modelis.';
 
   @override
   String get onDeviceWifiOnly => 'Atsisiųsti tik per Wi-Fi';
@@ -14439,29 +14238,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Baigėte? Paspauskite mygtuką dar kartą, kad išsiųstumėte.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Išbandykite Omi Pro nemokamai $days dienų';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Norėdami pradėti, pridėkite kortelę. Šiandien nieko nemokate.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return 'Po $days d. prasidės mokamas planas žemiau nurodyta kaina, nebent atšauksite anksčiau. Atšaukti galite skiltyje „Nustatymai > Planas ir naudojimas“.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Gauti $days dienų bandymą';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Pradėkite $days dienų nemokamą bandymą';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Įjunkite 小蜗';
 
   @override
@@ -14469,9 +14245,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get walkthroughBackgroundRecordingNote => 'Tiek. 小蜗 toliau įrašinės jūsų pokalbius fone.';
-
-  @override
-  String get noThanks => 'Ne, ačiū';
 
   @override
   String get recapInTheBackground => 'Fone';
@@ -15529,9 +15302,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get couldNotStartRecording => 'Nepavyko pradėti įrašymo.';
 
   @override
-  String get restorePurchasesFailed => 'Nepavyko patikrinti jūsų plano.';
-
-  @override
   String get firmwareCheckFailed => 'Nepavyko patikrinti, ar yra atnaujinimų.';
 
   @override
@@ -15666,25 +15436,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Patikrinti';
-
-  @override
-  String get playManageSubscription => 'Tvarkyti prenumeratą';
-
-  @override
-  String get playBilledByGoogle => 'Mokestis per Google Play';
-
-  @override
-  String get playPurchasePending => 'Mokėjimas laukia. Omi Pro prasidės, kai Google Play jį patvirtins.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Šis Google Play pirkinys priklauso kitai 小蜗 paskyrai.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'Pirkinio dar nepavyko patvirtinti. Bandysime dar kartą automatiškai.';
-
-  @override
-  String get playRenewalTerms =>
-      'Automatiškai atnaujinama nurodyta kaina, kol atšauksite. Tvarkykite ar atšaukite bet kada Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'Android nepasiekiama';
@@ -16067,16 +15818,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Nepavyko įkelti';
 
   @override
-  String get localAudioKeepRecent => 'Paskutinės 7 dienos';
-
-  @override
-  String get localAudioKeepAlways => 'Visada';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'Naujausių pokalbių galite klausytis iškart. Iki 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Visi įrašai lieka šiame telefone.';
 
   @override
   String get syncCardNoNewRecordings => 'Nėra naujų įrašų, kuriuos reikėtų sinchronizuoti';
@@ -16090,18 +15832,14 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Kol ištrinsite';
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Palikti tik paskutinių $days dienų įrašus?';
+  }
 
   @override
-  String get localAudioKeepCurrentSubtitle =>
-      'Dabartinis nustatymas. Pasirinkite vieną iš parinkčių, kad jį pakeistumėte.';
-
-  @override
-  String get localAudioKeepRecentConfirmTitle => 'Palikti tik paskutinių 7 dienų įrašus?';
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'Senesni nei 7 dienų garso įrašai bus pašalinti iš šio telefono. Pokalbiai liks, o 小蜗 debesyje saugomi garso įrašai taip pat liks ten.';
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'Senesni nei $days dienų garso įrašai bus pašalinti iš šio telefono. Pokalbiai liks, o 小蜗 debesyje saugomi garso įrašai taip pat liks ten.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Pašalinti senesnius garso įrašus';
@@ -16165,16 +15903,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get firstMemoryGotYourVoice => 'Balsas atpažintas';
-
-  @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/mėn.';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Sutaupykite $percent%';
-  }
 
   @override
   String get deviceOnboardingEndConversationSaved => 'Išsaugota. Pradėtas naujas pokalbis.';
@@ -16331,11 +16059,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Stebėkite, kaip jūsų žodžiai pasirodo kalbant.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Jei pradėsite šiandien, pirmas mokėjimas apie $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Ištrinti iš šio telefono';
@@ -16952,4 +16675,17 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Įrašymas telefono mikrofonu';
+
+  @override
+  String get whisperBackupModelLabel => 'Atsarginis Whisper modelis';
+
+  @override
+  String get whisperBackupModelHint => 'Pasirinkite kitą nei tiny dydį, kad transkribuotumėte su whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Įrašyti naudojant Bluetooth ausines';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

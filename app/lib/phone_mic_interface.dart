@@ -38,6 +38,12 @@ enum PhoneMicCaptureMode { stream, batch }
 /// (the native opus encoder could not be created) or batch_dir_unavailable
 /// (flutter.batchAudioDir is unset/empty).
 ///
+/// `useHeadsetMic` (owner decision 2026-12-09): when true and a Bluetooth headset
+/// with a SCO input is connected, native records through the headset's microphone
+/// (the neckloop is one such headset); otherwise — the setting is off, no headset,
+/// or the SCO route cannot come up — it records through the phone mic. The headset
+/// is only the input: a2dp playback continues where the route allows.
+///
 /// `sessionId` is a Dart-minted, monotonically increasing identity for this
 /// capture session. Every FlutterApi event carries the id of the session it
 /// belongs to; Dart drops any event whose id does not match its current session.
@@ -54,7 +60,7 @@ enum PhoneMicCaptureMode { stream, batch }
 @HostApi()
 abstract class PhoneMicHostApi {
   @async
-  void start(PhoneMicCaptureMode mode, int sessionId);
+  void start(PhoneMicCaptureMode mode, int sessionId, bool useHeadsetMic);
 
   @async
   void stop();

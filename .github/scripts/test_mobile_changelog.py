@@ -418,7 +418,18 @@ GIT = shutil.which("git")
 
 def git(repo: Path, *args: str) -> str:
     return subprocess.check_output(
-        ["git", "-c", "user.email=mobile-changelog-test@example.invalid", "-c", "user.name=mobile-changelog-test", *args],
+        [
+            "git",
+            "-c",
+            "user.email=mobile-changelog-test@example.invalid",
+            "-c",
+            "user.name=mobile-changelog-test",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "-c",
+            "commit.gpgsign=false",
+            *args,
+        ],
         text=True,
         cwd=repo,
     ).strip()
