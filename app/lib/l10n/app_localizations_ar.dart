@@ -2864,6 +2864,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get integrationInstructions => 'تعليمات التكامل';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'تعذّر تشغيل معاينة الصوت: $error';
+  }
+
+  @override
   String get preview => 'معاينة';
 
   @override
@@ -13874,7 +13879,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'واصل التسجيل أثناء التنزيل. لا شيء ينتظر اكتماله.';
 
   @override
-  String get onDeviceSetupAudioStays => 'يبقى الصوت على هاتفك حتى يتم نسخه.';
+  String get onDeviceSetupAudioStays =>
+      'يُنسخ صوتك إلى نص على هاتفك: أولاً إدخال الصوت في النظام (قد يتصل بالإنترنت)، ثم نموذج على الجهاز.';
 
   @override
   String get onDeviceWifiOnly => 'التنزيل عبر Wi-Fi فقط';
@@ -16809,4 +16815,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'اختر حجمًا غير tiny للنسخ باستخدام whisper بدلاً من ذلك.';
+
+  @override
+  String get useHeadsetMicRecording => 'التسجيل باستخدام سماعة البلوتوث';
 }

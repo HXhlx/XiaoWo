@@ -1150,10 +1150,14 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
 
   void _chunk(int generation) {
     if (!_isCurrent(generation)) return;
-    if (_frames.isEmpty) {
-      Logger.debug("Frames are empty");
-      return;
-    }
+    // An empty buffer at the chunk boundary is ordinary, not lost frames: the
+    // 10 s phone-tail drain (and the pendant's own seals) already hand every
+    // captured frame to a WAL, so this periodic seal finds nothing left to
+    // chunk. It used to log "Frames are empty" here, which spammed once per
+    // 75 s tick during phone-mic batch recording while the WALs still sealed
+    // and uploaded normally (real-device defect D-B6b-3). A genuinely empty
+    // boundary has no work to do, so it returns silently.
+    if (_frames.isEmpty) return;
 
     final now = _now();
     var timerEnd = now.millisecondsSinceEpoch ~/ 1000 - newFrameSyncDelaySeconds;
@@ -2655,7 +2659,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
   /// other chunks of a grouped conversation, written in the same save so a crash never leaves
   /// part of a group to be transcribed again.
   Future<bool> persistOnDeviceConversation(Wal wal, Map<String, dynamic> conversation, int generation,
-      {bool serverConfirmed = false, List<Wal> alsoFor = const []}) async {
+      {bool serverConfirmed = false, bool phoneMic = false, List<Wal> alsoFor = const []}) async {
     final members = [wal, ...alsoFor];
     if (!_isCurrent(generation) || members.any((member) => !_wals.contains(member) || !member.onDeviceOnly)) {
       return false;
@@ -2665,7 +2669,14 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
       member.onDeviceConversation = conversation;
       member.onDevicePreparedUpload = null;
       member.conversationId = conversation['id'] as String?;
-      if (serverConfirmed &&
+      // A 此手机 phone-mic WAL the runner transcribed is processed even though its
+      // audio never uploads: the transcript exists, so `miss` (not-yet-uploaded)
+      // would leave it in the pending sweep forever. Audio is kept — the retention
+      // sweep only deletes synced copies whose [onDeviceConversation] is null.
+      if (phoneMic) {
+        member.status = WalStatus.synced;
+        if (member.syncedAt == 0) member.syncedAt = syncedAt;
+      } else if (serverConfirmed &&
           (member.originalStorage == WalStorage.sdcard || member.originalStorage == WalStorage.flashPage)) {
         member.status = WalStatus.synced;
         if (member.syncedAt == 0) member.syncedAt = syncedAt;
@@ -2674,6 +2685,84 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     await _saveWalsToFile(generation);
     _notifyUpdated(generation);
     return true;
+  }
+
+  /// A 此手机 phone-mic WAL the runner confirmed holds no human speech is processed
+  /// without a conversation. `miss` would retry it on every drain (and its 30-minute
+  /// failure backoff never reaches a terminal state); `synced` closes it while the
+  /// audio stays for the original-sound retention window.
+  Future<bool> markPhoneMicNoSpeech(Wal wal, int generation) async {
+    if (!_isCurrent(generation) || !_wals.contains(wal) || !wal.onDeviceOnly) return false;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    wal.status = WalStatus.synced;
+    if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return true;
+  }
+
+  /// A 此手机 phone-mic WAL no on-device engine could transcribe in this run (no
+  /// model installed and no wired transcriber): terminal, so it stops sitting in
+  /// `miss` and retrying forever (real-device defect D-B6c-2). The audio is kept
+  /// and the row names why; only its state changes.
+  Future<bool> markPhoneMicFailed(Wal wal, int generation, String reason) async {
+    if (!_isCurrent(generation) || !_wals.contains(wal) || !wal.onDeviceOnly) return false;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    wal.status = WalStatus.unsupportedAudio;
+    wal.onDeviceUploadFailure = reason;
+    if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return true;
+  }
+
+  /// An on-device WAL whose audio file no longer exists is terminal work, not
+  /// pending work. The runner previously skipped the missing path silently, so
+  /// such a WAL sat `miss` forever with `retry_count` 0 and never surfaced
+  /// (real-device defect D-B6-8). This closes it as `corrupted` and records the
+  /// reason; the row and any surviving bytes are kept, and a WAL whose file is
+  /// intact is never touched here.
+  Future<bool> markAudioMissing(Wal wal, int generation) async {
+    if (!_isCurrent(generation) || !_wals.contains(wal) || !wal.onDeviceOnly) return false;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    wal.status = WalStatus.corrupted;
+    wal.onDeviceUploadFailure = 'audio_missing';
+    if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return true;
+  }
+
+  /// Pre-upgrade 此手机 WALs that already produced an on-device conversation but
+  /// whose `.bin` is gone sat `miss` forever: the runner's pending queue skipped
+  /// rows carrying a conversation, so [markAudioMissing] never reached them
+  /// (real-device defect D-B6b-8; 22 such rows on the K40). Sweep them apart
+  /// from the pending queue — `onDeviceOnly && status==miss && file missing`, with
+  /// or without a conversation — and close each as `corrupted` with the reason.
+  /// Only the file-existence check decides: a WAL whose audio is still on disk
+  /// (or that is still claimed for transcription) is left untouched, and nothing
+  /// is deleted. Returns how many rows were closed.
+  Future<int> markMissingAudioWal(int generation) async {
+    if (!_isCurrent(generation)) return 0;
+    final missing = <Wal>[];
+    for (final wal in _wals) {
+      if (!wal.onDeviceOnly || wal.status != WalStatus.miss) continue;
+      if (_onDeviceClaims.contains(wal.id)) continue;
+      final path = await Wal.getFilePath(wal.filePath);
+      if (path == null) continue;
+      if (await File(path).exists()) continue;
+      missing.add(wal);
+    }
+    if (missing.isEmpty || !_isCurrent(generation)) return 0;
+    final syncedAt = _now().millisecondsSinceEpoch ~/ 1000;
+    for (final wal in missing) {
+      wal.status = WalStatus.corrupted;
+      wal.onDeviceUploadFailure = 'audio_missing';
+      if (wal.syncedAt == 0) wal.syncedAt = syncedAt;
+    }
+    await _saveWalsToFile(generation);
+    _notifyUpdated(generation);
+    return missing.length;
   }
 
   /// WALs the on-device runner is transcribing now. A manual cloud Sync never releases them.

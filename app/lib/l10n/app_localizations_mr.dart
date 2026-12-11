@@ -2894,6 +2894,11 @@ class AppLocalizationsMr extends AppLocalizations {
   String get integrationInstructions => 'एकीकरण सूचना';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'व्हॉइस पूर्वावलोकन चालवता आले नाही: $error';
+  }
+
+  @override
   String get preview => 'पूर्वावलोकन';
 
   @override
@@ -13959,7 +13964,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'डाउनलोड होत असताना रेकॉर्डिंग सुरू ठेवा. यासाठी काहीही थांबत नाही.';
 
   @override
-  String get onDeviceSetupAudioStays => 'ट्रान्सक्राइब होईपर्यंत ऑडिओ तुमच्या फोनवरच राहतो.';
+  String get onDeviceSetupAudioStays =>
+      'ऑडिओ तुमच्या फोनवर मजकुरात रूपांतरित होतो: आधी सिस्टमचे व्हॉइस इनपुट (इंटरनेट वापरू शकते), नंतर डिव्हाइसवरील मॉडेल.';
 
   @override
   String get onDeviceWifiOnly => 'फक्त Wi-Fi वर डाउनलोड करा';
@@ -16915,4 +16921,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper ने ट्रान्सक्राइब करण्यासाठी tiny सोडून आकार निवडा.';
+
+  @override
+  String get useHeadsetMicRecording => 'ब्लूटूथ हेडसेटने रेकॉर्ड करा';
 }

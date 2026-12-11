@@ -302,7 +302,20 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 
 只记录不修三项：D-B3-2（平板收音问题，B4 V4 已判定为拾音/音量）、D-B3-3（总管问答不参考近期对话，后端缺检索，另行设计）、D-B3-5（API 换识别主卡后 SenseVoice 退出链，存储模型固有）。通道数字见 `runs/M/report.md`。
 
-### 10.13 机主 2026-12-09 晚的决定（M2 阶段落实：修 D-B5-1）
+### 10.13 机主 2026-12-09 下午的决定（N 阶段落实：系统优先 → 本地 → 云端）
+
+机主 2026-12-09 下午的决定：「复用手机上能复用的辅助设施和无障碍功能」，「此手机」也可用会联网的系统语音识别。链条：无障碍（系统能力）为主 → 无障碍不可用或没给权限优先本地模型 → 本地模型没下载或用户指定云端 API key 用云端。新分支 `feature/phone-a11y-chain`（接在 PR #11 后），另开 PR，不含手机真机测试（由后续 B6 阶段补）。
+
+- **拿来机主提交**：`cfe88dda4c`（`XwAccessibilityService` 读屏桥、`read_screen`/`open_accessibility_settings` 设备工具、`local-asr-system` 系统识别卡）cherry-pick 为 `1c9903dfd0`，无冲突，保留作者与说明。
+- **转写链（后端）**：默认 ASR 路由由 `local-sensevoice → …` 改为 `local-asr-system → local-sensevoice → local-whisper → local-stt → siliconflow → unisound`；`ProviderSettings.decode` 把仍是任一旧默认（2026-12-08 的 SenseVoice 链、更早的 local-stt 链）的 untouched 设置迁到新默认，读者改过的不动。逐步在抛 `SttException` 时退下一步。
+- **短窗入口跳过系统识别**：`/v4/listen`（约 6 秒一窗）与 `/v2/voice-message/transcribe-stream`（约 4 秒一批）每段重启识别器，一次性系统识别启动太慢，改用 `sttSurfaceNoSystem()` 从本地模型起。整段入口（`/v2/voice-message/transcribe`、`/v2/sync-local-files`、runner）保留系统优先。
+- **此手机整段（runner）**：`OnDeviceLiveProvider` 新增 `preferSystem`；手机麦整段（`transcribePhoneMicWav` 由 `home/page.dart` 以 `preferSystem: true` 构造）走系统识别（`local-asr-system`）；5 秒实时窗口不传，仍从 SenseVoice/whisper 起。系统识别只在 Android 13+、有识别服务、有录音权限时可用（`SystemAsrPlugin.available`）。
+- **读者自选优先**：显式选过 whisper 尺寸 → whisper 胜过系统步；把云端卡设成主卡 → 云端胜过本地模型（`_setRoute` 保留其余步为 fallback，修 D-B3-5：换主卡不再丢 SenseVoice 等步骤）。
+- **朗读链核对**：现默认 `local-tts`（系统引擎）→ `local-tts-sherpa`（Melo）→ `unisound`，与「系统 → Melo → 云端」一致，未改。
+- **读屏**：无障碍服务开着就用；没开或没权限时 `read_screen` 返回 `accessibility_disabled` 并带 `next_tool: open_accessibility_settings`（已有测试覆盖，未改）。
+- **界面文字**：`onDeviceSetupAudioStays`（此手机设置/引导的隐私行）由「音频会保留在你的手机上，直到转录完成」改为「录音在你的手机上转成文字：先用手机系统的语音识别（可能联网），再用手机上的本地模型」，49 语言配齐。
+- **通道数字**：见 `runs/N/results.json`。
+### 10.14 机主 2026-12-09 晚的决定（M2 阶段落实：修 D-B5-1）
 
 机主 2026-12-09 晚原话：「D-B5-1 也修进 PR #11」。B5 真机（`runs/B5/report.md` §7）复测 M 的五项修复全部按预期生效，只留 D-B5-1：**设置页把「手机麦克风录音」关掉再打开后，看不到 `[PhoneBatchMic] state …`，不新增 `audio_omimobilebatch*.bin`/`.batch-journal`，`wals.json` 不变**，持续十多分钟；强制停止再冷启动（boot 路径 `_installPhoneBatchMicPump`→`pump.start()`）后立即恢复。
 
@@ -311,3 +324,46 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
 - **修法**：`PhoneBatchMicPump` 加一条 `_lifecycle` 串行链，`start()`/`stop()` 都经 `_serial` 排队，前一个跑到完成再跑下一个。新 `start()` 一定最后跑、且跑在旧 `stop()` 全部收尾之后，旧的尾巴再清不到新会话的状态。冷启动路径（boot 只调一次 `start()`）、「此手机」与「小蜗云端」两种方式都照旧。
 - **测试**：`phone_batch_mic_pump_test.dart` 新增两例——(1) 用一个「原生 stop 被闸住」的假通道，证明 start 在 stop 中途落地时帧照样写 WAL、会话 id 是新的一枚；(2) 反复关开四轮，每一轮 on 都封出独立录音、无需重启。两例在未修版本上均失败、修复后通过（red→green 已验证）。原生 Kotlin 侧缺陷不在这一段（Dart 串行化后原生排队重启不再被触发），未加 Kotlin 用例。
 - **验证**：见 `runs/M2/report.md` 通道表，与 `runs/M/report.md` 的 M 通道一致，只允许 M 已说明的已知失败（objectbox 4 个；本机全局 `core.hooksPath` 造成的 shell 检查中断）。
+
+### 10.15 机主 2026-12-09 晚的决定（R 阶段：颈环当耳麦、朗读默认本地、修 D-B5-2）
+
+机主 2026-12-09 晚：Edge TTS 音质太差，不作手机默认朗读；颈环（Artone 3，经典蓝牙 A2DP+HFP）默认当耳麦用，而不只是耳机。R 阶段在本分支合并 PR #11 最新代码（M2 的 D-B5-1 修复），另修 B5 遗留 D-B5-2。
+
+- **B5 结果（依据 `runs/B5/report.md`）**：M 的五项修复真机全部生效（此手机 1 分钟内出对话、不建静音对话、标点不建对话、原声说明正确），只留 D-B5-2（换转录方式后积压 WAL 停在 `miss`）；颈环已 A2DP+HFP 连接，播放走 A2DP、录音仍用手机麦且不切 SCO。B5 存储的朗读链主卡实为 `local-tts`（系统语音），回退 `local-tts-sherpa`（Melo）+ `unisound`（云端）；`edge` 只是 key-free 可选卡，并非主卡。
+- **D-B5-2 修复**：手机麦 WAL 打 `onDeviceOnly` 后，runner 转出对话时仍停在 `miss`（其 `originalStorage` 为 null，`serverConfirmed` 为假），静音段抛 `OnDeviceNoSpeech` 进 30 分钟~1 天退避、永不终结。`persistOnDeviceConversation` 新增 `phoneMic` 参数（转出对话即置 `synced`），新增 `markPhoneMicNoSpeech`（确认无人声置 `synced`、保留音频），runner 对 `NoSpeech && 手机麦` 组终结处理；音频按原声保留规则不受影响。新增 3 例测试。
+- **朗读默认**：`ProviderRouting.localDefaults().tts` 由 `local-tts → local-tts-sherpa → unisound` 改为 `local-tts → local-tts-sherpa`（只在用户自选时才用云端）。新增 `_migrateTtsDefault`：仍等于旧默认（带 `unisound` 或更早 `local-tts → unisound`）的未改动链迁到新默认，用户改过（含把云端设为主卡）保留；`_migrateAsrDefault` 改为只替换 ASR、不再连带覆盖 TTS。新增 3 例迁移测试。
+- **颈环当耳麦**：`此手机` 手机麦录音默认改用 HFP 耳麦的麦克风。`HeadsetMicPolicy`（JVM 纯策略）在「设置开 + 有带麦耳麦 + SCO 路由就绪」时选 `HeadsetSco`，否则手机麦；`PhoneMicController` 在起引擎前进 SCO 路由（Android 12+ `setCommunicationDevice(TYPE_BLUETOOTH_SCO)`，更早 `startBluetoothSco`），引擎用 `AudioSource.VOICE_COMMUNICATION` 并 `setPreferredDevice(SCO)`；建不起来/中途断开/蓝牙关自动退回手机麦、录音不断；`teardownEngine` 退出 SCO 恢复 A2DP。Pigeon `start` 加 `useHeadsetMic` 参数；设置加「用蓝牙耳麦录音」开关（`useHeadsetMicRecording`，49 语言），`useHeadsetMic` 默认开。Kotlin `HeadsetMicPolicyTest` 6 例、Dart 泵测试 1 例覆盖。
+- **朗读输出**：系统语音、Melo、云端朗读都经原生 `TtsPcmPlayerPlugin`（`USAGE_ASSISTANT` + `CONTENT_TYPE_SPEECH`）与 `flutter_tts` 回退；不录音走 A2DP，录音占通话通道时 SCO 双向可听到。未改 usage。
+- **通道数字**：见 `runs/R/results.json`。
+
+### 10.16 机主 2026-12-10 的决定（R2 阶段：修 B6 在真机发现的 8 个缺陷）
+
+B6 在两台真机测 PR #15（`86b451863b`）后，除四项改动生效外，发现 8 个缺陷（`runs/B6/report.md` 第 4、6 节）。R2 在本分支逐一核对根因、修复并加测试，不碰手机；真机复测由后续阶段补上。通道数字见 `runs/R2/results.json`，每个缺陷的根因 file:line、修法与测试见 PR #15 正文「B6 之后（R2 阶段）」。
+
+- **D-B6-1（中）升级后系统识别从不被调用**：N 的迁移只改 ASR 链，不补 accounts；新卡 `local-asr-system` 无 account 行，`resolve()` 跳过它。`ProviderSettings.decode` 现在补种缺失的 key-free 卡（只补缺、不动路由与用户已改的卡）。
+- **D-B6-2（高）`read_screen` 永远到不了模型**：端侧后端 `deviceToolCatalog` 只有 search/propose。目录补上 `read_screen` / `open_accessibility_settings`（名字/参数与 `device_tool_surface.dart` 一致），模型能拿到工具、应用能应答 `accessibility_disabled → next_tool`。
+- **D-B6-3（中）小蜗云端 + 蓝牙耳麦全被判静音**：真机 SCO WAL 解码 mean 13 / 峰值 435 / loudest 26，比手机麦低约 140×，锁定的 `isSilentEnergy` 门槛将其全扔。门槛不许动，改为 SCO 路由在采集侧施加固定 ×32 PCM16 增益（`HeadsetMicPolicy.inputGainFor`），把实测捕获抬到 mean ~416 越过门槛；手机麦路径增益 1（零拷贝）；软削波防波形翻转。
+- **D-B6-4（低）升级后新进程第一次开手机麦不送帧**：首个 `start` 与 `PhoneMicFlutterApi` handler 注册竞态，最早帧被丢。`_start()` 先让出一个事件循环 turn 再起原生。
+- **D-B6-5（中）关掉手机麦克风录音后仍在写 WAL**：OFF 的 `stop()` 未 await，后到的 start（耳麦 re-arm/启动/原生重试）把原生救了回来。泵加 off 闩（`disable/enable`），OFF 同步置位、`_start()` 在 disabled 时直接 no-op。
+- **D-B6-6（中）试听不发声、▶ 误设当前语音**：本地 TTS 返回 WAV 而播放链只喂 MP3 解码器 → 0 帧无音轨；试听错误被笼统成「出错了」。`ProgressiveTtsPcmPlayer` 按 contentType 分流，WAV 直接解析 PCM16 喂同一原生播放器；试听失败显示真实原因（新 l10n key `voicePreviewPlaybackFailed`）；`OmiSettingsRow` 有交互 trailing 时不再整个合并成一个语义按钮，▶ 保留独立语义动作。
+- **D-B6-7（低）卡片页换主卡不持久化**：`_setRoute` 只改本地 draft，PUT 只在底部保存按钮。换主卡即持久化（复用 `_save` 模式），D-B3-5 的旧主卡回退保留不变。
+- **D-B6-8（低）音频已丢失的 WAL 永远 `miss`**：runner 对缺失文件静默跳过。`markAudioMissing` 把仅 on-device-only 的缺失 WAL 置 `corrupted`、记 `on_device_upload_failure='audio_missing'`、`syncedAt`，不删任何东西，音频仍在的 WAL 不受影响。
+
+### 10.17 B6b 复测与 R3 阶段（修 B6b 在真机发现的 4 个缺陷）
+
+B6b 在 `6ed896e3ba` 上复测 R2 的修复（`runs/B6b/report.md`）：D-B6-4/5/6/7 通过；另四个未过，R3 在 `wt-a11y` 的 `feature/phone-a11y-chain` 上逐一定位根因、修复并加测试（先红后绿），不碰手机。每个缺陷的根因 file:line、修法与测试见 PR #15 正文「B6b 之后（R3 阶段）」。
+
+- **D-B6b-1（中）系统识别被包可见性挡住**：`targetSdk 36` 下合并 manifest 的 `<queries>` 无 `android.speech.RecognitionService`，AppsFilter 挡住 `com.xiaomi.mibrain.speech`，`isRecognitionAvailable()` 为 false，`local-asr-system` 永远退 SenseVoice。主 manifest `<queries>` 加该 intent（同一查询也覆盖 `LivePreviewPlugin` 的在设备端识别）；测试 `SystemAsrManifestQueryTest`（L3）。
+- **D-B6b-2（中）批量录音 SCO 就绪竞态**：`setCommunicationDevice` 后立刻回读，MIUI 约 1 s 才切到 SCO，判定失败退回手机麦、×32 增益不生效，WAL 近静音被门槛丢弃。起引擎前短间隔轮询 `scoRouteReady()` 最多等 2 s（100 ms 间隔；2 s 为实测 ~1.05 s 的约 2 倍余量且低于 2 s stall 阈值），等到了用耳麦+×32、等不到退回手机麦并记 `warn`；引擎已跑在手机麦时 SCO 晚到由心跳重建到耳麦（不丢帧）。门槛与 ×32 数值不动。测试 `PhoneMicScoRouteTest`（L3，假端口）：晚到→耳麦(gain 32)、不来→手机麦(gain 1)、关机→不请求 SCO、运行中晚到→重建到耳麦、停止后→不再起引擎。
+- **D-B6b-3（低）换 WAL 每 75 s 打 `Frames are empty`**：`_chunk()` 每 75 s（60+15）封口，手机麦 batch 的 10 s `_drainPhoneTail` 已把帧落盘，空缓冲触发正常空轮询；WAL 照常封口上传。空缓冲边界不再打这条。测试 `wal_chunk_empty_log_test.dart`。
+- **D-B6b-8（低）22 条带对话的 legacy miss WAL 永不收敛（R2 D-B6-8 未覆盖）**：R2 的缺失文件分支在 pending 过滤内，pending 要求 `onDeviceConversation == null`，这 22 条都带对话。新增 `LocalWalSyncImpl.markMissingAudioWal`，对 `onDeviceOnly && status==miss` 且文件确实不在的行（带不带对话）统一置 `corrupted` + `audio_missing` + `syncedAt`，runner 在 intake 后调用一次；不删任何东西，音频仍在/正在转写的行不动。测试 `on_device_runner_test.dart`。
+
+通道（最终 HEAD，对比 R2）：L1 12006 过 / 10 skip / 4 败（全 objectbox）；L2 PASS exit 0，11289 / 10 / 4（objectbox）；L3 BUILD SUCCESSFUL（含 4 个新测试类）；L4 端侧后端 225 过；L5 1583 过 / 8 skip / 8 收集错误 / 10 败（codex `core.hooksPath` ENV 伪影，同 R2）；L6 analyze 0 error / 93 issues、l10n 49 locales / 4905 keys；flag/event registry exit 0；preflight 30 通过。数字详见 `runs/R3/results.json`。
+### 10.18 B6c 复测与 R4 阶段（修 B6c 在真机发现的 2 个缺陷：K40 启动闪退、平板此手机 WAL 停 miss）
+
+B6c 在 `b01a8dd69c`（R3 head）上复测（`runs/B6c/report.md`）：K40 每次启动约 2.4 s（首帧后）闪退 `Bad file descriptor`，机主手机不可用（已装回 `6ed896e3ba` 恢复）；平板另发现「此手机」录的 WAL 切模式后停 `miss`。R4 在 `wt-a11y` 的 `feature/phone-a11y-chain` 上逐一定位根因、修复并加测试（先红后绿），不碰手机、不动 `isSilentEnergy`/`isHallucinationShaped`/`isNoiseHallucination` 与门槛、不动 ×32 增益、不动下载网络规则。根因/修法/测试详见 PR #15 正文「B6c 之后（R4 阶段）」。
+
+- **D-B6c-1（高）K40 启动闪退 `Bad file descriptor`**：`SystemAsrPlugin` 在 `SpeechRecognizer.startListening` 返回后立即关掉 `EXTRA_AUDIO_SOURCE` 的 read 端，而 `startListening` 异步——识别服务在处理 start 消息时才把该描述符写进 Parcel（`IRecognitionService.startListening` → `ParcelFileDescriptor.writeToParcel`），先关即竞态成 `RuntimeException` 崩溃。启动时后台 runner 处理积压的 `omimobilebatch` 手机麦 WAL（K40 有 77 条 pending）→ `preferSystem` → 系统识别 → 闪退。修法：新增 `SystemAsrAudioPipe`，read 端保持到识别结束（`onResults`/`onError`/取消/超时）才关；`startListening` 抛异常则两端都关、回 `unavailable` 退下一个。同样坑的 `LivePreviewPolicy.startOnPipe`（on-device live-preview 识别器）也不再在 start 返回时关读端，改由 session 重启/停止时关。测试 `SystemAsrPipeTest`（Robolectric sdk 36）+ 改 `LivePreviewPolicyTest`（红先绿后）。
+- **D-B6c-2（中）平板此手机 WAL 换模式后停 `miss`、worker 无限 RETRY**：后台 `OnDeviceBackgroundWorker` 构造 `OnDeviceRunner` 时不传 `phoneMicTranscriber`，phone-mic WAL 走 sherpa 路径，而平板只有 SenseVoice（无 whisper），`openEngine` 返回 null → `_process` 静默 `return`，WAL 保持 `miss`，worker 每 15 min RETRY 不标失败。修法：(1) 后台 worker 也接上手机麦转写（`transcribePhoneMicWav` + `preferSystem`，与前台同链）；(2) runner 在 phone-mic 组既无 transcribe 又无 sherpa 模型时抛 `PhoneMicNoEngine`，捕获后经新 `markPhoneMicFailed` 置 `unsupportedAudio` + `on_device_upload_failure='no_recognizer'`（音频与行保留）。另 `OnDeviceLiveProvider` 的系统识别失败改为退 SenseVoice 并 log 原因（D-B6c-1 的识别链兜底）。测试 `on_device_runner_test.dart`（无 transcriber + 非 sherpa → unsupportedAudio/no_recognizer）、`on_device_live_provider_test.dart`（系统失败→SenseVoice）。
+
+通道（最终 HEAD，对比 R3）：L1 12010 过 / 10 skip / 4 败（全 objectbox，+4 新测试）；L2 PASS exit 0（objectbox 4 败）；L3 BUILD SUCCESSFUL（含 `SystemAsrPipeTest` +3、`LivePreviewPolicyTest` 改 1）；L4 端侧后端 225 过；L5 1583 过 / 8 skip / 8 收集错误 / 10 败（codex `core.hooksPath` ENV 伪影，同 R3）；L6 analyze 0 error / 93 issues、l10n 49 locales / 4905 keys；flag/event registry exit 0；preflight 30 通过。数字详见 `runs/R4/results.json`。真机复测由后续阶段按 `runs/R4/report.md`「给真机复测的方法」补上（K40 不再闪退、系统识别真的被调用、失败退 SenseVoice；平板此手机 WAL 有引擎出对话、无引擎 `unsupportedAudio`/`no_recognizer`）。

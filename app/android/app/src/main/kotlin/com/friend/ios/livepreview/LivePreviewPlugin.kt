@@ -230,6 +230,7 @@ private class OnDeviceSession(
     private val restarts = ArrayDeque<Long>()
 
     @Volatile private var output: OutputStream? = null
+    @Volatile private var readEnd: java.io.Closeable? = null
     @Volatile private var stopped = false
     private var restartPending = false
     private var audioOriginMs: Long? = null
@@ -296,9 +297,16 @@ private class OnDeviceSession(
             recognizer.startListening(intent)
         }
         audioOriginMs = null
+        // The read end stays open for the life of this session (startOnPipe no
+        // longer closes it at start: the service serialises it into its parcel
+        // asynchronously — D-B6c-1 would crash otherwise). Released on restart
+        // and in stop().
         val previous = output
+        val previousRead = readEnd
         output = ParcelFileDescriptor.AutoCloseOutputStream(write)
+        readEnd = pipe[0]
         previous?.let { stale -> writer.execute { runCatching { stale.close() } } }
+        previousRead?.let { stale -> runCatching { stale.close() } }
     }
 
     private fun restartLater(counted: Boolean) {
@@ -347,8 +355,11 @@ private class OnDeviceSession(
         stopped = true
         main.removeCallbacksAndMessages(null)
         val stream = output
+        val read = readEnd
         output = null
+        readEnd = null
         writer.execute { runCatching { stream?.close() } }
+        runCatching { read?.close() }
         writer.shutdown()
         runCatching { recognizer.cancel() }
         runCatching { recognizer.destroy() }

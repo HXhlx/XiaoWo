@@ -2900,6 +2900,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get integrationInstructions => 'ಸಂಯೋಜನೆ ಸೂಚನೆಗಳು';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'ಧ್ವನಿ ಮುನ್ನೋಟವನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: $error';
+  }
+
+  @override
   String get preview => 'ಮುನ್ನೋಟ';
 
   @override
@@ -13995,7 +14000,8 @@ class AppLocalizationsKn extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'ಡೌನ್‌ಲೋಡ್ ಆಗುವಾಗಲೂ ರೆಕಾರ್ಡಿಂಗ್ ಮುಂದುವರಿಸಿ. ಯಾವುದೂ ಇದಕ್ಕಾಗಿ ಕಾಯುವುದಿಲ್ಲ.';
 
   @override
-  String get onDeviceSetupAudioStays => 'ಪ್ರತಿಲೇಖನ ಆಗುವವರೆಗೆ ಆಡಿಯೋ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.';
+  String get onDeviceSetupAudioStays =>
+      'ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಆಡಿಯೊ ಪಠ್ಯವಾಗುತ್ತದೆ: ಮೊದಲು ಸಿಸ್ಟಂ ಧ್ವನಿ ಇನ್‌ಪುಟ್ (ಇಂಟರ್ನೆಟ್ ಬಳಸಬಹುದು), ನಂತರ ಸಾಧನದಲ್ಲಿನ ಮಾಡೆಲ್.';
 
   @override
   String get onDeviceWifiOnly => 'Wi-Fi ನಲ್ಲಿ ಮಾತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ';
@@ -16963,4 +16969,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper ನಿಂದ ಟ್ರಾನ್ಸ್‌ಕ್ರೈಬ್ ಮಾಡಲು tiny ಹೊರತುಪಡಿಸಿ ಗಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String get useHeadsetMicRecording => 'ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಸೆಟ್‌ನಿಂದ ರೆಕಾರ್ಡ್ ಮಾಡಿ';
 }

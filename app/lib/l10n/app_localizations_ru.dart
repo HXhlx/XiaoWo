@@ -2894,6 +2894,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get integrationInstructions => 'Инструкции по интеграции';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Не удалось воспроизвести предпросмотр голоса: $error';
+  }
+
+  @override
   String get preview => 'Предварительный просмотр';
 
   @override
@@ -13997,7 +14002,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Продолжайте запись во время загрузки. Ничего не ждёт её завершения.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Аудио хранится на телефоне, пока не будет расшифровано.';
+  String get onDeviceSetupAudioStays =>
+      'Аудио распознаётся на вашем телефоне: сначала системный голосовой ввод (может использовать интернет), затем модель на устройстве.';
 
   @override
   String get onDeviceWifiOnly => 'Загружать только по Wi-Fi';
@@ -16969,4 +16975,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Выберите размер, отличный от tiny, чтобы транскрибировать через whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Запись через Bluetooth-гарнитуру';
 }

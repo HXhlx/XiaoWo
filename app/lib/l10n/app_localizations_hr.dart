@@ -2894,6 +2894,11 @@ class AppLocalizationsHr extends AppLocalizations {
   String get integrationInstructions => 'Upute za integraciju';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Nije moguće reproducirati pregled glasa: $error';
+  }
+
+  @override
   String get preview => 'Pregled';
 
   @override
@@ -13987,7 +13992,8 @@ class AppLocalizationsHr extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Nastavite snimati dok se preuzima. Ništa ne čeka na ovo.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Zvuk ostaje na vašem telefonu dok se ne transkribira.';
+  String get onDeviceSetupAudioStays =>
+      'Zvuk se prepisuje na vašem telefonu: najprije sustavni glasovni unos (koji se može povezati s internetom), zatim model na uređaju.';
 
   @override
   String get onDeviceWifiOnly => 'Preuzimaj samo putem Wi-Fi mreže';
@@ -16952,4 +16958,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Odaberite veličinu osim tiny za transkripciju putem whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Snimanje putem Bluetooth slušalica';
 }

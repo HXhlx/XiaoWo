@@ -2890,6 +2890,11 @@ class AppLocalizationsSl extends AppLocalizations {
   String get integrationInstructions => 'Navodila za integracijo';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Predogleda glasu ni bilo mogoče predvajati: $error';
+  }
+
+  @override
   String get preview => 'Predogled';
 
   @override
@@ -13980,7 +13985,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Med prenosom lahko še naprej snemate. Nič ne čaka na to.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Zvok ostane na vašem telefonu, dokler ni prepisan.';
+  String get onDeviceSetupAudioStays =>
+      'Zvok se prepisuje na vašem telefonu: najprej sistemski glasovni vnos (lahko uporablja internet), nato model v napravi.';
 
   @override
   String get onDeviceWifiOnly => 'Prenašaj samo prek Wi-Fi';
@@ -16943,4 +16949,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Izberite velikost, ki ni tiny, za prepis z whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Snemanje s slušalkami Bluetooth';
 }

@@ -2840,6 +2840,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get integrationInstructions => '統合手順';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return '音声のプレビューを再生できませんでした: $error';
+  }
+
+  @override
   String get preview => 'プレビュー';
 
   @override
@@ -13757,7 +13762,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'ダウンロード中も録音を続けられます。待つ必要はありません。';
 
   @override
-  String get onDeviceSetupAudioStays => '音声は文字起こしされるまでスマホに保存されます。';
+  String get onDeviceSetupAudioStays => '音声はスマートフォン上で文字起こしされます。まずシステムの音声入力（インターネットを使う場合があります）、次に端末上のモデルを使います。';
 
   @override
   String get onDeviceWifiOnly => 'Wi-Fi接続時のみダウンロード';
@@ -16651,4 +16656,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper で文字起こしするには tiny 以外のサイズを選んでください。';
+
+  @override
+  String get useHeadsetMicRecording => 'Bluetoothヘッドセットで録音';
 }

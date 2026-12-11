@@ -2890,6 +2890,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get integrationInstructions => 'Pokyny na integráciu';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Náhľad hlasu sa nepodarilo prehrať: $error';
+  }
+
+  @override
   String get preview => 'Náhľad';
 
   @override
@@ -13951,7 +13956,8 @@ class AppLocalizationsSk extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Pokračujte v nahrávaní, kým sa sťahuje. Nič na to nečaká.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Zvuk zostáva v telefóne, kým sa neprepíše.';
+  String get onDeviceSetupAudioStays =>
+      'Zvuk sa prepisuje na vašom telefóne: najprv systémový hlasový vstup (môže vyžadovať internet), potom model v zariadení.';
 
   @override
   String get onDeviceWifiOnly => 'Sťahovať iba cez Wi-Fi';
@@ -16914,4 +16920,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Vyberte veľkosť inú ako tiny na prepis pomocou whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Nahrávať cez Bluetooth headset';
 }

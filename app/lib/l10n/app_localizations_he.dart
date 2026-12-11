@@ -2867,6 +2867,11 @@ class AppLocalizationsHe extends AppLocalizations {
   String get integrationInstructions => 'הוראות שילוב';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'לא ניתן היה להשמיע את תצוגת הקול: $error';
+  }
+
+  @override
   String get preview => 'תצוגה מקדימה';
 
   @override
@@ -13853,7 +13858,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'אפשר להמשיך להקליט בזמן ההורדה. שום דבר לא מחכה לזה.';
 
   @override
-  String get onDeviceSetupAudioStays => 'האודיו נשאר בטלפון שלך עד שהוא מתומלל.';
+  String get onDeviceSetupAudioStays =>
+      'האודיו מתעתק בטלפון שלך: תחילה קלט הקול של המערכת (שעשוי להשתמש באינטרנט), ואחר כך מודל במכשיר.';
 
   @override
   String get onDeviceWifiOnly => 'הורדה ב-Wi-Fi בלבד';
@@ -16782,4 +16788,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'בחרו גודל שאינו tiny כדי לתמלל באמצעות Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'הקלטה באמצעות אוזניות בלוטות\'';
 }

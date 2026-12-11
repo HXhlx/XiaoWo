@@ -118,7 +118,7 @@ class ResolvedChannel {
 
 class ProviderRouter {
   /// [localStt] maps on-device card ids to in-process surfaces:
-  /// `local-stt` (whisper fallback), `local-whisper`, `local-sensevoice`.
+  /// `local-stt`, `local-whisper`, `local-sensevoice`, `local-asr-system`.
   /// An absent id (or an empty map, the standalone harness) keeps that card
   /// on its HTTP worker port.
   ProviderRouter(
@@ -269,6 +269,12 @@ class ProviderRouter {
 
   LlmSurface llmSurface() => _RoutingLlm(this);
   SttSurface sttSurface() => _RoutingStt(this);
+
+  /// STT without the phone's system recognizer: the `/v4/listen` live window
+  /// flushes short clips and restarts a recognizer per clip, which the one-shot
+  /// system recognizer cannot serve (it would restart every ~6 s). That route
+  /// starts at the local models; every other STT route uses [sttSurface].
+  SttSurface sttSurfaceNoSystem() => _RoutingStt(this, skipSystem: true);
   TtsSurface ttsSurface() => _RoutingTts(this);
   EmbedSurface embedSurface() => _RoutingEmbed(this);
 }
@@ -435,18 +441,32 @@ class _RoutingLlm implements LlmSurface {
 }
 
 class _RoutingStt implements SttSurface {
-  _RoutingStt(this._router);
+  _RoutingStt(this._router, {this.skipSystem = false});
   final ProviderRouter _router;
+
+  /// The live window (`/v4/listen`) flushes every ~6 s and starts a recognizer
+  /// per clip; the phone's one-shot system recognizer is too slow to start for
+  /// that cadence, so that route skips `local-asr-system` and begins at the
+  /// local models. Whole-clip routes (voice message, batch upload, the on-device
+  /// runner) keep the system-first chain.
+  final bool skipSystem;
 
   /// On-device cards serve in-process when the host injected a surface for
   /// that channel id. `local-whisper` / `local-sensevoice` have no HTTP base —
   /// without a surface the channel is simply unusable (skipped).
   SttSurface? _surfaceFor(ResolvedChannel c) => _router.localStt[c.id];
 
+  Iterable<ResolvedChannel> get _chain sync* {
+    for (final c in _router.resolve(ProviderCapability.asr)) {
+      if (skipSystem && c.id == 'local-asr-system') continue;
+      yield c;
+    }
+  }
+
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
     Object? lastErr;
-    for (final c in _router.resolve(ProviderCapability.asr)) {
+    for (final c in _chain) {
       try {
         final surface = _surfaceFor(c);
         if (surface != null) {
@@ -468,7 +488,7 @@ class _RoutingStt implements SttSurface {
   @override
   Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async {
     Object? lastErr;
-    for (final c in _router.resolve(ProviderCapability.asr)) {
+    for (final c in _chain) {
       try {
         final surface = _surfaceFor(c);
         if (surface != null) {

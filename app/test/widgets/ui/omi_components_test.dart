@@ -229,6 +229,48 @@ void main() {
       expect(taps, 1);
     });
 
+    testWidgets('a row with an interactive trailing keeps the trailing as its own node (D-B6-6)', (tester) async {
+      // Merging the whole row into one button folded the trailing ▶ preview into
+      // the row's onTap, so an assistive-tech activation selected the row instead
+      // of previewing. The row body stays one button; the trailing stays separate.
+      final semantics = tester.ensureSemantics();
+      var rowTaps = 0;
+      var trailingTaps = 0;
+      await pumpUi(
+        tester,
+        Scaffold(
+          body: OmiSettingsGroup(
+            children: [
+              OmiSettingsRow(
+                title: 'Puck',
+                trailing: Semantics(
+                  button: true,
+                  label: 'preview',
+                  child: TextButton(onPressed: () => trailingTaps++, child: const Text('▶')),
+                ),
+                showChevron: false,
+                onTap: () => rowTaps++,
+              ),
+            ],
+          ),
+        ),
+      );
+      // Both an activation of the trailing and of the row work independently.
+      // The discriminator vs the pre-fix merged node: the ▶ has its own
+      // semantics node (a separate id) carrying its own tap action.
+      final rowNode = tester.getSemantics(find.text('Puck'));
+      final trailingNode = tester.getSemantics(find.text('▶'));
+      expect(trailingNode.id, isNot(rowNode.id), reason: 'the trailing keeps its own semantics node');
+      expect(trailingNode.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+      await tester.tap(find.text('Puck'));
+      expect(rowTaps, 1);
+      expect(trailingTaps, 0);
+      await tester.tap(find.text('▶'));
+      expect(trailingTaps, 1);
+      expect(rowTaps, 1);
+      semantics.dispose();
+    });
+
     testWidgets('OmiSwitch is a Cupertino switch on iOS and a Material switch on Android', (tester) async {
       await pumpUi(tester, Scaffold(body: OmiSwitch(value: true, onChanged: (_) {})), platform: TargetPlatform.iOS);
       expect(find.byType(Switch), findsNothing);

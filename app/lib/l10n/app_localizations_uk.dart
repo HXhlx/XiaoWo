@@ -2890,6 +2890,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get integrationInstructions => 'Інструкції з інтеграції';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Не вдалося відтворити попередній перегляд голосу: $error';
+  }
+
+  @override
   String get preview => 'Попередній перегляд';
 
   @override
@@ -13984,7 +13989,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Записуйте далі, поки триває завантаження. Ніщо на це не чекає.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Аудіо залишається на телефоні, доки його не транскрибовано.';
+  String get onDeviceSetupAudioStays =>
+      'Аудіо розпізнається на вашому телефоні: спочатку системне голосове введення (може використовувати інтернет), потім модель на пристрої.';
 
   @override
   String get onDeviceWifiOnly => 'Завантажувати лише через Wi-Fi';
@@ -16950,4 +16956,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Виберіть розмір, відмінний від tiny, щоб транскрибувати через whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Запис через Bluetooth-гарнітуру';
 }

@@ -2885,6 +2885,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get integrationInstructions => 'Pokyny k integraci';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Náhled hlasu se nepodařilo přehrát: $error';
+  }
+
+  @override
   String get preview => 'Náhled';
 
   @override
@@ -13953,7 +13958,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Během stahování klidně nahrávejte dál. Nic na to nečeká.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Zvuk zůstane ve vašem telefonu, dokud nebude přepsán.';
+  String get onDeviceSetupAudioStays =>
+      'Zvuk se přepisuje na vašem telefonu: nejprve systémový hlasový vstup (může vyžadovat internet), poté model v zařízení.';
 
   @override
   String get onDeviceWifiOnly => 'Stahovat jen přes Wi-Fi';
@@ -16910,4 +16916,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Zvolte velikost jinou než tiny pro přepis pomocí whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Nahrávat přes Bluetooth headset';
 }

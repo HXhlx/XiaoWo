@@ -2904,6 +2904,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get integrationInstructions => 'Integrációs utasítások';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'A hang előnézetét nem sikerült lejátszani: $error';
+  }
+
+  @override
   String get preview => 'Előnézet';
 
   @override
@@ -14004,7 +14009,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'A letöltés alatt is folytathatod a rögzítést. Semmi sem vár erre.';
 
   @override
-  String get onDeviceSetupAudioStays => 'A hang a telefonodon marad, amíg át nem írják.';
+  String get onDeviceSetupAudioStays =>
+      'A hang a telefonodon íródik át szöveggé: először a rendszer hangbemenete (amely internetet használhat), majd egy eszközön futó modell.';
 
   @override
   String get onDeviceWifiOnly => 'Letöltés csak Wi-Fin';
@@ -16971,4 +16977,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Válassz a tiny-től eltérő méretet a whisperes átíráshoz.';
+
+  @override
+  String get useHeadsetMicRecording => 'Felvétel Bluetooth-fejhallgatóval';
 }

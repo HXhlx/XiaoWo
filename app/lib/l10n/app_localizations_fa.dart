@@ -2889,6 +2889,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get integrationInstructions => 'دستورالعمل‌های یکپارچگی';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'پیش‌نمایش صدا پخش نشد: $error';
+  }
+
+  @override
   String get preview => 'پیش‌نمایش';
 
   @override
@@ -13952,7 +13957,8 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'در حین دانلود به ضبط ادامه دهید. هیچ چیز منتظر آن نمی‌ماند.';
 
   @override
-  String get onDeviceSetupAudioStays => 'صدا تا زمان رونویسی روی گوشی شما می‌ماند.';
+  String get onDeviceSetupAudioStays =>
+      'صدا روی گوشی شما به متن تبدیل می‌شود: ابتدا ورودی صوتی سیستم (که ممکن است به اینترنت وصل شود)، سپس یک مدل روی دستگاه.';
 
   @override
   String get onDeviceWifiOnly => 'دانلود فقط با Wi-Fi';
@@ -16905,4 +16911,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'برای رونویسی با whisper اندازه‌ای جز tiny انتخاب کنید.';
+
+  @override
+  String get useHeadsetMicRecording => 'ضبط با هدست بلوتوث';
 }

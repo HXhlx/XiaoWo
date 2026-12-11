@@ -2884,6 +2884,11 @@ class AppLocalizationsLt extends AppLocalizations {
   String get integrationInstructions => 'Integracijos instrukcijos';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Nepavyko atkurti balso peržiūros: $error';
+  }
+
+  @override
   String get preview => 'Peržiūra';
 
   @override
@@ -13978,7 +13983,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Įrašinėkite toliau, kol vyksta atsisiuntimas. Niekas nelaukia.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Garsas lieka telefone, kol bus transkribuotas.';
+  String get onDeviceSetupAudioStays =>
+      'Garsas transkribuojamas jūsų telefone: pirmiausia sistemos balso įvestis (gali naudoti internetą), tada įrenginyje esantis modelis.';
 
   @override
   String get onDeviceWifiOnly => 'Atsisiųsti tik per Wi-Fi';
@@ -16942,4 +16948,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Pasirinkite kitą nei tiny dydį, kad transkribuotumėte su whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Įrašyti naudojant Bluetooth ausines';
 }

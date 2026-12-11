@@ -2889,6 +2889,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get integrationInstructions => 'Integration Instructions';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Couldn\'t play the voice preview: $error';
+  }
+
+  @override
   String get preview => 'Preview';
 
   @override
@@ -13937,7 +13942,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Keep recording while it downloads. Nothing waits on this.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Audio stays on your phone until it\'s transcribed.';
+  String get onDeviceSetupAudioStays =>
+      'Audio is transcribed on your phone: the system voice input first (which may go online), then a model on the device.';
 
   @override
   String get onDeviceWifiOnly => 'Download on Wi-Fi only';
@@ -16889,4 +16895,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Pick a size other than tiny to transcribe with whisper instead.';
+
+  @override
+  String get useHeadsetMicRecording => 'Record with Bluetooth headset';
 }

@@ -36,7 +36,7 @@ class LocalBackendServer {
   /// location, the standalone server passes `FLUTTER_BACKEND_DB`.
   ///
   /// [localStt] maps provider card ids (`local-stt`, `local-whisper`,
-  /// `local-sensevoice`) to in-process STT surfaces; [localLlm] maps
+  /// `local-sensevoice`, `local-asr-system`) to in-process STT surfaces; [localLlm] maps
   /// `local-llm` to an in-process LLM surface; [localTts] maps the on-device
   /// TTS cards (`local-tts`, `local-tts-sherpa`) to their surfaces;
   /// [localDiar] / [localDenoise] are the `local-diar` / `local-denoise`

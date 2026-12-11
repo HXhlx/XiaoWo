@@ -2884,6 +2884,11 @@ class AppLocalizationsNo extends AppLocalizations {
   String get integrationInstructions => 'Integrasjonsanvisninger';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Kunne ikke spille av stemmeforhåndsvisningen: $error';
+  }
+
+  @override
   String get preview => 'Forhåndsvisning';
 
   @override
@@ -13952,7 +13957,8 @@ class AppLocalizationsNo extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Fortsett å ta opp mens den lastes ned. Ingenting venter på dette.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Lyden blir værende på telefonen til den er transkribert.';
+  String get onDeviceSetupAudioStays =>
+      'Lyden transkriberes på telefonen din: først systemets taleinndata (kan gå på nett), deretter en modell på enheten.';
 
   @override
   String get onDeviceWifiOnly => 'Last ned bare via Wi-Fi';
@@ -16913,4 +16919,7 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Velg en annen størrelse enn tiny for å transkribere med Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Ta opp med Bluetooth-headsett';
 }

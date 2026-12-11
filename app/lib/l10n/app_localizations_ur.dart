@@ -2893,6 +2893,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get integrationInstructions => 'انضمام کی ہدایات';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'آواز کا پیش نظارہ چلایا نہیں جا سکا: $error';
+  }
+
+  @override
   String get preview => 'پریویو';
 
   @override
@@ -13967,7 +13972,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'ڈاؤن لوڈ کے دوران ریکارڈنگ جاری رکھیں۔ کچھ بھی اس کا انتظار نہیں کرتا۔';
 
   @override
-  String get onDeviceSetupAudioStays => 'ٹرانسکرائب ہونے تک آڈیو آپ کے فون پر ہی رہتی ہے۔';
+  String get onDeviceSetupAudioStays =>
+      'آپ کے فون پر آڈیو متن میں تبدیل ہوتی ہے: پہلے سسٹم کا صوتی ان پٹ (جو انٹرنیٹ استعمال کر سکتا ہے)، پھر آلے پر موجود ماڈل۔';
 
   @override
   String get onDeviceWifiOnly => 'صرف Wi-Fi پر ڈاؤن لوڈ کریں';
@@ -16925,4 +16931,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper سے ٹرانسکرائب کرنے کے لیے tiny کے علاوہ کوئی سائز منتخب کریں۔';
+
+  @override
+  String get useHeadsetMicRecording => 'بلوٹوتھ ہیڈسیٹ سے ریکارڈ کریں';
 }

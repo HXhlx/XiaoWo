@@ -272,6 +272,13 @@ class OmiSettingsRow extends StatelessWidget {
       );
     }
     if (onTap == null) return MergeSemantics(child: row);
+    // A row whose trailing is itself interactive keeps that trailing as its own
+    // semantics node. Merging the whole row into one button made an assistive-tech
+    // activation of the trailing (e.g. a voice ▶ preview) trigger the row's onTap
+    // instead — selecting the row, never previewing (real-device defect D-B6-6).
+    if (trailingWidget != null) {
+      return Semantics(button: true, child: InkWell(onTap: onTap, child: row));
+    }
     return MergeSemantics(
       child: Semantics(button: true, child: InkWell(onTap: onTap, child: row)),
     );

@@ -6,6 +6,7 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/services/on_device/on_device_runner.dart';
 import 'package:omi/services/on_device/on_device_transcription_controller.dart';
+import 'package:omi/services/sockets/on_device_live_provider.dart';
 import 'package:omi/services/wals/local_wal_sync.dart';
 import 'package:omi/services/wals/wal.dart';
 import 'package:omi/services/wals/wal_interfaces.dart';
@@ -42,7 +43,17 @@ Future<void> runOnDeviceBackground({required Future<void> Function() initialize}
     // This worker is Android-only; Apple's summary capability has no channel here.
     await controller.ensureLoaded();
     await controller.model.refresh();
-    runner = OnDeviceRunner(sync: sync, controller: controller, publish: (_) {});
+    runner = OnDeviceRunner(
+      sync: sync,
+      controller: controller,
+      publish: (_) {},
+      // The headless worker is the same 此手机 transcription lane as the UI: wire
+      // the live recognizer (system first for a whole clip, then SenseVoice /
+      // whisper) so phone-mic WALs transcribe here instead of silently needing
+      // the sherpa model this phone may not have (real-device defect D-B6c-2).
+      phoneMicTranscriber: (wav, language) =>
+          transcribePhoneMicWav(OnDeviceLiveProvider(language: language, preferSystem: true), wav, language),
+    );
     channel.setMethodCallHandler((call) async {
       if (call.method == 'backgroundExpired') await runner?.cancel();
     });

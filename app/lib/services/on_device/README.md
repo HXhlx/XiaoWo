@@ -42,6 +42,13 @@ Wi-Fi-only setup checks connectivity and cancels native setup if Wi-Fi leaves.
 Apple ultimately manages its asset lifetime; there is no remove-model button
 for OS-managed engines.
 
+The chain (owner decision 2026-12-09) is: the phone's own speech recognizer
+(`local-asr-system`, no download; Android 13+ with a recognition service and the
+mic permission) first for a whole clip, then the local models (SenseVoice
+default, whisper fallback), then a filled-key cloud card. The embedded provider
+router's default ASR route reflects it, and the `/v4/listen` live window skips
+the one-shot system recognizer because it would restart every ~6 s.
+
 The phone mic in 此手机 (Android): the `PhoneBatchMicPump` journals opus frames
 into the Standard batch lane. Choosing 此手机 stamps those sealed WALs
 `onDeviceOnly` at creation (`MobileStandardBatch.route(phoneOnly:)` →

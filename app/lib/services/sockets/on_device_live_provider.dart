@@ -1,17 +1,21 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/local_backend/on_device_models.dart';
 import 'package:omi/local_backend/on_device_surfaces.dart' show findWhisperModel;
 import 'package:omi/local_backend/sensevoice_stt_surface.dart';
+import 'package:omi/local_backend/system_asr_surface.dart';
 import 'package:omi/models/stt_result.dart';
 import 'package:omi/services/on_device/on_device_engine.dart' show OnDeviceBatchResult, OnDeviceWord;
 import 'package:omi/services/sockets/local_stt_failure.dart';
 import 'package:omi/services/sockets/on_device_whisper_provider.dart';
 import 'package:omi/services/sockets/pure_polling.dart';
 import 'package:omi/utils/audio/whisper_pcm.dart';
+import 'package:omi/utils/logger.dart';
 
 /// The live on-device engine for Settings › Transcription › This phone, chosen
 /// per flush window.
@@ -21,7 +25,7 @@ import 'package:omi/utils/audio/whisper_pcm.dart';
 /// back to whisper when SenseVoice is not downloaded but a whisper model is, or
 /// on a low-memory phone (whisper.cpp is the lighter live engine). iOS is not
 /// covered here — it uses Apple's recognizer.
-enum LiveAsrEngine { senseVoice, whisper }
+enum LiveAsrEngine { system, senseVoice, whisper }
 
 /// Live on-device state the engine choice depends on.
 @immutable
@@ -31,6 +35,7 @@ class LiveAsrState {
     required this.senseVoiceDownloaded,
     this.whisperModelPath,
     this.lowMemory = false,
+    this.systemAvailable = false,
   });
 
   /// The persisted on-device whisper size ('' or 'tiny' means not explicitly picked).
@@ -38,17 +43,25 @@ class LiveAsrState {
   final bool senseVoiceDownloaded;
   final String? whisperModelPath;
   final bool lowMemory;
+
+  /// Android 13+ with a registered system recognizer and the mic permission:
+  /// the phone can recognize a whole clip with its own engine, no download.
+  final bool systemAvailable;
 }
 
 /// Decides which engine "This phone" uses for the next flush window.
 ///
-/// Order: an explicitly picked whisper size always keeps whisper; a low-memory
-/// phone falls back to whisper; otherwise SenseVoice when downloaded, whisper
-/// when only whisper is present, and SenseVoice as the default to set up.
+/// Order (system → local model): an explicitly picked whisper size always keeps
+/// whisper; a whole clip ([preferSystem]) with the system recognizer available
+/// uses it; a low-memory phone falls back to whisper; otherwise SenseVoice when
+/// downloaded, whisper when only whisper is present, and SenseVoice as the
+/// default to set up. A ~5 s live window passes [preferSystem] false — the
+/// one-shot system recognizer restarts too slowly for that cadence.
 @visibleForTesting
-LiveAsrEngine chooseLiveEngine(LiveAsrState state) {
+LiveAsrEngine chooseLiveEngine(LiveAsrState state, {bool preferSystem = false}) {
   final explicitlyPicked = state.pickedWhisperSize.isNotEmpty && state.pickedWhisperSize != 'tiny';
   if (explicitlyPicked) return LiveAsrEngine.whisper;
+  if (preferSystem && state.systemAvailable) return LiveAsrEngine.system;
   if (state.lowMemory) return LiveAsrEngine.whisper;
   if (state.senseVoiceDownloaded) return LiveAsrEngine.senseVoice;
   if (state.whisperModelPath != null) return LiveAsrEngine.whisper;
@@ -69,7 +82,22 @@ Future<LiveAsrState> _defaultResolveState() async {
     senseVoiceDownloaded: sv,
     whisperModelPath: whisper,
     lowMemory: await _isLowMemory(),
+    systemAvailable: await _systemRecognizerAvailable(),
   );
+}
+
+/// Android 13+ with a registered recognition service and the mic permission;
+/// false everywhere else (iOS has no `com.omi/system_asr`, desktop has no
+/// recognizer). The native plugin checks the API level and availability again,
+/// so a false positive here only costs one thrown call the chain falls through.
+Future<bool> _systemRecognizerAvailable() async {
+  if (!Platform.isAndroid) return false;
+  if (!await Permission.microphone.isGranted) return false;
+  try {
+    return await SystemAsrSurface().available();
+  } catch (_) {
+    return false;
+  }
 }
 
 /// SenseVoice is a ~228 MiB model plus its working set; on a phone below the
@@ -105,11 +133,16 @@ class OnDeviceLiveProvider implements ISttProvider, RecoverableLocalSttProvider 
     this.language,
     Future<LiveAsrState> Function()? resolveState,
     LiveAsrEngine Function(LiveAsrState state)? choose,
+    this.preferSystem = false,
+    MethodChannel? systemChannel,
   })  : _resolveState = resolveState ?? _defaultResolveState,
-        _choose = choose ?? chooseLiveEngine;
+        _choose = choose ?? chooseLiveEngine,
+        _system = SystemAsrSurface(channel: systemChannel ?? const MethodChannel('com.omi/system_asr'));
 
   /// Language for the whisper fallback ('' / 'multi' lets whisper auto-detect).
   final String? language;
+  final bool preferSystem;
+  final SystemAsrSurface _system;
   final Future<LiveAsrState> Function() _resolveState;
   final LiveAsrEngine Function(LiveAsrState state) _choose;
 
@@ -119,7 +152,20 @@ class OnDeviceLiveProvider implements ISttProvider, RecoverableLocalSttProvider 
   @override
   Future<SttTranscriptionResult?> transcribe(Uint8List audioData, {double audioOffsetSeconds = 0}) async {
     final state = await _resolveState();
-    switch (_choose(state)) {
+    // An injected [choose] (tests) owns the decision when present; the default
+    // chooser adds the system step only for whole clips ([preferSystem]).
+    final engine = _choose == chooseLiveEngine ? chooseLiveEngine(state, preferSystem: preferSystem) : _choose(state);
+    switch (engine) {
+      case LiveAsrEngine.system:
+        // The system recognizer remains flaky on MIUI (D-B6c-1): a failure there
+        // must never end the group. Log why and re-run the same clip on the next
+        // engine (SenseVoice, then whisper) rather than let SttException abort.
+        try {
+          return await _transcribeSystem(audioData, audioOffsetSeconds);
+        } catch (error) {
+          Logger.warning('system recognizer failed, falling back to the local model: $error');
+          return _transcribeLocal(state, audioData, audioOffsetSeconds);
+        }
       case LiveAsrEngine.senseVoice:
         return _transcribeSenseVoice(audioData, audioOffsetSeconds);
       case LiveAsrEngine.whisper:
@@ -127,6 +173,37 @@ class OnDeviceLiveProvider implements ISttProvider, RecoverableLocalSttProvider 
         if (whisper == null) throw const LocalSttFailure('model_missing');
         return whisper.transcribe(audioData, audioOffsetSeconds: audioOffsetSeconds, language: _whisperLanguage());
     }
+  }
+
+  /// Local fallback after a system-recognizer failure: SenseVoice when its model
+  /// is present, else the whisper model if one is on disk, else rethrow so the
+  /// caller records the miss (no model is the setup state, not a crash).
+  Future<SttTranscriptionResult?> _transcribeLocal(LiveAsrState state, Uint8List audio, double offset) async {
+    if (state.senseVoiceDownloaded) return _transcribeSenseVoice(audio, offset);
+    final whisper = await _ensureWhisper(state.whisperModelPath);
+    if (whisper == null) throw const LocalSttFailure('model_missing');
+    return whisper.transcribe(audio, audioOffsetSeconds: offset, language: _whisperLanguage());
+  }
+
+  Future<SttTranscriptionResult?> _transcribeSystem(Uint8List audio, double offset) async {
+    final result = await _system.transcribePcm(audio, sampleRate: 16000, language: language);
+    final cleaned = result.text.trim();
+    final duration = result.segments.isEmpty ? _isWavSeconds(audio) : result.segments.last.end;
+    if (cleaned.isEmpty || cleaned.replaceAll(RegExp(r'[\p{P}\s]+', unicode: true), '').isEmpty) {
+      return SttTranscriptionResult(audioEndSeconds: offset + duration);
+    }
+    return SttTranscriptionResult(
+      segments: [
+        SttSegment(text: cleaned, start: offset, end: offset + duration, speakerId: 0, sttProvider: 'on_device:system')
+      ],
+      rawText: cleaned,
+      audioEndSeconds: offset + duration,
+    );
+  }
+
+  double _isWavSeconds(Uint8List wav) {
+    if (wav.length < 44) return wav.length / 2 / 16000;
+    return (wav.length - 44) / 2 / 16000;
   }
 
   String _whisperLanguage() {
@@ -176,9 +253,14 @@ class OnDeviceLiveProvider implements ISttProvider, RecoverableLocalSttProvider 
   @override
   Future<bool> isReadyToRetry() async {
     final state = await _resolveState();
-    return chooseLiveEngine(state) == LiveAsrEngine.whisper
-        ? state.whisperModelPath != null
-        : state.senseVoiceDownloaded;
+    switch (chooseLiveEngine(state, preferSystem: preferSystem)) {
+      case LiveAsrEngine.system:
+        return state.systemAvailable;
+      case LiveAsrEngine.senseVoice:
+        return state.senseVoiceDownloaded;
+      case LiveAsrEngine.whisper:
+        return state.whisperModelPath != null;
+    }
   }
 
   @override

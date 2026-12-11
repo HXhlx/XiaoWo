@@ -2884,6 +2884,11 @@ class AppLocalizationsEt extends AppLocalizations {
   String get integrationInstructions => 'Integratsiooni juhised';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Hääle eelvaate esitamine ebaõnnestus: $error';
+  }
+
+  @override
   String get preview => 'Eelvaade';
 
   @override
@@ -13946,7 +13951,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Salvestage allalaadimise ajal edasi. Miski ei oota selle järel.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Heli jääb teie telefoni, kuni see on transkribeeritud.';
+  String get onDeviceSetupAudioStays =>
+      'Heli transkribeeritakse sinu telefonis: esmalt süsteemi häälsisestus (võib vajada internetti), seejärel seadmes olev mudel.';
 
   @override
   String get onDeviceWifiOnly => 'Laadi alla ainult Wi-Fi kaudu';
@@ -16903,4 +16909,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Valige muu suurus kui tiny, et transkribeerida whisperiga.';
+
+  @override
+  String get useHeadsetMicRecording => 'Salvesta Bluetooth-kõrvaklappidega';
 }

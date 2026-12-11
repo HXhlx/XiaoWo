@@ -2836,6 +2836,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get integrationInstructions => '集成说明';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return '语音试听播放失败：$error';
+  }
+
+  @override
   String get preview => '预览';
 
   @override
@@ -13736,7 +13741,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDeviceSetupKeepRecording => '下载期间可继续录音，不会耽误任何事情。';
 
   @override
-  String get onDeviceSetupAudioStays => '音频会保留在你的手机上，直到转录完成。';
+  String get onDeviceSetupAudioStays => '录音在你的手机上转成文字：先用手机系统的语音识别（可能联网），再用手机上的本地模型。';
 
   @override
   String get onDeviceWifiOnly => '仅通过 Wi-Fi 下载';
@@ -16622,4 +16627,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => '选 tiny 以外的尺寸，会改用 whisper 转写。';
+
+  @override
+  String get useHeadsetMicRecording => '用蓝牙耳麦录音';
 }

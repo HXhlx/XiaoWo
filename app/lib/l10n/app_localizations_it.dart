@@ -2898,6 +2898,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get integrationInstructions => 'Istruzioni di integrazione';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Impossibile riprodurre l\'anteprima vocale: $error';
+  }
+
+  @override
   String get preview => 'Anteprima';
 
   @override
@@ -14027,7 +14032,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Continua a registrare durante il download. Non c\'è niente da aspettare.';
 
   @override
-  String get onDeviceSetupAudioStays => 'L\'audio resta sul telefono finché non viene trascritto.';
+  String get onDeviceSetupAudioStays =>
+      'L\'audio viene trascritto sul tuo telefono: prima l\'input vocale del sistema (che può usare internet), poi un modello sul dispositivo.';
 
   @override
   String get onDeviceWifiOnly => 'Scarica solo con Wi-Fi';
@@ -17000,4 +17006,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Scegli una dimensione diversa da tiny per trascrivere con Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Registra con cuffie Bluetooth';
 }

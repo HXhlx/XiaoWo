@@ -62,6 +62,13 @@ class OnDeviceNoSpeech implements Exception {
   const OnDeviceNoSpeech();
 }
 
+/// A 此手机 phone-mic group reached a process with no recognizer it can use (no
+/// live-recognizer wire and no on-disk sherpa model). Terminal, so the group
+/// stops retrying forever (real-device defect D-B6c-2); audio is kept.
+class PhoneMicNoEngine implements Exception {
+  const PhoneMicNoEngine();
+}
+
 /// Whether a recognized chunk holds actual words: not just punctuation or
 /// whitespace. Same rule the live provider applies — a `.`-only result from a
 /// silent window is not content, so it never becomes a segment or a conversation.
@@ -217,6 +224,13 @@ class OnDeviceRunner with WidgetsBindingObserver {
         _publishedGeneration = generation;
       }
       await intakeOnDeviceOverflow(sync);
+      // Close on-device WALs whose audio file is gone before the pending queue
+      // filters them out: the pending filter below skips rows that already carry
+      // a conversation, so a pre-upgrade 此手机 WAL with a conversation but no
+      // `.bin` never reached markAudioMissing and sat `miss` forever (real-device
+      // defect D-B6b-8). This sweep is independent of the conversation and of
+      // retry state; it only flips rows whose file is really gone.
+      await sync.markMissingAudioWal(generation);
       final all = await sync.getAllWals();
       for (final wal in all.where((w) => w.onDeviceConversation != null)) {
         if (generation != sync.sessionGeneration || _cancelled) return;
@@ -252,8 +266,15 @@ class OnDeviceRunner with WidgetsBindingObserver {
           continue;
         }
         final path = await Wal.getFilePath(wal.filePath);
-        // A missing file is skipped, never a reason to stall its neighbours.
-        if (path != null && await File(path).exists()) work.add(wal);
+        // A missing file is terminal, not pending: skip transcribing it, and
+        // close it as corrupted so it stops sitting in `miss` and surfacing in
+        // every pending count (real-device defect D-B6-8). Only on-device WALs
+        // reach this branch; an intact file is untouched.
+        if (path == null || !await File(path).exists()) {
+          if (wal.onDeviceOnly) await sync.markAudioMissing(wal, generation);
+          continue;
+        }
+        work.add(wal);
       }
       if (work.isEmpty) return;
       final drainedWork = work.any(_drainedDevice) || work.any(_phoneMicWal);
@@ -298,6 +319,27 @@ class OnDeviceRunner with WidgetsBindingObserver {
           _groupFailures.remove(key);
           _groupRetryAt.remove(key);
         } on Exception catch (error) {
+          // A phone-mic 此手机 group confirmed to hold no speech is terminal: mark it
+          // processed (audio kept for the original-sound window) so it never retries and
+          // never lingers as `miss`. Other retryable audio keeps the backoff below.
+          if (error is OnDeviceNoSpeech && group.every(_phoneMicWal)) {
+            for (final member in group) {
+              await sync.markPhoneMicNoSpeech(member, generation);
+            }
+            _groupFailures.remove(key);
+            _groupRetryAt.remove(key);
+            continue;
+          }
+          // The phone-mic recognizer ran but found no recognizer it can use in
+          // this process: terminal, never retried (D-B6c-2).
+          if (error is PhoneMicNoEngine && group.every(_phoneMicWal)) {
+            for (final member in group) {
+              await sync.markPhoneMicFailed(member, generation, 'no_recognizer');
+            }
+            _groupFailures.remove(key);
+            _groupRetryAt.remove(key);
+            continue;
+          }
           // A group whose own audio cannot be transcribed (no speech, unreadable or missing bytes)
           // never blocks the rest: it waits 30 min, doubling to a day, with its audio untouched.
           // Anything else (network, server, cancellation) ends the run as before.
@@ -377,11 +419,23 @@ class OnDeviceRunner with WidgetsBindingObserver {
     SherpaBatchEngine? sherpa;
     if (!Platform.isIOS && transcribeChunk == null && phoneMicRunner == null) {
       final model = controller.model;
-      if (model is! SherpaOnDeviceModel) throw StateError('Speech model unavailable');
+      if (model is! SherpaOnDeviceModel) {
+        // A phone-mic group with no wired live recognizer and no sherpa model: this
+        // process (e.g. the background worker builds the runner without a
+        // phoneMicTranscriber) cannot transcribe it at all. That is terminal, not a
+        // silent skip; otherwise it sits `miss` and the worker retries forever
+        // (real-device defect D-B6c-2). Non-phone-mic groups keep the model setup.
+        if (phoneMic) throw const PhoneMicNoEngine();
+        throw StateError('Speech model unavailable');
+      }
       sherpa = await model.openEngine(language: language);
-      // The language now needs a model that is not installed: skip the group, audio untouched and
-      // still pending. The model's status offers the download; the next run after it picks this up.
-      if (sherpa == null) return;
+      if (sherpa == null) {
+        // The language now needs a model that is not installed. A phone-mic group has
+        // no other engine here, so it is terminal; other groups stay pending and the
+        // model's status offers the download (the next run after it picks them up).
+        if (phoneMic) throw const PhoneMicNoEngine();
+        return;
+      }
     }
     final transcoder = wal.codec.isOpusSupported()
         ? OpusToWavTranscoder(sampleRate: wal.sampleRate, channels: wal.channel)
@@ -530,7 +584,7 @@ class OnDeviceRunner with WidgetsBindingObserver {
     // audio enters synced retention in the same save, and the auto-remove policy deletes its bytes.
     final confirmed = server != null && source != ConversationSource.phone;
     if (!await sync.persistOnDeviceConversation(wal, json, generation,
-        serverConfirmed: confirmed, alsoFor: group.sublist(1))) {
+        serverConfirmed: confirmed, phoneMic: phoneMic, alsoFor: group.sublist(1))) {
       return;
     }
     OnDeviceUsageTracker(route: OnDeviceUsageRoute.offlineBatch, emit: emitUsage)

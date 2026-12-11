@@ -2893,6 +2893,11 @@ class AppLocalizationsLv extends AppLocalizations {
   String get integrationInstructions => 'Integrācijas instrukcijas';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Neizdevās atskaņot balss priekšskatījumu: $error';
+  }
+
+  @override
   String get preview => 'Priekšskatījums';
 
   @override
@@ -13987,7 +13992,8 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Turpiniet ierakstīt, kamēr notiek lejupielāde. Nekas uz to negaida.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Audio paliek jūsu tālrunī, līdz tas tiek transkribēts.';
+  String get onDeviceSetupAudioStays =>
+      'Audio tiek pārrakstīts jūsu tālrunī: vispirms sistēmas balss ievade (var izmantot internetu), pēc tam ierīcē esošais modelis.';
 
   @override
   String get onDeviceWifiOnly => 'Lejupielādēt tikai ar Wi-Fi';
@@ -16950,4 +16956,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Izvēlieties citu izmēru, nevis tiny, lai pārrakstītu ar whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Ierakstīt ar Bluetooth austiņām';
 }

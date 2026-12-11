@@ -3333,6 +3333,16 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "Couldn't play the voice preview: {error}",
+    "@voicePreviewPlaybackFailed": {
+        "description": "Shown when the voice preview fails to play; {error} is the real underlying reason",
+        "placeholders": {
+            "error": {
+                "type": "String",
+                "example": "TTS returned an unreadable WAV"
+            }
+        }
+    },
     "preview": "Preview",
     "@preview": {
         "description": "Section title for app preview images"
@@ -17015,7 +17025,7 @@
     "@onDeviceSetupKeepRecording": {
         "description": "Reassurance during model download"
     },
-    "onDeviceSetupAudioStays": "Audio stays on your phone until it's transcribed.",
+    "onDeviceSetupAudioStays": "Audio is transcribed on your phone: the system voice input first (which may go online), then a model on the device.",
     "@onDeviceSetupAudioStays": {
         "description": "Privacy note during setup"
     },
@@ -20765,5 +20775,6 @@
         "description": "LOCAL ADAPT (local fork): Settings toggle title - the phone microphone records into the local batch pipeline"
     },
     "whisperBackupModelLabel": "Whisper backup model",
-    "whisperBackupModelHint": "Pick a size other than tiny to transcribe with whisper instead."
+    "whisperBackupModelHint": "Pick a size other than tiny to transcribe with whisper instead.",
+    "useHeadsetMicRecording": "Record with Bluetooth headset"
 }

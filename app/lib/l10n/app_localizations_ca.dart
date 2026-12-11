@@ -2900,6 +2900,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get integrationInstructions => 'Instruccions d\'integració';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'No s\'ha pogut reproduir la previsualització de la veu: $error';
+  }
+
+  @override
   String get preview => 'Previsualització';
 
   @override
@@ -14023,7 +14028,8 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Continueu enregistrant mentre es baixa. Res no n\'ha d\'esperar.';
 
   @override
-  String get onDeviceSetupAudioStays => 'L\'àudio es queda al vostre telèfon fins que es transcriu.';
+  String get onDeviceSetupAudioStays =>
+      'L\'àudio es transcriu al teu telèfon: primer l\'entrada de veu del sistema (pot fer servir internet) i després un model al dispositiu.';
 
   @override
   String get onDeviceWifiOnly => 'Baixa només amb Wi-Fi';
@@ -16997,4 +17003,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Tria una mida diferent de tiny per transcriure amb whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Enregistra amb els auriculars Bluetooth';
 }

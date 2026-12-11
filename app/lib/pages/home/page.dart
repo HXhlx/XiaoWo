@@ -1067,10 +1067,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Ticker
           _onDeviceRunner = OnDeviceRunner(
             sync: sync,
             controller: onDevice,
-            // 此手机 phone-mic audio uses the live recognizer (SenseVoice by default,
-            // whisper fallback — chooseLiveEngine), so no second model downloads.
+            // 此手机 phone-mic audio uses the live recognizer (system speech
+            // engine first for a whole clip, then SenseVoice/whisper fallback —
+            // chooseLiveEngine with preferSystem), so no second model download.
             phoneMicTranscriber: (wav, language) =>
-                transcribePhoneMicWav(OnDeviceLiveProvider(language: language), wav, language),
+                transcribePhoneMicWav(OnDeviceLiveProvider(language: language, preferSystem: true), wav, language),
             publish: (row) {
               if (!mounted) return;
               context.read<ConversationProvider>().upsertConversation(row);

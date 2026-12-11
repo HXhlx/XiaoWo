@@ -92,13 +92,19 @@ class LivePreviewPolicyTest {
         assertEquals(1, write.closed)
     }
 
-    @Test fun `a started recognizer keeps only the write end`() {
+    @Test fun `a started recognizer keeps both ends open until the session ends`() {
+        // startListening only queues the start message; the service writes the
+        // read end into its parcel later. Closing the read here would race that
+        // write and crash with "Bad file descriptor" (D-B6c-1).
         val read = Fd()
         val write = Fd()
         var handed: Fd? = null
         assertSame(write, LivePreviewPolicy.startOnPipe(read, write) { handed = it })
         assertSame(read, handed)
-        assertEquals(1, read.closed)
+        assertEquals(0, read.closed)
         assertEquals(0, write.closed)
+        // Only the caller's end-of-session close releases the read end.
+        read.close()
+        assertEquals(1, read.closed)
     }
 }
