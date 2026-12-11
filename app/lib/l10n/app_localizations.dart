@@ -5595,6 +5595,12 @@ abstract class AppLocalizations {
   /// **'Integration Instructions'**
   String get integrationInstructions;
 
+  /// Shown when the voice preview fails to play; {error} is the real underlying reason
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play the voice preview: {error}'**
+  String voicePreviewPlaybackFailed(String error);
+
   /// Section title for app preview images
   ///
   /// In en, this message translates to:
@@ -24942,7 +24948,7 @@ abstract class AppLocalizations {
   /// Privacy note during setup
   ///
   /// In en, this message translates to:
-  /// **'Audio stays on your phone until it\'s transcribed.'**
+  /// **'Audio is transcribed on your phone: the system voice input first (which may go online), then a model on the device.'**
   String get onDeviceSetupAudioStays;
 
   /// Setting: only download the model on Wi-Fi
@@ -29606,6 +29612,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a size other than tiny to transcribe with whisper instead.'**
   String get whisperBackupModelHint;
+
+  /// No description provided for @useHeadsetMicRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Record with Bluetooth headset'**
+  String get useHeadsetMicRecording;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

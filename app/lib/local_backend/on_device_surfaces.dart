@@ -13,12 +13,13 @@ import 'package:omi/local_backend/sensevoice_stt_surface.dart';
 import 'package:omi/local_backend/sherpa_denoise_surface.dart';
 import 'package:omi/local_backend/sherpa_diarization_surface.dart';
 import 'package:omi/local_backend/sherpa_tts_surface.dart';
+import 'package:omi/local_backend/system_asr_surface.dart';
 import 'package:omi/services/sockets/on_device_whisper_provider.dart';
 import 'package:omi/utils/audio/wav_bytes.dart';
 
 /// On-device inference surfaces the embedded backend routes the on-device
-/// provider cards to. STT and TTS are per-card (whisper vs SenseVoice;
-/// system engine vs sherpa Melo); embedding is bge via onnxruntime_v2; LLM
+/// provider cards to. STT and TTS are per-card (whisper vs SenseVoice vs
+/// system recognizer; system engine vs sherpa Melo); embedding is bge via onnxruntime_v2; LLM
 /// is llama.cpp via `llama_cpp_dart` (loads lazily, after the user downloads
 /// the `local-llm` model); speaker diarization and streaming denoise are
 /// sherpa-onnx models that `/v4/listen` consumes. None opens a socket.
@@ -42,6 +43,8 @@ class OnDeviceInferenceSurfaces {
         'local-stt': whisper,
         'local-whisper': whisper,
         'local-sensevoice': SenseVoiceSttSurface(),
+        // Phone system recognizer (SpeechRecognizer; no model download).
+        'local-asr-system': SystemAsrSurface(),
       },
       {'local-llm': OnDeviceLlmSurface()},
       {

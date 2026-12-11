@@ -2904,6 +2904,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get integrationInstructions => 'ఏకీకరణ సూచనలు';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'వాయిస్ ప్రివ్యూను ప్లే చేయలేకపోయాం: $error';
+  }
+
+  @override
   String get preview => 'ప్రివ్యూ';
 
   @override
@@ -14010,7 +14015,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'డౌన్‌లోడ్ అవుతున్నప్పుడు రికార్డ్ చేస్తూనే ఉండండి. దీని కోసం ఏదీ ఆగదు.';
 
   @override
-  String get onDeviceSetupAudioStays => 'ట్రాన్‌స్క్రైబ్ అయ్యే వరకు ఆడియో మీ ఫోన్‌లోనే ఉంటుంది.';
+  String get onDeviceSetupAudioStays =>
+      'మీ ఫోన్‌లోనే ఆడియో టెక్స్ట్‌గా మారుతుంది: ముందుగా సిస్టమ్ వాయిస్ ఇన్‌పుట్ (ఇంటర్నెట్ ఉపయోగించవచ్చు), తర్వాత పరికరంలోని మోడల్.';
 
   @override
   String get onDeviceWifiOnly => 'Wi-Fiలో మాత్రమే డౌన్‌లోడ్ చేయండి';
@@ -16976,4 +16982,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper తో ట్రాన్స్‌క్రైబ్ చేయడానికి tiny కాకుండా పరిమాణాన్ని ఎంచుకోండి.';
+
+  @override
+  String get useHeadsetMicRecording => 'బ్లూటూత్ హెడ్‌సెట్‌తో రికార్డ్ చేయి';
 }

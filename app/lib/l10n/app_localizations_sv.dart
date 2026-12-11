@@ -2889,6 +2889,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get integrationInstructions => 'Integrationsinstruktioner';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Kunde inte spela upp röstförhandsvisningen: $error';
+  }
+
+  @override
   String get preview => 'Förhandsvisning';
 
   @override
@@ -13962,7 +13967,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Fortsätt spela in medan den laddas ner. Inget väntar på detta.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Ljudet stannar på telefonen tills det har transkriberats.';
+  String get onDeviceSetupAudioStays =>
+      'Ljudet transkriberas på din telefon: först systemets röstinmatning (som kan använda internet), sedan en modell på enheten.';
 
   @override
   String get onDeviceWifiOnly => 'Ladda bara ner via Wi-Fi';
@@ -16921,4 +16927,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Välj en annan storlek än tiny för att transkribera med Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Spela in med Bluetooth-headset';
 }

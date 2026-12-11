@@ -2893,6 +2893,11 @@ class AppLocalizationsBg extends AppLocalizations {
   String get integrationInstructions => 'Инструкции за интеграция';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Прегледът на гласа не можа да бъде възпроизведен: $error';
+  }
+
+  @override
   String get preview => 'Преглед';
 
   @override
@@ -14001,7 +14006,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Продължавайте да записвате, докато се изтегля. Нищо не чака това.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Аудиото остава на телефона ви, докато не бъде транскрибирано.';
+  String get onDeviceSetupAudioStays =>
+      'Аудиото се разпознава на телефона ви: първо системното гласово въвеждане (може да използва интернет), след това модел на устройството.';
 
   @override
   String get onDeviceWifiOnly => 'Изтегляне само през Wi-Fi';
@@ -16971,4 +16977,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Изберете размер, различен от tiny, за да транскрибирате с whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Запис чрез Bluetooth слушалки';
 }

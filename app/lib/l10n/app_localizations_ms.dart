@@ -2893,6 +2893,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get integrationInstructions => 'Arahan Integrasi';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Tidak dapat memainkan pratonton suara: $error';
+  }
+
+  @override
   String get preview => 'Pratonton';
 
   @override
@@ -13982,7 +13987,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Teruskan merakam semasa ia dimuat turun. Tiada apa yang perlu menunggu.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Audio kekal pada telefon anda sehingga ditranskripsikan.';
+  String get onDeviceSetupAudioStays =>
+      'Audio ditranskripsi pada telefon anda: input suara sistem dahulu (mungkin menggunakan internet), kemudian model pada peranti.';
 
   @override
   String get onDeviceWifiOnly => 'Muat turun melalui Wi-Fi sahaja';
@@ -16950,4 +16956,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Pilih saiz selain tiny untuk menyalin dengan Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Rakam dengan set kepala Bluetooth';
 }

@@ -2908,6 +2908,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get integrationInstructions => 'Οδηγίες ενσωμάτωσης';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Δεν ήταν δυνατή η αναπαραγωγή της προεπισκόπησης φωνής: $error';
+  }
+
+  @override
   String get preview => 'Προεπισκόπηση';
 
   @override
@@ -14046,7 +14051,8 @@ class AppLocalizationsEl extends AppLocalizations {
       'Συνεχίστε την ηχογράφηση όσο γίνεται η λήψη. Τίποτα δεν περιμένει γι\' αυτό.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Ο ήχος μένει στο τηλέφωνό σας μέχρι να μεταγραφεί.';
+  String get onDeviceSetupAudioStays =>
+      'Ο ήχος μεταγράφεται στο τηλέφωνό σας: πρώτα η φωνητική εισαγωγή του συστήματος (μπορεί να χρησιμοποιεί διαδίκτυο), μετά ένα μοντέλο στη συσκευή.';
 
   @override
   String get onDeviceWifiOnly => 'Λήψη μόνο μέσω Wi-Fi';
@@ -17032,4 +17038,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Διάλεξε μέγεθος εκτός από tiny για μεταγραφή με whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Εγγραφή με ακουστικά Bluetooth';
 }

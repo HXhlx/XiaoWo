@@ -2840,6 +2840,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get integrationInstructions => '통합 지침';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return '음성 미리 듣기를 재생할 수 없습니다: $error';
+  }
+
+  @override
   String get preview => '미리보기';
 
   @override
@@ -13761,7 +13766,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onDeviceSetupKeepRecording => '다운로드 중에도 계속 녹음하세요. 기다릴 필요가 없어요.';
 
   @override
-  String get onDeviceSetupAudioStays => '오디오는 변환될 때까지 휴대폰에 보관돼요.';
+  String get onDeviceSetupAudioStays => '오디오는 휴대폰에서 텍스트로 변환됩니다. 먼저 시스템 음성 입력(인터넷을 사용할 수 있음)을, 다음으로 기기 내 모델을 사용합니다.';
 
   @override
   String get onDeviceWifiOnly => 'Wi-Fi에서만 다운로드';
@@ -16658,4 +16663,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper로 전사하려면 tiny 이외의 크기를 선택하세요.';
+
+  @override
+  String get useHeadsetMicRecording => '블루투스 헤드셋으로 녹음';
 }

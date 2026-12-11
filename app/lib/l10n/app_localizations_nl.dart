@@ -2892,6 +2892,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get integrationInstructions => 'Integratie-instructies';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Kon de stemvoorbeeld niet afspelen: $error';
+  }
+
+  @override
   String get preview => 'Voorbeeld';
 
   @override
@@ -13991,7 +13996,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Blijf gewoon opnemen tijdens het downloaden. Niets wacht hierop.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Audio blijft op je telefoon tot het is getranscribeerd.';
+  String get onDeviceSetupAudioStays =>
+      'Audio wordt op je telefoon getranscribeerd: eerst de spraakinvoer van het systeem (kan online gaan), dan een model op het apparaat.';
 
   @override
   String get onDeviceWifiOnly => 'Alleen downloaden via Wi-Fi';
@@ -16960,4 +16966,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Kies een andere grootte dan tiny om met Whisper te transcriberen.';
+
+  @override
+  String get useHeadsetMicRecording => 'Opnemen met Bluetooth-headset';
 }

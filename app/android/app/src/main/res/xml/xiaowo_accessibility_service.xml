@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XiaoWo screen-awareness service. Coexists with TalkBack: no touch
+     exploration, no key-event filtering, no spoken feedback (feedbackGeneric),
+     no gesture or screenshot capability — reading the node tree and
+     performAction only. No accessibilityEventTypes are subscribed: the tree
+     is pulled on demand, so no events are delivered at all. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:isAccessibilityTool="true"
+    android:notificationTimeout="100"
+    android:description="@string/xiaowo_accessibility_service_description" />

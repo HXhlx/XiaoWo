@@ -864,6 +864,7 @@
     "setupSteps": "설정 단계",
     "setupInstructions": "설정 지침",
     "integrationInstructions": "통합 지침",
+    "voicePreviewPlaybackFailed": "음성 미리 듣기를 재생할 수 없습니다: {error}",
     "preview": "미리보기",
     "aboutTheApp": "앱 정보",
     "chatPersonality": "채팅 성격",
@@ -4282,7 +4283,7 @@
     "onDeviceModelInstalled": "설치됨 · {size}",
     "onDeviceModelUnsupported": "이 휴대폰에서는 아직 사용할 수 없어요",
     "onDeviceSetupKeepRecording": "다운로드 중에도 계속 녹음하세요. 기다릴 필요가 없어요.",
-    "onDeviceSetupAudioStays": "오디오는 변환될 때까지 휴대폰에 보관돼요.",
+    "onDeviceSetupAudioStays": "오디오는 휴대폰에서 텍스트로 변환됩니다. 먼저 시스템 음성 입력(인터넷을 사용할 수 있음)을, 다음으로 기기 내 모델을 사용합니다.",
     "onDeviceWifiOnly": "Wi-Fi에서만 다운로드",
     "onDeviceDownloadModel": "음성 모델 다운로드",
     "onDeviceScheduleTitle": "변환 시점",
@@ -5059,5 +5060,6 @@
     "voiceIntroduction": "{part, select, title{Let 小蜗 get to know you} intro{Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell 小蜗 more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
     "phoneMicRecording": "휴대폰 마이크로 녹음",
     "whisperBackupModelLabel": "Whisper 백업 모델",
-    "whisperBackupModelHint": "whisper로 전사하려면 tiny 이외의 크기를 선택하세요."
+    "whisperBackupModelHint": "whisper로 전사하려면 tiny 이외의 크기를 선택하세요.",
+    "useHeadsetMicRecording": "블루투스 헤드셋으로 녹음"
 }

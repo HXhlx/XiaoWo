@@ -3,4 +3,6 @@
     <string name="phone_mic_notification_channel">手机录音</string>
     <string name="phone_mic_notification_channel_description">手机麦克风录音时显示</string>
     <string name="phone_mic_notification_text">正在录音</string>
+    <string name="xiaowo_accessibility_service_label">小蜗读屏感知</string>
+    <string name="xiaowo_accessibility_service_description">小蜗用此服务读取屏幕内容，供聊天问答与无障碍朗读使用。它不朗读、不抢焦点，不影响 TalkBack。</string>
 </resources>

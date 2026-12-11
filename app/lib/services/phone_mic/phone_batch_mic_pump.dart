@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/gen/phone_mic_pigeon.g.dart';
 import 'package:omi/services/wals/mobile_standard_batch.dart';
@@ -54,6 +55,16 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
   bool _running = false;
   int _sessionId = 0;
   String? _recordingSessionId;
+
+  /// Set the instant the user turns the phone-mic switch off, cleared only when
+  /// they turn it on. A start queued behind a still-draining stop (the headset
+  /// re-arm `stop(); start();`, a late boot start, or a native re-arm) then
+  /// becomes a no-op, so the native recorder cannot be restarted after the user
+  /// asked it to stop (real-device defect D-B6-5).
+  bool _disabled = false;
+
+  void disable() => _disabled = true;
+  void enable() => _disabled = false;
 
   /// Serializes start()/stop(). The settings switch fires stop() without
   /// awaiting it, so turning it off and straight back on used to run the two
@@ -126,11 +137,20 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
   Future<bool> start() => _serial(() => _start());
 
   Future<bool> _start() async {
+    if (_disabled) return false;
     if (!_isAndroidPlatform() || _running) return _running;
     if (!await _microphonePermission()) {
       Logger.debug('[PhoneBatchMic] microphone permission denied');
       return false;
     }
+    // The very first start in a new process can race the flutter-api handler
+    // registration: native begins streaming frames as soon as _hostApi.start
+    // returns, and a frame that lands before Dart has bound its incoming
+    // message handlers is dropped, leaving the pump never knowing it is
+    // running (real-device defect D-B6-4 — all first-start frames empty until
+    // a cold restart). Letting the current event-loop turn finish lets those
+    // handlers settle before the native stream begins.
+    await Future<void>.delayed(Duration.zero);
     // Warm the lane (journal, disk check, VAD) before frames can arrive.
     lane.authorize(true, localPreview: false);
     await lane.pendingInitialization;
@@ -138,7 +158,7 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
     final encoder =
         _encodeFrame == null ? SimpleOpusEncoder(sampleRate: 16000, channels: 1, application: Application.audio) : null;
     try {
-      await _hostApi.start(PhoneMicCaptureMode.stream, _sessionId);
+      await _hostApi.start(PhoneMicCaptureMode.stream, _sessionId, SharedPreferencesUtil().useHeadsetMic);
     } catch (e) {
       encoder?.destroy();
       Logger.error('[PhoneBatchMic] native start failed: $e');

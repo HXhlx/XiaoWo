@@ -132,6 +132,24 @@ void main() {
     expect(patched, isEmpty);
   });
 
+  testWidgets('a failed preview surfaces the real reason, not a generic message', (tester) async {
+    final patched = <String>[];
+    await _pump(
+      tester,
+      api: _api(patched: patched),
+      onPreview: (id) async => throw StateError('TTS returned an unreadable WAV'),
+    );
+
+    await tester.tap(find.byKey(const ValueKey('settings_row_assistantVoice')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('settings_voice_preview_Puck')));
+    await tester.pumpAndSettle();
+
+    // The toast names the underlying failure (D-B6-6), not "出错了".
+    expect(find.textContaining('unreadable WAV'), findsOneWidget);
+    expect(patched, isEmpty, reason: 'a failed preview never selects the voice');
+  });
+
   testWidgets('selecting a voice PATCHes and shows the acked value', (tester) async {
     final patched = <String>[];
     await _pump(tester, api: _api(patched: patched));

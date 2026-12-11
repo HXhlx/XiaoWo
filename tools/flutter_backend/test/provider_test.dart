@@ -18,7 +18,7 @@ void main() {
   group('catalog', () {
     test('local channels are key-free and first in the list', () {
       final ids = kProviderCatalog.map((d) => d.id).toList();
-      expect(ids.take(4), ['local-stt', 'local-whisper', 'local-sensevoice', 'local-tts']);
+      expect(ids.take(4), ['local-stt', 'local-whisper', 'local-sensevoice', 'local-asr-system']);
       for (final id in ids.take(4)) {
         expect(descriptorOf(id)!.requiresKey, isFalse);
       }
@@ -67,15 +67,19 @@ void main() {
   });
 
   group('settings round-trip', () {
-    test('defaults: SenseVoice ASR primary, whisper fallback, domestic free-tier LLM', () {
+    test('defaults: system recognizer ASR primary, SenseVoice then whisper, domestic free-tier LLM', () {
       final s = ProviderSettings.defaults();
-      // Owner decision 2026-12-08: a fresh phone transcribes with SenseVoice
-      // first; whisper stays as the on-device fallback when its model is the
-      // only one downloaded.
-      expect(s.routing.asr.primary, 'local-sensevoice');
-      expect(s.routing.asr.chain.take(2), ['local-sensevoice', 'local-whisper']);
+      // 2026-12-09: the phone's own recognizer leads (no download, falls through
+      // on a host without one); the local models follow (SenseVoice default
+      // 2026-12-08, whisper fallback), then the cloud cards.
+      expect(s.routing.asr.primary, 'local-asr-system');
+      expect(s.routing.asr.chain.take(3), ['local-asr-system', 'local-sensevoice', 'local-whisper']);
       expect(s.routing.asr.chain, contains('local-stt'));
       expect(s.routing.tts.primary, 'local-tts');
+      // TTS is local only by default: the system voice, then Melo. A cloud voice is never default.
+      expect(s.routing.tts.chain, ['local-tts', 'local-tts-sherpa']);
+      expect(s.routing.tts.chain, isNot(contains('unisound')));
+      expect(s.routing.tts.chain, isNot(contains('edge')));
       // On-device LLM is opt-in; cloud cards are the default chat path.
       expect(s.routing.llm.primary, isEmpty);
       expect(s.routing.llm.chain, isNot(contains('local-llm')));
@@ -125,9 +129,71 @@ void main() {
       expect(back.routing.llm.primary, isEmpty);
     });
 
-    test('an untouched legacy ASR chain migrates to the SenseVoice default', () {
-      // A stored routing equal to the old default (local-stt + the two cloud
-      // fallbacks) means the reader never changed ASR: move it to SenseVoice.
+    test('upgrade seeds a missing local-asr-system account without touching others (D-B6-1)', () {
+      // The B6 phone settings after upgrade: ASR migrated to `local-asr-system`
+      // (system-first chain) but the account list still holds only the old
+      // key-free cards. `resolve()` skips an id with no account row, so the
+      // system recognizer was never called and every entry fell to SenseVoice.
+      final stored =
+          '{'
+          '"version":1,'
+          '"accounts":['
+          '{"id":"local-stt"},{"id":"local-whisper"},{"id":"local-sensevoice"},'
+          '{"id":"local-tts"},{"id":"local-tts-sherpa"},{"id":"local-llm"},{"id":"edge"}'
+          '],'
+          '"routing":{'
+          '"asr":{"primary":"local-asr-system","fallbacks":["local-sensevoice","local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":["local-tts-sherpa"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":["modelscope","siliconflow","unisound","xfyun"]},'
+          '"embed":{"primary":"local-embed","fallbacks":["siliconflow"]}'
+          '}'
+          '}';
+      final decoded = ProviderSettings.decode(stored);
+
+      // The missing key-free card is backfilled; the others keep their place.
+      expect(decoded.accounts.map((a) => a.id), contains('local-asr-system'));
+      expect(decoded.accounts, hasLength(8));
+      expect(decoded.account('local-asr-system'), isNotNull);
+
+      // The routing (already migrated) is preserved, not reset.
+      expect(decoded.routing.asr.primary, 'local-asr-system');
+      expect(decoded.routing.tts.chain, ['local-tts', 'local-tts-sherpa']);
+    });
+
+    test('upgrade leaves an existing local-asr-system account alone', () {
+      // A build backfilled it before, or a fresh file already has it: appended
+      // nothing, however the user changed the rest.
+      const stored =
+          '{'
+          '"version":1,'
+          '"accounts":['
+          '{"id":"local-stt"},{"id":"local-asr-system"},{"id":"edge"}'
+          '],'
+          '"routing":{'
+          '"asr":{"primary":"local-asr-system","fallbacks":["local-sensevoice"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]},'
+          '"embed":{"primary":"local-embed","fallbacks":["siliconflow"]}'
+          '}'
+          '}';
+      final decoded = ProviderSettings.decode(stored);
+      expect(decoded.accounts.map((a) => a.id), ['local-stt', 'local-asr-system', 'edge']);
+    });
+
+    test('an untouched legacy ASR chain migrates to the system-recognizer default', () {
+      // A stored routing equal to an old default (either the 2026-12-08
+      // SenseVoice-first chain or the earlier local-stt chain) means the reader
+      // never changed ASR: move it to the current default.
+      const legacySenseVoice =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-sensevoice","fallbacks":["local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":[]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      expect(ProviderSettings.decode(legacySenseVoice).routing.asr.primary, 'local-asr-system');
+      // The pre-2026-12-08 default (local-stt + the two cloud fallbacks).
       const legacy =
           '{"version":1,"accounts":[],"routing":{'
           '"asr":{"primary":"local-stt","fallbacks":["siliconflow","unisound"]},'
@@ -135,7 +201,7 @@ void main() {
           '"realtime":{"primary":"","fallbacks":[]},'
           '"llm":{"primary":"","fallbacks":[]}}}';
       final migrated = ProviderSettings.decode(legacy);
-      expect(migrated.routing.asr.primary, 'local-sensevoice');
+      expect(migrated.routing.asr.primary, 'local-asr-system');
     });
 
     test('an explicit ASR choice is preserved on upgrade', () {
@@ -149,6 +215,47 @@ void main() {
       final kept = ProviderSettings.decode(explicit);
       expect(kept.routing.asr.primary, 'siliconflow');
       expect(kept.routing.asr.fallbacks, ['unisound']);
+    });
+
+    test('an untouched legacy TTS chain (with a cloud fallback) migrates off the cloud voice', () {
+      // The pre-2026-12-09 stored default put `unisound` after the local voices.
+      const legacy =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-sensevoice","fallbacks":["local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":["local-tts-sherpa","unisound"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final migrated = ProviderSettings.decode(legacy);
+      expect(migrated.routing.tts.chain, ['local-tts', 'local-tts-sherpa']);
+      expect(migrated.routing.tts.chain, isNot(contains('unisound')));
+    });
+
+    test('an explicit TTS choice (including the cloud card as primary) is preserved on upgrade', () {
+      const explicit =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"local-sensevoice","fallbacks":["local-whisper","local-stt","siliconflow","unisound"]},'
+          '"tts":{"primary":"edge","fallbacks":["local-tts"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final kept = ProviderSettings.decode(explicit);
+      // A reader who made a cloud voice the primary keeps it; only untouched defaults move.
+      expect(kept.routing.tts.primary, 'edge');
+      expect(kept.routing.tts.chain, ['edge', 'local-tts']);
+    });
+
+    test('an untouched TTS default migrates while a separate explicit ASR choice stays', () {
+      const mixed =
+          '{"version":1,"accounts":[],"routing":{'
+          '"asr":{"primary":"siliconflow","fallbacks":["unisound"]},'
+          '"tts":{"primary":"local-tts","fallbacks":["local-tts-sherpa","unisound"]},'
+          '"realtime":{"primary":"","fallbacks":[]},'
+          '"llm":{"primary":"","fallbacks":[]}}}';
+      final kept = ProviderSettings.decode(mixed);
+      expect(kept.routing.asr.primary, 'siliconflow', reason: 'an explicit ASR pick is untouched');
+      expect(kept.routing.tts.chain, [
+        'local-tts',
+        'local-tts-sherpa',
+      ], reason: 'an untouched TTS default loses the cloud fallback');
     });
   });
 
@@ -166,19 +273,24 @@ void main() {
 
     test('fresh install activates exactly the key-free channels', () {
       // local-llm needs its model downloaded first: chat stays cloud-only
-      // until a key is added or the model lands.
+      // until a key is added or the model lands. local-asr-system is key-free
+      // with requiresModel=false, so it activates everywhere; on a host
+      // without a recognizer the call throws and the chain moves on.
       expect(router.activatedFor(ProviderCapability.llm), isEmpty);
       expect(router.activatedFor(ProviderCapability.vision), isEmpty);
-      expect(router.activatedFor(ProviderCapability.asr), ['local-stt']);
+      expect(router.activatedFor(ProviderCapability.asr), ['local-stt', 'local-asr-system']);
       expect(router.activatedFor(ProviderCapability.tts), ['local-tts', 'edge']);
       expect(router.activatedFor(ProviderCapability.realtime), isEmpty);
     });
 
     test('adding a key activates a cloud card in the unified picker', () {
       router.save(router.settings.withAccount(ProviderAccount(id: 'siliconflow')));
-      expect(router.activatedFor(ProviderCapability.asr), ['local-stt']);
+      expect(router.activatedFor(ProviderCapability.asr), ['local-stt', 'local-asr-system']);
       router.keys.setKey('siliconflow', 'sk-test');
-      expect(router.activatedFor(ProviderCapability.asr), containsAll(['local-stt', 'siliconflow']));
+      expect(
+        router.activatedFor(ProviderCapability.asr),
+        containsAll(['local-stt', 'local-asr-system', 'siliconflow']),
+      );
     });
 
     test('resolve follows primary then fallbacks and skips unactivated', () {
@@ -208,13 +320,11 @@ void main() {
       expect(acct.effectiveModel(ProviderCapability.asr), newest);
     });
 
-    test('fresh install ranks SenseVoice ahead of whisper in the ASR chain', () {
-      // Owner decision 2026-12-08: the embedded phone build transcribes with
-      // SenseVoice by default; whisper stays reachable as a fallback so a phone
-      // that downloaded only whisper keeps working. resolve() filters by
-      // activation (models missing on a fresh install), so assert the order of
-      // the configured chain itself.
+    test('fresh install ranks the system recognizer first, then SenseVoice, then whisper', () {
+      // 2026-12-09: the phone's own recognizer leads, the local models follow.
+      // resolve() filters by activation, so assert the configured chain order.
       final chain = router.settings.routing.asr.chain;
+      expect(chain.first, 'local-asr-system');
       expect(chain, containsAllInOrder(['local-sensevoice', 'local-whisper']));
       expect(chain.indexOf('local-sensevoice'), lessThan(chain.indexOf('local-stt')));
       expect(chain.indexOf('local-sensevoice'), lessThan(chain.indexOf('siliconflow')));
@@ -222,13 +332,13 @@ void main() {
 
     test('SenseVoice model missing but whisper downloaded: the chain uses whisper', () {
       // The fallback that keeps an already-working phone transcribing: with no
-      // SenseVoice model row, local-sensevoice is inactive and the chain lands
-      // on the whisper card whose model is on disk.
+      // SenseVoice model row, local-sensevoice is inactive. The system card is
+      // key-free so it still resolves first; the first *local model* is whisper.
       router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 77691713);
       final ids = router.resolve(ProviderCapability.asr).map((c) => c.id).toList();
       expect(ids, isNot(contains('local-sensevoice')));
       expect(ids, contains('local-whisper'));
-      expect(ids.first, 'local-whisper');
+      expect(ids.firstWhere((id) => id != 'local-asr-system'), 'local-whisper');
     });
   });
 
@@ -354,6 +464,29 @@ void main() {
       } on EmbedException catch (e) {
         expect(e.toString(), contains('no usable embed channel'));
       }
+    });
+
+    test('sttSurfaceNoSystem skips the system card; sttSurface keeps it first', () async {
+      // Whole-clip routes (voice message, batch, on-device runner) use
+      // sttSurface → system recognizer first. The live window uses
+      // sttSurfaceNoSystem → the system card is skipped, the local model serves.
+      final systemCalls = <List<Object?>>[];
+      final whisperCalls = <List<Object?>>[];
+      final router = ProviderRouter(
+        db,
+        localStt: {'local-asr-system': _FakeStt(systemCalls), 'local-whisper': _FakeStt(whisperCalls)},
+      );
+      router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 1);
+
+      final whole = await router.sttSurface().transcribePcm(Uint8List.fromList([1, 2]), sampleRate: 16000);
+      expect(whole.text, 'fake transcription');
+      expect(systemCalls, hasLength(1), reason: 'whole clip tries the system recognizer first');
+      expect(whisperCalls, isEmpty);
+
+      final live = await router.sttSurfaceNoSystem().transcribePcm(Uint8List.fromList([3, 4]), sampleRate: 16000);
+      expect(live.text, 'fake transcription');
+      expect(systemCalls, hasLength(1), reason: 'live window never calls the system recognizer');
+      expect(whisperCalls, hasLength(1));
     });
 
     test('local-stt card routes to the injected in-process surface, not HTTP', () async {
@@ -566,8 +699,9 @@ void main() {
       expect(router.localStt, isEmpty);
       expect(router.localLlm, isEmpty);
       expect(router.localTts, isEmpty);
-      // Resolution itself is unchanged: the local cards still come first.
-      expect(router.resolve(ProviderCapability.asr).first.id, 'local-stt');
+      // Resolution itself is unchanged: the key-free local cards still come
+      // first (the system recognizer, then the whisper surface for local-stt).
+      expect(router.resolve(ProviderCapability.asr).first.id, 'local-asr-system');
       expect(router.resolve(ProviderCapability.tts).first.id, 'local-tts');
     });
   });

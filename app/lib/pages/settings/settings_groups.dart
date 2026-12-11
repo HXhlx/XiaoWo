@@ -183,14 +183,35 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
     final pump = PhoneBatchMicPump.instance;
     if (pump == null) return;
     if (value) {
+      pump.enable();
       final running = await pump.start();
       if (!running && mounted) {
         _prefs.phoneMicBatchEnabled = false;
         setState(() {});
       }
     } else {
-      pump.stop();
+      // Latch the switch off synchronously, before the drain-awaiting stop, so
+      // any start queued behind it (headset re-arm, late boot start, native
+      // re-arm) is a no-op — otherwise the native recorder is restarted after
+      // the user turned it off (real-device defect D-B6-5).
+      pump.disable();
+      await pump.stop();
     }
+  }
+
+  // LOCAL ADAPT (local fork): default on — record through the Bluetooth headset's
+  // microphone when one with a SCO input is connected (owner decision 2026-12-09).
+  Future<void> _setUseHeadsetMic(bool value) async {
+    _prefs.useHeadsetMic = value;
+    if (mounted) setState(() {});
+    final pump = PhoneBatchMicPump.instance;
+    if (pump == null) return;
+    // Re-arm the capture so the new route takes effect without leaving the lane.
+    // Nothing to re-arm while the phone-mic switch is off, and the pump's own
+    // off-latch would refuse the start anyway (D-B6-5).
+    if (!_prefs.phoneMicBatchEnabled) return;
+    await pump.stop();
+    await pump.start();
   }
 
   @override
@@ -221,6 +242,16 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
                 title: l10n.phoneMicRecording,
                 value: _prefs.phoneMicBatchEnabled,
                 onChanged: _setPhoneMicBatch,
+              ),
+            // LOCAL ADAPT (local fork, Android): record through a Bluetooth headset's
+            // microphone by default when one is connected (2026-12-09 owner decision).
+            if (env.localFork && PlatformService.isAndroid)
+              OmiSettingsRow.toggle(
+                key: const ValueKey('settings_row_useHeadsetMic'),
+                leading: const FaIcon(FontAwesomeIcons.headphones),
+                title: l10n.useHeadsetMicRecording,
+                value: _prefs.useHeadsetMic,
+                onChanged: _setUseHeadsetMic,
               ),
             row(SettingsDestination.language, icon: FontAwesomeIcons.globe, title: l10n.language),
             row(SettingsDestination.customVocabulary, icon: FontAwesomeIcons.book, title: l10n.customVocabulary),

@@ -2867,6 +2867,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get integrationInstructions => 'คำแนะนำการผสานรวม';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'ไม่สามารถเล่นตัวอย่างเสียงได้: $error';
+  }
+
+  @override
   String get preview => 'ดูตัวอย่าง';
 
   @override
@@ -13884,7 +13889,8 @@ class AppLocalizationsTh extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'บันทึกต่อได้ระหว่างดาวน์โหลด ไม่มีอะไรต้องรอ';
 
   @override
-  String get onDeviceSetupAudioStays => 'เสียงจะอยู่บนโทรศัพท์ของคุณจนกว่าจะถอดเสียงเสร็จ';
+  String get onDeviceSetupAudioStays =>
+      'เสียงจะถูกถอดเป็นข้อความบนโทรศัพท์ของคุณ: ใช้อินพุตเสียงของระบบก่อน (อาจใช้อินเทอร์เน็ต) จากนั้นจึงใช้โมเดลบนเครื่อง';
 
   @override
   String get onDeviceWifiOnly => 'ดาวน์โหลดผ่าน Wi-Fi เท่านั้น';
@@ -16824,4 +16830,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'เลือกขนาดอื่นที่ไม่ใช่ tiny เพื่อถอดเสียงด้วย whisper';
+
+  @override
+  String get useHeadsetMicRecording => 'บันทึกด้วยหูฟังบลูทูธ';
 }

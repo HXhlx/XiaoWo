@@ -25,6 +25,11 @@ import android.util.Log
 class PhoneMicCaptureEngine(
     private val onChunk: (ByteArray) -> Unit,
     private val onReadError: (Int) -> Unit,
+    private val audioSource: Int = MediaRecorder.AudioSource.MIC,
+    /** Fixed PCM16 multiplier applied to every delivered chunk (1 = off). The
+     *  headset SCO route carries a very low signal level (defect D-B6-3); the
+     *  controller asks [HeadsetMicPolicy.inputGainFor] how much to lift it. */
+    private val inputGain: Int = 1,
 ) {
     companion object {
         private const val TAG = "PhoneMic"
@@ -63,7 +68,7 @@ class PhoneMicCaptureEngine(
      * [IllegalStateException] on any bring-up failure; the controller maps a throw
      * to `engine_start_failed`.
      */
-    fun start() {
+    fun start(preferredInputDevice: android.media.AudioDeviceInfo? = null) {
         val minBuf = AudioRecord.getMinBufferSize(
             SAMPLE_RATE,
             AudioFormat.CHANNEL_IN_MONO,
@@ -85,7 +90,7 @@ class PhoneMicCaptureEngine(
         // would pause the user's music/podcast. The iOS analog is AVAudioSession's
         // .mixWithOthers; on Android "mix with others" is simply never requesting focus.
         val record = AudioRecord.Builder()
-            .setAudioSource(MediaRecorder.AudioSource.MIC)
+            .setAudioSource(audioSource)
             .setAudioFormat(
                 AudioFormat.Builder()
                     .setSampleRate(SAMPLE_RATE)
@@ -106,6 +111,17 @@ class PhoneMicCaptureEngine(
 
         this.record = record
         this.audioSessionId = record.audioSessionId
+        // Headset SCO route: pin the input to the headset's SCO mic. A null device
+        // (no headset, or the route dropped before start) leaves the default input.
+        if (preferredInputDevice != null) {
+            try {
+                if (!record.setPreferredDevice(preferredInputDevice)) {
+                    Log.w(TAG, "setPreferredDevice refused; using the default input")
+                }
+            } catch (t: Throwable) {
+                Log.w(TAG, "setPreferredDevice failed: ${t.message}")
+            }
+        }
         // Baseline the liveness timestamp before the first read so the controller
         // heartbeat has a valid reference during bring-up; without it a fresh engine
         // (lastDataUptimeMs == 0) would read as instantly stalled.
@@ -142,7 +158,7 @@ class PhoneMicCaptureEngine(
             }
             if (n > 0) {
                 lastDataUptimeMs = SystemClock.uptimeMillis()
-                onChunk(buf.copyOf(n))
+                onChunk(applyGain(buf.copyOf(n)))
                 continue
             }
             // n <= 0: check the stop flag FIRST. AudioRecord.stop() interrupts a blocked
@@ -159,6 +175,17 @@ class PhoneMicCaptureEngine(
             // counter would never trip — it is dead code. Stall detection therefore lives
             // entirely in the controller heartbeat (no fresh lastDataUptimeMs for >= 2s).
         }
+    }
+
+    /**
+     * Multiplies a PCM16 little-endian buffer by [inputGain], soft-clipping to the
+     * int16 range so a loud sample saturates instead of wrapping (which would
+     * invert the waveform). Returns the same array untouched when the gain is 1,
+     * so the phone-mic path allocates nothing extra.
+     */
+    private fun applyGain(pcm: ByteArray): ByteArray {
+        if (inputGain == 1) return pcm
+        return amplifyPcm16(pcm, inputGain)
     }
 
     /**
@@ -192,4 +219,20 @@ class PhoneMicCaptureEngine(
         record = null
         readThread = null
     }
+}
+
+/**
+ * Multiplies a PCM16 little-endian buffer by [gain], soft-clipping to the int16
+ * range so a loud sample saturates instead of wrapping (which would invert the
+ * waveform). Returns the same array untouched when [gain] is 1. A top-level pure
+ * function so the D-B6-3 headset gain is JVM-testable without an AudioRecord.
+ */
+internal fun amplifyPcm16(pcm: ByteArray, gain: Int): ByteArray {
+    if (gain == 1) return pcm
+    val view = java.nio.ByteBuffer.wrap(pcm).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+    for (i in 0 until pcm.size / 2) {
+        val amplified = view.getShort(i * 2).toInt() * gain
+        view.putShort(i * 2, amplified.coerceIn(-32768, 32767).toShort())
+    }
+    return pcm
 }

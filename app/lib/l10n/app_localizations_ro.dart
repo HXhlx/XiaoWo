@@ -2901,6 +2901,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String get integrationInstructions => 'Instrucțiuni de integrare';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Nu s-a putut reda previzualizarea vocii: $error';
+  }
+
+  @override
   String get preview => 'Previzualizare';
 
   @override
@@ -14013,7 +14018,8 @@ class AppLocalizationsRo extends AppLocalizations {
       'Continuă să înregistrezi în timpul descărcării. Nimic nu așteaptă după asta.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Audio rămâne pe telefon până este transcris.';
+  String get onDeviceSetupAudioStays =>
+      'Audio este transcris pe telefon: mai întâi intrarea vocală a sistemului (care poate folosi internetul), apoi un model pe dispozitiv.';
 
   @override
   String get onDeviceWifiOnly => 'Descarcă doar prin Wi-Fi';
@@ -16986,4 +16992,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Alege o dimensiune diferită de tiny pentru a transcrie cu Whisper.';
+
+  @override
+  String get useHeadsetMicRecording => 'Înregistrează cu cască Bluetooth';
 }

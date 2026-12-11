@@ -2887,6 +2887,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get integrationInstructions => 'Integrointiohjeet';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'Äänen esikatselua ei voitu toistaa: $error';
+  }
+
+  @override
   String get preview => 'Esikatselu';
 
   @override
@@ -13958,7 +13963,8 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'Voit jatkaa tallentamista latauksen aikana. Mikään ei odota tätä.';
 
   @override
-  String get onDeviceSetupAudioStays => 'Ääni pysyy puhelimessasi, kunnes se on litteroitu.';
+  String get onDeviceSetupAudioStays =>
+      'Ääni litteroidaan puhelimessasi: ensin järjestelmän puhesyöte (voi käyttää verkkoa), sitten laitteessa oleva malli.';
 
   @override
   String get onDeviceWifiOnly => 'Lataa vain Wi-Fi-yhteydellä';
@@ -16917,4 +16923,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'Valitse muu koko kuin tiny, jos haluat litteroida whisperillä.';
+
+  @override
+  String get useHeadsetMicRecording => 'Tallenna Bluetooth-kuulokkeilla';
 }

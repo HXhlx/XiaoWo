@@ -2889,6 +2889,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get integrationInstructions => 'একীকরণ নির্দেশ';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'ভয়েস প্রিভিউ চালানো যায়নি: $error';
+  }
+
+  @override
   String get preview => 'প্রিভিউ';
 
   @override
@@ -13949,7 +13954,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'ডাউনলোডের সময়ও রেকর্ডিং চালিয়ে যান। কিছুই এর জন্য অপেক্ষা করে না।';
 
   @override
-  String get onDeviceSetupAudioStays => 'ট্রান্সক্রাইব না হওয়া পর্যন্ত অডিও আপনার ফোনেই থাকে।';
+  String get onDeviceSetupAudioStays =>
+      'আপনার ফোনেই অডিও লেখায় রূপান্তরিত হয়: প্রথমে সিস্টেমের ভয়েস ইনপুট (ইন্টারনেট ব্যবহার হতে পারে), তারপর ডিভাইসে থাকা মডেল।';
 
   @override
   String get onDeviceWifiOnly => 'শুধু Wi-Fi-তে ডাউনলোড করুন';
@@ -16902,4 +16908,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get whisperBackupModelHint => 'whisper দিয়ে ট্রান্সক্রাইব করতে tiny ছাড়া অন্য আকার বেছে নিন।';
+
+  @override
+  String get useHeadsetMicRecording => 'ব্লুটুথ হেডসেট দিয়ে রেকর্ড করুন';
 }
