@@ -374,3 +374,14 @@ B7c 在两台手机复测 PR #22 head `087c98e6e3`（`runs/B7c/report.md`，证�
 **真机复测方法**见 `runs/Q4/report.md`「给真机复测的方法」。
 
 **通道数字**（最终 HEAD）：**L4** 端侧后端 `dart test --concurrency=4` **269 过**（Q3 257 + 新 12）；后端 `dart analyze` 仅 1 info（`db.dart:244` 既有，非本轮）。应用侧对比见 `runs/Q4/report.md`，含新增 `daily_summary_repair_test` 等。已推送 `feature/recall-speakers-recap`，PR #22 正文更新、未合并。真机复测由后续阶段补上。
+
+### 10.18 B7d 在真机发现的问题（Q5 阶段落实）
+
+B7d 在两台手机复测 PR #22 head `f4a5f11e4c`（`runs/B7d/report.md`，证据 `evidence/real-device-b7d/`）。Q4 修的大多过了：合并按真实录音时间、跨 WAL 只成一段、隔 30 秒并、隔 4 分钟分、云端原声 opus、按意思搜、总管搜索、每日总结、首页刷新。以下没过，Q5 逐条核实并修（分支 `feature/recall-speakers-recap`，只改后端 lib + 后端测试，未动 `app/lib` 产品代码）。
+
+- **D-B7d-4**（中）：平板第二轮「小蜗云端」D 段（10:49:22–10:50:12，约 50 秒）没生成对话。**B7d 报告「WAL 已 synced」的描述需补正**：复核证据（`B7d-tablet-final-wals.json`）确认平板录音会话 `b0a8ec79` 在 10:48:44 断流，10:50:31 才开新会话 `320ee3ac`，107 秒空档完整罩住 D 外放窗——**这段音频根本没被录制**，非静音/幻觉阈值判掉，也非上传/处理失败（前后 WAL 全 synced，无 miss/丢弃字段；同一 D 音频在手机「此手机」路录满 55.4 秒并生成对话）。录音空档的 app 内部根因证据里无字段可定位（需录音生命周期 logcat，属真机/产品缺陷，非 PR #22 逻辑）。本阶段不改门槛、不调合并窗口，仅写报告，并给真机复测方法（缩短放音空档或盯住录音会话不断）。
+- **D-B7d-2**（低）：手机「此手机」A+B+C 里「今天我把停在楼下那辆自行车…」出现两次。真因是同一 WAL 被重新并入（from-segments 重试 / 对话删后重跑），后端原样追加。修：from-segments 按 WAL 文件记账（`sync_ledger` `wal_file:<path>`），同一文件已并入同一对话就跳过分段与音频引用；对话删后该文件可重新转录。`The.`/`I.` 幻觉属门槛问题，机主决定不动。`d955a5a82f`
+- **D-B7d-1**（低）：删对话后 `speaker_cluster_voiceprints` 残留孤儿行。真因两层：① 级联已含清 cluster/speech，更隐蔽的是 ② 孤儿行 `updated_at` 晚于其对话删除时刻——异步 `_autoLabelSpeakers` 在 await voiceprint 期间用户删了对话，之后仍把簇行写回。修：`_autoLabelSpeakers` 每次 `saveClusterPrint` 前重查对话还在否，退则跳过。人物与机主声纹不删。`d955a5a82f`
+- **D-B7c-2（剩余）**（低）：平板「此手机」第一轮 A `finished_at` 137.88 s，比分段最大 `end` 138.72 s 早 0.84 s（客户端上报比自身分段短）。修：from-segments 收尾用 `settleFinishedAt` 让 `finished_at >= started_at + max(end)`。`d955a5a82f`
+
+**通道数字**（最终 HEAD）：**L4** 端侧后端 `dart test --concurrency=4` **274 过 / 0 败**（Q4 269 + 新 5，含 D-B7d-2/1、D-B7c-2 的 red→green 测试）；后端 `dart analyze` 仅 1 info（`db.dart:244` 既有）；`l10n` 49 locales/4904 keys ok；pr-preflight 28 检查通过。已推送 `feature/recall-speakers-recap`，PR #22 正文加「B7d 之后（Q5 阶段）」节、未合并。真机复测由后续阶段补上，方法见 `runs/Q5/report.md`「给真机复测的方法」。
