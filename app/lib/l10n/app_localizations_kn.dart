@@ -16704,4 +16704,8 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಸೆಟ್‌ನಿಂದ ರೆಕಾರ್ಡ್ ಮಾಡಿ';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

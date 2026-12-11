@@ -16728,4 +16728,8 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Înregistrează cu cască Bluetooth';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

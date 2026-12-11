@@ -56,6 +56,31 @@ void main() {
     expect(pending, isEmpty);
   });
 
+  test('routed embed models are downloaded (B7 D-B7-3)', () {
+    final catalog = [
+      _channel('local-embed', requiresModel: true, caps: ['embed']),
+      _channel('local-whisper', requiresModel: true, caps: ['asr']),
+    ];
+    final settings = ProviderSettings(
+      version: 1,
+      accounts: [_account('local-embed'), _account('local-whisper')],
+      routing: const {
+        'embed': RouteChain(primary: 'local-embed'),
+        'asr': RouteChain(primary: 'local-whisper'),
+      },
+    );
+    final pending = requiredModelChannels(
+      settings: settings,
+      catalog: catalog,
+      ready: const {},
+      includeVoiceWake: false,
+    );
+    // local-embed must be in the download queue; before the fix the loop only
+    // looked at asr/tts/llm/realtime, so a routed embed was never downloaded.
+    expect(pending, contains('local-embed'));
+    expect(pending, contains('local-whisper'));
+  });
+
   test('fresh install (SenseVoice-first ASR) downloads SenseVoice, not whisper', () {
     // Owner decision 2026-12-08: the backend's default ASR chain leads with
     // local-sensevoice, so the onboarding/settings bootstrap must fetch the

@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Įrašymas telefono mikrofonu",
     "whisperBackupModelLabel": "Atsarginis Whisper modelis",
     "whisperBackupModelHint": "Pasirinkite kitą nei tiny dydį, kad transkribuotumėte su whisper.",
-    "useHeadsetMicRecording": "Įrašyti naudojant Bluetooth ausines"
+    "useHeadsetMicRecording": "Įrašyti naudojant Bluetooth ausines",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

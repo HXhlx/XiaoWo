@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Ηχογράφηση με το μικρόφωνο του τηλεφώνου",
     "whisperBackupModelLabel": "Εφεδρικό μοντέλο Whisper",
     "whisperBackupModelHint": "Διάλεξε μέγεθος εκτός από tiny για μεταγραφή με whisper.",
-    "useHeadsetMicRecording": "Εγγραφή με ακουστικά Bluetooth"
+    "useHeadsetMicRecording": "Εγγραφή με ακουστικά Bluetooth",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

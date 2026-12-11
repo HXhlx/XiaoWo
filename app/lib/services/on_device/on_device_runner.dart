@@ -527,6 +527,14 @@ class OnDeviceRunner with WidgetsBindingObserver {
     if (!controller.settings.keepEverythingOnDevice || phoneMic) {
       final baseUrl = cloudBaseUrl ?? Env.apiBaseUrl;
       if (baseUrl == null || baseUrl.isEmpty) throw StateError('Cloud endpoint unavailable');
+      // Resolve the group's WAL files to absolute paths now, so the backend can
+      // reference (not copy) the retained audio for diarization/voiceprints
+      // (D-B7b-5). A group member whose file is gone contributes nothing.
+      final audioPaths = <String>[];
+      for (final member in group) {
+        final path = await Wal.getFilePath(member.filePath);
+        if (path != null && path.isNotEmpty) audioPaths.add(path);
+      }
       id = await uploadOnDeviceSegments(
           baseUrl: baseUrl,
           sessionId: id,
@@ -536,9 +544,10 @@ class OnDeviceRunner with WidgetsBindingObserver {
             'language': language.isEmpty ? 'en' : language,
             'started_at': started.toIso8601String(),
             'finished_at': finished.toIso8601String(),
-            // Owner decision 2026-12-11: the phone-mic recording's place rides
+// Owner decision 2026-12-11: the phone-mic recording's place rides
             // into the conversation the on-device lane uploads.
             if (wal.geolocation != null) 'geolocation': wal.geolocation!.toJson(),
+            if (audioPaths.isNotEmpty) 'audio_paths': audioPaths,
           },
           send: send,
           projection: projection,

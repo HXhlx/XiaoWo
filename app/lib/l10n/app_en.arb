@@ -20387,5 +20387,9 @@
     },
     "whisperBackupModelLabel": "Whisper backup model",
     "whisperBackupModelHint": "Pick a size other than tiny to transcribe with whisper instead.",
-    "useHeadsetMicRecording": "Record with Bluetooth headset"
+    "useHeadsetMicRecording": "Record with Bluetooth headset",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards.",
+    "@searchSemanticModelMissing": {
+        "description": "Shown when chat search falls back to keywords because the local-embed model is not installed"
+    }
 }

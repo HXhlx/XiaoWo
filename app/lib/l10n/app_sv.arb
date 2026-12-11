@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Inspelning med telefonens mikrofon",
     "whisperBackupModelLabel": "Whisper-reservmodell",
     "whisperBackupModelHint": "Välj en annan storlek än tiny för att transkribera med Whisper.",
-    "useHeadsetMicRecording": "Spela in med Bluetooth-headset"
+    "useHeadsetMicRecording": "Spela in med Bluetooth-headset",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

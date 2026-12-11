@@ -16666,4 +16666,8 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'بلوٹوتھ ہیڈسیٹ سے ریکارڈ کریں';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

@@ -12467,5 +12467,6 @@
     "phoneMicRecording": "Pag-record gamit ang mikropono ng telepono",
     "whisperBackupModelLabel": "Whisper backup na modelo",
     "whisperBackupModelHint": "Pumili ng sukat maliban sa tiny para i-transcribe gamit ang Whisper.",
-    "useHeadsetMicRecording": "Mag-record gamit ang Bluetooth headset"
+    "useHeadsetMicRecording": "Mag-record gamit ang Bluetooth headset",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

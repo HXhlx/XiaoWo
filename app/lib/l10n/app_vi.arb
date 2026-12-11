@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Ghi âm bằng micrô điện thoại",
     "whisperBackupModelLabel": "Mô hình Whisper dự phòng",
     "whisperBackupModelHint": "Chọn kích thước khác tiny để chuyển giọng bằng Whisper.",
-    "useHeadsetMicRecording": "Ghi âm bằng tai nghe Bluetooth"
+    "useHeadsetMicRecording": "Ghi âm bằng tai nghe Bluetooth",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

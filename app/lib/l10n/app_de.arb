@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Aufnahme mit Telefonmikrofon",
     "whisperBackupModelLabel": "Whisper-Ersatzmodell",
     "whisperBackupModelHint": "Wähle eine andere Größe als tiny, um stattdessen mit Whisper zu transkribieren.",
-    "useHeadsetMicRecording": "Mit Bluetooth-Headset aufnehmen"
+    "useHeadsetMicRecording": "Mit Bluetooth-Headset aufnehmen",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

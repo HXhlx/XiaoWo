@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "휴대폰 마이크로 녹음",
     "whisperBackupModelLabel": "Whisper 백업 모델",
     "whisperBackupModelHint": "whisper로 전사하려면 tiny 이외의 크기를 선택하세요.",
-    "useHeadsetMicRecording": "블루투스 헤드셋으로 녹음"
+    "useHeadsetMicRecording": "블루투스 헤드셋으로 녹음",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

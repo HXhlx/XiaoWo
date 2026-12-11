@@ -5020,5 +5020,6 @@
     "phoneMicRecording": "Rekaman dengan mikrofon ponsel",
     "whisperBackupModelLabel": "Model cadangan Whisper",
     "whisperBackupModelHint": "Pilih ukuran selain tiny untuk mentranskripsi dengan Whisper.",
-    "useHeadsetMicRecording": "Rekam dengan headset Bluetooth"
+    "useHeadsetMicRecording": "Rekam dengan headset Bluetooth",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

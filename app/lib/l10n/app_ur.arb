@@ -12467,5 +12467,6 @@
     "phoneMicRecording": "فون مائیک سے ریکارڈنگ",
     "whisperBackupModelLabel": "Whisper بیک اپ ماڈل",
     "whisperBackupModelHint": "whisper سے ٹرانسکرائب کرنے کے لیے tiny کے علاوہ کوئی سائز منتخب کریں۔",
-    "useHeadsetMicRecording": "بلوٹوتھ ہیڈسیٹ سے ریکارڈ کریں"
+    "useHeadsetMicRecording": "بلوٹوتھ ہیڈسیٹ سے ریکارڈ کریں",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

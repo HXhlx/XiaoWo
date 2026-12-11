@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Rakaman dengan mikrofon telefon",
     "whisperBackupModelLabel": "Model sandaran Whisper",
     "whisperBackupModelHint": "Pilih saiz selain tiny untuk menyalin dengan Whisper.",
-    "useHeadsetMicRecording": "Rakam dengan set kepala Bluetooth"
+    "useHeadsetMicRecording": "Rakam dengan set kepala Bluetooth",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

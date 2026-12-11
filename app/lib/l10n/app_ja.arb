@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "スマートフォンのマイクで録音",
     "whisperBackupModelLabel": "Whisper 予備モデル",
     "whisperBackupModelHint": "whisper で文字起こしするには tiny 以外のサイズを選んでください。",
-    "useHeadsetMicRecording": "Bluetoothヘッドセットで録音"
+    "useHeadsetMicRecording": "Bluetoothヘッドセットで録音",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

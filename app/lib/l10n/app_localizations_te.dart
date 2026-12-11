@@ -16717,4 +16717,8 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'బ్లూటూత్ హెడ్‌సెట్‌తో రికార్డ్ చేయి';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

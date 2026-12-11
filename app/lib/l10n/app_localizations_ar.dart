@@ -16552,4 +16552,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'التسجيل باستخدام سماعة البلوتوث';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

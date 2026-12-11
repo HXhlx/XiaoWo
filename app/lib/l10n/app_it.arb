@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Registrazione con il microfono del telefono",
     "whisperBackupModelLabel": "Modello Whisper di riserva",
     "whisperBackupModelHint": "Scegli una dimensione diversa da tiny per trascrivere con Whisper.",
-    "useHeadsetMicRecording": "Registra con cuffie Bluetooth"
+    "useHeadsetMicRecording": "Registra con cuffie Bluetooth",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

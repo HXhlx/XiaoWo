@@ -16644,4 +16644,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'ব্লুটুথ হেডসেট দিয়ে রেকর্ড করুন';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

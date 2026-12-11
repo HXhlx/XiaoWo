@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Opname met telefoonmicrofoon",
     "whisperBackupModelLabel": "Whisper-reservemodel",
     "whisperBackupModelHint": "Kies een andere grootte dan tiny om met Whisper te transcriberen.",
-    "useHeadsetMicRecording": "Opnemen met Bluetooth-headset"
+    "useHeadsetMicRecording": "Opnemen met Bluetooth-headset",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

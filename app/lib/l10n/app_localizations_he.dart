@@ -16526,4 +16526,8 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'הקלטה באמצעות אוזניות בלוטות\'';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

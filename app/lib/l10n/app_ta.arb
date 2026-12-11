@@ -12467,5 +12467,6 @@
     "phoneMicRecording": "போன் மைக்கில் பதிவு",
     "whisperBackupModelLabel": "Whisper காப்பு மாதிரி",
     "whisperBackupModelHint": "whisper மூலம் எழுத்தாக்க tiny தவிர வேறு அளவைத் தேர்ந்தெடுக்கவும்.",
-    "useHeadsetMicRecording": "புளூடூத் ஹெட்செட் மூலம் பதிவு செய்"
+    "useHeadsetMicRecording": "புளூடூத் ஹெட்செட் மூலம் பதிவு செய்",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

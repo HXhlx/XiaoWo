@@ -12467,5 +12467,6 @@
     "phoneMicRecording": "Запіс з мікрафона тэлефона",
     "whisperBackupModelLabel": "Рэзервовая мадэль Whisper",
     "whisperBackupModelHint": "Выберыце памер, акрамя tiny, каб транскрыбіраваць праз whisper.",
-    "useHeadsetMicRecording": "Запіс праз гарнітуру Bluetooth"
+    "useHeadsetMicRecording": "Запіс праз гарнітуру Bluetooth",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

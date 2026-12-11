@@ -16655,4 +16655,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Ghi âm bằng tai nghe Bluetooth';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

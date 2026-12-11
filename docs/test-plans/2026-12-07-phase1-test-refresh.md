@@ -407,3 +407,76 @@ B8 真机（`runs/B8/report.md` §4.1 D-B8-1）发现：地点只在实时（项
 ### 10.22 机主 2026-12-11 傍晚的决定（I1 阶段：按顺序合并 PR #15、#23、#22）
 
 机主 2026-12-11 傍晚原话：「这四个 PR 合并了」。先把三个叠在 `test/phase1-refresh` 上的 PR 依次用合并提交并进本分支（推送后 GitHub 自动标已合并），最后把 PR #11 合进 `xiaowo-main`。详见 `runs/I1/report.md` 与 PR #11 正文「合并 PR #15、#23、#22」一节。本计划文档在合并过程中按「两边小节都留、编号接着排」处理冲突。
+### 10.23 机主 2026-12-09 晚的决定（Q 阶段落实：按意思搜、给说话人起名、每日总结）
+
+机主 2026-12-09 晚决定：三个新功能都做，照默认做法**新开一个 PR**（base `test/phase1-refresh`，接在 PR #11 后面），移除外部 SDK 排在其后（X 阶段）。工作分支 `feature/recall-speakers-recap`，工作树 `$XW_ROOT/wt-q`，不合并、不改 PR #11 / PR #15、不碰手机。
+
+**改前 / 改后的数据流**（细节见 `runs/Q/report.md`）：
+
+- **按意思搜聊天**：改前 `v1/conversations/search` 只比对标题、只看最近 50 条，且返回裸列表（应用解码器要 `{items,current_page,per_page,total_pages}` 信封，故整类搜索静默失败）；总管工具 `conversations/search`、`search-chunks` 也只做关键词。改后：每段对话拆成标题/概要/约 30 秒转写块，用本机 bge 算向量存进 `conversation_chunks`（签名不变则不重算）；有向量时按余弦排序并带 `match_snippets`，无向量时退回关键词（标题+转写，不再限 50 条）；删对话即删索引；后台补算按块可中断、下次接着做。`action-items/search`、`daily-summaries/search` 在有向量时也按意思重排。
+- **给说话的人起名、下次认出来**：改前 `segments/assign-bulk`、`recording-speakers` 是空实现，`voice-matches` 恒空，`speech-samples` 不存。改后：分配落 `transcript_segments(person_id/is_user/speaker_label_source)`，改名/删人后对话显示跟着变；给某人起名时从保留期内的原声切段算 campplus 声纹（EMA 合并，只存本机），新对话按余弦三档（很像自动标名、有点像出确认提示、不像保持 `SPEAKER_xx`）；`speech-samples`、`voice-matches` 返回真数据。主人声纹在应用侧，不进人物声纹库。
+- **每日总结**：改前 `buildDailySummary` 只列当天对话标题、点开才生成。改后：有大模型卡时用它把当天转写写成概要/要点/待办/决定/学到的/没解决的问题（字数上限、失败重试一次，再失败退回标题列表）；每天第一次拉取回顾列表时给前一天生成一次，已有则不重复生成。
+
+**隐私**：每日总结只把转写文字发给用户自己配的大模型卡；声纹和向量只落本机 SQLite，不上传。
+
+**通道数字**（最终 HEAD，对比 `runs/M2/report.md`）：见 `runs/Q/report.md` 通道表；只允许 M2 已说明的已知失败（objectbox 4 个；本机全局 `core.hooksPath` 造成的 shell 检查中断）。真机测试由后续阶段补上。
+
+### 10.24 B7 在真机发现的问题（Q2 阶段落实）
+
+B7 在 K40 上跑 PR #22（本三功能）时发现「三个功能在手机上没生效」，未写成报告即停。Q2 阶段逐条核实并修复，本轮分支不变（`feature/recall-speakers-recap`），加了应用侧测试。
+
+**B7 看到的六个问题，核实后**：
+
+- **D-B7-1（部分成立）**：手机录的对话不进按意思搜的索引。核实：只有 `POST /v2/sync-local-files`（小蜗云端同步上传）这条手机路不索引；「此手机」端上转写走 `from-segments`，本来就索引。修 `_processSyncedConversation` 补 `_indexConversation`（同 finalize），`a0aa64191c`。
+- **D-B7-2**：搜索结果解码失败 `FormatException: Null field: title`。搜索项里 `structured.title==null`（对话还没标题），严格生成的 item DTO 不接受。改搜索解码逐项走 tolerant 的 `ServerConversation.fromJson`，空标题等回落空串，`e6a72e46ff`。
+- **D-B7-3**：手机下载不了向量模型（local-embed / bge）。三处叠加——`requiredModelChannels` 漏 `embed`；搜索提示条只在有非空结果时渲染（缺模型偏偏搜索空，下载按钮不可达）；搜索内下载不上报后端、不显示进度。还有 `_SemanticSearchHint._check` 的 `ready != _missing` 守卫反向（模型缺失首载时 hint 永不渲染）。修 bootstrap 加 `embed`、hint 进空/部分结果分支、修正 `_missing`、下载后 `reportModelDownloaded`、按钮显示进度，`8bb374a684`。
+- **D-B7-4**：两个声音的对话没分出说话人。两条手机路都不跑 `_applyDiarization`/`_autoLabelSpeakers`（只在 /v4/listen finalize 跑），且 sync 路不存原声，`_autoLabelSpeakers` 即便调用也因 `conversationAudio` 为空直接返回。sync 路保留原声后先分离再标名（`diarizationActive` 门控，阈值不变），`a0aa64191c`。
+- **D-B7-5**：对话 `audio_files=[]`、`recording=false`，算不了声纹。sync 路把解码 PCM 只喂 STT，从不 `appendConversationAudio`。入对话时保留 16k 原声（受 7/30 天保留清理、不上传），`a0aa64191c`。
+- **D-B7-6（原有设计，不改）**：112 秒两人对话被切成多段。一个录音按 60 秒上限 + 2 秒 VAD 静默封口封成多个 WAL，且 `sync-local-files` 每文件独立 `walConversationId`（按文件名 FNV 哈希，`4c9aed7d26` 2026-12-05）。`git blame` 证明封口阈值（2026-11-18/24）和命名都早于 Q，不是 Q 引入；改对话切分需机主决定，本轮只写报告。
+
+**每日总结**：确认手机路对话进当天总结（`buildDailySummary` 只按 `started_at` 取，手机路都设了 `started_at`、`discarded=0`）；`GET /v1/users/daily-summaries` 触发 `ensureYesterdayRecap`，应用在对话列表/活动页/搜索都会拉到。无代码缺口，仅补测试。
+
+### 10.25 B7b 在真机发现的问题（Q3 阶段落实）
+
+B7b 在两台手机上复测 PR #22 head `ea8a15ee03`（`runs/B7b/report.md`）。按意思搜、起名/改名/删人、有大模型的每日总结通过；以下没过，Q3 逐条核修（分支 `feature/recall-speakers-recap`）。
+
+**机主 2026-12-10 晚决定（Q3-notes）**：一段录音切多段（D-B7-6）照上游 omi 合并录音规则修，不再「本阶段不改」。
+
+- **D-B7b-1**：下次认不出人。手机麦录到的多是别人（小蜗给听障机主看旁人说话），两条手机路却把每段都标 `is_user=1`，且 `store.dart` 把 `SPEAKER_00` 当机主，`_autoLabelSpeakers`（`router.dart` `if (s.isUser) continue`）整簇跳过。修：手机路一律写 `is_user=0`；`is_user` 列权成（`SPEAKER_00` 约定只在列 NULL 时兜底，DB 迁移一次性回填），把机主声纹（`voiceprint/owner.json`）穿进后端，标名时余弦 ≥ matchThreshold(0.85) 的簇才算机主、绝不并入人物库；无机主声纹则无人是机主。其余说话人照 Q 的阈值比对声纹、自动标名或给「可能是」。`d62bdd57f9`。
+- **D-B7b-2**：总管问「说过看牙医的事吗」答没找到。总管 `search_conversations` 工具只按标题关键词，未命名对话搜不到；聊天路 `device_tool_catalog` 又无对话搜索工具。修：agent 的 `search_conversations` 改走 Q 语义索引（标题+转写，无向量退回关键词），新增 `search_conversation_chunks`；聊天 `/v2/messages` 常备并端侧运行这些 server 工具。`67fa1efa5a`。
+- **D-B7b-5 + 原声占用**：「此手机」路对话无原声（`audio_files=[]`）；「小蜗云端」路原声是未压缩 PCM（1.92 MB/min），和 WAL 存两份。修：sync 路把解码原声存成 WAL-framed Opus（~0.105 MB/min，约 18×）；on-device 路 `from-segments` 传 WAL 路径，后端引用不复制（app 仍按 7/30 天保留，WAL 删除后该路自然无原声）。保留规则不变，原声不上传。`4b6118686f`。
+- **D-B7b-3**：应用解码每日总结报 `FormatException: Missing required field: list item`（logcat 29 次）。旧 buildDailySummary 把 highlights 等存成字符串列表，生成的解码器只接受对象列表。修：解码前把存量字符串列表行强制成对象形状，新行原样通过。`62a03cf9a9`。
+- **D-B7b-4**：接口删对话后首页还显示。核实：界面内删除 `deleteConversationsWithUndo → provider.deleteConversationLocally`（移除行 + notifyListeners）首页即刷；B7b 走的是 REST DELETE，app 缓存未收到通知。界面删会刷，按 brief 只写报告不改。
+- **D-B7-6**：一条录音切多段。照上游 omi 规则：录音按起止时间找前后 ±120 s 内已有对话并入（最新优先、最近边界优先；已删/v3_derived 不并），找不到才新建；SYNC + 端上两条路由都走，用 WAL 录音时间；并入后整段重做原声/索引/分离/标名/标题/总结，批内一次；已有对话不改。`6ea4128e82`。
+
+**真机复测由后续阶段补上**：方法与通道数字见 `runs/Q3/report.md`。
+
+**通道数字**（Q2 最终 HEAD）：**L1** Dart 全量 11952 过 / 10 skip / 4 败（4 败全 objectbox known-red，失败集同 Q）；**L4** 端侧后端 `dart test` 242 过（Q 237 + 新 5）；**L2** fork lane 11231 过 / 10 skip / 4 败（仅 objectbox）；应用侧新增：`conversation_search_projection_decode_test`（+2）、`model_bootstrap_test`（+1）、`global_search_semantic_hint_q2_test`（+1）、搜索页 25 过、`flutter analyze` 相关区无新问题。已推送 `feature/recall-speakers-recap`（HEAD `16d4a5140d`），PR #22 正文更新、未合并。真机复测由后续阶段补上（方法见 `runs/Q2/report.md`）。
+
+### 10.26 B7c 在真机发现的问题（Q4 阶段落实）
+
+B7c 在两台手机复测 PR #22 head `087c98e6e3`（`runs/B7c/report.md`，证据 `evidence/real-device-b7c/`）。通过的：无机主声纹时没人被当成机主、云端起名/自动标名/`voice-matches`、每日总结解码、界面删后首页即刷、「此手机」引用 WAL 原声。以下没过，Q4 逐条核实并修（分支 `feature/recall-speakers-recap`）。
+
+- **D-B7c-1**（高）：真机 WAL 名 `..._<epoch>.<micro>.bin`，`walRecordingStart` 正则只认整数秒 → 取不到录音时间，合并永不触发。修：正则接受可选 `.<micro>` 尾。`4cd45282d0`
+- **D-B7c-2**（高）：from-segments 第二段走 `appendSegments` 不扩起止，`finished_at` 恒为首段 start+60 s。修：并入后按 `mergedBounds` 扩起止（仅当客户端给了真实 started_at）。`4cd45282d0`
+- **D-B7c-3**（中）：云路原声退 PCM。B7c 疑缺 libopus，实为 opus_dart 的 per-isolate `late final opus` 被后端在共享 isolate 二次 `initOpus` → `LateInitializationError` 被 `catch` 吞。修：`_ensureOpusInitialized` 先 `getOpusVersion()` 探活，已初始化就跳过。`3c9ef421cc`
+- **D-B7c-4**（高）：此手机路无说话人分离。根因同 D-B7c-3（WAL 引用在共享 isolate 内联解码同样双 init 抛错解出空 PCM）。修：幂等 init 后 `codec='wal'` 引用解出真实音频。`3c9ef421cc`
+- **D-B7c-5**（中）：聊天一直转圈、答「没完全理解」。修：`parseToolCall` 接受平铺参数（真机模型把 query 放 tool 旁）；`search_conversations` 回命中转写行让模型可指认内容。**碰了 `device_tools.dart`**（PR #15 同改此路径，改动加性）。`8cc80b43a9`
+- **C5**（高）：按意思搜排前不对。新根因：真机 ASR 把一整条融成单个长 segment，`chunk()` 作成单个稀释 chunk，主导话题盖过目标。修：超 480 字单段按标点切多块各成向量。`9a23351d6d`
+- **C7**（中）：有大模型时每日总结空。根因：`_extractJsonObject` 取 first-{..last-}，多对象时非法 JSON → 静默退标题分支。修：扫平衡 `{…}` 选 recap 键最多者。另记独立缺陷：激活写 `account['model']` 而 `ProviderAccount` 只读 `selectedModels`，本阶段只记录不改。`9a23351d6d`
+- **D-B7c-6**（低）：此手机静音出 `The.`/`I.` 分段且重复、时间重叠。重复/重叠真因是拼接：多 60 s WAL 各 0 基 from-segments 上传，追加无偏移。修：追加前按已有 `last.end` 偏移。`The.` 幻觉属门槛/规则问题（机主决定不动），只写报告。`67fafff529`
+
+**真机复测方法**见 `runs/Q4/report.md`「给真机复测的方法」。
+
+**通道数字**（最终 HEAD）：**L4** 端侧后端 `dart test --concurrency=4` **269 过**（Q3 257 + 新 12）；后端 `dart analyze` 仅 1 info（`db.dart:244` 既有，非本轮）。应用侧对比见 `runs/Q4/report.md`，含新增 `daily_summary_repair_test` 等。已推送 `feature/recall-speakers-recap`，PR #22 正文更新、未合并。真机复测由后续阶段补上。
+
+### 10.27 B7d 在真机发现的问题（Q5 阶段落实）
+
+B7d 在两台手机复测 PR #22 head `f4a5f11e4c`（`runs/B7d/report.md`，证据 `evidence/real-device-b7d/`）。Q4 修的大多过了：合并按真实录音时间、跨 WAL 只成一段、隔 30 秒并、隔 4 分钟分、云端原声 opus、按意思搜、总管搜索、每日总结、首页刷新。以下没过，Q5 逐条核实并修（分支 `feature/recall-speakers-recap`，只改后端 lib + 后端测试，未动 `app/lib` 产品代码）。
+
+- **D-B7d-4**（中）：平板第二轮「小蜗云端」D 段（10:49:22–10:50:12，约 50 秒）没生成对话。**B7d 报告「WAL 已 synced」的描述需补正**：复核证据（`B7d-tablet-final-wals.json`）确认平板录音会话 `b0a8ec79` 在 10:48:44 断流，10:50:31 才开新会话 `320ee3ac`，107 秒空档完整罩住 D 外放窗——**这段音频根本没被录制**，非静音/幻觉阈值判掉，也非上传/处理失败（前后 WAL 全 synced，无 miss/丢弃字段；同一 D 音频在手机「此手机」路录满 55.4 秒并生成对话）。录音空档的 app 内部根因证据里无字段可定位（需录音生命周期 logcat，属真机/产品缺陷，非 PR #22 逻辑）。本阶段不改门槛、不调合并窗口，仅写报告，并给真机复测方法（缩短放音空档或盯住录音会话不断）。
+- **D-B7d-2**（低）：手机「此手机」A+B+C 里「今天我把停在楼下那辆自行车…」出现两次。真因是同一 WAL 被重新并入（from-segments 重试 / 对话删后重跑），后端原样追加。修：from-segments 按 WAL 文件记账（`sync_ledger` `wal_file:<path>`），同一文件已并入同一对话就跳过分段与音频引用；对话删后该文件可重新转录。`The.`/`I.` 幻觉属门槛问题，机主决定不动。`d955a5a82f`
+- **D-B7d-1**（低）：删对话后 `speaker_cluster_voiceprints` 残留孤儿行。真因两层：① 级联已含清 cluster/speech，更隐蔽的是 ② 孤儿行 `updated_at` 晚于其对话删除时刻——异步 `_autoLabelSpeakers` 在 await voiceprint 期间用户删了对话，之后仍把簇行写回。修：`_autoLabelSpeakers` 每次 `saveClusterPrint` 前重查对话还在否，退则跳过。人物与机主声纹不删。`d955a5a82f`
+- **D-B7c-2（剩余）**（低）：平板「此手机」第一轮 A `finished_at` 137.88 s，比分段最大 `end` 138.72 s 早 0.84 s（客户端上报比自身分段短）。修：from-segments 收尾用 `settleFinishedAt` 让 `finished_at >= started_at + max(end)`。`d955a5a82f`
+
+**通道数字**（最终 HEAD）：**L4** 端侧后端 `dart test --concurrency=4` **274 过 / 0 败**（Q4 269 + 新 5，含 D-B7d-2/1、D-B7c-2 的 red→green 测试）；后端 `dart analyze` 仅 1 info（`db.dart:244` 既有）；`l10n` 49 locales/4904 keys ok；pr-preflight 28 检查通过。已推送 `feature/recall-speakers-recap`，PR #22 正文加「B7d 之后（Q5 阶段）」节、未合并。真机复测由后续阶段补上，方法见 `runs/Q5/report.md`「给真机复测的方法」。

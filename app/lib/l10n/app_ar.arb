@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "التسجيل بميكروفون الهاتف",
     "whisperBackupModelLabel": "نموذج Whisper الاحتياطي",
     "whisperBackupModelHint": "اختر حجمًا غير tiny للنسخ باستخدام whisper بدلاً من ذلك.",
-    "useHeadsetMicRecording": "التسجيل باستخدام سماعة البلوتوث"
+    "useHeadsetMicRecording": "التسجيل باستخدام سماعة البلوتوث",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

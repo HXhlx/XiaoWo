@@ -29162,6 +29162,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record with Bluetooth headset'**
   String get useHeadsetMicRecording;
+
+  /// Shown when chat search falls back to keywords because the local-embed model is not installed
+  ///
+  /// In en, this message translates to:
+  /// **'Semantic search needs the on-device embedding model. Download it in Provider Cards.'**
+  String get searchSemanticModelMissing;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

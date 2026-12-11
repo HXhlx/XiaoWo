@@ -5027,5 +5027,6 @@
     "phoneMicRecording": "Optagelse med telefonens mikrofon",
     "whisperBackupModelLabel": "Whisper-reservemodel",
     "whisperBackupModelHint": "Vælg en anden størrelse end tiny for at transskribere med whisper.",
-    "useHeadsetMicRecording": "Optag med Bluetooth-headset"
+    "useHeadsetMicRecording": "Optag med Bluetooth-headset",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

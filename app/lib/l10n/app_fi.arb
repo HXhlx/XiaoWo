@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Nauhoitus puhelimen mikrofonilla",
     "whisperBackupModelLabel": "Whisper-varamalli",
     "whisperBackupModelHint": "Valitse muu koko kuin tiny, jos haluat litteroida whisperillä.",
-    "useHeadsetMicRecording": "Tallenna Bluetooth-kuulokkeilla"
+    "useHeadsetMicRecording": "Tallenna Bluetooth-kuulokkeilla",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

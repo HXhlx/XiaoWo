@@ -5020,5 +5020,6 @@
     "phoneMicRecording": "Запись с микрофона телефона",
     "whisperBackupModelLabel": "Резервная модель Whisper",
     "whisperBackupModelHint": "Выберите размер, отличный от tiny, чтобы транскрибировать через whisper.",
-    "useHeadsetMicRecording": "Запись через Bluetooth-гарнитуру"
+    "useHeadsetMicRecording": "Запись через Bluetooth-гарнитуру",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

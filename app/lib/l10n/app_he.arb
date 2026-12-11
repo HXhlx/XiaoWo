@@ -12467,5 +12467,6 @@
     "phoneMicRecording": "הקלטה עם המיקרופון של הטלפון",
     "whisperBackupModelLabel": "מודל Whisper לגיבוי",
     "whisperBackupModelHint": "בחרו גודל שאינו tiny כדי לתמלל באמצעות Whisper.",
-    "useHeadsetMicRecording": "הקלטה באמצעות אוזניות בלוטות'"
+    "useHeadsetMicRecording": "הקלטה באמצעות אוזניות בלוטות'",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }
