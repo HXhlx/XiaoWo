@@ -2029,7 +2029,12 @@ class Api {
         // D-B7-6: join a nearby conversation on capture time (upstream omi's
         // ±120s rule). The resolved id overrides this file's per-WAL id so the
         // batch's later post-pass redoes diar/index/title over the merged spans.
-        final mergedId = await _joinConversationForCapture(conversationId, file.filename, audio.pcm16);
+        final mergedId = await _joinConversationForCapture(
+          conversationId,
+          file.filename,
+          audio.pcm16,
+          geolocation: _syncUploadGeolocation(req),
+        );
         final mergeTargetId = mergedId ?? conversationId;
         _rememberSyncFile(ledgerId, mergeTargetId, jobId);
         // Keep the capture so the conversation's audio_files/recording come
@@ -2109,6 +2114,10 @@ class Api {
                   title: existingConv.title,
                   visibility: existingConv.visibility,
                   discarded: existingConv.discarded,
+                  // D-B10-1: keep the place the row already has; a row with
+                  // none adopts this upload's place (same `existing ?? new`
+                  // rule the from-segments lane uses).
+                  geolocation: existingConv.geolocation ?? _syncUploadGeolocation(req),
                 ),
               );
             }
@@ -2193,7 +2202,12 @@ class Api {
   /// new one under [ownId]. Bounds of the joined conversation are widened to the
   /// union so a later file still finds it; the batch's post-pass then redoes
   /// diarization/index/title over the whole merged span.
-  Future<String?> _joinConversationForCapture(String ownId, String filename, Uint8List pcm16) async {
+  Future<String?> _joinConversationForCapture(
+    String ownId,
+    String filename,
+    Uint8List pcm16, {
+    Map<String, dynamic>? geolocation,
+  }) async {
     final start = walRecordingStart(filename);
     if (start == null) return null; // unknown capture time -> mint, as before
     final seconds = pcm16.length / 32000;
@@ -2219,6 +2233,9 @@ class Api {
         title: existing.title,
         visibility: existing.visibility,
         discarded: existing.discarded,
+        // D-B10-1: widening a joined conversation's bounds must not drop its
+        // place. Keep the row's; only when it has none adopt this upload's.
+        geolocation: existing.geolocation ?? geolocation,
       ),
     );
     return candidate.id;

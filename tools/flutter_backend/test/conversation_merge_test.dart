@@ -128,13 +128,16 @@ void main() {
     return {'status': res.statusCode, 'body': text.isEmpty ? null : jsonDecode(text)};
   }
 
-  Future<String> uploadSync(String name) async {
+  Future<String> uploadSync(String name, {Map<String, dynamic>? geolocation}) async {
     final res = await handler(
       Request(
         'POST',
         Uri.parse('http://localhost/v2/sync-local-files'),
         body: multipart([(filename: name, bytes: sixtySecondsWal)]),
-        headers: {'content-type': 'multipart/form-data; boundary=merge-boundary'},
+        headers: {
+          'content-type': 'multipart/form-data; boundary=merge-boundary',
+          if (geolocation != null) 'x-omi-conversation-geolocation': jsonEncode(geolocation),
+        },
       ),
     );
     expect(res.statusCode, 202);
@@ -471,6 +474,45 @@ void main() {
     // The row stores no raw PCM: it is a path reference (codec wal).
     final rows = store.conversationAudioRows('wal-lane');
     expect(rows, hasLength(1));
+  });
+
+  group('D-B10-1: merging a cloud recording keeps the place', () {
+    const geo = {'latitude': 30.5728, 'longitude': 104.0668, 'accuracy': 10, 'capture_source': 'last_known_position'};
+
+    test('two placed WALs merged into one conversation keep the place', () async {
+      final firstId = await uploadSync(walNameMicro(baseEpoch, 100000), geolocation: geo);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      final second = await uploadSync(walNameMicro(baseEpoch + 60, 900000), geolocation: geo);
+      expect(second, firstId, reason: 'the trailing WAL joins the head — one conversation');
+      final conv = store.get(firstId)!;
+      expect(conv.geolocation, isNotNull, reason: 'a two-WAL cloud recording keeps its place');
+      expect(conv.geolocation!['latitude'], 30.5728);
+      expect(conv.geolocation!['capture_source'], 'last_known_position');
+    });
+
+    test('an unplaced WAL joining a placed conversation must not wipe its place', () async {
+      final firstId = await uploadSync(walNameMicro(baseEpoch, 100000), geolocation: geo);
+      final placed = store.get(firstId)!;
+      expect(placed.geolocation, isNotNull);
+      // Second WAL carries no location header but joins within the window.
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      final second = await uploadSync(walNameMicro(baseEpoch + 60, 900000));
+      expect(second, firstId, reason: 'still one conversation across the two files');
+      final after = store.get(firstId)!;
+      expect(after.geolocation, isNotNull, reason: 'a place-less join keeps the row place');
+      expect(after.geolocation!['longitude'], 104.0668);
+    });
+
+    test('an unplaced conversation adopts the joining WAL place', () async {
+      final firstId = await uploadSync(walNameMicro(baseEpoch, 100000));
+      expect(store.get(firstId)!.geolocation, isNull, reason: 'the first file carried no place');
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      final second = await uploadSync(walNameMicro(baseEpoch + 60, 900000), geolocation: geo);
+      expect(second, firstId, reason: 'the placed WAL joins the unplaced conversation');
+      final after = store.get(firstId)!;
+      expect(after.geolocation, isNotNull, reason: 'the place arrives with the joining WAL');
+      expect(after.geolocation!['latitude'], 30.5728);
+    });
   });
 }
 

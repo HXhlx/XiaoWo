@@ -32,7 +32,13 @@ class ConversationStore {
       'finished_at=excluded.finished_at, status=excluded.status, '
       'source=excluded.source, language=excluded.language, title=excluded.title, '
       'visibility=excluded.visibility, structured=excluded.structured, '
-      'discarded=excluded.discarded, geolocation=excluded.geolocation',
+      'discarded=excluded.discarded, '
+      // D-B10-1: a later recording that joins this conversation may carry no
+      // place of its own (e.g. a WAL without a location). Keep the row's
+      // existing place instead of clobbering it with null. Every caller that
+      // rebuilds an existing row still passes its place explicitly; this is the
+      // last-resort guard so no upsert ever wipes a stored place by omission.
+      'geolocation=COALESCE(excluded.geolocation, geolocation)',
       [
         c.id,
         c.startedAt.toIso8601String(),
