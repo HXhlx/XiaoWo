@@ -330,3 +330,20 @@ e. `scripts/dev-harness/tests/spine` 8 个 spine 注册测试仍 `ModuleNotFound
   - **定位**：去 `geolocator`（安卓带进 `play-services-location`）。新增 Pigeon 通道 `lib/location_interface.dart`（`LocationHostApi`，生成 `lib/gen/location_pigeon.g.dart` + Kotlin `LocationPigeon.g.kt` + Swift `LocationPigeon.g.swift`），安卓 `LocationHostApiImpl.kt` 用系统 `LocationManager`、iOS `LocationHostApiImpl.swift` 用 `CLLocationManager`；`ForegroundTaskLocationBridge.kt` 把同一 host 注册到前台任务自己的 engine。`ConversationLocationCapture` 对外 API 不变，内部改走通道 + 既有 `permission_handler`；`home/page.dart`、`foreground.dart` 跟着改；照旧仅前台、不加后台定位权限，先取最近位置否则取当前位置带超时，拿不到返回 null、不挡录音。
 - **APK 扫描**（`apkanalyzer dex packages --defined-only`，dev flavor debug，`OMI_LOCAL_FORK`/`OMI_EMBEDDED_BACKEND`）：X2 改后 `runs/X2/apk-after2`（最终 HEAD，sha `43a2fe68…`）。`com.google.android.gms` 31→**0**、`com.google.firebase` 5→**0**、`com.google.android.datatransport` 17→**0**、`com.google.android.play` **0**、`com.android.billingclient` **0**、`io.intercom`/`com.posthog` **0**。剩余 `com.google.*` 仅 `material`/`common`(Guava)（来自 `awesome_notifications`）、`crypto.tink`/`gson`（来自 `flutter_secure_storage`）——AndroidX/安全库代码，不连外部服务，未自删（详见 `runs/X2/report.md` §4）。
 - **通道数字**、**测试删除对账**、**未验证项**（iOS 未编译、L5 `core.hooksPath` 伪影、objectbox 4 known-red）见 `runs/X2/report.md`。
+
+### 10.16 机主 2026-12-11 的决定（X3 阶段落实：手机麦克风录音也记下地点）
+
+B8 真机（`runs/B8/report.md` §4.1 D-B8-1）发现：地点只在实时（项链）会话那条路里取（`capture_controller.dart` 的 `ConversationLocationCapture`），手机麦克风录音的两条路——「小蜗云端」上传 WAL、「此手机」端上转写——从来不取地点，端后后端也只回一个空的 `POST v1/users/geolocation`，对话里没有地点。X2 之前也这样，不是 X2 改坏。机主 2026-12-11 决定：手机麦克风录音生成的对话也要记下地点。分支 `chore/drop-external-sdks`（接在 X2 后，基线 `4507329eb5`）。
+
+- **改动**（全是只加不改，便于将来和 PR #22 合并）：
+  - `app/lib/services/phone_mic/phone_mic_location.dart`（新）：每段录音开始取一次地点，走 `ConversationLocationCapture.capture(promptIfDenied:false)`（复用实时路的权限与前台系统定位通道，不加新权限、不申请后台定位、不新增弹窗时机）；没权限/系统定位关/取不到一律 null，录音照常完成。应用在后台系统不给位置，缓存最近一次前台取到的地点（带时间），超 30 分钟不用（30 分钟：录音通常发生在本人几分钟前就在的地方；通勤或跨城区办事已把人挪走）。
+  - `phone_batch_mic_pump.dart`：开始录音时启动一次捕获（异步、不挡帧），地点落到 `_geolocation`，随 `MobileStandardBatch.route` 写进 WAL。
+  - `mobile_batch_buffer.dart`：地点在文件打开后才解析到时，重写 journal 保存（`_checkpointJournal`），恢复照旧。
+  - `capture_controller.dart`：实时路的捕获结果 `PhoneMicLocation.rememberForegroundFix` 共享进前台缓存，供后起的手机麦录音复用。
+  - `on_device_runner.dart`：「此手机」 lane 把 `wal.geolocation` 放进 from-segments 请求 `geolocation` body。
+  - 云上「小蜗云端」lane 复用既有 `X-Omi-Conversation-Geolocation` 头（`uploadLocalFilesV2` 已带 `batchWals.first.geolocation`）。
+  - 端后后端 `tools/flutter_backend`：`conversations` 表加可用 `geolocation` 列（旧行空），`db.dart` migrate 加 `ALTER TABLE`；`store.dart` upsert/get/list 读写 JSON 的 `Geolocation.toJson()` 形状；`router.dart` 从 cloud header 与 from-segments body 落库；`pipeline.dart` title/notes 重写保留地点；单条与列表接口都返回 `geolocation`（no geocode，坐标只存在手机里，不发任何地图/地理编码服务）；删对话时随行删。
+  - 详情页 `widgets.dart` `GetGeolocationWidgets`：有地点显示一行（无地址时显示经纬度一行，因为端上不做地理编码、没有地址可给；有地址仍走原地图渲染），没地点不显示。坐标不发给任何人。
+- **测试**（修前失败、修后通过）：`phone_mic_location_test.dart`（有权限→取到并缓存；没权限/取不到→null 录音照常；缓存 30 分钟内复用、超 30 分不用）、`phone_batch_mic_pump_test.dart` 两个（有地点→WAL 带上；没地点→null 且录音照常）、`on_device_runner_test.dart`（此手机 lane 的 from-segments body 带 `geolocation` 且回读进对话）、端后 `router_test.dart`/`sync_local_files_test.dart`（cloud header 与 from-segments body 各落库并读回、无地点为 null、删除随行删）、`conversation_detail_location_test.dart`（详情页有地点显示、没有不显示）。
+- **改到的函数**：`PhoneBatchMicPump`（构造 `location` 参数、`_start`、`_journal`）、`MobileBatchBuffer.append`、`ConversationLocationCapture` 上游 `capture_controller._captureSessionLocation` 一处、`OnDeviceRunner._process` 的 from-segments metadata、end 侧 `ConversationStore.upsert/get/list`、`Conversation` 构造 + `toJson`/`fromJson`、`LocalDb.schema/migrate`、`ExtraRoutes`/`Router._syncLocalFilesUpload`/`_parseConversationFromSegments`、细节 `GetGeolocationWidgets`。
+- **通道数字**：见 `runs/X3/report.md`。
