@@ -79,3 +79,18 @@ MergeCandidate? selectMergeTarget(
   final finishedAt = currentFinish == null || end.isAfter(currentFinish) ? end : currentFinish;
   return (startedAt: startedAt, finishedAt: finishedAt);
 }
+
+/// Settles a conversation's finish so it never precedes its stored transcript:
+/// `finishedAt >= startedAt + max(segment end)` (D-B7c-2 remaining, B7d). The
+/// client's reported `finished_at` can run a fraction of a second short of its
+/// own segments (the tablet 此手机 A: 137.88 s vs a 138.72 s last end), which
+/// breaks the invariant "the row covers every segment it holds". Returns the
+/// later of the two; with no [segments] the finish is unchanged.
+DateTime settleFinishedAt(DateTime startedAt, DateTime finishedAt, Iterable<double> segmentEnds) {
+  var maxEnd = 0.0;
+  for (final e in segmentEnds) {
+    if (e > maxEnd) maxEnd = e;
+  }
+  final wanted = startedAt.add(Duration(milliseconds: (maxEnd * 1000).round()));
+  return wanted.isAfter(finishedAt) ? wanted : finishedAt;
+}

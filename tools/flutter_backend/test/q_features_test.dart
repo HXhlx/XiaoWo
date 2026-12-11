@@ -136,6 +136,46 @@ void main() {
       expect((r['body'] as Map)['items'] as List, isEmpty);
     });
 
+    test('deleting a conversation clears every row that hangs off it', () async {
+      // D-B7d-1: a delete removed conversations/transcript_segments/
+      // conversation_chunks/conversation_audio, but the tablet kept an orphaned
+      // speaker_cluster_voiceprints row pointing at a gone conversation (and
+      // voice-matches could list a print whose capture no longer existed).
+      // Deleting must drop the cluster prints and speech samples too. An
+      // unrelated person and their print are untouched.
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'del-wal',
+          'started_at': '2026-12-11T02:39:52.000Z',
+          'finished_at': '2026-12-11T02:45:06.520Z',
+          'audio_paths': ['/sdcard/Music/xw-test/audio_del_opus_fs320_16000_1_fs320_1796956777.100000.bin'],
+          'transcript_segments': [
+            {'text': '要被删的对话', 'is_user': false, 'start': 0, 'end': 30},
+          ],
+        },
+      );
+      final vp = VoiceprintStore(db);
+      vp.saveClusterPrint('del-wal', 'SPEAKER_01', [1.0, 0.1], start: 0, end: 3, talkSeconds: 3);
+      vp.saveVoiceprint('person-me', [1.0, 0.0]); // an unrelated person must survive
+      vp.addSpeechSample('person-me', 'del-wal', 0, 2);
+      expect(VoiceprintStore(db).voiceMatches('person-me'), isNotEmpty, reason: 'cluster print exists');
+
+      await del('/v1/conversations/del-wal?cascade=true');
+
+      expect(
+        VoiceprintStore(db).voiceMatches('person-me'),
+        isEmpty,
+        reason: 'cluster print for the deleted conversation is gone',
+      );
+      expect(
+        VoiceprintStore(db).speechSamples('person-me'),
+        isEmpty,
+        reason: 'speech sample for the deleted conversation is gone',
+      );
+      expect(VoiceprintStore(db).voiceprint('person-me'), isNotNull, reason: 'the person itself survives');
+    });
+
     test('resumable backfill skips already-indexed, embeds the stale', () async {
       // Seed two conversations; force one stale by clearing its state only.
       for (final id in ['b1', 'b2']) {

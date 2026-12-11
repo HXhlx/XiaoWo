@@ -53,6 +53,19 @@ Uint8List multipart(Iterable<({String filename, Uint8List bytes})> files, {Strin
 
 void fakeOpusDecoder() {}
 
+/// Deletes a conversation mid-embedding, reproducing the D-B7d-1 race: the
+/// auto-label pass is awaiting the voiceprint when the user's delete lands, so
+/// without a re-check the cluster write would resurrect a row for a gone row.
+class _DeletingVoiceprint implements VoiceprintSurface {
+  _DeletingVoiceprint(this.onEmbed);
+  final void Function() onEmbed;
+  @override
+  Future<List<double>?> embed(Uint8List pcm16, {int sampleRate = 16000}) async {
+    onEmbed();
+    return [0.5, 0.1];
+  }
+}
+
 DateTime dt(int epochSeconds) => DateTime.fromMillisecondsSinceEpoch(epochSeconds * 1000, isUtc: true);
 
 class _FakeStt implements SttSurface {
@@ -82,7 +95,7 @@ void main() {
   late ConversationStore store;
   late ConversationSemanticIndex index;
 
-  void boot() {
+  void boot({VoiceprintSurface? voiceprint}) {
     final keys = ProviderKeyStore(db);
     keys.setModelState('local-embed', model: 'bge', sizeBytes: 1);
     handler = Api(
@@ -93,7 +106,7 @@ void main() {
         pcm.fillRange(0, 640, frame.isEmpty ? 1 : frame.first);
         return pcm;
       },
-      providers: ProviderRouter(db, localEmbed: _FakeEmbed()),
+      providers: ProviderRouter(db, localEmbed: _FakeEmbed(), localVoiceprint: voiceprint),
     ).handler;
   }
 
@@ -242,6 +255,33 @@ void main() {
     expect(conv.transcript?.length, greaterThan(1), reason: 'both files append into one transcript');
   });
 
+  test('on-device lane: finished_at never trails the transcript max end', () async {
+    // D-B7c-2 (remaining, B7d): the tablet's 此手机 round-1 A had finished_at
+    // 137.88 s while the transcript's last segment ended at 138.72 s — the
+    // client's reported finished_at ran 0.84 s short of its own segments. The
+    // row must cover every segment it stores: after ingest, finished_at >=
+    // started_at + max(segment end). The same holds when the client sent a
+    // finished_at that is short of (or missing) the real last segment.
+    // finishedAt below is 1.2 s short of the last segment's end (128.8 s).
+    await post('/v1/conversations/from-segments', {
+      'client_session_id': 'short-fin',
+      'started_at': dt(baseEpoch).toIso8601String(),
+      'finished_at': dt(baseEpoch + 128).toIso8601String(),
+      'transcript_segments': [
+        {'text': '开头', 'is_user': false, 'start': 0, 'end': 30},
+        {'text': '结尾', 'is_user': false, 'start': 100, 'end': 129},
+      ],
+    });
+    final conv = store.get('short-fin')!;
+    final maxEnd = store.segments('short-fin').map((s) => s.end).reduce((a, b) => a > b ? a : b);
+    expect(
+      conv.finishedAt!.isBefore(conv.startedAt.add(Duration(milliseconds: (maxEnd * 1000).round()))),
+      isFalse,
+      reason: 'finished_at must not precede started_at + max(segment end)',
+    );
+    expect(conv.finishedAt, dt(baseEpoch + 129), reason: 'finished_at settles to the last segment end');
+  });
+
   test('on-device lane: groups within the window stay one conversation; far apart two', () async {
     await seedOnDevice('g1', baseEpoch, baseEpoch + 60);
     await seedOnDevice('g2', baseEpoch + 120, baseEpoch + 180); // 60 s after g1's end
@@ -325,6 +365,90 @@ void main() {
     expect(second.start, firstEnd, reason: 'the later chunk is offset by the prior end, not replayed at 0');
     expect(second.start, isNot(firstEnd - firstEnd), reason: 'not a duplicate at 0.0');
     expect(second.end, firstEnd + 10);
+  });
+
+  test('on-device lane: re-ingesting the same WAL file never duplicates its segments', () async {
+    // D-B7d-2: the phone ondevice runner can hand the same WAL back to
+    // from-segments a second time (a retry, or a re-drain after the earlier
+    // conversation was deleted). The old path appended that file's segments
+    // again, so a line read twice ("今天我把停在楼下那辆自行车…" showed up at two
+    // offsets in the B7d A+B+C capture). Segments are deduped by their WAL
+    // file's identity: a file already merged into a conversation is skipped on
+    // a second upload, only new files append.
+    const walPath = '/sdcard/Music/xw-test/audio_omimobilebatchX_opus_fs320_16000_1_fs320_1752000000.100000.bin';
+    Future<void> upload() async {
+      await post('/v1/conversations/from-segments', {
+        'client_session_id': 'od-same-wal',
+        'started_at': dt(baseEpoch).toIso8601String(),
+        'finished_at': dt(baseEpoch + 60).toIso8601String(),
+        'audio_paths': [walPath],
+        'transcript_segments': [
+          {'text': '今天我把停在楼下那辆自行车推去修了', 'is_user': false, 'start': 0, 'end': 30},
+          {'text': '链条总是卡住还会响', 'is_user': false, 'start': 30, 'end': 60},
+        ],
+      });
+    }
+
+    await upload();
+    expect(store.segments('od-same-wal'), hasLength(2), reason: 'first ingestion writes both lines');
+    // The same file, uploaded again (a retry / re-drain), must not double them.
+    await upload();
+    expect(store.segments('od-same-wal'), hasLength(2), reason: 're-ingesting the same WAL adds nothing');
+  });
+
+  test('on-device lane: a second, distinct WAL still appends after a first', () async {
+    // Guard: the dedupe must key on the WAL file, not swallow genuinely new
+    // audio. Two different WAL names under one session both land.
+    const a = '/sdcard/Music/xw-test/audio_omimobilebatchX_opus_fs320_16000_1_fs320_1752000000.100000.bin';
+    const b = '/sdcard/Music/xw-test/audio_omimobilebatchX_opus_fs320_16000_1_fs320_1752000060.200000.bin';
+    await post('/v1/conversations/from-segments', {
+      'client_session_id': 'od-two-wals',
+      'started_at': dt(baseEpoch).toIso8601String(),
+      'finished_at': dt(baseEpoch + 60).toIso8601String(),
+      'audio_paths': [a],
+      'transcript_segments': [
+        {'text': '第一段', 'is_user': false, 'start': 0, 'end': 30},
+      ],
+    });
+    await post('/v1/conversations/from-segments', {
+      'client_session_id': 'od-two-wals',
+      'started_at': dt(baseEpoch + 60).toIso8601String(),
+      'finished_at': dt(baseEpoch + 120).toIso8601String(),
+      'audio_paths': [b],
+      'transcript_segments': [
+        {'text': '第二段', 'is_user': false, 'start': 0, 'end': 30},
+      ],
+    });
+    expect(store.segments('od-two-wals'), hasLength(2), reason: 'distinct WALs both append');
+  });
+
+  test('sync lane: a delete landing mid-voiceprint leaves no orphaned cluster row', () async {
+    // D-B7d-1: the tablet's deleted conversation a2589ba still had a
+    // speaker_cluster_voiceprints row written AFTER its delete (updated_at
+    // 09:06), because the delayed _processSyncedConversation awaited the
+    // voiceprint and then wrote the cluster for a row already gone. A re-check
+    // before the write skips it. The fake surface deletes the conversation
+    // while embed() is awaited to reproduce the race deterministically. The
+    // sync single-file id is the FNV of its WAL name.
+    late bool deleted;
+    deleted = false;
+    final name = walNameMicro(baseEpoch, 100000);
+    final cid = walConversationId(name);
+    boot(
+      voiceprint: _DeletingVoiceprint(() {
+        deleted = true;
+        ConversationStore(db).delete(cid, cascade: true);
+      }),
+    );
+    await uploadSync(name);
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    expect(deleted, isTrue, reason: 'the delete landed during the auto-label pass');
+    expect(
+      db.db.select('SELECT 1 FROM speaker_cluster_voiceprints WHERE conversation_id = ?', [cid]),
+      isEmpty,
+      reason: 'no cluster row was written back for the deleted conversation',
+    );
+    expect(store.get(cid), isNull);
   });
 
   test('on-device lane with audio_paths keeps a reference (audio_files + recording)', () async {
