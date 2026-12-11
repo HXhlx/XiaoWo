@@ -345,6 +345,14 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                 }
               },
               body: GestureDetector(
+                // The chat sheet route is transparent (chat_route.dart), and without a hit-test
+                // behavior this detector's default (deferToChild) is not a hit target in the blank
+                // areas: loading (a Center) and the greeting (content-sized) leave regions where a
+                // tap never reaches onTap, so the keyboard stays. opaque makes the whole body a
+                // target AND stops the tap there, so it cannot pass through to the blurred page
+                // underneath. Inner controls (input, send, mic, long-press select) win the gesture
+                // arena first, so they are unaffected.
+                behavior: HitTestBehavior.opaque,
                 onTap: () {
                   // Hide keyboard when tapping outside textfield
                   FocusScope.of(context).unfocus();
