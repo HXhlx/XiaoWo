@@ -4,13 +4,7 @@ import 'db.dart';
 
 /// Chat message row + the wire shape both clients read (`Message`).
 class ChatMessage {
-  ChatMessage({
-    required this.id,
-    required this.role,
-    required this.text,
-    required this.createdAt,
-    this.chatSessionId,
-  });
+  ChatMessage({required this.id, required this.role, required this.text, required this.createdAt, this.chatSessionId});
 
   final String id;
   final String role; // 'user' | 'ai'
@@ -19,27 +13,24 @@ class ChatMessage {
   final String? chatSessionId;
 
   Map<String, dynamic> toWire() => {
-        'id': id,
-        'text': text,
-        'sender': role,
-        'created_at': createdAt.toIso8601String(),
-        'type': 'text',
-        if (chatSessionId != null) 'chat_session_id': chatSessionId,
-        'content_blocks': [
-          {'type': 'text', 'text': text},
-        ],
-      };
+    'id': id,
+    'text': text,
+    // The app and upstream contract read the sender as `human`/`ai`; the
+    // DB keeps the legacy `user`/`ai` role so stored rows and the LLM
+    // context window are untouched. Map at the wire so old `user` rows
+    // are read back as `human` without a migration.
+    'sender': role == 'ai' ? 'ai' : 'human',
+    'created_at': createdAt.toIso8601String(),
+    'type': 'text',
+    if (chatSessionId != null) 'chat_session_id': chatSessionId,
+    'content_blocks': [
+      {'type': 'text', 'text': text},
+    ],
+  };
 }
 
 class ChatSession {
-  ChatSession({
-    required this.id,
-    required this.createdAt,
-    this.title,
-    this.appId,
-    this.starred = false,
-    this.preview,
-  });
+  ChatSession({required this.id, required this.createdAt, this.title, this.appId, this.starred = false, this.preview});
 
   final String id;
   final DateTime createdAt;
@@ -49,13 +40,13 @@ class ChatSession {
   final String? preview;
 
   Map<String, dynamic> toWire() => {
-        'id': id,
-        'created_at': createdAt.toIso8601String(),
-        if (title != null) 'title': title,
-        if (appId != null) 'app_id': appId,
-        'starred': starred,
-        if (preview != null) 'preview': preview,
-      };
+    'id': id,
+    'created_at': createdAt.toIso8601String(),
+    if (title != null) 'title': title,
+    if (appId != null) 'app_id': appId,
+    'starred': starred,
+    if (preview != null) 'preview': preview,
+  };
 }
 
 /// Chat persistence. `chat_messages` predates sessions, so it gains a
@@ -69,13 +60,11 @@ class ChatStore {
 
   void _ensureSessionColumns() {
     _db.db.execute(
-        'CREATE TABLE IF NOT EXISTS chat_sessions (id TEXT PRIMARY KEY, '
-        'created_at TEXT, title TEXT, app_id TEXT, starred INTEGER DEFAULT 0, '
-        'preview TEXT)');
-    final cols = _db.db
-        .select('PRAGMA table_info(chat_messages)')
-        .map((r) => r['name'] as String)
-        .toSet();
+      'CREATE TABLE IF NOT EXISTS chat_sessions (id TEXT PRIMARY KEY, '
+      'created_at TEXT, title TEXT, app_id TEXT, starred INTEGER DEFAULT 0, '
+      'preview TEXT)',
+    );
+    final cols = _db.db.select('PRAGMA table_info(chat_messages)').map((r) => r['name'] as String).toSet();
     if (!cols.contains('chat_session_id')) {
       _db.db.execute('ALTER TABLE chat_messages ADD COLUMN chat_session_id TEXT');
     }
@@ -106,18 +95,21 @@ class ChatStore {
   }
 
   List<ChatSession> listSessions({int limit = 50, int offset = 0}) {
-    final rows = _db.db.select(
-        'SELECT * FROM chat_sessions ORDER BY created_at DESC LIMIT ? OFFSET ?',
-        [limit, offset]);
+    final rows = _db.db.select('SELECT * FROM chat_sessions ORDER BY created_at DESC LIMIT ? OFFSET ?', [
+      limit,
+      offset,
+    ]);
     return rows
-        .map((r) => ChatSession(
-              id: r['id'] as String,
-              createdAt: DateTime.parse(r['created_at'] as String),
-              title: r['title'] as String?,
-              appId: r['app_id'] as String?,
-              starred: (r['starred'] as int? ?? 0) == 1,
-              preview: r['preview'] as String?,
-            ))
+        .map(
+          (r) => ChatSession(
+            id: r['id'] as String,
+            createdAt: DateTime.parse(r['created_at'] as String),
+            title: r['title'] as String?,
+            appId: r['app_id'] as String?,
+            starred: (r['starred'] as int? ?? 0) == 1,
+            preview: r['preview'] as String?,
+          ),
+        )
         .toList();
   }
 
@@ -142,19 +134,24 @@ class ChatStore {
       where.add('chat_session_id = ?');
       args.add(chatSessionId);
     }
-    final sql = 'SELECT * FROM chat_messages'
+    final sql =
+        'SELECT * FROM chat_messages'
         '${where.isEmpty ? '' : ' WHERE ${where.join(' AND ')}'}'
         ' ORDER BY created_at ASC LIMIT ? OFFSET ?';
-    args..add(limit)..add(offset);
+    args
+      ..add(limit)
+      ..add(offset);
     final rows = _db.db.select(sql, args);
     return rows
-        .map((r) => ChatMessage(
-              id: r['id'] as String,
-              role: r['role'] as String,
-              text: r['text'] as String,
-              createdAt: DateTime.parse(r['created_at'] as String),
-              chatSessionId: r['chat_session_id'] as String?,
-            ))
+        .map(
+          (r) => ChatMessage(
+            id: r['id'] as String,
+            role: r['role'] as String,
+            text: r['text'] as String,
+            createdAt: DateTime.parse(r['created_at'] as String),
+            chatSessionId: r['chat_session_id'] as String?,
+          ),
+        )
         .toList();
   }
 
@@ -167,14 +164,10 @@ class ChatStore {
   }
 
   /// Prior turns as role/content pairs for the LLM context window.
-  List<Map<String, String>> contextMessages({String? chatSessionId, int limit = 20}) =>
-      messages(chatSessionId: chatSessionId, limit: limit)
-          .map((m) => {
-                'role': m.role == 'ai' ? 'assistant' : 'user',
-                'content': m.text,
-              })
-          .toList();
+  List<Map<String, String>> contextMessages({String? chatSessionId, int limit = 20}) => messages(
+    chatSessionId: chatSessionId,
+    limit: limit,
+  ).map((m) => {'role': m.role == 'ai' ? 'assistant' : 'user', 'content': m.text}).toList();
 
-  String toBase64Json(Map<String, dynamic> m) =>
-      base64Encode(utf8.encode(jsonEncode(m)));
+  String toBase64Json(Map<String, dynamic> m) => base64Encode(utf8.encode(jsonEncode(m)));
 }
