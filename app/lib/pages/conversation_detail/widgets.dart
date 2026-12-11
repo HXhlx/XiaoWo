@@ -1,4 +1,3 @@
-import 'package:omi/services/experiments/experimental_design.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 import 'package:flutter/material.dart';
 
@@ -656,6 +655,35 @@ class GetAppsWidgets extends StatelessWidget {
   }
 }
 
+/// A one-line place for a recording whose coordinates have no geocoded name:
+/// the on-phone backend stores a place without geocoding, so there is no
+/// street address to show and no map tile to fetch. Owner decision 2026-12-11:
+/// phone-mic conversations record where they were made, coordinates stay on
+/// the device, and the detail page shows them as a short line.
+class _CoordinateLine extends StatelessWidget {
+  const _CoordinateLine({required this.geolocation});
+
+  final Geolocation geolocation;
+
+  @override
+  Widget build(BuildContext context) {
+    final lat = geolocation.latitude;
+    final lon = geolocation.longitude;
+    if (lat == null || lon == null) return const SizedBox.shrink();
+    final place = '${lat.toStringAsFixed(4)}, ${lon.toStringAsFixed(4)}';
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        place,
+        style: OmiType.subhead.copyWith(color: OmiColors.textTertiary),
+        key: const ValueKey('conversation-location-coordinates'),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+}
+
 class GetGeolocationWidgets extends StatelessWidget {
   const GetGeolocationWidgets({super.key});
 
@@ -684,75 +712,75 @@ class GetGeolocationWidgets extends StatelessWidget {
     return Selector<ConversationDetailProvider, Geolocation?>(
       selector: (context, provider) {
         if (provider.conversation.discarded) return null;
-        final geolocation = provider.conversation.geolocation;
-        // Experimental design: a place with no name is not shown at all, instead of a map
-        // captioned "Unknown location".
-        if (ExperimentalDesign.enabled && (geolocation?.address ?? '').trim().isEmpty) return null;
-        return geolocation;
+        return provider.conversation.geolocation;
       },
       builder: (context, geolocation, child) {
+        if (geolocation == null) return const SizedBox.shrink();
+        // Coordinates from the on-phone backend carry no geocoded address
+        // (nothing leaves the device), so show a one-line place instead of the
+        // map captioned "Unknown location".
+        final named = (geolocation.address ?? '').trim().isNotEmpty;
+        if (!named) return _CoordinateLine(geolocation: geolocation);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: geolocation == null
-              ? []
-              : [
-                  const SizedBox(height: 12),
-                  GestureDetector(
-                    onTap: () async {
-                      MapsUtil.launchMap(geolocation.latitude!, geolocation.longitude!);
-                    },
-                    child: ClipRRect(
-                      borderRadius: OmiRadius.lgAll,
-                      child: SizedBox(
-                        height: 200,
-                        child: Stack(
-                          children: [
-                            // Map Image — served by the backend static-map
-                            // proxy through the shared preview widget; offline
-                            // or on failure it renders the pin-dot canvas.
-                            OmiMapPreview(
-                              key: const ValueKey('conversation_location_map'),
-                              pins: [OmiMapPin(latitude: geolocation.latitude!, longitude: geolocation.longitude!)],
-                              backgroundColor: OmiColors.surface2,
+          children: [
+            const SizedBox(height: 12),
+            GestureDetector(
+              onTap: () async {
+                MapsUtil.launchMap(geolocation.latitude!, geolocation.longitude!);
+              },
+              child: ClipRRect(
+                borderRadius: OmiRadius.lgAll,
+                child: SizedBox(
+                  height: 200,
+                  child: Stack(
+                    children: [
+                      // Map Image — served by the backend static-map
+                      // proxy through the shared preview widget; offline
+                      // or on failure it renders the pin-dot canvas.
+                      OmiMapPreview(
+                        key: const ValueKey('conversation_location_map'),
+                        pins: [OmiMapPin(latitude: geolocation.latitude!, longitude: geolocation.longitude!)],
+                        backgroundColor: OmiColors.surface2,
+                      ),
+                      // Gradient blur overlay from bottom
+                      Positioned(
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        child: Container(
+                          height: 80,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.bottomCenter,
+                              end: Alignment.topCenter,
+                              colors: [Colors.black.withValues(alpha: 0.6), Colors.black.withValues(alpha: 0.0)],
                             ),
-                            // Gradient blur overlay from bottom
-                            Positioned(
-                              bottom: 0,
-                              left: 0,
-                              right: 0,
-                              child: Container(
-                                height: 80,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.bottomCenter,
-                                    end: Alignment.topCenter,
-                                    colors: [Colors.black.withValues(alpha: 0.6), Colors.black.withValues(alpha: 0.0)],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            // Location text at bottom left
-                            Positioned(
-                              bottom: 16,
-                              left: 16,
-                              right: 16,
-                              child: Text(
-                                _getShortAddress(context, geolocation.address?.decodeString),
-                                style: OmiType.subhead.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  shadows: const [Shadow(offset: Offset(0, 1), blurRadius: 2, color: Colors.black)],
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
+                      // Location text at bottom left
+                      Positioned(
+                        bottom: 16,
+                        left: 16,
+                        right: 16,
+                        child: Text(
+                          _getShortAddress(context, geolocation.address?.decodeString),
+                          style: OmiType.subhead.copyWith(
+                            fontWeight: FontWeight.w500,
+                            shadows: const [Shadow(offset: Offset(0, 1), blurRadius: 2, color: Colors.black)],
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 16),
-                ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
         );
       },
     );
