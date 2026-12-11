@@ -576,6 +576,12 @@ class Api {
         final lines = entry.value;
         final vector = await _speakerPrint(surface, audio, lines);
         if (vector == null) continue;
+        // D-B7d-1: the diarize/voiceprint pass runs after the upload reply, so a
+        // conversation deleted while _speakerPrint was awaited would otherwise
+        // get its cluster print re-written into a row that no longer exists
+        // (the tablet's orphan at 09:06). Re-check the conversation right before
+        // the write and skip if it is gone.
+        if (_conversations.get(conversationId) == null) return;
         final start = lines.first.start;
         final end = lines.last.end;
         final talk = lines.fold<double>(0, (a, s) => a + (s.end - s.start));
@@ -1647,6 +1653,26 @@ class Api {
           ? selectMergeTarget(_conversations.mergeCandidates(startedAt, finishedAt), start: startedAt, end: finishedAt)
           : null;
       final targetId = candidate == null || candidate.id == id ? id : candidate.id;
+      // D-B7d-2: segments are deduped by their WAL files' identity. The phone
+      // ondevice runner can re-hand the same WAL to this lane (a from-segments
+      // retry, or a re-drain after the earlier conversation was deleted), and
+      // the old path appended its lines a second time — the B7d A+B+C capture
+      // showed "今天我把停在楼下那辆自行车…" twice at two offsets. A file already
+      // merged into a conversation is skipped; only files not yet seen append
+      // their segments (and their audio reference).
+      final audioPaths = (body['audio_paths'] as List? ?? const [])
+          .whereType<String>()
+          .where((p) => p.isNotEmpty)
+          .toList();
+      final newWalPaths = <String>[
+        for (final p in audioPaths)
+          if (!_walFileAlreadyMerged(p, targetId)) p,
+      ];
+      // A path-carrying upload whose every file already merged is a pure retry:
+      // nothing to append, so return the same row untouched.
+      if (audioPaths.isNotEmpty && newWalPaths.isEmpty) {
+        return _json({'id': targetId, 'status': 'completed', 'discarded': false});
+      }
       if (bodyId == null || bodyId.isEmpty || _conversations.get(targetId) == null) {
         // Where the capture joined an existing conversation, extend (not
         // replace) its bounds rather than turning the row into two fragments.
@@ -1730,14 +1756,40 @@ class Api {
               ),
         ]);
       }
+      // D-B7c-2 (remaining): the row must cover every segment it stores — the
+      // client's finished_at can trail the last segment's end (tablet 此手机 A:
+      // 137.88 s vs 138.72 s). Settle finished_at to started_at + max(end), so
+      // finished_at is never earlier than the transcript's last line.
+      final settled = _conversations.get(targetId);
+      if (settled != null) {
+        final ends = [for (final s in _conversations.segments(targetId)) s.end];
+        final fixedFinish = settleFinishedAt(settled.startedAt, settled.finishedAt ?? settled.startedAt, ends);
+        if (settled.finishedAt == null || fixedFinish.isAfter(settled.finishedAt!)) {
+          _conversations.upsert(
+            Conversation(
+              id: settled.id,
+              startedAt: settled.startedAt,
+              finishedAt: fixedFinish,
+              status: settled.status,
+              source: settled.source,
+              language: settled.language,
+              title: settled.title,
+              visibility: settled.visibility,
+              discarded: settled.discarded,
+            ),
+          );
+        }
+      }
       // D-B7b-5: the on-device phone lane now hands us the WAL files it
       // transcribed. Reference them (no second copy) so the conversation has
       // audio for `audio_files`/`recording`, diarization and voiceprints while
       // the app keeps the WAL under its own retention; the row is dropped when
       // the file is gone. A path-less upload (desktop) keeps no audio, as before.
-      final audioPaths = (body['audio_paths'] as List? ?? const []).whereType<String>().where((p) => p.isNotEmpty);
-      for (final p in audioPaths) {
+      // D-B7d-2: only files not already merged contribute a reference; the file
+      // ledger records each so a re-hand of the same WAL skips it next time.
+      for (final p in newWalPaths) {
         _conversations.appendConversationAudio(targetId, Uint8List(0), sampleRate: 16000, codec: 'wal', sourcePath: p);
+        _rememberWalFileMerged(p, targetId);
       }
       await _applyDiarization(targetId);
       await _autoLabelSpeakers(targetId);
@@ -2155,6 +2207,41 @@ class Api {
         'sync_file',
         DateTime.now().toIso8601String(),
         jsonEncode({'conversation_id': conversationId, 'job_id': jobId}),
+      ],
+    );
+  }
+
+  /// Whether the on-device lane already merged this WAL file into [conversationId].
+  /// The from-segments dedupe (D-B7d-2) keys on the WAL file so a re-hand of the
+  /// same file never appends its segments or audio a second time. Serving only
+  /// while the conversation still exists: once it is deleted the file becomes
+  /// transcribable again (mirrors _syncFileAlreadyHandled).
+  bool _walFileAlreadyMerged(String path, String conversationId) {
+    if (path.isEmpty) return false;
+    final rows = _db.db.select('SELECT payload FROM sync_ledger WHERE id = ? AND kind = ?', [
+      'wal_file:$path',
+      'sync_file',
+    ]);
+    if (rows.isEmpty) return false;
+    try {
+      final payload = jsonDecode(rows.first['payload'] as String) as Map;
+      final cid = payload['conversation_id'] as String?;
+      if (cid != conversationId) return false;
+      return _db.db.select('SELECT 1 FROM conversations WHERE id = ?', [cid]).isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void _rememberWalFileMerged(String path, String conversationId) {
+    _db.db.execute(
+      'INSERT INTO sync_ledger (id, kind, created_at, payload) VALUES (?, ?, ?, ?) '
+      'ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
+      [
+        'wal_file:$path',
+        'sync_file',
+        DateTime.now().toIso8601String(),
+        jsonEncode({'conversation_id': conversationId}),
       ],
     );
   }
