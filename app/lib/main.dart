@@ -29,6 +29,7 @@ import 'package:omi/utils/first_run_launch.dart';
 import 'package:omi/utils/reliability_experiments.dart';
 import 'package:omi/services/account_cutover/account_cutover_runtime.dart';
 import 'package:omi/widgets/bluetooth_guidance_listener.dart';
+import 'package:omi/widgets/dismiss_keyboard_tap_area.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:opus_dart/opus_dart.dart';
@@ -760,8 +761,16 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 child: KeyedSubtree(key: ValueKey(brightness), child: child!),
               );
               final guidedContent = BluetoothGuidanceListener(child: content);
+              // Global "tap a blank area to dismiss the keyboard" (机主 2026-12-11
+              // 傍晚). Sits above the root Navigator so every route goes through
+              // it: the whole app hides the keyboard on an empty-tap without each
+              // page needing a handler. translucent (not opaque) keeps every
+              // inner tap target winning; see the widget's doc comment.
+              final keyboardDismissingContent = DismissKeyboardTapArea(child: guidedContent);
               return ExperimentalDesignScope(
-                child: PlatformService.isIOS ? RageClickContextTracker(child: guidedContent) : guidedContent,
+                child: PlatformService.isIOS
+                    ? RageClickContextTracker(child: keyboardDismissingContent)
+                    : keyboardDismissingContent,
               );
             },
             home: TalkerWrapper(
