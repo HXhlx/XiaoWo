@@ -77,10 +77,7 @@ class ConversationPipeline {
         geolocation: conv.geolocation,
       ),
     );
-    _conversations.setStructured(conversationId, {
-      ...notes,
-      'apps_results': appResults,
-    });
+    _conversations.setStructured(conversationId, {...notes, 'apps_results': appResults});
 
     return PipelineResult(
       conversationId: conversationId,
@@ -93,10 +90,7 @@ class ConversationPipeline {
   /// Runs one conversation-processing app on demand (the `reprocess?app_id=`
   /// path) and folds its result into `structured.apps_results`. Returns the
   /// new entry, or null when the app is unknown or the call fails.
-  Future<Map<String, dynamic>?> processApp(
-    String conversationId,
-    String appId,
-  ) async {
+  Future<Map<String, dynamic>?> processApp(String conversationId, String appId) async {
     final conv = _conversations.get(conversationId);
     if (conv == null) return null;
     final transcript = _transcriptText(conv);
@@ -112,10 +106,7 @@ class ConversationPipeline {
         if (r is Map && r['app_id'] != appId) Map<String, dynamic>.from(r),
       result,
     ];
-    _conversations.setStructured(conversationId, {
-      ...existing,
-      'apps_results': merged,
-    });
+    _conversations.setStructured(conversationId, {...existing, 'apps_results': merged});
     return result;
   }
 
@@ -132,10 +123,7 @@ class ConversationPipeline {
     return out;
   }
 
-  Future<Map<String, dynamic>?> _runApp(
-    Map<String, dynamic> app,
-    String transcript,
-  ) async {
+  Future<Map<String, dynamic>?> _runApp(Map<String, dynamic> app, String transcript) async {
     try {
       final reply = await _llm.complete([
         {'role': 'system', 'content': _appPrompt(app)},
@@ -180,10 +168,7 @@ class ConversationPipeline {
     }
   }
 
-  Future<List<Memory>> _memories(
-    String transcript,
-    String conversationId,
-  ) async {
+  Future<List<Memory>> _memories(String transcript, String conversationId) async {
     List<String> facts;
     try {
       final reply = await _llm.complete([
@@ -196,9 +181,7 @@ class ConversationPipeline {
     }
     final created = <Memory>[];
     // Batch-embed all facts at once — one engine pass, not N.
-    final texts = [for (final f in facts) f.trim()]
-        .where((t) => t.isNotEmpty)
-        .toList();
+    final texts = [for (final f in facts) f.trim()].where((t) => t.isNotEmpty).toList();
     List<List<double>>? vectors;
     if (_embed != null && texts.isNotEmpty) {
       try {
@@ -222,10 +205,7 @@ class ConversationPipeline {
     return created;
   }
 
-  List<ActionItem> _actionItems(
-    Map<String, dynamic> notes,
-    String conversationId,
-  ) {
+  List<ActionItem> _actionItems(Map<String, dynamic> notes, String conversationId) {
     final raw = notes['action_items'];
     if (raw is! List) return const [];
     final created = <ActionItem>[];
@@ -245,9 +225,8 @@ class ConversationPipeline {
     return created;
   }
 
-  static String _transcriptText(Conversation c) => (c.transcript ?? const [])
-      .map((s) => '${s.isUser ? '用户' : s.speaker}: ${s.text}')
-      .join('\n');
+  static String _transcriptText(Conversation c) =>
+      (c.transcript ?? const []).map((s) => '${s.isUser ? '用户' : s.speaker}: ${s.text}').join('\n');
 
   /// Tolerates fenced code blocks and surrounding prose: takes the outermost
   /// `{...}`.
@@ -278,12 +257,7 @@ class ConversationPipeline {
 }
 
 class PipelineResult {
-  PipelineResult({
-    required this.conversationId,
-    required this.processed,
-    this.memories = 0,
-    this.actionItems = 0,
-  });
+  PipelineResult({required this.conversationId, required this.processed, this.memories = 0, this.actionItems = 0});
 
   final String conversationId;
   final bool processed;

@@ -17,11 +17,7 @@ void main() {
 
   tearDown(() => db.close());
 
-  Future<Map<String, dynamic>> request_(
-    String method,
-    String path, {
-    Object? body,
-  }) async {
+  Future<Map<String, dynamic>> request_(String method, String path, {Object? body}) async {
     final req = Request(
       method,
       Uri.parse('http://localhost$path'),
@@ -35,10 +31,8 @@ void main() {
   }
 
   Future<Map<String, dynamic>> get(String p) => request_('GET', p);
-  Future<Map<String, dynamic>> post(String p, {Object? body}) =>
-      request_('POST', p, body: body);
-  Future<Map<String, dynamic>> patch(String p, {Object? body}) =>
-      request_('PATCH', p, body: body);
+  Future<Map<String, dynamic>> post(String p, {Object? body}) => request_('POST', p, body: body);
+  Future<Map<String, dynamic>> patch(String p, {Object? body}) => request_('PATCH', p, body: body);
   Future<Map<String, dynamic>> del(String p) => request_('DELETE', p);
 
   test('health and v1/health answer', () async {
@@ -61,13 +55,7 @@ void main() {
         'language': 'zh',
         'transcript_segments': [
           {'text': '你好', 'is_user': true, 'start': 0.0, 'end': 1.0},
-          {
-            'text': '今天开会',
-            'is_user': false,
-            'start': 1.0,
-            'end': 2.0,
-            'speaker': 'SPEAKER_01',
-          },
+          {'text': '今天开会', 'is_user': false, 'start': 1.0, 'end': 2.0, 'speaker': 'SPEAKER_01'},
         ],
       },
     );
@@ -190,18 +178,10 @@ void main() {
         'transcript_segments': [
           {'text': '删', 'is_user': true, 'start': 0.0, 'end': 1.0},
         ],
-        'geolocation': {
-          'latitude': 1.0,
-          'longitude': 2.0,
-          'capture_source': 'current_position',
-        },
+        'geolocation': {'latitude': 1.0, 'longitude': 2.0, 'capture_source': 'current_position'},
       },
     );
-    expect(
-      ((await get('/v1/conversations/ondevice-del'))['body']
-          as Map)['geolocation'],
-      isNotNull,
-    );
+    expect(((await get('/v1/conversations/ondevice-del'))['body'] as Map)['geolocation'], isNotNull);
     expect((await del('/v1/conversations/ondevice-del'))['status'], 204);
     expect((await get('/v1/conversations/ondevice-del'))['status'], 404);
   });
