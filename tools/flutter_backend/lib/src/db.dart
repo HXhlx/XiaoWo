@@ -33,7 +33,8 @@ class LocalDb {
       visibility TEXT DEFAULT 'private',
       transcript_mode TEXT,
       structured TEXT,
-      discarded INTEGER DEFAULT 0
+      discarded INTEGER DEFAULT 0,
+      geolocation TEXT
     );
     CREATE TABLE IF NOT EXISTS transcript_segments (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -147,8 +148,19 @@ class LocalDb {
     // `apps.card` holds the full app JSON for rows the user registered (an
     // MCP server, a marketplace entry) instead of the seeded name/description
     // pair. Added after the table shipped, so existing stores need the ALTER.
-    final cols = _db.select('PRAGMA table_info(apps)').map((r) => r['name'] as String).toSet();
-    if (!cols.contains('card')) _db.execute('ALTER TABLE apps ADD COLUMN card TEXT');
+    final cols = _db
+        .select('PRAGMA table_info(apps)')
+        .map((r) => r['name'] as String)
+        .toSet();
+    if (!cols.contains('card'))
+      _db.execute('ALTER TABLE apps ADD COLUMN card TEXT');
+    // Conversation place (owner decision 2026-12-11). Existing rows stay null.
+    final convCols = _db
+        .select('PRAGMA table_info(conversations)')
+        .map((r) => r['name'] as String)
+        .toSet();
+    if (!convCols.contains('geolocation'))
+      _db.execute('ALTER TABLE conversations ADD COLUMN geolocation TEXT');
   }
 
   void close() => _db.close();

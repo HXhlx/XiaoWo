@@ -24,11 +24,18 @@ Uint8List walFrames(List<List<int>> frames) {
   return bytes;
 }
 
-Uint8List multipart(Iterable<({String filename, Uint8List bytes})> files, {String boundary = 'test-boundary'}) {
+Uint8List multipart(
+  Iterable<({String filename, Uint8List bytes})> files, {
+  String boundary = 'test-boundary',
+}) {
   final b = BytesBuilder();
   for (final f in files) {
     b.add(utf8.encode('--$boundary\r\n'));
-    b.add(utf8.encode('content-disposition: form-data; name="files"; filename="${f.filename}"\r\n'));
+    b.add(
+      utf8.encode(
+        'content-disposition: form-data; name="files"; filename="${f.filename}"\r\n',
+      ),
+    );
     b.add(utf8.encode('content-type: application/octet-stream\r\n\r\n'));
     b.add(f.bytes);
     b.add(utf8.encode('\r\n'));
@@ -53,14 +60,22 @@ class _FakeStt implements SttSurface {
   final List<Uint8List> seenPcm = [];
 
   @override
-  Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
+  Future<SttResult> transcribePcm(
+    Uint8List pcm16, {
+    int sampleRate = 16000,
+    int channels = 1,
+    String? language,
+  }) async {
     seenPcm.add(pcm16);
     if (failure != null) throw failure!;
     return SttResult(text: text, language: 'zh', segments: segments);
   }
 
   @override
-  Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async => throw SttException('not used');
+  Future<SttResult> transcribeMultipart(
+    Uint8List body,
+    String contentType,
+  ) async => throw SttException('not used');
 }
 
 /// Fake opus: every frame decodes to 20ms of PCM16 filled with the frame's
@@ -78,14 +93,32 @@ void main() {
   late Handler handler;
   late _FakeStt stt;
 
-  Future<Map<String, dynamic>> sendRaw(String method, String path, Uint8List body, String contentType) async {
-    final req = Request(method, Uri.parse('http://localhost$path'), body: body, headers: {'content-type': contentType});
+  Future<Map<String, dynamic>> sendRaw(
+    String method,
+    String path,
+    Uint8List body,
+    String contentType, {
+    Map<String, String> headers = const {},
+  }) async {
+    final req = Request(
+      method,
+      Uri.parse('http://localhost$path'),
+      body: body,
+      headers: {'content-type': contentType, ...headers},
+    );
     final res = await handler(req);
     final text = await res.readAsString();
-    return {'status': res.statusCode, 'body': text.isEmpty ? null : jsonDecode(text)};
+    return {
+      'status': res.statusCode,
+      'body': text.isEmpty ? null : jsonDecode(text),
+    };
   }
 
-  Future<Map<String, dynamic>> sendJson(String method, String path, Object? body) async {
+  Future<Map<String, dynamic>> sendJson(
+    String method,
+    String path,
+    Object? body,
+  ) async {
     final req = Request(
       method,
       Uri.parse('http://localhost$path'),
@@ -94,7 +127,10 @@ void main() {
     );
     final res = await handler(req);
     final text = await res.readAsString();
-    return {'status': res.statusCode, 'body': text.isEmpty ? null : jsonDecode(text)};
+    return {
+      'status': res.statusCode,
+      'body': text.isEmpty ? null : jsonDecode(text),
+    };
   }
 
   setUp(() async {
@@ -110,7 +146,10 @@ void main() {
     final a = Uint8List.fromList([0x00, 0x01, 0xFF, 0xFE, 0x00, 0x7F]);
     final b = Uint8List.fromList([0xFF, 0xFF, 0x00, 0x10, 0x20]);
     final files = parseMultipartFiles(
-      multipart([(filename: 'wal_a.bin', bytes: a), (filename: 'wal_b.bin', bytes: b)]),
+      multipart([
+        (filename: 'wal_a.bin', bytes: a),
+        (filename: 'wal_b.bin', bytes: b),
+      ]),
       'multipart/form-data; boundary=test-boundary',
     );
     expect(files.map((f) => f.filename), ['wal_a.bin', 'wal_b.bin']);
@@ -119,7 +158,10 @@ void main() {
   });
 
   test('multipart parse rejects a non-multipart body', () {
-    expect(() => parseMultipartFiles(Uint8List(0), 'application/octet-stream'), throwsFormatException);
+    expect(
+      () => parseMultipartFiles(Uint8List(0), 'application/octet-stream'),
+      throwsFormatException,
+    );
   });
 
   test('framed WAL decode round-trips and rejects truncation', () {
@@ -134,140 +176,195 @@ void main() {
     expect(decoded[1], isEmpty);
     expect(decoded[2], [0xAB, 0xCD]);
 
-    expect(() => parseWalFrames(Uint8List.fromList([0x03, 0x00, 0x00])), throwsFormatException);
-    expect(() => parseWalFrames(Uint8List.fromList([0x02, 0x00, 0x00, 0x00, 0xAA])), throwsFormatException);
+    expect(
+      () => parseWalFrames(Uint8List.fromList([0x03, 0x00, 0x00])),
+      throwsFormatException,
+    );
+    expect(
+      () => parseWalFrames(Uint8List.fromList([0x02, 0x00, 0x00, 0x00, 0xAA])),
+      throwsFormatException,
+    );
   });
 
-  test('upload decodes opus frames to PCM in order and mints a conversation', () async {
-    final fileA = walFrames([
-      [0xAB],
-      [0xFF, 0x00],
-    ]);
-    final fileB = walFrames([
-      [0x0C],
-    ]);
-    final res = await sendRaw(
-      'POST',
-      '/v2/sync-local-files',
-      multipart([(filename: 'wal_a.bin', bytes: fileA), (filename: 'wal_b.bin', bytes: fileB)]),
-      'multipart/form-data; boundary=test-boundary',
-    );
-    expect(res['status'], 202);
-    final start = res['body'] as Map;
-    expect(start['job_id'], startsWith('sync-'));
-    expect(start['status'], 'queued');
-    expect(start['total_files'], 2);
-    expect(start['total_segments'], 4);
+  test(
+    'upload decodes opus frames to PCM in order and mints a conversation',
+    () async {
+      final fileA = walFrames([
+        [0xAB],
+        [0xFF, 0x00],
+      ]);
+      final fileB = walFrames([
+        [0x0C],
+      ]);
+      final res = await sendRaw(
+        'POST',
+        '/v2/sync-local-files',
+        multipart([
+          (filename: 'wal_a.bin', bytes: fileA),
+          (filename: 'wal_b.bin', bytes: fileB),
+        ]),
+        'multipart/form-data; boundary=test-boundary',
+      );
+      expect(res['status'], 202);
+      final start = res['body'] as Map;
+      expect(start['job_id'], startsWith('sync-'));
+      expect(start['status'], 'queued');
+      expect(start['total_files'], 2);
+      expect(start['total_segments'], 4);
 
-    // PCM concat order: file A frame1(0xAB) then frame2(0xFF), file B 0x0C.
-    expect(stt.seenPcm.first[0], 0xAB);
-    expect(stt.seenPcm.first[639], 0xAB);
-    expect(stt.seenPcm.first[640], 0xFF);
-    expect(stt.seenPcm.first[1279], 0xFF);
-    expect(stt.seenPcm.last.length, 640);
+      // PCM concat order: file A frame1(0xAB) then frame2(0xFF), file B 0x0C.
+      expect(stt.seenPcm.first[0], 0xAB);
+      expect(stt.seenPcm.first[639], 0xAB);
+      expect(stt.seenPcm.first[640], 0xFF);
+      expect(stt.seenPcm.first[1279], 0xFF);
+      expect(stt.seenPcm.last.length, 640);
 
-    final jobId = start['job_id'] as String;
-    final poll = await sendJson('GET', '/v2/sync-local-files/$jobId', null);
-    expect(poll['status'], 200);
-    final status = poll['body'] as Map;
-    expect(status['job_id'], jobId);
-    expect(status['status'], 'completed');
-    expect(status['total_segments'], 4);
-    expect(status['successful_segments'], 4);
-    expect(status['failed_segments'], 0);
-    final result = status['result'] as Map;
-    expect((result['new_memories'] as List).length, 2);
-    expect(result['updated_memories'], isEmpty);
-    expect(result['errors'], isEmpty);
+      final jobId = start['job_id'] as String;
+      final poll = await sendJson('GET', '/v2/sync-local-files/$jobId', null);
+      expect(poll['status'], 200);
+      final status = poll['body'] as Map;
+      expect(status['job_id'], jobId);
+      expect(status['status'], 'completed');
+      expect(status['total_segments'], 4);
+      expect(status['successful_segments'], 4);
+      expect(status['failed_segments'], 0);
+      final result = status['result'] as Map;
+      expect((result['new_memories'] as List).length, 2);
+      expect(result['updated_memories'], isEmpty);
+      expect(result['errors'], isEmpty);
 
-    for (final id in result['new_memories'] as List) {
-      final conv = await sendJson('GET', '/v1/conversations/$id', null);
-      expect(conv['status'], 200);
-      final segs = (conv['body'] as Map)['transcript_segments'] as List;
-      expect(segs.length, 2);
-      expect((segs.first as Map)['text'], '甲');
-      expect((segs.last as Map)['speaker'], '00');
-      expect((conv['body'] as Map)['source'], 'phone');
-    }
+      for (final id in result['new_memories'] as List) {
+        final conv = await sendJson('GET', '/v1/conversations/$id', null);
+        expect(conv['status'], 200);
+        final segs = (conv['body'] as Map)['transcript_segments'] as List;
+        expect(segs.length, 2);
+        expect((segs.first as Map)['text'], '甲');
+        expect((segs.last as Map)['speaker'], '00');
+        expect((conv['body'] as Map)['source'], 'phone');
+      }
 
-    // One conversation per file, both derived from distinct WAL filenames.
-    final ids = (result['new_memories'] as List).toSet();
-    expect(ids.length, 2);
-    expect(walConversationId('wal_a.bin') == walConversationId('wal_b.bin'), isFalse);
+      // One conversation per file, both derived from distinct WAL filenames.
+      final ids = (result['new_memories'] as List).toSet();
+      expect(ids.length, 2);
+      expect(
+        walConversationId('wal_a.bin') == walConversationId('wal_b.bin'),
+        isFalse,
+      );
 
-    // Unknown job ids are 404, not 500.
-    expect((await sendJson('GET', '/v2/sync-local-files/sync-nope', null))['status'], 404);
-  });
+      // Unknown job ids are 404, not 500.
+      expect(
+        (await sendJson(
+          'GET',
+          '/v2/sync-local-files/sync-nope',
+          null,
+        ))['status'],
+        404,
+      );
+    },
+  );
 
-  test('an explicit conversation_id continues one conversation across files', () async {
-    final fileA = walFrames([
-      [0x11],
-    ]);
-    final fileB = walFrames([
-      [0x22],
-    ]);
-    final res = await sendRaw(
-      'POST',
-      '/v2/sync-local-files?conversation_id=conv-1',
-      multipart([(filename: 'wal_a.bin', bytes: fileA), (filename: 'wal_b.bin', bytes: fileB)]),
-      'multipart/form-data; boundary=test-boundary',
-    );
-    expect(res['status'], 202);
-    final jobId = ((res['body'] as Map)['job_id']) as String;
-    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
-    expect((poll['result'] as Map)['new_memories'], ['conv-1']);
+  test(
+    'an explicit conversation_id continues one conversation across files',
+    () async {
+      final fileA = walFrames([
+        [0x11],
+      ]);
+      final fileB = walFrames([
+        [0x22],
+      ]);
+      final res = await sendRaw(
+        'POST',
+        '/v2/sync-local-files?conversation_id=conv-1',
+        multipart([
+          (filename: 'wal_a.bin', bytes: fileA),
+          (filename: 'wal_b.bin', bytes: fileB),
+        ]),
+        'multipart/form-data; boundary=test-boundary',
+      );
+      expect(res['status'], 202);
+      final jobId = ((res['body'] as Map)['job_id']) as String;
+      final poll =
+          (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body']
+              as Map;
+      expect((poll['result'] as Map)['new_memories'], ['conv-1']);
 
-    final conv = (await sendJson('GET', '/v1/conversations/conv-1', null))['body'] as Map;
-    final segs = conv['transcript_segments'] as List;
-    expect(segs.length, 4);
-    // File B's segments continue after file A's last end (offset 2.0).
-    expect((segs[2] as Map)['start'], 2.0);
-    expect((segs[3] as Map)['end'], 4.0);
+      final conv =
+          (await sendJson('GET', '/v1/conversations/conv-1', null))['body']
+              as Map;
+      final segs = conv['transcript_segments'] as List;
+      expect(segs.length, 4);
+      // File B's segments continue after file A's last end (offset 2.0).
+      expect((segs[2] as Map)['start'], 2.0);
+      expect((segs[3] as Map)['end'], 4.0);
 
-    // A second upload under the same id appends instead of minting.
-    final more = await sendRaw(
-      'POST',
-      '/v2/sync-local-files?conversation_id=conv-1',
-      multipart([
-        (
-          filename: 'wal_c.bin',
-          bytes: walFrames([
-            [0x33],
-          ]),
-        ),
-      ]),
-      'multipart/form-data; boundary=test-boundary',
-    );
-    final jobId2 = ((more['body'] as Map)['job_id']) as String;
-    final poll2 = (await sendJson('GET', '/v2/sync-local-files/$jobId2', null))['body'] as Map;
-    expect((poll2['result'] as Map)['updated_memories'], ['conv-1']);
-    expect((poll2['result'] as Map)['new_memories'], isEmpty);
-    final conv2 = (await sendJson('GET', '/v1/conversations/conv-1', null))['body'] as Map;
-    expect((conv2['transcript_segments'] as List).length, 6);
-    // File C's segments continue after the 4.0s that already existed.
-    expect(((conv2['transcript_segments'] as List).last as Map)['start'], 5.0);
-    expect(((conv2['transcript_segments'] as List).last as Map)['end'], 6.0);
-  });
+      // A second upload under the same id appends instead of minting.
+      final more = await sendRaw(
+        'POST',
+        '/v2/sync-local-files?conversation_id=conv-1',
+        multipart([
+          (
+            filename: 'wal_c.bin',
+            bytes: walFrames([
+              [0x33],
+            ]),
+          ),
+        ]),
+        'multipart/form-data; boundary=test-boundary',
+      );
+      final jobId2 = ((more['body'] as Map)['job_id']) as String;
+      final poll2 =
+          (await sendJson('GET', '/v2/sync-local-files/$jobId2', null))['body']
+              as Map;
+      expect((poll2['result'] as Map)['updated_memories'], ['conv-1']);
+      expect((poll2['result'] as Map)['new_memories'], isEmpty);
+      final conv2 =
+          (await sendJson('GET', '/v1/conversations/conv-1', null))['body']
+              as Map;
+      expect((conv2['transcript_segments'] as List).length, 6);
+      // File C's segments continue after the 4.0s that already existed.
+      expect(
+        ((conv2['transcript_segments'] as List).last as Map)['start'],
+        5.0,
+      );
+      expect(((conv2['transcript_segments'] as List).last as Map)['end'], 6.0);
+    },
+  );
 
   test('a corrupt WAL file is counted into errors and the batch reports partial failure', () async {
     final good = walFrames([
       [0x55],
     ]);
-    final corrupt = Uint8List.fromList([0x0A, 0x00, 0x00, 0x00, 0x01, 0x02]); // truncated payload
+    final corrupt = Uint8List.fromList([
+      0x0A,
+      0x00,
+      0x00,
+      0x00,
+      0x01,
+      0x02,
+    ]); // truncated payload
     final res = await sendRaw(
       'POST',
       '/v2/sync-local-files',
-      multipart([(filename: 'good.bin', bytes: good), (filename: 'corrupt.bin', bytes: corrupt)]),
+      multipart([
+        (filename: 'good.bin', bytes: good),
+        (filename: 'corrupt.bin', bytes: corrupt),
+      ]),
       'multipart/form-data; boundary=test-boundary',
     );
     expect(res['status'], 202);
     final jobId = ((res['body'] as Map)['job_id']) as String;
-    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    final poll =
+        (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body']
+            as Map;
     // The client retries a partial failure and keeps its WAL; a `completed`
     // here would mark the corrupt file synced and lose it silently.
     expect(poll['status'], 'partial_failure');
     expect(poll['failed_segments'], 1);
-    expect(poll['successful_segments'], 2, reason: 'the good file landed both its segments');
+    expect(
+      poll['successful_segments'],
+      2,
+      reason: 'the good file landed both its segments',
+    );
     expect(poll['reason_code'], isNull);
     final result = poll['result'] as Map;
     expect(result['failed_segments'], 1);
@@ -285,51 +382,67 @@ void main() {
       'multipart/form-data; boundary=test-boundary',
     );
     final jobId2 = ((res2['body'] as Map)['job_id']) as String;
-    final poll2 = (await sendJson('GET', '/v2/sync-local-files/$jobId2', null))['body'] as Map;
+    final poll2 =
+        (await sendJson('GET', '/v2/sync-local-files/$jobId2', null))['body']
+            as Map;
     expect(poll2['status'], 'failed');
     expect(poll2['reason_code'], 'sync_invalid_audio');
   });
 
-  test('a missing STT channel fails the job as retryable, never completed', () async {
-    stt.failure = SttException('sensevoice model not downloaded');
-    final res = await sendRaw(
-      'POST',
-      '/v2/sync-local-files',
-      multipart([
-        (
-          filename: 'wal_a.bin',
-          bytes: walFrames([
-            [0x55],
-          ]),
-        ),
-      ]),
-      'multipart/form-data; boundary=test-boundary',
-    );
-    expect(res['status'], 202);
-    final jobId = ((res['body'] as Map)['job_id']) as String;
-    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
-    expect(poll['status'], 'failed');
-    expect(poll['reason_code'], 'stt_unavailable');
-    expect(poll['failed_segments'], 1);
-    expect((poll['result'] as Map)['new_memories'], isEmpty);
-  });
+  test(
+    'a missing STT channel fails the job as retryable, never completed',
+    () async {
+      stt.failure = SttException('sensevoice model not downloaded');
+      final res = await sendRaw(
+        'POST',
+        '/v2/sync-local-files',
+        multipart([
+          (
+            filename: 'wal_a.bin',
+            bytes: walFrames([
+              [0x55],
+            ]),
+          ),
+        ]),
+        'multipart/form-data; boundary=test-boundary',
+      );
+      expect(res['status'], 202);
+      final jobId = ((res['body'] as Map)['job_id']) as String;
+      final poll =
+          (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body']
+              as Map;
+      expect(poll['status'], 'failed');
+      expect(poll['reason_code'], 'stt_unavailable');
+      expect(poll['failed_segments'], 1);
+      expect((poll['result'] as Map)['new_memories'], isEmpty);
+    },
+  );
 
   test('silence never reaches STT and never mints a conversation', () async {
     final res = await sendRaw(
       'POST',
       '/v2/sync-local-files',
       multipart([
-        (filename: 'quiet.bin', bytes: walFrames([List.filled(40, 0x00), List.filled(40, 0x00)])),
+        (
+          filename: 'quiet.bin',
+          bytes: walFrames([List.filled(40, 0x00), List.filled(40, 0x00)]),
+        ),
       ]),
       'multipart/form-data; boundary=test-boundary',
     );
     expect(res['status'], 202);
     final jobId = ((res['body'] as Map)['job_id']) as String;
-    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    final poll =
+        (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body']
+            as Map;
     expect(poll['status'], 'completed');
     expect(poll['skipped_silence'], 1);
     expect(poll['failed_segments'], 0);
-    expect(poll['successful_segments'], 1, reason: 'a handled file is complete, not pending');
+    expect(
+      poll['successful_segments'],
+      1,
+      reason: 'a handled file is complete, not pending',
+    );
     expect((poll['result'] as Map)['new_memories'], isEmpty);
     expect(stt.seenPcm, isEmpty, reason: 'STT is skipped outright for silence');
     expect((await sendJson('GET', '/v1/conversations', null))['body'], isEmpty);
@@ -353,7 +466,12 @@ void main() {
       'multipart/form-data; boundary=test-boundary',
     );
     final quietPoll =
-        (await sendJson('GET', '/v2/sync-local-files/${((quiet['body'] as Map)['job_id'])}', null))['body'] as Map;
+        (await sendJson(
+              'GET',
+              '/v2/sync-local-files/${((quiet['body'] as Map)['job_id'])}',
+              null,
+            ))['body']
+            as Map;
     expect(quietPoll['skipped_silence'], 1);
     expect((quietPoll['result'] as Map)['new_memories'], isEmpty);
 
@@ -372,73 +490,121 @@ void main() {
       'multipart/form-data; boundary=test-boundary',
     );
     final loudPoll =
-        (await sendJson('GET', '/v2/sync-local-files/${((loud['body'] as Map)['job_id'])}', null))['body'] as Map;
+        (await sendJson(
+              'GET',
+              '/v2/sync-local-files/${((loud['body'] as Map)['job_id'])}',
+              null,
+            ))['body']
+            as Map;
     expect(loudPoll['skipped_silence'], 0);
     expect((loudPoll['result'] as Map)['new_memories'], hasLength(1));
   });
 
-  test('punctuation-only transcript is skipped even over speech-level audio', () async {
-    // Speech-level (0x55 = 21845 > the filler floor), but SenseVoice returned
-    // only a period for a silent window: no words means no conversation.
-    stt.text = '。';
-    stt.segments = [SttSegment(text: '。', start: 0.0, end: 1.0)];
-    final res = await sendRaw(
-      'POST',
-      '/v2/sync-local-files',
-      multipart([
-        (
-          filename: 'punct-only.bin',
-          bytes: walFrames([
-            [0x55],
-          ]),
-        ),
-      ]),
-      'multipart/form-data; boundary=test-boundary',
-    );
-    final poll =
-        (await sendJson('GET', '/v2/sync-local-files/${((res['body'] as Map)['job_id'])}', null))['body'] as Map;
-    expect(poll['skipped_silence'], 1);
-    expect((poll['result'] as Map)['new_memories'], isEmpty);
-    expect(stt.seenPcm, hasLength(1), reason: 'STT ran (not silence); the words gate drops the result');
-    expect((await sendJson('GET', '/v1/conversations', null))['body'], isEmpty);
-  });
-
-  test('a re-sent file is recognised by name and skipped, never duplicated', () async {
-    final file = walFrames([
-      [0x33],
-    ]);
-    Future<Map> upload() async {
+  test(
+    'punctuation-only transcript is skipped even over speech-level audio',
+    () async {
+      // Speech-level (0x55 = 21845 > the filler floor), but SenseVoice returned
+      // only a period for a silent window: no words means no conversation.
+      stt.text = '。';
+      stt.segments = [SttSegment(text: '。', start: 0.0, end: 1.0)];
       final res = await sendRaw(
         'POST',
         '/v2/sync-local-files',
-        multipart([(filename: 'wal_retry.bin', bytes: file)]),
+        multipart([
+          (
+            filename: 'punct-only.bin',
+            bytes: walFrames([
+              [0x55],
+            ]),
+          ),
+        ]),
         'multipart/form-data; boundary=test-boundary',
       );
-      return (await sendJson('GET', '/v2/sync-local-files/${((res['body'] as Map)['job_id'])}', null))['body'] as Map;
-    }
+      final poll =
+          (await sendJson(
+                'GET',
+                '/v2/sync-local-files/${((res['body'] as Map)['job_id'])}',
+                null,
+              ))['body']
+              as Map;
+      expect(poll['skipped_silence'], 1);
+      expect((poll['result'] as Map)['new_memories'], isEmpty);
+      expect(
+        stt.seenPcm,
+        hasLength(1),
+        reason: 'STT ran (not silence); the words gate drops the result',
+      );
+      expect(
+        (await sendJson('GET', '/v1/conversations', null))['body'],
+        isEmpty,
+      );
+    },
+  );
 
-    final first = await upload();
-    final conversationId = ((first['result'] as Map)['new_memories'] as List).single as String;
-    expect(
-      ((await sendJson('GET', '/v1/conversations/$conversationId', null))['body'] as Map)['transcript_segments'],
-      hasLength(2),
-    );
+  test(
+    'a re-sent file is recognised by name and skipped, never duplicated',
+    () async {
+      final file = walFrames([
+        [0x33],
+      ]);
+      Future<Map> upload() async {
+        final res = await sendRaw(
+          'POST',
+          '/v2/sync-local-files',
+          multipart([(filename: 'wal_retry.bin', bytes: file)]),
+          'multipart/form-data; boundary=test-boundary',
+        );
+        return (await sendJson(
+              'GET',
+              '/v2/sync-local-files/${((res['body'] as Map)['job_id'])}',
+              null,
+            ))['body']
+            as Map;
+      }
 
-    // The client retries a batch whose sibling failed; this file comes again.
-    final again = await upload();
-    expect(again['status'], 'completed');
-    expect(again['duplicate_segments'], 1);
-    expect((again['result'] as Map)['new_memories'], isEmpty);
-    expect((again['result'] as Map)['updated_memories'], isEmpty);
-    expect(stt.seenPcm, hasLength(1), reason: 'a duplicate is not transcribed a second time');
-    final body = (await sendJson('GET', '/v1/conversations/$conversationId', null))['body'] as Map;
-    expect(body['transcript_segments'], hasLength(2), reason: 'the transcript is not appended to itself');
+      final first = await upload();
+      final conversationId =
+          ((first['result'] as Map)['new_memories'] as List).single as String;
+      expect(
+        ((await sendJson(
+              'GET',
+              '/v1/conversations/$conversationId',
+              null,
+            ))['body']
+            as Map)['transcript_segments'],
+        hasLength(2),
+      );
 
-    // Once the user deletes it, a re-sent file may be transcribed again.
-    await sendJson('DELETE', '/v1/conversations/$conversationId', null);
-    final afterDelete = await upload();
-    expect((afterDelete['result'] as Map)['new_memories'], [conversationId]);
-  });
+      // The client retries a batch whose sibling failed; this file comes again.
+      final again = await upload();
+      expect(again['status'], 'completed');
+      expect(again['duplicate_segments'], 1);
+      expect((again['result'] as Map)['new_memories'], isEmpty);
+      expect((again['result'] as Map)['updated_memories'], isEmpty);
+      expect(
+        stt.seenPcm,
+        hasLength(1),
+        reason: 'a duplicate is not transcribed a second time',
+      );
+      final body =
+          (await sendJson(
+                'GET',
+                '/v1/conversations/$conversationId',
+                null,
+              ))['body']
+              as Map;
+      expect(
+        body['transcript_segments'],
+        hasLength(2),
+        reason: 'the transcript is not appended to itself',
+      );
+
+      // Once the user deletes it, a re-sent file may be transcribed again.
+      await sendJson('DELETE', '/v1/conversations/$conversationId', null);
+      final afterDelete = await upload();
+      expect((afterDelete['result'] as Map)['new_memories'], [conversationId]);
+    },
+  );
 
   test('a synced conversation is home_step ready on get and list, before any notes', () async {
     final res = await sendRaw(
@@ -455,15 +621,25 @@ void main() {
       'multipart/form-data; boundary=test-boundary',
     );
     final jobId = ((res['body'] as Map)['job_id']) as String;
-    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
-    final id = ((poll['result'] as Map)['new_memories'] as List).single as String;
+    final poll =
+        (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body']
+            as Map;
+    final id =
+        ((poll['result'] as Map)['new_memories'] as List).single as String;
 
-    final got = (await sendJson('GET', '/v1/conversations/$id', null))['body'] as Map;
+    final got =
+        (await sendJson('GET', '/v1/conversations/$id', null))['body'] as Map;
     expect(got['title'], isNull, reason: 'no LLM card: no title to show');
     expect(got['home_step'], 'ready');
 
-    final list = (await sendJson('GET', '/v1/conversations?limit=50', null))['body'] as List;
-    expect((list.first as Map)['home_step'], 'ready', reason: 'the list read omits transcripts yet still knows');
+    final list =
+        (await sendJson('GET', '/v1/conversations?limit=50', null))['body']
+            as List;
+    expect(
+      (list.first as Map)['home_step'],
+      'ready',
+      reason: 'the list read omits transcripts yet still knows',
+    );
   });
 
   test('energy and hallucination shape: pure rules', () {
@@ -491,25 +667,71 @@ void main() {
     expect(isSilentEnergy(speech), isFalse);
 
     // Loudest-second rule: a click in otherwise dead audio is not speech level.
-    final click = measurePcm16Energy(pcmOf([for (var i = 0; i < 16000; i++) i < 80 ? 600 : 0]));
+    final click = measurePcm16Energy(
+      pcmOf([for (var i = 0; i < 16000; i++) i < 80 ? 600 : 0]),
+    );
     expect(click.meanAbs, 3);
     expect(click.loudestSecondMeanAbs, 3);
     expect(isSilentEnergy(click), isTrue);
 
-    for (final noise in ['.', '。', 'Yeah.', 'The.', '我。', '嗯嗯。', 'Umm,', '', 'oh', 'no', 'a', '呃。']) {
-      expect(isHallucinationShaped(noise), isTrue, reason: '"$noise" is noise-shaped');
+    for (final noise in [
+      '.',
+      '。',
+      'Yeah.',
+      'The.',
+      '我。',
+      '嗯嗯。',
+      'Umm,',
+      '',
+      'oh',
+      'no',
+      'a',
+      '呃。',
+    ]) {
+      expect(
+        isHallucinationShaped(noise),
+        isTrue,
+        reason: '"$noise" is noise-shaped',
+      );
     }
-    for (final real in ['今天下午三点开会。', 'Hello world', '好的谢谢', 'Turn left here', 'See you tomorrow', '是的是的']) {
-      expect(isHallucinationShaped(real), isFalse, reason: '"$real" is an utterance');
+    for (final real in [
+      '今天下午三点开会。',
+      'Hello world',
+      '好的谢谢',
+      'Turn left here',
+      'See you tomorrow',
+      '是的是的',
+    ]) {
+      expect(
+        isHallucinationShaped(real),
+        isFalse,
+        reason: '"$real" is an utterance',
+      );
     }
 
     expect(isNoiseHallucination(muted, '我。'), isTrue);
-    expect(isNoiseHallucination(speech, '我。'), isFalse, reason: 'a said word is kept even when short');
+    expect(
+      isNoiseHallucination(speech, '我。'),
+      isFalse,
+      reason: 'a said word is kept even when short',
+    );
     expect(isNoiseHallucination(speech, '今天下午三点开会。'), isFalse);
 
-    expect(syncFailureReasonCode([SyncFileFailure.sttUnavailable]), 'stt_unavailable');
-    expect(syncFailureReasonCode([SyncFileFailure.invalidInput]), 'sync_invalid_audio');
-    expect(syncFailureReasonCode([SyncFileFailure.sttUnavailable, SyncFileFailure.other]), 'sync_failed');
+    expect(
+      syncFailureReasonCode([SyncFileFailure.sttUnavailable]),
+      'stt_unavailable',
+    );
+    expect(
+      syncFailureReasonCode([SyncFileFailure.invalidInput]),
+      'sync_invalid_audio',
+    );
+    expect(
+      syncFailureReasonCode([
+        SyncFileFailure.sttUnavailable,
+        SyncFileFailure.other,
+      ]),
+      'sync_failed',
+    );
     expect(syncFailureReasonCode([]), 'sync_failed');
   });
 
@@ -535,7 +757,74 @@ void main() {
     );
     expect(res['status'], 202);
     final jobId = ((res['body'] as Map)['job_id']) as String;
-    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    final poll =
+        (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body']
+            as Map;
     expect((poll['result'] as Map)['new_memories'], ['manifest-conv']);
+  });
+
+  test(
+    'the upload geolocation header is stored on the conversation and read back',
+    () async {
+      final res = await sendRaw(
+        'POST',
+        '/v2/sync-local-files',
+        multipart([
+          (
+            filename: 'wal_a.bin',
+            bytes: walFrames([
+              [0xAB],
+            ]),
+          ),
+        ]),
+        'multipart/form-data; boundary=test-boundary',
+        headers: {
+          'x-omi-conversation-geolocation': jsonEncode({
+            'latitude': 30.5728,
+            'longitude': 104.0668,
+            'accuracy': 10,
+            'captured_at': '2026-12-11T10:00:00.000Z',
+            'capture_source': 'current_position',
+          }),
+        },
+      );
+      expect(res['status'], 202);
+      final jobId = ((res['body'] as Map)['job_id']) as String;
+      final poll =
+          (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body']
+              as Map;
+      final id = ((poll['result'] as Map)['new_memories'] as List).first;
+      final conv =
+          (await sendJson('GET', '/v1/conversations/$id', null))['body'] as Map;
+      final geo = conv['geolocation'] as Map;
+      expect(geo['latitude'], 30.5728);
+      expect(geo['longitude'], 104.0668);
+      expect(geo['capture_source'], 'current_position');
+    },
+  );
+
+  test('an upload without a location stores an empty geolocation', () async {
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'wal_a.bin',
+          bytes: walFrames([
+            [0xCD],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    expect(res['status'], 202);
+    final jobId = ((res['body'] as Map)['job_id']) as String;
+    final poll =
+        (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body']
+            as Map;
+    final id = ((poll['result'] as Map)['new_memories'] as List).first;
+    final conv =
+        (await sendJson('GET', '/v1/conversations/$id', null))['body'] as Map;
+    expect(conv['geolocation'], isNull);
   });
 }

@@ -13,15 +13,16 @@ class TranscriptSegment {
     this.personId,
   });
 
-  factory TranscriptSegment.fromJson(Map<String, dynamic> j) => TranscriptSegment(
-    text: j['text'] as String,
-    isUser: j['is_user'] as bool,
-    start: (j['start'] as num).toDouble(),
-    end: (j['end'] as num).toDouble(),
-    speaker: j['speaker'] as String? ?? 'SPEAKER_00',
-    speakerId: j['speaker_id'] as int?,
-    personId: j['person_id'] as String?,
-  );
+  factory TranscriptSegment.fromJson(Map<String, dynamic> j) =>
+      TranscriptSegment(
+        text: j['text'] as String,
+        isUser: j['is_user'] as bool,
+        start: (j['start'] as num).toDouble(),
+        end: (j['end'] as num).toDouble(),
+        speaker: j['speaker'] as String? ?? 'SPEAKER_00',
+        speakerId: j['speaker_id'] as int?,
+        personId: j['person_id'] as String?,
+      );
 
   final String text;
   final bool isUser;
@@ -65,21 +66,34 @@ class Conversation {
     this.appResults,
     this.suggestedSummarizationApps,
     this.homeStep,
+    this.geolocation,
   });
 
   factory Conversation.fromJson(Map<String, dynamic> j) => Conversation(
     id: j['id'] as String,
     startedAt: DateTime.parse(j['started_at'] as String),
-    finishedAt: j['finished_at'] == null ? null : DateTime.parse(j['finished_at'] as String),
+    finishedAt: j['finished_at'] == null
+        ? null
+        : DateTime.parse(j['finished_at'] as String),
     status: j['status'] as String? ?? 'processing',
     source: j['source'] as String? ?? 'desktop',
     language: j['language'] as String? ?? 'zh',
     title: j['title'] as String?,
     visibility: j['visibility'] as String? ?? 'private',
-    transcript: (j['transcript'] as List?)?.map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>)).toList(),
-    photos: (j['photos'] as List?)?.whereType<Map>().map((e) => Map<String, Object?>.from(e)).toList() ?? const [],
+    transcript: (j['transcript'] as List?)
+        ?.map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    photos:
+        (j['photos'] as List?)
+            ?.whereType<Map>()
+            .map((e) => Map<String, Object?>.from(e))
+            .toList() ??
+        const [],
     discarded: j['discarded'] as bool? ?? false,
     homeStep: j['home_step'] as String?,
+    geolocation: j['geolocation'] is Map
+        ? Map<String, dynamic>.from(j['geolocation'] as Map)
+        : null,
   );
 
   final String id;
@@ -123,6 +137,11 @@ class Conversation {
   /// row shows as still transcribing.
   final String? homeStep;
 
+  /// The recording's place (`Geolocation` JSON: latitude, longitude, altitude,
+  /// accuracy, captured_at, capture_source). Null for older conversations and
+  /// for recordings made without a location. It never leaves the phone.
+  final Map<String, dynamic>? geolocation;
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'started_at': startedAt.toIso8601String(),
@@ -133,17 +152,21 @@ class Conversation {
     'language': language,
     if (title != null) 'title': title,
     'visibility': visibility,
-    if (transcript != null) 'transcript': transcript!.map((s) => s.toJson()).toList(),
-    'transcript_segments': transcript?.map((s) => s.toJson()).toList() ?? const <Object>[],
+    if (transcript != null)
+      'transcript': transcript!.map((s) => s.toJson()).toList(),
+    'transcript_segments':
+        transcript?.map((s) => s.toJson()).toList() ?? const <Object>[],
     if (photos.isNotEmpty) 'photos': photos,
     'discarded': discarded,
     'structured': structured ?? <String, dynamic>{},
     // Local-build defaults that client UI reads and tolerates missing.
     'apps_results': appResults ?? <Object>[],
-    if (suggestedSummarizationApps != null) 'suggested_summarization_apps': suggestedSummarizationApps,
+    if (suggestedSummarizationApps != null)
+      'suggested_summarization_apps': suggestedSummarizationApps,
     'audio_files': audioFile == null ? <Object>[] : [audioFile],
     'recording': audioFile != null,
     if (conversationAudio != null) 'conversation_audio': conversationAudio,
     if (homeStep != null) 'home_step': homeStep,
+    'geolocation': geolocation,
   };
 }
