@@ -23,9 +23,6 @@ import 'package:omi/pages/held_audio/held_audio_cards.dart';
 import 'package:omi/pages/held_audio/held_audio_views.dart';
 import 'package:omi/pages/settings/fair_use_page.dart';
 import 'package:omi/pages/settings/transcription_settings_page.dart';
-import 'package:omi/pages/paywall/paywall_router.dart';
-import 'package:omi/pages/settings/widgets/plans_sheet.dart';
-import 'package:omi/pages/settings/widgets/plans/contextual_plans.dart';
 import 'package:omi/pages/settings/widgets/usage/usage_chart.dart';
 import 'package:omi/pages/settings/widgets/usage/usage_stat_tile.dart';
 import 'package:omi/providers/usage_provider.dart';
@@ -37,10 +34,10 @@ import 'package:omi/utils/billing_price.dart';
 import 'package:omi/utils/other/temp.dart';
 
 class UsagePage extends StatefulWidget {
+  // Kept for callers outside this change's file set; this fork opens no purchase flow.
   final bool showUpgradeDialog;
 
-  /// Surface id used when [showUpgradeDialog] opens the plans sheet.
-  /// The usage-page upgrade button always reports `usage_page`.
+  /// Kept for callers outside this change's file set; no paywall opens now.
   final String paywallSource;
   @visibleForTesting
   final bool debugSkipFetch;
@@ -49,14 +46,10 @@ class UsagePage extends StatefulWidget {
   @visibleForTesting
   final int? debugTooltipIndex;
 
-  /// Skip the paywall experiment and open the plans sheet itself: the web variant's fallback
-  /// path, so a dead page never loops back into itself.
-  final bool forceNativePaywall;
   const UsagePage({
     super.key,
     this.showUpgradeDialog = false,
     this.paywallSource = 'usage_page',
-    this.forceNativePaywall = false,
     this.debugSkipFetch = false,
     this.debugNow,
     this.debugTooltipIndex,
@@ -71,11 +64,6 @@ class _UsagePageState extends State<UsagePage> with TickerProviderStateMixin, Wi
   final List<GlobalKey> _screenshotKeys = List.generate(4, (_) => GlobalKey());
   final GlobalKey _shareButtonKey = GlobalKey();
   UsageMetric _selectedMetric = UsageMetric.words;
-  late AnimationController _waveController;
-  late AnimationController _notesController;
-  late AnimationController _arrowController;
-  late Animation<double> _arrowAnimation;
-  String selectedPlan = 'yearly'; // 'yearly' or 'monthly'
   Map<String, dynamic>? _fairUseStatus;
 
   Future<void> _loadFairUseStatus() async {
@@ -89,11 +77,6 @@ class _UsagePageState extends State<UsagePage> with TickerProviderStateMixin, Wi
     } catch (_) {
       // Silently ignore — banner simply won't appear
     }
-  }
-
-  Future<void> _loadAvailablePlans() async {
-    final provider = context.read<UsageProvider>();
-    await provider.loadAvailablePlans();
   }
 
   Future<void> _shareUsage() async {
@@ -322,27 +305,12 @@ class _UsagePageState extends State<UsagePage> with TickerProviderStateMixin, Wi
     WidgetsBinding.instance.addObserver(this);
     _tabController = TabController(length: 4, vsync: this);
     _tabController.addListener(_handleTabSelection);
-    _waveController = AnimationController(duration: const Duration(milliseconds: 18000), vsync: this)..repeat();
-    _notesController = AnimationController(duration: const Duration(milliseconds: 36000), vsync: this)..repeat();
-
-    _arrowController = AnimationController(duration: const Duration(milliseconds: 600), vsync: this)
-      ..repeat(reverse: true);
-
-    _arrowAnimation = Tween<double>(
-      begin: 0,
-      end: 4,
-    ).animate(CurvedAnimation(parent: _arrowController, curve: Curves.easeInOut));
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (widget.debugSkipFetch) return;
       context.read<UsageProvider>().fetchUsageStats(period: 'today');
       context.read<UsageProvider>().fetchSubscription();
-      _loadAvailablePlans();
       _loadFairUseStatus();
-      if (widget.showUpgradeDialog && context.read<UsageProvider>().showSubscriptionUI) {
-        // The opener already emitted Paywall Opened with this source.
-        _showPlansSheet(source: widget.paywallSource, trackOpen: false);
-      }
     });
   }
 
@@ -351,9 +319,6 @@ class _UsagePageState extends State<UsagePage> with TickerProviderStateMixin, Wi
     WidgetsBinding.instance.removeObserver(this);
     _tabController.removeListener(_handleTabSelection);
     _tabController.dispose();
-    _waveController.dispose();
-    _notesController.dispose();
-    _arrowController.dispose();
     super.dispose();
   }
 
@@ -495,29 +460,6 @@ class _UsagePageState extends State<UsagePage> with TickerProviderStateMixin, Wi
             child: Text(planLabel, style: OmiType.footnote.copyWith(fontWeight: FontWeight.w700)),
           )
         : Text(planLabel, style: OmiType.headline);
-    final managePlan = Semantics(
-      button: true,
-      child: InkWell(
-        onTap: () => _showPlansSheet(source: 'usage_page', trackOpen: true),
-        borderRadius: OmiRadius.smAll,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 44),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  context.l10n.managePlan,
-                  style: OmiType.subhead.copyWith(color: OmiColors.textSecondary),
-                ),
-              ),
-              const SizedBox(width: OmiSpacing.xxs),
-              Icon(Icons.chevron_right, color: OmiColors.textSecondary, size: 20),
-            ],
-          ),
-        ),
-      ),
-    );
 
     return Container(
       margin: const EdgeInsets.only(bottom: OmiSpacing.sm),
@@ -530,58 +472,12 @@ class _UsagePageState extends State<UsagePage> with TickerProviderStateMixin, Wi
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // At the accessibility text sizes the badge and Manage Plan stack, so the plan name is not
-          // squeezed to one letter per line.
-          if (isPaid && MediaQuery.textScalerOf(context).scale(1) >= 1.6)
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [badge, managePlan])
-          else
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(child: badge),
-                if (isPaid) managePlan,
-              ],
-            ),
+          badge,
           if (!isPaid) ...[
             const SizedBox(height: OmiSpacing.xxs),
             Text(context.l10n.basicPlanDescription, style: OmiType.footnote.copyWith(color: OmiColors.textSecondary)),
-            const SizedBox(height: OmiSpacing.md),
-            OmiButton(
-              label: context.l10n.upgrade,
-              labelStyle: OmiType.callout.copyWith(fontFamily: 'Roboto', fontWeight: FontWeight.w600),
-              expand: true,
-              onPressed: () => _showPlansSheet(source: 'usage_page', trackOpen: true),
-            ),
           ],
         ],
-      ),
-    );
-  }
-
-  Future<void> _showPlansSheet({required String source, required bool trackOpen}) async {
-    if (!context.read<UsageProvider>().showSubscriptionUI) {
-      return;
-    }
-    if (!widget.forceNativePaywall && await PaywallRouter.openVariant(context, source: source, trackOpen: trackOpen)) {
-      return;
-    }
-    if (!mounted) return;
-    if (trackOpen) {
-      final plan = context.read<UsageProvider>().subscription?.subscription.plan.wireName ?? 'unknown';
-      PlatformManager.instance.analytics.paywallOpened(source, currentPlan: plan);
-    }
-    final title = await plansSheetTitle(context);
-    if (!mounted || !context.read<UsageProvider>().showSubscriptionUI) return;
-    showOmiSheet(
-      context: context,
-      title: title,
-      padding: EdgeInsets.zero,
-      builder: (context) => PlansSheet(
-        waveController: _waveController,
-        notesController: _notesController,
-        arrowController: _arrowController,
-        arrowAnimation: _arrowAnimation,
-        analyticsSource: source,
       ),
     );
   }
@@ -681,7 +577,6 @@ class _UsagePageState extends State<UsagePage> with TickerProviderStateMixin, Wi
             padding: const EdgeInsets.fromLTRB(OmiSpacing.md, OmiSpacing.md, OmiSpacing.md, OmiSpacing.xl),
             children: [
               _buildSubscriptionInfo(context, provider),
-              const BudgetUpsellBanner(),
               _buildFairUseBanner(),
               if (stats == null)
                 const OmiLoadingState()

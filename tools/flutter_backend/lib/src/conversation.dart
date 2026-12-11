@@ -65,6 +65,7 @@ class Conversation {
     this.appResults,
     this.suggestedSummarizationApps,
     this.homeStep,
+    this.geolocation,
   });
 
   factory Conversation.fromJson(Map<String, dynamic> j) => Conversation(
@@ -80,6 +81,7 @@ class Conversation {
     photos: (j['photos'] as List?)?.whereType<Map>().map((e) => Map<String, Object?>.from(e)).toList() ?? const [],
     discarded: j['discarded'] as bool? ?? false,
     homeStep: j['home_step'] as String?,
+    geolocation: j['geolocation'] is Map ? Map<String, dynamic>.from(j['geolocation'] as Map) : null,
   );
 
   final String id;
@@ -123,6 +125,11 @@ class Conversation {
   /// row shows as still transcribing.
   final String? homeStep;
 
+  /// The recording's place (`Geolocation` JSON: latitude, longitude, altitude,
+  /// accuracy, captured_at, capture_source). Null for older conversations and
+  /// for recordings made without a location. It never leaves the phone.
+  final Map<String, dynamic>? geolocation;
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'started_at': startedAt.toIso8601String(),
@@ -145,5 +152,6 @@ class Conversation {
     'recording': audioFile != null,
     if (conversationAudio != null) 'conversation_audio': conversationAudio,
     if (homeStep != null) 'home_step': homeStep,
+    'geolocation': geolocation,
   };
 }

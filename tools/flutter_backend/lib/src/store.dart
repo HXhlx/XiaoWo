@@ -18,13 +18,13 @@ class ConversationStore {
   void upsert(Conversation c) {
     _db.db.execute(
       'INSERT INTO conversations (id, started_at, finished_at, status, source, '
-      'language, title, visibility, structured, discarded) '
-      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
+      'language, title, visibility, structured, discarded, geolocation) '
+      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
       'ON CONFLICT(id) DO UPDATE SET started_at=excluded.started_at, '
       'finished_at=excluded.finished_at, status=excluded.status, '
       'source=excluded.source, language=excluded.language, title=excluded.title, '
       'visibility=excluded.visibility, structured=excluded.structured, '
-      'discarded=excluded.discarded',
+      'discarded=excluded.discarded, geolocation=excluded.geolocation',
       [
         c.id,
         c.startedAt.toIso8601String(),
@@ -36,6 +36,7 @@ class ConversationStore {
         c.visibility,
         null,
         c.discarded ? 1 : 0,
+        c.geolocation == null ? null : jsonEncode(c.geolocation),
       ],
     );
   }
@@ -118,7 +119,20 @@ class ConversationStore {
       appResults: _appResultsFrom(structured),
       suggestedSummarizationApps: _suggestedSummarizationApps(),
       homeStep: _homeStep(r['status'] as String?, transcript.isNotEmpty),
+      geolocation: _geolocationOf(r['geolocation'] as String?),
     );
+  }
+
+  /// Decodes the stored place, mapping `Geolocation.toJson()` back for the
+  /// wire (client `ServerConversation.geolocation`). Null for older rows.
+  static Map<String, dynamic>? _geolocationOf(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final decoded = jsonDecode(raw);
+      return decoded is Map<String, dynamic> ? decoded : null;
+    } on FormatException {
+      return null;
+    }
   }
 
   /// `home_step` for a completed conversation that owns a transcript: this
@@ -167,6 +181,7 @@ class ConversationStore {
         visibility: r['visibility'] as String? ?? 'private',
         discarded: (r['discarded'] as int? ?? 0) == 1,
         homeStep: _homeStep(r['status'] as String?, (r['segment_count'] as int? ?? 0) > 0),
+        geolocation: _geolocationOf(r['geolocation'] as String?),
       );
       return c;
     }).toList();

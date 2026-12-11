@@ -6,7 +6,6 @@ import 'package:omi/backend/schema/gen/payments_wire.g.dart' as wire;
 import 'package:omi/backend/schema/gen/subscription_usage_wire.g.dart' as subscription_wire;
 import 'package:omi/env/env.dart';
 import 'package:omi/utils/logger.dart';
-import 'package:omi/utils/storefront_region.dart';
 
 Future<Map<String, dynamic>?> createCheckoutSession({
   required String priceId,
@@ -248,7 +247,6 @@ Future<Map<String, dynamic>?> getAppSubscription(String appId) async {
 }
 
 Future<Map<String, dynamic>?> getAvailablePlans() async {
-  await loadPlayStorefrontRegion();
   var response = await makeApiCall(
     url: '${Env.apiBaseUrl}v1/payments/available-plans',
     headers: {'X-Omi-Billing-Currency': '1'},

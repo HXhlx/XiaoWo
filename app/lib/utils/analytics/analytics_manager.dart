@@ -249,9 +249,11 @@ class AnalyticsManager {
   static Future<void> init({Duration timeout = _initTimeout}) async {
     if (PhysicalQualification.enabled) return;
     _initStarted = true;
-    if (_adapter == null && Env.posthogApiKey != null) {
-      _adapter = PostHogAnalyticsAdapter(
-        apiKey: Env.posthogApiKey!,
+    // Local-only analytics: PostHog was removed with the external SDKs. The
+    // adapter answers flags from 小蜗's store and writes events to the local
+    // debug log, so it is always available.
+    if (_adapter == null) {
+      _adapter = LocalLogAnalyticsAdapter(
         omiFlags: () async => switch (await const OmiFlagsApi().getClientFlags()) {
           ApiSuccess(:final data) => {
               for (final f in data) f.key: (enabled: f.enabled, variant: f.variant, payloadJson: f.payloadJson),

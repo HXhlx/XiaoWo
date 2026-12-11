@@ -742,9 +742,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get remembering => 'Mengingat';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Kelola Paket';
 
   @override
@@ -762,14 +759,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get upgrade => 'Tingkatkan';
-
-  @override
-  String get upgradeToUnlimited => 'Tingkatkan ke Omi Pro';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Paket Anda mencakup $limit menit gratis per bulan. Tingkatkan untuk tanpa batas.';
-  }
 
   @override
   String get shareStatsMessage => 'Membagikan statistik 小蜗 saya! (omi.me - asisten AI yang selalu aktif)';
@@ -4405,9 +4394,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Peningkatan Anda ke paket tahunan sudah dijadwalkan';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Anda berada di Paket Tak Terbatas.';
-
-  @override
   String planEndedOn(String date) {
     return 'Paket Anda berakhir pada $date.\nBerlangganan lagi sekarang - Anda akan dikenakan biaya segera untuk periode penagihan baru.';
   }
@@ -4442,9 +4428,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Percakapan tak terbatas';
-
-  @override
   String get askOmiAnything => 'Tanya 小蜗 apa saja tentang hidup Anda';
 
   @override
@@ -4461,9 +4444,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Periksa koneksi Anda lalu coba lagi.';
-
-  @override
-  String get useFreePlan => 'Gunakan Paket Gratis';
 
   @override
   String get continueText => 'Lanjutkan';
@@ -12255,36 +12235,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Akun ini sedang dihapus. Masuk dengan akun lain, atau tunggu beberapa menit lalu coba lagi.';
 
   @override
-  String get onboardingSetupTitle => 'Menyiapkan 小蜗 Anda';
-
-  @override
-  String get onboardingSetupSubtitle => 'Beri 小蜗 waktu sejenak untuk personalisasi';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Menyiapkan ruang kerja Anda';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Menyesuaikan transkripsi dengan bahasa Anda';
-
-  @override
-  String get onboardingSetupStepMemory => 'Menyiapkan memori Anda';
-
-  @override
-  String get onboardingSetupStepDevices => 'Menghubungkan perangkat Anda';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Mempersonalisasi pengalaman Anda';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Apakah kamu menikmati 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Ya';
-
-  @override
-  String get onboardingRatingPromptNo => 'Tidak';
-
-  @override
   String get partialRecording => 'Rekaman sebagian';
 
   @override
@@ -13046,28 +12996,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get paywallRecommended => 'Direkomendasikan';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Lihat semua paket';
-
-  @override
-  String get paywallComparePlans => 'Lihat paket';
-
-  @override
-  String get paywallYourPlan => 'Paket Anda';
-
-  @override
   String get paywallNotNow => 'Nanti saja';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13206,9 +13135,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Jangan pernah melewatkan satu kata pun lagi.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13219,136 +13145,6 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/tahun',
-        'other': '/bulan',
-      },
-    );
-    return 'Gratis $days hari, lalu $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Begini cara kerja uji coba gratis Anda.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Unlimited ringkasan, disimpan selamanya';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Setiap percakapan menjadi ringkasan yang rapi dengan langkah selanjutnya, agar tidak ada yang terlewat.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Transkripsi terbaik di kelasnya';
-
-  @override
-  String get paywallTrialChipDetails => 'Menangkap lebih banyak detail';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Membedakan pembicara';
-
-  @override
-  String get paywallTrialChipNoise => 'Berfungsi di ruangan bising';
-
-  @override
-  String get paywallTrialChipAccents => 'Menangani aksen';
-
-  @override
-  String get paywallTrialChipJargon => 'Memahami jargon dan nama Anda';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Nama pembicara, terdeteksi otomatis';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Unlimited pertanyaan, di setiap percakapan';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Buat draf email tindak lanjut dari rapat ini.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Ada konflik dengan apa yang John katakan pada hari Selasa?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Temukan apa pun yang bisa memperlambat kita.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Berfungsi dengan aplikasi favorit Anda';
-
-  @override
-  String get paywallTrialTodayTitle => 'Hari Ini';
-
-  @override
-  String get paywallTrialTodayBody => 'Semua fitur di Pro terbuka.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days hari gratis';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days hari Omi Pro, dari kami.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return 'Dalam $days hari';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'Uji coba berakhir. Anda akan dikenakan biaya kecuali Anda membatalkan.';
-
-  @override
-  String get paywallTrialFeatureModels => 'Model AI terbaru';
-
-  @override
-  String get paywallTrialProofLabel => 'Kata mereka';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Unlimited Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Ditagih bulanan';
-
-  @override
-  String get paywallTrialBilledYearly => 'Ditagih tahunan';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Mulai dengan $price';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Punya kode Omi Pro? Masukkan di layar berikutnya.';
-
-  @override
-  String get paywallTrialCancelNote => 'Batalkan kapan saja. Tanpa biaya, tanpa penalti.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Belum siap untuk setahun penuh?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Mulai dengan paket bulanan saja. Gratis $days hari yang sama, lalu $price per bulan. Batalkan kapan saja.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Coba bulanan gratis';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Uji coba gratis $days hari Omi Pro Anda telah dimulai.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Batalkan kapan saja.';
 
   @override
   String get connectAnAgent => 'Hubungkan Agen';
@@ -14429,29 +14225,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Selesai? Tekan tombol lagi untuk mengirim.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Coba Omi Pro gratis selama $days hari';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Tambahkan kartu untuk mulai. Hari ini kamu tidak membayar apa pun.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return 'Setelah $days hari, paket berbayar dimulai dengan harga di bawah, kecuali kamu batalkan sebelumnya. Batalkan di Pengaturan > Paket & Penggunaan.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Ambil uji coba $days hari';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Mulai uji coba gratis $days hari';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Nyalakan 小蜗 kamu';
 
   @override
@@ -14459,9 +14232,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get walkthroughBackgroundRecordingNote => 'Selesai. 小蜗 akan terus merekam percakapanmu di latar belakang.';
-
-  @override
-  String get noThanks => 'Tidak, terima kasih';
 
   @override
   String get recapInTheBackground => 'Di latar belakang';
@@ -15519,9 +15289,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get couldNotStartRecording => 'Tidak bisa memulai perekaman.';
 
   @override
-  String get restorePurchasesFailed => 'Tidak bisa memeriksa paketmu.';
-
-  @override
   String get firmwareCheckFailed => 'Tidak bisa memeriksa pembaruan.';
 
   @override
@@ -15655,25 +15422,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Periksa';
-
-  @override
-  String get playManageSubscription => 'Kelola langganan';
-
-  @override
-  String get playBilledByGoogle => 'Ditagih oleh Google Play';
-
-  @override
-  String get playPurchasePending => 'Pembayaran tertunda. Omi Pro dimulai setelah Google Play mengonfirmasinya.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Pembelian Google Play ini milik akun 小蜗 lain.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'Kami belum bisa mengonfirmasi pembelian. Kami akan mencoba lagi otomatis.';
-
-  @override
-  String get playRenewalTerms =>
-      'Diperpanjang otomatis dengan harga yang ditampilkan sampai Anda membatalkan. Kelola atau batalkan kapan saja di Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'Tidak tersedia di Android';
@@ -16142,16 +15890,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get firstMemoryGotYourVoice => 'Suaramu sudah dikenali';
 
   @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/bln';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Hemat $percent%';
-  }
-
-  @override
   String get deviceOnboardingEndConversationSaved => 'Tersimpan. Percakapan baru dimulai.';
 
   @override
@@ -16305,11 +16043,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Lihat kata-kata Anda muncul saat Anda berbicara.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Jika mulai hari ini, tagihan pertama sekitar $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Hapus dari ponsel ini';

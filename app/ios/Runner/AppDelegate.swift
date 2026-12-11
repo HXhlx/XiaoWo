@@ -227,7 +227,6 @@ final class QuickActionsIconPatcher: NSObject {
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     let messenger = engineBridge.applicationRegistrar.messenger()
-    OmiPostHogSetup.register(messenger: messenger)
     FlutterMethodChannel(name: "com.omi/device_health_policy", binaryMessenger: messenger).setMethodCallHandler { call, result in
       guard call.method == "setPolicy", let args = call.arguments as? [String: Any], let epoch = args["epoch"] as? NSNumber else {
         result(FlutterMethodNotImplemented); return
@@ -324,10 +323,7 @@ final class QuickActionsIconPatcher: NSObject {
         }
         let info = Bundle.main.infoDictionary ?? [:]
         result([
-          "bundle_id": Bundle.main.bundleIdentifier ?? "",
-          "firebase_messaging_auto_init": info["FirebaseMessagingAutoInitEnabled"] ?? NSNull(),
-          "firebase_crashlytics_collection": info["FirebaseCrashlyticsCollectionEnabled"] ?? NSNull(),
-          "firebase_data_collection": info["FirebaseDataCollectionDefaultEnabled"] ?? NSNull()
+          "bundle_id": Bundle.main.bundleIdentifier ?? ""
         ])
       }
 
@@ -356,6 +352,12 @@ final class QuickActionsIconPatcher: NSObject {
           let bleHostApi = BleHostApiImpl(bleManager: OmiBleManager.shared)
           BleHostApiSetup.setUp(binaryMessenger: messenger, api: bleHostApi)
           NSLog("[OmiBle] BLE Pigeon APIs registered successfully")
+      }
+
+      // Foreground location (CLLocationManager). Foreground-only; replaces the geolocator plugin.
+      do {
+          let locationApi = LocationHostApiImpl()
+          LocationHostApiSetup.setUp(binaryMessenger: messenger, api: locationApi)
       }
 
       // Apple's accessory picker, migration and removal (iOS 18+; reports unsupported elsewhere).

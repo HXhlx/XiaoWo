@@ -741,9 +741,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get remembering => 'Meelde jätmine';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Halda plaani';
 
   @override
@@ -761,14 +758,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get upgrade => 'Uuenda';
-
-  @override
-  String get upgradeToUnlimited => 'Uuenda Omi Pro-le';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Teie plaan sisaldab $limit tasuta minutit kuus. Uuendage piiramatuks.';
-  }
 
   @override
   String get shareStatsMessage => 'Jagan oma 小蜗 statistikat! (omi.me - teie alati sees AI assistent)';
@@ -4396,9 +4385,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Teie täiendus aastasele plaanile on juba planeeritud';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Olete Piiramatul plaanil.';
-
-  @override
   String planEndedOn(String date) {
     return 'Teie plaan lõppes $date.\nTellige uuesti kohe - teilt võetakse kohe tasu uue arveldusperioodi eest.';
   }
@@ -4432,9 +4418,6 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Piiramatult vestlusi';
-
-  @override
   String get askOmiAnything => 'Küsige 小蜗lt kõike oma elu kohta';
 
   @override
@@ -4451,9 +4434,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Kontrolli ühendust ja proovi uuesti.';
-
-  @override
-  String get useFreePlan => 'Kasuta tasuta plaani';
 
   @override
   String get continueText => 'Jätka';
@@ -12243,36 +12223,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Seda kontot kustutatakse. Logi sisse teise kontoga või oota paar minutit ja proovi uuesti.';
 
   @override
-  String get onboardingSetupTitle => 'Sinu 小蜗 seadistamine';
-
-  @override
-  String get onboardingSetupSubtitle => 'Anna 小蜗le hetk kohandamiseks';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Sinu tööruumi ettevalmistamine';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Transkriptsiooni häälestamine sinu keelele';
-
-  @override
-  String get onboardingSetupStepMemory => 'Sinu mälu seadistamine';
-
-  @override
-  String get onboardingSetupStepDevices => 'Sinu seadmete ühendamine';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Sinu kogemuse isikupärastamine';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Kas 小蜗 meeldib sulle?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Jah';
-
-  @override
-  String get onboardingRatingPromptNo => 'Ei';
-
-  @override
   String get partialRecording => 'Osaline salvestus';
 
   @override
@@ -13032,28 +12982,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get paywallRecommended => 'Soovitatud';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Vaata kõiki plaane';
-
-  @override
-  String get paywallComparePlans => 'Vaata pakette';
-
-  @override
-  String get paywallYourPlan => 'Teie plaan';
-
-  @override
   String get paywallNotNow => 'Mitte praegu';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13191,9 +13120,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Ära jäta enam ühtegi sõna vahele.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13204,136 +13130,6 @@ class AppLocalizationsEt extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/aasta',
-        'other': '/kuu',
-      },
-    );
-    return '$days päeva tasuta, seejärel $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Nii töötab sinu tasuta prooviperiood.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Piiramatult kokkuvõtteid, hoitud igavesti';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Iga vestlusest saab selge kokkuvõte koos järgmiste sammudega, et midagi ei ununeks.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Parim transkriptsioon';
-
-  @override
-  String get paywallTrialChipDetails => 'Püüab kinni rohkem detaile';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Eristab kõnelejaid';
-
-  @override
-  String get paywallTrialChipNoise => 'Töötab mürarikkas keskkonnas';
-
-  @override
-  String get paywallTrialChipAccents => 'Tuleb toime aktsentidega';
-
-  @override
-  String get paywallTrialChipJargon => 'Tunneb sinu žargooni ja nimesid';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Kõnelejate nimed, tuvastatud automaatselt';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Piiramatult küsimusi, igas vestluses';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Koosta sellelt koosolekult järelmeil.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Kas on mingeid vastuolusid sellega, mida John teisipäeval ütles?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Leia kõik, mis võiks meid aeglustada.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Töötab sinu lemmikrakendustega';
-
-  @override
-  String get paywallTrialTodayTitle => 'Täna';
-
-  @override
-  String get paywallTrialTodayBody => 'Kõik Pro funktsioonid on avatud.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days tasuta päeva';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days päeva Omi Pro\'d, meie kulul.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return '$days päeva pärast';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'Prooviperiood lõpeb. Sulle esitatakse arve, kui sa ei tühista.';
-
-  @override
-  String get paywallTrialFeatureModels => 'Uusimad AI mudelid';
-
-  @override
-  String get paywallTrialProofLabel => 'Mida inimesed ütlevad';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Piiramatu Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Arveldatakse igakuiselt';
-
-  @override
-  String get paywallTrialBilledYearly => 'Arveldatakse iga-aastaselt';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Alusta hinnaga $price';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Kas sul on Omi Pro kood? Sisesta see järgmisel ekraanil.';
-
-  @override
-  String get paywallTrialCancelNote => 'Tühista igal ajal. Ei mingeid tasusid ega trahve.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Pole veel terveks aastaks valmis?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Alusta hoopis kuupaketiga. Samad $days päeva tasuta, seejärel $price kuus. Tühista igal ajal.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Proovi kuupaketti tasuta';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Sinu $days-päevane Omi Pro tasuta prooviperiood on alanud.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Tühista igal ajal.';
 
   @override
   String get connectAnAgent => 'Ühenda agent';
@@ -14412,29 +14208,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Valmis? Vajuta nuppu uuesti, et saata.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Proovi Omi Pro\'d tasuta $days päeva';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Alustamiseks lisa kaart. Täna sa midagi ei maksa.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return '$days päeva pärast algab tasuline pakett allpool toodud hinnaga, kui sa enne ei tühista. Tühista: Seaded > Plaan ja kasutus.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Võta $days-päevane proov';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Alusta $days-päevast tasuta proovi';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Lülita 小蜗 sisse';
 
   @override
@@ -14442,9 +14215,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get walkthroughBackgroundRecordingNote => 'Ongi kõik. 小蜗 salvestab su vestlusi taustal edasi.';
-
-  @override
-  String get noThanks => 'Ei, aitäh';
 
   @override
   String get recapInTheBackground => 'Taustal';
@@ -15500,9 +15270,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get couldNotStartRecording => 'Salvestamist ei saanud alustada.';
 
   @override
-  String get restorePurchasesFailed => 'Sinu plaani ei saanud kontrollida.';
-
-  @override
   String get firmwareCheckFailed => 'Värskendusi ei saanud kontrollida.';
 
   @override
@@ -15636,25 +15403,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Kontrolli';
-
-  @override
-  String get playManageSubscription => 'Halda tellimust';
-
-  @override
-  String get playBilledByGoogle => 'Arveldus Google Play kaudu';
-
-  @override
-  String get playPurchasePending => 'Makse ootel. Omi Pro algab, kui Google Play selle kinnitab.';
-
-  @override
-  String get playPurchaseOtherAccount => 'See Google Play ost kuulub teisele 小蜗 kontole.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'Ostu ei õnnestunud veel kinnitada. Proovime automaatselt uuesti.';
-
-  @override
-  String get playRenewalTerms =>
-      'Uueneb automaatselt näidatud hinnaga, kuni tühistad. Halda või tühista igal ajal Google Plays.';
 
   @override
   String get playPaidAppUnavailable => 'Androidis pole saadaval';
@@ -16121,16 +15869,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get firstMemoryGotYourVoice => 'Sinu hääl on tuvastatud';
 
   @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/kuu';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Säästa $percent%';
-  }
-
-  @override
   String get deviceOnboardingEndConversationSaved => 'Salvestatud. Algas uus vestlus.';
 
   @override
@@ -16285,11 +16023,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Vaadake, kuidas teie sõnad rääkimise ajal ilmuvad.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Kui alustad täna, esimene makse umbes $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Kustuta sellest telefonist';

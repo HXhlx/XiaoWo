@@ -18,11 +18,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:omi/pages/paywall/trial_paywall_page.dart';
 import 'package:flutter/scheduler.dart';
 
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -135,47 +133,6 @@ class _HomePageProduct extends StatefulWidget {
 
 class _HomePageProductState extends State<_HomePageProduct> {
   String? _navigateToRoute;
-  // Never in the launch that ran onboarding: the reader has just seen the sign-up offers.
-  bool _homeTrialSheetArmed = SharedPreferencesUtil().homeTrialSheetPending && !FirstRunLaunch.deferred;
-  bool _homeTrialSheetChecking = false;
-
-  /// Pocket's placement: the trial paywall once more, when Home opens on the next app launch after
-  /// onboarding, for a reader who declined both sign-up offers. It opens on its own rather than on a
-  /// tap, so it never replaces what the reader tapped. Fires at most once per device; a paid or
-  /// ineligible reader never sees it.
-  Future<void> _showHomeTrialSheetOnce() async {
-    if (!_homeTrialSheetArmed || _homeTrialSheetChecking) return;
-    final usage = context.read<UsageProvider>();
-    if (usage.subscription == null) {
-      // Eligibility is unknown until the subscription loads: wait for it rather than spend the offer.
-      _homeTrialSheetChecking = true;
-      await usage.fetchSubscription().timeout(
-            const Duration(seconds: 6),
-            onTimeout: () {},
-          );
-      _homeTrialSheetChecking = false;
-      if (!mounted) return;
-      // Still unknown (the request failed or is slow): stay armed so the next tap tries again.
-      if (usage.subscription == null) return;
-    }
-    setState(() => _homeTrialSheetArmed = false);
-    SharedPreferencesUtil().homeTrialSheetPending = false;
-    if (!usage.showSubscriptionUI) return;
-    if (usage.subscription?.subscription.plan.isPaid == true) return;
-    if (usage.subscription?.trialEligible != true) return;
-    // This open belongs to the trial sheet; the Connect AI page waits for a later one. Only when the
-    // sheet really shows: an ineligible reader's open stays free for it.
-    ConnectAiPrompt.instance.holdForThisOpen();
-    PlatformManager.instance.analytics.track(
-      'Home Trial Sheet Shown',
-      properties: {'source': 'home_next_launch'},
-    );
-    if (!mounted) return;
-    await routeToPage(
-      context,
-      const TrialPaywallPage(source: 'home_next_launch'),
-    );
-  }
 
   @override
   void initState() {
@@ -197,11 +154,10 @@ class _HomePageProductState extends State<_HomePageProduct> {
       }
     });
     _navigateToRoute = widget.navigateToRoute;
-    if (_homeTrialSheetArmed) {
-      // Let Home settle first, so the sheet arrives over it rather than instead of it.
-      Future<void>.delayed(const Duration(milliseconds: 1500), () {
-        if (mounted) unawaited(_showHomeTrialSheetOnce());
-      });
+    // The automatic Home trial sheet is gone, but the onboarding flag still gates the Connect AI
+    // prompt and the free-minutes row; clear it on a later launch so they are not blocked forever.
+    if (!FirstRunLaunch.deferred && SharedPreferencesUtil().homeTrialSheetPending) {
+      SharedPreferencesUtil().homeTrialSheetPending = false;
     }
     super.initState();
   }
@@ -578,8 +534,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Ticker
       // On iOS this plugin boots a second Flutter engine; conversation location
       // is captured directly at recording start and first transcript instead.
       if (Platform.isAndroid) {
-        final permission = await Geolocator.checkPermission();
-        if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
+        // Same while-in-use gate the onboarding flow grants; geolocator is gone, read permission_handler.
+        final locationPermission = await Permission.locationWhenInUse.status;
+        if (locationPermission.isGranted || locationPermission.isLimited || locationPermission.isProvisional) {
           await ForegroundUtil.initializeForegroundService();
           await ForegroundUtil.startForegroundTask();
         }

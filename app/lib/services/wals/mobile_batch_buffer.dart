@@ -279,6 +279,12 @@ class MobileBatchBuffer {
       _wal!.totalFrames = _chunkFrames;
       _wal!.seconds = (_chunkFrames / codec.getFramesPerSecond()).ceil();
       _wal!.storageTotalBytes += bytes.length;
+      // A place resolved after the file opened (phone-mic capture is async)
+      // still belongs to it; the journal is rewritten so recovery keeps it.
+      if (geolocation != null && _wal!.geolocation == null) {
+        _wal!.geolocation = geolocation;
+        _checkpointJournal();
+      }
       if (liveContext != null) {
         final ordinal = observeLiveOrdinal?.call();
         final wal = _wal!;

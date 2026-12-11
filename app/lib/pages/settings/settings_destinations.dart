@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:omi/providers/usage_provider.dart';
-import 'package:omi/pages/paywall/trial_paywall_page.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 
@@ -85,14 +82,10 @@ Future<void> openSettingsDestination(
       await routeToPage(context, const NotificationsSettingsPage());
     case SettingsDestination.planAndUsage:
       await routeToPage(context, const UsagePage());
+    // The enum entry and its search row live in settings_search_index.dart, outside this change's file
+    // set. This fork sells nothing, so the row opens the usage page rather than a purchase surface.
     case SettingsDestination.upgrade:
-      PlatformManager.instance.analytics.track('Settings Upgrade Row Tapped');
-      final usage = context.read<UsageProvider>();
-      if (usage.subscription?.trialEligible == true && usage.subscription?.subscription.plan.isPaid != true) {
-        await routeToPage(context, const TrialPaywallPage(source: 'settings'));
-      } else {
-        await routeToPage(context, const UsagePage());
-      }
+      await routeToPage(context, const UsagePage());
     case SettingsDestination.offlineSync:
       final page = SharedPreferencesUtil().deviceSupportsMultiFileSync ? const AutoSyncPage() : const SyncPage();
       await routeToPage(context, page);

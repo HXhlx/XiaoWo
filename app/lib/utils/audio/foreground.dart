@@ -1,8 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
-import 'package:geolocator/geolocator.dart';
 
+import 'package:omi/services/capture/conversation_location_capture.dart';
+import 'package:omi/services/capture/location_types.dart';
 import 'package:omi/utils/audio/background_location_cadence.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/notification_channel_strings.dart';
@@ -33,22 +34,22 @@ class _ForegroundFirstTaskHandler extends TaskHandler {
     // Periodic refresh from FOREGROUND_SERVICE_LOCATION. while-in-use is
     // enough; do not request ACCESS_BACKGROUND_LOCATION (Play Store
     // prominent-disclosure). This isolate has no Activity, so it never prompts.
-    if (await Geolocator.isLocationServiceEnabled()) {
-      final permission = await Geolocator.checkPermission();
+    const gateway = NativeLocationGateway();
+    if (await gateway.isServiceEnabled()) {
+      final permission = await const PermissionHandlerLocationGateway().checkPermission();
       if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
         Position? lastKnown;
         try {
-          lastKnown = await Geolocator.getLastKnownPosition() ??
-              await Geolocator.getLastKnownPosition(forceAndroidLocationManager: true);
+          lastKnown = await gateway.getLastKnown();
         } catch (_) {}
         late final Position locationData;
         if (lastKnown != null && _isLastKnownFresh(lastKnown)) {
           locationData = lastKnown;
         } else {
           try {
-            locationData = await Geolocator.getCurrentPosition(
-              locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium),
-            ).timeout(const Duration(seconds: 8));
+            final fix = await gateway.getCurrent(const Duration(seconds: 8));
+            if (fix == null) throw StateError('no current location fix');
+            locationData = fix;
           } catch (e) {
             if (lastKnown == null) {
               Object loc = {'error': 'Location fix failed: $e'};

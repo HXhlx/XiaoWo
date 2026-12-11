@@ -731,9 +731,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remembering => '记忆';
 
   @override
-  String get unlimitedPlan => '小蜗 Pro';
-
-  @override
   String get managePlan => '管理套餐';
 
   @override
@@ -751,14 +748,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get upgrade => '升级';
-
-  @override
-  String get upgradeToUnlimited => '升级至小蜗 Pro';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return '您的套餐包含每月 $limit 分钟免费时长。';
-  }
 
   @override
   String get shareStatsMessage => '分享我的小蜗统计数据！(omi.me - 我的全天候 AI 助手)';
@@ -4329,9 +4318,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get upgradeAlreadyScheduled => '您升级到年度计划的安排已确定';
 
   @override
-  String get youAreOnUnlimitedPlan => '您正在使用无限版计划。';
-
-  @override
   String planEndedOn(String date) {
     return '您的计划于$date结束。\n立即重新订阅 - 您将立即被收取新计费周期的费用。';
   }
@@ -4365,9 +4351,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => '无限对话';
-
-  @override
   String get askOmiAnything => '向小蜗询问关于您生活的任何事情';
 
   @override
@@ -4384,9 +4367,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => '请检查网络连接后重试。';
-
-  @override
-  String get useFreePlan => '使用免费计划';
 
   @override
   String get continueText => '继续';
@@ -12050,36 +12030,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountDeletionInProgressSignInAgain => '此账号正在删除中。请使用其他账号登录，或等待几分钟后重试。';
 
   @override
-  String get onboardingSetupTitle => '正在设置你的小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => '请稍等片刻，小蜗正在为你个性化设置';
-
-  @override
-  String get onboardingSetupStepWorkspace => '正在准备你的工作区';
-
-  @override
-  String get onboardingSetupStepLanguage => '正在根据你的语言优化转写';
-
-  @override
-  String get onboardingSetupStepMemory => '正在设置你的记忆';
-
-  @override
-  String get onboardingSetupStepDevices => '正在连接你的设备';
-
-  @override
-  String get onboardingSetupStepPersonalize => '正在个性化你的体验';
-
-  @override
-  String get onboardingRatingPromptTitle => '你喜欢小蜗吗？';
-
-  @override
-  String get onboardingRatingPromptYes => '是';
-
-  @override
-  String get onboardingRatingPromptNo => '否';
-
-  @override
   String get partialRecording => '部分录音';
 
   @override
@@ -12832,28 +12782,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallRecommended => '推荐';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => '查看所有套餐';
-
-  @override
-  String get paywallComparePlans => '查看方案';
-
-  @override
-  String get paywallYourPlan => '你的套餐';
-
-  @override
   String get paywallNotNow => '以后再说';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -12991,9 +12920,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => '再也不错过任何一句话。';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13004,135 +12930,6 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/年',
-        'other': '/月',
-      },
-    );
-    return '免费$days天，之后$price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => '小蜗 Pro';
-
-  @override
-  String get paywallTrialHeadline => '您的免费试用这样运作。';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => '无限摘要，永久保存';
-
-  @override
-  String get paywallTrialSlideSummariesBody => '每次对话都将生成清晰的摘要和后续步骤，确保万无一失。';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => '顶尖转录技术';
-
-  @override
-  String get paywallTrialChipDetails => '捕捉更多细节';
-
-  @override
-  String get paywallTrialChipSpeakers => '区分不同发言人';
-
-  @override
-  String get paywallTrialChipNoise => '嘈杂环境中也能使用';
-
-  @override
-  String get paywallTrialChipAccents => '处理各种口音';
-
-  @override
-  String get paywallTrialChipJargon => '了解您的术语和名称';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => '自动识别发言人姓名';
-
-  @override
-  String get paywallTrialSlideAskTitle => '无限提问，贯穿每次对话';
-
-  @override
-  String get paywallTrialBubbleFollowUp => '根据本次会议起草一封后续邮件。';
-
-  @override
-  String get paywallTrialBubbleConflicts => '与约翰周二所说有冲突吗？';
-
-  @override
-  String get paywallTrialBubbleBlockers => '找出任何可能阻碍我们的因素。';
-
-  @override
-  String get paywallTrialSlideAppsTitle => '与您喜爱的应用协同工作';
-
-  @override
-  String get paywallTrialTodayTitle => '今天';
-
-  @override
-  String get paywallTrialTodayBody => 'Pro 中的所有功能均已解锁。';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days 天免费';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '我们为您提供 $days 天小蜗 Pro 免费试用。';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return '$days 天后';
-  }
-
-  @override
-  String get paywallTrialEndsBody => '试用期结束。除非您取消，否则将开始收费。';
-
-  @override
-  String get paywallTrialFeatureModels => '最新 AI 模型';
-
-  @override
-  String get paywallTrialProofLabel => '用户评价';
-
-  @override
-  String get paywallTrialFeatureAsk => '无限 Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => '按月计费';
-
-  @override
-  String get paywallTrialBilledYearly => '按年计费';
-
-  @override
-  String paywallTrialCta(String price) {
-    return '以 $price 开始';
-  }
-
-  @override
-  String get paywallTrialCodeHint => '有小蜗 Pro 兑换码？请在下一个页面输入。';
-
-  @override
-  String get paywallTrialCancelNote => '随时取消。无费用，无罚款。';
-
-  @override
-  String get paywallMonthlyFallbackTitle => '还没准备好订一整年？';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return '不如先从月付开始。同样免费$days天，之后每月$price。随时取消。';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => '免费试用月付';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return '您的小蜗 Pro $days 天免费试用已开始。';
-  }
-
-  @override
-  String get paywallCancelAnytime => '随时取消。';
 
   @override
   String get connectAnAgent => '连接智能体';
@@ -14192,29 +13989,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => '说完了？再按一下按钮发送。';
 
   @override
-  String trialUpsellTitle(int days) {
-    return '已升级为 $days 天免费';
-  }
-
-  @override
-  String get trialUpsellCardNote => '添加银行卡即可开始。今天无需付款。';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return '$days 天后，除非你提前取消，付费套餐将按下方价格开始。可在“设置 > 套餐与用量”中取消。';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return '领取 $days 天试用';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return '开始 $days 天免费试用';
-  }
-
-  @override
   String get pairingPowerOnTitle => '打开小蜗电源';
 
   @override
@@ -14222,9 +13996,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get walkthroughBackgroundRecordingNote => '就这样。小蜗会在后台继续记录你的对话。';
-
-  @override
-  String get noThanks => '不用了，谢谢';
 
   @override
   String get recapInTheBackground => '背景中';
@@ -15255,9 +15026,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get couldNotStartRecording => '无法开始录音。';
 
   @override
-  String get restorePurchasesFailed => '无法查询你的套餐。';
-
-  @override
   String get firmwareCheckFailed => '无法检查更新。';
 
   @override
@@ -15389,24 +15157,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get quietPayerCheck => '检查';
-
-  @override
-  String get playManageSubscription => '管理订阅';
-
-  @override
-  String get playBilledByGoogle => '通过 Google Play 计费';
-
-  @override
-  String get playPurchasePending => '付款待处理。Google Play 确认后 Omi Pro 即会开始。';
-
-  @override
-  String get playPurchaseOtherAccount => '此 Google Play 购买属于另一个 小蜗 账户。';
-
-  @override
-  String get playPurchaseNotConfirmed => '暂时无法确认你的购买。我们会自动重试。';
-
-  @override
-  String get playRenewalTerms => '在你取消前将按所示价格自动续订。可随时在 Google Play 中管理或取消。';
 
   @override
   String get playPaidAppUnavailable => 'Android 上不可用';
@@ -15860,16 +15610,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstMemoryGotYourVoice => '已识别你的声音';
 
   @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/月';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return '节省 $percent%';
-  }
-
-  @override
   String get deviceOnboardingEndConversationSaved => '已保存。已开始新对话。';
 
   @override
@@ -16016,11 +15756,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => '说话时即可看到您的文字实时显示。';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return '如果今天开始，首次扣款约在$date';
-  }
 
   @override
   String get storageDeleteFromPhone => '从此手机删除';

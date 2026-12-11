@@ -1,6 +1,8 @@
-import FirebaseMessaging
 import UserNotifications
 
+// Notification Service Extension. Firebase Cloud Messaging was removed with the
+// external SDKs (owner's 2026-12-09 decision), so FIRMessaging's rich-push
+// helper is gone. The extension now delivers the payload unchanged.
 class NotificationService: UNNotificationServiceExtension {
 
     var contentHandler: ((UNNotificationContent) -> Void)?
@@ -11,14 +13,10 @@ class NotificationService: UNNotificationServiceExtension {
         bestAttemptContent = request.content
           .mutableCopy() as? UNMutableNotificationContent
         guard let bestAttemptContent = bestAttemptContent else { return }
-        FIRMessagingExtensionHelper().populateNotificationContent(
-          bestAttemptContent,
-          withContentHandler: contentHandler)
+        contentHandler(bestAttemptContent)
     }
-    
+
     override func serviceExtensionTimeWillExpire() {
-        // Called just before the extension will be terminated by the system.
-        // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
         if let contentHandler = contentHandler, let bestAttemptContent =  bestAttemptContent {
             contentHandler(bestAttemptContent)
         }

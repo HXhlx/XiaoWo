@@ -221,8 +221,6 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
-        <meta-data android:name="com.posthog.posthog.AUTO_INIT" android:value="false" />
-
         <!-- Native BLE Companion Service — receives OS-level device presence events -->
         <service
             android:name="com.friend.ios.ble.BleCompanionService"

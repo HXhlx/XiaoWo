@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/backend/schema/conversation.dart';
+import 'package:omi/backend/schema/geolocation.dart';
 import 'package:omi/backend/schema/structured.dart';
 import 'package:omi/backend/schema/transcript_segment.dart';
 import 'package:omi/services/on_device/asr_model_catalog.dart';
@@ -279,6 +280,12 @@ void main() {
       device: 'omimobilebatchdeadbeef',
       onDeviceOnly: true,
       capturedOnDeviceOnly: true,
+      geolocation: Geolocation(
+        latitude: 30.5728,
+        longitude: 104.0668,
+        time: DateTime.utc(2026, 12, 11, 10),
+        captureSource: 'current_position',
+      ),
     );
     final sync = LocalWalSyncImpl(_Listener(), persistWals: (_) async {});
     sync.testWals = [wal];
@@ -308,12 +315,28 @@ void main() {
       },
       send: (request) async {
         if (request.method == 'POST') {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          // Owner decision 2026-12-11: the phone-mic recording's place rides
+          // in the from-segments body so the on-device conversation stores it.
+          expect((body['geolocation'] as Map)['latitude'], 30.5728);
+          expect((body['geolocation'] as Map)['longitude'], 104.0668);
           return http.Response(jsonEncode({'id': 'ondevice-phone-mic'}), 200);
         }
         final id = Uri.parse(request.url.toString()).pathSegments.last;
+        // The real backend stores the from-segments place and returns it; the
+        // mock echoes it back so the persisted conversation carries it too.
         return http.Response(
-            jsonEncode(
-                ServerConversation(id: id, createdAt: DateTime.utc(2026), structured: Structured('t', 'o')).toJson()),
+            jsonEncode(ServerConversation(
+              id: id,
+              createdAt: DateTime.utc(2026),
+              structured: Structured('t', 'o'),
+              geolocation: Geolocation(
+                latitude: 30.5728,
+                longitude: 104.0668,
+                time: DateTime.utc(2026, 12, 11, 10),
+                captureSource: 'current_position',
+              ),
+            ).toJson()),
             200);
       },
     );
@@ -322,6 +345,8 @@ void main() {
     expect(sherpaOrChunkCalls, 0, reason: 'phone-mic never uses the shared transcribeChunk/sherpa path');
     expect(rows, hasLength(1));
     expect(wal.onDeviceConversation, isNotNull);
+    // The place survived the round trip onto the persisted conversation.
+    expect(rows.single.geolocation?.latitude, 30.5728);
     runner.dispose();
     controller.dispose();
   });

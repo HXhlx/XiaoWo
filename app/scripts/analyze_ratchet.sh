@@ -59,7 +59,6 @@ done
 
 required_files=(
   "lib/env/dev_env.g.dart"
-  "lib/firebase_options_dev.dart"
 )
 missing_files=()
 for file in "${required_files[@]}"; do

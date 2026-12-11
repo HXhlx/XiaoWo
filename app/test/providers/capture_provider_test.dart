@@ -31,8 +31,6 @@ import 'package:omi/services/sockets/pure_socket.dart';
 import 'package:omi/services/sockets/transcription_service.dart';
 import 'package:omi/utils/enums.dart';
 
-import '../support/crashlytics_recorder.dart';
-
 /// Fake external actions that tracks people-refresh calls.
 class MockCaptureExternalActions extends NoopCaptureExternalActions {
   int setPeopleCallCount = 0;
@@ -339,14 +337,11 @@ class _TestEnvFields implements EnvFields {
   bool? get useAuthCustomToken => false;
 }
 
-late CrashlyticsRecorder crashlytics;
-
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     SharedPreferences.setMockInitialValues({});
     await SharedPreferencesUtil.init();
-    crashlytics = await installCrashlyticsRecorder();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('plugins.flutter.io/path_provider'),
       (MethodCall call) async {
@@ -366,8 +361,6 @@ void main() {
       // Ignore if already initialized by another test.
     }
   });
-
-  setUp(() => crashlytics.reset());
 
   // ------------------------------------------------------------------ //
   // Existing tests (preserved verbatim from the original file)          //
@@ -1182,11 +1175,6 @@ void main() {
 
       expect(outcome.harnessError, isNull);
       expect(outcome.unhandled, isEmpty);
-      expect(crashlytics.recordErrors, hasLength(1));
-      final args = crashlytics.recordErrors.single.arguments as Map<dynamic, dynamic>;
-      expect(args['exception'], 'capture_people_refresh_segments: StateError');
-      expect(args['fatal'], isFalse);
-      expect(args['stackTraceElements'], isNotEmpty);
     });
 
     test('a failed refresh from a speaker suggestion reschedules without an unhandled zone error', () async {
@@ -1211,7 +1199,6 @@ void main() {
         expect(actions.setPeopleCallCount, 1);
         first.completeError(sentinel, deterministicStack);
         await _flushEventQueue();
-        expect(crashlytics.recordErrors, hasLength(1));
         final second = Completer<void>();
         actions.setSetPeopleCompleter(second);
         provider.onMessageEventReceived(
@@ -1224,11 +1211,6 @@ void main() {
 
       expect(outcome.harnessError, isNull);
       expect(outcome.unhandled, isEmpty);
-      expect(crashlytics.recordErrors, hasLength(1));
-      final args = crashlytics.recordErrors.single.arguments as Map<dynamic, dynamic>;
-      expect(args['exception'], 'capture_people_refresh_suggestion: StateError');
-      expect(args['fatal'], isFalse);
-      expect(args['stackTraceElements'], isNotEmpty);
     });
 
     test('a suggestion joining a segment-owned refresh attaches no second error observer', () async {
@@ -1256,8 +1238,6 @@ void main() {
 
       expect(outcome.harnessError, isNull);
       expect(outcome.unhandled, isEmpty);
-      expect(crashlytics.recordErrors, hasLength(1));
-      expect(crashlytics.recordErrors.single.arguments['exception'], 'capture_people_refresh_segments: StateError');
     });
   });
 

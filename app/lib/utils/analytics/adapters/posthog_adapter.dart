@@ -1,17 +1,21 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
-import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/utils/analytics/analytics_adapter.dart';
-import 'package:omi/utils/platform/platform_service.dart';
+import 'package:omi/utils/debug_log_manager.dart';
 
 /// One flag answered by 小蜗's own flag store (`GET /v1/flags`).
 typedef OmiFlag = ({bool enabled, String? variant, String? payloadJson});
 
-class PostHogAnalyticsAdapter
+/// Local-only analytics adapter that used to ride PostHog. PostHog was removed
+/// with the external SDKs (owner's 2026-12-09 decision): events, identity and
+/// flags are answered entirely on-device — events go to the local debug log,
+/// feature flags come from 小蜗's own store, and nothing leaves the device. The
+/// [AnalyticsAdapter] interface family is unchanged so the manager and every
+/// call site keep their shape.
+class LocalLogAnalyticsAdapter
     implements
         AnalyticsResolvedFlagAdapter,
         AnalyticsAdapter,
@@ -19,12 +23,7 @@ class PostHogAnalyticsAdapter
         AnalyticsIdentityAdapter,
         AnalyticsFeatureFlagAdapter,
         AnalyticsBooleanFlagAdapter {
-  PostHogAnalyticsAdapter({
-    required this.apiKey,
-    this.host = 'https://us.i.posthog.com',
-    // SDK default is `true`; we track lifecycle ourselves at meaningful boundaries.
-    this.captureLifecycleEvents = false,
-    this.debug = false,
+  LocalLogAnalyticsAdapter({
     this.omiFlags,
     this.exposedFlags = const {},
   });
@@ -34,62 +33,36 @@ class PostHogAnalyticsAdapter
   final Future<Map<String, OmiFlag>?> Function()? omiFlags;
   Map<String, OmiFlag> _omi = const {};
 
-  /// Flag keys whose answer rides on every event as `$feature/<key>`, the property PostHog attaches
-  /// for its own flags. 小蜗's store answers these flags, so PostHog never learns who has one on;
-  /// with it a product metric can be compared between the accounts a rollout admits and the rest.
-  /// A super property adds no event, so it costs nothing at ingestion. Only listed keys are stamped.
+  /// Flag keys whose answer rides on every event as `$feature/<key>`. Kept for
+  /// interface parity; the local log stamps them too so a product metric can be
+  /// compared between the accounts a rollout admits and the rest.
   final Set<String> exposedFlags;
 
   void _stampExposure(Map<String, OmiFlag> flags) {
-    if (!_initialized) return;
     for (final key in exposedFlags) {
       final flag = flags[key];
-      final property = '\$feature/$key';
-      if (flag == null) {
-        // Also clears an answer the SDK kept from an earlier launch or account.
-        _background(() => Posthog().unregister(property));
-      } else {
-        final Object value = flag.enabled ? (flag.variant ?? true) : false;
-        _background(() => Posthog().register(property, value));
-      }
+      DebugLogManager.logEvent('analytics_flag_exposure', {
+        'key': key,
+        'value': flag == null ? null : (flag.enabled ? (flag.variant ?? true) : false),
+      });
     }
   }
 
-  /// Bumped on every identity change; a reload commits its answer only if the generation it started
-  /// in is still current, so a slow response for account A cannot land after B took over.
   int _identityGeneration = 0;
   String? _flagIdentity;
+  String? _currentIdentity;
 
   void _identityChanged(String? identity, {bool reset = false}) {
     if (!reset && identity == _flagIdentity) return;
     _flagIdentity = identity;
+    _currentIdentity = identity;
     _identityGeneration++;
     _omi = const {};
-    // The next account's answers are not known yet: its events must not carry this account's.
     _stampExposure(const {});
   }
 
-  // Pinned by posthog_adapter_flags_test against pubspec.lock on dependency upgrades.
-  static const flutterSdkVersion = '5.28.0';
-
-  final String apiKey;
-  final String host;
-  final bool captureLifecycleEvents;
-  final bool debug;
-
   bool _initialized = false;
-  Timer? _targetExpiry;
-  Future<void> _operations = Future<void>.value();
-
-  Future<void> _serialize(Future<void> Function() operation) {
-    final next = _operations.then((_) => operation());
-    _operations = next.catchError((Object _) {});
-    return next;
-  }
-
-  void _background(Future<void> Function() operation) {
-    unawaited(_serialize(operation).catchError((Object _) {}));
-  }
+  bool _localEnabled = true;
 
   @override
   bool get isInitialized => _initialized;
@@ -97,108 +70,42 @@ class PostHogAnalyticsAdapter
   @override
   Future<void> init() async {
     if (_initialized) return;
-    final config = PostHogConfig(apiKey);
-    config.host = host;
     final preferences = await SharedPreferences.getInstance();
-    config.optOut = !(preferences.getBool('product_analytics_enabled') ?? true);
-    config.captureApplicationLifecycleEvents = captureLifecycleEvents;
-    config.debug = debug;
-    config.sendFeatureFlagEvents = false;
-    config.preloadFeatureFlags = false;
-    // 小蜗 has no PosthogObserver / survey surface; keep native survey UI off too.
-    config.surveys = false;
-    // 小蜗 does not record sessions: replay stays off and no flag can turn it on.
-    config.sessionReplay = false;
-    // Own native transport before the Flutter bridge initializes. Native setup is
-    // idempotent; the bridge still initializes the event callbacks.
-    // preloadFeatureFlags alone does not suppress identify/reset SDK requests.
-    if (PlatformService.isMobile) {
-      await const MethodChannel('com.omi/posthog_setup').invokeMethod<void>('setup', {
-        'projectToken': apiKey,
-        'sdkVersion': flutterSdkVersion,
-        'host': host,
-        'captureApplicationLifecycleEvents': captureLifecycleEvents,
-        'optOut': config.optOut,
-        'debug': debug,
-      });
-    }
-    await Posthog().setup(config);
+    // Honour the existing product-analytics consent flag; the local log is the
+    // only sink, but an opted-out account must still not accrue events.
+    _localEnabled = preferences.getBool('product_analytics_enabled') ?? true;
     _initialized = true;
   }
 
   @override
   void identify({required String userId, Map<String, Object>? userProperties}) {
     _identityChanged(userId);
-    if (!_initialized) return;
-    if (userProperties == null) {
-      _background(() => Posthog().identify(userId: userId));
-    } else {
-      _background(() => Posthog().identify(userId: userId, userProperties: userProperties));
-    }
+    _log('analytics_identify', {'user_id': userId, ...?userProperties});
   }
 
   @override
   void alias({required String newUserId}) {
-    if (!_initialized) return;
-    _background(() => Posthog().alias(alias: newUserId));
+    _log('analytics_alias', {'alias': newUserId});
   }
 
   @override
   void track({required String eventName, Map<String, Object>? properties}) {
-    if (!_initialized) return;
-    final masked = _captureProperties(properties);
-    _background(() => Posthog().capture(eventName: eventName, properties: _stampAttribution(eventName, masked)));
+    _log(eventName, properties);
   }
 
   @override
-  Future<void> deliver({required String eventName, required Map<String, Object> properties}) {
-    if (!_initialized) return Future.error(StateError('Analytics SDK not ready'));
-    final masked = _captureProperties(properties);
-    return _serialize(() => Posthog().capture(eventName: eventName, properties: _stampAttribution(eventName, masked)));
+  Future<void> deliver({required String eventName, required Map<String, Object> properties}) async {
+    _log(eventName, properties);
   }
 
-  /// SDK-boundary attribution stamping. Churn/retention analysis needs a
-  /// `platform` field and a `trigger` classification (user/background/system)
-  /// on every event reaching PostHog. These carry no user content, so they are
-  /// attached here — after the manager's privacy masking — rather than inside
-  /// the governed typed-emission boundary (C7 pins that payload exactly).
-  Map<String, Object> _stampAttribution(String eventName, Map<String, Object> properties) {
-    final stamped = {...properties};
-    stamped['platform'] ??= _platformName;
-    final explicit = stamped['trigger'];
-    if (explicit is String && explicit.isNotEmpty) return stamped;
-    stamped['trigger'] = _nonUserTriggerByEvent[eventName] ?? 'user';
-    return stamped;
+  void _log(String eventName, Map<String, Object>? properties) {
+    if (!_initialized || !_localEnabled) return;
+    DebugLogManager.logEvent('analytics', {
+      'event': eventName,
+      if (_currentIdentity != null) 'identity': _currentIdentity,
+      ...?properties,
+    });
   }
-
-  static const Map<String, String> _nonUserTriggerByEvent = {
-    'Mobile Background Resource Session': 'background',
-    'Mobile Background Observation Interrupted': 'background',
-    'Mobile Telemetry Health': 'background',
-    'Mobile Render Observation': 'background',
-    'App Startup Timing': 'system',
-    'desktop_health_event': 'system',
-    'fallback_triggered': 'system',
-    'authenticated_request_401': 'system',
-    'auth_token_refresh_failed': 'system',
-    'Notification Sent': 'system',
-    'Notification Dismissed': 'system',
-    'Notification Settings Checked': 'system',
-    'Update Available': 'system',
-    'Update Check Started': 'system',
-    'Update Check Completed': 'system',
-    'Update Check Failed': 'system',
-    'Update Install Started': 'system',
-    'Update Installed': 'system',
-  };
-
-  static String get _platformName {
-    if (PlatformService.isIOS) return 'ios';
-    if (PlatformService.isAndroid) return 'android';
-    return 'unknown';
-  }
-
-  Map<String, Object> _captureProperties(Map<String, Object>? properties) => {...?properties};
 
   @override
   bool isBooleanFeatureEnabledCached(String key) {
@@ -226,7 +133,7 @@ class PostHogAnalyticsAdapter
     return omi?.enabled == true ? omi?.variant : null;
   }
 
-  /// Refreshes only 小蜗's store. Analytics capture and identity stay in PostHog.
+  /// Refreshes only 小蜗's store.
   @override
   Future<bool> reloadFeatureFlags() => _reloadOmiFlags();
 
@@ -264,60 +171,36 @@ class PostHogAnalyticsAdapter
   @override
   Future<String> settleIdentity(String? identity, {required bool reset}) async {
     _identityChanged(identity, reset: reset);
-    String? distinctId;
-    await _serialize(() async {
-      if (reset) await Posthog().reset();
-      if (identity != null) await Posthog().identify(userId: identity);
-      distinctId = await Posthog().getDistinctId();
-    });
-    if (distinctId == null || distinctId!.isEmpty) throw StateError('Analytics identity unavailable');
-    return distinctId!;
+    // The local distinct id is the identity itself; there is no SDK to read.
+    return identity ?? 'local-anonymous';
   }
 
   @override
   void registerSuperProperties(Map<String, Object> properties) {
-    if (!_initialized) return;
-    for (final entry in properties.entries) {
-      _background(() => Posthog().register(entry.key, entry.value));
-    }
+    _log('analytics_super_properties', Map<String, Object>.of(properties));
   }
 
   @override
   void setInteractionContext({String? screenName, required String target}) {
-    if (!_initialized) return;
-
-    // Native iOS rage-click capture runs before Flutter receives the current
-    // pointer. Registering every pointer's context means a qualifying third
-    // tap inherits the matching context recorded by the first two taps.
-    if (screenName != null && screenName.isNotEmpty) {
-      _background(() => Posthog().register(r'$screen_name', screenName));
-      _background(() => Posthog().register('screen', screenName));
-    }
-    _background(() => Posthog().register('target', target));
-    _targetExpiry?.cancel();
-    _targetExpiry = Timer(const Duration(seconds: 2), () {
-      if (_initialized) _background(() => Posthog().unregister('target'));
+    _log('analytics_interaction_context', {
+      if (screenName != null) 'screen': screenName,
+      'target': target,
     });
   }
 
   @override
   void enable() {
-    if (!_initialized) return;
-    _background(() => Posthog().enable());
+    _localEnabled = true;
   }
 
   @override
   void disable() {
-    if (!_initialized) return;
-    _background(() => Posthog().disable());
+    _localEnabled = false;
   }
 
   @override
   void reset() {
     _identityChanged(null, reset: true);
-    if (!_initialized) return;
-    _targetExpiry?.cancel();
-    _targetExpiry = null;
-    _background(() => Posthog().reset());
+    _log('analytics_reset', const {});
   }
 }

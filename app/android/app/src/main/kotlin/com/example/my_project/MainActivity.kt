@@ -16,6 +16,8 @@ import com.friend.ios.batch.CaptureAdmissionPolicy
 import com.friend.ios.batch.OmiBackgroundAudioStreamer
 import com.friend.ios.batch.CaptureAdmissionLatch
 import com.friend.ios.phonemic.*
+import com.friend.ios.location.LocationHostApi
+import com.friend.ios.location.LocationHostApiImpl
 import com.friend.ios.sync.SyncTransferForegroundService
 import com.friend.ios.sync.SyncTransferPlugin
 import android.os.Bundle
@@ -36,7 +38,6 @@ class MainActivity: FlutterActivity() {
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        OmiPostHogSetup.register(this, flutterEngine.dartExecutor.binaryMessenger)
         com.friend.ios.ondevice.OnDeviceBackgroundWorker.attach(this, flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.omi/device_health_policy").setMethodCallHandler { call, result ->
             if (call.method != "setPolicy") { result.notImplemented() } else {
@@ -75,6 +76,11 @@ class MainActivity: FlutterActivity() {
         PhoneMicController.initialize(application)
         PhoneMicController.instance.bindFlutterApi(PhoneMicFlutterApi(flutterEngine.dartExecutor.binaryMessenger))
         PhoneMicHostApi.setUp(flutterEngine.dartExecutor.binaryMessenger, PhoneMicHostApiImpl(PhoneMicController.instance))
+
+        // Foreground location (system LocationManager). The foreground-task engine (utils/audio/
+        // foreground.dart) runs in its own engine; it registers this same host there too.
+        LocationHostApi.setUp(flutterEngine.dartExecutor.binaryMessenger, LocationHostApiImpl(applicationContext))
+        com.friend.ios.location.ForegroundTaskLocationBridge.attach(applicationContext)
 
         SyncTransferPlugin.register(flutterEngine, this)
         TtsMp3DecoderPlugin.register(flutterEngine)

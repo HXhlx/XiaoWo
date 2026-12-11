@@ -22,6 +22,7 @@ import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/ui/ui.dart';
+import 'package:omi/utils/analytics/analytics_manager.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
 import '../../helpers/sfpro_font_fixtures.dart';
@@ -142,6 +143,13 @@ void main() {
       buildSignature: '',
     );
     await PlatformManager.initializeServices();
+    // The local analytics adapter is always present (PostHog was removed with
+    // the external SDKs, owner's 2026-12-09 decision). Production binds the
+    // identity at boot; do the same here so a settings page's pageOpened event
+    // delivers instead of queueing behind an unsettled identity and arming a
+    // 30 s retry timer that outlives the test.
+    await AnalyticsManager.init();
+    AnalyticsManager().bindIdentity('uid-1234567');
   });
 
   testWidgets('iOS Recording & Transcription has no Transcribe Later switch', (tester) async {

@@ -1459,7 +1459,13 @@ class Api {
       final bodyId = body['client_session_id'] as String?;
       final startedAt = body['started_at'] is String ? DateTime.parse(body['started_at'] as String) : now;
       final id = bodyId != null && bodyId.isNotEmpty ? bodyId : _uuid.v4();
-      if (bodyId == null || bodyId.isEmpty || _conversations.get(id) == null) {
+      // The phone-mic on-device lane sends the recording's place in the body
+      // (the cloud lane sends it in the `X-Omi-Conversation-Geolocation`
+      // header); either way it is stored with the conversation and never sent
+      // anywhere else.
+      final geolocation = body['geolocation'] is Map ? Map<String, dynamic>.from(body['geolocation'] as Map) : null;
+      final existing = _conversations.get(id);
+      if (bodyId == null || bodyId.isEmpty || existing == null) {
         final c = Conversation(
           id: id,
           startedAt: startedAt,
@@ -1469,11 +1475,29 @@ class Api {
           language: body['language'] as String? ?? 'zh',
           title: body['title'] as String?,
           transcript: segs,
+          geolocation: geolocation,
         );
         _conversations.upsert(c);
         _conversations.replaceSegments(id, segs);
       } else {
         _conversations.appendSegments(id, segs);
+        // A later chunk may be the first to carry a place; keep it once.
+        if (existing.geolocation == null && geolocation != null) {
+          _conversations.upsert(
+            Conversation(
+              id: existing.id,
+              startedAt: existing.startedAt,
+              finishedAt: existing.finishedAt,
+              status: existing.status,
+              source: existing.source,
+              language: existing.language,
+              title: existing.title,
+              visibility: existing.visibility,
+              discarded: existing.discarded,
+              geolocation: geolocation,
+            ),
+          );
+        }
       }
       return _json({'id': id, 'status': 'completed', 'discarded': false});
     }
@@ -1539,6 +1563,7 @@ class Api {
             title: title,
             visibility: c.visibility,
             discarded: c.discarded,
+            geolocation: c.geolocation,
           ),
         );
         return _json({'status': 'ok', 'title': title});
@@ -1557,6 +1582,19 @@ class Api {
   }
 
   static String? _match(String path, String prefix) => path.startsWith(prefix) ? path.substring(prefix.length) : null;
+
+  /// The location the cloud phone-mic lane attaches to an upload via the
+  /// `X-Omi-Conversation-Geolocation` header (same wire the live path uses).
+  Map<String, dynamic>? _syncUploadGeolocation(Request req) {
+    final raw = req.headers['x-omi-conversation-geolocation'];
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final decoded = jsonDecode(raw);
+      return decoded is Map<String, dynamic> ? decoded : null;
+    } on FormatException {
+      return null;
+    }
+  }
 
   String _userVoice() => _db.getSetting('assistant_voice') ?? kDefaultAssistantVoice;
 
@@ -1683,6 +1721,7 @@ class Api {
               source: 'phone',
               language: result.language ?? 'zh',
               transcript: segs,
+              geolocation: _syncUploadGeolocation(req),
             ),
           );
           _conversations.replaceSegments(conversationId, segs);
