@@ -123,6 +123,21 @@ bool _opusInitialized = false;
 
 void _ensureOpusInitialized() {
   if (_opusInitialized) return;
+  // opus_dart's ApiObject is a per-isolate `late final`: a second `initOpus`
+  // throws LateInitializationError. The embedded backend shares the app's UI
+  // isolate, which already initialized it (main.dart `initOpus`); the blind
+  // re-init here threw and the from-segments WAL decode came back empty, so
+  // diarization produced no speakers (D-B7c-4). Probe the live binding first;
+  // only init when it is not yet bound on this isolate.
+  try {
+    opus_dart.getOpusVersion();
+    _opusInitialized = true;
+    return;
+  } on Error {
+    // LateInitializationError before any init: fall through and initialize.
+  } catch (_) {
+    // Any other probe failure also means "not initialized yet".
+  }
   // opus_dart's `initOpus` resolves its parameter through a wasm/ffi
   // conditional import, so the analyzer types it against wasm_ffi's
   // DynamicLibrary; at runtime it is dart:ffi's, which fits. strict-casts
@@ -349,6 +364,23 @@ String walConversationId(String filename) {
     hash *= 0x100000001b3;
   }
   return 'sync-${hash.toRadixString(16)}';
+}
+
+/// The WAL recording start (epoch ms), parsed from the file name's trailing
+/// `_<timerStart>` (the app's `getFileNameByTimeStarts`, where timerStart is
+/// epoch seconds). The real device names a file `..._<epoch>.<micro>.bin`
+/// (e.g. `..._fs320_1796653026.425291.bin`): the epoch is whole seconds and a
+/// fractional microsecond tail follows before `.bin`. The tail is optional so
+/// older names with a bare integer epoch (`..._1796653026.bin`) still parse.
+/// Null when the name carries no parseable epoch — the merge then has no
+/// capture time and mints a new conversation, as an unparseable upload always
+/// could.
+DateTime? walRecordingStart(String filename) {
+  final m = RegExp(r'_(\d{9,13})(?:\.\d{1,9})?\.bin$').firstMatch(filename);
+  if (m == null) return null;
+  final seconds = int.tryParse(m.group(1)!);
+  if (seconds == null) return null;
+  return DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
 }
 
 int _indexOf(Uint8List haystack, List<int> needle, int from) {

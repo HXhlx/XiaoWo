@@ -16365,4 +16365,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => '用蓝牙耳麦录音';
+
+  @override
+  String get searchSemanticModelMissing => '没装语义搜索模型，聊天只能按关键词搜。请在「供应商卡片」下载「嵌入模型」。';
 }

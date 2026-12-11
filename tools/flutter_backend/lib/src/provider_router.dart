@@ -129,6 +129,7 @@ class ProviderRouter {
     this.localDiar,
     this.localDenoise,
     this.localEmbed,
+    this.localVoiceprint,
     this.localScene,
     this.onFallback,
     this.probeKeys = true,
@@ -169,6 +170,13 @@ class ProviderRouter {
   /// In-process on-device embedding for the `local-embed` card (memory
   /// vector search). Null keeps the zero-vector stub replies.
   final EmbedSurface? localEmbed;
+
+  /// In-process speaker voiceprint extraction for the naming feature: the same
+  /// campplus/diar model computes a per-person print from a kept capture slice.
+  /// Null keeps the person patient, but no print can be learned/matched.
+  final VoiceprintSurface? localVoiceprint;
+
+  VoiceprintSurface? get voiceprintSurface => localVoiceprint;
 
   /// In-process scene describe for a local multimodal model. Null in the
   /// standalone harness: those cards are skipped and the cloud chain runs.

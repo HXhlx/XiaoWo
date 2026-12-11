@@ -53,8 +53,10 @@ class LocalBackendServer {
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
+    VoiceprintSurface? localVoiceprint,
     Future<String> Function(String modelId, Uint8List jpeg, String prompt)? localScene,
     MemoryVectorIndex? vectorIndex,
+    List<double>? ownerVoiceprint,
   }) async {
     final file = File(dbPath);
     await file.parent.create(recursive: true);
@@ -78,8 +80,10 @@ class LocalBackendServer {
         localEmbed: localEmbed,
         localDiar: localDiar,
         localDenoise: localDenoise,
+        localVoiceprint: localVoiceprint,
         localScene: localScene,
         vectorIndex: vectorIndex,
+        ownerVoiceprint: ownerVoiceprint,
       ),
       InternetAddress.loopbackIPv4,
       port,
@@ -95,8 +99,10 @@ class LocalBackendServer {
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
+    VoiceprintSurface? localVoiceprint,
     Future<String> Function(String modelId, Uint8List jpeg, String prompt)? localScene,
     MemoryVectorIndex? vectorIndex,
+    List<double>? ownerVoiceprint,
   }) => const Pipeline()
       .addMiddleware(logRequests())
       .addMiddleware(_cors())
@@ -111,10 +117,12 @@ class LocalBackendServer {
             localEmbed: localEmbed,
             localDiar: localDiar,
             localDenoise: localDenoise,
+            localVoiceprint: localVoiceprint,
             localScene: localScene,
             onFallback: (from, to, error) => print('llm fallback: $from -> $to ($error)'),
           ),
           vectorIndex: vectorIndex,
+          ownerVoiceprint: ownerVoiceprint,
         ).handler,
       );
 

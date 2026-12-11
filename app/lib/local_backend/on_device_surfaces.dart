@@ -14,6 +14,7 @@ import 'package:omi/local_backend/sherpa_denoise_surface.dart';
 import 'package:omi/local_backend/sherpa_diarization_surface.dart';
 import 'package:omi/local_backend/sherpa_tts_surface.dart';
 import 'package:omi/local_backend/system_asr_surface.dart';
+import 'package:omi/local_backend/sherpa_voiceprint_surface.dart';
 import 'package:omi/services/sockets/on_device_whisper_provider.dart';
 import 'package:omi/utils/audio/wav_bytes.dart';
 
@@ -31,6 +32,7 @@ class OnDeviceInferenceSurfaces {
     this.embed,
     this.diar,
     this.denoise,
+    this.voiceprint,
   );
 
   static Future<OnDeviceInferenceSurfaces> create() async {
@@ -56,6 +58,7 @@ class OnDeviceInferenceSurfaces {
       // The denoiser is created synchronously per capture, so it takes the
       // model path up front rather than resolving it on first use.
       SherpaDenoiseSurface(modelPath: '$modelsDir/denoise/gtcrn_simple.onnx'),
+      SherpaVoiceprintSurface(),
     );
   }
 
@@ -83,6 +86,9 @@ class OnDeviceInferenceSurfaces {
 
   /// Streaming denoiser for the `local-denoise` card.
   final SherpaDenoiseSurface denoise;
+
+  /// Speaker voiceprint extraction for the naming feature (`local-diar` model).
+  final SherpaVoiceprintSurface voiceprint;
 }
 
 /// `local-stt` card, served by on-device whisper.cpp.

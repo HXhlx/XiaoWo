@@ -5020,5 +5020,6 @@
     "phoneMicRecording": "Enregistrement avec le micro du téléphone",
     "whisperBackupModelLabel": "Modèle Whisper de secours",
     "whisperBackupModelHint": "Choisissez une taille autre que tiny pour transcrire avec Whisper.",
-    "useHeadsetMicRecording": "Enregistrer avec un casque Bluetooth"
+    "useHeadsetMicRecording": "Enregistrer avec un casque Bluetooth",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

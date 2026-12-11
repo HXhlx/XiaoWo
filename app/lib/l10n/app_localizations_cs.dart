@@ -16652,4 +16652,8 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Nahrávat přes Bluetooth headset';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

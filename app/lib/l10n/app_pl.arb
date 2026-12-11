@@ -5020,5 +5020,6 @@
     "phoneMicRecording": "Nagrywanie mikrofonem telefonu",
     "whisperBackupModelLabel": "Zapasowy model Whisper",
     "whisperBackupModelHint": "Wybierz rozmiar inny niż tiny, aby transkrybować za pomocą whisper.",
-    "useHeadsetMicRecording": "Nagrywaj przez zestaw słuchawkowy Bluetooth"
+    "useHeadsetMicRecording": "Nagrywaj przez zestaw słuchawkowy Bluetooth",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

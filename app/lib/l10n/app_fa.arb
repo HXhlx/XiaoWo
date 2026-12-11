@@ -12467,5 +12467,6 @@
     "phoneMicRecording": "ضبط با میکروفون گوشی",
     "whisperBackupModelLabel": "مدل پشتیبان Whisper",
     "whisperBackupModelHint": "برای رونویسی با whisper اندازه‌ای جز tiny انتخاب کنید.",
-    "useHeadsetMicRecording": "ضبط با هدست بلوتوث"
+    "useHeadsetMicRecording": "ضبط با هدست بلوتوث",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Запис з мікрофона телефону",
     "whisperBackupModelLabel": "Резервна модель Whisper",
     "whisperBackupModelHint": "Виберіть розмір, відмінний від tiny, щоб транскрибувати через whisper.",
-    "useHeadsetMicRecording": "Запис через Bluetooth-гарнітуру"
+    "useHeadsetMicRecording": "Запис через Bluetooth-гарнітуру",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

@@ -16741,4 +16741,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Registra con cuffie Bluetooth';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

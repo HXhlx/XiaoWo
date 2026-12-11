@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "फ़ोन माइक से रिकॉर्डिंग",
     "whisperBackupModelLabel": "Whisper बैकअप मॉडल",
     "whisperBackupModelHint": "Whisper से ट्रांसक्राइब करने के लिए tiny के अलावा कोई आकार चुनें।",
-    "useHeadsetMicRecording": "ब्लूटूथ हेडसेट से रिकॉर्ड करें"
+    "useHeadsetMicRecording": "ब्लूटूथ हेडसेट से रिकॉर्ड करें",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

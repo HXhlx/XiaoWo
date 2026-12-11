@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Grabación con el micrófono del teléfono",
     "whisperBackupModelLabel": "Modelo Whisper de reserva",
     "whisperBackupModelHint": "Elige un tamaño distinto de tiny para transcribir con Whisper.",
-    "useHeadsetMicRecording": "Grabar con auriculares Bluetooth"
+    "useHeadsetMicRecording": "Grabar con auriculares Bluetooth",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

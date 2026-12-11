@@ -16713,4 +16713,8 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Felvétel Bluetooth-fejhallgatóval';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

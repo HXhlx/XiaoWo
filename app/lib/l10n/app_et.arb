@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Salvestamine telefoni mikrofoniga",
     "whisperBackupModelLabel": "Whisperi varumudel",
     "whisperBackupModelHint": "Valige muu suurus kui tiny, et transkribeerida whisperiga.",
-    "useHeadsetMicRecording": "Salvesta Bluetooth-kõrvaklappidega"
+    "useHeadsetMicRecording": "Salvesta Bluetooth-kõrvaklappidega",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

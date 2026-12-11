@@ -16691,4 +16691,8 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Rakam dengan set kepala Bluetooth';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

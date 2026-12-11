@@ -16645,4 +16645,8 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Salvesta Bluetooth-kõrvaklappidega';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

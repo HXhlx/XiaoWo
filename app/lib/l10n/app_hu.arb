@@ -5081,5 +5081,6 @@
     "phoneMicRecording": "Rögzítés a telefon mikrofonjával",
     "whisperBackupModelLabel": "Whisper tartalékmodell",
     "whisperBackupModelHint": "Válassz a tiny-től eltérő méretet a whisperes átíráshoz.",
-    "useHeadsetMicRecording": "Felvétel Bluetooth-fejhallgatóval"
+    "useHeadsetMicRecording": "Felvétel Bluetooth-fejhallgatóval",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

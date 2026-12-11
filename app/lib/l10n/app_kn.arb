@@ -12467,5 +12467,6 @@
     "phoneMicRecording": "ಫೋನ್ ಮೈಕ್‌ನೊಂದಿಗೆ ರೆಕಾರ್ಡಿಂಗ್",
     "whisperBackupModelLabel": "Whisper ಬ್ಯಾಕಪ್ ಮಾಡೆಲ್",
     "whisperBackupModelHint": "whisper ನಿಂದ ಟ್ರಾನ್ಸ್‌ಕ್ರೈಬ್ ಮಾಡಲು tiny ಹೊರತುಪಡಿಸಿ ಗಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-    "useHeadsetMicRecording": "ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಸೆಟ್‌ನಿಂದ ರೆಕಾರ್ಡ್ ಮಾಡಿ"
+    "useHeadsetMicRecording": "ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಸೆಟ್‌ನಿಂದ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

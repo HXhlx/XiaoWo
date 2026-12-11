@@ -12467,5 +12467,6 @@
     "phoneMicRecording": "Snimanje mikrofonom telefona",
     "whisperBackupModelLabel": "Rezervni Whisper model",
     "whisperBackupModelHint": "Odaberite veličinu osim tiny da biste transkribirali pomoću whisper.",
-    "useHeadsetMicRecording": "Snimanje putem Bluetooth slušalica"
+    "useHeadsetMicRecording": "Snimanje putem Bluetooth slušalica",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

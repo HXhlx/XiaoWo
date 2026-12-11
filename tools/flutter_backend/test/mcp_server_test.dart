@@ -45,7 +45,7 @@ void main() {
   test('tools/list returns the agent tool set with schemas', () async {
     final res = await rpc('tools/list');
     final tools = ((res['body'] as Map)['result'] as Map)['tools'] as List;
-    expect(tools.length, 5);
+    expect(tools.length, 6);
     for (final t in tools) {
       expect((t as Map)['name'], isA<String>());
       expect(t['description'], isA<String>());

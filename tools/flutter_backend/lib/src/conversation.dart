@@ -11,16 +11,22 @@ class TranscriptSegment {
     this.speaker = 'SPEAKER_00',
     this.speakerId,
     this.personId,
+    this.id,
+    this.speakerIdScope,
+    this.speakerLabelSource,
   });
 
   factory TranscriptSegment.fromJson(Map<String, dynamic> j) => TranscriptSegment(
     text: j['text'] as String,
-    isUser: j['is_user'] as bool,
+    isUser: j['is_user'] as bool? ?? true,
     start: (j['start'] as num).toDouble(),
     end: (j['end'] as num).toDouble(),
     speaker: j['speaker'] as String? ?? 'SPEAKER_00',
     speakerId: j['speaker_id'] as int?,
     personId: j['person_id'] as String?,
+    id: j['id'] as String?,
+    speakerIdScope: j['speaker_id_scope'] as String?,
+    speakerLabelSource: j['speaker_label_source'] as String?,
   );
 
   final String text;
@@ -31,7 +37,41 @@ class TranscriptSegment {
   final int? speakerId;
   final String? personId;
 
+  /// Stable server id the clients echo back in `segment_ids` when a user names
+  /// this line. Null for a freshly decoded upload until [ConversationStore]
+  /// stamps the DB row id.
+  final String? id;
+
+  /// Which capture a `speaker_id` belongs to (`stream_speaker` + this scope
+  /// pair a voice across recording pieces).
+  final String? speakerIdScope;
+
+  /// `manual`, `auto` or `carried` — how the current label was made.
+  final String? speakerLabelSource;
+
+  TranscriptSegment copyWith({
+    String? id,
+    String? speaker,
+    int? speakerId,
+    String? personId,
+    bool? isUser,
+    String? speakerIdScope,
+    String? speakerLabelSource,
+  }) => TranscriptSegment(
+    text: text,
+    isUser: isUser ?? this.isUser,
+    start: start,
+    end: end,
+    speaker: speaker ?? this.speaker,
+    speakerId: speakerId ?? this.speakerId,
+    personId: personId ?? this.personId,
+    id: id ?? this.id,
+    speakerIdScope: speakerIdScope ?? this.speakerIdScope,
+    speakerLabelSource: speakerLabelSource ?? this.speakerLabelSource,
+  );
+
   Map<String, dynamic> toJson() => {
+    if (id != null) 'id': id,
     'text': text,
     'is_user': isUser,
     'start': start,
@@ -39,6 +79,8 @@ class TranscriptSegment {
     'speaker': speaker,
     if (speakerId != null) 'speaker_id': speakerId,
     if (personId != null) 'person_id': personId,
+    if (speakerIdScope != null) 'speaker_id_scope': speakerIdScope,
+    if (speakerLabelSource != null) 'speaker_label_source': speakerLabelSource,
   };
 }
 

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show stderr;
+import 'dart:math' show sqrt;
 import 'dart:typed_data';
 
 import 'package:shelf/shelf.dart';
@@ -10,6 +11,7 @@ import 'package:uuid/uuid.dart';
 
 import 'chat.dart';
 import 'conversation.dart';
+import 'conversation_merge.dart';
 import 'db.dart';
 import 'device_tools.dart';
 import 'diarization.dart';
@@ -25,12 +27,14 @@ import 'provider_router.dart';
 import 'provider_settings.dart';
 import 'provider_surfaces.dart';
 import 'scene_vision.dart';
+import 'semantic_index.dart';
 import 'store.dart';
 import 'stt_client.dart';
 import 'sync_local_files.dart';
 import 'tts.dart';
 import 'tts_client.dart';
 import 'user_store.dart';
+import 'voiceprints.dart';
 
 const _uuid = Uuid();
 
@@ -104,10 +108,12 @@ class Api {
     Duration? deviceToolTimeout,
     McpConnector? mcpConnector,
     OpusFrameDecoderFactory? opusDecoderFactory,
+    this._ownerVoiceprint,
   }) : _conversations = ConversationStore(_db),
        _chat = ChatStore(_db),
        _knowledge = KnowledgeStore(_db, vectorIndex: vectorIndex),
-       _users = UserStore(_db),
+       _semanticIndex = ConversationSemanticIndex(_db),
+       _voiceprints = VoiceprintStore(_db),
        _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
        _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
        _injectedOpusDecoder = opusDecoderFactory != null {
@@ -141,11 +147,16 @@ class Api {
       llm: _llm,
       embed: _providers.embedSurface(),
     );
+    _users = UserStore(_db, llm: llm ?? router.llmSurface());
     _extra = ExtraRoutes(
       conversations: _conversations,
       knowledge: _knowledge,
       users: _users,
       llm: _llm,
+      embed: _providers.embedSurface(),
+      semanticIndex: _semanticIndex,
+      voiceprints: _voiceprints,
+      voiceprintSurface: _providers.localVoiceprint,
       mcpConnector: mcpConnector,
     );
   }
@@ -154,7 +165,9 @@ class Api {
   final ConversationStore _conversations;
   final ChatStore _chat;
   final KnowledgeStore _knowledge;
-  final UserStore _users;
+  final ConversationSemanticIndex _semanticIndex;
+  final VoiceprintStore _voiceprints;
+  late final UserStore _users;
   late final TtsSurface _tts;
   late final SttSurface _stt;
 
@@ -169,6 +182,12 @@ class Api {
   /// `/v2/messages` (registration) and `/v2/messages/device-tool/{id}/result`.
   final PendingDeviceTools _pendingTools = PendingDeviceTools();
   final Duration _deviceToolTimeout;
+
+  /// The owner's normalized voiceprint (the app's `voiceprint/owner.json`),
+  /// threaded in at construction. Null when the app never recorded one. Used to
+  /// decide which phone-mic segment is the owner — with no print, nobody is
+  /// (D-B7b-1). It never enters the person voiceprint store.
+  final List<double>? _ownerVoiceprint;
 
   /// Opus->PCM16 seam for the WAL upload lane. The default touches the native
   /// opus library, so it is only constructed inside the factory — never here.
@@ -500,6 +519,157 @@ class Api {
     _conversations.sweepConversationAudioNow();
   }
 
+  /// Semantic index for one conversation: embeds its title/overview/transcript
+  /// when the on-device engine is present and the content changed. Never throws
+  /// — no model leaves the conversation unindexed and search falls back to
+  /// keyword. Called after any write that can change the searchable text.
+  Future<void> _indexConversation(String conversationId) async {
+    try {
+      final conv = _conversations.get(conversationId);
+      if (conv == null) return;
+      final text = _conversationText(conv);
+      await _semanticIndex.reindex(text, embed: _embedOrNull());
+    } catch (_) {
+      // Best-effort: keyword search still reaches the conversation.
+    }
+  }
+
+  /// The embed surface, or null when no embed channel is activated (so the
+  /// semantic pass stores text without vectors instead of firing a doomed call).
+  EmbedSurface? _embedOrNull() {
+    try {
+      final chain = _providers.resolve(ProviderCapability.embed);
+      return chain.isEmpty ? null : _providers.embedSurface();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  ConversationText _conversationText(Conversation c) => ConversationText(
+    id: c.id,
+    title: c.title ?? '',
+    overview: (_structuredOverview(c)) ?? '',
+    segments: [
+      for (final s in c.transcript ?? const <TranscriptSegment>[])
+        IndexedSegment(text: s.text, start: s.start, end: s.end, speaker: s.speaker),
+    ],
+  );
+
+  static String? _structuredOverview(Conversation c) {
+    final v = c.structured?['overview'];
+    return v is String && v.trim().isNotEmpty ? v : null;
+  }
+
+  /// Auto-labels unnamed speakers by voiceprint after a conversation's speakers
+  /// are known: a confident voice match is stamped `auto` (the app shows its
+  /// "Likely" badge), and every cluster's print is cached for the person page's
+  /// earlier-matches list. The owner's voiceprint is never written here — the
+  /// owner voiceprint stays app-side and is never mixed in.
+  Future<void> _autoLabelSpeakers(String conversationId) async {
+    final surface = _providers.localVoiceprint;
+    final audio = _conversations.conversationAudio(conversationId);
+    if (surface == null || audio == null) return;
+    try {
+      final segments = _conversations.segments(conversationId);
+      final bySpeaker = <String, List<TranscriptSegment>>{};
+      // The owner rule reuses the confident-match threshold the person
+      // classifier already uses (VoiceprintStore.matchThreshold, 0.85), so the
+      // owner is only claimed on a strong voice match, never a near one.
+      final ownerMatchThreshold = VoiceprintStore.matchThreshold;
+      for (final s in segments) {
+        if (s.isUser) continue;
+        (bySpeaker[s.speaker] ??= []).add(s);
+      }
+      final prints = _voiceprints.allVoiceprints();
+      for (final entry in bySpeaker.entries) {
+        final lines = entry.value;
+        final vector = await _speakerPrint(surface, audio, lines);
+        if (vector == null) continue;
+        // D-B7d-1: the diarize/voiceprint pass runs after the upload reply, so a
+        // conversation deleted while _speakerPrint was awaited would otherwise
+        // get its cluster print re-written into a row that no longer exists
+        // (the tablet's orphan at 09:06). Re-check the conversation right before
+        // the write and skip if it is gone.
+        if (_conversations.get(conversationId) == null) return;
+        final start = lines.first.start;
+        final end = lines.last.end;
+        final talk = lines.fold<double>(0, (a, s) => a + (s.end - s.start));
+        _voiceprints.saveClusterPrint(conversationId, entry.key, vector, start: start, end: end, talkSeconds: talk);
+        // With a stored owner print, first check whether this capture's voice is
+        // the owner before naming it a person (D-B7b-1). A cluster that matches
+        // the owner is the owner and stops — it must not be merged into a person
+        // or the owner's identity is lost. No owner print: nobody is the owner.
+        final owner = _ownerVoiceprint;
+        if (owner != null && owner.isNotEmpty && vector.length == owner.length) {
+          var dot = 0.0;
+          for (var i = 0; i < owner.length; i++) {
+            dot += owner[i] * vector[i];
+          }
+          if (dot >= ownerMatchThreshold) {
+            final ids = [
+              for (final s in lines)
+                if (s.id != null) s.id!,
+            ];
+            _conversations.applyAutoLabel(conversationId, ids, personId: '', isUser: true, source: 'auto');
+            continue;
+          }
+        }
+        final result = _voiceprints.classify(vector, prints);
+        if (result.personId == null || result.tier == VoiceMatchTier.none) continue;
+        final ids = [
+          for (final s in lines)
+            if (s.id != null) s.id!,
+        ];
+        _conversations.applyAutoLabel(
+          conversationId,
+          ids,
+          personId: result.personId!,
+          isUser: false,
+          source: result.tier == VoiceMatchTier.match ? 'auto' : 'auto',
+        );
+      }
+    } catch (_) {
+      // Voiceprint matching is an enhancement; never block finalize.
+    }
+  }
+
+  Future<List<double>?> _speakerPrint(
+    VoiceprintSurface surface,
+    ({Uint8List pcm, int sampleRate}) audio,
+    List<TranscriptSegment> lines,
+  ) async {
+    final embeddings = <List<double>>[];
+    for (final s in lines) {
+      final start = ((s.start * audio.sampleRate * 2 / 2).round() * 2).clamp(0, audio.pcm.length);
+      final end = ((s.end * audio.sampleRate * 2 / 2).round() * 2).clamp(start, audio.pcm.length);
+      if (end <= start) continue;
+      final slice = Uint8List.fromList(Uint8List.sublistView(audio.pcm, start, end));
+      try {
+        final v = await surface.embed(slice, sampleRate: audio.sampleRate);
+        if (v != null && v.isNotEmpty) embeddings.add(v);
+      } catch (_) {
+        // skip a bad slice
+      }
+    }
+    if (embeddings.isEmpty) return null;
+    final dim = embeddings.first.length;
+    if (embeddings.any((v) => v.length != dim)) return null;
+    final out = List<double>.filled(dim, 0);
+    for (final v in embeddings) {
+      for (var i = 0; i < dim; i++) {
+        out[i] += v[i];
+      }
+    }
+    var norm = 0.0;
+    for (var i = 0; i < dim; i++) {
+      out[i] /= embeddings.length;
+      norm += out[i] * out[i];
+    }
+    if (norm <= 0) return null;
+    final inv = 1.0 / sqrt(norm);
+    return [for (final x in out) x * inv];
+  }
+
   /// `/v2/voice-message/transcribe-stream`: one-shot PTT stream; hand back the
   /// transcript as segment arrays after each bounded batch (no conversation).
   Future<Response> _transcribeStreamSocket(Request req) async {
@@ -789,22 +959,32 @@ class Api {
       }
     }
     if (path == 'v1/users/people') {
-      if (method == 'GET') return _json(_users.listPeople());
+      if (method == 'GET') return _json(_peopleWire(req.requestedUri));
       if (method == 'POST') {
         final body = await _body(req);
         final id = _uuid.v4();
         _users.upsertPerson(id, body['name'] as String? ?? '');
-        return _json({'id': id, 'name': body['name']});
+        return _json(_personWire(id, req.requestedUri));
       }
     }
     final personId = _match(path, 'v1/users/people/');
+    if (personId != null && !personId.contains('/') && method == 'GET') {
+      final p = _personWire(personId, req.requestedUri);
+      return p == null ? _json({'detail': 'Person not found'}, status: 404) : _json(p);
+    }
     if (personId != null && !personId.contains('/') && method == 'DELETE') {
       _users.deletePerson(personId);
+      _conversations.clearPerson(personId);
+      _voiceprints.deleteVoiceprint(personId);
+      _voiceprints.deleteAllSpeechSamples(personId);
       return Response(204);
     }
     if (path == 'v1/users/daily-summaries') {
       if (method == 'GET') {
         final q = req.url.queryParameters;
+        // First recap-list fetch of the day generates yesterday's recap once
+        // (the app's Home opens once per day; existing ones are not rebuilt).
+        await _users.ensureYesterdayRecap();
         return _json({
           'summaries': _users.listDailySummaries(
             limit: int.tryParse(q['limit'] ?? '') ?? 30,
@@ -815,14 +995,23 @@ class Api {
       if (method == 'POST') {
         final body = await _body(req);
         final date = body['date'] as String? ?? '${DateTime.now()}'.substring(0, 10);
-        final summary = _users.buildDailySummary(date);
+        final summary = await _users.buildDailySummary(date);
         _users.upsertDailySummary(summary);
         return _json(summary);
       }
     }
     if (path.startsWith('v1/users/daily-summaries/') && method == 'GET') {
-      final date = path.substring('v1/users/daily-summaries/'.length);
-      final summary = _users.buildDailySummary(date);
+      final key = path.substring('v1/users/daily-summaries/'.length);
+      // A date names the build-on-demand path (stored first if present); any
+      // other id is a stored summary the list page produced ("summary-YYYY-MM-DD").
+      Map<String, dynamic>? summary;
+      if (RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(key)) {
+        summary = _users.storedDailySummary(key) ?? await _users.buildDailySummary(key);
+      } else {
+        final rows = _db.db.select('SELECT content FROM daily_summaries WHERE id = ?', [key]);
+        summary = rows.isEmpty ? null : jsonDecode(rows.first['content'] as String) as Map<String, dynamic>;
+      }
+      if (summary == null) return _json({'detail': 'Not Found'}, status: 404);
       return _json(summary);
     }
     if (path == 'v1/flags' && method == 'GET') {
@@ -1433,7 +1622,9 @@ class Api {
       if (id == null) return _json({'detail': 'Not Found'}, status: 404);
       if (_conversations.get(id) == null) _conversations.mintKeptConversation(id);
       await _applyDiarization(id);
+      await _autoLabelSpeakers(id);
       final result = await _pipeline.process(id);
+      await _indexConversation(id);
       return _json({
         'messages': <Object>[],
         'conversation': {
@@ -1458,48 +1649,179 @@ class Api {
       // append to the same conversation instead of minting one per chunk.
       final bodyId = body['client_session_id'] as String?;
       final startedAt = body['started_at'] is String ? DateTime.parse(body['started_at'] as String) : now;
+      final finishedAt = body['finished_at'] is String ? DateTime.parse(body['finished_at'] as String) : now;
       final id = bodyId != null && bodyId.isNotEmpty ? bodyId : _uuid.v4();
       // The phone-mic on-device lane sends the recording's place in the body
       // (the cloud lane sends it in the `X-Omi-Conversation-Geolocation`
       // header); either way it is stored with the conversation and never sent
       // anywhere else.
       final geolocation = body['geolocation'] is Map ? Map<String, dynamic>.from(body['geolocation'] as Map) : null;
-      final existing = _conversations.get(id);
-      if (bodyId == null || bodyId.isEmpty || existing == null) {
+      // D-B7-6: the on-device lane joins a nearby conversation on *capture* time
+      // too. Only when the client sent a real recording start do we merge
+      // (processing-time uploads — no `started_at` — keep minting one row, so
+      // unrelated uploads never fuse just because they arrived together). When
+      // the capture start falls within ±120 s of an existing conversation the
+      // segments append to it, keeping a long recording the phone split across
+      // several WAL groups as one conversation.
+      final candidate = body['started_at'] is String
+          ? selectMergeTarget(_conversations.mergeCandidates(startedAt, finishedAt), start: startedAt, end: finishedAt)
+          : null;
+      final targetId = candidate == null || candidate.id == id ? id : candidate.id;
+      // D-B7d-2: segments are deduped by their WAL files' identity. The phone
+      // ondevice runner can re-hand the same WAL to this lane (a from-segments
+      // retry, or a re-drain after the earlier conversation was deleted), and
+      // the old path appended its lines a second time — the B7d A+B+C capture
+      // showed "今天我把停在楼下那辆自行车…" twice at two offsets. A file already
+      // merged into a conversation is skipped; only files not yet seen append
+      // their segments (and their audio reference).
+      final audioPaths = (body['audio_paths'] as List? ?? const [])
+          .whereType<String>()
+          .where((p) => p.isNotEmpty)
+          .toList();
+      final newWalPaths = <String>[
+        for (final p in audioPaths)
+          if (!_walFileAlreadyMerged(p, targetId)) p,
+      ];
+      // A path-carrying upload whose every file already merged is a pure retry:
+      // nothing to append, so return the same row untouched.
+      if (audioPaths.isNotEmpty && newWalPaths.isEmpty) {
+        return _json({'id': targetId, 'status': 'completed', 'discarded': false});
+      }
+      if (bodyId == null || bodyId.isEmpty || _conversations.get(targetId) == null) {
+        // Where the capture joined an existing conversation, extend (not
+        // replace) its bounds rather than turning the row into two fragments.
+        final target = _conversations.get(targetId);
+        final bounds = target == null
+            ? (startedAt: startedAt, finishedAt: finishedAt)
+            : mergedBounds(
+                existingStart: target.startedAt,
+                existingFinish: target.finishedAt,
+                start: startedAt,
+                end: finishedAt,
+              );
         final c = Conversation(
-          id: id,
-          startedAt: startedAt,
-          finishedAt: now,
+          id: targetId,
+          startedAt: bounds.startedAt,
+          finishedAt: bounds.finishedAt,
           status: 'completed',
           source: body['source'] as String? ?? 'desktop',
           language: body['language'] as String? ?? 'zh',
-          title: body['title'] as String?,
-          transcript: segs,
-          geolocation: geolocation,
+          title: target?.title ?? body['title'] as String?,
+          visibility: target?.visibility ?? 'private',
+          transcript: target == null ? segs : [...?target.transcript, ...segs],
+          // A places-carrying chunk keeps the first place it saw; later ones in
+          // the same recording are the same room. Keep the target's place when
+          // the merge joined an existing row.
+          geolocation: target?.geolocation ?? geolocation,
         );
         _conversations.upsert(c);
-        _conversations.replaceSegments(id, segs);
+        _conversations.replaceSegments(targetId, [...?target?.transcript, ...segs]);
       } else {
-        _conversations.appendSegments(id, segs);
-        // A later chunk may be the first to carry a place; keep it once.
-        if (existing.geolocation == null && geolocation != null) {
+        // D-B7c-2: a later WAL group's segments append to the conversation
+        // found by the merge window, but the row kept the first group's
+        // started_at/finished_at — so finished_at stayed at first-start + one
+        // chunk while the transcript's max(end) had long passed it, pushing
+        // later groups outside the ±120 s window. Widen the bounds to the union
+        // of the existing span and this group's real capture span (only when the
+        // client sent true recording times — processing-time uploads never move
+        // a row's bounds).
+        final existing = _conversations.get(targetId);
+        if (existing != null) {
+          final widen = body['started_at'] is String;
+          final bounds = widen
+              ? mergedBounds(
+                  existingStart: existing.startedAt,
+                  existingFinish: existing.finishedAt,
+                  start: startedAt,
+                  end: finishedAt,
+                )
+              : (startedAt: existing.startedAt, finishedAt: existing.finishedAt);
+          // A later chunk may be the first to carry a place; keep it once.
+          final place = existing.geolocation ?? geolocation;
+          if (widen || (existing.geolocation == null && geolocation != null)) {
+            _conversations.upsert(
+              Conversation(
+                id: existing.id,
+                startedAt: bounds.startedAt,
+                finishedAt: bounds.finishedAt,
+                status: existing.status,
+                source: existing.source,
+                language: existing.language,
+                title: existing.title,
+                visibility: existing.visibility,
+                discarded: existing.discarded,
+                geolocation: place,
+              ),
+            );
+          }
+        }
+        // D-B7c-6: a continuing chunk's segments are timed relative to its OWN
+        // 60 s WAL, so appending them verbatim replays [0..60] on top of the
+        // first chunk's [0..60] — duplicate lines at the same start plus the
+        // overlapping windows the B7c run saw. Offset this chunk's segments by
+        // the existing transcript's last end (the sync lane already does this at
+        // its append), so the merged transcript reads one continuous timeline.
+        final existingSegs = _conversations.segments(targetId);
+        final offset = existingSegs.isEmpty ? 0.0 : existingSegs.last.end;
+        _conversations.appendSegments(targetId, [
+          for (final s in segs)
+            if (offset == 0)
+              s
+            else
+              TranscriptSegment(
+                text: s.text,
+                isUser: s.isUser,
+                start: offset + s.start,
+                end: offset + s.end,
+                speaker: s.speaker,
+                speakerId: s.speakerId,
+                personId: s.personId,
+                id: s.id,
+                speakerIdScope: s.speakerIdScope,
+                speakerLabelSource: s.speakerLabelSource,
+              ),
+        ]);
+      }
+      // D-B7c-2 (remaining): the row must cover every segment it stores — the
+      // client's finished_at can trail the last segment's end (tablet 此手机 A:
+      // 137.88 s vs 138.72 s). Settle finished_at to started_at + max(end), so
+      // finished_at is never earlier than the transcript's last line.
+      final settled = _conversations.get(targetId);
+      if (settled != null) {
+        final ends = [for (final s in _conversations.segments(targetId)) s.end];
+        final fixedFinish = settleFinishedAt(settled.startedAt, settled.finishedAt ?? settled.startedAt, ends);
+        if (settled.finishedAt == null || fixedFinish.isAfter(settled.finishedAt!)) {
           _conversations.upsert(
             Conversation(
-              id: existing.id,
-              startedAt: existing.startedAt,
-              finishedAt: existing.finishedAt,
-              status: existing.status,
-              source: existing.source,
-              language: existing.language,
-              title: existing.title,
-              visibility: existing.visibility,
-              discarded: existing.discarded,
-              geolocation: geolocation,
+              id: settled.id,
+              startedAt: settled.startedAt,
+              finishedAt: fixedFinish,
+              status: settled.status,
+              source: settled.source,
+              language: settled.language,
+              title: settled.title,
+              visibility: settled.visibility,
+              discarded: settled.discarded,
+              geolocation: settled.geolocation,
             ),
           );
         }
       }
-      return _json({'id': id, 'status': 'completed', 'discarded': false});
+      // D-B7b-5: the on-device phone lane now hands us the WAL files it
+      // transcribed. Reference them (no second copy) so the conversation has
+      // audio for `audio_files`/`recording`, diarization and voiceprints while
+      // the app keeps the WAL under its own retention; the row is dropped when
+      // the file is gone. A path-less upload (desktop) keeps no audio, as before.
+      // D-B7d-2: only files not already merged contribute a reference; the file
+      // ledger records each so a re-hand of the same WAL skips it next time.
+      for (final p in newWalPaths) {
+        _conversations.appendConversationAudio(targetId, Uint8List(0), sampleRate: 16000, codec: 'wal', sourcePath: p);
+        _rememberWalFileMerged(p, targetId);
+      }
+      await _applyDiarization(targetId);
+      await _autoLabelSpeakers(targetId);
+      await _indexConversation(targetId);
+      return _json({'id': targetId, 'status': 'completed', 'discarded': false});
     }
 
     final convId = _match(path, 'v1/conversations/');
@@ -1517,6 +1839,9 @@ class Api {
         if (method == 'DELETE') {
           final cascade = req.url.queryParameters['cascade'] == 'true';
           _conversations.delete(id, cascade: cascade);
+          _semanticIndex.remove(id);
+          _voiceprints.clearClusterPrints(id);
+          _db.db.execute('DELETE FROM speech_samples WHERE conversation_id = ?', [id]);
           return Response(204);
         }
       }
@@ -1525,7 +1850,9 @@ class Api {
         if (c == null) return _json({'detail': 'Conversation not found'}, status: 404);
         // Speaker labels first: the pipeline's notes read the transcript.
         await _applyDiarization(id);
+        await _autoLabelSpeakers(id);
         final result = await _pipeline.process(id);
+        await _indexConversation(id);
         return _json({
           ..._conversations.toWire(id),
           'pipeline': {'processed': result.processed, 'memories': result.memories, 'action_items': result.actionItems},
@@ -1566,6 +1893,7 @@ class Api {
             geolocation: c.geolocation,
           ),
         );
+        await _indexConversation(id);
         return _json({'status': 'ok', 'title': title});
       }
       if (tail == 'visibility' && method == 'PATCH') {
@@ -1666,6 +1994,11 @@ class Api {
       errors.add('upload: ${e.message}');
     }
     final queryConversationId = (q['conversation_id'] ?? '').trim();
+    // Every conversation this batch touched. Its kept capture (when diar is
+    // on), speaker labels and search index are settled once per id after the
+    // whole batch lands, so several WAL files that join one conversation are
+    // diarized as one capture rather than one file at a time.
+    final touched = <String>{};
     for (final file in files) {
       final conversationId = queryConversationId.isNotEmpty
           ? queryConversationId
@@ -1693,30 +2026,56 @@ class Api {
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
         }
+        // D-B7-6: join a nearby conversation on capture time (upstream omi's
+        // ±120s rule). The resolved id overrides this file's per-WAL id so the
+        // batch's later post-pass redoes diar/index/title over the merged spans.
+        final mergedId = await _joinConversationForCapture(conversationId, file.filename, audio.pcm16);
+        final mergeTargetId = mergedId ?? conversationId;
+        _rememberSyncFile(ledgerId, mergeTargetId, jobId);
+        // Keep the capture so the conversation's audio_files/recording come
+        // true and the speakers can be diarized + voiceprinted from the real
+        // audio (Q features). Stored as WAL-framed Opus (~8× smaller) instead of
+        // a second raw PCM copy — the retention sweep and every reader decode
+        // it, and the app already keeps the WAL only if this build never saw it.
+        // Falls back to raw PCM when libopus is absent.
+        if (audio.pcm16.isNotEmpty) {
+          _conversations.appendConversationAudioCompressed(mergeTargetId, audio.pcm16, sampleRate: 16000);
+        }
         // Joining an existing conversation continues after its last segment,
         // mirroring the `/v4/listen` batch-offset timeline.
-        final existing = _conversations.segments(conversationId);
+        final existing = _conversations.segments(mergeTargetId);
         final offset = existing.isEmpty ? 0.0 : existing.last.end;
         final seconds = audio.pcm16.length / 32000; // 16k mono PCM16
         final segs = [
           for (final s in result.segments)
             TranscriptSegment(
               text: s.text,
-              isUser: true,
+              // Only the owner's voice counts as the owner. With no owner
+              // voiceprint nobody is the owner (D-B7b-1); a phone mic captures
+              // mostly other people, so a blanket `is_user: true` was wrong.
+              // Auto-labeling below assigns each speaker to a person.
+              isUser: false,
               start: offset + s.start,
               end: offset + s.end,
               speaker: (s.speaker == null || s.speaker!.isEmpty) ? 'SPEAKER_00' : s.speaker!,
             ),
           if (result.segments.isEmpty)
-            TranscriptSegment(text: text, isUser: true, start: offset, end: offset + seconds, speaker: 'SPEAKER_00'),
+            TranscriptSegment(text: text, isUser: false, start: offset, end: offset + seconds, speaker: 'SPEAKER_00'),
         ];
         final now = DateTime.now();
         if (existing.isEmpty) {
+          // Bounds come from the WAL's capture time (D-B7-6); a name with no
+          // parseable epoch falls back to processing time, as before.
+          final captureStart = walRecordingStart(file.filename);
+          final startedAt = captureStart ?? now.subtract(Duration(milliseconds: (seconds * 1000).round()));
+          final finishedAt = captureStart == null
+              ? now
+              : captureStart.add(Duration(milliseconds: (seconds * 1000).round()));
           _conversations.upsert(
             Conversation(
-              id: conversationId,
-              startedAt: now.subtract(Duration(milliseconds: (seconds * 1000).round())),
-              finishedAt: now,
+              id: mergeTargetId,
+              startedAt: startedAt,
+              finishedAt: finishedAt,
               status: 'completed',
               source: 'phone',
               language: result.language ?? 'zh',
@@ -1724,13 +2083,40 @@ class Api {
               geolocation: _syncUploadGeolocation(req),
             ),
           );
-          _conversations.replaceSegments(conversationId, segs);
-          newMemories.add(conversationId);
+          _conversations.replaceSegments(mergeTargetId, segs);
+          newMemories.add(mergeTargetId);
         } else {
-          _conversations.appendSegments(conversationId, segs);
-          updatedMemories.add(conversationId);
+          // Extend the joined conversation's bounds to the union so a later
+          // file still finds it under the merge window.
+          final captureStart = walRecordingStart(file.filename);
+          if (captureStart != null) {
+            final existingConv = _conversations.get(mergeTargetId);
+            if (existingConv != null) {
+              final bounds = mergedBounds(
+                existingStart: existingConv.startedAt,
+                existingFinish: existingConv.finishedAt,
+                start: captureStart,
+                end: captureStart.add(Duration(milliseconds: (seconds * 1000).round())),
+              );
+              _conversations.upsert(
+                Conversation(
+                  id: existingConv.id,
+                  startedAt: bounds.startedAt,
+                  finishedAt: bounds.finishedAt,
+                  status: existingConv.status,
+                  source: existingConv.source,
+                  language: existingConv.language,
+                  title: existingConv.title,
+                  visibility: existingConv.visibility,
+                  discarded: existingConv.discarded,
+                ),
+              );
+            }
+          }
+          _conversations.appendSegments(mergeTargetId, segs);
+          updatedMemories.add(mergeTargetId);
         }
-        _rememberSyncFile(ledgerId, conversationId, jobId);
+        touched.add(mergeTargetId);
         totalSegments += segs.length;
       } on SttException catch (e) {
         failedSegments++;
@@ -1784,8 +2170,9 @@ class Api {
     // Title/overview/memories: the notes chain runs after the reply so the
     // upload never waits on the local LLM. The transcript is already durable
     // and readable (`home_step: ready`); a failed run leaves the detail
-    // page's retry.
-    for (final id in {...newMemories, ...updatedMemories}) {
+    // page's retry. `touched` already equals {new ∪ updated} (silence/dedup
+    // files add nothing), and also drives the offline Q pass below.
+    for (final id in touched) {
       unawaited(Future<void>.delayed(Duration.zero, () => _processSyncedConversation(id)));
     }
     return _json({
@@ -1796,6 +2183,45 @@ class Api {
       'total_files': files.length,
       'total_segments': handledSegments + failedSegments,
     }, status: 202);
+  }
+
+  /// Joins an upstream-omi-style "nearby conversation" for a sync upload
+  /// (D-B7-6): the file's capture time comes from its WAL name (`_<timerStart>`
+  /// seconds), the span from its decoded PCM length. When an existing
+  /// conversation's bounds fall within the ±120 s window, this recording joins
+  /// it — the returned id is that conversation's. Otherwise the caller mints a
+  /// new one under [ownId]. Bounds of the joined conversation are widened to the
+  /// union so a later file still finds it; the batch's post-pass then redoes
+  /// diarization/index/title over the whole merged span.
+  Future<String?> _joinConversationForCapture(String ownId, String filename, Uint8List pcm16) async {
+    final start = walRecordingStart(filename);
+    if (start == null) return null; // unknown capture time -> mint, as before
+    final seconds = pcm16.length / 32000;
+    final end = start.add(Duration(milliseconds: (seconds * 1000).round()));
+    final candidate = selectMergeTarget(_conversations.mergeCandidates(start, end), start: start, end: end);
+    if (candidate == null || candidate.id == ownId) return null;
+    final bounds = mergedBounds(
+      existingStart: candidate.startedAt,
+      existingFinish: candidate.finishedAt,
+      start: start,
+      end: end,
+    );
+    final existing = _conversations.get(candidate.id);
+    if (existing == null) return null;
+    _conversations.upsert(
+      Conversation(
+        id: existing.id,
+        startedAt: bounds.startedAt,
+        finishedAt: bounds.finishedAt,
+        status: existing.status,
+        source: existing.source,
+        language: existing.language,
+        title: existing.title,
+        visibility: existing.visibility,
+        discarded: existing.discarded,
+      ),
+    );
+    return candidate.id;
   }
 
   /// Whether a file by this ledger id was already handled — transcribed into a
@@ -1827,9 +2253,53 @@ class Api {
     );
   }
 
+  /// Whether the on-device lane already merged this WAL file into [conversationId].
+  /// The from-segments dedupe (D-B7d-2) keys on the WAL file so a re-hand of the
+  /// same file never appends its segments or audio a second time. Serving only
+  /// while the conversation still exists: once it is deleted the file becomes
+  /// transcribable again (mirrors _syncFileAlreadyHandled).
+  bool _walFileAlreadyMerged(String path, String conversationId) {
+    if (path.isEmpty) return false;
+    final rows = _db.db.select('SELECT payload FROM sync_ledger WHERE id = ? AND kind = ?', [
+      'wal_file:$path',
+      'sync_file',
+    ]);
+    if (rows.isEmpty) return false;
+    try {
+      final payload = jsonDecode(rows.first['payload'] as String) as Map;
+      final cid = payload['conversation_id'] as String?;
+      if (cid != conversationId) return false;
+      return _db.db.select('SELECT 1 FROM conversations WHERE id = ?', [cid]).isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void _rememberWalFileMerged(String path, String conversationId) {
+    _db.db.execute(
+      'INSERT INTO sync_ledger (id, kind, created_at, payload) VALUES (?, ?, ?, ?) '
+      'ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
+      [
+        'wal_file:$path',
+        'sync_file',
+        DateTime.now().toIso8601String(),
+        jsonEncode({'conversation_id': conversationId}),
+      ],
+    );
+  }
+
   Future<void> _processSyncedConversation(String id) async {
     try {
+      // Speaker labels from the kept capture first: the pipeline's notes read
+      // the transcript, and auto-labeling needs the diarized clusters. Both are
+      // inert without local-diar active or with no kept audio, so this is a
+      // no-op on a plain sync.
+      await _applyDiarization(id);
+      await _autoLabelSpeakers(id);
       await _pipeline.process(id);
+      // Index after the notes land so the title/overview it wrote is searchable
+      // (the from-segments and finalize lanes do the same). Best-effort.
+      await _indexConversation(id);
     } catch (_) {
       // The transcript is durable; notes can be retried from the page.
     }
@@ -1891,8 +2361,21 @@ class Api {
     // Server-side MCP tools of enabled registered apps: the model may call
     // these without a client round trip — the backend proxies them.
     final mcpTools = _conversations.enabledMcpTools();
+    // Server-side agent tools (memory + conversation search): the chat path
+    // offers these regardless of what the client device declares, so "did I
+    // ever mention X" reaches the semantic conversation index instead of a
+    // title-only list (D-B7b-2). They run here, never on the device.
+    final serverAgentTools = _extra.chatToolSpecs(const {
+      'search_conversations',
+      'search_conversation_chunks',
+      'get_conversations',
+      'search_memories',
+      'get_memories',
+    });
     final toolSpecs = [
       for (final t in tools) DeviceToolSpec(name: t.name, description: t.description, inputSchema: t.inputSchema),
+      for (final t in serverAgentTools)
+        DeviceToolSpec(name: t.name, description: t.description, inputSchema: t.inputSchema),
       for (final t in mcpTools)
         DeviceToolSpec(
           name: '${t.tool['name']}',
@@ -1906,9 +2389,7 @@ class Api {
     final messages = [
       {
         'role': 'system',
-        'content': tools.isEmpty && mcpTools.isEmpty
-            ? _systemPrompt()
-            : _systemPrompt() + toolProtocolPrompt(toolSpecs),
+        'content': toolSpecs.isEmpty ? _systemPrompt() : _systemPrompt() + toolProtocolPrompt(toolSpecs),
       },
       ..._chat.contextMessages(chatSessionId: sessionId),
     ];
@@ -1960,6 +2441,22 @@ class Api {
                 'role': 'user',
                 'content': '工具 $name 返回: ${jsonEncode({'ok': true, 'content': text})}',
               });
+            if (round == _maxDeviceToolRounds - 2) {
+              messages.add({'role': 'user', 'content': '工具调用次数已达上限，请直接用自然语言回答。'});
+            }
+            continue;
+          }
+          // A server-side agent tool (conversation/memory search) runs here too
+          // — the model calls it directly and the semantic index answers, so the
+          // client never needs a round trip (D-B7b-2).
+          if (serverAgentTools.any((t) => t.name == name)) {
+            final args = call['arguments'] is Map
+                ? Map<String, dynamic>.from(call['arguments'] as Map)
+                : <String, dynamic>{};
+            final text = await _extra.runChatTool(name, args);
+            messages
+              ..add({'role': 'assistant', 'content': full.toString()})
+              ..add({'role': 'user', 'content': '工具 $name 返回: $text'});
             if (round == _maxDeviceToolRounds - 2) {
               messages.add({'role': 'user', 'content': '工具调用次数已达上限，请直接用自然语言回答。'});
             }
@@ -2145,6 +2642,47 @@ class Api {
   }
 
   /// Gemini `generateContent` reply: `{candidates:[{content:{parts:[{text}]}}]}`.
+  List<Map<String, dynamic>> _peopleWire(Uri origin) {
+    final out = <Map<String, dynamic>>[];
+    for (final p in _users.listPeople()) {
+      out.add(_personWith(p['id'] as String, p, origin));
+    }
+    return out;
+  }
+
+  Map<String, dynamic>? _personWire(String id, Uri origin) {
+    final p = _users.getPerson(id);
+    return p == null ? null : _personWith(id, p, origin);
+  }
+
+  Map<String, dynamic> _personWith(String id, Map<String, dynamic> base, Uri origin) {
+    final samples = _voiceprints.speechSamples(id);
+    final seconds = _voiceprints.speechSeconds(id);
+    final learned = _voiceprints.voiceprint(id) != null;
+    return {
+      ...base,
+      'speech_samples': [for (var i = 0; i < samples.length; i++) _sampleUrl(origin, id, i)],
+      'speech_sample_transcripts': [
+        for (final s in samples)
+          _conversations
+              .segments(s.conversationId)
+              .where((seg) => seg.start >= s.start && seg.end <= s.end + 0.5)
+              .map((seg) => seg.text)
+              .join(' '),
+      ],
+      'talk_seconds': seconds,
+      'voice_speech_seconds': seconds,
+      'voice_needed_seconds': 30,
+      'voice_learning_state': learned ? 'learned' : (seconds > 0 ? 'pending' : 'unknown'),
+      'voice_readiness': learned ? 'learned' : 'unknown',
+      'confidence_reasons': const <Object>[],
+    };
+  }
+
+  static String _sampleUrl(Uri origin, String personId, int index) =>
+      '${origin.replace(path: '', query: '', fragment: '')}'
+      'v1/users/people/${Uri.encodeComponent(personId)}/speech-samples/$index';
+
   static Map<String, dynamic> _geminiContentReply(String text) => {
     'candidates': [
       {

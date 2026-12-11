@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Ierakstīšana ar tālruņa mikrofonu",
     "whisperBackupModelLabel": "Whisper rezerves modelis",
     "whisperBackupModelHint": "Izvēlieties citu izmēru, nevis tiny, lai pārrakstītu ar whisper.",
-    "useHeadsetMicRecording": "Ierakstīt ar Bluetooth austiņām"
+    "useHeadsetMicRecording": "Ierakstīt ar Bluetooth austiņām",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

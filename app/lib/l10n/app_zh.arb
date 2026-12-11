@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "手机麦克风录音",
     "whisperBackupModelLabel": "whisper 备用模型",
     "whisperBackupModelHint": "选 tiny 以外的尺寸，会改用 whisper 转写。",
-    "useHeadsetMicRecording": "用蓝牙耳麦录音"
+    "useHeadsetMicRecording": "用蓝牙耳麦录音",
+    "searchSemanticModelMissing": "没装语义搜索模型，聊天只能按关键词搜。请在「供应商卡片」下载「嵌入模型」。"
 }

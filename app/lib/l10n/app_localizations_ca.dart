@@ -16738,4 +16738,8 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Enregistra amb els auriculars Bluetooth';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

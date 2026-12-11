@@ -12467,5 +12467,6 @@
     "phoneMicRecording": "ఫోన్ మైక్‌తో రికార్డింగ్",
     "whisperBackupModelLabel": "Whisper బ్యాకప్ మోడల్",
     "whisperBackupModelHint": "whisper తో ట్రాన్స్‌క్రైబ్ చేయడానికి tiny కాకుండా పరిమాణాన్ని ఎంచుకోండి.",
-    "useHeadsetMicRecording": "బ్లూటూత్ హెడ్‌సెట్‌తో రికార్డ్ చేయి"
+    "useHeadsetMicRecording": "బ్లూటూత్ హెడ్‌సెట్‌తో రికార్డ్ చేయి",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

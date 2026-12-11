@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "บันทึกเสียงด้วยไมโครโฟนของโทรศัพท์",
     "whisperBackupModelLabel": "โมเดลสำรอง Whisper",
     "whisperBackupModelHint": "เลือกขนาดอื่นที่ไม่ใช่ tiny เพื่อถอดเสียงด้วย whisper",
-    "useHeadsetMicRecording": "บันทึกด้วยหูฟังบลูทูธ"
+    "useHeadsetMicRecording": "บันทึกด้วยหูฟังบลูทูธ",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

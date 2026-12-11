@@ -16778,4 +16778,8 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'புளூடூத் ஹெட்செட் மூலம் பதிவு செய்';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

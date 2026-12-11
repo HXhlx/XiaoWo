@@ -16394,4 +16394,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Bluetoothヘッドセットで録音';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

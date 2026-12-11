@@ -16790,4 +16790,8 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => 'Mag-record gamit ang Bluetooth headset';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

@@ -1,8 +1,12 @@
 import 'dart:convert';
+import 'dart:io' show File;
 import 'dart:typed_data';
 
 import 'conversation.dart';
+import 'conversation_merge.dart' show MergeCandidate;
 import 'db.dart';
+import 'kept_audio.dart';
+import 'sync_local_files.dart' show parseWalFrames, decodeWalFramesToPcm, defaultOpusFrameDecoderFactory;
 
 /// Conversation persistence over [LocalDb]. Wire keys map to columns; the
 /// `structured` column stays opaque JSON (notes/action-item payload).
@@ -10,6 +14,10 @@ class ConversationStore {
   ConversationStore(this._db);
 
   final LocalDb _db;
+
+  /// The underlying store, for sibling services that share one SQLite file
+  /// (semantic index, voiceprints).
+  LocalDb get db => _db;
 
   /// App card catalog, seeded by `Api` at startup. Drives the wire
   /// `suggested_summarization_apps` list and the pipeline's app runs.
@@ -44,12 +52,26 @@ class ConversationStore {
   void replaceSegments(String conversationId, List<TranscriptSegment> segs) {
     _db.db.execute('DELETE FROM transcript_segments WHERE conversation_id = ?', [conversationId]);
     for (final s in segs) {
-      _db.db.execute(
-        'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker) '
-        'VALUES (?, ?, ?, ?, ?)',
-        [conversationId, s.text, s.start, s.end, s.speaker],
-      );
+      _insertSegment(conversationId, s);
     }
+  }
+
+  void _insertSegment(String conversationId, TranscriptSegment s) {
+    _db.db.execute(
+      'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker, person_id, is_user, speaker_id_scope, speaker_label_source) '
+      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [
+        conversationId,
+        s.text,
+        s.start,
+        s.end,
+        s.speaker,
+        s.personId,
+        s.isUser ? 1 : 0,
+        s.speakerIdScope,
+        s.speakerLabelSource,
+      ],
+    );
   }
 
   /// Rewrites `transcript_segments.speaker` for [conversationId] from a
@@ -67,18 +89,26 @@ class ConversationStore {
 
   List<TranscriptSegment> segments(String conversationId) {
     final rows = _db.db.select(
-      'SELECT text, start, end, speaker FROM transcript_segments '
-      'WHERE conversation_id = ? ORDER BY start ASC',
+      'SELECT id, text, start, end, speaker, person_id, is_user, speaker_id_scope, speaker_label_source '
+      'FROM transcript_segments WHERE conversation_id = ? ORDER BY start ASC',
       [conversationId],
     );
     return rows
         .map(
           (r) => TranscriptSegment(
+            id: '${r['id'] as int}',
             text: r['text'] as String,
-            isUser: _isUserSpeaker(r['speaker'] as String?),
+            // The is_user column is authoritative; the `SPEAKER_00 == owner`
+            // convention only fills in rows written before the column existed
+            // (is_user NULL), so a phone mic that marks everyone SPEAKER_00
+            // is no longer wrongly read back as the owner (D-B7b-1).
+            isUser: r['is_user'] == null ? _isUserSpeaker(r['speaker'] as String?) : (r['is_user'] as int? ?? 0) == 1,
             start: (r['start'] as num).toDouble(),
             end: (r['end'] as num).toDouble(),
             speaker: r['speaker'] as String? ?? 'SPEAKER_00',
+            personId: r['person_id'] as String?,
+            speakerIdScope: r['speaker_id_scope'] as String?,
+            speakerLabelSource: r['speaker_label_source'] as String?,
           ),
         )
         .toList();
@@ -189,6 +219,124 @@ class ConversationStore {
 
   int count() => _db.db.select('SELECT COUNT(*) AS n FROM conversations').first['n'] as int;
 
+  /// Conversations whose bounds could absorb a recording of [start]..[end]
+  /// under a merge window: rows whose `finished_at >= start - window` and whose
+  /// `started_at <= end + window`. The [MergeCandidate] shape keeps the merge
+  /// rule (`selectMergeTarget`) independent of the wire model (D-B7-6).
+  List<MergeCandidate> mergeCandidates(DateTime start, DateTime end, {Duration window = const Duration(seconds: 120)}) {
+    final rows = _db.db.select(
+      'SELECT * FROM conversations WHERE (finished_at IS NULL OR finished_at >= ?) AND started_at <= ? '
+      'ORDER BY started_at DESC',
+      [start.subtract(window).toIso8601String(), end.add(window).toIso8601String()],
+    );
+    return [
+      for (final r in rows)
+        MergeCandidate(
+          id: r['id'] as String,
+          startedAt: DateTime.parse(r['started_at'] as String),
+          finishedAt: r['finished_at'] == null ? null : DateTime.parse(r['finished_at'] as String),
+          deleted: (r['discarded'] as int? ?? 0) == 1,
+        ),
+    ];
+  }
+
+  // ---- speaker assignment ----
+
+  /// Applies a bulk speaker assignment to [segmentIds] of [conversationId].
+  /// [assignType] is `is_user` (owner) or `person_id` ([value] is the person
+  /// id, or null to clear). Rows already carrying a manual label are still
+  /// rewritten — the user's latest decision wins. Returns how many rows changed.
+  /// Segments not in [segmentIds] keep their labels.
+  int applyBulk(String conversationId, List<String> segmentIds, {required String assignType, String? value}) {
+    final ids = <int>{};
+    for (final raw in segmentIds) {
+      final n = int.tryParse(raw);
+      if (n != null) ids.add(n);
+    }
+    if (ids.isEmpty) return 0;
+    final marks = List.filled(ids.length, '?').join(',');
+    final args = ids.toList();
+    switch (assignType) {
+      case 'is_user':
+        _db.db.execute(
+          'UPDATE transcript_segments SET is_user = 1, person_id = NULL, speaker_label_source = ? '
+          'WHERE conversation_id = ? AND id IN ($marks)',
+          ['manual', conversationId, ...args],
+        );
+      case 'person_id':
+        _db.db.execute(
+          'UPDATE transcript_segments SET is_user = 0, person_id = ?, speaker_label_source = ? '
+          'WHERE conversation_id = ? AND id IN ($marks)',
+          [value, 'manual', conversationId, ...args],
+        );
+      case 'not_a_person':
+        _db.db.execute(
+          'UPDATE transcript_segments SET is_user = 0, person_id = NULL, speaker_label_source = ? '
+          'WHERE conversation_id = ? AND id IN ($marks)',
+          ['manual', conversationId, ...args],
+        );
+      default:
+        return 0;
+    }
+    return _db.db.updatedRows;
+  }
+
+  /// Rewrites every segment the user named with a voice in [conversationId]
+  /// (the "apply to the whole voice" path). Matches on the capture speaker
+  /// label; returns rows changed.
+  int applyBySpeakerLabel(String conversationId, {required String speaker, required String assignType, String? value}) {
+    if (speaker.isEmpty) return 0;
+    final personId = assignType == 'person_id' ? value : null;
+    final isUser = assignType == 'is_user' ? 1 : 0;
+    _db.db.execute(
+      'UPDATE transcript_segments SET is_user = ?, person_id = ?, speaker_label_source = ? '
+      'WHERE conversation_id = ? AND speaker = ?',
+      [isUser, personId, 'manual', conversationId, speaker],
+    );
+    return _db.db.updatedRows;
+  }
+
+  /// Applies an automatic (voiceprint) label to segments the user has not
+  /// already decided. Returns rows changed. `source` is `auto` for a confident
+  /// match or `carried` for an unconfirmed near-match.
+  int applyAutoLabel(
+    String conversationId,
+    List<String> segmentIds, {
+    required String personId,
+    required bool isUser,
+    required String source,
+  }) {
+    final ids = <int>{};
+    for (final raw in segmentIds) {
+      final n = int.tryParse(raw);
+      if (n != null) ids.add(n);
+    }
+    if (ids.isEmpty) return 0;
+    final marks = List.filled(ids.length, '?').join(',');
+    _db.db.execute(
+      'UPDATE transcript_segments SET is_user = ?, person_id = ?, speaker_label_source = ? '
+      'WHERE conversation_id = ? AND id IN ($marks) AND (speaker_label_source IS NULL OR speaker_label_source != ?)',
+      [isUser ? 1 : 0, isUser ? null : personId, source, conversationId, ...ids, 'manual'],
+    );
+    return _db.db.updatedRows;
+  }
+
+  /// Reassigns every segment of a deleted person to unnamed (no person, no
+  /// owner flag) so the transcript never shows a name that no longer exists.
+  int clearPerson(String personId) {
+    _db.db.execute(
+      'UPDATE transcript_segments SET person_id = NULL, is_user = 0 '
+      'WHERE person_id = ?',
+      [personId],
+    );
+    return _db.db.updatedRows;
+  }
+
+  /// One conversation's speaker-labelled segments for the recording-speakers
+  /// wire (a single member: the whole capture, offset 0). Empty when the
+  /// conversation is missing.
+  List<TranscriptSegment> recordingLines(String conversationId) => segments(conversationId);
+
   void delete(String id, {bool cascade = false}) {
     _db.db.execute('DELETE FROM conversations WHERE id = ?', [id]);
     _db.db.execute('DELETE FROM transcript_segments WHERE conversation_id = ?', [id]);
@@ -254,13 +402,48 @@ class ConversationStore {
   /// of rows removed.
   int sweepConversationAudioNow() => sweepConversationAudio(conversationAudioRetention);
 
-  /// Appends one PCM16 chunk of a live capture. Rows accumulate in arrival
-  /// order; [conversationAudio] concatenates them by `id`.
-  void appendConversationAudio(String conversationId, Uint8List pcm, {int sampleRate = 16000}) {
+  /// Appends one chunk of a live capture. Rows accumulate in arrival order;
+  /// [conversationAudio] concatenates them by `id`. [codec] is `pcm16` (raw) or
+  /// `opus` (WAL-framed, ~8× smaller); [sourcePath] is set for a row that
+  /// references the app's retained WAL instead of storing a second copy.
+  void appendConversationAudio(
+    String conversationId,
+    Uint8List audio, {
+    int sampleRate = 16000,
+    String codec = 'pcm16',
+    String? sourcePath,
+  }) {
     _db.db.execute(
-      'INSERT INTO conversation_audio (conversation_id, pcm, sample_rate, created_at) '
-      'VALUES (?, ?, ?, ?)',
-      [conversationId, pcm, sampleRate, DateTime.now().toIso8601String()],
+      'INSERT INTO conversation_audio (conversation_id, pcm, sample_rate, created_at, codec, source_path) '
+      'VALUES (?, ?, ?, ?, ?, ?)',
+      [
+        conversationId,
+        // `pcm` holds the stored bytes whatever the codec: raw PCM16 or the
+        // WAL-framed opus blob; a source_path row stores none.
+        sourcePath == null ? audio : null,
+        sampleRate,
+        DateTime.now().toIso8601String(),
+        codec,
+        sourcePath,
+      ],
+    );
+  }
+
+  /// Appends [pcm16] encoded as WAL-framed Opus, falling back to raw PCM when
+  /// the encoder is unavailable. ~8× smaller than PCM; the retention sweep and
+  /// every reader handle both.
+  void appendConversationAudioCompressed(String conversationId, Uint8List pcm16, {int sampleRate = 16000}) {
+    Uint8List? opus;
+    try {
+      opus = encodeKeptAudio(pcm16);
+    } catch (_) {
+      opus = null;
+    }
+    appendConversationAudio(
+      conversationId,
+      opus ?? pcm16,
+      sampleRate: sampleRate,
+      codec: opus == null ? 'pcm16' : 'opus',
     );
   }
 
@@ -268,19 +451,48 @@ class ConversationStore {
   /// was kept (diarization off, desktop `from-segments`, already expired).
   /// The sample rate is the first row's — the capture's primary rate, so the
   /// WAV header and the spans math agree (a mid-capture rate change would
-  /// already produce a broken concatenation).
+  /// already produce a broken concatenation). Each row is decoded from its
+  /// stored [codec] so an opus chunk and a raw chunk concatenate into one PCM
+  /// stream.
   ({Uint8List pcm, int sampleRate})? conversationAudio(String conversationId) {
     final rows = _db.db.select(
-      'SELECT pcm, sample_rate FROM conversation_audio WHERE conversation_id = ? ORDER BY id ASC',
+      'SELECT pcm, sample_rate, codec, source_path FROM conversation_audio WHERE conversation_id = ? ORDER BY id ASC',
       [conversationId],
     );
     if (rows.isEmpty) return null;
     final sampleRate = rows.first['sample_rate'] as int? ?? 16000;
     final builder = BytesBuilder(copy: false);
     for (final r in rows) {
-      builder.add(r['pcm'] as Uint8List);
+      builder.add(_decodeAudioRow(r));
     }
     return (pcm: builder.takeBytes(), sampleRate: sampleRate);
+  }
+
+  /// Decodes one stored audio row to PCM16. A `source_path` row reads the WAL
+  /// file the app retained (no copy); an `opus` row decodes its framed packets;
+  /// everything else is raw PCM. Any failure returns the raw bytes so audio is
+  /// never silently lost — a corrupt opus blob degrades to noise, not silence.
+  Uint8List _decodeAudioRow(Map<String, Object?> row) {
+    final sourcePath = row['source_path'] as String?;
+    if (sourcePath != null && sourcePath.isNotEmpty) {
+      try {
+        final file = File(sourcePath);
+        if (file.existsSync()) {
+          final frames = parseWalFrames(file.readAsBytesSync());
+          final decoded = decodeWalFramesToPcm(frames, defaultOpusFrameDecoderFactory());
+          return decoded.pcm16;
+        }
+      } catch (_) {
+        // fall through to stored bytes (usually none)
+      }
+    }
+    final codec = row['codec'] as String? ?? 'pcm16';
+    final bytes = (row['pcm'] as Uint8List?) ?? Uint8List(0);
+    if (codec == 'opus') {
+      final pcm = decodeKeptAudio(bytes);
+      if (pcm != null) return pcm;
+    }
+    return bytes;
   }
 
   /// Moves the kept audio when the client id arrives after audio already
@@ -301,10 +513,7 @@ class ConversationStore {
   /// shape `from-segments` uses for chunked uploads under a stable id.
   void appendSegments(String conversationId, List<TranscriptSegment> segs) {
     for (final s in segs) {
-      _db.db.execute(
-        'INSERT INTO transcript_segments (conversation_id, text, start, end, speaker) VALUES (?, ?, ?, ?, ?)',
-        [conversationId, s.text, s.start, s.end, s.speaker],
-      );
+      _insertSegment(conversationId, s);
     }
   }
 
@@ -363,12 +572,15 @@ class ConversationStore {
   /// its bytes ended, anchoring that row on the conversation's timeline.
   List<({int bytes, int sampleRate, DateTime createdAt})> conversationAudioRows(String conversationId) => [
     for (final r in _db.db.select(
-      'SELECT pcm, sample_rate, created_at FROM conversation_audio '
+      'SELECT pcm, sample_rate, created_at, codec, source_path FROM conversation_audio '
       'WHERE conversation_id = ? ORDER BY id ASC',
       [conversationId],
     ))
       (
-        bytes: (r['pcm'] as Uint8List).length,
+        // Byte count of the *decoded* PCM (the playback spans index the PCM
+        // stream), so an opus/source row reports its true duration, not the
+        // compressed size.
+        bytes: _decodeAudioRow(r).length,
         sampleRate: r['sample_rate'] as int? ?? 16000,
         createdAt: DateTime.parse(r['created_at'] as String),
       ),

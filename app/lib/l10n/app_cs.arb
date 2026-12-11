@@ -4985,5 +4985,6 @@
     "phoneMicRecording": "Nahrávání mikrofonem telefonu",
     "whisperBackupModelLabel": "Záložní model Whisper",
     "whisperBackupModelHint": "Zvolte velikost jinou než tiny pro přepis pomocí whisper.",
-    "useHeadsetMicRecording": "Nahrávat přes Bluetooth headset"
+    "useHeadsetMicRecording": "Nahrávat přes Bluetooth headset",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

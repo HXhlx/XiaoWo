@@ -5020,5 +5020,6 @@
     "phoneMicRecording": "Telefon mikrofonuyla kayıt",
     "whisperBackupModelLabel": "Whisper yedek modeli",
     "whisperBackupModelHint": "whisper ile yazıya dökmek için tiny dışında bir boyut seçin.",
-    "useHeadsetMicRecording": "Bluetooth kulaklıkla kaydet"
+    "useHeadsetMicRecording": "Bluetooth kulaklıkla kaydet",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

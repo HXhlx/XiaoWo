@@ -16401,4 +16401,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get useHeadsetMicRecording => '블루투스 헤드셋으로 녹음';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }
