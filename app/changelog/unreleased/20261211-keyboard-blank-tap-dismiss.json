@@ -1,0 +1,4 @@
+{
+  "change": "Tapping a blank area on any page now dismisses the keyboard, not just on the chat page; buttons, lists, scrolling and dialogs keep their own behaviour.",
+  "platforms": ["android"]
+}

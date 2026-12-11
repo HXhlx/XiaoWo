@@ -480,3 +480,16 @@ B7d 在两台手机复测 PR #22 head `f4a5f11e4c`（`runs/B7d/report.md`，证�
 - **D-B7c-2（剩余）**（低）：平板「此手机」第一轮 A `finished_at` 137.88 s，比分段最大 `end` 138.72 s 早 0.84 s（客户端上报比自身分段短）。修：from-segments 收尾用 `settleFinishedAt` 让 `finished_at >= started_at + max(end)`。`d955a5a82f`
 
 **通道数字**（最终 HEAD）：**L4** 端侧后端 `dart test --concurrency=4` **274 过 / 0 败**（Q4 269 + 新 5，含 D-B7d-2/1、D-B7c-2 的 red→green 测试）；后端 `dart analyze` 仅 1 info（`db.dart:244` 既有）；`l10n` 49 locales/4904 keys ok；pr-preflight 28 检查通过。已推送 `feature/recall-speakers-recap`，PR #22 正文加「B7d 之后（Q5 阶段）」节、未合并。真机复测由后续阶段补上，方法见 `runs/Q5/report.md`「给真机复测的方法」。
+
+### 10.28 机主 2026-12-11 傍晚的决定（I1 合并之后，M5 阶段落实：所有页面点空白都收起键盘）
+
+机主 2026-12-11 傍晚原话：「这四个 PR 合并了」（PR #15、#23、#22、#11 依 I1 阶段合入 `xiaowo-main`），随后又决定「合并后所有页面点空白都收起键盘」。M3 只修了聊天页（`app/lib/pages/chat/page.dart` 的 body `GestureDetector` 加 `behavior: HitTestBehavior.opaque`）；M5 在合并后的 `xiaowo-main` 上开新分支 `fix/keyboard-blank-tap`、新 PR 来做全局改造（工作树 `$XW_ROOT/wt-m5`，不合并、不改别的 PR）。
+
+**改前 / 改后**：改前只有聊天页和引导页点空白收键盘，其余输入页（含 D-B8b-1 的搜索页）点空白键盘不收、焦点留在输入框。改后：在 `MaterialApp.builder`（`app/lib/main.dart`）里给整个 app 套一个 `DismissKeyboardTapArea`（`app/lib/widgets/dismiss_keyboard_tap_area.dart`，`GestureDetector` 包根 Navigator，`behavior: HitTestBehavior.translucent`），点到没有别的东西接的地方（空白、普通文字、空的 ListView 区域）就 `FocusManager.instance.primaryFocus?.unfocus()`，本应用的输入框统一失焦、键盘收起。
+
+- 用 `translucent` 而非 `opaque`：`opaque` 会在命中时止住指针，剥掉全 app 的按钮、滚动、弹窗关闭等点击；`translucent` 只把一次点击加进 gesture arena，永远输给真正处理这次点击的内层目标（按钮、列表项、开关、链接、长按选字），只在内层没有目标（空白）时触发失焦。
+- 拖动会胜出 tap，所以滚动/拖动不收键盘；弹窗、底部弹层、日期选择自己的 `ModalBarrier` 挡在前面，点弹窗外面关弹窗不变；M3 聊天页那处 `opaque` 检测器保留、仍先赢，行为不变。
+- **不加别的功能**；门槛（`isSilentEnergy`、`isHallucinationShaped`、`isNoiseHallucination`）、合并窗口、下载的网络规则、原声保留规则都不动；ARB 未改。
+- **测试**（修前失败、修后通过）：`app/test/widgets/dismiss_keyboard_tap_area_test.dart` 7 例——普通页面点空白失去焦点；搜索页（D-B8b-1）点空白失去焦点；点输入框不失焦；点按钮照常触发；滚动不收键盘；点弹窗外面照旧关弹窗；M3 聊天页的 opaque 检测器照旧工作。`chat_blank_tap_unfocus_test.dart`（M3 的 4 例）照旧通过。
+
+**真机复测由后续阶段补上**：新 PR（base `xiaowo-main`）不合并，真机（K40 / 平板）复测方法见 `runs/M5/report.md`「给真机复测的方法」。M5 **之前的**包里，聊天页以外的页面点空白处键盘仍不收——之后装 M5 的 HEAD 包才会全局收起。
