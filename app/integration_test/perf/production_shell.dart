@@ -1,5 +1,5 @@
 // Derived by python3 tool/perf_shell.py from main.dart. Do not hand edit.
-// Extracted shell SHA256 (imports, telemetry field, builder chain): b923c1c646e96e106a57a908313269c326da3c3d50b28c59583091563ac9a98b
+// Extracted shell SHA256 (imports, telemetry field, builder chain): 4ff6a3d5f29ccdebb3b6cfe76ce745b88eb5a2c20bd7ec3ba94e68205098ef1a
 // ignore_for_file: unused_import, unnecessary_import
 import 'package:omi/services/live_preview/live_preview_setup.dart';
 import 'package:omi/services/on_device/on_device_background.dart';
@@ -23,6 +23,7 @@ import 'package:omi/utils/first_run_launch.dart';
 import 'package:omi/utils/reliability_experiments.dart';
 import 'package:omi/services/account_cutover/account_cutover_runtime.dart';
 import 'package:omi/widgets/bluetooth_guidance_listener.dart';
+import 'package:omi/widgets/dismiss_keyboard_tap_area.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:opus_dart/opus_dart.dart';
@@ -186,8 +187,16 @@ class _PerfProductionShellState extends State<PerfProductionShell> {
                   child: KeyedSubtree(key: ValueKey(brightness), child: child!),
                 );
                 final guidedContent = BluetoothGuidanceListener(child: content);
+                // Global "tap a blank area to dismiss the keyboard" (机主 2026-12-11
+                // 傍晚). Sits above the root Navigator so every route goes through
+                // it: the whole app hides the keyboard on an empty-tap without each
+                // page needing a handler. translucent (not opaque) keeps every
+                // inner tap target winning; see the widget's doc comment.
+                final keyboardDismissingContent = DismissKeyboardTapArea(child: guidedContent);
                 return ExperimentalDesignScope(
-                  child: widget.iosAnalytics ? RageClickContextTracker(child: guidedContent) : guidedContent,
+                  child: widget.iosAnalytics
+                      ? RageClickContextTracker(child: keyboardDismissingContent)
+                      : keyboardDismissingContent,
                 );
               },
               home: TalkerWrapper(
