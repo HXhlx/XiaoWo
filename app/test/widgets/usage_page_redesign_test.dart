@@ -308,7 +308,7 @@ void main() {
     expect(find.byKey(const Key('usage_stat_grid')), findsOneWidget);
   });
 
-  testWidgets('free plan keeps upgrade and all three usage meters', (tester) async {
+  testWidgets('free plan keeps all three usage meters', (tester) async {
     final provider = UsageProvider();
     provider.debugSetSubscription(UserSubscriptionResponse(
       subscription: Subscription(plan: PlanType.basic, status: SubscriptionStatus.active),
@@ -322,7 +322,6 @@ void main() {
     provider.debugSetUsage('today', stats(), [point(DateTime.now().toUtc().toIso8601String())]);
     await tester.pumpWidget(app(const UsagePage(debugSkipFetch: true), provider: provider));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Upgrade'), findsOneWidget);
     await tester.drag(find.byKey(const Key('usage_scroll_today')), const Offset(0, -500));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('of 600 min used this month', skipOffstage: false), findsOneWidget);
@@ -499,7 +498,7 @@ void main() {
     expect(requests, ['today', 'all_time', 'all_time']);
   });
 
-  testWidgets('a usage load failure still shows plan management when subscription loaded', (tester) async {
+  testWidgets('a usage load failure still shows the plan name when subscription loaded', (tester) async {
     final provider = UsageProvider(
       deviceTimeZone: () async => 'UTC',
       usageRequest: ({required String period, required String? timeZone}) async => null,
@@ -520,9 +519,8 @@ void main() {
 
     // The error state is showing (no usage data loaded)...
     expect(find.text('Failed to load usage data. Please try again later.'), findsOneWidget);
-    // ...but the plan card, and its path to management/cancellation, stays reachable (#20621).
+    // ...but the plan name, when subscription data did load, stays visible.
     expect(find.text('Architect'), findsOneWidget);
-    expect(find.text('Manage Plan'), findsOneWidget);
   });
 
   testWidgets('a usage load failure with no subscription loaded shows only the error', (tester) async {
@@ -536,6 +534,6 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('Failed to load usage data. Please try again later.'), findsOneWidget);
-    expect(find.text('Manage Plan'), findsNothing);
+    expect(find.text('Architect'), findsNothing);
   });
 }

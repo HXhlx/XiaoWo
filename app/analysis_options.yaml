@@ -20,6 +20,11 @@ analyzer:
     - ios/**
     - macos/**
     - web/**
+    # Stale gitignored Firebase client-config build inputs. The external SDKs were
+    # removed (owner's 2026-12-09 decision); these ignored files stay in a
+    # developer's tree but are no longer referenced, so they must not be analyzed.
+    - lib/firebase_options_dev.dart
+    - lib/firebase_options_prod.dart
   errors:
     use_build_context_synchronously: error
 

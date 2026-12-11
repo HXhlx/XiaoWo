@@ -917,10 +917,6 @@
     "@remembering": {
         "description": "Remembering stat title"
     },
-    "unlimitedPlan": "Omi Pro",
-    "@unlimitedPlan": {
-        "description": "Unlimited plan name"
-    },
     "managePlan": "திட்டத்தை நிர்வகிக்கவும்",
     "@managePlan": {
         "description": "Manage plan button"
@@ -956,20 +952,6 @@
     "upgrade": "மேம்படுத்தவும்",
     "@upgrade": {
         "description": "Upgrade button"
-    },
-    "upgradeToUnlimited": "Omi Pro க்கு மேம்படுத்து",
-    "@upgradeToUnlimited": {
-        "description": "Message shown on locked memory items"
-    },
-    "basicPlanDesc": "உங்கள் திட்டம் மாதத்திற்கு {limit} இலவச நிமிடங்களை உள்ளடக்கியுள்ளது. வரம்பற்ற செல்ல மேம்படுத்தவும்.",
-    "@basicPlanDesc": {
-        "description": "Basic plan description",
-        "placeholders": {
-            "limit": {
-                "type": "int",
-                "example": "60"
-            }
-        }
     },
     "shareStatsMessage": "என் 小蜗 புள்ளிவிவரங்கள் பகிர்ந்து! (omi.me - உங்கள் எப்போதும் AI সहায়ক)",
     "@shareStatsMessage": {
@@ -5048,10 +5030,6 @@
     "@upgradeAlreadyScheduled": {
         "description": "Message when upgrade is already scheduled"
     },
-    "youAreOnUnlimitedPlan": "நீங்கள் வரம்பற்ற திட்டத்தில் இருக்கிறீர்கள்.",
-    "@youAreOnUnlimitedPlan": {
-        "description": "Message showing user is on unlimited plan"
-    },
     "planEndedOn": "உங்கள் திட்டம் {date} இல் முடிந்துவிட்டது।\nअब மீண்டும் சந்தா செய்யவும் - புதிய பணம் செலுத்தும் காலத்திற்கு உடனே கட்டணம் செலுத்தப்படும்.",
     "@planEndedOn": {
         "description": "Message when plan has ended",
@@ -5089,10 +5067,6 @@
             }
         }
     },
-    "unlimitedConversations": "வரம்பிலா உரையாடல்கள்",
-    "@unlimitedConversations": {
-        "description": "Feature: unlimited conversations"
-    },
     "askOmiAnything": "உங்கள் வாழ்க்கையைப் பற்றி 小蜗-ஐ எதையும் கேளுங்கள்",
     "@askOmiAnything": {
         "description": "Feature: ask 小蜗 anything"
@@ -5116,10 +5090,6 @@
     "checkConnectionTryAgain": "உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "@checkConnectionTryAgain": {
         "description": "Message to check connection"
-    },
-    "useFreePlan": "இலவச திட்டத்தைப் பயன்படுத்தவும்",
-    "@useFreePlan": {
-        "description": "Button to use free plan"
     },
     "continueText": "தொடரவும்",
     "@continueText": {
@@ -11157,16 +11127,6 @@
     "syncCardDownloadPercentSpeed": "{percent}% · {speed} KB/s",
     "showOnLockScreen": "பூட்டுத் திரையில் காட்டு",
     "accountDeletionInProgressSignInAgain": "இந்தக் கணக்கு நீக்கப்பட்டு வருகிறது. வேறு கணக்கில் உள்நுழையவும், அல்லது சில நிமிடங்கள் காத்திருந்து மீண்டும் முயற்சிக்கவும்.",
-    "onboardingSetupTitle": "உங்கள் 小蜗 அமைக்கப்படுகிறது",
-    "onboardingSetupSubtitle": "தனிப்பயனாக்க 小蜗-க்கு சிறிது நேரம் கொடுங்கள்",
-    "onboardingSetupStepWorkspace": "உங்கள் பணியிடம் தயாராகிறது",
-    "onboardingSetupStepLanguage": "உங்கள் மொழிக்கு ஏற்ப டிரான்ஸ்கிரிப்ஷன் சரிசெய்யப்படுகிறது",
-    "onboardingSetupStepMemory": "உங்கள் நினைவகம் அமைக்கப்படுகிறது",
-    "onboardingSetupStepDevices": "உங்கள் சாதனங்கள் இணைக்கப்படுகின்றன",
-    "onboardingSetupStepPersonalize": "உங்கள் அனுபவம் தனிப்பயனாக்கப்படுகிறது",
-    "onboardingRatingPromptTitle": "நீங்கள் 小蜗-ஐ ரசிக்கிறீர்களா?",
-    "onboardingRatingPromptYes": "ஆம்",
-    "onboardingRatingPromptNo": "இல்லை",
     "partialRecording": "பகுதியளவு பதிவு",
     "importTranscriptFiles": "படியெடுப்பு கோப்புகள்",
     "importTranscriptFilesDescription": "SRT, VTT அல்லது TXT படியெடுப்புகளை அல்லது அவற்றின் ZIP கோப்பைத் தேர்ந்தெடுக்கவும்",
@@ -11384,14 +11344,7 @@
     "reviewProposalConflict": "Dream பரிந்துரைத்த பிறகு இது மாறியுள்ளது, அதனால் எதுவும் பயன்படுத்தப்படவில்லை.",
     "itemLinkListTitle": "{count, plural, =0{உருப்படிகள் இல்லை} =1{1 உருப்படி} other{{count} உருப்படிகள்}}",
     "paywallRecommended": "பரிந்துரைக்கப்பட்டது",
-    "paywallNoPlans": "Plans aren't available right now. Try again in a minute.",
-    "paywallOtherPlans": "அனைத்து திட்டங்களையும் காண்க",
-    "paywallComparePlans": "திட்டங்களைப் பார்",
-    "paywallYourPlan": "உங்கள் திட்டம்",
     "paywallNotNow": "இப்போது வேண்டாம்",
-    "paywallTryAgain": "Try again",
-    "paywallManageBilling": "Manage billing",
-    "paywallLoadError": "Couldn't load plans. Check your connection and try again.",
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
@@ -11434,44 +11387,7 @@
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
     "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
-    "paywallOutlineHeadline": "இனி ஒரு வார்த்தையையும் தவறவிடாதீர்கள்.",
     "billingRecurringPrice": "{price}{interval, select, year{/ஆண்டு} other{/மாதம்}}",
-    "billingTrialPrice": "{days} நாட்கள் இலவசம், பின்னர் {price}{interval, select, year{/ஆண்டு} other{/மாதம்}}",
-    "paywallTrialBrand": "Omi Pro",
-    "paywallTrialHeadline": "உங்கள் இலவசச் சோதனை இப்படித்தான் செயல்படுகிறது.",
-    "paywallTrialSlideSummariesTitle": "வரம்பற்ற சுருக்கங்கள், நிரந்தரமாகச் சேமிக்கப்படும்",
-    "paywallTrialSlideSummariesBody": "ஒவ்வொரு உரையாடலும் அடுத்த படிகளுடன் ஒரு தெளிவான சுருக்கமாக மாறும், எனவே எதுவும் தவறவிடப்படாது.",
-    "paywallTrialSlideTranscriptionTitle": "சிறந்த தரமான டிரான்ஸ்கிரிப்ஷன்",
-    "paywallTrialChipDetails": "அதிக விவரங்களைப் பிடிக்கும்",
-    "paywallTrialChipSpeakers": "பேசுபவர்களை வேறுபடுத்திக் காட்டும்",
-    "paywallTrialChipNoise": "சத்தமான அறைகளிலும் செயல்படும்",
-    "paywallTrialChipAccents": "உச்சரிப்புகளைக் கையாளும்",
-    "paywallTrialChipJargon": "உங்கள் கலைச்சொற்களையும் பெயர்களையும் அறியும்",
-    "paywallTrialSlideSpeakersTitle": "பேசுபவர்களின் பெயர்கள், தானாகவே கண்டறியப்படும்",
-    "paywallTrialSlideAskTitle": "வரம்பற்ற கேள்விகள், ஒவ்வொரு உரையாடலிலும்",
-    "paywallTrialBubbleFollowUp": "இந்த சந்திப்பிலிருந்து ஒரு பின்தொடர் மின்னஞ்சலை உருவாக்கவும்.",
-    "paywallTrialBubbleConflicts": "செவ்வாயன்று ஜான் சொன்னவற்றுடன் ஏதேனும் முரண்பாடுகள் உள்ளதா?",
-    "paywallTrialBubbleBlockers": "நம்மை மெதுவாக்கும் எதையும் கண்டறியவும்.",
-    "paywallTrialSlideAppsTitle": "உங்களுக்குப் பிடித்த பயன்பாடுகளுடன் செயல்படும்",
-    "paywallTrialTodayTitle": "இன்று",
-    "paywallTrialTodayBody": "Pro-வில் உள்ள அனைத்தும் திறக்கப்பட்டுள்ளன.",
-    "paywallTrialFreeDaysTitle": "+ {days} நாட்கள் இலவசம்",
-    "paywallTrialFreeDaysBody": "{days} நாட்கள் Omi Pro, எங்கள் செலவில்.",
-    "paywallTrialInDaysTitle": "{days} நாட்களில்",
-    "paywallTrialEndsBody": "சோதனை முடிவடைகிறது. நீங்கள் ரத்து செய்யாவிட்டால் கட்டணம் வசூலிக்கப்படும்.",
-    "paywallTrialFeatureModels": "சமீபத்திய AI மாதிரிகள்",
-    "paywallTrialProofLabel": "மக்கள் என்ன சொல்கிறார்கள்",
-    "paywallTrialFeatureAsk": "வரம்பற்ற Ask 小蜗",
-    "paywallTrialBilledMonthly": "மாதாந்திர கட்டணம்",
-    "paywallTrialBilledYearly": "ஆண்டுதோறும் கட்டணம்",
-    "paywallTrialCta": "{price}க்குத் தொடங்கவும்",
-    "paywallTrialCodeHint": "Omi Pro குறியீடு உள்ளதா? அடுத்த திரையில் அதை உள்ளிடவும்.",
-    "paywallTrialCancelNote": "எந்த நேரத்திலும் ரத்து செய்யவும். கட்டணங்கள் இல்லை, அபராதங்கள் இல்லை.",
-    "paywallMonthlyFallbackTitle": "முழு ஆண்டுக்கு இன்னும் தயாராக இல்லையா?",
-    "paywallMonthlyFallbackTrialBody": "அதற்குப் பதிலாக மாதாந்திரத்துடன் தொடங்குங்கள். அதே {days} நாட்கள் இலவசம், பின்னர் மாதத்திற்கு {price}. எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்.",
-    "paywallMonthlyFallbackTrialCta": "மாதாந்திரத்தை இலவசமாக முயற்சிக்கவும்",
-    "paywallTrialStarted": "Omi Pro-வின் உங்கள் {days}-நாள் இலவச சோதனை தொடங்கிவிட்டது.",
-    "paywallCancelAnytime": "எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்.",
     "connectAnAgent": "ஒரு ஏஜென்டை இணைக்கவும்",
     "connectAnAgentSubtitle": "Claude, ChatGPT, Codex அல்லது எந்த ஏஜென்டுக்கும் அமைவு ப்ராம்ப்டைப் பெறுங்கள்",
     "syncCardSyncingAmount": "{amount} ஆடியோ ஒத்திசைக்கப்படுகிறது",
@@ -11777,15 +11693,9 @@
     "deviceOnboardingAskNowTitle": "உங்கள் கேள்வியைக் கேளுங்கள்",
     "deviceOnboardingAskNowSubtitle": "சத்தமாகச் சொல்லுங்கள். 小蜗 கேட்கிறது.",
     "deviceOnboardingPressAgainHint": "முடிந்ததா? அனுப்ப மீண்டும் பொத்தானை அழுத்துங்கள்.",
-    "trialUpsellTitle": "Omi Pro-வை {days} நாள் இலவசமாக முயற்சிக்கவும்",
-    "trialUpsellCardNote": "தொடங்க ஒரு கார்டைச் சேர்க்கவும். இன்று நீங்கள் எதுவும் செலுத்த வேண்டாம்.",
-    "trialUpsellRenewalTerms": "{days} நாட்களுக்குப் பிறகு, முன்பே ரத்து செய்யாவிட்டால் கீழே உள்ள விலையில் கட்டணத் திட்டம் தொடங்கும். அமைப்புகள் > திட்டம் & பயன்பாடு பகுதியில் ரத்து செய்யவும்.",
-    "trialUpsellClaim": "{days} நாள் சோதனையைப் பெறுங்கள்",
-    "settingsUpgradeTrialSubtitle": "{days} நாள் இலவச சோதனையைத் தொடங்குங்கள்",
     "pairingPowerOnTitle": "உங்கள் 小蜗-ஐ ஆன் செய்யுங்கள்",
     "pairingPowerOnSubtitle": "பொத்தானை ஒருமுறை அழுத்தி, ஃபோனுக்கு அருகில் வைத்திருங்கள்.",
     "walkthroughBackgroundRecordingNote": "அவ்வளவுதான். 小蜗 பின்னணியில் உங்கள் உரையாடல்களைப் பதிவு செய்து கொண்டே இருக்கும்.",
-    "noThanks": "வேண்டாம், நன்றி",
     "recapInTheBackground": "பின்னணியில்",
     "retentionOfferAccept": "{percent}% தள்ளுபடியுடன் தொடருங்கள்",
     "retentionOfferBody": "தொடருங்கள், மாதம் {price} செலுத்துங்கள், அடுத்த {months} மாதங்களுக்கு.",
@@ -12187,7 +12097,6 @@
     "finishFailed": "செயல்படவில்லை. உங்கள் ஆடியோ பாதுகாப்பாக உள்ளது.",
     "micBlockedCannotRecord": "பதிவு செய்ய ஒலிவாங்கியை அனுமதிக்கவும்.",
     "couldNotStartRecording": "பதிவைத் தொடங்க முடியவில்லை.",
-    "restorePurchasesFailed": "உங்கள் திட்டத்தைச் சரிபார்க்க முடியவில்லை.",
     "firmwareCheckFailed": "புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை.",
     "conversationStillPublic": "இது இன்னும் இணைப்பு வழியாகப் பங்கிடப்பட்டுள்ளது.",
     "goalSaveFailed": "உங்கள் இலக்கைச் சேமிக்க முடியவில்லை.",
@@ -12229,12 +12138,6 @@
     "quietPayerTitle": "5 நாட்களாக பதிவுகள் இல்லை",
     "quietPayerMessage": "உங்கள் 小蜗-ஐ சரிபார்க்கவும்.",
     "quietPayerCheck": "சரிபார்",
-    "playManageSubscription": "சந்தாவை நிர்வகி",
-    "playBilledByGoogle": "Google Play மூலம் கட்டணம் வசூலிக்கப்படும்",
-    "playPurchasePending": "உங்கள் கட்டணம் நிலுவையில் உள்ளது. Google Play உறுதிசெய்ததும் Omi Pro தொடங்கும்.",
-    "playPurchaseOtherAccount": "இந்த Google Play வாங்குதல் வேறொரு 小蜗 கணக்கைச் சேர்ந்தது.",
-    "playPurchaseNotConfirmed": "உங்கள் வாங்குதலை இன்னும் உறுதிசெய்ய முடியவில்லை. தானாக மீண்டும் முயல்வோம்.",
-    "playRenewalTerms": "நீங்கள் ரத்து செய்யும் வரை காட்டப்பட்ட விலையில் தானாகப் புதுப்பிக்கப்படும். Google Play இல் எப்போது வேண்டுமானாலும் நிர்வகிக்கலாம் அல்லது ரத்து செய்யலாம்.",
     "playPaidAppUnavailable": "Android இல் கிடைக்காது",
     "pageNotAvailableInApp": "இந்தப் பக்கம் ஆப்பில் கிடைக்காது.",
     "shopOrderPlacedCheckEmail": "ஆர்டர் செய்யப்பட்டது. உறுதிப்படுத்தலுக்கு உங்கள் மின்னஞ்சலைப் பாருங்கள்.",
@@ -12308,7 +12211,6 @@
     "deviceOnboardingDoubleTapMute": "முடக்கு / நீக்கு",
     "consentPromisesTitle": "உங்கள் உரையாடல்கள் உங்களுடையதாகவே இருக்கும்",
     "firstMemoryGotYourVoice": "உங்கள் குரல் அடையாளம் காணப்பட்டது",
-    "paywallTrialPerMonth": "{price}/மாதம்",
     "firstMemoryKeepTalking": "தொடர்ந்து பேசுங்கள்…",
     "pairingPickerClosed": "இணைத்தல் சாளரம் மூடப்பட்டது.",
     "syncCardNoNewRecordings": "ஒத்திசைக்க புதிய பதிவுகள் இல்லை",
@@ -12316,7 +12218,6 @@
     "pairingSetupFailed": "அமைப்பை முடிக்க முடியவில்லை. சாதனத்தை ஃபோனுக்கு அருகில் வைத்து மீண்டும் முயற்சிக்கவும்.",
     "consentPromiseOpenSource": "小蜗 திறந்த மூல மென்பொருள்; அது என்ன செய்கிறது என்பதை யாரும் சரிபார்க்கலாம்.",
     "deviceCatchUpFromOmi": "உங்கள் 小蜗-யிலிருந்து",
-    "paywallTrialSavePercent": "{percent}% சேமியுங்கள்",
     "localAudioKeepDays": "{days} நாட்கள்",
     "permissionPrimingNotificationsSample": "Sam உடனான உங்கள் அரட்டை: அனுப்ப வேண்டிய 3 தொடர்ச்சிச் செயல்கள்",
     "firstMemoryListeningDevice": "உங்கள் 小蜗 மூலம் கேட்கிறது",
@@ -12409,7 +12310,6 @@
     "recapNotifyBody": "小蜗 உங்கள் நாளின் முக்கிய அம்சங்கள், முடிவுகள், பணிகளைச் சுருக்கமாகத் தரும். ஒவ்வொரு சுருக்கமும் தயாரானவுடன் பெற அறிவிப்புகளை இயக்குங்கள்.",
     "recapNotifyAllow": "அறிவிப்புகளை இயக்கவும்",
     "livePreviewLiveTextReason": "பேசும்போது உங்கள் சொற்கள் தோன்றுவதைப் பாருங்கள்.",
-    "paywallTrialFirstChargeOn": "இன்று தொடங்கினால், முதல் கட்டணம் சுமார் {date}",
     "storageDeleteFromPhone": "இந்த மொபைலிலிருந்து நீக்கு",
     "storageDeleteFromOmi": "உங்கள் 小蜗 இலிருந்து நீக்கு",
     "storageDeletePhoneTitle": "இந்த மொபைலிலிருந்து {duration} நீக்கவா?",

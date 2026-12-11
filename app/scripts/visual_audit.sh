@@ -73,8 +73,6 @@ prepare() {
   local app="$1"
   (
     cd "$app"
-    cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-    cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
     printf 'API_BASE_URL=\nUSE_WEB_AUTH=true\nUSE_AUTH_CUSTOM_TOKEN=true\nSTAGING_API_URL=\n' > .dev.env
     : > .env
     flutter pub get

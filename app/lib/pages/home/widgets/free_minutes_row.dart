@@ -8,22 +8,18 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'package:clock/clock.dart';
-import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/pages/conversations/home/home_row_render_observer.dart';
 import 'package:omi/pages/conversations/home/home_row_shell.dart';
-import 'package:omi/pages/paywall/paywall_pacing.dart';
-import 'package:omi/pages/paywall/value_moment_paywall.dart';
 import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/analytics/registry/events.g.dart';
 import 'package:omi/utils/analytics/registry/typed_events.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/logger.dart';
-import 'package:omi/widgets/freemium_switch_dialog.dart';
 
 /// What the row says: this month's used and included cloud minutes, the step the reader crossed,
 /// and when the month ends. All of it is the server's answer; the phone only times how long that
@@ -115,7 +111,17 @@ class FreeMinutesWarning {
   /// neither is not a known owner.
   static bool ownsOmi(Iterable<ServerConversation>? conversations) =>
       SharedPreferencesUtil().btDevices.any((device) => device.type.analyticsVendor == 'omi') ||
-      (conversations?.any(ValueMomentPaywall.capturedByOmi) ?? false);
+      (conversations?.any(_capturedByOmi) ?? false);
+
+  /// [conversation] came from a 小蜗, whichever phone it was paired to.
+  static bool _capturedByOmi(ServerConversation conversation) => switch (conversation.source) {
+        ConversationSource.omi ||
+        ConversationSource.friend ||
+        ConversationSource.openglass ||
+        ConversationSource.sdcard =>
+          true,
+        _ => false,
+      };
 
   static String _answeredKey(String uid) => 'freeMinutesWarningAnswered:$uid';
 
@@ -153,11 +159,11 @@ class FreeMinutesWarning {
 
   /// Whether the row may show now: the account owns a 小蜗 ([ownsOmi]), 小蜗 still transcribes in
   /// the cloud (no Custom STT or phone choice), no automatic Home trial offer is waiting its turn,
-  /// no paywall appeared within [PaywallPacing.window], and this step was not answered this month.
+  /// and this step was not answered this month.
   bool due({required bool ownsOmi}) {
     final prefs = SharedPreferencesUtil();
     if (!ownsOmi || prefs.customSttConfig.isEnabled) return false;
-    if (prefs.homeTrialSheetPending || PaywallPacing.shownRecently()) return false;
+    if (prefs.homeTrialSheetPending) return false;
     return answeredThreshold < threshold;
   }
 
@@ -208,11 +214,10 @@ class FreeMinutesWarning {
   int get hashCode => Object.hash(usedMinutes, limitMinutes, threshold, resetsAt, expiresAt);
 }
 
-/// "150 of 300 free minutes used", the day they start again, Upgrade and a close X.
+/// "150 of 300 free minutes used", the day they start again, and a close X.
 ///
 /// `HomePromptSlot` decides when it shows ([FreeMinutesWarning.of] and [FreeMinutesWarning.due]), so it
-/// never shares Home with another prompt. Upgrade opens the plans sheet: existing prices only. Both
-/// answers put this step away for the month.
+/// never shares Home with another prompt. Dismissing puts this step away for the month.
 class FreeMinutesRow extends StatefulWidget {
   const FreeMinutesRow({
     super.key,
@@ -224,16 +229,16 @@ class FreeMinutesRow extends StatefulWidget {
 
   final FreeMinutesWarning warning;
 
-  /// The reader tapped Upgrade or the X: the slot looks again.
+  /// The reader tapped the X: the slot looks again.
   final VoidCallback onAnswered;
 
   /// Home is the selected tab. The row is only counted as shown there.
   final bool homeActive;
 
-  /// Opens the plans; tests swap in a fake. Defaults to [open].
+  /// Kept so the Home slot compiles while plans opening is retired; the row never opens a paywall.
   final Future<void> Function(BuildContext context)? openPlans;
 
-  /// The paywall `source` analytics see.
+  /// The paywall `source` analytics saw.
   static const source = 'free_minutes_warning';
 
   /// Account, month and step already counted as shown in this app session.
@@ -244,11 +249,6 @@ class FreeMinutesRow extends StatefulWidget {
     _shownThisSession.clear();
     FreeMinutesWarning.resetSession();
   }
-
-  /// Always the native plans sheet, never an experiment's paywall page: the sheet has a code entry
-  /// right above its paid button ("Have a code?" with no card where the server offers it, the
-  /// promo code field otherwise), for a reader whose 小蜗 came with a year they have not applied.
-  static Future<void> open(BuildContext context) => showPlansSheetPrompt(context, source: source);
 
   @override
   State<FreeMinutesRow> createState() => _FreeMinutesRowState();
@@ -296,8 +296,6 @@ class _FreeMinutesRowState extends State<FreeMinutesRow> {
   /// Once per app session per account, month and step, and only for a row the reader could see.
   void _countShown() {
     if (!_inFront || _answered || !FreeMinutesRow._shownThisSession.add(_shownKey)) return;
-    // The session's offer: an automatic paywall waits for a later session.
-    PaywallPacing.markHomeOfferSeen();
     const TypedEvents().emit(PlanMinutesWarningShown(threshold: widget.warning.threshold));
   }
 
@@ -308,51 +306,18 @@ class _FreeMinutesRowState extends State<FreeMinutesRow> {
     const TypedEvents().emit(PlanMinutesWarningDismissed(threshold: threshold));
   }
 
-  void _answer({required bool upgrade}) {
+  void _dismiss() {
     if (_answered) return;
     _answered = true;
-    final warning = widget.warning;
-    if (upgrade) {
-      const TypedEvents().emit(PlanMinutesWarningTapped(threshold: warning.threshold));
-    } else {
-      _dismissed = warning.threshold;
-    }
-    // Looked at again at the tap: the plan, the month or the pacing may have changed since the row
-    // was built. A row that no longer applies leaves without opening a paywall.
-    final current = FreeMinutesWarning.of(context.read<UsageProvider?>());
-    final stillOffered = current != null && current.period == warning.period && !PaywallPacing.shownRecently();
-    // The row leaves with the answer, so the paywall opens from the navigator, which stays.
-    final navigator = Navigator.of(context).context;
-    unawaited(warning.answer());
+    _dismissed = widget.warning.threshold;
+    unawaited(widget.warning.answer());
     widget.onAnswered();
-    // The row's paywall holds the screen from the tap until it appears: an automatic offer whose
-    // turn comes in between does not open over it.
-    if (upgrade && stillOffered) {
-      unawaited(PaywallPacing.present(() => (widget.openPlans ?? FreeMinutesRow.open)(navigator)));
-    }
-  }
-
-  static final TextStyle _upgradeStyle = OmiType.subhead.copyWith(fontWeight: FontWeight.w600);
-
-  /// How [text] lays out in [width], as the row will draw it.
-  static ({double width, int lines}) _lines(BuildContext context, String text, TextStyle style, double width) {
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(style)),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-      locale: Localizations.maybeLocaleOf(context),
-    )..layout(maxWidth: width);
-    final result = (width: painter.width, lines: painter.computeLineMetrics().length);
-    painter.dispose();
-    return result;
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final warning = widget.warning;
-    final bodySize = OmiType.body.fontSize!;
-    final largeText = MediaQuery.textScalerOf(context).scale(bodySize) > bodySize * 1.3;
     final title = l10n.freeMinutesUsedTitle(warning.usedMinutes, warning.limitMinutes);
     // The month ends at a UTC midnight: the reader sees the day that is on their phone.
     final resets = l10n.freeMinutesResets(OmiDateFormat.of(context).monthDay(warning.resetsAt.toLocal()));
@@ -380,21 +345,12 @@ class _FreeMinutesRowState extends State<FreeMinutesRow> {
         ),
       ],
     );
-    final upgrade = OmiButton.secondary(
-      key: const ValueKey('free_minutes_upgrade'),
-      label: l10n.upgrade,
-      size: OmiButtonSize.compact,
-      pill: true,
-      // A long label wraps inside its share of the row instead of squeezing the numbers out.
-      maxLines: 2,
-      onPressed: () => _answer(upgrade: true),
-    );
     final dismiss = OmiIconButton(
       key: const ValueKey('free_minutes_dismiss'),
       icon: const Icon(Icons.close_rounded, size: 18),
       label: l10n.dismiss,
       color: OmiColors.textTertiary,
-      onPressed: () => _answer(upgrade: false),
+      onPressed: _dismiss,
     );
     // No card of its own: the row sits on the page, on the lines the cards below keep their content
     // on. The X keeps its 44 pt target; its glyph ends where the cards' content ends.
@@ -405,42 +361,7 @@ class _FreeMinutesRowState extends State<FreeMinutesRow> {
       child: Padding(
         key: const ValueKey('free_minutes_row'),
         padding: const EdgeInsetsDirectional.fromSTEB(gutter, OmiSpacing.xs, gutter - 13, 0),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            // Beside the copy while the sentence stays within two lines and the date on one; a
-            // longer language or larger text puts Upgrade under the copy instead of breaking words.
-            final labelWidth = _lines(context, l10n.upgrade, _upgradeStyle, double.infinity).width;
-            final buttonWidth = labelWidth + OmiSpacing.md * 2 + 2;
-            final copyWidth =
-                constraints.maxWidth - HomeRowShell.tileExtent - OmiSpacing.sm - OmiSpacing.xs - buttonWidth - 44;
-            final beside = !largeText &&
-                buttonWidth <= constraints.maxWidth * 0.4 &&
-                copyWidth > 0 &&
-                _lines(context, title, OmiType.body, copyWidth).lines <= 2 &&
-                _lines(context, resets, metaStyle, copyWidth).lines <= 1;
-            if (beside) {
-              return Row(
-                children: [
-                  Expanded(child: message),
-                  const SizedBox(width: OmiSpacing.xs),
-                  upgrade,
-                  dismiss,
-                ],
-              );
-            }
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [Expanded(child: message), dismiss],
-                ),
-                Padding(padding: const EdgeInsetsDirectional.only(end: 13), child: upgrade),
-              ],
-            );
-          },
-        ),
+        child: Row(children: [Expanded(child: message), dismiss]),
       ),
     );
   }

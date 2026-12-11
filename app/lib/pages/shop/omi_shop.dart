@@ -1,10 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'package:provider/provider.dart';
-
 import 'package:omi/pages/apps/widgets/omi_web_page.dart';
-import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
@@ -99,15 +95,8 @@ const omiHardwarePageCheck = WebPageCheck(
 );
 
 /// Android readers on a Google Play billing build (or whose billing provider is not known yet).
-bool omiShopRestrictedToHardware(BuildContext context) {
-  if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return false;
-  try {
-    final usage = context.read<UsageProvider>();
-    return usage.playBilling != null || usage.billingProviderUnknown;
-  } on ProviderNotFoundException {
-    return false;
-  }
-}
+/// This fork sells nothing through Play, so the shop is never restricted to hardware.
+bool omiShopRestrictedToHardware(BuildContext context) => false;
 
 /// Opens the 小蜗 store inside the app (a clean in-app web page, not the browser), so buying the
 /// device does not take the reader out of 小蜗. [source] names the entry point, e.g.

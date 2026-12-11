@@ -5,8 +5,10 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
+import 'package:omi/backend/schema/geolocation.dart';
 import 'package:omi/gen/phone_mic_pigeon.g.dart';
 import 'package:omi/services/phone_mic/phone_batch_mic_pump.dart';
+import 'package:omi/services/phone_mic/phone_mic_location.dart';
 import 'package:omi/services/sockets/listen_client_state.dart';
 import 'package:omi/services/wals/mobile_batch_buffer.dart';
 import 'package:omi/services/wals/mobile_batch_vad.dart';
@@ -415,5 +417,59 @@ void main() {
     expect(published.single.recordingSessionId, liveSession);
     expect(readFrames(File('${directory.path}/${published.single.filePath}')), hasLength(1),
         reason: 'the first-start frame routed and journaled');
+  });
+
+  test('X3: a recording with a place journals it onto the sealed WAL', () async {
+    final ended = <String?>[];
+    final now = DateTime.utc(2026, 12, 11, 10);
+    final want = Geolocation(
+      latitude: 30.5728,
+      longitude: 104.0668,
+      accuracy: 10,
+      time: now,
+      captureSource: 'current_position',
+    );
+    final pump = PhoneBatchMicPump(
+      lane: lane,
+      onCaptureEnded: ended.add,
+      hostApi: RecordingHostApi(),
+      registerFlutterApi: false,
+      isAndroidPlatform: () => true,
+      microphonePermission: () async => true,
+      encodeFrame: (samples) => Uint8List.fromList([1]),
+      location: PhoneMicLocation.reads(() async => want, now: () => now),
+    );
+    await pump.start();
+    // Let the async location resolve onto the pump before the (single) frame
+    // journals, so the WAL is stamped at creation.
+    await Future<void>.delayed(Duration.zero);
+    pump.onAudioFrame(Uint8List.fromList(List.filled(640, 1)), 1);
+    await pump.stop();
+    await buffer.pending;
+    expect(published, hasLength(1));
+    final wal = published.single;
+    expect(wal.geolocation?.latitude, 30.5728);
+    expect(wal.geolocation?.longitude, 104.0668);
+    expect(wal.geolocation?.time, now);
+    expect(wal.geolocation?.captureSource, 'current_position');
+  });
+
+  test('X3: no location leaves the WAL empty but the recording completes', () async {
+    final pump = PhoneBatchMicPump(
+      lane: lane,
+      onCaptureEnded: (_) {},
+      hostApi: RecordingHostApi(),
+      registerFlutterApi: false,
+      isAndroidPlatform: () => true,
+      microphonePermission: () async => true,
+      encodeFrame: (samples) => Uint8List.fromList([1]),
+      location: PhoneMicLocation.reads(() async => null, now: () => DateTime.utc(2026, 12, 11)),
+    );
+    await pump.start();
+    pump.onAudioFrame(Uint8List.fromList(List.filled(640, 1)), 1);
+    await pump.stop();
+    await buffer.pending;
+    expect(published, hasLength(1), reason: 'recording still finishes');
+    expect(published.single.geolocation, isNull);
   });
 }

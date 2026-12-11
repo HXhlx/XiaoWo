@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -147,7 +146,7 @@ void main() {
   });
 
   test('terminal refresh failure expires session without replay', () async {
-    final gateway = _Gateway(error: FirebaseAuthException(code: 'user-token-expired'));
+    final gateway = _Gateway(error: const AuthTokenTerminalException('user-token-expired'));
     final telemetry = <_Event>[];
     final service = _service(gateway, telemetry);
     var replayCalls = 0;

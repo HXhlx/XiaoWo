@@ -6,21 +6,15 @@ import 'package:omi/models/plan_storefront.dart';
 import 'package:omi/backend/schema/gen/budget_choice_wire.g.dart';
 import 'package:omi/backend/http/plan_storefront_api.dart';
 import 'package:omi/backend/http/budget_choice_api.dart';
-import 'package:omi/pages/settings/widgets/plans/contextual_plans.dart';
 import 'package:omi/utils/l10n_extensions.dart';
-import 'package:omi/utils/platform/platform_manager.dart';
 import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/pages/on_device/free_cap_sheet.dart';
 import 'package:omi/pages/on_device/on_device_at_cap_sheet.dart';
-import 'package:omi/pages/on_device/on_device_queue_banner.dart';
 import 'package:omi/pages/on_device/on_device_settings_page.dart';
 import 'package:omi/pages/on_device/on_device_setup_page.dart';
-import 'package:omi/pages/paywall/paywall_pacing.dart';
-import 'package:omi/pages/paywall/paywall_router.dart';
 import 'package:omi/pages/settings/transcription_settings_page.dart';
-import 'package:omi/pages/settings/widgets/plans_sheet.dart';
 import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/services/capture/free_tier_on_device_stt_flag.dart';
@@ -31,7 +25,7 @@ import 'package:omi/services/experiments/free_tier_on_device_stt_gate.dart';
 import 'package:omi/services/experiments/on_device_overflow_gate.dart';
 import 'package:omi/services/freemium_transcription_service.dart';
 import 'package:omi/services/on_device/on_device_transcription_controller.dart';
-import 'package:omi/ui/ui.dart';
+import 'package:omi/ui/prompts/prompt_queue.dart';
 import 'package:omi/utils/analytics/registry/events.g.dart';
 import 'package:omi/utils/analytics/registry/typed_events.dart';
 import 'package:omi/utils/other/temp.dart';
@@ -83,11 +77,7 @@ class FreemiumSwitchHandler {
       show: (promptContext) async {
         if (await _offerOnDevice(promptContext)) return;
         if (!promptContext.mounted) return;
-        if (await _offerFreeCap(promptContext)) return;
-        if (!promptContext.mounted) return;
-        if (await PaywallRouter.openVariant(promptContext, source: 'freemium_switch')) return;
-        if (!promptContext.mounted) return;
-        return showPlansSheetPrompt(promptContext, source: 'freemium_switch');
+        await _offerFreeCap(promptContext);
       },
     );
   }
@@ -104,17 +94,17 @@ class FreemiumSwitchHandler {
     // Killed: the sheet's phone option is gone, so the ordinary plans offers stay in charge.
     if (!FreeTierOnDeviceSttFlag.isEnabled() || FreeTierOnDeviceSttGate.lastKnownKilled) return false;
     // A Custom STT the reader set up answers the sheet's question. The phone choice made automatically
-    // at the cap does not: the sheet still offers Omi Pro, once a month.
+    // at the cap does not: the sheet still offers the upgrade option, once a month.
     return !SharedPreferencesUtil().customSttConfig.isEnabled ||
         PhoneTranscriptionChoice.isPinned(SharedPreferencesUtil());
   }
 
-  /// The free plan's at-cap sheet: Omi Pro first, this phone second. Returns true when it handled the
-  /// prompt (including deciding to show nothing), false to fall through to the plans sheet.
+  /// The free plan's at-cap sheet: this phone first. Returns true when it handled the prompt
+  /// (including deciding to show nothing), false to fall through nothing.
   Future<bool> _offerFreeCap(BuildContext context) async {
     final usage = context.read<UsageProvider>();
     if (!freeCapEligible(usage)) return false;
-    // Killed since the last read: fall through to the ordinary plans offer.
+    // Killed since the last read: fall through to nothing.
     if (await FreeTierOnDeviceSttFlag.killed()) return false;
     // Once a month per account: the cap sheet replaces the locked-row paywall, so it must not nag.
     final prefs = SharedPreferencesUtil();
@@ -129,46 +119,31 @@ class FreemiumSwitchHandler {
     return true;
   }
 
-  /// The free-cap sheet and what its choice opens, for the at-cap prompt and a held recording's Upgrade.
+  /// The free-cap sheet and what its choice opens. The upgrade choice was a purchase and is disabled;
+  /// the sheet still offers transcribing on this phone.
   static Future<void> _showFreeCapSheet(BuildContext context, UsageProvider usage, {required String source}) async {
     final limit = usage.subscription?.transcriptionSecondsLimit ?? 0;
-    PaywallPacing.markShown();
-    PlatformManager.instance.analytics
-        .paywallOpened(source, currentPlan: usage.subscription?.subscription.plan.wireName ?? 'unknown');
     final choice = await showFreeCapSheet(context, capMinutes: (limit / 60).round());
     const TypedEvents().emit(FreeCapSheetChoice(
-      choice: switch (choice) {
-        FreeCapChoice.upgrade => FreeCapSheetChoiceChoice.upgrade,
-        FreeCapChoice.transcribeOnPhone => FreeCapSheetChoiceChoice.transcribeOnPhone,
-        null => FreeCapSheetChoiceChoice.dismissed,
-      },
+      choice: choice == null
+          ? FreeCapSheetChoiceChoice.dismissed
+          : choice == FreeCapChoice.transcribeOnPhone
+              ? FreeCapSheetChoiceChoice.transcribeOnPhone
+              : FreeCapSheetChoiceChoice.upgrade,
     ));
-    if (!context.mounted || choice == null) return;
-    switch (choice) {
-      case FreeCapChoice.upgrade:
-        // The sheet already counted this open; the plans it hands off to don't count it again.
-        if (await PaywallRouter.openVariant(context, source: source, trackOpen: false)) return;
-        if (!context.mounted) return;
-        await showPlansSheetPrompt(context, source: source, trackOpen: false);
-      case FreeCapChoice.transcribeOnPhone:
-        await routeToPage(context, const TranscriptionSettingsPage(choosePhone: true));
-    }
+    if (!context.mounted || choice != FreeCapChoice.transcribeOnPhone) return;
+    await routeToPage(context, const TranscriptionSettingsPage(choosePhone: true));
   }
 
-  /// Upgrade on a recording held by the free plan's monthly allowance. The reader asked, so no
-  /// pacing or once-a-month gate: the free-cap sheet where it applies (Omi Pro first, this phone
-  /// second), else the paywall the router picks, else the plans sheet.
+  /// Upgrade on a recording held by the free plan's monthly allowance. Upgrade is a purchase, so the
+  /// held-recording upgrade is disabled; a free reader at the cap can still choose to transcribe on
+  /// this phone.
   static Future<void> openHeldRecordingUpgrade(BuildContext context, {required String source}) async {
     final usage = context.read<UsageProvider>();
     if (!usage.showSubscriptionUI) return;
     if (freeCapEligible(usage) && !await FreeTierOnDeviceSttFlag.killed()) {
       if (context.mounted) await _showFreeCapSheet(context, usage, source: source);
-      return;
     }
-    if (!context.mounted) return;
-    if (await PaywallRouter.openVariant(context, source: source)) return;
-    if (!context.mounted) return;
-    await showPlansSheetPrompt(context, source: source);
   }
 
   /// With the on-device flag on and this month's usage limit reached, offers transcribing on this phone before
@@ -230,11 +205,8 @@ class FreemiumSwitchHandler {
           await openOnDeviceSetup(context);
         }
       case OnDeviceAtCapChoice.upgrade:
-        if (copy != null) {
-          await openContextualPlans(context, source: 'on_device_at_cap', trigger: 'usage_budget', storefront: data);
-        } else {
-          openOnDeviceUpgrade(context);
-        }
+        // Upgrade is a purchase and is disabled; the choice only dismisses.
+        break;
     }
     return true;
   }
@@ -259,68 +231,5 @@ class FreemiumSwitchHandler {
   /// Reset just the dialog shown flag
   void resetDialogFlag() {
     _freemiumService.resetDialogShownFlag();
-  }
-}
-
-/// The shipped plans sheet for an opener outside Settings, once [PaywallRouter] has declined (the
-/// control arm, or a reader the trial page can't serve). Emits `Paywall Opened` with [source].
-Future<void> showPlansSheetPrompt(BuildContext context, {required String source, bool trackOpen = true}) async {
-  final plan = context.read<UsageProvider>().subscription?.subscription.plan.wireName ?? 'unknown';
-  if (trackOpen) PlatformManager.instance.analytics.paywallOpened(source, currentPlan: plan);
-  final title = await plansSheetTitle(context);
-  if (!context.mounted) return;
-  return showOmiSheet<void>(
-    context: context,
-    title: title,
-    padding: EdgeInsets.zero,
-    builder: (_) => _PlansSheetWrapper(source: source),
-  );
-}
-
-/// Wrapper widget to create animation controllers for PlansSheet
-class _PlansSheetWrapper extends StatefulWidget {
-  const _PlansSheetWrapper({required this.source});
-
-  final String source;
-
-  @override
-  State<_PlansSheetWrapper> createState() => _PlansSheetWrapperState();
-}
-
-class _PlansSheetWrapperState extends State<_PlansSheetWrapper> with TickerProviderStateMixin {
-  late AnimationController _waveController;
-  late AnimationController _arrowController;
-  late Animation<double> _arrowAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _waveController = AnimationController(duration: const Duration(milliseconds: 18000), vsync: this)..repeat();
-
-    _arrowController = AnimationController(duration: const Duration(milliseconds: 800), vsync: this)
-      ..repeat(reverse: true);
-
-    _arrowAnimation = Tween<double>(
-      begin: 0,
-      end: 3,
-    ).animate(CurvedAnimation(parent: _arrowController, curve: Curves.easeInOut));
-  }
-
-  @override
-  void dispose() {
-    _waveController.dispose();
-    _arrowController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return PlansSheet(
-      waveController: _waveController,
-      notesController: _waveController,
-      arrowController: _arrowController,
-      arrowAnimation: _arrowAnimation,
-      analyticsSource: widget.source,
-    );
   }
 }

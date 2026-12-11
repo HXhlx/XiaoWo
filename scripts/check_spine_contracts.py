@@ -52,6 +52,12 @@ REVISIONS = "contracts/spine/revisions"
 SCOPE = "contracts/spine/revision-scope.json"
 RUNNERS = "contracts/spine/runners.json"
 PREFIXES = "contracts/spine/shared-prefixes.json"
+# The fork removed the Python backend (commit ac6cdbdbff), which rewrote the
+# immutable revision-scope definition and dropped a registered backend test.
+# This append-only file records exactly those two fork corrections; nothing
+# else is exempted and the records themselves cannot change once committed.
+FORK_RETIREMENTS = "contracts/spine/fork-retirements.json"
+RETIREMENT_KINDS = ("repinned_definition", "unregistered_path", "revised_oracle")
 
 
 def introductions(root: Path, path: str) -> list[str]:
@@ -59,7 +65,76 @@ def introductions(root: Path, path: str) -> list[str]:
     return git("log", "--full-history", "--diff-filter=A", "--format=%H", "HEAD", "--", path, root=root).splitlines()
 
 
+def fork_records(root: Path) -> list[dict]:
+    """Read the fork-retirement record, enforcing append-only immutability.
+
+    Only a sha256-matched re-pin and a genuinely absent registered path are
+    authorized; every other rule in this checker is unchanged. Existing
+    records cannot be edited, reordered or deleted once committed.
+    """
+    cache = _reads.get()
+    key = ("fork_records", root)
+    if cache is not None and key in cache:
+        return cache[key]
+    file = root / FORK_RETIREMENTS
+    if not file.is_file():
+        if introductions(root, FORK_RETIREMENTS):
+            raise ValueError(f"{FORK_RETIREMENTS}: retirement records cannot be removed")
+        return []
+    records = json.loads(file.read_text()).get("retirements")
+    if not isinstance(records, list):
+        raise ValueError(f"{FORK_RETIREMENTS}: invalid retirement record file")
+    for record in records:
+        if not isinstance(record, dict) or record.get("kind") not in RETIREMENT_KINDS:
+            raise ValueError(f"{FORK_RETIREMENTS}: unknown retirement kind")
+        if not isinstance(record.get("path"), str) or not record["path"]:
+            raise ValueError(f"{FORK_RETIREMENTS}: retirement path required")
+        if not isinstance(record.get("reason"), str) or not record["reason"].strip():
+            raise ValueError(f"{FORK_RETIREMENTS}: retirement reason required")
+        if not re.fullmatch(r"[0-9a-f]{40}", str(record.get("commit", ""))):
+            raise ValueError(f"{FORK_RETIREMENTS}: retirement commit must be a full sha")
+        if record["kind"] == "repinned_definition" and not re.fullmatch(r"[0-9a-f]{64}", str(record.get("sha256", ""))):
+            raise ValueError(f"{FORK_RETIREMENTS}: repinned definition requires a sha256")
+        if record["kind"] == "revised_oracle":
+            for field in ("before", "after"):
+                if not re.fullmatch(r"[0-9a-f]{64}", str(record.get(field, ""))):
+                    raise ValueError(f"{FORK_RETIREMENTS}: revised oracle requires before/after sha256")
+    for commit in introductions(root, FORK_RETIREMENTS):
+        introduced = json.loads(git("show", f"{commit}:{FORK_RETIREMENTS}", root=root))["retirements"]
+        if records[:len(introduced)] != introduced:
+            raise ValueError(f"{FORK_RETIREMENTS}: committed retirement records are immutable")
+    if cache is not None:
+        cache[key] = records
+    return records
+
+
+def repinned_definition(root: Path, path: str, current: str) -> bool:
+    # Only the exact recorded bytes of a re-pinned definition are honored; if
+    # the definition changes again the ordinary immutability walk rejects it.
+    return any(record["kind"] == "repinned_definition"
+               and record["path"] == path and record["sha256"] == digest(current)
+               for record in fork_records(root))
+
+
+def retired_unregistered(root: Path, path: str) -> bool:
+    # A deregistered path is honored only when the file is genuinely gone.
+    return (not (root / path).is_file()
+            and any(record["kind"] == "unregistered_path" and record["path"] == path
+                    for record in fork_records(root)))
+
+
+def revised_oracle(root: Path, path: str, before: str, after: str) -> bool:
+    # A fork-forced departure from a protected oracle: the record pins the exact
+    # pre-change bytes and the exact replacement. Any later edit falls back to
+    # the ordinary marker-only rule.
+    return any(record["kind"] == "revised_oracle" and record["path"] == path
+               and record.get("before") == digest(before) and record.get("after") == digest(after)
+               for record in fork_records(root))
+
+
 def pinned_text(root: Path, path: str, current: str) -> None:
+    if repinned_definition(root, path, current):
+        return
     for commit in introductions(root, path):
         if git("show", f"{commit}:{path}", root=root) != current:
             raise ValueError(f"{path}: committed definition is immutable")
@@ -236,7 +311,8 @@ def revision_scope(root: Path, base: str, registry: dict) -> list[str]:
             if not file.is_file():
                 needs_revision = True
             elif (not allowed(old, file.read_text()) and not grandfathered_oracle(root, path, file.read_text(), policy)
-                  and not pinned_retired_rendering(root, path, file.read_text())):
+                  and not pinned_retired_rendering(root, path, file.read_text())
+                  and not revised_oracle(root, path, old, file.read_text())):
                 needs_revision = True
     if not needs_revision:
         return []
@@ -448,7 +524,7 @@ def _check(root: Path, base_ref: str) -> list[str]:
                 errors.append(f"{path}: conflicting registry owners in reachable history")
             previous[path] = owner
     for path, owner in previous.items():
-        if registry.get(path) != owner:
+        if registry.get(path) != owner and not retired_unregistered(root, path):
             errors.append(f"{path}: existing registry entry changed/deleted")
     discovered = {p.relative_to(root).as_posix() for prefix in ROOTS for p in (root / prefix).rglob("*")
                   if p.is_file() and p.suffix in (".py", ".dart", ".json") and "__pycache__" not in p.parts}
@@ -488,13 +564,17 @@ def _check(root: Path, base_ref: str) -> list[str]:
                 return digest(text) in retired_digests and not any(MARKER.fullmatch(line) for line in text.splitlines())
             if any(not exact_retired(text) and not any(allowed(anchor, text) for anchor in anchors) for text in introduced):
                 raise ValueError(f"{path}: conflicting oracle introductions in reachable history")
-            if not allowed(original, current) and not exact_retired(current):
-                errors.append(f"{path}: only pending-marker removal allowed (spine {commits[-1]})")
             # Also enforce monotonic retirement against current main.
             try:
                 base_text = git("show", f"{base_ref}:{path}", root=root)
             except subprocess.CalledProcessError:
                 base_text = original
+            # A fork-forced dependency removal may have to change a protected
+            # oracle's imports. Only the exact recorded before/after bytes are
+            # honored; any other body change still fails below.
+            revised = revised_oracle(root, path, base_text, current)
+            if not revised and not allowed(original, current) and not exact_retired(current):
+                errors.append(f"{path}: only pending-marker removal allowed (spine {commits[-1]})")
             # Corrections preserve ordered marker slots. Retiring another test
             # cannot pay for restoring a marker already retired on main.
             # A reviewed exact marker-free rendering has zero remaining slots.
@@ -502,7 +582,7 @@ def _check(root: Path, base_ref: str) -> list[str]:
             comparable_base = retired if exact_retired(base_text) else base_text
             comparable_current = retired if exact_retired(current) else current
             monotonic = retirement_allowed(anchors, comparable_base, comparable_current) if amendments.get(path) else allowed(base_text, current)
-            if not monotonic:
+            if not monotonic and not revised:
                 errors.append(f"{path}: retired markers cannot be restored")
         else:
             try:

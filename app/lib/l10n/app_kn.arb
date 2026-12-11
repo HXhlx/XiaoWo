@@ -917,10 +917,6 @@
     "@remembering": {
         "description": "Remembering stat title"
     },
-    "unlimitedPlan": "Omi Pro",
-    "@unlimitedPlan": {
-        "description": "Unlimited plan name"
-    },
     "managePlan": "ಯೋಜನೆ ನಿರ್ವಹಿಸಿ",
     "@managePlan": {
         "description": "Manage plan button"
@@ -956,20 +952,6 @@
     "upgrade": "ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ",
     "@upgrade": {
         "description": "Upgrade button"
-    },
-    "upgradeToUnlimited": "Omi Pro ಗೆ ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ",
-    "@upgradeToUnlimited": {
-        "description": "Message shown on locked memory items"
-    },
-    "basicPlanDesc": "ನಿಮ್ಮ ಯೋಜನೆ ಮಾಸಿಕ {limit} ಉಚ್ಛ ನಿಮಿಷ ಒಳಗೊಂಡಿರುತ್ತದೆ. ಸೀಮಾ ರಹಿತಕೆ ಅಪ್‌ಗ್ರೇಡ್.",
-    "@basicPlanDesc": {
-        "description": "Basic plan description",
-        "placeholders": {
-            "limit": {
-                "type": "int",
-                "example": "60"
-            }
-        }
     },
     "shareStatsMessage": "ನನ್ನ ಓಮಿ ಅಂಕಿ ಹಂಚಿಕೆ! (omi.me - ನಿಮ್ಮ ಯಾವಾಗ ಸಕ್ರಿಯ AI ಸಹಾಯಕ)",
     "@shareStatsMessage": {
@@ -5048,10 +5030,6 @@
     "@upgradeAlreadyScheduled": {
         "description": "Message when upgrade is already scheduled"
     },
-    "youAreOnUnlimitedPlan": "ನೀವು ಅನಿಯಮಿತ ಯೋಜನೆಯಲ್ಲಿದ್ದೀರಿ.",
-    "@youAreOnUnlimitedPlan": {
-        "description": "Message showing user is on unlimited plan"
-    },
     "planEndedOn": "ನಿಮ್ಮ ಯೋಜನೆ {date} ಅನ್ನು ಕೊನೆಗೊಂಡಿತು.\nಈಗ ಮರುಸದಸ್ಯಗೊಳಿಸಿ - ನಿಮಗೆ ಹೊಸ ಬಿಲಿಂಗ್ ಅವಧಿಗೆ ತಕ್ಷಣವೇ ಶುಲ್ಕ ವಿಧಿಸಲಾಗುವುದು.",
     "@planEndedOn": {
         "description": "Message when plan has ended",
@@ -5089,10 +5067,6 @@
             }
         }
     },
-    "unlimitedConversations": "ಅನಿಯಮಿತ ಸಂಭಾಷಣೆಗಳು",
-    "@unlimitedConversations": {
-        "description": "Feature: unlimited conversations"
-    },
     "askOmiAnything": "ನಿಮ್ಮ ಜೀವನದ ಬಗ್ಗೆ 小蜗 ಅನ್ನು ಯಾವುದೇ ಪ್ರಶ್ನೆ ಕೇಳಿ",
     "@askOmiAnything": {
         "description": "Feature: ask 小蜗 anything"
@@ -5116,10 +5090,6 @@
     "checkConnectionTryAgain": "ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "@checkConnectionTryAgain": {
         "description": "Message to check connection"
-    },
-    "useFreePlan": "ಉಚಿತ ಯೋಜನೆ ಬಳಸಿ",
-    "@useFreePlan": {
-        "description": "Button to use free plan"
     },
     "continueText": "ಮುಂದುವರಿಸಿ",
     "@continueText": {
@@ -11157,16 +11127,6 @@
     "syncCardDownloadPercentSpeed": "{percent}% · {speed} KB/s",
     "showOnLockScreen": "ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ತೋರಿಸಿ",
     "accountDeletionInProgressSignInAgain": "ಈ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗುತ್ತಿದೆ. ಬೇರೆ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ, ಅಥವಾ ಕೆಲವು ನಿಮಿಷ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "onboardingSetupTitle": "ನಿಮ್ಮ 小蜗 ಅನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ",
-    "onboardingSetupSubtitle": "ವೈಯಕ್ತೀಕರಿಸಲು 小蜗 ಗೆ ಒಂದು ಕ್ಷಣ ನೀಡಿ",
-    "onboardingSetupStepWorkspace": "ನಿಮ್ಮ ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ",
-    "onboardingSetupStepLanguage": "ನಿಮ್ಮ ಭಾಷೆಗೆ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಶನ್ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ",
-    "onboardingSetupStepMemory": "ನಿಮ್ಮ ಮೆಮೊರಿ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ",
-    "onboardingSetupStepDevices": "ನಿಮ್ಮ ಸಾಧನಗಳನ್ನು ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ",
-    "onboardingSetupStepPersonalize": "ನಿಮ್ಮ ಅನುಭವವನ್ನು ವೈಯಕ್ತೀಕರಿಸಲಾಗುತ್ತಿದೆ",
-    "onboardingRatingPromptTitle": "ನೀವು 小蜗 ಅನ್ನು ಆನಂದಿಸುತ್ತಿದ್ದೀರಾ?",
-    "onboardingRatingPromptYes": "ಹೌದು",
-    "onboardingRatingPromptNo": "ಇಲ್ಲ",
     "partialRecording": "ಭಾಗಶಃ ಧ್ವನಿಮುದ್ರಣ",
     "importTranscriptFiles": "ಪ್ರತಿಲೇಖನ ಫೈಲ್‌ಗಳು",
     "importTranscriptFilesDescription": "SRT, VTT ಅಥವಾ TXT ಪ್ರತಿಲೇಖನಗಳನ್ನು ಅಥವಾ ಅವುಗಳ ZIP ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ",
@@ -11384,14 +11344,7 @@
     "reviewProposalConflict": "Dream ಸೂಚಿಸಿದ ನಂತರ ಇದು ಬದಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಅನ್ವಯಿಸಲಾಗಿಲ್ಲ.",
     "itemLinkListTitle": "{count, plural, =0{ಯಾವುದೇ ಐಟಂ ಇಲ್ಲ} =1{1 ಐಟಂ} other{{count} ಐಟಂಗಳು}}",
     "paywallRecommended": "ಶಿಫಾರಸು",
-    "paywallNoPlans": "Plans aren't available right now. Try again in a minute.",
-    "paywallOtherPlans": "ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ",
-    "paywallComparePlans": "ಯೋಜನೆಗಳನ್ನು ನೋಡಿ",
-    "paywallYourPlan": "ನಿಮ್ಮ ಯೋಜನೆ",
     "paywallNotNow": "ಈಗ ಬೇಡ",
-    "paywallTryAgain": "Try again",
-    "paywallManageBilling": "Manage billing",
-    "paywallLoadError": "Couldn't load plans. Check your connection and try again.",
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
@@ -11434,44 +11387,7 @@
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
     "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
-    "paywallOutlineHeadline": "ಇನ್ನು ಮುಂದೆ ಒಂದು ಪದವನ್ನೂ ತಪ್ಪಿಸಿಕೊಳ್ಳಬೇಡಿ.",
     "billingRecurringPrice": "{price}{interval, select, year{/ವರ್ಷ} other{/ತಿಂಗಳು}}",
-    "billingTrialPrice": "{days} ದಿನಗಳು ಉಚಿತ, ನಂತರ {price}{interval, select, year{/ವರ್ಷ} other{/ತಿಂಗಳು}}",
-    "paywallTrialBrand": "Omi Pro",
-    "paywallTrialHeadline": "ನಿಮ್ಮ ಉಚಿತ ಪ್ರಯೋಗ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಎಂಬುದು ಇಲ್ಲಿದೆ.",
-    "paywallTrialSlideSummariesTitle": "ಅನಿಯಮಿತ ಸಾರಾಂಶಗಳು, ಶಾಶ್ವತವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ",
-    "paywallTrialSlideSummariesBody": "ಪ್ರತಿ ಸಂಭಾಷಣೆಯು ಮುಂದಿನ ಹಂತಗಳೊಂದಿಗೆ ಸ್ಪಷ್ಟ ಸಾರಾಂಶವಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಏನೂ ತಪ್ಪಿಹೋಗುವುದಿಲ್ಲ.",
-    "paywallTrialSlideTranscriptionTitle": "ಅತ್ಯುತ್ತಮ ಪ್ರತಿಲೇಖನ",
-    "paywallTrialChipDetails": "ಹೆಚ್ಚಿನ ವಿವರಗಳನ್ನು ಸೆರೆಹಿಡಿಯುತ್ತದೆ",
-    "paywallTrialChipSpeakers": "ಮಾತನಾಡುವವರನ್ನು ಪ್ರತ್ಯೇಕಿಸುತ್ತದೆ",
-    "paywallTrialChipNoise": "ಗದ್ದಲದ ಕೊಠಡಿಗಳಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
-    "paywallTrialChipAccents": "ಉಚ್ಚಾರಣೆಗಳನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ",
-    "paywallTrialChipJargon": "ನಿಮ್ಮ ಪರಿಭಾಷೆ ಮತ್ತು ಹೆಸರುಗಳನ್ನು ತಿಳಿದಿದೆ",
-    "paywallTrialSlideSpeakersTitle": "ಮಾತನಾಡುವವರ ಹೆಸರುಗಳು, ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪತ್ತೆಯಾಗುತ್ತವೆ",
-    "paywallTrialSlideAskTitle": "ಪ್ರತಿ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಅನಿಯಮಿತ ಪ್ರಶ್ನೆಗಳು",
-    "paywallTrialBubbleFollowUp": "ಈ ಸಭೆಯಿಂದ ಅನುಸರಣಾ ಇಮೇಲ್ ಅನ್ನು ರಚಿಸಿ.",
-    "paywallTrialBubbleConflicts": "ಮಂಗಳವಾರ ಜಾನ್ ಹೇಳಿದುದರೊಂದಿಗೆ ಯಾವುದೇ ಸಂಘರ್ಷಗಳಿವೆಯೇ?",
-    "paywallTrialBubbleBlockers": "ನಮ್ಮನ್ನು ನಿಧಾನಗೊಳಿಸಬಹುದಾದ ಯಾವುದನ್ನಾದರೂ ಹುಡುಕಿ.",
-    "paywallTrialSlideAppsTitle": "ನಿಮ್ಮ ಮೆಚ್ಚಿನ ಅಪ್ಲಿಕೇಶನ್‌ಗಳೊಂದಿಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
-    "paywallTrialTodayTitle": "ಇಂದು",
-    "paywallTrialTodayBody": "Pro ನಲ್ಲಿ ಎಲ್ಲವೂ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ.",
-    "paywallTrialFreeDaysTitle": "+ {days} ದಿನಗಳು ಉಚಿತ",
-    "paywallTrialFreeDaysBody": "{days} ದಿನಗಳ Omi Pro, ನಮ್ಮ ಕಡೆಯಿಂದ.",
-    "paywallTrialInDaysTitle": "{days} ದಿನಗಳಲ್ಲಿ",
-    "paywallTrialEndsBody": "ಪ್ರಯೋಗ ಮುಗಿಯುತ್ತದೆ. ನೀವು ರದ್ದುಗೊಳಿಸದಿದ್ದರೆ ನಿಮಗೆ ಶುಲ್ಕ ವಿಧಿಸಲಾಗುತ್ತದೆ.",
-    "paywallTrialFeatureModels": "ಇತ್ತೀಚಿನ AI ಮಾದರಿಗಳು",
-    "paywallTrialProofLabel": "ಜನರು ಏನು ಹೇಳುತ್ತಾರೆ",
-    "paywallTrialFeatureAsk": "Unlimited Ask 小蜗",
-    "paywallTrialBilledMonthly": "ಮಾಸಿಕ ಬಿಲ್ ಮಾಡಲಾಗುತ್ತದೆ",
-    "paywallTrialBilledYearly": "ವಾರ್ಷಿಕ ಬಿಲ್ ಮಾಡಲಾಗುತ್ತದೆ",
-    "paywallTrialCta": "{price} ಗೆ ಪ್ರಾರಂಭಿಸಿ",
-    "paywallTrialCodeHint": "Omi Pro ಕೋಡ್ ಇದೆಯೇ? ಮುಂದಿನ ಪರದೆಯಲ್ಲಿ ಅದನ್ನು ನಮೂದಿಸಿ.",
-    "paywallTrialCancelNote": "ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ರದ್ದುಗೊಳಿಸಿ. ಯಾವುದೇ ಶುಲ್ಕಗಳಿಲ್ಲ, ಯಾವುದೇ ದಂಡಗಳಿಲ್ಲ.",
-    "paywallMonthlyFallbackTitle": "ಇಡೀ ವರ್ಷಕ್ಕೆ ಇನ್ನೂ ಸಿದ್ಧವಿಲ್ಲವೇ?",
-    "paywallMonthlyFallbackTrialBody": "ಬದಲಿಗೆ ಮಾಸಿಕದಿಂದ ಪ್ರಾರಂಭಿಸಿ. ಅದೇ {days} ದಿನಗಳು ಉಚಿತ, ನಂತರ ತಿಂಗಳಿಗೆ {price}. ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದು ಮಾಡಿ.",
-    "paywallMonthlyFallbackTrialCta": "ಮಾಸಿಕವನ್ನು ಉಚಿತವಾಗಿ ಪ್ರಯತ್ನಿಸಿ",
-    "paywallTrialStarted": "ನಿಮ್ಮ {days} ದಿನಗಳ Omi Pro ಉಚಿತ ಪ್ರಯೋಗ ಪ್ರಾರಂಭವಾಗಿದೆ.",
-    "paywallCancelAnytime": "ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಗೊಳಿಸಿ.",
     "connectAnAgent": "ಏಜೆಂಟ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಿ",
     "connectAnAgentSubtitle": "Claude, ChatGPT, Codex ಅಥವಾ ಯಾವುದೇ ಏಜೆಂಟ್‌ಗಾಗಿ ಸೆಟಪ್ ಪ್ರಾಂಪ್ಟ್ ಪಡೆಯಿರಿ",
     "syncCardSyncingAmount": "{amount} ಆಡಿಯೊ ಸಿಂಕ್ ಆಗುತ್ತಿದೆ",
@@ -11777,15 +11693,9 @@
     "deviceOnboardingAskNowTitle": "ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ",
     "deviceOnboardingAskNowSubtitle": "ಜೋರಾಗಿ ಹೇಳಿ. 小蜗 ಕೇಳುತ್ತಿದೆ.",
     "deviceOnboardingPressAgainHint": "ಮುಗಿಯಿತೇ? ಕಳುಹಿಸಲು ಮತ್ತೆ ಬಟನ್ ಒತ್ತಿ.",
-    "trialUpsellTitle": "Omi Pro ಅನ್ನು {days} ದಿನ ಉಚಿತವಾಗಿ ಪ್ರಯತ್ನಿಸಿ",
-    "trialUpsellCardNote": "ಪ್ರಾರಂಭಿಸಲು ಕಾರ್ಡ್ ಸೇರಿಸಿ. ಇಂದು ನೀವು ಏನನ್ನೂ ಪಾವತಿಸುವುದಿಲ್ಲ.",
-    "trialUpsellRenewalTerms": "{days} ದಿನಗಳ ನಂತರ, ಮೊದಲೇ ರದ್ದು ಮಾಡದಿದ್ದರೆ ಕೆಳಗಿನ ಬೆಲೆಯಲ್ಲಿ ನಿಮ್ಮ ಪಾವತಿ ಯೋಜನೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳು > ಯೋಜನೆ ಮತ್ತು ಬಳಕೆ ಯಲ್ಲಿ ರದ್ದು ಮಾಡಿ.",
-    "trialUpsellClaim": "{days} ದಿನದ ಪ್ರಯೋಗ ಪಡೆಯಿರಿ",
-    "settingsUpgradeTrialSubtitle": "{days} ದಿನಗಳ ಉಚಿತ ಪ್ರಯೋಗ ಪ್ರಾರಂಭಿಸಿ",
     "pairingPowerOnTitle": "ನಿಮ್ಮ 小蜗 ಆನ್ ಮಾಡಿ",
     "pairingPowerOnSubtitle": "ಒಮ್ಮೆ ಬಟನ್ ಒತ್ತಿ ಫೋನ್ ಹತ್ತಿರ ಇರಿಸಿ.",
     "walkthroughBackgroundRecordingNote": "ಅಷ್ಟೇ. 小蜗 ಹಿನ್ನೆಲೆಯಲ್ಲಿ ನಿಮ್ಮ ಸಂಭಾಷಣೆಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಲೇ ಇರುತ್ತದೆ.",
-    "noThanks": "ಬೇಡ, ಧನ್ಯವಾದ",
     "recapInTheBackground": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ",
     "retentionOfferAccept": "{percent}% ರಿಯಾಯಿತಿಯೊಂದಿಗೆ ಮುಂದುವರಿಸಿ",
     "retentionOfferBody": "ಮುಂದುವರಿಸಿ ಮತ್ತು ತಿಂಗಳಿಗೆ {price} ಪಾವತಿಸಿ, ಮುಂದಿನ {months} ತಿಂಗಳು.",
@@ -12187,7 +12097,6 @@
     "finishFailed": "ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಆಡಿಯೋ ಸುರಕ್ಷಿತವಾಗಿದೆ.",
     "micBlockedCannotRecord": "ರೆಕಾರ್ಡ್ ಮಾಡಲು ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿಸಿ.",
     "couldNotStartRecording": "ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ.",
-    "restorePurchasesFailed": "ನಿಮ್ಮ ಪ್ಲಾನ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.",
     "firmwareCheckFailed": "ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.",
     "conversationStillPublic": "ಇದನ್ನು ಇನ್ನೂ ಲಿಂಕ್ ಮೂಲಕ ಹಂಚಲಾಗಿದೆ.",
     "goalSaveFailed": "ನಿಮ್ಮ ಗುರಿಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ.",
@@ -12229,12 +12138,6 @@
     "quietPayerTitle": "5 ದಿನಗಳಿಂದ ಯಾವುದೇ ರೆಕಾರ್ಡಿಂಗ್ ಇಲ್ಲ",
     "quietPayerMessage": "ನಿಮ್ಮ 小蜗 ಪರಿಶೀಲಿಸಿ.",
     "quietPayerCheck": "ಪರಿಶೀಲಿಸಿ",
-    "playManageSubscription": "ಚಂದಾದಾರಿಕೆ ನಿರ್ವಹಿಸಿ",
-    "playBilledByGoogle": "Google Play ಮೂಲಕ ಬಿಲ್ ಮಾಡಲಾಗುತ್ತದೆ",
-    "playPurchasePending": "ನಿಮ್ಮ ಪಾವತಿ ಬಾಕಿ ಇದೆ. Google Play ದೃಢೀಕರಿಸಿದ ತಕ್ಷಣ Omi Pro ಆರಂಭವಾಗುತ್ತದೆ.",
-    "playPurchaseOtherAccount": "ಈ Google Play ಖರೀದಿ ಬೇರೆ 小蜗 ಖಾತೆಗೆ ಸೇರಿದೆ.",
-    "playPurchaseNotConfirmed": "ನಿಮ್ಮ ಖರೀದಿಯನ್ನು ಇನ್ನೂ ದೃಢೀಕರಿಸಲಾಗಲಿಲ್ಲ. ನಾವು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುತ್ತೇವೆ.",
-    "playRenewalTerms": "ನೀವು ರದ್ದುಗೊಳಿಸುವವರೆಗೆ ತೋರಿಸಿದ ಬೆಲೆಯಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸುತ್ತದೆ. Google Play ನಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ನಿರ್ವಹಿಸಿ ಅಥವಾ ರದ್ದುಗೊಳಿಸಿ.",
     "playPaidAppUnavailable": "Android ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ",
     "pageNotAvailableInApp": "ಈ ಪುಟ ಆ್ಯಪ್‌ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ.",
     "shopOrderPlacedCheckEmail": "ಆರ್ಡರ್ ಮಾಡಲಾಗಿದೆ. ದೃಢೀಕರಣಕ್ಕಾಗಿ ನಿಮ್ಮ ಇಮೇಲ್ ನೋಡಿ.",
@@ -12308,7 +12211,6 @@
     "deviceOnboardingDoubleTapMute": "ಮ್ಯೂಟ್ / ಅನ್‌ಮ್ಯೂಟ್",
     "consentPromisesTitle": "ನಿಮ್ಮ ಸಂಭಾಷಣೆಗಳು ನಿಮ್ಮದೇ ಆಗಿರುತ್ತವೆ",
     "firstMemoryGotYourVoice": "ನಿಮ್ಮ ಧ್ವನಿ ಗುರುತಿಸಲಾಗಿದೆ",
-    "paywallTrialPerMonth": "{price}/ತಿಂಗಳು",
     "firstMemoryKeepTalking": "ಮಾತನಾಡುತ್ತಿರಿ…",
     "pairingPickerClosed": "ಜೋಡಣೆ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಲಾಗಿದೆ.",
     "syncCardNoNewRecordings": "ಸಿಂಕ್ ಮಾಡಲು ಹೊಸ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಲ್ಲ",
@@ -12316,7 +12218,6 @@
     "pairingSetupFailed": "ಸೆಟಪ್ ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ. ಸಾಧನವನ್ನು ನಿಮ್ಮ ಫೋನ್ ಹತ್ತಿರ ಇಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "consentPromiseOpenSource": "小蜗 ಓಪನ್ ಸೋರ್ಸ್ ಆಗಿದೆ, ಆದ್ದರಿಂದ ಅದು ಏನು ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಯಾರಾದರೂ ಪರಿಶೀಲಿಸಬಹುದು.",
     "deviceCatchUpFromOmi": "ನಿಮ್ಮ 小蜗 ನಿಂದ",
-    "paywallTrialSavePercent": "{percent}% ಉಳಿಸಿ",
     "localAudioKeepDays": "{days} ದಿನಗಳು",
     "permissionPrimingNotificationsSample": "Sam ಜೊತೆಗಿನ ನಿಮ್ಮ ಸಂಭಾಷಣೆ: ಕಳುಹಿಸಲು 3 ಫಾಲೋ-ಅಪ್‌ಗಳು",
     "firstMemoryListeningDevice": "ನಿಮ್ಮ 小蜗 ಮೂಲಕ ಆಲಿಸಲಾಗುತ್ತಿದೆ",
@@ -12409,7 +12310,6 @@
     "recapNotifyBody": "小蜗 ನಿಮ್ಮ ದಿನದ ಮುಖ್ಯಾಂಶಗಳು, ನಿರ್ಧಾರಗಳು ಮತ್ತು ಕಾರ್ಯಗಳನ್ನು ಸಂಕ್ಷಿಪ್ತವಾಗಿ ನೀಡುತ್ತದೆ. ಪ್ರತಿ ಸಾರಾಂಶ ಸಿದ್ಧವಾದ ತಕ್ಷಣ ಪಡೆಯಲು ಅಧಿಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ.",
     "recapNotifyAllow": "ಅಧಿಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿ",
     "livePreviewLiveTextReason": "ನೀವು ಮಾತನಾಡುವಾಗ ನಿಮ್ಮ ಪದಗಳು ಕಾಣಿಸಿಕೊಳ್ಳುವುದನ್ನು ನೋಡಿ.",
-    "paywallTrialFirstChargeOn": "ಇಂದು ಪ್ರಾರಂಭಿಸಿದರೆ, ಮೊದಲ ಶುಲ್ಕ ಸುಮಾರು {date}",
     "storageDeleteFromPhone": "ಈ ಫೋನ್‌ನಿಂದ ಅಳಿಸಿ",
     "storageDeleteFromOmi": "ನಿಮ್ಮ 小蜗 ಯಿಂದ ಅಳಿಸಿ",
     "storageDeletePhoneTitle": "ಈ ಫೋನ್‌ನಿಂದ {duration} ಅಳಿಸಿ?",

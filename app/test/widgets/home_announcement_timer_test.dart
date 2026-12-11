@@ -39,7 +39,6 @@ import 'package:omi/utils/analytics/analytics_adapter.dart';
 import 'package:omi/utils/analytics/analytics_manager.dart' show AnalyticsManager;
 
 import '../../integration_test/journeys/support/hermetic_boot.dart';
-import '../support/crashlytics_recorder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -297,7 +296,6 @@ Future<void> _disposeHomePage(WidgetTester tester) async {
 
 Future<void> _pumpHomePage(WidgetTester tester) async {
   _stubPlugins();
-  await installCrashlyticsRecorder();
   await tester.runAsync(() async {
     await JourneyHermeticBoot.start(
       extraPrefs: {'onboardingCompleted': true, 'aiConsentGiven': true},
@@ -352,14 +350,12 @@ void _stubPlugins() {
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   const channels = [
     'flutter_foreground_task/methods',
-    'flutter.baseflow.com/geolocator',
     'flutter.baseflow.com/permissions/methods',
     'dev.fluttercommunity.plus/connectivity',
     'dev.fluttercommunity.plus/connectivity_status',
     'xyz.luan/audioplayers',
     'plugins.flutter.io/path_provider',
     'plugins.flutter.io/shared_preferences',
-    'plugins.flutter.io/firebase_messaging',
     'com.omi/phone_calls',
     'com.omi/phone_calls/events',
   ];

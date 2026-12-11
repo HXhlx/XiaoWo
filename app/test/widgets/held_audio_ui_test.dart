@@ -67,18 +67,13 @@ void main() {
     expect(lockedHeldRecordings(summary(), const ProcessingBacklog(state: 'processing')), isEmpty);
   });
 
-  testWidgets('a locked row names the recording and acts when tapped', (tester) async {
-    var pressed = 0;
-    await pump(tester, HeldRecordingLockedRow(recording: recordings.first, onPressed: () => pressed++));
+  testWidgets('a locked row names the recording it kept', (tester) async {
+    await pump(tester, HeldRecordingLockedRow(recording: recordings.first));
     expect(find.byKey(const Key('held_recording_locked_newer')), findsOneWidget);
     expect(find.byKey(const Key('held_audio_more')), findsNothing);
     expect(find.textContaining('· Saved'), findsOneWidget, reason: 'held audio is saved, not promised for a date');
-    await tester.tap(find.text('Unlock'));
-    await tester.pump();
-    expect(pressed, 1);
-    await tester.tap(find.byKey(const Key('held_recording_locked_newer')));
-    await tester.pump();
-    expect(pressed, 2, reason: 'the whole row opens the plans');
+    // No purchase flow on this fork: the row no longer offers Unlock or opens the plans.
+    expect(find.text('Unlock'), findsNothing);
   });
 
   testWidgets('the last row says how many more the server did not list', (tester) async {

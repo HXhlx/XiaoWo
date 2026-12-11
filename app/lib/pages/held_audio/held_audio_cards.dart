@@ -225,18 +225,16 @@ class _PhoneKeptAudioCardState extends State<PhoneKeptAudioCard> {
     final seconds = context.select<SyncProvider?, int>((p) => p == null ? 0 : phoneKeptSeconds(p.allWals));
     if (seconds <= 0) return const SizedBox.shrink();
     final usage = context.watch<UsageProvider?>();
-    final paid = usage?.subscription?.subscription.plan.isPaid ?? false;
     return ListenableBuilder(
       listenable: _controller,
       builder: (context, _) => PhoneKeptAudioCardView(
         seconds: seconds,
         engine: _controller.runnerEnabled ? phoneKeptEngineState(_controller) : PhoneKeptEngineState.unsupported,
         canUseMinutes: usage?.hasAllowanceLeft ?? false,
-        canUpgrade: (usage?.showSubscriptionUI ?? false) && !paid,
+        canUpgrade: false,
         uploading: _uploading,
         onProcessOnPhone: () => unawaited(_controller.transcribeNow(seconds: seconds)),
         onUseMinutes: _useMinutes,
-        onUpgrade: () => openHeldAudioPlans(context),
       ),
     );
   }
@@ -357,15 +355,13 @@ class CloudHeldAudioCard extends StatelessWidget {
     final usage = context.watch<UsageProvider?>();
     final held = usage?.cloudHeldAudio;
     if (usage == null || held == null || held.isEmpty) return const SizedBox.shrink();
-    final paid = usage.subscription?.subscription.plan.isPaid ?? false;
     return CloudHeldAudioCardView(
       held: held,
       hasMinutes: usage.hasAllowanceLeft,
-      canUpgrade: usage.showSubscriptionUI && !paid,
+      canUpgrade: false,
       freeFrom: heldFreeProcessingDate(clock.now()),
       processing: usage.isProcessingCloudHeld(),
       onProcess: () => processHeldAudioWithMinutes(context),
-      onUpgrade: () => openHeldAudioPlans(context),
     );
   }
 }

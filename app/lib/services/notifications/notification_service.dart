@@ -1,12 +1,12 @@
-// Platform-aware notification service with FCM implementation
-// FCM Implementation: Full Firebase Cloud Messaging support (iOS, Android)
+// Platform-aware notification service. Local notifications only: Firebase
+// Cloud Messaging was removed with the external SDKs (owner's 2026-12-09).
 
 import 'package:omi/services/notifications/notification_interface.dart';
-import 'package:omi/services/notifications/notification_service_fcm.dart' as fcm;
+import 'package:omi/services/notifications/notification_service_local.dart' as local;
 
 /// Factory function to create the notification service
 NotificationInterface _createPlatformNotificationService() {
-  return fcm.createNotificationService();
+  return local.createLocalNotificationService();
 }
 
 /// Singleton notification service instance

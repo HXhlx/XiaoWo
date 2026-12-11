@@ -367,3 +367,43 @@ B6c 在 `b01a8dd69c`（R3 head）上复测（`runs/B6c/report.md`）：K40 每�
 - **D-B6c-2（中）平板此手机 WAL 换模式后停 `miss`、worker 无限 RETRY**：后台 `OnDeviceBackgroundWorker` 构造 `OnDeviceRunner` 时不传 `phoneMicTranscriber`，phone-mic WAL 走 sherpa 路径，而平板只有 SenseVoice（无 whisper），`openEngine` 返回 null → `_process` 静默 `return`，WAL 保持 `miss`，worker 每 15 min RETRY 不标失败。修法：(1) 后台 worker 也接上手机麦转写（`transcribePhoneMicWav` + `preferSystem`，与前台同链）；(2) runner 在 phone-mic 组既无 transcribe 又无 sherpa 模型时抛 `PhoneMicNoEngine`，捕获后经新 `markPhoneMicFailed` 置 `unsupportedAudio` + `on_device_upload_failure='no_recognizer'`（音频与行保留）。另 `OnDeviceLiveProvider` 的系统识别失败改为退 SenseVoice 并 log 原因（D-B6c-1 的识别链兜底）。测试 `on_device_runner_test.dart`（无 transcriber + 非 sherpa → unsupportedAudio/no_recognizer）、`on_device_live_provider_test.dart`（系统失败→SenseVoice）。
 
 通道（最终 HEAD，对比 R3）：L1 12010 过 / 10 skip / 4 败（全 objectbox，+4 新测试）；L2 PASS exit 0（objectbox 4 败）；L3 BUILD SUCCESSFUL（含 `SystemAsrPipeTest` +3、`LivePreviewPolicyTest` 改 1）；L4 端侧后端 225 过；L5 1583 过 / 8 skip / 8 收集错误 / 10 败（codex `core.hooksPath` ENV 伪影，同 R3）；L6 analyze 0 error / 93 issues、l10n 49 locales / 4905 keys；flag/event registry exit 0；preflight 30 通过。数字详见 `runs/R4/results.json`。真机复测由后续阶段按 `runs/R4/report.md`「给真机复测的方法」补上（K40 不再闪退、系统识别真的被调用、失败退 SenseVoice；平板此手机 WAL 有引擎出对话、无引擎 `unsupportedAudio`/`no_recognizer`）。
+
+### 10.19 机主 2026-12-09 晚 / 2026-12-10 的决定（X 阶段落实：移除外部 SDK）
+
+机主原话（2026-12-09 晚）：APP 备案声明「不使用外部SDK」，但应用里还有 Firebase、Google 和 Apple 登录、Intercom、PostHog，决定移除。2026-12-10 中午追加：`in_app_review` 会带进 Google Play 的组件（`com.google.android.play`），一并删掉应用内评分功能。分支 `chore/drop-external-sdks`（基线 `fdba11ef47`，最终 `30a42ae429`，13 个提交）。
+
+- **改动**：删 Firebase（core/auth/messaging/crashlytics）+ Google/Apple 登录 + Intercom + PostHog + in_app_review；Gradle 插件/依赖、AndroidManifest meta-data、iOS AppDelegate/Podfile、`google-services.json`/`firebase_options_*.dart` 引用全清。崩溃与统计改本机 `DebugLogManager`（`CrashlyticsManager`/`LocalLogAnalyticsAdapter`），推送改本地通知，客服空实现，应用内评分功能与 ARB key（4903→4893）全删。身份用 `AuthTokenGateway` 接缝替掉 FirebaseAuth，uid 仍为 `local-dev-user`（`ensureLocalForkSignedIn`+`resolveStartupAuth`），`AuthService`/`AuthProvider` 读本地 `AuthUserSnapshot`。
+- **APK 扫描**（`apkanalyzer dex packages --defined-only`，dev flavor debug，`OMI_LOCAL_FORK=true`/`OMI_EMBEDDED_BACKEND=true`）：改前 `runs/X/apk-before`（pr22 `15aa599ed2`，sha `4630f6fd…`）→ 改后 `runs/X/apk-after`（最终 `30a42ae429`，sha `57102f82…`）。`io.intercom` 142→0、`com.posthog` 19→0、`com.google.android.play` 11→0。`com.google.firebase` 67→5（只剩 `firebase.encoders*`）、`com.google.android.gms` 62→31、`com.google.android.datatransport` 17→17。这三类残留由两个仍在用的产品依赖经 Gradle 传递带入：`geolocator: 14.0.1`→`play-services-location: 21.2.0`（录音/对话定位），`in_app_purchase_android: 0.5.5`→`com.android.billingclient:billing: 9.1.0`→`transport`+`firebase-encoders`+`gms`（安卓订阅计费）。非被删 SDK 的主动集成，未自删，待机主裁定（详见 `runs/X/report.md` §4）。
+- **通道数字**（最终 HEAD）：L1 `flutter test --concurrency=4` **11807 过 / 10 skip / 4 败**（4 败全 objectbox known-red；M2 11948，−141 见下）；L2 小蜗通道 **PASS**（11093 过 / 10 skip / 4 败，仅 objectbox）；L3 Gradle JVM **BUILD SUCCESSFUL**；L4 端侧后端 **218 过**；L5 **1582 过 / 8 skip / 8 收集错误 / 10 败**（全为 M2 记录的 `core.hooksPath` 伪影，删了 1 个 posthog 守卫测试故 1582）；L6 `flutter analyze` 0 error、l10n 49 locales / **4893 keys** 通过、flag/event registry 均 OK。
+- **−141 对账**：整文件删 26 个 Dart 测试（含循环展开共 129 注册用例）+ integration 1 + 修改文件净 −12 ≈ 141（逐文件表见 `runs/X/report.md` §6），全部是被删的登录/评分/PostHog/Firebase 专属测试；objectbox 4 known-red 不变。
+
+### 10.20 机主 2026-12-11 的决定（X2 阶段落实：删 Play 计费、定位改用系统定位）
+
+机主 2026-12-11 原话：X 做完后 APK 里还有两处 Google 组件——删掉 Google Play 计费；定位改用手机系统自带的定位，对话照样记下录音地点。分支 `chore/drop-external-sdks`（接在 X 后，基线 `a6d849219e`）。
+
+- **改动**：
+  - **计费**：删 `in_app_purchase_android`/`in_app_purchase_platform_interface`、`services/billing/play_billing.dart`、`backend/http/api/play_billing_api.dart`、整条购买流程（`services/experiments/paywall_experiment.dart`、`pages/paywall/*` 9 文、`settings/widgets/plans_sheet.dart`、`yearly_switch.dart`、`cancel_subscription_sheet.dart`、`settings/widgets/plans/*` 除 `plan_display_name.dart` 与 `plan_storefront`/redeem 外全删），以及各页的购买/升级入口（`usage_provider` 的 Play getter 恒 false/null、`storefront_region` 的 Play 区域位、`payment.dart`/`plan_storefront_api.dart` 的 Play 预读、设置升级入口、on-device storefront meter、conversation locked upsell 等）。`showSubscriptionUI` 仍走 `showSubscriptionUiFor`（对 `localFork` 恒 false）。l10n 删 66 个购买专用 key（4893→4827）。只为被删代码写的 36 个测试文件删除，少量混合测试去掉购买断言。用量显示（usage/charts/free-minutes 数字、held-audio 状态、on-device 在本机转写）保留。
+  - **定位**：去 `geolocator`（安卓带进 `play-services-location`）。新增 Pigeon 通道 `lib/location_interface.dart`（`LocationHostApi`，生成 `lib/gen/location_pigeon.g.dart` + Kotlin `LocationPigeon.g.kt` + Swift `LocationPigeon.g.swift`），安卓 `LocationHostApiImpl.kt` 用系统 `LocationManager`、iOS `LocationHostApiImpl.swift` 用 `CLLocationManager`；`ForegroundTaskLocationBridge.kt` 把同一 host 注册到前台任务自己的 engine。`ConversationLocationCapture` 对外 API 不变，内部改走通道 + 既有 `permission_handler`；`home/page.dart`、`foreground.dart` 跟着改；照旧仅前台、不加后台定位权限，先取最近位置否则取当前位置带超时，拿不到返回 null、不挡录音。
+- **APK 扫描**（`apkanalyzer dex packages --defined-only`，dev flavor debug，`OMI_LOCAL_FORK`/`OMI_EMBEDDED_BACKEND`）：X2 改后 `runs/X2/apk-after2`（最终 HEAD，sha `43a2fe68…`）。`com.google.android.gms` 31→**0**、`com.google.firebase` 5→**0**、`com.google.android.datatransport` 17→**0**、`com.google.android.play` **0**、`com.android.billingclient` **0**、`io.intercom`/`com.posthog` **0**。剩余 `com.google.*` 仅 `material`/`common`(Guava)（来自 `awesome_notifications`）、`crypto.tink`/`gson`（来自 `flutter_secure_storage`）——AndroidX/安全库代码，不连外部服务，未自删（详见 `runs/X2/report.md` §4）。
+- **通道数字**、**测试删除对账**、**未验证项**（iOS 未编译、L5 `core.hooksPath` 伪影、objectbox 4 known-red）见 `runs/X2/report.md`。
+
+### 10.21 机主 2026-12-11 的决定（X3 阶段落实：手机麦克风录音也记下地点）
+
+B8 真机（`runs/B8/report.md` §4.1 D-B8-1）发现：地点只在实时（项链）会话那条路里取（`capture_controller.dart` 的 `ConversationLocationCapture`），手机麦克风录音的两条路——「小蜗云端」上传 WAL、「此手机」端上转写——从来不取地点，端后后端也只回一个空的 `POST v1/users/geolocation`，对话里没有地点。X2 之前也这样，不是 X2 改坏。机主 2026-12-11 决定：手机麦克风录音生成的对话也要记下地点。分支 `chore/drop-external-sdks`（接在 X2 后，基线 `4507329eb5`）。
+
+- **改动**（全是只加不改，便于将来和 PR #22 合并）：
+  - `app/lib/services/phone_mic/phone_mic_location.dart`（新）：每段录音开始取一次地点，走 `ConversationLocationCapture.capture(promptIfDenied:false)`（复用实时路的权限与前台系统定位通道，不加新权限、不申请后台定位、不新增弹窗时机）；没权限/系统定位关/取不到一律 null，录音照常完成。应用在后台系统不给位置，缓存最近一次前台取到的地点（带时间），超 30 分钟不用（30 分钟：录音通常发生在本人几分钟前就在的地方；通勤或跨城区办事已把人挪走）。
+  - `phone_batch_mic_pump.dart`：开始录音时启动一次捕获（异步、不挡帧），地点落到 `_geolocation`，随 `MobileStandardBatch.route` 写进 WAL。
+  - `mobile_batch_buffer.dart`：地点在文件打开后才解析到时，重写 journal 保存（`_checkpointJournal`），恢复照旧。
+  - `capture_controller.dart`：实时路的捕获结果 `PhoneMicLocation.rememberForegroundFix` 共享进前台缓存，供后起的手机麦录音复用。
+  - `on_device_runner.dart`：「此手机」 lane 把 `wal.geolocation` 放进 from-segments 请求 `geolocation` body。
+  - 云上「小蜗云端」lane 复用既有 `X-Omi-Conversation-Geolocation` 头（`uploadLocalFilesV2` 已带 `batchWals.first.geolocation`）。
+  - 端后后端 `tools/flutter_backend`：`conversations` 表加可用 `geolocation` 列（旧行空），`db.dart` migrate 加 `ALTER TABLE`；`store.dart` upsert/get/list 读写 JSON 的 `Geolocation.toJson()` 形状；`router.dart` 从 cloud header 与 from-segments body 落库；`pipeline.dart` title/notes 重写保留地点；单条与列表接口都返回 `geolocation`（no geocode，坐标只存在手机里，不发任何地图/地理编码服务）；删对话时随行删。
+  - 详情页 `widgets.dart` `GetGeolocationWidgets`：有地点显示一行（无地址时显示经纬度一行，因为端上不做地理编码、没有地址可给；有地址仍走原地图渲染），没地点不显示。坐标不发给任何人。
+- **测试**（修前失败、修后通过）：`phone_mic_location_test.dart`（有权限→取到并缓存；没权限/取不到→null 录音照常；缓存 30 分钟内复用、超 30 分不用）、`phone_batch_mic_pump_test.dart` 两个（有地点→WAL 带上；没地点→null 且录音照常）、`on_device_runner_test.dart`（此手机 lane 的 from-segments body 带 `geolocation` 且回读进对话）、端后 `router_test.dart`/`sync_local_files_test.dart`（cloud header 与 from-segments body 各落库并读回、无地点为 null、删除随行删）、`conversation_detail_location_test.dart`（详情页有地点显示、没有不显示）。
+- **改到的函数**：`PhoneBatchMicPump`（构造 `location` 参数、`_start`、`_journal`）、`MobileBatchBuffer.append`、`ConversationLocationCapture` 上游 `capture_controller._captureSessionLocation` 一处、`OnDeviceRunner._process` 的 from-segments metadata、end 侧 `ConversationStore.upsert/get/list`、`Conversation` 构造 + `toJson`/`fromJson`、`LocalDb.schema/migrate`、`ExtraRoutes`/`Router._syncLocalFilesUpload`/`_parseConversationFromSegments`、细节 `GetGeolocationWidgets`。
+- **通道数字**：见 `runs/X3/report.md`。
+
+### 10.22 机主 2026-12-11 傍晚的决定（I1 阶段：按顺序合并 PR #15、#23、#22）
+
+机主 2026-12-11 傍晚原话：「这四个 PR 合并了」。先把三个叠在 `test/phase1-refresh` 上的 PR 依次用合并提交并进本分支（推送后 GitHub 自动标已合并），最后把 PR #11 合进 `xiaowo-main`。详见 `runs/I1/report.md` 与 PR #11 正文「合并 PR #15、#23、#22」一节。本计划文档在合并过程中按「两边小节都留、编号接着排」处理冲突。

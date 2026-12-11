@@ -11,7 +11,6 @@ import 'package:omi/models/local_recording.dart';
 import 'package:omi/pages/conversations/home/home_row_shell.dart';
 import 'package:omi/pages/conversations/widgets/recording_list_item.dart';
 import 'package:omi/providers/local_recordings_provider.dart';
-import 'package:omi/services/app_review_service.dart';
 import 'package:omi/services/on_device/on_device_transcription_controller.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -64,10 +63,8 @@ class _OnThisPhoneSectionState extends State<OnThisPhoneSection> {
     if (outcomes.contains(LocalUploadOutcome.fairUseLimited)) {
       OmiFeedback.error(context, l.fairUseBudgetExhausted);
     } else if (outcomes.contains(LocalUploadOutcome.backendBusy)) {
-      AppReviewService().recordBadExperience(AppReviewBadExperience.captureFailure);
       OmiFeedback.error(context, l.msgUploadFileFailed);
     } else if (outcomes.contains(LocalUploadOutcome.failed)) {
-      AppReviewService().recordBadExperience(AppReviewBadExperience.captureFailure);
       OmiFeedback.error(context, l.anErrorOccurredTryAgain);
     }
   }

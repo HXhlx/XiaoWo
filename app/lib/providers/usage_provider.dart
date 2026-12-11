@@ -20,7 +20,6 @@ import 'package:omi/services/capture/free_tier_on_device_stt_flag.dart';
 import 'package:omi/services/capture/on_device_stt_preparer.dart';
 import 'package:omi/services/capture/phone_transcription_choice.dart';
 import 'package:omi/services/capture/transcription_allowance_cache.dart';
-import 'package:omi/services/billing/play_billing.dart';
 import 'package:omi/services/freemium_transcription_service.dart';
 import 'package:omi/services/phone_first/phone_first.dart';
 import 'package:omi/utils/logger.dart';
@@ -59,9 +58,6 @@ bool freeOutOfCloudMinutes(UserSubscriptionResponse subscription) {
   return allowance != null && allowance.remainingSeconds == 0 && allowance.reason == planAllowanceExhaustedReason;
 }
 
-/// What Restore Purchases found: a paid plan, the free plan, or no answer.
-enum RestoreOutcome { paid, free, failed }
-
 /// LOCAL ADAPT: one gate for every paywall, usage banner and upgrade row.
 bool showSubscriptionUiFor({
   required bool localFork,
@@ -78,10 +74,8 @@ class UsageProvider with ChangeNotifier {
     CloudHeldProcessRequest? cloudHeldProcessRequest,
     SubscriptionCodeRequest? redeemCodeRequest,
     DateTime Function()? now,
-    PlayBilling? playBilling,
     Stopwatch Function()? stopwatch,
-  })  : _playBilling = playBilling,
-        _newStopwatch = stopwatch ?? Stopwatch.new,
+  })  : _newStopwatch = stopwatch ?? Stopwatch.new,
         _deviceTimeZone = deviceTimeZone ?? getUsageDeviceTimeZone,
         _usageRequest = usageRequest ?? getUserUsage,
         _subscriptionRequest = subscriptionRequest ?? getUserSubscription,
@@ -97,10 +91,6 @@ class UsageProvider with ChangeNotifier {
   final DateTime Function() _now;
   final ProcessingBacklogRequest _processBacklogRequest;
   final CloudHeldProcessRequest _cloudHeldProcessRequest;
-  final PlayBilling? _playBilling;
-  PlayOffers? _playOffers;
-  bool _playOffersLoading = false;
-  bool _playPendingSent = false;
   String? _backlogIdempotencyKey;
   bool _isProcessingBacklog = false;
   int _backlogMutationGeneration = 0;
@@ -119,7 +109,6 @@ class UsageProvider with ChangeNotifier {
   @override
   void dispose() {
     _backlogRefreshTimer?.cancel();
-    _playManageFollowUp?.cancel();
     unawaited(_wifiWait?.cancel());
     _wifiWait = null;
     _sessionGeneration++;
@@ -276,39 +265,32 @@ class UsageProvider with ChangeNotifier {
   UserSubscriptionResponse? _subscription;
   UserSubscriptionResponse? get subscription => _subscription;
 
-  /// Defaults to true when the subscription response hasn't loaded yet, so a
-  /// network blip doesn't silently hide paid surfaces from real users.
+  /// Mirrors the server's [UserSubscriptionResponse.showSubscriptionUi]. Kept as a stable provider
+  /// seam (usage/banner surfaces read it) though this fork ships without a storefront.
   bool get showSubscriptionUI => showSubscriptionUiFor(
         localFork: localFork,
         storefrontFlag: _subscription?.showSubscriptionUi,
       );
 
-  PlayBilling get playBillingService => _playBilling ?? PlayBilling.instance;
+  /// New purchases went through Google Play in the upstream app. This fork does not sell through
+  /// Play, so no purchase surface ever opens for a Play billing provider.
+  bool get buysThroughPlay => false;
 
-  /// Google Play Billing setup; only on Android, and only when the server sent it for this build.
-  PlayBillingConfig? get playBilling =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android ? _subscription?.playBilling : null;
+  /// Kept for callers that gate on an unknown billing provider; never true once Play billing is gone.
+  bool get billingProviderUnknown => false;
 
-  /// This client sells through Google Play (the server sent Play setup to this Android build), whatever
-  /// the current plan. A reader who already pays on Stripe keeps their plan and can cancel it, but sees
-  /// no action that starts a new Stripe charge.
-  ///
-  /// It follows the last successful subscription read: a failed refresh keeps the last known Play setup in
-  /// force (so no Stripe action reopens), and a failed first read is false while [billingProviderFailed] holds.
-  bool get buysThroughPlay => playBilling != null;
+  /// Kept for callers that gate on a failed subscription read; never true once Play billing is gone.
+  bool get billingProviderFailed => false;
 
-  /// Android before the first subscription read: the billing provider is not known yet, so no
-  /// purchase surface may show a price (it could be the wrong provider's).
-  bool get billingProviderUnknown =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android && _subscription == null;
+  /// Retained for callers that read the "Play purchaser" flag; there is none without Play billing.
+  bool get playBilledPurchaser => false;
 
-  /// The last subscription read failed, so the provider stays unknown until a retry. Only a subscription
-  /// read sets or clears this (not the shared [error], which usage and plans reads also clear).
-  bool get billingProviderFailed => billingProviderUnknown && _subscriptionReadFailed;
-  bool _subscriptionReadFailed = false;
+  /// This fork never sells through Play, so no paywall is ever closed for it.
+  bool get paywallClosedForPlay => false;
 
   /// The last subscription read failed: what [subscription] holds is from an earlier read.
   bool get subscriptionReadFailed => _subscriptionReadFailed;
+  bool _subscriptionReadFailed = false;
 
   /// The last finished read of the plan failed, so [subscription] is an earlier answer. Unlike the
   /// failure flag above it holds while the next read is in flight, until one succeeds.
@@ -330,88 +312,7 @@ class UsageProvider with ChangeNotifier {
   }
 
   /// The provider is not known yet and a read is (or will be) in flight: show loading, not an error.
-  bool get billingProviderPending => billingProviderUnknown && !billingProviderFailed;
-
-  /// New purchases go through Google Play. A live Stripe subscriber keeps today's Stripe management.
-  bool get playBilledPurchaser {
-    if (playBilling == null) return false;
-    final sub = _subscription!.subscription;
-    return !(sub.plan.isPaid && !sub.billedByPlay);
-  }
-
-  /// A paid plan not billed by Play on a build that sells through Google Play: an open native paywall has
-  /// nothing to sell this reader and closes. Resubscribe at the same price while a Stripe cancel is pending
-  /// stays (never for a prepaid plan, which ends on its own).
-  bool get paywallClosedForPlay {
-    if (!buysThroughPlay || playBilledPurchaser) return false;
-    final sub = _subscription!.subscription;
-    return sub.prepaid == true || !(sub.cancelAtPeriodEnd && sub.currentPriceId != null);
-  }
-
-  /// Play's prices for this Google account; null until loaded or when Play has no product.
-  PlayOffers? get playOffers => _playOffers;
-  bool get playOffersLoading => _playOffersLoading;
-
-  void retryPlayOffers() {
-    final config = playBilling;
-    if (config == null || _playOffersLoading) return;
-    _playOffersLoading = true;
-    notifyListeners();
-    unawaited(_loadPlayOffers(config, _sessionGeneration));
-  }
-
-  void _afterSubscriptionLoaded() {
-    final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-    // A token paid for before the switch or build gate turned this reader off is still delivered.
-    if (android && !_playPendingSent) {
-      _playPendingSent = true;
-      unawaited(_deliverPendingPlayTokens());
-    }
-    final config = playBilling;
-    if (config == null) return;
-    // Play decides trial eligibility per Google account: no trial offer listed, no trial promised.
-    final offers = _playOffers;
-    if (offers != null && !offers.hasTrial && _subscription!.trialEligible) {
-      _subscription = _subscription!.withTrialEligible(false);
-    }
-    if (offers == null && !_playOffersLoading) {
-      _playOffersLoading = true;
-      unawaited(_loadPlayOffers(config, _sessionGeneration));
-    }
-    playBillingService.startListening(
-      obfuscatedAccountId: config.obfuscatedAccountId,
-    );
-  }
-
-  Future<void> _loadPlayOffers(PlayBillingConfig config, int generation) async {
-    try {
-      final offers = await playBillingService.loadOffers(config);
-      if (generation != _sessionGeneration) return;
-      _playOffers = offers;
-      if (offers != null && !offers.hasTrial && _subscription?.trialEligible == true) {
-        _subscription = _subscription!.withTrialEligible(false);
-      }
-      notifyListeners();
-    } catch (e) {
-      // No offers: the plans sheet shows its retry state.
-      _playOffers = null;
-      Logger.debug('Failed to load Play offers: $e');
-    } finally {
-      _playOffersLoading = false;
-      if (generation == _sessionGeneration) notifyListeners();
-    }
-  }
-
-  /// A purchase paid for in an earlier session whose server confirmation never arrived.
-  Future<void> _deliverPendingPlayTokens() async {
-    try {
-      if (await playBillingService.deliverPendingTokens()) await fetchSubscription(fresh: true);
-    } catch (e) {
-      // Try again on the next subscription read.
-      _playPendingSent = false;
-      Logger.debug('Failed to deliver pending Play purchases: $e');
-    }
-  }
+  bool get billingProviderPending => false;
 
   UsageStats? _todayUsage;
   int? _todayCacheKey;
@@ -616,9 +517,6 @@ class UsageProvider with ChangeNotifier {
     _backlogIdempotencyKey = null;
     _backlogRefreshTimer?.cancel();
     _backlogRefreshTimer = null;
-    _playManageFollowUp?.cancel();
-    _playManageFollowUp = null;
-    _openedPlayManage = false;
     _lastResumeRefreshAt = null;
     _freshFetch = null;
     _isProcessingBacklog = false;
@@ -642,8 +540,6 @@ class UsageProvider with ChangeNotifier {
     _timeZoneLookupInFlight = null;
     _usageFetchInFlight = null;
     _availablePlans = null;
-    _playOffers = null;
-    _playPendingSent = false;
     _error = null;
     _subscriptionReadFailed = false;
     _subscriptionStale = false;
@@ -668,42 +564,20 @@ class UsageProvider with ChangeNotifier {
   Future<void>? _subscriptionFetch;
 
   static const resumeRefreshInterval = Duration(minutes: 2);
-  static const playManageFollowUpDelay = Duration(seconds: 5);
   DateTime? _lastResumeRefreshAt;
-  bool _openedPlayManage = false;
-  Timer? _playManageFollowUp;
   Future<void>? _freshFetch;
 
-  /// The reader is leaving for Google Play's subscription page; the next resume reads twice.
-  void markOpenedPlayManage() => _openedPlayManage = true;
-
-  /// Google Play's subscription page did not open, so the next resume is an ordinary one.
-  void clearOpenedPlayManage() => _openedPlayManage = false;
-
-  /// The app came back to the foreground: the plan may have changed in Google Play or the Stripe
-  /// portal. At most one successful read per [resumeRefreshInterval]; none when signed out or while
-  /// a Play purchase is being confirmed (its sheet closing is not a return, and the purchase reads
-  /// on its own). After Play's subscription page, one more read [playManageFollowUpDelay] later,
-  /// because the server learns of the change from Play's notification a few seconds after the
-  /// reader returns.
+  /// The app came back to the foreground: the plan may have changed in the Stripe portal. At most
+  /// one successful read per [resumeRefreshInterval]; none when signed out.
   Future<void> refreshOnResume({required bool signedIn}) async {
-    final fromPlay = _openedPlayManage;
-    _openedPlayManage = false;
     if (!signedIn) return;
-    if (playBilling != null && playBillingService.busy) return;
     final now = _now();
     final last = _lastResumeRefreshAt;
-    if (!fromPlay && last != null && now.difference(last) < resumeRefreshInterval) return;
+    if (last != null && now.difference(last) < resumeRefreshInterval) return;
     final generation = _sessionGeneration;
     await fetchSubscription();
     if (generation != _sessionGeneration) return;
     if (!_subscriptionReadFailed) _lastResumeRefreshAt = now;
-    if (!fromPlay) return;
-    _playManageFollowUp?.cancel();
-    _playManageFollowUp = Timer(playManageFollowUpDelay, () {
-      _playManageFollowUp = null;
-      unawaited(fetchSubscription(fresh: true));
-    });
   }
 
   /// Fetches the subscription; concurrent callers share the request in flight instead of
@@ -732,27 +606,6 @@ class UsageProvider with ChangeNotifier {
     return completer.future;
   }
 
-  /// Restore Purchases: read the plan again. A read that failed is [RestoreOutcome.failed], never
-  /// "Free plan" (ux-contract §17.2): a paying reader must not be told they are free.
-  /// Why the last Google Play restore granted nothing (a server refusal code), or null.
-  String? get lastPlayRestoreRefusal => _lastPlayRestoreRefusal;
-  String? _lastPlayRestoreRefusal;
-
-  Future<RestoreOutcome> restorePurchases() async {
-    final config = playBilling;
-    _lastPlayRestoreRefusal = null;
-    if (config != null) {
-      final restored = await playBillingService.restore(
-        obfuscatedAccountId: config.obfuscatedAccountId,
-      );
-      if (restored.outcome != PlayPurchaseOutcome.purchased) _lastPlayRestoreRefusal = restored.code;
-    }
-    await fetchSubscription(fresh: true);
-    final plan = _subscription?.subscription.plan;
-    if (_error != null || plan == null) return RestoreOutcome.failed;
-    return plan.isPaid ? RestoreOutcome.paid : RestoreOutcome.free;
-  }
-
   Future<void> _fetchSubscription() async {
     if (_isSubscriptionLoading) return;
 
@@ -779,7 +632,6 @@ class UsageProvider with ChangeNotifier {
       _subscriptionStale = false;
       _markSubscriptionRead(sentAt: sentAt, sinceSent: sinceSent);
       _lastReadAskedCloudHeld = askedCloudHeld;
-      _afterSubscriptionLoaded();
       TranscriptionAllowanceCache.replace(subscription.transcriptionAllowance);
       unawaited(
         PhoneFirst.recordAllowance(
@@ -988,13 +840,11 @@ class UsageProvider with ChangeNotifier {
   bool get canRedeemPrepaidCode {
     final response = subscription;
     if (response == null || !response.prepaidCodeRedeem) return false;
-    // Unknown provider, or the latest read failed after an earlier success: eligibility is stale. The cached
-    // Play setup still governs purchases (buysThroughPlay); only redemption waits for a good read.
-    if (billingProviderUnknown || _subscriptionReadFailed) return false;
+    // The latest read failed after an earlier success: eligibility is stale.
+    if (_subscriptionReadFailed) return false;
     final sub = response.subscription;
     // A past-due Stripe agreement shows as Free but can still bill (the server would answer has_plan).
     if (response.paymentIssue != null && sub.stripeSubscriptionId != null) return false;
-    if (buysThroughPlay && sub.plan.isPaid) return false;
     return !(sub.plan.isPaid && sub.status == SubscriptionStatus.active);
   }
 

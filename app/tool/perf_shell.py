@@ -27,7 +27,7 @@ def generate(source):
     telemetry = source[field_start:field_end]
     substitutions = {
         'const AppShell()': 'widget.page',
-        'PlatformService.isIOS && Env.posthogApiKey != null': 'widget.iosAnalytics',
+        'PlatformService.isIOS': 'widget.iosAnalytics',
     }
     for old, new in substitutions.items():
         if shell.count(old) != 1:

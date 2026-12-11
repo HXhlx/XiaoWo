@@ -78,8 +78,19 @@ void main() {
   late Handler handler;
   late _FakeStt stt;
 
-  Future<Map<String, dynamic>> sendRaw(String method, String path, Uint8List body, String contentType) async {
-    final req = Request(method, Uri.parse('http://localhost$path'), body: body, headers: {'content-type': contentType});
+  Future<Map<String, dynamic>> sendRaw(
+    String method,
+    String path,
+    Uint8List body,
+    String contentType, {
+    Map<String, String> headers = const {},
+  }) async {
+    final req = Request(
+      method,
+      Uri.parse('http://localhost$path'),
+      body: body,
+      headers: {'content-type': contentType, ...headers},
+    );
     final res = await handler(req);
     final text = await res.readAsString();
     return {'status': res.statusCode, 'body': text.isEmpty ? null : jsonDecode(text)};
@@ -537,5 +548,61 @@ void main() {
     final jobId = ((res['body'] as Map)['job_id']) as String;
     final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
     expect((poll['result'] as Map)['new_memories'], ['manifest-conv']);
+  });
+
+  test('the upload geolocation header is stored on the conversation and read back', () async {
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'wal_a.bin',
+          bytes: walFrames([
+            [0xAB],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+      headers: {
+        'x-omi-conversation-geolocation': jsonEncode({
+          'latitude': 30.5728,
+          'longitude': 104.0668,
+          'accuracy': 10,
+          'captured_at': '2026-12-11T10:00:00.000Z',
+          'capture_source': 'current_position',
+        }),
+      },
+    );
+    expect(res['status'], 202);
+    final jobId = ((res['body'] as Map)['job_id']) as String;
+    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    final id = ((poll['result'] as Map)['new_memories'] as List).first;
+    final conv = (await sendJson('GET', '/v1/conversations/$id', null))['body'] as Map;
+    final geo = conv['geolocation'] as Map;
+    expect(geo['latitude'], 30.5728);
+    expect(geo['longitude'], 104.0668);
+    expect(geo['capture_source'], 'current_position');
+  });
+
+  test('an upload without a location stores an empty geolocation', () async {
+    final res = await sendRaw(
+      'POST',
+      '/v2/sync-local-files',
+      multipart([
+        (
+          filename: 'wal_a.bin',
+          bytes: walFrames([
+            [0xCD],
+          ]),
+        ),
+      ]),
+      'multipart/form-data; boundary=test-boundary',
+    );
+    expect(res['status'], 202);
+    final jobId = ((res['body'] as Map)['job_id']) as String;
+    final poll = (await sendJson('GET', '/v2/sync-local-files/$jobId', null))['body'] as Map;
+    final id = ((poll['result'] as Map)['new_memories'] as List).first;
+    final conv = (await sendJson('GET', '/v1/conversations/$id', null))['body'] as Map;
+    expect(conv['geolocation'], isNull);
   });
 }

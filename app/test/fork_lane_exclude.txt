@@ -16,8 +16,6 @@ test/unit/settings_connect_agent_test.dart  # settings Connect Agent destination
 test/unit/settings_search_index_test.dart  # asserts account/plan/referral destinations localFork hides
 test/visual_audit/demo_billing_test.dart  # demo-billing scenario; localFork hides billing surfaces
 test/visual_audit/visual_audit_smoke_test.dart  # FIX-BRAND chat-apps-history passes in L1, but L2 sub-scenarios settings-plans-ready / memories-locked assert plans/locked-upgrade content localFork hides; whole file excluded, the chat-apps/onboarding/audio scenarios below still apply to the 小蜗 lane
-test/widgets/billing_currency_surfaces_test.dart  # upstream billing surfaces; localFork has none
-test/widgets/contextual_plans_fallback_test.dart  # upstream plans fallback; localFork hides plans
 test/widgets/conversation_locked_preview_test.dart  # locked-conversation upsell; localFork has no paywall
 test/widgets/first_run_screen_test.dart  # first-run sign-up/plan order; localFork skips account
 test/widgets/free_cap_sheet_test.dart  # free-cap upgrade sheet; localFork has no upgrade
@@ -25,24 +23,8 @@ test/widgets/held_audio_cards_render_test.dart  # held-audio upgrade cards; loca
 test/widgets/held_audio_pages_render_test.dart  # held-audio pages with plan gating; localFork has no plans
 test/widgets/held_recording_upgrade_test.dart  # held-recording upgrade prompt; localFork has no upgrade
 test/widgets/on_device_free_tier_trigger_test.dart  # free-tier upgrade trigger; localFork has no tiers
-test/widgets/onboarding_signup_order_parity_test.dart  # upstream sign-up order; localFork skips sign-up
-test/widgets/onboarding_signup_paywall_once_test.dart  # upstream sign-up paywall; localFork has none
-test/widgets/onboarding_trial_paywall_after_connect_test.dart  # upstream trial paywall; localFork has none
-test/widgets/paywall_router_test.dart  # upstream paywall router; localFork has no paywall
-test/widgets/plan_refresh_on_resume_test.dart  # plan refresh on resume; localFork has no plan
-test/widgets/plans_sheet_cancel_pending_test.dart  # plans sheet cancel; localFork hides plans
-test/widgets/plans_sheet_checkout_refresh_test.dart  # plans checkout refresh; localFork hides checkout
-test/widgets/plans_sheet_redeem_code_test.dart  # plans redeem code; localFork hides plans
-test/widgets/plans_sheet_selection_test.dart  # plans sheet selection; localFork hides plans
-test/widgets/play_billing_plans_sheet_test.dart  # Android Play billing; localFork has no billing
 test/widgets/session_expired_reauthentication_test.dart  # session reauth; localFork has no accounts
 test/widgets/settings/settings_structure_test.dart  # settings structure with account/plan rows localFork hides
-test/widgets/settings/settings_upgrade_row_test.dart  # settings upgrade row; localFork hides upgrade
-test/widgets/sign_in_toast_clearance_test.dart  # sign-in toast; localFork has no sign-in
-test/widgets/storefront_checkout_handoff_test.dart  # storefront checkout handoff; localFork has no storefront
 test/widgets/task_delivery_test.dart  # task delivery via integrations; localFork hides integrations
 test/widgets/task_export_destination_test.dart  # task Export button guarded by !localFork
-test/widgets/trial_paywall_monthly_offer_test.dart  # upstream trial paywall offer; localFork has none
-test/widgets/value_moment_paywall_test.dart  # upstream value-moment paywall; localFork has none
 test/widgets/waiting_memory_preview_test.dart  # waiting-memory preview behind plan gate; localFork has no plans
-test/widgets/yearly_switch_test.dart  # yearly plan switch; localFork hides plans

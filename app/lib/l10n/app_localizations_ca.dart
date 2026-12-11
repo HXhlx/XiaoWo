@@ -745,9 +745,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get remembering => 'Recordant';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Gestionar pla';
 
   @override
@@ -765,14 +762,6 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get upgrade => 'Actualitzar';
-
-  @override
-  String get upgradeToUnlimited => 'Actualitza a Omi Pro';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'El vostre pla inclou $limit minuts gratuïts al mes. Actualitzeu per tenir-ne il·limitats.';
-  }
 
   @override
   String get shareStatsMessage =>
@@ -4423,9 +4412,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'La teva actualització al pla anual ja està programada';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Estàs al pla Il·limitat.';
-
-  @override
   String planEndedOn(String date) {
     return 'El teu pla va acabar el $date.\nTorna a subscriure\'t ara - se\'t cobrarà immediatament per un nou període de facturació.';
   }
@@ -4460,9 +4446,6 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Converses il·limitades';
-
-  @override
   String get askOmiAnything => 'Pregunta a 小蜗 qualsevol cosa sobre la teva vida';
 
   @override
@@ -4479,9 +4462,6 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Comprova la connexió i torna-ho a provar.';
-
-  @override
-  String get useFreePlan => 'Utilitzar pla gratuït';
 
   @override
   String get continueText => 'Continuar';
@@ -12314,36 +12294,6 @@ class AppLocalizationsCa extends AppLocalizations {
       'Aquest compte s\'està suprimint. Inicia la sessió amb un altre compte o espera uns minuts i torna-ho a provar.';
 
   @override
-  String get onboardingSetupTitle => 'Configurant el teu 小蜗';
-
-  @override
-  String get onboardingSetupSubtitle => 'Dona un moment a 小蜗 per personalitzar-se';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'Preparant el teu espai de treball';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Ajustant la transcripció al teu idioma';
-
-  @override
-  String get onboardingSetupStepMemory => 'Configurant la teva memòria';
-
-  @override
-  String get onboardingSetupStepDevices => 'Connectant els teus dispositius';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Personalitzant la teva experiència';
-
-  @override
-  String get onboardingRatingPromptTitle => 'T\'agrada 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Sí';
-
-  @override
-  String get onboardingRatingPromptNo => 'No';
-
-  @override
   String get partialRecording => 'Enregistrament parcial';
 
   @override
@@ -13105,28 +13055,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get paywallRecommended => 'Recomanat';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Veure tots els plans';
-
-  @override
-  String get paywallComparePlans => 'Veure plans';
-
-  @override
-  String get paywallYourPlan => 'El teu pla';
-
-  @override
   String get paywallNotNow => 'Ara no';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13265,9 +13194,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'No et perdis mai més ni una paraula.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13278,136 +13204,6 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/any',
-        'other': '/mes',
-      },
-    );
-    return '$days dies gratis, després $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Així funciona la teva prova gratuïta.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Resums Unlimited, guardats per sempre';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Cada conversa es converteix en un resum clar amb els següents passos, perquè res no s\'escapi.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'La millor transcripció';
-
-  @override
-  String get paywallTrialChipDetails => 'Capta més detalls';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Distingeix els ponents';
-
-  @override
-  String get paywallTrialChipNoise => 'Funciona en sales sorolloses';
-
-  @override
-  String get paywallTrialChipAccents => 'Reconeix accents';
-
-  @override
-  String get paywallTrialChipJargon => 'Coneix el teu argot i noms';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Noms dels ponents, detectats automàticament';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Preguntes Unlimited, en cada conversa';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Redacta un correu de seguiment d\'aquesta reunió.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Hi ha algun conflicte amb el que va dir en John dimarts?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Troba qualsevol cosa que ens pugui alentir.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Funciona amb les teves aplicacions preferides';
-
-  @override
-  String get paywallTrialTodayTitle => 'Avui';
-
-  @override
-  String get paywallTrialTodayBody => 'Tot a Pro està desbloquejat.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days dies gratis';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days dies d\'Omi Pro, de la nostra part.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return 'En $days dies';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'La prova finalitza. Se\'t cobrarà tret que cancel·lis.';
-
-  @override
-  String get paywallTrialFeatureModels => 'Els últims models d\'IA';
-
-  @override
-  String get paywallTrialProofLabel => 'Què en diu la gent';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Unlimited Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Facturat mensualment';
-
-  @override
-  String get paywallTrialBilledYearly => 'Facturat anualment';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Comença per $price';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Tens un codi d\'Omi Pro? Introdueix-lo a la pantalla següent.';
-
-  @override
-  String get paywallTrialCancelNote => 'Cancel·la en qualsevol moment. Sense comissions ni penalitzacions.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Encara no vols un any sencer?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Comença amb el pla mensual. Els mateixos $days dies gratis, després $price al mes. Cancel·la quan vulguis.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Prova el mensual gratis';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'La teva prova gratuïta de $days dies d\'Omi Pro ha començat.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Cancel·la quan vulguis.';
 
   @override
   String get connectAnAgent => 'Connecta un agent';
@@ -14492,29 +14288,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Fet? Prem el botó de nou per enviar.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Prova Omi Pro gratis durant $days dies';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Afegeix una targeta per començar. Avui no pagues res.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return 'Després de $days dies comença el pla de pagament al preu de sota, si no el cancel·les abans. Cancel·la a Configuració > Pla i ús.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Vull la prova de $days dies';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Comença la prova gratuïta de $days dies';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Encén l\'小蜗';
 
   @override
@@ -14523,9 +14296,6 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get walkthroughBackgroundRecordingNote =>
       'Ja està. L\'小蜗 continuarà gravant les teves converses en segon pla.';
-
-  @override
-  String get noThanks => 'No, gràcies';
 
   @override
   String get recapInTheBackground => 'En segon pla';
@@ -15584,9 +15354,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get couldNotStartRecording => 'No s\'ha pogut iniciar l\'enregistrament.';
 
   @override
-  String get restorePurchasesFailed => 'No s\'ha pogut comprovar el teu pla.';
-
-  @override
   String get firmwareCheckFailed => 'No s\'ha pogut comprovar si hi ha actualitzacions.';
 
   @override
@@ -15722,26 +15489,6 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Comprova';
-
-  @override
-  String get playManageSubscription => 'Gestiona la subscripció';
-
-  @override
-  String get playBilledByGoogle => 'Facturat per Google Play';
-
-  @override
-  String get playPurchasePending => 'El pagament està pendent. Omi Pro començarà quan Google Play el confirmi.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Aquesta compra de Google Play pertany a un altre compte d\'小蜗.';
-
-  @override
-  String get playPurchaseNotConfirmed =>
-      'Encara no hem pogut confirmar la compra. Ho tornarem a provar automàticament.';
-
-  @override
-  String get playRenewalTerms =>
-      'Es renova automàticament al preu indicat fins que el cancel·lis. Gestiona-ho o cancel·la-ho quan vulguis a Google Play.';
 
   @override
   String get playPaidAppUnavailable => 'No disponible a Android';
@@ -16212,16 +15959,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get firstMemoryGotYourVoice => 'Veu reconeguda';
 
   @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/mes';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Estalvia $percent%';
-  }
-
-  @override
   String get deviceOnboardingEndConversationSaved => 'Desat. S\'ha iniciat una conversa nova.';
 
   @override
@@ -16376,11 +16113,6 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Mira com apareixen les teves paraules mentre parles.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Si comences avui, primer càrrec cap al $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Elimina d\'aquest telèfon';

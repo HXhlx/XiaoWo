@@ -22,8 +22,6 @@ import 'package:omi/services/capture/local_segment_store.dart';
 import 'package:omi/services/wals/wal_interfaces.dart';
 import 'package:omi/utils/reliability_experiments.dart';
 
-import '../support/crashlytics_recorder.dart';
-
 class _RecordingActions extends NoopCaptureExternalActions {
   final processing = <ServerConversation>[];
   final upserted = <ServerConversation>[];
@@ -188,24 +186,12 @@ ServerConversation _conversation({
   );
 }
 
-late CrashlyticsRecorder crashlytics;
-
-void _expectSingleReport(String exception) {
-  expect(crashlytics.recordErrors, hasLength(1));
-  final args = crashlytics.recordErrors.single.arguments as Map<dynamic, dynamic>;
-  expect(args['exception'], exception);
-  expect(args['fatal'], isFalse);
-  expect(args['stackTraceElements'], isNotEmpty);
-}
-
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    crashlytics = await installCrashlyticsRecorder();
   });
 
   setUp(() async {
-    crashlytics.reset();
     SharedPreferences.setMockInitialValues({});
     await SharedPreferencesUtil.init();
   });
@@ -629,9 +615,6 @@ void main() {
 
     expect(outcome.harnessError, isNull);
     expect(outcome.unhandled, isEmpty);
-    _expectSingleReport('capture_process_now: StateError');
-    final elements = crashlytics.recordErrors.single.arguments['stackTraceElements'] as List<dynamic>;
-    expect(elements.single['file'], 'package:omi/fake.dart');
   });
 
   test('a throwing processing-list update does not escape as an unhandled zone error', () async {
@@ -653,7 +636,6 @@ void main() {
 
     expect(outcome.harnessError, isNull);
     expect(outcome.unhandled, isEmpty);
-    _expectSingleReport('capture_process_now: StateError');
   });
 
   test('a failed WAL stamp after processing reports once without an unhandled zone error', () async {
@@ -680,7 +662,6 @@ void main() {
     expect(phone.stampCalls, 1);
     expect(outcome.harnessError, isNull);
     expect(outcome.unhandled, isEmpty);
-    _expectSingleReport('capture_process_now: StateError');
   });
 
   test('a failed middle drain cannot let a later server close bypass an unresolved predecessor', () async {
@@ -726,28 +707,5 @@ void main() {
     expect(phone.stampCalls, 2, reason: 'both valid closes stamp after the first drain completes');
     expect(outcome.harnessError, isNull);
     expect(outcome.unhandled, isEmpty);
-    _expectSingleReport('capture_process_now: StateError');
-  });
-
-  test('a Crashlytics transport failure stays contained and the original error remains consumed', () async {
-    final sentinel = StateError('process-boom');
-    crashlytics.recordErrorFailure = PlatformException(code: 'unavailable', message: 'transport down');
-    final finalize = Completer<void>();
-    late Completer<CreateConversationResponse?> processGate;
-    final provider = _provider(actions: _RecordingActions(), finalizeGate: finalize, process: () => processGate.future);
-
-    final outcome = await _runInGuardedZone(() async {
-      processGate = Completer<CreateConversationResponse?>();
-      final pending = provider.forceProcessingCurrentConversation();
-      finalize.complete();
-      await pending;
-      processGate.completeError(sentinel);
-      await _flushEventQueue();
-      provider.dispose();
-    });
-
-    expect(outcome.harnessError, isNull);
-    expect(outcome.unhandled, isEmpty);
-    expect(crashlytics.recordErrors, hasLength(1));
   });
 }

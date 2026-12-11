@@ -7,7 +7,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 
 import 'package:clock/clock.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +15,6 @@ import 'package:omi/pages/capture/widgets/widgets.dart';
 import 'package:omi/pages/home/widgets/free_minutes_row.dart';
 import 'package:omi/pages/home/widgets/payment_issue_row.dart';
 import 'package:omi/pages/home/widgets/quiet_payer_row.dart';
-import 'package:omi/pages/paywall/paywall_pacing.dart';
 import 'package:omi/pages/review/widgets/review_entry_card.dart';
 import 'package:omi/providers/conversation_provider.dart';
 import 'package:omi/providers/device_provider.dart';
@@ -74,7 +72,6 @@ class _HomePromptSlotState extends State<HomePromptSlot> with WidgetsBindingObse
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    PaywallPacing.shown.addListener(_onPaywallShown);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final review = context.read<ReviewProvider?>();
@@ -93,19 +90,6 @@ class _HomePromptSlotState extends State<HomePromptSlot> with WidgetsBindingObse
     if (review == null || review.availability == ReviewAvailability.off) return;
     _lastLoad = DateTime.now();
     review.load();
-  }
-
-  /// The free-minutes row yields to any paywall: it leaves when one appears. A paywall records
-  /// itself while it builds, so the rebuild waits for that frame.
-  void _onPaywallShown() {
-    if (!mounted) return;
-    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(() {});
-      });
-    } else {
-      setState(() {});
-    }
   }
 
   /// Retires the free-minutes row when its month ends, then reads the new month once. Until that
@@ -130,7 +114,6 @@ class _HomePromptSlotState extends State<HomePromptSlot> with WidgetsBindingObse
   @override
   void dispose() {
     _monthEnd?.cancel();
-    PaywallPacing.shown.removeListener(_onPaywallShown);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

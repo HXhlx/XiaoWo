@@ -1,10 +1,14 @@
 import 'dart:async';
 
-import 'package:geolocator/geolocator.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import 'package:omi/backend/http/api/users.dart';
 import 'package:omi/backend/schema/geolocation.dart';
+import 'package:omi/gen/location_pigeon.g.dart';
+import 'package:omi/services/capture/location_types.dart';
 import 'package:omi/utils/logger.dart';
+
+export 'package:omi/services/capture/location_types.dart' show LocationPermission, Position;
 
 typedef LocationServiceEnabled = Future<bool> Function();
 typedef LocationPermissionReader = Future<LocationPermission> Function();
@@ -14,6 +18,78 @@ typedef LastPositionReader = Future<Position?> Function();
 typedef GeolocationUploader = Future<bool> Function(Geolocation geolocation);
 typedef LocationGrantHandler = Future<void> Function();
 typedef LocationClock = DateTime Function();
+
+/// Reads and requests the location permission through the app's existing permission_handler flow
+/// (the same one onboarding uses), mapping its result onto [LocationPermission]. No new permission
+/// prompt path is introduced.
+class PermissionHandlerLocationGateway {
+  const PermissionHandlerLocationGateway();
+
+  Future<LocationPermission> checkPermission() async {
+    final service = await Permission.location.serviceStatus;
+    if (service.isDisabled) return LocationPermission.denied;
+    final status = await Permission.locationWhenInUse.status;
+    return _map(status);
+  }
+
+  Future<LocationPermission> requestPermission() async {
+    final service = await Permission.location.serviceStatus;
+    if (service.isDisabled) return LocationPermission.denied;
+    return _map(await Permission.locationWhenInUse.request());
+  }
+
+  LocationPermission _map(PermissionStatus status) {
+    if (status.isGranted || status.isLimited || status.isProvisional) return LocationPermission.whileInUse;
+    if (status.isPermanentlyDenied) return LocationPermission.deniedForever;
+    return LocationPermission.denied;
+  }
+}
+
+/// Foreground location fixes over the native LocationManager/CLLocationManager Pigeon channel. Never
+/// throws: an unavailable fix resolves null so recording is never blocked.
+class NativeLocationGateway {
+  const NativeLocationGateway();
+
+  static final LocationHostApi _api = LocationHostApi();
+
+  Future<bool> isServiceEnabled() async {
+    try {
+      return await _api.isServiceEnabled();
+    } catch (e) {
+      Logger.debug('Location service check failed: $e');
+      return false;
+    }
+  }
+
+  Future<Position?> getLastKnown() async {
+    try {
+      return _toPosition(await _api.getLastKnown());
+    } catch (e) {
+      Logger.debug('Last-known location failed: $e');
+      return null;
+    }
+  }
+
+  Future<Position?> getCurrent(Duration timeout) async {
+    try {
+      return _toPosition(await _api.getCurrent(timeout.inMilliseconds));
+    } catch (e) {
+      Logger.debug('Current location failed: $e');
+      return null;
+    }
+  }
+
+  static Position? _toPosition(LocationFix? fix) {
+    if (fix == null) return null;
+    return Position(
+      latitude: fix.latitude,
+      longitude: fix.longitude,
+      altitude: fix.altitude,
+      accuracy: fix.accuracy,
+      timestamp: DateTime.fromMillisecondsSinceEpoch(fix.timeMs, isUtc: true),
+    );
+  }
+}
 
 /// Captures the location that belongs to a recording before the backend can
 /// finalize its conversation.
@@ -35,9 +111,9 @@ class ConversationLocationCapture {
     this.currentPositionTimeout = const Duration(seconds: 2),
     this.totalTimeout = const Duration(seconds: 3),
     this.lastKnownMaxAge = const Duration(minutes: 5),
-  })  : _isLocationServiceEnabled = isLocationServiceEnabled ?? Geolocator.isLocationServiceEnabled,
-        _checkPermission = checkPermission ?? Geolocator.checkPermission,
-        _requestPermission = requestPermission ?? Geolocator.requestPermission,
+  })  : _isLocationServiceEnabled = isLocationServiceEnabled ?? const NativeLocationGateway().isServiceEnabled,
+        _checkPermission = checkPermission ?? const PermissionHandlerLocationGateway().checkPermission,
+        _requestPermission = requestPermission ?? const PermissionHandlerLocationGateway().requestPermission,
         _getCurrentPosition = getCurrentPosition ?? _defaultCurrentPosition,
         _getLastKnownPosition = getLastKnownPosition ?? _defaultLastKnownPosition,
         _upload = upload ?? ((geolocation) => updateUserGeolocation(geolocation: geolocation)),
@@ -61,16 +137,15 @@ class ConversationLocationCapture {
   // after a newer session and put the user's cache back in the past.
   Future<void> _uploadTail = Future<void>.value();
 
-  /// Medium accuracy maps to Android PRIORITY_BALANCED_POWER_ACCURACY so a
-  /// while-in-use / approximate grant can still return a fix.
-  static Future<Position> _defaultCurrentPosition() {
-    return Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium));
+  /// A fresh fix within [currentPositionTimeout]; throws when none arrives so the caller's timeout
+  /// (and its null result) applies. Foreground-only, medium accuracy (~100 m) is plenty.
+  static Future<Position> _defaultCurrentPosition() async {
+    final fix = await const NativeLocationGateway().getCurrent(const Duration(seconds: 2));
+    if (fix == null) throw StateError('no current location fix');
+    return fix;
   }
 
-  static Future<Position?> _defaultLastKnownPosition() async {
-    return await Geolocator.getLastKnownPosition() ??
-        await Geolocator.getLastKnownPosition(forceAndroidLocationManager: true);
-  }
+  static Future<Position?> _defaultLastKnownPosition() => const NativeLocationGateway().getLastKnown();
 
   bool _isFresh(Position position) {
     final age = _now().toUtc().difference(position.timestamp.toUtc());
