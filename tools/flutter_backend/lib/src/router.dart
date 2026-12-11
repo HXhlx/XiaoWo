@@ -109,7 +109,8 @@ class Api {
        _knowledge = KnowledgeStore(_db, vectorIndex: vectorIndex),
        _users = UserStore(_db),
        _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
-       _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
+       _opusDecoderFactory =
+           opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
        _injectedOpusDecoder = opusDecoderFactory != null {
     // Seed the persisted app rows (enable flags) and expose the catalog to the
     // pipeline's app runs and the wire's suggested-apps list.
@@ -121,7 +122,9 @@ class Api {
         enabled: app['enabled'] as bool? ?? false,
       );
     }
-    _conversations.appCatalog = [for (final a in _localApps) Map<String, dynamic>.from(a)];
+    _conversations.appCatalog = [
+      for (final a in _localApps) Map<String, dynamic>.from(a),
+    ];
     // Provider cards own the upstream choice: every client call routes through
     // the card/route chain instead of a single hardcoded upstream.
     final router = providers ?? ProviderRouter(_db);
@@ -209,7 +212,9 @@ class Api {
     final handler = webSocketHandler((WebSocketChannel channel, _) {
       final pcm = BytesBuilder(copy: false);
       final queryConversationId = (q['client_conversation_id'] ?? '').trim();
-      var conversationId = queryConversationId.isNotEmpty ? queryConversationId : _uuid.v4();
+      var conversationId = queryConversationId.isNotEmpty
+          ? queryConversationId
+          : _uuid.v4();
       // True once the id is the client's: only such an id can reach
       // finalize, so only then is keeping the capture worth the storage.
       var conversationIdKnown = queryConversationId.isNotEmpty;
@@ -233,7 +238,11 @@ class Api {
         diarPcm.add(bytes);
         diarBytes += bytes.length;
         if (diarPcm.length >= diarWindow) {
-          _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(), sampleRate: sampleRate);
+          _conversations.appendConversationAudio(
+            conversationId,
+            diarPcm.takeBytes(),
+            sampleRate: sampleRate,
+          );
         }
       }
 
@@ -247,7 +256,10 @@ class Api {
         final surface = _providers.localDenoise;
         if (!_providers.denoiseActive || surface == null) return bytes;
         try {
-          return (denoiser ??= surface.create()).process(bytes, sampleRate: sampleRate);
+          return (denoiser ??= surface.create()).process(
+            bytes,
+            sampleRate: sampleRate,
+          );
         } catch (_) {
           denoiseBroken = true;
           return bytes;
@@ -263,7 +275,11 @@ class Api {
         final clean = denoise(bytes);
         keepForDiarization(clean);
         try {
-          final result = await _stt.transcribePcm(clean, sampleRate: sampleRate, language: language);
+          final result = await _stt.transcribePcm(
+            clean,
+            sampleRate: sampleRate,
+            language: language,
+          );
           final segs = <Map<String, dynamic>>[];
           for (final s in result.segments) {
             segs.add({
@@ -313,7 +329,9 @@ class Api {
         final batch = List.of(sheetQueue);
         sheetQueue.clear();
         try {
-          final sheet = buildContactSheet([for (final photo in batch) base64Decode(photo.imageB64)]);
+          final sheet = buildContactSheet([
+            for (final photo in batch) base64Decode(photo.imageB64),
+          ]);
           final reply = await describeSceneOnChain(
             _providers,
             base64Encode(sheet),
@@ -326,7 +344,9 @@ class Api {
             if (description != null) {
               await _finishPhoto(batch[i], description, description.isEmpty);
             } else {
-              await _describePhotoAlone(batch[i]); // a skipped cell: that photo alone
+              await _describePhotoAlone(
+                batch[i],
+              ); // a skipped cell: that photo alone
             }
           }
           return;
@@ -377,25 +397,36 @@ class Api {
                   imageB64: image,
                   tempId: tempId,
                   photoId: _uuid.v4(),
-                  capturedAt: capturedAt is int ? DateTime.fromMillisecondsSinceEpoch(capturedAt) : null,
+                  capturedAt: capturedAt is int
+                      ? DateTime.fromMillisecondsSinceEpoch(capturedAt)
+                      : null,
                   conversationId: () => conversationId,
                 );
                 // The client learns the id now, so the UI can show the
                 // photo as processing while its description waits for the
                 // sheet batch.
                 try {
-                  channel.sink.add(jsonEncode(photoProcessingEvent(photo.tempId, photo.photoId)));
+                  channel.sink.add(
+                    jsonEncode(
+                      photoProcessingEvent(photo.tempId, photo.photoId),
+                    ),
+                  );
                 } catch (_) {
                   return; // socket gone: nobody is waiting for this photo
                 }
                 queuePhoto(photo);
               }
             }
-            if (type == 'stop' || type == 'finalization_reason' || (msg['finalization_reason'] != null)) {
+            if (type == 'stop' ||
+                type == 'finalization_reason' ||
+                (msg['finalization_reason'] != null)) {
               await flush();
               await flushSheet();
               channel.sink.add(
-                jsonEncode({'type': 'conversation_processing_completed', 'conversation_id': conversationId}),
+                jsonEncode({
+                  'type': 'conversation_processing_completed',
+                  'conversation_id': conversationId,
+                }),
               );
             }
             final lateId = msg['client_conversation_id'];
@@ -416,7 +447,11 @@ class Api {
           await flush();
           await flushSheet();
           if (diar && diarPcm.isNotEmpty && conversationIdKnown) {
-            _conversations.appendConversationAudio(conversationId, diarPcm.takeBytes(), sampleRate: sampleRate);
+            _conversations.appendConversationAudio(
+              conversationId,
+              diarPcm.takeBytes(),
+              sampleRate: sampleRate,
+            );
           }
           // A server-minted id never reaches finalize; the rows stay for the
           // retention window rather than being dropped on close.
@@ -451,7 +486,11 @@ class Api {
   /// [capturedAt] — the frame's `captured_at`, when the client sent one —
   /// lands as the stored `created_at` so the photo keeps its capture instant
   /// instead of the describe-completion instant.
-  Future<void> _finishPhoto(_PendingPhoto photo, String description, bool discarded) async {
+  Future<void> _finishPhoto(
+    _PendingPhoto photo,
+    String description,
+    bool discarded,
+  ) async {
     _conversations.appendPhoto(photo.conversationId(), {
       'id': photo.photoId,
       'base64': photo.imageB64,
@@ -461,7 +500,11 @@ class Api {
       'created_at': (photo.capturedAt ?? DateTime.now()).toIso8601String(),
     });
     try {
-      photo.channel.sink.add(jsonEncode(photoDescribedEvent(photo.photoId, description, discarded: discarded)));
+      photo.channel.sink.add(
+        jsonEncode(
+          photoDescribedEvent(photo.photoId, description, discarded: discarded),
+        ),
+      );
     } catch (_) {}
   }
 
@@ -479,10 +522,16 @@ class Api {
     try {
       final surface = _providers.localDiar;
       if (surface != null && _providers.diarizationActive) {
-        final spans = await surface.diarize(audio.pcm, sampleRate: audio.sampleRate);
+        final spans = await surface.diarize(
+          audio.pcm,
+          sampleRate: audio.sampleRate,
+        );
         final segments = _conversations.segments(conversationId);
         if (segments.isNotEmpty && spans.isNotEmpty) {
-          _conversations.applySpeakerLabels(conversationId, matchSpeakers(segments, spans));
+          _conversations.applySpeakerLabels(
+            conversationId,
+            matchSpeakers(segments, spans),
+          );
         }
       }
     } catch (_) {
@@ -505,11 +554,20 @@ class Api {
           if (pcm.length >= sampleRate * 2 * 4) {
             final bytes = pcm.takeBytes();
             try {
-              final result = await _stt.transcribePcm(bytes, sampleRate: sampleRate, language: q['language']);
+              final result = await _stt.transcribePcm(
+                bytes,
+                sampleRate: sampleRate,
+                language: q['language'],
+              );
               channel.sink.add(
                 jsonEncode([
                   for (final s in result.segments)
-                    {'text': s.text, 'start': s.start, 'end': s.end, 'speaker': 'SPEAKER_00'},
+                    {
+                      'text': s.text,
+                      'start': s.start,
+                      'end': s.end,
+                      'speaker': 'SPEAKER_00',
+                    },
                 ]),
               );
             } on SttException {
@@ -534,7 +592,8 @@ class Api {
       return _json({
         'channels': [
           for (final d in kProviderCatalog)
-            if (d.id == 'local-tts' && _providers.localTts.containsKey('local-tts'))
+            if (d.id == 'local-tts' &&
+                _providers.localTts.containsKey('local-tts'))
               {...d.toJson(), 'label': '系统语音'}
             else
               d.toJson(),
@@ -544,7 +603,8 @@ class Api {
     if (path == 'v1/provider/settings' && method == 'GET') {
       return _json(_providers.settings.toJson());
     }
-    if (path == 'v1/provider/settings' && (method == 'PUT' || method == 'POST')) {
+    if (path == 'v1/provider/settings' &&
+        (method == 'PUT' || method == 'POST')) {
       final body = await _body(req);
       final next = ProviderSettings.fromJson(body);
       _providers.save(next);
@@ -568,9 +628,15 @@ class Api {
       _providers.keys.setKey(id, key);
       final d = descriptorOf(id);
       bool? valid;
-      if (d != null && _providers.probeKeys && d.validatesKey && key.trim().isNotEmpty && d.capabilities.isNotEmpty) {
+      if (d != null &&
+          _providers.probeKeys &&
+          d.validatesKey &&
+          key.trim().isNotEmpty &&
+          d.capabilities.isNotEmpty) {
         final account = _providers.settings.account(id);
-        final base = account != null && account.baseUrl.trim().isNotEmpty ? account.baseUrl.trim() : d.defaultBase;
+        final base = account != null && account.baseUrl.trim().isNotEmpty
+            ? account.baseUrl.trim()
+            : d.defaultBase;
         final models = await fetchProviderModels(
           descriptor: d,
           base: base,
@@ -580,7 +646,11 @@ class Api {
         valid = models.isNotEmpty;
         _providers.keys.setValid(id, valid);
       }
-      return _json({'status': 'ok', 'valid': valid, 'activated': _providers.keys.activated(id)});
+      return _json({
+        'status': 'ok',
+        'valid': valid,
+        'activated': _providers.keys.activated(id),
+      });
     }
     // On-device model channels: the app reports a completed download (or asks
     // to drop the model) so the card activates only after the model exists.
@@ -591,7 +661,9 @@ class Api {
       final d = descriptorOf(id);
       if (d == null) return _json({'detail': 'unknown channel'}, status: 400);
       if (!d.requiresModel) {
-        return _json({'detail': 'channel requires no on-device model'}, status: 400);
+        return _json({
+          'detail': 'channel requires no on-device model',
+        }, status: 400);
       }
       // Model is optional in the wire call: the catalog's static list is the
       // default selection (whisper 'tiny', sensevoice 'int8', llm
@@ -615,10 +687,15 @@ class Api {
       final d = descriptorOf(id);
       if (d == null) return _json({'detail': 'unknown channel'}, status: 400);
       if (!d.requiresModel) {
-        return _json({'detail': 'channel requires no on-device model'}, status: 400);
+        return _json({
+          'detail': 'channel requires no on-device model',
+        }, status: 400);
       }
       _providers.keys.clearModelState(id);
-      return _json({'status': 'ok', 'activated': _providers.keys.activated(id)});
+      return _json({
+        'status': 'ok',
+        'activated': _providers.keys.activated(id),
+      });
     }
     if (path == 'v1/provider/discover' && method == 'POST') {
       final body = await _body(req);
@@ -630,12 +707,19 @@ class Api {
       if (account == null || d == null || cap == null) {
         return _json({'detail': 'unknown channel/capability'}, status: 400);
       }
-      final base = account.baseUrl.trim().isNotEmpty ? account.baseUrl.trim() : d.defaultBase;
+      final base = account.baseUrl.trim().isNotEmpty
+          ? account.baseUrl.trim()
+          : d.defaultBase;
       final key = _providers.keys.key(id);
       final urls = modelUrlCandidates(base, d);
       final models = key == null
           ? const <String>[]
-          : await fetchProviderModels(descriptor: d, base: base, key: key, capability: cap);
+          : await fetchProviderModels(
+              descriptor: d,
+              base: base,
+              key: key,
+              capability: cap,
+            );
       return _json({
         'id': id,
         'capability': cap.name,
@@ -665,7 +749,8 @@ class Api {
     if (path == 'v1/users/audio-retention' && method == 'GET') {
       return _json({'days': _conversations.audioRetentionDays});
     }
-    if (path == 'v1/users/audio-retention' && (method == 'PUT' || method == 'POST')) {
+    if (path == 'v1/users/audio-retention' &&
+        (method == 'PUT' || method == 'POST')) {
       final body = await _body(req);
       final days = body['days'];
       if (days is num) {
@@ -681,7 +766,10 @@ class Api {
     }
     if (path == 'v1/health') return _json({'status': 'ok'});
     if (path == 'metrics') {
-      return Response.ok('# flutter_backend\n', headers: {'content-type': 'text/plain; version=0.0.4'});
+      return Response.ok(
+        '# flutter_backend\n',
+        headers: {'content-type': 'text/plain; version=0.0.4'},
+      );
     }
     if (path == '_internal/boot') {
       return _json({'booted': _db.getSetting('booted'), 'uid': kLocalUserId});
@@ -723,14 +811,17 @@ class Api {
         return _json({'voice_id': _userVoice()});
       }
     }
-    if ((path == 'v2/tts/synthesize' || path == 'v1/tts/synthesize') && method == 'POST') {
+    if ((path == 'v2/tts/synthesize' || path == 'v1/tts/synthesize') &&
+        method == 'POST') {
       final reqBody = await _body(req);
       final text = (reqBody['text'] as String? ?? '').trim();
       if (text.isEmpty) {
         return _json({'detail': 'text must not be empty'}, status: 400);
       }
       if (text.length > 5000) {
-        return _json({'detail': 'text exceeds maximum length of 5000 characters'}, status: 400);
+        return _json({
+          'detail': 'text exceeds maximum length of 5000 characters',
+        }, status: 400);
       }
       final voiceId = reqBody['voice_id'] as String? ?? _userVoice();
       try {
@@ -741,7 +832,10 @@ class Api {
             audio.length >= 12 &&
             String.fromCharCodes(audio.take(4)) == 'RIFF' &&
             String.fromCharCodes(audio.skip(8).take(4)) == 'WAVE';
-        return Response.ok(audio, headers: {'content-type': isWav ? 'audio/wav' : 'audio/mpeg'});
+        return Response.ok(
+          audio,
+          headers: {'content-type': isWav ? 'audio/wav' : 'audio/mpeg'},
+        );
       } on TtsException catch (e) {
         return _json({'detail': 'tts unavailable: ${e.message}'}, status: 503);
       }
@@ -751,7 +845,8 @@ class Api {
     if (path == 'v1/users/profile' && method == 'GET') {
       return _json(_users.profile());
     }
-    if ((path == 'v1/users/me' || path == 'v1/users/me/profile') && method == 'GET') {
+    if ((path == 'v1/users/me' || path == 'v1/users/me/profile') &&
+        method == 'GET') {
       return _json(_users.profile());
     }
     if (path == 'v1/users/ai-profile') {
@@ -771,12 +866,17 @@ class Api {
       return _json(_users.setAiProfile({'profile_text': '基于本地对话自动生成'}));
     }
     if (path == 'v1/users/language') {
-      if (method == 'GET') return _json({'language': _db.getSetting('language') ?? 'zh'});
+      if (method == 'GET')
+        return _json({'language': _db.getSetting('language') ?? 'zh'});
       if (method == 'PATCH') {
         final body = await _body(req);
         final language = body['language'] as String? ?? 'zh';
         _db.setSetting('language', language);
-        return _json({'language': language, 'status': 'ok', 'single_language_mode': false});
+        return _json({
+          'language': language,
+          'status': 'ok',
+          'single_language_mode': false,
+        });
       }
     }
     if (path == 'v1/users/people') {
@@ -805,7 +905,8 @@ class Api {
       }
       if (method == 'POST') {
         final body = await _body(req);
-        final date = body['date'] as String? ?? '${DateTime.now()}'.substring(0, 10);
+        final date =
+            body['date'] as String? ?? '${DateTime.now()}'.substring(0, 10);
         final summary = _users.buildDailySummary(date);
         _users.upsertDailySummary(summary);
         return _json(summary);
@@ -842,7 +943,9 @@ class Api {
     if (goalId != null && !goalId.contains('/')) {
       final g = _users.getGoal(goalId);
       if (method == 'GET') {
-        return g == null ? _json({'detail': 'Not Found'}, status: 404) : _json(g);
+        return g == null
+            ? _json({'detail': 'Not Found'}, status: 404)
+            : _json(g);
       }
       if (method == 'PATCH' || method == 'DELETE') {
         if (g == null) return _json({'detail': 'Not Found'}, status: 404);
@@ -922,7 +1025,12 @@ class Api {
       _db.db.execute(
         'INSERT INTO sync_ledger (id, kind, created_at, payload) VALUES (?, ?, ?, ?) '
         'ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
-        [convId, 'manifest', DateTime.now().toIso8601String(), jsonEncode(manifest)],
+        [
+          convId,
+          'manifest',
+          DateTime.now().toIso8601String(),
+          jsonEncode(manifest),
+        ],
       );
       return _json({'manifest': jsonEncode(manifest)});
     }
@@ -931,7 +1039,12 @@ class Api {
       _db.db.execute(
         'INSERT INTO sync_ledger (id, kind, created_at, payload) VALUES (?, ?, ?, ?) '
         'ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
-        ['end-${_uuid.v4()}', 'capture_end', DateTime.now().toIso8601String(), jsonEncode(body)],
+        [
+          'end-${_uuid.v4()}',
+          'capture_end',
+          DateTime.now().toIso8601String(),
+          jsonEncode(body),
+        ],
       );
       return _json({'accepted': true, 'retry': false});
     }
@@ -940,7 +1053,10 @@ class Api {
     }
     if (path.startsWith('v2/sync-local-files/') && method == 'GET') {
       final jobId = path.substring('v2/sync-local-files/'.length);
-      final rows = _db.db.select('SELECT payload FROM sync_ledger WHERE id = ? AND kind = ?', [jobId, 'sync_job']);
+      final rows = _db.db.select(
+        'SELECT payload FROM sync_ledger WHERE id = ? AND kind = ?',
+        [jobId, 'sync_job'],
+      );
       if (rows.isEmpty) return _json({'detail': 'Not Found'}, status: 404);
       return _json(jsonDecode(rows.first['payload'] as String));
     }
@@ -949,7 +1065,12 @@ class Api {
     if (path == 'v2/desktop/messages') {
       final q = req.url.queryParameters;
       if (method == 'GET') {
-        return _json(_chat.messages(chatSessionId: q['chat_session_id'], limit: 100).map((m) => m.toWire()).toList());
+        return _json(
+          _chat
+              .messages(chatSessionId: q['chat_session_id'], limit: 100)
+              .map((m) => m.toWire())
+              .toList(),
+        );
       }
       if (method == 'POST') {
         final body = await _body(req);
@@ -978,7 +1099,12 @@ class Api {
       return _json({'version': 'local', 'prompts': <Object>[]});
     }
     if (path == 'v1/users/me/subscription' && method == 'GET') {
-      return _json({'plan': 'local', 'status': 'active', 'is_paid': false, 'features': <Object>[]});
+      return _json({
+        'plan': 'local',
+        'status': 'active',
+        'is_paid': false,
+        'features': <Object>[],
+      });
     }
     if (path == 'v1/users/me/usage-quota' && method == 'GET') {
       return _json({'used': 0, 'limit': null, 'unlimited': true});
@@ -993,7 +1119,9 @@ class Api {
       final primary = chain.isEmpty ? null : chain.first;
       return _json({
         'provider': primary?.id ?? 'local',
-        'model': (primary == null || primary.model.isEmpty) ? 'deepseek-flash' : primary.model,
+        'model': (primary == null || primary.model.isEmpty)
+            ? 'deepseek-flash'
+            : primary.model,
       });
     }
     if (path.startsWith('v2/desktop/update-feed') && method == 'GET') {
@@ -1015,7 +1143,9 @@ class Api {
         'session_id': 'realtime-${_uuid.v4()}',
         'provider': req.url.queryParameters['provider'] ?? 'local',
         'client_secret': {'value': _uuid.v4().replaceAll('-', '')},
-        'expires_at': DateTime.now().add(const Duration(minutes: 10)).toIso8601String(),
+        'expires_at': DateTime.now()
+            .add(const Duration(minutes: 10))
+            .toIso8601String(),
       });
     }
     if (path == 'v3/speech-profile/stt-availability' && method == 'GET') {
@@ -1073,9 +1203,16 @@ class Api {
       return _extra.registerMcp(req, () => _body(req));
     }
     if (path == 'v2/apps' && method == 'GET') {
-      return _json({'data': _apps(), 'count': _apps().length, 'has_more': false, 'offset': 0, 'limit': 0});
+      return _json({
+        'data': _apps(),
+        'count': _apps().length,
+        'has_more': false,
+        'offset': 0,
+        'limit': 0,
+      });
     }
-    if ((path == 'v1/apps/enable' || path == 'v1/apps/disable') && method == 'POST') {
+    if ((path == 'v1/apps/enable' || path == 'v1/apps/disable') &&
+        method == 'POST') {
       final appId = req.url.queryParameters['app_id'];
       if (appId != null && appId.isNotEmpty) {
         _conversations.setAppEnabled(appId, path == 'v1/apps/enable');
@@ -1089,13 +1226,20 @@ class Api {
       return _json(_apps());
     }
     if (path == 'v1/personas' && method == 'GET') {
-      return _json(_apps().firstWhere((a) => a['category'] == 'persona', orElse: () => <String, dynamic>{}));
+      return _json(
+        _apps().firstWhere(
+          (a) => a['category'] == 'persona',
+          orElse: () => <String, dynamic>{},
+        ),
+      );
     }
     final appId = _match(path, 'v1/apps/');
     if (appId != null && !appId.contains('/')) {
       if (method == 'GET') {
         final app = _apps().where((a) => a['id'] == appId).firstOrNull;
-        return app == null ? _json({'detail': 'Not Found'}, status: 404) : _json(app);
+        return app == null
+            ? _json({'detail': 'Not Found'}, status: 404)
+            : _json(app);
       }
       if (method == 'POST') {
         // enable/disable use query (not body); reviews post under {id}/review.
@@ -1125,7 +1269,11 @@ class Api {
         final facts = _memoryFromReply(reply.content);
         final created = <Map<String, dynamic>>[];
         for (final f in facts) {
-          final m = Memory(id: _uuid.v4(), content: f, createdAt: DateTime.now());
+          final m = Memory(
+            id: _uuid.v4(),
+            content: f,
+            createdAt: DateTime.now(),
+          );
           _knowledge.upsertMemory(m);
           created.add(m.toWire());
         }
@@ -1138,8 +1286,17 @@ class Api {
     // ---- home feed ----
     if (path == 'v1/home/feed' && method == 'GET') {
       final limit = int.tryParse(req.url.queryParameters['limit'] ?? '') ?? 20;
-      final items = _knowledge.listMemories(limit: limit).map((m) => {'kind': 'memory', 'content': m.content}).toList();
-      return _json({'generation': 'local', 'items': items, 'has_more': false, 'next_cursor': '', 'truncated': false});
+      final items = _knowledge
+          .listMemories(limit: limit)
+          .map((m) => {'kind': 'memory', 'content': m.content})
+          .toList();
+      return _json({
+        'generation': 'local',
+        'items': items,
+        'has_more': false,
+        'next_cursor': '',
+        'truncated': false,
+      });
     }
 
     // ---- memories ----
@@ -1180,7 +1337,9 @@ class Api {
         final content = (map['content'] as String? ?? '').trim();
         if (content.isEmpty) continue;
         _knowledge.upsertMemory(
-          await _withEmbedding(Memory(id: _uuid.v4(), content: content, createdAt: DateTime.now())),
+          await _withEmbedding(
+            Memory(id: _uuid.v4(), content: content, createdAt: DateTime.now()),
+          ),
         );
         n++;
       }
@@ -1191,7 +1350,8 @@ class Api {
       if (method == 'PATCH') {
         final body = await _body(req);
         final existing = _knowledge.getMemory(memId);
-        if (existing == null) return _json({'detail': 'Not Found'}, status: 404);
+        if (existing == null)
+          return _json({'detail': 'Not Found'}, status: 404);
         final m = Memory(
           id: existing.id,
           content: body['content'] as String? ?? existing.content,
@@ -1213,13 +1373,19 @@ class Api {
       if (query.isEmpty) return _json({'items': <Object>[]});
       // Prefer semantic search when the embed engine is present.
       final hits = await _searchMemoriesSmart(query, limit: limit);
-      return _json({'items': hits.map((m) => m.toWire()).toList(), 'query': query});
+      return _json({
+        'items': hits.map((m) => m.toWire()).toList(),
+        'query': query,
+      });
     }
     if (path == 'memory/vector/search' && method == 'POST') {
       final body = await _body(req);
       final query = (body['query'] as String? ?? '').trim();
       if (query.isEmpty) return _json({'items': <Object>[]});
-      final hits = await _searchMemoriesSmart(query, limit: int.tryParse('${body['limit'] ?? 10}') ?? 10);
+      final hits = await _searchMemoriesSmart(
+        query,
+        limit: int.tryParse('${body['limit'] ?? 10}') ?? 10,
+      );
       return _json({'items': hits.map((m) => m.toWire()).toList()});
     }
 
@@ -1231,13 +1397,21 @@ class Api {
           limit: int.tryParse(q['limit'] ?? '') ?? 50,
           offset: int.tryParse(q['offset'] ?? '') ?? 0,
         );
-        return _json({'action_items': list.map((a) => a.toWire()).toList(), 'has_more': false, 'truncated': false});
+        return _json({
+          'action_items': list.map((a) => a.toWire()).toList(),
+          'has_more': false,
+          'truncated': false,
+        });
       }
       if (method == 'POST') {
         final body = await _body(req);
-        final desc = (body['description'] as String? ?? body['text'] as String? ?? '').trim();
+        final desc =
+            (body['description'] as String? ?? body['text'] as String? ?? '')
+                .trim();
         if (desc.isEmpty) {
-          return _json({'detail': 'description must not be empty'}, status: 400);
+          return _json({
+            'detail': 'description must not be empty',
+          }, status: 400);
         }
         final a = ActionItem(
           id: _uuid.v4(),
@@ -1254,10 +1428,13 @@ class Api {
     if (aiId != null && !aiId.contains('/')) {
       final existing = _knowledge.getActionItem(aiId);
       if (method == 'GET') {
-        return existing == null ? _json({'detail': 'Not Found'}, status: 404) : _json(existing.toWire());
+        return existing == null
+            ? _json({'detail': 'Not Found'}, status: 404)
+            : _json(existing.toWire());
       }
       if (method == 'PATCH') {
-        if (existing == null) return _json({'detail': 'Not Found'}, status: 404);
+        if (existing == null)
+          return _json({'detail': 'Not Found'}, status: 404);
         final body = await _body(req);
         final a = ActionItem(
           id: existing.id,
@@ -1287,26 +1464,47 @@ class Api {
       // the reply text is parsed back into OpenAI tool_calls.
       final tools = (body['tools'] as List?) ?? const [];
       final temperature = (body['temperature'] as num?)?.toDouble();
-      final messages = ((body['messages'] as List?) ?? const []).map((e) => _roleContent(e as Map)).toList();
+      final messages = ((body['messages'] as List?) ?? const [])
+          .map((e) => _roleContent(e as Map))
+          .toList();
       if (tools.isNotEmpty) {
-        messages.insert(0, {'role': 'system', 'content': toolsProtocolPrompt(tools, toolChoice: body['tool_choice'])});
+        messages.insert(0, {
+          'role': 'system',
+          'content': toolsProtocolPrompt(
+            tools,
+            toolChoice: body['tool_choice'],
+          ),
+        });
       }
       final stream = body['stream'] == true;
       try {
         if (stream) {
-          final chunks = _llm.stream(messages, model: body['model'] as String?, temperature: temperature);
+          final chunks = _llm.stream(
+            messages,
+            model: body['model'] as String?,
+            temperature: temperature,
+          );
           return Response.ok(
-            _chatCompletionsStream(chunks, tools: tools, model: (body['model'] as String?) ?? 'deepseek-flash'),
+            _chatCompletionsStream(
+              chunks,
+              tools: tools,
+              model: (body['model'] as String?) ?? 'deepseek-flash',
+            ),
             headers: {'content-type': 'text/event-stream; charset=utf-8'},
             // Same unbuffered-output requirement as /v2/messages above.
             context: {'shelf.io.buffer_output': false},
           );
         }
-        final reply = await _llm.complete(messages, model: body['model'] as String?, temperature: temperature);
+        final reply = await _llm.complete(
+          messages,
+          model: body['model'] as String?,
+          temperature: temperature,
+        );
         final toolCalls = tools.isEmpty ? null : parseToolCalls(reply.content);
         return _json(
           chatCompletionResponse(
-            model: reply.model ?? (body['model'] as String?) ?? 'deepseek-flash',
+            model:
+                reply.model ?? (body['model'] as String?) ?? 'deepseek-flash',
             content: toolCalls == null ? reply.content : null,
             toolCalls: toolCalls,
             finishReason: toolCalls == null ? 'stop' : 'tool_calls',
@@ -1323,8 +1521,13 @@ class Api {
     // Claims /v2/messages/device-tool/{call_id}/result before the v2/messages
     // exact match can 404 it into the extra-rates long tail.
     final toolResultTail = _match(path, 'v2/messages/device-tool/');
-    if (toolResultTail != null && method == 'POST' && toolResultTail.endsWith('/result')) {
-      final callId = toolResultTail.substring(0, toolResultTail.length - '/result'.length);
+    if (toolResultTail != null &&
+        method == 'POST' &&
+        toolResultTail.endsWith('/result')) {
+      final callId = toolResultTail.substring(
+        0,
+        toolResultTail.length - '/result'.length,
+      );
       final body = await _body(req);
       final result = body['result'];
       // Unknown or already-consumed call ids still answer ok: the SSE side
@@ -1332,7 +1535,9 @@ class Api {
       // (idempotent, race-proof).
       _pendingTools.complete(
         callId,
-        result is Map ? Map<String, dynamic>.from(result) : {'ok': false, 'reason': 'invalid_result'},
+        result is Map
+            ? Map<String, dynamic>.from(result)
+            : {'ok': false, 'reason': 'invalid_result'},
       );
       return _json({'status': 'ok'});
     }
@@ -1383,7 +1588,9 @@ class Api {
     if (sessId != null && !sessId.contains('/')) {
       if (method == 'GET') {
         final s = _chat.getSession(sessId);
-        return s == null ? _json({'detail': 'Not Found'}, status: 404) : _json(s.toWire());
+        return s == null
+            ? _json({'detail': 'Not Found'}, status: 404)
+            : _json(s.toWire());
       }
       if (method == 'PATCH') {
         final body = await _body(req);
@@ -1422,14 +1629,19 @@ class Api {
       // finalized" race.
       final id = _conversations.latestKeptAudioConversationId();
       if (id == null) return _json({'detail': 'Not Found'}, status: 404);
-      if (_conversations.get(id) == null) _conversations.mintKeptConversation(id);
+      if (_conversations.get(id) == null)
+        _conversations.mintKeptConversation(id);
       await _applyDiarization(id);
       final result = await _pipeline.process(id);
       return _json({
         'messages': <Object>[],
         'conversation': {
           ..._conversations.toWire(id),
-          'pipeline': {'processed': result.processed, 'memories': result.memories, 'action_items': result.actionItems},
+          'pipeline': {
+            'processed': result.processed,
+            'memories': result.memories,
+            'action_items': result.actionItems,
+          },
         },
       });
     }
@@ -1441,16 +1653,29 @@ class Api {
       // audio was kept, so speaker diarization does not apply here (the
       // transcript keeps whatever speakers the client sent).
       final body = await _body(req);
-      final segs = (body['transcript_segments'] as List? ?? body['segments'] as List? ?? [])
-          .map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>))
-          .toList();
+      final segs =
+          (body['transcript_segments'] as List? ??
+                  body['segments'] as List? ??
+                  [])
+              .map((e) => TranscriptSegment.fromJson(e as Map<String, dynamic>))
+              .toList();
       final now = DateTime.now();
       // A client_session_id makes the upload idempotent/continuable: chunks
       // append to the same conversation instead of minting one per chunk.
       final bodyId = body['client_session_id'] as String?;
-      final startedAt = body['started_at'] is String ? DateTime.parse(body['started_at'] as String) : now;
+      final startedAt = body['started_at'] is String
+          ? DateTime.parse(body['started_at'] as String)
+          : now;
       final id = bodyId != null && bodyId.isNotEmpty ? bodyId : _uuid.v4();
-      if (bodyId == null || bodyId.isEmpty || _conversations.get(id) == null) {
+      // The phone-mic on-device lane sends the recording's place in the body
+      // (the cloud lane sends it in the `X-Omi-Conversation-Geolocation`
+      // header); either way it is stored with the conversation and never sent
+      // anywhere else.
+      final geolocation = body['geolocation'] is Map
+          ? Map<String, dynamic>.from(body['geolocation'] as Map)
+          : null;
+      final existing = _conversations.get(id);
+      if (bodyId == null || bodyId.isEmpty || existing == null) {
         final c = Conversation(
           id: id,
           startedAt: startedAt,
@@ -1460,11 +1685,29 @@ class Api {
           language: body['language'] as String? ?? 'zh',
           title: body['title'] as String?,
           transcript: segs,
+          geolocation: geolocation,
         );
         _conversations.upsert(c);
         _conversations.replaceSegments(id, segs);
       } else {
         _conversations.appendSegments(id, segs);
+        // A later chunk may be the first to carry a place; keep it once.
+        if (existing.geolocation == null && geolocation != null) {
+          _conversations.upsert(
+            Conversation(
+              id: existing.id,
+              startedAt: existing.startedAt,
+              finishedAt: existing.finishedAt,
+              status: existing.status,
+              source: existing.source,
+              language: existing.language,
+              title: existing.title,
+              visibility: existing.visibility,
+              discarded: existing.discarded,
+              geolocation: geolocation,
+            ),
+          );
+        }
       }
       return _json({'id': id, 'status': 'completed', 'discarded': false});
     }
@@ -1479,7 +1722,9 @@ class Api {
       if (tail.isEmpty) {
         if (method == 'GET') {
           final c = _conversations.get(id);
-          return c == null ? _json({'detail': 'Conversation not found'}, status: 404) : _json(c.toJson());
+          return c == null
+              ? _json({'detail': 'Conversation not found'}, status: 404)
+              : _json(c.toJson());
         }
         if (method == 'DELETE') {
           final cascade = req.url.queryParameters['cascade'] == 'true';
@@ -1489,13 +1734,18 @@ class Api {
       }
       if (tail == 'finalize' && method == 'POST') {
         final c = _conversations.get(id);
-        if (c == null) return _json({'detail': 'Conversation not found'}, status: 404);
+        if (c == null)
+          return _json({'detail': 'Conversation not found'}, status: 404);
         // Speaker labels first: the pipeline's notes read the transcript.
         await _applyDiarization(id);
         final result = await _pipeline.process(id);
         return _json({
           ..._conversations.toWire(id),
-          'pipeline': {'processed': result.processed, 'memories': result.memories, 'action_items': result.actionItems},
+          'pipeline': {
+            'processed': result.processed,
+            'memories': result.memories,
+            'action_items': result.actionItems,
+          },
         });
       }
       if (tail == 'reprocess' && method == 'POST') {
@@ -1512,13 +1762,18 @@ class Api {
         if (!result.processed) {
           return _json({'detail': 'Conversation not found'}, status: 404);
         }
-        return _json({'status': 'ok', 'memories': result.memories, 'action_items': result.actionItems});
+        return _json({
+          'status': 'ok',
+          'memories': result.memories,
+          'action_items': result.actionItems,
+        });
       }
       if (tail == 'title' && method == 'PATCH') {
         final body = await _body(req);
         final title = body['title'] as String?;
         final c = _conversations.get(id);
-        if (c == null) return _json({'detail': 'Conversation not found'}, status: 404);
+        if (c == null)
+          return _json({'detail': 'Conversation not found'}, status: 404);
         _conversations.upsert(
           Conversation(
             id: c.id,
@@ -1530,6 +1785,7 @@ class Api {
             title: title,
             visibility: c.visibility,
             discarded: c.discarded,
+            geolocation: c.geolocation,
           ),
         );
         return _json({'status': 'ok', 'title': title});
@@ -1547,9 +1803,24 @@ class Api {
     return _json({'detail': 'Not Found', 'path': path}, status: 404);
   }
 
-  static String? _match(String path, String prefix) => path.startsWith(prefix) ? path.substring(prefix.length) : null;
+  static String? _match(String path, String prefix) =>
+      path.startsWith(prefix) ? path.substring(prefix.length) : null;
 
-  String _userVoice() => _db.getSetting('assistant_voice') ?? kDefaultAssistantVoice;
+  /// The location the cloud phone-mic lane attaches to an upload via the
+  /// `X-Omi-Conversation-Geolocation` header (same wire the live path uses).
+  Map<String, dynamic>? _syncUploadGeolocation(Request req) {
+    final raw = req.headers['x-omi-conversation-geolocation'];
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final decoded = jsonDecode(raw);
+      return decoded is Map<String, dynamic> ? decoded : null;
+    } on FormatException {
+      return null;
+    }
+  }
+
+  String _userVoice() =>
+      _db.getSetting('assistant_voice') ?? kDefaultAssistantVoice;
 
   /// Handles both client shapes the 小蜗 backend accepts:
   /// - `application/octet-stream` raw PCM (desktop PTT), query `sample_rate`,
@@ -1622,7 +1893,8 @@ class Api {
     for (final file in files) {
       final conversationId = queryConversationId.isNotEmpty
           ? queryConversationId
-          : (_manifestConversationId(file.filename) ?? walConversationId(file.filename));
+          : (_manifestConversationId(file.filename) ??
+                walConversationId(file.filename));
       final ledgerId = 'sync_file:${file.filename}';
       try {
         if (_syncFileAlreadyHandled(ledgerId)) {
@@ -1639,9 +1911,16 @@ class Api {
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
         }
-        final result = await _stt.transcribePcm(audio.pcm16, sampleRate: 16000, channels: 1, language: q['language']);
+        final result = await _stt.transcribePcm(
+          audio.pcm16,
+          sampleRate: 16000,
+          channels: 1,
+          language: q['language'],
+        );
         final text = result.text.trim();
-        if (text.isEmpty || hasNoWords(text) || isNoiseHallucination(audio.energy, text)) {
+        if (text.isEmpty ||
+            hasNoWords(text) ||
+            isNoiseHallucination(audio.energy, text)) {
           skippedSilence++;
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
@@ -1658,22 +1937,33 @@ class Api {
               isUser: true,
               start: offset + s.start,
               end: offset + s.end,
-              speaker: (s.speaker == null || s.speaker!.isEmpty) ? 'SPEAKER_00' : s.speaker!,
+              speaker: (s.speaker == null || s.speaker!.isEmpty)
+                  ? 'SPEAKER_00'
+                  : s.speaker!,
             ),
           if (result.segments.isEmpty)
-            TranscriptSegment(text: text, isUser: true, start: offset, end: offset + seconds, speaker: 'SPEAKER_00'),
+            TranscriptSegment(
+              text: text,
+              isUser: true,
+              start: offset,
+              end: offset + seconds,
+              speaker: 'SPEAKER_00',
+            ),
         ];
         final now = DateTime.now();
         if (existing.isEmpty) {
           _conversations.upsert(
             Conversation(
               id: conversationId,
-              startedAt: now.subtract(Duration(milliseconds: (seconds * 1000).round())),
+              startedAt: now.subtract(
+                Duration(milliseconds: (seconds * 1000).round()),
+              ),
               finishedAt: now,
               status: 'completed',
               source: 'phone',
               language: result.language ?? 'zh',
               transcript: segs,
+              geolocation: _syncUploadGeolocation(req),
             ),
           );
           _conversations.replaceSegments(conversationId, segs);
@@ -1706,7 +1996,9 @@ class Api {
         : handledSegments > 0
         ? 'partial_failure'
         : 'failed';
-    final reasonCode = jobStatus == 'failed' ? syncFailureReasonCode(failures) : null;
+    final reasonCode = jobStatus == 'failed'
+        ? syncFailureReasonCode(failures)
+        : null;
     final status = {
       'job_id': jobId,
       'status': jobStatus,
@@ -1738,7 +2030,12 @@ class Api {
     // and readable (`home_step: ready`); a failed run leaves the detail
     // page's retry.
     for (final id in {...newMemories, ...updatedMemories}) {
-      unawaited(Future<void>.delayed(Duration.zero, () => _processSyncedConversation(id)));
+      unawaited(
+        Future<void>.delayed(
+          Duration.zero,
+          () => _processSyncedConversation(id),
+        ),
+      );
     }
     return _json({
       'job_id': jobId,
@@ -1754,19 +2051,28 @@ class Api {
   /// conversation that still exists, or judged silence. A conversation the
   /// user deleted since makes its file transcribable again.
   bool _syncFileAlreadyHandled(String ledgerId) {
-    final rows = _db.db.select('SELECT payload FROM sync_ledger WHERE id = ? AND kind = ?', [ledgerId, 'sync_file']);
+    final rows = _db.db.select(
+      'SELECT payload FROM sync_ledger WHERE id = ? AND kind = ?',
+      [ledgerId, 'sync_file'],
+    );
     if (rows.isEmpty) return false;
     try {
       final payload = jsonDecode(rows.first['payload'] as String) as Map;
       final conversationId = payload['conversation_id'] as String?;
       if (conversationId == null) return true;
-      return _db.db.select('SELECT 1 FROM conversations WHERE id = ?', [conversationId]).isNotEmpty;
+      return _db.db.select('SELECT 1 FROM conversations WHERE id = ?', [
+        conversationId,
+      ]).isNotEmpty;
     } catch (_) {
       return false;
     }
   }
 
-  void _rememberSyncFile(String ledgerId, String? conversationId, String jobId) {
+  void _rememberSyncFile(
+    String ledgerId,
+    String? conversationId,
+    String jobId,
+  ) {
     _db.db.execute(
       'INSERT INTO sync_ledger (id, kind, created_at, payload) VALUES (?, ?, ?, ?) '
       'ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
@@ -1789,10 +2095,13 @@ class Api {
 
   /// Conversation id a capture manifest claimed for this WAL filename, if any.
   String? _manifestConversationId(String filename) {
-    final rows = _db.db.select("SELECT payload FROM sync_ledger WHERE kind = 'manifest' ORDER BY created_at DESC");
+    final rows = _db.db.select(
+      "SELECT payload FROM sync_ledger WHERE kind = 'manifest' ORDER BY created_at DESC",
+    );
     for (final r in rows) {
       try {
-        final payload = jsonDecode(r['payload'] as String) as Map<String, dynamic>;
+        final payload =
+            jsonDecode(r['payload'] as String) as Map<String, dynamic>;
         final files = (payload['files'] as List?) ?? const [];
         if (files.any((f) => f == filename)) {
           return payload['conversation_id'] as String?;
@@ -1826,11 +2135,18 @@ class Api {
     final sessionId = q['chat_session_id'];
     final data = await _body(req);
     final text = (data['text'] as String? ?? '').trim();
-    if (text.isEmpty) return _json({'detail': 'text must not be empty'}, status: 400);
+    if (text.isEmpty)
+      return _json({'detail': 'text must not be empty'}, status: 400);
 
     final messageId = _uuid.v4();
     _chat.insertMessage(
-      ChatMessage(id: messageId, role: 'user', text: text, createdAt: DateTime.now(), chatSessionId: sessionId),
+      ChatMessage(
+        id: messageId,
+        role: 'user',
+        text: text,
+        createdAt: DateTime.now(),
+        chatSessionId: sessionId,
+      ),
     );
 
     // Client-declared tools, filtered to the catalog: only these names get a
@@ -1839,12 +2155,19 @@ class Api {
         .whereType<String>()
         .where((name) => deviceToolCatalog.any((t) => t.name == name))
         .toSet();
-    final tools = deviceToolCatalog.where((t) => toolNames.contains(t.name)).toList();
+    final tools = deviceToolCatalog
+        .where((t) => toolNames.contains(t.name))
+        .toList();
     // Server-side MCP tools of enabled registered apps: the model may call
     // these without a client round trip — the backend proxies them.
     final mcpTools = _conversations.enabledMcpTools();
     final toolSpecs = [
-      for (final t in tools) DeviceToolSpec(name: t.name, description: t.description, inputSchema: t.inputSchema),
+      for (final t in tools)
+        DeviceToolSpec(
+          name: t.name,
+          description: t.description,
+          inputSchema: t.inputSchema,
+        ),
       for (final t in mcpTools)
         DeviceToolSpec(
           name: '${t.tool['name']}',
@@ -1891,7 +2214,8 @@ class Api {
             final reply = await _llm.complete(messages);
             final text = reply.content;
             full.write(text);
-            if (text.isNotEmpty) yield _sseLine('data: ', text.replaceAll('\n', '__CRLF__'));
+            if (text.isNotEmpty)
+              yield _sseLine('data: ', text.replaceAll('\n', '__CRLF__'));
           }
           // No tools, a non-tool answer, or the last round: this text is final.
           if (toolSpecs.isEmpty || round >= _maxDeviceToolRounds - 1) break;
@@ -1900,20 +2224,30 @@ class Api {
           final name = call['tool'] as String;
           // A registered MCP tool runs here, server-side: no `tool:` frame
           // because the client cannot execute it.
-          final mcp = mcpTools.where((t) => '${t.tool['name']}' == name).firstOrNull;
+          final mcp = mcpTools
+              .where((t) => '${t.tool['name']}' == name)
+              .firstOrNull;
           if (mcp != null) {
             final args = call['arguments'] is Map
                 ? Map<String, dynamic>.from(call['arguments'] as Map)
                 : <String, dynamic>{};
-            final text = await _extra.callMcpTool(url: mcp.url, tool: name, arguments: args);
+            final text = await _extra.callMcpTool(
+              url: mcp.url,
+              tool: name,
+              arguments: args,
+            );
             messages
               ..add({'role': 'assistant', 'content': full.toString()})
               ..add({
                 'role': 'user',
-                'content': '工具 $name 返回: ${jsonEncode({'ok': true, 'content': text})}',
+                'content':
+                    '工具 $name 返回: ${jsonEncode({'ok': true, 'content': text})}',
               });
             if (round == _maxDeviceToolRounds - 2) {
-              messages.add({'role': 'user', 'content': '工具调用次数已达上限，请直接用自然语言回答。'});
+              messages.add({
+                'role': 'user',
+                'content': '工具调用次数已达上限，请直接用自然语言回答。',
+              });
             }
             continue;
           }
@@ -1922,7 +2256,10 @@ class Api {
             // of burning a client round trip that can only say unknown_tool.
             messages
               ..add({'role': 'assistant', 'content': full.toString()})
-              ..add({'role': 'user', 'content': '工具 $name 返回: {"ok":false,"reason":"unknown_tool"}'});
+              ..add({
+                'role': 'user',
+                'content': '工具 $name 返回: {"ok":false,"reason":"unknown_tool"}',
+              });
             continue;
           }
           final callId = _uuid.v4();
@@ -1930,11 +2267,22 @@ class Api {
           _pendingTools.register(callId);
           yield _sseLine(
             'tool: ',
-            base64Encode(utf8.encode(jsonEncode({'call_id': callId, 'tool': name, 'arguments': call['arguments']}))),
+            base64Encode(
+              utf8.encode(
+                jsonEncode({
+                  'call_id': callId,
+                  'tool': name,
+                  'arguments': call['arguments'],
+                }),
+              ),
+            ),
           );
           Map<String, dynamic> result;
           try {
-            result = await _pendingTools.awaitResult(callId, _deviceToolTimeout);
+            result = await _pendingTools.awaitResult(
+              callId,
+              _deviceToolTimeout,
+            );
           } on TimeoutException {
             // Fail-open: a silent client becomes a tool result the model can
             // answer around, instead of a dead SSE stream.
@@ -1942,7 +2290,10 @@ class Api {
           }
           messages
             ..add({'role': 'assistant', 'content': full.toString()})
-            ..add({'role': 'user', 'content': '工具 $name 返回: ${jsonEncode(result)}'});
+            ..add({
+              'role': 'user',
+              'content': '工具 $name 返回: ${jsonEncode(result)}',
+            });
           if (round == _maxDeviceToolRounds - 2) {
             // One round left: tell the model to answer now, so the loop never
             // ends on a tool-call JSON as the user-visible answer.
@@ -1954,7 +2305,10 @@ class Api {
         // a language model), not a server fault: give it a distinct code the
         // clients turn into an actionable message with a route to the cards.
         final code = e.noRoute ? 'provider_required' : 'server_error';
-        yield _sseLine('error: ', jsonEncode({'error': code, 'message': e.message}));
+        yield _sseLine(
+          'error: ',
+          jsonEncode({'error': code, 'message': e.message}),
+        );
         return;
       } finally {
         _pendingTools.failAll(myCallIds);
@@ -1999,7 +2353,8 @@ class Api {
     if ((content == null || content == '') && e['tool_calls'] != null) {
       content = jsonEncode(e['tool_calls']);
     }
-    if (role == 'tool') return {'role': 'user', 'content': '工具结果: ${content ?? ''}'};
+    if (role == 'tool')
+      return {'role': 'user', 'content': '工具结果: ${content ?? ''}'};
     return {'role': role, 'content': (content ?? '').toString()};
   }
 
@@ -2026,29 +2381,36 @@ class Api {
     if (calls == null) {
       yield utf8.encode(_sseDataChunk(null, finishReason: 'stop'));
     } else {
-      yield utf8.encode(_sseLine('data: ', jsonEncode(toolCallDeltaChunk(model: model, calls: calls))));
+      yield utf8.encode(
+        _sseLine(
+          'data: ',
+          jsonEncode(toolCallDeltaChunk(model: model, calls: calls)),
+        ),
+      );
       yield utf8.encode(_sseDataChunk(null, finishReason: 'tool_calls'));
     }
   }
 
   /// One SSE `data:` chunk line: a content delta, or (delta null) the
   /// terminal chunk carrying only the finish_reason.
-  static String _sseDataChunk(String? delta, {String? finishReason}) => _sseLine(
-    'data: ',
-    jsonEncode({
-      'id': 'chatcmpl-local',
-      'object': 'chat.completion.chunk',
-      'choices': [
-        {
-          'index': 0,
-          'delta': delta == null ? <String, String>{} : {'content': delta},
-          'finish_reason': finishReason,
-        },
-      ],
-    }),
-  );
+  static String _sseDataChunk(String? delta, {String? finishReason}) =>
+      _sseLine(
+        'data: ',
+        jsonEncode({
+          'id': 'chatcmpl-local',
+          'object': 'chat.completion.chunk',
+          'choices': [
+            {
+              'index': 0,
+              'delta': delta == null ? <String, String>{} : {'content': delta},
+              'finish_reason': finishReason,
+            },
+          ],
+        }),
+      );
 
-  static String _sseLine(String prefix, String payload) => '$prefix$payload\n\n';
+  static String _sseLine(String prefix, String payload) =>
+      '$prefix$payload\n\n';
 
   static String _jsonEncode(Object o) => jsonEncode(o);
 
@@ -2062,7 +2424,8 @@ class Api {
   List<Map<String, dynamic>> _apps() {
     final enabled = _conversations.enabledAppIds().toSet();
     return [
-      for (final a in _localApps) {...Map<String, dynamic>.from(a), 'enabled': enabled.contains(a['id'])},
+      for (final a in _localApps)
+        {...Map<String, dynamic>.from(a), 'enabled': enabled.contains(a['id'])},
       ..._conversations.registeredApps(),
     ];
   }
@@ -2073,7 +2436,9 @@ class Api {
     if (start < 0 || end <= start) return const [];
     try {
       final decoded = jsonDecode(raw.substring(start, end + 1));
-      return decoded is List ? decoded.map((e) => e.toString()).toList() : const [];
+      return decoded is List
+          ? decoded.map((e) => e.toString()).toList()
+          : const [];
     } catch (_) {
       return const [];
     }
@@ -2091,7 +2456,9 @@ class Api {
     return contents.map((c) {
       final m = c as Map;
       final role = m['role'] as String? ?? 'user';
-      final text = ((m['parts'] as List?) ?? const []).map((p) => (p as Map)['text']?.toString() ?? '').join('\n');
+      final text = ((m['parts'] as List?) ?? const [])
+          .map((p) => (p as Map)['text']?.toString() ?? '')
+          .join('\n');
       return {'role': role == 'model' ? 'assistant' : 'user', 'content': text};
     }).toList();
   }
@@ -2136,7 +2503,10 @@ class Api {
   /// Memory search: semantic (embed query, cosine over stored vectors) when
   /// the on-device embedding surface is active; plain LIKE otherwise, and as
   /// fallback when no stored memory carries a vector.
-  Future<List<Memory>> _searchMemoriesSmart(String query, {int limit = 10}) async {
+  Future<List<Memory>> _searchMemoriesSmart(
+    String query, {
+    int limit = 10,
+  }) async {
     if (query.trim().isNotEmpty) {
       try {
         final vector = (await _providers.embedSurface().embed([query])).first;
@@ -2189,7 +2559,8 @@ class Api {
         if (text is String && text.isNotEmpty) return text;
       }
       // Some clients post `{'text': ...}` directly on the request.
-      if (request is Map && request['text'] is String) return request['text'] as String;
+      if (request is Map && request['text'] is String)
+        return request['text'] as String;
       return null;
     }
 
@@ -2213,5 +2584,8 @@ class Api {
   }
 }
 
-Response _json(Object? data, {int status = 200}) =>
-    Response(status, body: jsonEncode(data), headers: {'content-type': 'application/json'});
+Response _json(Object? data, {int status = 200}) => Response(
+  status,
+  body: jsonEncode(data),
+  headers: {'content-type': 'application/json'},
+);
