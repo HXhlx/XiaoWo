@@ -74,6 +74,25 @@ creation authority, preserve existing recaps and conversations, and distinguish
 empty days, ongoing generation, cooldowns, and failures. The cross-client flow
 and verification checklist live in `app/docs/recap-recovery.md`.
 
+### Recall: search, speaker names, and daily recap
+
+- **Search by meaning.** Conversation search ranks by meaning when the on-device
+  embedding model is installed, and falls back to keyword over the title and the
+  transcript (not just the most recent conversations) when it is not. A hit
+  carries the matching transcript snippet so the app can show it and seek to it.
+  When the model is missing the search page says so and offers the download.
+- **Name the speaker, recognise them next time.** Naming a speaker persists;
+  renaming or deleting a person updates the transcript. Teaching a person's voice
+  draws a speaker voiceprint from kept capture audio and stores it only on this
+  device. Later conversations compare against it in three tiers — confident,
+  likely (ask to confirm), and unknown. The owner's own voiceprint stays app-side
+  and is never mixed into another person's.
+- **Daily recap by the user's own model.** With an LLM card the day's transcript
+  is summarised into the recap fields; without one, or if the model fails twice,
+  the day's titles are shown. The first recap-list read of the day generates
+  yesterday's once. Only transcript text leaves the device, and only to the model
+  the user configured.
+
 - Large or ambiguous features start as a GitHub issue
   (see the contribution guide).
 - Check the [invariant registry](product/invariants/) for locked rules that

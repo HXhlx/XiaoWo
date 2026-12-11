@@ -147,13 +147,13 @@ class PhysicalQualification {
     });
     final native =
         await const MethodChannel('omi/physical_qualification').invokeMapMethod<String, dynamic>('isolation');
-    if (native == null ||
-        !(native['bundle_id'] as String? ?? '').contains('.capture-qualification.') ||
-        native['firebase_messaging_auto_init'] != false ||
-        native['firebase_crashlytics_collection'] != false ||
-        native['firebase_data_collection'] != false) {
-      throw StateError('Physical qualification requires a separate bundle and disabled native Firebase collection.');
+    // Firebase/PostHog/Intercom were removed with the external SDKs, so the
+    // only isolation requirement left is a separate qualification bundle.
+    if (native == null || !(native['bundle_id'] as String? ?? '').contains('.capture-qualification.')) {
+      throw StateError('Physical qualification requires a separate qualification bundle.');
     }
+    // PostHog/Intercom credentials were removed with the external SDKs; the
+    // qualification bundle ships none by construction.
     if ([Env.posthogApiKey, Env.intercomAppId, Env.intercomIOSApiKey, Env.intercomAndroidApiKey]
         .any((value) => value != null && value.isNotEmpty)) {
       throw StateError('Physical qualification refuses external analytics credentials.');

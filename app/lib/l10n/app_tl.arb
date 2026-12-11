@@ -917,10 +917,6 @@
     "@remembering": {
         "description": "Remembering stat title"
     },
-    "unlimitedPlan": "Omi Pro",
-    "@unlimitedPlan": {
-        "description": "Unlimited plan name"
-    },
     "managePlan": "Pamahalaan ang Plan",
     "@managePlan": {
         "description": "Manage plan button"
@@ -956,20 +952,6 @@
     "upgrade": "I-upgrade",
     "@upgrade": {
         "description": "Upgrade button"
-    },
-    "upgradeToUnlimited": "Mag-upgrade sa Omi Pro",
-    "@upgradeToUnlimited": {
-        "description": "Message shown on locked memory items"
-    },
-    "basicPlanDesc": "Ang iyong plan ay may kasamang {limit} libreng minuto bawat buwan. I-upgrade para maging unlimited.",
-    "@basicPlanDesc": {
-        "description": "Basic plan description",
-        "placeholders": {
-            "limit": {
-                "type": "int",
-                "example": "60"
-            }
-        }
     },
     "shareStatsMessage": "Nagbabahagi ng aking 小蜗 stats! (omi.me - ang iyong palaging-bukas na AI assistant)",
     "@shareStatsMessage": {
@@ -3225,6 +3207,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "Hindi ma-play ang preview ng boses: {error}",
     "preview": "Preview",
     "@preview": {
         "description": "Section title for app preview images"
@@ -5047,10 +5030,6 @@
     "@upgradeAlreadyScheduled": {
         "description": "Message when upgrade is already scheduled"
     },
-    "youAreOnUnlimitedPlan": "Ikaw ay nasa Unlimited Plan.",
-    "@youAreOnUnlimitedPlan": {
-        "description": "Message showing user is on unlimited plan"
-    },
     "planEndedOn": "Ang iyong plano ay nagtapos noong {date}.\nMag-subscribe muli ngayon - ikaw ay agad na babayaran para sa bagong billing period.",
     "@planEndedOn": {
         "description": "Message when plan has ended",
@@ -5088,10 +5067,6 @@
             }
         }
     },
-    "unlimitedConversations": "Walang hanggang mga pag-uusap",
-    "@unlimitedConversations": {
-        "description": "Feature: unlimited conversations"
-    },
     "askOmiAnything": "Tanungin ang 小蜗 tungkol sa kahit ano sa iyong buhay",
     "@askOmiAnything": {
         "description": "Feature: ask 小蜗 anything"
@@ -5115,10 +5090,6 @@
     "checkConnectionTryAgain": "Suriin ang iyong koneksyon at subukang muli.",
     "@checkConnectionTryAgain": {
         "description": "Message to check connection"
-    },
-    "useFreePlan": "Gamitin ang Free Plan",
-    "@useFreePlan": {
-        "description": "Button to use free plan"
     },
     "continueText": "Magpatuloy",
     "@continueText": {
@@ -5488,7 +5459,7 @@
     "@on": {
         "description": "Toggle state label when enabled"
     },
-    "storeAudioDescription": "Agad na mapapatugtog sa phone mo ang mga kamakailang pag-uusap. Itinatago ng 小蜗 ang huling 7 araw, hanggang 2 GB, at palaging itinatago ang audio na hindi pa naa-upload. Piliin ang Palagi para itago ang lahat.",
+    "storeAudioDescription": "Agad na mapapatugtog sa phone mo ang mga kamakailang pag-uusap. Piliin sa Mga Setting kung ilang araw ang itatago (1, 3, 7, 14 o 30; 7 bilang default), sa loob ng 2 GB na limit. Ang audio na hindi pa naa-upload ay hindi kailanman binubura.",
     "@storeAudioDescription": {
         "description": "storeAudioDescription label"
     },
@@ -10324,7 +10295,6 @@
     "syncCustomSttWarningMessage": "Gumagamit ka ng sarili mong transcription provider. Kapag in-sync ang mga recording na ito, ita-transcribe ang mga ito sa mga server ng 小蜗 at mabibilang sa limitasyon ng transcription ng iyong plan.",
     "chestCameraTitle": "Camera sa Dibdib",
     "chestCameraDescription": "Habang nagre-rekord, kumukuha ng isang tahimik na litrato kada 30 segundo gamit ang rear camera para sa paglalarawan ng eksena ng AI",
-    "chestCameraVideoTitle": "Mode ng Video",
     "chestCameraVideoDescription": "Sa halip na mga still photo, nagre-rekord ng 30-segundong video clip kada oras; ang unang frame ay ipinapadala bilang keyframe na may eksaktong timestamp para sa pag-align ng mga pangungusap",
     "transcribeLaterTitle": "I-transcribe Mamaya",
     "transcribeLaterDescription": "Mag-record ngayon, i-transcribe kapag gusto mo. Hanggang doon, nasa phone mo lang ang audio.",
@@ -11157,16 +11127,6 @@
     "syncCardDownloadPercentSpeed": "{percent}% · {speed} KB/s",
     "showOnLockScreen": "Ipakita sa lock screen",
     "accountDeletionInProgressSignInAgain": "Binubura ang account na ito. Mag-sign in gamit ang ibang account, o maghintay ng ilang minuto at subukang muli.",
-    "onboardingSetupTitle": "Sine-set up ang iyong 小蜗",
-    "onboardingSetupSubtitle": "Bigyan ng sandali ang 小蜗 para i-personalize",
-    "onboardingSetupStepWorkspace": "Inihahanda ang iyong workspace",
-    "onboardingSetupStepLanguage": "Inaayos ang transcription para sa iyong wika",
-    "onboardingSetupStepMemory": "Sine-set up ang iyong memory",
-    "onboardingSetupStepDevices": "Kinokonekta ang iyong mga device",
-    "onboardingSetupStepPersonalize": "Pini-personalize ang iyong karanasan",
-    "onboardingRatingPromptTitle": "Nag-e-enjoy ka ba sa 小蜗?",
-    "onboardingRatingPromptYes": "Oo",
-    "onboardingRatingPromptNo": "Hindi",
     "partialRecording": "Bahagyang pagrekord",
     "importTranscriptFiles": "Mga file ng transcript",
     "importTranscriptFilesDescription": "Pumili ng mga transcript na SRT, VTT o TXT, o isang ZIP ng mga ito",
@@ -11384,14 +11344,7 @@
     "reviewProposalConflict": "Nagbago ito mula nang imungkahi ng Dream, kaya walang nailapat.",
     "itemLinkListTitle": "{count, plural, =0{Walang Item} =1{1 Item} other{{count} Item}}",
     "paywallRecommended": "Inirerekomenda",
-    "paywallNoPlans": "Plans aren't available right now. Try again in a minute.",
-    "paywallOtherPlans": "Tingnan ang lahat ng plan",
-    "paywallComparePlans": "Tingnan ang mga plano",
-    "paywallYourPlan": "Ang plan mo",
     "paywallNotNow": "Hindi ngayon",
-    "paywallTryAgain": "Try again",
-    "paywallManageBilling": "Manage billing",
-    "paywallLoadError": "Couldn't load plans. Check your connection and try again.",
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
@@ -11434,44 +11387,7 @@
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
     "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
-    "paywallOutlineHeadline": "Huwag nang palampasin ang kahit isang salita.",
     "billingRecurringPrice": "{price}{interval, select, year{/taon} other{/buwan}}",
-    "billingTrialPrice": "{days} araw na libre, pagkatapos ay {price}{interval, select, year{/taon} other{/buwan}}",
-    "paywallTrialBrand": "Omi Pro",
-    "paywallTrialHeadline": "Ganito gumagana ang iyong libreng trial.",
-    "paywallTrialSlideSummariesTitle": "Walang limitasyong buod, mananatili magpakailanman",
-    "paywallTrialSlideSummariesBody": "Bawat pag-uusap ay nagiging malinis na buod na may mga susunod na hakbang, para walang makaligtaan.",
-    "paywallTrialSlideTranscriptionTitle": "Pinakamahusay na transkripsyon",
-    "paywallTrialChipDetails": "Nakakakuha ng mas maraming detalye",
-    "paywallTrialChipSpeakers": "Nakikilala ang mga nagsasalita",
-    "paywallTrialChipNoise": "Gumagana sa maingay na silid",
-    "paywallTrialChipAccents": "Humahawak ng iba't ibang accent",
-    "paywallTrialChipJargon": "Alam ang iyong jargon at mga pangalan",
-    "paywallTrialSlideSpeakersTitle": "Mga pangalan ng nagsasalita, awtomatikong natutukoy",
-    "paywallTrialSlideAskTitle": "Walang limitasyong tanong, sa bawat pag-uusap",
-    "paywallTrialBubbleFollowUp": "Gumawa ng follow-up na email mula sa pulong na ito.",
-    "paywallTrialBubbleConflicts": "Mayroon bang salungatan sa sinabi ni John noong Martes?",
-    "paywallTrialBubbleBlockers": "Hanapin ang anumang maaaring makapagpabagal sa atin.",
-    "paywallTrialSlideAppsTitle": "Gumagana sa iyong mga paboritong app",
-    "paywallTrialTodayTitle": "Ngayon",
-    "paywallTrialTodayBody": "Lahat ng nasa Pro ay naka-unlock.",
-    "paywallTrialFreeDaysTitle": "+ {days} araw na libre",
-    "paywallTrialFreeDaysBody": "{days} araw ng Omi Pro, mula sa amin.",
-    "paywallTrialInDaysTitle": "Sa loob ng {days} araw",
-    "paywallTrialEndsBody": "Matatapos ang trial. Sisingilin ka maliban kung magkansela ka.",
-    "paywallTrialFeatureModels": "Ang pinakabagong mga modelo ng AI",
-    "paywallTrialProofLabel": "Ang sinasabi ng mga tao",
-    "paywallTrialFeatureAsk": "Walang limitasyong Ask 小蜗",
-    "paywallTrialBilledMonthly": "Sisingilin buwan-buwan",
-    "paywallTrialBilledYearly": "Sisingilin taun-taon",
-    "paywallTrialCta": "Simulan sa {price}",
-    "paywallTrialCodeHint": "May Omi Pro code ka? Ilagay ito sa susunod na screen.",
-    "paywallTrialCancelNote": "Magkansela anumang oras. Walang bayad, walang multa.",
-    "paywallMonthlyFallbackTitle": "Hindi pa handa para sa isang buong taon?",
-    "paywallMonthlyFallbackTrialBody": "Magsimula muna sa buwanan. Parehong {days} araw na libre, pagkatapos ay {price} kada buwan. Magkansela anumang oras.",
-    "paywallMonthlyFallbackTrialCta": "Subukan ang buwanan nang libre",
-    "paywallTrialStarted": "Ang iyong {days}-araw na libreng pagsubok ng Omi Pro ay nagsimula na.",
-    "paywallCancelAnytime": "Kanselahin anumang oras.",
     "connectAnAgent": "Ikonekta ang isang Agent",
     "connectAnAgentSubtitle": "Kumuha ng setup prompt para sa Claude, ChatGPT, Codex, o anumang agent",
     "syncCardSyncingAmount": "Sini-sync ang {amount} ng audio",
@@ -11655,7 +11571,7 @@
     "onDeviceModelInstalled": "Naka-install · {size}",
     "onDeviceModelUnsupported": "Hindi pa available sa phone na ito",
     "onDeviceSetupKeepRecording": "Patuloy na mag-record habang nagda-download. Walang naghihintay dito.",
-    "onDeviceSetupAudioStays": "Mananatili ang audio sa phone mo hanggang ma-transcribe ito.",
+    "onDeviceSetupAudioStays": "Naitranscribe ang audio sa iyong telepono: una ang voice input ng system (maaaring gumamit ng internet), pagkatapos ang model sa device.",
     "onDeviceWifiOnly": "Mag-download lang sa Wi-Fi",
     "onDeviceDownloadModel": "I-download ang Speech Model",
     "onDeviceScheduleTitle": "Kailan Ita-transcribe",
@@ -11777,15 +11693,9 @@
     "deviceOnboardingAskNowTitle": "Itanong ang iyong tanong",
     "deviceOnboardingAskNowSubtitle": "Sabihin nang malakas. Nakikinig si 小蜗.",
     "deviceOnboardingPressAgainHint": "Tapos na? Pindutin muli ang button para ipadala.",
-    "trialUpsellTitle": "Subukan ang Omi Pro nang libre sa loob ng {days} araw",
-    "trialUpsellCardNote": "Magdagdag ng card para magsimula. Wala kang babayaran ngayon.",
-    "trialUpsellRenewalTerms": "Pagkalipas ng {days} araw, magsisimula ang bayad na plan sa presyo sa ibaba maliban kung magkansela ka bago noon. Magkansela sa Mga Setting > Plan & Paggamit.",
-    "trialUpsellClaim": "Kunin ang {days}-araw na trial",
-    "settingsUpgradeTrialSubtitle": "Simulan ang {days}-araw na libreng trial",
     "pairingPowerOnTitle": "I-on ang iyong 小蜗",
     "pairingPowerOnSubtitle": "Pindutin nang isang beses ang button at ilapit sa iyong phone.",
     "walkthroughBackgroundRecordingNote": "Ayan na. Patuloy na irerekord ni 小蜗 ang iyong mga usapan sa background.",
-    "noThanks": "Hindi, salamat",
     "recapInTheBackground": "Sa background",
     "retentionOfferAccept": "Manatili nang may {percent}% diskwento",
     "retentionOfferBody": "Manatili at magbayad ng {price} kada buwan sa susunod na {months} buwan.",
@@ -12187,7 +12097,6 @@
     "finishFailed": "Hindi natuloy. Ligtas pa ang audio mo.",
     "micBlockedCannotRecord": "Payagan ang mikropono upang makapag-record.",
     "couldNotStartRecording": "Hindi nasimulan ang pag-record.",
-    "restorePurchasesFailed": "Hindi na-check ang iyong plano.",
     "firmwareCheckFailed": "Hindi ma-check ang mga update.",
     "conversationStillPublic": "Nakabahagi pa rin ito sa pamamagitan ng link.",
     "goalSaveFailed": "Hindi na-save ang goal mo.",
@@ -12229,12 +12138,6 @@
     "quietPayerTitle": "Walang recording sa loob ng 5 araw",
     "quietPayerMessage": "Tingnan ang iyong 小蜗.",
     "quietPayerCheck": "Tingnan",
-    "playManageSubscription": "Pamahalaan ang subscription",
-    "playBilledByGoogle": "Sinisingil ng Google Play",
-    "playPurchasePending": "Nakabinbin ang bayad mo. Magsisimula ang Omi Pro kapag kinumpirma ito ng Google Play.",
-    "playPurchaseOtherAccount": "Ang pagbiling ito sa Google Play ay pag-aari ng ibang 小蜗 account.",
-    "playPurchaseNotConfirmed": "Hindi pa namin makumpirma ang iyong pagbili. Susubukan naming muli nang awtomatiko.",
-    "playRenewalTerms": "Awtomatikong nire-renew sa ipinakitang presyo hanggang kanselahin mo. Pamahalaan o kanselahin anumang oras sa Google Play.",
     "playPaidAppUnavailable": "Hindi available sa Android",
     "pageNotAvailableInApp": "Hindi available ang page na ito sa app.",
     "shopOrderPlacedCheckEmail": "Naipadala na ang order. Tingnan ang email mo para sa kumpirmasyon.",
@@ -12299,32 +12202,27 @@
     "pairingHavingTrouble": "Nagkakaproblema?",
     "deviceNotUploading": "Hindi nag-a-upload",
     "permissionPrimingBlocked": "Naka-off ito sa Mga Setting. I-on ito roon para magamit.",
-    "localAudioKeepRecent": "Huling 7 araw",
     "permissionPrimingLocationCta": "Payagan ang lokasyon",
     "pairingConnecting": "Kumokonekta…",
     "pairingLookingForOmi": "Hinahanap ang 小蜗 mo…",
     "uploadsSafeOnPhone": "{count, plural, =1{Ligtas sa phone na ito ang 1 recording. Kusang susubukan ulit ng 小蜗.} other{Ligtas sa phone na ito ang {count} recording. Kusang susubukan ulit ng 小蜗.}}",
     "firstMemoryCouldNotStart": "Hindi makapagsimulang makinig ang 小蜗. Puwede mo muna itong laktawan.",
     "playbackSpeedChange": "Baguhin ang bilis sa {speed}",
-    "localAudioKeepAlways": "Palagi",
     "deviceOnboardingDoubleTapMute": "I-mute / I-unmute",
     "consentPromisesTitle": "Nananatiling sa iyo ang mga pag-uusap mo",
     "firstMemoryGotYourVoice": "Nakilala na ang boses mo",
-    "paywallTrialPerMonth": "{price}/buwan",
     "firstMemoryKeepTalking": "Magpatuloy sa pagsasalita…",
     "pairingPickerClosed": "Isinara ang window ng pagpapares.",
     "syncCardNoNewRecordings": "Walang bagong recording na isi-sync",
-    "localAudioKeepRecentConfirmTitle": "Huling 7 araw lang ang itago?",
+    "localAudioKeepDaysConfirmTitle": "Huling {days} araw lang ang itago?",
     "pairingSetupFailed": "Hindi natapos ang setup. Ilapit ang device mo sa phone at subukan ulit.",
     "consentPromiseOpenSource": "Open source ang 小蜗, kaya puwedeng tingnan ng kahit sino kung ano ang ginagawa nito.",
     "deviceCatchUpFromOmi": "mula sa 小蜗 mo",
-    "paywallTrialSavePercent": "Makatipid ng {percent}%",
     "localAudioKeepDays": "{days} araw",
     "permissionPrimingNotificationsSample": "Chat mo kay Sam: 3 follow-up na ipapadala",
     "firstMemoryListeningDevice": "Nakikinig gamit ang 小蜗 mo",
     "permissionPrimingBackgroundTitle": "Panatilihing gumagana ang 小蜗 sa background",
     "deviceAlsoCatchingUp": "kumukuha rin mula sa 小蜗 mo",
-    "localAudioKeepCurrentSubtitle": "Kasalukuyan mong setting ito. Pumili sa ibaba para baguhin.",
     "firstMemoryFreeTalkDevice": "Magsalita ka lang. Nakikinig na ang 小蜗 mo, hindi na kailangang pindutin ang anumang button.",
     "deviceOnboardingSkipStep": "Laktawan ang hakbang na ito",
     "consentPromiseNoTraining": "Hindi ginagamit ng aming mga AI partner ang mga pag-uusap mo para sanayin ang kanilang mga modelo.",
@@ -12335,7 +12233,7 @@
     "uploadsNotGoingThrough": "Hindi natutuloy ang mga upload",
     "pairingAddDeviceHint": "I-on ang device at ilapit ito sa phone mo, pagkatapos ay i-tap ang Magdagdag ng Device.",
     "pairingAddDevice": "Magdagdag ng Device",
-    "localAudioKeepRecentConfirmMessage": "Aalisin sa phone na ito ang audio na mas luma sa 7 araw. Mananatili ang mga pag-uusap mo pati ang audio na itinatago ng 小蜗 sa cloud.",
+    "localAudioKeepDaysConfirmMessage": "Aalisin sa phone na ito ang audio na mas luma sa {days} araw. Mananatili ang mga pag-uusap mo pati ang audio na itinatago ng 小蜗 sa cloud.",
     "speakerClipPlay": "I-play ang clip sa {time}",
     "syncDetailsCouldNotUpload": "Hindi na-upload",
     "firstMemoryFreeTalkPhone": "Magsalita ka lang. Sa ngayon, nakikinig ang 小蜗 gamit ang phone mo.",
@@ -12343,7 +12241,6 @@
     "deviceUploadingQueue": "Nag-a-upload ng {duration}",
     "voiceProfileRecordingInProgress": "Nagre-record ng pag-uusap ang 小蜗 ngayon. Tapusin muna ito, saka bumalik para ituro sa 小蜗 ang boses mo.",
     "speakerClipStop": "Ihinto ang clip",
-    "localAudioKeepAlwaysSubtitle": "Nananatili sa phone na ito ang bawat recording.",
     "firstMemoryTranscriptPlaceholder": "Lalabas dito ang mga sinasabi mo habang nagsasalita ka.",
     "pairingPickerUnavailable": "Hindi mabuksan ang window ng pagpapares. Subukan ulit pagkalipas ng ilang sandali.",
     "pairingLookingForDevice": "Hinahanap ang device mo…",
@@ -12359,7 +12256,6 @@
     "permissionPrimingLocationBody": "Itinatala ng 小蜗 kung saan naganap ang bawat pag-uusap para mahanap mo ito sa ibang pagkakataon ayon sa lugar. Puwede mo itong baguhin anumang oras sa Mga Setting.",
     "deviceOnboardingEndConversationSaved": "Na-save. Nagsimula na ang bagong pag-uusap.",
     "permissionPrimingNotificationsCta": "Payagan ang mga notification",
-    "localAudioKeepUntilDeleted": "Hanggang burahin mo",
     "pairingHoldCloseTitle": "Ilapit ang 小蜗 sa phone mo",
     "consentPromiseDeleteAnytime": "Burahin ang anumang pag-uusap o lahat ng data mo anumang oras.",
     "permissionPrimingNotificationsTitle": "Matanggap agad ang mga follow-up kapag handa na",
@@ -12414,7 +12310,6 @@
     "recapNotifyBody": "Binubuod ni 小蜗 ang araw mo: mahahalagang pangyayari, desisyon, at gawain. I-on ang mga notification para matanggap ang bawat buod kapag handa na ito.",
     "recapNotifyAllow": "I-on ang mga Notification",
     "livePreviewLiveTextReason": "Kitang-kita ang iyong mga salita habang nagsasalita ka.",
-    "paywallTrialFirstChargeOn": "Kung magsisimula ka ngayon, unang singil bandang {date}",
     "storageDeleteFromPhone": "Tanggalin sa teleponong ito",
     "storageDeleteFromOmi": "Tanggalin sa iyong 小蜗",
     "storageDeletePhoneTitle": "Tanggalin ang {duration} sa teleponong ito?",
@@ -12569,5 +12464,9 @@
     "guidedVoiceExperience": "{part, select, unavailable{Voice transcription is unavailable right now. Type your answer instead.} type{Type Your Answer Instead} typing{Your answer} heard{Here's what I heard} transcribing{Got it, transcribing…} confirm{Use This Answer} answer{Save Answer} retry{Try Speaking Again} title{Here's what I'll remember} question{What should I focus on this week?} fallback{I’ll use these to help you.} thinking{Thinking about your answers…} failed{We couldn't transcribe that answer. You can type it instead or try speaking again.} engine{The microphone couldn't start. Try again or type your answer instead.} retryTranscription{Retry transcription} namePrompt{My name is ___, and I usually ___.} other{}}",
     "speakerTagPromptProgress": "{current} sa {total}",
     "voiceIntroduction": "{part, select, title{Let 小蜗 get to know you} intro{Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell 小蜗 more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
-    "phoneMicRecording": "Pag-record gamit ang mikropono ng telepono"
+    "phoneMicRecording": "Pag-record gamit ang mikropono ng telepono",
+    "whisperBackupModelLabel": "Whisper backup na modelo",
+    "whisperBackupModelHint": "Pumili ng sukat maliban sa tiny para i-transcribe gamit ang Whisper.",
+    "useHeadsetMicRecording": "Mag-record gamit ang Bluetooth headset",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

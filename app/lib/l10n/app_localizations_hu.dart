@@ -744,9 +744,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get remembering => 'Emlékezés';
 
   @override
-  String get unlimitedPlan => 'Omi Pro';
-
-  @override
   String get managePlan => 'Csomag kezelése';
 
   @override
@@ -764,14 +761,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get upgrade => 'Frissítés';
-
-  @override
-  String get upgradeToUnlimited => 'Frissítés Omi Pro-ra';
-
-  @override
-  String basicPlanDesc(int limit) {
-    return 'Csomagod $limit ingyenes percet tartalmaz havonta. Frissíts a korlátlan használathoz.';
-  }
 
   @override
   String get shareStatsMessage =>
@@ -2904,6 +2893,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get integrationInstructions => 'Integrációs utasítások';
 
   @override
+  String voicePreviewPlaybackFailed(String error) {
+    return 'A hang előnézetét nem sikerült lejátszani: $error';
+  }
+
+  @override
   String get preview => 'Előnézet';
 
   @override
@@ -4419,9 +4413,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get upgradeAlreadyScheduled => 'Az éves csomagra való frissítése már ütemezve van';
 
   @override
-  String get youAreOnUnlimitedPlan => 'Ön a Korlátlan csomagban van.';
-
-  @override
   String planEndedOn(String date) {
     return 'A csomagja $date-án lejárt.\nIratkozzon fel újra most - azonnal felszámítjuk az új számlázási időszakot.';
   }
@@ -4455,9 +4446,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get unlimitedConversations => 'Korlátlan beszélgetések';
-
-  @override
   String get askOmiAnything => 'Kérdezzen 小蜗-tól bármit az életéről';
 
   @override
@@ -4474,9 +4462,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get checkConnectionTryAgain => 'Ellenőrizd a kapcsolatot, és próbáld újra.';
-
-  @override
-  String get useFreePlan => 'Ingyenes csomag használata';
 
   @override
   String get continueText => 'Folytatás';
@@ -4739,7 +4724,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get storeAudioDescription =>
-      'A legutóbbi beszélgetéseket azonnal lejátszhatod a telefonodról. Az 小蜗 az elmúlt 7 nap felvételeit tartja meg, legfeljebb 2 GB-ig, a még fel nem töltött hangot pedig mindig megőrzi. Válaszd a Mindig lehetőséget, ha mindent meg szeretnél tartani.';
+      'A legutóbbi beszélgetéseket azonnal lejátszhatod a telefonodról. A beállításokban válaszd ki, hány napot őrizzen meg (1, 3, 7, 14 vagy 30; alapértelmezés szerint 7), legfeljebb 2 GB-ig. A még fel nem töltött hangot soha nem törli.';
 
   @override
   String get cloudStorageEnabled => 'Felhőtárhely engedélyezve';
@@ -9289,9 +9274,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Felvétel közben 30 másodpercenként csendben készít egy fotót a hátsó kamerával AI jelenetleírásokhoz';
 
   @override
-  String get chestCameraVideoTitle => 'Videómód';
-
-  @override
   String get chestCameraVideoDescription =>
       'Állóképek helyett minden alkalommal 30 másodperces videoklipet rögzít; az első képkocka kulcsképként megy pontos időbélyeggel a mondatok igazításához';
 
@@ -12293,36 +12275,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ez a fiók törlés alatt áll. Jelentkezz be egy másik fiókkal, vagy várj néhány percet, és próbáld újra.';
 
   @override
-  String get onboardingSetupTitle => 'Az 小蜗 beállítása';
-
-  @override
-  String get onboardingSetupSubtitle => 'Adj egy pillanatot az 小蜗nak a testreszabásra';
-
-  @override
-  String get onboardingSetupStepWorkspace => 'A munkaterületed előkészítése';
-
-  @override
-  String get onboardingSetupStepLanguage => 'Az átírás hangolása a nyelvedhez';
-
-  @override
-  String get onboardingSetupStepMemory => 'A memóriád beállítása';
-
-  @override
-  String get onboardingSetupStepDevices => 'Az eszközeid csatlakoztatása';
-
-  @override
-  String get onboardingSetupStepPersonalize => 'Az élményed személyre szabása';
-
-  @override
-  String get onboardingRatingPromptTitle => 'Tetszik az 小蜗?';
-
-  @override
-  String get onboardingRatingPromptYes => 'Igen';
-
-  @override
-  String get onboardingRatingPromptNo => 'Nem';
-
-  @override
   String get partialRecording => 'Részleges felvétel';
 
   @override
@@ -13085,28 +13037,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get paywallRecommended => 'Ajánlott';
 
   @override
-  String get paywallNoPlans => 'Plans aren\'t available right now. Try again in a minute.';
-
-  @override
-  String get paywallOtherPlans => 'Összes csomag megtekintése';
-
-  @override
-  String get paywallComparePlans => 'Csomagok megtekintése';
-
-  @override
-  String get paywallYourPlan => 'Az Ön csomagja';
-
-  @override
   String get paywallNotNow => 'Most nem';
-
-  @override
-  String get paywallTryAgain => 'Try again';
-
-  @override
-  String get paywallManageBilling => 'Manage billing';
-
-  @override
-  String get paywallLoadError => 'Couldn\'t load plans. Check your connection and try again.';
 
   @override
   String get paywallPlans => 'Plans';
@@ -13244,9 +13175,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
 
   @override
-  String get paywallOutlineHeadline => 'Soha többé ne maradj le egyetlen szóról sem.';
-
-  @override
   String billingRecurringPrice(String price, String interval) {
     String _temp0 = intl.Intl.selectLogic(
       interval,
@@ -13257,136 +13185,6 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     return '$price$_temp0';
   }
-
-  @override
-  String billingTrialPrice(int days, String price, String interval) {
-    String _temp0 = intl.Intl.selectLogic(
-      interval,
-      {
-        'year': '/év',
-        'other': '/hónap',
-      },
-    );
-    return '$days nap ingyen, utána $price$_temp0';
-  }
-
-  @override
-  String get paywallTrialBrand => 'Omi Pro';
-
-  @override
-  String get paywallTrialHeadline => 'Így működik az ingyenes próbaidőszakod.';
-
-  @override
-  String get paywallTrialSlideSummariesTitle => 'Unlimited összefoglalók, örökre megőrizve';
-
-  @override
-  String get paywallTrialSlideSummariesBody =>
-      'Minden beszélgetésből tiszta összefoglaló készül a következő lépésekkel, így semmi sem marad ki.';
-
-  @override
-  String get paywallTrialSlideTranscriptionTitle => 'Kategóriájában legjobb átírás';
-
-  @override
-  String get paywallTrialChipDetails => 'Több részletet rögzít';
-
-  @override
-  String get paywallTrialChipSpeakers => 'Megkülönbözteti a beszélőket';
-
-  @override
-  String get paywallTrialChipNoise => 'Zajos szobákban is működik';
-
-  @override
-  String get paywallTrialChipAccents => 'Kezeli az akcentusokat';
-
-  @override
-  String get paywallTrialChipJargon => 'Ismeri a szakzsargont és a neveket';
-
-  @override
-  String get paywallTrialSlideSpeakersTitle => 'Beszélők nevei, automatikusan felismerve';
-
-  @override
-  String get paywallTrialSlideAskTitle => 'Unlimited kérdések, minden beszélgetésben';
-
-  @override
-  String get paywallTrialBubbleFollowUp => 'Készíts egy követő e-mailt ebből a megbeszélésből.';
-
-  @override
-  String get paywallTrialBubbleConflicts => 'Van valami ellentmondás azzal, amit John mondott kedden?';
-
-  @override
-  String get paywallTrialBubbleBlockers => 'Találj bármit, ami lelassíthat minket.';
-
-  @override
-  String get paywallTrialSlideAppsTitle => 'Működik a kedvenc alkalmazásaiddal';
-
-  @override
-  String get paywallTrialTodayTitle => 'Ma';
-
-  @override
-  String get paywallTrialTodayBody => 'Minden fel van oldva a Pro-ban.';
-
-  @override
-  String paywallTrialFreeDaysTitle(int days) {
-    return '+ $days nap ingyen';
-  }
-
-  @override
-  String paywallTrialFreeDaysBody(int days) {
-    return '$days nap Omi Pro, tőlünk.';
-  }
-
-  @override
-  String paywallTrialInDaysTitle(int days) {
-    return '$days nap múlva';
-  }
-
-  @override
-  String get paywallTrialEndsBody => 'A próbaidőszak lejár. Terhelésre kerül a számlád, hacsak nem mondod le.';
-
-  @override
-  String get paywallTrialFeatureModels => 'A legújabb AI modellek';
-
-  @override
-  String get paywallTrialProofLabel => 'Mit mondanak mások';
-
-  @override
-  String get paywallTrialFeatureAsk => 'Unlimited Ask 小蜗';
-
-  @override
-  String get paywallTrialBilledMonthly => 'Havi számlázás';
-
-  @override
-  String get paywallTrialBilledYearly => 'Éves számlázás';
-
-  @override
-  String paywallTrialCta(String price) {
-    return 'Kezdd el $price-ért';
-  }
-
-  @override
-  String get paywallTrialCodeHint => 'Van Omi Pro kódod? Add meg a következő képernyőn.';
-
-  @override
-  String get paywallTrialCancelNote => 'Bármikor lemondható. Nincsenek díjak, nincsenek büntetések.';
-
-  @override
-  String get paywallMonthlyFallbackTitle => 'Még nem állsz készen egy egész évre?';
-
-  @override
-  String paywallMonthlyFallbackTrialBody(int days, String price) {
-    return 'Kezdd inkább havi csomaggal. Ugyanúgy $days nap ingyen, utána havi $price. Bármikor lemondható.';
-  }
-
-  @override
-  String get paywallMonthlyFallbackTrialCta => 'Havi csomag kipróbálása ingyen';
-
-  @override
-  String paywallTrialStarted(int days) {
-    return 'Elindult az Omi Pro $days napos ingyenes próbaverziója.';
-  }
-
-  @override
-  String get paywallCancelAnytime => 'Bármikor lemondható.';
 
   @override
   String get connectAnAgent => 'Ügynök csatlakoztatása';
@@ -14007,7 +13805,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceSetupKeepRecording => 'A letöltés alatt is folytathatod a rögzítést. Semmi sem vár erre.';
 
   @override
-  String get onDeviceSetupAudioStays => 'A hang a telefonodon marad, amíg át nem írják.';
+  String get onDeviceSetupAudioStays =>
+      'A hang a telefonodon íródik át szöveggé: először a rendszer hangbemenete (amely internetet használhat), majd egy eszközön futó modell.';
 
   @override
   String get onDeviceWifiOnly => 'Letöltés csak Wi-Fin';
@@ -14469,29 +14268,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Kész? Nyomd meg újra a gombot a küldéshez.';
 
   @override
-  String trialUpsellTitle(int days) {
-    return 'Próbáld ki az 小蜗 Prót $days napig ingyen';
-  }
-
-  @override
-  String get trialUpsellCardNote => 'Az indításhoz adj meg egy kártyát. Ma nem fizetsz semmit.';
-
-  @override
-  String trialUpsellRenewalTerms(int days) {
-    return '$days nap után a fizetős előfizetés az alábbi áron indul, hacsak nem mondod le előtte. Lemondás: Beállítások > Előfizetés és használat.';
-  }
-
-  @override
-  String trialUpsellClaim(int days) {
-    return 'Kérem a $days napos próbát';
-  }
-
-  @override
-  String settingsUpgradeTrialSubtitle(int days) {
-    return 'Indítsd el a $days napos ingyenes próbát';
-  }
-
-  @override
   String get pairingPowerOnTitle => 'Kapcsold be az 小蜗t';
 
   @override
@@ -14499,9 +14275,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get walkthroughBackgroundRecordingNote => 'Ennyi. Az 小蜗 a háttérben tovább rögzíti a beszélgetéseidet.';
-
-  @override
-  String get noThanks => 'Nem, köszönöm';
 
   @override
   String get recapInTheBackground => 'A háttérben';
@@ -15558,9 +15331,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get couldNotStartRecording => 'Nem sikerült elindítani a felvételt.';
 
   @override
-  String get restorePurchasesFailed => 'Nem sikerült ellenőrizni a csomagodat.';
-
-  @override
   String get firmwareCheckFailed => 'Nem sikerült ellenőrizni a frissítéseket.';
 
   @override
@@ -15694,25 +15464,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get quietPayerCheck => 'Megnézem';
-
-  @override
-  String get playManageSubscription => 'Előfizetés kezelése';
-
-  @override
-  String get playBilledByGoogle => 'A számlázás a Google Playen keresztül történik';
-
-  @override
-  String get playPurchasePending => 'A fizetés függőben van. Az Omi Pro akkor indul, amikor a Google Play megerősíti.';
-
-  @override
-  String get playPurchaseOtherAccount => 'Ez a Google Play-vásárlás egy másik 小蜗-fiókhoz tartozik.';
-
-  @override
-  String get playPurchaseNotConfirmed => 'Még nem tudtuk megerősíteni a vásárlást. Automatikusan újrapróbáljuk.';
-
-  @override
-  String get playRenewalTerms =>
-      'Lemondásig automatikusan megújul a feltüntetett áron. Bármikor kezelheted vagy lemondhatod a Google Playen.';
 
   @override
   String get playPaidAppUnavailable => 'Androidon nem érhető el';
@@ -16094,16 +15845,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get syncDetailsCouldNotUpload => 'Nem sikerült feltölteni';
 
   @override
-  String get localAudioKeepRecent => 'Elmúlt 7 nap';
-
-  @override
-  String get localAudioKeepAlways => 'Mindig';
-
-  @override
   String get localAudioKeepRecentSubtitle => 'A legutóbbi beszélgetések azonnal lejátszhatók. Legfeljebb 2 GB.';
-
-  @override
-  String get localAudioKeepAlwaysSubtitle => 'Minden felvétel ezen a telefonon marad.';
 
   @override
   String get syncCardNoNewRecordings => 'Nincs új szinkronizálandó felvétel';
@@ -16117,17 +15859,14 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get localAudioKeepUntilDeleted => 'Törlésig';
+  String localAudioKeepDaysConfirmTitle(int days) {
+    return 'Csak az elmúlt $days napot tartsuk meg?';
+  }
 
   @override
-  String get localAudioKeepCurrentSubtitle => 'Ez a jelenlegi beállításod. Módosításhoz válassz egy lehetőséget alább.';
-
-  @override
-  String get localAudioKeepRecentConfirmTitle => 'Csak az elmúlt 7 napot tartsuk meg?';
-
-  @override
-  String get localAudioKeepRecentConfirmMessage =>
-      'A 7 napnál régebbi hangfelvételek törlődnek erről a telefonról. A beszélgetéseid megmaradnak, és az 小蜗 felhőben tárolt hangjai is ott maradnak.';
+  String localAudioKeepDaysConfirmMessage(int days) {
+    return 'A $days napnál régebbi hangfelvételek törlődnek erről a telefonról. A beszélgetéseid megmaradnak, és az 小蜗 felhőben tárolt hangjai is ott maradnak.';
+  }
 
   @override
   String get localAudioKeepRecentConfirmAction => 'Régebbi hangfelvételek törlése';
@@ -16191,16 +15930,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get firstMemoryGotYourVoice => 'Felismertük a hangod';
-
-  @override
-  String paywallTrialPerMonth(String price) {
-    return '$price/hó';
-  }
-
-  @override
-  String paywallTrialSavePercent(int percent) {
-    return 'Takaríts meg $percent%-ot';
-  }
 
   @override
   String get deviceOnboardingEndConversationSaved => 'Mentve. Új beszélgetés indult.';
@@ -16359,11 +16088,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get livePreviewLiveTextReason => 'Nézd, ahogy a szavaid megjelennek beszéd közben.';
-
-  @override
-  String paywallTrialFirstChargeOn(String date) {
-    return 'Ha ma kezded, az első terhelés kb. $date';
-  }
 
   @override
   String get storageDeleteFromPhone => 'Törlés erről a telefonról';
@@ -16980,4 +16704,17 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get phoneMicRecording => 'Rögzítés a telefon mikrofonjával';
+
+  @override
+  String get whisperBackupModelLabel => 'Whisper tartalékmodell';
+
+  @override
+  String get whisperBackupModelHint => 'Válassz a tiny-től eltérő méretet a whisperes átíráshoz.';
+
+  @override
+  String get useHeadsetMicRecording => 'Felvétel Bluetooth-fejhallgatóval';
+
+  @override
+  String get searchSemanticModelMissing =>
+      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
 }

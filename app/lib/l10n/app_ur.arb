@@ -917,10 +917,6 @@
     "@remembering": {
         "description": "Remembering stat title"
     },
-    "unlimitedPlan": "Omi Pro",
-    "@unlimitedPlan": {
-        "description": "Unlimited plan name"
-    },
     "managePlan": "منصوبہ منیج کریں",
     "@managePlan": {
         "description": "Manage plan button"
@@ -956,20 +952,6 @@
     "upgrade": "اپ گریڈ کریں",
     "@upgrade": {
         "description": "Upgrade button"
-    },
-    "upgradeToUnlimited": "Omi Pro میں اپ گریڈ کریں",
-    "@upgradeToUnlimited": {
-        "description": "Message shown on locked memory items"
-    },
-    "basicPlanDesc": "آپ کے منصوبے میں {limit} مفت منٹ فی ماہ شامل ہیں۔ غیر محدود جانے کے لیے اپ گریڈ کریں۔",
-    "@basicPlanDesc": {
-        "description": "Basic plan description",
-        "placeholders": {
-            "limit": {
-                "type": "int",
-                "example": "60"
-            }
-        }
     },
     "shareStatsMessage": "اپنے 小蜗 کے اعدادوشمار شیئر کر رہے ہیں! (omi.me - آپ کا ہمیشہ چالو AI معاون)",
     "@shareStatsMessage": {
@@ -3225,6 +3207,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "آواز کا پیش نظارہ چلایا نہیں جا سکا: {error}",
     "preview": "پریویو",
     "@preview": {
         "description": "Section title for app preview images"
@@ -5047,10 +5030,6 @@
     "@upgradeAlreadyScheduled": {
         "description": "Message when upgrade is already scheduled"
     },
-    "youAreOnUnlimitedPlan": "آپ لامحدود منصوبے پر ہیں۔",
-    "@youAreOnUnlimitedPlan": {
-        "description": "Message showing user is on unlimited plan"
-    },
     "planEndedOn": "آپ کا منصوبہ {date} کو ختم ہو گیا۔\nاب دوبارہ رکنیت حاصل کریں - نیا بلنگ مدت کے لیے فوری طور پر چارج کیا جائے گا۔",
     "@planEndedOn": {
         "description": "Message when plan has ended",
@@ -5088,10 +5067,6 @@
             }
         }
     },
-    "unlimitedConversations": "لامحدود گفتگو",
-    "@unlimitedConversations": {
-        "description": "Feature: unlimited conversations"
-    },
     "askOmiAnything": "اپنی زندگی کے بارے میں 小蜗 سے کچھ بھی پوچھیں",
     "@askOmiAnything": {
         "description": "Feature: ask 小蜗 anything"
@@ -5115,10 +5090,6 @@
     "checkConnectionTryAgain": "اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "@checkConnectionTryAgain": {
         "description": "Message to check connection"
-    },
-    "useFreePlan": "مفت منصوبہ استعمال کریں",
-    "@useFreePlan": {
-        "description": "Button to use free plan"
     },
     "continueText": "جاری رکھیں",
     "@continueText": {
@@ -5488,7 +5459,7 @@
     "@on": {
         "description": "Toggle state label when enabled"
     },
-    "storeAudioDescription": "حالیہ گفتگوئیں آپ کے فون سے فوراً چلتی ہیں۔ 小蜗 گزشتہ 7 دن کا آڈیو، 2 GB تک، رکھتا ہے اور جو آڈیو ابھی اپ لوڈ نہیں ہوا اسے ہمیشہ رکھتا ہے۔ سب کچھ رکھنے کے لیے ہمیشہ منتخب کریں۔",
+    "storeAudioDescription": "حالیہ گفتگوئیں آپ کے فون سے فوراً چلتی ہیں۔ ترتیبات میں منتخب کریں کہ کتنے دن رکھنے ہیں (1، 3، 7، 14 یا 30؛ بطور طے شدہ 7)، 2 GB کی حد میں۔ جو آڈیو ابھی اپ لوڈ نہیں ہوا وہ کبھی حذف نہیں ہوتا۔",
     "@storeAudioDescription": {
         "description": "storeAudioDescription label"
     },
@@ -10324,7 +10295,6 @@
     "syncCustomSttWarningMessage": "آپ اپنا ذاتی ٹرانسکرپشن فراہم کنندہ استعمال کرتے ہیں۔ ان ریکارڈنگز کو سنک کرنے پر یہ 小蜗 کے سرورز پر ٹرانسکرائب ہوں گی اور آپ کے پلان کی ٹرانسکرپشن حد میں شمار ہوں گی۔",
     "chestCameraTitle": "چیسٹ کیمرہ",
     "chestCameraDescription": "ریکارڈنگ کے دوران ہر 30 سیکنڈ میں پچھلی کیمرے سے خاموشی سے ایک تصویر لیتا ہے، AI منظر کی تفصیل کے لیے",
-    "chestCameraVideoTitle": "ویڈیو موڈ",
     "chestCameraVideoDescription": "ساکن تصویروں کے بجائے ہر بار 30 سیکنڈ کا ویڈیو کلپ ریکارڈ کرتا ہے؛ پہلا فریم جملہ ہم آہنگی کے لیے عین وقت کے مہر کے ساتھ کی فریم کے طور پر بھیجا جاتا ہے",
     "transcribeLaterTitle": "بعد میں ٹرانسکرائب کریں",
     "transcribeLaterDescription": "ابھی ریکارڈ کریں، جب چاہیں ٹرانسکرائب کریں۔ تب تک آڈیو آپ کے فون پر رہتا ہے۔",
@@ -11157,16 +11127,6 @@
     "syncCardDownloadPercentSpeed": "{percent}% · {speed} KB/s",
     "showOnLockScreen": "لاک اسکرین پر دکھائیں",
     "accountDeletionInProgressSignInAgain": "یہ اکاؤنٹ حذف کیا جا رہا ہے۔ کسی دوسرے اکاؤنٹ سے سائن ان کریں، یا چند منٹ انتظار کر کے دوبارہ کوشش کریں۔",
-    "onboardingSetupTitle": "آپ کا 小蜗 سیٹ اپ ہو رہا ہے",
-    "onboardingSetupSubtitle": "小蜗 کو ذاتی بنانے کے لیے ذرا سا وقت دیں",
-    "onboardingSetupStepWorkspace": "آپ کا ورک اسپیس تیار کیا جا رہا ہے",
-    "onboardingSetupStepLanguage": "ٹرانسکرپشن کو آپ کی زبان کے مطابق بنایا جا رہا ہے",
-    "onboardingSetupStepMemory": "آپ کی میموری سیٹ اپ ہو رہی ہے",
-    "onboardingSetupStepDevices": "آپ کے آلات کنیکٹ کیے جا رہے ہیں",
-    "onboardingSetupStepPersonalize": "آپ کے تجربے کو ذاتی بنایا جا رہا ہے",
-    "onboardingRatingPromptTitle": "کیا آپ 小蜗 سے لطف اندوز ہو رہے ہیں؟",
-    "onboardingRatingPromptYes": "ہاں",
-    "onboardingRatingPromptNo": "نہیں",
     "partialRecording": "جزوی ریکارڈنگ",
     "importTranscriptFiles": "ٹرانسکرپٹ فائلیں",
     "importTranscriptFilesDescription": "SRT، VTT یا TXT ٹرانسکرپٹس، یا ان کی ZIP فائل منتخب کریں",
@@ -11384,14 +11344,7 @@
     "reviewProposalConflict": "Dream کی تجویز کے بعد یہ بدل گیا، اس لیے کچھ بھی لاگو نہیں کیا گیا۔",
     "itemLinkListTitle": "{count, plural, =0{کوئی آئٹم نہیں} =1{1 آئٹم} other{{count} آئٹمز}}",
     "paywallRecommended": "تجویز کردہ",
-    "paywallNoPlans": "Plans aren't available right now. Try again in a minute.",
-    "paywallOtherPlans": "تمام پلان دیکھیں",
-    "paywallComparePlans": "پلان دیکھیں",
-    "paywallYourPlan": "آپ کا پلان",
     "paywallNotNow": "ابھی نہیں",
-    "paywallTryAgain": "Try again",
-    "paywallManageBilling": "Manage billing",
-    "paywallLoadError": "Couldn't load plans. Check your connection and try again.",
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
@@ -11434,44 +11387,7 @@
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
     "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
-    "paywallOutlineHeadline": "اب ایک لفظ بھی نہ چھوڑیں۔",
     "billingRecurringPrice": "{price}{interval, select, year{/سال} other{/مہینہ}}",
-    "billingTrialPrice": "{days} دن مفت، پھر {price}{interval, select, year{/سال} other{/مہینہ}}",
-    "paywallTrialBrand": "Omi Pro",
-    "paywallTrialHeadline": "آپ کا مفت ٹرائل کیسے کام کرتا ہے یہ یہاں ہے۔",
-    "paywallTrialSlideSummariesTitle": "Unlimited خلاصے، ہمیشہ کے لیے محفوظ",
-    "paywallTrialSlideSummariesBody": "ہر گفتگو اگلے اقدامات کے ساتھ ایک صاف خلاصہ بن جاتی ہے، تاکہ کچھ بھی چھوٹ نہ جائے۔",
-    "paywallTrialSlideTranscriptionTitle": "بہترین ٹرانسکرپشن",
-    "paywallTrialChipDetails": "مزید تفصیلات پکڑتا ہے",
-    "paywallTrialChipSpeakers": "بولنے والوں کی پہچان کرتا ہے",
-    "paywallTrialChipNoise": "شور والے کمروں میں کام کرتا ہے",
-    "paywallTrialChipAccents": "لہجوں کو سنبھالتا ہے",
-    "paywallTrialChipJargon": "آپ کی اصطلاحات اور ناموں کو جانتا ہے",
-    "paywallTrialSlideSpeakersTitle": "بولنے والوں کے نام، خودکار طور پر پتہ لگائے گئے",
-    "paywallTrialSlideAskTitle": "Unlimited سوالات، ہر گفتگو میں",
-    "paywallTrialBubbleFollowUp": "اس میٹنگ سے ایک فالو اپ ای میل کا مسودہ تیار کریں۔",
-    "paywallTrialBubbleConflicts": "کیا منگل کو جان نے جو کہا اس سے کوئی تضاد ہے؟",
-    "paywallTrialBubbleBlockers": "ایسی کوئی بھی چیز تلاش کریں جو ہمیں سست کر سکتی ہے۔",
-    "paywallTrialSlideAppsTitle": "آپ کی پسندیدہ ایپس کے ساتھ کام کرتا ہے",
-    "paywallTrialTodayTitle": "آج",
-    "paywallTrialTodayBody": "Pro میں سب کچھ کھلا ہے۔",
-    "paywallTrialFreeDaysTitle": "+ {days} دن مفت",
-    "paywallTrialFreeDaysBody": "{days} دن Omi Pro، ہماری طرف سے۔",
-    "paywallTrialInDaysTitle": "{days} دنوں میں",
-    "paywallTrialEndsBody": "ٹرائل ختم ہو جائے گا۔ اگر آپ منسوخ نہیں کرتے تو آپ سے چارج کیا جائے گا۔",
-    "paywallTrialFeatureModels": "جدید ترین AI ماڈلز",
-    "paywallTrialProofLabel": "لوگ کیا کہتے ہیں",
-    "paywallTrialFeatureAsk": "Unlimited Ask 小蜗",
-    "paywallTrialBilledMonthly": "ماہانہ بل کیا جائے گا",
-    "paywallTrialBilledYearly": "سالانہ بل کیا جائے گا",
-    "paywallTrialCta": "{price} میں شروع کریں",
-    "paywallTrialCodeHint": "Omi Pro کوڈ ہے؟ اسے اگلی اسکرین پر درج کریں۔",
-    "paywallTrialCancelNote": "کسی بھی وقت منسوخ کریں۔ کوئی فیس نہیں، کوئی جرمانہ نہیں۔",
-    "paywallMonthlyFallbackTitle": "پورے سال کے لیے ابھی تیار نہیں؟",
-    "paywallMonthlyFallbackTrialBody": "اس کے بجائے ماہانہ سے شروع کریں۔ وہی {days} دن مفت، پھر {price} ماہانہ۔ کسی بھی وقت منسوخ کریں۔",
-    "paywallMonthlyFallbackTrialCta": "ماہانہ مفت آزمائیں",
-    "paywallTrialStarted": "Omi Pro کا آپ کا {days} روزہ مفت ٹرائل شروع ہو گیا ہے۔",
-    "paywallCancelAnytime": "کسی بھی وقت منسوخ کریں۔",
     "connectAnAgent": "ایجنٹ کو جوڑیں",
     "connectAnAgentSubtitle": "Claude، ChatGPT، Codex یا کسی بھی ایجنٹ کے لیے سیٹ اپ پرامپٹ حاصل کریں",
     "syncCardSyncingAmount": "{amount} آڈیو سنک ہو رہا ہے",
@@ -11655,7 +11571,7 @@
     "onDeviceModelInstalled": "انسٹال شدہ · {size}",
     "onDeviceModelUnsupported": "اس فون پر ابھی دستیاب نہیں",
     "onDeviceSetupKeepRecording": "ڈاؤن لوڈ کے دوران ریکارڈنگ جاری رکھیں۔ کچھ بھی اس کا انتظار نہیں کرتا۔",
-    "onDeviceSetupAudioStays": "ٹرانسکرائب ہونے تک آڈیو آپ کے فون پر ہی رہتی ہے۔",
+    "onDeviceSetupAudioStays": "آپ کے فون پر آڈیو متن میں تبدیل ہوتی ہے: پہلے سسٹم کا صوتی ان پٹ (جو انٹرنیٹ استعمال کر سکتا ہے)، پھر آلے پر موجود ماڈل۔",
     "onDeviceWifiOnly": "صرف Wi-Fi پر ڈاؤن لوڈ کریں",
     "onDeviceDownloadModel": "اسپیچ ماڈل ڈاؤن لوڈ کریں",
     "onDeviceScheduleTitle": "کب ٹرانسکرائب کریں",
@@ -11777,15 +11693,9 @@
     "deviceOnboardingAskNowTitle": "اپنا سوال پوچھیں",
     "deviceOnboardingAskNowSubtitle": "بلند آواز میں کہیں۔ 小蜗 سن رہا ہے۔",
     "deviceOnboardingPressAgainHint": "ہو گیا؟ بھیجنے کے لیے بٹن دوبارہ دبائیں۔",
-    "trialUpsellTitle": "Omi Pro کو {days} دن مفت آزمائیں",
-    "trialUpsellCardNote": "شروع کرنے کے لیے کارڈ شامل کریں۔ آج آپ کچھ ادا نہیں کریں گے۔",
-    "trialUpsellRenewalTerms": "{days} دن بعد، اگر آپ پہلے منسوخ نہ کریں تو نیچے دی گئی قیمت پر آپ کا ادا شدہ منصوبہ شروع ہو جائے گا۔ ترتیبات میں، پھر منصوبہ اور استعمال میں منسوخ کریں۔",
-    "trialUpsellClaim": "میرا {days} دن کا ٹرائل لیں",
-    "settingsUpgradeTrialSubtitle": "اپنا {days} دن کا مفت ٹرائل شروع کریں",
     "pairingPowerOnTitle": "اپنا 小蜗 آن کریں",
     "pairingPowerOnSubtitle": "بٹن ایک بار دبائیں اور فون کے قریب رکھیں۔",
     "walkthroughBackgroundRecordingNote": "بس اتنا ہی۔ 小蜗 پس منظر میں آپ کی گفتگو ریکارڈ کرتا رہے گا۔",
-    "noThanks": "نہیں، شکریہ",
     "recapInTheBackground": "پس منظر میں",
     "retentionOfferAccept": "{percent}% رعایت کے ساتھ رہیں",
     "retentionOfferBody": "رہیں اور ہر ماہ {price} ادا کریں، اگلے {months} مہینے۔",
@@ -12187,7 +12097,6 @@
     "finishFailed": "درخواست مکمل نہیں ہو سکی۔ آپ کی آڈیو محفوظ ہے۔",
     "micBlockedCannotRecord": "ریکارڈ کرنے کے لیے مائیکروفون کی اجازت دیں۔",
     "couldNotStartRecording": "ریکارڈنگ شروع نہیں ہو سکی۔",
-    "restorePurchasesFailed": "آپ کے پلان کی تصدیق نہیں ہو سکی۔",
     "firmwareCheckFailed": "اپ ڈیٹ کی جانچ نہیں ہو سکی۔",
     "conversationStillPublic": "یہ ابھی بھی لنک کے ذریعے شیئر ہے۔",
     "goalSaveFailed": "آپ کا ہدف محفوظ نہیں ہو سکا۔",
@@ -12229,12 +12138,6 @@
     "quietPayerTitle": "5 دن سے کوئی ریکارڈنگ نہیں",
     "quietPayerMessage": "اپنا 小蜗 چیک کریں۔",
     "quietPayerCheck": "چیک کریں",
-    "playManageSubscription": "سبسکرپشن کا انتظام کریں",
-    "playBilledByGoogle": "Google Play کے ذریعے بل کیا جاتا ہے",
-    "playPurchasePending": "آپ کی ادائیگی زیر التواء ہے۔ Google Play کی تصدیق ہوتے ہی Omi Pro شروع ہو جائے گا۔",
-    "playPurchaseOtherAccount": "یہ Google Play خریداری کسی دوسرے 小蜗 اکاؤنٹ کی ہے۔",
-    "playPurchaseNotConfirmed": "ہم ابھی آپ کی خریداری کی تصدیق نہیں کر سکے۔ ہم خود بخود دوبارہ کوشش کریں گے۔",
-    "playRenewalTerms": "منسوخ کرنے تک دکھائی گئی قیمت پر خودکار طور پر تجدید ہوتی ہے۔ Google Play میں کسی بھی وقت انتظام یا منسوخ کریں۔",
     "playPaidAppUnavailable": "Android پر دستیاب نہیں",
     "pageNotAvailableInApp": "یہ صفحہ ایپ میں دستیاب نہیں ہے۔",
     "shopOrderPlacedCheckEmail": "آرڈر دے دیا گیا۔ تصدیق کے لیے اپنی ای میل دیکھیں۔",
@@ -12299,32 +12202,27 @@
     "pairingHavingTrouble": "پریشانی ہو رہی ہے؟",
     "deviceNotUploading": "اپ لوڈ نہیں ہو رہا",
     "permissionPrimingBlocked": "یہ سیٹنگز میں بند ہے۔ اسے استعمال کرنے کے لیے وہاں آن کریں۔",
-    "localAudioKeepRecent": "گزشتہ 7 دن",
     "permissionPrimingLocationCta": "لوکیشن کی اجازت دیں",
     "pairingConnecting": "کنیکٹ ہو رہا ہے…",
     "pairingLookingForOmi": "آپ کا 小蜗 تلاش کیا جا رہا ہے…",
     "uploadsSafeOnPhone": "{count, plural, =1{1 ریکارڈنگ اس فون پر محفوظ ہے۔ 小蜗 خودکار طور پر دوبارہ کوشش کرے گا۔} other{{count} ریکارڈنگز اس فون پر محفوظ ہیں۔ 小蜗 خودکار طور پر دوبارہ کوشش کرے گا۔}}",
     "firstMemoryCouldNotStart": "小蜗 سننا شروع نہیں کر سکا۔ آپ ابھی اسے چھوڑ سکتے ہیں۔",
     "playbackSpeedChange": "رفتار کو {speed} پر تبدیل کریں",
-    "localAudioKeepAlways": "ہمیشہ",
     "deviceOnboardingDoubleTapMute": "میوٹ / ان میوٹ",
     "consentPromisesTitle": "آپ کی گفتگو آپ ہی کی رہتی ہے",
     "firstMemoryGotYourVoice": "آپ کی آواز پہچان لی گئی",
-    "paywallTrialPerMonth": "{price}/ماہ",
     "firstMemoryKeepTalking": "بات کرتے رہیں…",
     "pairingPickerClosed": "پیئرنگ ونڈو بند کر دی گئی۔",
     "syncCardNoNewRecordings": "سنک کرنے کے لیے کوئی نئی ریکارڈنگ نہیں",
-    "localAudioKeepRecentConfirmTitle": "صرف گزشتہ 7 دن رکھیں؟",
+    "localAudioKeepDaysConfirmTitle": "صرف گزشتہ {days} دن رکھیں؟",
     "pairingSetupFailed": "سیٹ اپ مکمل نہیں ہوا۔ اپنی ڈیوائس کو فون کے قریب رکھیں اور دوبارہ کوشش کریں۔",
     "consentPromiseOpenSource": "小蜗 اوپن سورس ہے، اس لیے کوئی بھی دیکھ سکتا ہے کہ یہ کیا کرتا ہے۔",
     "deviceCatchUpFromOmi": "آپ کے 小蜗 سے",
-    "paywallTrialSavePercent": "{percent}% بچائیں",
     "localAudioKeepDays": "{days} دن",
     "permissionPrimingNotificationsSample": "Sam کے ساتھ آپ کی چیٹ: بھیجنے کے لیے 3 فالو اپس",
     "firstMemoryListeningDevice": "آپ کے 小蜗 کے ذریعے سن رہا ہے",
     "permissionPrimingBackgroundTitle": "小蜗 کو پس منظر میں کام کرنے دیں",
     "deviceAlsoCatchingUp": "آپ کے 小蜗 سے بھی منتقل ہو رہا ہے",
-    "localAudioKeepCurrentSubtitle": "آپ کی موجودہ سیٹنگ۔ اسے تبدیل کرنے کے لیے نیچے ایک انتخاب کریں۔",
     "firstMemoryFreeTalkDevice": "بس بات کریں۔ آپ کا 小蜗 پہلے ہی سن رہا ہے، کسی بٹن کی ضرورت نہیں۔",
     "deviceOnboardingSkipStep": "یہ مرحلہ چھوڑ دیں",
     "consentPromiseNoTraining": "ہمارے AI پارٹنرز آپ کی گفتگو سے اپنے ماڈلز کو تربیت نہیں دیتے۔",
@@ -12335,7 +12233,7 @@
     "uploadsNotGoingThrough": "اپ لوڈ نہیں ہو رہے",
     "pairingAddDeviceHint": "اپنی ڈیوائس آن کریں اور اسے فون کے قریب رکھیں، پھر ڈیوائس شامل کریں پر ٹیپ کریں۔",
     "pairingAddDevice": "ڈیوائس شامل کریں",
-    "localAudioKeepRecentConfirmMessage": "7 دن سے پرانا آڈیو اس فون سے ہٹا دیا جائے گا۔ آپ کی گفتگوئیں برقرار رہیں گی، اور 小蜗 کے کلاؤڈ میں محفوظ آڈیو بھی وہیں رہے گا۔",
+    "localAudioKeepDaysConfirmMessage": "{days} دن سے پرانا آڈیو اس فون سے ہٹا دیا جائے گا۔ آپ کی گفتگوئیں برقرار رہیں گی، اور 小蜗 کے کلاؤڈ میں محفوظ آڈیو بھی وہیں رہے گا۔",
     "speakerClipPlay": "{time} پر کلپ چلائیں",
     "syncDetailsCouldNotUpload": "اپ لوڈ نہیں ہو سکا",
     "firstMemoryFreeTalkPhone": "بس بات کریں۔ فی الحال 小蜗 آپ کے فون کے ذریعے سن رہا ہے۔",
@@ -12343,7 +12241,6 @@
     "deviceUploadingQueue": "{duration} اپ لوڈ ہو رہا ہے",
     "voiceProfileRecordingInProgress": "小蜗 ابھی ایک گفتگو ریکارڈ کر رہا ہے۔ پہلے اسے مکمل کریں، پھر 小蜗 کو اپنی آواز سکھانے کے لیے واپس آئیں۔",
     "speakerClipStop": "کلپ روکیں",
-    "localAudioKeepAlwaysSubtitle": "ہر ریکارڈنگ اس فون پر رہتی ہے۔",
     "firstMemoryTranscriptPlaceholder": "آپ کی باتیں بولتے وقت یہاں نظر آئیں گی۔",
     "pairingPickerUnavailable": "پیئرنگ ونڈو نہیں کھل سکی۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
     "pairingLookingForDevice": "آپ کی ڈیوائس تلاش کی جا رہی ہے…",
@@ -12359,7 +12256,6 @@
     "permissionPrimingLocationBody": "小蜗 ہر گفتگو کی جگہ نوٹ کرتا ہے تاکہ آپ بعد میں جگہ کے لحاظ سے اسے تلاش کر سکیں۔ آپ اسے کسی بھی وقت سیٹنگز میں تبدیل کر سکتے ہیں۔",
     "deviceOnboardingEndConversationSaved": "محفوظ ہو گیا۔ نئی گفتگو شروع ہو گئی۔",
     "permissionPrimingNotificationsCta": "اطلاعات کی اجازت دیں",
-    "localAudioKeepUntilDeleted": "جب تک آپ حذف نہ کریں",
     "pairingHoldCloseTitle": "小蜗 کو اپنے فون کے قریب رکھیں",
     "consentPromiseDeleteAnytime": "کسی بھی گفتگو یا اپنا تمام ڈیٹا کسی بھی وقت حذف کریں۔",
     "permissionPrimingNotificationsTitle": "تیار ہوتے ہی فالو اپس حاصل کریں",
@@ -12414,7 +12310,6 @@
     "recapNotifyBody": "小蜗 آپ کے دن کا خلاصہ پیش کرتا ہے: اہم لمحات، فیصلے اور کام۔ ہر خلاصہ تیار ہوتے ہی موصول کرنے کے لیے اطلاعات آن کریں۔",
     "recapNotifyAllow": "نوٹیفکیشنز آن کریں",
     "livePreviewLiveTextReason": "جب آپ بولتے ہیں تو اپنے الفاظ کو ظاہر ہوتے دیکھیں۔",
-    "paywallTrialFirstChargeOn": "آج شروع کرنے پر، پہلی ادائیگی تقریباً {date}",
     "storageDeleteFromPhone": "اس فون سے حذف کریں",
     "storageDeleteFromOmi": "اپنے 小蜗 سے حذف کریں",
     "storageDeletePhoneTitle": "اس فون سے {duration} حذف کریں؟",
@@ -12569,5 +12464,9 @@
     "guidedVoiceExperience": "{part, select, unavailable{Voice transcription is unavailable right now. Type your answer instead.} type{Type Your Answer Instead} typing{Your answer} heard{Here's what I heard} transcribing{Got it, transcribing…} confirm{Use This Answer} answer{Save Answer} retry{Try Speaking Again} title{Here's what I'll remember} question{What should I focus on this week?} fallback{I’ll use these to help you.} thinking{Thinking about your answers…} failed{We couldn't transcribe that answer. You can type it instead or try speaking again.} engine{The microphone couldn't start. Try again or type your answer instead.} retryTranscription{Retry transcription} namePrompt{My name is ___, and I usually ___.} other{}}",
     "speakerTagPromptProgress": "{current}/{total}",
     "voiceIntroduction": "{part, select, title{Let 小蜗 get to know you} intro{Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell 小蜗 more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
-    "phoneMicRecording": "فون مائیک سے ریکارڈنگ"
+    "phoneMicRecording": "فون مائیک سے ریکارڈنگ",
+    "whisperBackupModelLabel": "Whisper بیک اپ ماڈل",
+    "whisperBackupModelHint": "whisper سے ٹرانسکرائب کرنے کے لیے tiny کے علاوہ کوئی سائز منتخب کریں۔",
+    "useHeadsetMicRecording": "بلوٹوتھ ہیڈسیٹ سے ریکارڈ کریں",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }

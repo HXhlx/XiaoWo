@@ -44,15 +44,11 @@ void main() {
   });
 
   group('free cap sheet', () {
-    testWidgets('Omi Pro comes first and each choice is returned', (tester) async {
+    testWidgets('the transcribe-on-phone choice is returned', (tester) async {
       final choices = <FreeCapChoice>[];
       await tester.pumpWidget(_app(FreeCapSheet(capMinutes: 300, onChoice: choices.add)));
-      final upgrade = tester.getTopLeft(find.byKey(const Key('free_cap_upgrade')));
-      final phone = tester.getTopLeft(find.byKey(const Key('free_cap_phone')));
-      expect(upgrade.dy, lessThan(phone.dy));
-      await tester.tap(find.byKey(const Key('free_cap_upgrade')));
       await tester.tap(find.byKey(const Key('free_cap_phone')));
-      expect(choices, [FreeCapChoice.upgrade, FreeCapChoice.transcribeOnPhone]);
+      expect(choices, [FreeCapChoice.transcribeOnPhone]);
     });
 
     test('only a free plan at the cap is eligible', () {
@@ -88,8 +84,9 @@ void main() {
   });
 
   group('on-phone banner', () {
-    test('shows only for a free plan transcribing on the phone', () {
-      expect(showOnPhoneBanner(transcribingOnPhone: true, usage: _usage()), isTrue);
+    test('never shows: this fork has no purchase surface to upsell', () {
+      // This fork sells no plan (David, 2026-11): the upsell banner never appears.
+      expect(showOnPhoneBanner(transcribingOnPhone: true, usage: _usage()), isFalse);
       expect(showOnPhoneBanner(transcribingOnPhone: false, usage: _usage()), isFalse);
       expect(showOnPhoneBanner(transcribingOnPhone: true, usage: _usage(plan: PlanType.unlimited)), isFalse);
       expect(showOnPhoneBanner(transcribingOnPhone: true, usage: UsageProvider()), isFalse);

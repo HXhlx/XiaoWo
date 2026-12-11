@@ -177,8 +177,7 @@ set or drop `changes_not_sent_for_review` in the `android-prod-internal` Play
 block of `codemagic.yaml` to match (and regenerate the workflow-contract
 fixture digests), and update the tests that pin the mode
 (`test_check_release_process_guards.py`, `app/scripts/mobile_store_promote_test.py`,
-`app/scripts/mobile_daily_train_test.py`,
-`backend/tests/unit/test_mobile_rollout_brake.py`). Turning it off lets the
+`app/scripts/mobile_daily_train_test.py`). Turning it off lets the
 train stage and ladder production automatically again; `android-internal-auto`
 needs no change.
 

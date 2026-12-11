@@ -1,0 +1,26 @@
+{
+  "reason_commit": "ac6cdbdbfff9cfe7e4830f864d2ed664ed987c53",
+  "retirements": [
+    {
+      "kind": "repinned_definition",
+      "commit": "ac6cdbdbfff9cfe7e4830f864d2ed664ed987c53",
+      "path": "contracts/spine/revision-scope.json",
+      "reason": "小蜗 fork 删除 Python 后端后，同一提交 ac6cdbdbff 改写了这份不可变定义（去掉 backend 路径、重排 scaffolding）。当前内容的 sha256 作为重新固定的定义记于此，检查据此放行，定义之后不可再变。",
+      "sha256": "a7c8a20908ffae3973873cad7436d0049b33eecc4555304ab5c4152ed55c105e"
+    },
+    {
+      "kind": "unregistered_path",
+      "commit": "ac6cdbdbfff9cfe7e4830f864d2ed664ed987c53",
+      "path": "backend/testing/e2e/test_client_compat_replay.py",
+      "reason": "小蜗 fork 删除了 Python 后端，该 spine 注册文件随之被删。此记录注销它的登记；仅当该路径确实不存在时放行。"
+    },
+    {
+      "kind": "revised_oracle",
+      "commit": "80ba45b4e33379a6e1bc95aebe31089905e5f9fd",
+      "path": "app/test/spine/c1_composition_test.dart",
+      "before": "4e2960b7a60adab526e0a0b661a137665c00be45aafc54cfd18c699c08df40ec",
+      "after": "87c1a176bfba2342d281d4f6cb8b13fba389ddc179fd3c7557eb9618b048746c",
+      "reason": "X2 删掉 geolocator 后，C1 合同的测试夹具不能再 import package:geolocator/geolocator.dart；改用 omi 自带的 LocationPermission（经 conversation_location_capture.dart re-export）。只删这一行 import，断言与 pending marker 全不变。"
+    }
+  ]
+}

@@ -170,6 +170,16 @@ class OnDeviceModelProgress {
   final double fraction;
 }
 
+/// Whether the shared SenseVoice model is being fetched right now (or a download
+/// was just decided and is about to start). While true, waiting recordings must
+/// not auto-upload: the backend's ASR chain would fall past the still-missing
+/// SenseVoice to whisper and mint hallucinated conversations (B3 D-B3-1). The
+/// uploader queues them and drains once the model is on disk. Both download
+/// entry points (settings and [OnDeviceSttPreparer]) set this around their fetch.
+abstract final class SenseVoiceDownload {
+  static bool inProgress = false;
+}
+
 /// Downloads all files of [channelId]'s model into the app's models dir,
 /// reporting per-file progress. Throws [HttpException] on total failure
 /// (every mirror refused). Returns total bytes downloaded.

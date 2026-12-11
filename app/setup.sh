@@ -5,7 +5,7 @@
 # Prerequisites (stable versions, use these or higher):
 #
 # Common for all developers:
-# - Flutter SDK (v3.44.5)
+# - Flutter SDK (v3.47.9)
 # - Opus Codec: https://opus-codec.org
 #
 # For iOS Developers:
@@ -29,7 +29,7 @@ echo "👋 Yo folks! Welcome to the OMI Mobile Project - We're hiring! Join us o
 echo "Prerequisites (stable versions, use these or higher):"
 echo ""
 echo "Common for all developers:"
-echo "- Flutter SDK (v3.44.5)"
+echo "- Flutter SDK (v3.47.9)"
 echo "- Opus Codec: https://opus-codec.org"
 echo ""
 echo "For iOS Developers:"
@@ -366,9 +366,9 @@ function check_ios_prerequisites() {
   local flutter_version
   flutter_version=$(flutter --version 2>/dev/null | grep -oE '^Flutter [0-9]+\.[0-9]+\.[0-9]+' | awk '{print $2}')
   if [[ -z "$flutter_version" ]]; then
-    missing+=("Flutter SDK (v3.44.5 or later) — install from https://docs.flutter.dev/get-started/install")
-  elif ! _version_at_least "$flutter_version" "3.44.5"; then
-    missing+=("Flutter ${flutter_version} found, but v3.44.5 or later is required — run: flutter upgrade")
+    missing+=("Flutter SDK (v3.47.9 or later) — install from https://docs.flutter.dev/get-started/install")
+  elif ! _version_at_least "$flutter_version" "3.47.9"; then
+    missing+=("Flutter ${flutter_version} found, but v3.47.9 or later is required — run: flutter upgrade")
   fi
 
   if ! command -v xcodebuild &>/dev/null; then

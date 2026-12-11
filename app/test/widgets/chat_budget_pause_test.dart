@@ -4,15 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/models/plan_storefront.dart';
 import 'package:omi/pages/chat/widgets/chat_budget_pause.dart';
-import 'storefront_plans_content_test.dart' show pumpSheet, capture;
+import '../support/sheet_render.dart' show pumpSheet, capture;
 
 void main() {
-  testWidgets('chat pause renders backend copy and upgrade without a send action', (tester) async {
+  testWidgets('chat pause renders backend copy without a send action', (tester) async {
     for (final plan in ['basic', 'plus', 'operator', 'architect']) {
-      final raw = jsonDecode(File('test/fixtures/chat_at_cap_$plan.json').readAsStringSync())
-          as Map<String, dynamic>;
+      final raw = jsonDecode(File('test/fixtures/chat_at_cap_$plan.json').readAsStringSync()) as Map<String, dynamic>;
       final state = ChatAtCap.fromJson(raw);
-      var upgraded = false;
       await pumpSheet(tester,
           title: null,
           content: Padding(
@@ -22,7 +20,7 @@ void main() {
               const Spacer(),
               const Text('What were the highlights of my day?'),
               const SizedBox(height: 24),
-              ChatPauseCard(state: state, onUpgrade: () => upgraded = true),
+              ChatPauseCard(state: state),
               const SizedBox(height: 24),
             ]),
           ));
@@ -31,11 +29,6 @@ void main() {
       expect(find.text(state.resetLine), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
       await capture(tester, '020-mobile-ios-chat-at-cap-$plan.png');
-      if (state.upgradeLabel != null) {
-        await tester.tap(find.text(state.upgradeLabel!));
-        await tester.pump();
-        expect(upgraded, isTrue);
-      }
       expect(tester.takeException(), isNull);
     }
   });

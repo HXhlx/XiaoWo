@@ -20,6 +20,7 @@ import 'package:omi/services/experiments/wal_source_positions.dart';
 import 'package:omi/services/on_device/on_device_usage.dart';
 import 'package:omi/services/sockets/listen_client_state.dart';
 import 'package:omi/services/sockets/on_device_apple_provider.dart';
+import 'package:omi/services/sockets/on_device_live_provider.dart';
 import 'package:omi/services/sockets/on_device_whisper_provider.dart';
 import 'package:omi/services/sockets/pure_socket.dart';
 import 'package:omi/services/sockets/transcription_service.dart';
@@ -784,6 +785,25 @@ class TranscriptSocketServiceFactory {
             transcoder: transcoder,
           ),
           sttProvider: OnDeviceAppleProvider(language: config.language ?? 'en'),
+          onDeviceUsage: usage,
+        );
+      }
+
+      // Android: live transcription now prefers the shared SenseVoice recognizer
+      // (default + shared model/worker with the embedded backend), falling back
+      // to whisper.cpp [OnDeviceWhisperProvider] for an explicitly picked
+      // whisper size, a low-memory phone, or when only a whisper model is on
+      // disk (owner decision 2026-12-09). Its model is resolved per window, so a
+      // SenseVoice-only setup needs no config.url.
+      if (Platform.isAndroid) {
+        return PurePollingSocket(
+          config: AudioPollingConfig(
+            bufferDuration: const Duration(seconds: 5),
+            minBufferSizeBytes: sampleRate * 2,
+            serviceId: config.provider.name,
+            transcoder: transcoder,
+          ),
+          sttProvider: OnDeviceLiveProvider(language: config.language ?? 'en'),
           onDeviceUsage: usage,
         );
       }

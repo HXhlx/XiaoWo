@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -85,7 +84,7 @@ void main() {
     expect(gateway.refreshCalls, 2);
   });
 
-  test('observed Firebase user events cannot unlock a terminal session', () async {
+  test('observed user events cannot unlock a terminal session', () async {
     final gateway = _FakeTokenGateway();
     final service = _service(gateway);
 
@@ -169,7 +168,7 @@ void main() {
     expect(gateway.signOutCalls, 1);
   });
 
-  test('missing Firebase user is distinct and clears only cached auth', () async {
+  test('missing user is distinct and clears only cached auth', () async {
     SharedPreferencesUtil().authToken = 'stale';
     SharedPreferencesUtil().tokenExpirationTime = 99;
     final gateway = _FakeTokenGateway(user: null);
@@ -183,9 +182,9 @@ void main() {
     expect(SharedPreferencesUtil().tokenExpirationTime, 0);
   });
 
-  test('terminal Firebase error is typed and telemetry contains only safe context', () async {
+  test('terminal token error is typed and telemetry contains only safe context', () async {
     final events = <_TelemetryEvent>[];
-    final gateway = _FakeTokenGateway(error: FirebaseAuthException(code: 'user-disabled'));
+    final gateway = _FakeTokenGateway(error: const AuthTokenTerminalException('user-disabled'));
     final service = _service(
       gateway,
       recordTelemetry: (name, properties) => events.add(_TelemetryEvent(name, properties)),

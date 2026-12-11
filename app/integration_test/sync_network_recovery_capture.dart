@@ -415,7 +415,7 @@ Future<void> main() async {
     'authToken': _token,
     'tokenExpirationTime': DateTime.now().add(const Duration(hours: 1)).millisecondsSinceEpoch,
     'autoSyncOfflineRecordings': true,
-    'autoRemoveSyncedCopies': false,
+    'localAudioRetentionDays': 30,
   });
   await SharedPreferencesUtil.init();
   AuthService.installLocalHarnessTokenGateway(_FixtureAuth());

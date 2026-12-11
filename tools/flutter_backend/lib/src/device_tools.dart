@@ -62,6 +62,31 @@ const List<DeviceToolSpec> deviceToolCatalog = [
       'required': ['type'],
     },
   ),
+  // Android screen reading. Names, arguments and the `accessibility_disabled`
+  // → `open_accessibility_settings` hand-off mirror
+  // `app/lib/services/device_tools/device_tool_surface.dart`; this catalog is
+  // only what the backend offers the model, the app answers the `tool:` frame.
+  // Before 2026-12-10 the catalog held neither, so `_sendChatMessage` dropped
+  // the names the Android client declared and `read_screen` never reached the
+  // model at all (real-device defect D-B6-2).
+  DeviceToolSpec(
+    name: 'read_screen',
+    description:
+        "Read the current screen's visible text and interactive elements as a structured tree. "
+        'Use when the user asks about what is on the screen or about another app.',
+    inputSchema: {
+      'type': 'object',
+      'properties': {
+        'maxNodes': {'type': 'number', 'description': 'Maximum nodes to return (default 400).'},
+      },
+      'required': <String>[],
+    },
+  ),
+  DeviceToolSpec(
+    name: 'open_accessibility_settings',
+    description: 'Open the system accessibility settings so the user can enable the XiaoWo screen-reading service.',
+    inputSchema: {'type': 'object', 'properties': <String, dynamic>{}, 'required': <String>[]},
+  ),
 ];
 
 /// The in-flight device tool calls of one backend. Call ids are registered
@@ -133,6 +158,13 @@ String toolProtocolPrompt(List<DeviceToolSpec> tools) {
 /// `{...}` block that decodes into a map with a string `tool`. Null when the
 /// model answered in natural language (or emitted unusable JSON) — the
 /// caller treats that text as the final answer.
+///
+/// The prompt asks for the nested `{"tool": ..., "arguments": {...}}` shape,
+/// but real on-device models also emit FLAT arguments at the top level
+/// (`{"tool": "search_conversations", "query": "看牙医", "limit": 5}`). B7c
+/// evidence (D-B7c-5) shows exactly that: the nested-only parse dropped the
+/// query to `{}`, the tool searched for nothing, and the assistant answered
+/// "没完全理解". Accept flat args when `arguments` is absent or not a Map.
 Map<String, dynamic>? parseToolCall(String text) {
   final block = _firstBalancedObject(text);
   if (block == null) return null;
@@ -143,11 +175,18 @@ Map<String, dynamic>? parseToolCall(String text) {
     return null;
   }
   if (decoded is! Map || decoded['tool'] is! String) return null;
+  final tool = decoded['tool'] as String;
   final args = decoded['arguments'];
-  return {
-    'tool': decoded['tool'] as String,
-    'arguments': args is Map ? Map<String, dynamic>.from(args) : <String, dynamic>{},
-  };
+  if (args is Map) {
+    return {'tool': tool, 'arguments': Map<String, dynamic>.from(args)};
+  }
+  // Flat shape: every top-level entry except `tool`/`arguments` is an argument.
+  final flat = <String, dynamic>{};
+  for (final entry in decoded.entries) {
+    if (entry.key == 'tool' || entry.key == 'arguments') continue;
+    flat['${entry.key}'] = entry.value;
+  }
+  return {'tool': tool, 'arguments': flat};
 }
 
 /// First `{...}` whose braces balance, ignoring braces inside JSON strings.

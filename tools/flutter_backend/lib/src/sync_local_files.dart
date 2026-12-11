@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:ffi';
+import 'dart:io' show Platform;
 import 'dart:isolate';
 import 'dart:typed_data';
 
@@ -106,11 +108,53 @@ typedef OpusFrameDecoder = Uint8List Function(Uint8List frame);
 /// Builds a fresh stateful decoder; one per audio stream.
 typedef OpusFrameDecoderFactory = OpusFrameDecoder Function();
 
+/// Loads the platform's native libopus. opus_dart's binding is per-isolate,
+/// so whoever first touches the decoder must initialize it: the Android app
+/// ships the same `libopus.so` its opus_flutter plugin opens, iOS links it
+/// into the process, and a Linux host test reads the system package. Dynamic:
+/// opus_dart's `initOpus` is typed against a conditional-import
+/// `DynamicLibrary`, so the platform handle is cast at the call.
+dynamic _openOpusLibrary() {
+  if (Platform.isIOS) return DynamicLibrary.process();
+  return DynamicLibrary.open(Platform.isAndroid ? 'libopus.so' : 'libopus.so.0');
+}
+
+bool _opusInitialized = false;
+
+void _ensureOpusInitialized() {
+  if (_opusInitialized) return;
+  // opus_dart's ApiObject is a per-isolate `late final`: a second `initOpus`
+  // throws LateInitializationError. The embedded backend shares the app's UI
+  // isolate, which already initialized it (main.dart `initOpus`); the blind
+  // re-init here threw and the from-segments WAL decode came back empty, so
+  // diarization produced no speakers (D-B7c-4). Probe the live binding first;
+  // only init when it is not yet bound on this isolate.
+  try {
+    opus_dart.getOpusVersion();
+    _opusInitialized = true;
+    return;
+  } on Error {
+    // LateInitializationError before any init: fall through and initialize.
+  } catch (_) {
+    // Any other probe failure also means "not initialized yet".
+  }
+  // opus_dart's `initOpus` resolves its parameter through a wasm/ffi
+  // conditional import, so the analyzer types it against wasm_ffi's
+  // DynamicLibrary; at runtime it is dart:ffi's, which fits. strict-casts
+  // cannot name the wasm type, hence the ignore.
+  // ignore: argument_type_not_assignable
+  opus_dart.initOpus(_openOpusLibrary());
+  _opusInitialized = true;
+}
+
 /// Default decoder backed by opus_dart's `SimpleOpusDecoder` (16k mono,
 /// matching the app's encoder). Constructing it touches the native opus
 /// library, so it is only ever built lazily inside this factory — pure-Dart
 /// tests inject a fake instead of ever calling this.
 OpusFrameDecoder defaultOpusFrameDecoderFactory() {
+  // The WAL decode runs in an Isolate.run worker with its own opus_dart
+  // binding; initialize there before the decoder touches it.
+  _ensureOpusInitialized();
   final decoder = opus_dart.SimpleOpusDecoder(sampleRate: 16000, channels: 1);
   // shortcut: asUint8List relies on little-endian hosts, when any LE target arrives
   return (frame) {
@@ -207,6 +251,12 @@ bool isHallucinationShaped(String text) {
 /// The gate: a filler-shaped transcript over room-level noise is dropped.
 bool isNoiseHallucination(Pcm16Energy energy, String text) =>
     isHallucinationShaped(text) && energy.meanAbs < kNoiseFloorMeanAbs;
+
+/// Whether a transcript carries no words at all: nothing but punctuation and
+/// whitespace. Same rule the on-device live provider applies (a `.`-only result
+/// from a silent window is not content). Independent of level, so a punctuated
+/// nothing over loud audio still never mints a conversation.
+bool hasNoWords(String text) => text.replaceAll(RegExp(r'[\p{P}\s]+', unicode: true), '').isEmpty;
 
 const _fillerLatin = {
   'yeah',
@@ -314,6 +364,23 @@ String walConversationId(String filename) {
     hash *= 0x100000001b3;
   }
   return 'sync-${hash.toRadixString(16)}';
+}
+
+/// The WAL recording start (epoch ms), parsed from the file name's trailing
+/// `_<timerStart>` (the app's `getFileNameByTimeStarts`, where timerStart is
+/// epoch seconds). The real device names a file `..._<epoch>.<micro>.bin`
+/// (e.g. `..._fs320_1796653026.425291.bin`): the epoch is whole seconds and a
+/// fractional microsecond tail follows before `.bin`. The tail is optional so
+/// older names with a bare integer epoch (`..._1796653026.bin`) still parse.
+/// Null when the name carries no parseable epoch — the merge then has no
+/// capture time and mints a new conversation, as an unparseable upload always
+/// could.
+DateTime? walRecordingStart(String filename) {
+  final m = RegExp(r'_(\d{9,13})(?:\.\d{1,9})?\.bin$').firstMatch(filename);
+  if (m == null) return null;
+  final seconds = int.tryParse(m.group(1)!);
+  if (seconds == null) return null;
+  return DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
 }
 
 int _indexOf(Uint8List haystack, List<int> needle, int from) {

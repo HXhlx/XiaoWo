@@ -36,7 +36,7 @@ class LocalBackendServer {
   /// location, the standalone server passes `FLUTTER_BACKEND_DB`.
   ///
   /// [localStt] maps provider card ids (`local-stt`, `local-whisper`,
-  /// `local-sensevoice`) to in-process STT surfaces; [localLlm] maps
+  /// `local-sensevoice`, `local-asr-system`) to in-process STT surfaces; [localLlm] maps
   /// `local-llm` to an in-process LLM surface; [localTts] maps the on-device
   /// TTS cards (`local-tts`, `local-tts-sherpa`) to their surfaces;
   /// [localDiar] / [localDenoise] are the `local-diar` / `local-denoise`
@@ -45,23 +45,31 @@ class LocalBackendServer {
   static Future<LocalBackendServer> start({
     required String dbPath,
     int port = 0,
+    // The app's retention setting, in days; null keeps the stored value (7 when none).
+    int? audioRetentionDays,
     Map<String, SttSurface>? localStt,
     Map<String, LlmSurface>? localLlm,
     Map<String, TtsSurface>? localTts,
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
+    VoiceprintSurface? localVoiceprint,
     Future<String> Function(String modelId, Uint8List jpeg, String prompt)? localScene,
     MemoryVectorIndex? vectorIndex,
+    List<double>? ownerVoiceprint,
   }) async {
     final file = File(dbPath);
     await file.parent.create(recursive: true);
     final db = LocalDb.open(dbPath);
     await db.migrate();
     db.setSetting('booted', DateTime.now().toIso8601String());
-    // Kept capture follows the 30-day local audio retention; finalize no
-    // longer drops it. The boot sweep only clears rows past that age.
-    ConversationStore(db).sweepConversationAudio(ConversationStore.conversationAudioRetention);
+    // Kept capture follows the app's retention setting ([audioRetentionDays]);
+    // a standalone backend with no setting uses 7. The boot sweep only clears
+    // rows past that age. An explicit [audioRetentionDays] replaces the stored
+    // one first, which is how the embedded app applies the setting at startup.
+    final store = ConversationStore(db);
+    if (audioRetentionDays != null) store.setAudioRetentionDays(audioRetentionDays);
+    store.sweepConversationAudioNow();
 
     final server = await shelf_io.serve(
       _handler(
@@ -72,8 +80,10 @@ class LocalBackendServer {
         localEmbed: localEmbed,
         localDiar: localDiar,
         localDenoise: localDenoise,
+        localVoiceprint: localVoiceprint,
         localScene: localScene,
         vectorIndex: vectorIndex,
+        ownerVoiceprint: ownerVoiceprint,
       ),
       InternetAddress.loopbackIPv4,
       port,
@@ -89,8 +99,10 @@ class LocalBackendServer {
     EmbedSurface? localEmbed,
     DiarSurface? localDiar,
     DenoiseSurface? localDenoise,
+    VoiceprintSurface? localVoiceprint,
     Future<String> Function(String modelId, Uint8List jpeg, String prompt)? localScene,
     MemoryVectorIndex? vectorIndex,
+    List<double>? ownerVoiceprint,
   }) => const Pipeline()
       .addMiddleware(logRequests())
       .addMiddleware(_cors())
@@ -105,10 +117,12 @@ class LocalBackendServer {
             localEmbed: localEmbed,
             localDiar: localDiar,
             localDenoise: localDenoise,
+            localVoiceprint: localVoiceprint,
             localScene: localScene,
             onFallback: (from, to, error) => print('llm fallback: $from -> $to ($error)'),
           ),
           vectorIndex: vectorIndex,
+          ownerVoiceprint: ownerVoiceprint,
         ).handler,
       );
 

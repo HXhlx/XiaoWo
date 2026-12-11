@@ -96,6 +96,31 @@ def git(root: Path, *args: str) -> str:
     ).stdout
 
 
+def _git_ref_exists(root: Path, ref: str) -> bool:
+    """Whether a remote ref is present, without failing on a missing one."""
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    result = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
+        cwd=root, env=env, capture_output=True, text=True,
+    )
+    return result.returncode == 0
+
+
+def resolve_base_ref(root: Path) -> str:
+    """First existing remote ref to compare against, in pre-push/base order.
+
+    ``PRE_PUSH_BASE_BRANCH`` (set by scripts/pre-push) wins when nonempty, then
+    ``origin/main`` (upstream), then ``origin/HEAD`` (this fork points it at
+    ``origin/xiaowo-main``). The upstream case keeps its exact prior behaviour.
+    """
+    base_branch = os.environ.get("PRE_PUSH_BASE_BRANCH", "").strip()
+    candidates = ([f"origin/{base_branch}"] if base_branch else []) + ["origin/main", "origin/HEAD"]
+    for ref in candidates:
+        if _git_ref_exists(root, ref):
+            return ref
+    return "origin/main"  # no candidate exists; keep the historical message
+
+
 def base_file(root: Path, base: str, path: str) -> str | None:
     if not git(root, "ls-tree", "--name-only", base, "--", path):
         return None
@@ -367,15 +392,16 @@ def check(root: Path, *, check_render: bool = True, as_of: date | None = None) -
     # committed baseline requires a merge-base for its shrink-only contract.
     touched = set(flags)
     removed_baseline_rows: dict[str, Any] = {}
+    base_ref = resolve_base_ref(root)
     try:
-        base_sha = git(root, "merge-base", "HEAD", "origin/main").strip()
+        base_sha = git(root, "merge-base", "HEAD", base_ref).strip()
         base_content = base_file(root, base_sha, REGISTRY_PATH)
         if base_content is None:
             raise ValueError(f"{REGISTRY_PATH} is absent at {base_sha}")
         base = load_base_registry(base_content)
         base_flags = {entry["key"]: entry for entry in base["flags"]}
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as error:
-        message = f"cannot load registry at merge-base with origin/main: {error}"
+        message = f"cannot load registry at merge-base with {base_ref}: {error}"
         if baseline_path.is_file() or root == ROOT.resolve():
             errors.append(message)
         else:

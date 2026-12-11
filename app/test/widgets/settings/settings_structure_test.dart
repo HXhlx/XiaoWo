@@ -17,6 +17,7 @@ import 'package:omi/providers/appearance_provider.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/ui/ui.dart';
+import 'package:omi/utils/analytics/analytics_manager.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
 /// The smaller Settings top level (2026-09-24): Account, Plan & Usage, Referral Program, the
@@ -107,9 +108,9 @@ const _pagesOfRows = {
 };
 
 String? _keyOf(Widget widget) => switch (widget.key) {
-  ValueKey<String>(:final value) => value,
-  _ => null,
-};
+      ValueKey<String>(:final value) => value,
+      _ => null,
+    };
 
 List<OmiSettingsRow> _rowsOnScreen(WidgetTester tester) =>
     tester.widgetList<OmiSettingsRow>(find.byType(OmiSettingsRow)).toList();
@@ -139,6 +140,13 @@ void main() {
       buildSignature: '',
     );
     await PlatformManager.initializeServices();
+    // The local analytics adapter is always present (PostHog was removed with
+    // the external SDKs, owner's 2026-12-09 decision). Production binds the
+    // identity at boot; do the same here so a settings page's pageOpened event
+    // delivers instead of queueing behind an unsettled identity and arming a
+    // 30 s retry timer that outlives the test.
+    await AnalyticsManager.init();
+    AnalyticsManager().bindIdentity('uid-1234567');
   });
 
   Future<void> pumpSheet(WidgetTester tester, {DeviceProvider? device}) async {
@@ -268,9 +276,7 @@ void main() {
           findsOneWidget,
           reason: '${entry.key} opens ${entry.value}',
         );
-        pageTitles[entry.value] = _rowsOnScreen(tester)
-            .map((r) => r.title)
-            .toList();
+        pageTitles[entry.value] = _rowsOnScreen(tester).map((r) => r.title).toList();
         record(1);
         await tester.tap(find.byType(OmiBackButton));
         await tester.pumpAndSettle();
@@ -294,8 +300,7 @@ void main() {
       };
       final movedOffSheet = [
         SettingsDestination.notifications,
-        SettingsDestination
-            .device, // only while connected; the stub is connected
+        SettingsDestination.device, // only while connected; the stub is connected
         SettingsDestination.transcription,
         SettingsDestination.conversationDisplay,
         SettingsDestination.conversationTimeout,

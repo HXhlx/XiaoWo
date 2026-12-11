@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/backend/http/api/tts.dart';
 import 'package:omi/backend/preferences.dart';
@@ -701,4 +702,108 @@ void main() {
     expect(playbackEvents(), hasLength(2));
     expect(playbackEvents().last['outcome'], 'played');
   });
+
+  group('the local TTS WAV plays through the PCM path (D-B6-6)', () {
+    // The on-device cards (system voice, Melo) return a complete WAV. Before
+    // the fix that WAV went to the MP3 decoder, which found no frames, created
+    // no AudioTrack and left playback silent — the "试听不发声" real-device bug.
+    late List<MethodCall> pcmCalls;
+    late List<MethodCall> mp3Calls;
+
+    setUp(() {
+      pcmCalls = [];
+      mp3Calls = [];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('com.omi/tts_pcm_player'),
+        (call) async {
+          pcmCalls.add(call);
+          return null;
+        },
+      );
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('com.omi/tts_mp3_decoder'),
+        (call) async {
+          mp3Calls.add(call);
+          throw PlatformException(code: 'decode_failed', message: 'MP3 prefix has no complete audio frame');
+        },
+      );
+    });
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(const MethodChannel('com.omi/tts_pcm_player'), null);
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(const MethodChannel('com.omi/tts_mp3_decoder'), null);
+    });
+
+    TtsAudioStream wavStream() {
+      final wav = oneSecondPcm16Wav();
+      return TtsAudioStream(
+        bytes: Stream<List<int>>.fromIterable([wav]),
+        contentLength: wav.length,
+        contentType: 'audio/wav',
+        cancel: () async {},
+      );
+    }
+
+    test('a WAV stream starts and feeds the PCM player without touching the MP3 decoder', () async {
+      final player = ProgressiveTtsPcmPlayer(NativePcmStreamPlayer());
+      final source = ProgressiveTtsAudioSource(wavStream());
+
+      final result = await player.play(source);
+
+      expect(result.started, isTrue, reason: 'the WAV must play, not decode to silence');
+      expect(result.transfer.state, ProgressiveTtsTransferState.completed);
+      expect(mp3Calls, isEmpty, reason: 'a WAV never reaches the MP3 decoder');
+      final start = pcmCalls.firstWhere((c) => c.method == 'start');
+      expect(start.arguments['sample_rate'], 44100);
+      expect(start.arguments['channels'], 1);
+      expect(pcmCalls.where((c) => c.method == 'feed'), isNotEmpty);
+      expect(pcmCalls.where((c) => c.method == 'stop'), isNotEmpty);
+    });
+
+    test('parseWavPcm16 honors the fmt/data chunk walk and rejects non-WAV', () {
+      final parsed = parseWavPcm16(oneSecondPcm16Wav());
+      expect(parsed, isNotNull);
+      expect(parsed!.channels, 1);
+      expect(parsed.sampleRate, 44100);
+      expect(parsed.pcm.length, 44100 * 2);
+
+      // An MP3 (no RIFF/WAVE magic) is not parsed as WAV.
+      expect(parseWavPcm16(Uint8List.fromList(const [0xFF, 0xFB, 0x90, 0x00])), isNull);
+      expect(parseWavPcm16(Uint8List(10)), isNull);
+    });
+  });
+}
+
+/// A complete one-second PCM16 mono 44.1 kHz WAV with a leading `fmt` + `data`
+/// chunk — the shape the on-device TTS surfaces return.
+Uint8List oneSecondPcm16Wav() {
+  final sampleRate = 44100;
+  final samples = sampleRate;
+  final data = ByteData(samples * 2);
+  for (var i = 0; i < samples; i++) {
+    final v = (32767 * 0.3 * (i % 100 / 100)).round();
+    data.setInt16(i * 2, v, Endian.little);
+  }
+  final wav = BytesBuilder();
+  void fourcc(String s) => wav.add(s.codeUnits);
+  void u32(int v) => wav.add((ByteData(4)..setUint32(0, v, Endian.little)).buffer.asUint8List());
+  void u16(int v) => wav.add((ByteData(2)..setUint16(0, v, Endian.little)).buffer.asUint8List());
+
+  fourcc('RIFF');
+  u32(36 + data.lengthInBytes);
+  fourcc('WAVE');
+  fourcc('fmt ');
+  u32(16); // fmt chunk size
+  u16(1); // PCM
+  u16(1); // channels
+  u32(sampleRate);
+  u32(sampleRate * 2); // byte rate
+  u16(2); // block align
+  u16(16); // bits per sample
+  fourcc('data');
+  u32(data.lengthInBytes);
+  wav.add(data.buffer.asUint8List());
+  return wav.takeBytes();
 }

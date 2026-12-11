@@ -18,6 +18,7 @@ chain, so what the settings page shows is what a request actually uses.
 | `local-stt` | 本地 STT (FunASR) | speech to text | none | — |
 | `local-whisper` | 本地 ASR (Whisper) | speech to text | none | required |
 | `local-sensevoice` | 本地 ASR (SenseVoice) | speech to text | none | required |
+| `local-asr-system` | 系统语音识别 | speech to text | none | — |
 | `local-tts` | 本地 TTS (speaches) | text to speech | none | — |
 | `local-tts-sherpa` | 本地 TTS (Melo) | text to speech | none | required |
 | `local-llm` | 本地 LLM (llama.cpp) | language model | none | required |
@@ -117,9 +118,19 @@ One route per service, each a primary card plus ordered fallbacks
 (`provider_settings.dart` → `RouteChain`). The unified-channel section on the
 settings page edits them and only lists activated cards for that service.
 
-A fresh install routes speech to text → `local-stt`, text to speech → `local-tts`,
-and language model → the first activated cloud card in the fallback chain. The on-device `local-llm`
-card stays available but opt-in for offline or private use.
+A fresh install routes speech to text → `local-asr-system` (the phone's own
+speech recognizer; nothing to download, falls through on a host without one),
+then the local models `local-sensevoice` → `local-whisper` → `local-stt`, then
+the cloud cards `siliconflow` and `unisound`. Text to speech → `local-tts`, and
+language model → the first activated cloud card in the fallback chain. The
+on-device `local-llm` card stays available but opt-in for offline or private
+use.
+
+The `/v4/listen` live window and `/v2/voice-message/transcribe-stream` flush a
+short clip per recognizer start, which the one-shot system recognizer cannot
+serve (it would restart every few seconds); those routes skip `local-asr-system`
+and start at the local models. Whole-clip routes (`/v2/voice-message/transcribe`,
+`/v2/sync-local-files`, the on-device runner) keep the system-first chain.
 
 Resolution (`provider_router.dart` → `ProviderRouter.resolve`) walks the chain,
 skips a card that no longer supports the service or lost its key, and hands the

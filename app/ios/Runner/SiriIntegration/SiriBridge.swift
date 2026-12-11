@@ -3,8 +3,6 @@ import Foundation
 import Flutter
 import UIKit
 import AppIntents
-import FirebaseAuth
-import FirebaseCore
 
 /// Native Shortcuts link embedded in Flutter Settings. Apple's button opens
 /// this app's Shortcuts page, including the per-app Siri enable switch.
@@ -258,42 +256,28 @@ final class SiriBridge: SiriIndexApi {
     }
 }
 
-/// Observes the native Auth instance used by FlutterFire. This remains active
-/// when a Pigeon request fails before it reaches Runner, and while no Flutter
-/// engine exists. It never waits for Spotlight work before revoking Siri access.
+/// Binds Siri's engine-free view to the mirrored session once at launch.
+///
+/// Firebase Auth was removed with the external SDKs (owner's 2026-12-09
+/// decision), so there is no native auth listener to observe any more. Sign-out
+/// now reaches Siri through the Flutter engine's Pigeon calls (prepareForSignOut
+/// / clear), which the SiriSnapshotStore already fences. This keeps the install
+/// entry point so the launch path is unchanged, but it only reconciles against
+/// the mirrored config — never a remote identity plane.
 private final class SiriNativeAuthFence {
     static let shared = SiriNativeAuthFence()
-    private var listener: NSObjectProtocol?
 
     func install() {
-        guard listener == nil else { return }
-        if FirebaseApp.app() == nil { FirebaseApp.configure() }
-        let auth = Auth.auth()
-        listener = auth.addStateDidChangeListener { [weak self] auth, _ in
-            self?.reconcile(auth)
-        }
-        // FirebaseAuth's first listener callback is asynchronous on main and
-        // can observe nil before its saved user is loaded. Its currentUser
-        // getter synchronizes with the SDK's global work queue, where saved
-        // user hydration was enqueued at Auth initialization (Auth.swift in
-        // the linked FirebaseAuth SDK). Resolve it before launch reindexing.
-        reconcile(auth)
+        reconcile()
     }
 
-    private func reconcile(_ auth: Auth) {
-        let uid = auth.currentUser?.uid
+    private func reconcile() {
         guard let owner = SiriSession.shared.currentConfig()?.uid ?? SiriSnapshotStore.shared.owner else {
             SiriSnapshotStore.shared.setAuthResolutionPending(false)
             return
         }
-        if uid == owner {
+        if SiriSession.shared.hasCurrentOwner(owner) {
             SiriSnapshotStore.shared.setAuthResolutionPending(false)
-            return
-        }
-        if uid == nil && !UIApplication.shared.isProtectedDataAvailable {
-            // Keychain hydration may resume after unlock. Deny current-process
-            // Siri without durably destroying a still-signed-in owner's index.
-            SiriSnapshotStore.shared.setAuthResolutionPending(true)
             return
         }
         SiriSnapshotStore.shared.prepareForSignOut()

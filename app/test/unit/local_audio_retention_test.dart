@@ -102,25 +102,13 @@ void main() {
     });
   });
 
-  test('remote tuning is clamped defensively; anything unreadable keeps the defaults', () {
-    final tuned = LocalAudioRetention.fromPayload('{"days": 3, "cap_mb": 1024.0, "low_disk": false}');
-    expect(tuned.days, 3);
-    expect(tuned.capBytes, 1024 * _mb);
-    expect(tuned.lowDiskEnabled, isFalse);
-    for (final payload in [
-      null,
-      'nope',
-      42,
-      [1, 2],
-      '{"days": 0, "cap_mb": 99999}',
-      '{"days": 2.5, "cap_mb": "512", "low_disk": "no"}',
-      {'days': double.nan, 'cap_mb': -1, 'low_disk': 0},
-    ]) {
-      final value = LocalAudioRetention.fromPayload(payload);
-      expect(value.days, LocalAudioRetention.defaultDays, reason: '$payload');
-      expect(value.capBytes, LocalAudioRetention.defaultCapBytes, reason: '$payload');
-      expect(value.lowDiskEnabled, isTrue, reason: '$payload');
-    }
+  test('the day window is clamped to 1-30; no remote payload can change it', () {
+    expect(LocalAudioRetention.forDays(3).days, 3);
+    expect(LocalAudioRetention.forDays(0).days, 1);
+    expect(LocalAudioRetention.forDays(-5).days, 1);
+    expect(LocalAudioRetention.forDays(31).days, 30);
+    expect(LocalAudioRetention.forDays(999).days, 30);
+    expect(LocalAudioRetention.forDays(7).capBytes, LocalAudioRetention.defaultCapBytes);
   });
 
   test('sizes come from the index without touching the disk', () {
@@ -132,7 +120,6 @@ void main() {
 
   group('ledger sweep', () {
     late LocalWalSyncImpl sync;
-    var v2Off = false;
     var stats = 0;
 
     setUp(() async {
@@ -144,7 +131,6 @@ void main() {
         (MethodCall call) async => call.method == 'getApplicationDocumentsDirectory' ? Directory.systemTemp.path : null,
       );
       await WalFileManager.init();
-      v2Off = false;
       stats = 0;
       sync = LocalWalSyncImpl(
         _Listener(),
@@ -153,14 +139,11 @@ void main() {
           stats++;
           return 10 * _mb;
         },
-        retentionPayload: () async => null,
-        retentionV2Off: () => v2Off,
         playbackCopyPath: (filePath) async => '${Directory.systemTemp.path}/${filePath!.split('/').last}',
       );
     });
 
     test('new installs: the 7-day policy deletes expired confirmed audio and keeps everything else', () async {
-      SharedPreferencesUtil().localAudioRetention = SharedPreferencesUtil.localAudioRecent;
       final old = _wal(8);
       final fresh = _wal(2);
       final waiting = _wal(30, status: WalStatus.miss, syncedAt: 0);
@@ -170,16 +153,13 @@ void main() {
       expect(sync.testWals, [fresh, waiting, sole]);
     });
 
-    test('Always keeps everything, under either policy', () async {
-      SharedPreferencesUtil().localAudioRetention = SharedPreferencesUtil.localAudioRecent;
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
-      SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+    test('the longest setting still ages an older confirmed copy out', () async {
+      SharedPreferencesUtil().localAudioRetentionDays = 30;
       sync.testWals = [_wal(400)];
-      expect(await sync.enforceSyncedCopyRetentionForTesting(), 0);
+      expect(await sync.enforceSyncedCopyRetentionForTesting(), 1, reason: '30 days is the ceiling, not "forever"');
     });
 
     test('a leased file survives until the player releases it', () async {
-      SharedPreferencesUtil().localAudioRetention = SharedPreferencesUtil.localAudioRecent;
       final old = _wal(9);
       sync.testWals = [old];
       sync.leasePlayback([old.id]);
@@ -189,7 +169,6 @@ void main() {
     });
 
     test('20k confirmed rows: one quick pass, no per-file stat while under the cap', () async {
-      SharedPreferencesUtil().localAudioRetention = SharedPreferencesUtil.localAudioRecent;
       final rows = [for (var i = 0; i < 20000; i++) _wal(8 + i / 1000, offset: i)];
       final recent = [for (var i = 0; i < 500; i++) _wal(1 + i / 1000, offset: 30000 + i)];
       sync.testWals = [...rows, ...recent];
@@ -205,7 +184,6 @@ void main() {
     });
 
     test('the cap in play stats only the rows the age rule keeps', () async {
-      SharedPreferencesUtil().localAudioRetention = SharedPreferencesUtil.localAudioRecent;
       final old = [for (var i = 0; i < 3000; i++) _wal(9 + i / 1000, offset: i)];
       // 2 GB × 0.8 needs about 6,000 estimated Opus minutes inside the window.
       final kept = [for (var i = 0; i < 7000; i++) _wal(0.5 + i / 2000, offset: 10000 + i)];
@@ -214,9 +192,8 @@ void main() {
       expect(stats, 7000);
     });
 
-    test('the kill switch restores the 30-day sweep for new installs', () async {
-      SharedPreferencesUtil().localAudioRetention = SharedPreferencesUtil.localAudioRecent;
-      v2Off = true;
+    test('a 30-day setting keeps an 8-day-old copy and drops a 40-day-old one', () async {
+      SharedPreferencesUtil().localAudioRetentionDays = 30;
       final eightDays = _wal(8, offset: 1);
       final fortyDays = _wal(40, offset: 2);
       sync.testWals = [eightDays, fortyDays];
@@ -224,8 +201,7 @@ void main() {
       expect(sync.testWals, [eightDays]);
     });
 
-    test('playback copies age out and missing ones are pruned under every policy, Always included', () async {
-      SharedPreferencesUtil().unlimitedLocalStorageEnabled = true;
+    test('playback copies age out and missing ones are pruned, and confirmed audio inside the window stays', () async {
       Wal copy(double daysAgo, String name, {bool onDisk = true}) {
         final end = _now - (daysAgo * _day).round();
         final wal = Wal(
@@ -250,49 +226,20 @@ void main() {
       final old = copy(9, 'pc_old.bin');
       final fresh = copy(1, 'pc_fresh.bin');
       final missing = copy(1, 'pc_missing.bin', onDisk: false);
-      final confirmed = _wal(400);
+      final confirmed = _wal(2); // inside the 7-day window: confirmed audio survives
       sync.testWals = [old, fresh, missing, confirmed];
       expect(await sync.enforceSyncedCopyRetentionForTesting(), 2);
-      expect(sync.testWals, [fresh, confirmed], reason: 'Always keeps confirmed audio, never stale copies');
+      expect(sync.testWals, [fresh, confirmed], reason: 'stale copies never strand; in-window audio stays');
       expect(File('${Directory.systemTemp.path}/pc_old.bin').existsSync(), isFalse);
     });
 
-    test('upgraded installs keep the legacy sweep, which now never deletes a sole copy', () async {
-      SharedPreferencesUtil().autoRemoveSyncedCopies = true;
+    test('one setting sweeps every install; a sole copy is still never deleted', () async {
       final old = _wal(40);
       final sole = _wal(40, onDevice: true);
-      final recent = _wal(8);
+      final recent = _wal(3);
       sync.testWals = [old, sole, recent];
-      expect(await sync.enforceSyncedCopyRetentionForTesting(), 1, reason: 'legacy 30 days, not the new 7');
+      expect(await sync.enforceSyncedCopyRetentionForTesting(), 1, reason: 'default 7 days');
       expect(sync.testWals, [sole, recent]);
-    });
-  });
-
-  group('new installs only', () {
-    test('an install not yet onboarded gets the 7-day policy', () async {
-      SharedPreferences.setMockInitialValues({});
-      await SharedPreferencesUtil.init();
-      await SharedPreferencesUtil().migrateLocalAudioRetentionDefault();
-      expect(SharedPreferencesUtil().localAudioRetention, SharedPreferencesUtil.localAudioRecent);
-      expect(SharedPreferencesUtil().localAudioRecentPolicy, isTrue);
-    });
-
-    test('an upgraded install keeps its behaviour, and a later launch never changes it', () async {
-      SharedPreferences.setMockInitialValues({'onboardingCompleted': true});
-      await SharedPreferencesUtil.init();
-      await SharedPreferencesUtil().migrateLocalAudioRetentionDefault();
-      expect(SharedPreferencesUtil().localAudioRetention, '');
-      await SharedPreferencesUtil().migrateLocalAudioRetentionDefault();
-      expect(SharedPreferencesUtil().localAudioRetention, '');
-    });
-
-    test('a new install that onboards later keeps the policy it was given', () async {
-      SharedPreferences.setMockInitialValues({});
-      await SharedPreferencesUtil.init();
-      await SharedPreferencesUtil().migrateLocalAudioRetentionDefault();
-      SharedPreferencesUtil().onboardingCompleted = true;
-      await SharedPreferencesUtil().migrateLocalAudioRetentionDefault();
-      expect(SharedPreferencesUtil().localAudioRetention, SharedPreferencesUtil.localAudioRecent);
     });
   });
 }

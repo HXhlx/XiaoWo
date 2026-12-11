@@ -2,7 +2,6 @@
 // that lives in a page: D1, G2, G4, A1, P4, P5, D2, D5 and C2.
 import 'dart:async';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -115,16 +114,6 @@ class _Api extends NotificationSettingsApi {
 
   @override
   Future<bool> setMentorFrequency(int frequency) async => saves;
-}
-
-class _GoogleCancels extends AuthenticationProvider {
-  _GoogleCancels() : super(initializeListeners: false);
-
-  @override
-  bool get googleUsesNativeSheet => true;
-
-  @override
-  Future<UserCredential?> requestGoogleCredential() async => null;
 }
 
 void main() {
@@ -374,16 +363,6 @@ void main() {
     expect(find.text("Couldn't save that change."), findsOneWidget);
     expect(find.text('Try Again'), findsOneWidget);
     await tester.pump(const Duration(seconds: 9));
-  });
-
-  testWidgets('D2: closing Google\'s sheet says nothing, like cancelling Apple', (tester) async {
-    await tester.pumpWidget(_app(const Scaffold(body: SizedBox())));
-    final provider = _GoogleCancels();
-    addTearDown(provider.dispose);
-    await provider.onGoogleSignIn(() {});
-    await tester.pumpAndSettle();
-    expect(find.byType(SnackBar), findsNothing);
-    expect(provider.loading, isFalse);
   });
 
   testWidgets('D5: Use a Different Account asks before it signs out and resets the phone', (tester) async {

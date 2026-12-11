@@ -49,21 +49,8 @@ void main() {
     }
   });
 
-  test('provider account switch fences Siri before Firebase sign-out', () async {
-    SharedPreferences.setMockInitialValues({});
-    await SharedPreferencesUtil.init();
-    final order = <String>[];
-    final gateway = _DeletionGateway(Completer<RefreshedAuthToken?>(), onSignOut: () => order.add('firebase'));
-    final service = AuthService.forTesting(
-      tokenGateway: gateway,
-      prepareSiriSignOut: () async => order.add('siri-pending'),
-    );
-    await service.signOutForAccountSwitch();
-    expect(order, ['siri-pending', 'firebase']);
-  });
-
   for (final preparation in ['throws', 'hangs']) {
-    for (final path in ['manual', 'switch', 'expiry', 'delete-account']) {
+    for (final path in ['manual', 'expiry', 'delete-account']) {
       test('$path Firebase sign-out and cleanup finish when Siri preparation $preparation', () async {
         SharedPreferences.setMockInitialValues({});
         await SharedPreferencesUtil.init();
@@ -80,7 +67,6 @@ void main() {
         );
         final Future<void> operation = switch (path) {
           'manual' => service.signOut(),
-          'switch' => service.signOutForAccountSwitch(),
           'expiry' =>
             service.expireSession(const AuthSessionExpiredEvent(reason: AuthSessionExpirationReason.missingToken)),
           _ => clearDeletedAccountSession(

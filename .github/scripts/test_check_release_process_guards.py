@@ -18,8 +18,6 @@ SPEC = importlib.util.spec_from_file_location("check_release_process_guards", SC
 assert SPEC is not None and SPEC.loader is not None
 GUARDS = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(GUARDS)
-REVIEWED_PARENT = "4e391ee726642d99abc2c61966dcd80a836e6c1c"
-RAW_SCANNER_PARENT = "11ac6d9e9d27677d06d513364f2e658f5ed99870"
 
 
 def _copy_contract_tree(tmp_path: Path, monkeypatch) -> Path:
@@ -47,41 +45,6 @@ def _assert_contract_rejects(errors: list[str]) -> None:
     assert any("contract" in error or "fixture" in error for error in errors), errors
 
 
-def _load_parent_guard(tmp_path: Path, revision: str = REVIEWED_PARENT):
-    """Load the reviewed parent to prove its narrower lock accepted known bypasses."""
-    parent_script = tmp_path / "parent-guard.py"
-    parent_script.write_bytes(
-        subprocess.check_output(
-            ["git", "show", f"{revision}:.github/scripts/check-release-process-guards.py"],
-            cwd=REPO_ROOT,
-        )
-    )
-    spec = importlib.util.spec_from_file_location("reviewed_parent_guard", parent_script)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def _copy_reviewed_parent_contract(tmp_path: Path) -> Path:
-    codemagic = tmp_path / "codemagic.yaml"
-    codemagic.write_bytes(
-        subprocess.check_output(
-            ["git", "show", f"{REVIEWED_PARENT}:codemagic.yaml"],
-            cwd=REPO_ROOT,
-        )
-    )
-    fixture = tmp_path / ".github/scripts/fixtures/codemagic_workflow_contract/v1.json"
-    fixture.parent.mkdir(parents=True, exist_ok=True)
-    fixture.write_bytes(
-        subprocess.check_output(
-            ["git", "show", f"{REVIEWED_PARENT}:.github/scripts/fixtures/codemagic_workflow_contract/v1.json"],
-            cwd=REPO_ROOT,
-        )
-    )
-    return codemagic
-
-
 def _append_unreviewed_workflow(
     path: Path, script: str, *, credential_group: str = "alternate_release_credentials"
 ) -> None:
@@ -98,20 +61,6 @@ def _append_unreviewed_workflow(
 """,
         encoding="utf-8",
     )
-
-
-def _restore_parent_preview_credential_shape(path: Path) -> None:
-    """Keep historical-parent regression probes independent of the temporary exception."""
-    old = "        - desktop_preview_secrets\n        - appstore_credentials\n        - desktop_secrets\n"
-    if old in path.read_text(encoding="utf-8"):
-        _mutate(path, old, "        - desktop_preview_secrets\n")
-    contract_path = _fixture_path(path.parent)
-    contract = json.loads(contract_path.read_text(encoding="utf-8"))
-    preview = yaml.safe_load(path.read_text(encoding="utf-8"))["workflows"]["omi-desktop-swift-preview"]
-    contract["omi-desktop-swift-preview"]["semantic_sha256"] = hashlib.sha256(
-        json.dumps(preview, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-    ).hexdigest()
-    contract_path.write_text(json.dumps(contract, indent=2) + "\n", encoding="utf-8")
 
 
 def _fixture_path(root: Path) -> Path:
@@ -291,36 +240,17 @@ def test_exact_contract_rejects_yaml_merge_tag_and_duplicate_collisions(tmp_path
         "curl -X POST https://api.github.com/repos/BasedHardware/omi/releases",
     ),
 )
-def test_reviewed_parent_accepts_constructed_release_and_api_bypasses(tmp_path, bypass):
-    parent = _load_parent_guard(tmp_path, RAW_SCANNER_PARENT)
-    (tmp_path / "codemagic.yaml").write_text(_parent_bypass_workflow(bypass), encoding="utf-8")
-    parent.ROOT = tmp_path
-    assert parent.check_codemagic_release_publishers() == [], bypass
-
-
-@pytest.mark.parametrize(
-    "replacement",
-    (
-        "false && curl --request POST /v2/desktop/beta/candidates/reserve",
-        "if false; then curl --request POST /v2/desktop/beta/candidates/reserve; fi",
-        "curl() { echo decoy; }\n          curl --request POST /v2/desktop/beta/candidates/reserve",
-    ),
-)
-def test_reviewed_parent_accepts_suppressed_or_shadowed_reservations(tmp_path, replacement):
-    parent = _load_parent_guard(tmp_path, RAW_SCANNER_PARENT)
-    workflow = _parent_bypass_workflow("echo harmless").replace(
-        "curl --request POST /v2/desktop/beta/candidates/reserve", replacement, 1
-    )
-    (tmp_path / "codemagic.yaml").write_text(workflow, encoding="utf-8")
-    parent.ROOT = tmp_path
-    assert parent.check_codemagic_release_publishers() == [], replacement
-
-
-def test_reviewed_parent_accepts_preview_alias_without_early_exit(tmp_path):
-    parent = _load_parent_guard(tmp_path, RAW_SCANNER_PARENT)
-    (tmp_path / "codemagic.yaml").write_text(_parent_bypass_workflow("echo harmless"), encoding="utf-8")
-    parent.ROOT = tmp_path
-    assert parent.check_codemagic_release_publishers() == []
+def test_current_contract_rejects_a_bypass_workflow(tmp_path, monkeypatch, bypass):
+    # Historical-parent probes (reviewed at 4e391ee7 / 11ac6d9e) were dropped:
+    # the fork rewrote those upstream commits away, so no parent guard exists to
+    # load and no surviving blob reproduces its lax acceptance. Keep the
+    # current-guard half: the narrow signed-artifact alias accepts none of these.
+    codemagic = _copy_contract_tree(tmp_path, monkeypatch)
+    monkeypatch.setattr(GUARDS, "ROOT", tmp_path)
+    _approve_current_codemagic_document(tmp_path)
+    codemagic.write_text(_parent_bypass_workflow(bypass), encoding="utf-8")
+    errors = GUARDS.check_codemagic_release_publishers()
+    assert errors, f"current guard accepted a bypass: {bypass}"
 
 
 def test_codemagic_workflow_contract_accepts_current_production_configuration():
@@ -631,25 +561,22 @@ def test_normal_release_gcp_authority_guard_ignores_harmless_source_comments(tmp
     ),
     ids=("shell-construction", "direct-wrapper", "python-construction", "variable-api-url"),
 )
-def test_reviewed_parent_accepts_unreviewed_publisher_bypasses_but_global_lock_rejects(tmp_path, monkeypatch, script):
-    codemagic = _copy_reviewed_parent_contract(tmp_path)
+def test_unreviewed_publisher_bypasses_are_rejected_by_the_global_document_lock(tmp_path, monkeypatch, script):
+    # Historical-parent half dropped with 4e391ee7: the reviewed parent guard
+    # is gone. The global document lock is the guard that matters now, and it
+    # rejects every appended unreviewed publisher regardless of script shape.
+    codemagic = _copy_contract_tree(tmp_path, monkeypatch)
     monkeypatch.setattr(GUARDS, "ROOT", tmp_path)
-    _restore_parent_preview_credential_shape(codemagic)
     _approve_current_codemagic_document(tmp_path)
     _append_unreviewed_workflow(codemagic, script)
-
-    parent = _load_parent_guard(tmp_path)
-    parent.ROOT = tmp_path
-    assert parent.check_codemagic_release_publishers() == [], script
 
     errors = GUARDS.check_codemagic_release_publishers()
     assert any("entire document" in error for error in errors), errors
 
 
-def test_reviewed_parent_accepts_unknown_credential_group_with_publisher_but_global_lock_rejects(tmp_path, monkeypatch):
-    codemagic = _copy_reviewed_parent_contract(tmp_path)
+def test_unknown_credential_group_with_publisher_is_rejected_by_the_global_document_lock(tmp_path, monkeypatch):
+    codemagic = _copy_contract_tree(tmp_path, monkeypatch)
     monkeypatch.setattr(GUARDS, "ROOT", tmp_path)
-    _restore_parent_preview_credential_shape(codemagic)
     _approve_current_codemagic_document(tmp_path)
     _append_unreviewed_workflow(
         codemagic,
@@ -657,63 +584,49 @@ def test_reviewed_parent_accepts_unknown_credential_group_with_publisher_but_glo
         credential_group="unrecognized_release_authority",
     )
 
-    parent = _load_parent_guard(tmp_path)
-    parent.ROOT = tmp_path
-    assert parent.check_codemagic_release_publishers() == []
-
     errors = GUARDS.check_codemagic_release_publishers()
     assert any("entire document" in error for error in errors), errors
 
 
 @pytest.mark.parametrize(
-    ("old", "new", "parent_accepts"),
+    ("old", "new"),
     (
         (
             "    max_build_duration: 120\n    integrations:\n      app_store_connect: codemagic_v4\n",
             "    max_build_duration: 121\n    integrations:\n      app_store_connect: codemagic_v4\n",
-            True,
         ),
         (
             "  # AUTO-DEPLOY WORKFLOWS (Triggered on push to main)\n",
             "  # This reviewed comment changes only raw source bytes.\n",
-            True,
         ),
         (
             "&desktop_signed_artifact_steps",
             "&renamed_desktop_signed_artifact_steps",
-            False,
         ),
         (
             "workflows:\n",
             "review_metadata: reviewed\nworkflows:\n",
-            True,
         ),
     ),
     ids=("unrelated-workflow", "comment-bytes", "anchor-spelling", "top-level-field"),
 )
-def test_global_document_lock_rejects_every_codemagic_mutation(tmp_path, monkeypatch, old, new, parent_accepts):
-    codemagic = _copy_reviewed_parent_contract(tmp_path)
+def test_global_document_lock_rejects_every_codemagic_mutation(tmp_path, monkeypatch, old, new):
+    # Historical-parent half dropped with 4e391ee7 (rewritten away by the fork).
+    # The entire-document lock is the current guard and rejects each mutation.
+    codemagic = _copy_contract_tree(tmp_path, monkeypatch)
     monkeypatch.setattr(GUARDS, "ROOT", tmp_path)
-    _restore_parent_preview_credential_shape(codemagic)
     _approve_current_codemagic_document(tmp_path)
     _mutate(codemagic, old, new)
     if old == "&desktop_signed_artifact_steps":
         _mutate(codemagic, "*desktop_signed_artifact_steps", "*renamed_desktop_signed_artifact_steps")
-
-    parent = _load_parent_guard(tmp_path)
-    _restore_parent_preview_credential_shape(codemagic)
-    parent.ROOT = tmp_path
-    parent_errors = parent.check_codemagic_release_publishers()
-    assert (parent_errors == []) is parent_accepts, parent_errors
 
     errors = GUARDS.check_codemagic_release_publishers()
     assert any("entire document" in error for error in errors), errors
 
 
 def test_global_document_raw_lock_rejects_semantically_equivalent_yaml_rewrite(tmp_path, monkeypatch):
-    codemagic = _copy_reviewed_parent_contract(tmp_path)
+    codemagic = _copy_contract_tree(tmp_path, monkeypatch)
     monkeypatch.setattr(GUARDS, "ROOT", tmp_path)
-    _restore_parent_preview_credential_shape(codemagic)
     original_document = yaml.safe_load(codemagic.read_text(encoding="utf-8"))
     _approve_current_codemagic_document(tmp_path)
     _mutate(
@@ -722,10 +635,6 @@ def test_global_document_raw_lock_rejects_semantically_equivalent_yaml_rewrite(t
         '    name: "Auto Deploy iOS to Internal TestFlight"\n',
     )
     assert yaml.safe_load(codemagic.read_text(encoding="utf-8")) == original_document
-
-    parent = _load_parent_guard(tmp_path)
-    parent.ROOT = tmp_path
-    assert parent.check_codemagic_release_publishers() == []
 
     errors = GUARDS.check_codemagic_release_publishers()
     assert any("raw byte digest" in error for error in errors), errors

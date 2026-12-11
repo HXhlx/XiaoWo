@@ -10,6 +10,7 @@ import 'package:omi/backend/http/api_result.dart' show ApiExecutionSeams;
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/http/user_data_export.dart' as export_user_data;
 import 'package:omi/backend/schema/daily_summary.dart';
+import 'package:omi/backend/schema/daily_summary_repair.dart';
 import 'package:omi/backend/schema/gen/misc_wire.g.dart' as misc_wire;
 import 'package:omi/backend/schema/gen/people_wire.g.dart' as people_wire;
 import 'package:omi/backend/schema/gen/subscription_usage_wire.g.dart' as subscription_wire;
@@ -921,7 +922,9 @@ Future<({List<DailySummary> items, bool ok})> getDailySummaries({int limit = 30,
   if (response == null || response.statusCode != 200) return (items: const <DailySummary>[], ok: false);
 
   try {
-    final data = wire.GeneratedDailySummariesResponse.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+    final data = wire.GeneratedDailySummariesResponse.fromJson(
+      repairDailySummariesWire(jsonDecode(response.body) as Map<String, dynamic>),
+    );
     if (data.summaries == null) {
       throw const FormatException('Invalid daily recap list response');
     }
@@ -942,7 +945,9 @@ Future<DailySummary?> getDailySummary(String summaryId) async {
   if (response == null || response.statusCode != 200) return null;
 
   try {
-    final data = wire.GeneratedDailySummaryResponse.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+    final data = wire.GeneratedDailySummaryResponse.fromJson(
+      repairDailySummaryRecord(jsonDecode(response.body)),
+    );
     return DailySummary.fromGenerated(data);
   } catch (e) {
     Logger.debug('Error parsing daily summary: $e');

@@ -1,10 +1,14 @@
+import 'dart:convert';
+
 import 'package:flutter_backend/embedded.dart';
+import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
 import 'package:omi/local_backend/objectbox_vector_index.dart';
 import 'package:omi/local_backend/on_device_surfaces.dart';
+import 'package:omi/local_backend/owner_voiceprint.dart';
 import 'package:omi/services/auth/auth_token_result.dart';
 import 'package:omi/services/auth_service.dart';
 
@@ -73,6 +77,7 @@ class EmbeddedLocalBackend {
     _vectorIndex = vectorIndex;
     final server = await LocalBackendServer.start(
       dbPath: '${support.path}/omi_local.db',
+      audioRetentionDays: SharedPreferencesUtil().localAudioRetentionDays,
       vectorIndex: vectorIndex,
       localStt: onDevice?.sttByCard,
       localLlm: onDevice?.llmByCard,
@@ -80,7 +85,12 @@ class EmbeddedLocalBackend {
       localEmbed: onDevice?.embed,
       localDiar: onDevice?.diar,
       localDenoise: onDevice?.denoise,
+      localVoiceprint: onDevice?.voiceprint,
       localScene: onDevice?.describeImage,
+      // The owner's normalized voiceprint, so a phone-mic segment that sounds
+      // like the owner is the owner and everyone else gets a person label
+      // (D-B7b-1). Absent when the app never recorded it — then nobody is.
+      ownerVoiceprint: (await loadOwnerVoiceprint())?.embedding.toList(),
     );
 
     _server = server;
@@ -91,6 +101,23 @@ class EmbeddedLocalBackend {
   }
 
   static const String kLocalDevUid = 'local-dev-user';
+
+  /// Applies a changed retention window to the in-process backend at once, so
+  /// kept capture follows the same setting as the phone without a restart.
+  /// A remote backend (embedded off) has no such route; it is a no-op there.
+  static Future<void> applyAudioRetentionDays(int days) async {
+    final base = _baseUrl;
+    if (base == null) return;
+    try {
+      await http.put(
+        Uri.parse('${base}v1/users/audio-retention'),
+        headers: const {'content-type': 'application/json'},
+        body: jsonEncode({'days': days}),
+      );
+    } catch (_) {
+      // The next app start pushes the setting again through LocalBackendServer.start.
+    }
+  }
 
   /// Releases the listener. The listening socket is closed synchronously
   /// before this returns a Future, so a caller that cannot await it — the

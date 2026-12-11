@@ -27,8 +27,17 @@ class MobileStandardBatch {
     this.hasCommittedIndexedEndPrefix,
     PendantRingCustody? custody,
     bool Function()? sealOnOpen,
+    bool Function()? keepsPhoneAudio,
   })  : custody = custody ?? PendantRingCustody.shared,
-        _sealOnOpen = sealOnOpen ?? (() => ReliabilityExperiments.enabled('vendor_recognizer_on_opened_app'));
+        _sealOnOpen = sealOnOpen ?? (() => ReliabilityExperiments.enabled('vendor_recognizer_on_opened_app')),
+        _keepsPhoneAudio = keepsPhoneAudio ?? (() => false);
+
+  /// Whether the current route keeps this audio on the phone (owner decision
+  /// 2026-12-09: 此手机 on the phone mic). A sealed batch WAL is stamped
+  /// `onDeviceOnly` at creation so the on-device runner transcribes it and no
+  /// cloud upload ever picks it up. A cloud route leaves it false (today's
+  /// behaviour: the ordinary upload path owns the audio).
+  final bool Function() _keepsPhoneAudio;
 
   final MobileBatchBuffer buffer;
   final bool Function(Wal)? hasCommittedIndexedEndPrefix;
@@ -210,6 +219,7 @@ class MobileStandardBatch {
         geolocation: geolocation,
         recordingSessionId: recordingSessionId,
         liveContext: context,
+        phoneOnly: _keepsPhoneAudio(),
         observeLiveOrdinal:
             context == null ? null : () => custody.observeBatchFrame(context, packetCounter!, fragmentIndex!));
     if (!accepted) {

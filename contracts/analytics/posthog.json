@@ -61,9 +61,7 @@
   "tiers_note": "Upper bounds in units per month; null is open-ended. The published 2-15M (events) and 2-10M (flags) rates are applied beyond their upper bound too, which overstates slightly.",
   "warehouse_usd_per_row": 5.9e-06,
   "warehouse_usd_per_row_derived": true,
-  "other_monthly_usd": {
-   "session_replay": 27.63
-  },
+  "other_monthly_usd": {},
   "planned": [],
   "waiver": {
    "monthly_usd": 660,

@@ -3,8 +3,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
+import 'package:omi/backend/schema/geolocation.dart';
 import 'package:omi/gen/phone_mic_pigeon.g.dart';
+import 'package:omi/services/phone_mic/phone_mic_location.dart';
 import 'package:omi/services/wals/mobile_standard_batch.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:opus_dart/opus_dart.dart';
@@ -27,10 +30,12 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
     bool Function()? isAndroidPlatform,
     Future<bool> Function()? microphonePermission,
     Uint8List Function(Int16List samples)? encodeFrame,
+    PhoneMicLocation? location,
   })  : _hostApi = hostApi ?? PhoneMicHostApi(),
         _isAndroidPlatform = isAndroidPlatform ?? (() => Platform.isAndroid),
         _microphonePermission = microphonePermission ?? (() async => (await Permission.microphone.request()).isGranted),
-        _encodeFrame = encodeFrame {
+        _encodeFrame = encodeFrame,
+        _location = location ?? PhoneMicLocation() {
     if (registerFlutterApi) PhoneMicFlutterApi.setUp(this);
   }
 
@@ -47,6 +52,10 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
   /// pendant end path (`onMobileBatchCaptureEnded`) so the upload hold releases.
   final void Function(String recordingSessionId)? onCaptureEnded;
 
+  /// Captures the place of each recording (owner decision 2026-12-11). Set as
+  /// the open WAL's location so both upload lanes can carry a place.
+  final PhoneMicLocation _location;
+
   static const int _samplesPerFrame = 320; // opusFS320 frame = 640 PCM bytes.
   static const int _frameBytes = _samplesPerFrame * 2;
   SimpleOpusEncoder? _encoder;
@@ -54,6 +63,41 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
   bool _running = false;
   int _sessionId = 0;
   String? _recordingSessionId;
+  Geolocation? _geolocation;
+
+  /// Set the instant the user turns the phone-mic switch off, cleared only when
+  /// they turn it on. A start queued behind a still-draining stop (the headset
+  /// re-arm `stop(); start();`, a late boot start, or a native re-arm) then
+  /// becomes a no-op, so the native recorder cannot be restarted after the user
+  /// asked it to stop (real-device defect D-B6-5).
+  bool _disabled = false;
+
+  void disable() => _disabled = true;
+  void enable() => _disabled = false;
+
+  /// Serializes start()/stop(). The settings switch fires stop() without
+  /// awaiting it, so turning it off and straight back on used to run the two
+  /// bodies concurrently: the older stop's tail (encoder destroy, recording id
+  /// clear) could land after the newer start had set up its session, leaving
+  /// `_running` true with nothing routed — frames reached onAudioFrame but
+  /// every one was dropped, and no WAL was written until a cold restart. One
+  /// chain makes each call run to completion before the next begins, so the
+  /// newer start always wins and the older stop can never touch its state.
+  Future<void> _lifecycle = Future.value();
+
+  /// Runs [op] after every previously queued lifecycle call. Never errors the
+  /// chain: an op's failure goes to its own future, not to later ops.
+  Future<T> _serial<T>(Future<T> Function() op) {
+    final completer = Completer<T>();
+    _lifecycle = _lifecycle.then((_) async {
+      try {
+        completer.complete(await op());
+      } catch (error, stack) {
+        completer.completeError(error, stack);
+      }
+    });
+    return completer.future;
+  }
 
   /// Encoded frames the lane refused, oldest first, waiting for it to take
   /// frames again. Bounded: past [_maxHeldFrames] the oldest go.
@@ -99,12 +143,23 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
 
   /// iOS has no native module for this lane; returns false there and when the
   /// microphone permission or native start fails.
-  Future<bool> start() async {
+  Future<bool> start() => _serial(() => _start());
+
+  Future<bool> _start() async {
+    if (_disabled) return false;
     if (!_isAndroidPlatform() || _running) return _running;
     if (!await _microphonePermission()) {
       Logger.debug('[PhoneBatchMic] microphone permission denied');
       return false;
     }
+    // The very first start in a new process can race the flutter-api handler
+    // registration: native begins streaming frames as soon as _hostApi.start
+    // returns, and a frame that lands before Dart has bound its incoming
+    // message handlers is dropped, leaving the pump never knowing it is
+    // running (real-device defect D-B6-4 — all first-start frames empty until
+    // a cold restart). Letting the current event-loop turn finish lets those
+    // handlers settle before the native stream begins.
+    await Future<void>.delayed(Duration.zero);
     // Warm the lane (journal, disk check, VAD) before frames can arrive.
     lane.authorize(true, localPreview: false);
     await lane.pendingInitialization;
@@ -112,7 +167,7 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
     final encoder =
         _encodeFrame == null ? SimpleOpusEncoder(sampleRate: 16000, channels: 1, application: Application.audio) : null;
     try {
-      await _hostApi.start(PhoneMicCaptureMode.stream, _sessionId);
+      await _hostApi.start(PhoneMicCaptureMode.stream, _sessionId, SharedPreferencesUtil().useHeadsetMic);
     } catch (e) {
       encoder?.destroy();
       Logger.error('[PhoneBatchMic] native start failed: $e');
@@ -125,10 +180,20 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
     _retryDrainAt = null;
     _recordingSessionId = const Uuid().v4();
     _running = true;
+    // One capture per recording, off the frame path: frames arriving first are
+    // journaled without a place, and the buffer stamps the open file when the
+    // fix lands (a cached fix resolves at once).
+    _geolocation = null;
+    final recordingSessionId = _recordingSessionId!;
+    unawaited(_location.begin(recordingSessionId).then((geolocation) {
+      if (_recordingSessionId == recordingSessionId) _geolocation = geolocation;
+    }));
     return true;
   }
 
-  Future<void> stop() async {
+  Future<void> stop() => _serial(() => _stop());
+
+  Future<void> _stop() async {
     if (!_running) return;
     _running = false;
     try {
@@ -226,7 +291,10 @@ class PhoneBatchMicPump implements PhoneMicFlutterApi {
   }
 
   bool _journal(Uint8List encoded, String recordingSessionId) => lane.route(encoded,
-      codec: BleAudioCodec.opusFS320, realtimeConsumer: false, recordingSessionId: recordingSessionId);
+      codec: BleAudioCodec.opusFS320,
+      realtimeConsumer: false,
+      recordingSessionId: recordingSessionId,
+      geolocation: _geolocation);
 
   /// Re-asserts the standing local-fork authorization: a warming, expired,
   /// or failed lane initializes again.

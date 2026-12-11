@@ -232,7 +232,7 @@ jobs:
         with:
           channel: stable
           # Keep formatter output reproducible across runner images and local hooks.
-          flutter-version: 3.44.5
+          flutter-version: 3.47.9
           cache: true
 
       - name: Resolve Flutter dependencies for formatting

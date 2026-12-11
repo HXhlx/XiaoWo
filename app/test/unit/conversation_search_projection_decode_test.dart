@@ -28,4 +28,51 @@ void main() {
       expect(decoded.totalPages, 2);
     });
   }
+
+  // B7 D-B7-2: a matched conversation with no title yet (a just-synced phone
+  // capture) decodes `structured.title: null`. The strict generated item DTO
+  // threw `Null field: title` and failed the whole search; the tolerant decode
+  // must accept it and use the empty-string fallback.
+  test('null structured.title decodes instead of failing the search', () {
+    final decoded = decodeConversationSearchResponse({
+      'items': [
+        {
+          'id': 'untitled',
+          'created_at': DateTime.utc(2026, 12, 10).toIso8601String(),
+          'started_at': DateTime.utc(2026, 12, 10).toIso8601String(),
+          'finished_at': DateTime.utc(2026, 12, 10).toIso8601String(),
+          'structured': {'title': null, 'overview': '', 'action_items': <String>[]},
+          'status': 'completed',
+          'transcript_segments': <Object>[],
+        },
+      ],
+      'current_page': 1,
+      'per_page': 10,
+      'total_pages': 1,
+    });
+    expect(decoded.isSuccess, isTrue);
+    expect(decoded.items.single.id, 'untitled');
+    expect(decoded.items.single.structured.title, '');
+  });
+
+  test('other nullable notes fields also tolerate null', () {
+    final decoded = decodeConversationSearchResponse({
+      'items': [
+        {
+          'id': 'partial-notes',
+          'created_at': DateTime.utc(2026, 12, 10).toIso8601String(),
+          'started_at': DateTime.utc(2026, 12, 10).toIso8601String(),
+          'finished_at': DateTime.utc(2026, 12, 10).toIso8601String(),
+          'structured': {'title': null, 'overview': null, 'emoji': null, 'category': null},
+          'status': 'completed',
+          'transcript_segments': <Object>[],
+        },
+      ],
+      'current_page': 1,
+      'total_pages': 1,
+    });
+    expect(decoded.isSuccess, isTrue);
+    expect(decoded.items.single.structured.title, '');
+    expect(decoded.items.single.structured.overview, '');
+  });
 }

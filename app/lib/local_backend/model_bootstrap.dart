@@ -20,7 +20,10 @@ Set<String> requiredModelChannels({
     if (channel != null && channel.requiresModel && !ready.contains(id)) pending.add(id);
   }
 
-  for (final cap in const ['asr', 'tts', 'llm', 'realtime']) {
+  // `embed` first: semantic search needs local-embed, and leaving it out of
+  // this loop is why the provider-cards page could route local-embed but never
+  // download it (B7 D-B7-3).
+  for (final cap in const ['embed', 'asr', 'tts', 'llm', 'realtime']) {
     final chain = settings.routing[cap];
     if (chain == null) continue;
     addRouted(chain.primary);
@@ -69,11 +72,19 @@ class ModelBootstrap {
       if (await models.isOnDeviceModelDownloaded(id)) continue;
       current.value = id;
       fraction.value = 0;
-      final bytes = await models.downloadOnDeviceModel(
-        id,
-        onProgress: (p) => fraction.value = p.fraction,
-      );
-      await api.reportModelDownloaded(id, bytes);
+      // The shared SenseVoice model gates the backend ASR chain: hold waiting
+      // uploads until it lands (B3 D-B3-1), from this same decision point.
+      final senseVoice = id == 'local-sensevoice';
+      if (senseVoice) models.SenseVoiceDownload.inProgress = true;
+      try {
+        final bytes = await models.downloadOnDeviceModel(
+          id,
+          onProgress: (p) => fraction.value = p.fraction,
+        );
+        await api.reportModelDownloaded(id, bytes);
+      } finally {
+        if (senseVoice) models.SenseVoiceDownload.inProgress = false;
+      }
     }
   }
 }

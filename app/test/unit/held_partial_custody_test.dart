@@ -30,7 +30,7 @@ void main() {
   var now = DateTime.utc(2026, 11, 2);
   setUp(() async {
     now = DateTime.utc(2026, 11, 2);
-    SharedPreferences.setMockInitialValues({'autoRemoveSyncedCopies': true, 'autoRemoveSyncedCopiesDays': 1});
+    SharedPreferences.setMockInitialValues({'localAudioRetentionDays': 30});
     await SharedPreferencesUtil.init();
     SyncRateLimiter.instance.clear();
     SyncJobPoller.instance.resetForTesting(clock: () => now);

@@ -33,12 +33,11 @@ class PerfGateTests(unittest.TestCase):
             'MaterialApp(',
             'RageClickContextTracker(',
             'BluetoothGuidanceListener(',
-            'SessionReplayScope(',
             'TalkerWrapper(',
             '_performanceTelemetry.attach()',
         ):
             self.assertIn(name, code)
-        self.assertIn('child: widget.iosAnalytics\n', code)
+        self.assertIn('child: widget.iosAnalytics ?', code)
         self.assertNotIn('const AppShell()', code)
 
     def test_new_root_wrapper_is_not_silently_dropped(self):

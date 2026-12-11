@@ -917,10 +917,6 @@
     "@remembering": {
         "description": "Remembering stat title"
     },
-    "unlimitedPlan": "Omi Pro",
-    "@unlimitedPlan": {
-        "description": "Unlimited plan name"
-    },
     "managePlan": "مدیریت طرح",
     "@managePlan": {
         "description": "Manage plan button"
@@ -956,20 +952,6 @@
     "upgrade": "ارتقا",
     "@upgrade": {
         "description": "Upgrade button"
-    },
-    "upgradeToUnlimited": "ارتقا به Omi Pro",
-    "@upgradeToUnlimited": {
-        "description": "Message shown on locked memory items"
-    },
-    "basicPlanDesc": "طرح شما شامل {limit} دقیقه رایگان در ماه است. برای نامحدود ارتقا دهید.",
-    "@basicPlanDesc": {
-        "description": "Basic plan description",
-        "placeholders": {
-            "limit": {
-                "type": "int",
-                "example": "60"
-            }
-        }
     },
     "shareStatsMessage": "از آمار 小蜗 من استفاده می‌کنم! (omi.me - دستیار هوشمند همیشه‌فعال شما)",
     "@shareStatsMessage": {
@@ -3225,6 +3207,7 @@
     "@integrationInstructions": {
         "description": "Link label for integration instructions"
     },
+    "voicePreviewPlaybackFailed": "پیش‌نمایش صدا پخش نشد: {error}",
     "preview": "پیش‌نمایش",
     "@preview": {
         "description": "Section title for app preview images"
@@ -5047,10 +5030,6 @@
     "@upgradeAlreadyScheduled": {
         "description": "Message when upgrade is already scheduled"
     },
-    "youAreOnUnlimitedPlan": "شما در طرح نامحدود هستید.",
-    "@youAreOnUnlimitedPlan": {
-        "description": "Message showing user is on unlimited plan"
-    },
     "planEndedOn": "طرح شما در تاریخ {date} پایان یافت.\nهمین الآن مجددا مشترک شوید - برای یک دوره صورت‌حساب جدید بلافاصله شارژ خواهید شد.",
     "@planEndedOn": {
         "description": "Message when plan has ended",
@@ -5088,10 +5067,6 @@
             }
         }
     },
-    "unlimitedConversations": "مکالمات نامحدود",
-    "@unlimitedConversations": {
-        "description": "Feature: unlimited conversations"
-    },
     "askOmiAnything": "از 小蜗 در مورد زندگی خود هر چیزی بپرسید",
     "@askOmiAnything": {
         "description": "Feature: ask 小蜗 anything"
@@ -5115,10 +5090,6 @@
     "checkConnectionTryAgain": "اتصال خود را بررسی کنید و دوباره امتحان کنید.",
     "@checkConnectionTryAgain": {
         "description": "Message to check connection"
-    },
-    "useFreePlan": "استفاده از طرح رایگان",
-    "@useFreePlan": {
-        "description": "Button to use free plan"
     },
     "continueText": "ادامه",
     "@continueText": {
@@ -5488,7 +5459,7 @@
     "@on": {
         "description": "Toggle state label when enabled"
     },
-    "storeAudioDescription": "گفتگوهای اخیر فوراً از گوشی شما پخش می‌شوند. 小蜗 صدای ۷ روز اخیر را تا سقف ۲ گیگابایت نگه می‌دارد و همیشه صدایی را که هنوز بارگذاری نشده حفظ می‌کند. برای نگه‌داشتن همه‌چیز، «همیشه» را انتخاب کنید.",
+    "storeAudioDescription": "گفتگوهای اخیر فوراً از گوشی شما پخش می‌شوند. در تنظیمات انتخاب کنید چند روز نگه داشته شود (۱، ۳، ۷، ۱۴ یا ۳۰؛ پیش‌فرض ۷)، با سقف ۲ گیگابایت. صدایی که هنوز بارگذاری نشده هرگز حذف نمی‌شود.",
     "@storeAudioDescription": {
         "description": "storeAudioDescription label"
     },
@@ -10324,7 +10295,6 @@
     "syncCustomSttWarningMessage": "شما از سرویس رونویسی خودتان استفاده می‌کنید. همگام‌سازی این ضبط‌ها آن‌ها را روی سرورهای 小蜗 رونویسی می‌کند و در سقف رونویسی پلن شما محاسبه می‌شوند.",
     "chestCameraTitle": "دوربین سینه",
     "chestCameraDescription": "در حین ضبط، هر ۳۰ ثانیه یک عکس بی‌صدا با دوربین عقب برای توصیف صحنه توسط هوش مصنوعی می‌گیرد",
-    "chestCameraVideoTitle": "حالت ویدیو",
     "chestCameraVideoDescription": "به جای عکس ثابت، هر بار یک کلیپ ۳۰ ثانیه‌ای ضبط می‌کند؛ فریم اول به‌عنوان فریم کلیدی با مهر زمانی دقیق برای ترازبندی جملات ارسال می‌شود",
     "transcribeLaterTitle": "رونویسی در زمان دلخواه",
     "transcribeLaterDescription": "اکنون ضبط کنید و هر زمان خواستید رونویسی کنید. تا آن موقع صدا روی تلفن شما می‌ماند.",
@@ -11157,16 +11127,6 @@
     "syncCardDownloadPercentSpeed": "{percent}% · {speed} KB/s",
     "showOnLockScreen": "نمایش در صفحهٔ قفل",
     "accountDeletionInProgressSignInAgain": "این حساب در حال حذف است. با حساب دیگری وارد شوید یا چند دقیقه صبر کنید و دوباره امتحان کنید.",
-    "onboardingSetupTitle": "در حال راه‌اندازی 小蜗 شما",
-    "onboardingSetupSubtitle": "کمی به 小蜗 فرصت دهید تا شخصی‌سازی شود",
-    "onboardingSetupStepWorkspace": "آماده‌سازی فضای کاری شما",
-    "onboardingSetupStepLanguage": "تنظیم رونویسی برای زبان شما",
-    "onboardingSetupStepMemory": "راه‌اندازی حافظه شما",
-    "onboardingSetupStepDevices": "اتصال دستگاه‌های شما",
-    "onboardingSetupStepPersonalize": "شخصی‌سازی تجربه شما",
-    "onboardingRatingPromptTitle": "آیا از 小蜗 لذت می‌برید؟",
-    "onboardingRatingPromptYes": "بله",
-    "onboardingRatingPromptNo": "خیر",
     "partialRecording": "ضبط ناقص",
     "importTranscriptFiles": "فایل‌های رونوشت",
     "importTranscriptFilesDescription": "رونوشت‌های SRT، VTT یا TXT یا یک فایل ZIP از آن‌ها را انتخاب کنید",
@@ -11384,14 +11344,7 @@
     "reviewProposalConflict": "این مورد پس از پیشنهاد Dream تغییر کرده است، بنابراین چیزی اعمال نشد.",
     "itemLinkListTitle": "{count, plural, =0{هیچ موردی نیست} =1{۱ مورد} other{{count} مورد}}",
     "paywallRecommended": "پیشنهادی",
-    "paywallNoPlans": "Plans aren't available right now. Try again in a minute.",
-    "paywallOtherPlans": "مشاهده همه طرح‌ها",
-    "paywallComparePlans": "مشاهده طرح‌ها",
-    "paywallYourPlan": "طرح شما",
     "paywallNotNow": "اکنون نه",
-    "paywallTryAgain": "Try again",
-    "paywallManageBilling": "Manage billing",
-    "paywallLoadError": "Couldn't load plans. Check your connection and try again.",
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
@@ -11434,44 +11387,7 @@
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
     "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
-    "paywallOutlineHeadline": "دیگر هیچ کلمه‌ای را از دست ندهید.",
     "billingRecurringPrice": "{price}{interval, select, year{/سال} other{/ماه}}",
-    "billingTrialPrice": "{days} روز رایگان، سپس {price}{interval, select, year{/سال} other{/ماه}}",
-    "paywallTrialBrand": "Omi Pro",
-    "paywallTrialHeadline": "نحوه کارکرد دوره آزمایشی رایگان شما",
-    "paywallTrialSlideSummariesTitle": "خلاصه‌های Unlimited، برای همیشه ذخیره می‌شوند",
-    "paywallTrialSlideSummariesBody": "هر مکالمه به یک خلاصه تمیز با مراحل بعدی تبدیل می‌شود تا چیزی از قلم نیفتد.",
-    "paywallTrialSlideTranscriptionTitle": "رونویسی (ترنسکریپشن) بی‌نظیر",
-    "paywallTrialChipDetails": "جزئیات بیشتری را ثبت می‌کند",
-    "paywallTrialChipSpeakers": "سخنرانان را از هم تشخیص می‌دهد",
-    "paywallTrialChipNoise": "در اتاق‌های پر سر و صدا کار می‌کند",
-    "paywallTrialChipAccents": "لهجه‌ها را مدیریت می‌کند",
-    "paywallTrialChipJargon": "اصطلاحات و نام‌های شما را می‌شناسد",
-    "paywallTrialSlideSpeakersTitle": "نام سخنرانان، به صورت خودکار شناسایی می‌شوند",
-    "paywallTrialSlideAskTitle": "سوالات Unlimited، در هر مکالمه",
-    "paywallTrialBubbleFollowUp": "یک ایمیل پیگیری از این جلسه تهیه کنید.",
-    "paywallTrialBubbleConflicts": "آیا با آنچه جان سه‌شنبه گفت، تضادی وجود دارد؟",
-    "paywallTrialBubbleBlockers": "هر چیزی که ممکن است ما را کند کند، پیدا کنید.",
-    "paywallTrialSlideAppsTitle": "با برنامه‌های مورد علاقه شما کار می‌کند",
-    "paywallTrialTodayTitle": "امروز",
-    "paywallTrialTodayBody": "همه چیز در Pro باز شده است.",
-    "paywallTrialFreeDaysTitle": "+ {days} روز رایگان",
-    "paywallTrialFreeDaysBody": "{days} روز Omi Pro، مهمان ما.",
-    "paywallTrialInDaysTitle": "در {days} روز",
-    "paywallTrialEndsBody": "دوره آزمایشی به پایان می‌رسد. در صورت عدم لغو، هزینه از شما کسر خواهد شد.",
-    "paywallTrialFeatureModels": "جدیدترین مدل‌های هوش مصنوعی",
-    "paywallTrialProofLabel": "مردم چه می‌گویند",
-    "paywallTrialFeatureAsk": "Unlimited Ask 小蜗",
-    "paywallTrialBilledMonthly": "صورت‌حساب ماهانه",
-    "paywallTrialBilledYearly": "صورت‌حساب سالانه",
-    "paywallTrialCta": "شروع با {price}",
-    "paywallTrialCodeHint": "کد Omi Pro دارید؟ آن را در صفحه بعد وارد کنید.",
-    "paywallTrialCancelNote": "هر زمان خواستید لغو کنید. بدون کارمزد، بدون جریمه.",
-    "paywallMonthlyFallbackTitle": "هنوز برای یک سال کامل آماده نیستید؟",
-    "paywallMonthlyFallbackTrialBody": "به‌جای آن ماهانه شروع کنید. همان {days} روز رایگان، سپس ماهی {price}. هر زمان خواستید لغو کنید.",
-    "paywallMonthlyFallbackTrialCta": "ماهانه را رایگان امتحان کنید",
-    "paywallTrialStarted": "دوره آزمایشی رایگان {days} روزه Omi Pro شما آغاز شد.",
-    "paywallCancelAnytime": "هر زمان که بخواهید لغو کنید.",
     "connectAnAgent": "اتصال یک ایجنت",
     "connectAnAgentSubtitle": "یک پرامپت راه‌اندازی برای Claude، ChatGPT، Codex یا هر ایجنتی بگیرید",
     "syncCardSyncingAmount": "همگام‌سازی {amount} صدا",
@@ -11655,7 +11571,7 @@
     "onDeviceModelInstalled": "نصب‌شده · {size}",
     "onDeviceModelUnsupported": "هنوز روی این گوشی در دسترس نیست",
     "onDeviceSetupKeepRecording": "در حین دانلود به ضبط ادامه دهید. هیچ چیز منتظر آن نمی‌ماند.",
-    "onDeviceSetupAudioStays": "صدا تا زمان رونویسی روی گوشی شما می‌ماند.",
+    "onDeviceSetupAudioStays": "صدا روی گوشی شما به متن تبدیل می‌شود: ابتدا ورودی صوتی سیستم (که ممکن است به اینترنت وصل شود)، سپس یک مدل روی دستگاه.",
     "onDeviceWifiOnly": "دانلود فقط با Wi-Fi",
     "onDeviceDownloadModel": "دانلود مدل گفتار",
     "onDeviceScheduleTitle": "زمان رونویسی",
@@ -11777,15 +11693,9 @@
     "deviceOnboardingAskNowTitle": "سؤال خود را بپرسید",
     "deviceOnboardingAskNowSubtitle": "بلند بگویید. 小蜗 گوش می‌دهد.",
     "deviceOnboardingPressAgainHint": "تمام شد؟ برای ارسال دوباره دکمه را فشار دهید.",
-    "trialUpsellTitle": "Omi Pro را {days} روز رایگان امتحان کنید",
-    "trialUpsellCardNote": "برای شروع یک کارت اضافه کنید. امروز چیزی پرداخت نمی‌کنید.",
-    "trialUpsellRenewalTerms": "بعد از {days} روز طرح پولی شما با قیمت زیر شروع می‌شود، مگر اینکه قبل از آن لغو کنید. لغو از تنظیمات، سپس طرح و استفاده.",
-    "trialUpsellClaim": "دریافت آزمایشی {days} روزه",
-    "settingsUpgradeTrialSubtitle": "آزمایش رایگان {days} روزه را شروع کنید",
     "pairingPowerOnTitle": "小蜗 را روشن کنید",
     "pairingPowerOnSubtitle": "یک بار دکمه را فشار دهید و نزدیک گوشی نگه دارید.",
     "walkthroughBackgroundRecordingNote": "همین. 小蜗 به ضبط مکالمات شما در پس‌زمینه ادامه می‌دهد.",
-    "noThanks": "نه، ممنون",
     "recapInTheBackground": "در پس‌زمینه",
     "retentionOfferAccept": "با {percent}% تخفیف بمانید",
     "retentionOfferBody": "بمانید و ماهانه {price} بپردازید، برای {months} ماه آینده.",
@@ -12187,7 +12097,6 @@
     "finishFailed": "انجام نشد. صدای شما در امان است.",
     "micBlockedCannotRecord": "برای ضبط، به میکروفون اجازه دهید.",
     "couldNotStartRecording": "ضبط شروع نشد.",
-    "restorePurchasesFailed": "بررسی برنامهٔ شما ممکن نشد.",
     "firmwareCheckFailed": "بررسی به‌روزرسانی‌ها ممکن نشد.",
     "conversationStillPublic": "هنوز با پیوند به اشتراک گذاشته شده است.",
     "goalSaveFailed": "ذخیرهٔ هدف شما ممکن نشد.",
@@ -12229,12 +12138,6 @@
     "quietPayerTitle": "۵ روز است که ضبطی نیست",
     "quietPayerMessage": "小蜗 خود را بررسی کنید.",
     "quietPayerCheck": "بررسی",
-    "playManageSubscription": "مدیریت اشتراک",
-    "playBilledByGoogle": "صورتحساب از طریق Google Play",
-    "playPurchasePending": "پرداخت شما در انتظار است. Omi Pro پس از تأیید Google Play شروع می‌شود.",
-    "playPurchaseOtherAccount": "این خرید Google Play متعلق به حساب 小蜗 دیگری است.",
-    "playPurchaseNotConfirmed": "هنوز نتوانستیم خرید را تأیید کنیم. دوباره خودکار تلاش می‌کنیم.",
-    "playRenewalTerms": "تا زمانی که لغو نکنید، با قیمت نمایش‌داده‌شده خودکار تمدید می‌شود. هر زمان در Google Play مدیریت یا لغو کنید.",
     "playPaidAppUnavailable": "در Android در دسترس نیست",
     "pageNotAvailableInApp": "این صفحه در برنامه در دسترس نیست.",
     "shopOrderPlacedCheckEmail": "سفارش ثبت شد. ایمیل خود را برای تأییدیه بررسی کنید.",
@@ -12299,32 +12202,27 @@
     "pairingHavingTrouble": "مشکلی پیش آمده؟",
     "deviceNotUploading": "بارگذاری نمی‌شود",
     "permissionPrimingBlocked": "این گزینه در تنظیمات خاموش است. برای استفاده، آن را از همان‌جا روشن کنید.",
-    "localAudioKeepRecent": "۷ روز اخیر",
     "permissionPrimingLocationCta": "اجازه دسترسی به مکان",
     "pairingConnecting": "در حال اتصال…",
     "pairingLookingForOmi": "در حال پیدا کردن 小蜗…",
     "uploadsSafeOnPhone": "{count, plural, =1{۱ ضبط در این گوشی محفوظ است. 小蜗 خودکار تلاش می‌کند.} other{{count} ضبط در این گوشی محفوظ است. 小蜗 خودکار تلاش می‌کند.}}",
     "firstMemoryCouldNotStart": "小蜗 نتوانست گوش‌دادن را شروع کند. فعلاً می‌توانید از این مرحله رد شوید.",
     "playbackSpeedChange": "سرعت را به {speed} تغییر دهید",
-    "localAudioKeepAlways": "همیشه",
     "deviceOnboardingDoubleTapMute": "بی‌صدا / باصدا",
     "consentPromisesTitle": "گفتگوهای شما متعلق به خودتان می‌مانند",
     "firstMemoryGotYourVoice": "صدایتان را شناختیم",
-    "paywallTrialPerMonth": "{price}/ماه",
     "firstMemoryKeepTalking": "به صحبت ادامه دهید…",
     "pairingPickerClosed": "پنجره جفت‌سازی بسته شد.",
     "syncCardNoNewRecordings": "ضبط جدیدی برای همگام‌سازی نیست",
-    "localAudioKeepRecentConfirmTitle": "فقط ۷ روز اخیر نگه داشته شود؟",
+    "localAudioKeepDaysConfirmTitle": "فقط {days} روز اخیر نگه داشته شود؟",
     "pairingSetupFailed": "راه‌اندازی کامل نشد. دستگاه را نزدیک گوشی‌تان نگه دارید و دوباره تلاش کنید.",
     "consentPromiseOpenSource": "小蜗 متن‌باز است، پس همه می‌توانند ببینند چه کاری انجام می‌دهد.",
     "deviceCatchUpFromOmi": "از 小蜗 شما",
-    "paywallTrialSavePercent": "{percent}٪ صرفه‌جویی",
     "localAudioKeepDays": "‏{days} روز",
     "permissionPrimingNotificationsSample": "گفتگوی شما با Sam: ۳ پیگیری برای ارسال",
     "firstMemoryListeningDevice": "در حال گوش‌دادن از طریق 小蜗",
     "permissionPrimingBackgroundTitle": "اجازه دهید 小蜗 در پس‌زمینه کار کند",
     "deviceAlsoCatchingUp": "در حال انتقال از 小蜗 شما",
-    "localAudioKeepCurrentSubtitle": "تنظیم فعلی شماست. برای تغییر، یکی از گزینه‌های زیر را انتخاب کنید.",
     "firstMemoryFreeTalkDevice": "فقط صحبت کنید. 小蜗 شما از قبل گوش می‌دهد و نیازی به زدن دکمه نیست.",
     "deviceOnboardingSkipStep": "رد کردن این مرحله",
     "consentPromiseNoTraining": "شرکای هوش مصنوعی ما مدل‌هایشان را با گفتگوهای شما آموزش نمی‌دهند.",
@@ -12335,7 +12233,7 @@
     "uploadsNotGoingThrough": "بارگذاری‌ها انجام نمی‌شوند",
     "pairingAddDeviceHint": "دستگاه را روشن کنید و نزدیک گوشی‌تان نگه دارید، سپس روی «افزودن دستگاه» بزنید.",
     "pairingAddDevice": "افزودن دستگاه",
-    "localAudioKeepRecentConfirmMessage": "صدای قدیمی‌تر از ۷ روز از این گوشی حذف می‌شود. گفتگوهایتان باقی می‌مانند و هر صدایی که 小蜗 در فضای ابری نگه داشته نیز همان‌جا می‌ماند.",
+    "localAudioKeepDaysConfirmMessage": "صدای قدیمی‌تر از {days} روز از این گوشی حذف می‌شود. گفتگوهایتان باقی می‌مانند و هر صدایی که 小蜗 در فضای ابری نگه داشته نیز همان‌جا می‌ماند.",
     "speakerClipPlay": "پخش کلیپ در {time}",
     "syncDetailsCouldNotUpload": "بارگذاری نشد",
     "firstMemoryFreeTalkPhone": "فقط صحبت کنید. فعلاً 小蜗 از طریق گوشی‌تان گوش می‌دهد.",
@@ -12343,7 +12241,6 @@
     "deviceUploadingQueue": "در حال بارگذاری {duration}",
     "voiceProfileRecordingInProgress": "小蜗 در حال ضبط گفتگو است. ابتدا آن را تمام کنید و بعد برای آموزش صدایتان به 小蜗 برگردید.",
     "speakerClipStop": "توقف کلیپ",
-    "localAudioKeepAlwaysSubtitle": "همه ضبط‌ها در این گوشی می‌مانند.",
     "firstMemoryTranscriptPlaceholder": "هنگام صحبت، حرف‌هایتان اینجا نمایش داده می‌شوند.",
     "pairingPickerUnavailable": "پنجره جفت‌سازی باز نشد. لحظه‌ای دیگر دوباره تلاش کنید.",
     "pairingLookingForDevice": "در حال پیدا کردن دستگاه…",
@@ -12359,7 +12256,6 @@
     "permissionPrimingLocationBody": "小蜗 مکان هر گفتگو را یادداشت می‌کند تا بعداً بتوانید آن را بر اساس مکان پیدا کنید. هر زمان بخواهید می‌توانید این گزینه را در تنظیمات تغییر دهید.",
     "deviceOnboardingEndConversationSaved": "ذخیره شد. گفتگوی جدید آغاز شد.",
     "permissionPrimingNotificationsCta": "اجازه دادن به اعلان‌ها",
-    "localAudioKeepUntilDeleted": "تا وقتی حذفش کنید",
     "pairingHoldCloseTitle": "小蜗 را نزدیک گوشی‌تان نگه دارید",
     "consentPromiseDeleteAnytime": "هر گفتگویی یا همه داده‌هایتان را هر زمان که بخواهید حذف کنید.",
     "permissionPrimingNotificationsTitle": "به‌محض آماده‌شدن، پیگیری‌هایتان را دریافت کنید",
@@ -12414,7 +12310,6 @@
     "recapNotifyBody": "小蜗 خلاصه‌ای از روزتان را آماده می‌کند: نکات برجسته، تصمیم‌ها و وظایف. اعلان‌ها را روشن کنید تا هر خلاصه را به‌محض آماده‌شدن دریافت کنید.",
     "recapNotifyAllow": "روشن کردن اعلان‌ها",
     "livePreviewLiveTextReason": "ببینید کلمات شما همزمان با صحبت کردن ظاهر می‌شوند.",
-    "paywallTrialFirstChargeOn": "اگر امروز شروع کنید، اولین پرداخت حدود {date}",
     "storageDeleteFromPhone": "حذف از این گوشی",
     "storageDeleteFromOmi": "حذف از 小蜗 شما",
     "storageDeletePhoneTitle": "حذف {duration} از این گوشی؟",
@@ -12569,5 +12464,9 @@
     "guidedVoiceExperience": "{part, select, unavailable{Voice transcription is unavailable right now. Type your answer instead.} type{Type Your Answer Instead} typing{Your answer} heard{Here's what I heard} transcribing{Got it, transcribing…} confirm{Use This Answer} answer{Save Answer} retry{Try Speaking Again} title{Here's what I'll remember} question{What should I focus on this week?} fallback{I’ll use these to help you.} thinking{Thinking about your answers…} failed{We couldn't transcribe that answer. You can type it instead or try speaking again.} engine{The microphone couldn't start. Try again or type your answer instead.} retryTranscription{Retry transcription} namePrompt{My name is ___, and I usually ___.} other{}}",
     "speakerTagPromptProgress": "{current} از {total}",
     "voiceIntroduction": "{part, select, title{Let 小蜗 get to know you} intro{Finish four short sentences out loud. This helps 小蜗 recognize your voice and remember what matters to you. Share only what you want.} hint{Say the whole sentence and finish it in your own words.} name{My name is ___, and I spend most of my time ___.} work{Right now, I am working on ___.} enjoy{Outside of that, I really enjoy ___.} food{My favorite food is ___.} remember{Something I would like help remembering is ___.} day{A good day for me includes ___.} another{Try Another Prompt} start{Start Speaking} skipPrompt{Skip Question} captured{Voice sample captured} silence{Take your time. Speak toward your phone microphone.} audio{Audio detected} review{Here is what I heard} reviewHint{Uncheck anything you don't want saved.} saveVoice{Save Voice Profile} savingVoice{Saving your voice profile…} savedVoice{Voice profile saved} voiceLater{Set Up My Voice Later} keep{Save Selected Answers} without{Continue Without Saving Answers} savedMemories{Your memories are saved} short{We need a little more audio. Add one more sentence; your earlier answers are safe.} addSample{Add Another Sentence} uploadError{Your voice profile could not be saved. Retry with the same recording, or set it up later.} memoryError{Some answers could not be saved. Saved items are safe; retry to save the rest.} transcriptionError{We could not transcribe that answer. Try again, keep speaking, or skip this question.} noMemories{You can tell 小蜗 more about yourself whenever you like.} voiceOnlyHint{You can skip any personal prompt and talk about something else.} goalPrompt{Right now my number one goal is to ___.} savedGoal{Your goal is saved} goalError{Your goal could not be saved. Retry to save the same goal without duplicating it. Any memories already saved are safe.} goalLong{Shorten your goal to 500 characters or fewer, then try again.} voiceUnavailable{Voice setup is temporarily unavailable. Saved answers are safe. Retry, or continue and set up your voice later.} saveFinish{Save and Finish} retryRemaining{Retry Remaining} saveHint{Saves your voice profile and checked answers.} savedAll{Your introduction is saved.} continueSaved{Continue With What Is Saved} reviewAnswers{Review Answers} originalGoal{Use Original Wording} savingAnswers{Saving your answers…} other{}}",
-    "phoneMicRecording": "ضبط با میکروفون گوشی"
+    "phoneMicRecording": "ضبط با میکروفون گوشی",
+    "whisperBackupModelLabel": "مدل پشتیبان Whisper",
+    "whisperBackupModelHint": "برای رونویسی با whisper اندازه‌ای جز tiny انتخاب کنید.",
+    "useHeadsetMicRecording": "ضبط با هدست بلوتوث",
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
 }
