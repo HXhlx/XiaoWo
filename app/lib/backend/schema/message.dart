@@ -7,7 +7,20 @@ import 'package:omi/backend/schema/memory_review.dart';
 import 'package:omi/models/chat_evidence_reference.dart';
 import 'package:uuid/uuid.dart';
 
-enum MessageSender { ai, human }
+enum MessageSender {
+  ai,
+  human;
+
+  /// Tolerant wire read for chat history. The contract is `human`/`ai`, but an
+  /// embedded/older backend or a stored legacy row can still say `user`; an
+  /// unknown sender must never blank the whole history page the way a
+  /// `firstWhere` miss did (D-B6d-3). `user` and anything unrecognized read as
+  /// `human`, matching the existing fail-soft `MessageType.valuesFromString`.
+  static MessageSender fromWire(String value) {
+    if (value == 'ai') return MessageSender.ai;
+    return MessageSender.human;
+  }
+}
 
 enum MessageType {
   text('text'),
@@ -345,7 +358,7 @@ class ServerMessage {
       generated.id,
       generated.createdAt,
       _textWithStructuredFallback(generated.text, contentBlocks),
-      MessageSender.values.firstWhere((e) => e.toString().split('.').last == generated.sender),
+      MessageSender.fromWire(generated.sender),
       MessageType.valuesFromString(generated.type),
       generated.pluginId ?? generated.appId,
       fromIntegration ?? generated.fromExternalIntegration,
@@ -377,7 +390,7 @@ class ServerMessage {
       generated.id,
       generated.createdAt,
       _textWithStructuredFallback(generated.text, contentBlocks),
-      MessageSender.values.firstWhere((e) => e.toString().split('.').last == generated.sender),
+      MessageSender.fromWire(generated.sender),
       MessageType.valuesFromString(generated.type),
       generated.pluginId ?? generated.appId,
       fromIntegration ?? generated.fromExternalIntegration,
