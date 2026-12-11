@@ -481,7 +481,10 @@ class OnDeviceRunner with WidgetsBindingObserver {
             'source': source.name,
             'language': language.isEmpty ? 'en' : language,
             'started_at': started.toIso8601String(),
-            'finished_at': finished.toIso8601String()
+            'finished_at': finished.toIso8601String(),
+            // Owner decision 2026-12-11: the phone-mic recording's place rides
+            // into the conversation the on-device lane uploads.
+            if (wal.geolocation != null) 'geolocation': wal.geolocation!.toJson(),
           },
           send: send,
           projection: projection,
