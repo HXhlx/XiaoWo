@@ -285,7 +285,13 @@ class ProviderRouter {
   /// A whole-clip STT route that reports every recognizer hop to [recordHop]
   /// (M8b). The sync-local-files upload uses this to store each WAL's per-engine
   /// outcome in its job result; every other STT route keeps [sttSurface].
-  SttSurface sttSurfaceWithLog(SttCallLog recordHop) => _RoutingStt(this, recordHop: recordHop);
+  ///
+  /// [skipSystem] starts the chain at the local models (D-B12-3 乙, owner
+  /// 2026-12-12): the WAL sync upload leads with `local-sensevoice` like the
+  /// live window, rather than the phone's one-shot system recognizer that on
+  /// MIUI answers empty on long/near-clipped clips.
+  SttSurface sttSurfaceWithLog(SttCallLog recordHop, {bool skipSystem = false}) =>
+      _RoutingStt(this, recordHop: recordHop, skipSystem: skipSystem);
 
   /// STT without the phone's system recognizer: the `/v4/listen` live window
   /// flushes short clips and restarts a recognizer per clip, which the one-shot
@@ -488,6 +494,14 @@ class _RoutingStt implements SttSurface {
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
     Object? lastErr;
+    // D-B12-2 甲 (owner 2026-12-12): the phone's system recognizer (MIUI 小爱)
+    // can answer a clipped near-empty result without an error, which used to be
+    // accepted as the answer and then dropped as "转写为空". Treat a silent
+    // system reply like a failed hop: fall through to the local models. If the
+    // whole chain answers empty, return that empty result (do not throw) so the
+    // locked "转写为空" drop rule is unchanged; cloud cards are still reached
+    // only when a hop errored, never because the system reply was empty.
+    SttResult? emptySystemAnswer;
     for (final c in _chain) {
       final w = Stopwatch()..start();
       try {
@@ -507,6 +521,10 @@ class _RoutingStt implements SttSurface {
             engineParams: _engineParams(c),
           ),
         );
+        if (chars == 0 && c.id == 'local-asr-system') {
+          emptySystemAnswer = result;
+          continue;
+        }
         return result;
       } catch (e) {
         w.stop();
@@ -524,6 +542,7 @@ class _RoutingStt implements SttSurface {
         lastErr = e;
       }
     }
+    if (emptySystemAnswer != null) return emptySystemAnswer;
     throw SttException('no usable STT channel: $lastErr');
   }
 
