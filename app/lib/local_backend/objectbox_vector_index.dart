@@ -94,7 +94,7 @@ Future<MemoryVectorIndex?> openObjectBoxVectorIndex({
   try {
     final dir = path ?? '${(await getApplicationSupportDirectory()).path}/objectbox';
     if (path == null) {
-      Directory(dir).createSync(recursive: true);
+      await Directory(dir).create(recursive: true);
     }
     // Generated openStore is async because this package depends on
     // objectbox_flutter_libs: it calls loadObjectBoxLibraryAndroidCompat()
@@ -107,8 +107,8 @@ Future<MemoryVectorIndex?> openObjectBoxVectorIndex({
         // Drop only the stale HNSW directory and reopen an empty one; a failed
         // second open falls through to the outer catch (null → cosine).
         final stale = Directory(dir);
-        if (stale.existsSync()) stale.deleteSync(recursive: true);
-        stale.createSync(recursive: true);
+        if (await stale.exists()) await stale.delete(recursive: true);
+        await stale.create(recursive: true);
         final store = await openStore(directory: dir);
         return ObjectBoxVectorIndex(store, dimensions: dimensions);
       }
