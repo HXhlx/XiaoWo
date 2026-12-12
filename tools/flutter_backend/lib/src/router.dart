@@ -2030,6 +2030,10 @@ class Api {
     var currentFile = '-';
     // A test's injected surface serves unchanged (it has no chain to log); the
     // real chain is wrapped so each hop is tagged with the WAL being transcribed.
+    // D-B12-3 乙 (owner 2026-12-12): the WAL sync upload leads with the local
+    // models (`skipSystem`), like the live window, because on MIUI the phone's
+    // system recognizer answered empty on long/near-clipped clips. Each hop
+    // still writes a `[stt-call]` record and the job result's `stt_calls`.
     final syncStt = _sttInjected
         ? _stt
         : _providers.sttSurfaceWithLog((r) {
@@ -2038,7 +2042,7 @@ class Api {
             // (`[stt-call]`) and the job result field it reads back.
             stderr.writeln(withFile.toLogLine());
             sttCalls.add(withFile.toJson());
-          });
+          }, skipSystem: true);
 
     // Every conversation this batch touched. Its kept capture (when diar is
     // on), speaker labels and search index are settled once per id after the
@@ -2499,8 +2503,38 @@ class Api {
     // its own pendings without touching a concurrent stream's.
     final myCallIds = <String>{};
 
+    // M9 §5 (owner 2026-12-12): a question that explicitly asks what is on the
+    // screen is deterministic — the screen is read up front (a `read_screen`
+    // tool frame the client answers) and the snapshot is fed to the model before
+    // it answers, mirroring the recall pre-fetch. This depends on the client
+    // declaring `read_screen`; without it the model answers as before.
+    final wantsScreen = looksLikeScreenQuestion(text) && toolNames.contains('read_screen');
+
     Stream<String> emit() async* {
       try {
+        if (wantsScreen) {
+          final callId = _uuid.v4();
+          myCallIds.add(callId);
+          _pendingTools.register(callId);
+          yield _sseLine(
+            'tool: ',
+            base64Encode(
+              utf8.encode(jsonEncode({'call_id': callId, 'tool': 'read_screen', 'arguments': <String, dynamic>{}})),
+            ),
+          );
+          Map<String, dynamic> result;
+          try {
+            result = await _pendingTools.awaitResult(callId, _deviceToolTimeout);
+          } on TimeoutException {
+            result = {'ok': false, 'reason': 'timed_out'};
+          }
+          messages.add({
+            'role': 'user',
+            'content':
+                '用户问的是当前屏幕上的内容。工具 read_screen 返回: ${jsonEncode(result)}'
+                '\n请据此回答；若结果说明无障碍未开启，就引导用户去开启，不要凭空猜测屏幕内容。',
+          });
+        }
         for (var round = 0; ; round++) {
           full.clear();
           if (toolSpecs.isEmpty) {

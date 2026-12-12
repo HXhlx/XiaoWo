@@ -1359,7 +1359,18 @@ class ConversationDetailProvider extends ChangeNotifier
     final openedId = conversationOrNull?.id;
     final ownerUid = SharedPreferencesUtil().uid;
     if (openedId == null) return false;
-    if (openedId.startsWith('ondevice-')) {
+    // D-B12-1: a phone-only conversation reopened from the list cache carries no
+    // `audio_files` (the list projection omits them), which made the bottom bar
+    // judge it unplayable without ever asking the backend, whose detail read
+    // does serve the kept capture. Do the ordinary detail read for ondevice ids
+    // too so they are hydrated with audio and playable again after a restart.
+    // A row with nothing kept reads as audioFiles empty and stays unavailable.
+    // Still-recording / still-transcribing rows are not touched: a list row
+    // whose capture has yet to commit has no detail `audio_files` yet, and a
+    // transcribing dot must not be replaced by a server read that has no audio.
+    final opened = conversationOrNull;
+    if (openedId.startsWith('ondevice-') &&
+        (opened?.status == ConversationStatus.in_progress || opened?.homeStep == 'transcribing')) {
       detailLoad = ConversationDetailLoad.idle;
       notifyListeners();
       return false;
@@ -1391,11 +1402,26 @@ class ConversationDetailProvider extends ChangeNotifier
         conversationOrNull?.id != openedId) {
       return false;
     }
-    if (updatedConversation != null || inaccessible) _detailAccessUnavailable = inaccessible;
+    // A phone-only row is local: a 404/failed detail read must not mark it
+    // inaccessible, and it stays as it was (M9-notes2 §3).
+    final phoneOnly = openedId.startsWith('ondevice-');
+    if (updatedConversation != null || (inaccessible && !phoneOnly))
+      _detailAccessUnavailable = inaccessible && !phoneOnly;
     if (updatedConversation != null) {
       if (updatedConversation.id != openedId) {
         if (!_syncConversationId.hasMatch(openedId)) return false;
         _adoptBridgedConversation(openedId, updatedConversation);
+      } else if (openedId.startsWith('ondevice-')) {
+        // D-B12-1: a phone-only row keeps its local projection; the detail read
+        // only supplies the kept capture so the bar can play it. A detail read
+        // with no audio (a genuinely audio-less row) leaves it unplayable.
+        if (updatedConversation.audioFiles.isNotEmpty) {
+          final merged = conversation.withAudio(updatedConversation.audioFiles, updatedConversation.conversationAudio);
+          conversationProvider?.updateConversation(merged);
+          _cachedConversation = merged;
+          _hydratedDetail = (owner: ownerUid, row: conversationOrNull ?? merged);
+        }
+        resetRecordingTranscript();
       } else {
         if (updatedConversation.isAdmittedForTranscription && updatedConversation.homeStep != 'transcribing') {
           updatedConversation = updatedConversation.withHomeStep('transcribing');

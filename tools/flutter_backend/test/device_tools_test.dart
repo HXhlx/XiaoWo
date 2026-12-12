@@ -310,6 +310,105 @@ void main() {
     expect(llm.calls.single.first['content'], isNot(contains('可能相关的历史对话片段')));
   });
 
+  test('a question that asks about the screen reads it up front (M9 read-screen)', () async {
+    // M9 §5 (owner 2026-12-12): an explicit "屏幕上有什么"/"读一下屏幕" question
+    // deterministically reads the screen before the model answers — the first
+    // frame is the read_screen tool call, not the model's reply. This is what
+    // B10/B11/B12 never saw (the model chose not to call the tool and answered
+    // off-topic). A screenshot is read only into this one answer.
+    final llm = _ScriptedLlm(['屏幕上正在显示聊天列表。']);
+    final handler = boot(llm);
+    final res = await handler(
+      post('/v2/messages?chat_session_id=scr', {
+        'text': '帮我看看屏幕上有什么内容',
+        'device_tools': ['read_screen', 'open_accessibility_settings'],
+      }),
+    );
+    expect(res.statusCode, 200);
+
+    final frames = <String>[];
+    var toolFrame = <String, dynamic>{};
+    await for (final line in res.read().cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter())) {
+      if (line.isEmpty) continue;
+      frames.add(line);
+      if (line.startsWith('tool: ')) {
+        toolFrame = jsonDecode(utf8.decode(base64Decode(line.substring('tool: '.length)))) as Map<String, dynamic>;
+        final callId = toolFrame['call_id'] as String;
+        final r = await handler(
+          post('/v2/messages/device-tool/$callId/result', {
+            'result': {
+              'ok': true,
+              'tree': {
+                'root': {'text': '一个叫“微信”的应用，里面有 3 个群聊未读'},
+              },
+            },
+          }),
+        );
+        expect(r.statusCode, 200, reason: await r.readAsString());
+      }
+    }
+
+    final prefixes = [for (final f in frames) f.substring(0, f.indexOf(': '))];
+    expect(prefixes.first, 'tool', reason: 'a screen question emits the read_screen frame first');
+    expect(toolFrame['tool'], 'read_screen');
+    expect(llm.calls, hasLength(1), reason: 'the model answered after one screen read round');
+
+    final prompt = llm.calls.single.map((m) => m['content']).join('\n');
+    expect(prompt, contains('工具 read_screen 返回'));
+    expect(prompt, contains('3 个群聊未读'), reason: 'the captured text reached the model');
+    expect(prompt, contains('用户问的是当前屏幕上的内容'));
+  });
+
+  test('a screen question without a declared read_screen tool reads nothing (M9 read-screen)', () async {
+    final llm = _ScriptedLlm(['我这边看不到你的屏幕，请先在系统设置里开启读屏服务。']);
+    final handler = boot(llm);
+    final res = await handler(post('/v2/messages', {'text': '读一下屏幕'}));
+    final text = await res.readAsString();
+    expect(text, isNot(contains('tool: ')), reason: 'no client-declared tool, no tool frame');
+    expect(llm.calls, hasLength(1));
+    expect(text, contains('done: '));
+  });
+
+  test('an ordinary question is not a screen question (M9 read-screen)', () async {
+    final llm = _ScriptedLlm(['今天适合午休。']);
+    final handler = boot(llm);
+    final res = await handler(
+      post('/v2/messages', {
+        'text': '今天天气怎么样',
+        'device_tools': ['read_screen'],
+      }),
+    );
+    final text = await res.readAsString();
+    expect(text, isNot(contains('tool: ')), reason: 'ordinary questions do not read the screen');
+    expect(llm.calls, hasLength(1));
+  });
+
+  test('a disabled screen read reaches the model so it routes the user (M9 read-screen)', () async {
+    final llm = _ScriptedLlm(['请到系统设置里开启读屏服务，然后我再帮你读取屏幕。']);
+    final handler = boot(llm);
+    final res = await handler(
+      post('/v2/messages?chat_session_id=scr2', {
+        'text': '读一下屏幕',
+        'device_tools': ['read_screen', 'open_accessibility_settings'],
+      }),
+    );
+    await for (final line in res.read().cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter())) {
+      if (line.isEmpty) continue;
+      if (line.startsWith('tool: ')) {
+        final payload = jsonDecode(utf8.decode(base64Decode(line.substring('tool: '.length)))) as Map<String, dynamic>;
+        final r = await handler(
+          post('/v2/messages/device-tool/${payload['call_id']}/result', {
+            'result': {'ok': false, 'reason': 'accessibility_disabled', 'next_tool': 'open_accessibility_settings'},
+          }),
+        );
+        expect(r.statusCode, 200);
+      }
+    }
+    final prompt = llm.calls.single.map((m) => m['content']).join('\n');
+    expect(prompt, contains('accessibility_disabled'));
+    expect(prompt, contains('open_accessibility_settings'));
+  });
+
   test('a tool result that never arrives times out and the model still answers', () async {
     final llm = _ScriptedLlm(['{"tool":"search_contacts","arguments":{"query":"张"}}', '暂时没查到张三的号码。']);
     final handler = boot(llm, timeout: const Duration(milliseconds: 50));
