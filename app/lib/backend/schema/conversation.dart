@@ -518,10 +518,22 @@ class ServerConversation {
   /// This conversation with [segments] as its transcript; every other field is carried over.
   ServerConversation withTranscriptSegments(List<TranscriptSegment> segments) => _copy(transcriptSegments: segments);
 
+  /// Carries phonograph audio across a detail read that returned none. Used to
+  /// keep the cached list row's `audio_files`/`conversation_audio` when a
+  /// detail refresh for an `ondevice-` id is not applicable, without swapping
+  /// out the whole local object (D-B12-1, M9).
+  ServerConversation withAudio(List<AudioFile> audio, ConversationAudioInfo? stamp) =>
+      _copy(audioFiles: audio, conversationAudio: stamp);
+
   /// Carry Home's list-only presentation through a detail refresh without losing its content.
   ServerConversation withHomeStep(String step) => _copy(homeStep: step)..transcriptCarried = transcriptCarried;
 
-  ServerConversation _copy({List<TranscriptSegment>? transcriptSegments, String? homeStep}) => ServerConversation(
+  ServerConversation _copy(
+          {List<TranscriptSegment>? transcriptSegments,
+          String? homeStep,
+          List<AudioFile>? audioFiles,
+          ConversationAudioInfo? conversationAudio}) =>
+      ServerConversation(
         id: id,
         createdAt: createdAt,
         onDeviceProvenance: onDeviceProvenance,
@@ -534,8 +546,8 @@ class ServerConversation {
         suggestedSummarizationApps: suggestedSummarizationApps,
         geolocation: geolocation,
         photos: photos,
-        audioFiles: audioFiles,
-        conversationAudio: conversationAudio,
+        audioFiles: audioFiles ?? this.audioFiles,
+        conversationAudio: conversationAudio ?? this.conversationAudio,
         discarded: discarded,
         deleted: deleted,
         syncMergedInto: syncMergedInto,
