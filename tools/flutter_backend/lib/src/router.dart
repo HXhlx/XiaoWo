@@ -2575,16 +2575,16 @@ class Api {
         // instead of leaving the user's message silently dangling (D-B11-3).
         // The user's message is inserted before the stream; without this row a
         // finished-but-failed replay reads as "no reply ever arrived".
-        final failedText = e.noRoute
-            ? '语言模型未激活。请在卡片页启用一个大语言模型后重试。'
-            : '回复生成失败，请稍后重试。';
-        _chat.insertMessage(ChatMessage(
-          id: _uuid.v4(),
-          role: 'ai',
-          text: failedText,
-          createdAt: DateTime.now(),
-          chatSessionId: sessionId,
-        ));
+        final failedText = e.noRoute ? '语言模型未激活。请在卡片页启用一个大语言模型后重试。' : '回复生成失败，请稍后重试。';
+        _chat.insertMessage(
+          ChatMessage(
+            id: _uuid.v4(),
+            role: 'ai',
+            text: failedText,
+            createdAt: DateTime.now(),
+            chatSessionId: sessionId,
+          ),
+        );
         return;
       } finally {
         _pendingTools.failAll(myCallIds);
