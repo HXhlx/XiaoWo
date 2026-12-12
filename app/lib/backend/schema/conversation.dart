@@ -701,6 +701,15 @@ class ServerConversation {
       'suggested_summarization_apps': suggestedSummarizationApps,
       'geolocation': geolocation?.toJson(),
       'photos': photos.map((photo) => photo.toJson()).toList(),
+      // D-B11-2: carry the audio file list through the cache/publish round
+      // trip. `cacheConversations` and the on-device publish encode via this
+      // toJson then decode via fromJson; dropping audio_files here made a
+      // phone-only conversation reopen with hasAudio()==false, so the bottom
+      // bar showed "Audio unavailable" without ever asking the backend's
+      // /v1/sync/audio/<id>/urls, which does hold the capture. (Only
+      // `audio_files` is needed: the dense-artifact spans the bar plays come
+      // from the /urls response, not from this cached object.)
+      'audio_files': audioFiles.map((audioFile) => audioFile.toGenerated().toJson()).toList(),
       'discarded': discarded,
       'sync_merged_into': syncMergedInto,
       'deleted': deleted,
