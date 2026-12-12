@@ -2030,6 +2030,10 @@ class Api {
     var currentFile = '-';
     // A test's injected surface serves unchanged (it has no chain to log); the
     // real chain is wrapped so each hop is tagged with the WAL being transcribed.
+    // D-B12-3 乙 (owner 2026-12-12): the WAL sync upload leads with the local
+    // models (`skipSystem`), like the live window, because on MIUI the phone's
+    // system recognizer answered empty on long/near-clipped clips. Each hop
+    // still writes a `[stt-call]` record and the job result's `stt_calls`.
     final syncStt = _sttInjected
         ? _stt
         : _providers.sttSurfaceWithLog((r) {
@@ -2038,7 +2042,7 @@ class Api {
             // (`[stt-call]`) and the job result field it reads back.
             stderr.writeln(withFile.toLogLine());
             sttCalls.add(withFile.toJson());
-          });
+          }, skipSystem: true);
 
     // Every conversation this batch touched. Its kept capture (when diar is
     // on), speaker labels and search index are settled once per id after the
