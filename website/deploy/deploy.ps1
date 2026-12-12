@@ -14,19 +14,19 @@
     sudo ln -sfn releases/<上一版的时间> current.new && sudo mv -Tf current.new current
 
 .EXAMPLE
-  ./deploy.ps1 -Server ubuntu@1.2.3.4 -Beian '粤ICP备2026000000号-1'
+  ./deploy.ps1 -Server TencentOS-OCTop      # ~/.ssh/config 里的别名；页脚带上默认的备案号
 .EXAMPLE
-  ./deploy.ps1 -Server xiaowo -NoBeian      # ~/.ssh/config 里的别名；香港或海外主机
+  ./deploy.ps1 -Server hk-host -NoBeian     # 香港或海外主机，不显示备案号
 .EXAMPLE
-  ./deploy.ps1 -NoBeian -DryRun             # 只打包，不连主机
+  ./deploy.ps1 -DryRun                      # 只打包，不连主机
 #>
 [CmdletBinding()]
 param(
     [string]$Server,                        # 用户名@IP，或 ~/.ssh/config 里的别名
     [string]$WebRoot = '/var/www/xiaowo',   # 主机上的网站目录（宝塔面板常用 /www/wwwroot/xiaowo）
-    [string]$Beian,                         # ICP 备案号，如 粤ICP备2026000000号-1
+    [string]$Beian = '蜀ICP备2026079155号', # ICP 备案号（主体备案号，2026-12-09 通过）。工信部要求页脚一直显示
     [string]$Gongan,                        # 公安备案号，如 粤公网安备44030000000000号（可选）
-    [switch]$NoBeian,                       # 不显示备案号：香港、海外主机，或只用 IP 测试
+    [switch]$NoBeian,                       # 不显示备案号：只用于香港、海外主机
     [int]$Port = 22,
     [string]$Key,                           # 私钥文件（可选）
     [switch]$DryRun                         # 只打包，不连主机
@@ -42,8 +42,9 @@ function Invoke-Native([string]$Exe, [string[]]$Arguments) {
 # ---- 检查参数 ----
 if (-not $DryRun -and -not $Server) { throw '要给 -Server，比如 -Server ubuntu@1.2.3.4' }
 if ($Server -match '^-') { throw "Server 不对：$Server" }
+if ($NoBeian) { $Beian = ''; $Gongan = '' }
 if (-not $Beian -and -not $NoBeian) {
-    throw "要在页脚显示备案号：加 -Beian '粤ICP备…号'。不需要（香港、海外主机，或只用 IP 测试）：加 -NoBeian。"
+    throw "-Beian 不能是空的：页脚要显示备案号。香港、海外主机不需要：加 -NoBeian。"
 }
 if ($WebRoot -notmatch '^/[A-Za-z0-9._/-]+$' -or $WebRoot -match '\.\.' -or $WebRoot.TrimEnd('/') -eq '') {
     throw "WebRoot 不对：$WebRoot"

@@ -93,7 +93,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 
 ## 部署到腾讯云主机
 
-### 现在的状态（2026-12-07）
+### 现在的状态（2026-12-12）
 
 | 项 | 值 |
 |---|---|
@@ -103,12 +103,13 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 | nginx | 1.29.8，站点设置 `/etc/nginx/conf.d/xiaowo.conf` = `deploy/nginx-xiaowo.conf` |
 | 证书 | Let's Encrypt，`/etc/letsencrypt/live/xiaowozhushou.icu/`；`certbot-renew.timer` 每天两次检查，到期前自动续，续完 reload nginx |
 | 端口 | 安全组开了 80、443；主机 firewalld 开了 http、https |
-| 备案 | **还没有**。腾讯云已经拦下域名：http 跳到拦截页，https 连不上。现在只能用 http://124.223.94.248 打开 |
+| 备案 | **蜀ICP备2026079155号**（主体备案号，2026-12-09 通过）。每页底部正中显示，链到 https://beian.miit.gov.cn/ |
+| 访问 | http://xiaowozhushou.icu 能打开。https 还连不上：腾讯云在握手时断开这个域名的连接（换成别的域名名称就能连上，主机本身返回 200），要找腾讯云客服解除 |
 
-备案拿到号以后：
-1. 重新部署，带上 `-Beian '你的ICP备案号'`，页脚就有备案号了。
+备案以后要做的：
+1. ~~页脚放备案号~~：已做。号码是 `deploy/deploy.ps1` 里 `-Beian` 的默认值，每次部署自动填进页脚。
 2. 确认 https://xiaowozhushou.icu 能打开，再去掉 `deploy/nginx-xiaowo.conf` 里跳转那行的 `#`，放回主机，`sudo nginx -t && sudo systemctl reload nginx`。
-3. 网站开通 30 天内，去全国互联网安全管理服务平台做公安备案，再部署一次，带上 `-Gongan '你的公安备案号'`。
+3. 公安联网备案：2027-01-08 前，主办者本人登录 [全国互联网安全管理服务平台](https://beian.mps.gov.cn/) 办。腾讯云短信里的“公安备案数据码”能导入 ICP 备案信息，有效到 2027-01-08 10:12（数据码别写进仓库）。拿到公安备案号以后，按平台给的悬挂代码加到页脚：`-Gongan '…号'` 只加文字链接，公安图标要另外加。
 
 ### 换新主机时（只做一次）
 
@@ -132,11 +133,10 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 ### 每次更新
 
 ```powershell
-./website/deploy/deploy.ps1 -Server TencentOS-OCTop -NoBeian                  # 备案前
-./website/deploy/deploy.ps1 -Server TencentOS-OCTop -Beian '你的ICP备案号'   # 备案后
+./website/deploy/deploy.ps1 -Server TencentOS-OCTop   # 页脚自动带上备案号
 ```
 
-- 香港、海外主机，或只用 IP 测试：把 `-Beian …` 换成 `-NoBeian`。
+- 部署到这台主机，不要加 `-NoBeian`。工信部要求页脚一直显示备案号，不显示会被责令改正、罚款。`-NoBeian` 只用于香港、海外主机。
 - 只打包看看，不连主机：加 `-DryRun`。
 - 主机上保留最近 5 版。回到上一版的命令，写在 `deploy/deploy.ps1` 开头。
 - 备案号只在部署时填进页脚，源文件里是 `<!-- beian -->`，本地预览不显示。
@@ -151,4 +151,4 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
   - 按意思搜：`v1/conversations/search` 和对话工具 `conversations/search` 现在只比对标题里的字（`tools/flutter_backend/lib/src/router.dart`）；回忆按意思搜要本地向量模型在才行。
   - 给说话的人起名、下次认出来：`segments/assign-bulk`、`recording-speakers` 还只回空结果（`tools/flutter_backend/lib/src/extra_routes.dart`）。
   - 每日总结：`buildDailySummary` 只列出当天的聊天标题（`tools/flutter_backend/lib/src/user_store.dart`），没有用模型写要点、决定；设置接口是固定值。
-- App 设置里“数据与隐私”的隐私链接还指向 omi 官网（`app/lib/pages/settings/data_privacy_page.dart`），域名能打开后改成 `https://xiaowozhushou.icu/privacy/`。
+- App 设置里“数据与隐私”的隐私链接还指向 omi 官网（`app/lib/pages/settings/data_privacy_page.dart`），https 能打开后改成 `https://xiaowozhushou.icu/privacy/`。
