@@ -135,6 +135,23 @@ void main() {
     expect(text, contains('"error":"provider_required"'));
   });
 
+  test('v2/messages persists a failed turn so history is not a dangling question', () async {
+    // D-B11-3: when the LLM fails mid-turn the catch used to `yield error:` and
+    // return without writing an assistant row, so a replay (GET) showed the
+    // user's message with no reply — read as "no answer ever came". The failed
+    // turn must persist an ai row alongside the error frame.
+    shouldFail = true;
+    final r = await send('POST', '/v2/messages', body: {'text': '在吗'});
+    expect(r['status'], 200);
+    expect(r['text'] as String, contains('"error":"server_error"'));
+
+    final history = (await send('GET', '/v2/messages'))['body'] as List;
+    expect(history.length, 2, reason: 'user row + persisted failure row');
+    expect((history[0] as Map)['sender'], 'human');
+    expect((history[1] as Map)['sender'], 'ai');
+    expect((history[1] as Map)['text'], isNotEmpty, reason: 'the failure text is shown, not blank');
+  });
+
   test('chat sessions create/list/get/patch/delete', () async {
     final created = await send('POST', '/v2/chat-sessions', body: {'title': '会话一'});
     final id = (created['body'] as Map)['id'] as String;

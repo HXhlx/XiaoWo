@@ -219,3 +219,46 @@ String? _firstBalancedObject(String text) {
   }
   return null;
 }
+
+/// True when [text] reads like the user asking about something said in an
+/// earlier conversation ("did I mention…", "我之前说过…吗", "那天说的…").
+///
+/// The chat path pre-runs the conversation search on such a question and feeds
+/// the hits into the model's context, so a "总管搜索" answer always consults the
+/// transcript first instead of relying on the model choosing to call the tool —
+/// B10/B11 showed a weak on-device model skipping the tool call and answering
+/// "没提到过" (D-B11-1). Narrow on purpose: an ordinary question still lets the
+/// model answer (and call tools) normally.
+bool looksLikeRecallQuestion(String text) {
+  final t = text.trim();
+  if (t.isEmpty) return false;
+  // "Did I (ever) mention / say / talk about …" in Chinese and English.
+  const phrases = <String>[
+    '之前说',
+    '之前提',
+    '以前说',
+    '以前提',
+    '我说过',
+    '提过',
+    '说过',
+    '聊过',
+    '那天说',
+    '那次说',
+    '前几天',
+    '昨天说',
+    '今天说',
+    '有没有说',
+    '有没有提',
+    '还记不记得',
+    '记不记得',
+    '记得我',
+    '我说的话',
+    'did i',
+    'have i',
+    'did we',
+    'remember when',
+    'previously',
+  ];
+  final lower = t.toLowerCase();
+  return phrases.any((p) => lower.contains(p));
+}

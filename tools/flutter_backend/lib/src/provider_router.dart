@@ -190,11 +190,15 @@ class ProviderRouter {
   ProviderSettings _settings;
 
   /// Per-channel LLM timeout, from the `llm_timeout_ms` settings row.
-  /// Null (unset or invalid) = no timeout; the chain waits on the upstream.
+  /// Unset/invalid falls back to a 90 s cap so a hung upstream fails closed
+  /// instead of holding the SSE chat stream open forever (D-B11-3); an explicit
+  /// `<=0` still means no timeout. Each channel's cap is per attempt — the
+  /// chain keeps trying the next fallback within its own budget.
   Duration? get llmTimeout {
     final raw = _db.getSetting('llm_timeout_ms');
     final ms = raw == null ? null : int.tryParse(raw);
-    return (ms == null || ms <= 0) ? null : Duration(milliseconds: ms);
+    if (ms == null) return const Duration(seconds: 90);
+    return ms <= 0 ? null : Duration(milliseconds: ms);
   }
 
   /// `audio_denoise` switch (default off) — shown on the `local-denoise` card.

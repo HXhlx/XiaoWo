@@ -2435,10 +2435,32 @@ class Api {
         ),
     ];
 
+    // Deterministic recall: on a "did I mention X" style question, run the
+    // conversation search now and hand the hits to the model in the system
+    // prompt. Relying on the model to call the search tool failed on weak
+    // on-device models (B10/B11 answered "没提到过" without calling it, D-B11-1);
+    // the tool stays available, but the retrieval no longer depends on the
+    // model choosing to use it.
+    var recallContext = '';
+    if (looksLikeRecallQuestion(text)) {
+      try {
+        final hits = await _extra.runChatTool('search_conversation_chunks', {'query': text, 'limit': 5});
+        if (hits != null && hits.trim().isNotEmpty) recallContext = hits.trim();
+      } catch (_) {
+        // Search is best-effort; a failure just leaves the model to its tools.
+      }
+    }
+
     final messages = [
       {
         'role': 'system',
-        'content': toolSpecs.isEmpty ? _systemPrompt() : _systemPrompt() + toolProtocolPrompt(toolSpecs),
+        'content': [
+          _systemPrompt(),
+          if (toolSpecs.isNotEmpty) toolProtocolPrompt(toolSpecs),
+          if (recallContext.isNotEmpty)
+            '\n## 可能相关的历史对话片段\n以下是用户此前提到的、与本次问题最相关的对话片段，'
+                '请优先据此回答（用户问以前说过什么时，必须结合这些片段，确有相关就明确说明）：\n$recallContext',
+        ].join('\n'),
       },
       ..._chat.contextMessages(chatSessionId: sessionId),
     ];
@@ -2549,6 +2571,20 @@ class Api {
         // clients turn into an actionable message with a route to the cards.
         final code = e.noRoute ? 'provider_required' : 'server_error';
         yield _sseLine('error: ', jsonEncode({'error': code, 'message': e.message}));
+        // Persist the failed turn so the chat history shows what happened
+        // instead of leaving the user's message silently dangling (D-B11-3).
+        // The user's message is inserted before the stream; without this row a
+        // finished-but-failed replay reads as "no reply ever arrived".
+        final failedText = e.noRoute
+            ? '语言模型未激活。请在卡片页启用一个大语言模型后重试。'
+            : '回复生成失败，请稍后重试。';
+        _chat.insertMessage(ChatMessage(
+          id: _uuid.v4(),
+          role: 'ai',
+          text: failedText,
+          createdAt: DateTime.now(),
+          chatSessionId: sessionId,
+        ));
         return;
       } finally {
         _pendingTools.failAll(myCallIds);
