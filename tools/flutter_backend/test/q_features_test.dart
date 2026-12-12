@@ -299,6 +299,38 @@ void main() {
       expect((chunks['body'] as Map)['result_text'] as String, contains('看牙医'));
     });
 
+    test('an old conversation stays searchable after the objectbox vector store is dropped (S1)', () async {
+      // D-B11-1 / M8: an upgraded phone deletes its stale ObjectBox directory
+      // and reopens an empty store. Conversation search must keep finding the
+      // old conversation, because it never uses ObjectBox — it ranks
+      // `conversation_chunks` in SQLite, and with that store gone the injected
+      // index is null/empty so search falls back to keyword over the same rows.
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'old-conv',
+          'transcript_segments': [
+            {'text': '新房客厅很大采光也不错', 'is_user': false, 'start': 0, 'end': 2},
+          ],
+        },
+      );
+      // A handler with an explicit null vector index models the dropped store;
+      // no local-embed engine is active, so the query path is keyword over SQLite.
+      ProviderKeyStore(db).clearModelState('local-embed');
+      final nullIndexHandler = Api(db, vectorIndex: null).handler;
+      final req = Request(
+        'POST',
+        Uri.parse('http://localhost/v1/tools/conversations/search-chunks'),
+        body: jsonEncode({'query': '客厅'}),
+        headers: {'content-type': 'application/json'},
+      );
+      final res = await nullIndexHandler(req);
+      final body = jsonDecode(await res.readAsString()) as Map;
+      final text = body['result_text'] as String;
+      expect(text, isNot(contains('没有找到')), reason: 'the old conversation is still found');
+      expect(text, contains('客厅'));
+    });
+
     test('action-items and daily-summaries search still answer', () async {
       await post(
         '/v1/action-items/batch',
