@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_backend/src/db.dart';
+import 'package:flutter_backend/src/provider_router.dart';
+import 'package:flutter_backend/src/provider_settings.dart';
 import 'package:flutter_backend/src/provider_surfaces.dart';
 import 'package:flutter_backend/src/router.dart';
 import 'package:flutter_backend/src/stt_client.dart';
@@ -61,6 +63,30 @@ class _FakeStt implements SttSurface {
 
   @override
   Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async => throw SttException('not used');
+}
+
+/// A chain surface for the M8b tests: answers [text] ('' for an empty reply) and
+/// can throw on the [errorOn]-th 1-indexed hop.
+class _ChainStt implements SttSurface {
+  _ChainStt();
+  String text = '甲';
+  int errorOn = 0;
+  int _calls = 0;
+
+  @override
+  Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
+    _calls++;
+    if (_calls == errorOn) throw SttException('hop $_calls failed');
+    return SttResult(
+      text: text,
+      language: 'zh',
+      segments: text.isEmpty ? const [] : [SttSegment(text: text, start: 0, end: 1)],
+    );
+  }
+
+  @override
+  Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async =>
+      SttResult(text: '', segments: const []);
 }
 
 /// Fake opus: every frame decodes to 20ms of PCM16 filled with the frame's
@@ -492,6 +518,118 @@ void main() {
       final poll = await uploadAndPoll('drop-kept.bin', oneSecondOf(0x55));
       expect(poll['skipped_details'], isEmpty);
       expect(poll['skipped_silence'], 0);
+    });
+  });
+
+  group('M8b stt_calls records every recognizer hop', () {
+    Uint8List oneSecondOf(int byte) => walFrames(List.generate(50, (_) => [byte]));
+
+    // A chain surface that answers text/empty and can throw on a chosen hop.
+    test('a route with a real chain records one entry per WAL hop', () async {
+      final db2 = LocalDb.inMemory();
+      await db2.migrate();
+      addTearDown(db2.close);
+      final chain = _ChainStt();
+      final router = ProviderRouter(db2, localStt: {'local-asr-system': chain, 'local-sensevoice': chain});
+      router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-asr-system', fallbacks: ['local-sensevoice']),
+            tts: RouteChain(primary: 'local-tts'),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
+        ),
+      );
+      final handler2 = Api(db2, opusDecoderFactory: fakeOpusDecoder, providers: router).handler;
+      final res = await handler2(
+        Request(
+          'POST',
+          Uri.parse('http://localhost/v2/sync-local-files'),
+          body: multipart([(filename: 'chain-a.bin', bytes: oneSecondOf(0x55))]),
+          headers: {'content-type': 'multipart/form-data; boundary=test-boundary'},
+        ),
+      );
+      final start = jsonDecode(await res.readAsString()) as Map<String, dynamic>;
+      final poll = await handler2(Request('GET', Uri.parse('http://localhost/v2/sync-local-files/${start['job_id']}')));
+      final status = jsonDecode(await poll.readAsString()) as Map<String, dynamic>;
+
+      final calls = (status['stt_calls'] as List).cast<Map<String, Object?>>();
+      expect(calls.length, 1, reason: 'the system hop answered first, so one entry');
+      final rec = calls.single;
+      expect(rec['route'], 'cloud');
+      expect(rec['file'], 'chain-a.bin');
+      expect(rec['engine'], 'local-asr-system');
+      expect(rec['seconds'], 1);
+      expect(rec['result'], 'text');
+      expect(rec['chars'], 1);
+      expect(jsonEncode(rec), isNot(contains(chain.text)), reason: 'no transcript text in the record');
+    });
+
+    test('an empty reply records empty and a thrown hop records error + class', () async {
+      final db3 = LocalDb.inMemory();
+      await db3.migrate();
+      addTearDown(db3.close);
+      final empty = _ChainStt()..text = '';
+      final router = ProviderRouter(db3, localStt: {'local-asr-system': empty});
+      final handler3 = Api(db3, opusDecoderFactory: fakeOpusDecoder, providers: router).handler;
+      final res = await handler3(
+        Request(
+          'POST',
+          Uri.parse('http://localhost/v2/sync-local-files'),
+          body: multipart([(filename: 'e.bin', bytes: oneSecondOf(0x55))]),
+          headers: {'content-type': 'multipart/form-data; boundary=test-boundary'},
+        ),
+      );
+      final start = jsonDecode(await res.readAsString()) as Map<String, dynamic>;
+      final poll = await handler3(Request('GET', Uri.parse('http://localhost/v2/sync-local-files/${start['job_id']}')));
+      final status = jsonDecode(await poll.readAsString()) as Map<String, dynamic>;
+      final calls = (status['stt_calls'] as List).cast<Map<String, Object?>>();
+      expect(calls, hasLength(1));
+      expect(calls.single['result'], 'empty');
+      expect(calls.single['chars'], 0);
+    });
+
+    test('a failing first hop falls through: error for it, text for the working hop', () async {
+      final db4 = LocalDb.inMemory();
+      await db4.migrate();
+      addTearDown(db4.close);
+      final bad = _ChainStt()..errorOn = 1;
+      final ok = _ChainStt();
+      final router = ProviderRouter(db4, localStt: {'local-asr-system': bad, 'local-sensevoice': ok});
+      router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-asr-system', fallbacks: ['local-sensevoice']),
+            tts: RouteChain(primary: 'local-tts'),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
+        ),
+      );
+      final handler4 = Api(db4, opusDecoderFactory: fakeOpusDecoder, providers: router).handler;
+      final res = await handler4(
+        Request(
+          'POST',
+          Uri.parse('http://localhost/v2/sync-local-files'),
+          body: multipart([(filename: 'fall.bin', bytes: oneSecondOf(0x55))]),
+          headers: {'content-type': 'multipart/form-data; boundary=test-boundary'},
+        ),
+      );
+      final start = jsonDecode(await res.readAsString()) as Map<String, dynamic>;
+      final poll = await handler4(Request('GET', Uri.parse('http://localhost/v2/sync-local-files/${start['job_id']}')));
+      final status = jsonDecode(await poll.readAsString()) as Map<String, dynamic>;
+
+      final calls = (status['stt_calls'] as List).cast<Map<String, Object?>>();
+      expect(status['status'], 'completed');
+      expect(calls.length, 2);
+      expect(calls[0]['engine'], 'local-asr-system');
+      expect(calls[0]['result'], 'error');
+      expect(calls[0]['error_type'], 'SttException');
+      expect(calls[1]['engine'], 'local-sensevoice');
+      expect(calls[1]['result'], 'text');
     });
   });
 

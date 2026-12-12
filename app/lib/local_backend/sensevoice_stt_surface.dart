@@ -20,10 +20,15 @@ import 'package:omi/utils/audio/wav_bytes.dart';
 /// and the punctuator therefore live in [SenseVoiceDecoder]'s dedicated worker
 /// isolate, loaded once and reused; the calling isolate only hands over PCM
 /// and awaits the text.
-class SenseVoiceSttSurface implements SttSurface {
+class SenseVoiceSttSurface implements SttSurface, SttEngineParams {
   SenseVoiceSttSurface({this.sampleRate = 16000});
 
   final int sampleRate;
+
+  /// The language hint the recognizer ignores (auto-detect, M7) plus the ITN
+  /// flag it always runs with — the params a `[stt-call]` record should show.
+  @override
+  Map<String, String> get engineParams => {'language': '-', 'use_itn': 'true'};
 
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) {

@@ -20,6 +20,100 @@ abstract class SttSurface {
   Future<SttResult> transcribeMultipart(Uint8List body, String contentType);
 }
 
+/// Sink for the per-hop records of one STT chain walk (M8b).
+typedef SttCallLog = void Function(SttCallRecord);
+
+/// A surface that knows the parameters its engine actually ran with, for the
+/// `[stt-call]` record. Separate from [SttSurface] so no implementer changes.
+abstract class SttEngineParams {
+  /// Fixed `key` → `value` pairs (no transcript text): SenseVoice reports the
+  /// language hint it ignores (auto-detect) and `use_itn`.
+  Map<String, String> get engineParams;
+}
+
+/// One recognizer hop of the STT chain, recorded so the phone's transcripts can
+/// be diagnosed file by file (D-B10-2, M8b). Fixed shape, and it never carries
+/// transcript text or keys: [chars] and the clip length say what happened
+/// without exposing what was said.
+class SttCallRecord {
+  const SttCallRecord({
+    required this.engine,
+    required this.seconds,
+    required this.ms,
+    required this.result,
+    this.chars = 0,
+    this.file,
+    this.route = 'cloud',
+    this.errorType,
+    this.errorMessage,
+    this.engineParams,
+  });
+
+  /// Channel id from the provider catalog (`local-sensevoice`, `local-whisper`, …).
+  final String engine;
+
+  /// Decoded clip length in whole seconds (16 kHz mono PCM16 ⇒ 32 000 B/s).
+  final int seconds;
+
+  /// Wall time the hop took, milliseconds.
+  final int ms;
+
+  /// `text` (words came back), `empty` (a reply with no words) or `error`.
+  final String result;
+
+  /// Runes of transcript text; 0 for `empty`/`error`. Never the text itself.
+  final int chars;
+
+  /// WAL filename this hop ran for, filled in by the caller that owns the file.
+  final String? file;
+
+  /// Which transcription route: `cloud` (小蜗云端 upload) or `phone` (此手机).
+  final String route;
+
+  final String? errorType;
+
+  /// First 200 characters of the thrown message.
+  final String? errorMessage;
+
+  /// Parameters the engine actually used (SenseVoice: `language`, `use_itn`).
+  final Map<String, String>? engineParams;
+
+  SttCallRecord withFile(String filename) => SttCallRecord(
+    engine: engine,
+    seconds: seconds,
+    ms: ms,
+    result: result,
+    chars: chars,
+    file: filename,
+    route: route,
+    errorType: errorType,
+    errorMessage: errorMessage,
+    engineParams: engineParams,
+  );
+
+  Map<String, Object?> toJson() => {
+    'file': file ?? '-',
+    'route': route,
+    'engine': engine,
+    'seconds': seconds,
+    'ms': ms,
+    'result': result,
+    'chars': chars,
+    if (errorType != null) 'error_type': errorType,
+    if (errorMessage != null) 'error_message': errorMessage,
+    ...?engineParams,
+  };
+
+  /// `[stt-call] key=value …` — the one line B12 greps in logcat. Values are
+  /// whitespace-folded so a fixed-shape line stays parseable.
+  String toLogLine() => '[stt-call] ${toJson().entries.map((e) => '${e.key}=${_sttToken(e.value)}').join(' ')}';
+}
+
+String _sttToken(Object? value) {
+  final text = '${value ?? ''}'.replaceAll(RegExp(r'\s+'), '_');
+  return text.isEmpty ? '-' : text;
+}
+
 abstract class TtsSurface {
   Future<Uint8List> synthesize(TtsRequest req);
 }

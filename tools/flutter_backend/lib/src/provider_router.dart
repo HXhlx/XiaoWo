@@ -190,11 +190,15 @@ class ProviderRouter {
   ProviderSettings _settings;
 
   /// Per-channel LLM timeout, from the `llm_timeout_ms` settings row.
-  /// Null (unset or invalid) = no timeout; the chain waits on the upstream.
+  /// Unset/invalid falls back to a 90 s cap so a hung upstream fails closed
+  /// instead of holding the SSE chat stream open forever (D-B11-3); an explicit
+  /// `<=0` still means no timeout. Each channel's cap is per attempt — the
+  /// chain keeps trying the next fallback within its own budget.
   Duration? get llmTimeout {
     final raw = _db.getSetting('llm_timeout_ms');
     final ms = raw == null ? null : int.tryParse(raw);
-    return (ms == null || ms <= 0) ? null : Duration(milliseconds: ms);
+    if (ms == null) return const Duration(seconds: 90);
+    return ms <= 0 ? null : Duration(milliseconds: ms);
   }
 
   /// `audio_denoise` switch (default off) — shown on the `local-denoise` card.
@@ -277,6 +281,11 @@ class ProviderRouter {
 
   LlmSurface llmSurface() => _RoutingLlm(this);
   SttSurface sttSurface() => _RoutingStt(this);
+
+  /// A whole-clip STT route that reports every recognizer hop to [recordHop]
+  /// (M8b). The sync-local-files upload uses this to store each WAL's per-engine
+  /// outcome in its job result; every other STT route keeps [sttSurface].
+  SttSurface sttSurfaceWithLog(SttCallLog recordHop) => _RoutingStt(this, recordHop: recordHop);
 
   /// STT without the phone's system recognizer: the `/v4/listen` live window
   /// flushes short clips and restarts a recognizer per clip, which the one-shot
@@ -449,8 +458,13 @@ class _RoutingLlm implements LlmSurface {
 }
 
 class _RoutingStt implements SttSurface {
-  _RoutingStt(this._router, {this.skipSystem = false});
+  _RoutingStt(this._router, {this.skipSystem = false, SttCallLog? recordHop}) : _recordHop = recordHop ?? _noopSttLog;
   final ProviderRouter _router;
+
+  /// One record per recognizer hop (answered / empty / errored), M8b. Defaults
+  /// to nothing: only the routes that ask for records (the sync upload) pay the
+  /// per-hop cost and produce evidence.
+  final SttCallLog _recordHop;
 
   /// The live window (`/v4/listen`) flushes every ~6 s and starts a recognizer
   /// per clip; the phone's one-shot system recognizer is too slow to start for
@@ -475,46 +489,122 @@ class _RoutingStt implements SttSurface {
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
     Object? lastErr;
     for (final c in _chain) {
+      final w = Stopwatch()..start();
       try {
         final surface = _surfaceFor(c);
-        if (surface != null) {
-          return await surface.transcribePcm(pcm16, sampleRate: sampleRate, channels: channels, language: language);
-        }
-        final client = _sttClientFor(c);
-        try {
-          return await client.transcribePcm(pcm16, sampleRate: sampleRate, channels: channels, language: language);
-        } finally {
-          client.close();
-        }
+        final result = surface != null
+            ? await surface.transcribePcm(pcm16, sampleRate: sampleRate, channels: channels, language: language)
+            : await _viaWorker(c, pcm16, sampleRate: sampleRate, channels: channels, language: language);
+        w.stop();
+        final chars = result.text.trim().runes.length;
+        _recordHop(
+          SttCallRecord(
+            engine: c.id,
+            seconds: pcm16.length ~/ 32000,
+            ms: w.elapsedMilliseconds,
+            result: chars == 0 ? 'empty' : 'text',
+            chars: chars,
+            engineParams: _engineParams(c),
+          ),
+        );
+        return result;
       } catch (e) {
+        w.stop();
+        _recordHop(
+          SttCallRecord(
+            engine: c.id,
+            seconds: pcm16.length ~/ 32000,
+            ms: w.elapsedMilliseconds,
+            result: 'error',
+            errorType: e.runtimeType.toString(),
+            errorMessage: _first200('$e'),
+            engineParams: _engineParams(c),
+          ),
+        );
         lastErr = e;
       }
     }
     throw SttException('no usable STT channel: $lastErr');
   }
 
+  /// Engine parameters the card's surface reports, when it knows them
+  /// (SenseVoice: the language hint it ignores plus `use_itn`).
+  Map<String, String>? _engineParams(ResolvedChannel c) {
+    final s = _surfaceFor(c);
+    if (s is! SttEngineParams) return null;
+    return (s as SttEngineParams).engineParams;
+  }
+
+  Future<SttResult> _viaWorker(
+    ResolvedChannel c,
+    Uint8List pcm16, {
+    required int sampleRate,
+    required int channels,
+    String? language,
+  }) async {
+    final client = _sttClientFor(c);
+    try {
+      return await client.transcribePcm(pcm16, sampleRate: sampleRate, channels: channels, language: language);
+    } finally {
+      client.close();
+    }
+  }
+
   @override
   Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async {
     Object? lastErr;
     for (final c in _chain) {
+      final w = Stopwatch()..start();
       try {
         final surface = _surfaceFor(c);
-        if (surface != null) {
-          return await surface.transcribeMultipart(body, contentType);
-        }
-        final client = _sttClientFor(c);
-        try {
-          return await client.transcribeMultipart(body, contentType);
-        } finally {
-          client.close();
-        }
+        final result = surface != null
+            ? await surface.transcribeMultipart(body, contentType)
+            : await _viaWorkerMultipart(c, body, contentType);
+        w.stop();
+        final chars = result.text.trim().runes.length;
+        _recordHop(
+          SttCallRecord(
+            engine: c.id,
+            seconds: 0,
+            ms: w.elapsedMilliseconds,
+            result: chars == 0 ? 'empty' : 'text',
+            chars: chars,
+            engineParams: _engineParams(c),
+          ),
+        );
+        return result;
       } catch (e) {
+        w.stop();
+        _recordHop(
+          SttCallRecord(
+            engine: c.id,
+            seconds: 0,
+            ms: w.elapsedMilliseconds,
+            result: 'error',
+            errorType: e.runtimeType.toString(),
+            errorMessage: _first200('$e'),
+            engineParams: _engineParams(c),
+          ),
+        );
         lastErr = e;
       }
     }
     throw SttException('no usable STT channel: $lastErr');
   }
+
+  Future<SttResult> _viaWorkerMultipart(ResolvedChannel c, Uint8List body, String contentType) async {
+    final client = _sttClientFor(c);
+    try {
+      return await client.transcribeMultipart(body, contentType);
+    } finally {
+      client.close();
+    }
+  }
 }
+
+String _first200(String message) => message.length <= 200 ? message : message.substring(0, 200);
+
+void _noopSttLog(SttCallRecord _) {}
 
 class _RoutingTts implements TtsSurface {
   _RoutingTts(this._router);
