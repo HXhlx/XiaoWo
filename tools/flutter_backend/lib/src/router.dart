@@ -116,6 +116,7 @@ class Api {
        _voiceprints = VoiceprintStore(_db),
        _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
        _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
+       _sttInjected = stt != null,
        _injectedOpusDecoder = opusDecoderFactory != null {
     // Seed the persisted app rows (enable flags) and expose the catalog to the
     // pipeline's app runs and the wire's suggested-apps list.
@@ -170,6 +171,9 @@ class Api {
   late final UserStore _users;
   late final TtsSurface _tts;
   late final SttSurface _stt;
+
+  /// Whether a test injected [_stt] (so [Api] should not also log it for sync).
+  final bool _sttInjected;
 
   /// STT for the short-clip live flush routes, which skip `local-asr-system`.
   late final SttSurface _liveStt;
@@ -2018,6 +2022,24 @@ class Api {
       });
     }
 
+    // Every recognizer hop this batch ran (M8b): one entry per WAL per engine
+    // tried, in file order. Fixed shape, no transcript text, no keys; the job
+    // result only adds it (B12 reads it from GET /v2/sync-local-files/{job_id}).
+    // Request-local, so two uploads running at once never interleave.
+    final sttCalls = <Map<String, Object?>>[];
+    var currentFile = '-';
+    // A test's injected surface serves unchanged (it has no chain to log); the
+    // real chain is wrapped so each hop is tagged with the WAL being transcribed.
+    final syncStt = _sttInjected
+        ? _stt
+        : _providers.sttSurfaceWithLog((r) {
+            final withFile = r.withFile(currentFile);
+            // Both destinations the brief asks for: a logcat line B12 greps
+            // (`[stt-call]`) and the job result field it reads back.
+            stderr.writeln(withFile.toLogLine());
+            sttCalls.add(withFile.toJson());
+          });
+
     // Every conversation this batch touched. Its kept capture (when diar is
     // on), speaker labels and search index are settled once per id after the
     // whole batch lands, so several WAL files that join one conversation are
@@ -2028,6 +2050,7 @@ class Api {
           ? queryConversationId
           : (_manifestConversationId(file.filename) ?? walConversationId(file.filename));
       final ledgerId = 'sync_file:${file.filename}';
+      currentFile = file.filename;
       try {
         if (_syncFileAlreadyHandled(ledgerId)) {
           duplicates++;
@@ -2044,7 +2067,12 @@ class Api {
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
         }
-        final result = await _stt.transcribePcm(audio.pcm16, sampleRate: 16000, channels: 1, language: q['language']);
+        final result = await syncStt.transcribePcm(
+          audio.pcm16,
+          sampleRate: 16000,
+          channels: 1,
+          language: q['language'],
+        );
         final text = result.text.trim();
         if (text.isEmpty || hasNoWords(text) || isNoiseHallucination(audio.energy, text)) {
           final check = text.isEmpty
@@ -2193,6 +2221,7 @@ class Api {
       'failed_segments': failedSegments,
       'skipped_silence': skippedSilence,
       'skipped_details': skippedDetails,
+      'stt_calls': sttCalls,
       'duplicate_segments': duplicates,
       'reason_code': ?reasonCode,
       'result': {
