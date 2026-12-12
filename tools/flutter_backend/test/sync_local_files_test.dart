@@ -414,6 +414,87 @@ void main() {
     expect((await sendJson('GET', '/v1/conversations', null))['body'], isEmpty);
   });
 
+  group('D-B10-2 skipped_details records which drop gate fired', () {
+    // 50 fake-opus frames decode to 50 × 640 B = 32 000 B = one second of
+    // 16 kHz PCM16. The fake fills every sample with the frame's first byte,
+    // so 0x00 → meanAbs 0, 0x02 → 0x0202 = 514 (room level), 0x55 →
+    // 0x5555 = 21845 (speech level).
+    Uint8List oneSecondOf(int byte) => walFrames(List.generate(50, (_) => [byte]));
+
+    Future<Map> uploadAndPoll(String filename, Uint8List bytes) async {
+      final res = await sendRaw(
+        'POST',
+        '/v2/sync-local-files',
+        multipart([(filename: filename, bytes: bytes)]),
+        'multipart/form-data; boundary=test-boundary',
+      );
+      expect(res['status'], 202);
+      return (await sendJson('GET', '/v2/sync-local-files/${((res['body'] as Map)['job_id'])}', null))['body'] as Map;
+    }
+
+    Map<String, Object> onlyDetail(Map poll) {
+      final details = poll['skipped_details'] as List;
+      expect(details, hasLength(1), reason: 'one dropped WAL → one record');
+      return (details.single as Map).cast<String, Object>();
+    }
+
+    test('silent_energy', () async {
+      final poll = await uploadAndPoll('drop-silent.bin', oneSecondOf(0x00));
+      final record = onlyDetail(poll);
+      expect(record['check'], 'silent_energy');
+      expect(record['file'], 'drop-silent.bin');
+      expect(record['seconds'], 1);
+      expect(record['mean_abs'], 0);
+      expect(record['loudest_second_mean_abs'], 0);
+      expect(record['text_chars'], 0, reason: 'STT never ran');
+      expect(stt.seenPcm, isEmpty);
+      expect(poll['skipped_silence'], 1, reason: 'the old field still counts it');
+    });
+
+    test('empty_text', () async {
+      stt.text = '';
+      stt.segments = const [];
+      final poll = await uploadAndPoll('drop-empty.bin', oneSecondOf(0x55));
+      final record = onlyDetail(poll);
+      expect(record['check'], 'empty_text');
+      expect(record['file'], 'drop-empty.bin');
+      expect(record['seconds'], 1);
+      expect(record['mean_abs'], 21845);
+      expect(record['loudest_second_mean_abs'], 21845);
+      expect(record['text_chars'], 0);
+      expect(record.values.whereType<String>(), everyElement(isNot(contains('听'))), reason: 'no transcript content');
+    });
+
+    test('no_words', () async {
+      stt.text = '。';
+      stt.segments = [SttSegment(text: '。', start: 0.0, end: 1.0)];
+      final poll = await uploadAndPoll('drop-nowords.bin', oneSecondOf(0x55));
+      final record = onlyDetail(poll);
+      expect(record['check'], 'no_words');
+      expect(record['text_chars'], 1);
+      expect(record['mean_abs'], 21845);
+      expect(record.values.whereType<String>(), everyElement(isNot(contains('。'))), reason: 'no transcript content');
+    });
+
+    test('noise_hallucination', () async {
+      stt.text = '我。';
+      stt.segments = [SttSegment(text: '我', start: 0.0, end: 1.0)];
+      final poll = await uploadAndPoll('drop-noise.bin', oneSecondOf(0x02));
+      final record = onlyDetail(poll);
+      expect(record['check'], 'noise_hallucination');
+      expect(record['text_chars'], 2);
+      expect(record['mean_abs'], 514);
+      expect(record['loudest_second_mean_abs'], 514);
+      expect(record.values.whereType<String>(), everyElement(isNot(contains('我'))), reason: 'no transcript content');
+    });
+
+    test('a kept WAL has no skipped_details entry', () async {
+      final poll = await uploadAndPoll('drop-kept.bin', oneSecondOf(0x55));
+      expect(poll['skipped_details'], isEmpty);
+      expect(poll['skipped_silence'], 0);
+    });
+  });
+
   test('a re-sent file is recognised by name and skipped, never duplicated', () async {
     final file = walFrames([
       [0x33],

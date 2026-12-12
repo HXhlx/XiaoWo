@@ -1981,6 +1981,7 @@ class Api {
     final newMemories = <String>[];
     final updatedMemories = <String>[];
     final failures = <SyncFileFailure>[];
+    final skippedDetails = <Map<String, Object>>[];
     var totalSegments = 0;
     var failedSegments = 0;
     var skippedSilence = 0;
@@ -1994,6 +1995,29 @@ class Api {
       errors.add('upload: ${e.message}');
     }
     final queryConversationId = (q['conversation_id'] ?? '').trim();
+    // Log + record each WAL a drop gate throws away (D-B10-2). The four gates
+    // themselves and their order are owner-locked (`isSilentEnergy`, and after
+    // STT `text.isEmpty` / `hasNoWords` / `isNoiseHallucination`); this only
+    // leaves evidence of which one fired. No transcript content, no keys — the
+    // log line is fixed-shape and the job field only adds numbers.
+    void recordSyncDrop(String check, SyncUploadFile file, DecodedWalAudio audio, int textChars) {
+      // 16 kHz mono PCM16: 32 000 bytes per second — the decoded duration.
+      final seconds = audio.pcm16.length ~/ 32000;
+      final energy = audio.energy;
+      final line =
+          '[sync-drop] check=$check file=${file.filename} seconds=$seconds '
+          'mean_abs=${energy.meanAbs} loudest_second_mean_abs=${energy.loudestSecondMeanAbs} text_chars=$textChars';
+      stderr.writeln(line);
+      skippedDetails.add({
+        'check': check,
+        'file': file.filename,
+        'seconds': seconds,
+        'mean_abs': energy.meanAbs,
+        'loudest_second_mean_abs': energy.loudestSecondMeanAbs,
+        'text_chars': textChars,
+      });
+    }
+
     // Every conversation this batch touched. Its kept capture (when diar is
     // on), speaker labels and search index are settled once per id after the
     // whole batch lands, so several WAL files that join one conversation are
@@ -2015,6 +2039,7 @@ class Api {
             ? decodeWalFramesToPcm(frames, _opusDecoderFactory())
             : await decodeWalAudioInWorker(frames);
         if (isSilentEnergy(audio.energy)) {
+          recordSyncDrop('silent_energy', file, audio, 0);
           skippedSilence++;
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
@@ -2022,6 +2047,12 @@ class Api {
         final result = await _stt.transcribePcm(audio.pcm16, sampleRate: 16000, channels: 1, language: q['language']);
         final text = result.text.trim();
         if (text.isEmpty || hasNoWords(text) || isNoiseHallucination(audio.energy, text)) {
+          final check = text.isEmpty
+              ? 'empty_text'
+              : hasNoWords(text)
+              ? 'no_words'
+              : 'noise_hallucination';
+          recordSyncDrop(check, file, audio, text.runes.length);
           skippedSilence++;
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
@@ -2161,6 +2192,7 @@ class Api {
       'successful_segments': handledSegments,
       'failed_segments': failedSegments,
       'skipped_silence': skippedSilence,
+      'skipped_details': skippedDetails,
       'duplicate_segments': duplicates,
       'reason_code': ?reasonCode,
       'result': {
