@@ -17,6 +17,35 @@ ServerConversation _conversation({List<AppResponse> appResults = const [], Conve
 
 void main() {
   group('ServerConversation cache round trip', () {
+    test('audio_files survive the cache round trip so a reopened conversation still plays (D-B11-2)', () {
+      // The on-device publish and the conversation cache both encode via toJson
+      // and decode via fromJson. Before the fix toJson dropped audio_files, so a
+      // phone-only conversation reopened with hasAudio()==false and the bottom
+      // bar showed "Audio unavailable" without contacting the backend (E7).
+      final conv = ServerConversation(
+        id: 'ondevice-conv',
+        createdAt: DateTime.utc(2026, 12, 12, 1, 37),
+        startedAt: DateTime.utc(2026, 12, 12, 1, 37),
+        structured: Structured('on-device', ''),
+        audioFiles: [
+          AudioFile(
+            id: 'local-ondevice-conv',
+            uid: 'local-dev-user',
+            conversationId: 'ondevice-conv',
+            chunkTimestamps: const [1797039565.559],
+            provider: 'local',
+            duration: 140.56,
+            startedAt: DateTime.utc(2026, 12, 12, 1, 37),
+          ),
+        ],
+      );
+      final restored = ServerConversation.fromJson(jsonDecode(jsonEncode(conv.toJson())));
+      expect(restored.audioFiles, hasLength(1));
+      expect(restored.hasAudio(), isTrue, reason: 'a reopened phone-only conversation keeps its audio');
+      expect(restored.audioFiles.first.id, 'local-ondevice-conv');
+      expect(restored.audioFiles.first.duration, closeTo(140.56, 1e-6));
+    });
+
     test('serializes conversation source using its wire value', () {
       final conv = _conversation(source: ConversationSource.sdcard);
       final json = conv.toJson();

@@ -271,6 +271,45 @@ void main() {
     expect(fedBack, contains('我之前说过看牙医的事'), reason: 'the transcript line is fed back to the model');
   });
 
+  test('v2/messages pre-fetches conversations for a recall question (D-B11-1)', () async {
+    // B10/B11: a weak on-device model answered "没提到过" without calling the
+    // search tool at all, so the transcript never reached it. Now a recall-style
+    // question pre-runs the search and injects the hits into the system prompt,
+    // so the answer no longer depends on the model choosing to call the tool.
+    // This scripted model answers in natural language and never emits a tool
+    // call — yet its system prompt must already carry the matched transcript.
+    final llm = _ScriptedLlm(['你在之前的对话里提过看牙医的事。']);
+    final handler = boot(llm);
+    await handler(
+      Request(
+        'POST',
+        Uri.parse('http://localhost/v1/conversations/from-segments'),
+        body: jsonEncode({
+          'client_session_id': 'recall-chat',
+          'transcript_segments': [
+            {'text': '我之前说过看牙医的事', 'is_user': false, 'start': 0, 'end': 2},
+          ],
+        }),
+        headers: {'content-type': 'application/json'},
+      ),
+    );
+
+    final res = await handler(post('/v2/messages', {'text': '我说过看牙医吗'}));
+    await res.readAsString();
+    expect(llm.calls, hasLength(1), reason: 'answered in one round, no tool call');
+    final system = llm.calls.single.first['content']!;
+    expect(system, contains('可能相关的历史对话片段'), reason: 'recall context injected');
+    expect(system, contains('看牙医'), reason: 'the matched transcript line is in context');
+  });
+
+  test('an ordinary question is not treated as recall', () async {
+    final llm = _ScriptedLlm(['你好，我是小蜗。']);
+    final handler = boot(llm);
+    final res = await handler(post('/v2/messages', {'text': '今天天气怎么样'}));
+    await res.readAsString();
+    expect(llm.calls.single.first['content'], isNot(contains('可能相关的历史对话片段')));
+  });
+
   test('a tool result that never arrives times out and the model still answers', () async {
     final llm = _ScriptedLlm(['{"tool":"search_contacts","arguments":{"query":"张"}}', '暂时没查到张三的号码。']);
     final handler = boot(llm, timeout: const Duration(milliseconds: 50));

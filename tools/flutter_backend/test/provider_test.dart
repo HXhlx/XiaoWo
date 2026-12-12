@@ -293,6 +293,21 @@ void main() {
       );
     });
 
+    test('unset llm_timeout_ms falls back to a default cap instead of no timeout', () {
+      // D-B11-3: with no `llm_timeout_ms` setting the chain used to wait on a
+      // hung upstream forever. The default must be non-null (fail closed) while
+      // an explicit <=0 still opts out.
+      expect(db.getSetting('llm_timeout_ms'), isNull);
+      expect(router.llmTimeout, const Duration(seconds: 90));
+    });
+
+    test('explicit llm_timeout_ms overrides the default and <=0 means no timeout', () {
+      db.setSetting('llm_timeout_ms', '5000');
+      expect(router.llmTimeout, const Duration(milliseconds: 5000));
+      db.setSetting('llm_timeout_ms', '0');
+      expect(router.llmTimeout, isNull);
+    });
+
     test('resolve follows primary then fallbacks and skips unactivated', () {
       router.save(
         router.settings

@@ -116,6 +116,7 @@ class Api {
        _voiceprints = VoiceprintStore(_db),
        _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
        _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
+       _sttInjected = stt != null,
        _injectedOpusDecoder = opusDecoderFactory != null {
     // Seed the persisted app rows (enable flags) and expose the catalog to the
     // pipeline's app runs and the wire's suggested-apps list.
@@ -170,6 +171,9 @@ class Api {
   late final UserStore _users;
   late final TtsSurface _tts;
   late final SttSurface _stt;
+
+  /// Whether a test injected [_stt] (so [Api] should not also log it for sync).
+  final bool _sttInjected;
 
   /// STT for the short-clip live flush routes, which skip `local-asr-system`.
   late final SttSurface _liveStt;
@@ -2018,6 +2022,24 @@ class Api {
       });
     }
 
+    // Every recognizer hop this batch ran (M8b): one entry per WAL per engine
+    // tried, in file order. Fixed shape, no transcript text, no keys; the job
+    // result only adds it (B12 reads it from GET /v2/sync-local-files/{job_id}).
+    // Request-local, so two uploads running at once never interleave.
+    final sttCalls = <Map<String, Object?>>[];
+    var currentFile = '-';
+    // A test's injected surface serves unchanged (it has no chain to log); the
+    // real chain is wrapped so each hop is tagged with the WAL being transcribed.
+    final syncStt = _sttInjected
+        ? _stt
+        : _providers.sttSurfaceWithLog((r) {
+            final withFile = r.withFile(currentFile);
+            // Both destinations the brief asks for: a logcat line B12 greps
+            // (`[stt-call]`) and the job result field it reads back.
+            stderr.writeln(withFile.toLogLine());
+            sttCalls.add(withFile.toJson());
+          });
+
     // Every conversation this batch touched. Its kept capture (when diar is
     // on), speaker labels and search index are settled once per id after the
     // whole batch lands, so several WAL files that join one conversation are
@@ -2028,6 +2050,7 @@ class Api {
           ? queryConversationId
           : (_manifestConversationId(file.filename) ?? walConversationId(file.filename));
       final ledgerId = 'sync_file:${file.filename}';
+      currentFile = file.filename;
       try {
         if (_syncFileAlreadyHandled(ledgerId)) {
           duplicates++;
@@ -2044,7 +2067,12 @@ class Api {
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
         }
-        final result = await _stt.transcribePcm(audio.pcm16, sampleRate: 16000, channels: 1, language: q['language']);
+        final result = await syncStt.transcribePcm(
+          audio.pcm16,
+          sampleRate: 16000,
+          channels: 1,
+          language: q['language'],
+        );
         final text = result.text.trim();
         if (text.isEmpty || hasNoWords(text) || isNoiseHallucination(audio.energy, text)) {
           final check = text.isEmpty
@@ -2193,6 +2221,7 @@ class Api {
       'failed_segments': failedSegments,
       'skipped_silence': skippedSilence,
       'skipped_details': skippedDetails,
+      'stt_calls': sttCalls,
       'duplicate_segments': duplicates,
       'reason_code': ?reasonCode,
       'result': {
@@ -2435,10 +2464,32 @@ class Api {
         ),
     ];
 
+    // Deterministic recall: on a "did I mention X" style question, run the
+    // conversation search now and hand the hits to the model in the system
+    // prompt. Relying on the model to call the search tool failed on weak
+    // on-device models (B10/B11 answered "没提到过" without calling it, D-B11-1);
+    // the tool stays available, but the retrieval no longer depends on the
+    // model choosing to use it.
+    var recallContext = '';
+    if (looksLikeRecallQuestion(text)) {
+      try {
+        final hits = await _extra.runChatTool('search_conversation_chunks', {'query': text, 'limit': 5});
+        if (hits != null && hits.trim().isNotEmpty) recallContext = hits.trim();
+      } catch (_) {
+        // Search is best-effort; a failure just leaves the model to its tools.
+      }
+    }
+
     final messages = [
       {
         'role': 'system',
-        'content': toolSpecs.isEmpty ? _systemPrompt() : _systemPrompt() + toolProtocolPrompt(toolSpecs),
+        'content': [
+          _systemPrompt(),
+          if (toolSpecs.isNotEmpty) toolProtocolPrompt(toolSpecs),
+          if (recallContext.isNotEmpty)
+            '\n## 可能相关的历史对话片段\n以下是用户此前提到的、与本次问题最相关的对话片段，'
+                '请优先据此回答（用户问以前说过什么时，必须结合这些片段，确有相关就明确说明）：\n$recallContext',
+        ].join('\n'),
       },
       ..._chat.contextMessages(chatSessionId: sessionId),
     ];
@@ -2549,6 +2600,20 @@ class Api {
         // clients turn into an actionable message with a route to the cards.
         final code = e.noRoute ? 'provider_required' : 'server_error';
         yield _sseLine('error: ', jsonEncode({'error': code, 'message': e.message}));
+        // Persist the failed turn so the chat history shows what happened
+        // instead of leaving the user's message silently dangling (D-B11-3).
+        // The user's message is inserted before the stream; without this row a
+        // finished-but-failed replay reads as "no reply ever arrived".
+        final failedText = e.noRoute ? '语言模型未激活。请在卡片页启用一个大语言模型后重试。' : '回复生成失败，请稍后重试。';
+        _chat.insertMessage(
+          ChatMessage(
+            id: _uuid.v4(),
+            role: 'ai',
+            text: failedText,
+            createdAt: DateTime.now(),
+            chatSessionId: sessionId,
+          ),
+        );
         return;
       } finally {
         _pendingTools.failAll(myCallIds);
