@@ -262,3 +262,36 @@ bool looksLikeRecallQuestion(String text) {
   final lower = t.toLowerCase();
   return phrases.any((p) => lower.contains(p));
 }
+
+/// True when the user is explicitly asking what is on the screen / to read the
+/// screen — the deterministic trigger that pre-runs `read_screen` and hands its
+/// snapshot to the model before answering (M9 §5, owner 2026-12-12). Narrow on
+/// purpose (mirrors [looksLikeRecallQuestion]): only an explicit ask runs the
+/// accessibility snapshot up front; every other question lets the model answer
+/// and call tools exactly as before.
+bool looksLikeScreenQuestion(String text) {
+  final t = text.trim();
+  if (t.isEmpty) return false;
+  const phrases = <String>[
+    '屏幕上有什么',
+    '屏幕上是什么',
+    '屏幕内容',
+    '帮我看看这个页面',
+    '帮我看看现在',
+    '帮我看看屏幕上',
+    '读一下屏幕',
+    '读屏',
+    '读一读屏幕',
+    '看看屏幕上',
+    '看看这个页面',
+    '这个页面有什么',
+    '有什么内容',
+    'what is on the screen',
+    'read the screen',
+    'what does the screen show',
+    'read me the screen',
+    'tell me what is on the screen',
+  ];
+  final lower = t.toLowerCase();
+  return phrases.any((p) => lower.contains(p));
+}

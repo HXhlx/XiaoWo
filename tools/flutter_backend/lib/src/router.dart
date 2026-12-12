@@ -2503,8 +2503,38 @@ class Api {
     // its own pendings without touching a concurrent stream's.
     final myCallIds = <String>{};
 
+    // M9 §5 (owner 2026-12-12): a question that explicitly asks what is on the
+    // screen is deterministic — the screen is read up front (a `read_screen`
+    // tool frame the client answers) and the snapshot is fed to the model before
+    // it answers, mirroring the recall pre-fetch. This depends on the client
+    // declaring `read_screen`; without it the model answers as before.
+    final wantsScreen = looksLikeScreenQuestion(text) && toolNames.contains('read_screen');
+
     Stream<String> emit() async* {
       try {
+        if (wantsScreen) {
+          final callId = _uuid.v4();
+          myCallIds.add(callId);
+          _pendingTools.register(callId);
+          yield _sseLine(
+            'tool: ',
+            base64Encode(
+              utf8.encode(jsonEncode({'call_id': callId, 'tool': 'read_screen', 'arguments': <String, dynamic>{}})),
+            ),
+          );
+          Map<String, dynamic> result;
+          try {
+            result = await _pendingTools.awaitResult(callId, _deviceToolTimeout);
+          } on TimeoutException {
+            result = {'ok': false, 'reason': 'timed_out'};
+          }
+          messages.add({
+            'role': 'user',
+            'content':
+                '用户问的是当前屏幕上的内容。工具 read_screen 返回: ${jsonEncode(result)}'
+                '\n请据此回答；若结果说明无障碍未开启，就引导用户去开启，不要凭空猜测屏幕内容。',
+          });
+        }
         for (var round = 0; ; round++) {
           full.clear();
           if (toolSpecs.isEmpty) {
