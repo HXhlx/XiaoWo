@@ -504,6 +504,53 @@ void main() {
       expect(whisperCalls, hasLength(1));
     });
 
+    test('a silent system recognizer falls through to the local model (D-B12-2 甲)', () async {
+      // The phone's system recognizer answered a clipped clip with no words and
+      // no error; the transcript was then dropped as "转写为空". It must now be
+      // treated like a failed hop: the local model is tried next.
+      final silence = _FakeStt([])..text = '';
+      final whisperCalls = <List<Object?>>[];
+      final router = ProviderRouter(
+        db,
+        localStt: {'local-asr-system': silence, 'local-whisper': _FakeStt(whisperCalls)},
+      );
+      router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 1);
+
+      final whole = await router.sttSurface().transcribePcm(Uint8List.fromList([1, 2]), sampleRate: 16000);
+      expect(whole.text, 'fake transcription', reason: 'the local model answered after the system silence');
+      expect(whisperCalls, hasLength(1), reason: 'silence is not accepted as the final answer');
+    });
+
+    test('all-empty chain returns the empty answer, never throws (D-B12-2 甲)', () async {
+      // When every recognizer answers nothing, the empty result is returned so
+      // the locked "转写为空" drop rule (empty_text) still runs unchanged.
+      final empty = _FakeStt([])..text = '';
+      final router = ProviderRouter(db, localStt: {'local-asr-system': empty});
+      final result = await router.sttSurface().transcribePcm(Uint8List.fromList([1, 2]), sampleRate: 16000);
+      expect(result.text, '', reason: 'an all-empty chain answers empty, not an error');
+    });
+
+    test('an empty system reply never dials a cloud card (D-B12-2 甲)', () async {
+      // Reaching siliconflow/unisound stays reserved for errors; an empty system
+      // reply must fall to the local models but not open a cloud connection.
+      final emptySystem = _FakeStt([])..text = '';
+      final sensevoice = _FakeStt([])..text = 's';
+      final router = ProviderRouter(db, localStt: {'local-asr-system': emptySystem, 'local-sensevoice': sensevoice});
+      router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-asr-system', fallbacks: ['local-sensevoice', 'siliconflow']),
+            tts: RouteChain(primary: 'local-tts'),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
+        ),
+      );
+      final result = await router.sttSurface().transcribePcm(Uint8List.fromList([9, 9]), sampleRate: 16000);
+      expect(result.text, 's', reason: 'the local model served; no cloud hop happened');
+    });
+
     test('local-stt card routes to the injected in-process surface, not HTTP', () async {
       final calls = <List<Object?>>[];
       final router = ProviderRouter(db, localStt: {'local-stt': _FakeStt(calls)});
@@ -726,10 +773,13 @@ class _FakeStt implements SttSurface {
   _FakeStt(this.seen);
   final List<List<Object?>> seen;
 
+  /// Transcript to answer; tests set it to `''` for a silent recognizer.
+  String text = 'fake transcription';
+
   @override
   Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
     seen.add([sampleRate, channels, language]);
-    return SttResult(text: 'fake transcription', segments: const []);
+    return SttResult(text: text, segments: const []);
   }
 
   @override

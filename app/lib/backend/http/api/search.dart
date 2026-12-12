@@ -107,14 +107,58 @@ class MemorySearchHit {
 }
 
 /// `GET /memory/search`: the memories the user sees by default whose content matches [query].
+///
+/// D-B12-4: decode tolerantly. The embedded backend answers the minimal local
+/// shape `{items:[{id, content}], query}`, while the hosted service answers the
+/// full product-search envelope (`archive_default_visible`, `global_read_gate`,
+/// `policy`, `rollout`, per-item `memory_id`, …). The app used to force the
+/// strict product envelope decode here, so the minimal body threw, the whole
+/// "记忆" kind came back failed, and the search page showed 「部分结果无法加载」
+/// over otherwise working results. Prefer the product decode when that envelope
+/// is present, otherwise fall back to the minimal `items` list.
 Future<ApiResult<List<MemorySearchHit>>> searchMemories(String query, {int limit = 10, ApiSend? send}) => executeApi(
       request: ApiRequest(
         url: '${Env.apiBaseUrl}memory/search?query=${Uri.encodeQueryComponent(query)}&limit=$limit',
         method: 'GET',
       ),
       send: send,
-      decode: (body) => [
-        for (final item in search_wire.GeneratedProductMemorySearchResponse.fromJson(_responseObject(body)).items)
-          MemorySearchHit(id: item.memoryId, content: item.content),
-      ],
+      decode: (body) {
+        final object = _responseObject(body);
+        final product = _decodeProductMemorySearch(object);
+        if (product != null) {
+          return [
+            for (final item in product) MemorySearchHit(id: item.memoryId, content: item.content),
+          ];
+        }
+        final rawItems = object['items'];
+        if (rawItems is List) {
+          return [
+            for (final raw in rawItems)
+              if (raw is Map<String, dynamic>)
+                MemorySearchHit(
+                    id: _stringField(raw, 'memory_id', 'id') ?? '', content: _stringField(raw, 'content') ?? ''),
+          ];
+        }
+        return const <MemorySearchHit>[];
+      },
     );
+
+/// The full hosted envelope, or null when any required product field is absent
+/// (the embedded backend omits it) or an item is not in product shape.
+List<search_wire.GeneratedProductMemorySearchItem>? _decodeProductMemorySearch(Map<String, dynamic> object) {
+  try {
+    return search_wire.GeneratedProductMemorySearchResponse.fromJson(object).items;
+  } on FormatException {
+    return null;
+  } on TypeError {
+    return null;
+  }
+}
+
+String? _stringField(Map<String, dynamic> json, String first, [String? second]) {
+  for (final name in [first, if (second != null) second]) {
+    final value = json[name];
+    if (value is String) return value;
+  }
+  return null;
+}
