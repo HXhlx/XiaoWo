@@ -556,11 +556,13 @@ void main() {
       final status = jsonDecode(await poll.readAsString()) as Map<String, dynamic>;
 
       final calls = (status['stt_calls'] as List).cast<Map<String, Object?>>();
-      expect(calls.length, 1, reason: 'the system hop answered first, so one entry');
+      expect(calls.length, 1, reason: 'the first working hop answered, so one entry');
       final rec = calls.single;
       expect(rec['route'], 'cloud');
       expect(rec['file'], 'chain-a.bin');
-      expect(rec['engine'], 'local-asr-system');
+      // D-B12-3 乙: the sync upload skips the system recognizer, so the first
+      // hop is the primary local model (local-sensevoice), not local-asr-system.
+      expect(rec['engine'], 'local-sensevoice');
       expect(rec['seconds'], 1);
       expect(rec['result'], 'text');
       expect(rec['chars'], 1);
@@ -568,11 +570,24 @@ void main() {
     });
 
     test('an empty reply records empty and a thrown hop records error + class', () async {
+      // D-B12-3 乙 (owner 2026-12-12): the sync upload skips the system
+      // recognizer, so an injected local-sensevoice surface is what answers.
       final db3 = LocalDb.inMemory();
       await db3.migrate();
       addTearDown(db3.close);
       final empty = _ChainStt()..text = '';
-      final router = ProviderRouter(db3, localStt: {'local-asr-system': empty});
+      final router = ProviderRouter(db3, localStt: {'local-sensevoice': empty});
+      router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-asr-system', fallbacks: ['local-sensevoice']),
+            tts: RouteChain(primary: 'local-tts'),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
+        ),
+      );
       final handler3 = Api(db3, opusDecoderFactory: fakeOpusDecoder, providers: router).handler;
       final res = await handler3(
         Request(
@@ -592,17 +607,20 @@ void main() {
     });
 
     test('a failing first hop falls through: error for it, text for the working hop', () async {
+      // D-B12-3 乙: the sync upload starts at the local model; a failing
+      // local-sensevoice hop falls through to the next local fallback.
       final db4 = LocalDb.inMemory();
       await db4.migrate();
       addTearDown(db4.close);
       final bad = _ChainStt()..errorOn = 1;
       final ok = _ChainStt();
-      final router = ProviderRouter(db4, localStt: {'local-asr-system': bad, 'local-sensevoice': ok});
+      final router = ProviderRouter(db4, localStt: {'local-sensevoice': bad, 'local-whisper': ok});
       router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
+      router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 1);
       router.save(
         router.settings.copyWith(
           routing: ProviderRouting(
-            asr: RouteChain(primary: 'local-asr-system', fallbacks: ['local-sensevoice']),
+            asr: RouteChain(primary: 'local-sensevoice', fallbacks: ['local-whisper']),
             tts: RouteChain(primary: 'local-tts'),
             realtime: RouteChain(),
             llm: RouteChain(),
@@ -625,10 +643,10 @@ void main() {
       final calls = (status['stt_calls'] as List).cast<Map<String, Object?>>();
       expect(status['status'], 'completed');
       expect(calls.length, 2);
-      expect(calls[0]['engine'], 'local-asr-system');
+      expect(calls[0]['engine'], 'local-sensevoice');
       expect(calls[0]['result'], 'error');
       expect(calls[0]['error_type'], 'SttException');
-      expect(calls[1]['engine'], 'local-sensevoice');
+      expect(calls[1]['engine'], 'local-whisper');
       expect(calls[1]['result'], 'text');
     });
   });
