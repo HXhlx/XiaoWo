@@ -66,10 +66,27 @@ class ObjectBoxVectorIndex implements MemoryVectorIndex {
   void dispose() => _store.close();
 }
 
+/// True when [error] is ObjectBox refusing a store whose on-disk entity UID no
+/// longer matches the model compiled into this build. `objectbox-model.json`
+/// is gitignored, so every fresh `build_runner` run mints random entity UIDs; an
+/// upgraded phone thus keeps an old directory whose UID disagrees with the new
+/// package. That is the one open failure we can recover from by discarding the
+/// stale store (the HNSW index is only a shortlist over SQLite — never the
+/// source of truth), so the predicate is deliberately narrow: a disk or
+/// native-library error must never trigger a delete.
+bool isObjectBoxUidMismatch(Object error) => error.toString().contains('does not match existing UID');
+
 /// Opens an ObjectBox HNSW index at `getApplicationSupportDirectory()/objectbox`
 /// (or [path] when given). Returns null on any failure — missing native library
 /// or disk error — and the backend then falls back to its Dart cosine scan, so
 /// a broken/local ObjectBox never blocks the embedded server.
+///
+/// A UID mismatch (an upgraded phone carrying a store built under an older,
+/// gitignored model) is recovered once: only the ObjectBox directory is deleted
+/// and the store reopened empty (the backend rebuilds the shortlist from SQLite
+/// on the next search). The `omi_local.db` this index accelerates is a sibling
+/// of that directory and is never touched. Injected [path]s (tests) skip the
+/// destructive recovery — only the production default directory self-heals.
 Future<MemoryVectorIndex?> openObjectBoxVectorIndex({
   String? path,
   int dimensions = 768,
@@ -82,8 +99,21 @@ Future<MemoryVectorIndex?> openObjectBoxVectorIndex({
     // Generated openStore is async because this package depends on
     // objectbox_flutter_libs: it calls loadObjectBoxLibraryAndroidCompat()
     // (no-op off Android) before constructing the Store.
-    final store = await openStore(directory: dir);
-    return ObjectBoxVectorIndex(store, dimensions: dimensions);
+    try {
+      final store = await openStore(directory: dir);
+      return ObjectBoxVectorIndex(store, dimensions: dimensions);
+    } catch (e) {
+      if (path == null && isObjectBoxUidMismatch(e)) {
+        // Drop only the stale HNSW directory and reopen an empty one; a failed
+        // second open falls through to the outer catch (null → cosine).
+        final stale = Directory(dir);
+        if (stale.existsSync()) stale.deleteSync(recursive: true);
+        stale.createSync(recursive: true);
+        final store = await openStore(directory: dir);
+        return ObjectBoxVectorIndex(store, dimensions: dimensions);
+      }
+      rethrow;
+    }
   } catch (e) {
     // ponytail: swallow-and-null is the contract here — the backend already
     // treats a null index as "use cosine". Surface for debugging only.
