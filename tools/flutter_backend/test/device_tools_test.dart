@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_backend/src/db.dart';
 import 'package:flutter_backend/src/device_tools.dart';
@@ -608,5 +610,60 @@ void main() {
       expect(parseToolCall('{"arguments":{}}'), isNull);
       expect(parseToolCall('你好，我是小蜗。'), isNull);
     });
+  });
+
+  test('[llm-call] lands on logcat once per provider call (丁)', () async {
+    // Spin a fake OpenAI-compatible endpoint; LlmClient.complete prints a
+    // `[llm-call]` line (D-B13-3). Dart's `print` is zone-aware, so a
+    // ZoneSpecification captures it.
+    final fake = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => fake.close(force: true));
+    fake.listen((req) async {
+      await req.drain<void>();
+      req.response
+        ..statusCode = 200
+        ..headers.contentType = ContentType.json
+        ..write(
+          jsonEncode({
+            'choices': [
+              {
+                'message': {'content': '甲 乙。'},
+              },
+            ],
+          }),
+        );
+      await req.response.close();
+    });
+
+    final client = LlmClient(upstream: 'http://127.0.0.1:${fake.port}/v1', defaultModel: 'fake');
+    final logged = <String>[];
+    await runZoned(() async {
+      final reply = await client.complete(const []);
+      expect(reply.content, '甲 乙。');
+    }, zoneSpecification: ZoneSpecification(print: (_, __, ___, line) => logged.add(line)));
+    client.close();
+    expect(
+      logged.where((l) => l.startsWith('[llm-call] ')),
+      hasLength(1),
+      reason: 'exactly one [llm-call] line per provider call; got: $logged',
+    );
+    expect(logged.single, contains('result=ok'));
+  });
+
+  test('[chat-turn] lands on logcat per turn (丁)', () async {
+    // A plain question runs one round; the router prints `[chat-turn]` lines
+    // (received, end) with the conversation id and turn number, no message text.
+    final llm = _ScriptedLlm(['你好，我是小蜗。']);
+    final handler = boot(llm);
+    final logged = <String>[];
+    await runZoned(() async {
+      final res = await handler(post('/v2/messages?chat_session_id=ct1', {'text': '你好'}));
+      await res.readAsString();
+    }, zoneSpecification: ZoneSpecification(print: (_, __, ___, line) => logged.add(line)));
+    final turns = logged.where((l) => l.startsWith('[chat-turn] ')).toList();
+    expect(turns, isNotEmpty, reason: 'a chat turn logs at least one [chat-turn] line; got: $logged');
+    expect(turns.any((l) => l.contains('conv=ct1')), isTrue);
+    expect(turns.any((l) => l.contains('end=ok')), isTrue);
+    expect(turns.any((l) => l.contains('你好')), isFalse, reason: 'no message text in the log');
   });
 }
