@@ -1766,7 +1766,13 @@ class Api {
         // the existing transcript's last end (the sync lane already does this at
         // its append), so the merged transcript reads one continuous timeline.
         final existingSegs = _conversations.segments(targetId);
-        final offset = existingSegs.isEmpty ? 0.0 : existingSegs.last.end;
+        // D-B13-1/-2 (M10-notes4 §2): when this conversation's kept audio is all
+        // from the batch lanes, continue the transcript at the accumulated
+        // artifact second so a later chunk's line starts exactly where its audio
+        // sits. If it holds any live PCM16 row, keep the transcript-last-end
+        // offset as before (that conversation reads on the created_at basis).
+        final offset =
+            _conversations.batchAudioOffset(targetId) ?? (existingSegs.isEmpty ? 0.0 : existingSegs.last.end);
         _conversations.appendSegments(targetId, [
           for (final s in segs)
             if (offset == 0)
@@ -2100,6 +2106,13 @@ class Api {
         );
         final mergeTargetId = mergedId ?? conversationId;
         _rememberSyncFile(ledgerId, mergeTargetId, jobId);
+        final existing = _conversations.segments(mergeTargetId);
+        // D-B13-1/-2 (M10-notes4 §2): a synced chunk joins on the accumulated
+        // artifact second only when the conversation's kept audio is all from
+        // the batch lanes — then its line starts exactly where its audio sits.
+        // Capture that length BEFORE this file lands. A conversation holding a
+        // live PCM16 row keeps the transcript-last-end offset as before.
+        final beforeSeconds = _conversations.batchAudioOffset(mergeTargetId);
         // Keep the capture so the conversation's audio_files/recording come
         // true and the speakers can be diarized + voiceprinted from the real
         // audio (Q features). Stored as WAL-framed Opus (~8× smaller) instead of
@@ -2109,10 +2122,7 @@ class Api {
         if (audio.pcm16.isNotEmpty) {
           _conversations.appendConversationAudioCompressed(mergeTargetId, audio.pcm16, sampleRate: 16000);
         }
-        // Joining an existing conversation continues after its last segment,
-        // mirroring the `/v4/listen` batch-offset timeline.
-        final existing = _conversations.segments(mergeTargetId);
-        final offset = existing.isEmpty ? 0.0 : existing.last.end;
+        final offset = beforeSeconds ?? (existing.isEmpty ? 0.0 : existing.last.end);
         final seconds = audio.pcm16.length / 32000; // 16k mono PCM16
         final segs = [
           for (final s in result.segments)
