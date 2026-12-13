@@ -11,8 +11,8 @@
 ///
 /// The Opus codec is the same `opus_dart` binding the upload lane already
 /// decodes WALs with; the first use initialises it per isolate. A host without
-/// libopus keeps the PCM fallback (`codec == 'pcm16'`), and a decode failure
-/// falls back to the raw bytes so audio is never lost.
+/// libopus keeps the PCM fallback (`codec == 'pcm16-batch'`), and a decode
+/// failure falls back to the raw bytes so audio is never lost.
 library;
 
 import 'dart:ffi';
