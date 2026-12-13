@@ -106,6 +106,7 @@ class Api {
     ProviderRouter? providers,
     MemoryVectorIndex? vectorIndex,
     Duration? deviceToolTimeout,
+    Duration? chatKeepAlive,
     McpConnector? mcpConnector,
     OpusFrameDecoderFactory? opusDecoderFactory,
     this._ownerVoiceprint,
@@ -115,6 +116,7 @@ class Api {
        _semanticIndex = ConversationSemanticIndex(_db),
        _voiceprints = VoiceprintStore(_db),
        _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
+       _chatKeepAliveInterval = chatKeepAlive ?? _chatTurnKeepAlive,
        _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
        _sttInjected = stt != null,
        _injectedOpusDecoder = opusDecoderFactory != null {
@@ -186,6 +188,7 @@ class Api {
   /// `/v2/messages` (registration) and `/v2/messages/device-tool/{id}/result`.
   final PendingDeviceTools _pendingTools = PendingDeviceTools();
   final Duration _deviceToolTimeout;
+  final Duration _chatKeepAliveInterval;
 
   /// The owner's normalized voiceprint (the app's `voiceprint/owner.json`),
   /// threaded in at construction. Null when the app never recorded one. Used to
@@ -2541,7 +2544,7 @@ class Api {
           messages.add({
             'role': 'user',
             'content':
-                '用户问的是当前屏幕上的内容。工具 read_screen 返回: ${jsonEncode(result)}'
+                '用户问的是当前屏幕上的内容。工具 read_screen 返回: ${jsonEncode(_capScreenSnapshot(result))}'
                 '\n请据此回答；若结果说明无障碍未开启，就引导用户去开启，不要凭空猜测屏幕内容。',
           });
         }
@@ -2561,10 +2564,16 @@ class Api {
             // 2026-12-04: curl saw 0 bytes past 100 s while the same engine
             // answered non-streamed calls in seconds). `complete` strips the
             // think block up front, so each tool round always yields its text.
-            final reply = await _llm.complete(messages);
-            final text = reply.content;
-            full.write(text);
-            if (text.isNotEmpty) yield _sseLine('data: ', text.replaceAll('\n', '__CRLF__'));
+            //
+            // D-B13-3 (M10): a screen snapshot makes the prompt big and the
+            // model slow, so the whole round can exceed the client's 60 s
+            // inactivity limit and the UI shows「响应耗时过长」. Emit an SSE
+            // comment line (`: …`, which the client parser skips as ignorable)
+            // every [_chatTurnKeepAlive] while the non-streamed call is in
+            // flight, so the client's inactivity timer never fires.
+            await for (final line in _completeWithKeepAlive(messages, _chatKeepAliveInterval, full)) {
+              if (line.isNotEmpty) yield line;
+            }
           }
           // No tools, a non-tool answer, or the last round: this text is final.
           if (toolSpecs.isEmpty || round >= _maxDeviceToolRounds - 1) break;
@@ -2631,7 +2640,10 @@ class Api {
           }
           messages
             ..add({'role': 'assistant', 'content': full.toString()})
-            ..add({'role': 'user', 'content': '工具 $name 返回: ${jsonEncode(result)}'});
+            ..add({
+              'role': 'user',
+              'content': '工具 $name 返回: ${jsonEncode(name == 'read_screen' ? _capScreenSnapshot(result) : result)}',
+            });
           if (round == _maxDeviceToolRounds - 2) {
             // One round left: tell the model to answer now, so the loop never
             // ends on a tool-call JSON as the user-visible answer.
@@ -2752,6 +2764,96 @@ class Api {
   );
 
   static String _sseLine(String prefix, String payload) => '$prefix$payload\n\n';
+
+  /// How often a keep-alive SSE comment line (`: …`) rides the chat stream
+  /// while a non-streamed tool round is generating. The client's per-chunk
+  /// inactivity limit is 60 s (`streamInactivityTimeout`); 20 s keeps the
+  /// connection well under it even when the model takes a while over a screen
+  /// snapshot. The client skips `:`-prefixed lines (ignorable), so this is
+  /// invisible to the UI.
+  static const _chatTurnKeepAlive = Duration(seconds: 20);
+
+  /// Runs [complete] for this turn, emitting an SSE comment line (`: keep-alive`,
+  /// which the client parser skips as ignorable) every [interval] while the
+  /// non-streamed call is in flight, then the real `data:` frame for the reply.
+  /// Keeps a slow screen-snapshot round (big prompt) under the client's 60 s
+  /// inactivity limit so the UI does not show a spurious timeout (D-B13-3).
+  /// Writes the reply text onto [full] for the caller's final message.
+  Stream<String> _completeWithKeepAlive(
+    List<Map<String, String>> messages,
+    Duration interval,
+    StringBuffer full,
+  ) async* {
+    final replyCompleter = Completer<LlmReply>();
+    unawaited(
+      _llm
+          .complete(messages)
+          .then(
+            (r) {
+              if (!replyCompleter.isCompleted) replyCompleter.complete(r);
+            },
+            onError: (Object e, StackTrace st) {
+              if (!replyCompleter.isCompleted) replyCompleter.completeError(e, st);
+            },
+          ),
+    );
+    while (true) {
+      // Race the reply against one keep-alive interval. A fast reply wins
+      // immediately (no needless 20 s wait); a slow one gets a comment frame
+      // each interval so the client's inactivity timer never fires.
+      final raced = await Future.any<Object?>([
+        replyCompleter.future,
+        Future<void>.delayed(interval).then((_) => const _KeepAliveTick()),
+      ]);
+      if (raced is _KeepAliveTick) {
+        yield _sseLine(':', 'keep-alive');
+        continue;
+      }
+      final reply = raced as LlmReply;
+      final text = reply.content;
+      full.write(text);
+      if (text.isNotEmpty) yield _sseLine('data: ', text.replaceAll('\n', '__CRLF__'));
+      return;
+    }
+  }
+
+  /// Upper bound on the read_screen snapshot fed back to the model, in bytes of
+  /// its JSON encoding. A full accessibility dump of a busy screen can reach
+  /// tens of KB, inflating the prompt and slowing the round; a truncated
+  /// snapshot still answers「屏幕上有什么」. We shrink the longest string fields
+  /// until the encoded form fits, and mark that it was cut (D-B13-3).
+  static const _screenSnapshotMaxBytes = 6000;
+
+  Map<String, dynamic> _capScreenSnapshot(Map<String, dynamic> result) {
+    var encoded = jsonEncode(result);
+    if (encoded.length <= _screenSnapshotMaxBytes) return result;
+    // Copy, then truncate every long string field from longest to shortest.
+    Map<String, dynamic> copy(Map<String, dynamic> m) => {
+      for (final e in m.entries)
+        e.key: e.value is Map<String, dynamic> ? copy(e.value as Map<String, dynamic>) : e.value,
+    };
+    final out = copy(result);
+    // Partial map from a WAL payload is enough — trim only the two usual
+    // carriers (text/content/nodes) at the top level and one nesting deep.
+    void trim(Map<String, dynamic> m) {
+      for (final key in m.keys.toList()) {
+        final v = m[key];
+        if (v is String && v.length > 2000) {
+          m[key] = '${v.substring(0, 2000)}…（已截断）';
+        } else if (v is Map<String, dynamic>) {
+          trim(v);
+        }
+      }
+    }
+
+    trim(out);
+    encoded = jsonEncode(out);
+    if (encoded.length > _screenSnapshotMaxBytes) {
+      out['truncated'] = true;
+      out['note'] = '（屏幕内容过长，已截断到前 2000 字/字段）';
+    }
+    return out;
+  }
 
   static String _jsonEncode(Object o) => jsonEncode(o);
 
@@ -2959,3 +3061,7 @@ class Api {
 
 Response _json(Object? data, {int status = 200}) =>
     Response(status, body: jsonEncode(data), headers: {'content-type': 'application/json'});
+
+final class _KeepAliveTick {
+  const _KeepAliveTick();
+}

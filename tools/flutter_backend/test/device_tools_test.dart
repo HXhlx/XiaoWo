@@ -39,16 +39,43 @@ class _ScriptedLlm implements LlmSurface {
   ];
 }
 
+/// Like [_ScriptedLlm] but every `complete` waits [delay] before answering, so
+/// the keep-alive writer has time to emit comment frames (D-B13-3).
+class _SlowLlm extends _ScriptedLlm {
+  _SlowLlm(super.replies, this.delay);
+  final Duration delay;
+
+  @override
+  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
+    await Future<void>.delayed(delay);
+    return super.complete(messages, model: model, temperature: temperature);
+  }
+}
+
+/// An LlmSurface whose `complete` always throws — proves a failing tool round
+/// surfaces the error frame without an unhandled Future error (D-B13-3, notes9).
+class _FailingLlm implements LlmSurface {
+  @override
+  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
+    throw LlmException('route down');
+  }
+
+  @override
+  Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) {
+    throw LlmException('route down');
+  }
+}
+
 void main() {
   late LocalDb db;
-
   setUp(() async {
     db = LocalDb.inMemory();
     await db.migrate();
   });
   tearDown(() => db.close());
 
-  Handler boot(_ScriptedLlm llm, {Duration? timeout}) => Api(db, llm: llm, deviceToolTimeout: timeout).handler;
+  Handler boot(LlmSurface llm, {Duration? timeout, Duration? chatKeepAlive}) =>
+      Api(db, llm: llm, deviceToolTimeout: timeout, chatKeepAlive: chatKeepAlive).handler;
 
   Request post(String path, Object body) => Request(
     'POST',
@@ -180,6 +207,87 @@ void main() {
     expect(fedBack['content'], contains('工具 read_screen 返回'));
     expect(fedBack['content'], contains('accessibility_disabled'));
     expect(fedBack['content'], contains('open_accessibility_settings'));
+  });
+
+  test('(b) a slow round emits keep-alive comments, fast reply ends at once (D-B13-3)', () async {
+    // A read_screen round is big and slow: the non-streamed draft can take >60 s
+    // while the client's inactivity timer (streamInactivityTimeout = 60 s) is
+    // armed. With a 50 ms interval and a model that answers at 300 ms, comment
+    // frames (`: keep-alive`) must appear before the `data:` frame, proving the
+    // client never sees 60 quiet seconds. The 300 ms/50 ms ratio is the ~60 s /
+    // 20 s production ratio scaled down.
+    final llm = _SlowLlm(['屏幕上是浏览器，地址栏在顶部。'], const Duration(milliseconds: 300));
+    final handler = boot(llm, chatKeepAlive: const Duration(milliseconds: 50));
+    final res = await handler(
+      post('/v2/messages', {
+        'text': '帮我看看屏幕上',
+        'device_tools': ['read_screen'],
+      }),
+    );
+    expect(res.statusCode, 200);
+    final frames = <String>[];
+    await for (final line in res.read().cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter())) {
+      if (line.isEmpty) continue;
+      frames.add(line);
+      if (line.startsWith('tool: ')) {
+        // The screen question emits a read_screen frame first; answer it so the
+        // slow model round then runs.
+        final payload = jsonDecode(utf8.decode(base64Decode(line.substring('tool: '.length)))) as Map<String, dynamic>;
+        await handler(
+          post('/v2/messages/device-tool/${payload['call_id']}/result', {
+            'result': {'ok': true, 'content': '地址栏在顶部，无未读。'},
+          }),
+        );
+      }
+    }
+    final dataAt = frames.indexWhere((f) => f.startsWith('data: '));
+    final keepAlives = frames.where((f) => f.startsWith(':') && f.contains('keep-alive')).length;
+    expect(keepAlives, greaterThan(0), reason: 'a slow round emits at least one keep-alive comment');
+    final firstKeepAlive = frames.indexWhere((f) => f.startsWith(':') && f.contains('keep-alive'));
+    expect(firstKeepAlive, greaterThan(-1));
+    expect(firstKeepAlive, lessThan(dataAt), reason: 'the comment frame precedes the reply data frame');
+  });
+
+  test('(a) a fast round ends under a second with no keep-alive (D-B13-3)', () async {
+    // A non-screen question with device_tools declared still runs the tool
+    // (complete) round. With a 20 s interval and a model that answers in ~0 ms,
+    // the whole round must finish immediately (no waiting for the next 20 s
+    // tick), so no `: keep-alive` line is emitted.
+    final llm = _ScriptedLlm(['今天适合午休。']);
+    final handler = boot(llm, chatKeepAlive: const Duration(seconds: 20));
+    final stopwatch = Stopwatch()..start();
+    final res = await handler(
+      post('/v2/messages', {
+        'text': '今天天气怎么样',
+        'device_tools': ['read_screen'],
+      }),
+    );
+    final text = await res.readAsString();
+    stopwatch.stop();
+    expect(
+      stopwatch.elapsed,
+      lessThan(const Duration(seconds: 1)),
+      reason: 'a fast round must not wait for the 20 s keep-alive tick',
+    );
+    expect(text, contains('data: '));
+    expect(text, isNot(contains('keep-alive')), reason: 'a fast round emits no keep-alive comment');
+  });
+
+  test('(c) a failing tool round surfaces the LlmException error frame with no unhandled error', () async {
+    // A non-screen question that hits a failing model throws immediately: the
+    // error must be relayed to the caller's catch (an `error:` SSE frame), with
+    // no unhandled Future error reported to the test zone.
+    final llm = _FailingLlm();
+    final handler = boot(llm, chatKeepAlive: const Duration(milliseconds: 20));
+    final res = await handler(
+      post('/v2/messages', {
+        'text': '今天天气怎么样',
+        'device_tools': ['read_screen'],
+      }),
+    );
+    final text = await res.readAsString();
+    expect(text, contains('error: '));
+    expect(text, isNot(contains('keep-alive')));
   });
 
   test('v2/messages without device_tools still runs one server-side round', () async {
@@ -380,6 +488,22 @@ void main() {
     );
     final text = await res.readAsString();
     expect(text, isNot(contains('tool: ')), reason: 'ordinary questions do not read the screen');
+    expect(llm.calls, hasLength(1));
+  });
+
+  test('a "昨天开会有什么内容" question does not read the screen (D-B13-3)', () async {
+    // Removing the overly-broad phrase「有什么内容」means a question that merely
+    // mentions content (e.g. last meeting) is not a screen read.
+    final llm = _ScriptedLlm(['昨天开会说了三件事。']);
+    final handler = boot(llm);
+    final res = await handler(
+      post('/v2/messages', {
+        'text': '昨天开会有什么内容',
+        'device_tools': ['read_screen'],
+      }),
+    );
+    final text = await res.readAsString();
+    expect(text, isNot(contains('tool: ')), reason: '「有什么内容」alone must not read the screen');
     expect(llm.calls, hasLength(1));
   });
 
