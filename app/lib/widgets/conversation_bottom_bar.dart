@@ -109,6 +109,8 @@ class ConversationBottomBar extends StatefulWidget {
   final bool liveEndKept;
   final bool hasSegments;
   final ServerConversation? conversation;
+  // The installed seek function takes (start, end); the page wraps it to add a
+  // `[playback-seek]` route label.
   final Function(Future<void> Function(double start, double end))? onSeekFunctionReady;
   final VoidCallback? onAudioInteraction;
 
@@ -606,10 +608,24 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
   /// falls in a collapsed inter-part gap does not jump into a later span
   /// (#4471). Works on the dense conversation artifact and on a part playlist
   /// whose parts carry their start times; otherwise playback is unavailable.
-  Future<void> seekToTranscriptSegment(double segmentStartSeconds, double segmentEndSeconds) async {
+  Future<void> seekToTranscriptSegment(double segmentStartSeconds, double segmentEndSeconds,
+      {String route = 'tile'}) async {
     final conversationId = widget.conversation?.id ?? '';
     final mapper = _timelineMapper;
     final mapped = mapper?.wallToArtifactStrict(segmentStartSeconds);
+    final segmentId = _segmentIdAt(segmentStartSeconds);
+    final audioId = mapped == null ? null : _audioFileIdAt(segmentStartSeconds);
+    final inSpan = _audioSecondsInSpanAt(mapped);
+    _logPlaybackSeek(
+      route: route,
+      conversationId: conversationId,
+      segmentId: segmentId,
+      wallSeconds: segmentStartSeconds,
+      artifactSeconds: mapped,
+      strict: true,
+      audioId: audioId,
+      inAudioSeconds: inSpan,
+    );
     PlatformManager.instance.analytics.transcriptSegmentTapped(
       conversationId: conversationId,
       segmentStartSeconds: segmentStartSeconds,
@@ -621,6 +637,49 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     } else {
       unawaited(_seekWall(segmentStartSeconds, play: true, strict: true));
     }
+  }
+
+  String? _segmentIdAt(double wallSeconds) {
+    final segments = widget.conversation?.transcriptSegments ?? const <TranscriptSegment>[];
+    for (final s in segments) {
+      if (wallSeconds >= s.start && wallSeconds < s.end) return s.id;
+    }
+    return null;
+  }
+
+  String? _audioFileIdAt(double wallSeconds) {
+    for (final span in _timelineMapper?.spans ?? const <ConversationAudioSpan>[]) {
+      if (wallSeconds >= span.wallOffset && wallSeconds < span.wallEnd) return span.fileId;
+    }
+    return null;
+  }
+
+  double? _audioSecondsInSpanAt(double? artifactSeconds) {
+    if (artifactSeconds == null) return null;
+    for (final span in _timelineMapper?.spans ?? const <ConversationAudioSpan>[]) {
+      if (artifactSeconds >= span.artifactOffset && artifactSeconds < span.artifactEnd) {
+        return artifactSeconds - span.artifactOffset;
+      }
+    }
+    return null;
+  }
+
+  void _logPlaybackSeek({
+    required String route,
+    required String conversationId,
+    required String? segmentId,
+    required double wallSeconds,
+    required double? artifactSeconds,
+    required bool strict,
+    String? audioId,
+    double? inAudioSeconds,
+  }) {
+    final result = artifactSeconds == null ? 'unmappable' : 'ok';
+    debugPrint(
+      '[playback-seek] conv=$conversationId route=$route segment=$segmentId '
+      'wall=${wallSeconds.toStringAsFixed(3)} artifact=${artifactSeconds?.toStringAsFixed(3) ?? 'null'} '
+      'strict=$strict audio=$audioId inAudio=${inAudioSeconds?.toStringAsFixed(3) ?? 'null'} result=$result',
+    );
   }
 
   /// Resolves the conversation's audio and loads it into a new player. True when it can play; on
@@ -1165,6 +1224,16 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
         final artifact = mapper == null
             ? null
             : (strict ? mapper.wallToArtifactStrict(resumeWall) : mapper.wallToArtifact(resumeWall));
+        _logPlaybackSeek(
+          route: 'play',
+          conversationId: conversationId,
+          segmentId: _segmentIdAt(resumeWall),
+          wallSeconds: resumeWall,
+          artifactSeconds: artifact,
+          strict: strict,
+          audioId: artifact == null ? null : _audioFileIdAt(resumeWall),
+          inAudioSeconds: artifact == null ? null : _audioSecondsInSpanAt(artifact),
+        );
         if (artifact == null && mapper != null && strict) {
           _setFailure(_AudioFailure.unmappable);
           return;

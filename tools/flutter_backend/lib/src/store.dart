@@ -437,7 +437,10 @@ class ConversationStore {
 
   /// Appends [pcm16] encoded as WAL-framed Opus, falling back to raw PCM when
   /// the encoder is unavailable. ~8× smaller than PCM; the retention sweep and
-  /// every reader handle both.
+  /// every reader handle both. The fallback keeps a `pcm16-batch` codec (raw
+  /// bytes, decoded like `pcm16`) so a batch lane that lost libopus is still
+  /// distinguishable from a live `/v4/listen` row — the playback basis depends
+  /// on that (D-B13-1/-2, M10-notes4).
   void appendConversationAudioCompressed(String conversationId, Uint8List pcm16, {int sampleRate = 16000}) {
     Uint8List? opus;
     try {
@@ -449,7 +452,7 @@ class ConversationStore {
       conversationId,
       opus ?? pcm16,
       sampleRate: sampleRate,
-      codec: opus == null ? 'pcm16' : 'opus',
+      codec: opus == null ? 'pcm16-batch' : 'opus',
     );
   }
 
@@ -572,6 +575,45 @@ class ConversationStore {
   bool hasConversationAudio(String conversationId) =>
       _db.db.select('SELECT 1 FROM conversation_audio WHERE conversation_id = ? LIMIT 1', [conversationId]).isNotEmpty;
 
+  /// Whether every kept row of [conversationId] came from the two batch lanes —
+  /// the WAL reference (`codec='wal'`) or the compressed capture
+  /// (`codec='opus'`). Only those lanes accumulate each chunk's transcript
+  /// start on the kept-PCM basis, so only such a conversation may put
+  /// `wall_offset == artifact_offset` (D-B13-1/-2, M10-notes4). Any raw PCM16
+  /// row means the `/v4/listen` live lane stored it as-is (it writes one every
+  /// 10 s); that conversation keeps the `created_at - len` basis, which corrects
+  /// the drift a failed STT batch or a reconnect leaves. A compressed row that
+  /// fell back to `pcm16` (libopus absent) is indistinguishable from a live row,
+  /// so it too stays on the old basis — never worse than before.
+  bool _allBatchAudio(String conversationId) {
+    final rows = _db.db.select('SELECT codec FROM conversation_audio WHERE conversation_id = ?', [conversationId]);
+    if (rows.isEmpty) return false;
+    return rows.every((r) {
+      final codec = r['codec'] as String? ?? 'pcm16';
+      return codec == 'wal' || codec == 'opus' || codec == 'pcm16-batch';
+    });
+  }
+
+  /// Offset (in artifact seconds) a batch-lane chunk's transcript should start
+  /// at when it joins [conversationId]: the kept-audio length so far, on the
+  /// same basis as the batch-lane spans. Null when the conversation is new
+  /// (nothing kept yet) or holds any live PCM16 row — then the caller keeps the
+  /// transcript-last-end offset, exactly as before (M10-notes4).
+  double? batchAudioOffset(String conversationId) {
+    if (!_allBatchAudio(conversationId)) return null;
+    final rows = _db.db.select(
+      'SELECT pcm, sample_rate, codec, source_path FROM conversation_audio WHERE conversation_id = ? ORDER BY id ASC',
+      [conversationId],
+    );
+    if (rows.isEmpty) return null;
+    final sampleRate = rows.first['sample_rate'] as int? ?? 16000;
+    var seconds = 0.0;
+    for (final r in rows) {
+      seconds += _decodeAudioRow(r).length / (sampleRate * 2);
+    }
+    return seconds;
+  }
+
   /// Per-row kept-audio layout (byte count, sample rate, arrival time), in
   /// `id` order. Rows partition the kept capture: concatenated bytes are the
   /// playback artifact, and each row's `created_at` is the wall-clock moment
@@ -594,10 +636,21 @@ class ConversationStore {
 
   /// Playback wiring for a kept capture, in the remote wire shapes the app
   /// already consumes: one `audio_files` entry (so `hasAudio()` turns the
-  /// player on) and a `conversation_audio` spans stamp mapping wall-clock
-  /// seconds to byte offsets in the concatenated PCM. Null when nothing was
-  /// kept. A row's wall anchor is `created_at - len`, which corrects the
-  /// timeline drift a failed STT batch or a reconnect would otherwise leave.
+  /// player on) and a `conversation_audio` spans stamp mapping seconds to byte
+  /// offsets in the concatenated PCM. Null when nothing was kept.
+  ///
+  /// D-B13-1/-2 (M10): the spans' `wall_offset` basis depends on where the kept
+  /// rows came from (M10-notes4 §2):
+  ///  * All rows from the two batch lanes (`codec 'wal'`/`'opus'`): those lanes
+  ///    accumulate each chunk's transcript start on the kept-PCM basis, so
+  ///    `wall_offset == artifact_offset` — a transcript line lands exactly on
+  ///    the second of audio that produced it. The old basis (`created_at - len`,
+  ///    the write moment) put lines past their audio (G2a/G2c).
+  ///  * Any live `/v4/listen` PCM16 row: keep `created_at - len`, which corrects
+  ///    the drift a failed STT batch or a reconnect leaves; those conversations
+  ///    are unchanged from before (never worse).
+  /// Computed on read, old conversations need no migration; a span's `len` is
+  /// its PCM length on both bases.
   ({Map<String, Object?> audioFile, Map<String, Object?> conversationAudio})? conversationAudioWire(
     String conversationId,
     DateTime startedAt,
@@ -606,18 +659,29 @@ class ConversationStore {
     if (rows.isEmpty) return null;
     final fileId = 'local-$conversationId';
     final sampleRate = rows.first.sampleRate;
+    final batchBasis = _allBatchAudio(conversationId);
     final spans = <Map<String, Object?>>[];
     final chunkTimestamps = <double>[];
     var artifact = 0.0;
     var wallEnd = 0.0;
     for (final r in rows) {
       final len = r.bytes / (sampleRate * 2);
-      final rowEnd = r.createdAt.difference(startedAt).inMilliseconds / 1000;
-      final wallStart = rowEnd - len < 0 ? 0.0 : rowEnd - len;
+      final double wallStart;
+      if (batchBasis) {
+        // One basis: the piece's wall position is where its bytes sit in the
+        // concatenated artifact, which is where the transcript line that
+        // produced it starts (the batch lanes accumulate PCM offsets).
+        wallStart = artifact;
+      } else {
+        // Live capture: anchor on the write moment minus its own length, so a
+        // reconnect/batch gap in `created_at` still places the row correctly.
+        final rowEnd = r.createdAt.difference(startedAt).inMilliseconds / 1000;
+        wallStart = rowEnd - len < 0 ? 0.0 : rowEnd - len;
+      }
       spans.add({'file_id': fileId, 'wall_offset': wallStart, 'artifact_offset': artifact, 'len': len});
       chunkTimestamps.add(r.createdAt.millisecondsSinceEpoch / 1000);
       artifact += len;
-      if (rowEnd > wallEnd) wallEnd = rowEnd;
+      if (wallStart + len > wallEnd) wallEnd = wallStart + len;
     }
     return (
       audioFile: {
