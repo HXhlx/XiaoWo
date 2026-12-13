@@ -582,9 +582,9 @@ class ConversationStore {
   /// `wall_offset == artifact_offset` (D-B13-1/-2, M10-notes4). Any raw PCM16
   /// row means the `/v4/listen` live lane stored it as-is (it writes one every
   /// 10 s); that conversation keeps the `created_at - len` basis, which corrects
-  /// the drift a failed STT batch or a reconnect leaves. A compressed row that
-  /// fell back to `pcm16` (libopus absent) is indistinguishable from a live row,
-  /// so it too stays on the old basis — never worse than before.
+  /// the drift a failed STT batch or a reconnect leaves. A compressed row is
+  /// stored as `codec 'opus'` or, when libopus is absent, `'pcm16-batch'`; both
+  /// count as batch lane, so such a conversation stays on the new basis.
   bool _allBatchAudio(String conversationId) {
     final rows = _db.db.select('SELECT codec FROM conversation_audio WHERE conversation_id = ?', [conversationId]);
     if (rows.isEmpty) return false;
@@ -641,7 +641,7 @@ class ConversationStore {
   ///
   /// D-B13-1/-2 (M10): the spans' `wall_offset` basis depends on where the kept
   /// rows came from (M10-notes4 §2):
-  ///  * All rows from the two batch lanes (`codec 'wal'`/`'opus'`): those lanes
+  ///  * All rows from the two batch lanes (`codec 'wal'`/`'opus'`/`'pcm16-batch'`): those lanes
   ///    accumulate each chunk's transcript start on the kept-PCM basis, so
   ///    `wall_offset == artifact_offset` — a transcript line lands exactly on
   ///    the second of audio that produced it. The old basis (`created_at - len`,
