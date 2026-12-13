@@ -115,7 +115,7 @@ class Api {
        _knowledge = KnowledgeStore(_db, vectorIndex: vectorIndex),
        _semanticIndex = ConversationSemanticIndex(_db),
        _voiceprints = VoiceprintStore(_db),
-       _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
+       _deviceToolTimeout = deviceToolTimeout ?? _deviceToolTimeoutDefault,
        _chatKeepAliveInterval = chatKeepAlive ?? _chatTurnKeepAlive,
        _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
        _sttInjected = stt != null,
@@ -2445,6 +2445,12 @@ class Api {
     _chat.insertMessage(
       ChatMessage(id: messageId, role: 'user', text: text, createdAt: DateTime.now(), chatSessionId: sessionId),
     );
+    // D-B13-3 (M10): one logcat line per chat turn so B14 can see the turn was
+    // received, how many provider calls it made, and whether it ended or timed
+    // out — without the message text or any key. The turn index is per session.
+    final turnNo = _chatTurnCounts.update(sessionId ?? '-', (n) => n + 1, ifAbsent: () => 1);
+    final turnClock = DateTime.now();
+    final turnTag = 'conv=${sessionId ?? '-'} turn=$turnNo';
 
     // Client-declared tools, filtered to the catalog: only these names get a
     // tool frame. An empty list keeps the plain single-round stream.
@@ -2524,6 +2530,7 @@ class Api {
     final wantsScreen = looksLikeScreenQuestion(text) && toolNames.contains('read_screen');
 
     Stream<String> emit() async* {
+      print('[chat-turn] $turnTag received read_screen_frame=${wantsScreen ? 'sent' : 'none'}');
       try {
         if (wantsScreen) {
           final callId = _uuid.v4();
@@ -2541,10 +2548,13 @@ class Api {
           } on TimeoutException {
             result = {'ok': false, 'reason': 'timed_out'};
           }
+          final capped = _capScreenSnapshot(result);
+          final cappedBytes = utf8.encode(jsonEncode(capped)).length;
+          print('[chat-turn] $turnTag screen_frame=result bytes=$cappedBytes');
           messages.add({
             'role': 'user',
             'content':
-                '用户问的是当前屏幕上的内容。工具 read_screen 返回: ${jsonEncode(_capScreenSnapshot(result))}'
+                '用户问的是当前屏幕上的内容。工具 read_screen 返回: ${jsonEncode(capped)}'
                 '\n请据此回答；若结果说明无障碍未开启，就引导用户去开启，不要凭空猜测屏幕内容。',
           });
         }
@@ -2670,6 +2680,7 @@ class Api {
             chatSessionId: sessionId,
           ),
         );
+        print('[chat-turn] $turnTag end=error ms=${DateTime.now().difference(turnClock).inMilliseconds}');
         return;
       } finally {
         _pendingTools.failAll(myCallIds);
@@ -2686,6 +2697,7 @@ class Api {
       final wire = _jsonEncode(aiMessage.toWire());
       yield _sseLine('message: ', base64Encode(utf8.encode(wire)));
       yield _sseLine('done: ', base64Encode(utf8.encode(wire)));
+      print('[chat-turn] $turnTag end=ok ms=${DateTime.now().difference(turnClock).inMilliseconds}');
     }
 
     return Response.ok(
@@ -2771,7 +2783,17 @@ class Api {
   /// connection well under it even when the model takes a while over a screen
   /// snapshot. The client skips `:`-prefixed lines (ignorable), so this is
   /// invisible to the UI.
+  /// How long the backend waits for a device-tool result. The client's per-chunk
+  /// inactivity limit is 60 s (`ApiClient.streamInactivityTimeout`); the wait
+  /// must not exceed it, or the client tears the stream down while the backend
+  /// is still parked. 50 s leaves the client's own 60 s margin intact and makes
+  /// the backend fail-open before the client gives up (D-B13-3, M10-notes8 丙).
+  static const _deviceToolTimeoutDefault = Duration(seconds: 50);
+
   static const _chatTurnKeepAlive = Duration(seconds: 20);
+
+  /// Per-session chat turn counter for the `[chat-turn]` log (D-B13-3).
+  final _chatTurnCounts = <String, int>{};
 
   /// Runs [complete] for this turn, emitting an SSE comment line (`: keep-alive`,
   /// which the client parser skips as ignorable) every [interval] while the
