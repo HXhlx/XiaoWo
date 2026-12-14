@@ -93,26 +93,54 @@ const List<DeviceToolSpec> deviceToolCatalog = [
 /// before their SSE `tool:` frame goes out, so a client that answers before
 /// the server starts awaiting still lands; a timed-out or late id is a no-op.
 class PendingDeviceTools {
-  final _pending = <String, Completer<Map<String, dynamic>>>{};
+  final _pending = <String, _PendingCall>{};
 
-  Completer<Map<String, dynamic>> register(String callId) =>
-      _pending.putIfAbsent(callId, () => Completer<Map<String, dynamic>>());
+  Completer<Map<String, dynamic>> register(String callId) {
+    final existing = _pending[callId];
+    if (existing != null) return existing.completer;
+    final entry = _PendingCall(DateTime.now());
+    _pending[callId] = entry;
+    return entry.completer;
+  }
+
+  /// When [callId] was registered, or null when it is not (currently) pending.
+  DateTime? registeredAt(String callId) => _pending[callId]?.registeredAt;
+
+  /// Milliseconds since [callId] was registered, or null when not pending.
+  int? ageMs(String callId, DateTime now) {
+    final at = _pending[callId]?.registeredAt;
+    return at == null ? null : now.difference(at).inMilliseconds;
+  }
 
   /// Waits for the result POSTed for [callId]. Throws [TimeoutException]
   /// past [timeout]; the entry is consumed either way, so a late POST for a
   /// timed-out or stale id is ignored (idempotent).
+  ///
+  /// The entry is NOT removed up front: a device tool's result POST lands
+  /// ~0.1 s after the tool frame reaches the client, while the SSE stream is
+  /// still parked on the await — removing the completer first meant [complete]
+  /// could not find it, so every round waited out the full timeout and returned
+  /// `timed_out` even though the phone had already answered (D-B14-3). We take
+  /// the completer for the await but leave it registered until the wait ends,
+  /// so a POST that lands during the wait still completes it.
   Future<Map<String, dynamic>> awaitResult(String callId, Duration timeout) async {
-    final completer = _pending.remove(callId);
+    final completer = _pending[callId]?.completer;
     if (completer == null) throw TimeoutException('device tool call $callId is not pending');
-    return completer.future.timeout(timeout);
+    try {
+      return await completer.future.timeout(timeout);
+    } finally {
+      _pending.remove(callId);
+    }
   }
 
-  /// The entry is left for [awaitResult] to consume, because the result POST
-  /// can land while the SSE stream is still parked on the yield that emitted
-  /// the tool frame (before the await starts).
-  void complete(String callId, Map<String, dynamic> result) {
-    final completer = _pending[callId];
-    if (completer != null && !completer.isCompleted) completer.complete(result);
+  /// Completes the pending [callId] with [result]. Returns true when there was
+  /// a pending waiter to hand it to; false when the id is not pending or was
+  /// already consumed — the POST is then silently a no-op (late).
+  bool complete(String callId, Map<String, dynamic> result) {
+    final completer = _pending[callId]?.completer;
+    if (completer == null || completer.isCompleted) return false;
+    completer.complete(result);
+    return true;
   }
 
   /// Resolves the still-outstanding calls in [callIds] — the ones one SSE
@@ -120,12 +148,20 @@ class PendingDeviceTools {
   /// leaves nothing dangling. Other streams' calls are untouched.
   void failAll(Iterable<String> callIds, [String reason = 'stream_closed']) {
     for (final callId in callIds) {
-      final completer = _pending.remove(callId);
+      final entry = _pending.remove(callId);
+      final completer = entry?.completer;
       if (completer != null && !completer.isCompleted) {
         completer.complete({'ok': false, 'reason': reason});
       }
     }
   }
+}
+
+class _PendingCall {
+  _PendingCall(this.registeredAt);
+
+  final DateTime registeredAt;
+  final Completer<Map<String, dynamic>> completer = Completer<Map<String, dynamic>>();
 }
 
 /// Prompt-level tool protocol for models without native tool-calling (the

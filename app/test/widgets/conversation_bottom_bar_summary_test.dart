@@ -49,7 +49,7 @@ Future<void> _pumpBar(
   ConversationTab selectedTab = ConversationTab.summary,
   VoidCallback? onAudioInteraction,
   VoidCallback? onAskOmi,
-  void Function(Future<void> Function(double, double))? onSeekFunctionReady,
+  void Function(Future<void> Function(double, double, {String route}))? onSeekFunctionReady,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -164,7 +164,7 @@ void main() {
   testWidgets('transcript playback intent suppresses reviews even if audio is unavailable', (tester) async {
     final provider = _provider(_conversation(appResults: []));
     addTearDown(provider.dispose);
-    Future<void> Function(double, double)? seek;
+    Future<void> Function(double, double, {String route})? seek;
     var interactions = 0;
     await _pumpBar(
       tester,

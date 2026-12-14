@@ -1530,14 +1530,22 @@ class Api {
     final toolResultTail = _match(path, 'v2/messages/device-tool/');
     if (toolResultTail != null && method == 'POST' && toolResultTail.endsWith('/result')) {
       final callId = toolResultTail.substring(0, toolResultTail.length - '/result'.length);
-      final body = await _body(req);
+      final raw = await req.readAsString();
+      final localBody = raw.isEmpty ? <String, dynamic>{} : jsonDecode(raw);
+      final body = localBody is Map ? localBody.cast<String, dynamic>() : <String, dynamic>{};
       final result = body['result'];
-      // Unknown or already-consumed call ids still answer ok: the SSE side
-      // may have timed out and dropped the entry before this POST landed
-      // (idempotent, race-proof).
-      _pendingTools.complete(
-        callId,
-        result is Map ? Map<String, dynamic>.from(result) : {'ok': false, 'reason': 'invalid_result'},
+      final payload = result is Map ? Map<String, dynamic>.from(result) : {'ok': false, 'reason': 'invalid_result'};
+      final capped = _capScreenSnapshot(payload);
+      final waitedMs = _pendingTools.ageMs(callId, DateTime.now());
+      final waiter = _pendingTools.complete(callId, payload);
+      // D-B14-3: the result POST is the only thing that hands the turn's
+      // completer; log it so a「结果到了却没交给等着那一轮」is one visible
+      // logcat line. `delivered` when a waiter existed, `late` when the entry
+      // was already consumed or timed out. No result content, no key.
+      print(
+        '[device-tool] ${waiter ? 'delivered' : 'late'} call_id=$callId '
+        'waited_ms=${waitedMs ?? '-'} raw_bytes=${utf8.encode(raw).length} '
+        'capped_bytes=${utf8.encode(jsonEncode(capped)).length}',
       );
       return _json({'status': 'ok'});
     }
@@ -2529,6 +2537,25 @@ class Api {
     // declaring `read_screen`; without it the model answers as before.
     final wantsScreen = looksLikeScreenQuestion(text) && toolNames.contains('read_screen');
 
+    /// Yields `: keep-alive` SSE comment lines every [_chatKeepAliveInterval]
+    /// until the device-tool wait in [out] settles. D-B14-3: the tool wait
+    /// used to be byte-silent, so a phone that answered slowly (or at all after
+    /// the client's 60 s inactivity limit) had the stream torn down under it.
+    /// A timed-out wait resolves to `timed_out`, as the caller's catch did.
+    Stream<String> awaitToolWithKeepAlive(String callId, Completer<Map<String, dynamic>> out) async* {
+      unawaited(
+        _awaitDeviceTool(callId)
+            .then(out.complete, onError: (Object _) => out.complete({'ok': false, 'reason': 'timed_out'})),
+      );
+      while (!out.isCompleted) {
+        await Future.any<void>([
+          out.future.then<void>((_) {}, onError: (Object _) {}),
+          Future<void>.delayed(_chatKeepAliveInterval),
+        ]);
+        if (!out.isCompleted) yield _sseLine(':', 'keep-alive');
+      }
+    }
+
     Stream<String> emit() async* {
       print('[chat-turn] $turnTag received read_screen_frame=${wantsScreen ? 'sent' : 'none'}');
       try {
@@ -2543,11 +2570,11 @@ class Api {
             ),
           );
           Map<String, dynamic> result;
-          try {
-            result = await _pendingTools.awaitResult(callId, _deviceToolTimeout);
-          } on TimeoutException {
-            result = {'ok': false, 'reason': 'timed_out'};
+          final screenOut = Completer<Map<String, dynamic>>();
+          await for (final line in awaitToolWithKeepAlive(callId, screenOut)) {
+            if (line.isNotEmpty) yield line;
           }
+          result = await screenOut.future;
           final capped = _capScreenSnapshot(result);
           final cappedBytes = utf8.encode(jsonEncode(capped)).length;
           print('[chat-turn] $turnTag screen_frame=result bytes=$cappedBytes');
@@ -2641,13 +2668,13 @@ class Api {
             base64Encode(utf8.encode(jsonEncode({'call_id': callId, 'tool': name, 'arguments': call['arguments']}))),
           );
           Map<String, dynamic> result;
-          try {
-            result = await _pendingTools.awaitResult(callId, _deviceToolTimeout);
-          } on TimeoutException {
-            // Fail-open: a silent client becomes a tool result the model can
-            // answer around, instead of a dead SSE stream.
-            result = {'ok': false, 'reason': 'timed_out'};
+          final toolOut = Completer<Map<String, dynamic>>();
+          await for (final line in awaitToolWithKeepAlive(callId, toolOut)) {
+            if (line.isNotEmpty) yield line;
           }
+          // Fail-open: a silent client becomes a tool result the model can
+          // answer around, instead of a dead SSE stream.
+          result = await toolOut.future;
           messages
             ..add({'role': 'assistant', 'content': full.toString()})
             ..add({
@@ -2790,6 +2817,24 @@ class Api {
   /// the backend fail-open before the client gives up (D-B13-3, M10-notes8 丙).
   static const _deviceToolTimeoutDefault = Duration(seconds: 50);
 
+  /// Awaits a device-tool result, logging the wait outcome on logcat as
+  /// `[device-tool] <delivered|late|timeout>`. `delivered` means the client's
+  /// result POST landed before the wait ended; `timeout` that the `_deviceToolTimeout`
+  /// (50 s) expired with no POST; `late` is printed from the POST side. No
+  /// result content, no key (D-B14-3).
+  Future<Map<String, dynamic>> _awaitDeviceTool(String callId) async {
+    final at = _pendingTools.registeredAt(callId);
+    try {
+      return await _pendingTools.awaitResult(callId, _deviceToolTimeout);
+    } on TimeoutException {
+      print(
+        '[device-tool] timeout call_id=$callId '
+        'waited_ms=${at == null ? '-' : DateTime.now().difference(at).inMilliseconds}',
+      );
+      rethrow;
+    }
+  }
+
   static const _chatTurnKeepAlive = Duration(seconds: 20);
 
   /// Per-session chat turn counter for the `[chat-turn]` log (D-B13-3).
@@ -2839,40 +2884,100 @@ class Api {
     }
   }
 
-  /// Upper bound on the read_screen snapshot fed back to the model, in bytes of
-  /// its JSON encoding. A full accessibility dump of a busy screen can reach
-  /// tens of KB, inflating the prompt and slowing the round; a truncated
-  /// snapshot still answers「屏幕上有什么」. We shrink the longest string fields
-  /// until the encoded form fits, and mark that it was cut (D-B13-3).
+  /// Upper bound on the read_screen snapshot fed back to the model, in UTF-8
+  /// bytes of its JSON encoding. A full accessibility dump of a busy screen
+  /// (400 nodes × ~18 fields) reaches tens of KB, inflating the prompt and
+  /// slowing the round (D-B13-3); a flattened, text-only tree still answers
+  /// 「屏幕上有什么」 (D-B14-3).
   static const _screenSnapshotMaxBytes = 6000;
 
+  /// Node fields that carry what the model needs to answer a screen question.
+  /// Everything else (`bounds`, `actionIds`, booleans, empty strings, view ids)
+  /// is dropped before measuring. [XwA11yNodes.serialize] emits the full shape.
+  static const _screenTextFields = ['text', 'contentDescription', 'tooltip', 'error', 'paneTitle'];
+
+  /// Flattens and shrinks a read_screen snapshot to [_screenSnapshotMaxBytes]
+  /// of UTF-8 JSON. The phone returns `{ok, screen:{package, nodes:[…], truncated?}}`
+  /// with ~18 fields per node; the old cap only trimmed long strings in Maps
+  /// (never into the `nodes` List) and compared character counts, so a real
+  /// snapshot went through unchanged (D-B14-3). Now each node keeps only its
+  /// non-empty text fields plus `clickable`/`editable` when true, and nodes are
+  /// dropped from the tail (with `truncated: true`) until the encoded form
+  /// fits.
   Map<String, dynamic> _capScreenSnapshot(Map<String, dynamic> result) {
-    var encoded = jsonEncode(result);
-    if (encoded.length <= _screenSnapshotMaxBytes) return result;
-    // Copy, then truncate every long string field from longest to shortest.
-    Map<String, dynamic> copy(Map<String, dynamic> m) => {
-      for (final e in m.entries)
-        e.key: e.value is Map<String, dynamic> ? copy(e.value as Map<String, dynamic>) : e.value,
-    };
-    final out = copy(result);
-    // Partial map from a WAL payload is enough — trim only the two usual
-    // carriers (text/content/nodes) at the top level and one nesting deep.
-    void trim(Map<String, dynamic> m) {
-      for (final key in m.keys.toList()) {
-        final v = m[key];
-        if (v is String && v.length > 2000) {
-          m[key] = '${v.substring(0, 2000)}…（已截断）';
-        } else if (v is Map<String, dynamic>) {
-          trim(v);
+    if (utf8.encode(jsonEncode(result)).length <= _screenSnapshotMaxBytes) return result;
+
+    final screen = result['screen'];
+    if (result['ok'] != true || screen is! Map) {
+      // A failure payload (`{ok:false, reason, error}`) is short; leave the
+      // reason intact and only mark that it was over the cap.
+      return {...result, if (utf8.encode(jsonEncode(result)).length > _screenSnapshotMaxBytes) 'truncated': true};
+    }
+
+    final nodes = screen['nodes'];
+    final flat = <List<Object?>>[];
+    if (nodes is List) {
+      // Flatten the tree: a node may carry a `children` list (the native walk
+      // nests it), and the model needs the visible text, not the nesting.
+      bool visit(dynamic raw) {
+        if (raw is! Map) return false;
+        var kept = false;
+        final fields = <Object?>[
+          for (final key in _screenTextFields)
+            if (raw[key] is String && (raw[key] as String).isNotEmpty) raw[key],
+          if (raw['clickable'] == true) 'clickable',
+          if (raw['editable'] == true) 'editable',
+        ];
+        if (fields.isNotEmpty) {
+          flat.add(fields);
+          kept = true;
         }
+        final children = raw['children'];
+        if (children is List) {
+          for (final child in children) {
+            if (visit(child)) kept = true;
+          }
+        }
+        return kept;
+      }
+
+      for (final node in nodes) {
+        visit(node);
       }
     }
 
-    trim(out);
-    encoded = jsonEncode(out);
-    if (encoded.length > _screenSnapshotMaxBytes) {
-      out['truncated'] = true;
-      out['note'] = '（屏幕内容过长，已截断到前 2000 字/字段）';
+    final package = screen['package'];
+    final keep = flat.length;
+    Map<String, dynamic> build(int count) => {
+      'ok': true,
+      'screen': {
+        'package': package,
+        'nodes': flat.take(count).toList(),
+        if (screen['truncated'] == true || count < flat.length) 'truncated': true,
+      },
+    };
+
+    var out = build(keep);
+    if (utf8.encode(jsonEncode(out)).length > _screenSnapshotMaxBytes) {
+      // Binary-search the largest tail-cut that fits; a plain loop over up to
+      // 400 nodes re-encodes too often.
+      var lo = 0;
+      var hi = keep;
+      while (lo < hi) {
+        final mid = (lo + hi + 1) ~/ 2;
+        if (utf8.encode(jsonEncode(build(mid))).length <= _screenSnapshotMaxBytes) {
+          lo = mid;
+        } else {
+          hi = mid - 1;
+        }
+      }
+      out = build(lo);
+      if (lo == 0) {
+        out = {
+          'ok': true,
+          'screen': {'package': package, 'nodes': <Object?>[], 'truncated': true},
+        };
+      }
     }
     return out;
   }
