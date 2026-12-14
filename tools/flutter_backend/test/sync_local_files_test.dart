@@ -237,12 +237,12 @@ void main() {
   });
 
   test('an explicit conversation_id continues one conversation across files', () async {
-    final fileA = walFrames([
-      [0x11],
-    ]);
-    final fileB = walFrames([
-      [0x22],
-    ]);
+    // Each frame decodes to 640 bytes = 0.02 s, so 100 frames = 2 s of audio,
+    // matching the 2 s fake transcript (0→1, 1→2). Keeping the audio as long as
+    // the transcript is what makes "B's line follows A's, no overlap" meaningful
+    // (M10-notes5 §3): a 2 s transcript over 0.02 s of audio would overlap.
+    final fileA = walFrames(List.generate(100, (_) => [0x11]));
+    final fileB = walFrames(List.generate(100, (_) => [0x22]));
     final res = await sendRaw(
       'POST',
       '/v2/sync-local-files?conversation_id=conv-1',
@@ -257,21 +257,26 @@ void main() {
     final conv = (await sendJson('GET', '/v1/conversations/conv-1', null))['body'] as Map;
     final segs = conv['transcript_segments'] as List;
     expect(segs.length, 4);
-    // File B's segments continue after file A's last end (offset 2.0).
+    // (M10-notes6 §3) 100 frames = 2 s of audio per file, exactly the fake
+    // transcript's length, so the values equal the old ones: B's segments
+    // continue at the 2 s boundary (segments() sorts by start).
     expect((segs[2] as Map)['start'], 2.0);
     expect((segs[3] as Map)['end'], 4.0);
+    // Sorted by start, every line begins at or after the previous line's end —
+    // no overlap between chunks.
+    final ordered = [...segs]..sort((a, b) => ((a as Map)['start'] as num).compareTo((b as Map)['start'] as num));
+    for (var i = 1; i < ordered.length; i++) {
+      final prevEnd = (ordered[i - 1] as Map)['end'] as num;
+      final curStart = (ordered[i] as Map)['start'] as num;
+      expect(curStart, greaterThanOrEqualTo(prevEnd - 1e-6), reason: 'line $i overlaps the previous line');
+    }
 
     // A second upload under the same id appends instead of minting.
     final more = await sendRaw(
       'POST',
       '/v2/sync-local-files?conversation_id=conv-1',
       multipart([
-        (
-          filename: 'wal_c.bin',
-          bytes: walFrames([
-            [0x33],
-          ]),
-        ),
+        (filename: 'wal_c.bin', bytes: walFrames(List.generate(100, (_) => [0x33]))),
       ]),
       'multipart/form-data; boundary=test-boundary',
     );
@@ -281,7 +286,8 @@ void main() {
     expect((poll2['result'] as Map)['new_memories'], isEmpty);
     final conv2 = (await sendJson('GET', '/v1/conversations/conv-1', null))['body'] as Map;
     expect((conv2['transcript_segments'] as List).length, 6);
-    // File C's segments continue after the 4.0s that already existed.
+    // File C (2 s of audio) follows B: its last line starts at 5.0 (4 s of prior
+    // audio + C's 1 s fake offset), ends at 6.0.
     expect(((conv2['transcript_segments'] as List).last as Map)['start'], 5.0);
     expect(((conv2['transcript_segments'] as List).last as Map)['end'], 6.0);
   });
