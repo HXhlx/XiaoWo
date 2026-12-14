@@ -2064,9 +2064,8 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
                       WidgetsBinding.instance.addPostFrameCallback((_) {
                         if (mounted) {
                           setState(() {
-                            // [seekFunction] takes only (start, end); page call
-                            // sites pass a route label for `[playback-seek]`.
-                            _seekToSegmentCallback = (start, end, {String route = 'tile'}) => seekFunction(start, end);
+                            _seekToSegmentCallback =
+                                (start, end, {String route = 'tile'}) => seekFunction(start, end, route: route);
                           });
                           _maybePlayInitialSeek();
                         }
