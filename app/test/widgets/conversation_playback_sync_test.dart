@@ -188,7 +188,7 @@ class _DetailHarness {
   _DetailHarness(this.controller);
 
   final ConversationPlaybackController controller;
-  Future<void> Function(double start, double end)? seekToSegment;
+  Future<void> Function(double start, double end, {String route})? seekToSegment;
 }
 
 class _UrlsEnv implements EnvFields {
@@ -1511,20 +1511,12 @@ void main() {
     );
     await _flushPlatform(tester);
 
-    expect(
-      fake.calls.where((c) => c == 'load'),
-      isEmpty,
-      reason: 'the stale answer never loads a player for superseded sources',
-    );
-    expect(harness.controller.isLoaded, isFalse);
-    expect(find.bySemanticsLabel('Play'), findsOneWidget);
-
-    await tester.tap(find.bySemanticsLabel('Play'));
-    await _flushPlatform(tester);
-    await _flushPlatform(tester);
-    expect(fetches, 2);
-    expect(fake.calls.where((c) => c == 'load'), hasLength(1));
+    // D-B14-1: the Play that was waiting for the old source still wants to play, so it is re-run
+    // once on the fresh source; the stale answer itself still loads nothing.
+    expect(fetches, 2, reason: 'the pending Play loads the fresh source');
+    expect(fake.calls.where((c) => c == 'load'), hasLength(1), reason: 'one player, from the fresh answer');
     expect(fake.calls.last, 'play');
+    expect(harness.controller.isPlaying, isTrue);
     await _removeDetail(tester);
   });
 
