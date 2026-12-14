@@ -8,6 +8,7 @@ import 'package:flutter_backend/src/llm_client.dart';
 import 'package:flutter_backend/src/provider_surfaces.dart';
 import 'package:flutter_backend/src/router.dart';
 import 'package:shelf/shelf.dart';
+import 'package:shelf/shelf_io.dart' as shelf_io;
 import 'package:test/test.dart';
 
 /// Scripted LlmSurface: each `stream` call yields the next scripted reply as
@@ -85,6 +86,156 @@ void main() {
     body: jsonEncode(body),
     headers: {'content-type': 'application/json'},
   );
+
+  group('PendingDeviceTools (D-B14-3)', () {
+    test('a result POSTed after awaitResult starts still completes it', () async {
+      // The phone POSTs its result ~0.1 s after the tool frame; the SSE stream
+      // is parked in awaitResult by then. The old awaitResult removed the
+      // completer first, so complete() found nothing and every round waited out
+      // the full timeout even though the phone had answered. Now the entry
+      // stays registered until the wait ends.
+      final tools = PendingDeviceTools();
+      tools.register('call-1');
+      // Start the wait but do not await it yet (mirrors the stream parked on
+      // its await while the POST lands).
+      final wait = tools.awaitResult('call-1', const Duration(seconds: 2));
+      final handed = tools.complete('call-1', {
+        'ok': true,
+        'screen': {'package': 'com.example'},
+      });
+      expect(handed, isTrue, reason: 'the completer was still registered when the POST landed');
+      final result = await wait;
+      expect(result['ok'], isTrue);
+      expect((result['screen'] as Map)['package'], 'com.example');
+    });
+
+    test('a second POST for the same call is a no-op (late)', () async {
+      final tools = PendingDeviceTools();
+      tools.register('call-2');
+      final wait = tools.awaitResult('call-2', const Duration(seconds: 2));
+      expect(tools.complete('call-2', {'ok': true}), isTrue);
+      expect(await wait, {'ok': true});
+      expect(tools.complete('call-2', {'ok': false}), isFalse, reason: 'a late POST after delivery is ignored');
+    });
+
+    test('awaitResult past the timeout throws and the entry is gone', () async {
+      final tools = PendingDeviceTools();
+      tools.register('call-3');
+      await expectLater(
+        tools.awaitResult('call-3', const Duration(milliseconds: 10)),
+        throwsA(isA<TimeoutException>()),
+      );
+      expect(tools.complete('call-3', {'ok': true}), isFalse, reason: 'a POST after the timeout is late');
+    });
+  });
+
+  test('socket: a screen question answers within the timeout when the phone POSTs ~100ms in (D-B14-3)', () async {
+    // The app boots the backend on a loopback port (embedded.dart) and talks to
+    // it over real HTTP/SSE. Read the stream with `listen` (never `await for`,
+    // which pauses the subscription); when the tool frame lands, wait 100 ms —
+    // the real phone's round trip — then POST the result from the device-tool
+    // client, exactly as DeviceToolDispatcher._postResult does. The old code
+    // removed the completer in awaitResult, so this POST found nothing and the
+    // turn waited out the full 2 s timeout with `timed_out`.
+    final llm = _ScriptedLlm(['屏幕上正在显示微信聊天列表。']);
+    final server = await shelf_io.serve(
+      Api(db, llm: llm, deviceToolTimeout: const Duration(seconds: 2)).handler,
+      InternetAddress.loopbackIPv4,
+      0,
+    );
+    addTearDown(() => server.close(force: true));
+    final uri = Uri(scheme: 'http', host: '127.0.0.1', port: server.port);
+
+    final client = HttpClient();
+    addTearDown(client.close);
+    final req = await client.postUrl(uri.resolve('v2/messages'));
+    req.headers.set('content-type', 'application/json');
+    req.add(
+      utf8.encode(
+        jsonEncode({
+          'text': '读一下屏幕',
+          'device_tools': ['read_screen'],
+        }),
+      ),
+    );
+    final res = await req.close();
+    expect(res.statusCode, 200);
+
+    final stopwatch = Stopwatch()..start();
+    final frames = <String>[];
+    final done = Completer<void>();
+    final subscription = res.transform(utf8.decoder).transform(const LineSplitter()).listen((line) async {
+      if (line.isEmpty) return;
+      frames.add(line);
+      if (line.startsWith('tool: ')) {
+        final payload = jsonDecode(utf8.decode(base64Decode(line.substring('tool: '.length)))) as Map<String, dynamic>;
+        // The real phone answers in ~100 ms; the stream is still being
+        // actively listened while we wait, so the POST must land on a live
+        // subscription.
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        final postClient = HttpClient();
+        final postReq = await postClient.postUrl(uri.resolve('v2/messages/device-tool/${payload['call_id']}/result'));
+        postReq.headers.set('content-type', 'application/json');
+        postReq.add(
+          utf8.encode(
+            jsonEncode({
+              'result': {
+                'ok': true,
+                'screen': {
+                  'package': 'com.tencent.mm',
+                  'nodes': [
+                    {'text': '微信'},
+                  ],
+                },
+              },
+            }),
+          ),
+        );
+        final postRes = await postReq.close();
+        await postRes.drain<void>();
+        postClient.close();
+      }
+    }, onDone: done.complete);
+    await done.future.timeout(const Duration(seconds: 8), onTimeout: () => subscription.cancel());
+    stopwatch.stop();
+
+    expect(frames.any((f) => f.startsWith('data: ')), isTrue, reason: 'the model answered');
+    expect(
+      stopwatch.elapsed,
+      lessThan(const Duration(seconds: 2)),
+      reason: 'a POSTed result must be delivered before the 2 s tool timeout',
+    );
+    final text = frames.where((f) => f.startsWith('data: ')).join('\n');
+    expect(text, isNot(contains('timed_out')), reason: 'the turn did not fail to timed_out');
+  });
+
+  test('socket: a screen question that never receives a POST times out under the timeout', () async {
+    final llm = _ScriptedLlm(['屏幕读不到，请先开启读屏。']);
+    final server = await shelf_io.serve(
+      Api(db, llm: llm, deviceToolTimeout: const Duration(milliseconds: 50)).handler,
+      InternetAddress.loopbackIPv4,
+      0,
+    );
+    addTearDown(() => server.close(force: true));
+    final uri = Uri(scheme: 'http', host: '127.0.0.1', port: server.port);
+
+    final client = HttpClient();
+    addTearDown(client.close);
+    final req = await client.postUrl(uri.resolve('v2/messages'));
+    req.headers.set('content-type', 'application/json');
+    req.add(
+      utf8.encode(
+        jsonEncode({
+          'text': '读一下屏幕',
+          'device_tools': ['read_screen'],
+        }),
+      ),
+    );
+    final res = await req.close();
+    expect(res.statusCode, 200);
+    final text = await res.transform(utf8.decoder).join();
+    expect(text, contains('data: '));
+  });
 
   test('v2/messages with device_tools runs the client tool loop end to end', () async {
     final llm = _ScriptedLlm(['{"tool":"search_contacts","arguments":{"query":"张"}}', '张三的号码是 13800000000。']);
@@ -418,6 +569,84 @@ void main() {
     final res = await handler(post('/v2/messages', {'text': '今天天气怎么样'}));
     await res.readAsString();
     expect(llm.calls.single.first['content'], isNot(contains('可能相关的历史对话片段')));
+  });
+
+  test('a real 400-node Chinese screen snapshot is capped to 6000 UTF-8 bytes (D-B14-3)', () async {
+    // The phone's XwAccessibilityService returns `{ok, screen:{package, nodes,
+    // truncated?}}`, each node with ~18 fields (id, className, text,
+    // contentDescription, tooltip, error, paneTitle, viewIdResourceName,
+    // password, clickable, scrollable, editable, checkable, checked, selected,
+    // enabled, bounds [4], actionIds []), up to 400 nodes. The old cap only
+    // trimmed long strings inside Maps (never into the `nodes` List) and
+    // compared character counts, so a real snapshot went through untouched and
+    // the model saw tens of KB — the round timed out and the answer said the
+    // screen could not be read. Cap by UTF-8 bytes over a flattened text-only
+    // tree instead.
+    final llm = _ScriptedLlm(['屏幕上有很多聊天记录。']);
+    final handler = boot(llm);
+
+    Map<String, dynamic> node(int i) => {
+      'id': i,
+      'className': 'android.widget.TextView',
+      'text': '这是第 $i 个节点的中文标签内容',
+      'contentDescription': '描述 $i',
+      'tooltip': '',
+      'error': '',
+      'paneTitle': i.isEven ? '标题栏 $i' : '',
+      'viewIdResourceName': 'com.example.app:id/text_$i',
+      'password': false,
+      'clickable': i % 3 == 0,
+      'scrollable': false,
+      'editable': false,
+      'checkable': false,
+      'checked': false,
+      'selected': false,
+      'enabled': true,
+      'bounds': [0, i, 100, i + 50],
+      'actionIds': i % 5 == 0 ? ['click'] : <String>[],
+    };
+    final nodes = [for (var i = 0; i < 400; i++) node(i)];
+    // Nest half of them under children to exercise the flatten walk.
+    final nested = <Map<String, dynamic>>[
+      for (var i = 0; i < 200; i++) node(i),
+      {
+        ...node(200),
+        'children': [for (var i = 201; i < 400; i++) node(i)],
+      },
+    ];
+
+    final raw = {
+      'ok': true,
+      'screen': {'package': 'com.example.app', 'nodes': nested, 'truncated': false},
+    };
+    expect(utf8.encode(jsonEncode(raw)).length, greaterThan(6000), reason: 'the raw snapshot is over the cap');
+
+    final res = await handler(
+      post('/v2/messages?chat_session_id=cap', {
+        'text': '帮我看看屏幕上',
+        'device_tools': ['read_screen'],
+      }),
+    );
+    expect(res.statusCode, 200);
+    await for (final line in res.read().cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter())) {
+      if (line.startsWith('tool: ')) {
+        final payload = jsonDecode(utf8.decode(base64Decode(line.substring('tool: '.length)))) as Map<String, dynamic>;
+        final r = await handler(post('/v2/messages/device-tool/${payload['call_id']}/result', {'result': raw}));
+        expect(r.statusCode, 200);
+      }
+    }
+    // The prompt the model was asked with carries the capped tree, not the raw
+    // one: its UTF-8 size is bounded, it kept the first node's Chinese text, and
+    // it says it was truncated.
+    final prompt = llm.calls.single.map((m) => m['content']).join('\n');
+    expect(prompt, contains('这是第 0 个节点的中文标签内容'));
+    expect(prompt, contains('"truncated":true'));
+    final cappedJson = RegExp(r'工具 read_screen 返回: (\{.*?\})\n', dotAll: true).firstMatch(prompt)?.group(1);
+    expect(cappedJson, isNotNull, reason: 'the snapshot is embedded in the prompt');
+    expect(utf8.encode(cappedJson!).length, lessThanOrEqualTo(6000));
+    // The dropped shape fields (bounds, actionIds, view ids) no longer bloat it.
+    expect(cappedJson, isNot(contains('bounds')));
+    expect(cappedJson, isNot(contains('actionIds')));
   });
 
   test('a question that asks about the screen reads it up front (M9 read-screen)', () async {
