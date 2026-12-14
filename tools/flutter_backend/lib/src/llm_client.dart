@@ -16,16 +16,15 @@ class LlmClient implements LlmSurface {
     this.upstream = kDefaultLlmUpstream,
     this.apiKey,
     this.defaultModel = 'deepseek-flash',
-  })  : _borrowedHttp = client,
-        _openai = openai.OpenAIClient(
-          config: openai.OpenAIConfig(
-            baseUrl: upstream,
-            authProvider:
-                apiKey == null ? null : openai.ApiKeyProvider(apiKey),
-          ),
-          // Owned when null: OpenAIClient closes what it created.
-          httpClient: client,
-        );
+  }) : _borrowedHttp = client,
+       _openai = openai.OpenAIClient(
+         config: openai.OpenAIConfig(
+           baseUrl: upstream,
+           authProvider: apiKey == null ? null : openai.ApiKeyProvider(apiKey),
+         ),
+         // Owned when null: OpenAIClient closes what it created.
+         httpClient: client,
+       );
 
   final String upstream;
   final String? apiKey;
@@ -37,19 +36,15 @@ class LlmClient implements LlmSurface {
   final openai.OpenAIClient _openai;
 
   List<openai.ChatMessage> _messages(List<Map<String, String>> messages) => [
-        for (final m in messages)
-          switch (m['role']) {
-            'system' => openai.ChatMessage.system(m['content'] ?? ''),
-            'assistant' => openai.ChatMessage.assistant(content: m['content']),
-            _ => openai.ChatMessage.user(m['content'] ?? ''),
-          },
-      ];
+    for (final m in messages)
+      switch (m['role']) {
+        'system' => openai.ChatMessage.system(m['content'] ?? ''),
+        'assistant' => openai.ChatMessage.assistant(content: m['content']),
+        _ => openai.ChatMessage.user(m['content'] ?? ''),
+      },
+  ];
 
-  openai.ChatCompletionCreateRequest _request(
-    String? model,
-    List<Map<String, String>> messages,
-    double? temperature,
-  ) =>
+  openai.ChatCompletionCreateRequest _request(String? model, List<Map<String, String>> messages, double? temperature) =>
       openai.ChatCompletionCreateRequest(
         model: model ?? defaultModel,
         messages: _messages(messages),
@@ -59,27 +54,30 @@ class LlmClient implements LlmSurface {
   /// Non-streaming completion. Returns assistant text ('' when the provider
   /// returns no choices — the desktop tolerates that as empty_answer).
   @override
-  Future<LlmReply> complete(List<Map<String, String>> messages,
-      {String? model, double? temperature}) async {
+  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
+    // D-B13-3 (M10): one logcat line per provider call so B14 can count
+    // requests. Printed via `print` (lands on the flutter logcat tag, like the
+    // shelf request logger); it names no message content and no key.
+    final start = DateTime.now();
+    final callModel = model ?? defaultModel;
     try {
-      final res = await _openai.chat.completions
-          .create(_request(model, messages, temperature));
-      final content =
-          res.choices.isEmpty ? '' : (res.choices.first.message.content ?? '');
+      final res = await _openai.chat.completions.create(_request(model, messages, temperature));
+      final content = res.choices.isEmpty ? '' : (res.choices.first.message.content ?? '');
+      final ms = DateTime.now().difference(start).inMilliseconds;
+      print('[llm-call] route=chat provider=$upstream model=$callModel ms=$ms result=ok');
       return LlmReply(content: content, model: res.model);
     } on openai.OpenAIException catch (e) {
+      final ms = DateTime.now().difference(start).inMilliseconds;
+      print('[llm-call] route=chat provider=$upstream model=$callModel ms=$ms result=error');
       throw LlmException('upstream: $e');
     }
   }
 
   /// Streaming completion yielding content deltas as they arrive.
   @override
-  Stream<String> stream(List<Map<String, String>> messages,
-      {String? model, double? temperature}) async* {
+  Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) async* {
     try {
-      yield* _openai.chat.completions
-          .createStream(_request(model, messages, temperature))
-          .textDeltas();
+      yield* _openai.chat.completions.createStream(_request(model, messages, temperature)).textDeltas();
     } on openai.OpenAIException catch (e) {
       throw LlmException('upstream stream: $e');
     }

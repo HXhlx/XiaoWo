@@ -113,5 +113,33 @@ void main() {
       expect(span.artifactOffset, 0.0);
       expect(span.len, 10.0);
     });
+
+    test('ondevice dense spans now sit where their audio does (D-B13-1/-2)', () {
+      // The M10 fix emits each kept row's wall_offset at its cumulative PCM
+      // second (== artifact_offset), so a transcript line that produced that
+      // row maps strictly to its own second. The brief's five B13 rows:
+      //   G2a seg start 30 -> 30; seg 369 start 84.08 -> 84.08;
+      //   G2b seg 30 -> 30; G2d seg 119.6 -> 119.6; G2c seg 30.001 -> 30.001.
+      final g2a = AudioTimelineMapper(const [
+        ConversationAudioSpan(fileId: 'A', wallOffset: 0.0, artifactOffset: 0.0, len: 59.68),
+        ConversationAudioSpan(fileId: 'B', wallOffset: 59.68, artifactOffset: 59.68, len: 24.4),
+        ConversationAudioSpan(fileId: 'C', wallOffset: 84.08, artifactOffset: 84.08, len: 60.0),
+        ConversationAudioSpan(fileId: 'D', wallOffset: 144.08, artifactOffset: 144.08, len: 3.22),
+        ConversationAudioSpan(fileId: 'E', wallOffset: 147.3, artifactOffset: 147.3, len: 19.34),
+      ]);
+      expect(g2a.wallToArtifactStrict(30.0), closeTo(30.0, 1e-9));
+      expect(g2a.wallToArtifactStrict(84.08), closeTo(84.08, 1e-9));
+
+      // G2c: span 0 is 33.52s; a line whose audio sits at 30.001 maps to 30.001,
+      // not null (the old write-time wall put span0 at 33.05, leaving 30.001 in
+      // a collapsed gap).
+      final g2c = AudioTimelineMapper(const [
+        ConversationAudioSpan(fileId: 'A', wallOffset: 0.0, artifactOffset: 0.0, len: 33.52),
+        ConversationAudioSpan(fileId: 'B', wallOffset: 33.52, artifactOffset: 33.52, len: 58.24),
+        ConversationAudioSpan(fileId: 'C', wallOffset: 91.76, artifactOffset: 91.76, len: 3.6),
+      ]);
+      expect(g2c.wallToArtifactStrict(30.001), closeTo(30.001, 1e-9));
+      expect(g2c.wallToArtifact(30.001), closeTo(30.001, 1e-9));
+    });
   });
 }
