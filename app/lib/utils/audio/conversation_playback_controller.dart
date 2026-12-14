@@ -149,7 +149,26 @@ class ConversationPlaybackController extends ChangeNotifier {
   void clearPending() {
     _pendingWall = null;
     _pendingStrict = false;
+    _pendingPlay = false;
   }
+
+  /// A play intent whose audio was dropped while loading (the detail read replaced the
+  /// conversation, D-B14-1): the bar re-runs it once the fresh audio is in.
+  bool get hasPendingPlay => _pendingPlay;
+
+  /// Marks the latest intent as "play" without moving the playhead: a Play press that landed
+  /// while the audio was still loading.
+  void markPendingPlay() {
+    if (_isDisposed) return;
+    _pendingPlay = true;
+  }
+
+  /// Drops the "play" half of the latest intent; the pending point stays.
+  void cancelPendingPlay() {
+    _pendingPlay = false;
+  }
+
+  bool _pendingPlay = false;
 
   void updateSegments(List<TranscriptSegment> segments) {
     _segments = List.of(segments);
@@ -328,6 +347,7 @@ class ConversationPlaybackController extends ChangeNotifier {
   void readerMovedTo(TranscriptSegment segment) {
     if (_isDisposed) return;
     _intentGeneration++;
+    _pendingPlay = false;
     _readerWall = segment.start;
     if (_isPlaying) {
       final turned = _refreshJumpDirection();
@@ -370,6 +390,7 @@ class ConversationPlaybackController extends ChangeNotifier {
     // never drop the newest intent; the bar clears it only after applying it.
     _pendingWall = wallSeconds;
     _pendingStrict = strict;
+    _pendingPlay = play;
     wallPosition.value = wallSeconds;
     _recomputeTargets();
     _isFollowing = true;
