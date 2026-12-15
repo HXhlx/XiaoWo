@@ -89,7 +89,7 @@ class WorkflowContractTests(unittest.TestCase):
         root = self.fixture_root()
         workflow = root / ".github/workflows/release-eligibility.yml"
         workflow.write_text(
-            workflow.read_text(encoding="utf-8").replace("branches: [main]", "branches: [development]"),
+            workflow.read_text(encoding="utf-8").replace("branches: [xiaowo-main]", "branches: [development]"),
             encoding="utf-8",
         )
         self.assertIn("release eligibility must trigger only on pushes to main", CHECKER.validate(root))
@@ -99,7 +99,7 @@ class WorkflowContractTests(unittest.TestCase):
         workflow = root / ".github/workflows/release-eligibility.yml"
         workflow.write_text(
             workflow.read_text(encoding="utf-8").replace(
-                "branches: [main]", "branches: [main]\n    paths: ['backend/**']"
+                "branches: [xiaowo-main]", "branches: [xiaowo-main]\n    paths: ['backend/**']"
             ),
             encoding="utf-8",
         )

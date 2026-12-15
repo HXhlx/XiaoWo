@@ -10,7 +10,7 @@ on:
         required: false
         default: ''
   push:
-    branches: main
+    branches: xiaowo-main
     # Superset of the detect-changes has_desktop_agent_runtime filter, so a
     # main push that cannot wake the agent-runtime job skips the workflow
     # entirely. desktop-swift-ci.yml must NOT copy this: release planning
@@ -30,7 +30,7 @@ on:
       - '.github/actions/detect-changes/**'
       - '.github/workflows/desktop-checks.yml'
   pull_request:
-    branches: main
+    branches: xiaowo-main
 
 concurrency:
   group: desktop-checks-${{ github.event.pull_request.number || github.ref }}-${{ inputs.nightly_main_sha != '' && format('nightly-{0}', github.run_id) || 'normal' }}

@@ -10,9 +10,9 @@ on:
         required: false
         default: ''
   push:
-    branches: main
+    branches: xiaowo-main
   pull_request:
-    branches: main
+    branches: xiaowo-main
     types: [opened, synchronize, reopened, edited, labeled, unlabeled]
 
 permissions:
