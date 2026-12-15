@@ -1,0 +1,4 @@
+{
+  "kind": "none",
+  "reason": "Build configuration only: re-enable Swift Package Manager for iOS and fix the CI push trigger; no runtime behavior change."
+}

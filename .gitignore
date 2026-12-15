@@ -72,7 +72,6 @@ dist/
 **/ios/Flutter/flutter_export_environment.sh
 **/ios/Flutter/RayBanMetaCredentials.xcconfig
 **/ios/.generated/
-**/ios/Runner.xcworkspace
 **/ios/**/GeneratedPluginRegistrant.*
 **/ios/**/xcuserdata
 **/ios/Runner/GoogleService-Info.plist

@@ -61,6 +61,10 @@
 		42BABFCB2F2A81B100E78A3C /* OmiDirectCallCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42BABFCC2F2A81B100E78A3C /* OmiDirectCallCoordinator.swift */; };
 		42BABFCD2F2A81B100E78A3C /* OmiRegionCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42BABFCE2F2A81B100E78A3C /* OmiRegionCheck.swift */; };
 		42BABFD12F2A82AA00E78A3C /* OmiAudioEventCoalescer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42BABFD02F2A82AA00E78A3C /* OmiAudioEventCoalescer.swift */; };
+		A5F00010A5F00010A5F00010 /* LocationHostApiImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F00012A5F00012A5F00012 /* LocationHostApiImpl.swift */; };
+		A5F00011A5F00011A5F00011 /* LocationPigeon.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F00013A5F00013A5F00013 /* LocationPigeon.g.swift */; };
+		A5F00014A5F00014A5F00014 /* LocationHostApiImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F00012A5F00012A5F00012 /* LocationHostApiImpl.swift */; };
+		A5F00015A5F00015A5F00015 /* LocationPigeon.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F00013A5F00013A5F00013 /* LocationPigeon.g.swift */; };
 		431670FD4CC27AE9A43EB1EA /* SiriPigeon.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50BD5A208177AB3828AC0828 /* SiriPigeon.g.swift */; };
 		431C5CAEC909BB0043406A09 /* devLaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EF770A936DE2AA63387FD198 /* devLaunchScreen.storyboard */; };
 		44E6D3550DDAC81C6ADF09ED /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
@@ -313,6 +317,8 @@
 		42BABFCC2F2A81B100E78A3C /* OmiDirectCallCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmiDirectCallCoordinator.swift; sourceTree = "<group>"; };
 		42BABFCE2F2A81B100E78A3C /* OmiRegionCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmiRegionCheck.swift; sourceTree = "<group>"; };
 		42BABFD02F2A82AA00E78A3C /* OmiAudioEventCoalescer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmiAudioEventCoalescer.swift; sourceTree = "<group>"; };
+		A5F00012A5F00012A5F00012 /* LocationHostApiImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationHostApiImpl.swift; sourceTree = "<group>"; };
+		A5F00013A5F00013A5F00013 /* LocationPigeon.g.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPigeon.g.swift; sourceTree = "<group>"; };
 		4B5B6E291EA70190D1771F2D /* Pods-Runner.release-dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-dev.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-dev.xcconfig"; sourceTree = "<group>"; };
 		50BD5A208177AB3828AC0828 /* SiriPigeon.g.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SiriPigeon.g.swift; sourceTree = "<group>"; };
 		51794E0151794E0151794E01 /* SyncTransferBackgroundLease.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncTransferBackgroundLease.swift; sourceTree = "<group>"; };
@@ -529,6 +535,15 @@
 			path = PhoneCalls;
 			sourceTree = "<group>";
 		};
+		A5F00016A5F00016A5F00016 /* Location */ = {
+			isa = PBXGroup;
+			children = (
+				A5F00012A5F00012A5F00012 /* LocationHostApiImpl.swift */,
+				A5F00013A5F00013A5F00013 /* LocationPigeon.g.swift */,
+			);
+			path = Location;
+			sourceTree = "<group>";
+		};
 		54A3E14E101F49A2536F4645 /* OnDeviceParakeet */ = {
 			isa = PBXGroup;
 			children = (
@@ -644,6 +659,7 @@
 				BAADF00DF00DF00DF00DFB02 /* Batch */,
 				BAADF00DF00DF00DF00DFB03 /* Limitless */,
 				42BABFC02F2A81B100E78A3C /* PhoneCalls */,
+				A5F00016A5F00016A5F00016 /* Location */,
 				4255287C2E7C4B8300FD5CFB /* RecorderHostApiImpl.swift */,
 				5FCEB2FF2C2758C000B17EE8 /* RunnerRelease-dev.entitlements */,
 				5FCEB2FE2C2758BD00B17EE8 /* RunnerProfile-dev.entitlements */,
@@ -1232,6 +1248,8 @@
 				F51480F9BEB79F68A8D7E013 /* SiriDebugProbe.swift in Sources */,
 				B18CDB03AF83DDF556D15E77 /* OmiSceneDelegate.swift in Sources */,
 				B7883E81CA463D5714C4CF55 /* OnDeviceOverflowPlugin.swift in Sources */,
+				A5F00010A5F00010A5F00010 /* LocationHostApiImpl.swift in Sources */,
+				A5F00011A5F00011A5F00011 /* LocationPigeon.g.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1299,6 +1317,8 @@
 				971A83B53D79AF7EE1BF4B95 /* SiriDebugProbe.swift in Sources */,
 				69ED47586D3BAD8E9BD57BC5 /* OmiSceneDelegate.swift in Sources */,
 				E3EBE5F3951B8B2945870160 /* OnDeviceOverflowPlugin.swift in Sources */,
+				A5F00014A5F00014A5F00014 /* LocationHostApiImpl.swift in Sources */,
+				A5F00015A5F00015A5F00015 /* LocationPigeon.g.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
