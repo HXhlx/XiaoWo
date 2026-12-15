@@ -581,7 +581,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Connecta els auriculars, l’audiòfon o l’implant coclear per utilitzar els ajustos i la personalització del dispositiu';
 
   @override
   String get deviceInfoSection => 'Informació del dispositiu';
@@ -3210,7 +3210,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get upgradeToPro => 'Actualitza a Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Ajuda i documentació';
 
   @override
   String get loadingMemories => 'Carregant records…';
@@ -7750,11 +7750,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String get reportAnIssue => 'Informar d\'un problema';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Connecta un dispositiu Bluetooth';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Activa el Bluetooth als auriculars, a l’audiòfon o a l’implant coclear i posa’l en mode d’emparellament.';
 
   @override
   String get pairingTitleOmiDevkit => 'Posa 小蜗 DevKit en mode d\'aparellament';
@@ -12120,11 +12120,11 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'No s’ha trobat cap dispositiu Bluetooth';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Posa els auriculars, l’audiòfon o l’implant coclear en mode d’emparellament i mantén-lo a prop del telèfon.';
 
   @override
   String get startupFailedDetails => 'Detalls';
@@ -13068,7 +13068,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Connecta un dispositiu Bluetooth';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13077,17 +13077,17 @@ class AppLocalizationsCa extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Connecta el teu dispositiu Bluetooth';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 és una aplicació autònoma. Connecta els auriculars, l’audiòfon o l’implant coclear per Bluetooth i gravarà les teves converses amb les mans lliures tot el dia.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Connecta el meu dispositiu';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Ajuda i documentació';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13147,10 +13147,11 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'No s’ha pogut arribar al dispositiu. Comprova que estigui engegat, en mode d’emparellament i a prop del telèfon, i torna-ho a provar.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Oblida el dispositiu als ajustos de Bluetooth del telèfon i torna a intentar emparellar-lo.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13366,13 +13367,13 @@ class AppLocalizationsCa extends AppLocalizations {
   String get onboardingActYourWords => 'Això és el que has dit';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Connecta un dispositiu Bluetooth';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Toca el dispositiu per connectar-lo.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Necessites ajuda per connectar?';
 
   @override
   String get onboardingOmiNotOrdered => 'Encara no l\'he demanat';
@@ -14289,7 +14290,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Fet? Prem el botó de nou per enviar.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Encén el dispositiu';
 
   @override
   String get pairingPowerOnSubtitle => 'Prem el botó un cop i mantén-lo a prop del mòbil.';
@@ -15729,10 +15730,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get pairingHavingTrouble => 'Tens problemes?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Mantén el dispositiu a prop del telèfon';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Buscant dispositius Bluetooth…';
 
   @override
   String get pairingConnecting => 'S\'està connectant…';
@@ -15744,7 +15745,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get pairingPickerClosed => 'S\'ha tancat la finestra d\'aparellament.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'El dispositiu està a punt';
 
   @override
   String get firstMemoryListeningDevice => 'Escoltant a través del teu 小蜗';
@@ -15967,15 +15968,15 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Encén els auriculars, l’audiòfon o l’implant coclear i posa’l en mode d’emparellament Bluetooth.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 és una aplicació autònoma: es connecta per Bluetooth, sense maquinari 小蜗 separat que calgui comprar.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'Mantén el dispositiu a prop del telèfon, després toca Continua i selecciona’l de la llista.';
 
   @override
   String get pairingChooseDifferentDevice => 'Tria un altre dispositiu';
@@ -16010,7 +16011,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Encén els auriculars, l’audiòfon o l’implant coclear i posa’l en mode d’emparellament Bluetooth.';
 
   @override
   String get pairingHelpTurnOff => 'Per apagar-lo: mantén premut el botó durant 3 segons.';
@@ -16022,10 +16023,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get pairingHelpStillTitle => 'Encara no es connecta?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Mantén el dispositiu just al costat del telèfon, amb el Bluetooth activat.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Apaga el dispositiu i torna’l a encendre, i després torna-ho a provar.';
 
   @override
   String get pairingHelpOtherDevices => 'Fas servir un altre dispositiu? Consulta tots els dispositius compatibles';

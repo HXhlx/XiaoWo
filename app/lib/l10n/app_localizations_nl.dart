@@ -580,7 +580,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Verbind je hoofdtelefoon, hoortoestel of cochleair implantaat om de apparaatinstellingen en aanpassingen te gebruiken';
 
   @override
   String get deviceInfoSection => 'Apparaatinformatie';
@@ -3202,7 +3202,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get upgradeToPro => 'Upgraden naar Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Hulp en documentatie';
 
   @override
   String get loadingMemories => 'Herinneringen laden…';
@@ -7726,11 +7726,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get reportAnIssue => 'Een probleem melden';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Een Bluetooth-apparaat verbinden';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Schakel Bluetooth in op je hoofdtelefoon, hoortoestel of cochleair implantaat en zet het in de koppelingsmodus.';
 
   @override
   String get pairingTitleOmiDevkit => 'Zet 小蜗 DevKit in koppelingsmodus';
@@ -12092,11 +12092,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Geen Bluetooth-apparaat gevonden';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Zet je hoofdtelefoon, hoortoestel of cochleair implantaat in de koppelingsmodus en houd het dicht bij je telefoon.';
 
   @override
   String get startupFailedDetails => 'Details';
@@ -13039,7 +13039,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Een Bluetooth-apparaat verbinden';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13048,17 +13048,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Je Bluetooth-apparaat verbinden';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 is een zelfstandige app. Verbind je hoofdtelefoon, hoortoestel of cochleair implantaat via Bluetooth en hij neemt je gesprekken de hele dag handsfree op.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Mijn apparaat verbinden';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Hulp en documentatie';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13118,10 +13118,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Je apparaat was niet bereikbaar. Controleer of het aan staat, in de koppelingsmodus staat en dicht bij je telefoon is, en probeer het opnieuw.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Vergeet het apparaat in de Bluetooth-instellingen van je telefoon en probeer het opnieuw te koppelen.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13336,13 +13337,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onboardingActYourWords => 'Dit zei je';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Een Bluetooth-apparaat verbinden';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Tik op je apparaat om het te verbinden.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Hulp nodig bij het verbinden?';
 
   @override
   String get onboardingOmiNotOrdered => 'Nog niet besteld';
@@ -14258,7 +14259,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Klaar? Druk nogmaals op de knop om te versturen.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Zet je apparaat aan';
 
   @override
   String get pairingPowerOnSubtitle => 'Druk één keer op de knop en houd hem bij je telefoon.';
@@ -15694,10 +15695,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pairingHavingTrouble => 'Problemen?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Houd het apparaat dicht bij je telefoon';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Zoeken naar Bluetooth-apparaten…';
 
   @override
   String get pairingConnecting => 'Verbinden…';
@@ -15709,7 +15710,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pairingPickerClosed => 'Het koppelvenster is gesloten.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Je apparaat is klaar';
 
   @override
   String get firstMemoryListeningDevice => 'Luistert via je 小蜗';
@@ -15930,15 +15931,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Zet je hoofdtelefoon, hoortoestel of cochleair implantaat aan en zet het in de Bluetooth-koppelingsmodus.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 is een zelfstandige app: hij verbindt via Bluetooth, zonder aparte 小蜗-hardware om te kopen.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'Houd het apparaat dicht bij je telefoon, tik dan op Doorgaan en kies het uit de lijst.';
 
   @override
   String get pairingChooseDifferentDevice => 'Ander apparaat kiezen';
@@ -15974,7 +15975,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Zet je hoofdtelefoon, hoortoestel of cochleair implantaat aan en zet het in de Bluetooth-koppelingsmodus.';
 
   @override
   String get pairingHelpTurnOff => 'Uitschakelen: houd de knop 3 seconden ingedrukt.';
@@ -15986,10 +15987,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pairingHelpStillTitle => 'Nog steeds geen verbinding?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Houd het apparaat vlak naast je telefoon, met Bluetooth aan.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Zet het apparaat uit en weer aan en probeer het opnieuw.';
 
   @override
   String get pairingHelpOtherDevices => 'Gebruik je een ander apparaat? Bekijk alle ondersteunde apparaten';

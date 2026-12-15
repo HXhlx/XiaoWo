@@ -580,7 +580,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Savienojiet austiņas, dzirdes aparātu vai kohleāro implantu, lai izmantotu ierīces iestatījumus un pielāgošanu';
 
   @override
   String get deviceInfoSection => 'Ierīces informācija';
@@ -3204,7 +3204,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get upgradeToPro => 'Jaunināt uz Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Palīdzība un dokumentācija';
 
   @override
   String get loadingMemories => 'Ielādē atmiņas…';
@@ -7729,11 +7729,11 @@ class AppLocalizationsLv extends AppLocalizations {
   String get reportAnIssue => 'Ziņot par problēmu';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Savienot Bluetooth ierīci';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Ieslēdziet Bluetooth austiņās, dzirdes aparātā vai kohleārajā implantā un iestatiet to savienošanas pārī režīmā.';
 
   @override
   String get pairingTitleOmiDevkit => 'Ieslēdziet 小蜗 DevKit savienošanas režīmā';
@@ -12088,11 +12088,11 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Bluetooth ierīce nav atrasta';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Iestatiet austiņas, dzirdes aparātu vai kohleāro implantu savienošanas pārī režīmā un turiet to tuvu telefonam.';
 
   @override
   String get startupFailedDetails => 'Detalizēti';
@@ -13034,7 +13034,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Savienot Bluetooth ierīci';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13043,17 +13043,17 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Savienot jūsu Bluetooth ierīci';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 ir autonoma lietotne. Savienojiet austiņas, dzirdes aparātu vai kohleāro implantu ar Bluetooth starpniecību, un tā ierakstīs jūsu sarunas bez rokām visu dienu.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Savienot manu ierīci';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Palīdzība un dokumentācija';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13113,10 +13113,11 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Neizdevās sasniegt ierīci. Pārliecinieties, ka tā ir ieslēgta, savienošanas pārī režīmā un tuvu telefonam, un mēģiniet vēlreiz.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Aizmirstiet ierīci telefona Bluetooth iestatījumos un pēc tam mēģiniet savienot pārī vēlreiz.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13331,13 +13332,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onboardingActYourWords => 'Lūk, ko jūs teicāt';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Savienot Bluetooth ierīci';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Pieskarieties savai ierīcei, lai pievienotu.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Vajadzīga palīdzība savienošanā?';
 
   @override
   String get onboardingOmiNotOrdered => 'Vēl neesmu pasūtījis';
@@ -14251,7 +14252,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Gatavs? Nospiediet pogu vēlreiz, lai nosūtītu.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Ieslēdziet ierīci';
 
   @override
   String get pairingPowerOnSubtitle => 'Nospiediet pogu vienreiz un turiet tuvu tālrunim.';
@@ -15685,10 +15686,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingHavingTrouble => 'Vai radušās problēmas?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Turiet ierīci tuvu telefonam';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Meklē Bluetooth ierīces…';
 
   @override
   String get pairingConnecting => 'Savienojas…';
@@ -15700,7 +15701,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingPickerClosed => 'Savienošanas logs tika aizvērts.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Ierīce ir gatava';
 
   @override
   String get firstMemoryListeningDevice => 'Klausās caur jūsu 小蜗';
@@ -15920,15 +15921,15 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Ieslēdziet austiņas, dzirdes aparātu vai kohleāro implantu un iestatiet to Bluetooth savienošanas pārī režīmā.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 ir autonoma lietotne: tā savienojas ar Bluetooth starpniecību, bez atsevišķas 小蜗 aparatūras, kas būtu jāpērk.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'Turiet ierīci tuvu telefonam, pēc tam pieskarieties Turpināt un izvēlieties to sarakstā.';
 
   @override
   String get pairingChooseDifferentDevice => 'Izvēlēties citu ierīci';
@@ -15964,7 +15965,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Ieslēdziet austiņas, dzirdes aparātu vai kohleāro implantu un iestatiet to Bluetooth savienošanas pārī režīmā.';
 
   @override
   String get pairingHelpTurnOff => 'Izslēgšana: turiet pogu nospiestu 3 sekundes.';
@@ -15976,10 +15977,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingHelpStillTitle => 'Joprojām neizdodas izveidot savienojumu?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Turiet ierīci tieši blakus telefonam ar ieslēgtu Bluetooth.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Izslēdziet ierīci un ieslēdziet to vēlreiz, pēc tam mēģiniet vēlreiz.';
 
   @override
   String get pairingHelpOtherDevices => 'Izmantojat citu ierīci? Skatiet visas atbalstītās ierīces';
