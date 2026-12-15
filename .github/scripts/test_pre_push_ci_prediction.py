@@ -252,6 +252,9 @@ class PrePushCiPredictionTests(unittest.TestCase):
                 plan = self.plan([path])
                 self.assertTrue(plan.includes("app-journeys-hermetic"), path)
                 self.assertEqual(github_outputs(plan)["has_app_journeys"], "true")
+                # Heavy journey lanes on PRs wake directly, so a perf-shell
+                # edit is not deferred behind a maintainer ci:full label.
+                self.assertEqual(github_outputs(plan)["has_app_journeys_pr"], "true")
 
     def test_non_journey_inputs_stay_off_the_journey_lane(self) -> None:
         for path in (

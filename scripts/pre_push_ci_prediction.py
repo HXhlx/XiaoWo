@@ -356,9 +356,11 @@ def _is_app_journeys_pr_input(path: str) -> bool:
     return path.startswith(
         (
             "app/integration_test/journeys/",
+            "app/integration_test/perf/",
             "app/test/support/capture/",
             "app/lib/services/dev_controls/",
             "app/lib/services/capture/",
+            "app/tool/",
         )
     ) or path in {
         "contracts/session/session-evidence-v1.schema.json",
