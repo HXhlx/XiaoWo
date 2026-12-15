@@ -576,7 +576,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'เชื่อมต่อหูฟัง เครื่องช่วยฟัง หรือประสาทหูเทียมเพื่อใช้การตั้งค่าและปรับแต่งอุปกรณ์';
 
   @override
   String get deviceInfoSection => 'ข้อมูลอุปกรณ์';
@@ -3177,7 +3177,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get upgradeToPro => 'อัปเกรดเป็น Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'ความช่วยเหลือและเอกสาร';
 
   @override
   String get loadingMemories => 'กำลังโหลดความทรงจำ…';
@@ -7672,11 +7672,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get reportAnIssue => 'รายงานปัญหา';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'เชื่อมต่ออุปกรณ์ Bluetooth';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'เปิด Bluetooth บนหูฟัง เครื่องช่วยฟัง หรือประสาทหูเทียม แล้วตั้งอุปกรณ์ให้อยู่ในโหมดจับคู่';
 
   @override
   String get pairingTitleOmiDevkit => 'ตั้งค่า 小蜗 DevKit ในโหมดจับคู่';
@@ -11995,11 +11995,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'ไม่พบอุปกรณ์ Bluetooth';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'ตั้งหูฟัง เครื่องช่วยฟัง หรือประสาทหูเทียมให้อยู่ในโหมดจับคู่ และวางไว้ใกล้โทรศัพท์';
 
   @override
   String get startupFailedDetails => 'รายละเอียด';
@@ -12938,7 +12938,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'เชื่อมต่ออุปกรณ์ Bluetooth';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -12947,17 +12947,17 @@ class AppLocalizationsTh extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'เชื่อมต่ออุปกรณ์ Bluetooth ของคุณ';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 เป็นแอปแบบสแตนด์อโลน เชื่อมต่อหูฟัง เครื่องช่วยฟัง หรือประสาทหูเทียมผ่าน Bluetooth แล้วแอปจะบันทึกการสนทนาของคุณแบบแฮนด์ฟรีตลอดทั้งวัน';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'เชื่อมต่ออุปกรณ์ของฉัน';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'ความช่วยเหลือและเอกสาร';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13017,10 +13017,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'ไม่สามารถเข้าถึงอุปกรณ์ของคุณได้ ตรวจสอบว่าอุปกรณ์เปิดอยู่ อยู่ในโหมดจับคู่ และอยู่ใกล้โทรศัพท์ แล้วลองอีกครั้ง';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'ลืมอุปกรณ์ในการตั้งค่า Bluetooth ของโทรศัพท์ แล้วลองจับคู่อีกครั้ง';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13235,13 +13235,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get onboardingActYourWords => 'สิ่งที่คุณพูด';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'เชื่อมต่ออุปกรณ์ Bluetooth';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'แตะอุปกรณ์ของคุณเพื่อเชื่อมต่อ';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'ต้องการความช่วยเหลือในการเชื่อมต่อหรือไม่?';
 
   @override
   String get onboardingOmiNotOrdered => 'ยังไม่ได้สั่งซื้อ';
@@ -14148,7 +14148,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'เสร็จแล้ว? กดปุ่มอีกครั้งเพื่อส่ง';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'เปิดอุปกรณ์ของคุณ';
 
   @override
   String get pairingPowerOnSubtitle => 'กดปุ่มหนึ่งครั้งและวางไว้ใกล้โทรศัพท์';
@@ -15577,10 +15577,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pairingHavingTrouble => 'มีปัญหาใช่ไหม?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'วางอุปกรณ์ไว้ใกล้โทรศัพท์';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'กำลังค้นหาอุปกรณ์ Bluetooth…';
 
   @override
   String get pairingConnecting => 'กำลังเชื่อมต่อ…';
@@ -15592,7 +15592,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pairingPickerClosed => 'ปิดหน้าต่างจับคู่แล้ว';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'อุปกรณ์ของคุณพร้อมแล้ว';
 
   @override
   String get firstMemoryListeningDevice => 'กำลังฟังผ่าน 小蜗 ของคุณ';
@@ -15810,16 +15810,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'ปิดเสียง / เปิดเสียง';
 
   @override
-  String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+  String get pairingWakeStepPress => 'เปิดหูฟัง เครื่องช่วยฟัง หรือประสาทหูเทียม แล้วตั้งให้อยู่ในโหมดจับคู่ Bluetooth';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 เป็นแอปแบบสแตนด์อโลน: เชื่อมต่อผ่าน Bluetooth โดยไม่ต้องซื้อฮาร์ดแวร์ 小蜗 แยกต่างหาก';
 
   @override
-  String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+  String get pairingWakeStepClose => 'วางอุปกรณ์ไว้ใกล้โทรศัพท์ แล้วแตะดำเนินการต่อและเลือกอุปกรณ์จากรายการ';
 
   @override
   String get pairingChooseDifferentDevice => 'เลือกอุปกรณ์อื่น';
@@ -15852,8 +15850,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pairingHelpPowerTitle => 'การเปิดและปิด';
 
   @override
-  String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+  String get pairingHelpTurnOn => 'เปิดหูฟัง เครื่องช่วยฟัง หรือประสาทหูเทียม แล้วตั้งให้อยู่ในโหมดจับคู่ Bluetooth';
 
   @override
   String get pairingHelpTurnOff => 'ปิด: กดปุ่มค้างไว้ 3 วินาที';
@@ -15865,10 +15862,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pairingHelpStillTitle => 'ยังเชื่อมต่อไม่ได้ใช่ไหม?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'วางอุปกรณ์ไว้ติดกับโทรศัพท์โดยเปิด Bluetooth ไว้';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'ปิดแล้วเปิดอุปกรณ์อีกครั้ง แล้วลองใหม่อีกครั้ง';
 
   @override
   String get pairingHelpOtherDevices => 'ใช้อุปกรณ์อื่นอยู่ใช่ไหม? ดูอุปกรณ์ที่รองรับทั้งหมด';

@@ -570,8 +570,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deviceNotConnected => 'デバイスが接続されていません';
 
   @override
-  String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+  String get connectDeviceMessage => 'ヘッドフォン、補聴器、人工内耳を接続して、デバイスの設定とカスタマイズを使用します';
 
   @override
   String get deviceInfoSection => 'デバイス情報';
@@ -3148,7 +3147,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get upgradeToPro => 'Omi Proにアップグレード';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'ヘルプとドキュメント';
 
   @override
   String get loadingMemories => '記憶を読み込んでいます…';
@@ -7599,11 +7598,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportAnIssue => '問題を報告';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Bluetoothデバイスを接続';
 
   @override
-  String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+  String get pairingDescOmi => 'ヘッドフォン、補聴器、または人工内耳のBluetoothをオンにし、ペアリングモードにします。';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKitをペアリングモードにする';
@@ -11880,11 +11878,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Bluetoothデバイスが見つかりません';
 
   @override
-  String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+  String get findDeviceNoneMessage => 'ヘッドフォン、補聴器、または人工内耳をペアリングモードにし、スマートフォンの近くに置いてください。';
 
   @override
   String get startupFailedDetails => '詳細';
@@ -12817,7 +12814,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Bluetoothデバイスを接続';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -12826,17 +12823,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Bluetoothデバイスを接続';
 
   @override
-  String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+  String get firstCaptureConnectDescription => '小蜗は単体で動作するアプリです。ヘッドフォン、補聴器、または人工内耳をBluetoothで接続すると、一日中ハンズフリーで会話を記録します。';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'デバイスを接続';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'ヘルプとドキュメント';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -12895,11 +12891,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
-  String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+  String get pairingNotFoundOrDropped => 'デバイスに接続できませんでした。デバイスがオンで、ペアリングモードになっており、スマートフォンの近くにあることを確認して、もう一度お試しください。';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'スマートフォンのBluetooth設定でデバイスを削除してから、もう一度ペアリングしてください。';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13112,13 +13107,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingActYourWords => 'あなたが話した内容';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Bluetoothデバイスを接続';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'デバイスをタップして接続します。';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => '接続でお困りですか？';
 
   @override
   String get onboardingOmiNotOrdered => 'まだ注文していません';
@@ -14014,7 +14009,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => '話し終えたら、もう一度ボタンを押して送信します。';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'デバイスの電源を入れる';
 
   @override
   String get pairingPowerOnSubtitle => 'ボタンを1回押して、スマートフォンの近くに置いてください。';
@@ -15416,10 +15411,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingHavingTrouble => 'お困りですか？';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'デバイスをスマートフォンの近くに置く';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Bluetoothデバイスを検索中…';
 
   @override
   String get pairingConnecting => '接続中…';
@@ -15431,7 +15426,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingPickerClosed => 'ペアリング画面が閉じられました。';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'デバイスの準備ができました';
 
   @override
   String get firstMemoryListeningDevice => 'Omiで聞き取り中';
@@ -15646,16 +15641,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'ミュート / 解除';
 
   @override
-  String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+  String get pairingWakeStepPress => 'ヘッドフォン、補聴器、または人工内耳の電源を入れ、Bluetoothペアリングモードにします。';
 
   @override
-  String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+  String get pairingWakeStepLight => '小蜗は単体で動作するアプリです。Bluetoothで接続し、購入が必要な別体の小蜗ハードウェアはありません。';
 
   @override
-  String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+  String get pairingWakeStepClose => 'デバイスをスマートフォンの近くに置き、続行をタップしてリストから選択します。';
 
   @override
   String get pairingChooseDifferentDevice => '別のデバイスを選択';
@@ -15688,8 +15680,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingHelpPowerTitle => '電源のオン・オフ';
 
   @override
-  String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+  String get pairingHelpTurnOn => 'ヘッドフォン、補聴器、または人工内耳の電源を入れ、Bluetoothペアリングモードにします。';
 
   @override
   String get pairingHelpTurnOff => '電源オフ：ボタンを3秒間長押ししてください。';
@@ -15701,10 +15692,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingHelpStillTitle => 'まだ接続できませんか？';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Bluetoothをオンのまま、デバイスをスマートフォンのすぐそばに置いてください。';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'デバイスの電源を切り、もう一度入れてから再試行してください。';
 
   @override
   String get pairingHelpOtherDevices => '別のデバイスをお使いですか？対応デバイスをすべて見る';

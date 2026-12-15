@@ -581,7 +581,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Kết nối tai nghe, máy trợ thính hoặc ốc tai điện tử để sử dụng cài đặt và tùy chỉnh thiết bị';
 
   @override
   String get deviceInfoSection => 'Thông tin thiết bị';
@@ -3204,7 +3204,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get upgradeToPro => 'Nâng cấp lên Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Trợ giúp và tài liệu';
 
   @override
   String get loadingMemories => 'Đang tải ký ức…';
@@ -7711,11 +7711,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reportAnIssue => 'Báo cáo sự cố';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Kết nối thiết bị Bluetooth';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Bật Bluetooth trên tai nghe, máy trợ thính hoặc ốc tai điện tử và đưa thiết bị vào chế độ ghép nối.';
 
   @override
   String get pairingTitleOmiDevkit => 'Đặt 小蜗 DevKit vào chế độ ghép nối';
@@ -12057,11 +12057,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Không tìm thấy thiết bị Bluetooth';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Đưa tai nghe, máy trợ thính hoặc ốc tai điện tử vào chế độ ghép nối và giữ thiết bị gần điện thoại.';
 
   @override
   String get startupFailedDetails => 'Chi tiết';
@@ -13001,7 +13001,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Kết nối thiết bị Bluetooth';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13010,17 +13010,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Kết nối thiết bị Bluetooth của bạn';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 là ứng dụng độc lập. Kết nối tai nghe, máy trợ thính hoặc ốc tai điện tử qua Bluetooth và ứng dụng sẽ ghi lại cuộc trò chuyện của bạn rảnh tay suốt cả ngày.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Kết nối thiết bị của tôi';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Trợ giúp và tài liệu';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13080,10 +13080,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Không thể kết nối tới thiết bị. Hãy đảm bảo thiết bị đã bật, ở chế độ ghép nối và gần điện thoại, rồi thử lại.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Bỏ qua thiết bị trong cài đặt Bluetooth của điện thoại, rồi thử ghép nối lại.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13298,13 +13298,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingActYourWords => 'Đây là những gì bạn nói';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Kết nối thiết bị Bluetooth';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Chạm vào thiết bị để kết nối.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Cần trợ giúp kết nối?';
 
   @override
   String get onboardingOmiNotOrdered => 'Chưa đặt hàng';
@@ -14217,7 +14217,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Xong chưa? Nhấn nút lần nữa để gửi.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Bật thiết bị';
 
   @override
   String get pairingPowerOnSubtitle => 'Nhấn nút một lần và giữ gần điện thoại.';
@@ -15654,10 +15654,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairingHavingTrouble => 'Bạn gặp sự cố?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Giữ thiết bị gần điện thoại';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Đang tìm thiết bị Bluetooth…';
 
   @override
   String get pairingConnecting => 'Đang kết nối…';
@@ -15669,7 +15669,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairingPickerClosed => 'Đã đóng cửa sổ ghép nối.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Thiết bị đã sẵn sàng';
 
   @override
   String get firstMemoryListeningDevice => 'Đang nghe qua 小蜗';
@@ -15889,15 +15889,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Bật tai nghe, máy trợ thính hoặc ốc tai điện tử và đưa thiết bị vào chế độ ghép nối Bluetooth.';
 
   @override
-  String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+  String get pairingWakeStepLight => '小蜗 là ứng dụng độc lập: kết nối qua Bluetooth, không cần mua phần cứng 小蜗 riêng.';
 
   @override
-  String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+  String get pairingWakeStepClose => 'Giữ thiết bị gần điện thoại, sau đó chạm Tiếp tục và chọn thiết bị từ danh sách.';
 
   @override
   String get pairingChooseDifferentDevice => 'Chọn thiết bị khác';
@@ -15932,7 +15930,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Bật tai nghe, máy trợ thính hoặc ốc tai điện tử và đưa thiết bị vào chế độ ghép nối Bluetooth.';
 
   @override
   String get pairingHelpTurnOff => 'Để tắt: nhấn giữ nút trong 3 giây.';
@@ -15944,10 +15942,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairingHelpStillTitle => 'Vẫn không kết nối được?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Giữ thiết bị ngay cạnh điện thoại với Bluetooth đang bật.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Tắt rồi bật lại thiết bị, sau đó thử lại.';
 
   @override
   String get pairingHelpOtherDevices => 'Bạn đang dùng thiết bị khác? Xem tất cả thiết bị được hỗ trợ';
