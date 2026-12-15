@@ -578,7 +578,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deviceNotConnected => 'Seade pole ühendatud';
 
   @override
-  String get connectDeviceMessage => 'Ühendage oma 小蜗 seade, et pääseda juurde\nseadme seadetele ja kohandamisele';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Seadme teave';
@@ -3193,7 +3194,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get upgradeToPro => 'Uuenda Omi Pro-le';
 
   @override
-  String get getOmiDevice => 'Hangi 小蜗 seade';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Mälestuste laadimine…';
@@ -7703,11 +7704,11 @@ class AppLocalizationsEt extends AppLocalizations {
   String get reportAnIssue => 'Teata probleemist';
 
   @override
-  String get pairingTitleOmi => 'Lülitage 小蜗 sisse';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Vajutage nuppu, kuni 小蜗 vibreerib. Punane tuli tähendab, et seade on sisse lülitatud ja paarimiseks valmis.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Lülitage 小蜗 DevKit sidumisrežiimi';
@@ -12049,10 +12050,11 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => '小蜗-d ei leitud';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Lülita see sisse ja hoia telefoni lähedal.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Üksikasjad';
@@ -13003,16 +13005,17 @@ class AppLocalizationsEt extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Ühenda oma 小蜗';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'Paarista 小蜗 ja see salvestab vestlused käed-vabalt kogu päeva.';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Ühenda minu 小蜗';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Mul ei ole veel 小蜗t';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15875,14 +15878,16 @@ class AppLocalizationsEt extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Vaigista / Taasta heli';
 
   @override
-  String get pairingWakeStepPress => 'Vajutage nuppu, kuni 小蜗 vibreerib.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Otsige punast tuld, mis põleb ühtlaselt või vilgub. Punane tuli tähendab, et seade on sisse lülitatud ja paarimiseks valmis. Tuli juba põleb punaselt? Kõik on valmis.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Hoidke see telefoni kõrval ja puudutage nuppu Jätka.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Valige mõni muu seade';

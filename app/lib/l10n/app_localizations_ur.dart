@@ -578,7 +578,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'اپنے 小蜗 ڈیوائس کو جڑیں\nڈیوائس کی ترتیبات اور حسب ضرورت تک رسائی حاصل کرنے کے لیے';
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'ڈیوائس کی معلومات';
@@ -3203,7 +3203,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro میں اپ گریڈ کریں';
 
   @override
-  String get getOmiDevice => '小蜗 ڈیوائس حاصل کریں';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'یادیں لوڈ ہو رہی ہیں…';
@@ -7722,11 +7722,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get reportAnIssue => 'مسئلہ رپورٹ کریں';
 
   @override
-  String get pairingTitleOmi => '小蜗 کو چلائیں';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'بٹن کو دبائے رکھیں، یہاں تک کہ 小蜗 وائبریٹ کرے۔ سرخ روشنی کا مطلب ہے کہ یہ آن ہے اور جوڑنے کے لیے تیار ہے۔';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit کو جوڑنے کی حالت میں رکھیں';
@@ -12072,10 +12072,11 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'کوئی 小蜗 نہیں ملا';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'اسے آن کریں اور اپنے فون کے قریب رکھیں۔';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'تفصیلات';
@@ -13024,16 +13025,17 @@ class AppLocalizationsUr extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'اپنی اومی کو جوڑیں';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'اومی کو جوڑیں اور یہ دن بھر آپ کی گفتگو کو ہینڈز فری ریکارڈ کرے گی۔';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'میری اومی کو جوڑیں';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'میرے پاس ابھی اومی نہیں ہے۔';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15896,14 +15898,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'میوٹ / ان میوٹ';
 
   @override
-  String get pairingWakeStepPress => 'بٹن کو دبائے رکھیں، یہاں تک کہ 小蜗 وائبریٹ کرے۔';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'سرخ روشنی دیکھیں، جو مسلسل جل رہی ہو یا جھپک رہی ہو۔ سرخ روشنی کا مطلب ہے کہ یہ آن ہے اور جوڑنے کے لیے تیار ہے۔ پہلے سے سرخ ہے؟ آپ تیار ہیں۔';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'اسے اپنے فون کے پاس رکھیں، پھر جاری رکھیں پر ٹیپ کریں۔';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'کوئی دوسرا آلہ منتخب کریں';

@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "Ikonekta ang iyong 小蜗 device upang ma-access\nang device settings at pag-customize",
+    "connectDeviceMessage": "Connect your headphones, hearing aid, or cochlear implant to use device settings and customization",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "Kumuha ng 小蜗 Device",
+    "getOmiDevice": "Help & docs",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "I-pair ang bagong device",
     "dontSeeYourDevice": "Hindi mo makikita ang iyong device?",
     "reportAnIssue": "Mag-ulat ng isang isyu",
-    "pairingTitleOmi": "I-on ang 小蜗",
+    "pairingTitleOmi": "Connect a Bluetooth device",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "Pindutin ang button hanggang mag-vibrate ang 小蜗. Ibig sabihin ng pulang ilaw ay naka-on ito at handa nang ipares.",
+    "pairingDescOmi": "Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{Nakita sa 1 naunang usapan} other{Nakita sa {count} naunang usapan}}",
     "speakerLabelText": "{part, select, likely{Posible} soundsLike{Parang si {name}} notPerson{Hindi si {name}} alsoTitle{Si {name} rin ba ito?} alsoBody{Nahanap ni 小蜗 ang parehong boses sa mga naunang usapan.} confirmed{Kinumpirma mo ang label na ito} other{Suriin}}",
     "speakerLabelTalkTime": "{duration} ng boses na ito",
-    "findDeviceNoneTitle": "Walang Nahanap na 小蜗",
-    "findDeviceNoneMessage": "I-on ito at hawakan malapit sa iyong telepono.",
+    "findDeviceNoneTitle": "No Bluetooth device found",
+    "findDeviceNoneMessage": "Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.",
     "startupFailedDetails": "Mga Detalye",
     "couldNotLoadApiKeys": "Hindi ma-load ang mga API key.",
     "speakerTagPromptNoAction": "Hindi…",
@@ -11351,10 +11351,10 @@
     "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "Ikonekta ang iyong 小蜗",
-    "firstCaptureConnectDescription": "Ipares ang iyong 小蜗 at awtomatiko nitong kukuhain ang iyong mga pag-uusap nang walang gamit ang kamay, buong araw.",
-    "firstCaptureConnect": "Ikonekta ang aking 小蜗",
-    "firstCaptureNoDevice": "Wala pa akong 小蜗",
+    "firstCaptureConnectTitle": "Connect your Bluetooth device",
+    "firstCaptureConnectDescription": "小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.",
+    "firstCaptureConnect": "Connect my device",
+    "firstCaptureNoDevice": "Help & docs",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "Sumulong ng {seconds} segundo",
     "voiceProfileNotesOnTheWay": "Papunta na sa Home ang mga tala mo",
     "permissionPrimingNotificationsBody": "Nagpapadala ang 小蜗 ng mga buod ng pag-uusap, paalala sa gawain, at mga tugon mula sa mga app mo. Puwede mo itong baguhin anumang oras sa Mga Setting.",
-    "pairingWakeStepPress": "Pindutin ang button hanggang mag-vibrate ang 小蜗.",
-    "pairingWakeStepLight": "Hanapin ang pulang ilaw, tuloy-tuloy man o kumikislap. Ibig sabihin ng pula ay naka-on ito at handa nang ipares. Pula na ba? Handa ka na.",
-    "pairingWakeStepClose": "Ilagay ito sa tabi ng iyong telepono, pagkatapos ay i-tap ang Magpatuloy.",
+    "pairingWakeStepPress": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
+    "pairingWakeStepLight": "小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.",
+    "pairingWakeStepClose": "Keep the device close to your phone, then tap Continue and pick it from the list.",
     "pairingChooseDifferentDevice": "Pumili ng ibang device",
     "pairingStillConnecting": "Kumokonekta pa rin… Tiyaking pula ang ilaw nito at nasa tabi mismo ito ng iyong telepono.",
     "pairingSwitchingDevice": "Ihihinto ang device na ito…",

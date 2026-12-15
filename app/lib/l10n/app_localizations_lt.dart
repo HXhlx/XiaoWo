@@ -579,7 +579,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deviceNotConnected => 'Įrenginys neprijungtas';
 
   @override
-  String get connectDeviceMessage => 'Prijunkite 小蜗 įrenginį, kad pasiektumėte\nįrenginio nustatymus ir pritaikymą';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Įrenginio informacija';
@@ -3194,7 +3195,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get upgradeToPro => 'Atnaujinti į Omi Pro';
 
   @override
-  String get getOmiDevice => 'Gauti 小蜗 įrenginį';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Įkeliami prisiminimai…';
@@ -7714,11 +7715,11 @@ class AppLocalizationsLt extends AppLocalizations {
   String get reportAnIssue => 'Pranešti apie problemą';
 
   @override
-  String get pairingTitleOmi => 'Įjunkite 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Spauskite mygtuką, kol 小蜗 suvibruos. Raudona lemputė reiškia, kad įrenginys įjungtas ir paruoštas susieti.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Įjunkite 小蜗 DevKit susiejimo režimą';
@@ -12079,10 +12080,11 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => '小蜗 nerastas';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Įjunkite jį ir laikykite šalia telefono.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Išsami informacija';
@@ -13034,17 +13036,17 @@ class AppLocalizationsLt extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Prijunkite savo 小蜗';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'Susiekite savo 小蜗 ir jis fiksuos jūsų pokalbius laisvų rankų režimu, visą dieną.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Prijungti mano 小蜗';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Dar neturiu 小蜗';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15911,14 +15913,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Nutildyti / Įjungti garsą';
 
   @override
-  String get pairingWakeStepPress => 'Spauskite mygtuką, kol 小蜗 suvibruos.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Ieškokite nuolat šviečiančios arba mirksinčios raudonos lemputės. Raudona reiškia, kad įrenginys įjungtas ir paruoštas susieti. Lemputė jau raudona? Viskas paruošta.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Laikykite jį šalia telefono, tada bakstelėkite Tęsti.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Pasirinkti kitą įrenginį';

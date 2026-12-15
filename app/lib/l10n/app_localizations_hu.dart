@@ -580,7 +580,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceNotConnected => 'Eszköz nincs csatlakoztatva';
 
   @override
-  String get connectDeviceMessage => 'Csatlakoztasd az 小蜗 eszközödet az eszköz\nbeállítások és testreszabás eléréséhez';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Eszköz információk';
@@ -3214,7 +3215,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get upgradeToPro => 'Frissítés Omi Pro-ra';
 
   @override
-  String get getOmiDevice => '小蜗 eszköz beszerzése';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Emlékek betöltése…';
@@ -7743,11 +7744,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get reportAnIssue => 'Probléma jelentése';
 
   @override
-  String get pairingTitleOmi => 'Kapcsolja be az 小蜗-t';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Tartsd nyomva a gombot, amíg az 小蜗 rezegni nem kezd. A piros fény azt jelenti, hogy be van kapcsolva és párosításra kész.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Állítsa 小蜗 DevKit-et párosítási módba';
@@ -12102,10 +12103,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Nem található 小蜗';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Kapcsold be, és tartsd a telefonod közelében.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Részletek';
@@ -13058,16 +13060,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => '小蜗 csatlakoztatása';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'Párosítsa az 小蜗-t, és egész nap rögzíti a beszélgetéseit, szabadon.';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => '小蜗-m csatlakoztatása';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Még nincs 小蜗-m';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15938,14 +15941,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Némítás / Feloldás';
 
   @override
-  String get pairingWakeStepPress => 'Tartsd nyomva a gombot, amíg az 小蜗 rezegni nem kezd.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Keresd a piros fényt, amely folyamatosan világíthat vagy villoghat. A piros fény azt jelenti, hogy az eszköz be van kapcsolva és párosításra kész. Már pirosan világít? Akkor készen állsz.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Tartsd a telefonod mellett, majd koppints a Folytatás gombra.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Másik eszköz választása';

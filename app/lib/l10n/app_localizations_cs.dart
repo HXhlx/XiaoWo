@@ -578,7 +578,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get deviceNotConnected => 'Zařízení není připojeno';
 
   @override
-  String get connectDeviceMessage => 'Připojte své zařízení 小蜗 pro přístup\nk nastavením a přizpůsobení zařízení';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Informace o zařízení';
@@ -3196,7 +3197,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get upgradeToPro => 'Upgrade na Omi Pro';
 
   @override
-  String get getOmiDevice => 'Získat zařízení 小蜗';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Načítání vzpomínek…';
@@ -7703,11 +7704,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get reportAnIssue => 'Nahlásit problém';
 
   @override
-  String get pairingTitleOmi => 'Zapněte 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Stiskněte tlačítko, dokud 小蜗 nezavibruje. Červené světlo znamená, že je zapnutý a připravený ke spárování.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Přepněte 小蜗 DevKit do režimu párování';
@@ -12058,10 +12059,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => '小蜗 nenalezeno';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Zapněte ho a podržte ho u telefonu.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Podrobnosti';
@@ -13011,16 +13013,17 @@ class AppLocalizationsCs extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Připojte svůj 小蜗';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'Spárujte 小蜗 a bude nahrávat vaše konverzace hands-free po celý den.';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Připojit můj 小蜗';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Ještě nemám 小蜗';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15883,14 +15886,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Ztlumit / Zrušit ztlumení';
 
   @override
-  String get pairingWakeStepPress => 'Stiskněte tlačítko, dokud 小蜗 nezavibruje.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Hledejte červené světlo, které může svítit nepřetržitě nebo blikat. Červená znamená, že je zařízení zapnuté a připravené ke spárování. Už svítí červeně? Máte hotovo.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Držte ho vedle telefonu a klepněte na Pokračovat.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Vybrat jiné zařízení';

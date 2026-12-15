@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "ఆచిన సెట్టింగ్‌లు మరియు ఆచిన సెట్టింగ్‌లను యాక్సెస్ చేయడానికి మీ 小蜗 ডివైస్‌ను కనెక్ట్ చేయండి",
+    "connectDeviceMessage": "Connect your headphones, hearing aid, or cochlear implant to use device settings and customization",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "小蜗 డివైస్ పొందండి",
+    "getOmiDevice": "Help & docs",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "కొత్త పరికరాన్ని జత చేయండి",
     "dontSeeYourDevice": "మీ పరికరం చూడటం లేదు?",
     "reportAnIssue": "సమస్యను నివేదించండి",
-    "pairingTitleOmi": "小蜗 ను ఆన్ చేయండి",
+    "pairingTitleOmi": "Connect a Bluetooth device",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "小蜗 కంపించే వరకు బటన్‌ను నొక్కండి. ఎరుపు లైట్ అంటే అది ఆన్‌లో ఉంది, జత చేయడానికి సిద్ధంగా ఉంది.",
+    "pairingDescOmi": "Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{మునుపటి 1 సంభాషణలో కనిపించింది} other{మునుపటి {count} సంభాషణల్లో కనిపించింది}}",
     "speakerLabelText": "{part, select, likely{అవకాశం} soundsLike{{name} లాగా వినిపిస్తోంది} notPerson{{name} కాదు} alsoTitle{ఇది కూడా {name} యేనా?} alsoBody{小蜗 మునుపటి సంభాషణల్లో ఇదే వాయిస్‌ను కనుగొంది.} confirmed{మీరు ఈ లేబుల్‌ను నిర్ధారించారు} other{సమీక్షించండి}}",
     "speakerLabelTalkTime": "ఈ వాయిస్ యొక్క {duration}",
-    "findDeviceNoneTitle": "小蜗 ఏదీ కనుగొనబడలేదు",
-    "findDeviceNoneMessage": "దాన్ని ఆన్ చేసి, మీ ఫోన్ దగ్గర పట్టుకోండి.",
+    "findDeviceNoneTitle": "No Bluetooth device found",
+    "findDeviceNoneMessage": "Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.",
     "startupFailedDetails": "వివరాలు",
     "couldNotLoadApiKeys": "API కీలను లోడ్ చేయడం సాధ్యం కాలేదు.",
     "speakerTagPromptNoAction": "లేదు…",
@@ -11351,10 +11351,10 @@
     "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "మీ Omiని కనెక్ట్ చేయండి",
-    "firstCaptureConnectDescription": "మీ Omiని జత చేయండి, రోజంతా హ్యాండ్స్-ఫ్రీగా సంభాషణలను రికార్డ్ చేస్తుంది.",
-    "firstCaptureConnect": "నా Omiని కనెక్ట్ చేయండి",
-    "firstCaptureNoDevice": "నాకు ఇంకా 小蜗 లేదు",
+    "firstCaptureConnectTitle": "Connect your Bluetooth device",
+    "firstCaptureConnectDescription": "小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.",
+    "firstCaptureConnect": "Connect my device",
+    "firstCaptureNoDevice": "Help & docs",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "{seconds} సెకన్లు ముందుకు",
     "voiceProfileNotesOnTheWay": "మీ నోట్స్ హోమ్‌కు వెళ్తున్నాయి",
     "permissionPrimingNotificationsBody": "小蜗 సంభాషణ సారాంశాలు, పనుల రిమైండర్‌లు, మీ యాప్‌ల నుంచి వచ్చిన ప్రత్యుత్తరాలను పంపుతుంది. దీన్ని సెట్టింగ్‌లలో ఎప్పుడైనా మార్చవచ్చు.",
-    "pairingWakeStepPress": "小蜗 కంపించే వరకు బటన్‌ను నొక్కండి.",
-    "pairingWakeStepLight": "ఎరుపు లైట్ వెలుగుతుందో లేదా మెరుస్తుందో చూడండి. ఎరుపు అంటే 小蜗 ఆన్‌లో ఉంది, జత చేయడానికి సిద్ధంగా ఉంది. ఇప్పటికే ఎరుపు రంగులో ఉందా? అంతా సిద్ధమే.",
-    "pairingWakeStepClose": "దాన్ని మీ ఫోన్ పక్కనే ఉంచి, ఆపై కొనసాగించు నొక్కండి.",
+    "pairingWakeStepPress": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
+    "pairingWakeStepLight": "小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.",
+    "pairingWakeStepClose": "Keep the device close to your phone, then tap Continue and pick it from the list.",
     "pairingChooseDifferentDevice": "వేరే పరికరాన్ని ఎంచుకోండి",
     "pairingStillConnecting": "ఇంకా కనెక్ట్ అవుతోంది… దాని లైట్ ఎరుపు రంగులో ఉందని, అది మీ ఫోన్ పక్కనే ఉందని చూసుకోండి.",
     "pairingSwitchingDevice": "ఈ పరికరాన్ని ఆపుతోంది…",

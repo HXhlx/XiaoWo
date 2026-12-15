@@ -579,7 +579,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'دستگاه 小蜗 خود را متصل کنید تا\nبه تنظیمات و سفارشی‌سازی دستگاه دسترسی داشته باشید';
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'اطلاعات دستگاه';
@@ -3198,7 +3198,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get upgradeToPro => 'ارتقا به Omi Pro';
 
   @override
-  String get getOmiDevice => 'دستگاه 小蜗 را بگیرید';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'در حال بارگذاری یادآوری‌ها…';
@@ -7708,10 +7708,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get reportAnIssue => 'گزارش یک مشکل';
 
   @override
-  String get pairingTitleOmi => 'روشن کردن 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
-  String get pairingDescOmi => 'دکمه را آن‌قدر فشار دهید تا 小蜗 بلرزد. چراغ قرمز یعنی دستگاه روشن و آمادهٔ جفت‌شدن است.';
+  String get pairingDescOmi =>
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'قرار دادن 小蜗 DevKit در حالت جفت‌کردن';
@@ -12054,10 +12055,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => '小蜗 پیدا نشد';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'آن را روشن کنید و نزدیک تلفن خود نگه دارید.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'جزئیات';
@@ -13006,17 +13008,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => '小蜗 خود را متصل کنید';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 خود را جفت کنید تا مکالمات شما را تمام روز و بدون نیاز به دست ضبط کند.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => '小蜗 من را متصل کن';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'هنوز 小蜗 ندارم';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15877,14 +15879,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'بی‌صدا / باصدا';
 
   @override
-  String get pairingWakeStepPress => 'دکمه را آن‌قدر فشار دهید تا 小蜗 بلرزد.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'به‌دنبال چراغ قرمز باشید؛ ممکن است ثابت باشد یا چشمک بزند. چراغ قرمز یعنی دستگاه روشن و آمادهٔ جفت‌شدن است. چراغ همین حالا قرمز است؟ پس آماده‌اید.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'آن را کنار تلفنتان نگه دارید و روی ادامه بزنید.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'انتخاب دستگاهی دیگر';

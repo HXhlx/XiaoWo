@@ -582,7 +582,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Συνδέστε τη συσκευή 小蜗 για να αποκτήσετε πρόσβαση\nστις ρυθμίσεις και την προσαρμογή της συσκευής';
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Πληροφορίες Συσκευής';
@@ -3219,7 +3219,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get upgradeToPro => 'Αναβάθμιση σε Omi Pro';
 
   @override
-  String get getOmiDevice => 'Αποκτήστε συσκευή 小蜗';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Φόρτωση αναμνήσεων…';
@@ -7763,11 +7763,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get reportAnIssue => 'Αναφορά προβλήματος';
 
   @override
-  String get pairingTitleOmi => 'Ενεργοποιήστε το 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Πατήστε το κουμπί μέχρι να δονηθεί το 小蜗. Το κόκκινο φως σημαίνει ότι είναι ενεργοποιημένο και έτοιμο για σύζευξη.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Θέστε το 小蜗 DevKit σε λειτουργία σύζευξης';
@@ -12138,10 +12138,11 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Δεν βρέθηκε 小蜗';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Ενεργοποιήστε το και κρατήστε το κοντά στο τηλέφωνό σας.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Λεπτομέρειες';
@@ -13095,17 +13096,17 @@ class AppLocalizationsEl extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Σύνδεσε το 小蜗 σου';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'Σύζευξε το 小蜗 σου και καταγράφει τις συνομιλίες σου hands-free, όλη μέρα.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Σύνδεσε το 小蜗 μου';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Δεν έχω 小蜗 ακόμα';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15995,14 +15996,16 @@ class AppLocalizationsEl extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Σίγαση / Κατάργηση σίγασης';
 
   @override
-  String get pairingWakeStepPress => 'Πατήστε το κουμπί μέχρι να δονηθεί το 小蜗.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Αναζητήστε ένα κόκκινο φως, σταθερό ή να αναβοσβήνει. Το κόκκινο σημαίνει ότι είναι ενεργοποιημένο και έτοιμο για σύζευξη. Είναι ήδη κόκκινο; Είστε έτοιμοι.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Κρατήστε το δίπλα στο τηλέφωνό σας και πατήστε «Συνέχεια».';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Επιλογή άλλης συσκευής';

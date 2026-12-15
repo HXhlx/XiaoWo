@@ -570,7 +570,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deviceNotConnected => 'デバイスが接続されていません';
 
   @override
-  String get connectDeviceMessage => 'デバイス設定とカスタマイズにアクセスするには、Omiデバイスを接続してください';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'デバイス情報';
@@ -3147,7 +3148,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get upgradeToPro => 'Omi Proにアップグレード';
 
   @override
-  String get getOmiDevice => 'Omiデバイスを入手';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => '記憶を読み込んでいます…';
@@ -7598,10 +7599,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportAnIssue => '問題を報告';
 
   @override
-  String get pairingTitleOmi => 'Omiの電源を入れる';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
-  String get pairingDescOmi => 'Omiが振動するまでボタンを押してください。赤いランプは電源が入り、ペアリングできる状態を示します。';
+  String get pairingDescOmi =>
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKitをペアリングモードにする';
@@ -11878,10 +11880,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Omiが見つかりません';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => '電源を入れて、スマートフォンの近くに置いてください。';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => '詳細';
@@ -12823,16 +12826,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Omiを接続';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'Omiをペアリングすると、一日中ハンズフリーで会話を記録します。';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Omiを接続する';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'まだOmiを持っていません';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15642,13 +15646,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'ミュート / 解除';
 
   @override
-  String get pairingWakeStepPress => 'Omiが振動するまでボタンを押してください。';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
-  String get pairingWakeStepLight => '赤いランプが点灯または点滅しているか確認してください。赤色は電源が入り、ペアリングできる状態です。すでに赤色なら準備完了です。';
+  String get pairingWakeStepLight =>
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'スマートフォンのすぐそばに置いて、続けるをタップしてください。';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => '別のデバイスを選択';

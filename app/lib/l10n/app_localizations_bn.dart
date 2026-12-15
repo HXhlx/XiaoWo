@@ -577,7 +577,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get deviceNotConnected => 'ডিভাইস সংযুক্ত নয়';
 
   @override
-  String get connectDeviceMessage => 'ডিভাইস সেটিংস এবং কাস্টমাইজেশন অ্যাক্সেস করতে আপনার 小蜗 ডিভাইস সংযুক্ত করুন';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'ডিভাইস তথ্য';
@@ -3198,7 +3199,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro-তে আপগ্রেড করুন';
 
   @override
-  String get getOmiDevice => '小蜗 ডিভাইস পান';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'স্মৃতি লোড হচ্ছে…';
@@ -7716,11 +7717,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get reportAnIssue => 'সমস্যার রিপোর্ট করুন';
 
   @override
-  String get pairingTitleOmi => '小蜗 চালু করুন';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      '小蜗 ভাইব্রেট করা পর্যন্ত বোতামটি চাপুন। লাল আলো মানে এটি চালু এবং পেয়ার করার জন্য প্রস্তুত।';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit পেয়ারিং মোডে রাখুন';
@@ -12053,10 +12054,11 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'কোনো 小蜗 পাওয়া যায়নি';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'এটি চালু করুন এবং আপনার ফোনের কাছে ধরে রাখুন।';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'বিস্তারিত';
@@ -13005,17 +13007,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'আপনার 小蜗 কানেক্ট করুন';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'আপনার 小蜗 পেয়ার করুন এবং এটি সারাদিন আপনার কথোপকথন হ্যান্ডস-ফ্রি ক্যাপচার করবে।';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'আমার 小蜗 কানেক্ট করুন';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'আমার কাছে এখনও 小蜗 নেই';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15874,14 +15876,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'মিউট / আনমিউট';
 
   @override
-  String get pairingWakeStepPress => '小蜗 ভাইব্রেট করা পর্যন্ত বোতামটি চাপুন।';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'লাল আলো দেখুন—স্থির বা ঝিকিমিকি হতে পারে। লাল আলো মানে এটি চালু এবং পেয়ার করার জন্য প্রস্তুত। আলো কি ইতিমধ্যেই লাল? তাহলে প্রস্তুত।';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'এটিকে আপনার ফোনের পাশে রাখুন, তারপর চালিয়ে যান-এ ট্যাপ করুন।';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'অন্য ডিভাইস বেছে নিন';
