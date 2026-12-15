@@ -41,12 +41,6 @@ class _AccessoryDeviceRow extends StatelessWidget {
 
   bool get _active => flow.device?.id == device.id;
 
-  /// Enough of the identifier to tell several devices of one name apart.
-  static String shortId(String id) {
-    final compact = id.replaceAll('-', '');
-    return compact.length <= 4 ? compact : compact.substring(compact.length - 4);
-  }
-
   String _subtitle(BuildContext context) {
     final l10n = context.l10n;
     final parts = <String>[];
@@ -86,7 +80,7 @@ class _AccessoryDeviceRow extends StatelessWidget {
     final l10n = context.l10n;
     return showOmiRowMenu(
       context,
-      title: '${device.name} · ${shortId(device.id)}',
+      title: device.displayName,
       actions: [
         OmiMenuAction(
           key: const Key('accessory_device_remove'),
@@ -109,7 +103,7 @@ class _AccessoryDeviceRow extends StatelessWidget {
     return OmiSettingsRow(
       key: Key('accessory_device_${device.id}'),
       leading: _DeviceImage(device: device, nearby: nearby),
-      title: '${device.name} · ${shortId(device.id)}',
+      title: device.displayName,
       subtitle: _subtitle(context),
       trailing: _trailing(context),
       showChevron: false,

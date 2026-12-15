@@ -320,6 +320,19 @@ class BtDevice {
 
   String getShortId() => BtDevice.shortId(id);
 
+  /// What the UI shows for a scanned device: its human-readable name, or a
+  /// shortened identifier when the device advertises no name.
+  String get displayName => BtDevice.displayLabel(name, id);
+
+  static String displayLabel(String name, String id) {
+    final trimmed = name.trim();
+    if (trimmed.isNotEmpty) return trimmed;
+    // No advertised name: show the identifier's tail, never the full MAC/UUID.
+    final compact = id.replaceAll(RegExp('[^0-9A-Za-z]'), '');
+    if (compact.isEmpty) return id;
+    return compact.length <= 6 ? compact : compact.substring(compact.length - 6);
+  }
+
   static shortId(String id) {
     try {
       if (id == 'apple-watch') {
