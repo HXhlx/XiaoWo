@@ -97,13 +97,13 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 
 | 项 | 值 |
 |---|---|
-| 主机 | 腾讯云上海 `ins-jjysdtdv`，124.223.94.248，TencentOS Server 4；本机 ssh 别名 `TencentOS-OCTop` |
-| 域名 | xiaowozhushou.icu、www.xiaowozhushou.icu（A 记录都指向上面的 IP） |
+| 主机 | 腾讯云上海一台 Linux 主机（实例与登录方式见内部运维记录，不写入本仓库） |
+| 域名 | xiaowozhushou.icu、www.xiaowozhushou.icu |
 | 网站文件 | `/var/www/xiaowo/current` → `releases/<时间>`，留最近 5 版 |
-| nginx | 1.29.8，站点设置 `/etc/nginx/conf.d/xiaowo.conf` = `deploy/nginx-xiaowo.conf` |
+| nginx | 站点设置 `/etc/nginx/conf.d/xiaowo.conf` = `deploy/nginx-xiaowo.conf`（版本与路径见内部运维记录） |
 | 证书 | Let's Encrypt，`/etc/letsencrypt/live/xiaowozhushou.icu/`；`certbot-renew.timer` 每天两次检查，到期前自动续，续完 reload nginx |
 | 端口 | 安全组开了 80、443；主机 firewalld 开了 http、https |
-| 备案 | **还没有**。腾讯云已经拦下域名：http 跳到拦截页，https 连不上。现在只能用 http://124.223.94.248 打开 |
+| 备案 | **还没有**。腾讯云已拦截域名（http 跳拦截页，https 连不通），备案下来前站点不对公网开放 |
 
 备案拿到号以后：
 1. 重新部署，带上 `-Beian '你的ICP备案号'`，页脚就有备案号了。
@@ -132,8 +132,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 ### 每次更新
 
 ```powershell
-./website/deploy/deploy.ps1 -Server TencentOS-OCTop -NoBeian                  # 备案前
-./website/deploy/deploy.ps1 -Server TencentOS-OCTop -Beian '你的ICP备案号'   # 备案后
+./website/deploy/deploy.ps1 -Server <ssh-alias> -NoBeian                  # 备案前
+./website/deploy/deploy.ps1 -Server <ssh-alias> -Beian '你的ICP备案号'   # 备案后
 ```
 
 - 香港、海外主机，或只用 IP 测试：把 `-Beian …` 换成 `-NoBeian`。
