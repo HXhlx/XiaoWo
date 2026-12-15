@@ -232,7 +232,7 @@ class _DeveloperSettingsPageState extends State<_DeveloperSettingsPageView> {
         OmiSectionHeader(
           l10n.webhooks,
           trailing: const DeveloperDocsButton(
-            url: 'https://docs.omi.me/doc/developer/apps/Introduction',
+            url: 'https://xiaowozhushou.icu/developers/',
             analyticsLabel: 'Webhooks',
           ),
         ),

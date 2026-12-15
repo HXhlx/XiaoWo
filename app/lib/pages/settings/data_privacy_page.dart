@@ -108,7 +108,7 @@ class _DataPrivacyPageState extends State<DataPrivacyPage> {
                     ),
                     recognizer: TapGestureRecognizer()
                       ..onTap = () async {
-                        final url = Uri.parse('https://www.omi.me/pages/privacy');
+                        final url = Uri.parse('https://xiaowozhushou.icu/privacy/');
                         if (await canLaunchUrl(url)) {
                           await launchUrl(url, mode: LaunchMode.externalApplication);
                         }

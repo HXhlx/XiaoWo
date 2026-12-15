@@ -599,9 +599,9 @@ class MemoryGraphPageState extends State<MemoryGraphPage> with SingleTickerProvi
       // Draw graph image
       canvas.drawImage(image, Offset.zero, paint);
 
-      // Draw minimal branding "omi.me" at top center
+      // Draw minimal branding "xiaowozhushou.icu" at top center
       const textSpan = TextSpan(
-        text: 'omi.me',
+        text: 'xiaowozhushou.icu',
         style: TextStyle(color: Colors.white, fontSize: 72, fontWeight: FontWeight.bold, letterSpacing: -1.0),
       );
       final textPainter = TextPainter(text: textSpan, textDirection: TextDirection.ltr);

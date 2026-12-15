@@ -107,7 +107,7 @@ class _UsagePageState extends State<UsagePage> with TickerProviderStateMixin, Wi
     // Prepare the watermark text
     final textPainter = TextPainter(
       text: TextSpan(
-        text: 'omi.me',
+        text: 'xiaowozhushou.icu',
         style: TextStyle(
           color: OmiColors.textPrimary.withValues(alpha: 0.8),
           fontSize: 14 * 3.0, // Scale font size with pixelRatio
