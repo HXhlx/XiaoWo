@@ -579,7 +579,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಕಸ್ಟಮೈಸೇಶನ್ ಬಳಸಲು ನಿಮ್ಮ ಹೆಡ್‌ಫೋನ್, ಶ್ರವಣ ಸಾಧನ ಅಥವಾ ಕಾಕ್ಲಿಯರ್ ಇಂಪ್ಲಾಂಟ್ ಸಂಪರ್ಕಿಸಿ';
 
   @override
   String get deviceInfoSection => 'ಸಾಧನ ಮಾಹಿತಿ';
@@ -3209,7 +3209,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro ಗೆ ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'ಸಹಾಯ ಮತ್ತು ದಾಖಲೆಗಳು';
 
   @override
   String get loadingMemories => 'ಸ್ಮರಣೆಗಳನ್ನು ಲೋಡ್ ಮಾಡುತ್ತಿದೆ…';
@@ -7738,11 +7738,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get reportAnIssue => 'ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Bluetooth ಸಾಧನ ಸಂಪರ್ಕಿಸಿ';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'ನಿಮ್ಮ ಹೆಡ್‌ಫೋನ್, ಶ್ರವಣ ಸಾಧನ ಅಥವಾ ಕಾಕ್ಲಿಯರ್ ಇಂಪ್ಲಾಂಟ್‌ನಲ್ಲಿ Bluetooth ಆನ್ ಮಾಡಿ ಮತ್ತು ಅದನ್ನು ಪೇರಿಂಗ್ ಮೋಡ್‌ನಲ್ಲಿ ಇರಿಸಿ.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit ಅನ್ನು ಜೋಡಣೆ ಮೋಡ್‌ಗಿಂದ ಹೊಂದಿಸಿ';
@@ -12094,11 +12094,11 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'ಯಾವುದೇ Bluetooth ಸಾಧನ ಕಂಡುಬಂದಿಲ್ಲ';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'ನಿಮ್ಮ ಹೆಡ್‌ಫೋನ್, ಶ್ರವಣ ಸಾಧನ ಅಥವಾ ಕಾಕ್ಲಿಯರ್ ಇಂಪ್ಲಾಂಟ್ ಅನ್ನು ಪೇರಿಂಗ್ ಮೋಡ್‌ನಲ್ಲಿ ಇರಿಸಿ ಮತ್ತು ಅದನ್ನು ನಿಮ್ಮ ಫೋನ್ ಬಳಿ ಇರಿಸಿ.';
 
   @override
   String get startupFailedDetails => 'ವಿವರಗಳು';
@@ -13040,7 +13040,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Bluetooth ಸಾಧನ ಸಂಪರ್ಕಿಸಿ';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13049,17 +13049,17 @@ class AppLocalizationsKn extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'ನಿಮ್ಮ Bluetooth ಸಾಧನ ಸಂಪರ್ಕಿಸಿ';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 ಸ್ವತಂತ್ರ ಆ್ಯಪ್. ನಿಮ್ಮ ಹೆಡ್‌ಫೋನ್, ಶ್ರವಣ ಸಾಧನ ಅಥವಾ ಕಾಕ್ಲಿಯರ್ ಇಂಪ್ಲಾಂಟ್ ಅನ್ನು Bluetooth ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ, ಅದು ದಿನವಿಡೀ ಕೈಗಳಿಲ್ಲದೆ ನಿಮ್ಮ ಸಂಭಾಷಣೆಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತದೆ.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'ನನ್ನ ಸಾಧನ ಸಂಪರ್ಕಿಸಿ';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'ಸಹಾಯ ಮತ್ತು ದಾಖಲೆಗಳು';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13119,10 +13119,11 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'ನಿಮ್ಮ ಸಾಧನವನ್ನು ತಲುಪಲಾಗಲಿಲ್ಲ. ಅದು ಆನ್ ಆಗಿದೆ, ಪೇರಿಂಗ್ ಮೋಡ್‌ನಲ್ಲಿದೆ ಮತ್ತು ನಿಮ್ಮ ಫೋನ್ ಬಳಿ ಇದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'ನಿಮ್ಮ ಫೋನ್‌ನ Bluetooth ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸಾಧನವನ್ನು ಮರೆತುಬಿಡಿ, ನಂತರ ಮತ್ತೆ ಪೇರಿಂಗ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13337,13 +13338,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get onboardingActYourWords => 'ನೀವು ಹೇಳಿದ್ದು ಇದು';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Bluetooth ಸಾಧನ ಸಂಪರ್ಕಿಸಿ';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'ಸಂಪರ್ಕಿಸಲು ನಿಮ್ಮ ಸಾಧನವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'ಸಂಪರ್ಕಿಸಲು ಸಹಾಯ ಬೇಕೇ?';
 
   @override
   String get onboardingOmiNotOrdered => 'ಇನ್ನೂ ಆರ್ಡರ್ ಮಾಡಿಲ್ಲ';
@@ -14263,7 +14264,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'ಮುಗಿಯಿತೇ? ಕಳುಹಿಸಲು ಮತ್ತೆ ಬಟನ್ ಒತ್ತಿ.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'ನಿಮ್ಮ ಸಾಧನ ಆನ್ ಮಾಡಿ';
 
   @override
   String get pairingPowerOnSubtitle => 'ಒಮ್ಮೆ ಬಟನ್ ಒತ್ತಿ ಫೋನ್ ಹತ್ತಿರ ಇರಿಸಿ.';
@@ -15701,10 +15702,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get pairingHavingTrouble => 'ತೊಂದರೆಯಾಗುತ್ತಿದೆಯೇ?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'ಸಾಧನವನ್ನು ನಿಮ್ಮ ಫೋನ್ ಬಳಿ ಇರಿಸಿ';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Bluetooth ಸಾಧನಗಳನ್ನು ಹುಡುಕುತ್ತಿದೆ…';
 
   @override
   String get pairingConnecting => 'ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…';
@@ -15716,7 +15717,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get pairingPickerClosed => 'ಜೋಡಣೆ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಲಾಗಿದೆ.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'ನಿಮ್ಮ ಸಾಧನ ಸಿದ್ಧವಾಗಿದೆ';
 
   @override
   String get firstMemoryListeningDevice => 'ನಿಮ್ಮ 小蜗 ಮೂಲಕ ಆಲಿಸಲಾಗುತ್ತಿದೆ';
@@ -15936,15 +15937,15 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'ನಿಮ್ಮ ಹೆಡ್‌ಫೋನ್, ಶ್ರವಣ ಸಾಧನ ಅಥವಾ ಕಾಕ್ಲಿಯರ್ ಇಂಪ್ಲಾಂಟ್ ಆನ್ ಮಾಡಿ ಮತ್ತು ಅದನ್ನು Bluetooth ಪೇರಿಂಗ್ ಮೋಡ್‌ನಲ್ಲಿ ಇರಿಸಿ.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 ಸ್ವತಂತ್ರ ಆ್ಯಪ್: ಇದು Bluetooth ಮೂಲಕ ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತದೆ, ಖರೀದಿಸಬೇಕಾದ ಪ್ರತ್ಯೇಕ 小蜗 ಹಾರ್ಡ್‌ವೇರ್ ಅಗತ್ಯವಿಲ್ಲ.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'ಸಾಧನವನ್ನು ನಿಮ್ಮ ಫೋನ್ ಬಳಿ ಇರಿಸಿ, ನಂತರ ಮುಂದುವರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ಪಟ್ಟಿಯಿಂದ ಅದನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
 
   @override
   String get pairingChooseDifferentDevice => 'ಬೇರೆ ಸಾಧನವನ್ನು ಆಯ್ಕೆಮಾಡಿ';
@@ -15979,7 +15980,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'ನಿಮ್ಮ ಹೆಡ್‌ಫೋನ್, ಶ್ರವಣ ಸಾಧನ ಅಥವಾ ಕಾಕ್ಲಿಯರ್ ಇಂಪ್ಲಾಂಟ್ ಆನ್ ಮಾಡಿ ಮತ್ತು ಅದನ್ನು Bluetooth ಪೇರಿಂಗ್ ಮೋಡ್‌ನಲ್ಲಿ ಇರಿಸಿ.';
 
   @override
   String get pairingHelpTurnOff => 'ಆಫ್ ಮಾಡಲು: ಬಟನ್ ಅನ್ನು 3 ಸೆಕೆಂಡುಗಳ ಕಾಲ ಒತ್ತಿಹಿಡಿಯಿರಿ.';
@@ -15991,10 +15992,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get pairingHelpStillTitle => 'ಇನ್ನೂ ಸಂಪರ್ಕವಾಗುತ್ತಿಲ್ಲವೇ?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Bluetooth ಆನ್ ಇಟ್ಟುಕೊಂಡು ಸಾಧನವನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನ ಪಕ್ಕದಲ್ಲೇ ಇರಿಸಿ.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'ಸಾಧನವನ್ನು ಆಫ್ ಮಾಡಿ ಮತ್ತೆ ಆನ್ ಮಾಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
   String get pairingHelpOtherDevices => 'ಬೇರೆ ಸಾಧನ ಬಳಸುತ್ತಿದ್ದೀರಾ? ಬೆಂಬಲಿತ ಸಾಧನಗಳ ಪಟ್ಟಿಯನ್ನು ನೋಡಿ';

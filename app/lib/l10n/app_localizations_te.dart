@@ -580,7 +580,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'పరికర సెట్టింగ్‌లు మరియు అనుకూలీకరణను ఉపయోగించడానికి మీ హెడ్‌ఫోన్‌లు, వినికిడి సహాయకం లేదా కొక్లియర్ ఇంప్లాంట్‌ను కనెక్ట్ చేయండి';
 
   @override
   String get deviceInfoSection => 'ডివైస్ సమాచారం';
@@ -3214,7 +3214,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro కు అప్‌గ్రేడ్ చేయండి';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'సహాయం మరియు డాక్యుమెంటేషన్';
 
   @override
   String get loadingMemories => 'స్మృతులు లోడ్ చేస్తున్నాయి…';
@@ -7754,11 +7754,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get reportAnIssue => 'సమస్యను నివేదించండి';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Bluetooth పరికరాన్ని కనెక్ట్ చేయండి';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'మీ హెడ్‌ఫోన్‌లు, వినికిడి సహాయకం లేదా కొక్లియర్ ఇంప్లాంట్‌లో Bluetooth ఆన్ చేసి, దాన్ని పేరింగ్ మోడ్‌లో ఉంచండి.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit ను జత చేయడానికి మోడ్‌లో ఉంచండి';
@@ -12108,11 +12108,11 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Bluetooth పరికరం కనుగొనబడలేదు';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'మీ హెడ్‌ఫోన్‌లు, వినికిడి సహాయకం లేదా కొక్లియర్ ఇంప్లాంట్‌ను పేరింగ్ మోడ్‌లో ఉంచి, దాన్ని మీ ఫోన్ దగ్గర ఉంచండి.';
 
   @override
   String get startupFailedDetails => 'వివరాలు';
@@ -13054,7 +13054,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Bluetooth పరికరాన్ని కనెక్ట్ చేయండి';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13063,17 +13063,17 @@ class AppLocalizationsTe extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'మీ Bluetooth పరికరాన్ని కనెక్ట్ చేయండి';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 ఒక స్టాండ్‌అలోన్ యాప్. మీ హెడ్‌ఫోన్‌లు, వినికిడి సహాయకం లేదా కొక్లియర్ ఇంప్లాంట్‌ను Bluetooth ద్వారా కనెక్ట్ చేయండి, అది రోజంతా చేతులు ఉపయోగించకుండా మీ సంభాషణలను రికార్డ్ చేస్తుంది.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'నా పరికరాన్ని కనెక్ట్ చేయండి';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'సహాయం మరియు డాక్యుమెంటేషన్';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13133,10 +13133,11 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'మీ పరికరాన్ని చేరుకోలేకపోయాము. అది ఆన్‌లో ఉంది, పేరింగ్ మోడ్‌లో ఉంది మరియు మీ ఫోన్ దగ్గర ఉందని నిర్ధారించుకుని, మళ్లీ ప్రయత్నించండి.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'మీ ఫోన్ Bluetooth సెట్టింగ్‌లలో పరికరాన్ని మరచిపోండి, ఆపై మళ్లీ పేరింగ్ చేయడానికి ప్రయత్నించండి.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13351,13 +13352,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get onboardingActYourWords => 'మీరు చెప్పింది ఇది';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Bluetooth పరికరాన్ని కనెక్ట్ చేయండి';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'కనెక్ట్ చేయడానికి మీ పరికరాన్ని నొక్కండి.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'కనెక్ట్ చేయడంలో సహాయం కావాలా?';
 
   @override
   String get onboardingOmiNotOrdered => 'ఇంకా ఆర్డర్ చేయలేదు';
@@ -14278,7 +14279,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'పూర్తయిందా? పంపడానికి బటన్ మళ్లీ నొక్కండి.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'మీ పరికరాన్ని ఆన్ చేయండి';
 
   @override
   String get pairingPowerOnSubtitle => 'బటన్‌ను ఒకసారి నొక్కి ఫోన్ దగ్గర ఉంచండి.';
@@ -15714,10 +15715,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pairingHavingTrouble => 'సమస్యగా ఉందా?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'పరికరాన్ని మీ ఫోన్ దగ్గర ఉంచండి';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Bluetooth పరికరాల కోసం వెతుకుతోంది…';
 
   @override
   String get pairingConnecting => 'కనెక్ట్ అవుతోంది…';
@@ -15729,7 +15730,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pairingPickerClosed => 'పెయిరింగ్ విండో మూసివేయబడింది.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'మీ పరికరం సిద్ధంగా ఉంది';
 
   @override
   String get firstMemoryListeningDevice => 'మీ 小蜗 ద్వారా వింటోంది';
@@ -15949,15 +15950,15 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'మీ హెడ్‌ఫోన్‌లు, వినికిడి సహాయకం లేదా కొక్లియర్ ఇంప్లాంట్‌ను ఆన్ చేసి, దాన్ని Bluetooth పేరింగ్ మోడ్‌లో ఉంచండి.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 ఒక స్టాండ్‌అలోన్ యాప్: ఇది Bluetooth ద్వారా కనెక్ట్ అవుతుంది, కొనాల్సిన ప్రత్యేక 小蜗 హార్డ్‌వేర్ అవసరం లేదు.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'పరికరాన్ని మీ ఫోన్ దగ్గర ఉంచి, ఆపై కొనసాగించండి నొక్కి, జాబితా నుండి దాన్ని ఎంచుకోండి.';
 
   @override
   String get pairingChooseDifferentDevice => 'వేరే పరికరాన్ని ఎంచుకోండి';
@@ -15993,7 +15994,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'మీ హెడ్‌ఫోన్‌లు, వినికిడి సహాయకం లేదా కొక్లియర్ ఇంప్లాంట్‌ను ఆన్ చేసి, దాన్ని Bluetooth పేరింగ్ మోడ్‌లో ఉంచండి.';
 
   @override
   String get pairingHelpTurnOff => 'ఆఫ్ చేయడానికి: బటన్‌ను 3 సెకన్ల పాటు నొక్కి పట్టుకోండి.';
@@ -16005,10 +16006,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pairingHelpStillTitle => 'ఇంకా కనెక్ట్ కావడం లేదా?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Bluetooth ఆన్‌లో ఉంచి, పరికరాన్ని మీ ఫోన్‌కు సరిగ్గా పక్కన ఉంచండి.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'పరికరాన్ని ఆఫ్ చేసి మళ్లీ ఆన్ చేయండి, ఆపై మళ్లీ ప్రయత్నించండి.';
 
   @override
   String get pairingHelpOtherDevices => 'మరో పరికరాన్ని ఉపయోగిస్తున్నారా? మద్దతు ఉన్న అన్ని పరికరాలను చూడండి';
