@@ -1507,7 +1507,9 @@
         },
         "pull_request": "",
         "push": {
-          "branches": "main"
+          "branches": [
+            "xiaowo-main"
+          ]
         },
         "schedule": [
           {
