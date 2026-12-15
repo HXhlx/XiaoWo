@@ -94,7 +94,7 @@ def validate_required_uses_step(errors: list[str], text: str, name: str, indent:
 def validate_workflow(text: str) -> list[str]:
     errors: list[str] = []
     push = re.search(r"(?ms)^  push:\n(?P<body>(?:    .*\n?)*)", text)
-    if push is None or "    branches: [main]" not in push.group("body"):
+    if push is None or "    branches: [xiaowo-main]" not in push.group("body"):
         errors.append("release eligibility must trigger only on pushes to main")
     elif re.search(r"(?m)^    (?:paths|paths-ignore|tags|tags-ignore|branches-ignore):", push.group("body")):
         errors.append("release eligibility must not path-filter or otherwise narrow main pushes")
