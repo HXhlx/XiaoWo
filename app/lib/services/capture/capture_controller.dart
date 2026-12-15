@@ -57,6 +57,7 @@ import 'package:omi/services/capture/capture_metrics_tracker.dart';
 import 'package:omi/services/capture/device_mute_sync.dart';
 import 'package:omi/services/capture/conversation_source_for_device.dart';
 import 'package:omi/services/capture/conversation_location_capture.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/capture/native_ble_stream_config.dart';
 import 'package:omi/services/capture/freemium_threshold_tracker.dart';
 import 'package:omi/services/on_device/on_device_transcription_controller.dart';
@@ -556,7 +557,10 @@ class CaptureController extends ChangeNotifier
     MobileStandardBatch? mobileStandardBatch,
   })  : _excludeSpeaker = excludeSpeaker,
         externalActions = externalActions ?? const NoopCaptureExternalActions(),
-        _conversationLocationCapture = conversationLocationCapture ?? ConversationLocationCapture(),
+        _conversationLocationCapture = conversationLocationCapture ??
+            ConversationLocationCapture(
+              hasConsent: () => SensitiveConsentService.instance.hasConsent(SensitiveInfoType.location),
+            ),
         _inProgressConversationLoader = inProgressConversationLoader,
         _audioCodecLoader = audioCodecLoader,
         _recordingTelemetry = recordingTelemetry ?? RecordingLifecycleTelemetry(),

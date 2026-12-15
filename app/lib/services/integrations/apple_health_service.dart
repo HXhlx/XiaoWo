@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 
 import 'package:omi/backend/http/api/integrations.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/platform/platform_service.dart';
 
@@ -30,6 +31,7 @@ class AppleHealthService {
   /// Request permission to access health data
   Future<bool> requestPermission() async {
     if (!isAvailable) return false;
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.health)) return false;
 
     try {
       final result = await _channel.invokeMethod('requestPermission');
@@ -47,6 +49,7 @@ class AppleHealthService {
   /// way to distinguish allow from deny.
   Future<bool> probeAccess() async {
     if (!isAvailable) return false;
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.health)) return false;
 
     try {
       final result = await _channel.invokeMethod('probeAccess');
@@ -61,6 +64,7 @@ class AppleHealthService {
   /// Returns a map containing various health metrics
   Future<Map<String, dynamic>?> getHealthSummary({int days = 7}) async {
     if (!isAvailable) return null;
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.health)) return null;
 
     try {
       final result = await _channel.invokeMethod('getHealthSummary', {'days': days});
@@ -78,6 +82,7 @@ class AppleHealthService {
   /// Get step count for a specific date range
   Future<int?> getStepCount({DateTime? startDate, DateTime? endDate}) async {
     if (!isAvailable) return null;
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.health)) return null;
 
     try {
       final result = await _channel.invokeMethod('getStepCount', {
@@ -95,6 +100,7 @@ class AppleHealthService {
   /// Get sleep data for a specific date range
   Future<Map<String, dynamic>?> getSleepData({DateTime? startDate, DateTime? endDate}) async {
     if (!isAvailable) return null;
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.health)) return null;
 
     try {
       final result = await _channel.invokeMethod('getSleepData', {
@@ -115,6 +121,7 @@ class AppleHealthService {
   /// Get heart rate data for a specific date range
   Future<Map<String, dynamic>?> getHeartRateData({DateTime? startDate, DateTime? endDate}) async {
     if (!isAvailable) return null;
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.health)) return null;
 
     try {
       final result = await _channel.invokeMethod('getHeartRateData', {
@@ -135,6 +142,7 @@ class AppleHealthService {
   /// Get active energy burned for a specific date range
   Future<double?> getActiveEnergy({DateTime? startDate, DateTime? endDate}) async {
     if (!isAvailable) return null;
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.health)) return null;
 
     try {
       final result = await _channel.invokeMethod('getActiveEnergy', {
@@ -152,6 +160,7 @@ class AppleHealthService {
   /// Get workout data for a specific date range
   Future<List<Map<String, dynamic>>?> getWorkouts({DateTime? startDate, DateTime? endDate}) async {
     if (!isAvailable) return null;
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.health)) return null;
 
     try {
       final result = await _channel.invokeMethod('getWorkouts', {
@@ -194,6 +203,7 @@ class AppleHealthService {
   /// This fetches all available health data and sends it to the server
   Future<bool> syncHealthDataToBackend({int days = 7}) async {
     if (!isAvailable) return false;
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.health)) return false;
 
     try {
       // Get health summary which contains all the data

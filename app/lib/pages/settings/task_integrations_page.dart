@@ -15,6 +15,7 @@ import 'package:omi/pages/settings/google_tasks_settings_page.dart';
 import 'package:omi/pages/settings/integration_selection_card.dart';
 import 'package:omi/pages/settings/todoist_settings_page.dart';
 import 'package:omi/providers/task_integration_provider.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/integrations/apple_reminders_service.dart';
 import 'package:omi/services/integrations/asana_service.dart';
 import 'package:omi/services/integrations/clickup_service.dart';
@@ -278,6 +279,9 @@ class _TaskIntegrationsPageState extends State<TaskIntegrationsPage> with Widget
 
     // Check if Apple Reminders requires permission
     if (app == TaskIntegrationApp.appleReminders) {
+      final consentGranted = await SensitiveConsentService.instance.ensureConsent(context, SensitiveInfoType.reminders);
+      if (!mounted || !isCurrent()) return;
+      if (!consentGranted) return;
       final provider = context.read<TaskIntegrationProvider>();
       final remindersService = AppleRemindersService();
       final hasPermission = await remindersService.hasPermission();

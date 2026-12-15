@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 
 import 'package:omi/backend/http/api/action_items.dart';
 import 'package:omi/backend/schema/action_item.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/platform/platform_service.dart';
 
@@ -52,7 +53,7 @@ class AppleRemindersService {
 
   /// Trigger native sync from foreground when FCM data message is received.
   Future<void> triggerSyncFromFCM(Map<String, dynamic> data) async {
-    if (!isAvailable) return;
+    if (!isAvailable || !_hasConsent) return;
     try {
       final result = await _channel.invokeMethod('syncFromFCM', data);
       final mappings = (result as List?)?.cast<Map>() ?? [];
@@ -73,6 +74,8 @@ class AppleRemindersService {
 
   bool get isAvailable => PlatformService.isApple;
 
+  bool get _hasConsent => SensitiveConsentService.instance.hasConsent(SensitiveInfoType.reminders);
+
   /// Add a task to Apple Reminders.
   /// Returns the calendarItemIdentifier on success, null on failure.
   Future<String?> addReminder({
@@ -85,6 +88,7 @@ class AppleRemindersService {
     if (!isAvailable) {
       throw UnsupportedError('Apple Reminders is only available on iOS and macOS');
     }
+    if (!_hasConsent) return null;
 
     try {
       final args = <String, dynamic>{
@@ -111,7 +115,7 @@ class AppleRemindersService {
 
   /// Task-aware exports share a native identity across automatic and manual retries.
   Future<String?> exportTaskReminder(ActionItemWithMetadata item, {required String ownerUid}) async {
-    if (!isAvailable) return null;
+    if (!isAvailable || !_hasConsent) return null;
     try {
       return await _channel.invokeMethod<String>('exportTaskReminder', {
         'ownerUid': ownerUid,
@@ -140,7 +144,7 @@ class AppleRemindersService {
   }
 
   Future<bool> requestPermission() async {
-    if (!isAvailable) return false;
+    if (!isAvailable || !_hasConsent) return false;
 
     try {
       final result = await _channel.invokeMethod('requestPermission');
@@ -153,7 +157,7 @@ class AppleRemindersService {
 
   /// Batch lookup reminder status by calendarItemIdentifier.
   Future<Map<String, Map<String, dynamic>>> getRemindersStatus(Map<String, String> mappings) async {
-    if (!isAvailable) return {};
+    if (!isAvailable || !_hasConsent) return {};
 
     try {
       final result = await _channel.invokeMethod('getRemindersStatus', {'mappings': mappings});
@@ -174,7 +178,7 @@ class AppleRemindersService {
     bool? completed,
     DateTime? dueDate,
   }) async {
-    if (!isAvailable) return false;
+    if (!isAvailable || !_hasConsent) return false;
 
     try {
       final args = <String, dynamic>{'calendarItemIdentifier': calendarItemIdentifier};
@@ -192,7 +196,7 @@ class AppleRemindersService {
 
   /// Delete a reminder by calendarItemIdentifier. Idempotent.
   Future<bool> deleteReminderById(String calendarItemIdentifier) async {
-    if (!isAvailable) return false;
+    if (!isAvailable || !_hasConsent) return false;
 
     try {
       final result = await _channel.invokeMethod('deleteReminder', {'calendarItemIdentifier': calendarItemIdentifier});
@@ -204,7 +208,7 @@ class AppleRemindersService {
   }
 
   Future<List<String>> getExistingReminders({String? listName}) async {
-    if (!isAvailable) return [];
+    if (!isAvailable || !_hasConsent) return [];
 
     try {
       final args = <String, dynamic>{};
@@ -226,7 +230,7 @@ class AppleRemindersService {
   }
 
   Future<bool> completeReminder(String title, {String? listName}) async {
-    if (!isAvailable) return false;
+    if (!isAvailable || !_hasConsent) return false;
 
     try {
       final args = <String, dynamic>{'title': title};
@@ -242,6 +246,9 @@ class AppleRemindersService {
   Future<AppleRemindersResult> addActionItem(String actionItemDescription) async {
     if (!isAvailable) {
       return AppleRemindersResult.unsupported;
+    }
+    if (!_hasConsent) {
+      return AppleRemindersResult.permissionDenied;
     }
 
     bool hasPermission = await this.hasPermission();

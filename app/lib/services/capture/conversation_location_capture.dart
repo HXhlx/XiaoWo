@@ -108,6 +108,7 @@ class ConversationLocationCapture {
     GeolocationUploader? upload,
     LocationGrantHandler? onNewlyGranted,
     LocationClock? now,
+    bool Function()? hasConsent,
     this.currentPositionTimeout = const Duration(seconds: 2),
     this.totalTimeout = const Duration(seconds: 3),
     this.lastKnownMaxAge = const Duration(minutes: 5),
@@ -118,6 +119,7 @@ class ConversationLocationCapture {
         _getLastKnownPosition = getLastKnownPosition ?? _defaultLastKnownPosition,
         _upload = upload ?? ((geolocation) => updateUserGeolocation(geolocation: geolocation)),
         _onNewlyGranted = onNewlyGranted,
+        _hasConsent = hasConsent,
         _now = now ?? DateTime.now;
 
   final LocationServiceEnabled _isLocationServiceEnabled;
@@ -127,6 +129,7 @@ class ConversationLocationCapture {
   final LastPositionReader _getLastKnownPosition;
   final GeolocationUploader _upload;
   final LocationGrantHandler? _onNewlyGranted;
+  final bool Function()? _hasConsent;
   final LocationClock _now;
   final Duration currentPositionTimeout;
   final Duration totalTimeout;
@@ -157,6 +160,10 @@ class ConversationLocationCapture {
   /// human response cannot consume the location-fix budget.
   Future<Geolocation?> capture({bool promptIfDenied = true}) async {
     try {
+      if (_hasConsent != null && !_hasConsent!()) {
+        Logger.log('Location consent not granted, skipping conversation location');
+        return null;
+      }
       if (!await _isLocationServiceEnabled()) {
         Logger.log('Location service is not enabled, skipping conversation location');
         return null;

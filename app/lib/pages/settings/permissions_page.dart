@@ -9,6 +9,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'package:omi/pages/episodes/live_preview_setup_row.dart' show openLivePreviewSettings;
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/devices/accessory_setup.dart';
 import 'package:omi/services/live_preview/live_preview_setup.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -142,6 +143,9 @@ class _PermissionsPageState extends State<PermissionsPage> with WidgetsBindingOb
     if (_locationGranted) {
       await openAppSettings();
     } else {
+      final consentGranted =
+          await SensitiveConsentService.instance.ensureConsent(context, SensitiveInfoType.location);
+      if (!mounted || !consentGranted) return;
       if (await Permission.location.serviceStatus.isDisabled) {
         await openAppSettings();
         await _checkPermissions();
@@ -149,10 +153,7 @@ class _PermissionsPageState extends State<PermissionsPage> with WidgetsBindingOb
         return;
       }
       final status = await Permission.locationWhenInUse.request();
-      if (status.isGranted && Platform.isIOS) {
-        // iOS-only: chain Always so background location updates work.
-        await Permission.locationAlways.request();
-      } else if (status.isPermanentlyDenied) {
+      if (status.isPermanentlyDenied) {
         await openAppSettings();
       }
       await _checkPermissions();

@@ -5902,9 +5902,9 @@
     "@additionalSpeechSampleRemoved": {
         "description": "Confirmation message when an additional speech sample is deleted"
     },
-    "consentDataMessage": "By continuing, your conversations, recordings, and personal information will be securely stored on our servers. Your audio recordings and transcripts are processed by third-party AI services — Deepgram for transcription and OpenAI for analysis — to provide you with AI-powered insights and enable all app features.",
+    "consentDataMessage": "XiaoWo runs on this device. Conversations, recordings, and personal information stay on this device by default. Data is sent to a third party only when you activate a cloud provider for that service in Provider cards.",
     "@consentDataMessage": {
-        "description": "Consent message explaining how user data will be stored and used"
+        "description": "Privacy consent body: data stays on this device unless the user activates a cloud provider for a service"
     },
     "tasksEmptyStateMessage": "Start a conversation to create a task.",
     "@tasksEmptyStateMessage": {
@@ -19136,9 +19136,9 @@
     "@consentPromisesTitle": {
         "description": "Title of the first-run data and privacy consent step, above four short privacy promises."
     },
-    "consentPromiseEncrypted": "Encrypted in transit and at rest.",
+    "consentPromiseEncrypted": "Conversations and recordings are stored on your device. When you enable cloud services, data is sent over HTTPS to the service providers you choose.",
     "@consentPromiseEncrypted": {
-        "description": "Privacy promise on the consent step: user data is encrypted while sent and while stored."
+        "description": "Privacy promise on the consent step: conversations and recordings stay on the device, and data goes over HTTPS to cloud providers the user enables"
     },
     "consentPromiseOpenSource": "小蜗 is open source, so anyone can check what it does.",
     "@consentPromiseOpenSource": {
@@ -19148,9 +19148,9 @@
     "@consentPromiseDeleteAnytime": {
         "description": "Privacy promise on the consent step: the user can delete conversations or all their data from the app."
     },
-    "consentPromiseNoTraining": "Our AI partners don't train their models on your conversations.",
+    "consentPromiseNoTraining": "小蜗 does not use your conversations to train models. Whether a third-party cloud service you enable uses them for training is governed by that service's privacy policy.",
     "@consentPromiseNoTraining": {
-        "description": "Privacy promise on the consent step: the third-party AI providers do not use the user's conversations to train their models."
+        "description": "Privacy promise on the consent step: XiaoWo does not train on conversations; enabled third-party cloud services are governed by their own privacy policies"
     },
     "permissionPrimingBlocked": "This is turned off in Settings. Turn it on there to use it.",
     "@permissionPrimingBlocked": {
@@ -20391,5 +20391,132 @@
     "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards.",
     "@searchSemanticModelMissing": {
         "description": "Shown when chat search falls back to keywords because the local-embed model is not installed"
+    },
+    "sensitiveConsentSectionTitle": "Sensitive Information Consent",
+    "@sensitiveConsentSectionTitle": {
+        "description": "Settings section title for sensitive personal information consent management"
+    },
+    "sensitiveConsentSectionSubtitle": "Review and manage separate consent for location, voiceprint, health, contacts, screen reading, and reminders.",
+    "@sensitiveConsentSectionSubtitle": {
+        "description": "Settings section subtitle describing sensitive consent management"
+    },
+    "sensitiveConsentPageTitle": "Sensitive Information Consent",
+    "@sensitiveConsentPageTitle": {
+        "description": "Page title for sensitive personal information consent management"
+    },
+    "sensitiveConsentPageIntro": "The features below process your sensitive personal information. We process it only after your separate consent; declining or withdrawing consent does not affect your use of other features. You can review consent status here and withdraw at any time.",
+    "@sensitiveConsentPageIntro": {
+        "description": "Intro text on the sensitive consent management page"
+    },
+    "sensitiveConsentGrantedAt": "Consented on {time}",
+    "@sensitiveConsentGrantedAt": {
+        "description": "Consent status subtitle showing when consent was granted; time is a formatted local timestamp",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "sensitiveConsentNotGranted": "Not consented",
+    "@sensitiveConsentNotGranted": {
+        "description": "Consent status subtitle when consent has not been granted"
+    },
+    "sensitiveConsentGrant": "Consent",
+    "@sensitiveConsentGrant": {
+        "description": "Settings row action label to grant consent"
+    },
+    "sensitiveConsentWithdraw": "Withdraw",
+    "@sensitiveConsentWithdraw": {
+        "description": "Settings row action label to withdraw consent"
+    },
+    "sensitiveConsentWithdrawTitle": "Withdraw consent?",
+    "@sensitiveConsentWithdrawTitle": {
+        "description": "Confirmation title before withdrawing sensitive consent"
+    },
+    "sensitiveConsentWithdrawMessage": "After withdrawal, 小蜗 will stop processing your {name}. Using the related feature again will require your separate consent.",
+    "@sensitiveConsentWithdrawMessage": {
+        "description": "Confirmation message before withdrawing sensitive consent; name is the sensitive information category",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "sensitiveConsentWithdrawn": "Consent withdrawn",
+    "@sensitiveConsentWithdrawn": {
+        "description": "Toast after sensitive consent is withdrawn"
+    },
+    "sensitiveConsentAgree": "Agree",
+    "@sensitiveConsentAgree": {
+        "description": "Button label to agree in the sensitive consent dialog"
+    },
+    "sensitiveConsentDecline": "Not now",
+    "@sensitiveConsentDecline": {
+        "description": "Button label to decline in the sensitive consent dialog"
+    },
+    "sensitiveConsentCheckbox": "I have read and understood the above and consent to 小蜗 processing this sensitive personal information.",
+    "@sensitiveConsentCheckbox": {
+        "description": "Checkbox label in the separate consent dialog for sensitive personal information"
+    },
+    "sensitiveConsentRequiredMessage": "Your separate consent is required to use this feature.",
+    "@sensitiveConsentRequiredMessage": {
+        "description": "Message shown when the user declines sensitive consent"
+    },
+    "sensitiveConsentDialogTitle": "Separate consent for {name}",
+    "@sensitiveConsentDialogTitle": {
+        "description": "Title of the separate consent dialog; name is the sensitive information category",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "sensitiveConsentItemLocationTitle": "Location",
+    "@sensitiveConsentItemLocationTitle": {
+        "description": "Sensitive information category name: location"
+    },
+    "sensitiveConsentItemLocationBody": "To label where a conversation took place, 小蜗 needs your approximate location (about 100 m accuracy), obtained only in the foreground while location permission is enabled. Location information is sensitive personal information; we process it only with your consent and store it on your device. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemLocationBody": {
+        "description": "Separate consent notice for location: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemVoiceprintTitle": "Voiceprint",
+    "@sensitiveConsentItemVoiceprintTitle": {
+        "description": "Sensitive information category name: voiceprint"
+    },
+    "sensitiveConsentItemVoiceprintBody": "To recognize your voice on-device and enable voice wake, 小蜗 needs to record your voice and extract voice features; the voiceprint model stays on your device. Voiceprint information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemVoiceprintBody": {
+        "description": "Separate consent notice for voiceprint: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemHealthTitle": "Health",
+    "@sensitiveConsentItemHealthTitle": {
+        "description": "Sensitive information category name: health"
+    },
+    "sensitiveConsentItemHealthBody": "To answer health questions you initiate, 小蜗 reads steps, walking and running distance, active energy, heart rate, sleep, and workouts from Apple Health and never writes to Apple Health. Health information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemHealthBody": {
+        "description": "Separate consent notice for health data: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemContactsTitle": "Contacts",
+    "@sensitiveConsentItemContactsTitle": {
+        "description": "Sensitive information category name: contacts"
+    },
+    "sensitiveConsentItemContactsBody": "To share a conversation with a contact you choose, call a contact, or look up a contact when you ask, 小蜗 reads contact names and phone numbers from your address book. Contacts information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemContactsBody": {
+        "description": "Separate consent notice for contacts: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemScreenReadingTitle": "Screen Reading",
+    "@sensitiveConsentItemScreenReadingTitle": {
+        "description": "Sensitive information category name: screen reading"
+    },
+    "sensitiveConsentItemScreenReadingBody": "To answer your question about what is on the current screen, 小蜗 needs the system accessibility service to read visible text and control information on the current screen only when you actively ask. Screen content may contain sensitive personal information; we read it on demand, do not store the raw screen content, and do not collect input content. Screen reading is sensitive personal information processing; we do it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local processing, access control, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent, and also turn off the accessibility service in system settings.",
+    "@sensitiveConsentItemScreenReadingBody": {
+        "description": "Separate consent notice for screen reading via accessibility service: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemRemindersTitle": "Reminders",
+    "@sensitiveConsentItemRemindersTitle": {
+        "description": "Sensitive information category name: reminders"
+    },
+    "sensitiveConsentItemRemindersBody": "To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemRemindersBody": {
+        "description": "Separate consent notice for reminders: necessity, purpose, impact, safeguards, refusal and withdrawal"
     }
 }

@@ -87,7 +87,7 @@ class _AiConsentWidgetState extends State<AiConsentWidget> {
           ),
           const SizedBox(height: OmiSpacing.md),
           Text(
-            widget.dataMessage ?? context.l10n.consentDataMessage,
+            widget.dataMessage ?? context.l10n.consentDataMessageLocal,
             style: OmiType.subhead.copyWith(height: 1.5),
           ),
           const SizedBox(height: OmiSpacing.lg),

@@ -1,8 +1,10 @@
 import 'dart:convert';
 
+import 'package:omi/app_globals.dart';
 import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/device_tools/device_tool_surface.dart';
 import 'package:omi/utils/logger.dart';
 
@@ -61,7 +63,8 @@ class DeviceToolRequest {
 /// them cancelling the compose sheet.
 class DeviceToolDispatcher {
   DeviceToolDispatcher({DeviceToolSurface? surface, String Function()? currentOwnerUid})
-      : _surface = surface ?? DeviceToolSurface(),
+      : _surface = surface ??
+            DeviceToolSurface(hasConsent: SensitiveConsentService.instance.hasConsent),
         // Injectable so the account-change path is exercised in tests without a
         // real sign-out.
         _currentOwnerUid = currentOwnerUid ?? (() => SharedPreferencesUtil().uid);
@@ -108,10 +111,24 @@ class DeviceToolDispatcher {
     // now — or fail, leaving the original turn to time out on a message that may
     // well have been sent.
     final owner = _currentOwnerUid();
+    DeviceToolResult? consentFailure;
+    try {
+      consentFailure = await _ensureSensitiveConsent(request);
+    } catch (e) {
+      consentFailure = DeviceToolResult.failure('execution_failed', e.toString());
+    }
+    if (_currentOwnerUid() != owner) {
+      Logger.error('Dropping device tool call after an account change call_id=${request.callId}');
+      return;
+    }
 
     DeviceToolResult result;
     try {
-      result = await _executeWithOwnerBoundary(request.tool, request.arguments, owner);
+      if (consentFailure != null) {
+        result = consentFailure;
+      } else {
+        result = await _executeWithOwnerBoundary(request.tool, request.arguments, owner);
+      }
     } catch (e) {
       result = DeviceToolResult.failure('execution_failed', e.toString());
     }
@@ -122,6 +139,28 @@ class DeviceToolDispatcher {
     }
 
     await _postResult(request.callId, result);
+  }
+
+  Future<DeviceToolResult?> _ensureSensitiveConsent(DeviceToolRequest request) async {
+    final type = _surface.sensitiveInfoTypeFor(request.tool, request.arguments);
+    if (type == null) return null;
+    final service = SensitiveConsentService.instance;
+    if (service.hasConsent(type)) return null;
+    final context = globalNavigatorKey.currentContext;
+    if (context == null || !context.mounted) {
+      return DeviceToolResult.failure(
+        'consent_required',
+        'The user has not given separate consent for this sensitive information.',
+      );
+    }
+    final granted = await service.ensureConsent(context, type);
+    if (!granted) {
+      return DeviceToolResult.failure(
+        'consent_required',
+        'The user has not given separate consent for this sensitive information.',
+      );
+    }
+    return null;
   }
 
   Future<DeviceToolResult> _executeWithOwnerBoundary(

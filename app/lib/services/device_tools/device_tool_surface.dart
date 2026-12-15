@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:omi/services/accessibility/accessibility_reader_service.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 
 /// The mobile on-device tool surface.
 ///
@@ -74,8 +75,13 @@ class DeviceToolDescriptor {
 }
 
 class DeviceToolSurface {
-  DeviceToolSurface({MethodChannel? channel, MethodChannel? accessibilityChannel, String? platform})
-      : _channel = channel ?? const MethodChannel('com.omi.device_tools'),
+  DeviceToolSurface({
+    MethodChannel? channel,
+    MethodChannel? accessibilityChannel,
+    String? platform,
+    bool Function(SensitiveInfoType)? hasConsent,
+  })  : _channel = channel ?? const MethodChannel('com.omi.device_tools'),
+        _hasConsent = hasConsent,
         _accessibility = AccessibilityReaderService(
           channel: accessibilityChannel,
           // The surface gates on `platform` before the reader is ever reached,
@@ -88,6 +94,7 @@ class DeviceToolSurface {
         platform = platform ?? Platform.operatingSystem;
 
   final MethodChannel _channel;
+  final bool Function(SensitiveInfoType)? _hasConsent;
   final AccessibilityReaderService _accessibility;
 
   static const String searchContactsTool = 'search_contacts';
@@ -105,6 +112,23 @@ class DeviceToolSurface {
   bool get isSupported => platform == 'ios' || platform == 'android';
 
   bool get _isAndroid => platform == 'android';
+
+  /// The sensitive personal information this tool touches, if any.
+  SensitiveInfoType? sensitiveInfoTypeFor(String toolName, Map<String, dynamic> arguments) {
+    if (!isSupported) return null;
+    if (_isAndroid) {
+      if (toolName == readScreenTool || toolName == openAccessibilitySettingsTool) {
+        return SensitiveInfoType.screenReading;
+      }
+      return null;
+    }
+    if (toolName == searchContactsTool) return SensitiveInfoType.contacts;
+    final permissionType = arguments['type'];
+    if (toolName == requestPermissionTool && permissionType is String && permissionType.trim() == 'contacts') {
+      return SensitiveInfoType.contacts;
+    }
+    return null;
+  }
 
   List<DeviceToolDescriptor> get tools {
     if (!isSupported) return const [];
@@ -212,6 +236,14 @@ class DeviceToolSurface {
       return DeviceToolResult.failure(
         'unsupported_platform',
         'The on-device tool surface is only available on iOS and Android.',
+      );
+    }
+    final sensitiveType = sensitiveInfoTypeFor(toolName, arguments);
+    final hasConsent = _hasConsent;
+    if (sensitiveType != null && hasConsent != null && !hasConsent(sensitiveType)) {
+      return DeviceToolResult.failure(
+        'consent_required',
+        'The user has not given separate consent for this sensitive information.',
       );
     }
     if (_isAndroid) {

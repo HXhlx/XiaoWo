@@ -1,27 +1,17 @@
 /* Localized versions of Info.plist keys (Japanese) */
 
-"NSBluetoothAlwaysUsageDescription" = "小蜗 は Bluetooth で 小蜗 デバイスと接続し、マイクの音声を端末に送信します。例えば会議の音声を文字起こししてメモにしたり、デバイスの電池残量を確認したりします。";
-"NSBluetoothPeripheralUsageDescription" = "小蜗 は Bluetooth で 小蜗 デバイスと接続し、マイクの音声を端末に送信します。例えば会議の音声を文字起こししてメモにしたり、デバイスの電池残量を確認したりします。";
-
-"NSCalendarsUsageDescription" = "予定の閲覧と編集など、カレンダー機能の大部分にアクセスします。";
-"NSCalendarsFullAccessUsageDescription" = "予定の閲覧と編集など、カレンダー機能の大部分にアクセスします。";
-
-"NSContactsUsageDescription" = "予定の出席者の編集や、会話のサマリーを SMS で共有するために連絡先にアクセスします。";
-
-"NSLocationWhenInUseUsageDescription" = "記憶を作成する際に、どこで作成されたかを判定するために位置情報を使用します。";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "記憶を作成する際に、どこで作成されたかを判定するために位置情報を使用します。";
-"NSLocationUsageDescription" = "記憶を作成する際に、どこで作成されたかを判定するために位置情報を使用します。";
-
-"NSMicrophoneUsageDescription" = "発見した不具合の音声説明の共有や、音声コマンドの利用のためにマイクへのアクセスが必要です。";
-
-"NSSpeechRecognitionUsageDescription" = "音声をテキストに変換する処理をデバイス上で行うため、音声認識を使用します。";
-
-"NSRemindersUsageDescription" = "小蜗 の会話からアクションアイテムを書き出すためにリマインダーへのアクセスが必要です。";
-"NSRemindersFullAccessUsageDescription" = "小蜗 の会話からアクションアイテムを書き出すためにリマインダーへのアクセスが必要です。";
-
-"NSHealthShareUsageDescription" = "小蜗 は Apple ヘルスケアから歩数、ウォーキング・ランニングの距離、アクティブエネルギー、心拍数、睡眠、ワークアウトを読み取り、フィットネス・睡眠・アクティビティについて 小蜗 チャットで質問できるようにします。小蜗 が Apple ヘルスケアにデータを書き込むことはありません。";
-"NSHealthUpdateUsageDescription" = "小蜗 は Apple ヘルスケアにデータを一切書き込みません。この説明文は HealthKit フレームワークをリンクしている関係で iOS が必須としているため記載しています。";
-
-"NSPhotoLibraryUsageDescription" = "Instabug を通じて写真をアップロード・共有できるように、写真ライブラリへのアクセスが必要です。";
-
-"NSCameraUsageDescription" = "不具合を報告するためにカメラへのアクセスが必要です。";
+"NSBluetoothAlwaysUsageDescription" = "小蜗需要使用蓝牙连接您的人工耳蜗颈环、耳机等外部蓝牙设备，以传输音频和控制设备。";
+"NSBluetoothPeripheralUsageDescription" = "小蜗需要使用蓝牙连接您的人工耳蜗颈环、耳机等外部蓝牙设备，以传输音频和控制设备。";
+"NSCalendarsFullAccessUsageDescription" = "小蜗需要访问日历，以便您查看或在对话中创建、编辑日程。";
+"NSCalendarsUsageDescription" = "小蜗需要访问日历，以便您查看或在对话中创建、编辑日程。";
+"NSCameraUsageDescription" = "小蜗需要使用相机，以便您拍照并把图片用于对话内容理解。";
+"NSContactsUsageDescription" = "小蜗需要访问通讯录，以便您分享对话给联系人，或在您主动发起时查询联系人。";
+"NSHealthShareUsageDescription" = "小蜗从 Apple 健康读取您的步数、步行和跑步距离、活动能量、心率、睡眠和体能训练数据，用于您在对话中主动发起的健康问答；小蜗不会向 Apple 健康写入数据。";
+"NSHealthUpdateUsageDescription" = "小蜗不会向 Apple 健康写入任何数据。";
+"NSLocationWhenInUseUsageDescription" = "小蜗需要使用您的位置，以便在对话记录中标注地点。";
+"NSMicrophoneUsageDescription" = "小蜗需要使用麦克风，以记录对话、进行语音提问、语音唤醒和录制声纹。";
+"NSPhotoLibraryUsageDescription" = "小蜗需要访问相册，以便您选择图片并用于对话内容理解。";
+"NSRemindersFullAccessUsageDescription" = "小蜗需要访问提醒事项，以便将对话中的待办事项导出到您指定的列表。";
+"NSRemindersUsageDescription" = "小蜗需要访问提醒事项，以便将对话中的待办事项导出到您指定的列表。";
+"NSSpeechRecognitionUsageDescription" = "小蜗需要使用语音识别，将您的语音转换为文字以进行对话处理和记录。";
+"PermissionGroupNotification" = "开启通知后，小蜗可在后台记录时显示状态并发送每日总结提醒。";

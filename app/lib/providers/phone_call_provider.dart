@@ -16,6 +16,7 @@ import 'package:omi/backend/schema/phone_call.dart';
 import 'package:omi/backend/schema/transcript_segment.dart';
 import 'package:omi/models/audio_route.dart';
 import 'package:omi/services/auth/auth_token_result.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/phone_call_service.dart';
 import 'package:omi/utils/logger.dart';
 
@@ -780,6 +781,7 @@ class PhoneCallProvider extends ChangeNotifier {
   // ************************************************
 
   Future<String?> _resolveContactName(String phoneNumber) async {
+    if (!SensitiveConsentService.instance.hasConsent(SensitiveInfoType.contacts)) return null;
     try {
       final status = await FlutterContacts.permissions.request(PermissionType.read);
       if (status != PermissionStatus.granted && status != PermissionStatus.limited) return null;

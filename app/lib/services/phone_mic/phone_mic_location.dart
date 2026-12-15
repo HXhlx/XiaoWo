@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'package:omi/backend/schema/geolocation.dart';
 import 'package:omi/services/capture/conversation_location_capture.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 
 /// One phone-microphone recording's place (owner decision 2026-12-11: phone-mic
 /// conversations record where they were made, on both lanes).
@@ -20,7 +21,14 @@ import 'package:omi/services/capture/conversation_location_capture.dart';
 /// already moved them somewhere else.
 class PhoneMicLocation {
   PhoneMicLocation({ConversationLocationCapture? capture, DateTime Function()? now})
-      : this.reads(() => (capture ?? ConversationLocationCapture()).capture(promptIfDenied: false), now: now);
+      : this.reads(
+          () => (capture ??
+                  ConversationLocationCapture(
+                    hasConsent: () => SensitiveConsentService.instance.hasConsent(SensitiveInfoType.location),
+                  ))
+              .capture(promptIfDenied: false),
+          now: now,
+        );
 
   /// Test seam: a location reader instead of the real capture.
   @visibleForTesting

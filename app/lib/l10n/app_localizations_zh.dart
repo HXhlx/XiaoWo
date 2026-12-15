@@ -4840,8 +4840,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get additionalSpeechSampleRemoved => '已删除附加语音样本';
 
   @override
-  String get consentDataMessage =>
-      '继续即表示您的对话、录音和个人信息将安全存储在我们的服务器上。您的音频录音和转录由第三方AI服务处理（包括用于转录的Deepgram和用于分析的OpenAI），以为您提供AI驱动的洞察并启用所有应用功能。';
+  String get consentDataMessage => '小蜗在您的设备上运行。对话、录音与个人信息默认保存在本设备。只有在「供应商卡片」中为某项服务启用云端供应商后，该服务处理的数据才会发送给该供应商。';
 
   @override
   String get tasksEmptyStateMessage => '开始对话以创建任务。';
@@ -15340,7 +15339,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get consentPromisesTitle => '您的对话始终属于您';
 
   @override
-  String get consentPromiseEncrypted => '传输和存储时均已加密。';
+  String get consentPromiseEncrypted => '对话和录音保存在您的设备上；启用云端服务时，通过 HTTPS 发送给您选择的服务提供者。';
 
   @override
   String get consentPromiseOpenSource => '小蜗 是开源的，任何人都可以查看它的功能。';
@@ -15349,7 +15348,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get consentPromiseDeleteAnytime => '您可以随时删除任意对话或全部数据。';
 
   @override
-  String get consentPromiseNoTraining => '我们的 AI 合作伙伴不会使用您的对话训练模型。';
+  String get consentPromiseNoTraining => '小蜗不会使用您的对话训练模型；您启用的第三方云端服务是否将其用于训练，适用该服务的隐私政策。';
 
   @override
   String get permissionPrimingBlocked => '此功能已在“设置”中关闭。请前往“设置”开启后使用。';
@@ -16367,4 +16366,100 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get searchSemanticModelMissing => '没装语义搜索模型，聊天只能按关键词搜。请在「供应商卡片」下载「嵌入模型」。';
+
+  @override
+  String get sensitiveConsentSectionTitle => '敏感信息授权管理';
+
+  @override
+  String get sensitiveConsentSectionSubtitle => '查看并管理位置、声纹、健康、通讯录、屏幕读取和提醒事项的单独同意';
+
+  @override
+  String get sensitiveConsentPageTitle => '敏感信息授权管理';
+
+  @override
+  String get sensitiveConsentPageIntro => '以下功能会处理您的敏感个人信息。我们仅在您单独同意后才会处理；拒绝或撤回同意不影响您使用其他功能。您可以在此查看同意状态并随时撤回。';
+
+  @override
+  String sensitiveConsentGrantedAt(String time) {
+    return '已于 $time 同意';
+  }
+
+  @override
+  String get sensitiveConsentNotGranted => '未同意';
+
+  @override
+  String get sensitiveConsentGrant => '同意';
+
+  @override
+  String get sensitiveConsentWithdraw => '撤回同意';
+
+  @override
+  String get sensitiveConsentWithdrawTitle => '撤回同意？';
+
+  @override
+  String sensitiveConsentWithdrawMessage(String name) {
+    return '撤回后，小蜗将停止处理您的$name；如需再次使用相关功能，需要重新取得您的单独同意。';
+  }
+
+  @override
+  String get sensitiveConsentWithdrawn => '已撤回同意';
+
+  @override
+  String get sensitiveConsentAgree => '同意';
+
+  @override
+  String get sensitiveConsentDecline => '暂不同意';
+
+  @override
+  String get sensitiveConsentCheckbox => '我已阅读并知悉上述内容，同意小蜗处理相应敏感个人信息';
+
+  @override
+  String get sensitiveConsentRequiredMessage => '需要您的单独同意后才能使用该功能';
+
+  @override
+  String sensitiveConsentDialogTitle(String name) {
+    return '处理$name的单独同意';
+  }
+
+  @override
+  String get sensitiveConsentItemLocationTitle => '位置信息';
+
+  @override
+  String get sensitiveConsentItemLocationBody =>
+      '为在对话记录中标注地点，小蜗需要获取您的大致位置（约 100 米精度，仅在前台且开启位置权限时获取）。位置信息属于敏感个人信息，仅在您同意后处理并保存在您的设备上；处理不当可能影响您的人身财产安全或人格尊严，小蜗将采取本地存储、访问控制、HTTPS 传输、最小必要等措施保护您的信息。拒绝不影响您使用其他功能。您可以随时在“设置 > 数据与隐私 > 敏感信息授权管理”撤回同意。';
+
+  @override
+  String get sensitiveConsentItemVoiceprintTitle => '声纹信息';
+
+  @override
+  String get sensitiveConsentItemVoiceprintBody =>
+      '为在本地识别您的声纹并启用语音唤醒，小蜗需要录制您的声音并提取声纹特征，声纹模型保存在您的设备上。声纹信息属于敏感个人信息，仅在您同意后处理；处理不当可能影响您的人身财产安全或人格尊严，小蜗将采取本地存储、访问控制、HTTPS 传输、最小必要等措施保护您的信息。拒绝不影响您使用其他功能。您可以随时在“设置 > 数据与隐私 > 敏感信息授权管理”撤回同意。';
+
+  @override
+  String get sensitiveConsentItemHealthTitle => '健康信息';
+
+  @override
+  String get sensitiveConsentItemHealthBody =>
+      '为在您主动发起时提供健康问答，小蜗需要从 Apple 健康读取您的步数、步行和跑步距离、活动能量、心率、睡眠和体能训练数据，且不会向 Apple 健康写入数据。健康信息属于敏感个人信息，仅在您同意后处理；处理不当可能影响您的人身财产安全或人格尊严，小蜗将采取本地存储、访问控制、HTTPS 传输、最小必要等措施保护您的信息。拒绝不影响您使用其他功能。您可以随时在“设置 > 数据与隐私 > 敏感信息授权管理”撤回同意。';
+
+  @override
+  String get sensitiveConsentItemContactsTitle => '通讯录信息';
+
+  @override
+  String get sensitiveConsentItemContactsBody =>
+      '为向您选择的联系人分享对话、拨打联系人电话或在您主动发起时查询联系人，小蜗需要读取您通讯录中的姓名和电话号码。通讯录信息属于敏感个人信息，仅在您同意后处理；处理不当可能影响您的人身财产安全或人格尊严，小蜗将采取本地存储、访问控制、HTTPS 传输、最小必要等措施保护您的信息。拒绝不影响您使用其他功能。您可以随时在“设置 > 数据与隐私 > 敏感信息授权管理”撤回同意。';
+
+  @override
+  String get sensitiveConsentItemScreenReadingTitle => '屏幕读取';
+
+  @override
+  String get sensitiveConsentItemScreenReadingBody =>
+      '为回答您关于当前屏幕内容的问题，小蜗需要借助系统无障碍服务，仅在您主动提问时按需读取当前屏幕的可见文字和控件信息。屏幕内容可能包含敏感个人信息，小蜗不保存屏幕原文，也不收集输入内容。屏幕读取属于处理敏感个人信息，仅在您同意后开启；处理不当可能影响您的人身财产安全或人格尊严，小蜗将采取本地处理、访问控制、最小必要等措施保护您的信息。拒绝不影响您使用其他功能。您可以随时在“设置 > 数据与隐私 > 敏感信息授权管理”撤回同意，也可在系统设置中关闭无障碍服务。';
+
+  @override
+  String get sensitiveConsentItemRemindersTitle => '提醒事项';
+
+  @override
+  String get sensitiveConsentItemRemindersBody =>
+      '为将对话中的待办事项导出到您指定的提醒事项列表，小蜗需要读取、新建和更新提醒事项。提醒事项信息属于敏感个人信息，仅在您同意后处理；处理不当可能影响您的人身财产安全或人格尊严，小蜗将采取本地存储、访问控制、HTTPS 传输、最小必要等措施保护您的信息。拒绝不影响您使用其他功能。您可以随时在“设置 > 数据与隐私 > 敏感信息授权管理”撤回同意。';
 }
