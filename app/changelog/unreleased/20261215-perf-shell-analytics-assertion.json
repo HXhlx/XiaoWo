@@ -1,0 +1,4 @@
+{
+  "kind": "none",
+  "reason": "Hermetic perf-shell gate assertion normalized to whitespace to match the reflowed analytics ternary; no production UI or app behavior change."
+}
