@@ -765,7 +765,8 @@ class AppLocalizationsEl extends AppLocalizations {
   String get upgrade => 'Αναβάθμιση';
 
   @override
-  String get shareStatsMessage => 'Μοιράζομαι τα στατιστικά μου στο 小蜗! (omi.me - ο πάντα ενεργός βοηθός AI σας)';
+  String get shareStatsMessage =>
+      'Μοιράζομαι τα στατιστικά μου στο 小蜗! (xiaowozhushou.icu - ο πάντα ενεργός βοηθός AI σας)';
 
   @override
   String get sharePeriodToday => 'Σήμερα, το 小蜗:';
@@ -4347,7 +4348,7 @@ class AppLocalizationsEl extends AppLocalizations {
       '• Τα δεδομένα σας βοηθούν στη βελτίωση των μοντέλων AI\n• Κοινοποιούνται μόνο μη ευαίσθητα δεδομένα';
 
   @override
-  String get learnMoreAtOmiTraining => 'Μάθετε περισσότερα στο omi.me/training';
+  String get learnMoreAtOmiTraining => 'Μάθετε περισσότερα στο xiaowozhushou.icu/training';
 
   @override
   String get agreeToContributeData => 'Κατανοώ και συμφωνώ να συνεισφέρω τα δεδομένα μου για εκπαίδευση AI';
@@ -5279,7 +5280,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Σύρε προς τα πάνω για να ξεκινήσεις';
 
   @override
-  String get wrappedShareText => 'Το 2025 μου, αποτυπωμένο από το 小蜗 ✨ omi.me/wrapped';
+  String get wrappedShareText => 'Το 2025 μου, αποτυπωμένο από το 小蜗 ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => 'Η κοινοποίηση απέτυχε. Δοκιμάστε ξανά.';
@@ -13085,7 +13086,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13164,10 +13165,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13383,13 +13384,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get onboardingActYourWords => 'Αυτά είπατε';
 
   @override
-  String get onboardingConnectOmi => 'Συνδέστε το 小蜗';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'Πάτησε το 小蜗 σου για σύνδεση.';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'Δεν έχετε ακόμα το 小蜗 σας;';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'Δεν το έχω παραγγείλει ακόμα';
@@ -14311,7 +14312,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Τελείωσες; Πάτησε ξανά το κουμπί για αποστολή.';
 
   @override
-  String get pairingPowerOnTitle => 'Άναψε το 小蜗 σου';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'Πάτησε μία φορά το κουμπί και κράτα το κοντά στο κινητό.';
@@ -14979,7 +14980,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get thankYouText =>
-      'Σας ευχαριστούμε που είστε πολύτιμος χρήστης του 小蜗. Εάν έχετε ερωτήσεις ή ανησυχίες, μη διστάσετε να επικοινωνήσετε μαζί μας στο team@basedhardware.com.';
+      'Σας ευχαριστούμε που είστε πολύτιμος χρήστης του 小蜗. Εάν έχετε ερωτήσεις ή ανησυχίες, μη διστάσετε να επικοινωνήσετε μαζί μας στο 1367557521@qq.com.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15558,10 +15559,10 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'Χρεώνεται μέσω omi.me. Ακυρώστε εδώ οποιαδήποτε στιγμή.';
+  String get playStripeBilledOnWeb => 'Χρεώνεται μέσω xiaowozhushou.icu. Ακυρώστε εδώ οποιαδήποτε στιγμή.';
 
   @override
-  String get playStripeBilledOnWebShort => 'Χρεώνεται μέσω omi.me.';
+  String get playStripeBilledOnWebShort => 'Χρεώνεται μέσω xiaowozhushou.icu.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15735,7 +15736,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get permissionPrimingNotificationsCta => 'Να επιτρέπονται οι ειδοποιήσεις';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Η συνομιλία σου με τον Sam: 3 υπενθυμίσεις για αποστολή';
+  String get permissionPrimingNotificationsSample => 'Η συνομιλία σου με τον 小蜗: 3 υπενθυμίσεις για αποστολή';
 
   @override
   String get permissionPrimingLocationTitle => 'Θυμήσου πού συνέβησαν τα πράγματα';
@@ -15748,7 +15749,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get permissionPrimingLocationCta => 'Να επιτρέπεται η τοποθεσία';
 
   @override
-  String get permissionPrimingLocationSample => 'Καφές με τον Sam · Κέντρο';
+  String get permissionPrimingLocationSample => 'Καφές με τον 小蜗 · Κέντρο';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Διατήρησε το 小蜗 ενεργό στο παρασκήνιο';
@@ -15757,10 +15758,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pairingHavingTrouble => 'Αντιμετωπίζεις πρόβλημα;';
 
   @override
-  String get pairingHoldCloseTitle => 'Κράτησε το 小蜗 κοντά στο τηλέφωνό σου';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'Αναζήτηση του 小蜗…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => 'Σύνδεση…';
@@ -15772,7 +15773,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pairingPickerClosed => 'Το παράθυρο σύζευξης έκλεισε.';
 
   @override
-  String get pairingReadyTitle => 'Το 小蜗 σου είναι έτοιμο';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'Ακούει μέσω του 小蜗 σου';
@@ -16037,7 +16038,8 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pairingHelpPowerTitle => 'Ενεργοποίηση και απενεργοποίηση';
 
   @override
-  String get pairingHelpTurnOn => 'Ενεργοποίηση: πατήστε το κουμπί μέχρι να δονηθεί το 小蜗.';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => 'Απενεργοποίηση: κρατήστε πατημένο το κουμπί για 3 δευτερόλεπτα.';
@@ -16050,10 +16052,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pairingHelpStillTitle => 'Δεν συνδέεται ακόμα;';
 
   @override
-  String get pairingHelpKeepClose => 'Κρατήστε το 小蜗 ακριβώς δίπλα στο τηλέφωνό σας και ενεργοποιήστε το Bluetooth.';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Απενεργοποιήστε και ενεργοποιήστε ξανά το 小蜗 και μετά δοκιμάστε ξανά.';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => 'Χρησιμοποιείτε άλλη συσκευή; Δείτε όλες τις υποστηριζόμενες συσκευές';

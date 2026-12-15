@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "আমার 小蜗 পরিসংখ্যান শেয়ার করছি! (omi.me - আপনার সর্বদা-চালু AI সহায়ক)",
+    "shareStatsMessage": "আমার 小蜗 পরিসংখ্যান শেয়ার করছি! (xiaowozhushou.icu - আপনার সর্বদা-চালু AI সহায়ক)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "omi.me/training এ আরও জানুন",
+    "learnMoreAtOmiTraining": "xiaowozhushou.icu/training এ আরও জানুন",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "আমার ২০২৫, 小蜗 দ্বারা মনে রাখা ✨ omi.me/wrapped",
+    "wrappedShareText": "আমার ২০২৫, 小蜗 দ্বারা মনে রাখা ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -11348,7 +11348,7 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
     "firstCaptureConnectTitle": "আপনার 小蜗 কানেক্ট করুন",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your device. Make sure it's on, in pairing mode, and close to your phone, then try again.",
+    "pairingBondRecovery": "Forget the device in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 আপনার কাজগুলো ধরে ফেলেছে",
     "onboardingActWriting": "সারাংশ তৈরি হচ্ছে…",
     "onboardingActYourWords": "আপনি যা বললেন",
-    "onboardingConnectOmi": "小蜗 সংযুক্ত করুন",
-    "onboardingConnectTapToConnect": "সংযোগ করতে আপনার 小蜗-তে ট্যাপ করুন।",
-    "onboardingNoOmiYet": "এখনও 小蜗 নেই?",
+    "onboardingConnectOmi": "Connect a Bluetooth device",
+    "onboardingConnectTapToConnect": "Tap your device to connect.",
+    "onboardingNoOmiYet": "Need help connecting?",
     "onboardingOmiNotOrdered": "এখনও অর্ডার করিনি",
     "onboardingOmiOrdered": "আমি অর্ডার করেছি",
     "onboardingPermissionTapToFix": "ঠিক করতে ট্যাপ করুন",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "আপনার প্রশ্ন করুন",
     "deviceOnboardingAskNowSubtitle": "জোরে বলুন। 小蜗 শুনছে।",
     "deviceOnboardingPressAgainHint": "শেষ? পাঠাতে আবার বোতাম টিপুন।",
-    "pairingPowerOnTitle": "আপনার 小蜗 চালু করুন",
+    "pairingPowerOnTitle": "Turn on your device",
     "pairingPowerOnSubtitle": "একবার বোতাম টিপুন এবং ফোনের কাছে রাখুন।",
     "walkthroughBackgroundRecordingNote": "এটুকুই। 小蜗 ব্যাকগ্রাউন্ডে আপনার কথোপকথন রেকর্ড করতে থাকবে।",
     "recapInTheBackground": "পটভূমিতে",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "小蜗 এর একজন মূল্যবান ব্যবহারকারী হওয়ার জন্য ধন্যবাদ। যদি আপনার কোনো প্রশ্ন বা উদ্বেগ থাকে তবে আমাদের সাথে যোগাযোগ করুন team@basedhardware.com।",
+    "thankYouText": "小蜗 এর একজন মূল্যবান ব্যবহারকারী হওয়ার জন্য ধন্যবাদ। যদি আপনার কোনো প্রশ্ন বা উদ্বেগ থাকে তবে আমাদের সাথে যোগাযোগ করুন 1367557521@qq.com।",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "রিডিম",
     "prepaidCodeRedeemed": "কোড রিডিম হয়েছে",
     "prepaidCodeResult": "{reason, select, invalid{এই কোডটি বৈধ নয়। যাচাই করে আবার চেষ্টা করুন।} used{এই কোডটি আগেই ব্যবহার করা হয়েছে।} expired{এই কোডের মেয়াদ শেষ হয়ে গেছে।} hasPlan{আপনার ইতিমধ্যে একটি প্ল্যান আছে। আপনার কোড ব্যবহার করা হয়নি। প্ল্যান শেষ হলে এটি রিডিম করুন।} notPrepaid{এই কোডটি এখানে রিডিম করা যাবে না। প্ল্যান বেছে নেওয়ার সময় এটি ব্যবহার করুন।} notEligible{এই কোডটি এই অ্যাকাউন্টে ব্যবহার করা যাবে না।} rateLimited{অনেকবার চেষ্টা করা হয়েছে। পরে আবার চেষ্টা করুন।} other{কিছু ভুল হয়েছে। আবার চেষ্টা করুন।}}",
-    "playStripeBilledOnWeb": "omi.me-এর মাধ্যমে বিল করা হয়। যেকোনো সময় এখান থেকে বাতিল করুন।",
-    "playStripeBilledOnWebShort": "omi.me-এর মাধ্যমে বিল করা হয়।",
+    "playStripeBilledOnWeb": "xiaowozhushou.icu-এর মাধ্যমে বিল করা হয়। যেকোনো সময় এখান থেকে বাতিল করুন।",
+    "playStripeBilledOnWebShort": "xiaowozhushou.icu-এর মাধ্যমে বিল করা হয়।",
     "playStripePlanPaused": "আপনার {plan} প্ল্যান বিরতিতে আছে।",
     "firmwareNewestSupportedForDevice": "আপনার ডিভাইস ইতিমধ্যেই ফার্মওয়্যারের সর্বশেষ সমর্থিত সংস্করণে রয়েছে",
     "firmwareSyncRecordingsFirstTitle": "প্রথমে আপনার রেকর্ডিং সিঙ্ক করুন",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "সেটিংসে এটি বন্ধ আছে। ব্যবহার করতে সেখানে চালু করুন।",
     "permissionPrimingLocationCta": "লোকেশনের অনুমতি দিন",
     "pairingConnecting": "সংযোগ করা হচ্ছে…",
-    "pairingLookingForOmi": "小蜗 খোঁজা হচ্ছে…",
+    "pairingLookingForOmi": "Looking for Bluetooth devices…",
     "uploadsSafeOnPhone": "{count, plural, =1{1টি রেকর্ডিং এই ফোনে নিরাপদে আছে। 小蜗 নিজে থেকেই চেষ্টা চালিয়ে যাচ্ছে।} other{{count}টি রেকর্ডিং এই ফোনে নিরাপদে আছে। 小蜗 নিজে থেকেই চেষ্টা চালিয়ে যাচ্ছে।}}",
     "firstMemoryCouldNotStart": "小蜗 শোনা শুরু করতে পারেনি। আপাতত এটি এড়িয়ে যেতে পারেন।",
     "playbackSpeedChange": "গতি পরিবর্তন করে {speed} করুন",
@@ -12219,7 +12219,7 @@
     "consentPromiseOpenSource": "小蜗 ওপেন সোর্স, তাই যে কেউ দেখতে পারেন এটি কী করে।",
     "deviceCatchUpFromOmi": "আপনার 小蜗 থেকে",
     "localAudioKeepDays": "{days} দিন",
-    "permissionPrimingNotificationsSample": "Sam-এর সঙ্গে আপনার চ্যাট: পাঠানোর জন্য ৩টি ফলো-আপ",
+    "permissionPrimingNotificationsSample": "小蜗-এর সঙ্গে আপনার চ্যাট: পাঠানোর জন্য ৩টি ফলো-আপ",
     "firstMemoryListeningDevice": "আপনার 小蜗 দিয়ে শুনছে",
     "permissionPrimingBackgroundTitle": "ব্যাকগ্রাউন্ডে 小蜗 চালু রাখুন",
     "deviceAlsoCatchingUp": "আপনার 小蜗 থেকেও আসছে",
@@ -12229,7 +12229,7 @@
     "speakerTalkTime": "কথা বলার সময় {duration}",
     "deviceSafeOnPhone": "এই ফোনে নিরাপদে আছে",
     "firstMemoryFreeTalkHints": "যেমন: আপনি কী নিয়ে কাজ করছেন, অবসরে কী করতে ভালোবাসেন, বা এই সপ্তাহে কার সঙ্গে দেখা করবেন।",
-    "pairingReadyTitle": "আপনার 小蜗 প্রস্তুত",
+    "pairingReadyTitle": "Your device is ready",
     "uploadsNotGoingThrough": "আপলোড হচ্ছে না",
     "pairingAddDeviceHint": "ডিভাইসটি চালু করে ফোনের কাছে রাখুন, তারপর ডিভাইস যোগ করুন-এ ট্যাপ করুন।",
     "pairingAddDevice": "ডিভাইস যোগ করুন",
@@ -12247,7 +12247,7 @@
     "localAudioKeepRecentConfirmAction": "পুরোনো অডিও সরান",
     "firstMemoryMicrophoneNeeded": "আপনার কথা শুনতে 小蜗-এর মাইক্রোফোন দরকার।",
     "firstMemoryAllowMicrophone": "মাইক্রোফোনের অনুমতি দিন",
-    "permissionPrimingLocationSample": "Sam-এর সঙ্গে কফি · শহরের কেন্দ্র",
+    "permissionPrimingLocationSample": "小蜗-এর সঙ্গে কফি · শহরের কেন্দ্র",
     "firstMemoryListeningPhone": "আপনার ফোন দিয়ে শুনছে",
     "permissionPrimingLocationTitle": "কোথায় কী ঘটেছে মনে রাখুন",
     "firstMemoryFreeTalkTitle": "小蜗-কে আপনার সপ্তাহের কথা বলুন",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "小蜗 প্রতিটি কথোপকথন কোথায় হয়েছে তা নোট করে, যাতে পরে স্থান দিয়ে খুঁজে পেতে পারেন। সেটিংসে যেকোনো সময় এটি বদলাতে পারেন।",
     "deviceOnboardingEndConversationSaved": "সংরক্ষিত। নতুন কথোপকথন শুরু।",
     "permissionPrimingNotificationsCta": "নোটিফিকেশনের অনুমতি দিন",
-    "pairingHoldCloseTitle": "小蜗 ফোনের কাছে রাখুন",
+    "pairingHoldCloseTitle": "Keep the device close to your phone",
     "consentPromiseDeleteAnytime": "যেকোনো সময় যেকোনো কথোপকথন বা আপনার সব ডেটা মুছে ফেলুন।",
     "permissionPrimingNotificationsTitle": "ফলো-আপ তৈরি হলেই পেয়ে যান",
     "pairingConnected": "সংযুক্ত",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "নীল: আপনার ফোনের সঙ্গে সংযুক্ত",
     "pairingHelpLightOff": "কোনো আলো নেই: বন্ধ আছে বা ব্যাটারি শেষ। কয়েক মিনিট চার্জ দিন।",
     "pairingHelpPowerTitle": "চালু ও বন্ধ করা",
-    "pairingHelpTurnOn": "চালু করতে: 小蜗 ভাইব্রেট করা পর্যন্ত বোতামটি চাপুন।",
+    "pairingHelpTurnOn": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
     "pairingHelpTurnOff": "বন্ধ করতে: বোতামটি ৩ সেকেন্ড ধরে রাখুন।",
     "pairingHelpWaitAfterOff": "এইমাত্র বন্ধ করেছেন? আবার চালু করার আগে কয়েক সেকেন্ড অপেক্ষা করুন।",
     "pairingHelpStillTitle": "এখনও সংযোগ হচ্ছে না?",
-    "pairingHelpKeepClose": "小蜗-কে আপনার ফোনের একেবারে পাশে রাখুন এবং Bluetooth চালু রাখুন।",
-    "pairingHelpRestart": "小蜗 বন্ধ করে আবার চালু করুন, তারপর আবার চেষ্টা করুন।",
+    "pairingHelpKeepClose": "Keep the device right next to your phone, with Bluetooth on.",
+    "pairingHelpRestart": "Turn the device off and on again, then try again.",
     "pairingHelpOtherDevices": "অন্য ডিভাইস ব্যবহার করছেন? সমর্থিত সব ডিভাইস দেখুন",
     "connectAgentChatApps": "চ্যাট অ্যাপ",
     "connectClaudeTitle": "Claude সংযোগ করুন",

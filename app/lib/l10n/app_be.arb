@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "Раздзеляюся мая статыстыкай 小蜗! (omi.me - ваш заўсёды ўключаны AI ассістэнт)",
+    "shareStatsMessage": "Раздзеляюся мая статыстыкай 小蜗! (xiaowozhushou.icu - ваш заўсёды ўключаны AI ассістэнт)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "Больш дзеянняў на omi.me/training",
+    "learnMoreAtOmiTraining": "Больш дзеянняў на xiaowozhushou.icu/training",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "Мая 2025, запамінана 小蜗 ✨ omi.me/wrapped",
+    "wrappedShareText": "Мая 2025, запамінана 小蜗 ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -11348,7 +11348,7 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
     "firstCaptureConnectTitle": "Падключыце свой 小蜗",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your device. Make sure it's on, in pairing mode, and close to your phone, then try again.",
+    "pairingBondRecovery": "Forget the device in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 заўважыў вашы справы",
     "onboardingActWriting": "Падсумоўваем…",
     "onboardingActYourWords": "Вось што вы сказалі",
-    "onboardingConnectOmi": "Падключыце 小蜗",
-    "onboardingConnectTapToConnect": "Націсніце на 小蜗, каб падключыць.",
-    "onboardingNoOmiYet": "Яшчэ няма 小蜗?",
+    "onboardingConnectOmi": "Connect a Bluetooth device",
+    "onboardingConnectTapToConnect": "Tap your device to connect.",
+    "onboardingNoOmiYet": "Need help connecting?",
     "onboardingOmiNotOrdered": "Яшчэ не замовіў",
     "onboardingOmiOrdered": "Я ўжо замовіў",
     "onboardingPermissionTapToFix": "Націсніце, каб выправіць",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "Задайце пытанне",
     "deviceOnboardingAskNowSubtitle": "Скажыце ўслых. 小蜗 слухае.",
     "deviceOnboardingPressAgainHint": "Гатова? Націсніце кнопку яшчэ раз, каб адправіць.",
-    "pairingPowerOnTitle": "Уключыце 小蜗",
+    "pairingPowerOnTitle": "Turn on your device",
     "pairingPowerOnSubtitle": "Націсніце кнопку адзін раз і трымайце побач з тэлефонам.",
     "walkthroughBackgroundRecordingNote": "Гатова. 小蜗 будзе запісваць вашы размовы ў фоне.",
     "recapInTheBackground": "У фоне",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "Дзякуем, што вы каристальнік 小蜗. Калі ў вас ёсць якія-либо пытанні або ўзнікаюць праблемы, не вагайцеся звяртацца да нас team@basedhardware.com.",
+    "thankYouText": "Дзякуем, што вы каристальнік 小蜗. Калі ў вас ёсць якія-либо пытанні або ўзнікаюць праблемы, не вагайцеся звяртацца да нас 1367557521@qq.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "Актываваць",
     "prepaidCodeRedeemed": "Код актываваны",
     "prepaidCodeResult": "{reason, select, invalid{Гэты код несапраўдны. Праверце яго і паспрабуйце зноў.} used{Гэты код ужо выкарыстаны.} expired{Тэрмін дзеяння гэтага кода скончыўся.} hasPlan{У вас ужо ёсць план. Ваш код не выкарыстаны. Актывуйце яго пасля заканчэння плана.} notPrepaid{Гэты код нельга актываваць тут. Выкарыстайце яго пры выбары плана.} notEligible{Гэты код нельга выкарыстаць на гэтым акаўнце.} rateLimited{Занадта шмат спроб. Паспрабуйце пазней.} other{Нешта пайшло не так. Паспрабуйце зноў.}}",
-    "playStripeBilledOnWeb": "Аплата праз omi.me. Скасуйце тут у любы час.",
-    "playStripeBilledOnWebShort": "Аплата праз omi.me.",
+    "playStripeBilledOnWeb": "Аплата праз xiaowozhushou.icu. Скасуйце тут у любы час.",
+    "playStripeBilledOnWebShort": "Аплата праз xiaowozhushou.icu.",
     "playStripePlanPaused": "Ваш план {plan} прыпынены.",
     "firmwareNewestSupportedForDevice": "Ваша прылада ўжо працуе на найноўшай падтрыманай версіі прашыўкі",
     "firmwareSyncRecordingsFirstTitle": "Спачатку сінхранізуйце свае запісы",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "Гэта адключана ў наладах. Уключыце там, каб карыстацца.",
     "permissionPrimingLocationCta": "Дазволіць доступ да месцазнаходжання",
     "pairingConnecting": "Падключэнне…",
-    "pairingLookingForOmi": "Пошук 小蜗…",
+    "pairingLookingForOmi": "Looking for Bluetooth devices…",
     "uploadsSafeOnPhone": "{count, plural, =1{1 запіс захоўваецца на гэтым тэлефоне. 小蜗 працягвае спробы аўтаматычна.} other{Запісы ў бяспецы на гэтым тэлефоне. Колькасць: {count}. 小蜗 працягвае спробы аўтаматычна.}}",
     "firstMemoryCouldNotStart": "小蜗 не змог пачаць слухаць. Пакуль гэта можна прапусціць.",
     "playbackSpeedChange": "Змяніць хуткасць на {speed}",
@@ -12219,7 +12219,7 @@
     "consentPromiseOpenSource": "小蜗 мае адкрыты зыходны код, таму кожны можа праверыць, як ён працуе.",
     "deviceCatchUpFromOmi": "з вашага 小蜗",
     "localAudioKeepDays": "{days} дзён",
-    "permissionPrimingNotificationsSample": "Ваша размова з Sam: 3 напаміны, якія трэба адправіць",
+    "permissionPrimingNotificationsSample": "Ваша размова з 小蜗: 3 напаміны, якія трэба адправіць",
     "firstMemoryListeningDevice": "Слухае праз ваш 小蜗",
     "permissionPrimingBackgroundTitle": "Пакіньце 小蜗 працаваць у фонавым рэжыме",
     "deviceAlsoCatchingUp": "таксама пераносіцца з вашага 小蜗",
@@ -12229,7 +12229,7 @@
     "speakerTalkTime": "Час маўлення {duration}",
     "deviceSafeOnPhone": "захоўваецца на гэтым тэлефоне",
     "firstMemoryFreeTalkHints": "Напрыклад: над чым вы працуеце, чым любіце займацца або каго ўбачыце на гэтым тыдні.",
-    "pairingReadyTitle": "Ваш 小蜗 гатовы",
+    "pairingReadyTitle": "Your device is ready",
     "uploadsNotGoingThrough": "Не ўдаецца загрузіць",
     "pairingAddDeviceHint": "Уключыце прыладу і трымайце яе побач з тэлефонам, затым націсніце «Дадаць прыладу».",
     "pairingAddDevice": "Дадаць прыладу",
@@ -12247,7 +12247,7 @@
     "localAudioKeepRecentConfirmAction": "Выдаліць старэйшае аўдыя",
     "firstMemoryMicrophoneNeeded": "小蜗 патрэбны мікрафон, каб вас чуць.",
     "firstMemoryAllowMicrophone": "Дазволіць доступ да мікрафона",
-    "permissionPrimingLocationSample": "Кава з Sam · Цэнтр горада",
+    "permissionPrimingLocationSample": "Кава з 小蜗 · Цэнтр горада",
     "firstMemoryListeningPhone": "Слухае праз ваш тэлефон",
     "permissionPrimingLocationTitle": "Памятайце, дзе што адбывалася",
     "firstMemoryFreeTalkTitle": "Раскажыце 小蜗 пра свой тыдзень",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "小蜗 адзначае, дзе адбылася кожная размова, каб потым вы маглі знайсці яе па месцы. Гэта можна змяніць у наладах у любы час.",
     "deviceOnboardingEndConversationSaved": "Захавана. Пачалася новая размова.",
     "permissionPrimingNotificationsCta": "Дазволіць апавяшчэнні",
-    "pairingHoldCloseTitle": "Трымайце 小蜗 побач з тэлефонам",
+    "pairingHoldCloseTitle": "Keep the device close to your phone",
     "consentPromiseDeleteAnytime": "Выдаляйце любую размову або ўсе свае даныя ў любы час.",
     "permissionPrimingNotificationsTitle": "Атрымлівайце напаміны адразу, як яны будуць гатовыя",
     "pairingConnected": "Падключана",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "Сіняе: прылада падключана да тэлефона",
     "pairingHelpLightOff": "Святла няма: прылада выключана або разрадзілася. Пастаўце яе на зарадку на некалькі хвілін.",
     "pairingHelpPowerTitle": "Як уключыць і выключыць",
-    "pairingHelpTurnOn": "Каб уключыць: націсніце кнопку, пакуль 小蜗 не завібруе.",
+    "pairingHelpTurnOn": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
     "pairingHelpTurnOff": "Каб выключыць: утрымлівайце кнопку 3 секунды.",
     "pairingHelpWaitAfterOff": "Толькі што выключылі? Пачакайце некалькі секунд, перш чым уключыць зноў.",
     "pairingHelpStillTitle": "Усё яшчэ не падключаецца?",
-    "pairingHelpKeepClose": "Трымайце 小蜗 зусім побач з тэлефонам і ўключыце Bluetooth.",
-    "pairingHelpRestart": "Выключыце і зноў уключыце 小蜗, а затым паспрабуйце яшчэ раз.",
+    "pairingHelpKeepClose": "Keep the device right next to your phone, with Bluetooth on.",
+    "pairingHelpRestart": "Turn the device off and on again, then try again.",
     "pairingHelpOtherDevices": "Карыстаецеся іншай прыладай? Паглядзіце ўсе прылады з падтрымкай",
     "connectAgentChatApps": "Чат-праграмы",
     "connectClaudeTitle": "Падключыць Claude",

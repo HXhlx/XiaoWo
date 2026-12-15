@@ -761,7 +761,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get upgrade => 'اپ گریڈ کریں';
 
   @override
-  String get shareStatsMessage => 'اپنے 小蜗 کے اعدادوشمار شیئر کر رہے ہیں! (omi.me - آپ کا ہمیشہ چالو AI معاون)';
+  String get shareStatsMessage =>
+      'اپنے 小蜗 کے اعدادوشمار شیئر کر رہے ہیں! (xiaowozhushou.icu - آپ کا ہمیشہ چالو AI معاون)';
 
   @override
   String get sharePeriodToday => 'آج، 小蜗 نے:';
@@ -4321,7 +4322,7 @@ class AppLocalizationsUr extends AppLocalizations {
       '• آپ کا ڈیٹا AI ماڈلز کو بہتر بنانے میں مدد کرتا ہے\n• صرف غیر حساس ڈیٹا شیئر کیا جاتا ہے';
 
   @override
-  String get learnMoreAtOmiTraining => 'omi.me/training پر مزید جانیں';
+  String get learnMoreAtOmiTraining => 'xiaowozhushou.icu/training پر مزید جانیں';
 
   @override
   String get agreeToContributeData => 'میں سمجھتا ہوں اور AI تربیت کے لیے اپنے ڈیٹا میں شراکت کے لیے اتفاق کرتا ہوں';
@@ -5247,7 +5248,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'شروع کرنے کے لیے اوپر سوائپ کریں';
 
   @override
-  String get wrappedShareText => 'میرا 2025، 小蜗 کی یاد میں ✨ omi.me/wrapped';
+  String get wrappedShareText => 'میرا 2025، 小蜗 کی یاد میں ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => 'شیئر کرنے میں ناکام۔ براہ کرم دوبارہ کوشش کریں۔';
@@ -13014,7 +13015,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13092,10 +13093,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13310,13 +13311,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get onboardingActYourWords => 'آپ نے یہ کہا';
 
   @override
-  String get onboardingConnectOmi => '小蜗 کو جوڑیں';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'کنیکٹ کرنے کے لیے اپنے 小蜗 پر ٹیپ کریں۔';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'ابھی تک 小蜗 نہیں ہے؟';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'ابھی آرڈر نہیں کیا';
@@ -14228,7 +14229,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'ہو گیا؟ بھیجنے کے لیے بٹن دوبارہ دبائیں۔';
 
   @override
-  String get pairingPowerOnTitle => 'اپنا 小蜗 آن کریں';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'بٹن ایک بار دبائیں اور فون کے قریب رکھیں۔';
@@ -14889,7 +14890,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get thankYouText =>
-      '小蜗 کے قدری صارف ہونے کے لیے آپ کا شکریہ۔ اگر آپ کے کوئی سوالات یا خدشات ہیں تو براہ کرم ہم سے رابطہ کریں team@basedhardware.com۔';
+      '小蜗 کے قدری صارف ہونے کے لیے آپ کا شکریہ۔ اگر آپ کے کوئی سوالات یا خدشات ہیں تو براہ کرم ہم سے رابطہ کریں 1367557521@qq.com۔';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15466,10 +15467,10 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'omi.me کے ذریعے بل کیا جاتا ہے۔ کسی بھی وقت یہاں سے منسوخ کریں۔';
+  String get playStripeBilledOnWeb => 'xiaowozhushou.icu کے ذریعے بل کیا جاتا ہے۔ کسی بھی وقت یہاں سے منسوخ کریں۔';
 
   @override
-  String get playStripeBilledOnWebShort => 'omi.me کے ذریعے بل کیا جاتا ہے۔';
+  String get playStripeBilledOnWebShort => 'xiaowozhushou.icu کے ذریعے بل کیا جاتا ہے۔';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15639,7 +15640,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get permissionPrimingNotificationsCta => 'اطلاعات کی اجازت دیں';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Sam کے ساتھ آپ کی چیٹ: بھیجنے کے لیے 3 فالو اپس';
+  String get permissionPrimingNotificationsSample => '小蜗 کے ساتھ آپ کی چیٹ: بھیجنے کے لیے 3 فالو اپس';
 
   @override
   String get permissionPrimingLocationTitle => 'یاد رکھیں کہ باتیں کہاں ہوئیں';
@@ -15652,7 +15653,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get permissionPrimingLocationCta => 'لوکیشن کی اجازت دیں';
 
   @override
-  String get permissionPrimingLocationSample => 'Sam کے ساتھ کافی · شہر کا مرکز';
+  String get permissionPrimingLocationSample => '小蜗 کے ساتھ کافی · شہر کا مرکز';
 
   @override
   String get permissionPrimingBackgroundTitle => '小蜗 کو پس منظر میں کام کرنے دیں';
@@ -15661,10 +15662,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pairingHavingTrouble => 'پریشانی ہو رہی ہے؟';
 
   @override
-  String get pairingHoldCloseTitle => '小蜗 کو اپنے فون کے قریب رکھیں';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'آپ کا 小蜗 تلاش کیا جا رہا ہے…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => 'کنیکٹ ہو رہا ہے…';
@@ -15676,7 +15677,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pairingPickerClosed => 'پیئرنگ ونڈو بند کر دی گئی۔';
 
   @override
-  String get pairingReadyTitle => 'آپ کا 小蜗 تیار ہے';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'آپ کے 小蜗 کے ذریعے سن رہا ہے';
@@ -15936,7 +15937,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pairingHelpPowerTitle => 'آن اور آف کرنا';
 
   @override
-  String get pairingHelpTurnOn => 'آن کرنے کے لیے: بٹن کو دبائے رکھیں، یہاں تک کہ 小蜗 وائبریٹ کرے۔';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => 'آف کرنے کے لیے: بٹن کو 3 سیکنڈ تک دبائے رکھیں۔';
@@ -15948,10 +15950,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pairingHelpStillTitle => 'ابھی بھی کنیکٹ نہیں ہو رہا؟';
 
   @override
-  String get pairingHelpKeepClose => '小蜗 کو فون کے بالکل پاس رکھیں اور بلوٹوتھ آن رکھیں۔';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => '小蜗 کو آف کرکے دوبارہ آن کریں، پھر دوبارہ کوشش کریں۔';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => 'کوئی دوسرا آلہ استعمال کر رہے ہیں؟ تمام معاون آلات دیکھیں';

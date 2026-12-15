@@ -760,7 +760,8 @@ class AppLocalizationsBs extends AppLocalizations {
   String get upgrade => 'Nadogradi';
 
   @override
-  String get shareStatsMessage => 'Dele svoje 小蜗 statistike! (omi.me - vaš AI asistent koji je uvek dostupan)';
+  String get shareStatsMessage =>
+      'Dele svoje 小蜗 statistike! (xiaowozhushou.icu - vaš AI asistent koji je uvek dostupan)';
 
   @override
   String get sharePeriodToday => 'Danas, 小蜗 je:';
@@ -4316,7 +4317,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get trainingDataBullets => '• Vaši podaci pomažu poboljšanju AI modela\n• Dijele se samo neosjetljivi podaci';
 
   @override
-  String get learnMoreAtOmiTraining => 'Saznaj više na omi.me/training';
+  String get learnMoreAtOmiTraining => 'Saznaj više na xiaowozhushou.icu/training';
 
   @override
   String get agreeToContributeData => 'Razumijem i slažem se doprinijeti svoje podatke za obuku AI';
@@ -5246,7 +5247,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Prijeđite prema gore da biste započeli';
 
   @override
-  String get wrappedShareText => 'Moja 2025, zapamćena od 小蜗ja ✨ omi.me/wrapped';
+  String get wrappedShareText => 'Moja 2025, zapamćena od 小蜗ja ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => 'Nije moguće dijeliti. Molimo pokušajte ponovno.';
@@ -12105,7 +12106,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get diagnosticsConnectedFor => 'Povezano';
 
   @override
-  String get diagnosticsVerdictReconnects => 'Sam se ponovo povezuje';
+  String get diagnosticsVerdictReconnects => 'Ponovo se povezuje';
 
   @override
   String diagnosticsVerdictReconnectsDetail(String duration) {
@@ -12629,7 +12630,7 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
-  String get chatAppsTryPromise => 'Šta sam jučer obećao Sami?';
+  String get chatAppsTryPromise => 'Šta sam jučer obećao 小蜗?';
 
   @override
   String get chatAppsDoesSave => 'Sprema uspomene i upravlja tvojim zadacima';
@@ -13027,7 +13028,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13105,10 +13106,10 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13247,7 +13248,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get onboardingActDemoSummary =>
-      'Ručak sa Sam, koja se u junu seli u Lisabon. Želite poslati prezentaciju timu do petka i kupiti mlijeko na putu kući.';
+      'Ručak sa 小蜗, koja se u junu seli u Lisabon. Želite poslati prezentaciju timu do petka i kupiti mlijeko na putu kući.';
 
   @override
   String get onboardingActDemoTask1 => 'Poslati prezentaciju timu do petka';
@@ -13256,7 +13257,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get onboardingActDemoTask2 => 'Kupiti mlijeko na putu kući';
 
   @override
-  String get onboardingActDemoTitle => 'Ručak sa Sam';
+  String get onboardingActDemoTitle => 'Ručak sa 小蜗';
 
   @override
   String get onboardingActDictateBody => 'Recite to na svoj način. 小蜗 će se pobrinuti za ostalo.';
@@ -13266,7 +13267,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get onboardingActDictateExample =>
-      'Upravo sam ručao sa Sam, seli se u Lisabon u junu! Podsjeti me da pošaljem prezentaciju timu do petka i da kupim mlijeko na putu kući.';
+      'Upravo sam ručao sa 小蜗, seli se u Lisabon u junu! Podsjeti me da pošaljem prezentaciju timu do petka i da kupim mlijeko na putu kući.';
 
   @override
   String get onboardingActDictateHint => 'Dodirnite kvačicu kad završite';
@@ -13323,13 +13324,13 @@ class AppLocalizationsBs extends AppLocalizations {
   String get onboardingActYourWords => 'Evo šta ste rekli';
 
   @override
-  String get onboardingConnectOmi => 'Povežite 小蜗';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'Dodirnite svoj 小蜗 da se povežete.';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'Još nemate 小蜗?';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'Još nisam naručio/la';
@@ -14241,7 +14242,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Gotovi? Pritisnite dugme ponovo da pošaljete.';
 
   @override
-  String get pairingPowerOnTitle => 'Uključite svoj 小蜗';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'Pritisnite dugme jednom i držite ga blizu telefona.';
@@ -14904,7 +14905,7 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get thankYouText =>
-      'Hvala što ste dragocjeni korisnik 小蜗ja. Ako imate bilo kakvih pitanja ili zabrinutosti, slobodno nam se obratite na team@basedhardware.com.';
+      'Hvala što ste dragocjeni korisnik 小蜗ja. Ako imate bilo kakvih pitanja ili zabrinutosti, slobodno nam se obratite na 1367557521@qq.com.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15481,10 +15482,10 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'Naplaćuje se putem omi.me. Otkažite ovdje bilo kada.';
+  String get playStripeBilledOnWeb => 'Naplaćuje se putem xiaowozhushou.icu. Otkažite ovdje bilo kada.';
 
   @override
-  String get playStripeBilledOnWebShort => 'Naplaćuje se putem omi.me.';
+  String get playStripeBilledOnWebShort => 'Naplaćuje se putem xiaowozhushou.icu.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15651,7 +15652,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get permissionPrimingNotificationsCta => 'Dozvoli obavještenja';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Vaš razgovor sa Sam: 3 naknadne poruke za slanje';
+  String get permissionPrimingNotificationsSample => 'Vaš razgovor sa 小蜗: 3 naknadne poruke za slanje';
 
   @override
   String get permissionPrimingLocationTitle => 'Zapamtite gdje se šta dogodilo';
@@ -15664,7 +15665,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get permissionPrimingLocationCta => 'Dozvoli lokaciju';
 
   @override
-  String get permissionPrimingLocationSample => 'Kafa sa Sam · Centar grada';
+  String get permissionPrimingLocationSample => 'Kafa sa 小蜗 · Centar grada';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Ostavite 小蜗 da radi u pozadini';
@@ -15673,10 +15674,10 @@ class AppLocalizationsBs extends AppLocalizations {
   String get pairingHavingTrouble => 'Imate poteškoća?';
 
   @override
-  String get pairingHoldCloseTitle => 'Držite 小蜗 blizu telefona';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'Traženje 小蜗 uređaja…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => 'Povezivanje…';
@@ -15688,7 +15689,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get pairingPickerClosed => 'Prozor za uparivanje je zatvoren.';
 
   @override
-  String get pairingReadyTitle => 'Vaš 小蜗 je spreman';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'Sluša preko vašeg 小蜗 uređaja';
@@ -15948,7 +15949,8 @@ class AppLocalizationsBs extends AppLocalizations {
   String get pairingHelpPowerTitle => 'Uključivanje i isključivanje';
 
   @override
-  String get pairingHelpTurnOn => 'Uključivanje: pritisnite dugme dok 小蜗 ne zavibrira.';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => 'Isključivanje: držite dugme 3 sekunde.';
@@ -15961,10 +15963,10 @@ class AppLocalizationsBs extends AppLocalizations {
   String get pairingHelpStillTitle => 'Još se ne povezuje?';
 
   @override
-  String get pairingHelpKeepClose => 'Držite 小蜗 odmah pored telefona i uključite Bluetooth.';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Isključite pa ponovo uključite 小蜗, a zatim pokušajte ponovo.';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => 'Koristite drugi uređaj? Pogledajte sve podržane uređaje';

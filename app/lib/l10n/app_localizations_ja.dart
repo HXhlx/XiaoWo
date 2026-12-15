@@ -751,7 +751,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get upgrade => 'アップグレード';
 
   @override
-  String get shareStatsMessage => 'Omiの統計をシェア！(omi.me - 常時ONのAIアシスタント)';
+  String get shareStatsMessage => 'Omiの統計をシェア！(xiaowozhushou.icu - 常時ONのAIアシスタント)';
 
   @override
   String get sharePeriodToday => '今日、Omiは:';
@@ -4248,7 +4248,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get trainingDataBullets => '• あなたのデータはAIモデルの改善に役立ちます\n• 機密性のないデータのみが共有されます';
 
   @override
-  String get learnMoreAtOmiTraining => '詳細はomi.me/trainingをご覧ください';
+  String get learnMoreAtOmiTraining => '詳細はxiaowozhushou.icu/trainingをご覧ください';
 
   @override
   String get agreeToContributeData => 'AIトレーニングのためにデータを提供することを理解し、同意します';
@@ -5158,7 +5158,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wrappedSwipeUpToBegin => '上にスワイプして開始';
 
   @override
-  String get wrappedShareText => '私の2025年、Omiが記録 ✨ omi.me/wrapped';
+  String get wrappedShareText => '私の2025年、Omiが記録 ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => '共有に失敗しました。もう一度お試しください。';
@@ -12814,7 +12814,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -12892,10 +12892,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13108,13 +13108,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingActYourWords => 'あなたが話した内容';
 
   @override
-  String get onboardingConnectOmi => 'Omiを接続';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'Omiをタップして接続します。';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'まだOmiをお持ちでないですか？';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'まだ注文していません';
@@ -14010,7 +14010,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => '話し終えたら、もう一度ボタンを押して送信します。';
 
   @override
-  String get pairingPowerOnTitle => '小蜗 の電源を入れてください';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'ボタンを1回押して、スマートフォンの近くに置いてください。';
@@ -14654,7 +14654,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commitmentText => '私たちは収集したデータをOmiをより良い製品にするためだけに使用することを約束します。あなたのプライバシーと信頼は私たちにとって最も重要です。';
 
   @override
-  String get thankYouText => 'Omiの大切なユーザーであることに感謝します。ご質問やご不明な点がございましたら、team@basedhardware.comまでお気軽にお問い合わせください。';
+  String get thankYouText => 'Omiの大切なユーザーであることに感謝します。ご質問やご不明な点がございましたら、1367557521@qq.comまでお気軽にお問い合わせください。';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15226,10 +15226,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'omi.me で請求されています。ここでいつでも解約できます。';
+  String get playStripeBilledOnWeb => 'xiaowozhushou.icu で請求されています。ここでいつでも解約できます。';
 
   @override
-  String get playStripeBilledOnWebShort => 'omi.me で請求されています。';
+  String get playStripeBilledOnWebShort => 'xiaowozhushou.icu で請求されています。';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15391,7 +15391,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get permissionPrimingNotificationsCta => '通知を許可';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Samとの会話：送信するフォローアップが3件';
+  String get permissionPrimingNotificationsSample => '小蜗：送信するフォローアップが3件';
 
   @override
   String get permissionPrimingLocationTitle => '出来事があった場所を記録';
@@ -15403,7 +15403,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get permissionPrimingLocationCta => '位置情報を許可';
 
   @override
-  String get permissionPrimingLocationSample => 'Samとコーヒー · ダウンタウン';
+  String get permissionPrimingLocationSample => '小蜗 · ダウンタウン';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Omiをバックグラウンドで動作させる';
@@ -15412,10 +15412,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingHavingTrouble => 'お困りですか？';
 
   @override
-  String get pairingHoldCloseTitle => 'Omiをスマートフォンに近づけてください';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'Omiを探しています…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => '接続中…';
@@ -15427,7 +15427,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingPickerClosed => 'ペアリング画面が閉じられました。';
 
   @override
-  String get pairingReadyTitle => 'Omiの準備ができました';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'Omiで聞き取り中';
@@ -15681,7 +15681,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingHelpPowerTitle => '電源のオン・オフ';
 
   @override
-  String get pairingHelpTurnOn => '電源オン：Omiが振動するまでボタンを押してください。';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => '電源オフ：ボタンを3秒間長押ししてください。';
@@ -15693,10 +15694,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairingHelpStillTitle => 'まだ接続できませんか？';
 
   @override
-  String get pairingHelpKeepClose => 'Bluetoothをオンにして、Omiをスマートフォンのすぐそばに置いてください。';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Omiの電源を切って入れ直し、もう一度お試しください。';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => '別のデバイスをお使いですか？対応デバイスをすべて見る';

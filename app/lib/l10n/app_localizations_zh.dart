@@ -569,7 +569,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deviceNotConnected => '设备未连接';
 
   @override
-  String get connectDeviceMessage => '连接您的小蜗设备以访问设置和自定义。';
+  String get connectDeviceMessage => '连接你的耳机、助听器或人工耳蜗，以使用设备设置和自定义';
 
   @override
   String get deviceInfoSection => '设备信息';
@@ -750,7 +750,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get upgrade => '升级';
 
   @override
-  String get shareStatsMessage => '分享我的小蜗统计数据！(omi.me - 我的全天候 AI 助手)';
+  String get shareStatsMessage => '分享我的小蜗统计数据！(xiaowozhushou.icu - 我的全天候 AI 助手)';
 
   @override
   String get sharePeriodToday => '今天小蜗：';
@@ -3143,7 +3143,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get upgradeToPro => '升级至小蜗 Pro';
 
   @override
-  String get getOmiDevice => '获取小蜗设备';
+  String get getOmiDevice => '使用说明';
 
   @override
   String get loadingMemories => '加载回忆中…';
@@ -4244,7 +4244,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trainingDataBullets => '• 你的数据有助于改进 AI 模型\n• 仅共享非敏感数据';
 
   @override
-  String get learnMoreAtOmiTraining => '在omi.me/training了解更多';
+  String get learnMoreAtOmiTraining => '在xiaowozhushou.icu/training了解更多';
 
   @override
   String get agreeToContributeData => '我理解并同意为AI训练贡献我的数据';
@@ -5152,7 +5152,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wrappedSwipeUpToBegin => '向上滑动开始';
 
   @override
-  String get wrappedShareText => '我的2025，由小蜗记录 ✨ omi.me/wrapped';
+  String get wrappedShareText => '我的2025，由小蜗记录 ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => '分享失败，请重试。';
@@ -7591,10 +7591,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reportAnIssue => '报告问题';
 
   @override
-  String get pairingTitleOmi => '开启小蜗';
+  String get pairingTitleOmi => '连接蓝牙设备';
 
   @override
-  String get pairingDescOmi => '按住设备直到振动以开机。';
+  String get pairingDescOmi => '打开耳机、助听器或人工耳蜗的蓝牙，并让设备进入配对模式。';
 
   @override
   String get pairingTitleOmiDevkit => '将小蜗 DevKit设置为配对模式';
@@ -11859,10 +11859,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => '未找到小蜗';
+  String get findDeviceNoneTitle => '未找到蓝牙设备';
 
   @override
-  String get findDeviceNoneMessage => '请将其开机并靠近手机。';
+  String get findDeviceNoneMessage => '请让耳机、助听器或人工耳蜗进入配对模式，并靠近手机。';
 
   @override
   String get startupFailedDetails => '详细信息';
@@ -12403,7 +12403,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get chatAppsTryPromise => '我昨天答应了 Sam 什么？';
+  String get chatAppsTryPromise => '我昨天答应了 小蜗 什么？';
 
   @override
   String get chatAppsDoesSave => '保存记忆并管理你的任务';
@@ -12794,7 +12794,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => '连接蓝牙设备';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -12803,16 +12803,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => '连接你的小蜗';
+  String get firstCaptureConnectTitle => '连接你的蓝牙设备';
 
   @override
-  String get firstCaptureConnectDescription => '配对你的小蜗，全天候免提记录对话。';
+  String get firstCaptureConnectDescription => '小蜗是单机应用，通过蓝牙连接耳机、助听器或人工耳蜗使用，全天候免提记录对话。';
 
   @override
-  String get firstCaptureConnect => '连接我的小蜗';
+  String get firstCaptureConnect => '连接我的设备';
 
   @override
-  String get firstCaptureNoDevice => '我还没有小蜗';
+  String get firstCaptureNoDevice => '使用说明';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -12871,11 +12871,10 @@ class AppLocalizationsZh extends AppLocalizations {
       'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
-  String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+  String get pairingNotFoundOrDropped => '无法连接到设备。请确认设备已开启、处于配对模式并靠近手机，然后重试。';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => '请在手机的蓝牙设置中忽略该设备，然后重新配对。';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13013,7 +13012,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get onboardingActDemoSummary => '和 Sam 吃了午饭，她六月要搬去里斯本。你打算周五前把演示稿发给团队，回家路上买牛奶。';
+  String get onboardingActDemoSummary => '和 小蜗 吃了午饭，她六月要搬去里斯本。你打算周五前把演示稿发给团队，回家路上买牛奶。';
 
   @override
   String get onboardingActDemoTask1 => '周五前把演示文稿发给团队';
@@ -13022,7 +13021,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingActDemoTask2 => '回家路上买牛奶';
 
   @override
-  String get onboardingActDemoTitle => '和 Sam 吃午饭';
+  String get onboardingActDemoTitle => '和 小蜗 吃午饭';
 
   @override
   String get onboardingActDictateBody => '随便说，剩下的交给小蜗。';
@@ -13031,7 +13030,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingActDictateBodyOmi => '直接说就好，你的小蜗正在听。';
 
   @override
-  String get onboardingActDictateExample => '刚和 Sam 吃完午饭，她六月要搬去里斯本！提醒我周五前把演示文稿发给团队，回家路上顺便买牛奶。';
+  String get onboardingActDictateExample => '刚和 小蜗 吃完午饭，她六月要搬去里斯本！提醒我周五前把演示文稿发给团队，回家路上顺便买牛奶。';
 
   @override
   String get onboardingActDictateHint => '说完后点对勾';
@@ -13088,13 +13087,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingActYourWords => '你说的内容';
 
   @override
-  String get onboardingConnectOmi => '连接小蜗';
+  String get onboardingConnectOmi => '连接蓝牙设备';
 
   @override
-  String get onboardingConnectTapToConnect => '轻点你的小蜗进行连接。';
+  String get onboardingConnectTapToConnect => '轻点你的设备进行连接。';
 
   @override
-  String get onboardingNoOmiYet => '还没有小蜗？';
+  String get onboardingNoOmiYet => '连接遇到问题？';
 
   @override
   String get onboardingOmiNotOrdered => '还没下单';
@@ -13989,7 +13988,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => '说完了？再按一下按钮发送。';
 
   @override
-  String get pairingPowerOnTitle => '打开小蜗电源';
+  String get pairingPowerOnTitle => '打开设备';
 
   @override
   String get pairingPowerOnSubtitle => '按一下按钮，并放在手机附近。';
@@ -14631,7 +14630,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commitmentText => '我们承诺仅使用收集的数据来为您改进小蜗产品。您的隐私和信任对我们至关重要。';
 
   @override
-  String get thankYouText => '感谢您成为小蜗的尊贵用户。如果您有任何问题或疑虑，请随时通过team@basedhardware.com与我们联系。';
+  String get thankYouText => '感谢您成为小蜗的尊贵用户。如果您有任何问题或疑虑，请随时通过1367557521@qq.com与我们联系。';
 
   @override
   String get knowledgeGraphDeleteDescription => '这将删除所有派生的知识图谱数据（节点和连接）。您的原始记忆将保持安全。图谱将随时间推移或在下次请求时重建。';
@@ -15201,10 +15200,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => '通过 omi.me 计费。可随时在此取消。';
+  String get playStripeBilledOnWeb => '通过 xiaowozhushou.icu 计费。可随时在此取消。';
 
   @override
-  String get playStripeBilledOnWebShort => '通过 omi.me 计费。';
+  String get playStripeBilledOnWebShort => '通过 xiaowozhushou.icu 计费。';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15365,7 +15364,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permissionPrimingNotificationsCta => '允许通知';
 
   @override
-  String get permissionPrimingNotificationsSample => '您与 Sam 的聊天：有 3 条后续消息待发送';
+  String get permissionPrimingNotificationsSample => '您与 小蜗 的聊天：有 3 条后续消息待发送';
 
   @override
   String get permissionPrimingLocationTitle => '记住事情发生的地点';
@@ -15377,7 +15376,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permissionPrimingLocationCta => '允许访问位置信息';
 
   @override
-  String get permissionPrimingLocationSample => '与 Sam 喝咖啡 · 市中心';
+  String get permissionPrimingLocationSample => '与 小蜗 喝咖啡 · 市中心';
 
   @override
   String get permissionPrimingBackgroundTitle => '让 小蜗 在后台持续运行';
@@ -15386,10 +15385,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairingHavingTrouble => '遇到问题？';
 
   @override
-  String get pairingHoldCloseTitle => '将 小蜗 靠近手机';
+  String get pairingHoldCloseTitle => '把设备靠近手机';
 
   @override
-  String get pairingLookingForOmi => '正在查找您的 小蜗…';
+  String get pairingLookingForOmi => '正在查找蓝牙设备…';
 
   @override
   String get pairingConnecting => '正在连接…';
@@ -15401,7 +15400,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairingPickerClosed => '配对窗口已关闭。';
 
   @override
-  String get pairingReadyTitle => '您的 小蜗 已准备就绪';
+  String get pairingReadyTitle => '设备已准备就绪';
 
   @override
   String get firstMemoryListeningDevice => '正在通过 小蜗 收听';
@@ -15616,13 +15615,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => '静音 / 取消静音';
 
   @override
-  String get pairingWakeStepPress => '按住按钮，直到 小蜗 振动。';
+  String get pairingWakeStepPress => '打开耳机、助听器或人工耳蜗，并让设备进入蓝牙配对模式。';
 
   @override
-  String get pairingWakeStepLight => '查看红灯是否常亮或闪烁。红灯表示设备已开启并准备好配对。已经亮红灯了？那就可以了。';
+  String get pairingWakeStepLight => '小蜗是单机应用：通过蓝牙直接连接，不需要另购小蜗硬件。';
 
   @override
-  String get pairingWakeStepClose => '将设备放在手机旁边，然后点按“继续”。';
+  String get pairingWakeStepClose => '把设备放在手机旁边，然后点按“继续”，在列表中选择它。';
 
   @override
   String get pairingChooseDifferentDevice => '选择其他设备';
@@ -15655,7 +15654,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairingHelpPowerTitle => '开启和关闭设备';
 
   @override
-  String get pairingHelpTurnOn => '开启：按住按钮，直到 小蜗 振动。';
+  String get pairingHelpTurnOn => '打开耳机、助听器或人工耳蜗，并让设备进入蓝牙配对模式。';
 
   @override
   String get pairingHelpTurnOff => '关闭：按住按钮 3 秒。';
@@ -15667,10 +15666,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairingHelpStillTitle => '还是无法连接？';
 
   @override
-  String get pairingHelpKeepClose => '将 小蜗 放在手机旁边，并开启蓝牙。';
+  String get pairingHelpKeepClose => '把设备放在手机旁边，并开启蓝牙。';
 
   @override
-  String get pairingHelpRestart => '关闭 小蜗 后再重新开启，然后重试。';
+  String get pairingHelpRestart => '关闭设备后再重新开启，然后重试。';
 
   @override
   String get pairingHelpOtherDevices => '正在使用其他设备？查看所有支持的设备';
