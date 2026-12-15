@@ -409,7 +409,13 @@ def _is_app_journey_input(path: str) -> bool:
     if path.startswith("app/lib/") and path.endswith(".dart"):
         return True
     return path.startswith(
-        ("app/integration_test/journeys/", "app/test/support/capture/", "app/lib/services/dev_controls/")
+        (
+            "app/integration_test/journeys/",
+            "app/integration_test/perf/",
+            "app/test/support/capture/",
+            "app/lib/services/dev_controls/",
+            "app/tool/",
+        )
     ) or path in {
         "contracts/session/session-evidence-v1.schema.json",
     }
