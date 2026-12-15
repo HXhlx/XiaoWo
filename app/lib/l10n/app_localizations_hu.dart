@@ -580,7 +580,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceNotConnected => 'Eszköz nincs csatlakoztatva';
 
   @override
-  String get connectDeviceMessage => 'Csatlakoztasd az 小蜗 eszközödet az eszköz\nbeállítások és testreszabás eléréséhez';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Eszköz információk';
@@ -764,7 +765,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get shareStatsMessage =>
-      'Megosztom az 小蜗 statisztikáimat! (omi.me - mindig rendelkezésre álló AI asszisztensed)';
+      'Megosztom az 小蜗 statisztikáimat! (xiaowozhushou.icu - mindig rendelkezésre álló AI asszisztensed)';
 
   @override
   String get sharePeriodToday => 'Ma az 小蜗:';
@@ -3214,7 +3215,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get upgradeToPro => 'Frissítés Omi Pro-ra';
 
   @override
-  String get getOmiDevice => '小蜗 eszköz beszerzése';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Emlékek betöltése…';
@@ -4338,7 +4339,7 @@ class AppLocalizationsHu extends AppLocalizations {
       '• Az adataid segítenek az AI-modellek fejlesztésében\n• Csak a nem érzékeny adatok kerülnek megosztásra';
 
   @override
-  String get learnMoreAtOmiTraining => 'További információ: omi.me/training';
+  String get learnMoreAtOmiTraining => 'További információ: xiaowozhushou.icu/training';
 
   @override
   String get agreeToContributeData => 'Megértem és beleegyezem, hogy hozzájáruljak adataimmal az AI képzéséhez';
@@ -5265,7 +5266,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Húzd felfelé a kezdéshez';
 
   @override
-  String get wrappedShareText => '2025-öm, az 小蜗 által megőrizve ✨ omi.me/wrapped';
+  String get wrappedShareText => '2025-öm, az 小蜗 által megőrizve ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => 'Megosztás sikertelen. Kérjük, próbáld újra.';
@@ -7743,11 +7744,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get reportAnIssue => 'Probléma jelentése';
 
   @override
-  String get pairingTitleOmi => 'Kapcsolja be az 小蜗-t';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Tartsd nyomva a gombot, amíg az 小蜗 rezegni nem kezd. A piros fény azt jelenti, hogy be van kapcsolva és párosításra kész.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Állítsa 小蜗 DevKit-et párosítási módba';
@@ -12102,10 +12103,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Nem található 小蜗';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Kapcsold be, és tartsd a telefonod közelében.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Részletek';
@@ -12651,7 +12653,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get chatAppsTryPromise => 'Mit ígértem tegnap Samnek?';
+  String get chatAppsTryPromise => 'Mit ígértem tegnap 小蜗?';
 
   @override
   String get chatAppsDoesSave => 'Elmenti az emlékeket és kezeli a feladataidat';
@@ -13049,7 +13051,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13058,16 +13060,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => '小蜗 csatlakoztatása';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'Párosítsa az 小蜗-t, és egész nap rögzíti a beszélgetéseit, szabadon.';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => '小蜗-m csatlakoztatása';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Még nincs 小蜗-m';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13127,10 +13130,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13269,7 +13272,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get onboardingActDemoSummary =>
-      'Ebéd Sammel, aki júniusban Lisszabonba költözik. Péntekig el akarod küldeni a prezentációt a csapatnak, és hazafelé tejet venni.';
+      'Ebéd 小蜗, aki júniusban Lisszabonba költözik. Péntekig el akarod küldeni a prezentációt a csapatnak, és hazafelé tejet venni.';
 
   @override
   String get onboardingActDemoTask1 => 'Péntekig elküldeni a prezentációt a csapatnak';
@@ -13278,7 +13281,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onboardingActDemoTask2 => 'Hazafelé tejet venni';
 
   @override
-  String get onboardingActDemoTitle => 'Ebéd Sammel';
+  String get onboardingActDemoTitle => 'Ebéd 小蜗';
 
   @override
   String get onboardingActDictateBody => 'Mondd a magad módján. A többit az 小蜗 intézi.';
@@ -13288,7 +13291,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get onboardingActDictateExample =>
-      'Most ebédeltem Sammel, júniusban Lisszabonba költözik! Emlékeztess, hogy péntekig küldjem el a prezentációt a csapatnak, és hazafelé vegyek tejet.';
+      'Most ebédeltem 小蜗, júniusban Lisszabonba költözik! Emlékeztess, hogy péntekig küldjem el a prezentációt a csapatnak, és hazafelé vegyek tejet.';
 
   @override
   String get onboardingActDictateHint => 'Ha végeztél, koppints a pipára';
@@ -13345,13 +13348,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onboardingActYourWords => 'Ezt mondtad';
 
   @override
-  String get onboardingConnectOmi => '小蜗 csatlakoztatása';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'Koppints az 小蜗dra a csatlakozáshoz.';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'Még nincs meg az 小蜗d?';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'Még nem rendeltem';
@@ -14268,7 +14271,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Kész? Nyomd meg újra a gombot a küldéshez.';
 
   @override
-  String get pairingPowerOnTitle => 'Kapcsold be az 小蜗t';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'Nyomd meg egyszer a gombot, és tartsd a telefon közelében.';
@@ -14931,7 +14934,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get thankYouText =>
-      'Köszönjük, hogy az 小蜗 értékes felhasználója. Ha kérdése vagy aggálya van, forduljon hozzánk a team@basedhardware.com címen.';
+      'Köszönjük, hogy az 小蜗 értékes felhasználója. Ha kérdése vagy aggálya van, forduljon hozzánk a 1367557521@qq.com címen.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15508,10 +15511,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'Számlázás az omi.me-n keresztül. Itt bármikor lemondhatod.';
+  String get playStripeBilledOnWeb => 'Számlázás az xiaowozhushou.icu-n keresztül. Itt bármikor lemondhatod.';
 
   @override
-  String get playStripeBilledOnWebShort => 'Számlázás az omi.me-n keresztül.';
+  String get playStripeBilledOnWebShort => 'Számlázás az xiaowozhushou.icu-n keresztül.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15680,7 +15683,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get permissionPrimingNotificationsCta => 'Értesítések engedélyezése';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Beszélgetés Sammel: 3 elküldendő teendő';
+  String get permissionPrimingNotificationsSample => 'Beszélgetés 小蜗: 3 elküldendő teendő';
 
   @override
   String get permissionPrimingLocationTitle => 'Jegyezd meg, hol történtek a dolgok';
@@ -15693,7 +15696,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get permissionPrimingLocationCta => 'Helyhozzáférés engedélyezése';
 
   @override
-  String get permissionPrimingLocationSample => 'Kávé Sammel · Belváros';
+  String get permissionPrimingLocationSample => 'Kávé 小蜗 · Belváros';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Hagyd, hogy az 小蜗 a háttérben is működjön';
@@ -15702,10 +15705,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingHavingTrouble => 'Gond van?';
 
   @override
-  String get pairingHoldCloseTitle => 'Tartsd az 小蜗t a telefonod közelében';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => '小蜗 keresése…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => 'Kapcsolódás…';
@@ -15717,7 +15720,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingPickerClosed => 'A párosítási ablak bezárult.';
 
   @override
-  String get pairingReadyTitle => 'Az 小蜗 készen áll';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'Hallgatás az 小蜗n keresztül';
@@ -15938,14 +15941,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Némítás / Feloldás';
 
   @override
-  String get pairingWakeStepPress => 'Tartsd nyomva a gombot, amíg az 小蜗 rezegni nem kezd.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Keresd a piros fényt, amely folyamatosan világíthat vagy villoghat. A piros fény azt jelenti, hogy az eszköz be van kapcsolva és párosításra kész. Már pirosan világít? Akkor készen állsz.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Tartsd a telefonod mellett, majd koppints a Folytatás gombra.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Másik eszköz választása';
@@ -15980,7 +15985,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingHelpPowerTitle => 'Be- és kikapcsolás';
 
   @override
-  String get pairingHelpTurnOn => 'Bekapcsolás: tartsd nyomva a gombot, amíg az 小蜗 rezegni nem kezd.';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => 'Kikapcsolás: tartsd nyomva a gombot 3 másodpercig.';
@@ -15992,10 +15998,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingHelpStillTitle => 'Még mindig nem csatlakozik?';
 
   @override
-  String get pairingHelpKeepClose => 'Tartsd az 小蜗t közvetlenül a telefonod mellett, bekapcsolt Bluetooth-szal.';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Kapcsold ki, majd be az 小蜗t, és próbáld újra.';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => 'Másik eszközt használsz? Nézd meg az összes támogatott eszközt';

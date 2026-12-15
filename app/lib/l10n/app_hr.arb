@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "Spoji svoj 小蜗 uređaj za pristup\npostavkama uređaja i prilagodbi",
+    "connectDeviceMessage": "Connect your headphones, hearing aid, or cochlear implant to use device settings and customization",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "Dijeljenje mojih 小蜗 statistike! (omi.me - tvoj AI asistent koji je uvijek dostupan)",
+    "shareStatsMessage": "Dijeljenje mojih 小蜗 statistike! (xiaowozhushou.icu - tvoj AI asistent koji je uvijek dostupan)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "Pribili 小蜗 uređaj",
+    "getOmiDevice": "Help & docs",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "Saznajte više na omi.me/training",
+    "learnMoreAtOmiTraining": "Saznajte više na xiaowozhushou.icu/training",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "Moj 2025, zapamćen od 小蜗ja ✨ omi.me/wrapped",
+    "wrappedShareText": "Moj 2025, zapamćen od 小蜗ja ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "Upari novi uređaj",
     "dontSeeYourDevice": "Vidite li svoj uređaj?",
     "reportAnIssue": "Prijavite problem",
-    "pairingTitleOmi": "Uključite 小蜗",
+    "pairingTitleOmi": "Connect a Bluetooth device",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "Drži gumb dok 小蜗 ne zavibrira. Crveno svjetlo znači da je uređaj uključen i spreman za uparivanje.",
+    "pairingDescOmi": "Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{Pronađen u 1 ranijem razgovoru} other{Pronađen u ranijim razgovorima: {count}}}",
     "speakerLabelText": "{part, select, likely{Vjerojatno} soundsLike{Zvuči kao {name}} notPerson{Nije {name}} alsoTitle{Je li ovo također {name}?} alsoBody{小蜗 je pronašao isti glas u ranijim razgovorima.} confirmed{Potvrdili ste ovu oznaku} other{Pregledaj}}",
     "speakerLabelTalkTime": "{duration} ovog glasa",
-    "findDeviceNoneTitle": "小蜗 nije pronađen",
-    "findDeviceNoneMessage": "Uključite ga i držite blizu telefona.",
+    "findDeviceNoneTitle": "No Bluetooth device found",
+    "findDeviceNoneMessage": "Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.",
     "startupFailedDetails": "Detalji",
     "couldNotLoadApiKeys": "Učitavanje API ključeva nije uspjelo.",
     "speakerTagPromptNoAction": "Ne…",
@@ -11236,7 +11236,7 @@
     "chatAppsWaitlistConfirmed": "Hvala. WhatsApp će se pojaviti ovdje kad bude spreman.",
     "chatAppsUseTelegramForNow": "Za sada koristi Telegram",
     "chatAppsCouldNotOpen": "Nije moguće otvoriti {app}. Provjeri je li instalirana i pokušaj ponovno.",
-    "chatAppsTryPromise": "Što sam jučer obećao Samu?",
+    "chatAppsTryPromise": "Što sam jučer obećao 小蜗?",
     "chatAppsDoesSave": "Sprema uspomene i upravlja tvojim zadacima",
     "chatAppsOnTheList": "Na popisu",
     "chatAppsNoChatsTitle": "Još nema razgovora",
@@ -11348,13 +11348,13 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "Povežite svoj 小蜗",
-    "firstCaptureConnectDescription": "Uparite svoj 小蜗 i on će cijeli dan snimati vaše razgovore bez ruku.",
-    "firstCaptureConnect": "Poveži moj 小蜗",
-    "firstCaptureNoDevice": "Još nemam 小蜗",
+    "firstCaptureConnectTitle": "Connect your Bluetooth device",
+    "firstCaptureConnectDescription": "小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.",
+    "firstCaptureConnect": "Connect my device",
+    "firstCaptureNoDevice": "Help & docs",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your device. Make sure it's on, in pairing mode, and close to your phone, then try again.",
+    "pairingBondRecovery": "Forget the device in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11411,13 +11411,13 @@
     "chatAppsOnWaitlist": "Na listi čekanja ste",
     "chatAppsWaitlistJoined": "Na listi čekanja ste. Javit ćemo vam kad bude mjesta.",
     "onboardingActCongratsTitle": "Sve je spremno, {name}",
-    "onboardingActDemoSummary": "Ručak sa Sam, koja se u lipnju seli u Lisabon. Želite poslati prezentaciju timu do petka i kupiti mlijeko na putu kući.",
+    "onboardingActDemoSummary": "Ručak sa 小蜗, koja se u lipnju seli u Lisabon. Želite poslati prezentaciju timu do petka i kupiti mlijeko na putu kući.",
     "onboardingActDemoTask1": "Poslati prezentaciju timu do petka",
     "onboardingActDemoTask2": "Kupiti mlijeko na putu kući",
-    "onboardingActDemoTitle": "Ručak sa Sam",
+    "onboardingActDemoTitle": "Ručak sa 小蜗",
     "onboardingActDictateBody": "Recite to na svoj način. 小蜗 se brine za ostalo.",
     "onboardingActDictateBodyOmi": "Samo pričajte. Vaš 小蜗 sluša.",
-    "onboardingActDictateExample": "Upravo sam ručao sa Sam, u lipnju se seli u Lisabon! Podsjeti me da pošaljem prezentaciju timu do petka i da kupim mlijeko na putu kući.",
+    "onboardingActDictateExample": "Upravo sam ručao sa 小蜗, u lipnju se seli u Lisabon! Podsjeti me da pošaljem prezentaciju timu do petka i da kupim mlijeko na putu kući.",
     "onboardingActDictateHint": "Dodirnite kvačicu kad završite",
     "onboardingActDictateTitle": "Ispričajte 小蜗ju svoj dan",
     "onboardingActIntro": "Isprobajmo 小蜗.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 je uhvatio vaše zadatke",
     "onboardingActWriting": "Sažimamo…",
     "onboardingActYourWords": "Evo što ste rekli",
-    "onboardingConnectOmi": "Povežite 小蜗",
-    "onboardingConnectTapToConnect": "Dodirnite svoj 小蜗 da biste se povezali.",
-    "onboardingNoOmiYet": "Još nemate 小蜗?",
+    "onboardingConnectOmi": "Connect a Bluetooth device",
+    "onboardingConnectTapToConnect": "Tap your device to connect.",
+    "onboardingNoOmiYet": "Need help connecting?",
     "onboardingOmiNotOrdered": "Još nisam naručio/la",
     "onboardingOmiOrdered": "Naručio/la sam ga",
     "onboardingPermissionTapToFix": "Dodirnite za popravak",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "Postavite pitanje",
     "deviceOnboardingAskNowSubtitle": "Recite naglas. 小蜗 sluša.",
     "deviceOnboardingPressAgainHint": "Gotovo? Pritisnite gumb ponovno za slanje.",
-    "pairingPowerOnTitle": "Uključite svoj 小蜗",
+    "pairingPowerOnTitle": "Turn on your device",
     "pairingPowerOnSubtitle": "Pritisnite gumb jednom i držite ga blizu telefona.",
     "walkthroughBackgroundRecordingNote": "To je to. 小蜗 će nastaviti snimati vaše razgovore u pozadini.",
     "recapInTheBackground": "U pozadini",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "Hvala vam što ste vrijedni korisnik 小蜗ja. Ako imate bilo koja pitanja ili zabrinute, slobodno nam napišite na team@basedhardware.com.",
+    "thankYouText": "Hvala vam što ste vrijedni korisnik 小蜗ja. Ako imate bilo koja pitanja ili zabrinute, slobodno nam napišite na 1367557521@qq.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "Iskoristi",
     "prepaidCodeRedeemed": "Kôd je iskorišten",
     "prepaidCodeResult": "{reason, select, invalid{Ovaj kôd nije valjan. Provjerite ga i pokušajte ponovno.} used{Ovaj kôd je već iskorišten.} expired{Ovaj kôd je istekao.} hasPlan{Već imate plan. Vaš kôd nije iskorišten. Iskoristite ga kada vam plan istekne.} notPrepaid{Ovaj kôd ne može se iskoristiti ovdje. Iskoristite ga kada odaberete plan.} notEligible{Ovaj kôd ne može se koristiti na ovom računu.} rateLimited{Previše pokušaja. Pokušajte kasnije.} other{Nešto nije u redu. Pokušajte ponovno.}}",
-    "playStripeBilledOnWeb": "Naplaćuje se putem omi.me. Otkažite ovdje bilo kada.",
-    "playStripeBilledOnWebShort": "Naplaćuje se putem omi.me.",
+    "playStripeBilledOnWeb": "Naplaćuje se putem xiaowozhushou.icu. Otkažite ovdje bilo kada.",
+    "playStripeBilledOnWebShort": "Naplaćuje se putem xiaowozhushou.icu.",
     "playStripePlanPaused": "Vaš plan {plan} je pauziran.",
     "firmwareNewestSupportedForDevice": "Tvoj uređaj je već na najnovijoj podržanoj verziji firmvera",
     "firmwareSyncRecordingsFirstTitle": "Prvo sinkroniziraj svoje snimke",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "Ovo je isključeno u postavkama. Uključite ga tamo da biste ga upotrebljavali.",
     "permissionPrimingLocationCta": "Dopusti pristup lokaciji",
     "pairingConnecting": "Povezivanje…",
-    "pairingLookingForOmi": "Traženje uređaja 小蜗…",
+    "pairingLookingForOmi": "Looking for Bluetooth devices…",
     "uploadsSafeOnPhone": "{count, plural, =1{1 snimka sigurna je na ovom telefonu. 小蜗 će automatski nastaviti pokušavati.} other{Snimke su sigurne na ovom telefonu. Broj snimki: {count}. 小蜗 će automatski nastaviti pokušavati.}}",
     "firstMemoryCouldNotStart": "小蜗 nije mogao početi slušati. Za sada možete preskočiti ovaj korak.",
     "playbackSpeedChange": "Promijeni brzinu na {speed}",
@@ -12219,7 +12219,7 @@
     "consentPromiseOpenSource": "小蜗 je otvorenog koda, pa svatko može provjeriti što radi.",
     "deviceCatchUpFromOmi": "s vašeg uređaja 小蜗",
     "localAudioKeepDays": "{days} dana",
-    "permissionPrimingNotificationsSample": "Vaš razgovor sa Samom: 3 podsjetnika za slanje",
+    "permissionPrimingNotificationsSample": "Vaš razgovor sa 小蜗: 3 podsjetnika za slanje",
     "firstMemoryListeningDevice": "Sluša putem uređaja 小蜗",
     "permissionPrimingBackgroundTitle": "Omogućite 小蜗ju rad u pozadini",
     "deviceAlsoCatchingUp": "prenosi se s vašeg uređaja 小蜗",
@@ -12229,7 +12229,7 @@
     "speakerTalkTime": "Vrijeme govora {duration}",
     "deviceSafeOnPhone": "sigurno na ovom telefonu",
     "firstMemoryFreeTalkHints": "Na primjer: na čemu radite, što radite u slobodno vrijeme ili koga ćete vidjeti ovaj tjedan.",
-    "pairingReadyTitle": "Vaš 小蜗 je spreman",
+    "pairingReadyTitle": "Your device is ready",
     "uploadsNotGoingThrough": "Prijenos ne uspijeva",
     "pairingAddDeviceHint": "Uključite uređaj i držite ga blizu telefona, a zatim dodirnite Dodaj uređaj.",
     "pairingAddDevice": "Dodaj uređaj",
@@ -12247,7 +12247,7 @@
     "localAudioKeepRecentConfirmAction": "Ukloni stariji audio",
     "firstMemoryMicrophoneNeeded": "小蜗ju je potreban mikrofon da bi vas čuo.",
     "firstMemoryAllowMicrophone": "Dopusti mikrofon",
-    "permissionPrimingLocationSample": "Kava sa Samom · Centar",
+    "permissionPrimingLocationSample": "Kava sa 小蜗 · Centar",
     "firstMemoryListeningPhone": "Sluša putem telefona",
     "permissionPrimingLocationTitle": "Zapamtite gdje su se stvari dogodile",
     "firstMemoryFreeTalkTitle": "Ispričajte 小蜗ju kako vam je prošao tjedan",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "小蜗 bilježi gdje se svaki razgovor dogodio kako biste ga kasnije mogli pronaći prema mjestu. To možete promijeniti u bilo kojem trenutku u postavkama.",
     "deviceOnboardingEndConversationSaved": "Spremljeno. Novi razgovor je započeo.",
     "permissionPrimingNotificationsCta": "Dopusti obavijesti",
-    "pairingHoldCloseTitle": "Držite 小蜗 blizu telefona",
+    "pairingHoldCloseTitle": "Keep the device close to your phone",
     "consentPromiseDeleteAnytime": "U bilo kojem trenutku možete obrisati bilo koji razgovor ili sve svoje podatke.",
     "permissionPrimingNotificationsTitle": "Primite obavijesti čim vaši podsjetnici budu spremni",
     "pairingConnected": "Povezano",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "Naprijed {seconds} sekundi",
     "voiceProfileNotesOnTheWay": "Vaše bilješke stižu na početni zaslon",
     "permissionPrimingNotificationsBody": "小蜗 šalje sažetke razgovora, podsjetnike za zadatke i odgovore iz vaših aplikacija. To možete promijeniti u bilo kojem trenutku u postavkama.",
-    "pairingWakeStepPress": "Drži gumb dok 小蜗 ne zavibrira.",
-    "pairingWakeStepLight": "Potraži crveno svjetlo, koje može stalno svijetliti ili treperiti. Crveno znači da je uređaj uključen i spreman za uparivanje. Već svijetli crveno? Spreman si.",
-    "pairingWakeStepClose": "Drži ga uz telefon, a zatim dodirni Nastavi.",
+    "pairingWakeStepPress": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
+    "pairingWakeStepLight": "小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.",
+    "pairingWakeStepClose": "Keep the device close to your phone, then tap Continue and pick it from the list.",
     "pairingChooseDifferentDevice": "Odaberi drugi uređaj",
     "pairingStillConnecting": "Povezivanje još traje… Provjeri svijetli li crveno svjetlo i nalazi li se uređaj tik uz telefon.",
     "pairingSwitchingDevice": "Zaustavljanje ovog uređaja…",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "Plavo: povezano s telefonom",
     "pairingHelpLightOff": "Nema svjetla: uređaj je isključen ili je baterija prazna. Puni ga nekoliko minuta.",
     "pairingHelpPowerTitle": "Uključivanje i isključivanje",
-    "pairingHelpTurnOn": "Uključivanje: drži gumb dok 小蜗 ne zavibrira.",
+    "pairingHelpTurnOn": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
     "pairingHelpTurnOff": "Isključivanje: drži gumb 3 sekunde.",
     "pairingHelpWaitAfterOff": "Upravo si ga isključio? Pričekaj nekoliko sekundi prije nego što ga ponovno uključiš.",
     "pairingHelpStillTitle": "I dalje se ne povezuje?",
-    "pairingHelpKeepClose": "Drži 小蜗 tik uz telefon i uključi Bluetooth.",
-    "pairingHelpRestart": "Isključi i ponovno uključi 小蜗, a zatim pokušaj ponovno.",
+    "pairingHelpKeepClose": "Keep the device right next to your phone, with Bluetooth on.",
+    "pairingHelpRestart": "Turn the device off and on again, then try again.",
     "pairingHelpOtherDevices": "Koristiš drugi uređaj? Pogledaj sve podržane uređaje",
     "connectAgentChatApps": "Aplikacije za chat",
     "connectClaudeTitle": "Poveži Claude",

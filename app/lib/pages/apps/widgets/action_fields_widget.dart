@@ -37,7 +37,7 @@ class ActionFieldsWidget extends StatelessWidget {
                         icon: FaIcon(FontAwesomeIcons.solidCircleQuestion, color: OmiColors.textTertiary, size: 18),
                         label: context.l10n.docs,
                         onPressed: () {
-                          launchUrl(Uri.parse('https://docs.omi.me/doc/developer/apps/Integrations'));
+                          launchUrl(Uri.parse('https://xiaowozhushou.icu/developers/'));
                         },
                       ),
                     ],

@@ -581,7 +581,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Conectează dispozitivul 小蜗 pentru a accesa\nsetările și personalizarea dispozitivului';
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Informații dispozitiv';
@@ -764,7 +764,8 @@ class AppLocalizationsRo extends AppLocalizations {
   String get upgrade => 'Actualizare';
 
   @override
-  String get shareStatsMessage => 'Împărtășesc statisticile mele 小蜗! (omi.me - asistentul tău AI mereu activ)';
+  String get shareStatsMessage =>
+      'Împărtășesc statisticile mele 小蜗! (xiaowozhushou.icu - asistentul tău AI mereu activ)';
 
   @override
   String get sharePeriodToday => 'Astăzi, 小蜗 a:';
@@ -3211,7 +3212,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get upgradeToPro => 'Actualizează la Omi Pro';
 
   @override
-  String get getOmiDevice => 'Obține dispozitiv 小蜗';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Se încarcă amintirile…';
@@ -4336,7 +4337,7 @@ class AppLocalizationsRo extends AppLocalizations {
       '• Datele tale ajută la îmbunătățirea modelelor AI\n• Sunt partajate doar date nesensibile';
 
   @override
-  String get learnMoreAtOmiTraining => 'Aflați mai multe la omi.me/training';
+  String get learnMoreAtOmiTraining => 'Aflați mai multe la xiaowozhushou.icu/training';
 
   @override
   String get agreeToContributeData => 'Înțeleg și sunt de acord să contribui cu datele mele pentru antrenarea AI';
@@ -5265,7 +5266,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Glisează în sus pentru a începe';
 
   @override
-  String get wrappedShareText => '2025-ul meu, amintit de 小蜗 ✨ omi.me/wrapped';
+  String get wrappedShareText => '2025-ul meu, amintit de 小蜗 ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => 'Partajarea a eșuat. Te rugăm să încerci din nou.';
@@ -7745,11 +7746,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String get reportAnIssue => 'Raportați o problemă';
 
   @override
-  String get pairingTitleOmi => 'Porniți 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Apasă butonul până când 小蜗 vibrează. O lumină roșie înseamnă că este pornit și gata de asociere.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Puneți 小蜗 DevKit în modul de asociere';
@@ -12111,10 +12112,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Niciun 小蜗 găsit';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Pornește-l și ține-l aproape de telefon.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Detalii';
@@ -12659,7 +12661,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get chatAppsTryPromise => 'Ce i-am promis lui Sam ieri?';
+  String get chatAppsTryPromise => 'Ce i-am promis lui 小蜗 ieri?';
 
   @override
   String get chatAppsDoesSave => 'Salvează amintiri și îți gestionează sarcinile';
@@ -13055,7 +13057,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13064,17 +13066,17 @@ class AppLocalizationsRo extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Conectează-ți 小蜗';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'Asociază-ți 小蜗 și va înregistra conversațiile tale hands-free, pe tot parcursul zilei.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Conectează-mi 小蜗';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Nu am încă un 小蜗';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13134,10 +13136,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13276,7 +13278,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get onboardingActDemoSummary =>
-      'Prânz cu Sam, care se mută la Lisabona în iunie. Vrei să trimiți prezentarea echipei până vineri și să iei lapte în drum spre casă.';
+      'Prânz cu 小蜗, care se mută la Lisabona în iunie. Vrei să trimiți prezentarea echipei până vineri și să iei lapte în drum spre casă.';
 
   @override
   String get onboardingActDemoTask1 => 'Trimite prezentarea echipei până vineri';
@@ -13285,7 +13287,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get onboardingActDemoTask2 => 'Ia lapte în drum spre casă';
 
   @override
-  String get onboardingActDemoTitle => 'Prânz cu Sam';
+  String get onboardingActDemoTitle => 'Prânz cu 小蜗';
 
   @override
   String get onboardingActDictateBody => 'Spune-o în felul tău. 小蜗 se ocupă de rest.';
@@ -13295,7 +13297,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get onboardingActDictateExample =>
-      'Tocmai am luat prânzul cu Sam, se mută la Lisabona în iunie! Amintește-mi să trimit prezentarea echipei până vineri și să iau lapte în drum spre casă.';
+      'Tocmai am luat prânzul cu 小蜗, se mută la Lisabona în iunie! Amintește-mi să trimit prezentarea echipei până vineri și să iau lapte în drum spre casă.';
 
   @override
   String get onboardingActDictateHint => 'Atinge bifa când ai terminat';
@@ -13352,13 +13354,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get onboardingActYourWords => 'Iată ce ai spus';
 
   @override
-  String get onboardingConnectOmi => 'Conectează 小蜗';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'Atinge 小蜗-ul tău pentru a te conecta.';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'Nu ai încă 小蜗?';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'Încă nu am comandat';
@@ -14276,7 +14278,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Gata? Apasă din nou butonul pentru a trimite.';
 
   @override
-  String get pairingPowerOnTitle => 'Pornește 小蜗';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'Apasă butonul o dată și ține-l aproape de telefon.';
@@ -14940,7 +14942,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get thankYouText =>
-      'Îți mulțumim că ești un utilizator valoros al 小蜗. Dacă ai întrebări sau nelămuriri, nu ezita să ne contactezi la team@basedhardware.com.';
+      'Îți mulțumim că ești un utilizator valoros al 小蜗. Dacă ai întrebări sau nelămuriri, nu ezita să ne contactezi la 1367557521@qq.com.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15519,10 +15521,10 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'Facturat prin omi.me. Anulează aici oricând.';
+  String get playStripeBilledOnWeb => 'Facturat prin xiaowozhushou.icu. Anulează aici oricând.';
 
   @override
-  String get playStripeBilledOnWebShort => 'Facturat prin omi.me.';
+  String get playStripeBilledOnWebShort => 'Facturat prin xiaowozhushou.icu.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15693,7 +15695,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get permissionPrimingNotificationsCta => 'Permite notificările';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Conversația ta cu Sam: 3 acțiuni de urmărire de trimis';
+  String get permissionPrimingNotificationsSample => 'Conversația ta cu 小蜗: 3 acțiuni de urmărire de trimis';
 
   @override
   String get permissionPrimingLocationTitle => 'Ține minte unde s-au întâmplat lucrurile';
@@ -15706,7 +15708,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get permissionPrimingLocationCta => 'Permite accesul la locație';
 
   @override
-  String get permissionPrimingLocationSample => 'Cafea cu Sam · Centru';
+  String get permissionPrimingLocationSample => 'Cafea cu 小蜗 · Centru';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Lasă 小蜗 să ruleze în fundal';
@@ -15715,10 +15717,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pairingHavingTrouble => 'Ai probleme?';
 
   @override
-  String get pairingHoldCloseTitle => 'Ține 小蜗 aproape de telefon';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'Se caută 小蜗…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => 'Se conectează…';
@@ -15730,7 +15732,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pairingPickerClosed => 'Fereastra de asociere a fost închisă.';
 
   @override
-  String get pairingReadyTitle => '小蜗 este gata';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'Ascultă prin 小蜗';
@@ -15953,14 +15955,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Dezactivează / Activează sunetul';
 
   @override
-  String get pairingWakeStepPress => 'Apasă butonul până când 小蜗 vibrează.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Caută o lumină roșie, continuă sau intermitentă. Roșu înseamnă că este pornit și gata de asociere. Lumina este deja roșie? Ești gata.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Ține-l lângă telefon, apoi atinge Continuă.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Alege alt dispozitiv';
@@ -15994,7 +15998,8 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pairingHelpPowerTitle => 'Pornirea și oprirea';
 
   @override
-  String get pairingHelpTurnOn => 'Pornire: apasă butonul până când 小蜗 vibrează.';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => 'Oprire: ține apăsat butonul timp de 3 secunde.';
@@ -16006,10 +16011,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pairingHelpStillTitle => 'Tot nu se conectează?';
 
   @override
-  String get pairingHelpKeepClose => 'Ține 小蜗 chiar lângă telefon, cu Bluetooth pornit.';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Oprește și repornește 小蜗, apoi încearcă din nou.';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => 'Folosești alt dispozitiv? Vezi toate dispozitivele compatibile';

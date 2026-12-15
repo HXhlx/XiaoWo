@@ -381,10 +381,7 @@ class _FoundDevicesState extends State<FoundDevices> with WidgetsBindingObserver
               if (provider.isConnected)
                 Text(
                   () {
-                    final sameNameCount = provider.visibleDeviceList.where((d) => d.name == provider.deviceName).length;
-                    return sameNameCount > 1
-                        ? '${provider.deviceName} (${BtDevice.shortId(provider.deviceId)})'
-                        : provider.deviceName;
+                    return BtDevice.displayLabel(provider.deviceName, provider.deviceId);
                   }(),
                   textAlign: TextAlign.center,
                   style: OmiType.body.copyWith(fontWeight: FontWeight.w500),
@@ -436,10 +433,7 @@ class _FoundDevicesState extends State<FoundDevices> with WidgetsBindingObserver
     return (provider.visibleDeviceList.mapIndexed((index, device) {
       bool isConnecting = provider.connectingToDeviceId == device.id;
 
-      final label = () {
-        final sameNameCount = provider.visibleDeviceList.where((d) => d.name == device.name).length;
-        return sameNameCount > 1 ? '${device.name} (${device.getShortId()})' : device.name;
-      }();
+      final label = device.displayName;
       final onTap = !provider.isClicked
           ? () async {
               OmiHaptics.selection();

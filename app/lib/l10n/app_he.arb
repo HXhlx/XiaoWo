@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "התחבר לעצמך 小蜗 כדי לגשת\nלהגדרות מכשיר וקילוף",
+    "connectDeviceMessage": "Connect your headphones, hearing aid, or cochlear implant to use device settings and customization",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "שיתוף הסטטיסטיקה שלי של 小蜗! (omi.me - העוזר AI שלך שתמיד פועל)",
+    "shareStatsMessage": "שיתוף הסטטיסטיקה שלי של 小蜗! (xiaowozhushou.icu - העוזר AI שלך שתמיד פועל)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "קנה מכשיר 小蜗",
+    "getOmiDevice": "Help & docs",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "למד עוד בכתובת omi.me/training",
+    "learnMoreAtOmiTraining": "למד עוד בכתובת xiaowozhushou.icu/training",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "ה-2025 שלי, זכור על ידי 小蜗 ✨ omi.me/wrapped",
+    "wrappedShareText": "ה-2025 שלי, זכור על ידי 小蜗 ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "חבר התקן חדש",
     "dontSeeYourDevice": "לא רואה את ההתקן שלך?",
     "reportAnIssue": "דווח על בעיה",
-    "pairingTitleOmi": "הפעל את 小蜗",
+    "pairingTitleOmi": "Connect a Bluetooth device",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "לחץ על הכפתור עד ש-小蜗 ירטוט. נורה אדומה פירושה שהמכשיר מופעל ומוכן לצימוד.",
+    "pairingDescOmi": "Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{נמצא בשיחה קודמת אחת} other{נמצא ב-{count} שיחות קודמות}}",
     "speakerLabelText": "{part, select, likely{סביר} soundsLike{נשמע כמו {name}} notPerson{לא {name}} alsoTitle{האם זה גם {name}?} alsoBody{小蜗 מצא את אותו קול בשיחות קודמות.} confirmed{אישרת את התווית הזו} other{סקירה}}",
     "speakerLabelTalkTime": "{duration} מהקול הזה",
-    "findDeviceNoneTitle": "לא נמצא 小蜗",
-    "findDeviceNoneMessage": "הפעילו אותו והחזיקו אותו ליד הטלפון.",
+    "findDeviceNoneTitle": "No Bluetooth device found",
+    "findDeviceNoneMessage": "Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.",
     "startupFailedDetails": "פרטים",
     "couldNotLoadApiKeys": "לא ניתן לטעון את מפתחות ה-API.",
     "speakerTagPromptNoAction": "לא…",
@@ -11348,13 +11348,13 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "חבר את 小蜗 שלך",
-    "firstCaptureConnectDescription": "חבר את 小蜗 כדי לתעד שיחות ללא ידיים, כל היום.",
-    "firstCaptureConnect": "חבר את 小蜗 שלי",
-    "firstCaptureNoDevice": "אין לי 小蜗 עדיין",
+    "firstCaptureConnectTitle": "Connect your Bluetooth device",
+    "firstCaptureConnectDescription": "小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.",
+    "firstCaptureConnect": "Connect my device",
+    "firstCaptureNoDevice": "Help & docs",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your device. Make sure it's on, in pairing mode, and close to your phone, then try again.",
+    "pairingBondRecovery": "Forget the device in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 תפס את המשימות שלך",
     "onboardingActWriting": "מסכם…",
     "onboardingActYourWords": "זה מה שאמרת",
-    "onboardingConnectOmi": "חיבור 小蜗",
-    "onboardingConnectTapToConnect": "הקש על ה-小蜗 שלך כדי להתחבר.",
-    "onboardingNoOmiYet": "עדיין אין לכם 小蜗?",
+    "onboardingConnectOmi": "Connect a Bluetooth device",
+    "onboardingConnectTapToConnect": "Tap your device to connect.",
+    "onboardingNoOmiYet": "Need help connecting?",
     "onboardingOmiNotOrdered": "עוד לא הזמנתי",
     "onboardingOmiOrdered": "הזמנתי",
     "onboardingPermissionTapToFix": "הקישו לתיקון",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "שאל את השאלה שלך",
     "deviceOnboardingAskNowSubtitle": "אמור זאת בקול. 小蜗 מקשיב.",
     "deviceOnboardingPressAgainHint": "סיימת? לחץ שוב על הכפתור כדי לשלוח.",
-    "pairingPowerOnTitle": "הפעל את ה‑小蜗",
+    "pairingPowerOnTitle": "Turn on your device",
     "pairingPowerOnSubtitle": "לחץ פעם אחת על הכפתור והשאר אותו קרוב לטלפון.",
     "walkthroughBackgroundRecordingNote": "זהו. 小蜗 ימשיך להקליט את השיחות שלך ברקע.",
     "recapInTheBackground": "ברקע",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "תודה על היותך משתמש מוערך של 小蜗. אם יש לך שאלות או חששות, אתה מוזמן לפנות אלינו ל-team@basedhardware.com.",
+    "thankYouText": "תודה על היותך משתמש מוערך של 小蜗. אם יש לך שאלות או חששות, אתה מוזמן לפנות אלינו ל-1367557521@qq.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "מימוש",
     "prepaidCodeRedeemed": "הקוד מומש",
     "prepaidCodeResult": "{reason, select, invalid{הקוד הזה אינו תקף. בדקו אותו ונסו שוב.} used{הקוד הזה כבר נוצל.} expired{תוקף הקוד הזה פג.} hasPlan{כבר יש לכם תוכנית. הקוד שלכם לא נוצל. ממשו אותו כשהתוכנית שלכם תסתיים.} notPrepaid{לא ניתן לממש את הקוד הזה כאן. השתמשו בו כשתבחרו תוכנית.} notEligible{לא ניתן להשתמש בקוד הזה בחשבון הזה.} rateLimited{יותר מדי ניסיונות. נסו שוב מאוחר יותר.} other{משהו השתבש. נסו שוב.}}",
-    "playStripeBilledOnWeb": "החיוב מתבצע דרך omi.me. אפשר לבטל כאן בכל עת.",
-    "playStripeBilledOnWebShort": "החיוב מתבצע דרך omi.me.",
+    "playStripeBilledOnWeb": "החיוב מתבצע דרך xiaowozhushou.icu. אפשר לבטל כאן בכל עת.",
+    "playStripeBilledOnWebShort": "החיוב מתבצע דרך xiaowozhushou.icu.",
     "playStripePlanPaused": "התוכנית {plan} שלך מושהית.",
     "firmwareNewestSupportedForDevice": "המכשיר שלך כבר נמצא בגרסת הקושחה החדשה ביותר הנתמכת עבורו",
     "firmwareSyncRecordingsFirstTitle": "סנכרן תחילה את ההקלטות שלך",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "האפשרות הזו כבויה בהגדרות. כדי להשתמש בה, הפעילו אותה שם.",
     "permissionPrimingLocationCta": "אישור גישה למיקום",
     "pairingConnecting": "מתחבר…",
-    "pairingLookingForOmi": "מחפש את 小蜗 שלכם…",
+    "pairingLookingForOmi": "Looking for Bluetooth devices…",
     "uploadsSafeOnPhone": "{count, plural, =1{הקלטה אחת בטוחה בטלפון הזה. 小蜗 ממשיך לנסות אוטומטית.} other{{count} הקלטות בטוחות בטלפון הזה. 小蜗 ממשיך לנסות אוטומטית.}}",
     "firstMemoryCouldNotStart": "小蜗 לא הצליח להתחיל להקשיב. אפשר לדלג על כך כרגע.",
     "playbackSpeedChange": "שינוי המהירות ל־{speed}",
@@ -12219,7 +12219,7 @@
     "consentPromiseOpenSource": "小蜗 הוא בקוד פתוח, כך שכל אחד יכול לבדוק מה הוא עושה.",
     "deviceCatchUpFromOmi": "מה-小蜗 שלכם",
     "localAudioKeepDays": "{days} ימים",
-    "permissionPrimingNotificationsSample": "השיחה שלכם עם Sam: 3 פעולות המשך לשליחה",
+    "permissionPrimingNotificationsSample": "השיחה שלכם עם 小蜗: 3 פעולות המשך לשליחה",
     "firstMemoryListeningDevice": "מקשיב דרך 小蜗",
     "permissionPrimingBackgroundTitle": "השאירו את 小蜗 פעיל ברקע",
     "deviceAlsoCatchingUp": "מועבר מה-小蜗 שלכם",
@@ -12229,7 +12229,7 @@
     "speakerTalkTime": "זמן דיבור {duration}",
     "deviceSafeOnPhone": "בטוח בטלפון הזה",
     "firstMemoryFreeTalkHints": "לדוגמה: על מה אתם עובדים, מה אתם אוהבים לעשות או את מי תפגשו השבוע.",
-    "pairingReadyTitle": "ה-小蜗 שלכם מוכן",
+    "pairingReadyTitle": "Your device is ready",
     "uploadsNotGoingThrough": "ההעלאות לא מצליחות",
     "pairingAddDeviceHint": "הפעילו את המכשיר והחזיקו אותו קרוב לטלפון, ואז הקישו על הוספת מכשיר.",
     "pairingAddDevice": "הוספת מכשיר",
@@ -12247,7 +12247,7 @@
     "localAudioKeepRecentConfirmAction": "הסרת שמע ישן",
     "firstMemoryMicrophoneNeeded": "小蜗 זקוק למיקרופון כדי לשמוע אתכם.",
     "firstMemoryAllowMicrophone": "אישור גישה למיקרופון",
-    "permissionPrimingLocationSample": "קפה עם Sam · מרכז העיר",
+    "permissionPrimingLocationSample": "קפה עם 小蜗 · מרכז העיר",
     "firstMemoryListeningPhone": "מקשיב דרך הטלפון",
     "permissionPrimingLocationTitle": "זכרו איפה הדברים קרו",
     "firstMemoryFreeTalkTitle": "ספרו ל-小蜗 על השבוע שלכם",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "小蜗 מתעד איפה כל שיחה התקיימה, כדי שתוכלו למצוא אותה בהמשך לפי המקום. אפשר לשנות זאת בכל עת בהגדרות.",
     "deviceOnboardingEndConversationSaved": "נשמר. שיחה חדשה התחילה.",
     "permissionPrimingNotificationsCta": "אישור התראות",
-    "pairingHoldCloseTitle": "החזיקו את 小蜗 קרוב לטלפון",
+    "pairingHoldCloseTitle": "Keep the device close to your phone",
     "consentPromiseDeleteAnytime": "אפשר למחוק כל שיחה או את כל הנתונים שלכם בכל עת.",
     "permissionPrimingNotificationsTitle": "קבלו את העדכונים שלכם מיד כשהם מוכנים",
     "pairingConnected": "מחובר",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "{seconds} שניות קדימה",
     "voiceProfileNotesOnTheWay": "ההערות שלכם בדרך למסך הבית",
     "permissionPrimingNotificationsBody": "小蜗 שולח סיכומי שיחות, תזכורות למשימות ותשובות מהאפליקציות שלכם. אפשר לשנות זאת בכל עת בהגדרות.",
-    "pairingWakeStepPress": "לחץ על הכפתור עד ש-小蜗 ירטוט.",
-    "pairingWakeStepLight": "חפש נורה אדומה, קבועה או מהבהבת. אדום פירושו שהמכשיר מופעל ומוכן לצימוד. הנורה כבר אדומה? אפשר להמשיך.",
-    "pairingWakeStepClose": "החזק אותו ליד הטלפון שלך ואז הקש על המשך.",
+    "pairingWakeStepPress": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
+    "pairingWakeStepLight": "小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.",
+    "pairingWakeStepClose": "Keep the device close to your phone, then tap Continue and pick it from the list.",
     "pairingChooseDifferentDevice": "בחירת מכשיר אחר",
     "pairingStillConnecting": "החיבור עדיין מתבצע… בדוק שהנורה אדומה ושהמכשיר ממש ליד הטלפון שלך.",
     "pairingSwitchingDevice": "עוצר את המכשיר הזה…",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "כחול: מחובר לטלפון שלך",
     "pairingHelpLightOff": "אין אור: המכשיר כבוי או שהסוללה התרוקנה. טען אותו במשך כמה דקות.",
     "pairingHelpPowerTitle": "הפעלה וכיבוי",
-    "pairingHelpTurnOn": "הפעלה: לחץ על הכפתור עד ש-小蜗 ירטוט.",
+    "pairingHelpTurnOn": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
     "pairingHelpTurnOff": "כיבוי: לחץ לחיצה ממושכת על הכפתור במשך 3 שניות.",
     "pairingHelpWaitAfterOff": "כיבית אותו עכשיו? המתן כמה שניות לפני שתפעיל אותו שוב.",
     "pairingHelpStillTitle": "עדיין לא מתחבר?",
-    "pairingHelpKeepClose": "החזק את 小蜗 ממש ליד הטלפון שלך, כשה-Bluetooth מופעל.",
-    "pairingHelpRestart": "כבה את 小蜗 והפעל אותו שוב, ואז נסה שוב.",
+    "pairingHelpKeepClose": "Keep the device right next to your phone, with Bluetooth on.",
+    "pairingHelpRestart": "Turn the device off and on again, then try again.",
     "pairingHelpOtherDevices": "משתמש במכשיר אחר? הצג את כל המכשירים הנתמכים",
     "connectAgentChatApps": "אפליקציות צ'אט",
     "connectClaudeTitle": "חיבור ל-Claude",

@@ -4,14 +4,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/pages/settings/settings_destinations.dart';
 
 void main() {
-  test('help center opens in the app language when it has one', () {
-    expect(helpCenterUrl(const Locale('de')).toString(), 'https://help.omi.me/de/');
-    expect(helpCenterUrl(const Locale('zh')).toString(), 'https://help.omi.me/zh-CN/');
-    expect(helpCenterUrl(const Locale('no')).toString(), 'https://help.omi.me/nb/');
-  });
-
-  test('languages the help center lacks fall back to English', () {
-    expect(helpCenterUrl(const Locale('kn')).toString(), 'https://help.omi.me/en/');
-    expect(helpCenterUrl(const Locale('en', 'US')).toString(), 'https://help.omi.me/en/');
+  test('help center points at this project site, never the upstream help host', () {
+    // 2026-12-16 owner decision: upstream omi links must not appear in user-facing UI.
+    for (final locale in [
+      const Locale('de'),
+      const Locale('zh'),
+      const Locale('no'),
+      const Locale('kn'),
+      const Locale('en', 'US'),
+    ]) {
+      final url = helpCenterUrl(locale).toString();
+      expect(url.startsWith('https://xiaowozhushou.icu/'), isTrue, reason: url);
+      expect(url.contains('omi.me'), isFalse, reason: url);
+    }
   });
 }

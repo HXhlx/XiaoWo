@@ -11,6 +11,7 @@ import 'package:omi/providers/user_provider.dart';
 import 'package:omi/pages/onboarding/variants/yinka/widgets/onboarding_plain_step.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
+import 'package:omi/utils/language_display_names.dart';
 import 'package:omi/utils/logger.dart';
 
 class PrimaryLanguageWidget extends StatefulWidget {
@@ -64,7 +65,9 @@ class _LanguageSelectorWidgetState extends State<LanguageSelectorWidget> {
         filteredLanguages = List.from(languages);
       } else {
         filteredLanguages = languages.where((lang) {
-          return lang.key.toLowerCase().contains(searchQuery) || lang.value.toLowerCase().contains(searchQuery);
+          return nativeLanguageName(lang.value, fallback: lang.key).toLowerCase().contains(searchQuery) ||
+              lang.key.toLowerCase().contains(searchQuery) ||
+              lang.value.toLowerCase().contains(searchQuery);
         }).toList();
       }
 
@@ -98,7 +101,7 @@ class _LanguageSelectorWidgetState extends State<LanguageSelectorWidget> {
                       final language = filteredLanguages[index];
                       final isSelected = currentSelectedLanguage == language.value;
                       return ListTile(
-                        title: Text(language.key, style: OmiType.body),
+                        title: Text(nativeLanguageName(language.value, fallback: language.key), style: OmiType.body),
                         trailing: isSelected ? Icon(Icons.check_circle, color: OmiColors.accent) : null,
                         selected: isSelected,
                         selectedTileColor: OmiColors.surface2,
@@ -106,7 +109,8 @@ class _LanguageSelectorWidgetState extends State<LanguageSelectorWidget> {
                         // Picking a language is the answer: it selects and closes the picker.
                         onTap: () {
                           OmiHaptics.selection();
-                          widget.onLanguageSelected(language.value, language.key);
+                          widget.onLanguageSelected(
+                              language.value, nativeLanguageName(language.value, fallback: language.key));
                           Navigator.of(context).pop();
                         },
                       );
@@ -137,8 +141,9 @@ class _PrimaryLanguageWidgetState extends State<PrimaryLanguageWidget> {
           selectedLanguage = savedLanguage;
           // Find the language name for the saved language code
           try {
-            selectedLanguageName =
-                homeProvider.availableLanguages.entries.firstWhere((entry) => entry.value == savedLanguage).key;
+            final savedEntry =
+                homeProvider.availableLanguages.entries.firstWhere((entry) => entry.value == savedLanguage);
+            selectedLanguageName = nativeLanguageName(savedEntry.value, fallback: savedEntry.key);
           } catch (e) {
             // If language not found in the map, just use the code
             selectedLanguageName = savedLanguage;
@@ -166,7 +171,7 @@ class _PrimaryLanguageWidgetState extends State<PrimaryLanguageWidget> {
         if (availableCode == languageCode || availableCode.startsWith('$languageCode-')) {
           setState(() {
             selectedLanguage = entry.value;
-            selectedLanguageName = entry.key;
+            selectedLanguageName = nativeLanguageName(entry.value, fallback: entry.key);
           });
           Logger.debug('Auto-selected language: ${entry.key} (${entry.value})');
           return;

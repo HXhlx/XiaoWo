@@ -580,7 +580,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deviceNotConnected => 'Thiết bị chưa kết nối';
 
   @override
-  String get connectDeviceMessage => 'Kết nối thiết bị 小蜗 của bạn để truy cập\ncài đặt thiết bị và tùy chỉnh';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Thông tin thiết bị';
@@ -763,7 +764,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get upgrade => 'Nâng cấp';
 
   @override
-  String get shareStatsMessage => 'Chia sẻ thống kê 小蜗 của tôi! (omi.me - trợ lý AI luôn bên bạn)';
+  String get shareStatsMessage => 'Chia sẻ thống kê 小蜗 của tôi! (xiaowozhushou.icu - trợ lý AI luôn bên bạn)';
 
   @override
   String get sharePeriodToday => 'Hôm nay, 小蜗 đã:';
@@ -3203,7 +3204,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get upgradeToPro => 'Nâng cấp lên Omi Pro';
 
   @override
-  String get getOmiDevice => 'Nhận Thiết bị 小蜗';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Đang tải ký ức…';
@@ -4322,7 +4323,7 @@ class AppLocalizationsVi extends AppLocalizations {
       '• Dữ liệu của bạn giúp cải thiện các mô hình AI\n• Chỉ chia sẻ dữ liệu không nhạy cảm';
 
   @override
-  String get learnMoreAtOmiTraining => 'Tìm hiểu thêm tại omi.me/training';
+  String get learnMoreAtOmiTraining => 'Tìm hiểu thêm tại xiaowozhushou.icu/training';
 
   @override
   String get agreeToContributeData => 'Tôi hiểu và đồng ý đóng góp dữ liệu của mình để huấn luyện AI';
@@ -5248,7 +5249,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Vuốt lên để bắt đầu';
 
   @override
-  String get wrappedShareText => 'Năm 2025 của tôi, được 小蜗 ghi nhớ ✨ omi.me/wrapped';
+  String get wrappedShareText => 'Năm 2025 của tôi, được 小蜗 ghi nhớ ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => 'Chia sẻ thất bại. Vui lòng thử lại.';
@@ -7710,10 +7711,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reportAnIssue => 'Báo cáo sự cố';
 
   @override
-  String get pairingTitleOmi => 'Bật 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
-  String get pairingDescOmi => 'Nhấn nút cho đến khi 小蜗 rung. Đèn đỏ nghĩa là thiết bị đang bật và sẵn sàng ghép nối.';
+  String get pairingDescOmi =>
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Đặt 小蜗 DevKit vào chế độ ghép nối';
@@ -12055,10 +12057,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Không tìm thấy 小蜗';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Hãy bật thiết bị và giữ gần điện thoại của bạn.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Chi tiết';
@@ -12602,7 +12605,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get chatAppsTryPromise => 'Hôm qua tôi đã hứa gì với Sam?';
+  String get chatAppsTryPromise => 'Hôm qua tôi đã hứa gì với 小蜗?';
 
   @override
   String get chatAppsDoesSave => 'Lưu ký ức và quản lý công việc của bạn';
@@ -12998,7 +13001,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13007,17 +13010,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Kết nối 小蜗 của bạn';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'Ghép nối 小蜗 của bạn và thiết bị sẽ ghi lại cuộc trò chuyện của bạn rảnh tay, cả ngày.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Kết nối 小蜗 của tôi';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Tôi chưa có 小蜗';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13077,10 +13080,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13219,7 +13222,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onboardingActDemoSummary =>
-      'Ăn trưa với Sam, người sẽ chuyển đến Lisbon vào tháng Sáu. Bạn muốn gửi bản trình bày cho nhóm trước thứ Sáu và mua sữa trên đường về.';
+      'Ăn trưa với 小蜗, người sẽ chuyển đến Lisbon vào tháng Sáu. Bạn muốn gửi bản trình bày cho nhóm trước thứ Sáu và mua sữa trên đường về.';
 
   @override
   String get onboardingActDemoTask1 => 'Gửi slide cho nhóm trước thứ Sáu';
@@ -13228,7 +13231,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingActDemoTask2 => 'Mua sữa trên đường về nhà';
 
   @override
-  String get onboardingActDemoTitle => 'Ăn trưa với Sam';
+  String get onboardingActDemoTitle => 'Ăn trưa với 小蜗';
 
   @override
   String get onboardingActDictateBody => 'Cứ nói theo cách của bạn. 小蜗 lo phần còn lại.';
@@ -13238,7 +13241,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onboardingActDictateExample =>
-      'Vừa ăn trưa với Sam, tháng Sáu cô ấy chuyển đến Lisbon! Nhắc mình gửi slide cho nhóm trước thứ Sáu, và mua sữa trên đường về nhà.';
+      'Vừa ăn trưa với 小蜗, tháng Sáu cô ấy chuyển đến Lisbon! Nhắc mình gửi slide cho nhóm trước thứ Sáu, và mua sữa trên đường về nhà.';
 
   @override
   String get onboardingActDictateHint => 'Nhấn dấu tích khi bạn nói xong';
@@ -13295,13 +13298,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingActYourWords => 'Đây là những gì bạn nói';
 
   @override
-  String get onboardingConnectOmi => 'Kết nối 小蜗';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'Chạm vào 小蜗 của bạn để kết nối.';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'Bạn chưa có 小蜗?';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'Chưa đặt hàng';
@@ -14214,7 +14217,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Xong chưa? Nhấn nút lần nữa để gửi.';
 
   @override
-  String get pairingPowerOnTitle => 'Bật 小蜗 của bạn';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'Nhấn nút một lần và giữ gần điện thoại.';
@@ -14877,7 +14880,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get thankYouText =>
-      'Cảm ơn bạn đã là người dùng quý giá của 小蜗. Nếu bạn có bất kỳ câu hỏi hoặc lo ngại nào, hãy liên hệ với chúng tôi tại team@basedhardware.com.';
+      'Cảm ơn bạn đã là người dùng quý giá của 小蜗. Nếu bạn có bất kỳ câu hỏi hoặc lo ngại nào, hãy liên hệ với chúng tôi tại 1367557521@qq.com.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15455,10 +15458,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'Thanh toán qua omi.me. Hủy tại đây bất cứ lúc nào.';
+  String get playStripeBilledOnWeb => 'Thanh toán qua xiaowozhushou.icu. Hủy tại đây bất cứ lúc nào.';
 
   @override
-  String get playStripeBilledOnWebShort => 'Thanh toán qua omi.me.';
+  String get playStripeBilledOnWebShort => 'Thanh toán qua xiaowozhushou.icu.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15629,7 +15632,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get permissionPrimingNotificationsCta => 'Cho phép thông báo';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Đoạn chat với Sam: 3 tin nhắn cần gửi tiếp';
+  String get permissionPrimingNotificationsSample => 'Đoạn chat với 小蜗: 3 tin nhắn cần gửi tiếp';
 
   @override
   String get permissionPrimingLocationTitle => 'Ghi nhớ nơi mọi việc diễn ra';
@@ -15642,7 +15645,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get permissionPrimingLocationCta => 'Cho phép vị trí';
 
   @override
-  String get permissionPrimingLocationSample => 'Cà phê với Sam · Trung tâm thành phố';
+  String get permissionPrimingLocationSample => 'Cà phê với 小蜗 · Trung tâm thành phố';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Để 小蜗 tiếp tục chạy trong nền';
@@ -15651,10 +15654,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairingHavingTrouble => 'Bạn gặp sự cố?';
 
   @override
-  String get pairingHoldCloseTitle => 'Giữ 小蜗 gần điện thoại';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'Đang tìm 小蜗 của bạn…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => 'Đang kết nối…';
@@ -15666,7 +15669,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairingPickerClosed => 'Đã đóng cửa sổ ghép nối.';
 
   @override
-  String get pairingReadyTitle => '小蜗 của bạn đã sẵn sàng';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'Đang nghe qua 小蜗';
@@ -15885,14 +15888,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Tắt / Bật tiếng';
 
   @override
-  String get pairingWakeStepPress => 'Nhấn nút cho đến khi 小蜗 rung.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Tìm đèn đỏ, sáng liên tục hoặc nhấp nháy. Đèn đỏ nghĩa là thiết bị đang bật và sẵn sàng ghép nối. Đèn đã đỏ rồi? Vậy là xong.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Đặt thiết bị ngay cạnh điện thoại, rồi nhấn Tiếp tục.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Chọn thiết bị khác';
@@ -15926,7 +15931,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairingHelpPowerTitle => 'Bật và tắt thiết bị';
 
   @override
-  String get pairingHelpTurnOn => 'Để bật: nhấn nút cho đến khi 小蜗 rung.';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => 'Để tắt: nhấn giữ nút trong 3 giây.';
@@ -15938,10 +15944,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairingHelpStillTitle => 'Vẫn không kết nối được?';
 
   @override
-  String get pairingHelpKeepClose => 'Đặt 小蜗 ngay cạnh điện thoại và bật Bluetooth.';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Tắt rồi bật lại 小蜗, sau đó thử lại.';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => 'Bạn đang dùng thiết bị khác? Xem tất cả thiết bị được hỗ trợ';

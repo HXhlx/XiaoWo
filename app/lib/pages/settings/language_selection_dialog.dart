@@ -9,6 +9,7 @@ import 'package:omi/providers/user_provider.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/alerts/app_snackbar.dart';
 import 'package:omi/utils/l10n_extensions.dart';
+import 'package:omi/utils/language_display_names.dart';
 
 /// Asks for the primary language (the one language setting; docs/ux-contract.md §12).
 ///
@@ -92,7 +93,10 @@ class _PrimaryLanguagePickerState extends State<_PrimaryLanguagePicker> {
       _filtered = q.isEmpty
           ? _languages
           : _languages
-              .where((lang) => lang.key.toLowerCase().contains(q) || lang.value.toLowerCase().contains(q))
+              .where((lang) =>
+                  nativeLanguageName(lang.value, fallback: lang.key).toLowerCase().contains(q) ||
+                  lang.key.toLowerCase().contains(q) ||
+                  lang.value.toLowerCase().contains(q))
               .toList();
     });
   }
@@ -165,7 +169,7 @@ class _PrimaryLanguagePickerState extends State<_PrimaryLanguagePicker> {
                     final language = _filtered[index];
                     final isSelected = _selected == language.value;
                     return ListTile(
-                      title: Text(language.key, style: OmiType.body),
+                      title: Text(nativeLanguageName(language.value, fallback: language.key), style: OmiType.body),
                       trailing: isSelected ? Icon(Icons.check_circle, color: OmiColors.textPrimary) : null,
                       selected: isSelected,
                       selectedTileColor: OmiColors.surface2,
@@ -177,7 +181,7 @@ class _PrimaryLanguagePickerState extends State<_PrimaryLanguagePicker> {
                           _selectedName = null;
                         } else {
                           _selected = language.value;
-                          _selectedName = language.key;
+                          _selectedName = nativeLanguageName(language.value, fallback: language.key);
                         }
                       }),
                     );

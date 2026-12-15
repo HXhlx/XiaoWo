@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
 /// The link printed on the share cards. Part of the card art (a brand URL), so it is not translated.
-const String _wrappedUrl = 'omi.me/wrapped';
+const String _wrappedUrl = 'xiaowozhushou.icu';
 
 // Bold color palette - matching wrapped_2025_page.dart
 class WrappedColors {

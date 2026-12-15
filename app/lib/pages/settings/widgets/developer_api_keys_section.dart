@@ -15,7 +15,7 @@ import 'package:omi/utils/l10n_extensions.dart';
 class DeveloperApiKeysSection extends StatelessWidget {
   const DeveloperApiKeysSection({super.key});
 
-  static const _docsUrl = 'https://docs.omi.me/doc/developer/api';
+  static const _docsUrl = 'https://xiaowozhushou.icu/developers/';
 
   Widget _card(Widget child) {
     return DecoratedBox(

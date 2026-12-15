@@ -581,7 +581,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get deviceNotConnected => 'சாதனம் இணைக்கப்படவில்லை';
 
   @override
-  String get connectDeviceMessage => 'உங்கள் 小蜗 சாதனத்தை இணைக்கவும் அணுகல் மற்றும் தனிப்பயனாக்கல் என்ற சாதன அமைப்புகள்';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'சாதன தகவல்';
@@ -764,7 +765,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get upgrade => 'மேம்படுத்தவும்';
 
   @override
-  String get shareStatsMessage => 'என் 小蜗 புள்ளிவிவரங்கள் பகிர்ந்து! (omi.me - உங்கள் எப்போதும் AI সहায়ক)';
+  String get shareStatsMessage => 'என் 小蜗 புள்ளிவிவரங்கள் பகிர்ந்து! (xiaowozhushou.icu - உங்கள் எப்போதும் AI সहায়ক)';
 
   @override
   String get sharePeriodToday => 'இன்று, 小蜗::';
@@ -3220,7 +3221,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro க்கு மேம்படுத்து';
 
   @override
-  String get getOmiDevice => '小蜗 சாதனத்தைப் பெறுக';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'நினைவுகள் ஏற்றுகிறது…';
@@ -4348,7 +4349,7 @@ class AppLocalizationsTa extends AppLocalizations {
       '• உங்கள் தரவு AI மாதிரிகளை மேம்படுத்த உதவுகிறது\n• உணர்திறன் இல்லாத தரவு மட்டுமே பகிரப்படுகிறது';
 
   @override
-  String get learnMoreAtOmiTraining => 'omi.me/training இல் மேலும் அறிந்து கொள்ளவும்';
+  String get learnMoreAtOmiTraining => 'xiaowozhushou.icu/training இல் மேலும் அறிந்து கொள்ளவும்';
 
   @override
   String get agreeToContributeData => 'AI பயிற்சிக்கு பங்களிக்க நான் புரிந்து கொள்கிறேன் மற்றும் ஒப்புக் கொள்கிறேன்';
@@ -5279,7 +5280,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'தொடங்க மேலே இழுக்கவும்';
 
   @override
-  String get wrappedShareText => 'என் 2025, 小蜗 ✨ omi.me/wrapped இல் நினைவு வைக்கப்பட்டது';
+  String get wrappedShareText => 'என் 2025, 小蜗 ✨ xiaowozhushou.icu/wrapped இல் நினைவு வைக்கப்பட்டது';
 
   @override
   String get wrappedFailedToShare => 'பகிர்வதில் தோல்வி. மீண்டும் முயற்சி செய்யவும்.';
@@ -7767,11 +7768,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get reportAnIssue => 'ஒரு சிக்கலைப் பிரதிবेदन செய்யுங்கள்';
 
   @override
-  String get pairingTitleOmi => '小蜗 ஐ இயக்கவும்';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      '小蜗 அதிரும் வரை பொத்தானை அழுத்திப் பிடிக்கவும். சிவப்பு விளக்கு அது இயக்கத்தில் இருப்பதையும் இணைக்கத் தயாராக இருப்பதையும் குறிக்கிறது.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit ஐ ஜோடி மோடில் வைக்கவும்';
@@ -12141,10 +12142,11 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => '小蜗 எதுவும் கிடைக்கவில்லை';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'அதை இயக்கி, உங்கள் ஃபோனுக்கு அருகில் வைத்திருங்கள்.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'விவரங்கள்';
@@ -13090,7 +13092,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13099,17 +13101,17 @@ class AppLocalizationsTa extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'உங்கள் 小蜗-ஐ இணைக்கவும்';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'உங்கள் 小蜗-ஐ இணைத்து, நாள் முழுவதும் உங்கள் உரையாடல்களைக் கைகள் இல்லாமல் பதிவு செய்யும்.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'எனது 小蜗-ஐ இணைக்கவும்';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'என்னிடம் இன்னும் 小蜗 இல்லை';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13169,10 +13171,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13388,13 +13390,13 @@ class AppLocalizationsTa extends AppLocalizations {
   String get onboardingActYourWords => 'நீங்கள் சொன்னது இது';
 
   @override
-  String get onboardingConnectOmi => '小蜗-ஐ இணைக்கவும்';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'இணைக்க உங்கள் 小蜗-ஐத் தட்டவும்.';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'இன்னும் உங்கள் 小蜗 இல்லையா?';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'இன்னும் ஆர்டர் செய்யவில்லை';
@@ -14314,7 +14316,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'முடிந்ததா? அனுப்ப மீண்டும் பொத்தானை அழுத்துங்கள்.';
 
   @override
-  String get pairingPowerOnTitle => 'உங்கள் 小蜗-ஐ ஆன் செய்யுங்கள்';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'பொத்தானை ஒருமுறை அழுத்தி, ஃபோனுக்கு அருகில் வைத்திருங்கள்.';
@@ -14979,7 +14981,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get thankYouText =>
-      '小蜗 இன் மதிப்புள்ள ব்যবহারকாரராக இருந்தமைக்கு நன்றி. உங்களுக்கு ஏதேனும் கேள்விகள் அல்லது கவலைகள் இருந்தால், team@basedhardware.com ஐக்கு தொடர்பு கொள்ளவும்.';
+      '小蜗 இன் மதிப்புள்ள ব்যবহারকாரராக இருந்தமைக்கு நன்றி. உங்களுக்கு ஏதேனும் கேள்விகள் அல்லது கவலைகள் இருந்தால், 1367557521@qq.com ஐக்கு தொடர்பு கொள்ளவும்.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15561,10 +15563,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get playStripeBilledOnWeb =>
-      'omi.me மூலம் கட்டணம் வசூலிக்கப்படுகிறது. எப்போது வேண்டுமானாலும் இங்கே ரத்து செய்யலாம்.';
+      'xiaowozhushou.icu மூலம் கட்டணம் வசூலிக்கப்படுகிறது. எப்போது வேண்டுமானாலும் இங்கே ரத்து செய்யலாம்.';
 
   @override
-  String get playStripeBilledOnWebShort => 'omi.me மூலம் கட்டணம் வசூலிக்கப்படுகிறது.';
+  String get playStripeBilledOnWebShort => 'xiaowozhushou.icu மூலம் கட்டணம் வசூலிக்கப்படுகிறது.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15738,7 +15740,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get permissionPrimingNotificationsCta => 'அறிவிப்புகளை அனுமதி';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Sam உடனான உங்கள் அரட்டை: அனுப்ப வேண்டிய 3 தொடர்ச்சிச் செயல்கள்';
+  String get permissionPrimingNotificationsSample => '小蜗 உடனான உங்கள் அரட்டை: அனுப்ப வேண்டிய 3 தொடர்ச்சிச் செயல்கள்';
 
   @override
   String get permissionPrimingLocationTitle => 'நிகழ்வுகள் நடந்த இடத்தை நினைவில் கொள்ளுங்கள்';
@@ -15751,7 +15753,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get permissionPrimingLocationCta => 'இருப்பிடத்தை அனுமதி';
 
   @override
-  String get permissionPrimingLocationSample => 'Sam உடன் காபி · நகர மையம்';
+  String get permissionPrimingLocationSample => '小蜗 உடன் காபி · நகர மையம்';
 
   @override
   String get permissionPrimingBackgroundTitle => 'பின்னணியிலும் 小蜗 செயல்பட அனுமதிக்கவும்';
@@ -15760,10 +15762,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String get pairingHavingTrouble => 'சிக்கலா?';
 
   @override
-  String get pairingHoldCloseTitle => '小蜗-ஐ உங்கள் ஃபோனுக்கு அருகில் வைத்திருங்கள்';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'உங்கள் 小蜗-ஐத் தேடுகிறது…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => 'இணைக்கிறது…';
@@ -15775,7 +15777,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get pairingPickerClosed => 'இணைத்தல் சாளரம் மூடப்பட்டது.';
 
   @override
-  String get pairingReadyTitle => 'உங்கள் 小蜗 தயாராக உள்ளது';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'உங்கள் 小蜗 மூலம் கேட்கிறது';
@@ -15998,14 +16000,16 @@ class AppLocalizationsTa extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'முடக்கு / நீக்கு';
 
   @override
-  String get pairingWakeStepPress => '小蜗 அதிரும் வரை பொத்தானை அழுத்திப் பிடிக்கவும்.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'நிலையாகவோ மினுமினுப்பாகவோ எரியும் சிவப்பு விளக்கைப் பாருங்கள். சிவப்பு என்றால் அது இயக்கத்தில் உள்ளது, இணைக்கத் தயாராக உள்ளது. ஏற்கனவே சிவப்பாக உள்ளதா? தயார்.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'அதை உங்கள் ஃபோனுக்கு அருகில் வைத்து, பிறகு தொடரவும் என்பதைத் தட்டவும்.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'வேறு சாதனத்தைத் தேர்ந்தெடுக்கவும்';
@@ -16041,7 +16045,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get pairingHelpPowerTitle => 'ஆன் மற்றும் ஆஃப் செய்வது';
 
   @override
-  String get pairingHelpTurnOn => 'ஆன் செய்ய: 小蜗 அதிரும் வரை பொத்தானை அழுத்திப் பிடிக்கவும்.';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => 'ஆஃப் செய்ய: பொத்தானை 3 வினாடிகள் அழுத்திப் பிடிக்கவும்.';
@@ -16054,10 +16059,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String get pairingHelpStillTitle => 'இன்னும் இணைக்கவில்லையா?';
 
   @override
-  String get pairingHelpKeepClose => 'Bluetooth இயக்கத்தில் இருக்கும்படி, 小蜗-ஐ உங்கள் ஃபோனுக்கு மிக அருகில் வைக்கவும்.';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => '小蜗-ஐ ஆஃப் செய்து மீண்டும் ஆன் செய்து, பிறகு முயற்சிக்கவும்.';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices =>
