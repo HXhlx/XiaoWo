@@ -1405,8 +1405,9 @@ class ConversationDetailProvider extends ChangeNotifier
     // A phone-only row is local: a 404/failed detail read must not mark it
     // inaccessible, and it stays as it was (M9-notes2 §3).
     final phoneOnly = openedId.startsWith('ondevice-');
-    if (updatedConversation != null || (inaccessible && !phoneOnly))
+    if (updatedConversation != null || (inaccessible && !phoneOnly)) {
       _detailAccessUnavailable = inaccessible && !phoneOnly;
+    }
     if (updatedConversation != null) {
       if (updatedConversation.id != openedId) {
         if (!_syncConversationId.hasMatch(openedId)) return false;

@@ -4,7 +4,6 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
 import 'package:omi/ui/ui.dart';
-import 'package:omi/ui/omi_tokens.dart';
 
 import 'ui_test_app.dart';
 

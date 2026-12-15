@@ -23,7 +23,7 @@ Future<bool> walFileManagerCustodyValidator(CustodyWalRef ref) async {
   try {
     if (_useCustodyLookup) {
       final snapshot = await WalFileManager.loadCustodyIndex();
-      return _validateSnapshot(ref, snapshot.index.first(ref.fileName), snapshot.revision);
+      return await _validateSnapshot(ref, snapshot.index.first(ref.fileName), snapshot.revision);
     }
     Wal? indexed;
     for (final wal in await WalFileManager.loadIndexedWals()) {
@@ -33,7 +33,7 @@ Future<bool> walFileManagerCustodyValidator(CustodyWalRef ref) async {
         break;
       }
     }
-    return _validateIndexedWal(ref, indexed);
+    return await _validateIndexedWal(ref, indexed);
   } catch (_) {
     return false;
   }

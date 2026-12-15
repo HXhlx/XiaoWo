@@ -1893,7 +1893,7 @@ class LocalWalSyncImpl with WidgetsBindingObserver implements LocalWalSync {
     try {
       final path = await Wal.getFilePath(name);
       if (path == null) return null;
-      return File(path).length();
+      return await File(path).length();
     } catch (_) {
       return null;
     }

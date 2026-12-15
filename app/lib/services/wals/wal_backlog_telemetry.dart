@@ -63,7 +63,9 @@ class WalBacklogTelemetry {
     if (backlogJobs <= SyncJobPoller.maxRequestsPerMinute &&
         transientJobs == 0 &&
         throttledJobs == 0 &&
-        missingConfirmationJobs == 0) return;
+        missingConfirmationJobs == 0) {
+      return;
+    }
     _safeEmit(WalReconcilePollSummary(
       backlogJobs: backlogJobs,
       polledJobs: polledJobs,

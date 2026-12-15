@@ -28,7 +28,8 @@ class ExpandableTextWidget extends StatefulWidget {
   });
 
   @override
-  _ExpandableTextWidgetState createState() => _ExpandableTextWidgetState();
+  _ExpandableTextWidgetState createState() =>
+      _ExpandableTextWidgetState(); // ignore: library_private_types_in_public_api
 }
 
 class _ExpandableTextWidgetState extends State<ExpandableTextWidget> {

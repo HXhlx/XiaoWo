@@ -8,7 +8,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/backend/http/shared.dart';
-import 'package:omi/backend/http/api/apps.dart' as apps;
 import 'package:omi/backend/http/user_data_export.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/env.dart';
