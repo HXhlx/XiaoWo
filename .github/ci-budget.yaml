@@ -2,9 +2,9 @@
   "caps": {
     "internal_time_to_signal_minutes": 49,
     "pr_linux_minutes_per_day": 17150,
-    "pr_macos_minutes_per_day": 1660
+    "pr_macos_minutes_per_day": 1850
   },
-  "caps_rationale": "2026-11-29 cap raise 15360 to 15600: `Backend unit suite` must report on every PR to be a required check (David 2026-11-29, auto-merge on required green), which adds the one-minute tier job and the one-minute gate to the roughly 91 daily PRs outside the suite's paths, plus one conservative extra shard and guardrail run: 15358.5 to 15584.5 Linux minutes/day. Standard runners on this public repository are free. 2026-11-08 cap raise 14380 to 14400: PR linux budget is 14382.4 on main, already above the old cap, so the cap moves to 14400 for that existing overage. The funnel dashboard trigger row in #24942 runs on push to main only and is not counted in this PR cap. #21237 six-shard rebalance follows run 38168319908: 1727 files, four shard contract walls 710/472/772/651s, and only 17s of Dream file spans on the failing shard. The 720-second per-shard regression budget stays unchanged. Forecast 8 minutes per runner over six runners versus the prior 9 over four adds 1428 Linux minutes/day at the existing 119 runs/day, yielding 13506.2 Linux minutes/day before fork Dart coverage. The 2026-10-13 contributor audit adds four fork Dart PR runs/day at the retained 17-minute p50 (+68), yielding 13574.2 Linux minutes/day. Set the Linux cap to 13620 to cover that forecast. The conservative matrix-multiplied dependency-path forecast and cap remain 49 minutes; actual shards execute in parallel. The macOS cap remains 1600 minutes/day. Nightly Dart is outside the PR cap. Re-seed from terminal executions in the next weekly audit. 2026-10-21 plan B B2 (named by David) adds role_images.yml: about one path-filtered PR run a day of the roles (25 min) and edge (12 min) jobs, +37 Linux minutes/day (13637.4 forecast); Linux cap 13660. 2026-10-29 ghguards (named by David) runs both hermetic contract gauntlets on every backend PR instead of per-suite path filters (#23919 skipped the sync gauntlet on a sync-processing PR): listen 19->62 runs/day at p50 11 (+473) and sync 13->62 at p50 5 (+245), +718 Linux minutes/day (14367.4 forecast); Linux cap 14380. 2026-11-03 ciflake: backend unit fanout 6->8 with proportional p50 forecast 8->6 minutes/runner leaves aggregate forecast (48 runner-minutes/run) and all caps unchanged; measured full-suite walls motivate capacity, not a relaxed 720s test gate. 2026-11-11 M3 PR1 'Firestore read budgets: harness + batch-unit and conversation-list scenarios (M3 PR1)' raises emulator-proofs p50 4 to 6 minutes (+40 PR Linux minutes/day over 20 expected PR runs; nightly excluded), moving the forecast to 14426.4 and the Linux cap to 14440 to retain 13.6 minutes/day headroom. 2026-11-26 #26303 (pipeline lab front door; .github changes named by David): new advisory job backend-hermetic-e2e.yml/pipeline-lab-scenarios at p50 3 minutes (measured 1m57s-2m39s on its first four PR runs) over 62 PR runs/day (+186), and the contract-suite path filters widened to each suite's import closure, the #23919 escape class: emulator-proofs 22->63 runs/day at p50 6 (+246), desktop-backend-contracts contracts and desktop-core-e2e-t0 32->63 at p50 1 (+62), backend-checks static-contracts (+12). +506 Linux minutes/day over main's 14381 gives a 14887.0 forecast; Linux cap 14900. macOS cap and time-to-signal cap unchanged. 2026-11-26 pipeline lab follow-up (operation budgets, 13 committed scenarios): backend-hermetic-e2e.yml/pipeline-lab-scenarios p50 3 -> 5 minutes (run step measured locally 34.7 s -> 127.9 s with the job's arguments) over 63 runs/day, +126 Linux minutes/day over 14887.0 gives a 15013.0 forecast; Linux cap 15020. macOS cap and time-to-signal cap unchanged. SCA-4138 raises the Linux cap from 15020 to 15360 for the separated UI approval jobs. Keeping the lifecycle forecast and budgeting for both trusted checkouts and dispatch/status APIs adds 341.5 Linux runner-minutes per day to main's computed 15011.0 forecast, for a total of 15352.5. The pipeline-lab rationale above records 15013.0; the inventory checker computes 15011.0. The macOS and time-to-signal caps stay at their existing values; 2026-12-02 merge-queue forecast uses 60 groups/day, existing per-job p50s and path-selection rates: +1,228.14 Linux and +131.86 macOS runner-minutes/day, for modeled totals of 16,819.64 Linux and 1,626.76 macOS. Caps are 17,150 Linux and 1,660 macOS, retaining at least 25% headroom over the incremental queue workload.",
+  "caps_rationale": "2026-11-29 cap raise 15360 to 15600: `Backend unit suite` must report on every PR to be a required check (David 2026-11-29, auto-merge on required green), which adds the one-minute tier job and the one-minute gate to the roughly 91 daily PRs outside the suite's paths, plus one conservative extra shard and guardrail run: 15358.5 to 15584.5 Linux minutes/day. Standard runners on this public repository are free. 2026-11-08 cap raise 14380 to 14400: PR linux budget is 14382.4 on main, already above the old cap, so the cap moves to 14400 for that existing overage. The funnel dashboard trigger row in #24942 runs on push to main only and is not counted in this PR cap. #21237 six-shard rebalance follows run 38168319908: 1727 files, four shard contract walls 710/472/772/651s, and only 17s of Dream file spans on the failing shard. The 720-second per-shard regression budget stays unchanged. Forecast 8 minutes per runner over six runners versus the prior 9 over four adds 1428 Linux minutes/day at the existing 119 runs/day, yielding 13506.2 Linux minutes/day before fork Dart coverage. The 2026-10-13 contributor audit adds four fork Dart PR runs/day at the retained 17-minute p50 (+68), yielding 13574.2 Linux minutes/day. Set the Linux cap to 13620 to cover that forecast. The conservative matrix-multiplied dependency-path forecast and cap remain 49 minutes; actual shards execute in parallel. The macOS cap remains 1600 minutes/day. Nightly Dart is outside the PR cap. Re-seed from terminal executions in the next weekly audit. 2026-10-21 plan B B2 (named by David) adds role_images.yml: about one path-filtered PR run a day of the roles (25 min) and edge (12 min) jobs, +37 Linux minutes/day (13637.4 forecast); Linux cap 13660. 2026-10-29 ghguards (named by David) runs both hermetic contract gauntlets on every backend PR instead of per-suite path filters (#23919 skipped the sync gauntlet on a sync-processing PR): listen 19->62 runs/day at p50 11 (+473) and sync 13->62 at p50 5 (+245), +718 Linux minutes/day (14367.4 forecast); Linux cap 14380. 2026-11-03 ciflake: backend unit fanout 6->8 with proportional p50 forecast 8->6 minutes/runner leaves aggregate forecast (48 runner-minutes/run) and all caps unchanged; measured full-suite walls motivate capacity, not a relaxed 720s test gate. 2026-11-11 M3 PR1 'Firestore read budgets: harness + batch-unit and conversation-list scenarios (M3 PR1)' raises emulator-proofs p50 4 to 6 minutes (+40 PR Linux minutes/day over 20 expected PR runs; nightly excluded), moving the forecast to 14426.4 and the Linux cap to 14440 to retain 13.6 minutes/day headroom. 2026-11-26 #26303 (pipeline lab front door; .github changes named by David): new advisory job backend-hermetic-e2e.yml/pipeline-lab-scenarios at p50 3 minutes (measured 1m57s-2m39s on its first four PR runs) over 62 PR runs/day (+186), and the contract-suite path filters widened to each suite's import closure, the #23919 escape class: emulator-proofs 22->63 runs/day at p50 6 (+246), desktop-backend-contracts contracts and desktop-core-e2e-t0 32->63 at p50 1 (+62), backend-checks static-contracts (+12). +506 Linux minutes/day over main's 14381 gives a 14887.0 forecast; Linux cap 14900. macOS cap and time-to-signal cap unchanged. 2026-11-26 pipeline lab follow-up (operation budgets, 13 committed scenarios): backend-hermetic-e2e.yml/pipeline-lab-scenarios p50 3 -> 5 minutes (run step measured locally 34.7 s -> 127.9 s with the job's arguments) over 63 runs/day, +126 Linux minutes/day over 14887.0 gives a 15013.0 forecast; Linux cap 15020. macOS cap and time-to-signal cap unchanged. SCA-4138 raises the Linux cap from 15020 to 15360 for the separated UI approval jobs. Keeping the lifecycle forecast and budgeting for both trusted checkouts and dispatch/status APIs adds 341.5 Linux runner-minutes per day to main's computed 15011.0 forecast, for a total of 15352.5. The pipeline-lab rationale above records 15013.0; the inventory checker computes 15011.0. The macOS and time-to-signal caps stay at their existing values; 2026-12-02 merge-queue forecast uses 60 groups/day, existing per-job p50s and path-selection rates: +1,228.14 Linux and +131.86 macOS runner-minutes/day, for modeled totals of 16,819.64 Linux and 1,626.76 macOS. Caps are 17,150 Linux and 1,660 macOS, retaining at least 25% headroom over the incremental queue workload. 2026-12-15 CI trigger alignment: the six workflows whose push filters still said main now name xiaowo-main, and the push lane they were written for fires for the first time. The macOS PR-cap forecast rises from 1,626.76 to 1,795.96 because Desktop Swift verify, release compile and the Siri advisory now run on default-branch pushes too; the cap moves from 1,660 to 1,850 for a 54-minute margin. Linux forecast rises from 6,330.19 to 6,614.89 against the unchanged 17,150 cap, and the 49-minute time-to-signal budget is unchanged because no per-job p50 changes.",
   "jobs": {
     "ci-budget-audit.yml/audit": {
       "budget_p50_minutes": 15,
@@ -29,13 +29,13 @@
       "display_name": "Agent Runtime",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 11,
+      "expected_runs_per_day": 11.3,
       "if": "needs.changes.outputs.has_desktop_agent_runtime == 'true'",
       "matrix": {},
       "matrix_size": 1,
       "needs": "changes",
       "owner": "CI maintainers",
-      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 0.3 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. has_desktop_agent_runtime fired on 3 of 235 merges.",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -48,13 +48,13 @@
       "display_name": "Detect Changes",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 212,
+      "expected_runs_per_day": 212.7,
       "if": null,
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 0.7 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. Selected on 9 of 235 merges touching the agent-runtime push-path superset.",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -67,13 +67,13 @@
       "display_name": "Detect Desktop Swift Changes",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 212,
+      "expected_runs_per_day": 228.8,
       "if": null,
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 16.8 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. Runs on every default-branch push (no path filter).",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -86,13 +86,13 @@
       "display_name": "Desktop Siri Xcode 27 Advisory",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "unsampled-pr-sentinel",
-      "expected_runs_per_day": 2,
+      "expected_runs_per_day": 3.8,
       "if": "${{ needs.changes.outputs.full_ci == 'true' && ((github.event_name == 'pull_request' && needs.changes.outputs.should_siri_advisory == 'true') || (github.event_name != 'pull_request' && (needs.changes.outputs.should_run_static == 'true' || needs.changes.outputs.should_run_tests == 'true'))) }}",
       "matrix": {},
       "matrix_size": 1,
       "needs": "changes",
       "owner": "CI maintainers",
-      "rationale": "PRs select Siri/App Intents or their selector inputs only; main/health selection is unchanged. Run 38131335528 measured 30m44s, avoided on ordinary API PRs. Budget now reflects that observed job; keep one expected Siri PR/day until post-merge reseed P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "PRs select Siri/App Intents or their selector inputs only; main/health selection is unchanged. Run 38131335528 measured 30m44s, avoided on ordinary API PRs. Budget now reflects that observed job; keep one expected Siri PR/day until post-merge reseed P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 1.8 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. On main pushes the job runs whenever static or test work is selected, so it follows the same rate as desktop-swift-verify.",
       "reusable": null,
       "runner": "macos",
       "runner_counts": {
@@ -105,7 +105,7 @@
       "display_name": "Desktop Swift Build & Tests",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 30,
+      "expected_runs_per_day": 31.8,
       "if": "${{ always() && needs.changes.outputs.should_run == 'true' }}",
       "matrix": {},
       "matrix_size": 1,
@@ -115,7 +115,7 @@
         "desktop-swift-release-compile"
       ],
       "owner": "CI maintainers",
-      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 1.8 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. should_run fired on 24 of 235 merges.",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -128,13 +128,13 @@
       "display_name": "Desktop Swift Release Compile",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 5,
+      "expected_runs_per_day": 6.8,
       "if": "${{ needs.changes.outputs.full_ci == 'true' && needs.changes.outputs.should_release_compile == 'true' }}",
       "matrix": {},
       "matrix_size": 1,
       "needs": "changes",
       "owner": "CI maintainers",
-      "rationale": "Post-#19593 PR estimate: fork tier + narrowed PR paths applied to the 2026-09-26 internal share; re-seed from the weekly audit after 2026-10-05 P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "Post-#19593 PR estimate: fork tier + narrowed PR paths applied to the 2026-09-26 internal share; re-seed from the weekly audit after 2026-10-05 P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 1.8 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. should_release_compile fired on 24 of 235 merges.",
       "reusable": null,
       "runner": "macos",
       "runner_counts": {
@@ -147,13 +147,13 @@
       "display_name": "Desktop Swift Static & Test Contracts",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 31,
+      "expected_runs_per_day": 32.8,
       "if": "${{ needs.changes.outputs.full_ci == 'true' && (needs.changes.outputs.should_run_static == 'true' || needs.changes.outputs.should_run_tests == 'true' || needs.changes.outputs.should_test_compile == 'true') }}",
       "matrix": {},
       "matrix_size": 1,
       "needs": "changes",
       "owner": "CI maintainers",
-      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up; generated-only PRs now retain static checks and a measured 502.55s app+test prebuild instead of suites/launchers. Budget rounded to 29 min with one minute headroom for compile selection; actual mixed-lane p50 requires post-merge reseed P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up; generated-only PRs now retain static checks and a measured 502.55s app+test prebuild instead of suites/launchers. Budget rounded to 29 min with one minute headroom for compile selection; actual mixed-lane p50 requires post-merge reseed P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 1.8 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. should_run_static or should_run_tests on main pushes, approximated by should_run_tests (22 of 235 merges); static selection is not cheaper.",
       "reusable": null,
       "runner": "macos",
       "runner_counts": {
@@ -166,7 +166,7 @@
       "display_name": "Post-merge Desktop Swift Release Compile failure issue",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "unsampled-pr-sentinel",
-      "expected_runs_per_day": 2,
+      "expected_runs_per_day": 18.8,
       "if": "${{ always() && inputs.nightly_main_sha == '' && (github.event_name == 'push' || github.event_name == 'schedule') }}",
       "matrix": {},
       "matrix_size": 1,
@@ -175,7 +175,7 @@
         "desktop-swift-release-compile"
       ],
       "owner": "CI maintainers",
-      "rationale": "Unobserved in one-day PR sample; conservative 5-minute placeholder P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "Unobserved in one-day PR sample; conservative 5-minute placeholder P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 16.8 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. Runs on every push by construction (if: always() && github.event_name == push).",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -188,13 +188,13 @@
       "display_name": "Linux package · helper smoke",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 6.2,
+      "expected_runs_per_day": 8.1,
       "if": null,
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "Account for upstream desktop_windows_release.yml trigger already present but absent from the inventory: prior 4 executions/day plus one forecast release-path execution. Workflow, runner, matrix, and 9-minute p50 budget are unchanged. Plus ~0.2/day for the web/packages/note-shared and note citation contract triggers: the Windows renderer bundles that package from source, so its tests must run when it changes (rare; a few PRs a month). P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "Account for upstream desktop_windows_release.yml trigger already present but absent from the inventory: prior 4 executions/day plus one forecast release-path execution. Workflow, runner, matrix, and 9-minute p50 budget are unchanged. Plus ~0.2/day for the web/packages/note-shared and note citation contract triggers: the Windows renderer bundles that package from source, so its tests must run when it changes (rare; a few PRs a month). P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 1.9 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. The desktop/windows path filter matched 1.86 of 16.79 daily merges.",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -207,13 +207,13 @@
       "display_name": "Windows build smoke",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 6.2,
+      "expected_runs_per_day": 8.1,
       "if": null,
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "Account for upstream desktop_windows_release.yml trigger already present but absent from the inventory: prior 4 executions/day plus one forecast release-path execution. Workflow, runner, matrix, and 8-minute p50 budget are unchanged. Plus ~0.2/day for the web/packages/note-shared and note citation contract triggers: the Windows renderer bundles that package from source, so its tests must run when it changes (rare; a few PRs a month). P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "Account for upstream desktop_windows_release.yml trigger already present but absent from the inventory: prior 4 executions/day plus one forecast release-path execution. Workflow, runner, matrix, and 8-minute p50 budget are unchanged. Plus ~0.2/day for the web/packages/note-shared and note citation contract triggers: the Windows renderer bundles that package from source, so its tests must run when it changes (rare; a few PRs a month). P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 1.9 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. The desktop/windows path filter matched 1.86 of 16.79 daily merges.",
       "reusable": null,
       "runner": "windows",
       "runner_counts": {
@@ -226,13 +226,13 @@
       "display_name": "Typecheck · Lint · Test",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 6.2,
+      "expected_runs_per_day": 8.1,
       "if": null,
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "Account for upstream desktop_windows_release.yml trigger already present but absent from the inventory: prior 4 executions/day plus one forecast release-path execution. Workflow, runner, matrix, and 7-minute p50 budget are unchanged. Plus ~0.2/day for the web/packages/note-shared and note citation contract triggers: the Windows renderer bundles that package from source, so its tests must run when it changes (rare; a few PRs a month). P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "Account for upstream desktop_windows_release.yml trigger already present but absent from the inventory: prior 4 executions/day plus one forecast release-path execution. Workflow, runner, matrix, and 7-minute p50 budget are unchanged. Plus ~0.2/day for the web/packages/note-shared and note citation contract triggers: the Windows renderer bundles that package from source, so its tests must run when it changes (rare; a few PRs a month). P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 1.9 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. The desktop/windows path filter matched 1.86 of 16.79 daily merges.",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -849,13 +849,13 @@
       "budget_p50_minutes": 5,
       "display_name": "dispatch",
       "expected_runs_class": "non-pr-or-unsampled",
-      "expected_runs_per_day": 0,
+      "expected_runs_per_day": 7.2,
       "if": null,
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "Unobserved in one-day PR sample; conservative 5-minute placeholder",
+      "rationale": "Unobserved in one-day PR sample; conservative 5-minute placeholder. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 7.2 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. The app/** push path filter matched 101 of 235 merges; the three-hourly batch remains the backstop.",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -903,13 +903,13 @@
       "budget_p50_minutes": 7,
       "display_name": "Release Eligibility",
       "expected_runs_class": "non-pr-or-unsampled",
-      "expected_runs_per_day": 0,
+      "expected_runs_per_day": 16.8,
       "if": null,
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "Firestore index guard adds a diff-scoped cold environment plus seven hermetic test files (local cold setup 16s + tests 52s; reserve 2 minutes). Reuses pinned uv and OpenAPI import dependencies; no whole backend suite. Unobserved in one-day PR sample; conservative 5-minute placeholder",
+      "rationale": "Firestore index guard adds a diff-scoped cold environment plus seven hermetic test files (local cold setup 16s + tests 52s; reserve 2 minutes). Reuses pinned uv and OpenAPI import dependencies; no whole backend suite. Unobserved in one-day PR sample; conservative 5-minute placeholder. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 16.8 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. Runs on every default-branch push; outside the PR-minute caps (no pull_request trigger).",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -922,13 +922,13 @@
       "display_name": "Detect Changes",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 212,
+      "expected_runs_per_day": 228.8,
       "if": "github.event_name != 'pull_request' || !contains(fromJSON('[\"edited\", \"labeled\", \"unlabeled\"]'), github.event.action)",
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 16.8 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. Runs on every default-branch push (no path filter).",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -941,13 +941,13 @@
       "display_name": "Formatting",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 128,
+      "expected_runs_per_day": 135.4,
       "if": "needs.changes.outputs.has_format == 'true'",
       "matrix": {},
       "matrix_size": 1,
       "needs": "changes",
       "owner": "CI maintainers",
-      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 7.4 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. has_format matched 104 of 235 merges (0.44 x 16.79 pushes/day).",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -960,13 +960,13 @@
       "display_name": "Hygiene",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 211,
+      "expected_runs_per_day": 227.8,
       "if": "github.event_name != 'pull_request' || !contains(fromJSON('[\"edited\", \"labeled\", \"unlabeled\"]'), github.event.action)",
       "matrix": {},
       "matrix_size": 1,
       "needs": "changes",
       "owner": "CI maintainers",
-      "rationale": "Firestore index guard adds a diff-scoped cold environment plus seven hermetic test files (local cold setup 16s + tests 52s; reserve 2 minutes). Reuses pinned uv and OpenAPI import dependencies; no whole backend suite. 2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "Firestore index guard adds a diff-scoped cold environment plus seven hermetic test files (local cold setup 16s + tests 52s; reserve 2 minutes). Reuses pinned uv and OpenAPI import dependencies; no whole backend suite. 2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 16.8 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. Runs on every default-branch push (no path filter).",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -979,13 +979,13 @@
       "display_name": "PR Metadata Preflight",
       "expected_nightly_runs_per_day": 1,
       "expected_runs_class": "sampled-pr-day",
-      "expected_runs_per_day": 226,
+      "expected_runs_per_day": 226.1,
       "if": "github.event_name == 'pull_request' && contains(fromJSON('[\"edited\", \"labeled\", \"unlabeled\"]'), github.event.action)",
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).",
+      "rationale": "2026-09-26 PR sample p50 x 1.25, rounded up P18 budgets one extra daily invocation at the same p50 and runner; notification/private smoke jobs are excluded (counted conservatively).. 2026-12-15 CI trigger alignment: push branch filter main -> xiaowo-main (the fork's real default branch), so the push lane that never fired now runs; forecast adds 0.1 push runs/day measured over the last 14 days of first-parent merges (235) with scripts/pre_push_ci_prediction.py --event push, or the workflow's path-filter count. PR and merge-group lanes unchanged. The job if-condition excludes push, so this is a 0.1/day allowance rather than a forecast; the entry changes only because the widened trigger guard requires an explicit expected-runs value.",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -1069,13 +1069,13 @@
     "desktop-checks.yml": {
       "name": "Desktop Checks",
       "owner": "CI maintainers",
-      "rationale": "Initial workflow inventory P18 adds one daily reusable nightly call; PR triggers and test commands stay unchanged. 2026-10-21 runner economy narrows the push trigger to the detect-changes agent-runtime superset; main pushes outside desktop paths skip the workflow, PR forecast unchanged.",
+      "rationale": "Initial workflow inventory P18 adds one daily reusable nightly call; PR triggers and test commands stay unchanged. 2026-10-21 runner economy narrows the push trigger to the detect-changes agent-runtime superset; main pushes outside desktop paths skip the workflow, PR forecast unchanged.. 2026-12-15 CI trigger alignment: push and pull_request branch filters now name xiaowo-main instead of main, so the push lane starts firing; desktop-checks push selection stays bounded by the agent-runtime path superset (0.64 pushes/day).",
       "triggers": {
         "pull_request": {
-          "branches": "main"
+          "branches": "xiaowo-main"
         },
         "push": {
-          "branches": "main",
+          "branches": "xiaowo-main",
           "paths": [
             "desktop/macos/agent/**",
             "desktop/macos/pi-mono-extension/**",
@@ -1107,13 +1107,13 @@
     "desktop-swift-ci.yml": {
       "name": "Desktop Swift CI",
       "owner": "CI maintainers",
-      "rationale": "Initial workflow inventory P18 adds one daily reusable nightly call; PR triggers and test commands stay unchanged.",
+      "rationale": "Initial workflow inventory P18 adds one daily reusable nightly call; PR triggers and test commands stay unchanged.. 2026-12-15 CI trigger alignment: push and pull_request branch filters now name xiaowo-main instead of main. Desktop Swift had never run on a default-branch push; it now runs on every push (~16.8/day) and selects static/test/release work per changed paths.",
       "triggers": {
         "pull_request": {
-          "branches": "main"
+          "branches": "xiaowo-main"
         },
         "push": {
-          "branches": "main"
+          "branches": "xiaowo-main"
         },
         "schedule": [
           {
@@ -1136,11 +1136,11 @@
     "desktop-windows-ci.yml": {
       "name": "Desktop Windows CI",
       "owner": "CI maintainers",
-      "rationale": "Also triggers on web/packages/note-shared/** and contracts/note_citation_contract.json: the Windows renderer bundles @omi/note-shared from source, so its typecheck and tests must run when the package or its contract changes. Earlier: the workflow already triggered for desktop_windows_release.yml. P18 adds one daily reusable nightly call; PR triggers and test commands stay unchanged.",
+      "rationale": "Also triggers on web/packages/note-shared/** and contracts/note_citation_contract.json: the Windows renderer bundles @omi/note-shared from source, so its typecheck and tests must run when the package or its contract changes. Earlier: the workflow already triggered for desktop_windows_release.yml. P18 adds one daily reusable nightly call; PR triggers and test commands stay unchanged.. 2026-12-15 CI trigger alignment: push and pull_request branch filters now name xiaowo-main instead of main; the desktop/windows/** path filter still bounds the push lane at ~1.9 pushes/day.",
       "triggers": {
         "pull_request": {
           "branches": [
-            "main"
+            "xiaowo-main"
           ],
           "paths": [
             "desktop/windows/**",
@@ -1151,7 +1151,7 @@
         },
         "push": {
           "branches": [
-            "main"
+            "xiaowo-main"
           ],
           "paths": [
             "desktop/windows/**",
@@ -1561,11 +1561,11 @@
     "mobile_internal_build.yml": {
       "name": "Mobile internal builds",
       "owner": "CI maintainers",
-      "rationale": "Initial workflow inventory",
+      "rationale": "Initial workflow inventory. 2026-12-15 CI trigger alignment: the push branch filter now names xiaowo-main instead of main. The push lane only covers the allowlisted instant-actor path; the three-hourly batch remains the build backstop and this workflow has no PR-triggered minutes.",
       "triggers": {
         "push": {
           "branches": [
-            "main"
+            "xiaowo-main"
           ],
           "paths": [
             "app/**"
@@ -1620,11 +1620,11 @@
     "release-eligibility.yml": {
       "name": "Release Eligibility",
       "owner": "CI maintainers",
-      "rationale": "Initial workflow inventory",
+      "rationale": "Initial workflow inventory. 2026-12-15 CI trigger alignment: the push branch filter now names xiaowo-main instead of main, so release eligibility evaluates every default-branch push instead of never running.",
       "triggers": {
         "push": {
           "branches": [
-            "main"
+            "xiaowo-main"
           ]
         },
         "workflow_dispatch": ""
@@ -1633,10 +1633,10 @@
     "repo-checks.yml": {
       "name": "Repo Checks",
       "owner": "CI maintainers",
-      "rationale": "Initial workflow inventory P18 adds one daily reusable nightly call; PR triggers and test commands stay unchanged.",
+      "rationale": "Initial workflow inventory P18 adds one daily reusable nightly call; PR triggers and test commands stay unchanged.. 2026-12-15 CI trigger alignment: push and pull_request branch filters now name xiaowo-main instead of main, so Detect Changes, Hygiene and Formatting run on every default-branch push; PR lanes unchanged.",
       "triggers": {
         "pull_request": {
-          "branches": "main",
+          "branches": "xiaowo-main",
           "types": [
             "opened",
             "synchronize",
@@ -1647,7 +1647,7 @@
           ]
         },
         "push": {
-          "branches": "main"
+          "branches": "xiaowo-main"
         },
         "workflow_call": {
           "inputs": {
