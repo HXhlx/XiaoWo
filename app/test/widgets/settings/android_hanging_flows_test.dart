@@ -102,7 +102,7 @@ void main() {
             accountChanges: const Stream.empty(),
             createSession: () => ReferralLinkSession(
                 isCurrent: () => true, load: () async => throw StateError('Referral campaign unavailable'))));
-    expect(browser.launches.single, ('https://affiliate.omi.me/', false, false));
+    expect(browser.launches.single, ('https://xiaowozhushou.icu/', false, false));
     expect(find.text('Try Again'), findsOneWidget);
     expect(find.byType(OmiSpinner), findsNothing);
     await evidence(tester, '001-mobile-android-referral-retry');

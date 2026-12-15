@@ -52,7 +52,7 @@ class DeveloperMcpSection extends StatelessWidget {
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const DeveloperDocsButton(url: 'https://docs.omi.me/doc/developer/MCP', analyticsLabel: 'MCP'),
+              const DeveloperDocsButton(url: 'https://xiaowozhushou.icu/developers/', analyticsLabel: 'MCP'),
               const SizedBox(width: OmiSpacing.xs),
               OmiButton.secondary(
                 label: l10n.createKey,

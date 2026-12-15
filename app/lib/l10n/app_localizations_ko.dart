@@ -569,7 +569,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deviceNotConnected => '기기가 연결되지 않음';
 
   @override
-  String get connectDeviceMessage => '小蜗 기기를 연결하여\n기기 설정 및 사용자 지정에 접근하세요';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => '기기 정보';
@@ -750,7 +751,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get upgrade => '업그레이드';
 
   @override
-  String get shareStatsMessage => '내 小蜗 통계를 공유합니다! (omi.me - 항상 켜져 있는 AI 어시스턴트)';
+  String get shareStatsMessage => '내 小蜗 통계를 공유합니다! (xiaowozhushou.icu - 항상 켜져 있는 AI 어시스턴트)';
 
   @override
   String get sharePeriodToday => '오늘 Omi는:';
@@ -3147,7 +3148,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro로 업그레이드';
 
   @override
-  String get getOmiDevice => '小蜗 장치 받기';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => '추억 로드 중…';
@@ -4248,7 +4249,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trainingDataBullets => '• 여러분의 데이터는 AI 모델 개선에 도움이 돼요\n• 민감하지 않은 데이터만 공유돼요';
 
   @override
-  String get learnMoreAtOmiTraining => 'omi.me/training에서 자세히 알아보기';
+  String get learnMoreAtOmiTraining => 'xiaowozhushou.icu/training에서 자세히 알아보기';
 
   @override
   String get agreeToContributeData => 'AI 훈련을 위해 데이터를 제공하는 것에 대해 이해하고 동의합니다';
@@ -5158,7 +5159,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wrappedSwipeUpToBegin => '위로 스와이프하여 시작';
 
   @override
-  String get wrappedShareText => '나의 2025, Omi가 기억해요 ✨ omi.me/wrapped';
+  String get wrappedShareText => '나의 2025, Omi가 기억해요 ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => '공유에 실패했습니다. 다시 시도해주세요.';
@@ -7598,10 +7599,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportAnIssue => '문제 신고';
 
   @override
-  String get pairingTitleOmi => '小蜗 전원 켜기';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
-  String get pairingDescOmi => 'Omi가 진동할 때까지 버튼을 누르세요. 빨간 불은 전원이 켜져 페어링할 준비가 됐다는 뜻입니다.';
+  String get pairingDescOmi =>
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit를 페어링 모드로 전환';
@@ -11880,10 +11882,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Omi를 찾을 수 없음';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => '전원을 켜고 휴대폰 가까이에 두세요.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => '세부 정보';
@@ -12817,7 +12820,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -12826,16 +12829,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => '小蜗 연결하기';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'Omi를 페어링하면 하루 종일 핸즈프리로 대화를 녹음합니다.';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => '내 小蜗 연결하기';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => '아직 Omi가 없어요';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -12895,10 +12899,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13112,13 +13116,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingActYourWords => '이렇게 말했어요';
 
   @override
-  String get onboardingConnectOmi => '小蜗 연결';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'Omi를 탭해서 연결하세요.';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => '아직 Omi가 없으신가요?';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => '아직 주문하지 않았어요';
@@ -14014,7 +14018,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => '다 말했나요? 버튼을 다시 눌러 보내세요.';
 
   @override
-  String get pairingPowerOnTitle => '小蜗 전원을 켜세요';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => '버튼을 한 번 누르고 휴대폰 가까이에 두세요.';
@@ -14659,7 +14663,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commitmentText => '우리는 수집한 데이터를 Omi를 더 나은 제품으로 만드는 데만 사용할 것을 약속합니다. 귀하의 개인정보와 신뢰는 우리에게 가장 중요합니다.';
 
   @override
-  String get thankYouText => 'Omi의 소중한 사용자가 되어 주셔서 감사합니다. 질문이나 우려 사항이 있으시면 team@basedhardware.com으로 연락해 주세요.';
+  String get thankYouText => 'Omi의 소중한 사용자가 되어 주셔서 감사합니다. 질문이나 우려 사항이 있으시면 1367557521@qq.com으로 연락해 주세요.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15231,10 +15235,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'omi.me를 통해 청구됩니다. 여기에서 언제든 취소할 수 있습니다.';
+  String get playStripeBilledOnWeb => 'xiaowozhushou.icu를 통해 청구됩니다. 여기에서 언제든 취소할 수 있습니다.';
 
   @override
-  String get playStripeBilledOnWebShort => 'omi.me를 통해 청구됩니다.';
+  String get playStripeBilledOnWebShort => 'xiaowozhushou.icu를 통해 청구됩니다.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15396,7 +15400,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get permissionPrimingNotificationsCta => '알림 허용';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Sam님과의 대화: 보낼 후속 작업 3개';
+  String get permissionPrimingNotificationsSample => '小蜗 대화: 보낼 후속 작업 3개';
 
   @override
   String get permissionPrimingLocationTitle => '어떤 일이 어디서 있었는지 기억하세요';
@@ -15408,7 +15412,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get permissionPrimingLocationCta => '위치 허용';
 
   @override
-  String get permissionPrimingLocationSample => 'Sam님과 커피 · 다운타운';
+  String get permissionPrimingLocationSample => '小蜗 커피 · 다운타운';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Omi가 백그라운드에서도 작동하도록 허용';
@@ -15417,10 +15421,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingHavingTrouble => '문제가 있나요?';
 
   @override
-  String get pairingHoldCloseTitle => 'Omi를 휴대폰 가까이에 두세요';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'Omi를 찾는 중…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => '연결 중…';
@@ -15432,7 +15436,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingPickerClosed => '페어링 창이 닫혔습니다.';
 
   @override
-  String get pairingReadyTitle => 'Omi를 사용할 준비가 됐어요';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'Omi로 듣는 중';
@@ -15647,14 +15651,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => '음소거 / 해제';
 
   @override
-  String get pairingWakeStepPress => 'Omi가 진동할 때까지 버튼을 누르세요.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      '빨간 불이 계속 켜져 있거나 깜박이는지 확인하세요. 빨간 불은 전원이 켜져 페어링할 준비가 됐다는 뜻입니다. 이미 빨간색인가요? 준비가 끝났어요.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => '휴대폰 바로 옆에 두고 계속을 탭하세요.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => '다른 기기 선택';
@@ -15687,7 +15693,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingHelpPowerTitle => '전원 켜기 및 끄기';
 
   @override
-  String get pairingHelpTurnOn => '전원 켜기: Omi가 진동할 때까지 버튼을 누르세요.';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => '전원 끄기: 버튼을 3초간 길게 누르세요.';
@@ -15699,10 +15706,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingHelpStillTitle => '아직도 연결되지 않나요?';
 
   @override
-  String get pairingHelpKeepClose => 'Bluetooth를 켜고 Omi를 휴대폰 바로 옆에 두세요.';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Omi의 전원을 껐다가 다시 켠 다음 재시도하세요.';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => '다른 기기를 사용하시나요? 지원되는 기기 모두 보기';
