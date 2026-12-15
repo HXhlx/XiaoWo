@@ -456,8 +456,9 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
   void _teardownPlayer(
       {bool report = true, bool newConversation = false, required String reason, bool loading = false}) {
     // Why the player was dropped: a load that ends here was interrupted, not failed (D-B14-1).
-    if (loading)
+    if (loading) {
       print('[playback-load] conv=${widget.conversation?.id} reason=$reason gen=$_loadGeneration result=aborted');
+    }
     _loadGeneration++;
     _seekGeneration++;
     _loadLabelTimer?.cancel();

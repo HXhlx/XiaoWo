@@ -493,7 +493,8 @@ class MyApp extends StatefulWidget {
   @override
   State<MyApp> createState() => _MyAppState();
 
-  static _MyAppState of(BuildContext context) => context.findAncestorStateOfType<_MyAppState>()!;
+  static _MyAppState of(BuildContext context) =>
+      context.findAncestorStateOfType<_MyAppState>()!; // ignore: library_private_types_in_public_api
 
   // The navigator key is necessary to navigate using static methods
   // Delegates to the extracted globalNavigatorKey so files don't need to import main.dart

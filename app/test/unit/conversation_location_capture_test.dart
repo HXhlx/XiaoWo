@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:omi/backend/schema/geolocation.dart';
 import 'package:omi/services/capture/conversation_location_capture.dart';
-import 'package:omi/services/capture/location_types.dart';
 
 void main() {
   test('capture without upload defers the compatibility write', () async {

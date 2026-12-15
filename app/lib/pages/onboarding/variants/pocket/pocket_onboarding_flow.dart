@@ -173,11 +173,12 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
     PlatformManager.instance.analytics.onboardingStepCompleted(
       made ? 'First Memory' : 'First Memory Skipped',
     );
-    if (made)
+    if (made) {
       SharedPreferencesUtil().saveBool(
         firstMemoryKey(SharedPreferencesUtil().uid),
         true,
       );
+    }
     if (_deviceConnected && _needsDeviceTutorial()) {
       await routeToPage(context, const InteractiveDeviceOnboardingWrapper());
       if (!mounted) return;

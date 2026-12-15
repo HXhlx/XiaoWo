@@ -82,11 +82,12 @@ class _YinkaOnboardingFlowState extends State<YinkaOnboardingFlow> {
       _forward = index >= _index;
       _index = index;
     });
-    if (index <= kConnectOmiPage)
+    if (index <= kConnectOmiPage) {
       SharedPreferencesUtil().saveInt(
         resumeKey(SharedPreferencesUtil().uid),
         index,
       );
+    }
   }
 
   void _goNext() => _show(_index + 1);

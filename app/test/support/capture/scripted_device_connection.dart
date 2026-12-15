@@ -16,6 +16,7 @@ class ScriptedDeviceConnection implements DeviceConnection {
   final String? orphanDeviceId;
 
   @override
+  // ignore: library_private_types_in_public_api
   final _ScriptedTransport transport = _ScriptedTransport();
 
   void emitSubscriptionFailure() => transport.errors.add(StateError('CCCD failed'));

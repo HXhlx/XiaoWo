@@ -13,7 +13,7 @@ import 'package:omi/pages/conversation_detail/widgets.dart';
 import 'package:omi/pages/conversation_detail/widgets/conversation_detail_header.dart';
 import 'package:omi/providers/conversation_provider.dart';
 import 'package:omi/providers/folder_provider.dart';
-import 'package:omi/ui/format/omi_date_format.dart';
+
 import 'package:omi/ui/ui.dart';
 
 class _TitlePersistenceSpy extends ConversationDetailProvider {

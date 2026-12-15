@@ -44,17 +44,13 @@ class OnboardingArm {
   bool get isControl => variant == OnboardingVariant.control;
 
   @override
-  bool operator ==(Object other) =>
-      other is OnboardingArm &&
-      other.variant == variant &&
-      other.webUrl == webUrl;
+  bool operator ==(Object other) => other is OnboardingArm && other.variant == variant && other.webUrl == webUrl;
 
   @override
   int get hashCode => Object.hash(variant, webUrl);
 
   @override
-  String toString() =>
-      'OnboardingArm(${variant.wireName}${webUrl == null ? '' : ', $webUrl'})';
+  String toString() => 'OnboardingArm(${variant.wireName}${webUrl == null ? '' : ', $webUrl'})';
 }
 
 /// Which first-run onboarding a reader gets after sign-in and consent: always [OnboardingArm.pocket].
@@ -78,8 +74,9 @@ abstract final class OnboardingVariantGate {
         }
         final raw = value is Map ? value['url'] : null;
         final url = raw is String ? Uri.tryParse(raw.trim()) : null;
-        if (url == null || url.scheme != 'https' || url.host.isEmpty)
+        if (url == null || url.scheme != 'https' || url.host.isEmpty) {
           return OnboardingArm.control;
+        }
         return OnboardingArm(OnboardingVariant.reid, webUrl: url);
       case OnboardingVariant.control:
       case null:
