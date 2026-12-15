@@ -1,4 +1,4 @@
 {
   "kind": "none",
-  "reason": "Hermetic perf-shell gate assertion normalized to whitespace to match the reflowed analytics ternary; no production UI or app behavior change."
+  "reason": "Hermetic test-lane fixes: the perf-shell gate assertion matches the reflowed analytics ternary; ObjectBox HNSW tests skip with a visible ENV reason when the host lacks the native library; the semantic-hint test waits for its async stat instead of a fixed pump window. No production UI or app behavior change."
 }
