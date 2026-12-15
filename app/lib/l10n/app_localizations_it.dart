@@ -582,7 +582,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Collega le cuffie, l’apparecchio acustico o l’impianto cocleare per usare impostazioni e personalizzazione del dispositivo';
 
   @override
   String get deviceInfoSection => 'Informazioni Dispositivo';
@@ -3209,7 +3209,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get upgradeToPro => 'Passa a Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Aiuto e documentazione';
 
   @override
   String get loadingMemories => 'Caricamento ricordi…';
@@ -7752,11 +7752,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportAnIssue => 'Segnala un problema';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Connetti un dispositivo Bluetooth';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Attiva il Bluetooth su cuffie, apparecchio acustico o impianto cocleare e mettilo in modalità di associazione.';
 
   @override
   String get pairingTitleOmiDevkit => 'Metti 小蜗 DevKit in modalità di accoppiamento';
@@ -12122,11 +12122,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Nessun dispositivo Bluetooth trovato';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Metti cuffie, apparecchio acustico o impianto cocleare in modalità di associazione e tienilo vicino al telefono.';
 
   @override
   String get startupFailedDetails => 'Dettagli';
@@ -13072,7 +13072,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Connetti un dispositivo Bluetooth';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13081,17 +13081,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Connetti il tuo dispositivo Bluetooth';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 è un’app autonoma. Collega le tue cuffie, l’apparecchio acustico o l’impianto cocleare via Bluetooth e registra le tue conversazioni a mani libere, tutto il giorno.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Connetti il mio dispositivo';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Aiuto e documentazione';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13151,10 +13151,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Impossibile raggiungere il dispositivo. Verifica che sia acceso, in modalità di associazione e vicino al telefono, quindi riprova.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Rimuovi il dispositivo dalle impostazioni Bluetooth del telefono, quindi riprova ad associarlo.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13370,13 +13371,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingActYourWords => 'Ecco cosa hai detto';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Connetti un dispositivo Bluetooth';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Tocca il dispositivo per connetterlo.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Serve aiuto per connettere?';
 
   @override
   String get onboardingOmiNotOrdered => 'Non ancora ordinato';
@@ -14293,7 +14294,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Fatto? Premi di nuovo il pulsante per inviare.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Accendi il dispositivo';
 
   @override
   String get pairingPowerOnSubtitle => 'Premi una volta il pulsante e tienilo vicino al telefono.';
@@ -15731,10 +15732,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pairingHavingTrouble => 'Hai qualche problema?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Tieni il dispositivo vicino al telefono';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Ricerca di dispositivi Bluetooth…';
 
   @override
   String get pairingConnecting => 'Connessione…';
@@ -15746,7 +15747,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pairingPickerClosed => 'La finestra di abbinamento è stata chiusa.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Il dispositivo è pronto';
 
   @override
   String get firstMemoryListeningDevice => 'In ascolto tramite 小蜗';
@@ -15969,15 +15970,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Accendi cuffie, apparecchio acustico o impianto cocleare e mettilo in modalità di associazione Bluetooth.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 è un’app autonoma: si connette via Bluetooth, senza hardware 小蜗 separato da acquistare.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'Tieni il dispositivo vicino al telefono, poi tocca Continua e sceglilo dall’elenco.';
 
   @override
   String get pairingChooseDifferentDevice => 'Scegli un altro dispositivo';
@@ -16012,7 +16013,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Accendi cuffie, apparecchio acustico o impianto cocleare e mettilo in modalità di associazione Bluetooth.';
 
   @override
   String get pairingHelpTurnOff => 'Spegnimento: tieni premuto il pulsante per 3 secondi.';
@@ -16024,10 +16025,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pairingHelpStillTitle => 'Ancora problemi di connessione?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Tieni il dispositivo proprio accanto al telefono, con il Bluetooth attivo.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Spegni e riaccendi il dispositivo, quindi riprova.';
 
   @override
   String get pairingHelpOtherDevices => 'Usi un altro dispositivo? Scopri tutti i dispositivi supportati';
