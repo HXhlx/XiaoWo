@@ -580,7 +580,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Pripojte slúchadlá, načúvací prístroj alebo kochleárny implantát, aby ste mohli používať nastavenia a prispôsobenie zariadenia';
 
   @override
   String get deviceInfoSection => 'Informácie o zariadení';
@@ -3199,7 +3199,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get upgradeToPro => 'Upgrade na Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Pomoc a dokumentácia';
 
   @override
   String get loadingMemories => 'Načítavanie spomienok…';
@@ -7700,11 +7700,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get reportAnIssue => 'Nahlásiť problém';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Pripojiť zariadenie Bluetooth';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Zapnite Bluetooth v slúchadlách, načúvacom prístroji alebo kochleárnom implantáte a prepnite ho do režimu párovania.';
 
   @override
   String get pairingTitleOmiDevkit => 'Prepnite 小蜗 DevKit do režimu párovania';
@@ -12053,11 +12053,11 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Nenašlo sa žiadne zariadenie Bluetooth';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Prepnite slúchadlá, načúvací prístroj alebo kochleárny implantát do režimu párovania a nechajte ho blízko telefónu.';
 
   @override
   String get startupFailedDetails => 'Podrobnosti';
@@ -12999,7 +12999,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Pripojiť zariadenie Bluetooth';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13008,17 +13008,17 @@ class AppLocalizationsSk extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Pripojte svoje zariadenie Bluetooth';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 je samostatná aplikácia. Pripojte slúchadlá, načúvací prístroj alebo kochleárny implantát cez Bluetooth a aplikácia bude celý deň bez rúk nahrávať vaše rozhovory.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Pripojiť moje zariadenie';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Pomoc a dokumentácia';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13078,10 +13078,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Zariadenie sa nepodarilo dosiahnuť. Skontrolujte, že je zapnuté, v režime párovania a blízko telefónu, a skúste to znova.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Zabudnite zariadenie v nastaveniach Bluetooth telefónu a potom ho skúste znova spárovať.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13296,13 +13297,13 @@ class AppLocalizationsSk extends AppLocalizations {
   String get onboardingActYourWords => 'Toto ste povedali';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Pripojiť zariadenie Bluetooth';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Ťuknutím na zariadenie ho pripojíte.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Potrebujete pomôcť s pripojením?';
 
   @override
   String get onboardingOmiNotOrdered => 'Ešte neobjednané';
@@ -14214,7 +14215,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Hotovo? Stlačte tlačidlo znova na odoslanie.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Zapnite zariadenie';
 
   @override
   String get pairingPowerOnSubtitle => 'Raz stlačte tlačidlo a držte ho pri telefóne.';
@@ -15650,10 +15651,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get pairingHavingTrouble => 'Máte problém?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Nechajte zariadenie blízko telefónu';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Hľadajú sa zariadenia Bluetooth…';
 
   @override
   String get pairingConnecting => 'Pripája sa…';
@@ -15665,7 +15666,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get pairingPickerClosed => 'Okno párovania bolo zatvorené.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Zariadenie je pripravené';
 
   @override
   String get firstMemoryListeningDevice => 'Počúva cez vaše 小蜗';
@@ -15886,15 +15887,15 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Zapnite slúchadlá, načúvací prístroj alebo kochleárny implantát a prepnite ho do režimu párovania Bluetooth.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 je samostatná aplikácia: pripája sa cez Bluetooth a nepotrebuje žiadny samostatný hardvér 小蜗 na kúpu.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'Nechajte zariadenie blízko telefónu, potom ťuknite na Pokračovať a vyberte ho zo zoznamu.';
 
   @override
   String get pairingChooseDifferentDevice => 'Vybrať iné zariadenie';
@@ -15930,7 +15931,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Zapnite slúchadlá, načúvací prístroj alebo kochleárny implantát a prepnite ho do režimu párovania Bluetooth.';
 
   @override
   String get pairingHelpTurnOff => 'Vypnutie: podržte tlačidlo 3 sekundy.';
@@ -15942,10 +15943,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get pairingHelpStillTitle => 'Stále sa nedá pripojiť?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Nechajte zariadenie hneď vedľa telefónu a majte zapnutý Bluetooth.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Zariadenie vypnite a znova zapnite, potom to skúste znova.';
 
   @override
   String get pairingHelpOtherDevices => 'Používate iné zariadenie? Pozrite si všetky podporované zariadenia';
