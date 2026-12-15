@@ -1000,7 +1000,7 @@ def check_mobile_codemagic_release_triggers() -> list[str]:
                 )
             else:
                 push = triggers.get("push")
-                if not isinstance(push, dict) or push.get("branches") != ["main"] or push.get("paths") != ["app/**"]:
+                if not isinstance(push, dict) or push.get("branches") != ["xiaowo-main"] or push.get("paths") != ["app/**"]:
                     errors.append("mobile internal build dispatcher must trigger on main app/** pushes")
                 schedule = triggers.get("schedule")
                 if not isinstance(schedule, list) or schedule != [{"cron": "0 */3 * * *"}]:
