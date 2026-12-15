@@ -577,7 +577,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Yhdistä kuulokkeet, kuulolaite tai sisäkorvaistute käyttääksesi laiteasetuksia ja mukautuksia';
 
   @override
   String get deviceInfoSection => 'Laitteen tiedot';
@@ -3197,7 +3197,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get upgradeToPro => 'Päivitä Omi Pro-versioon';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Ohje ja dokumentaatio';
 
   @override
   String get loadingMemories => 'Ladataan muistoja…';
@@ -7708,11 +7708,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get reportAnIssue => 'Ilmoita ongelmasta';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Yhdistä Bluetooth-laite';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Ota Bluetooth käyttöön kuulokkeissa, kuulolaitteessa tai sisäkorvaistutteessa ja aseta se pariliitostilaan.';
 
   @override
   String get pairingTitleOmiDevkit => 'Aseta 小蜗 DevKit pariliitostilaan';
@@ -12061,11 +12061,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Bluetooth-laitetta ei löytynyt';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Aseta kuulokkeet, kuulolaite tai sisäkorvaistute pariliitostilaan ja pidä se lähellä puhelintasi.';
 
   @override
   String get startupFailedDetails => 'Tiedot';
@@ -13007,7 +13007,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Yhdistä Bluetooth-laite';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13016,17 +13016,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Yhdistä Bluetooth-laitteesi';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 on erillinen sovellus. Yhdistä kuulokkeet, kuulolaite tai sisäkorvaistute Bluetoothin kautta, niin se tallentaa keskustelusi kädet vapaina koko päivän.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Yhdistä laitteeni';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Ohje ja dokumentaatio';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13086,10 +13086,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Laitteeseen ei saatu yhteyttä. Varmista, että se on päällä, pariliitostilassa ja lähellä puhelinta, ja yritä uudelleen.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Poista laite puhelimesi Bluetooth-asetuksista ja yritä sitten muodostaa pariliitos uudelleen.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13304,13 +13305,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingActYourWords => 'Tämän sanoit';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Yhdistä Bluetooth-laite';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Napauta laitetta yhdistääksesi sen.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Tarvitsetko apua yhdistämisessä?';
 
   @override
   String get onboardingOmiNotOrdered => 'En ole vielä tilannut';
@@ -14222,7 +14223,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Valmis? Paina painiketta uudelleen lähettääksesi.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Kytke laitteesi päälle';
 
   @override
   String get pairingPowerOnSubtitle => 'Paina painiketta kerran ja pidä se lähellä puhelinta.';
@@ -15659,10 +15660,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pairingHavingTrouble => 'Onko ongelmia?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Pidä laite lähellä puhelintasi';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Haetaan Bluetooth-laitteita…';
 
   @override
   String get pairingConnecting => 'Yhdistetään…';
@@ -15674,7 +15675,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pairingPickerClosed => 'Laiteparin muodostusikkuna suljettiin.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Laite on valmis';
 
   @override
   String get firstMemoryListeningDevice => 'Kuunnellaan 小蜗n kautta';
@@ -15894,15 +15895,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Kytke kuulokkeet, kuulolaite tai sisäkorvaistute päälle ja aseta se Bluetooth-pariliitostilaan.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 on erillinen sovellus: se yhdistää Bluetoothin kautta, eikä erillistä 小蜗-laitteistoa tarvitse ostaa.';
 
   @override
-  String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+  String get pairingWakeStepClose => 'Pidä laite lähellä puhelintasi, napauta sitten Jatka ja valitse se luettelosta.';
 
   @override
   String get pairingChooseDifferentDevice => 'Valitse toinen laite';
@@ -15937,7 +15937,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Kytke kuulokkeet, kuulolaite tai sisäkorvaistute päälle ja aseta se Bluetooth-pariliitostilaan.';
 
   @override
   String get pairingHelpTurnOff => 'Katkaise virta: pidä painiketta painettuna 3 sekuntia.';
@@ -15950,10 +15950,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pairingHelpStillTitle => 'Eikö yhteys vieläkään toimi?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Pidä laite aivan puhelimesi vieressä Bluetoothin ollessa päällä.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Sammuta laite ja kytke se uudelleen päälle ja yritä sitten uudelleen.';
 
   @override
   String get pairingHelpOtherDevices => 'Käytätkö toista laitetta? Katso kaikki tuetut laitteet';

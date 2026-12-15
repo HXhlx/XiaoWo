@@ -579,7 +579,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Připojte sluchátka, sluchadlo nebo kochleární implantát, abyste mohli používat nastavení a přizpůsobení zařízení';
 
   @override
   String get deviceInfoSection => 'Informace o zařízení';
@@ -3197,7 +3197,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get upgradeToPro => 'Upgrade na Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Nápověda a dokumentace';
 
   @override
   String get loadingMemories => 'Načítání vzpomínek…';
@@ -7704,11 +7704,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get reportAnIssue => 'Nahlásit problém';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Připojit zařízení Bluetooth';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Zapněte Bluetooth ve sluchátkách, sluchadle nebo kochleárním implantátu a přepněte ho do režimu párování.';
 
   @override
   String get pairingTitleOmiDevkit => 'Přepněte 小蜗 DevKit do režimu párování';
@@ -12059,11 +12059,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Nebylo nalezeno zařízení Bluetooth';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Přepněte sluchátka, sluchadlo nebo kochleární implantát do režimu párování a nechte ho blízko telefonu.';
 
   @override
   String get startupFailedDetails => 'Podrobnosti';
@@ -13004,7 +13004,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Připojit zařízení Bluetooth';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13013,17 +13013,17 @@ class AppLocalizationsCs extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Připojte své zařízení Bluetooth';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 je samostatná aplikace. Připojte sluchátka, sluchadlo nebo kochleární implantát přes Bluetooth a aplikace bude celý den bezdrátově zaznamenávat vaše rozhovory.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Připojit moje zařízení';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Nápověda a dokumentace';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13083,10 +13083,10 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Zařízení se nepodařilo najít. Zkontrolujte, že je zapnuté, v režimu párování a blízko telefonu, a zkuste to znovu.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Zapomeňte zařízení v nastavení Bluetooth telefonu a zkuste ho znovu spárovat.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13301,13 +13301,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get onboardingActYourWords => 'Tohle jste řekli';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Připojit zařízení Bluetooth';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Klepnutím na zařízení ho připojíte.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Potřebujete pomoci s připojením?';
 
   @override
   String get onboardingOmiNotOrdered => 'Ještě neobjednáno';
@@ -14218,7 +14218,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Hotovo? Stiskněte tlačítko znovu pro odeslání.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Zapněte zařízení';
 
   @override
   String get pairingPowerOnSubtitle => 'Jednou stiskněte tlačítko a držte ho u telefonu.';
@@ -15651,10 +15651,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pairingHavingTrouble => 'Máte potíže?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Nechte zařízení blízko telefonu';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Hledám zařízení Bluetooth…';
 
   @override
   String get pairingConnecting => 'Připojování…';
@@ -15666,7 +15666,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pairingPickerClosed => 'Okno párování bylo zavřeno.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Zařízení je připraveno';
 
   @override
   String get firstMemoryListeningDevice => 'Naslouchá přes zařízení 小蜗';
@@ -15887,15 +15887,15 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Zapněte sluchátka, sluchadlo nebo kochleární implantát a přepněte ho do režimu párování Bluetooth.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 je samostatná aplikace: připojuje se přes Bluetooth a nepotřebuje žádný samostatný hardware 小蜗 k zakoupení.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'Nechte zařízení blízko telefonu, poté klepněte na Pokračovat a vyberte ho ze seznamu.';
 
   @override
   String get pairingChooseDifferentDevice => 'Vybrat jiné zařízení';
@@ -15930,7 +15930,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Zapněte sluchátka, sluchadlo nebo kochleární implantát a přepněte ho do režimu párování Bluetooth.';
 
   @override
   String get pairingHelpTurnOff => 'Vypnutí: podržte tlačítko 3 sekundy.';
@@ -15942,10 +15942,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pairingHelpStillTitle => 'Stále se nedaří připojit?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Nechte zařízení hned vedle telefonu a mějte zapnutý Bluetooth.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Zařízení vypněte a znovu zapněte, poté to zkuste znovu.';
 
   @override
   String get pairingHelpOtherDevices => 'Používáte jiné zařízení? Zobrazit všechna podporovaná zařízení';

@@ -578,7 +578,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Połącz słuchawki, aparat słuchowy lub implant ślimakowy, aby korzystać z ustawień i dostosowywania urządzenia';
 
   @override
   String get deviceInfoSection => 'Informacje o urządzeniu';
@@ -3200,7 +3200,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get upgradeToPro => 'Przejdź na Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Pomoc i dokumentacja';
 
   @override
   String get loadingMemories => 'Ładowanie wspomnień…';
@@ -7726,11 +7726,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get reportAnIssue => 'Zgłoś problem';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Połącz urządzenie Bluetooth';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Włącz Bluetooth w słuchawkach, aparacie słuchowym lub implancie ślimakowym i przełącz je w tryb parowania.';
 
   @override
   String get pairingTitleOmiDevkit => 'Przełącz 小蜗 DevKit w tryb parowania';
@@ -12096,11 +12096,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Nie znaleziono urządzenia Bluetooth';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Przełącz słuchawki, aparat słuchowy lub implant ślimakowy w tryb parowania i trzymaj je blisko telefonu.';
 
   @override
   String get startupFailedDetails => 'Szczegóły';
@@ -13043,7 +13043,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Połącz urządzenie Bluetooth';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13052,17 +13052,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Połącz swoje urządzenie Bluetooth';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 to samodzielna aplikacja. Połącz słuchawki, aparat słuchowy lub implant ślimakowy przez Bluetooth, a aplikacja będzie przez cały dzień nagrywać Twoje rozmowy bez użycia rąk.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Połącz moje urządzenie';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Pomoc i dokumentacja';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13122,10 +13122,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Nie udało się połączyć z urządzeniem. Sprawdź, czy jest włączone, w trybie parowania i blisko telefonu, a następnie spróbuj ponownie.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Usuń urządzenie w ustawieniach Bluetooth telefonu, a następnie spróbuj je ponownie sparować.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13340,13 +13341,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get onboardingActYourWords => 'Oto, co powiedziałeś';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Połącz urządzenie Bluetooth';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Dotknij urządzenia, aby je połączyć.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Potrzebujesz pomocy z połączeniem?';
 
   @override
   String get onboardingOmiNotOrdered => 'Jeszcze nie zamówiłem/am';
@@ -14261,7 +14262,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Gotowe? Naciśnij przycisk ponownie, aby wysłać.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Włącz urządzenie';
 
   @override
   String get pairingPowerOnSubtitle => 'Naciśnij przycisk raz i trzymaj blisko telefonu.';
@@ -15697,10 +15698,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pairingHavingTrouble => 'Masz problem?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Trzymaj urządzenie blisko telefonu';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Szukanie urządzeń Bluetooth…';
 
   @override
   String get pairingConnecting => 'Łączenie…';
@@ -15712,7 +15713,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pairingPickerClosed => 'Okno parowania zostało zamknięte.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Urządzenie jest gotowe';
 
   @override
   String get firstMemoryListeningDevice => 'Słuchanie przez 小蜗';
@@ -15934,15 +15935,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Włącz słuchawki, aparat słuchowy lub implant ślimakowy i przełącz je w tryb parowania Bluetooth.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 to samodzielna aplikacja: łączy się przez Bluetooth, bez osobnego sprzętu 小蜗 do kupienia.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'Trzymaj urządzenie blisko telefonu, następnie dotknij Kontynuuj i wybierz je z listy.';
 
   @override
   String get pairingChooseDifferentDevice => 'Wybierz inne urządzenie';
@@ -15978,7 +15979,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Włącz słuchawki, aparat słuchowy lub implant ślimakowy i przełącz je w tryb parowania Bluetooth.';
 
   @override
   String get pairingHelpTurnOff => 'Wyłączanie: przytrzymaj przycisk przez 3 sekundy.';
@@ -15991,10 +15992,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pairingHelpStillTitle => 'Nadal nie można się połączyć?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Trzymaj urządzenie tuż obok telefonu z włączonym Bluetooth.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Wyłącz urządzenie i włącz je ponownie, a potem spróbuj jeszcze raz.';
 
   @override
   String get pairingHelpOtherDevices => 'Używasz innego urządzenia? Zobacz wszystkie obsługiwane urządzenia';

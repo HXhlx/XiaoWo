@@ -580,7 +580,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Cihaz ayarlarını ve özelleştirmeyi kullanmak için kulaklıklarınızı, işitme cihazınızı veya koklear implantınızı bağlayın';
 
   @override
   String get deviceInfoSection => 'Cihaz Bilgileri';
@@ -3203,7 +3203,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro\'ya Yükselt';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Yardım ve belgeler';
 
   @override
   String get loadingMemories => 'Anılar yükleniyor…';
@@ -7721,11 +7721,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reportAnIssue => 'Sorun bildirin';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Bluetooth cihazı bağlayın';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Kulaklıklarınızda, işitme cihazınızda veya koklear implantınızda Bluetooth\'u açın ve cihazı eşleştirme moduna alın.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit\'i Eşleştirme Moduna Alın';
@@ -12070,11 +12070,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Bluetooth cihazı bulunamadı';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Kulaklıklarınızı, işitme cihazınızı veya koklear implantınızı eşleştirme moduna alın ve telefonunuza yakın tutun.';
 
   @override
   String get startupFailedDetails => 'Ayrıntılar';
@@ -13017,7 +13017,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Bluetooth cihazı bağlayın';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13026,17 +13026,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Bluetooth cihazınızı bağlayın';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 bağımsız bir uygulamadır. Kulaklıklarınızı, işitme cihazınızı veya koklear implantınızı Bluetooth ile bağlayın; gün boyu konuşmalarınızı elleriniz serbest şekilde kaydeder.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Cihazımı bağla';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Yardım ve belgeler';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13096,10 +13096,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Cihazınıza ulaşılamadı. Açık, eşleştirme modunda ve telefonunuza yakın olduğundan emin olun, ardından tekrar deneyin.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Telefonunuzun Bluetooth ayarlarında cihazı unutun, ardından yeniden eşleştirmeyi deneyin.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13314,13 +13315,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingActYourWords => 'Söylediklerin';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Bluetooth cihazı bağlayın';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Bağlanmak için cihazınıza dokunun.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Bağlantı için yardım mı gerekiyor?';
 
   @override
   String get onboardingOmiNotOrdered => 'Henüz sipariş vermedim';
@@ -14233,7 +14234,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Bitti mi? Göndermek için düğmeye tekrar bas.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Cihazınızı açın';
 
   @override
   String get pairingPowerOnSubtitle => 'Düğmeye bir kez bas ve telefonunun yanında tut.';
@@ -15664,10 +15665,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pairingHavingTrouble => 'Sorun mu yaşıyorsunuz?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Cihazı telefonunuza yakın tutun';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Bluetooth cihazları aranıyor…';
 
   @override
   String get pairingConnecting => 'Bağlanıyor…';
@@ -15679,7 +15680,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pairingPickerClosed => 'Eşleştirme penceresi kapatıldı.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Cihazınız hazır';
 
   @override
   String get firstMemoryListeningDevice => '小蜗\'niz üzerinden dinleniyor';
@@ -15898,15 +15899,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Kulaklıklarınızı, işitme cihazınızı veya koklear implantınızı açın ve Bluetooth eşleştirme moduna alın.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 bağımsız bir uygulamadır: Bluetooth üzerinden bağlanır, satın almanız gereken ayrı bir 小蜗 donanımı yoktur.';
 
   @override
-  String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+  String get pairingWakeStepClose => 'Cihazı telefonunuza yakın tutun, ardından Devam Et\'e dokunun ve listeden seçin.';
 
   @override
   String get pairingChooseDifferentDevice => 'Farklı bir cihaz seçin';
@@ -15941,7 +15941,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Kulaklıklarınızı, işitme cihazınızı veya koklear implantınızı açın ve Bluetooth eşleştirme moduna alın.';
 
   @override
   String get pairingHelpTurnOff => 'Kapatmak için: düğmeyi 3 saniye basılı tutun.';
@@ -15953,10 +15953,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pairingHelpStillTitle => 'Hâlâ bağlanmıyor mu?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Cihazı telefonunuzun hemen yanında ve Bluetooth açık tutun.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Cihazı kapatıp yeniden açın, ardından tekrar deneyin.';
 
   @override
   String get pairingHelpOtherDevices => 'Başka bir cihaz mı kullanıyorsunuz? Desteklenen tüm cihazları görün';
