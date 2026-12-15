@@ -579,7 +579,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Anslut dina hörlurar, din hörapparat eller ditt cochleaimplantat för att använda enhetsinställningar och anpassning';
 
   @override
   String get deviceInfoSection => 'Enhetsinformation';
@@ -3199,7 +3199,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get upgradeToPro => 'Uppgradera till Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Hjälp och dokumentation';
 
   @override
   String get loadingMemories => 'Laddar minnen…';
@@ -7712,11 +7712,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get reportAnIssue => 'Rapportera ett problem';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Anslut en Bluetooth-enhet';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Slå på Bluetooth på hörlurarna, hörapparaten eller cochleaimplantatet och sätt det i parkopplingsläge.';
 
   @override
   String get pairingTitleOmiDevkit => 'Sätt 小蜗 DevKit i parkopplingsläge';
@@ -12064,11 +12064,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Ingen Bluetooth-enhet hittades';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Sätt hörlurarna, hörapparaten eller cochleaimplantatet i parkopplingsläge och håll det nära din telefon.';
 
   @override
   String get startupFailedDetails => 'Detaljer';
@@ -13009,7 +13009,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Anslut en Bluetooth-enhet';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13018,17 +13018,17 @@ class AppLocalizationsSv extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Anslut din Bluetooth-enhet';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 är en fristående app. Anslut hörlurarna, hörapparaten eller cochleaimplantatet via Bluetooth så spelar den in dina samtal handsfree hela dagen.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Anslut min enhet';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Hjälp och dokumentation';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13088,10 +13088,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Det gick inte att nå din enhet. Kontrollera att den är på, i parkopplingsläge och nära din telefon, och försök igen.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Glöm enheten i telefonens Bluetooth-inställningar och försök sedan parkoppla igen.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13306,13 +13307,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get onboardingActYourWords => 'Det här sa du';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Anslut en Bluetooth-enhet';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Tryck på din enhet för att ansluta.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Behöver du hjälp att ansluta?';
 
   @override
   String get onboardingOmiNotOrdered => 'Inte beställt än';
@@ -14227,7 +14228,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Klar? Tryck på knappen igen för att skicka.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Slå på din enhet';
 
   @override
   String get pairingPowerOnSubtitle => 'Tryck en gång på knappen och håll den nära telefonen.';
@@ -15661,10 +15662,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pairingHavingTrouble => 'Problem?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Håll enheten nära din telefon';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Söker efter Bluetooth-enheter…';
 
   @override
   String get pairingConnecting => 'Ansluter…';
@@ -15676,7 +15677,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pairingPickerClosed => 'Parkopplingsfönstret stängdes.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Din enhet är klar';
 
   @override
   String get firstMemoryListeningDevice => 'Lyssnar via din 小蜗';
@@ -15896,15 +15897,14 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Slå på hörlurarna, hörapparaten eller cochleaimplantatet och sätt det i Bluetooth-parkopplingsläge.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 är en fristående app: den ansluter via Bluetooth, utan separat 小蜗-hårdvara att köpa.';
 
   @override
-  String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+  String get pairingWakeStepClose => 'Håll enheten nära din telefon, tryck sedan på Fortsätt och välj den i listan.';
 
   @override
   String get pairingChooseDifferentDevice => 'Välj en annan enhet';
@@ -15939,7 +15939,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Slå på hörlurarna, hörapparaten eller cochleaimplantatet och sätt det i Bluetooth-parkopplingsläge.';
 
   @override
   String get pairingHelpTurnOff => 'Slå av: håll knappen intryckt i 3 sekunder.';
@@ -15951,10 +15951,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pairingHelpStillTitle => 'Ansluter den fortfarande inte?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Håll enheten precis bredvid din telefon med Bluetooth på.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Stäng av enheten och slå på den igen och försök sedan på nytt.';
 
   @override
   String get pairingHelpOtherDevices => 'Använder du en annan enhet? Se alla enheter som stöds';
