@@ -143,7 +143,7 @@ Future<void> openSettingsDestination(
     case SettingsDestination.connectAgent:
       await openConnectAgent(context);
     case SettingsDestination.feedback:
-      final url = Uri.parse('https://feedback.omi.me/');
+      final url = Uri.parse('https://xiaowozhushou.icu/docs/help/');
       if (await canLaunchUrl(url)) await launchUrl(url, mode: LaunchMode.inAppBrowserView);
     case SettingsDestination.helpCenter:
       await _openHelpCenter(context);
@@ -171,7 +171,7 @@ Future<void> openConnectAgent(BuildContext context) async {
 
 /// The web developer home: MCP and Developer API keys and their setup prompts, linked from the
 /// bottom of Connect an Agent.
-final developerHomeUrl = Uri.parse('https://app.omi.me/developers');
+final developerHomeUrl = Uri.parse('https://xiaowozhushou.icu/developers/');
 
 /// The one voice-profile flow, from Settings and Home's "Teach 小蜗 your voice" card: the same
 /// free-talk capture as first run (`TeachVoiceView`), on its own page. It records a real
@@ -188,58 +188,10 @@ Future<void> openVoiceProfile(
   await routeToPage(context, VoiceProfilePage(entry: entry));
 }
 
-/// Help center languages (checked 2026-09-24); any other app language opens English.
-const _helpCenterLocales = {
-  'ar',
-  'bg',
-  'bn',
-  'bs',
-  'ca',
-  'cs',
-  'da',
-  'de',
-  'el',
-  'en',
-  'es',
-  'et',
-  'fi',
-  'fr',
-  'he',
-  'hi',
-  'hr',
-  'hu', //
-  'id',
-  'it',
-  'ja',
-  'ko',
-  'lt',
-  'lv',
-  'ms',
-  'nl',
-  'pl',
-  'pt',
-  'ro',
-  'ru',
-  'sk',
-  'sl',
-  'sr',
-  'sv',
-  'ta',
-  'th', //
-  'tl', 'tr', 'uk', 'ur', 'vi',
-};
-
-/// The help center URL in the app's language (was always `/en/`).
+/// The help center URL. 2026-12-16 owner decision: user-facing links point at
+/// this project's own site, never the upstream help host.
 @visibleForTesting
-Uri helpCenterUrl(Locale locale) {
-  final code = switch (locale.languageCode) {
-    'zh' => 'zh-CN',
-    'no' => 'nb',
-    final c when _helpCenterLocales.contains(c) => c,
-    _ => 'en',
-  };
-  return Uri.parse('https://help.omi.me/$code/');
-}
+Uri helpCenterUrl(Locale locale) => Uri.parse('https://xiaowozhushou.icu/docs/');
 
 Future<void> _openHelpCenter(BuildContext context) async {
   final url = helpCenterUrl(Localizations.localeOf(context));

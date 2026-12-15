@@ -325,7 +325,7 @@ void main() {
     const browserChannel = MethodChannel('plugins.flutter.io/url_launcher');
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(browserChannel, (call) async {
       expect(call.method, 'launch');
-      expect((call.arguments as Map)['url'], 'https://affiliate.omi.me/');
+      expect((call.arguments as Map)['url'], 'https://xiaowozhushou.icu/');
       launches++;
       return true;
     });
@@ -371,7 +371,7 @@ void main() {
     var launches = 0;
     const browserChannel = MethodChannel('plugins.flutter.io/url_launcher');
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(browserChannel, (call) async {
-      expect((call.arguments as Map)['url'], 'https://affiliate.omi.me/');
+      expect((call.arguments as Map)['url'], 'https://xiaowozhushou.icu/');
       launches++;
       return true;
     });

@@ -151,8 +151,8 @@ class AuthenticationProvider extends BaseProvider {
     setLoading(false);
   }
 
-  static const termsOfServiceUrl = 'https://www.omi.me/pages/terms-of-service';
-  static const privacyPolicyUrl = 'https://www.omi.me/pages/privacy';
+  static const termsOfServiceUrl = 'https://xiaowozhushou.icu/terms/';
+  static const privacyPolicyUrl = 'https://xiaowozhushou.icu/privacy/';
 
   void openTermsOfService() {
     _launchUrl(termsOfServiceUrl);

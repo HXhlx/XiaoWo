@@ -6,7 +6,7 @@ import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
 /// The 小蜗 store, tagged with where the reader came from so orders can be attributed.
-Uri omiShopUrl(String source) => Uri.https('www.omi.me', '/', {'_ref': source});
+Uri omiShopUrl(String source) => Uri.https('xiaowozhushou.icu', '/', {'_ref': source});
 
 /// The store template that shows the device without Omi Pro prices, the plan table or the Pro FAQ.
 const omiHardwareView = 'app-hardware';

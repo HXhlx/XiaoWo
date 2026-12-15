@@ -13,7 +13,7 @@ import 'package:omi/utils/other/validators.dart';
 class ExternalTriggerFieldsWidget extends StatelessWidget {
   const ExternalTriggerFieldsWidget({super.key});
 
-  static const _docsUrl = 'https://docs.omi.me/doc/developer/apps/Integrations';
+  static const _docsUrl = 'https://xiaowozhushou.icu/developers/';
 
   void _pickTriggerEvent(BuildContext context, AddAppProvider provider) {
     final events = provider.getTriggerEvents();
