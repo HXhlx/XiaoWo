@@ -779,8 +779,8 @@ void main() {
 /// A complete one-second PCM16 mono 44.1 kHz WAV with a leading `fmt` + `data`
 /// chunk — the shape the on-device TTS surfaces return.
 Uint8List oneSecondPcm16Wav() {
-  final sampleRate = 44100;
-  final samples = sampleRate;
+  const sampleRate = 44100;
+  const samples = sampleRate;
   final data = ByteData(samples * 2);
   for (var i = 0; i < samples; i++) {
     final v = (32767 * 0.3 * (i % 100 / 100)).round();
