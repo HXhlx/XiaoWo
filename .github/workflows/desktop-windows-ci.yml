@@ -22,14 +22,14 @@ on:
         required: false
         default: ''
   push:
-    branches: [main]
+    branches: [xiaowo-main]
     paths:
       - 'desktop/windows/**'
       - 'contracts/note_citation_contract.json'
       - '.github/workflows/desktop-windows-ci.yml'
       - '.github/workflows/desktop_windows_release.yml'
   pull_request:
-    branches: [main]
+    branches: [xiaowo-main]
     paths:
       - 'desktop/windows/**'
       - 'contracts/note_citation_contract.json'
