@@ -11,6 +11,7 @@ import 'package:omi/providers/locale_provider.dart';
 import 'package:omi/providers/user_provider.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
+import 'package:omi/utils/language_display_names.dart';
 
 class LanguageSettingsPage extends StatefulWidget {
   const LanguageSettingsPage({super.key});
@@ -44,12 +45,11 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage> {
     CaptureProvider captureProvider,
   ) {
     final languageName = homeProvider.userPrimaryLanguage.isNotEmpty
-        ? homeProvider.availableLanguages.entries
-            .firstWhere(
-              (element) => element.value == homeProvider.userPrimaryLanguage,
-              orElse: () => MapEntry(context.l10n.notSet, ''),
-            )
-            .key
+        ? (homeProvider.availableLanguages.entries
+                .where((element) => element.value == homeProvider.userPrimaryLanguage)
+                .map((element) => nativeLanguageName(element.value, fallback: element.key))
+                .firstOrNull) ??
+            homeProvider.userPrimaryLanguage
         : context.l10n.notSet;
 
     final isUpdatingTranslation = userProvider.isUpdatingSingleLanguageMode;
@@ -124,7 +124,7 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage> {
         options: [
           for (final entry in homeProvider.availableLanguages.entries)
             (
-              label: entry.key,
+              label: nativeLanguageName(entry.value, fallback: entry.key),
               selected: entry.value == currentLanguage,
               onTap: () {
                 Navigator.pop(sheetContext);

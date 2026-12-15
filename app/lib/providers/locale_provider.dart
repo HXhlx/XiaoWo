@@ -62,7 +62,7 @@ class LocaleProvider extends ChangeNotifier {
       case 'de':
         return 'Deutsch (German)';
       case 'zh':
-        return '中文 (Chinese)';
+        return '简体中文';
       case 'ko':
         return '한국어 (Korean)';
       case 'pt':
