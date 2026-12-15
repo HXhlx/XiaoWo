@@ -41,6 +41,12 @@ NDK_CACHE_PATH = "/usr/local/lib/android/sdk/ndk/${{ env.NDK_VERSION }}"
 NDK_CACHE_KEY = "${{ runner.os }}-android-ndk-${{ env.NDK_VERSION }}"
 NDK_INSTALL_RUN = 'install_android_ndk.py --ndk-version "$NDK_VERSION"'
 IOS_COLD_PATH_TIMEOUT_MINUTES = 50
+# The full hermetic app suite (test.sh, which runs the capture/shell/perf-gate
+# checks plus the whole flutter test suite) now takes ~30 min of wall time on
+# ubuntu-latest; run 49484060872 attempt 1 was cancelled at the 30-min cap at
+# 30:16 with all real test steps passing, mirroring the analyze-and-test ceiling
+# problem this file already documents (PR #24370). 40 keeps ~10 min of headroom.
+JOURNEYS_TIMEOUT_MINUTES = 40
 
 BUILD_GRADLE_NDK_PIN_RE = re.compile(
     r'ndkVersion\s+System\.getenv\(\)\["NDK_VERSION"\]\s*\?:\s*"([0-9][0-9.]*)"'
@@ -63,6 +69,7 @@ def build_gradle_ndk_pin() -> str:
             "update NDK_VERSION in mobile-app-checks.yml and this pattern together"
         )
     return match.group(1)
+
 
 
 class MobileCIInfraGuardTests(unittest.TestCase):
@@ -173,6 +180,19 @@ class MobileCIInfraGuardTests(unittest.TestCase):
             "iOS Compile Check's ceiling must stay above the measured cold path (39:25 real "
             "steps + ~1 min post-job cache save, run 39634604539 attempt 1) or a healthy "
             "cold job is cancelled after every real step passes; re-measure before changing",
+        )
+
+    def test_journeys_hermetic_timeout_covers_the_seeded_journey_suite(self) -> None:
+        timeout = self.jobs["journeys-hermetic"]["timeout-minutes"]
+        self.assertEqual(
+            JOURNEYS_TIMEOUT_MINUTES,
+            timeout,
+            "Seeded Journeys (hermetic) runs the full app/test.sh suite, which now needs "
+            "~30 min of wall time on ubuntu-latest; run 49484060872 attempt 1 was cancelled "
+            "at the 30-min cap at 30:16 with all real test steps passing. The ceiling must "
+            "stay above that measured path or a healthy job is cancelled after every real "
+            "test step passes; re-measure "
+            "before changing and never lower it below analyze-and-test's 40-min ceiling.",
         )
 
 
