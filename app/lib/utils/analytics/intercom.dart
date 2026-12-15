@@ -19,7 +19,7 @@ class IntercomManager {
 
   /// A no-op stand-in for the removed `Intercom.instance`. Any call that still
   /// reaches it (legacy UI paths) does nothing.
-  _NoopIntercom get intercom => _NoopIntercom.instance;
+  _NoopIntercom get intercom => _NoopIntercom.instance; // ignore: library_private_types_in_public_api
 
   Future<void> initIntercom() async {}
 

@@ -835,7 +835,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Ticker
     if (!DeviceUtils.isOmiCv1(
       modelNumber: pairedModel,
       deviceName: device.name,
-    )) return;
+    )) {
+      return;
+    }
 
     if (_deviceOnboardingShown) return;
     if (SharedPreferencesUtil().deviceOnboardingCompleted) return;
