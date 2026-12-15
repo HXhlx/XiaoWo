@@ -578,7 +578,8 @@ class AppLocalizationsBs extends AppLocalizations {
   String get deviceNotConnected => 'Uređaj nije povezan';
 
   @override
-  String get connectDeviceMessage => 'Povežite svoj 小蜗 uređaj da pristupite\npostavkama uređaja i prilagođavanju';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Informacije o uređaju';
@@ -3201,7 +3202,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get upgradeToPro => 'Nadogradi na Omi Pro';
 
   @override
-  String get getOmiDevice => 'Nabavi 小蜗 uređaj';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Učitavanje uspomena…';
@@ -7727,11 +7728,11 @@ class AppLocalizationsBs extends AppLocalizations {
   String get reportAnIssue => 'Prijavi problem';
 
   @override
-  String get pairingTitleOmi => 'Uključi 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Pritisnite dugme dok 小蜗 ne zavibrira. Crveno svjetlo znači da je uključen i spreman za povezivanje.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Postavi 小蜗 DevKit u režim uparivanja';
@@ -12082,10 +12083,11 @@ class AppLocalizationsBs extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => '小蜗 nije pronađen';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Uključite ga i držite blizu telefona.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Detalji';
@@ -13037,16 +13039,17 @@ class AppLocalizationsBs extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Povežite svoj 小蜗';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'Uparite svoj 小蜗 i on će snimati vaše razgovore bez ruku, cijeli dan.';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Poveži moj 小蜗';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Još nemam 小蜗';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15908,14 +15911,16 @@ class AppLocalizationsBs extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Isključi / uključi zvuk';
 
   @override
-  String get pairingWakeStepPress => 'Pritisnite dugme dok 小蜗 ne zavibrira.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Potražite crveno svjetlo — može stalno svijetliti ili treperiti. Crveno znači da je uređaj uključen i spreman za povezivanje. Već svijetli crveno? Spremni ste.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Držite ga pored telefona, pa dodirnite „Nastavi“.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Izaberite drugi uređaj';

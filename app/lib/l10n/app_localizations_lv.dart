@@ -579,7 +579,8 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deviceNotConnected => 'Ierīce nav savienota';
 
   @override
-  String get connectDeviceMessage => 'Savienojiet savu 小蜗 ierīci, lai piekļūtu\nierīces iestatījumiem un pielāgošanai';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Ierīces informācija';
@@ -3203,7 +3204,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get upgradeToPro => 'Jaunināt uz Omi Pro';
 
   @override
-  String get getOmiDevice => 'Iegūt 小蜗 ierīci';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Ielādē atmiņas…';
@@ -7728,11 +7729,11 @@ class AppLocalizationsLv extends AppLocalizations {
   String get reportAnIssue => 'Ziņot par problēmu';
 
   @override
-  String get pairingTitleOmi => 'Ieslēdziet 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Spiediet pogu, līdz 小蜗 novibrē. Sarkana gaisma nozīmē, ka ierīce ir ieslēgta un gatava savienošanai pārī.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Ieslēdziet 小蜗 DevKit savienošanas režīmā';
@@ -12087,10 +12088,11 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => '小蜗 netika atrasts';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Ieslēdziet to un turiet tālruņa tuvumā.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Detalizēti';
@@ -13041,17 +13043,17 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Savienot savu 小蜗';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'Savienojiet savu 小蜗, un tas visu dienu brīvroku režīmā tvers jūsu sarunas.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Savienot manu 小蜗';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Man vēl nav 小蜗';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15917,14 +15919,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Izslēgt / ieslēgt skaņu';
 
   @override
-  String get pairingWakeStepPress => 'Spiediet pogu, līdz 小蜗 novibrē.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Meklējiet sarkanu gaismu — tā var degt nepārtraukti vai mirgot. Sarkana gaisma nozīmē, ka ierīce ir ieslēgta un gatava savienošanai pārī. Jau deg sarkanā krāsā? Viss gatavs.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Turiet to blakus tālrunim un pieskarieties Turpināt.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Izvēlēties citu ierīci';

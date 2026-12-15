@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "உங்கள் 小蜗 சாதனத்தை இணைக்கவும் அணுகல் மற்றும் தனிப்பயனாக்கல் என்ற சாதன அமைப்புகள்",
+    "connectDeviceMessage": "Connect your headphones, hearing aid, or cochlear implant to use device settings and customization",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "小蜗 சாதனத்தைப் பெறுக",
+    "getOmiDevice": "Help & docs",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "புதிய சாதனத்தை இணைக்க",
     "dontSeeYourDevice": "உங்கள் சாதனம் தெரியவில்லையா?",
     "reportAnIssue": "ஒரு சிக்கலைப் பிரதிবेदन செய்யுங்கள்",
-    "pairingTitleOmi": "小蜗 ஐ இயக்கவும்",
+    "pairingTitleOmi": "Connect a Bluetooth device",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "小蜗 அதிரும் வரை பொத்தானை அழுத்திப் பிடிக்கவும். சிவப்பு விளக்கு அது இயக்கத்தில் இருப்பதையும் இணைக்கத் தயாராக இருப்பதையும் குறிக்கிறது.",
+    "pairingDescOmi": "Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{முந்தைய 1 உரையாடலில் கண்டறியப்பட்டது} other{முந்தைய {count} உரையாடல்களில் கண்டறியப்பட்டது}}",
     "speakerLabelText": "{part, select, likely{சாத்தியம்} soundsLike{{name} போல ஒலிக்கிறது} notPerson{{name} இல்லை} alsoTitle{இதுவும் {name} தானா?} alsoBody{முந்தைய உரையாடல்களில் 小蜗 இதே குரலைக் கண்டறிந்தது.} confirmed{இந்த லேபிளை உறுதிப்படுத்தினீர்கள்} other{மதிப்பாய்வு}}",
     "speakerLabelTalkTime": "இந்தக் குரலின் {duration}",
-    "findDeviceNoneTitle": "小蜗 எதுவும் கிடைக்கவில்லை",
-    "findDeviceNoneMessage": "அதை இயக்கி, உங்கள் ஃபோனுக்கு அருகில் வைத்திருங்கள்.",
+    "findDeviceNoneTitle": "No Bluetooth device found",
+    "findDeviceNoneMessage": "Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.",
     "startupFailedDetails": "விவரங்கள்",
     "couldNotLoadApiKeys": "API விசைகளை ஏற்ற முடியவில்லை.",
     "speakerTagPromptNoAction": "இல்லை…",
@@ -11351,10 +11351,10 @@
     "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "உங்கள் 小蜗-ஐ இணைக்கவும்",
-    "firstCaptureConnectDescription": "உங்கள் 小蜗-ஐ இணைத்து, நாள் முழுவதும் உங்கள் உரையாடல்களைக் கைகள் இல்லாமல் பதிவு செய்யும்.",
-    "firstCaptureConnect": "எனது 小蜗-ஐ இணைக்கவும்",
-    "firstCaptureNoDevice": "என்னிடம் இன்னும் 小蜗 இல்லை",
+    "firstCaptureConnectTitle": "Connect your Bluetooth device",
+    "firstCaptureConnectDescription": "小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.",
+    "firstCaptureConnect": "Connect my device",
+    "firstCaptureNoDevice": "Help & docs",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "{seconds} வினாடிகள் முன்னேறு",
     "voiceProfileNotesOnTheWay": "உங்கள் குறிப்புகள் முகப்புப் பக்கத்துக்கு அனுப்பப்படுகின்றன",
     "permissionPrimingNotificationsBody": "小蜗 உரையாடல் சுருக்கங்கள், பணிகளுக்கான நினைவூட்டல்கள், உங்கள் ஆப்ஸிலிருந்து வரும் பதில்களை அனுப்பும். இதை அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்.",
-    "pairingWakeStepPress": "小蜗 அதிரும் வரை பொத்தானை அழுத்திப் பிடிக்கவும்.",
-    "pairingWakeStepLight": "நிலையாகவோ மினுமினுப்பாகவோ எரியும் சிவப்பு விளக்கைப் பாருங்கள். சிவப்பு என்றால் அது இயக்கத்தில் உள்ளது, இணைக்கத் தயாராக உள்ளது. ஏற்கனவே சிவப்பாக உள்ளதா? தயார்.",
-    "pairingWakeStepClose": "அதை உங்கள் ஃபோனுக்கு அருகில் வைத்து, பிறகு தொடரவும் என்பதைத் தட்டவும்.",
+    "pairingWakeStepPress": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
+    "pairingWakeStepLight": "小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.",
+    "pairingWakeStepClose": "Keep the device close to your phone, then tap Continue and pick it from the list.",
     "pairingChooseDifferentDevice": "வேறு சாதனத்தைத் தேர்ந்தெடுக்கவும்",
     "pairingStillConnecting": "இன்னும் இணைக்கப்படுகிறது… அதன் விளக்கு சிவப்பாகவும், அது உங்கள் ஃபோனுக்கு மிக அருகிலும் இருப்பதை உறுதிப்படுத்தவும்.",
     "pairingSwitchingDevice": "இந்தச் சாதனத்தை நிறுத்துகிறது…",

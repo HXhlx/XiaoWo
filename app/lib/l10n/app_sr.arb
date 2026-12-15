@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "Повежи свој 小蜗 уређај да приступиш\nподешавањима уређаја и прилагођавању",
+    "connectDeviceMessage": "Connect your headphones, hearing aid, or cochlear implant to use device settings and customization",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "Добави 小蜗 уређај",
+    "getOmiDevice": "Help & docs",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "Упари нов уређај",
     "dontSeeYourDevice": "Не видиш свој уређај?",
     "reportAnIssue": "Пријави проблем",
-    "pairingTitleOmi": "Укључи 小蜗",
+    "pairingTitleOmi": "Connect a Bluetooth device",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "Притисните дугме и држите га док 小蜗 не завибрира. Црвено светло значи да је уређај укључен и спреман за упаривање.",
+    "pairingDescOmi": "Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{Пронађен у 1 ранијем разговору} other{Пронађен у ранијим разговорима: {count}}}",
     "speakerLabelText": "{part, select, likely{Вероватно} soundsLike{Звучи као {name}} notPerson{Није {name}} alsoTitle{Да ли је ово такође {name}?} alsoBody{小蜗 је пронашао исти глас у ранијим разговорима.} confirmed{Потврдили сте ову ознаку} other{Прегледај}}",
     "speakerLabelTalkTime": "{duration} овог гласа",
-    "findDeviceNoneTitle": "小蜗 nije pronađen",
-    "findDeviceNoneMessage": "Uključite ga i držite blizu telefona.",
+    "findDeviceNoneTitle": "No Bluetooth device found",
+    "findDeviceNoneMessage": "Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.",
     "startupFailedDetails": "Детаљи",
     "couldNotLoadApiKeys": "Учитавање API кључева није успело.",
     "speakerTagPromptNoAction": "Не…",
@@ -11351,10 +11351,10 @@
     "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "Povežite svoj 小蜗",
-    "firstCaptureConnectDescription": "Uparite svoj 小蜗 i snimajte razgovore slobodnih ruku, ceo dan.",
-    "firstCaptureConnect": "Poveži moj 小蜗",
-    "firstCaptureNoDevice": "Još nemam 小蜗",
+    "firstCaptureConnectTitle": "Connect your Bluetooth device",
+    "firstCaptureConnectDescription": "小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.",
+    "firstCaptureConnect": "Connect my device",
+    "firstCaptureNoDevice": "Help & docs",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "Напред {seconds} секунди",
     "voiceProfileNotesOnTheWay": "Ваше белешке стижу на почетни екран",
     "permissionPrimingNotificationsBody": "Оми шаље сажетке разговора, подсетнике за задатке и одговоре из ваших апликација. Ово можете да промените у подешавањима у било ком тренутку.",
-    "pairingWakeStepPress": "Притисните дугме и држите га док 小蜗 не завибрира.",
-    "pairingWakeStepLight": "Потражите црвено светло, које непрекидно светли или трепће. Црвено значи да је уређај укључен и спреман за упаривање. Већ светли црвено? Спремни сте.",
-    "pairingWakeStepClose": "Држите га поред телефона, па додирните Настави.",
+    "pairingWakeStepPress": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
+    "pairingWakeStepLight": "小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.",
+    "pairingWakeStepClose": "Keep the device close to your phone, then tap Continue and pick it from the list.",
     "pairingChooseDifferentDevice": "Изаберите други уређај",
     "pairingStillConnecting": "Још се повезује… Проверите да ли светло светли црвено и да ли је уређај тик уз телефон.",
     "pairingSwitchingDevice": "Заустављање овог уређаја…",

@@ -578,7 +578,8 @@ class AppLocalizationsKn extends AppLocalizations {
   String get deviceNotConnected => 'ಸಾಧನ ಸಂಪರ್ಕ ಆಗಿಲ್ಲ';
 
   @override
-  String get connectDeviceMessage => 'ಸಾಧನ ಸೆಟ್ಟಿಂಗ್ ಮತ್ತು ಹೊಂದಾಣಿಕೆ ಪ್ರವೇಶಿಸಲು ನಿಮ್ಮ ಓಮಿ ಸಾಧನ ಸಂಪರ್ಕ ಮಾಡಿ';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'ಸಾಧನ ಮಾಹಿತಿ';
@@ -3208,7 +3209,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro ಗೆ ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ';
 
   @override
-  String get getOmiDevice => '小蜗 ಯಂತ್ರ ಪಡೆಯಿರಿ';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'ಸ್ಮರಣೆಗಳನ್ನು ಲೋಡ್ ಮಾಡುತ್ತಿದೆ…';
@@ -7737,10 +7738,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get reportAnIssue => 'ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ';
 
   @override
-  String get pairingTitleOmi => '小蜗 ಅನ್ನು ಚಾಲು ಮಾಡಿ';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
-  String get pairingDescOmi => '小蜗 ಕಂಪಿಸುವವರೆಗೆ ಬಟನ್ ಒತ್ತಿ. ಕೆಂಪು ಬೆಳಕು ಎಂದರೆ ಅದು ಆನ್ ಆಗಿದ್ದು ಜೋಡಿಸಲು ಸಿದ್ಧವಾಗಿದೆ.';
+  String get pairingDescOmi =>
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit ಅನ್ನು ಜೋಡಣೆ ಮೋಡ್‌ಗಿಂದ ಹೊಂದಿಸಿ';
@@ -12092,10 +12094,11 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'ಯಾವುದೇ 小蜗 ಕಂಡುಬಂದಿಲ್ಲ';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'ಅದನ್ನು ಆನ್ ಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ ಫೋನ್ ಹತ್ತಿರ ಹಿಡಿದುಕೊಳ್ಳಿ.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'ವಿವರಗಳು';
@@ -13046,17 +13049,17 @@ class AppLocalizationsKn extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'ನಿಮ್ಮ 小蜗 ಸಂಪರ್ಕಿಸಿ';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'ನಿಮ್ಮ 小蜗 ಜೋಡಿಸಿ, ಅದು ದಿನವಿಡೀ ನಿಮ್ಮ ಸಂಭಾಷಣೆಗಳನ್ನು ಹ್ಯಾಂಡ್ಸ್-ಫ್ರೀ ಆಗಿ ಸೆರೆಹಿಡಿಯುತ್ತದೆ.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'ನನ್ನ 小蜗 ಸಂಪರ್ಕಿಸಿ';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'ನನ್ನ ಬಳಿ ಇನ್ನೂ 小蜗 ಇಲ್ಲ';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15932,14 +15935,16 @@ class AppLocalizationsKn extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'ಮ್ಯೂಟ್ / ಅನ್‌ಮ್ಯೂಟ್';
 
   @override
-  String get pairingWakeStepPress => '小蜗 ಕಂಪಿಸುವವರೆಗೆ ಬಟನ್ ಒತ್ತಿ.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'ಕೆಂಪು ಬೆಳಕು ಸ್ಥಿರವಾಗಿ ಹೊಳೆಯುತ್ತಿದೆಯೇ ಅಥವಾ ಮಿನುಗುತ್ತಿದೆಯೇ ನೋಡಿ. ಕೆಂಪು ಎಂದರೆ ಸಾಧನ ಆನ್ ಆಗಿದ್ದು ಜೋಡಿಸಲು ಸಿದ್ಧವಾಗಿದೆ. ಈಗಾಗಲೇ ಕೆಂಪಾಗಿದೆಯೇ? ಹಾಗಾದರೆ ಸಿದ್ಧವಾಗಿದೆ.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'ಅದನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನ ಪಕ್ಕದಲ್ಲೇ ಇಟ್ಟು, ಮುಂದುವರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'ಬೇರೆ ಸಾಧನವನ್ನು ಆಯ್ಕೆಮಾಡಿ';

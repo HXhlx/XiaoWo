@@ -581,7 +581,7 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Ikonekta ang iyong 小蜗 device upang ma-access\nang device settings at pag-customize';
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Impormasyon ng Device';
@@ -3222,7 +3222,7 @@ class AppLocalizationsTl extends AppLocalizations {
   String get upgradeToPro => 'Mag-upgrade sa Omi Pro';
 
   @override
-  String get getOmiDevice => 'Kumuha ng 小蜗 Device';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Kumakarga ng mga memories…';
@@ -7776,11 +7776,11 @@ class AppLocalizationsTl extends AppLocalizations {
   String get reportAnIssue => 'Mag-ulat ng isang isyu';
 
   @override
-  String get pairingTitleOmi => 'I-on ang 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Pindutin ang button hanggang mag-vibrate ang 小蜗. Ibig sabihin ng pulang ilaw ay naka-on ito at handa nang ipares.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Ilagay ang 小蜗 DevKit sa Pairing Mode';
@@ -12158,10 +12158,11 @@ class AppLocalizationsTl extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Walang Nahanap na 小蜗';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'I-on ito at hawakan malapit sa iyong telepono.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Mga Detalye';
@@ -13116,17 +13117,17 @@ class AppLocalizationsTl extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Ikonekta ang iyong 小蜗';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'Ipares ang iyong 小蜗 at awtomatiko nitong kukuhain ang iyong mga pag-uusap nang walang gamit ang kamay, buong araw.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Ikonekta ang aking 小蜗';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Wala pa akong 小蜗';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -16016,14 +16017,16 @@ class AppLocalizationsTl extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'I-mute / I-unmute';
 
   @override
-  String get pairingWakeStepPress => 'Pindutin ang button hanggang mag-vibrate ang 小蜗.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Hanapin ang pulang ilaw, tuloy-tuloy man o kumikislap. Ibig sabihin ng pula ay naka-on ito at handa nang ipares. Pula na ba? Handa ka na.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Ilagay ito sa tabi ng iyong telepono, pagkatapos ay i-tap ang Magpatuloy.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Pumili ng ibang device';

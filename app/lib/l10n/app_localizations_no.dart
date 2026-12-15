@@ -578,7 +578,8 @@ class AppLocalizationsNo extends AppLocalizations {
   String get deviceNotConnected => 'Enhet ikke tilkoblet';
 
   @override
-  String get connectDeviceMessage => 'Koble til 小蜗-enheten din for å få tilgang til\nenhetsinnstillinger og tilpasning';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Enhetsinformasjon';
@@ -3194,7 +3195,7 @@ class AppLocalizationsNo extends AppLocalizations {
   String get upgradeToPro => 'Oppgrader til Omi Pro';
 
   @override
-  String get getOmiDevice => 'Skaff 小蜗-enhet';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Laster minner…';
@@ -7705,10 +7706,11 @@ class AppLocalizationsNo extends AppLocalizations {
   String get reportAnIssue => 'Rapporter et problem';
 
   @override
-  String get pairingTitleOmi => 'Slå på 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
-  String get pairingDescOmi => 'Trykk på knappen til 小蜗 vibrerer. Et rødt lys betyr at den er på og klar til paring.';
+  String get pairingDescOmi =>
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Sett 小蜗 DevKit i paringsmodus';
@@ -12056,10 +12058,11 @@ class AppLocalizationsNo extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Fant ingen 小蜗';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Slå den på og hold den nær telefonen.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Detaljer';
@@ -13008,16 +13011,17 @@ class AppLocalizationsNo extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Koble til din 小蜗';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'Par 小蜗-en din, så tar den opp samtalene dine håndfritt, hele dagen.';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Koble til min 小蜗';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Jeg har ingen 小蜗 ennå';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15886,14 +15890,16 @@ class AppLocalizationsNo extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Demp / opphev demping';
 
   @override
-  String get pairingWakeStepPress => 'Trykk på knappen til 小蜗 vibrerer.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Se etter et rødt lys, enten fast eller blinkende. Rødt betyr at den er på og klar til paring. Lyser det allerede rødt? Da er du klar.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Hold den ved siden av telefonen, og trykk deretter på Fortsett.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Velg en annen enhet';

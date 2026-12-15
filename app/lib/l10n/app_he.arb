@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "התחבר לעצמך 小蜗 כדי לגשת\nלהגדרות מכשיר וקילוף",
+    "connectDeviceMessage": "Connect your headphones, hearing aid, or cochlear implant to use device settings and customization",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "קנה מכשיר 小蜗",
+    "getOmiDevice": "Help & docs",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "חבר התקן חדש",
     "dontSeeYourDevice": "לא רואה את ההתקן שלך?",
     "reportAnIssue": "דווח על בעיה",
-    "pairingTitleOmi": "הפעל את 小蜗",
+    "pairingTitleOmi": "Connect a Bluetooth device",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "לחץ על הכפתור עד ש-小蜗 ירטוט. נורה אדומה פירושה שהמכשיר מופעל ומוכן לצימוד.",
+    "pairingDescOmi": "Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{נמצא בשיחה קודמת אחת} other{נמצא ב-{count} שיחות קודמות}}",
     "speakerLabelText": "{part, select, likely{סביר} soundsLike{נשמע כמו {name}} notPerson{לא {name}} alsoTitle{האם זה גם {name}?} alsoBody{小蜗 מצא את אותו קול בשיחות קודמות.} confirmed{אישרת את התווית הזו} other{סקירה}}",
     "speakerLabelTalkTime": "{duration} מהקול הזה",
-    "findDeviceNoneTitle": "לא נמצא 小蜗",
-    "findDeviceNoneMessage": "הפעילו אותו והחזיקו אותו ליד הטלפון.",
+    "findDeviceNoneTitle": "No Bluetooth device found",
+    "findDeviceNoneMessage": "Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.",
     "startupFailedDetails": "פרטים",
     "couldNotLoadApiKeys": "לא ניתן לטעון את מפתחות ה-API.",
     "speakerTagPromptNoAction": "לא…",
@@ -11351,10 +11351,10 @@
     "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "חבר את 小蜗 שלך",
-    "firstCaptureConnectDescription": "חבר את 小蜗 כדי לתעד שיחות ללא ידיים, כל היום.",
-    "firstCaptureConnect": "חבר את 小蜗 שלי",
-    "firstCaptureNoDevice": "אין לי 小蜗 עדיין",
+    "firstCaptureConnectTitle": "Connect your Bluetooth device",
+    "firstCaptureConnectDescription": "小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.",
+    "firstCaptureConnect": "Connect my device",
+    "firstCaptureNoDevice": "Help & docs",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "{seconds} שניות קדימה",
     "voiceProfileNotesOnTheWay": "ההערות שלכם בדרך למסך הבית",
     "permissionPrimingNotificationsBody": "小蜗 שולח סיכומי שיחות, תזכורות למשימות ותשובות מהאפליקציות שלכם. אפשר לשנות זאת בכל עת בהגדרות.",
-    "pairingWakeStepPress": "לחץ על הכפתור עד ש-小蜗 ירטוט.",
-    "pairingWakeStepLight": "חפש נורה אדומה, קבועה או מהבהבת. אדום פירושו שהמכשיר מופעל ומוכן לצימוד. הנורה כבר אדומה? אפשר להמשיך.",
-    "pairingWakeStepClose": "החזק אותו ליד הטלפון שלך ואז הקש על המשך.",
+    "pairingWakeStepPress": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
+    "pairingWakeStepLight": "小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.",
+    "pairingWakeStepClose": "Keep the device close to your phone, then tap Continue and pick it from the list.",
     "pairingChooseDifferentDevice": "בחירת מכשיר אחר",
     "pairingStillConnecting": "החיבור עדיין מתבצע… בדוק שהנורה אדומה ושהמכשיר ממש ליד הטלפון שלך.",
     "pairingSwitchingDevice": "עוצר את המכשיר הזה…",

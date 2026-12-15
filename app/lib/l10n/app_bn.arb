@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "ডিভাইস সেটিংস এবং কাস্টমাইজেশন অ্যাক্সেস করতে আপনার 小蜗 ডিভাইস সংযুক্ত করুন",
+    "connectDeviceMessage": "Connect your headphones, hearing aid, or cochlear implant to use device settings and customization",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "小蜗 ডিভাইস পান",
+    "getOmiDevice": "Help & docs",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "নতুন ডিভাইস পেয়ার করুন",
     "dontSeeYourDevice": "আপনার ডিভাইস দেখছেন না?",
     "reportAnIssue": "সমস্যার রিপোর্ট করুন",
-    "pairingTitleOmi": "小蜗 চালু করুন",
+    "pairingTitleOmi": "Connect a Bluetooth device",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "小蜗 ভাইব্রেট করা পর্যন্ত বোতামটি চাপুন। লাল আলো মানে এটি চালু এবং পেয়ার করার জন্য প্রস্তুত।",
+    "pairingDescOmi": "Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{আগের 1টি কথোপকথনে পাওয়া গেছে} other{আগের {count}টি কথোপকথনে পাওয়া গেছে}}",
     "speakerLabelText": "{part, select, likely{সম্ভাব্য} soundsLike{{name}-এর মতো শোনাচ্ছে} notPerson{{name} নয়} alsoTitle{এটিও কি {name}?} alsoBody{小蜗 আগের কথোপকথনগুলোতে একই ভয়েস খুঁজে পেয়েছে।} confirmed{আপনি এই লেবেল নিশ্চিত করেছেন} other{পর্যালোচনা}}",
     "speakerLabelTalkTime": "এই ভয়েসের {duration}",
-    "findDeviceNoneTitle": "কোনো 小蜗 পাওয়া যায়নি",
-    "findDeviceNoneMessage": "এটি চালু করুন এবং আপনার ফোনের কাছে ধরে রাখুন।",
+    "findDeviceNoneTitle": "No Bluetooth device found",
+    "findDeviceNoneMessage": "Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.",
     "startupFailedDetails": "বিস্তারিত",
     "couldNotLoadApiKeys": "API কী লোড করা যায়নি।",
     "speakerTagPromptNoAction": "না…",
@@ -11351,10 +11351,10 @@
     "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "আপনার 小蜗 কানেক্ট করুন",
-    "firstCaptureConnectDescription": "আপনার 小蜗 পেয়ার করুন এবং এটি সারাদিন আপনার কথোপকথন হ্যান্ডস-ফ্রি ক্যাপচার করবে।",
-    "firstCaptureConnect": "আমার 小蜗 কানেক্ট করুন",
-    "firstCaptureNoDevice": "আমার কাছে এখনও 小蜗 নেই",
+    "firstCaptureConnectTitle": "Connect your Bluetooth device",
+    "firstCaptureConnectDescription": "小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.",
+    "firstCaptureConnect": "Connect my device",
+    "firstCaptureNoDevice": "Help & docs",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "{seconds} সেকেন্ড সামনে",
     "voiceProfileNotesOnTheWay": "আপনার নোট হোমে যাচ্ছে",
     "permissionPrimingNotificationsBody": "小蜗 কথোপকথনের সারাংশ, কাজের রিমাইন্ডার এবং আপনার অ্যাপগুলোর উত্তর পাঠায়। সেটিংসে যেকোনো সময় এটি বদলাতে পারেন।",
-    "pairingWakeStepPress": "小蜗 ভাইব্রেট করা পর্যন্ত বোতামটি চাপুন।",
-    "pairingWakeStepLight": "লাল আলো দেখুন—স্থির বা ঝিকিমিকি হতে পারে। লাল আলো মানে এটি চালু এবং পেয়ার করার জন্য প্রস্তুত। আলো কি ইতিমধ্যেই লাল? তাহলে প্রস্তুত।",
-    "pairingWakeStepClose": "এটিকে আপনার ফোনের পাশে রাখুন, তারপর চালিয়ে যান-এ ট্যাপ করুন।",
+    "pairingWakeStepPress": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
+    "pairingWakeStepLight": "小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.",
+    "pairingWakeStepClose": "Keep the device close to your phone, then tap Continue and pick it from the list.",
     "pairingChooseDifferentDevice": "অন্য ডিভাইস বেছে নিন",
     "pairingStillConnecting": "এখনও সংযোগ হচ্ছে… দেখুন আলোটি লাল কি না এবং এটি আপনার ফোনের একেবারে পাশে আছে কি না।",
     "pairingSwitchingDevice": "এই ডিভাইসটি বন্ধ করা হচ্ছে…",

@@ -579,7 +579,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'डिव्हाइस सेटिंग्ज आणि कस्टमाइজेशन अ‍ॅक्सेस करण्यासाठी आपल्या 小蜗 डिव्हाइस कनेक्ट करा';
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'डिव्हाइस माहिती';
@@ -3203,7 +3203,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro मध्ये अपग्रेड करा';
 
   @override
-  String get getOmiDevice => '小蜗 डिव्हाइस मिळवा';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'स्मृती लोड होत आहे…';
@@ -7721,10 +7721,11 @@ class AppLocalizationsMr extends AppLocalizations {
   String get reportAnIssue => 'समस्येची तक्रार करा';
 
   @override
-  String get pairingTitleOmi => '小蜗 चालू करा';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
-  String get pairingDescOmi => '小蜗 ला कंपन जाणवेपर्यंत बटण दाबा. लाल दिवा म्हणजे ते सुरू असून जोडण्यासाठी तयार आहे.';
+  String get pairingDescOmi =>
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit पेयरिंग मोडमध्ये ठेवा';
@@ -12063,10 +12064,11 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'कोणताही 小蜗 सापडला नाही';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'ते चालू करा आणि तुमच्या फोनजवळ धरा.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'तपशील';
@@ -13013,16 +13015,17 @@ class AppLocalizationsMr extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'तुमचा 小蜗 कनेक्ट करा';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
-  String get firstCaptureConnectDescription => 'तुमचा 小蜗 पेअर करा आणि तो दिवसभर तुमचे संभाषण हँड्स-फ्री रेकॉर्ड करेल.';
+  String get firstCaptureConnectDescription =>
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'माझा 小蜗 कनेक्ट करा';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'माझ्याकडे अजून 小蜗 नाही';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15887,14 +15890,16 @@ class AppLocalizationsMr extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'म्यूट / अनम्यूट';
 
   @override
-  String get pairingWakeStepPress => '小蜗 ला कंपन जाणवेपर्यंत बटण दाबा.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'लाल दिवा सतत लागलेला किंवा लुकलुकणारा आहे का ते पाहा. लाल दिवा म्हणजे डिव्हाइस सुरू असून जोडण्यासाठी तयार आहे. आधीच लाल आहे? मग तयार आहात.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'ते फोनच्या अगदी जवळ ठेवा आणि पुढे जा वर टॅप करा.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'दुसरे डिव्हाइस निवडा';

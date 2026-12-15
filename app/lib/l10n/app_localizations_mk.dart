@@ -579,7 +579,8 @@ class AppLocalizationsMk extends AppLocalizations {
   String get deviceNotConnected => 'Уредот не е поврзан';
 
   @override
-  String get connectDeviceMessage => 'Поврзете го вашиот 小蜗 уред за пристап\nна поставки на уред и прилагодување';
+  String get connectDeviceMessage =>
+      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
 
   @override
   String get deviceInfoSection => 'Информации на уред';
@@ -3209,7 +3210,7 @@ class AppLocalizationsMk extends AppLocalizations {
   String get upgradeToPro => 'Надгради на Omi Pro';
 
   @override
-  String get getOmiDevice => 'Набави 小蜗 уред';
+  String get getOmiDevice => 'Help & docs';
 
   @override
   String get loadingMemories => 'Се учитуваат мемории…';
@@ -7745,11 +7746,11 @@ class AppLocalizationsMk extends AppLocalizations {
   String get reportAnIssue => 'Пријави проблем';
 
   @override
-  String get pairingTitleOmi => 'Вклучи го 小蜗';
+  String get pairingTitleOmi => 'Connect a Bluetooth device';
 
   @override
   String get pairingDescOmi =>
-      'Притискајте го копчето додека 小蜗 не завибрира. Црвеното светло значи дека е вклучен и подготвен за спарување.';
+      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
 
   @override
   String get pairingTitleOmiDevkit => 'Стави го 小蜗 DevKit во режим на спарување';
@@ -12114,10 +12115,11 @@ class AppLocalizationsMk extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Не е пронајден 小蜗';
+  String get findDeviceNoneTitle => 'No Bluetooth device found';
 
   @override
-  String get findDeviceNoneMessage => 'Вклучете го и држете го близу до телефонот.';
+  String get findDeviceNoneMessage =>
+      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
 
   @override
   String get startupFailedDetails => 'Детали';
@@ -13068,17 +13070,17 @@ class AppLocalizationsMk extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Поврзете го вашиот 小蜗';
+  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
 
   @override
   String get firstCaptureConnectDescription =>
-      'Спарете го вашиот 小蜗 и тој ќе ги снима вашите разговори без раце, цел ден.';
+      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
 
   @override
-  String get firstCaptureConnect => 'Поврзи го мојот 小蜗';
+  String get firstCaptureConnect => 'Connect my device';
 
   @override
-  String get firstCaptureNoDevice => 'Сè уште немам 小蜗';
+  String get firstCaptureNoDevice => 'Help & docs';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -15948,14 +15950,16 @@ class AppLocalizationsMk extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => 'Исклучи / вклучи звук';
 
   @override
-  String get pairingWakeStepPress => 'Притискајте го копчето додека 小蜗 не завибрира.';
+  String get pairingWakeStepPress =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingWakeStepLight =>
-      'Проверете дали свети или трепка црвено светло. Црвеното значи дека уредот е вклучен и подготвен за спарување. Веќе свети црвено? Подготвени сте.';
+      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
 
   @override
-  String get pairingWakeStepClose => 'Држете го до телефонот, па допрете Продолжи.';
+  String get pairingWakeStepClose =>
+      'Keep the device close to your phone, then tap Continue and pick it from the list.';
 
   @override
   String get pairingChooseDifferentDevice => 'Изберете друг уред';
