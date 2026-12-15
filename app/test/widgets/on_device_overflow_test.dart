@@ -371,7 +371,7 @@ void main() {
     }
 
     testWidgets('shows the schedule, model and waiting audio', (tester) async {
-      final controller = await pumpSettings(tester);
+      await pumpSettings(tester);
       expect(find.text(l10n.onDeviceScheduleCharging), findsOneWidget);
       expect(find.text(l10n.onDeviceSummariesCloud), findsOneWidget);
       await tester.scrollUntilVisible(find.text(l10n.onDeviceMegabytes('180')), 200);

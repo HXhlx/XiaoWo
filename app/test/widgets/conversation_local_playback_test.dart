@@ -440,8 +440,8 @@ void main() {
           duration: 180,
           capturedDuration: 120,
           spans: [
-            ConversationAudioSpan(fileId: 'a', wallOffset: 0, artifactOffset: 0, len: 60),
-            ConversationAudioSpan(fileId: 'a', wallOffset: 120, artifactOffset: 60, len: 60),
+            const ConversationAudioSpan(fileId: 'a', wallOffset: 0, artifactOffset: 0, len: 60),
+            const ConversationAudioSpan(fileId: 'a', wallOffset: 120, artifactOffset: 60, len: 60),
           ],
         ),
       );
@@ -561,14 +561,13 @@ void main() {
     _tapControllerDisposeRegistered = false;
     final player = _FakePlayer()..install(tester);
     final log = captureSeekLog();
-    late Future<void> Function(double start, double end, {String route}) seekFn;
     Future<void> remount(ServerConversation conversation) => pumpTapBar(
           tester,
           conversation: conversation,
           segments: lines,
           localAnswer: findLocal,
           fetch: mergedUrls,
-          onSeek: (fn) => seekFn = fn,
+          onSeek: (_) {},
         );
     await remount(rowConversation());
     await settle(tester);
