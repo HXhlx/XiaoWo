@@ -238,6 +238,24 @@ class PrePushCiPredictionTests(unittest.TestCase):
                 self.assertTrue(plan.includes("app-journeys-hermetic"), path)
                 self.assertEqual(github_outputs(plan)["has_app_journeys"], "true")
 
+    def test_perf_shell_tools_and_mirror_wake_hermetic_journeys(self) -> None:
+        # INV-PERF-1: edits to the perl-shell derivation (app/tool) or to the
+        # committed mirror (app/integration_test/perf) must re-run the hermetic
+        # lane that verifies the mirror against main.dart.
+        for path in (
+            "app/tool/perf_shell.py",
+            "app/tool/test_perf_gate.py",
+            "app/tool/perf_gate_runner.py",
+            "app/integration_test/perf/production_shell.dart",
+        ):
+            with self.subTest(path=path):
+                plan = self.plan([path])
+                self.assertTrue(plan.includes("app-journeys-hermetic"), path)
+                self.assertEqual(github_outputs(plan)["has_app_journeys"], "true")
+                # Heavy journey lanes on PRs wake directly, so a perf-shell
+                # edit is not deferred behind a maintainer ci:full label.
+                self.assertEqual(github_outputs(plan)["has_app_journeys_pr"], "true")
+
     def test_non_journey_inputs_stay_off_the_journey_lane(self) -> None:
         for path in (
             "app/pubspec.yaml",
