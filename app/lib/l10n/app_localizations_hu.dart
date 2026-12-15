@@ -581,7 +581,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Csatlakoztasd a fejhallgatót, hallókészüléket vagy cochleáris implantátumot az eszközbeállítások és a testreszabás használatához';
 
   @override
   String get deviceInfoSection => 'Eszköz információk';
@@ -3215,7 +3215,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get upgradeToPro => 'Frissítés Omi Pro-ra';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Súgó és dokumentáció';
 
   @override
   String get loadingMemories => 'Emlékek betöltése…';
@@ -7744,11 +7744,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get reportAnIssue => 'Probléma jelentése';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Bluetooth-eszköz csatlakoztatása';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Kapcsold be a Bluetooth-t a fejhallgatón, hallókészüléken vagy cochleáris implantátumon, és tedd párosítási módba.';
 
   @override
   String get pairingTitleOmiDevkit => 'Állítsa 小蜗 DevKit-et párosítási módba';
@@ -12103,11 +12103,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Nem található Bluetooth-eszköz';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Tedd a fejhallgatót, hallókészüléket vagy cochleáris implantátumot párosítási módba, és tartsd közel a telefonodhoz.';
 
   @override
   String get startupFailedDetails => 'Részletek';
@@ -13051,7 +13051,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Bluetooth-eszköz csatlakoztatása';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13060,17 +13060,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Csatlakoztasd a Bluetooth-eszközödet';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      'A 小蜗 önálló alkalmazás. Csatlakoztasd a fejhallgatót, hallókészüléket vagy cochleáris implantátumot Bluetooth-on keresztül, és az alkalmazás egész nap kéz nélkül rögzíti a beszélgetéseidet.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Saját eszköz csatlakoztatása';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Súgó és dokumentáció';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13130,10 +13130,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Nem sikerült elérni az eszközt. Ellenőrizd, hogy be van kapcsolva, párosítási módban van és közel van a telefonodhoz, majd próbáld újra.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Felejtsd el az eszközt a telefon Bluetooth-beállításaiban, majd próbáld újra a párosítást.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13348,13 +13349,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onboardingActYourWords => 'Ezt mondtad';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Bluetooth-eszköz csatlakoztatása';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Koppints az eszközre a csatlakoztatáshoz.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Segítségre van szükséged a csatlakoztatáshoz?';
 
   @override
   String get onboardingOmiNotOrdered => 'Még nem rendeltem';
@@ -14271,7 +14272,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Kész? Nyomd meg újra a gombot a küldéshez.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Kapcsold be az eszközt';
 
   @override
   String get pairingPowerOnSubtitle => 'Nyomd meg egyszer a gombot, és tartsd a telefon közelében.';
@@ -15705,10 +15706,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingHavingTrouble => 'Gond van?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Tartsd az eszközt közel a telefonodhoz';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Bluetooth-eszközök keresése…';
 
   @override
   String get pairingConnecting => 'Kapcsolódás…';
@@ -15720,7 +15721,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingPickerClosed => 'A párosítási ablak bezárult.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Az eszköz készen áll';
 
   @override
   String get firstMemoryListeningDevice => 'Hallgatás az 小蜗n keresztül';
@@ -15942,15 +15943,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Kapcsold be a fejhallgatót, hallókészüléket vagy cochleáris implantátumot, és tedd Bluetooth-párosítási módba.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      'A 小蜗 önálló alkalmazás: Bluetooth-on keresztül csatlakozik, és nem kell külön 小蜗-hardvert vásárolni.';
 
   @override
   String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+      'Tartsd az eszközt közel a telefonodhoz, majd koppints a Folytatás gombra, és válaszd ki a listából.';
 
   @override
   String get pairingChooseDifferentDevice => 'Másik eszköz választása';
@@ -15986,7 +15987,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Kapcsold be a fejhallgatót, hallókészüléket vagy cochleáris implantátumot, és tedd Bluetooth-párosítási módba.';
 
   @override
   String get pairingHelpTurnOff => 'Kikapcsolás: tartsd nyomva a gombot 3 másodpercig.';
@@ -15998,10 +15999,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pairingHelpStillTitle => 'Még mindig nem csatlakozik?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Tartsd az eszközt közvetlenül a telefonod mellett, bekapcsolt Bluetooth-szal.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Kapcsold ki, majd kapcsold be újra az eszközt, és próbáld újra.';
 
   @override
   String get pairingHelpOtherDevices => 'Másik eszközt használsz? Nézd meg az összes támogatott eszközt';

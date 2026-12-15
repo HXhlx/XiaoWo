@@ -581,7 +581,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get connectDeviceMessage =>
-      'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization';
+      'Conectează căștile, proteza auditivă sau implantul cohlear pentru a folosi setările și personalizarea dispozitivului';
 
   @override
   String get deviceInfoSection => 'Informații dispozitiv';
@@ -3212,7 +3212,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get upgradeToPro => 'Actualizează la Omi Pro';
 
   @override
-  String get getOmiDevice => 'Help & docs';
+  String get getOmiDevice => 'Ajutor și documentație';
 
   @override
   String get loadingMemories => 'Se încarcă amintirile…';
@@ -7746,11 +7746,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String get reportAnIssue => 'Raportați o problemă';
 
   @override
-  String get pairingTitleOmi => 'Connect a Bluetooth device';
+  String get pairingTitleOmi => 'Conectează un dispozitiv Bluetooth';
 
   @override
   String get pairingDescOmi =>
-      'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.';
+      'Activează Bluetooth pe căști, proteza auditivă sau implantul cohlear și pune-l în modul de împerechere.';
 
   @override
   String get pairingTitleOmiDevkit => 'Puneți 小蜗 DevKit în modul de asociere';
@@ -12112,11 +12112,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'No Bluetooth device found';
+  String get findDeviceNoneTitle => 'Nu s-a găsit niciun dispozitiv Bluetooth';
 
   @override
   String get findDeviceNoneMessage =>
-      'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.';
+      'Pune căștile, proteza auditivă sau implantul cohlear în modul de împerechere și ține-l aproape de telefon.';
 
   @override
   String get startupFailedDetails => 'Detalii';
@@ -13057,7 +13057,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'Connect a Bluetooth device';
+  String get firstCaptureOmi => 'Conectează un dispozitiv Bluetooth';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13066,17 +13066,17 @@ class AppLocalizationsRo extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => 'Connect your Bluetooth device';
+  String get firstCaptureConnectTitle => 'Conectează-ți dispozitivul Bluetooth';
 
   @override
   String get firstCaptureConnectDescription =>
-      '小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.';
+      '小蜗 este o aplicație autonomă. Conectează căștile, proteza auditivă sau implantul cohlear prin Bluetooth și aplicația îți va înregistra conversațiile fără mâini toată ziua.';
 
   @override
-  String get firstCaptureConnect => 'Connect my device';
+  String get firstCaptureConnect => 'Conectează dispozitivul meu';
 
   @override
-  String get firstCaptureNoDevice => 'Help & docs';
+  String get firstCaptureNoDevice => 'Ajutor și documentație';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -13136,10 +13136,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
+      'Nu s-a putut ajunge la dispozitiv. Asigură-te că este pornit, în modul de împerechere și aproape de telefon, apoi încearcă din nou.';
 
   @override
-  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery =>
+      'Uită dispozitivul din setările Bluetooth ale telefonului, apoi încearcă din nou să îl împerechezi.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13354,13 +13355,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get onboardingActYourWords => 'Iată ce ai spus';
 
   @override
-  String get onboardingConnectOmi => 'Connect a Bluetooth device';
+  String get onboardingConnectOmi => 'Conectează un dispozitiv Bluetooth';
 
   @override
-  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
+  String get onboardingConnectTapToConnect => 'Atinge dispozitivul pentru a-l conecta.';
 
   @override
-  String get onboardingNoOmiYet => 'Need help connecting?';
+  String get onboardingNoOmiYet => 'Ai nevoie de ajutor pentru conectare?';
 
   @override
   String get onboardingOmiNotOrdered => 'Încă nu am comandat';
@@ -14278,7 +14279,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Gata? Apasă din nou butonul pentru a trimite.';
 
   @override
-  String get pairingPowerOnTitle => 'Turn on your device';
+  String get pairingPowerOnTitle => 'Pornește dispozitivul';
 
   @override
   String get pairingPowerOnSubtitle => 'Apasă butonul o dată și ține-l aproape de telefon.';
@@ -15717,10 +15718,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pairingHavingTrouble => 'Ai probleme?';
 
   @override
-  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
+  String get pairingHoldCloseTitle => 'Ține dispozitivul aproape de telefon';
 
   @override
-  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
+  String get pairingLookingForOmi => 'Se caută dispozitive Bluetooth…';
 
   @override
   String get pairingConnecting => 'Se conectează…';
@@ -15732,7 +15733,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pairingPickerClosed => 'Fereastra de asociere a fost închisă.';
 
   @override
-  String get pairingReadyTitle => 'Your device is ready';
+  String get pairingReadyTitle => 'Dispozitivul este pregătit';
 
   @override
   String get firstMemoryListeningDevice => 'Ascultă prin 小蜗';
@@ -15956,15 +15957,14 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get pairingWakeStepPress =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Pornește căștile, proteza auditivă sau implantul cohlear și pune-l în modul de împerechere Bluetooth.';
 
   @override
   String get pairingWakeStepLight =>
-      '小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.';
+      '小蜗 este o aplicație autonomă: se conectează prin Bluetooth, fără hardware 小蜗 separat de cumpărat.';
 
   @override
-  String get pairingWakeStepClose =>
-      'Keep the device close to your phone, then tap Continue and pick it from the list.';
+  String get pairingWakeStepClose => 'Ține dispozitivul aproape de telefon, apoi atinge Continuă și alege-l din listă.';
 
   @override
   String get pairingChooseDifferentDevice => 'Alege alt dispozitiv';
@@ -15999,7 +15999,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get pairingHelpTurnOn =>
-      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
+      'Pornește căștile, proteza auditivă sau implantul cohlear și pune-l în modul de împerechere Bluetooth.';
 
   @override
   String get pairingHelpTurnOff => 'Oprire: ține apăsat butonul timp de 3 secunde.';
@@ -16011,10 +16011,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pairingHelpStillTitle => 'Tot nu se conectează?';
 
   @override
-  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
+  String get pairingHelpKeepClose => 'Ține dispozitivul chiar lângă telefon, cu Bluetooth activat.';
 
   @override
-  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
+  String get pairingHelpRestart => 'Oprește dispozitivul și pornește-l din nou, apoi încearcă din nou.';
 
   @override
   String get pairingHelpOtherDevices => 'Folosești alt dispozitiv? Vezi toate dispozitivele compatibile';
