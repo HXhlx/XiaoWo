@@ -313,7 +313,6 @@ class ProductFileLineCountRatchetTests(unittest.TestCase):
             "app/lib/gen_l10n/app_localizations.dart",
             "app/lib/firebase_options.dart",
             "app/lib/firebase_options_dev.dart",
-            "app/lib/firebase_options_local.dart",
             "app/test/unit/big_test.dart",
         ]
 
