@@ -762,7 +762,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get upgrade => 'అప్‌గ్రేడ్ చేయండి';
 
   @override
-  String get shareStatsMessage => 'నా 小蜗 గణాంకాలు భాగస్వామ్యం చేస్తోంది! (omi.me - మీ ఎల్లప్పుడు ఆన్ AI సహాయకుడు)';
+  String get shareStatsMessage =>
+      'నా 小蜗 గణాంకాలు భాగస్వామ్యం చేస్తోంది! (xiaowozhushou.icu - మీ ఎల్లప్పుడు ఆన్ AI సహాయకుడు)';
 
   @override
   String get sharePeriodToday => 'ఈ రోజు, 小蜗 చేసింది:';
@@ -4336,7 +4337,7 @@ class AppLocalizationsTe extends AppLocalizations {
       '• మీ డేటా AI మోడల్‌లను మెరుగుపరచడానికి సహాయపడుతుంది\n• సున్నితం కాని డేటా మాత్రమే షేర్ చేయబడుతుంది';
 
   @override
-  String get learnMoreAtOmiTraining => 'omi.me/training లో మరిన్ని తెలుసుకోండి';
+  String get learnMoreAtOmiTraining => 'xiaowozhushou.icu/training లో మరిన్ని తెలుసుకోండి';
 
   @override
   String get agreeToContributeData => 'నేను AI శిక్షణ కోసం నా డేటాకు సహకరించటానికి అర్థమైనవి మరియు అంగీకరిస్తున్నాను';
@@ -5268,7 +5269,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'ప్రారంభించడానికి పైకి స్వైప్ చేయండి';
 
   @override
-  String get wrappedShareText => 'నా 2025, 小蜗 చేత గుర్తుచేసుకోబడింది ✨ omi.me/wrapped';
+  String get wrappedShareText => 'నా 2025, 小蜗 చేత గుర్తుచేసుకోబడింది ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => 'భాగస్వామ్యం చేయడం విఫలమైంది. దయచేసి మళ్లీ ప్రయత్నించండి.';
@@ -13052,7 +13053,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13131,10 +13132,10 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13349,13 +13350,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get onboardingActYourWords => 'మీరు చెప్పింది ఇది';
 
   @override
-  String get onboardingConnectOmi => 'Omiని కనెక్ట్ చేయండి';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'కనెక్ట్ చేయడానికి మీ 小蜗 ని ట్యాప్ చేయండి.';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'ఇంకా మీ 小蜗 లేదా?';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'ఇంకా ఆర్డర్ చేయలేదు';
@@ -14276,7 +14277,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'పూర్తయిందా? పంపడానికి బటన్ మళ్లీ నొక్కండి.';
 
   @override
-  String get pairingPowerOnTitle => 'మీ 小蜗 ఆన్ చేయండి';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'బటన్‌ను ఒకసారి నొక్కి ఫోన్ దగ్గర ఉంచండి.';
@@ -14939,7 +14940,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get thankYouText =>
-      '小蜗 యొక్క విలువైన వినియోగదారుగా ఉన్నందుకు ధన్యవాదాలు. మీకు ఏవైనా ప్రశ్నలు లేదా ఆందోళనలు ఉంటే, team@basedhardware.com కు సంప్రదించడానికి సంకోచించకండి.';
+      '小蜗 యొక్క విలువైన వినియోగదారుగా ఉన్నందుకు ధన్యవాదాలు. మీకు ఏవైనా ప్రశ్నలు లేదా ఆందోళనలు ఉంటే, 1367557521@qq.com కు సంప్రదించడానికి సంకోచించకండి.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15516,10 +15517,10 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'omi.me ద్వారా బిల్ చేయబడుతుంది. ఎప్పుడైనా ఇక్కడ రద్దు చేయండి.';
+  String get playStripeBilledOnWeb => 'xiaowozhushou.icu ద్వారా బిల్ చేయబడుతుంది. ఎప్పుడైనా ఇక్కడ రద్దు చేయండి.';
 
   @override
-  String get playStripeBilledOnWebShort => 'omi.me ద్వారా బిల్ చేయబడుతుంది.';
+  String get playStripeBilledOnWebShort => 'xiaowozhushou.icu ద్వారా బిల్ చేయబడుతుంది.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15690,7 +15691,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get permissionPrimingNotificationsCta => 'నోటిఫికేషన్‌లను అనుమతించండి';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Samతో మీ చాట్: పంపాల్సిన 3 తదుపరి పనులు';
+  String get permissionPrimingNotificationsSample => '小蜗ో మీ చాట్: పంపాల్సిన 3 తదుపరి పనులు';
 
   @override
   String get permissionPrimingLocationTitle => 'విషయాలు ఎక్కడ జరిగాయో గుర్తుంచుకోండి';
@@ -15703,7 +15704,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get permissionPrimingLocationCta => 'లొకేషన్‌ను అనుమతించండి';
 
   @override
-  String get permissionPrimingLocationSample => 'Samతో కాఫీ · నగర కేంద్రం';
+  String get permissionPrimingLocationSample => '小蜗ో కాఫీ · నగర కేంద్రం';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Omiని బ్యాక్‌గ్రౌండ్‌లో పనిచేయనివ్వండి';
@@ -15712,10 +15713,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pairingHavingTrouble => 'సమస్యగా ఉందా?';
 
   @override
-  String get pairingHoldCloseTitle => 'Omiని మీ ఫోన్‌కు దగ్గరగా ఉంచండి';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'మీ 小蜗 కోసం వెతుకుతోంది…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => 'కనెక్ట్ అవుతోంది…';
@@ -15727,7 +15728,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pairingPickerClosed => 'పెయిరింగ్ విండో మూసివేయబడింది.';
 
   @override
-  String get pairingReadyTitle => 'మీ 小蜗 సిద్ధంగా ఉంది';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'మీ 小蜗 ద్వారా వింటోంది';
@@ -15988,7 +15989,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pairingHelpPowerTitle => 'ఆన్ మరియు ఆఫ్ చేయడం';
 
   @override
-  String get pairingHelpTurnOn => 'ఆన్ చేయడానికి: 小蜗 కంపించే వరకు బటన్‌ను నొక్కండి.';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => 'ఆఫ్ చేయడానికి: బటన్‌ను 3 సెకన్ల పాటు నొక్కి పట్టుకోండి.';
@@ -16000,10 +16002,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pairingHelpStillTitle => 'ఇంకా కనెక్ట్ కావడం లేదా?';
 
   @override
-  String get pairingHelpKeepClose => 'బ్లూటూత్ ఆన్‌లో ఉంచి, Omiని మీ ఫోన్ పక్కనే ఉంచండి.';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Omiని ఆఫ్ చేసి మళ్లీ ఆన్ చేయండి, ఆపై మరోసారి ప్రయత్నించండి.';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => 'మరో పరికరాన్ని ఉపయోగిస్తున్నారా? మద్దతు ఉన్న అన్ని పరికరాలను చూడండి';

@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "என் 小蜗 புள்ளிவிவரங்கள் பகிர்ந்து! (omi.me - உங்கள் எப்போதும் AI সहায়ক)",
+    "shareStatsMessage": "என் 小蜗 புள்ளிவிவரங்கள் பகிர்ந்து! (xiaowozhushou.icu - உங்கள் எப்போதும் AI সहায়ক)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "omi.me/training இல் மேலும் அறிந்து கொள்ளவும்",
+    "learnMoreAtOmiTraining": "xiaowozhushou.icu/training இல் மேலும் அறிந்து கொள்ளவும்",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "என் 2025, 小蜗 ✨ omi.me/wrapped இல் நினைவு வைக்கப்பட்டது",
+    "wrappedShareText": "என் 2025, 小蜗 ✨ xiaowozhushou.icu/wrapped இல் நினைவு வைக்கப்பட்டது",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -11348,7 +11348,7 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
     "firstCaptureConnectTitle": "உங்கள் 小蜗-ஐ இணைக்கவும்",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your device. Make sure it's on, in pairing mode, and close to your phone, then try again.",
+    "pairingBondRecovery": "Forget the device in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 உங்கள் வேலைகளைக் கண்டறிந்தது",
     "onboardingActWriting": "சுருக்கப்படுகிறது…",
     "onboardingActYourWords": "நீங்கள் சொன்னது இது",
-    "onboardingConnectOmi": "小蜗-ஐ இணைக்கவும்",
-    "onboardingConnectTapToConnect": "இணைக்க உங்கள் 小蜗-ஐத் தட்டவும்.",
-    "onboardingNoOmiYet": "இன்னும் உங்கள் 小蜗 இல்லையா?",
+    "onboardingConnectOmi": "Connect a Bluetooth device",
+    "onboardingConnectTapToConnect": "Tap your device to connect.",
+    "onboardingNoOmiYet": "Need help connecting?",
     "onboardingOmiNotOrdered": "இன்னும் ஆர்டர் செய்யவில்லை",
     "onboardingOmiOrdered": "நான் ஆர்டர் செய்துவிட்டேன்",
     "onboardingPermissionTapToFix": "சரிசெய்ய தட்டவும்",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "உங்கள் கேள்வியைக் கேளுங்கள்",
     "deviceOnboardingAskNowSubtitle": "சத்தமாகச் சொல்லுங்கள். 小蜗 கேட்கிறது.",
     "deviceOnboardingPressAgainHint": "முடிந்ததா? அனுப்ப மீண்டும் பொத்தானை அழுத்துங்கள்.",
-    "pairingPowerOnTitle": "உங்கள் 小蜗-ஐ ஆன் செய்யுங்கள்",
+    "pairingPowerOnTitle": "Turn on your device",
     "pairingPowerOnSubtitle": "பொத்தானை ஒருமுறை அழுத்தி, ஃபோனுக்கு அருகில் வைத்திருங்கள்.",
     "walkthroughBackgroundRecordingNote": "அவ்வளவுதான். 小蜗 பின்னணியில் உங்கள் உரையாடல்களைப் பதிவு செய்து கொண்டே இருக்கும்.",
     "recapInTheBackground": "பின்னணியில்",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "小蜗 இன் மதிப்புள்ள ব்যবহারকாரராக இருந்தமைக்கு நன்றி. உங்களுக்கு ஏதேனும் கேள்விகள் அல்லது கவலைகள் இருந்தால், team@basedhardware.com ஐக்கு தொடர்பு கொள்ளவும்.",
+    "thankYouText": "小蜗 இன் மதிப்புள்ள ব்যবহারকாரராக இருந்தமைக்கு நன்றி. உங்களுக்கு ஏதேனும் கேள்விகள் அல்லது கவலைகள் இருந்தால், 1367557521@qq.com ஐக்கு தொடர்பு கொள்ளவும்.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "பயன்படுத்து",
     "prepaidCodeRedeemed": "குறியீடு பயன்படுத்தப்பட்டது",
     "prepaidCodeResult": "{reason, select, invalid{இந்தக் குறியீடு செல்லாது. சரிபார்த்து மீண்டும் முயலவும்.} used{இந்தக் குறியீடு ஏற்கனவே பயன்படுத்தப்பட்டது.} expired{இந்தக் குறியீடு காலாவதியானது.} hasPlan{உங்களிடம் ஏற்கனவே ஒரு திட்டம் உள்ளது. உங்கள் குறியீடு பயன்படுத்தப்படவில்லை. திட்டம் முடிந்ததும் அதைப் பயன்படுத்தவும்.} notPrepaid{இந்தக் குறியீட்டை இங்கே பயன்படுத்த முடியாது. திட்டத்தைத் தேர்ந்தெடுக்கும்போது பயன்படுத்தவும்.} notEligible{இந்தக் கணக்கில் இந்தக் குறியீட்டைப் பயன்படுத்த முடியாது.} rateLimited{அதிக முயற்சிகள். பின்னர் மீண்டும் முயலவும்.} other{ஏதோ தவறு நடந்தது. மீண்டும் முயலவும்.}}",
-    "playStripeBilledOnWeb": "omi.me மூலம் கட்டணம் வசூலிக்கப்படுகிறது. எப்போது வேண்டுமானாலும் இங்கே ரத்து செய்யலாம்.",
-    "playStripeBilledOnWebShort": "omi.me மூலம் கட்டணம் வசூலிக்கப்படுகிறது.",
+    "playStripeBilledOnWeb": "xiaowozhushou.icu மூலம் கட்டணம் வசூலிக்கப்படுகிறது. எப்போது வேண்டுமானாலும் இங்கே ரத்து செய்யலாம்.",
+    "playStripeBilledOnWebShort": "xiaowozhushou.icu மூலம் கட்டணம் வசூலிக்கப்படுகிறது.",
     "playStripePlanPaused": "உங்கள் {plan} திட்டம் இடைநிறுத்தப்பட்டுள்ளது.",
     "firmwareNewestSupportedForDevice": "உங்கள் சாதனம் ஏற்கனவே ஆதரிக்கப்படும் மிகச் சமீபத்திய ஃபார்ம்வேர் பதிப்பில் உள்ளது",
     "firmwareSyncRecordingsFirstTitle": "முதலில் உங்கள் பதிவுகளை ஒத்திசைக்கவும்",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "இது அமைப்புகளில் முடக்கப்பட்டுள்ளது. இதைப் பயன்படுத்த, அங்கே இயக்கவும்.",
     "permissionPrimingLocationCta": "இருப்பிடத்தை அனுமதி",
     "pairingConnecting": "இணைக்கிறது…",
-    "pairingLookingForOmi": "உங்கள் 小蜗-ஐத் தேடுகிறது…",
+    "pairingLookingForOmi": "Looking for Bluetooth devices…",
     "uploadsSafeOnPhone": "{count, plural, =1{1 பதிவுசெய்தல் இந்த ஃபோனில் பாதுகாப்பாக உள்ளது. 小蜗 தானாகவே மீண்டும் முயற்சிக்கும்.} other{{count} பதிவுசெய்தல்கள் இந்த ஃபோனில் பாதுகாப்பாக உள்ளன. 小蜗 தானாகவே மீண்டும் முயற்சிக்கும்.}}",
     "firstMemoryCouldNotStart": "小蜗-யால் கேட்கத் தொடங்க முடியவில்லை. இப்போதைக்கு இதைத் தவிர்க்கலாம்.",
     "playbackSpeedChange": "வேகத்தை {speed} ஆக மாற்று",
@@ -12219,7 +12219,7 @@
     "consentPromiseOpenSource": "小蜗 திறந்த மூல மென்பொருள்; அது என்ன செய்கிறது என்பதை யாரும் சரிபார்க்கலாம்.",
     "deviceCatchUpFromOmi": "உங்கள் 小蜗-யிலிருந்து",
     "localAudioKeepDays": "{days} நாட்கள்",
-    "permissionPrimingNotificationsSample": "Sam உடனான உங்கள் அரட்டை: அனுப்ப வேண்டிய 3 தொடர்ச்சிச் செயல்கள்",
+    "permissionPrimingNotificationsSample": "小蜗 உடனான உங்கள் அரட்டை: அனுப்ப வேண்டிய 3 தொடர்ச்சிச் செயல்கள்",
     "firstMemoryListeningDevice": "உங்கள் 小蜗 மூலம் கேட்கிறது",
     "permissionPrimingBackgroundTitle": "பின்னணியிலும் 小蜗 செயல்பட அனுமதிக்கவும்",
     "deviceAlsoCatchingUp": "உங்கள் 小蜗-யிலிருந்தும் வருகிறது",
@@ -12229,7 +12229,7 @@
     "speakerTalkTime": "பேசிய நேரம் {duration}",
     "deviceSafeOnPhone": "இந்த ஃபோனில் பாதுகாப்பாக உள்ளது",
     "firstMemoryFreeTalkHints": "எடுத்துக்காட்டாக: நீங்கள் என்ன செய்கிறீர்கள், பொழுதுபோக்காக என்ன செய்கிறீர்கள், இந்த வாரம் யாரைச் சந்திக்கப் போகிறீர்கள்.",
-    "pairingReadyTitle": "உங்கள் 小蜗 தயாராக உள்ளது",
+    "pairingReadyTitle": "Your device is ready",
     "uploadsNotGoingThrough": "பதிவேற்றம் நடைபெறவில்லை",
     "pairingAddDeviceHint": "உங்கள் சாதனத்தை இயக்கி ஃபோனுக்கு அருகில் வைக்கவும்; பிறகு சாதனத்தைச் சேர் என்பதைத் தட்டவும்.",
     "pairingAddDevice": "சாதனத்தைச் சேர்",
@@ -12247,7 +12247,7 @@
     "localAudioKeepRecentConfirmAction": "பழைய ஆடியோவை அகற்று",
     "firstMemoryMicrophoneNeeded": "உங்களைக் கேட்க 小蜗-க்கு மைக்ரோஃபோன் தேவை.",
     "firstMemoryAllowMicrophone": "மைக்ரோஃபோனை அனுமதி",
-    "permissionPrimingLocationSample": "Sam உடன் காபி · நகர மையம்",
+    "permissionPrimingLocationSample": "小蜗 உடன் காபி · நகர மையம்",
     "firstMemoryListeningPhone": "உங்கள் ஃபோன் மூலம் கேட்கிறது",
     "permissionPrimingLocationTitle": "நிகழ்வுகள் நடந்த இடத்தை நினைவில் கொள்ளுங்கள்",
     "firstMemoryFreeTalkTitle": "இந்த வாரம் எப்படி இருந்தது என்று 小蜗-யிடம் சொல்லுங்கள்",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "ஒவ்வொரு உரையாடலும் நடந்த இடத்தை 小蜗 குறித்துவைக்கும்; இதனால் பின்னர் இடத்தின் மூலம் அதைக் கண்டறியலாம். இதை அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்.",
     "deviceOnboardingEndConversationSaved": "சேமிக்கப்பட்டது. புதிய உரையாடல் தொடங்கியது.",
     "permissionPrimingNotificationsCta": "அறிவிப்புகளை அனுமதி",
-    "pairingHoldCloseTitle": "小蜗-ஐ உங்கள் ஃபோனுக்கு அருகில் வைத்திருங்கள்",
+    "pairingHoldCloseTitle": "Keep the device close to your phone",
     "consentPromiseDeleteAnytime": "எந்த உரையாடலையும் அல்லது உங்கள் தரவு அனைத்தையும் எப்போது வேண்டுமானாலும் நீக்கலாம்.",
     "permissionPrimingNotificationsTitle": "தயாரானவுடன் உங்கள் தொடர்ச்சிச் செயல்களைப் பெறுங்கள்",
     "pairingConnected": "இணைக்கப்பட்டது",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "நீலம்: உங்கள் ஃபோனுடன் இணைக்கப்பட்டுள்ளது",
     "pairingHelpLightOff": "விளக்கு இல்லை: அணைக்கப்பட்டுள்ளது அல்லது பேட்டரி காலியாக உள்ளது. சில நிமிடங்கள் சார்ஜ் செய்யவும்.",
     "pairingHelpPowerTitle": "ஆன் மற்றும் ஆஃப் செய்வது",
-    "pairingHelpTurnOn": "ஆன் செய்ய: 小蜗 அதிரும் வரை பொத்தானை அழுத்திப் பிடிக்கவும்.",
+    "pairingHelpTurnOn": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
     "pairingHelpTurnOff": "ஆஃப் செய்ய: பொத்தானை 3 வினாடிகள் அழுத்திப் பிடிக்கவும்.",
     "pairingHelpWaitAfterOff": "இப்போதுதான் அதை ஆஃப் செய்தீர்களா? மீண்டும் ஆன் செய்வதற்கு முன் சில வினாடிகள் காத்திருக்கவும்.",
     "pairingHelpStillTitle": "இன்னும் இணைக்கவில்லையா?",
-    "pairingHelpKeepClose": "Bluetooth இயக்கத்தில் இருக்கும்படி, 小蜗-ஐ உங்கள் ஃபோனுக்கு மிக அருகில் வைக்கவும்.",
-    "pairingHelpRestart": "小蜗-ஐ ஆஃப் செய்து மீண்டும் ஆன் செய்து, பிறகு முயற்சிக்கவும்.",
+    "pairingHelpKeepClose": "Keep the device right next to your phone, with Bluetooth on.",
+    "pairingHelpRestart": "Turn the device off and on again, then try again.",
     "pairingHelpOtherDevices": "வேறு சாதனத்தைப் பயன்படுத்துகிறீர்களா? ஆதரிக்கப்படும் எல்லா சாதனங்களையும் பார்க்கவும்",
     "connectAgentChatApps": "அரட்டைச் செயலிகள்",
     "connectClaudeTitle": "Claude-ஐ இணைக்கவும்",

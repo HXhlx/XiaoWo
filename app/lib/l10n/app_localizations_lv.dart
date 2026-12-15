@@ -761,7 +761,8 @@ class AppLocalizationsLv extends AppLocalizations {
   String get upgrade => 'Jaunināt';
 
   @override
-  String get shareStatsMessage => 'Dalījums ar manu 小蜗 statistiku! (omi.me - jūsu vienmēr ieslēgtais AI asistents)';
+  String get shareStatsMessage =>
+      'Dalījums ar manu 小蜗 statistiku! (xiaowozhushou.icu - jūsu vienmēr ieslēgtais AI asistents)';
 
   @override
   String get sharePeriodToday => 'Šodien 小蜗 ir:';
@@ -4322,7 +4323,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get trainingDataBullets => '• Jūsu dati palīdz uzlabot AI modeļus\n• Tiek kopīgoti tikai nejutīgi dati';
 
   @override
-  String get learnMoreAtOmiTraining => 'Uzziniet vairāk vietnē omi.me/training';
+  String get learnMoreAtOmiTraining => 'Uzziniet vairāk vietnē xiaowozhushou.icu/training';
 
   @override
   String get agreeToContributeData => 'Es saprotu un piekrītu sniegt savus datus AI apmācībai';
@@ -5246,7 +5247,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Velciet uz augšu, lai sāktu';
 
   @override
-  String get wrappedShareText => 'Mans 2025, atcerējies 小蜗 ✨ omi.me/wrapped';
+  String get wrappedShareText => 'Mans 2025, atcerējies 小蜗 ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => 'Kopīgošana neizdevās. Lūdzu, mēģiniet vēlreiz.';
@@ -13031,7 +13032,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Connect a Bluetooth device';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -13110,10 +13111,10 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+      'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => 'Forget the device in your phone’s Bluetooth settings, then try pairing again.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13328,13 +13329,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onboardingActYourWords => 'Lūk, ko jūs teicāt';
 
   @override
-  String get onboardingConnectOmi => 'Savienot 小蜗';
+  String get onboardingConnectOmi => 'Connect a Bluetooth device';
 
   @override
-  String get onboardingConnectTapToConnect => 'Pieskarieties savam 小蜗, lai savienotu.';
+  String get onboardingConnectTapToConnect => 'Tap your device to connect.';
 
   @override
-  String get onboardingNoOmiYet => 'Vēl nav 小蜗?';
+  String get onboardingNoOmiYet => 'Need help connecting?';
 
   @override
   String get onboardingOmiNotOrdered => 'Vēl neesmu pasūtījis';
@@ -14248,7 +14249,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => 'Gatavs? Nospiediet pogu vēlreiz, lai nosūtītu.';
 
   @override
-  String get pairingPowerOnTitle => 'Ieslēdziet 小蜗';
+  String get pairingPowerOnTitle => 'Turn on your device';
 
   @override
   String get pairingPowerOnSubtitle => 'Nospiediet pogu vienreiz un turiet tuvu tālrunim.';
@@ -14912,7 +14913,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get thankYouText =>
-      'Paldies, ka esat vērtīgs 小蜗 lietotājs. Ja jums ir kādi jautājumi vai bažas, sazinieties ar mums pa team@basedhardware.com.';
+      'Paldies, ka esat vērtīgs 小蜗 lietotājs. Ja jums ir kādi jautājumi vai bažas, sazinieties ar mums pa 1367557521@qq.com.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15490,10 +15491,10 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'Rēķins tiek izrakstīts caur omi.me. Atceliet šeit jebkurā laikā.';
+  String get playStripeBilledOnWeb => 'Rēķins tiek izrakstīts caur xiaowozhushou.icu. Atceliet šeit jebkurā laikā.';
 
   @override
-  String get playStripeBilledOnWebShort => 'Rēķins tiek izrakstīts caur omi.me.';
+  String get playStripeBilledOnWebShort => 'Rēķins tiek izrakstīts caur xiaowozhushou.icu.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15660,7 +15661,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get permissionPrimingNotificationsCta => 'Atļaut paziņojumus';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Jūsu saruna ar Samu: 3 turpmākas darbības, ko nosūtīt';
+  String get permissionPrimingNotificationsSample => 'Jūsu saruna ar 小蜗: 3 turpmākas darbības, ko nosūtīt';
 
   @override
   String get permissionPrimingLocationTitle => 'Atcerieties, kur viss notika';
@@ -15673,7 +15674,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get permissionPrimingLocationCta => 'Atļaut atrašanās vietu';
 
   @override
-  String get permissionPrimingLocationSample => 'Kafija ar Samu · Pilsētas centrs';
+  String get permissionPrimingLocationSample => 'Kafija ar 小蜗 · Pilsētas centrs';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Ļaujiet 小蜗 darboties fonā';
@@ -15682,10 +15683,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingHavingTrouble => 'Vai radušās problēmas?';
 
   @override
-  String get pairingHoldCloseTitle => 'Turiet 小蜗 tālruņa tuvumā';
+  String get pairingHoldCloseTitle => 'Keep the device close to your phone';
 
   @override
-  String get pairingLookingForOmi => 'Meklē jūsu 小蜗…';
+  String get pairingLookingForOmi => 'Looking for Bluetooth devices…';
 
   @override
   String get pairingConnecting => 'Savienojas…';
@@ -15697,7 +15698,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingPickerClosed => 'Savienošanas logs tika aizvērts.';
 
   @override
-  String get pairingReadyTitle => 'Jūsu 小蜗 ir gatavs';
+  String get pairingReadyTitle => 'Your device is ready';
 
   @override
   String get firstMemoryListeningDevice => 'Klausās caur jūsu 小蜗';
@@ -15958,7 +15959,8 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingHelpPowerTitle => 'Ieslēgšana un izslēgšana';
 
   @override
-  String get pairingHelpTurnOn => 'Ieslēgšana: spiediet pogu, līdz 小蜗 novibrē.';
+  String get pairingHelpTurnOn =>
+      'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.';
 
   @override
   String get pairingHelpTurnOff => 'Izslēgšana: turiet pogu nospiestu 3 sekundes.';
@@ -15970,10 +15972,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pairingHelpStillTitle => 'Joprojām neizdodas izveidot savienojumu?';
 
   @override
-  String get pairingHelpKeepClose => 'Ieslēdziet Bluetooth un turiet 小蜗 tieši blakus tālrunim.';
+  String get pairingHelpKeepClose => 'Keep the device right next to your phone, with Bluetooth on.';
 
   @override
-  String get pairingHelpRestart => 'Izslēdziet un atkal ieslēdziet 小蜗, pēc tam mēģiniet vēlreiz.';
+  String get pairingHelpRestart => 'Turn the device off and on again, then try again.';
 
   @override
   String get pairingHelpOtherDevices => 'Izmantojat citu ierīci? Skatiet visas atbalstītās ierīces';

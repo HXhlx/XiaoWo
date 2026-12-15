@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "Делим своје 小蜗 статистике! (omi.me - твој алати-укључени AI асистент)",
+    "shareStatsMessage": "Делим своје 小蜗 статистике! (xiaowozhushou.icu - твој алати-укључени AI асистент)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "Сазнајте више на omi.me/training",
+    "learnMoreAtOmiTraining": "Сазнајте више на xiaowozhushou.icu/training",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "Мој 2025, запамћен од 小蜗 ✨ omi.me/wrapped",
+    "wrappedShareText": "Мој 2025, запамћен од 小蜗 ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -11348,7 +11348,7 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
     "firstCaptureConnectTitle": "Povežite svoj 小蜗",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your device. Make sure it's on, in pairing mode, and close to your phone, then try again.",
+    "pairingBondRecovery": "Forget the device in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 је ухватио ваше задатке",
     "onboardingActWriting": "Сажимамо…",
     "onboardingActYourWords": "Ево шта сте рекли",
-    "onboardingConnectOmi": "Повежите 小蜗",
-    "onboardingConnectTapToConnect": "Додирните свој 小蜗 да бисте се повезали.",
-    "onboardingNoOmiYet": "Још немате 小蜗?",
+    "onboardingConnectOmi": "Connect a Bluetooth device",
+    "onboardingConnectTapToConnect": "Tap your device to connect.",
+    "onboardingNoOmiYet": "Need help connecting?",
     "onboardingOmiNotOrdered": "Још нисам наручио/ла",
     "onboardingOmiOrdered": "Наручио/ла сам га",
     "onboardingPermissionTapToFix": "Додирните да поправите",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "Postavite pitanje",
     "deviceOnboardingAskNowSubtitle": "Recite naglas. 小蜗 sluša.",
     "deviceOnboardingPressAgainHint": "Gotovo? Pritisnite dugme ponovo da pošaljete.",
-    "pairingPowerOnTitle": "Uključite svoj 小蜗",
+    "pairingPowerOnTitle": "Turn on your device",
     "pairingPowerOnSubtitle": "Pritisnite dugme jednom i držite ga blizu telefona.",
     "walkthroughBackgroundRecordingNote": "To je to. 小蜗 će nastaviti da snima vaše razgovore u pozadini.",
     "recapInTheBackground": "У позадини",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "Хвала вам што сте драгоцени корисник 小蜗. Ако имате неке питање или забринутости, слободно нас контактирајте на team@basedhardware.com.",
+    "thankYouText": "Хвала вам што сте драгоцени корисник 小蜗. Ако имате неке питање или забринутости, слободно нас контактирајте на 1367557521@qq.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "Искористи",
     "prepaidCodeRedeemed": "Код је искоришћен",
     "prepaidCodeResult": "{reason, select, invalid{Овај код није важећи. Проверите га и покушајте поново.} used{Овај код је већ искоришћен.} expired{Овај код је истекао.} hasPlan{Већ имате план. Ваш код није искоришћен. Искористите га када вам план истекне.} notPrepaid{Овај код не може да се искористи овде. Искористите га када изаберете план.} notEligible{Овај код не може да се користи на овом налогу.} rateLimited{Превише покушаја. Покушајте касније.} other{Нешто није у реду. Покушајте поново.}}",
-    "playStripeBilledOnWeb": "Наплаћује се преко omi.me. Откажите овде у било ком тренутку.",
-    "playStripeBilledOnWebShort": "Наплаћује се преко omi.me.",
+    "playStripeBilledOnWeb": "Наплаћује се преко xiaowozhushou.icu. Откажите овде у било ком тренутку.",
+    "playStripeBilledOnWebShort": "Наплаћује се преко xiaowozhushou.icu.",
     "playStripePlanPaused": "Ваш {plan} план је паузиран.",
     "firmwareNewestSupportedForDevice": "Ваш уређај већ користи најновију подржану верзију фирмвера",
     "firmwareSyncRecordingsFirstTitle": "Прво синхронизујте снимке",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "Ово је искључено у подешавањима. Тамо га укључите да бисте га користили.",
     "permissionPrimingLocationCta": "Дозволи приступ локацији",
     "pairingConnecting": "Повезивање…",
-    "pairingLookingForOmi": "Тражимо ваш Оми…",
+    "pairingLookingForOmi": "Looking for Bluetooth devices…",
     "uploadsSafeOnPhone": "{count, plural, =1{1 снимак је безбедан на овом телефону. Оми аутоматски наставља да покушава.} other{Снимци су безбедни на овом телефону. Број снимака: {count}. Оми аутоматски наставља да покушава.}}",
     "firstMemoryCouldNotStart": "Оми није могао да почне да слуша. За сада можете да прескочите овај корак.",
     "playbackSpeedChange": "Промени брзину на {speed}",
@@ -12229,7 +12229,7 @@
     "speakerTalkTime": "Време говора {duration}",
     "deviceSafeOnPhone": "безбедно на овом телефону",
     "firstMemoryFreeTalkHints": "На пример: на чему радите, шта волите да радите у слободно време или кога ћете видети ове недеље.",
-    "pairingReadyTitle": "Ваш Оми је спреман",
+    "pairingReadyTitle": "Your device is ready",
     "uploadsNotGoingThrough": "Отпремање не успева",
     "pairingAddDeviceHint": "Укључите уређај и приближите га телефону, па додирните „Додај уређај“.",
     "pairingAddDevice": "Додај уређај",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "Оми бележи где се сваки разговор одвијао, па касније можете да га пронађете по месту. Ово можете да промените у подешавањима у било ком тренутку.",
     "deviceOnboardingEndConversationSaved": "Сачувано. Започет је нови разговор.",
     "permissionPrimingNotificationsCta": "Дозволи обавештења",
-    "pairingHoldCloseTitle": "Приближите Оми телефону",
+    "pairingHoldCloseTitle": "Keep the device close to your phone",
     "consentPromiseDeleteAnytime": "У било ком тренутку можете да обришете било који разговор или све своје податке.",
     "permissionPrimingNotificationsTitle": "Примите подсетнике чим буду спремни",
     "pairingConnected": "Повезано",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "Плаво: повезан са телефоном",
     "pairingHelpLightOff": "Нема светла: уређај је искључен или је батерија празна. Пуните га неколико минута.",
     "pairingHelpPowerTitle": "Укључивање и искључивање",
-    "pairingHelpTurnOn": "Укључивање: притисните дугме и држите га док 小蜗 не завибрира.",
+    "pairingHelpTurnOn": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
     "pairingHelpTurnOff": "Искључивање: држите дугме 3 секунде.",
     "pairingHelpWaitAfterOff": "Управо сте га искључили? Сачекајте неколико секунди пре него што га поново укључите.",
     "pairingHelpStillTitle": "Још увек се не повезује?",
-    "pairingHelpKeepClose": "Држите 小蜗 тик уз телефон, а Bluetooth нека буде укључен.",
-    "pairingHelpRestart": "Искључите и поново укључите 小蜗, па покушајте поново.",
+    "pairingHelpKeepClose": "Keep the device right next to your phone, with Bluetooth on.",
+    "pairingHelpRestart": "Turn the device off and on again, then try again.",
     "pairingHelpOtherDevices": "Користите други уређај? Погледајте све подржане уређаје",
     "connectAgentChatApps": "Апликације за ћаскање",
     "connectClaudeTitle": "Повежи Claude",
