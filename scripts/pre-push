@@ -21,7 +21,18 @@ PYTHON_BIN="$(dev_harness_python)"
 
 PUSH_REMOTE="${1:-origin}"
 BASE_REMOTE="${PRE_PUSH_BASE_REMOTE:-origin}"
-BASE_BRANCH="${PRE_PUSH_BASE_BRANCH:-main}"
+BASE_BRANCH="${PRE_PUSH_BASE_BRANCH:-}"
+
+if [ -z "$BASE_BRANCH" ]; then
+  # No explicit base: resolve the remote's default branch from this checkout.
+  # A hardcoded "main" is not a base ref in a fork whose default branch is
+  # "xiaowo-main", and the gate then aborts before it runs a single check.
+  if ! BASE_BRANCH="$(scripts/resolve-base-branch --remote "$BASE_REMOTE" --override '')"; then
+    echo "FAIL: cannot resolve the default branch of ${BASE_REMOTE}. Set PRE_PUSH_BASE_BRANCH to name it explicitly." >&2
+    exit 1
+  fi
+fi
+
 BASE_REMOTE_REF="refs/remotes/${BASE_REMOTE}/${BASE_BRANCH}"
 
 if ! git rev-parse --verify "$BASE_REMOTE_REF" >/dev/null 2>&1; then

@@ -15,6 +15,12 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+# The shared base-branch resolver lives with the hook helpers in scripts/.
+_SHARED_SCRIPTS_DIR = Path(__file__).resolve().parents[2] / "scripts"
+if str(_SHARED_SCRIPTS_DIR) not in sys.path:
+    sys.path.append(str(_SHARED_SCRIPTS_DIR))
+
+from base_ref import resolve_base_ref  # noqa: E402
 from pr_metadata import TransientPRMetadataError, PullRequestMetadata, load_from_api, load_from_event_file, load_from_gh
 from run_checks import (
     MANIFEST_RELATIVE_PATH,
@@ -237,7 +243,11 @@ def resolve_pr_metadata(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", default="origin/main")
+    parser.add_argument(
+        "--base",
+        default=None,
+        help="Base ref to compare against (default: the remote's default branch).",
+    )
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--lane", choices=("local", "ci"), default="ci")
     parser.add_argument("--pr-body-file", type=Path)
@@ -339,6 +349,10 @@ def main() -> int:
         print("FAIL: --repository and --pr-number must be supplied together", file=sys.stderr)
         return 2
     root = (args.root or _resolve_repo_root()).resolve()
+    if args.base is None:
+        # No explicit base: compare against the remote's default branch, which
+        # is "xiaowo-main" in this fork and "main" upstream.
+        args.base = resolve_base_ref(root) or "origin/main"
     started = time.monotonic()
     try:
         merge_base = run_git(root, "merge-base", args.base, args.head)

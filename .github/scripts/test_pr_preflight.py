@@ -498,7 +498,7 @@ class SelectionTests(unittest.TestCase):
     def test_metadata_cli_forwards_scope_to_executor(self) -> None:
         from pr_preflight import main
 
-        with patch("sys.argv", ["pr-preflight", "--metadata-only", "--root", str(REPO_ROOT)]), patch(
+        with patch("sys.argv", ["pr-preflight", "--metadata-only", "--base", "base", "--root", str(REPO_ROOT)]), patch(
             "pr_preflight.run_git", return_value="base"
         ), patch("pr_preflight.changed_files", return_value=[]), patch(
             "pr_preflight.resolve_pr_metadata", return_value=None
@@ -677,7 +677,8 @@ class SelectionTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.assertEqual(result.returncode, 0, result.stdout)
-        self.assertIn(".github/scripts/pr_preflight.py --lane local --base origin/main", result.stdout)
+        self.assertIn(".github/scripts/pr_preflight.py --lane local", result.stdout)
+        self.assertNotIn("--base origin/main", result.stdout)
         if os.name == "nt":
             self.assertIn("Git/mingw64/libexec/git-core/../../../bin/bash.exe", result.stdout.replace("\\", "/"))
 

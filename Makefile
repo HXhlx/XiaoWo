@@ -45,4 +45,4 @@ setup-hooks:
 	@$(BASH) scripts/install-git-hooks.sh
 
 preflight:
-	$(PYTHON) .github/scripts/pr_preflight.py --lane local --base origin/main
+	$(PYTHON) .github/scripts/pr_preflight.py --lane local

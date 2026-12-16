@@ -225,7 +225,15 @@ class HookTests(unittest.TestCase):
         repo = self.work / "repo"
         self.repo = repo
         self.git("init", "-q", str(repo), cwd=self.work)
-        for rel in ("scripts/pre-push", "scripts/pre_push_ci_verified.py", "scripts/pre-push-diff-base", "scripts/changed-files"):
+        for rel in (
+            "scripts/pre-push",
+            "scripts/pre_push_ci_verified.py",
+            "scripts/pre-push-diff-base",
+            "scripts/changed-files",
+            # The hook resolves its base branch from the live remote when no
+            # explicit base is set, so the fixture must ship the resolver.
+            "scripts/resolve-base-branch",
+        ):
             target = repo / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(REPO_ROOT / rel, target)

@@ -30,6 +30,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / ".github" / "scripts"))
 
+from base_ref import resolve_base_ref  # noqa: E402
 from pr_preflight import (  # noqa: E402
     _resolve_repo_root,
     changed_files,
@@ -71,7 +72,11 @@ class GateResult:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true", help="Present when the wrapper selects this keep-going mode.")
-    parser.add_argument("--base", default="origin/main")
+    parser.add_argument(
+        "--base",
+        default=None,
+        help="Base ref to compare against (default: the remote's default branch).",
+    )
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--lane", choices=("local", "ci"), default="ci")
     parser.add_argument("--pr-body-file", type=Path)
@@ -337,6 +342,10 @@ def main() -> int:
         return 2
 
     root = (args.root or _resolve_repo_root()).resolve()
+    if args.base is None:
+        # No explicit base: compare against the remote's default branch, which
+        # is "xiaowo-main" in this fork and "main" upstream.
+        args.base = resolve_base_ref(root) or "origin/main"
     started = time.monotonic()
     try:
         merge_base = run_git(root, "merge-base", args.base, args.head)

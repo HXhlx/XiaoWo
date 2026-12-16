@@ -130,6 +130,11 @@ checks:
     triggers: ["Makefile", "scripts/pre-push", "scripts/repair-git-primary-worktree.sh", "scripts/setup-refresh-main.sh", "scripts/test-make-setup.sh", ".cursor/worktrees.json", ".github/checks-manifest.yaml"]
     lanes: ["local", "ci"]
     reason: "make setup must provision the minimal, rerunnable backend environment required by selected pre-push checks"
+  - id: base-ref-resolution-tests
+    command: ["python3", "scripts/test_base_ref.py"]
+    triggers: ["scripts/base_ref.py", "scripts/resolve-base-branch", "scripts/test_base_ref.py", "scripts/pre-push", "scripts/setup-refresh-main.sh", "scripts/failure-class", "scripts/pr_preflight_all.py", "scripts/check_spine_contracts.py", ".github/scripts/pr_preflight.py", ".github/scripts/run_checks.py", ".github/scripts/resolve-desktop-changelog-sync.py", ".github/checks-manifest.yaml"]
+    lanes: ["local", "ci"]
+    reason: "this fork's default branch is xiaowo-main, so a hardcoded origin/main base ref cannot resolve a merge base and the local pre-push gate aborts before it runs a single check; the shared resolver and its shell twin must agree on one resolution order"
   - id: pre-push-worktree-fallback
     command: ["bash", "scripts/test-pre-push-worktree-fallback.sh"]
     triggers: ["scripts/pre-push", "scripts/pre-push-singleflight", "scripts/pr-preflight", ".github/scripts/preflight_runner.py", ".github/scripts/pr_preflight.py", "scripts/test-pre-push-worktree-fallback.sh", ".github/checks-manifest.yaml"]
