@@ -5,6 +5,7 @@
 | 页面 | 文件 | 读者 |
 |---|---|---|
 | 主页 | `index.html` | 用户 |
+| 找不到页面时的 404 页 | `404.html` | 用户 |
 | 文档 › 使用说明 | `docs/index.html` | 用户 |
 | 文档 › 常见问题 | `docs/faq/index.html` | 用户 |
 | 文档 › 找人帮忙 | `docs/help/index.html` | 用户 |
