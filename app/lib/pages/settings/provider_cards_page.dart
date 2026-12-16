@@ -472,7 +472,22 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     return _loading
         ? const OmiLoadingState()
         : _error != null
-            ? OmiErrorState(message: _error!, onRetry: _load)
+            ? Column(
+                children: [
+                  Expanded(child: OmiErrorState(message: _error!, onRetry: _load)),
+                  // Onboarding must stay skippable when the provider catalog cannot load.
+                  if (widget.embedded && widget.onSkip != null)
+                    Padding(
+                      padding: const EdgeInsets.all(OmiSpacing.lg),
+                      child: OmiButton.tertiary(
+                        key: const ValueKey('provider_cards_skip'),
+                        label: context.l10n.localOnboardingProvidersSkip,
+                        expand: true,
+                        onPressed: _skipOnboarding,
+                      ),
+                    ),
+                ],
+              )
             : ListView(
                 padding: widget.embedded
                     ? const EdgeInsets.symmetric(horizontal: OmiSpacing.lg, vertical: OmiSpacing.md)
