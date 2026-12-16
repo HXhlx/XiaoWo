@@ -6,7 +6,7 @@ app: non-prod
 covers:
   - desktop/macos/Desktop/Sources/RatingPrompt.swift
   - desktop/macos/Desktop/Sources/Services/APIClient/APIClient+CSAT.swift
-  - desktop/macos/Desktop/Sources/DesktopAutomationBridge+RatingPrompt.swift
+  - desktop/macos/Desktop/Sources/Automation/DesktopAutomationBridge+RatingPrompt.swift
 preconditions:
   - automation_bridge_ready
 
