@@ -106,15 +106,38 @@ def _git_ref_exists(root: Path, ref: str) -> bool:
     return result.returncode == 0
 
 
+def _git_symbolic_ref(root: Path, ref: str) -> str | None:
+    """The short name a symbolic ref points at, or None when it is not one."""
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    result = subprocess.run(
+        ["git", "symbolic-ref", "--short", ref],
+        cwd=root, env=env, capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        return None
+    return result.stdout.strip() or None
+
+
 def resolve_base_ref(root: Path) -> str:
     """First existing remote ref to compare against, in pre-push/base order.
 
     ``PRE_PUSH_BASE_BRANCH`` (set by scripts/pre-push) wins when nonempty, then
-    ``origin/main`` (upstream), then ``origin/HEAD`` (this fork points it at
-    ``origin/xiaowo-main``). The upstream case keeps its exact prior behaviour.
+    the branch behind ``refs/remotes/origin/HEAD`` (the remote default branch),
+    then the named candidates ``origin/xiaowo-main`` (this fork) and
+    ``origin/main`` (upstream), then ``origin/HEAD`` itself.
+
+    A CI checkout creates no ``origin/HEAD`` symbolic ref, so the named
+    candidates carry the fork; upstream points ``origin/HEAD`` at
+    ``origin/main`` and keeps its exact prior behaviour.
     """
     base_branch = os.environ.get("PRE_PUSH_BASE_BRANCH", "").strip()
-    candidates = ([f"origin/{base_branch}"] if base_branch else []) + ["origin/main", "origin/HEAD"]
+    candidates: list[str] = []
+    if base_branch:
+        candidates.append(f"origin/{base_branch}")
+    remote_head = _git_symbolic_ref(root, "refs/remotes/origin/HEAD")
+    if remote_head:
+        candidates.append(remote_head)
+    candidates.extend(["origin/xiaowo-main", "origin/main", "origin/HEAD"])
     for ref in candidates:
         if _git_ref_exists(root, ref):
             return ref
