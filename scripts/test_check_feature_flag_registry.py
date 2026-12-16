@@ -495,6 +495,44 @@ class RegistryFixture(unittest.TestCase):
             _, warnings = check(self.root, check_render=False, as_of=date(2026, 10, 1))
         self.assertIn("merge-base with origin/xiaowo-main", "\n".join(warnings))
 
+    def test_base_ref_uses_remote_default_branch_from_symbolic_head(self) -> None:
+        # The remote default branch is whichever branch origin/HEAD points at.
+        (self.root / "config/feature-flags.yaml").unlink()
+        base = self.commit_fixture()
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/xiaowo-main", base], cwd=self.root, check=True)
+        subprocess.run(
+            ["git", "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/xiaowo-main"],
+            cwd=self.root,
+            check=True,
+        )
+        self.write_flags([flag()])
+        _, warnings = check(self.root, check_render=False, as_of=date(2026, 10, 1))
+        self.assertIn("merge-base with origin/xiaowo-main", "\n".join(warnings))
+
+    def test_base_ref_uses_fork_default_branch_without_origin_head(self) -> None:
+        # A CI checkout creates no refs/remotes/origin/HEAD, so the named
+        # candidate has to carry the fork instead of failing the merge-base.
+        (self.root / "config/feature-flags.yaml").unlink()
+        base = self.commit_fixture()
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/xiaowo-main", base], cwd=self.root, check=True)
+        self.write_flags([flag()])
+        _, warnings = check(self.root, check_render=False, as_of=date(2026, 10, 1))
+        self.assertIn("merge-base with origin/xiaowo-main", "\n".join(warnings))
+
+    def test_base_ref_keeps_origin_main_for_an_upstream_default_head(self) -> None:
+        # Upstream points origin/HEAD at origin/main; that keeps working.
+        (self.root / "config/feature-flags.yaml").unlink()
+        base = self.commit_fixture()
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", base], cwd=self.root, check=True)
+        subprocess.run(
+            ["git", "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"],
+            cwd=self.root,
+            check=True,
+        )
+        self.write_flags([flag()])
+        _, warnings = check(self.root, check_render=False, as_of=date(2026, 10, 1))
+        self.assertIn("merge-base with origin/main", "\n".join(warnings))
+
     def test_missing_registry_at_base_warns_and_skips_gate(self) -> None:
         (self.root / "config/feature-flags.yaml").unlink()
         base = self.commit_fixture()
