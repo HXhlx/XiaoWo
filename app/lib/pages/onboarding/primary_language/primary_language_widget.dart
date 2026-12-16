@@ -81,44 +81,53 @@ class _LanguageSelectorWidgetState extends State<LanguageSelectorWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: MediaQuery.sizeOf(context).height * 0.7,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(context.l10n.languageBenefits, style: OmiType.footnote.copyWith(color: OmiColors.textSecondary)),
-          const SizedBox(height: OmiSpacing.md),
-          OmiSearchField(placeholder: context.l10n.searchLanguageHint, onChanged: filterLanguages),
-          const SizedBox(height: OmiSpacing.md),
-          Expanded(
-            child: filteredLanguages.isEmpty
-                ? OmiEmptyState(icon: Icons.translate, title: context.l10n.noLanguagesFound)
-                : ListView.builder(
-                    controller: widget.languageScrollController,
-                    key: ValueKey(searchQuery), // Force rebuild when search changes
-                    itemCount: filteredLanguages.length,
-                    itemBuilder: (context, index) {
-                      final language = filteredLanguages[index];
-                      final isSelected = currentSelectedLanguage == language.value;
-                      return ListTile(
-                        title: Text(nativeLanguageName(language.value, fallback: language.key), style: OmiType.body),
-                        trailing: isSelected ? Icon(Icons.check_circle, color: OmiColors.accent) : null,
-                        selected: isSelected,
-                        selectedTileColor: OmiColors.surface2,
-                        shape: const RoundedRectangleBorder(borderRadius: OmiRadius.smAll),
-                        // Picking a language is the answer: it selects and closes the picker.
-                        onTap: () {
-                          OmiHaptics.selection();
-                          widget.onLanguageSelected(
-                              language.value, nativeLanguageName(language.value, fallback: language.key));
-                          Navigator.of(context).pop();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Clamp to the room the sheet leaves, and pad the list's end so its last row is never
+        // sliced by the sheet's bottom edge (tablet landscape, tall phone lists).
+        final height = MediaQuery.sizeOf(context).height * 0.7;
+        return SizedBox(
+          height: constraints.maxHeight.isFinite ? height.clamp(0.0, constraints.maxHeight) : height,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(context.l10n.languageBenefits, style: OmiType.footnote.copyWith(color: OmiColors.textSecondary)),
+              const SizedBox(height: OmiSpacing.md),
+              OmiSearchField(placeholder: context.l10n.searchLanguageHint, onChanged: filterLanguages),
+              const SizedBox(height: OmiSpacing.md),
+              Expanded(
+                child: filteredLanguages.isEmpty
+                    ? OmiEmptyState(icon: Icons.translate, title: context.l10n.noLanguagesFound)
+                    : ListView.builder(
+                        controller: widget.languageScrollController,
+                        key: ValueKey(searchQuery), // Force rebuild when search changes
+                        padding: const EdgeInsets.only(bottom: OmiSpacing.lg),
+                        itemCount: filteredLanguages.length,
+                        itemBuilder: (context, index) {
+                          final language = filteredLanguages[index];
+                          final isSelected = currentSelectedLanguage == language.value;
+                          return ListTile(
+                            title:
+                                Text(nativeLanguageName(language.value, fallback: language.key), style: OmiType.body),
+                            trailing: isSelected ? Icon(Icons.check_circle, color: OmiColors.accent) : null,
+                            selected: isSelected,
+                            selectedTileColor: OmiColors.surface2,
+                            shape: const RoundedRectangleBorder(borderRadius: OmiRadius.smAll),
+                            // Picking a language is the answer: it selects and closes the picker.
+                            onTap: () {
+                              OmiHaptics.selection();
+                              widget.onLanguageSelected(
+                                  language.value, nativeLanguageName(language.value, fallback: language.key));
+                              Navigator.of(context).pop();
+                            },
+                          );
                         },
-                      );
-                    },
-                  ),
+                      ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
