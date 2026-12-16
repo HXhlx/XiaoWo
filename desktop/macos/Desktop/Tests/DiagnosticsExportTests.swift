@@ -36,7 +36,7 @@ import XCTest
         "[10:00:03.000] [app] idToken=\(jwt)",
         "[10:00:03.500] [app] Authorization: Basic dXNlcjpwYXNzd29yZA==",
         "[10:00:03.750] [app] openai_key=sk-proj-1234567890abcdef1234567890abcdef",
-        "[10:00:03.900] [app] raw key REDACTED-KEY",
+        "[10:00:03.900] [app] raw key sk-FAKE_KEY_TEST_1234567890ABCDEF",
         "[10:00:03.950] [app] applied basic settings for the user",
         "[10:00:04.000] [app] user tapped Report Issue",
       ].joined(separator: "\n")

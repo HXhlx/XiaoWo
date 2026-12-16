@@ -4,7 +4,7 @@ import XCTest
 
 final class HardSecretDetectorTests: XCTestCase {
   func testDetectsHardSecrets() {
-    XCTAssertTrue(HardSecretDetector.containsHardSecret("OPENAI_API_KEY=REDACTED-KEY"))
+    XCTAssertTrue(HardSecretDetector.containsHardSecret("OPENAI_API_KEY=sk-FAKE_KEY_TEST_VALUE1234"))
     XCTAssertTrue(HardSecretDetector.containsHardSecret("OCR shows sk_live_1234567890abcdef API key"))
     XCTAssertTrue(HardSecretDetector.containsHardSecret("token=abcdefghijklmnopqrstuvwxyz123456"))
     XCTAssertTrue(HardSecretDetector.containsHardSecret("password: correct-horse-battery"))
