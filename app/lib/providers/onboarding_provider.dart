@@ -210,8 +210,9 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
           if (deviceInfo.version.sdkInt <= 30) {
             final context = globalNavigatorKey.currentContext;
             var consentGranted = false;
-            if (context != null) {
-              consentGranted = await SensitiveConsentService.instance.ensureConsent(context, SensitiveInfoType.location);
+            if (context != null && context.mounted) {
+              consentGranted =
+                  await SensitiveConsentService.instance.ensureConsent(context, SensitiveInfoType.location);
             }
             if (consentGranted) {
               PermissionStatus locationStatus = await Permission.locationWhenInUse.request();
