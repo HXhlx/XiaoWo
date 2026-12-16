@@ -20,6 +20,16 @@
   const savedSize = store.get("xw-size");
   applySize(sizes.includes(savedSize) ? savedSize : "");
 
+  // 吸顶导航高度：换行或字号变化时实测 .nav 高度写进 --nav-h，锚点偏移和侧栏吸顶都跟着走。
+  // CSS 里已按断点给了兜底值，关掉 JS 也能用；有 JS 时以实测高度为准。
+  const nav = document.querySelector(".nav");
+  if (nav && "ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => {
+      root.style.setProperty("--nav-h", Math.round(nav.getBoundingClientRect().height) + "px");
+    });
+    ro.observe(nav);
+  }
+
   // 主题：跟随系统 → 深色 → 浅色
   const themes = ["", "dark", "light"];
   const themeLabel = { "": "跟随系统", dark: "深色", light: "浅色" };
@@ -127,10 +137,45 @@
   const filter = document.getElementById("doc-filter");
   if (filter && tree) {
     const items = [...tree.querySelectorAll("li")];
+
+    // 无匹配时的空状态：提示文案 + 「清空」按钮。role=status 让读屏感知结果
+    const empty = document.createElement("div");
+    empty.className = "tree-empty";
+    empty.setAttribute("role", "status");
+    empty.setAttribute("aria-live", "polite");
+    empty.hidden = true;
+    const emptyText = document.createElement("span");
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "tree-empty-clear";
+    clear.textContent = "清空";
+    clear.addEventListener("click", () => {
+      filter.value = "";
+      filter.dispatchEvent(new Event("input"));
+      filter.focus();
+    });
+    empty.append(emptyText, clear);
+    filter.insertAdjacentElement("afterend", empty);
+
+    // 常驻读屏播报区：每次筛选都报出可见条数，空结果也有反馈
+    const announce = document.createElement("div");
+    announce.className = "sr-only";
+    announce.setAttribute("aria-live", "polite");
+    filter.insertAdjacentElement("afterend", announce);
+
     filter.addEventListener("input", () => {
-      const q = filter.value.trim().toLowerCase();
-      items.forEach((li) => { li.hidden = !!q && !li.textContent.toLowerCase().includes(q); });
+      const raw = filter.value.trim();
+      const q = raw.toLowerCase();
+      let visible = 0;
+      items.forEach((li) => {
+        li.hidden = !!q && !li.textContent.toLowerCase().includes(q);
+        if (!li.hidden) visible++;
+      });
       nodes.forEach((node) => setOpen(node, q ? !node.hidden : holdsCurrent(node)));
+      const none = !!q && visible === 0;
+      empty.hidden = !none;
+      if (none) emptyText.textContent = `没有找到与“${raw}”相关的文档`;
+      announce.textContent = !q ? "" : (none ? emptyText.textContent : `找到 ${visible} 个相关文档`);
     });
   }
 

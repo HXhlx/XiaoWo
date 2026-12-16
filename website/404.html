@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面走丢了 · 小蜗助手</title>
+  <meta name="description" content="这个页面找不到了。回到小蜗助手主页，或看看使用说明、找人帮忙。">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .notfound { padding: 6rem 0 5rem; text-align: center; }
+    .notfound .mark { width: 64px; height: 64px; margin-bottom: 1.5rem; }
+    .notfound .eyebrow { margin-bottom: 0.8rem; }
+    .notfound .lead { margin: 0 auto 0.6rem; }
+    .notfound .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; justify-content: center; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="30" height="30">小蜗助手</a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="./">主页</a></li>
+        <li class="has-menu">
+          <details class="menu">
+            <summary>文档</summary>
+            <div class="menu-panel">
+              <div>
+                <p class="menu-head">使用与帮助</p>
+                <ul>
+                  <li><a href="docs/"><b>使用说明</b><small>怎么装、怎么用</small></a></li>
+                  <li><a href="docs/faq/"><b>常见问题</b><small>大家常问的事</small></a></li>
+                  <li><a href="docs/help/"><b>找人帮忙</b><small>QQ 群、QQ、微信</small></a></li>
+                  <li><a href="docs/legal/"><b>隐私和协议</b><small>隐私政策、用户协议</small></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="menu-head">参与开发</p>
+                <a class="menu-card" href="developers/"><b>开发者</b><small>项目结构、从源码构建、贡献流程</small><span class="go">去看看 →</span></a>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li><a href="changelog/">更新日志</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <div class="size-btns" role="group" aria-label="字号">
+        <button class="icon-btn" data-action="size-down" type="button" aria-label="字号调小" title="字号调小">A<span aria-hidden="true">−</span></button>
+        <button class="icon-btn" data-action="size-up" type="button" aria-label="字号调大" title="字号调大">A<span aria-hidden="true">+</span></button>
+      </div>
+      <button class="icon-btn" data-action="theme" type="button">跟随系统</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="notfound">
+  <div class="wrap">
+    <img class="mark" src="assets/logo.svg" alt="">
+    <p class="eyebrow">404 · 页面走丢了</p>
+    <h1>这里什么都没有</h1>
+    <p class="lead">这个地址下的页面找不到了。它可能搬走了，或者地址记错了。</p>
+    <p class="muted">别担心，说过的话不会丢。回主页看看，或者读读使用说明。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="./">回到主页</a>
+      <a class="btn btn-ghost" href="docs/">使用说明</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="26" height="26">小蜗助手</a>
+      <p>全民参与，全民共有。<br>免费开放，大家都能用、都能改。</p>
+    </div>
+    <div><h5>文档</h5><ul><li><a href="docs/">使用说明</a></li><li><a href="docs/faq/">常见问题</a></li><li><a href="docs/help/">找人帮忙</a></li></ul></div>
+    <div><h5>联系我们</h5><ul><li>QQ 群：1139394677</li><li>QQ：1367557521</li><li>微信：hxhlx743</li><li>邮箱：<a href="mailto:1367557521@qq.com">1367557521@qq.com</a></li></ul></div>
+    <div><h5>开发者</h5><ul><li><a href="developers/">开发者文档</a></li><li><a href="https://github.com/HXhlx/XiaoWo" target="_blank" rel="noopener noreferrer">源代码</a></li></ul></div>
+  </div>
+  <div class="wrap legal-links"><a href="privacy/">隐私政策</a><a href="terms/">用户协议</a></div>
+  <div class="wrap beian"><!-- beian --></div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
