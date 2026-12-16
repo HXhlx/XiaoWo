@@ -5,7 +5,7 @@ description: Real push-to-talk start/release lifecycle through the automation br
 app: non-prod
 covers:
   - desktop/macos/Desktop/Sources/Analytics/AnalyticsManager+Questions.swift
-  - desktop/macos/Desktop/Sources/AudioLevelMonitor.swift
+  - desktop/macos/Desktop/Sources/Audio/AudioLevelMonitor.swift
   - desktop/macos/Desktop/Sources/FloatingControlBar/NotchVoiceMorphMark.swift
   - desktop/macos/Desktop/Sources/Providers/ChatProvider.swift
   - desktop/macos/Desktop/Sources/Providers/ChatProvider+AutomationSnapshot.swift
@@ -84,7 +84,7 @@ covers:
   - desktop/macos/Desktop/Sources/FloatingControlBar/VoiceTurnCoordinator.swift
   - desktop/macos/Desktop/Sources/VoiceTurnDomain/VoiceTurnStateMachine.swift
   - desktop/macos/Desktop/Sources/FloatingControlBar/GlobalShortcutManager.swift
-  - desktop/macos/Desktop/Sources/VADGateService.swift
+  - desktop/macos/Desktop/Sources/Audio/VADGateService.swift
   - desktop/macos/Desktop/Sources/FloatingControlBar/PushToTalkButtonTrigger.swift
   - desktop/macos/Desktop/Sources/FloatingControlBar/PushToTalkMicButton.swift
 preconditions:

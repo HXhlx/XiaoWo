@@ -6,7 +6,7 @@ app: com.omi.computer-macos
 covers:
   - desktop/macos/Desktop/Sources/ConversationProcessingProgress.swift
   - desktop/macos/Desktop/Sources/ProcessingConversationWatcher.swift
-  - desktop/macos/Desktop/Sources/AnalyticsManager+ConversationProcessing.swift
+  - desktop/macos/Desktop/Sources/Analytics/AnalyticsManager+ConversationProcessing.swift
   # S9 runtime port. S11 now consults it from ConversationFinalizationService
   # behind FREE_TIER_LOCAL_PROCESSING; XCTest is the behavioral proof.
   - desktop/macos/Desktop/Sources/LocalInference/LocalInferenceService.swift

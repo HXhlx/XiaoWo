@@ -6,13 +6,13 @@ app: non-prod
 covers:
   - desktop/macos/Desktop/Sources/Automation/DesktopBuildIdentity.swift
   - desktop/macos/Desktop/Sources/DesktopAutomationBridge.swift
-  - desktop/macos/Desktop/Sources/DesktopAutomationBridge+Notifications.swift
-  - desktop/macos/Desktop/Sources/DesktopAutomationBridge+RealtimeHub.swift
+  - desktop/macos/Desktop/Sources/Automation/DesktopAutomationBridge+Notifications.swift
+  - desktop/macos/Desktop/Sources/Automation/DesktopAutomationBridge+RealtimeHub.swift
   - desktop/macos/Desktop/Sources/MainWindow/DesktopAutomationWindowPresentation.swift
-  - desktop/macos/Desktop/Sources/BrowserAutomationTarget.swift
+  - desktop/macos/Desktop/Sources/Automation/BrowserAutomationTarget.swift
   - desktop/macos/Desktop/Sources/AppState/AppState+Environment.swift
   - desktop/macos/Desktop/Sources/AppBuild.swift
-  - desktop/macos/Desktop/Sources/BundleEnvironment.swift
+  - desktop/macos/Desktop/Sources/Startup/BundleEnvironment.swift
   - desktop/macos/Desktop/Sources/DesktopBackendEnvironment.swift
   - desktop/macos/Desktop/Sources/AuthService.swift
   - desktop/macos/Desktop/Sources/Auth/OAuthLoopbackCallbackServer.swift
@@ -23,7 +23,7 @@ covers:
   - desktop/macos/Desktop/Sources/DesktopKeychainStore.swift
   - desktop/macos/Desktop/Sources/Logger.swift
   - desktop/macos/Desktop/Sources/Observability/AppStartupTiming.swift
-  - desktop/macos/Desktop/Sources/ClientDeviceService.swift
+  - desktop/macos/Desktop/Sources/Services/ClientDeviceService.swift
   - desktop/macos/Desktop/Sources/LocalAgentAPIServer.swift
   - desktop/macos/Desktop/Sources/APIKeyService.swift
   - desktop/macos/Desktop/Sources/FileIndexing/FileIndexerService.swift

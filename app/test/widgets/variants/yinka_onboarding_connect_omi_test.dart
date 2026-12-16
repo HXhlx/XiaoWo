@@ -90,11 +90,11 @@ void main() {
     );
   }
 
-  testWidgets('says "Connect 小蜗" and searches only after the arrival has played', (tester) async {
+  testWidgets('says "Connect a Bluetooth device" and searches only after the arrival has played', (tester) async {
     final onboarding = _FakeOnboarding();
     await pump(tester, onboarding, onDone: (_) {});
 
-    expect(find.text('Connect 小蜗'), findsOneWidget);
+    expect(find.text('Connect a Bluetooth device'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 500));
     expect(onboarding.scans, 0, reason: 'no Bluetooth guidance may cover the arrival');
     await tester.pump(const Duration(seconds: 2)); // The search rings never settle.
@@ -148,7 +148,7 @@ void main() {
     await tester.pump(const Duration(seconds: 2)); // The search rings never settle.
 
     expect(find.text('Omi'), findsOneWidget);
-    expect(find.text('Tap your 小蜗 to connect.'), findsOneWidget);
+    expect(find.text('Tap your device to connect.'), findsOneWidget);
   });
 
   testWidgets('leaving stops the search and clears "nothing found" for the in-app pairing page', (tester) async {
