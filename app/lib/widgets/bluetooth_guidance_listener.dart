@@ -105,6 +105,19 @@ class _BluetoothGuidanceListenerState extends State<BluetoothGuidanceListener> {
     }
     var requestedEnable = false;
     final needsPermission = guidance.state == BluetoothAdapterState.unauthorized;
+    // The reader may have answered the OS prompt after this guidance was published: ask the
+    // platform now instead of showing "Permissions required" for a permission already granted.
+    if (needsPermission && await readiness.permissionsGranted(guidance.use)) {
+      if (!mounted || readiness != widget.readiness) return;
+      if (readiness.guidance?.id == guidance.id) readiness.dismissGuidance(guidance.id);
+      _presentedGuidanceId = null;
+      _schedulePresentation();
+      return;
+    }
+    if (!mounted || !promptContext.mounted) {
+      if (_presentedGuidanceId == guidance.id) _presentedGuidanceId = null;
+      return;
+    }
     final canEnableHere = !needsPermission && widget.isAndroid && guidance.state == BluetoothAdapterState.off;
     await showDialog<void>(
       // This listener is mounted from MaterialApp.builder, above the app's navigator; the queue hands

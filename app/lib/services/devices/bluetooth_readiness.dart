@@ -114,6 +114,20 @@ class BluetoothReadiness extends ChangeNotifier {
     }
   }
 
+  /// Whether the platform permission [use] needs is granted right now, re-read rather than
+  /// trusting the adapter state a guidance was published from.
+  Future<bool> permissionsGranted(BluetoothUse use) async {
+    try {
+      if (await _accessorySetupActive()) return true;
+      final injected = _permissionState;
+      final state = injected != null ? await injected(use) : await _currentPermissionState(use);
+      return state == null;
+    } catch (error) {
+      Logger.debug('Bluetooth permission recheck failed: $error');
+      return false;
+    }
+  }
+
   Future<BluetoothAdapterState?> _currentPermissionState(BluetoothUse use) async {
     if (Platform.isIOS) {
       return await Permission.bluetooth.isGranted ? null : BluetoothAdapterState.unauthorized;
