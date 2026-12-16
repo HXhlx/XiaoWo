@@ -516,6 +516,10 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
     // retry discovery and publish its results back to this page.
     ServiceManager.instance().device.subscribe(this, this);
 
+    // Re-read the real permission first: the cached flag starts false, so an already-granted
+    // device would re-prompt and publish the "Permissions required" guidance.
+    if (!hasBluetoothPermission) await readBluetoothPermission();
+    if (_isDisposed || epoch != _scanEpoch) return;
     // check if bluetooth is enabled on both platforms
     if (!hasBluetoothPermission) {
       await askForBluetoothPermissions();

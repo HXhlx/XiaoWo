@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:omi/utils/platform/platform_manager.dart';
 import 'package:flutter/material.dart';
 
@@ -8,7 +6,6 @@ import 'package:omi/gen/assets.gen.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/widgets/device_pairing_sheet.dart';
-import 'package:omi/widgets/rayban_meta_input_picker_sheet.dart';
 
 /// Pairing instructions per device, in the shared sheet shell (docs/ux-contract.md §2).
 class ConnectionGuideSheet extends StatelessWidget {
@@ -25,6 +22,7 @@ class ConnectionGuideSheet extends StatelessWidget {
 
   List<DeviceGuideProduct> _buildDevices(BuildContext context) {
     final l10n = context.l10n;
+    // 小蜗 is the only supported device; third-party products are not offered.
     return [
       DeviceGuideProduct(
         id: 'omi',
@@ -34,91 +32,11 @@ class ConnectionGuideSheet extends StatelessWidget {
         // Red: what a switched-on 小蜗 shows before it connects.
         localImagePath: Assets.images.omiWithoutRopeRed.path,
       ),
-      DeviceGuideProduct(
-        id: 'omi_devkit',
-        name: '小蜗 DevKit',
-        pairingTitle: l10n.pairingTitleOmiDevkit,
-        pairingDescription: l10n.pairingDescOmiDevkit,
-        localImagePath: Assets.images.omiDevkitWithoutRope.path,
-      ),
-      DeviceGuideProduct(
-        id: 'omi_glass',
-        name: 'Omi Glass',
-        pairingTitle: l10n.pairingTitleOmiGlass,
-        pairingDescription: l10n.pairingDescOmiGlass,
-        localImagePath: Assets.images.omiGlass.path,
-      ),
-      DeviceGuideProduct(
-        id: 'plaud_note',
-        name: 'Plaud Note',
-        pairingTitle: l10n.pairingTitlePlaudNote,
-        pairingDescription: l10n.pairingDescPlaudNote,
-        localImagePath: Assets.images.plaudNotePin.path,
-      ),
-      DeviceGuideProduct(
-        id: 'bee',
-        name: 'Bee',
-        pairingTitle: l10n.pairingTitleBee,
-        pairingDescription: l10n.pairingDescBee,
-        localImagePath: Assets.images.beeDevice.path,
-      ),
-      DeviceGuideProduct(
-        id: 'limitless',
-        name: 'Limitless',
-        pairingTitle: l10n.pairingTitleLimitless,
-        pairingDescription: l10n.pairingDescLimitless,
-        localImagePath: Assets.images.limitless.path,
-      ),
-      DeviceGuideProduct(
-        id: 'friend_pendant',
-        name: 'Friend Pendant',
-        pairingTitle: l10n.pairingTitleFriendPendant,
-        pairingDescription: l10n.pairingDescFriendPendant,
-        localImagePath: Assets.images.friendPendant.path,
-      ),
-      DeviceGuideProduct(
-        id: 'fieldy',
-        name: 'Fieldy',
-        pairingTitle: l10n.pairingTitleFieldy,
-        pairingDescription: l10n.pairingDescFieldy,
-        localImagePath: Assets.images.fieldy.path,
-      ),
-      // Apple Watch pairs through the iPhone Watch app only.
-      if (Platform.isIOS)
-        DeviceGuideProduct(
-          id: 'apple_watch',
-          name: 'Apple Watch',
-          pairingTitle: l10n.pairingTitleAppleWatch,
-          pairingDescription: l10n.pairingDescAppleWatch,
-          localImagePath: Assets.images.appleWatch.path,
-        ),
-      DeviceGuideProduct(
-        id: 'neo_one',
-        name: 'Neo One',
-        pairingTitle: l10n.pairingTitleNeoOne,
-        pairingDescription: l10n.pairingDescNeoOne,
-        localImagePath: Assets.images.neoOne.path,
-      ),
-      if (Platform.isIOS)
-        DeviceGuideProduct(id: 'rayban_meta', name: 'Ray-Ban Meta', localImagePath: Assets.images.raybanMeta.path),
     ];
   }
 
   void _onDeviceTapped(BuildContext context, DeviceGuideProduct product) {
     PlatformManager.instance.analytics.connectionGuideDeviceTapped(product.id);
-    if (product.id == 'rayban_meta') {
-      showOmiSheet<void>(
-        context: context,
-        title: context.l10n.rayBanMetaMicPickerTitle,
-        builder: (sheetContext) => RayBanMetaInputPickerSheet(
-          onConnected: () {
-            Navigator.of(sheetContext).pop();
-            Navigator.of(context).pop();
-          },
-        ),
-      );
-      return;
-    }
     showOmiSheet<void>(
       context: context,
       builder: (sheetContext) => DevicePairingSheet(
@@ -145,6 +63,7 @@ class ConnectionGuideSheet extends StatelessWidget {
   }
 
   Widget _buildDeviceGrid(BuildContext context, List<DeviceGuideProduct> devices) {
+    if (devices.length == 1) return _buildDeviceCard(context, devices.single);
     final rows = <Widget>[];
     for (var i = 0; i < devices.length; i += 2) {
       final left = devices[i];
