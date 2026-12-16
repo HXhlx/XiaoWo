@@ -5,12 +5,12 @@ description: Synthetic screen fixtures verify default-on Jev admission, canonica
 app: non-prod
 covers:
   - desktop/macos/Desktop/Sources/PostHogManager.swift
-  - desktop/macos/Desktop/Sources/OmiFlagStore.swift
+  - desktop/macos/Desktop/Sources/Analytics/OmiFlagStore.swift
   - desktop/macos/Desktop/Sources/Telemetry/PostHogFlagRequestBlocker.swift
   - desktop/macos/Desktop/Sources/APIClient+Flags.swift
   - desktop/macos/Desktop/Sources/Rewind/Core/StagedTaskStorage.swift
   - desktop/macos/Desktop/Sources/ProactiveAssistants/Services/EmbeddingService.swift
-  - desktop/macos/Desktop/Sources/DesktopLogPrivacy.swift
+  - desktop/macos/Desktop/Sources/Observability/DesktopLogPrivacy.swift
   - desktop/macos/Desktop/Sources/ProactiveAssistants/UI/TaskTestRunnerWindow.swift
   - desktop/macos/Desktop/Sources/Logger.swift
   - desktop/macos/Desktop/Sources/ProactiveAssistants/Assistants/TaskExtraction/ScreenTaskDelivery.swift

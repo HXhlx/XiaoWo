@@ -4,7 +4,7 @@ tier: manual
 description: Verify a signed desktop update is reported installed only after the target build relaunches
 app: com.omi.computer-macos
 covers:
-  - desktop/macos/Desktop/Sources/UpdateRelaunchWindowPolicy.swift
+  - desktop/macos/Desktop/Sources/Updater/UpdateRelaunchWindowPolicy.swift
   - desktop/macos/Desktop/Sources/Updater/UpdateInstallActivity.swift
   - desktop/macos/Desktop/Sources/Updater/UpdaterCheckTelemetry.swift
   - desktop/macos/Desktop/Sources/UpdaterViewModel.swift

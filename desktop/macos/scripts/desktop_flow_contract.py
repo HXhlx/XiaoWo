@@ -24,7 +24,7 @@ def _bridge_action_sources() -> tuple[str, ...]:
     return tuple(
         sorted(
             path.relative_to(_DESKTOP_MACOS_DIR).as_posix()
-            for path in _SOURCES_DIR.glob("DesktopAutomationBridge*.swift")
+            for path in _SOURCES_DIR.rglob("DesktopAutomationBridge*.swift")
         )
     )
 
