@@ -3,7 +3,7 @@ description: 小蜗 App — 基于 omi 二次开发的实时语音转写与对�
 
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.543+992
+version: 0.1.0+993
 
 
 environment:
