@@ -6,7 +6,7 @@
 ///   "version": "0.1.0",
 ///   "versionCode": 993,
 ///   "apkUrl": "https://github.com/HXhlx/XiaoWo/releases/download/v0.1.0/xiaowo-0.1.0.apk",
-///   "changelogUrl": "https://xiaowozhushou.icu/changelog/",
+///   "changelogUrl": "http://xiaowozhushou.icu/changelog/",
 ///   "releasedAt": "2026-12-17T08:00:00Z"
 /// }
 /// ```
@@ -45,7 +45,7 @@ class UpdateManifest {
   final String? releasedAt;
 
   /// Where the changelog lives when the manifest does not name one.
-  static const String defaultChangelogUrl = 'https://xiaowozhushou.icu/changelog/';
+  static const String defaultChangelogUrl = 'http://xiaowozhushou.icu/changelog/';
 
   /// Parses a `version.json` body. Returns null when the contract is broken: a body that is not
   /// JSON, not an object, or missing the version and the version code. A broken manifest is
