@@ -1,0 +1,3 @@
+{
+  "change": "小蜗助手 now only wakes for you: it checks that the voice calling it is yours before it starts anything, and a wake from anyone else is quietly ignored"
+}

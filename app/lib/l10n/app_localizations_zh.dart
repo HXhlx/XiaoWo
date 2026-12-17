@@ -16233,6 +16233,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wakeWordNotificationBody => '点按开始语音对话。';
 
   @override
+  String get wakeVoiceprintRequiredHint => '先录入主人声纹，才能开启唤醒';
+
+  @override
+  String wakeGateRejectedCount(int count) {
+    return '拒绝次数：$count';
+  }
+
+  @override
+  String get wakeVoiceprintMissingTitle => '请先录入主人声纹';
+
+  @override
+  String get wakeVoiceprintMissingBody => '小蜗助手需要主人声纹，才能确认是主人在叫它。';
+
+  @override
+  String get voiceprintSettingsWakeMissing => '声纹已删除，重新录入前唤醒一律被拒绝。';
+
+  @override
   String get providerLocalCard => '本地模型';
 
   @override
