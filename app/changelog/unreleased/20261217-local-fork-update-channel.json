@@ -1,0 +1,4 @@
+{
+  "change": "The local build can now look for a newer version on its own and can be told to check: Settings, Help and About has a Check for Updates row, and a new version is announced with a download link that opens in the browser.",
+  "platforms": ["android"]
+}
