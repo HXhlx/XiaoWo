@@ -26,7 +26,9 @@ void main() {
       [_device('', 'AA:BB:CC:DD:EE:FF')],
       unknownLabel: 'Unknown device',
     );
-    expect(labels.single, endsWith('EEFFFF'));
+    // The tail of a MAC is its NIC part (the vendor sits in the first bytes).
+    expect(labels.single, contains('DDEEFF'));
+    expect(labels.single, isNot(contains('AA:BB:CC:DD:EE:FF')));
   });
 
   test('two devices with the same name each get their short id', () {
@@ -38,6 +40,8 @@ void main() {
     expect(labels[0], isNot(labels[1]));
     expect(labels[0], startsWith('Omi'));
     expect(labels[1], startsWith('Omi'));
+    expect(labels[0], contains('DDEE01'));
+    expect(labels[1], contains('DDEE02'));
   });
 
   test('a device with a unique name keeps it plain', () {

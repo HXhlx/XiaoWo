@@ -23,7 +23,7 @@ void main() {
   test('the canonical local-dev define set declares the account-free define', () {
     // The app reads this exact name and the build validator requires it, so a
     // build that drops it would ship the account surfaces again.
-    final defines = File('scripts/local_dev_dart_defines.sh').readAsLinesSync();
+    final defines = File('scripts/local_dev_dart_defines.sh').readAsStringSync();
     expect(defines, contains('OMI_LOCAL_FORK=true'));
     final app = File('lib/env/local_fork.dart').readAsStringSync();
     expect(app, contains("bool.fromEnvironment('OMI_LOCAL_FORK')"));

@@ -328,6 +328,16 @@ class BtDevice {
     final trimmed = name.trim();
     if (trimmed.isNotEmpty) return trimmed;
     // No advertised name: show the identifier's tail, never the full MAC/UUID.
+    return shortTail(id);
+  }
+
+  /// The tail of an identifier: its last six characters.
+  ///
+  /// For a MAC address this is the NIC part, the part that differs per
+  /// device (the vendor lives in the first three bytes), so it is what tells
+  /// two nearby devices apart. [shortId] takes the *first* six characters of
+  /// the last segment instead, which for a MAC is the vendor prefix.
+  static String shortTail(String id) {
     final compact = id.replaceAll(RegExp('[^0-9A-Za-z]'), '');
     if (compact.isEmpty) return id;
     return compact.length <= 6 ? compact : compact.substring(compact.length - 6);
@@ -358,7 +368,7 @@ class BtDevice {
     required String unknownLabel,
     required bool duplicateName,
   }) {
-    final short = shortId(id);
+    final short = shortTail(id);
     if (name.isEmpty) {
       if (unknownLabel.isEmpty) return short;
       return '$unknownLabel ($short)';

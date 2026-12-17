@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_provider_utilities/flutter_provider_utilities.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +9,7 @@ import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/onboarding/variants/pocket/pocket_pairing_step.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/home_provider.dart';
+import 'package:omi/providers/base_provider.dart';
 import 'package:omi/providers/onboarding_provider.dart';
 import 'package:omi/utils/analytics/registry/events.g.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -52,7 +54,7 @@ void main() {
     expect(find.text('S8503'), findsOneWidget);
     // The device that advertises no name is not a bare identifier any more.
     expect(find.textContaining('Unknown'), findsOneWidget);
-    expect(find.text('EEFFFF'), findsNothing);
+    expect(find.text('DDEEFF'), findsNothing);
   });
 }
 
@@ -76,7 +78,7 @@ class _StubHomeProvider extends HomeProvider {
   Future<void> setupHasSpeakerProfile() async {}
 }
 
-class _StubOnboardingProvider extends ChangeNotifier implements OnboardingProvider {
+class _StubOnboardingProvider extends BaseProvider with MessageNotifierMixin implements OnboardingProvider {
   _StubOnboardingProvider(this.deviceList);
 
   @override
