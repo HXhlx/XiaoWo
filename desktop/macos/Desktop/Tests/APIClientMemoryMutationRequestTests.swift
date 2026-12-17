@@ -211,7 +211,10 @@ final class APIClientMemoryMutationRequestTests: XCTestCase {
 
     let saved = try await client.updateTranscriptionPreferences(vocabulary: ["Omi", "Codex"])
 
-    XCTAssertEqual(saved.vocabulary, ["Omi", "Codex"])
+    // The canonical state is what the server reports, not what this call sent:
+    // the mock answers the follow-up read with the rebranded vocabulary, and the
+    // client must return that rather than echoing the request.
+    XCTAssertEqual(saved.vocabulary, ["小蜗", "Codex"])
     XCTAssertEqual(
       MemoryMutationURLCapture.requests.map { "\($0.method) \($0.path)" },
       [
