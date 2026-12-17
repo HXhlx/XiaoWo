@@ -29061,6 +29061,36 @@ abstract class AppLocalizations {
   /// **'Tap to start a voice chat.'**
   String get wakeWordNotificationBody;
 
+  /// Shown under the disabled wake-word switch: the owner's voiceprint has to exist before the wake word can be turned on
+  ///
+  /// In en, this message translates to:
+  /// **'Record the owner\'s voiceprint before turning the wake word on'**
+  String get wakeVoiceprintRequiredHint;
+
+  /// Settings counter: the wakes the owner gate refused because the speaker was not the owner
+  ///
+  /// In en, this message translates to:
+  /// **'Refused wakes: {count}'**
+  String wakeGateRejectedCount(int count);
+
+  /// Notification title: a wake was refused because no owner voiceprint is enrolled
+  ///
+  /// In en, this message translates to:
+  /// **'Record your voice first'**
+  String get wakeVoiceprintMissingTitle;
+
+  /// Notification body: a wake was refused because no owner voiceprint is enrolled
+  ///
+  /// In en, this message translates to:
+  /// **'XiaoWo assistant needs the owner\'s voiceprint before it can wake for you.'**
+  String get wakeVoiceprintMissingBody;
+
+  /// Settings prompt: the wake word is on but there is no owner voiceprint, so every wake is refused
+  ///
+  /// In en, this message translates to:
+  /// **'The voiceprint was deleted, so every wake is refused until you record it again.'**
+  String get voiceprintSettingsWakeMissing;
+
   /// Single card that groups every on-device model and utility
   ///
   /// In en, this message translates to:

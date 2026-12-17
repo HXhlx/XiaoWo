@@ -141,6 +141,34 @@ Future<OwnerVoiceprint> computeOwnerVoiceprint(List<Uint8List> samples, {int sam
   return buildOwnerVoiceprint(embeddings: embeddings, sampleSeconds: seconds);
 }
 
+/// The owner's voiceprint out of one recorded conversation.
+///
+/// The conversation is cut into [windowSeconds]-long windows and each window
+/// is embedded on its own; the mean of those embeddings is the print. One
+/// long window would be a single sample of a single moment, while a few
+/// windows sit closer to the multi-prompt centroid the gate compares against.
+///
+/// Null when the model is missing or the conversation holds no speech.
+Future<OwnerVoiceprint?> computeOwnerVoiceprintFromConversation(
+  Uint8List pcm, {
+  int sampleRate = 16000,
+  int windowSeconds = 4,
+}) async {
+  if (pcm.isEmpty) return null;
+  final windowBytes = windowSeconds * sampleRate * 2;
+  final windows = <Uint8List>[];
+  for (var offset = 0; offset + windowBytes <= pcm.length; offset += windowBytes) {
+    windows.add(Uint8List.fromList(pcm.sublist(offset, offset + windowBytes)));
+  }
+  if (windows.isEmpty) windows.add(Uint8List.fromList(pcm));
+  try {
+    return await computeOwnerVoiceprint(windows, sampleRate: sampleRate);
+  } on StateError {
+    // The model is missing, or no window held speech: no print, no claim.
+    return null;
+  }
+}
+
 List<Float32List> _extractAll(String model, List<Uint8List> samples, int sampleRate) {
   sherpa.initBindings();
   final extractor = sherpa.SpeakerEmbeddingExtractor(

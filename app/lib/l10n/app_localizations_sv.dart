@@ -16538,6 +16538,24 @@ class AppLocalizationsSv extends AppLocalizations {
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
 
   @override
+  String get wakeVoiceprintRequiredHint => 'Record the owner\'s voiceprint before turning the wake word on';
+
+  @override
+  String wakeGateRejectedCount(int count) {
+    return 'Refused wakes: $count';
+  }
+
+  @override
+  String get wakeVoiceprintMissingTitle => 'Record your voice first';
+
+  @override
+  String get wakeVoiceprintMissingBody => 'XiaoWo assistant needs the owner\'s voiceprint before it can wake for you.';
+
+  @override
+  String get voiceprintSettingsWakeMissing =>
+      'The voiceprint was deleted, so every wake is refused until you record it again.';
+
+  @override
   String get providerLocalCard => 'Local models';
 
   @override

@@ -20322,6 +20322,31 @@
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
     "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "wakeVoiceprintRequiredHint": "Record the owner's voiceprint before turning the wake word on",
+    "@wakeVoiceprintRequiredHint": {
+        "description": "Shown under the disabled wake-word switch: the owner's voiceprint has to exist before the wake word can be turned on"
+    },
+    "wakeGateRejectedCount": "Refused wakes: {count}",
+    "@wakeGateRejectedCount": {
+        "description": "Settings counter: the wakes the owner gate refused because the speaker was not the owner",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "wakeVoiceprintMissingTitle": "Record your voice first",
+    "@wakeVoiceprintMissingTitle": {
+        "description": "Notification title: a wake was refused because no owner voiceprint is enrolled"
+    },
+    "wakeVoiceprintMissingBody": "XiaoWo assistant needs the owner's voiceprint before it can wake for you.",
+    "@wakeVoiceprintMissingBody": {
+        "description": "Notification body: a wake was refused because no owner voiceprint is enrolled"
+    },
+    "voiceprintSettingsWakeMissing": "The voiceprint was deleted, so every wake is refused until you record it again.",
+    "@voiceprintSettingsWakeMissing": {
+        "description": "Settings prompt: the wake word is on but there is no owner voiceprint, so every wake is refused"
+    },
     "providerLocalCard": "Local models",
     "@providerLocalCard": {
         "description": "Single card that groups every on-device model and utility"
