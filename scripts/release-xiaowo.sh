@@ -378,22 +378,28 @@ with open(version_json, 'w', encoding='utf-8') as f:
     json.dump(manifest, f, ensure_ascii=False, indent=2)
     f.write('\n')
 
-block = f'''{block_start}
-  <div class="card" id="current-version">
-    <h2>当前版本 v{version}</h2>
-    <p>{released_at[:10]} 发布。这是给安卓手机装的版本，自己装、自己更新。</p>
-    <p style="margin-top:1rem"><a class="btn btn-primary" href="{apk_url}">下载安装包（APK）</a></p>
-    <p class="note" style="margin-top:1rem">用手机浏览器打开下载好的安装包，按提示装上就行。小蜗不会自己安装，也不会申请安装权限；想看新版本时，在「设置」→「帮助与关于」里点「检查更新」。这一版改了什么，看下面的<a href="#v{version}">v{version}</a>。</p>
-  </div>
-{block_end}'''
+card = f'''<div class="card" id="current-version">
+  <h2>当前版本 v{version}</h2>
+  <p>{released_at[:10]} 发布。这是给安卓手机装的版本，自己装、自己更新。</p>
+  <p style="margin-top:1rem"><a class="btn btn-primary" href="{apk_url}">下载安装包（APK）</a></p>
+  <p class="note" style="margin-top:1rem">用手机浏览器打开下载好的安装包，按提示装上就行。小蜗不会自己安装，也不会申请安装权限；想看新版本时，在「设置」→「帮助与关于」里点「检查更新」。这一版改了什么，看下面的<a href="#v{version}">v{version}</a>。</p>
+</div>'''
 
 page = open(changelog_page, encoding='utf-8').read()
 if block_start not in page or block_end not in page:
     print(f'FAIL: {changelog_page} has no {block_start} .. {block_end} block', file=sys.stderr)
     raise SystemExit(1)
-head = page.split(block_start)[0]
-tail = page.split(block_end, 1)[1]
-open(changelog_page, 'w', encoding='utf-8').write(head + block + tail)
+
+# Replace the marked region, keeping the indentation the start marker sits at.
+start = page.index(block_start)
+end = page.index(block_end) + len(block_end)
+line_start = page.rfind(chr(10), 0, start) + 1
+indent = page[line_start:start]
+if indent.strip():
+    print(f'FAIL: the {block_start} marker is not alone on its line', file=sys.stderr)
+    raise SystemExit(1)
+block = indent + block_start + chr(10) + chr(10).join(indent + line for line in card.split(chr(10))) + chr(10) + indent + block_end
+open(changelog_page, 'w', encoding='utf-8').write(page[:line_start] + block + page[end:])
 print(f'wrote {version_json} and the current-version block of {changelog_page}')
 PY
   cat "$VERSION_JSON"
