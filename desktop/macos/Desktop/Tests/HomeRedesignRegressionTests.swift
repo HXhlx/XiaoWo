@@ -504,7 +504,7 @@ final class ChatRowPresentationTests: XCTestCase {
       "Send the quarterly report")
     XCTAssertEqual(
       FloatingControlBarManager.chatDisplayText(
-        "Integration\nOmi can read your inbox",
+        "Integration\n小蜗 can read your inbox",
         kind: .integration),
       "小蜗 can read your inbox")
     // Unique headlines stay, including when they share a function word with the badge.
@@ -566,8 +566,8 @@ final class ChatRowPresentationTests: XCTestCase {
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
         title: "Latest 小蜗 desktop app download link",
-        body: "The latest Omi desktop app download link is omi.me/desktop."),
-      "The latest Omi desktop app download link is omi.me/desktop.")
+        body: "The latest 小蜗 desktop app download link is omi.me/desktop."),
+      "The latest 小蜗 desktop app download link is omi.me/desktop.")
     // Body reorders the title's tokens ("fix on main" -> "fix is live on main").
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
@@ -587,17 +587,17 @@ final class ChatRowPresentationTests: XCTestCase {
       FloatingControlBarManager.notificationJournalText(
         title: "Latest 小蜗 desktop link for David at scalingforever.com",
         body:
-          "The latest Omi desktop app download link is omi.me/desktop. You can paste it into the message to david@scalingforever.com."
+          "The latest 小蜗 desktop app download link is omi.me/desktop. You can paste it into the message to david@scalingforever.com."
       ),
-      "The latest Omi desktop app download link is omi.me/desktop. You can paste it into the message to david@scalingforever.com."
+      "The latest 小蜗 desktop app download link is omi.me/desktop. You can paste it into the message to david@scalingforever.com."
     )
     XCTAssertEqual(
       FloatingControlBarManager.notificationJournalText(
         title: "Latest 小蜗 desktop link for david@scalingforever.com",
         body:
-          "The latest Omi desktop download link is omi.me/desktop, so you may not need to send the draft to david@scalingforever.com."
+          "The latest 小蜗 desktop download link is omi.me/desktop, so you may not need to send the draft to david@scalingforever.com."
       ),
-      "The latest Omi desktop download link is omi.me/desktop, so you may not need to send the draft to david@scalingforever.com."
+      "The latest 小蜗 desktop download link is omi.me/desktop, so you may not need to send the draft to david@scalingforever.com."
     )
     // A title whose content genuinely differs from the body still keeps its line
     // even when it shares function words.

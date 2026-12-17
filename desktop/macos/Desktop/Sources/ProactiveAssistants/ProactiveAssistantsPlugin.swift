@@ -1356,7 +1356,7 @@ public class ProactiveAssistantsPlugin: NSObject {
       let assistantId = payload["assistantId"]?.trimmingCharacters(in: .whitespacesAndNewlines)
 
       let resolvedTitle = title?.isEmpty == false ? title! : "Insight"
-      let resolvedMessage = message?.isEmpty == false ? message! : "Test notification from 小蜗"
+      let resolvedMessage = (message?.isEmpty == false ? message : nil) ?? "Test notification from 小蜗"
       let resolvedAssistantId = assistantId?.isEmpty == false ? assistantId! : "insight"
 
       let context = FloatingBarNotificationContext(
