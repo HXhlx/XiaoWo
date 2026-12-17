@@ -56,7 +56,11 @@ void main() {
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
         debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-        await tester.pumpWidget(_host(const PocketWakeInstructions(), locale, scale));
+        // The pairing page scrolls, so the instructions sit in a scroll view too.
+        // At the largest text size they are taller than the smallest phone.
+        await tester.pumpWidget(
+          _host(const SingleChildScrollView(child: PocketWakeInstructions()), locale, scale),
+        );
         await tester.pump();
         expect(find.byKey(const Key('pairing_wake_instructions')), findsOneWidget);
         _expectWhole(tester, const Key('pairing_wake_step_1'));

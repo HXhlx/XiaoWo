@@ -21,9 +21,9 @@ class PocketWakeInstructions extends StatelessWidget {
       children: [
         Semantics(header: true, child: Text(l10n.pairingTitleOmi, style: OmiType.title1)),
         const SizedBox(height: OmiSpacing.md),
-        _WakeStep(key: const Key('pairing_wake_step_1'), number: 1, text: l10n.pairingWakeStepPress),
-        _WakeStep(key: const Key('pairing_wake_step_2'), number: 2, text: l10n.pairingWakeStepLight),
-        _WakeStep(key: const Key('pairing_wake_step_3'), number: 3, text: l10n.pairingWakeStepClose),
+        _WakeStep(textKey: const Key('pairing_wake_step_1'), number: 1, text: l10n.pairingWakeStepPress),
+        _WakeStep(textKey: const Key('pairing_wake_step_2'), number: 2, text: l10n.pairingWakeStepLight),
+        _WakeStep(textKey: const Key('pairing_wake_step_3'), number: 3, text: l10n.pairingWakeStepClose),
       ],
     );
   }
@@ -31,10 +31,14 @@ class PocketWakeInstructions extends StatelessWidget {
 
 /// One numbered line of the wake instructions.
 class _WakeStep extends StatelessWidget {
-  const _WakeStep({super.key, required this.number, required this.text});
+  const _WakeStep({super.key, required this.number, required this.text, this.textKey});
 
   final int number;
   final String text;
+
+  /// Key on the instruction text itself, so a test can point at this line and
+  /// not at the number beside it.
+  final Key? textKey;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +56,11 @@ class _WakeStep extends StatelessWidget {
           ),
           const SizedBox(width: OmiSpacing.sm),
           Expanded(
-            child: Text(text, style: OmiType.subhead.copyWith(color: OmiColors.textSecondary, height: 1.45)),
+            child: Text(
+              text,
+              key: textKey,
+              style: OmiType.subhead.copyWith(color: OmiColors.textSecondary, height: 1.45),
+            ),
           ),
         ],
       ),
