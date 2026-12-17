@@ -16786,4 +16786,15 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get sensitiveConsentItemRemindersBody =>
       'To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.';
+
+  @override
+  String get checkForUpdates => 'अद्यतने तपासा';
+
+  @override
+  String newVersionAvailable(String version) {
+    return 'नवीन आवृत्ती v$version उपलब्ध आहे';
+  }
+
+  @override
+  String get updateUpToDate => 'तुम्हीकडे नवीनतम आवृत्ती आहे';
 }

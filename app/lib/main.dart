@@ -49,6 +49,7 @@ import 'package:omi/env/dev_env.dart';
 import 'package:omi/env/env.dart';
 import 'package:omi/env/environment_profile.dart';
 import 'package:omi/env/local_fork.dart';
+import 'package:omi/services/update/update_service.dart';
 import 'package:omi/env/local_fork_auth.dart';
 import 'package:omi/env/prod_env.dart';
 import 'package:omi/flavors.dart';
@@ -455,6 +456,12 @@ Future<void> _start({bool forceFull = false}) async {
   }
   if (!PhysicalQualification.enabled) _startupErrorRouter.completeStartup();
   runApp(const MyApp());
+  // The local fork has no store to tell it about a new build: ask the website once a day.
+  // It runs after the app is up (the prompt needs a screen), stays silent when it fails and
+  // is throttled, so it never interrupts a recording.
+  if (localFork) {
+    unawaited(UpdateService.instance.checkOnStartupAndPrompt());
+  }
   unawaited(SiriIntegration.instance.deliverPendingRoute());
   if (PhysicalQualification.enabled) unawaited(PhysicalQualification.runtimeEvent('run_app_returned'));
 }

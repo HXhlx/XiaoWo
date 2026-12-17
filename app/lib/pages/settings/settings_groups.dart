@@ -18,6 +18,9 @@ import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/appearance_provider.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/services/phone_mic/phone_batch_mic_pump.dart';
+import 'package:omi/services/update/update_check_result.dart';
+import 'package:omi/services/update/update_prompt.dart';
+import 'package:omi/services/update/update_service.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/platform/platform_service.dart';
@@ -422,8 +425,18 @@ class _PrivacyDataGroupPageState extends State<PrivacyDataGroupPage> with _Group
 
 /// Help & About: the help center (where Intercom is supported), What's New, and the
 /// app version with a copy button.
+///
+/// The local fork is published on the website instead of a store, so this page also carries the
+/// only in-app way to look for a newer build: the "check for updates" row. A build that has no
+/// update channel never shows the row and keeps the store upgrader.
 class HelpAboutGroupPage extends StatefulWidget {
-  const HelpAboutGroupPage({super.key});
+  const HelpAboutGroupPage({super.key, this.updateFlow, this.hasUpdateChannel});
+
+  /// The update check the row runs. The app uses [UpdateService]; a test passes its own.
+  final UpdateFlow? updateFlow;
+
+  /// Whether this build has an update channel. Defaults to the local fork.
+  final bool? hasUpdateChannel;
 
   @override
   State<HelpAboutGroupPage> createState() => _HelpAboutGroupPageState();
@@ -433,6 +446,9 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
   String? _version;
   String? _buildNumber;
   String? _shortDeviceInfo;
+
+  /// True while the update check is running, so the row says so instead of doing nothing.
+  bool _checkingUpdate = false;
 
   @override
   void initState() {
@@ -473,6 +489,47 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
     await OmiClipboard.copy(context, '$versionPart — $devicePart');
   }
 
+  /// Whether this build has an update channel.
+  ///
+  /// Only the local fork has one: the store builds are updated by the store.
+  bool get _hasUpdateChannel => widget.hasUpdateChannel ?? env.localFork;
+
+  /// The "check for updates" row. It runs the check straight away and says what it found;
+  /// a newer build opens its download link when the user taps it.
+  Widget _buildUpdateRow() {
+    if (!_hasUpdateChannel) return const SizedBox.shrink();
+    return OmiSettingsRow(
+      key: const ValueKey('settings_row_check_for_updates'),
+      leading: const FaIcon(FontAwesomeIcons.arrowRotateRight),
+      title: context.l10n.checkForUpdates,
+      value: _checkingUpdate ? context.l10n.checkingForUpdates : null,
+      onTap: _checkingUpdate ? null : _checkForUpdates,
+    );
+  }
+
+  Future<void> _checkForUpdates() async {
+    final flow = widget.updateFlow ?? UpdateService.instance.flow;
+    setState(() => _checkingUpdate = true);
+    final result = await flow.check();
+    if (!mounted) return;
+    setState(() => _checkingUpdate = false);
+    switch (result) {
+      case UpdateAvailable(:final manifest):
+        await showUpdateAvailablePrompt(context, manifest, openUrl: flow.openUrl);
+      case UpdateUpToDate():
+        OmiFeedback.info(context, context.l10n.updateUpToDate);
+      case UpdateCheckFailed():
+        // The background check stays quiet; the person who pressed the button gets an answer,
+        // and one more press is one tap away.
+        OmiFeedback.error(
+          context,
+          context.l10n.pleaseCheckInternetConnection,
+          actionLabel: context.l10n.tryAgain,
+          onAction: _checkForUpdates,
+        );
+    }
+  }
+
   Widget _buildVersionInfo() {
     if (!Platform.isIOS && !Platform.isAndroid) return const SizedBox.shrink();
     final displayText = _buildNumber != null ? '${_version ?? ""} ($_buildNumber)' : (_version ?? '');
@@ -503,6 +560,7 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
             if (PlatformService.isIntercomSupported)
               row(SettingsDestination.helpCenter, icon: FontAwesomeIcons.book, title: l10n.helpCenter),
             row(SettingsDestination.whatsNew, icon: FontAwesomeIcons.solidStar, title: l10n.whatsNew),
+            _buildUpdateRow(),
           ],
         ),
         const SizedBox(height: OmiSpacing.xl),
