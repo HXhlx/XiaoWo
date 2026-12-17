@@ -13,18 +13,24 @@ class _FakeBackend implements LocalLlmBackend {
   final List<String> tokens;
   int disposed = 0;
 
+  /// The prompt the surface handed the engine.
+  List<Map<String, String>>? lastMessages;
+
   @override
   Future<LlmReply> complete(
     List<Map<String, String>> messages, {
     double? temperature,
-  }) async =>
-      LlmReply(content: tokens.join(), model: model.id);
+  }) async {
+    lastMessages = messages;
+    return LlmReply(content: tokens.join(), model: model.id);
+  }
 
   @override
   Stream<String> stream(
     List<Map<String, String>> messages, {
     double? temperature,
   }) async* {
+    lastMessages = messages;
     for (final t in tokens) {
       yield t;
     }
@@ -147,6 +153,72 @@ void main() {
       model: 'cactus-qwen3.5-0.8b-int4',
     ).toList();
     expect(tokens.join(), 'answer');
+  });
+
+  group('prompt budget', () {
+    /// A chat-shaped prompt: the system turn (persona + tool protocol),
+    /// ten history turns and the current question.
+    List<Map<String, String>> chatPrompt() => [
+          {'role': 'system', 'content': 'S' * 4000},
+          for (var i = 0; i < 10; i++) {'role': i.isEven ? 'user' : 'assistant', 'content': 'H$i ${'x' * 800}'},
+          {'role': 'user', 'content': 'Q' * 200},
+        ];
+
+    test('the 0.8B tier trims the history and keeps the system prompt and the question', () async {
+      final surface = surfaceWith(['hi']);
+      final prompt = chatPrompt();
+
+      await surface.complete(prompt, model: 'edge-llama-qwen3.5-0.8b-q4_k_m');
+
+      final sent = backends.single.lastMessages!;
+      expect(sent.length, lessThan(prompt.length));
+      // The system turn and the current question are untouched.
+      expect(sent.first['content'], prompt.first['content']);
+      expect(sent.last['content'], prompt.last['content']);
+      expect(sent.last['role'], 'user');
+      // The history that stayed is the newest part of it.
+      final keptHistory = sent.where((m) => m['content']!.startsWith('H')).toList();
+      expect(keptHistory, isNotEmpty);
+      expect(keptHistory.last['content'], prompt[10]['content']);
+    });
+
+    test('the 2B tier takes the same prompt without a trim', () async {
+      final surface = surfaceWith(['hi']);
+      final prompt = chatPrompt();
+
+      await surface.complete(prompt, model: 'edge-llama-qwen3.5-2b-q4_k_m');
+
+      expect(backends.single.lastMessages, prompt);
+    });
+
+    test('the streamed path is trimmed like the complete one', () async {
+      final surface = surfaceWith(['hi']);
+      final prompt = chatPrompt();
+
+      await surface.stream(prompt, model: 'cactus-qwen3.5-0.8b-int4').toList();
+
+      final sent = backends.single.lastMessages!;
+      expect(sent.length, lessThan(prompt.length));
+      expect(sent.first['content'], prompt.first['content']);
+      expect(sent.last['content'], prompt.last['content']);
+    });
+
+    test('a prompt that fits is passed on unchanged', () async {
+      final surface = surfaceWith(['hi']);
+      final prompt = [
+        {'role': 'system', 'content': '你是小蜗'},
+        {'role': 'user', 'content': '你好'},
+      ];
+
+      await surface.complete(prompt, model: 'edge-llama-qwen3.5-0.8b-q4_k_m');
+
+      expect(backends.single.lastMessages, prompt);
+    });
+
+    test('the vision path keeps its own conservative window', () {
+      final surface = surfaceWith(['hi']);
+      expect(surface.visionContextSize, 2048);
+    });
   });
 
   test('disposing the surface disposes the loaded backend', () async {

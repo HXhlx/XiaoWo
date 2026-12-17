@@ -47,6 +47,7 @@ class LocalLlmModel {
   const LocalLlmModel({
     required this.id,
     required this.engine,
+    required this.contextSize,
     required this.sizeBytes,
     required this.sha256,
     required this.slug,
@@ -57,6 +58,16 @@ class LocalLlmModel {
   final String id;
 
   final LocalLlmEngine engine;
+
+  /// The context window this entry runs with, in tokens: the KV-cache budget
+  /// the engine reserves for the prompt *and* the reply.
+  ///
+  /// The tier follows the model size, not the engine: the 0.8B weights get
+  /// 4096 and the 2B weights 8192. Qwen3.5 is compiled for a 256k window
+  /// (`qwen35.context_length`), so both tiers sit far below what the model
+  /// could take — they are sized for a phone's KV cache, not for the model.
+  /// The ledger behind the numbers is in `.agent-brief/m21-report.md`.
+  final int contextSize;
 
   /// The published blob size (what `Content-Length` reports), used for the
   /// download prompt and as the size check.
@@ -72,6 +83,16 @@ class LocalLlmModel {
   final List<String> mirrorUrls;
 }
 
+/// The context window the 0.8B weights run with, in tokens.
+///
+/// The KV cache of a 4096-token window is ~50 MB on this architecture (see
+/// the memory ledger in `.agent-brief/m21-report.md`), which a 4GB phone can
+/// hold next to the weights; the 0.8B entry is the default for that reason.
+const int kLocalLlmContextSmall = 4096;
+
+/// The context window the 2B weights run with, in tokens.
+const int kLocalLlmContextLarge = 8192;
+
 /// The card's models, in dropdown order. The first entry is the default.
 ///
 /// Order is deliberate: the two 0.8B entries come first because 0.8B is what
@@ -81,6 +102,7 @@ const List<LocalLlmModel> kLocalLlmModels = [
   LocalLlmModel(
     id: 'edge-llama-qwen3.5-0.8b-q4_k_m',
     engine: LocalLlmEngine.edgeLlama,
+    contextSize: kLocalLlmContextSmall,
     sizeBytes: 532517120,
     sha256: 'bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517',
     slug: 'qwen3.5-0.8b-q4_k_m.gguf',
@@ -92,6 +114,7 @@ const List<LocalLlmModel> kLocalLlmModels = [
   LocalLlmModel(
     id: 'cactus-qwen3.5-0.8b-int4',
     engine: LocalLlmEngine.cactus,
+    contextSize: kLocalLlmContextSmall,
     sizeBytes: 572752875,
     sha256: '9fe7299a2a62fccc2b98ebe511babe805327a9bba04e75edfc29b7c0c6c1ae72',
     slug: 'qwen3.5-0.8b',
@@ -103,6 +126,7 @@ const List<LocalLlmModel> kLocalLlmModels = [
   LocalLlmModel(
     id: 'edge-llama-qwen3.5-2b-q4_k_m',
     engine: LocalLlmEngine.edgeLlama,
+    contextSize: kLocalLlmContextLarge,
     sizeBytes: 1280835840,
     sha256: 'aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223',
     slug: 'qwen3.5-2b-q4_k_m.gguf',
@@ -114,6 +138,7 @@ const List<LocalLlmModel> kLocalLlmModels = [
   LocalLlmModel(
     id: 'cactus-qwen3.5-2b-int4',
     engine: LocalLlmEngine.cactus,
+    contextSize: kLocalLlmContextLarge,
     sizeBytes: 1327893436,
     sha256: 'e57c9e50ece5f9fd3ca366a5a0db5cc0e79303e595cf004912e9c6fa871feeb4',
     slug: 'qwen3.5-2b',
