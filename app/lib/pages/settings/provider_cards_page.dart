@@ -5,12 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:omi/backend/http/api/provider_settings.dart' as api;
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/local_backend/model_bootstrap.dart';
+import 'package:omi/local_backend/owner_voiceprint.dart';
 import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/local_backend/sherpa_kws_surface.dart';
+import 'package:omi/local_backend/wake_kws_listener.dart';
+import 'package:omi/pages/settings/owner_voiceprint_page.dart';
 import 'package:omi/pages/settings/transcription/transcription_fields.dart';
 import 'package:omi/pages/settings/wake_word_editor.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
+import 'package:omi/utils/other/temp.dart';
 
 /// Provider cards: one expandable local card grouping every on-device model
 /// and utility, and one expandable card per cloud supplier listing every
@@ -121,6 +125,10 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
   /// Tokens the downloaded KWS model can match, for the wake-word editor.
   Set<String>? _kwsModelTokens;
 
+  /// Whether an owner voiceprint exists. The wake word may only be turned on
+  /// with one: without it every wake would be refused.
+  bool _voiceprintReady = false;
+
   @override
   void initState() {
     super.initState();
@@ -178,6 +186,14 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       }
       final kwsEnabled = SharedPreferencesUtil().kwsEnabled;
       final kwsTokens = await kwsModelTokens();
+      // The voiceprint lives in a file: a build without one cannot turn the
+      // wake word on, and the switch says so.
+      var voiceprintReady = false;
+      try {
+        voiceprintReady = await loadOwnerVoiceprint() != null;
+      } catch (_) {
+        voiceprintReady = false;
+      }
       if (!mounted) return;
       // On-device model cards: already-downloaded check is local (files on
       // disk), so the page reflects reality even before the backend row.
@@ -193,6 +209,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
         _flags = flags;
         _kwsEnabled = kwsEnabled;
         _kwsModelTokens = kwsTokens;
+        _voiceprintReady = voiceprintReady;
         _modelReady
           ..clear()
           ..addAll(ready);
@@ -800,11 +817,16 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               label: context.l10n.providerKwsToggle,
               subtitle: SharedPreferencesUtil().wakeWordDisplay,
               value: _kwsEnabled,
+              // The wake word may only run with an owner voiceprint: without
+              // one the gate refuses every wake.
+              enabled: _voiceprintReady,
               onChanged: (v) async {
                 setState(() => _kwsEnabled = v);
                 await SharedPreferencesUtil().setKwsEnabled(v);
+                await WakeKwsRuntime.instance?.sync();
               },
             ),
+            if (!_voiceprintReady) _voiceprintHint(),
             WakeWordEditor(
               display: SharedPreferencesUtil().wakeWordDisplay,
               tokens: SharedPreferencesUtil().wakeWordTokens,
@@ -822,12 +844,37 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
         _ => const [],
       };
 
+  /// The wake word needs an owner voiceprint. The hint says which of the
+  /// two cases it is: never enrolled, or enrolled and then deleted.
+  Widget _voiceprintHint() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: OmiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            _kwsEnabled ? context.l10n.voiceprintSettingsWakeMissing : context.l10n.wakeVoiceprintRequiredHint,
+            style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+          ),
+          const SizedBox(height: OmiSpacing.xs),
+          OmiButton(
+            key: const ValueKey('provider_kws_record_voiceprint'),
+            label: context.l10n.ownerVoiceprintTitle,
+            variant: OmiButtonVariant.secondary,
+            onPressed: () => routeToPage(context, const OwnerVoiceprintPage()),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _switchRow({
     required String key,
     required String label,
     String? subtitle,
     required bool value,
     required ValueChanged<bool> onChanged,
+    bool enabled = true,
   }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: OmiSpacing.md),
@@ -837,7 +884,10 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: OmiType.subhead),
+                Text(
+                  label,
+                  style: enabled ? OmiType.subhead : OmiType.subhead.copyWith(color: OmiColors.textTertiary),
+                ),
                 if (subtitle != null) ...[
                   const SizedBox(height: 2),
                   Text(subtitle, style: OmiType.footnote.copyWith(color: OmiColors.textTertiary)),
@@ -845,7 +895,11 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               ],
             ),
           ),
-          OmiSwitch(key: ValueKey(key), value: value, onChanged: onChanged),
+          OmiSwitch(
+            key: ValueKey(key),
+            value: value,
+            onChanged: enabled ? onChanged : null,
+          ),
         ],
       ),
     );

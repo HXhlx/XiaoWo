@@ -6,6 +6,7 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/local_backend/model_bootstrap.dart';
 import 'package:omi/local_backend/owner_voiceprint.dart';
 import 'package:omi/local_backend/owner_voiceprint_controller.dart';
+import 'package:omi/local_backend/wake_kws_listener.dart';
 import 'package:omi/pages/onboarding/widgets/onboarding_card.dart';
 import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/services.dart';
@@ -22,6 +23,7 @@ class OwnerVoiceprintStep extends StatefulWidget {
     required this.onSkip,
     this.controller,
     this.modelReady,
+    this.askConsent = false,
   });
 
   final Future<void> Function() onDone;
@@ -30,6 +32,11 @@ class OwnerVoiceprintStep extends StatefulWidget {
 
   /// Test seam for the downloaded-model check.
   final Future<bool> Function()? modelReady;
+
+  /// Asks for the voiceprint consent even when a controller was injected.
+  /// The default controller is the phone microphone, which always asks; a
+  /// caller that brings its own source asks here.
+  final bool askConsent;
 
   @override
   State<OwnerVoiceprintStep> createState() => _OwnerVoiceprintStepState();
@@ -105,6 +112,9 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
     await saveOwnerVoiceprint(value);
     SharedPreferencesUtil().ownerVoiceprintRecorded = true;
     await SharedPreferencesUtil().setKwsEnabled(_enableWake);
+    // The wake word may have just been turned on: the listener follows the
+    // switch without waiting for a restart.
+    await WakeKwsRuntime.instance?.sync();
     if (mounted) await widget.onDone();
   }
 
@@ -147,7 +157,7 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
                       if (_controller.recording) {
                         await _controller.stopRecording();
                       } else {
-                        if (widget.controller == null) {
+                        if (widget.controller == null || widget.askConsent) {
                           final granted = await SensitiveConsentService.instance.ensureConsent(
                             context,
                             SensitiveInfoType.voiceprint,
