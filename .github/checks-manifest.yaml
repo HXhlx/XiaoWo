@@ -353,14 +353,19 @@ checks:
     reason: "store rollout hops hold when the build under rollout loses pendant capture (capture-loss wedge share over 2x the store build it replaces, or over 50 users a day); fails closed, one-shot override"
   - id: mobile-daily-train-dispatch
     command: ["python3", ".github/scripts/test_dispatch_mobile_daily_train.py"]
-    triggers: [".github/scripts/dispatch_mobile_daily_train.py", ".github/scripts/test_dispatch_mobile_daily_train.py", ".github/scripts/dispatch_mobile_internal_builds.py", ".github/workflows/mobile_daily_train.yml", ".github/checks-manifest.yaml"]
+    triggers: [".github/scripts/dispatch_mobile_daily_train.py", ".github/scripts/test_dispatch_mobile_daily_train.py", ".github/scripts/dispatch_mobile_internal_builds.py", ".github/scripts/repository_default_branch.py", ".github/workflows/mobile_daily_train.yml", ".github/checks-manifest.yaml"]
     lanes: ["local", "ci"]
-    reason: "Codemagic drops a variables object holding an empty string, so the daily dispatch must always send a non-empty TRAIN_DRY_RUN and target the train workflow on main"
+    reason: "Codemagic drops a variables object holding an empty string, so the daily dispatch must always send a non-empty TRAIN_DRY_RUN and target the train workflow on the repository's default branch (a request for another branch never produces a train run)"
   - id: mobile-rollout-advance-dispatch
     command: ["python3", ".github/scripts/test_dispatch_mobile_rollout_watch.py"]
-    triggers: [".github/scripts/dispatch_mobile_rollout_watch.py", ".github/scripts/test_dispatch_mobile_rollout_watch.py", ".github/workflows/mobile_rollout_watch.yml", ".github/checks-manifest.yaml"]
+    triggers: [".github/scripts/dispatch_mobile_rollout_watch.py", ".github/scripts/test_dispatch_mobile_rollout_watch.py", ".github/scripts/repository_default_branch.py", ".github/workflows/mobile_rollout_watch.yml", ".github/checks-manifest.yaml"]
     lanes: ["local", "ci"]
-    reason: "the intraday rollout advance never submits or stages a candidate: its dispatch must target the advance workflow on main with TRAIN_ADVANCE_ROLLOUTS=true and a non-empty TRAIN_DRY_RUN"
+    reason: "the intraday rollout advance never submits or stages a candidate: its dispatch must target the advance workflow on the repository's default branch with TRAIN_ADVANCE_ROLLOUTS=true and a non-empty TRAIN_DRY_RUN, and its gate-receipt lookup must read the same branch (a receipt query for another branch freezes the ladder forever)"
+  - id: mobile-store-default-branch-resolver
+    command: ["python3", ".github/scripts/test_repository_default_branch.py"]
+    triggers: [".github/scripts/repository_default_branch.py", ".github/scripts/test_repository_default_branch.py", ".github/workflows/mobile_daily_train.yml", ".github/workflows/mobile_rollout_watch.yml", ".github/checks-manifest.yaml"]
+    lanes: ["local", "ci"]
+    reason: "the mobile store lane must follow this repository's own default branch: a resolver that guesses or falls back to upstream's name sends the Codemagic build to a branch that does not exist and leaves the rollout ladder frozen"
   - id: omi-macos-dev-cli
     command: ["bash", "desktop/macos/tests/test-omi-macos-dev.sh"]
     triggers: ["desktop/macos/scripts/omi-macos-dev", "desktop/macos/scripts/cleanup-omi-tcc.sh", "desktop/macos/tests/test-omi-macos-dev.sh", "desktop/macos/tests/test-cleanup-omi-tcc.sh"]

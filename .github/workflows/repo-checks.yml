@@ -144,7 +144,12 @@ jobs:
           # one interpreter importing both yaml and dotenv. Install into the
           # setup-python interpreter on PATH (not uv's system-python guess) and
           # pin it via PYTHON so canonical selection cannot pick a bare one.
-          uv pip install --python "$(command -v python3)" pyyaml==6.0.1 python-dotenv
+          # pytest is the release-process guard self-suite's runner
+          # (scripts/run-release-process-guard-tests.sh). Without it that check
+          # cannot start at all, so every PR that touched the guard files
+          # failed the Hygiene lane for a missing dependency rather than for
+          # its own change.
+          uv pip install --python "$(command -v python3)" pyyaml==6.0.1 python-dotenv pytest==9.0.2
           echo "PYTHON=$(command -v python3)" >> "$GITHUB_ENV"
 
       - name: Save changed files

@@ -324,8 +324,14 @@ jobs:
     # The full hermetic app suite (test.sh: the shell/perf-gate checks plus the
     # whole flutter test suite) now needs ~30 min of wall time on ubuntu-latest;
     # the 30-min cap cancelled this job at 30:16 with all real test steps
-    # passing. 40 keeps ~10 min of headroom, the same ceiling as analyze-and-test.
-    timeout-minutes: 40
+    # passing. 40 kept ~10 min of headroom, but the suite grew with M14-M19 and
+    # the job then measured 36m54s (PR #71, run 50106715137: 36m08s) against the
+    # 40-minute ceiling - under 4 minutes of headroom, so a slower runner day
+    # cancels a healthy job after every real test step passes. 60 is the
+    # asserted budget: the same ceiling analyze-and-test already carries, with
+    # ~20 minutes of headroom over the measured wall. The CI budget check
+    # counts p50 (9), not the ceiling.
+    timeout-minutes: 60
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

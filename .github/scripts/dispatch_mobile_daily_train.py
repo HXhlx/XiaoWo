@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start one Codemagic `mobile-daily-train` run on main.
+"""Start one Codemagic `mobile-daily-train` run on the repository's default branch.
 
 Codemagic schedules exist only in its UI, so the GitHub cron in
 .github/workflows/mobile_daily_train.yml dispatches the train through the builds API. The
@@ -7,6 +7,11 @@ train itself (app/scripts/mobile_daily_train.py) self-drives the release on stor
 the operator release gate's audited candidates travel with the dispatch as optional
 TRAIN_PIN_IOS / TRAIN_PIN_ANDROID pins (X.Y.Z/build) and the train fails closed if the
 store no longer matches them.
+
+The branch is a required argument rather than a constant: upstream's default branch is
+`main`, this fork's is `xiaowo-main`, and a Codemagic build requested for a branch the
+repository does not have never produces a train run. The caller resolves the branch
+(.github/scripts/repository_default_branch.py) and passes it in.
 """
 
 from __future__ import annotations
@@ -34,7 +39,7 @@ def build_payload(
     app_id: str,
     *,
     dry_run: bool,
-    branch: str = "main",
+    branch: str,
     pin_ios: str = "",
     pin_android: str = "",
     capture_health_override: str = "",
@@ -42,6 +47,8 @@ def build_payload(
     """Codemagic drops the whole variables object on an empty string, so every value is non-empty."""
     if not app_id:
         raise DispatchError("Codemagic app id is required")
+    if not branch.strip():
+        raise DispatchError("the target branch is required")
     variables: dict[str, str] = {"TRAIN_DRY_RUN": "true" if dry_run else "false"}
     if pin_ios:
         variables["TRAIN_PIN_IOS"] = _validate_pin("pin_ios", pin_ios)
@@ -63,6 +70,7 @@ def dispatch(
     token: str,
     *,
     dry_run: bool,
+    branch: str,
     pin_ios: str = "",
     pin_android: str = "",
     capture_health_override: str = "",
@@ -70,6 +78,7 @@ def dispatch(
     payload = build_payload(
         app_id,
         dry_run=dry_run,
+        branch=branch,
         pin_ios=pin_ios,
         pin_android=pin_android,
         capture_health_override=capture_health_override,
@@ -85,6 +94,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--app-id", required=True)
     parser.add_argument("--dry-run", choices=("true", "false"), default="false")
+    parser.add_argument(
+        "--branch",
+        required=True,
+        help="The repository's default branch, which the Codemagic train build is requested for.",
+    )
     parser.add_argument(
         "--pin-ios",
         default="",
@@ -110,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
             args.app_id,
             token,
             dry_run=args.dry_run == "true",
+            branch=args.branch,
             pin_ios=args.pin_ios,
             pin_android=args.pin_android,
             capture_health_override=args.capture_health_override,

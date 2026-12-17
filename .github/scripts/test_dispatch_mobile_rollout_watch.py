@@ -19,52 +19,81 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import dispatch_mobile_rollout_watch as dispatcher  # noqa: E402
 
+#: The branch this repository publishes on. Upstream's default branch is
+#: `main`; a receipt lookup that names it can never see this fork's train,
+#: so the lane stays frozen forever on a repository whose train runs daily.
+BRANCH = "xiaowo-main"
+REPOSITORY = "HXhlx/XiaoWo"
+
 
 class AdvanceDispatchTests(unittest.TestCase):
     def test_payload_targets_the_advance_workflow_with_its_mode_flag_set(self):
-        payload = dispatcher.build_payload("app-1", dry_run=False)
+        payload = dispatcher.build_payload("app-1", dry_run=False, branch=BRANCH)
         self.assertEqual(payload["workflowId"], "mobile-rollout-advance")
-        self.assertEqual(payload["branch"], "main")
+        self.assertEqual(payload["branch"], BRANCH)
         self.assertEqual(
             payload["environment"]["variables"],
             {"TRAIN_ADVANCE_ROLLOUTS": "true", "TRAIN_DRY_RUN": "false"},
         )
         self.assertEqual(
-            dispatcher.build_payload("app-1", dry_run=True)["environment"]["variables"]["TRAIN_DRY_RUN"],
+            dispatcher.build_payload("app-1", dry_run=True, branch=BRANCH)["environment"]["variables"]["TRAIN_DRY_RUN"],
             "true",
         )
         with self.assertRaises(dispatcher.DispatchError):
-            dispatcher.build_payload("", dry_run=False)
+            dispatcher.build_payload("", dry_run=False, branch=BRANCH)
+
+    def test_payload_refuses_an_empty_branch(self):
+        for branch in ("", "   "):
+            with self.subTest(branch=branch):
+                with self.assertRaisesRegex(dispatcher.DispatchError, "branch is required"):
+                    dispatcher.build_payload("app-1", dry_run=False, branch=branch)
 
     def test_dispatch_requires_a_build_id(self):
         with patch.object(dispatcher, "_api_post", return_value={"buildId": "b-9"}) as post:
-            self.assertEqual(dispatcher.dispatch("app-1", "token", dry_run=False), "b-9")
+            self.assertEqual(dispatcher.dispatch("app-1", "token", dry_run=False, branch=BRANCH), "b-9")
         self.assertEqual(post.call_args.args[0], dispatcher.BUILDS_API)
         self.assertEqual(post.call_args.args[2]["workflowId"], "mobile-rollout-advance")
+        self.assertEqual(post.call_args.args[2]["branch"], BRANCH)
         with patch.object(dispatcher, "_api_post", return_value={}):
             with self.assertRaisesRegex(dispatcher.DispatchError, "buildId"):
-                dispatcher.dispatch("app-1", "token", dry_run=False)
+                dispatcher.dispatch("app-1", "token", dry_run=False, branch=BRANCH)
 
     def test_a_capture_health_override_travels_only_when_given(self):
         self.assertNotIn(
             "TRAIN_CAPTURE_HEALTH_OVERRIDE",
-            dispatcher.build_payload("app-1", dry_run=False, capture_health_override="  ")["environment"]["variables"],
+            dispatcher.build_payload("app-1", dry_run=False, branch=BRANCH, capture_health_override="  ")["environment"][
+                "variables"
+            ],
         )
-        variables = dispatcher.build_payload("app-1", dry_run=False, capture_health_override=" noise, DZ ")[
-            "environment"
-        ]["variables"]
+        variables = dispatcher.build_payload(
+            "app-1", dry_run=False, branch=BRANCH, capture_health_override=" noise, DZ "
+        )["environment"]["variables"]
         self.assertEqual(variables["TRAIN_CAPTURE_HEALTH_OVERRIDE"], "noise, DZ")
         with patch.dict(os.environ, {"CODEMAGIC_API_TOKEN": "t"}), patch.object(
             dispatcher, "latest_gate_receipt", return_value=datetime.now(timezone.utc)
         ), patch.object(dispatcher, "_api_post", return_value={"buildId": "b-1"}) as post:
-            self.assertEqual(dispatcher.main(["--app-id", "app-1", "--capture-health-override", "why"]), 0)
+            self.assertEqual(
+                dispatcher.main(
+                    ["--app-id", "app-1", "--branch", BRANCH, "--capture-health-override", "why"]
+                ),
+                0,
+            )
         self.assertEqual(post.call_args.args[2]["environment"]["variables"]["TRAIN_CAPTURE_HEALTH_OVERRIDE"], "why")
+        self.assertEqual(post.call_args.args[2]["branch"], BRANCH)
 
     def test_main_fails_without_a_token_and_before_any_codemagic_request(self):
         with patch.dict(os.environ, {"CODEMAGIC_API_TOKEN": ""}), patch.object(
             dispatcher, "latest_gate_receipt", return_value=datetime.now(timezone.utc)
         ), patch.object(dispatcher, "_api_post") as post:
-            self.assertEqual(dispatcher.main(["--app-id", "app-1"]), 1)
+            self.assertEqual(dispatcher.main(["--app-id", "app-1", "--branch", BRANCH]), 1)
+        post.assert_not_called()
+
+    def test_main_requires_an_explicit_branch(self):
+        stderr = io.StringIO()
+        with patch.dict(os.environ, {"CODEMAGIC_API_TOKEN": "t"}), patch.object(dispatcher, "_api_post") as post, \
+            contextlib.redirect_stderr(stderr):
+            with self.assertRaises(SystemExit):
+                dispatcher.main(["--app-id", "app-1"])
         post.assert_not_called()
 
 
@@ -75,9 +104,9 @@ class GateFreshnessTests(unittest.TestCase):
         "api",
         "--method",
         "GET",
-        "repos/BasedHardware/omi/actions/workflows/mobile_daily_train.yml/runs",
+        f"repos/{REPOSITORY}/actions/workflows/mobile_daily_train.yml/runs",
         "-f",
-        "branch=main",
+        f"branch={BRANCH}",
         "-f",
         "status=success",
         "-f",
@@ -88,9 +117,9 @@ class GateFreshnessTests(unittest.TestCase):
         "api",
         "--method",
         "GET",
-        "repos/BasedHardware/omi/actions/workflows/mobile_daily_train.yml/runs",
+        f"repos/{REPOSITORY}/actions/workflows/mobile_daily_train.yml/runs",
         "-f",
-        "branch=main",
+        f"branch={BRANCH}",
         "-f",
         "per_page=1",
     ]
@@ -104,7 +133,7 @@ class GateFreshnessTests(unittest.TestCase):
                 if receipt_age is None
                 else [
                     {
-                        "head_branch": "main",
+                        "head_branch": BRANCH,
                         "conclusion": "success",
                         "created_at": (self.NOW - receipt_age).isoformat(),
                     }
@@ -124,7 +153,7 @@ class GateFreshnessTests(unittest.TestCase):
                 os.environ,
                 {
                     "CODEMAGIC_API_TOKEN": github_token,
-                    "GITHUB_REPOSITORY": "BasedHardware/omi",
+                    "GITHUB_REPOSITORY": REPOSITORY,
                     "GITHUB_STEP_SUMMARY": str(summary),
                 },
             ), patch.object(dispatcher.subprocess, "run", side_effect=gh_call) as github, patch.object(
@@ -138,7 +167,17 @@ class GateFreshnessTests(unittest.TestCase):
             ):
                 clock.now.return_value = self.NOW
                 code = dispatcher.main(
-                    ["--app-id", "app-1", "--dry-run", "true", "--capture-health-override", "why", *extra_argv]
+                    [
+                        "--app-id",
+                        "app-1",
+                        "--branch",
+                        BRANCH,
+                        "--dry-run",
+                        "true",
+                        "--capture-health-override",
+                        "why",
+                        *extra_argv,
+                    ]
                 )
             return code, stdout.getvalue(), stderr.getvalue(), summary.read_text(encoding="utf-8"), github, post
 
@@ -150,7 +189,7 @@ class GateFreshnessTests(unittest.TestCase):
                 post.assert_called_once()
                 self.assertEqual(
                     post.call_args.args[2],
-                    dispatcher.build_payload("app-1", dry_run=True, capture_health_override="why"),
+                    dispatcher.build_payload("app-1", dry_run=True, branch=BRANCH, capture_health_override="why"),
                 )
                 self.assertNotIn("LADDER FROZEN", stdout)
                 self.assertEqual(stderr, "")
@@ -159,9 +198,34 @@ class GateFreshnessTests(unittest.TestCase):
                     self.SUCCESS_QUERY, capture_output=True, text=True, check=True, timeout=30
                 )
 
+    def test_the_receipt_lookup_reads_this_repository_on_its_default_branch(self):
+        """The receipt query must name this repository and its own default branch."""
+        code, _stdout, _stderr, _summary, github, _post = self.run_main(timedelta(hours=1))
+        self.assertEqual(code, 0)
+        command = github.call_args.args[0]
+        self.assertIn(f"repos/{REPOSITORY}/actions/workflows/mobile_daily_train.yml/runs", command)
+        self.assertIn(f"branch={BRANCH}", command)
+        self.assertNotIn("branch=main", command)
+
+    def test_an_unset_repository_refuses_to_reach_another_one(self):
+        """No GITHUB_REPOSITORY means no lookup: never another repository's runs."""
+        with patch.dict(os.environ, {"CODEMAGIC_API_TOKEN": "t"}), patch.object(
+            dispatcher, "datetime", wraps=datetime
+        ), patch.object(dispatcher.subprocess, "run") as github, patch.object(dispatcher, "_api_post") as post:
+            # A CI runner always exports GITHUB_REPOSITORY, so the premise of
+            # this case has to be established explicitly: without it the lookup
+            # would read this repository's own runs instead of refusing, and
+            # the stubbed gh call would answer with a mock instead of a payload.
+            os.environ.pop("GITHUB_REPOSITORY", None)
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                code = dispatcher.main(["--app-id", "app-1", "--branch", BRANCH])
+        self.assertEqual(code, 1)
+        github.assert_not_called()
+        post.assert_not_called()
+
     def test_stale_receipt_fails_the_run_and_reports_why(self):
         latest = {
-            "head_branch": "main",
+            "head_branch": BRANCH,
             "status": "completed",
             "conclusion": "failure",
             "created_at": (self.NOW - timedelta(hours=3)).isoformat(),
@@ -173,7 +237,8 @@ class GateFreshnessTests(unittest.TestCase):
         # A frozen ladder is a stalled release pipeline, not a quiet no-op:
         # the scheduled run fails so it cannot sit green and unnoticed.
         self.assertEqual(code, 1)
-        self.assertIn("LADDER FROZEN: no successful mobile_daily_train run in the last 26h", stdout)
+        self.assertIn("LADDER FROZEN: no successful mobile_daily_train run", stdout)
+        self.assertIn(f"on {BRANCH}", stdout)
         self.assertIn(f"last success: {(self.NOW - timedelta(hours=30)).isoformat()}", stdout)
         # The diagnostic names the newest run even when it failed, so "the
         # dispatcher stopped" is distinguishable from "the train is failing".
@@ -207,23 +272,25 @@ class GateFreshnessTests(unittest.TestCase):
                 self.assertEqual(code, 1)
 
     def test_lookup_failure_blocks_codemagic_dispatch(self):
-        with patch.dict(os.environ, {"CODEMAGIC_API_TOKEN": "t"}), patch.object(
+        with patch.dict(os.environ, {"CODEMAGIC_API_TOKEN": "t", "GITHUB_REPOSITORY": REPOSITORY}), patch.object(
             dispatcher.subprocess, "run", side_effect=subprocess.CalledProcessError(1, ["gh", "api"])
         ), patch.object(dispatcher, "_api_post") as post:
-            self.assertEqual(dispatcher.main(["--app-id", "app-1"]), 1)
+            self.assertEqual(dispatcher.main(["--app-id", "app-1", "--branch", BRANCH]), 1)
         post.assert_not_called()
 
     def test_malformed_receipts_are_rejected(self):
         for run in (
             {"head_branch": "other", "conclusion": "success", "created_at": self.NOW.isoformat()},
-            {"head_branch": "main", "conclusion": "failure", "created_at": self.NOW.isoformat()},
-            {"head_branch": "main", "conclusion": "success", "created_at": "invalid"},
-            {"head_branch": "main", "conclusion": "success", "created_at": "2026-10-20T17:00:00"},
+            {"head_branch": BRANCH, "conclusion": "failure", "created_at": self.NOW.isoformat()},
+            {"head_branch": BRANCH, "conclusion": "success", "created_at": "invalid"},
+            {"head_branch": BRANCH, "conclusion": "success", "created_at": "2026-10-20T17:00:00"},
         ):
-            with self.subTest(run=run), patch.object(dispatcher.subprocess, "run") as github:
+            with self.subTest(run=run), patch.dict(
+                os.environ, {"GITHUB_REPOSITORY": REPOSITORY}
+            ), patch.object(dispatcher.subprocess, "run") as github:
                 github.return_value.stdout = json.dumps({"workflow_runs": [run]})
                 with self.assertRaises(dispatcher.DispatchError):
-                    dispatcher.latest_gate_receipt()
+                    dispatcher.latest_gate_receipt(BRANCH)
 
 
 if __name__ == "__main__":

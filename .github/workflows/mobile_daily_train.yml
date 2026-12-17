@@ -1,7 +1,8 @@
 name: Mobile daily train
 
 # Codemagic schedules live only in its UI, so the daily store train is dispatched
-# from here: one Codemagic `mobile-daily-train` run per day on main. The train
+# from here: one Codemagic `mobile-daily-train` run per day on the repository's
+# default branch. The train
 # self-drives the release once the stores approve: iOS submissions use
 # AFTER_APPROVAL with the automatic phased rollout (pausable in App Store
 # Connect), Android starts a staged production rollout at 1% (haltable in Play
@@ -10,16 +11,25 @@ name: Mobile daily train
 # everything; it never bypasses them.
 # See .github/agent-docs/mobile-release-process.md.
 #
-# Dispatch is owned by the operator-side release gate (Hermes cron
+# Upstream dispatches this from the operator-side release gate (Hermes cron
 # `Omi mobile daily release gate`, collector
 # ~/.hermes/scripts/omi-mobile-daily-release-check.py): the gate audits the
 # candidate against the live store baseline (PostHog guardrail rates, jank and
 # relaunch proxies, health endpoints, release-notes preflight) and only a green
-# verdict dispatches this workflow. The fixed 14:00 UTC schedule was removed
-# 2026-10-14 so an ungated train can no longer fire on a bad candidate.
+# verdict dispatches this workflow. Upstream's fixed 14:00 UTC schedule was
+# removed 2026-10-14 so an ungated train can no longer fire on a bad candidate.
+# That operator gate lives on the upstream operator machine and does not exist
+# for this fork, so nothing would ever dispatch the train here: the rollout
+# watch's gate receipt could never turn green and the exposure ladder would
+# stay frozen forever. The fork therefore keeps the same 14:00 UTC slot as a
+# repository schedule. The audited-candidate pins below still let an operator
+# gate one specific release by hand; the train fails closed when the store no
+# longer matches a pin.
 # Manual dispatch (workflow_dispatch, with optional dry_run) remains available.
 
 on:
+  schedule:
+    - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -54,7 +64,7 @@ env:
 
 jobs:
   dispatch:
-    # Dispatched on main only; CODEMAGIC_API_TOKEN lives in the release
+    # Dispatched from the default branch only; CODEMAGIC_API_TOKEN lives in the release
     # environment, not at repo level.
     environment: release
     runs-on: ubuntu-latest
@@ -63,16 +73,43 @@ jobs:
         with:
           ref: ${{ github.sha }}
 
+      # The store lane follows this repository's own default branch (xiaowo-main
+      # here, main upstream): the Codemagic build is requested for it and the
+      # rollout watch reads its gate receipt from the same one. The resolver
+      # fails closed rather than guessing a name.
+      - name: Resolve the repository default branch
+        id: default-branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch="$(python3 .github/scripts/repository_default_branch.py \
+            --repository "$GITHUB_REPOSITORY" \
+            --event-payload "$GITHUB_EVENT_PATH")" || {
+            echo "::error::cannot resolve the repository default branch; refusing to guess the store lane branch" >&2
+            exit 1
+          }
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
       - name: Start the Codemagic train
         env:
+          GH_TOKEN: ${{ github.token }}
           CODEMAGIC_API_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
-          CODEMAGIC_APP_ID: ${{ vars.CODEMAGIC_APP_ID || '66c95e6ec76853c447b8bcbb' }}
+          # No upstream fallback: this lane must name a Codemagic app bound to
+          # THIS repository, and an unset variable has to fail closed rather
+          # than dispatch into another tenant's app.
+          CODEMAGIC_APP_ID: ${{ vars.CODEMAGIC_APP_ID }}
+          TRAIN_BRANCH: ${{ steps.default-branch.outputs.branch }}
           TRAIN_DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
           TRAIN_PIN_IOS: ${{ inputs.pin_ios }}
           TRAIN_PIN_ANDROID: ${{ inputs.pin_android }}
           TRAIN_CAPTURE_HEALTH_OVERRIDE: ${{ inputs.capture_health_override }}
         run: |
           set -euo pipefail
+          if [ -z "$CODEMAGIC_APP_ID" ]; then
+            echo "::error::CODEMAGIC_APP_ID is not set; the mobile store lane must name a Codemagic app bound to this repository (repository variable CODEMAGIC_APP_ID)" >&2
+            exit 1
+          fi
           PIN_IOS_FLAG=""
           if [ -n "$TRAIN_PIN_IOS" ]; then
             PIN_IOS_FLAG="--pin-ios $TRAIN_PIN_IOS"
@@ -83,6 +120,7 @@ jobs:
           fi
           python3 .github/scripts/dispatch_mobile_daily_train.py \
             --app-id "$CODEMAGIC_APP_ID" \
+            --branch "$TRAIN_BRANCH" \
             --dry-run "$TRAIN_DRY_RUN" \
             $PIN_IOS_FLAG \
             $PIN_ANDROID_FLAG \

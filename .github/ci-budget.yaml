@@ -831,13 +831,13 @@
       "budget_p50_minutes": 5,
       "display_name": "dispatch",
       "expected_runs_class": "non-pr-or-unsampled",
-      "expected_runs_per_day": 2,
+      "expected_runs_per_day": 1.1,
       "if": null,
       "matrix": {},
       "matrix_size": 1,
       "needs": [],
       "owner": "CI maintainers",
-      "rationale": "Register the daily mobile train workflow that landed on main without an inventory row. 2026-10-14: optional pin_ios/pin_android dispatch inputs carry the gate's audited candidate identifiers; dispatch-only, no extra runs. 2026-10-20: optional capture_health_override input lets one run's rollout hops past a capture-health HOLD; allow one extra manual dispatch a day.",
+      "rationale": "Register the daily mobile train workflow that landed on main without an inventory row. 2026-10-14: optional pin_ios/pin_android dispatch inputs carry the gate's audited candidate identifiers; dispatch-only, no extra runs. 2026-10-20: optional capture_health_override input lets one run's rollout hops past a capture-health HOLD; allow one extra manual dispatch a day. 2026-12-18: this fork has no operator-side release gate, so the 14:00 UTC slot is restored as a repository schedule (one dispatch a day, dispatch-only, no build); the run targets the repository's default branch and fails closed when the Codemagic app id is unset. The forecast drops from 2 to 1.1 runs/day: the old number described an operator-gated dispatch (which never ran in this fork) plus a manual allowance, while the lane now dispatches 1.0 scheduled run/day plus a 0.1/day allowance for manual (pinned-candidate, dry-run) dispatches.",
       "reusable": null,
       "runner": "linux",
       "runner_counts": {
@@ -1532,8 +1532,13 @@
     "mobile_daily_train.yml": {
       "name": "Mobile daily train",
       "owner": "CI maintainers",
-      "rationale": "Daily mobile train dispatch is owned by the operator-side release gate (audits candidates against the live baseline, dispatches only on a green verdict; see .github/agent-docs/mobile-release-process.md). The fixed 14:00 UTC schedule was removed 2026-10-14 so an ungated train can no longer fire on a bad candidate; manual workflow_dispatch (dry_run) remains. 2026-10-14: optional pin_ios/pin_android dispatch inputs carry the gate's audited candidate identifiers; they add no runs (same single gated dispatch per day). 2026-10-20: optional capture_health_override input lets one run's rollout hops past a capture-health HOLD (rare manual dispatch).",
+      "rationale": "Daily mobile train dispatch is owned by the operator-side release gate upstream (audits candidates against the live baseline, dispatches only on a green verdict; see .github/agent-docs/mobile-release-process.md). Upstream's fixed 14:00 UTC schedule was removed 2026-10-14 so an ungated train can no longer fire on a bad candidate; manual workflow_dispatch (dry_run) remains. 2026-10-14: optional pin_ios/pin_android dispatch inputs carry the gate's audited candidate identifiers; they add no runs (same single gated dispatch per day). 2026-10-20: optional capture_health_override input lets one run's rollout hops past a capture-health HOLD (rare manual dispatch). 2026-12-18: this fork has no operator-side release gate, so nothing dispatched the train and the rollout watch's gate receipt could never turn green (LADDER FROZEN: last success never). The 14:00 UTC slot is therefore restored as a repository schedule: one dispatch a day, dispatch-only (no build), and the branch follows the repository's default branch.",
       "triggers": {
+        "schedule": [
+          {
+            "cron": "0 14 * * *"
+          }
+        ],
         "workflow_dispatch": {
           "inputs": {
             "capture_health_override": {

@@ -515,6 +515,7 @@ def main() -> int:
     errors.extend(check_desktop_update_docs())
     errors.extend(check_no_unprovisioned_beta_backend_hosts())
     errors.extend(check_mobile_codemagic_release_triggers())
+    errors.extend(check_mobile_store_lane_follows_this_repository())
 
     if errors:
         for error in errors:
@@ -1047,6 +1048,76 @@ def check_mobile_codemagic_release_triggers() -> list[str]:
     if (ROOT / ".github/workflows/mobile_internal_auto.yml").exists():
         errors.append("mobile internal releases must not be dispatched through GitHub Actions")
 
+    return errors
+
+
+#: Upstream's Codemagic application id. A mobile store lane in this fork must
+#: name a Codemagic app bound to THIS repository: falling back to upstream's
+#: app would dispatch the fork's store train into another tenant's application.
+UPSTREAM_CODEMAGIC_APP_ID = "66c95e6ec76853c447b8bcbb"
+#: Upstream's repository. The store lane reads this repository's own run
+#: history; a fallback to upstream's would read another repository's runs.
+UPSTREAM_REPOSITORY = "BasedHardware/omi"
+MOBILE_STORE_LANE_WORKFLOWS = ("mobile_daily_train.yml", "mobile_rollout_watch.yml")
+MOBILE_STORE_LANE_DISPATCHERS = ("dispatch_mobile_daily_train.py", "dispatch_mobile_rollout_watch.py")
+
+
+def check_mobile_store_lane_follows_this_repository() -> list[str]:
+    """The mobile store lane must follow this repository, not upstream's names.
+
+    A store lane that hardcodes upstream's branch, repository or Codemagic app
+    cannot work in a fork at all. The gate-receipt lookup returns nothing, so
+    the exposure ladder stays frozen forever even on a repository whose daily
+    train runs every day; and a dispatch would target another tenant's Codemagic
+    application. The lane resolves the repository's own default branch instead,
+    and an unset Codemagic app id fails closed rather than guessing one.
+    """
+    errors: list[str] = []
+    workflows_dir = ROOT / ".github" / "workflows"
+    scripts_dir = ROOT / ".github" / "scripts"
+    for name in MOBILE_STORE_LANE_WORKFLOWS:
+        path = workflows_dir / name
+        if not path.exists():
+            errors.append(f"mobile store lane workflow is missing: {name}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        if UPSTREAM_CODEMAGIC_APP_ID in text:
+            errors.append(
+                f"{name} must not fall back to upstream's Codemagic application id; the mobile "
+                "store lane must name a Codemagic app bound to this repository"
+            )
+        if "repository_default_branch.py" not in text:
+            errors.append(f"{name} must resolve the repository's default branch")
+        if "--branch" not in text:
+            errors.append(f"{name} must pass the resolved branch to its dispatcher")
+        try:
+            workflow = yaml.load(text, Loader=yaml.BaseLoader)
+        except yaml.YAMLError as exc:
+            errors.append(f"{name} is not valid YAML: {exc}")
+            continue
+        triggers = workflow.get("on") if isinstance(workflow, dict) else None
+        schedule = triggers.get("schedule") if isinstance(triggers, dict) else None
+        if not isinstance(schedule, list) or not schedule:
+            errors.append(
+                f"{name} must keep a scheduled trigger: nothing else dispatches the mobile "
+                "store lane on a daily schedule, and without a daily run the rollout watch's "
+                "gate receipt never turns green"
+            )
+    for name in MOBILE_STORE_LANE_DISPATCHERS:
+        path = scripts_dir / name
+        if not path.exists():
+            errors.append(f"mobile store lane dispatcher is missing: {name}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        if UPSTREAM_REPOSITORY in text:
+            errors.append(
+                f"{name} must not fall back to upstream's repository; the store lane reads this "
+                "repository's own run history"
+            )
+        if re.search(r'branch:\s*str\s*=\s*"main"', text):
+            errors.append(
+                f"{name} must not default the target branch to upstream's default branch"
+            )
     return errors
 
 
