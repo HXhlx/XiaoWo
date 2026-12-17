@@ -1819,7 +1819,7 @@ import XCTest
     guard case .table(let mixedTable) = mixedDocument.blocks[1].kind else {
       return XCTFail("expected prose, table, prose blocks")
     }
-    XCTAssertEqual(mixedTable.rows, [["Omi", "escaped | pipe"]])
+    XCTAssertEqual(mixedTable.rows, [["小蜗", "escaped | pipe"]])
     XCTAssertFalse(
       OmiMarkdown.containsGFMTable(
         """

@@ -352,7 +352,15 @@ import XCTest
     func testLane3ParityFixtureMatchesVoiceFallbackAndScreenPopulations() throws {
       let observations = lane3FixtureObservations()
       let receipt = ClientTelemetryParity.receipt(observations: observations)
+      // Five levels up reaches the repository root from
+      // <repo>/desktop/macos/Desktop/Tests/<file>. The fixture path below is
+      // repo-root relative, so the walk has to land on the repo root: three
+      // levels up resolved to <repo>/desktop/macos and produced a doubled
+      // "desktop/macos/desktop/macos/..." path. Same depth as the sibling
+      // contract fixture in ConversationDurationTests.
       let fixtureURL = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
         .deletingLastPathComponent()
         .deletingLastPathComponent()
         .deletingLastPathComponent()

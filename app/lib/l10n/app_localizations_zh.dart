@@ -16233,6 +16233,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wakeWordNotificationBody => '点按开始语音对话。';
 
   @override
+  String get wakeVoiceprintRequiredHint => '先录入主人声纹，才能开启唤醒';
+
+  @override
+  String wakeGateRejectedCount(int count) {
+    return '拒绝次数：$count';
+  }
+
+  @override
+  String get wakeVoiceprintMissingTitle => '请先录入主人声纹';
+
+  @override
+  String get wakeVoiceprintMissingBody => '小蜗助手需要主人声纹，才能确认是主人在叫它。';
+
+  @override
+  String get voiceprintSettingsWakeMissing => '声纹已删除，重新录入前唤醒一律被拒绝。';
+
+  @override
   String get providerLocalCard => '本地模型';
 
   @override
@@ -16462,4 +16479,15 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get sensitiveConsentItemRemindersBody =>
       '为将对话中的待办事项导出到您指定的提醒事项列表，小蜗需要读取、新建和更新提醒事项。提醒事项信息属于敏感个人信息，仅在您同意后处理；处理不当可能影响您的人身财产安全或人格尊严，小蜗将采取本地存储、访问控制、HTTPS 传输、最小必要等措施保护您的信息。拒绝不影响您使用其他功能。您可以随时在“设置 > 数据与隐私 > 敏感信息授权管理”撤回同意。';
+
+  @override
+  String get checkForUpdates => '检查更新';
+
+  @override
+  String newVersionAvailable(String version) {
+    return '新版本 v$version 可用';
+  }
+
+  @override
+  String get updateUpToDate => '已经是最新版本';
 }

@@ -2,160 +2,111 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_backend/embedded.dart';
-import 'package:llama_cpp_dart/llama_cpp_dart.dart';
+import 'package:llamadart/llamadart.dart';
 
+import 'package:omi/local_backend/local_llm_backends.dart';
+import 'package:omi/local_backend/local_llm_models.dart';
 import 'package:omi/local_backend/on_device_models.dart';
 
-/// `local-llm` card, served by llama.cpp in-process (`llama_cpp_dart`).
+/// `local-llm` card, served in-process by one of two engines.
 ///
-/// The model is the on-demand downloader's `local-llm` artifact (Qwen3 0.6B
-/// Q4_K_M GGUF, ~378MB) and the native side ships as the
-/// `llama-cpp-dart.aar` in `android/app/libs` (loaded as `libllama.so`).
-/// Every request maps the stateless [LlmSurface] contract onto a fresh
-/// [EngineChat] — the worker isolate keeps one loaded model, the KV cache
-/// cursor moves per session.
+/// The card's dropdown names the model, and the model's id prefix names the
+/// engine: `edge-llama-` runs the GGUF on Edge AI's llama.cpp backend,
+/// `cactus-` runs Cactus' own int4 weights. The surface is a router over
+/// those two backends — it holds the loaded engine, swaps it when the user
+/// picks another model, and reports the model it actually used.
 ///
-/// Qwen3 is a hybrid thinking model: replies may open with a `<think>…`
-/// block. Both entry points strip it — the pipeline's strict-JSON prompts
-/// must never see reasoning preambles.
+/// Every reply leaves through one of the three text paths — [complete],
+/// [stream] and [describeImage] — and all three strip the reasoning block a
+/// Qwen-family model may open with. The pipeline's strict-JSON prompts must
+/// never see reasoning preambles.
 class OnDeviceLlmSurface implements LlmSurface {
   OnDeviceLlmSurface({
     this.contextSize = 2048,
-    this.libraryPath = 'libllama.so',
     this.maxTokens = 768,
-  });
+    LocalLlmBackend Function(LocalLlmModel model)? backendFactory,
+  }) {
+    _backendFactory = backendFactory ??
+        (model) => createLocalLlmBackend(
+              model,
+              contextSize: contextSize,
+              maxTokens: maxTokens,
+            );
+  }
 
-  /// BERT-era sizing: KV cache for 2048 tokens is ~26MB on 0.6B — the
-  /// pipeline's prompts never come close.
+  /// BERT-era sizing: the KV cache for 2048 tokens is small on a 0.8B model
+  /// and the pipeline's prompts never come close.
   final int contextSize;
-
-  /// The AAR's jniLibs soname; Android's dynamic loader resolves it from
-  /// the APK.
-  final String libraryPath;
 
   final int maxTokens;
 
-  LlamaEngine? _engine;
-  String? _loadedPath;
+  late final LocalLlmBackend Function(LocalLlmModel model) _backendFactory;
+
+  LocalLlmBackend? _backend;
+  String? _backendModelId;
+
+  /// The vision tower's own engine. A photo burst asks for many frames, so
+  /// the weights stay loaded until the model path changes.
   LlamaEngine? _visionEngine;
   String? _visionPath;
 
-  /// The engine is reused across calls; a different model path (the user
-  /// switched models on the card) reloads it.
-  Future<LlamaEngine> _ensureEngine(String? model) async {
-    final root = await modelsRoot();
-    // A multimodal GGUF under vlm/ serves text chat too; only when neither
-    // the downloader's llm/ artifact nor a vlm/ weight exists is the card
-    // actually missing a model.
-    final multimodalPath = File('$root/vlm/${model ?? _defaultModel}.gguf');
-    if (!await isOnDeviceModelDownloaded('local-llm') && !await multimodalPath.exists()) {
-      throw LlmException('on-device llm model not downloaded (请在供应商卡片里下载本地 LLM 模型)');
-    }
-    final modelPath = await _findModelFile(root, model);
-    final existing = _engine;
-    if (existing != null && _loadedPath == modelPath) return existing;
-    existing?.dispose();
-    final engine = await LlamaEngine.spawn(
-      libraryPath: libraryPath,
-      // CPU-only: llama.cpp's mobile CUDA backend is not in this AAR.
-      modelParams: ModelParams(path: modelPath, gpuLayers: 0),
-      contextParams: ContextParams(nCtx: contextSize, nBatch: 512, nUbatch: 512),
+  /// The loaded engine for the current model. Switching models disposes the
+  /// old one first — two llama.cpp contexts at once would double the
+  /// resident weights.
+  Future<LocalLlmBackend> _backendFor(LocalLlmModel model) async {
+    final existing = _backend;
+    if (existing != null && _backendModelId == model.id) return existing;
+    await existing?.dispose();
+    _backend = null;
+    _backendModelId = null;
+    final created = _backendFactory(model);
+    _backend = created;
+    _backendModelId = model.id;
+    return created;
+  }
+
+  @override
+  Future<LlmReply> complete(
+    List<Map<String, String>> messages, {
+    String? model,
+    double? temperature,
+  }) async {
+    // An unknown or missing model id falls back to the default entry; the
+    // reply reports the model that actually ran.
+    final resolved = localLlmModelOrFallback(model);
+    final backend = await _backendFor(resolved);
+    final reply = await backend.complete(messages, temperature: temperature);
+    return LlmReply(content: stripThink(reply.content), model: resolved.id);
+  }
+
+  @override
+  Stream<String> stream(
+    List<Map<String, String>> messages, {
+    String? model,
+    double? temperature,
+  }) async* {
+    final resolved = localLlmModelOrFallback(model);
+    final backend = await _backendFor(resolved);
+    yield* stripThinkStream(
+      backend.stream(messages, temperature: temperature),
     );
-    _engine = engine;
-    _loadedPath = modelPath;
-    return engine;
   }
 
-  /// The card's model id maps to `llm/<id>.gguf` under the models root —
-  /// whichever model the user picked on the card is the one that loads. A
-  /// second model (0.6B → 1.7B) only needs its catalog entry and download
-  /// registration; nothing here changes.
-  Future<String> _findModelFile(String root, String? model) async {
-    final named = '$root/llm/${model ?? _defaultModel}.gguf';
-    if (await File(named).exists()) return named;
-    // A multimodal GGUF can also answer text-only chat; the scene download
-    // keeps its weights under vlm/ and does not duplicate them into llm/.
-    final multimodal = '$root/vlm/${model ?? _defaultModel}.gguf';
-    if (await File(multimodal).exists()) return multimodal;
-    // The picker may name a model that was never downloaded: fall back to
-    // the only gguf present (whatever the downloader fetched).
-    for (final dirPath in ['$root/llm', '$root/vlm']) {
-      final dir = Directory(dirPath);
-      if (await dir.exists()) {
-        for (final f in await dir.list().toList()) {
-          if (f is File && f.path.endsWith('.gguf') && await f.length() > 0) return f.path;
-        }
-      }
-    }
-    throw LlmException('no gguf under $root/llm or $root/vlm (重新下载本地 LLM 模型)');
-  }
-
-  /// Card id of the model the downloader registers; also the reply's
-  /// reported model when the caller passed none.
-  static const _defaultModel = 'qwen3-0.6b-q4_k_m';
-
-  Future<EngineChat> _chatFor(List<Map<String, String>> messages, {String? model}) async {
-    final engine = await _ensureEngine(model);
-    final chat = await engine.createChat();
-    for (final m in messages) {
-      switch (m['role']) {
-        case 'system':
-          chat.addSystem(m['content'] ?? '');
-        case 'assistant':
-          chat.addAssistant(m['content'] ?? '');
-        default:
-          chat.addUser(m['content'] ?? '');
-      }
-    }
-    return chat;
-  }
-
-  SamplerParams _sampler(double? temperature) => SamplerParams(temperature: temperature ?? 0.7, topP: 0.9);
-
-  @override
-  Future<LlmReply> complete(List<Map<String, String>> messages, {String? model, double? temperature}) async {
-    final chat = await _chatFor(messages, model: model);
-    final buffer = StringBuffer();
-    try {
-      await for (final event in chat.generate(
-        sampler: _sampler(temperature),
-        maxTokens: maxTokens,
-      )) {
-        switch (event) {
-          case TokenEvent():
-            buffer.write(event.text);
-          case DoneEvent():
-            buffer.write(event.trailingText);
-          case ShiftEvent():
-            break;
-        }
-      }
-    } on Exception catch (e) {
-      throw LlmException('on-device llm: $e');
-    }
-    return LlmReply(content: stripThink(buffer.toString()), model: model ?? _defaultModel);
-  }
-
-  @override
-  Stream<String> stream(List<Map<String, String>> messages, {String? model, double? temperature}) async* {
-    final chat = await _chatFor(messages, model: model);
-    final raw = chat
-        .generate(sampler: _sampler(temperature), maxTokens: maxTokens)
-        .map((event) => switch (event) {
-              TokenEvent() => event.text,
-              DoneEvent() => event.trailingText,
-              ShiftEvent() => '',
-            })
-        .where((t) => t.isNotEmpty);
-    yield* stripThinkStream(raw);
-  }
-
-  /// Scene describe for a [ModelProfile] multimodal id. Needs the GGUF and a
-  /// sibling `mmproj` file. Cactus/Edge weight dirs are not loaded here.
-  /// [prompt] is the caller's ([scenePrompt] for a single photo, [sheetPrompt]
-  /// for a batched contact sheet); the sheet's cells fit the same
-  /// [imageMaxTokens] clamp because each photo is downscaled to a cell first.
-  Future<String> describeImage(String modelId, Uint8List jpeg, String prompt) async {
+  /// Scene describe for a [ModelProfile] multimodal id.
+  ///
+  /// Needs the GGUF and a sibling `mmproj` file. The vision tower is loaded
+  /// through llamadart, the same llama.cpp runtime the Edge engine uses, but
+  /// as its own handle: the card's text model and the vision tower do not
+  /// have to be the same file.
+  ///
+  /// [prompt] is the caller's ([scenePrompt] for a single photo,
+  /// [sheetPrompt] for a batched contact sheet); the sheet's cells fit the
+  /// same [maxTokens] clamp because each photo is downscaled to a cell first.
+  Future<String> describeImage(
+    String modelId,
+    Uint8List jpeg,
+    String prompt,
+  ) async {
     final root = await modelsRoot();
     final modelPath = await _firstExisting([
       '$root/vlm/$modelId.gguf',
@@ -168,48 +119,61 @@ class OnDeviceLlmSurface implements LlmSurface {
     if (modelPath == null || mmprojPath == null) {
       throw LlmException('local vision weights missing for $modelId');
     }
-    var engine = _visionEngine;
-    if (engine == null || _visionPath != modelPath) {
-      engine?.dispose();
-      engine = await LlamaEngine.spawn(
-        libraryPath: libraryPath,
-        modelParams: ModelParams(path: modelPath, gpuLayers: 0),
-        contextParams: ContextParams(nCtx: contextSize, nBatch: 512, nUbatch: 512),
-        // 1080x2400 frames tokenize to ~2500+ image tokens, which would
-        // blow nCtx=2048 at eval; clamp dynamic resolution so prompt +
-        // image + reply always fit.
-        multimodalParams: MultimodalParams(mmprojPath: mmprojPath, useGpu: false, imageMaxTokens: 1024),
-      );
-      _visionEngine = engine;
-      _visionPath = modelPath;
-    }
-    final chat = await engine.createChat();
-    chat.addUser(prompt, media: [LlamaMedia.imageBytes(jpeg, id: modelId)]);
-    final buffer = StringBuffer();
+    final engine = await _visionEngineFor(modelPath, mmprojPath);
     try {
-      await for (final event in chat.generate(sampler: _sampler(0.2), maxTokens: 150)) {
-        switch (event) {
-          case TokenEvent():
-            buffer.write(event.text);
-          case DoneEvent():
-            buffer.write(event.trailingText);
-          case ShiftEvent():
-            break;
-        }
+      final session = ChatSession(engine, maxContextTokens: contextSize);
+      final buffer = StringBuffer();
+      await for (final text in session.create(
+        [
+          LlamaTextContent(prompt),
+          LlamaImageContent(bytes: jpeg),
+        ],
+        enableThinking: false,
+      ).textDeltas()) {
+        buffer.write(text);
       }
+      return stripThink(buffer.toString()).trim();
     } on Exception catch (e) {
       throw LlmException('on-device vision: $e');
     }
-    return stripThink(buffer.toString()).trim();
   }
 
-  void dispose() {
-    _engine?.dispose();
-    _visionEngine?.dispose();
-    _engine = null;
+  /// The loaded vision engine for [modelPath]. A different model path
+  /// reloads the weights; the same one is reused across frames.
+  Future<LlamaEngine> _visionEngineFor(
+    String modelPath,
+    String mmprojPath,
+  ) async {
+    final existing = _visionEngine;
+    if (existing != null && _visionPath == modelPath) return existing;
+    existing?.dispose();
+    final engine = LlamaEngine(LlamaBackend());
+    try {
+      await engine.setModel(
+        LlamaModel(
+          ModelSource.path(modelPath),
+          projector: ModelSource.path(mmprojPath),
+        ),
+        params: ModelParams(contextSize: contextSize),
+      );
+    } catch (_) {
+      await engine.dispose();
+      rethrow;
+    }
+    _visionEngine = engine;
+    _visionPath = modelPath;
+    return engine;
+  }
+
+  Future<void> dispose() async {
+    final backend = _backend;
+    _backend = null;
+    _backendModelId = null;
+    await backend?.dispose();
+    final vision = _visionEngine;
     _visionEngine = null;
-    _loadedPath = null;
     _visionPath = null;
+    await vision?.dispose();
   }
 }
 

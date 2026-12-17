@@ -29061,6 +29061,36 @@ abstract class AppLocalizations {
   /// **'Tap to start a voice chat.'**
   String get wakeWordNotificationBody;
 
+  /// Shown under the disabled wake-word switch: the owner's voiceprint has to exist before the wake word can be turned on
+  ///
+  /// In en, this message translates to:
+  /// **'Record the owner\'s voiceprint before turning the wake word on'**
+  String get wakeVoiceprintRequiredHint;
+
+  /// Settings counter: the wakes the owner gate refused because the speaker was not the owner
+  ///
+  /// In en, this message translates to:
+  /// **'Refused wakes: {count}'**
+  String wakeGateRejectedCount(int count);
+
+  /// Notification title: a wake was refused because no owner voiceprint is enrolled
+  ///
+  /// In en, this message translates to:
+  /// **'Record your voice first'**
+  String get wakeVoiceprintMissingTitle;
+
+  /// Notification body: a wake was refused because no owner voiceprint is enrolled
+  ///
+  /// In en, this message translates to:
+  /// **'XiaoWo assistant needs the owner\'s voiceprint before it can wake for you.'**
+  String get wakeVoiceprintMissingBody;
+
+  /// Settings prompt: the wake word is on but there is no owner voiceprint, so every wake is refused
+  ///
+  /// In en, this message translates to:
+  /// **'The voiceprint was deleted, so every wake is refused until you record it again.'**
+  String get voiceprintSettingsWakeMissing;
+
   /// Single card that groups every on-device model and utility
   ///
   /// In en, this message translates to:
@@ -29336,6 +29366,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.'**
   String get sensitiveConsentItemRemindersBody;
+
+  /// Settings row that asks the website for a newer build (local fork only).
+  ///
+  /// In en, this message translates to:
+  /// **'Check for Updates'**
+  String get checkForUpdates;
+
+  /// Banner that tells the user a newer build can be downloaded (local fork only).
+  ///
+  /// In en, this message translates to:
+  /// **'New version v{version} is available'**
+  String newVersionAvailable(String version);
+
+  /// Shown after a manual update check when the app is already the newest build.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on the latest version'**
+  String get updateUpToDate;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -505,13 +505,19 @@ final class DesktopAutomationSecondaryActionTests: XCTestCase {
       .deletingLastPathComponent()
       .deletingLastPathComponent()
       .appendingPathComponent("Sources")
-    let names = try FileManager.default.contentsOfDirectory(atPath: sourcesDir.path)
-      .filter { $0.hasPrefix("DesktopAutomationBridge") && $0.hasSuffix(".swift") }
+    // The tree is nested by feature directory (Sources/Automation/...), so
+    // walk it recursively: a flat listing of Sources/ no longer sees the
+    // bridge extensions that moved into a feature directory.
+    let enumerator = try XCTUnwrap(
+      FileManager.default.enumerator(at: sourcesDir, includingPropertiesForKeys: nil))
+    let names = enumerator.compactMap { $0 as? URL }
+      .filter { $0.lastPathComponent.hasPrefix("DesktopAutomationBridge") && $0.pathExtension == "swift" }
+      .map(\.path)
       .sorted()
     XCTAssertFalse(names.isEmpty, "expected at least one DesktopAutomationBridge source")
     return
       try names
-      .map { try String(contentsOf: sourcesDir.appendingPathComponent($0), encoding: .utf8) }
+      .map { try String(contentsOf: URL(fileURLWithPath: $0), encoding: .utf8) }
       .joined(separator: "\n")
   }
 

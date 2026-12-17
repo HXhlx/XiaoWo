@@ -10,8 +10,6 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/local_fork.dart';
 import 'package:omi/pages/home/page.dart';
 import 'package:omi/pages/settings/restore_account.dart';
-import 'package:omi/pages/onboarding/permissions/permissions_checker.dart';
-import 'package:omi/pages/onboarding/local/local_fork_onboarding_flow.dart';
 import 'package:omi/pages/onboarding/wrapper.dart';
 import 'package:omi/providers/auth_provider.dart';
 import 'package:omi/services/account_cutover/account_cutover_blocking_gate.dart';
@@ -55,15 +53,13 @@ class _MobileAppState extends State<MobileApp> {
       builder: (context, authProvider, child) {
         // LOCAL ADAPT: the account-free build has no sign-in surface and its
         // invisible identity is created during bootstrap, before the auth
-        // provider observes it. Route here, not behind isSignedIn().
-        if (localFork) {
-          if (!SharedPreferencesUtil().onboardingCompleted) {
-            return const LocalForkOnboardingFlow();
-          }
-          if (!SharedPreferencesUtil().permissionsCompleted) {
-            return const _PermissionsGate();
-          }
-          return const HomePageWrapper();
+        // provider observes it. It runs the same product onboarding as a
+        // signed-in build — consent, permissions, language, providers,
+        // pairing, first memory, name — minus the account-only surfaces,
+        // which the wrapper gates on the local-fork flag. Route here, not
+        // behind isSignedIn().
+        if (opensOnboardingWrapper(localFork: localFork)) {
+          return const OnboardingWrapper();
         }
         if (authProvider.requiresReauthentication) {
           _presentSessionExpiration(
@@ -118,48 +114,5 @@ class _MobileAppState extends State<MobileApp> {
         }
       },
     );
-  }
-}
-
-/// Checks if permissions are already granted. If so, marks as completed
-/// and shows home. Otherwise shows the permissions interstitial.
-class _PermissionsGate extends StatefulWidget {
-  const _PermissionsGate();
-
-  @override
-  State<_PermissionsGate> createState() => _PermissionsGateState();
-}
-
-class _PermissionsGateState extends State<_PermissionsGate> {
-  bool? _permissionsGranted;
-
-  @override
-  void initState() {
-    super.initState();
-    _check();
-  }
-
-  Future<void> _check() async {
-    final granted = await arePermissionsGranted();
-    if (granted) {
-      SharedPreferencesUtil().permissionsCompleted = true;
-    }
-    if (mounted) {
-      setState(() => _permissionsGranted = granted);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (_permissionsGranted == null) {
-      return Scaffold(
-        backgroundColor: OmiColors.surface0,
-        body: const Center(child: OmiSpinner()),
-      );
-    }
-    if (_permissionsGranted!) {
-      return const HomePageWrapper();
-    }
-    return const PermissionsInterstitialPage();
   }
 }

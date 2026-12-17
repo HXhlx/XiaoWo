@@ -13,6 +13,8 @@ import 'package:provider/provider.dart';
 
 import 'package:omi/backend/http/api/speech_profile.dart';
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/local_fork.dart' as env;
+import 'package:omi/local_backend/owner_voiceprint.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/transcript_segment.dart';
@@ -540,6 +542,14 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
   Future<void> _enrollVoice(Uint8List pcm, String heard) async {
     if (pcm.length < _minVoiceSeconds * _bytesPerSecond || !_learnsVoice) return;
     if (_wordsOf(heard).length < _minVoiceWords) return;
+    // LOCAL ADAPT (local fork): the local backend's speech-profile route
+    // stores nothing — it answers "ok" and forgets the audio, so the build
+    // would claim a voice profile it does not have. The owner's voiceprint is
+    // computed from the same audio instead.
+    if (env.localFork) {
+      await _enrollLocalVoiceprint(pcm);
+      return;
+    }
     File? file;
     try {
       final directory = await getTemporaryDirectory();
@@ -563,6 +573,33 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
       PlatformManager.instance.analytics.speechProfileUploadFailed(reason: 'activation_upload_failed');
     } finally {
       if (file != null && await file.exists()) await file.delete();
+    }
+  }
+
+  /// LOCAL ADAPT (local fork): the owner's voiceprint out of the first
+  /// conversation.
+  ///
+  /// The print is only written when there is none yet: the wake gate compares
+  /// a wake window against the enrolled print, and the reader's own
+  /// enrolment (three read-aloud sentences through the 小蜗) is the better
+  /// one. The conversation is the fallback for a reader who skipped it.
+  Future<void> _enrollLocalVoiceprint(Uint8List pcm) async {
+    try {
+      if (await loadOwnerVoiceprint() != null) return;
+      final print = await computeOwnerVoiceprintFromConversation(pcm);
+      if (print == null) return;
+      await saveOwnerVoiceprint(print);
+      SharedPreferencesUtil().ownerVoiceprintRecorded = true;
+      // The local voiceprint is the profile this build has: the server one
+      // is a stub that stores nothing.
+      SharedPreferencesUtil().hasSpeakerProfile = true;
+      _home.setSpeakerProfile(true);
+      PlatformManager.instance.analytics.speechProfileEmbeddingStored();
+    } catch (e) {
+      Logger.debug('Local voice enrollment failed: $e');
+      // The voice profile could not be learned. The voiceprint settings page
+      // asks the reader to record it again.
+      PlatformManager.instance.analytics.speechProfileUploadFailed(reason: 'local_voiceprint_failed');
     }
   }
 

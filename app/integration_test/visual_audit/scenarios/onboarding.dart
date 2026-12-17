@@ -126,11 +126,11 @@ final onboardingScenarios = <AuditScenario>[
   AuditScenario(
     id: 'onboarding-pairing-wake',
     title: 'Pairing: turn on your 小蜗',
-    page: 'lib/pages/onboarding/variants/pocket/pocket_wake_step.dart (PocketWakeStep)',
+    page: 'lib/pages/onboarding/variants/pocket/pocket_wake_step.dart (PocketWakeInstructions)',
     state: 'Before the scan starts',
     run: (a) async {
-      await a.pump(PocketWakeStep(onNext: () {}, onSkip: () {}));
-      await a.shot('Wake: press loop, Continue, Having trouble?, Not now');
+      await a.pump(const PocketWakeInstructions());
+      await a.shot('Wake: how to wake the device, above the nearby list it leads into');
     },
   ),
   AuditScenario(

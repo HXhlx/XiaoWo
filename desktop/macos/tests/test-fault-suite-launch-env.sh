@@ -333,8 +333,16 @@ SH
     cat "$output" >&2
     fail "fault launcher required a backend .env despite explicit remote fault endpoints"
   fi
-  grep -Fq 'Skipping backend (OMI_SKIP_BACKEND=1)' "$output" \
-    || fail "fault launcher attempted normal local backend startup"
+  # The local Python backend was removed from this repo (2d3ee2c99e9), so the
+  # fault launcher runs against the explicitly provided remote endpoints and
+  # must never try to bring up a local backend. The old positive assertion on
+  # "Skipping backend (OMI_SKIP_BACKEND=1)" went stale with that removal.
+  for marker in 'Starting Python backend' 'python-desktop-backend-dev.sh'; do
+    if grep -Fq "$marker" "$output"; then
+      cat "$output" >&2
+      fail "fault launcher attempted normal local backend startup ($marker)"
+    fi
+  done
 }
 
 exercise_fault_suite_launch_command
