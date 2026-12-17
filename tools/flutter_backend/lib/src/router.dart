@@ -781,8 +781,9 @@ class Api {
       }
       // Model is optional in the wire call: the catalog's static list is the
       // default selection (whisper 'tiny', sensevoice 'int8', llm
-      // 'qwen3-0.6b-q4_k_m'). Every requiresModel card has exactly one
-      // capability today; firstOrNull keeps that assumption local.
+      // 'edge-llama-qwen3.5-0.8b-q4_k_m'). Every requiresModel card has
+      // exactly one capability today; firstOrNull keeps that assumption
+      // local.
       final model = (body['model'] as String?)?.isNotEmpty == true
           ? body['model'] as String
           : (d.staticModels.entries.firstOrNull?.value.firstOrNull ?? '');

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:omi/backend/http/api/provider_settings.dart' as api;
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/local_backend/local_llm_models.dart' as llm;
 import 'package:omi/local_backend/model_bootstrap.dart';
 import 'package:omi/local_backend/owner_voiceprint.dart';
 import 'package:omi/local_backend/on_device_models.dart' as models;
@@ -195,11 +196,21 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
         voiceprintReady = false;
       }
       if (!mounted) return;
+      // The retired 0.6B GGUF is dead weight now that the card runs
+      // Qwen3.5 models; drop it on the first load.
+      await llm.purgeLegacyLocalLlmModel();
       // On-device model cards: already-downloaded check is local (files on
       // disk), so the page reflects reality even before the backend row.
+      // The local LLM card follows the model the user picked: the old
+      // model's download must not make the new one look ready.
+      final selectedLlm = _localLlmModelId(keepDraft ? (_draft ?? settings) : settings);
       final ready = <String>{};
       for (final c in catalog.where((c) => c.requiresModel)) {
-        if (await models.isOnDeviceModelDownloaded(c.id)) ready.add(c.id);
+        if (c.id == 'local-llm') {
+          if (await llm.isLocalLlmModelDownloaded(selectedLlm)) ready.add(c.id);
+        } else if (await models.isOnDeviceModelDownloaded(c.id)) {
+          ready.add(c.id);
+        }
       }
       if (!mounted) return;
       setState(() {
@@ -220,10 +231,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       for (final id in ready) {
         if (!active.values.any((ids) => ids.contains(id))) {
           unawaited(
-            _api
-                .reportModelDownloaded(id, models.kOnDeviceModelSizeBytes[id] ?? 0)
-                .then((_) => _refreshActive())
-                .catchError((_) {}),
+            _api.reportModelDownloaded(id, _modelSizeBytes(id)).then((_) => _refreshActive()).catchError((_) {}),
           );
         }
       }
@@ -296,7 +304,49 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       models[cap] = model;
     }
     final next = account.copyWith(selectedModels: models);
-    setState(() => _draft = _withAccount(draft, next));
+    setState(() {
+      // A different model means a different download: the card's ready
+      // state belongs to the old file until the new one is checked.
+      if (channelId == 'local-llm' && cap == 'llm') {
+        _modelReady.remove(channelId);
+      }
+      _draft = _withAccount(draft, next);
+    });
+  }
+
+  /// The model the local LLM card runs: the one the user picked on the card,
+  /// or the registry's default when nothing is picked (or the stored id is
+  /// one this build no longer knows).
+  String _localLlmModelId(api.ProviderSettings draft) {
+    final selected = draft.account('local-llm')?.selectedModels['llm'] ?? '';
+    return llm.localLlmModelOrFallback(selected).id;
+  }
+
+  /// The bytes the backend books a downloaded card with. The local LLM card
+  /// reports the size of the model it actually has.
+  int _modelSizeBytes(String channelId) {
+    if (channelId == 'local-llm') {
+      final draft = _draft;
+      final selected = draft == null ? '' : _localLlmModelId(draft);
+      return llm.localLlmModelOrFallback(selected).sizeBytes;
+    }
+    return models.kOnDeviceModelSizeBytes[channelId] ?? 0;
+  }
+
+  /// Re-checks the local LLM card's ready state after the user picked
+  /// another model: the download of the old one says nothing about the new.
+  Future<void> _refreshLocalLlmReady() async {
+    final draft = _draft;
+    if (draft == null) return;
+    final ready = await llm.isLocalLlmModelDownloaded(_localLlmModelId(draft));
+    if (!mounted) return;
+    setState(() {
+      if (ready) {
+        _modelReady.add('local-llm');
+      } else {
+        _modelReady.remove('local-llm');
+      }
+    });
   }
 
   Future<void> _setRoute(String cap, String channelId) async {
@@ -423,6 +473,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       if (!mounted) return;
       setState(() => _draft = saved);
       await _refreshActive();
+      await _refreshLocalLlmReady();
       if (!mounted) return;
       OmiFeedback.confirm(context, context.l10n.providerSaved);
       if (downloadModels && widget.autoDownloadModels) {
@@ -448,11 +499,19 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     );
   }
 
+  /// The model each card downloads. Only the local LLM card has a
+  /// choice — the other cards' models are fixed by their catalog entry.
+  Map<String, String> _modelByChannel() {
+    final draft = _draft;
+    if (draft == null) return const {};
+    return {'local-llm': _localLlmModelId(draft)};
+  }
+
   Future<void> _bootstrapModels({required bool includeVoiceWake}) async {
     final pending = _pendingModels(includeVoiceWake: includeVoiceWake);
     if (pending.isEmpty) return;
     try {
-      await ModelBootstrap.instance.ensure(pending);
+      await ModelBootstrap.instance.ensure(pending, modelByChannel: _modelByChannel());
       if (!mounted) return;
       await _load(keepDraft: true);
       if (mounted) OmiFeedback.confirm(context, context.l10n.providerModelDownloaded);
@@ -615,6 +674,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final cap in _localCardCapabilities) _localServiceRow(draft, cap),
+                  ..._localModelRows(draft),
                   ..._localUtilityRows(),
                 ],
               ),
@@ -661,6 +721,77 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               } else {
                 _selectLocalEngine(cap, v);
               }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The model dropdowns of the local cards.
+  ///
+  /// The local card picks the primary engine per service; the model behind
+  /// that engine is a second choice, and the card follows it: the ready
+  /// state, the download and the activation all read the picked model. A
+  /// channel with a single model has nothing to pick, so it gets no row.
+  ///
+  /// Unlike the supplier cards, these rows are shown before the model is
+  /// downloaded: picking the model is what the download is for.
+  List<Widget> _localModelRows(api.ProviderSettings draft) {
+    final widgets = <Widget>[];
+    for (final channel in _catalog.where((c) => _isLocal(c.id))) {
+      final account = draft.account(channel.id);
+      if (account == null) continue;
+      for (final cap in channel.capabilities) {
+        final candidates = _candidates(account, cap);
+        if (candidates.length < 2) continue;
+        widgets.add(_localModelRow(channel, account, cap, candidates));
+      }
+    }
+    return widgets;
+  }
+
+  Widget _localModelRow(
+    api.ProviderChannel channel,
+    api.ProviderAccount account,
+    String cap,
+    List<String> candidates,
+  ) {
+    // An empty selection means "the card's default" (the first entry of the
+    // list), the same rule the backend and the routing use.
+    final selected = account.selectedModels[cap] ?? '';
+    final value = selected.isNotEmpty && candidates.contains(selected) ? selected : '';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: OmiSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            channel.label,
+            style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
+          ),
+          const SizedBox(height: OmiSpacing.xxs),
+          TranscriptionDropdown<String>(
+            key: ValueKey('provider_local_model_${channel.id}_$cap'),
+            value: value,
+            hint: '—',
+            items: [
+              DropdownMenuItem(
+                value: '',
+                child: Text(
+                  context.l10n.clearSelection,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              for (final m in candidates)
+                DropdownMenuItem(
+                  value: m,
+                  child: Text(m, overflow: TextOverflow.ellipsis),
+                ),
+            ],
+            onChanged: (v) {
+              if (v == null) return;
+              _setModel(channel.id, cap, v);
             },
           ),
         ],

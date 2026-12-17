@@ -18,6 +18,10 @@ class _SupportPath extends PathProviderPlatform {
   final String path;
   @override
   Future<String?> getApplicationSupportPath() async => path;
+  @override
+  Future<String?> getApplicationDocumentsPath() async => path;
+  @override
+  Future<String?> getTemporaryPath() async => path;
 }
 
 Map<String, Object?> _channel(
@@ -81,10 +85,15 @@ void main() {
                   },
                   requiresModel: true),
               _channel('local-tts', '本地 TTS (speaches)', capabilities: ['tts']),
-              _channel('local-llm', '本地 LLM (llama.cpp)',
+              _channel('local-llm', '本地 LLM (端侧)',
                   capabilities: ['llm'],
                   staticModels: {
-                    'llm': ['qwen3-0.6b-q4_k_m']
+                    'llm': [
+                      'edge-llama-qwen3.5-0.8b-q4_k_m',
+                      'cactus-qwen3.5-0.8b-int4',
+                      'edge-llama-qwen3.5-2b-q4_k_m',
+                      'cactus-qwen3.5-2b-int4',
+                    ]
                   },
                   requiresModel: true),
               _channel('local-embed', '本地嵌入 (bge)',
@@ -237,5 +246,127 @@ void main() {
     expect((saved['routing'] as Map)['asr']['primary'], 'local-sensevoice');
     expect((saved['routing'] as Map)['asr']['fallbacks'], contains('local-whisper'));
     expect((saved['routing'] as Map).containsKey('tts'), isFalse, reason: '清除选择 removes the route');
+  });
+
+  testWidgets(
+      'the local LLM card offers the four models and forgets the old '
+      'download when another one is picked', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await SharedPreferencesUtil.init();
+    await tester.binding.setSurfaceSize(const Size(1200, 2400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final modelRoot = Directory.systemTemp.createTempSync('provider_cards_llm_test');
+    final previousPaths = PathProviderPlatform.instance;
+    PathProviderPlatform.instance = _SupportPath(modelRoot.path);
+    addTearDown(() {
+      PathProviderPlatform.instance = previousPaths;
+      modelRoot.deleteSync(recursive: true);
+    });
+    // The picked model is the Cactus 0.8B, and its weights are on disk: the
+    // card counts as ready and its route is live. Real file IO needs the
+    // test's async escape hatch.
+    await tester.runAsync(() async {
+      final cactusDir = Directory('${modelRoot.path}/models/qwen3.5-0.8b');
+      await cactusDir.create(recursive: true);
+      await File('${cactusDir.path}/layer_0.weights').writeAsBytes([1]);
+    });
+
+    String? savedBody;
+    final api = ProviderApi(send: (method, path, body) async {
+      if (method == 'PUT' && path == 'v1/provider/settings') {
+        savedBody = body;
+        return http.Response.bytes(
+          utf8.encode(body),
+          200,
+          headers: const {'content-type': 'application/json; charset=utf-8'},
+        );
+      }
+      final response = switch (path) {
+        'v1/provider/catalog' => {
+            'channels': [
+              _channel('local-llm', '本地 LLM (端侧)',
+                  capabilities: ['llm'],
+                  staticModels: {
+                    'llm': [
+                      'edge-llama-qwen3.5-0.8b-q4_k_m',
+                      'cactus-qwen3.5-0.8b-int4',
+                      'edge-llama-qwen3.5-2b-q4_k_m',
+                      'cactus-qwen3.5-2b-int4',
+                    ]
+                  },
+                  requiresModel: true),
+            ]
+          },
+        'v1/provider/settings' => {
+            'version': 1,
+            'accounts': [
+              {
+                'id': 'local-llm',
+                'selectedModels': {'llm': 'cactus-qwen3.5-0.8b-int4'},
+              },
+            ],
+            'routing': {
+              'llm': {'primary': 'local-llm', 'fallbacks': <String>[]},
+            },
+          },
+        'v1/provider/active' => {
+            'llm': ['local-llm'],
+          },
+        'v1/provider/flags' => <String, dynamic>{},
+        _ => <String, dynamic>{},
+      };
+      return http.Response.bytes(
+        utf8.encode(jsonEncode(response)),
+        200,
+        headers: const {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+
+    await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: ProviderCardsPage(apiClient: api, autoDownloadModels: false),
+    ));
+    for (var i = 0; i < 100 && find.byKey(const ValueKey('provider_card_local')).evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump();
+    }
+
+    // The picked model is on disk, so nothing is pending.
+    expect(find.byKey(const ValueKey('provider_models_download')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('provider_local_header')));
+    await tester.pumpAndSettle();
+
+    // The card carries the model dropdown with all four entries.
+    final dropdown = find.byKey(const ValueKey('provider_local_model_local-llm_llm'));
+    expect(dropdown, findsOneWidget);
+    await tester.tap(dropdown);
+    await tester.pumpAndSettle();
+    for (final id in [
+      'edge-llama-qwen3.5-0.8b-q4_k_m',
+      'cactus-qwen3.5-0.8b-int4',
+      'edge-llama-qwen3.5-2b-q4_k_m',
+      'cactus-qwen3.5-2b-int4',
+    ]) {
+      expect(find.text(id), findsWidgets, reason: 'the dropdown lists $id');
+    }
+
+    // Picking another model drops the old download: the card is not ready
+    // any more, so its model is queued for download again.
+    await tester.tap(find.text('edge-llama-qwen3.5-2b-q4_k_m').last);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('provider_models_download')), findsOneWidget);
+
+    // The pick persists with the save.
+    await tester.ensureVisible(find.byKey(const ValueKey('provider_cards_save')));
+    await tester.tap(find.byKey(const ValueKey('provider_cards_save')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(savedBody, isNotNull);
+    final saved = jsonDecode(savedBody!) as Map<String, dynamic>;
+    final accounts = (saved['accounts'] as List).cast<Map<String, dynamic>>();
+    final llm = accounts.firstWhere((a) => a['id'] == 'local-llm');
+    expect((llm['selectedModels'] as Map)['llm'], 'edge-llama-qwen3.5-2b-q4_k_m');
   });
 }
