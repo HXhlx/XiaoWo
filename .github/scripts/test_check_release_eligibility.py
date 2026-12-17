@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixtures for the automatic main-SHA release eligibility proof."""
+"""Fixtures for the automatic default-branch release eligibility proof."""
 
 from __future__ import annotations
 
@@ -30,6 +30,10 @@ VERIFIER = load_module("verify_release_eligibility", VERIFIER_PATH)
 
 SHA = "a" * 40
 BASE_SHA = "b" * 40
+#: Upstream's default branch. The gate must follow whichever default branch
+#: the repository actually has, so the fixtures below also exercise a fork
+#: whose default branch is xiaowo-main.
+DEFAULT_BRANCH = "main"
 
 
 class ReleaseIdentityTests(unittest.TestCase):
@@ -45,29 +49,41 @@ class ReleaseIdentityTests(unittest.TestCase):
         return VERIFIER.ReleaseIdentity(**values)
 
     def test_accepts_exact_main_sha_identity(self) -> None:
-        VERIFIER.validate(self.identity())
+        VERIFIER.validate(self.identity(), DEFAULT_BRANCH)
 
     def test_rejects_non_main_ref(self) -> None:
         with self.assertRaisesRegex(VERIFIER.ReleaseEligibilityError, "refs/heads/main"):
-            VERIFIER.validate(self.identity(ref="refs/heads/release"))
+            VERIFIER.validate(self.identity(ref="refs/heads/release"), DEFAULT_BRANCH)
+
+    def test_accepts_the_repository_default_branch_identity(self) -> None:
+        """The gate follows the repository's default branch, not a hardcoded name."""
+        VERIFIER.validate(self.identity(ref="refs/heads/xiaowo-main"), "xiaowo-main")
+
+    def test_rejects_a_ref_that_is_not_the_repository_default_branch(self) -> None:
+        with self.assertRaisesRegex(VERIFIER.ReleaseEligibilityError, "refs/heads/xiaowo-main"):
+            VERIFIER.validate(self.identity(ref="refs/heads/main"), "xiaowo-main")
+
+    def test_rejects_a_malformed_default_branch(self) -> None:
+        with self.assertRaisesRegex(VERIFIER.ReleaseEligibilityError, "not a valid branch name"):
+            VERIFIER.validate(self.identity(ref="refs/heads/main"), "--upload-pack=payload")
 
     def test_accepts_ci_evidence_ref_matching_the_release_sha(self) -> None:
-        VERIFIER.validate(self.identity(ref=f"refs/heads/ci-evidence/{SHA}"))
+        VERIFIER.validate(self.identity(ref=f"refs/heads/ci-evidence/{SHA}"), DEFAULT_BRANCH)
 
     def test_rejects_ci_evidence_ref_that_does_not_match_the_release_sha(self) -> None:
         with self.assertRaisesRegex(VERIFIER.ReleaseEligibilityError, "ci-evidence"):
-            VERIFIER.validate(self.identity(ref=f"refs/heads/ci-evidence/{BASE_SHA}"))
+            VERIFIER.validate(self.identity(ref=f"refs/heads/ci-evidence/{BASE_SHA}"), DEFAULT_BRANCH)
 
     def test_rejects_ambiguous_or_non_sha_release_identity(self) -> None:
         for value in ("main", "a" * 7, "A" * 40, "0" * 40):
             with self.subTest(value=value), self.assertRaisesRegex(VERIFIER.ReleaseEligibilityError, "release SHA"):
-                VERIFIER.validate(self.identity(sha=value))
+                VERIFIER.validate(self.identity(sha=value), DEFAULT_BRANCH)
 
     def test_rejects_event_or_checkout_sha_mismatch(self) -> None:
         with self.assertRaisesRegex(VERIFIER.ReleaseEligibilityError, "event after SHA"):
-            VERIFIER.validate(self.identity(after="c" * 40))
+            VERIFIER.validate(self.identity(after="c" * 40), DEFAULT_BRANCH)
         with self.assertRaisesRegex(VERIFIER.ReleaseEligibilityError, "checked-out SHA"):
-            VERIFIER.validate(self.identity(checkout_sha="c" * 40))
+            VERIFIER.validate(self.identity(checkout_sha="c" * 40), DEFAULT_BRANCH)
 
 
 class WorkflowContractTests(unittest.TestCase):
@@ -75,10 +91,13 @@ class WorkflowContractTests(unittest.TestCase):
         temp = Path(tempfile.mkdtemp())
         workflow = temp / ".github/workflows/release-eligibility.yml"
         action = temp / ".github/actions/release-eligibility/action.yml"
+        verifier = temp / ".github/scripts/verify_release_eligibility.py"
         workflow.parent.mkdir(parents=True)
         action.parent.mkdir(parents=True)
+        verifier.parent.mkdir(parents=True)
         shutil.copy2(ROOT / ".github/workflows/release-eligibility.yml", workflow)
         shutil.copy2(ROOT / ".github/actions/release-eligibility/action.yml", action)
+        shutil.copy2(ROOT / ".github/scripts/verify_release_eligibility.py", verifier)
         self.addCleanup(shutil.rmtree, temp)
         return temp
 
@@ -202,6 +221,83 @@ class WorkflowContractTests(unittest.TestCase):
         )
         self.assertIn("release identity validator must receive the checkout SHA", CHECKER.validate(root))
 
+    def test_default_branch_must_come_from_the_event_payload(self) -> None:
+        root = self.fixture_root()
+        workflow = root / ".github/workflows/release-eligibility.yml"
+        workflow.write_text(
+            workflow.read_text(encoding="utf-8").replace(
+                "EVENT_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}",
+                "EVENT_DEFAULT_BRANCH: main",
+            ),
+            encoding="utf-8",
+        )
+        self.assertIn(
+            "release eligibility must resolve the release branch from the event payload",
+            CHECKER.validate(root),
+        )
+
+    def test_workflow_must_pass_the_resolved_default_branch_to_the_action(self) -> None:
+        root = self.fixture_root()
+        workflow = root / ".github/workflows/release-eligibility.yml"
+        workflow.write_text(
+            workflow.read_text(encoding="utf-8").replace(
+                "          default_branch: ${{ steps.default-branch.outputs.branch }}",
+                "          default_branch: main",
+            ),
+            encoding="utf-8",
+        )
+        self.assertIn(
+            "release eligibility must pass the resolved default branch to the canonical action",
+            CHECKER.validate(root),
+        )
+
+    def test_action_must_forward_the_default_branch_to_the_verifier(self) -> None:
+        root = self.fixture_root()
+        action = root / ".github/actions/release-eligibility/action.yml"
+        action.write_text(
+            action.read_text(encoding="utf-8").replace(
+                '          --default-branch "$RELEASE_DEFAULT_BRANCH"\n', ""
+            ),
+            encoding="utf-8",
+        )
+        self.assertIn(
+            "release identity validator must receive the repository's default branch",
+            CHECKER.validate(root),
+        )
+
+    def test_hardcoded_upstream_default_branch_is_rejected_in_the_workflow(self) -> None:
+        root = self.fixture_root()
+        workflow = root / ".github/workflows/release-eligibility.yml"
+        workflow.write_text(
+            workflow.read_text(encoding="utf-8").replace(
+                'echo "branch=$branch" >> "$GITHUB_OUTPUT"',
+                'echo "branch=$branch" >> "$GITHUB_OUTPUT"\n'
+                "          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main",
+            ),
+            encoding="utf-8",
+        )
+        self.assertIn(
+            "release eligibility workflow must resolve the repository's default branch instead of hardcoding "
+            "refs/heads/main",
+            CHECKER.validate(root),
+        )
+
+    def test_hardcoded_upstream_default_branch_is_rejected_in_the_verifier(self) -> None:
+        root = self.fixture_root()
+        verifier = root / ".github/scripts/verify_release_eligibility.py"
+        verifier.write_text(
+            verifier.read_text(encoding="utf-8").replace(
+                "def validate(identity: ReleaseIdentity, default_branch: str) -> None:",
+                'def validate(identity: ReleaseIdentity, default_branch: str = "refs/heads/main") -> None:',
+            ),
+            encoding="utf-8",
+        )
+        self.assertIn(
+            "release eligibility identity verifier must resolve the repository's default branch instead of hardcoding "
+            "refs/heads/main",
+            CHECKER.validate(root),
+        )
+
     def test_uv_setup_is_required_and_fail_closed_before_canonical_preflight(self) -> None:
         setup = (
             "    - name: Set up uv for canonical checks\n"
@@ -210,7 +306,7 @@ class WorkflowContractTests(unittest.TestCase):
             "        # Exact version resolves locally; an unset version means \"latest\",\n"
             "        # which fetches the astral-sh/versions manifest and has hard-failed\n"
             "        # CI on that network call.\n"
-            "        version: \"0.11.13\"\n\n"
+            '        version: "0.11.13"\n\n'
         )
         cases = (
             (
@@ -239,7 +335,7 @@ class WorkflowContractTests(unittest.TestCase):
             ),
         )
         for name, old, new, expected in cases:
-            with self.subTest(name=name):
+            with self.subTest(case=name):
                 root = self.fixture_root()
                 action = root / ".github/actions/release-eligibility/action.yml"
                 text = action.read_text(encoding="utf-8")
@@ -265,7 +361,7 @@ class WorkflowContractTests(unittest.TestCase):
                 "unpinned",
                 "uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
                 "uses: oven-sh/setup-bun@v2",
-                "release eligibility Bun setup step must use the pinned setup action",
+                "release eligibility Bun setup must use the pinned setup action",
             ),
             (
                 "conditional",
@@ -275,7 +371,7 @@ class WorkflowContractTests(unittest.TestCase):
             ),
         )
         for name, old, new, expected in cases:
-            with self.subTest(name=name):
+            with self.subTest(case=name):
                 root = self.fixture_root()
                 action = root / ".github/actions/release-eligibility/action.yml"
                 text = action.read_text(encoding="utf-8")
@@ -307,14 +403,14 @@ class WorkflowContractTests(unittest.TestCase):
             ),
             (
                 "identity fail open",
-                "git cat-file -e \"${RELEASE_SHA}^{commit}\"",
-                "git cat-file -e \"${RELEASE_SHA}^{commit}\" || true",
+                'git cat-file -e "${RELEASE_SHA}^{commit}"',
+                'git cat-file -e "${RELEASE_SHA}^{commit}" || true',
                 "release eligibility identity validation step must not contain a shell fail-open path",
             ),
             (
                 "identity alternate fail open",
-                "git cat-file -e \"${RELEASE_SHA}^{commit}\"",
-                "git cat-file -e \"${RELEASE_SHA}^{commit}\" || :",
+                'git cat-file -e "${RELEASE_SHA}^{commit}"',
+                'git cat-file -e "${RELEASE_SHA}^{commit}" || :',
                 "release eligibility identity validation step must not contain a shell fail-open path",
             ),
             (
@@ -343,13 +439,13 @@ class WorkflowContractTests(unittest.TestCase):
             ),
             (
                 "missing ancestry",
-                "        git merge-base --is-ancestor \"$RELEASE_BEFORE\" \"$RELEASE_SHA\"\n",
+                '        git merge-base --is-ancestor "$RELEASE_BEFORE" "$RELEASE_SHA"\n',
                 "",
                 "release eligibility must require the base SHA to be an ancestor",
             ),
         )
         for name, old, new, expected in cases:
-            with self.subTest(name=name):
+            with self.subTest(case=name):
                 root = self.fixture_root()
                 action = root / ".github/actions/release-eligibility/action.yml"
                 action.write_text(action.read_text(encoding="utf-8").replace(old, new, 1), encoding="utf-8")

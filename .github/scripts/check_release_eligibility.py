@@ -10,6 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW_PATH = Path(".github/workflows/release-eligibility.yml")
 ACTION_PATH = Path(".github/actions/release-eligibility/action.yml")
+VERIFIER_PATH = Path(".github/scripts/verify_release_eligibility.py")
+#: Upstream's default branch. The release gate must resolve the repository's
+#: own default branch instead of naming this one: a gate that accepts only
+#: refs/heads/main fails every push to a fork whose default branch is
+#: xiaowo-main, which is how the release proof turned red on every push.
+UPSTREAM_DEFAULT_BRANCH_REF = "refs/heads/main"
 UV_SETUP_ACTION = "astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a"
 BUN_SETUP_ACTION = "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6"
 
@@ -91,6 +97,15 @@ def validate_required_uses_step(errors: list[str], text: str, name: str, indent:
     return step
 
 
+def validate_no_hardcoded_default_branch(errors: list[str], text: str, label: str) -> None:
+    """Reject a hardcoded upstream default branch in the release gate."""
+    if UPSTREAM_DEFAULT_BRANCH_REF in text:
+        errors.append(
+            f"release eligibility {label} must resolve the repository's default branch instead of "
+            f"hardcoding {UPSTREAM_DEFAULT_BRANCH_REF}"
+        )
+
+
 def validate_workflow(text: str) -> list[str]:
     errors: list[str] = []
     push = re.search(r"(?ms)^  push:\n(?P<body>(?:    .*\n?)*)", text)
@@ -134,6 +149,18 @@ def validate_workflow(text: str) -> list[str]:
         text,
         "uses: ./.github/actions/release-eligibility",
         "release eligibility workflow must use the canonical release-eligibility action",
+    )
+    require_fragment(
+        errors,
+        text,
+        "        EVENT_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}",
+        "release eligibility must resolve the release branch from the event payload",
+    )
+    require_fragment(
+        errors,
+        text,
+        "          default_branch: ${{ steps.default-branch.outputs.branch }}",
+        "release eligibility must pass the resolved default branch to the canonical action",
     )
     require_fragment(
         errors,
@@ -186,7 +213,7 @@ def validate_workflow(text: str) -> list[str]:
 
 def validate_action(text: str) -> list[str]:
     errors: list[str] = []
-    for name in ("ref", "sha", "before", "after"):
+    for name in ("ref", "sha", "before", "after", "default_branch"):
         require_fragment(
             errors,
             text,
@@ -198,6 +225,7 @@ def validate_action(text: str) -> list[str]:
         "RELEASE_SHA": "${{ inputs.sha }}",
         "RELEASE_BEFORE": "${{ inputs.before }}",
         "RELEASE_AFTER": "${{ inputs.after }}",
+        "RELEASE_DEFAULT_BRANCH": "${{ inputs.default_branch }}",
     }.items():
         require_fragment(
             errors,
@@ -254,6 +282,10 @@ def validate_action(text: str) -> list[str]:
         ("--after \"$RELEASE_AFTER\"", "release identity validator must receive the push event SHA"),
         ("--checkout-sha \"$RELEASE_CHECKOUT_SHA\"", "release identity validator must receive the checkout SHA"),
         (
+            "--default-branch \"$RELEASE_DEFAULT_BRANCH\"",
+            "release identity validator must receive the repository's default branch",
+        ),
+        (
             "git cat-file -e \"${RELEASE_BEFORE}^{commit}\"",
             "release eligibility must verify the base identity is a commit",
         ),
@@ -295,12 +327,20 @@ def validate(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     workflow = root / WORKFLOW_PATH
     action = root / ACTION_PATH
+    verifier = root / VERIFIER_PATH
     if not workflow.is_file():
         return [f"release eligibility workflow is missing: {WORKFLOW_PATH}"]
     if not action.is_file():
         return [f"release eligibility action is missing: {ACTION_PATH}"]
-    errors.extend(validate_workflow(workflow.read_text(encoding="utf-8")))
-    errors.extend(validate_action(action.read_text(encoding="utf-8")))
+    if not verifier.is_file():
+        return [f"release eligibility verifier is missing: {VERIFIER_PATH}"]
+    workflow_text = workflow.read_text(encoding="utf-8")
+    action_text = action.read_text(encoding="utf-8")
+    errors.extend(validate_workflow(workflow_text))
+    errors.extend(validate_action(action_text))
+    validate_no_hardcoded_default_branch(errors, workflow_text, "workflow")
+    validate_no_hardcoded_default_branch(errors, action_text, "action")
+    validate_no_hardcoded_default_branch(errors, verifier.read_text(encoding="utf-8"), "identity verifier")
     return errors
 
 

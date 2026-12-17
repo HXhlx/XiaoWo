@@ -78,7 +78,10 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
           branch: chore/failure-class-retire
-          base: main
+          # The retirement PR targets the repository's default branch. Its name
+          # comes from the event payload rather than a hardcoded upstream name,
+          # so this fork opens it against xiaowo-main.
+          base: ${{ github.event.repository.default_branch }}
           add-paths: .github/failure-classes/*.json
           title: "chore(failure-class): retire dormant failure classes"
           commit-message: "chore(failure-class): retire dormant failure classes"

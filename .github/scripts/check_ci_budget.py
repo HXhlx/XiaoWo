@@ -16,11 +16,22 @@ import math
 import re
 import statistics
 import subprocess
+import sys
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
 import yaml
+
+# The shared base-branch resolver lives with the hook helpers in scripts/. It
+# resolves the live remote default branch, so this gate compares against the
+# branch this checkout actually has instead of an upstream name that may not
+# exist here.
+_SHARED_SCRIPTS_DIR = Path(__file__).resolve().parents[2] / "scripts"
+if str(_SHARED_SCRIPTS_DIR) not in sys.path:
+    sys.path.append(str(_SHARED_SCRIPTS_DIR))
+
+from base_ref import resolve_base_ref  # noqa: E402
 
 INVENTORY = Path(".github/ci-budget.yaml")
 DEFAULT_BUDGET = 5
@@ -358,7 +369,11 @@ def validate(root: Path, base: dict | None = None) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    parser.add_argument("--base", default="origin/main")
+    parser.add_argument(
+        "--base",
+        default=None,
+        help="Base ref to compare the inventory against (default: the live remote default branch).",
+    )
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--seed-dayruns", type=Path)
     parser.add_argument("--seed-dayjobs", type=Path)
@@ -372,8 +387,12 @@ def main() -> int:
         refresh(root, paths, args.reseed)
         print(f"Refreshed {INVENTORY}")
         return 0
+    base = args.base or resolve_base_ref(root)
+    if not base:
+        print("CI budget check failed: no base ref to compare the inventory against")
+        return 1
     try:
-        errors = validate(root, load_base(root, args.base))
+        errors = validate(root, load_base(root, base))
     except ValueError as exc:
         print(f"CI budget check failed: {exc}")
         return 1
