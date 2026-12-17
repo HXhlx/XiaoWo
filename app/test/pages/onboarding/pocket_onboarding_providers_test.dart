@@ -13,6 +13,7 @@ import 'package:omi/providers/home_provider.dart';
 import 'package:omi/providers/onboarding_provider.dart';
 import 'package:omi/providers/user_provider.dart';
 import '../../../integration_test/visual_audit/fakes.dart' show AuditDeviceProvider;
+import '../../support/onboarding_provider_stub.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -124,15 +125,17 @@ Widget _app(Widget child) => MaterialApp(
       home: MultiProvider(
         providers: [
           // The pairing step after a skip reads it; this test only needs the page swap.
-          ChangeNotifierProvider<OnboardingProvider>(create: (_) => _StubOnboardingProvider()),
-          ChangeNotifierProvider<HomeProvider>(create: (_) => HomeProvider()),
+          ChangeNotifierProvider<OnboardingProvider>(create: (_) => StubOnboardingProvider()),
+          ChangeNotifierProvider<HomeProvider>(create: (_) => _StubHomeProvider()),
           ChangeNotifierProvider<UserProvider>(create: (_) => UserProvider()),
         ],
         child: child,
       ),
     );
 
-class _StubOnboardingProvider extends ChangeNotifier implements OnboardingProvider {
+/// The pairing page asks the home provider to look up the speaker profile; the
+/// stub keeps that off the network.
+class _StubHomeProvider extends HomeProvider {
   @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+  Future<void> setupHasSpeakerProfile() async {}
 }

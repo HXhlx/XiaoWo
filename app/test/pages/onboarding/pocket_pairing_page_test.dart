@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_provider_utilities/flutter_provider_utilities.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -9,12 +8,11 @@ import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/onboarding/variants/pocket/pocket_pairing_step.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/home_provider.dart';
-import 'package:omi/providers/base_provider.dart';
 import 'package:omi/providers/onboarding_provider.dart';
-import 'package:omi/utils/analytics/registry/events.g.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../integration_test/visual_audit/fakes.dart' show AuditDeviceProvider;
+import '../../support/onboarding_provider_stub.dart';
 
 void main() {
   setUp(() async {
@@ -64,7 +62,7 @@ Widget _app({List<BtDevice> devices = const []}) => MaterialApp(
       home: MultiProvider(
         providers: [
           ChangeNotifierProvider<DeviceProvider>(create: (_) => AuditDeviceProvider()),
-          ChangeNotifierProvider<OnboardingProvider>(create: (_) => _StubOnboardingProvider(devices)),
+          ChangeNotifierProvider<OnboardingProvider>(create: (_) => StubOnboardingProvider(devices: devices)),
           ChangeNotifierProvider<HomeProvider>(create: (_) => _StubHomeProvider()),
         ],
         child: const PocketPairingStep(onDone: _ignore),
@@ -76,71 +74,4 @@ void _ignore(bool connected) {}
 class _StubHomeProvider extends HomeProvider {
   @override
   Future<void> setupHasSpeakerProfile() async {}
-}
-
-class _StubOnboardingProvider extends BaseProvider with MessageNotifierMixin implements OnboardingProvider {
-  _StubOnboardingProvider(this.deviceList);
-
-  @override
-  List<BtDevice> deviceList;
-
-  @override
-  List<BtDevice> get visibleDeviceList => deviceList;
-
-  @override
-  int get nearbyDeviceCount => deviceList.length;
-
-  @override
-  bool isConnected = false;
-
-  @override
-  bool isClicked = false;
-
-  @override
-  bool enableInstructions = false;
-
-  @override
-  bool get isSettlingConnection => false;
-
-  @override
-  String deviceName = '';
-
-  @override
-  String deviceId = '';
-
-  @override
-  int batteryPercentage = -1;
-
-  @override
-  DeviceType? deviceType;
-
-  @override
-  DeviceConnectFailureShownFailureReason? pairingFailureReason;
-
-  @override
-  int pairingFailureVersion = 0;
-
-  @override
-  bool get pairingBlockNeedsSettings => false;
-
-  @override
-  String? connectingToDeviceId;
-
-  @override
-  bool isSavedDevice(BtDevice device) => false;
-
-  @override
-  void dismissPairingFailure() {}
-
-  @override
-  Future<void> scanDevices({required VoidCallback onShowDialog, VoidCallback? onShowLocationDialog}) async {}
-
-  @override
-  void cancelActiveScan() {}
-
-  @override
-  Future<bool> recheckPermissionBlock() async => false;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
