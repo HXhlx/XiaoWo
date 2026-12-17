@@ -212,6 +212,11 @@ class GateFreshnessTests(unittest.TestCase):
         with patch.dict(os.environ, {"CODEMAGIC_API_TOKEN": "t"}), patch.object(
             dispatcher, "datetime", wraps=datetime
         ), patch.object(dispatcher.subprocess, "run") as github, patch.object(dispatcher, "_api_post") as post:
+            # A CI runner always exports GITHUB_REPOSITORY, so the premise of
+            # this case has to be established explicitly: without it the lookup
+            # would read this repository's own runs instead of refusing, and
+            # the stubbed gh call would answer with a mock instead of a payload.
+            os.environ.pop("GITHUB_REPOSITORY", None)
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 code = dispatcher.main(["--app-id", "app-1", "--branch", BRANCH])
         self.assertEqual(code, 1)
@@ -267,7 +272,7 @@ class GateFreshnessTests(unittest.TestCase):
                 self.assertEqual(code, 1)
 
     def test_lookup_failure_blocks_codemagic_dispatch(self):
-        with patch.dict(os.environ, {"CODEMAGIC_API_TOKEN": "t"}), patch.object(
+        with patch.dict(os.environ, {"CODEMAGIC_API_TOKEN": "t", "GITHUB_REPOSITORY": REPOSITORY}), patch.object(
             dispatcher.subprocess, "run", side_effect=subprocess.CalledProcessError(1, ["gh", "api"])
         ), patch.object(dispatcher, "_api_post") as post:
             self.assertEqual(dispatcher.main(["--app-id", "app-1", "--branch", BRANCH]), 1)
@@ -280,7 +285,9 @@ class GateFreshnessTests(unittest.TestCase):
             {"head_branch": BRANCH, "conclusion": "success", "created_at": "invalid"},
             {"head_branch": BRANCH, "conclusion": "success", "created_at": "2026-10-20T17:00:00"},
         ):
-            with self.subTest(run=run), patch.object(dispatcher.subprocess, "run") as github:
+            with self.subTest(run=run), patch.dict(
+                os.environ, {"GITHUB_REPOSITORY": REPOSITORY}
+            ), patch.object(dispatcher.subprocess, "run") as github:
                 github.return_value.stdout = json.dumps({"workflow_runs": [run]})
                 with self.assertRaises(dispatcher.DispatchError):
                     dispatcher.latest_gate_receipt(BRANCH)
