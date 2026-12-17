@@ -1207,7 +1207,9 @@ enum CloudConnectorFormAutomation {
   nonisolated static func classifyClaudeConnectorPageText(_ text: String)
     -> ClaudeConnectorPageState
   {
-    let text = text.lowercased()
+    // The 2026-12 rebrand renamed the app to 小蜗; normalise that token so the
+    // legacy "omi" phrases below still match either name.
+    let text = text.lowercased().replacingOccurrences(of: "小蜗", with: "omi")
     guard text.contains("claude.ai/customize/connectors") else { return .other }
 
     let hasAddModalURL = text.contains("modal=add-custom-connector")

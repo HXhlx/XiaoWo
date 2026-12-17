@@ -377,7 +377,7 @@ final class ChatCitationTests: XCTestCase {
               "citationMarker": "[7]",
               "momentTimestampMs": 1_786_648_000_000,
               "createdAt": "2026-08-13T15:00:00-04:00",
-              "appName": "Omi",
+              "appName": "小蜗",
             ]
           ],
         ]
