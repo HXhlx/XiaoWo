@@ -25,8 +25,34 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
 
+      # The release branch is the repository's default branch, resolved from the
+      # event payload instead of a hardcoded upstream name: this fork's default
+      # branch is xiaowo-main, upstream's is main. Resolving it keeps the gate's
+      # semantics exactly (the proof must name the default branch and nothing
+      # else) while a hardcoded name failed every push to xiaowo-main.
+      - name: Resolve the repository default branch
+        id: default-branch
+        env:
+          EVENT_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch="${EVENT_DEFAULT_BRANCH:-}"
+          if [[ -z "$branch" ]]; then
+            # The event payload is the primary source; the API covers an event
+            # shape that carries no repository object. Neither may guess a name.
+            branch="$(gh api "repos/${GITHUB_REPOSITORY}" --jq .default_branch 2>/dev/null || true)"
+          fi
+          if [[ -z "$branch" ]]; then
+            echo "::error::cannot resolve the repository default branch; refusing to guess the release branch" >&2
+            exit 1
+          fi
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
       - name: Resolve deterministic-check range
         id: range
+        env:
+          DEFAULT_BRANCH: ${{ steps.default-branch.outputs.branch }}
         run: |
           set -euo pipefail
           proof_ref="$GITHUB_REF"
@@ -34,13 +60,13 @@ jobs:
             echo "before=${{ github.event.before }}" >> "$GITHUB_OUTPUT"
             echo "after=${{ github.event.after }}" >> "$GITHUB_OUTPUT"
           elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" == refs/heads/release/?* ]]; then
-            git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+            git fetch --no-tags origin "+refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
             head="$(git rev-parse --verify HEAD)"
             [[ "$head" == "$GITHUB_SHA" ]]
-            fork="$(git merge-base origin/main "$head")"
+            fork="$(git merge-base "origin/${DEFAULT_BRANCH}" "$head")"
             base="$fork"
-            # Cover all carrier changes since its fork from main. A branch
-            # pointing at a merged commit still checks that commit's diff.
+            # Cover all carrier changes since its fork from the default branch.
+            # A branch pointing at a merged commit still checks that commit's diff.
             if [[ "$base" == "$head" ]]; then
               base="$(git rev-parse --verify HEAD^)"
             fi
@@ -66,3 +92,4 @@ jobs:
           sha: ${{ github.sha }}
           before: ${{ steps.range.outputs.before }}
           after: ${{ steps.range.outputs.after }}
+          default_branch: ${{ steps.default-branch.outputs.branch }}

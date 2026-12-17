@@ -1,5 +1,5 @@
 name: Verify release eligibility
-description: Publish a release proof only for the exact checked-out main commit.
+description: Publish a release proof only for the exact checked-out default-branch commit.
 inputs:
   ref:
     description: GitHub ref that triggered the release proof.
@@ -8,10 +8,13 @@ inputs:
     description: Immutable commit SHA selected for the release proof.
     required: true
   before:
-    description: Previous main commit SHA used as the deterministic-check base.
+    description: Previous default-branch commit SHA used as the deterministic-check base.
     required: true
   after:
     description: Push event commit SHA that must equal the release SHA.
+    required: true
+  default_branch:
+    description: The repository's default branch; its head ref publishes the release proof.
     required: true
 runs:
   using: composite
@@ -23,6 +26,7 @@ runs:
         RELEASE_SHA: ${{ inputs.sha }}
         RELEASE_BEFORE: ${{ inputs.before }}
         RELEASE_AFTER: ${{ inputs.after }}
+        RELEASE_DEFAULT_BRANCH: ${{ inputs.default_branch }}
       run: |
         set -euo pipefail
         RELEASE_CHECKOUT_SHA="$(git rev-parse --verify HEAD)"
@@ -31,7 +35,8 @@ runs:
           --sha "$RELEASE_SHA" \
           --before "$RELEASE_BEFORE" \
           --after "$RELEASE_AFTER" \
-          --checkout-sha "$RELEASE_CHECKOUT_SHA"
+          --checkout-sha "$RELEASE_CHECKOUT_SHA" \
+          --default-branch "$RELEASE_DEFAULT_BRANCH"
         git cat-file -e "${RELEASE_BEFORE}^{commit}"
         git cat-file -e "${RELEASE_SHA}^{commit}"
         git merge-base --is-ancestor "$RELEASE_BEFORE" "$RELEASE_SHA"
