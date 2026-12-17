@@ -1,0 +1,3 @@
+{
+  "change": "Links inside the app to the 小蜗助手 website (help center, developer docs, privacy policy, user agreement, and the update changelog) now point at the address that actually opens, so they no longer fail to open"
+}
