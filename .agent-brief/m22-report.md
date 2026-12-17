@@ -179,13 +179,23 @@ grep 范围 `paid|plan|subscription|pricing|cloud|hosted|云|托管|试用|bount
 | `version.json` 实际下发 | 本地预览 `GET /version.json` | `"changelogUrl": "http://xiaowozhushou.icu/changelog/"`，`apkUrl` 仍是 GitHub `https`（不受影响） |
 | 线上现状复核 | `curl --max-time 12 http://xiaowozhushou.icu/`、`/changelog/`、`/version.json` | 200 / 200 / 200 |
 | 线上 https 复核 | `curl --max-time 12 https://xiaowozhushou.icu/` | 连接超时（000），与 `website/README.md`「现在的状态」记录一致 |
+| 全量测试 | `bash app/test.sh`（CI 跑的 hermetic 套件） | 第二次跑：**11256 通过 / 14 跳过 / 1 失败**（这 1 个是机器负载下的 `pumpAndSettle` 超时，单独重跑通过）；第一次跑的 4 个失败已逐个定位为本机环境问题（见下） |
 
-全量 `bash app/test.sh` 在本机的两次环境性失败（**与本 PR 改动无关**）：
+全量 `bash app/test.sh`（CI 跑的那套 hermetic 套件）一共跑了两次。
 
-1. `/tmp` 对本用户的配额已满（tmpfs 统计上仍有 2.5G 空闲，但写小文件即报「超出磁盘配额」），`validate_mobile_build_config_test.sh` 第一步就失败。改用 `TMPDIR` 指向大盘后通过。
-2. 全局 `core.hooksPath=/home/hx/.codex/git-hooks` 让 `build_provenance_dart_defines_test.sh` 在临时 git 仓库里提交时，钩子找不到那个临时仓库的 `scripts/pre-commit` 而报错。用一份去掉 `hooksPath` 的 `GIT_CONFIG_GLOBAL` 副本即可绕过。
+**第一次：11243 通过 / 14 跳过 / 4 失败**，4 个失败逐个定位后确认都与本 PR 无关：
 
-两项都是本机环境问题，已按上述方式绕过执行，未修改仓库任何文件。
+- **3 个 `app/test/perf/production_shell_gate_test.dart`**（"trial N scorecard emit scorecard even when a gate fails"）：报错是 `FileSystemException: writeFrom failed, path = '/tmp/omi-perf/scorecard-….json' (OS Error: Disk quota exceeded, errno = 122)` —— 本机 `/tmp`（tmpfs）对本用户的配额已满，连 64 KB 的文件都写不进去。清掉 `/tmp/omi-perf` 里积压的 scorecard（108 MB）后，这两个文件在本分支上 **All tests passed**（29 个用例），在基线提交 `origin/xiaowo-main` 的独立 worktree 上同样 **All tests passed**。
+- **1 个 `app/test/pages/settings/provider_cards_page_test.dart`**（"the local LLM card offers the four models…"）：单独重跑通过（与上面 3 个一起 29 个用例全绿），基线提交上也是全绿。本 PR 没有碰 provider cards 或本地模型这一层。
+
+**第二次（清掉 `/tmp` 积压之后）：11256 通过 / 14 跳过 / 1 失败**。剩下这 1 个是 `app/test/widgets/conversation_export_transcript_test.dart` 的 `pumpAndSettle timed out` —— 机器上同时有别的会话在跑测试，负载高时的超时抖动；单独重跑该文件 **All tests passed!**（3 个用例）。该文件走的是导出/分享路径，本 PR 没有碰。
+
+本机跑全量套件还需要两处环境绕行（都不是仓库问题，也没有改动仓库任何文件）：
+
+1. `/tmp` 配额满时 `validate_mobile_build_config_test.sh` 第一步就写不进去 → 把 `TMPDIR` 指到大盘。
+2. 全局 `core.hooksPath=/home/hx/.codex/git-hooks` 让 `build_provenance_dart_defines_test.sh` 在临时 git 仓库里提交时，钩子找不到那个临时仓库的 `scripts/pre-commit` → 用一份去掉 `hooksPath` 的 `GIT_CONFIG_GLOBAL` 副本绕过。
+
+另：`git push` 的 pre-push 钩子也要往 `/tmp` 写改动文件清单（`mktemp`），同一个配额问题会让它在第一步就失败 → 推分支时同样把 `TMPDIR` 指到大盘。
 
 ## 5. 已知风险与需要协调者拍板的事
 
