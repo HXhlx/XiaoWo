@@ -1011,7 +1011,7 @@ protocol BleHostApi {
   func writeCharacteristic(peripheralUuid: String, serviceUuid: String, characteristicUuid: String, data: FlutterStandardTypedData, completion: @escaping (Result<Void, Error>) -> Void)
   func subscribeCharacteristic(peripheralUuid: String, serviceUuid: String, characteristicUuid: String, completion: @escaping (Result<Void, Error>) -> Void)
   func unsubscribeCharacteristic(peripheralUuid: String, serviceUuid: String, characteristicUuid: String) throws
-  /// iOS Omi ingress recovery; Android leaves this cut disabled.
+  /// iOS 小蜗 ingress recovery; Android leaves this cut disabled.
   func setCaptureAuthorized(uuid: String, authorized: Bool) throws
   func getBluetoothState() throws -> String
   /// (Android only) Show the system "enable Bluetooth" prompt. Resolves to true
@@ -1024,6 +1024,19 @@ protocol BleHostApi {
   /// Bounded native BLE-only diagnostics as JSON. No audio or transcript payloads.
   func getExtendedDeviceDiagnostics(uuid: String, completion: @escaping (Result<String, Error>) -> Void)
   func getBatteryHistory(uuid: String, completion: @escaping (Result<[BleBatteryPoint], Error>) -> Void)
+  /// The names the OS shows for the devices it is paired with, keyed by device id
+  /// (the MAC address on Android).
+  ///
+  /// The system Bluetooth settings show the alias the user set, so this is the name
+  /// the user recognises. iOS has no public API for the system's paired-device list,
+  /// so it answers with an empty map there.
+  func getBondedDeviceNames(completion: @escaping (Result<[String: String], Error>) -> Void)
+  /// The Device Name (0x2A00) a previous connection read from the device over GATT,
+  /// keyed by device id.
+  ///
+  /// Android only: iOS relies on the name CoreBluetooth already reports for the
+  /// peripheral and answers with an empty map.
+  func getPersistedDeviceNames(completion: @escaping (Result<[String: String], Error>) -> Void)
   /// (Android only) Check if any CompanionDeviceManager association exists.
   func hasCompanionDeviceAssociation() throws -> Bool
   /// (Android only) Initiate CompanionDeviceManager association for a device.
@@ -1205,7 +1218,7 @@ class BleHostApiSetup {
     } else {
       unsubscribeCharacteristicChannel.setMessageHandler(nil)
     }
-    /// iOS Omi ingress recovery; Android leaves this cut disabled.
+    /// iOS 小蜗 ingress recovery; Android leaves this cut disabled.
     let setCaptureAuthorizedChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.omi_pigeon.BleHostApi.setCaptureAuthorized\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       setCaptureAuthorizedChannel.setMessageHandler { message, reply in
@@ -1348,6 +1361,47 @@ class BleHostApiSetup {
       }
     } else {
       getBatteryHistoryChannel.setMessageHandler(nil)
+    }
+    /// The names the OS shows for the devices it is paired with, keyed by device id
+    /// (the MAC address on Android).
+    ///
+    /// The system Bluetooth settings show the alias the user set, so this is the name
+    /// the user recognises. iOS has no public API for the system's paired-device list,
+    /// so it answers with an empty map there.
+    let getBondedDeviceNamesChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.omi_pigeon.BleHostApi.getBondedDeviceNames\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      getBondedDeviceNamesChannel.setMessageHandler { _, reply in
+        api.getBondedDeviceNames { result in
+          switch result {
+          case .success(let res):
+            reply(wrapResult(res))
+          case .failure(let error):
+            reply(wrapError(error))
+          }
+        }
+      }
+    } else {
+      getBondedDeviceNamesChannel.setMessageHandler(nil)
+    }
+    /// The Device Name (0x2A00) a previous connection read from the device over GATT,
+    /// keyed by device id.
+    ///
+    /// Android only: iOS relies on the name CoreBluetooth already reports for the
+    /// peripheral and answers with an empty map.
+    let getPersistedDeviceNamesChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.omi_pigeon.BleHostApi.getPersistedDeviceNames\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      getPersistedDeviceNamesChannel.setMessageHandler { _, reply in
+        api.getPersistedDeviceNames { result in
+          switch result {
+          case .success(let res):
+            reply(wrapResult(res))
+          case .failure(let error):
+            reply(wrapError(error))
+          }
+        }
+      }
+    } else {
+      getPersistedDeviceNamesChannel.setMessageHandler(nil)
     }
     /// (Android only) Check if any CompanionDeviceManager association exists.
     let hasCompanionDeviceAssociationChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.omi_pigeon.BleHostApi.hasCompanionDeviceAssociation\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)

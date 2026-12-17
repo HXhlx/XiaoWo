@@ -276,7 +276,12 @@ class OmiBleForegroundService : Service() {
             if (services.isEmpty()) {
                 Log.w(TAG, "No services discovered for $addr")
             }
-            val readDiagnostics = { readFirmwareDiagnosticsIfDue(addr) }
+            // Both optional reads run once the device is ready: they must never
+            // delay the pairing or the ready notification.
+            val afterReady = {
+                readFirmwareDiagnosticsIfDue(addr)
+                readDeviceNameIfSupported(addr)
+            }
 
             if (managed.requiresBond) {
                 bleManager.requestBond(addr) { result ->
@@ -286,10 +291,10 @@ class OmiBleForegroundService : Service() {
                         managed.retryCount = 0
                         managed.requiresBond = false
                     }
-                    requestMtuThenNotifyReady(addr, services, readDiagnostics)
+                    requestMtuThenNotifyReady(addr, services, afterReady)
                 }
             } else {
-                requestMtuThenNotifyReady(addr, services, readDiagnostics)
+                requestMtuThenNotifyReady(addr, services, afterReady)
             }
         }
 
@@ -299,6 +304,20 @@ class OmiBleForegroundService : Service() {
     }
 
     // ── Post-discovery pipeline ──
+
+    /**
+     * Learns the name the device reports for itself over GATT, so a later scan can
+     * show it even when the device advertises no name. A device that does not
+     * answer changes nothing.
+     */
+    private fun readDeviceNameIfSupported(address: String) {
+        bleManager.readDeviceName(address) { result ->
+            result.fold(
+                onSuccess = { name -> Log.i(TAG, "Device Name for $address: $name") },
+                onFailure = { error -> Log.i(TAG, "No GATT Device Name for $address: ${error.message}") },
+            )
+        }
+    }
 
     private fun readFirmwareDiagnosticsIfDue(address: String) {
         val epoch = DeviceHealthPersistence.epoch(this)

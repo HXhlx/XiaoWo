@@ -112,6 +112,21 @@ final class BleHostApiImpl: BleHostApi {
         completion(.success(bleManager.getBatteryHistory(uuid: uuid)))
     }
 
+    // ── Device names ──
+
+    func getBondedDeviceNames(completion: @escaping (Result<[String: String], Error>) -> Void) {
+        // iOS exposes no public API for the system's paired-device list. The name
+        // CoreBluetooth reports for the peripheral is the only name source there,
+        // and the scan already uses it.
+        completion(.success([:]))
+    }
+
+    func getPersistedDeviceNames(completion: @escaping (Result<[String: String], Error>) -> Void) {
+        // iOS reads no GATT Device Name: CoreBluetooth already reports the system's
+        // name for a peripheral, so a persisted copy would add nothing.
+        completion(.success([:]))
+    }
+
     func hasCompanionDeviceAssociation() throws -> Bool {
         return true // iOS uses state restoration
     }

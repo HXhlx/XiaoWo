@@ -20,16 +20,32 @@ fun isNotePinAdvertisement(manufacturerData: ByteArray?): Boolean {
 }
 
 /**
- * Resolve the scan-time name, preferring what the advertisement carries over the cached
- * device name, then the NotePin fallback.
+ * Resolve the scan-time name.
+ *
+ * The sources, strongest first:
+ *  1. [bondedName] — the name the OS shows for a device it is paired with. That is
+ *     the alias the user set in the system Bluetooth settings, so it is the one name
+ *     the user recognises.
+ *  2. [advertisedName] — the name the advertisement itself carries.
+ *  3. [cachedName] — the name the OS remembers for the remote device.
+ *  4. [persistedName] — the Device Name (0x2A00) an earlier connection read from the
+ *     device, kept for a device that advertises no name at all.
+ *  5. the NotePin manufacturer-data fallback.
+ *
+ * An empty string means the device stayed nameless; the list then shows a friendly
+ * "unknown device" label rather than a bare identifier.
  */
 fun discoveredPeripheralName(
     advertisedName: String?,
     cachedName: String?,
     manufacturerData: ByteArray?,
+    bondedName: String? = null,
+    persistedName: String? = null,
 ): String {
+    bondedName?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
     advertisedName?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
     cachedName?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
+    persistedName?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
     if (isNotePinAdvertisement(manufacturerData)) return NOTE_PIN_FALLBACK_NAME
     return ""
 }

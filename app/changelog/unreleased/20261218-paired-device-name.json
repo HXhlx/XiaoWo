@@ -1,0 +1,4 @@
+{
+  "change": "A Bluetooth device you have already paired shows the name you gave it, instead of an unnamed row",
+  "platforms": ["android"]
+}

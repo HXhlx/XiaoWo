@@ -1257,7 +1257,7 @@ class BleHostApi {
     ;
   }
 
-  /// iOS Omi ingress recovery; Android leaves this cut disabled.
+  /// iOS 小蜗 ingress recovery; Android leaves this cut disabled.
   Future<void> setCaptureAuthorized(String uuid, bool authorized) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.omi_pigeon.BleHostApi.setCaptureAuthorized$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
@@ -1427,6 +1427,55 @@ class BleHostApi {
     )
     ;
     return (pigeonVar_replyValue! as List<Object?>).cast<BleBatteryPoint>();
+  }
+
+  /// The names the OS shows for the devices it is paired with, keyed by device id
+  /// (the MAC address on Android).
+  ///
+  /// The system Bluetooth settings show the alias the user set, so this is the name
+  /// the user recognises. iOS has no public API for the system's paired-device list,
+  /// so it answers with an empty map there.
+  Future<Map<String, String>> getBondedDeviceNames() async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.omi_pigeon.BleHostApi.getBondedDeviceNames$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as Map<Object?, Object?>).cast<String, String>();
+  }
+
+  /// The Device Name (0x2A00) a previous connection read from the device over GATT,
+  /// keyed by device id.
+  ///
+  /// Android only: iOS relies on the name CoreBluetooth already reports for the
+  /// peripheral and answers with an empty map.
+  Future<Map<String, String>> getPersistedDeviceNames() async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.omi_pigeon.BleHostApi.getPersistedDeviceNames$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as Map<Object?, Object?>).cast<String, String>();
   }
 
   /// (Android only) Check if any CompanionDeviceManager association exists.

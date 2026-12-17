@@ -1086,7 +1086,7 @@ interface BleHostApi {
   fun writeCharacteristic(peripheralUuid: String, serviceUuid: String, characteristicUuid: String, data: ByteArray, callback: (Result<Unit>) -> Unit)
   fun subscribeCharacteristic(peripheralUuid: String, serviceUuid: String, characteristicUuid: String, callback: (Result<Unit>) -> Unit)
   fun unsubscribeCharacteristic(peripheralUuid: String, serviceUuid: String, characteristicUuid: String)
-  /** iOS Omi ingress recovery; Android leaves this cut disabled. */
+  /** iOS 小蜗 ingress recovery; Android leaves this cut disabled. */
   fun setCaptureAuthorized(uuid: String, authorized: Boolean)
   fun getBluetoothState(): String
   /**
@@ -1101,6 +1101,23 @@ interface BleHostApi {
   /** Bounded native BLE-only diagnostics as JSON. No audio or transcript payloads. */
   fun getExtendedDeviceDiagnostics(uuid: String, callback: (Result<String>) -> Unit)
   fun getBatteryHistory(uuid: String, callback: (Result<List<BleBatteryPoint>>) -> Unit)
+  /**
+   * The names the OS shows for the devices it is paired with, keyed by device id
+   * (the MAC address on Android).
+   *
+   * The system Bluetooth settings show the alias the user set, so this is the name
+   * the user recognises. iOS has no public API for the system's paired-device list,
+   * so it answers with an empty map there.
+   */
+  fun getBondedDeviceNames(callback: (Result<Map<String, String>>) -> Unit)
+  /**
+   * The Device Name (0x2A00) a previous connection read from the device over GATT,
+   * keyed by device id.
+   *
+   * Android only: iOS relies on the name CoreBluetooth already reports for the
+   * peripheral and answers with an empty map.
+   */
+  fun getPersistedDeviceNames(callback: (Result<Map<String, String>>) -> Unit)
   /** (Android only) Check if any CompanionDeviceManager association exists. */
   fun hasCompanionDeviceAssociation(): Boolean
   /** (Android only) Initiate CompanionDeviceManager association for a device. */
@@ -1463,6 +1480,42 @@ interface BleHostApi {
             val args = message as List<Any?>
             val uuidArg = args[0] as String
             api.getBatteryHistory(uuidArg) { result: Result<List<BleBatteryPoint>> ->
+              val error = result.exceptionOrNull()
+              if (error != null) {
+                reply.reply(PigeonCommunicatorPigeonUtils.wrapError(error))
+              } else {
+                val data = result.getOrNull()
+                reply.reply(PigeonCommunicatorPigeonUtils.wrapResult(data))
+              }
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.omi_pigeon.BleHostApi.getBondedDeviceNames$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            api.getBondedDeviceNames{ result: Result<Map<String, String>> ->
+              val error = result.exceptionOrNull()
+              if (error != null) {
+                reply.reply(PigeonCommunicatorPigeonUtils.wrapError(error))
+              } else {
+                val data = result.getOrNull()
+                reply.reply(PigeonCommunicatorPigeonUtils.wrapResult(data))
+              }
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.omi_pigeon.BleHostApi.getPersistedDeviceNames$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { _, reply ->
+            api.getPersistedDeviceNames{ result: Result<Map<String, String>> ->
               val error = result.exceptionOrNull()
               if (error != null) {
                 reply.reply(PigeonCommunicatorPigeonUtils.wrapError(error))
