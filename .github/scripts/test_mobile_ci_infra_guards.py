@@ -45,8 +45,13 @@ IOS_COLD_PATH_TIMEOUT_MINUTES = 50
 # checks plus the whole flutter test suite) now takes ~30 min of wall time on
 # ubuntu-latest; run 49484060872 attempt 1 was cancelled at the 30-min cap at
 # 30:16 with all real test steps passing, mirroring the analyze-and-test ceiling
-# problem this file already documents (PR #24370). 40 keeps ~10 min of headroom.
-JOURNEYS_TIMEOUT_MINUTES = 40
+# problem this file already documents (PR #24370). 40 kept ~10 min of headroom,
+# but the suite grew with M14-M19 and the job then measured 36m54s against the
+# 40-minute ceiling (PR #71 run 50106715137: 36m08s) - under 4 minutes of
+# headroom, so a slower runner day cancels a healthy job after every real test
+# step passes. 60 is the asserted budget: the same ceiling analyze-and-test
+# already carries, with ~20 minutes of headroom over the measured wall.
+JOURNEYS_TIMEOUT_MINUTES = 60
 
 BUILD_GRADLE_NDK_PIN_RE = re.compile(
     r'ndkVersion\s+System\.getenv\(\)\["NDK_VERSION"\]\s*\?:\s*"([0-9][0-9.]*)"'
@@ -192,7 +197,7 @@ class MobileCIInfraGuardTests(unittest.TestCase):
             "at the 30-min cap at 30:16 with all real test steps passing. The ceiling must "
             "stay above that measured path or a healthy job is cancelled after every real "
             "test step passes; re-measure "
-            "before changing and never lower it below analyze-and-test's 40-min ceiling.",
+            "before changing and never lower it below analyze-and-test's 60-min ceiling.",
         )
 
 

@@ -945,3 +945,89 @@ def test_desktop_promotion_guard_rejects_reintroduced_qualification_trigger(tmp_
     promotion.write_text(original + "\nqualification_run_id: 1\n", encoding="utf-8")
     errors = GUARDS.check_desktop_promotion_independent_of_qualification()
     assert any("still depends on qualification" in error for error in errors), errors
+
+
+def _copy_store_lane_tree(tmp_path: Path, monkeypatch) -> Path:
+    """Copy the mobile store lane into a scratch tree the guard can read."""
+    for relative in (
+        ".github/workflows/mobile_daily_train.yml",
+        ".github/workflows/mobile_rollout_watch.yml",
+        ".github/scripts/dispatch_mobile_daily_train.py",
+        ".github/scripts/dispatch_mobile_rollout_watch.py",
+    ):
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(REPO_ROOT / relative, target)
+    monkeypatch.setattr(GUARDS, "ROOT", tmp_path)
+    return tmp_path
+
+
+def test_mobile_store_lane_follows_this_repository_in_the_current_tree():
+    errors = GUARDS.check_mobile_store_lane_follows_this_repository()
+
+    assert errors == [], errors
+
+
+def test_mobile_store_lane_guard_rejects_upstream_codemagic_app_fallback(tmp_path, monkeypatch):
+    _copy_store_lane_tree(tmp_path, monkeypatch)
+    _mutate(
+        tmp_path / ".github/workflows/mobile_daily_train.yml",
+        "          CODEMAGIC_APP_ID: ${{ vars.CODEMAGIC_APP_ID }}",
+        "          CODEMAGIC_APP_ID: ${{ vars.CODEMAGIC_APP_ID || '66c95e6ec76853c447b8bcbb' }}",
+    )
+
+    errors = GUARDS.check_mobile_store_lane_follows_this_repository()
+
+    assert any("upstream's Codemagic application id" in error for error in errors), errors
+
+
+def test_mobile_store_lane_guard_requires_the_resolved_default_branch(tmp_path, monkeypatch):
+    _copy_store_lane_tree(tmp_path, monkeypatch)
+    _mutate(
+        tmp_path / ".github/workflows/mobile_rollout_watch.yml",
+        "python3 .github/scripts/repository_default_branch.py",
+        "python3 .github/scripts/hardcoded_branch.py",
+    )
+
+    errors = GUARDS.check_mobile_store_lane_follows_this_repository()
+
+    assert any("must resolve the repository's default branch" in error for error in errors), errors
+
+
+def test_mobile_store_lane_guard_requires_a_scheduled_trigger(tmp_path, monkeypatch):
+    _copy_store_lane_tree(tmp_path, monkeypatch)
+    _mutate(
+        tmp_path / ".github/workflows/mobile_daily_train.yml",
+        "  schedule:\n    - cron: \"0 14 * * *\"\n",
+        "",
+    )
+
+    errors = GUARDS.check_mobile_store_lane_follows_this_repository()
+
+    assert any("must keep a scheduled trigger" in error for error in errors), errors
+
+
+def test_mobile_store_lane_guard_rejects_upstream_repository_fallback(tmp_path, monkeypatch):
+    _copy_store_lane_tree(tmp_path, monkeypatch)
+    _mutate(
+        tmp_path / ".github/scripts/dispatch_mobile_rollout_watch.py",
+    "value = os.environ.get(\"GITHUB_REPOSITORY\", \"\").strip()",
+    "value = os.environ.get(\"GITHUB_REPOSITORY\", \"BasedHardware/omi\").strip()",
+    )
+
+    errors = GUARDS.check_mobile_store_lane_follows_this_repository()
+
+    assert any("must not fall back to upstream's repository" in error for error in errors), errors
+
+
+def test_mobile_store_lane_guard_rejects_a_hardcoded_main_branch(tmp_path, monkeypatch):
+    _copy_store_lane_tree(tmp_path, monkeypatch)
+    _mutate(
+        tmp_path / ".github/scripts/dispatch_mobile_daily_train.py",
+    "    branch: str,\n",
+    "    branch: str = \"main\",\n",
+    )
+
+    errors = GUARDS.check_mobile_store_lane_follows_this_repository()
+
+    assert any("must not default the target branch to upstream's default branch" in error for error in errors), errors

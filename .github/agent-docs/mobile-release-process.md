@@ -24,7 +24,7 @@ build.
 
 The release source must have both of these successful checks on the exact SHA:
 
-1. the first-attempt `Release Eligibility` push run on `main`;
+1. the first-attempt `Release Eligibility` push run on the repository's default branch (`main` upstream, `xiaowo-main` in this fork);
 2. the `Mobile Release Eligibility` aggregate from `Mobile App Checks`.
 
 The aggregate deliberately treats conditionally inapplicable mobile jobs as
@@ -219,12 +219,30 @@ tombstone prevents later sweeps from re-arming that version.
 
 ## Daily store train
 
-`.github/workflows/mobile_daily_train.yml` (workflow_dispatch; the fixed 14:00
-UTC schedule was removed 2026-10-14 — dispatch is owned by the operator-side
-release gate, a daily agent cron that audits the candidate against the live
-baseline and only dispatches on a green verdict; manual dispatch with
-`dry_run` remains available) starts the Codemagic `mobile-daily-train` workflow
-on `main`, which runs `app/scripts/mobile_daily_train.py --platform both`.
+`.github/workflows/mobile_daily_train.yml` starts the Codemagic
+`mobile-daily-train` workflow on the repository's default branch (`main`
+upstream, `xiaowo-main` in this fork), which runs
+`app/scripts/mobile_daily_train.py --platform both`.
+
+Upstream dispatches it from the operator-side release gate, a daily agent cron
+that audits the candidate against the live baseline and only dispatches on a
+green verdict; upstream's fixed 14:00 UTC schedule was removed 2026-10-14 so an
+ungated train can no longer fire on a bad candidate. That operator gate lives
+on the upstream operator machine and does not exist for this fork, so nothing
+would ever dispatch the train here: the rollout watch's gate receipt could
+never turn green and the exposure ladder would stay frozen forever. The fork
+therefore keeps the same 14:00 UTC slot as a repository schedule. The
+audited-candidate pins below still let an operator gate one specific release
+by hand, and the train fails closed when the store no longer matches a pin.
+Manual dispatch (workflow_dispatch, with optional `dry_run`) remains available.
+
+The lane follows the repository's own default branch instead of a hardcoded
+name: `.github/scripts/repository_default_branch.py` resolves it from the event
+payload (falling back to the API) and fails closed rather than guessing, so the
+Codemagic build is requested for the branch this repository actually
+publishes. The Codemagic application id comes from the repository variable
+`CODEMAGIC_APP_ID`; an unset id fails the dispatch closed instead of targeting
+another tenant's application.
 
 Self-driving release posture (since 2026-10-14, intraday exposure ladder since
 2026-10-17): the train no longer stops at a human queue point. iOS submissions
@@ -279,7 +297,10 @@ that appeared in the audit→dispatch gap is unaudited and refused, and a
 pinned build that vanished fails closed too. The self-driving posture removed
 the old human queue's final interception point; the pin is its replacement.
 An unset pin leaves the platform unpinned (how the gate dispatches today);
-making pins mandatory belongs to the gate, which lives outside this repo.
+making pins mandatory belongs to the gate, which lives outside this repo. In
+this fork the repository schedule dispatches unpinned, because the operator
+gate does not exist here: the store-side brakes (iOS PAUSED, Android HALTED),
+the capture-health HOLD and the pins themselves remain the operator controls.
 
 Gate receipts: see "Intraday exposure ladder" above — every advancing Android
 action stamps a minute-precision receipt into the Play release name so a
@@ -288,7 +309,8 @@ retry inside an observation window cannot hop twice.
 ### Ladder liveness
 
 `mobile_rollout_watch.yml` only advances exposure while a `mobile_daily_train`
-run on `main` succeeded within `GATE_RECEIPT_MAX_AGE` (26h). A red or silent
+run on the repository's default branch (`xiaowo-main` in this fork) succeeded
+within `GATE_RECEIPT_MAX_AGE` (26h). A red or silent
 gate therefore freezes every ladder hop on both platforms, and nothing else
 in the pipeline notices. On 2026-11-14 → 11-16 that happened for real: the
 external dispatcher was paused, no train ran, every watch run printed
@@ -408,7 +430,8 @@ the ladder cannot wedge production on a stale held commit.
 Release notes: the train runs `collect` for a **new** candidate version in
 its checkout (unreleased fragments fold into `releases/<version>.json`
 without a commit, so notes are never empty); it logs the `collect` command to
-commit the same lines to `main`. Ladder hops of an in-flight rollout never
+commit the same lines to the repository's default branch (`xiaowo-main` in this
+fork). Ladder hops of an in-flight rollout never
 collect: they re-use the What's-New text Play already holds for that rollout
 (the durable release file is only a no-collect fallback), so fragments
 authored for the *next* version are never misattributed to the one mid-flight.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start one Codemagic `mobile-rollout-advance` run on main.
+"""Start one Codemagic `mobile-rollout-advance` run on the repository's default branch.
 
 Codemagic schedules exist only in its UI, so the intraday exposure ladder is
 advanced through the GitHub cron in .github/workflows/mobile_rollout_watch.yml,
@@ -10,6 +10,13 @@ released rollouts along the ladder — the iOS phased rollout jumps to 100% afte
 its 12-hour observation window (never while PAUSED in App Store Connect), the
 Android staged rollout takes its next hop (1% -> 10% -> 50% -> 100%) after its
 4-hour window.
+
+The branch is a required argument rather than a constant, and the gate-receipt
+lookup uses the same value: upstream's default branch is `main`, this fork's is
+`xiaowo-main`, and a receipt query that names the wrong branch can never see a
+successful daily train — the ladder would stay frozen forever even on a
+repository whose train runs every day. The caller resolves the branch
+(.github/scripts/repository_default_branch.py) and passes it in.
 """
 
 from __future__ import annotations
@@ -29,8 +36,21 @@ WORKFLOW_ID = "mobile-rollout-advance"
 GATE_RECEIPT_MAX_AGE = timedelta(hours=26)
 
 
+def repository() -> str:
+    """The repository this run belongs to.
+
+    There is no default: an unset GITHUB_REPOSITORY must not silently become
+    another repository's name. The fork's store lane reads and writes its own
+    repository's run history, never upstream's.
+    """
+    value = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not value:
+        raise DispatchError("GITHUB_REPOSITORY is required to look up the daily gate receipt")
+    return value
+
+
 def _gate_runs(query: list[str]) -> list[dict]:
-    repository = os.environ.get("GITHUB_REPOSITORY", "BasedHardware/omi")
+    repository_name = repository()
     try:
         result = subprocess.run(
             [
@@ -38,7 +58,7 @@ def _gate_runs(query: list[str]) -> list[dict]:
                 "api",
                 "--method",
                 "GET",
-                f"repos/{repository}/actions/workflows/mobile_daily_train.yml/runs",
+                f"repos/{repository_name}/actions/workflows/mobile_daily_train.yml/runs",
                 *query,
             ],
             capture_output=True,
@@ -55,13 +75,14 @@ def _gate_runs(query: list[str]) -> list[dict]:
     return runs
 
 
-def latest_gate_receipt() -> datetime | None:
-    runs = _gate_runs(["-f", "branch=main", "-f", "status=success", "-f", "per_page=1"])
+def latest_gate_receipt(branch: str) -> datetime | None:
+    """The newest successful daily train on `branch`, or None when there is none."""
+    runs = _gate_runs(["-f", f"branch={branch}", "-f", "status=success", "-f", "per_page=1"])
     if not runs:
         return None
     run = runs[0]
-    if not isinstance(run, dict) or run.get("head_branch") != "main" or run.get("conclusion") != "success":
-        raise DispatchError("GitHub daily gate receipt is not a successful main run")
+    if not isinstance(run, dict) or run.get("head_branch") != branch or run.get("conclusion") != "success":
+        raise DispatchError(f"GitHub daily gate receipt is not a successful {branch} run")
     try:
         created_at = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
     except (KeyError, AttributeError, TypeError, ValueError) as error:
@@ -71,8 +92,8 @@ def latest_gate_receipt() -> datetime | None:
     return created_at
 
 
-def latest_gate_run() -> str:
-    """Describe the newest main train run, whatever its conclusion.
+def latest_gate_run(branch: str) -> str:
+    """Describe the newest train run on `branch`, whatever its conclusion.
 
     Freeze diagnostics only: this distinguishes "the dispatcher stopped
     dispatching" (no runs at all) from "the train is running and failing"
@@ -81,13 +102,13 @@ def latest_gate_run() -> str:
     freeze itself is still reported.
     """
     try:
-        runs = _gate_runs(["-f", "branch=main", "-f", "per_page=1"])
+        runs = _gate_runs(["-f", f"branch={branch}", "-f", "per_page=1"])
     except DispatchError:
         return "latest run: unavailable"
     if not runs:
         return "latest run: none"
     run = runs[0]
-    if not isinstance(run, dict) or run.get("head_branch") != "main":
+    if not isinstance(run, dict) or run.get("head_branch") != branch:
         return "latest run: unexpected"
     try:
         created_at = datetime.fromisoformat(str(run["created_at"]).replace("Z", "+00:00"))
@@ -98,10 +119,12 @@ def latest_gate_run() -> str:
     return f"latest run: {state} at {created_at.isoformat()}"
 
 
-def build_payload(app_id: str, *, dry_run: bool, branch: str = "main", capture_health_override: str = "") -> dict:
+def build_payload(app_id: str, *, dry_run: bool, branch: str, capture_health_override: str = "") -> dict:
     """Codemagic drops the whole variables object on an empty string, so every value is non-empty."""
     if not app_id:
         raise DispatchError("Codemagic app id is required")
+    if not branch.strip():
+        raise DispatchError("the target branch is required")
     variables = {"TRAIN_ADVANCE_ROLLOUTS": "true", "TRAIN_DRY_RUN": "true" if dry_run else "false"}
     if capture_health_override.strip():
         # One-shot: lets this run's hops past a capture-health HOLD, with the reason in the log.
@@ -114,9 +137,15 @@ def build_payload(app_id: str, *, dry_run: bool, branch: str = "main", capture_h
     }
 
 
-def dispatch(app_id: str, token: str, *, dry_run: bool, capture_health_override: str = "") -> str:
+def dispatch(
+    app_id: str, token: str, *, dry_run: bool, branch: str, capture_health_override: str = ""
+) -> str:
     response = _api_post(
-        BUILDS_API, token, build_payload(app_id, dry_run=dry_run, capture_health_override=capture_health_override)
+        BUILDS_API,
+        token,
+        build_payload(
+            app_id, dry_run=dry_run, branch=branch, capture_health_override=capture_health_override
+        ),
     )
     build_id = response.get("buildId")
     if not isinstance(build_id, str) or not build_id:
@@ -135,6 +164,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--app-id", required=True)
     parser.add_argument("--dry-run", choices=("true", "false"), default="false")
     parser.add_argument(
+        "--branch",
+        required=True,
+        help="The repository's default branch: the branch the advance build is requested for, "
+        "and the branch whose successful daily train counts as the gate receipt.",
+    )
+    parser.add_argument(
         "--capture-health-override",
         default="",
         help="reason to advance past a capture-health HOLD for this run only (empty = no override)",
@@ -150,13 +185,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     try:
-        receipt = latest_gate_receipt()
+        receipt = latest_gate_receipt(args.branch)
         frozen = receipt is None or not timedelta(0) <= datetime.now(timezone.utc) - receipt <= GATE_RECEIPT_MAX_AGE
         if frozen:
             last = receipt.isoformat() if receipt is not None else "never"
             reason = (
-                f"LADDER FROZEN: no successful mobile_daily_train run in the last 26h "
-                f"(last success: {last}; {latest_gate_run()})"
+                f"LADDER FROZEN: no successful mobile_daily_train run on {args.branch} "
+                f"in the last 26h (last success: {last}; {latest_gate_run(args.branch)})"
             )
             override = args.gate_freeze_override.strip()
             if not override:
@@ -175,7 +210,11 @@ def main(argv: list[str] | None = None) -> int:
             print("CODEMAGIC_API_TOKEN is required", file=sys.stderr)
             return 1
         build_id = dispatch(
-            args.app_id, token, dry_run=args.dry_run == "true", capture_health_override=args.capture_health_override
+            args.app_id,
+            token,
+            dry_run=args.dry_run == "true",
+            branch=args.branch,
+            capture_health_override=args.capture_health_override,
         )
     except DispatchError as error:
         print(f"dispatch failed: {error}", file=sys.stderr)
