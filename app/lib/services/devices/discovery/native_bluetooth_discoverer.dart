@@ -21,6 +21,11 @@ class NativeBluetoothDiscoverer extends DeviceDiscoverer {
   /// Increments when a scan starts, so a diagnosis can ignore scans from before it was armed.
   static int scanSequence = 0;
 
+  /// How long the scan waits for the platform's known device names before it goes
+  /// on without them. The platform already names the peripherals it discovers, so
+  /// these names only add what the platform could not read itself.
+  static const Duration _knownNamesTimeout = Duration(seconds: 2);
+
   /// Outcome of the latest scan; distinct advertisers are counted only once it completes.
   static ({DeviceScanEmptyDiagnosisScanOutcome outcome, int peripheralsSeen}) lastScan =
       (outcome: DeviceScanEmptyDiagnosisScanOutcome.notStarted, peripheralsSeen: 0);
@@ -57,12 +62,26 @@ class NativeBluetoothDiscoverer extends DeviceDiscoverer {
 
     final previousCallback = BleBridge.instance.peripheralDiscoveredCallback;
 
+    // The names the platform already knows, read before the scan starts so the very
+    // first advertisement is named with them too.
+    final knownNames = await _knownDeviceNames();
+
     BleBridge.instance.peripheralDiscoveredCallback = (BlePeripheral peripheral) {
       heard.add(peripheral.uuid);
-      if (peripheral.name.isNotEmpty) {
+      final name = resolveDeviceName(
+        peripheral,
+        bondedNames: knownNames.bonded,
+        persistedNames: knownNames.persisted,
+      );
+      if (name.isNotEmpty) {
         // Deduplicate by UUID
         results.removeWhere((p) => p.uuid == peripheral.uuid);
-        results.add(peripheral);
+        results.add(BlePeripheral(
+          uuid: peripheral.uuid,
+          name: name,
+          rssi: peripheral.rssi,
+          serviceUuids: peripheral.serviceUuids,
+        ));
       }
     };
 
@@ -93,6 +112,50 @@ class NativeBluetoothDiscoverer extends DeviceDiscoverer {
       }
       BleBridge.instance.peripheralDiscoveredCallback = previousCallback;
     }
+  }
+
+  /// The names the platform already knows, fetched once per scan.
+  ///
+  /// Both queries are best effort: a platform that cannot answer (no permission, no
+  /// paired devices) yields empty maps, and the scan keeps the names the
+  /// advertisement carries. They are asked for side by side, so the scan waits for
+  /// one timeout instead of two, and one failing query does not cost the other.
+  Future<({Map<String, String> bonded, Map<String, String> persisted})> _knownDeviceNames() async {
+    final bonded = _knownNames(_hostApi.getBondedDeviceNames(), 'paired');
+    final persisted = _knownNames(_hostApi.getPersistedDeviceNames(), 'persisted');
+    return (bonded: await bonded, persisted: await persisted);
+  }
+
+  /// One best-effort name query. A platform that cannot answer yields no names.
+  Future<Map<String, String>> _knownNames(Future<Map<String, String>> query, String source) async {
+    try {
+      return await query.timeout(_knownNamesTimeout);
+    } catch (e) {
+      Logger.debug('NativeBluetoothDiscoverer: $source device names unavailable: $e');
+      return const <String, String>{};
+    }
+  }
+
+  /// The name to show for a discovered peripheral.
+  ///
+  /// The name the OS shows for a device it is paired with wins: that is the alias the
+  /// user set in the system Bluetooth settings, so it is the name the user recognises.
+  /// The scanned name is the platform-resolved one (advertised > cached > the name the
+  /// device reported over GATT > the manufacturer fallback), so it is kept as it is.
+  /// Only a device nothing is known about falls back to the name it reported about
+  /// itself, and to no name at all when even that is missing.
+  @visibleForTesting
+  static String resolveDeviceName(
+    BlePeripheral peripheral, {
+    required Map<String, String> bondedNames,
+    required Map<String, String> persistedNames,
+  }) {
+    final id = peripheral.uuid.toUpperCase();
+    final bonded = bondedNames[id]?.trim() ?? '';
+    if (bonded.isNotEmpty) return bonded;
+    final scanned = peripheral.name.trim();
+    if (scanned.isNotEmpty) return scanned;
+    return persistedNames[id]?.trim() ?? '';
   }
 
   @override

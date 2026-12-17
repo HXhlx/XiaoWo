@@ -41,4 +41,58 @@ class OmiBleDiscoveryNamingTest {
         assertEquals("", discoveredPeripheralName(null, null, null))
         assertEquals("", discoveredPeripheralName(null, null, byteArrayOf(0x01, 0x02, 0x03, 0x04)))
     }
+
+    // ── The name the system shows for a paired device ──
+
+    @Test
+    fun `the system name of a paired device wins over every other source`() {
+        assertEquals(
+            "小蜗",
+            discoveredPeripheralName(
+                advertisedName = "NotePin S",
+                cachedName = "cached",
+                manufacturerData = notePin,
+                bondedName = "小蜗",
+                persistedName = "persisted",
+            ),
+        )
+    }
+
+    @Test
+    fun `the system name of a paired device is trimmed`() {
+        assertEquals("小蜗", discoveredPeripheralName(null, null, null, bondedName = "  小蜗  "))
+    }
+
+    @Test
+    fun `a blank system name falls back to the advertised name`() {
+        assertEquals("NotePin S", discoveredPeripheralName("NotePin S", "cached", notePin, bondedName = "   "))
+        assertEquals("NotePin S", discoveredPeripheralName("NotePin S", "cached", notePin, bondedName = null))
+    }
+
+    @Test
+    fun `the advertised name wins over the cached name when nothing is paired`() {
+        assertEquals("advertised", discoveredPeripheralName("advertised", "cached", null))
+    }
+
+    @Test
+    fun `the cached name wins over a name the device reported over gatt`() {
+        assertEquals("cached", discoveredPeripheralName(null, "cached", null, persistedName = "persisted"))
+    }
+
+    @Test
+    fun `a name the device reported over gatt wins over the note pin fallback`() {
+        assertEquals("persisted", discoveredPeripheralName(null, null, notePin, persistedName = "persisted"))
+    }
+
+    @Test
+    fun `the note pin fallback still fills an otherwise empty name`() {
+        assertEquals("NotePin", discoveredPeripheralName(null, null, notePin))
+        assertEquals("NotePin", discoveredPeripheralName("", "  ", notePin, bondedName = "", persistedName = ""))
+    }
+
+    @Test
+    fun `a device nothing is known about stays nameless so the list can label it`() {
+        assertEquals("", discoveredPeripheralName(null, null, null))
+        assertEquals("", discoveredPeripheralName(null, null, null, bondedName = "", persistedName = "  "))
+    }
 }

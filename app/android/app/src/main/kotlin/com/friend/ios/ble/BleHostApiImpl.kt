@@ -173,6 +173,16 @@ class BleHostApiImpl(private val getActivity: () -> Activity?) : BleHostApi {
         callback(Result.success(bleManager.getBatteryHistory(uuid)))
     }
 
+    // ── Device names ──
+
+    override fun getBondedDeviceNames(callback: (Result<Map<String, String>>) -> Unit) {
+        callback(Result.success(bleManager.bondedDeviceNames()))
+    }
+
+    override fun getPersistedDeviceNames(callback: (Result<Map<String, String>>) -> Unit) {
+        callback(Result.success(bleManager.persistedDeviceNames()))
+    }
+
     override fun getDeviceDiagnostics(uuid: String, callback: (Result<BleDeviceDiagnostics>) -> Unit) {
         val service = OmiBleForegroundService.instance
         if (service != null) {

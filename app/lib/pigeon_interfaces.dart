@@ -241,6 +241,25 @@ abstract class BleHostApi {
   @SwiftFunction('getBatteryHistory(uuid:)')
   List<BleBatteryPoint> getBatteryHistory(String uuid);
 
+  /// The names the OS shows for the devices it is paired with, keyed by device id
+  /// (the MAC address on Android).
+  ///
+  /// The system Bluetooth settings show the alias the user set, so this is the name
+  /// the user recognises. iOS has no public API for the system's paired-device list,
+  /// so it answers with an empty map there.
+  @async
+  @SwiftFunction('getBondedDeviceNames()')
+  Map<String, String> getBondedDeviceNames();
+
+  /// The Device Name (0x2A00) a previous connection read from the device over GATT,
+  /// keyed by device id.
+  ///
+  /// Android only: iOS relies on the name CoreBluetooth already reports for the
+  /// peripheral and answers with an empty map.
+  @async
+  @SwiftFunction('getPersistedDeviceNames()')
+  Map<String, String> getPersistedDeviceNames();
+
   /// (Android only) Check if any CompanionDeviceManager association exists.
   @SwiftFunction('hasCompanionDeviceAssociation()')
   bool hasCompanionDeviceAssociation();

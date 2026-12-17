@@ -18,7 +18,7 @@ Speakers: `SpeakerNames`/`DiarizationLabel` (`lib/ui/format/`); `EpisodePresenta
 GREEN gate (13:15 UTC) → train: iOS phased 100% after 12h; Android 1%→10%→50%→100%; rollout-advance every 4h on a ≤26h GREEN receipt. **Never withdraw an iOS version Apple has to ship a newer one.** `.github/agent-docs/mobile-release-process.md`.
 
 ### Generated Files (never edit)
-envied, json_serializable, pigeon (`lib/pigeon_interfaces.dart` → `lib/gen/` + iOS/Android stubs), and flutter_gen: `flutter pub run build_runner build`. ARB → `flutter gen-l10n` (`lib/l10n/app_localizations*.dart`). Never edit `*.g.dart` / `*.gen.dart`.
+envied, json_serializable, and flutter_gen: `flutter pub run build_runner build`. Pigeon (`lib/pigeon_interfaces.dart` → `lib/gen/` + iOS/Android stubs): `dart run pigeon --input lib/pigeon_interfaces.dart` — pigeon 26 no longer ships a build_runner builder, so build_runner alone leaves the stubs stale. ARB → `flutter gen-l10n` (`lib/l10n/app_localizations*.dart`). Never edit `*.g.dart` / `*.gen.dart`.
 
 ### Setup Sequence
 ```bash
@@ -40,7 +40,7 @@ with the matching `OMI_APP_PROFILE`; release/profile helpers do this too.
 - iOS side: `ios/Runner/PigeonCommunicator.g.swift`
 - Android side: `android/app/src/main/kotlin/com/friend/ios/PigeonCommunicator.g.kt`
 - Implementation: `ios/Runner/RecorderHostApiImpl.swift`
-- After editing the contract, regenerate: `flutter pub run build_runner build`
+- After editing the contract, regenerate: `dart run pigeon --input lib/pigeon_interfaces.dart`
 
 ### MethodChannel (Phone Calls)
 - Channel: `com.omi/phone_calls` + EventChannel `com.omi/phone_calls/events`

@@ -43,6 +43,9 @@ class OmiBleManager private constructor(private val application: Application) {
         private const val RSSI_HISTORY_LIMIT = 120
         private const val BOND_TIMEOUT_MS = 15000L // 15s — bond request timeout
         private const val PREFS_BATTERY = "battery_history"
+        private const val PREFS_DEVICE_NAMES = "ble_device_names"
+        /** A device that never answers the Device Name read must not stall the GATT queue. */
+        private const val DEVICE_NAME_READ_TIMEOUT_MS = 10000L
         private val BATTERY_LEVEL_CHAR_UUID = UUID.fromString("00002a19-0000-1000-8000-00805f9b34fb")
         private const val DIAGNOSTICS_SERVICE = "19b10040-e8f2-537e-4f6c-d104768a1214"
         private const val DIAGNOSTICS_CHAR = "19b10041-e8f2-537e-4f6c-d104768a1214"
@@ -142,6 +145,28 @@ class OmiBleManager private constructor(private val application: Application) {
     val rssiHistory = java.util.concurrent.ConcurrentHashMap<String, java.util.ArrayDeque<Pair<Long, Int>>>()
     val chargingState = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
     private val lastDiagnosticsReadUptime = mutableMapOf<String, Long>()
+
+    /**
+     * The names the OS shows for the devices it is paired with, keyed by MAC.
+     *
+     * Read once per scan, because the lookup crosses into the system service and the
+     * scan reads it for every advertisement.
+     */
+    @Volatile
+    private var bondedDeviceNamesCache: Map<String, String>? = null
+
+    /** The names a device reported about itself over GATT, keyed by MAC. */
+    private val deviceNameStore: BleDeviceNameStore by lazy {
+        val prefs = application.getSharedPreferences(PREFS_DEVICE_NAMES, Context.MODE_PRIVATE)
+        BleDeviceNameStore(
+            readAll = {
+                prefs.all.entries.mapNotNull { (key, value) ->
+                    (value as? String)?.let { key to it }
+                }.toMap()
+            },
+            write = { key, value -> prefs.edit().putString(key, value).apply() },
+        )
+    }
     private val lastAudioNotification = GenerationAudioAge<BluetoothGatt>()
 
     fun lastAudioNotificationAgeMs(address: String): Long? =
@@ -166,6 +191,8 @@ class OmiBleManager private constructor(private val application: Application) {
             val address = device.address.uppercase()
 
             Log.i(TAG, "Bond state changed: $address → $bondState")
+            // The paired-device list changed, so the next scan must see the new name.
+            invalidateBondedDeviceNames()
             if (address != bondingAddress) return
             when (bondState) {
                 BluetoothDevice.BOND_BONDED -> {
@@ -241,6 +268,11 @@ class OmiBleManager private constructor(private val application: Application) {
 
         stopScan()
 
+        // The paired-device list changes when the user pairs a device or renames it,
+        // so every scan reads it again instead of keeping it for the whole session.
+        // The lookup itself happens on the first advertisement, off the main thread.
+        invalidateBondedDeviceNames()
+
         val scanner = adapter.bluetoothLeScanner
         if (scanner == null) {
             reportScanBlocked("scanner_unavailable")
@@ -268,8 +300,10 @@ class OmiBleManager private constructor(private val application: Application) {
                 val record = result.scanRecord
                 val name = discoveredPeripheralName(
                     advertisedName = record?.deviceName,
-                    cachedName = device.name,
+                    cachedName = cachedDeviceName(device),
                     manufacturerData = record?.getManufacturerSpecificData(PLAUD_MANUFACTURER_ID),
+                    bondedName = bondedDeviceNames()[address],
+                    persistedName = deviceNameStore.nameFor(address),
                 )
                 val rssi = result.rssi
                 val advServiceUuids = result.scanRecord?.serviceUuids?.map { it.uuid.toString() } ?: emptyList()
@@ -299,6 +333,36 @@ class OmiBleManager private constructor(private val application: Application) {
             scanTimeoutRunnable = runnable
             mainHandler.postDelayed(runnable, timeout * 1000L)
         }
+    }
+
+    /**
+     * The names the OS shows for the devices it is paired with, keyed by MAC.
+     *
+     * The system Bluetooth settings show the alias the user set, so this is the name
+     * the user recognises. A platform that denies the lookup, or a paired device with
+     * no name at all, yields nothing here and the scan keeps its own priority.
+     */
+    fun bondedDeviceNames(): Map<String, String> {
+        bondedDeviceNamesCache?.let { return it }
+        val names = BondedDeviceNames(application, bluetoothAdapter).read()
+        bondedDeviceNamesCache = names
+        return names
+    }
+
+    /** Drops the cached paired-device names; the next lookup reads them again. */
+    fun invalidateBondedDeviceNames() {
+        bondedDeviceNamesCache = null
+    }
+
+    /** The names a device reported about itself over GATT, keyed by MAC. */
+    fun persistedDeviceNames(): Map<String, String> = deviceNameStore.all()
+
+    /** The name the OS cached for the remote device, or null when it has none. */
+    private fun cachedDeviceName(device: BluetoothDevice): String? = try {
+        device.name
+    } catch (e: SecurityException) {
+        Log.w(TAG, "Cached device name unavailable: ${e.message}")
+        null
     }
 
     fun stopScan() {
@@ -436,6 +500,77 @@ class OmiBleManager private constructor(private val application: Application) {
                     }
                 } catch (e: Exception) {
                     readCompletions.remove(key, callback)
+                    callback(Result.failure(e))
+                    completeCommand(command)
+                }
+            }
+            enqueueCommand(command)
+        }
+    }
+
+    /**
+     * Reads the GATT Device Name (0x2A00) of the Generic Access service.
+     *
+     * Opportunistic: a device that advertises no name can still name itself here,
+     * and the name is remembered so a later scan can show it. The read runs on the
+     * shared GATT queue with its own timeout, so a device that never answers cannot
+     * stall the queue, and a failure changes nothing else.
+     */
+    internal fun readDeviceName(address: String, completion: (Result<String>) -> Unit) {
+        mainHandler.post {
+            val addr = address.uppercase()
+            val gatt = connectedGatts[addr] ?: run {
+                completion(Result.failure(Exception("Device not connected")))
+                return@post
+            }
+            val characteristic = findCharacteristic(
+                gatt,
+                BleDeviceNameStore.GENERIC_ACCESS_SERVICE_UUID,
+                BleDeviceNameStore.DEVICE_NAME_CHARACTERISTIC_UUID
+            ) ?: run {
+                completion(Result.failure(Exception("Device Name characteristic not found")))
+                return@post
+            }
+            val key = "$addr:${BleDeviceNameStore.GENERIC_ACCESS_SERVICE_UUID}:${BleDeviceNameStore.DEVICE_NAME_CHARACTERISTIC_UUID}".lowercase()
+            if (readCompletions.containsKey(key)) {
+                completion(Result.failure(Exception("Device Name read already in flight")))
+                return@post
+            }
+            lateinit var command: Runnable
+            lateinit var timeout: Runnable
+            val callback: (Result<ByteArray>) -> Unit = { result ->
+                mainHandler.removeCallbacks(timeout)
+                result.fold(
+                    onSuccess = { bytes ->
+                        val name = BleDeviceNameStore.decodeName(bytes)
+                        if (name == null) {
+                            completion(Result.failure(Exception("Device Name is empty")))
+                        } else {
+                            deviceNameStore.remember(addr, name)
+                            completion(Result.success(name))
+                        }
+                    },
+                    onFailure = { completion(Result.failure(it)) },
+                )
+            }
+            timeout = Runnable {
+                if (readCompletions.remove(key, callback)) {
+                    callback(Result.failure(Exception("Device Name read timed out")))
+                    completeCommand(command)
+                }
+            }
+            command = Runnable {
+                readCompletions[key] = callback
+                try {
+                    if (connectedGatts[addr] !== gatt || !gatt.readCharacteristic(characteristic)) {
+                        readCompletions.remove(key)
+                        callback(Result.failure(Exception("Device Name read rejected")))
+                        completeCommand(command)
+                    } else {
+                        mainHandler.postDelayed(timeout, DEVICE_NAME_READ_TIMEOUT_MS)
+                    }
+                } catch (e: Exception) {
+                    readCompletions.remove(key)
                     callback(Result.failure(e))
                     completeCommand(command)
                 }
@@ -961,6 +1096,11 @@ class OmiBleManager private constructor(private val application: Application) {
             val completion = readCompletions.remove(key)
             // A diagnostics callback arriving after its timeout no longer owns the queue.
             if (charUuid == DIAGNOSTICS_CHAR && completion == null) return@dispatchGattCallback
+            // The same holds for a Device Name read that timed out: its late answer
+            // must not release the command that owns the queue by now.
+            if (charUuid == BleDeviceNameStore.DEVICE_NAME_CHARACTERISTIC_UUID && completion == null) {
+                return@dispatchGattCallback
+            }
             if (status == BluetoothGatt.GATT_SUCCESS) {
                 if (charUuid == "00002a26-0000-1000-8000-00805f9b34fb") {
                     application.getSharedPreferences("ble_diagnostics", Context.MODE_PRIVATE).edit()
