@@ -8,8 +8,8 @@ void main() {
     test('the local fork opens this project\'s own documents', () {
       final urls = legalDocumentUrls(localFork: true);
 
-      expect(urls.termsOfService, 'http://xiaowozhushou.icu/terms/');
-      expect(urls.privacyPolicy, 'http://xiaowozhushou.icu/privacy/');
+      expect(urls.termsOfService, 'https://xiaowozhushou.icu/terms/');
+      expect(urls.privacyPolicy, 'https://xiaowozhushou.icu/privacy/');
     });
 
     test('an upstream build keeps the upstream documents', () {

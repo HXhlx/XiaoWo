@@ -17,7 +17,7 @@ import 'package:omi/services/update/update_checker.dart';
 import 'package:omi/services/update/update_manifest.dart';
 import 'package:omi/services/update/update_service.dart';
 
-const String _manifestUrl = 'http://xiaowozhushou.icu/version.json';
+const String _manifestUrl = 'https://xiaowozhushou.icu/version.json';
 
 String _manifestJson({
   String version = '0.1.0',

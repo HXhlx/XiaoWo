@@ -24,16 +24,14 @@ class LegalDocumentUrls {
 
 /// The 小蜗 documents: `website/terms/` and `website/privacy/`.
 ///
-/// http, not https, on purpose: the site's TLS handshake is refused on the
-/// way in (see website/README.md, "现在的状态"), so an https link does not
-/// open. Switch to https:// here once the certificate is reachable — the
-/// scheme is written down in more than this file now (the update manifest's
-/// changelog URL, the app's help/developer links, website/version.json and
-/// the website's own self-links), so flip them all in one pass. The full
-/// switch-back list is in .agent-brief/m22-report.md.
+/// https since M23: the site serves a Let's Encrypt certificate on 443 and
+/// acme.sh renews it with no human in the loop (see website/README.md,
+/// "现在的状态"). The scheme is written down in more than this file — the
+/// update manifest, the app's help/developer links, website/version.json and
+/// the website's own self-links — so flip them all in one pass.
 const LegalDocumentUrls localLegalDocumentUrls = LegalDocumentUrls(
-  termsOfService: 'http://xiaowozhushou.icu/terms/',
-  privacyPolicy: 'http://xiaowozhushou.icu/privacy/',
+  termsOfService: 'https://xiaowozhushou.icu/terms/',
+  privacyPolicy: 'https://xiaowozhushou.icu/privacy/',
 );
 
 /// The upstream documents, for builds that are not the local fork.
