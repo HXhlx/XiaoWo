@@ -185,20 +185,20 @@ const List<ProviderDescriptor> kProviderCatalog = <ProviderDescriptor>[
     requiresKey: false,
     requiresModel: true,
   ),
-  // On-device LLM via llama.cpp (llama_cpp_dart). The 2020-class-phone rule
-  // that used to live here is history: current phones run 0.6B Q4 at usable
-  // rates, and the card is `requiresModel` so it never activates (and never
-  // downloads) unless the user picks it — old devices simply leave it
-  // unactivated and the chain stays cloud-only, exactly the old behaviour.
+  // On-device LLM: two engines (Edge AI's llama.cpp backend on a GGUF,
+  // Cactus on its own int4 weights) at two sizes (Qwen3.5 0.8B and 2B). The
+  // model id's prefix names the engine, so the card's dropdown is the only
+  // place a user picks one. The card is `requiresModel`, so it never
+  // activates (and never downloads) unless the user picks it — old devices
+  // leave it unactivated and the chain stays cloud-only, exactly the old
+  // behaviour. The order mirrors the app's model registry: 0.8B first (it is
+  // what a 4GB phone can run), 2B as an explicit upgrade.
   ProviderDescriptor(
     id: 'local-llm',
-    label: '本地 LLM (llama.cpp)',
-    capabilities: {ProviderCapability.llm, ProviderCapability.vision},
+    label: '本地 LLM (端侧)',
+    capabilities: {ProviderCapability.llm},
     staticModels: {
-      'llm': ['qwen3-0.6b-q4_k_m'],
-      // Ids declared multimodal in model_profile.dart. Weights are not the
-      // text 0.6B file; a missing tower fails that call and the chain continues.
-      'vision': [
+      'llm': [
         'edge-llama-qwen3.5-0.8b-q4_k_m',
         'cactus-qwen3.5-0.8b-int4',
         'edge-llama-qwen3.5-2b-q4_k_m',
