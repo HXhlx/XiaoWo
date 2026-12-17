@@ -732,8 +732,13 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
   ///
   /// The local card picks the primary engine per service; the model behind
   /// that engine is a second choice, and the card follows it: the ready
-  /// state, the download and the activation all read the picked model. A
-  /// channel with a single model has nothing to pick, so it gets no row.
+  /// state, the download and the activation all read the picked model.
+  ///
+  /// Only models the app can actually fetch are offered. A catalog entry
+  /// without a downloader (whisper's 'base'/'small', the embedding
+  /// alternatives) must not appear as a choice — picking it would promise a
+  /// download that never arrives. So a row needs at least two downloadable
+  /// models.
   ///
   /// Unlike the supplier cards, these rows are shown before the model is
   /// downloaded: picking the model is what the download is for.
@@ -743,7 +748,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       final account = draft.account(channel.id);
       if (account == null) continue;
       for (final cap in channel.capabilities) {
-        final candidates = _candidates(account, cap);
+        final candidates = _candidates(account, cap).where((m) => llm.localLlmModel(m) != null).toList();
         if (candidates.length < 2) continue;
         widgets.add(_localModelRow(channel, account, cap, candidates));
       }

@@ -284,6 +284,12 @@ void main() {
       final response = switch (path) {
         'v1/provider/catalog' => {
             'channels': [
+              _channel('local-whisper', '本地 ASR (Whisper)',
+                  capabilities: ['asr'],
+                  staticModels: {
+                    'asr': ['tiny', 'base', 'small']
+                  },
+                  requiresModel: true),
               _channel('local-llm', '本地 LLM (端侧)',
                   capabilities: ['llm'],
                   staticModels: {
@@ -341,6 +347,13 @@ void main() {
     // The card carries the model dropdown with all four entries.
     final dropdown = find.byKey(const ValueKey('provider_local_model_local-llm_llm'));
     expect(dropdown, findsOneWidget);
+    // A catalog entry without a downloader is not a choice: whisper's
+    // 'base' and 'small' are never fetched, so the local card must not
+    // offer them.
+    expect(
+      find.byKey(const ValueKey('provider_local_model_local-whisper_asr')),
+      findsNothing,
+    );
     await tester.tap(dropdown);
     await tester.pumpAndSettle();
     for (final id in [
