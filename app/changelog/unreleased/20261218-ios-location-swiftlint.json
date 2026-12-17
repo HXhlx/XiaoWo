@@ -1,0 +1,4 @@
+{
+  "kind": "none",
+  "reason": "iOS SwiftLint exclusion for the generated Location Pigeon stub and a native epoch conversion; no user-visible behavior change."
+}

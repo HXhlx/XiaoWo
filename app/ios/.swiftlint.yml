@@ -1,4 +1,6 @@
 # Safety rules for handwritten iOS Swift. Generated Pigeon sources are excluded.
+# Every generated Pigeon file under the linted directories must be listed in the
+# `excluded` list below; a missing entry fails the ios-swiftlint lane.
 only_rules:
   - custom_rules
   - fatal_error_message
@@ -13,6 +15,7 @@ included:
   - omiWatchApp
 excluded:
   - Runner/PigeonCommunicator.g.swift
+  - Runner/Location/LocationPigeon.g.swift
   - Runner/PhoneMic/PhoneMicPigeon.g.swift
   - Runner/SiriIntegration/SiriPigeon.g.swift
 custom_rules:

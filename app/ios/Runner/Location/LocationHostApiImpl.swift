@@ -84,7 +84,7 @@ private extension LocationFix {
       longitude: longitude,
       altitude: nil,
       accuracy: location.horizontalAccuracy >= 0 ? location.horizontalAccuracy : nil,
-      timeMs: Int64(location.timestamp.timeIntervalSince1970 * 1000)
+      timeMs: CheckedIntegerConversion.epochMs(location.timestamp)
     )
   }
 }
