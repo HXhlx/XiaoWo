@@ -381,31 +381,31 @@ class _DigestSink implements Sink<Digest> {
 /// Streams every file of [zip] into [target].
 ///
 /// The archive is decoded from an [InputFileStream], so the 573MB (0.8B) and
-/// 1.3GB (2B) artifacts never land in memory at once; each member is written
-/// out as it is decoded.
+/// 1.3GB (2B) artifacts never land in memory at once. The central directory
+/// is read first (a few hundred small entries), then every member is
+/// decompressed straight into its file.
 Future<void> extractZipToDirectory(File zip, Directory target) async {
   final root = target.absolute.path;
   final input = InputFileStream(zip.path);
   try {
-    ZipDecoder().decodeStream(
-      input,
-      callback: (entry) {
-        if (!entry.isFile) return;
-        final out = File('$root${Platform.pathSeparator}${entry.name}');
-        final path = out.absolute.path;
-        // Zip-slip guard: an entry must not write outside the target.
-        if (path != root && !path.startsWith('$root${Platform.pathSeparator}')) {
-          throw FormatException('zip entry escapes target: ${entry.name}');
-        }
-        out.parent.createSync(recursive: true);
-        final output = OutputFileStream(out.path);
-        try {
-          entry.writeContent(output);
-        } finally {
-          output.closeSync();
-        }
-      },
-    );
+    final entries = <ArchiveFile>[];
+    ZipDecoder().decodeStream(input, callback: entries.add);
+    for (final entry in entries) {
+      if (!entry.isFile) continue;
+      final out = File('$root${Platform.pathSeparator}${entry.name}');
+      final path = out.absolute.path;
+      // Zip-slip guard: an entry must not write outside the target.
+      if (path != root && !path.startsWith('$root${Platform.pathSeparator}')) {
+        throw FormatException('zip entry escapes target: ${entry.name}');
+      }
+      await out.parent.create(recursive: true);
+      final output = OutputFileStream(out.path);
+      try {
+        entry.writeContent(output);
+      } finally {
+        output.closeSync();
+      }
+    }
   } finally {
     input.closeSync();
   }
