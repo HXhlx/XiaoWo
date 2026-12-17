@@ -33,15 +33,22 @@ abstract class LocalLlmBackend {
 }
 
 /// Builds the backend that runs [model].
+///
+/// [contextSize] defaults to the model's own tier ([LocalLlmModel.contextSize]):
+/// the window the registry was sized for, not a constant of the backend. The
+/// two engines must be initialized with the same window the prompt budget
+/// assumes, or the engine refuses prompts the budget called safe.
 LocalLlmBackend createLocalLlmBackend(
   LocalLlmModel model, {
-  int contextSize = 2048,
+  int? contextSize,
   int maxTokens = 768,
-}) =>
-    switch (model.engine) {
-      LocalLlmEngine.edgeLlama => EdgeLlmBackend(model, contextSize: contextSize, maxTokens: maxTokens),
-      LocalLlmEngine.cactus => CactusLlmBackend(model, contextSize: contextSize, maxTokens: maxTokens),
-    };
+}) {
+  final window = contextSize ?? model.contextSize;
+  return switch (model.engine) {
+    LocalLlmEngine.edgeLlama => EdgeLlmBackend(model, contextSize: window, maxTokens: maxTokens),
+    LocalLlmEngine.cactus => CactusLlmBackend(model, contextSize: window, maxTokens: maxTokens),
+  };
+}
 
 const _notDownloaded = 'on-device llm model not downloaded (请在供应商卡片里下载本地 LLM 模型)';
 
@@ -55,12 +62,19 @@ const _notDownloaded = 'on-device llm model not downloaded (请在供应商卡�
 class EdgeLlmBackend implements LocalLlmBackend {
   EdgeLlmBackend(
     this.model, {
-    this.contextSize = 2048,
+    int? contextSize,
     this.maxTokens = 768,
-  });
+  }) : contextSize = contextSize ?? model.contextSize;
 
   final LocalLlmModel model;
+
+  /// The llama.cpp context window (`n_ctx`): the KV-cache budget the prompt
+  /// and the reply share.
   final int contextSize;
+
+  /// The reply cap. The window itself is [contextSize] — Edge AI's
+  /// `maxTokens` parameter *is* the context window, not the reply length, so
+  /// the two must not be confused.
   final int maxTokens;
 
   InferenceModel? _loaded;
@@ -73,7 +87,10 @@ class EdgeLlmBackend implements LocalLlmBackend {
       throw LlmException(_notDownloaded);
     }
     await _activate();
-    final loaded = await FlutterEdgeAi.getActiveModel(maxTokens: maxTokens);
+    // Edge AI's `maxTokens` is the CONTEXT WINDOW (input + output), so the
+    // window the registry sized for is what the engine is opened with. The
+    // reply cap is passed per chat (`maxOutputTokens`).
+    final loaded = await FlutterEdgeAi.getActiveModel(maxTokens: contextSize);
     _loaded = loaded;
     return loaded;
   }
@@ -196,12 +213,17 @@ class EdgeLlmBackend implements LocalLlmBackend {
 class CactusLlmBackend implements LocalLlmBackend {
   CactusLlmBackend(
     this.model, {
-    this.contextSize = 2048,
+    int? contextSize,
     this.maxTokens = 768,
-  });
+  }) : contextSize = contextSize ?? model.contextSize;
 
   final LocalLlmModel model;
+
+  /// The window the Cactus context is initialized with — the KV-cache budget
+  /// the prompt and the reply share.
   final int contextSize;
+
+  /// The reply cap (Cactus' `maxTokens`).
   final int maxTokens;
 
   /// The int4 weights the app ships.

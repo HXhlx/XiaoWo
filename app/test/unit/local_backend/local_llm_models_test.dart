@@ -14,6 +14,7 @@ import 'package:path_provider_platform_interface/path_provider_platform_interfac
 
 import 'package:flutter_backend/embedded.dart';
 import 'package:flutter_backend/src/provider_catalog.dart';
+import 'package:omi/local_backend/local_llm_backends.dart';
 import 'package:omi/local_backend/local_llm_models.dart';
 
 /// Points path_provider at a temp dir so the Cactus model directory is
@@ -79,6 +80,27 @@ void main() {
     expect(kLocalLlmModels[3].engine, LocalLlmEngine.cactus);
   });
 
+  test('every registry entry carries the context tier of its size', () {
+    expect(kLocalLlmContextSmall, 4096);
+    expect(kLocalLlmContextLarge, 8192);
+    for (final m in kLocalLlmModels) {
+      final expected = m.id.contains('2b') ? kLocalLlmContextLarge : kLocalLlmContextSmall;
+      expect(m.contextSize, expected, reason: m.id);
+    }
+  });
+
+  test('a backend is created with the window its model was sized for', () {
+    for (final m in kLocalLlmModels) {
+      final backend = createLocalLlmBackend(m);
+      final window = switch (backend) {
+        EdgeLlmBackend b => b.contextSize,
+        CactusLlmBackend b => b.contextSize,
+        _ => -1,
+      };
+      expect(window, m.contextSize, reason: m.id);
+    }
+  });
+
   test('localLlmModel matches exactly and rejects unknown ids', () {
     expect(localLlmModel('cactus-qwen3.5-2b-int4')?.sizeBytes, 1327893436);
     expect(localLlmModel('qwen3-0.6b-q4_k_m'), isNull);
@@ -134,6 +156,7 @@ void main() {
     final model = LocalLlmModel(
       id: 'cactus-test-int4',
       engine: LocalLlmEngine.cactus,
+      contextSize: kLocalLlmContextSmall,
       sizeBytes: zip.length,
       sha256: sha256.convert(zip).toString(),
       slug: 'cactus-test',
@@ -175,6 +198,7 @@ void main() {
     final model = LocalLlmModel(
       id: 'cactus-test-int4',
       engine: LocalLlmEngine.cactus,
+      contextSize: kLocalLlmContextSmall,
       sizeBytes: zip.length,
       sha256: sha256.convert(List<int>.filled(32, 0)).toString(),
       slug: 'cactus-test-bad',

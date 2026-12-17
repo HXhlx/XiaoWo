@@ -1,10 +1,12 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_backend/embedded.dart';
 import 'package:llamadart/llamadart.dart';
 
 import 'package:omi/local_backend/local_llm_backends.dart';
+import 'package:omi/local_backend/local_llm_budget.dart';
 import 'package:omi/local_backend/local_llm_models.dart';
 import 'package:omi/local_backend/on_device_models.dart';
 
@@ -20,24 +22,36 @@ import 'package:omi/local_backend/on_device_models.dart';
 /// [stream] and [describeImage] — and all three strip the reasoning block a
 /// Qwen-family model may open with. The pipeline's strict-JSON prompts must
 /// never see reasoning preambles.
+///
+/// The text path runs with the window the registry sized for the model
+/// ([LocalLlmModel.contextSize]: 4096 for the 0.8B weights, 8192 for the
+/// 2B ones), and every prompt is trimmed to what that window can take before
+/// it reaches the engine — see [LlmPromptBudget]. The vision path keeps its
+/// own conservative window ([visionContextSize]).
 class OnDeviceLlmSurface implements LlmSurface {
   OnDeviceLlmSurface({
-    this.contextSize = 2048,
+    this.visionContextSize = 2048,
     this.maxTokens = 768,
     LocalLlmBackend Function(LocalLlmModel model)? backendFactory,
   }) {
+    // The text path takes its window from the model's tier (the registry's
+    // `contextSize`), not from a constant here: the engine and the prompt
+    // budget must agree on the window.
     _backendFactory = backendFactory ??
         (model) => createLocalLlmBackend(
               model,
-              contextSize: contextSize,
               maxTokens: maxTokens,
             );
   }
 
-  /// BERT-era sizing: the KV cache for 2048 tokens is small on a 0.8B model
-  /// and the pipeline's prompts never come close.
-  final int contextSize;
+  /// The window the *vision* tower runs with.
+  ///
+  /// A photo burst asks for many frames, so the vision path keeps the
+  /// conservative sizing it has always had; only the text path is tiered.
+  final int visionContextSize;
 
+  /// The reply cap, in tokens. The prompt budget reserves it before the
+  /// prompt gets a share of the window.
   final int maxTokens;
 
   late final LocalLlmBackend Function(LocalLlmModel model) _backendFactory;
@@ -74,8 +88,9 @@ class OnDeviceLlmSurface implements LlmSurface {
     // An unknown or missing model id falls back to the default entry; the
     // reply reports the model that actually ran.
     final resolved = localLlmModelOrFallback(model);
+    final fit = _fit(resolved, messages);
     final backend = await _backendFor(resolved);
-    final reply = await backend.complete(messages, temperature: temperature);
+    final reply = await backend.complete(fit.messages, temperature: temperature);
     return LlmReply(content: stripThink(reply.content), model: resolved.id);
   }
 
@@ -86,10 +101,31 @@ class OnDeviceLlmSurface implements LlmSurface {
     double? temperature,
   }) async* {
     final resolved = localLlmModelOrFallback(model);
+    final fit = _fit(resolved, messages);
     final backend = await _backendFor(resolved);
     yield* stripThinkStream(
-      backend.stream(messages, temperature: temperature),
+      backend.stream(fit.messages, temperature: temperature),
     );
+  }
+
+  /// Trims [messages] to what the model's window can take.
+  ///
+  /// The window is the model's tier, so the budget follows the weights the
+  /// user picked. The trim keeps the system prompt and the current question
+  /// and drops the oldest history first; a trim is logged without any
+  /// message content, so a real-device logcat shows how much was cut
+  /// without leaking what was said.
+  LlmPromptFit _fit(LocalLlmModel resolved, List<Map<String, String>> messages) {
+    final budget = LlmPromptBudget(contextSize: resolved.contextSize, maxTokens: maxTokens);
+    final fit = budget.fit(messages);
+    if (fit.droppedMessages > 0 || fit.overBudget) {
+      debugPrint(
+        '[local-llm] budget model=${resolved.id} context=${resolved.contextSize} '
+        'dropped=${fit.droppedMessages} est_tokens=${fit.estimatedTokens} '
+        'usable=${fit.usableTokens} over_budget=${fit.overBudget}',
+      );
+    }
+    return fit;
   }
 
   /// Scene describe for a [ModelProfile] multimodal id.
@@ -121,7 +157,7 @@ class OnDeviceLlmSurface implements LlmSurface {
     }
     final engine = await _visionEngineFor(modelPath, mmprojPath);
     try {
-      final session = ChatSession(engine, maxContextTokens: contextSize);
+      final session = ChatSession(engine, maxContextTokens: visionContextSize);
       final buffer = StringBuffer();
       await for (final text in session.create(
         [
@@ -154,7 +190,7 @@ class OnDeviceLlmSurface implements LlmSurface {
           ModelSource.path(modelPath),
           projector: ModelSource.path(mmprojPath),
         ),
-        params: ModelParams(contextSize: contextSize),
+        params: ModelParams(contextSize: visionContextSize),
       );
     } catch (_) {
       await engine.dispose();
