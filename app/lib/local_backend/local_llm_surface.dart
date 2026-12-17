@@ -45,6 +45,11 @@ class OnDeviceLlmSurface implements LlmSurface {
   LocalLlmBackend? _backend;
   String? _backendModelId;
 
+  /// The vision tower's own engine. A photo burst asks for many frames, so
+  /// the weights stay loaded until the model path changes.
+  LlamaEngine? _visionEngine;
+  String? _visionPath;
+
   /// The loaded engine for the current model. Switching models disposes the
   /// old one first — two llama.cpp contexts at once would double the
   /// resident weights.
@@ -114,15 +119,8 @@ class OnDeviceLlmSurface implements LlmSurface {
     if (modelPath == null || mmprojPath == null) {
       throw LlmException('local vision weights missing for $modelId');
     }
-    final engine = LlamaEngine(LlamaBackend());
+    final engine = await _visionEngineFor(modelPath, mmprojPath);
     try {
-      await engine.setModel(
-        LlamaModel(
-          ModelSource.path(modelPath),
-          projector: ModelSource.path(mmprojPath),
-        ),
-        params: ModelParams(contextSize: contextSize),
-      );
       final session = ChatSession(engine, maxContextTokens: contextSize);
       final buffer = StringBuffer();
       await for (final text in session.create(
@@ -137,9 +135,34 @@ class OnDeviceLlmSurface implements LlmSurface {
       return stripThink(buffer.toString()).trim();
     } on Exception catch (e) {
       throw LlmException('on-device vision: $e');
-    } finally {
-      await engine.dispose();
     }
+  }
+
+  /// The loaded vision engine for [modelPath]. A different model path
+  /// reloads the weights; the same one is reused across frames.
+  Future<LlamaEngine> _visionEngineFor(
+    String modelPath,
+    String mmprojPath,
+  ) async {
+    final existing = _visionEngine;
+    if (existing != null && _visionPath == modelPath) return existing;
+    existing?.dispose();
+    final engine = LlamaEngine(LlamaBackend());
+    try {
+      await engine.setModel(
+        LlamaModel(
+          ModelSource.path(modelPath),
+          projector: ModelSource.path(mmprojPath),
+        ),
+        params: ModelParams(contextSize: contextSize),
+      );
+    } catch (_) {
+      await engine.dispose();
+      rethrow;
+    }
+    _visionEngine = engine;
+    _visionPath = modelPath;
+    return engine;
   }
 
   Future<void> dispose() async {
@@ -147,6 +170,10 @@ class OnDeviceLlmSurface implements LlmSurface {
     _backend = null;
     _backendModelId = null;
     await backend?.dispose();
+    final vision = _visionEngine;
+    _visionEngine = null;
+    _visionPath = null;
+    await vision?.dispose();
   }
 }
 
