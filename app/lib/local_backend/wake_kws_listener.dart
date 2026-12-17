@@ -11,6 +11,13 @@ import 'package:omi/local_backend/wake_kws_worker.dart';
 import 'package:omi/local_backend/wake_owner_gate.dart';
 import 'package:omi/local_backend/wake_word.dart';
 
+/// The wake listener: the local build's link between the capture's audio and
+/// the owner gate, plus the runtime holder the settings switch reaches.
+///
+/// The listener owns the spotter's lifetime, not the capture's: the capture
+/// path is only a tap it listens to, and the tap goes away with the runtime
+/// — so with the switch off, or the model missing, the capture sees nothing.
+
 /// Opens the keyword spotter. Null when the model could not be loaded.
 typedef WakeSpotterFactory = Future<WakeKwsSpotter?> Function({
   required String modelDir,

@@ -597,6 +597,9 @@ class PipelineActivationCapture implements ActivationCapture, VoiceSampleProgres
       PlatformManager.instance.analytics.speechProfileEmbeddingStored();
     } catch (e) {
       Logger.debug('Local voice enrollment failed: $e');
+      // The voice profile could not be learned. The voiceprint settings page
+      // asks the reader to record it again.
+      PlatformManager.instance.analytics.speechProfileUploadFailed(reason: 'local_voiceprint_failed');
     }
   }
 

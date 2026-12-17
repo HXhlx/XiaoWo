@@ -2,6 +2,14 @@ import 'dart:typed_data';
 
 import 'package:omi/local_backend/wake_owner_gate.dart';
 
+/// The owner gate's decision path: the state machine between a recognised
+/// wake phrase and the execution it may start.
+///
+/// It owns no model and no file of its own — the embedding and the owner's
+/// stored print are injected — so the whole decision path can be driven by
+/// fixture PCM in a unit test, with no device and no downloaded model. The
+/// gate never keeps the audio it judged, and its log carries no identity.
+
 /// The states a wake goes through.
 enum WakeGatePhase {
   /// Nothing is happening.
