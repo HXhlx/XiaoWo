@@ -200,8 +200,21 @@ CURRENT_BUILD_NUMBER="$(printf '%s' "$CURRENT_VERSION_LINE" | sed -n 's/.*+\([0-
 if [ -z "$CURRENT_BUILD_NUMBER" ]; then
   CURRENT_BUILD_NUMBER=0
 fi
+# The published manifest is the other half of the truth: a release must be newer than every
+# build that is already out there, even when the pubspec bump was never committed.
+PUBLISHED_BUILD_NUMBER=""
+if [ -f "$VERSION_JSON" ]; then
+  PUBLISHED_BUILD_NUMBER="$(sed -n 's/.*"versionCode"[[:space:]]*:[[:space:]]*\([0-9]\+\).*/\1/p' "$VERSION_JSON" | head -1)"
+fi
+if [ -z "$PUBLISHED_BUILD_NUMBER" ]; then
+  PUBLISHED_BUILD_NUMBER=0
+fi
 if [ -z "$VERSION_CODE" ]; then
-  VERSION_CODE="$((CURRENT_BUILD_NUMBER + 1))"
+  HIGHEST_BUILD_NUMBER="$CURRENT_BUILD_NUMBER"
+  if [ "$PUBLISHED_BUILD_NUMBER" -gt "$HIGHEST_BUILD_NUMBER" ]; then
+    HIGHEST_BUILD_NUMBER="$PUBLISHED_BUILD_NUMBER"
+  fi
+  VERSION_CODE="$((HIGHEST_BUILD_NUMBER + 1))"
 fi
 [[ "$VERSION_CODE" =~ ^[0-9]+$ ]] || fail "--version-code must be a number, got '$VERSION_CODE'" $E_USAGE
 [ "$VERSION_CODE" -gt 0 ] || fail "--version-code must be bigger than zero" $E_USAGE
@@ -238,16 +251,16 @@ if [ "$DRY_RUN" = 1 ]; then
 
 Would run:
   git rev-parse HEAD                       # $COMMIT
-  # write $PUBSPEC: version: $VERSION+$VERSION_CODE
   (cd app && flutter build apk --release --flavor dev \
+     --build-name=$VERSION --build-number=$VERSION_CODE \
      --dart-define=OMI_APP_PROFILE=local_dev \
      --dart-define=OMI_EMBEDDED_BACKEND=true \
      --dart-define=OMI_LOCAL_FORK=true \
      --dart-define=OMI_API_BASE_URL=$API_BASE_URL \
-     --dart-define=OMI_GIT_SHA=$COMMIT \
-     --dart-define=OMI_GIT_DIRTY=false \
-     --dart-define=OMI_BUILD_NUMBER=$VERSION_CODE)
+     \$(cd app && OMI_BUILD_NUMBER=$VERSION_CODE scripts/build_provenance_dart_defines.sh))
   sha256sum app/build/app/outputs/flutter-apk/app-dev-release.apk
+  # write $PUBSPEC: version: $VERSION+$VERSION_CODE (after the build, so the APK comes from the
+  # tagged commit itself)
   gh release create $TAG <apk>#$APK_NAME <sha>#$SHA_NAME --repo $REPO --target $COMMIT
   write $VERSION_JSON and the current-version block of $CHANGELOG_PAGE
 
@@ -268,21 +281,6 @@ if [ "$DO_RELEASE" = 1 ]; then
   if ! gh api "repos/$REPO/commits/$COMMIT" --silent >/dev/null 2>&1; then
     fail "the commit $COMMIT is not on $REPO. Push it first; the script never pushes." $E_REMOTE
   fi
-fi
-
-# --- 1. the version in pubspec.yaml -------------------------------------------------
-if [ "$BUMP_PUBSPEC" = 1 ]; then
-  python3 - "$PUBSPEC" "$VERSION" "$VERSION_CODE" <<'PY'
-import re, sys
-path, version, code = sys.argv[1], sys.argv[2], sys.argv[3]
-text = open(path, encoding='utf-8').read()
-new = re.sub(r'(?m)^version:.*$', f'version: {version}+{code}', text, count=1)
-if new == text:
-    print(f'FAIL: {path} has no version line', file=sys.stderr)
-    raise SystemExit(1)
-open(path, 'w', encoding='utf-8').write(new)
-print(f'version: {version}+{code}')
-PY
 fi
 
 # --- 2. the build --------------------------------------------------------------------
@@ -314,14 +312,50 @@ if [ "$DO_BUILD" = 1 ]; then
   (cd app && bash scripts/validate_mobile_build_config.sh --flavor dev --profile local_dev)
 
   echo "== building the release APK =="
+  # The provenance defines come from the repo's own helper, so the SHA, the dirty flag and the
+  # build number are the ones the release contract expects.
+  PROVENANCE_ARGS=()
+  if [ "$COMMIT" = "$(git rev-parse HEAD)" ]; then
+    PROVENANCE_OUT="$(cd app && OMI_BUILD_NUMBER="$VERSION_CODE" scripts/build_provenance_dart_defines.sh)" \
+      || fail "could not compute the build provenance defines" $E_BUILD
+    while IFS= read -r provenance_def; do
+      [ -n "$provenance_def" ] && PROVENANCE_ARGS+=("$provenance_def")
+    done <<< "$PROVENANCE_OUT"
+  else
+    DIRTY=false
+    git diff --quiet HEAD -- || DIRTY=true
+    PROVENANCE_ARGS=(
+      "--dart-define=OMI_GIT_SHA=$COMMIT"
+      "--dart-define=OMI_GIT_DIRTY=$DIRTY"
+      "--dart-define=OMI_BUILD_NUMBER=$VERSION_CODE"
+    )
+  fi
   (cd app && flutter build apk --release --flavor dev \
+    --build-name="$VERSION" \
+    --build-number="$VERSION_CODE" \
     --dart-define=OMI_APP_PROFILE=local_dev \
     --dart-define=OMI_EMBEDDED_BACKEND=true \
     --dart-define=OMI_LOCAL_FORK=true \
     --dart-define=OMI_API_BASE_URL="$API_BASE_URL" \
-    --dart-define=OMI_GIT_SHA="$COMMIT" \
-    --dart-define=OMI_GIT_DIRTY=false \
-    --dart-define=OMI_BUILD_NUMBER="$VERSION_CODE") || fail "the build failed" $E_BUILD
+    "${PROVENANCE_ARGS[@]}") || fail "the build failed" $E_BUILD
+fi
+
+# --- 3. the version in pubspec.yaml -------------------------------------------------
+# Written after the build, so the APK is built from the tagged commit itself and its provenance
+# says so. The pubspec is the version authority for local and dev builds, so it has to carry the
+# published version once the release is out.
+if [ "$BUMP_PUBSPEC" = 1 ]; then
+  python3 - "$PUBSPEC" "$VERSION" "$VERSION_CODE" <<'PY'
+import re, sys
+path, version, code = sys.argv[1], sys.argv[2], sys.argv[3]
+text = open(path, encoding='utf-8').read()
+new = re.sub(r'(?m)^version:.*$', f'version: {version}+{code}', text, count=1)
+if new == text:
+    print(f'FAIL: {path} has no version line', file=sys.stderr)
+    raise SystemExit(1)
+open(path, 'w', encoding='utf-8').write(new)
+print(f'version: {version}+{code}')
+PY
 fi
 
 APK="app/build/app/outputs/flutter-apk/app-dev-release.apk"
@@ -337,7 +371,7 @@ echo "== the APK =="
 echo "  file:   $APK"
 echo "  sha256: $SHA256"
 
-# --- 3. the GitHub release -------------------------------------------------------------
+# --- 4. the GitHub release -------------------------------------------------------------
 if [ "$DO_RELEASE" = 1 ]; then
   RELEASE_NOTES="$NOTES
 
@@ -357,7 +391,7 @@ sha256 ($APK_NAME): $SHA256"
   echo "  release: https://github.com/$REPO/releases/tag/$TAG"
 fi
 
-# --- 4. the website ---------------------------------------------------------------------
+# --- 5. the website ---------------------------------------------------------------------
 if [ "$DO_WEBSITE" = 1 ]; then
   echo "== writing the website files =="
   python3 - "$VERSION_JSON" "$VERSION" "$VERSION_CODE" "$APK_URL" "$CHANGELOG_URL" "$TAG" "$CHANGELOG_PAGE" "$BLOCK_START" "$BLOCK_END" <<'PY'
