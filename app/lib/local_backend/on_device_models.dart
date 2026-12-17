@@ -69,13 +69,6 @@ const Map<String, List<OnDeviceModelFile>> kOnDeviceModels = {
       '${_hfBackup}Xenova/bge-base-zh-v1.5/resolve/main/vocab.txt',
     ]),
   ],
-  // On-device LLM: Qwen3 0.6B Q4_K_M GGUF (llama.cpp via llama_cpp_dart).
-  'local-llm': [
-    OnDeviceModelFile('llm/qwen3-0.6b-q4_k_m.gguf', [
-      '${_hf}unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf',
-      '${_hfBackup}unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf',
-    ]),
-  ],
   // Neural TTS: vits-melo-tts-zh_en int8 (53.5MB) + lexicon + tokens, plus
   // the three rule fsts for phone/date/number reading. The jieba dict dir is
   // left out: sherpa_onnx 2.0.3 cannot forward the VITS `dict_dir`.
@@ -155,7 +148,6 @@ const Map<String, int> kOnDeviceModelSizeBytes = {
   'local-whisper': 77691713, // ggml tiny
   'local-sensevoice': 239549435, // model.int8.onnx + tokens.txt
   'local-embed': 102517333, // bge-base-zh int8 + vocab
-  'local-llm': 396705472, // Qwen3-0.6B Q4_K_M gguf
   'local-tts-sherpa': 60568022, // model.int8.onnx + lexicon + tokens + 3 rule fsts
   'local-diar': 34274052, // segmentation + CAM++ embedding
   'local-denoise': 535638, // gtcrn_simple.onnx

@@ -6,11 +6,13 @@ import 'package:provider/provider.dart';
 
 import 'package:omi/backend/http/api/conversations.dart';
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/local_fork.dart' as env;
+import 'package:omi/local_backend/device_voiceprint_source.dart';
+import 'package:omi/local_backend/owner_voiceprint_controller.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
-import 'package:omi/gen/assets.gen.dart';
 import 'package:omi/pages/onboarding/first_memory/first_memory_step.dart';
-import 'package:omi/pages/onboarding/found_omi/found_omi_widget.dart';
 import 'package:omi/pages/onboarding/interactive_device_onboarding/interactive_device_onboarding_wrapper.dart';
+import 'package:omi/pages/onboarding/local/owner_voiceprint_step.dart';
 import 'package:omi/pages/onboarding/name/name_widget.dart';
 import 'package:omi/pages/onboarding/permissions/onboarding_permissions_panel.dart';
 import 'package:omi/pages/onboarding/permissions/permission_priming_step.dart';
@@ -18,6 +20,7 @@ import 'package:omi/pages/onboarding/primary_language/primary_language_widget.da
 import 'package:omi/pages/onboarding/variants/pocket/pocket_pairing_step.dart';
 import 'package:omi/pages/onboarding/widgets/onboarding_step_layout.dart';
 import 'package:omi/pages/settings/provider_cards_page.dart';
+import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/ui/ui.dart';
@@ -29,9 +32,9 @@ import 'package:omi/utils/platform/platform_manager.dart';
 /// paywall (and its 30-day upsell, both owned by the wrapper, which may offer them after pairing
 /// instead through [afterPairing]): one screen per permission, language
 /// (before pairing, so the first conversation is transcribed in it), pairing, "小蜗 is already
-/// listening" (the reader's first real conversation and their voice profile), the device walkthrough
-/// when a 小蜗 CV1 connected, and how did you find us. The name comes first, and only when sign-in
-/// did not provide one, so every later step (小蜗's spoken greeting included) already uses it. The
+/// listening" (the reader's first real conversation and their voice profile) and the device
+/// walkthrough when a 小蜗 CV1 connected. The name comes first, and only when sign-in did not
+/// provide one, so every later step (小蜗's spoken greeting included) already uses it. The
 /// wrapper still owns completion through [onComplete].
 class PocketOnboardingFlow extends StatefulWidget {
   const PocketOnboardingFlow({
@@ -66,8 +69,7 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   static const int kProvidersPage = 4;
   static const int kPairingPage = 5;
   static const int kFirstMemoryPage = 6;
-  static const int kFoundOmiPage = 7;
-  static const int kNamePage = 8;
+  static const int kNamePage = 7;
 
   /// Not a page: the step after the last one, which finishes the flow.
   static const int _kDone = -1;
@@ -78,10 +80,12 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   /// A 小蜗 connected during pairing (this run); the first-memory step listens through it.
   bool _deviceConnected = false;
 
-  /// v4: the providers page was added between language and pairing, which moved every later
-  /// index up by one; v3 indices are not read. v3: the name moved from last to first. v2:
-  /// permissions split, language before pairing, first memory added.
-  static String resumeKey(String uid) => 'onboarding/pocket/v4/resumeStep/$uid';
+  /// v5: the "how did you find us" page was removed, so the name page moved down by one,
+  /// and the pairing segment became a single page; v4 indices are not read. v4: the providers page
+  /// was added between language and pairing, which moved every later index up by one; v3 indices are
+  /// not read. v3: the name moved from last to first. v2: permissions split, language before
+  /// pairing, first memory added.
+  static String resumeKey(String uid) => 'onboarding/pocket/v5/resumeStep/$uid';
   static String firstMemoryKey(String uid) => 'onboarding/pocket/v3/firstMemoryMade/$uid';
 
   /// Sign-in usually brings a name; the name step only runs when it did not.
@@ -144,6 +148,43 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
     }
     PlatformManager.instance.analytics.onboardingStepCompleted('Pairing');
     _deviceConnected = connected;
+    // LOCAL ADAPT (local fork): the owner's voiceprint is recorded through the
+    // 小蜗 that was just paired — the same microphone the wake word is heard
+    // on. Upstream builds keep the server-side voice profile and skip it.
+    if (env.localFork) {
+      unawaited(_leavePairingThenVoiceprint());
+      return;
+    }
+    _show(kFirstMemoryPage);
+  }
+
+  /// LOCAL ADAPT (local fork): the owner voiceprint step, as its own route so
+  /// the page indices of this flow stay untouched.
+  Future<void> _leavePairingThenVoiceprint() async {
+    final capture = context.read<CaptureProvider>();
+    final source = DeviceVoiceprintSource(
+      addListener: capture.addDeviceAudioListener,
+      removeListener: capture.removeDeviceAudioListener,
+      codec: () => capture.pendantTapCodec,
+    );
+    await routeToPage(
+      context,
+      OnboardingStepLayout(
+        reserveHeader: true,
+        child: OwnerVoiceprintStep(
+          askConsent: true,
+          controller: OwnerVoiceprintController(startMic: source.start, stopMic: source.stop),
+          onDone: () async {
+            if (mounted) Navigator.of(context).pop();
+          },
+          onSkip: () async {
+            if (mounted) Navigator.of(context).pop();
+          },
+        ),
+      ),
+    );
+    source.stop();
+    if (!mounted) return;
     _show(kFirstMemoryPage);
   }
 
@@ -188,7 +229,8 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
       await routeToPage(context, const InteractiveDeviceOnboardingWrapper());
       if (!mounted) return;
     }
-    _show(kFoundOmiPage);
+    // The flow ends here: the survey page ("how did you find us") is gone.
+    await _finish();
   }
 
   Future<void> _finish() async {
@@ -214,19 +256,6 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
       SharedPreferencesUtil().remove(firstMemoryKey(uid));
     }
     _finishing = false;
-  }
-
-  String _background(int index) {
-    switch (index) {
-      case kNotificationsPage:
-      case kLocationPage:
-      case kBackgroundPage:
-        return Assets.images.onboardingBg3.path;
-      case kPrimaryLanguagePage:
-        return Assets.images.onboardingBg4.path;
-      default:
-        return Assets.images.onboardingBg1.path;
-    }
   }
 
   Widget _page(int index) {
@@ -259,8 +288,6 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
           deviceConnected: _deviceConnected,
           onDone: _leaveFirstMemory,
         );
-      case kFoundOmiPage:
-        return FoundOmiWidget(goNext: () => _step('Found 小蜗', _kDone));
       default:
         return NameWidget(goNext: () => _step('Name', kNotificationsPage));
     }
@@ -282,7 +309,7 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   }
 
   /// System back and the iOS swipe step back one page and never leave the flow. Pairing owns its
-  /// own back (to its wake screen, then the same guarded skip as its visible button); the first
+  /// own back (it leaves the pairing step as skipped, like its visible button); the first
   /// permission has nowhere to go, and the first-memory step goes back to pairing.
   void _systemBack() {
     switch (_index) {
@@ -298,8 +325,6 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
         _show(kPrimaryLanguagePage);
       case kFirstMemoryPage:
         _show(kPairingPage);
-      case kFoundOmiPage:
-        _show(kFirstMemoryPage);
       default:
         break;
     }
@@ -317,26 +342,9 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   }
 
   Widget _stepPage(BuildContext context) {
-    final media = MediaQuery.of(context);
     return Scaffold(
-      body: Stack(
-        children: [
-          Container(
-            height: media.size.height,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: ResizeImage(
-                  AssetImage(_background(_index)),
-                  width: (media.size.width * media.devicePixelRatio).round(),
-                  height: (media.size.height * media.devicePixelRatio).round(),
-                ),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          KeyedSubtree(key: ValueKey(_index), child: _page(_index)),
-        ],
-      ),
+      backgroundColor: OmiColors.surface0,
+      body: KeyedSubtree(key: ValueKey(_index), child: _page(_index)),
     );
   }
 }

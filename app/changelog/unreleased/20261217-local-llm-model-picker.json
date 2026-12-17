@@ -1,0 +1,4 @@
+{
+  "change": "The on-device AI card now offers the Qwen3.5 0.8B and 2B models on two different runtimes, and you pick which one to download",
+  "platforms": ["android"]
+}

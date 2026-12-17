@@ -430,10 +430,15 @@ class _FoundDevicesState extends State<FoundDevices> with WidgetsBindingObserver
   }
 
   _devicesList(OnboardingProvider provider) {
-    return (provider.visibleDeviceList.mapIndexed((index, device) {
+    final devices = provider.visibleDeviceList;
+    // The advertised name when the device has one; a friendly "unknown device"
+    // label when it has none; the short id only to tell two same-named
+    // devices apart.
+    final labels = BtDevice.scanListLabels(devices, unknownLabel: context.l10n.unknownDevice);
+    return (devices.mapIndexed((index, device) {
       bool isConnecting = provider.connectingToDeviceId == device.id;
 
-      final label = device.displayName;
+      final label = labels[index];
       final onTap = !provider.isClicked
           ? () async {
               OmiHaptics.selection();

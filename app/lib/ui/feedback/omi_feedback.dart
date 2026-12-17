@@ -82,6 +82,28 @@ abstract final class OmiFeedback {
     _show(context, message, kind: OmiFeedbackKind.info, duration: OmiFeedbackTiming.info);
   }
 
+  /// Tells the reader something happened that they did not directly cause and offers the way
+  /// forward ("Download"). The one toast system still owns the surface, the icon and the timing.
+  ///
+  /// For a notice whose next step is the reader's to take. An informational toast without a way
+  /// forward stays [info].
+  static void infoWithAction(
+    BuildContext context,
+    String message, {
+    required String actionLabel,
+    required VoidCallback onAction,
+  }) {
+    if (_infoOwners > 0) return;
+    _show(
+      context,
+      message,
+      kind: OmiFeedbackKind.info,
+      duration: OmiFeedbackTiming.info,
+      actionLabel: actionLabel,
+      onAction: onAction,
+    );
+  }
+
   /// Reports a failure. Stays 8 s with a close button, or until [onAction] ("Try Again").
   static void error(BuildContext context, String message, {String? actionLabel, VoidCallback? onAction}) => _show(
         context,

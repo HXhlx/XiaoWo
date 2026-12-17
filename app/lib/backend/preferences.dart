@@ -977,13 +977,22 @@ class SharedPreferencesUtil {
   bool get showCaptureLiveActivity => getBool('showCaptureLiveActivity', defaultValue: true);
   Future<bool> setShowCaptureLiveActivity(bool value) => saveBool('showCaptureLiveActivity', value);
 
-  // On-device keyword spotting (`local-kws` card). Records the user's intent
-  // only — no service consumes the spotter yet; the card page owns the switch.
+  // On-device keyword spotting (`local-kws` card). The wake listener
+  // (`WakeKwsRuntime`) reads this to decide whether the spotter runs at all;
+  // the card page owns the switch.
   bool get kwsEnabled => getBool('kwsEnabled', defaultValue: false);
   Future<bool> setKwsEnabled(bool value) => saveBool('kwsEnabled', value);
 
   bool get ownerVoiceprintRecorded => getBool('ownerVoiceprintRecorded');
   set ownerVoiceprintRecorded(bool value) => saveBool('ownerVoiceprintRecorded', value);
+
+  // Wakes refused by the owner gate because the speaker was not the owner
+  // (or because no owner was enrolled). A local counter: no audio, no
+  // identity, nothing that leaves the device.
+  int get wakeGateRejectedCount => getInt('wakeGateRejectedCount', defaultValue: 0);
+  Future<void> setWakeGateRejectedCount(int value) async {
+    await saveInt('wakeGateRejectedCount', value);
+  }
 
   String get wakeWordDisplay => getString('wakeWordDisplay', defaultValue: kDefaultWakeWordDisplay);
   Future<void> setWakeWordDisplay(String value) => saveString('wakeWordDisplay', value);

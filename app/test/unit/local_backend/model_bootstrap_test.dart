@@ -107,4 +107,29 @@ void main() {
     // local-stt is key-free (no model), so it is never a download.
     expect(pending, isNot(contains('local-stt')));
   });
+
+  test('only the local LLM card follows the model the user picked', () {
+    // Without a pick the card takes the registry's default (the 0.8B Edge
+    // model); every other card's model is fixed by its catalog entry.
+    expect(
+      ModelBootstrap.modelForChannel('local-llm', const {}),
+      'edge-llama-qwen3.5-0.8b-q4_k_m',
+    );
+    expect(
+      ModelBootstrap.modelForChannel(
+        'local-llm',
+        const {'local-llm': 'cactus-qwen3.5-2b-int4'},
+      ),
+      'cactus-qwen3.5-2b-int4',
+    );
+    // A stale id falls back to the default rather than downloading nothing.
+    expect(
+      ModelBootstrap.modelForChannel(
+        'local-llm',
+        const {'local-llm': 'qwen3-0.6b-q4_k_m'},
+      ),
+      'edge-llama-qwen3.5-0.8b-q4_k_m',
+    );
+    expect(ModelBootstrap.modelForChannel('local-whisper', const {}), isNull);
+  });
 }

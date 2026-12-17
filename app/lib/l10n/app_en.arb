@@ -20322,6 +20322,31 @@
     "wakeWordSaved": "Wake word saved",
     "wakeWordNotificationTitle": "XiaoWo is awake",
     "wakeWordNotificationBody": "Tap to start a voice chat.",
+    "wakeVoiceprintRequiredHint": "Record the owner's voiceprint before turning the wake word on",
+    "@wakeVoiceprintRequiredHint": {
+        "description": "Shown under the disabled wake-word switch: the owner's voiceprint has to exist before the wake word can be turned on"
+    },
+    "wakeGateRejectedCount": "Refused wakes: {count}",
+    "@wakeGateRejectedCount": {
+        "description": "Settings counter: the wakes the owner gate refused because the speaker was not the owner",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "wakeVoiceprintMissingTitle": "Record your voice first",
+    "@wakeVoiceprintMissingTitle": {
+        "description": "Notification title: a wake was refused because no owner voiceprint is enrolled"
+    },
+    "wakeVoiceprintMissingBody": "XiaoWo assistant needs the owner's voiceprint before it can wake for you.",
+    "@wakeVoiceprintMissingBody": {
+        "description": "Notification body: a wake was refused because no owner voiceprint is enrolled"
+    },
+    "voiceprintSettingsWakeMissing": "The voiceprint was deleted, so every wake is refused until you record it again.",
+    "@voiceprintSettingsWakeMissing": {
+        "description": "Settings prompt: the wake word is on but there is no owner voiceprint, so every wake is refused"
+    },
     "providerLocalCard": "Local models",
     "@providerLocalCard": {
         "description": "Single card that groups every on-device model and utility"
@@ -20518,5 +20543,22 @@
     "sensitiveConsentItemRemindersBody": "To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
     "@sensitiveConsentItemRemindersBody": {
         "description": "Separate consent notice for reminders: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "checkForUpdates": "Check for Updates",
+    "@checkForUpdates": {
+        "description": "Settings row that asks the website for a newer build (local fork only)."
+    },
+    "newVersionAvailable": "New version v{version} is available",
+    "@newVersionAvailable": {
+        "description": "Banner that tells the user a newer build can be downloaded (local fork only).",
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "updateUpToDate": "You're on the latest version",
+    "@updateUpToDate": {
+        "description": "Shown after a manual update check when the app is already the newest build."
     }
 }

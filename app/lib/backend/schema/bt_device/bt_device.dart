@@ -328,9 +328,52 @@ class BtDevice {
     final trimmed = name.trim();
     if (trimmed.isNotEmpty) return trimmed;
     // No advertised name: show the identifier's tail, never the full MAC/UUID.
+    return shortTail(id);
+  }
+
+  /// The tail of an identifier: its last six characters.
+  ///
+  /// For a MAC address this is the NIC part, the part that differs per
+  /// device (the vendor lives in the first three bytes), so it is what tells
+  /// two nearby devices apart. [shortId] takes the *first* six characters of
+  /// the last segment instead, which for a MAC is the vendor prefix.
+  static String shortTail(String id) {
     final compact = id.replaceAll(RegExp('[^0-9A-Za-z]'), '');
     if (compact.isEmpty) return id;
     return compact.length <= 6 ? compact : compact.substring(compact.length - 6);
+  }
+
+  /// The labels a scanned device list shows, in the list's order.
+  ///
+  /// A device that advertises a name shows that name. A device that advertises
+  /// none shows [unknownLabel] with its short id, so the reader never meets a
+  /// bare identifier. Two devices that advertise the same name each get their
+  /// short id appended, so they can be told apart.
+  static List<String> scanListLabels(List<BtDevice> devices, {required String unknownLabel}) {
+    final names = devices.map((device) => device.name.trim()).toList();
+    return [
+      for (var index = 0; index < devices.length; index++)
+        _scanListLabel(
+          name: names[index],
+          id: devices[index].id,
+          unknownLabel: unknownLabel,
+          duplicateName: names.where((name) => name.isNotEmpty && name == names[index]).length > 1,
+        ),
+    ];
+  }
+
+  static String _scanListLabel({
+    required String name,
+    required String id,
+    required String unknownLabel,
+    required bool duplicateName,
+  }) {
+    final short = shortTail(id);
+    if (name.isEmpty) {
+      if (unknownLabel.isEmpty) return short;
+      return '$unknownLabel ($short)';
+    }
+    return duplicateName ? '$name ($short)' : name;
   }
 
   static shortId(String id) {

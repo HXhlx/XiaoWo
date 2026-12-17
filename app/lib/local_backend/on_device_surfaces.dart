@@ -21,9 +21,11 @@ import 'package:omi/utils/audio/wav_bytes.dart';
 /// On-device inference surfaces the embedded backend routes the on-device
 /// provider cards to. STT and TTS are per-card (whisper vs SenseVoice vs
 /// system recognizer; system engine vs sherpa Melo); embedding is bge via onnxruntime_v2; LLM
-/// is llama.cpp via `llama_cpp_dart` (loads lazily, after the user downloads
-/// the `local-llm` model); speaker diarization and streaming denoise are
-/// sherpa-onnx models that `/v4/listen` consumes. None opens a socket.
+/// is llama.cpp through the card's two engines (Edge AI's llama.cpp backend
+/// or Cactus' int4 weights — the model id's prefix picks one; it loads
+/// lazily, after the user downloads the model); speaker diarization and
+/// streaming denoise are sherpa-onnx models that `/v4/listen` consumes.
+/// None opens a socket.
 class OnDeviceInferenceSurfaces {
   OnDeviceInferenceSurfaces._(
     this.sttByCard,

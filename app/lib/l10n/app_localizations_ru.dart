@@ -16585,6 +16585,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wakeWordNotificationBody => 'Tap to start a voice chat.';
 
   @override
+  String get wakeVoiceprintRequiredHint => 'Record the owner\'s voiceprint before turning the wake word on';
+
+  @override
+  String wakeGateRejectedCount(int count) {
+    return 'Refused wakes: $count';
+  }
+
+  @override
+  String get wakeVoiceprintMissingTitle => 'Record your voice first';
+
+  @override
+  String get wakeVoiceprintMissingBody => 'XiaoWo assistant needs the owner\'s voiceprint before it can wake for you.';
+
+  @override
+  String get voiceprintSettingsWakeMissing =>
+      'The voiceprint was deleted, so every wake is refused until you record it again.';
+
+  @override
   String get providerLocalCard => 'Local models';
 
   @override
@@ -16821,4 +16839,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get sensitiveConsentItemRemindersBody =>
       'To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.';
+
+  @override
+  String get checkForUpdates => 'Проверить обновления';
+
+  @override
+  String newVersionAvailable(String version) {
+    return 'Доступна новая версия v$version';
+  }
+
+  @override
+  String get updateUpToDate => 'У вас последняя версия';
 }

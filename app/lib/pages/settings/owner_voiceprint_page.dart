@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/local_backend/device_voiceprint_source.dart';
 import 'package:omi/local_backend/owner_voiceprint.dart';
+import 'package:omi/local_backend/owner_voiceprint_controller.dart';
 import 'package:omi/pages/onboarding/local/owner_voiceprint_step.dart';
+import 'package:omi/providers/capture_provider.dart';
+import 'package:omi/services/services.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
@@ -19,6 +24,37 @@ class OwnerVoiceprintPage extends StatefulWidget {
 class _OwnerVoiceprintPageState extends State<OwnerVoiceprintPage> {
   OwnerVoiceprint? _profile;
   bool _redo = false;
+  DeviceVoiceprintSource? _deviceSource;
+
+  @override
+  void dispose() {
+    _deviceSource?.stop();
+    super.dispose();
+  }
+
+  /// The voiceprint is recorded through the 小蜗: the same microphone the wake
+  /// word is heard on. A print from another microphone cannot be compared with
+  /// a wake window, so the phone's microphone is only a fallback.
+  OwnerVoiceprintController _controller() {
+    DeviceVoiceprintSource? source;
+    try {
+      final capture = context.read<CaptureProvider>();
+      source = _deviceSource ??= DeviceVoiceprintSource(
+        addListener: capture.addDeviceAudioListener,
+        removeListener: capture.removeDeviceAudioListener,
+        codec: () => capture.pendantTapCodec,
+      );
+    } catch (_) {
+      source = null;
+    }
+    if (source != null) {
+      return OwnerVoiceprintController(startMic: source.start, stopMic: source.stop);
+    }
+    return OwnerVoiceprintController(
+      startMic: (onPcm) => ServiceManager.instance().mic.start(onByteReceived: onPcm),
+      stopMic: () => ServiceManager.instance().mic.stop(),
+    );
+  }
 
   @override
   void initState() {
@@ -44,6 +80,8 @@ class _OwnerVoiceprintPageState extends State<OwnerVoiceprintPage> {
       return Scaffold(
         appBar: AppBar(leading: const OmiBackButton(), title: Text(l10n.voiceprintSettingsTitle)),
         body: OwnerVoiceprintStep(
+          askConsent: true,
+          controller: _controller(),
           onDone: () async {
             if (mounted) setState(() => _redo = false);
             await _load();
@@ -63,6 +101,14 @@ class _OwnerVoiceprintPageState extends State<OwnerVoiceprintPage> {
             _profile == null ? l10n.ownerVoiceprintNotRecorded : l10n.ownerVoiceprintSaved,
             style: OmiType.subhead,
           ),
+          if (_profile == null && SharedPreferencesUtil().kwsEnabled) ...[
+            const SizedBox(height: OmiSpacing.sm),
+            Text(
+              l10n.voiceprintSettingsWakeMissing,
+              key: const ValueKey('voiceprint_settings_wake_missing'),
+              style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+            ),
+          ],
           const SizedBox(height: OmiSpacing.lg),
           OmiButton(
             key: const ValueKey('voiceprint_settings_redo'),
@@ -80,6 +126,14 @@ class _OwnerVoiceprintPageState extends State<OwnerVoiceprintPage> {
               onPressed: _delete,
             ),
           ],
+          const SizedBox(height: OmiSpacing.lg),
+          // The wake gate's refusals: a local counter, no audio and no
+          // identity behind it.
+          Text(
+            l10n.wakeGateRejectedCount(SharedPreferencesUtil().wakeGateRejectedCount),
+            key: const ValueKey('voiceprint_settings_rejected_count'),
+            style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+          ),
         ],
       ),
     );

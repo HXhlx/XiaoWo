@@ -127,7 +127,8 @@ enum SiriIntentService {
 
   static func normalizedQuestion(_ input: String) -> String {
     var value = input.trimmingCharacters(in: .whitespacesAndNewlines)
-    for prefix in ["ask 小蜗 about ", "ask 小蜗 ", "ask omi about ", "ask omi ", "ask about ", "ask "] where value.lowercased().hasPrefix(prefix) {
+    for prefix in ["ask 小蜗 about ", "ask 小蜗 ", "ask omi about ", "ask omi ", "ask about ", "ask "]
+    where value.lowercased().hasPrefix(prefix) {
       value = String(value.dropFirst(prefix.count)).trimmingCharacters(in: .whitespacesAndNewlines)
       break
     }
