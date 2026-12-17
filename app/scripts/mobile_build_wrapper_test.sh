@@ -9,7 +9,8 @@ mkdir -p "$fixture_dir/scripts" "$fixture_dir/ios"
 cp "$ROOT_DIR/setup.sh" "$fixture_dir/setup.sh"
 cp "$ROOT_DIR/scripts/validate_mobile_build_config.sh" "$fixture_dir/scripts/validate_mobile_build_config.sh"
 cp "$ROOT_DIR/scripts/build_provenance_dart_defines.sh" "$fixture_dir/scripts/build_provenance_dart_defines.sh"
-chmod +x "$fixture_dir/scripts/validate_mobile_build_config.sh" "$fixture_dir/scripts/build_provenance_dart_defines.sh"
+cp "$ROOT_DIR/scripts/local_dev_dart_defines.sh" "$fixture_dir/scripts/local_dev_dart_defines.sh"
+chmod +x "$fixture_dir/scripts/validate_mobile_build_config.sh" "$fixture_dir/scripts/build_provenance_dart_defines.sh" "$fixture_dir/scripts/local_dev_dart_defines.sh"
 
 log_file="$fixture_dir/flutter.log"
 (
@@ -59,6 +60,9 @@ log_file="$fixture_dir/flutter.log"
   : >"$log_file"
   run_build_ios dev
   grep -F 'flutter run --flavor dev -d TEST-DEVICE --dart-define=OMI_APP_PROFILE=local_dev' "$log_file" >/dev/null
+  # The dev build is the account-free local build: without the define it
+  # ships the sign-in and the account switch on the consent step.
+  grep -F -- '--dart-define=OMI_LOCAL_FORK=true' "$log_file" >/dev/null
   if grep -E -- '--profile|--release' "$log_file" >/dev/null; then
     echo 'FAIL: default build mode added a profile/release flag' >&2
     exit 1
@@ -66,7 +70,7 @@ log_file="$fixture_dir/flutter.log"
 
   : >"$log_file"
   OMI_MOBILE_BUILD_MODE=profile run_build_ios dev
-  grep -F 'flutter run --flavor dev -d TEST-DEVICE --dart-define=OMI_APP_PROFILE=local_dev --profile' "$log_file" >/dev/null
+  grep -F 'flutter run --flavor dev -d TEST-DEVICE --dart-define=OMI_APP_PROFILE=local_dev --dart-define=OMI_LOCAL_FORK=true --profile' "$log_file" >/dev/null
 
   : >"$log_file"
   OMI_MOBILE_BUILD_MODE=release run_build_android dev

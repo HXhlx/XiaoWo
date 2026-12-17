@@ -15,7 +15,6 @@ covers:
   - app/lib/pages/onboarding/primary_language/primary_language_widget.dart
   - app/lib/pages/onboarding/variants/pocket/pocket_pairing_step.dart
   - app/lib/pages/onboarding/first_memory/first_memory_step.dart
-  - app/lib/pages/onboarding/found_omi/found_omi_widget.dart
   - app/lib/pages/voice_profile/teach_voice_view.dart
 preconditions:
   - Use a fresh test account on the local or dev backend.
@@ -53,8 +52,8 @@ steps:
       - screenshot: step-S5.webp
 
   - id: S6
-    name: Survey and Home
-    do: "Skip or answer the acquisition survey. Verify the app opens Home."
+    name: Home
+    do: "Verify the app opens Home after the first conversation. The acquisition survey is gone from the flow."
     verify: true
     expect:
       - kind: interactive_count

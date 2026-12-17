@@ -50,18 +50,18 @@ void main() {
   // Default size, and iOS's largest accessibility size (body 17 → 53 pt).
   for (final scale in [1.0, 53 / 17]) {
     for (final locale in const [Locale('en'), Locale('de'), Locale('ja'), Locale('ar')]) {
-      testWidgets('Turn on 小蜗: Having trouble and Not Now read in full ($locale, x${scale.toStringAsFixed(2)})',
+      testWidgets('Turn on 小蜗: the wake instructions read in full ($locale, x${scale.toStringAsFixed(2)})',
           (tester) async {
         tester.view.physicalSize = const Size(375 * 3, 667 * 3);
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
         debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-        await tester.pumpWidget(_host(PocketWakeStep(onNext: () {}, onSkip: () {}), locale, scale));
+        await tester.pumpWidget(_host(const PocketWakeInstructions(), locale, scale));
         await tester.pump();
-        await tester.scrollUntilVisible(find.byKey(const Key('pairing_wake_not_now')), 100,
-            scrollable: find.byType(Scrollable).first);
-        _expectWhole(tester, const Key('pairing_wake_trouble'));
-        _expectWhole(tester, const Key('pairing_wake_not_now'));
+        expect(find.byKey(const Key('pairing_wake_instructions')), findsOneWidget);
+        _expectWhole(tester, const Key('pairing_wake_step_1'));
+        _expectWhole(tester, const Key('pairing_wake_step_2'));
+        _expectWhole(tester, const Key('pairing_wake_step_3'));
         debugDefaultTargetPlatformOverride = null;
       });
 

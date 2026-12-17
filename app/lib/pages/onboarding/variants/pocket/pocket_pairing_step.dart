@@ -3,22 +3,26 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:omi/pages/capture/connect.dart';
+import 'package:omi/pages/onboarding/find_device/page.dart';
 import 'package:omi/pages/onboarding/variants/pocket/accessory_pairing_step.dart';
 import 'package:omi/pages/onboarding/variants/pocket/pocket_wake_step.dart';
 
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/onboarding_provider.dart';
 import 'package:omi/services/devices/accessory_setup.dart';
-import 'package:omi/ui/omi_tokens.dart';
+import 'package:omi/ui/ui.dart';
+import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
+import 'package:omi/widgets/connection_guide_sheet.dart';
 
-/// Pairing with no "do you have an 小蜗" question. It opens on "Turn on your 小蜗" ([PocketWakeStep]),
-/// then, on iOS 18+, Apple's accessory sheet ([AccessoryPairingStep]), which is the only way the app
-/// may find a new device there (AccessorySetupKit), so it never falls back to a scan list; on Android
-/// and iOS 17 and older, Home's Connect page itself ([ConnectDevicePage]): the same scan, nearby
-/// device list, tap-to-connect path and help, plus "Not now". Not now leaves the step; back steps back
-/// to the wake screen, and from there leaves.
+/// Pairing with no "do you have an 小蜗" question: one page that says how to
+/// wake the device and then finds and connects it.
+///
+/// The scan, the permission block, the pairing-failure retry and the
+/// connection guide all live on that one page; there is no separate page
+/// before it. On iOS 18+ with AccessorySetupKit, Apple's accessory sheet is
+/// the only way the app may find a new device, so that sheet takes the place
+/// of the list. "Not now" leaves the step; back leaves it too.
 class PocketPairingStep extends StatefulWidget {
   const PocketPairingStep({super.key, required this.onDone});
 
@@ -29,13 +33,10 @@ class PocketPairingStep extends StatefulWidget {
   State<PocketPairingStep> createState() => _PocketPairingStepState();
 }
 
-enum _PairingView { wake, accessory, list }
-
 class _PocketPairingStepState extends State<PocketPairingStep> {
   bool _done = false;
-  _PairingView _view = _PairingView.wake;
 
-  /// iOS 18+ with AccessorySetupKit; resolved once (Continue waits for it if needed).
+  /// iOS 18+ with AccessorySetupKit; resolved once (the sheet opens when it is).
   bool? _accessorySetup = AccessorySetup.instance.isActiveSync;
 
   bool _advanceScheduled = false;
@@ -96,12 +97,8 @@ class _PocketPairingStepState extends State<PocketPairingStep> {
   }
 
   /// Back (button, system back or the iOS swipe) leaves as skipped; mid-connect it never claims a
-  /// connection or opens the walkthrough.
+  /// connection.
   void _back() {
-    if (_view != _PairingView.wake) {
-      setState(() => _view = _PairingView.wake);
-      return;
-    }
     final devices = context.read<DeviceProvider>();
     final onboarding = context.read<OnboardingProvider>();
     _finish(devices.isConnected &&
@@ -125,36 +122,55 @@ class _PocketPairingStepState extends State<PocketPairingStep> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted) _maybeAdvanceOnReconnect();
           });
-          return _scaffold(context);
+          return _page();
         },
       ),
     );
   }
 
-  Widget _scaffold(BuildContext context) {
-    switch (_view) {
-      case _PairingView.wake:
-        return _onboardingPage(PocketWakeStep(
-          onNext: () async {
-            final accessorySetup = _accessorySetup ?? await AccessorySetup.instance.isActive();
-            if (!mounted) return;
-            setState(() => _view = accessorySetup ? _PairingView.accessory : _PairingView.list);
-          },
-          onSkip: () => _finish(false),
-        ));
-      case _PairingView.accessory:
-        return _onboardingPage(AccessoryPairingStep(
-          onConnected: () => _finish(true),
-          onSkip: () => _finish(false),
-          onBack: _back,
-        ));
-      case _PairingView.list:
-        // The Home Connect page itself: same scan, device list and tap-to-connect as in the app.
-        return ConnectDevicePage(onConnected: () => _finish(true), onSkip: () => _finish(false));
+  Widget _page() {
+    // iOS 18+: Apple's accessory sheet is the only way the app may find a new device there.
+    if (_accessorySetup == true) {
+      return AccessoryPairingStep(
+        onConnected: () => _finish(true),
+        onSkip: () => _finish(false),
+      );
     }
+    return _scanPage();
   }
 
-  /// The wake and accessory screens are onboarding cards; they need the page the step owns.
-  Widget _onboardingPage(Widget child) =>
-      Scaffold(backgroundColor: OmiColors.surface0, body: KeyedSubtree(key: ValueKey(_view), child: child));
+  /// The one find-device-and-connect page: how to wake the device, then the
+  /// nearby list with the tap-to-connect path. Scanning, the permission
+  /// block, the pairing-failure retry and "Not now" are part of the list.
+  Widget _scanPage() {
+    return Scaffold(
+      backgroundColor: OmiColors.surface0,
+      body: ListView(
+        children: [
+          const SizedBox(height: OmiSpacing.lg),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: OmiSpacing.xl),
+            child: PocketWakeInstructions(),
+          ),
+          const SizedBox(height: OmiSpacing.md),
+          FindDevicesPage(
+            isFromOnboarding: true,
+            goNext: () => _finish(true),
+            includeSkip: true,
+            onSkip: () => _finish(false),
+          ),
+        ],
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + OmiSpacing.md, top: OmiSpacing.sm),
+        child: OmiButton.tertiary(
+          key: const Key('pairing_connection_guide_button'),
+          label: context.l10n.connectionGuide,
+          icon: Icons.info_outline,
+          size: OmiButtonSize.compact,
+          onPressed: () => ConnectionGuideSheet.show(context),
+        ),
+      ),
+    );
+  }
 }

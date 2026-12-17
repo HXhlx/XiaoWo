@@ -1,92 +1,37 @@
 import 'package:flutter/material.dart';
 
 import 'package:omi/gen/assets.gen.dart';
-import 'package:omi/pages/onboarding/widgets/onboarding_card.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
-import 'package:omi/widgets/omi_pairing_help_sheet.dart';
 
-/// Before pairing: turn the 小蜗 on and keep it close. Three short steps, and the render shows the
-/// red light a switched-on, not-yet-connected pendant really shows, so a red light reads as "ready"
-/// rather than as a fault (and one that is already red needs nothing). The press is a loop so the
-/// reader knows what to do with the device in their hand; the scan starts on the next screen.
-class PocketWakeStep extends StatefulWidget {
-  const PocketWakeStep({super.key, required this.onNext, required this.onSkip});
-
-  final VoidCallback onNext;
-  final VoidCallback onSkip;
-
-  @override
-  State<PocketWakeStep> createState() => _PocketWakeStepState();
-}
-
-class _PocketWakeStepState extends State<PocketWakeStep> with SingleTickerProviderStateMixin {
-  late final AnimationController _loop = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800));
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) _loop.repeat();
-    });
-  }
-
-  @override
-  void dispose() {
-    _loop.dispose();
-    super.dispose();
-  }
+/// How to wake the device before it shows up in the nearby list: turn it on,
+/// let it blink, and keep it close to the phone.
+///
+/// Text only. The onboarding carries no photos, so this is the whole
+/// instruction; the pairing page shows it above the list it leads into.
+class PocketWakeInstructions extends StatelessWidget {
+  const PocketWakeInstructions({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return OnboardingStep(
-      card: OnboardingCard(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        content: [
-          PressLoopIllustration(animation: _loop),
-          const SizedBox(height: OmiSpacing.xl),
-          Semantics(header: true, child: Text(l10n.pairingTitleOmi, style: OmiType.title1)),
-          const SizedBox(height: OmiSpacing.md),
-          _WakeStep(number: 1, text: l10n.pairingWakeStepPress),
-          _WakeStep(number: 2, text: l10n.pairingWakeStepLight),
-          _WakeStep(number: 3, text: l10n.pairingWakeStepClose),
-        ],
-        footer: [
-          const SizedBox(height: OmiSpacing.xl),
-          OmiButton(
-            key: const Key('pairing_wake_next'),
-            label: l10n.continueButton,
-            expand: true,
-            onPressed: () {
-              OmiHaptics.selection();
-              widget.onNext();
-            },
-          ),
-          const SizedBox(height: OmiSpacing.xxs),
-          OmiButton.tertiary(
-            key: const Key('pairing_wake_trouble'),
-            label: l10n.pairingHavingTrouble,
-            expand: true,
-            maxLines: null,
-            onPressed: () => OmiPairingHelpSheet.show(context),
-          ),
-          OmiButton.tertiary(
-            key: const Key('pairing_wake_not_now'),
-            label: l10n.notNow,
-            expand: true,
-            maxLines: null,
-            onPressed: widget.onSkip,
-          ),
-        ],
-      ),
+    return Column(
+      key: const Key('pairing_wake_instructions'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(header: true, child: Text(l10n.pairingTitleOmi, style: OmiType.title1)),
+        const SizedBox(height: OmiSpacing.md),
+        _WakeStep(key: const Key('pairing_wake_step_1'), number: 1, text: l10n.pairingWakeStepPress),
+        _WakeStep(key: const Key('pairing_wake_step_2'), number: 2, text: l10n.pairingWakeStepLight),
+        _WakeStep(key: const Key('pairing_wake_step_3'), number: 3, text: l10n.pairingWakeStepClose),
+      ],
     );
   }
 }
 
 /// One numbered line of the wake instructions.
 class _WakeStep extends StatelessWidget {
-  const _WakeStep({required this.number, required this.text});
+  const _WakeStep({super.key, required this.number, required this.text});
 
   final int number;
   final String text;

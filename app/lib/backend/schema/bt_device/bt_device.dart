@@ -333,6 +333,39 @@ class BtDevice {
     return compact.length <= 6 ? compact : compact.substring(compact.length - 6);
   }
 
+  /// The labels a scanned device list shows, in the list's order.
+  ///
+  /// A device that advertises a name shows that name. A device that advertises
+  /// none shows [unknownLabel] with its short id, so the reader never meets a
+  /// bare identifier. Two devices that advertise the same name each get their
+  /// short id appended, so they can be told apart.
+  static List<String> scanListLabels(List<BtDevice> devices, {required String unknownLabel}) {
+    final names = devices.map((device) => device.name.trim()).toList();
+    return [
+      for (var index = 0; index < devices.length; index++)
+        _scanListLabel(
+          name: names[index],
+          id: devices[index].id,
+          unknownLabel: unknownLabel,
+          duplicateName: names.where((name) => name.isNotEmpty && name == names[index]).length > 1,
+        ),
+    ];
+  }
+
+  static String _scanListLabel({
+    required String name,
+    required String id,
+    required String unknownLabel,
+    required bool duplicateName,
+  }) {
+    final short = shortId(id);
+    if (name.isEmpty) {
+      if (unknownLabel.isEmpty) return short;
+      return '$unknownLabel ($short)';
+    }
+    return duplicateName ? '$name ($short)' : name;
+  }
+
   static shortId(String id) {
     try {
       if (id == 'apple-watch') {

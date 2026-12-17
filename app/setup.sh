@@ -281,7 +281,26 @@ function prepare_mobile_build_env() {
     api_base_url="$configured_api_base_url"
   fi
   setup_app_env "$profile" "$api_base_url" || return 1
-  scripts/validate_mobile_build_config.sh --flavor "$flavor" --profile "$profile" || return 1
+  # The validator checks the same defines the build carries, so a local build
+  # that would drop the account-free define never reaches Flutter.
+  local validator_defines=''
+  if [[ "$flavor" == 'dev' ]]; then
+    validator_defines="$(local_dev_define_lines | tr '\n' ' ')"
+  fi
+  OMI_DART_DEFINES="$validator_defines" scripts/validate_mobile_build_config.sh --flavor "$flavor" --profile "$profile" || return 1
+}
+
+# The dart-defines that make a build the account-free local build.
+# The same set the build config validator checks, so the build and the gate
+# cannot drift apart. Prints one KEY=VALUE per line.
+# Bash 3.2 (macOS /bin/bash) has no namerefs.
+function local_dev_define_lines() {
+  local script_dir script
+  script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  script="$script_dir/scripts/local_dev_dart_defines.sh"
+  if [[ -x "$script" ]]; then
+    "$script"
+  fi
 }
 
 # Bake git SHA + build number into the binary. Missing dart-defines become
@@ -331,6 +350,19 @@ function run_build_android() {
     "--dart-define=OMI_APP_PROFILE=$profile"
     "--dart-define=OMI_API_BASE_URL=$api_base_url"
   )
+  if [[ "$flavor" == 'dev' ]]; then
+    local local_def
+    while IFS= read -r local_def; do
+      if [[ -z "$local_def" ]]; then
+        continue
+      fi
+      # The wrapper already passes the profile define.
+      if [[ "$local_def" == OMI_APP_PROFILE=* ]]; then
+        continue
+      fi
+      flutter_args+=("--dart-define=$local_def")
+    done < <(local_dev_define_lines)
+  fi
   if [[ -n "$emulator_host" ]]; then
     flutter_args+=("--dart-define=OMI_FIREBASE_AUTH_EMULATOR_HOST=$emulator_host")
   fi
@@ -560,6 +592,19 @@ function run_build_ios() {
   validate_flutter_profile_arg "$profile" "$@" || return 1
   prepare_mobile_build_env "$flavor" "$api_base_url" || return 1
   local flutter_args=("--dart-define=OMI_APP_PROFILE=$profile")
+  if [[ "$flavor" == 'dev' ]]; then
+    local local_def
+    while IFS= read -r local_def; do
+      if [[ -z "$local_def" ]]; then
+        continue
+      fi
+      # The wrapper already passes the profile define.
+      if [[ "$local_def" == OMI_APP_PROFILE=* ]]; then
+        continue
+      fi
+      flutter_args+=("--dart-define=$local_def")
+    done < <(local_dev_define_lines)
+  fi
   local arg
   for arg in "$@"; do
     # The wrapper owns this invariant and injects exactly one profile define.
