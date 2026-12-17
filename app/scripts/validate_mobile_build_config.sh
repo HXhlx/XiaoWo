@@ -2,12 +2,13 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: $0 --flavor <dev|prod> [--profile <profile>] [--env-file <path>]" >&2
+  echo "usage: $0 --flavor <dev|prod> [--profile <profile>] [--env-file <path>] [--dart-define KEY=VALUE ...]" >&2
 }
 
 flavor=''
 profile=''
 env_file=''
+declare -a dart_defines=()
 while (($#)); do
   case "$1" in
     --flavor)
@@ -24,6 +25,15 @@ while (($#)); do
       [[ $# -ge 2 ]] || { usage; exit 2; }
       env_file="$2"
       shift 2
+      ;;
+    --dart-define)
+      [[ $# -ge 2 ]] || { usage; exit 2; }
+      dart_defines+=("$2")
+      shift 2
+      ;;
+    --dart-define=*)
+      dart_defines+=("${1#--dart-define=}")
+      shift
       ;;
     *)
       usage
@@ -69,5 +79,84 @@ for key in USE_WEB_AUTH USE_AUTH_CUSTOM_TOKEN; do
     exit 1
   fi
 done
+
+# The dart-defines the build carries.
+#
+# The caller states the set it builds with: --dart-define KEY=VALUE, or
+# OMI_DART_DEFINES for a build that takes them from the environment. A caller
+# that states nothing gets the canonical local-dev set, so the validator and
+# the build wrapper always agree on what a local_dev build is.
+canonical_defines() {
+  local script_dir script
+  script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  script="$script_dir/local_dev_dart_defines.sh"
+  # Run it through bash: this repository keeps new files at mode 644 in a fresh
+  # checkout (core.fileMode is off), so the executable bit cannot be relied on.
+  [[ -f "$script" ]] || return 1
+  bash "$script"
+}
+
+declare -a declared_defines=()
+for entry in "${dart_defines[@]:-}"; do
+  [[ -n "$entry" ]] && declared_defines+=("$entry")
+done
+if [[ -n "${OMI_DART_DEFINES:-}" ]]; then
+  for entry in ${OMI_DART_DEFINES//,/ }; do
+    [[ -n "$entry" ]] && declared_defines+=("$entry")
+  done
+fi
+
+declare -a effective_defines=()
+if [[ ${#declared_defines[@]} -gt 0 ]]; then
+  effective_defines=("${declared_defines[@]}")
+elif [[ "$flavor" == 'dev' ]]; then
+  # A dev build that states no defines of its own gets the canonical local-dev
+  # set: the validator and the build wrapper must agree on what it is.
+  if ! canonical_defines >/dev/null 2>&1; then
+    echo "ERROR: missing the canonical local-dev define set (scripts/local_dev_dart_defines.sh)." >&2
+    exit 1
+  fi
+  while IFS= read -r entry; do
+    [[ -n "$entry" ]] && effective_defines+=("$entry")
+  done < <(canonical_defines)
+fi
+
+# The value of one define; the last declaration wins, as Flutter's does.
+define_value() {
+  local key="$1" entry value=''
+  shift
+  for entry in "$@"; do
+    if [[ "$entry" == "$key="* ]]; then
+      value="${entry#*=}"
+    fi
+  done
+  printf '%s' "$value"
+}
+
+require_define() {
+  local key="$1" expected="$2" actual
+  shift 2
+  actual="$(define_value "$key" "$@")"
+  if [[ "$actual" != "$expected" ]]; then
+    echo "ERROR: the $flavor/$expected_profile mobile build must declare --dart-define=$key=$expected (got '${actual:-<missing>}')." >&2
+    echo "       Without it the build ships the account surfaces: the sign-in and the" >&2
+    echo "       'use a different account' button on the consent step." >&2
+    exit 1
+  fi
+}
+
+if [[ "$flavor" == 'dev' ]]; then
+  # The account-free local build. Both defines decide what the app shows, so a
+  # build that drops one is not the build this profile asks for.
+  require_define OMI_APP_PROFILE "$expected_profile" "${effective_defines[@]}"
+  require_define OMI_LOCAL_FORK true "${effective_defines[@]}"
+else
+  # The production build keeps its accounts.
+  if [[ "$(define_value OMI_LOCAL_FORK "${effective_defines[@]}")" == 'true' ]]; then
+    echo "ERROR: the $flavor/$expected_profile mobile build must not declare --dart-define=OMI_LOCAL_FORK=true." >&2
+    echo "       That define turns the account surfaces off, and production needs them." >&2
+    exit 1
+  fi
+fi
 
 echo "mobile build config valid: flavor=$flavor profile=$expected_profile env=$env_file"

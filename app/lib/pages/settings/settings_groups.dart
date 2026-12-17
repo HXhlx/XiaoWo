@@ -235,7 +235,10 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
             ),
             row(SettingsDestination.providerCards, icon: FontAwesomeIcons.towerBroadcast, title: l10n.providerCards),
             // LOCAL ADAPT (local fork, Android): phone mic journals into the batch lane.
-            if (env.localFork && PlatformService.isAndroid)
+            if (env.showsLocalRecordingToggles(
+              localFork: env.localFork,
+              isAndroid: PlatformService.isAndroid,
+            ))
               OmiSettingsRow.toggle(
                 key: const ValueKey('settings_row_phoneMicBatch'),
                 leading: const FaIcon(FontAwesomeIcons.microphone),
@@ -245,7 +248,10 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
               ),
             // LOCAL ADAPT (local fork, Android): record through a Bluetooth headset's
             // microphone by default when one is connected (2026-12-09 owner decision).
-            if (env.localFork && PlatformService.isAndroid)
+            if (env.showsLocalRecordingToggles(
+              localFork: env.localFork,
+              isAndroid: PlatformService.isAndroid,
+            ))
               OmiSettingsRow.toggle(
                 key: const ValueKey('settings_row_useHeadsetMic'),
                 leading: const FaIcon(FontAwesomeIcons.headphones),
