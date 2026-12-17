@@ -9,6 +9,7 @@ import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/services/account_deletion_data.dart';
 import 'package:omi/env/env.dart';
 import 'package:omi/env/environment_profile.dart';
+import 'package:omi/env/legal_links.dart';
 import 'package:omi/app_globals.dart';
 import 'package:omi/providers/base_provider.dart';
 import 'package:omi/services/account_cutover/account_cutover_runtime.dart';
@@ -151,8 +152,12 @@ class AuthenticationProvider extends BaseProvider {
     setLoading(false);
   }
 
-  static const termsOfServiceUrl = 'https://xiaowozhushou.icu/terms/';
-  static const privacyPolicyUrl = 'https://xiaowozhushou.icu/privacy/';
+  /// The legal documents this build opens. The 小蜗 build points at this
+  /// project's own user agreement and privacy policy; a build that is not the
+  /// local fork keeps the upstream documents.
+  static String get termsOfServiceUrl => buildLegalDocumentUrls.termsOfService;
+
+  static String get privacyPolicyUrl => buildLegalDocumentUrls.privacyPolicy;
 
   void openTermsOfService() {
     _launchUrl(termsOfServiceUrl);

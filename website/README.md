@@ -11,6 +11,8 @@
 | 文档 › 找人帮忙 | `docs/help/index.html` | 用户 |
 | 文档 › 隐私和协议（入口） | `docs/legal/index.html` | 用户 |
 | 文档 › 隐私和协议 › 隐私政策（正式文本） | `privacy/index.html` | 用户 |
+| 文档 › 隐私和协议 › 个人信息收集清单（正式文本） | `privacy/collection-list/index.html` | 用户 |
+| 文档 › 隐私和协议 › 第三方信息共享清单（正式文本） | `privacy/sharing-list/index.html` | 用户 |
 | 文档 › 隐私和协议 › 用户协议（正式文本） | `terms/index.html` | 用户 |
 | 文档 › 开发者 | `developers/index.html` | 开发者 |
 | 更新日志 | `changelog/index.html` | 用户 |
@@ -88,6 +90,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 ### 改两份正式文本时
 
 - 先核对 App 的真实行为，再改文字；改完把“更新日期”改成当天。重大变化在官网显著提示。
+- 两份清单页（`privacy/collection-list/`、`privacy/sharing-list/`）是隐私政策第二条、第四条的表格化版本：内容只能从正文提炼，改正文要同步改清单；清单里不写正文没有的收集项，第三方公司归属和政策链接用公开官方地址，不确定的写“见其官网”。
 - 免除或限制责任的条款要加粗（《民法典》第 496 条的提示义务）。
 - 隐私政策写的事实和出处：原声默认留 7 天、最多 2 GB（`app/lib/backend/preferences.dart` `localAudioRecent`）；模型下载站点（`app/lib/local_backend/on_device_models.dart`）；权限（`app/android/app/src/main/AndroidManifest.xml`）；官网日志留约 11 天（主机 `/etc/logrotate.d/nginx`：每天轮换、留 10 份）；App 首启隐私说明（`consentDataMessageLocal`）；语义搜索、每日总结、说话人识别（第二条第（二）项，以及第三、五、六、八条相关的句子；用户协议第二、五、八条）：按 2026-12-09 发起人的决定写，App 里接上以后再对一遍；不拿来训练模型（要点、第二条）：我们没有接收这些信息的服务器，App 里从上游带来的“训练数据计划”只连本机后端，本地后端对 `v1/users/training-data-opt-in` 只回 `opted_in: false`（`tools/flutter_backend/lib/src/extra_routes.dart`）。这些一变，隐私政策跟着改。
 - 运营者名称：已写为“向瀚淋”。个人信息保护法要求写明处理者的名称或姓名、联系方式等；联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱、通信地址仍为“待补充”，上线前须补齐。
@@ -154,7 +157,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
   - 按意思搜：`v1/conversations/search` 和对话工具 `conversations/search` 现在只比对标题里的字（`tools/flutter_backend/lib/src/router.dart`）；回忆按意思搜要本地向量模型在才行。
   - 给说话的人起名、下次认出来：`segments/assign-bulk`、`recording-speakers` 还只回空结果（`tools/flutter_backend/lib/src/extra_routes.dart`）。
   - 每日总结：`buildDailySummary` 只列出当天的聊天标题（`tools/flutter_backend/lib/src/user_store.dart`），没有用模型写要点、决定；设置接口是固定值。
-- App 内“数据与隐私”及首次启动的隐私政策/用户协议链接已指向 `https://xiaowozhushou.icu/privacy/` 与 `https://xiaowozhushou.icu/terms/`（`app/lib/providers/auth_provider.dart`、`app/lib/pages/settings/data_privacy_page.dart`）。上线前须确认域名完成 ICP 备案且 HTTPS 可访问；若仍不可达，应将两份文本内置到 App 内。
+- App 内“数据与隐私”及首次启动的隐私政策/用户协议链接：小蜗构建（`--dart-define=OMI_LOCAL_FORK=true`）指向 `http://xiaowozhushou.icu/privacy/` 与 `http://xiaowozhushou.icu/terms/`，非小蜗构建保持上游地址（`app/lib/env/legal_links.dart`）。**http 是暂定的**：官网的 HTTPS 还连不上（见上面“现在的状态”）。等 HTTPS 通了，把 `app/lib/env/legal_links.dart` 里的两处改成 `https://` 即可，App 内不用再改别处；改完要同步更新本行。
 - 两份正式文本中运营者的联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱、通信地址：待补充。
 - 公安备案图标：按 [全国互联网安全管理服务平台](https://beian.mps.gov.cn/) 给的悬挂代码加到页脚，`deploy.ps1` 的 `-Gongan` 只加文字链接。
 - 官网访问日志 11 天删除依赖主机 `/etc/logrotate.d/nginx` 配置：上线前核实配置存在并生效。
