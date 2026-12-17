@@ -298,9 +298,13 @@ function local_dev_define_lines() {
   local script_dir script
   script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   script="$script_dir/scripts/local_dev_dart_defines.sh"
-  if [[ -x "$script" ]]; then
-    "$script"
+  if [[ ! -f "$script" ]]; then
+    echo "ERROR: missing $script; the local build cannot declare its account-free define." >&2
+    return 1
   fi
+  # Run it through bash: this repository keeps new files at mode 644 in a fresh
+  # checkout (core.fileMode is off), so the executable bit cannot be relied on.
+  bash "$script"
 }
 
 # Bake git SHA + build number into the binary. Missing dart-defines become

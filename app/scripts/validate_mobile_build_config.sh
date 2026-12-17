@@ -90,8 +90,10 @@ canonical_defines() {
   local script_dir script
   script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   script="$script_dir/local_dev_dart_defines.sh"
-  [[ -x "$script" ]] || return 1
-  "$script"
+  # Run it through bash: this repository keeps new files at mode 644 in a fresh
+  # checkout (core.fileMode is off), so the executable bit cannot be relied on.
+  [[ -f "$script" ]] || return 1
+  bash "$script"
 }
 
 declare -a declared_defines=()
@@ -110,6 +112,10 @@ if [[ ${#declared_defines[@]} -gt 0 ]]; then
 elif [[ "$flavor" == 'dev' ]]; then
   # A dev build that states no defines of its own gets the canonical local-dev
   # set: the validator and the build wrapper must agree on what it is.
+  if ! canonical_defines >/dev/null 2>&1; then
+    echo "ERROR: missing the canonical local-dev define set (scripts/local_dev_dart_defines.sh)." >&2
+    exit 1
+  fi
   while IFS= read -r entry; do
     [[ -n "$entry" ]] && effective_defines+=("$entry")
   done < <(canonical_defines)
