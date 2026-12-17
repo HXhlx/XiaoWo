@@ -14,7 +14,7 @@
     sudo ln -sfn releases/<上一版的时间> current.new && sudo mv -Tf current.new current
 
 .EXAMPLE
-  ./deploy.ps1 -Server <ssh-alias-removed>      # ~/.ssh/config 里的别名；页脚带上默认的备案号
+  ./deploy.ps1 -Server <ssh-alias-removed>      # ~/.ssh/config 里的别名；页脚带上默认的 ICP 号和公安备案号
 .EXAMPLE
   ./deploy.ps1 -Server hk-host -NoBeian     # 香港或海外主机，不显示备案号
 .EXAMPLE
@@ -25,7 +25,7 @@ param(
     [string]$Server,                        # 用户名@IP，或 ~/.ssh/config 里的别名
     [string]$WebRoot = '/var/www/xiaowo',   # 主机上的网站目录（宝塔面板常用 /www/wwwroot/xiaowo）
     [string]$Beian = '蜀ICP备2026079155号', # ICP 备案号（主体备案号，2026-12-09 通过）。工信部要求页脚一直显示
-    [string]$Gongan,                        # 公安备案号，如 粤公网安备44030000000000号（可选）
+    [string]$Gongan = '川公网安备51019002011189号', # 公安备案号（2026-12-17 通过）。大陆主机页脚与 ICP 号一同显示
     [switch]$NoBeian,                       # 不显示备案号：只用于香港、海外主机
     [int]$Port = 22,
     [string]$Key,                           # 私钥文件（可选）

@@ -17,7 +17,7 @@
 | 社区（找人帮忙 / 用户 / 开发者 / 支持 / 守则），**暂时屏蔽** | `community/index.html` | 用户为主 |
 | 共用样式、脚本、标志 | `assets/` | — |
 
-联系方式：QQ 群 1139394677（答疑群）、QQ 1367557521、微信 hxhlx743、邮箱 1367557521@qq.com。写在“找人帮忙”（`docs/help/`）、每页页脚和两份正式文本的“联系我们”，改的时候几处一起改；仓库根目录的 `README.md`“联系我们”也有一份。个人信息处理者/运营者：向瀚淋；联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱、ICP 备案号与公安备案号待补齐（见“待补”）。
+联系方式：QQ 群 1139394677（答疑群）、QQ 1367557521、微信 hxhlx743、邮箱 1367557521@qq.com。写在“找人帮忙”（`docs/help/`）、每页页脚和两份正式文本的“联系我们”，改的时候几处一起改；仓库根目录的 `README.md`“联系我们”也有一份。个人信息处理者/运营者：向瀚淋；联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱待补齐（见“待补”）；ICP 备案号 `蜀ICP备2026079155号`、公安备案号 `川公网安备51019002011189号` 已在页脚显示。
 
 视频账号（都叫 HXhlx）：页面上只放主页链接，不写号码。链接放在主页“视频”那段和“找人帮忙”的“视频评论”一行；仓库根目录的 `README.md`“联系我们”也有一份，改的时候一起改。
 
@@ -94,7 +94,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 
 ## 部署到腾讯云主机
 
-### 现在的状态（2026-12-12）
+### 现在的状态（2026-12-17）
 
 | 项 | 值 |
 |---|---|
@@ -104,13 +104,14 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 | nginx | 站点设置 `/etc/nginx/conf.d/xiaowo.conf` = `deploy/nginx-xiaowo.conf`（版本与路径见内部运维记录） |
 | 证书 | Let's Encrypt，`/etc/letsencrypt/live/xiaowozhushou.icu/`；`certbot-renew.timer` 每天两次检查，到期前自动续，续完 reload nginx |
 | 端口 | 安全组开了 80、443；主机 firewalld 开了 http、https |
-| 备案 | **蜀ICP备2026079155号**（主体备案号，2026-12-09 通过）。每页底部正中显示，链到 https://beian.miit.gov.cn/ |
+| 备案 | **蜀ICP备2026079155号**（2026-12-09 通过）。每页底部正中显示，链到 https://beian.miit.gov.cn/ |
+| 公安备案 | **川公网安备51019002011189号**（2026-12-17 通过）。页脚里跟 ICP 号并列，链到 https://beian.mps.gov.cn/#/query/webSearch?code=51019002011189 |
 | 访问 | http://xiaowozhushou.icu 能打开。https 还连不上：腾讯云在握手时断开这个域名的连接（换成别的域名名称就能连上，主机本身返回 200），要找腾讯云客服解除 |
 
 备案以后要做的：
 1. ~~页脚放备案号~~：已做。号码是 `deploy/deploy.ps1` 里 `-Beian` 的默认值，每次部署自动填进页脚。
 2. 确认 https://xiaowozhushou.icu 能打开，再去掉 `deploy/nginx-xiaowo.conf` 里跳转那行的 `#`，放回主机，`sudo nginx -t && sudo systemctl reload nginx`。
-3. 公安联网备案：2027-01-08 前，主办者本人登录 [全国互联网安全管理服务平台](https://beian.mps.gov.cn/) 办。腾讯云短信里的“公安备案数据码”能导入 ICP 备案信息，有效到 2027-01-08 10:12（数据码别写进仓库）。拿到公安备案号以后，按平台给的悬挂代码加到页脚：`-Gongan '…号'` 只加文字链接，公安图标要另外加。
+3. ~~公安联网备案~~：已做，2026-12-17 通过，号是 `川公网安备51019002011189号`。号码是 `deploy/deploy.ps1` 里 `-Gongan` 的默认值，部署时跟 ICP 号一起自动填进页脚，不用手动传 `-Gongan`。公安图标要另外加：按平台给的悬挂代码放进页脚，`-Gongan '…号'` 只加文字链接。
 
 ### 换新主机时（只做一次）
 
@@ -134,14 +135,14 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 ### 每次更新
 
 ```powershell
-./website/deploy/deploy.ps1 -Server <ssh-alias> -NoBeian                  # 备案前
-./website/deploy/deploy.ps1 -Server <ssh-alias> -Beian '你的ICP备案号'   # 备案后
+./website/deploy/deploy.ps1 -Server <ssh-alias>   # 页脚自动带上 ICP 号和公安备案号
 ```
 
-- 部署到这台主机，不要加 `-NoBeian`。工信部要求页脚一直显示备案号，不显示会被责令改正、罚款。`-NoBeian` 只用于香港、海外主机。
+- 页脚默认带 ICP 号 `蜀ICP备2026079155号` 和公安备案号 `川公网安备51019002011189号`，不用手动传 `-Beian`、`-Gongan`。工信部要求页脚一直显示备案号，不显示会被责令改正、罚款。
+- 部署到这台主机，不要加 `-NoBeian`（它会把两个号一起清掉）。`-NoBeian` 只用于香港、海外主机。
 - 只打包看看，不连主机：加 `-DryRun`。
 - 主机上保留最近 5 版。回到上一版的命令，写在 `deploy/deploy.ps1` 开头。
-- 备案号只在部署时填进页脚，源文件里是 `<!-- beian -->`，本地预览不显示。
+- 备案号只在部署时填进页脚，源文件里是 `<!-- beian -->`，本地预览不显示。页脚里 ICP 号和公安备案号并列，中间是 `·`。
 
 ## 待补
 
@@ -155,5 +156,5 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
   - 每日总结：`buildDailySummary` 只列出当天的聊天标题（`tools/flutter_backend/lib/src/user_store.dart`），没有用模型写要点、决定；设置接口是固定值。
 - App 内“数据与隐私”及首次启动的隐私政策/用户协议链接已指向 `https://xiaowozhushou.icu/privacy/` 与 `https://xiaowozhushou.icu/terms/`（`app/lib/providers/auth_provider.dart`、`app/lib/pages/settings/data_privacy_page.dart`）。上线前须确认域名完成 ICP 备案且 HTTPS 可访问；若仍不可达，应将两份文本内置到 App 内。
 - 两份正式文本中运营者的联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱、通信地址：待补充。
-- ICP 备案号、公安备案号：待备案完成后用 `deploy.ps1` 填入页脚。
+- 公安备案图标：按 [全国互联网安全管理服务平台](https://beian.mps.gov.cn/) 给的悬挂代码加到页脚，`deploy.ps1` 的 `-Gongan` 只加文字链接。
 - 官网访问日志 11 天删除依赖主机 `/etc/logrotate.d/nginx` 配置：上线前核实配置存在并生效。
