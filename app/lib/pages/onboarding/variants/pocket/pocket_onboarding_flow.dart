@@ -267,7 +267,7 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   }
 
   /// System back and the iOS swipe step back one page and never leave the flow. Pairing owns its
-  /// own back (to its wake screen, then the same guarded skip as its visible button); the first
+  /// own back (it leaves the pairing step as skipped, like its visible button); the first
   /// permission has nowhere to go, and the first-memory step goes back to pairing.
   void _systemBack() {
     switch (_index) {

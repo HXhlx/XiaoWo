@@ -69,7 +69,7 @@ class OnboardingWrapper extends StatefulWidget {
   State<OnboardingWrapper> createState() => _OnboardingWrapperState();
 }
 
-class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTickerProviderStateMixin {
+class _OnboardingWrapperState extends State<OnboardingWrapper> {
   static const int kAuthPage = 0;
   static const int kAiConsentPage = 1;
   static const int kNamePage = 2;

@@ -21,3 +21,13 @@ bool showsAccountSwitch({required bool localFork}) => !localFork;
 /// so it has no sign-in surface to wait for and must not sit behind the
 /// signed-in account gates that decide between Home and onboarding.
 bool opensOnboardingWrapper({required bool localFork}) => localFork;
+
+/// Whether the local-only recording rows (the phone mic and the headset mic)
+/// show in Settings.
+///
+/// They belong to the account-free local build on Android: the phone mic
+/// journals into the batch lane there, and the headset microphone is the
+/// default capture device once a headset is connected. A build without the
+/// account-free define hides them, which is the second symptom of that
+/// missing define.
+bool showsLocalRecordingToggles({required bool localFork, required bool isAndroid}) => localFork && isAndroid;

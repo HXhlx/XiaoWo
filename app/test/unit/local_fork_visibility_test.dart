@@ -1,12 +1,22 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/settings/settings_search_index.dart';
 
 void main() {
   final en = lookupAppLocalizations(const Locale('en'));
   const scope = SettingsSearchScope(deviceConnected: true, supportLinks: true, android: true);
+
+  test('the local build shows the phone mic and headset mic rows on Android', () {
+    // The account-free build has both rows; a build that lost the define
+    // silently hid them, which is how the missing define was spotted.
+    expect(showsLocalRecordingToggles(localFork: true, isAndroid: true), isTrue);
+    expect(showsLocalRecordingToggles(localFork: true, isAndroid: false), isFalse);
+    expect(showsLocalRecordingToggles(localFork: false, isAndroid: true), isFalse);
+    expect(showsLocalRecordingToggles(localFork: false, isAndroid: false), isFalse);
+  });
 
   test('local fork hides every account and cloud destination', () {
     for (final destination in localForkHiddenDestinations) {
