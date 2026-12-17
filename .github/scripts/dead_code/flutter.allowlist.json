@@ -55,6 +55,10 @@
     {
       "path": "app/lib/siri_interface.dart",
       "reason": "Pigeon codegen contract input for the Siri Dart and Swift bridge, unimported at runtime by design"
+    },
+    {
+      "path": "app/lib/widgets/rayban_meta_input_picker_sheet.dart",
+      "reason": "Ray-Ban Meta mic picker: the connection guide no longer offers third-party hardware (M13 single-device ruling), but the Ray-Ban Meta connector and setup sheet remain; kept until that connector is retired"
     }
   ]
 }

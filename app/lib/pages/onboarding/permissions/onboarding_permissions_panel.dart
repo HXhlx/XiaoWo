@@ -8,6 +8,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
+import 'package:omi/app_globals.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/devices/accessory_setup.dart';
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/providers/onboarding_provider.dart';
@@ -82,6 +84,10 @@ class PlatformOnboardingPermissionsSource implements OnboardingPermissionsSource
       case OnboardingPermission.background:
         await provider.askForBackgroundPermissions();
       case OnboardingPermission.location:
+        final context = globalNavigatorKey.currentContext;
+        if (context == null) return;
+        final granted = await SensitiveConsentService.instance.ensureConsent(context, SensitiveInfoType.location);
+        if (!granted) return;
         await provider.askForLocationPermissions();
       case OnboardingPermission.notifications:
         await provider.askForNotificationPermissions();

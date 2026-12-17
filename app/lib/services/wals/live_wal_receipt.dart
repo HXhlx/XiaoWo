@@ -480,7 +480,7 @@ class LiveWalReceipt {
           await _writeRetirementCursor(pending, after: null, wrapping: false);
           return false;
         }
-        if (after != null) return _writeRetirementCursor(pending, after: null, wrapping: true);
+        if (after != null) return await _writeRetirementCursor(pending, after: null, wrapping: true);
         await _writeRetirementCursor(pending, after: null, wrapping: false);
         return false;
       }
@@ -502,13 +502,13 @@ class LiveWalReceipt {
         } catch (_) {/* Keep uncertain receipts for a later retry. */}
       }
       if (hasMore) {
-        return _writeRetirementCursor(pending, after: page.last.key, wrapping: cursor.wrapping);
+        return await _writeRetirementCursor(pending, after: page.last.key, wrapping: cursor.wrapping);
       }
       if (cursor.wrapping) {
         await _writeRetirementCursor(pending, after: null, wrapping: false);
         return false;
       }
-      if (after != null) return _writeRetirementCursor(pending, after: null, wrapping: true);
+      if (after != null) return await _writeRetirementCursor(pending, after: null, wrapping: true);
       await _writeRetirementCursor(pending, after: null, wrapping: false);
       return false;
     } catch (_) {/* Receipt maintenance never invalidates an index commit. */}

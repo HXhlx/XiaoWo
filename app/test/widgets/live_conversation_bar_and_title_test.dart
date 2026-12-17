@@ -55,7 +55,8 @@ void main() {
     const player = ValueKey('detail_audio_player');
     const askBar = ValueKey('detail_ask_omi');
 
-    Future<Future<void> Function(double, double)?> pumpBar(WidgetTester tester, ServerConversation conversation,
+    Future<Future<void> Function(double, double, {String route})?> pumpBar(
+        WidgetTester tester, ServerConversation conversation,
         {ConversationTab tab = ConversationTab.transcript}) async {
       final detail = ConversationDetailProvider()
         ..selectedDate = conversationLocalDayKey(conversation.createdAt)
@@ -67,7 +68,7 @@ void main() {
           fetchLive: () async => const ApiSuccess(ConversationsLiveRead(v3: true, conversation: null)));
       addTearDown(accounts.dispose);
       await accounts.refresh();
-      Future<void> Function(double, double)? seek;
+      Future<void> Function(double, double, {String route})? seek;
       await tester.pumpWidget(
         MaterialApp(
           theme: ThemeData.dark(),

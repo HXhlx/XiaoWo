@@ -14,7 +14,7 @@ covers:
   # so it claims no coverage of those sources.
   # Every bridge.navigate step waits for the requested Chat-first route to
   # mount through the split visibility policy before returning success.
-  - desktop/macos/Desktop/Sources/DesktopAutomationBridge+ChatFirst.swift
+  - desktop/macos/Desktop/Sources/Automation/DesktopAutomationBridge+ChatFirst.swift
   # S1 observes the shell only after its server-sampled capability projection admits it.
   - desktop/macos/Desktop/Sources/Chat/ChatFirstCapabilityProjection.swift
   - desktop/macos/Desktop/Sources/MainWindow/ChatFirst/ChatFirstAutomationRuntime.swift

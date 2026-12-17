@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_backend/src/db.dart';
+import 'package:flutter_backend/src/provider_router.dart';
+import 'package:flutter_backend/src/provider_settings.dart';
 import 'package:flutter_backend/src/provider_surfaces.dart';
 import 'package:flutter_backend/src/router.dart';
 import 'package:flutter_backend/src/stt_client.dart';
@@ -61,6 +63,30 @@ class _FakeStt implements SttSurface {
 
   @override
   Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async => throw SttException('not used');
+}
+
+/// A chain surface for the M8b tests: answers [text] ('' for an empty reply) and
+/// can throw on the [errorOn]-th 1-indexed hop.
+class _ChainStt implements SttSurface {
+  _ChainStt();
+  String text = '甲';
+  int errorOn = 0;
+  int _calls = 0;
+
+  @override
+  Future<SttResult> transcribePcm(Uint8List pcm16, {int sampleRate = 16000, int channels = 1, String? language}) async {
+    _calls++;
+    if (_calls == errorOn) throw SttException('hop $_calls failed');
+    return SttResult(
+      text: text,
+      language: 'zh',
+      segments: text.isEmpty ? const [] : [SttSegment(text: text, start: 0, end: 1)],
+    );
+  }
+
+  @override
+  Future<SttResult> transcribeMultipart(Uint8List body, String contentType) async =>
+      SttResult(text: '', segments: const []);
 }
 
 /// Fake opus: every frame decodes to 20ms of PCM16 filled with the frame's
@@ -211,12 +237,12 @@ void main() {
   });
 
   test('an explicit conversation_id continues one conversation across files', () async {
-    final fileA = walFrames([
-      [0x11],
-    ]);
-    final fileB = walFrames([
-      [0x22],
-    ]);
+    // Each frame decodes to 640 bytes = 0.02 s, so 100 frames = 2 s of audio,
+    // matching the 2 s fake transcript (0→1, 1→2). Keeping the audio as long as
+    // the transcript is what makes "B's line follows A's, no overlap" meaningful
+    // (M10-notes5 §3): a 2 s transcript over 0.02 s of audio would overlap.
+    final fileA = walFrames(List.generate(100, (_) => [0x11]));
+    final fileB = walFrames(List.generate(100, (_) => [0x22]));
     final res = await sendRaw(
       'POST',
       '/v2/sync-local-files?conversation_id=conv-1',
@@ -231,21 +257,26 @@ void main() {
     final conv = (await sendJson('GET', '/v1/conversations/conv-1', null))['body'] as Map;
     final segs = conv['transcript_segments'] as List;
     expect(segs.length, 4);
-    // File B's segments continue after file A's last end (offset 2.0).
+    // (M10-notes6 §3) 100 frames = 2 s of audio per file, exactly the fake
+    // transcript's length, so the values equal the old ones: B's segments
+    // continue at the 2 s boundary (segments() sorts by start).
     expect((segs[2] as Map)['start'], 2.0);
     expect((segs[3] as Map)['end'], 4.0);
+    // Sorted by start, every line begins at or after the previous line's end —
+    // no overlap between chunks.
+    final ordered = [...segs]..sort((a, b) => ((a as Map)['start'] as num).compareTo((b as Map)['start'] as num));
+    for (var i = 1; i < ordered.length; i++) {
+      final prevEnd = (ordered[i - 1] as Map)['end'] as num;
+      final curStart = (ordered[i] as Map)['start'] as num;
+      expect(curStart, greaterThanOrEqualTo(prevEnd - 1e-6), reason: 'line $i overlaps the previous line');
+    }
 
     // A second upload under the same id appends instead of minting.
     final more = await sendRaw(
       'POST',
       '/v2/sync-local-files?conversation_id=conv-1',
       multipart([
-        (
-          filename: 'wal_c.bin',
-          bytes: walFrames([
-            [0x33],
-          ]),
-        ),
+        (filename: 'wal_c.bin', bytes: walFrames(List.generate(100, (_) => [0x33]))),
       ]),
       'multipart/form-data; boundary=test-boundary',
     );
@@ -255,7 +286,8 @@ void main() {
     expect((poll2['result'] as Map)['new_memories'], isEmpty);
     final conv2 = (await sendJson('GET', '/v1/conversations/conv-1', null))['body'] as Map;
     expect((conv2['transcript_segments'] as List).length, 6);
-    // File C's segments continue after the 4.0s that already existed.
+    // File C (2 s of audio) follows B: its last line starts at 5.0 (4 s of prior
+    // audio + C's 1 s fake offset), ends at 6.0.
     expect(((conv2['transcript_segments'] as List).last as Map)['start'], 5.0);
     expect(((conv2['transcript_segments'] as List).last as Map)['end'], 6.0);
   });
@@ -492,6 +524,136 @@ void main() {
       final poll = await uploadAndPoll('drop-kept.bin', oneSecondOf(0x55));
       expect(poll['skipped_details'], isEmpty);
       expect(poll['skipped_silence'], 0);
+    });
+  });
+
+  group('M8b stt_calls records every recognizer hop', () {
+    Uint8List oneSecondOf(int byte) => walFrames(List.generate(50, (_) => [byte]));
+
+    // A chain surface that answers text/empty and can throw on a chosen hop.
+    test('a route with a real chain records one entry per WAL hop', () async {
+      final db2 = LocalDb.inMemory();
+      await db2.migrate();
+      addTearDown(db2.close);
+      final chain = _ChainStt();
+      final router = ProviderRouter(db2, localStt: {'local-asr-system': chain, 'local-sensevoice': chain});
+      router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-asr-system', fallbacks: ['local-sensevoice']),
+            tts: RouteChain(primary: 'local-tts'),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
+        ),
+      );
+      final handler2 = Api(db2, opusDecoderFactory: fakeOpusDecoder, providers: router).handler;
+      final res = await handler2(
+        Request(
+          'POST',
+          Uri.parse('http://localhost/v2/sync-local-files'),
+          body: multipart([(filename: 'chain-a.bin', bytes: oneSecondOf(0x55))]),
+          headers: {'content-type': 'multipart/form-data; boundary=test-boundary'},
+        ),
+      );
+      final start = jsonDecode(await res.readAsString()) as Map<String, dynamic>;
+      final poll = await handler2(Request('GET', Uri.parse('http://localhost/v2/sync-local-files/${start['job_id']}')));
+      final status = jsonDecode(await poll.readAsString()) as Map<String, dynamic>;
+
+      final calls = (status['stt_calls'] as List).cast<Map<String, Object?>>();
+      expect(calls.length, 1, reason: 'the first working hop answered, so one entry');
+      final rec = calls.single;
+      expect(rec['route'], 'cloud');
+      expect(rec['file'], 'chain-a.bin');
+      // D-B12-3 乙: the sync upload skips the system recognizer, so the first
+      // hop is the primary local model (local-sensevoice), not local-asr-system.
+      expect(rec['engine'], 'local-sensevoice');
+      expect(rec['seconds'], 1);
+      expect(rec['result'], 'text');
+      expect(rec['chars'], 1);
+      expect(jsonEncode(rec), isNot(contains(chain.text)), reason: 'no transcript text in the record');
+    });
+
+    test('an empty reply records empty and a thrown hop records error + class', () async {
+      // D-B12-3 乙 (owner 2026-12-12): the sync upload skips the system
+      // recognizer, so an injected local-sensevoice surface is what answers.
+      final db3 = LocalDb.inMemory();
+      await db3.migrate();
+      addTearDown(db3.close);
+      final empty = _ChainStt()..text = '';
+      final router = ProviderRouter(db3, localStt: {'local-sensevoice': empty});
+      router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-asr-system', fallbacks: ['local-sensevoice']),
+            tts: RouteChain(primary: 'local-tts'),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
+        ),
+      );
+      final handler3 = Api(db3, opusDecoderFactory: fakeOpusDecoder, providers: router).handler;
+      final res = await handler3(
+        Request(
+          'POST',
+          Uri.parse('http://localhost/v2/sync-local-files'),
+          body: multipart([(filename: 'e.bin', bytes: oneSecondOf(0x55))]),
+          headers: {'content-type': 'multipart/form-data; boundary=test-boundary'},
+        ),
+      );
+      final start = jsonDecode(await res.readAsString()) as Map<String, dynamic>;
+      final poll = await handler3(Request('GET', Uri.parse('http://localhost/v2/sync-local-files/${start['job_id']}')));
+      final status = jsonDecode(await poll.readAsString()) as Map<String, dynamic>;
+      final calls = (status['stt_calls'] as List).cast<Map<String, Object?>>();
+      expect(calls, hasLength(1));
+      expect(calls.single['result'], 'empty');
+      expect(calls.single['chars'], 0);
+    });
+
+    test('a failing first hop falls through: error for it, text for the working hop', () async {
+      // D-B12-3 乙: the sync upload starts at the local model; a failing
+      // local-sensevoice hop falls through to the next local fallback.
+      final db4 = LocalDb.inMemory();
+      await db4.migrate();
+      addTearDown(db4.close);
+      final bad = _ChainStt()..errorOn = 1;
+      final ok = _ChainStt();
+      final router = ProviderRouter(db4, localStt: {'local-sensevoice': bad, 'local-whisper': ok});
+      router.keys.setModelState('local-sensevoice', model: 'int8', sizeBytes: 239);
+      router.keys.setModelState('local-whisper', model: 'tiny', sizeBytes: 1);
+      router.save(
+        router.settings.copyWith(
+          routing: ProviderRouting(
+            asr: RouteChain(primary: 'local-sensevoice', fallbacks: ['local-whisper']),
+            tts: RouteChain(primary: 'local-tts'),
+            realtime: RouteChain(),
+            llm: RouteChain(),
+          ),
+        ),
+      );
+      final handler4 = Api(db4, opusDecoderFactory: fakeOpusDecoder, providers: router).handler;
+      final res = await handler4(
+        Request(
+          'POST',
+          Uri.parse('http://localhost/v2/sync-local-files'),
+          body: multipart([(filename: 'fall.bin', bytes: oneSecondOf(0x55))]),
+          headers: {'content-type': 'multipart/form-data; boundary=test-boundary'},
+        ),
+      );
+      final start = jsonDecode(await res.readAsString()) as Map<String, dynamic>;
+      final poll = await handler4(Request('GET', Uri.parse('http://localhost/v2/sync-local-files/${start['job_id']}')));
+      final status = jsonDecode(await poll.readAsString()) as Map<String, dynamic>;
+
+      final calls = (status['stt_calls'] as List).cast<Map<String, Object?>>();
+      expect(status['status'], 'completed');
+      expect(calls.length, 2);
+      expect(calls[0]['engine'], 'local-sensevoice');
+      expect(calls[0]['result'], 'error');
+      expect(calls[0]['error_type'], 'SttException');
+      expect(calls[1]['engine'], 'local-whisper');
+      expect(calls[1]['result'], 'text');
     });
   });
 

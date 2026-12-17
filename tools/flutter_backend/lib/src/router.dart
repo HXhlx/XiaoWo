@@ -106,6 +106,7 @@ class Api {
     ProviderRouter? providers,
     MemoryVectorIndex? vectorIndex,
     Duration? deviceToolTimeout,
+    Duration? chatKeepAlive,
     McpConnector? mcpConnector,
     OpusFrameDecoderFactory? opusDecoderFactory,
     this._ownerVoiceprint,
@@ -114,8 +115,10 @@ class Api {
        _knowledge = KnowledgeStore(_db, vectorIndex: vectorIndex),
        _semanticIndex = ConversationSemanticIndex(_db),
        _voiceprints = VoiceprintStore(_db),
-       _deviceToolTimeout = deviceToolTimeout ?? const Duration(seconds: 180),
+       _deviceToolTimeout = deviceToolTimeout ?? _deviceToolTimeoutDefault,
+       _chatKeepAliveInterval = chatKeepAlive ?? _chatTurnKeepAlive,
        _opusDecoderFactory = opusDecoderFactory ?? defaultOpusFrameDecoderFactory,
+       _sttInjected = stt != null,
        _injectedOpusDecoder = opusDecoderFactory != null {
     // Seed the persisted app rows (enable flags) and expose the catalog to the
     // pipeline's app runs and the wire's suggested-apps list.
@@ -171,6 +174,9 @@ class Api {
   late final TtsSurface _tts;
   late final SttSurface _stt;
 
+  /// Whether a test injected [_stt] (so [Api] should not also log it for sync).
+  final bool _sttInjected;
+
   /// STT for the short-clip live flush routes, which skip `local-asr-system`.
   late final SttSurface _liveStt;
   late final LlmSurface _llm;
@@ -182,6 +188,7 @@ class Api {
   /// `/v2/messages` (registration) and `/v2/messages/device-tool/{id}/result`.
   final PendingDeviceTools _pendingTools = PendingDeviceTools();
   final Duration _deviceToolTimeout;
+  final Duration _chatKeepAliveInterval;
 
   /// The owner's normalized voiceprint (the app's `voiceprint/owner.json`),
   /// threaded in at construction. Null when the app never recorded one. Used to
@@ -1523,14 +1530,22 @@ class Api {
     final toolResultTail = _match(path, 'v2/messages/device-tool/');
     if (toolResultTail != null && method == 'POST' && toolResultTail.endsWith('/result')) {
       final callId = toolResultTail.substring(0, toolResultTail.length - '/result'.length);
-      final body = await _body(req);
+      final raw = await req.readAsString();
+      final localBody = raw.isEmpty ? <String, dynamic>{} : jsonDecode(raw);
+      final body = localBody is Map ? localBody.cast<String, dynamic>() : <String, dynamic>{};
       final result = body['result'];
-      // Unknown or already-consumed call ids still answer ok: the SSE side
-      // may have timed out and dropped the entry before this POST landed
-      // (idempotent, race-proof).
-      _pendingTools.complete(
-        callId,
-        result is Map ? Map<String, dynamic>.from(result) : {'ok': false, 'reason': 'invalid_result'},
+      final payload = result is Map ? Map<String, dynamic>.from(result) : {'ok': false, 'reason': 'invalid_result'};
+      final capped = _capScreenSnapshot(payload);
+      final waitedMs = _pendingTools.ageMs(callId, DateTime.now());
+      final waiter = _pendingTools.complete(callId, payload);
+      // D-B14-3: the result POST is the only thing that hands the turn's
+      // completer; log it so a「结果到了却没交给等着那一轮」is one visible
+      // logcat line. `delivered` when a waiter existed, `late` when the entry
+      // was already consumed or timed out. No result content, no key.
+      print(
+        '[device-tool] ${waiter ? 'delivered' : 'late'} call_id=$callId '
+        'waited_ms=${waitedMs ?? '-'} raw_bytes=${utf8.encode(raw).length} '
+        'capped_bytes=${utf8.encode(jsonEncode(capped)).length}',
       );
       return _json({'status': 'ok'});
     }
@@ -1762,7 +1777,13 @@ class Api {
         // the existing transcript's last end (the sync lane already does this at
         // its append), so the merged transcript reads one continuous timeline.
         final existingSegs = _conversations.segments(targetId);
-        final offset = existingSegs.isEmpty ? 0.0 : existingSegs.last.end;
+        // D-B13-1/-2 (M10-notes4 §2): when this conversation's kept audio is all
+        // from the batch lanes, continue the transcript at the accumulated
+        // artifact second so a later chunk's line starts exactly where its audio
+        // sits. If it holds any live PCM16 row, keep the transcript-last-end
+        // offset as before (that conversation reads on the created_at basis).
+        final offset =
+            _conversations.batchAudioOffset(targetId) ?? (existingSegs.isEmpty ? 0.0 : existingSegs.last.end);
         _conversations.appendSegments(targetId, [
           for (final s in segs)
             if (offset == 0)
@@ -2018,6 +2039,28 @@ class Api {
       });
     }
 
+    // Every recognizer hop this batch ran (M8b): one entry per WAL per engine
+    // tried, in file order. Fixed shape, no transcript text, no keys; the job
+    // result only adds it (B12 reads it from GET /v2/sync-local-files/{job_id}).
+    // Request-local, so two uploads running at once never interleave.
+    final sttCalls = <Map<String, Object?>>[];
+    var currentFile = '-';
+    // A test's injected surface serves unchanged (it has no chain to log); the
+    // real chain is wrapped so each hop is tagged with the WAL being transcribed.
+    // D-B12-3 乙 (owner 2026-12-12): the WAL sync upload leads with the local
+    // models (`skipSystem`), like the live window, because on MIUI the phone's
+    // system recognizer answered empty on long/near-clipped clips. Each hop
+    // still writes a `[stt-call]` record and the job result's `stt_calls`.
+    final syncStt = _sttInjected
+        ? _stt
+        : _providers.sttSurfaceWithLog((r) {
+            final withFile = r.withFile(currentFile);
+            // Both destinations the brief asks for: a logcat line B12 greps
+            // (`[stt-call]`) and the job result field it reads back.
+            stderr.writeln(withFile.toLogLine());
+            sttCalls.add(withFile.toJson());
+          }, skipSystem: true);
+
     // Every conversation this batch touched. Its kept capture (when diar is
     // on), speaker labels and search index are settled once per id after the
     // whole batch lands, so several WAL files that join one conversation are
@@ -2028,6 +2071,7 @@ class Api {
           ? queryConversationId
           : (_manifestConversationId(file.filename) ?? walConversationId(file.filename));
       final ledgerId = 'sync_file:${file.filename}';
+      currentFile = file.filename;
       try {
         if (_syncFileAlreadyHandled(ledgerId)) {
           duplicates++;
@@ -2044,7 +2088,12 @@ class Api {
           _rememberSyncFile(ledgerId, null, jobId);
           continue;
         }
-        final result = await _stt.transcribePcm(audio.pcm16, sampleRate: 16000, channels: 1, language: q['language']);
+        final result = await syncStt.transcribePcm(
+          audio.pcm16,
+          sampleRate: 16000,
+          channels: 1,
+          language: q['language'],
+        );
         final text = result.text.trim();
         if (text.isEmpty || hasNoWords(text) || isNoiseHallucination(audio.energy, text)) {
           final check = text.isEmpty
@@ -2068,6 +2117,13 @@ class Api {
         );
         final mergeTargetId = mergedId ?? conversationId;
         _rememberSyncFile(ledgerId, mergeTargetId, jobId);
+        final existing = _conversations.segments(mergeTargetId);
+        // D-B13-1/-2 (M10-notes4 §2): a synced chunk joins on the accumulated
+        // artifact second only when the conversation's kept audio is all from
+        // the batch lanes — then its line starts exactly where its audio sits.
+        // Capture that length BEFORE this file lands. A conversation holding a
+        // live PCM16 row keeps the transcript-last-end offset as before.
+        final beforeSeconds = _conversations.batchAudioOffset(mergeTargetId);
         // Keep the capture so the conversation's audio_files/recording come
         // true and the speakers can be diarized + voiceprinted from the real
         // audio (Q features). Stored as WAL-framed Opus (~8× smaller) instead of
@@ -2077,10 +2133,7 @@ class Api {
         if (audio.pcm16.isNotEmpty) {
           _conversations.appendConversationAudioCompressed(mergeTargetId, audio.pcm16, sampleRate: 16000);
         }
-        // Joining an existing conversation continues after its last segment,
-        // mirroring the `/v4/listen` batch-offset timeline.
-        final existing = _conversations.segments(mergeTargetId);
-        final offset = existing.isEmpty ? 0.0 : existing.last.end;
+        final offset = beforeSeconds ?? (existing.isEmpty ? 0.0 : existing.last.end);
         final seconds = audio.pcm16.length / 32000; // 16k mono PCM16
         final segs = [
           for (final s in result.segments)
@@ -2193,6 +2246,7 @@ class Api {
       'failed_segments': failedSegments,
       'skipped_silence': skippedSilence,
       'skipped_details': skippedDetails,
+      'stt_calls': sttCalls,
       'duplicate_segments': duplicates,
       'reason_code': ?reasonCode,
       'result': {
@@ -2399,6 +2453,12 @@ class Api {
     _chat.insertMessage(
       ChatMessage(id: messageId, role: 'user', text: text, createdAt: DateTime.now(), chatSessionId: sessionId),
     );
+    // D-B13-3 (M10): one logcat line per chat turn so B14 can see the turn was
+    // received, how many provider calls it made, and whether it ended or timed
+    // out — without the message text or any key. The turn index is per session.
+    final turnNo = _chatTurnCounts.update(sessionId ?? '-', (n) => n + 1, ifAbsent: () => 1);
+    final turnClock = DateTime.now();
+    final turnTag = 'conv=${sessionId ?? '-'} turn=$turnNo';
 
     // Client-declared tools, filtered to the catalog: only these names get a
     // tool frame. An empty list keeps the plain single-round stream.
@@ -2435,10 +2495,32 @@ class Api {
         ),
     ];
 
+    // Deterministic recall: on a "did I mention X" style question, run the
+    // conversation search now and hand the hits to the model in the system
+    // prompt. Relying on the model to call the search tool failed on weak
+    // on-device models (B10/B11 answered "没提到过" without calling it, D-B11-1);
+    // the tool stays available, but the retrieval no longer depends on the
+    // model choosing to use it.
+    var recallContext = '';
+    if (looksLikeRecallQuestion(text)) {
+      try {
+        final hits = await _extra.runChatTool('search_conversation_chunks', {'query': text, 'limit': 5});
+        if (hits != null && hits.trim().isNotEmpty) recallContext = hits.trim();
+      } catch (_) {
+        // Search is best-effort; a failure just leaves the model to its tools.
+      }
+    }
+
     final messages = [
       {
         'role': 'system',
-        'content': toolSpecs.isEmpty ? _systemPrompt() : _systemPrompt() + toolProtocolPrompt(toolSpecs),
+        'content': [
+          _systemPrompt(),
+          if (toolSpecs.isNotEmpty) toolProtocolPrompt(toolSpecs),
+          if (recallContext.isNotEmpty)
+            '\n## 可能相关的历史对话片段\n以下是用户此前提到的、与本次问题最相关的对话片段，'
+                '请优先据此回答（用户问以前说过什么时，必须结合这些片段，确有相关就明确说明）：\n$recallContext',
+        ].join('\n'),
       },
       ..._chat.contextMessages(chatSessionId: sessionId),
     ];
@@ -2448,8 +2530,61 @@ class Api {
     // its own pendings without touching a concurrent stream's.
     final myCallIds = <String>{};
 
+    // M9 §5 (owner 2026-12-12): a question that explicitly asks what is on the
+    // screen is deterministic — the screen is read up front (a `read_screen`
+    // tool frame the client answers) and the snapshot is fed to the model before
+    // it answers, mirroring the recall pre-fetch. This depends on the client
+    // declaring `read_screen`; without it the model answers as before.
+    final wantsScreen = looksLikeScreenQuestion(text) && toolNames.contains('read_screen');
+
+    /// Yields `: keep-alive` SSE comment lines every [_chatKeepAliveInterval]
+    /// until the device-tool wait in [out] settles. D-B14-3: the tool wait
+    /// used to be byte-silent, so a phone that answered slowly (or at all after
+    /// the client's 60 s inactivity limit) had the stream torn down under it.
+    /// A timed-out wait resolves to `timed_out`, as the caller's catch did.
+    Stream<String> awaitToolWithKeepAlive(String callId, Completer<Map<String, dynamic>> out) async* {
+      unawaited(
+        _awaitDeviceTool(callId)
+            .then(out.complete, onError: (Object _) => out.complete({'ok': false, 'reason': 'timed_out'})),
+      );
+      while (!out.isCompleted) {
+        await Future.any<void>([
+          out.future.then<void>((_) {}, onError: (Object _) {}),
+          Future<void>.delayed(_chatKeepAliveInterval),
+        ]);
+        if (!out.isCompleted) yield _sseLine(':', 'keep-alive');
+      }
+    }
+
     Stream<String> emit() async* {
+      print('[chat-turn] $turnTag received read_screen_frame=${wantsScreen ? 'sent' : 'none'}');
       try {
+        if (wantsScreen) {
+          final callId = _uuid.v4();
+          myCallIds.add(callId);
+          _pendingTools.register(callId);
+          yield _sseLine(
+            'tool: ',
+            base64Encode(
+              utf8.encode(jsonEncode({'call_id': callId, 'tool': 'read_screen', 'arguments': <String, dynamic>{}})),
+            ),
+          );
+          Map<String, dynamic> result;
+          final screenOut = Completer<Map<String, dynamic>>();
+          await for (final line in awaitToolWithKeepAlive(callId, screenOut)) {
+            if (line.isNotEmpty) yield line;
+          }
+          result = await screenOut.future;
+          final capped = _capScreenSnapshot(result);
+          final cappedBytes = utf8.encode(jsonEncode(capped)).length;
+          print('[chat-turn] $turnTag screen_frame=result bytes=$cappedBytes');
+          messages.add({
+            'role': 'user',
+            'content':
+                '用户问的是当前屏幕上的内容。工具 read_screen 返回: ${jsonEncode(capped)}'
+                '\n请据此回答；若结果说明无障碍未开启，就引导用户去开启，不要凭空猜测屏幕内容。',
+          });
+        }
         for (var round = 0; ; round++) {
           full.clear();
           if (toolSpecs.isEmpty) {
@@ -2466,10 +2601,16 @@ class Api {
             // 2026-12-04: curl saw 0 bytes past 100 s while the same engine
             // answered non-streamed calls in seconds). `complete` strips the
             // think block up front, so each tool round always yields its text.
-            final reply = await _llm.complete(messages);
-            final text = reply.content;
-            full.write(text);
-            if (text.isNotEmpty) yield _sseLine('data: ', text.replaceAll('\n', '__CRLF__'));
+            //
+            // D-B13-3 (M10): a screen snapshot makes the prompt big and the
+            // model slow, so the whole round can exceed the client's 60 s
+            // inactivity limit and the UI shows「响应耗时过长」. Emit an SSE
+            // comment line (`: …`, which the client parser skips as ignorable)
+            // every [_chatTurnKeepAlive] while the non-streamed call is in
+            // flight, so the client's inactivity timer never fires.
+            await for (final line in _completeWithKeepAlive(messages, _chatKeepAliveInterval, full)) {
+              if (line.isNotEmpty) yield line;
+            }
           }
           // No tools, a non-tool answer, or the last round: this text is final.
           if (toolSpecs.isEmpty || round >= _maxDeviceToolRounds - 1) break;
@@ -2527,16 +2668,19 @@ class Api {
             base64Encode(utf8.encode(jsonEncode({'call_id': callId, 'tool': name, 'arguments': call['arguments']}))),
           );
           Map<String, dynamic> result;
-          try {
-            result = await _pendingTools.awaitResult(callId, _deviceToolTimeout);
-          } on TimeoutException {
-            // Fail-open: a silent client becomes a tool result the model can
-            // answer around, instead of a dead SSE stream.
-            result = {'ok': false, 'reason': 'timed_out'};
+          final toolOut = Completer<Map<String, dynamic>>();
+          await for (final line in awaitToolWithKeepAlive(callId, toolOut)) {
+            if (line.isNotEmpty) yield line;
           }
+          // Fail-open: a silent client becomes a tool result the model can
+          // answer around, instead of a dead SSE stream.
+          result = await toolOut.future;
           messages
             ..add({'role': 'assistant', 'content': full.toString()})
-            ..add({'role': 'user', 'content': '工具 $name 返回: ${jsonEncode(result)}'});
+            ..add({
+              'role': 'user',
+              'content': '工具 $name 返回: ${jsonEncode(name == 'read_screen' ? _capScreenSnapshot(result) : result)}',
+            });
           if (round == _maxDeviceToolRounds - 2) {
             // One round left: tell the model to answer now, so the loop never
             // ends on a tool-call JSON as the user-visible answer.
@@ -2549,6 +2693,21 @@ class Api {
         // clients turn into an actionable message with a route to the cards.
         final code = e.noRoute ? 'provider_required' : 'server_error';
         yield _sseLine('error: ', jsonEncode({'error': code, 'message': e.message}));
+        // Persist the failed turn so the chat history shows what happened
+        // instead of leaving the user's message silently dangling (D-B11-3).
+        // The user's message is inserted before the stream; without this row a
+        // finished-but-failed replay reads as "no reply ever arrived".
+        final failedText = e.noRoute ? '语言模型未激活。请在卡片页启用一个大语言模型后重试。' : '回复生成失败，请稍后重试。';
+        _chat.insertMessage(
+          ChatMessage(
+            id: _uuid.v4(),
+            role: 'ai',
+            text: failedText,
+            createdAt: DateTime.now(),
+            chatSessionId: sessionId,
+          ),
+        );
+        print('[chat-turn] $turnTag end=error ms=${DateTime.now().difference(turnClock).inMilliseconds}');
         return;
       } finally {
         _pendingTools.failAll(myCallIds);
@@ -2565,6 +2724,7 @@ class Api {
       final wire = _jsonEncode(aiMessage.toWire());
       yield _sseLine('message: ', base64Encode(utf8.encode(wire)));
       yield _sseLine('done: ', base64Encode(utf8.encode(wire)));
+      print('[chat-turn] $turnTag end=ok ms=${DateTime.now().difference(turnClock).inMilliseconds}');
     }
 
     return Response.ok(
@@ -2643,6 +2803,184 @@ class Api {
   );
 
   static String _sseLine(String prefix, String payload) => '$prefix$payload\n\n';
+
+  /// How often a keep-alive SSE comment line (`: …`) rides the chat stream
+  /// while a non-streamed tool round is generating. The client's per-chunk
+  /// inactivity limit is 60 s (`streamInactivityTimeout`); 20 s keeps the
+  /// connection well under it even when the model takes a while over a screen
+  /// snapshot. The client skips `:`-prefixed lines (ignorable), so this is
+  /// invisible to the UI.
+  /// How long the backend waits for a device-tool result. The client's per-chunk
+  /// inactivity limit is 60 s (`ApiClient.streamInactivityTimeout`); the wait
+  /// must not exceed it, or the client tears the stream down while the backend
+  /// is still parked. 50 s leaves the client's own 60 s margin intact and makes
+  /// the backend fail-open before the client gives up (D-B13-3, M10-notes8 丙).
+  static const _deviceToolTimeoutDefault = Duration(seconds: 50);
+
+  /// Awaits a device-tool result, logging the wait outcome on logcat as
+  /// `[device-tool] <delivered|late|timeout>`. `delivered` means the client's
+  /// result POST landed before the wait ended; `timeout` that the `_deviceToolTimeout`
+  /// (50 s) expired with no POST; `late` is printed from the POST side. No
+  /// result content, no key (D-B14-3).
+  Future<Map<String, dynamic>> _awaitDeviceTool(String callId) async {
+    final at = _pendingTools.registeredAt(callId);
+    try {
+      return await _pendingTools.awaitResult(callId, _deviceToolTimeout);
+    } on TimeoutException {
+      print(
+        '[device-tool] timeout call_id=$callId '
+        'waited_ms=${at == null ? '-' : DateTime.now().difference(at).inMilliseconds}',
+      );
+      rethrow;
+    }
+  }
+
+  static const _chatTurnKeepAlive = Duration(seconds: 20);
+
+  /// Per-session chat turn counter for the `[chat-turn]` log (D-B13-3).
+  final _chatTurnCounts = <String, int>{};
+
+  /// Runs [complete] for this turn, emitting an SSE comment line (`: keep-alive`,
+  /// which the client parser skips as ignorable) every [interval] while the
+  /// non-streamed call is in flight, then the real `data:` frame for the reply.
+  /// Keeps a slow screen-snapshot round (big prompt) under the client's 60 s
+  /// inactivity limit so the UI does not show a spurious timeout (D-B13-3).
+  /// Writes the reply text onto [full] for the caller's final message.
+  Stream<String> _completeWithKeepAlive(
+    List<Map<String, String>> messages,
+    Duration interval,
+    StringBuffer full,
+  ) async* {
+    final replyCompleter = Completer<LlmReply>();
+    unawaited(
+      _llm
+          .complete(messages)
+          .then(
+            (r) {
+              if (!replyCompleter.isCompleted) replyCompleter.complete(r);
+            },
+            onError: (Object e, StackTrace st) {
+              if (!replyCompleter.isCompleted) replyCompleter.completeError(e, st);
+            },
+          ),
+    );
+    while (true) {
+      // Race the reply against one keep-alive interval. A fast reply wins
+      // immediately (no needless 20 s wait); a slow one gets a comment frame
+      // each interval so the client's inactivity timer never fires.
+      final raced = await Future.any<Object?>([
+        replyCompleter.future,
+        Future<void>.delayed(interval).then((_) => const _KeepAliveTick()),
+      ]);
+      if (raced is _KeepAliveTick) {
+        yield _sseLine(':', 'keep-alive');
+        continue;
+      }
+      final reply = raced as LlmReply;
+      final text = reply.content;
+      full.write(text);
+      if (text.isNotEmpty) yield _sseLine('data: ', text.replaceAll('\n', '__CRLF__'));
+      return;
+    }
+  }
+
+  /// Upper bound on the read_screen snapshot fed back to the model, in UTF-8
+  /// bytes of its JSON encoding. A full accessibility dump of a busy screen
+  /// (400 nodes × ~18 fields) reaches tens of KB, inflating the prompt and
+  /// slowing the round (D-B13-3); a flattened, text-only tree still answers
+  /// 「屏幕上有什么」 (D-B14-3).
+  static const _screenSnapshotMaxBytes = 6000;
+
+  /// Node fields that carry what the model needs to answer a screen question.
+  /// Everything else (`bounds`, `actionIds`, booleans, empty strings, view ids)
+  /// is dropped before measuring. [XwA11yNodes.serialize] emits the full shape.
+  static const _screenTextFields = ['text', 'contentDescription', 'tooltip', 'error', 'paneTitle'];
+
+  /// Flattens and shrinks a read_screen snapshot to [_screenSnapshotMaxBytes]
+  /// of UTF-8 JSON. The phone returns `{ok, screen:{package, nodes:[…], truncated?}}`
+  /// with ~18 fields per node; the old cap only trimmed long strings in Maps
+  /// (never into the `nodes` List) and compared character counts, so a real
+  /// snapshot went through unchanged (D-B14-3). Now each node keeps only its
+  /// non-empty text fields plus `clickable`/`editable` when true, and nodes are
+  /// dropped from the tail (with `truncated: true`) until the encoded form
+  /// fits.
+  Map<String, dynamic> _capScreenSnapshot(Map<String, dynamic> result) {
+    if (utf8.encode(jsonEncode(result)).length <= _screenSnapshotMaxBytes) return result;
+
+    final screen = result['screen'];
+    if (result['ok'] != true || screen is! Map) {
+      // A failure payload (`{ok:false, reason, error}`) is short; leave the
+      // reason intact and only mark that it was over the cap.
+      return {...result, if (utf8.encode(jsonEncode(result)).length > _screenSnapshotMaxBytes) 'truncated': true};
+    }
+
+    final nodes = screen['nodes'];
+    final flat = <List<Object?>>[];
+    if (nodes is List) {
+      // Flatten the tree: a node may carry a `children` list (the native walk
+      // nests it), and the model needs the visible text, not the nesting.
+      bool visit(dynamic raw) {
+        if (raw is! Map) return false;
+        var kept = false;
+        final fields = <Object?>[
+          for (final key in _screenTextFields)
+            if (raw[key] is String && (raw[key] as String).isNotEmpty) raw[key],
+          if (raw['clickable'] == true) 'clickable',
+          if (raw['editable'] == true) 'editable',
+        ];
+        if (fields.isNotEmpty) {
+          flat.add(fields);
+          kept = true;
+        }
+        final children = raw['children'];
+        if (children is List) {
+          for (final child in children) {
+            if (visit(child)) kept = true;
+          }
+        }
+        return kept;
+      }
+
+      for (final node in nodes) {
+        visit(node);
+      }
+    }
+
+    final package = screen['package'];
+    final keep = flat.length;
+    Map<String, dynamic> build(int count) => {
+      'ok': true,
+      'screen': {
+        'package': package,
+        'nodes': flat.take(count).toList(),
+        if (screen['truncated'] == true || count < flat.length) 'truncated': true,
+      },
+    };
+
+    var out = build(keep);
+    if (utf8.encode(jsonEncode(out)).length > _screenSnapshotMaxBytes) {
+      // Binary-search the largest tail-cut that fits; a plain loop over up to
+      // 400 nodes re-encodes too often.
+      var lo = 0;
+      var hi = keep;
+      while (lo < hi) {
+        final mid = (lo + hi + 1) ~/ 2;
+        if (utf8.encode(jsonEncode(build(mid))).length <= _screenSnapshotMaxBytes) {
+          lo = mid;
+        } else {
+          hi = mid - 1;
+        }
+      }
+      out = build(lo);
+      if (lo == 0) {
+        out = {
+          'ok': true,
+          'screen': {'package': package, 'nodes': <Object?>[], 'truncated': true},
+        };
+      }
+    }
+    return out;
+  }
 
   static String _jsonEncode(Object o) => jsonEncode(o);
 
@@ -2850,3 +3188,7 @@ class Api {
 
 Response _json(Object? data, {int status = 200}) =>
     Response(status, body: jsonEncode(data), headers: {'content-type': 'application/json'});
+
+final class _KeepAliveTick {
+  const _KeepAliveTick();
+}

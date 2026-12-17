@@ -33,7 +33,7 @@ covers:
   - desktop/macos/Desktop/Sources/DesktopAutomationBridge.swift
   # S1 traverses the exact-route visibility wait on a capability-off bundle: the
   # shell mounts identically, so the wait must succeed on the same shellVariant.
-  - desktop/macos/Desktop/Sources/DesktopAutomationBridge+ChatFirst.swift
+  - desktop/macos/Desktop/Sources/Automation/DesktopAutomationBridge+ChatFirst.swift
 preconditions:
   - automation_bridge_ready
   - provider_mode_offline

@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:omi/gen/assets.gen.dart';
 import 'package:omi/pages/settings/integrations_page.dart';
 import 'package:omi/providers/integration_provider.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/integrations/apple_health_service.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -33,6 +34,8 @@ class _AppleHealthDetailPageState extends State<AppleHealthDetailPage> {
       OmiFeedback.error(context, context.l10n.appleHealthNotAvailable);
       return;
     }
+    final consentGranted = await SensitiveConsentService.instance.ensureConsent(context, SensitiveInfoType.health);
+    if (!mounted || !consentGranted) return;
 
     setState(() => _isConnecting = true);
     final integrationProvider = context.read<IntegrationProvider>();

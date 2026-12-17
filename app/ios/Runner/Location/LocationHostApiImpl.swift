@@ -77,10 +77,12 @@ final class LocationHostApiImpl: NSObject, LocationHostApi, CLLocationManagerDel
 
 private extension LocationFix {
   static func from(_ location: CLLocation) -> LocationFix {
+    let latitude = (location.coordinate.latitude * 1000).rounded() / 1000
+    let longitude = (location.coordinate.longitude * 1000).rounded() / 1000
     return LocationFix(
-      latitude: location.coordinate.latitude,
-      longitude: location.coordinate.longitude,
-      altitude: location.verticalAccuracy >= 0 ? location.altitude : nil,
+      latitude: latitude,
+      longitude: longitude,
+      altitude: nil,
       accuracy: location.horizontalAccuracy >= 0 ? location.horizontalAccuracy : nil,
       timeMs: Int64(location.timestamp.timeIntervalSince1970 * 1000)
     )

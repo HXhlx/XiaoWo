@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "ডিভাইস সেটিংস এবং কাস্টমাইজেশন অ্যাক্সেস করতে আপনার 小蜗 ডিভাইস সংযুক্ত করুন",
+    "connectDeviceMessage": "ডিভাইসের সেটিংস ও কাস্টমাইজেশন ব্যবহার করতে আপনার হেডফোন, শ্রবণযন্ত্র বা ককলিয়ার ইমপ্ল্যান্ট সংযুক্ত করুন",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "আমার 小蜗 পরিসংখ্যান শেয়ার করছি! (omi.me - আপনার সর্বদা-চালু AI সহায়ক)",
+    "shareStatsMessage": "আমার 小蜗 পরিসংখ্যান শেয়ার করছি! (xiaowozhushou.icu - আপনার সর্বদা-চালু AI সহায়ক)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "小蜗 ডিভাইস পান",
+    "getOmiDevice": "সহায়তা ও ডকুমেন্টেশন",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "omi.me/training এ আরও জানুন",
+    "learnMoreAtOmiTraining": "xiaowozhushou.icu/training এ আরও জানুন",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -5746,7 +5746,7 @@
     "@additionalSpeechSampleRemoved": {
         "description": "Confirmation message when an additional speech sample is deleted"
     },
-    "consentDataMessage": "চালিয়ে যাওয়ার মাধ্যমে, আপনার কথোপকথন, রেকর্ডিং এবং ব্যক্তিগত তথ্য আমাদের সার্ভারে নিরাপদে সংরক্ষণ করা হবে। আপনার অডিও রেকর্ডিং এবং ট্রান্সক্রিপ্ট তৃতীয় পক্ষের AI পরিষেবা দ্বারা প্রক্রিয়া করা হয় (ট্রান্সক্রিপশনের জন্য Deepgram এবং বিশ্লেষণের জন্য OpenAI সহ) যাতে আপনাকে AI-চালিত অন্তর্দৃষ্টি প্রদান করা যায় এবং সমস্ত অ্যাপ বৈশিষ্ট্য সক্ষম করা যায়।",
+    "consentDataMessage": "XiaoWo এই ডিভাইসে চলে। কথোপকথন, রেকর্ডিং এবং ব্যক্তিগত তথ্য ডিফল্টভাবে এই ডিভাইসে থাকে। আপনি শুধুমাত্র প্রোভাইডার কার্ডে সেই পরিষেবার জন্য একজন ক্লাউড প্রোভাইডার সক্রিয় করলে তৃতীয় পক্ষের কাছে ডেটা পাঠানো হয়।",
     "@consentDataMessage": {
         "description": "Consent message explaining how user data will be stored and used"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "আমার ২০২৫, 小蜗 দ্বারা মনে রাখা ✨ omi.me/wrapped",
+    "wrappedShareText": "আমার ২০২৫, 小蜗 দ্বারা মনে রাখা ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "নতুন ডিভাইস পেয়ার করুন",
     "dontSeeYourDevice": "আপনার ডিভাইস দেখছেন না?",
     "reportAnIssue": "সমস্যার রিপোর্ট করুন",
-    "pairingTitleOmi": "小蜗 চালু করুন",
+    "pairingTitleOmi": "Bluetooth ডিভাইস সংযুক্ত করুন",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "小蜗 ভাইব্রেট করা পর্যন্ত বোতামটি চাপুন। লাল আলো মানে এটি চালু এবং পেয়ার করার জন্য প্রস্তুত।",
+    "pairingDescOmi": "আপনার হেডফোন, শ্রবণযন্ত্র বা ককলিয়ার ইমপ্ল্যান্টে Bluetooth চালু করুন এবং এটি পেয়ারিং মোডে রাখুন।",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{আগের 1টি কথোপকথনে পাওয়া গেছে} other{আগের {count}টি কথোপকথনে পাওয়া গেছে}}",
     "speakerLabelText": "{part, select, likely{সম্ভাব্য} soundsLike{{name}-এর মতো শোনাচ্ছে} notPerson{{name} নয়} alsoTitle{এটিও কি {name}?} alsoBody{小蜗 আগের কথোপকথনগুলোতে একই ভয়েস খুঁজে পেয়েছে।} confirmed{আপনি এই লেবেল নিশ্চিত করেছেন} other{পর্যালোচনা}}",
     "speakerLabelTalkTime": "এই ভয়েসের {duration}",
-    "findDeviceNoneTitle": "কোনো 小蜗 পাওয়া যায়নি",
-    "findDeviceNoneMessage": "এটি চালু করুন এবং আপনার ফোনের কাছে ধরে রাখুন।",
+    "findDeviceNoneTitle": "কোনো Bluetooth ডিভাইস পাওয়া যায়নি",
+    "findDeviceNoneMessage": "আপনার হেডফোন, শ্রবণযন্ত্র বা ককলিয়ার ইমপ্ল্যান্ট পেয়ারিং মোডে রাখুন এবং এটি আপনার ফোনের কাছে রাখুন।",
     "startupFailedDetails": "বিস্তারিত",
     "couldNotLoadApiKeys": "API কী লোড করা যায়নি।",
     "speakerTagPromptNoAction": "না…",
@@ -11348,13 +11348,13 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Bluetooth ডিভাইস সংযুক্ত করুন",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "আপনার 小蜗 কানেক্ট করুন",
-    "firstCaptureConnectDescription": "আপনার 小蜗 পেয়ার করুন এবং এটি সারাদিন আপনার কথোপকথন হ্যান্ডস-ফ্রি ক্যাপচার করবে।",
-    "firstCaptureConnect": "আমার 小蜗 কানেক্ট করুন",
-    "firstCaptureNoDevice": "আমার কাছে এখনও 小蜗 নেই",
+    "firstCaptureConnectTitle": "আপনার Bluetooth ডিভাইস সংযুক্ত করুন",
+    "firstCaptureConnectDescription": "小蜗 একটি স্বতন্ত্র অ্যাপ। আপনার হেডফোন, শ্রবণযন্ত্র বা ককলিয়ার ইমপ্ল্যান্ট Bluetooth-এ সংযুক্ত করুন, এটি সারা দিন হ্যান্ডস-ফ্রি ভাবে আপনার কথোপকথন রেকর্ড করবে।",
+    "firstCaptureConnect": "আমার ডিভাইস সংযুক্ত করুন",
+    "firstCaptureNoDevice": "সহায়তা ও ডকুমেন্টেশন",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "আপনার ডিভাইসে পৌঁছানো যায়নি। নিশ্চিত করুন এটি চালু আছে, পেয়ারিং মোডে আছে এবং আপনার ফোনের কাছে আছে, তারপর আবার চেষ্টা করুন।",
+    "pairingBondRecovery": "আপনার ফোনের Bluetooth সেটিংসে ডিভাইসটি ভুলে যান, তারপর আবার পেয়ার করার চেষ্টা করুন।",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 আপনার কাজগুলো ধরে ফেলেছে",
     "onboardingActWriting": "সারাংশ তৈরি হচ্ছে…",
     "onboardingActYourWords": "আপনি যা বললেন",
-    "onboardingConnectOmi": "小蜗 সংযুক্ত করুন",
-    "onboardingConnectTapToConnect": "সংযোগ করতে আপনার 小蜗-তে ট্যাপ করুন।",
-    "onboardingNoOmiYet": "এখনও 小蜗 নেই?",
+    "onboardingConnectOmi": "Bluetooth ডিভাইস সংযুক্ত করুন",
+    "onboardingConnectTapToConnect": "সংযুক্ত করতে আপনার ডিভাইসে ট্যাপ করুন।",
+    "onboardingNoOmiYet": "সংযুক্ত করতে সাহায্য দরকার?",
     "onboardingOmiNotOrdered": "এখনও অর্ডার করিনি",
     "onboardingOmiOrdered": "আমি অর্ডার করেছি",
     "onboardingPermissionTapToFix": "ঠিক করতে ট্যাপ করুন",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "আপনার প্রশ্ন করুন",
     "deviceOnboardingAskNowSubtitle": "জোরে বলুন। 小蜗 শুনছে।",
     "deviceOnboardingPressAgainHint": "শেষ? পাঠাতে আবার বোতাম টিপুন।",
-    "pairingPowerOnTitle": "আপনার 小蜗 চালু করুন",
+    "pairingPowerOnTitle": "আপনার ডিভাইস চালু করুন",
     "pairingPowerOnSubtitle": "একবার বোতাম টিপুন এবং ফোনের কাছে রাখুন।",
     "walkthroughBackgroundRecordingNote": "এটুকুই। 小蜗 ব্যাকগ্রাউন্ডে আপনার কথোপকথন রেকর্ড করতে থাকবে।",
     "recapInTheBackground": "পটভূমিতে",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "小蜗 এর একজন মূল্যবান ব্যবহারকারী হওয়ার জন্য ধন্যবাদ। যদি আপনার কোনো প্রশ্ন বা উদ্বেগ থাকে তবে আমাদের সাথে যোগাযোগ করুন team@basedhardware.com।",
+    "thankYouText": "小蜗 এর একজন মূল্যবান ব্যবহারকারী হওয়ার জন্য ধন্যবাদ। যদি আপনার কোনো প্রশ্ন বা উদ্বেগ থাকে তবে আমাদের সাথে যোগাযোগ করুন 1367557521@qq.com।",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "রিডিম",
     "prepaidCodeRedeemed": "কোড রিডিম হয়েছে",
     "prepaidCodeResult": "{reason, select, invalid{এই কোডটি বৈধ নয়। যাচাই করে আবার চেষ্টা করুন।} used{এই কোডটি আগেই ব্যবহার করা হয়েছে।} expired{এই কোডের মেয়াদ শেষ হয়ে গেছে।} hasPlan{আপনার ইতিমধ্যে একটি প্ল্যান আছে। আপনার কোড ব্যবহার করা হয়নি। প্ল্যান শেষ হলে এটি রিডিম করুন।} notPrepaid{এই কোডটি এখানে রিডিম করা যাবে না। প্ল্যান বেছে নেওয়ার সময় এটি ব্যবহার করুন।} notEligible{এই কোডটি এই অ্যাকাউন্টে ব্যবহার করা যাবে না।} rateLimited{অনেকবার চেষ্টা করা হয়েছে। পরে আবার চেষ্টা করুন।} other{কিছু ভুল হয়েছে। আবার চেষ্টা করুন।}}",
-    "playStripeBilledOnWeb": "omi.me-এর মাধ্যমে বিল করা হয়। যেকোনো সময় এখান থেকে বাতিল করুন।",
-    "playStripeBilledOnWebShort": "omi.me-এর মাধ্যমে বিল করা হয়।",
+    "playStripeBilledOnWeb": "xiaowozhushou.icu-এর মাধ্যমে বিল করা হয়। যেকোনো সময় এখান থেকে বাতিল করুন।",
+    "playStripeBilledOnWebShort": "xiaowozhushou.icu-এর মাধ্যমে বিল করা হয়।",
     "playStripePlanPaused": "আপনার {plan} প্ল্যান বিরতিতে আছে।",
     "firmwareNewestSupportedForDevice": "আপনার ডিভাইস ইতিমধ্যেই ফার্মওয়্যারের সর্বশেষ সমর্থিত সংস্করণে রয়েছে",
     "firmwareSyncRecordingsFirstTitle": "প্রথমে আপনার রেকর্ডিং সিঙ্ক করুন",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "সেটিংসে এটি বন্ধ আছে। ব্যবহার করতে সেখানে চালু করুন।",
     "permissionPrimingLocationCta": "লোকেশনের অনুমতি দিন",
     "pairingConnecting": "সংযোগ করা হচ্ছে…",
-    "pairingLookingForOmi": "小蜗 খোঁজা হচ্ছে…",
+    "pairingLookingForOmi": "Bluetooth ডিভাইস খোঁজা হচ্ছে…",
     "uploadsSafeOnPhone": "{count, plural, =1{1টি রেকর্ডিং এই ফোনে নিরাপদে আছে। 小蜗 নিজে থেকেই চেষ্টা চালিয়ে যাচ্ছে।} other{{count}টি রেকর্ডিং এই ফোনে নিরাপদে আছে। 小蜗 নিজে থেকেই চেষ্টা চালিয়ে যাচ্ছে।}}",
     "firstMemoryCouldNotStart": "小蜗 শোনা শুরু করতে পারেনি। আপাতত এটি এড়িয়ে যেতে পারেন।",
     "playbackSpeedChange": "গতি পরিবর্তন করে {speed} করুন",
@@ -12219,17 +12219,17 @@
     "consentPromiseOpenSource": "小蜗 ওপেন সোর্স, তাই যে কেউ দেখতে পারেন এটি কী করে।",
     "deviceCatchUpFromOmi": "আপনার 小蜗 থেকে",
     "localAudioKeepDays": "{days} দিন",
-    "permissionPrimingNotificationsSample": "Sam-এর সঙ্গে আপনার চ্যাট: পাঠানোর জন্য ৩টি ফলো-আপ",
+    "permissionPrimingNotificationsSample": "小蜗-এর সঙ্গে আপনার চ্যাট: পাঠানোর জন্য ৩টি ফলো-আপ",
     "firstMemoryListeningDevice": "আপনার 小蜗 দিয়ে শুনছে",
     "permissionPrimingBackgroundTitle": "ব্যাকগ্রাউন্ডে 小蜗 চালু রাখুন",
     "deviceAlsoCatchingUp": "আপনার 小蜗 থেকেও আসছে",
     "firstMemoryFreeTalkDevice": "শুধু কথা বলুন। আপনার 小蜗 ইতিমধ্যে শুনছে, কোনো বোতাম লাগবে না।",
     "deviceOnboardingSkipStep": "এই ধাপটি এড়িয়ে যান",
-    "consentPromiseNoTraining": "আমাদের এআই অংশীদারেরা আপনার কথোপকথন দিয়ে তাদের মডেল প্রশিক্ষণ দেয় না।",
+    "consentPromiseNoTraining": "小蜗 does not use your conversations to train models. Whether a third-party cloud service you enable uses them for training is governed by that service's privacy policy.",
     "speakerTalkTime": "কথা বলার সময় {duration}",
     "deviceSafeOnPhone": "এই ফোনে নিরাপদে আছে",
     "firstMemoryFreeTalkHints": "যেমন: আপনি কী নিয়ে কাজ করছেন, অবসরে কী করতে ভালোবাসেন, বা এই সপ্তাহে কার সঙ্গে দেখা করবেন।",
-    "pairingReadyTitle": "আপনার 小蜗 প্রস্তুত",
+    "pairingReadyTitle": "আপনার ডিভাইস প্রস্তুত",
     "uploadsNotGoingThrough": "আপলোড হচ্ছে না",
     "pairingAddDeviceHint": "ডিভাইসটি চালু করে ফোনের কাছে রাখুন, তারপর ডিভাইস যোগ করুন-এ ট্যাপ করুন।",
     "pairingAddDevice": "ডিভাইস যোগ করুন",
@@ -12237,7 +12237,7 @@
     "speakerClipPlay": "{time} থেকে ক্লিপ চালান",
     "syncDetailsCouldNotUpload": "আপলোড করা যায়নি",
     "firstMemoryFreeTalkPhone": "শুধু কথা বলুন। আপাতত 小蜗 আপনার ফোন দিয়ে শুনছে।",
-    "consentPromiseEncrypted": "পাঠানোর সময় ও সংরক্ষণের সময় এনক্রিপ্ট করা থাকে।",
+    "consentPromiseEncrypted": "Conversations and recordings are stored on your device. When you enable cloud services, data is sent over HTTPS to the service providers you choose.",
     "deviceUploadingQueue": "{duration} আপলোড হচ্ছে",
     "voiceProfileRecordingInProgress": "小蜗 এখন একটি কথোপকথন রেকর্ড করছে। আগে সেটি শেষ করুন, তারপর 小蜗-কে আপনার কণ্ঠ শেখাতে ফিরে আসুন।",
     "speakerClipStop": "ক্লিপ থামান",
@@ -12247,7 +12247,7 @@
     "localAudioKeepRecentConfirmAction": "পুরোনো অডিও সরান",
     "firstMemoryMicrophoneNeeded": "আপনার কথা শুনতে 小蜗-এর মাইক্রোফোন দরকার।",
     "firstMemoryAllowMicrophone": "মাইক্রোফোনের অনুমতি দিন",
-    "permissionPrimingLocationSample": "Sam-এর সঙ্গে কফি · শহরের কেন্দ্র",
+    "permissionPrimingLocationSample": "小蜗-এর সঙ্গে কফি · শহরের কেন্দ্র",
     "firstMemoryListeningPhone": "আপনার ফোন দিয়ে শুনছে",
     "permissionPrimingLocationTitle": "কোথায় কী ঘটেছে মনে রাখুন",
     "firstMemoryFreeTalkTitle": "小蜗-কে আপনার সপ্তাহের কথা বলুন",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "小蜗 প্রতিটি কথোপকথন কোথায় হয়েছে তা নোট করে, যাতে পরে স্থান দিয়ে খুঁজে পেতে পারেন। সেটিংসে যেকোনো সময় এটি বদলাতে পারেন।",
     "deviceOnboardingEndConversationSaved": "সংরক্ষিত। নতুন কথোপকথন শুরু।",
     "permissionPrimingNotificationsCta": "নোটিফিকেশনের অনুমতি দিন",
-    "pairingHoldCloseTitle": "小蜗 ফোনের কাছে রাখুন",
+    "pairingHoldCloseTitle": "ডিভাইসটি আপনার ফোনের কাছে রাখুন",
     "consentPromiseDeleteAnytime": "যেকোনো সময় যেকোনো কথোপকথন বা আপনার সব ডেটা মুছে ফেলুন।",
     "permissionPrimingNotificationsTitle": "ফলো-আপ তৈরি হলেই পেয়ে যান",
     "pairingConnected": "সংযুক্ত",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "{seconds} সেকেন্ড সামনে",
     "voiceProfileNotesOnTheWay": "আপনার নোট হোমে যাচ্ছে",
     "permissionPrimingNotificationsBody": "小蜗 কথোপকথনের সারাংশ, কাজের রিমাইন্ডার এবং আপনার অ্যাপগুলোর উত্তর পাঠায়। সেটিংসে যেকোনো সময় এটি বদলাতে পারেন।",
-    "pairingWakeStepPress": "小蜗 ভাইব্রেট করা পর্যন্ত বোতামটি চাপুন।",
-    "pairingWakeStepLight": "লাল আলো দেখুন—স্থির বা ঝিকিমিকি হতে পারে। লাল আলো মানে এটি চালু এবং পেয়ার করার জন্য প্রস্তুত। আলো কি ইতিমধ্যেই লাল? তাহলে প্রস্তুত।",
-    "pairingWakeStepClose": "এটিকে আপনার ফোনের পাশে রাখুন, তারপর চালিয়ে যান-এ ট্যাপ করুন।",
+    "pairingWakeStepPress": "আপনার হেডফোন, শ্রবণযন্ত্র বা ককলিয়ার ইমপ্ল্যান্ট চালু করুন এবং এটি Bluetooth পেয়ারিং মোডে রাখুন।",
+    "pairingWakeStepLight": "小蜗 একটি স্বতন্ত্র অ্যাপ: এটি Bluetooth-এ সংযুক্ত হয়, কিনতে হলে আলাদা 小蜗 হার্ডওয়্যারের প্রয়োজন নেই।",
+    "pairingWakeStepClose": "ডিভাইসটি আপনার ফোনের কাছে রাখুন, তারপর চালিয়ে যান ট্যাপ করুন এবং তালিকা থেকে এটি বেছে নিন।",
     "pairingChooseDifferentDevice": "অন্য ডিভাইস বেছে নিন",
     "pairingStillConnecting": "এখনও সংযোগ হচ্ছে… দেখুন আলোটি লাল কি না এবং এটি আপনার ফোনের একেবারে পাশে আছে কি না।",
     "pairingSwitchingDevice": "এই ডিভাইসটি বন্ধ করা হচ্ছে…",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "নীল: আপনার ফোনের সঙ্গে সংযুক্ত",
     "pairingHelpLightOff": "কোনো আলো নেই: বন্ধ আছে বা ব্যাটারি শেষ। কয়েক মিনিট চার্জ দিন।",
     "pairingHelpPowerTitle": "চালু ও বন্ধ করা",
-    "pairingHelpTurnOn": "চালু করতে: 小蜗 ভাইব্রেট করা পর্যন্ত বোতামটি চাপুন।",
+    "pairingHelpTurnOn": "আপনার হেডফোন, শ্রবণযন্ত্র বা ককলিয়ার ইমপ্ল্যান্ট চালু করুন এবং এটি Bluetooth পেয়ারিং মোডে রাখুন।",
     "pairingHelpTurnOff": "বন্ধ করতে: বোতামটি ৩ সেকেন্ড ধরে রাখুন।",
     "pairingHelpWaitAfterOff": "এইমাত্র বন্ধ করেছেন? আবার চালু করার আগে কয়েক সেকেন্ড অপেক্ষা করুন।",
     "pairingHelpStillTitle": "এখনও সংযোগ হচ্ছে না?",
-    "pairingHelpKeepClose": "小蜗-কে আপনার ফোনের একেবারে পাশে রাখুন এবং Bluetooth চালু রাখুন।",
-    "pairingHelpRestart": "小蜗 বন্ধ করে আবার চালু করুন, তারপর আবার চেষ্টা করুন।",
+    "pairingHelpKeepClose": "Bluetooth চালু রেখে ডিভাইসটি আপনার ফোনের ঠিক পাশে রাখুন।",
+    "pairingHelpRestart": "ডিভাইসটি বন্ধ করে আবার চালু করুন, তারপর আবার চেষ্টা করুন।",
     "pairingHelpOtherDevices": "অন্য ডিভাইস ব্যবহার করছেন? সমর্থিত সব ডিভাইস দেখুন",
     "connectAgentChatApps": "চ্যাট অ্যাপ",
     "connectClaudeTitle": "Claude সংযোগ করুন",
@@ -12468,5 +12468,33 @@
     "whisperBackupModelLabel": "Whisper ব্যাকআপ মডেল",
     "whisperBackupModelHint": "whisper দিয়ে ট্রান্সক্রাইব করতে tiny ছাড়া অন্য আকার বেছে নিন।",
     "useHeadsetMicRecording": "ব্লুটুথ হেডসেট দিয়ে রেকর্ড করুন",
-    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards.",
+    "sensitiveConsentSectionTitle": "Sensitive Information Consent",
+    "sensitiveConsentSectionSubtitle": "Review and manage separate consent for location, voiceprint, health, contacts, screen reading, and reminders.",
+    "sensitiveConsentPageTitle": "Sensitive Information Consent",
+    "sensitiveConsentPageIntro": "The features below process your sensitive personal information. We process it only after your separate consent; declining or withdrawing consent does not affect your use of other features. You can review consent status here and withdraw at any time.",
+    "sensitiveConsentGrantedAt": "Consented on {time}",
+    "sensitiveConsentNotGranted": "Not consented",
+    "sensitiveConsentGrant": "Consent",
+    "sensitiveConsentWithdraw": "Withdraw",
+    "sensitiveConsentWithdrawTitle": "Withdraw consent?",
+    "sensitiveConsentWithdrawMessage": "After withdrawal, 小蜗 will stop processing your {name}. Using the related feature again will require your separate consent.",
+    "sensitiveConsentWithdrawn": "Consent withdrawn",
+    "sensitiveConsentAgree": "Agree",
+    "sensitiveConsentDecline": "Not now",
+    "sensitiveConsentCheckbox": "I have read and understood the above and consent to 小蜗 processing this sensitive personal information.",
+    "sensitiveConsentRequiredMessage": "Your separate consent is required to use this feature.",
+    "sensitiveConsentDialogTitle": "Separate consent for {name}",
+    "sensitiveConsentItemLocationTitle": "Location",
+    "sensitiveConsentItemLocationBody": "To label where a conversation took place, 小蜗 needs your approximate location (about 100 m accuracy), obtained only in the foreground while location permission is enabled. Location information is sensitive personal information; we process it only with your consent and store it on your device. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemVoiceprintTitle": "Voiceprint",
+    "sensitiveConsentItemVoiceprintBody": "To recognize your voice on-device and enable voice wake, 小蜗 needs to record your voice and extract voice features; the voiceprint model stays on your device. Voiceprint information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemHealthTitle": "Health",
+    "sensitiveConsentItemHealthBody": "To answer health questions you initiate, 小蜗 reads steps, walking and running distance, active energy, heart rate, sleep, and workouts from Apple Health and never writes to Apple Health. Health information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemContactsTitle": "Contacts",
+    "sensitiveConsentItemContactsBody": "To share a conversation with a contact you choose, call a contact, or look up a contact when you ask, 小蜗 reads contact names and phone numbers from your address book. Contacts information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemScreenReadingTitle": "Screen Reading",
+    "sensitiveConsentItemScreenReadingBody": "To answer your question about what is on the current screen, 小蜗 needs the system accessibility service to read visible text and control information on the current screen only when you actively ask. Screen content may contain sensitive personal information; we read it on demand, do not store the raw screen content, and do not collect input content. Screen reading is sensitive personal information processing; we do it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local processing, access control, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent, and also turn off the accessibility service in system settings.",
+    "sensitiveConsentItemRemindersTitle": "Reminders",
+    "sensitiveConsentItemRemindersBody": "To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent."
 }

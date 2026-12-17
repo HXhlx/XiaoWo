@@ -10,9 +10,9 @@ on:
         required: false
         default: ''
   push:
-    branches: main
+    branches: xiaowo-main
   pull_request:
-    branches: main
+    branches: xiaowo-main
     types: [opened, synchronize, reopened, edited, labeled, unlabeled]
 
 permissions:
@@ -138,8 +138,14 @@ jobs:
           version: "0.11.13"
           enable-cache: true
 
-      - name: Install runtime environment validator dependency
-        run: uv pip install --system pyyaml==6.0.1
+      - name: Install hygiene guard dependencies
+        run: |
+          # Guards resolve Python through scripts/python_env.sh, which requires
+          # one interpreter importing both yaml and dotenv. Install into the
+          # setup-python interpreter on PATH (not uv's system-python guess) and
+          # pin it via PYTHON so canonical selection cannot pick a bare one.
+          uv pip install --python "$(command -v python3)" pyyaml==6.0.1 python-dotenv
+          echo "PYTHON=$(command -v python3)" >> "$GITHUB_ENV"
 
       - name: Save changed files
         run: |

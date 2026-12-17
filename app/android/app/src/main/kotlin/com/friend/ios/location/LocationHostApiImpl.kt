@@ -10,6 +10,7 @@ import android.location.LocationManager
 import android.os.Handler
 import android.os.Looper
 import androidx.core.content.ContextCompat
+import kotlin.math.roundToInt
 
 /**
  * Android peer of the foreground location contract. Uses the platform [LocationManager] only, so
@@ -26,16 +27,16 @@ class LocationHostApiImpl(private val context: Context) : LocationHostApi {
         get() = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
 
     private fun hasPermission(): Boolean {
-        val fine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION)
-        val coarse = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION)
-        return fine == PackageManager.PERMISSION_GRANTED || coarse == PackageManager.PERMISSION_GRANTED
+        return ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+        ) == PackageManager.PERMISSION_GRANTED
     }
 
     override fun isServiceEnabled(): Boolean {
         val manager = locationManager ?: return false
         return try {
-            manager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
-                manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+            manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
         } catch (_: Exception) {
             false
         }
@@ -46,11 +47,9 @@ class LocationHostApiImpl(private val context: Context) : LocationHostApi {
         if (!hasPermission()) return null
         val manager = locationManager ?: return null
         return try {
-            val providers = manager.getProviders(true)
-            val fixes = providers.mapNotNull { provider ->
-                runCatching { manager.getLastKnownLocation(provider) }.getOrNull()
-            }
-            fixes.maxByOrNull { it.time }?.toFix()
+            runCatching { manager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER) }
+                .getOrNull()
+                ?.toFix()
         } catch (_: Exception) {
             null
         }
@@ -83,10 +82,10 @@ class LocationHostApiImpl(private val context: Context) : LocationHostApi {
             override fun onStatusChanged(provider: String?, status: Int, extras: android.os.Bundle?) {}
         }
         try {
-            val provider = when {
-                manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
-                manager.isProviderEnabled(LocationManager.GPS_PROVIDER) -> LocationManager.GPS_PROVIDER
-                else -> null
+            val provider = if (manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                LocationManager.NETWORK_PROVIDER
+            } else {
+                null
             }
             if (provider == null) {
                 callback(Result.success(null))
@@ -113,10 +112,12 @@ class LocationHostApiImpl(private val context: Context) : LocationHostApi {
         }
     }
 
+    private fun Double.roundToApproxLocation(): Double = (this * 1000.0).roundToInt() / 1000.0
+
     private fun Location.toFix() = LocationFix(
-        latitude = latitude,
-        longitude = longitude,
-        altitude = if (hasAltitude()) altitude else null,
+        latitude = latitude.roundToApproxLocation(),
+        longitude = longitude.roundToApproxLocation(),
+        altitude = null,
         accuracy = if (hasAccuracy()) accuracy.toDouble() else null,
         timeMs = time,
     )

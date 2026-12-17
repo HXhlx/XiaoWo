@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:omi/backend/schema/app.dart';
 import 'package:omi/pages/apps/app_detail/app_detail.dart';
+import 'package:omi/pages/settings/sensitive_consent_page.dart';
 import 'package:omi/providers/app_provider.dart';
 import 'package:omi/providers/user_provider.dart';
 import 'package:omi/services/siri_integration.dart';
@@ -98,7 +99,7 @@ class _DataPrivacyPageState extends State<DataPrivacyPage> {
               text: TextSpan(
                 style: OmiType.subhead.copyWith(color: OmiColors.textSecondary, height: 1.5),
                 children: [
-                  TextSpan(text: '${context.l10n.dataEncryptedBanner} '),
+                  TextSpan(text: '${context.l10n.consentPromiseEncrypted} '),
                   TextSpan(
                     text: context.l10n.learnMore,
                     style: TextStyle(
@@ -108,7 +109,7 @@ class _DataPrivacyPageState extends State<DataPrivacyPage> {
                     ),
                     recognizer: TapGestureRecognizer()
                       ..onTap = () async {
-                        final url = Uri.parse('https://www.omi.me/pages/privacy');
+                        final url = Uri.parse('https://xiaowozhushou.icu/privacy/');
                         if (await canLaunchUrl(url)) {
                           await launchUrl(url, mode: LaunchMode.externalApplication);
                         }
@@ -171,6 +172,18 @@ class _DataPrivacyPageState extends State<DataPrivacyPage> {
                 padding: const EdgeInsets.all(OmiSpacing.md),
                 children: [
                   _buildEncryptionBanner(context),
+                  const SizedBox(height: OmiSpacing.lg),
+                  OmiSettingsGroup(
+                    children: [
+                      OmiSettingsRow(
+                        key: const Key('sensitive_consent_entry'),
+                        leading: const Icon(Icons.privacy_tip_outlined),
+                        title: context.l10n.sensitiveConsentSectionTitle,
+                        subtitle: context.l10n.sensitiveConsentSectionSubtitle,
+                        onTap: () => routeToPage(context, const SensitiveConsentPage()),
+                      ),
+                    ],
+                  ),
                   if (Platform.isIOS) ...[
                     const SizedBox(height: OmiSpacing.xxl),
                     Container(

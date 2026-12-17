@@ -63,21 +63,6 @@ class $AssetsCompetitorLogosGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
-  /// File path: assets/images/1.mov
-  String get a1 => 'assets/images/1.mov';
-
-  /// File path: assets/images/2.mov
-  String get a2 => 'assets/images/2.mov';
-
-  /// File path: assets/images/3.mov
-  String get a3 => 'assets/images/3.mov';
-
-  /// File path: assets/images/4.mov
-  String get a4 => 'assets/images/4.mov';
-
-  /// File path: assets/images/5.mov
-  String get a5 => 'assets/images/5.mov';
-
   /// File path: assets/images/Logo Text White.png
   AssetGenImage get logoTextWhite =>
       const AssetGenImage('assets/images/Logo Text White.png');
@@ -274,9 +259,6 @@ class $AssetsImagesGen {
   AssetGenImage get onboardingBg6 =>
       const AssetGenImage('assets/images/onboarding-bg-6.webp');
 
-  /// File path: assets/images/onboarding.mp4
-  String get onboarding => 'assets/images/onboarding.mp4';
-
   /// File path: assets/images/plaud_note_pin.webp
   AssetGenImage get plaudNotePin =>
       const AssetGenImage('assets/images/plaud_note_pin.webp');
@@ -335,11 +317,6 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<dynamic> get values => [
-        a1,
-        a2,
-        a3,
-        a4,
-        a5,
         logoTextWhite,
         aiMagic,
         appLauncherIcon,
@@ -392,7 +369,6 @@ class $AssetsImagesGen {
         onboardingBg51,
         onboardingBg52,
         onboardingBg6,
-        onboarding,
         plaudNotePin,
         raybanMeta,
         recordingGreenCircleIcon,

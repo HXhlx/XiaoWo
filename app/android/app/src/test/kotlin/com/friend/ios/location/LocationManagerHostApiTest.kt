@@ -32,7 +32,6 @@ class LocationManagerHostApiTest {
     fun setup() {
         context = RuntimeEnvironment.getApplication()
         shadowOf(context as android.app.Application).grantPermissions(
-            android.Manifest.permission.ACCESS_FINE_LOCATION,
             android.Manifest.permission.ACCESS_COARSE_LOCATION,
         )
     }
@@ -47,8 +46,8 @@ class LocationManagerHostApiTest {
     }
 
     @Test
-    fun serviceEnabledWhenGpsEnabled() {
-        shadowManager().setProviderEnabled(LocationManager.GPS_PROVIDER, true)
+    fun serviceEnabledWhenNetworkProviderEnabled() {
+        shadowManager().setProviderEnabled(LocationManager.NETWORK_PROVIDER, true)
         assertTrue(impl.isServiceEnabled())
     }
 

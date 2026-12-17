@@ -11,6 +11,7 @@ import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_provider_utilities/flutter_provider_utilities.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:omi/app_globals.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/gen/pigeon_communicator.g.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
@@ -18,6 +19,7 @@ import 'package:omi/providers/base_provider.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/pages/onboarding/permissions/onboarding_permission_decision.dart';
 import 'package:omi/services/bridges/ble_bridge.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/devices.dart';
 import 'package:omi/services/devices/accessory_setup.dart';
 import 'package:omi/services/devices/bluetooth_readiness.dart';
@@ -206,8 +208,16 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
         if (PlatformService.isAndroid) {
           final deviceInfo = await DeviceInfoPlugin().androidInfo;
           if (deviceInfo.version.sdkInt <= 30) {
-            PermissionStatus locationStatus = await Permission.locationWhenInUse.request();
-            updateLocationPermission(locationStatus.isGranted);
+            final context = globalNavigatorKey.currentContext;
+            var consentGranted = false;
+            if (context != null && context.mounted) {
+              consentGranted =
+                  await SensitiveConsentService.instance.ensureConsent(context, SensitiveInfoType.location);
+            }
+            if (consentGranted) {
+              PermissionStatus locationStatus = await Permission.locationWhenInUse.request();
+              updateLocationPermission(locationStatus.isGranted);
+            }
           }
         }
       }
@@ -344,18 +354,6 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
       attempt.complete(ProductOutcome.failure, failure: ProductFailure.unknown);
       return (false, PermissionStatus.denied);
     }
-  }
-
-  // iOS-only: ask for "Always" so background location updates work during
-  // BGTask windows. Android relies on FOREGROUND_SERVICE_LOCATION instead and
-  // never asks for ACCESS_BACKGROUND_LOCATION (Play Store prominent-disclosure
-  // requirement).
-  Future<bool> alwaysAllowLocation() async {
-    if (!Platform.isIOS) return false;
-    PermissionStatus locationStatus = await Permission.locationAlways.request();
-    Logger.debug('alwaysAllowLocation permission status: $locationStatus');
-    updateLocationPermission(locationStatus.isGranted);
-    return locationStatus.isGranted;
   }
 
   Future askForMicrophonePermissions() async {
@@ -516,6 +514,10 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
     // retry discovery and publish its results back to this page.
     ServiceManager.instance().device.subscribe(this, this);
 
+    // Re-read the real permission first: the cached flag starts false, so an already-granted
+    // device would re-prompt and publish the "Permissions required" guidance.
+    if (!hasBluetoothPermission) await readBluetoothPermission();
+    if (_isDisposed || epoch != _scanEpoch) return;
     // check if bluetooth is enabled on both platforms
     if (!hasBluetoothPermission) {
       await askForBluetoothPermissions();

@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "Падключыце вашу прыладу 小蜗, каб атрымаць доступ\nдаа параметраў прылады і персанолізацыі",
+    "connectDeviceMessage": "Падключыце навушнікі, слыхавы апарат або кахлеарны імплант, каб выкарыстоўваць налады і персаналізацыю прылады",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "Раздзеляюся мая статыстыкай 小蜗! (omi.me - ваш заўсёды ўключаны AI ассістэнт)",
+    "shareStatsMessage": "Раздзеляюся мая статыстыкай 小蜗! (xiaowozhushou.icu - ваш заўсёды ўключаны AI ассістэнт)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "Атрымаць прыбор 小蜗",
+    "getOmiDevice": "Дапамога і дакументацыя",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "Больш дзеянняў на omi.me/training",
+    "learnMoreAtOmiTraining": "Больш дзеянняў на xiaowozhushou.icu/training",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -5746,7 +5746,7 @@
     "@additionalSpeechSampleRemoved": {
         "description": "Confirmation message when an additional speech sample is deleted"
     },
-    "consentDataMessage": "Працягваючы, вашы размовы, запісы і асабістая інфармацыя будуць надзейна захоўвацца на нашых серверах. Вашы аўдыязапісы і транскрыпцыі апрацоўваюцца староннімі сэрвісамі ШІ (уключаючы Deepgram для транскрыпцыі і OpenAI для аналізу), каб забяспечыць вас аналітыкай на аснове ШІ і ўключыць усе функцыі праграмы.",
+    "consentDataMessage": "XiaoWo працуе на гэтым прыладзе. Размовы, запісы і асабістая інфармацыя па змаўчанні застаюцца на гэтым прыладзе. Даныя перадаюцца трэцяй асобе толькі тады, калі вы актывуеце хмарнага правайдэра для гэтай паслугі ў картках правайдэраў.",
     "@consentDataMessage": {
         "description": "Consent message explaining how user data will be stored and used"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "Мая 2025, запамінана 小蜗 ✨ omi.me/wrapped",
+    "wrappedShareText": "Мая 2025, запамінана 小蜗 ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "Спарыць новае прыстасаванне",
     "dontSeeYourDevice": "Не бачыце свайго прыстасавання?",
     "reportAnIssue": "Паведаміць аб праблеме",
-    "pairingTitleOmi": "Уключыце 小蜗",
+    "pairingTitleOmi": "Падключыць прыладу Bluetooth",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "Націсніце кнопку, пакуль 小蜗 не завібруе. Чырвонае святло азначае, што прылада ўключана і гатовая да спалучэння.",
+    "pairingDescOmi": "Уключыце Bluetooth у навушніках, слыхавым апараце або кахлеарным імпланце і перавядзіце яго ў рэжым спарвання.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{Ёсць у 1 ранейшай размове} other{Ёсць у ранейшых размовах: {count}}}",
     "speakerLabelText": "{part, select, likely{Магчыма} soundsLike{Падобна на {name}} notPerson{Не {name}} alsoTitle{Гэта таксама {name}?} alsoBody{小蜗 знайшоў такі ж голас у ранейшых размовах.} confirmed{Вы пацвердзілі гэту пазнаку} other{Праглядзець}}",
     "speakerLabelTalkTime": "{duration} гэтага голасу",
-    "findDeviceNoneTitle": "小蜗 не знойдзены",
-    "findDeviceNoneMessage": "Уключыце яго і трымайце побач з тэлефонам.",
+    "findDeviceNoneTitle": "Прылада Bluetooth не знойдзена",
+    "findDeviceNoneMessage": "Перавядзіце навушнікі, слыхавы апарат або кахлеарны імплант у рэжым спарвання і трымайце іх побач з тэлефонам.",
     "startupFailedDetails": "Падрабязнасці",
     "couldNotLoadApiKeys": "Не ўдалося загрузіць ключы API.",
     "speakerTagPromptNoAction": "Не…",
@@ -11348,13 +11348,13 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Падключыць прыладу Bluetooth",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "Падключыце свой 小蜗",
-    "firstCaptureConnectDescription": "Спалучыце свой 小蜗, і ён будзе запісваць размовы без рук увесь дзень.",
-    "firstCaptureConnect": "Падключыць мой 小蜗",
-    "firstCaptureNoDevice": "У мяне яшчэ няма 小蜗",
+    "firstCaptureConnectTitle": "Падключыце сваю прыладу Bluetooth",
+    "firstCaptureConnectDescription": "小蜗 — самастойная праграма. Падключыце навушнікі, слыхавы апарат або кахлеарны імплант праз Bluetooth, і яна будзе цэлы дзень запісваць вашы размовы без рук.",
+    "firstCaptureConnect": "Падключыць маю прыладу",
+    "firstCaptureNoDevice": "Дапамога і дакументацыя",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "Не ўдалося дасягнуць прылады. Пераканайцеся, што яна ўключана, знаходзіцца ў рэжыме спарвання і побач з тэлефонам, потым паспрабуйце яшчэ раз.",
+    "pairingBondRecovery": "Забудзьце прыладу ў наладах Bluetooth тэлефона, потым паспрабуйце спарваць яе зноў.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 заўважыў вашы справы",
     "onboardingActWriting": "Падсумоўваем…",
     "onboardingActYourWords": "Вось што вы сказалі",
-    "onboardingConnectOmi": "Падключыце 小蜗",
-    "onboardingConnectTapToConnect": "Націсніце на 小蜗, каб падключыць.",
-    "onboardingNoOmiYet": "Яшчэ няма 小蜗?",
+    "onboardingConnectOmi": "Падключыць прыладу Bluetooth",
+    "onboardingConnectTapToConnect": "Дакраніцеся да прылады, каб падключыць яе.",
+    "onboardingNoOmiYet": "Патрэбна дапамога з падключэннем?",
     "onboardingOmiNotOrdered": "Яшчэ не замовіў",
     "onboardingOmiOrdered": "Я ўжо замовіў",
     "onboardingPermissionTapToFix": "Націсніце, каб выправіць",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "Задайце пытанне",
     "deviceOnboardingAskNowSubtitle": "Скажыце ўслых. 小蜗 слухае.",
     "deviceOnboardingPressAgainHint": "Гатова? Націсніце кнопку яшчэ раз, каб адправіць.",
-    "pairingPowerOnTitle": "Уключыце 小蜗",
+    "pairingPowerOnTitle": "Уключыце прыладу",
     "pairingPowerOnSubtitle": "Націсніце кнопку адзін раз і трымайце побач з тэлефонам.",
     "walkthroughBackgroundRecordingNote": "Гатова. 小蜗 будзе запісваць вашы размовы ў фоне.",
     "recapInTheBackground": "У фоне",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "Дзякуем, што вы каристальнік 小蜗. Калі ў вас ёсць якія-либо пытанні або ўзнікаюць праблемы, не вагайцеся звяртацца да нас team@basedhardware.com.",
+    "thankYouText": "Дзякуем, што вы каристальнік 小蜗. Калі ў вас ёсць якія-либо пытанні або ўзнікаюць праблемы, не вагайцеся звяртацца да нас 1367557521@qq.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "Актываваць",
     "prepaidCodeRedeemed": "Код актываваны",
     "prepaidCodeResult": "{reason, select, invalid{Гэты код несапраўдны. Праверце яго і паспрабуйце зноў.} used{Гэты код ужо выкарыстаны.} expired{Тэрмін дзеяння гэтага кода скончыўся.} hasPlan{У вас ужо ёсць план. Ваш код не выкарыстаны. Актывуйце яго пасля заканчэння плана.} notPrepaid{Гэты код нельга актываваць тут. Выкарыстайце яго пры выбары плана.} notEligible{Гэты код нельга выкарыстаць на гэтым акаўнце.} rateLimited{Занадта шмат спроб. Паспрабуйце пазней.} other{Нешта пайшло не так. Паспрабуйце зноў.}}",
-    "playStripeBilledOnWeb": "Аплата праз omi.me. Скасуйце тут у любы час.",
-    "playStripeBilledOnWebShort": "Аплата праз omi.me.",
+    "playStripeBilledOnWeb": "Аплата праз xiaowozhushou.icu. Скасуйце тут у любы час.",
+    "playStripeBilledOnWebShort": "Аплата праз xiaowozhushou.icu.",
     "playStripePlanPaused": "Ваш план {plan} прыпынены.",
     "firmwareNewestSupportedForDevice": "Ваша прылада ўжо працуе на найноўшай падтрыманай версіі прашыўкі",
     "firmwareSyncRecordingsFirstTitle": "Спачатку сінхранізуйце свае запісы",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "Гэта адключана ў наладах. Уключыце там, каб карыстацца.",
     "permissionPrimingLocationCta": "Дазволіць доступ да месцазнаходжання",
     "pairingConnecting": "Падключэнне…",
-    "pairingLookingForOmi": "Пошук 小蜗…",
+    "pairingLookingForOmi": "Пошук прылад Bluetooth…",
     "uploadsSafeOnPhone": "{count, plural, =1{1 запіс захоўваецца на гэтым тэлефоне. 小蜗 працягвае спробы аўтаматычна.} other{Запісы ў бяспецы на гэтым тэлефоне. Колькасць: {count}. 小蜗 працягвае спробы аўтаматычна.}}",
     "firstMemoryCouldNotStart": "小蜗 не змог пачаць слухаць. Пакуль гэта можна прапусціць.",
     "playbackSpeedChange": "Змяніць хуткасць на {speed}",
@@ -12219,17 +12219,17 @@
     "consentPromiseOpenSource": "小蜗 мае адкрыты зыходны код, таму кожны можа праверыць, як ён працуе.",
     "deviceCatchUpFromOmi": "з вашага 小蜗",
     "localAudioKeepDays": "{days} дзён",
-    "permissionPrimingNotificationsSample": "Ваша размова з Sam: 3 напаміны, якія трэба адправіць",
+    "permissionPrimingNotificationsSample": "Ваша размова з 小蜗: 3 напаміны, якія трэба адправіць",
     "firstMemoryListeningDevice": "Слухае праз ваш 小蜗",
     "permissionPrimingBackgroundTitle": "Пакіньце 小蜗 працаваць у фонавым рэжыме",
     "deviceAlsoCatchingUp": "таксама пераносіцца з вашага 小蜗",
     "firstMemoryFreeTalkDevice": "Проста гаварыце. Ваш 小蜗 ужо слухае, кнопкі не патрэбныя.",
     "deviceOnboardingSkipStep": "Прапусціць гэты крок",
-    "consentPromiseNoTraining": "Нашы партнёры ў галіне ШІ не навучаюць свае мадэлі на вашых размовах.",
+    "consentPromiseNoTraining": "小蜗 does not use your conversations to train models. Whether a third-party cloud service you enable uses them for training is governed by that service's privacy policy.",
     "speakerTalkTime": "Час маўлення {duration}",
     "deviceSafeOnPhone": "захоўваецца на гэтым тэлефоне",
     "firstMemoryFreeTalkHints": "Напрыклад: над чым вы працуеце, чым любіце займацца або каго ўбачыце на гэтым тыдні.",
-    "pairingReadyTitle": "Ваш 小蜗 гатовы",
+    "pairingReadyTitle": "Прылада гатова",
     "uploadsNotGoingThrough": "Не ўдаецца загрузіць",
     "pairingAddDeviceHint": "Уключыце прыладу і трымайце яе побач з тэлефонам, затым націсніце «Дадаць прыладу».",
     "pairingAddDevice": "Дадаць прыладу",
@@ -12237,7 +12237,7 @@
     "speakerClipPlay": "Прайграць фрагмент з {time}",
     "syncDetailsCouldNotUpload": "Не ўдалося загрузіць",
     "firstMemoryFreeTalkPhone": "Проста гаварыце. Пакуль 小蜗 слухае праз ваш тэлефон.",
-    "consentPromiseEncrypted": "Шыфруюцца пры перадачы і захоўванні.",
+    "consentPromiseEncrypted": "Conversations and recordings are stored on your device. When you enable cloud services, data is sent over HTTPS to the service providers you choose.",
     "deviceUploadingQueue": "Загружаецца {duration}",
     "voiceProfileRecordingInProgress": "小蜗 зараз запісвае размову. Спачатку завяршыце яе, а потым вярніцеся, каб навучыць 小蜗 вашаму голасу.",
     "speakerClipStop": "Спыніць фрагмент",
@@ -12247,7 +12247,7 @@
     "localAudioKeepRecentConfirmAction": "Выдаліць старэйшае аўдыя",
     "firstMemoryMicrophoneNeeded": "小蜗 патрэбны мікрафон, каб вас чуць.",
     "firstMemoryAllowMicrophone": "Дазволіць доступ да мікрафона",
-    "permissionPrimingLocationSample": "Кава з Sam · Цэнтр горада",
+    "permissionPrimingLocationSample": "Кава з 小蜗 · Цэнтр горада",
     "firstMemoryListeningPhone": "Слухае праз ваш тэлефон",
     "permissionPrimingLocationTitle": "Памятайце, дзе што адбывалася",
     "firstMemoryFreeTalkTitle": "Раскажыце 小蜗 пра свой тыдзень",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "小蜗 адзначае, дзе адбылася кожная размова, каб потым вы маглі знайсці яе па месцы. Гэта можна змяніць у наладах у любы час.",
     "deviceOnboardingEndConversationSaved": "Захавана. Пачалася новая размова.",
     "permissionPrimingNotificationsCta": "Дазволіць апавяшчэнні",
-    "pairingHoldCloseTitle": "Трымайце 小蜗 побач з тэлефонам",
+    "pairingHoldCloseTitle": "Трымайце прыладу побач з тэлефонам",
     "consentPromiseDeleteAnytime": "Выдаляйце любую размову або ўсе свае даныя ў любы час.",
     "permissionPrimingNotificationsTitle": "Атрымлівайце напаміны адразу, як яны будуць гатовыя",
     "pairingConnected": "Падключана",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "Наперад на {seconds} секунд",
     "voiceProfileNotesOnTheWay": "Вашы нататкі ўжо адпраўляюцца на галоўную",
     "permissionPrimingNotificationsBody": "小蜗 дасылае зводкі размоў, напаміны пра задачы і адказы з вашых праграм. Гэта можна змяніць у наладах у любы час.",
-    "pairingWakeStepPress": "Націсніце кнопку, пакуль 小蜗 не завібруе.",
-    "pairingWakeStepLight": "Знайдзіце чырвонае святло — яно можа гарэць пастаянна або міргаць. Чырвонае святло азначае, што прылада ўключана і гатовая да спалучэння. Святло ўжо чырвонае? Усё гатова.",
-    "pairingWakeStepClose": "Трымайце прыладу побач з тэлефонам, затым націсніце «Працягнуць».",
+    "pairingWakeStepPress": "Уключыце навушнікі, слыхавы апарат або кахлеарны імплант і перавядзіце яго ў рэжым спарвання Bluetooth.",
+    "pairingWakeStepLight": "小蜗 — самастойная праграма: яна падключаецца праз Bluetooth, без асобнага абсталявання 小蜗, якое трэба купляць.",
+    "pairingWakeStepClose": "Трымайце прыладу побач з тэлефонам, потым дакраніцеся да «Працягнуць» і выберыце яе са спісу.",
     "pairingChooseDifferentDevice": "Выберыце іншую прыладу",
     "pairingStillConnecting": "Падключэнне ўсё яшчэ выконваецца… Праверце, ці гарыць чырвонае святло і ці знаходзіцца прылада зусім побач з тэлефонам.",
     "pairingSwitchingDevice": "Спыняем гэту прыладу…",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "Сіняе: прылада падключана да тэлефона",
     "pairingHelpLightOff": "Святла няма: прылада выключана або разрадзілася. Пастаўце яе на зарадку на некалькі хвілін.",
     "pairingHelpPowerTitle": "Як уключыць і выключыць",
-    "pairingHelpTurnOn": "Каб уключыць: націсніце кнопку, пакуль 小蜗 не завібруе.",
+    "pairingHelpTurnOn": "Уключыце навушнікі, слыхавы апарат або кахлеарны імплант і перавядзіце яго ў рэжым спарвання Bluetooth.",
     "pairingHelpTurnOff": "Каб выключыць: утрымлівайце кнопку 3 секунды.",
     "pairingHelpWaitAfterOff": "Толькі што выключылі? Пачакайце некалькі секунд, перш чым уключыць зноў.",
     "pairingHelpStillTitle": "Усё яшчэ не падключаецца?",
-    "pairingHelpKeepClose": "Трымайце 小蜗 зусім побач з тэлефонам і ўключыце Bluetooth.",
-    "pairingHelpRestart": "Выключыце і зноў уключыце 小蜗, а затым паспрабуйце яшчэ раз.",
+    "pairingHelpKeepClose": "Трымайце прыладу непасрэдна каля тэлефона, з уключаным Bluetooth.",
+    "pairingHelpRestart": "Выключыце прыладу і ўключыце яе зноў, потым паспрабуйце яшчэ раз.",
     "pairingHelpOtherDevices": "Карыстаецеся іншай прыладай? Паглядзіце ўсе прылады з падтрымкай",
     "connectAgentChatApps": "Чат-праграмы",
     "connectClaudeTitle": "Падключыць Claude",
@@ -12468,5 +12468,33 @@
     "whisperBackupModelLabel": "Рэзервовая мадэль Whisper",
     "whisperBackupModelHint": "Выберыце памер, акрамя tiny, каб транскрыбіраваць праз whisper.",
     "useHeadsetMicRecording": "Запіс праз гарнітуру Bluetooth",
-    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards.",
+    "sensitiveConsentSectionTitle": "Sensitive Information Consent",
+    "sensitiveConsentSectionSubtitle": "Review and manage separate consent for location, voiceprint, health, contacts, screen reading, and reminders.",
+    "sensitiveConsentPageTitle": "Sensitive Information Consent",
+    "sensitiveConsentPageIntro": "The features below process your sensitive personal information. We process it only after your separate consent; declining or withdrawing consent does not affect your use of other features. You can review consent status here and withdraw at any time.",
+    "sensitiveConsentGrantedAt": "Consented on {time}",
+    "sensitiveConsentNotGranted": "Not consented",
+    "sensitiveConsentGrant": "Consent",
+    "sensitiveConsentWithdraw": "Withdraw",
+    "sensitiveConsentWithdrawTitle": "Withdraw consent?",
+    "sensitiveConsentWithdrawMessage": "After withdrawal, 小蜗 will stop processing your {name}. Using the related feature again will require your separate consent.",
+    "sensitiveConsentWithdrawn": "Consent withdrawn",
+    "sensitiveConsentAgree": "Agree",
+    "sensitiveConsentDecline": "Not now",
+    "sensitiveConsentCheckbox": "I have read and understood the above and consent to 小蜗 processing this sensitive personal information.",
+    "sensitiveConsentRequiredMessage": "Your separate consent is required to use this feature.",
+    "sensitiveConsentDialogTitle": "Separate consent for {name}",
+    "sensitiveConsentItemLocationTitle": "Location",
+    "sensitiveConsentItemLocationBody": "To label where a conversation took place, 小蜗 needs your approximate location (about 100 m accuracy), obtained only in the foreground while location permission is enabled. Location information is sensitive personal information; we process it only with your consent and store it on your device. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemVoiceprintTitle": "Voiceprint",
+    "sensitiveConsentItemVoiceprintBody": "To recognize your voice on-device and enable voice wake, 小蜗 needs to record your voice and extract voice features; the voiceprint model stays on your device. Voiceprint information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemHealthTitle": "Health",
+    "sensitiveConsentItemHealthBody": "To answer health questions you initiate, 小蜗 reads steps, walking and running distance, active energy, heart rate, sleep, and workouts from Apple Health and never writes to Apple Health. Health information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemContactsTitle": "Contacts",
+    "sensitiveConsentItemContactsBody": "To share a conversation with a contact you choose, call a contact, or look up a contact when you ask, 小蜗 reads contact names and phone numbers from your address book. Contacts information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemScreenReadingTitle": "Screen Reading",
+    "sensitiveConsentItemScreenReadingBody": "To answer your question about what is on the current screen, 小蜗 needs the system accessibility service to read visible text and control information on the current screen only when you actively ask. Screen content may contain sensitive personal information; we read it on demand, do not store the raw screen content, and do not collect input content. Screen reading is sensitive personal information processing; we do it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local processing, access control, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent, and also turn off the accessibility service in system settings.",
+    "sensitiveConsentItemRemindersTitle": "Reminders",
+    "sensitiveConsentItemRemindersBody": "To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent."
 }

@@ -10,9 +10,9 @@ on:
         required: false
         default: ''
   push:
-    branches: main
+    branches: xiaowo-main
   pull_request:
-    branches: main
+    branches: xiaowo-main
   # A later unrelated commit must not make the last path-selected Desktop
   # Swift verdict look current. Run against default-branch HEAD every day at an
   # off-round UTC minute; the selector treats this as a full health event.

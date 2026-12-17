@@ -95,7 +95,7 @@ class SummaryWaitAfterEnd {
       for (var attempt = 0; attempt < summaryAttempts; attempt++) {
         final answer = await wait(conversationId, untilOutline: false);
         if (!active(conversationId) || answer.result.item == null) return;
-        if (answer.settled) return apply(conversationId, answer.result, settled: true);
+        if (answer.settled) return await apply(conversationId, answer.result, settled: true);
         final title = answer.result.item!.structured.title.trim();
         if (title.isNotEmpty && title != shownTitle) {
           await apply(conversationId, answer.result, settled: false);

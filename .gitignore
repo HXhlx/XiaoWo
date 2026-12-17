@@ -72,7 +72,6 @@ dist/
 **/ios/Flutter/flutter_export_environment.sh
 **/ios/Flutter/RayBanMetaCredentials.xcconfig
 **/ios/.generated/
-**/ios/Runner.xcworkspace
 **/ios/**/GeneratedPluginRegistrant.*
 **/ios/**/xcuserdata
 **/ios/Runner/GoogleService-Info.plist
@@ -362,3 +361,6 @@ build_stdout.txt
 # Syncthing folder metadata (cross-machine mirror; never tracked)
 .stfolder/
 .stignore
+
+# 阶段/测试计划文档默认不进仓库（机主 2026-12-16 裁定）：本地保留，不提交 GitHub
+docs/test-plans/

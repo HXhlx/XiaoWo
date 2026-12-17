@@ -1,0 +1,5 @@
+# 小蜗助手官网 robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://xiaowozhushou.icu/sitemap.xml

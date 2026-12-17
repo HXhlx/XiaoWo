@@ -391,7 +391,9 @@ class SpeakerTagPromptsProvider extends BaseProvider {
     if (_isDisposed || prompt == null || submitting) return null;
     if (prompt.kind == 'owner_check' && answer != SpeakerTagAnswer.skip && !hasPlayed(prompt.id)) return null;
     if (prompt.kind == 'owner_check' &&
-        !{SpeakerTagAnswer.me, SpeakerTagAnswer.notMe, SpeakerTagAnswer.skip}.contains(answer)) return null;
+        !{SpeakerTagAnswer.me, SpeakerTagAnswer.notMe, SpeakerTagAnswer.skip}.contains(answer)) {
+      return null;
+    }
     submitting = true;
     answerFailed = false;
     notifyListeners();

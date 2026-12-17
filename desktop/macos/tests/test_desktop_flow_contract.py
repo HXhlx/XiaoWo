@@ -29,7 +29,7 @@ class DesktopFlowContractTests(unittest.TestCase):
         """The regression: a bridge file present but unlisted is invisible to the lint."""
         on_disk = {
             path.relative_to(DESKTOP_MACOS).as_posix()
-            for path in SOURCES.glob("DesktopAutomationBridge*.swift")
+            for path in SOURCES.rglob("DesktopAutomationBridge*.swift")
         }
         self.assertTrue(on_disk, "expected at least one DesktopAutomationBridge source")
         self.assertLessEqual(

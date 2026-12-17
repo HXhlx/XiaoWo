@@ -209,8 +209,10 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
   TabController? _controller;
   ConversationTab selectedTab = ConversationTab.summary;
 
-  // Callback to seek audio to transcript segment (start, end) in wall seconds
-  Future<void> Function(double start, double end)? _seekToSegmentCallback;
+  // Callback to seek audio to transcript segment (start, end) in wall seconds.
+  // [route] labels the gesture for the `[playback-seek]` log (`tile`, `search`,
+  // `play`).
+  Future<void> Function(double start, double end, {String route})? _seekToSegmentCallback;
 
   // Page-owned playback state: the bar's player reports into it, the transcript
   // highlights and follows from it.
@@ -741,7 +743,7 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
     if (resolvedTarget != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (mounted && _seekToSegmentCallback != null) {
-          await _seekToSegmentCallback!(resolvedTarget.start, resolvedTarget.end);
+          await _seekToSegmentCallback!(resolvedTarget.start, resolvedTarget.end, route: 'tile');
         }
       });
     }
@@ -844,7 +846,7 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
       _controller?.animateTo(_transcriptTabIndex);
     }
     try {
-      await _seekToSegmentCallback!(start, end);
+      await _seekToSegmentCallback!(start, end, route: 'search');
       if (mounted) HapticFeedback.lightImpact();
     } catch (_) {
       // Audio may be unavailable offline; search still opened the transcript tab.
@@ -1999,7 +2001,7 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
 
                                   // Seek to segment start; playback keeps running past the segment end.
                                   if (_seekToSegmentCallback != null) {
-                                    await _seekToSegmentCallback!(segment.start, segment.end);
+                                    await _seekToSegmentCallback!(segment.start, segment.end, route: 'tile');
                                   }
                                 },
                                 playbackController: _playbackController,
@@ -2062,7 +2064,8 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
                       WidgetsBinding.instance.addPostFrameCallback((_) {
                         if (mounted) {
                           setState(() {
-                            _seekToSegmentCallback = seekFunction;
+                            _seekToSegmentCallback =
+                                (start, end, {String route = 'tile'}) => seekFunction(start, end, route: route);
                           });
                           _maybePlayInitialSeek();
                         }

@@ -200,8 +200,8 @@ void main() {
 
     testWidgets('lists the set-up devices, nearby first, and connects the one tapped without the sheet',
         (tester) async {
-      BtDevice device(String id) =>
-          BtDevice(name: 'Omi', id: id, type: DeviceType.omi, rssi: 0, locator: DeviceLocator.bluetooth(deviceId: id));
+      BtDevice device(String id, String name) =>
+          BtDevice(name: name, id: id, type: DeviceType.omi, rssi: 0, locator: DeviceLocator.bluetooth(deviceId: id));
       final connected = <String>[];
       var picks = 0;
       await tester.pumpWidget(_host(AccessoryConnectPanel(
@@ -214,7 +214,7 @@ void main() {
           connected.add(picked.id);
           return true;
         },
-        devices: () async => [device('AAAA-0001'), device('BBBB-0002')],
+        devices: () async => [device('AAAA-0001', 'Omi A'), device('BBBB-0002', 'Omi B')],
         nearby: (_) async => {'BBBB-0002': -60},
       )));
       await tester.pump();
@@ -222,8 +222,9 @@ void main() {
       await tester.pump();
 
       expect(picks, 0, reason: 'set-up devices are listed, never handed back unseen');
-      final near = find.text('Omi · 0002');
-      final far = find.text('Omi · 0001');
+      // 2026-12-16 decision: rows show the device name, not a MAC/UUID suffix.
+      final near = find.text('Omi B');
+      final far = find.text('Omi A');
       expect(near, findsOneWidget);
       expect(far, findsOneWidget);
       expect(tester.getTopLeft(near).dy, lessThan(tester.getTopLeft(far).dy), reason: 'nearby first');

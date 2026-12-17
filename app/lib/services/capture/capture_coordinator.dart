@@ -1689,7 +1689,7 @@ class CaptureCoordinator {
                       _state.phase == CapturePhase.phoneBatchPaused && priorDebt?.reason == SuspendReason.phone
                           ? priorDebt
                           : null;
-                  return _failClosed(
+                  return await _failClosed(
                     working,
                     error,
                     recoverPendant: working.callActive ? null : recoverPendant,
@@ -1701,7 +1701,7 @@ class CaptureCoordinator {
                 }
                 return CaptureDispatchOutcome.completed(state: _state, result: false);
               }
-              return _failClosed(
+              return await _failClosed(
                 working,
                 StateError('capture transition superseded by a newer capture intent'),
                 recoverPendant: recoverPendant,
@@ -1710,7 +1710,7 @@ class CaptureCoordinator {
               );
             }
           } else if (value is CaptureStageFailure) {
-            return _failClosed(
+            return await _failClosed(
               working,
               value.error,
               absorbed: value.absorbed,
@@ -1725,7 +1725,7 @@ class CaptureCoordinator {
           if (transition.effects[i] is CheckPhonePermission) {
             return CaptureDispatchOutcome.completed(state: _state, error: error, stackTrace: stack);
           }
-          return _failClosed(
+          return await _failClosed(
             working,
             error,
             stackTrace: stack,
@@ -1745,7 +1745,7 @@ class CaptureCoordinator {
           _lastPersistedSnapshot = encoded;
         }
       } catch (error, stack) {
-        return _failClosed(
+        return await _failClosed(
           working,
           error,
           stackTrace: stack,

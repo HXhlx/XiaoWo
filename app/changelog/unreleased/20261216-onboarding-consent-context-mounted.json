@@ -1,0 +1,4 @@
+{
+  "kind": "none",
+  "reason": "Guard a BuildContext used after an async gap in the onboarding permission flow to satisfy the analyzer; no user-facing behavior change."
+}

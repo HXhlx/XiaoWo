@@ -10,7 +10,7 @@ on:
         required: false
         default: ''
   push:
-    branches: main
+    branches: [xiaowo-main]
   # Stacked PRs (V6 on V5, #14358) must run this workflow. `branches: main`
   # made GitHub skip the entire workflow — the iOS job never existed, which
   # reads as "green" and proves nothing.
@@ -213,8 +213,6 @@ jobs:
       - name: Prepare Flutter dev compile inputs
         working-directory: app
         run: |
-          cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-          cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
           {
             echo "API_BASE_URL="
             echo "USE_WEB_AUTH=true"
@@ -317,7 +315,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: changes
     if: github.event_name == 'schedule' || (github.event_name == 'push' && needs.changes.outputs.has_app_journeys == 'true') || (needs.changes.outputs.full_ci == 'true' && needs.changes.outputs.has_app_journeys_pr == 'true')
-    timeout-minutes: 30
+    # The full hermetic app suite (test.sh: the shell/perf-gate checks plus the
+    # whole flutter test suite) now needs ~30 min of wall time on ubuntu-latest;
+    # the 30-min cap cancelled this job at 30:16 with all real test steps
+    # passing. 40 keeps ~10 min of headroom, the same ceiling as analyze-and-test.
+    timeout-minutes: 40
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -344,8 +346,6 @@ jobs:
       - name: Prepare Flutter dev compile inputs
         working-directory: app
         run: |
-          cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-          cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
           {
             echo "API_BASE_URL="
             echo "USE_WEB_AUTH=true"
@@ -435,10 +435,6 @@ jobs:
         working-directory: app
         run: |
           mkdir -p android/app/src/dev/ android/app/src/prod/
-          cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-          cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
-          cp setup/prebuilt/google-services-local.json android/app/src/dev/google-services.json
-          cp setup/prebuilt/google-services-local.json android/app/src/prod/google-services.json
           cp setup/prebuilt/key.properties android/key.properties
           {
             echo "API_BASE_URL="
@@ -574,10 +570,6 @@ jobs:
         working-directory: app
         run: |
           mkdir -p android/app/src/dev/ android/app/src/prod/
-          cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-          cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
-          cp setup/prebuilt/google-services-local.json android/app/src/dev/google-services.json
-          cp setup/prebuilt/google-services-local.json android/app/src/prod/google-services.json
           cp setup/prebuilt/key.properties android/key.properties
           {
             echo "API_BASE_URL="
@@ -695,10 +687,6 @@ jobs:
         working-directory: app
         run: |
           mkdir -p android/app/src/dev/ android/app/src/prod/
-          cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-          cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
-          cp setup/prebuilt/google-services-local.json android/app/src/dev/google-services.json
-          cp setup/prebuilt/google-services-local.json android/app/src/prod/google-services.json
           cp setup/prebuilt/key.properties android/key.properties
           {
             echo 'API_BASE_URL='
@@ -852,10 +840,6 @@ jobs:
         working-directory: app
         run: |
           mkdir -p android/app/src/dev/ android/app/src/prod/ ios/Config/Dev ios/Config/Prod
-          cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-          cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
-          cp setup/prebuilt/google-services-local.json android/app/src/dev/google-services.json
-          cp setup/prebuilt/google-services-local.json android/app/src/prod/google-services.json
           cp setup/prebuilt/key.properties android/key.properties
           cp setup/prebuilt/GoogleService-Info-Local.plist ios/Config/Dev/GoogleService-Info.plist
           cp setup/prebuilt/GoogleService-Info-Local.plist ios/Config/Prod/GoogleService-Info.plist
@@ -976,8 +960,6 @@ jobs:
       - name: Prepare Flutter dev compile inputs
         working-directory: app
         run: |
-          cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-          cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
           {
             echo "API_BASE_URL="
             echo "USE_WEB_AUTH=true"
@@ -1036,8 +1018,6 @@ jobs:
       - name: Prepare Flutter dev compile inputs
         working-directory: app
         run: |
-          cp lib/firebase_options_local.dart lib/firebase_options_dev.dart
-          cp lib/firebase_options_local.dart lib/firebase_options_prod.dart
           {
             echo "API_BASE_URL="
             echo "USE_WEB_AUTH=true"

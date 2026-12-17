@@ -1,14 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:omi/backend/http/api/conversations.dart';
 import 'package:omi/backend/http/api/search.dart';
 import 'package:omi/backend/http/api_result.dart';
-import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/action_item.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/daily_summary.dart';
@@ -79,8 +75,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 350)); // past the debounce
     await tester.pumpAndSettle();
     // _SemanticSearchHint._check awaits a real filesystem stat; run the real
-    // event loop briefly so it resolves and calls setState.
-    for (var i = 0; i < 4; i++) {
+    // event loop so it resolves and calls setState. Wait for the hint instead
+    // of assuming a fixed 80 ms is enough: on a loaded CI runner the stat
+    // chain can land after the old four-pump window and fail a healthy hint.
+    final hintCard = find.byKey(const ValueKey('search_semantic_hint_card'));
+    final deadline = DateTime.now().add(const Duration(seconds: 5));
+    while (hintCard.evaluate().isEmpty && DateTime.now().isBefore(deadline)) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
       await tester.pump();
     }

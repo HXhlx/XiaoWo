@@ -518,10 +518,22 @@ class ServerConversation {
   /// This conversation with [segments] as its transcript; every other field is carried over.
   ServerConversation withTranscriptSegments(List<TranscriptSegment> segments) => _copy(transcriptSegments: segments);
 
+  /// Carries phonograph audio across a detail read that returned none. Used to
+  /// keep the cached list row's `audio_files`/`conversation_audio` when a
+  /// detail refresh for an `ondevice-` id is not applicable, without swapping
+  /// out the whole local object (D-B12-1, M9).
+  ServerConversation withAudio(List<AudioFile> audio, ConversationAudioInfo? stamp) =>
+      _copy(audioFiles: audio, conversationAudio: stamp);
+
   /// Carry Home's list-only presentation through a detail refresh without losing its content.
   ServerConversation withHomeStep(String step) => _copy(homeStep: step)..transcriptCarried = transcriptCarried;
 
-  ServerConversation _copy({List<TranscriptSegment>? transcriptSegments, String? homeStep}) => ServerConversation(
+  ServerConversation _copy(
+          {List<TranscriptSegment>? transcriptSegments,
+          String? homeStep,
+          List<AudioFile>? audioFiles,
+          ConversationAudioInfo? conversationAudio}) =>
+      ServerConversation(
         id: id,
         createdAt: createdAt,
         onDeviceProvenance: onDeviceProvenance,
@@ -534,8 +546,8 @@ class ServerConversation {
         suggestedSummarizationApps: suggestedSummarizationApps,
         geolocation: geolocation,
         photos: photos,
-        audioFiles: audioFiles,
-        conversationAudio: conversationAudio,
+        audioFiles: audioFiles ?? this.audioFiles,
+        conversationAudio: conversationAudio ?? this.conversationAudio,
         discarded: discarded,
         deleted: deleted,
         syncMergedInto: syncMergedInto,
@@ -701,6 +713,15 @@ class ServerConversation {
       'suggested_summarization_apps': suggestedSummarizationApps,
       'geolocation': geolocation?.toJson(),
       'photos': photos.map((photo) => photo.toJson()).toList(),
+      // D-B11-2: carry the audio file list through the cache/publish round
+      // trip. `cacheConversations` and the on-device publish encode via this
+      // toJson then decode via fromJson; dropping audio_files here made a
+      // phone-only conversation reopen with hasAudio()==false, so the bottom
+      // bar showed "Audio unavailable" without ever asking the backend's
+      // /v1/sync/audio/<id>/urls, which does hold the capture. (Only
+      // `audio_files` is needed: the dense-artifact spans the bar plays come
+      // from the /urls response, not from this cached object.)
+      'audio_files': audioFiles.map((audioFile) => audioFile.toGenerated().toJson()).toList(),
       'discarded': discarded,
       'sync_merged_into': syncMergedInto,
       'deleted': deleted,

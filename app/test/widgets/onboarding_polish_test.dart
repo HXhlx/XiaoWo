@@ -198,9 +198,10 @@ void main() {
       Reason.nearbyDevicesDenied: 'Allow Nearby devices access for 小蜗 in Settings, then try again.',
       Reason.locationPermissionMissing:
           'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.',
+      // 2026-12-16 owner decision: copy guides a Bluetooth device, not 小蜗 hardware.
       Reason.notFoundOrDropped:
-          "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-      Reason.staleBond: 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.',
+          "Couldn't reach your device. Make sure it's on, in pairing mode, and close to your phone, then try again.",
+      Reason.staleBond: 'Forget the device in your phone’s Bluetooth settings, then try pairing again.',
       Reason.unknown: 'An error occurred. Please try again.',
     };
     for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {

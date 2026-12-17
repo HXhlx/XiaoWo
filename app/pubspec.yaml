@@ -227,10 +227,10 @@ flutter_launcher_icons:
 flutter:
   # Firebase was removed with the external SDKs (owner's 2026-12-09 decision),
   # which also removed the plugin-version skew that forced Swift Package Manager
-  # off for iOS/macOS. The pin is left in place this phase to keep the iOS
-  # toolchain unchanged; a follow-up may re-enable SPM.
+  # off for iOS/macOS. llama_cpp_dart ships only a Package.swift, so SPM must be
+  # on; keep it explicit instead of relying on the Flutter default.
   config:
-    enable-swift-package-manager: false
+    enable-swift-package-manager: true
   generate: true
   uses-material-design: true
   assets:

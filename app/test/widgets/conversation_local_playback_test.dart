@@ -13,10 +13,13 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart' show BleAudioCodec;
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/structured.dart';
+import 'package:omi/backend/schema/transcript_segment.dart';
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/conversation_detail/conversation_detail_provider.dart';
 import 'package:omi/providers/conversation_provider.dart';
 import 'package:omi/services/playback/local_conversation_audio.dart';
+import 'package:omi/utils/audio/audio_timeline_mapper.dart';
+import 'package:omi/utils/audio/conversation_playback_controller.dart';
 import 'package:omi/services/wals/wal.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 import 'package:omi/widgets/conversation_bottom_bar.dart';
@@ -28,6 +31,11 @@ final _start = DateTime.utc(2026, 11, 28, 9);
 class _FakePlayer {
   int loads = 0;
   bool canLoad = true;
+
+  /// When set, every platform `load` waits here before answering, the way a slow decoder does.
+  Completer<void>? loadGate;
+  final seeks = <int>[];
+  int plays = 0;
   final speeds = <double>[];
   MockStreamHandlerEventSink? events;
   MockStreamHandlerEventSink? data;
@@ -53,10 +61,15 @@ class _FakePlayer {
       messenger.setMockMethodCallHandler(MethodChannel('com.ryanheise.just_audio.methods.$id'), (call) async {
         if (call.method == 'load') {
           loads++;
+          await loadGate?.future;
           if (!canLoad) throw PlatformException(code: '-11800', message: 'The operation could not be completed');
           _emitReady();
           return <String, dynamic>{'duration': 60000000};
         }
+        if (call.method == 'seek') {
+          seeks.add(((call.arguments as Map)['position'] as int) ~/ 1000000);
+        }
+        if (call.method == 'play') plays++;
         if (call.method == 'setSpeed') {
           speeds.add((call.arguments as Map)['speed'] as double);
         }
@@ -330,5 +343,298 @@ void main() {
         local: LocalConversationAudio.none,
         fetch: (_) async => ApiSuccess(AudioUrlsResponse(files: [])));
     expect(find.bySemanticsLabel('Play'), findsNothing);
+  });
+
+  /// D-B14-1: the bar as the detail page mounts it, over a controller, with transcript lines.
+  ConversationPlaybackController? tapController;
+  bool _tapControllerDisposeRegistered = false;
+  void Function(String?, {int? wrapWidth})? previousDebugPrint;
+
+  void stopCapturingSeekLog() {
+    if (previousDebugPrint != null) debugPrint = previousDebugPrint!;
+    previousDebugPrint = null;
+  }
+
+  Future<ConversationPlaybackController> pumpTapBar(
+    WidgetTester tester, {
+    required ServerConversation conversation,
+    required List<TranscriptSegment> segments,
+    required Future<LocalConversationAudio> Function(ServerConversation)? localAnswer,
+    required Future<ApiResult<AudioUrlsResponse>> Function(String) fetch,
+    void Function(Future<void> Function(double start, double end, {String route}))? onSeek,
+  }) async {
+    final controller = tapController ??= ConversationPlaybackController();
+    controller.updateSegments(segments);
+    if (identical(controller, tapController) && !_tapControllerDisposeRegistered) {
+      _tapControllerDisposeRegistered = true;
+      addTearDown(controller.dispose);
+    }
+    final provider = ConversationDetailProvider()
+      ..selectedDate = conversationLocalDayKey(conversation.createdAt)
+      ..setCachedConversation(conversation);
+    addTearDown(provider.dispose);
+    final wav = File('${Directory.systemTemp.path}/omi-local-playback-test.wav');
+    await tester.runAsync(() => wav.writeAsBytes(List.filled(44 + 3200, 0)));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: ChangeNotifierProvider<ConversationDetailProvider>.value(
+          value: provider,
+          child: Scaffold(
+            body: ConversationBottomBar(
+              mode: ConversationBottomBarMode.detail,
+              selectedTab: ConversationTab.transcript,
+              onTabSelected: (_) {},
+              onStopPressed: () {},
+              conversation: conversation,
+              playbackController: controller,
+              onSeekFunctionReady: onSeek,
+              fetchAudioUrls: fetch,
+              findLocalAudio: localAnswer,
+              decodeLocalWal: (wal, dir) async => wav,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    return controller;
+  }
+
+  final lines = [
+    for (var i = 0; i < 3; i++)
+      TranscriptSegment(
+          id: 'seg$i',
+          text: 'line $i',
+          speaker: 'SPEAKER_00',
+          isUser: false,
+          personId: 'p',
+          start: 10.0 + i * 60,
+          end: 20.0 + i * 60,
+          translations: const []),
+  ];
+
+  /// The list row: no audio files, no playback stamp. The detail read brings both.
+  ServerConversation rowConversation() => ServerConversation(
+        id: 'conv-local',
+        createdAt: _start,
+        startedAt: _start,
+        finishedAt: _start.add(const Duration(minutes: 3)),
+        structured: Structured('An on-device call', ''),
+        transcriptSegments: lines,
+      );
+
+  /// The merged conversation: one dense artifact, wall 0-60 s then a collapsed gap, 120-180 s.
+  ServerConversation mergedConversation() => rowConversation().withAudio(
+        [
+          AudioFile(
+              id: 'a',
+              uid: 'uid',
+              conversationId: 'conv-local',
+              chunkTimestamps: const [],
+              duration: 120,
+              startedAt: _start)
+        ],
+        ConversationAudioInfo(
+          duration: 180,
+          capturedDuration: 120,
+          spans: [
+            const ConversationAudioSpan(fileId: 'a', wallOffset: 0, artifactOffset: 0, len: 60),
+            const ConversationAudioSpan(fileId: 'a', wallOffset: 120, artifactOffset: 60, len: 60),
+          ],
+        ),
+      );
+
+  /// The phone held the list row's audio; once the detail read merged it, the server copy is the one
+  /// that plays (the bar prefers a full local set, so the test takes it away with the swap).
+  Future<LocalConversationAudio> findLocal(ServerConversation conversation) async =>
+      conversation.audioFiles.isEmpty ? _full() : LocalConversationAudio.none;
+
+  Future<ApiResult<AudioUrlsResponse>> mergedUrls(String _) async => ApiSuccess(
+        AudioUrlsResponse(
+          files: const [],
+          conversationAudio: ConversationAudioUrlInfo(
+            status: 'cached',
+            signedUrl: 'https://example.test/merged.mp3',
+            contentType: 'audio/mpeg',
+            duration: 180,
+            capturedDuration: 120,
+            spans: const [
+              ConversationAudioSpan(fileId: 'a', wallOffset: 0, artifactOffset: 0, len: 60),
+              ConversationAudioSpan(fileId: 'a', wallOffset: 120, artifactOffset: 60, len: 60),
+            ],
+          ),
+        ),
+      );
+
+  /// Collects debugPrint output; the test restores it before it ends (the framework checks).
+  List<String> captureSeekLog() {
+    final lines = <String>[];
+    previousDebugPrint = debugPrint;
+    debugPrint = (String? message, {int? wrapWidth}) => lines.add(message ?? '');
+    addTearDown(stopCapturingSeekLog);
+    return lines;
+  }
+
+  /// Opens the list row, taps a line while its phone audio is still decoding, then hands the bar
+  /// the detail read's merged conversation. Returns the log lines seen meanwhile.
+  ConversationPlaybackController controllerOf(WidgetTester tester) =>
+      tester.widget<ConversationBottomBar>(find.byType(ConversationBottomBar)).playbackController!;
+
+  Future<(_FakePlayer, List<String>)> tapThenSwap(
+    WidgetTester tester, {
+    required String route,
+    required Future<void> Function(WidgetTester, Future<void> Function(double, double, {String route})) tap,
+    Future<void> Function(WidgetTester, ConversationPlaybackController)? meanwhile,
+  }) async {
+    tapController = null;
+    _tapControllerDisposeRegistered = false;
+    final player = _FakePlayer()..install(tester);
+    final log = captureSeekLog();
+    late Future<void> Function(double start, double end, {String route}) seekFn;
+    Future<void> remount(ServerConversation conversation) => pumpTapBar(
+          tester,
+          conversation: conversation,
+          segments: lines,
+          localAnswer: findLocal,
+          fetch: mergedUrls,
+          onSeek: (fn) => seekFn = fn,
+        );
+    await remount(rowConversation());
+    await settle(tester);
+    player.loadGate = Completer<void>();
+    // In the real zone: the local stream source starts just_audio's loopback proxy server.
+    await tester.runAsync(() async {
+      await tap(tester, (start, end, {String route = 'tile'}) => seekFn(start, end, route: route));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await settle(tester);
+    expect(player.loads, 1, reason: 'the tap starts decoding the phone audio');
+    // The detail read lands while that decode is in flight.
+    await remount(mergedConversation());
+    await tester.pump();
+    log.add('SWAPPED');
+    await meanwhile?.call(tester, controllerOf(tester));
+    player.loadGate!.complete();
+    await settle(tester);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+    return (player, log);
+  }
+
+  testWidgets('D-B14-1: a line tapped before the detail read plays once the merged audio is in (tile)', (tester) async {
+    final (player, log) = await tapThenSwap(
+      tester,
+      route: 'tile',
+      tap: (tester, seek) => seek(130, 140, route: 'tile'),
+    );
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: 'one line per tap: $seeks');
+    expect(seeks.single, contains('route=tile'));
+    expect(seeks.single, contains('wall=130.000'));
+    expect(seeks.single, contains('result=ok'), reason: 'the first tap lands on the fresh source');
+    expect(log.indexWhere((l) => l.contains('reason=source_changed')),
+        lessThan(log.indexWhere((l) => l.contains('result=ok'))));
+    expect(player.seeks, [70], reason: 'wall 130 s is 70 s into the merged artifact');
+    expect(player.plays, 1);
+    expect(find.text('Audio Unavailable'), findsNothing);
+  });
+
+  testWidgets('D-B14-1: the search auto-locate plays too and keeps its route', (tester) async {
+    final (player, log) = await tapThenSwap(
+      tester,
+      route: 'search',
+      tap: (tester, seek) => seek(10, 20, route: 'search'),
+    );
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('route=search'));
+    expect(seeks.single, contains('result=ok'));
+    expect(player.seeks, [10]);
+    expect(player.plays, 1);
+  });
+
+  testWidgets('D-B14-1: Play pressed while the phone audio decodes plays after the source change', (tester) async {
+    tapController = null;
+    _tapControllerDisposeRegistered = false;
+    final player = _FakePlayer()..install(tester);
+    final log = captureSeekLog();
+    Future<void> remount(ServerConversation conversation) => pumpTapBar(
+          tester,
+          conversation: conversation,
+          segments: lines,
+          localAnswer: findLocal,
+          fetch: mergedUrls,
+          onSeek: (_) {},
+        );
+    await remount(rowConversation());
+    await settle(tester);
+    player.loadGate = Completer<void>();
+    // The reader's point, then Play before any audio is loading: the press starts the load.
+    controllerOf(tester).readerMovedTo(lines[2]);
+    await tapInRealZone(tester, find.bySemanticsLabel('Play'));
+    await settle(tester);
+    expect(player.loads, 1);
+    await remount(mergedConversation());
+    await tester.pump();
+    player.loadGate!.complete();
+    await settle(tester);
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('result=ok'));
+    expect(player.seeks, [70]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('D-B14-1: a line tapped during the source change wins over the interrupted one', (tester) async {
+    final (player, log) = await tapThenSwap(
+      tester,
+      route: 'tile',
+      tap: (tester, seek) => seek(130, 140, route: 'tile'),
+      meanwhile: (tester, controller) async {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        controllerOf(tester).seek(10, play: true, strict: true);
+        await tester.pump();
+      },
+    );
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    final landed = seeks.where((l) => l.contains('result=ok')).toList();
+    expect(landed, hasLength(1), reason: 'only the newest intent lands: $seeks');
+    expect(landed.single, contains('wall=10.000'));
+    expect(player.seeks, [10]);
+    expect(player.plays, 1);
+  });
+
+  testWidgets('D-B14-1: scrolling during the source change cancels the interrupted play', (tester) async {
+    final (player, log) = await tapThenSwap(
+      tester,
+      route: 'tile',
+      tap: (tester, seek) => seek(130, 140, route: 'tile'),
+      meanwhile: (tester, controller) async {
+        controller.readerMovedTo(lines[0]);
+        await tester.pump();
+      },
+    );
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty, reason: 'no play, so no seek log');
+    expect(player.plays, 0, reason: 'the reader scrolled: nothing starts on its own');
+  });
+
+  testWidgets('D-B14-1: a line in the collapsed gap stays unplayable after the source change', (tester) async {
+    final (player, log) = await tapThenSwap(
+      tester,
+      route: 'tile',
+      tap: (tester, seek) => seek(90, 100, route: 'tile'),
+    );
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('wall=90.000'));
+    expect(seeks.single, contains('result=unmappable'));
+    expect(player.plays, 0);
+    expect(player.seeks, isEmpty);
   });
 }

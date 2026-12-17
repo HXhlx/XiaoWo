@@ -252,18 +252,16 @@ class AnalyticsManager {
     // Local-only analytics: PostHog was removed with the external SDKs. The
     // adapter answers flags from 小蜗's store and writes events to the local
     // debug log, so it is always available.
-    if (_adapter == null) {
-      _adapter = LocalLogAnalyticsAdapter(
-        omiFlags: () async => switch (await const OmiFlagsApi().getClientFlags()) {
-          ApiSuccess(:final data) => {
-              for (final f in data) f.key: (enabled: f.enabled, variant: f.variant, payloadJson: f.payloadJson),
-            },
-          // Failed refreshes keep this account's last 小蜗 answers; missing keys use caller defaults.
-          ApiFailure() => null,
-        },
-        exposedFlags: ReliabilityFlags.keys.values.toSet(),
-      );
-    }
+    _adapter ??= LocalLogAnalyticsAdapter(
+      omiFlags: () async => switch (await const OmiFlagsApi().getClientFlags()) {
+        ApiSuccess(:final data) => {
+            for (final f in data) f.key: (enabled: f.enabled, variant: f.variant, payloadJson: f.payloadJson),
+          },
+        // Failed refreshes keep this account's last 小蜗 answers; missing keys use caller defaults.
+        ApiFailure() => null,
+      },
+      exposedFlags: ReliabilityFlags.keys.values.toSet(),
+    );
     final adapter = _adapter;
     if (adapter == null || _analyticsReady) return;
     final existing = _initialization;

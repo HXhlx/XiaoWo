@@ -1,0 +1,3 @@
+{
+  "change": "Onboarding asks which providers to use right after the language step; the language list no longer hides its last row behind the sheet edge, an already-granted Bluetooth permission no longer raises the permissions card, and the connection guide lists only 小蜗."
+}

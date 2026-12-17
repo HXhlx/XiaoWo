@@ -5,7 +5,7 @@ description: Settings navigation smoke — open Settings via gear icon, navigate
 app: com.omi.computer-macos
 covers:
   - desktop/macos/Desktop/Sources/MainWindow/Pages/Settings/Components/SettingsSelection.swift
-  - desktop/macos/Desktop/Sources/LaunchAtLoginManager.swift
+  - desktop/macos/Desktop/Sources/Preferences/LaunchAtLoginManager.swift
   - desktop/macos/Desktop/Sources/MainWindow/Pages/PersonaPage.swift
   - desktop/macos/Desktop/Sources/MainWindow/Pages/Settings/HiddenSettingsSurfacesPolicy.swift
   - desktop/macos/Desktop/Sources/MainWindow/Pages/Settings/Sections/SettingsContentView+DeveloperKeys.swift
@@ -23,7 +23,7 @@ covers:
   - desktop/macos/Desktop/Sources/Theme/InkGlassTransparency.swift
   - desktop/macos/Desktop/Sources/Theme/InkGlass.swift
   # S2b/S2c drive the slider's own published value through the bridge, cursor-free.
-  - desktop/macos/Desktop/Sources/DesktopAutomationBridge+GlassTransparency.swift
+  - desktop/macos/Desktop/Sources/Automation/DesktopAutomationBridge+GlassTransparency.swift
   - desktop/macos/Desktop/Sources/MainWindow/Pages/Settings/Sections/SettingsContentView+Transcription.swift
   - desktop/macos/Desktop/Sources/MainWindow/Pages/Settings/Sections/MicrophonePickerCard.swift
   # S6b opens and dismisses the real save panel, exercising the visible account export row

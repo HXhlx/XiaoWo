@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 import 'package:omi/backend/http/api/conversations.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/pages/conversation_detail/conversation_detail_provider.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/share_links.dart';
 import 'package:omi/ui/ui.dart';
@@ -54,13 +55,16 @@ class _ShareToContactsBottomSheetState extends State<ShareToContactsBottomSheet>
   bool _isPreparingShare = false;
   String? _errorMessage;
   bool _permissionDenied = false;
+  bool _consentRequired = false;
 
   @override
   void initState() {
     super.initState();
     // Track sheet opened
     PlatformManager.instance.analytics.shareToContactsSheetOpened(widget.conversation.id);
-    _loadContacts();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _loadContacts();
+    });
   }
 
   @override
@@ -74,7 +78,21 @@ class _ShareToContactsBottomSheetState extends State<ShareToContactsBottomSheet>
       _isLoading = true;
       _errorMessage = null;
       _permissionDenied = false;
+      _consentRequired = false;
     });
+
+    final consentGranted = await SensitiveConsentService.instance.ensureConsent(
+      context,
+      SensitiveInfoType.contacts,
+    );
+    if (!mounted) return;
+    if (!consentGranted) {
+      setState(() {
+        _isLoading = false;
+        _consentRequired = true;
+      });
+      return;
+    }
 
     // Request contacts permission using flutter_contacts' own method
     final status = await FlutterContacts.permissions.request(PermissionType.readWrite);
@@ -303,7 +321,7 @@ class _ShareToContactsBottomSheetState extends State<ShareToContactsBottomSheet>
               ),
             ),
           Expanded(child: _buildContactsList(null)),
-          if (!_permissionDenied)
+          if (!_permissionDenied && !_consentRequired)
             Padding(
               padding: const EdgeInsets.all(OmiSpacing.md),
               child: OmiButton(
@@ -325,6 +343,18 @@ class _ShareToContactsBottomSheetState extends State<ShareToContactsBottomSheet>
   Widget _buildContactsList(ScrollController? scrollController) {
     if (_isLoading) {
       return const OmiLoadingState();
+    }
+
+    if (_consentRequired) {
+      return OmiEmptyState(
+        icon: Icons.privacy_tip_outlined,
+        title: context.l10n.sensitiveConsentRequiredMessage,
+        action: OmiButton(
+          label: context.l10n.sensitiveConsentGrant,
+          size: OmiButtonSize.compact,
+          onPressed: _loadContacts,
+        ),
+      );
     }
 
     if (_permissionDenied) {

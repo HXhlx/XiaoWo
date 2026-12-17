@@ -1296,7 +1296,7 @@ abstract class AppLocalizations {
   /// Message encouraging user to connect device
   ///
   /// In en, this message translates to:
-  /// **'Connect your 小蜗 device to access\ndevice settings and customization'**
+  /// **'Connect your headphones, hearing aid, or cochlear implant to use device settings and customization'**
   String get connectDeviceMessage;
 
   /// Device information section header
@@ -1650,7 +1650,7 @@ abstract class AppLocalizations {
   /// Share stats base message
   ///
   /// In en, this message translates to:
-  /// **'Sharing my 小蜗 stats! (omi.me - your always-on AI assistant)'**
+  /// **'Sharing my 小蜗 stats! (xiaowozhushou.icu - your always-on AI assistant)'**
   String get shareStatsMessage;
 
   /// Share stats period: Today
@@ -6192,7 +6192,7 @@ abstract class AppLocalizations {
   /// Widget title for device promotion
   ///
   /// In en, this message translates to:
-  /// **'Get 小蜗 Device'**
+  /// **'Help & docs'**
   String get getOmiDevice;
 
   /// Loading overlay message when reloading memories
@@ -8250,7 +8250,7 @@ abstract class AppLocalizations {
   /// Link text to learn more about training
   ///
   /// In en, this message translates to:
-  /// **'Learn more at omi.me/training'**
+  /// **'Learn more at xiaowozhushou.icu/training'**
   String get learnMoreAtOmiTraining;
 
   /// Checkbox label for agreeing to contribute data
@@ -9351,10 +9351,10 @@ abstract class AppLocalizations {
   /// **'Additional Speech Sample Removed'**
   String get additionalSpeechSampleRemoved;
 
-  /// Consent message explaining how user data will be stored and used
+  /// Privacy consent body: data stays on this device unless the user activates a cloud provider for a service
   ///
   /// In en, this message translates to:
-  /// **'By continuing, your conversations, recordings, and personal information will be securely stored on our servers. Your audio recordings and transcripts are processed by third-party AI services — Deepgram for transcription and OpenAI for analysis — to provide you with AI-powered insights and enable all app features.'**
+  /// **'XiaoWo runs on this device. Conversations, recordings, and personal information stay on this device by default. Data is sent to a third party only when you activate a cloud provider for that service in Provider cards.'**
   String get consentDataMessage;
 
   /// Guidance on the empty Tasks tab: start a conversation to create a task.
@@ -9948,7 +9948,7 @@ abstract class AppLocalizations {
   /// Text shared when sharing wrapped images
   ///
   /// In en, this message translates to:
-  /// **'My 2025, remembered by 小蜗 ✨ omi.me/wrapped'**
+  /// **'My 2025, remembered by 小蜗 ✨ xiaowozhushou.icu/wrapped'**
   String get wrappedShareText;
 
   /// Error message when sharing fails
@@ -14442,13 +14442,13 @@ abstract class AppLocalizations {
   /// Pairing title for 小蜗 device
   ///
   /// In en, this message translates to:
-  /// **'Turn on 小蜗'**
+  /// **'Connect a Bluetooth device'**
   String get pairingTitleOmi;
 
   /// Instructions for turning on the 小蜗 pendant, in the connection guide.
   ///
   /// In en, this message translates to:
-  /// **'Press the button until 小蜗 vibrates. A red light means it\'s on and ready to pair.'**
+  /// **'Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.'**
   String get pairingDescOmi;
 
   /// Pairing title for 小蜗 DevKit
@@ -21624,13 +21624,13 @@ abstract class AppLocalizations {
   /// Title of the find-device screen after a scan ended with nothing found (Title Case).
   ///
   /// In en, this message translates to:
-  /// **'No 小蜗 Found'**
+  /// **'No Bluetooth device found'**
   String get findDeviceNoneTitle;
 
   /// One-line hint under 'No 小蜗 Found' on the find-device screen.
   ///
   /// In en, this message translates to:
-  /// **'Turn it on and hold it near your phone.'**
+  /// **'Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.'**
   String get findDeviceNoneMessage;
 
   /// Disclosure on the start-up failure screen that reveals the raw technical error for support.
@@ -22596,7 +22596,7 @@ abstract class AppLocalizations {
   /// Example question to send 小蜗; Sam is a person's name
   ///
   /// In en, this message translates to:
-  /// **'What did I promise Sam yesterday?'**
+  /// **'What did I promise 小蜗 yesterday?'**
   String get chatAppsTryPromise;
 
   /// Capability bullet
@@ -23268,7 +23268,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstCaptureOmi.
   ///
   /// In en, this message translates to:
-  /// **'I Have an 小蜗'**
+  /// **'Connect a Bluetooth device'**
   String get firstCaptureOmi;
 
   /// No description provided for @firstCapturePhone.
@@ -23286,25 +23286,25 @@ abstract class AppLocalizations {
   /// Onboarding device step title
   ///
   /// In en, this message translates to:
-  /// **'Connect your 小蜗'**
+  /// **'Connect your Bluetooth device'**
   String get firstCaptureConnectTitle;
 
   /// Onboarding device step description
   ///
   /// In en, this message translates to:
-  /// **'Pair your 小蜗 and it captures your conversations hands-free, all day.'**
+  /// **'小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.'**
   String get firstCaptureConnectDescription;
 
   /// Onboarding device step primary button
   ///
   /// In en, this message translates to:
-  /// **'Connect my 小蜗'**
+  /// **'Connect my device'**
   String get firstCaptureConnect;
 
   /// Onboarding device step secondary button, opens the store
   ///
   /// In en, this message translates to:
-  /// **'I don\'t have an 小蜗 yet'**
+  /// **'Help & docs'**
   String get firstCaptureNoDevice;
 
   /// No description provided for @firstCaptureSkip.
@@ -23418,13 +23418,13 @@ abstract class AppLocalizations {
   /// No description provided for @pairingNotFoundOrDropped.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.'**
+  /// **'Couldn\'t reach your device. Make sure it\'s on, in pairing mode, and close to your phone, then try again.'**
   String get pairingNotFoundOrDropped;
 
   /// No description provided for @pairingBondRecovery.
   ///
   /// In en, this message translates to:
-  /// **'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.'**
+  /// **'Forget the device in your phone’s Bluetooth settings, then try pairing again.'**
   String get pairingBondRecovery;
 
   /// No description provided for @pairingHowTo.
@@ -23646,7 +23646,7 @@ abstract class AppLocalizations {
   /// Activation slide illustration: example summary line
   ///
   /// In en, this message translates to:
-  /// **'Lunch with Sam, who\'s moving to Lisbon in June. You want to send the deck to your team by Friday and grab milk on the way home.'**
+  /// **'Lunch with 小蜗, who\'s moving to Lisbon in June. You want to send the deck to your team by Friday and grab milk on the way home.'**
   String get onboardingActDemoSummary;
 
   /// Activation slide illustration: example task
@@ -23664,7 +23664,7 @@ abstract class AppLocalizations {
   /// Activation slide illustration: example note title
   ///
   /// In en, this message translates to:
-  /// **'Lunch with Sam'**
+  /// **'Lunch with 小蜗'**
   String get onboardingActDemoTitle;
 
   /// Activation: line under the dictation title
@@ -23682,7 +23682,7 @@ abstract class AppLocalizations {
   /// Activation: faded example in the dictation card (casual tone; keep 'Remind me' so 小蜗 keeps it; Sam and Lisbon are example names)
   ///
   /// In en, this message translates to:
-  /// **'Just had lunch with Sam, she\'s moving to Lisbon in June! Remind me to send the deck to my team by Friday, and to grab milk on the way home.'**
+  /// **'Just had lunch with 小蜗, she\'s moving to Lisbon in June! Remind me to send the deck to my team by Friday, and to grab milk on the way home.'**
   String get onboardingActDictateExample;
 
   /// Activation: hint in the dictation bar next to the check button
@@ -23796,19 +23796,19 @@ abstract class AppLocalizations {
   /// Onboarding connect step title; 小蜗 is the brand name of the wearable
   ///
   /// In en, this message translates to:
-  /// **'Connect 小蜗'**
+  /// **'Connect a Bluetooth device'**
   String get onboardingConnectOmi;
 
   /// Connect 小蜗 onboarding step, under the title once an 小蜗 is found nearby
   ///
   /// In en, this message translates to:
-  /// **'Tap your 小蜗 to connect.'**
+  /// **'Tap your device to connect.'**
   String get onboardingConnectTapToConnect;
 
   /// Onboarding connect step: small prompt for people without their 小蜗 device
   ///
   /// In en, this message translates to:
-  /// **'Don\'t have your 小蜗 yet?'**
+  /// **'Need help connecting?'**
   String get onboardingNoOmiYet;
 
   /// Onboarding connect step: choice for people who have not ordered an 小蜗 device
@@ -25320,7 +25320,7 @@ abstract class AppLocalizations {
   /// Pocket onboarding arm: pairingPowerOnTitle
   ///
   /// In en, this message translates to:
-  /// **'Power on your 小蜗'**
+  /// **'Turn on your device'**
   String get pairingPowerOnTitle;
 
   /// Pocket onboarding arm: pairingPowerOnSubtitle
@@ -26268,7 +26268,7 @@ abstract class AppLocalizations {
   /// Privacy page - thankYouText
   ///
   /// In en, this message translates to:
-  /// **'Thank you for being a valued user of 小蜗. If you have any questions or concerns, feel free to reach out to us to team@basedhardware.com.'**
+  /// **'Thank you for being a valued user of 小蜗. If you have any questions or concerns, feel free to reach out to us to 1367557521@qq.com.'**
   String get thankYouText;
 
   /// Developer settings - knowledgeGraphDeleteDescription
@@ -27240,13 +27240,13 @@ abstract class AppLocalizations {
   /// Plans & Billing on an Android build that sells through Google Play, under the renewing plan of a reader who pays on omi.me (Stripe). The only action on the sheet is Cancel. Plain text, no link.
   ///
   /// In en, this message translates to:
-  /// **'Billed through omi.me. Cancel here anytime.'**
+  /// **'Billed through xiaowozhushou.icu. Cancel here anytime.'**
   String get playStripeBilledOnWeb;
 
   /// Plans & Billing on an Android build that sells through Google Play, under a cancel-pending plan billed on omi.me (Stripe), next to Resubscribe. Plain text, no link.
   ///
   /// In en, this message translates to:
-  /// **'Billed through omi.me.'**
+  /// **'Billed through xiaowozhushou.icu.'**
   String get playStripeBilledOnWebShort;
 
   /// Home row line under 'Your card was declined' on an Android build that sells through Google Play. Neutral: names no place or way to pay. plan = a product name such as Omi Pro.
@@ -27477,10 +27477,10 @@ abstract class AppLocalizations {
   /// **'Your conversations stay yours'**
   String get consentPromisesTitle;
 
-  /// Privacy promise on the consent step: user data is encrypted while sent and while stored.
+  /// Privacy promise on the consent step: conversations and recordings stay on the device, and data goes over HTTPS to cloud providers the user enables
   ///
   /// In en, this message translates to:
-  /// **'Encrypted in transit and at rest.'**
+  /// **'Conversations and recordings are stored on your device. When you enable cloud services, data is sent over HTTPS to the service providers you choose.'**
   String get consentPromiseEncrypted;
 
   /// Privacy promise on the consent step: the app's code is public.
@@ -27495,10 +27495,10 @@ abstract class AppLocalizations {
   /// **'Delete any conversation, or all your data, anytime.'**
   String get consentPromiseDeleteAnytime;
 
-  /// Privacy promise on the consent step: the third-party AI providers do not use the user's conversations to train their models.
+  /// Privacy promise on the consent step: XiaoWo does not train on conversations; enabled third-party cloud services are governed by their own privacy policies
   ///
   /// In en, this message translates to:
-  /// **'Our AI partners don\'t train their models on your conversations.'**
+  /// **'小蜗 does not use your conversations to train models. Whether a third-party cloud service you enable uses them for training is governed by that service\'s privacy policy.'**
   String get consentPromiseNoTraining;
 
   /// Warning on a first-run permission screen when the permission was denied before and can only be changed in the phone's Settings.
@@ -27528,7 +27528,7 @@ abstract class AppLocalizations {
   /// Example notification text shown in an illustration of a phone notification. Sam is a sample first name.
   ///
   /// In en, this message translates to:
-  /// **'Your chat with Sam: 3 follow-ups to send'**
+  /// **'Your chat with 小蜗: 3 follow-ups to send'**
   String get permissionPrimingNotificationsSample;
 
   /// Title of the first-run screen that asks to allow location access.
@@ -27552,7 +27552,7 @@ abstract class AppLocalizations {
   /// Example label in an illustration: a conversation title and the place it happened. Sam is a sample first name.
   ///
   /// In en, this message translates to:
-  /// **'Coffee with Sam · Downtown'**
+  /// **'Coffee with 小蜗 · Downtown'**
   String get permissionPrimingLocationSample;
 
   /// Title of the first-run Android screen that asks to allow background activity.
@@ -27570,13 +27570,13 @@ abstract class AppLocalizations {
   /// Title of the pairing screen while the phone looks for the 小蜗 device.
   ///
   /// In en, this message translates to:
-  /// **'Hold 小蜗 close to your phone'**
+  /// **'Keep the device close to your phone'**
   String get pairingHoldCloseTitle;
 
   /// Status on the pairing screen while the system accessory picker is opening.
   ///
   /// In en, this message translates to:
-  /// **'Looking for your 小蜗…'**
+  /// **'Looking for Bluetooth devices…'**
   String get pairingLookingForOmi;
 
   /// Status on the pairing screen after the user picked their 小蜗, while it connects.
@@ -27600,7 +27600,7 @@ abstract class AppLocalizations {
   /// Title on the pairing screen once the 小蜗 device is connected.
   ///
   /// In en, this message translates to:
-  /// **'Your 小蜗 is ready'**
+  /// **'Your device is ready'**
   String get pairingReadyTitle;
 
   /// Status pill on the first-run recording step when audio comes from the 小蜗 wearable.
@@ -27942,19 +27942,19 @@ abstract class AppLocalizations {
   /// Step 1 of 3 on the 'Turn on 小蜗' onboarding screen, before pairing: how to switch the 小蜗 pendant on.
   ///
   /// In en, this message translates to:
-  /// **'Press the button until 小蜗 vibrates.'**
+  /// **'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.'**
   String get pairingWakeStepPress;
 
   /// Step 2 of 3 on the 'Turn on 小蜗' screen: the pendant's light turns red when it is on but not yet connected to a phone. Reassures users that red is expected, not an error.
   ///
   /// In en, this message translates to:
-  /// **'Look for a red light, steady or blinking. Red means it\'s on and ready to pair. Already red? You\'re set.'**
+  /// **'小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.'**
   String get pairingWakeStepLight;
 
   /// Step 3 of 3 on the 'Turn on 小蜗' screen. 'Continue' is the button below.
   ///
   /// In en, this message translates to:
-  /// **'Keep it next to your phone, then tap Continue.'**
+  /// **'Keep the device close to your phone, then tap Continue and pick it from the list.'**
   String get pairingWakeStepClose;
 
   /// Button on the pairing screen when the picked device did not connect (or is taking long): opens the system device picker again so the user can pick another device.
@@ -28020,7 +28020,7 @@ abstract class AppLocalizations {
   /// Pairing help: how to switch the pendant on.
   ///
   /// In en, this message translates to:
-  /// **'Turn on: press the button until 小蜗 vibrates.'**
+  /// **'Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.'**
   String get pairingHelpTurnOn;
 
   /// Pairing help: how to switch the pendant off.
@@ -28044,13 +28044,13 @@ abstract class AppLocalizations {
   /// Pairing help tip.
   ///
   /// In en, this message translates to:
-  /// **'Keep 小蜗 right next to your phone, with Bluetooth on.'**
+  /// **'Keep the device right next to your phone, with Bluetooth on.'**
   String get pairingHelpKeepClose;
 
   /// Pairing help tip.
   ///
   /// In en, this message translates to:
-  /// **'Turn 小蜗 off and on again, then try again.'**
+  /// **'Turn the device off and on again, then try again.'**
   String get pairingHelpRestart;
 
   /// Link at the bottom of the 小蜗 pairing help sheet that opens the list of every supported wearable (other brands).
@@ -29168,6 +29168,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Semantic search needs the on-device embedding model. Download it in Provider Cards.'**
   String get searchSemanticModelMissing;
+
+  /// Settings section title for sensitive personal information consent management
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive Information Consent'**
+  String get sensitiveConsentSectionTitle;
+
+  /// Settings section subtitle describing sensitive consent management
+  ///
+  /// In en, this message translates to:
+  /// **'Review and manage separate consent for location, voiceprint, health, contacts, screen reading, and reminders.'**
+  String get sensitiveConsentSectionSubtitle;
+
+  /// Page title for sensitive personal information consent management
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive Information Consent'**
+  String get sensitiveConsentPageTitle;
+
+  /// Intro text on the sensitive consent management page
+  ///
+  /// In en, this message translates to:
+  /// **'The features below process your sensitive personal information. We process it only after your separate consent; declining or withdrawing consent does not affect your use of other features. You can review consent status here and withdraw at any time.'**
+  String get sensitiveConsentPageIntro;
+
+  /// Consent status subtitle showing when consent was granted; time is a formatted local timestamp
+  ///
+  /// In en, this message translates to:
+  /// **'Consented on {time}'**
+  String sensitiveConsentGrantedAt(String time);
+
+  /// Consent status subtitle when consent has not been granted
+  ///
+  /// In en, this message translates to:
+  /// **'Not consented'**
+  String get sensitiveConsentNotGranted;
+
+  /// Settings row action label to grant consent
+  ///
+  /// In en, this message translates to:
+  /// **'Consent'**
+  String get sensitiveConsentGrant;
+
+  /// Settings row action label to withdraw consent
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get sensitiveConsentWithdraw;
+
+  /// Confirmation title before withdrawing sensitive consent
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw consent?'**
+  String get sensitiveConsentWithdrawTitle;
+
+  /// Confirmation message before withdrawing sensitive consent; name is the sensitive information category
+  ///
+  /// In en, this message translates to:
+  /// **'After withdrawal, 小蜗 will stop processing your {name}. Using the related feature again will require your separate consent.'**
+  String sensitiveConsentWithdrawMessage(String name);
+
+  /// Toast after sensitive consent is withdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'Consent withdrawn'**
+  String get sensitiveConsentWithdrawn;
+
+  /// Button label to agree in the sensitive consent dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Agree'**
+  String get sensitiveConsentAgree;
+
+  /// Button label to decline in the sensitive consent dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get sensitiveConsentDecline;
+
+  /// Checkbox label in the separate consent dialog for sensitive personal information
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and understood the above and consent to 小蜗 processing this sensitive personal information.'**
+  String get sensitiveConsentCheckbox;
+
+  /// Message shown when the user declines sensitive consent
+  ///
+  /// In en, this message translates to:
+  /// **'Your separate consent is required to use this feature.'**
+  String get sensitiveConsentRequiredMessage;
+
+  /// Title of the separate consent dialog; name is the sensitive information category
+  ///
+  /// In en, this message translates to:
+  /// **'Separate consent for {name}'**
+  String sensitiveConsentDialogTitle(String name);
+
+  /// Sensitive information category name: location
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get sensitiveConsentItemLocationTitle;
+
+  /// Separate consent notice for location: necessity, purpose, impact, safeguards, refusal and withdrawal
+  ///
+  /// In en, this message translates to:
+  /// **'To label where a conversation took place, 小蜗 needs your approximate location (about 100 m accuracy), obtained only in the foreground while location permission is enabled. Location information is sensitive personal information; we process it only with your consent and store it on your device. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.'**
+  String get sensitiveConsentItemLocationBody;
+
+  /// Sensitive information category name: voiceprint
+  ///
+  /// In en, this message translates to:
+  /// **'Voiceprint'**
+  String get sensitiveConsentItemVoiceprintTitle;
+
+  /// Separate consent notice for voiceprint: necessity, purpose, impact, safeguards, refusal and withdrawal
+  ///
+  /// In en, this message translates to:
+  /// **'To recognize your voice on-device and enable voice wake, 小蜗 needs to record your voice and extract voice features; the voiceprint model stays on your device. Voiceprint information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.'**
+  String get sensitiveConsentItemVoiceprintBody;
+
+  /// Sensitive information category name: health
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get sensitiveConsentItemHealthTitle;
+
+  /// Separate consent notice for health data: necessity, purpose, impact, safeguards, refusal and withdrawal
+  ///
+  /// In en, this message translates to:
+  /// **'To answer health questions you initiate, 小蜗 reads steps, walking and running distance, active energy, heart rate, sleep, and workouts from Apple Health and never writes to Apple Health. Health information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.'**
+  String get sensitiveConsentItemHealthBody;
+
+  /// Sensitive information category name: contacts
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get sensitiveConsentItemContactsTitle;
+
+  /// Separate consent notice for contacts: necessity, purpose, impact, safeguards, refusal and withdrawal
+  ///
+  /// In en, this message translates to:
+  /// **'To share a conversation with a contact you choose, call a contact, or look up a contact when you ask, 小蜗 reads contact names and phone numbers from your address book. Contacts information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.'**
+  String get sensitiveConsentItemContactsBody;
+
+  /// Sensitive information category name: screen reading
+  ///
+  /// In en, this message translates to:
+  /// **'Screen Reading'**
+  String get sensitiveConsentItemScreenReadingTitle;
+
+  /// Separate consent notice for screen reading via accessibility service: necessity, purpose, impact, safeguards, refusal and withdrawal
+  ///
+  /// In en, this message translates to:
+  /// **'To answer your question about what is on the current screen, 小蜗 needs the system accessibility service to read visible text and control information on the current screen only when you actively ask. Screen content may contain sensitive personal information; we read it on demand, do not store the raw screen content, and do not collect input content. Screen reading is sensitive personal information processing; we do it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local processing, access control, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent, and also turn off the accessibility service in system settings.'**
+  String get sensitiveConsentItemScreenReadingBody;
+
+  /// Sensitive information category name: reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get sensitiveConsentItemRemindersTitle;
+
+  /// Separate consent notice for reminders: necessity, purpose, impact, safeguards, refusal and withdrawal
+  ///
+  /// In en, this message translates to:
+  /// **'To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.'**
+  String get sensitiveConsentItemRemindersBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

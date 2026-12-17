@@ -14,6 +14,7 @@ import 'package:omi/pages/phone_calls/phone_setup_intro_page.dart';
 import 'package:omi/pages/settings/phone_call_settings_page.dart';
 import 'package:omi/providers/phone_call_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/other/temp.dart';
@@ -34,14 +35,15 @@ class _PhoneCallsPageState extends State<PhoneCallsPage> with SingleTickerProvid
   List<Contact> _filteredContacts = [];
   bool _loadingContacts = true;
   bool _permissionDenied = false;
+  bool _consentRequired = false;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
-    _loadContacts();
     PlatformManager.instance.analytics.phoneCallPageOpened();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _loadContacts();
       context.read<PhoneCallProvider>().loadVerifiedNumbers();
     });
   }
@@ -56,6 +58,22 @@ class _PhoneCallsPageState extends State<PhoneCallsPage> with SingleTickerProvid
 
   Future<void> _loadContacts() async {
     try {
+      final consentGranted = await SensitiveConsentService.instance.ensureConsent(
+        context,
+        SensitiveInfoType.contacts,
+      );
+      if (!mounted) return;
+      if (!consentGranted) {
+        setState(() {
+          _permissionDenied = true;
+          _consentRequired = true;
+          _loadingContacts = false;
+        });
+        return;
+      }
+      setState(() {
+        _consentRequired = false;
+      });
       final status = await FlutterContacts.permissions.request(PermissionType.read);
       if (!mounted) return;
       if (status != PermissionStatus.granted && status != PermissionStatus.limited) {
@@ -195,6 +213,18 @@ class _PhoneCallsPageState extends State<PhoneCallsPage> with SingleTickerProvid
   }
 
   Widget _buildContactsTab() {
+    if (_consentRequired) {
+      return OmiEmptyState(
+        icon: Icons.privacy_tip_outlined,
+        title: context.l10n.sensitiveConsentRequiredMessage,
+        action: OmiButton(
+          label: context.l10n.sensitiveConsentGrant,
+          size: OmiButtonSize.compact,
+          onPressed: _loadContacts,
+        ),
+      );
+    }
+
     if (_permissionDenied) {
       return OmiEmptyState(
         icon: Icons.contacts_outlined,
@@ -204,6 +234,11 @@ class _PhoneCallsPageState extends State<PhoneCallsPage> with SingleTickerProvid
           label: context.l10n.phoneAllow,
           size: OmiButtonSize.compact,
           onPressed: () async {
+            final consentGranted = await SensitiveConsentService.instance.ensureConsent(
+              context,
+              SensitiveInfoType.contacts,
+            );
+            if (!mounted || !consentGranted) return;
             var status = await Permission.contacts.status;
             if (status.isPermanentlyDenied || status.isDenied) {
               await openAppSettings();

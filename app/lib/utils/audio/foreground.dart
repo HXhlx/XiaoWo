@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 
 import 'package:omi/services/capture/conversation_location_capture.dart';
-import 'package:omi/services/capture/location_types.dart';
+
 import 'package:omi/utils/audio/background_location_cadence.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/notification_channel_strings.dart';

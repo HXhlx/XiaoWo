@@ -769,7 +769,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "Connect your 小蜗 device to access\ndevice settings and customization",
+    "connectDeviceMessage": "Connect your headphones, hearing aid, or cochlear implant to use device settings and customization",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -1021,7 +1021,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "Sharing my 小蜗 stats! (omi.me - your always-on AI assistant)",
+    "shareStatsMessage": "Sharing my 小蜗 stats! (xiaowozhushou.icu - your always-on AI assistant)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -3757,7 +3757,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "Get 小蜗 Device",
+    "getOmiDevice": "Help & docs",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -5045,7 +5045,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "Learn more at omi.me/training",
+    "learnMoreAtOmiTraining": "Learn more at xiaowozhushou.icu/training",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -5902,9 +5902,9 @@
     "@additionalSpeechSampleRemoved": {
         "description": "Confirmation message when an additional speech sample is deleted"
     },
-    "consentDataMessage": "By continuing, your conversations, recordings, and personal information will be securely stored on our servers. Your audio recordings and transcripts are processed by third-party AI services — Deepgram for transcription and OpenAI for analysis — to provide you with AI-powered insights and enable all app features.",
+    "consentDataMessage": "XiaoWo runs on this device. Conversations, recordings, and personal information stay on this device by default. Data is sent to a third party only when you activate a cloud provider for that service in Provider cards.",
     "@consentDataMessage": {
-        "description": "Consent message explaining how user data will be stored and used"
+        "description": "Privacy consent body: data stays on this device unless the user activates a cloud provider for a service"
     },
     "tasksEmptyStateMessage": "Start a conversation to create a task.",
     "@tasksEmptyStateMessage": {
@@ -6349,7 +6349,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "My 2025, remembered by 小蜗 ✨ omi.me/wrapped",
+    "wrappedShareText": "My 2025, remembered by 小蜗 ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -9489,11 +9489,11 @@
     "pairNewDevice": "Pair new device",
     "dontSeeYourDevice": "Don't see your device?",
     "reportAnIssue": "Report an Issue",
-    "pairingTitleOmi": "Turn on 小蜗",
+    "pairingTitleOmi": "Connect a Bluetooth device",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "Press the button until 小蜗 vibrates. A red light means it's on and ready to pair.",
+    "pairingDescOmi": "Turn on Bluetooth on your headphones, hearing aid, or cochlear implant and put it in pairing mode.",
     "@pairingDescOmi": {
         "description": "Instructions for turning on the 小蜗 pendant, in the connection guide."
     },
@@ -14470,11 +14470,11 @@
             }
         }
     },
-    "findDeviceNoneTitle": "No 小蜗 Found",
+    "findDeviceNoneTitle": "No Bluetooth device found",
     "@findDeviceNoneTitle": {
         "description": "Title of the find-device screen after a scan ended with nothing found (Title Case)."
     },
-    "findDeviceNoneMessage": "Turn it on and hold it near your phone.",
+    "findDeviceNoneMessage": "Put your headphones, hearing aid, or cochlear implant in pairing mode and keep it near your phone.",
     "@findDeviceNoneMessage": {
         "description": "One-line hint under 'No 小蜗 Found' on the find-device screen."
     },
@@ -15192,7 +15192,7 @@
         "description": "Setting subtitle"
     },
     "chatAppsCouldNotOpen": "Couldn't open {app}. Make sure it's installed and try again.",
-    "chatAppsTryPromise": "What did I promise Sam yesterday?",
+    "chatAppsTryPromise": "What did I promise 小蜗 yesterday?",
     "chatAppsDoesSave": "Saves memories and manages your tasks",
     "@chatAppsOnTheList": {
         "description": "Chip/button after the person asked to be notified about WhatsApp"
@@ -15806,22 +15806,22 @@
     },
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Connect a Bluetooth device",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "Connect your 小蜗",
+    "firstCaptureConnectTitle": "Connect your Bluetooth device",
     "@firstCaptureConnectTitle": {
         "description": "Onboarding device step title"
     },
-    "firstCaptureConnectDescription": "Pair your 小蜗 and it captures your conversations hands-free, all day.",
+    "firstCaptureConnectDescription": "小蜗 is a standalone app. Connect your headphones, hearing aid, or cochlear implant over Bluetooth and it captures your conversations hands-free, all day.",
     "@firstCaptureConnectDescription": {
         "description": "Onboarding device step description"
     },
-    "firstCaptureConnect": "Connect my 小蜗",
+    "firstCaptureConnect": "Connect my device",
     "@firstCaptureConnect": {
         "description": "Onboarding device step primary button"
     },
-    "firstCaptureNoDevice": "I don't have an 小蜗 yet",
+    "firstCaptureNoDevice": "Help & docs",
     "@firstCaptureNoDevice": {
         "description": "Onboarding device step secondary button, opens the store"
     },
@@ -15843,8 +15843,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "Couldn't reach your device. Make sure it's on, in pairing mode, and close to your phone, then try again.",
+    "pairingBondRecovery": "Forget the device in your phone’s Bluetooth settings, then try pairing again.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -15999,7 +15999,7 @@
             }
         }
     },
-    "onboardingActDemoSummary": "Lunch with Sam, who's moving to Lisbon in June. You want to send the deck to your team by Friday and grab milk on the way home.",
+    "onboardingActDemoSummary": "Lunch with 小蜗, who's moving to Lisbon in June. You want to send the deck to your team by Friday and grab milk on the way home.",
     "@onboardingActDemoSummary": {
         "description": "Activation slide illustration: example summary line"
     },
@@ -16011,7 +16011,7 @@
     "@onboardingActDemoTask2": {
         "description": "Activation slide illustration: example task"
     },
-    "onboardingActDemoTitle": "Lunch with Sam",
+    "onboardingActDemoTitle": "Lunch with 小蜗",
     "@onboardingActDemoTitle": {
         "description": "Activation slide illustration: example note title"
     },
@@ -16023,7 +16023,7 @@
     "@onboardingActDictateBodyOmi": {
         "description": "Onboarding dictation subtitle when the words come from the connected 小蜗"
     },
-    "onboardingActDictateExample": "Just had lunch with Sam, she's moving to Lisbon in June! Remind me to send the deck to my team by Friday, and to grab milk on the way home.",
+    "onboardingActDictateExample": "Just had lunch with 小蜗, she's moving to Lisbon in June! Remind me to send the deck to my team by Friday, and to grab milk on the way home.",
     "@onboardingActDictateExample": {
         "description": "Activation: faded example in the dictation card (casual tone; keep 'Remind me' so 小蜗 keeps it; Sam and Lisbon are example names)"
     },
@@ -16099,15 +16099,15 @@
     "@onboardingActYourWords": {
         "description": "Activation: fallback label when no summary could be made"
     },
-    "onboardingConnectOmi": "Connect 小蜗",
+    "onboardingConnectOmi": "Connect a Bluetooth device",
     "@onboardingConnectOmi": {
         "description": "Onboarding connect step title; 小蜗 is the brand name of the wearable"
     },
-    "onboardingConnectTapToConnect": "Tap your 小蜗 to connect.",
+    "onboardingConnectTapToConnect": "Tap your device to connect.",
     "@onboardingConnectTapToConnect": {
         "description": "Connect 小蜗 onboarding step, under the title once an 小蜗 is found nearby"
     },
-    "onboardingNoOmiYet": "Don't have your 小蜗 yet?",
+    "onboardingNoOmiYet": "Need help connecting?",
     "@onboardingNoOmiYet": {
         "description": "Onboarding connect step: small prompt for people without their 小蜗 device"
     },
@@ -17383,7 +17383,7 @@
     "@deviceOnboardingPressAgainHint": {
         "description": "Device walkthrough, Ask 小蜗 step: PressAgainHint"
     },
-    "pairingPowerOnTitle": "Power on your 小蜗",
+    "pairingPowerOnTitle": "Turn on your device",
     "@pairingPowerOnTitle": {
         "description": "Pocket onboarding arm: pairingPowerOnTitle"
     },
@@ -18155,7 +18155,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "Thank you for being a valued user of 小蜗. If you have any questions or concerns, feel free to reach out to us to team@basedhardware.com.",
+    "thankYouText": "Thank you for being a valued user of 小蜗. If you have any questions or concerns, feel free to reach out to us to 1367557521@qq.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -18921,11 +18921,11 @@
             }
         }
     },
-    "playStripeBilledOnWeb": "Billed through omi.me. Cancel here anytime.",
+    "playStripeBilledOnWeb": "Billed through xiaowozhushou.icu. Cancel here anytime.",
     "@playStripeBilledOnWeb": {
         "description": "Plans & Billing on an Android build that sells through Google Play, under the renewing plan of a reader who pays on omi.me (Stripe). The only action on the sheet is Cancel. Plain text, no link."
     },
-    "playStripeBilledOnWebShort": "Billed through omi.me.",
+    "playStripeBilledOnWebShort": "Billed through xiaowozhushou.icu.",
     "@playStripeBilledOnWebShort": {
         "description": "Plans & Billing on an Android build that sells through Google Play, under a cancel-pending plan billed on omi.me (Stripe), next to Resubscribe. Plain text, no link."
     },
@@ -19136,9 +19136,9 @@
     "@consentPromisesTitle": {
         "description": "Title of the first-run data and privacy consent step, above four short privacy promises."
     },
-    "consentPromiseEncrypted": "Encrypted in transit and at rest.",
+    "consentPromiseEncrypted": "Conversations and recordings are stored on your device. When you enable cloud services, data is sent over HTTPS to the service providers you choose.",
     "@consentPromiseEncrypted": {
-        "description": "Privacy promise on the consent step: user data is encrypted while sent and while stored."
+        "description": "Privacy promise on the consent step: conversations and recordings stay on the device, and data goes over HTTPS to cloud providers the user enables"
     },
     "consentPromiseOpenSource": "小蜗 is open source, so anyone can check what it does.",
     "@consentPromiseOpenSource": {
@@ -19148,9 +19148,9 @@
     "@consentPromiseDeleteAnytime": {
         "description": "Privacy promise on the consent step: the user can delete conversations or all their data from the app."
     },
-    "consentPromiseNoTraining": "Our AI partners don't train their models on your conversations.",
+    "consentPromiseNoTraining": "小蜗 does not use your conversations to train models. Whether a third-party cloud service you enable uses them for training is governed by that service's privacy policy.",
     "@consentPromiseNoTraining": {
-        "description": "Privacy promise on the consent step: the third-party AI providers do not use the user's conversations to train their models."
+        "description": "Privacy promise on the consent step: XiaoWo does not train on conversations; enabled third-party cloud services are governed by their own privacy policies"
     },
     "permissionPrimingBlocked": "This is turned off in Settings. Turn it on there to use it.",
     "@permissionPrimingBlocked": {
@@ -19168,7 +19168,7 @@
     "@permissionPrimingNotificationsCta": {
         "description": "Button on the first-run notifications screen that opens the system permission prompt."
     },
-    "permissionPrimingNotificationsSample": "Your chat with Sam: 3 follow-ups to send",
+    "permissionPrimingNotificationsSample": "Your chat with 小蜗: 3 follow-ups to send",
     "@permissionPrimingNotificationsSample": {
         "description": "Example notification text shown in an illustration of a phone notification. Sam is a sample first name."
     },
@@ -19184,7 +19184,7 @@
     "@permissionPrimingLocationCta": {
         "description": "Button on the first-run location screen that opens the system permission prompt."
     },
-    "permissionPrimingLocationSample": "Coffee with Sam · Downtown",
+    "permissionPrimingLocationSample": "Coffee with 小蜗 · Downtown",
     "@permissionPrimingLocationSample": {
         "description": "Example label in an illustration: a conversation title and the place it happened. Sam is a sample first name."
     },
@@ -19196,11 +19196,11 @@
     "@pairingHavingTrouble": {
         "description": "Button on the pairing screens that opens the connection guide."
     },
-    "pairingHoldCloseTitle": "Hold 小蜗 close to your phone",
+    "pairingHoldCloseTitle": "Keep the device close to your phone",
     "@pairingHoldCloseTitle": {
         "description": "Title of the pairing screen while the phone looks for the 小蜗 device."
     },
-    "pairingLookingForOmi": "Looking for your 小蜗…",
+    "pairingLookingForOmi": "Looking for Bluetooth devices…",
     "@pairingLookingForOmi": {
         "description": "Status on the pairing screen while the system accessory picker is opening."
     },
@@ -19216,7 +19216,7 @@
     "@pairingPickerClosed": {
         "description": "Status on the pairing screen after the user closed the system accessory picker without choosing a device."
     },
-    "pairingReadyTitle": "Your 小蜗 is ready",
+    "pairingReadyTitle": "Your device is ready",
     "@pairingReadyTitle": {
         "description": "Title on the pairing screen once the 小蜗 device is connected."
     },
@@ -19509,15 +19509,15 @@
     "@deviceOnboardingDoubleTapMute": {
         "description": "Option on the device tour's double-tap screen and its summary: double-tapping the 小蜗 mutes or unmutes the microphone."
     },
-    "pairingWakeStepPress": "Press the button until 小蜗 vibrates.",
+    "pairingWakeStepPress": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
     "@pairingWakeStepPress": {
         "description": "Step 1 of 3 on the 'Turn on 小蜗' onboarding screen, before pairing: how to switch the 小蜗 pendant on."
     },
-    "pairingWakeStepLight": "Look for a red light, steady or blinking. Red means it's on and ready to pair. Already red? You're set.",
+    "pairingWakeStepLight": "小蜗 is a standalone app: it connects over Bluetooth, with no separate 小蜗 hardware to buy.",
     "@pairingWakeStepLight": {
         "description": "Step 2 of 3 on the 'Turn on 小蜗' screen: the pendant's light turns red when it is on but not yet connected to a phone. Reassures users that red is expected, not an error."
     },
-    "pairingWakeStepClose": "Keep it next to your phone, then tap Continue.",
+    "pairingWakeStepClose": "Keep the device close to your phone, then tap Continue and pick it from the list.",
     "@pairingWakeStepClose": {
         "description": "Step 3 of 3 on the 'Turn on 小蜗' screen. 'Continue' is the button below."
     },
@@ -19561,7 +19561,7 @@
     "@pairingHelpPowerTitle": {
         "description": "Section heading in the pairing help sheet."
     },
-    "pairingHelpTurnOn": "Turn on: press the button until 小蜗 vibrates.",
+    "pairingHelpTurnOn": "Turn on your headphones, hearing aid, or cochlear implant and put it in Bluetooth pairing mode.",
     "@pairingHelpTurnOn": {
         "description": "Pairing help: how to switch the pendant on."
     },
@@ -19577,11 +19577,11 @@
     "@pairingHelpStillTitle": {
         "description": "Section heading in the pairing help sheet."
     },
-    "pairingHelpKeepClose": "Keep 小蜗 right next to your phone, with Bluetooth on.",
+    "pairingHelpKeepClose": "Keep the device right next to your phone, with Bluetooth on.",
     "@pairingHelpKeepClose": {
         "description": "Pairing help tip."
     },
-    "pairingHelpRestart": "Turn 小蜗 off and on again, then try again.",
+    "pairingHelpRestart": "Turn the device off and on again, then try again.",
     "@pairingHelpRestart": {
         "description": "Pairing help tip."
     },
@@ -20391,5 +20391,132 @@
     "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards.",
     "@searchSemanticModelMissing": {
         "description": "Shown when chat search falls back to keywords because the local-embed model is not installed"
+    },
+    "sensitiveConsentSectionTitle": "Sensitive Information Consent",
+    "@sensitiveConsentSectionTitle": {
+        "description": "Settings section title for sensitive personal information consent management"
+    },
+    "sensitiveConsentSectionSubtitle": "Review and manage separate consent for location, voiceprint, health, contacts, screen reading, and reminders.",
+    "@sensitiveConsentSectionSubtitle": {
+        "description": "Settings section subtitle describing sensitive consent management"
+    },
+    "sensitiveConsentPageTitle": "Sensitive Information Consent",
+    "@sensitiveConsentPageTitle": {
+        "description": "Page title for sensitive personal information consent management"
+    },
+    "sensitiveConsentPageIntro": "The features below process your sensitive personal information. We process it only after your separate consent; declining or withdrawing consent does not affect your use of other features. You can review consent status here and withdraw at any time.",
+    "@sensitiveConsentPageIntro": {
+        "description": "Intro text on the sensitive consent management page"
+    },
+    "sensitiveConsentGrantedAt": "Consented on {time}",
+    "@sensitiveConsentGrantedAt": {
+        "description": "Consent status subtitle showing when consent was granted; time is a formatted local timestamp",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "sensitiveConsentNotGranted": "Not consented",
+    "@sensitiveConsentNotGranted": {
+        "description": "Consent status subtitle when consent has not been granted"
+    },
+    "sensitiveConsentGrant": "Consent",
+    "@sensitiveConsentGrant": {
+        "description": "Settings row action label to grant consent"
+    },
+    "sensitiveConsentWithdraw": "Withdraw",
+    "@sensitiveConsentWithdraw": {
+        "description": "Settings row action label to withdraw consent"
+    },
+    "sensitiveConsentWithdrawTitle": "Withdraw consent?",
+    "@sensitiveConsentWithdrawTitle": {
+        "description": "Confirmation title before withdrawing sensitive consent"
+    },
+    "sensitiveConsentWithdrawMessage": "After withdrawal, 小蜗 will stop processing your {name}. Using the related feature again will require your separate consent.",
+    "@sensitiveConsentWithdrawMessage": {
+        "description": "Confirmation message before withdrawing sensitive consent; name is the sensitive information category",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "sensitiveConsentWithdrawn": "Consent withdrawn",
+    "@sensitiveConsentWithdrawn": {
+        "description": "Toast after sensitive consent is withdrawn"
+    },
+    "sensitiveConsentAgree": "Agree",
+    "@sensitiveConsentAgree": {
+        "description": "Button label to agree in the sensitive consent dialog"
+    },
+    "sensitiveConsentDecline": "Not now",
+    "@sensitiveConsentDecline": {
+        "description": "Button label to decline in the sensitive consent dialog"
+    },
+    "sensitiveConsentCheckbox": "I have read and understood the above and consent to 小蜗 processing this sensitive personal information.",
+    "@sensitiveConsentCheckbox": {
+        "description": "Checkbox label in the separate consent dialog for sensitive personal information"
+    },
+    "sensitiveConsentRequiredMessage": "Your separate consent is required to use this feature.",
+    "@sensitiveConsentRequiredMessage": {
+        "description": "Message shown when the user declines sensitive consent"
+    },
+    "sensitiveConsentDialogTitle": "Separate consent for {name}",
+    "@sensitiveConsentDialogTitle": {
+        "description": "Title of the separate consent dialog; name is the sensitive information category",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "sensitiveConsentItemLocationTitle": "Location",
+    "@sensitiveConsentItemLocationTitle": {
+        "description": "Sensitive information category name: location"
+    },
+    "sensitiveConsentItemLocationBody": "To label where a conversation took place, 小蜗 needs your approximate location (about 100 m accuracy), obtained only in the foreground while location permission is enabled. Location information is sensitive personal information; we process it only with your consent and store it on your device. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemLocationBody": {
+        "description": "Separate consent notice for location: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemVoiceprintTitle": "Voiceprint",
+    "@sensitiveConsentItemVoiceprintTitle": {
+        "description": "Sensitive information category name: voiceprint"
+    },
+    "sensitiveConsentItemVoiceprintBody": "To recognize your voice on-device and enable voice wake, 小蜗 needs to record your voice and extract voice features; the voiceprint model stays on your device. Voiceprint information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemVoiceprintBody": {
+        "description": "Separate consent notice for voiceprint: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemHealthTitle": "Health",
+    "@sensitiveConsentItemHealthTitle": {
+        "description": "Sensitive information category name: health"
+    },
+    "sensitiveConsentItemHealthBody": "To answer health questions you initiate, 小蜗 reads steps, walking and running distance, active energy, heart rate, sleep, and workouts from Apple Health and never writes to Apple Health. Health information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemHealthBody": {
+        "description": "Separate consent notice for health data: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemContactsTitle": "Contacts",
+    "@sensitiveConsentItemContactsTitle": {
+        "description": "Sensitive information category name: contacts"
+    },
+    "sensitiveConsentItemContactsBody": "To share a conversation with a contact you choose, call a contact, or look up a contact when you ask, 小蜗 reads contact names and phone numbers from your address book. Contacts information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemContactsBody": {
+        "description": "Separate consent notice for contacts: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemScreenReadingTitle": "Screen Reading",
+    "@sensitiveConsentItemScreenReadingTitle": {
+        "description": "Sensitive information category name: screen reading"
+    },
+    "sensitiveConsentItemScreenReadingBody": "To answer your question about what is on the current screen, 小蜗 needs the system accessibility service to read visible text and control information on the current screen only when you actively ask. Screen content may contain sensitive personal information; we read it on demand, do not store the raw screen content, and do not collect input content. Screen reading is sensitive personal information processing; we do it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local processing, access control, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent, and also turn off the accessibility service in system settings.",
+    "@sensitiveConsentItemScreenReadingBody": {
+        "description": "Separate consent notice for screen reading via accessibility service: necessity, purpose, impact, safeguards, refusal and withdrawal"
+    },
+    "sensitiveConsentItemRemindersTitle": "Reminders",
+    "@sensitiveConsentItemRemindersTitle": {
+        "description": "Sensitive information category name: reminders"
+    },
+    "sensitiveConsentItemRemindersBody": "To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "@sensitiveConsentItemRemindersBody": {
+        "description": "Separate consent notice for reminders: necessity, purpose, impact, safeguards, refusal and withdrawal"
     }
 }

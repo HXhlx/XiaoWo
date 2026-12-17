@@ -569,7 +569,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deviceNotConnected => '기기가 연결되지 않음';
 
   @override
-  String get connectDeviceMessage => '小蜗 기기를 연결하여\n기기 설정 및 사용자 지정에 접근하세요';
+  String get connectDeviceMessage => '헤드폰, 보청기 또는 인공 와우를 연결하여 기기 설정과 사용자 지정을 이용하세요';
 
   @override
   String get deviceInfoSection => '기기 정보';
@@ -750,7 +750,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get upgrade => '업그레이드';
 
   @override
-  String get shareStatsMessage => '내 小蜗 통계를 공유합니다! (omi.me - 항상 켜져 있는 AI 어시스턴트)';
+  String get shareStatsMessage => '내 小蜗 통계를 공유합니다! (xiaowozhushou.icu - 항상 켜져 있는 AI 어시스턴트)';
 
   @override
   String get sharePeriodToday => '오늘 Omi는:';
@@ -3147,7 +3147,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get upgradeToPro => 'Omi Pro로 업그레이드';
 
   @override
-  String get getOmiDevice => '小蜗 장치 받기';
+  String get getOmiDevice => '도움말 및 문서';
 
   @override
   String get loadingMemories => '추억 로드 중…';
@@ -4248,7 +4248,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trainingDataBullets => '• 여러분의 데이터는 AI 모델 개선에 도움이 돼요\n• 민감하지 않은 데이터만 공유돼요';
 
   @override
-  String get learnMoreAtOmiTraining => 'omi.me/training에서 자세히 알아보기';
+  String get learnMoreAtOmiTraining => 'xiaowozhushou.icu/training에서 자세히 알아보기';
 
   @override
   String get agreeToContributeData => 'AI 훈련을 위해 데이터를 제공하는 것에 대해 이해하고 동의합니다';
@@ -4846,7 +4846,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get consentDataMessage =>
-      '계속하면 대화, 녹음 및 개인 정보가 서버에 안전하게 저장됩니다. 오디오 녹음 및 텍스트 변환은 제3자 AI 서비스(전사를 위한 Deepgram 및 분석을 위한 OpenAI 포함)에 의해 처리되어 AI 기반 인사이트를 제공하고 모든 앱 기능을 활성화합니다.';
+      'XiaoWo는 이 기기에서 실행됩니다. 대화, 녹음, 개인 정보는 기본적으로 이 기기에 보관됩니다. 데이터는 공급자 카드에서 해당 서비스의 클라우드 공급자를 활성화한 경우에만 제3자에게 전송됩니다.';
 
   @override
   String get tasksEmptyStateMessage => '대화를 시작하여 할 일을 만드세요.';
@@ -5158,7 +5158,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wrappedSwipeUpToBegin => '위로 스와이프하여 시작';
 
   @override
-  String get wrappedShareText => '나의 2025, Omi가 기억해요 ✨ omi.me/wrapped';
+  String get wrappedShareText => '나의 2025, Omi가 기억해요 ✨ xiaowozhushou.icu/wrapped';
 
   @override
   String get wrappedFailedToShare => '공유에 실패했습니다. 다시 시도해주세요.';
@@ -7598,10 +7598,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportAnIssue => '문제 신고';
 
   @override
-  String get pairingTitleOmi => '小蜗 전원 켜기';
+  String get pairingTitleOmi => 'Bluetooth 기기 연결';
 
   @override
-  String get pairingDescOmi => 'Omi가 진동할 때까지 버튼을 누르세요. 빨간 불은 전원이 켜져 페어링할 준비가 됐다는 뜻입니다.';
+  String get pairingDescOmi => '헤드폰, 보청기 또는 인공 와우의 Bluetooth를 켜고 페어링 모드로 전환하세요.';
 
   @override
   String get pairingTitleOmiDevkit => '小蜗 DevKit를 페어링 모드로 전환';
@@ -11880,10 +11880,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get findDeviceNoneTitle => 'Omi를 찾을 수 없음';
+  String get findDeviceNoneTitle => 'Bluetooth 기기를 찾을 수 없음';
 
   @override
-  String get findDeviceNoneMessage => '전원을 켜고 휴대폰 가까이에 두세요.';
+  String get findDeviceNoneMessage => '헤드폰, 보청기 또는 인공 와우를 페어링 모드로 전환하고 휴대폰 가까이에 두세요.';
 
   @override
   String get startupFailedDetails => '세부 정보';
@@ -12817,7 +12817,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstCaptureDescription => 'Choose how you want to capture your first conversation.';
 
   @override
-  String get firstCaptureOmi => 'I Have an 小蜗';
+  String get firstCaptureOmi => 'Bluetooth 기기 연결';
 
   @override
   String get firstCapturePhone => 'This Phone';
@@ -12826,16 +12826,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstCaptureWatch => 'Apple Watch';
 
   @override
-  String get firstCaptureConnectTitle => '小蜗 연결하기';
+  String get firstCaptureConnectTitle => 'Bluetooth 기기 연결';
 
   @override
-  String get firstCaptureConnectDescription => 'Omi를 페어링하면 하루 종일 핸즈프리로 대화를 녹음합니다.';
+  String get firstCaptureConnectDescription =>
+      '小蜗는 독립 실행형 앱입니다. 헤드폰, 보청기 또는 인공 와우를 Bluetooth로 연결하면 하루 종일 핸즈프리로 대화를 기록합니다.';
 
   @override
-  String get firstCaptureConnect => '내 小蜗 연결하기';
+  String get firstCaptureConnect => '내 기기 연결';
 
   @override
-  String get firstCaptureNoDevice => '아직 Omi가 없어요';
+  String get firstCaptureNoDevice => '도움말 및 문서';
 
   @override
   String get firstCaptureSkip => 'Skip for Now';
@@ -12894,11 +12895,10 @@ class AppLocalizationsKo extends AppLocalizations {
       'Allow location access for 小蜗 in Settings so this phone can find your device, then try again.';
 
   @override
-  String get pairingNotFoundOrDropped =>
-      'Couldn\'t reach your 小蜗. Make sure it\'s charged, close to your phone, and its light is blinking, then try again.';
+  String get pairingNotFoundOrDropped => '기기에 연결할 수 없습니다. 기기가 켜져 있고 페어링 모드이며 휴대폰 가까이에 있는지 확인한 후 다시 시도하세요.';
 
   @override
-  String get pairingBondRecovery => 'Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.';
+  String get pairingBondRecovery => '휴대폰의 Bluetooth 설정에서 기기를 삭제한 후 다시 페어링하세요.';
 
   @override
   String get pairingHowTo => 'How to pair';
@@ -13112,13 +13112,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingActYourWords => '이렇게 말했어요';
 
   @override
-  String get onboardingConnectOmi => '小蜗 연결';
+  String get onboardingConnectOmi => 'Bluetooth 기기 연결';
 
   @override
-  String get onboardingConnectTapToConnect => 'Omi를 탭해서 연결하세요.';
+  String get onboardingConnectTapToConnect => '기기를 탭하여 연결하세요.';
 
   @override
-  String get onboardingNoOmiYet => '아직 Omi가 없으신가요?';
+  String get onboardingNoOmiYet => '연결에 도움이 필요하신가요?';
 
   @override
   String get onboardingOmiNotOrdered => '아직 주문하지 않았어요';
@@ -14014,7 +14014,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deviceOnboardingPressAgainHint => '다 말했나요? 버튼을 다시 눌러 보내세요.';
 
   @override
-  String get pairingPowerOnTitle => '小蜗 전원을 켜세요';
+  String get pairingPowerOnTitle => '기기 켜기';
 
   @override
   String get pairingPowerOnSubtitle => '버튼을 한 번 누르고 휴대폰 가까이에 두세요.';
@@ -14659,7 +14659,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commitmentText => '우리는 수집한 데이터를 Omi를 더 나은 제품으로 만드는 데만 사용할 것을 약속합니다. 귀하의 개인정보와 신뢰는 우리에게 가장 중요합니다.';
 
   @override
-  String get thankYouText => 'Omi의 소중한 사용자가 되어 주셔서 감사합니다. 질문이나 우려 사항이 있으시면 team@basedhardware.com으로 연락해 주세요.';
+  String get thankYouText => 'Omi의 소중한 사용자가 되어 주셔서 감사합니다. 질문이나 우려 사항이 있으시면 1367557521@qq.com으로 연락해 주세요.';
 
   @override
   String get knowledgeGraphDeleteDescription =>
@@ -15231,10 +15231,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get playStripeBilledOnWeb => 'omi.me를 통해 청구됩니다. 여기에서 언제든 취소할 수 있습니다.';
+  String get playStripeBilledOnWeb => 'xiaowozhushou.icu를 통해 청구됩니다. 여기에서 언제든 취소할 수 있습니다.';
 
   @override
-  String get playStripeBilledOnWebShort => 'omi.me를 통해 청구됩니다.';
+  String get playStripeBilledOnWebShort => 'xiaowozhushou.icu를 통해 청구됩니다.';
 
   @override
   String playStripePlanPaused(String plan) {
@@ -15372,7 +15372,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get consentPromisesTitle => '대화는 언제나 회원님의 것입니다';
 
   @override
-  String get consentPromiseEncrypted => '전송 중에도 저장 중에도 암호화됩니다.';
+  String get consentPromiseEncrypted =>
+      'Conversations and recordings are stored on your device. When you enable cloud services, data is sent over HTTPS to the service providers you choose.';
 
   @override
   String get consentPromiseOpenSource => 'Omi는 오픈 소스이므로 누구나 작동 방식을 확인할 수 있습니다.';
@@ -15381,7 +15382,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get consentPromiseDeleteAnytime => '언제든 대화 하나 또는 모든 데이터를 삭제할 수 있습니다.';
 
   @override
-  String get consentPromiseNoTraining => 'AI 파트너는 회원님의 대화로 모델을 학습하지 않습니다.';
+  String get consentPromiseNoTraining =>
+      '小蜗 does not use your conversations to train models. Whether a third-party cloud service you enable uses them for training is governed by that service\'s privacy policy.';
 
   @override
   String get permissionPrimingBlocked => '설정에서 꺼져 있습니다. 사용하려면 설정에서 켜세요.';
@@ -15396,7 +15398,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get permissionPrimingNotificationsCta => '알림 허용';
 
   @override
-  String get permissionPrimingNotificationsSample => 'Sam님과의 대화: 보낼 후속 작업 3개';
+  String get permissionPrimingNotificationsSample => '小蜗 대화: 보낼 후속 작업 3개';
 
   @override
   String get permissionPrimingLocationTitle => '어떤 일이 어디서 있었는지 기억하세요';
@@ -15408,7 +15410,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get permissionPrimingLocationCta => '위치 허용';
 
   @override
-  String get permissionPrimingLocationSample => 'Sam님과 커피 · 다운타운';
+  String get permissionPrimingLocationSample => '小蜗 커피 · 다운타운';
 
   @override
   String get permissionPrimingBackgroundTitle => 'Omi가 백그라운드에서도 작동하도록 허용';
@@ -15417,10 +15419,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingHavingTrouble => '문제가 있나요?';
 
   @override
-  String get pairingHoldCloseTitle => 'Omi를 휴대폰 가까이에 두세요';
+  String get pairingHoldCloseTitle => '기기를 휴대폰 가까이에 두세요';
 
   @override
-  String get pairingLookingForOmi => 'Omi를 찾는 중…';
+  String get pairingLookingForOmi => 'Bluetooth 기기 검색 중…';
 
   @override
   String get pairingConnecting => '연결 중…';
@@ -15432,7 +15434,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingPickerClosed => '페어링 창이 닫혔습니다.';
 
   @override
-  String get pairingReadyTitle => 'Omi를 사용할 준비가 됐어요';
+  String get pairingReadyTitle => '기기가 준비되었습니다';
 
   @override
   String get firstMemoryListeningDevice => 'Omi로 듣는 중';
@@ -15647,14 +15649,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deviceOnboardingDoubleTapMute => '음소거 / 해제';
 
   @override
-  String get pairingWakeStepPress => 'Omi가 진동할 때까지 버튼을 누르세요.';
+  String get pairingWakeStepPress => '헤드폰, 보청기 또는 인공 와우를 켜고 Bluetooth 페어링 모드로 전환하세요.';
 
   @override
-  String get pairingWakeStepLight =>
-      '빨간 불이 계속 켜져 있거나 깜박이는지 확인하세요. 빨간 불은 전원이 켜져 페어링할 준비가 됐다는 뜻입니다. 이미 빨간색인가요? 준비가 끝났어요.';
+  String get pairingWakeStepLight => '小蜗는 독립 실행형 앱입니다. Bluetooth로 연결하며 구매해야 할 별도의 小蜗 하드웨어가 없습니다.';
 
   @override
-  String get pairingWakeStepClose => '휴대폰 바로 옆에 두고 계속을 탭하세요.';
+  String get pairingWakeStepClose => '기기를 휴대폰 가까이에 두고 계속을 탭한 다음 목록에서 선택하세요.';
 
   @override
   String get pairingChooseDifferentDevice => '다른 기기 선택';
@@ -15687,7 +15688,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingHelpPowerTitle => '전원 켜기 및 끄기';
 
   @override
-  String get pairingHelpTurnOn => '전원 켜기: Omi가 진동할 때까지 버튼을 누르세요.';
+  String get pairingHelpTurnOn => '헤드폰, 보청기 또는 인공 와우를 켜고 Bluetooth 페어링 모드로 전환하세요.';
 
   @override
   String get pairingHelpTurnOff => '전원 끄기: 버튼을 3초간 길게 누르세요.';
@@ -15699,10 +15700,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pairingHelpStillTitle => '아직도 연결되지 않나요?';
 
   @override
-  String get pairingHelpKeepClose => 'Bluetooth를 켜고 Omi를 휴대폰 바로 옆에 두세요.';
+  String get pairingHelpKeepClose => 'Bluetooth를 켠 상태로 기기를 휴대폰 바로 옆에 두세요.';
 
   @override
-  String get pairingHelpRestart => 'Omi의 전원을 껐다가 다시 켠 다음 재시도하세요.';
+  String get pairingHelpRestart => '기기를 껐다가 다시 켠 후 다시 시도하세요.';
 
   @override
   String get pairingHelpOtherDevices => '다른 기기를 사용하시나요? 지원되는 기기 모두 보기';
@@ -16405,4 +16406,103 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get searchSemanticModelMissing =>
       'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
+
+  @override
+  String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
+
+  @override
+  String get sensitiveConsentSectionSubtitle =>
+      'Review and manage separate consent for location, voiceprint, health, contacts, screen reading, and reminders.';
+
+  @override
+  String get sensitiveConsentPageTitle => 'Sensitive Information Consent';
+
+  @override
+  String get sensitiveConsentPageIntro =>
+      'The features below process your sensitive personal information. We process it only after your separate consent; declining or withdrawing consent does not affect your use of other features. You can review consent status here and withdraw at any time.';
+
+  @override
+  String sensitiveConsentGrantedAt(String time) {
+    return 'Consented on $time';
+  }
+
+  @override
+  String get sensitiveConsentNotGranted => 'Not consented';
+
+  @override
+  String get sensitiveConsentGrant => 'Consent';
+
+  @override
+  String get sensitiveConsentWithdraw => 'Withdraw';
+
+  @override
+  String get sensitiveConsentWithdrawTitle => 'Withdraw consent?';
+
+  @override
+  String sensitiveConsentWithdrawMessage(String name) {
+    return 'After withdrawal, 小蜗 will stop processing your $name. Using the related feature again will require your separate consent.';
+  }
+
+  @override
+  String get sensitiveConsentWithdrawn => 'Consent withdrawn';
+
+  @override
+  String get sensitiveConsentAgree => 'Agree';
+
+  @override
+  String get sensitiveConsentDecline => 'Not now';
+
+  @override
+  String get sensitiveConsentCheckbox =>
+      'I have read and understood the above and consent to 小蜗 processing this sensitive personal information.';
+
+  @override
+  String get sensitiveConsentRequiredMessage => 'Your separate consent is required to use this feature.';
+
+  @override
+  String sensitiveConsentDialogTitle(String name) {
+    return 'Separate consent for $name';
+  }
+
+  @override
+  String get sensitiveConsentItemLocationTitle => 'Location';
+
+  @override
+  String get sensitiveConsentItemLocationBody =>
+      'To label where a conversation took place, 小蜗 needs your approximate location (about 100 m accuracy), obtained only in the foreground while location permission is enabled. Location information is sensitive personal information; we process it only with your consent and store it on your device. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.';
+
+  @override
+  String get sensitiveConsentItemVoiceprintTitle => 'Voiceprint';
+
+  @override
+  String get sensitiveConsentItemVoiceprintBody =>
+      'To recognize your voice on-device and enable voice wake, 小蜗 needs to record your voice and extract voice features; the voiceprint model stays on your device. Voiceprint information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.';
+
+  @override
+  String get sensitiveConsentItemHealthTitle => 'Health';
+
+  @override
+  String get sensitiveConsentItemHealthBody =>
+      'To answer health questions you initiate, 小蜗 reads steps, walking and running distance, active energy, heart rate, sleep, and workouts from Apple Health and never writes to Apple Health. Health information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.';
+
+  @override
+  String get sensitiveConsentItemContactsTitle => 'Contacts';
+
+  @override
+  String get sensitiveConsentItemContactsBody =>
+      'To share a conversation with a contact you choose, call a contact, or look up a contact when you ask, 小蜗 reads contact names and phone numbers from your address book. Contacts information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.';
+
+  @override
+  String get sensitiveConsentItemScreenReadingTitle => 'Screen Reading';
+
+  @override
+  String get sensitiveConsentItemScreenReadingBody =>
+      'To answer your question about what is on the current screen, 小蜗 needs the system accessibility service to read visible text and control information on the current screen only when you actively ask. Screen content may contain sensitive personal information; we read it on demand, do not store the raw screen content, and do not collect input content. Screen reading is sensitive personal information processing; we do it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local processing, access control, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent, and also turn off the accessibility service in system settings.';
+
+  @override
+  String get sensitiveConsentItemRemindersTitle => 'Reminders';
+
+  @override
+  String get sensitiveConsentItemRemindersBody =>
+      'To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.';
 }

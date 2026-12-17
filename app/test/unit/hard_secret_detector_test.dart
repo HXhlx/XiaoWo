@@ -4,7 +4,7 @@ import 'package:omi/utils/hard_secret_detector.dart';
 void main() {
   group('HardSecretDetector', () {
     test('detects credential-shaped secrets', () {
-      expect(HardSecretDetector.contains('api key REDACTED-KEY'), isTrue);
+      expect(HardSecretDetector.contains('api key sk-FAKE_KEY_TEST_VALUE1234'), isTrue);
       expect(HardSecretDetector.contains('password = correct-horse-battery-staple'), isTrue);
       expect(HardSecretDetector.contains('Authorization: bearer abcdefghijklmnopqrstuvwxyz123456'), isTrue);
       expect(HardSecretDetector.contains('-----BEGIN PRIVATE KEY-----'), isTrue);

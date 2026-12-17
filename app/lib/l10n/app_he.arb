@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "התחבר לעצמך 小蜗 כדי לגשת\nלהגדרות מכשיר וקילוף",
+    "connectDeviceMessage": "חבר את האוזניות, מכשיר השמיעה או השתל הקוכליארי כדי להשתמש בהגדרות המכשיר ובהתאמה האישית",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "שיתוף הסטטיסטיקה שלי של 小蜗! (omi.me - העוזר AI שלך שתמיד פועל)",
+    "shareStatsMessage": "שיתוף הסטטיסטיקה שלי של 小蜗! (xiaowozhushou.icu - העוזר AI שלך שתמיד פועל)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "קנה מכשיר 小蜗",
+    "getOmiDevice": "עזרה ותיעוד",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "למד עוד בכתובת omi.me/training",
+    "learnMoreAtOmiTraining": "למד עוד בכתובת xiaowozhushou.icu/training",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -5746,7 +5746,7 @@
     "@additionalSpeechSampleRemoved": {
         "description": "Confirmation message when an additional speech sample is deleted"
     },
-    "consentDataMessage": "בהמשך, השיחות, ההקלטות והמידע האישי שלך יאוחסנו בצורה מאובטחת בשרתים שלנו. הקלטות האודיו והתמלולים שלך מעובדים על ידי שירותי AI של צד שלישי (כולל Deepgram לתמלול ו-OpenAI לניתוח) כדי לספק לך תובנות מבוססות AI ולאפשר את כל תכונות האפליקציה.",
+    "consentDataMessage": "XiaoWo פועל במכשיר הזה. שיחות, הקלטות ומידע אישי נשארים במכשיר הזה כברירת מחדל. נתונים נשלחים לצד שלישי רק כאשר אתה מפעיל ספק ענן עבור השירות הזה בכרטיסי הספק.",
     "@consentDataMessage": {
         "description": "Consent message explaining how user data will be stored and used"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "ה-2025 שלי, זכור על ידי 小蜗 ✨ omi.me/wrapped",
+    "wrappedShareText": "ה-2025 שלי, זכור על ידי 小蜗 ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "חבר התקן חדש",
     "dontSeeYourDevice": "לא רואה את ההתקן שלך?",
     "reportAnIssue": "דווח על בעיה",
-    "pairingTitleOmi": "הפעל את 小蜗",
+    "pairingTitleOmi": "חיבור מכשיר Bluetooth",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "לחץ על הכפתור עד ש-小蜗 ירטוט. נורה אדומה פירושה שהמכשיר מופעל ומוכן לצימוד.",
+    "pairingDescOmi": "הפעל Bluetooth באוזניות, במכשיר השמיעה או בשתל הקוכליארי והעבר אותו למצב צימוד.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{נמצא בשיחה קודמת אחת} other{נמצא ב-{count} שיחות קודמות}}",
     "speakerLabelText": "{part, select, likely{סביר} soundsLike{נשמע כמו {name}} notPerson{לא {name}} alsoTitle{האם זה גם {name}?} alsoBody{小蜗 מצא את אותו קול בשיחות קודמות.} confirmed{אישרת את התווית הזו} other{סקירה}}",
     "speakerLabelTalkTime": "{duration} מהקול הזה",
-    "findDeviceNoneTitle": "לא נמצא 小蜗",
-    "findDeviceNoneMessage": "הפעילו אותו והחזיקו אותו ליד הטלפון.",
+    "findDeviceNoneTitle": "לא נמצא מכשיר Bluetooth",
+    "findDeviceNoneMessage": "העבר את האוזניות, מכשיר השמיעה או השתל הקוכליארי למצב צימוד והחזק אותו קרוב לטלפון.",
     "startupFailedDetails": "פרטים",
     "couldNotLoadApiKeys": "לא ניתן לטעון את מפתחות ה-API.",
     "speakerTagPromptNoAction": "לא…",
@@ -11348,13 +11348,13 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "חיבור מכשיר Bluetooth",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "חבר את 小蜗 שלך",
-    "firstCaptureConnectDescription": "חבר את 小蜗 כדי לתעד שיחות ללא ידיים, כל היום.",
-    "firstCaptureConnect": "חבר את 小蜗 שלי",
-    "firstCaptureNoDevice": "אין לי 小蜗 עדיין",
+    "firstCaptureConnectTitle": "חבר את מכשיר ה-Bluetooth שלך",
+    "firstCaptureConnectDescription": "小蜗 היא אפליקציה עצמאית. חבר את האוזניות, מכשיר השמיעה או השתל הקוכליארי באמצעות Bluetooth והיא תקליט את השיחות שלך בידיים חופשיות כל היום.",
+    "firstCaptureConnect": "חבר את המכשיר שלי",
+    "firstCaptureNoDevice": "עזרה ותיעוד",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "לא ניתן היה להגיע למכשיר. ודא שהוא פועל, נמצא במצב צימוד וקרוב לטלפון, ואז נסה שוב.",
+    "pairingBondRecovery": "שכח את המכשיר בהגדרות ה-Bluetooth של הטלפון, ואז נסה לצמד אותו שוב.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 תפס את המשימות שלך",
     "onboardingActWriting": "מסכם…",
     "onboardingActYourWords": "זה מה שאמרת",
-    "onboardingConnectOmi": "חיבור 小蜗",
-    "onboardingConnectTapToConnect": "הקש על ה-小蜗 שלך כדי להתחבר.",
-    "onboardingNoOmiYet": "עדיין אין לכם 小蜗?",
+    "onboardingConnectOmi": "חיבור מכשיר Bluetooth",
+    "onboardingConnectTapToConnect": "הקש על המכשיר כדי לחבר אותו.",
+    "onboardingNoOmiYet": "צריך עזרה בחיבור?",
     "onboardingOmiNotOrdered": "עוד לא הזמנתי",
     "onboardingOmiOrdered": "הזמנתי",
     "onboardingPermissionTapToFix": "הקישו לתיקון",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "שאל את השאלה שלך",
     "deviceOnboardingAskNowSubtitle": "אמור זאת בקול. 小蜗 מקשיב.",
     "deviceOnboardingPressAgainHint": "סיימת? לחץ שוב על הכפתור כדי לשלוח.",
-    "pairingPowerOnTitle": "הפעל את ה‑小蜗",
+    "pairingPowerOnTitle": "הפעל את המכשיר",
     "pairingPowerOnSubtitle": "לחץ פעם אחת על הכפתור והשאר אותו קרוב לטלפון.",
     "walkthroughBackgroundRecordingNote": "זהו. 小蜗 ימשיך להקליט את השיחות שלך ברקע.",
     "recapInTheBackground": "ברקע",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "תודה על היותך משתמש מוערך של 小蜗. אם יש לך שאלות או חששות, אתה מוזמן לפנות אלינו ל-team@basedhardware.com.",
+    "thankYouText": "תודה על היותך משתמש מוערך של 小蜗. אם יש לך שאלות או חששות, אתה מוזמן לפנות אלינו ל-1367557521@qq.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "מימוש",
     "prepaidCodeRedeemed": "הקוד מומש",
     "prepaidCodeResult": "{reason, select, invalid{הקוד הזה אינו תקף. בדקו אותו ונסו שוב.} used{הקוד הזה כבר נוצל.} expired{תוקף הקוד הזה פג.} hasPlan{כבר יש לכם תוכנית. הקוד שלכם לא נוצל. ממשו אותו כשהתוכנית שלכם תסתיים.} notPrepaid{לא ניתן לממש את הקוד הזה כאן. השתמשו בו כשתבחרו תוכנית.} notEligible{לא ניתן להשתמש בקוד הזה בחשבון הזה.} rateLimited{יותר מדי ניסיונות. נסו שוב מאוחר יותר.} other{משהו השתבש. נסו שוב.}}",
-    "playStripeBilledOnWeb": "החיוב מתבצע דרך omi.me. אפשר לבטל כאן בכל עת.",
-    "playStripeBilledOnWebShort": "החיוב מתבצע דרך omi.me.",
+    "playStripeBilledOnWeb": "החיוב מתבצע דרך xiaowozhushou.icu. אפשר לבטל כאן בכל עת.",
+    "playStripeBilledOnWebShort": "החיוב מתבצע דרך xiaowozhushou.icu.",
     "playStripePlanPaused": "התוכנית {plan} שלך מושהית.",
     "firmwareNewestSupportedForDevice": "המכשיר שלך כבר נמצא בגרסת הקושחה החדשה ביותר הנתמכת עבורו",
     "firmwareSyncRecordingsFirstTitle": "סנכרן תחילה את ההקלטות שלך",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "האפשרות הזו כבויה בהגדרות. כדי להשתמש בה, הפעילו אותה שם.",
     "permissionPrimingLocationCta": "אישור גישה למיקום",
     "pairingConnecting": "מתחבר…",
-    "pairingLookingForOmi": "מחפש את 小蜗 שלכם…",
+    "pairingLookingForOmi": "מחפש מכשירי Bluetooth…",
     "uploadsSafeOnPhone": "{count, plural, =1{הקלטה אחת בטוחה בטלפון הזה. 小蜗 ממשיך לנסות אוטומטית.} other{{count} הקלטות בטוחות בטלפון הזה. 小蜗 ממשיך לנסות אוטומטית.}}",
     "firstMemoryCouldNotStart": "小蜗 לא הצליח להתחיל להקשיב. אפשר לדלג על כך כרגע.",
     "playbackSpeedChange": "שינוי המהירות ל־{speed}",
@@ -12219,17 +12219,17 @@
     "consentPromiseOpenSource": "小蜗 הוא בקוד פתוח, כך שכל אחד יכול לבדוק מה הוא עושה.",
     "deviceCatchUpFromOmi": "מה-小蜗 שלכם",
     "localAudioKeepDays": "{days} ימים",
-    "permissionPrimingNotificationsSample": "השיחה שלכם עם Sam: 3 פעולות המשך לשליחה",
+    "permissionPrimingNotificationsSample": "השיחה שלכם עם 小蜗: 3 פעולות המשך לשליחה",
     "firstMemoryListeningDevice": "מקשיב דרך 小蜗",
     "permissionPrimingBackgroundTitle": "השאירו את 小蜗 פעיל ברקע",
     "deviceAlsoCatchingUp": "מועבר מה-小蜗 שלכם",
     "firstMemoryFreeTalkDevice": "פשוט דברו. 小蜗 כבר מקשיב, בלי צורך ללחוץ על כפתורים.",
     "deviceOnboardingSkipStep": "דילוג על השלב",
-    "consentPromiseNoTraining": "שותפי הבינה המלאכותית שלנו לא מאמנים את המודלים שלהם על השיחות שלכם.",
+    "consentPromiseNoTraining": "小蜗 does not use your conversations to train models. Whether a third-party cloud service you enable uses them for training is governed by that service's privacy policy.",
     "speakerTalkTime": "זמן דיבור {duration}",
     "deviceSafeOnPhone": "בטוח בטלפון הזה",
     "firstMemoryFreeTalkHints": "לדוגמה: על מה אתם עובדים, מה אתם אוהבים לעשות או את מי תפגשו השבוע.",
-    "pairingReadyTitle": "ה-小蜗 שלכם מוכן",
+    "pairingReadyTitle": "המכשיר מוכן",
     "uploadsNotGoingThrough": "ההעלאות לא מצליחות",
     "pairingAddDeviceHint": "הפעילו את המכשיר והחזיקו אותו קרוב לטלפון, ואז הקישו על הוספת מכשיר.",
     "pairingAddDevice": "הוספת מכשיר",
@@ -12237,7 +12237,7 @@
     "speakerClipPlay": "הפעלת הקטע ב־{time}",
     "syncDetailsCouldNotUpload": "לא ניתן להעלות",
     "firstMemoryFreeTalkPhone": "פשוט דברו. כרגע 小蜗 מקשיב דרך הטלפון.",
-    "consentPromiseEncrypted": "המידע מוצפן בזמן העברה ובזמן אחסון.",
+    "consentPromiseEncrypted": "Conversations and recordings are stored on your device. When you enable cloud services, data is sent over HTTPS to the service providers you choose.",
     "deviceUploadingQueue": "{duration} בהעלאה",
     "voiceProfileRecordingInProgress": "小蜗 מקליט שיחה כרגע. סיימו אותה קודם, ואז חזרו ללמד את 小蜗 את הקול שלכם.",
     "speakerClipStop": "עצירת הקטע",
@@ -12247,7 +12247,7 @@
     "localAudioKeepRecentConfirmAction": "הסרת שמע ישן",
     "firstMemoryMicrophoneNeeded": "小蜗 זקוק למיקרופון כדי לשמוע אתכם.",
     "firstMemoryAllowMicrophone": "אישור גישה למיקרופון",
-    "permissionPrimingLocationSample": "קפה עם Sam · מרכז העיר",
+    "permissionPrimingLocationSample": "קפה עם 小蜗 · מרכז העיר",
     "firstMemoryListeningPhone": "מקשיב דרך הטלפון",
     "permissionPrimingLocationTitle": "זכרו איפה הדברים קרו",
     "firstMemoryFreeTalkTitle": "ספרו ל-小蜗 על השבוע שלכם",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "小蜗 מתעד איפה כל שיחה התקיימה, כדי שתוכלו למצוא אותה בהמשך לפי המקום. אפשר לשנות זאת בכל עת בהגדרות.",
     "deviceOnboardingEndConversationSaved": "נשמר. שיחה חדשה התחילה.",
     "permissionPrimingNotificationsCta": "אישור התראות",
-    "pairingHoldCloseTitle": "החזיקו את 小蜗 קרוב לטלפון",
+    "pairingHoldCloseTitle": "החזק את המכשיר קרוב לטלפון",
     "consentPromiseDeleteAnytime": "אפשר למחוק כל שיחה או את כל הנתונים שלכם בכל עת.",
     "permissionPrimingNotificationsTitle": "קבלו את העדכונים שלכם מיד כשהם מוכנים",
     "pairingConnected": "מחובר",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "{seconds} שניות קדימה",
     "voiceProfileNotesOnTheWay": "ההערות שלכם בדרך למסך הבית",
     "permissionPrimingNotificationsBody": "小蜗 שולח סיכומי שיחות, תזכורות למשימות ותשובות מהאפליקציות שלכם. אפשר לשנות זאת בכל עת בהגדרות.",
-    "pairingWakeStepPress": "לחץ על הכפתור עד ש-小蜗 ירטוט.",
-    "pairingWakeStepLight": "חפש נורה אדומה, קבועה או מהבהבת. אדום פירושו שהמכשיר מופעל ומוכן לצימוד. הנורה כבר אדומה? אפשר להמשיך.",
-    "pairingWakeStepClose": "החזק אותו ליד הטלפון שלך ואז הקש על המשך.",
+    "pairingWakeStepPress": "הפעל את האוזניות, מכשיר השמיעה או השתל הקוכליארי והעבר אותו למצב צימוד Bluetooth.",
+    "pairingWakeStepLight": "小蜗 היא אפליקציה עצמאית: היא מתחברת באמצעות Bluetooth, ללא חומרת 小蜗 נפרדת לרכישה.",
+    "pairingWakeStepClose": "החזק את המכשיר קרוב לטלפון, ואז הקש על המשך ובחר אותו מהרשימה.",
     "pairingChooseDifferentDevice": "בחירת מכשיר אחר",
     "pairingStillConnecting": "החיבור עדיין מתבצע… בדוק שהנורה אדומה ושהמכשיר ממש ליד הטלפון שלך.",
     "pairingSwitchingDevice": "עוצר את המכשיר הזה…",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "כחול: מחובר לטלפון שלך",
     "pairingHelpLightOff": "אין אור: המכשיר כבוי או שהסוללה התרוקנה. טען אותו במשך כמה דקות.",
     "pairingHelpPowerTitle": "הפעלה וכיבוי",
-    "pairingHelpTurnOn": "הפעלה: לחץ על הכפתור עד ש-小蜗 ירטוט.",
+    "pairingHelpTurnOn": "הפעל את האוזניות, מכשיר השמיעה או השתל הקוכליארי והעבר אותו למצב צימוד Bluetooth.",
     "pairingHelpTurnOff": "כיבוי: לחץ לחיצה ממושכת על הכפתור במשך 3 שניות.",
     "pairingHelpWaitAfterOff": "כיבית אותו עכשיו? המתן כמה שניות לפני שתפעיל אותו שוב.",
     "pairingHelpStillTitle": "עדיין לא מתחבר?",
-    "pairingHelpKeepClose": "החזק את 小蜗 ממש ליד הטלפון שלך, כשה-Bluetooth מופעל.",
-    "pairingHelpRestart": "כבה את 小蜗 והפעל אותו שוב, ואז נסה שוב.",
+    "pairingHelpKeepClose": "החזק את המכשיר ממש ליד הטלפון, עם Bluetooth פעיל.",
+    "pairingHelpRestart": "כבה את המכשיר והפעל אותו שוב, ואז נסה שוב.",
     "pairingHelpOtherDevices": "משתמש במכשיר אחר? הצג את כל המכשירים הנתמכים",
     "connectAgentChatApps": "אפליקציות צ'אט",
     "connectClaudeTitle": "חיבור ל-Claude",
@@ -12468,5 +12468,33 @@
     "whisperBackupModelLabel": "מודל Whisper לגיבוי",
     "whisperBackupModelHint": "בחרו גודל שאינו tiny כדי לתמלל באמצעות Whisper.",
     "useHeadsetMicRecording": "הקלטה באמצעות אוזניות בלוטות'",
-    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards.",
+    "sensitiveConsentSectionTitle": "Sensitive Information Consent",
+    "sensitiveConsentSectionSubtitle": "Review and manage separate consent for location, voiceprint, health, contacts, screen reading, and reminders.",
+    "sensitiveConsentPageTitle": "Sensitive Information Consent",
+    "sensitiveConsentPageIntro": "The features below process your sensitive personal information. We process it only after your separate consent; declining or withdrawing consent does not affect your use of other features. You can review consent status here and withdraw at any time.",
+    "sensitiveConsentGrantedAt": "Consented on {time}",
+    "sensitiveConsentNotGranted": "Not consented",
+    "sensitiveConsentGrant": "Consent",
+    "sensitiveConsentWithdraw": "Withdraw",
+    "sensitiveConsentWithdrawTitle": "Withdraw consent?",
+    "sensitiveConsentWithdrawMessage": "After withdrawal, 小蜗 will stop processing your {name}. Using the related feature again will require your separate consent.",
+    "sensitiveConsentWithdrawn": "Consent withdrawn",
+    "sensitiveConsentAgree": "Agree",
+    "sensitiveConsentDecline": "Not now",
+    "sensitiveConsentCheckbox": "I have read and understood the above and consent to 小蜗 processing this sensitive personal information.",
+    "sensitiveConsentRequiredMessage": "Your separate consent is required to use this feature.",
+    "sensitiveConsentDialogTitle": "Separate consent for {name}",
+    "sensitiveConsentItemLocationTitle": "Location",
+    "sensitiveConsentItemLocationBody": "To label where a conversation took place, 小蜗 needs your approximate location (about 100 m accuracy), obtained only in the foreground while location permission is enabled. Location information is sensitive personal information; we process it only with your consent and store it on your device. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemVoiceprintTitle": "Voiceprint",
+    "sensitiveConsentItemVoiceprintBody": "To recognize your voice on-device and enable voice wake, 小蜗 needs to record your voice and extract voice features; the voiceprint model stays on your device. Voiceprint information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemHealthTitle": "Health",
+    "sensitiveConsentItemHealthBody": "To answer health questions you initiate, 小蜗 reads steps, walking and running distance, active energy, heart rate, sleep, and workouts from Apple Health and never writes to Apple Health. Health information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemContactsTitle": "Contacts",
+    "sensitiveConsentItemContactsBody": "To share a conversation with a contact you choose, call a contact, or look up a contact when you ask, 小蜗 reads contact names and phone numbers from your address book. Contacts information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemScreenReadingTitle": "Screen Reading",
+    "sensitiveConsentItemScreenReadingBody": "To answer your question about what is on the current screen, 小蜗 needs the system accessibility service to read visible text and control information on the current screen only when you actively ask. Screen content may contain sensitive personal information; we read it on demand, do not store the raw screen content, and do not collect input content. Screen reading is sensitive personal information processing; we do it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local processing, access control, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent, and also turn off the accessibility service in system settings.",
+    "sensitiveConsentItemRemindersTitle": "Reminders",
+    "sensitiveConsentItemRemindersBody": "To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent."
 }

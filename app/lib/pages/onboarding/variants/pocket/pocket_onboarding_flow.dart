@@ -16,8 +16,11 @@ import 'package:omi/pages/onboarding/permissions/onboarding_permissions_panel.da
 import 'package:omi/pages/onboarding/permissions/permission_priming_step.dart';
 import 'package:omi/pages/onboarding/primary_language/primary_language_widget.dart';
 import 'package:omi/pages/onboarding/variants/pocket/pocket_pairing_step.dart';
+import 'package:omi/pages/onboarding/widgets/onboarding_step_layout.dart';
+import 'package:omi/pages/settings/provider_cards_page.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
+import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/device.dart';
 import 'package:omi/utils/other/temp.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
@@ -60,10 +63,11 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   static const int kLocationPage = 1;
   static const int kBackgroundPage = 2;
   static const int kPrimaryLanguagePage = 3;
-  static const int kPairingPage = 4;
-  static const int kFirstMemoryPage = 5;
-  static const int kFoundOmiPage = 6;
-  static const int kNamePage = 7;
+  static const int kProvidersPage = 4;
+  static const int kPairingPage = 5;
+  static const int kFirstMemoryPage = 6;
+  static const int kFoundOmiPage = 7;
+  static const int kNamePage = 8;
 
   /// Not a page: the step after the last one, which finishes the flow.
   static const int _kDone = -1;
@@ -74,9 +78,10 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   /// A 小蜗 connected during pairing (this run); the first-memory step listens through it.
   bool _deviceConnected = false;
 
-  /// v3: the name moved from last to first. v2: permissions split, language before pairing, first
-  /// memory added.
-  static String resumeKey(String uid) => 'onboarding/pocket/v3/resumeStep/$uid';
+  /// v4: the providers page was added between language and pairing, which moved every later
+  /// index up by one; v3 indices are not read. v3: the name moved from last to first. v2:
+  /// permissions split, language before pairing, first memory added.
+  static String resumeKey(String uid) => 'onboarding/pocket/v4/resumeStep/$uid';
   static String firstMemoryKey(String uid) => 'onboarding/pocket/v3/firstMemoryMade/$uid';
 
   /// Sign-in usually brings a name; the name step only runs when it did not.
@@ -173,11 +178,12 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
     PlatformManager.instance.analytics.onboardingStepCompleted(
       made ? 'First Memory' : 'First Memory Skipped',
     );
-    if (made)
+    if (made) {
       SharedPreferencesUtil().saveBool(
         firstMemoryKey(SharedPreferencesUtil().uid),
         true,
       );
+    }
     if (_deviceConnected && _needsDeviceTutorial()) {
       await routeToPage(context, const InteractiveDeviceOnboardingWrapper());
       if (!mounted) return;
@@ -242,8 +248,10 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
         );
       case kPrimaryLanguagePage:
         return PrimaryLanguageWidget(
-          goNext: () => _step('Primary Language', kPairingPage),
+          goNext: () => _step('Primary Language', kProvidersPage),
         );
+      case kProvidersPage:
+        return _providersPage();
       case kPairingPage:
         return PocketPairingStep(onDone: _leavePairing);
       case kFirstMemoryPage:
@@ -256,6 +264,21 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
       default:
         return NameWidget(goNext: () => _step('Name', kNotificationsPage));
     }
+  }
+
+  Widget _providersPage() {
+    return OnboardingStepLayout(
+      reserveHeader: true,
+      onBack: () => _show(kPrimaryLanguagePage),
+      child: ColoredBox(
+        color: OmiColors.surface0,
+        child: ProviderCardsView(
+          embedded: true,
+          onContinue: () => _step('Providers', kPairingPage),
+          onSkip: () => _step('Providers', kPairingPage),
+        ),
+      ),
+    );
   }
 
   /// System back and the iOS swipe step back one page and never leave the flow. Pairing owns its
@@ -271,6 +294,8 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
         _show(
           _afterLocation == kBackgroundPage ? kBackgroundPage : kLocationPage,
         );
+      case kProvidersPage:
+        _show(kPrimaryLanguagePage);
       case kFirstMemoryPage:
         _show(kPairingPage);
       case kFoundOmiPage:

@@ -7,6 +7,7 @@ import 'package:omi/local_backend/model_bootstrap.dart';
 import 'package:omi/local_backend/owner_voiceprint.dart';
 import 'package:omi/local_backend/owner_voiceprint_controller.dart';
 import 'package:omi/pages/onboarding/widgets/onboarding_card.dart';
+import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/services.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -146,6 +147,13 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
                       if (_controller.recording) {
                         await _controller.stopRecording();
                       } else {
+                        if (widget.controller == null) {
+                          final granted = await SensitiveConsentService.instance.ensureConsent(
+                            context,
+                            SensitiveInfoType.voiceprint,
+                          );
+                          if (!granted || !mounted) return;
+                        }
                         await _controller.startRecording();
                       }
                     },

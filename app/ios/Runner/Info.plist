@@ -184,39 +184,35 @@
 		<string>005D</string>
 	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>小蜗 uses Bluetooth to connect to your 小蜗 wearable and stream its microphone audio to your phone — for example, to transcribe your meetings into notes and check the device's battery.</string>
+	<string>小蜗需要使用蓝牙连接您的人工耳蜗颈环、耳机等外部蓝牙设备，以传输音频和控制设备。</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>小蜗 uses Bluetooth to connect to your 小蜗 wearable and stream its microphone audio to your phone — for example, to transcribe your meetings into notes and check the device's battery.</string>
+	<string>小蜗需要使用蓝牙连接您的人工耳蜗颈环、耳机等外部蓝牙设备，以传输音频和控制设备。</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Access most functions for calendar viewing and editing.</string>
+	<string>小蜗需要访问日历，以便您查看或在对话中创建、编辑日程。</string>
 	<key>NSCalendarsUsageDescription</key>
-	<string>Access most functions for calendar viewing and editing.</string>
+	<string>小蜗需要访问日历，以便您查看或在对话中创建、编辑日程。</string>
 	<key>NSCameraUsageDescription</key>
-	<string>小蜗 uses the camera to capture photos during conversations for AI descriptions, and to report issues</string>
+	<string>小蜗需要使用相机，以便您拍照并把图片用于对话内容理解。</string>
 	<key>NSContactsUsageDescription</key>
-	<string>Access contacts for event attendee editing and to share conversation summaries via SMS.</string>
+	<string>小蜗需要访问通讯录，以便您分享对话给联系人，或在您主动发起时查询联系人。</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>小蜗 reads your steps, walking and running distance, active energy, heart rate, sleep, and workouts from Apple Health so you can ask about your fitness, sleep, and activity in 小蜗 Chat. 小蜗 never writes to Apple Health.</string>
+	<string>小蜗从 Apple 健康读取您的步数、步行和跑步距离、活动能量、心率、睡眠和体能训练数据，用于您在对话中主动发起的健康问答；小蜗不会向 Apple 健康写入数据。</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>小蜗 does not write any data to Apple Health. This string is only present because iOS requires it when the HealthKit framework is linked.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>When creating your memories, we use your location for determining where they were created.</string>
-	<key>NSLocationUsageDescription</key>
-	<string>When creating your memories, we use your location for determining where they were created.</string>
+	<string>小蜗不会向 Apple 健康写入任何数据。</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>When creating your memories, we use your location for determining where they were created.</string>
+	<string>小蜗需要使用您的位置，以便在对话记录中标注地点。</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>We need access to your microphone so you can share audio explanations of Bugs you find, and for voice commands.</string>
+	<string>小蜗需要使用麦克风，以记录对话、进行语音提问、语音唤醒和录制声纹。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>We need access to your photo library to allow you to upload and share photos through Instabug.</string>
+	<string>小蜗需要访问相册，以便您选择图片并用于对话内容理解。</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>We need access to your reminders to export action items from 小蜗 conversations.</string>
+	<string>小蜗需要访问提醒事项，以便将对话中的待办事项导出到您指定的列表。</string>
 	<key>NSRemindersUsageDescription</key>
-	<string>We need access to your reminders to export action items from 小蜗 conversations.</string>
+	<string>小蜗需要访问提醒事项，以便将对话中的待办事项导出到您指定的列表。</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>We use speech recognition to convert your speech to text for processing on your device.</string>
+	<string>小蜗需要使用语音识别，将您的语音转换为文字以进行对话处理和记录。</string>
 	<key>PermissionGroupNotification</key>
-	<string>You need to enable notifications to receive your pro-active feedback.</string>
+	<string>开启通知后，小蜗可在后台记录时显示状态并发送每日总结提醒。</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSSupportsLiveActivities</key>
@@ -224,7 +220,6 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
-		<string>location</string>
 		<string>bluetooth-central</string>
 		<string>fetch</string>
 		<string>processing</string>

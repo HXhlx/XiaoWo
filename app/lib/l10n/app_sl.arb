@@ -701,7 +701,7 @@
     "@deviceNotConnected": {
         "description": "Device not connected header"
     },
-    "connectDeviceMessage": "Povežite svojo 小蜗 napravo za dostop\ndo nastavitev naprave in prilagoditve",
+    "connectDeviceMessage": "Povežite slušalke, slušni aparat ali polževec, da bi uporabili nastavitve in prilagajanje naprave",
     "@connectDeviceMessage": {
         "description": "Message encouraging user to connect device"
     },
@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "Delim 小蜗 statistiko! (omi.me - vaš vedno dostopen AI pomočnik)",
+    "shareStatsMessage": "Delim 小蜗 statistiko! (xiaowozhushou.icu - vaš vedno dostopen AI pomočnik)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -3640,7 +3640,7 @@
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
-    "getOmiDevice": "Pridobi napravo 小蜗",
+    "getOmiDevice": "Pomoč in dokumentacija",
     "@getOmiDevice": {
         "description": "Widget title for device promotion"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "Več o tem na omi.me/training",
+    "learnMoreAtOmiTraining": "Več o tem na xiaowozhushou.icu/training",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -5746,7 +5746,7 @@
     "@additionalSpeechSampleRemoved": {
         "description": "Confirmation message when an additional speech sample is deleted"
     },
-    "consentDataMessage": "Z nadaljevanjem bodo vaši pogovori, posnetki in osebni podatki varno shranjeni na naših strežnikih. Vaši zvočni posnetki in prepisi se obdelujejo s storitvami umetne inteligence tretjih oseb (vključno z Deepgram za prepis in OpenAI za analizo), da vam zagotovimo vpoglede, ki jih poganja umetna inteligenca, in omogočimo vse funkcije aplikacije.",
+    "consentDataMessage": "XiaoWo teče v tej napravi. Pogovori, posnetki in osebni podatki privzeto ostanejo v tej napravi. Podatki se tretji strani pošljejo le, ko v karticah ponudnikov za to storitev aktivirate ponudnika v oblaku.",
     "@consentDataMessage": {
         "description": "Consent message explaining how user data will be stored and used"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "Moje 2025, zapomnjena po 小蜗 ✨ omi.me/wrapped",
+    "wrappedShareText": "Moje 2025, zapomnjena po 小蜗 ✨ xiaowozhushou.icu/wrapped",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -9309,11 +9309,11 @@
     "pairNewDevice": "Poveži novo napravo",
     "dontSeeYourDevice": "Ne vidiš svoje naprave?",
     "reportAnIssue": "Prijavi težavo",
-    "pairingTitleOmi": "Vključi 小蜗",
+    "pairingTitleOmi": "Poveži napravo Bluetooth",
     "@pairingTitleOmi": {
         "description": "Pairing title for 小蜗 device"
     },
-    "pairingDescOmi": "Pritisnite gumb in ga držite, dokler 小蜗 ne zavibrira. Rdeča lučka pomeni, da je naprava vklopljena in pripravljena za seznanitev.",
+    "pairingDescOmi": "Vklopite Bluetooth v slušalkah, slušnem aparatu ali polževcu in jih postavite v način seznanjanja.",
     "@pairingDescOmi": {
         "description": "Pairing description for 小蜗 device"
     },
@@ -11072,8 +11072,8 @@
     "speakerLabelEarlierMatches": "{count, plural, =1{Najden v 1 prejšnjem pogovoru} other{Najden v prejšnjih pogovorih: {count}}}",
     "speakerLabelText": "{part, select, likely{Verjetno} soundsLike{Zveni kot {name}} notPerson{Ni {name}} alsoTitle{Je to tudi {name}?} alsoBody{小蜗 je našel isti glas v prejšnjih pogovorih.} confirmed{Potrdili ste to oznako} other{Preglej}}",
     "speakerLabelTalkTime": "{duration} tega glasu",
-    "findDeviceNoneTitle": "小蜗 ni bil najden",
-    "findDeviceNoneMessage": "Vklopite ga in ga držite blizu telefona.",
+    "findDeviceNoneTitle": "Ni najdene naprave Bluetooth",
+    "findDeviceNoneMessage": "Postavite slušalke, slušni aparat ali polževec v način seznanjanja in jih držite blizu telefona.",
     "startupFailedDetails": "Podrobnosti",
     "couldNotLoadApiKeys": "Ključev API ni bilo mogoče naložiti.",
     "speakerTagPromptNoAction": "Ne…",
@@ -11236,7 +11236,7 @@
     "chatAppsWaitlistConfirmed": "Hvala. WhatsApp se bo pojavil tukaj, ko bo pripravljen.",
     "chatAppsUseTelegramForNow": "Za zdaj uporabi Telegram",
     "chatAppsCouldNotOpen": "Aplikacije {app} ni bilo mogoče odpreti. Preverite, ali je nameščena, in poskusite znova.",
-    "chatAppsTryPromise": "Kaj sem včeraj obljubil Samu?",
+    "chatAppsTryPromise": "Kaj sem včeraj obljubil 小蜗?",
     "chatAppsDoesSave": "Shranjuje spomine in upravlja vaša opravila",
     "chatAppsOnTheList": "Na seznamu",
     "chatAppsNoChatsTitle": "Še ni klepetov",
@@ -11348,13 +11348,13 @@
     "paywallPlans": "Plans",
     "firstCaptureTitle": "How will you capture?",
     "firstCaptureDescription": "Choose how you want to capture your first conversation.",
-    "firstCaptureOmi": "I Have an 小蜗",
+    "firstCaptureOmi": "Poveži napravo Bluetooth",
     "firstCapturePhone": "This Phone",
     "firstCaptureWatch": "Apple Watch",
-    "firstCaptureConnectTitle": "Poveži svoj 小蜗",
-    "firstCaptureConnectDescription": "Seznani svoj 小蜗 in ta bo cel dan prostoročno zajemal tvoje pogovore.",
-    "firstCaptureConnect": "Poveži moj 小蜗",
-    "firstCaptureNoDevice": "Še nimam 小蜗ja",
+    "firstCaptureConnectTitle": "Povežite svojo napravo Bluetooth",
+    "firstCaptureConnectDescription": "小蜗 je samostojna aplikacija. Povežite slušalke, slušni aparat ali polževec prek Bluetootha in posnela bo vaše pogovore brez rok vse dni.",
+    "firstCaptureConnect": "Poveži mojo napravo",
+    "firstCaptureNoDevice": "Pomoč in dokumentacija",
     "firstCaptureSkip": "Skip for Now",
     "firstCapturePrompt": "Tell 小蜗 what you're working on today, or what's on your mind. Talk for about 30 seconds.",
     "firstCaptureKeepGoing": "Keep going… 30 seconds is ideal.",
@@ -11373,8 +11373,8 @@
     "pairingBluetoothPermission": "Allow Bluetooth access for 小蜗 in Settings, then try again.",
     "pairingNearbyPermission": "Allow Nearby devices access for 小蜗 in Settings, then try again.",
     "pairingLocationPermission": "Allow location access for 小蜗 in Settings so this phone can find your device, then try again.",
-    "pairingNotFoundOrDropped": "Couldn't reach your 小蜗. Make sure it's charged, close to your phone, and its light is blinking, then try again.",
-    "pairingBondRecovery": "Forget 小蜗 in your phone’s Bluetooth settings, then try pairing again.",
+    "pairingNotFoundOrDropped": "Naprave ni bilo mogoče doseči. Preverite, ali je vklopljena, v načinu seznanjanja in blizu telefona, nato poskusite znova.",
+    "pairingBondRecovery": "Pozabite napravo v nastavitvah Bluetooth telefona in nato poskusite znova seznaniti.",
     "pairingHowTo": "How to pair",
     "firstCaptureWatchInstructions": "Open 小蜗 on your Apple Watch and tap Record. Allow microphone access if asked. Your capture will sync to 小蜗 on this phone.",
     "firstCaptureWatchInstall": "In the Watch app on your iPhone, install 小蜗 on your Apple Watch. Then open 小蜗 on your watch and tap Record.",
@@ -11411,13 +11411,13 @@
     "chatAppsOnWaitlist": "Ste na čakalnem seznamu",
     "chatAppsWaitlistJoined": "Ste na čakalnem seznamu. Sporočili vam bomo, ko bo prostor.",
     "onboardingActCongratsTitle": "Vse je pripravljeno, {name}",
-    "onboardingActDemoSummary": "Kosilo s Samom, ki se junija seli v Lizbono. Do petka želite ekipi poslati predstavitev in na poti domov kupiti mleko.",
+    "onboardingActDemoSummary": "Kosilo s 小蜗, ki se junija seli v Lizbono. Do petka želite ekipi poslati predstavitev in na poti domov kupiti mleko.",
     "onboardingActDemoTask1": "Do petka poslati predstavitev ekipi",
     "onboardingActDemoTask2": "Na poti domov kupiti mleko",
-    "onboardingActDemoTitle": "Kosilo s Sam",
+    "onboardingActDemoTitle": "Kosilo s 小蜗",
     "onboardingActDictateBody": "Povejte po svoje. Za ostalo poskrbi 小蜗.",
     "onboardingActDictateBodyOmi": "Samo govorite. Vaš 小蜗 posluša.",
-    "onboardingActDictateExample": "Pravkar sem kosil s Sam, junija se seli v Lizbono! Opomni me, naj do petka pošljem predstavitev ekipi in na poti domov kupim mleko.",
+    "onboardingActDictateExample": "Pravkar sem kosil s 小蜗, junija se seli v Lizbono! Opomni me, naj do petka pošljem predstavitev ekipi in na poti domov kupim mleko.",
     "onboardingActDictateHint": "Ko končate, tapnite kljukico",
     "onboardingActDictateTitle": "Povejte 小蜗ju o svojem dnevu",
     "onboardingActIntro": "Preizkusimo 小蜗.",
@@ -11436,9 +11436,9 @@
     "onboardingActTasksLabel": "小蜗 je ujel vaša opravila",
     "onboardingActWriting": "Povzemamo…",
     "onboardingActYourWords": "To ste povedali",
-    "onboardingConnectOmi": "Povežite 小蜗",
-    "onboardingConnectTapToConnect": "Tapnite svoj 小蜗 za povezavo.",
-    "onboardingNoOmiYet": "Še nimate 小蜗?",
+    "onboardingConnectOmi": "Poveži napravo Bluetooth",
+    "onboardingConnectTapToConnect": "Dotaknite se naprave, da jo povežete.",
+    "onboardingNoOmiYet": "Potrebujete pomoč pri povezovanju?",
     "onboardingOmiNotOrdered": "Še nisem naročil/a",
     "onboardingOmiOrdered": "Naročil/a sem ga",
     "onboardingPermissionTapToFix": "Tapnite za popravilo",
@@ -11693,7 +11693,7 @@
     "deviceOnboardingAskNowTitle": "Zastavi vprašanje",
     "deviceOnboardingAskNowSubtitle": "Povej na glas. 小蜗 posluša.",
     "deviceOnboardingPressAgainHint": "Končano? Pritisni gumb še enkrat za pošiljanje.",
-    "pairingPowerOnTitle": "Vklopi 小蜗",
+    "pairingPowerOnTitle": "Vklopite napravo",
     "pairingPowerOnSubtitle": "Enkrat pritisni gumb in ga imej blizu telefona.",
     "walkthroughBackgroundRecordingNote": "To je to. 小蜗 bo še naprej snemal tvoje pogovore v ozadju.",
     "recapInTheBackground": "V ozadju",
@@ -11941,7 +11941,7 @@
     "@commitmentText": {
         "description": "Privacy page - commitmentText"
     },
-    "thankYouText": "Hvala, ker ste dragoceni uporabnik 小蜗ja. Če imate vprašanja ali pomisleke, se lahko obrnete na nas na team@basedhardware.com.",
+    "thankYouText": "Hvala, ker ste dragoceni uporabnik 小蜗ja. Če imate vprašanja ali pomisleke, se lahko obrnete na nas na 1367557521@qq.com.",
     "@thankYouText": {
         "description": "Privacy page - thankYouText"
     },
@@ -12147,8 +12147,8 @@
     "prepaidCodeRedeem": "Unovči",
     "prepaidCodeRedeemed": "Koda unovčena",
     "prepaidCodeResult": "{reason, select, invalid{Ta koda ni veljavna. Preverite jo in poskusite znova.} used{Ta koda je že bila uporabljena.} expired{Tej kodi je potekla veljavnost.} hasPlan{Že imate paket. Vaša koda ni bila uporabljena. Unovčite jo, ko se vaš paket konča.} notPrepaid{Te kode ni mogoče unovčiti tukaj. Uporabite jo, ko izberete paket.} notEligible{Te kode ni mogoče uporabiti v tem računu.} rateLimited{Preveč poskusov. Poskusite pozneje.} other{Prišlo je do napake. Poskusite znova.}}",
-    "playStripeBilledOnWeb": "Obračunano prek omi.me. Prekličite tukaj kadar koli.",
-    "playStripeBilledOnWebShort": "Obračunano prek omi.me.",
+    "playStripeBilledOnWeb": "Obračunano prek xiaowozhushou.icu. Prekličite tukaj kadar koli.",
+    "playStripeBilledOnWebShort": "Obračunano prek xiaowozhushou.icu.",
     "playStripePlanPaused": "Vaš paket {plan} je začasno ustavljen.",
     "firmwareNewestSupportedForDevice": "Vaša naprava že uporablja najnovejšo podprto različico firmwareja",
     "firmwareSyncRecordingsFirstTitle": "Najprej sinhronizirajte posnetke",
@@ -12204,7 +12204,7 @@
     "permissionPrimingBlocked": "To je izklopljeno v nastavitvah. Tam to vklopite, da ga lahko uporabljate.",
     "permissionPrimingLocationCta": "Dovoli dostop do lokacije",
     "pairingConnecting": "Povezovanje …",
-    "pairingLookingForOmi": "Iskanje naprave 小蜗 …",
+    "pairingLookingForOmi": "Iskanje naprav Bluetooth…",
     "uploadsSafeOnPhone": "{count, plural, =1{1 posnetek je varno shranjen v tem telefonu. 小蜗 samodejno poskuša znova.} other{Posnetki so varno shranjeni v tem telefonu. Število posnetkov: {count}. 小蜗 samodejno poskuša znova.}}",
     "firstMemoryCouldNotStart": "小蜗 ni mogel začeti poslušati. Za zdaj lahko ta korak preskočite.",
     "playbackSpeedChange": "Spremeni hitrost na {speed}",
@@ -12219,17 +12219,17 @@
     "consentPromiseOpenSource": "小蜗 je odprtokoden, zato lahko vsak preveri, kaj počne.",
     "deviceCatchUpFromOmi": "iz naprave 小蜗",
     "localAudioKeepDays": "{days} dni",
-    "permissionPrimingNotificationsSample": "Vaš klepet s Samom: 3 nadaljnji koraki za pošiljanje",
+    "permissionPrimingNotificationsSample": "Vaš klepet s 小蜗: 3 nadaljnji koraki za pošiljanje",
     "firstMemoryListeningDevice": "Poslušanje prek naprave 小蜗",
     "permissionPrimingBackgroundTitle": "小蜗 naj deluje tudi v ozadju",
     "deviceAlsoCatchingUp": "prenaša se tudi iz naprave 小蜗",
     "firstMemoryFreeTalkDevice": "Samo govorite. Vaša naprava 小蜗 že posluša, zato vam ni treba pritisniti nobenega gumba.",
     "deviceOnboardingSkipStep": "Preskoči ta korak",
-    "consentPromiseNoTraining": "Naši partnerji za umetno inteligenco svojih modelov ne učijo na vaših pogovorih.",
+    "consentPromiseNoTraining": "小蜗 does not use your conversations to train models. Whether a third-party cloud service you enable uses them for training is governed by that service's privacy policy.",
     "speakerTalkTime": "Čas govora {duration}",
     "deviceSafeOnPhone": "varno shranjeno v tem telefonu",
     "firstMemoryFreeTalkHints": "Na primer: na čem delate, kaj radi počnete v prostem času ali koga boste videli ta teden.",
-    "pairingReadyTitle": "Vaša naprava 小蜗 je pripravljena",
+    "pairingReadyTitle": "Vaša naprava je pripravljena",
     "uploadsNotGoingThrough": "Nalaganje ne deluje",
     "pairingAddDeviceHint": "Vklopite napravo in jo približajte telefonu, nato tapnite »Dodaj napravo«.",
     "pairingAddDevice": "Dodaj napravo",
@@ -12237,7 +12237,7 @@
     "speakerClipPlay": "Predvajaj izsek pri {time}",
     "syncDetailsCouldNotUpload": "Nalaganje ni uspelo",
     "firstMemoryFreeTalkPhone": "Samo govorite. Za zdaj 小蜗 posluša prek telefona.",
-    "consentPromiseEncrypted": "Šifrirano med prenosom in shranjevanjem.",
+    "consentPromiseEncrypted": "Conversations and recordings are stored on your device. When you enable cloud services, data is sent over HTTPS to the service providers you choose.",
     "deviceUploadingQueue": "{duration} se nalaga",
     "voiceProfileRecordingInProgress": "小蜗 trenutno snema pogovor. Najprej ga dokončajte, nato se vrnite in 小蜗 naučite prepoznati svoj glas.",
     "speakerClipStop": "Ustavi izsek",
@@ -12247,7 +12247,7 @@
     "localAudioKeepRecentConfirmAction": "Odstrani starejši zvok",
     "firstMemoryMicrophoneNeeded": "小蜗 potrebuje dostop do mikrofona, da vas lahko sliši.",
     "firstMemoryAllowMicrophone": "Dovoli mikrofon",
-    "permissionPrimingLocationSample": "Kava s Samom · Središče mesta",
+    "permissionPrimingLocationSample": "Kava s 小蜗 · Središče mesta",
     "firstMemoryListeningPhone": "Poslušanje prek telefona",
     "permissionPrimingLocationTitle": "Zapomnite si, kje so se stvari zgodile",
     "firstMemoryFreeTalkTitle": "Povejte 小蜗, kakšen je bil vaš teden",
@@ -12256,7 +12256,7 @@
     "permissionPrimingLocationBody": "小蜗 zabeleži, kje je potekal posamezen pogovor, da ga lahko pozneje najdete po kraju. To lahko kadar koli spremenite v nastavitvah.",
     "deviceOnboardingEndConversationSaved": "Shranjeno. Začel se je nov pogovor.",
     "permissionPrimingNotificationsCta": "Dovoli obvestila",
-    "pairingHoldCloseTitle": "Približajte 小蜗 telefonu",
+    "pairingHoldCloseTitle": "Držite napravo blizu telefona",
     "consentPromiseDeleteAnytime": "Kadar koli izbrišite kateri koli pogovor ali vse svoje podatke.",
     "permissionPrimingNotificationsTitle": "Obvestila o nadaljnjih korakih prejmite takoj, ko so pripravljena",
     "pairingConnected": "Povezano",
@@ -12264,9 +12264,9 @@
     "playbackSkipForward": "Naprej za {seconds} sekund",
     "voiceProfileNotesOnTheWay": "Vaši zapiski so na poti na začetni zaslon",
     "permissionPrimingNotificationsBody": "小蜗 pošilja povzetke pogovorov, opomnike za opravila in odgovore iz vaših aplikacij. To lahko kadar koli spremenite v nastavitvah.",
-    "pairingWakeStepPress": "Pritisnite gumb in ga držite, dokler 小蜗 ne zavibrira.",
-    "pairingWakeStepLight": "Poiščite rdečo lučko, ki sveti neprekinjeno ali utripa. Rdeča pomeni, da je naprava vklopljena in pripravljena za seznanitev. Je že rdeča? Vse je pripravljeno.",
-    "pairingWakeStepClose": "Držite jo ob telefonu, nato tapnite Nadaljuj.",
+    "pairingWakeStepPress": "Vklopite slušalke, slušni aparat ali polževec in jih postavite v način seznanjanja Bluetooth.",
+    "pairingWakeStepLight": "小蜗 je samostojna aplikacija: povezuje se prek Bluetootha, brez ločene strojne opreme 小蜗, ki bi jo morali kupiti.",
+    "pairingWakeStepClose": "Držite napravo blizu telefona, nato dotaknite se Naprej in jo izberite s seznama.",
     "pairingChooseDifferentDevice": "Izberi drugo napravo",
     "pairingStillConnecting": "Še vedno se povezuje… Preverite, ali lučka sveti rdeče in ali je naprava tik ob telefonu.",
     "pairingSwitchingDevice": "Ustavljanje te naprave…",
@@ -12277,12 +12277,12 @@
     "pairingHelpLightBlue": "Modra: povezana s telefonom",
     "pairingHelpLightOff": "Brez lučke: naprava je izklopljena ali je baterija prazna. Polnite jo nekaj minut.",
     "pairingHelpPowerTitle": "Vklop in izklop",
-    "pairingHelpTurnOn": "Vklop: pritisnite gumb in ga držite, dokler 小蜗 ne zavibrira.",
+    "pairingHelpTurnOn": "Vklopite slušalke, slušni aparat ali polževec in jih postavite v način seznanjanja Bluetooth.",
     "pairingHelpTurnOff": "Izklop: držite gumb 3 sekunde.",
     "pairingHelpWaitAfterOff": "Ste jo pravkar izklopili? Pred ponovnim vklopom počakajte nekaj sekund.",
     "pairingHelpStillTitle": "Se še vedno ne poveže?",
-    "pairingHelpKeepClose": "小蜗 držite tik ob telefonu, pri čemer naj bo Bluetooth vklopljen.",
-    "pairingHelpRestart": "Izklopite in znova vklopite 小蜗, nato poskusite znova.",
+    "pairingHelpKeepClose": "Držite napravo tik ob telefonu z vklopljenim Bluetoothom.",
+    "pairingHelpRestart": "Izklopite in znova vklopite napravo, nato poskusite znova.",
     "pairingHelpOtherDevices": "Uporabljate drugo napravo? Oglejte si vse podprte naprave",
     "connectAgentChatApps": "Aplikacije za klepet",
     "connectClaudeTitle": "Poveži Claude",
@@ -12468,5 +12468,33 @@
     "whisperBackupModelLabel": "Rezervni model Whisper",
     "whisperBackupModelHint": "Izberite velikost, ki ni tiny, za prepis z whisper.",
     "useHeadsetMicRecording": "Snemanje s slušalkami Bluetooth",
-    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards."
+    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards.",
+    "sensitiveConsentSectionTitle": "Sensitive Information Consent",
+    "sensitiveConsentSectionSubtitle": "Review and manage separate consent for location, voiceprint, health, contacts, screen reading, and reminders.",
+    "sensitiveConsentPageTitle": "Sensitive Information Consent",
+    "sensitiveConsentPageIntro": "The features below process your sensitive personal information. We process it only after your separate consent; declining or withdrawing consent does not affect your use of other features. You can review consent status here and withdraw at any time.",
+    "sensitiveConsentGrantedAt": "Consented on {time}",
+    "sensitiveConsentNotGranted": "Not consented",
+    "sensitiveConsentGrant": "Consent",
+    "sensitiveConsentWithdraw": "Withdraw",
+    "sensitiveConsentWithdrawTitle": "Withdraw consent?",
+    "sensitiveConsentWithdrawMessage": "After withdrawal, 小蜗 will stop processing your {name}. Using the related feature again will require your separate consent.",
+    "sensitiveConsentWithdrawn": "Consent withdrawn",
+    "sensitiveConsentAgree": "Agree",
+    "sensitiveConsentDecline": "Not now",
+    "sensitiveConsentCheckbox": "I have read and understood the above and consent to 小蜗 processing this sensitive personal information.",
+    "sensitiveConsentRequiredMessage": "Your separate consent is required to use this feature.",
+    "sensitiveConsentDialogTitle": "Separate consent for {name}",
+    "sensitiveConsentItemLocationTitle": "Location",
+    "sensitiveConsentItemLocationBody": "To label where a conversation took place, 小蜗 needs your approximate location (about 100 m accuracy), obtained only in the foreground while location permission is enabled. Location information is sensitive personal information; we process it only with your consent and store it on your device. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemVoiceprintTitle": "Voiceprint",
+    "sensitiveConsentItemVoiceprintBody": "To recognize your voice on-device and enable voice wake, 小蜗 needs to record your voice and extract voice features; the voiceprint model stays on your device. Voiceprint information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemHealthTitle": "Health",
+    "sensitiveConsentItemHealthBody": "To answer health questions you initiate, 小蜗 reads steps, walking and running distance, active energy, heart rate, sleep, and workouts from Apple Health and never writes to Apple Health. Health information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemContactsTitle": "Contacts",
+    "sensitiveConsentItemContactsBody": "To share a conversation with a contact you choose, call a contact, or look up a contact when you ask, 小蜗 reads contact names and phone numbers from your address book. Contacts information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.",
+    "sensitiveConsentItemScreenReadingTitle": "Screen Reading",
+    "sensitiveConsentItemScreenReadingBody": "To answer your question about what is on the current screen, 小蜗 needs the system accessibility service to read visible text and control information on the current screen only when you actively ask. Screen content may contain sensitive personal information; we read it on demand, do not store the raw screen content, and do not collect input content. Screen reading is sensitive personal information processing; we do it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local processing, access control, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent, and also turn off the accessibility service in system settings.",
+    "sensitiveConsentItemRemindersTitle": "Reminders",
+    "sensitiveConsentItemRemindersBody": "To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent."
 }

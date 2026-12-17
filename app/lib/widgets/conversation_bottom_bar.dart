@@ -109,7 +109,9 @@ class ConversationBottomBar extends StatefulWidget {
   final bool liveEndKept;
   final bool hasSegments;
   final ServerConversation? conversation;
-  final Function(Future<void> Function(double start, double end))? onSeekFunctionReady;
+  // The installed seek function takes (start, end) and a `[playback-seek]` route label
+  // (`tile`, `search`); the page's call sites pass the route through.
+  final Function(Future<void> Function(double start, double end, {String route}))? onSeekFunctionReady;
   final VoidCallback? onAudioInteraction;
 
   /// Opens Ask 小蜗 about this conversation; the detail bar's Ask button and Ask 小蜗 bar.
@@ -322,7 +324,7 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     }
     if (widget.conversation?.id != oldWidget.conversation?.id) {
       _audioSourceSnapshot = _audioSourceFingerprint();
-      _teardownPlayer(newConversation: true);
+      _teardownPlayer(newConversation: true, reason: 'conversation_changed');
       _calculateTotalDuration();
       _probeLocalAudio();
       return;
@@ -361,14 +363,48 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
   }
 
   void _invalidateAudioSource() {
-    _teardownPlayer(report: false, newConversation: true);
+    _teardownPlayer(
+      report: false,
+      newConversation: true,
+      reason: 'source_changed',
+      loading: _isAudioLoading,
+    );
     _calculateTotalDuration();
     final controller = widget.playbackController;
     if (controller == null) return;
     final generation = _loadGeneration;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && generation == _loadGeneration) controller.playerDetached();
+      if (!mounted || generation != _loadGeneration) return;
+      controller.playerDetached();
+      // D-B14-1: the tap that was loading the old source still wants to play; run it once more on
+      // the new one. Only the latest intent counts (checked in _seekWall).
+      if (controller.hasPendingPlay) {
+        unawaited(
+          _resumePendingPlay(controller, const Duration(milliseconds: 0)),
+        );
+      }
     });
+  }
+
+  /// Re-runs the play intent that a source change interrupted: loads the fresh audio, then seeks
+  /// to the controller's pending point and plays. [waited] is what the interrupted run already waited.
+  Future<void> _resumePendingPlay(
+    ConversationPlaybackController controller,
+    Duration waited,
+  ) async {
+    final intent = controller.intentGeneration;
+    if (!mounted || !_isAudioInitialized && !await _initAudioIfNeeded()) return;
+    // A gesture that landed while the fresh audio loaded (another line, a scroll) is the one that
+    // applies; its own seek waited for this same load.
+    if (!mounted || _audioPlayer == null || !controller.hasPendingPlay || intent != controller.intentGeneration) return;
+    _pendingSeekRoute = _lastPlayRoute;
+    final wall = controller.hasPending ? controller.resumeWall! : controller.wallPosition.value;
+    await _seekWall(
+      wall,
+      play: true,
+      strict: controller.hasPending && controller.pendingStrict,
+      waited: waited,
+    );
   }
 
   /// The waveform's window once the audio is loaded: the mapped wall end (or the playable parts'
@@ -400,7 +436,7 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
   void dispose() {
     widget.playbackController?.detachSeekHandler(_seekWallHandler);
     widget.playbackController?.detachPauseHandler(_pauseHandler);
-    _teardownPlayer(report: false);
+    _teardownPlayer(report: false, reason: 'dispose', loading: _isAudioLoading);
     widget.playbackController?.playerDetached(notify: false);
     _artifactPosition.dispose();
     super.dispose();
@@ -417,7 +453,12 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
   /// are already gone. [newConversation] also clears the failure and missing
   /// ranges; a retry of the same conversation keeps its inline error until
   /// the fresh fetch answers.
-  void _teardownPlayer({bool report = true, bool newConversation = false}) {
+  void _teardownPlayer(
+      {bool report = true, bool newConversation = false, required String reason, bool loading = false}) {
+    // Why the player was dropped: a load that ends here was interrupted, not failed (D-B14-1).
+    if (loading) {
+      print('[playback-load] conv=${widget.conversation?.id} reason=$reason gen=$_loadGeneration result=aborted');
+    }
     _loadGeneration++;
     _seekGeneration++;
     _loadLabelTimer?.cancel();
@@ -539,10 +580,40 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
   /// The seek handler the playback controller forwards wall-clock intents to.
   /// [strict] taps use the no-gap-snap map so a line in a collapsed gap does
   /// not jump into a later span (#4471); scrubs and reader repositions snap.
-  Future<void> _seekWall(double wallSeconds, {required bool play, required bool strict}) async {
+  /// The gesture that reached [_seekWall] first, for the `[playback-seek]` log: set by
+  /// [seekToTranscriptSegment] and read once, since a controller seek forwards synchronously.
+  String? _pendingSeekRoute;
+
+  /// The route of the latest play intent, reused when a source change makes the bar re-run it.
+  String _lastPlayRoute = 'play';
+
+  /// Wall-clock seek from the page's playback controller. Waits for the player to load when it
+  /// has to, then maps strictly ([strict], a line tap) or with gap-snap (a scrub).
+  Future<void> _seekWall(
+    double wallSeconds, {
+    required bool play,
+    required bool strict,
+    Duration waited = Duration.zero,
+  }) async {
     widget.onAudioInteraction?.call();
+    final route = _pendingSeekRoute ?? (play ? 'play' : 'scrub');
+    _pendingSeekRoute = null;
     final generation = ++_seekGeneration;
-    if (!_isAudioInitialized && !await _initAudioIfNeeded()) return;
+    final stopwatch = Stopwatch()..start();
+    int elapsedMs() => waited.inMilliseconds + stopwatch.elapsedMilliseconds;
+    if (!_isAudioInitialized && !await _initAudioIfNeeded()) {
+      // No player came out of the load: nothing to play here, and a newer load may still answer.
+      if (!mounted || generation != _seekGeneration) return;
+      _logPlaybackSeek(
+        route: route,
+        wallSeconds: wallSeconds,
+        artifactSeconds: null,
+        strict: strict,
+        waitedMs: elapsedMs(),
+        result: _failure == _AudioFailure.unmappable ? 'unmappable' : 'no_audio',
+      );
+      return;
+    }
     if (!mounted || _audioPlayer == null || generation != _seekGeneration) return;
 
     // A newer gesture may have landed while init was awaited: the
@@ -558,7 +629,16 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     final artifact = mapper == null
         ? null
         : (strict ? mapper.wallToArtifactStrict(wallSeconds) : mapper.wallToArtifact(wallSeconds));
+    final waitedMs = stopwatch.elapsedMilliseconds;
     if (artifact == null) {
+      _logPlaybackSeek(
+        route: route,
+        wallSeconds: wallSeconds,
+        artifactSeconds: null,
+        strict: strict,
+        waitedMs: waitedMs,
+        result: mapper == null ? 'no_audio' : 'unmappable',
+      );
       // A speaker clip that cannot start ends on its own; it never puts the whole player into
       // Audio Unavailable (clips are offered only where they map, so this is a race with loading).
       if (controller?.activeClip.value != null) {
@@ -577,12 +657,34 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
       await _audioPlayer!.pause();
       if (!mounted || _audioPlayer == null || generation != _seekGeneration) return;
     }
-    if (!await _seekToCombinedPosition(Duration(milliseconds: (artifact * 1000).clamp(0, double.infinity).toInt()))) {
+    if (!await _seekToCombinedPosition(
+      Duration(
+        milliseconds: (artifact * 1000).clamp(0, double.infinity).toInt(),
+      ),
+    )) {
       return;
     }
-    if (!mounted || _audioPlayer == null || generation != _seekGeneration) return;
+    if (!mounted || _audioPlayer == null || generation != _seekGeneration) {
+      _logPlaybackSeek(
+        route: route,
+        wallSeconds: wallSeconds,
+        artifactSeconds: artifact,
+        strict: strict,
+        waitedMs: waitedMs,
+        result: 'aborted',
+      );
+      return;
+    }
     if (controller != null && intent != controller.intentGeneration) return;
     controller?.clearPending();
+    _logPlaybackSeek(
+      route: route,
+      wallSeconds: wallSeconds,
+      artifactSeconds: artifact,
+      strict: strict,
+      waitedMs: waitedMs,
+      result: 'ok',
+    );
 
     if (play && !_effectivePlaying) {
       PlatformManager.instance.analytics.audioPlaybackStarted(
@@ -606,21 +708,75 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
   /// falls in a collapsed inter-part gap does not jump into a later span
   /// (#4471). Works on the dense conversation artifact and on a part playlist
   /// whose parts carry their start times; otherwise playback is unavailable.
-  Future<void> seekToTranscriptSegment(double segmentStartSeconds, double segmentEndSeconds) async {
+  Future<void> seekToTranscriptSegment(
+    double segmentStartSeconds,
+    double segmentEndSeconds, {
+    String route = 'tile',
+  }) async {
     final conversationId = widget.conversation?.id ?? '';
-    final mapper = _timelineMapper;
-    final mapped = mapper?.wallToArtifactStrict(segmentStartSeconds);
+    final mapped = (_isAudioInitialized ? _timelineMapper : _metadataMapper)?.wallToArtifactStrict(segmentStartSeconds);
     PlatformManager.instance.analytics.transcriptSegmentTapped(
       conversationId: conversationId,
       segmentStartSeconds: segmentStartSeconds,
       seekPositionSeconds: mapped ?? segmentStartSeconds,
     );
     final controller = widget.playbackController;
+    _pendingSeekRoute = route;
+    _lastPlayRoute = route;
     if (controller != null) {
       controller.seek(segmentStartSeconds, play: true, strict: true);
     } else {
       unawaited(_seekWall(segmentStartSeconds, play: true, strict: true));
     }
+  }
+
+  String? _segmentIdAt(double wallSeconds) {
+    final segments = widget.conversation?.transcriptSegments ?? const <TranscriptSegment>[];
+    for (final s in segments) {
+      if (wallSeconds >= s.start && wallSeconds < s.end) return s.id;
+    }
+    return null;
+  }
+
+  String? _audioFileIdAt(double wallSeconds) {
+    for (final span in _timelineMapper?.spans ?? const <ConversationAudioSpan>[]) {
+      if (wallSeconds >= span.wallOffset && wallSeconds < span.wallEnd) return span.fileId;
+    }
+    return null;
+  }
+
+  double? _audioSecondsInSpanAt(double? artifactSeconds) {
+    if (artifactSeconds == null) return null;
+    for (final span in _timelineMapper?.spans ?? const <ConversationAudioSpan>[]) {
+      if (artifactSeconds >= span.artifactOffset && artifactSeconds < span.artifactEnd) {
+        return artifactSeconds - span.artifactOffset;
+      }
+    }
+    return null;
+  }
+
+  /// One line per tap that reached the player: [result] is `ok`, `unmappable` (the tap fell in a
+  /// collapsed gap), `no_audio` (nothing could play) or `aborted` (a source change dropped the
+  /// player mid-seek). [waitedMs] is how long the seek waited for the audio to load.
+  void _logPlaybackSeek({
+    required String route,
+    String? conversationId,
+    String? segmentId,
+    required double wallSeconds,
+    required double? artifactSeconds,
+    required bool strict,
+    required int waitedMs,
+    required String result,
+  }) {
+    conversationId ??= widget.conversation?.id ?? '';
+    segmentId ??= _segmentIdAt(wallSeconds);
+    final audioId = artifactSeconds == null ? null : _audioFileIdAt(wallSeconds);
+    debugPrint(
+      '[playback-seek] conv=$conversationId route=$route segment=$segmentId '
+      'wall=${wallSeconds.toStringAsFixed(3)} artifact=${artifactSeconds?.toStringAsFixed(3) ?? 'null'} '
+      'strict=$strict audio=$audioId inAudio=${_audioSecondsInSpanAt(artifactSeconds)?.toStringAsFixed(3) ?? 'null'} '
+      'waited=$waitedMs result=$result',
+    );
   }
 
   /// Resolves the conversation's audio and loads it into a new player. True when it can play; on
@@ -682,6 +838,8 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
       conversationId: widget.conversation?.id ?? '',
       reason: analyticsReason ?? failure.wireName,
     );
+    // Nothing plays from a failed load; a later source change must not revive this intent.
+    widget.playbackController?.cancelPendingPlay();
     if (mounted) setState(() => _failure = failure);
     widget.playbackController?.reportFailure(true);
   }
@@ -1104,7 +1262,7 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     widget.onAudioInteraction?.call();
     setState(() => _failure = null);
     widget.playbackController?.reportFailure(false);
-    _teardownPlayer();
+    _teardownPlayer(reason: 'retry', loading: _isAudioLoading);
     await _initAudioIfNeeded();
   }
 
@@ -1115,13 +1273,25 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
 
   Future<void> _togglePlayPause() async {
     widget.onAudioInteraction?.call();
-    if (!_isAudioInitialized && (_isAudioLoading || !await _initAudioIfNeeded())) return;
+    final stopwatch = Stopwatch()..start();
+    // A tap while the audio loads waits for that load instead of doing nothing; one that the
+    // load cannot answer (a source change dropped the player) is picked up by [_resumePendingPlay].
+    final controller = widget.playbackController;
+    if (!_isAudioInitialized) {
+      // Play waits for the load it starts or finds in flight; if a source change drops the player
+      // meanwhile, the pending play brings it back on the new source (_invalidateAudioSource).
+      controller?.markPendingPlay();
+      if (!await _initAudioIfNeeded()) return;
+      controller?.cancelPendingPlay();
+    }
     if (!mounted || _audioPlayer == null) return;
+    final initWaited = stopwatch.elapsedMilliseconds;
 
     final conversationId = widget.conversation?.id ?? '';
 
     if (_effectivePlaying) {
       // Track pause
+      controller?.cancelPendingPlay();
       final position = _audioPlayer!.position;
       final currentIndex = _audioPlayer!.currentIndex ?? 0;
       final combinedPosition = _getCombinedPosition(currentIndex, position);
@@ -1144,7 +1314,6 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
       // tap maps strict, a scrub or scroll snaps into captured audio. Read it
       // after the awaited init so the newest gesture is the one applied, and
       // supersede any older in-flight seek.
-      final controller = widget.playbackController;
       final completed = _audioPlayer!.processingState == ProcessingState.completed;
       if (completed) {
         // just_audio leaves playing:true at completed; pause() resets its
@@ -1165,13 +1334,23 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
         final artifact = mapper == null
             ? null
             : (strict ? mapper.wallToArtifactStrict(resumeWall) : mapper.wallToArtifact(resumeWall));
+        _logPlaybackSeek(
+          route: 'play',
+          wallSeconds: resumeWall,
+          artifactSeconds: artifact,
+          strict: strict,
+          waitedMs: initWaited,
+          result: artifact == null ? (mapper == null ? 'no_audio' : 'unmappable') : 'ok',
+        );
         if (artifact == null && mapper != null && strict) {
           _setFailure(_AudioFailure.unmappable);
           return;
         }
         if (artifact != null) {
           if (!await _seekToCombinedPosition(
-            Duration(milliseconds: (artifact * 1000).clamp(0, double.infinity).toInt()),
+            Duration(
+              milliseconds: (artifact * 1000).clamp(0, double.infinity).toInt(),
+            ),
           )) {
             return;
           }
@@ -1179,10 +1358,20 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
           if (intent != controller.intentGeneration) return;
           controller.clearPending();
         }
-      } else if (completed) {
-        // Completed playback still reports playing: rewind before restarting.
-        if (!await _seekToCombinedPosition(Duration.zero)) return;
-        if (!mounted || _audioPlayer == null) return;
+      } else {
+        if (completed) {
+          // Completed playback still reports playing: rewind before restarting.
+          if (!await _seekToCombinedPosition(Duration.zero)) return;
+          if (!mounted || _audioPlayer == null) return;
+        }
+        _logPlaybackSeek(
+          route: 'play',
+          wallSeconds: controller?.wallPosition.value ?? 0,
+          artifactSeconds: _singleArtifact ? (controller?.wallPosition.value ?? 0) : null,
+          strict: false,
+          waitedMs: initWaited,
+          result: 'ok',
+        );
       }
 
       // Play always re-engages follow — even onto the same line the reader

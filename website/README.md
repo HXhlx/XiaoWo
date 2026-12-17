@@ -5,6 +5,7 @@
 | 页面 | 文件 | 读者 |
 |---|---|---|
 | 主页 | `index.html` | 用户 |
+| 找不到页面时的 404 页 | `404.html` | 用户 |
 | 文档 › 使用说明 | `docs/index.html` | 用户 |
 | 文档 › 常见问题 | `docs/faq/index.html` | 用户 |
 | 文档 › 找人帮忙 | `docs/help/index.html` | 用户 |
@@ -16,7 +17,7 @@
 | 社区（找人帮忙 / 用户 / 开发者 / 支持 / 守则），**暂时屏蔽** | `community/index.html` | 用户为主 |
 | 共用样式、脚本、标志 | `assets/` | — |
 
-联系方式：QQ 群 1139394677（答疑群）、QQ 1367557521、微信 hxhlx743、邮箱 1367557521@qq.com。写在“找人帮忙”（`docs/help/`）、每页页脚和两份正式文本的“联系我们”，改的时候几处一起改；仓库根目录的 `README.md`“联系我们”也有一份。
+联系方式：QQ 群 1139394677（答疑群）、QQ 1367557521、微信 hxhlx743、邮箱 1367557521@qq.com。写在“找人帮忙”（`docs/help/`）、每页页脚和两份正式文本的“联系我们”，改的时候几处一起改；仓库根目录的 `README.md`“联系我们”也有一份。个人信息处理者/运营者：向瀚淋；联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱、ICP 备案号与公安备案号待补齐（见“待补”）。
 
 视频账号（都叫 HXhlx）：页面上只放主页链接，不写号码。链接放在主页“视频”那段和“找人帮忙”的“视频评论”一行；仓库根目录的 `README.md`“联系我们”也有一份，改的时候一起改。
 
@@ -89,7 +90,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 - 先核对 App 的真实行为，再改文字；改完把“更新日期”改成当天。重大变化在官网显著提示。
 - 免除或限制责任的条款要加粗（《民法典》第 496 条的提示义务）。
 - 隐私政策写的事实和出处：原声默认留 7 天、最多 2 GB（`app/lib/backend/preferences.dart` `localAudioRecent`）；模型下载站点（`app/lib/local_backend/on_device_models.dart`）；权限（`app/android/app/src/main/AndroidManifest.xml`）；官网日志留约 11 天（主机 `/etc/logrotate.d/nginx`：每天轮换、留 10 份）；App 首启隐私说明（`consentDataMessageLocal`）；语义搜索、每日总结、说话人识别（第二条第（二）项，以及第三、五、六、八条相关的句子；用户协议第二、五、八条）：按 2026-12-09 发起人的决定写，App 里接上以后再对一遍；不拿来训练模型（要点、第二条）：我们没有接收这些信息的服务器，App 里从上游带来的“训练数据计划”只连本机后端，本地后端对 `v1/users/training-data-opt-in` 只回 `opted_in: false`（`tools/flutter_backend/lib/src/extra_routes.dart`）。这些一变，隐私政策跟着改。
-- 运营者名称：现在写的是“小蜗助手项目”。个人信息保护法要求写明处理者的名称或姓名，备案时请换成备案主体的名称。
+- 运营者名称：已写为“向瀚淋”。个人信息保护法要求写明处理者的名称或姓名、联系方式等；联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱、通信地址仍为“待补充”，上线前须补齐。
 
 ## 部署到腾讯云主机
 
@@ -97,10 +98,10 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 
 | 项 | 值 |
 |---|---|
-| 主机 | 腾讯云上海 `<instance-id-removed>`，<server-ip-removed>，TencentOS Server 4；本机 ssh 别名 `<ssh-alias-removed>` |
-| 域名 | xiaowozhushou.icu、www.xiaowozhushou.icu（A 记录都指向上面的 IP） |
+| 主机 | 腾讯云上海一台 Linux 主机（实例与登录方式见内部运维记录，不写入本仓库） |
+| 域名 | xiaowozhushou.icu、www.xiaowozhushou.icu |
 | 网站文件 | `/var/www/xiaowo/current` → `releases/<时间>`，留最近 5 版 |
-| nginx | 1.29.8，站点设置 `/etc/nginx/conf.d/xiaowo.conf` = `deploy/nginx-xiaowo.conf` |
+| nginx | 站点设置 `/etc/nginx/conf.d/xiaowo.conf` = `deploy/nginx-xiaowo.conf`（版本与路径见内部运维记录） |
 | 证书 | Let's Encrypt，`/etc/letsencrypt/live/xiaowozhushou.icu/`；`certbot-renew.timer` 每天两次检查，到期前自动续，续完 reload nginx |
 | 端口 | 安全组开了 80、443；主机 firewalld 开了 http、https |
 | 备案 | **蜀ICP备2026079155号**（主体备案号，2026-12-09 通过）。每页底部正中显示，链到 https://beian.miit.gov.cn/ |
@@ -133,7 +134,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 ### 每次更新
 
 ```powershell
-./website/deploy/deploy.ps1 -Server <ssh-alias-removed>   # 页脚自动带上备案号
+./website/deploy/deploy.ps1 -Server <ssh-alias> -NoBeian                  # 备案前
+./website/deploy/deploy.ps1 -Server <ssh-alias> -Beian '你的ICP备案号'   # 备案后
 ```
 
 - 部署到这台主机，不要加 `-NoBeian`。工信部要求页脚一直显示备案号，不显示会被责令改正、罚款。`-NoBeian` 只用于香港、海外主机。
@@ -151,4 +153,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
   - 按意思搜：`v1/conversations/search` 和对话工具 `conversations/search` 现在只比对标题里的字（`tools/flutter_backend/lib/src/router.dart`）；回忆按意思搜要本地向量模型在才行。
   - 给说话的人起名、下次认出来：`segments/assign-bulk`、`recording-speakers` 还只回空结果（`tools/flutter_backend/lib/src/extra_routes.dart`）。
   - 每日总结：`buildDailySummary` 只列出当天的聊天标题（`tools/flutter_backend/lib/src/user_store.dart`），没有用模型写要点、决定；设置接口是固定值。
-- App 设置里“数据与隐私”的隐私链接还指向 omi 官网（`app/lib/pages/settings/data_privacy_page.dart`），https 能打开后改成 `https://xiaowozhushou.icu/privacy/`。
+- App 内“数据与隐私”及首次启动的隐私政策/用户协议链接已指向 `https://xiaowozhushou.icu/privacy/` 与 `https://xiaowozhushou.icu/terms/`（`app/lib/providers/auth_provider.dart`、`app/lib/pages/settings/data_privacy_page.dart`）。上线前须确认域名完成 ICP 备案且 HTTPS 可访问；若仍不可达，应将两份文本内置到 App 内。
+- 两份正式文本中运营者的联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱、通信地址：待补充。
+- ICP 备案号、公安备案号：待备案完成后用 `deploy.ps1` 填入页脚。
+- 官网访问日志 11 天删除依赖主机 `/etc/logrotate.d/nginx` 配置：上线前核实配置存在并生效。

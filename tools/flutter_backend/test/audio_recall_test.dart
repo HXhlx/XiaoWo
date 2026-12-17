@@ -140,11 +140,88 @@ void main() {
     final second = spans[1] as Map;
     expect(first['artifact_offset'], 0.0);
     expect(first['len'], 10.0);
+    // D-B13-1/-2: a kept row's wall position is where its PCM sits in the
+    // artifact (its cumulative second), which is where the transcript line that
+    // produced it starts — not the wall-clock write moment.
     expect(first['wall_offset'], closeTo(0, 0.001));
     expect(second['artifact_offset'], 10.0);
     expect(second['len'], 2.0);
     expect(second['wall_offset'], closeTo(10, 0.001));
     expect((conv['conversation_audio'] as Map)['captured_duration'], 12.0);
+  });
+
+  test('(乙) a batch-lane conversation anchors each line where its audio sits (D-B13-1/2)', () async {
+    final (server, path) = await _boot();
+    final db = _openSide(path);
+    // A batch-lane conversation (sync WAL / phone-mic) writes each chunk's kept
+    // audio only after STT, so a row's created_at is its write moment, far behind
+    // its audio. Model G2a: two 30s chunks contiguous from t=0, created_at at
+    // 99.128s and 180s. Under the old `created_at - len` the first span's wall
+    // was 69.128 and the second (150) came before it — a transcript line at its
+    // real second (30.0) fell in a gap and strict taps reported unmappable.
+    final base = DateTime.utc(2026, 12, 12, 17, 48, 31);
+    // Both rows are `codec 'opus'` (batch lane), so the spans anchor at the audio
+    // second, not the write moment.
+    db.db.execute(
+      'INSERT INTO conversation_audio (conversation_id, pcm, sample_rate, created_at, codec) VALUES (?, ?, 16000, ?, ?)',
+      [
+        'g2a',
+        Uint8List(16000 * 2 * 30),
+        base.add(const Duration(milliseconds: 99128)).toIso8601String(),
+        'pcm16-batch',
+      ],
+    );
+    db.db.execute(
+      'INSERT INTO conversation_audio (conversation_id, pcm, sample_rate, created_at, codec) VALUES (?, ?, 16000, ?, ?)',
+      [
+        'g2a',
+        Uint8List(16000 * 2 * 30),
+        base.add(const Duration(milliseconds: 180000)).toIso8601String(),
+        'pcm16-batch',
+      ],
+    );
+    _seedConversation(db, 'g2a', startedAt: base);
+
+    final conv = jsonDecode(await _get('${server.uri}/v1/conversations/g2a')) as Map<String, dynamic>;
+    final spans = (conv['conversation_audio'] as Map)['spans'] as List;
+    expect(spans, hasLength(2));
+    // Each row's wall position equals its cumulative artifact second, matching
+    // the transcript that was accumulated on the same PCM basis.
+    expect((spans[0] as Map)['wall_offset'], closeTo(0, 0.001));
+    expect((spans[0] as Map)['artifact_offset'], closeTo(0, 0.001));
+    expect((spans[0] as Map)['len'], closeTo(30, 0.01));
+    expect((spans[1] as Map)['wall_offset'], closeTo(30, 0.001));
+    expect((spans[1] as Map)['artifact_offset'], closeTo(30, 0.001));
+  });
+
+  test('(甲) a live-capture conversation with a reconnect gap keeps created_at - len (unchanged)', () async {
+    final (server, path) = await _boot();
+    final db = _openSide(path);
+    // The /v4/listen live lane stores raw PCM16 rows every 10s. A reconnect
+    // leaves a wall-clock gap in created_at; the old `created_at - len` basis
+    // places the post-reconnect row at its own real second. Keep it exactly so
+    // these conversations are not worse than before (M10-notes4 §2).
+    final base = DateTime.utc(2026, 12, 12, 17, 48, 31);
+    // Row 1: 10s ending at t=10. Row 2: 10s ending at t=40 (a 20s disconnect gap).
+    db.db.execute(
+      'INSERT INTO conversation_audio (conversation_id, pcm, sample_rate, created_at) VALUES (?, ?, 16000, ?)',
+      ['live', Uint8List(16000 * 2 * 10), base.add(const Duration(seconds: 10)).toIso8601String()],
+    );
+    db.db.execute(
+      'INSERT INTO conversation_audio (conversation_id, pcm, sample_rate, created_at) VALUES (?, ?, 16000, ?)',
+      ['live', Uint8List(16000 * 2 * 10), base.add(const Duration(seconds: 40)).toIso8601String()],
+    );
+    _seedConversation(db, 'live', startedAt: base);
+
+    final conv = jsonDecode(await _get('${server.uri}/v1/conversations/live')) as Map<String, dynamic>;
+    final spans = (conv['conversation_audio'] as Map)['spans'] as List;
+    expect(spans, hasLength(2));
+    // Old basis: wall = created_at - len. Row 1 -> 0, row 2 -> 30 (the reconnect
+    // gap is preserved, so tapping the line after the gap lands at wall 30,
+    // which maps to artifact 10 — exactly as before this change).
+    expect((spans[0] as Map)['wall_offset'], closeTo(0, 0.001));
+    expect((spans[1] as Map)['wall_offset'], closeTo(30, 0.001));
+    expect((spans[1] as Map)['artifact_offset'], closeTo(10, 0.001));
   });
 
   test('POST /v1/conversations processes the live capture end to end', () async {

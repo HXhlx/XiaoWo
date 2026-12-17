@@ -12,7 +12,7 @@ void main() {
   const scope = SettingsSearchScope(deviceConnected: false, supportLinks: false, android: false);
 
   test('opens the web developer home', () {
-    expect(developerHomeUrl.toString(), 'https://app.omi.me/developers');
+    expect(developerHomeUrl.toString(), 'https://xiaowozhushou.icu/developers/');
   });
 
   test('is found by the words people search for when connecting an agent', () {
