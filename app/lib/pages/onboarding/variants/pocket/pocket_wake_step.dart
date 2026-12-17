@@ -31,7 +31,7 @@ class PocketWakeInstructions extends StatelessWidget {
 
 /// One numbered line of the wake instructions.
 class _WakeStep extends StatelessWidget {
-  const _WakeStep({super.key, required this.number, required this.text, this.textKey});
+  const _WakeStep({required this.number, required this.text, this.textKey});
 
   final int number;
   final String text;
