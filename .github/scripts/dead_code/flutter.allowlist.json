@@ -25,6 +25,14 @@
       "reason": "AppsPage left the shell (the catalog is Settings > Integrations), but protected spine oracles (app/test/spine/b1_surface_contract.dart) import it; remove with the B1 contract revision"
     },
     {
+      "path": "app/lib/pages/onboarding/found_omi/found_omi_widget.dart",
+      "reason": "The acquisition survey left the onboarding flow in M14 (no entrypoint reaches it now); the widget stays while the visual-audit catalog and the survey-sync test still render it. Remove together with those references."
+    },
+    {
+      "path": "app/lib/pages/onboarding/permissions/permissions_checker.dart",
+      "reason": "The local-fork permissions gate that used this interstitial page was retired in M14, when the account-free build moved onto the pocket onboarding (whose permission priming asks for them one by one). The page stays with its analytics test; remove with that test."
+    },
+    {
       "path": "app/lib/pigeon_interfaces.dart",
       "reason": "codegen contract inputs, unimported by design"
     },
