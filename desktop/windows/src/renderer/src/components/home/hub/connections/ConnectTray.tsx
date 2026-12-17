@@ -50,6 +50,12 @@ function ColumnCard({ children }: { children: React.ReactNode }): React.JSX.Elem
   )
 }
 
+// TILE TEST IDS: a tile's data-testid must NOT be derived from its visible title.
+// TrayTile's default id is `tray-tile-${slugify(title)}`, and slugify keeps only
+// [a-z0-9] — so a localized/rebranded title collapses the id to "tray-tile-" (empty)
+// or renames it, breaking the ids the unit test and e2e/connections.spec.mjs address
+// tiles by. Every tile whose title is locale-dependent therefore pins its id below;
+// the ids stay the stable, locale-independent contract they have always been.
 export function ConnectTray(props: ConnectTrayCallbacks): React.JSX.Element {
   const {
     onOpenSource,
@@ -125,11 +131,13 @@ export function ConnectTray(props: ConnectTrayCallbacks): React.JSX.Element {
                   title={t('Calendar', '日历')}
                   brand="calendar"
                   connected={calendar.connected}
+                  testId="tray-tile-calendar"
                   onClick={() => onOpenSource('calendar')}
                 />
                 <TrayTile
                   title={t('Sticky Notes', '便笺')}
                   brand="sticky"
+                  testId="tray-tile-sticky-notes"
                   onClick={() => onOpenSource('sticky')}
                 />
                 <TrayTile
@@ -138,7 +146,12 @@ export function ConnectTray(props: ConnectTrayCallbacks): React.JSX.Element {
                   connected={xConnected}
                   onClick={() => onOpenSource('x')}
                 />
-                <TrayTile title={t('小蜗 Device', '小蜗设备')} brand="omi" onClick={onOpenDevice} />
+                <TrayTile
+                  title={t('小蜗 Device', '小蜗设备')}
+                  brand="omi"
+                  testId="tray-tile-omi-device"
+                  onClick={onOpenDevice}
+                />
                 <TrayTile
                   title={t('More', '更多')}
                   plus
@@ -160,7 +173,12 @@ export function ConnectTray(props: ConnectTrayCallbacks): React.JSX.Element {
                 subtitle={t('Bring your memories to the apps you use', '把你的记忆带进常用应用')}
               />
               <div className="flex flex-col gap-2.5">
-                <TrayTile title={t('Ask 小蜗', '问小蜗')} brand="omi" onClick={onAskOmi} />
+                <TrayTile
+                  title={t('Ask 小蜗', '问小蜗')}
+                  brand="omi"
+                  testId="tray-tile-ask-omi"
+                  onClick={onAskOmi}
+                />
                 <TrayTile
                   title="Claude / Claude Code"
                   brand="claude"

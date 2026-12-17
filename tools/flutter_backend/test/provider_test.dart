@@ -640,7 +640,7 @@ void main() {
     test('local-llm routes to the injected in-process surface', () async {
       final seen = <String>[];
       final router = ProviderRouter(db, localLlm: {'local-llm': _FakeLlm(onText: seen.add)});
-      router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 435159680);
+      router.keys.setModelState('local-llm', model: 'edge-llama-qwen3.5-0.8b-q4_k_m', sizeBytes: 435159680);
       router.save(
         router.settings.copyWith(
           routing: ProviderRouting(
@@ -672,7 +672,7 @@ void main() {
         localLlm: {'local-llm': flaky, 'custom': ok},
         onFallback: (from, to, error) => fallbacks.add('$from->$to:$error'),
       );
-      router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
+      router.keys.setModelState('local-llm', model: 'edge-llama-qwen3.5-0.8b-q4_k_m', sizeBytes: 1);
       router.keys.setKey('custom', 'sk-test');
       router.save(
         router.settings
@@ -699,7 +699,7 @@ void main() {
       final flaky = _FakeLlm(afterFirstError: LlmException('died mid-stream'));
       final ok = _FakeLlm();
       final router = ProviderRouter(db, localLlm: {'local-llm': flaky, 'custom': ok});
-      router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
+      router.keys.setModelState('local-llm', model: 'edge-llama-qwen3.5-0.8b-q4_k_m', sizeBytes: 1);
       router.keys.setKey('custom', 'sk-test');
       router.save(
         router.settings
@@ -735,7 +735,7 @@ void main() {
       final slow = _FakeLlm(delay: const Duration(seconds: 2));
       final ok = _FakeLlm();
       final router = ProviderRouter(db, localLlm: {'local-llm': slow, 'custom': ok});
-      router.keys.setModelState('local-llm', model: 'qwen3-0.6b-q4_k_m', sizeBytes: 1);
+      router.keys.setModelState('local-llm', model: 'edge-llama-qwen3.5-0.8b-q4_k_m', sizeBytes: 1);
       router.keys.setKey('custom', 'sk-test');
       router.save(
         router.settings

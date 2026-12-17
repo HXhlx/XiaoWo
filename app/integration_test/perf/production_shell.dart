@@ -1,5 +1,5 @@
 // Derived by python3 tool/perf_shell.py from main.dart. Do not hand edit.
-// Extracted shell SHA256 (imports, telemetry field, builder chain): 4ff6a3d5f29ccdebb3b6cfe76ce745b88eb5a2c20bd7ec3ba94e68205098ef1a
+// Extracted shell SHA256 (imports, telemetry field, builder chain): 12725efe6568ddbdcf435455ad304599d1893a492debcdcd18ea2306344046f6
 // ignore_for_file: unused_import, unnecessary_import
 import 'package:omi/services/live_preview/live_preview_setup.dart';
 import 'package:omi/services/on_device/on_device_background.dart';
@@ -42,6 +42,7 @@ import 'package:omi/env/dev_env.dart';
 import 'package:omi/env/env.dart';
 import 'package:omi/env/environment_profile.dart';
 import 'package:omi/env/local_fork.dart';
+import 'package:omi/services/update/update_service.dart';
 import 'package:omi/env/local_fork_auth.dart';
 import 'package:omi/env/prod_env.dart';
 import 'package:omi/flavors.dart';

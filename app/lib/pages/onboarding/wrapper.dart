@@ -17,7 +17,6 @@ import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/local_fork.dart';
-import 'package:omi/gen/assets.gen.dart';
 import 'package:omi/pages/home/page.dart';
 import 'package:omi/pages/onboarding/ai_consent_widget.dart';
 import 'package:omi/pages/onboarding/auth.dart';
@@ -70,7 +69,7 @@ class OnboardingWrapper extends StatefulWidget {
   State<OnboardingWrapper> createState() => _OnboardingWrapperState();
 }
 
-class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTickerProviderStateMixin {
+class _OnboardingWrapperState extends State<OnboardingWrapper> {
   static const int kAuthPage = 0;
   static const int kAiConsentPage = 1;
   static const int kNamePage = 2;
@@ -102,8 +101,6 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
   static bool get _rerunForTesting => kDebugMode && _debugRerun == '1';
 
   int? _entryPage;
-  late final AnimationController _backgroundAnimationController;
-  late final Animation<double> _backgroundFadeAnimation;
   bool _enteringSteps = false;
 
   ProductAttempt? _onboardingAttempt;
@@ -130,22 +127,6 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
     _entryPage = signedIn ? (SharedPreferencesUtil().aiConsentGiven ? null : kAiConsentPage) : kAuthPage;
     if (_entryPage case final page?) _stepTelemetry.seed(page);
 
-    // Initialize animation controllers
-    _backgroundAnimationController = AnimationController(
-      duration: const Duration(milliseconds: 500),
-      vsync: this,
-    );
-
-    // Initialize animations
-    _backgroundFadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _backgroundAnimationController,
-        curve: Curves.easeInOut,
-      ),
-    );
-
-    // Start initial animations
-    _backgroundAnimationController.forward();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!widget.forceAuthPage && AuthService.instance.isSignedIn()) {
         if (mounted) {
@@ -174,7 +155,6 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
       ProductOutcome.unobserved,
       failure: ProductFailure.incomplete,
     );
-    _backgroundAnimationController.dispose();
     super.dispose();
   }
 
@@ -279,26 +259,6 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
     );
   }
 
-  Widget _background() {
-    final media = MediaQuery.of(context);
-    return FadeTransition(
-      opacity: _backgroundFadeAnimation,
-      child: Container(
-        height: media.size.height,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: ResizeImage(
-              AssetImage(Assets.images.onboardingBg2.path),
-              width: (media.size.width * media.devicePixelRatio).round(),
-              height: (media.size.height * media.devicePixelRatio).round(),
-            ),
-            fit: BoxFit.cover,
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final page = _entryPage;
@@ -338,21 +298,16 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> with SingleTicker
           }
         },
         onUseDifferentAccount: _useDifferentAccount,
-        showUseDifferentAccount: !localFork,
+        showUseDifferentAccount: showsAccountSwitch(localFork: localFork),
       ),
     ];
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
         backgroundColor: OmiColors.surface0,
-        body: Stack(
-          children: [
-            _background(),
-            OnboardingStepLayout(
-              reserveHeader: false,
-              child: _enteringSteps || page == null ? const SizedBox.shrink() : pages[page],
-            ),
-          ],
+        body: OnboardingStepLayout(
+          reserveHeader: false,
+          child: _enteringSteps || page == null ? const SizedBox.shrink() : pages[page],
         ),
       ),
     );

@@ -26,6 +26,37 @@ if (
 fi
 grep -F "requires OMI_APP_PROFILE=mobile_beta" "$fixture_dir/mismatch.err" >/dev/null
 
+# The account-free define belongs to a local_dev build. A build that states
+# its own defines without OMI_LOCAL_FORK=true is refused, and so is one that
+# turns it off: both would ship the account surfaces (the sign-in and the
+# "use a different account" button). This is the gap the B17 device run hit.
+if (
+  cd "$fixture_dir"
+  OMI_DART_DEFINES='OMI_APP_PROFILE=local_dev OMI_API_BASE_URL=http://192.168.1.212:8000/' \
+    "$VALIDATOR" --flavor dev --profile local_dev
+) 2>"$fixture_dir/no-local-fork.err"; then
+  echo 'FAIL: accepted a local build without OMI_LOCAL_FORK=true' >&2
+  exit 1
+fi
+grep -F 'OMI_LOCAL_FORK=true' "$fixture_dir/no-local-fork.err" >/dev/null
+
+if (
+  cd "$fixture_dir"
+  OMI_DART_DEFINES='OMI_APP_PROFILE=local_dev OMI_LOCAL_FORK=false' \
+    "$VALIDATOR" --flavor dev --profile local_dev
+) 2>"$fixture_dir/local-fork-false.err"; then
+  echo 'FAIL: accepted a local build with OMI_LOCAL_FORK=false' >&2
+  exit 1
+fi
+grep -F 'OMI_LOCAL_FORK=true' "$fixture_dir/local-fork-false.err" >/dev/null
+
+local_ok="$(
+  cd "$fixture_dir"
+  OMI_DART_DEFINES='OMI_APP_PROFILE=local_dev OMI_LOCAL_FORK=true' \
+    "$VALIDATOR" --flavor dev --profile local_dev
+)"
+[[ "$local_ok" == *'flavor=dev profile=local_dev'* ]]
+
 printf '%s\n' \
   'API_BASE_URL=http://192.168.1.212:8000/' \
   'USE_WEB_AUTH=false' \
@@ -48,6 +79,17 @@ prod_output="$(
   "$VALIDATOR" --flavor prod --profile mobile_beta
 )"
 [[ "$prod_output" == *'flavor=prod profile=mobile_beta'* ]]
+
+# The production build keeps its accounts.
+if (
+  cd "$fixture_dir"
+  OMI_DART_DEFINES='OMI_APP_PROFILE=mobile_beta OMI_LOCAL_FORK=true' \
+    "$VALIDATOR" --flavor prod --profile mobile_beta
+) 2>"$fixture_dir/prod-local-fork.err"; then
+  echo 'FAIL: accepted a production build with OMI_LOCAL_FORK=true' >&2
+  exit 1
+fi
+grep -F 'must not declare --dart-define=OMI_LOCAL_FORK=true' "$fixture_dir/prod-local-fork.err" >/dev/null
 
 rm "$fixture_dir/.env"
 if (

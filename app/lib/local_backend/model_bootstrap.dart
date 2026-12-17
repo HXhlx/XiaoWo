@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:omi/backend/http/api/provider_settings.dart';
+import 'package:omi/local_backend/local_llm_models.dart' as llm;
 import 'package:omi/local_backend/on_device_models.dart' as models;
 
 /// Channels that must have their model on disk before the current routes can
@@ -53,12 +54,18 @@ class ModelBootstrap {
 
   Future<void>? _running;
 
-  Future<void> ensure(Iterable<String> channelIds) {
+  /// [modelByChannel] names the model a card downloads where the card has
+  /// a choice — today only the local LLM card, whose dropdown picks the
+  /// engine and the size.
+  Future<void> ensure(
+    Iterable<String> channelIds, {
+    Map<String, String> modelByChannel = const {},
+  }) {
     final running = _running;
     if (running != null) return running;
     final ids = channelIds.where((id) => id.isNotEmpty).toSet();
     if (ids.isEmpty) return Future.value();
-    _running = _run(ids).whenComplete(() {
+    _running = _run(ids, modelByChannel).whenComplete(() {
       _running = null;
       current.value = null;
       fraction.value = 0;
@@ -66,10 +73,23 @@ class ModelBootstrap {
     return _running!;
   }
 
-  Future<void> _run(Set<String> ids) async {
+  /// The model a card downloads. Only the local LLM card has a choice —
+  /// the other cards' models are fixed by their catalog entry.
+  static String? modelForChannel(
+    String channelId,
+    Map<String, String> modelByChannel,
+  ) =>
+      channelId == 'local-llm' ? llm.localLlmModelOrFallback(modelByChannel['local-llm']).id : null;
+
+  Future<void> _run(Set<String> ids, Map<String, String> modelByChannel) async {
     const api = ProviderApi();
     for (final id in ids) {
-      if (await models.isOnDeviceModelDownloaded(id)) continue;
+      // The local LLM card downloads the model the user picked, not the
+      // registry's first entry.
+      final selected = ModelBootstrap.modelForChannel(id, modelByChannel);
+      final downloaded =
+          selected != null ? await llm.isLocalLlmModelDownloaded(selected) : await models.isOnDeviceModelDownloaded(id);
+      if (downloaded) continue;
       current.value = id;
       fraction.value = 0;
       // The shared SenseVoice model gates the backend ASR chain: hold waiting
@@ -77,10 +97,16 @@ class ModelBootstrap {
       final senseVoice = id == 'local-sensevoice';
       if (senseVoice) models.SenseVoiceDownload.inProgress = true;
       try {
-        final bytes = await models.downloadOnDeviceModel(
-          id,
-          onProgress: (p) => fraction.value = p.fraction,
-        );
+        final bytes = selected != null
+            ? await llm.downloadLocalLlmModel(
+                selected,
+                onProgress: (p) => fraction.value = p,
+              )
+            : await models.downloadOnDeviceModel(
+                id,
+                onProgress: (p) => fraction.value = p.fraction,
+              );
+        // The backend books the download per card, so the card id stays.
         await api.reportModelDownloaded(id, bytes);
       } finally {
         if (senseVoice) models.SenseVoiceDownload.inProgress = false;
