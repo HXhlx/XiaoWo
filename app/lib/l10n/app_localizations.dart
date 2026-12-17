@@ -29366,6 +29366,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To export to-dos from conversations to a reminders list you choose, 小蜗 needs to read, create, and update reminders. Reminders information is sensitive personal information; we process it only with your consent. Improper processing could affect your personal or property safety or human dignity; 小蜗 protects it with local storage, access control, HTTPS transport, and data minimization. Declining does not affect other features. You can withdraw consent at any time in Settings > Data & Privacy > Sensitive Information Consent.'**
   String get sensitiveConsentItemRemindersBody;
+
+  /// Settings row that asks the website for a newer build (local fork only).
+  ///
+  /// In en, this message translates to:
+  /// **'Check for Updates'**
+  String get checkForUpdates;
+
+  /// Banner that tells the user a newer build can be downloaded (local fork only).
+  ///
+  /// In en, this message translates to:
+  /// **'New version v{version} is available'**
+  String newVersionAvailable(String version);
+
+  /// Shown after a manual update check when the app is already the newest build.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on the latest version'**
+  String get updateUpToDate;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
