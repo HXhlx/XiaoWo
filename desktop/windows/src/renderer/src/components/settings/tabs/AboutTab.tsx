@@ -30,14 +30,29 @@ import type { UpdateCheckResult } from '../../../../../shared/types'
 import { SettingRow } from '../SettingRow'
 import { Toggle } from '../Toggle'
 import { t } from '../../../lib/i18n'
+import { LOCAL_FORK } from '../../../lib/localFork'
 import { brandName } from '../../../../../shared/brand'
 
 type Link = { label: string; icon: typeof Globe } & ({ href: string } | { onClick: () => void })
 
+// LOCAL ADAPT: the 小蜗 build points at this project's own site. The scheme is
+// http until the site's certificate is reachable (website/README.md, "现在的状态").
 const LINKS: Link[] = [
-  { label: t('Visit website', '访问官网'), icon: Globe, href: 'https://omi.me' },
-  { label: t('Help center', '帮助中心'), icon: LifeBuoy, href: 'https://help.omi.me' },
-  { label: t('Terms of service', '服务条款'), icon: FileText, href: 'https://omi.me/terms' },
+  {
+    label: t('Visit website', '访问官网'),
+    icon: Globe,
+    href: LOCAL_FORK ? 'http://xiaowozhushou.icu/' : 'https://omi.me'
+  },
+  {
+    label: t('Help center', '帮助中心'),
+    icon: LifeBuoy,
+    href: LOCAL_FORK ? 'http://xiaowozhushou.icu/docs/' : 'https://help.omi.me'
+  },
+  {
+    label: t('Terms of service', '服务条款'),
+    icon: FileText,
+    href: LOCAL_FORK ? 'http://xiaowozhushou.icu/terms/' : 'https://omi.me/terms'
+  },
   {
     label: t('Release notes', '更新日志'),
     icon: Newspaper,

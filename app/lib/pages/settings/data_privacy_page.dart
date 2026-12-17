@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:omi/backend/schema/app.dart';
+import 'package:omi/env/legal_links.dart';
 import 'package:omi/pages/apps/app_detail/app_detail.dart';
 import 'package:omi/pages/settings/sensitive_consent_page.dart';
 import 'package:omi/providers/app_provider.dart';
@@ -109,7 +110,7 @@ class _DataPrivacyPageState extends State<DataPrivacyPage> {
                     ),
                     recognizer: TapGestureRecognizer()
                       ..onTap = () async {
-                        final url = Uri.parse('https://xiaowozhushou.icu/privacy/');
+                        final url = Uri.parse(buildLegalDocumentUrls.privacyPolicy);
                         if (await canLaunchUrl(url)) {
                           await launchUrl(url, mode: LaunchMode.externalApplication);
                         }
