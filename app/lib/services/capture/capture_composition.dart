@@ -57,6 +57,10 @@ import 'package:omi/services/capture/home_row_telemetry.dart';
 import 'package:omi/utils/analytics/registry/events.g.dart' show HomeRowClockStartedSurface;
 import 'package:omi/utils/analytics/registry/typed_events.dart';
 import 'package:omi/backend/http/api/capture_end.dart';
+import 'package:omi/local_backend/wake_execution.dart';
+import 'package:omi/local_backend/wake_kws_listener.dart';
+import 'package:omi/local_backend/wake_owner_gate.dart';
+import 'package:omi/utils/logger.dart';
 
 /// I/O dependencies for device capture. The protected C1 fixtures can still
 /// supply the legacy recorder arguments while their stacked base migrates.
@@ -203,6 +207,9 @@ CaptureProvider composeProductionCaptureProvider({
   final livePreview = composeLivePreview();
   if (livePreview != null) provider.installLivePreview(livePreview);
   final liveWords = livePreview == null ? null : _composeLiveWords(provider, livePreview);
+  // LOCAL ADAPT (local fork): the wake listener sits beside the capture, not
+  // inside it. It is off unless the reader turned the wake word on.
+  if (env.localFork) unawaited(_installWakeListener(provider));
   // Time with the app in front, and how much of it with capture active (App Foreground Ended).
   final foregroundTime = AppForegroundTime(capturing: () => _captureActive(provider));
   // omi-perf-allow: unselected-provider-listener -- the callback reads one bool and returns when capture is unchanged or the app is not in front
@@ -423,6 +430,37 @@ Future<void> _installMobileStandardBatch(CaptureProvider provider) async {
   } catch (_) {
     // Directory/plugin availability cannot interrupt the existing live path.
   }
+}
+
+/// LOCAL ADAPT (local fork): the wake listener.
+///
+/// It watches the capture's device audio for the wake phrase and hands the
+/// audio around it to the owner gate, which decides whether the owner's own
+/// voice started it. It sits beside the capture: the transcript path, the WAL
+/// and the socket see exactly the same bytes as before, and the spotter runs
+/// in its own isolate.
+Future<void> _installWakeListener(CaptureProvider provider) async {
+  var promptedEnrollment = false;
+  final runtime = WakeKwsRuntime(
+    addTap: provider.addDeviceAudioListener,
+    removeTap: provider.removeDeviceAudioListener,
+    codec: () => provider.pendantTapCodec,
+    onAccepted: (decision) => announceOwnerWake(),
+    onRejected: (decision) async {
+      // A refused wake stays silent. The one case worth a word: the reader
+      // deleted their voiceprint, so the wake can never be confirmed.
+      if (decision.outcome != WakeGateOutcome.notEnrolled || promptedEnrollment) return;
+      promptedEnrollment = true;
+      await promptOwnerVoiceprintMissing();
+    },
+    log: (event, fields) => Logger.debug('[Wake] $event $fields'),
+  );
+  WakeKwsRuntime.instance = runtime;
+  provider.lifetime.own(() {
+    if (identical(WakeKwsRuntime.instance, runtime)) WakeKwsRuntime.instance = null;
+    unawaited(runtime.disable());
+  });
+  await runtime.sync();
 }
 
 /// LOCAL ADAPT (local fork): the phone mic pumps PCM frames into the pendant

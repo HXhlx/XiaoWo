@@ -16,9 +16,10 @@ List<String> parseKeywordLabels(String raw) => [
     ].where((l) => l.isNotEmpty).toList();
 
 /// `local-kws` card: streaming keyword spotting through sherpa-onnx
-/// (zipformer transducer, int8) in-process. An exposed capability only —
-/// nothing in the recording service consumes it yet; the card page switch
-/// (`SharedPreferencesUtil.kwsEnabled`) records the user's intent.
+/// (zipformer transducer, int8) in-process. The wake listener
+/// (`WakeKwsListener`) feeds it the capture's PCM beside the transcript
+/// path; the card page switch (`SharedPreferencesUtil.kwsEnabled`) records
+/// the user's intent and decides whether the listener runs at all.
 class SherpaKws {
   SherpaKws._(this._modelDir);
 
@@ -34,15 +35,32 @@ class SherpaKws {
     return SherpaKws._(dir);
   }
 
+  /// The directory holding the downloaded `local-kws` model.
+  ///
+  /// The path is resolved here, on the UI isolate, because the model root
+  /// needs the platform's application-support directory; a worker isolate
+  /// gets the path, not the lookup. Throws when the model is absent.
+  static Future<String> modelDirectory() async {
+    if (!await isOnDeviceModelDownloaded('local-kws')) {
+      throw StateError('kws model not downloaded (请在供应商卡片里下载唤醒词模型)');
+    }
+    return '${await modelsRoot()}/kws';
+  }
+
+  /// The spotter over an already-known model directory.
+  ///
+  /// For a worker isolate: it never touches the preferences, so the session
+  /// it creates is built from the keywords line the caller passes in.
+  static SherpaKws at(String modelDir) => SherpaKws._(modelDir);
+
   final String _modelDir;
 
   /// One independent spotting stream. Callers own its lifetime and must
   /// [SherpaKwsSession.dispose] it. The phrase comes from the wake-word
-  /// preference unless [keywordsLine] overrides it (tests, previews).
+  /// preference unless [keywordsLine] overrides it (tests, previews, worker
+  /// isolates — a background isolate has no preferences to read).
   SherpaKwsSession createSession({double threshold = 0.25, String? keywordsLine}) {
-    final prefs = SharedPreferencesUtil();
-    final line = keywordsLine ??
-        buildKwsKeywords(display: prefs.wakeWordDisplay, tokens: prefs.wakeWordTokens);
+    final line = keywordsLine ?? _preferenceKeywords();
     final spotter = sherpa.KeywordSpotter(
       sherpa.KeywordSpotterConfig(
         model: sherpa.OnlineModelConfig(
@@ -64,6 +82,12 @@ class SherpaKws {
       ),
     );
     return SherpaKwsSession._(spotter);
+  }
+
+  /// The wake phrase as the user configured it.
+  static String _preferenceKeywords() {
+    final prefs = SharedPreferencesUtil();
+    return buildKwsKeywords(display: prefs.wakeWordDisplay, tokens: prefs.wakeWordTokens);
   }
 }
 
