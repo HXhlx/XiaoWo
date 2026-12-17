@@ -19,6 +19,12 @@ from dataclasses import dataclass
 from pathlib import Path, PurePath
 from typing import Any
 
+# The shared base-branch resolver lives with the hook helpers in scripts/.
+_SHARED_SCRIPTS_DIR = Path(__file__).resolve().parents[2] / "scripts"
+if str(_SHARED_SCRIPTS_DIR) not in sys.path:
+    sys.path.append(str(_SHARED_SCRIPTS_DIR))
+
+from base_ref import resolve_base_ref  # noqa: E402
 from git_bash import bash_executable
 
 VALID_PLATFORMS = {"all", "macos", "linux", "windows"}
@@ -766,7 +772,11 @@ def execute_checks(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", default="origin/main")
+    parser.add_argument(
+        "--base",
+        default=None,
+        help="Base ref to compare against (default: the remote's default branch).",
+    )
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--lane", choices=("local", "ci"), required=True)
     parser.add_argument("--manifest", type=Path)
@@ -823,6 +833,10 @@ def main() -> int:
         print("FAIL: --metadata-only cannot combine with --skip-pr-body-checks or --check-id", file=sys.stderr)
         return 2
     root = (args.root or Path(run_git(Path.cwd(), "rev-parse", "--show-toplevel"))).resolve()
+    if args.base is None:
+        # No explicit base: compare against the remote's default branch, which
+        # is "xiaowo-main" in this fork and "main" upstream.
+        args.base = resolve_base_ref(root) or "origin/main"
     manifest_path = (args.manifest or root / ".github/checks-manifest.yaml").resolve()
     try:
         manifest = load_manifest(manifest_path)

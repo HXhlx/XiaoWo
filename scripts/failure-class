@@ -25,6 +25,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+# The shared base-branch resolver lives beside this CLI in scripts/.
+from base_ref import resolve_base_ref
+
 
 OUTPUT_SCHEMA_VERSION = 1
 DEFINITION_SCHEMA_VERSION = 1
@@ -130,7 +133,11 @@ def parse_args() -> argparse.Namespace:
 
     prepare = subparsers.add_parser("prepare", help="Return a non-destructive PR-body declaration patch.")
     add_common_arguments(prepare)
-    prepare.add_argument("--base", default="origin/main")
+    prepare.add_argument(
+        "--base",
+        default=None,
+        help="Base ref to compare against (default: the remote's default branch).",
+    )
     prepare.add_argument("--head", default="HEAD")
     prepare.add_argument("--pr-body-file", type=Path, required=True)
     prepare.add_argument(
@@ -145,7 +152,11 @@ def parse_args() -> argparse.Namespace:
 
     validate = subparsers.add_parser("validate", help="Validate definitions and a PR-body declaration offline.")
     add_common_arguments(validate)
-    validate.add_argument("--base", default="origin/main")
+    validate.add_argument(
+        "--base",
+        default=None,
+        help="Base ref to compare against (default: the remote's default branch).",
+    )
     validate.add_argument("--head", default="HEAD")
     validate.add_argument("--pr-body-file", type=Path, required=True)
 
@@ -155,7 +166,12 @@ def parse_args() -> argparse.Namespace:
     report.add_argument("--events-file", type=Path, help="Local merged-PR event fixture; no network is used.")
     report.add_argument("--now", help="UTC ISO-8601 timestamp for deterministic advisory reports.")
 
-    return parser.parse_args()
+    args = parser.parse_args()
+    if getattr(args, "base", None) is None:
+        # No explicit base: compare against the remote's default branch, which
+        # is "xiaowo-main" in this fork and "main" upstream.
+        args.base = resolve_base_ref(repository_root(args.root)) or "origin/main"
+    return args
 
 
 def repository_root(root: Path) -> Path:

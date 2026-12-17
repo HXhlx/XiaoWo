@@ -5,7 +5,18 @@ set -euo pipefail
 bash "$(dirname "${BASH_SOURCE[0]}")/repair-git-primary-worktree.sh"
 
 REMOTE="${SETUP_REMOTE:-origin}"
-BRANCH="${SETUP_MAIN_BRANCH:-main}"
+BRANCH="${SETUP_MAIN_BRANCH:-}"
+
+if [ -z "$BRANCH" ]; then
+  # No explicit branch: refresh the remote's default branch. A hardcoded "main"
+  # is not a base ref in a fork whose default branch is "xiaowo-main", so the
+  # fetch below would ask the remote for a branch that does not exist.
+  if ! BRANCH="$(bash "$(dirname "${BASH_SOURCE[0]}")/resolve-base-branch" --remote "$REMOTE" --override '')"; then
+    echo "FAIL: cannot resolve the default branch of ${REMOTE}. Set SETUP_MAIN_BRANCH to name it explicitly." >&2
+    exit 1
+  fi
+fi
+
 REMOTE_BRANCH="${REMOTE}/${BRANCH}"
 LOCAL_REF="refs/heads/${BRANCH}"
 REMOTE_REF="refs/remotes/${REMOTE}/${BRANCH}"

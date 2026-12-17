@@ -5,7 +5,10 @@
   "violated_contract": "A CI guard that compares a branch against a base ref must resolve that base from the live checkout it runs against: the remote default branch behind refs/remotes/origin/HEAD, or a remote ref that git rev-parse --verify confirms exists. A hardcoded upstream branch name is not a base ref. This fork has no origin/main, so `git merge-base HEAD origin/main` exited 128, the feature-flag-registry guard recorded 'cannot load registry at merge-base with origin/main' as an error, and every PR that triggered the guard failed the Hygiene lane, including #51.",
   "canonical_prevention": "Resolve the comparison base live from the checkout: `git symbolic-ref --short refs/remotes/origin/HEAD` first, then the named remote candidates (origin/xiaowo-main, origin/main) in that order, then origin/HEAD as a direct ref. Name the resolved ref in the error text instead of the assumed one. A CI checkout creates no refs/remotes/origin/HEAD, so a fallback that only consults origin/HEAD cannot fire there and the named candidates must carry the fork.",
   "canonical_prevention_artifact": [
+    "scripts/base_ref.py",
     "scripts/check_feature_flag_registry.py",
+    "scripts/resolve-base-branch",
+    "scripts/test_base_ref.py",
     "scripts/test_check_feature_flag_registry.py"
   ],
   "evidence_prs": [],

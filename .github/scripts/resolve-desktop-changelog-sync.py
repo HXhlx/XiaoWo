@@ -27,6 +27,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+# The shared base-branch resolver lives with the hook helpers in scripts/.
+_SHARED_SCRIPTS_DIR = Path(__file__).resolve().parents[2] / "scripts"
+if str(_SHARED_SCRIPTS_DIR) not in sys.path:
+    sys.path.append(str(_SHARED_SCRIPTS_DIR))
+
+from base_ref import resolve_base_ref  # noqa: E402
+
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -162,11 +169,14 @@ def resolve_changelog_sync(
     planned_source_sha: str,
     version: str,
     branch_tip: str = "",
-    main_ref: str = "origin/main",
+    main_ref: str = "",
     repository_slug: str = "",
 ) -> dict[str, object]:
     """Resolve commit + optional PR evidence for tag-release changelog sync."""
     planned_source_sha = require_sha("planned_source_sha", planned_source_sha)
+    # No explicit ref: use the remote's default branch, which is "xiaowo-main"
+    # in this fork and "main" upstream.
+    main_ref = main_ref or resolve_base_ref(repository_root) or "origin/main"
     main_tip = git(repository_root, ["rev-parse", f"{main_ref}^{{commit}}"])
 
     main_commit = find_main_reachable_consolidate(
@@ -230,7 +240,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--planned-source-sha", required=True)
     parser.add_argument("--version", required=True)
     parser.add_argument("--branch-tip", default="")
-    parser.add_argument("--main-ref", default="origin/main")
+    parser.add_argument(
+        "--main-ref",
+        default=None,
+        help="Remote-tracking ref of the release branch (default: the remote's default branch).",
+    )
     parser.add_argument("--repository", default="")
     parser.add_argument("--output-json", type=Path)
     parser.add_argument("--github-output", action="store_true")
@@ -242,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
             planned_source_sha=args.planned_source_sha.lower(),
             version=args.version,
             branch_tip=args.branch_tip.lower() if args.branch_tip else "",
-            main_ref=args.main_ref,
+            main_ref=args.main_ref or "",
             repository_slug=args.repository,
         )
     except ValueError as error:
