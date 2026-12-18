@@ -186,7 +186,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> {
     // Refresh subscription on sign-in: AppShell only fetches it on mount,
     // so an in-session re-login would otherwise leave it null until the
     // Plan & Usage page is opened (missing Pro badge).
-    context.read<UsageProvider>().fetchSubscription();
+    if (loadsPaidStartupSurfaces(localFork: localFork)) {
+      context.read<UsageProvider>().fetchSubscription();
+    }
     IntercomManager.instance.loginIdentifiedUser(SharedPreferencesUtil().uid);
     // Consent is checked first regardless of server-side onboarding
     // state so a returning user signing in on a fresh install still
@@ -216,7 +218,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> {
       'onboarding/resumeStep/${SharedPreferencesUtil().uid}',
     );
     // Home offers connecting ChatGPT, Claude or an agent once the first day has some data in it.
-    ConnectAiPrompt.instance.armAfterOnboarding();
+    if (loadsPaidStartupSurfaces(localFork: localFork)) {
+      ConnectAiPrompt.instance.armAfterOnboarding();
+    }
     if (_entryPage != null) _stepTelemetry.exit();
     _completeOnboardingTelemetry();
     PlatformManager.instance.analytics.onboardingCompleted();
@@ -224,7 +228,9 @@ class _OnboardingWrapperState extends State<OnboardingWrapper> {
     if (!mounted) return true;
     // Sign-in happened inside onboarding, after the app shell's launch-time fetch, so Home and
     // Settings would otherwise have no subscription.
-    unawaited(context.read<UsageProvider>().fetchSubscription());
+    if (loadsPaidStartupSurfaces(localFork: localFork)) {
+      unawaited(context.read<UsageProvider>().fetchSubscription());
+    }
     routeToPage(context, const HomePageWrapper(), replace: true);
     return true;
   }
