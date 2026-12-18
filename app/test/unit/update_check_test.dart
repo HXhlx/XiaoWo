@@ -17,7 +17,7 @@ import 'package:omi/services/update/update_checker.dart';
 import 'package:omi/services/update/update_manifest.dart';
 import 'package:omi/services/update/update_service.dart';
 
-const String _manifestUrl = 'http://xiaowozhushou.icu/version.json';
+const String _manifestUrl = 'https://xiaowozhushou.icu/version.json';
 
 String _manifestJson({
   String version = '0.1.0',
@@ -25,7 +25,7 @@ String _manifestJson({
   String apkUrl = 'https://github.com/HXhlx/XiaoWo/releases/download/v0.1.0/xiaowo-0.1.0.apk',
 }) {
   return '{"version":"$version","versionCode":$versionCode,"apkUrl":"$apkUrl",'
-      '"changelogUrl":"http://xiaowozhushou.icu/changelog/","releasedAt":"2026-12-17T08:00:00Z"}';
+      '"changelogUrl":"https://xiaowozhushou.icu/changelog/","releasedAt":"2026-12-17T08:00:00Z"}';
 }
 
 UpdateChecker _checkerThatAnswers(
@@ -49,7 +49,7 @@ void main() {
       expect(manifest!.version, '0.1.0');
       expect(manifest.versionCode, 993);
       expect(manifest.apkUrl, endsWith('xiaowo-0.1.0.apk'));
-      expect(manifest.changelogUrl, 'http://xiaowozhushou.icu/changelog/');
+      expect(manifest.changelogUrl, 'https://xiaowozhushou.icu/changelog/');
       expect(manifest.releasedAt, '2026-12-17T08:00:00Z');
       expect(manifest.hasDownload, isTrue);
       expect(manifest.downloadUri, Uri.parse(manifest.apkUrl));

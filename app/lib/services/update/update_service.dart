@@ -41,8 +41,9 @@ class UpdateService {
 
   /// Where the website publishes the release manifest.
   ///
-  /// Plain HTTP: the site has no certificate yet. The manifest holds no secrets.
-  static const String manifestUrl = 'http://xiaowozhushou.icu/version.json';
+  /// HTTPS: the site serves a Let's Encrypt certificate that acme.sh renews.
+  /// The manifest holds no secrets.
+  static const String manifestUrl = 'https://xiaowozhushou.icu/version.json';
 
   /// Where the time of the last automatic check is remembered.
   static const String lastCheckAtKey = 'local_fork_update_last_check_at';

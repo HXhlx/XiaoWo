@@ -35,7 +35,7 @@ class AddAppPage extends StatefulWidget {
 }
 
 class _AddAppPageState extends State<AddAppPage> {
-  static const _docsUrl = 'http://xiaowozhushou.icu/developers/';
+  static const _docsUrl = 'https://xiaowozhushou.icu/developers/';
 
   late bool showSubmitAppConfirmation;
 
@@ -411,7 +411,7 @@ class _AddAppPageState extends State<AddAppPage> {
                         const SizedBox(height: 10),
                         GestureDetector(
                           onTap: () {
-                            launchUrl(Uri.parse('http://xiaowozhushou.icu/privacy/'));
+                            launchUrl(Uri.parse('https://xiaowozhushou.icu/privacy/'));
                           },
                           child: Text.rich(
                             TextSpan(

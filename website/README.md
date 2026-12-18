@@ -105,15 +105,15 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 | 域名 | xiaowozhushou.icu、www.xiaowozhushou.icu |
 | 网站文件 | `/var/www/xiaowo/current` → `releases/<时间>`，留最近 5 版 |
 | nginx | 站点设置 `/etc/nginx/conf.d/xiaowo.conf` = `deploy/nginx-xiaowo.conf`（版本与路径见内部运维记录） |
-| 证书 | Let's Encrypt，`/etc/letsencrypt/live/xiaowozhushou.icu/`；`certbot-renew.timer` 每天两次检查，到期前自动续，续完 reload nginx |
-| 端口 | 安全组开了 80、443；主机 firewalld 开了 http、https |
+| 证书 | Let's Encrypt，由 **acme.sh** 签发与续期，证书在 `/etc/ssl/xiaowozhushou.icu/`；acme.sh 的 cron 每天四次检查、到期前 60 天自动续，续完 `systemctl reload nginx`。HTTP-01 验证走独立 webroot `/var/www/xiaowo/acme-webroot`，站点重新部署（current 换 releases）不影响续期 |
+| 端口 | 80 入向可达。**443 入向目前不通**：主机 nginx 已监听 443、证书有效，但报文到不了主机（见下面“访问”一行）；主机 firewalld 开了 http、https |
 | 备案 | **蜀ICP备2026079155号**（2026-12-09 通过）。每页底部正中显示，链到 https://beian.miit.gov.cn/ |
 | 公安备案 | **川公网安备51019002011189号**（2026-12-17 通过）。页脚里跟 ICP 号并列，链到 https://beian.mps.gov.cn/#/query/webSearch?code=51019002011189 |
-| 访问 | http://xiaowozhushou.icu 能打开。https 还连不上：腾讯云在握手时断开这个域名的连接（换成别的域名名称就能连上，主机本身返回 200），要找腾讯云客服解除 |
+| 访问 | http://xiaowozhushou.icu 能打开。https 还连不上，但原因不是证书：证书已签发（Let's Encrypt，2026-12-17 签发，2027-03-17 到期），主机上 `curl --resolve xiaowozhushou.icu:443:127.0.0.1 https://xiaowozhushou.icu/` 返回 200 / HTTP2，TLS 1.2 与 1.3 都正常、证书链校验通过。是腾讯云接入层把这台主机的 443 入向报文丢在半路：主机上抓包能看到 80 的报文进服务器，443 的报文一条都不到；全球多个探针节点访问 `https://xiaowozhushou.icu` 全部连接超时，而同样的节点访问 `http://xiaowozhushou.icu` 返回 200。要找腾讯云客服放通 443 |
 
 备案以后要做的：
 1. ~~页脚放备案号~~：已做。号码是 `deploy/deploy.ps1` 里 `-Beian` 的默认值，每次部署自动填进页脚。
-2. 确认 https://xiaowozhushou.icu 能打开，再去掉 `deploy/nginx-xiaowo.conf` 里跳转那行的 `#`，放回主机，`sudo nginx -t && sudo systemctl reload nginx`。
+2. ~~确认 https 能打开~~：证书与 443 站点已就绪（2026-12-18，acme.sh 签发 + 自动续期）。还差一步外部放通——443 入向报文目前到不了主机（见上面“访问”一行）。放通之后去掉 `deploy/nginx-xiaowo.conf` 里跳转那行的 `#`，放回主机，`sudo nginx -t && sudo systemctl reload nginx`，再把 App 里指向官网的链接切到 `https://`（`app/lib/env/legal_links.dart` 等，2026-12-18 已先切好，见“待补”里那条）。
 3. ~~公安联网备案~~：已做，2026-12-17 通过，号是 `川公网安备51019002011189号`。号码是 `deploy/deploy.ps1` 里 `-Gongan` 的默认值，部署时跟 ICP 号一起自动填进页脚，不用手动传 `-Gongan`。公安图标要另外加：按平台给的悬挂代码放进页脚，`-Gongan '…号'` 只加文字链接。
 
 ### 换新主机时（只做一次）
@@ -121,18 +121,26 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 1. 控制台给主机放行 80、443 端口（轻量服务器在“防火墙”，云服务器在“安全组”）；主机上 `firewall-cmd --permanent --add-service={http,https} && firewall-cmd --reload`。
 2. 主机在大陆：域名要先做 ICP 备案，并在这家云厂商“接入”。不然域名会被拦，只能用 IP 访问。
 3. 本机 `ssh 用户名@IP` 不问密码就能进（用密钥登录）。
-4. 主机装 nginx 和 certbot：TencentOS / CentOS `sudo dnf install -y nginx certbot`；Ubuntu `sudo apt install -y nginx certbot`。
+4. 主机装 nginx：TencentOS / CentOS `sudo dnf install -y nginx`；Ubuntu `sudo apt install -y nginx`。证书用 acme.sh 签发与续期，不用 certbot——两个工具同时续同一个域名会白烧 Let's Encrypt 的签发额度。
 5. nginx 在证书申请好之前起不来带 443 的设置，所以分两步：
-   - 先把 `deploy/nginx-xiaowo.conf` 去掉 `listen 443`、`http2 on`、两行 `ssl_certificate`，放到 `/etc/nginx/conf.d/xiaowo.conf`，`sudo mkdir -p /var/www/letsencrypt && sudo nginx -t && sudo systemctl enable --now nginx`。
+   - 先把 `deploy/nginx-xiaowo.conf` 去掉 `listen 443`、`http2 on`、两行 `ssl_certificate`，放到 `/etc/nginx/conf.d/xiaowo.conf`，`sudo mkdir -p /var/www/xiaowo/acme-webroot && sudo nginx -t && sudo systemctl enable --now nginx`。
    - 申请证书，然后换回完整的 `deploy/nginx-xiaowo.conf`，再 `sudo nginx -t && sudo systemctl reload nginx`：
 
      ```bash
-     sudo certbot certonly --webroot -w /var/www/letsencrypt \
+     curl https://get.acme.sh | sh -s email=1367557521@qq.com   # 邮箱用官网隐私政策第十条的公开联系邮箱
+     sudo mkdir -p /var/www/xiaowo/acme-webroot
+     ~/.acme.sh/acme.sh --issue --server letsencrypt \
        -d xiaowozhushou.icu -d www.xiaowozhushou.icu \
-       --agree-tos --register-unsafely-without-email --deploy-hook "systemctl reload nginx"
-     sudo systemctl enable --now certbot-renew.timer
-     sudo certbot renew --dry-run --no-random-sleep-on-renew   # 试一下续期
+       --webroot /var/www/xiaowo/acme-webroot
+     sudo mkdir -p /etc/ssl/xiaowozhushou.icu
+     ~/.acme.sh/acme.sh --install-cert -d xiaowozhushou.icu --ecc \
+       --key-file /etc/ssl/xiaowozhushou.icu/privkey.pem \
+       --fullchain-file /etc/ssl/xiaowozhushou.icu/fullchain.pem \
+       --reloadcmd "systemctl reload nginx"
+     ~/.acme.sh/acme.sh --cron --home ~/.acme.sh    # 试一下续期检查
      ```
+   - acme.sh 装的时候会自己写好续期 cron（每天四次 `--cron`）；续期成功后自动跑 `--reloadcmd` 里的 `systemctl reload nginx`，新证书随 reload 生效。
+   - 换主机时别忘了在控制台放行 443：只放行 80 的话，证书签发没问题（HTTP-01 走 80），但外面谁也连不上 https。
    用宝塔面板的：在面板里建站，网站目录填 `/www/wwwroot/xiaowo/current`，部署时加 `-WebRoot /www/wwwroot/xiaowo`。
 
 ### 每次更新
@@ -157,7 +165,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
   - 按意思搜：`v1/conversations/search` 和对话工具 `conversations/search` 现在只比对标题里的字（`tools/flutter_backend/lib/src/router.dart`）；回忆按意思搜要本地向量模型在才行。
   - 给说话的人起名、下次认出来：`segments/assign-bulk`、`recording-speakers` 还只回空结果（`tools/flutter_backend/lib/src/extra_routes.dart`）。
   - 每日总结：`buildDailySummary` 只列出当天的聊天标题（`tools/flutter_backend/lib/src/user_store.dart`），没有用模型写要点、决定；设置接口是固定值。
-- App 内“数据与隐私”及首次启动的隐私政策/用户协议链接：小蜗构建（`--dart-define=OMI_LOCAL_FORK=true`）指向 `http://xiaowozhushou.icu/privacy/` 与 `http://xiaowozhushou.icu/terms/`，非小蜗构建保持上游地址（`app/lib/env/legal_links.dart`）。**http 是暂定的**：官网的 HTTPS 还连不上（见上面“现在的状态”）。等 HTTPS 通了，要一起改回 `https://` 的地方不止这一处：`app/lib/env/legal_links.dart` 两处、`app/lib/services/update/update_manifest.dart` 的 `defaultChangelogUrl`、`website/version.json` 的 `changelogUrl`、`scripts/release-xiaowo.sh` 的 `CHANGELOG_URL`，以及 App 内其余指向本站的链接（帮助中心、开发者页等，见 `app/lib/pages/settings/`）。完整清单见 `.agent-brief/m22-report.md`；改完要同步更新本行。
+- App 内“数据与隐私”及首次启动的隐私政策/用户协议链接：小蜗构建（`--dart-define=OMI_LOCAL_FORK=true`）指向 `https://xiaowozhushou.icu/privacy/` 与 `https://xiaowozhushou.icu/terms/`，非小蜗构建保持上游地址（`app/lib/env/legal_links.dart`）。**https 已在 2026-12-18 切过来**（证书已签发、acme.sh 自动续期）。但官网的 443 入向还没放通（见上面“现在的状态”）：放通之前这两个链接打不开，App 里其它指向官网的链接同理，所以这条要跟“放通 443”一起收尾。
 - 两份正式文本中运营者的联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱、通信地址：待补充。
 - 公安备案图标：按 [全国互联网安全管理服务平台](https://beian.mps.gov.cn/) 给的悬挂代码加到页脚，`deploy.ps1` 的 `-Gongan` 只加文字链接。
 - 官网访问日志 11 天删除依赖主机 `/etc/logrotate.d/nginx` 配置：上线前核实配置存在并生效。

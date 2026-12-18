@@ -1,0 +1,3 @@
+{
+  "change": "Links to the 小蜗助手 website (privacy policy, user agreement, help center, developer docs and the update changelog) now use https, and the site serves a Let's Encrypt certificate that renews on its own"
+}

@@ -14,7 +14,7 @@ void main() {
       const Locale('en', 'US'),
     ]) {
       final url = helpCenterUrl(locale).toString();
-      expect(url.startsWith('http://xiaowozhushou.icu/'), isTrue, reason: url);
+      expect(url.startsWith('https://xiaowozhushou.icu/'), isTrue, reason: url);
       expect(url.contains('omi.me'), isFalse, reason: url);
     }
   });
