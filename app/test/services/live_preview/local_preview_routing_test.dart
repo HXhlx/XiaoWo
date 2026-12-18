@@ -77,8 +77,11 @@ void main() {
     DeviceType type = DeviceType.omi,
     Map<String, Object> prefs = const {},
   }) async {
+    // Explicit opt-in: the local-fork default is auto-sync off; caller prefs still override.
     world = await CaptureReplayWorld.boot(
-        tempDir: directory, pendantCodec: codec, initialPrefs: {'uid': 'owner', ...prefs});
+        tempDir: directory,
+        pendantCodec: codec,
+        initialPrefs: {'uid': 'owner', 'autoSyncOfflineRecordings': true, ...prefs});
     world.deviceConnection = ScriptedDeviceConnection();
     world.controller.installMobileStandardBatch(lane);
     if (livePreview != null) world.controller.installLivePreview(livePreview);

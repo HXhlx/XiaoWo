@@ -694,7 +694,7 @@ void main() {
     final world = await CaptureReplayWorld.boot(
         tempDir: directory,
         pendantCodec: BleAudioCodec.opus,
-        initialPrefs: {'uid': 'owner'},
+        initialPrefs: {'uid': 'owner', 'autoSyncOfflineRecordings': true},
         captureWedgeMonitor: monitor);
     world.deviceConnection = ScriptedDeviceConnection();
     world.controller.installMobileStandardBatch(lane);
@@ -735,7 +735,9 @@ void main() {
     onPhone.updateEntitlement(atCap: true, paid: true);
     OnDeviceTranscriptionController.instance = onPhone;
     final world = await CaptureReplayWorld.boot(
-        tempDir: directory, pendantCodec: BleAudioCodec.opus, initialPrefs: {'uid': 'owner'});
+        tempDir: directory,
+        pendantCodec: BleAudioCodec.opus,
+        initialPrefs: {'uid': 'owner', 'autoSyncOfflineRecordings': true});
     world.deviceConnection = ScriptedDeviceConnection();
     world.controller.installMobileStandardBatch(lane);
     try {
