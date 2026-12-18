@@ -56,7 +56,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 - 计划只写有依据的：开放共同体战略、开发路线、发起人定了的。**当前仅发布安卓版**；苹果版尚未发布，不写进面向用户的页面。法律文档中涉及 iOS 平台的表述须与此口径一致，修订需机主确认。
 - 2026-12-07 发起人定：“没听清，再放一遍”已做好，写进“现在就能用”；相机画面（拍照、录像）写进“接下来要做”（实现分支尚未合入 `xiaowo-main`）。
 - 2026-12-09 对着代码核对后写进页面（还没在手机上点过）：每次聊完自动写标题（不超过 20 字）、两句话的概述、要做的事（`tools/flutter_backend/lib/src/pipeline.dart`；要做的事存进“任务”，App 首页最上面是“首页 / 任务”两个字）；回忆（同一文件从聊天里抽喜好、人物关系、长期计划，App 在“设置”→“回忆”，能改能删）。主页“现在就能用”和更新日志最新版本的“新增”保持一致。
-- **按意思搜聊天、给说话的人起名并认出来、每日总结**：以 App 实际实现为准。当前这些能力尚未在 App 中接通（见“待补”），只能写在“接下来要做”，不得写进“现在就能用”、更新日志“新增”或两份正式文本；App 实现并验证后再同步各页。
+- **按意思搜聊天、给说话的人起名并认出来、每日总结、语音唤醒**：这四项均已实现，但各有使用前提（见“待补”里的“能力前提与使用条件”）。用户可见文案必须符合实际行为：写清前提，不夸大、不漏写；不满足前提时不承诺相应效果。
 - 借鉴 omi 只借思路和结构：“记下 → 理清 → 记住 → 找回 → 去做”这条线、聊完以后它做什么、隐私政策“要点”里写明不拿来训练和你能做什么。用自己的话写。omi.me、帮助中心和 omi 的隐私政策不是 MIT 许可，不抄原文；不用 omi 的名字、标志、图片、用户评价和用户数；小蜗助手没有的（挂件、续航、付费套餐、“25 种以上语言”）不写。
 - 面向用户的页面用白话，不出现 API、PR、MIT、供应商等词（两份正式文本除外）。
 - 不说“实时字幕”“秒回”，不说医疗效果，不说“人人都能轻松上手”“适合老人、孩子”。和助听器、耳蜗的关系，写成“和你的助听器、耳蜗一起用”。
@@ -85,10 +85,10 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 - 一分钟演示视频：替换主页 `.video-frame`。
 - 安装包下载地址（使用说明“怎么装”第 1 步）。
 - 相机画面合入主分支、能用以后：从主页“接下来要做”和更新日志“接下来”删掉，写进新版本的“新增”和使用说明。
-- 页面已写为“现在就能用”但 App 尚未接通的能力（需同步降级文案或补实现）：
-  - 按意思搜：当前只比对标题里的字（`tools/flutter_backend/lib/src/router.dart`）；回忆按意思搜需要本地向量模型。
-  - 给说话的人起名并认出：`segments/assign-bulk`、`recording-speakers` 目前返回空结果（`tools/flutter_backend/lib/src/extra_routes.dart`）。
-  - 每日总结：`buildDailySummary` 只列当天聊天标题（`tools/flutter_backend/lib/src/user_store.dart`），没有用模型写要点、决定。
-  - 语音唤醒：唤醒词监听链路尚未接通；相关文案须标注为计划中。
+- 能力前提与使用条件（写文案时逐条核对；代码基准 a80c7f7d）：
+  - 按意思搜：端侧 bge 向量 + HNSW 检索已实现（`on_device_models.dart`、`objectbox_vector_index.dart`）；需下载语义模型，未下载时回退关键词搜索，文案不得承诺“总能按意思找到”。
+  - 给说话的人起名并认出：声纹、置信档和命名回写已实现（`app/lib/local_backend/sherpa_voiceprint_surface.dart`、`app/lib/pages/settings/widgets/person_confidence.dart`、`app/lib/pages/conversation_detail/conversation_recording_speakers.dart`）；需先给说话人命名。
+  - 每日总结：结构已实现，含要点/待办/决定（`app/lib/backend/schema/daily_summary.dart` 的 `highlights` / `actionItems` / `decisionsMade`）；需配置本地或可用的 LLM 才能生成。
+  - 语音唤醒：唤醒词检测与主人声纹门禁已实现（`app/lib/local_backend/wake_word.dart`、`sherpa_kws_surface.dart`、`wake_gate_engine.dart`）；默认关闭，需开启并录入主人声纹后才生效。
 - 法律文档与“仅发布安卓版”口径的一致性（涉及 iOS 平台的功能表述）：需机主决定后修订《隐私政策》《用户协议》对应条款。
 - 官网访问日志保留天数：以线上实际配置为准，上线前核实。
