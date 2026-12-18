@@ -64,4 +64,39 @@ void main() {
       contains(SettingsDestination.deleteAccount),
     );
   });
+
+  test('local fork hides creator payouts and developer integration search rows', () {
+    expect(settingsDestinationHidden(SettingsDestination.creatorPayouts, localFork: true), isTrue);
+    expect(settingsDestinationHidden(SettingsDestination.creatorPayouts, localFork: false), isFalse);
+    expect(searchSettings(en, en.creatorPayouts, scope, localFork: true), isEmpty);
+    expect(
+      searchSettings(en, en.creatorPayouts, scope, localFork: false).map((e) => e.destination),
+      contains(SettingsDestination.creatorPayouts),
+    );
+    for (final key in [en.developerApi, en.mcp]) {
+      final integrationRows = <String>[
+        'developer_api_keys_section.dart',
+        'developer_mcp_section.dart',
+      ];
+      expect(
+        searchSettings(en, key, scope, localFork: true).where(
+          (e) => integrationRows.any(e.rowFile.endsWith),
+        ),
+        isEmpty,
+        reason: '$key must not be searchable in the local fork',
+      );
+      expect(
+        searchSettings(en, key, scope, localFork: false).where(
+          (e) => integrationRows.any(e.rowFile.endsWith),
+        ),
+        isNotEmpty,
+        reason: '$key must stay searchable upstream',
+      );
+    }
+  });
+
+  test('local fork skips billing and integration startup loads', () {
+    expect(loadsPaidStartupSurfaces(localFork: true), isFalse);
+    expect(loadsPaidStartupSurfaces(localFork: false), isTrue);
+  });
 }

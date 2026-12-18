@@ -3,6 +3,8 @@
 日期:2026-12-02
 状态:已批准
 
+> **后续更新（M21）：** 本文是 2026-12-02 的历史设计记录，其中的 `2048` 上下文取值已被 `feat/m21-llm-context-budget` 取代。当前实现按模型档位分档：0.8B → `4096`、2B → `8192`，见 `app/lib/local_backend/local_llm_models.dart` 的 `kLocalLlmContextSmall` / `kLocalLlmContextLarge`，以及 `local_llm_backends.dart` / `local_llm_surface.dart`。此处的历史结论不作改写。
+
 ## 1. 背景与目标
 
 `local-llm` 卡当前由 `llama_cpp_dart 0.9.0-dev.12` 提供,原生侧由该包的

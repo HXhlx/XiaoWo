@@ -57,6 +57,33 @@ local_ok="$(
 )"
 [[ "$local_ok" == *'flavor=dev profile=local_dev'* ]]
 
+# Strict callers cannot pass without declaring defines: the validator must not
+# silently substitute the canonical set and mask a build that drops the fork bit.
+if (
+  cd "$fixture_dir"
+  "$VALIDATOR" --flavor dev --profile local_dev --require-explicit-defines
+) 2>"$fixture_dir/strict-missing.err"; then
+  echo 'FAIL: strict validation accepted a build with no declared dart-defines' >&2
+  exit 1
+fi
+grep -F 'must declare its dart-defines' "$fixture_dir/strict-missing.err" >/dev/null
+
+strict_ok="$(
+  cd "$fixture_dir"
+  OMI_DART_DEFINES="$(bash "$ROOT_DIR/scripts/local_dev_dart_defines.sh" | paste -sd, -)" "$VALIDATOR" --flavor dev --profile local_dev --require-explicit-defines
+)"
+[[ "$strict_ok" == *'flavor=dev profile=local_dev'* ]]
+
+# Strict validation still checks the real values, not just that a set exists.
+if (
+  cd "$fixture_dir"
+  OMI_DART_DEFINES='OMI_APP_PROFILE=local_dev OMI_API_BASE_URL=http://192.168.1.212:8000/' "$VALIDATOR" --flavor dev --profile local_dev --require-explicit-defines
+) 2>"$fixture_dir/strict-no-fork.err"; then
+  echo 'FAIL: strict validation accepted a missing OMI_LOCAL_FORK' >&2
+  exit 1
+fi
+grep -F 'OMI_LOCAL_FORK=true' "$fixture_dir/strict-no-fork.err" >/dev/null
+
 printf '%s\n' \
   'API_BASE_URL=http://192.168.1.212:8000/' \
   'USE_WEB_AUTH=false' \

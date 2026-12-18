@@ -32,16 +32,9 @@ bool opensOnboardingWrapper({required bool localFork}) => localFork;
 /// missing define.
 bool showsLocalRecordingToggles({required bool localFork, required bool isAndroid}) => localFork && isAndroid;
 
-/// Whether chat may stay usable with no network interface.
+/// Whether a cold start loads billing and cloud-integration state.
 ///
-/// Only the local fork with a downloaded on-device LLM can answer offline.
-/// A cloud route (or a local model that is not downloaded yet) keeps the
-/// upstream connectivity gate, so sending is still disabled without a link.
-bool allowsOfflineChat({required bool localFork, required bool localModelReady}) => localFork && localModelReady;
-
-/// Whether the "What's New" row appears in Help & About.
-///
-/// The fork has no changelog service: the row used to open a sheet, get an
-/// empty list and pop with no feedback. The separate "Check for Updates" row
-/// remains the in-app update surface.
-bool showsWhatsNew({required bool localFork}) => !localFork;
+/// Those calls serve paid plans and third-party integrations only, both hidden
+/// in the local fork. The flag is a parameter so a test can check both branches
+/// without a compile-time define.
+bool loadsPaidStartupSurfaces({required bool localFork}) => !localFork;

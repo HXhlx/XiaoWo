@@ -713,7 +713,10 @@ jobs:
           : > .env
           flutter pub get
           dart run build_runner build --delete-conflicting-outputs
-          bash scripts/validate_mobile_build_config.sh --flavor dev --profile local_dev
+          # One canonical define source for the validator and the real build below.
+          export OMI_DART_DEFINES="$(bash scripts/local_dev_dart_defines.sh | paste -sd, -)"
+          echo "OMI_DART_DEFINES=$OMI_DART_DEFINES" >> "$GITHUB_ENV"
+          bash scripts/validate_mobile_build_config.sh --flavor dev --profile local_dev --require-explicit-defines
       - name: Build minified AOT APK for emulator acceptance
         working-directory: app
         env:
@@ -722,7 +725,13 @@ jobs:
           CM_KEY_ALIAS: androiddebugkey
           CM_KEY_PASSWORD: android
         # One ABI limits R8/native-build memory. Existing arm64 compile remains.
-        run: flutter build apk --release --flavor dev --target-platform android-x64 --dart-define=OMI_APP_PROFILE=local_dev
+        run: |
+          : "${OMI_DART_DEFINES:?the validator step did not publish the canonical local-dev defines}"
+          define_args=()
+          for define in ${OMI_DART_DEFINES//,/ }; do
+            define_args+=("--dart-define=$define")
+          done
+          flutter build apk --release --flavor dev --target-platform android-x64 "${define_args[@]}"
       - name: Enable Linux KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -741,7 +750,9 @@ jobs:
           script: >-
             bash -euo pipefail -c '
             python3 app/scripts/android_fgs_probe.py --serial emulator-5554 --gradle gradle --rounds 5 --output android-acceptance/native &&
-            python3 app/scripts/android_startup_smoke.py --serial emulator-5554 --apk app/build/app/outputs/flutter-apk/app-dev-release.apk --aapt "$ANDROID_HOME/build-tools/36.0.0/aapt" --rounds 3 --output android-acceptance/startup'
+            local_fork_args=() &&
+            if [[ ",${OMI_DART_DEFINES:-}," == *",OMI_LOCAL_FORK=true,"* ]]; then local_fork_args=(--local-fork); fi &&
+            python3 app/scripts/android_startup_smoke.py --serial emulator-5554 --apk app/build/app/outputs/flutter-apk/app-dev-release.apk --aapt "$ANDROID_HOME/build-tools/36.0.0/aapt" --rounds 3 --output android-acceptance/startup "${local_fork_args[@]}"'
       - name: Upload emulator acceptance evidence
         if: always()
         uses: actions/upload-artifact@v7

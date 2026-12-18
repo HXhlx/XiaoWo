@@ -1,0 +1,3 @@
+{
+  "change": "Selecting a local LLM model now saves immediately, so the choice is kept when leaving provider cards or restarting the app."
+}
