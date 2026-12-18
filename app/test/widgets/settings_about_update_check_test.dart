@@ -8,11 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:omi/env/legal_links.dart';
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/settings/settings_groups.dart';
 import 'package:omi/services/update/update_check_result.dart';
 import 'package:omi/services/update/update_manifest.dart';
 import 'package:omi/services/update/update_service.dart';
+
+import '../support/test_browser.dart';
 
 const UpdateManifest _manifest = UpdateManifest(
   version: '0.2.0',
@@ -24,6 +27,8 @@ Widget _harness({
   required Future<UpdateCheckResult> Function() check,
   required Future<bool> Function(Uri uri) openUrl,
   bool hasUpdateChannel = true,
+  bool? localForkOverride,
+  LegalDocumentUrls? legalUrls,
 }) {
   return MaterialApp(
     localizationsDelegates: const [
@@ -36,6 +41,8 @@ Widget _harness({
     home: HelpAboutGroupPage(
       updateFlow: UpdateFlow(check: check, openUrl: openUrl),
       hasUpdateChannel: hasUpdateChannel,
+      localForkOverride: localForkOverride,
+      legalUrls: legalUrls,
     ),
   );
 }
@@ -54,6 +61,58 @@ void main() {
     expect(find.text('Check for Updates'), findsNothing);
   });
 
+  testWidgets('the local fork hides the empty What\'s New shell but keeps updates', (tester) async {
+    await tester.pumpWidget(_harness(
+      check: () async => const UpdateUpToDate(_manifest),
+      openUrl: (uri) async => true,
+      localForkOverride: true,
+    ));
+
+    expect(find.byKey(const ValueKey('settings_row_whatsNew')), findsNothing);
+    expect(row, findsOneWidget, reason: 'the separate update row stays');
+  });
+
+  testWidgets('the help page opens this build\'s legal documents', (tester) async {
+    final browser = TestBrowser()..install();
+    addTearDown(browser.dispose);
+
+    await tester.pumpWidget(_harness(
+      check: () async => const UpdateUpToDate(_manifest),
+      openUrl: (uri) async => true,
+      legalUrls: localLegalDocumentUrls,
+    ));
+
+    await tester.tap(find.byKey(const ValueKey('settings_row_privacy_policy')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('settings_row_terms_of_service')));
+    await tester.pumpAndSettle();
+
+    expect(browser.launches.map((launch) => launch.$1), [
+      'https://xiaowozhushou.icu/privacy/',
+      'https://xiaowozhushou.icu/terms/',
+    ]);
+  });
+
+  testWidgets('a legal document that cannot open gives localized feedback', (tester) async {
+    final browser = TestBrowser()
+      ..opened = false
+      ..install();
+    addTearDown(browser.dispose);
+
+    await tester.pumpWidget(_harness(
+      check: () async => const UpdateUpToDate(_manifest),
+      openUrl: (uri) async => true,
+      legalUrls: localLegalDocumentUrls,
+    ));
+
+    await tester.tap(find.byKey(const ValueKey('settings_row_privacy_policy')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(browser.launches.single.$1, 'https://xiaowozhushou.icu/privacy/');
+    expect(find.text('Could not open URL. Please try again.'), findsOneWidget);
+  });
+
   testWidgets('a build with an update channel offers the check', (tester) async {
     await tester.pumpWidget(_harness(
       check: () async => const UpdateUpToDate(_manifest),
@@ -62,6 +121,7 @@ void main() {
 
     expect(row, findsOneWidget);
     expect(find.text('Check for Updates'), findsOneWidget);
+    expect(find.byKey(const ValueKey('settings_row_whatsNew')), findsOneWidget);
   });
 
   testWidgets('a newer build is announced and its link opens', (tester) async {

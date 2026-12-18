@@ -63,6 +63,7 @@ const Set<SettingsDestination> localForkHiddenDestinations = {
   SettingsDestination.taskIntegrations,
   SettingsDestination.connectAgent,
   SettingsDestination.creatorPayouts,
+  SettingsDestination.whatsNew,
   SettingsDestination.signOut,
   SettingsDestination.deleteAccount,
 };

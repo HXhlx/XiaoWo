@@ -18,6 +18,18 @@ void main() {
     expect(showsLocalRecordingToggles(localFork: false, isAndroid: false), isFalse);
   });
 
+  test('the local fork hides the empty What\'s New shell everywhere', () {
+    expect(localForkHiddenDestinations, contains(SettingsDestination.whatsNew));
+    expect(settingsDestinationHidden(SettingsDestination.whatsNew, localFork: true), isTrue);
+    expect(settingsDestinationHidden(SettingsDestination.whatsNew, localFork: false), isFalse);
+    // Settings search and openSettingsDestination both gate on this helper.
+    expect(searchSettings(en, en.whatsNew, scope, localFork: true), isEmpty);
+    expect(
+      searchSettings(en, en.whatsNew, scope, localFork: false).map((e) => e.destination),
+      contains(SettingsDestination.whatsNew),
+    );
+  });
+
   test('local fork hides every account and cloud destination', () {
     for (final destination in localForkHiddenDestinations) {
       expect(settingsDestinationHidden(destination, localFork: true), isTrue);

@@ -1,0 +1,3 @@
+{
+  "change": "In the local build, chat works without a network connection for plain text when the on-device model is selected and downloaded; attachments and uploads still need a connection. Help & About opens the Privacy Policy and User Agreement, says when a legal document cannot open, and hides the empty What's New page."
+}

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:omi/env/env.dart';
@@ -86,7 +87,8 @@ class ProviderAccount {
     Map<String, List<String>>? discoveredModels,
     Set<String>? capabilities,
     String? defaultVoice,
-  }) => ProviderAccount(
+  }) =>
+      ProviderAccount(
         id: id,
         label: label ?? this.label,
         baseUrl: baseUrl ?? this.baseUrl,
@@ -138,6 +140,25 @@ class RouteChain {
   Map<String, dynamic> toJson() => {'primary': primary, 'fallbacks': fallbacks};
 }
 
+/// The channel the backend actually routes [cap] to: the first id in the saved
+/// chain (primary, then fallbacks) that is activated. [active] is the backend's
+/// `/v1/provider/active` answer for the same capability, so this mirrors
+/// `ProviderRouter.resolve()` in tools/flutter_backend rather than inventing a
+/// second routing rule. No activated id means nothing is routed.
+String resolvedProviderRoute(
+  String cap,
+  ProviderSettings settings,
+  Map<String, List<String>> active,
+) {
+  final chain = settings.routing[cap];
+  if (chain == null) return '';
+  final activated = active[cap] ?? const <String>[];
+  for (final id in [chain.primary, ...chain.fallbacks]) {
+    if (id.isNotEmpty && activated.contains(id)) return id;
+  }
+  return '';
+}
+
 /// Full provider settings document.
 class ProviderSettings {
   const ProviderSettings({
@@ -183,6 +204,13 @@ class ProviderSettings {
 class ProviderApi {
   const ProviderApi({this.send});
 
+  /// Bumped after every successful write that can change which channel is
+  /// routed for a capability or whether an on-device card is activated.
+  /// Readers (e.g. the chat composer) listen instead of polling.
+  static final ValueNotifier<int> revisions = ValueNotifier<int>(0);
+
+  static void _changed() => revisions.value++;
+
   /// Test seam: overrides the transport.
   final Future<http.Response> Function(String method, String path, String body)? send;
 
@@ -217,7 +245,9 @@ class ProviderApi {
   Future<ProviderSettings> saveSettings(ProviderSettings settings) async {
     final res = await _call('PUT', 'v1/provider/settings', jsonEncode(settings.toJson()));
     if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
-    return ProviderSettings.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
+    final saved = ProviderSettings.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
+    _changed();
+    return saved;
   }
 
   /// Capability name -> activated channel ids. Only these may join a route,
@@ -236,6 +266,7 @@ class ProviderApi {
     final res = await _call('PUT', 'v1/provider/key', jsonEncode({'id': id, 'key': key}));
     if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
     final row = jsonDecode(res.body) as Map<String, dynamic>;
+    _changed();
     return row['activated'] as bool? ?? false;
   }
 
@@ -245,6 +276,7 @@ class ProviderApi {
     final res = await _call('PUT', 'v1/provider/model', jsonEncode({'id': id, 'sizeBytes': sizeBytes}));
     if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
     final row = jsonDecode(res.body) as Map<String, dynamic>;
+    _changed();
     return row['activated'] as bool? ?? false;
   }
 
@@ -253,6 +285,7 @@ class ProviderApi {
     final res = await _call('DELETE', 'v1/provider/model', jsonEncode({'id': id}));
     if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
     final row = jsonDecode(res.body) as Map<String, dynamic>;
+    _changed();
     return row['activated'] as bool? ?? false;
   }
 
@@ -262,7 +295,10 @@ class ProviderApi {
     final res = await _call('GET', 'v1/provider/flags');
     if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
     final row = jsonDecode(res.body) as Map<String, dynamic>;
-    return {for (final e in row.entries) if (e.value is bool) e.key: e.value as bool};
+    return {
+      for (final e in row.entries)
+        if (e.value is bool) e.key: e.value as bool
+    };
   }
 
   /// Flips one switch and returns the resulting flags.
@@ -270,7 +306,11 @@ class ProviderApi {
     final res = await _call('PUT', 'v1/provider/flags', jsonEncode({name: value}));
     if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
     final row = jsonDecode(res.body) as Map<String, dynamic>;
-    return {for (final e in row.entries) if (e.value is bool) e.key: e.value as bool};
+    _changed();
+    return {
+      for (final e in row.entries)
+        if (e.value is bool) e.key: e.value as bool
+    };
   }
 
   /// Candidate models for a card capability, newest first.
