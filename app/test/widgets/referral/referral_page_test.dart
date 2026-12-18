@@ -176,7 +176,7 @@ void main() {
     await tester.pumpWidget(host(ReferralPage.forTest(
         campaignEnabled: true,
         accountChanges: const Stream.empty(),
-        createSession: () => ReferralLinkSession(isCurrent: () => true, load: () async => snapshot))));
+        testSessionFactory: () => ReferralLinkSession(isCurrent: () => true, load: () async => snapshot))));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('referral-reward-5-earned')), findsOneWidget);
     expect(find.text('3/3'), findsNothing);
@@ -190,7 +190,7 @@ void main() {
     ReferralPage page() => ReferralPage.forTest(
         campaignEnabled: true,
         accountChanges: const Stream.empty(),
-        createSession: () => ReferralLinkSession(
+        testSessionFactory: () => ReferralLinkSession(
             isCurrent: () => true,
             load: () async => stored,
             claim: () async {
@@ -228,7 +228,7 @@ void main() {
             campaignEnabled: true,
             key: ValueKey(scale),
             accountChanges: const Stream.empty(),
-            createSession: () => ReferralLinkSession(
+            testSessionFactory: () => ReferralLinkSession(
                 isCurrent: () => true,
                 load: () async => campaign(purchases: 2, claimable: 2),
                 claim: () async {
@@ -261,7 +261,7 @@ void main() {
           campaignEnabled: true,
           key: ValueKey(status),
           accountChanges: const Stream.empty(),
-          createSession: () => ReferralLinkSession(
+          testSessionFactory: () => ReferralLinkSession(
               isCurrent: () => true, load: () async => campaign(purchases: 2, claimed: 2, status: status)))));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('referral-reward-2-earned')), findsOneWidget);
@@ -275,7 +275,7 @@ void main() {
     await tester.pumpWidget(host(ReferralPage.forTest(
         campaignEnabled: true,
         accountChanges: const Stream.empty(),
-        createSession: () => ReferralLinkSession(
+        testSessionFactory: () => ReferralLinkSession(
             isCurrent: () => true,
             load: () async => campaign(purchases: 5, claimed: 2, claimable: 3),
             claim: () async {
@@ -305,7 +305,7 @@ void main() {
     await tester.pumpWidget(host(ReferralPage.forTest(
         campaignEnabled: true,
         accountChanges: changes.stream,
-        createSession: () {
+        testSessionFactory: () {
           final owner = generation;
           return ReferralLinkSession(
               isCurrent: () => owner == generation,
@@ -341,7 +341,7 @@ void main() {
     await tester.pumpWidget(host(ReferralPage.forTest(
         campaignEnabled: true,
         accountChanges: const Stream.empty(),
-        createSession: () => ReferralLinkSession(
+        testSessionFactory: () => ReferralLinkSession(
             isCurrent: () => true,
             load: () async {
               loads++;
@@ -388,7 +388,7 @@ void main() {
     await tester.pumpWidget(host(ReferralPage.forTest(
         campaignEnabled: true,
         accountChanges: const Stream.empty(),
-        createSession: () => ReferralLinkSession(
+        testSessionFactory: () => ReferralLinkSession(
             isCurrent: () => true,
             load: () async {
               loads++;
@@ -414,11 +414,11 @@ void main() {
     expect(referralShortLink(link).length, lessThan(20));
   });
 
-  testWidgets('default gate never creates a referral session', (tester) async {
+  testWidgets('explicitly disabled gate never creates a referral session', (tester) async {
     var calls = 0;
     await tester.pumpWidget(host(ReferralPage.forTest(
         campaignEnabled: false,
-        createSession: () {
+        testSessionFactory: () {
           calls++;
           throw StateError('Must stay dormant');
         })));
@@ -431,7 +431,11 @@ void main() {
 
   testWidgets('normal constructor follows the compile-time referral gate with an injected session', (tester) async {
     const override = String.fromEnvironment('OMI_MOBILE_REFERRAL_CAMPAIGN');
-    final expectedEnabled = override.isEmpty ? !localFork : override == 'true';
+    final expectedEnabled = switch (override) {
+      'true' => true,
+      'false' => false,
+      _ => !localFork,
+    };
     const browserChannel = MethodChannel('plugins.flutter.io/url_launcher');
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(browserChannel, (call) async => true);
     addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(browserChannel, null));
@@ -463,7 +467,7 @@ void main() {
     ReferralPage page() => ReferralPage.forTest(
           campaignEnabled: true,
           accountChanges: const Stream.empty(),
-          createSession: () => ReferralLinkSession(
+          testSessionFactory: () => ReferralLinkSession(
               isCurrent: () => true,
               load: () async {
                 loads++;
@@ -523,7 +527,7 @@ void main() {
       child: ReferralPage.forTest(
         campaignEnabled: true,
         accountChanges: const Stream.empty(),
-        createSession: () => ReferralLinkSession(isCurrent: () => true, load: () async => campaign()),
+        testSessionFactory: () => ReferralLinkSession(isCurrent: () => true, load: () async => campaign()),
         shareLink: (_, __) async {
           attempts++;
           if (attempts == 1) throw StateError('Share unavailable');
@@ -553,7 +557,7 @@ void main() {
     await tester.pumpWidget(host(ReferralPage.forTest(
       campaignEnabled: true,
       accountChanges: const Stream.empty(),
-      createSession: () => ReferralLinkSession(isCurrent: () => true, load: () async => campaign()),
+      testSessionFactory: () => ReferralLinkSession(isCurrent: () => true, load: () async => campaign()),
       shareLink: (_, __) => pending.future,
     )));
     await tester.pumpAndSettle();
@@ -579,7 +583,7 @@ void main() {
     await tester.pumpWidget(host(ReferralPage.forTest(
       campaignEnabled: true,
       accountChanges: auth.sessionGenerationEvents.map((_) {}),
-      createSession: () {
+      testSessionFactory: () {
         final snapshot = auth.captureSessionSnapshot();
         return ReferralLinkSession(
           isCurrent: () => snapshot != null && auth.isSessionSnapshotCurrent(snapshot),
@@ -609,7 +613,7 @@ void main() {
     await tester.pumpWidget(host(ReferralPage.forTest(
       campaignEnabled: true,
       accountChanges: changes.stream,
-      createSession: () {
+      testSessionFactory: () {
         final captured = generation;
         return ReferralLinkSession(
             isCurrent: () => generation == captured,

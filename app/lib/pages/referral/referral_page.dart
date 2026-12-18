@@ -51,11 +51,11 @@ class ReferralPage extends StatefulWidget {
   @visibleForTesting
   const ReferralPage.forTest({
     super.key,
-    required this.createSession,
+    required ReferralLinkSession Function() testSessionFactory,
     required bool campaignEnabled,
     this.accountChanges,
     this.shareLink,
-  })  : assert(createSession != null),
+  })  : createSession = testSessionFactory,
         _campaignEnabled = campaignEnabled;
 
   final ReferralLinkSession Function()? createSession;
