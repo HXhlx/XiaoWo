@@ -2,13 +2,14 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: $0 --flavor <dev|prod> [--profile <profile>] [--env-file <path>] [--dart-define KEY=VALUE ...]" >&2
+  echo "usage: $0 --flavor <dev|prod> [--profile <profile>] [--env-file <path>] [--dart-define KEY=VALUE ...] [--require-explicit-defines]" >&2
 }
 
 flavor=''
 profile=''
 env_file=''
 declare -a dart_defines=()
+require_explicit_defines=0
 while (($#)); do
   case "$1" in
     --flavor)
@@ -25,6 +26,10 @@ while (($#)); do
       [[ $# -ge 2 ]] || { usage; exit 2; }
       env_file="$2"
       shift 2
+      ;;
+    --require-explicit-defines)
+      require_explicit_defines=1
+      shift
       ;;
     --dart-define)
       [[ $# -ge 2 ]] || { usage; exit 2; }
@@ -84,8 +89,9 @@ done
 #
 # The caller states the set it builds with: --dart-define KEY=VALUE, or
 # OMI_DART_DEFINES for a build that takes them from the environment. A caller
-# that states nothing gets the canonical local-dev set, so the validator and
-# the build wrapper always agree on what a local_dev build is.
+# that passes --require-explicit-defines (CI and the documented manual build)
+# must state the set. The canonical fallback below is legacy compatibility only;
+# it never masks a missing input on a strict path.
 canonical_defines() {
   local script_dir script
   script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -110,8 +116,14 @@ declare -a effective_defines=()
 if [[ ${#declared_defines[@]} -gt 0 ]]; then
   effective_defines=("${declared_defines[@]}")
 elif [[ "$flavor" == 'dev' ]]; then
-  # A dev build that states no defines of its own gets the canonical local-dev
-  # set: the validator and the build wrapper must agree on what it is.
+  if [[ "$require_explicit_defines" == 1 ]]; then
+    echo "ERROR: a dev build must declare its dart-defines; refusing to assume the canonical set." >&2
+    echo "       Pass --dart-define KEY=VALUE or OMI_DART_DEFINES from scripts/local_dev_dart_defines.sh." >&2
+    exit 1
+  fi
+  # Legacy callers only: a dev build that states no defines gets the canonical
+  # local-dev set. CI passes --require-explicit-defines so a build that drops
+  # OMI_LOCAL_FORK cannot pass validation by assumption.
   if ! canonical_defines >/dev/null 2>&1; then
     echo "ERROR: missing the canonical local-dev define set (scripts/local_dev_dart_defines.sh)." >&2
     exit 1
