@@ -333,7 +333,9 @@ extension LocalOrphanRecovery on LocalWalSyncImpl {
     final consentKeys = ['customSttConfig', 'autoSyncOfflineRecordings', ...localKeys];
     if (prefs.getKeys().any((k) => consentKeys.any((name) => k.startsWith('$name.corrupt-')))) return true;
     final auto = prefs.get('autoSyncOfflineRecordings');
-    if (auto != null && auto != true) return true;
+    if (auto == null ? !env.autoSyncOfflineRecordingsDefault(localFork: env.localFork) : auto != true) {
+      return true;
+    }
     if (localKeys.any((k) => prefs.get(k) != null && prefs.get(k) != false)) return true;
     final value = prefs.get('customSttConfig');
     if (value != null && value is! String) return true;
