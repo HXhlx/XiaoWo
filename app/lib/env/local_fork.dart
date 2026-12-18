@@ -32,6 +32,20 @@ bool opensOnboardingWrapper({required bool localFork}) => localFork;
 /// missing define.
 bool showsLocalRecordingToggles({required bool localFork, required bool isAndroid}) => localFork && isAndroid;
 
+/// Whether Developer Settings is visible in this build.
+///
+/// The local fork hides the page from ordinary readers. A debug build, or a
+/// build where the Conversation Developer Tools switch (`devModeEnabled`) was
+/// already enabled, keeps it reachable for diagnostics. That switch lives
+/// inside Developer Settings, so a reader who never enabled it cannot reach the
+/// page to turn it on. Upstream builds always show it.
+bool showsDeveloperSettings({
+  required bool localFork,
+  required bool debugBuild,
+  required bool devModeEnabled,
+}) =>
+    !localFork || debugBuild || devModeEnabled;
+
 /// Whether a cold start loads billing and cloud-integration state.
 ///
 /// Those calls serve paid plans and third-party integrations only, both hidden

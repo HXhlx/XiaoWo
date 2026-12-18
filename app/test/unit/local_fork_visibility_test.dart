@@ -86,4 +86,62 @@ void main() {
     expect(loadsPaidStartupSurfaces(localFork: true), isFalse);
     expect(loadsPaidStartupSurfaces(localFork: false), isTrue);
   });
+
+  test('local fork hides Developer Settings and its search rows for ordinary readers', () {
+    expect(showsDeveloperSettings(localFork: true, debugBuild: false, devModeEnabled: false), isFalse);
+    expect(settingsDestinationHidden(SettingsDestination.developer, localFork: true), isTrue);
+
+    for (final query in [
+      en.developerSettings,
+      en.debugLogs,
+      en.webhooks,
+      en.conversationEvents,
+      en.realTimeTranscript,
+      en.audioBytes,
+      en.daySummary,
+      en.transcriptionDiagnostics,
+    ]) {
+      expect(
+        searchSettings(en, query, scope, localFork: true).where(
+          (e) => e.destination == SettingsDestination.developer,
+        ),
+        isEmpty,
+        reason: '$query must not be searchable in the local fork',
+      );
+    }
+
+    // Provider cards are a core local-fork surface and stay searchable.
+    expect(
+      searchSettings(en, en.providerCards, scope, localFork: true).map((e) => e.destination),
+      contains(SettingsDestination.providerCards),
+    );
+  });
+
+  test('debug builds and an already-enabled dev switch keep Developer Settings reachable', () {
+    expect(showsDeveloperSettings(localFork: true, debugBuild: true, devModeEnabled: false), isTrue);
+    expect(showsDeveloperSettings(localFork: true, debugBuild: false, devModeEnabled: true), isTrue);
+    expect(settingsDestinationHidden(SettingsDestination.developer, localFork: true, debugBuild: true), isFalse);
+    expect(settingsDestinationHidden(SettingsDestination.developer, localFork: true, devModeEnabled: true), isFalse);
+    expect(
+      searchSettings(en, en.developerSettings, scope, localFork: true, debugBuild: true).map((e) => e.destination),
+      contains(SettingsDestination.developer),
+    );
+    expect(
+      searchSettings(en, en.debugLogs, scope, localFork: true, devModeEnabled: true).map((e) => e.destination),
+      contains(SettingsDestination.developer),
+    );
+  });
+
+  test('upstream keeps Developer Settings and its search rows', () {
+    expect(showsDeveloperSettings(localFork: false, debugBuild: false, devModeEnabled: false), isTrue);
+    expect(settingsDestinationHidden(SettingsDestination.developer, localFork: false), isFalse);
+    expect(
+      searchSettings(en, en.developerSettings, scope, localFork: false).map((e) => e.destination),
+      contains(SettingsDestination.developer),
+    );
+    expect(
+      searchSettings(en, en.debugLogs, scope, localFork: false).map((e) => e.destination),
+      contains(SettingsDestination.developer),
+    );
+  });
 }
