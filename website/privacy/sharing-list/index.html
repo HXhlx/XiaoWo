@@ -129,7 +129,7 @@
     <div class="summary">
       <p><strong>要点</strong></p>
       <ul>
-        <li>下表前三项（Firebase、PostHog、Intercom）当前版本没有接入，不收集也不共享任何信息。</li>
+        <li>当前版本未接入广告、统计或第三方客服类服务，不收集也不共享相关信息。</li>
         <li>您启用的云端服务由您自己选择，App 从您的设备直接发给对方，我们不经手、不保存。</li>
         <li>下载模型时，模型下载站点只能获知您的 IP 地址等网络访问信息，收不到您的对话内容。</li>
       </ul>
@@ -140,10 +140,7 @@
       <table>
         <thead><tr><th scope="col">名称</th><th scope="col">公司</th><th scope="col">用途</th><th scope="col">涉及信息</th><th scope="col">处理方式</th><th scope="col">隐私政策链接</th></tr></thead>
         <tbody>
-          <tr><td>Firebase</td><td>Google LLC</td><td>当前版本未接入，不启用</td><td>不收集</td><td>不适用：当前版本没有接入 Firebase，上游代码里只留有项目标识等配置项，未配置项目密钥，不向其发送任何信息</td><td><a href="https://firebase.google.com/support/privacy-policy" target="_blank" rel="noopener">Google 隐私政策</a></td></tr>
-          <tr><td>PostHog</td><td>PostHog, Inc.</td><td>当前版本未接入，不启用（统计事件只写在您设备的本地日志里）</td><td>不收集</td><td>不适用：当前版本没有接入 PostHog，不向其发送任何信息</td><td><a href="https://posthog.com/privacy" target="_blank" rel="noopener">PostHog 隐私政策</a></td></tr>
-          <tr><td>Intercom</td><td>Intercom, Inc.</td><td>当前版本未接入，不启用（在 App 里是空实现）</td><td>不收集</td><td>不适用：当前版本没有接入 Intercom，不向其发送任何信息</td><td><a href="https://www.intercom.com/legal/privacy" target="_blank" rel="noopener">Intercom 隐私政策</a></td></tr>
-          <tr><td>您自启的云端服务（“供应商卡片”里的语音识别、大语言模型、图像理解等）</td><td>由您选择的服务提供者（App 内供应商卡片会显示名称）</td><td>完成您选择的功能</td><td>完成该功能所需的信息，例如对话声音、对话文字、图像；健康问答场景下的健康数据</td><td>由您的设备直接发送给该服务提供者（使用您填写的访问密钥）；我们不经手、不保存</td><td>由该服务提供者自行提供，启用前请查阅其官网或 App 内展示的隐私政策</td></tr>
+          <tr><td>您自启的云端服务（“供应商卡片”里的语音识别、大语言模型、图像理解等）</td><td>由您选择的服务提供者（App 内供应商卡片会显示名称）</td><td>完成您选择的功能</td><td>完成该功能所需的信息，例如对话声音、对话文字、图像</td><td>由您的设备直接发送给该服务提供者（使用您填写的访问密钥）；我们不经手、不保存</td><td>由该服务提供者自行提供，启用前请查阅其官网或 App 内展示的隐私政策</td></tr>
           <tr><td>您启用的境外服务提供者（境外模型端点或免密钥的预置服务）</td><td>由您选择的境外主体（App 内会提示名称和所在国家/地区）</td><td>完成您选择的功能</td><td>该功能所需的信息</td><td>由您的设备直接发送给该境外接收方；传输前 App 内会提示并取得您的单独同意（如适用）</td><td>见其官网</td></tr>
           <tr><td>hf-mirror.com（模型下载镜像站）</td><td>见其官网</td><td>下载本地模型文件</td><td>IP 地址等网络访问信息</td><td>只下载模型文件，不上传您的对话内容</td><td>见其官网</td></tr>
           <tr><td>huggingface.co（模型下载备份站）</td><td>Hugging Face, Inc.</td><td>下载本地模型文件</td><td>IP 地址等网络访问信息</td><td>只下载模型文件，不上传您的对话内容</td><td><a href="https://huggingface.co/privacy" target="_blank" rel="noopener">Hugging Face 隐私政策</a></td></tr>
@@ -151,11 +148,12 @@
         </tbody>
       </table>
     </div>
+    <p class="note">Firebase、PostHog、Intercom 等广告、统计或客服类服务在当前版本未接入，不收集也不共享任何信息。</p>
 
     <h2 id="notes">关于本清单</h2>
     <ul>
       <li><strong>共享与委托处理。</strong>除上表所列情形及法律法规另有规定外，我们不会向第三方共享您的个人信息，也不会委托第三方处理您的个人信息。</li>
-      <li><strong>您启用的服务由您决定。</strong>上表第四、五行是您在“供应商卡片”中自己启用的服务。启用前请先阅读对方的隐私政策；对方是否将信息用于训练模型，适用对方的隐私政策和服务条款。</li>
+      <li><strong>您启用的服务由您决定。</strong>上表第一、二行是您在“供应商卡片”中自己启用的服务。启用前请先阅读对方的隐私政策；对方是否将信息用于训练模型，适用对方的隐私政策和服务条款。</li>
       <li><strong>下载站点只看到网络信息。</strong>下载模型文件时，上表中的下载站点只能获知您的 IP 地址等网络访问信息，不会收到您的对话录音、文字或摘要。</li>
       <li><strong>后续新增第三方。</strong>如后续版本引入新的第三方 SDK 或新的共享情形，我们会在本清单和政策第四条中列明其名称、提供方、处理目的、信息种类及隐私政策链接，并依法取得您的同意。</li>
       <li><strong>跨境提供。</strong>小蜗助手 App 默认在您的设备上处理信息，官网服务器位于中华人民共和国境内，我们不会主动将您的个人信息传输至境外。您启用境外服务时的提示和单独同意，见政策第四条“共享、委托处理、转让、公开披露与跨境提供”。</li>
@@ -176,7 +174,7 @@
     <div><h5>联系我们</h5><ul><li>QQ 群：1139394677</li><li>QQ：1367557521</li><li>微信：hxhlx743</li><li>邮箱：<a href="mailto:1367557521@qq.com">1367557521@qq.com</a></li></ul></div>
     <div><h5>开发者</h5><ul><li><a href="../../developers/">开发者文档</a></li><li><a href="https://github.com/HXhlx/XiaoWo" target="_blank" rel="noopener noreferrer">源代码</a></li></ul></div>
   </div>
-  <div class="wrap legal-links"><a href="../../">隐私政策</a><a href="../../terms/">用户协议</a></div>
+  <div class="wrap legal-links"><a href="../../">隐私政策</a><a href="../collection-list/">个人信息收集清单</a><a href="./">第三方信息共享清单</a><a href="../../terms/">用户协议</a></div>
   <div class="wrap beian"><!-- beian --></div>
 </footer>
 <script src="../../assets/site.js"></script>
