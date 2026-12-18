@@ -56,6 +56,19 @@ void main() {
   ActionItemWithMetadata item() =>
       const ActionItemWithMetadata(id: 'task', description: 'Fixture task', completed: false);
 
+  test('unavailable automatic export returns before reading integration status', () async {
+    var statusReads = 0;
+    final result = await AutomaticAppleRemindersExport(
+      available: () => false,
+      capture: () => throw StateError('unavailable export must not capture a session'),
+      status: (_) async {
+        statusReads++;
+        return status;
+      },
+    ).export(item(), canContinue: () => true);
+    expect(result, isFalse);
+    expect(statusReads, 0);
+  });
   for (final destination in ['todoist', 'asana', 'google_tasks', 'unknown', '', null]) {
     test('permission alone cannot export a task selected for $destination to Apple', () async {
       status = TaskIntegrationsResponse(defaultApp: destination, integrations: status!.integrations);
