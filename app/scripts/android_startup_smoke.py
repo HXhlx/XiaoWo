@@ -20,6 +20,15 @@ PACKAGES = {"com.friend.ios", "com.friend.ios.dev"}
 # unlike the local-dev-only sign-in button beside it.
 FIRST_RUN_SCREEN = "speak. transcribe. summarize."
 
+# The account-free local fork has no sign-in card. On a fresh install
+# wrapper.dart:266-267 renders LocalForkConnectView, which calls onConnected ->
+# _showConsent (wrapper.dart:194-195); AiConsentWidget renders the title from
+# l10n.consentPromisesTitle (ai_consent_widget.dart:84), whose en value is
+# "Your conversations stay yours" (app/lib/l10n/app_en.arb:19135). The
+# LocalForkConnectView loading text is transient, so the consent promise is the
+# stable first-run screen asserted in local-fork mode.
+LOCAL_FORK_FIRST_RUN_SCREEN = "your conversations stay yours"
+
 
 def apk_identity(apk, aapt):
     output = subprocess.run(
@@ -31,12 +40,12 @@ def apk_identity(apk, aapt):
     return {"package": match[1], "version_code": match[2], "version_name": match[3]}
 
 
-def assert_healthy(log, package, pid, current_pid, boot_id, current_boot, ui):
+def assert_healthy(log, package, pid, current_pid, boot_id, current_boot, ui, expected_screen=FIRST_RUN_SCREEN):
     if not pid or current_pid != pid or current_boot != boot_id:
         raise ValueError("Startup process died/restarted or emulator rebooted.")
     if f"Process: {package}, PID:" in log or f"ANR in {package}" in log or "Unhandled Exception" in log:
         raise ValueError("Startup reported a fatal exception or ANR.")
-    if FIRST_RUN_SCREEN not in ui.lower():
+    if expected_screen not in ui.lower():
         raise ValueError("First-run screen did not render; a surviving process alone is insufficient.")
 
 
@@ -51,10 +60,11 @@ def screen_from_instrumentation(dump, package):
     return ui
 
 
-def run_smoke(device, apk, output, *, aapt, rounds=3, observe_seconds=20):
+def run_smoke(device, apk, output, *, aapt, rounds=3, observe_seconds=20, local_fork=False):
     if rounds < 1 or observe_seconds < 15:
         raise ValueError("Require at least one launch observed for at least 15 seconds.")
     output.mkdir(parents=True, exist_ok=True)
+    expected_screen = LOCAL_FORK_FIRST_RUN_SCREEN if local_fork else FIRST_RUN_SCREEN
     receipt_path = output / "receipt.json"
     receipt_path.unlink(missing_ok=True)
     identity = apk_identity(apk, aapt)
@@ -101,7 +111,7 @@ def run_smoke(device, apk, output, *, aapt, rounds=3, observe_seconds=20):
                         dump = device.run("shell", "am", "instrument", "-w", "com.omi.fgsprobe/.StartupScreenProbe")
                         (output / f"{number}-accessibility.log").write_text(dump)
                         ui = screen_from_instrumentation(dump, package)
-                        if FIRST_RUN_SCREEN in ui.lower() and time.monotonic() - start >= observe_seconds:
+                        if expected_screen in ui.lower() and time.monotonic() - start >= observe_seconds:
                             break
                         if device.run("shell", f"pidof {package} || true") != pid:
                             break
@@ -121,6 +131,7 @@ def run_smoke(device, apk, output, *, aapt, rounds=3, observe_seconds=20):
                         boot_id,
                         device.run("shell", "cat", "/proc/sys/kernel/random/boot_id"),
                         ui,
+                        expected_screen=expected_screen,
                     )
                     receipt["launches"].append(
                         {"round": number, "passed": True, "observed_seconds": time.monotonic() - start}
@@ -150,8 +161,15 @@ def main():
     parser.add_argument("--aapt", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument(
+        "--local-fork",
+        action="store_true",
+        help="assert the account-free build's AI-consent first-run screen instead of the upstream sign-in card",
+    )
     args = parser.parse_args()
-    result = run_smoke(Emulator(args.serial), args.apk, args.output, aapt=args.aapt, rounds=args.rounds)
+    result = run_smoke(
+        Emulator(args.serial), args.apk, args.output, aapt=args.aapt, rounds=args.rounds, local_fork=args.local_fork
+    )
     print(
         f"PASS: {result['package']} {result['version_name']} ({result['version_code']}); {len(result['launches'])} offline cold launches"
     )

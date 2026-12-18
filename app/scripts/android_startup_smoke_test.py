@@ -9,7 +9,14 @@ import unittest
 from unittest.mock import Mock, patch
 
 from android_emulator import Emulator
-from android_startup_smoke import apk_identity, assert_healthy, run_smoke, screen_from_instrumentation
+from android_startup_smoke import (
+    FIRST_RUN_SCREEN,
+    LOCAL_FORK_FIRST_RUN_SCREEN,
+    apk_identity,
+    assert_healthy,
+    run_smoke,
+    screen_from_instrumentation,
+)
 
 
 class StartupTests(unittest.TestCase):
@@ -20,6 +27,23 @@ class StartupTests(unittest.TestCase):
             with self.subTest(ui=ui), self.assertRaisesRegex(ValueError, "render"):
                 assert_healthy("", "com.friend.ios.dev", "12", "12", "boot", "boot", ui)
         assert_healthy("", "com.friend.ios.dev", "12", "12", "boot", "boot", "Speak. Transcribe. Summarize.")
+
+    def test_local_fork_mode_selects_consent_first_screen_and_rejects_wrong_screen(self):
+        # The account-free build opens OnboardingWrapper's AI consent page, not
+        # the upstream sign-in card. Each mode must accept only its own screen.
+        upstream = "Speak. Transcribe. Summarize."
+        local = "Your conversations stay yours"
+        assert_healthy("", "com.friend.ios.dev", "12", "12", "boot", "boot", local,
+                       expected_screen=LOCAL_FORK_FIRST_RUN_SCREEN)
+        assert_healthy("", "com.friend.ios.dev", "12", "12", "boot", "boot", upstream,
+                       expected_screen=FIRST_RUN_SCREEN)
+        for ui, expected in (
+            (upstream, LOCAL_FORK_FIRST_RUN_SCREEN),
+            (local, FIRST_RUN_SCREEN),
+            ("", LOCAL_FORK_FIRST_RUN_SCREEN),
+        ):
+            with self.subTest(ui=ui, expected=expected), self.assertRaisesRegex(ValueError, "render"):
+                assert_healthy("", "com.friend.ios.dev", "12", "12", "boot", "boot", ui, expected_screen=expected)
 
     def test_native_fatal_dart_fatal_anr_or_restart_fail(self):
         for log in (
