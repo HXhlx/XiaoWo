@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
+import 'package:omi/env/local_fork.dart' as fork;
 import 'package:omi/providers/local_recordings_provider.dart';
 import 'package:omi/services/audio_sources/audio_source.dart';
 import 'package:omi/models/local_recording.dart';
@@ -1123,10 +1124,53 @@ void main() {
     expect(await candidate.exists(), isTrue);
   });
 
-  test('clean single-owner phone automatically uploads recovered miss rows', () async {
+  test('missing auto-sync preference follows the build default and explicit Process now still uploads', () async {
     await json('wals.json', {
       'wals': [row('existing.bin')]
     });
+    var uploads = 0;
+    final sync = await ledger(
+        realCensus: true,
+        gate: SyncUploadGate(
+            limiter: SyncRateLimiter.instance,
+            fairUseStatusLoader: () async => {'stage': 'none'},
+            uploader: (files,
+                {onUploadProgress,
+                conversationId,
+                captureEvidence,
+                recordingSessionId,
+                audioStartSeconds,
+                audioEndSeconds,
+                claimLiveCapture = false,
+                geolocation}) async {
+              uploads++;
+              return UploadFilesResult.queued('manual-job');
+            }));
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.containsKey('autoSyncOfflineRecordings'), isFalse,
+        reason: 'the exercise must cover a genuinely absent preference key');
+    await audio(name(now));
+    await sync.recoverOrphanAudio();
+    final recovered = sync.testWals.singleWhere((w) => w.status == WalStatus.miss);
+    final defaultsToCloud = fork.autoSyncOfflineRecordingsDefault(localFork: fork.localFork);
+    expect(recovered.holdForUser, !defaultsToCloud);
+    expect(isAutoUploadEligible(recovered), defaultsToCloud);
+    if (defaultsToCloud) return;
+    final view = LocalRecordingsProvider(ledger: sync, initialize: false);
+    addTearDown(view.dispose);
+    await view.refresh();
+    expect(view.getById(name(now)), isNotNull);
+    expect(await view.upload(view.getById(name(now))!), LocalUploadOutcome.started);
+    expect(uploads, 1);
+    expect(recovered.status, WalStatus.uploaded);
+    expect(recovered.holdForUser, isTrue);
+  });
+
+  test('clean single-owner phone with auto-sync explicitly on automatically uploads recovered miss rows', () async {
+    await json('wals.json', {
+      'wals': [row('existing.bin')]
+    });
+    await SharedPreferencesUtil().saveBool('autoSyncOfflineRecordings', true);
     await audio(name(now));
     final sync = await ledger(realCensus: true);
     await sync.recoverOrphanAudio();
@@ -1297,6 +1341,7 @@ void main() {
         'wals': [row('existing.bin')]
       });
       await SharedPreferencesUtil().saveString('customSttConfig', jsonEncode(config));
+      await SharedPreferencesUtil().saveBool('autoSyncOfflineRecordings', true);
       await audio(name(now));
       final sync = await ledger(realCensus: true);
       await sync.recoverOrphanAudio();
@@ -1334,6 +1379,7 @@ void main() {
 
   for (final key in [
     'autoSyncOfflineRecordings',
+    'autoSyncOfflineRecordings.corrupt-1',
     'onDeviceTranscription.keepEverythingOnDevice',
     'onDeviceTranscription.saveLiveHours',
     'onDeviceOverflowActive',

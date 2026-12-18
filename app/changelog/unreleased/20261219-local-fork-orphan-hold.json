@@ -1,0 +1,3 @@
+{
+  "change": "Recovered offline recordings in the local build now wait on the device until you choose to upload them, even when sync was never turned on."
+}
