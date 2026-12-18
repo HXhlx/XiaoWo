@@ -8,34 +8,34 @@
 
 小蜗 captures your screen and conversations, transcribes in real-time, generates summaries and action items, and gives you an AI chat that remembers everything you've seen and heard. Works on desktop and phone.
 
-[![GitHub Repo stars](https://img.shields.io/github/stars/BasedHardware/Omi?style=for-the-badge)](https://github.com/BasedHardware/Omi)&ensp;
+[![GitHub Repo stars](https://img.shields.io/github/stars/HXhlx/XiaoWo?style=for-the-badge)](https://github.com/HXhlx/XiaoWo)&ensp;
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-[Developer Docs](https://docs.omi.me/) · [Help Center](https://help.omi.me)
+[使用说明](https://xiaowozhushou.icu/docs/) · [找人帮忙](https://xiaowozhushou.icu/docs/help/)
 
 </div>
 
 ## 小蜗是什么?
 
-小蜗 is a local-first, open-source AI assistant platform: apps for phone and desktop that capture conversations and screen context, and a backend that turns what you say into memory you can search and chat with. The mobile apps, desktop apps, and backend are all open source in this repository under the MIT license, free to use, change, and share. There is no hosted 小蜗 service and no paid plan: the backend can run inside the app on your own device, and anyone can build and share their own. 小蜗 is a second development of [omi](https://github.com/BasedHardware/omi) (BasedHardware), which is also MIT-licensed.
+小蜗 is a local-first, open-source AI assistant platform: apps for phone and desktop that capture conversations and screen context, and a backend that turns what you say into memory you can search and chat with. The mobile apps, desktop apps, and backend are all open source in this repository under the MIT license, free to use, change, and share. This fork does not deploy a backend of its own: the apps connect to a configured remote service, or run the Dart backend in-process on your own device. There is no paid plan, and anyone can build and share their own. 小蜗 is a second development of [omi](https://github.com/BasedHardware/omi) (BasedHardware), which is also MIT-licensed.
 
 ## Quick Start
 
 ### macOS
 
 ```sh
-git clone https://github.com/BasedHardware/omi.git && cd omi/desktop/macos && ./run.sh --yolo
+git clone https://github.com/HXhlx/XiaoWo.git && cd XiaoWo/desktop/macos && ./run.sh --yolo
 ```
 
-Builds the macOS app, connects to the cloud backend, and launches. No env files, no credentials, no local backend.
+Builds the macOS app, connects to the configured remote service, and launches. No env files, no credentials, no local backend.
 
 > **Requirements:** macOS 14+, [Xcode](https://developer.apple.com/xcode/) (includes Swift & code signing), [Node.js](https://nodejs.org/)
 
 ### Windows
 
 ```powershell
-git clone https://github.com/BasedHardware/omi.git
-cd omi\desktop\windows
+git clone https://github.com/HXhlx/XiaoWo.git
+cd XiaoWo\desktop\windows
 npm install
 copy .env.example .env
 npm run dev
@@ -66,8 +66,8 @@ xcode-select --install
 2. Clone and configure
 
 ```bash
-git clone https://github.com/BasedHardware/omi.git
-cd omi/desktop/macos
+git clone https://github.com/HXhlx/XiaoWo.git
+cd XiaoWo/desktop/macos
 cp .env.example .env   # set the service address you want to target
 ```
 
@@ -104,7 +104,7 @@ cd app && bash setup.sh ios    # or: bash setup.sh android
            │                       │
            ▼                       ▼
 ┌─────────────────────────────────────────────────────────┐
-│        小蜗 Backend (hosted service, or in-process)      │
+│        小蜗 Backend (remote service, or in-process)      │
 │                                                         │
 │  The mobile app can host the Dart backend in its own    │
 │  process (--dart-define=OMI_EMBEDDED_BACKEND=true) with  │
@@ -124,28 +124,22 @@ cd app && bash setup.sh ios    # or: bash setup.sh android
 
 ## Documentation
 
-Everything for builders lives at **[docs.omi.me](https://docs.omi.me)**: apps and webhooks, the Developer API, the MCP server, the CLI, SDKs, and how 小蜗 works. End-user guides live in the [help center](https://help.omi.me).
+Project documentation lives in this repository; end-user guides live on the [小蜗助手 website](https://xiaowozhushou.icu/).
 
-- [小蜗是什么](https://docs.omi.me/doc/get_started/what-is-omi) · [Choose your path](https://docs.omi.me/doc/get_started/choose-your-path)
-- [Developer API](https://docs.omi.me/doc/developer/api/overview) · [API reference](https://docs.omi.me/api-reference/introduction)
-- [Build apps](https://docs.omi.me/doc/developer/apps/Introduction) · [MCP server](https://docs.omi.me/doc/developer/mcp/introduction) · [CLI](https://docs.omi.me/doc/developer/cli/introduction) · [SDKs](https://docs.omi.me/doc/developer/sdk/sdk)
-- [Developer changelog](https://docs.omi.me/doc/reference/changelog)
+- Product direction: [`PRODUCT.md`](PRODUCT.md) · [`product/invariants/`](product/invariants/) · [requirements](docs/requirements/xiaowo-mobile-requirements.md)
+- Repo guide: [`AGENTS.md`](AGENTS.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [app README](app/README.md) · [in-process backend](tools/flutter_backend/README.md)
+- Website pages: [使用说明](https://xiaowozhushou.icu/docs/) · [常见问题](https://xiaowozhushou.icu/docs/faq/) · [找人帮忙](https://xiaowozhushou.icu/docs/help/) · [开发者](https://xiaowozhushou.icu/developers/) · [更新日志](https://xiaowozhushou.icu/changelog/)
+- Legal: [隐私政策](https://xiaowozhushou.icu/privacy/) · [用户协议](https://xiaowozhushou.icu/terms/)
 
 ## Contributing
 
-Contributions are welcome: bug reports with reproductions, apps and integrations built on the platform, community ports, and core PRs. Read the [contribution guide](https://docs.omi.me/doc/developer/Contribution) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first; [`PRODUCT.md`](PRODUCT.md) describes the product direction and invariants. Paid, team-posted [bounties](https://docs.omi.me/doc/contribute/bounties) appear on issues labeled "Paid Bounty 💰".
+Contributions are welcome: bug reports with reproductions, community ports, and core PRs. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first; [`PRODUCT.md`](PRODUCT.md) describes the product direction and invariants.
 
-Community: [Code of Conduct](CODE_OF_CONDUCT.md). User support: [help.omi.me](https://help.omi.me). Business and legal: (小蜗渠道待定).
+Community: [Code of Conduct](CODE_OF_CONDUCT.md). User support: [找人帮忙](https://xiaowozhushou.icu/docs/help/). Business and legal: [隐私政策](https://xiaowozhushou.icu/privacy/) · [用户协议](https://xiaowozhushou.icu/terms/).
 
 ## 联系我们
 
-| 方式 | 号码 |
-|---|---|
-| QQ 群（答疑群） | 1139394677 |
-| QQ | 1367557521 |
-| 微信 | hxhlx743 |
-| 邮箱 | [1367557521@qq.com](mailto:1367557521@qq.com) |
-| 视频 | [抖音](https://www.iesdouyin.com/share/user/334711722090071?sec_uid=MS4wLjABAAAA17thD57ZeUVuIlvCfCOZRQjz2zeFmeFqq4pr8la6zVM)、[快手](https://www.kuaishou.com/profile/3xtnice66x3pxsg)、[B 站](https://space.bilibili.com/24053411) |
+公开联系方式见官网「找人帮忙」页：<https://xiaowozhushou.icu/docs/help/>；视频账号链接见官网主页「视频」段。隐私政策与用户协议见 <https://xiaowozhushou.icu/privacy/> 与 <https://xiaowozhushou.icu/terms/>。
 
 ## License
 

@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-02-on-device-llm-engine-replacement-design.md`
 
+> **后续更新（M21）：** 本计划中的 `contextSize = 2048` 是当时的默认值，现已被 `feat/m21-llm-context-budget` 取代：当前按模型档位分档，0.8B → `4096`、2B → `8192`，见 `app/lib/local_backend/local_llm_models.dart` 的 `kLocalLlmContextSmall` / `kLocalLlmContextLarge` 与 `local_llm_backends.dart`。本文件作为历史实现计划保留，原有步骤与数值不改写。
+
 ---
 
 ## 全局约束
