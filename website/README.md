@@ -83,7 +83,6 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
 
 - 真实截图：放进 `assets/screens/`，替换主页 `.shot-frame` 为 `<img>`。
 - 一分钟演示视频：替换主页 `.video-frame`。
-- 安装包下载地址（使用说明“怎么装”第 1 步）。
 - 相机画面合入主分支、能用以后：从主页“接下来要做”和更新日志“接下来”删掉，写进新版本的“新增”和使用说明。
 - 能力前提与使用条件（写文案时逐条核对；代码基准 a80c7f7d）：
   - 按意思搜：端侧 bge 向量 + HNSW 检索已实现（`on_device_models.dart`、`objectbox_vector_index.dart`）；需下载语义模型，未下载时回退关键词搜索，文案不得承诺“总能按意思找到”。
