@@ -2,7 +2,7 @@
 
 - 执行者：term_9ecf2c92-bbce-420a-a970-73e9883d5096
 - 分支：`feat/m23-https-automation`（base `xiaowo-main`）
-- PR：https://github.com/HXhlx/XiaoWo/pull/79 （head `e5e47f6e9b1`）
+- PR：https://github.com/HXhlx/XiaoWo/pull/79 （head `6bb3bce6dc1`）
 - 主机：腾讯云境内主机（别名与 IP 不写进仓库），nginx 1.29.8
 - 日期：2026-12-18
 
@@ -107,8 +107,8 @@ HTTP  / 仍是 200、无跳转（跳转按第 5 节保持关闭）
 | `website/README.md` | 证书/续期/端口/访问状态、换主机步骤（certbot→acme.sh）、待补项 |
 | `app/changelog/unreleased/20261218-website-links-https.json` | 新增 |
 
-M22（PR #77）改过而本 PR 用 https 覆盖的（M22 合并后需 update-branch 再解冲突落地）：
-`website/version.json`、`scripts/release-xiaowo.sh`、`website/*.html`（og:url/canonical）、`website/robots.txt`、`website/sitemap.xml`、以及 app 内文档链接（`settings_destinations.dart`、`developer*.dart`、`add_app.dart`、`connect.dart`、`referral_page.dart`、`device_settings.dart`、`find_device/page.dart`、`omi_shop.dart`、`update_manifest.dart`）与对应测试。
+M22（PR #77）改过而本 PR 用 https 覆盖的（#77 合入后已由本分支第三次提交 `6bb3bce6dc1` 落地，共 36 个文件）：
+`website/version.json`、`scripts/release-xiaowo.sh`、`website/*.html`（og:url/canonical，13 个页面）、`website/robots.txt`、`website/sitemap.xml`、以及 app 内文档链接（`settings_destinations.dart`、`developer*.dart`、`add_app.dart`、`connect.dart`、`referral_page.dart`、`device_settings.dart`、`find_device/page.dart`、`omi_shop.dart`、`update_manifest.dart`）与对应测试。
 
 全库 `grep http://xiaowozhushou.icu` 复查：只剩 `website/README.md` 里描述现状的那一处正文（不是链接），无需改。
 
@@ -132,10 +132,15 @@ M22（PR #77）改过而本 PR 用 https 覆盖的（M22 合并后需 update-bra
 - 服务器上的 http→https 301 **不开启**：现在开启会把官网全部访问 301 到连不上的地址，等于官网整体下线。放通后去掉 `website/deploy/nginx-xiaowo.conf` 里那一行的 `#`，`nginx -t && systemctl reload nginx` 即可。
 - 仓库侧链接仍按 brief 切到 https（brief 与监督者都明确要求 M23 以 https 覆盖 M22 的 http），但**合并顺序建议**：先放通 443 → 再合本 PR；若短期放不通，先合 M22（PR #77）保住链接可用，等放通后再合本 PR。
 
-## 6. M22 rebase 状态
+## 6. M22 rebase 状态（已完成）
 
-- M22 = PR #77（`fix/m22-readme-positioning-links` → base `xiaowo-main`），与本 PR 改同一批 URL。
-- 本分支基于最新 `origin/xiaowo-main`（`23e0d484342`）开。PR #77 合入后，本分支需要 update-branch 并把冲突解成 https（不能简单用 main 的 http），然后确认 PR 变 CLEAN 再报 merge_ready。
+- M22 = PR #77，已 squash 合入 `xiaowo-main`：**6c384c1a1**（2026-12-18 00:28Z）。
+- 本分支已 `git rebase origin/xiaowo-main` 到它之上，两处冲突按 M23 意图取 https 一侧：
+  - `app/lib/env/legal_links.dart`（scheme + 注释）
+  - `website/README.md`（App 链接那条 + 状态表）
+- **关键点**：不能只用 GitHub 的 update-branch（merge main 进本分支）。那些文件本分支相对 merge base 没改过，merge 会默认取 M22 的 http，合并结果仍是 http。所以另起一个提交 `6bb3bce6dc1` 把 36 个文件显式改回 https（`version.json`、`release-xiaowo.sh`、13 个页面的 og:url/canonical、`robots.txt`、`sitemap.xml`、app 内文档链接与对应测试、`omi_shop.dart` 的 `Uri.http` → `Uri.https`）。
+- rebase 后的分支：`6bb3bce6dc1` → `9dfe6f68a12` → `81c9c6cf29f` → `6c384c1a19e`（M22）。
+- 全库复查：除 `website/README.md:112` 那句描述现状的正文外，仓库里再无 `http://xiaowozhushou.icu` 链接；`https://xiaowozhushou.icu` 出现在 44 个文件里。
 
 ## 7. 本地验证
 
