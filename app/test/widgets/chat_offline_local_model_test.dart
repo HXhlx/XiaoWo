@@ -4,6 +4,7 @@
 /// connectivity gate.
 library;
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -171,6 +172,30 @@ void main() {
   testWidgets('an attachment keeps the upstream gate even with a ready local model', (tester) async {
     await pumpChat(tester, eligible: () async => true, withAttachment: true);
 
+    expect(sendEnabled(tester), isFalse);
+    expect(find.text("You're offline. Reconnect to send messages."), findsOneWidget);
+  });
+
+  testWidgets('a stale probe result cannot overwrite a newer route decision', (tester) async {
+    final oldest = Completer<bool>();
+    var calls = 0;
+    Future<bool> eligible() {
+      calls++;
+      return calls == 1 ? oldest.future : Future.value(false);
+    }
+
+    await pumpChat(tester, eligible: eligible);
+    // Probe 1 is still in flight; the page keeps the fail-closed default.
+    expect(sendEnabled(tester), isFalse);
+
+    ProviderApi.revisions.value++;
+    await tester.pumpAndSettle();
+    expect(calls, 2);
+    expect(sendEnabled(tester), isFalse);
+
+    // The older probe now lands with true, but its revision is stale.
+    oldest.complete(true);
+    await tester.pumpAndSettle();
     expect(sendEnabled(tester), isFalse);
     expect(find.text("You're offline. Reconnect to send messages."), findsOneWidget);
   });

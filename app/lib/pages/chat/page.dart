@@ -142,9 +142,13 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
 
   Future<void> _refreshOfflineChatEligibility() async {
     if (!_isLocalFork) return;
+    // Pin the revision before the first await. A slower earlier probe must not
+    // overwrite the result of a newer route/model change after it lands.
+    final revision = ProviderApi.revisions.value;
     final override = widget.offlineChatEligibleOverride;
     final eligible = override != null ? await override() : await _resolveOfflineChatEligibility();
-    if (!mounted || eligible == _offlineChatEligible) return;
+    if (!mounted || revision != ProviderApi.revisions.value) return;
+    if (eligible == _offlineChatEligible) return;
     setState(() => _offlineChatEligible = eligible);
   }
 
