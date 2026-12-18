@@ -69,7 +69,22 @@ void main() {
     ));
 
     expect(find.byKey(const ValueKey('settings_row_whatsNew')), findsNothing);
+    expect(find.text("What's New"), findsNothing);
     expect(row, findsOneWidget, reason: 'the separate update row stays');
+    expect(find.text('Check for Updates'), findsOneWidget);
+  });
+
+  testWidgets('an upstream build shows What\'s New and keeps the update check', (tester) async {
+    await tester.pumpWidget(_harness(
+      check: () async => const UpdateUpToDate(_manifest),
+      openUrl: (uri) async => true,
+      localForkOverride: false,
+    ));
+
+    expect(find.byKey(const ValueKey('settings_row_whatsNew')), findsOneWidget);
+    expect(find.text("What's New"), findsOneWidget);
+    expect(row, findsOneWidget);
+    expect(find.text('Check for Updates'), findsOneWidget);
   });
 
   testWidgets('the help page opens this build\'s legal documents', (tester) async {
@@ -113,7 +128,7 @@ void main() {
     expect(find.text('Could not open URL. Please try again.'), findsOneWidget);
   });
 
-  testWidgets('a build with an update channel offers the check', (tester) async {
+  testWidgets('the compile-default build with an update channel offers the check', (tester) async {
     await tester.pumpWidget(_harness(
       check: () async => const UpdateUpToDate(_manifest),
       openUrl: (uri) async => true,
@@ -121,7 +136,6 @@ void main() {
 
     expect(row, findsOneWidget);
     expect(find.text('Check for Updates'), findsOneWidget);
-    expect(find.byKey(const ValueKey('settings_row_whatsNew')), findsOneWidget);
   });
 
   testWidgets('a newer build is announced and its link opens', (tester) async {
