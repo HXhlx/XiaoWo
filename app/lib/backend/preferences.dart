@@ -15,6 +15,7 @@ import 'package:flutter/services.dart' show MethodChannel, PlatformException;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:omi/env/local_fork.dart' as env;
 import 'package:omi/backend/preferences_quarantine.dart';
 import 'package:omi/backend/schema/app.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
@@ -861,8 +862,14 @@ class SharedPreferencesUtil {
   set phoneModelOnWifiPending(String value) => saveString('phoneModelOnWifiPending', value);
 
   // Whether offline recordings auto-sync to 小蜗 when the device connects.
-  // Defaults to true (auto-sync on) — the feature is opt-out from introduction.
-  bool get autoSyncOfflineRecordings => getBool('autoSyncOfflineRecordings', defaultValue: true);
+  // Defaults to off in the local fork (opt-in) and to true upstream (opt-out
+  // since introduction); an explicit saved value always wins.
+  bool get autoSyncOfflineRecordings => getBool(
+        'autoSyncOfflineRecordings',
+        defaultValue: env.autoSyncOfflineRecordingsDefault(
+          localFork: env.localFork,
+        ),
+      );
 
   set autoSyncOfflineRecordings(bool value) => saveBool('autoSyncOfflineRecordings', value);
 
@@ -1149,8 +1156,12 @@ class SharedPreferencesUtil {
   static const localAudioRetentionDaysMin = 1;
   static const localAudioRetentionDaysMax = 30;
 
-  int get localAudioRetentionDays =>
-      clampLocalAudioRetentionDays(getInt('localAudioRetentionDays', defaultValue: localAudioRetentionDaysDefault));
+  int get localAudioRetentionDays => clampLocalAudioRetentionDays(
+        getInt(
+          'localAudioRetentionDays',
+          defaultValue: localAudioRetentionDaysDefault,
+        ),
+      );
 
   set localAudioRetentionDays(int value) => saveInt('localAudioRetentionDays', clampLocalAudioRetentionDays(value));
 
@@ -1184,7 +1195,10 @@ class SharedPreferencesUtil {
         // user deleted it; that behaviour sat outside 1–30, so it becomes 30.
         days = localAudioRetentionDaysMax;
       }
-      if (!await prefs.setInt('localAudioRetentionDays', clampLocalAudioRetentionDays(days))) return;
+      if (!await prefs.setInt(
+        'localAudioRetentionDays',
+        clampLocalAudioRetentionDays(days),
+      )) return;
     }
     await prefs.setBool(markerKey, true);
   }

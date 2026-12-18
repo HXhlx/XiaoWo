@@ -1,0 +1,3 @@
+{
+  "change": "The local build now keeps recordings on the device by default; automatic upload starts only after you turn sync on."
+}
