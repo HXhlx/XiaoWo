@@ -304,14 +304,43 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       models[cap] = model;
     }
     final next = account.copyWith(selectedModels: models);
+    final previous = draft;
     setState(() {
       // A different model means a different download: the card's ready
       // state belongs to the old file until the new one is checked.
       if (channelId == 'local-llm' && cap == 'llm') {
         _modelReady.remove(channelId);
       }
-      _draft = _withAccount(draft, next);
+      _draft = _withAccount(previous, next);
     });
+    // A local LLM pick is a decision of its own: persist it now, the same way
+    // route picks are (D-B6-7), so a system back or a process restart cannot
+    // silently discard it.
+    if (channelId == 'local-llm' && cap == 'llm') {
+      unawaited(_persistLocalLlmPick(previous));
+    }
+  }
+
+  Future<void> _persistLocalLlmPick(api.ProviderSettings previous) async {
+    final attempted = _draft;
+    if (attempted == null) return;
+    try {
+      final saved = await _api.saveSettings(attempted);
+      if (!mounted) return;
+      // A newer pick may have landed while the save was in flight; its own
+      // save owns the document, so do not overwrite it with a stale reply.
+      if (identical(_draft, attempted)) {
+        setState(() => _draft = saved);
+        await _refreshActive();
+        await _refreshLocalLlmReady();
+      }
+    } catch (_) {
+      if (!mounted) return;
+      if (identical(_draft, attempted)) {
+        setState(() => _draft = previous);
+      }
+      OmiFeedback.error(context, context.l10n.providerSaveFailed);
+    }
   }
 
   /// The model the local LLM card runs: the one the user picked on the card,
