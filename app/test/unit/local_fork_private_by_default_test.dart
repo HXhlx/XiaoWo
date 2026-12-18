@@ -3,7 +3,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/local_fork.dart' as fork;
 import 'package:omi/services/wals/recording_transfer_coordinator.dart';
-import 'package:omi/services/wals/sync_wake_scope.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
