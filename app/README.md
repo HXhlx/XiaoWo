@@ -117,9 +117,11 @@ Manual equivalent:
    # After the normal setup has seeded the iOS/Firebase files:
    source setup.sh
    setup_app_env local_dev "$LOCAL_API_BASE_URL"
-   scripts/validate_mobile_build_config.sh --flavor dev --profile local_dev
-   flutter build ios --flavor dev --release \
-     --dart-define=OMI_APP_PROFILE=local_dev \
+   export OMI_DART_DEFINES="$(bash scripts/local_dev_dart_defines.sh | paste -sd, -)"
+   bash scripts/validate_mobile_build_config.sh --flavor dev --profile local_dev --require-explicit-defines
+   define_args=()
+   for define in ${OMI_DART_DEFINES//,/ }; do define_args+=("--dart-define=$define"); done
+   flutter build ios --flavor dev --release "${define_args[@]}" \
      --dart-define=OMI_API_BASE_URL="$LOCAL_API_BASE_URL" \
      --dart-define=OMI_FIREBASE_AUTH_EMULATOR_HOST="$LOCAL_DEV_HOST"
    ```

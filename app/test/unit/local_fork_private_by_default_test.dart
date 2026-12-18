@@ -30,8 +30,11 @@ void main() {
   test('absent preference falls back to the build default', () async {
     SharedPreferences.setMockInitialValues({});
     await SharedPreferencesUtil.init();
-    // Tests build upstream (no OMI_LOCAL_FORK define).
-    expect(SharedPreferencesUtil().autoSyncOfflineRecordings, isTrue);
+    // Follow the real compile-time define instead of assuming upstream.
+    expect(
+      SharedPreferencesUtil().autoSyncOfflineRecordings,
+      fork.autoSyncOfflineRecordingsDefault(localFork: fork.localFork),
+    );
   });
 
   test('auto-sync off keeps offline recordings out of the upload queue, explicit retry still works', () async {

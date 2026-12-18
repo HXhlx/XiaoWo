@@ -862,7 +862,8 @@ class SharedPreferencesUtil {
   set phoneModelOnWifiPending(String value) => saveString('phoneModelOnWifiPending', value);
 
   // Whether offline recordings auto-sync to 小蜗 when the device connects.
-  // Defaults to true (auto-sync on) — the feature is opt-out from introduction.
+  // Defaults to off in the local fork (opt-in) and to true upstream (opt-out
+  // since introduction); an explicit saved value always wins.
   bool get autoSyncOfflineRecordings => getBool(
         'autoSyncOfflineRecordings',
         defaultValue: env.autoSyncOfflineRecordingsDefault(

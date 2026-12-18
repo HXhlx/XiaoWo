@@ -62,6 +62,7 @@ const Set<SettingsDestination> localForkHiddenDestinations = {
   SettingsDestination.integrations,
   SettingsDestination.taskIntegrations,
   SettingsDestination.connectAgent,
+  SettingsDestination.creatorPayouts,
   SettingsDestination.signOut,
   SettingsDestination.deleteAccount,
 };
@@ -101,7 +102,8 @@ class SettingsSearchScope {
 /// page that holds (or is) that row. `test/unit/settings_search_index_test.dart` checks both, so an
 /// entry cannot outlive its row.
 class SettingsSearchEntry {
-  const SettingsSearchEntry(this.key, this.title, this.destination, this.rowFile, {this.visible, this.aliases});
+  const SettingsSearchEntry(this.key, this.title, this.destination, this.rowFile,
+      {this.visible, this.aliases, this.hiddenForLocalFork = false});
 
   /// The l10n key of the row's title.
   final String key;
@@ -117,6 +119,10 @@ class SettingsSearchEntry {
   /// Other words people search for this row by (for example the name a row had before a rename).
   /// A query that matches an alias finds the row; the result still shows [title].
   final List<String> Function(AppLocalizations l10n)? aliases;
+
+  /// Rows that the local fork does not render, even though their page stays
+  /// available for other developer settings.
+  final bool hiddenForLocalFork;
 }
 
 const _drawer = 'lib/pages/settings/settings_drawer.dart';
@@ -320,12 +326,14 @@ final List<SettingsSearchEntry> settingsSearchEntries = [
     (l) => l.developerApi,
     SettingsDestination.developer,
     'lib/pages/settings/widgets/developer_api_keys_section.dart',
+    hiddenForLocalFork: true,
   ),
   SettingsSearchEntry(
     'mcp',
     (l) => l.mcp,
     SettingsDestination.developer,
     'lib/pages/settings/developer_mcp_section.dart',
+    hiddenForLocalFork: true,
   ),
   SettingsSearchEntry('webhooks', (l) => l.webhooks, SettingsDestination.developer, _developer),
   SettingsSearchEntry('conversationEvents', (l) => l.conversationEvents, SettingsDestination.developer, _developer),
@@ -354,6 +362,7 @@ List<SettingsSearchEntry> searchSettings(
   final results = <SettingsSearchEntry>[];
   for (final entry in settingsSearchEntries) {
     if (settingsDestinationHidden(entry.destination, localFork: localFork)) continue;
+    if (localFork && entry.hiddenForLocalFork) continue;
     if (entry.visible != null && !entry.visible!(scope)) continue;
     final title = entry.title(l10n);
     final aliases = entry.aliases?.call(l10n) ?? const <String>[];

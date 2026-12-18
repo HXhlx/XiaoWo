@@ -92,6 +92,26 @@ class MobileCIInfraGuardTests(unittest.TestCase):
         self.assertIn("DIFF_BASE=\"$MERGE_GROUP_BASE_SHA\"", action)
         self.assertEqual(str(self.jobs["mobile-release-eligibility"].get("if")), "${{ always() }}")
 
+    def test_local_dev_build_and_validator_share_canonical_define_source(self) -> None:
+        # The emulator APK is the artifact used for device acceptance. It must be
+        # validated against and built from the same canonical define source. A
+        # validator that assumes the set while the build drops OMI_LOCAL_FORK is
+        # exactly the B17 failure this guards against.
+        steps = self.jobs["android-emulator-checks"]["steps"]
+        prepare = next(s for s in steps if s.get("name") == "Prepare secret-free local app inputs")
+        build = next(s for s in steps if s.get("name") == "Build minified AOT APK for emulator acceptance")
+        prepare_run = str(prepare["run"])
+        build_run = str(build["run"])
+        self.assertIn("scripts/local_dev_dart_defines.sh", prepare_run)
+        self.assertIn("--require-explicit-defines", prepare_run)
+        self.assertIn("OMI_DART_DEFINES", prepare_run)
+        self.assertIn("OMI_DART_DEFINES", build_run)
+        self.assertIn('define_args+=("--dart-define=$define")', build_run)
+        self.assertNotIn("--dart-define=OMI_APP_PROFILE=local_dev", build_run)
+        canonical = (REPO_ROOT / "app" / "scripts" / "local_dev_dart_defines.sh").read_text(encoding="utf-8")
+        self.assertIn("OMI_LOCAL_FORK=true", canonical)
+        self.assertIn("OMI_APP_PROFILE=local_dev", canonical)
+
     def test_gradle_jobs_pin_java_before_flutter_setup(self) -> None:
         for job_id in NDK_JOBS:
             with self.subTest(job=job_id):

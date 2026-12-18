@@ -30,11 +30,14 @@ bool opensOnboardingWrapper({required bool localFork}) => localFork;
 /// default capture device once a headset is connected. A build without the
 /// account-free define hides them, which is the second symptom of that
 /// missing define.
-bool showsLocalRecordingToggles({
-  required bool localFork,
-  required bool isAndroid,
-}) =>
-    localFork && isAndroid;
+bool showsLocalRecordingToggles({required bool localFork, required bool isAndroid}) => localFork && isAndroid;
+
+/// Whether a cold start loads billing and cloud-integration state.
+///
+/// Those calls serve paid plans and third-party integrations only, both hidden
+/// in the local fork. The flag is a parameter so a test can check both branches
+/// without a compile-time define.
+bool loadsPaidStartupSurfaces({required bool localFork}) => !localFork;
 
 /// Whether a fresh install auto-uploads offline recordings by default.
 ///
