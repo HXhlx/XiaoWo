@@ -9,6 +9,7 @@ import 'package:omi/backend/http/api/action_items.dart' as action_items_api;
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/http/api/account_deletion.dart';
 import 'package:omi/backend/http/api_result.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/mobile/mobile_app.dart';
 import 'package:omi/pages/action_items/widgets/accept_shared_tasks_sheet.dart';
 import 'package:omi/pages/apps/app_detail/app_detail.dart';
@@ -444,11 +445,15 @@ class _AppShellState extends State<AppShell> {
       context.read<MessageProvider>().setMessagesFromCache();
       context.read<AppProvider>().setAppsFromCache();
       context.read<MessageProvider>().refreshMessages();
-      _subscriptionReady = context.read<UsageProvider>().fetchSubscription();
-      context.read<TaskIntegrationProvider>().loadFromBackend();
-      // Same fire-and-forget as task integrations: chat/settings must not
-      // treat an empty in-memory map as "not connected" after process death.
-      context.read<IntegrationProvider>().loadFromBackend();
+      // Billing and third-party integration state are only read by surfaces
+      // the local fork does not expose; skip the requests there.
+      if (loadsPaidStartupSurfaces(localFork: localFork)) {
+        _subscriptionReady = context.read<UsageProvider>().fetchSubscription();
+        context.read<TaskIntegrationProvider>().loadFromBackend();
+        // Same fire-and-forget as task integrations: chat/settings must not
+        // treat an empty in-memory map as "not connected" after process death.
+        context.read<IntegrationProvider>().loadFromBackend();
+      }
 
       NotificationService.instance.saveNotificationToken();
     } else {

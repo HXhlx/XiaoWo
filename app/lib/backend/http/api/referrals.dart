@@ -4,11 +4,12 @@ import 'package:omi/services/auth/auth_token_result.dart';
 
 import 'package:omi/backend/http/shared.dart';
 import 'package:omi/env/env.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/backend/schema/gen/referrals_wire.g.dart' as wire;
 
 // Referral API client: fetches the signed referral link and the campaign snapshot, and validates both.
 // The backend snapshot decides whether the campaign shows; anything invalid fails closed to the affiliate page.
-const mobileReferralCampaignEnabled = bool.fromEnvironment('OMI_MOBILE_REFERRAL_CAMPAIGN', defaultValue: true);
+const mobileReferralCampaignEnabled = bool.fromEnvironment('OMI_MOBILE_REFERRAL_CAMPAIGN', defaultValue: !localFork);
 
 Future<String> getReferralLink({required AuthSessionSnapshot session}) async {
   if (!mobileReferralCampaignEnabled) throw StateError('Referral campaign is disabled');

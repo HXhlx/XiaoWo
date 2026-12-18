@@ -55,7 +55,7 @@ class _DeveloperSettingsPageState extends State<_DeveloperSettingsPageView> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) context.read<McpProvider>().fetchKeys();
+      if (mounted && !localFork) context.read<McpProvider>().fetchKeys();
     });
   }
 
@@ -397,23 +397,24 @@ class _DeveloperSettingsPageState extends State<_DeveloperSettingsPageView> {
                       ],
                     ),
                   const SizedBox(height: OmiSpacing.xxl),
-                  OmiSettingsGroup(
-                    header: l10n.appCreators,
-                    children: [
-                      OmiSettingsRow(
-                        leading: const FaIcon(FontAwesomeIcons.solidCreditCard),
-                        title: l10n.creatorPayouts,
-                        onTap: () => openSettingsDestination(context, SettingsDestination.creatorPayouts),
-                      ),
-                    ],
-                  ),
+                  if (!localFork)
+                    OmiSettingsGroup(
+                      header: l10n.appCreators,
+                      children: [
+                        OmiSettingsRow(
+                          leading: const FaIcon(FontAwesomeIcons.solidCreditCard),
+                          title: l10n.creatorPayouts,
+                          onTap: () => openSettingsDestination(context, SettingsDestination.creatorPayouts),
+                        ),
+                      ],
+                    ),
                   const SizedBox(height: OmiSpacing.xxl),
                   _buildDebugLogs(),
                   const SizedBox(height: OmiSpacing.xxl),
-                  const DeveloperApiKeysSection(),
-                  const SizedBox(height: OmiSpacing.xxl),
-                  const DeveloperMcpSection(),
-                  const SizedBox(height: OmiSpacing.xxl),
+                  if (!localFork) const DeveloperApiKeysSection(),
+                  if (!localFork) const SizedBox(height: OmiSpacing.xxl),
+                  if (!localFork) const DeveloperMcpSection(),
+                  if (!localFork) const SizedBox(height: OmiSpacing.xxl),
                   if (!kReleaseMode) ...[_buildCustomBackendUrl(provider), const SizedBox(height: OmiSpacing.xxl)],
                   _buildWebhooks(provider),
                   const SizedBox(height: OmiSpacing.xxl),
