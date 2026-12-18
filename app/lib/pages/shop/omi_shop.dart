@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 
+import 'package:omi/env/local_fork.dart' as env;
 import 'package:omi/pages/apps/widgets/omi_web_page.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
+/// The local fork has no store: its "Help & docs" entry opens the usage docs.
+final Uri omiHelpDocsUrl = Uri.parse('https://xiaowozhushou.icu/docs/');
+
 /// The 小蜗 store, tagged with where the reader came from so orders can be attributed.
-Uri omiShopUrl(String source) => Uri.https('xiaowozhushou.icu', '/', {'_ref': source});
+/// The local fork points at the usage docs instead; upstream keeps the store URL.
+Uri omiShopUrl(String source, {bool localFork = env.localFork}) =>
+    localFork ? omiHelpDocsUrl : Uri.https('xiaowozhushou.icu', '/', {'_ref': source});
 
 /// The store template that shows the device without Omi Pro prices, the plan table or the Pro FAQ.
 const omiHardwareView = 'app-hardware';

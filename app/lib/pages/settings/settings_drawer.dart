@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -122,6 +123,12 @@ class _SettingsDrawerState extends State<SettingsDrawer> {
     final prefs = SharedPreferencesUtil();
     final name = prefs.givenName;
     final email = prefs.email;
+    final showsDeveloper = !settingsDestinationHidden(
+      SettingsDestination.developer,
+      localFork: localFork,
+      debugBuild: kDebugMode,
+      devModeEnabled: prefs.devModeEnabled,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -252,23 +259,32 @@ class _SettingsDrawerState extends State<SettingsDrawer> {
           ],
         ),
         const SizedBox(height: OmiSpacing.xl),
-        OmiSettingsGroup(
-          children: [
-            _row(
-              SettingsDestination.developer,
-              key: 'settings_group_developer',
-              icon: FontAwesomeIcons.code,
-              title: l10n.developerSettings,
-            ),
-          ],
-        ),
-        const SizedBox(height: OmiSpacing.xl),
+        if (showsDeveloper) ...[
+          OmiSettingsGroup(
+            children: [
+              _row(
+                SettingsDestination.developer,
+                key: 'settings_group_developer',
+                icon: FontAwesomeIcons.code,
+                title: l10n.developerSettings,
+              ),
+            ],
+          ),
+          const SizedBox(height: OmiSpacing.xl),
+        ],
       ],
     );
   }
 
   Widget _buildSearchResults(BuildContext context) {
-    final results = searchSettings(context.l10n, _searchQuery, _searchScope(context));
+    final results = searchSettings(
+      context.l10n,
+      _searchQuery,
+      _searchScope(context),
+      localFork: localFork,
+      debugBuild: kDebugMode,
+      devModeEnabled: SharedPreferencesUtil().devModeEnabled,
+    );
     if (results.isEmpty) {
       return OmiEmptyState(icon: Icons.search, title: context.l10n.noResultsFound);
     }

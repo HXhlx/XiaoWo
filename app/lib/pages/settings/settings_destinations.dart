@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 
 import 'package:url_launcher/url_launcher.dart';
@@ -51,7 +52,14 @@ Future<void> openSettingsDestination(
   BuildContext context,
   SettingsDestination destination,
 ) async {
-  if (settingsDestinationHidden(destination, localFork: localFork)) return;
+  if (settingsDestinationHidden(
+    destination,
+    localFork: localFork,
+    debugBuild: kDebugMode,
+    devModeEnabled: SharedPreferencesUtil().devModeEnabled,
+  )) {
+    return;
+  }
   switch (destination) {
     case SettingsDestination.profile:
       await routeToPage(context, const ProfilePage());

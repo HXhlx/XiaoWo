@@ -61,6 +61,7 @@ const Set<SettingsDestination> localForkHiddenDestinations = {
   SettingsDestination.referral,
   SettingsDestination.integrations,
   SettingsDestination.taskIntegrations,
+  SettingsDestination.developer,
   SettingsDestination.connectAgent,
   SettingsDestination.creatorPayouts,
   SettingsDestination.whatsNew,
@@ -68,10 +69,24 @@ const Set<SettingsDestination> localForkHiddenDestinations = {
   SettingsDestination.deleteAccount,
 };
 
-/// Whether [destination] is hidden for this build. The flag is a parameter so
-/// the default build and the local fork both stay testable.
-bool settingsDestinationHidden(SettingsDestination destination, {required bool localFork}) =>
-    localFork && localForkHiddenDestinations.contains(destination);
+/// Whether [destination] is hidden for this build. The flags are parameters so
+/// the default build, the local fork and its diagnostic access stay testable.
+bool settingsDestinationHidden(
+  SettingsDestination destination, {
+  required bool localFork,
+  bool debugBuild = false,
+  bool devModeEnabled = false,
+}) {
+  if (!localFork) return false;
+  if (destination == SettingsDestination.developer) {
+    return !env.showsDeveloperSettings(
+      localFork: localFork,
+      debugBuild: debugBuild,
+      devModeEnabled: devModeEnabled,
+    );
+  }
+  return localForkHiddenDestinations.contains(destination);
+}
 
 /// Which conditional rows are on screen right now. A search result only exists while its row does.
 class SettingsSearchScope {
@@ -356,13 +371,22 @@ List<SettingsSearchEntry> searchSettings(
   String query,
   SettingsSearchScope scope, {
   bool localFork = env.localFork,
+  bool debugBuild = false,
+  bool devModeEnabled = false,
 }) {
   final q = query.trim().toLowerCase();
   if (q.isEmpty) return const [];
   final seen = <String>{};
   final results = <SettingsSearchEntry>[];
   for (final entry in settingsSearchEntries) {
-    if (settingsDestinationHidden(entry.destination, localFork: localFork)) continue;
+    if (settingsDestinationHidden(
+      entry.destination,
+      localFork: localFork,
+      debugBuild: debugBuild,
+      devModeEnabled: devModeEnabled,
+    )) {
+      continue;
+    }
     if (localFork && entry.hiddenForLocalFork) continue;
     if (entry.visible != null && !entry.visible!(scope)) continue;
     final title = entry.title(l10n);

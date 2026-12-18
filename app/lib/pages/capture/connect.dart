@@ -20,11 +20,9 @@ import 'package:omi/widgets/connection_guide_sheet.dart';
 import 'package:omi/widgets/device_widget.dart';
 import 'package:omi/widgets/scanning_ripple.dart';
 
-final _omiStoreUrl = Uri.parse('https://xiaowozhushou.icu/docs/');
-
 Future<void> openOmiStore({Future<bool> Function(Uri)? launcher}) async {
   PlatformManager.instance.analytics.getOmiDeviceClicked();
-  await (launcher ?? (url) => launchUrl(url, mode: LaunchMode.externalApplication))(_omiStoreUrl);
+  await (launcher ?? (url) => launchUrl(url, mode: LaunchMode.externalApplication))(omiHelpDocsUrl);
 }
 
 /// Get 小蜗 from Connect: a browser cannot be held to the device page, so a Google Play-billed Android
