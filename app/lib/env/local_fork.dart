@@ -30,4 +30,15 @@ bool opensOnboardingWrapper({required bool localFork}) => localFork;
 /// default capture device once a headset is connected. A build without the
 /// account-free define hides them, which is the second symptom of that
 /// missing define.
-bool showsLocalRecordingToggles({required bool localFork, required bool isAndroid}) => localFork && isAndroid;
+bool showsLocalRecordingToggles({
+  required bool localFork,
+  required bool isAndroid,
+}) =>
+    localFork && isAndroid;
+
+/// Whether a fresh install auto-uploads offline recordings by default.
+///
+/// The account-free local fork must keep audio on the device until the user
+/// opts in; upstream keeps its historical opt-out default. Explicit values
+/// the user saved are read from preferences and always win over this default.
+bool autoSyncOfflineRecordingsDefault({required bool localFork}) => !localFork;
