@@ -129,16 +129,15 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
 
   Future<void> _resolveLocalChatModelReady() async {
     if (!_isLocalFork || widget.localChatModelReadyOverride != null) return;
-    try {
-      final settings = await const ProviderApi().getSettings();
-      final modelId = settings.account('local-llm')?.selectedModels['llm'];
-      final ready = await llm.isLocalLlmModelDownloaded(modelId);
-      if (mounted && ready != _localChatModelReady) {
-        setState(() => _localChatModelReady = ready);
-      }
-    } catch (_) {
-      // omi-ux-allow: silent-catch -- best-effort readiness probe; fail closed and keep the upstream connectivity gate
-      // No provider settings yet: keep the gate closed rather than guess.
+    // No settings yet: an empty document fails closed to the upstream gate
+    // instead of guessing that the local model can answer offline.
+    final settings = await const ProviderApi().getSettings().catchError(
+          (Object _) => const ProviderSettings(version: 0, accounts: [], routing: {}),
+        );
+    final modelId = settings.account('local-llm')?.selectedModels['llm'];
+    final ready = await llm.isLocalLlmModelDownloaded(modelId);
+    if (mounted && ready != _localChatModelReady) {
+      setState(() => _localChatModelReady = ready);
     }
   }
 
