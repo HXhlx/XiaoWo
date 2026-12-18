@@ -18,6 +18,9 @@ VERIFIER_PATH = Path(".github/scripts/verify_release_eligibility.py")
 UPSTREAM_DEFAULT_BRANCH_REF = "refs/heads/main"
 UV_SETUP_ACTION = "astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a"
 BUN_SETUP_ACTION = "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6"
+PYTHON_SETUP_ACTION = "actions/setup-python@v6"
+PYTHON_VERSION = "3.12"
+CANONICAL_PYTHON_DEPENDENCIES = "pyyaml==6.0.1 python-dotenv pytest==9.0.2"
 
 
 def require_fragment(errors: list[str], text: str, fragment: str, message: str) -> None:
@@ -211,6 +214,78 @@ def validate_workflow(text: str) -> list[str]:
     return errors
 
 
+def validate_python_provisioning(errors: list[str], text: str) -> tuple[str, str]:
+    python_step = validate_required_uses_step(
+        errors,
+        text,
+        "Set up Python for canonical checks",
+        4,
+        "Python setup",
+        PYTHON_SETUP_ACTION,
+    )
+    require_fragment(
+        errors,
+        python_step,
+        f"python-version: '{PYTHON_VERSION}'",
+        f"release eligibility Python setup must pin Python {PYTHON_VERSION}",
+    )
+    dependencies_step = validate_required_step(
+        errors,
+        text,
+        "Install canonical check dependencies",
+        4,
+        "Python dependency installation",
+    )
+    require_fragment(
+        errors,
+        dependencies_step,
+        f'uv pip install --python "$(command -v python3)" {CANONICAL_PYTHON_DEPENDENCIES}',
+        "release eligibility Python dependency installation must install the canonical Python packages",
+    )
+    require_fragment(
+        errors,
+        dependencies_step,
+        'echo "PYTHON=$(command -v python3)" >> "$GITHUB_ENV"',
+        "release eligibility Python dependency installation must export the canonical interpreter as PYTHON",
+    )
+    ordering = (
+        (
+            "    - name: Set up Python for canonical checks",
+            "    - name: Install canonical check dependencies",
+            "release eligibility must set up Python before installing its dependencies",
+        ),
+        (
+            "    - name: Set up uv for canonical checks",
+            "    - name: Install canonical check dependencies",
+            "release eligibility must set up uv before installing Python dependencies",
+        ),
+        (
+            "    - name: Set up Python for canonical checks",
+            "    - name: Run canonical deterministic CI preflight",
+            "release eligibility must set up Python before the canonical preflight",
+        ),
+        (
+            "    - name: Install canonical check dependencies",
+            "    - name: Run canonical deterministic CI preflight",
+            "release eligibility must install Python dependencies before the canonical preflight",
+        ),
+        (
+            "    - name: Set up uv for canonical checks",
+            "    - name: Run canonical deterministic CI preflight",
+            "release eligibility must set up uv before the canonical preflight",
+        ),
+        (
+            "    - name: Set up Bun for canonical checks",
+            "    - name: Run canonical deterministic CI preflight",
+            "release eligibility must set up Bun before the canonical preflight",
+        ),
+    )
+    for earlier, later, message in ordering:
+        if earlier in text and later in text and text.index(earlier) > text.index(later):
+            errors.append(message)
+    return python_step, dependencies_step
+
+
 def validate_action(text: str) -> list[str]:
     errors: list[str] = []
     for name in ("ref", "sha", "before", "after", "default_branch"):
@@ -247,6 +322,7 @@ def validate_action(text: str) -> list[str]:
         4,
         "canonical preflight",
     )
+    python_step, dependencies_step = validate_python_provisioning(errors, text)
     uv_step = validate_required_uses_step(
         errors,
         text,
@@ -263,13 +339,6 @@ def validate_action(text: str) -> list[str]:
         "Bun setup",
         BUN_SETUP_ACTION,
     )
-    uv_marker = "    - name: Set up uv for canonical checks"
-    bun_marker = "    - name: Set up Bun for canonical checks"
-    preflight_marker = "    - name: Run canonical deterministic CI preflight"
-    if uv_marker in text and preflight_marker in text and text.index(uv_marker) > text.index(preflight_marker):
-        errors.append("release eligibility must set up uv before the canonical preflight")
-    if bun_marker in text and preflight_marker in text and text.index(bun_marker) > text.index(preflight_marker):
-        errors.append("release eligibility must set up Bun before the canonical preflight")
     for fragment, message in (
         ("RELEASE_CHECKOUT_SHA=\"$(git rev-parse --verify HEAD)\"", "release eligibility must resolve checkout SHA"),
         (
@@ -297,6 +366,10 @@ def validate_action(text: str) -> list[str]:
             "git merge-base --is-ancestor \"$RELEASE_BEFORE\" \"$RELEASE_SHA\"",
             "release eligibility must require the base SHA to be an ancestor",
         ),
+        (
+            '"$PYTHON" .github/scripts/run_checks.py',
+            "release eligibility must run the canonical deterministic check runner with the provisioned PYTHON interpreter",
+        ),
         (".github/scripts/run_checks.py", "release eligibility must call the canonical deterministic check runner"),
         ("--lane ci", "release eligibility must use the CI check lane"),
         ("--base \"$RELEASE_BEFORE\"", "release eligibility must use the event base SHA"),
@@ -313,6 +386,21 @@ def validate_action(text: str) -> list[str]:
         (identity_step, "git merge-base --is-ancestor", "identity validation step must enforce main ancestry"),
         (uv_step, 'version: "0.11.13"', "release eligibility uv setup must pin the uv version"),
         (bun_step, f"uses: {BUN_SETUP_ACTION}", "release eligibility Bun setup must use the pinned setup action"),
+        (
+            python_step,
+            f"uses: {PYTHON_SETUP_ACTION}",
+            "release eligibility Python setup must use the pinned setup action",
+        ),
+        (
+            dependencies_step,
+            CANONICAL_PYTHON_DEPENDENCIES,
+            "release eligibility Python dependency installation must install the canonical Python packages",
+        ),
+        (
+            preflight_step,
+            '"$PYTHON" .github/scripts/run_checks.py',
+            "release eligibility must run the canonical deterministic check runner with the provisioned PYTHON interpreter",
+        ),
         (
             preflight_step,
             ".github/scripts/run_checks.py",

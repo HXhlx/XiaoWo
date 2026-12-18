@@ -387,6 +387,126 @@ class WorkflowContractTests(unittest.TestCase):
         action.write_text(text, encoding="utf-8")
         self.assertIn("release eligibility must set up Bun before the canonical preflight", CHECKER.validate(root))
 
+    def test_python_provisioning_is_required_pinned_and_fail_closed(self) -> None:
+        python_setup = (
+            "    - name: Set up Python for canonical checks\n"
+            "      uses: actions/setup-python@v6\n"
+            "      with:\n"
+            "        python-version: '3.12'\n\n"
+        )
+        dependency_step = (
+            "    - name: Install canonical check dependencies\n"
+            "      shell: bash\n"
+            "      run: |\n"
+            "        set -euo pipefail\n"
+            '        uv pip install --python "$(command -v python3)" pyyaml==6.0.1 python-dotenv pytest==9.0.2\n'
+            '        echo "PYTHON=$(command -v python3)" >> "$GITHUB_ENV"\n\n'
+        )
+        cases = (
+            (
+                "missing Python setup",
+                python_setup,
+                "",
+                "release eligibility is missing its Python setup step",
+            ),
+            (
+                "unpinned Python setup action",
+                "uses: actions/setup-python@v6",
+                "uses: actions/setup-python@v5",
+                "release eligibility Python setup step must use the pinned setup action",
+            ),
+            (
+                "conditional Python setup",
+                "    - name: Set up Python for canonical checks\n      uses:",
+                "    - name: Set up Python for canonical checks\n      if: github.ref == 'refs/heads/main'\n      uses:",
+                "release eligibility Python setup step must not be conditionally skipped or tolerated",
+            ),
+            (
+                "unpinned Python version",
+                "        python-version: '3.12'",
+                "        python-version: '3.11'",
+                "release eligibility Python setup must pin Python 3.12",
+            ),
+            (
+                "missing dependency installation",
+                dependency_step,
+                "",
+                "release eligibility is missing its Python dependency installation step",
+            ),
+            (
+                "conditional dependency installation",
+                "    - name: Install canonical check dependencies\n      shell:",
+                "    - name: Install canonical check dependencies\n      if: github.ref == 'refs/heads/main'\n      shell:",
+                "release eligibility Python dependency installation step must not be conditionally skipped or tolerated",
+            ),
+            (
+                "unpinned canonical dependencies",
+                "pyyaml==6.0.1 python-dotenv pytest==9.0.2",
+                "pyyaml python-dotenv pytest",
+                "release eligibility Python dependency installation must install the canonical Python packages",
+            ),
+            (
+                "missing PYTHON export",
+                '        echo "PYTHON=$(command -v python3)" >> "$GITHUB_ENV"\n',
+                "",
+                "release eligibility Python dependency installation must export the canonical interpreter as PYTHON",
+            ),
+            (
+                "dependency installation fail open",
+                '        set -euo pipefail\n        uv pip install',
+                '        set +e\n        uv pip install',
+                "release eligibility Python dependency installation step must not contain a shell fail-open path",
+            ),
+            (
+                "dependency installation after preflight",
+                dependency_step,
+                "",
+                "release eligibility must install Python dependencies before the canonical preflight",
+            ),
+            (
+                "Python setup after dependency installation",
+                python_setup,
+                "",
+                "release eligibility must set up Python before installing its dependencies",
+            ),
+            (
+                "uv setup after dependency installation",
+                "    - name: Set up uv for canonical checks\n",
+                "",
+                "release eligibility must set up uv before installing Python dependencies",
+            ),
+            (
+                "preflight bypasses provisioned Python",
+                '"$PYTHON" .github/scripts/run_checks.py',
+                "python3 .github/scripts/run_checks.py",
+                "release eligibility must run the canonical deterministic check runner with the provisioned PYTHON interpreter",
+            ),
+        )
+        for name, old, new, expected in cases:
+            with self.subTest(case=name):
+                root = self.fixture_root()
+                action = root / ".github/actions/release-eligibility/action.yml"
+                text = action.read_text(encoding="utf-8")
+                self.assertIn(old, text)
+                if name == "dependency installation after preflight":
+                    text = text.replace(old, "", 1) + old
+                elif name == "Python setup after dependency installation":
+                    text = text.replace(old, "", 1)
+                    preflight_start = text.index("    - name: Run canonical deterministic CI preflight")
+                    text = text[:preflight_start] + old + text[preflight_start:]
+                elif name == "uv setup after dependency installation":
+                    uv_start = text.index("    - name: Set up uv for canonical checks")
+                    uv_block_start = text.rfind("    - name: ", 0, uv_start + 1)
+                    uv_block_end = text.index("    # The canonical checks", uv_block_start)
+                    uv_block = text[uv_block_start:uv_block_end]
+                    remaining = text[:uv_block_start] + text[uv_block_end:]
+                    preflight_start = remaining.index("    - name: Run canonical deterministic CI preflight")
+                    text = remaining[:preflight_start] + uv_block + remaining[preflight_start:]
+                else:
+                    text = text.replace(old, new, 1)
+                action.write_text(text, encoding="utf-8")
+                self.assertIn(expected, CHECKER.validate(root))
+
     def test_critical_action_steps_cannot_be_skipped_or_fail_open(self) -> None:
         cases = (
             (
@@ -433,8 +553,8 @@ class WorkflowContractTests(unittest.TestCase):
             ),
             (
                 "preflight disables strict errors",
-                "        set -euo pipefail\n        python3 .github/scripts/run_checks.py",
-                "        set -euo pipefail\n        set +e\n        python3 .github/scripts/run_checks.py",
+                '        set -euo pipefail\n        "$PYTHON" .github/scripts/run_checks.py',
+                '        set -euo pipefail\n        set +e\n        "$PYTHON" .github/scripts/run_checks.py',
                 "release eligibility canonical preflight step must not contain a shell fail-open path",
             ),
             (
