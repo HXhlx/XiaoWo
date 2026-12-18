@@ -2812,7 +2812,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get submitAppTermsAgreement =>
-      'Bằng việc gửi ứng dụng này, tôi đồng ý với Điều khoản Dịch vụ và Chính sách Bảo mật của 小蜗 AI';
+      'Bằng việc gửi ứng dụng này, tôi đồng ý với Điều khoản Dịch vụ và Chính sách Bảo mật của 小蜗';
 
   @override
   String get submitApp => 'Gửi Ứng dụng';
@@ -2857,7 +2857,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'Ứng dụng này sẽ truy cập dữ liệu của bạn. 小蜗 AI không chịu trách nhiệm về cách dữ liệu của bạn được sử dụng, sửa đổi hoặc xóa bởi ứng dụng này';
+      'Ứng dụng này sẽ truy cập dữ liệu của bạn. 小蜗 không chịu trách nhiệm về cách dữ liệu của bạn được sử dụng, sửa đổi hoặc xóa bởi ứng dụng này';
 
   @override
   String get installApp => 'Cài đặt ứng dụng';
@@ -3201,7 +3201,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pro => 'Pro';
 
   @override
-  String get upgradeToPro => 'Nâng cấp lên Omi Pro';
+  String get upgradeToPro => 'Nâng cấp lên Pro';
 
   @override
   String get getOmiDevice => 'Trợ giúp và tài liệu';
@@ -3996,7 +3996,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dataAccessNoticeDescription =>
-      'Ứng dụng này sẽ truy cập dữ liệu của bạn. 小蜗 AI không chịu trách nhiệm về cách dữ liệu của bạn được sử dụng bởi các ứng dụng bên thứ ba.';
+      'Ứng dụng này sẽ truy cập dữ liệu của bạn. 小蜗 không chịu trách nhiệm về cách dữ liệu của bạn được sử dụng bởi các ứng dụng bên thứ ba.';
 
   @override
   String get copyUrl => 'Sao chép URL';
@@ -4316,14 +4316,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get getOmiUnlimitedFree =>
-      'Nhận Omi Pro miễn phí bằng cách đóng góp dữ liệu của bạn để huấn luyện các mô hình AI.';
+      'Nhận Pro miễn phí bằng cách đóng góp dữ liệu của bạn để huấn luyện các mô hình AI.';
 
   @override
   String get trainingDataBullets =>
       '• Dữ liệu của bạn giúp cải thiện các mô hình AI\n• Chỉ chia sẻ dữ liệu không nhạy cảm';
 
   @override
-  String get learnMoreAtOmiTraining => 'Tìm hiểu thêm tại xiaowozhushou.icu/training';
+  String get learnMoreAtOmiTraining => 'Đọc Chính sách bảo mật';
 
   @override
   String get agreeToContributeData => 'Tôi hiểu và đồng ý đóng góp dữ liệu của mình để huấn luyện AI';
@@ -5249,7 +5249,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Vuốt lên để bắt đầu';
 
   @override
-  String get wrappedShareText => 'Năm 2025 của tôi, được 小蜗 ghi nhớ ✨ xiaowozhushou.icu/wrapped';
+  String get wrappedShareText => 'Năm 2025 của tôi, được 小蜗 ghi nhớ ✨';
 
   @override
   String get wrappedFailedToShare => 'Chia sẻ thất bại. Vui lòng thử lại.';
@@ -5824,7 +5824,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get batteryUsageHigher => 'Mức sử dụng pin sẽ cao hơn phiên âm đám mây.';
 
   @override
-  String get considerOmiCloud => 'Cân nhắc sử dụng Omi Cloud để có hiệu suất tốt hơn.';
+  String get considerOmiCloud => 'Cân nhắc sử dụng đám mây để có hiệu suất tốt hơn.';
 
   @override
   String get highResourceUsage => 'Sử dụng tài nguyên cao';
@@ -6068,7 +6068,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get writeReviewOptional => 'Viết đánh giá (tùy chọn)';
 
   @override
-  String get setupQuestionsIntro => 'Giúp chúng tôi cải thiện 小蜗 bằng cách trả lời vài câu hỏi.  🫶 💜';
+  String get setupQuestionsIntro => 'Giúp chúng tôi cải thiện 小蜗 bằng cách trả lời vài câu hỏi. 🫶 💜';
 
   @override
   String get setupQuestionProfession => '1. Bạn làm nghề gì?';
@@ -9718,7 +9718,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get downgradeToFreemiumAction => 'Chuyển xuống bản miễn phí';
 
   @override
-  String get getFreeUnlimitedAccess => 'Nhận Omi Pro miễn phí';
+  String get getFreeUnlimitedAccess => 'Nhận Pro miễn phí';
 
   @override
   String get shareDataForTraining => 'Chia sẻ dữ liệu để huấn luyện';
@@ -11250,6 +11250,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'Không nghe rõ — hãy thử lại';
 
   @override
+  String get siriShortcutsAskPhrase => 'Ask 小蜗';
+
+  @override
+  String get siriShortcutsQuestionPhrase => 'Question for 小蜗';
+
+  @override
+  String get siriShortcutsSearchPhrase => 'Search 小蜗';
+
+  @override
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
@@ -12706,7 +12715,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatAppsVoiceNotesSubtitle => 'Gửi ghi chú thoại và 小蜗 sẽ trả lời.';
 
   @override
-  String get chatAppsPartOfPro => 'Ứng dụng trò chuyện nằm trong gói Omi Pro';
+  String get chatAppsPartOfPro => 'Ứng dụng trò chuyện nằm trong gói Pro';
 
   @override
   String get chatAppsMessagesApp => 'Tin nhắn';
@@ -12733,7 +12742,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get chatAppsIncludedWithPro => 'ĐÃ BAO GỒM TRONG OMI PRO';
+  String get chatAppsIncludedWithPro => 'ĐÃ BAO GỒM TRONG PRO';
 
   @override
   String get chatAppsLink => 'Liên kết';
@@ -12883,7 +12892,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chatAppsTelegramStepStart => 'Chạm vào Bắt đầu trong cuộc trò chuyện với 小蜗';
 
   @override
-  String get chatAppsLocked => 'Cần Omi Pro';
+  String get chatAppsLocked => 'Cần Pro';
 
   @override
   String chatAppsIMessageBody(String code) {
@@ -12930,7 +12939,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get chatAppsOmiPro => 'OMI PRO';
+  String get chatAppsOmiPro => 'PRO';
 
   @override
   String reviewProposalCloseTask(String task) {
@@ -13199,7 +13208,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get syncDetailsCopy => 'Sao chép chi tiết cho bộ phận hỗ trợ';
 
   @override
-  String get chatAppsChannelPlanRequired => 'Có trên gói Omi Pro';
+  String get chatAppsChannelPlanRequired => 'Có trên gói Pro';
 
   @override
   String chatAppsAtCapacity(String app) {
@@ -13699,7 +13708,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onDeviceOptionChargingBody => 'Chạy khi điện thoại đang sạc.';
 
   @override
-  String get onDeviceUpgradeBody => 'Nâng cấp lên Omi Pro để phân biệt người nói và tăng độ chính xác';
+  String get onDeviceUpgradeBody => 'Nâng cấp lên Pro để phân biệt người nói và tăng độ chính xác';
 
   @override
   String get onDeviceAtCapFooter => 'Chọn cách nào cũng không mất gì. Bạn có thể thay đổi trong Cài đặt › Phiên âm.';
@@ -13850,7 +13859,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onDeviceTranscribedSummarizedOnIphone => 'Đã phiên âm và tóm tắt trên iPhone này';
 
   @override
-  String get onDeviceSummarizedByCloud => 'Được tóm tắt bởi Omi Cloud';
+  String get onDeviceSummarizedByCloud => 'Được tóm tắt bởi đám mây';
 
   @override
   String get onDeviceWhyPhoneTitle => 'Vì sao việc này được làm trên điện thoại của bạn';
@@ -13868,7 +13877,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onDeviceWhyNoSummary => 'Bạn giữ mọi thứ trên điện thoại này nên không có bản tóm tắt.';
 
   @override
-  String get onDeviceWhyCloudTitle => 'Vì sao Omi Cloud viết bản tóm tắt này';
+  String get onDeviceWhyCloudTitle => 'Vì sao đám mây viết bản tóm tắt này';
 
   @override
   String get onDeviceWhyCloudIphone =>
@@ -13879,10 +13888,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Điện thoại này không thể tự tóm tắt. Bản ghi được tạo trên điện thoại của bạn và chỉ phần văn bản được gửi đến 小蜗 để tóm tắt. Việc này không tính vào mức sử dụng của bạn.';
 
   @override
-  String get onDeviceRedoWithCloud => 'Làm lại với Omi Cloud';
+  String get onDeviceRedoWithCloud => 'Làm lại với đám mây';
 
   @override
-  String get onDeviceRedoHint => 'Nâng cấp lên Omi Pro để phân biệt người nói và tăng độ chính xác';
+  String get onDeviceRedoHint => 'Nâng cấp lên Pro để phân biệt người nói và tăng độ chính xác';
 
   @override
   String get onDeviceKeepEverything => 'Giữ mọi thứ trên điện thoại này';
@@ -13903,7 +13912,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onDeviceSummariesOnIphone => 'Trên iPhone này';
 
   @override
-  String get onDeviceSummariesCloud => 'Bởi Omi Cloud';
+  String get onDeviceSummariesCloud => 'Bởi đám mây';
 
   @override
   String get onDeviceSaveLiveHours => 'Luôn chuyển lời trên điện thoại này';
@@ -15161,7 +15170,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get freeCapBody => '小蜗 vẫn đang ghi âm. Chọn cách tiếp tục chép lời.';
 
   @override
-  String get omiProPlanName => 'Omi Pro';
+  String get omiProPlanName => 'Pro';
 
   @override
   String get freeCapProUnlimited => 'Chép lời trên đám mây không giới hạn';
@@ -15188,7 +15197,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get transcribeWith => 'Chép lời bằng';
 
   @override
-  String get omiCloud => 'Đám mây 小蜗';
+  String get omiCloud => 'Đám mây';
 
   @override
   String get thisPhone => 'Điện thoại này';

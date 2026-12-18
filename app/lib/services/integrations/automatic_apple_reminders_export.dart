@@ -1,6 +1,7 @@
 import 'package:omi/backend/http/api/action_items.dart' as tasks;
 import 'package:omi/backend/http/api/task_integrations.dart';
 import 'package:omi/backend/schema/action_item.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/services/auth/auth_token_result.dart';
 import 'package:omi/services/auth_service.dart';
 import 'package:omi/services/integrations/apple_reminders_service.dart';
@@ -18,7 +19,7 @@ class AutomaticAppleRemindersExport {
     Future<bool> Function()? permission,
     Future<String?> Function(ActionItemWithMetadata)? create,
     Future<bool> Function(String, String, bool Function())? acknowledge,
-  })  : _available = available ?? (() => PlatformService.isApple),
+  })  : _available = available ?? (() => loadsPaidStartupSurfaces(localFork: localFork) && PlatformService.isApple),
         _capture = capture ?? (() => AuthService.instance.captureSessionSnapshot()),
         _isCurrent = isCurrent ?? ((owner) => AuthService.instance.isSessionSnapshotCurrent(owner)),
         _status = status ?? ((current) => getTaskIntegrations(canSend: current)),

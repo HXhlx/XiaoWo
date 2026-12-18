@@ -1,0 +1,3 @@
+{
+  "change": "The local version no longer requests plan or third-party integration data while finishing onboarding, returning to the foreground, or opening Tasks, and no longer schedules the Connect AI or trial prompts."
+}

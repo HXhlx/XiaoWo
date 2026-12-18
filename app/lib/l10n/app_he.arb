@@ -3119,7 +3119,7 @@
     "@makeMyAppPublic": {
         "description": "Checkbox label for making app publicly available"
     },
-    "submitAppTermsAgreement": "בהגשת אפליקציה זו, אני מסכים לתנאי השירות ולמדיניות הפרטיות של 小蜗 AI",
+    "submitAppTermsAgreement": "בהגשת אפליקציה זו, אני מסכים לתנאי השירות ולמדיניות הפרטיות של 小蜗",
     "@submitAppTermsAgreement": {
         "description": "Terms and conditions agreement checkbox text"
     },
@@ -3175,7 +3175,7 @@
     "@dataAccessNotice": {
         "description": "Dialog title warning about app data access"
     },
-    "dataAccessWarning": "אפליקציה זו תוכל לגשת לנתונים שלך. 小蜗 AI אינה אחראית לאופן שבו הנתונים שלך משמשים, משתנים או נמחקים על ידי אפליקציה זו",
+    "dataAccessWarning": "אפליקציה זו תוכל לגשת לנתונים שלך. 小蜗 אינה אחראית לאופן שבו הנתונים שלך משמשים, משתנים או נמחקים על ידי אפליקציה זו",
     "@dataAccessWarning": {
         "description": "Warning message about app data access in confirmation dialog"
     },
@@ -3636,7 +3636,7 @@
     "@pro": {
         "description": "Badge label for pro/unlimited users"
     },
-    "upgradeToPro": "שדרג ל-Omi Pro",
+    "upgradeToPro": "שדרג ל-Pro",
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
@@ -4441,7 +4441,7 @@
     "@issueActivatingApp": {
         "description": "Dialog description for activation error"
     },
-    "dataAccessNoticeDescription": "אפליקציה זו תגיע לגישה לנתונים שלך. 小蜗 AI אינה אחראית לאופן השימוש, השינוי או המחיקה של הנתונים שלך על ידי אפליקציה זו.",
+    "dataAccessNoticeDescription": "אפליקציה זו תגיע לגישה לנתונים שלך. 小蜗 אינה אחראית לאופן השימוש, השינוי או המחיקה של הנתונים שלך על ידי אפליקציה זו.",
     "@dataAccessNoticeDescription": {
         "description": "Description for data access notice dialog"
     },
@@ -4920,7 +4920,7 @@
     "@trainingDataProgram": {
         "description": "Label for training data program"
     },
-    "getOmiUnlimitedFree": "קבל Omi Pro בחינם על ידי תרומת הנתונים שלך לאימון מודלי AI.",
+    "getOmiUnlimitedFree": "קבל Pro בחינם על ידי תרומת הנתונים שלך לאימון מודלי AI.",
     "@getOmiUnlimitedFree": {
         "description": "Description for getting 小蜗 Unlimited free by contributing data"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "למד עוד בכתובת xiaowozhushou.icu/training",
+    "learnMoreAtOmiTraining": "קראו את מדיניות הפרטיות",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "ה-2025 שלי, זכור על ידי 小蜗 ✨ xiaowozhushou.icu/wrapped",
+    "wrappedShareText": "ה-2025 שלי, זכור על ידי 小蜗 ✨",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -6987,7 +6987,7 @@
     "@batteryUsageHigher": {
         "description": "Warning about battery usage"
     },
-    "considerOmiCloud": "שקול להשתמש ב-Omi Cloud לביצועים טובים יותר.",
+    "considerOmiCloud": "שקול להשתמש בענן לביצועים טובים יותר.",
     "@considerOmiCloud": {
         "description": "Suggestion to use cloud transcription"
     },
@@ -10456,7 +10456,7 @@
     "freemiumLimitsIntro": "小蜗 בחינם, אבל לגרסה החינמית יש מגבלות שמשפיעות על החוויה שלכם:",
     "downgradeLimitDelayNotRealTime": "עיכוב של 5-7 שניות (לא בזמן אמת)",
     "downgradeToFreemiumAction": "מעבר לגרסה החינמית",
-    "getFreeUnlimitedAccess": "קבלו את Omi Pro בחינם",
+    "getFreeUnlimitedAccess": "קבלו את Pro בחינם",
     "shareDataForTraining": "שיתוף נתונים לאימון",
     "yourRequestUnderReview": "הבקשה שלכם בבדיקה",
     "pinAsBaseline": "הצמדה כבסיס",
@@ -10892,6 +10892,9 @@
     "appearanceDark": "כהה",
     "chatDiscardRecording": "מחיקה",
     "voiceQuestionNoSpeech": "לא הבנתי — נסה שוב",
+    "siriShortcutsAskPhrase": "Ask 小蜗",
+    "siriShortcutsQuestionPhrase": "Question for 小蜗",
+    "siriShortcutsSearchPhrase": "Search 小蜗",
     "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
     "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
     "sendToSupport": "Send to support",
@@ -11264,7 +11267,7 @@
     "chatAppsShowInAppOff": "כבוי: תראו אותם רק ב-{app}.",
     "chatAppsProPerkText": "שלחו הודעות ל-小蜗 מ-Telegram ומ-iMessage",
     "chatAppsVoiceNotesSubtitle": "שלחו הודעה קולית ו-小蜗 יענה עליה.",
-    "chatAppsPartOfPro": "אפליקציות צ'אט הן חלק מ-Omi Pro",
+    "chatAppsPartOfPro": "אפליקציות צ'אט הן חלק מ-Pro",
     "chatAppsMessagesApp": "הודעות",
     "chatAppsTelegramOtherDevice": "Telegram במכשיר אחר?",
     "chatAppsHeroMessage": "שאלו על היום שלכם, שמרו זכרונות ונהלו משימות מ-Telegram או מ-iMessage. הצ'אטים שלכם נשארים באפליקציה שבה אתם משתמשים, ו-小蜗 זוכר על מה דיברתם בכל מקום.",
@@ -11272,7 +11275,7 @@
     "chatAppsChannelsTitle": "אפליקציות צ'אט",
     "chatAppsDoesAnswer": "עונה על שאלות לגבי השיחות והזכרונות שלכם",
     "chatAppsChannelChats": "צ'אטים ב-{app}",
-    "chatAppsIncludedWithPro": "כלול ב-OMI PRO",
+    "chatAppsIncludedWithPro": "כלול ב-PRO",
     "chatAppsLink": "קישור",
     "chatAppsNeverMessagesOthers": "אף פעם לא שולח הודעות לאנשים אחרים בשמכם",
     "chatAppsNotConnectedTitle": "לא מחובר",
@@ -11317,7 +11320,7 @@
     "chatAppsShowInAppOn": "פועל: הם יופיעו באפליקציית 小蜗 כצ'אטים לקריאה בלבד.",
     "chatAppsDisconnectChannel": "נתק את {app}",
     "chatAppsTelegramStepStart": "הקישו על התחל בצ'אט שלכם עם 小蜗",
-    "chatAppsLocked": "דורש Omi Pro",
+    "chatAppsLocked": "דורש Pro",
     "chatAppsIMessageBody": "היי 小蜗, קוד קישור {code}",
     "chatAppsChatIn": "צ'אט ב-{app}",
     "chatAppsContactsApp": "אנשי קשר",
@@ -11330,7 +11333,7 @@
     "chatAppsTextThisTo": "לא נפתח? שלחו את זה אל {address}",
     "chatAppsLinkExpired": "הקישור פג תוקף. הקישו על פתח את Telegram כדי לקבל קישור חדש.",
     "chatAppsIMessageTo": "אל: 小蜗 · {address}",
-    "chatAppsOmiPro": "OMI PRO",
+    "chatAppsOmiPro": "PRO",
     "reviewProposalCloseTask": "לסמן את “{task}” כבוצעה?",
     "reviewProposalRetireTask": "להסיר את המשימה “{task}”?",
     "reviewProposalMergePeople": "האם “{name}” הוא אותו אדם כמו “{other}”?",
@@ -11405,7 +11408,7 @@
     "syncDetailsAudioFiles": "קובצי אודיו",
     "syncDetailsServerJobs": "משימות שרת (הושלמו / סך הכול)",
     "syncDetailsCopy": "העתקת פרטים לתמיכה",
-    "chatAppsChannelPlanRequired": "זמין ב-Omi Pro",
+    "chatAppsChannelPlanRequired": "זמין ב-Pro",
     "chatAppsAtCapacity": "{app} מלא כרגע",
     "chatAppsJoinWaitlist": "הצטרפות לרשימת ההמתנה",
     "chatAppsOnWaitlist": "את/ה ברשימת ההמתנה",
@@ -11556,7 +11559,7 @@
     "onDeviceTranscribeOnPhone": "תמלול בטלפון הזה",
     "onDeviceIncluded": "כלול",
     "onDeviceOptionChargingBody": "פועל בזמן שהטלפון נטען.",
-    "onDeviceUpgradeBody": "שדרגו ל-Omi Pro להפרדה בין דוברים ולדיוק גבוה יותר",
+    "onDeviceUpgradeBody": "שדרגו ל-Pro להפרדה בין דוברים ולדיוק גבוה יותר",
     "onDeviceAtCapFooter": "שום דבר לא הולך לאיבוד בכל מקרה. אפשר לשנות זאת בהגדרות › תמלול.",
     "onDeviceStepOf": "שלב {step} מתוך {total}",
     "onDeviceSetupBody": "小蜗 מוריד מודל דיבור פעם אחת. אחר כך ההקלטות שלך הופכות לטקסט ממש כאן, בלי להיכלל בשימוש שלך.",
@@ -11599,24 +11602,24 @@
     "onDeviceTranscribedOnIphone": "תומלל ב-iPhone הזה",
     "onDeviceTranscribedOnPhone": "תומלל בטלפון הזה",
     "onDeviceTranscribedSummarizedOnIphone": "תומלל וסוכם ב-iPhone הזה",
-    "onDeviceSummarizedByCloud": "סוכם על ידי Omi Cloud",
+    "onDeviceSummarizedByCloud": "סוכם על ידי הענן",
     "onDeviceWhyPhoneTitle": "למה זה נעשה בטלפון שלך",
     "onDeviceWhyLiveHoursUsed": "הגעת למכסה של החודש, ולכן 小蜗 תמלל את זה בטלפון שלך.",
     "onDeviceWhySavingLiveHours": "בחרת לתמלל בטלפון הזה כדי לחסוך שימוש.",
     "onDeviceWhySummaryOnPhone": "גם הסיכום נכתב ב-iPhone הזה.",
     "onDeviceWhyNoSummary": "אתה שומר הכול בטלפון הזה, ולכן אין סיכום.",
-    "onDeviceWhyCloudTitle": "למה Omi Cloud כתב את הסיכום הזה",
+    "onDeviceWhyCloudTitle": "למה הענן כתב את הסיכום הזה",
     "onDeviceWhyCloudIphone": "ה-iPhone הזה לא יכול לסכם בעצמו (נדרש iPhone 15 Pro ואילך). התמלול נעשה בטלפון שלך, ורק הטקסט שלו נשלח ל-小蜗 לסיכום. זה לא נכלל בשימוש שלך.",
     "onDeviceWhyCloudPhone": "הטלפון הזה לא יכול לסכם בעצמו. התמלול נעשה בטלפון שלך, ורק הטקסט שלו נשלח ל-小蜗 לסיכום. זה לא נכלל בשימוש שלך.",
-    "onDeviceRedoWithCloud": "ביצוע מחדש עם Omi Cloud",
-    "onDeviceRedoHint": "שדרגו ל-Omi Pro להפרדה בין דוברים ולדיוק גבוה יותר",
+    "onDeviceRedoWithCloud": "ביצוע מחדש עם הענן",
+    "onDeviceRedoHint": "שדרגו ל-Pro להפרדה בין דוברים ולדיוק גבוה יותר",
     "onDeviceKeepEverything": "לשמור הכול בטלפון הזה",
     "onDeviceKeepEverythingSubtitle": "תמלולים בלבד, בלי סיכומים",
     "onDeviceAfterLiveHours": "כשמגיעים למכסה",
     "onDeviceWhen": "מתי",
     "onDeviceSummaries": "סיכומים",
     "onDeviceSummariesOnIphone": "ב-iPhone הזה",
-    "onDeviceSummariesCloud": "על ידי Omi Cloud",
+    "onDeviceSummariesCloud": "על ידי הענן",
     "onDeviceSaveLiveHours": "תמיד לתמלל בטלפון הזה",
     "onDeviceSaveLiveHoursSubtitle": "חוסך את השימוש. בלי תוויות דוברים.",
     "onDeviceOnThisPhone": "בטלפון הזה",
@@ -12060,7 +12063,7 @@
     "freeMinutesResets": "מתאפס ב-{date}",
     "freeCapTitle": "ניצלת את {minutes} הדקות של החודש",
     "freeCapBody": "小蜗 ממשיך להקליט. בחרו איך להמשיך בתמלול.",
-    "omiProPlanName": "Omi Pro",
+    "omiProPlanName": "Pro",
     "freeCapProUnlimited": "תמלול בענן ללא הגבלה",
     "freeCapProAccuracy": "הדיוק הטוב ביותר",
     "freeCapProWaiting": "מתמלל את ההקלטות הממתינות שלך",
@@ -12069,7 +12072,7 @@
     "getPro": "קבלו Pro",
     "unlock": "ביטול נעילה",
     "transcribeWith": "תמלול באמצעות",
-    "omiCloud": "הענן של 小蜗",
+    "omiCloud": "הענן",
     "thisPhone": "הטלפון הזה",
     "onDeviceReady": "מוכן",
     "cloudMinutesLeft": "נותרו {left} מתוך {limit} דק׳ · מתאפס ב-{date}",

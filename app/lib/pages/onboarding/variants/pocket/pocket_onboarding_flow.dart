@@ -238,7 +238,8 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
     _finishing = true;
     final uid = SharedPreferencesUtil().uid;
     final usage = context.read<UsageProvider>();
-    if (usage.subscription?.subscription.plan.isPaid != true) {
+    if (env.loadsPaidStartupSurfaces(localFork: env.localFork) &&
+        usage.subscription?.subscription.plan.isPaid != true) {
       SharedPreferencesUtil().homeTrialSheetPending = true;
     }
     // The reader's own first conversation is already on its way to Home. Only when they skipped it

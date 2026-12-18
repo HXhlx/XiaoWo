@@ -147,7 +147,7 @@ void main() {
 
     expect(find.byKey(const ValueKey('payment_issue_row')), findsOneWidget);
     expect(find.text('Your card was declined'), findsOneWidget);
-    expect(find.text('Update it to get Omi Pro back'), findsOneWidget);
+    expect(find.text('Update it to get Pro back'), findsOneWidget);
     expect(find.text('Update'), findsOneWidget);
   });
 
@@ -159,7 +159,7 @@ void main() {
     await _pump(tester, _response(issue: _pastDue), portalUrl: 'https://billing.stripe.com/test', textScale: 3.2);
 
     expect(tester.takeException(), isNull);
-    final message = tester.getRect(find.text('Update it to get Omi Pro back'));
+    final message = tester.getRect(find.text('Update it to get Pro back'));
     final update = tester.getRect(find.byKey(const ValueKey('payment_issue_update')));
     expect(update.top, greaterThanOrEqualTo(message.bottom));
     expect(update.right, lessThanOrEqualTo(402));
@@ -237,7 +237,7 @@ void main() {
     expect(UserSubscriptionResponse.fromJson(json).paymentIssue?.monthlySwitch, isNull);
     await _pump(tester, UserSubscriptionResponse.fromJson(json));
     expect(find.byKey(const ValueKey('payment_issue_monthly')), findsNothing);
-    expect(find.text('Update it to get Omi Pro back'), findsOneWidget);
+    expect(find.text('Update it to get Pro back'), findsOneWidget);
   });
 
   group('declined yearly renewal', () {
@@ -245,7 +245,7 @@ void main() {
       await _pump(tester, _response(issue: _yearlyPastDue));
 
       expect(find.text('Your card was declined'), findsOneWidget);
-      expect(find.text('Update it, or get Omi Pro back for US\$29.99 a month'), findsOneWidget);
+      expect(find.text('Update it, or get Pro back for US\$29.99 a month'), findsOneWidget);
       expect(find.byKey(const ValueKey('payment_issue_monthly')), findsOneWidget);
       expect(find.byKey(const ValueKey('payment_issue_update')), findsOneWidget);
       expect(find.text('Switch to Monthly'), findsOneWidget);

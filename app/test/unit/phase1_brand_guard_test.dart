@@ -3,16 +3,30 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Phase-one brand guard. Reads the frozen ARB files (never the generated
+/// Phase-one brand guard. Reads the ARB files (never the generated
 /// localizations) and the Android flavor block, and asserts:
-///   * every user-visible "Omi" (word-boundary, case-sensitive) is either a
-///     deliberate technical usage (whitelist, each with a reason) or a
-///     registered pending rename (待改名登记);
+///   * every user-visible "Omi" (word-boundary, case-sensitive) in English and
+///     Chinese is either a deliberate technical usage (whitelist, each with a
+///     reason) or a registered pending rename (待改名登记);
 ///   * every registered pending rename still actually hits the current ARB,
 ///     so a key cannot be renamed in the file and left stale in the registry;
+///   * no locale ships user-visible Omi Pro / Omi Cloud copy or the dead
+///     `/training` and `/wrapped` URLs (Omi Glass hardware copy stays);
+///   * the three English Siri shortcut phrases are not translated in any
+///     locale, and the Chinese Siri hints tell readers to use English;
 ///   * the dev / prod Android `app_name` are the 小蜗 names.
-/// The ARB copy is intentionally NOT rewritten here — the renames land in the
-/// pending registry and the phase report, per the phase brief.
+/// Later brand sweeps rewrote the ARBs, so the registry now pins only the
+/// remaining hardware name instead of claiming every locale is untouched.
+Map<String, Map<String, dynamic>> _loadArbs() {
+  final arbs = <String, Map<String, dynamic>>{};
+  for (final file in Directory('lib/l10n').listSync().whereType<File>()) {
+    final match = RegExp(r'^app_([A-Za-z0-9_]+)\.arb$').firstMatch(file.uri.pathSegments.last);
+    if (match == null) continue;
+    arbs[match.group(1)!] = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+  }
+  return arbs;
+}
+
 void main() {
   // flutter test runs from the package root (app/), same as test.sh.
   test('user-visible Omi stays within whitelist ∪ pending-rename registry', () {
@@ -28,32 +42,16 @@ void main() {
 
     // Technical usages are deliberate, non-copy references to the Omi name
     // (for example a stable key or a brand token a product API accepts).
-    // None of the current hits are technical: every one is user-facing Omi
-    // Pro / Omi Cloud / Omi Glass copy. Kept as an explicit empty list so the
-    // assertion form is stable when a technical hit later exists.
+    // Hardware Omi Glass copy remains pending; every Pro/Cloud hit is gone.
     const whitelist = <String, String>{
       // 'en:someKey': 'reason — emitted to a third party that still expects the Omi name',
     };
 
-    // 待改名登记 — user-visible Omi Pro / Omi Cloud / Omi Glass copy the app
-    // still ships. Registered here and listed in the phase report; the ARB is
-    // not edited in this phase. Format: '<locale>:<key>' -> current value.
+    // 待改名登记 — user-visible hardware Omi Glass copy the app still ships.
+    // Kept explicit so the remaining hardware name stays visible in review.
+    // Format: '<locale>:<key>' -> current value.
     const pending = <String, String>{
-      'en:upgradeToPro': 'Upgrade to Omi Pro',
-      'en:getOmiUnlimitedFree': 'Get Omi Pro for free by contributing your data to train AI models.',
-      'en:considerOmiCloud': 'Consider using Omi Cloud for better performance.',
       'en:pairingTitleOmiGlass': 'Turn on Omi Glass',
-      'en:getFreeUnlimitedAccess': 'Get Omi Pro Free',
-      'en:chatAppsPartOfPro': 'Chat apps are part of Omi Pro',
-      'en:chatAppsLocked': 'Requires Omi Pro',
-      'en:chatAppsChannelPlanRequired': 'Available on Omi Pro',
-      'en:onDeviceUpgradeBody': 'Upgrade to Omi Pro for speaker separation and higher accuracy',
-      'en:onDeviceSummarizedByCloud': 'Summarized by Omi Cloud',
-      'en:onDeviceWhyCloudTitle': 'Why Omi Cloud wrote this summary',
-      'en:onDeviceRedoWithCloud': 'Redo with Omi Cloud',
-      'en:onDeviceRedoHint': 'Upgrade to Omi Pro for speaker separation and higher accuracy',
-      'en:onDeviceSummariesCloud': 'By Omi Cloud',
-      'en:omiProPlanName': 'Omi Pro',
     };
 
     final currentHits = {
@@ -75,6 +73,59 @@ void main() {
       isEmpty,
       reason: 'registered pending renames no longer hit the ARB (drop from the registry): ${stale.join(', ')}',
     );
+  });
+
+  test('no locale ships Omi Pro/Cloud copy or dead training/wrapped URLs', () {
+    final arbs = _loadArbs();
+    expect(arbs, isNotEmpty);
+    final banned = <String, RegExp>{
+      'Omi Pro': RegExp(r'\bOmi\s+Pro\b', caseSensitive: false),
+      'Omi Cloud': RegExp(r'\bOmi\s+Cloud\b', caseSensitive: false),
+      '/training': RegExp(r'/training\b', caseSensitive: false),
+      '/wrapped': RegExp(r'/wrapped\b', caseSensitive: false),
+    };
+    final hits = <String>[];
+    for (final entry in arbs.entries) {
+      final locale = entry.key;
+      for (final message in entry.value.entries) {
+        if (message.key.startsWith('@') || message.value is! String) continue;
+        final value = message.value as String;
+        for (final pattern in banned.entries) {
+          if (pattern.value.hasMatch(value)) {
+            hits.add('$locale:${message.key} (${pattern.key}): $value');
+          }
+        }
+      }
+    }
+    expect(hits, isEmpty, reason: 'brand copy or dead links remain:\n${hits.join('\n')}');
+  });
+
+  test('Siri shortcut phrases stay native English and zh hints say English is required', () {
+    final arbs = _loadArbs();
+    const phrases = <String, String>{
+      'siriShortcutsAskPhrase': 'Ask 小蜗',
+      'siriShortcutsQuestionPhrase': 'Question for 小蜗',
+      'siriShortcutsSearchPhrase': 'Search 小蜗',
+    };
+    for (final entry in arbs.entries) {
+      for (final phrase in phrases.entries) {
+        expect(
+          entry.value[phrase.key],
+          phrase.value,
+          reason: '${entry.key}:${phrase.key} must keep its native Siri phrase',
+        );
+      }
+    }
+    final zh = arbs['zh'];
+    expect(zh, isNotNull);
+    for (final key in const [
+      'siriShortcutsSetupHint',
+      'siriShortcutsSearchHint',
+      'firstCaptureSiriTip',
+      'siriIndexSettingDescription',
+    ]) {
+      expect(zh![key], contains('英语'), reason: 'zh:$key must tell readers Siri commands use English');
+    }
   });
 
   test('Android dev/prod app_name are the 小蜗 names', () {

@@ -38,7 +38,10 @@ import 'widgets/task_suggestions_section.dart';
 export 'package:omi/backend/http/api/goals.dart' show Goal;
 
 class ActionItemsPage extends StatefulWidget {
-  const ActionItemsPage({super.key});
+  const ActionItemsPage({super.key, this.localForkBuild});
+
+  /// Test seam; defaults to [localFork].
+  final bool? localForkBuild;
 
   @override
   State<ActionItemsPage> createState() => _ActionItemsPageState();
@@ -111,9 +114,11 @@ class _ActionItemsPageState extends State<ActionItemsPage> with AutomaticKeepAli
       if (!typedResultAlreadyProjected) {
         provider.ensureLoaded(showShimmer: true);
       }
-      final taskIntegrationProvider = Provider.of<TaskIntegrationProvider>(context, listen: false);
-      if (!taskIntegrationProvider.hasLoaded && !taskIntegrationProvider.isLoading) {
-        taskIntegrationProvider.loadFromBackend();
+      if (loadsPaidStartupSurfaces(localFork: widget.localForkBuild ?? localFork)) {
+        final taskIntegrationProvider = Provider.of<TaskIntegrationProvider>(context, listen: false);
+        if (!taskIntegrationProvider.hasLoaded && !taskIntegrationProvider.isLoading) {
+          taskIntegrationProvider.loadFromBackend();
+        }
       }
     });
   }

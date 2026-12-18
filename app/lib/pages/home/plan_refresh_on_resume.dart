@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/providers/auth_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
 
@@ -10,12 +11,15 @@ import 'package:omi/providers/usage_provider.dart';
 /// Google Play or the Stripe portal while the app was away. [UsageProvider.refreshOnResume] owns the
 /// throttle and the signed-out and purchase-in-flight guards; this only forwards the lifecycle.
 class PlanRefreshOnResume extends StatefulWidget {
-  const PlanRefreshOnResume({super.key, required this.child, this.isSignedIn});
+  const PlanRefreshOnResume({super.key, required this.child, this.isSignedIn, this.localForkBuild});
 
   final Widget child;
 
   /// Test seam; defaults to [AuthenticationProvider.isSignedIn].
   final bool Function(BuildContext context)? isSignedIn;
+
+  /// Test seam; defaults to [localFork].
+  final bool? localForkBuild;
 
   @override
   State<PlanRefreshOnResume> createState() => _PlanRefreshOnResumeState();
@@ -37,6 +41,7 @@ class _PlanRefreshOnResumeState extends State<PlanRefreshOnResume> with WidgetsB
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed || !mounted) return;
+    if (!loadsPaidStartupSurfaces(localFork: widget.localForkBuild ?? localFork)) return;
     final signedIn = widget.isSignedIn?.call(context) ?? context.read<AuthenticationProvider>().isSignedIn();
     unawaited(context.read<UsageProvider>().refreshOnResume(signedIn: signedIn));
   }

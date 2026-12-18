@@ -164,6 +164,11 @@ class _DataPrivacyPageState extends State<DataPrivacyPage> {
       builder: (context, provider, child) {
         final isLoading = provider.isLoading;
         final isMigrating = provider.isMigrating;
+        final l10n = context.l10n;
+        final shortcutsSetupHint = l10n.siriShortcutsSetupHint(
+          l10n.siriShortcutsAskPhrase,
+          l10n.siriShortcutsQuestionPhrase,
+        );
 
         return Scaffold(
           appBar: AppBar(leading: const OmiBackButton(), title: Text(context.l10n.dataPrivacy)),
@@ -209,9 +214,8 @@ class _DataPrivacyPageState extends State<DataPrivacyPage> {
                             const SizedBox(height: OmiSpacing.xs),
                             Text(
                               _searchHintSupported
-                                  ? '${context.l10n.siriShortcutsSetupHint('Ask 小蜗', 'Question for 小蜗')}'
-                                      '${context.l10n.siriShortcutsSearchHint('Search 小蜗')}'
-                                  : context.l10n.siriShortcutsSetupHint('Ask 小蜗', 'Question for 小蜗'),
+                                  ? '$shortcutsSetupHint${l10n.siriShortcutsSearchHint(l10n.siriShortcutsSearchPhrase)}'
+                                  : shortcutsSetupHint,
                               style: OmiType.body.copyWith(color: OmiColors.textSecondary),
                             ),
                             const SizedBox(height: OmiSpacing.md),

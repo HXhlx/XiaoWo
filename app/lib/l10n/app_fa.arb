@@ -3119,7 +3119,7 @@
     "@makeMyAppPublic": {
         "description": "Checkbox label for making app publicly available"
     },
-    "submitAppTermsAgreement": "با ارسال این برنامه، من با شرایط خدمات و سیاست حریم خصوصی 小蜗 AI موافقت می‌کنم",
+    "submitAppTermsAgreement": "با ارسال این برنامه، من با شرایط خدمات و سیاست حریم خصوصی 小蜗 موافقت می‌کنم",
     "@submitAppTermsAgreement": {
         "description": "Terms and conditions agreement checkbox text"
     },
@@ -3175,7 +3175,7 @@
     "@dataAccessNotice": {
         "description": "Dialog title warning about app data access"
     },
-    "dataAccessWarning": "این برنامه به داده‌های شما دسترسی خواهد داشت. 小蜗 AI مسئول نحوه استفاده، تغییر یا حذف داده‌های شما توسط این برنامه نیست",
+    "dataAccessWarning": "این برنامه به داده‌های شما دسترسی خواهد داشت. 小蜗 مسئول نحوه استفاده، تغییر یا حذف داده‌های شما توسط این برنامه نیست",
     "@dataAccessWarning": {
         "description": "Warning message about app data access in confirmation dialog"
     },
@@ -3636,7 +3636,7 @@
     "@pro": {
         "description": "Badge label for pro/unlimited users"
     },
-    "upgradeToPro": "ارتقا به Omi Pro",
+    "upgradeToPro": "ارتقا به Pro",
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
@@ -4441,7 +4441,7 @@
     "@issueActivatingApp": {
         "description": "Dialog description for activation error"
     },
-    "dataAccessNoticeDescription": "این برنامه به داده‌های شما دسترسی خواهد داشت. 小蜗 AI برای نحوه استفاده، تغییر یا حذف داده‌های شما توسط این برنامه مسئول نیست",
+    "dataAccessNoticeDescription": "این برنامه به داده‌های شما دسترسی خواهد داشت. 小蜗 برای نحوه استفاده، تغییر یا حذف داده‌های شما توسط این برنامه مسئول نیست",
     "@dataAccessNoticeDescription": {
         "description": "Description for data access notice dialog"
     },
@@ -4920,7 +4920,7 @@
     "@trainingDataProgram": {
         "description": "Label for training data program"
     },
-    "getOmiUnlimitedFree": "Omi Pro را برای رایگان دریافت کنید با مشارکت داده‌های خود برای آموزش مدل‌های هوش مصنوعی.",
+    "getOmiUnlimitedFree": "Pro را برای رایگان دریافت کنید با مشارکت داده‌های خود برای آموزش مدل‌های هوش مصنوعی.",
     "@getOmiUnlimitedFree": {
         "description": "Description for getting 小蜗 Unlimited free by contributing data"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "اطلاعات بیشتر را در xiaowozhushou.icu/training بیابید",
+    "learnMoreAtOmiTraining": "سیاست حریم خصوصی را بخوانید",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "2025 من، به‌خاطر سپردهً توسط 小蜗 ✨ xiaowozhushou.icu/wrapped",
+    "wrappedShareText": "2025 من، به‌خاطر سپردهً توسط 小蜗 ✨",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -6987,7 +6987,7 @@
     "@batteryUsageHigher": {
         "description": "Warning about battery usage"
     },
-    "considerOmiCloud": "برای عملکرد بهتر از Omi Cloud استفاده کنید.",
+    "considerOmiCloud": "برای عملکرد بهتر از فضای ابری استفاده کنید.",
     "@considerOmiCloud": {
         "description": "Suggestion to use cloud transcription"
     },
@@ -10456,7 +10456,7 @@
     "freemiumLimitsIntro": "小蜗 رایگان است، اما نسخه رایگان محدودیت‌هایی دارد که بر تجربه شما اثر می‌گذارد:",
     "downgradeLimitDelayNotRealTime": "۵ تا ۷ ثانیه تأخیر (بلادرنگ نیست)",
     "downgradeToFreemiumAction": "بازگشت به نسخه رایگان",
-    "getFreeUnlimitedAccess": "Omi Pro را رایگان بگیرید",
+    "getFreeUnlimitedAccess": "Pro را رایگان بگیرید",
     "shareDataForTraining": "اشتراک‌گذاری داده برای آموزش",
     "yourRequestUnderReview": "درخواست شما در حال بررسی است",
     "pinAsBaseline": "سنجاق به‌عنوان مبنا",
@@ -10892,6 +10892,9 @@
     "appearanceDark": "تیره",
     "chatDiscardRecording": "دور انداختن",
     "voiceQuestionNoSpeech": "متوجه نشدم — دوباره تلاش کنید",
+    "siriShortcutsAskPhrase": "Ask 小蜗",
+    "siriShortcutsQuestionPhrase": "Question for 小蜗",
+    "siriShortcutsSearchPhrase": "Search 小蜗",
     "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
     "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
     "sendToSupport": "Send to support",
@@ -11264,7 +11267,7 @@
     "chatAppsShowInAppOff": "خاموش: فقط در {app} آن‌ها را می‌بینید.",
     "chatAppsProPerkText": "از Telegram و iMessage به 小蜗 پیام بدهید",
     "chatAppsVoiceNotesSubtitle": "یک پیام صوتی بفرستید تا 小蜗 پاسخ دهد.",
-    "chatAppsPartOfPro": "برنامه‌های چت بخشی از Omi Pro هستند",
+    "chatAppsPartOfPro": "برنامه‌های چت بخشی از Pro هستند",
     "chatAppsMessagesApp": "پیام‌ها",
     "chatAppsTelegramOtherDevice": "Telegram روی دستگاه دیگری است؟",
     "chatAppsHeroMessage": "درباره روزتان بپرسید، خاطرات را ذخیره کنید و کارها را از Telegram یا iMessage مدیریت کنید. چت‌های شما در همان برنامه‌ای که استفاده می‌کنید می‌مانند و 小蜗 هر چه را که گفته‌اید در همه‌جا به یاد دارد.",
@@ -11272,7 +11275,7 @@
     "chatAppsChannelsTitle": "برنامه‌های چت",
     "chatAppsDoesAnswer": "به پرسش‌ها درباره گفتگوها و خاطرات شما پاسخ می‌دهد",
     "chatAppsChannelChats": "چت‌های {app}",
-    "chatAppsIncludedWithPro": "همراه با OMI PRO",
+    "chatAppsIncludedWithPro": "همراه با PRO",
     "chatAppsLink": "پیوند",
     "chatAppsNeverMessagesOthers": "هرگز از طرف شما به دیگران پیام نمی‌دهد",
     "chatAppsNotConnectedTitle": "متصل نیست",
@@ -11317,7 +11320,7 @@
     "chatAppsShowInAppOn": "روشن: در برنامه 小蜗 به‌صورت چت فقط‌خواندنی نمایش داده می‌شوند.",
     "chatAppsDisconnectChannel": "قطع اتصال {app}",
     "chatAppsTelegramStepStart": "در چت خود با 小蜗 روی شروع ضربه بزنید",
-    "chatAppsLocked": "نیازمند Omi Pro",
+    "chatAppsLocked": "نیازمند Pro",
     "chatAppsIMessageBody": "سلام 小蜗، کد پیوند {code}",
     "chatAppsChatIn": "چت در {app}",
     "chatAppsContactsApp": "مخاطبین",
@@ -11330,7 +11333,7 @@
     "chatAppsTextThisTo": "باز نشد؟ این را به {address} پیامک کنید",
     "chatAppsLinkExpired": "آن پیوند منقضی شد. برای دریافت پیوند جدید روی باز کردن Telegram ضربه بزنید.",
     "chatAppsIMessageTo": "به: 小蜗 · {address}",
-    "chatAppsOmiPro": "OMI PRO",
+    "chatAppsOmiPro": "PRO",
     "reviewProposalCloseTask": "«{task}» به‌عنوان انجام‌شده علامت بخورد؟",
     "reviewProposalRetireTask": "وظیفهٔ «{task}» حذف شود؟",
     "reviewProposalMergePeople": "آیا «{name}» همان «{other}» است؟",
@@ -11405,7 +11408,7 @@
     "syncDetailsAudioFiles": "فایل‌های صوتی",
     "syncDetailsServerJobs": "کارهای سرور (انجام‌شده / کل)",
     "syncDetailsCopy": "کپی جزئیات برای پشتیبانی",
-    "chatAppsChannelPlanRequired": "در Omi Pro در دسترس است",
+    "chatAppsChannelPlanRequired": "در Pro در دسترس است",
     "chatAppsAtCapacity": "ظرفیت {app} تکمیل است",
     "chatAppsJoinWaitlist": "پیوستن به فهرست انتظار",
     "chatAppsOnWaitlist": "شما در فهرست انتظار هستید",
@@ -11556,7 +11559,7 @@
     "onDeviceTranscribeOnPhone": "رونویسی روی همین گوشی",
     "onDeviceIncluded": "شامل",
     "onDeviceOptionChargingBody": "هنگام شارژ شدن گوشی اجرا می‌شود.",
-    "onDeviceUpgradeBody": "برای تفکیک گویندگان و دقت بیشتر به Omi Pro ارتقا دهید",
+    "onDeviceUpgradeBody": "برای تفکیک گویندگان و دقت بیشتر به Pro ارتقا دهید",
     "onDeviceAtCapFooter": "در هر صورت چیزی از دست نمی‌رود. می‌توانید این را در تنظیمات › رونویسی تغییر دهید.",
     "onDeviceStepOf": "مرحلهٔ {step} از {total}",
     "onDeviceSetupBody": "小蜗 یک‌بار مدل گفتار را دانلود می‌کند. بعد از آن ضبط‌های شما همین‌جا به متن تبدیل می‌شوند، بدون اینکه در مصرف شما حساب شوند.",
@@ -11599,24 +11602,24 @@
     "onDeviceTranscribedOnIphone": "رونویسی‌شده روی همین iPhone",
     "onDeviceTranscribedOnPhone": "رونویسی‌شده روی همین گوشی",
     "onDeviceTranscribedSummarizedOnIphone": "رونویسی و خلاصه‌شده روی همین iPhone",
-    "onDeviceSummarizedByCloud": "خلاصه‌شده توسط Omi Cloud",
+    "onDeviceSummarizedByCloud": "خلاصه‌شده در فضای ابری",
     "onDeviceWhyPhoneTitle": "چرا این کار روی گوشی شما انجام شد",
     "onDeviceWhyLiveHoursUsed": "به سقف این ماه رسیدید، بنابراین 小蜗 این را روی گوشی شما رونویسی کرد.",
     "onDeviceWhySavingLiveHours": "رونویسی روی این گوشی را انتخاب کردید تا مصرف ذخیره شود.",
     "onDeviceWhySummaryOnPhone": "خلاصه هم روی همین iPhone نوشته شد.",
     "onDeviceWhyNoSummary": "همه چیز را روی همین گوشی نگه می‌دارید، پس خلاصه‌ای وجود ندارد.",
-    "onDeviceWhyCloudTitle": "چرا Omi Cloud این خلاصه را نوشت",
+    "onDeviceWhyCloudTitle": "چرا فضای ابری این خلاصه را نوشت",
     "onDeviceWhyCloudIphone": "این iPhone به‌تنهایی نمی‌تواند خلاصه بنویسد (برای این کار iPhone 15 Pro یا جدیدتر لازم است). رونوشت روی گوشی شما ساخته شد و فقط متن آن برای خلاصه‌سازی به 小蜗 ارسال شد. در مصرف شما حساب نمی‌شود.",
     "onDeviceWhyCloudPhone": "این گوشی به‌تنهایی نمی‌تواند خلاصه بنویسد. رونوشت روی گوشی شما ساخته شد و فقط متن آن برای خلاصه‌سازی به 小蜗 ارسال شد. در مصرف شما حساب نمی‌شود.",
-    "onDeviceRedoWithCloud": "انجام دوباره با Omi Cloud",
-    "onDeviceRedoHint": "برای تفکیک گویندگان و دقت بیشتر به Omi Pro ارتقا دهید",
+    "onDeviceRedoWithCloud": "انجام دوباره با فضای ابری",
+    "onDeviceRedoHint": "برای تفکیک گویندگان و دقت بیشتر به Pro ارتقا دهید",
     "onDeviceKeepEverything": "نگه‌داشتن همه چیز روی همین گوشی",
     "onDeviceKeepEverythingSubtitle": "فقط رونوشت، بدون خلاصه",
     "onDeviceAfterLiveHours": "وقتی به سقف خود می‌رسید",
     "onDeviceWhen": "زمان",
     "onDeviceSummaries": "خلاصه‌ها",
     "onDeviceSummariesOnIphone": "روی همین iPhone",
-    "onDeviceSummariesCloud": "توسط Omi Cloud",
+    "onDeviceSummariesCloud": "توسط فضای ابری",
     "onDeviceSaveLiveHours": "همیشه روی این گوشی رونویسی کن",
     "onDeviceSaveLiveHoursSubtitle": "مصرف را ذخیره می‌کند. بدون برچسب گوینده.",
     "onDeviceOnThisPhone": "روی همین گوشی",
@@ -12060,7 +12063,7 @@
     "freeMinutesResets": "تمدید در {date}",
     "freeCapTitle": "{minutes} دقیقهٔ این ماه را استفاده کرده‌اید",
     "freeCapBody": "小蜗 همچنان در حال ضبط است. انتخاب کنید رونویسی چگونه ادامه پیدا کند.",
-    "omiProPlanName": "Omi Pro",
+    "omiProPlanName": "Pro",
     "freeCapProUnlimited": "رونویسی ابری نامحدود",
     "freeCapProAccuracy": "بهترین دقت",
     "freeCapProWaiting": "ضبط‌های در انتظار شما را رونویسی می‌کند",
@@ -12069,7 +12072,7 @@
     "getPro": "دریافت Pro",
     "unlock": "باز کردن",
     "transcribeWith": "رونویسی با",
-    "omiCloud": "ابر 小蜗",
+    "omiCloud": "فضای ابری",
     "thisPhone": "این تلفن",
     "onDeviceReady": "آماده",
     "cloudMinutesLeft": "{left} از {limit} دقیقه باقی‌مانده · تمدید در {date}",

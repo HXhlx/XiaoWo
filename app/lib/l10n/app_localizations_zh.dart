@@ -2759,7 +2759,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get makeMyAppPublic => '公开我的应用';
 
   @override
-  String get submitAppTermsAgreement => '提交此应用即表示我同意小蜗 AI 的服务条款和隐私政策';
+  String get submitAppTermsAgreement => '提交此应用即表示我同意小蜗的服务条款和隐私政策';
 
   @override
   String get submitApp => '提交应用';
@@ -2801,7 +2801,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dataAccessNotice => '数据访问通知';
 
   @override
-  String get dataAccessWarning => '此应用将访问您的数据。小蜗 AI 不对此应用如何使用、修改或删除您的数据负责';
+  String get dataAccessWarning => '此应用将访问您的数据。小蜗不对此应用如何使用、修改或删除您的数据负责';
 
   @override
   String get installApp => '安装应用';
@@ -3140,7 +3140,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pro => '专业版';
 
   @override
-  String get upgradeToPro => '升级至小蜗 Pro';
+  String get upgradeToPro => '升级至 Pro';
 
   @override
   String get getOmiDevice => '使用说明';
@@ -3923,7 +3923,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get issueActivatingApp => '激活此应用时出现问题。请重试。';
 
   @override
-  String get dataAccessNoticeDescription => '此应用将访问您的数据。小蜗 AI不对此应用如何使用、修改或删除您的数据负责';
+  String get dataAccessNoticeDescription => '此应用将访问您的数据。小蜗不对此应用如何使用、修改或删除您的数据负责';
 
   @override
   String get copyUrl => '复制链接';
@@ -4238,13 +4238,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trainingDataProgram => '训练数据计划';
 
   @override
-  String get getOmiUnlimitedFree => '通过贡献数据来训练AI模型，免费获得小蜗 Pro。';
+  String get getOmiUnlimitedFree => '通过贡献数据来训练AI模型，免费获得 Pro。';
 
   @override
   String get trainingDataBullets => '• 你的数据有助于改进 AI 模型\n• 仅共享非敏感数据';
 
   @override
-  String get learnMoreAtOmiTraining => '在xiaowozhushou.icu/training了解更多';
+  String get learnMoreAtOmiTraining => '阅读我们的隐私政策';
 
   @override
   String get agreeToContributeData => '我理解并同意为AI训练贡献我的数据';
@@ -5151,7 +5151,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wrappedSwipeUpToBegin => '向上滑动开始';
 
   @override
-  String get wrappedShareText => '我的2025，由小蜗记录 ✨ xiaowozhushou.icu/wrapped';
+  String get wrappedShareText => '我的2025，由小蜗记录 ✨';
 
   @override
   String get wrappedFailedToShare => '分享失败，请重试。';
@@ -5721,7 +5721,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get batteryUsageHigher => '电池使用量将高于云端转录。';
 
   @override
-  String get considerOmiCloud => '考虑使用小蜗 Cloud 以获得更好的性能。';
+  String get considerOmiCloud => '考虑使用云端处理以获得更好的性能。';
 
   @override
   String get highResourceUsage => '高资源使用';
@@ -9552,7 +9552,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get downgradeToFreemiumAction => '降级到免费版';
 
   @override
-  String get getFreeUnlimitedAccess => '免费获取小蜗 Pro';
+  String get getFreeUnlimitedAccess => '免费获取 Pro';
 
   @override
   String get shareDataForTraining => '共享数据用于训练';
@@ -11055,11 +11055,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceQuestionNoSpeech => '没听清楚 — 请再试一次';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriShortcutsAskPhrase => 'Ask 小蜗';
 
   @override
-  String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+  String get siriShortcutsQuestionPhrase => 'Question for 小蜗';
+
+  @override
+  String get siriShortcutsSearchPhrase => 'Search 小蜗';
+
+  @override
+  String get siriIndexSetting => '配合 Siri 和 Apple Intelligence 使用小蜗';
+
+  @override
+  String get siriIndexSettingDescription => '允许 Siri 在此设备上查找你的对话、记忆和任务。关闭后会从 Apple 搜索中移除这些内容。Siri 口令目前仅支持英语。';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11738,12 +11746,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return '在快捷指令 → Siri 中开启小蜗。说“$askPhrase”或“$questionPhrase”，然后提出你的问题。';
+    return '在快捷指令 → Siri 中开启小蜗。用英语说“$askPhrase”或“$questionPhrase”，然后提出你的问题。';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' 你还可以说“$searchPhrase for what I did today”。';
+    return ' 你还可以用英语说“$searchPhrase for what I did today”。';
   }
 
   @override
@@ -12500,7 +12508,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatAppsVoiceNotesSubtitle => '发送语音备忘，小蜗会回复。';
 
   @override
-  String get chatAppsPartOfPro => '聊天应用是小蜗 Pro 的一部分';
+  String get chatAppsPartOfPro => '聊天应用是 Pro 的一部分';
 
   @override
   String get chatAppsMessagesApp => '信息';
@@ -12526,7 +12534,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get chatAppsIncludedWithPro => 'OMI PRO 已包含';
+  String get chatAppsIncludedWithPro => 'PRO 已包含';
 
   @override
   String get chatAppsLink => '链接';
@@ -12675,7 +12683,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatAppsTelegramStepStart => '在与小蜗的聊天中点按“开始”';
 
   @override
-  String get chatAppsLocked => '需要小蜗 Pro';
+  String get chatAppsLocked => '需要 Pro';
 
   @override
   String chatAppsIMessageBody(String code) {
@@ -12722,7 +12730,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get chatAppsOmiPro => 'OMI PRO';
+  String get chatAppsOmiPro => 'PRO';
 
   @override
   String reviewProposalCloseTask(String task) {
@@ -12915,7 +12923,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => '提示：在快捷指令 → Siri 中启用小蜗；Siri 口令需用英语。';
 
   @override
   String billingRecurringPrice(String price, String interval) {
@@ -12989,7 +12997,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get syncDetailsCopy => '复制详情以供支持团队使用';
 
   @override
-  String get chatAppsChannelPlanRequired => '小蜗 Pro 套餐可用';
+  String get chatAppsChannelPlanRequired => 'Pro 套餐可用';
 
   @override
   String chatAppsAtCapacity(String app) {
@@ -13479,7 +13487,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDeviceOptionChargingBody => '在手机充电时运行。';
 
   @override
-  String get onDeviceUpgradeBody => '升级到小蜗 Pro，获得说话人分离和更高准确度';
+  String get onDeviceUpgradeBody => '升级到 Pro，获得说话人分离和更高准确度';
 
   @override
   String get onDeviceAtCapFooter => '无论选哪种都不会丢失内容。你可以在 设置 › 转录 中更改。';
@@ -13626,7 +13634,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDeviceTranscribedSummarizedOnIphone => '已在本 iPhone 上转录并生成摘要';
 
   @override
-  String get onDeviceSummarizedByCloud => '由小蜗 Cloud 生成摘要';
+  String get onDeviceSummarizedByCloud => '由云端生成摘要';
 
   @override
   String get onDeviceWhyPhoneTitle => '为什么在你的手机上处理';
@@ -13644,7 +13652,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDeviceWhyNoSummary => '你选择将所有内容保留在本机，因此没有摘要。';
 
   @override
-  String get onDeviceWhyCloudTitle => '为什么由小蜗 Cloud 生成此摘要';
+  String get onDeviceWhyCloudTitle => '为什么由云端生成此摘要';
 
   @override
   String get onDeviceWhyCloudIphone =>
@@ -13654,10 +13662,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDeviceWhyCloudPhone => '这部手机无法自行生成摘要。文字记录在你的手机上生成，仅将其文本发送给小蜗生成摘要。不计入你的用量。';
 
   @override
-  String get onDeviceRedoWithCloud => '用小蜗 Cloud 重新处理';
+  String get onDeviceRedoWithCloud => '用云端重新处理';
 
   @override
-  String get onDeviceRedoHint => '升级到小蜗 Pro，获得说话人分离和更高准确度';
+  String get onDeviceRedoHint => '升级到 Pro，获得说话人分离和更高准确度';
 
   @override
   String get onDeviceKeepEverything => '所有内容保留在本机';
@@ -13678,7 +13686,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDeviceSummariesOnIphone => '在本 iPhone 上';
 
   @override
-  String get onDeviceSummariesCloud => '由小蜗 Cloud 生成';
+  String get onDeviceSummariesCloud => '由云端生成';
 
   @override
   String get onDeviceSaveLiveHours => '始终在本机转录';
@@ -14905,7 +14913,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freeCapBody => '小蜗仍在录音。选择继续转录的方式。';
 
   @override
-  String get omiProPlanName => '小蜗 Pro';
+  String get omiProPlanName => 'Pro';
 
   @override
   String get freeCapProUnlimited => '无限云端转录';
@@ -14932,7 +14940,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get transcribeWith => '转录方式';
 
   @override
-  String get omiCloud => '小蜗云端';
+  String get omiCloud => '云端';
 
   @override
   String get thisPhone => '此手机';
