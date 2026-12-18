@@ -300,7 +300,7 @@ class _ReferralPageState extends State<ReferralPage> with WidgetsBindingObserver
 
   Widget _affiliate(BuildContext context) => OmiExternalBrowserPage(
         title: context.l10n.referralProgram,
-        url: Uri.parse('http://xiaowozhushou.icu/'),
+        url: Uri.parse('https://xiaowozhushou.icu/'),
         message: context.l10n.completeAuthInBrowser,
         openKey: const Key('referral-open-browser'),
       );

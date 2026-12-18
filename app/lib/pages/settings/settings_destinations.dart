@@ -143,7 +143,7 @@ Future<void> openSettingsDestination(
     case SettingsDestination.connectAgent:
       await openConnectAgent(context);
     case SettingsDestination.feedback:
-      final url = Uri.parse('http://xiaowozhushou.icu/docs/help/');
+      final url = Uri.parse('https://xiaowozhushou.icu/docs/help/');
       if (await canLaunchUrl(url)) await launchUrl(url, mode: LaunchMode.inAppBrowserView);
     case SettingsDestination.helpCenter:
       await _openHelpCenter(context);
@@ -171,7 +171,7 @@ Future<void> openConnectAgent(BuildContext context) async {
 
 /// The web developer home: MCP and Developer API keys and their setup prompts, linked from the
 /// bottom of Connect an Agent.
-final developerHomeUrl = Uri.parse('http://xiaowozhushou.icu/developers/');
+final developerHomeUrl = Uri.parse('https://xiaowozhushou.icu/developers/');
 
 /// The one voice-profile flow, from Settings and Home's "Teach 小蜗 your voice" card: the same
 /// free-talk capture as first run (`TeachVoiceView`), on its own page. It records a real
@@ -191,7 +191,7 @@ Future<void> openVoiceProfile(
 /// The help center URL. 2026-12-16 owner decision: user-facing links point at
 /// this project's own site, never the upstream help host.
 @visibleForTesting
-Uri helpCenterUrl(Locale locale) => Uri.parse('http://xiaowozhushou.icu/docs/');
+Uri helpCenterUrl(Locale locale) => Uri.parse('https://xiaowozhushou.icu/docs/');
 
 Future<void> _openHelpCenter(BuildContext context) async {
   final url = helpCenterUrl(Localizations.localeOf(context));
