@@ -447,7 +447,12 @@ void main() {
         en.exportAllData,
         en.importData,
       ]);
-      expect(pageTitles['settings_page_help'], [en.helpCenter, en.whatsNew]);
+      expect(pageTitles['settings_page_help'], [
+        en.helpCenter,
+        en.whatsNew,
+        en.privacyPolicy,
+        en.termsOfService,
+      ]);
     },
   );
 

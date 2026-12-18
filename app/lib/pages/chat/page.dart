@@ -22,10 +22,13 @@ import 'package:uuid/uuid.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import 'package:omi/backend/http/api/messages.dart';
+import 'package:omi/backend/http/api/provider_settings.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/app.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/message.dart';
+import 'package:omi/env/local_fork.dart';
+import 'package:omi/local_backend/local_llm_models.dart' as llm;
 import 'package:omi/pages/apps/widgets/capability_apps_page.dart';
 import 'package:omi/pages/chat/chat_scroll_policy.dart';
 import 'package:omi/pages/chat/widgets/ai_message.dart';
@@ -59,6 +62,12 @@ class ChatPage extends StatefulWidget {
   final bool autoStartVoice;
   final ChatPageContext? initialChatContext;
 
+  /// Test seams: the build-time fork flag cannot be flipped in a widget test,
+  /// and probing the on-disk model needs a platform channel. Production uses
+  /// [localFork] and [llm.isLocalLlmModelDownloaded].
+  final bool? localForkOverride;
+  final bool? localChatModelReadyOverride;
+
   const ChatPage({
     super.key,
     this.isPivotBottom = false,
@@ -66,6 +75,8 @@ class ChatPage extends StatefulWidget {
     this.initialDraft,
     this.autoStartVoice = false,
     this.initialChatContext,
+    this.localForkOverride,
+    this.localChatModelReadyOverride,
   });
 
   @override
@@ -106,6 +117,30 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   ChatPageContext? _chatScope;
   Timer? _draftSaveTimer;
 
+  /// Resolved once from the model selected in Provider cards. Fail closed:
+  /// until the probe succeeds, the upstream connectivity gate stays in force.
+  bool _localChatModelReady = false;
+
+  bool get _isLocalFork => widget.localForkOverride ?? localFork;
+
+  bool get _localChatModelReadyNow => widget.localChatModelReadyOverride ?? _localChatModelReady;
+
+  bool get _offlineChatAllowed => allowsOfflineChat(localFork: _isLocalFork, localModelReady: _localChatModelReadyNow);
+
+  Future<void> _resolveLocalChatModelReady() async {
+    if (!_isLocalFork || widget.localChatModelReadyOverride != null) return;
+    try {
+      final settings = await const ProviderApi().getSettings();
+      final modelId = settings.account('local-llm')?.selectedModels['llm'];
+      final ready = await llm.isLocalLlmModelDownloaded(modelId);
+      if (mounted && ready != _localChatModelReady) {
+        setState(() => _localChatModelReady = ready);
+      }
+    } catch (_) {
+      // No provider settings yet: keep the gate closed rather than guess.
+    }
+  }
+
   @override
   bool get wantKeepAlive => true;
 
@@ -121,6 +156,9 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
     }
     textController.addListener(_scheduleDraftSave);
     apps = prefs.appsList;
+    // The local fork keeps chat usable without a network interface once its
+    // selected on-device model is downloaded; the probe is read-only.
+    unawaited(_resolveLocalChatModelReady());
     scrollController = ScrollController();
     textFieldFocusNode = FocusNode();
     textFieldFocusNode.addListener(() {
@@ -484,7 +522,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
           children: [
             // Selected images display above the composer
             const ChatSelectedFilesStrip(),
-            if (!connectivityProvider.isConnected) const _OfflineHint(),
+            if (!connectivityProvider.isConnected && !_offlineChatAllowed) const _OfflineHint(),
             // Scope chip (#4515) — clears an active conversation scope (Ask about this)
             Builder(
               builder: (context) {
@@ -678,7 +716,11 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                               if (!hasText || (provider.sendingMessage && !provider.canStopReply)) {
                                 return const SizedBox.shrink();
                               }
-                              final canSend = !provider.isUploadingFiles && connectivityProvider.isConnected;
+                              // Keep uploads and cloud routes on the upstream
+                              // connectivity gate; only a ready local model
+                              // may send with no network interface.
+                              final canSend = !provider.isUploadingFiles &&
+                                  (connectivityProvider.isConnected || _offlineChatAllowed);
                               return ChatComposerRoundButton(
                                 buttonKey: const ValueKey('omi.chat.send'),
                                 icon: const FaIcon(FontAwesomeIcons.arrowUp),
@@ -1148,7 +1190,8 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   }
 }
 
-/// "You're offline" above the composer; Send is disabled until the connection returns.
+/// "You're offline" above the composer; Send is disabled until the connection
+/// returns, unless a downloaded local model can answer offline.
 class _OfflineHint extends StatelessWidget {
   const _OfflineHint();
 

@@ -1,0 +1,3 @@
+{
+  "change": "Chat now works without a network connection when you have downloaded an on-device model. Help & About now opens the Privacy Policy and User Agreement, and the empty What's New page is hidden in the local build."
+}

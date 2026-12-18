@@ -31,3 +31,17 @@ bool opensOnboardingWrapper({required bool localFork}) => localFork;
 /// account-free define hides them, which is the second symptom of that
 /// missing define.
 bool showsLocalRecordingToggles({required bool localFork, required bool isAndroid}) => localFork && isAndroid;
+
+/// Whether chat may stay usable with no network interface.
+///
+/// Only the local fork with a downloaded on-device LLM can answer offline.
+/// A cloud route (or a local model that is not downloaded yet) keeps the
+/// upstream connectivity gate, so sending is still disabled without a link.
+bool allowsOfflineChat({required bool localFork, required bool localModelReady}) => localFork && localModelReady;
+
+/// Whether the "What's New" row appears in Help & About.
+///
+/// The fork has no changelog service: the row used to open a sheet, get an
+/// empty list and pop with no feedback. The separate "Check for Updates" row
+/// remains the in-app update surface.
+bool showsWhatsNew({required bool localFork}) => !localFork;

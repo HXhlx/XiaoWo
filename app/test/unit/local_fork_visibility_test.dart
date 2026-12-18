@@ -18,6 +18,19 @@ void main() {
     expect(showsLocalRecordingToggles(localFork: false, isAndroid: false), isFalse);
   });
 
+  test('offline chat is allowed only for the local fork with a ready model', () {
+    expect(allowsOfflineChat(localFork: true, localModelReady: true), isTrue);
+    // A cloud route keeps the connectivity gate even with a model on disk.
+    expect(allowsOfflineChat(localFork: false, localModelReady: true), isFalse);
+    // A local fork without a downloaded model keeps the gate too.
+    expect(allowsOfflineChat(localFork: true, localModelReady: false), isFalse);
+  });
+
+  test('the local fork hides the empty What\'s New shell', () {
+    expect(showsWhatsNew(localFork: true), isFalse);
+    expect(showsWhatsNew(localFork: false), isTrue);
+  });
+
   test('local fork hides every account and cloud destination', () {
     for (final destination in localForkHiddenDestinations) {
       expect(settingsDestinationHidden(destination, localFork: true), isTrue);
