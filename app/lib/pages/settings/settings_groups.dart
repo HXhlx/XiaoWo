@@ -6,9 +6,11 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:omi/pages/phone_calls/phone_calls_feature.dart';
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/legal_links.dart';
 import 'package:omi/env/local_fork.dart' as env;
 import 'package:omi/models/stt_provider.dart';
 import 'package:omi/pages/settings/data_export.dart';
@@ -429,20 +431,34 @@ class _PrivacyDataGroupPageState extends State<PrivacyDataGroupPage> with _Group
 // -----------------------------------------------------------------------------------------------
 // Help & About
 
-/// Help & About: the help center (where Intercom is supported), What's New, and the
-/// app version with a copy button.
+/// Help & About: the help center (where Intercom is supported), What's New, the
+/// privacy policy and user agreement, and the app version with a copy button.
 ///
 /// The local fork is published on the website instead of a store, so this page also carries the
 /// only in-app way to look for a newer build: the "check for updates" row. A build that has no
-/// update channel never shows the row and keeps the store upgrader.
+/// update channel never shows the row and keeps the store upgrader. The fork has no changelog
+/// service, so "What's New" is hidden via [localForkHiddenDestinations] rather than opening an
+/// empty sheet.
 class HelpAboutGroupPage extends StatefulWidget {
-  const HelpAboutGroupPage({super.key, this.updateFlow, this.hasUpdateChannel});
+  const HelpAboutGroupPage({
+    super.key,
+    this.updateFlow,
+    this.hasUpdateChannel,
+    this.localForkOverride,
+    this.legalUrls,
+  });
 
   /// The update check the row runs. The app uses [UpdateService]; a test passes its own.
   final UpdateFlow? updateFlow;
 
   /// Whether this build has an update channel. Defaults to the local fork.
   final bool? hasUpdateChannel;
+
+  /// Test seam for the compile-time local-fork flag used by the row rules.
+  final bool? localForkOverride;
+
+  /// Test seam: the legal documents to open. Defaults to [buildLegalDocumentUrls].
+  final LegalDocumentUrls? legalUrls;
 
   @override
   State<HelpAboutGroupPage> createState() => _HelpAboutGroupPageState();
@@ -455,6 +471,23 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
 
   /// True while the update check is running, so the row says so instead of doing nothing.
   bool _checkingUpdate = false;
+
+  bool get _isLocalFork => widget.localForkOverride ?? env.localFork;
+
+  LegalDocumentUrls get _legalUrls => widget.legalUrls ?? buildLegalDocumentUrls;
+
+  Future<void> _openLegalDocument(String url) async {
+    final uri = Uri.tryParse(url);
+    var opened = false;
+    if (uri != null) {
+      try {
+        opened = await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
+      } catch (_) {
+        opened = false;
+      }
+    }
+    if (!opened && mounted) OmiFeedback.error(context, context.l10n.couldNotOpenUrl);
+  }
 
   @override
   void initState() {
@@ -565,8 +598,26 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
           children: [
             if (PlatformService.isIntercomSupported)
               row(SettingsDestination.helpCenter, icon: FontAwesomeIcons.book, title: l10n.helpCenter),
-            row(SettingsDestination.whatsNew, icon: FontAwesomeIcons.solidStar, title: l10n.whatsNew),
+            if (!settingsDestinationHidden(SettingsDestination.whatsNew, localFork: _isLocalFork))
+              row(SettingsDestination.whatsNew, icon: FontAwesomeIcons.solidStar, title: l10n.whatsNew),
             _buildUpdateRow(),
+          ],
+        ),
+        const SizedBox(height: OmiSpacing.xl),
+        OmiSettingsGroup(
+          children: [
+            OmiSettingsRow(
+              key: const ValueKey('settings_row_privacy_policy'),
+              leading: const FaIcon(FontAwesomeIcons.shield),
+              title: l10n.privacyPolicy,
+              onTap: () => _openLegalDocument(_legalUrls.privacyPolicy),
+            ),
+            OmiSettingsRow(
+              key: const ValueKey('settings_row_terms_of_service'),
+              leading: const FaIcon(FontAwesomeIcons.fileLines),
+              title: l10n.termsOfService,
+              onTap: () => _openLegalDocument(_legalUrls.termsOfService),
+            ),
           ],
         ),
         const SizedBox(height: OmiSpacing.xl),

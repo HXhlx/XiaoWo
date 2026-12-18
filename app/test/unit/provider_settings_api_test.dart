@@ -128,4 +128,42 @@ void main() {
     expect(await api.getFlags(), {'audio_denoise': false});
     expect(await api.setFlag('audio_denoise', true), {'audio_denoise': true});
   });
+
+  group('resolvedProviderRoute mirrors ProviderRouter.resolve', () {
+    ProviderSettings settings(String primary, List<String> fallbacks) => ProviderSettings(
+          version: 1,
+          accounts: const [],
+          routing: {'llm': RouteChain(primary: primary, fallbacks: fallbacks)},
+        );
+
+    test('cloud primary stays cloud even when a local model is downloaded', () {
+      final doc = settings('minimax', ['local-llm']);
+      final active = {
+        'llm': ['minimax', 'local-llm']
+      };
+      expect(resolvedProviderRoute('llm', doc, active), 'minimax');
+    });
+
+    test('local-llm primary with the model activated resolves to local-llm', () {
+      final doc = settings('local-llm', ['minimax']);
+      final active = {
+        'llm': ['local-llm', 'minimax']
+      };
+      expect(resolvedProviderRoute('llm', doc, active), 'local-llm');
+    });
+
+    test('a deactivated primary falls through to the next activated hop', () {
+      final doc = settings('minimax', ['local-llm']);
+      final active = {
+        'llm': ['local-llm']
+      };
+      expect(resolvedProviderRoute('llm', doc, active), 'local-llm');
+    });
+
+    test('no activated route fails closed', () {
+      final doc = settings('minimax', ['local-llm']);
+      expect(resolvedProviderRoute('llm', doc, const {}), '');
+      expect(resolvedProviderRoute('llm', doc, {'llm': []}), '');
+    });
+  });
 }
