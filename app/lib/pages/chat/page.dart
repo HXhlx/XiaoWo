@@ -63,10 +63,11 @@ class ChatPage extends StatefulWidget {
   final ChatPageContext? initialChatContext;
 
   /// Test seams: the build-time fork flag cannot be flipped in a widget test,
-  /// and probing the on-disk model needs a platform channel. Production uses
-  /// [localFork] and [llm.isLocalLlmModelDownloaded].
+  /// and resolving the routed model needs provider settings plus the on-disk
+  /// model probe. Production reads the actual llm route from [ProviderApi] and
+  /// checks the downloaded model with [llm.isLocalLlmModelDownloaded].
   final bool? localForkOverride;
-  final bool? localChatModelReadyOverride;
+  final Future<bool> Function()? offlineChatEligibleOverride;
 
   const ChatPage({
     super.key,
@@ -76,7 +77,7 @@ class ChatPage extends StatefulWidget {
     this.autoStartVoice = false,
     this.initialChatContext,
     this.localForkOverride,
-    this.localChatModelReadyOverride,
+    this.offlineChatEligibleOverride,
   });
 
   @override
@@ -117,28 +118,34 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   ChatPageContext? _chatScope;
   Timer? _draftSaveTimer;
 
-  /// Resolved once from the model selected in Provider cards. Fail closed:
-  /// until the probe succeeds, the upstream connectivity gate stays in force.
-  bool _localChatModelReady = false;
+  /// True only when the chat llm route actually resolves to local-llm and its
+  /// selected model is downloaded. Fail closed until the probe succeeds.
+  bool _offlineChatEligible = false;
 
   bool get _isLocalFork => widget.localForkOverride ?? localFork;
 
-  bool get _localChatModelReadyNow => widget.localChatModelReadyOverride ?? _localChatModelReady;
+  bool get _offlineChatAllowed => allowsOfflineChat(localFork: _isLocalFork, localModelReady: _offlineChatEligible);
 
-  bool get _offlineChatAllowed => allowsOfflineChat(localFork: _isLocalFork, localModelReady: _localChatModelReadyNow);
-
-  Future<void> _resolveLocalChatModelReady() async {
-    if (!_isLocalFork || widget.localChatModelReadyOverride != null) return;
-    // No settings yet: an empty document fails closed to the upstream gate
-    // instead of guessing that the local model can answer offline.
-    final settings = await const ProviderApi().getSettings().catchError(
+  /// Mirrors ProviderRouter.resolve(): the first activated channel in the saved
+  /// chain is the route the backend actually uses. A cloud route, a missing
+  /// model, or unreadable settings all fail closed.
+  Future<bool> _resolveOfflineChatEligibility() async {
+    const api = ProviderApi();
+    final settings = await api.getSettings().catchError(
           (Object _) => const ProviderSettings(version: 0, accounts: [], routing: {}),
         );
+    final active = await api.getActive().catchError((Object _) => <String, List<String>>{});
+    if (resolvedProviderRoute('llm', settings, active) != 'local-llm') return false;
     final modelId = settings.account('local-llm')?.selectedModels['llm'];
-    final ready = await llm.isLocalLlmModelDownloaded(modelId);
-    if (mounted && ready != _localChatModelReady) {
-      setState(() => _localChatModelReady = ready);
-    }
+    return llm.isLocalLlmModelDownloaded(modelId);
+  }
+
+  Future<void> _refreshOfflineChatEligibility() async {
+    if (!_isLocalFork) return;
+    final override = widget.offlineChatEligibleOverride;
+    final eligible = override != null ? await override() : await _resolveOfflineChatEligibility();
+    if (!mounted || eligible == _offlineChatEligible) return;
+    setState(() => _offlineChatEligible = eligible);
   }
 
   @override
@@ -156,9 +163,11 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
     }
     textController.addListener(_scheduleDraftSave);
     apps = prefs.appsList;
-    // The local fork keeps chat usable without a network interface once its
-    // selected on-device model is downloaded; the probe is read-only.
-    unawaited(_resolveLocalChatModelReady());
+    // The local fork keeps chat usable without a network interface only while
+    // the routed llm is local-llm and its model is downloaded. Re-resolve on
+    // provider changes and on resume: the page is kept alive across tabs.
+    ProviderApi.revisions.addListener(_refreshOfflineChatEligibility);
+    unawaited(_refreshOfflineChatEligibility());
     scrollController = ScrollController();
     textFieldFocusNode = FocusNode();
     textFieldFocusNode.addListener(() {
@@ -262,13 +271,14 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final readAloud = _messageProvider?.readAloud;
-    if (readAloud == null) return;
-    readAloud.active = state == AppLifecycleState.resumed;
+    if (readAloud != null) readAloud.active = state == AppLifecycleState.resumed;
+    if (state == AppLifecycleState.resumed) unawaited(_refreshOfflineChatEligibility());
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    ProviderApi.revisions.removeListener(_refreshOfflineChatEligibility);
     _messageProvider?.readAloud.active = false;
     _messageProvider?.removeListener(_onMessageProviderChanged);
     _cancelOwnedLifecycleTimers();
@@ -517,12 +527,15 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
             ? latest.followUpQuestion
             : null;
         final compactFollowUp = MediaQuery.sizeOf(context).height - MediaQuery.viewInsetsOf(context).bottom < 400;
+        // Attachments still need an upload, so the offline allowance only
+        // applies to a plain text question.
+        final offlineChatOk = _offlineChatAllowed && provider.selectedFiles.isEmpty;
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // Selected images display above the composer
             const ChatSelectedFilesStrip(),
-            if (!connectivityProvider.isConnected && !_offlineChatAllowed) const _OfflineHint(),
+            if (!connectivityProvider.isConnected && !offlineChatOk) const _OfflineHint(),
             // Scope chip (#4515) — clears an active conversation scope (Ask about this)
             Builder(
               builder: (context) {
@@ -716,11 +729,11 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                               if (!hasText || (provider.sendingMessage && !provider.canStopReply)) {
                                 return const SizedBox.shrink();
                               }
-                              // Keep uploads and cloud routes on the upstream
-                              // connectivity gate; only a ready local model
-                              // may send with no network interface.
-                              final canSend = !provider.isUploadingFiles &&
-                                  (connectivityProvider.isConnected || _offlineChatAllowed);
+                              // Keep uploads, attachments and cloud routes on
+                              // the upstream gate; only a plain question to a
+                              // ready local model may send with no network.
+                              final canSend =
+                                  !provider.isUploadingFiles && (connectivityProvider.isConnected || offlineChatOk);
                               return ChatComposerRoundButton(
                                 buttonKey: const ValueKey('omi.chat.send'),
                                 icon: const FaIcon(FontAwesomeIcons.arrowUp),

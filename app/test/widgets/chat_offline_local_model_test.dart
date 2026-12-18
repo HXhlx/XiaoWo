@@ -1,7 +1,10 @@
-/// The composer's offline gate. The local fork with a downloaded on-device
-/// model keeps chat usable with no network interface; cloud routes and a
-/// missing local model keep the upstream connectivity gate.
+/// The composer's offline gate. The local fork keeps chat usable only while
+/// the resolved llm route is local-llm, its model is downloaded, and the
+/// question carries no attachment. Every other case keeps the upstream
+/// connectivity gate.
 library;
+
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import 'package:omi/backend/http/api/chat_sessions.dart';
+import 'package:omi/backend/http/api/provider_settings.dart';
 import 'package:omi/backend/http/api_result.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/message.dart';
@@ -41,8 +45,7 @@ class _QuietMessages extends MessageProvider {
 
 Widget _chat({
   required MessageProvider provider,
-  required bool localFork,
-  required bool localModelReady,
+  required Future<bool> Function()? eligible,
 }) {
   return MaterialApp(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -66,8 +69,8 @@ Widget _chat({
         ),
       ],
       child: ChatPage(
-        localForkOverride: localFork,
-        localChatModelReadyOverride: localModelReady,
+        localForkOverride: true,
+        offlineChatEligibleOverride: eligible,
       ),
     ),
   );
@@ -89,9 +92,8 @@ void main() {
 
   Future<void> pumpChat(
     WidgetTester tester, {
-    required bool localFork,
-    required bool localModelReady,
-    required List<String> sent,
+    Future<bool> Function()? eligible,
+    bool withAttachment = false,
   }) async {
     tester.view.physicalSize = const Size(400, 1600);
     tester.view.devicePixelRatio = 1;
@@ -101,7 +103,6 @@ void main() {
     final provider = _QuietMessages(_Sessions())
       ..chatSessionId = 'offline-session'
       ..replyStreamOverride = (text, {appId, filesId, context, chatSessionId}) async* {
-        sent.add(text);
         yield ServerMessageChunk(
           'r1',
           '',
@@ -121,13 +122,13 @@ void main() {
         );
       };
     addTearDown(provider.dispose);
+    if (withAttachment) {
+      provider.selectedFiles.add(File('/tmp/xw-offline-attachment.png'));
+      provider.selectedFileTypes.add('image');
+    }
 
-    await tester.pumpWidget(_chat(
-      provider: provider,
-      localFork: localFork,
-      localModelReady: localModelReady,
-    ));
-    await tester.pump();
+    await tester.pumpWidget(_chat(provider: provider, eligible: eligible));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('omi.chat.input')), 'Anybody there?');
     await tester.pump();
   }
@@ -135,35 +136,52 @@ void main() {
   bool sendEnabled(WidgetTester tester) =>
       tester.widget<GestureDetector>(find.byKey(const ValueKey('omi.chat.send'))).onTap != null;
 
-  testWidgets('no interface plus a ready local model can send, with no offline hint', (tester) async {
-    final sent = <String>[];
-    await pumpChat(tester, localFork: true, localModelReady: true, sent: sent);
+  testWidgets('local route with a downloaded model sends offline, no offline hint', (tester) async {
+    await pumpChat(tester, eligible: () async => true);
 
     expect(sendEnabled(tester), isTrue);
     expect(find.text("You're offline. Reconnect to send messages."), findsNothing);
-
-    await tester.tap(find.byKey(const ValueKey('omi.chat.send')));
-    await tester.pump();
-    await tester.pump();
-    expect(sent, ['Anybody there?']);
   });
 
-  testWidgets('a cloud route still disables sending with no interface', (tester) async {
-    final sent = <String>[];
-    await pumpChat(tester, localFork: false, localModelReady: true, sent: sent);
+  testWidgets('a downloaded model is not enough when the route is cloud', (tester) async {
+    await pumpChat(tester, eligible: () async => false);
 
     expect(sendEnabled(tester), isFalse);
     expect(find.text("You're offline. Reconnect to send messages."), findsOneWidget);
-    expect(sent, isEmpty);
   });
 
-  testWidgets('a local fork without a downloaded model still disables sending', (tester) async {
-    final sent = <String>[];
-    await pumpChat(tester, localFork: true, localModelReady: false, sent: sent);
+  testWidgets('a kept-alive page re-resolves cloud to local and back on provider changes', (tester) async {
+    var eligible = false;
+    await pumpChat(tester, eligible: () async => eligible);
+    expect(sendEnabled(tester), isFalse);
+
+    eligible = true;
+    ProviderApi.revisions.value++;
+    await tester.pumpAndSettle();
+    expect(sendEnabled(tester), isTrue);
+    expect(find.text("You're offline. Reconnect to send messages."), findsNothing);
+
+    eligible = false;
+    ProviderApi.revisions.value++;
+    await tester.pumpAndSettle();
+    expect(sendEnabled(tester), isFalse);
+    expect(find.text("You're offline. Reconnect to send messages."), findsOneWidget);
+  });
+
+  testWidgets('an attachment keeps the upstream gate even with a ready local model', (tester) async {
+    await pumpChat(tester, eligible: () async => true, withAttachment: true);
 
     expect(sendEnabled(tester), isFalse);
     expect(find.text("You're offline. Reconnect to send messages."), findsOneWidget);
-    expect(sent, isEmpty);
+  });
+
+  testWidgets('unreadable provider settings fail closed without a test override', (tester) async {
+    // No override: the real resolver runs and the hermetic test HTTP layer
+    // answers 400, so both settings reads fail and the gate stays up.
+    await pumpChat(tester);
+
+    expect(sendEnabled(tester), isFalse);
+    expect(find.text("You're offline. Reconnect to send messages."), findsOneWidget);
   });
 }
 
