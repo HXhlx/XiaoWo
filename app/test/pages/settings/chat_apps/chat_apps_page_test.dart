@@ -49,7 +49,7 @@ void main() {
     testWidgets('Pro, nothing connected: header, three rows, what 小蜗 does', (tester) async {
       await pumpPage(tester);
       expect(find.text('Chat with 小蜗 where you already chat'), findsOneWidget);
-      expect(find.text('INCLUDED WITH OMI PRO'), findsOneWidget);
+      expect(find.text('INCLUDED WITH PRO'), findsOneWidget);
       expect(find.text('Telegram'), findsOneWidget);
       expect(find.text('iMessage'), findsOneWidget);
       expect(find.text('WhatsApp'), findsOneWidget);
@@ -82,7 +82,7 @@ void main() {
         ..links = [linkJson(id: linkIdIMessage, channel: 'imessage', externalId: '+15550100')];
       await pumpPage(tester, backend: backend, plan: PlanType.basic);
       expect(find.byKey(const ValueKey('chat_apps_pro_card')), findsOneWidget);
-      expect(find.text('Chat apps are part of Omi Pro'), findsOneWidget);
+      expect(find.text('Chat apps are part of Pro'), findsOneWidget);
       expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget); // Telegram is locked.
       expect(find.text('Connected as +15550100'), findsOneWidget);
       expect(find.text('Connect'), findsNothing);
@@ -330,7 +330,7 @@ void main() {
             'imessage': availabilityJson(reason: 'channel_plan'),
           },
           plan: PlanType.plus);
-      expect(find.text('Available on Omi Pro'), findsOneWidget);
+      expect(find.text('Available on Pro'), findsOneWidget);
       expect(find.text('Upgrade'), findsOneWidget);
       expect(row(tester, 'imessage').onTap, isNotNull);
       expect(find.text('Connect'), findsOneWidget);

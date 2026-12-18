@@ -3119,7 +3119,7 @@
     "@makeMyAppPublic": {
         "description": "Checkbox label for making app publicly available"
     },
-    "submitAppTermsAgreement": "हा अ‍ॅप जमा केल्याने, मी 小蜗 AI सेवा अटी आणि गोपनीयता धोरणास सहमत आहे",
+    "submitAppTermsAgreement": "हा अ‍ॅप जमा केल्याने, मी 小蜗 सेवा अटी आणि गोपनीयता धोरणास सहमत आहे",
     "@submitAppTermsAgreement": {
         "description": "Terms and conditions agreement checkbox text"
     },
@@ -3175,7 +3175,7 @@
     "@dataAccessNotice": {
         "description": "Dialog title warning about app data access"
     },
-    "dataAccessWarning": "हा अ‍ॅप आपल्या डेटामध्ये प्रवेश करेल. 小蜗 AI आपल्या डेटा या अ‍ॅपद्वारे कसे वापरला, सुधारला किंवा हटवला जाते याबद्दल जबाबदार नाही",
+    "dataAccessWarning": "हा अ‍ॅप आपल्या डेटामध्ये प्रवेश करेल. 小蜗 आपल्या डेटा या अ‍ॅपद्वारे कसे वापरला, सुधारला किंवा हटवला जाते याबद्दल जबाबदार नाही",
     "@dataAccessWarning": {
         "description": "Warning message about app data access in confirmation dialog"
     },
@@ -3636,7 +3636,7 @@
     "@pro": {
         "description": "Badge label for pro/unlimited users"
     },
-    "upgradeToPro": "Omi Pro मध्ये अपग्रेड करा",
+    "upgradeToPro": "Pro मध्ये अपग्रेड करा",
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
@@ -4441,7 +4441,7 @@
     "@issueActivatingApp": {
         "description": "Dialog description for activation error"
     },
-    "dataAccessNoticeDescription": "हा अॅप आपल्या डेटामध्ये प्रवेश करेल. 小蜗 AI हा अॅप आपल्या डेटा कसे वापरते, सुधारते किंवा हटवते याच्यासाठी जबाबदार नाही",
+    "dataAccessNoticeDescription": "हा अॅप आपल्या डेटामध्ये प्रवेश करेल. 小蜗 हा अॅप आपल्या डेटा कसे वापरते, सुधारते किंवा हटवते याच्यासाठी जबाबदार नाही",
     "@dataAccessNoticeDescription": {
         "description": "Description for data access notice dialog"
     },
@@ -4920,7 +4920,7 @@
     "@trainingDataProgram": {
         "description": "Label for training data program"
     },
-    "getOmiUnlimitedFree": "AI मॉडेल प्रशिक्षण साठी आपल्या डेटा योगदान करून Omi Pro विनामूल्य प्राप्त करा.",
+    "getOmiUnlimitedFree": "AI मॉडेल प्रशिक्षण साठी आपल्या डेटा योगदान करून Pro विनामूल्य प्राप्त करा.",
     "@getOmiUnlimitedFree": {
         "description": "Description for getting 小蜗 Unlimited free by contributing data"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "xiaowozhushou.icu/training वर अधिक जाणून घ्या",
+    "learnMoreAtOmiTraining": "आमचे गोपनीयता धोरण वाचा",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "माझे २०२५, 小蜗 द्वारे लक्षात ठेवले ✨ xiaowozhushou.icu/wrapped",
+    "wrappedShareText": "माझे २०२५, 小蜗 द्वारे लक्षात ठेवले ✨",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -6987,7 +6987,7 @@
     "@batteryUsageHigher": {
         "description": "Warning about battery usage"
     },
-    "considerOmiCloud": "उत्तम कार्यप्रदर्शनासाठी Omi Cloud वापरण्याचा विचार करा.",
+    "considerOmiCloud": "उत्तम कार्यप्रदर्शनासाठी क्लाउड वापरण्याचा विचार करा.",
     "@considerOmiCloud": {
         "description": "Suggestion to use cloud transcription"
     },
@@ -7336,7 +7336,7 @@
     "@writeReviewOptional": {
         "description": "Hint text for review input field"
     },
-    "setupQuestionsIntro": "काही प्रश्नांची उत्तरे देऊन 小蜗 सुधारण्यास मदत करा.  🫶 💜",
+    "setupQuestionsIntro": "काही प्रश्नांची उत्तरे देऊन 小蜗 सुधारण्यास मदत करा. 🫶 💜",
     "@setupQuestionsIntro": {
         "description": "Intro text for setup questions page"
     },
@@ -10456,7 +10456,7 @@
     "freemiumLimitsIntro": "小蜗 मोफत आहे, परंतु मोफत आवृत्तीला मर्यादा आहेत ज्या तुमच्या अनुभवावर परिणाम करतात:",
     "downgradeLimitDelayNotRealTime": "5-7 सेकंद विलंब (रिअल-टाइम नाही)",
     "downgradeToFreemiumAction": "मोफत आवृत्तीवर जा",
-    "getFreeUnlimitedAccess": "Omi Pro मोफत मिळवा",
+    "getFreeUnlimitedAccess": "Pro मोफत मिळवा",
     "shareDataForTraining": "प्रशिक्षणासाठी डेटा सामायिक करा",
     "yourRequestUnderReview": "तुमची विनंती पुनरावलोकनाधीन आहे",
     "pinAsBaseline": "आधार म्हणून पिन करा",
@@ -10892,6 +10892,9 @@
     "appearanceDark": "गडद",
     "chatDiscardRecording": "टाकून द्या",
     "voiceQuestionNoSpeech": "ऐकू आले नाही — पुन्हा प्रयत्न करा",
+    "siriShortcutsAskPhrase": "Ask 小蜗",
+    "siriShortcutsQuestionPhrase": "Question for 小蜗",
+    "siriShortcutsSearchPhrase": "Search 小蜗",
     "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
     "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
     "sendToSupport": "Send to support",
@@ -11264,7 +11267,7 @@
     "chatAppsShowInAppOff": "बंद: तुम्हाला ते फक्त {app} मध्ये दिसतात.",
     "chatAppsProPerkText": "Telegram आणि iMessage वरून 小蜗 ला मेसेज करा",
     "chatAppsVoiceNotesSubtitle": "व्हॉइस नोट पाठवा आणि 小蜗 त्याला उत्तर देईल.",
-    "chatAppsPartOfPro": "चॅट अॅप्स Omi Pro चा भाग आहेत",
+    "chatAppsPartOfPro": "चॅट अॅप्स Pro चा भाग आहेत",
     "chatAppsMessagesApp": "संदेश",
     "chatAppsTelegramOtherDevice": "दुसऱ्या डिव्हाइसवर Telegram आहे?",
     "chatAppsHeroMessage": "Telegram किंवा iMessage वरून तुमच्या दिवसाबद्दल विचारा, आठवणी सेव्ह करा आणि कामे व्यवस्थापित करा. तुमचे चॅट तुम्ही वापरत असलेल्या अॅपमध्येच राहतात आणि तुम्ही काय बोललात ते 小蜗 सर्वत्र लक्षात ठेवते.",
@@ -11272,7 +11275,7 @@
     "chatAppsChannelsTitle": "चॅट अॅप्स",
     "chatAppsDoesAnswer": "तुमच्या संभाषणांबद्दल आणि आठवणींबद्दलच्या प्रश्नांची उत्तरे देते",
     "chatAppsChannelChats": "{app} चॅट",
-    "chatAppsIncludedWithPro": "OMI PRO सोबत समाविष्ट",
+    "chatAppsIncludedWithPro": "PRO सोबत समाविष्ट",
     "chatAppsLink": "लिंक",
     "chatAppsNeverMessagesOthers": "तुमच्या वतीने इतर लोकांना कधीही मेसेज करत नाही",
     "chatAppsNotConnectedTitle": "कनेक्ट केलेले नाही",
@@ -11317,7 +11320,7 @@
     "chatAppsShowInAppOn": "चालू: ते 小蜗 अॅपमध्ये फक्त-वाचनीय चॅट म्हणून दिसतात.",
     "chatAppsDisconnectChannel": "{app} डिस्कनेक्ट करा",
     "chatAppsTelegramStepStart": "小蜗 सोबतच्या तुमच्या चॅटमध्ये सुरू करा वर टॅप करा",
-    "chatAppsLocked": "Omi Pro आवश्यक",
+    "chatAppsLocked": "Pro आवश्यक",
     "chatAppsIMessageBody": "हाय 小蜗, लिंक कोड {code}",
     "chatAppsChatIn": "{app} मधील चॅट",
     "chatAppsContactsApp": "संपर्क",
@@ -11330,7 +11333,7 @@
     "chatAppsTextThisTo": "उघडले नाही? हे {address} वर पाठवा",
     "chatAppsLinkExpired": "ती लिंक कालबाह्य झाली. नवीन लिंकसाठी Telegram उघडा वर टॅप करा.",
     "chatAppsIMessageTo": "प्रति: 小蜗 · {address}",
-    "chatAppsOmiPro": "OMI PRO",
+    "chatAppsOmiPro": "PRO",
     "reviewProposalCloseTask": "“{task}” पूर्ण झाले म्हणून चिन्हांकित करायचे?",
     "reviewProposalRetireTask": "“{task}” हे काम काढायचे?",
     "reviewProposalMergePeople": "“{name}” आणि “{other}” एकच व्यक्ती आहेत का?",
@@ -11405,7 +11408,7 @@
     "syncDetailsAudioFiles": "ऑडिओ फाइल्स",
     "syncDetailsServerJobs": "सर्व्हर जॉब्स (पूर्ण / एकूण)",
     "syncDetailsCopy": "सपोर्टसाठी तपशील कॉपी करा",
-    "chatAppsChannelPlanRequired": "Omi Pro वर उपलब्ध",
+    "chatAppsChannelPlanRequired": "Pro वर उपलब्ध",
     "chatAppsAtCapacity": "{app} ची क्षमता पूर्ण झाली आहे",
     "chatAppsJoinWaitlist": "प्रतीक्षा यादीत सामील व्हा",
     "chatAppsOnWaitlist": "तुम्ही प्रतीक्षा यादीत आहात",
@@ -11556,7 +11559,7 @@
     "onDeviceTranscribeOnPhone": "या फोनवर ट्रान्सक्राइब करा",
     "onDeviceIncluded": "समाविष्ट",
     "onDeviceOptionChargingBody": "फोन चार्ज होत असताना चालते.",
-    "onDeviceUpgradeBody": "वक्ते वेगळे ओळखण्यासाठी आणि अधिक अचूकतेसाठी Omi Pro वर अपग्रेड करा",
+    "onDeviceUpgradeBody": "वक्ते वेगळे ओळखण्यासाठी आणि अधिक अचूकतेसाठी Pro वर अपग्रेड करा",
     "onDeviceAtCapFooter": "कोणत्याही प्रकारे काहीही गमावले जात नाही. तुम्ही हे सेटिंग्ज › प्रतिलेख मध्ये बदलू शकता.",
     "onDeviceStepOf": "पायरी {step}/{total}",
     "onDeviceSetupBody": "小蜗 एकदा स्पीच मॉडेल डाउनलोड करते. त्यानंतर तुमच्या रेकॉर्डिंग येथेच मजकुरात बदलतात, तुमच्या वापरात मोजल्याशिवाय.",
@@ -11599,24 +11602,24 @@
     "onDeviceTranscribedOnIphone": "या iPhone वर ट्रान्सक्राइब केले",
     "onDeviceTranscribedOnPhone": "या फोनवर ट्रान्सक्राइब केले",
     "onDeviceTranscribedSummarizedOnIphone": "या iPhone वर ट्रान्सक्राइब आणि सारांशित केले",
-    "onDeviceSummarizedByCloud": "Omi Cloud ने सारांशित केले",
+    "onDeviceSummarizedByCloud": "क्लाउड ने सारांशित केले",
     "onDeviceWhyPhoneTitle": "हे तुमच्या फोनवर का केले गेले",
     "onDeviceWhyLiveHoursUsed": "तुम्ही या महिन्याची मर्यादा गाठली, म्हणून 小蜗 ने हे तुमच्या फोनवर ट्रान्सक्राइब केले.",
     "onDeviceWhySavingLiveHours": "वापर वाचवण्यासाठी तुम्ही या फोनवर ट्रान्सक्राइब करणे निवडले.",
     "onDeviceWhySummaryOnPhone": "सारांशही या iPhone वरच लिहिला गेला.",
     "onDeviceWhyNoSummary": "तुम्ही सर्व काही या फोनवर ठेवता, म्हणून सारांश नाही.",
-    "onDeviceWhyCloudTitle": "हा सारांश Omi Cloud ने का लिहिला",
+    "onDeviceWhyCloudTitle": "हा सारांश क्लाउड ने का लिहिला",
     "onDeviceWhyCloudIphone": "हा iPhone स्वतः सारांश तयार करू शकत नाही (त्यासाठी iPhone 15 Pro किंवा नवीन आवश्यक आहे). ट्रान्सक्रिप्ट तुमच्या फोनवर तयार झाला आणि सारांशासाठी फक्त त्याचा मजकूर 小蜗 कडे पाठवला गेला. हे तुमच्या वापरात मोजले जात नाही.",
     "onDeviceWhyCloudPhone": "हा फोन स्वतः सारांश तयार करू शकत नाही. ट्रान्सक्रिप्ट तुमच्या फोनवर तयार झाला आणि सारांशासाठी फक्त त्याचा मजकूर 小蜗 कडे पाठवला गेला. हे तुमच्या वापरात मोजले जात नाही.",
-    "onDeviceRedoWithCloud": "Omi Cloud सह पुन्हा करा",
-    "onDeviceRedoHint": "वक्ते वेगळे ओळखण्यासाठी आणि अधिक अचूकतेसाठी Omi Pro वर अपग्रेड करा",
+    "onDeviceRedoWithCloud": "क्लाउड सह पुन्हा करा",
+    "onDeviceRedoHint": "वक्ते वेगळे ओळखण्यासाठी आणि अधिक अचूकतेसाठी Pro वर अपग्रेड करा",
     "onDeviceKeepEverything": "सर्व काही या फोनवर ठेवा",
     "onDeviceKeepEverythingSubtitle": "फक्त ट्रान्सक्रिप्ट, सारांश नाहीत",
     "onDeviceAfterLiveHours": "जेव्हा तुम्ही मर्यादा गाठता",
     "onDeviceWhen": "केव्हा",
     "onDeviceSummaries": "सारांश",
     "onDeviceSummariesOnIphone": "या iPhone वर",
-    "onDeviceSummariesCloud": "Omi Cloud द्वारे",
+    "onDeviceSummariesCloud": "क्लाउड द्वारे",
     "onDeviceSaveLiveHours": "नेहमी या फोनवर ट्रान्सक्राइब करा",
     "onDeviceSaveLiveHoursSubtitle": "तुमचा वापर वाचवते. वक्त्यांची लेबल नाहीत.",
     "onDeviceOnThisPhone": "या फोनवर",
@@ -12060,7 +12063,7 @@
     "freeMinutesResets": "{date} रोजी रीसेट",
     "freeCapTitle": "या महिन्याची {minutes} मिनिटे वापरली गेली आहेत",
     "freeCapBody": "小蜗 अजूनही रेकॉर्ड करत आहे. ट्रान्सक्रिप्शन कसे सुरू ठेवायचे ते निवडा.",
-    "omiProPlanName": "Omi Pro",
+    "omiProPlanName": "Pro",
     "freeCapProUnlimited": "अमर्यादित क्लाउड ट्रान्सक्रिप्शन",
     "freeCapProAccuracy": "सर्वोत्तम अचूकता",
     "freeCapProWaiting": "तुमची प्रतीक्षेतील रेकॉर्डिंग्ज ट्रान्सक्राइब करते",
@@ -12069,7 +12072,7 @@
     "getPro": "Pro मिळवा",
     "unlock": "अनलॉक करा",
     "transcribeWith": "याद्वारे ट्रान्सक्राइब करा",
-    "omiCloud": "小蜗 क्लाउड",
+    "omiCloud": "क्लाउड",
     "thisPhone": "हा फोन",
     "onDeviceReady": "तयार",
     "cloudMinutesLeft": "{left}/{limit} मिनिटे शिल्लक · {date} रोजी रीसेट",

@@ -490,7 +490,7 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
   }
 
   Future<void> _copyVersionInfo() async {
-    final versionPart = _buildNumber != null ? '小蜗 AI ${_version ?? ""} ($_buildNumber)' : '小蜗 AI ${_version ?? ""}';
+    final versionPart = _buildNumber != null ? '小蜗 ${_version ?? ""} ($_buildNumber)' : '小蜗 ${_version ?? ""}';
     final devicePart = _shortDeviceInfo ?? context.l10n.unknownDevice;
     await OmiClipboard.copy(context, '$versionPart — $devicePart');
   }

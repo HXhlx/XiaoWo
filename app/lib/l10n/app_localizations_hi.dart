@@ -2781,7 +2781,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get makeMyAppPublic => 'मेरे ऐप को सार्वजनिक बनाएं';
 
   @override
-  String get submitAppTermsAgreement => 'इस ऐप को सबमिट करके, मैं 小蜗 AI की सेवा की शर्तों और गोपनीयता नीति से सहमत हूं';
+  String get submitAppTermsAgreement => 'इस ऐप को सबमिट करके, मैं 小蜗 की सेवा की शर्तों और गोपनीयता नीति से सहमत हूं';
 
   @override
   String get submitApp => 'ऐप सबमिट करें';
@@ -2826,7 +2826,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'यह ऐप आपके डेटा तक पहुंच बनाएगा। 小蜗 AI इस बात के लिए जिम्मेदार नहीं है कि इस ऐप द्वारा आपके डेटा का उपयोग, संशोधन या हटाया कैसे जाता है';
+      'यह ऐप आपके डेटा तक पहुंच बनाएगा। 小蜗 इस बात के लिए जिम्मेदार नहीं है कि इस ऐप द्वारा आपके डेटा का उपयोग, संशोधन या हटाया कैसे जाता है';
 
   @override
   String get installApp => 'ऐप इंस्टॉल करें';
@@ -3169,7 +3169,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pro => 'प्रो';
 
   @override
-  String get upgradeToPro => 'Omi Pro में अपग्रेड करें';
+  String get upgradeToPro => 'Pro में अपग्रेड करें';
 
   @override
   String get getOmiDevice => 'सहायता और दस्तावेज़';
@@ -4284,14 +4284,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get getOmiUnlimitedFree =>
-      'AI मॉडल को प्रशिक्षित करने के लिए अपना डेटा योगदान करके मुफ्त में Omi Pro प्राप्त करें।';
+      'AI मॉडल को प्रशिक्षित करने के लिए अपना डेटा योगदान करके मुफ्त में Pro प्राप्त करें।';
 
   @override
   String get trainingDataBullets =>
       '• आपका डेटा AI मॉडल को बेहतर बनाने में मदद करता है\n• केवल गैर-संवेदनशील डेटा साझा किया जाता है';
 
   @override
-  String get learnMoreAtOmiTraining => 'xiaowozhushou.icu/training पर और जानें';
+  String get learnMoreAtOmiTraining => 'हमारी गोपनीयता नीति पढ़ें';
 
   @override
   String get agreeToContributeData => 'मैं AI प्रशिक्षण के लिए अपना डेटा योगदान करने को समझता/समझती हूं और सहमत हूं';
@@ -5217,7 +5217,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'शुरू करने के लिए ऊपर स्वाइप करें';
 
   @override
-  String get wrappedShareText => 'मेरा 2025, 小蜗 द्वारा याद किया गया ✨ xiaowozhushou.icu/wrapped';
+  String get wrappedShareText => 'मेरा 2025, 小蜗 द्वारा याद किया गया ✨';
 
   @override
   String get wrappedFailedToShare => 'शेयर करने में विफल। कृपया पुनः प्रयास करें।';
@@ -5794,7 +5794,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get batteryUsageHigher => 'बैटरी उपयोग क्लाउड ट्रांसक्रिप्शन से अधिक होगा।';
 
   @override
-  String get considerOmiCloud => 'बेहतर प्रदर्शन के लिए Omi Cloud का उपयोग करने पर विचार करें।';
+  String get considerOmiCloud => 'बेहतर प्रदर्शन के लिए क्लाउड का उपयोग करने पर विचार करें।';
 
   @override
   String get highResourceUsage => 'उच्च संसाधन उपयोग';
@@ -9699,7 +9699,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get downgradeToFreemiumAction => 'मुफ़्त संस्करण पर जाएँ';
 
   @override
-  String get getFreeUnlimitedAccess => 'Omi Pro मुफ़्त पाएँ';
+  String get getFreeUnlimitedAccess => 'Pro मुफ़्त पाएँ';
 
   @override
   String get shareDataForTraining => 'प्रशिक्षण के लिए डेटा साझा करें';
@@ -11228,6 +11228,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'समझ नहीं आया — फिर से कोशिश करें';
 
   @override
+  String get siriShortcutsAskPhrase => 'Ask 小蜗';
+
+  @override
+  String get siriShortcutsQuestionPhrase => 'Question for 小蜗';
+
+  @override
+  String get siriShortcutsSearchPhrase => 'Search 小蜗';
+
+  @override
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
@@ -12687,7 +12696,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatAppsVoiceNotesSubtitle => 'वॉइस नोट भेजें और 小蜗 उसका जवाब देगा।';
 
   @override
-  String get chatAppsPartOfPro => 'चैट ऐप्स Omi Pro का हिस्सा हैं';
+  String get chatAppsPartOfPro => 'चैट ऐप्स Pro का हिस्सा हैं';
 
   @override
   String get chatAppsMessagesApp => 'संदेश';
@@ -12714,7 +12723,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get chatAppsIncludedWithPro => 'OMI PRO के साथ शामिल';
+  String get chatAppsIncludedWithPro => 'PRO के साथ शामिल';
 
   @override
   String get chatAppsLink => 'लिंक';
@@ -12864,7 +12873,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatAppsTelegramStepStart => '小蜗 के साथ अपनी चैट में शुरू करें पर टैप करें';
 
   @override
-  String get chatAppsLocked => 'Omi Pro ज़रूरी है';
+  String get chatAppsLocked => 'Pro ज़रूरी है';
 
   @override
   String chatAppsIMessageBody(String code) {
@@ -12911,7 +12920,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get chatAppsOmiPro => 'OMI PRO';
+  String get chatAppsOmiPro => 'PRO';
 
   @override
   String reviewProposalCloseTask(String task) {
@@ -13181,7 +13190,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get syncDetailsCopy => 'सपोर्ट के लिए विवरण कॉपी करें';
 
   @override
-  String get chatAppsChannelPlanRequired => 'Omi Pro पर उपलब्ध';
+  String get chatAppsChannelPlanRequired => 'Pro पर उपलब्ध';
 
   @override
   String chatAppsAtCapacity(String app) {
@@ -13678,7 +13687,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get onDeviceOptionChargingBody => 'फ़ोन चार्ज होते समय चलता है।';
 
   @override
-  String get onDeviceUpgradeBody => 'वक्ताओं को अलग पहचानने और अधिक सटीकता के लिए Omi Pro में अपग्रेड करें';
+  String get onDeviceUpgradeBody => 'वक्ताओं को अलग पहचानने और अधिक सटीकता के लिए Pro में अपग्रेड करें';
 
   @override
   String get onDeviceAtCapFooter =>
@@ -13832,7 +13841,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get onDeviceTranscribedSummarizedOnIphone => 'इस iPhone पर ट्रांसक्राइब और सारांशित किया गया';
 
   @override
-  String get onDeviceSummarizedByCloud => 'Omi Cloud द्वारा सारांशित';
+  String get onDeviceSummarizedByCloud => 'क्लाउड द्वारा सारांशित';
 
   @override
   String get onDeviceWhyPhoneTitle => 'यह आपके फ़ोन पर क्यों हुआ';
@@ -13851,7 +13860,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get onDeviceWhyNoSummary => 'आप सब कुछ इसी फ़ोन पर रखते हैं, इसलिए कोई सारांश नहीं है।';
 
   @override
-  String get onDeviceWhyCloudTitle => 'Omi Cloud ने यह सारांश क्यों लिखा';
+  String get onDeviceWhyCloudTitle => 'क्लाउड ने यह सारांश क्यों लिखा';
 
   @override
   String get onDeviceWhyCloudIphone =>
@@ -13862,10 +13871,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह फ़ोन खुद सारांश नहीं बना सकता। ट्रांसक्रिप्ट आपके फ़ोन पर बना, और सारांश के लिए सिर्फ़ उसका टेक्स्ट 小蜗 को भेजा गया। यह आपके उपयोग में नहीं गिना जाता।';
 
   @override
-  String get onDeviceRedoWithCloud => 'Omi Cloud से दोबारा करें';
+  String get onDeviceRedoWithCloud => 'क्लाउड से दोबारा करें';
 
   @override
-  String get onDeviceRedoHint => 'वक्ताओं को अलग पहचानने और अधिक सटीकता के लिए Omi Pro में अपग्रेड करें';
+  String get onDeviceRedoHint => 'वक्ताओं को अलग पहचानने और अधिक सटीकता के लिए Pro में अपग्रेड करें';
 
   @override
   String get onDeviceKeepEverything => 'सब कुछ इसी फ़ोन पर रखें';
@@ -13886,7 +13895,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get onDeviceSummariesOnIphone => 'इस iPhone पर';
 
   @override
-  String get onDeviceSummariesCloud => 'Omi Cloud द्वारा';
+  String get onDeviceSummariesCloud => 'क्लाउड द्वारा';
 
   @override
   String get onDeviceSaveLiveHours => 'हमेशा इसी फ़ोन पर ट्रांसक्राइब करें';
@@ -15142,7 +15151,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get freeCapBody => '小蜗 अभी भी रिकॉर्ड कर रहा है। चुनें कि ट्रांसक्रिप्शन कैसे जारी रखें।';
 
   @override
-  String get omiProPlanName => 'Omi Pro';
+  String get omiProPlanName => 'Pro';
 
   @override
   String get freeCapProUnlimited => 'असीमित क्लाउड ट्रांसक्रिप्शन';
@@ -15169,7 +15178,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get transcribeWith => 'इससे ट्रांसक्राइब करें';
 
   @override
-  String get omiCloud => '小蜗 क्लाउड';
+  String get omiCloud => 'क्लाउड';
 
   @override
   String get thisPhone => 'यह फ़ोन';

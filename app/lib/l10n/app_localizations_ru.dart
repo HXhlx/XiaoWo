@@ -2812,7 +2812,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get submitAppTermsAgreement =>
-      'Отправляя это приложение, я принимаю Условия использования и Политику конфиденциальности 小蜗 AI';
+      'Отправляя это приложение, я принимаю Условия использования и Политику конфиденциальности 小蜗';
 
   @override
   String get submitApp => 'Отправить приложение';
@@ -2857,7 +2857,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'Это приложение получит доступ к вашим данным. 小蜗 AI не несет ответственности за то, как ваши данные используются, изменяются или удаляются этим приложением';
+      'Это приложение получит доступ к вашим данным. 小蜗 не несет ответственности за то, как ваши данные используются, изменяются или удаляются этим приложением';
 
   @override
   String get installApp => 'Установить приложение';
@@ -3201,7 +3201,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pro => 'Pro';
 
   @override
-  String get upgradeToPro => 'Обновить до Omi Pro';
+  String get upgradeToPro => 'Обновить до Pro';
 
   @override
   String get getOmiDevice => 'Справка и документация';
@@ -3997,7 +3997,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dataAccessNoticeDescription =>
-      'Это приложение получит доступ к вашим данным. 小蜗 AI не несет ответственности за то, как ваши данные используются, изменяются или удаляются этим приложением';
+      'Это приложение получит доступ к вашим данным. 小蜗 не несет ответственности за то, как ваши данные используются, изменяются или удаляются этим приложением';
 
   @override
   String get copyUrl => 'Копировать URL';
@@ -4319,14 +4319,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get trainingDataProgram => 'Программа данных для обучения';
 
   @override
-  String get getOmiUnlimitedFree => 'Получите Omi Pro бесплатно, предоставив свои данные для обучения моделей ИИ.';
+  String get getOmiUnlimitedFree => 'Получите Pro бесплатно, предоставив свои данные для обучения моделей ИИ.';
 
   @override
   String get trainingDataBullets =>
       '• Ваши данные помогают улучшать модели ИИ\n• Передаются только нечувствительные данные';
 
   @override
-  String get learnMoreAtOmiTraining => 'Узнайте больше на xiaowozhushou.icu/training';
+  String get learnMoreAtOmiTraining => 'Прочитайте Политику конфиденциальности';
 
   @override
   String get agreeToContributeData => 'Я понимаю и соглашаюсь предоставить свои данные для обучения ИИ';
@@ -5251,7 +5251,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Свайпни вверх, чтобы начать';
 
   @override
-  String get wrappedShareText => 'Мой 2025, сохранённый 小蜗 ✨ xiaowozhushou.icu/wrapped';
+  String get wrappedShareText => 'Мой 2025, сохранённый 小蜗 ✨';
 
   @override
   String get wrappedFailedToShare => 'Не удалось поделиться. Пожалуйста, попробуйте снова.';
@@ -5829,7 +5829,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get batteryUsageHigher => 'Расход батареи будет выше, чем при облачной транскрипции.';
 
   @override
-  String get considerOmiCloud => 'Рассмотрите использование Omi Cloud для лучшей производительности.';
+  String get considerOmiCloud => 'Рассмотрите использование облака для лучшей производительности.';
 
   @override
   String get highResourceUsage => 'Высокое использование ресурсов';
@@ -9754,7 +9754,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get downgradeToFreemiumAction => 'Перейти на бесплатную версию';
 
   @override
-  String get getFreeUnlimitedAccess => 'Получите Omi Pro бесплатно';
+  String get getFreeUnlimitedAccess => 'Получите Pro бесплатно';
 
   @override
   String get shareDataForTraining => 'Поделиться данными для обучения';
@@ -11288,6 +11288,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'Не удалось расслышать — попробуйте ещё раз';
 
   @override
+  String get siriShortcutsAskPhrase => 'Ask 小蜗';
+
+  @override
+  String get siriShortcutsQuestionPhrase => 'Question for 小蜗';
+
+  @override
+  String get siriShortcutsSearchPhrase => 'Search 小蜗';
+
+  @override
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
@@ -12749,7 +12758,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatAppsVoiceNotesSubtitle => 'Отправьте голосовое сообщение, и 小蜗 ответит на него.';
 
   @override
-  String get chatAppsPartOfPro => 'Чат-приложения входят в Omi Pro';
+  String get chatAppsPartOfPro => 'Чат-приложения входят в Pro';
 
   @override
   String get chatAppsMessagesApp => 'Сообщения';
@@ -12776,7 +12785,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get chatAppsIncludedWithPro => 'ВХОДИТ В OMI PRO';
+  String get chatAppsIncludedWithPro => 'ВХОДИТ В PRO';
 
   @override
   String get chatAppsLink => 'Ссылка';
@@ -12927,7 +12936,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatAppsTelegramStepStart => 'Нажмите «Запустить» в чате с 小蜗';
 
   @override
-  String get chatAppsLocked => 'Требуется Omi Pro';
+  String get chatAppsLocked => 'Требуется Pro';
 
   @override
   String chatAppsIMessageBody(String code) {
@@ -12974,7 +12983,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get chatAppsOmiPro => 'OMI PRO';
+  String get chatAppsOmiPro => 'PRO';
 
   @override
   String reviewProposalCloseTask(String task) {
@@ -13244,7 +13253,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get syncDetailsCopy => 'Скопировать данные для поддержки';
 
   @override
-  String get chatAppsChannelPlanRequired => 'Доступно в Omi Pro';
+  String get chatAppsChannelPlanRequired => 'Доступно в Pro';
 
   @override
   String chatAppsAtCapacity(String app) {
@@ -13742,7 +13751,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onDeviceOptionChargingBody => 'Работает, пока телефон заряжается.';
 
   @override
-  String get onDeviceUpgradeBody => 'Перейдите на Omi Pro для разделения говорящих и большей точности';
+  String get onDeviceUpgradeBody => 'Перейдите на Pro для разделения говорящих и большей точности';
 
   @override
   String get onDeviceAtCapFooter =>
@@ -13895,7 +13904,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onDeviceTranscribedSummarizedOnIphone => 'Расшифровка и резюме созданы на этом iPhone';
 
   @override
-  String get onDeviceSummarizedByCloud => 'Резюме создано Omi Cloud';
+  String get onDeviceSummarizedByCloud => 'Резюме создано в облаке';
 
   @override
   String get onDeviceWhyPhoneTitle => 'Почему это сделано на телефоне';
@@ -13914,7 +13923,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onDeviceWhyNoSummary => 'Вы храните всё на этом телефоне, поэтому резюме нет.';
 
   @override
-  String get onDeviceWhyCloudTitle => 'Почему резюме создал Omi Cloud';
+  String get onDeviceWhyCloudTitle => 'Почему это резюме создано в облаке';
 
   @override
   String get onDeviceWhyCloudIphone =>
@@ -13925,10 +13934,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Этот телефон не может сам создавать резюме. Расшифровка сделана на вашем телефоне, и в 小蜗 для резюме отправлен только её текст. Это не учитывается в использовании.';
 
   @override
-  String get onDeviceRedoWithCloud => 'Переделать в Omi Cloud';
+  String get onDeviceRedoWithCloud => 'Переделать в облаке';
 
   @override
-  String get onDeviceRedoHint => 'Перейдите на Omi Pro для разделения говорящих и большей точности';
+  String get onDeviceRedoHint => 'Перейдите на Pro для разделения говорящих и большей точности';
 
   @override
   String get onDeviceKeepEverything => 'Хранить всё на этом телефоне';
@@ -13949,7 +13958,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onDeviceSummariesOnIphone => 'На этом iPhone';
 
   @override
-  String get onDeviceSummariesCloud => 'В Omi Cloud';
+  String get onDeviceSummariesCloud => 'В облаке';
 
   @override
   String get onDeviceSaveLiveHours => 'Всегда расшифровывать на этом телефоне';
@@ -15208,7 +15217,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get freeCapBody => '小蜗 продолжает запись. Выберите, как продолжить расшифровку.';
 
   @override
-  String get omiProPlanName => 'Omi Pro';
+  String get omiProPlanName => 'Pro';
 
   @override
   String get freeCapProUnlimited => 'Неограниченная облачная расшифровка';
@@ -15235,7 +15244,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get transcribeWith => 'Расшифровка через';
 
   @override
-  String get omiCloud => 'Облако 小蜗';
+  String get omiCloud => 'Облако';
 
   @override
   String get thisPhone => 'Этот телефон';

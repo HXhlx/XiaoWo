@@ -2802,7 +2802,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get submitAppTermsAgreement =>
-      'Selle rakenduse esitamisega nõustun 小蜗 AI teenuse tingimuste ja privaatsuspoliitikaga';
+      'Selle rakenduse esitamisega nõustun 小蜗 teenuse tingimuste ja privaatsuspoliitikaga';
 
   @override
   String get submitApp => 'Esita rakendus';
@@ -2847,7 +2847,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'See rakendus pääseb ligi teie andmetele. 小蜗 AI ei vastuta selle eest, kuidas see rakendus teie andmeid kasutab, muudab või kustutab';
+      'See rakendus pääseb ligi teie andmetele. 小蜗 ei vastuta selle eest, kuidas see rakendus teie andmeid kasutab, muudab või kustutab';
 
   @override
   String get installApp => 'Installi rakendus';
@@ -3191,7 +3191,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get pro => 'Pro';
 
   @override
-  String get upgradeToPro => 'Uuenda Omi Pro-le';
+  String get upgradeToPro => 'Uuenda Pro-le';
 
   @override
   String get getOmiDevice => 'Abi ja dokumentatsioon';
@@ -3986,7 +3986,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get dataAccessNoticeDescription =>
-      'See rakendus pääseb ligi teie andmetele. 小蜗 AI ei vastuta selle eest, kuidas teie andmeid kasutatakse.';
+      'See rakendus pääseb ligi teie andmetele. 小蜗 ei vastuta selle eest, kuidas teie andmeid kasutatakse.';
 
   @override
   String get copyUrl => 'Kopeeri URL';
@@ -4305,14 +4305,14 @@ class AppLocalizationsEt extends AppLocalizations {
   String get trainingDataProgram => 'Treeningandmete programm';
 
   @override
-  String get getOmiUnlimitedFree => 'Saage Omi Pro tasuta, panustades oma andmetega AI mudelite treenimisse.';
+  String get getOmiUnlimitedFree => 'Saage Pro tasuta, panustades oma andmetega AI mudelite treenimisse.';
 
   @override
   String get trainingDataBullets =>
       '• Sinu andmed aitavad parandada AI mudeleid\n• Jagatakse ainult mittetundlikke andmeid';
 
   @override
-  String get learnMoreAtOmiTraining => 'Lisateave xiaowozhushou.icu/training';
+  String get learnMoreAtOmiTraining => 'Lugege privaatsuspoliitikat';
 
   @override
   String get agreeToContributeData => 'Ma mõistan ja nõustun panustama oma andmetega AI treenimisse';
@@ -5236,7 +5236,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Pühkige üles alustamiseks';
 
   @override
-  String get wrappedShareText => 'Minu 2025, jäädvustatud 小蜗 poolt ✨ xiaowozhushou.icu/wrapped';
+  String get wrappedShareText => 'Minu 2025, jäädvustatud 小蜗 poolt ✨';
 
   @override
   String get wrappedFailedToShare => 'Jagamine ebaõnnestus. Palun proovige uuesti.';
@@ -5812,7 +5812,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get batteryUsageHigher => 'Akukasutus on suurem kui pilves transkriptsiooni puhul.';
 
   @override
-  String get considerOmiCloud => 'Kaaluge parema jõudluse saavutamiseks Omi Cloudi kasutamist.';
+  String get considerOmiCloud => 'Kaaluge parema jõudluse saavutamiseks pilve kasutamist.';
 
   @override
   String get highResourceUsage => 'Suur ressursikasutus';
@@ -9709,7 +9709,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get downgradeToFreemiumAction => 'Mine üle tasuta versioonile';
 
   @override
-  String get getFreeUnlimitedAccess => 'Saa Omi Pro tasuta';
+  String get getFreeUnlimitedAccess => 'Saa Pro tasuta';
 
   @override
   String get shareDataForTraining => 'Jaga andmeid treenimiseks';
@@ -11240,6 +11240,15 @@ class AppLocalizationsEt extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'Ma ei saanud aru — proovige uuesti';
 
   @override
+  String get siriShortcutsAskPhrase => 'Ask 小蜗';
+
+  @override
+  String get siriShortcutsQuestionPhrase => 'Question for 小蜗';
+
+  @override
+  String get siriShortcutsSearchPhrase => 'Search 小蜗';
+
+  @override
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
@@ -12701,7 +12710,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get chatAppsVoiceNotesSubtitle => 'Saada häälsõnum ja 小蜗 vastab sellele.';
 
   @override
-  String get chatAppsPartOfPro => 'Vestlusrakendused kuuluvad Omi Pro juurde';
+  String get chatAppsPartOfPro => 'Vestlusrakendused kuuluvad Pro juurde';
 
   @override
   String get chatAppsMessagesApp => 'Sõnumid';
@@ -12728,7 +12737,7 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get chatAppsIncludedWithPro => 'KUULUB OMI PRO JUURDE';
+  String get chatAppsIncludedWithPro => 'KUULUB PRO JUURDE';
 
   @override
   String get chatAppsLink => 'Link';
@@ -12878,7 +12887,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get chatAppsTelegramStepStart => 'Puuduta oma vestluses 小蜗ga nuppu Alusta';
 
   @override
-  String get chatAppsLocked => 'Nõuab Omi Pro';
+  String get chatAppsLocked => 'Nõuab Pro';
 
   @override
   String chatAppsIMessageBody(String code) {
@@ -12925,7 +12934,7 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get chatAppsOmiPro => 'OMI PRO';
+  String get chatAppsOmiPro => 'PRO';
 
   @override
   String reviewProposalCloseTask(String task) {
@@ -13194,7 +13203,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get syncDetailsCopy => 'Kopeeri üksikasjad klienditoele';
 
   @override
-  String get chatAppsChannelPlanRequired => 'Saadaval paketiga Omi Pro';
+  String get chatAppsChannelPlanRequired => 'Saadaval paketiga Pro';
 
   @override
   String chatAppsAtCapacity(String app) {
@@ -13691,7 +13700,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceOptionChargingBody => 'Töötab, kui telefon laeb.';
 
   @override
-  String get onDeviceUpgradeBody => 'Mine üle Omi Pro-le kõnelejate eristamiseks ja suurema täpsuse saamiseks';
+  String get onDeviceUpgradeBody => 'Mine üle Pro-le kõnelejate eristamiseks ja suurema täpsuse saamiseks';
 
   @override
   String get onDeviceAtCapFooter =>
@@ -13844,7 +13853,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceTranscribedSummarizedOnIphone => 'Transkribeeritud ja kokku võetud selles iPhone\'is';
 
   @override
-  String get onDeviceSummarizedByCloud => 'Kokku võtnud Omi Cloud';
+  String get onDeviceSummarizedByCloud => 'Kokku võtnud pilv';
 
   @override
   String get onDeviceWhyPhoneTitle => 'Miks seda tehti teie telefonis';
@@ -13862,7 +13871,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceWhyNoSummary => 'Hoiate kõike selles telefonis, seega kokkuvõtet pole.';
 
   @override
-  String get onDeviceWhyCloudTitle => 'Miks Omi Cloud selle kokkuvõtte koostas';
+  String get onDeviceWhyCloudTitle => 'Miks pilv selle kokkuvõtte koostas';
 
   @override
   String get onDeviceWhyCloudIphone =>
@@ -13873,10 +13882,10 @@ class AppLocalizationsEt extends AppLocalizations {
       'See telefon ei suuda ise kokkuvõtteid teha. Transkriptsioon tehti teie telefonis ja kokkuvõtte jaoks saadeti 小蜗le ainult selle tekst. See ei lähe sinu kasutuse hulka.';
 
   @override
-  String get onDeviceRedoWithCloud => 'Tee uuesti Omi Cloudiga';
+  String get onDeviceRedoWithCloud => 'Tee uuesti pilvega';
 
   @override
-  String get onDeviceRedoHint => 'Mine üle Omi Pro-le kõnelejate eristamiseks ja suurema täpsuse saamiseks';
+  String get onDeviceRedoHint => 'Mine üle Pro-le kõnelejate eristamiseks ja suurema täpsuse saamiseks';
 
   @override
   String get onDeviceKeepEverything => 'Hoia kõike selles telefonis';
@@ -13897,7 +13906,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get onDeviceSummariesOnIphone => 'Selles iPhone\'is';
 
   @override
-  String get onDeviceSummariesCloud => 'Omi Cloudi abil';
+  String get onDeviceSummariesCloud => 'Pilve abil';
 
   @override
   String get onDeviceSaveLiveHours => 'Transkribeeri alati selles telefonis';
@@ -15154,7 +15163,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get freeCapBody => '小蜗 salvestab edasi. Vali, kuidas transkribeerimist jätkata.';
 
   @override
-  String get omiProPlanName => 'Omi Pro';
+  String get omiProPlanName => 'Pro';
 
   @override
   String get freeCapProUnlimited => 'Piiramatu pilvetranskriptsioon';
@@ -15181,7 +15190,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get transcribeWith => 'Transkribeeri';
 
   @override
-  String get omiCloud => '小蜗 pilv';
+  String get omiCloud => 'Pilv';
 
   @override
   String get thisPhone => 'See telefon';

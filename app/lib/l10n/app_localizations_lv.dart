@@ -2812,7 +2812,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get submitAppTermsAgreement =>
-      'Iesniedzot šo lietotni, es piekrītu 小蜗 AI pakalpojumu sniegšanas noteikumiem un privātuma politikai';
+      'Iesniedzot šo lietotni, es piekrītu 小蜗 pakalpojumu sniegšanas noteikumiem un privātuma politikai';
 
   @override
   String get submitApp => 'Iesniegt lietotni';
@@ -2857,7 +2857,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'Šī lietotne piekļūs jūsu datiem. 小蜗 AI nav atbildīgs par to, kā šī lietotne izmanto, modificē vai dzēš jūsu datus';
+      'Šī lietotne piekļūs jūsu datiem. 小蜗 nav atbildīgs par to, kā šī lietotne izmanto, modificē vai dzēš jūsu datus';
 
   @override
   String get installApp => 'Instalēt lietotni';
@@ -3201,7 +3201,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pro => 'Pro';
 
   @override
-  String get upgradeToPro => 'Jaunināt uz Omi Pro';
+  String get upgradeToPro => 'Jaunināt uz Pro';
 
   @override
   String get getOmiDevice => 'Palīdzība un dokumentācija';
@@ -3998,7 +3998,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get dataAccessNoticeDescription =>
-      'Šī lietotne piekļūs jūsu datiem. 小蜗 AI nav atbildīgs par to, kā jūsu datus izmanto, modificē vai dzēš šī lietotne';
+      'Šī lietotne piekļūs jūsu datiem. 小蜗 nav atbildīgs par to, kā jūsu datus izmanto, modificē vai dzēš šī lietotne';
 
   @override
   String get copyUrl => 'Kopēt URL';
@@ -4318,13 +4318,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get trainingDataProgram => 'Apmācības datu programma';
 
   @override
-  String get getOmiUnlimitedFree => 'Iegūstiet Omi Pro bez maksas, sniedzot savus datus AI modeļu apmācībai.';
+  String get getOmiUnlimitedFree => 'Iegūstiet Pro bez maksas, sniedzot savus datus AI modeļu apmācībai.';
 
   @override
   String get trainingDataBullets => '• Jūsu dati palīdz uzlabot AI modeļus\n• Tiek kopīgoti tikai nejutīgi dati';
 
   @override
-  String get learnMoreAtOmiTraining => 'Uzziniet vairāk vietnē xiaowozhushou.icu/training';
+  String get learnMoreAtOmiTraining => 'Lasiet privātuma politiku';
 
   @override
   String get agreeToContributeData => 'Es saprotu un piekrītu sniegt savus datus AI apmācībai';
@@ -5248,7 +5248,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Velciet uz augšu, lai sāktu';
 
   @override
-  String get wrappedShareText => 'Mans 2025, atcerējies 小蜗 ✨ xiaowozhushou.icu/wrapped';
+  String get wrappedShareText => 'Mans 2025, atcerējies 小蜗 ✨';
 
   @override
   String get wrappedFailedToShare => 'Kopīgošana neizdevās. Lūdzu, mēģiniet vēlreiz.';
@@ -5828,7 +5828,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get batteryUsageHigher => 'Akumulatora patēriņš būs lielāks nekā mākoņa transkripcijā.';
 
   @override
-  String get considerOmiCloud => 'Apsveriet Omi Cloud izmantošanu labākai veiktspējai.';
+  String get considerOmiCloud => 'Apsveriet mākoņa izmantošanu labākai veiktspējai.';
 
   @override
   String get highResourceUsage => 'Augsts resursu patēriņš';
@@ -9745,7 +9745,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get downgradeToFreemiumAction => 'Pāriet uz bezmaksas versiju';
 
   @override
-  String get getFreeUnlimitedAccess => 'Iegūstiet Omi Pro bez maksas';
+  String get getFreeUnlimitedAccess => 'Iegūstiet Pro bez maksas';
 
   @override
   String get shareDataForTraining => 'Kopīgot datus apmācībai';
@@ -11278,6 +11278,15 @@ class AppLocalizationsLv extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'Nesadzirdēju — mēģiniet vēlreiz';
 
   @override
+  String get siriShortcutsAskPhrase => 'Ask 小蜗';
+
+  @override
+  String get siriShortcutsQuestionPhrase => 'Question for 小蜗';
+
+  @override
+  String get siriShortcutsSearchPhrase => 'Search 小蜗';
+
+  @override
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
@@ -12738,7 +12747,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get chatAppsVoiceNotesSubtitle => 'Nosūtiet balss ziņu, un 小蜗 uz to atbildēs.';
 
   @override
-  String get chatAppsPartOfPro => 'Tērzēšanas lietotnes ir daļa no Omi Pro';
+  String get chatAppsPartOfPro => 'Tērzēšanas lietotnes ir daļa no Pro';
 
   @override
   String get chatAppsMessagesApp => 'Ziņas';
@@ -12765,7 +12774,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get chatAppsIncludedWithPro => 'IEKĻAUTS OMI PRO';
+  String get chatAppsIncludedWithPro => 'IEKĻAUTS PRO';
 
   @override
   String get chatAppsLink => 'Saite';
@@ -12915,7 +12924,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get chatAppsTelegramStepStart => 'Sarunā ar 小蜗 pieskarieties Sākt';
 
   @override
-  String get chatAppsLocked => 'Nepieciešams Omi Pro';
+  String get chatAppsLocked => 'Nepieciešams Pro';
 
   @override
   String chatAppsIMessageBody(String code) {
@@ -12963,7 +12972,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get chatAppsOmiPro => 'OMI PRO';
+  String get chatAppsOmiPro => 'PRO';
 
   @override
   String reviewProposalCloseTask(String task) {
@@ -13233,7 +13242,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get syncDetailsCopy => 'Kopēt informāciju atbalstam';
 
   @override
-  String get chatAppsChannelPlanRequired => 'Pieejams ar Omi Pro';
+  String get chatAppsChannelPlanRequired => 'Pieejams ar Pro';
 
   @override
   String chatAppsAtCapacity(String app) {
@@ -13733,7 +13742,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceOptionChargingBody => 'Darbojas, kamēr tālrunis uzlādējas.';
 
   @override
-  String get onDeviceUpgradeBody => 'Pārejiet uz Omi Pro runātāju nošķiršanai un augstākai precizitātei';
+  String get onDeviceUpgradeBody => 'Pārejiet uz Pro runātāju nošķiršanai un augstākai precizitātei';
 
   @override
   String get onDeviceAtCapFooter => 'Nekas netiek zaudēts. To var mainīt sadaļā Iestatījumi › Transkripcija.';
@@ -13885,7 +13894,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceTranscribedSummarizedOnIphone => 'Transkribēts un apkopots šajā iPhone';
 
   @override
-  String get onDeviceSummarizedByCloud => 'Apkopoja Omi Cloud';
+  String get onDeviceSummarizedByCloud => 'Apkopoja mākonis';
 
   @override
   String get onDeviceWhyPhoneTitle => 'Kāpēc tas tika veikts jūsu tālrunī';
@@ -13903,7 +13912,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceWhyNoSummary => 'Jūs visu glabājat šajā tālrunī, tāpēc kopsavilkuma nav.';
 
   @override
-  String get onDeviceWhyCloudTitle => 'Kāpēc šo kopsavilkumu uzrakstīja Omi Cloud';
+  String get onDeviceWhyCloudTitle => 'Kāpēc šo kopsavilkumu uzrakstīja mākonis';
 
   @override
   String get onDeviceWhyCloudIphone =>
@@ -13914,10 +13923,10 @@ class AppLocalizationsLv extends AppLocalizations {
       'Šis tālrunis pats nevar izveidot kopsavilkumu. Transkripcija tika izveidota jūsu tālrunī, un uz 小蜗 kopsavilkumam tika nosūtīts tikai tās teksts. Tas netiek ieskaitīts lietojumā.';
 
   @override
-  String get onDeviceRedoWithCloud => 'Pārtaisīt ar Omi Cloud';
+  String get onDeviceRedoWithCloud => 'Pārtaisīt mākonī';
 
   @override
-  String get onDeviceRedoHint => 'Pārejiet uz Omi Pro runātāju nošķiršanai un augstākai precizitātei';
+  String get onDeviceRedoHint => 'Pārejiet uz Pro runātāju nošķiršanai un augstākai precizitātei';
 
   @override
   String get onDeviceKeepEverything => 'Glabāt visu šajā tālrunī';
@@ -13938,7 +13947,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get onDeviceSummariesOnIphone => 'Šajā iPhone';
 
   @override
-  String get onDeviceSummariesCloud => 'Ar Omi Cloud';
+  String get onDeviceSummariesCloud => 'Ar mākoni';
 
   @override
   String get onDeviceSaveLiveHours => 'Vienmēr transkribēt šajā tālrunī';
@@ -15197,7 +15206,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get freeCapBody => '小蜗 joprojām ieraksta. Izvēlieties, kā turpināt transkribēšanu.';
 
   @override
-  String get omiProPlanName => 'Omi Pro';
+  String get omiProPlanName => 'Pro';
 
   @override
   String get freeCapProUnlimited => 'Neierobežota mākoņa transkripcija';
@@ -15224,7 +15233,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get transcribeWith => 'Transkribēt ar';
 
   @override
-  String get omiCloud => '小蜗 mākonis';
+  String get omiCloud => 'Mākonis';
 
   @override
   String get thisPhone => 'Šis tālrunis';

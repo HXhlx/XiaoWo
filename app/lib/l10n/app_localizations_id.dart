@@ -2806,7 +2806,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get submitAppTermsAgreement =>
-      'Dengan mengirimkan aplikasi ini, saya menyetujui Ketentuan Layanan dan Kebijakan Privasi 小蜗 AI';
+      'Dengan mengirimkan aplikasi ini, saya menyetujui Ketentuan Layanan dan Kebijakan Privasi 小蜗';
 
   @override
   String get submitApp => 'Kirim Aplikasi';
@@ -2851,7 +2851,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'Aplikasi ini akan mengakses data Anda. 小蜗 AI tidak bertanggung jawab atas bagaimana data Anda digunakan, dimodifikasi, atau dihapus oleh aplikasi ini';
+      'Aplikasi ini akan mengakses data Anda. 小蜗 tidak bertanggung jawab atas bagaimana data Anda digunakan, dimodifikasi, atau dihapus oleh aplikasi ini';
 
   @override
   String get installApp => 'Instal Aplikasi';
@@ -3195,7 +3195,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get pro => 'Pro';
 
   @override
-  String get upgradeToPro => 'Tingkatkan ke Omi Pro';
+  String get upgradeToPro => 'Tingkatkan ke Pro';
 
   @override
   String get getOmiDevice => 'Bantuan dan dokumentasi';
@@ -4311,13 +4311,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get trainingDataProgram => 'Program Data Pelatihan';
 
   @override
-  String get getOmiUnlimitedFree => 'Dapatkan Omi Pro gratis dengan menyumbangkan data Anda untuk melatih model AI.';
+  String get getOmiUnlimitedFree => 'Dapatkan Pro gratis dengan menyumbangkan data Anda untuk melatih model AI.';
 
   @override
   String get trainingDataBullets => '• Datamu membantu meningkatkan model AI\n• Hanya data non-sensitif yang dibagikan';
 
   @override
-  String get learnMoreAtOmiTraining => 'Pelajari lebih lanjut di xiaowozhushou.icu/training';
+  String get learnMoreAtOmiTraining => 'Baca Kebijakan Privasi';
 
   @override
   String get agreeToContributeData => 'Saya memahami dan setuju untuk menyumbangkan data saya untuk pelatihan AI';
@@ -5245,7 +5245,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Geser ke atas untuk mulai';
 
   @override
-  String get wrappedShareText => '2025 saya, diingat oleh 小蜗 ✨ xiaowozhushou.icu/wrapped';
+  String get wrappedShareText => '2025 saya, diingat oleh 小蜗 ✨';
 
   @override
   String get wrappedFailedToShare => 'Gagal membagikan. Silakan coba lagi.';
@@ -5823,7 +5823,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get batteryUsageHigher => 'Penggunaan baterai akan lebih tinggi daripada transkripsi cloud.';
 
   @override
-  String get considerOmiCloud => 'Pertimbangkan untuk menggunakan Omi Cloud untuk kinerja yang lebih baik.';
+  String get considerOmiCloud => 'Pertimbangkan untuk menggunakan cloud untuk kinerja yang lebih baik.';
 
   @override
   String get highResourceUsage => 'Penggunaan Sumber Daya Tinggi';
@@ -9720,7 +9720,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get downgradeToFreemiumAction => 'Turunkan ke versi gratis';
 
   @override
-  String get getFreeUnlimitedAccess => 'Dapatkan Omi Pro gratis';
+  String get getFreeUnlimitedAccess => 'Dapatkan Pro gratis';
 
   @override
   String get shareDataForTraining => 'Bagikan data untuk pelatihan';
@@ -11253,6 +11253,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'Tidak terdengar — coba lagi';
 
   @override
+  String get siriShortcutsAskPhrase => 'Ask 小蜗';
+
+  @override
+  String get siriShortcutsQuestionPhrase => 'Question for 小蜗';
+
+  @override
+  String get siriShortcutsSearchPhrase => 'Search 小蜗';
+
+  @override
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
@@ -12714,7 +12723,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatAppsVoiceNotesSubtitle => 'Kirim catatan suara dan 小蜗 akan menjawabnya.';
 
   @override
-  String get chatAppsPartOfPro => 'Aplikasi chat adalah bagian dari Omi Pro';
+  String get chatAppsPartOfPro => 'Aplikasi chat adalah bagian dari Pro';
 
   @override
   String get chatAppsMessagesApp => 'Pesan';
@@ -12741,7 +12750,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get chatAppsIncludedWithPro => 'TERMASUK DALAM OMI PRO';
+  String get chatAppsIncludedWithPro => 'TERMASUK DALAM PRO';
 
   @override
   String get chatAppsLink => 'Tautan';
@@ -12891,7 +12900,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatAppsTelegramStepStart => 'Ketuk Mulai di chat Anda dengan 小蜗';
 
   @override
-  String get chatAppsLocked => 'Memerlukan Omi Pro';
+  String get chatAppsLocked => 'Memerlukan Pro';
 
   @override
   String chatAppsIMessageBody(String code) {
@@ -12938,7 +12947,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get chatAppsOmiPro => 'OMI PRO';
+  String get chatAppsOmiPro => 'PRO';
 
   @override
   String reviewProposalCloseTask(String task) {
@@ -13207,7 +13216,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get syncDetailsCopy => 'Salin detail untuk dukungan';
 
   @override
-  String get chatAppsChannelPlanRequired => 'Tersedia di Omi Pro';
+  String get chatAppsChannelPlanRequired => 'Tersedia di Pro';
 
   @override
   String chatAppsAtCapacity(String app) {
@@ -13707,7 +13716,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get onDeviceOptionChargingBody => 'Berjalan saat ponsel mengisi daya.';
 
   @override
-  String get onDeviceUpgradeBody => 'Upgrade ke Omi Pro untuk pemisahan pembicara dan akurasi lebih tinggi';
+  String get onDeviceUpgradeBody => 'Upgrade ke Pro untuk pemisahan pembicara dan akurasi lebih tinggi';
 
   @override
   String get onDeviceAtCapFooter => 'Tidak ada yang hilang. Anda dapat mengubahnya di Pengaturan › Transkripsi.';
@@ -13859,7 +13868,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get onDeviceTranscribedSummarizedOnIphone => 'Ditranskripsi dan diringkas di iPhone ini';
 
   @override
-  String get onDeviceSummarizedByCloud => 'Diringkas oleh Omi Cloud';
+  String get onDeviceSummarizedByCloud => 'Diringkas oleh cloud';
 
   @override
   String get onDeviceWhyPhoneTitle => 'Mengapa ini dilakukan di ponsel Anda';
@@ -13877,7 +13886,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get onDeviceWhyNoSummary => 'Anda menyimpan semuanya di ponsel ini, jadi tidak ada ringkasan.';
 
   @override
-  String get onDeviceWhyCloudTitle => 'Mengapa Omi Cloud membuat ringkasan ini';
+  String get onDeviceWhyCloudTitle => 'Mengapa cloud membuat ringkasan ini';
 
   @override
   String get onDeviceWhyCloudIphone =>
@@ -13888,10 +13897,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Ponsel ini tidak dapat meringkas sendiri. Transkrip dibuat di ponsel Anda, dan hanya teksnya yang dikirim ke 小蜗 untuk diringkas. Ini tidak dihitung ke dalam penggunaan Anda.';
 
   @override
-  String get onDeviceRedoWithCloud => 'Ulangi dengan Omi Cloud';
+  String get onDeviceRedoWithCloud => 'Ulangi dengan cloud';
 
   @override
-  String get onDeviceRedoHint => 'Upgrade ke Omi Pro untuk pemisahan pembicara dan akurasi lebih tinggi';
+  String get onDeviceRedoHint => 'Upgrade ke Pro untuk pemisahan pembicara dan akurasi lebih tinggi';
 
   @override
   String get onDeviceKeepEverything => 'Simpan semuanya di ponsel ini';
@@ -13912,7 +13921,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get onDeviceSummariesOnIphone => 'Di iPhone ini';
 
   @override
-  String get onDeviceSummariesCloud => 'Oleh Omi Cloud';
+  String get onDeviceSummariesCloud => 'Oleh cloud';
 
   @override
   String get onDeviceSaveLiveHours => 'Selalu transkripsi di ponsel ini';
@@ -15171,7 +15180,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get freeCapBody => '小蜗 masih merekam. Pilih cara melanjutkan transkripsi.';
 
   @override
-  String get omiProPlanName => 'Omi Pro';
+  String get omiProPlanName => 'Pro';
 
   @override
   String get freeCapProUnlimited => 'Transkripsi cloud tanpa batas';
@@ -15198,7 +15207,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get transcribeWith => 'Transkripsi dengan';
 
   @override
-  String get omiCloud => 'Cloud 小蜗';
+  String get omiCloud => 'Cloud';
 
   @override
   String get thisPhone => 'Ponsel ini';

@@ -108,7 +108,7 @@ Future<void> playDemoWalk({required WidgetTester tester, required AuditSuite sui
         expect(find.text('Unable to load plans'), findsNothing, reason: '${step.scenarioId} plans failed to load');
         expect(find.byType(OmiErrorState), findsNothing, reason: '${step.scenarioId} showed an error state');
         await _scrollPlans(tester);
-        expect(find.text('Omi Pro'), findsWidgets, reason: '${step.scenarioId} plans catalog did not render');
+        expect(find.text('Pro'), findsWidgets, reason: '${step.scenarioId} plans catalog did not render');
         await Future<void>.delayed(auditWalkShotHold);
         await tester.pump();
         expect(tester.takeException(), isNull, reason: '${step.scenarioId} plans sheet');
