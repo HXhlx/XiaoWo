@@ -605,14 +605,20 @@ void main() {
       'bounds': [0, i, 100, i + 50],
       'actionIds': i % 5 == 0 ? ['click'] : <String>[],
     };
-    final nodes = [for (var i = 0; i < 400; i++) node(i)];
-    // Nest half of them under children to exercise the flatten walk.
+    // Keep 400 nodes with nested children near the head so the flatten walk
+    // runs before the cap drops the tail. The marker exists only in the tool
+    // result (never in the question or scripted reply), and the fake LLM must
+    // receive it in its prompt for this test to pass.
     final nested = <Map<String, dynamic>>[
-      for (var i = 0; i < 200; i++) node(i),
       {
-        ...node(200),
-        'children': [for (var i = 201; i < 400; i++) node(i)],
+        ...node(0),
+        'children': [
+          node(1),
+          {...node(2), 'contentDescription': '蓝色雨伞'},
+          node(3),
+        ],
       },
+      for (var i = 4; i < 400; i++) node(i),
     ];
 
     final raw = {
@@ -621,32 +627,51 @@ void main() {
     };
     expect(utf8.encode(jsonEncode(raw)).length, greaterThan(6000), reason: 'the raw snapshot is over the cap');
 
-    final res = await handler(
-      post('/v2/messages?chat_session_id=cap', {
-        'text': '帮我看看屏幕上',
-        'device_tools': ['read_screen'],
-      }),
-    );
-    expect(res.statusCode, 200);
-    await for (final line in res.read().cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter())) {
-      if (line.startsWith('tool: ')) {
-        final payload = jsonDecode(utf8.decode(base64Decode(line.substring('tool: '.length)))) as Map<String, dynamic>;
-        final r = await handler(post('/v2/messages/device-tool/${payload['call_id']}/result', {'result': raw}));
-        expect(r.statusCode, 200);
+    final logged = <String>[];
+    await runZoned(() async {
+      final res = await handler(
+        post('/v2/messages?chat_session_id=cap', {
+          'text': '帮我看看屏幕上',
+          'device_tools': ['read_screen'],
+        }),
+      );
+      expect(res.statusCode, 200);
+      await for (final line in res.read().cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter())) {
+        if (line.startsWith('tool: ')) {
+          final payload =
+              jsonDecode(utf8.decode(base64Decode(line.substring('tool: '.length)))) as Map<String, dynamic>;
+          final r = await handler(post('/v2/messages/device-tool/${payload['call_id']}/result', {'result': raw}));
+          expect(r.statusCode, 200);
+        }
       }
-    }
+    }, zoneSpecification: ZoneSpecification(print: (_, _, _, line) => logged.add(line)));
+
     // The prompt the model was asked with carries the capped tree, not the raw
-    // one: its UTF-8 size is bounded, it kept the first node's Chinese text, and
-    // it says it was truncated.
+    // one: its UTF-8 size is bounded, it kept the first node's Chinese text and
+    // a nested child's marker, and the tail was truncated.
     final prompt = llm.calls.single.map((m) => m['content']).join('\n');
     expect(prompt, contains('这是第 0 个节点的中文标签内容'));
+    expect(prompt, contains('蓝色雨伞'), reason: 'the nested child marker reached the fake LLM');
     expect(prompt, contains('"truncated":true'));
     final cappedJson = RegExp(r'工具 read_screen 返回: (\{.*?\})\n', dotAll: true).firstMatch(prompt)?.group(1);
     expect(cappedJson, isNotNull, reason: 'the snapshot is embedded in the prompt');
     expect(utf8.encode(cappedJson!).length, lessThanOrEqualTo(6000));
+    expect(cappedJson, contains('蓝色雨伞'), reason: 'the nested child survived the cap');
+    expect(cappedJson, isNot(contains('这是第 399 个节点的中文标签内容')), reason: 'the tail was truncated');
     // The dropped shape fields (bounds, actionIds, view ids) no longer bloat it.
     expect(cappedJson, isNot(contains('bounds')));
     expect(cappedJson, isNot(contains('actionIds')));
+
+    // Diagnostic logs never carry the marker or other screen content.
+    final logText = logged.join('\n');
+    expect(
+      logged.any((l) => l.startsWith('[device-tool] ')),
+      isTrue,
+      reason: 'the device-tool log was captured: $logged',
+    );
+    expect(logged.any((l) => l.startsWith('[chat-turn] ')), isTrue, reason: 'the chat-turn log was captured: $logged');
+    expect(logText, isNot(contains('蓝色雨伞')));
+    expect(logText, isNot(contains('这是第 0 个节点的中文标签内容')));
   });
 
   test('a question that asks about the screen reads it up front (M9 read-screen)', () async {
@@ -869,7 +894,7 @@ void main() {
     await runZoned(() async {
       final reply = await client.complete(const []);
       expect(reply.content, '甲 乙。');
-    }, zoneSpecification: ZoneSpecification(print: (_, __, ___, line) => logged.add(line)));
+    }, zoneSpecification: ZoneSpecification(print: (_, _, _, line) => logged.add(line)));
     client.close();
     expect(
       logged.where((l) => l.startsWith('[llm-call] ')),
@@ -888,7 +913,7 @@ void main() {
     await runZoned(() async {
       final res = await handler(post('/v2/messages?chat_session_id=ct1', {'text': '你好'}));
       await res.readAsString();
-    }, zoneSpecification: ZoneSpecification(print: (_, __, ___, line) => logged.add(line)));
+    }, zoneSpecification: ZoneSpecification(print: (_, _, _, line) => logged.add(line)));
     final turns = logged.where((l) => l.startsWith('[chat-turn] ')).toList();
     expect(turns, isNotEmpty, reason: 'a chat turn logs at least one [chat-turn] line; got: $logged');
     expect(turns.any((l) => l.contains('conv=ct1')), isTrue);

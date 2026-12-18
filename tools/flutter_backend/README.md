@@ -118,7 +118,7 @@ docs/PORT-PLAN.md          the original port plan (historical)
 
 ```bash
 dart analyze        # clean
-dart test           # 112 tests
+dart test           # run the test suite
 ```
 
 ## Not ported
