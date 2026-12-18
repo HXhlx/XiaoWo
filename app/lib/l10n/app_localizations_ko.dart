@@ -2763,7 +2763,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get makeMyAppPublic => '내 앱을 공개로 만들기';
 
   @override
-  String get submitAppTermsAgreement => '이 앱을 제출함으로써 小蜗 AI의 서비스 약관 및 개인정보 보호정책에 동의합니다';
+  String get submitAppTermsAgreement => '이 앱을 제출함으로써 小蜗의 서비스 약관 및 개인정보 보호정책에 동의합니다';
 
   @override
   String get submitApp => '앱 제출';
@@ -2805,7 +2805,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dataAccessNotice => '데이터 접근 알림';
 
   @override
-  String get dataAccessWarning => '이 앱은 귀하의 데이터에 접근합니다. 小蜗 AI는 이 앱이 귀하의 데이터를 사용, 수정 또는 삭제하는 방법에 대해 책임지지 않습니다';
+  String get dataAccessWarning => '이 앱은 귀하의 데이터에 접근합니다. 小蜗는 이 앱이 귀하의 데이터를 사용, 수정 또는 삭제하는 방법에 대해 책임지지 않습니다';
 
   @override
   String get installApp => '앱 설치';
@@ -3144,7 +3144,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pro => 'Pro';
 
   @override
-  String get upgradeToPro => 'Omi Pro로 업그레이드';
+  String get upgradeToPro => 'Pro로 업그레이드';
 
   @override
   String get getOmiDevice => '도움말 및 문서';
@@ -3927,7 +3927,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get issueActivatingApp => '이 앱을 활성화하는 데 문제가 발생했습니다. 다시 시도해 주세요.';
 
   @override
-  String get dataAccessNoticeDescription => '이 앱은 귀하의 데이터에 액세스합니다. 小蜗 AI는 이 앱에 의한 데이터 사용, 수정 또는 삭제에 대해 책임지지 않습니다';
+  String get dataAccessNoticeDescription => '이 앱은 귀하의 데이터에 액세스합니다. 小蜗는 이 앱에 의한 데이터 사용, 수정 또는 삭제에 대해 책임지지 않습니다';
 
   @override
   String get copyUrl => 'URL 복사';
@@ -4242,13 +4242,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trainingDataProgram => '훈련 데이터 프로그램';
 
   @override
-  String get getOmiUnlimitedFree => '데이터를 제공하여 AI 모델 훈련에 기여하면 Omi Pro를 무료로 받으세요.';
+  String get getOmiUnlimitedFree => '데이터를 제공하여 AI 모델 훈련에 기여하면 Pro를 무료로 받으세요.';
 
   @override
   String get trainingDataBullets => '• 여러분의 데이터는 AI 모델 개선에 도움이 돼요\n• 민감하지 않은 데이터만 공유돼요';
 
   @override
-  String get learnMoreAtOmiTraining => 'xiaowozhushou.icu/training에서 자세히 알아보기';
+  String get learnMoreAtOmiTraining => '개인정보 처리방침 읽기';
 
   @override
   String get agreeToContributeData => 'AI 훈련을 위해 데이터를 제공하는 것에 대해 이해하고 동의합니다';
@@ -5158,7 +5158,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wrappedSwipeUpToBegin => '위로 스와이프하여 시작';
 
   @override
-  String get wrappedShareText => '나의 2025, Omi가 기억해요 ✨ xiaowozhushou.icu/wrapped';
+  String get wrappedShareText => '나의 2025, 小蜗가 기억해요 ✨';
 
   @override
   String get wrappedFailedToShare => '공유에 실패했습니다. 다시 시도해주세요.';
@@ -5729,7 +5729,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get batteryUsageHigher => '배터리 사용량이 클라우드 전사보다 높아집니다.';
 
   @override
-  String get considerOmiCloud => '더 나은 성능을 위해 Omi Cloud 사용을 고려하세요.';
+  String get considerOmiCloud => '더 나은 성능을 위해 클라우드 사용을 고려하세요.';
 
   @override
   String get highResourceUsage => '높은 리소스 사용량';
@@ -9569,7 +9569,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get downgradeToFreemiumAction => '무료 버전으로 변경';
 
   @override
-  String get getFreeUnlimitedAccess => 'Omi Pro 무료로 받기';
+  String get getFreeUnlimitedAccess => 'Pro 무료로 받기';
 
   @override
   String get shareDataForTraining => '학습을 위한 데이터 공유';
@@ -11078,6 +11078,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get voiceQuestionNoSpeech => '잘 듣지 못했어요 — 다시 시도해 주세요';
 
   @override
+  String get siriShortcutsAskPhrase => 'Ask 小蜗';
+
+  @override
+  String get siriShortcutsQuestionPhrase => 'Question for 小蜗';
+
+  @override
+  String get siriShortcutsSearchPhrase => 'Search 小蜗';
+
+  @override
   String get siriIndexSetting => 'Siri 및 Apple Intelligence와 함께 小蜗 사용';
 
   @override
@@ -11760,7 +11769,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return '단축어 → Siri에서 Omi를 켜세요. “$askPhrase” 또는 “$questionPhrase”라고 말한 다음 질문하세요.';
+    return '단축어 → Siri에서 小蜗를 켜세요. “$askPhrase” 또는 “$questionPhrase”라고 말한 다음 질문하세요.';
   }
 
   @override
@@ -12522,7 +12531,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatAppsVoiceNotesSubtitle => '음성 메모를 보내면 Omi가 답합니다.';
 
   @override
-  String get chatAppsPartOfPro => '채팅 앱은 Omi Pro에 포함됩니다';
+  String get chatAppsPartOfPro => '채팅 앱은 Pro에 포함됩니다';
 
   @override
   String get chatAppsMessagesApp => '메시지';
@@ -12549,7 +12558,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get chatAppsIncludedWithPro => 'OMI PRO에 포함';
+  String get chatAppsIncludedWithPro => 'PRO에 포함';
 
   @override
   String get chatAppsLink => '링크';
@@ -12699,7 +12708,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatAppsTelegramStepStart => 'Omi와의 채팅에서 시작을 탭하세요';
 
   @override
-  String get chatAppsLocked => 'Omi Pro 필요';
+  String get chatAppsLocked => 'Pro 필요';
 
   @override
   String chatAppsIMessageBody(String code) {
@@ -12746,7 +12755,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get chatAppsOmiPro => 'OMI PRO';
+  String get chatAppsOmiPro => 'PRO';
 
   @override
   String reviewProposalCloseTask(String task) {
@@ -13014,7 +13023,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get syncDetailsCopy => '지원팀용 상세 정보 복사';
 
   @override
-  String get chatAppsChannelPlanRequired => 'Omi Pro에서 사용 가능';
+  String get chatAppsChannelPlanRequired => 'Pro에서 사용 가능';
 
   @override
   String chatAppsAtCapacity(String app) {
@@ -13506,7 +13515,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onDeviceOptionChargingBody => '휴대폰이 충전되는 동안 실행돼요.';
 
   @override
-  String get onDeviceUpgradeBody => '화자 분리와 더 높은 정확도를 위해 Omi Pro로 업그레이드하세요';
+  String get onDeviceUpgradeBody => '화자 분리와 더 높은 정확도를 위해 Pro로 업그레이드하세요';
 
   @override
   String get onDeviceAtCapFooter => '어느 쪽을 선택해도 잃는 건 없어요. 설정 › 음성 변환에서 변경할 수 있어요.';
@@ -13653,7 +13662,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onDeviceTranscribedSummarizedOnIphone => '이 iPhone에서 변환 및 요약됨';
 
   @override
-  String get onDeviceSummarizedByCloud => 'Omi Cloud에서 요약됨';
+  String get onDeviceSummarizedByCloud => '클라우드에서 요약됨';
 
   @override
   String get onDeviceWhyPhoneTitle => '휴대폰에서 처리된 이유';
@@ -13671,7 +13680,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onDeviceWhyNoSummary => '모든 것을 이 휴대폰에만 보관하도록 설정해서 요약이 없어요.';
 
   @override
-  String get onDeviceWhyCloudTitle => 'Omi Cloud가 이 요약을 작성한 이유';
+  String get onDeviceWhyCloudTitle => '클라우드가 이 요약을 작성한 이유';
 
   @override
   String get onDeviceWhyCloudIphone =>
@@ -13681,10 +13690,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onDeviceWhyCloudPhone => '이 휴대폰은 자체적으로 요약할 수 없어요. 변환은 휴대폰에서 이루어졌고, 요약을 위해 텍스트만 Omi로 전송됐어요. 사용량에 포함되지 않아요.';
 
   @override
-  String get onDeviceRedoWithCloud => 'Omi Cloud로 다시 하기';
+  String get onDeviceRedoWithCloud => '클라우드로 다시 하기';
 
   @override
-  String get onDeviceRedoHint => '화자 분리와 더 높은 정확도를 위해 Omi Pro로 업그레이드하세요';
+  String get onDeviceRedoHint => '화자 분리와 더 높은 정확도를 위해 Pro로 업그레이드하세요';
 
   @override
   String get onDeviceKeepEverything => '모두 이 휴대폰에 보관';
@@ -13705,7 +13714,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onDeviceSummariesOnIphone => '이 iPhone에서';
 
   @override
-  String get onDeviceSummariesCloud => 'Omi Cloud에서';
+  String get onDeviceSummariesCloud => '클라우드에서';
 
   @override
   String get onDeviceSaveLiveHours => '항상 이 휴대폰에서 변환';
@@ -14937,7 +14946,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get freeCapBody => 'Omi는 계속 녹음 중입니다. 전사를 이어갈 방법을 선택하세요.';
 
   @override
-  String get omiProPlanName => 'Omi Pro';
+  String get omiProPlanName => 'Pro';
 
   @override
   String get freeCapProUnlimited => '무제한 클라우드 전사';
@@ -14964,7 +14973,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get transcribeWith => '전사 방식';
 
   @override
-  String get omiCloud => '小蜗 클라우드';
+  String get omiCloud => '클라우드';
 
   @override
   String get thisPhone => '이 휴대폰';

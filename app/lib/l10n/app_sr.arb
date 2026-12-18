@@ -3119,7 +3119,7 @@
     "@makeMyAppPublic": {
         "description": "Checkbox label for making app publicly available"
     },
-    "submitAppTermsAgreement": "Слањем ове апликације, слажем се са 小蜗 AI условима коришћења и политиком приватности",
+    "submitAppTermsAgreement": "Слањем ове апликације, слажем се са 小蜗 условима коришћења и политиком приватности",
     "@submitAppTermsAgreement": {
         "description": "Terms and conditions agreement checkbox text"
     },
@@ -3175,7 +3175,7 @@
     "@dataAccessNotice": {
         "description": "Dialog title warning about app data access"
     },
-    "dataAccessWarning": "Ова апликација ће приступити твоим подаципма. 小蜗 AI није одговоран за начин на који твоји подаци буду коришћени, модификовани или обрисани од стране ове апликације",
+    "dataAccessWarning": "Ова апликација ће приступити твоим подаципма. 小蜗 није одговоран за начин на који твоји подаци буду коришћени, модификовани или обрисани од стране ове апликације",
     "@dataAccessWarning": {
         "description": "Warning message about app data access in confirmation dialog"
     },
@@ -3636,7 +3636,7 @@
     "@pro": {
         "description": "Badge label for pro/unlimited users"
     },
-    "upgradeToPro": "Напредуј на Omi Pro",
+    "upgradeToPro": "Напредуј на Pro",
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
@@ -4441,7 +4441,7 @@
     "@issueActivatingApp": {
         "description": "Dialog description for activation error"
     },
-    "dataAccessNoticeDescription": "Ова апликација ће приступити вашим подацима. 小蜗 AI није одговоран за то како ваши подаци буду коришћени, измењени или избрисани од стране ове апликације",
+    "dataAccessNoticeDescription": "Ова апликација ће приступити вашим подацима. 小蜗 није одговоран за то како ваши подаци буду коришћени, измењени или избрисани од стране ове апликације",
     "@dataAccessNoticeDescription": {
         "description": "Description for data access notice dialog"
     },
@@ -4920,7 +4920,7 @@
     "@trainingDataProgram": {
         "description": "Label for training data program"
     },
-    "getOmiUnlimitedFree": "Добијте Omi Pro бесплатно доприносећи своје податке за обуку AI модела.",
+    "getOmiUnlimitedFree": "Добијте Pro бесплатно доприносећи своје податке за обуку AI модела.",
     "@getOmiUnlimitedFree": {
         "description": "Description for getting 小蜗 Unlimited free by contributing data"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "Сазнајте више на xiaowozhushou.icu/training",
+    "learnMoreAtOmiTraining": "Прочитајте Политику приватности",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "Мој 2025, запамћен од 小蜗 ✨ xiaowozhushou.icu/wrapped",
+    "wrappedShareText": "Мој 2025, запамћен од 小蜗 ✨",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -6987,7 +6987,7 @@
     "@batteryUsageHigher": {
         "description": "Warning about battery usage"
     },
-    "considerOmiCloud": "Размотрите коришћење Omi Cloud за боље перформансе.",
+    "considerOmiCloud": "Размотрите коришћење облака за боље перформансе.",
     "@considerOmiCloud": {
         "description": "Suggestion to use cloud transcription"
     },
@@ -10456,7 +10456,7 @@
     "freemiumLimitsIntro": "小蜗 је бесплатан, али бесплатна верзија има ограничења која утичу на ваше искуство:",
     "downgradeLimitDelayNotRealTime": "Кашњење од 5-7 секунди (није у реалном времену)",
     "downgradeToFreemiumAction": "Пређите на бесплатну верзију",
-    "getFreeUnlimitedAccess": "Добијте Omi Pro бесплатно",
+    "getFreeUnlimitedAccess": "Добијте Pro бесплатно",
     "shareDataForTraining": "Делите податке за обуку",
     "yourRequestUnderReview": "Ваш захтев је на прегледу",
     "pinAsBaseline": "Закачи као основу",
@@ -10892,6 +10892,9 @@
     "appearanceDark": "Tamno",
     "chatDiscardRecording": "Одбаци",
     "voiceQuestionNoSpeech": "Нисам разумео — покушајте поново",
+    "siriShortcutsAskPhrase": "Ask 小蜗",
+    "siriShortcutsQuestionPhrase": "Question for 小蜗",
+    "siriShortcutsSearchPhrase": "Search 小蜗",
     "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
     "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
     "sendToSupport": "Send to support",
@@ -11264,7 +11267,7 @@
     "chatAppsShowInAppOff": "Искључено: виде се само у апликацији {app}.",
     "chatAppsProPerkText": "Пишите 小蜗 из Telegram-а и iMessage-а",
     "chatAppsVoiceNotesSubtitle": "Пошаљите гласовну белешку и 小蜗 ће одговорити.",
-    "chatAppsPartOfPro": "Апликације за ћаскање су део плана Omi Pro",
+    "chatAppsPartOfPro": "Апликације за ћаскање су део плана Pro",
     "chatAppsMessagesApp": "Поруке",
     "chatAppsTelegramOtherDevice": "Telegram на другом уређају?",
     "chatAppsHeroMessage": "Питајте о свом дану, чувајте сећања и управљајте задацима из Telegram-а или iMessage-а. Ваши разговори остају у апликацији коју користите, а 小蜗 памти о чему сте причали свуда.",
@@ -11272,7 +11275,7 @@
     "chatAppsChannelsTitle": "Апликације за ћаскање",
     "chatAppsDoesAnswer": "Одговара на питања о вашим разговорима и сећањима",
     "chatAppsChannelChats": "Разговори у апликацији {app}",
-    "chatAppsIncludedWithPro": "УКЉУЧЕНО У OMI PRO",
+    "chatAppsIncludedWithPro": "УКЉУЧЕНО У PRO",
     "chatAppsLink": "Веза",
     "chatAppsNeverMessagesOthers": "Никада не пише другима уместо вас",
     "chatAppsNotConnectedTitle": "Није повезано",
@@ -11317,7 +11320,7 @@
     "chatAppsShowInAppOn": "Укључено: појављују се у апликацији 小蜗 као разговори само за читање.",
     "chatAppsDisconnectChannel": "Прекини везу са {app}",
     "chatAppsTelegramStepStart": "У ћаскању са 小蜗 додирните Покрени",
-    "chatAppsLocked": "Потребан је Omi Pro",
+    "chatAppsLocked": "Потребан је Pro",
     "chatAppsIMessageBody": "Здраво 小蜗, код за повезивање {code}",
     "chatAppsChatIn": "Ћаскање у апликацији {app}",
     "chatAppsContactsApp": "Контакти",
@@ -11330,7 +11333,7 @@
     "chatAppsTextThisTo": "Није се отворило? Пошаљите ово на {address}",
     "chatAppsLinkExpired": "Та веза је истекла. Додирните Отвори Telegram за нову.",
     "chatAppsIMessageTo": "За: 小蜗 · {address}",
-    "chatAppsOmiPro": "OMI PRO",
+    "chatAppsOmiPro": "PRO",
     "reviewProposalCloseTask": "Označiti „{task}“ kao završeno?",
     "reviewProposalRetireTask": "Ukloniti zadatak „{task}“?",
     "reviewProposalMergePeople": "Da li je „{name}“ ista osoba kao „{other}“?",
@@ -11405,7 +11408,7 @@
     "syncDetailsAudioFiles": "Аудио датотеке",
     "syncDetailsServerJobs": "Послови на серверу (готово / укупно)",
     "syncDetailsCopy": "Копирај детаље за подршку",
-    "chatAppsChannelPlanRequired": "Доступно уз Omi Pro",
+    "chatAppsChannelPlanRequired": "Доступно уз Pro",
     "chatAppsAtCapacity": "{app} је попуњен",
     "chatAppsJoinWaitlist": "Придружи се листи чекања",
     "chatAppsOnWaitlist": "На листи чекања сте",
@@ -11556,7 +11559,7 @@
     "onDeviceTranscribeOnPhone": "Препиши на овом телефону",
     "onDeviceIncluded": "Укључено",
     "onDeviceOptionChargingBody": "Ради док се телефон пуни.",
-    "onDeviceUpgradeBody": "Надоградите на Omi Pro за раздвајање говорника и већу прецизност",
+    "onDeviceUpgradeBody": "Надоградите на Pro за раздвајање говорника и већу прецизност",
     "onDeviceAtCapFooter": "Ништа се не губи. Ово можете променити у Подешавања › Препис.",
     "onDeviceStepOf": "Корак {step} од {total}",
     "onDeviceSetupBody": "小蜗 једном преузима говорни модел. После тога се ваши снимци претварају у текст управо овде, без урачунавања у коришћење.",
@@ -11599,24 +11602,24 @@
     "onDeviceTranscribedOnIphone": "Преписано на овом iPhone уређају",
     "onDeviceTranscribedOnPhone": "Преписано на овом телефону",
     "onDeviceTranscribedSummarizedOnIphone": "Преписано и сажето на овом iPhone уређају",
-    "onDeviceSummarizedByCloud": "Сажео Omi Cloud",
+    "onDeviceSummarizedByCloud": "Сажето у облаку",
     "onDeviceWhyPhoneTitle": "Зашто је ово урађено на вашем телефону",
     "onDeviceWhyLiveHoursUsed": "Достигли сте ограничење за овај месец, па је 小蜗 ово транскрибовао на вашем телефону.",
     "onDeviceWhySavingLiveHours": "Изабрали сте транскрипцију на овом телефону да бисте уштедели коришћење.",
     "onDeviceWhySummaryOnPhone": "И резиме је написан на овом iPhone уређају.",
     "onDeviceWhyNoSummary": "Све чувате на овом телефону, па резимеа нема.",
-    "onDeviceWhyCloudTitle": "Зашто је Omi Cloud написао овај резиме",
+    "onDeviceWhyCloudTitle": "Зашто је облак написао овај резиме",
     "onDeviceWhyCloudIphone": "Овај iPhone не може сам да прави резиме (за то је потребан iPhone 15 Pro или новији). Препис је направљен на вашем телефону, а 小蜗-ју је ради резимеа послат само његов текст. Не урачунава се у ваше коришћење.",
     "onDeviceWhyCloudPhone": "Овај телефон не може сам да прави резиме. Препис је направљен на вашем телефону, а 小蜗-ју је ради резимеа послат само његов текст. Не урачунава се у ваше коришћење.",
-    "onDeviceRedoWithCloud": "Понови помоћу Omi Cloud",
-    "onDeviceRedoHint": "Надоградите на Omi Pro за раздвајање говорника и већу прецизност",
+    "onDeviceRedoWithCloud": "Понови у облаку",
+    "onDeviceRedoHint": "Надоградите на Pro за раздвајање говорника и већу прецизност",
     "onDeviceKeepEverything": "Чувај све на овом телефону",
     "onDeviceKeepEverythingSubtitle": "Само преписи, без резимеа",
     "onDeviceAfterLiveHours": "Када достигнете ограничење",
     "onDeviceWhen": "Када",
     "onDeviceSummaries": "Резимеи",
     "onDeviceSummariesOnIphone": "На овом iPhone уређају",
-    "onDeviceSummariesCloud": "Преко Omi Cloud",
+    "onDeviceSummariesCloud": "Преко облака",
     "onDeviceSaveLiveHours": "Увек транскрибуј на овом телефону",
     "onDeviceSaveLiveHoursSubtitle": "Штеди коришћење. Без ознака говорника.",
     "onDeviceOnThisPhone": "На овом телефону",
@@ -12060,7 +12063,7 @@
     "freeMinutesResets": "Обнавља се {date}",
     "freeCapTitle": "Искористили сте {minutes} минута за овај месец",
     "freeCapBody": "小蜗 и даље снима. Изаберите како да наставите са транскрипцијом.",
-    "omiProPlanName": "Omi Pro",
+    "omiProPlanName": "Pro",
     "freeCapProUnlimited": "Неограничена транскрипција у облаку",
     "freeCapProAccuracy": "Најбоља тачност",
     "freeCapProWaiting": "Транскрибује ваше снимке на чекању",
@@ -12069,7 +12072,7 @@
     "getPro": "Узмите Pro",
     "unlock": "Откључај",
     "transcribeWith": "Транскрибуј помоћу",
-    "omiCloud": "小蜗 облак",
+    "omiCloud": "Облак",
     "thisPhone": "Овај телефон",
     "onDeviceReady": "Спремно",
     "cloudMinutesLeft": "Преостало {left} од {limit} мин · обнавља се {date}",

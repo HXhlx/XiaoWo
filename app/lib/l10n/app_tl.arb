@@ -3119,7 +3119,7 @@
     "@makeMyAppPublic": {
         "description": "Checkbox label for making app publicly available"
     },
-    "submitAppTermsAgreement": "Sa pag-submit ng app na ito, sumasang-ayon ako sa 小蜗 AI Terms of Service at Privacy Policy",
+    "submitAppTermsAgreement": "Sa pag-submit ng app na ito, sumasang-ayon ako sa 小蜗 Terms of Service at Privacy Policy",
     "@submitAppTermsAgreement": {
         "description": "Terms and conditions agreement checkbox text"
     },
@@ -3175,7 +3175,7 @@
     "@dataAccessNotice": {
         "description": "Dialog title warning about app data access"
     },
-    "dataAccessWarning": "Ang app na ito ay makakapag-access sa iyong data. Ang 小蜗 AI ay hindi responsable sa kung paano ang iyong data ay ginagamit, binabago, o bina-delete ng app na ito",
+    "dataAccessWarning": "Ang app na ito ay makakapag-access sa iyong data. Ang 小蜗 ay hindi responsable sa kung paano ang iyong data ay ginagamit, binabago, o bina-delete ng app na ito",
     "@dataAccessWarning": {
         "description": "Warning message about app data access in confirmation dialog"
     },
@@ -3636,7 +3636,7 @@
     "@pro": {
         "description": "Badge label for pro/unlimited users"
     },
-    "upgradeToPro": "Mag-upgrade sa Omi Pro",
+    "upgradeToPro": "Mag-upgrade sa Pro",
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
@@ -4441,7 +4441,7 @@
     "@issueActivatingApp": {
         "description": "Dialog description for activation error"
     },
-    "dataAccessNoticeDescription": "Ang app na ito ay mag-access sa iyong data. Ang 小蜗 AI ay hindi responsable kung paano ginagamit, binabago, o binubura ang iyong data ng app na ito",
+    "dataAccessNoticeDescription": "Ang app na ito ay mag-access sa iyong data. Ang 小蜗 ay hindi responsable kung paano ginagamit, binabago, o binubura ang iyong data ng app na ito",
     "@dataAccessNoticeDescription": {
         "description": "Description for data access notice dialog"
     },
@@ -4920,7 +4920,7 @@
     "@trainingDataProgram": {
         "description": "Label for training data program"
     },
-    "getOmiUnlimitedFree": "Makakuha ng Omi Pro nang libre sa pamamagitan ng pagbibigay ng iyong data upang magsanay sa AI models.",
+    "getOmiUnlimitedFree": "Makakuha ng Pro nang libre sa pamamagitan ng pagbibigay ng iyong data upang magsanay sa AI models.",
     "@getOmiUnlimitedFree": {
         "description": "Description for getting 小蜗 Unlimited free by contributing data"
     },
@@ -4928,7 +4928,7 @@
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "Matuto pa sa xiaowozhushou.icu/training",
+    "learnMoreAtOmiTraining": "Basahin ang Patakaran sa Privacy",
     "@learnMoreAtOmiTraining": {
         "description": "Link text to learn more about training"
     },
@@ -6193,7 +6193,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "Ang aking 2025, naalaala ng 小蜗 ✨ xiaowozhushou.icu/wrapped",
+    "wrappedShareText": "Ang aking 2025, naalaala ng 小蜗 ✨",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -6987,7 +6987,7 @@
     "@batteryUsageHigher": {
         "description": "Warning about battery usage"
     },
-    "considerOmiCloud": "Isaalang-alang ang paggamit ng Omi Cloud para sa mas magandang performance.",
+    "considerOmiCloud": "Isaalang-alang ang paggamit ng cloud para sa mas magandang performance.",
     "@considerOmiCloud": {
         "description": "Suggestion to use cloud transcription"
     },
@@ -7336,7 +7336,7 @@
     "@writeReviewOptional": {
         "description": "Hint text for review input field"
     },
-    "setupQuestionsIntro": "Tulungan kaming mapabuti ang 小蜗 sa pamamagitan ng pagsagot sa ilang mga tanong.  🫶 💜",
+    "setupQuestionsIntro": "Tulungan kaming mapabuti ang 小蜗 sa pamamagitan ng pagsagot sa ilang mga tanong. 🫶 💜",
     "@setupQuestionsIntro": {
         "description": "Intro text for setup questions page"
     },
@@ -10456,7 +10456,7 @@
     "freemiumLimitsIntro": "Libre ang 小蜗, pero may mga limitasyon ang libreng bersyon na nakakaapekto sa iyong karanasan:",
     "downgradeLimitDelayNotRealTime": "5-7 segundong delay (hindi real-time)",
     "downgradeToFreemiumAction": "Lumipat sa libreng bersyon",
-    "getFreeUnlimitedAccess": "Kumuha ng Omi Pro nang libre",
+    "getFreeUnlimitedAccess": "Kumuha ng Pro nang libre",
     "shareDataForTraining": "Magbahagi ng data para sa training",
     "yourRequestUnderReview": "Sinusuri ang iyong kahilingan",
     "pinAsBaseline": "I-pin bilang baseline",
@@ -10892,6 +10892,9 @@
     "appearanceDark": "Madilim",
     "chatDiscardRecording": "Itapon",
     "voiceQuestionNoSpeech": "Hindi ko narinig iyon — subukan ulit",
+    "siriShortcutsAskPhrase": "Ask 小蜗",
+    "siriShortcutsQuestionPhrase": "Question for 小蜗",
+    "siriShortcutsSearchPhrase": "Search 小蜗",
     "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
     "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
     "sendToSupport": "Send to support",
@@ -11264,7 +11267,7 @@
     "chatAppsShowInAppOff": "Naka-off: makikita mo lang ang mga ito sa {app}.",
     "chatAppsProPerkText": "Mag-text kay 小蜗 mula sa Telegram at iMessage",
     "chatAppsVoiceNotesSubtitle": "Magpadala ng voice note at sasagutin ito ni 小蜗.",
-    "chatAppsPartOfPro": "Bahagi ng Omi Pro ang mga chat app",
+    "chatAppsPartOfPro": "Bahagi ng Pro ang mga chat app",
     "chatAppsMessagesApp": "Messages",
     "chatAppsTelegramOtherDevice": "Nasa ibang device ang Telegram?",
     "chatAppsHeroMessage": "Magtanong tungkol sa araw mo, mag-save ng mga alaala, at mamahala ng mga gawain mula sa Telegram o iMessage. Nananatili ang mga chat mo sa app na ginagamit mo, at naaalala ni 小蜗 ang pinag-usapan ninyo saanman.",
@@ -11272,7 +11275,7 @@
     "chatAppsChannelsTitle": "Mga chat app",
     "chatAppsDoesAnswer": "Sumasagot sa mga tanong tungkol sa mga usapan at alaala mo",
     "chatAppsChannelChats": "Mga chat sa {app}",
-    "chatAppsIncludedWithPro": "KASAMA SA OMI PRO",
+    "chatAppsIncludedWithPro": "KASAMA SA PRO",
     "chatAppsLink": "Link",
     "chatAppsNeverMessagesOthers": "Hindi kailanman magme-message sa ibang tao para sa iyo",
     "chatAppsNotConnectedTitle": "Hindi nakakonekta",
@@ -11317,7 +11320,7 @@
     "chatAppsShowInAppOn": "Naka-on: lalabas ang mga ito sa 小蜗 app bilang read-only na chat.",
     "chatAppsDisconnectChannel": "I-disconnect ang {app}",
     "chatAppsTelegramStepStart": "I-tap ang Simulan sa chat mo kay 小蜗",
-    "chatAppsLocked": "Nangangailangan ng Omi Pro",
+    "chatAppsLocked": "Nangangailangan ng Pro",
     "chatAppsIMessageBody": "Hi 小蜗, link code {code}",
     "chatAppsChatIn": "Chat sa {app}",
     "chatAppsContactsApp": "Contacts",
@@ -11330,7 +11333,7 @@
     "chatAppsTextThisTo": "Hindi nagbukas? I-text ito sa {address}",
     "chatAppsLinkExpired": "Nag-expire na ang link na iyon. I-tap ang Buksan ang Telegram para sa bago.",
     "chatAppsIMessageTo": "Para kay: 小蜗 · {address}",
-    "chatAppsOmiPro": "OMI PRO",
+    "chatAppsOmiPro": "PRO",
     "reviewProposalCloseTask": "Markahan ang “{task}” bilang tapos na?",
     "reviewProposalRetireTask": "Alisin ang gawaing “{task}”?",
     "reviewProposalMergePeople": "Iisang tao ba sina “{name}” at “{other}”?",
@@ -11405,7 +11408,7 @@
     "syncDetailsAudioFiles": "Mga audio file",
     "syncDetailsServerJobs": "Mga server job (tapos / kabuuan)",
     "syncDetailsCopy": "Kopyahin ang mga detalye para sa support",
-    "chatAppsChannelPlanRequired": "Available sa Omi Pro",
+    "chatAppsChannelPlanRequired": "Available sa Pro",
     "chatAppsAtCapacity": "Puno na ang {app}",
     "chatAppsJoinWaitlist": "Sumali sa waitlist",
     "chatAppsOnWaitlist": "Nasa waitlist ka na",
@@ -11556,7 +11559,7 @@
     "onDeviceTranscribeOnPhone": "I-transcribe sa phone na ito",
     "onDeviceIncluded": "Kasama",
     "onDeviceOptionChargingBody": "Tumatakbo habang nagcha-charge ang telepono.",
-    "onDeviceUpgradeBody": "Mag-upgrade sa Omi Pro para sa paghihiwalay ng mga nagsasalita at mas mataas na katumpakan",
+    "onDeviceUpgradeBody": "Mag-upgrade sa Pro para sa paghihiwalay ng mga nagsasalita at mas mataas na katumpakan",
     "onDeviceAtCapFooter": "Walang mawawala alinman ang piliin mo. Mababago mo ito sa Mga Setting › Transcription.",
     "onDeviceStepOf": "Hakbang {step} sa {total}",
     "onDeviceSetupBody": "Nagda-download ang 小蜗 ng speech model nang isang beses. Pagkatapos, nagiging text ang mga recording mo dito mismo, nang hindi binibilang sa paggamit mo.",
@@ -11599,24 +11602,24 @@
     "onDeviceTranscribedOnIphone": "Na-transcribe sa iPhone na ito",
     "onDeviceTranscribedOnPhone": "Na-transcribe sa phone na ito",
     "onDeviceTranscribedSummarizedOnIphone": "Na-transcribe at na-buod sa iPhone na ito",
-    "onDeviceSummarizedByCloud": "Binuod ng Omi Cloud",
+    "onDeviceSummarizedByCloud": "Binuod ng cloud",
     "onDeviceWhyPhoneTitle": "Bakit ito ginawa sa phone mo",
     "onDeviceWhyLiveHoursUsed": "Naabot mo na ang limitasyon ngayong buwan, kaya ni-transcribe ito ng 小蜗 sa telepono mo.",
     "onDeviceWhySavingLiveHours": "Pinili mong mag-transcribe sa teleponong ito para makatipid sa paggamit.",
     "onDeviceWhySummaryOnPhone": "Sa iPhone na ito rin isinulat ang buod.",
     "onDeviceWhyNoSummary": "Itinatago mo ang lahat sa phone na ito, kaya walang buod.",
-    "onDeviceWhyCloudTitle": "Bakit Omi Cloud ang sumulat ng buod na ito",
+    "onDeviceWhyCloudTitle": "Bakit cloud ang sumulat ng buod na ito",
     "onDeviceWhyCloudIphone": "Hindi kayang mag-buod ng iPhone na ito nang mag-isa (kailangan nito ng iPhone 15 Pro o mas bago). Ginawa ang transcript sa phone mo, at ang text lang nito ang ipinadala sa 小蜗 para ibuod. Hindi ito binibilang sa paggamit mo.",
     "onDeviceWhyCloudPhone": "Hindi kayang mag-buod ng phone na ito nang mag-isa. Ginawa ang transcript sa phone mo, at ang text lang nito ang ipinadala sa 小蜗 para ibuod. Hindi ito binibilang sa paggamit mo.",
-    "onDeviceRedoWithCloud": "Ulitin gamit ang Omi Cloud",
-    "onDeviceRedoHint": "Mag-upgrade sa Omi Pro para sa paghihiwalay ng mga nagsasalita at mas mataas na katumpakan",
+    "onDeviceRedoWithCloud": "Ulitin gamit ang cloud",
+    "onDeviceRedoHint": "Mag-upgrade sa Pro para sa paghihiwalay ng mga nagsasalita at mas mataas na katumpakan",
     "onDeviceKeepEverything": "Itago ang lahat sa phone na ito",
     "onDeviceKeepEverythingSubtitle": "Mga transcript lang, walang buod",
     "onDeviceAfterLiveHours": "Kapag naabot mo ang limitasyon",
     "onDeviceWhen": "Kailan",
     "onDeviceSummaries": "Mga buod",
     "onDeviceSummariesOnIphone": "Sa iPhone na ito",
-    "onDeviceSummariesCloud": "Sa Omi Cloud",
+    "onDeviceSummariesCloud": "Sa cloud",
     "onDeviceSaveLiveHours": "Palaging i-transcribe sa teleponong ito",
     "onDeviceSaveLiveHoursSubtitle": "Nakakatipid sa paggamit. Walang label ng nagsasalita.",
     "onDeviceOnThisPhone": "Sa phone na ito",
@@ -12060,7 +12063,7 @@
     "freeMinutesResets": "Magre-reset sa {date}",
     "freeCapTitle": "Nagamit mo na ang {minutes} minuto ngayong buwan",
     "freeCapBody": "Nagre-record pa rin ang 小蜗. Piliin kung paano magpapatuloy ang transcription.",
-    "omiProPlanName": "Omi Pro",
+    "omiProPlanName": "Pro",
     "freeCapProUnlimited": "Walang limitasyong cloud transcription",
     "freeCapProAccuracy": "Pinakamataas na katumpakan",
     "freeCapProWaiting": "Itina-transcribe ang mga naghihintay mong recording",
@@ -12069,7 +12072,7 @@
     "getPro": "Kumuha ng Pro",
     "unlock": "I-unlock",
     "transcribeWith": "Mag-transcribe gamit ang",
-    "omiCloud": "小蜗 cloud",
+    "omiCloud": "Cloud",
     "thisPhone": "Ang phone na ito",
     "onDeviceReady": "Handa na",
     "cloudMinutesLeft": "{left} sa {limit} min ang natitira · magre-reset sa {date}",

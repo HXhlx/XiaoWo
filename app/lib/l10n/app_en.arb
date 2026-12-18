@@ -3227,7 +3227,7 @@
     "@makeMyAppPublic": {
         "description": "Checkbox label for making app publicly available"
     },
-    "submitAppTermsAgreement": "By submitting this app, I agree to the 小蜗 AI Terms of Service and Privacy Policy",
+    "submitAppTermsAgreement": "By submitting this app, I agree to the 小蜗 Terms of Service and Privacy Policy",
     "@submitAppTermsAgreement": {
         "description": "Terms and conditions agreement checkbox text"
     },
@@ -3283,7 +3283,7 @@
     "@dataAccessNotice": {
         "description": "Dialog title warning about app data access"
     },
-    "dataAccessWarning": "This app will access your data. 小蜗 AI is not responsible for how your data is used, modified, or deleted by this app",
+    "dataAccessWarning": "This app will access your data. 小蜗 is not responsible for how your data is used, modified, or deleted by this app",
     "@dataAccessWarning": {
         "description": "Warning message about app data access in confirmation dialog"
     },
@@ -3753,7 +3753,7 @@
     "@pro": {
         "description": "Badge label for pro/unlimited users"
     },
-    "upgradeToPro": "Upgrade to Omi Pro",
+    "upgradeToPro": "Upgrade to Pro",
     "@upgradeToPro": {
         "description": "Subscription banner button text"
     },
@@ -4558,7 +4558,7 @@
     "@issueActivatingApp": {
         "description": "Dialog description for activation error"
     },
-    "dataAccessNoticeDescription": "This app will access your data. 小蜗 AI is not responsible for how your data is used, modified, or deleted by this app",
+    "dataAccessNoticeDescription": "This app will access your data. 小蜗 is not responsible for how your data is used, modified, or deleted by this app",
     "@dataAccessNoticeDescription": {
         "description": "Description for data access notice dialog"
     },
@@ -5037,17 +5037,17 @@
     "@trainingDataProgram": {
         "description": "Label for training data program"
     },
-    "getOmiUnlimitedFree": "Get Omi Pro for free by contributing your data to train AI models.",
+    "getOmiUnlimitedFree": "Get Pro for free by contributing your data to train AI models.",
     "@getOmiUnlimitedFree": {
-        "description": "Description for getting Omi Pro free by contributing data"
+        "description": "Description for getting Pro free by contributing data"
     },
     "trainingDataBullets": "• Your data helps improve AI models\n• Only non-sensitive data is shared",
     "@trainingDataBullets": {
         "description": "Bullet points explaining training data program benefits"
     },
-    "learnMoreAtOmiTraining": "Learn more at xiaowozhushou.icu/training",
+    "learnMoreAtOmiTraining": "Read our Privacy Policy",
     "@learnMoreAtOmiTraining": {
-        "description": "Link text to learn more about training"
+        "description": "Link text that opens the privacy policy"
     },
     "agreeToContributeData": "I understand and agree to contribute my data for AI training",
     "@agreeToContributeData": {
@@ -6349,7 +6349,7 @@
     "@wrappedSwipeUpToBegin": {
         "description": "Instruction text on intro card"
     },
-    "wrappedShareText": "My 2025, remembered by 小蜗 ✨ xiaowozhushou.icu/wrapped",
+    "wrappedShareText": "My 2025, remembered by 小蜗 ✨",
     "@wrappedShareText": {
         "description": "Text shared when sharing wrapped images"
     },
@@ -7143,7 +7143,7 @@
     "@batteryUsageHigher": {
         "description": "Warning about battery usage"
     },
-    "considerOmiCloud": "Consider using Omi Cloud for better performance.",
+    "considerOmiCloud": "Consider using cloud processing for better performance.",
     "@considerOmiCloud": {
         "description": "Suggestion to use cloud transcription"
     },
@@ -7492,7 +7492,7 @@
     "@writeReviewOptional": {
         "description": "Hint text for review input field"
     },
-    "setupQuestionsIntro": "Help us improve 小蜗 by answering a few questions.  🫶 💜",
+    "setupQuestionsIntro": "Help us improve 小蜗 by answering a few questions. 🫶 💜",
     "@setupQuestionsIntro": {
         "description": "Intro text for setup questions page"
     },
@@ -11561,9 +11561,9 @@
     "@downgradeToFreemiumAction": {
         "description": "Button that moves the user from a paid plan to the free tier"
     },
-    "getFreeUnlimitedAccess": "Get Omi Pro Free",
+    "getFreeUnlimitedAccess": "Get Pro Free",
     "@getFreeUnlimitedAccess": {
-        "description": "Title of the training-data opt-in card offering free Omi Pro"
+        "description": "Title of the training-data opt-in card offering free Pro"
     },
     "shareDataForTraining": "Share data for training",
     "@shareDataForTraining": {
@@ -13482,6 +13482,18 @@
     "@voiceQuestionNoSpeech": {
         "description": "Shown in chat when a pendant voice question contains no detectable speech."
     },
+    "siriShortcutsAskPhrase": "Ask 小蜗",
+    "@siriShortcutsAskPhrase": {
+        "description": "Literal English Siri App Shortcut phrase; do not translate"
+    },
+    "siriShortcutsQuestionPhrase": "Question for 小蜗",
+    "@siriShortcutsQuestionPhrase": {
+        "description": "Literal English Siri App Shortcut phrase; do not translate"
+    },
+    "siriShortcutsSearchPhrase": "Search 小蜗",
+    "@siriShortcutsSearchPhrase": {
+        "description": "Literal English Siri App Shortcut phrase; do not translate"
+    },
     "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
     "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
     "sendToSupport": "Send to support",
@@ -15391,7 +15403,7 @@
     },
     "chatAppsProPerkText": "Text 小蜗 from Telegram and iMessage",
     "chatAppsVoiceNotesSubtitle": "Send a voice note and 小蜗 will answer it.",
-    "chatAppsPartOfPro": "Chat apps are part of Omi Pro",
+    "chatAppsPartOfPro": "Chat apps are part of Pro",
     "chatAppsMessagesApp": "Messages",
     "@chatAppsShowInApp": {
         "description": "Switch title"
@@ -15408,7 +15420,7 @@
     "chatAppsChannelsTitle": "Chat apps",
     "chatAppsDoesAnswer": "Answers questions about your conversations and memories",
     "chatAppsChannelChats": "{app} chats",
-    "chatAppsIncludedWithPro": "INCLUDED WITH OMI PRO",
+    "chatAppsIncludedWithPro": "INCLUDED WITH PRO",
     "chatAppsLink": "Link",
     "@chatAppsDoesSave": {
         "description": "Capability bullet"
@@ -15645,7 +15657,7 @@
         "description": "Capability bullet"
     },
     "chatAppsTelegramStepStart": "Tap Start in your chat with 小蜗",
-    "chatAppsLocked": "Requires Omi Pro",
+    "chatAppsLocked": "Requires Pro",
     "chatAppsIMessageBody": "Hi 小蜗, link code {code}",
     "@chatAppsChatIn": {
         "description": "Fallback title for an untitled chat",
@@ -15713,9 +15725,9 @@
     "chatAppsLinkExpired": "That link expired. Tap Open Telegram for a new one.",
     "chatAppsIMessageTo": "To: 小蜗 · {address}",
     "@chatAppsIncludedWithPro": {
-        "description": "Small all-caps tag: chat apps come with the Omi Pro plan"
+        "description": "Small all-caps tag: chat apps come with the Pro plan"
     },
-    "chatAppsOmiPro": "OMI PRO",
+    "chatAppsOmiPro": "PRO",
     "reviewProposalCloseTask": "Mark “{task}” as done?",
     "@reviewProposalCloseTask": {
         "description": "Dream suggestion card: mark an open task as done",
@@ -15963,9 +15975,9 @@
     "@syncDetailsCopy": {
         "description": "Sync details button that copies the diagnostics text to the clipboard."
     },
-    "chatAppsChannelPlanRequired": "Available on Omi Pro",
+    "chatAppsChannelPlanRequired": "Available on Pro",
     "@chatAppsChannelPlanRequired": {
-        "description": "Chat apps row subtitle when the channel (iMessage) needs the Omi Pro plan; the plan name is not translated"
+        "description": "Chat apps row subtitle when the channel (iMessage) needs the Pro plan; the plan name is not translated"
     },
     "chatAppsAtCapacity": "{app} is at capacity",
     "@chatAppsAtCapacity": {
@@ -16642,7 +16654,7 @@
     "@onDeviceOptionChargingBody": {
         "description": "Explains the on-phone transcription option that runs while the phone charges"
     },
-    "onDeviceUpgradeBody": "Upgrade to Omi Pro for speaker separation and higher accuracy",
+    "onDeviceUpgradeBody": "Upgrade to Pro for speaker separation and higher accuracy",
     "@onDeviceUpgradeBody": {
         "description": "Explains what upgrading the plan gives"
     },
@@ -16862,7 +16874,7 @@
     "@onDeviceTranscribedSummarizedOnIphone": {
         "description": "Provenance label: transcript and summary were made on the iPhone"
     },
-    "onDeviceSummarizedByCloud": "Summarized by Omi Cloud",
+    "onDeviceSummarizedByCloud": "Summarized in the cloud",
     "@onDeviceSummarizedByCloud": {
         "description": "Provenance label: the summary was written by 小蜗's cloud service"
     },
@@ -16886,7 +16898,7 @@
     "@onDeviceWhyNoSummary": {
         "description": "Explanation: no summary because the user keeps everything local"
     },
-    "onDeviceWhyCloudTitle": "Why Omi Cloud wrote this summary",
+    "onDeviceWhyCloudTitle": "Why the cloud wrote this summary",
     "@onDeviceWhyCloudTitle": {
         "description": "Heading of an explanation box"
     },
@@ -16898,13 +16910,13 @@
     "@onDeviceWhyCloudPhone": {
         "description": "Why a summary used the cloud on a phone that cannot summarize on device; it does not count toward usage"
     },
-    "onDeviceRedoWithCloud": "Redo with Omi Cloud",
+    "onDeviceRedoWithCloud": "Redo in the cloud",
     "@onDeviceRedoWithCloud": {
         "description": "Button: transcribe and summarize this conversation again in 小蜗's cloud"
     },
-    "onDeviceRedoHint": "Upgrade to Omi Pro for speaker separation and higher accuracy",
+    "onDeviceRedoHint": "Upgrade to Pro for speaker separation and higher accuracy",
     "@onDeviceRedoHint": {
-        "description": "Hint under the Redo with Omi Cloud button"
+        "description": "Hint under the Redo in the cloud button"
     },
     "onDeviceKeepEverything": "Keep everything on this phone",
     "@onDeviceKeepEverything": {
@@ -16930,7 +16942,7 @@
     "@onDeviceSummariesOnIphone": {
         "description": "Value: summaries are made on the iPhone"
     },
-    "onDeviceSummariesCloud": "By Omi Cloud",
+    "onDeviceSummariesCloud": "In the cloud",
     "@onDeviceSummariesCloud": {
         "description": "Value: summaries are made by 小蜗's cloud"
     },
@@ -17680,7 +17692,7 @@
     },
     "yearlySwitchRowSavings": "Save {amount} a year",
     "@yearlySwitchRowSavings": {
-        "description": "Plans & Billing row subtitle for an Omi Pro monthly subscriber: the exact yearly saving with its currency, like US$89.97",
+        "description": "Plans & Billing row subtitle for a Pro monthly subscriber: the exact yearly saving with its currency, like US$89.97",
         "placeholders": {
             "amount": {
                 "type": "String"
@@ -17689,7 +17701,7 @@
     },
     "yearlySwitchHomeTitle": "Save {amount} a year with yearly",
     "@yearlySwitchHomeTitle": {
-        "description": "Home row for an Omi Pro monthly subscriber: yearly billing of the same plan saves this much a year; amount is the exact saving with its currency, like US$89.97",
+        "description": "Home row for a Pro monthly subscriber: yearly billing of the same plan saves this much a year; amount is the exact saving with its currency, like US$89.97",
         "placeholders": {
             "amount": {
                 "type": "String"
@@ -18403,7 +18415,7 @@
     },
     "paymentDeclinedMonthlyMessage": "Update it, or get {plan} back for {price} a month",
     "@paymentDeclinedMonthlyMessage": {
-        "description": "Home row line under 'Your card was declined' when a declined yearly renewal can switch to monthly. it = the card; plan = a product name such as Omi Pro; price = the monthly price, e.g. US$29.99",
+        "description": "Home row line under 'Your card was declined' when a declined yearly renewal can switch to monthly. it = the card; plan = a product name such as Pro; price = the monthly price, e.g. US$29.99",
         "placeholders": {
             "plan": {
                 "type": "String"
@@ -18415,7 +18427,7 @@
     },
     "paymentDeclinedMessage": "Update it to get {plan} back",
     "@paymentDeclinedMessage": {
-        "description": "Home row line under 'Your card was declined'. it = the card; plan = a product name such as Omi Pro"
+        "description": "Home row line under 'Your card was declined'. it = the card; plan = a product name such as Pro"
     },
     "hasLinkedTasksLabel": "Has linked tasks",
     "@hasLinkedTasksLabel": {
@@ -18451,7 +18463,7 @@
     },
     "monthlySwitchPlanValue": "{plan}, {price} a month",
     "@monthlySwitchPlanValue": {
-        "description": "Value of the Plan row in the switch-to-monthly sheet, e.g. \"Omi Pro, US$29.99 a month\"",
+        "description": "Value of the Plan row in the switch-to-monthly sheet, e.g. \"Pro, US$29.99 a month\"",
         "placeholders": {
             "plan": {
                 "type": "String"
@@ -18532,21 +18544,21 @@
     "@freeCapBody": {
         "description": "Body of the free-plan cap sheet"
     },
-    "omiProPlanName": "Omi Pro",
+    "omiProPlanName": "Pro",
     "@omiProPlanName": {
-        "description": "Product name of the paid plan; keep the brand name"
+        "description": "Product name of the paid plan; keep 'Pro'"
     },
     "freeCapProUnlimited": "Unlimited cloud transcription",
     "@freeCapProUnlimited": {
-        "description": "Omi Pro benefit on the cap sheet"
+        "description": "Pro benefit on the cap sheet"
     },
     "freeCapProAccuracy": "Best accuracy",
     "@freeCapProAccuracy": {
-        "description": "Omi Pro benefit on the cap sheet"
+        "description": "Pro benefit on the cap sheet"
     },
     "freeCapProWaiting": "Transcribes your waiting recordings",
     "@freeCapProWaiting": {
-        "description": "Omi Pro benefit: recordings held at the cap get transcribed"
+        "description": "Pro benefit: recordings held at the cap get transcribed"
     },
     "freeCapPhoneSubtitle": "Free. Stays on until you switch back.",
     "@freeCapPhoneSubtitle": {
@@ -18558,7 +18570,7 @@
     },
     "getPro": "Get Pro",
     "@getPro": {
-        "description": "Short button label to open the Omi Pro plans; keep 'Pro'"
+        "description": "Short button label to open the Pro plans; keep 'Pro'"
     },
     "unlock": "Unlock",
     "@unlock": {
@@ -18568,9 +18580,9 @@
     "@transcribeWith": {
         "description": "Settings section header above the transcription source choices"
     },
-    "omiCloud": "小蜗 cloud",
+    "omiCloud": "Cloud",
     "@omiCloud": {
-        "description": "Transcription source: 小蜗's cloud service; keep '小蜗'"
+        "description": "Transcription source for 小蜗's cloud service"
     },
     "thisPhone": "This phone",
     "@thisPhone": {
@@ -18894,11 +18906,11 @@
     },
     "prepaidCodeEntry": "Have a code?",
     "@prepaidCodeEntry": {
-        "description": "Link on the paywall and plans sheet that opens the sheet to redeem a prepaid Omi Pro code"
+        "description": "Link on the paywall and plans sheet that opens the sheet to redeem a prepaid Pro code"
     },
     "prepaidCodeTitle": "Redeem a code",
     "@prepaidCodeTitle": {
-        "description": "Title of the sheet to redeem a prepaid Omi Pro code"
+        "description": "Title of the sheet to redeem a prepaid Pro code"
     },
     "prepaidCodeFieldHint": "Enter your code",
     "@prepaidCodeFieldHint": {
@@ -18931,7 +18943,7 @@
     },
     "playStripePlanPaused": "Your {plan} plan is paused.",
     "@playStripePlanPaused": {
-        "description": "Home row line under 'Your card was declined' on an Android build that sells through Google Play. Neutral: names no place or way to pay. plan = a product name such as Omi Pro.",
+        "description": "Home row line under 'Your card was declined' on an Android build that sells through Google Play. Neutral: names no place or way to pay. plan = a product name such as Pro.",
         "placeholders": {
             "plan": {
                 "type": "String"

@@ -173,9 +173,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     FlutterError.onError = previous;
     expect(errors.map((e) => e.toString()).where((e) => !e.contains('usage_stat_tile.dart')), isEmpty);
-    final badge = tester.renderObject<RenderParagraph>(find.text('Omi Pro'));
+    final badge = tester.renderObject<RenderParagraph>(find.text('Pro'));
     final lines = badge
-        .getBoxesForSelection(const TextSelection(baseOffset: 0, extentOffset: 'Omi Pro'.length))
+        .getBoxesForSelection(const TextSelection(baseOffset: 0, extentOffset: 'Pro'.length))
         .map((box) => box.top)
         .toSet();
     expect(lines, hasLength(1), reason: 'the plan name breaks across lines');

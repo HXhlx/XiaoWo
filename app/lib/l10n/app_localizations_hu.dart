@@ -2821,7 +2821,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get submitAppTermsAgreement =>
-      'Az alkalmazás beküldésével elfogadom az 小蜗 AI Szolgáltatási Feltételeit és Adatvédelmi Irányelveit';
+      'Az alkalmazás beküldésével elfogadom az 小蜗 Szolgáltatási Feltételeit és Adatvédelmi Irányelveit';
 
   @override
   String get submitApp => 'Alkalmazás beküldése';
@@ -2867,7 +2867,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get dataAccessWarning =>
-      'Ez az alkalmazás hozzáfér az adataihoz. Az 小蜗 AI nem felelős azért, hogy ez az alkalmazás hogyan használja, módosítja vagy törli az adatait';
+      'Ez az alkalmazás hozzáfér az adataihoz. Az 小蜗 nem felelős azért, hogy ez az alkalmazás hogyan használja, módosítja vagy törli az adatait';
 
   @override
   String get installApp => 'Alkalmazás telepítése';
@@ -3212,7 +3212,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pro => 'Pro';
 
   @override
-  String get upgradeToPro => 'Frissítés Omi Pro-ra';
+  String get upgradeToPro => 'Frissítés Pro-ra';
 
   @override
   String get getOmiDevice => 'Súgó és dokumentáció';
@@ -4010,7 +4010,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get dataAccessNoticeDescription =>
-      'Ez az alkalmazás hozzá fog férni az adataidhoz. Az 小蜗 AI nem felelős azért, hogy ez az alkalmazás hogyan használja, módosítja vagy törli az adataidat';
+      'Ez az alkalmazás hozzá fog férni az adataidhoz. Az 小蜗 nem felelős azért, hogy ez az alkalmazás hogyan használja, módosítja vagy törli az adataidat';
 
   @override
   String get copyUrl => 'URL másolása';
@@ -4331,15 +4331,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get trainingDataProgram => 'Képzési adatprogram';
 
   @override
-  String get getOmiUnlimitedFree =>
-      'Szerezze meg az Omi Pro-t ingyen, ha hozzájárul adataival az AI modellek képzéséhez.';
+  String get getOmiUnlimitedFree => 'Szerezze meg az Pro-t ingyen, ha hozzájárul adataival az AI modellek képzéséhez.';
 
   @override
   String get trainingDataBullets =>
       '• Az adataid segítenek az AI-modellek fejlesztésében\n• Csak a nem érzékeny adatok kerülnek megosztásra';
 
   @override
-  String get learnMoreAtOmiTraining => 'További információ: xiaowozhushou.icu/training';
+  String get learnMoreAtOmiTraining => 'Olvassa el az Adatvédelmi irányelveket';
 
   @override
   String get agreeToContributeData => 'Megértem és beleegyezem, hogy hozzájáruljak adataimmal az AI képzéséhez';
@@ -5266,7 +5265,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get wrappedSwipeUpToBegin => 'Húzd felfelé a kezdéshez';
 
   @override
-  String get wrappedShareText => '2025-öm, az 小蜗 által megőrizve ✨ xiaowozhushou.icu/wrapped';
+  String get wrappedShareText => '2025-öm, az 小蜗 által megőrizve ✨';
 
   @override
   String get wrappedFailedToShare => 'Megosztás sikertelen. Kérjük, próbáld újra.';
@@ -5845,7 +5844,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get batteryUsageHigher => 'Az akkumulátorhasználat magasabb lesz, mint a felhő átírás esetén.';
 
   @override
-  String get considerOmiCloud => 'Fontold meg az Omi Cloud használatát a jobb teljesítmény érdekében.';
+  String get considerOmiCloud => 'Fontold meg a felhő használatát a jobb teljesítmény érdekében.';
 
   @override
   String get highResourceUsage => 'Magas erőforrás-használat';
@@ -6092,7 +6091,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get writeReviewOptional => 'Írj véleményt (opcionális)';
 
   @override
-  String get setupQuestionsIntro => 'Segíts nekünk fejleszteni az 小蜗t néhány kérdés megválaszolásával.  🫶 💜';
+  String get setupQuestionsIntro => 'Segíts nekünk fejleszteni az 小蜗t néhány kérdés megválaszolásával. 🫶 💜';
 
   @override
   String get setupQuestionProfession => '1. Mi a foglalkozásod?';
@@ -9757,7 +9756,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get downgradeToFreemiumAction => 'Váltás az ingyenes verzióra';
 
   @override
-  String get getFreeUnlimitedAccess => 'Szerezd meg ingyen az Omi Pro-t';
+  String get getFreeUnlimitedAccess => 'Szerezd meg ingyen az Pro-t';
 
   @override
   String get shareDataForTraining => 'Adatmegosztás tanításhoz';
@@ -11293,6 +11292,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get voiceQuestionNoSpeech => 'Nem értettem — próbáld újra';
 
   @override
+  String get siriShortcutsAskPhrase => 'Ask 小蜗';
+
+  @override
+  String get siriShortcutsQuestionPhrase => 'Question for 小蜗';
+
+  @override
+  String get siriShortcutsSearchPhrase => 'Search 小蜗';
+
+  @override
   String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
 
   @override
@@ -12755,7 +12763,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chatAppsVoiceNotesSubtitle => 'Küldj egy hangüzenetet, és 小蜗 válaszol rá.';
 
   @override
-  String get chatAppsPartOfPro => 'A csevegőalkalmazások a Omi Pro részei';
+  String get chatAppsPartOfPro => 'A csevegőalkalmazások a Pro részei';
 
   @override
   String get chatAppsMessagesApp => 'Üzenetek';
@@ -12782,7 +12790,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get chatAppsIncludedWithPro => 'AZ OMI PRO RÉSZE';
+  String get chatAppsIncludedWithPro => 'AZ PRO RÉSZE';
 
   @override
   String get chatAppsLink => 'Link';
@@ -12933,7 +12941,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get chatAppsTelegramStepStart => 'Koppints az Indítás gombra az 小蜗val folytatott csevegésedben';
 
   @override
-  String get chatAppsLocked => 'Omi Pro szükséges';
+  String get chatAppsLocked => 'Pro szükséges';
 
   @override
   String chatAppsIMessageBody(String code) {
@@ -12980,7 +12988,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get chatAppsOmiPro => 'OMI PRO';
+  String get chatAppsOmiPro => 'PRO';
 
   @override
   String reviewProposalCloseTask(String task) {
@@ -13250,7 +13258,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get syncDetailsCopy => 'Részletek másolása az ügyfélszolgálatnak';
 
   @override
-  String get chatAppsChannelPlanRequired => 'Elérhető az Omi Pro csomagban';
+  String get chatAppsChannelPlanRequired => 'Elérhető az Pro csomagban';
 
   @override
   String chatAppsAtCapacity(String app) {
@@ -13751,7 +13759,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceOptionChargingBody => 'A telefon töltése közben fut.';
 
   @override
-  String get onDeviceUpgradeBody => 'Válts Omi Pro-ra a beszélők elkülönítéséhez és a nagyobb pontosságért';
+  String get onDeviceUpgradeBody => 'Válts Pro-ra a beszélők elkülönítéséhez és a nagyobb pontosságért';
 
   @override
   String get onDeviceAtCapFooter => 'Egyik esetben sem vész el semmi. Ezt itt módosíthatod: Beállítások › Átírás.';
@@ -13905,7 +13913,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceTranscribedSummarizedOnIphone => 'Átírva és összefoglalva ezen az iPhone-on';
 
   @override
-  String get onDeviceSummarizedByCloud => 'Összefoglalta: Omi Cloud';
+  String get onDeviceSummarizedByCloud => 'Összefoglalta: a felhő';
 
   @override
   String get onDeviceWhyPhoneTitle => 'Miért a telefonodon készült';
@@ -13923,7 +13931,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceWhyNoSummary => 'Mindent ezen a telefonon tartasz, ezért nincs összefoglaló.';
 
   @override
-  String get onDeviceWhyCloudTitle => 'Miért az Omi Cloud készítette ezt az összefoglalót';
+  String get onDeviceWhyCloudTitle => 'Miért a felhő készítette ezt az összefoglalót';
 
   @override
   String get onDeviceWhyCloudIphone =>
@@ -13934,10 +13942,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ez a telefon önállóan nem tud összefoglalni. Az átirat a telefonodon készült, és csak a szövegét küldtük el az 小蜗nak összefoglalásra. Nem számít bele a használatba.';
 
   @override
-  String get onDeviceRedoWithCloud => 'Újra az Omi Clouddal';
+  String get onDeviceRedoWithCloud => 'Újra a felhővel';
 
   @override
-  String get onDeviceRedoHint => 'Válts Omi Pro-ra a beszélők elkülönítéséhez és a nagyobb pontosságért';
+  String get onDeviceRedoHint => 'Válts Pro-ra a beszélők elkülönítéséhez és a nagyobb pontosságért';
 
   @override
   String get onDeviceKeepEverything => 'Minden maradjon ezen a telefonon';
@@ -13958,7 +13966,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onDeviceSummariesOnIphone => 'Ezen az iPhone-on';
 
   @override
-  String get onDeviceSummariesCloud => 'Omi Clouddal';
+  String get onDeviceSummariesCloud => 'A felhővel';
 
   @override
   String get onDeviceSaveLiveHours => 'Mindig ezen a telefonon írja át';
@@ -15216,7 +15224,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get freeCapBody => 'Az 小蜗 továbbra is rögzít. Válaszd ki, hogyan folytatódjon az átírás.';
 
   @override
-  String get omiProPlanName => 'Omi Pro';
+  String get omiProPlanName => 'Pro';
 
   @override
   String get freeCapProUnlimited => 'Korlátlan felhőalapú átírás';
@@ -15243,7 +15251,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get transcribeWith => 'Átírás ezzel';
 
   @override
-  String get omiCloud => '小蜗 felhő';
+  String get omiCloud => 'Felhő';
 
   @override
   String get thisPhone => 'Ez a telefon';

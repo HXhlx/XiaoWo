@@ -5448,7 +5448,7 @@ abstract class AppLocalizations {
   /// Terms and conditions agreement checkbox text
   ///
   /// In en, this message translates to:
-  /// **'By submitting this app, I agree to the 小蜗 AI Terms of Service and Privacy Policy'**
+  /// **'By submitting this app, I agree to the 小蜗 Terms of Service and Privacy Policy'**
   String get submitAppTermsAgreement;
 
   /// Button text to submit the app
@@ -5532,7 +5532,7 @@ abstract class AppLocalizations {
   /// Warning message about app data access in confirmation dialog
   ///
   /// In en, this message translates to:
-  /// **'This app will access your data. 小蜗 AI is not responsible for how your data is used, modified, or deleted by this app'**
+  /// **'This app will access your data. 小蜗 is not responsible for how your data is used, modified, or deleted by this app'**
   String get dataAccessWarning;
 
   /// Button label to install an app
@@ -6186,7 +6186,7 @@ abstract class AppLocalizations {
   /// Subscription banner button text
   ///
   /// In en, this message translates to:
-  /// **'Upgrade to Omi Pro'**
+  /// **'Upgrade to Pro'**
   String get upgradeToPro;
 
   /// Widget title for device promotion
@@ -7692,7 +7692,7 @@ abstract class AppLocalizations {
   /// Description for data access notice dialog
   ///
   /// In en, this message translates to:
-  /// **'This app will access your data. 小蜗 AI is not responsible for how your data is used, modified, or deleted by this app'**
+  /// **'This app will access your data. 小蜗 is not responsible for how your data is used, modified, or deleted by this app'**
   String get dataAccessNoticeDescription;
 
   /// Button to copy conversation URL to clipboard
@@ -8235,10 +8235,10 @@ abstract class AppLocalizations {
   /// **'Training Data Program'**
   String get trainingDataProgram;
 
-  /// Description for getting Omi Pro free by contributing data
+  /// Description for getting Pro free by contributing data
   ///
   /// In en, this message translates to:
-  /// **'Get Omi Pro for free by contributing your data to train AI models.'**
+  /// **'Get Pro for free by contributing your data to train AI models.'**
   String get getOmiUnlimitedFree;
 
   /// Bullet points explaining training data program benefits
@@ -8247,10 +8247,10 @@ abstract class AppLocalizations {
   /// **'• Your data helps improve AI models\n• Only non-sensitive data is shared'**
   String get trainingDataBullets;
 
-  /// Link text to learn more about training
+  /// Link text that opens the privacy policy
   ///
   /// In en, this message translates to:
-  /// **'Learn more at xiaowozhushou.icu/training'**
+  /// **'Read our Privacy Policy'**
   String get learnMoreAtOmiTraining;
 
   /// Checkbox label for agreeing to contribute data
@@ -9948,7 +9948,7 @@ abstract class AppLocalizations {
   /// Text shared when sharing wrapped images
   ///
   /// In en, this message translates to:
-  /// **'My 2025, remembered by 小蜗 ✨ xiaowozhushou.icu/wrapped'**
+  /// **'My 2025, remembered by 小蜗 ✨'**
   String get wrappedShareText;
 
   /// Error message when sharing fails
@@ -11040,7 +11040,7 @@ abstract class AppLocalizations {
   /// Suggestion to use cloud transcription
   ///
   /// In en, this message translates to:
-  /// **'Consider using Omi Cloud for better performance.'**
+  /// **'Consider using cloud processing for better performance.'**
   String get considerOmiCloud;
 
   /// Title for high resource usage dialog
@@ -11472,7 +11472,7 @@ abstract class AppLocalizations {
   /// Intro text for setup questions page
   ///
   /// In en, this message translates to:
-  /// **'Help us improve 小蜗 by answering a few questions.  🫶 💜'**
+  /// **'Help us improve 小蜗 by answering a few questions. 🫶 💜'**
   String get setupQuestionsIntro;
 
   /// Question about profession
@@ -18033,10 +18033,10 @@ abstract class AppLocalizations {
   /// **'Downgrade to Freemium'**
   String get downgradeToFreemiumAction;
 
-  /// Title of the training-data opt-in card offering free Omi Pro
+  /// Title of the training-data opt-in card offering free Pro
   ///
   /// In en, this message translates to:
-  /// **'Get Omi Pro Free'**
+  /// **'Get Pro Free'**
   String get getFreeUnlimitedAccess;
 
   /// Subtitle of the training-data opt-in card
@@ -20541,6 +20541,24 @@ abstract class AppLocalizations {
   /// **'Didn\'t catch that — try again'**
   String get voiceQuestionNoSpeech;
 
+  /// Literal English Siri App Shortcut phrase; do not translate
+  ///
+  /// In en, this message translates to:
+  /// **'Ask 小蜗'**
+  String get siriShortcutsAskPhrase;
+
+  /// Literal English Siri App Shortcut phrase; do not translate
+  ///
+  /// In en, this message translates to:
+  /// **'Question for 小蜗'**
+  String get siriShortcutsQuestionPhrase;
+
+  /// Literal English Siri App Shortcut phrase; do not translate
+  ///
+  /// In en, this message translates to:
+  /// **'Search 小蜗'**
+  String get siriShortcutsSearchPhrase;
+
   /// No description provided for @siriIndexSetting.
   ///
   /// In en, this message translates to:
@@ -22764,7 +22782,7 @@ abstract class AppLocalizations {
   /// Heading of the upgrade card for free users
   ///
   /// In en, this message translates to:
-  /// **'Chat apps are part of Omi Pro'**
+  /// **'Chat apps are part of Pro'**
   String get chatAppsPartOfPro;
 
   /// Name of Apple's Messages app, as shown on the device in this language
@@ -22809,10 +22827,10 @@ abstract class AppLocalizations {
   /// **'{app} chats'**
   String chatAppsChannelChats(String app);
 
-  /// Small all-caps tag: chat apps come with the Omi Pro plan
+  /// Small all-caps tag: chat apps come with the Pro plan
   ///
   /// In en, this message translates to:
-  /// **'INCLUDED WITH OMI PRO'**
+  /// **'INCLUDED WITH PRO'**
   String get chatAppsIncludedWithPro;
 
   /// Noun used in the copy confirmation, e.g. 'Link copied'
@@ -23082,7 +23100,7 @@ abstract class AppLocalizations {
   /// Accessibility label for the lock icon on a chat app row for free users
   ///
   /// In en, this message translates to:
-  /// **'Requires Omi Pro'**
+  /// **'Requires Pro'**
   String get chatAppsLocked;
 
   /// The text message the person sends to 小蜗. Keep {code} exactly; it is a one-time code
@@ -23160,7 +23178,7 @@ abstract class AppLocalizations {
   /// Small all-caps plan tag
   ///
   /// In en, this message translates to:
-  /// **'OMI PRO'**
+  /// **'PRO'**
   String get chatAppsOmiPro;
 
   /// Dream suggestion card: mark an open task as done
@@ -23607,10 +23625,10 @@ abstract class AppLocalizations {
   /// **'Copy details for support'**
   String get syncDetailsCopy;
 
-  /// Chat apps row subtitle when the channel (iMessage) needs the Omi Pro plan; the plan name is not translated
+  /// Chat apps row subtitle when the channel (iMessage) needs the Pro plan; the plan name is not translated
   ///
   /// In en, this message translates to:
-  /// **'Available on Omi Pro'**
+  /// **'Available on Pro'**
   String get chatAppsChannelPlanRequired;
 
   /// Chat apps row subtitle when all seats for the channel are taken; app is iMessage or Telegram
@@ -24498,7 +24516,7 @@ abstract class AppLocalizations {
   /// Explains what upgrading the plan gives
   ///
   /// In en, this message translates to:
-  /// **'Upgrade to Omi Pro for speaker separation and higher accuracy'**
+  /// **'Upgrade to Pro for speaker separation and higher accuracy'**
   String get onDeviceUpgradeBody;
 
   /// Footer under the usage-limit sheet; 'Settings › Transcription' is a menu path
@@ -24756,7 +24774,7 @@ abstract class AppLocalizations {
   /// Provenance label: the summary was written by 小蜗's cloud service
   ///
   /// In en, this message translates to:
-  /// **'Summarized by Omi Cloud'**
+  /// **'Summarized in the cloud'**
   String get onDeviceSummarizedByCloud;
 
   /// Heading of an explanation box
@@ -24792,7 +24810,7 @@ abstract class AppLocalizations {
   /// Heading of an explanation box
   ///
   /// In en, this message translates to:
-  /// **'Why Omi Cloud wrote this summary'**
+  /// **'Why the cloud wrote this summary'**
   String get onDeviceWhyCloudTitle;
 
   /// Why a summary used the cloud on an iPhone that cannot summarize on device; it does not count toward usage
@@ -24810,13 +24828,13 @@ abstract class AppLocalizations {
   /// Button: transcribe and summarize this conversation again in 小蜗's cloud
   ///
   /// In en, this message translates to:
-  /// **'Redo with Omi Cloud'**
+  /// **'Redo in the cloud'**
   String get onDeviceRedoWithCloud;
 
-  /// Hint under the Redo with Omi Cloud button
+  /// Hint under the Redo in the cloud button
   ///
   /// In en, this message translates to:
-  /// **'Upgrade to Omi Pro for speaker separation and higher accuracy'**
+  /// **'Upgrade to Pro for speaker separation and higher accuracy'**
   String get onDeviceRedoHint;
 
   /// Setting: never send anything to the cloud
@@ -24858,7 +24876,7 @@ abstract class AppLocalizations {
   /// Value: summaries are made by 小蜗's cloud
   ///
   /// In en, this message translates to:
-  /// **'By Omi Cloud'**
+  /// **'In the cloud'**
   String get onDeviceSummariesCloud;
 
   /// Setting title: always transcribe on this phone
@@ -25665,13 +25683,13 @@ abstract class AppLocalizations {
   /// **'Switch to Yearly'**
   String get yearlySwitchTitle;
 
-  /// Plans & Billing row subtitle for an Omi Pro monthly subscriber: the exact yearly saving with its currency, like US$89.97
+  /// Plans & Billing row subtitle for a Pro monthly subscriber: the exact yearly saving with its currency, like US$89.97
   ///
   /// In en, this message translates to:
   /// **'Save {amount} a year'**
   String yearlySwitchRowSavings(String amount);
 
-  /// Home row for an Omi Pro monthly subscriber: yearly billing of the same plan saves this much a year; amount is the exact saving with its currency, like US$89.97
+  /// Home row for a Pro monthly subscriber: yearly billing of the same plan saves this much a year; amount is the exact saving with its currency, like US$89.97
   ///
   /// In en, this message translates to:
   /// **'Save {amount} a year with yearly'**
@@ -26583,13 +26601,13 @@ abstract class AppLocalizations {
   /// **'Your card was declined'**
   String get paymentDeclinedTitle;
 
-  /// Home row line under 'Your card was declined' when a declined yearly renewal can switch to monthly. it = the card; plan = a product name such as Omi Pro; price = the monthly price, e.g. US$29.99
+  /// Home row line under 'Your card was declined' when a declined yearly renewal can switch to monthly. it = the card; plan = a product name such as Pro; price = the monthly price, e.g. US$29.99
   ///
   /// In en, this message translates to:
   /// **'Update it, or get {plan} back for {price} a month'**
   String paymentDeclinedMonthlyMessage(String plan, String price);
 
-  /// Home row line under 'Your card was declined'. it = the card; plan = a product name such as Omi Pro
+  /// Home row line under 'Your card was declined'. it = the card; plan = a product name such as Pro
   ///
   /// In en, this message translates to:
   /// **'Update it to get {plan} back'**
@@ -26643,7 +26661,7 @@ abstract class AppLocalizations {
   /// **'Switch to Monthly'**
   String get monthlySwitchTitle;
 
-  /// Value of the Plan row in the switch-to-monthly sheet, e.g. "Omi Pro, US$29.99 a month"
+  /// Value of the Plan row in the switch-to-monthly sheet, e.g. "Pro, US$29.99 a month"
   ///
   /// In en, this message translates to:
   /// **'{plan}, {price} a month'**
@@ -26715,25 +26733,25 @@ abstract class AppLocalizations {
   /// **'小蜗 is still recording. Choose how to keep transcribing.'**
   String get freeCapBody;
 
-  /// Product name of the paid plan; keep the brand name
+  /// Product name of the paid plan; keep 'Pro'
   ///
   /// In en, this message translates to:
-  /// **'Omi Pro'**
+  /// **'Pro'**
   String get omiProPlanName;
 
-  /// Omi Pro benefit on the cap sheet
+  /// Pro benefit on the cap sheet
   ///
   /// In en, this message translates to:
   /// **'Unlimited cloud transcription'**
   String get freeCapProUnlimited;
 
-  /// Omi Pro benefit on the cap sheet
+  /// Pro benefit on the cap sheet
   ///
   /// In en, this message translates to:
   /// **'Best accuracy'**
   String get freeCapProAccuracy;
 
-  /// Omi Pro benefit: recordings held at the cap get transcribed
+  /// Pro benefit: recordings held at the cap get transcribed
   ///
   /// In en, this message translates to:
   /// **'Transcribes your waiting recordings'**
@@ -26751,7 +26769,7 @@ abstract class AppLocalizations {
   /// **'Transcribing on this phone'**
   String get transcribingOnThisPhone;
 
-  /// Short button label to open the Omi Pro plans; keep 'Pro'
+  /// Short button label to open the Pro plans; keep 'Pro'
   ///
   /// In en, this message translates to:
   /// **'Get Pro'**
@@ -26769,10 +26787,10 @@ abstract class AppLocalizations {
   /// **'Transcribe with'**
   String get transcribeWith;
 
-  /// Transcription source: 小蜗's cloud service; keep '小蜗'
+  /// Transcription source for 小蜗's cloud service
   ///
   /// In en, this message translates to:
-  /// **'小蜗 cloud'**
+  /// **'Cloud'**
   String get omiCloud;
 
   /// Transcription source: on this phone
@@ -27201,13 +27219,13 @@ abstract class AppLocalizations {
   /// **'Order placed. Check your email for the confirmation.'**
   String get shopOrderPlacedCheckEmail;
 
-  /// Link on the paywall and plans sheet that opens the sheet to redeem a prepaid Omi Pro code
+  /// Link on the paywall and plans sheet that opens the sheet to redeem a prepaid Pro code
   ///
   /// In en, this message translates to:
   /// **'Have a code?'**
   String get prepaidCodeEntry;
 
-  /// Title of the sheet to redeem a prepaid Omi Pro code
+  /// Title of the sheet to redeem a prepaid Pro code
   ///
   /// In en, this message translates to:
   /// **'Redeem a code'**
@@ -27249,7 +27267,7 @@ abstract class AppLocalizations {
   /// **'Billed through xiaowozhushou.icu.'**
   String get playStripeBilledOnWebShort;
 
-  /// Home row line under 'Your card was declined' on an Android build that sells through Google Play. Neutral: names no place or way to pay. plan = a product name such as Omi Pro.
+  /// Home row line under 'Your card was declined' on an Android build that sells through Google Play. Neutral: names no place or way to pay. plan = a product name such as Pro.
   ///
   /// In en, this message translates to:
   /// **'Your {plan} plan is paused.'**
