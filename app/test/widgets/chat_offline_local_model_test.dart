@@ -110,6 +110,22 @@ ProviderApi _providerApi({
       },
     );
 
+ServerMessage _aiWithFollowUp(String question) => ServerMessage(
+      'a1',
+      DateTime.utc(2026, 12, 18),
+      'Answer',
+      MessageSender.ai,
+      MessageType.text,
+      null,
+      false,
+      [],
+      [],
+      [],
+      contentBlocks: [
+        {'type': 'followUp', 'text': question},
+      ],
+    );
+
 Map<String, Object?> _llmSettings({String primary = 'local-llm', Map<String, String>? selected}) => {
       'version': 1,
       'accounts': [
@@ -254,11 +270,93 @@ void main() {
     expect(provider.messages.any((m) => m.text == 'Anybody there?'), isTrue);
   });
 
+  testWidgets('offline-ready empty chat shows the greeting and usable starter prompts', (tester) async {
+    final provider = await pumpChat(tester, eligible: () async => true);
+
+    expect(find.text('No internet connection'), findsNothing);
+    expect(find.byKey(const Key('chat_greeting_rise')), findsOneWidget);
+    final starter = find.byKey(const Key('chat_starter_capabilities'));
+    expect(starter, findsOneWidget);
+    final prompt = tester.widget<Text>(find.descendant(of: starter, matching: find.byType(Text))).data!;
+
+    await tester.tap(starter);
+    await tester.pump();
+    final input = tester.widget<TextField>(find.byKey(const ValueKey('omi.chat.input')));
+    expect(input.controller!.text, prompt);
+
+    await tester.tap(find.byKey(const ValueKey('omi.chat.send')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(provider.messages.any((m) => m.text == prompt), isTrue);
+  });
+
+  testWidgets('offline-ready follow-up suggestion is shown and sends with the local model', (tester) async {
+    final provider = _QuietMessages(_Sessions())
+      ..chatSessionId = 'offline-session'
+      ..replyStreamOverride = (text, {appId, filesId, context, chatSessionId}) async* {
+        yield ServerMessageChunk(
+          'r1',
+          '',
+          MessageChunkType.done,
+          message: ServerMessage(
+            'r1',
+            DateTime.utc(2026, 12, 18),
+            'Local reply',
+            MessageSender.ai,
+            MessageType.text,
+            null,
+            false,
+            [],
+            [],
+            [],
+          ),
+        );
+      }
+      ..addMessage(_aiWithFollowUp('What should I do next?'));
+    await pumpChat(tester, provider: provider, eligible: () async => true);
+
+    expect(find.text('No internet connection'), findsNothing);
+    expect(find.byKey(const Key('chat_followup_suggestions')), findsOneWidget);
+    final chip = find.byKey(const Key('chat_followup_chip'));
+    expect(chip, findsOneWidget);
+
+    await tester.tap(chip);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(provider.messages.any((m) => m.text == 'What should I do next?'), isTrue);
+  });
+
   testWidgets('a downloaded model is not enough when the route is cloud', (tester) async {
     await pumpChat(tester, eligible: () async => false);
 
     expect(sendEnabled(tester), isFalse);
     expect(find.text("You're offline. Reconnect to send messages."), findsOneWidget);
+    expect(find.text('No internet connection'), findsOneWidget);
+    expect(find.byKey(const Key('chat_starter_goal')), findsNothing);
+  });
+
+  testWidgets('not-ready offline chat keeps the no-internet greeting and hides suggestions and follow-up',
+      (tester) async {
+    final provider = await pumpChat(tester, eligible: () async => false);
+
+    expect(find.text('No internet connection'), findsOneWidget);
+    expect(find.byKey(const Key('chat_starter_goal')), findsNothing);
+
+    provider.addMessage(_aiWithFollowUp('What should I do next?'));
+    await tester.pump();
+    expect(find.byKey(const Key('chat_followup_suggestions')), findsNothing);
+  });
+
+  testWidgets('upstream offline chat keeps the no-internet greeting and hides suggestions and follow-up',
+      (tester) async {
+    final provider = await pumpChat(tester, localFork: false, eligible: () async => true);
+
+    expect(find.text('No internet connection'), findsOneWidget);
+    expect(find.byKey(const Key('chat_starter_goal')), findsNothing);
+
+    provider.addMessage(_aiWithFollowUp('What should I do next?'));
+    await tester.pump();
+    expect(find.byKey(const Key('chat_followup_suggestions')), findsNothing);
   });
 
   testWidgets('a kept-alive page re-resolves cloud to local and back on provider changes', (tester) async {
@@ -333,10 +431,16 @@ void main() {
   });
 
   testWidgets('an attachment keeps the upstream gate even with a ready local model', (tester) async {
-    await pumpChat(tester, eligible: () async => true, withAttachment: true);
+    final provider = await pumpChat(tester, eligible: () async => true, withAttachment: true);
 
     expect(sendEnabled(tester), isFalse);
     expect(find.text("You're offline. Reconnect to send messages."), findsOneWidget);
+    expect(find.text('No internet connection'), findsOneWidget);
+    expect(find.byKey(const Key('chat_starter_goal')), findsNothing);
+
+    provider.addMessage(_aiWithFollowUp('What should I do next?'));
+    await tester.pump();
+    expect(find.byKey(const Key('chat_followup_suggestions')), findsNothing);
   });
 
   testWidgets('an online attachment stays sendable even when the offline gate is closed', (tester) async {
@@ -354,10 +458,13 @@ void main() {
     await tester.pump();
     expect(sendEnabled(tester), isFalse);
     expect(find.text("You're offline. Reconnect to send messages."), findsOneWidget);
+    expect(find.text('No internet connection'), findsOneWidget);
+    expect(find.byKey(const Key('chat_starter_goal')), findsNothing);
 
     provider.setMultiUploadingFileStatus(['/tmp/xw-offline-upload'], false);
     await tester.pump();
     expect(sendEnabled(tester), isTrue);
+    expect(find.text('No internet connection'), findsNothing);
 
     provider.uploadedFiles.add(
       MessageFile('openai', null, 'photo.png', 'image/png', 'file-1', DateTime.utc(2026, 12, 18), null),
@@ -365,6 +472,7 @@ void main() {
     provider.notifyListeners();
     await tester.pump();
     expect(sendEnabled(tester), isFalse);
+    expect(find.text('No internet connection'), findsOneWidget);
   });
 
   testWidgets('offline local build does not open attachment uploads from the attach button', (tester) async {

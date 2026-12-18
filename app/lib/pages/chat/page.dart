@@ -443,7 +443,11 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                           : provider.isClearingChat
                               ? OmiLoadingState(label: context.l10n.deletingMessages)
                               : (provider.messages.isEmpty)
-                                  ? ChatGreeting(isConnected: connectivityProvider.isConnected, name: prefs.givenName)
+                                  ? ChatGreeting(
+                                      isConnected:
+                                          connectivityProvider.isConnected || _offlinePlainTextSendAllowed(provider),
+                                      name: prefs.givenName,
+                                    )
                                   : _buildTranscript(provider),
                     ),
                     const ChatBudgetPause(),
@@ -556,12 +560,13 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
         // Attachments still need an upload, so the offline allowance only
         // applies to a plain text question.
         final offlineChatOk = _offlinePlainTextSendAllowed(provider);
+        final effectiveConnected = connectivityProvider.isConnected || offlineChatOk;
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // Selected images display above the composer
             const ChatSelectedFilesStrip(),
-            if (!connectivityProvider.isConnected && !offlineChatOk) const ChatOfflineHint(),
+            if (!effectiveConnected) const ChatOfflineHint(),
             // Scope chip (#4515) — clears an active conversation scope (Ask about this)
             Builder(
               builder: (context) {
@@ -587,7 +592,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
             ),
             if (provider.messages.isEmpty && !provider.isLoadingMessages && !provider.isClearingChat)
               ChatSuggestions(
-                isConnected: connectivityProvider.isConnected,
+                isConnected: effectiveConnected,
                 hasExistingData: _chatScope != null ||
                     (context.watch<ConversationProvider?>()?.conversations.isNotEmpty ?? false) ||
                     (context.watch<MemoriesProvider?>()?.memories.isNotEmpty ?? false),
@@ -600,7 +605,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                   OmiHaptics.selection();
                 },
               ),
-            if (followUp != null && connectivityProvider.isConnected && !voiceActive)
+            if (followUp != null && effectiveConnected && !voiceActive)
               Padding(
                 key: const Key('chat_followup_suggestions'),
                 padding: const EdgeInsets.symmetric(horizontal: OmiSpacing.sm, vertical: OmiSpacing.xs),
