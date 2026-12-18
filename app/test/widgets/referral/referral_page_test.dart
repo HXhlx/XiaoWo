@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/http/api/referrals.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/referral/referral_page.dart';
 import 'package:omi/ui/ui.dart';
@@ -172,7 +173,8 @@ void main() {
       'claimable_months': 3,
       'reward_status': 'active'
     });
-    await tester.pumpWidget(host(ReferralPage(
+    await tester.pumpWidget(host(ReferralPage.forTest(
+        campaignEnabled: true,
         accountChanges: const Stream.empty(),
         createSession: () => ReferralLinkSession(isCurrent: () => true, load: () async => snapshot))));
     await tester.pumpAndSettle();
@@ -185,7 +187,8 @@ void main() {
   testWidgets('claim uses server result, duplicates do not add months, reentry persists', (tester) async {
     var stored = campaign(purchases: 2, claimable: 2);
     var claims = 0;
-    ReferralPage page() => ReferralPage(
+    ReferralPage page() => ReferralPage.forTest(
+        campaignEnabled: true,
         accountChanges: const Stream.empty(),
         createSession: () => ReferralLinkSession(
             isCurrent: () => true,
@@ -221,7 +224,8 @@ void main() {
     for (final scale in [1.0, 3.2]) {
       await tester.pumpWidget(host(MediaQuery(
         data: MediaQueryData(size: const Size(402, 874), textScaler: TextScaler.linear(scale)),
-        child: ReferralPage(
+        child: ReferralPage.forTest(
+            campaignEnabled: true,
             key: ValueKey(scale),
             accountChanges: const Stream.empty(),
             createSession: () => ReferralLinkSession(
@@ -253,7 +257,8 @@ void main() {
   testWidgets('pending paid subscription shows the saved-reward note without a Claim', (tester) async {
     const note = 'Your reward is saved until your paid subscription ends.';
     for (final status in ['pending_paid_subscription', 'active']) {
-      await tester.pumpWidget(host(ReferralPage(
+      await tester.pumpWidget(host(ReferralPage.forTest(
+          campaignEnabled: true,
           key: ValueKey(status),
           accountChanges: const Stream.empty(),
           createSession: () => ReferralLinkSession(
@@ -267,7 +272,8 @@ void main() {
 
   testWidgets('claim failure retains progress and retry accepts only server totals', (tester) async {
     var attempts = 0;
-    await tester.pumpWidget(host(ReferralPage(
+    await tester.pumpWidget(host(ReferralPage.forTest(
+        campaignEnabled: true,
         accountChanges: const Stream.empty(),
         createSession: () => ReferralLinkSession(
             isCurrent: () => true,
@@ -296,7 +302,8 @@ void main() {
     final changes = StreamController<void>.broadcast(sync: true);
     final pending = Completer<ReferralCampaign>();
     var generation = 0;
-    await tester.pumpWidget(host(ReferralPage(
+    await tester.pumpWidget(host(ReferralPage.forTest(
+        campaignEnabled: true,
         accountChanges: changes.stream,
         createSession: () {
           final owner = generation;
@@ -331,7 +338,8 @@ void main() {
     });
     addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(browserChannel, null));
     var loads = 0;
-    await tester.pumpWidget(host(ReferralPage(
+    await tester.pumpWidget(host(ReferralPage.forTest(
+        campaignEnabled: true,
         accountChanges: const Stream.empty(),
         createSession: () => ReferralLinkSession(
             isCurrent: () => true,
@@ -377,7 +385,8 @@ void main() {
     });
     addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(browserChannel, null));
     var loads = 0;
-    await tester.pumpWidget(host(ReferralPage(
+    await tester.pumpWidget(host(ReferralPage.forTest(
+        campaignEnabled: true,
         accountChanges: const Stream.empty(),
         createSession: () => ReferralLinkSession(
             isCurrent: () => true,
@@ -407,16 +416,41 @@ void main() {
 
   testWidgets('default gate never creates a referral session', (tester) async {
     var calls = 0;
-    await tester.pumpWidget(host(ReferralPage(createSession: () {
-      calls++;
-      throw StateError('Must stay dormant');
-    })));
+    await tester.pumpWidget(host(ReferralPage.forTest(
+        campaignEnabled: false,
+        createSession: () {
+          calls++;
+          throw StateError('Must stay dormant');
+        })));
     await tester.pump();
     expect(calls, 0);
     expect(find.byKey(const Key('referral-share')), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 20));
-  }, skip: mobileReferralCampaignEnabled);
+  });
+
+  testWidgets('normal constructor follows the compile-time referral gate with an injected session', (tester) async {
+    const override = String.fromEnvironment('OMI_MOBILE_REFERRAL_CAMPAIGN');
+    final expectedEnabled = override.isEmpty ? !localFork : override == 'true';
+    const browserChannel = MethodChannel('plugins.flutter.io/url_launcher');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(browserChannel, (call) async => true);
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(browserChannel, null));
+    var sessions = 0;
+    await tester.pumpWidget(host(ReferralPage(
+      accountChanges: const Stream.empty(),
+      createSession: () {
+        sessions++;
+        return ReferralLinkSession(isCurrent: () => true, load: () async => campaign());
+      },
+    )));
+    await tester.pumpAndSettle();
+    expect(sessions, expectedEnabled ? 1 : 0);
+    expect(find.byKey(const Key('referral-share')), expectedEnabled ? findsOneWidget : findsNothing);
+    expect(find.byKey(const Key('referral-link')), expectedEnabled ? findsOneWidget : findsNothing);
+    expect(find.byKey(const Key('referral-open-browser')), expectedEnabled ? findsNothing : findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 20));
+  });
 
   testWidgets('real URL copy, cancelled share, retry and reentry remain usable', (tester) async {
     var loads = 0;
@@ -426,7 +460,8 @@ void main() {
       if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String;
       return null;
     });
-    ReferralPage page() => ReferralPage(
+    ReferralPage page() => ReferralPage.forTest(
+          campaignEnabled: true,
           accountChanges: const Stream.empty(),
           createSession: () => ReferralLinkSession(
               isCurrent: () => true,
@@ -485,7 +520,8 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(host(MediaQuery(
       data: const MediaQueryData(textScaler: TextScaler.linear(3.2)),
-      child: ReferralPage(
+      child: ReferralPage.forTest(
+        campaignEnabled: true,
         accountChanges: const Stream.empty(),
         createSession: () => ReferralLinkSession(isCurrent: () => true, load: () async => campaign()),
         shareLink: (_, __) async {
@@ -514,7 +550,8 @@ void main() {
   testWidgets('QR card is one localized copy button and Share keeps its size while busy', (tester) async {
     final semantics = tester.ensureSemantics();
     final pending = Completer<void>();
-    await tester.pumpWidget(host(ReferralPage(
+    await tester.pumpWidget(host(ReferralPage.forTest(
+      campaignEnabled: true,
       accountChanges: const Stream.empty(),
       createSession: () => ReferralLinkSession(isCurrent: () => true, load: () async => campaign()),
       shareLink: (_, __) => pending.future,
@@ -539,7 +576,8 @@ void main() {
     final gateway = _ReferralGateway();
     final auth = AuthService.forTesting(tokenGateway: gateway);
     auth.markAuthenticatedUser('user-a');
-    await tester.pumpWidget(host(ReferralPage(
+    await tester.pumpWidget(host(ReferralPage.forTest(
+      campaignEnabled: true,
       accountChanges: auth.sessionGenerationEvents.map((_) {}),
       createSession: () {
         final snapshot = auth.captureSessionSnapshot();
@@ -568,7 +606,8 @@ void main() {
     final changes = StreamController<void>.broadcast(sync: true);
     final old = Completer<ReferralCampaign>();
     var generation = 0;
-    await tester.pumpWidget(host(ReferralPage(
+    await tester.pumpWidget(host(ReferralPage.forTest(
+      campaignEnabled: true,
       accountChanges: changes.stream,
       createSession: () {
         final captured = generation;
