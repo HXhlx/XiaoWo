@@ -1,0 +1,4 @@
+{
+  "kind": "none",
+  "reason": "CI and build-script change only: the emulator-acceptance APK and the config validator now share the canonical local-dev dart-defines, with a strict validator mode and static regression guards; README build steps follow the same entry. No user-facing app behavior change."
+}
