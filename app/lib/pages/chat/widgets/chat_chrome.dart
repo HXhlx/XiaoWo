@@ -10,8 +10,12 @@ import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
 class ChatHeader extends StatelessWidget implements PreferredSizeWidget {
-  const ChatHeader({super.key, required this.provider});
+  const ChatHeader({super.key, required this.provider, this.onClearChat});
   final MessageProvider provider;
+
+  /// The local fork has no third-party app picker; Clear Chat takes the header's
+  /// trailing action slot so the local page keeps its clear entry.
+  final VoidCallback? onClearChat;
 
   /// The sync line refreshes a transcript that is already showing. With nothing cached the body's
   /// own loading state says it, so the header does not repeat it.
@@ -22,8 +26,8 @@ class ChatHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appId = context.watch<AppProvider>().selectedChatAppId;
-    final app = provider.chatApps.firstWhereOrNull((app) => app.id == appId);
+    final appId = onClearChat == null ? context.watch<AppProvider>().selectedChatAppId : null;
+    final app = appId == null ? null : provider.chatApps.firstWhereOrNull((app) => app.id == appId);
     return AppBar(
       elevation: 0,
       scrolledUnderElevation: 0,
@@ -46,8 +50,25 @@ class ChatHeader extends StatelessWidget implements PreferredSizeWidget {
                   const SizedBox(width: OmiSpacing.xs),
                   Flexible(child: Text(app.getName(), overflow: TextOverflow.ellipsis, style: OmiType.callout)),
                 ])),
-      // Balance the close control so the dismissal handle stays centered without a history button.
-      actions: const [SizedBox(width: kToolbarHeight)],
+      // Balance the close control so the dismissal handle stays centered. The
+      // local fork puts Clear Chat in this slot instead of leaving it empty.
+      actions: [
+        if (onClearChat != null)
+          SizedBox(
+            width: kToolbarHeight,
+            child: Center(
+              child: OmiIconButton(
+                key: const Key('chat_clear'),
+                icon: const Icon(Icons.delete_outline),
+                label: context.l10n.clearChat,
+                isDestructive: true,
+                onPressed: onClearChat,
+              ),
+            ),
+          )
+        else
+          const SizedBox(width: kToolbarHeight),
+      ],
       bottom: _showSyncLine
           ? PreferredSize(
               preferredSize: const Size.fromHeight(32),

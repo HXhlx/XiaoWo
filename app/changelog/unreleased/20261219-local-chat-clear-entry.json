@@ -1,0 +1,3 @@
+{
+  "change": "In the local build, chat no longer loads third-party chat apps or app-paid entry points, legacy chat links open the default conversation without launching a third-party app or greeting, app detail links are ignored, and Clear Chat stays available from the chat header."
+}
