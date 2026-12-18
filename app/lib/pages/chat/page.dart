@@ -27,10 +27,11 @@ import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/app.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/message.dart';
+import 'package:omi/env/env.dart';
 import 'package:omi/env/local_fork.dart';
-import 'package:omi/local_backend/local_llm_models.dart' as llm;
 import 'package:omi/pages/apps/widgets/capability_apps_page.dart';
 import 'package:omi/pages/chat/chat_scroll_policy.dart';
+import 'package:omi/pages/chat/offline_chat_gate.dart';
 import 'package:omi/pages/chat/widgets/ai_message.dart';
 import 'package:omi/pages/chat/widgets/jump_to_latest_button.dart';
 import 'package:omi/pages/chat/widgets/user_message.dart';
@@ -64,10 +65,12 @@ class ChatPage extends StatefulWidget {
 
   /// Test seams: the build-time fork flag cannot be flipped in a widget test,
   /// and resolving the routed model needs provider settings plus the on-disk
-  /// model probe. Production reads the actual llm route from [ProviderApi] and
-  /// checks the downloaded model with [llm.isLocalLlmModelDownloaded].
+  /// model probe. Production resolves the actual llm route from [ProviderApi]
+  /// and the effective downloaded model behind the local fork's loopback API.
   final bool? localForkOverride;
   final Future<bool> Function()? offlineChatEligibleOverride;
+  final ProviderApi? providerApiOverride;
+  final Future<bool> Function(String modelId)? modelDownloadedOverride;
 
   const ChatPage({
     super.key,
@@ -78,6 +81,8 @@ class ChatPage extends StatefulWidget {
     this.initialChatContext,
     this.localForkOverride,
     this.offlineChatEligibleOverride,
+    this.providerApiOverride,
+    this.modelDownloadedOverride,
   });
 
   @override
@@ -119,35 +124,50 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   Timer? _draftSaveTimer;
 
   /// True only when the chat llm route actually resolves to local-llm and its
-  /// selected model is downloaded. Fail closed until the probe succeeds.
+  /// effective model is downloaded. Fail closed until the probe succeeds.
   bool _offlineChatEligible = false;
+
+  /// Every probe gets its own generation so a slower older result (including
+  /// two probes with the same provider revision) cannot overwrite a newer one.
+  int _offlineProbeSeq = 0;
 
   bool get _isLocalFork => widget.localForkOverride ?? localFork;
 
   bool get _offlineChatAllowed => allowsOfflineChat(localFork: _isLocalFork, localModelReady: _offlineChatEligible);
 
-  /// Mirrors ProviderRouter.resolve(): the first activated channel in the saved
-  /// chain is the route the backend actually uses. A cloud route, a missing
-  /// model, or unreadable settings all fail closed.
-  Future<bool> _resolveOfflineChatEligibility() async {
-    const api = ProviderApi();
-    final settings = await api.getSettings().catchError(
-          (Object _) => const ProviderSettings(version: 0, accounts: [], routing: {}),
-        );
-    final active = await api.getActive().catchError((Object _) => <String, List<String>>{});
-    if (resolvedProviderRoute('llm', settings, active) != 'local-llm') return false;
-    final modelId = settings.account('local-llm')?.selectedModels['llm'];
-    return llm.isLocalLlmModelDownloaded(modelId);
+  bool _offlinePlainTextSendAllowed(MessageProvider provider) =>
+      _offlineChatAllowed &&
+      !provider.isUploadingFiles &&
+      provider.selectedFiles.isEmpty &&
+      provider.uploadedFiles.isEmpty;
+
+  Future<bool> _resolveOfflineChatEligibility() => resolveOfflineChatEligibility(
+        localFork: _isLocalFork,
+        apiBaseUrl: Env.apiBaseUrl,
+        api: widget.providerApiOverride ?? const ProviderApi(),
+        isModelDownloaded: widget.modelDownloadedOverride,
+      );
+
+  void _onProviderRevisionsChanged() {
+    unawaited(_refreshOfflineChatEligibility());
   }
 
   Future<void> _refreshOfflineChatEligibility() async {
     if (!_isLocalFork) return;
-    // Pin the revision before the first await. A slower earlier probe must not
-    // overwrite the result of a newer route/model change after it lands.
-    final revision = ProviderApi.revisions.value;
-    final override = widget.offlineChatEligibleOverride;
-    final eligible = override != null ? await override() : await _resolveOfflineChatEligibility();
-    if (!mounted || revision != ProviderApi.revisions.value) return;
+    // A route/model change or resume invalidates the previous decision at once:
+    // do not keep sending offline while the replacement probe is in flight.
+    final probe = ++_offlineProbeSeq;
+    if (mounted && _offlineChatEligible) {
+      setState(() => _offlineChatEligible = false);
+    }
+    bool eligible;
+    try {
+      final override = widget.offlineChatEligibleOverride;
+      eligible = override != null ? await override() : await _resolveOfflineChatEligibility();
+    } catch (_) {
+      eligible = false;
+    }
+    if (!mounted || probe != _offlineProbeSeq) return;
     if (eligible == _offlineChatEligible) return;
     setState(() => _offlineChatEligible = eligible);
   }
@@ -168,9 +188,10 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
     textController.addListener(_scheduleDraftSave);
     apps = prefs.appsList;
     // The local fork keeps chat usable without a network interface only while
-    // the routed llm is local-llm and its model is downloaded. Re-resolve on
-    // provider changes and on resume: the page is kept alive across tabs.
-    ProviderApi.revisions.addListener(_refreshOfflineChatEligibility);
+    // the routed llm is local-llm and its effective model is downloaded.
+    // Re-resolve on provider changes and on resume: the page is kept alive
+    // across tabs.
+    ProviderApi.revisions.addListener(_onProviderRevisionsChanged);
     unawaited(_refreshOfflineChatEligibility());
     scrollController = ScrollController();
     textFieldFocusNode = FocusNode();
@@ -282,7 +303,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    ProviderApi.revisions.removeListener(_refreshOfflineChatEligibility);
+    ProviderApi.revisions.removeListener(_onProviderRevisionsChanged);
     _messageProvider?.readAloud.active = false;
     _messageProvider?.removeListener(_onMessageProviderChanged);
     _cancelOwnedLifecycleTimers();
@@ -356,6 +377,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
           provider.sendingMessage,
           provider.isUploadingFiles,
           provider.selectedFiles.length,
+          provider.uploadedFiles.length,
           // A follow-up is only shown after the reply finishes.
           provider.chatMutationInProgress || provider.messages.isEmpty ? null : provider.messages.last.followUpQuestion,
           connectivity.isConnected,
@@ -533,13 +555,13 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
         final compactFollowUp = MediaQuery.sizeOf(context).height - MediaQuery.viewInsetsOf(context).bottom < 400;
         // Attachments still need an upload, so the offline allowance only
         // applies to a plain text question.
-        final offlineChatOk = _offlineChatAllowed && provider.selectedFiles.isEmpty;
+        final offlineChatOk = _offlinePlainTextSendAllowed(provider);
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // Selected images display above the composer
             const ChatSelectedFilesStrip(),
-            if (!connectivityProvider.isConnected && !offlineChatOk) const _OfflineHint(),
+            if (!connectivityProvider.isConnected && !offlineChatOk) const ChatOfflineHint(),
             // Scope chip (#4515) — clears an active conversation scope (Ask about this)
             Builder(
               builder: (context) {
@@ -672,7 +694,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                                     voiceRecorderProvider.discardRecording();
                                   },
                                 )
-                              : _buildAttachButton(context, provider),
+                              : _buildAttachButton(context, provider, connectivityProvider),
                         ),
                         if (!voiceActive)
                           Transform.translate(offset: const Offset(-10, 0), child: _buildAppChip(context, provider)),
@@ -765,29 +787,43 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
     );
   }
 
-  Widget _buildAttachButton(BuildContext context, MessageProvider provider) {
+  Widget _buildAttachButton(
+    BuildContext context,
+    MessageProvider provider,
+    ConnectivityProvider connectivityProvider,
+  ) {
+    // Attachments must be uploaded, so the offline local build does not start
+    // a picker or upload. Upstream and online builds keep the normal flow.
+    bool attachmentsAllowed() => connectivityProvider.isConnected || !_isLocalFork;
+    final allowed = attachmentsAllowed();
     return PullDownButton(
       itemBuilder: (context) => [
         PullDownMenuItem(
+          enabled: allowed,
           title: context.l10n.takePhoto,
           iconWidget: const FaIcon(FontAwesomeIcons.camera, size: 16),
           onTap: () {
+            if (!attachmentsAllowed()) return;
             OmiHaptics.selection();
             if (mounted) this.context.read<MessageProvider>().captureImage();
           },
         ),
         PullDownMenuItem(
+          enabled: allowed,
           title: context.l10n.photoLibrary,
           iconWidget: const FaIcon(FontAwesomeIcons.images, size: 16),
           onTap: () {
+            if (!attachmentsAllowed()) return;
             OmiHaptics.selection();
             if (mounted) this.context.read<MessageProvider>().selectImage();
           },
         ),
         PullDownMenuItem(
+          enabled: allowed,
           title: context.l10n.chooseFile,
           iconWidget: const FaIcon(FontAwesomeIcons.folder, size: 16),
           onTap: () {
+            if (!attachmentsAllowed()) return;
             OmiHaptics.selection();
             if (mounted) this.context.read<MessageProvider>().selectFile();
           },
@@ -797,19 +833,21 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
       buttonBuilder: (context, showMenu) => ChatComposerSideButton(
         icon: const FaIcon(FontAwesomeIcons.paperclip),
         label: context.l10n.chatAddAttachment,
-        onPressed: () async {
-          OmiHaptics.light();
-          if (provider.selectedFiles.length > 3) {
-            OmiFeedback.info(context, context.l10n.maxFilesLimit);
-            return;
-          }
-          if (textFieldFocusNode.hasFocus) {
-            FocusScope.of(context).unfocus();
-            await Future.delayed(const Duration(milliseconds: 280));
-            if (!context.mounted) return;
-          }
-          showMenu();
-        },
+        onPressed: allowed
+            ? () async {
+                OmiHaptics.light();
+                if (provider.selectedFiles.length > 3) {
+                  OmiFeedback.info(context, context.l10n.maxFilesLimit);
+                  return;
+                }
+                if (textFieldFocusNode.hasFocus) {
+                  FocusScope.of(context).unfocus();
+                  await Future.delayed(const Duration(milliseconds: 280));
+                  if (!context.mounted) return;
+                }
+                showMenu();
+              }
+            : null,
       ),
     );
   }
@@ -835,6 +873,16 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
 
   _sendMessageUtil(String text) async {
     var provider = context.read<MessageProvider>();
+    final connected = context.read<ConnectivityProvider>().isConnected;
+    if (!connected && !_offlinePlainTextSendAllowed(provider)) {
+      // Voice auto-send, starter prompts and retried chips all pass through
+      // here. Keep their words in the composer instead of dropping the draft.
+      if (textController.text.trim().isEmpty) {
+        textController.text = text;
+        textController.selection = TextSelection.collapsed(offset: text.length);
+      }
+      return;
+    }
     // A new message while 小蜗 is still answering stops that reply first. The
     // earlier message stays in the thread, so the next reply sees both.
     if (provider.canStopReply && !provider.isUploadingFiles) {
@@ -909,6 +957,9 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
   Future<void> _retryReply(ServerMessage failed) async {
     final provider = context.read<MessageProvider>();
     if (provider.chatMutationInProgress || provider.isClearingChat || provider.isSwitchingChatApp) return;
+    final connected = context.read<ConnectivityProvider>().isConnected;
+    final offlineOk = _offlinePlainTextSendAllowed(provider) && !provider.failedReplyHasFiles(failed);
+    if (!connected && !offlineOk) return;
     provider.setSendingMessage(true);
     _resumeFollowingAndScroll(animated: true);
     await provider.retryFailedReply(failed);
@@ -1204,36 +1255,6 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
     if (messageProvider.messages.isEmpty) {
       messageProvider.sendInitialAppMessage(app);
     }
-  }
-}
-
-/// "You're offline" above the composer; Send is disabled until the connection
-/// returns, unless a downloaded local model can answer offline.
-class _OfflineHint extends StatelessWidget {
-  const _OfflineHint();
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      liveRegion: true,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(OmiSpacing.md, OmiSpacing.xs, OmiSpacing.md, 0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            ExcludeSemantics(child: Icon(Icons.cloud_off_rounded, size: 14, color: OmiColors.textTertiary)),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                context.l10n.chatOfflineHint,
-                style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }
 

@@ -437,13 +437,14 @@ class _PrivacyDataGroupPageState extends State<PrivacyDataGroupPage> with _Group
 /// The local fork is published on the website instead of a store, so this page also carries the
 /// only in-app way to look for a newer build: the "check for updates" row. A build that has no
 /// update channel never shows the row and keeps the store upgrader. The fork has no changelog
-/// service, so "What's New" is hidden there rather than opening an empty sheet.
+/// service, so "What's New" is hidden via [localForkHiddenDestinations] rather than opening an
+/// empty sheet.
 class HelpAboutGroupPage extends StatefulWidget {
   const HelpAboutGroupPage({
     super.key,
     this.updateFlow,
     this.hasUpdateChannel,
-    this.showWhatsNew,
+    this.localForkOverride,
     this.legalUrls,
   });
 
@@ -453,8 +454,8 @@ class HelpAboutGroupPage extends StatefulWidget {
   /// Whether this build has an update channel. Defaults to the local fork.
   final bool? hasUpdateChannel;
 
-  /// Test seam: whether the "What's New" row appears. Defaults to [showsWhatsNew].
-  final bool? showWhatsNew;
+  /// Test seam for the compile-time local-fork flag used by the row rules.
+  final bool? localForkOverride;
 
   /// Test seam: the legal documents to open. Defaults to [buildLegalDocumentUrls].
   final LegalDocumentUrls? legalUrls;
@@ -471,14 +472,21 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
   /// True while the update check is running, so the row says so instead of doing nothing.
   bool _checkingUpdate = false;
 
-  bool get _showsWhatsNew => widget.showWhatsNew ?? env.showsWhatsNew(localFork: env.localFork);
+  bool get _isLocalFork => widget.localForkOverride ?? env.localFork;
 
   LegalDocumentUrls get _legalUrls => widget.legalUrls ?? buildLegalDocumentUrls;
 
   Future<void> _openLegalDocument(String url) async {
     final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
+    var opened = false;
+    if (uri != null) {
+      try {
+        opened = await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
+      } catch (_) {
+        opened = false;
+      }
+    }
+    if (!opened && mounted) OmiFeedback.error(context, context.l10n.couldNotOpenUrl);
   }
 
   @override
@@ -590,7 +598,7 @@ class _HelpAboutGroupPageState extends State<HelpAboutGroupPage> with _GroupRows
           children: [
             if (PlatformService.isIntercomSupported)
               row(SettingsDestination.helpCenter, icon: FontAwesomeIcons.book, title: l10n.helpCenter),
-            if (_showsWhatsNew)
+            if (!settingsDestinationHidden(SettingsDestination.whatsNew, localFork: _isLocalFork))
               row(SettingsDestination.whatsNew, icon: FontAwesomeIcons.solidStar, title: l10n.whatsNew),
             _buildUpdateRow(),
           ],

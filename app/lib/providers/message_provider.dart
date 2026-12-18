@@ -189,6 +189,10 @@ class MessageProvider extends ChangeNotifier with ChatHistoryState {
   /// Whether a failed [message] can be sent again (typed messages can; voice messages cannot).
   bool canRetryReply(ServerMessage message) => _failedReplies[message]?.canRetry ?? false;
 
+  /// Whether the failed reply carried uploaded attachments, which cannot run
+  /// on the offline local text-only path.
+  bool failedReplyHasFiles(ServerMessage message) => _failedReplies[message]?.fileIds.isNotEmpty ?? false;
+
   ChatStreamFailureClass? replyFailure(ServerMessage message) => _failedReplies[message]?.failure;
 
   /// The words 小蜗 already said stay on screen; the failure shows under them with Try Again (H2).

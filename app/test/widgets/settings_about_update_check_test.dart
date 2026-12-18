@@ -27,7 +27,7 @@ Widget _harness({
   required Future<UpdateCheckResult> Function() check,
   required Future<bool> Function(Uri uri) openUrl,
   bool hasUpdateChannel = true,
-  bool? showWhatsNew,
+  bool? localForkOverride,
   LegalDocumentUrls? legalUrls,
 }) {
   return MaterialApp(
@@ -41,7 +41,7 @@ Widget _harness({
     home: HelpAboutGroupPage(
       updateFlow: UpdateFlow(check: check, openUrl: openUrl),
       hasUpdateChannel: hasUpdateChannel,
-      showWhatsNew: showWhatsNew,
+      localForkOverride: localForkOverride,
       legalUrls: legalUrls,
     ),
   );
@@ -65,7 +65,7 @@ void main() {
     await tester.pumpWidget(_harness(
       check: () async => const UpdateUpToDate(_manifest),
       openUrl: (uri) async => true,
-      showWhatsNew: false,
+      localForkOverride: true,
     ));
 
     expect(find.byKey(const ValueKey('settings_row_whatsNew')), findsNothing);
@@ -93,6 +93,26 @@ void main() {
     ]);
   });
 
+  testWidgets('a legal document that cannot open gives localized feedback', (tester) async {
+    final browser = TestBrowser()
+      ..opened = false
+      ..install();
+    addTearDown(browser.dispose);
+
+    await tester.pumpWidget(_harness(
+      check: () async => const UpdateUpToDate(_manifest),
+      openUrl: (uri) async => true,
+      legalUrls: localLegalDocumentUrls,
+    ));
+
+    await tester.tap(find.byKey(const ValueKey('settings_row_privacy_policy')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(browser.launches.single.$1, 'https://xiaowozhushou.icu/privacy/');
+    expect(find.text('Could not open URL. Please try again.'), findsOneWidget);
+  });
+
   testWidgets('a build with an update channel offers the check', (tester) async {
     await tester.pumpWidget(_harness(
       check: () async => const UpdateUpToDate(_manifest),
@@ -101,6 +121,7 @@ void main() {
 
     expect(row, findsOneWidget);
     expect(find.text('Check for Updates'), findsOneWidget);
+    expect(find.byKey(const ValueKey('settings_row_whatsNew')), findsOneWidget);
   });
 
   testWidgets('a newer build is announced and its link opens', (tester) async {
