@@ -55,7 +55,7 @@ final class ProactiveListenEventTests: XCTestCase {
     let backendJSON: [String: Any] = [
       "type": "proactive_message",
       "app_id": "mentor",
-      "title": "Omi",
+      "title": "小蜗",
       "message": "You mentioned earlier you needed to email your boss.",
       "conversation_id": "conv-42",
     ]

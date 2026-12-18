@@ -357,7 +357,7 @@ final class AuthTokenStorageTests: XCTestCase {
   }
 
   func testClientDeviceServiceNeverUsesSharedLegacyKeychain() throws {
-    let source = try sourceFile("ClientDeviceService.swift")
+    let source = try sourceFile("Services/ClientDeviceService.swift")
     XCTAssertTrue(
       source.contains("DesktopKeychainStore.scopedService"),
       "ClientDeviceService must use a scoped Keychain service on production builds")
