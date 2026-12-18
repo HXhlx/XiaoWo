@@ -15,6 +15,7 @@ import 'package:omi/backend/schema/memory.dart';
 import 'package:omi/backend/schema/app.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/env/env.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/pages/apps/app_detail/app_detail.dart';
 import 'package:omi/pages/chat/chat_route.dart';
 import 'package:omi/pages/chat/page.dart';
@@ -172,6 +173,7 @@ Future<bool> openHomeDeepLink(
   bool Function()? canOpen,
   Future<ConversationOpen> Function(String)? conversationById,
   String? Function()? currentUid,
+  bool? localForkOverride,
 }) async {
   if (canOpen != null && !canOpen()) return false;
   final id = link.id;
@@ -239,6 +241,8 @@ Future<bool> openHomeDeepLink(
       // Pushed, not awaited: the overlay is on screen when this resolves.
       unawaited(openSearch?.call(query: query.isEmpty ? null : query));
     case 'apps':
+      // The local fork has no third-party app detail pages.
+      if (localForkOverride ?? localFork) return false;
       if (id == null) return false;
       final app = await context.read<AppProvider>().getAppFromId(id);
       if (!context.mounted || (canOpen != null && !canOpen())) return false;
@@ -248,9 +252,16 @@ Future<bool> openHomeDeepLink(
       }
       unawaited(routeToPage(context, AppDetailPage(app: app)));
     case 'chat':
-      await _prepareChat(context, id);
+      await _prepareChat(context, id, localFork: localForkOverride ?? localFork);
       if (!context.mounted || (canOpen != null && !canOpen())) return false;
-      unawaited(openChatSheet(context, ChatPage(isPivotBottom: false, initialDraft: link.query['draft'])));
+      unawaited(openChatSheet(
+        context,
+        ChatPage(
+          isPivotBottom: false,
+          initialDraft: link.query['draft'],
+          localForkOverride: localForkOverride,
+        ),
+      ));
     case 'settings':
       // The sheet is pushed synchronously, so a page pushed next lands on top of it.
       unawaited(openSettings());
@@ -383,8 +394,13 @@ Future<Map<String, Memory>> resolveIndexedMemoriesByIds(
   return found;
 }
 
-Future<void> _prepareChat(BuildContext context, String? id) async {
+Future<void> _prepareChat(BuildContext context, String? id, {required bool localFork}) async {
   final messageProvider = context.read<MessageProvider>();
+  if (localFork) {
+    context.read<AppProvider>().setSelectedChatAppId(null);
+    await messageProvider.refreshMessages();
+    return;
+  }
   if (id == null || id.isEmpty) {
     await messageProvider.refreshMessages();
     return;

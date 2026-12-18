@@ -211,11 +211,18 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
       provider.addListener(_onMessageProviderChanged);
       _observeMessagesForAutoScroll(provider);
       // Every entry resumes the current conversation, including while a reply or voice send is active.
+      if (_isLocalFork) {
+        // The local fork has only the default chat: never inherit a stale
+        // third-party app selection from a legacy link or session.
+        context.read<AppProvider>().setSelectedChatAppId(null);
+      }
       if (provider.messages.isEmpty && !provider.isFreshChat) {
         provider.refreshMessages();
       }
-      // Fetch enabled chat apps
-      provider.fetchChatApps();
+      // Fetch enabled chat apps; the local fork has no third-party chat apps.
+      if (!_isLocalFork) {
+        provider.fetchChatApps();
+      }
       if (widget.initialChatContext != null) {
         setState(() => _chatScope = widget.initialChatContext);
       }
@@ -395,19 +402,20 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
             child: Scaffold(
               key: scaffoldKey,
               backgroundColor: Colors.transparent,
-              appBar: ChatHeader(provider: provider),
-              endDrawer: ChatAppsDrawer(
-                onSelectApp: (id) => _handleAppSelection(id, context.read<AppProvider>()),
-                onEnableApps: _navigateToChatAppsPage,
-                onDisableApp: _disableChatApp,
-                onClearChat: _showClearChatDialog,
+              appBar: ChatHeader(
+                provider: provider,
+                onClearChat: _isLocalFork ? _showClearChatDialog : null,
               ),
-              onEndDrawerChanged: (isOpened) {
-                if (isOpened) {
-                  // Unfocus text field when drawer opens
-                  textFieldFocusNode.unfocus();
-                }
-              },
+              endDrawer: _isLocalFork
+                  ? null
+                  : ChatAppsDrawer(
+                      onSelectApp: (id) => _handleAppSelection(id, context.read<AppProvider>()),
+                      onEnableApps: _navigateToChatAppsPage,
+                      onDisableApp: _disableChatApp,
+                      onClearChat: _showClearChatDialog,
+                    ),
+              endDrawerEnableOpenDragGesture: !_isLocalFork,
+              onEndDrawerChanged: _isLocalFork ? null : _onEndDrawerChanged,
               body: GestureDetector(
                 // The chat sheet route is transparent (chat_route.dart), and without a hit-test
                 // behavior this detector's default (deferToChild) is not a hit target in the blank
@@ -460,6 +468,13 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
         },
       ),
     );
+  }
+
+  void _onEndDrawerChanged(bool isOpened) {
+    if (isOpened) {
+      // Unfocus text field when drawer opens
+      textFieldFocusNode.unfocus();
+    }
   }
 
   Future<void> _loadOlderMessages(MessageProvider provider) async {
@@ -701,7 +716,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
                                 )
                               : _buildAttachButton(context, provider, connectivityProvider),
                         ),
-                        if (!voiceActive)
+                        if (!voiceActive && !_isLocalFork)
                           Transform.translate(offset: const Offset(-10, 0), child: _buildAppChip(context, provider)),
                         const Spacer(),
                         // Stop fills the draft; Send transcribes and sends.
