@@ -41,9 +41,13 @@ runs:
         git cat-file -e "${RELEASE_SHA}^{commit}"
         git merge-base --is-ancestor "$RELEASE_BEFORE" "$RELEASE_SHA"
 
-    # Canonical manifest checks resolve Python through the pinned uv toolchain.
-    # Keep the automatic post-merge proof self-contained instead of relying on
-    # a runner image default.
+    # Canonical manifest checks need a pinned interpreter and packages instead
+    # of relying on mutable runner image defaults.
+    - name: Set up Python for canonical checks
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+
     - name: Set up uv for canonical checks
       uses: astral-sh/setup-uv@6ee6290f1cbc4156c0bdd66691b2c144ef8df19a
       with:
@@ -51,6 +55,18 @@ runs:
         # which fetches the astral-sh/versions manifest and has hard-failed
         # CI on that network call.
         version: "0.11.13"
+
+    # The canonical checks and the shell guards they call share one
+    # interpreter through scripts/python_env.sh. Install into the setup-python
+    # interpreter on PATH and export it as PYTHON so dev_harness_canonical_python
+    # selects the same interpreter instead of failing on a bare runner python3
+    # missing PyYAML, python-dotenv, or pytest.
+    - name: Install canonical check dependencies
+      shell: bash
+      run: |
+        set -euo pipefail
+        uv pip install --python "$(command -v python3)" pyyaml==6.0.1 python-dotenv pytest==9.0.2
+        echo "PYTHON=$(command -v python3)" >> "$GITHUB_ENV"
 
     # Keep the Bun toolchain pinned so any canonical check that needs it never
     # depends on the mutable ubuntu runner image (incident #11936).
@@ -67,7 +83,7 @@ runs:
         DESKTOP_CHANGELOG_ACCEPT_TREE_FRAGMENTS: "1"
       run: |
         set -euo pipefail
-        python3 .github/scripts/run_checks.py \
+        "$PYTHON" .github/scripts/run_checks.py \
           --lane ci \
           --base "$RELEASE_BEFORE" \
           --head "$RELEASE_SHA" \
