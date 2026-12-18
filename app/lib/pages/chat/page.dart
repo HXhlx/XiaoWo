@@ -137,7 +137,7 @@ class ChatPageState extends State<ChatPage> with AutomaticKeepAliveClientMixin, 
         setState(() => _localChatModelReady = ready);
       }
     } catch (_) {
-      // No provider settings yet: keep the gate closed rather than guess.
+      // omi-ux-allow: silent-catch -- best-effort readiness probe; fail closed and keep the upstream connectivity gate, no user action is possible here
     }
   }
 
