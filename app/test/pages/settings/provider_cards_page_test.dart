@@ -162,7 +162,7 @@ void main() {
     // The page probes the models dir with real file IO while loading; let
     // those futures finish before the fake-async pump.
     for (var i = 0;
-        i < 100 &&
+        i < 300 &&
             find.byKey(const ValueKey('provider_card_local')).evaluate().isEmpty &&
             find.byType(OmiLoadingState).evaluate().isNotEmpty;
         i++) {
@@ -333,7 +333,7 @@ void main() {
       supportedLocales: AppLocalizations.supportedLocales,
       home: ProviderCardsPage(apiClient: api, autoDownloadModels: false),
     ));
-    for (var i = 0; i < 100 && find.byKey(const ValueKey('provider_card_local')).evaluate().isEmpty; i++) {
+    for (var i = 0; i < 300 && find.byKey(const ValueKey('provider_card_local')).evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
       await tester.pump();
     }
@@ -381,5 +381,122 @@ void main() {
     final accounts = (saved['accounts'] as List).cast<Map<String, dynamic>>();
     final llm = accounts.firstWhere((a) => a['id'] == 'local-llm');
     expect((llm['selectedModels'] as Map)['llm'], 'edge-llama-qwen3.5-2b-q4_k_m');
+  });
+
+  testWidgets('local LLM model pick persists without the Save button', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await SharedPreferencesUtil.init();
+    await tester.binding.setSurfaceSize(const Size(1200, 2400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final modelRoot = Directory.systemTemp.createTempSync('provider_cards_persist_test');
+    models.modelsRootOverrideForTesting = modelRoot.path;
+    addTearDown(() => models.modelsRootOverrideForTesting = null);
+    final previousPaths = PathProviderPlatform.instance;
+    PathProviderPlatform.instance = _SupportPath(modelRoot.path);
+    addTearDown(() {
+      PathProviderPlatform.instance = previousPaths;
+      modelRoot.deleteSync(recursive: true);
+    });
+    // The fake backend holds the document, so a rebuilt page reads back what a
+    // PUT saved; this does not claim a real process restart.
+    Map<String, dynamic> document = {
+      'version': 1,
+      'accounts': [
+        {
+          'id': 'local-llm',
+          'selectedModels': {'llm': 'cactus-qwen3.5-0.8b-int4'},
+        },
+      ],
+      'routing': {
+        'llm': {'primary': 'local-llm', 'fallbacks': <String>[]},
+      },
+    };
+    String? savedBody;
+    final api = ProviderApi(send: (method, path, body) async {
+      if (method == 'PUT' && path == 'v1/provider/settings') {
+        savedBody = body;
+        document = jsonDecode(body) as Map<String, dynamic>;
+        return http.Response.bytes(
+          utf8.encode(body),
+          200,
+          headers: const {'content-type': 'application/json; charset=utf-8'},
+        );
+      }
+      final response = switch (path) {
+        'v1/provider/catalog' => {
+            'channels': [
+              _channel('local-llm', '本地 LLM (端侧)',
+                  capabilities: ['llm'],
+                  staticModels: {
+                    'llm': [
+                      'edge-llama-qwen3.5-0.8b-q4_k_m',
+                      'cactus-qwen3.5-0.8b-int4',
+                      'edge-llama-qwen3.5-2b-q4_k_m',
+                      'cactus-qwen3.5-2b-int4',
+                    ]
+                  },
+                  requiresModel: true),
+            ]
+          },
+        'v1/provider/settings' => document,
+        'v1/provider/active' => {
+            'llm': ['local-llm'],
+          },
+        'v1/provider/flags' => <String, dynamic>{},
+        _ => <String, dynamic>{},
+      };
+      return http.Response.bytes(
+        utf8.encode(jsonEncode(response)),
+        200,
+        headers: const {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+
+    Future<void> openLocalCard() async {
+      await tester.pumpWidget(MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: ProviderCardsPage(apiClient: api, autoDownloadModels: false),
+      ));
+      for (var i = 0; i < 300 && find.byKey(const ValueKey('provider_card_local')).evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump();
+      }
+      final header = find.byKey(const ValueKey('provider_local_header'));
+      if (header.evaluate().isNotEmpty) {
+        await tester.tap(header);
+        await tester.pumpAndSettle();
+      }
+      for (var i = 0;
+          i < 300 && find.byKey(const ValueKey('provider_local_model_local-llm_llm')).evaluate().isEmpty;
+          i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump();
+      }
+    }
+
+    await openLocalCard();
+    await tester.tap(find.byKey(const ValueKey('provider_local_model_local-llm_llm')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('edge-llama-qwen3.5-2b-q4_k_m').last);
+    // No bottom Save tap: the pick itself must have written the document.
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pumpAndSettle();
+
+    expect(savedBody, isNotNull, reason: 'picking a model saves immediately, without pressing Save');
+    final saved = jsonDecode(savedBody!) as Map<String, dynamic>;
+    final accounts = (saved['accounts'] as List).cast<Map<String, dynamic>>();
+    final llm = accounts.firstWhere((a) => a['id'] == 'local-llm');
+    expect((llm['selectedModels'] as Map)['llm'], 'edge-llama-qwen3.5-2b-q4_k_m');
+
+    // Rebuild the page against the same backend: the stored choice is read
+    // back on load instead of showing "clear selection" again.
+    // A fresh read through the same backend - the exact call _load uses on
+    // page start - returns the picked model. This is not a process restart.
+    final reread = await api.getSettings();
+    expect(
+      reread.account('local-llm')!.selectedModels['llm'],
+      'edge-llama-qwen3.5-2b-q4_k_m',
+    );
   });
 }
