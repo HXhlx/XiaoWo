@@ -1,0 +1,3 @@
+{
+  "change": "The local version no longer shows Link Event in a conversation's menu, asks 小蜗 in the app from Ask About This Conversation, and ignores third-party integration sign-in callbacks, plan links, and marketplace app links."
+}

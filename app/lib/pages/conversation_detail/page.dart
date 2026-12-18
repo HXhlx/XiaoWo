@@ -1294,7 +1294,7 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
           onTap: () => _handleMenuSelection(context, 'visibility', provider),
         ),
       ],
-      if (provider.conversation.calendarEvent == null && !live)
+      if (!localFork && provider.conversation.calendarEvent == null && !live)
         PullDownMenuItem(
           title: l10n.linkEvent,
           iconWidget: ClipRRect(
@@ -1320,6 +1320,12 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
           title: l10n.askAboutConversation,
           iconWidget: const FaIcon(FontAwesomeIcons.message, size: 16),
           onTap: () {
+            if (localFork) {
+              // The local build has no ChatGPT/agent connection; ask 小蜗 in-app with the same
+              // conversation context as the detail bottom bar.
+              _openAskOmi(provider);
+              return;
+            }
             PlatformManager.instance.analytics.conversationThreeDotsMenuActionSelected(
               conversationId: conversation.id,
               action: 'ask_agent',
