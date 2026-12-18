@@ -44,6 +44,21 @@ import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/utils/logger.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 
+/// Whether [uri] is an app link the local fork does not support: a third-party
+/// integration OAuth callback, a paid-plan destination, or the app marketplace.
+@visibleForTesting
+bool localForkBlocksAppLink(Uri uri, {required bool localFork}) {
+  if (!localFork) return false;
+  final segments = uri.pathSegments;
+  final first = segments.firstOrNull;
+  if (first == 'callback' &&
+      const {'todoist', 'asana', 'google-tasks', 'clickup', 'google_calendar'}.contains(uri.host)) {
+    return true;
+  }
+  if (first == 'unlimited') return true;
+  return first == 'apps' && segments.length > 1;
+}
+
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
 
@@ -61,13 +76,13 @@ class _AppShellState extends State<AppShell> {
     // Handle initial link (cold start — app launched by deep link)
     final initialUri = await _appLinks.getInitialLink();
     if (initialUri != null) {
-      Logger.debug('onInitialAppLink: $initialUri');
+      Logger.debug('onInitialAppLink');
       openAppLink(initialUri);
     }
 
     // Handle subsequent links (warm start — app already running)
     _linkSubscription = _appLinks.uriLinkStream.distinct(isRepeatedAppLink).listen((uri) {
-      Logger.debug('onAppLink: $uri');
+      Logger.debug('onAppLink');
       openAppLink(uri);
     });
   }
@@ -76,6 +91,9 @@ class _AppShellState extends State<AppShell> {
   static const Set<String> _appLinkRoutes = {'action-items', 'capture', 'conversation', 'conversations', 'settings'};
 
   void openAppLink(Uri uri) async {
+    // Local fork: drop unsupported third-party callbacks and paid/integration-only
+    // targets before any account read or other request.
+    if (localForkBlocksAppLink(uri, localFork: localFork)) return;
     final auth = context.read<AuthenticationProvider>();
     if (auth.isSignedIn()) {
       final owner = SharedPreferencesUtil().uid;
@@ -125,7 +143,7 @@ class _AppShellState extends State<AppShell> {
       return;
     }
     if (uri.pathSegments.isEmpty) {
-      Logger.debug('No path segments in URI: $uri');
+      Logger.debug('No path segments in URI');
       return;
     }
 
@@ -152,7 +170,9 @@ class _AppShellState extends State<AppShell> {
     } else if (uri.pathSegments.first == 'tasks' && uri.pathSegments.length > 1) {
       if (mounted) {
         final token = uri.pathSegments[1];
-        PlatformManager.instance.analytics.track('Shared Tasks Opened From DeepLink', properties: {'token': token});
+        if (!localFork) {
+          PlatformManager.instance.analytics.track('Shared Tasks Opened From DeepLink', properties: {'token': token});
+        }
         _handleSharedTasksDeepLink(token);
       }
     } else if (uri.pathSegments.first == 'unlimited') {
@@ -235,7 +255,7 @@ class _AppShellState extends State<AppShell> {
     } else if (uri.host == 'google_calendar' && uri.pathSegments.isNotEmpty && uri.pathSegments.first == 'callback') {
       await _handleOAuthCallback(uri, 'Google', 'Google Calendar', _handleGoogleCalendarCallback);
     } else {
-      Logger.debug('Unknown link: $uri');
+      Logger.debug('Unknown link');
     }
   }
 
