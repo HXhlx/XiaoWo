@@ -320,11 +320,11 @@ class _DeviceSettingsState extends State<DeviceSettings> {
     }
     final String url;
     if (deviceName == 'Omi DevKit 2') {
-      url = 'https://xiaowozhushou.icu/docs/';
+      url = 'http://xiaowozhushou.icu/docs/';
     } else if (DeviceUtils.isDefaultOmiName(deviceName)) {
-      url = 'https://xiaowozhushou.icu/docs/';
+      url = 'http://xiaowozhushou.icu/docs/';
     } else {
-      url = 'https://xiaowozhushou.icu/docs/';
+      url = 'http://xiaowozhushou.icu/docs/';
     }
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {

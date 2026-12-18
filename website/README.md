@@ -157,7 +157,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
   - 按意思搜：`v1/conversations/search` 和对话工具 `conversations/search` 现在只比对标题里的字（`tools/flutter_backend/lib/src/router.dart`）；回忆按意思搜要本地向量模型在才行。
   - 给说话的人起名、下次认出来：`segments/assign-bulk`、`recording-speakers` 还只回空结果（`tools/flutter_backend/lib/src/extra_routes.dart`）。
   - 每日总结：`buildDailySummary` 只列出当天的聊天标题（`tools/flutter_backend/lib/src/user_store.dart`），没有用模型写要点、决定；设置接口是固定值。
-- App 内“数据与隐私”及首次启动的隐私政策/用户协议链接：小蜗构建（`--dart-define=OMI_LOCAL_FORK=true`）指向 `http://xiaowozhushou.icu/privacy/` 与 `http://xiaowozhushou.icu/terms/`，非小蜗构建保持上游地址（`app/lib/env/legal_links.dart`）。**http 是暂定的**：官网的 HTTPS 还连不上（见上面“现在的状态”）。等 HTTPS 通了，把 `app/lib/env/legal_links.dart` 里的两处改成 `https://` 即可，App 内不用再改别处；改完要同步更新本行。
+- App 内“数据与隐私”及首次启动的隐私政策/用户协议链接：小蜗构建（`--dart-define=OMI_LOCAL_FORK=true`）指向 `http://xiaowozhushou.icu/privacy/` 与 `http://xiaowozhushou.icu/terms/`，非小蜗构建保持上游地址（`app/lib/env/legal_links.dart`）。**http 是暂定的**：官网的 HTTPS 还连不上（见上面“现在的状态”）。等 HTTPS 通了，要一起改回 `https://` 的地方不止这一处：`app/lib/env/legal_links.dart` 两处、`app/lib/services/update/update_manifest.dart` 的 `defaultChangelogUrl`、`website/version.json` 的 `changelogUrl`、`scripts/release-xiaowo.sh` 的 `CHANGELOG_URL`，以及 App 内其余指向本站的链接（帮助中心、开发者页等，见 `app/lib/pages/settings/`）。完整清单见 `.agent-brief/m22-report.md`；改完要同步更新本行。
 - 两份正式文本中运营者的联系地址、统一社会信用代码/身份证号、个人信息保护负责人及隐私专用邮箱、通信地址：待补充。
 - 公安备案图标：按 [全国互联网安全管理服务平台](https://beian.mps.gov.cn/) 给的悬挂代码加到页脚，`deploy.ps1` 的 `-Gongan` 只加文字链接。
 - 官网访问日志 11 天删除依赖主机 `/etc/logrotate.d/nginx` 配置：上线前核实配置存在并生效。

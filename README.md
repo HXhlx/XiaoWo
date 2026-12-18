@@ -17,7 +17,7 @@
 
 ## 小蜗是什么?
 
-小蜗 is an open-source AI assistant platform: apps for phone and desktop that capture conversations and screen context, and a backend that turns what you say into memory you can search and chat with. The mobile apps, desktop apps, and backend are all open source in this repository (MIT); the hosted 小蜗云 service and paid plans (小蜗渠道待定).
+小蜗 is a local-first, open-source AI assistant platform: apps for phone and desktop that capture conversations and screen context, and a backend that turns what you say into memory you can search and chat with. The mobile apps, desktop apps, and backend are all open source in this repository under the MIT license, free to use, change, and share. There is no hosted 小蜗 service and no paid plan: the backend can run inside the app on your own device, and anyone can build and share their own. 小蜗 is a second development of [omi](https://github.com/BasedHardware/omi) (BasedHardware), which is also MIT-licensed.
 
 ## Quick Start
 

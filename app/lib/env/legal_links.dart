@@ -26,8 +26,11 @@ class LegalDocumentUrls {
 ///
 /// http, not https, on purpose: the site's TLS handshake is refused on the
 /// way in (see website/README.md, "现在的状态"), so an https link does not
-/// open. Switch both to https:// here once the certificate is reachable —
-/// this is the only place the scheme is written down.
+/// open. Switch to https:// here once the certificate is reachable — the
+/// scheme is written down in more than this file now (the update manifest's
+/// changelog URL, the app's help/developer links, website/version.json and
+/// the website's own self-links), so flip them all in one pass. The full
+/// switch-back list is in .agent-brief/m22-report.md.
 const LegalDocumentUrls localLegalDocumentUrls = LegalDocumentUrls(
   termsOfService: 'http://xiaowozhushou.icu/terms/',
   privacyPolicy: 'http://xiaowozhushou.icu/privacy/',

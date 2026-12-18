@@ -16,7 +16,7 @@ const UpdateManifest _manifest = UpdateManifest(
   version: '0.2.0',
   versionCode: 994,
   apkUrl: 'https://github.com/HXhlx/XiaoWo/releases/download/v0.2.0/xiaowo-0.2.0.apk',
-  changelogUrl: 'https://xiaowozhushou.icu/changelog/',
+  changelogUrl: 'http://xiaowozhushou.icu/changelog/',
 );
 
 Widget _harness({

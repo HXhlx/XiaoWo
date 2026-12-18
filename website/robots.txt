@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xiaowozhushou.icu/sitemap.xml
+Sitemap: http://xiaowozhushou.icu/sitemap.xml

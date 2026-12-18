@@ -20,7 +20,7 @@ import 'package:omi/widgets/connection_guide_sheet.dart';
 import 'package:omi/widgets/device_widget.dart';
 import 'package:omi/widgets/scanning_ripple.dart';
 
-final _omiStoreUrl = Uri.parse('https://xiaowozhushou.icu/docs/');
+final _omiStoreUrl = Uri.parse('http://xiaowozhushou.icu/docs/');
 
 Future<void> openOmiStore({Future<bool> Function(Uri)? launcher}) async {
   PlatformManager.instance.analytics.getOmiDeviceClicked();

@@ -146,7 +146,7 @@ class _FindDevicesPageState extends State<FindDevicesPage> {
                     Center(
                       child: TextButton(
                         key: const Key('find_devices_contact_support'),
-                        onPressed: () => launchUrl(Uri.parse('https://xiaowozhushou.icu/docs/help/')),
+                        onPressed: () => launchUrl(Uri.parse('http://xiaowozhushou.icu/docs/help/')),
                         style: TextButton.styleFrom(
                           foregroundColor: OmiColors.textSecondary,
                           minimumSize: const Size(kOmiMinTapTarget, kOmiMinTapTarget),

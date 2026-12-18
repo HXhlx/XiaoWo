@@ -31,7 +31,7 @@ void main() {
     await AnalyticsManager.flushPending(force: true);
 
     expect(analytics.events, ['Get Omi Device Clicked']);
-    expect(launchedUrl, Uri.parse('https://xiaowozhushou.icu/docs/'));
+    expect(launchedUrl, Uri.parse('http://xiaowozhushou.icu/docs/'));
   });
 }
 

@@ -42,7 +42,11 @@ cd "$REPO_ROOT"
 DEFAULT_REPO="HXhlx/XiaoWo"
 DEFAULT_SIGNING_DIR="${XIAOWO_SIGNING_DIR:-/home/hx/project/audio/XiaoWo}"
 DEFAULT_API_BASE_URL="${XIAOWO_API_BASE_URL:-http://127.0.0.1:8100/}"
-CHANGELOG_URL="https://xiaowozhushou.icu/changelog/"
+# http, not https, on purpose: the site's TLS handshake is refused on the way in
+# (see website/README.md, "现在的状态"), so an https link does not open. Switch this
+# back to https:// once the certificate is reachable — see the redirect stub left in
+# website/deploy/nginx-xiaowo.conf.
+CHANGELOG_URL="http://xiaowozhushou.icu/changelog/"
 
 usage() {
   cat <<'USAGE'
