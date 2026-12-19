@@ -11278,11 +11278,11 @@ class AppLocalizationsLt extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Naudokite 小蜗 su Siri ir Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Leiskite Siri šiame įrenginyje rasti jūsų pokalbius, prisiminimus ir užduotis. Išjungus šią parinktį jie bus pašalinti iš Apple paieškos.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11967,12 +11967,12 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Įjunkite 小蜗 skyriuje Sparčieji klavišai → Siri. Pasakykite „$askPhrase“ arba „$questionPhrase“, tada užduokite savo klausimą.';
+    return 'Įjunkite 小蜗 skyriuje „Shortcuts“ → Siri. Pasakykite angliškai „$askPhrase“ arba „$questionPhrase“, tada užduokite savo klausimą.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Taip pat galite pasakyti „$searchPhrase for what I did today“.';
+    return ' Taip pat galite pabandyti pasakyti angliškai „$searchPhrase for what I did today“.';
   }
 
   @override
@@ -13161,7 +13161,8 @@ class AppLocalizationsLt extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip =>
+      'Patarimas: įjunkite 小蜗 skyriuje „Shortcuts“ → Siri. Siri komandos turi būti anglų kalba.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

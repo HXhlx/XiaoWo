@@ -11251,11 +11251,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Používajte 小蜗 so Siri a Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Povoľte Siri, aby na tomto zariadení našla vaše konverzácie, spomienky a úlohy. Ak túto možnosť vypnete, zmiznú z vyhľadávania Apple.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11940,12 +11940,12 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Zapnite 小蜗 v Skratkách → Siri. Povedzte „$askPhrase“ alebo „$questionPhrase“ a potom položte svoju otázku.';
+    return 'Zapnite 小蜗 v Skratkách → Siri. Povedzte po anglicky „$askPhrase“ alebo „$questionPhrase“ a potom položte svoju otázku.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Môžete povedať aj „$searchPhrase for what I did today“.';
+    return ' Môžete skúsiť povedať aj po anglicky „$searchPhrase for what I did today“.';
   }
 
   @override
@@ -13133,7 +13133,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Tip: zapnite 小蜗 v Skratkách → Siri. Príkazy Siri musia byť po anglicky.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

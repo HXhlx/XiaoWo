@@ -8969,7 +8969,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get voiceMode => 'Галасавы рэжым';
 
   @override
-  String get quickActionAskOmi => 'Спытайце ў Омі што заўгодна';
+  String get quickActionAskOmi => 'Спытайце ў 小蜗 што заўгодна';
 
   @override
   String get record => 'Запісаць';
@@ -11287,11 +11287,11 @@ class AppLocalizationsBe extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Выкарыстоўвайце 小蜗 з Siri і Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Дазвольце Siri знаходзіць вашы размовы, успаміны і задачы на гэтай прыладзе. Калі выключыць гэты параметр, яны знікнуць з пошуку Apple.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11976,12 +11976,12 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Уключыце 小蜗 ў Камандах → Siri. Скажыце «$askPhrase» або «$questionPhrase», а затым задайце сваё пытанне.';
+    return 'Уключыце 小蜗 ў Камандах → Siri. Скажыце «$askPhrase» або «$questionPhrase» па-англійску, а затым задайце сваё пытанне.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Также можно сказать «$searchPhrase for what I did today».';
+    return ' Таксама можна паспрабаваць сказаць па-англійску «$searchPhrase for what I did today».';
   }
 
   @override
@@ -13170,7 +13170,7 @@ class AppLocalizationsBe extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Парада: уключыце 小蜗 у Камандах → Siri. Каманды Siri павінны быць па-англійску.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

@@ -5064,7 +5064,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noSummary => 'Ei yhteenvetoa';
 
   @override
-  String get updateOmiFirmware => 'Päivitä omin laiteohjelmisto';
+  String get updateOmiFirmware => 'Päivitä 小蜗-laitteen laiteohjelmisto';
 
   @override
   String get anErrorOccurredTryAgain => 'Tapahtui virhe. Yritä uudelleen.';
@@ -11260,11 +11260,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Käytä 小蜗-sovellusta Sirin ja Apple Intelligencen kanssa';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Salli Sirin löytää keskustelusi, muistosi ja tehtäväsi tällä laitteella. Jos poistat tämän käytöstä, ne poistetaan Applen hausta.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11949,12 +11949,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Ota 小蜗 käyttöön Pikakomennot → Siri -kohdasta. Sano “$askPhrase” tai “$questionPhrase” ja esitä sitten kysymyksesi.';
+    return 'Ota 小蜗 käyttöön kohdasta Pikakomennot → Siri. Sano englanniksi “$askPhrase” tai “$questionPhrase” ja esitä sitten kysymyksesi.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Voit myös sanoa “$searchPhrase for what I did today”.';
+    return ' Voit myös kokeilla sanoa englanniksi “$searchPhrase for what I did today”.';
   }
 
   @override
@@ -13141,7 +13141,8 @@ class AppLocalizationsFi extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip =>
+      'Vinkki: Ota 小蜗 käyttöön kohdasta Pikakomennot → Siri. Sirin komentojen on oltava englanniksi.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

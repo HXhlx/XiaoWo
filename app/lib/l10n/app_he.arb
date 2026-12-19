@@ -1203,7 +1203,7 @@
     "permissionRevokedMessage": "האם אתה רוצה שנמחוק גם את כל ההקלטות הקיימות שלך?",
     "yes": "כן",
     "editName": "עריכת שם",
-    "howShouldOmiCallYou": "איך Omiצריך לקרוא לך?",
+    "howShouldOmiCallYou": "איך 小蜗 צריך לקרוא לך?",
     "enterYourName": "הזן את שמך",
     "nameCannotBeEmpty": "השם לא יכול להיות ריק",
     "nameUpdatedSuccessfully": "השם עודכן בהצלחה!",
@@ -1784,7 +1784,7 @@
     "@needHelp": {
         "description": "Link to help dialog"
     },
-    "troubleshootingSteps": "פתרון בעיות:\n\n1. ודא שOmi מותקן בשעון שלך\n2. פתח את אפליקציית 小蜗 בשעון שלך\n3. חפש את חלון ההרשאה\n4. טפוק \"אפשר\" כשתתבקש\n5. אפליקציה בשעון שלך תיסגר - פתח מחדש\n6. חזור וטפוק \"המשך\" באייפון שלך",
+    "troubleshootingSteps": "פתרון בעיות:\n\n1. ודא ש-小蜗 מותקן בשעון שלך\n2. פתח את אפליקציית 小蜗 בשעון שלך\n3. חפש את חלון ההרשאה\n4. טפוק \"אפשר\" כשתתבקש\n5. אפליקציה בשעון שלך תיסגר - פתח מחדש\n6. חזור וטפוק \"המשך\" באייפון שלך",
     "@troubleshootingSteps": {
         "description": "Troubleshooting instructions for watch setup"
     },
@@ -3909,7 +3909,7 @@
             }
         }
     },
-    "letOmiChooseAutomatically": "תן לOmi לבחור את האפליקציה הטובה ביותר באופן אוטומטי",
+    "letOmiChooseAutomatically": "תן ל-小蜗 לבחור את האפליקציה הטובה ביותר באופן אוטומטי",
     "deleteConversationConfirmation": "למחוק את השיחה הזו? לא ניתן לבטל זאת.",
     "conversationDeleted": "השיחה נמחקה",
     "generatingLink": "הוצר קישור…",
@@ -4160,7 +4160,7 @@
     "@customVocabularyHeader": {
         "description": "Custom vocabulary section header"
     },
-    "addWordsDescription": "הוסף מילים שOmi צריכה להכיר בזמן התמלול.",
+    "addWordsDescription": "הוסף מילים ש-小蜗 צריכה להכיר בזמן התמלול.",
     "@addWordsDescription": {
         "description": "Custom vocabulary description"
     },
@@ -5952,7 +5952,7 @@
     "@welcomeBackSimple": {
         "description": "Simple welcome message without user name"
     },
-    "addVocabularyDescription": "הוסף מילים שOmi צריך לזהות במהלך תמלול.",
+    "addVocabularyDescription": "הוסף מילים ש-小蜗 צריך לזהות במהלך תמלול.",
     "@addVocabularyDescription": {
         "description": "Description for custom vocabulary section"
     },
@@ -10895,8 +10895,8 @@
     "siriShortcutsAskPhrase": "Ask 小蜗",
     "siriShortcutsQuestionPhrase": "Question for 小蜗",
     "siriShortcutsSearchPhrase": "Search 小蜗",
-    "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
-    "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
+    "siriIndexSetting": "השתמשו ב-小蜗 עם Siri ו-Apple Intelligence",
+    "siriIndexSettingDescription": "אפשרו ל-Siri למצוא את השיחות, הזיכרונות והמשימות שלכם במכשיר הזה. כיבוי האפשרות הזו מסיר אותם מחיפוש Apple.",
     "sendToSupport": "Send to support",
     "deviceDiagnosticsUploadDescription": "Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.",
     "deviceDiagnosticsTicket": "Support ticket code",
@@ -11058,8 +11058,8 @@
     "collapseAction": "כווץ",
     "speakerTagPromptNotMeAction": "לא אני",
     "confidenceNextLabels": "{count, plural, =1{תייגו אותם בעוד שיחה 1.} other{תייגו אותם בעוד {count} שיחות.}}",
-    "siriShortcutsSetupHint": "הפעילו את 小蜗 בקיצורי דרך ← Siri. אמרו “{askPhrase}” או “{questionPhrase}” ואז שאלו את השאלה.",
-    "siriShortcutsSearchHint": " ואפשר גם לומר “{searchPhrase} for what I did today”.",
+    "siriShortcutsSetupHint": "הפעילו את 小蜗 בקיצורי דרך ← Siri. אמרו באנגלית “{askPhrase}” או “{questionPhrase}” ואז שאלו את השאלה.",
+    "siriShortcutsSearchHint": " אפשר גם לנסות לומר באנגלית “{searchPhrase} for what I did today”.",
     "updateAvailableTitle": "יש עדכון זמין",
     "updateAvailableMessage": "גרסה חדשה של 小蜗 מוכנה, עם תיקונים ושיפורים.",
     "updateRequiredTitle": "נדרש עדכון",
@@ -11389,7 +11389,7 @@
     "firstCaptureShortWarning": "A few more sentences help 小蜗 understand you. About 30 seconds is ideal.",
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
-    "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
+    "firstCaptureSiriTip": "טיפ: הפעילו את 小蜗 בקיצורי דרך ← Siri. פקודות Siri חייבות להיות באנגלית.",
     "billingRecurringPrice": "{price}{interval, select, year{/שנה} other{/חודש}}",
     "connectAnAgent": "חיבור סוכן",
     "connectAnAgentSubtitle": "קבלו הנחיית הגדרה עבור Claude, ‏ChatGPT, ‏Codex או כל סוכן",

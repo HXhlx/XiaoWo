@@ -11269,11 +11269,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => '小蜗’yi Siri ve Apple Intelligence ile kullanın';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Siri\'nin bu cihazdaki konuşmalarınızı, anılarınızı ve görevlerinizi bulmasına izin verin. Bunu kapatırsanız Apple aramasından kaldırılırlar.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11956,12 +11956,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Kısayollar → Siri içinde 小蜗’yi etkinleştirin. “$askPhrase” veya “$questionPhrase” deyin, sonra sorunuzu sorun.';
+    return 'Kısayollar → Siri bölümünde 小蜗’yi etkinleştirin. İngilizce “$askPhrase” veya “$questionPhrase” deyin, sonra sorunuzu sorun.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Ayrıca “$searchPhrase for what I did today” diyebilirsiniz.';
+    return ' Ayrıca İngilizce “$searchPhrase for what I did today” demeyi deneyebilirsiniz.';
   }
 
   @override
@@ -13150,7 +13150,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip =>
+      'İpucu: Kısayollar → Siri bölümünde 小蜗’yi etkinleştirin. Siri komutları İngilizce olmalıdır.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

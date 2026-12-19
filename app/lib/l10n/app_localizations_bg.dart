@@ -11300,11 +11300,11 @@ class AppLocalizationsBg extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Използвайте 小蜗 със Siri и Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Позволете на Siri да намира разговорите, спомените и задачите ви на това устройство. Ако изключите тази опция, те ще бъдат премахнати от търсенето на Apple.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11989,12 +11989,12 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Включете 小蜗 в Команди → Siri. Кажете „$askPhrase“ или „$questionPhrase“ и след това задайте въпроса си.';
+    return 'Включете 小蜗 в Команди → Siri. Кажете „$askPhrase“ или „$questionPhrase“ на английски и след това задайте въпроса си.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Може да кажете и „$searchPhrase for what I did today“.';
+    return ' Може да опитате да кажете на английски „$searchPhrase for what I did today“.';
   }
 
   @override
@@ -13184,7 +13184,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Съвет: включете 小蜗 в Команди → Siri. Командите на Siri трябва да са на английски.';
 
   @override
   String billingRecurringPrice(String price, String interval) {
@@ -16242,7 +16242,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String personVoiceNoSampleDetail(String name) {
-    return 'Обозначете $name в разговор и 小蜗 ще запази кратка мостра от гласа на $name.';
+    return 'Обозначете $name в разговор и 小蜗 ще запази кратка гласова проба.';
   }
 
   @override

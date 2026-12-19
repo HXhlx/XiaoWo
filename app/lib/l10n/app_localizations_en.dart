@@ -11932,12 +11932,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Turn on 小蜗 in Shortcuts → Siri. Say “$askPhrase” or “$questionPhrase,” then speak your question.';
+    return 'Turn on 小蜗 in Shortcuts → Siri. Say “$askPhrase” or “$questionPhrase” in English, then ask your question.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' You can also say “$searchPhrase for what I did today.”';
+    return ' You can also try saying in English “$searchPhrase for what I did today”.';
   }
 
   @override
@@ -13120,7 +13120,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri. Siri commands must be in English.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

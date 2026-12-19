@@ -11092,7 +11092,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get deviceOnboardingVoiceReplyAlwaysDescription => 'ใช้ลำโพงโทรศัพท์เมื่อไม่ได้เชื่อมต่อหูฟัง';
 
   @override
-  String get deviceOnboardingVoiceReplyStatusOff => 'Omiจะนิ่งเงียบ คำตอบยังคงปรากฏในแอป';
+  String get deviceOnboardingVoiceReplyStatusOff => '小蜗จะนิ่งเงียบ คำตอบยังคงปรากฏในแอป';
 
   @override
   String deviceOnboardingVoiceReplyStatusHeadphonesConnected(String device) {
@@ -11197,11 +11197,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'ใช้ 小蜗 กับ Siri และ Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'อนุญาตให้ Siri ค้นหาการสนทนา ความทรงจำ และงานของคุณบนอุปกรณ์นี้ เมื่อปิดตัวเลือกนี้ รายการเหล่านี้จะถูกนำออกจากการค้นหาของ Apple';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11884,12 +11884,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'เปิด 小蜗 ใน คำสั่งลัด → Siri พูดว่า “$askPhrase” หรือ “$questionPhrase” แล้วพูดคำถามของคุณ';
+    return 'เปิด 小蜗 ในคำสั่งลัด → Siri พูดเป็นภาษาอังกฤษว่า “$askPhrase” หรือ “$questionPhrase” แล้วพูดคำถามของคุณ';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' คุณยังสามารถพูดว่า “$searchPhrase for what I did today” ได้อีกด้วย';
+    return ' คุณยังสามารถลองพูดเป็นภาษาอังกฤษว่า “$searchPhrase for what I did today” ได้อีกด้วย';
   }
 
   @override
@@ -13071,7 +13071,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'เคล็ดลับ: เปิด 小蜗 ในคำสั่งลัด → Siri คำสั่ง Siri ต้องเป็นภาษาอังกฤษ';
 
   @override
   String billingRecurringPrice(String price, String interval) {

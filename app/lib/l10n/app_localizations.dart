@@ -21540,13 +21540,13 @@ abstract class AppLocalizations {
   /// Guidance for enabling Ask 小蜗 in the iOS Shortcuts app; askPhrase/questionPhrase are literal English Siri phrases
   ///
   /// In en, this message translates to:
-  /// **'Turn on 小蜗 in Shortcuts → Siri. Say “{askPhrase}” or “{questionPhrase},” then speak your question.'**
+  /// **'Turn on 小蜗 in Shortcuts → Siri. Say “{askPhrase}” or “{questionPhrase}” in English, then ask your question.'**
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase);
 
   /// Optional iOS 27 search phrase guidance appended to the Shortcuts setup hint; searchPhrase is a literal English Siri phrase
   ///
   /// In en, this message translates to:
-  /// **' You can also say “{searchPhrase} for what I did today.”'**
+  /// **' You can also try saying in English “{searchPhrase} for what I did today”.'**
   String siriShortcutsSearchHint(String searchPhrase);
 
   /// Title of the pop-up that offers a newer version of the app
@@ -23514,7 +23514,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstCaptureSiriTip.
   ///
   /// In en, this message translates to:
-  /// **'Tip: Enable 小蜗 in Shortcuts → Siri.'**
+  /// **'Tip: Enable 小蜗 in Shortcuts → Siri. Siri commands must be in English.'**
   String get firstCaptureSiriTip;
 
   /// Recurring catalog total with an unambiguous formatted currency amount; interval is month or year

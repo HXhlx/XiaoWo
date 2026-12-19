@@ -132,7 +132,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get createPersonHint =>
-      'కొత్త వ్యక్తిని సృష్టించండి మరియు వారి ఉపన్యాసాన్ని గుర్తించడానికి Omiని శిక్షణ ఇవ్వండి!';
+      'కొత్త వ్యక్తిని సృష్టించండి మరియు వారి ఉపన్యాసాన్ని గుర్తించడానికి 小蜗 ని శిక్షణ ఇవ్వండి!';
 
   @override
   String get speechProfile => 'వాయిస్ ప్రొఫైల్';
@@ -171,7 +171,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get couldNotAccessFile => 'ఎంచుకున్న ఫైల్‌ను యాక్సెస్ చేయలేకపోయాము';
 
   @override
-  String get askOmi => 'Omiని అడగండి';
+  String get askOmi => '小蜗 ని అడగండి';
 
   @override
   String get done => 'పూర్తి';
@@ -301,7 +301,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get noMessagesYet => 'ఇంకా సందేశాలు లేవు!\nసంభాషణను ప్రారంభించడానికి ఎందుకు?';
 
   @override
-  String get deletingMessages => 'Omiના జ్ఞాపకం నుండి మీ సందేశాలను తొలగిస్తోంది…';
+  String get deletingMessages => '小蜗 యొక్క జ్ఞాపకం నుండి మీ సందేశాలను తొలగిస్తోంది…';
 
   @override
   String get messageCopied => '✨ సందేశం క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది';
@@ -331,7 +331,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get maxFilesLimit => 'మీరు ఒక సమయంలో 4 ఫైల్‌లను మాత్రమే అప్‌లోడ్ చేయవచ్చు';
 
   @override
-  String get chatWithOmi => 'Omiతో చ్యాట్ చేయండి';
+  String get chatWithOmi => '小蜗 తో చ్యాట్ చేయండి';
 
   @override
   String get apps => 'అనువర్తనాలు';
@@ -359,7 +359,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'అనువర్తనాలను పొందలేకపోయాము :(\n\nదయచేసి మీ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
 
   @override
-  String get aboutOmi => 'Omiని గురించి';
+  String get aboutOmi => '小蜗 ని గురించి';
 
   @override
   String get privacyPolicy => 'గోప్యతా విధానం';
@@ -722,7 +722,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get noActivityYet => 'ఇంకా చర్య లేదు';
 
   @override
-  String get startConversationToSeeInsights => 'మీ ఉపయోగ అంతర్దృష్టులను ఇక్కడ చూడటానికి Omiతో సంభాషణను ప్రారంభించండి.';
+  String get startConversationToSeeInsights => 'మీ ఉపయోగ అంతర్దృష్టులను ఇక్కడ చూడటానికి 小蜗 తో సంభాషణను ప్రారంభించండి.';
 
   @override
   String get listening => 'వినుట';
@@ -831,7 +831,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get exportDataDesc => 'సంభాషణలను JSON ఫైల్‌కు ఎగుమతి చేయండి';
 
   @override
-  String get exportedConversations => 'Omiలో నిర్గమం చేసిన సంభాషణలు';
+  String get exportedConversations => '小蜗 లో నిర్గమం చేసిన సంభాషణలు';
 
   @override
   String get exportShared => 'ఎగుమతి భాగస్వామ్యం చేయబడింది';
@@ -1042,7 +1042,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String authAccessMessage(String appName) {
-    return 'మీరు Omiని $appName డేటాను యాక్సెస్ చేయడానికి అధికరించాలి. ఇది ప్రామాణీకరణ కోసం మీ బ్రౌజర్‌ను తెరుస్తుంది.';
+    return 'మీరు 小蜗 ని $appName డేటాను యాక్సెస్ చేయడానికి అధికరించాలి. ఇది ప్రామాణీకరణ కోసం మీ బ్రౌజర్‌ను తెరుస్తుంది.';
   }
 
   @override
@@ -1448,7 +1448,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get bringYourOwn => 'మీ స్వంతమైనవాటిని తీసుకువెళ్లండి';
 
   @override
-  String get payYourSttProvider => 'Omiలో ఉచితం. మీరు మీ ట్రాన్స్‌క్రిప్షన్ ప్రొవైడర్‌కు నేరుగా చెల్లిస్తారు.';
+  String get payYourSttProvider => '小蜗 లో ఉచితం. మీరు మీ ట్రాన్స్‌క్రిప్షన్ ప్రొవైడర్‌కు నేరుగా చెల్లిస్తారు.';
 
   @override
   String get freeMinutesMonth => '300 ఉచిత నిమిషాలు/నెల చేర్చబడ్డాయి. అসীమితమైన ';
@@ -8766,7 +8766,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get deleteReasonOther => 'ఇతరత్రా';
 
   @override
-  String get deletePauseInsteadTitle => 'బదులుగా Omiని పాజ్ చేయాలా?';
+  String get deletePauseInsteadTitle => 'బదులుగా 小蜗 ని పాజ్ చేయాలా?';
 
   @override
   String get deletePauseInsteadSubtitle => 'రికార్డింగ్ ఆపి, అన్నింటినీ అలాగే ఉంచండి. ఎప్పుడైనా తిరిగి రండి.';
@@ -8782,7 +8782,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'మీరు సైన్ ఇన్‌లోనే ఉంటారు. ఎప్పుడైనా రికార్డింగ్‌ను మళ్లీ ప్రారంభించండి. మీ సబ్‌స్క్రిప్షన్‌లో మార్పు ఉండదు.';
 
   @override
-  String get pauseOmiButton => 'Omiని పాజ్ చేయండి';
+  String get pauseOmiButton => '小蜗 ని పాజ్ చేయండి';
 
   @override
   String get continueDeletingButton => 'తొలగింపును కొనసాగించండి';
@@ -9104,7 +9104,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get syncInProgress => 'సింక్ జరుగుతోంది';
 
   @override
-  String get syncStatusUploaded => 'అప్‌లోడ్ అయింది · Omiలో ప్రాసెస్ అవుతోంది';
+  String get syncStatusUploaded => 'అప్‌లోడ్ అయింది · 小蜗 లో ప్రాసెస్ అవుతోంది';
 
   @override
   String get deleteWhileProcessingTitle => 'ఇంకా ప్రాసెస్ అవుతోంది';
@@ -9128,7 +9128,7 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get syncCardProcessing => 'Omiలో ప్రాసెస్ అవుతోంది…';
+  String get syncCardProcessing => '小蜗 లో ప్రాసెస్ అవుతోంది…';
 
   @override
   String get syncCardWaitingInternet => 'ఇంటర్నెట్ కోసం వేచి ఉంది';
@@ -9345,7 +9345,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get deviceTutorial => '小蜗 ని ఎలా ఉపయోగించాలి';
 
   @override
-  String get deviceOnboardingAskQuestionTitle => 'Omiని ఒక ప్రశ్న అడగండి';
+  String get deviceOnboardingAskQuestionTitle => '小蜗 ని ఒక ప్రశ్న అడగండి';
 
   @override
   String get deviceOnboardingAskQuestionSubtitle => 'బటన్‌ను ఒకసారి నొక్కి, మీ ప్రశ్న అడిగి, పూర్తయ్యాక మళ్లీ నొక్కండి';
@@ -9408,7 +9408,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get deviceOnboardingSingleTapHint => 'అది ఒకే ట్యాప్ — రెండుసార్లు వేగంగా ట్యాప్ చేయడానికి ప్రయత్నించండి!';
 
   @override
-  String get deviceOnboardingTryDoubleTap => 'ఇప్పుడే ప్రయత్నించండి! మీ Omiని డబుల్ ట్యాప్ చేయండి';
+  String get deviceOnboardingTryDoubleTap => 'ఇప్పుడే ప్రయత్నించండి! మీ 小蜗 ని డబుల్ ట్యాప్ చేయండి';
 
   @override
   String get deviceOnboardingContinue => 'కొనసాగించండి';
@@ -9417,7 +9417,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get deviceOnboardingFinish => 'ముగించు';
 
   @override
-  String get deviceOnboardingIntroTitle => 'మీ Omiని తెలుసుకోండి';
+  String get deviceOnboardingIntroTitle => 'మీ 小蜗 ని తెలుసుకోండి';
 
   @override
   String get deviceOnboardingIntroSubtitle => 'చిన్న ప్రాయోగిక పరిచయం.';
@@ -9802,11 +9802,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get askAboutThisConversation => 'దీని గురించి అడగండి';
 
   @override
-  String get sendRawAudioToOmi => 'ముడి ఆడియోను Omiకి పంపండి';
+  String get sendRawAudioToOmi => 'ముడి ఆడియోను 小蜗 కి పంపండి';
 
   @override
   String get sendRawAudioToOmiDescription =>
-      'ముడి ఆడియో Omiకి పంపబడకుండా ఉండటానికి దీన్ని ఆఫ్ చేయండి. ట్రాన్స్‌క్రిప్ట్‌లు మరియు క్లౌడ్ ఫీచర్లకు అవసరమైన డేటా ఇప్పటికీ Omiకి పంపబడవచ్చు.';
+      'ముడి ఆడియో 小蜗 కి పంపబడకుండా ఉండటానికి దీన్ని ఆఫ్ చేయండి. ట్రాన్స్‌క్రిప్ట్‌లు మరియు క్లౌడ్ ఫీచర్లకు అవసరమైన డేటా ఇప్పటికీ 小蜗 కి పంపబడవచ్చు.';
 
   @override
   String get findDevice => 'కనుగొనండి';
@@ -10514,7 +10514,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get onboardingCompleteMessage =>
-      'Omiని కొన్ని రోజులు నడుస్తూ ఉంచండి. మీ సంభాషణలు, జ్ఞాపకాలు మరియు చేయవలసిన పనులు నిండటం ప్రారంభమవుతాయి.';
+      '小蜗 ని కొన్ని రోజులు నడుస్తూ ఉంచండి. మీ సంభాషణలు, జ్ఞాపకాలు మరియు చేయవలసిన పనులు నిండటం ప్రారంభమవుతాయి.';
 
   @override
   String get cantFindDeviceHint =>
@@ -11108,7 +11108,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get captureWedgeBleExplanation =>
-      'మీ Omiకి బ్లూటూత్ లింక్ ఆగిపోయింది, కాబట్టి ఆడియో యాప్‌ను చేరడం లేదు. 小蜗 పరికరంలో రికార్డ్ చేయడం కొనసాగిస్తుంది మరియు లింక్ పునరుద్ధరించబడినప్పుడు సింక్ అవుతుంది. మళ్లీ ప్రయత్నించడం వల్ల లింక్ తిరిగి కనెక్ట్ అవుతుంది; అది నిరంతరం విఫలమైతే, సెట్టింగ్‌లు > పరికరంలో మీ పరికరాన్ని తనిఖీ చేయండి.';
+      'మీ 小蜗 కి బ్లూటూత్ లింక్ ఆగిపోయింది, కాబట్టి ఆడియో యాప్‌ను చేరడం లేదు. 小蜗 పరికరంలో రికార్డ్ చేయడం కొనసాగిస్తుంది మరియు లింక్ పునరుద్ధరించబడినప్పుడు సింక్ అవుతుంది. మళ్లీ ప్రయత్నించడం వల్ల లింక్ తిరిగి కనెక్ట్ అవుతుంది; అది నిరంతరం విఫలమైతే, సెట్టింగ్‌లు > పరికరంలో మీ పరికరాన్ని తనిఖీ చేయండి.';
 
   @override
   String get captureConnecting => 'కనెక్ట్ అవుతోంది…';
@@ -11117,7 +11117,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get captureNoAudioDetail => 'పెండెంట్ కనెక్ట్ అయింది, కానీ ఎలాంటి ఆడియో మీ ఫోన్‌కు చేరడం లేదు';
 
   @override
-  String get captureIngressNeedsReconnect => 'ఆడియో యాప్‌ను చేరడం లేదు — మీ Omiని మళ్లీ కనెక్ట్ చేయండి';
+  String get captureIngressNeedsReconnect => 'ఆడియో యాప్‌ను చేరడం లేదు — మీ 小蜗 ని మళ్లీ కనెక్ట్ చేయండి';
 
   @override
   String get captureIngressNeedsReconnectExplanation =>
@@ -11306,11 +11306,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Siri మరియు Apple Intelligenceతో 小蜗ని ఉపయోగించండి';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'ఈ పరికరంలో మీ సంభాషణలు, జ్ఞాపకాలు మరియు పనులను కనుగొనడానికి Siriని అనుమతించండి. దీన్ని ఆఫ్ చేస్తే అవి Apple శోధన నుండి తీసివేయబడతాయి.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11642,7 +11642,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String confidenceSummaryUnverified(String name) {
-    return 'మీరు ఇంకా $nameని లేబుల్ చేయలేదు లేదా నిర్ధారించలేదు, కాబట్టి వారి వాయిస్ Omiకి తెలుసో లేదో ఖచ్చితంగా తెలియదు.';
+    return 'మీరు ఇంకా $nameని లేబుల్ చేయలేదు లేదా నిర్ధారించలేదు, కాబట్టి వారి వాయిస్ 小蜗 కి తెలుసో లేదో ఖచ్చితంగా తెలియదు.';
   }
 
   @override
@@ -11749,7 +11749,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String confidenceNextVoice(String name) {
-    return '$name వాయిస్ నమూనా కూడా Omiకి కావాలి. ‘వాయిస్‌లను గుర్తుంచుకో’ ఆన్‌లో ఉండగా వారిని లేబుల్ చేయండి.';
+    return '$name వాయిస్ నమూనా కూడా 小蜗 కి కావాలి. ‘వాయిస్‌లను గుర్తుంచుకో’ ఆన్‌లో ఉండగా వారిని లేబుల్ చేయండి.';
   }
 
   @override
@@ -11810,8 +11810,8 @@ class AppLocalizationsTe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Omiకి ఖచ్చితంగా తెలియని $count మంది వ్యక్తులు',
-      one: 'Omiకి ఖచ్చితంగా తెలియని 1 వ్యక్తి',
+      other: '小蜗 కి ఖచ్చితంగా తెలియని $count మంది వ్యక్తులు',
+      one: '小蜗 కి ఖచ్చితంగా తెలియని 1 వ్యక్తి',
     );
     return '$_temp0';
   }
@@ -11831,8 +11831,8 @@ class AppLocalizationsTe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'ఈ $count మంది వ్యక్తుల గురించి Omiకి ఖచ్చితంగా తెలియదు. చాలావరకు ట్రాన్స్‌క్రిప్ట్‌లలో తప్పుగా విన్న పేర్లు. ఉంచుకోవాలనుకున్నవారికి టిక్ తీసివేయండి.',
-      one: 'ఈ వ్యక్తి గురించి Omiకి ఖచ్చితంగా తెలియదు. ఉంచుకోవాలంటే టిక్ తీసివేయండి.',
+          'ఈ $count మంది వ్యక్తుల గురించి 小蜗 కి ఖచ్చితంగా తెలియదు. చాలావరకు ట్రాన్స్‌క్రిప్ట్‌లలో తప్పుగా విన్న పేర్లు. ఉంచుకోవాలనుకున్నవారికి టిక్ తీసివేయండి.',
+      one: 'ఈ వ్యక్తి గురించి 小蜗 కి ఖచ్చితంగా తెలియదు. ఉంచుకోవాలంటే టిక్ తీసివేయండి.',
     );
     return '$_temp0';
   }
@@ -11866,7 +11866,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get cleanUpNothingTitle => 'శుభ్రం చేయడానికి ఏమీ లేదు';
 
   @override
-  String get cleanUpNothingMessage => 'ప్రస్తుతం ఎవరి గురించీ Omiకి సందేహం లేదు.';
+  String get cleanUpNothingMessage => 'ప్రస్తుతం ఎవరి గురించీ 小蜗 కి సందేహం లేదు.';
 
   @override
   String get selectAllSkipsPinned =>
@@ -11994,12 +11994,12 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'షార్ట్‌కట్స్ → Siri లో 小蜗 ని ఆన్ చేయండి. “$askPhrase” లేదా “$questionPhrase” అని చెప్పి, ఆపై మీ ప్రశ్న అడగండి.';
+    return 'షార్ట్‌కట్స్ → Siri లో 小蜗 ని ఆన్ చేయండి. ఇంగ్లీషులో “$askPhrase” లేదా “$questionPhrase” అని చెప్పి, ఆపై మీ ప్రశ్న అడగండి.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' మీరు “$searchPhrase for what I did today” అని కూడా చెప్పవచ్చు.';
+    return ' మీరు ఇంగ్లీషులో “$searchPhrase for what I did today” అని చెప్పి కూడా ప్రయత్నించవచ్చు.';
   }
 
   @override
@@ -12211,7 +12211,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get readChatRepliesAloudDescription => '\"వాయిస్ రెస్పాన్స్\" అనుమతించినప్పుడు మాత్రమే మాట్లాడుతుంది.';
 
   @override
-  String get voicePreviewSample => 'హాయ్, నేను Omiని. ఇది నా వాయిస్.';
+  String get voicePreviewSample => 'హాయ్, నేను 小蜗 ని. ఇది నా వాయిస్.';
 
   @override
   String get peopleStatsIncomplete => 'లెక్కలు అసంపూర్ణంగా ఉండవచ్చు.';
@@ -12651,7 +12651,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String chatAppsReadOnlyBanner(String app) {
-    return 'చదవడానికి-మాత్రమే. Omiకి $appలో సమాధానమివ్వండి.';
+    return 'చదవడానికి-మాత్రమే. 小蜗 కి $appలో సమాధానమివ్వండి.';
   }
 
   @override
@@ -12699,15 +12699,15 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get chatAppsConnectIMessageMessage =>
-      'మీరు వాడాలనుకునే నంబర్ నుండి Omiకి ఒక మెసేజ్ పంపండి. అందులోని కోడ్ ఆ నంబర్‌ను మీ ఖాతాకు లింక్ చేస్తుంది.';
+      'మీరు వాడాలనుకునే నంబర్ నుండి 小蜗 కి ఒక మెసేజ్ పంపండి. అందులోని కోడ్ ఆ నంబర్‌ను మీ ఖాతాకు లింక్ చేస్తుంది.';
 
   @override
   String get chatAppsWhatsAppMessage =>
-      'Omiని WhatsAppకు తీసుకురావడానికి కృషి చేస్తున్నాం. సిద్ధమైనప్పుడు ఇక్కడ కనిపిస్తుంది.';
+      '小蜗 ని WhatsAppకు తీసుకురావడానికి కృషి చేస్తున్నాం. సిద్ధమైనప్పుడు ఇక్కడ కనిపిస్తుంది.';
 
   @override
   String chatAppsNoChatsMessage(String app) {
-    return '$appలో Omiతో మీరు చేసే చాట్‌లు ఇక్కడ కనిపిస్తాయి.';
+    return '$appలో 小蜗 తో మీరు చేసే చాట్‌లు ఇక్కడ కనిపిస్తాయి.';
   }
 
   @override
@@ -12724,7 +12724,7 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get chatAppsAddToContacts => 'Omiని కాంటాక్ట్‌లకు జోడించండి';
+  String get chatAppsAddToContacts => '小蜗 ని కాంటాక్ట్‌లకు జోడించండి';
 
   @override
   String get chatAppsProPerkContext => 'ప్రతి యాప్‌లో 小蜗 సందర్భాన్ని గుర్తుంచుకుంటుంది';
@@ -12761,7 +12761,7 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get chatAppsProPerkText => 'Telegram, iMessage నుండి Omiకి మెసేజ్ చేయండి';
+  String get chatAppsProPerkText => 'Telegram, iMessage నుండి 小蜗 కి మెసేజ్ చేయండి';
 
   @override
   String get chatAppsVoiceNotesSubtitle => 'వాయిస్ నోట్ పంపండి, 小蜗 సమాధానమిస్తుంది.';
@@ -12807,13 +12807,13 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get chatAppsTelegramPrivacyNote =>
-      'Omiతో మీ చాట్‌లను Telegram కూడా నిల్వ చేస్తుంది. 小蜗 మీకు మాత్రమే సమాధానమిస్తుంది, ఇతరులకు ఎప్పుడూ కాదు, మీరు ఎప్పుడైనా డిస్‌కనెక్ట్ చేయవచ్చు.';
+      '小蜗 తో మీ చాట్‌లను Telegram కూడా నిల్వ చేస్తుంది. 小蜗 మీకు మాత్రమే సమాధానమిస్తుంది, ఇతరులకు ఎప్పుడూ కాదు, మీరు ఎప్పుడైనా డిస్‌కనెక్ట్ చేయవచ్చు.';
 
   @override
   String get chatAppsProblemOffline => 'మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. కనెక్షన్ చెక్ చేసి మళ్లీ ప్రయత్నించండి.';
 
   @override
-  String get chatAppsIMessageSubtitle => 'మీ ఫోన్ నంబర్ నుండి Omiకి మెసేజ్ చేయండి';
+  String get chatAppsIMessageSubtitle => 'మీ ఫోన్ నంబర్ నుండి 小蜗 కి మెసేజ్ చేయండి';
 
   @override
   String get chatAppsPrivateMemories => 'ప్రైవేట్ జ్ఞాపకాలను యాప్‌లోనే ఉంచండి';
@@ -12828,7 +12828,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get chatAppsTelegramWaiting => 'మీరు Telegramలో ప్రారంభించు నొక్కడం కోసం వేచి ఉంది…';
 
   @override
-  String get chatAppsEntrySubtitle => 'మీరు ప్రతిరోజూ వాడే యాప్‌లలోనే Omiతో మాట్లాడండి.';
+  String get chatAppsEntrySubtitle => 'మీరు ప్రతిరోజూ వాడే యాప్‌లలోనే 小蜗 తో మాట్లాడండి.';
 
   @override
   String chatAppsConnectedAs(String handle) {
@@ -12839,10 +12839,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get chatAppsProPerkSave => 'చాట్ నుండే జ్ఞాపకాలను సేవ్ చేసి టాస్క్‌లను నిర్వహించండి';
 
   @override
-  String get chatAppsConnectIMessageTitle => 'కనెక్ట్ చేయడానికి Omiకి మెసేజ్ చేయండి';
+  String get chatAppsConnectIMessageTitle => 'కనెక్ట్ చేయడానికి 小蜗 కి మెసేజ్ చేయండి';
 
   @override
-  String get chatAppsWaitingMessage => 'సందేశాలులో మెసేజ్ పంపండి. Omiకి అందగానే ఈ స్క్రీన్ అప్‌డేట్ అవుతుంది.';
+  String get chatAppsWaitingMessage => 'సందేశాలులో మెసేజ్ పంపండి. 小蜗 కి అందగానే ఈ స్క్రీన్ అప్‌డేట్ అవుతుంది.';
 
   @override
   String get chatAppsShowInApp => 'ఈ చాట్‌లను 小蜗 యాప్‌లో చూపించు';
@@ -12854,7 +12854,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get chatAppsNoMessages => 'మెసేజ్‌లు లేవు';
 
   @override
-  String get chatAppsHeroTitle => 'మీరు ఇప్పటికే చాట్ చేసే చోటే Omiతో చాట్ చేయండి';
+  String get chatAppsHeroTitle => 'మీరు ఇప్పటికే చాట్ చేసే చోటే 小蜗 తో చాట్ చేయండి';
 
   @override
   String get chatAppsEntryRowSubtitle => 'Telegram, iMessage మరియు మరిన్ని';
@@ -12877,7 +12877,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String chatAppsReplyThereAnytime(String app) {
-    return 'ఎప్పుడైనా $appలో Omiకి మెసేజ్ చేయండి.';
+    return 'ఎప్పుడైనా $appలో 小蜗 కి మెసేజ్ చేయండి.';
   }
 
   @override
@@ -12894,7 +12894,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String chatAppsChannelFooter(String app) {
-    return 'మీ $app చాట్‌లు $appలోనే ఉంటాయి. యాప్‌లో, మీ ఇతర చాట్ యాప్‌లలో మీరు మాట్లాడినది Omiకి ఇప్పటికీ తెలుసు.';
+    return 'మీ $app చాట్‌లు $appలోనే ఉంటాయి. యాప్‌లో, మీ ఇతర చాట్ యాప్‌లలో మీరు మాట్లాడినది 小蜗 కి ఇప్పటికీ తెలుసు.';
   }
 
   @override
@@ -12927,7 +12927,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get chatAppsWaitingTitle => 'మీ మెసేజ్ కోసం వేచి ఉంది';
 
   @override
-  String get chatAppsEntryTitle => 'Omiతో చాట్ చేయండి';
+  String get chatAppsEntryTitle => '小蜗 తో చాట్ చేయండి';
 
   @override
   String get chatAppsTelegramStepOpen => 'కింద ఉన్న Telegram తెరవండి నొక్కండి';
@@ -12941,7 +12941,7 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get chatAppsTelegramStepStart => 'Omiతో మీ చాట్‌లో ప్రారంభించు నొక్కండి';
+  String get chatAppsTelegramStepStart => '小蜗 తో మీ చాట్‌లో ప్రారంభించు నొక్కండి';
 
   @override
   String get chatAppsLocked => 'Pro అవసరం';
@@ -13187,7 +13187,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'చిట్కా: షార్ట్‌కట్స్ → Siri లో 小蜗 ని ఆన్ చేయండి. Siri ఆదేశాలు ఇంగ్లీషులో ఉండాలి.';
 
   @override
   String billingRecurringPrice(String price, String interval) {
@@ -13309,7 +13309,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get onboardingActDictateHint => 'అయ్యాక టిక్ నొక్కండి';
 
   @override
-  String get onboardingActDictateTitle => 'మీ రోజు గురించి Omiకి చెప్పండి';
+  String get onboardingActDictateTitle => 'మీ రోజు గురించి 小蜗 కి చెప్పండి';
 
   @override
   String get onboardingActIntro => '小蜗 ని ప్రయత్నిద్దాం.';
@@ -13327,7 +13327,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get onboardingActMicFallbackBody => 'మీ 小蜗 ఇంకా ఆడియో పంపడం లేదు. ప్రస్తుతానికి మీ ఫోన్ వాడండి.';
 
   @override
-  String get onboardingActMicTitle => 'Omiకి మీ మైక్రోఫోన్ కావాలి';
+  String get onboardingActMicTitle => '小蜗 కి మీ మైక్రోఫోన్ కావాలి';
 
   @override
   String get onboardingActNoAudioOmi => 'మీ 小蜗 వినిపించడం లేదు. అది ఆన్‌లో ఉందో, దగ్గర్లో ఉందో చూడండి.';
@@ -13486,19 +13486,19 @@ class AppLocalizationsTe extends AppLocalizations {
       'సుమారు 30 సెకన్లు పడుతుంది. మీరు ChatGPTలోనే ఆమోదిస్తారు, ఇది మీ ఫోన్ మరియు కంప్యూటర్‌లో పని చేస్తుంది.';
 
   @override
-  String get connectChatGptStepOpen => 'మేము ChatGPTలో Omiని తెరుస్తాము';
+  String get connectChatGptStepOpen => 'మేము ChatGPTలో 小蜗 ని తెరుస్తాము';
 
   @override
   String get connectChatGptStepOpenBody => 'ChatGPT నేరుగా 小蜗 యాప్ పేజీలో తెరుచుకుంటుంది.';
 
   @override
-  String get connectChatGptStepApprove => '\"కనెక్ట్ చేయండి\" నొక్కి, ఆ తర్వాత Omiకి సైన్ ఇన్ చేయండి';
+  String get connectChatGptStepApprove => '\"కనెక్ట్ చేయండి\" నొక్కి, ఆ తర్వాత 小蜗 కి సైన్ ఇన్ చేయండి';
 
   @override
   String get connectChatGptStepApproveBody => 'ఇక్కడ ఉపయోగించే అదే ఖాతాను ఉపయోగించండి.';
 
   @override
-  String get connectChatGptStepReturn => 'Omiకి తిరిగి రండి';
+  String get connectChatGptStepReturn => '小蜗 కి తిరిగి రండి';
 
   @override
   String get connectChatGptStepReturnBody => 'మేము కనెక్షన్‌ను ఆటోమేటిక్‌గా తనిఖీ చేస్తాము.';
@@ -13522,7 +13522,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get chatGptExampleTasks => 'నా పెండింగ్ 小蜗 పనులను ఈ వారం ప్లాన్‌గా మార్చు.';
 
   @override
-  String get chatGptExampleGoals => 'నా లక్ష్యాల గురించి Omiకి ఏమి తెలుసు?';
+  String get chatGptExampleGoals => 'నా లక్ష్యాల గురించి 小蜗 కి ఏమి తెలుసు?';
 
   @override
   String get disconnectChatGpt => 'ChatGPTని డిస్‌కనెక్ట్ చేయండి';
@@ -13540,12 +13540,12 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String connectAgentPromptSubtitle(String name) {
-    return 'ఒక ప్రాంప్ట్‌ను అతికించండి. $name తన సొంత కంప్యూటర్‌లో Omiని సెటప్ చేస్తుంది.';
+    return 'ఒక ప్రాంప్ట్‌ను అతికించండి. $name తన సొంత కంప్యూటర్‌లో 小蜗 ని సెటప్ చేస్తుంది.';
   }
 
   @override
   String get connectAgentGenericPromptSubtitle =>
-      'ఒక ప్రాంప్ట్‌ను అతికించండి. మీ ఏజెంట్ తన సొంత కంప్యూటర్‌లో Omiని సెటప్ చేస్తుంది.';
+      'ఒక ప్రాంప్ట్‌ను అతికించండి. మీ ఏజెంట్ తన సొంత కంప్యూటర్‌లో 小蜗 ని సెటప్ చేస్తుంది.';
 
   @override
   String connectAgentKeyCreated(String name) {
@@ -13940,11 +13940,11 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get onDeviceWhyCloudIphone =>
-      'ఈ iPhone స్వయంగా సారాంశం రూపొందించలేదు (దానికి iPhone 15 Pro లేదా తర్వాతి మోడల్ అవసరం). ట్రాన్‌స్క్రిప్ట్ మీ ఫోన్‌లో రూపొందించబడింది, సారాంశం కోసం దాని టెక్స్ట్ మాత్రమే Omiకి పంపబడింది. ఇది మీ వినియోగంలో లెక్కించబడదు.';
+      'ఈ iPhone స్వయంగా సారాంశం రూపొందించలేదు (దానికి iPhone 15 Pro లేదా తర్వాతి మోడల్ అవసరం). ట్రాన్‌స్క్రిప్ట్ మీ ఫోన్‌లో రూపొందించబడింది, సారాంశం కోసం దాని టెక్స్ట్ మాత్రమే 小蜗 కి పంపబడింది. ఇది మీ వినియోగంలో లెక్కించబడదు.';
 
   @override
   String get onDeviceWhyCloudPhone =>
-      'ఈ ఫోన్ స్వయంగా సారాంశం రూపొందించలేదు. ట్రాన్‌స్క్రిప్ట్ మీ ఫోన్‌లో రూపొందించబడింది, సారాంశం కోసం దాని టెక్స్ట్ మాత్రమే Omiకి పంపబడింది. ఇది మీ వినియోగంలో లెక్కించబడదు.';
+      'ఈ ఫోన్ స్వయంగా సారాంశం రూపొందించలేదు. ట్రాన్‌స్క్రిప్ట్ మీ ఫోన్‌లో రూపొందించబడింది, సారాంశం కోసం దాని టెక్స్ట్ మాత్రమే 小蜗 కి పంపబడింది. ఇది మీ వినియోగంలో లెక్కించబడదు.';
 
   @override
   String get onDeviceRedoWithCloud => 'క్లౌడ్‌తో మళ్లీ చేయండి';
@@ -14150,7 +14150,7 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get activityAttentionLinkStalledSubtitle => 'Omiలో రికార్డింగ్ కొనసాగుతోంది';
+  String get activityAttentionLinkStalledSubtitle => '小蜗 లో రికార్డింగ్ కొనసాగుతోంది';
 
   @override
   String get episodeNow => 'ఇప్పుడు';
@@ -14571,7 +14571,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String chatAppsWaitingMessageIn(String app) {
-    return '$appలో మెసేజ్ పంపండి. Omiకి అందగానే ఈ స్క్రీన్ అప్‌డేట్ అవుతుంది.';
+    return '$appలో మెసేజ్ పంపండి. 小蜗 కి అందగానే ఈ స్క్రీన్ అప్‌డేట్ అవుతుంది.';
   }
 
   @override
@@ -14802,7 +14802,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Omiలో, మేము మీ గోప్యతను రక్షించడానికి ప్రతిబద్ధులు. ఈ పేజీ మీ డేటా ఎలా నిల్వ చేయబడుతుందో మరియు ఎలా ఉపయోగించబడుతుందో నియంత్రించడానికి మిమ్మల్ని అనుమతిస్తుంది.';
+      '小蜗 లో, మేము మీ గోప్యతను రక్షించడానికి ప్రతిబద్ధులు. ఈ పేజీ మీ డేటా ఎలా నిల్వ చేయబడుతుందో మరియు ఎలా ఉపయోగించబడుతుందో నియంత్రించడానికి మిమ్మల్ని అనుమతిస్తుంది.';
 
   @override
   String get dataProtectionDesc =>
@@ -15100,7 +15100,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get referralRewardPending => 'చెల్లింపు సభ్యత్వం ముగిసే వరకు బహుమతి నిల్వ ఉంటుంది.';
 
   @override
-  String get referralCampaignTitle => 'Omiని సూచించండి. ఉచిత Pro పొందండి.';
+  String get referralCampaignTitle => '小蜗 ని సూచించండి. ఉచిత Pro పొందండి.';
 
   @override
   String get referralCampaignSubtitle => 'వారికి 小蜗 పై 10% తగ్గింపు. మీకు 5 నెలల వరకు Pro.';
@@ -15378,7 +15378,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get couldNotRefreshConversations => 'రిఫ్రెష్ చేయడం సాధ్యపడలేదు.';
 
   @override
-  String get connectDeviceForOfflineSync => 'సింక్ చేయడానికి మీ Omiని కనెక్ట్ చేయండి.';
+  String get connectDeviceForOfflineSync => 'సింక్ చేయడానికి మీ 小蜗 ని కనెక్ట్ చేయండి.';
 
   @override
   String get useDifferentAccountMessage => 'మీరు సైన్ అవుట్ అవుతారు, ఈ ఫోన్‌లోని 小蜗 సెట్టింగ్‌లు రీసెట్ అవుతాయి.';
@@ -15477,7 +15477,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get quietPayerTitle => '5 రోజులుగా రికార్డింగ్‌లు లేవు';
 
   @override
-  String get quietPayerMessage => 'మీ Omiని తనిఖీ చేయండి.';
+  String get quietPayerMessage => 'మీ 小蜗 ని తనిఖీ చేయండి.';
 
   @override
   String get quietPayerCheck => 'తనిఖీ';
@@ -15661,7 +15661,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String storageClearOmiUnreachable(String duration) {
-    return '$duration ఇంకా మీ Omiలోనే ఉంది. దీన్ని కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి.';
+    return '$duration ఇంకా మీ 小蜗 లోనే ఉంది. దీన్ని కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి.';
   }
 
   @override
@@ -15717,7 +15717,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get permissionPrimingLocationSample => '小蜗ో కాఫీ · నగర కేంద్రం';
 
   @override
-  String get permissionPrimingBackgroundTitle => 'Omiని బ్యాక్‌గ్రౌండ్‌లో పనిచేయనివ్వండి';
+  String get permissionPrimingBackgroundTitle => '小蜗 ని బ్యాక్‌గ్రౌండ్‌లో పనిచేయనివ్వండి';
 
   @override
   String get pairingHavingTrouble => 'సమస్యగా ఉందా?';
@@ -15747,7 +15747,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get firstMemoryListeningPhone => 'మీ ఫోన్ ద్వారా వింటోంది';
 
   @override
-  String get firstMemoryMicrophoneNeeded => 'మీ మాటలు వినడానికి Omiకి మైక్రోఫోన్ అవసరం.';
+  String get firstMemoryMicrophoneNeeded => 'మీ మాటలు వినడానికి 小蜗 కి మైక్రోఫోన్ అవసరం.';
 
   @override
   String get firstMemoryAllowMicrophone => 'మైక్రోఫోన్‌ను అనుమతించండి';
@@ -15756,7 +15756,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get firstMemoryCouldNotStart => '小蜗 వినడం ప్రారంభించలేకపోయింది. ప్రస్తుతానికి దీన్ని దాటవేయవచ్చు.';
 
   @override
-  String get firstMemoryFreeTalkTitle => 'ఈ వారం గురించి Omiకి చెప్పండి';
+  String get firstMemoryFreeTalkTitle => 'ఈ వారం గురించి 小蜗 కి చెప్పండి';
 
   @override
   String get firstMemoryFreeTalkDevice => 'మాట్లాడండి చాలు. మీ 小蜗 ఇప్పటికే వింటోంది, బటన్‌లు ఏవీ అవసరం లేదు.';
@@ -15798,7 +15798,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get voiceProfileRecordingInProgress =>
-      '小蜗 ప్రస్తుతం సంభాషణను రికార్డ్ చేస్తోంది. ముందుగా దాన్ని ముగించి, ఆపై మీ స్వరాన్ని Omiకి నేర్పించడానికి తిరిగి రండి.';
+      '小蜗 ప్రస్తుతం సంభాషణను రికార్డ్ చేస్తోంది. ముందుగా దాన్ని ముగించి, ఆపై మీ స్వరాన్ని 小蜗 కి నేర్పించడానికి తిరిగి రండి.';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -15942,7 +15942,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get homeRecordingCouldNotSend => 'ఒక రికార్డింగ్ పంపబడలేదు';
 
   @override
-  String get cancelCheckMyOmi => 'నా Omiని తనిఖీ చేయండి';
+  String get cancelCheckMyOmi => 'నా 小蜗 ని తనిఖీ చేయండి';
 
   @override
   String get firstMemoryKeepTalking => 'మాట్లాడటం కొనసాగించండి…';
@@ -16030,7 +16030,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get connectClaudeSubtitle =>
-      'దీనికి సుమారు ఒక నిమిషం పడుతుంది. Claudeలో Omiని ఒక్కసారి జోడిస్తే, అది మీ ఫోన్ మరియు కంప్యూటర్‌లో పనిచేస్తుంది.';
+      'దీనికి సుమారు ఒక నిమిషం పడుతుంది. Claudeలో 小蜗 ని ఒక్కసారి జోడిస్తే, అది మీ ఫోన్ మరియు కంప్యూటర్‌లో పనిచేస్తుంది.';
 
   @override
   String get connectClaudeStepCopy => 'మేము 小蜗 సర్వర్ లింక్‌ను కాపీ చేస్తాము';
@@ -16046,7 +16046,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'Claudeలో “Add custom connector” ఫారమ్ తెరుచుకుంటుంది. దానికి 小蜗 అని పేరు పెట్టి, లింక్‌ను పేస్ట్ చేయండి.';
 
   @override
-  String get connectClaudeStepApprove => 'Add నొక్కి, తర్వాత Connect నొక్కి, Omiలో సైన్ ఇన్ చేయండి';
+  String get connectClaudeStepApprove => 'Add నొక్కి, తర్వాత Connect నొక్కి, 小蜗 లో సైన్ ఇన్ చేయండి';
 
   @override
   String get connectClaudeStepApproveBody =>
@@ -16065,7 +16065,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get disconnectClaudeMessage => 'Claude ఇకపై మీ 小蜗 జ్ఞాపకాలు, సంభాషణలు లేదా పనులను చదవలేరు.';
 
   @override
-  String get connectAiPromptTitle => 'మీరు ఇప్పటికే ఉపయోగిస్తున్న AIలో Omiని చేర్చుకోండి';
+  String get connectAiPromptTitle => 'మీరు ఇప్పటికే ఉపయోగిస్తున్న AIలో 小蜗 ని చేర్చుకోండి';
 
   @override
   String get connectAiPromptSubtitle => 'ఒక్కసారి కనెక్ట్ చేసి, ఆపై మీ సంభాషణలు, జ్ఞాపకాలు, పనుల గురించి అడగండి.';
@@ -16162,7 +16162,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get pairingNewDeviceHint => 'జాబితాలో లేదా? దాన్ని ఆన్ చేసి, మీ ఫోన్ దగ్గర ఉంచి, కొత్త పరికరంగా జత చేయండి.';
 
   @override
-  String get voiceSetupTitle => 'Omiకి స్వరాలను గుర్తించడం నేర్పండి';
+  String get voiceSetupTitle => '小蜗 కి స్వరాలను గుర్తించడం నేర్పండి';
 
   @override
   String voiceSetupProgress(int done, int total) {
@@ -16208,7 +16208,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get voiceSetupTurnOn => 'ఆన్ చేయండి';
 
   @override
-  String get voiceSetupTeach => 'Omiకి నేర్పండి';
+  String get voiceSetupTeach => '小蜗 కి నేర్పండి';
 
   @override
   String voiceBlockerRememberDetail(String name) {
@@ -16254,12 +16254,12 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String confidenceNextVoiceSetup(String name) {
-    return 'Omiకి $name స్వర నమూనా కూడా అవసరం. ముందుగా వ్యక్తులు పేజీలో స్వర సెటప్‌ను పూర్తి చేయండి.';
+    return '小蜗 కి $name స్వర నమూనా కూడా అవసరం. ముందుగా వ్యక్తులు పేజీలో స్వర సెటప్‌ను పూర్తి చేయండి.';
   }
 
   @override
   String confidenceNextVoiceLabel(String name) {
-    return 'Omiకి $name స్వర నమూనా కూడా అవసరం. సంభాషణలో వారికి లేబుల్ పెట్టండి.';
+    return '小蜗 కి $name స్వర నమూనా కూడా అవసరం. సంభాషణలో వారికి లేబుల్ పెట్టండి.';
   }
 
   @override
@@ -16272,7 +16272,7 @@ class AppLocalizationsTe extends AppLocalizations {
       '小蜗 ప్రస్తుతం ఒక సంభాషణను రికార్డ్ చేస్తోంది. దాన్ని ముగించండి; 小蜗 ఎప్పటిలాగే సేవ్ చేసి, ఆ తర్వాత మీ స్వరం కోసం వింటుంది.';
 
   @override
-  String get voiceProfileEndAndTeach => 'సంభాషణను ముగించి Omiకి నేర్పండి';
+  String get voiceProfileEndAndTeach => 'సంభాషణను ముగించి 小蜗 కి నేర్పండి';
 
   @override
   String get voiceProfileCouldNotEnd => 'సంభాషణను ముగించలేకపోయింది. మళ్లీ ప్రయత్నించండి.';
@@ -16284,11 +16284,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get storageOnThisPhone => 'ఈ ఫోన్‌లో';
 
   @override
-  String get storageOnYourOmi => 'మీ Omiలో';
+  String get storageOnYourOmi => 'మీ 小蜗 లో';
 
   @override
   String storageOnPhoneAndOmi(String phone, String device) {
-    return 'ఈ ఫోన్‌లో $phone · మీ Omiలో $device';
+    return 'ఈ ఫోన్‌లో $phone · మీ 小蜗 లో $device';
   }
 
   @override
@@ -16640,7 +16640,7 @@ class AppLocalizationsTe extends AppLocalizations {
       'మీ సంభాషణలను రికార్డ్ చేయడానికి మరియు ట్రాన్‌స్‌క్రిప్షన్‌లను అందించడానికి 小蜗 కు మైక్రోఫోన్ యాక్సెస్ అవసరం.';
 
   @override
-  String get deviceOnboardingTranscriptionTitle => 'మీ Omiతో మాట్లాడండి';
+  String get deviceOnboardingTranscriptionTitle => 'మీ 小蜗 తో మాట్లాడండి';
 
   @override
   String get deviceOnboardingTranscriptionSubtitle => 'కొన్ని మాటలు చెప్పి, అవి తక్షణమే కనిపించడం చూడండి';

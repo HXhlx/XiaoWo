@@ -11311,11 +11311,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Folosiți 小蜗 cu Siri și Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Permiteți Siri să găsească pe acest dispozitiv conversațiile, amintirile și sarcinile dvs. Dacă dezactivați această opțiune, acestea vor fi eliminate din căutarea Apple.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11999,12 +11999,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Activați 小蜗 în Comenzi rapide → Siri. Spuneți „$askPhrase” sau „$questionPhrase”, apoi puneți-vă întrebarea.';
+    return 'Activați 小蜗 în Comenzi rapide → Siri. Spuneți în engleză „$askPhrase” sau „$questionPhrase”, apoi puneți-vă întrebarea.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Puteți spune și „$searchPhrase for what I did today”.';
+    return ' Puteți încerca și să spuneți în engleză „$searchPhrase for what I did today”.';
   }
 
   @override
@@ -13190,7 +13190,8 @@ class AppLocalizationsRo extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip =>
+      'Sfat: activați 小蜗 în Comenzi rapide → Siri. Comenzile Siri trebuie să fie în engleză.';
 
   @override
   String billingRecurringPrice(String price, String interval) {
